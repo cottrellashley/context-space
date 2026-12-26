@@ -122,3 +122,11 @@ Whatever stands beside the universe reads the state, is told of changes with `wa
 the page it covers, so that the held thing stays in the middle of what is left.
 
 Not true to life: the small craters on Mars, and the changes on it over time, which were set by eye.
+
+## Pages beside the universe
+
+`packages/pages` draws the page. The universe gives it four things: `go`, `stand`, `back`, and `read`, which makes a
+plain page from any record that nobody has written about yet (`plain.ts`). So everything in the records can be read
+about. "Read about it" under the heading opens the page of whatever the reader is with: something they touched, somebody
+they follow, or what is held. `reach(id)` in `main.ts` goes to anything by its name, and is what every link in a page
+uses. The middle of the view moves over, so the page never covers what is held.
