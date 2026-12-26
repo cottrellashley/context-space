@@ -6,6 +6,7 @@ import { crowd } from './crowd/facts.ts';
 import { dinosaur } from './dinosaur/facts.ts';
 import { dna } from './dna/facts.ts';
 import { eye } from './eye/facts.ts';
+import { handprint } from './handprint/facts.ts';
 import { jellyfish } from './jellyfish/facts.ts';
 import { leaf } from './leaf/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
@@ -28,6 +29,7 @@ const shelf: readonly Entry[] = [
   on(dinosaur, () => import('./dinosaur/index.ts')),
   on(dna, () => import('./dna/index.ts')),
   on(eye, () => import('./eye/index.ts')),
+  on(handprint, () => import('./handprint/index.ts')),
   on(jellyfish, () => import('./jellyfish/index.ts')),
   on(leaf, () => import('./leaf/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),

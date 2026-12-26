@@ -98,6 +98,18 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://oceanservice.noaa.gov/facts/jellyfish.html',
   },
+  'oktaviana-2026': {
+    title: 'Rock art from at least 67,800 years ago in Sulawesi',
+    by: 'Adhi Agus Oktaviana and others, in Nature',
+    year: 2026,
+    url: 'https://doi.org/10.1038/s41586-025-09968-y',
+  },
+  'ornes-2014': {
+    title: 'Stone Age stencils: Really old art',
+    by: 'Stephen Ornes, for Science News Explores',
+    year: 2014,
+    url: 'https://www.snexplores.org/article/stone-age-stencils-really-old-art',
+  },
   'osterloff-2026': {
     title: 'Brontosaurus: Reinstating a prehistoric icon',
     by: 'Emily Osterloff, for the Natural History Museum in London',
