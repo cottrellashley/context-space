@@ -1,7 +1,7 @@
 import { type Ago, clamp, Globe, type Hand, STEP } from '@hkp/engine';
-import type { EarthValues } from './facts.ts';
 import { homeAt } from './home.ts';
 import { type Held, pose, SPIN, START } from './pose.ts';
+import type { EarthValues } from './values.ts';
 
 /** A globe to do sums with, so that the one that is being drawn is left alone. */
 const globe = new Globe();

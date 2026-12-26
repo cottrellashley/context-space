@@ -1,8 +1,8 @@
 import type { View } from '@hkp/engine';
 import type { borders } from './borders.ts';
 import type { amounts, deserts, land, lights, sheets, shelves, today } from './data.ts';
-import type { EarthValues } from './facts.ts';
 import type { Held } from './pose.ts';
+import type { EarthValues } from './values.ts';
 
 /** The larger data that the Earth is drawn from. */
 export interface EarthData {

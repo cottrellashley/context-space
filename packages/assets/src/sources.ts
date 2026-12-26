@@ -101,6 +101,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2015,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4643808',
   },
+  'canup-2001': {
+    title: "Origin of the Moon in a giant impact near the end of the Earth's formation",
+    by: 'R. M. Canup and E. Asphaug, in Nature 412',
+    year: 2001,
+    url: 'https://doi.org/10.1038/35089010',
+  },
   'cao-2024': {
     title: "Earth's tectonic and plate boundary evolution over 1.8 billion years, version 2.4 of the model",
     by: 'X. Cao, A. S. Collins, S. Pisarevsky, N. Flament, S. Li, D. Hasterok and R. D. Müller, in Geoscience Frontiers',
@@ -120,6 +126,19 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Centre for Earth Evolution and Dynamics, University of Oslo',
     year: 2022,
     url: 'https://mn.uio.no/ceed/english/about/blog/2022/global-sea-level-in-deep-time.html',
+  },
+  'chowdhury-2021': {
+    title:
+      "Magmatic thickening of crust in non-plate tectonic settings initiated the subaerial rise of Earth's first continents 3.3 to 3.2 billion years ago",
+    by: 'P. Chowdhury and others, in PNAS 118',
+    year: 2021,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8609640',
+  },
+  'connelly-2012': {
+    title: 'The absolute chronology and thermal processing of solids in the solar protoplanetary disk',
+    by: 'J. N. Connelly and others, in Science 338',
+    year: 2012,
+    url: 'https://doi.org/10.1126/science.1226919',
   },
   'dal-corso-2020': {
     title: 'Extinction and dawn of the modern world in the Carnian (Late Triassic)',
@@ -255,6 +274,14 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2018,
     url: 'https://gizmodo.com/world-s-oldest-fossils-aren-t-actually-fossils-new-res-1829821110',
   },
+  'gowan-2021': {
+    title: 'A new global ice sheet reconstruction for the past 80 000 years',
+    by: 'E. J. Gowan and others, in Nature Communications 12',
+    year: 2021,
+    url: 'https://doi.org/10.1038/s41467-021-21469-w',
+    licence: 'CC BY 4.0',
+    credit: 'Edges of the ice from Gowan and others (2021), simplified. CC BY 4.0.',
+  },
   'griffith-2026': {
     title: 'A hand stencil at Liang Metanduno, Sulawesi, a news account of a paper in Nature',
     by: 'EurekAlert',
@@ -284,6 +311,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'C. Haug and J. T. Haug, in PeerJ 5, e3402',
     year: 2017,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5452959',
+  },
+  'highlighting-japan-2022': {
+    title: 'The lighting of Japan',
+    by: 'Highlighting Japan, Government of Japan',
+    year: 2022,
+    url: 'https://www.gov-online.go.jp/eng/publicity/book/hlj/html/202207/202207_01_en.html',
   },
   'hoffman-2017': {
     title: 'Snowball Earth climate dynamics and Cryogenian geology-geobiology',
@@ -503,6 +536,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'R. P. Naidu and others',
     year: 2025,
     url: 'https://arxiv.org/abs/2505.11263v2',
+  },
+  'nasa-moon': {
+    title: 'Moon fact sheet',
+    by: 'NASA Space Science Data Coordinated Archive',
+    year: 2024,
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html',
   },
   'nasa-planets': {
     title: 'Planetary fact sheet (metric)',
@@ -892,6 +931,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://en.wikipedia.org/wiki/Ediacaran_biota',
   },
+  'wikipedia-gas-lighting': {
+    title: 'Gas lighting',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Gas_lighting',
+  },
   'wikipedia-general-sherman': {
     title: 'General Sherman (tree)',
     by: 'Wikipedia',
@@ -903,6 +948,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Wikipedia',
     year: 2026,
     url: 'https://en.wikipedia.org/wiki/Haikouichthys',
+  },
+  'wikipedia-historical-cities': {
+    title: 'Historical urban community sizes',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Historical_urban_community_sizes',
   },
   'wikipedia-lunar-magma-ocean': {
     title: 'Lunar magma ocean',
@@ -921,6 +972,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Wikipedia',
     year: 2026,
     url: 'https://en.wikipedia.org/wiki/Pangaea',
+  },
+  'wikipedia-street-light': {
+    title: 'Street light',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Street_light',
   },
   'wikipedia-supercontinent': {
     title: 'Supercontinent',

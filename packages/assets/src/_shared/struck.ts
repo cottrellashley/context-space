@@ -1,0 +1,10 @@
+import type { Ago } from '@hkp/engine';
+
+/**
+ * When a world the size of Mars struck the Earth, and the Moon was made. The studies give anything from 4,430 to 4,530 million years
+ * ago, so the date is a choice. The data of the Earth and of the Moon make the same one. All that came soon after is counted from it.
+ */
+export const STRUCK: Ago = 4.5e9;
+
+/** So many years after the Earth was struck. */
+export const afterwards = (years: number): Ago => STRUCK - years;
