@@ -25,6 +25,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2001,
     url: 'https://doi.org/10.1038/35066546',
   },
+  'bekerman-2014': {
+    title: 'Variations in Eyeball Diameters of the Healthy Adults',
+    by: 'Inessa Bekerman, Paul Gottlieb and Michael Vaiman, in Journal of Ophthalmology',
+    year: 2014,
+    url: 'https://doi.org/10.1155/2014/503645',
+  },
   'clark-2018': {
     title: 'Biology 2e',
     by: 'Mary Ann Clark, Matthew Douglas and Jung Choi, for OpenStax',
@@ -43,6 +49,18 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Neil S. Davies, William J. McMahon and Christopher M. Berry, in Journal of the Geological Society 181',
     year: 2024,
     url: 'https://doi.org/10.1144/jgs2023-204',
+  },
+  'hublin-2017': {
+    title: 'New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens',
+    by: 'Jean-Jacques Hublin and others, in Nature 546',
+    year: 2017,
+    url: 'https://doi.org/10.1038/nature22336',
+  },
+  'kobayashi-1997': {
+    title: 'Unique morphology of the human eye',
+    by: 'Hiromi Kobayashi and Shiro Kohshima, in Nature 387',
+    year: 1997,
+    url: 'https://doi.org/10.1038/42842',
   },
   'moody-2024': {
     title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
