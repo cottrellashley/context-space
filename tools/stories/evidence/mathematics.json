@@ -1,0 +1,1616 @@
+{
+ "about": "Facts for the story of mathematics. confidence: measured = a dated text or a record with a published figure; modelled = a round or scholarly date, or a link that a source supports in part; guess = our own figure, or only a title was seen. Pages were read through a reader that answers questions about a page and cut off the ends of long ones, so none was read line by line; check a figure against its page before quoting it. Many dates rest on two timelines, one by MacTutor and one on Wikipedia. Where the words 'by general knowledge' stand in a dispute, no source was opened for that part. The reach of number words is the weakest curve: of its four points only the one for Archimedes has a date from a source. The years in the longest run of a small machine are not from a page that was read. A list of pi records gives 31 places to the Kerala school about 1500, more than anyone in Europe for a century; this is left out because no more was found for it. No count of mathematics papers by year could be opened, nor of the speed of computers, so there is no curve for either. The moments named as history and mind are in the files of those stories beside this one.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "mactutor-early": {
+   "cite": "MacTutor History of Mathematics, Chronology 30000 BC to 500 BC, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/Chronology/1",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-timeline": {
+   "cite": "Timeline of mathematics, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mathematical_timeline",
+   "licence": null,
+   "read": "full"
+  },
+  "mactutor-groups": {
+   "cite": "MacTutor History of Mathematics, The development of group theory, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Development_group_theory",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-sets": {
+   "cite": "Ferreirós J., The Early Development of Set Theory, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/settheory-early/",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-quantifiers": {
+   "cite": "Quantifiers and Quantification, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/ENTRIES/quantification/",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-symmetry": {
+   "cite": "Symmetry and Symmetry Breaking, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/ENTRIES/symmetry-breaking/",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-mathphys": {
+   "cite": "Mathematical physics, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mathematical_Physics",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-derivative": {
+   "cite": "OpenStax, Calculus Volume 1, section 3.1, Defining the Derivative",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-pi": {
+   "cite": "Chronology of computation of pi, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Chronology_of_computation_of_pi",
+   "licence": null,
+   "read": "full"
+  },
+  "t5k-by-year": {
+   "cite": "The Largest Known Prime by Year: A Brief History, The PrimePages",
+   "url": "https://t5k.org/notes/by_year.html",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-matrix": {
+   "cite": "Computational complexity of matrix multiplication, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-large-numbers": {
+   "cite": "History of large numbers, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_large_numbers",
+   "licence": null,
+   "read": "full"
+  },
+  "bbchallenge-2025": {
+   "cite": "The bbchallenge Collaboration, 2025, Determination of the fifth Busy Beaver value, arXiv 2509.12337",
+   "url": "https://arxiv.org/pdf/2509.12337",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "brady-1983": {
+   "cite": "Brady A., 1983, The determination of the value of Rado's noncomputable function for four-state Turing machines, Mathematics of Computation 40",
+   "url": "https://www.ams.org/mcom/1983-40-162/S0025-5718-1983-0689479-6/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "mathlib-2021": {
+   "cite": "The Lean community, 2021, The bottom line, on the mathlib library at the end of 2021",
+   "url": "https://leanprover-community.github.io/blog/posts/2021-the-bottom-line",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-ann": {
+   "cite": "History of artificial neural networks, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_artificial_neural_networks",
+   "licence": null,
+   "read": "full"
+  },
+  "deepmind-2024": {
+   "cite": "Google DeepMind, 25 July 2024, AI achieves silver-medal standard solving International Mathematical Olympiad problems",
+   "url": "https://deepmind.google/discover/blog/ai-solves-imo-problems-at-silver-medal-level",
+   "licence": null,
+   "read": "search-snippet"
+  }
+ },
+ "assets": {
+  "mathematics": {
+   "curves": {
+    "pi_digits": {
+     "label": "Digits of pi known",
+     "unit": "decimal places",
+     "meaning": "How far the best value of pi on record is right. Hands and paper do it until 1946, and then machines",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.003675,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wiki-timeline",
+       "note": "Egypt used about 3.16, which is right to one place"
+      },
+      {
+       "ma": 0.001763,
+       "value": 3,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "wiki-timeline",
+       "note": "Liu Hui had a way to go on for ever. How far his own value was right is from general knowledge"
+      },
+      {
+       "ma": 0.001576,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wiki-timeline",
+       "note": "Zu Chongzhi, right to seven places"
+      },
+      {
+       "ma": 0.000626,
+       "value": 10,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wiki-pi",
+       "note": "Madhava. The year is round"
+      },
+      {
+       "ma": 0.000602,
+       "value": 16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Al-Kashi"
+      },
+      {
+       "ma": 0.00043,
+       "value": 20,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Van Ceulen"
+      },
+      {
+       "ma": 0.000411,
+       "value": 32,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": ""
+      },
+      {
+       "ma": 0.000405,
+       "value": 35,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Snell"
+      },
+      {
+       "ma": 0.000396,
+       "value": 38,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Grienberger, the last by polygons, by general knowledge"
+      },
+      {
+       "ma": 0.000327,
+       "value": 71,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Sharp"
+      },
+      {
+       "ma": 0.00032,
+       "value": 100,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Machin"
+      },
+      {
+       "ma": 0.000307,
+       "value": 112,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "De Lagny"
+      },
+      {
+       "ma": 0.000182,
+       "value": 200,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Dase and Strassnitzky"
+      },
+      {
+       "ma": 0.000179,
+       "value": 248,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Clausen"
+      },
+      {
+       "ma": 0.000173,
+       "value": 527,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Shanks"
+      },
+      {
+       "ma": 8e-05,
+       "value": 620,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Ferguson"
+      },
+      {
+       "ma": 7.2e-05,
+       "value": 3093,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "By machine"
+      },
+      {
+       "ma": 6.5e-05,
+       "value": 100265,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Shanks and Wrench"
+      },
+      {
+       "ma": 6e-05,
+       "value": 250000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": ""
+      },
+      {
+       "ma": 5.3e-05,
+       "value": 1001250,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Guilloud and Bouyer"
+      },
+      {
+       "ma": 4.5e-05,
+       "value": 2000036,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": ""
+      },
+      {
+       "ma": 4e-05,
+       "value": 29360111,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Bailey"
+      },
+      {
+       "ma": 3.7e-05,
+       "value": 480000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "The Chudnovsky brothers"
+      },
+      {
+       "ma": 3.2e-05,
+       "value": 4044000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "The Chudnovsky brothers"
+      },
+      {
+       "ma": 2.9e-05,
+       "value": 51539600000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Kanada and Takahashi"
+      },
+      {
+       "ma": 2.4e-05,
+       "value": 1241100000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Kanada and nine others"
+      },
+      {
+       "ma": 1.7e-05,
+       "value": 2699999990000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Bellard"
+      },
+      {
+       "ma": 1.6e-05,
+       "value": 5000000000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Kondo"
+      },
+      {
+       "ma": 1.5e-05,
+       "value": 10000000000050,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Kondo"
+      },
+      {
+       "ma": 1.3e-05,
+       "value": 12100000000050,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Kondo"
+      },
+      {
+       "ma": 1.2e-05,
+       "value": 13300000000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": ""
+      },
+      {
+       "ma": 1e-05,
+       "value": 22459157718361,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Trueb"
+      },
+      {
+       "ma": 7e-06,
+       "value": 31415926535897,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Iwao"
+      },
+      {
+       "ma": 6e-06,
+       "value": 50000000000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Mullican"
+      },
+      {
+       "ma": 5e-06,
+       "value": 62831853071796,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Team in Graubünden"
+      },
+      {
+       "ma": 4e-06,
+       "value": 100000000000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "Iwao"
+      },
+      {
+       "ma": 2e-06,
+       "value": 202112290000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": ""
+      },
+      {
+       "ma": 1e-06,
+       "value": 314000000000000,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-pi",
+       "note": "The newest on the page when it was read"
+      }
+     ]
+    },
+    "largest_prime": {
+     "label": "Largest known prime",
+     "unit": "digits",
+     "meaning": "How many digits the largest number proved to be prime has",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.000438,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Cataldi, by trial"
+      },
+      {
+       "ma": 0.000254,
+       "value": 10,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Euler. The proof falls somewhere from 1752 to 1772"
+      },
+      {
+       "ma": 0.000159,
+       "value": 13,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Landry"
+      },
+      {
+       "ma": 0.00015,
+       "value": 39,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Lucas"
+      },
+      {
+       "ma": 7.5e-05,
+       "value": 79,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Miller and Wheeler, by machine. Ferrier had 44 digits by hand in the same year"
+      },
+      {
+       "ma": 7.4e-05,
+       "value": 687,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Robinson, the last of five that year"
+      },
+      {
+       "ma": 6.9e-05,
+       "value": 969,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Riesel"
+      },
+      {
+       "ma": 6.5e-05,
+       "value": 1332,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Hurwitz"
+      },
+      {
+       "ma": 6.3e-05,
+       "value": 3376,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Gillies"
+      },
+      {
+       "ma": 5.5e-05,
+       "value": 6002,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Tuckerman"
+      },
+      {
+       "ma": 4.8e-05,
+       "value": 6533,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Noll and Nickel"
+      },
+      {
+       "ma": 4.7e-05,
+       "value": 13395,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Nelson and Slowinski"
+      },
+      {
+       "ma": 4.4e-05,
+       "value": 25962,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 4.3e-05,
+       "value": 39751,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 4.1e-05,
+       "value": 65050,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 3.7e-05,
+       "value": 65087,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 3.4e-05,
+       "value": 227832,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 3.2e-05,
+       "value": 258716,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 3e-05,
+       "value": 420921,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Found on a home computer"
+      },
+      {
+       "ma": 2.9e-05,
+       "value": 895932,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2.8e-05,
+       "value": 909526,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2.7e-05,
+       "value": 2098960,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2.5e-05,
+       "value": 4053946,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2.3e-05,
+       "value": 6320430,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2.2e-05,
+       "value": 7235733,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2.1e-05,
+       "value": 9152052,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2e-05,
+       "value": 9808358,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 1.8e-05,
+       "value": 12978189,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 1.3e-05,
+       "value": 17425170,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 1e-05,
+       "value": 22338618,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 8e-06,
+       "value": 24862048,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": ""
+      },
+      {
+       "ma": 2e-06,
+       "value": 41024320,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "t5k-by-year",
+       "note": "Durant and others, on graphics chips"
+      }
+     ]
+    },
+    "matrix_exponent": {
+     "label": "Work to multiply two tables of numbers",
+     "unit": "power of the size",
+     "meaning": "For tables n wide the number of sums grows as n to this power. It can never be below 2, and nobody knows how near to 2 it can come",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 5.8e-05,
+       "value": 3,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wiki-matrix",
+       "note": "The way taught in school, row by column. It is far older than this year"
+      },
+      {
+       "ma": 5.7e-05,
+       "value": 2.8074,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Strassen"
+      },
+      {
+       "ma": 4.8e-05,
+       "value": 2.796,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Pan"
+      },
+      {
+       "ma": 4.7e-05,
+       "value": 2.78,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Bini and others"
+      },
+      {
+       "ma": 4.5e-05,
+       "value": 2.496,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Coppersmith and Winograd, the last of three that year"
+      },
+      {
+       "ma": 4e-05,
+       "value": 2.479,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Strassen"
+      },
+      {
+       "ma": 3.6e-05,
+       "value": 2.3755,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Coppersmith and Winograd"
+      },
+      {
+       "ma": 1.6e-05,
+       "value": 2.3737,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Stothers"
+      },
+      {
+       "ma": 1.4e-05,
+       "value": 2.3729,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Williams"
+      },
+      {
+       "ma": 1.2e-05,
+       "value": 2.3728639,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Le Gall"
+      },
+      {
+       "ma": 6e-06,
+       "value": 2.3728596,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Alman and Williams"
+      },
+      {
+       "ma": 4e-06,
+       "value": 2.371866,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Duan and others"
+      },
+      {
+       "ma": 2e-06,
+       "value": 2.371339,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "Alman and others"
+      },
+      {
+       "ma": 0.0,
+       "value": 2.371177,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wiki-matrix",
+       "note": "The newest on the page. A claim of 2.25 is on the page as not checked"
+      }
+     ]
+    },
+    "largest_number_named": {
+     "label": "How far number words reached",
+     "unit": "noughts",
+     "meaning": "Noughts after the 1 in the largest number that a people wrote down or named. It stops when place value lets anyone write any number",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.005125,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "wiki-timeline",
+       "note": "The source has new signs for larger numbers. That one of them was a million is from general knowledge"
+      },
+      {
+       "ma": 0.003025,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "wiki-large-numbers",
+       "note": "The last word in a list in the Yajurveda. The source gives no date, and the year is ours"
+      },
+      {
+       "ma": 0.002275,
+       "value": 64,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wiki-large-numbers",
+       "note": "Archimedes, for grains of sand that would fill the world. His whole scheme goes on far beyond this. The year falls in his life"
+      },
+      {
+       "ma": 0.001726,
+       "value": 421,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "wiki-large-numbers",
+       "note": "A Buddhist text, the Lalitavistara. Its first list ends at 53 noughts and later ones go on to 421. The figure was hard to read in the source, and the year is ours"
+      }
+     ]
+    },
+    "longest_run": {
+     "label": "Longest run of a small machine",
+     "unit": "steps",
+     "meaning": "The most steps that a Turing machine can take before it stops, for the largest number of states that has been settled: 2, 3, 4 and then 5 states",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 6.4e-05,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Two states. The value is in the paper on five states, and the year is from general knowledge"
+      },
+      {
+       "ma": 6.1e-05,
+       "value": 21,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Three states, Lin and Rado. The year is from the title of their paper"
+      },
+      {
+       "ma": 4.3e-05,
+       "value": 107,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "brady-1983",
+       "note": "Four states, Brady. Only the title of the paper was seen"
+      },
+      {
+       "ma": 2e-06,
+       "value": 47176870,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "bbchallenge-2025",
+       "note": "Five states, with a proof checked by machine. The machine was known long before it was proved to be the longest, and the year of the proof is from general knowledge"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "tally-marks",
+     "name": "Marks for how many",
+     "begin_ma": 0.037025,
+     "end_ma": 0.022025,
+     "what": "People in Africa cut rows of notches into bone, one mark for each thing or each day.",
+     "look": "A small bone turns in the hand and notches are cut along it one by one. The notches slide into groups, and beside them the sets asset shows its first form, a few members and no order.",
+     "confidence": "guess",
+     "source": "wiki-timeline",
+     "dispute": "The bones are from Lebombo in southern Africa and Ishango on the Congo side of the Nile lakes. Dates for them differ by many thousands of years between sources. Whether the marks are numbers, a calendar or only a better grip is not known, and claims that Ishango shows primes are doubted."
+    },
+    {
+     "id": "numbers-in-clay",
+     "name": "Numbers in clay",
+     "begin_ma": 0.005425,
+     "end_ma": 0.005025,
+     "what": "Clerks in Sumer and Egypt make signs that stand for numbers themselves.",
+     "look": "A reed presses strokes and rounds into wet clay. Ten small strokes roll together into one larger sign. Tokens, clay tablet and sets stand side by side, and the marks no longer care what is counted.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Which land came first is not settled, and the dates are round."
+    },
+    {
+     "id": "place-value",
+     "name": "Where a sign stands counts",
+     "begin_ma": 0.005025,
+     "end_ma": 0.004025,
+     "what": "In Babylon the same sign comes to mean more when it stands further to the left.",
+     "look": "Two wedges stay the same and slide one column left, and the heap beside them swells sixty times. An empty column is only a gap.",
+     "confidence": "modelled",
+     "source": "mactutor-early",
+     "dispute": "One source puts the start near 3000 BC and another near 2000 BC. There was no sign for an empty column yet."
+    },
+    {
+     "id": "right-triangles",
+     "name": "Right triangles on a tablet",
+     "begin_ma": 0.003825,
+     "end_ma": 0.003825,
+     "what": "A clerk in Babylon lists whole numbers that make right triangles, more than a thousand years before Pythagoras.",
+     "look": "A broken tablet with columns of wedges. Each row lifts off and becomes a triangle with squares on its sides, and the two smaller squares pour into the large one.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The tablet is called Plimpton 322. What it was for is argued over: a list for teaching, for reckoning, or for angles. The year is good to a century or so."
+    },
+    {
+     "id": "egyptian-fractions",
+     "name": "One part in so many",
+     "begin_ma": 0.003675,
+     "end_ma": 0.003675,
+     "what": "Egyptian scribes write every share as a sum of different parts of one, such as a half and an eighth.",
+     "look": "Loaves on a table are cut into halves, then quarters, then eighths, and dealt out fairly. The pieces close up into signs in a row on papyrus.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The date is for the Rhind papyrus, and another source says 1700 BC. The scribe says that he copied an older text, by general knowledge."
+    },
+    {
+     "id": "altar-geometry",
+     "name": "Geometry with ropes",
+     "begin_ma": 0.002825,
+     "end_ma": 0.002625,
+     "what": "Builders of altars in India write down how to square a corner and how to turn one shape into another of the same size.",
+     "look": "Ropes with knots are pulled tight between pegs. A square of bricks is pulled apart and laid again as an oblong, and not one brick is over.",
+     "confidence": "modelled",
+     "source": "mactutor-early",
+     "dispute": "The books are the Sulbasutras of Baudhayana, Manava and Apastamba. Their dates are uncertain by centuries. They state the rule for right triangles, and whether they prove it is argued over."
+    },
+    {
+     "id": "not-a-fraction",
+     "name": "Lengths that are no fraction",
+     "begin_ma": 0.002555,
+     "end_ma": 0.002395,
+     "what": "Greek thinkers find that the diagonal of a square fits no fraction of its side.",
+     "look": "A small step is laid along the side and along the diagonal, and it never comes out even. Smaller squares appear within squares without end. The first proof tree with a supposition in it grows and then breaks.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The find is given to the school of Pythagoras, and the tale of who made it is late. Eudoxus found a way to work with such lengths about 370 BC. Indian altar books already had the length right to five places."
+    },
+    {
+     "id": "counting-rods",
+     "name": "Rods on a board",
+     "begin_ma": 0.002425,
+     "end_ma": 0.002175,
+     "what": "Reckoners in China lay rods in columns, and with them solve several unknowns at once.",
+     "look": "Short rods snap into columns, red for more and black for less. One row is taken from another until a staircase of blanks is left. The linear map appears here for the first time as a table.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The rods are from about the fourth century BC and the book of Nine Chapters from about 150 BC, though both are older than what survives. The colours and which means what are from general knowledge. The method now carries the name of Gauss."
+    },
+    {
+     "id": "greek-proof",
+     "name": "Euclid begins from a few lines",
+     "begin_ma": 0.002325,
+     "end_ma": 0.002325,
+     "what": "Euclid starts from a handful of claims and proves the rest one step at a time.",
+     "look": "Five short lines at the foot of the page. Branches rise from them and join, and each new line rests on those below. The proof tree takes its full form, and the primes asset shows that the list never ends.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "He gathered the work of many before him, and little is known of his life. The year is round."
+    },
+    {
+     "id": "zero-in-mexico",
+     "name": "A shell for nothing",
+     "begin_ma": 0.002275,
+     "end_ma": 0.001726,
+     "what": "People in Mexico and Central America make a sign for zero of their own to count days.",
+     "look": "Dots and bars stand in a column with a small shell where there is nothing. Wheels of days turn beside it, and the column clicks over.",
+     "confidence": "guess",
+     "source": "wiki-timeline",
+     "dispute": "One source has the first sign about 250 BC and gives it to the Olmec. By general knowledge the oldest sure dates on stone are some two centuries later, and the shell is the later Maya form. It was made apart from the zero of India."
+    },
+    {
+     "id": "conics",
+     "name": "Curves cut from a cone",
+     "begin_ma": 0.00225,
+     "end_ma": 0.00225,
+     "what": "Apollonius cuts a cone at different slopes and names the ellipse, the parabola and the hyperbola.",
+     "look": "A flat sheet tips slowly through a cone of thin lines. The edge of the cut is a circle, then an ellipse, then a parabola that never closes.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Others had studied these curves before him. The year is round."
+    },
+    {
+     "id": "tables-of-the-sky",
+     "name": "Tables for the sky",
+     "begin_ma": 0.002175,
+     "end_ma": 0.001527,
+     "what": "To follow the Sun and stars, people make tables that turn angles into lengths, in Greece and then in India.",
+     "look": "A point goes round a circle and its height is drawn out beside it. The function asset gains its form as a wave, first as a row of dots from a table.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Hipparchus is said to have made the first table and it is lost. Ptolemy has chords, and Aryabhata has the half chord, which became the sine."
+    },
+    {
+     "id": "zero-in-india",
+     "name": "Zero becomes a number",
+     "begin_ma": 0.001568,
+     "end_ma": 0.001398,
+     "what": "In India zero gets a place in the row of figures and then rules of its own for adding and taking away.",
+     "look": "A ring drops into the empty column. Then it steps out of the row and stands on the line of numbers, with debts on one side and gains on the other.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "A Jain book of 458 uses places, and Brahmagupta gives the rules in 628. The Bakhshali manuscript has a dot for zero, and dates for it run from the third century to the twelfth. Babylon had a sign for a gap but did not reckon with it."
+    },
+    {
+     "id": "algebra",
+     "name": "A way to find the unknown",
+     "begin_ma": 0.001206,
+     "end_ma": 0.001206,
+     "what": "Al-Khwarizmi in Baghdad sets out how to find an unknown number step by step, whatever the case.",
+     "look": "A square of cloth with an unknown side has strips laid along it. One small corner is missing, and when it is filled in the whole is a square and its side can be read.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "He wrote in words with no signs. Babylon solved such sums far earlier, and Diophantus and Brahmagupta came before him. The word algebra is from his title and the word algorithm from his name."
+    },
+    {
+     "id": "kerala-series",
+     "name": "Sums without end",
+     "begin_ma": 0.000676,
+     "end_ma": 0.000476,
+     "what": "Madhava and his school in Kerala write the sine and pi as sums that go on for ever.",
+     "look": "A straight line, then a bend, then one bend more, and each new term hugs the wave for longer. The function asset shows a curve built from simple pieces.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The work of Madhava is known from what his school wrote later. Newton, Gregory and Leibniz found the same sums some three centuries on. Whether any of it travelled to Europe is not shown."
+    },
+    {
+     "id": "cubics-solved",
+     "name": "A secret about cubes",
+     "begin_ma": 0.000511,
+     "end_ma": 0.000481,
+     "what": "In Italy a rule is found for equations with a cube in them, and Cardano prints it.",
+     "look": "A cube is cut into slabs and blocks as the square was before. Two men write numbers on slips and hide them from each other.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Del Ferro found it first and kept it to himself, Tartaglia found it again, and Cardano printed it after he had promised not to. Omar Khayyam had solved the same equations with curves about 1100. The first year is from general knowledge, and the source puts it in the 1520s."
+    },
+    {
+     "id": "imaginary-numbers",
+     "name": "The root of less than nothing",
+     "begin_ma": 0.000481,
+     "end_ma": 0.000454,
+     "what": "Bombelli reckons with roots of negative numbers and comes back with a true answer.",
+     "look": "The line of numbers has no room for it, so a second line rises across the first. A number turns a quarter round, and after two turns it is negative.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Cardano met them in 1545 and thought them no use. The picture as a plane came only about 1800, by general knowledge."
+    },
+    {
+     "id": "coordinates",
+     "name": "Shapes become equations",
+     "begin_ma": 0.000397,
+     "end_ma": 0.000389,
+     "what": "Fermat and Descartes give each point two numbers, so that a curve can be written as an equation.",
+     "look": "Two thin lines cross and a grid spreads from them. The cone and its curves lie down on the grid, and each turns into one short line of signs. The function asset gains its line and its bowl.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Fermat had it by 1629 and did not print it. Descartes printed his in 1637."
+    },
+    {
+     "id": "chance",
+     "name": "Chance is counted",
+     "begin_ma": 0.000372,
+     "end_ma": 0.000372,
+     "what": "Pascal and Fermat work out in letters how to share the stakes of a game that is stopped early.",
+     "look": "Two dice hang in the air. A tree of every way the game could end opens from them, and the stakes slide to each side by the number of ways. Dice lead on to the distribution.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Cardano had counted dice before them in a book that was printed later, by general knowledge."
+    },
+    {
+     "id": "calculus",
+     "name": "The mathematics of change",
+     "begin_ma": 0.000361,
+     "end_ma": 0.000339,
+     "what": "Newton and Leibniz each find how to get a speed from a path and a path from a speed.",
+     "look": "Two dots on a curve slide together, and the line between them settles into one that touches. The tangent vector takes its first form, a small step and then an arrow. Under the curve thin strips fill in.",
+     "confidence": "modelled",
+     "source": "openstax-derivative",
+     "dispute": "Newton had it first and Leibniz printed first, and the signs we use are his. They fought over it, and it is now held that each found it alone. Barrow, Fermat, Cavalieri and Gregory came close, and Kerala had parts of it."
+    },
+    {
+     "id": "seven-bridges",
+     "name": "Seven bridges",
+     "begin_ma": 0.00029,
+     "end_ma": 0.00029,
+     "what": "Euler shows that no walk can cross each bridge of Königsberg once, because only the links matter.",
+     "look": "A town with a river and seven bridges. The land shrinks to four dots and the bridges to lines, and the town fades. The graph asset appears here for the first time.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The source sets it in the 1730s and the year is the usual one. Euler drew no dots and lines, and that picture came later, by general knowledge."
+    },
+    {
+     "id": "heat-as-waves",
+     "name": "Any shape is a sum of waves",
+     "begin_ma": 0.000219,
+     "end_ma": 0.000204,
+     "what": "Fourier studies how heat spreads and finds that almost any shape can be built from plain waves.",
+     "look": "A bar is hot at one end. Its jagged line of heat falls apart into waves, and the short ones die first. The wave asset gains the form of a sum, with a row of its parts beside it.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "He read his paper in 1807, and the judges had doubts. His book is from 1822, by general knowledge. Which shapes it works for took a century to settle."
+    },
+    {
+     "id": "other-geometries",
+     "name": "More than one geometry",
+     "begin_ma": 0.000197,
+     "end_ma": 0.000194,
+     "what": "Lobachevsky and Bolyai each find a geometry in which many lines through a point never meet a given line.",
+     "look": "A flat grid bends into a saddle. Two lines that ran side by side drift apart, and a triangle grows thin at its corners.",
+     "confidence": "guess",
+     "source": null,
+     "dispute": "The years are those of the first printings and come from general knowledge, as no source was opened. Gauss said that he had it before and had kept quiet. Omar Khayyam and al-Tusi had tried to prove that it could not be so."
+    },
+    {
+     "id": "groups",
+     "name": "Symmetry becomes a thing",
+     "begin_ma": 0.000195,
+     "end_ma": 0.000172,
+     "what": "Galois looks at how the roots of an equation can be swapped, and sees why some have no formula.",
+     "look": "Five dots change places in every way there is. The swaps gather into a table, and the same table fits the turns of a solid with twenty faces. The symmetry group appears here.",
+     "confidence": "measured",
+     "source": "mactutor-groups",
+     "dispute": "Galois wrote in 1831, died the next year at twenty, and was printed in 1846. Ruffini and Abel had already shown that there is no formula for the fifth power. Cayley said what a group is in 1854."
+    },
+    {
+     "id": "manifolds",
+     "name": "Space with any number of ways to go",
+     "begin_ma": 0.000172,
+     "end_ma": 0.000158,
+     "what": "Riemann describes curved spaces from the inside, with as many dimensions as you like.",
+     "look": "A ball of thin lines is seen from outside, then the view drops onto it and it is flat all round. Charts slide over it and overlap. The manifold appears here, with the arrows of a tangent plane at one point.",
+     "confidence": "measured",
+     "source": "sep-sets",
+     "dispute": "He gave the talk in 1854, and it was printed in 1868 after his death. Gauss had done the same for surfaces."
+    },
+    {
+     "id": "field-equations",
+     "name": "Light in a few lines",
+     "begin_ma": 0.000161,
+     "end_ma": 0.000142,
+     "what": "Maxwell writes electricity and magnetism as one set of equations, and light falls out of them.",
+     "look": "Arrows fill all of space. Where one kind curls the other grows, and the ripple runs off as light. Twenty lines of signs fold up into four, and the tangent vector takes its last form, a field of arrows.",
+     "confidence": "modelled",
+     "source": "wiki-mathphys",
+     "dispute": "The source gives the work and not the years, which are from general knowledge. The four short lines with arrows are by Heaviside, and by Hertz and Gibbs in their own ways, about twenty years after Maxwell."
+    },
+    {
+     "id": "sizes-of-infinity",
+     "name": "Some infinities are larger",
+     "begin_ma": 0.000152,
+     "end_ma": 0.000134,
+     "what": "Cantor proves that no list, even an endless one, can hold all the points of a line.",
+     "look": "An endless list of rows of noughts and ones. A mark runs down the slant and flips each one it meets, and the new row is in no place on the list. The sets asset gains its last form.",
+     "confidence": "measured",
+     "source": "sep-sets",
+     "dispute": "The first proof was printed in 1874 and the one with the slant in 1892. Dedekind helped by letter and got little credit for it. Kronecker would not accept such sets."
+    },
+    {
+     "id": "for-all-there-is",
+     "name": "Signs for all and some",
+     "begin_ma": 0.000147,
+     "end_ma": 0.000147,
+     "what": "Frege makes signs for all and for some, so that a whole proof can be written with nothing left out.",
+     "look": "A plain sentence comes apart. A sign that means every and a sign that means one slide in front, and when they swap the meaning changes. The quantifiers appear here.",
+     "confidence": "modelled",
+     "source": "sep-quantifiers",
+     "dispute": "By general knowledge Peirce and Mitchell in America found the same a few years later on their own, and the signs now in use come from Peirce and Peano. Aristotle had a logic of all and some long before."
+    },
+    {
+     "id": "paradox",
+     "name": "A hole in the ground",
+     "begin_ma": 0.000124,
+     "end_ma": 0.000118,
+     "what": "Russell asks whether the set of all sets that are not in themselves is in itself, and there is no answer.",
+     "look": "A box is put into itself and at once must come out, over and over. The boxes on the page tremble, and then new rules are written under them and they stand still.",
+     "confidence": "measured",
+     "source": "sep-sets",
+     "dispute": "Zermelo had found it on his own. He printed rules in 1908 that keep it out. Burali-Forti and Cantor had met others like it."
+    },
+    {
+     "id": "space-and-time",
+     "name": "Gravity becomes geometry",
+     "begin_ma": 0.000118,
+     "end_ma": 0.000111,
+     "what": "Minkowski makes space and time into one geometry, and Einstein bends it to explain gravity.",
+     "look": "The grid is stretched by a heavy ball, and a small one runs as straight as it can and still goes round. On the laws cube the corner for the speed of light is lit and then the corner for gravity.",
+     "confidence": "modelled",
+     "source": "sep-symmetry",
+     "dispute": "Einstein had help with the mathematics from Grossmann, and Hilbert reached the equations at almost the same time, by general knowledge. Ricci and Levi-Civita had made the tools."
+    },
+    {
+     "id": "noether",
+     "name": "What never changes and why",
+     "begin_ma": 0.000108,
+     "end_ma": 0.000108,
+     "what": "Emmy Noether proves that each smooth symmetry of the laws of motion keeps one amount the same for ever.",
+     "look": "A swing is moved to another day, another place and another heading, and nothing about it changes. Beside each shift a level lights and stays still: energy, push and spin. A symmetry group and a pendulum are joined by one line.",
+     "confidence": "measured",
+     "source": "sep-symmetry",
+     "dispute": "It is two theorems, and the second is about symmetries that differ from place to place. She worked for years in Göttingen without pay, by general knowledge."
+    },
+    {
+     "id": "quantum-spaces",
+     "name": "Atoms as arrows in a vast space",
+     "begin_ma": 0.000101,
+     "end_ma": 9.4e-05,
+     "what": "The state of an atom turns out to be an arrow in a space of endless dimensions, and what we measure is a linear map.",
+     "look": "A linear map stretches an arrow, and only on a few lines does it keep its heading. Those lines light up as the levels of an atom. A path sum fans out beside it, and the corner of the laws cube for the quantum is lit.",
+     "confidence": "modelled",
+     "source": "wiki-mathphys",
+     "dispute": "The source names the people and the book of von Neumann without years, which are from general knowledge. Hilbert, Schmidt and Riesz had made the space earlier for other ends. The sum over paths is by Feynman and from the 1940s."
+    },
+    {
+     "id": "incompleteness",
+     "name": "Truths with no proof",
+     "begin_ma": 9.5e-05,
+     "end_ma": 9.5e-05,
+     "what": "Gödel shows that any sound set of rules rich enough for arithmetic leaves some true claims unproved.",
+     "look": "A proof tree grows and grows and one leaf stays out of reach. A new rule is added at the root, the leaf is caught, and another appears further off.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "It does not say that nothing can be known, or that minds beat machines, though both have been drawn from it."
+    },
+    {
+     "id": "computability",
+     "name": "What a machine can do",
+     "begin_ma": 9e-05,
+     "end_ma": 9e-05,
+     "what": "Turing imagines a machine with a tape and a few rules, and shows that no machine can answer every question.",
+     "look": "A head moves along a tape of squares, reads, writes and steps. A second machine reads the first from its own tape. The Turing machine appears here.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Church got there a little earlier with another method, and Post had much the same machine on his own, by general knowledge."
+    },
+    {
+     "id": "information",
+     "name": "A measure for news",
+     "begin_ma": 7.8e-05,
+     "end_ma": 7.7e-05,
+     "what": "Shannon measures information by how much it surprises you, and finds how much a noisy line can carry.",
+     "look": "A stream of dots and dashes runs through a hiss. Common letters shrink to short marks and rare ones to long, and the distribution of the letters stands beside them.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "The source says 1949, which is the year of the book. The paper is from 1948, by general knowledge."
+    },
+    {
+     "id": "gauge-fields",
+     "name": "Forces from symmetry",
+     "begin_ma": 7.2e-05,
+     "end_ma": 5.1e-05,
+     "what": "Yang and Mills build forces from a symmetry that may differ at every place, and mathematicians find that they know the shape.",
+     "look": "A small dial stands at each point of a surface. Carried round a loop, the dial comes back turned, and that turn is the force. Symmetry group and manifold join into one picture for the first time.",
+     "confidence": "modelled",
+     "source": "sep-symmetry",
+     "dispute": "Weyl had the idea in 1918 and 1929. A pattern of this kind foretold a particle in 1962. That gauge fields are the bundles of the mathematicians was written up by Wu and Yang in 1975, and for this only the title of a page was seen."
+    },
+    {
+     "id": "chaos",
+     "name": "Rules that cannot be foretold",
+     "begin_ma": 6.3e-05,
+     "end_ma": 6.3e-05,
+     "what": "Lorenz finds three short equations for weather whose answers part from any near start.",
+     "look": "Two dots begin almost at one place and ride together, then one goes left and the other right. The path fills two wings. The attractor appears here.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Poincaré had seen the same in the paths of three bodies long before. Ellen Fetter and Margaret Hamilton ran the work on the computer and were only thanked. Both are from general knowledge."
+    },
+    {
+     "id": "four-colours",
+     "name": "A proof too long to read",
+     "begin_ma": 5e-05,
+     "end_ma": 5e-05,
+     "what": "Appel and Haken prove by computer that four colours are enough for any flat map.",
+     "look": "A map of many lands is filled with four colours and no two neighbours match. The map turns into a graph. Behind it the proof tree has a branch with far too many leaves to read, and a machine ticks them off.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "Many did not take it as a proof because no one could read it all. It was checked again by a proof assistant about 2005, by general knowledge."
+    },
+    {
+     "id": "fermat",
+     "name": "Three hundred and fifty years on",
+     "begin_ma": 3.2e-05,
+     "end_ma": 3.2e-05,
+     "what": "Andrew Wiles proves what Fermat wrote in a margin, by way of curves that he never saw.",
+     "look": "A note in a margin. Two far islands on the page, one of curves and one of symmetries, are joined by a bridge, and the old note lights up at its end.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "A gap was found in 1993 and closed with Richard Taylor. Taniyama, Shimura, Frey, Serre and Ribet had shown the way, by general knowledge. Few think that Fermat had a proof."
+    },
+    {
+     "id": "poincare-solved",
+     "name": "When a space is a ball",
+     "begin_ma": 2.3e-05,
+     "end_ma": 2.3e-05,
+     "what": "Perelman proves that a closed space where every loop can be drawn in must be a ball of three dimensions.",
+     "look": "A lumpy space smooths itself as heat smooths a bar, and where a neck grows thin it is cut and capped. At the end there is a ball, and a loop of thread slides off it. The manifold shows its last form.",
+     "confidence": "modelled",
+     "source": "wiki-timeline",
+     "dispute": "He posted it online in 2002 and 2003 and turned down the prizes. He built on the work of Hamilton, and others spent years filling in the steps. All of this but the year is from general knowledge."
+    },
+    {
+     "id": "proof-assistants",
+     "name": "Proofs that a machine can check",
+     "begin_ma": 9e-06,
+     "end_ma": 5e-06,
+     "what": "Mathematicians write proofs in a language that a computer checks, and pile them up in a shared library.",
+     "look": "Proof trees fold into single lines and stand on one another like shelves. From the end of 2020 to the end of 2021 the shelf grows from 44,038 theorems to 72,847.",
+     "confidence": "measured",
+     "source": "mathlib-2021",
+     "dispute": "The counts are for mathlib, one library of many. The first year is that of the library and is from general knowledge. Mizar, Coq and Isabelle are decades older."
+    },
+    {
+     "id": "machines-find-proofs",
+     "name": "Machines look for proofs",
+     "begin_ma": 2e-06,
+     "end_ma": 0.0,
+     "what": "Computer programs begin to solve hard problems and to find some proofs that nobody had.",
+     "look": "A neural network throws out guesses as branches. A checker prunes them, and now and then one branch reaches the top and turns to ink. Neural network and proof tree share the page.",
+     "confidence": "guess",
+     "source": "deepmind-2024",
+     "dispute": "Only titles were seen for this. In 2024 a program was said to reach the silver level at a contest for school pupils, and in May 2026 one was said to disprove an old guess in geometry. Which finds are new, which have been checked, and how much people did, is being argued over now."
+    }
+   ]
+  }
+ },
+ "meetings": [
+  {
+   "id": "accounts-to-numbers",
+   "ma_begin": 0.005425,
+   "ma_end": 0.005025,
+   "from": "history/writing-mesopotamia",
+   "to": "mathematics/numbers-in-clay",
+   "say": "Taxes, stores and trade needed signs for how many.",
+   "how": "Goods pass through a gate and come out as marks. On one side jars are carried into a store, on the other each jar leaves one stroke in the clay.",
+   "source": "mactutor-early",
+   "confidence": "modelled",
+   "dispute": "The source says that the first use was for financial records. How the signs came from older clay tokens is argued over."
+  },
+  {
+   "id": "sky-to-tables",
+   "ma_begin": 0.002175,
+   "ma_end": 0.001527,
+   "from": "solar-system/settled",
+   "to": "mathematics/tables-of-the-sky",
+   "say": "The steady rounds of the sky were the first thing that people could work out ahead of time.",
+   "how": "The planets pass on a pattern that repeats. A dot goes round in the sky and the same dot goes round a circle on the page, with its height in a table.",
+   "source": "wiki-timeline",
+   "confidence": "modelled",
+   "dispute": "Stars were also read for omens and for calendars, and the sums served all three."
+  },
+  {
+   "id": "figures-travel",
+   "ma_begin": 0.001398,
+   "ma_end": 0.000824,
+   "from": "mathematics/zero-in-india",
+   "to": "history/zero",
+   "say": "The ten figures of India pass to Baghdad and from there to the markets of Europe.",
+   "how": "Ten small signs move along the trade routes. In India a ring drops into a column, in Baghdad a book is copied in 773, and in Italy a merchant puts away the counting board.",
+   "source": "wiki-timeline",
+   "confidence": "modelled",
+   "dispute": "The signs changed shape on the way. Fibonacci wrote his book for reckoners in 1202, and the old numerals stayed in use for centuries more."
+  },
+  {
+   "id": "conics-to-orbits",
+   "ma_begin": 0.000417,
+   "ma_end": 0.000339,
+   "from": "mathematics/conics",
+   "to": "solar-system/settled",
+   "say": "The ellipse waited eighteen centuries on the page and then turned out to be the path of the planets.",
+   "how": "The curve cut from a cone lifts off the page and drops over the path of Mars, and it fits. The planet speeds up as it comes near the Sun.",
+   "source": "wiki-mathphys",
+   "confidence": "modelled",
+   "dispute": "The planets do not change. What changes is that we can say where they go. The first year is that of the book by Kepler, by general knowledge."
+  },
+  {
+   "id": "calculus-to-motion",
+   "ma_begin": 0.000361,
+   "ma_end": 0.000339,
+   "from": "mathematics/calculus",
+   "to": "moon/distance",
+   "say": "With calculus one rule covers a falling stone and the Moon going round.",
+   "how": "A stone is thrown harder and harder until it falls all the way round. The arrow at each point turns a little, and the turns add up to the path of the Moon.",
+   "source": "wiki-mathphys",
+   "confidence": "modelled",
+   "dispute": "Newton had calculus early, but he wrote the book of 1687 mostly in the old way, with drawings. The tie to the Moon is from general knowledge."
+  },
+  {
+   "id": "chance-to-lives",
+   "ma_begin": 0.000333,
+   "ma_end": 0.000333,
+   "from": "mathematics/chance",
+   "to": "history/population",
+   "say": "The sums made for dice are turned on births and deaths, and give the worth of a pension.",
+   "how": "Dots that stand for people go out one by one along a row of years. The heap that is left has the same kind of shape as a heap of throws.",
+   "source": "wiki-timeline",
+   "confidence": "modelled",
+   "dispute": "The table is by Halley, and the source gives the 1690s. Graunt had counted deaths in London thirty years before. The exact year and the pensions are from general knowledge."
+  },
+  {
+   "id": "waves-to-heat",
+   "ma_begin": 0.000219,
+   "ma_end": 0.000204,
+   "from": "mathematics/heat-as-waves",
+   "to": "earth/magma-ocean",
+   "say": "The sum made for a hot bar also tells how fast a hot planet grows a crust.",
+   "how": "Heat passes out through the rock. On one side short waves in a bar die away, on the other a dark skin thickens on a sea of lava.",
+   "source": "wiki-mathphys",
+   "confidence": "modelled",
+   "dispute": "The source says that Fourier made his sums to solve the flow of heat. The step to the Earth is from general knowledge. Kelvin took it and got an Earth far too young, as he did not know that rock inside can move and makes heat."
+  },
+  {
+   "id": "riemann-to-gravity",
+   "ma_begin": 0.000172,
+   "ma_end": 0.000111,
+   "from": "mathematics/manifolds",
+   "to": "universe/size",
+   "say": "Curved space was pure mathematics for sixty years, and then it was what gravity is made of.",
+   "how": "The charts slide off the ball and lie over space itself. A grid bends round a star, and then the whole grid is seen to stretch.",
+   "source": "wiki-mathphys",
+   "confidence": "modelled",
+   "dispute": "That the universe grows was worked out after 1915, by Friedmann and Lemaître, by general knowledge. Riemann had himself asked whether real space is curved."
+  },
+  {
+   "id": "spaces-to-atoms",
+   "ma_begin": 0.000101,
+   "ma_end": 9.4e-05,
+   "from": "mathematics/quantum-spaces",
+   "to": "universe/first-atoms",
+   "say": "The space that Hilbert made for equations turns out to be where atoms live.",
+   "how": "A map with a few lines that keep their heading is laid over a glowing gas. Each line gives one colour of light, and the same colours come from the first atoms.",
+   "source": "wiki-mathphys",
+   "confidence": "modelled",
+   "dispute": "The first atoms formed long before anyone could say how. Whether the space is real or only a way to reckon is still argued over."
+  },
+  {
+   "id": "logic-to-minds",
+   "ma_begin": 9e-05,
+   "ma_end": 8.3e-05,
+   "from": "mathematics/computability",
+   "to": "mind/machines-that-learn",
+   "say": "Logic shows that simple switches joined together can work out anything that a machine can.",
+   "how": "A row of small units goes on and off. On one side they are the steps of a proof, on the other they are drawn as nerve cells, and they are the same row.",
+   "source": "wiki-ann",
+   "confidence": "modelled",
+   "dispute": "The bridge is the paper of McCulloch and Pitts from 1943. Real nerve cells do a good deal more than switch."
+  },
+  {
+   "id": "groups-to-particles",
+   "ma_begin": 8.7e-05,
+   "ma_end": 6.4e-05,
+   "from": "mathematics/groups",
+   "to": "mathematics/gauge-fields",
+   "say": "The tables that Galois drew for equations now sort the particles of the world.",
+   "how": "Particles stand at the corners of a pattern with one corner empty. The pattern turns and keeps its shape, and the missing particle is looked for and found.",
+   "source": "sep-symmetry",
+   "confidence": "measured",
+   "dispute": "Wigner tied particles to groups in 1939. The pattern foretold the Omega in 1962, and it was seen two years later, by general knowledge."
+  },
+  {
+   "id": "information-to-network",
+   "ma_begin": 7.8e-05,
+   "ma_end": 2.1e-05,
+   "from": "mathematics/information",
+   "to": "history/internet",
+   "say": "A measure of information made it possible to send words, sound and pictures down one line without loss.",
+   "how": "A letter, a song and a face each fall apart into noughts and ones and run down the same bright line. A few are lost on the way and are filled in again.",
+   "source": "wiki-timeline",
+   "confidence": "modelled",
+   "dispute": "The source gives the theory and not the use. That networks and phones rest on it is from general knowledge, and they needed much else."
+  },
+  {
+   "id": "weather-to-chaos",
+   "ma_begin": 6.3e-05,
+   "ma_end": 6.3e-05,
+   "from": "earth/surfaceTemperature",
+   "to": "mathematics/chaos",
+   "say": "Trying to foretell the weather brought a new kind of mathematics.",
+   "how": "Warm air rises and cool air sinks in a roll. The roll becomes three numbers, and the three numbers draw two wings.",
+   "source": "wiki-timeline",
+   "confidence": "modelled",
+   "dispute": "The equations are for a very plain roll of air and not for real weather."
+  },
+  {
+   "id": "home-computers-to-primes",
+   "ma_begin": 3e-05,
+   "ma_end": 8e-06,
+   "from": "history/internet",
+   "to": "mathematics/largest_prime",
+   "say": "Thousands of people lend their home computers to the search for the next great prime.",
+   "how": "Small lights in houses all over the world each take a share of the numbers. Most go dark again, and once in a few years one flashes.",
+   "source": "t5k-by-year",
+   "confidence": "modelled",
+   "dispute": "The source shows records from ordinary home machines. That they were lent by many people over the internet is from general knowledge."
+  }
+ ]
+}

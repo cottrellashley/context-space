@@ -1,0 +1,2377 @@
+{
+ "about": "The eye, the ear, the nerve cell, the brain, the person and the voice. Dates of life and of the first people come from the repository's own data, whose sources keep the reading they had there. No source here is a search snippet any more. Papers and news pages were read through a tool that takes the text out of a page and answers questions about it, some long papers only in their first 100,000 characters, so check a figure against its paper before it is put in front of a reader. OpenStax books and one eLife paper were read as the publisher's own files on GitHub, by searching them and not from end to end. The table of skulls is a copy that does not name who gathered it. Most sizes, all complexities and the length of most turns are our choices. What is weak: the first eyes and ears have no date of their own, the brain of the first apes was not found in any source opened, and the grown, the older and the sociable person rest on general knowledge and stay guesses. Some triggers wait for moments of the story of mind that are not published yet, and their of is null until then.",
+ "sources": {
+  "anthwal-2020": {
+   "cite": "Anthwal N. et al., 2020, Transient role of the middle ear as a lower jaw support across mammals, eLife 9, e57860",
+   "url": "https://elifesciences.org/articles/57860",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "boe-2019": {
+   "cite": "Boe L.-J. et al., 2019, Which way to the dawn of speech?: Reanalyzing half a century of debates and data in light of speech science, Science Advances 5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7000245",
+   "licence": null,
+   "read": "full"
+  },
+  "budd-2015": {
+   "cite": "Budd G.E., 2015, Early animal evolution and the origins of nervous systems, Philosophical Transactions of the Royal Society B 370",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650121",
+   "licence": null,
+   "read": "full"
+  },
+  "daley-2018": {
+   "cite": "Daley A.C. et al., 2018, Early fossil record of Euarthropoda and the Cambrian Explosion, PNAS 115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003487",
+   "licence": null,
+   "read": "full"
+  },
+  "figueroa-2023": {
+   "cite": "EurekAlert, 2023, on the brain of a fossil fish (reports Figueroa R. et al., 2023, Exceptional fossil preservation and evolution of the ray-finned fish brain, Nature)",
+   "url": "https://www.eurekalert.org/news-releases/978069",
+   "licence": null,
+   "read": "full"
+  },
+  "gonzales-2015": {
+   "cite": "Science News, 2015, on the brain of the fossil monkey Victoriapithecus (reports Gonzales L.A. et al., 2015, Cerebral complexity preceded enlarged brain size and reduced olfactory bulbs in Old World monkeys, Nature Communications 6)",
+   "url": "https://www.sciencenews.org/?p=18392",
+   "licence": null,
+   "read": "full"
+  },
+  "griffith-2026": {
+   "cite": "EurekAlert, 2026, on a hand stencil at Liang Metanduno, Sulawesi (reports a paper in Nature, doi 10.1038/s41586-025-09968-y)",
+   "url": "https://www.eurekalert.org/news-releases/1112900",
+   "licence": null,
+   "read": "full"
+  },
+  "long-2025": {
+   "cite": "Long J.A. et al., 2025, Earliest amniote tracks recalibrate the timeline of tetrapod evolution, Nature 641",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119326/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "manley-2012": {
+   "cite": "Manley G.A., 2012, Evolutionary paths to mammalian cochleae, JARO 13, 733-743",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3505590",
+   "licence": null,
+   "read": "full"
+  },
+  "miyagawa-2025": {
+   "cite": "EurekAlert, 2025, on when language began (reports Miyagawa S. et al., 2025, Linguistic capacity was present in the Homo sapiens population 135 thousand years ago, Frontiers in Psychology)",
+   "url": "https://www.eurekalert.org/news-releases/1077363",
+   "licence": null,
+   "read": "full"
+  },
+  "neubauer-2018": {
+   "cite": "Neubauer S., Hublin J.-J. & Gunz P., 2018, The evolution of modern human brain shape, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5783678",
+   "licence": null,
+   "read": "full"
+  },
+  "nhm-2022": {
+   "cite": "Natural History Museum, London, 2022, Earliest known mammal is identified using fossil tooth records (reports Cabreira S.F. et al., 2022, Journal of Anatomy)",
+   "url": "https://www.nhm.ac.uk/press-office/press-releases/earliest-known-mammal-is-identified-using-fossil-tooth-records.html",
+   "licence": null,
+   "read": "full"
+  },
+  "nilsson-2009": {
+   "cite": "Nilsson D.-E., 2009, The evolution of eyes and visually guided behaviour, Philosophical Transactions of the Royal Society B 364",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2781862",
+   "licence": null,
+   "read": "full"
+  },
+  "oconnell-2018": {
+   "cite": "O'Connell J.F. et al., 2018, When did Homo sapiens first reach Southeast Asia and Sahul?, PNAS 115, 8482-8490",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6112744",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-balance": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, Balance: A Sense of Where You Are",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00005/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-eye": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, An Overview of the Visual System",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00088/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-hearing": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, How Does Acoustic Information Enter the Brain?",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00003/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-history-1": {
+   "cite": "OpenStax, World History Volume 1, section 2.3, The Neolithic Revolution",
+   "url": "https://openstax.org/books/world-history-volume-1/pages/2-3-the-neolithic-revolution",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-homo": {
+   "cite": "OpenStax, Introduction to Anthropology, Defining the Genus Homo, and Tools and Brains (m00033)",
+   "url": "https://github.com/openstax/osbooks-introduction-anthropology/blob/main/modules/m00032/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-infant": {
+   "cite": "OpenStax, Lifespan Development, Physical Development in Infants and Toddlers",
+   "url": "https://github.com/openstax/osbooks-lifespan-development/blob/main/modules/m00028/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "openstax-language": {
+   "cite": "OpenStax, Introduction to Anthropology, The Emergence and Development of Language",
+   "url": "https://github.com/openstax/osbooks-introduction-anthropology/blob/main/modules/m00037/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-larynx": {
+   "cite": "OpenStax, Anatomy and Physiology 2e, Organs and Structures of the Respiratory System",
+   "url": "https://github.com/openstax/osbooks-anatomy-physiology/blob/main/modules/m46548/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-memory": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, Synaptic Mechanisms of Long-Term Memory",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00064/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-neuroscience": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, Building a Nervous System, and Organization of the Nervous System (m00022)",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00021/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-signals": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, Neural Communication (m00012), and Mechanisms of Neural Signaling (m00015)",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00015/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-sounds": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, Acoustic Cues and Signals",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00002/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "pallasdies-2019": {
+   "cite": "Pallasdies F. et al., 2019, From single neurons to behavior in the jellyfish Aurelia aurita, eLife 8, e50084",
+   "url": "https://elifesciences.org/articles/50084",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "richter-2017": {
+   "cite": "Richter D. et al., 2017, The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age, Nature",
+   "url": "https://openresearch-repository.anu.edu.au/handle/1885/138054",
+   "licence": null,
+   "read": "abstract"
+  },
+  "rowe-2011": {
+   "cite": "Rowe T.B., Macrini T.E. & Luo Z.-X., 2011, Fossil evidence on origin of the mammalian brain, Science 332, 955-957",
+   "url": "https://www.jsg.utexas.edu/rowe/files/072b_Rowe-et-al-Brains5.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "schoenemann-2017": {
+   "cite": "Schoenemann B., Parnaste H. & Clarkson E.N.K., 2017, Structure and function of a compound eye, more than half a billion years old, PNAS 114, 13489-13494",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754809",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "full"
+  },
+  "sehasseh-2021": {
+   "cite": "Sehasseh E.M. et al., 2021, Early Middle Stone Age personal ornaments from Bizmoune Cave, Essaouira, Morocco, Science Advances 7, eabi8620",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457661",
+   "licence": "CC BY-NC 4.0",
+   "read": "full"
+  },
+  "skull-table": {
+   "cite": "Human brain evolution, a table of 987 fossil and recent skulls with the brain volume, the age and the first source of each. Read as a copy in the datasci-langmind-datasets repository, which does not name who gathered it",
+   "url": "https://github.com/kschuler/datasci-langmind-datasets/tree/main/human-brain-evolution",
+   "licence": null,
+   "read": "dataset"
+  },
+  "stephens-2019": {
+   "cite": "Stephens L. et al., 2019, Archaeological assessment reveals Earth's early transformation through land use, Science 365. Read as packages/assets/src/history/data/ways.json",
+   "url": "https://doi.org/10.1126/science.aax1192",
+   "licence": "CC0",
+   "read": "dataset"
+  },
+  "stevens-2013": {
+   "cite": "Stevens N.J. et al., 2013, Palaeontological evidence for an Oligocene divergence between Old World monkeys and apes, Nature",
+   "url": "https://people.ohio.edu/oconnorp/PDFs/Stevens%20et%20al%202013%20Paleontological%20evidence%20for%20an%20Oligocene%20divergence.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "strausfeld-2022": {
+   "cite": "EurekAlert, 2022, on the brain of Cardiodictyon (reports Strausfeld N.J. et al., 2022, The Lower Cambrian lobopodian Cardiodictyon resolves the origin of euarthropod brains, Science)",
+   "url": "https://www.eurekalert.org/news-releases/971620",
+   "licence": null,
+   "read": "full"
+  },
+  "usgs-2023": {
+   "cite": "US Geological Survey, 5 October 2023, Study confirms age of oldest fossil human footprints in North America (reports a paper in Science)",
+   "url": "https://www.usgs.gov/news/national-news-release/study-confirms-age-oldest-fossil-human-footprints-north-america",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-haikouichthys": {
+   "cite": "Wikipedia, Haikouichthys",
+   "url": "https://en.wikipedia.org/wiki/Haikouichthys",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-uruk": {
+   "cite": "Wikipedia, Uruk",
+   "url": "https://en.wikipedia.org/wiki/Uruk",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  }
+ },
+ "assets": {
+  "eye": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "patch",
+     "name": "A patch that feels light",
+     "say": "First a few cells only tell light from dark.",
+     "from": 600000000,
+     "to": 565000000,
+     "turn": 20000000,
+     "form": "patch",
+     "look": "A flat dark spot on soft skin. A shadow passes and the whole animal shrinks back.",
+     "trigger": {
+      "say": "Animals begin, by the clock in genes.",
+      "kind": "event",
+      "of": "life/first-animals"
+     },
+     "matters": [
+      "A dark spot",
+      "It feels a shadow"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "Light above a level sets the cell off.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pass a shadow over it",
+     "place": {
+      "size": 0.0001,
+      "complexity": 0.3,
+      "region": "philosophy"
+     },
+     "source": [
+      "nilsson-2009"
+     ],
+     "sure": "guess",
+     "dispute": "The order of the stages is well argued. No fossil gives a date for this one."
+    },
+    {
+     "id": "cup",
+     "name": "A cup that knows where",
+     "say": "The patch sinks into a cup, and its walls tell where light comes from.",
+     "from": 565000000,
+     "to": 538800000,
+     "turn": 10000000,
+     "form": "cup",
+     "look": "The dark spot dents inwards. Light from the left falls on the right wall, and the animal turns towards it.",
+     "trigger": {
+      "say": "Soft animals spread over the sea floor and begin to move across it.",
+      "kind": "event",
+      "of": "life/ediacaran"
+     },
+     "matters": [
+      "A dent in the skin",
+      "One wall lit, one in shade"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "The deeper the cup, the narrower the view of each cell.",
+       "how": "exact"
+      },
+      {
+       "law": "selection",
+       "say": "Each small deepening helps a little.",
+       "how": "step"
+      }
+     ],
+     "hand": "Deepen the cup",
+     "place": {
+      "size": 0.0005,
+      "complexity": 0.4,
+      "region": "philosophy"
+     },
+     "source": [
+      "nilsson-2009",
+      "budd-2015"
+     ],
+     "sure": "guess",
+     "dispute": "The first agreed trails on the sea floor are about 560 million years old. That eyes with cups belong to the same time is our guess."
+    },
+    {
+     "id": "lens",
+     "name": "An eye that sees shapes",
+     "say": "With a lens, or many small ones, animals see each other.",
+     "from": 538800000,
+     "to": 390000000,
+     "turn": 21800000,
+     "form": "lensed",
+     "look": "Two sorts appear. One is a ball with one lens. The other is a dome of many small windows, about a hundred at first and then many more, packed close. Both follow whatever moves.",
+     "trigger": {
+      "say": "Animals hunt and are hunted in the open.",
+      "kind": "event",
+      "of": "life/cambrian"
+     },
+     "matters": [
+      "A shining lens",
+      "It follows you"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "A lens bends the light to one point for each point outside.",
+       "how": "exact",
+       "numbers": {
+        "windows_in_oldest_eye": 100,
+        "angle_between_windows_degrees": 10
+       }
+      },
+      {
+       "law": "feedback",
+       "say": "The eye turns until what it wants is in the middle.",
+       "how": "step"
+      }
+     ],
+     "hand": "Move, and it follows",
+     "place": {
+      "size": 0.005,
+      "complexity": 0.6,
+      "region": "philosophy"
+     },
+     "source": [
+      "schoenemann-2017",
+      "daley-2018",
+      "nilsson-2009"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest eye kept in rock belongs to a trilobite a little older than 520 million years. It had few windows and saw movement better than shape. When the first lens formed is not known."
+    },
+    {
+     "id": "land-eye",
+     "name": "An eye for the air",
+     "say": "Out of the water the clear front of the eye does most of the bending.",
+     "from": 390000000,
+     "to": 0,
+     "turn": 35000000,
+     "form": "camera-eye",
+     "look": "A wet ball with lids. It blinks. The coloured ring closes in the light and opens in the dark, and the lens thickens for what is near.",
+     "trigger": {
+      "say": "Animals with four legs live on land.",
+      "kind": "event",
+      "of": "life/four-legs"
+     },
+     "matters": [
+      "The dark round in a coloured ring",
+      "It blinks",
+      "It follows you"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "Air to eye bends light far more than water to eye.",
+       "how": "exact"
+      },
+      {
+       "law": "feedback",
+       "say": "The ring narrows until the light inside is right.",
+       "how": "step"
+      }
+     ],
+     "hand": "Shine a light in it",
+     "place": {
+      "size": 0.024,
+      "complexity": 0.7,
+      "region": "philosophy"
+     },
+     "source": [
+      "long-2025",
+      "nilsson-2009",
+      "openstax-eye"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is that of four legs on land. How the eye changed then is worked out from living animals. The size is a person's, from general knowledge."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "light-dark",
+      "name": "Light or dark",
+      "say": "One cell tells light from dark and nothing more.",
+      "from": 0,
+      "to": 0.25,
+      "turn": 0,
+      "form": "spot",
+      "look": "The view is one even grey that brightens and dims.",
+      "trigger": {
+       "say": "Light falls on it.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "One grey for everything"
+      ],
+      "physics": [
+       {
+        "law": "switch",
+        "say": "It answers above a level.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Cover it",
+      "place": {
+       "size": 0.0001,
+       "complexity": 0.3,
+       "region": "philosophy"
+      },
+      "source": [
+       "nilsson-2009"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "which-way",
+      "name": "Which way",
+      "say": "Shade on one side tells which way the light lies.",
+      "from": 0.25,
+      "to": 0.5,
+      "turn": 0.1,
+      "form": "cup",
+      "look": "The view is a few soft blocks of light and dark.",
+      "trigger": {
+       "say": "A dark wall grows on one side.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Bright side, dark side"
+      ],
+      "physics": [
+       {
+        "law": "optics",
+        "say": "The wall cuts off part of the light.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Deepen the cup",
+      "place": {
+       "size": 0.0005,
+       "complexity": 0.4,
+       "region": "philosophy"
+      },
+      "source": [
+       "nilsson-2009"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "pinhole",
+      "name": "A small hole",
+      "say": "A nearly closed cup makes a picture, dim and upside down.",
+      "from": 0.5,
+      "to": 0.75,
+      "turn": 0.1,
+      "form": "pinhole",
+      "look": "The rim draws together. A picture forms on the back wall, upside down, sharper as the hole shrinks and dimmer too.",
+      "trigger": {
+       "say": "The rim closes in.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A dim picture upside down"
+      ],
+      "physics": [
+       {
+        "law": "optics",
+        "say": "A smaller hole is sharper and darker, until waves of light blur it.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Close the hole",
+      "place": {
+       "size": 0.005,
+       "complexity": 0.5,
+       "region": "philosophy"
+      },
+      "source": [
+       "nilsson-2009"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "focus",
+      "name": "A lens",
+      "say": "A lens gives a picture both bright and sharp.",
+      "from": 0.75,
+      "to": 1,
+      "turn": 0.1,
+      "form": "lens",
+      "look": "A clear bead fills the hole and the picture jumps into focus. It swells for what is near and flattens for what is far.",
+      "trigger": {
+       "say": "Clear matter fills the hole.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Bright and sharp"
+      ],
+      "physics": [
+       {
+        "law": "optics",
+        "say": "One over the focal length is one over each distance, added.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Bring it into focus",
+      "place": {
+       "size": 0.024,
+       "complexity": 0.7,
+       "region": "philosophy"
+      },
+      "source": [
+       "nilsson-2009",
+       "openstax-eye"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "ear": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "water-ear",
+     "name": "Hairs in a bag of water",
+     "say": "The first ears are bags with fine hairs that tell up from down and feel the sea shake.",
+     "from": 518000000,
+     "to": 230000000,
+     "turn": 50000000,
+     "form": "sac",
+     "look": "A clear bag in the side of a head, with a small stone resting on hairs. Tilt it and the stone slides. A thump in the water makes the hairs quiver.",
+     "trigger": {
+      "say": "Swimmers with the start of a backbone.",
+      "kind": "event",
+      "of": "life/first-fish"
+     },
+     "matters": [
+      "Fine hairs",
+      "A small stone that slides"
+     ],
+     "physics": [
+      {
+       "law": "resonance",
+       "say": "The stone lags behind as the head shakes.",
+       "how": "exact"
+      },
+      {
+       "law": "switch",
+       "say": "A bent hair opens a gate.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Tilt it",
+     "place": {
+      "size": 0.002,
+      "complexity": 0.4,
+      "region": "psychology"
+     },
+     "source": [
+      "manley-2012",
+      "openstax-balance"
+     ],
+     "sure": "guess",
+     "dispute": "The bags, hairs and stones are those of living animals. No source opened here dates the first ears, so the start is that of the first swimmers with a backbone."
+    },
+    {
+     "id": "three-bones",
+     "name": "A drum and three small bones",
+     "say": "Bones from the jaw become a chain that carries sound from a drum to the inner ear.",
+     "from": 230000000,
+     "to": 150000000,
+     "turn": 20000000,
+     "form": "straight-ear",
+     "look": "A skin drum trembles, three tiny bones rock behind it, and a short straight tube takes up the shiver.",
+     "trigger": {
+      "say": "The line to mammals gains a new jaw joint.",
+      "kind": "event",
+      "of": "life/mammals"
+     },
+     "matters": [
+      "A drum that trembles",
+      "Three small bones",
+      "A short straight tube"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "A wide drum on a small window makes a larger push.",
+       "how": "exact"
+      },
+      {
+       "law": "standing-wave",
+       "say": "Each place in the tube answers its own pitch.",
+       "how": "exact",
+       "numbers": {
+        "tube_length_mm": 2
+       }
+      }
+     ],
+     "hand": "Play it a note",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.6,
+      "region": "psychology"
+     },
+     "source": [
+      "manley-2012",
+      "anthwal-2020"
+     ],
+     "sure": "measured",
+     "dispute": "At first the bones were still fixed to the jaw and did two jobs, as they do for a while in young platypuses. They came free later. Another source puts the new jaw joint nearer 200 million years ago."
+    },
+    {
+     "id": "starts-to-coil",
+     "name": "The tube begins to curl",
+     "say": "To fit a longer tube in a small head, it bends round.",
+     "from": 150000000,
+     "to": 125000000,
+     "turn": 10000000,
+     "form": "part-coil",
+     "look": "The straight tube lengthens and curls three quarters of the way round.",
+     "trigger": {
+      "say": "The tube grows and the head does not.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Three quarters of a turn"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A coil packs length into little room.",
+       "how": "exact",
+       "numbers": {
+        "tube_length_mm": 3,
+        "turn_degrees": 270
+       }
+      }
+     ],
+     "hand": "Straighten it",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.6,
+      "region": "psychology"
+     },
+     "source": [
+      "manley-2012"
+     ],
+     "sure": "measured",
+     "dispute": "Why it curled is not settled. It curled only in the line that led to pouched and placental mammals."
+    },
+    {
+     "id": "full-coil",
+     "name": "A full coil",
+     "say": "One full turn and more, and with it very high notes can be heard.",
+     "from": 125000000,
+     "to": 0,
+     "turn": 15000000,
+     "form": "coil",
+     "look": "A snail shell of bone. A wave runs up the ribbon inside, swells at one place and dies. High notes stop near the door and low ones go to the tip.",
+     "trigger": {
+      "say": "The coil closes its first turn.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A snail shell",
+      "A wave that swells at one place"
+     ],
+     "physics": [
+      {
+       "law": "resonance",
+       "say": "Stiff and narrow answers high, slack and wide answers low.",
+       "how": "exact",
+       "numbers": {
+        "highest_note_heard_by_people_hz": 20000,
+        "lowest_note_heard_by_people_hz": 20
+       }
+      },
+      {
+       "law": "wave",
+       "say": "A wave runs along the ribbon and slows as it goes.",
+       "how": "exact",
+       "numbers": {
+        "tube_length_at_first_mm": 4,
+        "highest_early_pitch_khz": 20
+       }
+      }
+     ],
+     "hand": "Send in a note",
+     "place": {
+      "size": 0.06,
+      "complexity": 0.7,
+      "region": "psychology"
+     },
+     "source": [
+      "manley-2012",
+      "openstax-hearing"
+     ],
+     "sure": "measured",
+     "dispute": "The size is that of a person's outer ear, from general knowledge."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "outside",
+      "name": "The outer ear",
+      "say": "From far off it is a folded shell on the side of a head.",
+      "from": 0,
+      "to": 150,
+      "turn": 0,
+      "form": "pinna",
+      "look": "A curl of skin round a dark hole.",
+      "trigger": {
+       "say": "It is small on the screen.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A folded curl"
+      ],
+      "physics": [
+       {
+        "law": "resonance",
+        "say": "The hole makes some notes louder.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 0.06,
+       "complexity": 0.7,
+       "region": "psychology"
+      },
+      "source": [
+       "manley-2012"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "drum-and-bones",
+      "name": "The drum and the bones",
+      "say": "Closer, a drum passes the shiver to three small bones.",
+      "from": 150,
+      "to": 600,
+      "turn": 40,
+      "form": "middle",
+      "look": "A tight skin and three bones that rock as one.",
+      "trigger": {
+       "say": "It passes 150 pixels.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Drum, then bones"
+      ],
+      "physics": [
+       {
+        "law": "statics",
+        "say": "A long arm and a short arm trade distance for push.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Tap the drum",
+      "place": {
+       "size": 0.01,
+       "complexity": 0.7,
+       "region": "psychology"
+      },
+      "source": [
+       "manley-2012",
+       "openstax-hearing"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "hairs",
+      "name": "The hairs",
+      "say": "At the closest, rows of fine hairs bend and set off nerves.",
+      "from": 600,
+      "to": null,
+      "turn": 80,
+      "form": "hair-cells",
+      "look": "Rows of short hairs in steps. As the ribbon lifts they lean, and a spark runs down the nerve.",
+      "trigger": {
+       "say": "It passes 600 pixels.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Hairs that lean"
+      ],
+      "physics": [
+       {
+        "law": "switch",
+        "say": "A leaning hair pulls a gate open.",
+        "how": "exact"
+       },
+       {
+        "law": "action-potential",
+        "say": "Then the nerve fires, whole.",
+        "how": "step"
+       }
+      ],
+      "hand": "Bend a hair",
+      "place": {
+       "size": 1e-05,
+       "complexity": 0.7,
+       "region": "psychology"
+      },
+      "source": [
+       "manley-2012",
+       "openstax-hearing"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "neuron": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "net",
+     "name": "A net of nerves",
+     "say": "The first nerve cells join in a loose net with no centre.",
+     "from": 600000000,
+     "to": 560000000,
+     "turn": 20000000,
+     "form": "nerve-net",
+     "look": "Thin threads cross under clear skin. A touch at one place sends a flicker out in all directions.",
+     "trigger": {
+      "say": "Animals begin, by the clock in genes.",
+      "kind": "event",
+      "of": "life/first-animals"
+     },
+     "matters": [
+      "Threads that cross",
+      "A flicker that spreads"
+     ],
+     "physics": [
+      {
+       "law": "action-potential",
+       "say": "Each cell fires whole or not at all.",
+       "how": "step"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "A cell fires if enough of its neighbours do.",
+       "how": "step"
+      }
+     ],
+     "hand": "Touch the net",
+     "place": {
+      "size": 0.001,
+      "complexity": 0.4,
+      "region": "life"
+     },
+     "source": [
+      "budd-2015",
+      "pallasdies-2019"
+     ],
+     "sure": "modelled",
+     "dispute": "No fossil shows it. The review gives 635 to 540 million years ago, and the form is that of living jellyfish. Nerves may have begun once, or twice if the comb jellies made their own."
+    },
+    {
+     "id": "cords",
+     "name": "Cords for moving",
+     "say": "In animals that crawl, threads gather into cords.",
+     "from": 560000000,
+     "to": 525000000,
+     "turn": 20000000,
+     "form": "cord",
+     "look": "The net draws into two lines with rungs. A wave of firing runs from front to back, and a soft body ripples with it.",
+     "trigger": {
+      "say": "Animals leave trails in the sand.",
+      "kind": "event",
+      "of": "life/ediacaran"
+     },
+     "matters": [
+      "Threads bundled in lines",
+      "A wave down the body"
+     ],
+     "physics": [
+      {
+       "law": "action-potential",
+       "say": "The pulse is made afresh all along the thread.",
+       "how": "step"
+      },
+      {
+       "law": "rhythm",
+       "say": "Pairs of cells take turns.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Start a wave",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.5,
+      "region": "life"
+     },
+     "source": [
+      "budd-2015"
+     ],
+     "sure": "modelled",
+     "dispute": "The trails are measured. The nerves behind them are inferred."
+    },
+    {
+     "id": "in-brains",
+     "name": "Packed in a brain",
+     "say": "With heads come brains, and nerve cells crowded by the thousand and then the thousand million.",
+     "from": 525000000,
+     "to": 0,
+     "turn": 50000000,
+     "form": "branched-cell",
+     "look": "A cell with a bush of branches at one end and one long thread at the other. Sparks come in, it waits, it fires. Where two fire together the joint between them grows.",
+     "trigger": {
+      "say": "The oldest brain kept in rock.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A bush and one long thread",
+      "It fires",
+      "Joints that grow"
+     ],
+     "physics": [
+      {
+       "law": "action-potential",
+       "say": "It fires whole once the sum passes a level.",
+       "how": "step"
+      },
+      {
+       "law": "learning",
+       "say": "A joint that helped is made stronger.",
+       "how": "step"
+      },
+      {
+       "law": "branching",
+       "say": "The bush reaches as many others as it can.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Feed it signals until it fires",
+     "place": {
+      "size": 0.001,
+      "complexity": 0.6,
+      "region": "life"
+     },
+     "source": [
+      "strausfeld-2022",
+      "budd-2015",
+      "openstax-neuroscience"
+     ],
+     "sure": "modelled",
+     "dispute": "The brain is dated. How its cells worked then is taken from living animals. The size is ours."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "rest",
+      "name": "At rest",
+      "say": "It waits, charged.",
+      "from": 0,
+      "to": 0.25,
+      "turn": 0,
+      "form": "charged",
+      "look": "The cell is still. Grains of charge crowd more thickly outside the skin than in.",
+      "trigger": {
+       "say": "Pumps in the skin keep it charged.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Still, but charged"
+      ],
+      "physics": [
+       {
+        "law": "electromagnetism",
+        "say": "Unlike charges are held apart by the skin.",
+        "how": "exact",
+        "numbers": {
+         "inside_against_outside_mv": -65
+        }
+       }
+      ],
+      "hand": "Let the charge leak",
+      "place": {
+       "size": 0.001,
+       "complexity": 0.5,
+       "region": "life"
+      },
+      "source": [
+       "openstax-signals"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "adding",
+      "name": "It adds up",
+      "say": "Small signals arrive and fade, and it adds them.",
+      "from": 0.25,
+      "to": 0.5,
+      "turn": 0.05,
+      "form": "summing",
+      "look": "Soft glows run in from the branches and die away. If they overlap, the body brightens.",
+      "trigger": {
+       "say": "Other cells touch it.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Glows that add up"
+      ],
+      "physics": [
+       {
+        "law": "heat",
+        "say": "A small signal of one or two thousandths of a volt spreads and fades with distance.",
+        "how": "exact",
+        "numbers": {
+         "one_small_signal_mv": 1.5
+        }
+       }
+      ],
+      "hand": "Tap two branches at once",
+      "place": {
+       "size": 0.001,
+       "complexity": 0.6,
+       "region": "life"
+      },
+      "source": [
+       "openstax-signals"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "fires",
+      "name": "It fires",
+      "say": "Past one level it fires, whole.",
+      "from": 0.5,
+      "to": 0.75,
+      "turn": 0.02,
+      "form": "firing",
+      "look": "A bright ring races down the long thread at one strength and leaves it dull for a moment.",
+      "trigger": {
+       "say": "The sum passes its level.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "One bright ring",
+       "Always the same strength"
+      ],
+      "physics": [
+       {
+        "law": "action-potential",
+        "say": "Gates open, charge rushes in, and the next gates open.",
+        "how": "step",
+        "numbers": {
+         "top_of_the_spike_mv": 40
+        }
+       }
+      ],
+      "hand": "Push harder and see it change nothing",
+      "place": {
+       "size": 0.001,
+       "complexity": 0.6,
+       "region": "life"
+      },
+      "source": [
+       "openstax-signals"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "passes-on",
+      "name": "It passes it on",
+      "say": "At the end it spills a chemical, and the joint may grow stronger.",
+      "from": 0.75,
+      "to": 1,
+      "turn": 0.05,
+      "form": "synapse",
+      "look": "Small bags empty into a gap and the next cell glows. After many times the gap is wider and the glow brighter.",
+      "trigger": {
+       "say": "The ring reaches the end.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A gap that is crossed",
+       "It grows with use"
+      ],
+      "physics": [
+       {
+        "law": "diffusion",
+        "say": "The gap is so narrow that drifting across takes no time to speak of.",
+        "how": "exact"
+       },
+       {
+        "law": "learning",
+        "say": "Use changes the strength.",
+        "how": "step"
+       }
+      ],
+      "hand": "Repeat it",
+      "place": {
+       "size": 1e-07,
+       "complexity": 0.6,
+       "region": "life"
+      },
+      "source": [
+       "openstax-signals",
+       "openstax-memory"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "brain": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "knot",
+     "name": "A knot of nerves",
+     "say": "The oldest brain we have is a speck in the head of a small armoured walker.",
+     "from": 525000000,
+     "to": 518000000,
+     "turn": 2000000,
+     "form": "knot",
+     "look": "A soft-legged animal shorter than a finger joint creeps on the sea floor. In its clear head sits a dark knot in three parts.",
+     "trigger": {
+      "say": "A brain is kept in rock.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A dark knot in the head",
+      "Three parts"
+     ],
+     "physics": [
+      {
+       "law": "action-potential",
+       "say": "Nerve cells fire and set each other off.",
+       "how": "step"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "Feelers, eyes and mouth report to one place.",
+       "how": "step"
+      }
+     ],
+     "hand": "Touch its feelers",
+     "place": {
+      "size": 0.001,
+      "complexity": 0.4,
+      "region": "psychology"
+     },
+     "source": [
+      "strausfeld-2022"
+     ],
+     "sure": "measured",
+     "dispute": "Brains in other groups may have begun on their own. The size of the knot is ours, for the whole animal is under 1.5 centimetres long."
+    },
+    {
+     "id": "fish-brain",
+     "name": "A brain in a row",
+     "say": "In animals with backbones it is a row of swellings at the end of a cord.",
+     "from": 518000000,
+     "to": 225000000,
+     "turn": 50000000,
+     "form": "row",
+     "look": "Small smooth beads in a line, for smell, for sight, for balance. The body flicks before the last bead has finished glowing.",
+     "trigger": {
+      "say": "Swimmers with the start of a backbone.",
+      "kind": "event",
+      "of": "life/first-fish"
+     },
+     "matters": [
+      "A row of three swellings",
+      "A cord behind"
+     ],
+     "physics": [
+      {
+       "law": "action-potential",
+       "say": "Quick reflexes need few cells in line.",
+       "how": "step"
+      },
+      {
+       "law": "feedback",
+       "say": "What is seen steers what is done.",
+       "how": "step"
+      }
+     ],
+     "hand": "Startle it",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.5,
+      "region": "psychology"
+     },
+     "source": [
+      "figueroa-2023",
+      "wikipedia-haikouichthys"
+     ],
+     "sure": "modelled",
+     "dispute": "The start is that of the first swimmer with a backbone, whose brain is not kept. The form is that of a fish brain of 319 million years ago, the oldest kept in an animal with a backbone. It is about the size of a raisin."
+    },
+    {
+     "id": "mammal-brain",
+     "name": "Smell and touch swell the brain",
+     "say": "In small furry animals the brain grows, first where it smells and then where it feels.",
+     "from": 225000000,
+     "to": 25200000,
+     "turn": 30000000,
+     "form": "small-smooth",
+     "look": "A smooth pale nut with two large bulbs for smell in front. The bulbs swell first and the rind spreads behind them. It stays warm and busy in the dark.",
+     "trigger": {
+      "say": "Small furry animals live in the shadow of dinosaurs.",
+      "kind": "event",
+      "of": "life/mammals"
+     },
+     "matters": [
+      "Two smell bulbs",
+      "A smooth rind"
+     ],
+     "physics": [
+      {
+       "law": "learning",
+       "say": "What happens again is learned.",
+       "how": "step",
+       "numbers": {
+        "size_for_body_before": 0.2,
+        "size_for_body_first_step": 0.32,
+        "size_for_body_second_step": 0.5
+       }
+      },
+      {
+       "law": "action-potential",
+       "say": "Millions of cells fire in turn.",
+       "how": "step"
+      }
+     ],
+     "hand": "Hide its food",
+     "place": {
+      "size": 0.012,
+      "complexity": 0.6,
+      "region": "psychology"
+     },
+     "source": [
+      "rowe-2011",
+      "nhm-2022"
+     ],
+     "sure": "modelled",
+     "dispute": "The start is that of the first mammals. The growth is measured in skulls of about 200 million years ago. That the rind had its layers by then is inferred."
+    },
+    {
+     "id": "ape-brain",
+     "name": "Folds before size",
+     "say": "In monkeys and apes the rind folds, even while the brain is still small.",
+     "from": 25200000,
+     "to": 1900000,
+     "turn": 5000000,
+     "form": "folded",
+     "look": "A rounded brain with a few deep folds. Regions for sight and for the hands light up as something is turned over and looked at.",
+     "trigger": {
+      "say": "Apes live in African woods.",
+      "kind": "event",
+      "of": "life/apes"
+     },
+     "matters": [
+      "Folds",
+      "Hands and eyes light it up"
+     ],
+     "physics": [
+      {
+       "law": "elastic",
+       "say": "A sheet that grows faster than what is below it must buckle.",
+       "how": "exact",
+       "numbers": {
+        "early_monkey_volume_ml": 36,
+        "volume_at_3_million_years_ago_ml": 435
+       }
+      },
+      {
+       "law": "learning",
+       "say": "The young learn for years.",
+       "how": "step"
+      }
+     ],
+     "hand": "Give it a nut to crack",
+     "place": {
+      "size": 0.08,
+      "complexity": 0.8,
+      "region": "psychology"
+     },
+     "source": [
+      "gonzales-2015",
+      "stevens-2013",
+      "skull-table"
+     ],
+     "sure": "modelled",
+     "dispute": "No source opened here gives the brain of the first apes. A monkey skull of 15 million years ago shows deep folds in a brain of 36 millilitres. Why brains fold is argued over. The form is that of living apes."
+    },
+    {
+     "id": "early-human-brain",
+     "name": "It doubles",
+     "say": "In early people the brain grows from the size of an ape's to near our own.",
+     "from": 1900000,
+     "to": 315000,
+     "turn": 1200000,
+     "form": "early-human",
+     "look": "A long low brain that keeps swelling from the back and the sides. The folds behind the brow slide into a new order.",
+     "trigger": {
+      "say": "The brain grows past 600 millilitres.",
+      "kind": "amount",
+      "of": null,
+      "above": 600
+     },
+     "matters": [
+      "It grows",
+      "Long and low"
+     ],
+     "physics": [
+      {
+       "law": "elastic",
+       "say": "As the rind outgrows what is below it, it buckles more deeply.",
+       "how": "exact",
+       "numbers": {
+        "volume_at_1_8_million_years_ago_ml": 629,
+        "volume_at_400_thousand_years_ago_ml": 1238
+       }
+      },
+      {
+       "law": "learning",
+       "say": "The young learn from those who know.",
+       "how": "step"
+      }
+     ],
+     "hand": "Give it a stone to shape",
+     "place": {
+      "size": 0.14,
+      "complexity": 0.85,
+      "region": "psychology"
+     },
+     "source": [
+      "skull-table",
+      "openstax-homo"
+     ],
+     "sure": "measured",
+     "dispute": "The volumes are means of skulls in one table, and how skulls are sorted into species changes them. Growth did not run in every line, for some small-brained people lived until late. The width is ours."
+    },
+    {
+     "id": "our-size",
+     "name": "As large as ours",
+     "say": "The first of our species have brains as large as ours in a longer skull.",
+     "from": 315000,
+     "to": 100000,
+     "turn": 100000,
+     "form": "long-human",
+     "look": "A long low brain, deeply folded. Many regions glow together and hand on to one another.",
+     "trigger": {
+      "say": "Our species appears.",
+      "kind": "event",
+      "of": "life/people"
+     },
+     "matters": [
+      "As large as ours",
+      "Longer than ours"
+     ],
+     "physics": [
+      {
+       "law": "elastic",
+       "say": "The rind buckles into deep folds.",
+       "how": "exact"
+      },
+      {
+       "law": "learning",
+       "say": "Much of it is shaped after birth.",
+       "how": "step",
+       "numbers": {
+        "volume_ml": 1375
+       }
+      }
+     ],
+     "hand": "Ask it to remember",
+     "place": {
+      "size": 0.15,
+      "complexity": 0.9,
+      "region": "psychology"
+     },
+     "source": [
+      "neubauer-2018",
+      "richter-2017",
+      "skull-table"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "rounded",
+     "name": "A round brain",
+     "say": "Size stays the same and the shape becomes round, as ours is today.",
+     "from": 100000,
+     "to": 0,
+     "turn": 65000,
+     "form": "round-human",
+     "look": "The back and the top swell out into a ball. It is never dark. Speak to it and one side glows, show it a face and another place does.",
+     "trigger": {
+      "say": "Skulls grow rounder.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A round, folded ball",
+      "It never goes dark"
+     ],
+     "physics": [
+      {
+       "law": "learning",
+       "say": "Links are made, used and pruned all through life.",
+       "how": "step"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "A thought is many places firing in turn.",
+       "how": "step"
+      }
+     ],
+     "hand": "Light up what a task uses",
+     "place": {
+      "size": 0.15,
+      "complexity": 0.9,
+      "region": "psychology"
+     },
+     "source": [
+      "neubauer-2018"
+     ],
+     "sure": "measured",
+     "dispute": "The change was slow and ended between 100,000 and 35,000 years ago. Whether thought changed with the shape is not known."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "whole",
+      "name": "The whole brain",
+      "say": "From far off it is one folded lump in two halves.",
+      "from": 0,
+      "to": 250,
+      "turn": 0,
+      "form": "halves",
+      "look": "Two halves with a gap between, and a smaller ridged ball behind and below.",
+      "trigger": {
+       "say": "It is small on the screen.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Two folded halves"
+      ],
+      "physics": [
+       {
+        "law": "elastic",
+        "say": "The rind is too large and so it folds.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 0.15,
+       "complexity": 0.9,
+       "region": "psychology"
+      },
+      "source": [
+       "neubauer-2018"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "folds",
+      "name": "Its folds",
+      "say": "Closer, ridges and valleys hide most of the rind.",
+      "from": 250,
+      "to": 900,
+      "turn": 60,
+      "form": "folds",
+      "look": "Rounded ridges, and red vessels that branch in the valleys. Patches brighten and fade.",
+      "trigger": {
+       "say": "It passes 250 pixels.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Ridges and valleys"
+      ],
+      "physics": [
+       {
+        "law": "branching",
+        "say": "Vessels split until each part is fed.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Open a fold",
+      "place": {
+       "size": 0.02,
+       "complexity": 0.9,
+       "region": "psychology"
+      },
+      "source": [
+       "neubauer-2018"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "cells",
+      "name": "Its cells",
+      "say": "At the closest it is a thicket of nerve cells.",
+      "from": 900,
+      "to": null,
+      "turn": 120,
+      "form": "thicket",
+      "look": "Bushes of thread cross with hardly a gap, and sparks run through them.",
+      "trigger": {
+       "say": "It passes 900 pixels.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A thicket that sparks"
+      ],
+      "physics": [
+       {
+        "law": "action-potential",
+        "say": "Each cell adds up and fires.",
+        "how": "step",
+        "numbers": {
+         "nerve_cells_in_a_person": 86000000000
+        }
+       }
+      ],
+      "hand": "Follow one spark",
+      "place": {
+       "size": 0.001,
+       "complexity": 0.9,
+       "region": "psychology"
+      },
+      "source": [
+       "openstax-signals",
+       "openstax-neuroscience"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "person": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "in-africa",
+     "name": "People in Africa",
+     "say": "Our own species begins in Africa and lives there in small groups.",
+     "from": 315000,
+     "to": 120000,
+     "turn": 60000,
+     "form": "forager",
+     "look": "A few people round a fire at dusk, one shaping a stone, one with a child on the hip. On the map a few lights shine, in the north, east and south of Africa.",
+     "trigger": {
+      "say": "The oldest known fossils of our species.",
+      "kind": "event",
+      "of": "life/people"
+     },
+     "matters": [
+      "People round a fire",
+      "A few lights in Africa"
+     ],
+     "physics": [
+      {
+       "law": "locomotion",
+       "say": "Two legs swing like pendulums, so walking is cheap.",
+       "how": "exact"
+      },
+      {
+       "law": "diffusion",
+       "say": "Groups split and settle a little way on.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Feed the fire",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.8,
+      "region": "psychology"
+     },
+     "source": [
+      "richter-2017",
+      "neubauer-2018"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest fossils are about 315,000 years old, give or take 34,000. They have some old features, and where in Africa it began may have no single answer."
+    },
+    {
+     "id": "first-steps-out",
+     "name": "The first steps out",
+     "say": "Some groups leave Africa, and few of these early journeys may have lasted.",
+     "from": 120000,
+     "to": 67800,
+     "turn": 30000,
+     "form": "walker",
+     "look": "A line of people with bundles walks a shore. On the map thin lights reach along the edge of Asia, flicker, and some go out. Some wear small pierced shells.",
+     "trigger": {
+      "say": "Groups find a way out in better weather.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A line of walkers",
+      "Lights that flicker beyond Africa"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "Each group goes a little further than the last.",
+       "how": "exact"
+      },
+      {
+       "law": "chance",
+       "say": "Small groups often die out.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open the way with rain",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.8,
+      "region": "psychology"
+     },
+     "source": [
+      "oconnell-2018",
+      "sehasseh-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "This is argued over. Some see people in Asia by 120,000 years ago. Others trust nothing there before about 55,000, and genes say that almost everyone outside Africa comes from a move of 50,000 to 55,000 years ago. The weather as a cause is our wording."
+    },
+    {
+     "id": "makes-pictures",
+     "name": "People make pictures",
+     "say": "Someone blows paint round a hand and leaves it on a wall.",
+     "from": 67800,
+     "to": 50000,
+     "turn": 5000,
+     "form": "painter",
+     "look": "By firelight a hand is held flat to pale rock and red spray settles round it. The hand comes away and its shape stays.",
+     "trigger": {
+      "say": "The oldest dated picture is made on Sulawesi.",
+      "kind": "event",
+      "of": "life/art"
+     },
+     "matters": [
+      "A hand and its outline",
+      "Firelight"
+     ],
+     "physics": [
+      {
+       "law": "ballistic",
+       "say": "Drops of paint fly straight from the mouth and land.",
+       "how": "exact"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "A way of doing things passes from hand to hand.",
+       "how": "step"
+      }
+     ],
+     "hand": "Put your hand on the wall",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.9,
+      "region": "psychology"
+     },
+     "source": [
+      "griffith-2026"
+     ],
+     "sure": "measured",
+     "dispute": "It is the least age, and older pictures may yet be found. A hand on Sulawesi so early sits badly with the view that our species left Africa for good only 50,000 to 55,000 years ago."
+    },
+    {
+     "id": "everywhere",
+     "name": "To almost all land",
+     "say": "People reach Australia by raft and America on foot or along the coast.",
+     "from": 50000,
+     "to": 12000,
+     "turn": 20000,
+     "form": "traveller",
+     "look": "A raft leaves a beach with no far shore in sight. Elsewhere people in sewn furs cross grass by the ice and leave footprints in mud. On the map the lights run on to the tip of the Americas.",
+     "trigger": {
+      "say": "Groups cross open water to Australia.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Lights run over the map",
+      "A raft",
+      "Footprints"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "Families move on a little in each life, and it adds up.",
+       "how": "exact",
+       "numbers": {
+        "footprints_oldest_years_ago": 23000,
+        "footprints_youngest_years_ago": 21000
+       }
+      },
+      {
+       "law": "growth-division",
+       "say": "Where land is empty, numbers climb fast.",
+       "how": "exact"
+      },
+      {
+       "law": "buoyancy",
+       "say": "The raft floats while it weighs less than the water it pushes aside.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Follow the footprints",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.85,
+      "region": "psychology"
+     },
+     "source": [
+      "oconnell-2018",
+      "usgs-2023"
+     ],
+     "sure": "measured",
+     "dispute": "Australia is agreed by about 50,000 years ago, and a site called Madjedbebe is dated to 65,000, which some say its loose sand cannot bear. Footprints in New Mexico are 21,000 to 23,000 years old by three ways of dating, where many had held to a later arrival. The way they went is not settled."
+    },
+    {
+     "id": "farms",
+     "name": "People farm",
+     "say": "People sow, tend and store, and stay in one place.",
+     "from": 12000,
+     "to": 6000,
+     "turn": 4000,
+     "form": "farmer",
+     "look": "A person bends to a row of green, with a basket and a low house behind. On the map patches turn from dots to fields, first in the Near East, then in other lands on their own.",
+     "trigger": {
+      "say": "Seeds are sown and kept.",
+      "kind": "event",
+      "of": "life/farming"
+     },
+     "matters": [
+      "Rows in the soil",
+      "A house that stays"
+     ],
+     "physics": [
+      {
+       "law": "growth-division",
+       "say": "More food, more children, more fields.",
+       "how": "exact"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "Seeds and ways pass to the next valley.",
+       "how": "step"
+      },
+      {
+       "law": "selection",
+       "say": "Grain that holds its seeds is what gets sown again.",
+       "how": "step"
+      }
+     ],
+     "hand": "Sow a row",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.9,
+      "region": "psychology"
+     },
+     "source": [
+      "openstax-history-1",
+      "stephens-2019"
+     ],
+     "sure": "measured",
+     "dispute": "Farming began in several places on its own and at different times. For 12,000 to 10,000 years ago our map of it is a guess."
+    },
+    {
+     "id": "cities",
+     "name": "Some live in cities",
+     "say": "People who do not know each other live side by side behind walls.",
+     "from": 6000,
+     "to": 176,
+     "turn": 1000,
+     "form": "citizen",
+     "look": "A street with a potter, a porter and a scribe. Most people are still in the fields outside. On the map a few bright points stand among the farms.",
+     "trigger": {
+      "say": "Uruk grows into one of the first cities.",
+      "kind": "event",
+      "of": "life/first-cities"
+     },
+     "matters": [
+      "Many kinds of work",
+      "Strangers in a street"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "A larger place has more trades and more made by each.",
+       "how": "bake"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "News, goods and sickness go by touch and road.",
+       "how": "step"
+      },
+      {
+       "law": "crowd",
+       "say": "People in a street keep a small distance.",
+       "how": "step"
+      }
+     ],
+     "hand": "Give them a trade",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.9,
+      "region": "psychology"
+     },
+     "source": [
+      "wikipedia-uruk",
+      "stephens-2019"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "today",
+     "name": "People today",
+     "say": "There are cities in nearly every land, and each body is the same kind that left Africa.",
+     "from": 176,
+     "to": 0,
+     "turn": 100,
+     "form": "modern",
+     "look": "A person in today's clothes looks up from a small light. The crowd goes on behind. On the map every coast glows.",
+     "trigger": {
+      "say": "Engines and trade fill the cities.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A person looking at a light",
+      "Every coast glows"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Cities take in the people of the fields.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_cities_in_1850": 129,
+        "regions_studied": 146
+       }
+      },
+      {
+       "law": "spread-on-network",
+       "say": "Word goes round the world at once.",
+       "how": "step"
+      },
+      {
+       "law": "locomotion",
+       "say": "The walk is the same as it was.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open a layer and see what is inside",
+     "place": {
+      "size": 1.65,
+      "complexity": 0.9,
+      "region": "psychology"
+     },
+     "source": [
+      "stephens-2019"
+     ],
+     "sure": "measured",
+     "dispute": "The start of this phase is the last date in the study of how land was used. It is not a sharp change."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "child",
+      "name": "A child",
+      "say": "A large head on a small body, always moving.",
+      "from": 0,
+      "to": 0.25,
+      "turn": 0,
+      "form": "child",
+      "look": "It toddles, falls, sits and looks at its hands.",
+      "trigger": {
+       "say": "It is born.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A large head",
+       "It wobbles"
+      ],
+      "physics": [
+       {
+        "law": "growth-division",
+        "say": "Growth starts with the head and moves down to the legs.",
+        "how": "exact"
+       },
+       {
+        "law": "statics",
+        "say": "It falls when its weight goes past its feet.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Give it a hand",
+      "place": {
+       "size": 0.8,
+       "complexity": 0.8,
+       "region": "psychology"
+      },
+      "source": [
+       "openstax-infant"
+      ],
+      "sure": "modelled",
+      "dispute": "The head grows first and the legs last. The height is ours, for a child of about two."
+     },
+     {
+      "id": "grown",
+      "name": "Grown",
+      "say": "Full height, walking with ease.",
+      "from": 0.25,
+      "to": 0.6,
+      "turn": 0.1,
+      "form": "adult",
+      "look": "It walks with arms swinging against the legs.",
+      "trigger": {
+       "say": "The long bones stop growing.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Easy walk"
+      ],
+      "physics": [
+       {
+        "law": "locomotion",
+        "say": "Pace goes with the root of g over the leg.",
+        "how": "exact"
+       },
+       {
+        "law": "rhythm",
+        "say": "Heart and breath keep their own beats.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Make it run",
+      "place": {
+       "size": 1.65,
+       "complexity": 0.9,
+       "region": "psychology"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": "Proportions are from general knowledge."
+     },
+     {
+      "id": "among-others",
+      "name": "Among others",
+      "say": "Next to others it changes, looks, speaks and copies.",
+      "from": 0.6,
+      "to": 0.85,
+      "turn": 0.1,
+      "form": "group",
+      "look": "Three people turn to each other. Faces copy faces, and hands move as they talk.",
+      "trigger": {
+       "say": "Another person comes near.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Faces turned to each other"
+      ],
+      "physics": [
+       {
+        "law": "feedback",
+        "say": "Each answers the other.",
+        "how": "step"
+       },
+       {
+        "law": "crowd",
+        "say": "They stand an arm apart.",
+        "how": "step"
+       }
+      ],
+      "hand": "Bring in another",
+      "place": {
+       "size": 1.65,
+       "complexity": 0.95,
+       "region": "psychology"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": "How people stand and answer differs from place to place."
+     },
+     {
+      "id": "old",
+      "name": "Old",
+      "say": "Slower and a little shorter, with much to tell.",
+      "from": 0.85,
+      "to": 1,
+      "turn": 0.05,
+      "form": "elder",
+      "look": "The back curves and steps shorten. A child leans in to listen.",
+      "trigger": {
+       "say": "Repairs fall behind wear.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A stoop",
+       "Someone listens"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "Small faults pile up.",
+        "how": "exact"
+       },
+       {
+        "law": "spread-on-network",
+        "say": "What is told is kept.",
+        "how": "step"
+       }
+      ],
+      "hand": "Ask for a story",
+      "place": {
+       "size": 1.6,
+       "complexity": 0.9,
+       "region": "psychology"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": "How people age varies a great deal."
+     }
+    ]
+   }
+  },
+  "vocal-tract": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "calls",
+     "name": "Calls",
+     "say": "Long before words, apes and monkeys shape their calls with throat and lips.",
+     "from": 25200000,
+     "to": 315000,
+     "turn": 5000000,
+     "form": "ape-tract",
+     "look": "A side view of a head. Folds buzz in the throat, the lips push out, and the call changes colour.",
+     "trigger": {
+      "say": "Apes live in African woods.",
+      "kind": "event",
+      "of": "life/apes"
+     },
+     "matters": [
+      "Folds that buzz",
+      "Lips that shape the call"
+     ],
+     "physics": [
+      {
+       "law": "stick-slip",
+       "say": "Breath blows the folds apart and they close again.",
+       "how": "step"
+      },
+      {
+       "law": "standing-wave",
+       "say": "The air in the tube rings at notes set by its length.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Push out the lips",
+     "place": {
+      "size": 0.12,
+      "complexity": 0.6,
+      "region": "language"
+     },
+     "source": [
+      "boe-2019",
+      "stevens-2013",
+      "openstax-language"
+     ],
+     "sure": "modelled",
+     "dispute": "Some hold that contrasting vowels could be made more than 20 million years ago. An older view allowed them only to our own species. The size is ours."
+    },
+    {
+     "id": "speech",
+     "name": "A voice that speaks",
+     "say": "In people the tongue moves up, down, forward and back, and makes words.",
+     "from": 315000,
+     "to": 0,
+     "turn": 150000,
+     "form": "human-tract",
+     "look": "The tongue heaps up at the front, then at the back. The lips part and close. Each shape gives its own vowel, and the sounds run together into words.",
+     "trigger": {
+      "say": "Our species appears.",
+      "kind": "event",
+      "of": "life/people"
+     },
+     "matters": [
+      "The tongue moves",
+      "Each shape is a vowel"
+     ],
+     "physics": [
+      {
+       "law": "stick-slip",
+       "say": "Breath sets the folds going and they chop it into puffs.",
+       "how": "step"
+      },
+      {
+       "law": "standing-wave",
+       "say": "An even tube shut at one end rings at odd steps, and a bend or pinch moves them.",
+       "how": "exact",
+       "numbers": {
+        "tube_length_cm": 17.5,
+        "sound_speed_m_per_s": 350,
+        "first_ring_hz": 500,
+        "second_ring_hz": 1500,
+        "third_ring_hz": 2500
+       }
+      },
+      {
+       "law": "resonance",
+       "say": "The tube lets some notes of the buzz through and holds back others.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Move the tongue and hear the vowel",
+     "place": {
+      "size": 0.175,
+      "complexity": 0.8,
+      "region": "language"
+     },
+     "source": [
+      "boe-2019",
+      "richter-2017",
+      "openstax-language",
+      "miyagawa-2025",
+      "openstax-larynx"
+     ],
+     "sure": "modelled",
+     "dispute": "When speech began is not known, and no fossil holds a voice. A small throat bone hints that our kind of throat may be about 500,000 years old, and that Neanderthals had it too. Genes point to language by 135,000 years ago, and others give 50,000 to 200,000. The date here is only that of our species."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "breath",
+      "name": "A breath",
+      "say": "With the folds open there is only air.",
+      "from": 0,
+      "to": 0.25,
+      "turn": 0,
+      "form": "open",
+      "look": "Air slides through in a soft hiss.",
+      "trigger": {
+       "say": "Air is let out.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Air with no note"
+      ],
+      "physics": [
+       {
+        "law": "fluid-flow",
+        "say": "Fast air through a gap breaks into eddies.",
+        "how": "step"
+       }
+      ],
+      "hand": "Close the folds",
+      "place": {
+       "size": 0.175,
+       "complexity": 0.4,
+       "region": "language"
+      },
+      "source": [
+       "boe-2019"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "buzz",
+      "name": "A buzz",
+      "say": "The folds close and breath makes them flap.",
+      "from": 0.25,
+      "to": 0.5,
+      "turn": 0.05,
+      "form": "buzzing",
+      "look": "Two pale lips open and shut too fast to see. Slow them and a ripple runs up them.",
+      "trigger": {
+       "say": "The folds come together.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Folds that flap"
+      ],
+      "physics": [
+       {
+        "law": "stick-slip",
+        "say": "They stick, build up a push, and let go.",
+        "how": "step"
+       }
+      ],
+      "hand": "Tighten the folds",
+      "place": {
+       "size": 0.175,
+       "complexity": 0.5,
+       "region": "language"
+      },
+      "source": [
+       "openstax-sounds",
+       "openstax-larynx"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "vowel",
+      "name": "A vowel",
+      "say": "The shape of the tube picks which notes ring.",
+      "from": 0.5,
+      "to": 0.75,
+      "turn": 0.1,
+      "form": "vowel",
+      "look": "The tongue slides and the vowel slides with it. Two bright bands move on a strip beside it.",
+      "trigger": {
+       "say": "The tongue takes a shape.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Tongue and vowel move together"
+      ],
+      "physics": [
+       {
+        "law": "standing-wave",
+        "say": "Where the tube is pinched decides how each note shifts.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Drag the tongue",
+      "place": {
+       "size": 0.175,
+       "complexity": 0.7,
+       "region": "language"
+      },
+      "source": [
+       "boe-2019",
+       "openstax-sounds"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "word",
+      "name": "A word",
+      "say": "Shapes run into each other and carry a meaning.",
+      "from": 0.75,
+      "to": 1,
+      "turn": 0.05,
+      "form": "word",
+      "look": "Tongue, lips and folds overlap. One sound begins before the last has ended.",
+      "trigger": {
+       "say": "Someone is there to hear.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Sounds that overlap"
+      ],
+      "physics": [
+       {
+        "law": "feedback",
+        "say": "The speaker hears and corrects.",
+        "how": "step"
+       },
+       {
+        "law": "rule",
+        "say": "Order changes the meaning.",
+        "how": "step"
+       }
+      ],
+      "hand": "Say it backwards",
+      "place": {
+       "size": 0.175,
+       "complexity": 0.8,
+       "region": "language"
+      },
+      "source": [
+       "openstax-language",
+       "openstax-sounds"
+      ],
+      "sure": "modelled",
+      "dispute": "Which movements make which sounds depends on the language."
+     }
+    ]
+   }
+  }
+ }
+}

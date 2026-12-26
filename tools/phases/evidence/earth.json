@@ -1,0 +1,4551 @@
+{
+ "about": "Dates for the Earth, the Moon and life come from tools/earth/evidence and tools/cosmos/evidence, whose sources keep the reading they had there and were not opened again. Ten pages were opened for this file, through a tool that takes the text out of a page: mineral evolution, snow crystals, the periodic table, waves near a shore, vortex streets, the first molecule, the carbon cycle, strings, the rock lost in the great freezes and the double pendulum. The shared budget for opening pages then ran out. Sources marked search-snippet were found by a search that gave only their titles, so they point to where the plain textbook physics can be checked and no date rests on them alone. Phases that have only such sources are marked modelled or guess. The oldest stardust, the 118 elements, the speed of sound, capillary waves, the pendulum and feedback are in that state. Speeds, wavelengths and periods in numbers were worked out from the formula of the law named: the swell and the wind sea from g T squared over 2 pi, the slowest ripple from surface tension 0.072 newton per metre, the speed of nitrogen from the square root of 3kT over m at 293 kelvin, the pendulum from the law with g of 9.81. The width of the Earth while it gathers is the cube root of its share of mass times its width today, which leaves out that a heavier ball is squeezed more. Turn is mostly our choice. Complexity is a judgement. Region is earth for the whole life of the Earth and the Moon, the first ball included. No date was found for the first snow. Pendulum clocks and harps have a history that is not used here, because no source for it was opened.",
+ "sources": {
+  "barr-2016": {
+   "cite": "Barr A.C., 2016, On the origin of Earth's Moon, Journal of Geophysical Research: Planets (arXiv:1608.08959)",
+   "url": "https://arxiv.org/pdf/1608.08959",
+   "licence": null,
+   "read": "full"
+  },
+  "catling-2020": {
+   "cite": "Catling D.C. & Zahnle K.J., 2020, The Archean atmosphere, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912",
+   "licence": null,
+   "read": "full"
+  },
+  "daley-2018": {
+   "cite": "Daley A.C. et al., 2018, Early fossil record of Euarthropoda and the Cambrian Explosion, PNAS 115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003487",
+   "licence": null,
+   "read": "full"
+  },
+  "dauphas-2025": {
+   "cite": "Dauphas N. et al., 2025, Completion of lunar magma ocean solidification at 4.43 Ga, PNAS 122",
+   "url": "https://par.nsf.gov/servlets/purl/10631666",
+   "licence": null,
+   "read": "full"
+  },
+  "desch-2023": {
+   "cite": "Desch S.J. et al., 2023, Statistical chronometry of meteorites (paper giving the Pb-Pb age of t = 0), arXiv:2212.00390",
+   "url": "https://ar5iv.labs.arxiv.org/html/2212.00390",
+   "licence": null,
+   "read": "full"
+  },
+  "dhuime-2018": {
+   "cite": "Dhuime B., Hawkesworth C.J., Delavault H. & Cawood P.A., 2018, Rates of generation and destruction of the continental crust: implications for continental growth, Philosophical Transactions of the Royal Society A 376, 20170403",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6189557",
+   "licence": null,
+   "read": "full"
+  },
+  "djokic-2017": {
+   "cite": "Djokic T. et al., 2017, Earliest signs of life on land preserved in ca. 3.5 Ga hot spring deposits, Nature Communications 8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436104",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "farhat-2022": {
+   "cite": "Farhat M. et al., 2022, The resonant tidal evolution of the Earth-Moon distance, Astronomy & Astrophysics",
+   "url": "https://arxiv.org/pdf/2207.00438",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "gumsley-2017": {
+   "cite": "Gumsley A.P. et al., 2017, Timing and tempo of the Great Oxidation Event, PNAS",
+   "url": "https://portal.research.lu.se/en/publications/timing-and-tempo-of-the-great-oxidation-event/",
+   "licence": null,
+   "read": "abstract"
+  },
+  "hazen-2010": {
+   "cite": "Hazen R.M. & Ferry J.M., 2010, Mineral evolution: mineralogy in the fourth dimension, Elements 6, 9-12",
+   "url": "https://hazen.carnegiescience.edu/sites/hazen.gl.ciw.edu/files/9-12_ELEMv6n1.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "hoffman-2017": {
+   "cite": "Hoffman P.F. et al., 2017, Snowball Earth climate dynamics and Cryogenian geology-geobiology, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351",
+   "licence": null,
+   "read": "full"
+  },
+  "illinois-control": {
+   "cite": "University of Illinois, ECE 486 Control Systems handbook, lecture 1",
+   "url": "https://courses.physics.illinois.edu/ece486/sp2018/handbook/lec01.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "isson-2020": {
+   "cite": "Isson T.T. et al., 2020, Evolution of the global carbon cycle and climate regulation on Earth, Global Biogeochemical Cycles (all but the last sixth was read)",
+   "url": "https://hub.hku.hk/bitstream/10722/290562/1/content.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "iupac-table": {
+   "cite": "IUPAC, Periodic Table of Elements",
+   "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "judd-2024": {
+   "cite": "Judd E.J. et al., 2024, A 485-million-year history of Earth's surface temperature, Science (PhanDA_GMSTandCO2_percentiles.csv)",
+   "url": "https://github.com/EJJudd/PhanDA",
+   "licence": "No licence stated in the repository",
+   "read": "dataset"
+  },
+  "kegerreis-2022": {
+   "cite": "Kegerreis J.A. et al., 2022, Immediate origin of the Moon as a post-impact satellite, Astrophysical Journal Letters 937, L40 (arXiv:2210.01814)",
+   "url": "https://arxiv.org/pdf/2210.01814",
+   "licence": null,
+   "read": "full"
+  },
+  "keller-2019": {
+   "cite": "Keller C.B. et al., 2019, Neoproterozoic glacial origin of the Great Unconformity, PNAS 116, 1136 (all but the last sixth was read)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6347685",
+   "licence": null,
+   "read": "full"
+  },
+  "klessen-2023": {
+   "cite": "Klessen R.S. & Glover S.C.O., 2023, The first stars: formation, properties, and impact, Annual Review of Astronomy and Astrophysics",
+   "url": "https://ar5iv.labs.arxiv.org/html/2303.12500",
+   "licence": null,
+   "read": "full"
+  },
+  "kocsis-2023": {
+   "cite": "Kocsis A.T. & Scotese C.R., 2023, PaleoMAP PaleoCoastlines data, v7.3, Zenodo (areas.csv)",
+   "url": "https://zenodo.org/records/7994000",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "korenaga-2021": {
+   "cite": "Korenaga J., 2021, Was there land on the early Earth?, Life 11, 1142",
+   "url": "https://doi.org/10.3390/life11111142",
+   "licence": null,
+   "read": "full"
+  },
+  "korenaga-2023": {
+   "cite": "Korenaga J., 2023, Rapid solidification of Earth's magma ocean limits early lunar recession, Icarus (arXiv:2304.04866)",
+   "url": "https://arxiv.org/pdf/2304.04866",
+   "licence": null,
+   "read": "full"
+  },
+  "lambeck-2014": {
+   "cite": "Lambeck K. et al., 2014, Sea level and global ice volumes from the Last Glacial Maximum to the Holocene, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469",
+   "licence": null,
+   "read": "full"
+  },
+  "lammer-2021": {
+   "cite": "Lammer H. et al., 2021, Formation of Venus, Earth and Mars: constrained by isotopes, Space Science Reviews (arXiv:2102.06173)",
+   "url": "https://arxiv.org/pdf/2102.06173",
+   "licence": null,
+   "read": "full"
+  },
+  "libbrecht-2012": {
+   "cite": "Libbrecht K.G., 2012, Toward a comprehensive model of snow crystal growth dynamics: 1. Overarching features and physical origins, arXiv:1211.5555",
+   "url": "https://arxiv.org/pdf/1211.5555",
+   "licence": null,
+   "read": "full"
+  },
+  "lyons-2021": {
+   "cite": "Lyons T.W. et al., 2021, Oxygenation, life, and the planetary system during Earth's middle history, Astrobiology 21, 906-923",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8403206",
+   "licence": null,
+   "read": "full"
+  },
+  "manoa-waves": {
+   "cite": "University of Hawaii, Exploring Our Fluid Earth, Wave energy and wave changes with depth",
+   "url": "https://manoa.hawaii.edu/exploringourfluidearth/node/1252",
+   "licence": null,
+   "read": "full"
+  },
+  "marchi-2014": {
+   "cite": "Marchi S. et al., 2014, Widespread mixing and burial of Earth's Hadean crust by asteroid impacts, Nature 511",
+   "url": "https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/papers/P163.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "maurice-2020": {
+   "cite": "Maurice M. et al., 2020, A long-lived magma ocean on a young Moon, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7351470",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "moody-2024": {
+   "cite": "Moody E.R.R. et al., 2024, The nature of the last universal common ancestor and its impact on the early Earth system, Nature Ecology & Evolution 8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383801/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "morbidelli-2018": {
+   "cite": "Morbidelli A. et al., 2018, The timeline of the lunar bombardment: revisited, Icarus 305, 262-276 (arXiv:1801.03756)",
+   "url": "https://arxiv.org/pdf/1801.03756",
+   "licence": null,
+   "read": "full"
+  },
+  "morris-2018": {
+   "cite": "Morris J.L. et al., 2018, The timescale of early land plant evolution, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938",
+   "licence": null,
+   "read": "full"
+  },
+  "mpifr-2019": {
+   "cite": "Max Planck Institute for Radio Astronomy, 2019, First astrophysical detection of the helium hydride ion (on Gusten R. et al., 2019, Nature)",
+   "url": "https://www.mpifr-bonn.mpg.de/pressreleases/2019/5",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-planets": {
+   "cite": "NASA Space Science Data Coordinated Archive, Planetary fact sheet (metric)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "licence": null,
+   "read": "dataset"
+  },
+  "needham-2017": {
+   "cite": "Needham D.H. & Kring D.A., 2017, Lunar volcanism produced a transient atmosphere around the ancient Moon, Earth and Planetary Science Letters 478",
+   "url": "https://core.ac.uk/download/304594013.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2023": {
+   "cite": "Nesvorny D. et al., 2023, Early bombardment of the Moon: connecting the lunar crater record to the terrestrial planet formation, Icarus (arXiv:2303.17736)",
+   "url": "https://arxiv.org/pdf/2303.17736",
+   "licence": null,
+   "read": "full"
+  },
+  "neumann-2015": {
+   "cite": "Neumann G.A. et al., 2015, Lunar impact basins revealed by Gravity Recovery and Interior Laboratory measurements, Science Advances (Table 1)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646831",
+   "licence": null,
+   "read": "full"
+  },
+  "nimmo-2024": {
+   "cite": "Nimmo F., Kleine T. & Morbidelli A., 2024, Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "noaa-2026": {
+   "cite": "NOAA Global Monitoring Laboratory, 2026, Trends in atmospheric carbon dioxide, global monthly mean",
+   "url": "https://gml.noaa.gov/ccgg/trends/global.html",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-collision": {
+   "cite": "OpenStax, Chemistry 2e, section 12.5, Collision theory",
+   "url": "https://openstax.org/books/chemistry-2e/pages/12-5-collision-theory",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "openstax-gas": {
+   "cite": "OpenStax, University Physics Volume 2, section 2.2, Pressure, temperature, and rms speed",
+   "url": "https://openstax.org/books/university-physics-volume-2/pages/2-2-pressure-temperature-and-rms-speed",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "openstax-history-1": {
+   "cite": "OpenStax, World History Volume 1, section 2.3, The Neolithic Revolution",
+   "url": "https://openstax.org/books/world-history-volume-1/pages/2-3-the-neolithic-revolution",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-phases": {
+   "cite": "OpenStax, Chemistry, chapter 10 summary, Liquids and solids",
+   "url": "https://openstax.org/books/chemistry/pages/10-summary",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "openstax-sound": {
+   "cite": "OpenStax, University Physics Volume 1, section 17.2, Speed of sound",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/17-2-speed-of-sound",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "openstax-waves": {
+   "cite": "OpenStax, University Physics Volume 1, chapter 16 summary, Waves",
+   "url": "https://openstax.org/books/university-physics-volume-1/pages/16-summary",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "pearce-2018": {
+   "cite": "Pearce B.K.D. et al., 2018, Constraining the time interval for the origin of life on Earth, Astrobiology (arXiv:1808.09460)",
+   "url": "https://arxiv.org/pdf/1808.09460",
+   "licence": null,
+   "read": "full"
+  },
+  "planck-2020": {
+   "cite": "Planck Collaboration, 2020, Planck 2018 results. VI. Cosmological parameters, Astronomy & Astrophysics 641, A6 (Table 2, last column)",
+   "url": "https://arxiv.org/pdf/1807.06209",
+   "licence": null,
+   "read": "full"
+  },
+  "raymond-2024": {
+   "cite": "Raymond S.N., 2024, The Solar System: structural overview, origins and evolution, arXiv:2404.14982",
+   "url": "https://arxiv.org/pdf/2404.14982",
+   "licence": null,
+   "read": "full"
+  },
+  "salmon-2012": {
+   "cite": "Salmon J. & Canup R.M., 2012, Lunar accretion from a Roche-interior fluid disk, Astrophysical Journal (arXiv:1210.0932)",
+   "url": "https://arxiv.org/pdf/1210.0932",
+   "licence": null,
+   "read": "full"
+  },
+  "sciencenews-2019": {
+   "cite": "Science News, 2019, How the periodic table went from a sketch to an enduring masterpiece",
+   "url": "https://www.sciencenews.org/article/periodic-table-history-chemical-elements-150-anniversary",
+   "licence": null,
+   "read": "full"
+  },
+  "stein-2020": {
+   "cite": "Stein W.E. et al., 2020, Mid-Devonian Archaeopteris roots signal revolutionary change in earliest fossil forests, Current Biology",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/157363",
+   "licence": null,
+   "read": "abstract"
+  },
+  "su-2025": {
+   "cite": "Su B. et al., 2025, South Pole-Aitken massive impact 4.25 billion years ago revealed by Chang'e-6 samples, National Science Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12086667/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "uchicago-2020": {
+   "cite": "University of Chicago News, 2020, Scientists discover oldest material on Earth: 7-billion-year-old stardust",
+   "url": "https://news.uchicago.edu/story/uchicago-field-museum-scientists-discover-oldest-material-earth-7-billion-year-old-stardust",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "uci-diffusion": {
+   "cite": "University of California Irvine, Physics 61A lecture notes, chapter 3, Diffusion",
+   "url": "https://ps.uci.edu/~cyu/p61A/LectureNotes/Chapter3/Chapter3_Diffusion.pdf",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "unsw-strings": {
+   "cite": "University of New South Wales, Strings, standing waves and harmonics",
+   "url": "https://newt.phys.unsw.edu.au/jw/strings.html",
+   "licence": null,
+   "read": "full"
+  },
+  "webb-waves": {
+   "cite": "Webb P., Introduction to Oceanography, section 10.1, Wave basics",
+   "url": "https://rwu.pressbooks.pub/webboceanography/chapter/10-1-wave-basics/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "wikipedia-craton": {
+   "cite": "Wikipedia, Craton",
+   "url": "https://en.wikipedia.org/wiki/Craton",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-double-pendulum": {
+   "cite": "Wikipedia, Double pendulum",
+   "url": "https://en.wikipedia.org/wiki/Double_pendulum",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-feedback": {
+   "cite": "Wikipedia, Feedback",
+   "url": "https://en.wikipedia.org/wiki/Feedback",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "wikipedia-karman": {
+   "cite": "Wikipedia, Karman vortex street",
+   "url": "https://en.wikipedia.org/wiki/K%C3%A1rm%C3%A1n_vortex_street",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-lunar-magma-ocean": {
+   "cite": "Wikipedia, Lunar magma ocean",
+   "url": "https://en.wikipedia.org/wiki/Lunar_magma_ocean",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-lunar-mare": {
+   "cite": "Wikipedia, Lunar mare",
+   "url": "https://en.wikipedia.org/wiki/Lunar_mare",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-seconds-pendulum": {
+   "cite": "Wikipedia, Seconds pendulum",
+   "url": "https://en.wikipedia.org/wiki/Seconds_pendulum",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "zahnle-2007": {
+   "cite": "Zahnle K. et al., 2007, Emergence of a habitable planet, Space Science Reviews",
+   "url": "https://sseh.uchicago.edu/doc/Zahnle2007.pdf",
+   "licence": null,
+   "read": "full"
+  }
+ },
+ "assets": {
+  "earth": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "gathering",
+     "name": "The Earth gathers",
+     "say": "Dust, pebbles and small planets fall together and build the Earth.",
+     "from": 4567000000,
+     "to": 4500000000,
+     "turn": 1000000,
+     "form": "gathering",
+     "look": "A small dark world with glowing scars grows as bodies strike it. Each strike leaves a molten patch that skins over and dulls. The width given is for about half of its weight.",
+     "trigger": {
+      "say": "Pebbles in the disc clump into the first small worlds.",
+      "kind": "event",
+      "of": "solar-system/planetesimals"
+     },
+     "matters": [
+      "It grows with each strike",
+      "Glowing scars",
+      "It pulls itself round"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Every body pulls on the others until most have fallen together.",
+       "how": "step"
+      },
+      {
+       "law": "hydrostatic",
+       "say": "Its own weight pulls it into a ball.",
+       "how": "exact",
+       "numbers": {
+        "share_of_mass_today": 0.55
+       }
+      },
+      {
+       "law": "impact",
+       "say": "Each strike turns its speed into heat and leaves a hole.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Throw rocks at it",
+     "place": {
+      "size": 10440000,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "lammer-2021",
+      "kegerreis-2022",
+      "raymond-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "It was mostly done in a few million years if pebbles built it, or took tens of millions if larger bodies collided."
+    },
+    {
+     "id": "lava",
+     "name": "An ocean of lava",
+     "say": "Another young planet strikes, and the Earth becomes a ball of lava under a sky of rock vapour.",
+     "from": 4500000000,
+     "to": 4498000000,
+     "turn": 1000,
+     "form": "lava",
+     "look": "For the first thousand years it shines like a small star, wrapped in white and orange cloud, with no ground in sight. Then the cloud clears to a dull red sea of lava where dark plates of crust form, crack and sink.",
+     "trigger": {
+      "say": "A world the size of Mars strikes it.",
+      "kind": "event",
+      "of": "earth/contact"
+     },
+     "matters": [
+      "It glows",
+      "Bands of rock vapour, then bare lava",
+      "Plates of crust form and sink"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "The rock cloud glows by its heat and so loses it.",
+       "how": "exact",
+       "numbers": {
+        "temperature_c": 2227
+       }
+      },
+      {
+       "law": "convection",
+       "say": "Hot lava rises, cools at the top and sinks.",
+       "how": "step"
+      },
+      {
+       "law": "cooling",
+       "say": "The skin thickens as heat leaves.",
+       "how": "exact",
+       "numbers": {
+        "temperature_c": 1527
+       }
+      },
+      {
+       "law": "spin",
+       "say": "It turns fast after the blow.",
+       "how": "exact",
+       "numbers": {
+        "day_hours": 5
+       }
+      },
+      {
+       "law": "impact",
+       "say": "The strike itself follows finished runs of the collision.",
+       "how": "bake",
+       "numbers": {
+        "impact_speed_km_per_s": 9,
+        "angle_degrees": 45
+       }
+      }
+     ],
+     "hand": "Stir the lava",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "zahnle-2007",
+      "kegerreis-2022",
+      "korenaga-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "The date of the collision is a choice within 4,530 to 4,400 million years ago. The lava may have set in 100,000 years and not in 2 million. The sinking plates are a picture taken from lava lakes."
+    },
+    {
+     "id": "hot-sea",
+     "name": "A hot sea",
+     "say": "The rock sets, the steam turns to rain, and a deep hot sea covers nearly everything.",
+     "from": 4498000000,
+     "to": 4404000000,
+     "turn": 100000,
+     "form": "sea",
+     "look": "Rain hisses on dark new ground, pools and joins into one steaming grey-green sea under a heavy haze. Bright strikes come often. The colours are ours.",
+     "trigger": {
+      "say": "The ground cools enough for rain to stay on it.",
+      "kind": "event",
+      "of": "earth/first-rain"
+     },
+     "matters": [
+      "One sea with almost no land",
+      "Heavy haze",
+      "Rocks still fall from space"
+     ],
+     "physics": [
+      {
+       "law": "phase-change",
+       "say": "Steam turns to water when the air has cooled, at a high heat because the air is heavy.",
+       "how": "exact",
+       "numbers": {
+        "sea_temperature_c": 227
+       }
+      },
+      {
+       "law": "impact",
+       "say": "Large strikes boil part of the sea and it rains back.",
+       "how": "exact"
+      },
+      {
+       "law": "tide",
+       "say": "The Moon is near, so its pull across the Earth is many times what it is now.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Make it rain",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.15,
+      "region": "earth"
+     },
+     "source": [
+      "zahnle-2007",
+      "nesvorny-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "It may have cooled within 10 million years or stayed hot for many tens of millions."
+    },
+    {
+     "id": "first-crust",
+     "name": "The first crust",
+     "say": "Small dark lands rise from the sea, and some of their crystals still exist.",
+     "from": 4404000000,
+     "to": 3000000000,
+     "turn": 100000000,
+     "form": "islands",
+     "look": "Low patches of dark crust and lines of volcanoes stand in a wide sea. Strikes bury and melt them again and again, less often as time goes on.",
+     "trigger": {
+      "say": "A crystal sets in cooling rock and lasts until today.",
+      "kind": "event",
+      "of": "earth/first-crust"
+     },
+     "matters": [
+      "Dark islands in a wide sea",
+      "Strikes that become rare",
+      "Volcanoes"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "Lighter rock floats higher and so stands out of the sea.",
+       "how": "exact"
+      },
+      {
+       "law": "impact",
+       "say": "Scars are made and then covered.",
+       "how": "exact"
+      },
+      {
+       "law": "convection",
+       "say": "The hot inside turns over and feeds volcanoes.",
+       "how": "step"
+      }
+     ],
+     "hand": "Raise an island",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.2,
+      "region": "earth"
+     },
+     "source": [
+      "pearce-2018",
+      "marchi-2014",
+      "korenaga-2021",
+      "nesvorny-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "The crystals are dated to within 8 million years. How much land there was is not known. Some find a quarter of the land of today by 4,000 million years ago, others nearly all of it."
+    },
+    {
+     "id": "plates",
+     "name": "Drifting plates and rusting air",
+     "say": "The land grows and begins to drift, and later the air fills with oxygen and the ground rusts.",
+     "from": 3000000000,
+     "to": 717500000,
+     "turn": 500000000,
+     "form": "drifting",
+     "look": "Wide bare lands join and part. From about 2,460 million years ago the ground turns red and the haze thins, and ice comes and goes. No plants grow on the land.",
+     "trigger": {
+      "say": "Plates begin to slide under one another in many places.",
+      "kind": "event",
+      "of": "earth/plate-tectonics"
+     },
+     "matters": [
+      "Wide bare lands that drift",
+      "The ground turns red",
+      "Clearer sky"
+     ],
+     "physics": [
+      {
+       "law": "plates",
+       "say": "Each plate turns about a pole. For most of this age the paths are not known, so they are drawn and not measured.",
+       "how": "bake"
+      },
+      {
+       "law": "convection",
+       "say": "Heat from below drives them.",
+       "how": "bake"
+      },
+      {
+       "law": "carbon-balance",
+       "say": "Oxygen stays in the air once more is made than is used up.",
+       "how": "bake",
+       "numbers": {
+        "oxygen_before_percent_of_today": 0.0001,
+        "oxygen_later_percent_of_today": 1
+       }
+      }
+     ],
+     "hand": "Push a plate",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.35,
+      "region": "earth"
+     },
+     "source": [
+      "dhuime-2018",
+      "gumsley-2017",
+      "catling-2020",
+      "lyons-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "The start of modern plates is dated from over 3,000 to under 1,000 million years ago. The date here is one view among many. Oxygen rose in fits and starts between 2,460 and 2,060 million years ago."
+    },
+    {
+     "id": "freezes",
+     "name": "The great freezes",
+     "say": "Ice spreads from the poles to the tropics and covers the Earth, twice.",
+     "from": 717500000,
+     "to": 634700000,
+     "turn": 1000000,
+     "form": "ice",
+     "look": "A white globe with dark cracks and dusty patches near the middle. It thaws for some millions of years between the two freezes, and then closes over again.",
+     "trigger": {
+      "say": "Ice reaches so far that it cools the Earth by its own whiteness.",
+      "kind": "event",
+      "of": "earth/sturtian"
+     },
+     "matters": [
+      "White from pole to pole",
+      "A thaw in the middle",
+      "Volcanoes go on under the ice"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "Ice throws back sunlight, which makes more ice.",
+       "how": "step"
+      },
+      {
+       "law": "phase-change",
+       "say": "Sea water freezes at the top and floats.",
+       "how": "exact"
+      },
+      {
+       "law": "carbon-balance",
+       "say": "Volcanoes add carbon dioxide until the ice gives way.",
+       "how": "bake",
+       "numbers": {
+        "carbon_dioxide_ppm_at_end": 32000
+       }
+      }
+     ],
+     "hand": "Warm the air",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.35,
+      "region": "earth"
+     },
+     "source": [
+      "hoffman-2017"
+     ],
+     "sure": "measured",
+     "dispute": "The two freezes are dated. How much open water was left is argued over, and the start of the second is poorly known."
+    },
+    {
+     "id": "living",
+     "name": "The green Earth",
+     "say": "Animals fill the sea, plants turn the land green, and the lands gather and part again.",
+     "from": 634700000,
+     "to": 12000,
+     "turn": 2000000,
+     "form": "green",
+     "look": "Blue sea and white cloud. The land is brown until about 470 million years ago, then green creeps in from the wet places. Lands join into one and split into those we know, and ice returns at the poles from time to time.",
+     "trigger": {
+      "say": "The ice melts.",
+      "kind": "amount",
+      "of": "earth/surfaceTemperature",
+      "above": 0
+     },
+     "matters": [
+      "Green on the land",
+      "Lands that move",
+      "Ice that comes and goes at the poles"
+     ],
+     "physics": [
+      {
+       "law": "plates",
+       "say": "The plates follow a published reconstruction.",
+       "how": "bake"
+      },
+      {
+       "law": "carbon-balance",
+       "say": "Air, rock and living things trade carbon, and the heat follows.",
+       "how": "bake"
+      },
+      {
+       "law": "tide",
+       "say": "Tides slow the spin.",
+       "how": "exact",
+       "numbers": {
+        "day_hours_at_620_million_years": 22.27
+       }
+      }
+     ],
+     "hand": "Move through time",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.5,
+      "region": "earth"
+     },
+     "source": [
+      "hoffman-2017",
+      "morris-2018",
+      "judd-2024",
+      "kocsis-2023",
+      "farhat-2022"
+     ],
+     "sure": "modelled",
+     "dispute": "Clocks in genes say plants came ashore as early as 515 million years ago. The first sure spores are about 469 million years old."
+    },
+    {
+     "id": "human",
+     "name": "The human Earth",
+     "say": "People farm the land, build cities and change the air.",
+     "from": 12000,
+     "to": 0,
+     "turn": 5000,
+     "form": "human",
+     "look": "The globe we know. Pale patches of fields spread by the rivers, then towns, then borders. At the start the northern ice is still melting and the sea is still rising.",
+     "trigger": {
+      "say": "People begin to sow and to store.",
+      "kind": "event",
+      "of": "life/farming"
+     },
+     "matters": [
+      "Coasts as we know them",
+      "Fields and cities",
+      "Warming air"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Fields and towns follow the record of where people lived.",
+       "how": "bake"
+      },
+      {
+       "law": "carbon-balance",
+       "say": "Burning adds carbon faster than sea and rock take it up.",
+       "how": "bake",
+       "numbers": {
+        "carbon_dioxide_ppm_before_industry": 276,
+        "carbon_dioxide_ppm_2026": 425
+       }
+      },
+      {
+       "law": "spin",
+       "say": "It turns once a day.",
+       "how": "exact",
+       "numbers": {
+        "day_hours": 24
+       }
+      }
+     ],
+     "hand": "Turn it",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.6,
+      "region": "earth"
+     },
+     "source": [
+      "openstax-history-1",
+      "lambeck-2014",
+      "noaa-2026",
+      "judd-2024"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "dot",
+      "name": "A blue dot",
+      "say": "From far away the Earth is one blue dot.",
+      "from": 0,
+      "to": 24,
+      "turn": 0,
+      "form": "dot",
+      "look": "A round blue mark with a trace of white, lit from one side.",
+      "trigger": {
+       "say": "You move far away.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "It is round and blue"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "What is twice as far looks half as wide.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 12742000,
+       "complexity": 0.2,
+       "region": "earth"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "globe",
+      "name": "A globe",
+      "say": "Closer in, the sea, the lands and the ice can be told apart.",
+      "from": 24,
+      "to": 900,
+      "turn": 16,
+      "form": "globe",
+      "look": "A lit ball with sea, land, ice and cloud. It turns, and half of it is in the dark.",
+      "trigger": {
+       "say": "You come closer.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Land and sea",
+       "The line between day and night"
+      ],
+      "physics": [
+       {
+        "law": "spin",
+        "say": "It turns once a day.",
+        "how": "exact",
+        "numbers": {
+         "day_hours": 24
+        }
+       },
+       {
+        "law": "geometry",
+        "say": "The Sun lights one half at a time.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Turn it",
+      "place": {
+       "size": 12742000,
+       "complexity": 0.6,
+       "region": "earth"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "coast",
+      "name": "Coasts and places",
+      "say": "Closest of all, there are coasts, rivers and towns.",
+      "from": 900,
+      "to": null,
+      "turn": 300,
+      "form": "coast",
+      "look": "The edge of the globe leaves the page. Coasts show more bends the closer you look.",
+      "trigger": {
+       "say": "You come closer still.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "The line of the coast",
+       "Rivers and towns"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "More of a coast shows at each closer look.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Go down to the ground",
+      "place": {
+       "size": 12742000,
+       "complexity": 0.6,
+       "region": "earth"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "moon": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "gathers",
+     "name": "The Moon gathers",
+     "say": "What the collision threw out comes together close to the Earth.",
+     "from": 4499999999.99943,
+     "to": 4499999800,
+     "turn": 0.003,
+     "form": "debris",
+     "look": "A long arm of glowing rock swings round the Earth. In the quick version one clump rounds itself off within a day and a half. In the slow one a flat hot ring feeds many moonlets until one wins. The width given is that of the ring.",
+     "trigger": {
+      "say": "A world the size of Mars strikes the Earth.",
+      "kind": "event",
+      "of": "earth/contact"
+     },
+     "matters": [
+      "A glowing ring round the Earth",
+      "A ball gathers at its outer edge"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Pieces outside a certain distance pull together.",
+       "how": "step"
+      },
+      {
+       "law": "tide",
+       "say": "Closer in than about three Earth radii the pull of the Earth keeps them apart.",
+       "how": "exact",
+       "numbers": {
+        "edge_earth_radii": 2.9
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "Hot melt glows and cools.",
+       "how": "exact",
+       "numbers": {
+        "ring_temperature_k": 2000
+       }
+      }
+     ],
+     "hand": "Gather the pieces",
+     "place": {
+      "size": 37000000,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "kegerreis-2022",
+      "salmon-2012"
+     ],
+     "sure": "modelled",
+     "dispute": "It took hours, a few months or up to 200 years, by different models. The date of the collision is itself a choice within 4,530 to 4,400 million years ago."
+    },
+    {
+     "id": "molten",
+     "name": "A molten Moon",
+     "say": "The young Moon is a ball of lava, very wide in the sky of the Earth.",
+     "from": 4499999800,
+     "to": 4499000000,
+     "turn": 100,
+     "form": "molten",
+     "look": "An orange-red ball with a thin dark skin that keeps splitting. From the Earth it looks about ten times as wide as ours does now.",
+     "trigger": {
+      "say": "The last large pieces fall in and it is whole.",
+      "kind": "event",
+      "of": "moon/moon-gathers"
+     },
+     "matters": [
+      "It glows",
+      "A dark skin that splits",
+      "Close to the Earth"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "It glows by its own heat.",
+       "how": "exact"
+      },
+      {
+       "law": "convection",
+       "say": "Lava rises, cools and sinks.",
+       "how": "step"
+      },
+      {
+       "law": "cooling",
+       "say": "A skin forms and thickens.",
+       "how": "exact"
+      },
+      {
+       "law": "gravity-orbit",
+       "say": "It goes round quickly because it is near.",
+       "how": "exact",
+       "numbers": {
+        "distance_km": 39500
+       }
+      }
+     ],
+     "hand": "Break the skin",
+     "place": {
+      "size": 3474800,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "salmon-2012",
+      "barr-2016",
+      "nasa-planets"
+     ],
+     "sure": "modelled",
+     "dispute": "The first depth of the lava is put at 200 kilometres to more than 1,000."
+    },
+    {
+     "id": "pale-crust",
+     "name": "A pale crust",
+     "say": "Light crystals float up and make the bright face of the Moon.",
+     "from": 4499000000,
+     "to": 4250000000,
+     "turn": 70000000,
+     "form": "pale",
+     "look": "Pale grey rafts drift, meet and join until only cracks glow. About 4,350 million years ago lava may have broken through again in wide floods.",
+     "trigger": {
+      "say": "Only a fifth of the lava is left, and what sets now is light enough to float.",
+      "kind": "amount",
+      "of": "moon/magmaOceanLeft",
+      "below": 0.2
+     },
+     "matters": [
+      "Pale rafts that join",
+      "Cracks that glow"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "Light crystals rise and heavy ones sink.",
+       "how": "exact"
+      },
+      {
+       "law": "phase-change",
+       "say": "Different crystals set at different heats.",
+       "how": "exact",
+       "numbers": {
+        "share_set_when_crust_floats": 0.8
+       }
+      },
+      {
+       "law": "cooling",
+       "say": "The lid keeps the heat in and slows the cooling.",
+       "how": "exact"
+      },
+      {
+       "law": "tide",
+       "say": "The pull of the Earth moves it outward and may have kneaded it until it melted.",
+       "how": "exact",
+       "numbers": {
+        "distance_km_at_4350_million_years": 121000
+       }
+      }
+     ],
+     "hand": "Float a crystal",
+     "place": {
+      "size": 3474800,
+      "complexity": 0.15,
+      "region": "earth"
+     },
+     "source": [
+      "dauphas-2025",
+      "maurice-2020",
+      "wikipedia-lunar-magma-ocean",
+      "nimmo-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "It was finished near 4,430 million years ago in one study, and others allow 200 million years. The second melting is a new idea."
+    },
+    {
+     "id": "struck",
+     "name": "Struck again and again",
+     "say": "Great rocks fall and leave rings hundreds of kilometres wide.",
+     "from": 4250000000,
+     "to": 3900000000,
+     "turn": 3000000,
+     "form": "struck",
+     "look": "A flash, a curtain of debris, rings that freeze in place, and pale rays that fade. The strikes are far apart in time. The great southern basin comes first and Imbrium near the end.",
+     "trigger": {
+      "say": "A huge rock opens the great southern basin.",
+      "kind": "event",
+      "of": "moon/basins"
+     },
+     "matters": [
+      "Great round scars",
+      "Pale rays"
+     ],
+     "physics": [
+      {
+       "law": "impact",
+       "say": "A harder blow makes a wider ring.",
+       "how": "exact",
+       "numbers": {
+        "south_pole_aitken_km": 2400,
+        "imbrium_km": 1321
+       }
+      },
+      {
+       "law": "ballistic",
+       "say": "Debris flies out in curves and lands all round.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Throw a rock at it",
+     "place": {
+      "size": 3474800,
+      "complexity": 0.2,
+      "region": "earth"
+     },
+     "source": [
+      "su-2025",
+      "nesvorny-2023",
+      "morbidelli-2018",
+      "neumann-2015"
+     ],
+     "sure": "measured",
+     "dispute": "The southern basin is dated to within 5 million years. Imbrium is put between 3,930 and 3,720 million years ago. A sudden storm of strikes near 3,900 is now thought unlikely."
+    },
+    {
+     "id": "dark-plains",
+     "name": "The dark plains",
+     "say": "Lava wells up into the basins and sets dark.",
+     "from": 3900000000,
+     "to": 1200000000,
+     "turn": 800000000,
+     "form": "plains",
+     "look": "Low red cracks open inside the basins. Smooth dark sheets spread to the rims and stop. The face with its dark patches is complete by about 3,100 million years ago.",
+     "trigger": {
+      "say": "Lava from deep inside begins to fill the basins.",
+      "kind": "amount",
+      "of": "moon/maria",
+      "above": 0.01
+     },
+     "matters": [
+      "Dark patches on a pale face",
+      "Lava that spreads and stops"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "Thin lava runs down into the low ground and fills it level.",
+       "how": "bake",
+       "numbers": {
+        "share_of_moon_covered": 0.16
+       }
+      },
+      {
+       "law": "cooling",
+       "say": "Each sheet sets from the top.",
+       "how": "exact"
+      },
+      {
+       "law": "impact",
+       "say": "A few great strikes still come at the start.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Let the lava in",
+     "place": {
+      "size": 3474800,
+      "complexity": 0.2,
+      "region": "earth"
+     },
+     "source": [
+      "needham-2017",
+      "wikipedia-lunar-mare"
+     ],
+     "sure": "modelled",
+     "dispute": "The end is a count of craters and not a date from a rock. The youngest samples brought back are about 2,030 million years old."
+    },
+    {
+     "id": "quiet",
+     "name": "The quiet Moon",
+     "say": "Little happens now but small strikes, and it drifts slowly away.",
+     "from": 1200000000,
+     "to": 0,
+     "turn": 100000000,
+     "form": "quiet",
+     "look": "A still grey face with its dark patches, a little smaller in the sky as time runs on. The Sun lights one half, so from the Earth it waxes and wanes.",
+     "trigger": {
+      "say": "The last lava sets.",
+      "kind": "event",
+      "of": "moon/quiet-moon"
+     },
+     "matters": [
+      "The dark patches we know",
+      "Its light grows and shrinks each month",
+      "Always the same face"
+     ],
+     "physics": [
+      {
+       "law": "gravity-orbit",
+       "say": "It goes round the Earth in about a month.",
+       "how": "exact",
+       "numbers": {
+        "distance_km": 383600
+       }
+      },
+      {
+       "law": "tide",
+       "say": "The tides it raises push it away and hold one face to us.",
+       "how": "exact"
+      },
+      {
+       "law": "geometry",
+       "say": "How much of the lit half we see depends on where it stands.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pull it round the Earth",
+     "place": {
+      "size": 3474800,
+      "complexity": 0.2,
+      "region": "earth"
+     },
+     "source": [
+      "farhat-2022",
+      "wikipedia-lunar-mare",
+      "nasa-planets"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ]
+  },
+  "stone": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "grain",
+     "name": "The first grains",
+     "say": "The first solid grains set out of hot gas near the young Sun.",
+     "from": 4567300000,
+     "to": 4500000000,
+     "turn": 300000,
+     "form": "grain",
+     "look": "Pale grains no bigger than a fingernail drift, stick and gather into rubble and small worlds.",
+     "trigger": {
+      "say": "Hot gas near the Sun cools enough for solids.",
+      "kind": "event",
+      "of": "solar-system/first-solids"
+     },
+     "matters": [
+      "A pale speck",
+      "Grains that stick"
+     ],
+     "physics": [
+      {
+       "law": "phase-change",
+       "say": "Gas turns straight to solid as it cools.",
+       "how": "exact"
+      },
+      {
+       "law": "gravity-many",
+       "say": "Once there are enough, they pull each other together.",
+       "how": "step"
+      }
+     ],
+     "hand": "Stick two together",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.05,
+      "region": "earth"
+     },
+     "source": [
+      "desch-2023",
+      "hazen-2010"
+     ],
+     "sure": "measured",
+     "dispute": "The age of the first solids is given as 4,567.3 or 4,568.4 million years."
+    },
+    {
+     "id": "melted",
+     "name": "Melted",
+     "say": "The great collision melts the rock of the Earth.",
+     "from": 4500000000,
+     "to": 4498000000,
+     "turn": 1000,
+     "form": "melt",
+     "look": "The stone loses its edges, glows and runs. Dark skin wrinkles on it and is drawn under.",
+     "trigger": {
+      "say": "A world the size of Mars strikes the Earth.",
+      "kind": "event",
+      "of": "earth/contact"
+     },
+     "matters": [
+      "It glows and runs"
+     ],
+     "physics": [
+      {
+       "law": "phase-change",
+       "say": "Rock melts over a range of heats and takes in heat while it does.",
+       "how": "exact",
+       "numbers": {
+        "surface_temperature_c": 1527
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "The hotter it is, the whiter it glows.",
+       "how": "exact"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "Melted rock flows, slowly.",
+       "how": "step"
+      }
+     ],
+     "hand": "Heat it",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.05,
+      "region": "earth"
+     },
+     "source": [
+      "zahnle-2007",
+      "kegerreis-2022"
+     ],
+     "sure": "modelled",
+     "dispute": "Rock may have set again within 100,000 years."
+    },
+    {
+     "id": "set",
+     "name": "Set hard",
+     "say": "The lava cools and sets into dark, fine-grained rock.",
+     "from": 4498000000,
+     "to": 4000000000,
+     "turn": 10000000,
+     "form": "dark",
+     "look": "A dark lump with sharp edges, cracked as it shrank. A few pale crystals show where some of it cooled slowly deep down.",
+     "trigger": {
+      "say": "The surface cools and the first rain falls.",
+      "kind": "event",
+      "of": "earth/first-rain"
+     },
+     "matters": [
+      "Dark with sharp edges",
+      "Cracks"
+     ],
+     "physics": [
+      {
+       "law": "cooling",
+       "say": "It sets from the outside in.",
+       "how": "exact"
+      },
+      {
+       "law": "crystal-growth",
+       "say": "Slow cooling makes large crystals and quick cooling makes small ones.",
+       "how": "bake"
+      },
+      {
+       "law": "fracture",
+       "say": "It shrinks as it cools and cracks.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Break it",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "zahnle-2007",
+      "pearce-2018",
+      "hazen-2010"
+     ],
+     "sure": "modelled",
+     "dispute": "No whole rock from most of this time is left. Its look is taken from later lava."
+    },
+    {
+     "id": "squeezed",
+     "name": "Buried and squeezed",
+     "say": "Deep in the first lands, rock is melted again or baked and squeezed into bands.",
+     "from": 4000000000,
+     "to": 3480000000,
+     "turn": 100000000,
+     "form": "banded",
+     "look": "The grains flatten and line up. Light and dark bands bend like folded cloth.",
+     "trigger": {
+      "say": "Thick, lasting pieces of land form, and rock is buried under them.",
+      "kind": "event",
+      "of": "earth/first-cratons"
+     },
+     "matters": [
+      "Light and dark bands",
+      "Folds"
+     ],
+     "physics": [
+      {
+       "law": "heat",
+       "say": "Heat spreads into it from below.",
+       "how": "exact"
+      },
+      {
+       "law": "phase-change",
+       "say": "New crystals replace the old ones without the whole melting.",
+       "how": "exact"
+      },
+      {
+       "law": "elastic",
+       "say": "It bends a little and springs back, until it gives and flows.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Squeeze it",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.12,
+      "region": "earth"
+     },
+     "source": [
+      "wikipedia-craton",
+      "hazen-2010",
+      "korenaga-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "Baking and squeezing have gone on ever since. The date is that of the oldest lasting land."
+    },
+    {
+     "id": "worn",
+     "name": "Worn and laid down",
+     "say": "Water breaks the rock to sand and lays it down in layers.",
+     "from": 3480000000,
+     "to": 2460000000,
+     "turn": 100000000,
+     "form": "layers",
+     "look": "Corners round off. Sand and mud settle in flat sheets, some of them bound by mats of microbes, and set into stone.",
+     "trigger": {
+      "say": "Mats of microbes in shallow water leave the first sure layers of life.",
+      "kind": "event",
+      "of": "life/stromatolites"
+     },
+     "matters": [
+      "Round corners",
+      "Flat layers"
+     ],
+     "physics": [
+      {
+       "law": "erosion",
+       "say": "Water and ice take off the corners first.",
+       "how": "bake"
+      },
+      {
+       "law": "buoyancy",
+       "say": "Large grains sink before small ones.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Roll it in a stream",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.12,
+      "region": "earth"
+     },
+     "source": [
+      "djokic-2017",
+      "hazen-2010"
+     ],
+     "sure": "modelled",
+     "dispute": "Rock has been worn since the first rain. The date is that of the oldest widely accepted layers built by life, not of the first sand."
+    },
+    {
+     "id": "rusted",
+     "name": "Rusted",
+     "say": "Oxygen in the air turns iron in the rock red.",
+     "from": 2460000000,
+     "to": 538800000,
+     "turn": 200000000,
+     "form": "red",
+     "look": "A red-brown skin creeps in from the cracks. Whole beds of sand turn red.",
+     "trigger": {
+      "say": "Oxygen begins to build up in the air.",
+      "kind": "event",
+      "of": "life/oxygen-rises"
+     },
+     "matters": [
+      "Red rust",
+      "Rust creeps in from the cracks"
+     ],
+     "physics": [
+      {
+       "law": "reaction-rate",
+       "say": "Iron joins with oxygen, faster where it is wet and warm.",
+       "how": "exact"
+      },
+      {
+       "law": "diffusion",
+       "say": "Oxygen works its way in from the outside.",
+       "how": "exact"
+      },
+      {
+       "law": "erosion",
+       "say": "Ice may have scraped much rock away during the great freezes.",
+       "how": "bake",
+       "numbers": {
+        "rock_lost_km_low": 3,
+        "rock_lost_km_high": 5
+       }
+      }
+     ],
+     "hand": "Let the air in",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.12,
+      "region": "earth"
+     },
+     "source": [
+      "gumsley-2017",
+      "hazen-2010",
+      "hoffman-2017",
+      "keller-2019"
+     ],
+     "sure": "modelled",
+     "dispute": "One study finds that the great freezes scraped 3 to 5 kilometres off the lands on average. Others explain the missing rock without ice."
+    },
+    {
+     "id": "shells",
+     "name": "Stone made by life",
+     "say": "Shells pile up on the sea floor and become rock, and old rock goes on being melted, squeezed and worn.",
+     "from": 538800000,
+     "to": 0,
+     "turn": 50000000,
+     "form": "shelly",
+     "look": "A pale stone full of small curved shells. Beside it lie all the older kinds, for every one of them is still being made.",
+     "trigger": {
+      "say": "Animals with shells spread through the sea.",
+      "kind": "event",
+      "of": "life/cambrian"
+     },
+     "matters": [
+      "Small shells in the stone",
+      "Every older kind goes on"
+     ],
+     "physics": [
+      {
+       "law": "erosion",
+       "say": "It is worn down again, and the round goes on.",
+       "how": "bake"
+      },
+      {
+       "law": "chance",
+       "say": "Which path a grain takes is a matter of chance.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Look for a shell",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.15,
+      "region": "earth"
+     },
+     "source": [
+      "hazen-2010",
+      "daley-2018"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "lump",
+      "name": "A lump",
+      "say": "From a little way off a stone is a lump with an edge.",
+      "from": 0,
+      "to": 160,
+      "turn": 0,
+      "form": "lump",
+      "look": "A few flat faces and a dark side.",
+      "trigger": {
+       "say": "You stand back.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Its outline"
+      ],
+      "physics": [
+       {
+        "law": "statics",
+        "say": "It rests on the face that keeps it steady.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Turn it over",
+      "place": {
+       "size": 0.1,
+       "complexity": 0.1,
+       "region": "earth"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "grains",
+      "name": "Grains",
+      "say": "Closer in, it is made of many grains of a few kinds.",
+      "from": 160,
+      "to": 900,
+      "turn": 80,
+      "form": "grains",
+      "look": "Pale, glassy and dark grains fit together with no gaps.",
+      "trigger": {
+       "say": "You come closer.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Grains that fit together"
+      ],
+      "physics": [
+       {
+        "law": "crystal-growth",
+        "say": "Each grain grew until it met its neighbour.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Pick out one grain",
+      "place": {
+       "size": 0.1,
+       "complexity": 0.12,
+       "region": "earth"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "lattice",
+      "name": "Rows of atoms",
+      "say": "Closest of all, each grain is a crystal, with its atoms in rows.",
+      "from": 900,
+      "to": null,
+      "turn": 300,
+      "form": "lattice",
+      "look": "The grain opens into even rows that change direction where one grain meets the next.",
+      "trigger": {
+       "say": "You come closer still.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Atoms in rows"
+      ],
+      "physics": [
+       {
+        "law": "bonding",
+        "say": "Each atom sits where the pull and the push on it balance.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Follow a row",
+      "place": {
+       "size": 0.1,
+       "complexity": 0.15,
+       "region": "physics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "crystal": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "stardust",
+     "name": "Dust from other stars",
+     "say": "The oldest crystals that we hold are specks that formed round other stars.",
+     "from": 7000000000,
+     "to": 4567300000,
+     "turn": 1000000,
+     "form": "dust",
+     "look": "A sharp dark speck, far too small to see, drifts in the cold. Others like it had formed before and are lost.",
+     "trigger": {
+      "say": "Gas thrown off by an old star cools.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A tiny speck with flat faces"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "Atoms join where the gas has cooled enough.",
+       "how": "bake"
+      },
+      {
+       "law": "phase-change",
+       "say": "Gas turns straight to solid.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Cool the gas",
+     "place": {
+      "size": 0.000005,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "uchicago-2020",
+      "hazen-2010"
+     ],
+     "sure": "guess",
+     "dispute": "The date is that of the oldest grains we hold. The first crystals of all formed round the first stars that threw off carbon, much earlier. The page that gives this age was not opened, so the date is a guess here, and so is the size."
+    },
+    {
+     "id": "disc",
+     "name": "Crystals round the young Sun",
+     "say": "About sixty kinds of crystal set out of the hot gas round the Sun.",
+     "from": 4567300000,
+     "to": 4404000000,
+     "turn": 1000000,
+     "form": "grains",
+     "look": "Small pale and dark grains, some melted to beads and set again. When the Earth melts, its own are lost.",
+     "trigger": {
+      "say": "Hot gas near the Sun cools.",
+      "kind": "event",
+      "of": "solar-system/first-solids"
+     },
+     "matters": [
+      "Many small grains",
+      "A few plain kinds"
+     ],
+     "physics": [
+      {
+       "law": "phase-change",
+       "say": "Each kind sets at its own heat.",
+       "how": "exact"
+      },
+      {
+       "law": "crystal-growth",
+       "say": "They grow until the gas is used up.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Cool the gas",
+     "place": {
+      "size": 0.001,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "hazen-2010",
+      "desch-2023"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "zircon",
+     "name": "A crystal that lasts",
+     "say": "A zircon sets in the young crust and is still here to be held.",
+     "from": 4404000000,
+     "to": 4000000000,
+     "turn": 1000000,
+     "form": "zircon",
+     "look": "A small pale prism with pointed ends grows in cooling rock, layer on layer.",
+     "trigger": {
+      "say": "Melted rock in the crust cools slowly.",
+      "kind": "event",
+      "of": "earth/first-crust"
+     },
+     "matters": [
+      "One small pale prism",
+      "Rings of growth inside"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "It grows a layer at a time.",
+       "how": "bake"
+      },
+      {
+       "law": "decay",
+       "say": "Uranium inside turns to lead at a steady rate, which gives its age.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Read its age",
+     "place": {
+      "size": 0.0002,
+      "complexity": 0.12,
+      "region": "physics"
+     },
+     "source": [
+      "pearce-2018"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest is 4,404 million years old, give or take 8. Another study counts from 4,380. The size is a guess."
+    },
+    {
+     "id": "large",
+     "name": "Large crystals",
+     "say": "Granite forms, and in the last of its melt crystals grow large.",
+     "from": 4000000000,
+     "to": 2460000000,
+     "turn": 100000000,
+     "form": "large",
+     "look": "Long clear prisms grow inward from the walls of a crack until they meet.",
+     "trigger": {
+      "say": "Crust melts a second time, and rare elements gather in what sets last.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Long clear prisms",
+      "Flat faces that meet at the same angles"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "A face grows as atoms find a place on it, and the slowest faces are the ones that remain.",
+       "how": "step"
+      },
+      {
+       "law": "cooling",
+       "say": "Slow cooling gives time to grow large.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Grow a face",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "hazen-2010"
+     ],
+     "sure": "modelled",
+     "dispute": "The dates are those of a review, in round numbers."
+    },
+    {
+     "id": "coloured",
+     "name": "Crystals made by air",
+     "say": "Oxygen in the air and water makes thousands of new kinds, many of them brightly coloured.",
+     "from": 2460000000,
+     "to": 538800000,
+     "turn": 200000000,
+     "form": "coloured",
+     "look": "Green, blue and red crusts and needles grow on old grey ore.",
+     "trigger": {
+      "say": "Oxygen begins to build up in the air.",
+      "kind": "event",
+      "of": "life/oxygen-rises"
+     },
+     "matters": [
+      "Bright colour",
+      "Crusts on old ore"
+     ],
+     "physics": [
+      {
+       "law": "reaction-rate",
+       "say": "Oxygen and water join with metals in the rock.",
+       "how": "exact"
+      },
+      {
+       "law": "crystal-growth",
+       "say": "New crystals grow on the old.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Let the air in",
+     "place": {
+      "size": 0.05,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "hazen-2010",
+      "gumsley-2017"
+     ],
+     "sure": "modelled",
+     "dispute": "That life is behind most kinds of mineral is a proposal, though widely repeated. The colours drawn are ours."
+    },
+    {
+     "id": "grown",
+     "name": "Crystals grown by life",
+     "say": "Animals begin to grow crystals of their own, as shells and bones.",
+     "from": 538800000,
+     "to": 0,
+     "turn": 20000000,
+     "form": "shell",
+     "look": "Tiny bricks are laid in curved sheets, each in line with its neighbours.",
+     "trigger": {
+      "say": "Animals with shells spread through the sea.",
+      "kind": "event",
+      "of": "life/cambrian"
+     },
+     "matters": [
+      "Small bricks in a curve",
+      "Order made by a living thing"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "A living skin decides where the crystal may grow.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Build a shell",
+     "place": {
+      "size": 0.02,
+      "complexity": 0.25,
+      "region": "physics"
+     },
+     "source": [
+      "hazen-2010",
+      "daley-2018"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "face",
+      "name": "Flat faces",
+      "say": "A crystal has flat faces that meet at fixed angles.",
+      "from": 0,
+      "to": 240,
+      "turn": 0,
+      "form": "faces",
+      "look": "A clear solid with straight edges that catches light one face at a time.",
+      "trigger": {
+       "say": "You stand back.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Flat faces and straight edges"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The angles are the same however large it grows.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Turn it",
+      "place": {
+       "size": 0.05,
+       "complexity": 0.15,
+       "region": "physics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "rows",
+      "name": "Rows of atoms",
+      "say": "Inside, the same small group of atoms is repeated in rows.",
+      "from": 240,
+      "to": 900,
+      "turn": 120,
+      "form": "rows",
+      "look": "Even rows run to the edge. A row out of place shows as a line.",
+      "trigger": {
+       "say": "You come closer.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "The same pattern again and again"
+      ],
+      "physics": [
+       {
+        "law": "bonding",
+        "say": "Each atom sits where the pull and the push on it balance.",
+        "how": "exact"
+       },
+       {
+        "law": "geometry",
+        "say": "A repeated cell can only have a few kinds of symmetry.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Slip a layer",
+      "place": {
+       "size": 0.05,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "cell",
+      "name": "One cell",
+      "say": "One small box, repeated, makes all of it.",
+      "from": 900,
+      "to": null,
+      "turn": 300,
+      "form": "cell",
+      "look": "A box with atoms at its corners. They shake a little about their places.",
+      "trigger": {
+       "say": "You come closer still.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One box",
+       "Atoms that shake in place"
+      ],
+      "physics": [
+       {
+        "law": "elastic",
+        "say": "Each atom is pulled back when it strays.",
+        "how": "exact"
+       },
+       {
+        "law": "geometry",
+        "say": "Boxes stack with no gaps.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Stack another box",
+      "place": {
+       "size": 0.05,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "snowflake": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "prism",
+     "name": "A plain six-sided plate",
+     "say": "A snow crystal starts as a tiny plate of ice with six sides.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0,
+     "form": "prism",
+     "look": "A flat, clear, six-sided plate, barely a tenth of a millimetre wide, turns as it falls.",
+     "trigger": {
+      "say": "Damp air cools below freezing and vapour settles on a speck.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Six straight sides"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "While it is small, all of its faces keep up with one another.",
+       "how": "step"
+      },
+      {
+       "law": "phase-change",
+       "say": "Vapour turns straight to ice.",
+       "how": "exact",
+       "numbers": {
+        "freezing_c": 0
+       }
+      }
+     ],
+     "hand": "Cool the air",
+     "place": {
+      "size": 0.0001,
+      "complexity": 0.1,
+      "region": "chemistry"
+     },
+     "source": [
+      "libbrecht-2012"
+     ],
+     "sure": "modelled",
+     "dispute": "The size at which arms begin depends on the cold and the damp, and is a guess here."
+    },
+    {
+     "id": "column",
+     "name": "A needle or a plate",
+     "say": "A few degrees decide whether it grows long or flat.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.1,
+     "form": "column",
+     "look": "Near 5 degrees below zero it stretches into a needle. Near 2 and near 15 below it spreads into a thin plate.",
+     "trigger": {
+      "say": "The air round it changes temperature.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Long or flat"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "Vapour joins some faces more readily than others, and which ones changes with the cold.",
+       "how": "step",
+       "numbers": {
+        "needles_c": -5,
+        "hollow_columns_c": -7,
+        "thin_plates_c": -15
+       }
+      }
+     ],
+     "hand": "Change the cold",
+     "place": {
+      "size": 0.001,
+      "complexity": 0.15,
+      "region": "chemistry"
+     },
+     "source": [
+      "libbrecht-2012"
+     ],
+     "sure": "measured",
+     "dispute": "The shapes are measured. Why they change so with the cold is only partly understood."
+    },
+    {
+     "id": "star",
+     "name": "A star",
+     "say": "In damper air the six corners run ahead and become arms.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.1,
+     "form": "star",
+     "look": "Six arms push out from the corners at the same pace, because all six meet the same air.",
+     "trigger": {
+      "say": "There is more vapour in the air than the flat faces can use.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Six arms"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "Vapour has to wander in to the crystal, and the corners meet it first.",
+       "how": "exact"
+      },
+      {
+       "law": "crystal-growth",
+       "say": "What sticks out grows faster and so sticks out more.",
+       "how": "step"
+      }
+     ],
+     "hand": "Add damp",
+     "place": {
+      "size": 0.003,
+      "complexity": 0.2,
+      "region": "chemistry"
+     },
+     "source": [
+      "libbrecht-2012"
+     ],
+     "sure": "measured",
+     "dispute": "The size is a guess."
+    },
+    {
+     "id": "fern",
+     "name": "A fern",
+     "say": "In very damp air near 15 below zero every arm grows arms of its own.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.1,
+     "form": "fern",
+     "look": "Side branches run out at sixty degrees, and branches from those, until it looks like six ferns.",
+     "trigger": {
+      "say": "The air is very damp and near 15 degrees below zero.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Branches on branches",
+      "Six the same but not quite"
+     ],
+     "physics": [
+      {
+       "law": "crystal-growth",
+       "say": "Each new corner runs ahead in its turn.",
+       "how": "step",
+       "numbers": {
+        "temperature_c": -15
+       }
+      },
+      {
+       "law": "diffusion",
+       "say": "Branches take the vapour from the gaps between them, so the gaps stay open.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Change the damp",
+     "place": {
+      "size": 0.005,
+      "complexity": 0.25,
+      "region": "chemistry"
+     },
+     "source": [
+      "libbrecht-2012"
+     ],
+     "sure": "measured",
+     "dispute": "The size is a guess."
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "unseen",
+      "name": "Snow that nobody can date",
+      "say": "Snow may have fallen as soon as there was water and somewhere cold, but nobody can say when it began.",
+      "from": 4400000000,
+      "to": 2460000000,
+      "turn": 100000000,
+      "form": "unseen",
+      "look": "A few plain flakes in a thick haze, drawn faintly.",
+      "trigger": {
+       "say": "There is water, and high ground may be cold.",
+       "kind": "event",
+       "of": "earth/oldest-hint-of-water"
+      },
+      "matters": [
+       "A faint flake"
+      ],
+      "physics": [
+       {
+        "law": "phase-change",
+        "say": "Vapour turns to ice wherever the air is below freezing.",
+        "how": "exact",
+        "numbers": {
+         "freezing_c": 0
+        }
+       }
+      ],
+      "hand": "Cool the air",
+      "place": {
+       "size": 0.003,
+       "complexity": 0.2,
+       "region": "chemistry"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": "The start is only the oldest hint of water. Rocks laid by ice are known from about 3,500, 2,900 and 2,700 million years ago, but where on the globe they lay was not found."
+     },
+     {
+      "id": "falling",
+      "name": "Snow and ice",
+      "say": "Snow builds ice sheets that leave their marks in rock.",
+      "from": 2460000000,
+      "to": 0,
+      "turn": 10000000,
+      "form": "falling",
+      "look": "Flakes fall, pack down and become ice.",
+      "trigger": {
+       "say": "A run of ice ages begins.",
+       "kind": "event",
+       "of": "earth/huronian"
+      },
+      "matters": [
+       "Six arms",
+       "Many flakes make ice"
+      ],
+      "physics": [
+       {
+        "law": "phase-change",
+        "say": "Packed snow turns to clear ice.",
+        "how": "exact"
+       },
+       {
+        "law": "crystal-growth",
+        "say": "Each flake grows on its way down.",
+        "how": "step"
+       }
+      ],
+      "hand": "Make it snow",
+      "place": {
+       "size": 0.003,
+       "complexity": 0.2,
+       "region": "chemistry"
+      },
+      "source": [
+       "gumsley-2017",
+       "hoffman-2017"
+      ],
+      "sure": "modelled",
+      "dispute": "The ice ages are dated from rock. The snow is what must have fed them."
+     }
+    ]
+   }
+  },
+  "ocean-wave": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "ripple",
+     "name": "A ripple",
+     "say": "A breath of wind wrinkles still water.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0,
+     "form": "ripple",
+     "look": "Small quick wrinkles, close together, that die as soon as the wind drops.",
+     "trigger": {
+      "say": "Wind touches still water.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Small quick wrinkles"
+     ],
+     "physics": [
+      {
+       "law": "water-wave",
+       "say": "The skin of the water pulls the smallest waves flat, so they are quick. Below about 17 millimetres that skin rules.",
+       "how": "exact",
+       "numbers": {
+        "changeover_wavelength_m": 0.017,
+        "slowest_speed_m_per_s": 0.23
+       }
+      }
+     ],
+     "hand": "Blow on it",
+     "place": {
+      "size": 0.017,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "webb-waves"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "swell",
+     "name": "A swell",
+     "say": "Far from the wind the sea sorts itself into long smooth waves.",
+     "from": 0.2,
+     "to": 0.5,
+     "turn": 0.1,
+     "form": "swell",
+     "look": "One long smooth hump after another. A float goes up, forward, down and back in a circle and stays where it was.",
+     "trigger": {
+      "say": "Waves leave the storm and the long ones run ahead.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Long smooth humps",
+      "Water goes round in circles and stays"
+     ],
+     "physics": [
+      {
+       "law": "water-wave",
+       "say": "In deep water long waves travel faster than short ones.",
+       "how": "exact",
+       "numbers": {
+        "period_s": 12,
+        "wavelength_m": 225,
+        "speed_m_per_s": 18.7
+       }
+      },
+      {
+       "law": "buoyancy",
+       "say": "A float rides up and down with the water.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Drop in a float",
+     "place": {
+      "size": 225,
+      "complexity": 0.15,
+      "region": "earth"
+     },
+     "source": [
+      "manoa-waves"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "storm-sea",
+     "name": "A wind-torn sea",
+     "say": "Under a strong wind waves of every length cross and pile up.",
+     "from": 0.5,
+     "to": 0.8,
+     "turn": 0.1,
+     "form": "confused",
+     "look": "Steep crests at all angles. Where one becomes too steep its top falls in foam.",
+     "trigger": {
+      "say": "The wind blows hard for a long time over a long stretch of water.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Crests at all angles",
+      "White caps"
+     ],
+     "physics": [
+      {
+       "law": "water-wave",
+       "say": "The sea is the sum of many plain waves, each with its own speed.",
+       "how": "exact",
+       "numbers": {
+        "period_s": 6,
+        "wavelength_m": 56
+       }
+      },
+      {
+       "law": "chance",
+       "say": "Now and then many crests meet and make one far higher than the rest.",
+       "how": "exact"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "A crest breaks when its height is over a seventh of its length.",
+       "how": "step",
+       "numbers": {
+        "steepest_height_over_length": 0.143
+       }
+      }
+     ],
+     "hand": "Raise the wind",
+     "place": {
+      "size": 56,
+      "complexity": 0.3,
+      "region": "earth"
+     },
+     "source": [
+      "manoa-waves"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "breaker",
+     "name": "A breaker",
+     "say": "Near the shore the wave slows, stands up and falls over.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.1,
+     "form": "breaker",
+     "look": "The humps crowd together and rise. The top outruns the foot, curls and falls into foam that runs up the sand.",
+     "trigger": {
+      "say": "The water becomes shallower than about four thirds of the height of the wave.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "It stands up and falls",
+      "Foam that runs up the sand"
+     ],
+     "physics": [
+      {
+       "law": "water-wave",
+       "say": "In shallow water the speed depends on the depth alone, so the front slows first.",
+       "how": "exact",
+       "numbers": {
+        "height_over_depth_when_it_breaks": 0.75
+       }
+      },
+      {
+       "law": "fluid-flow",
+       "say": "The falling crest has no simple formula, so it follows a finished run.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Pull it ashore",
+     "place": {
+      "size": 2,
+      "complexity": 0.35,
+      "region": "earth"
+     },
+     "source": [
+      "manoa-waves"
+     ],
+     "sure": "measured",
+     "dispute": "The height is an example."
+    }
+   ]
+  },
+  "carbon-cycle": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "rock-and-sea",
+     "name": "Air, sea and rock",
+     "say": "Rain and sea turn a heavy air of carbon dioxide into stone.",
+     "from": 4498000000,
+     "to": 4200000000,
+     "turn": 1000000,
+     "form": "rock",
+     "look": "A thick air thins as carbon goes into the sea, falls as pale rock and is carried down. Volcanoes give some of it back.",
+     "trigger": {
+      "say": "The first rain falls and there is a sea.",
+      "kind": "event",
+      "of": "earth/first-rain"
+     },
+     "matters": [
+      "Air into rock, and rock into air"
+     ],
+     "physics": [
+      {
+       "law": "carbon-balance",
+       "say": "What the volcanoes give and what the rock takes set how much is in the air.",
+       "how": "bake",
+       "numbers": {
+        "carbon_dioxide_bar_at_start": 100
+       }
+      },
+      {
+       "law": "reaction-rate",
+       "say": "Warm rain wears rock faster and so takes more carbon out.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Wake a volcano",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.2,
+      "region": "earth"
+     },
+     "source": [
+      "zahnle-2007",
+      "isson-2020"
+     ],
+     "sure": "modelled",
+     "dispute": "How fast the heavy air was drawn down is not known."
+    },
+    {
+     "id": "microbes",
+     "name": "Life joins in",
+     "say": "Microbes begin to build themselves from carbon in the air and the sea.",
+     "from": 4200000000,
+     "to": 717500000,
+     "turn": 500000000,
+     "form": "microbes",
+     "look": "A second, smaller round starts in the water. Some of what dies is buried and stays down.",
+     "trigger": {
+      "say": "The ancestor of all life is alive.",
+      "kind": "event",
+      "of": "life/luca"
+     },
+     "matters": [
+      "A small quick round inside a large slow one"
+     ],
+     "physics": [
+      {
+       "law": "carbon-balance",
+       "say": "Living things take carbon in and give it back, and a little is buried.",
+       "how": "bake"
+      },
+      {
+       "law": "feedback",
+       "say": "More warmth wears more rock, which takes out carbon and cools the air.",
+       "how": "step",
+       "numbers": {
+        "settling_time_years": 1000000
+       }
+      }
+     ],
+     "hand": "Bury some",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.3,
+      "region": "earth"
+     },
+     "source": [
+      "moody-2024",
+      "isson-2020",
+      "catling-2020"
+     ],
+     "sure": "modelled",
+     "dispute": "The date comes from clocks in genes, between 4,330 and 4,090 million years ago."
+    },
+    {
+     "id": "locked",
+     "name": "Locked under ice",
+     "say": "Carbon in the air runs low, the Earth freezes, and volcanoes slowly fill the air again.",
+     "from": 717500000,
+     "to": 634700000,
+     "turn": 1000000,
+     "form": "ice",
+     "look": "Ice cuts the air off from the rock. Volcanoes go on, with nothing to take up what they give, until it is warm enough to melt it all.",
+     "trigger": {
+      "say": "Carbon dioxide in the air falls too low.",
+      "kind": "amount",
+      "of": "earth/carbonDioxide",
+      "below": 400
+     },
+     "matters": [
+      "It builds up in the air",
+      "The round is cut"
+     ],
+     "physics": [
+      {
+       "law": "carbon-balance",
+       "say": "Something is still going in and almost nothing is coming out.",
+       "how": "bake",
+       "numbers": {
+        "carbon_dioxide_ppm_at_end": 32000
+       }
+      },
+      {
+       "law": "feedback",
+       "say": "White ice throws back sunlight and makes more ice.",
+       "how": "step"
+      }
+     ],
+     "hand": "Melt a hole",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.3,
+      "region": "earth"
+     },
+     "source": [
+      "hoffman-2017"
+     ],
+     "sure": "modelled",
+     "dispute": "Why the carbon fell is not settled. The level at which the ice gives way is known only within a wide range."
+    },
+    {
+     "id": "green",
+     "name": "Forest, shell and soil",
+     "say": "Plants, shells and soil take carbon in and give it back.",
+     "from": 634700000,
+     "to": 200,
+     "turn": 200000000,
+     "form": "green",
+     "look": "Green spreads over the land and breathes in and out with the year. Dead wood becomes coal, and shells become stone.",
+     "trigger": {
+      "say": "The ice is gone.",
+      "kind": "amount",
+      "of": "earth/surfaceTemperature",
+      "above": 0
+     },
+     "matters": [
+      "A breath each year",
+      "Carbon buried as coal and shell"
+     ],
+     "physics": [
+      {
+       "law": "carbon-balance",
+       "say": "Air, sea, soil, life and rock each hold a share.",
+       "how": "bake",
+       "numbers": {
+        "air_million_million_million_mol": 0.06,
+        "ocean_million_million_million_mol": 2.8,
+        "rock_million_million_million_mol": 6250
+       }
+      },
+      {
+       "law": "rhythm",
+       "say": "Leaves take it in in summer and give it back in winter.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Plant some",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.5,
+      "region": "earth"
+     },
+     "source": [
+      "isson-2020",
+      "morris-2018",
+      "stein-2020",
+      "judd-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "Plants are said to have cooled the Earth by breaking up rock. Recent models doubt it. The stores given are those of today."
+    },
+    {
+     "id": "burning",
+     "name": "We burn it",
+     "say": "People dig up buried carbon and burn it far faster than rock can take it back.",
+     "from": 200,
+     "to": 0,
+     "turn": 100,
+     "form": "burning",
+     "look": "A new stream runs from the ground to the air and only one way. The yearly breath goes on along a line that climbs.",
+     "trigger": {
+      "say": "Carbon dioxide in the air passes what it was before industry.",
+      "kind": "amount",
+      "of": "earth/carbonDioxide",
+      "above": 276
+     },
+     "matters": [
+      "A line that climbs",
+      "From the ground to the air"
+     ],
+     "physics": [
+      {
+       "law": "carbon-balance",
+       "say": "More goes in than comes out, so it adds up.",
+       "how": "bake",
+       "numbers": {
+        "ppm_before_industry": 276,
+        "ppm_2026": 425
+       }
+      }
+     ],
+     "hand": "Burn some",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.6,
+      "region": "earth"
+     },
+     "source": [
+      "noaa-2026",
+      "judd-2024"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ]
+  },
+  "gas": {
+   "along": "scale",
+   "phases": [
+    {
+     "id": "haze",
+     "name": "One even gas",
+     "say": "From outside a gas looks like nothing at all, only a steady push on the walls.",
+     "from": 0,
+     "to": 120,
+     "turn": 0,
+     "form": "even",
+     "look": "An even tint in a box. The lid rests on it as on a spring.",
+     "trigger": {
+      "say": "You stand back.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "An even tint",
+      "A lid held up"
+     ],
+     "physics": [
+      {
+       "law": "gas",
+       "say": "Pressure, room and heat are tied together.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Press the lid",
+     "place": {
+      "size": 0.3,
+      "complexity": 0.05,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-gas"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "swarm",
+     "name": "Flying dots",
+     "say": "Closer in, it is a swarm of dots that fly straight until they hit something.",
+     "from": 120,
+     "to": 700,
+     "turn": 80,
+     "form": "swarm",
+     "look": "Dots cross the box at many speeds, bounce off the walls and off each other. Heat makes them quicker.",
+     "trigger": {
+      "say": "You come closer.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Dots that fly straight and bounce"
+     ],
+     "physics": [
+      {
+       "law": "gas",
+       "say": "Each dot goes straight between hits. The push on the wall is the sum of them.",
+       "how": "step",
+       "numbers": {
+        "typical_nitrogen_speed_at_20_c_m_per_s": 511
+       }
+      },
+      {
+       "law": "chance",
+       "say": "No one speed is likely, but the spread of speeds is always the same.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Heat it",
+     "place": {
+      "size": 1e-7,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-gas"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "one",
+     "name": "One molecule",
+     "say": "Follow one of them and its path is a string of sudden turns.",
+     "from": 700,
+     "to": null,
+     "turn": 200,
+     "form": "one",
+     "look": "One dot is marked and leaves a jagged line. It turns over as it flies.",
+     "trigger": {
+      "say": "You pick one out.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A jagged path"
+     ],
+     "physics": [
+      {
+       "law": "gas",
+       "say": "It keeps its speed and direction until the next hit.",
+       "how": "step"
+      },
+      {
+       "law": "diffusion",
+       "say": "Its many turns carry it slowly away from where it began.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Follow it",
+     "place": {
+      "size": 3e-10,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-gas",
+      "uci-diffusion"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "loose",
+      "name": "A gas",
+      "say": "Hot molecules fly free and fill whatever holds them.",
+      "from": 0,
+      "to": 0.4,
+      "turn": 0,
+      "form": "gas",
+      "look": "Dots far apart, all moving.",
+      "trigger": {
+       "say": "You heat it.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Dots far apart"
+      ],
+      "physics": [
+       {
+        "law": "gas",
+        "say": "They hardly touch.",
+        "how": "step"
+       }
+      ],
+      "hand": "Heat it",
+      "place": {
+       "size": 0.3,
+       "complexity": 0.05,
+       "region": "physics"
+      },
+      "source": [
+       "openstax-phases"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "liquid",
+      "name": "A liquid",
+      "say": "Cooled, they hold on to one another and slide about in a pool.",
+      "from": 0.4,
+      "to": 0.75,
+      "turn": 0.1,
+      "form": "liquid",
+      "look": "Dots crowd to the bottom, touch, and slip past each other under a level top.",
+      "trigger": {
+       "say": "You cool it.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A level top",
+       "Dots that touch and slip"
+      ],
+      "physics": [
+       {
+        "law": "phase-change",
+        "say": "It gives out heat as it gathers.",
+        "how": "exact",
+        "numbers": {
+         "water_boils_at_sea_level_c": 100
+        }
+       },
+       {
+        "law": "bonding",
+        "say": "They are close enough now to pull on one another.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Cool it",
+      "place": {
+       "size": 0.3,
+       "complexity": 0.1,
+       "region": "physics"
+      },
+      "source": [
+       "openstax-phases"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "solid",
+      "name": "A solid",
+      "say": "Colder still, each takes a place and only shakes in it.",
+      "from": 0.75,
+      "to": 1,
+      "turn": 0.1,
+      "form": "solid",
+      "look": "Dots lock into rows and tremble.",
+      "trigger": {
+       "say": "You cool it more.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Rows that tremble"
+      ],
+      "physics": [
+       {
+        "law": "phase-change",
+        "say": "It gives out heat again as it sets.",
+        "how": "exact",
+        "numbers": {
+         "water_freezes_c": 0
+        }
+       },
+       {
+        "law": "elastic",
+        "say": "Each is pulled back to its place.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Cool it more",
+      "place": {
+       "size": 0.3,
+       "complexity": 0.15,
+       "region": "physics"
+      },
+      "source": [
+       "openstax-phases"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "vortex": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "smooth",
+     "name": "Smooth flow",
+     "say": "Slow water closes smoothly behind a stone.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0,
+     "form": "smooth",
+     "look": "Even lines part round the stone and meet again. As the flow quickens two small eddies sit still behind it.",
+     "trigger": {
+      "say": "The water runs slowly.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Lines that part and meet"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "Stickiness rules, and nothing breaks away.",
+       "how": "exact",
+       "numbers": {
+        "reynolds_number_below": 47
+       }
+      }
+     ],
+     "hand": "Put a stone in the stream",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-karman"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "street",
+     "name": "A street of swirls",
+     "say": "A little faster, and swirls leave the stone from one side and then the other.",
+     "from": 0.2,
+     "to": 0.55,
+     "turn": 0.1,
+     "form": "street",
+     "look": "Two even rows of swirls drift away, turning in opposite ways. The same thing is seen in cloud behind islands, with swirls 20 to 40 kilometres wide.",
+     "trigger": {
+      "say": "The flow is quick enough that the two eddies cannot stay.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Swirls from one side, then the other"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "Each swirl draws the next one off the other side.",
+       "how": "step",
+       "numbers": {
+        "reynolds_number_from": 47,
+        "reynolds_number_to": 188.5
+       }
+      },
+      {
+       "law": "rhythm",
+       "say": "They leave at a steady beat, which can make a wire sing.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Quicken the stream",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-karman"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "ragged",
+     "name": "The swirls twist",
+     "say": "Faster again, and each swirl bends and frays along its length.",
+     "from": 0.55,
+     "to": 0.8,
+     "turn": 0.1,
+     "form": "ragged",
+     "look": "The two rows can still be seen, but threads twist between them.",
+     "trigger": {
+      "say": "The flow is quicker still.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Two rows, frayed"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "The flow now differs along the stone and not only across it.",
+       "how": "step",
+       "numbers": {
+        "reynolds_number_from": 188.5
+       }
+      }
+     ],
+     "hand": "Quicken it more",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-karman"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "turbulent",
+     "name": "Swirls in swirls",
+     "say": "At great speed large swirls break into small ones, and those into smaller.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.1,
+     "form": "turbulent",
+     "look": "No two moments look alike. Large eddies carry small ones, down to a size where stickiness stops them.",
+     "trigger": {
+      "say": "The flow is very quick or the stone is very large.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Large swirls that carry small ones"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "Too much happens at once to work out live.",
+       "how": "bake",
+       "numbers": {
+        "reynolds_number_about": 100000
+       }
+      },
+      {
+       "law": "chaos",
+       "say": "Two flows that begin almost alike soon differ.",
+       "how": "step"
+      }
+     ],
+     "hand": "Slow it down again",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.45,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-karman"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ]
+  },
+  "diffusion": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "walker",
+     "name": "One grain",
+     "say": "One grain in water is knocked about and wanders with no aim.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0,
+     "form": "walker",
+     "look": "A speck jerks this way and that and leaves a tangled line.",
+     "trigger": {
+      "say": "Molecules strike it from all sides, never quite evenly.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A tangled path"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "Each step may go any way, whatever came before.",
+       "how": "exact"
+      },
+      {
+       "law": "diffusion",
+       "say": "In four times the time it gets only twice as far.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Follow the grain",
+     "place": {
+      "size": 0.0001,
+      "complexity": 0.05,
+      "region": "physics"
+     },
+     "source": [
+      "uci-diffusion"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "cloud",
+     "name": "Many grains",
+     "say": "A crowd of such grains spreads, though none of them means to.",
+     "from": 0.3,
+     "to": 0.7,
+     "turn": 0.1,
+     "form": "cloud",
+     "look": "A dense spot loosens into a cloud, thick in the middle and ragged at the edge.",
+     "trigger": {
+      "say": "You let a drop fall.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A spot that loosens"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "The width of the cloud grows with the square root of time.",
+       "how": "exact"
+      },
+      {
+       "law": "entropy",
+       "say": "There are far more ways to be spread out than to be gathered.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Let a drop fall",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "uci-diffusion"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "haze",
+     "name": "A smooth haze",
+     "say": "With enough of them the jerks are lost and the spreading is smooth.",
+     "from": 0.7,
+     "to": 1,
+     "turn": 0.1,
+     "form": "haze",
+     "look": "A soft stain widens and pales until all of the water is one tint.",
+     "trigger": {
+      "say": "There are too many grains to tell apart.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A soft stain that pales"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "What flows is set by how steeply the crowd thins out.",
+       "how": "exact"
+      },
+      {
+       "law": "entropy",
+       "say": "It ends even, and does not gather again.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Try to undo it",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "uci-diffusion"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "molecule": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "pair",
+     "name": "The first pair",
+     "say": "As the universe cools, a helium atom takes up a bare hydrogen core, and it is the first molecule.",
+     "from": 13786630000,
+     "to": 13688100000,
+     "turn": 50000,
+     "form": "pair",
+     "look": "Two balls catch and hold, and shake along the line between them. Then hydrogen takes hydrogen, and pairs become common.",
+     "trigger": {
+      "say": "The glowing fog cools and clears.",
+      "kind": "event",
+      "of": "universe/dark-ages"
+     },
+     "matters": [
+      "Two atoms joined"
+     ],
+     "physics": [
+      {
+       "law": "bonding",
+       "say": "There is one distance at which they hold best.",
+       "how": "exact",
+       "numbers": {
+        "gas_temperature_below_k": 4000
+       }
+      },
+      {
+       "law": "quantum-jump",
+       "say": "It turns and shakes only at certain rates, and gives out light at those.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Stretch the bond",
+     "place": {
+      "size": 1e-10,
+      "complexity": 0.15,
+      "region": "chemistry"
+     },
+     "source": [
+      "mpifr-2019"
+     ],
+     "sure": "modelled",
+     "dispute": "The first pair was made somewhat before the fog cleared, and the date is rounded to that. Its size is a round figure."
+    },
+    {
+     "id": "small",
+     "name": "Molecules of new elements",
+     "say": "Stars make carbon and oxygen, and water and other small molecules follow.",
+     "from": 13688100000,
+     "to": 4200000000,
+     "turn": 300000000,
+     "form": "small",
+     "look": "Three, four, ten balls in bent and branching shapes, turning in cold cloud and on grains of dust.",
+     "trigger": {
+      "say": "The first stars light, burn and scatter what they made.",
+      "kind": "event",
+      "of": "universe/first-stars"
+     },
+     "matters": [
+      "A bent shape of a few atoms"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "Heavier atoms come from inside stars.",
+       "how": "bake"
+      },
+      {
+       "law": "bonding",
+       "say": "Each kind of atom takes a set number of partners, at set angles.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn it",
+     "place": {
+      "size": 3e-10,
+      "complexity": 0.25,
+      "region": "chemistry"
+     },
+     "source": [
+      "klessen-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "When there was first enough carbon and oxygen is not dated here. It cannot be before the first stars."
+    },
+    {
+     "id": "chain",
+     "name": "Long chains",
+     "say": "Living things string small molecules into chains that fold and carry messages.",
+     "from": 4200000000,
+     "to": 0,
+     "turn": 300000000,
+     "form": "chain",
+     "look": "A long bead chain bends, folds on itself and holds a shape. Copies are made from copies.",
+     "trigger": {
+      "say": "The ancestor of all life is alive.",
+      "kind": "event",
+      "of": "life/luca"
+     },
+     "matters": [
+      "A long folded chain",
+      "A pattern along it"
+     ],
+     "physics": [
+      {
+       "law": "folding",
+       "say": "A chain falls into the shape that costs it least.",
+       "how": "bake"
+      },
+      {
+       "law": "bonding",
+       "say": "Strong bonds run along it and weak ones hold the folds.",
+       "how": "exact"
+      },
+      {
+       "law": "gas",
+       "say": "Water knocks it about all the time.",
+       "how": "step"
+      }
+     ],
+     "hand": "Pull the chain straight",
+     "place": {
+      "size": 1e-8,
+      "complexity": 0.35,
+      "region": "chemistry"
+     },
+     "source": [
+      "moody-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "Long chains must be older than the ancestor of all life, which already had genes. By how much is not known."
+    }
+   ]
+  },
+  "reaction": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "meet",
+     "name": "Two molecules meet",
+     "say": "Most meetings come to nothing, and the two bounce apart.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "meeting",
+     "look": "Two shapes drift together, touch and part, over and over.",
+     "trigger": {
+      "say": "They are in the same place at the same time.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "They touch and part"
+     ],
+     "physics": [
+      {
+       "law": "gas",
+       "say": "They fly at random and meet by chance.",
+       "how": "step"
+      },
+      {
+       "law": "chance",
+       "say": "Only a few hits are hard enough and the right way round.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Throw them together",
+     "place": {
+      "size": 1e-9,
+      "complexity": 0.15,
+      "region": "chemistry"
+     },
+     "source": [
+      "openstax-collision"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "over",
+     "name": "Over the hill",
+     "say": "A hard enough hit breaks old bonds and makes new ones.",
+     "from": 0.35,
+     "to": 0.65,
+     "turn": 0.1,
+     "form": "crossing",
+     "look": "They press into one strained shape at the top of a hill, and come down the other side as something else.",
+     "trigger": {
+      "say": "A hit brings more energy than the hill is high.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "One strained shape at the top",
+      "Something new comes out"
+     ],
+     "physics": [
+      {
+       "law": "bonding",
+       "say": "Old bonds stretch as new ones take hold.",
+       "how": "exact"
+      },
+      {
+       "law": "reaction-rate",
+       "say": "A lower hill or more heat lets more of them over.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Lower the hill",
+     "place": {
+      "size": 1e-9,
+      "complexity": 0.25,
+      "region": "chemistry"
+     },
+     "source": [
+      "openstax-collision"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "flask",
+     "name": "A whole flask",
+     "say": "With countless molecules the chances add up to a steady change.",
+     "from": 0.65,
+     "to": 1,
+     "turn": 0.1,
+     "form": "flask",
+     "look": "Colour drains from one kind and fills into another, quickly at first and then slower. Where each step sets off the next, it runs away as a flame.",
+     "trigger": {
+      "say": "You heat the flask.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A colour that changes",
+      "Quick at first, then slow"
+     ],
+     "physics": [
+      {
+       "law": "reaction-rate",
+       "say": "The more there is left, the faster it goes.",
+       "how": "exact"
+      },
+      {
+       "law": "entropy",
+       "say": "It settles where there is nothing more to be gained.",
+       "how": "exact"
+      },
+      {
+       "law": "heat",
+       "say": "The heat it gives out spreads and speeds up its neighbours.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Heat it",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.35,
+      "region": "chemistry"
+     },
+     "source": [
+      "openstax-collision"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "periodic-table": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "threes",
+     "name": "Groups of three",
+     "say": "A chemist notices that some elements come in threes that behave alike.",
+     "from": 209,
+     "to": 157,
+     "turn": 20,
+     "form": "threes",
+     "look": "A loose list of names. A few threes are drawn together, such as lithium, sodium and potassium.",
+     "trigger": {
+      "say": "Enough elements are known for some to look alike.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Three that are alike"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "They appear in the order in which people found them.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Find another three",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "chemistry"
+     },
+     "source": [
+      "sciencenews-2019"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "gaps",
+     "name": "A table with gaps",
+     "say": "Mendeleev puts 63 elements in order of weight and leaves gaps for those not yet found.",
+     "from": 157,
+     "to": 104,
+     "turn": 1,
+     "form": "gaps",
+     "look": "Names fall into rows and columns. Empty places wait, and gallium in 1875 and germanium in 1886 drop into theirs.",
+     "trigger": {
+      "say": "He publishes his table in 1869.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Empty places that get filled",
+      "Columns that are alike"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Sort by weight and start a new line when the behaviour comes round again.",
+       "how": "exact",
+       "numbers": {
+        "elements": 63
+       }
+      },
+      {
+       "law": "by-hand",
+       "say": "Each gap fills on the date of its discovery.",
+       "how": "bake",
+       "numbers": {
+        "gallium_year": 1875,
+        "germanium_year": 1886
+       }
+      }
+     ],
+     "hand": "Guess what is missing",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "chemistry"
+     },
+     "source": [
+      "sciencenews-2019"
+     ],
+     "sure": "measured",
+     "dispute": "Others had made tables before him. The story that he did it in one day is probably made larger than it was."
+    },
+    {
+     "id": "shells",
+     "name": "The reason for it",
+     "say": "Bohr shows that the columns come from how electrons are arranged in the atom.",
+     "from": 104,
+     "to": 80,
+     "turn": 5,
+     "form": "shells",
+     "look": "Each place opens to show rings of electrons. All those in one column have the same outer ring.",
+     "trigger": {
+      "say": "The inside of the atom is understood, and he publishes his table in 1922.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "The same outer ring down a column"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "Electrons fill the lowest open places first.",
+       "how": "exact"
+      },
+      {
+       "law": "rule",
+       "say": "The order is now by the charge of the core and not by weight.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add one electron",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "chemistry"
+     },
+     "source": [
+      "sciencenews-2019"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "wide",
+     "name": "The table on the wall",
+     "say": "The wide table becomes the usual one, and new elements made by people fill its last row.",
+     "from": 80,
+     "to": 0,
+     "turn": 5,
+     "form": "wide",
+     "look": "The whole table with two rows set below it. The last places are filled by atoms that exist for a moment.",
+     "trigger": {
+      "say": "Seaborg draws the wide table and makes new elements.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "The shape everyone knows",
+      "A last row of short-lived atoms"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "The shape of the table is the order in which electrons fill.",
+       "how": "exact",
+       "numbers": {
+        "elements": 118
+       }
+      },
+      {
+       "law": "decay",
+       "say": "The heaviest fall apart soon after they are made.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Run along a row",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "chemistry"
+     },
+     "source": [
+      "sciencenews-2019",
+      "iupac-table"
+     ],
+     "sure": "measured",
+     "dispute": "The wide table spread after the Second World War, so the year is round. When the last row was filled was not checked."
+    }
+   ]
+  },
+  "wave": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "one",
+     "name": "One plain wave",
+     "say": "A shape travels, and what carries it only goes up and down.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "sine",
+     "look": "One smooth curve slides along. A marked point on it rises and falls and does not travel.",
+     "trigger": {
+      "say": "You shake one end.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "The shape moves and the stuff does not"
+     ],
+     "physics": [
+      {
+       "law": "wave",
+       "say": "Its speed is its length times how often it comes.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Drag the crest",
+     "place": {
+      "size": null,
+      "complexity": 0.05,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-waves"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "two",
+     "name": "Two waves meet",
+     "say": "Two waves pass through one another and add up where they cross.",
+     "from": 0.35,
+     "to": 0.7,
+     "turn": 0.1,
+     "form": "two",
+     "look": "Crest on crest stands twice as high. Crest on trough lies flat. Then each goes on as if nothing had happened.",
+     "trigger": {
+      "say": "You send a second wave.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "They add up, then pass on"
+     ],
+     "physics": [
+      {
+       "law": "wave",
+       "say": "The height at each point is the sum of the two.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add a second wave",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-waves"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "many",
+     "name": "A sum of many",
+     "say": "Any shape at all can be made by adding enough plain waves.",
+     "from": 0.7,
+     "to": 1,
+     "turn": 0.1,
+     "form": "many",
+     "look": "Fine curves stack up behind and their sum in front sharpens into a corner, a pulse or a voice.",
+     "trigger": {
+      "say": "You add more and more of them.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One shape in front, many behind"
+     ],
+     "physics": [
+      {
+       "law": "wave",
+       "say": "Each part moves by itself, and the sum is drawn at every moment.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Take one away",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-waves"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "sound-wave": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "tone",
+     "name": "A pure tone",
+     "say": "Something shakes the air, and squeezed and thin places run outward.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "tone",
+     "look": "Dots crowd and thin in even bands that move away. Each dot only shakes to and fro.",
+     "trigger": {
+      "say": "You start a loudspeaker.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Bands of crowded air"
+     ],
+     "physics": [
+      {
+       "law": "wave",
+       "say": "High notes are short and low notes are long, for all travel at the same speed.",
+       "how": "exact",
+       "numbers": {
+        "speed_in_air_at_20_c_m_per_s": 343,
+        "wavelength_at_20_hz_m": 17,
+        "wavelength_at_20000_hz_m": 0.017
+       }
+      }
+     ],
+     "hand": "Slide the pitch",
+     "place": {
+      "size": 0.78,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "openstax-sound"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "note",
+     "name": "A note",
+     "say": "An instrument sounds many tones at once, each a whole number of times the lowest.",
+     "from": 0.35,
+     "to": 0.7,
+     "turn": 0.1,
+     "form": "note",
+     "look": "The bands take on a finer pattern that repeats. The highest parts fade first, and the note grows softer in colour.",
+     "trigger": {
+      "say": "You pluck a string.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A pattern that repeats"
+     ],
+     "physics": [
+      {
+       "law": "standing-wave",
+       "say": "The string gives only tones that fit its length.",
+       "how": "exact",
+       "numbers": {
+        "example_lowest_tone_hz": 131
+       }
+      },
+      {
+       "law": "wave",
+       "say": "The air carries the sum.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Leave out the highest",
+     "place": {
+      "size": 2.6,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "unsw-strings"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "voice",
+     "name": "A voice",
+     "say": "A voice keeps changing its mix of tones, and that is how words are told apart.",
+     "from": 0.7,
+     "to": 1,
+     "turn": 0.1,
+     "form": "voice",
+     "look": "The pattern shifts from moment to moment, with bursts of hiss between the notes.",
+     "trigger": {
+      "say": "Someone speaks.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A pattern that keeps changing"
+     ],
+     "physics": [
+      {
+       "law": "resonance",
+       "say": "The mouth makes some tones stronger, and its shape decides which.",
+       "how": "exact"
+      },
+      {
+       "law": "wave",
+       "say": "The air carries all of it at one speed.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Say something",
+     "place": {
+      "size": 2,
+      "complexity": 0.35,
+      "region": "physics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "fog",
+      "name": "Sound in the first fog",
+      "say": "Before there were atoms, waves of pressure ran through the glowing fog.",
+      "from": 13787000000,
+      "to": 13786630000,
+      "turn": 1000,
+      "form": "fog",
+      "look": "Broad faint bands of thicker and thinner fog cross each other in the glow. No ear could have heard them.",
+      "trigger": {
+       "say": "The young universe is a thick hot fog that can be squeezed.",
+       "kind": "event",
+       "of": "universe/first-atoms"
+      },
+      "matters": [
+       "Broad bands in the glow"
+      ],
+      "physics": [
+       {
+        "law": "wave",
+        "say": "Light pushes back when the fog is squeezed.",
+        "how": "exact"
+       },
+       {
+        "law": "gravity-collapse",
+        "say": "Weight draws it into the thicker places.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Squeeze the fog",
+      "place": {
+       "size": null,
+       "complexity": 0.05,
+       "region": "physics"
+      },
+      "source": [
+       "planck-2020"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "frozen",
+      "name": "The sound stops",
+      "say": "The fog clears, the push of light is gone, and the pattern of the waves stays behind.",
+      "from": 13786630000,
+      "to": 4498000000,
+      "turn": 100000,
+      "form": "frozen",
+      "look": "The bands stand still and slowly become the places where galaxies gather.",
+      "trigger": {
+       "say": "The fog clears.",
+       "kind": "event",
+       "of": "universe/dark-ages"
+      },
+      "matters": [
+       "A pattern that stays"
+      ],
+      "physics": [
+       {
+        "law": "gravity-collapse",
+        "say": "What was a little thicker goes on gathering.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Look for the pattern",
+      "place": {
+       "size": null,
+       "complexity": 0.05,
+       "region": "physics"
+      },
+      "source": [
+       "planck-2020"
+      ],
+      "sure": "modelled",
+      "dispute": "Sound of other kinds went on in stars and in gas. This follows only the great waves."
+     },
+     {
+      "id": "air",
+      "name": "Sound in air",
+      "say": "Once the Earth has air, thunder, surf and voices can be heard.",
+      "from": 4498000000,
+      "to": 0,
+      "turn": 10000000,
+      "form": "air",
+      "look": "Rings of squeezed air run out from whatever moves.",
+      "trigger": {
+       "say": "Rain falls through the first lasting air.",
+       "kind": "event",
+       "of": "earth/first-rain"
+      },
+      "matters": [
+       "Rings that run outward"
+      ],
+      "physics": [
+       {
+        "law": "wave",
+        "say": "It travels faster in warm air than in cold.",
+        "how": "exact",
+        "numbers": {
+         "speed_in_air_at_20_c_m_per_s": 343
+        }
+       }
+      ],
+      "hand": "Clap",
+      "place": {
+       "size": 1,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "openstax-sound",
+       "zahnle-2007"
+      ],
+      "sure": "modelled",
+      "dispute": "There was air of a kind before the first rain. The start is a choice."
+     }
+    ]
+   }
+  },
+  "vibrating-string": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "fundamental",
+     "name": "One swing",
+     "say": "The simplest way for a string to move is one long bow, up and down.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "one",
+     "look": "The whole string swells up and down between its fixed ends, fastest in the middle.",
+     "trigger": {
+      "say": "You swing it gently.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One bow between two fixed ends"
+     ],
+     "physics": [
+      {
+       "law": "standing-wave",
+       "say": "Half the length gives twice the pitch, and a tighter string is higher.",
+       "how": "exact",
+       "numbers": {
+        "example_c3_hz": 131
+       }
+      },
+      {
+       "law": "elastic",
+       "say": "Its tightness pulls it straight again.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Tighten it",
+     "place": {
+      "size": 0.65,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "unsw-strings"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "halves",
+     "name": "Held at a point",
+     "say": "Touched lightly halfway, it moves in two halves and sounds an octave higher.",
+     "from": 0.35,
+     "to": 0.65,
+     "turn": 0.1,
+     "form": "halves",
+     "look": "One half is up while the other is down, and the point between them stands still. Touched at a third, it moves in three.",
+     "trigger": {
+      "say": "You touch it halfway.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A point that stands still"
+     ],
+     "physics": [
+      {
+       "law": "standing-wave",
+       "say": "Only shapes that are still at the touched point are left.",
+       "how": "exact",
+       "numbers": {
+        "example_second_hz": 262
+       }
+      }
+     ],
+     "hand": "Touch it halfway",
+     "place": {
+      "size": 0.65,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "unsw-strings"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "plucked",
+     "name": "Plucked",
+     "say": "Plucked, it moves in all of those ways at once.",
+     "from": 0.65,
+     "to": 1,
+     "turn": 0.1,
+     "form": "plucked",
+     "look": "A sharp corner splits in two, runs to the ends, turns over and comes back. The corners soften as the high parts die, until one bow is left.",
+     "trigger": {
+      "say": "You pluck it.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Corners that run and turn over",
+      "It softens to one bow"
+     ],
+     "physics": [
+      {
+       "law": "standing-wave",
+       "say": "The plucked shape is a sum of plain ones, and the higher ones die sooner.",
+       "how": "exact"
+      },
+      {
+       "law": "wave",
+       "say": "A bend comes back upside down from a fixed end.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pluck it",
+     "place": {
+      "size": 0.65,
+      "complexity": 0.25,
+      "region": "physics"
+     },
+     "source": [
+      "unsw-strings"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ]
+  },
+  "pendulum": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "small",
+     "name": "A small swing",
+     "say": "A weight on a cord swings, and a small swing takes as long as a smaller one.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "small",
+     "look": "A bob goes to and fro at an even beat, a little less far each time.",
+     "trigger": {
+      "say": "You pull it a little aside.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "An even beat"
+     ],
+     "physics": [
+      {
+       "law": "resonance",
+       "say": "For small swings the time depends only on the length and on gravity.",
+       "how": "exact",
+       "numbers": {
+        "length_m": 0.994,
+        "there_and_back_s": 2
+       }
+      }
+     ],
+     "hand": "Lengthen the cord",
+     "place": {
+      "size": 1,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-seconds-pendulum"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "wide",
+     "name": "A wide swing",
+     "say": "A wide swing takes longer, so a clock keeps it small and gives it a push each time.",
+     "from": 0.35,
+     "to": 0.7,
+     "turn": 0.1,
+     "form": "wide",
+     "look": "It rises steeply, waits a moment at the top and falls back. A toothed wheel gives a tick and a small push at each pass.",
+     "trigger": {
+      "say": "You pull it far aside.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "It waits at the top",
+      "A tick and a push"
+     ],
+     "physics": [
+      {
+       "law": "pendulum",
+       "say": "The pull back grows less than the angle does, so wide swings are slow.",
+       "how": "step",
+       "numbers": {
+        "times_longer_from_90_degrees": 1.18
+       }
+      },
+      {
+       "law": "rhythm",
+       "say": "The clock puts back what each swing has lost.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pull it far aside",
+     "place": {
+      "size": 1,
+      "complexity": 0.35,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-seconds-pendulum"
+     ],
+     "sure": "modelled",
+     "dispute": "A push that keeps it going belongs to the clock and not to the bare pendulum."
+    },
+    {
+     "id": "double",
+     "name": "Two joined together",
+     "say": "Hang one from the end of another and nobody can say for long what it will do.",
+     "from": 0.7,
+     "to": 1,
+     "turn": 0.1,
+     "form": "double",
+     "look": "The lower one whips over and hangs back with no pattern. Two of them let go almost alike soon part.",
+     "trigger": {
+      "say": "You hang a second one from it and let go from high up.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "No two swings alike"
+     ],
+     "physics": [
+      {
+       "law": "chaos",
+       "say": "A gap too small to see grows until it is everything.",
+       "how": "step"
+      },
+      {
+       "law": "pendulum",
+       "say": "Each arm obeys the same plain rule and pulls on the other.",
+       "how": "step"
+      }
+     ],
+     "hand": "Let go of two at once",
+     "place": {
+      "size": 1,
+      "complexity": 0.4,
+      "region": "physics"
+     },
+     "source": [
+      "wikipedia-double-pendulum"
+     ],
+     "sure": "measured",
+     "dispute": "From low down the pair swings evenly. Only large swings are wild."
+    }
+   ]
+  },
+  "feedback": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "settles",
+     "name": "It settles",
+     "say": "A thing that measures how far off it is can bring itself back.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "settling",
+     "look": "A line is pushed away from its mark and glides back to it.",
+     "trigger": {
+      "say": "You push it off its mark.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A line that comes back"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "The further off it is, the harder it is pulled back.",
+       "how": "step"
+      }
+     ],
+     "hand": "Push it off its mark",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "mathematics"
+     },
+     "source": [
+      "wikipedia-feedback",
+      "illinois-control"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "swings",
+     "name": "It swings",
+     "say": "If it answers too strongly or too late, it goes past the mark and back again.",
+     "from": 0.35,
+     "to": 0.7,
+     "turn": 0.1,
+     "form": "swinging",
+     "look": "The line overshoots, comes back too far the other way, and swings on.",
+     "trigger": {
+      "say": "You add a delay.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A line that swings about its mark"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "It is still correcting for a moment that has passed.",
+       "how": "step"
+      },
+      {
+       "law": "resonance",
+       "say": "With just enough delay the swing neither grows nor dies.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add a delay",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "wikipedia-feedback",
+      "illinois-control"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "runs-away",
+     "name": "It runs away",
+     "say": "If each step adds to the next, it leaves its mark and does not come back until something stops it.",
+     "from": 0.7,
+     "to": 1,
+     "turn": 0.1,
+     "form": "runaway",
+     "look": "The line bends upward, steeper and steeper, and ends at a new level. White ice that cools the Earth and so makes more ice is one such case.",
+     "trigger": {
+      "say": "You turn the pull into a push.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A line that bends away"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "The further it goes, the harder it is pushed on.",
+       "how": "step"
+      },
+      {
+       "law": "switch",
+       "say": "It comes to rest in another state and does not go back by itself.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn it round",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "mathematics"
+     },
+     "source": [
+      "wikipedia-feedback",
+      "hoffman-2017"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ]
+  }
+ }
+}
