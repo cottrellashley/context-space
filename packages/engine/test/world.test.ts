@@ -14,6 +14,7 @@ import {
   type Moved,
   type Now,
   outOf,
+  type Part,
   presenceOf,
   tempo,
   World,
@@ -94,6 +95,35 @@ describe('a world', () => {
     expect(bodyAt(bodies, 195, 422)?.path).toBe('');
   });
 
+  it('finds what can be held behind the paper beside the one in front, and else the one in front', async () => {
+    // each is a round thing in a square, and can be held only where it is round
+    const round = (id: string, parts: Part[] = []) =>
+      asset(facts({ ...stone.facts, id, place: { ...stone.facts.place, life: 'always' }, parts }), {
+        ...stone.form,
+        hand: { hint: '', start: 0, on: (state) => state, over: (_, x, y) => Math.hypot(x, y) < 0.5 },
+      });
+    const small = round('small');
+    const large = round('large', [
+      {
+        id: 'small',
+        asset: 'small',
+        is: 'inside',
+        at: { x: 0.45, y: 0.45, size: 0.2 },
+        behind: true,
+        opens: [1, 2],
+      },
+    ]);
+    const shelf = new Library([entry(large), entry(small)]);
+    await Promise.all(shelf.ids.map((id) => shelf.load(id)));
+    const world = new World({ library: shelf, root: 'large' });
+    const bodies = world.survey(world.root, { x: 200, y: 200, px: 200, turn: 0 }, screen, at(0));
+    const find = (x: number, y: number) => bodyAt(bodies, x, y)?.path;
+    expect(find(200, 200)).toBe('');
+    expect(find(290, 290)).toBe('small');
+    // in the other corner there is nothing behind it
+    expect(find(110, 110)).toBe('');
+    expect(find(20, 110)).toBeUndefined();
+  });
   it('settles for good what is said of a part, and leaves the same thing alone by itself', async () => {
     const hot = { id: 'hot', asset: 'ball', is: 'inside', at: { x: 0, y: 0, size: 0.5 } } as const;
     const pair = asset(

@@ -285,8 +285,13 @@ function dataOf(data: Data | undefined, ago: Ago, px: number): Record<string, un
 /** The smallest a thing is to a finger, from its middle to its edge, in pixels. */
 const REACH = 22;
 
-/** What is under a point of the screen: the one in front, and of a thing and its part the part. */
+/**
+ * What is under a point of the screen: the one in front, and of a thing and its part the part. Where the one in front says that it
+ * cannot be taken hold of there is only the paper beside it, so something behind it that can be is found instead. That is how the
+ * Moon is found beside the Earth when it is about to go behind it.
+ */
 export function bodyAt(bodies: readonly Body[], x: number, y: number): Body | undefined {
+  let first: Body | undefined;
   for (let i = bodies.length - 1; i >= 0; i--) {
     const body = bodies[i]!;
     if (body.view.presence < 0.5 || body.strength < 0.5) continue;
@@ -295,7 +300,10 @@ export function bodyAt(bodies: readonly Body[], x: number, y: number): Body | un
     const least = REACH / body.frame.px;
     const inX = u >= Math.min(left, -least) && u <= Math.max(right, least);
     const inY = v >= Math.min(top, -least) && v <= Math.max(bottom, least);
-    if (inX && inY) return body;
+    if (!inX || !inY) continue;
+    const held = body.form?.hand?.over?.(body.view.hand, u, v, body.view);
+    if (held || (!first && held === undefined)) return body;
+    first ??= body;
   }
-  return undefined;
+  return first;
 }
