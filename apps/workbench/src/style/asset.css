@@ -129,15 +129,22 @@
 }
 .further {
   flex: none;
+  display: flex;
+  gap: 5px;
+  max-width: 100%;
 }
 .further:empty {
   display: none;
 }
 .further i {
+  flex: none;
   color: var(--muted);
 }
-.further button {
-  margin: 0 8px 0 5px;
+/* Two long names do not fit beside each other, and the second stands under the first, far enough down for a finger. */
+.further span {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 13px;
 }
 .hint {
   font-style: italic;

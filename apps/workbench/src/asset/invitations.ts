@@ -70,7 +70,9 @@ export class Invitations {
       .slice(0, NAMED)
       .map((part) => this.#way(part.facts.name, () => this.#goTo(part.path)));
     if (closer) ways.push(this.#way('a closer look', () => this.#goTo(held.path, closer.at * PAST)));
-    this.#further.replaceChildren(...(ways.length > 0 ? [make('i', {}, 'Further in'), ...ways] : []));
+    this.#further.replaceChildren(
+      ...(ways.length > 0 ? [make('i', {}, 'Further in'), make('span', {}, ...ways)] : []),
+    );
   }
 
   #way(name: string, go: () => void): HTMLButtonElement {
