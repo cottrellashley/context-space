@@ -46,6 +46,7 @@ The project has three connected spaces. The **map** is the view with the field, 
 | W5 | Every asset has a place given by its scale and its complexity, and lives in a region. | Two assets with a known order in scale or complexity always appear in that order when nothing is open. | Settled, C6 |
 | W6 | The same state gives the same picture, apart from what the reader has set moving. | Leave a moment and come back to it from either side. The two pictures match. | Exploring, C5 |
 | W7 | Everything is drawn by one renderer, on one clock, through one mapping. No asset gets special treatment. | No asset has a renderer or clock of its own. Any asset can be swapped for another of its kind with no change to the engine. | Exploring |
+| W8 | Everything that exists stays on the map, clear of the words, at every size of screen. | At 320, 390, 768 and 1360 pixels wide, no asset is lost off the edge or runs under text, whichever story is chosen. | Exploring, C4 |
 
 ## Space and the field
 
@@ -121,7 +122,7 @@ The proposed set of five, still being explored:
 | O1 | There is an open world behind the map: a simulated universe that a person can move about in. The map is how they find their way around it. | Every place in the open world can be reached from the map. | Settled |
 | O2 | The map keeps working as it does now. It is a full experience of its own and not only a menu. | Someone who never leaves the map can still follow every story. | Settled |
 | O3 | Opening an asset on the map offers "Take me there". | Choose any asset that has a place in the universe. One more action starts the journey to it. | Settled, C12 |
-| O4 | The journey moves smoothly through both time and scale until it arrives. | Travel from today's galaxy to the young Earth. The date and the scale both change all the way, with no cut or loading screen. | Settled |
+| O4 | The journey moves smoothly through both time and scale until it arrives. | Travel from today's galaxy to the young Earth. The date and the scale both change smoothly all the way. | Settled |
 | O5 | Time and scale can be travelled in the open world as well as space. | From one place, a person can go to an earlier date, and to something larger or smaller. | Settled |
 | O6 | The Earth is the dense centre. Chemistry, life, climate and history all happen there, in far more detail than anywhere else. | Pick ten random dates in the Earth's life. Each has something worth going to see. | Settled, C11 |
 | O7 | The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest. | Add chemistry to one place without changing any other. | Settled |
@@ -130,6 +131,7 @@ The proposed set of five, still being explored:
 | O10 | Full simulation runs only near the person. Everything further away runs in a simpler form that agrees with it. | Walk away from a place and come back. It is in the state it should be in by then. | Exploring, C5 |
 | O11 | Things have their true sizes and distances in the open world. | Compare any two with their sources. | Exploring, C10 |
 | O12 | The map stays in reach in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read, and the map is one action away. | Exploring |
+| O13 | The hand-over between the map and the open world has no cut and no loading screen, and a thing looks the same on both sides of it. | Film the hand-over. No single frame shows a different thing or an empty screen. | Exploring |
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
@@ -287,6 +289,6 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | Date | What changed |
 | --- | --- |
 | 26 December 2026 | First version, from the reactions to the first previews |
-| 26 December 2026 | Added the open world, with the present world as its map. A model with one world, several stories and a live switch was well received, which supports S1, S2 and S3 |
+| 26 December 2026 | Added the open world, with the present world as its map. A model with one world, several stories and a live switch was well received, which supports S1, S2 and S3. Its builders report that it is the first to have W7, F5 and F8 together. They stay as they are until the owner has judged them |
 | 26 December 2026 | Added the laws for lessons, with a simulation inside each one |
 | 26 December 2026 | Added the world of the mind, with the senses as its boundary, and the questions that come with being a game |
