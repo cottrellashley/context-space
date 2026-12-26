@@ -474,7 +474,7 @@ function animal(
       }
     };
     const arm = knee < 0;
-    const haunch = arm ? 1.15 : mix(1.75, 1.12, upright);
+    const haunch = arm ? 1.15 : mix(1.75, 1.12, upright) * (1 - 0.35 * dress);
     // the top is round and sits inside the body
     const over = add(root, k, -1);
     const up = times(over, (fat * 1.1) / (Math.hypot(...over) || 1));
