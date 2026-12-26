@@ -7,8 +7,10 @@
   position: relative;
   padding: max(20px, env(safe-area-inset-top, 0px)) var(--gut-r) calc(var(--foot) + 24px) var(--gut);
 }
+/* At a desk the drawings begin beside it, and their list lies under it. */
 .title {
   position: relative;
+  z-index: 1;
 }
 .title .glyph {
   position: absolute;

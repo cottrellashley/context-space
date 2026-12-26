@@ -109,7 +109,7 @@ export class TimeLine {
       this.#before = undefined;
       this.#share = 1;
       this.#course = course;
-      this.#shown = ticksOf(course);
+      this.#shown = this.#ticksOf(course);
       this.#leaving = [];
       this.#rail.ticks.replaceChildren(...this.#shown.map((tick) => tick.element));
       this.#space();
@@ -123,7 +123,7 @@ export class TimeLine {
     this.#before = this.#course;
     this.#leaving = this.#shown;
     this.#course = course;
-    this.#shown = ticksOf(course);
+    this.#shown = this.#ticksOf(course);
     this.#rail.ticks.replaceChildren(...[...this.#leaving, ...this.#shown].map((tick) => tick.element));
     this.share = 0;
   }
@@ -168,6 +168,19 @@ export class TimeLine {
     drawn.wake();
   }
 
+  #ticksOf({ marks, named }: Course): Tick[] {
+    return marks.map(({ at, name }) => {
+      // its words are wider than it is, and a touch on any of them means it
+      const go = (event: PointerEvent): void => {
+        event.stopPropagation();
+        this.run.stop();
+        this.#go(this.#at(at), WAY);
+      };
+      const label = make('span', { class: 'label', on: { pointerdown: go } }, named ? name : sayAgo(at));
+      return { at, label, element: make('span', { class: 'tick' }, label) };
+    });
+  }
+
   #at(ago: Ago): number {
     const to = placeOf(this.#course!.tempo, ago);
     return this.#before ? mix(placeOf(this.#before.tempo, ago), to, this.#share) : to;
@@ -196,9 +209,3 @@ export class TimeLine {
     put(this.#shown, this.#before ? ease(this.#share, 0.35, 1) : 1);
   }
 }
-
-const ticksOf = ({ marks, named }: Course): Tick[] =>
-  marks.map(({ at, name }) => {
-    const label = make('span', { class: 'label' }, named ? name : sayAgo(at));
-    return { at, label, element: make('span', { class: 'tick' }, label) };
-  });

@@ -48,6 +48,7 @@
   height: 42px;
 }
 .run {
+  position: relative;
   margin-left: -12px;
 }
 .run .go,
@@ -98,6 +99,12 @@
   /* every mark has its name under it here */
   .time-name {
     display: none;
+  }
+  /* the name of the first lies under the foot of this one, which is touched as far above itself instead */
+  .run::after {
+    content: "";
+    position: absolute;
+    inset: -15px 0 0;
   }
 }
 
