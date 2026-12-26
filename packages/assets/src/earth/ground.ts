@@ -7,6 +7,7 @@ import type { Colours } from './colours.ts';
 import { Flood } from './flood.ts';
 import { drawEdge, PolarIce } from './ice.ts';
 import { breakCoasts, Coasts, closing, coastline, drawCoasts, unsure } from './land.ts';
+import { drawNet } from './net.ts';
 import { drawFirstScars, drawLaterScars } from './scars.ts';
 import { Sheets } from './sheets.ts';
 import { Shore } from './shore.ts';
@@ -39,6 +40,7 @@ export class Ground {
   readonly #high: Cut;
   readonly #patch: Cut;
   readonly #ice: Cut;
+  readonly #cuts: readonly Cut[];
   readonly #strike: Strike;
 
   constructor(globe: Globe, strike: Strike) {
@@ -51,15 +53,27 @@ export class Ground {
     this.#high = new Cut(globe);
     this.#patch = new Cut(globe);
     this.#ice = new Cut(globe);
+    this.#cuts = [
+      ...this.#coasts.all,
+      this.#coasts.plain,
+      ...this.#lakes.cuts,
+      this.#high,
+      this.#patch,
+      this.#ice,
+    ];
   }
 
   draw(pen: Pen, view: EarthView, amounts: Amounts, colours: Colours): void {
     const globe = this.#globe;
-    const { now, ago } = view;
+    const { now, ago, px } = view;
     this.#freeze(ago, amounts);
+    // from close to, the corners of the outlines would be seen
+    const soft = px > 640 ? 3 / px : 0;
+    for (const cut of this.#cuts) cut.soft = soft;
     // the sea is washed a little out of register, and leaves a crescent of paper towards the light
     shifted(pen, globe, ...WASH, now.flood > 0 ? colours.sea : colours.rock);
     onGlobe(pen, globe, () => {
+      if (now.flood > 0) drawNet(pen, globe);
       this.#seaIce.draw(pen, this.#onSea, colours.ice);
       if (now.flood < 1) this.#first(pen, view, colours);
       this.#land(pen, view, amounts, colours);
@@ -140,7 +154,7 @@ export class Ground {
     const high = this.#high;
     if (bare) high.clear().add(bare);
     if (px > 420) {
-      const plain = coasts.layPlain(data.land, data.today, ago, 2.5 * pixel);
+      const plain = coasts.layPlain(data.land, data.today, ago, 1.2 * pixel);
       drawWaterlines(pen, bare ? [plain, high] : [plain], colours.sea, 1 - unsure(ago) / 0.46);
     }
 

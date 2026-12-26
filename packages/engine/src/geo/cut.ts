@@ -12,6 +12,8 @@ const TURN = Math.PI * 2;
 const MOST = 320;
 /** A whole ring with no more corners than this is drawn round. */
 const PEBBLE = 7;
+/** How far from a corner it begins to be rounded, as a share of the side that leads to it. */
+const ROUNDED = Number((globalThis as any).ROUNDED ?? 0.36);
 
 /**
  * Rings as they are seen on the globe or the map: each is walked along, the stretches in sight are kept, the exact points
@@ -36,6 +38,12 @@ export class Cut {
   /** How far out the outlines are drawn, and how much further on the side that is turned from the light. */
   #out = 0;
   #swell = 0;
+  /**
+   * How long the sides of an outline have to be before its corners are drawn round, in the units of the page. A coast is known only
+   * so far, and seen from very close the straight lines between its corners would look like a plan of a building. 0 leaves every
+   * corner as it is, and a drawing asks for a few pixels, because what is shorter than that cannot be seen.
+   */
+  soft = 0;
   /** Where each stretch begins and ends in that list. */
   #from = new Int32Array(64);
   #to = new Int32Array(64);
@@ -246,21 +254,43 @@ export class Cut {
   #pebble(to: Sheet, i: number): void {
     const first = this.#from[i]!;
     const n = this.#to[i]! - first;
-    const xy = this.#xy;
-    const ways = this.#ways;
-    const wide = this.#out !== 0 || this.#swell !== 0;
-    const at = (k: number, c: 0 | 1): number => {
-      const p = (first + (k % n)) * 2;
-      if (!wide) return xy[p + c]!;
-      const far = this.#out + this.#swell * Math.max(0, ways[p]! * 0.72 + ways[p + 1]! * 0.69);
-      return xy[p + c]! + ways[p + c]! * far;
-    };
-    to.moveTo((at(0, 0) + at(1, 0)) / 2, (at(0, 1) + at(1, 1)) / 2);
-    for (let k = 1; k <= n; k++) {
-      const x = at(k, 0);
-      const y = at(k, 1);
-      to.quadraticCurveTo(x, y, (x + at(k + 1, 0)) / 2, (y + at(k + 1, 1)) / 2);
+    this.#place(first + n - 1);
+    let x = this.#x;
+    let y = this.#y;
+    for (let k = 0; k <= n; k++) {
+      this.#place(first + (k % n));
+      const mx = (x + this.#x) / 2;
+      const my = (y + this.#y) / 2;
+      if (k === 0) to.moveTo(mx, my);
+      else to.quadraticCurveTo(x, y, mx, my);
+      x = this.#x;
+      y = this.#y;
     }
+  }
+
+  /** Where a point of an outline is drawn: as far out as was asked for, but never over the edge of the globe. */
+  #x = 0;
+  #y = 0;
+  #place(point: number): void {
+    const p = point * 2;
+    let x = this.#xy[p]!;
+    let y = this.#xy[p + 1]!;
+    if (this.#out !== 0 || this.#swell !== 0) {
+      const wx = this.#ways[p]!;
+      const wy = this.#ways[p + 1]!;
+      const far = this.#out + this.#swell * Math.max(0, wx * 0.72 + wy * 0.69);
+      x += wx * far;
+      y += wy * far;
+      const { round, size } = this.globe;
+      const from = x * x + y * y;
+      if (round >= 1 && from > size * size) {
+        const back = size / Math.sqrt(from);
+        x *= back;
+        y *= back;
+      }
+    }
+    this.#x = x;
+    this.#y = y;
   }
 
   /**
@@ -276,35 +306,54 @@ export class Cut {
   }
 
   #stretch(to: Sheet, i: number, lift: boolean): void {
-    const xy = this.#xy;
-    const end = this.#to[i]! * 2;
-    let p = this.#from[i]! * 2;
-    if (this.#out !== 0 || this.#swell !== 0) {
-      const ways = this.#ways;
-      const { size } = this.globe;
-      const most = this.globe.round >= 1 ? size * size : Number.POSITIVE_INFINITY;
-      for (; p < end; p += 2) {
-        const wx = ways[p]!;
-        const wy = ways[p + 1]!;
-        const far = this.#out + this.#swell * Math.max(0, wx * 0.72 + wy * 0.69);
-        let x = xy[p]! + wx * far;
-        let y = xy[p + 1]! + wy * far;
-        const from = x * x + y * y;
-        if (from > most) {
-          const back = size / Math.sqrt(from);
-          x *= back;
-          y *= back;
-        }
-        if (lift && p === this.#from[i]! * 2) this.#start(to, x, y);
-        else to.lineTo(x, y);
-      }
+    const first = this.#from[i]!;
+    const end = this.#to[i]!;
+    if (this.soft > 0) {
+      this.#rounded(to, first, end, this.#whole[i] === 1, lift);
       return;
     }
-    if (lift) {
-      this.#start(to, xy[p]!, xy[p + 1]!);
-      p += 2;
+    const plain = this.#out === 0 && this.#swell === 0;
+    const xy = this.#xy;
+    for (let p = first; p < end; p++) {
+      if (plain) {
+        this.#x = xy[p * 2]!;
+        this.#y = xy[p * 2 + 1]!;
+      } else this.#place(p);
+      if (lift && p === first) this.#start(to, this.#x, this.#y);
+      else to.lineTo(this.#x, this.#y);
     }
-    for (; p < end; p += 2) to.lineTo(xy[p]!, xy[p + 1]!);
+  }
+
+  /** The same with its corners rounded off, where the sides are long enough for that to be seen. */
+  #rounded(to: Sheet, first: number, end: number, whole: boolean, lift: boolean): void {
+    const far = this.soft * this.soft;
+    this.#place(whole ? end - 1 : first);
+    let ax = this.#x;
+    let ay = this.#y;
+    this.#place(first);
+    let x = this.#x;
+    let y = this.#y;
+    if (lift) {
+      if (whole) this.#start(to, x + (ax - x) * ROUNDED, y + (ay - y) * ROUNDED);
+      else this.#start(to, x, y);
+    } else to.lineTo(x, y);
+    for (let p = first; p < end; p++) {
+      const next = p + 1 < end ? p + 1 : whole ? first : p;
+      this.#place(next);
+      const bx = this.#x;
+      const by = this.#y;
+      const before = (x - ax) ** 2 + (y - ay) ** 2;
+      const after = (bx - x) ** 2 + (by - y) ** 2;
+      if ((!whole && (p === first || p === end - 1)) || (before < far && after < far)) to.lineTo(x, y);
+      else {
+        to.lineTo(x + (ax - x) * ROUNDED, y + (ay - y) * ROUNDED);
+        to.quadraticCurveTo(x, y, x + (bx - x) * ROUNDED, y + (by - y) * ROUNDED);
+      }
+      ax = x;
+      ay = y;
+      x = bx;
+      y = by;
+    }
   }
 
   /** Work out for every point which way is out. Everything a ring goes round is on its left, so it is to the right. */

@@ -1,4 +1,4 @@
-import { Cut, type Detail, ease, type Globe, type Pen, partLog } from '@hkp/engine';
+import { Cut, type Detail, ease, type Globe, type Pen, partLog, type Rings } from '@hkp/engine';
 import { chance, coastline } from './land.ts';
 
 /** How far out the two lines that follow the coast lie, in pixels. */
@@ -29,15 +29,21 @@ export class Lakes {
   readonly #all: Cut;
   /** Those that are large enough on the page to have a shore in ink. */
   readonly #large: Cut;
+  readonly cuts: readonly Cut[];
 
   constructor(globe: Globe) {
     this.#globe = globe;
     this.#all = new Cut(globe);
     this.#large = new Cut(globe);
+    this.cuts = [this.#all, this.#large];
   }
+
+  /** For each lake, how broad it is in the mean, as an angle. */
+  #broad: Float32Array | undefined;
 
   draw(pen: Pen, lakes: Detail, ago: number, sea: string): void {
     if (ago > 4e6) return;
+    this.#broad ??= broadOf(lakes.all);
     const all = this.#all.clear();
     const large = this.#large.clear();
     const { eye, size } = this.#globe;
@@ -55,10 +61,32 @@ export class Lakes {
         ? 1 - ease(ago, 7e3 * late, 1.2e4 * late)
         : 1 - ease(ago, 1.6e6 * late, 2.8e6 * late);
       all.add(level, eye, i, i + 1, much * seen);
-      if (wide > 7) large.add(level, eye, i, i + 1, much * partLog(wide, 7, 11));
+      // a long and narrow one would be nothing but its two shores, so it is left as a streak of blue
+      const inked = partLog(this.#broad[origin[i]!]! * radius, 2, 3.4);
+      if (inked > 0) large.add(level, eye, i, i + 1, much * inked);
     }
-    const line = 0.75 * coastline(pen.px);
+    const line = 0.7 * coastline(pen.px);
     large.each((part) => pen.fill(part), line / 2, 0.4 * line);
     all.each((part) => pen.fill(part, sea), -line / 2);
   }
+}
+
+/** Twice the area of each ring over its length: for a long lake that is its breadth, and for a round one half of it. */
+function broadOf({ points, starts, caps, count }: Rings): Float32Array {
+  const broad = new Float32Array(count);
+  for (let ring = 0; ring < count; ring++) {
+    const [x, y, z] = [caps[ring * 4]!, caps[ring * 4 + 1]!, caps[ring * 4 + 2]!];
+    let area = 0;
+    let long = 0;
+    for (let i = starts[ring]!; i < starts[ring + 1]!; i++) {
+      const p = i * 3;
+      const q = (i + 1 < starts[ring + 1]! ? i + 1 : starts[ring]!) * 3;
+      const [ax, ay, az] = [points[p]!, points[p + 1]!, points[p + 2]!];
+      const [bx, by, bz] = [points[q]!, points[q + 1]!, points[q + 2]!];
+      area += (x * (ay * bz - az * by) + y * (az * bx - ax * bz) + z * (ax * by - ay * bx)) / 2;
+      long += Math.hypot(bx - ax, by - ay, bz - az);
+    }
+    broad[ring] = (2 * Math.abs(area)) / (long || 1);
+  }
+  return broad;
 }

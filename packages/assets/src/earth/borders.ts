@@ -8,12 +8,12 @@ import {
   type Globe,
   type Pen,
   partLog,
-  Rings,
   readSpans,
   ready,
 } from '@hkp/engine';
-import { besideCoast } from './coastal.ts';
+import { shoresOf } from './coastal.ts';
 import type { Today } from './data.ts';
+import { inlandOf } from './inland.ts';
 
 // Which years each file has is written down in borders.json as well. It is told again here, because that file has every state in
 // it, and the drawing needs none of that.
@@ -64,7 +64,10 @@ export class Frontiers {
   }
 
   inland(today: Today): { readonly detail: Detail; readonly lineOf: readonly number[] } {
-    this.#inland ??= cutFromCoast(this.#file.lines, besideCoast(today));
+    if (!this.#inland) {
+      const { lines, lineOf } = inlandOf(this.#file.lines, shoresOf(today));
+      this.#inland = { detail: new Detail(lines), lineOf };
+    }
     return this.#inland;
   }
 
@@ -103,40 +106,6 @@ function joined(life: readonly number[]): number[] {
   return all.flat();
 }
 
-/** The parts of lines that do not run along a coast, and which line each of them was a part of. */
-function cutFromCoast(lines: Rings, beside: (x: number, y: number, z: number) => boolean) {
-  const inland = new Rings(true);
-  const lineOf: number[] = [];
-  const { points, starts } = lines;
-  for (let line = 0; line < lines.count; line++) {
-    let run = 0;
-    const end = starts[line + 1]!;
-    const put = (i: number): void => inland.push(points[i * 3]!, points[i * 3 + 1]!, points[i * 3 + 2]!);
-    for (let i = starts[line]!; i <= end; i++) {
-      const inside = i < end && !beside(points[i * 3]!, points[i * 3 + 1]!, points[i * 3 + 2]!);
-      if (inside) {
-        // the last corner beside the coast is kept, so that a border reaches the sea
-        if (run === 0 && i > starts[line]!) put(i - 1);
-        if (run === 0 && i > starts[line]!) run++;
-        put(i);
-        run++;
-      } else if (run > 0) {
-        if (i < end) put(i);
-        if (i < end) run++;
-        if (run > 1) {
-          inland.close();
-          lineOf.push(line);
-        }
-        run = 0;
-      }
-    }
-  }
-  return { detail: new Detail(inland), lineOf };
-}
-
-/** A line that does not reach further than this is not drawn. As an angle. */
-const TINY = 0.004;
-
 let cut: Cut | undefined;
 
 /** Borders are what people have agreed on, so they are drawn in the ink of what minds make. */
@@ -149,8 +118,6 @@ export function drawBorders(pen: Pen, globe: Globe, frontiers: Frontiers, today:
   const level = detail.at(0.5 / (pen.px * globe.size));
   const origin = detail.originOf(level);
   for (let i = 0; i < level.count; i++) {
-    // what goes round an island that is too small for our coasts would be a violet dot in the sea
-    if (level.caps[i * 4 + 3]! < TINY) continue;
     const there = frontiers.much(lineOf[origin[i]!]!, ago);
     if (there > 0) cut.add(level, globe.eye, i, i + 1, there);
   }
