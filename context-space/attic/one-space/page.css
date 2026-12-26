@@ -1,0 +1,200 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.5 var(--f-body); }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+.caps { font-family: var(--f-caps); letter-spacing: 0.06em; }
+.page { max-width: 92rem; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px) 4rem; }
+a { color: inherit; }
+
+/* the head of the folio, set like the atlas's own title */
+.mast { padding: clamp(1.6rem, 5vw, 2.6rem) 0 1.5rem; border-bottom: 1px solid var(--rule); display: grid; gap: 0.7rem 2.6rem; align-items: end; }
+.mast h1 { font: 400 clamp(2.7rem, 9vw, 4.3rem)/0.98 var(--f-display); margin: 0; letter-spacing: -0.012em; }
+.mast p { font-style: italic; font-size: clamp(1.08rem, 2.4vw, 1.22rem); line-height: 1.38; max-width: 31em; margin: 0; }
+@media (min-width: 900px) { .mast { grid-template-columns: auto 1fr; } }
+.lede { max-width: 38em; margin: 1.5rem 0 0; }
+.lede p { margin: 0 0 0.7rem; }
+
+h2 { font: 400 clamp(1.75rem, 5vw, 2.35rem)/1.1 var(--f-display); margin: 3.2rem 0 0; padding-top: 1rem; border-top: 1px solid var(--ink); text-wrap: balance; }
+h2 + p { font-style: italic; color: var(--muted); margin: 0.35rem 0 0; max-width: 36em; }
+.wall { display: grid; gap: 3rem clamp(26px, 3.2vw, 52px); grid-template-columns: minmax(0, 1fr); margin-top: 1.8rem; align-items: start; }
+@media (min-width: 760px) { .wall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1100px) { .wall { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.study { min-width: 0; margin: 0; }
+.study-k { font-family: var(--f-caps); letter-spacing: 0.06em; font-size: 0.9rem; color: var(--muted); margin: 0; }
+.study h3 { font: 400 1.55rem/1.14 var(--f-display); margin: 0.05rem 0 0.85rem; text-wrap: balance; }
+.study figure { margin: 0; }
+.study figcaption { font-size: 0.98rem; line-height: 1.46; max-width: 33em; margin-top: 0.85rem; }
+.study figcaption p { margin: 0 0 0.5rem; }
+.keeps { font-style: italic; color: var(--muted); font-size: 0.93rem; }
+.keeps b { font-weight: 400; font-style: normal; font-family: var(--f-caps); letter-spacing: 0.05em; font-size: 0.86rem; color: var(--ink-2); }
+.story { min-height: 5.9em; font-size: 0.98rem; line-height: 1.46; margin: 0.7rem 0 0; max-width: 33em; }
+.key { list-style: none; margin: 0.2rem 0 0; padding: 0; font-size: 0.93rem; line-height: 1.42; max-width: 33em; }
+.key li { margin: 0 0 0.3rem; padding-left: 1.55em; position: relative; }
+.key b { font-weight: 400; }
+.key .chip { position: absolute; left: 0; top: 0.36em; width: 0.92em; height: 0.92em; border-radius: 50%; border: 1px solid var(--ink); background: var(--paper); }
+.key .chip.planned { border: 1px dashed var(--muted); }
+.end { margin-top: 3.4rem; padding-top: 1.1rem; border-top: 1px solid var(--rule); max-width: 38em; }
+.end p { margin: 0 0 0.6rem; }
+.end .small { font-size: 0.9rem; color: var(--muted); font-style: italic; }
+
+/* the rule of time */
+.when { margin: 0 0 0.75rem; }
+.when-k { margin: 0 0 0.3rem; font-size: 0.9rem; color: var(--muted); display: flex; align-items: baseline; gap: 0.7rem; flex-wrap: wrap; }
+.when-k output { font: 400 1.3rem/1.1 var(--f-display); color: var(--ink); }
+.when input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 30px; background: none; margin: 0; display: block; cursor: pointer; }
+.when input[type="range"]::-webkit-slider-runnable-track { height: 11px; border-top: 1.5px solid var(--on-hi); border-bottom: 1.5px solid var(--on-hi); background: linear-gradient(to right, var(--on-hi) 1.5px, transparent 1.5px) 6.5px 0 / calc((100% - 14px) / 8) 100% repeat-x, var(--hi); }
+.when input[type="range"]::-moz-range-track { height: 8px; border-top: 1.5px solid var(--on-hi); border-bottom: 1.5px solid var(--on-hi); background: linear-gradient(to right, var(--on-hi) 1.5px, transparent 1.5px) 6.5px 0 / calc((100% - 14px) / 8) 100% repeat-x, var(--hi); }
+.when input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: var(--on-hi); border: 2px solid var(--hi); margin-top: -3.5px; }
+.when input[type="range"]::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--on-hi); border: 2px solid var(--hi); }
+.when input[type="range"]:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.when-ends { display: flex; justify-content: space-between; font-style: italic; color: var(--muted); font-size: 0.9rem; margin: 0; }
+
+/* buttons, as plain as the atlas's */
+.act { font: 400 1rem/1.15 var(--f-ui); color: var(--ink); background: none; border: 1px solid var(--ink); border-radius: 3px; padding: 0.55em 1.05em; min-height: 44px; cursor: pointer; }
+.act:hover { background: var(--hi); color: var(--on-hi); border-color: var(--on-hi); }
+.act:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.row { display: flex; gap: 0.9rem 1.1rem; align-items: center; flex-wrap: wrap; margin-top: 0.8rem; }
+.where { margin: 0; font-size: 0.98rem; }
+.where b { font-weight: 400; background: linear-gradient(transparent var(--hl-from), var(--hi) var(--hl-from)); color: var(--hl-ink); }
+
+/* ---- the drawings ---- */
+.pl { display: block; width: 100%; height: auto; }
+.pl text { font-family: var(--f-ui); font-size: 11px; fill: var(--ink); }
+.pl .cap { font-family: var(--f-caps); font-size: 11.5px; letter-spacing: 0.06em; }
+.pl .it { font-style: italic; font-size: 10.5px; fill: var(--muted); }
+.pl .rm { font-size: 10.5px; }
+.pl .num { font-size: 9.5px; }
+.pl .sup { font-size: 7.5px; }
+.pl .k-mat { color: var(--ink); }
+.pl .k-mind { color: var(--mind); }
+.pl .k-math { color: var(--math); }
+.pl .kt { fill: currentColor; }
+.pl .ln { fill: none; stroke: currentColor; stroke-width: 1; stroke-linecap: round; stroke-linejoin: round; }
+.pl .hair { stroke-width: 0.7; }
+.pl .frame { stroke-width: 1.4; }
+.pl .stream { fill: none; stroke: var(--stream); stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.pl .dots { fill: none; stroke: var(--rule-2); stroke-width: 0.9; stroke-dasharray: 0.4 3.6; stroke-linecap: round; }
+.pl .disc { fill: var(--paper); stroke: var(--ink); stroke-width: 1; }
+.pl .disc.planned { stroke: var(--muted); stroke-dasharray: 2.2 2.2; }
+.pl .dot { fill: var(--ink); }
+.pl .wash { fill: var(--ink-wash); stroke: none; }
+.pl .region { fill: currentColor; fill-opacity: 0.075; stroke: currentColor; stroke-width: 1; }
+.pl .grid { stroke-width: 0.5; opacity: 0.32; }
+.pl .lid { display: none; }
+.pl .lid.on { display: inline; }
+.pl .ghost { display: none; }
+.pl.no-mind .ghost { display: inline; }
+.pl .ghostline { fill: none; stroke: var(--rule-2); stroke-width: 1; stroke-dasharray: 0.4 4; stroke-linecap: round; }
+.pl .veilbox { fill: var(--paper); }
+.pl .horizon { stroke: var(--muted); stroke-width: 0.9; stroke-dasharray: 3 3; }
+.pl [data-k] { transition: opacity 0.35s; }
+.pl .is-off { opacity: 0; visibility: hidden; }
+.pl .is-quiet { opacity: 0.32; }
+.pl .door { fill: var(--hi); stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.key .keydoor { position: absolute; left: -0.1em; top: 0.22em; width: 1.15em; height: 1.05em; }
+.pl [data-from] { transition: opacity 0.35s; }
+.pl .face { stroke: var(--ink); stroke-width: 1; stroke-linejoin: round; }
+.pl .f-mat { fill: var(--t-mat); }
+.pl .f-mind { fill: var(--t-mind); }
+.pl .f-math { fill: var(--t-math); }
+.pl .cwash { fill: currentColor; fill-opacity: 0.055; stroke: none; }
+.pl .cstream { fill: none; stroke: currentColor; stroke-opacity: 0.28; stroke-width: 0.8; stroke-linecap: round; stroke-linejoin: round; }
+.pl .window { fill: var(--paper); stroke: currentColor; stroke-width: 1.3; }
+.pl .paperbox { fill: var(--paper); }
+.goin { cursor: pointer; }
+.pl .case { fill: none; stroke: var(--paper); stroke-width: 12; }
+.pl .ribbon { fill: none; stroke: currentColor; stroke-width: 7.4; }
+.pl .rin { fill: none; stroke-width: 5.4; }
+.pl .k-mat .rin { stroke: var(--t-mat); }
+.pl .k-mind .rin { stroke: var(--t-mind); }
+.pl .it2 { font-style: italic; font-size: 10.5px; }
+.pl .back { stroke: var(--muted); stroke-dasharray: 3 3; }
+.pl .disc.empty { stroke-dasharray: 0.4 3.2; stroke-linecap: round; }
+.pl .sym { font-family: var(--f-body); font-size: 12.5px; }
+.pl .front { stroke-width: 0.9; }
+.pl .front.now { stroke-width: 1.7; }
+.pl .nowt { fill: var(--ink); }
+.pl .faint { stroke: var(--rule-2); }
+.pl .edgecap { fill: var(--muted); }
+
+/* study A is drawn twice: tall on a phone, wide where there is room for it */
+.a-wide { display: none; }
+@media (min-width: 1100px) {
+  .a-tall { display: none; }
+  .a-wide { display: block; }
+  #study-a { grid-column: 1 / -1; }
+  #study-a figure { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(26px, 3.2vw, 52px); align-items: start; }
+  #study-a .when, #study-a .a-wide { grid-column: 1 / -1; }
+  #study-a .when { max-width: 30rem; }
+  #study-a .story, #study-a .key, #study-a figcaption { margin-top: 1rem; }
+  #study-a .story { min-height: 0; }
+}
+
+.assemble { display: grid; gap: 1.4rem 3.2rem; margin-top: 1.8rem; align-items: start; }
+@media (min-width: 900px) { .assemble { grid-template-columns: minmax(0, 31rem) minmax(0, 1fr); } }
+.assemble figure { margin: 0; }
+.ways { list-style: none; margin: 0; padding: 0; max-width: 34em; }
+.ways li { margin: 0 0 0.95rem; }
+.ways b { font-weight: 400; font-family: var(--f-caps); letter-spacing: 0.06em; display: block; }
+.pl .sheet { fill: none; stroke: var(--rule-2); stroke-width: 1; }
+.pl .rule-hi { stroke: var(--hi); stroke-width: 5; fill: none; }
+.pl .thin { stroke-width: 0.7; }
+
+/* study I: one upright at a time */
+.picks { margin: 0 0 0.9rem; gap: 0.5rem 0.6rem; }
+.pick { font-style: italic; min-height: 40px; padding: 0.4em 0.85em; }
+.pick[aria-pressed="true"] { background: var(--hi); color: var(--on-hi); border-color: var(--on-hi); }
+.pl .soft { fill: var(--muted); }
+.pl .halo { paint-order: stroke; stroke: var(--paper); stroke-width: 3.4px; stroke-linejoin: round; }
+.pl .upright { stroke-width: 1.3; }
+.pl .here { fill: var(--hi); stroke: var(--ink); stroke-width: 1; }
+.pl [data-thing] { display: none; }
+.pl[data-show="electron"] [data-thing="electron"], .pl[data-show="clock"] [data-thing="clock"], .pl[data-show="brain"] [data-thing="brain"] { display: inline; }
+.pl .under { opacity: 0.75; }
+.pl .cap.small { font-size: 10px; letter-spacing: 0.05em; }
+
+/* the studies from the three pictures */
+.pl .lit { fill: var(--hi); opacity: 0.5; }
+.pl .lens { fill: var(--paper); stroke: var(--ink); stroke-width: 0.9; }
+.pl .sightless { stroke-dasharray: 0.6 3.2; }
+.pl .stream.strong { stroke: var(--rule-2); stroke-width: 0.85; }
+.pl .dots.strong { stroke: var(--muted); stroke-width: 1.1; }
+.pl .tempo .plume { stroke: var(--mind); opacity: 0.8; }
+/* study O: the faces of the solid. The top is paper, the near face a little darker, the side darker again. */
+.pl .slab { fill: var(--paper); stroke: var(--ink); stroke-width: 0.7; stroke-linejoin: round; }
+.pl .slab.near { fill: var(--panel-2); }
+.pl .slab.deep { fill: var(--t-mat); }
+.pl .slab.lit { opacity: 1; fill: var(--hi); fill: color-mix(in srgb, var(--hi) 45%, var(--paper)); }
+.pl .slab.near.lit { fill: var(--hi); fill: color-mix(in srgb, var(--hi) 62%, var(--paper)); }
+.pl .slab.deep.lit { fill: var(--hi); fill: color-mix(in srgb, var(--hi) 80%, var(--paper)); }
+/* study P: one space, two views */
+.row[hidden] { display: none; }
+.rowname { font-family: var(--f-caps); letter-spacing: 0.06em; font-size: 0.9rem; color: var(--muted); min-width: 3.6em; }
+.picks.tight { gap: 0.45rem 0.5rem; margin-bottom: 0.6rem; }
+.picks.tight .pick { padding: 0.36em 0.7em; }
+.study figure > .picks.tight:last-of-type { margin-bottom: 0.9rem; }
+.wall.lead { grid-template-columns: minmax(0, 37rem); }
+.pl.space { touch-action: manipulation; }
+.pl .wtint { fill: currentColor; stroke: none; }
+.pl .pt { cursor: pointer; }
+.pl .hit { fill: transparent; stroke: none; }
+.pl .pt .core { display: none; }
+.pl .pt.goal .core { display: inline; }
+.pl .pt.on .disc.planned { fill: var(--ink); stroke: var(--ink); stroke-dasharray: none; }
+.pl .pt.goal .disc.planned { fill: var(--hi); stroke: var(--ink); stroke-dasharray: none; }
+.pl .pt.on .disc:not(.planned) { fill: var(--hi); }
+.pl .pt.near .disc { stroke: var(--ink); stroke-dasharray: none; stroke-width: 1.4; }
+.pl .pt.sel .disc { stroke: var(--ink); stroke-dasharray: none; stroke-width: 1.7; }
+.pl .route { fill: none; stroke: var(--ink); stroke-width: 1.3; stroke-linejoin: round; stroke-linecap: round; }
+.pl .route-hi { fill: none; stroke: var(--hi); stroke-width: 5.5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+.pl .tie { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 0.5 3.6; stroke-linecap: round; }
+.read { margin-top: 0.75rem; font-size: 0.98rem; line-height: 1.42; max-width: 33em; }
+.read p { margin: 0 0 0.45rem; }
+.read-h { font-family: var(--f-caps); letter-spacing: 0.06em; font-size: 0.9rem; color: var(--muted); }
+.read .stations { margin: 0 0 0.55rem; padding-left: 1.5em; }
+.read .co { color: var(--muted); white-space: nowrap; }
+.read sup { font-size: 0.68em; line-height: 0; }
+.picked b { font-weight: 400; background: linear-gradient(transparent var(--hl-from), var(--hi) var(--hl-from)); color: var(--hl-ink); }
+/* the cube under the physical world */
+.pl .sym { font-style: italic; }

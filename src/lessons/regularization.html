@@ -1,0 +1,131 @@
+<section>
+<h2>What a regulator is</h2>
+<p>A regulator is a one-parameter family of modified theories in which every diagram is finite, and which formally becomes the original theory as the parameter is removed. The parameter is a momentum cutoff $\Lambda$, a regulator mass $M$, a lattice spacing $a$, or the distance $\epsilon=4-d$ from four dimensions. Regularization does not remove the divergences. It makes them into large but finite functions of the parameter, so that the next step, <a href="#renormalization-idea">renormalization</a>, can show that physical predictions do not depend on it.</p>
+<p>Every regulator breaks something. It changes the theory at short distances, and short distances are where symmetries like gauge invariance and chiral symmetry are enforced. If the regulator breaks a symmetry, the counterterms must restore it by hand, or the symmetry is lost. A symmetry that no regulator can preserve is an <a href="#anomalies">anomaly</a>. Choosing a regulator means choosing which breakage you can afford.</p>
+</section>
+
+<section>
+<h2>Cut off the momentum</h2>
+<p>The most direct choice is to integrate only over Euclidean momenta with $|k|\lt\Lambda$. That is what the <a href="#divergences">previous page</a> did, and it gave the tadpole $\frac{1}{16\pi^2}[\Lambda^2-m^2\ln(1+\Lambda^2/m^2)]$. A hard cutoff keeps rotations of $\R^4$, but it spoils the freedom to shift a loop momentum: for an integral that diverges linearly or worse, $\int^{\Lambda}d^4k\,[f(k+p)-f(k)]$ is a nonzero surface term. Gauge invariance relies on exactly those shifts, so in QED a hard cutoff gives the photon a mass of order $e\Lambda$, which a counterterm then has to remove. In Minkowski signature a cutoff on energies or spatial momenta also breaks Lorentz invariance. A smooth cutoff, multiplying each propagator by $\ee^{-k^2/\Lambda^2}$, is gentler; Polchinski's exact form of <a href="#wilson">Wilson's</a> picture uses one, while Wilson's own step integrates out a sharp shell.</p>
+</section>
+
+<section>
+<h2>Pauli–Villars: subtract a heavy particle</h2>
+<p>Keep every momentum and modify the propagator instead:
+$$\frac{1}{k^2+m^2}\ \longrightarrow\ \frac{1}{k^2+m^2}-\frac{1}{k^2+M^2}=\frac{M^2-m^2}{(k^2+m^2)(k^2+M^2)} .$$
+The subtracted term is the propagator of a field of mass $M$ with the wrong sign of kinetic term, a ghost that is harmless as long as it is heavy. The regulated propagator falls like $M^2/k^4$, which makes the bubble finite:
+$$\int\frac{d^4k}{(2\pi)^4}\Big[\frac{1}{k^2+m^2}-\frac{1}{k^2+M^2}\Big]^2=\frac{1}{16\pi^2}\Big[\ln\frac{M^2}{m^2}-2\Big]+O\Big(\frac{m^2}{M^2}\ln\frac{M^2}{m^2}\Big).$$
+The logarithm of the cutoff has become a logarithm of the regulator mass. The tadpole needs more. One subtraction turns its quadratic divergence into a logarithmic one, and a second regulator field removes that. In general one uses several masses $M_i$ with weights $c_i$ chosen so that $\sum_ic_i=\sum_ic_iM_i^2=0$ (counting the physical field as $c_0=1$, $M_0=m$).</p>
+<p>Pauli–Villars keeps Lorentz invariance and the freedom to shift loop momenta. In QED the regulators are heavy charged fermions, whose mass term $M\bar\psi\psi$ is gauge invariant, so gauge invariance survives too. It breaks chiral symmetry, because $M\bar\psi\psi$ mixes left- and right-handed fields. As $M\to\infty$ the regulator does not quite decouple, and it leaves behind the axial anomaly. For non-abelian gauge fields, massive vector regulators would break gauge invariance, and extra machinery is needed.</p>
+</section>
+
+<section>
+<h2>The lattice</h2>
+<p>Replace spacetime by a hypercubic lattice $a\Z^4$. Fields live on sites, derivatives become differences, and momenta become periodic, living on the Brillouin torus $k_\mu\in(-\pi/a,\pi/a]$. The propagator becomes $1/(\hat k^2+m^2)$ with
+$$\hat k^2=\frac{4}{a^2}\sum_{\mu=1}^{4}\sin^2\frac{k_\mu a}{2},$$
+which equals $k^2$ for $ka\ll1$. Every loop integral now runs over a compact torus, so nothing can diverge. The massless tadpole is $\int_{-\pi/a}^{\pi/a}\frac{d^4k}{(2\pi)^4}\frac{1}{\hat k^2}=\frac{Z_0}{a^2}$ with $Z_0\approx0.154933$. Setting this equal to the cutoff result $\Lambda^2/(16\pi^2)$ says that for this integral the lattice acts like a cutoff $\Lambda\approx 4.95/a$.</p>
+<p>The lattice is the only regulator here that defines the path integral itself, as an honest integral over finitely many variables in a finite volume, which is why it can be simulated. It keeps gauge invariance exactly: a gauge field becomes a group element $U_\mu(x)$ on each link, the parallel transporter of the <a href="#connections">connection</a> along that link, and the trace of their product around a closed loop, a Wilson loop, is gauge invariant. It breaks rotations down to the symmetries of the hypercube, which return in the continuum limit.</p>
+<p>Fermions are where the lattice fights back. The naive lattice Dirac operator $\frac{\ii}{a}\sum_\mu\gamma_\mu\sin(k_\mu a)$ vanishes not only at $k=0$ but at every corner of the Brillouin zone where each $k_\mu$ is $0$ or $\pi/a$. That is $2^4=16$ light fermions instead of one, the doublers, and their chiralities cancel in pairs. Wilson's fix adds $\frac{r}{a}\sum_\mu(1-\cos k_\mu a)$, which gives the doublers masses of order $1/a$ and breaks chiral symmetry explicitly. The Nielsen–Ninomiya theorem says there is no way round this. A lattice Dirac operator that is local, translation invariant and chirally symmetric always has equal numbers of left- and right-handed zeros on the Brillouin torus. The modern escape, Ginsparg–Wilson fermions, keeps an exact but deformed chiral symmetry on the lattice, which becomes the usual one in the continuum.</p>
+</section>
+
+<section>
+<h2>Dimensional regularization</h2>
+<p>A loop integral of a rotation-invariant function depends on the dimension only through the area of the unit sphere and powers of $k$. That area has a closed form that makes sense for any complex $d$. Compute a Gaussian two ways:
+$$\pi^{d/2}=\Big(\int_{-\infty}^{\infty}dx\,\ee^{-x^2}\Big)^d=\int d^dx\,\ee^{-|x|^2}=\Omega_d\int_0^\infty r^{d-1}\ee^{-r^2}dr=\frac{\Omega_d}{2}\,\Gamma\Big(\frac d2\Big),$$
+so $\Omega_d=2\pi^{d/2}/\Gamma(d/2)$. Since $1/\Gamma$ is an entire function, $\Omega_d$ is entire in $d$. Dimensional regularization defines $\int d^dk$ for non-integer $d$ by this continuation, and with it every loop integral. The master formula follows from a Schwinger parameter and one more Gaussian,
+$$\frac{1}{(k^2+\Delta)^a}=\frac{1}{\Gamma(a)}\int_0^\infty dt\,t^{a-1}\ee^{-t(k^2+\Delta)},\qquad \int\frac{d^dk}{(2\pi)^d}\,\ee^{-tk^2}=\frac{1}{(4\pi t)^{d/2}},$$
+which together give
+$$\int\frac{d^dk}{(2\pi)^d}\frac{1}{(k^2+\Delta)^a}=\frac{1}{\Gamma(a)}\int_0^\infty\frac{dt\;t^{a-1-d/2}}{(4\pi)^{d/2}}\,\ee^{-t\Delta}=\frac{\Gamma(a-d/2)}{(4\pi)^{d/2}\Gamma(a)}\,\Delta^{d/2-a}.$$
+The divergence has moved into the small-$t$ end of the parameter integral, and from there into the poles of $\Gamma(a-d/2)$ at $d=2a,2a+2,\ldots$.</p>
+<p>Write $d=4-\epsilon$. The coupling $\lambda$ now has mass dimension $\epsilon$, so we write it as $\mu^{\epsilon}\lambda$ with $\lambda$ dimensionless and $\mu$ an arbitrary scale. Using $\Gamma(\epsilon/2)=\frac{2}{\epsilon}-\gamma_E+O(\epsilon)$, where $\gamma_E\approx0.5772$ is Euler's constant, the bubble and the tadpole become
+$$\begin{aligned}\mu^{\epsilon}\!\int\!\frac{d^dk}{(2\pi)^d}\frac{1}{(k^2+\Delta)^2}&=\frac{1}{16\pi^2}\Big[\frac{2}{\epsilon}-\gamma_E+\ln4\pi-\ln\frac{\Delta}{\mu^2}\Big]+O(\epsilon),\\[2pt]\mu^{\epsilon}\!\int\!\frac{d^dk}{(2\pi)^d}\frac{1}{k^2+m^2}&=-\frac{m^2}{16\pi^2}\Big[\frac{2}{\epsilon}+1-\gamma_E+\ln4\pi-\ln\frac{m^2}{\mu^2}\Big]+O(\epsilon).\end{aligned}$$
+Compare the cutoff tadpole, $\frac{1}{16\pi^2}[\Lambda^2-m^2\ln\frac{\Lambda^2}{m^2}]$. The logarithm survives as the pole, with $\ln\Lambda^2\leftrightarrow\frac{2}{\epsilon}$. The $\Lambda^2$ has no counterpart at all. Dimensional regularization sees only logarithmic divergences, and an integral with no scale, such as $\int d^dk/k^2$, is set to zero.</p>
+<figure class="sim" data-sim="dimreg" data-opts='{"d":3.8,"Delta":1}'>
+<figcaption>Left: the area of the unit sphere $\Omega(d)$ and the volume of the unit ball $\Omega(d)/d$, smooth in $d$, with dots at the integers. Middle: the bubble $16\pi^2 I(d)$ continued in $d$, with poles at $d=4,6,8$, and the two-term Laurent expansion (dashed) hugging it near $d=4$. Right: what is left after removing the pole $2/\epsilon$; it passes smoothly through $d=4$, where its value is the finite part. Drag $d$ through 4 and watch the readouts: the pole changes sign, the finite part does not. Change $\Delta$ and only the finite part moves.</figcaption>
+</figure>
+<p>A renormalization scheme says which part of the pole to subtract. Minimal subtraction (MS) removes just the $\frac{2}{\epsilon}$. Modified minimal subtraction ($\overline{\rm MS}$) removes the combination $\frac{2}{\epsilon}-\gamma_E+\ln4\pi$ that always comes with it, leaving $-\frac{1}{16\pi^2}\ln\frac{\Delta}{\mu^2}$ for the bubble. The two schemes differ by the rescaling $\bar\mu^2=4\pi\ee^{-\gamma_E}\mu^2$. The scale $\mu$ is where the logarithm $\ln(\Delta/\mu^2)$ is small, and how couplings depend on it is the subject of <a href="#running">running couplings</a>.</p>
+<p>Dimensional regularization keeps Lorentz invariance and gauge invariance, which is why it has been the standard regulator for gauge theories since 't Hooft and Veltman introduced it in 1972. Its weak points are the objects tied to exactly four dimensions. Neither $\gamma_5$ nor the tensor $\epsilon^{\mu\nu\rho\sigma}$ has a consistent continuation, so chiral theories need care, and the anomaly reappears there. It also breaks supersymmetry, because bosons and fermions count their components differently away from $d=4$.</p>
+</section>
+
+<section>
+<h2>The same bubble under four regulators</h2>
+<p>Set all four regulators to work on one integral, the bubble at zero external momentum, $B(0)=\int\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2+m^2)^2}$, with $\Lambda$, $M$ and $1/a$ far above $m$. Every answer has the form $\ln(\text{scale}^2/m^2)+c$. The cutoff row is the result of the <a href="#divergences">previous page</a>. The dimensional rows include the factor $\mu^\epsilon$ and show what is left after the subtraction, of $\frac{2}{\epsilon}$ in MS and of $\frac{2}{\epsilon}-\gamma_E+\ln4\pi$ in $\overline{\rm MS}$.</p>
+<table>
+<thead><tr><th>regulator</th><th>$16\pi^2B(0)$</th><th>constant $c$</th><th>same $B$ as a sharp cutoff at</th></tr></thead>
+<tbody>
+<tr><td>sharp cutoff $|k|\lt\Lambda$</td><td class="nowrap">$\ln\frac{\Lambda^2}{m^2}-1$</td><td class="nowrap">$-1$</td><td class="nowrap">$\Lambda$</td></tr>
+<tr><td>Pauli–Villars, mass $M$</td><td class="nowrap">$\ln\frac{M^2}{m^2}-2$</td><td class="nowrap">$-2$</td><td class="nowrap">$\ee^{-1/2}M\approx0.61\,M$</td></tr>
+<tr><td>lattice, spacing $a$</td><td class="nowrap">$\ln\frac{1}{a^2m^2}+3.792$</td><td class="nowrap">$3.792$</td><td class="nowrap">$\approx11.0/a$</td></tr>
+<tr><td>dimensional, MS</td><td class="nowrap">$\ln\frac{\mu^2}{m^2}+\ln4\pi-\gamma_E$</td><td class="nowrap">$\ln4\pi-\gamma_E\approx1.954$</td><td class="nowrap">$\approx4.38\,\mu$</td></tr>
+<tr><td>dimensional, $\overline{\rm MS}$</td><td class="nowrap">$\ln\frac{\mu^2}{m^2}$</td><td class="nowrap">$0$</td><td class="nowrap">$\ee^{1/2}\mu\approx1.65\,\mu$</td></tr>
+</tbody>
+</table>
+<p>The coefficient of the logarithm is the same in every row. In each, $16\pi^2B(0)$ falls by exactly one for each unit of $\ln m^2$, however the integral is cut off. That coefficient is the part physics uses. Through the three channels, each weighted by $-\lambda^2/2$, it gives $\beta=3\lambda^2/16\pi^2$ whichever row you start from. The constant is not universal. It can always be absorbed by rescaling the regulator's scale, which is what the last column does, but the rescaling depends on the integral. The lattice tadpole matched a sharp cutoff at $\Lambda\approx4.95/a$; the lattice bubble matches one at $11.0/a$. So no single rule converts one regulator into another. The constants drop out only of renormalized predictions, where they are absorbed into the measured coupling.</p>
+<p>The lattice numbers come from the Schwinger parameter of the master formula. With $a=1$, the integral over the Brillouin torus factorizes, $\int\frac{d^4k}{(2\pi)^4}\ee^{-t\hat k^2}=\big[\ee^{-2t}I_0(2t)\big]^4$, with $I_0$ a modified Bessel function. Then $Z_0=\int_0^\infty dt\,\big[\ee^{-2t}I_0(2t)\big]^4$, and the bubble is $\int_0^\infty dt\,t\,\ee^{-tm^2}\big[\ee^{-2t}I_0(2t)\big]^4$. At large $t$ the bracket tends to $1/(16\pi^2t^2)$, the continuum heat kernel, which produces the logarithm; the rest of the integral is the 3.792, written $F_0-\gamma_E$ with $F_0\approx4.3692$ in lattice perturbation theory.</p>
+</section>
+
+<section>
+<h2>What each regulator keeps</h2>
+<table>
+<thead><tr><th>regulator</th><th>parameter</th><th>keeps</th><th>breaks</th></tr></thead>
+<tbody>
+<tr><td>momentum cutoff</td><td>$\Lambda$</td><td>Euclidean rotations</td><td>shifts of loop momenta, so gauge invariance; Lorentz invariance in Minkowski signature</td></tr>
+<tr><td>Pauli–Villars</td><td>$M$</td><td>Lorentz invariance; gauge invariance in QED</td><td>chiral symmetry; non-abelian gauge invariance without extra devices</td></tr>
+<tr><td>lattice</td><td>$a$</td><td>exact gauge invariance; defines the theory beyond perturbation theory</td><td>rotations (down to the hypercubic group); chiral symmetry, or else doublers</td></tr>
+<tr><td>dimensional</td><td>$\epsilon=4-d$</td><td>Lorentz and gauge invariance; no power divergences</td><td>$\gamma_5$ and $\epsilon^{\mu\nu\rho\sigma}$, so chiral symmetry needs care; supersymmetry</td></tr>
+<tr><td>zeta function</td><td>$s$</td><td>every symmetry of the operator</td><td>defines one-loop determinants only</td></tr>
+</tbody>
+</table>
+</section>
+
+<aside class="lens">
+<p>$\Omega(d)=2\pi^{d/2}/\Gamma(d/2)$ is pure geometry, the area of the unit sphere, continued off the integers. Dimensional regularization uses that continuation and nothing else, and the master formula shows where the poles come from. The factor $(4\pi t)^{-d/2}$ in its derivation is the heat kernel of flat $\R^d$ on the diagonal, and $\Gamma(a-d/2)$ is its small-$t$ singularity. The same idea, continued in a different exponent, defines determinants. For a positive elliptic operator $\Delta$ with eigenvalues $\lambda_n$ on a compact manifold, the spectral zeta function
+$$\zeta_\Delta(s)=\sum_n\lambda_n^{-s}=\frac{1}{\Gamma(s)}\int_0^\infty dt\,t^{s-1}\,\Tr'\,\ee^{-t\Delta}$$
+converges for $\operatorname{Re}s\gt d/2$ and continues to a meromorphic function that is regular at $s=0$. Formally $-\zeta_\Delta'(0)=\sum_n\ln\lambda_n$, which motivates the definition
+$$\det{}'\Delta=\ee^{-\zeta_\Delta'(0)} .$$
+The poles of $\zeta_\Delta$ sit at $s=\frac d2-k$, with residues $\frac{1}{(4\pi)^{d/2}\Gamma(d/2-k)}\int a_k$ given by the Seeley–DeWitt coefficients of the <a href="#divergences">heat-kernel expansion</a>. Dimensional regularization continues in the exponent $d/2$ of $t$; zeta-function regularization continues in the exponent $s$. Nakahara develops the heat kernel and the generalized zeta function together, in the chapter on index theorems.</p>
+</aside>
+
+<section>
+<h2>Where this leads</h2>
+<p>Each regulator turns the divergent integrals into finite functions of $\Lambda$, $M$, $a$ or $\epsilon$. The <a href="#renormalization-idea">idea of renormalization</a> is to write predictions in terms of measured quantities and watch that dependence cancel; <a href="#counterterms">counterterms</a> organize the cancellation order by order, and the $\overline{\rm MS}$ scheme above is the usual bookkeeping. The Laurent series in $\epsilon$ has its own algebra, the Birkhoff factorization of <a href="#birkhoff">the Connes–Kreimer picture</a>. And the regulators that cannot keep chiral symmetry are pointing at something real, the <a href="#anomalies">anomaly</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="4.9348" data-tol="0.005">
+    <p class="stem">What is the volume of the unit ball in $\R^4$? Give a decimal.</p>
+    <div class="why"><p>$\Omega(d)/d=\pi^{d/2}/\Gamma(d/2+1)$, which at $d=4$ is $\pi^2/\Gamma(3)=\pi^2/2\approx4.935$. The sphere $S^3$ has area $2\pi^2$, and $2\pi^2/4=\pi^2/2$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Predict before moving the slider: at $d=4.2$, with $\Delta=\mu^2$, is the bubble $I(d)$ positive or negative?</p>
+    <ul>
+      <li>Positive, because a sum of positive terms cannot be negative. <span class="why">Above $d=4$ the integral does not converge, so it is not a sum of positive terms; the continued value can have either sign.</span></li>
+      <li>Infinite, because the integral diverges above four dimensions. <span class="why">Dimensional regularization assigns it the analytic continuation, which is finite except at $d=4,6,8,\ldots$</span></li>
+      <li data-correct>Negative. <span class="why">$\epsilon=-0.2$, so the pole term $\frac{1}{8\pi^2\epsilon}$ is negative and dominates. Directly, $\Gamma(2-2.1)=\Gamma(-0.1)\approx-10.7$, and $16\pi^2I\approx-8.30$.</span></li>
+      <li>Zero, because scaleless integrals vanish. <span class="why">This integral has a scale, $\Delta$; only integrals with no scale at all are set to zero.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which regulator keeps gauge invariance exactly but breaks rotation invariance?</p>
+    <ul>
+      <li>A hard momentum cutoff. <span class="why">It keeps Euclidean rotations and breaks gauge invariance, the opposite.</span></li>
+      <li data-correct>The lattice. <span class="why">Link variables are parallel transporters, so gauge invariance is exact; the hypercubic lattice only has discrete rotations.</span></li>
+      <li>Dimensional regularization. <span class="why">It keeps both.</span></li>
+      <li>Pauli–Villars. <span class="why">It keeps rotation invariance; in QED it keeps gauge invariance too.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="1.9538" data-tol="0.01">
+    <p class="stem">By how much does $16\pi^2$ times the subtracted finite part of the bubble differ between MS and $\overline{\rm MS}$? Give a decimal.</p>
+    <div class="why"><p>MS leaves $-\gamma_E+\ln4\pi-\ln(\Delta/\mu^2)$ and $\overline{\rm MS}$ leaves $-\ln(\Delta/\mu^2)$. The difference is $\ln4\pi-\gamma_E\approx2.5310-0.5772=1.9538$. In the simulation it is the gap between the two horizontal lines in the right-hand panel, whatever $\Delta$ is.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Use the zeta function to show that $\det{}'(-d^2/dt^2)$ on a circle of length $T$ equals $T^2$. You may use $\zeta_R(0)=-\tfrac12$ and $\zeta_R'(0)=-\tfrac12\ln2\pi$.</p>
+    <div class="hint"><p>The eigenfunctions are $\ee^{2\pi\ii nt/T}$, with eigenvalues $(2\pi n/T)^2$. The prime means dropping $n=0$. Each $|n|$ appears twice.</p></div>
+    <div class="hint"><p>So $\zeta_\Delta(s)=2\sum_{n\ge1}(2\pi n/T)^{-2s}=2\,(T/2\pi)^{2s}\,\zeta_R(2s)$.</p></div>
+    <div class="answer"><p>Differentiate: $\zeta_\Delta'(s)=4\ln(T/2\pi)\,(T/2\pi)^{2s}\zeta_R(2s)+4\,(T/2\pi)^{2s}\zeta_R'(2s)$. At $s=0$: $\zeta_\Delta'(0)=4\ln(T/2\pi)(-\tfrac12)+4(-\tfrac12\ln2\pi)=-2\ln T$. Hence $\det{}'=\ee^{2\ln T}=T^2$. The divergent product $\prod_{n\ne0}(2\pi n/T)^2$ has been given a finite value that depends on $T$ in the way the scaling of the operator demands.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Dimensional regularization shows no $\Lambda^2$ in the tadpole. Does that mean the sensitivity of a scalar mass to high scales, the hierarchy problem, is an artefact of using a cutoff?</p>
+    <div class="answer"><p>No. A power of the cutoff is not physical by itself. It is removed by a counterterm in every scheme, and dimensional regularization simply never generates it. The physical question is how a scalar mass depends on other mass scales in the theory. If the scalar couples to a heavy particle of mass $M$, the tadpole of that particle contributes $\delta m^2\propto M^2\big(\frac{2}{\epsilon}+\ldots-\ln\frac{M^2}{\mu^2}\big)$ in dimensional regularization, so after subtraction the light mass still shifts by an amount of order $M^2$ times a coupling. Keeping the scalar light then needs a cancellation between the bare parameter and $M^2$ terms, in any scheme. The regulator moves where $M^2$ appears; it cannot remove the sensitivity to real heavy thresholds.</p></div>
+  </div>
+</div>

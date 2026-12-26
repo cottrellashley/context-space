@@ -1,0 +1,221 @@
+{
+  "page": {
+    "title": "Context Space studies",
+    "search": "A folio of fifteen studies for the home page of Context Space, the map above the plates of the Theory Space atlas. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. The first joins the chart and the nested worlds into one drawing whose points keep their coordinates while the view changes. Four drawings hold the whole idea in one picture: a chart of size and complexity with a sky, an impossible triangle, a nested zoom you can step into, and a triangle of mixtures. Four study the parts: the mesh of mind and matter as cloth, the cube of physical laws, time as moving fronts, and the upright line through a thing. Five are drawn from the place of the one who draws the chart: what is seen from the summit, the world before its names, the loop as a spiral, each level at its own tempo, and the sky as shells of older and older light. The last shows size, complexity and time as one solid in three views. Fine ink drawings on paper, set in Latin Modern.",
+    "h1": "Context Space",
+    "sub": "Fifteen studies for the home page. Each has a letter, so you can point at it, build it out, merge it or delete it.",
+    "lede": [
+      "Three worlds: the physical world, mind and mathematics. Mind lives within a small part of the physical world, the physical world within a small part of mathematics, and mathematics within a small part of mind.",
+      "Where two worlds meet there is no border. Each runs through the other, and most of what people study lives in those meshes."
+    ],
+    "parts": [
+      {
+        "title": "The whole in one picture",
+        "sub": "Each of these could be the home page by itself."
+      },
+      {
+        "title": "The parts",
+        "sub": "Pieces that any of the four above would need, drawn larger."
+      },
+      {
+        "title": "The one who draws the chart",
+        "sub": "The chart is drawn from inside it. The loop closes on a description, the higher a level the less settled it is, and far away is long ago."
+      },
+      {
+        "title": "Size, complexity and time as one body",
+        "sub": "A solid in place of a chart with a rule of time."
+      },
+      {
+        "lead": true,
+        "title": "The merge so far",
+        "sub": "Studies A, C, H and I brought together into one. This is the one that is turning into the home page."
+      }
+    ],
+    "end": [
+      "Point at a letter to build it out, merge it or delete it. The home page and the plates are as they were.",
+      "~After Roger Penrose's three worlds and his impossible triangle, Karl Popper's World 3, the cube of physical theories built on the constants c, G and ħ, Gregg Henriques's Tree of Knowledge system and John Wheeler's participatory universe. The ladders drawn for mind and mathematics are placeholders."
+    ],
+    "ways": {
+      "title": "Putting a home page together",
+      "sub": "One drawing can carry everything, or a simpler one can lead and another section carry the rest.",
+      "items": [
+        [
+          "One chart",
+          "Study A by itself, with the rule of time. Everything is on the first screen, and the loop is told quietly, by the frame."
+        ],
+        [
+          "Emblem, chart",
+          "The triangle opens the page and states the loop. The chart follows as the physical world, with the cloth (E) and the cube (F) opening from its two meshes."
+        ],
+        [
+          "World by world",
+          "The page is study C, so mind and mathematics each get a chart of their own. The triangle of mixtures sits under it as the index of every plate."
+        ]
+      ]
+    },
+    "h1_embed": "Studies",
+    "sub_embed": "Fifteen ways to draw Context Space, the home page of this atlas. Each has a letter, so it can be pointed at, built out, merged or deleted."
+  },
+  "studies": [
+    {
+      "letter": "A",
+      "part": 1,
+      "module": "s_chart",
+      "title": "A chart with a sky",
+      "caption": [
+        "The chart you have, with its top band gone. Mind is the sky and holds mathematics. A mesh ties the summit to it, and the frame of the chart is one line that grows out of mathematics.",
+        "Move the rule. The frame and the frameworks are there from the first microsecond. The sky is not."
+      ],
+      "holds": "size, complexity and time; the three worlds; both meshes; a place for every plate.",
+      "drops": "mind and mathematics get no chart of their own."
+    },
+    {
+      "letter": "B",
+      "part": 1,
+      "module": "s_triangle",
+      "title": "The impossible triangle",
+      "caption": [
+        "Each world makes one side, then turns the corner and runs underneath the next. So mind rests on the physical world, mathematics rests on mind, and the physical world rests on mathematics.",
+        "A ladder runs along each side. At every corner the last rung of one is the first rung of the next: brains to sensation, reason to logic, bundles to fields."
+      ],
+      "holds": "the loop; three worlds as equals; a ladder in each.",
+      "drops": "size and time."
+    },
+    {
+      "letter": "C",
+      "part": 1,
+      "module": "s_goin",
+      "title": "Go in",
+      "caption": [
+        "One world at a time, each drawn the same way. The window over the summit is the next world, whole, inside a small part of this one. Three steps bring you back to where you started."
+      ],
+      "holds": "living within a small part; a chart for every world; the mesh as the way through.",
+      "drops": "seeing all three at once."
+    },
+    {
+      "letter": "D",
+      "part": 1,
+      "module": "s_mix",
+      "title": "Every subject is a mixture",
+      "caption": [
+        "Three kinds of thread, each strongest at its own corner. Along an edge two kinds cross, and that crossing is a mesh. A subject sits where its mixture is, so anything can be placed, and placed by eye here."
+      ],
+      "holds": "a place for any subject; the meshes as mixtures.",
+      "drops": "the loop, size and time."
+    },
+    {
+      "letter": "E",
+      "part": 2,
+      "module": "s_cloth",
+      "title": "The mesh is cloth",
+      "caption": [
+        "Anything people make has a carrier and a meaning. The carriers rise from matter, the meanings come across from mind, and a made thing is a crossing.",
+        "The same story can be on paper, in stone or in sound. The same metal can be a coin, a crown or a medal. That is why none of it sits on the mountain or in the sky."
+      ]
+    },
+    {
+      "letter": "F",
+      "part": 2,
+      "module": "s_cube",
+      "title": "The laws have a shape of their own",
+      "caption": [
+        "Under the mountain. Switch on <i>c</i> for fast things, <i>ħ</i> for small ones and <i>G</i> for heavy ones, and every corner is a framework. Running an edge backward is a limit: let <i>c</i> grow without bound and special relativity becomes classical mechanics. One corner is still empty.",
+        "This is how the framework plates join each other, whatever each one reaches on the mountain."
+      ]
+    },
+    {
+      "letter": "G",
+      "part": 2,
+      "module": "s_fronts",
+      "title": "Time without the slider",
+      "caption": [
+        "By any date, nothing can be larger than light has had time to cross, and nothing more organised than the newest level. So each date is a front anchored at the Big Bang, and the fronts move outward and upward.",
+        "These are the expanding rings from your document, drawn on the chart's own axes."
+      ]
+    },
+    {
+      "letter": "I",
+      "part": 2,
+      "module": "s_fibre",
+      "title": "The upright through a thing",
+      "caption": [
+        "Pick a thing and draw the upright through it. Under the ground it passes the laws that apply to the thing. Up the mountain it passes one account for every level the thing is organised at.",
+        "The eight descriptions of the brain in your document are the eight things its upright passes. So emergence needs no axis of its own: it is the upright. And a plate reaches a thing when the thing's upright passes through it."
+      ]
+    },
+    {
+      "letter": "J",
+      "part": 3,
+      "module": "s_sight",
+      "title": "Seen from the summit",
+      "caption": [
+        "The one who draws the chart stands on it, at the summit. Only the lit window is met directly: things from a hair's width to a mountain. Every other place is reached along a line of sight that passes through an instrument, and the smallest sizes are not seen at all, only worked out.",
+        "So most of the chart is not the world. It is what gets through to us, in the form our instruments and our mathematics give it."
+      ]
+    },
+    {
+      "letter": "K",
+      "part": 3,
+      "module": "s_names",
+      "title": "Before the names",
+      "caption": [
+        "Above, what is there: no outline, no levels, no names. Below, what we say is there. Everything that differs between the two comes from the one describing.",
+        "The axis is measured in metres, a unit the size of a body. The stretches of time hang from today, where we stand. The levels are nouns, and the frame is mathematics."
+      ]
+    },
+    {
+      "letter": "L",
+      "part": 3,
+      "module": "s_spiral",
+      "title": "A spiral, not a ring",
+      "caption": [
+        "One way to read the loop. The world that holds mind is the world itself. The world that lies inside mathematics is the world as described: this chart, and every plate on it.",
+        "Then the loop never closes. It winds inward through descriptions of descriptions, and its first turn is the only one that is not a description. It is drawn empty because nothing can be written on it."
+      ]
+    },
+    {
+      "letter": "M",
+      "part": 3,
+      "module": "s_tempo",
+      "title": "The higher, the less settled",
+      "caption": [
+        "Each level is drawn at its own tempo. The laws have not changed in any way anyone has measured. Elements were made over billions of years, species turn over in millions, an animal learns within its life, and an idea can spread in a year.",
+        "So the top of the chart is its least settled part, and a plate up there will need redrawing most often."
+      ]
+    },
+    {
+      "letter": "N",
+      "part": 3,
+      "module": "s_far",
+      "title": "Far is long ago",
+      "caption": [
+        "From the summit, far away and long ago are one direction. Every thing in the sky is seen where its light set out: the Moon a second ago, the centre of the Galaxy in the last ice age, the Andromeda galaxy when our genus was new. The last shell is the first light there was, and nothing is seen from behind it.",
+        "So the rings of time in your document turn inside out when they are drawn from where we stand: today is the centre and the beginning is the rim. And the chart's last stretch of time, with every galaxy in it, is something nobody has seen. We see one cone through all the stretches at once."
+      ]
+    },
+    {
+      "letter": "O",
+      "part": 4,
+      "module": "s_views",
+      "title": "One solid, three views",
+      "caption": [
+        "Context Space as a solid body, shown the way a draughtsman shows one. From the front it is the chart you have. From the side it is a staircase in time: each level begins later than the one it stands on. From above it is a set of terraces, each newer and narrower, with one corner cut away where light has not yet reached.",
+        "The lit block is the level of brains in all four drawings. Time is the depth of the solid, so it needs no rule to move, and a plate is a place in the solid with a size, a level and a date.",
+        "The steps are the dates of study G: three minutes, 380,000 years, ten billion years and 13.2 billion years. They are evenly spaced here, not to scale."
+      ],
+      "holds": "size, complexity and time in one body; a date for every level.",
+      "drops": "the three worlds and the loop."
+    },
+    {
+      "letter": "P",
+      "part": 5,
+      "module": "s_space",
+      "title": "One space, two views",
+      "caption": [
+        "Every point has one coordinate that never changes: its turn, then how far across it is. The turn is how far round the loop. Its whole part is the world (0 the physical world, 1 mind, 2 mathematics, and 3 is 0 again) and its fraction is the height in that world, the last quarter being the mesh that leads to the next. Across is size in the physical world.",
+        "A view is a rule for turning coordinates into places on the page. The chart closes the loop and lays it flat. The regress leaves it open, each world a window in the one before. Change the view and the points move, and their paths and links move with them.",
+        "The ground you stand on in the regress is the ontology being drawn, which is why the rings of study H are gone. Tap any mark for its names and its coordinate. Time is not in this build yet."
+      ]
+    }
+  ]
+}

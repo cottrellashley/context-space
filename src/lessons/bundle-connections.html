@@ -1,0 +1,122 @@
+<section>
+<h2>Which way is across?</h2>
+<p>On a principal bundle one family of directions is given for free: the directions along the fibre, in which the base point does not move. They are called vertical. What the bundle does not provide is a notion of moving from one fibre to the next <em>without</em> moving along the fibre. On a product $M\times G$ one is tempted to say "keep the group element fixed", but that sentence depends on the trivialisation, and another trivialisation, differing by a gauge transformation $g(x)$, would call a different set of directions horizontal. A connection is the missing datum. It is a choice, at every point of the bundle, of which directions count as horizontal.</p>
+<figure class="sim" data-sim="horizontal" data-opts='{"flux":0.3,"gauge":0}'>
+<figcaption>A $U(1)$ bundle over a circle, cut open: the base coordinate $x$ runs across and the fibre angle $\varphi$ runs up, and opposite edges are identified. The short strokes are the horizontal directions of a connection. The blue curve follows them once round the base; it is a horizontal lift. It returns to the same fibre displaced by $-\oint a\,\dd x$. Now turn up the gauge function: the strokes and the curve change shape, because the coordinate $\varphi$ has been redefined fibre by fibre, but the displacement does not change. The strokes are the same at every height, which is the requirement that the connection respect the group action.</figcaption>
+</figure>
+<p>This page follows Schuller's Lectures 21 and 22 and Nakahara's §10.1. It needs <a href="#principal-bundles">Principal bundles</a>, the fundamental vector fields of <a href="#group-actions">Group actions</a>, and Lie-algebra-valued <a href="#forms">differential forms</a>.</p>
+</section>
+
+<section>
+<h2>Vertical subspaces</h2>
+<p>Let $\pi:P\to M$ be a principal $G$-bundle. At $p\in P$ the <em>vertical subspace</em> is the set of tangent vectors that project to zero,
+$$V_pP=\ker\big(\pi_*:T_pP\to T_{\pi(p)}M\big).$$
+These are the vectors tangent to the fibre through $p$. Since the fibre is an orbit of a free action, every vertical vector is the value of exactly one fundamental vector field,
+$$\g\xrightarrow{\ \cong\ }V_pP,\qquad A\mapsto X^A_p=\frac{\dd}{\dd t}\Big|_0\,p\triangleleft\exp(tA),$$
+so $\dim V_pP=\dim G$ and the vertical subspaces are canonically copies of the Lie algebra. The quotient $T_pP/V_pP$ is canonically $T_{\pi(p)}M$. A complement to $V_pP$ inside $T_pP$ is not canonical: there are many, and nothing in the bundle prefers one.</p>
+</section>
+
+<section>
+<h2>Connections</h2>
+<p><strong>Definition</strong> (Schuller, Lecture 21). A <em>connection</em> on $P$ is an assignment to each $p\in P$ of a subspace $H_pP\subseteq T_pP$, the <em>horizontal subspace</em>, such that</p>
+<ol>
+<li>$T_pP=V_pP\oplus H_pP$;</li>
+<li>the choice is compatible with the group action, $(\triangleleft g)_*H_pP=H_{p\triangleleft g}P$;</li>
+<li>it depends smoothly on $p$.</li>
+</ol>
+<p>Every tangent vector then splits uniquely into vertical and horizontal parts, $X=\mathrm{ver}\,X+\mathrm{hor}\,X$. Since $\pi_*$ kills exactly the vertical part, it restricts to an isomorphism $H_pP\to T_{\pi(p)}M$. Each tangent vector of the base has, at each point of the fibre above it, exactly one horizontal lift.</p>
+<p>The second condition is what makes this a structure on the principal bundle and not merely on the manifold $P$. The horizontal subspaces at different points of one fibre are images of one another under the group, so choosing one of them determines the rest. In the figure this is why the strokes do not depend on the height.</p>
+<p>Carrying around a field of subspaces is awkward. The same information can be packed into a one-form.</p>
+<p><strong>Definition.</strong> The <em>connection one-form</em> $\omega$ of a connection is the $\g$-valued one-form on $P$ that reads off the vertical part of a vector as an element of the Lie algebra:
+$$\omega_p(X)=A\quad\text{where}\quad\mathrm{ver}\,X=X^A_p.$$</p>
+<p><strong>Theorem</strong> (Schuller, Lecture 21; Nakahara §10.1). The connection one-form satisfies
+$$\text{(a)}\ \ \omega(X^A)=A,\qquad\qquad\text{(b)}\ \ (\triangleleft g)^*\omega=\Ad_{g^{-1}}\,\omega,$$
+and $H_pP=\ker\omega_p$. Conversely every smooth $\g$-valued one-form on $P$ with properties (a) and (b) is the connection one-form of exactly one connection.</p>
+<p>Property (a) says $\omega$ is the identity on vertical vectors, under the identification with $\g$. Property (b) is equivariance, written for forms. The adjoint action appears because the fundamental fields themselves transform that way: $(\triangleleft g)_*X^A=X^{\Ad_{g^{-1}}A}$. Note where $\omega$ lives. It is a one-form on the total space $P$. It is not a field on spacetime, and it involves no choice of gauge.</p>
+</section>
+
+<section>
+<h2>Down on the base: the gauge potential</h2>
+<p>A physicist's gauge field is a Lie-algebra-valued one-form on spacetime, and it appears when a gauge is chosen. Let $\sigma:U\to P$ be a local section.</p>
+<p><strong>Definition</strong> (Schuller, Lecture 22). The <em>Yang–Mills field</em>, or local gauge potential, of the connection in the gauge $\sigma$ is the pull-back
+$$A=\sigma^*\omega\in\Omega^1(U,\g),\qquad A=A_\mu\,\dd x^\mu=A^a_\mu\,T_a\,\dd x^\mu.$$</p>
+<p>Nothing is lost: in the trivialisation $(x,g)\mapsto\sigma(x)\triangleleft g$ of $\pi^{-1}(U)$ the connection form can be rebuilt from $A$,
+$$\omega_{(x,g)}=g^{-1}A\,g+g^{-1}\dd g,$$
+the adjoint action on $A$ plus the Maurer–Cartan form of the fibre. The second term alone is the flat connection that the trivialisation would suggest. The first is the correction.</p>
+<p><strong>Theorem.</strong> If $\sigma'=\sigma\triangleleft g$ for a function $g:U\to G$, then the potentials in the two gauges are related by
+$$A'=g^{-1}A\,g+g^{-1}\dd g.$$</p>
+<p>This is the gauge transformation law, derived. The inhomogeneous term says that $A$ is not a tensor in its gauge index, and that no gauge-independent meaning can be given to "$A=0$ at a point". A connection on a bundle with several patches is therefore a family of potentials $A_i$ on the patches, related on overlaps by the transition functions, $A_j=t_{ij}^{-1}A_i\,t_{ij}+t_{ij}^{-1}\dd t_{ij}$. For $G=U(1)$, with $A=\ii a$ and $g=\ee^{\ii\lambda}$, the law reads $a'=a+\dd\lambda$, the gauge transformation of electromagnetism.</p>
+<details class="derivation"><summary>Derivation: the transformation law from the two properties of $\omega$</summary>
+<p>Take a tangent vector $v$ at $x\in U$ and differentiate $\sigma'(x)=\sigma(x)\triangleleft g(x)$ along it. There are two contributions, from the motion of $\sigma(x)$ at fixed $g$, and from the motion of $g(x)$ at a fixed point of $P$:
+$$\sigma'_*v=(\triangleleft g)_*\big(\sigma_*v\big)+X^{B}_{\sigma'(x)},\qquad B=g^{-1}\dd g(v)\in\g.$$
+The second term is vertical: moving $g$ to $g\,\ee^{tB}$ moves the point along its fibre, and $B=g^{-1}\dot g$ is the velocity translated back to the identity, the Maurer–Cartan form evaluated on $g_*v$. Apply $\omega$ and use (b) on the first term and (a) on the second:
+$$A'(v)=\omega(\sigma'_*v)=\Ad_{g^{-1}}\,\omega(\sigma_*v)+B=g^{-1}A(v)\,g+g^{-1}\dd g(v).$$
+The same computation with the trivialisation map in place of $\sigma'$ gives the formula for $\omega$ on $U\times G$.</p>
+</details>
+</section>
+
+<section>
+<h2>A worked example: the monopole</h2>
+<p>On the Hopf bundle $S^3\to S^2$, with $S^3\subset\C^2$ and $U(1)$ acting by a common phase, there is a natural connection. The Hermitian inner product of $\C^2$ singles out the directions orthogonal to the fibres, and the corresponding one-form is
+$$\omega=\bar z_1\,\dd z_1+\bar z_2\,\dd z_2\quad\text{restricted to }S^3.$$
+It takes values in $\ii\R=\mathfrak u(1)$, because the real part is $\tfrac12\dd\big(|z_1|^2+|z_2|^2\big)=0$ on the sphere. On the fundamental field of $\ii\alpha$, which is $X=\ii\alpha\,(z_1,z_2)$, it gives $\ii\alpha$, so (a) holds, and it is invariant under the phase rotation, so (b) holds.</p>
+<p>Pulling back by the two sections $\sigma_N=\big(\cos\tfrac\theta2,\sin\tfrac\theta2\,\ee^{-\ii\varphi}\big)$ and $\sigma_S=\big(\cos\tfrac\theta2\,\ee^{\ii\varphi},\sin\tfrac\theta2\big)$ of the previous page gives two potentials,
+$$A_N=-\tfrac{\ii}{2}(1-\cos\theta)\,\dd\varphi,\qquad A_S=\tfrac{\ii}{2}(1+\cos\theta)\,\dd\varphi.$$
+$A_N$ is smooth at the north pole, where the coefficient of the ill-defined $\dd\varphi$ vanishes, and singular at the south pole. $A_S$ is the reverse. On the overlap
+$$A_S-A_N=\ii\,\dd\varphi=g^{-1}\dd g\quad\text{with}\quad g=\ee^{\ii\varphi},$$
+exactly the transformation law for $\sigma_S=\sigma_N\triangleleft\ee^{\ii\varphi}$. These are the potentials of a magnetic monopole of unit charge, in Wu and Yang's two-patch form. There is no Dirac string because no single potential is asked to cover the sphere.</p>
+</section>
+
+<section>
+<h2>The space of all connections</h2>
+<p><strong>Theorem.</strong> Every principal bundle over a (paracompact) manifold admits a connection.</p>
+<p>The proof uses the fact that conditions (a) and (b) are affine. Over each trivialising patch there is an obvious connection, and if $\omega_i$ are connections on patches and $\{f_i\}$ is a partition of unity on $M$, then $\sum_i(f_i\circ\pi)\,\omega_i$ again satisfies (a) and (b). This is one place where paracompactness of manifolds is used.</p>
+<p>Connections cannot be added, since $\omega+\omega'$ gives $2A$ on $X^A$. Their differences are well behaved: $\tau=\omega-\omega'$ vanishes on vertical vectors and is equivariant, and in a gauge it is a $\g$-valued one-form that transforms homogeneously, $\tau\mapsto g^{-1}\tau g$, with no derivative term. So the set $\mathcal A$ of all connections on $P$ is an affine space, modelled on the one-forms on $M$ with values in the adjoint bundle. It has no origin, it is infinite-dimensional, and it is contractible. $\mathcal A$ is the space over which the path integral of a gauge theory integrates, and the gauge group $\mathcal G$ acts on it by the transformation law above. All the topology of the physical configuration space $\mathcal A/\mathcal G$ comes from the quotient.</p>
+</section>
+
+<aside class="lens">
+<p>Two conventions are in play and it helps to keep them apart. Here group elements are $\ee^{\alpha^aT_a}$ with anti-Hermitian $T_a$, and the potential $A=A^a_\mu T_a\,\dd x^\mu$ is anti-Hermitian; the covariant derivative will be $\dd+A$. Physics texts write $D_\mu=\partial_\mu-\ii g\,A^a_\mu t_a$ with Hermitian $t_a$ and a coupling constant, so their field is $\ii$ times this one, divided by $g$. The geometry does not know about the coupling: it enters when the Yang–Mills action $-\tfrac{1}{g^2}\int\tr F\wedge{\star F}$ gives the connection a dynamics. Minimal coupling, the rule that matter couples to the gauge field only through the covariant derivative, is the statement that the only way to differentiate a section is with the connection.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Following horizontal directions along a curve, and what happens on return to the starting fibre, is <a href="#parallel-transport">Parallel transport and holonomy</a>. Whether the horizontal directions mesh into surfaces is measured by <a href="#curvature">curvature</a>. How a connection differentiates matter fields is in <a href="#covariant-derivative">The covariant derivative</a>. The same ideas, told from the physics side and in less generality, are on the Gauge fields plate, in <a href="#connections">Gauge fields as connections</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="mc">
+    <p class="stem">On which space is the connection one-form $\omega$ defined, and where does it take its values?</p>
+    <ul>
+      <li data-correct>On the total space $P$, with values in the Lie algebra $\g$. <span class="why">It measures the vertical part of a tangent vector to $P$. The gauge potential $A=\sigma^*\omega$ on the base exists only after a local section is chosen.</span></li>
+      <li>On the base $M$, with values in $\g$. <span class="why">That describes the local potential $A$ in a gauge. $\omega$ itself is gauge-independent and lives upstairs.</span></li>
+      <li>On $P$, with values in the group $G$. <span class="why">Vertical vectors are identified with the Lie algebra, which is a vector space; the group is not.</span></li>
+      <li>On the fibre $G$ only. <span class="why">Restricted to one fibre, $\omega$ is the Maurer–Cartan form; the content of a connection is how it extends off the fibre.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="0.25" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">In the figure, set $\oint a\,\dd x$ to $0.25$ of $2\pi$. After one circuit of the base, by what fraction of a full turn is the horizontal lift displaced along the fibre (give the magnitude)? Does it depend on the gauge function?</p>
+    <div class="why"><p>The lift obeys $\dd\varphi=-a\,\dd x$, so it comes back displaced by $-\oint a\,\dd x$, a quarter turn. The gauge function adds $\dd\lambda$ to $a$, which integrates to zero round the circle, so the displacement is gauge-independent.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="5" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">For $G=U(1)$ write $A=\ii\,a$ and $g=\ee^{\ii\lambda}$. If $a=3\,\dd x$ and $\lambda(x)=2x$, the transformed potential is $a'=c\,\dd x$. What is $c$?</p>
+    <div class="why"><p>$A'=g^{-1}Ag+g^{-1}\dd g=A+\ii\,\dd\lambda$, so $a'=a+\dd\lambda=(3+2)\,\dd x$.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Verify the gluing of the monopole potentials: starting from $A_N=-\tfrac{\ii}2(1-\cos\theta)\,\dd\varphi$ and the transition function $g=\ee^{\ii\varphi}$, compute $A_S$ from the transformation law and check that it is regular at the south pole.</p>
+    <div class="hint"><p>For an Abelian group $g^{-1}Ag=A$, and $g^{-1}\dd g=\ii\,\dd\varphi$.</p></div>
+    <div class="answer"><p>$A_S=A_N+g^{-1}\dd g=-\tfrac{\ii}2(1-\cos\theta)\,\dd\varphi+\ii\,\dd\varphi=\tfrac{\ii}2(1+\cos\theta)\,\dd\varphi$. At the south pole $\theta=\pi$ the coefficient $1+\cos\theta$ vanishes, and it does so quadratically in the distance from the pole, which is what a smooth one-form requires of the coefficient of $\dd\varphi$. At the north pole it equals 2 and $A_S$ is singular there, where it is not used.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Why does a principal bundle have a canonical vertical subspace at each point but no canonical horizontal one, even when the bundle is a product?</p>
+    <div class="answer"><p>Vertical means "projects to zero", which uses only the projection $\pi$, part of the definition of the bundle. Horizontal would have to mean "does not move along the fibre", and that requires comparing positions in neighbouring fibres. A trivialisation does compare them, by the group coordinate $g$, but a second trivialisation related by $g(x)$ compares them differently, and the bundle structure treats all trivialisations alike. On a product $M\times G$ the product structure does offer a preferred choice, the flat connection, but a gauge transformation maps the product to itself without preserving that choice. A horizontal subspace is extra data, and specifying it is specifying a gauge field.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Let $A$ and $\tilde A$ be the potentials of two different connections in the same gauge. Under a gauge transformation $g(x)$ the difference $\tau=A-\tilde A$ becomes</p>
+    <ul>
+      <li data-correct>$g^{-1}\tau\,g$ <span class="why">Both potentials pick up the same inhomogeneous term $g^{-1}\dd g$, which cancels. The difference of two connections is a tensorial object, in the adjoint representation.</span></li>
+      <li>$g^{-1}\tau\,g+g^{-1}\dd g$ <span class="why">That is how a connection transforms; the difference of two loses the derivative term.</span></li>
+      <li>$\tau$ <span class="why">Only for an Abelian group, where the adjoint action is trivial.</span></li>
+      <li>$g^{-1}\tau\,g+2\,g^{-1}\dd g$ <span class="why">The derivative terms subtract; they do not add.</span></li>
+    </ul>
+  </div>
+</div>

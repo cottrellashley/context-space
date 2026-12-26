@@ -1,0 +1,16 @@
+{
+  "name": "theory-space",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An atlas of quantum field theory and the geometry it is written in, with a working drawing of Context Space.",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "drawing": "python3 context-space/build.py",
+    "data": "python3 tools/make_data.py content/course.json src/data.json",
+    "glyphs": "python3 tools/glyphs.py src/js/glyphs.js",
+    "test": "python3 tests/run_all.py public",
+    "test:quick": "python3 tests/run_all.py public --quick"
+  }
+}

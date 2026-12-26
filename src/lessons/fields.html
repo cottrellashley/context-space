@@ -1,0 +1,118 @@
+<section>
+<h2>A Gaussian with one variable per point</h2>
+<p>A scalar field assigns a number $\varphi(x)$ to every point of Euclidean space. The free theory has the action
+$$S_E[\varphi]=\int\dd^dx\,\Big[\tfrac12(\del\varphi)^2+\tfrac12m^2\varphi^2\Big]=\frac12\int\dd^dx\;\varphi\,\big(-\del^2+m^2\big)\,\varphi ,$$
+after one integration by parts. Compare $\frac12x^{\mathsf T}Ax$ from the <a href="#gaussian">Gaussian page</a>: the index $i$ has become the point $x$, the sum over $i$ the integral over $x$, and the matrix $A$ the operator $-\del^2+m^2$. The Gaussian formula carries over line by line. With a source $J(x)$,
+$$Z[J]=\int\D\varphi\;\ee^{-S_E[\varphi]+\int J\varphi}=Z[0]\,\exp\Big(\frac12\int\dd^dx\,\dd^dy\;J(x)\,G(x,y)\,J(y)\Big),\qquad\big(-\del_x^2+m^2\big)G(x,y)=\delta^d(x-y).$$
+So the two-point function is the Green's function, $\vev{\varphi(x)\varphi(y)}=G(x-y)$, and Wick's theorem gives every other correlation function as sums of products of $G$. The four-point function, for example, is
+$$\vev{\varphi(x_1)\varphi(x_2)\varphi(x_3)\varphi(x_4)}=G_{12}G_{34}+G_{13}G_{24}+G_{14}G_{23},\qquad G_{ij}=G(x_i-x_j).$$
+This is what free means. Expand $\ln Z[J]$ in powers of $J$: its coefficients are the connected correlation functions, and here $\ln Z[J]$ is exactly quadratic in $J$, so every connected function beyond the two-point one vanishes. Two excitations pass through each other without scattering. Interactions are precisely the terms that make $\ln Z$ non-quadratic. On a lattice of spacing $a$ none of this is formal: $\varphi_x$ is one real variable per site, $-\del^2$ is the lattice Laplacian, and the formula is the finite-dimensional one.</p>
+</section>
+
+<section>
+<h2>Momentum space</h2>
+<p>Translation invariance makes $G$ diagonal in Fourier space:
+$$G(x)=\int\frac{\dd^dk}{(2\pi)^d}\;\frac{\ee^{\ii k\cdot x}}{k^2+m^2}.$$
+Each Fourier mode of the field is an independent Gaussian variable, with variance $1/(k^2+m^2)$ per unit volume. Long wavelengths fluctuate most, and the mass caps their growth at $k\sim m$. Everything about the free field is in this one function, and every Feynman diagram is built from it.</p>
+</section>
+
+<section>
+<h2>Position space and the correlation length</h2>
+<p>The Fourier integral can be done in any dimension:
+$$G(r)=\frac{1}{(2\pi)^{d/2}}\Big(\frac mr\Big)^{\frac d2-1}K_{\frac d2-1}(mr),$$
+with $K_\nu$ a modified Bessel function. In three dimensions this is the Yukawa potential $\ee^{-mr}/4\pi r$; in two it is $K_0(mr)/2\pi$; in one it is $\ee^{-m|x|}/2m$, which is the correlator of a <a href="#euclid">harmonic oscillator in imaginary time</a> with frequency $m$. For $mr\gg1$,
+$$G(r)\simeq\frac{m^{(d-3)/2}}{2\,(2\pi)^{(d-1)/2}}\;\frac{\ee^{-mr}}{r^{(d-1)/2}},$$
+so correlations die away exponentially over the correlation length $\xi=1/m$. In the massless limit no length is left and $G$ becomes a power law,
+$$G(r)=\frac{\Gamma\big(\frac d2-1\big)}{4\pi^{d/2}\,r^{d-2}}\quad(d\gt2),$$
+for example $1/4\pi^2r^2$ in four dimensions, while in two dimensions $G=-\frac{1}{2\pi}\ln r+\text{const}$. A power law looks the same at every magnification: the massless free field is scale invariant.</p>
+<details class="derivation"><summary>Derivation: the Yukawa potential in three dimensions</summary>
+<p>Do the angular integral first: $\int\dd^3k\,\ee^{\ii k\cdot x}f(k)=\frac{4\pi}{r}\int_0^\infty\dd k\;k\sin(kr)\,f(k)$. So
+$$G(r)=\frac{1}{2\pi^2r}\int_0^\infty\dd k\,\frac{k\sin kr}{k^2+m^2}=\frac{1}{4\pi^2r}\,\mathrm{Im}\int_{-\infty}^{\infty}\dd k\,\frac{k\,\ee^{\ii kr}}{k^2+m^2}.$$
+For $r\gt0$ close the contour in the upper half plane, where the only pole is $k=\ii m$ with residue $\ee^{-mr}/2$. The integral is $2\pi\ii\cdot\ee^{-mr}/2=\ii\pi\ee^{-mr}$, and $G(r)=\ee^{-mr}/4\pi r$.</p>
+</details>
+<p>The simulation samples a two-dimensional free field on a $128\times128$ periodic lattice. Each Fourier mode is drawn as an independent Gaussian with variance proportional to $1/(\hat k^2+m^2)$, where $\hat k^2=4\sin^2\frac{k_1}{2}+4\sin^2\frac{k_2}{2}$ is the lattice version of $k^2$, and a fast Fourier transform turns the modes into a field.</p>
+<figure class="sim" data-sim="gff" data-opts='{"m":0.1}'>
+<figcaption>Left: the field on the lattice, coloured in units of its standard deviation; the bar under it is the correlation length $\xi=1/m$. Right: the two-point function $C(r)$ measured along the lattice axes and averaged in time (dots), against the exact lattice propagator (line) and, while $\xi$ is small compared with the box, the continuum $K_0(mr)/2\pi$. The spatial average of the field (the $k=0$ mode, whose variance $1/(N^2m^2)$ grows without bound as $m\to0$) is removed, which shifts every $C(r)$ by that constant. Slide $m$ from 0.1 down to 0.01: the blobs grow with $\xi$, and the slowest modes take longer and longer to change.</figcaption>
+</figure>
+<p>Two things are visible at once. The field is rough at the scale of the lattice at every mass, because in two dimensions $\vev{\varphi^2}$ gets an equal share from every octave of wavelength between the lattice spacing and $\xi$ (that is the logarithm in $G(0)$ below); the mass controls only how far the larger structures reach. And as $m\to0$ the picture stops having a typical size: there are blobs of every size up to the box, the visual signature of scale invariance.</p>
+</section>
+
+<section>
+<h2>Stochastic quantisation</h2>
+<p>The animation is not an arbitrary choice. Each Fourier mode follows the Langevin equation
+$$\frac{\dd\varphi_k}{\dd t}=-\big(\hat k^2+m^2\big)\varphi_k+\sqrt2\,\eta_k(t),\qquad\vev{\eta_k(t)\,\eta_{k'}(t')^*}\propto\delta_{kk'}\,\delta(t-t'),$$
+which in position space reads $\del_t\varphi=-\delta S_E/\delta\varphi+\sqrt2\,\eta$: gradient descent on the action, kicked by white noise in a fictitious time $t$. The Fokker–Planck equation of this process has $\ee^{-S_E}$ as its stationary distribution, so running it long enough samples the path integral. This is Parisi and Wu's stochastic quantisation. The simulation integrates each mode exactly (an Ornstein–Uhlenbeck step), so its samples are exactly the free field at every frame. Mode $k$ forgets its past at the rate $\hat k^2+m^2$, so the longest wavelengths are the slowest, and as $m\to0$ their relaxation time grows like $1/(\hat k^2_{\min}+m^2)$. This is critical slowing down, the same disease as the Monte Carlo sampler's on the <a href="#euclid">imaginary-time</a> page.</p>
+</section>
+
+<section>
+<h2>The lattice as a regulator</h2>
+<p>At a single point the continuum two-point function diverges: $\vev{\varphi(x)^2}=G(0)=\int\dd^dk/(2\pi)^d\,(k^2+m^2)^{-1}$ grows without bound at large $k$ for every $d\geq2$. A free field in two or more dimensions is not a function; only smeared fields $\varphi(f)=\int f\varphi$ have finite variance, $\int\!\!\int f(x)G(x-y)f(y)$. The lattice cures this by replacing $k^2$ with $\hat k^2$ and restricting momenta to the Brillouin zone $|k_\mu|\leq\pi/a$:</p>
+<figure>
+<svg class="diagram" viewBox="0 0 560 240" role="img" aria-label="The continuum dispersion k squared, a parabola, against the lattice version 4 sine squared of k over 2, which flattens to 4 at the edges of the Brillouin zone at plus and minus pi">
+  <g stroke-width="1" style="stroke: var(--muted)"><line x1="60" y1="200" x2="500" y2="200"/><line x1="280" y1="30" x2="280" y2="206"/><line x1="70" y1="40" x2="70" y2="206" stroke-dasharray="3 4"/><line x1="490" y1="40" x2="490" y2="206" stroke-dasharray="3 4"/></g>
+  <polyline fill="none" stroke-width="2" stroke-dasharray="6 5" style="stroke: var(--muted)" points="70.0,42.1 80.5,57.5 91.0,72.1 101.5,85.9 112.0,98.9 122.5,111.2 133.0,122.6 143.5,133.3 154.0,143.2 164.5,152.2 175.0,160.5 185.5,168.0 196.0,174.7 206.5,180.7 217.0,185.8 227.5,190.1 238.0,193.7 248.5,196.4 259.0,198.4 269.5,199.6 280.0,200.0 290.5,199.6 301.0,198.4 311.5,196.4 322.0,193.7 332.5,190.1 343.0,185.8 353.5,180.7 364.0,174.7 374.5,168.0 385.0,160.5 395.5,152.2 406.0,143.2 416.5,133.3 427.0,122.6 437.5,111.2 448.0,98.9 458.5,85.9 469.0,72.1 479.5,57.5 490.0,42.1"/>
+  <polyline fill="none" stroke-width="2.5" style="stroke: var(--s1)" points="70.0,136.0 80.5,136.4 91.0,137.6 101.5,139.5 112.0,142.1 122.5,145.4 133.0,149.2 143.5,153.5 154.0,158.1 164.5,163.0 175.0,168.0 185.5,173.0 196.0,177.9 206.5,182.5 217.0,186.8 227.5,190.6 238.0,193.9 248.5,196.5 259.0,198.4 269.5,199.6 280.0,200.0 290.5,199.6 301.0,198.4 311.5,196.5 322.0,193.9 332.5,190.6 343.0,186.8 353.5,182.5 364.0,177.9 374.5,173.0 385.0,168.0 395.5,163.0 406.0,158.1 416.5,153.5 427.0,149.2 437.5,145.4 448.0,142.1 458.5,139.5 469.0,137.6 479.5,136.4 490.0,136.0"/>
+  <g fill="currentColor" font-size="13" style="font-family: var(--f-ui)">
+    <text x="70" y="222" text-anchor="middle">−π/a</text><text x="280" y="222" text-anchor="middle">0</text><text x="490" y="222" text-anchor="middle">π/a</text>
+    <text x="510" y="204">k</text>
+    <text x="400" y="62" style="fill: var(--muted)">continuum k²</text>
+    <text x="300" y="128" style="fill: var(--s1)">lattice 4 sin²(ka/2)/a²</text>
+    <text x="90" y="30" style="fill: var(--muted)">edge of the Brillouin zone</text>
+  </g>
+</svg>
+<figcaption>One component of the lattice momentum (blue) against the continuum $k^2$ (dashed), with $a=1$. They agree for $|k|\ll\pi/a$; at the zone edge the lattice value saturates at $4/a^2$, so no mode is stiffer than that and every momentum integral is finite.</figcaption>
+</figure>
+<p>Now $G_{\rm lat}(0)=\int_{\rm BZ}\frac{\dd^dk}{(2\pi)^d}\,\frac{1}{\hat k^2+m^2}$ is finite. In two dimensions, for small $ma$,
+$$G_{\rm lat}(0)\simeq\frac{1}{4\pi}\ln\frac{32}{m^2a^2},$$
+finite at any $a$ but growing logarithmically as $a\to0$, which is the continuum's divergence reappearing. With $m=0.1$ and $a=1$ this gives $0.642$; the simulation's readout is $0.635$ because the removed zero mode subtracts $1/(N^2m^2)=0.006$. In four dimensions the same quantity grows like $1/a^2$. These are the first <a href="#divergences">ultraviolet divergences</a>; cutting off momenta is one <a href="#regularization">regularisation</a>, and integrating out the modes near the zone edge is where <a href="#wilson">Wilson's renormalisation group</a> begins.</p>
+</section>
+
+<aside class="lens">
+<p>On a Riemannian manifold $(M,g)$ the free action is $S=\frac12\int_M\big(g^{\mu\nu}\del_\mu\varphi\,\del_\nu\varphi+m^2\varphi^2\big)\sqrt g\,\dd^dx=\frac12\langle\varphi,(\Delta_g+m^2)\varphi\rangle$, with $\Delta_g=-\frac{1}{\sqrt g}\del_\mu\big(\sqrt g\,g^{\mu\nu}\del_\nu\big)$ the Laplace–Beltrami operator. In Nakahara's language $\Delta=\dd\dd^\dagger+\dd^\dagger\dd$, which on functions is $\dd^\dagger\dd$ and is non-negative. The propagator is its Green's function, and the cleanest way to see its structure is the heat kernel $K_t=\ee^{-t\Delta_g}$:
+$$G(x,y)=\int_0^\infty\dd t\;\ee^{-m^2t}\,K_t(x,y),\qquad K_t(x,y)\simeq\frac{\ee^{-d(x,y)^2/4t}}{(4\pi t)^{d/2}}\Big(1+\frac{R}{6}\,t+\cdots\Big)\ \ \text{as }t\to0,\ y\to x .$$
+The short-distance singularity of $G$ comes from small $t$, where the heat kernel looks flat in geodesic distance and curvature enters only at the next order; this is why ultraviolet divergences are local. And $K_t(x,y)$ is itself a path integral: the imaginary-time propagator of a particle with $H=\Delta_g$, a sum over Brownian paths from $y$ to $x$ in time $t$. So the field's two-point function is a sum over particle worldlines, a path of proper-time duration $t$ weighted by $\ee^{-m^2t}$, bringing the <a href="#paths">sum over histories</a> back inside field theory. The partition function is $Z=\det(\Delta_g+m^2)^{-1/2}$, defined with zeta functions as on the Gaussian page.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>A free field has no interactions: its modes never exchange energy, and its correlators factorise by Wick's theorem. Adding $\frac{\lambda}{4!}\varphi^4$ couples the modes, and the propagator $G$ becomes the line in every <a href="#diagrams">Feynman diagram</a>; the loops of those diagrams are where the divergence of $G(0)$ returns. Fields with spin and gauge symmetry need more geometry: <a href="#connections">gauge fields are connections</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="40" data-tol="0" data-tol-mode="abs">
+    <p class="stem">Predict, then check: the simulation starts at $m=0.1$, where $\xi$ is 10 lattice spacings. What is $\xi$ after you slide the mass to $m=0.025$?</p>
+    <div class="why"><p>$\xi=1/m=40$ lattice spacings. The bar under the field grows fourfold, and the measured $C(r)$ stretches out with it.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">How does the massless propagator fall off in four Euclidean dimensions?</p>
+    <ul>
+      <li data-correct>$1/r^2$ <span class="why">$G=\Gamma(1)/(4\pi^2r^2)=1/4\pi^2r^2$, from $r^{-(d-2)}$.</span></li>
+      <li>$1/r$ <span class="why">That is three dimensions, the Coulomb potential $1/4\pi r$.</span></li>
+      <li>$\ee^{-r}$ <span class="why">Exponential decay needs a mass; with $m=0$ there is no length to decay over.</span></li>
+      <li>$-\ln r$ <span class="why">That is two dimensions, where $d-2=0$.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="0.184" data-tol="0.02">
+    <p class="stem">In three dimensions, by what factor does $G(r)$ fall between $r=\xi$ and $r=2\xi$?</p>
+    <div class="why"><p>$G\propto\ee^{-mr}/r$, so $G(2\xi)/G(\xi)=\frac12\ee^{-1}\approx0.184$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">The simulation evolves the field by $\del_t\varphi=-\delta S_E/\delta\varphi+\sqrt2\,\eta$. What distribution does it sample once it has relaxed?</p>
+    <ul>
+      <li data-correct>$\ee^{-S_E}$ <span class="why">The Fokker–Planck equation $\del_tP=\frac{\delta}{\delta\varphi}\big(\frac{\delta S_E}{\delta\varphi}P+\frac{\delta P}{\delta\varphi}\big)$ is solved by $P\propto\ee^{-S_E}$; the noise strength $\sqrt2$ sets the temperature to 1.</span></li>
+      <li>$\ee^{-2S_E}$ <span class="why">With noise $\sqrt{2T}\,\eta$ the stationary law is $\ee^{-S_E/T}$, so $\sqrt2$ means $T=1$.</span></li>
+      <li>The minimum of $S_E$ <span class="why">Without noise, gradient descent would end at $\varphi=0$. The noise keeps every mode fluctuating.</span></li>
+      <li>A uniform distribution <span class="why">The drift term pulls each mode back towards zero, at a rate $\hat k^2+m^2$.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Show that $\int\frac{\dd^3k}{(2\pi)^3}\frac{\ee^{\ii k\cdot x}}{k^2+m^2}=\frac{\ee^{-mr}}{4\pi r}$, and check it solves $(-\del^2+m^2)G=\delta^3(x)$ away from the origin.</p>
+    <div class="hint"><p>Use spherical coordinates with $x$ along the polar axis; the angular integral of $\ee^{\ii kr\cos\theta}$ gives $2\sin(kr)/(kr)$.</p></div>
+    <div class="hint"><p>Write $k\sin kr=\mathrm{Im}\,(k\,\ee^{\ii kr})$, extend to the whole real line (the integrand is even), and close the contour upward.</p></div>
+    <div class="answer"><p>The pole at $k=\ii m$ has residue $\ee^{-mr}/2$, giving $G=\ee^{-mr}/4\pi r$. Away from $r=0$, $\del^2(\ee^{-mr}/r)=\frac1r\frac{\dd^2}{\dd r^2}(\ee^{-mr})=m^2\ee^{-mr}/r$, so $(-\del^2+m^2)G=0$; near $r=0$, $G\approx1/4\pi r$ and $-\del^2(1/4\pi r)=\delta^3(x)$ supplies the source.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">The lattice makes $\vev{\varphi(x)^2}$ finite. Explain how, and why that does not by itself make the continuum theory well defined.</p>
+    <div class="answer"><p>On the lattice the momenta are confined to the Brillouin zone and the lattice dispersion $\hat k^2$ never exceeds $4d/a^2$, so $\int_{\rm BZ}(\hat k^2+m^2)^{-1}$ is a finite integral. But the answer depends on $a$: it grows like $\ln(1/a)$ in two dimensions and $1/a^2$ in four, so the limit $a\to0$ of this quantity does not exist. Quantities like $\vev{\varphi(x)^2}$ have to be redefined (normal ordering for a free field, renormalisation once there are interactions) so that physical predictions have a limit as the cutoff is removed; that is the programme of the renormalisation pages.</p></div>
+  </div>
+</div>

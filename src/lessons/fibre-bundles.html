@@ -1,0 +1,121 @@
+<section>
+<h2>Locally a product</h2>
+<p>Cut a short piece out of a cylinder and a short piece out of a Möbius band and you cannot tell them apart: each is an arc of the circle times a line segment. The difference is in how the pieces are joined up, with or without a flip, and it is invisible until you go all the way round. A fibre bundle is a space of this kind, a product locally and possibly twisted globally. The idea matters in physics because a field is seldom a function with values in one fixed space. At each point of spacetime there is a space of possible values, the fibre, and nothing in advance identifies the fibre at one point with the fibre at another. A field is a choice of one value in each fibre, and the twisting of the bundle limits what choices exist.</p>
+<figure class="sim" data-sim="mobius" data-opts='{"twists":1,"section":"side"}'>
+<figcaption>A bundle over the circle whose fibre is a line segment. With no twist it is a cylinder, a product. With one half-twist it is the Möbius band. The blue curve is a section, one point in each fibre, followed once round from the dot. On the Möbius band a section that keeps to one side of the middle line returns on the other side and fails to close; a section that does close must cross the middle line. Two half-twists look different in space but give a product again.</figcaption>
+</figure>
+<p>This page follows the second half of Schuller's Lecture 6 and Nakahara's §9.2 and §9.3. It needs <a href="#tensor-fields">Tensor fields</a>, where the tangent bundle and its sections were built by hand.</p>
+</section>
+
+<section>
+<h2>Bundles and fibre bundles</h2>
+<p><strong>Definition</strong> (Schuller, Lecture 6). A <em>bundle</em> is a triple $(E,\pi,M)$ of a <em>total space</em> $E$, a <em>base space</em> $M$, and a smooth surjective map $\pi:E\to M$, the <em>projection</em>. The <em>fibre</em> over $p\in M$ is the preimage $\pi^{-1}(p)$.</p>
+<p>This is too general to be useful, since different fibres may have nothing to do with one another. The useful notion asks for one model fibre and local triviality.</p>
+<p><strong>Definition.</strong> A bundle is a <em>fibre bundle with typical fibre</em> $F$ if every point of $M$ has an open neighbourhood $U$ and a diffeomorphism
+$$\phi:\pi^{-1}(U)\to U\times F\qquad\text{with}\qquad\mathrm{pr}_1\circ\phi=\pi.$$
+The map $\phi$ is a <em>local trivialisation</em>. It identifies each fibre over $U$ with $F$. The bundle is <em>trivial</em> if a single trivialisation works over all of $M$, so that $E\cong M\times F$ compatibly with the projections.</p>
+<p><strong>Definition.</strong> A <em>section</em> of the bundle is a smooth map $\sigma:M\to E$ with $\pi\circ\sigma={\rm id}_M$.</p>
+<p>A section of a product bundle $M\times F$ is the same thing as a function $M\to F$. On a twisted bundle a section only looks like a function inside each trivialisation, and the functions seen in overlapping trivialisations differ by the gluing.</p>
+<p>Examples: the product $M\times F$; the tangent bundle $TM$ with fibre $\R^n$, whose sections are vector fields; the Möbius band over the circle; the map $\R\to S^1$, $t\mapsto\ee^{\ii t}$, whose fibre is the discrete set $\Z$ (a covering space); and the Hopf map $S^3\to S^2$ with fibre a circle.</p>
+</section>
+
+<section>
+<h2>Transition functions and the structure group</h2>
+<p>Cover $M$ by open sets $U_i$ with trivialisations $\phi_i$. On an overlap $U_i\cap U_j$ there are two identifications of each fibre with $F$, and comparing them gives
+$$\phi_i\circ\phi_j^{-1}:(p,f)\mapsto\big(p,\ t_{ij}(p)\,f\big),$$
+where $t_{ij}(p)$ is a diffeomorphism of $F$. One requires these to come from a Lie group $G$ acting on $F$ from the left, $t_{ij}:U_i\cap U_j\to G$. The maps $t_{ij}$ are the <em>transition functions</em> and $G$ is the <em>structure group</em>. They satisfy, on double and triple overlaps,
+$$t_{ii}=e,\qquad t_{ji}=t_{ij}^{-1},\qquad t_{ij}\,t_{jk}=t_{ik}.$$
+The last is the <em>cocycle condition</em>. It says that going from chart $k$ to $j$ to $i$ is the same as going directly.</p>
+<p><strong>Theorem</strong> (reconstruction; Nakahara §9.2). Given a manifold $M$, an open cover, a fibre $F$ with a left action of $G$, and functions $t_{ij}$ satisfying the cocycle condition, there is a fibre bundle with these transition functions, unique up to isomorphism: take the disjoint union of the products $U_i\times F$ and identify $(p,f)\in U_j\times F$ with $(p,t_{ij}(p)f)\in U_i\times F$.</p>
+<p>So a bundle is a base, a fibre, and gluing instructions. The trivialisations themselves are not unique. Replacing $\phi_i$ by a new one that differs by a function $g_i:U_i\to G$ changes the transition functions to
+$$t'_{ij}=g_i^{-1}\,t_{ij}\,g_j,$$
+and describes the same bundle. A bundle is trivial exactly when some such change makes every $t_{ij}$ the identity, that is, when $t_{ij}=g_i\,g_j^{-1}$. In physics a choice of local trivialisation is a choice of gauge, and the $g_i$ are gauge transformations.</p>
+<table>
+<thead><tr><th>Bundle</th><th>Base</th><th>Fibre</th><th>Structure group</th><th>Transition functions</th></tr></thead>
+<tbody>
+<tr><td>Cylinder</td><td>$S^1$</td><td>$\R$</td><td>trivial</td><td>$+1$ on both overlaps</td></tr>
+<tr><td>Möbius band</td><td>$S^1$</td><td>$\R$</td><td>$\Z_2=\{\pm1\}$</td><td>$+1$ on one overlap, $-1$ on the other</td></tr>
+<tr><td>Tangent bundle $TM$</td><td>$M$</td><td>$\R^n$</td><td>$GL(n,\R)$</td><td>Jacobians $\partial y/\partial x$</td></tr>
+<tr><td>Hopf bundle</td><td>$S^2$</td><td>$S^1$</td><td>$U(1)$</td><td>$\ee^{\ii\varphi}$ on the equator</td></tr>
+</tbody>
+</table>
+<p>The circle needs two arcs to cover it, and they overlap in two pieces; the Möbius band is the bundle in which the fibre coordinate changes sign across one of them. The group can sometimes be made smaller by a better choice of trivialisations. A Riemannian metric allows orthonormal frames and reduces the structure group of $TM$ from $GL(n,\R)$ to $O(n)$, and an orientation reduces it further to $SO(n)$.</p>
+</section>
+
+<section>
+<h2>Sections, and when there are none</h2>
+<p>Local sections always exist, since over a trivialising set the bundle is a product. Global sections are a different matter, and their existence is the first measure of twisting.</p>
+<p>A <em>vector bundle</em> is a fibre bundle whose fibre is a vector space $V$ and whose structure group acts linearly, $G\subseteq GL(V)$. The dimension of $V$ is its <em>rank</em>. Because the gluing is linear, each fibre is a vector space, sections can be added and multiplied by functions, and there is always the zero section. The question for vector bundles is whether there are sections that vanish <em>nowhere</em>.</p>
+<p><strong>Theorem.</strong> A vector bundle of rank $r$ is trivial if and only if it has $r$ sections that are linearly independent at every point.</p>
+<p>The Möbius band, as a line bundle of rank 1, has no nowhere-zero section, so it is not trivial. The tangent bundle of $S^2$ has none either, by the hairy ball theorem. For bundles whose fibre is not a vector space, such as the <a href="#principal-bundles">principal bundles</a> of the next page, there is no zero section to fall back on and a twisted bundle may have no global section at all.</p>
+<details class="derivation"><summary>Derivation: every section of the Möbius bundle has a zero</summary>
+<p>Cut the circle at $\theta=0$. Over the cut circle, the interval $[0,2\pi]$, the bundle is a product, so a section is a continuous function $s:[0,2\pi]\to\R$. Gluing the two ends with the transition function $-1$ means that the value at $2\pi$ must match the value at $0$ after the sign flip:
+$$s(2\pi)=-s(0).$$
+If $s(0)=0$ there is a zero. Otherwise $s(0)$ and $s(2\pi)$ have opposite signs, and by the intermediate value theorem $s$ vanishes somewhere in between. For the cylinder the condition is $s(2\pi)=s(0)$ and a constant will do. With $k$ half-twists the condition is $s(2\pi)=(-1)^ks(0)$, so only the parity of $k$ matters: the band with two half-twists is a different surface in space but the same bundle as the cylinder.</p>
+</details>
+</section>
+
+<section>
+<h2>New bundles from old, and the role of topology</h2>
+<p>Vector bundles inherit the operations of linear algebra, applied fibre by fibre: the dual $E^*$, the direct sum $E\oplus E'$, the tensor product $E\otimes E'$. In each case the transition functions are the corresponding matrices, the inverse transpose, the block sum, the Kronecker product. The tensor bundles of a manifold are built from $TM$ in this way.</p>
+<p>Any bundle can also be <em>pulled back</em> along a smooth map $f:N\to M$. The bundle $f^*E$ over $N$ has as fibre over $x$ the fibre of $E$ over $f(x)$, and its transition functions are $t_{ij}\circ f$. Restricting a bundle to a submanifold is the simplest case.</p>
+<p><strong>Theorem.</strong> Homotopic maps pull a bundle back to isomorphic bundles. Consequently every fibre bundle over a contractible base, such as $\R^n$ or a ball, is trivial.</p>
+<p>Twisting therefore needs topology in the base. The cleanest illustration is a bundle over a sphere $S^n$. Cover it by two slightly enlarged hemispheres, each a ball, over which the bundle is trivial. They overlap in a band around the equator $S^{n-1}$, so the entire bundle is encoded in one transition function
+$$t:S^{n-1}\to G,$$
+and deforming $t$ continuously does not change the bundle. Bundles over $S^n$ with structure group $G$ are classified by the homotopy classes of such maps, the elements of $\pi_{n-1}(G)$.</p>
+<table>
+<thead><tr><th>Base</th><th>Group</th><th>Classified by</th><th>In physics</th></tr></thead>
+<tbody>
+<tr><td>$S^1$</td><td>$O(1)=\Z_2$</td><td>$\pi_0(\Z_2)$: two classes</td><td>cylinder and Möbius band</td></tr>
+<tr><td>$S^2$</td><td>$U(1)$</td><td>$\pi_1(U(1))=\Z$</td><td>magnetic charge of a monopole</td></tr>
+<tr><td>$S^4$</td><td>$SU(2)$</td><td>$\pi_3(SU(2))=\Z$</td><td>instanton number</td></tr>
+</tbody>
+</table>
+</section>
+
+<aside class="lens">
+<p>A gauge theory is specified by more than a Lie algebra and a Lagrangian. Its fields are sections of bundles over spacetime, and the bundle is part of the configuration. Dirac's monopole is the statement that the electromagnetic potential around a magnetic charge cannot be a single smooth one-form on the sphere surrounding it: two potentials are needed, on two hemispheres, glued on the equator by a gauge transformation $\ee^{\ii n\varphi}$, and single-valuedness of that gluing forces $n$ to be an integer. Charge quantisation is the classification of $U(1)$ bundles over $S^2$. The <a href="#instantons">instantons</a> and <a href="#topology">θ-vacua</a> of the physics plates are the same phenomenon for $SU(2)$ bundles over $S^4$, and the path integral of a gauge theory sums over all the bundles as well as over the fields on each.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>The bundle whose fibre is the structure group itself, from which all the others with that group can be rebuilt, is the <a href="#principal-bundles">principal bundle</a>. Nothing here compares one fibre with another along a path; that is a <a href="#bundle-connections">connection</a>. Numbers that detect twisting, computed from curvature, are <a href="#characteristic-classes">characteristic classes</a>, and the groups $\pi_n$ are in <a href="#homotopy">Homotopy groups</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="mc">
+    <p class="stem">Which of these maps is a bundle but <em>not</em> a fibre bundle?</p>
+    <ul>
+      <li data-correct>$\pi:\R^2\to\R$, $\pi(x,y)=xy$. <span class="why">The fibre over $c\ne0$ is a hyperbola with two branches; the fibre over $0$ is the two axes, which cross. The fibres are not all diffeomorphic to one model, and no trivialisation exists near $0$.</span></li>
+      <li>$\pi:TM\to M$, the projection of the tangent bundle. <span class="why">Each chart of $M$ gives a local trivialisation, with fibre $\R^n$.</span></li>
+      <li>$\pi:\R\to S^1$, $\pi(t)=\ee^{\ii t}$. <span class="why">A fibre bundle with discrete fibre $\Z$: over any arc of the circle the preimage is a stack of copies of the arc.</span></li>
+      <li>$\pi:S^1\times[-1,1]\to S^1$, the projection of the cylinder. <span class="why">A product is trivially a fibre bundle.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="-1" data-tol="0" data-tol-mode="abs">
+    <p class="stem">In the figure set three half-twists. By what factor does a frame of the fibre come back multiplied after one circuit?</p>
+    <div class="why"><p>$(-1)^3=-1$. As a bundle the band with three half-twists is the Möbius band again; only the parity of the number of half-twists is intrinsic.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="2" data-tol="0" data-tol-mode="abs">
+    <p class="stem">How many different real line bundles are there over the circle, up to isomorphism?</p>
+    <div class="why"><p>Two, the cylinder and the Möbius band. The single gluing function takes values in $GL(1,\R)$, which has two connected components, and only the component matters.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Let $L$ be the Möbius line bundle over the circle. Use transition functions to show that the tensor product $L\otimes L$ is a trivial bundle. How does the figure show the same thing?</p>
+    <div class="hint"><p>The transition functions of a tensor product are the products of the transition functions.</p></div>
+    <div class="answer"><p>$L$ has transition functions $+1$ and $-1$ on the two overlaps. Those of $L\otimes L$ are the products, $(+1)(+1)=+1$ and $(-1)(-1)=+1$, the transition functions of the product bundle. Equivalently, if $s$ is any section of $L$ with $s(2\pi)=-s(0)$, then $s\otimes s$ satisfies the untwisted condition. In the figure, two half-twists give a frame that returns multiplied by $(-1)^2=+1$, and a section that keeps to one side closes up. Line bundles over the circle form the group $\Z_2$ under tensor product.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Every bundle over $\R^4$ is trivial, yet instantons are described as gauge fields on non-trivial bundles. How can both be true?</p>
+    <div class="answer"><p>Over $\R^4$, which is contractible, any $SU(2)$ bundle is a product and the gauge field is a single matrix-valued one-form. Finite action forces the field to become pure gauge at infinity, $A\to g^{-1}\dd g$, with $g$ a map from the sphere at infinity $S^3$ to $SU(2)$. Adding the point at infinity turns $\R^4$ into $S^4$, and the field extends to a bundle over $S^4$ whose transition function on the equator is that map $g$. Its homotopy class in $\pi_3(SU(2))=\Z$ is the instanton number. The topology is carried by the boundary condition, which is the gluing data of a bundle over the compactified space.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Two sets of transition functions $t_{ij}$ and $t'_{ij}$ on the same cover describe the same bundle when</p>
+    <ul>
+      <li data-correct>$t'_{ij}=g_i^{-1}\,t_{ij}\,g_j$ for some functions $g_i:U_i\to G$. <span class="why">Changing the trivialisation over each $U_i$ by $g_i$ changes the comparison on overlaps in exactly this way. It is a gauge transformation, chart by chart.</span></li>
+      <li>$t'_{ij}=t_{ij}$ only. <span class="why">Too strict: the trivialisations are not part of the bundle, so they may be changed.</span></li>
+      <li>$t'_{ij}=h\,t_{ij}$ for a fixed $h\in G$. <span class="why">This breaks the cocycle condition $t_{ij}t_{jk}=t_{ik}$ unless $h=e$.</span></li>
+      <li>$t'_{ij}$ and $t_{ij}$ take values in the same group. <span class="why">The cylinder and the Möbius band both have transition functions in $\Z_2$ and are different bundles.</span></li>
+    </ul>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+{
+  "page": {
+    "title": "Context Space studies",
+    "search": "Context Space, the map above the plates of the Theory Space atlas, as one working drawing. Three worlds, the physical world, mind and mathematics, each inside a small part of the next. Every point has a fixed coordinate: how far round that loop it is, and how far across. Two views move the same points: a chart with the physical world large and mind as its sky, and a regress in which each world is a window in the one before, so the ground you stand on is physicalism, idealism or Platonism. Under the physical world the laws stand as the cube of physical theories on c, the Planck constant and G. Paths to an electron, an atomic clock and a brain are drawn through the points. Fine ink drawings on paper, set in Latin Modern.",
+    "h1": "Context Space",
+    "sub": "The drawing that is turning into the home page of the Theory Space atlas. One set of points, each with a fixed coordinate, and views that move them.",
+    "lede": [
+      "Three worlds: the physical world, mind and mathematics. Mind lives within a small part of the physical world, the physical world within a small part of mathematics, and mathematics within a small part of mind.",
+      "Where two worlds meet there is no border. Each runs through the other, and most of what people study lives in those meshes."
+    ],
+    "parts": [
+      {
+        "lead": true,
+        "title": "",
+        "sub": ""
+      }
+    ],
+    "end": [
+      "The home page and the plates are as they were. This drawing takes the home page's place when it is ready.",
+      "~After Roger Penrose's three worlds and the cube of physical theories built on the constants c, G and ħ. The ladders drawn for mind and mathematics are placeholders."
+    ],
+    "h1_embed": "Context Space",
+    "sub_embed": "The drawing that is turning into the home page of this atlas. One set of points, each with a fixed coordinate, and views that move them."
+  },
+  "studies": [
+    {
+      "letter": "P",
+      "part": 1,
+      "module": "s_space",
+      "title": "One space, two views",
+      "caption": [
+        "Every point has one coordinate that never changes: its turn, then how far across it is. The turn is how far round the loop. Its whole part is the world (0 the physical world, 1 mind, 2 mathematics, and 3 is 0 again) and its fraction is the height in that world, the last quarter being the mesh that leads to the next. Across is size in the physical world.",
+        "A view is a rule for turning coordinates into places on the page. The chart closes the loop and lays it flat. The regress leaves it open, each world a window in the one before. Change the view and the points move, and their paths and links move with them.",
+        "Under the ground, the laws have three directions of their own. Switch on <i>c</i> for fast things, <i>ħ</i> for small ones and <i>G</i> for heavy ones, and each corner of the cube is a framework. Run an edge backward and you have a limit: let <i>c</i> grow without bound and special relativity becomes classical mechanics. The chart can offer the laws only size, so it holds one edge of the cube, the one that lies along its axis. Fast and heavy are directions it does not have.",
+        "The ground you stand on in the regress is the ontology being drawn. Tap any mark for its names and its coordinate. Time is not in this build yet."
+      ],
+      "kicker": false
+    }
+  ]
+}

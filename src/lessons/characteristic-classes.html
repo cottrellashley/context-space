@@ -1,0 +1,119 @@
+<section>
+<h2>Numbers that curvature must add up to</h2>
+<p>Dent a sphere, stretch it, flatten one side: the curvature at each point changes, and its integral over the whole surface does not. It stays $4\pi$, because the Gauss–Bonnet theorem ties $\int K\,\dd A$ to the Euler characteristic, which no deformation can alter. The same thing happens with gauge fields. The magnetic flux through a sphere surrounding a monopole is fixed by the bundle, whatever the connection, and so is the instanton number in four dimensions. In each case a polynomial in the curvature is integrated, and the result depends only on the topology of the bundle. These are characteristic classes. They are how a local quantity, a field strength, detects a global fact.</p>
+<figure class="sim" data-sim="chern" data-opts='{"n":1,"eps":0.6,"delta":0}'>
+<figcaption>A $U(1)$ bundle over the sphere, with a connection that depends only on the colatitude. Left, the flux density of its curvature. Right, the flux through the cap from the north pole down to $\theta$. The two deformation sliders change the connection, and the flux density is pushed about, even made negative in places, yet the total stays at the integer $n$. That integer is set by the winding of the transition function on the equator, which is part of the bundle. Changing $n$ changes the bundle.</figcaption>
+</figure>
+<p>This page follows Nakahara's Chapter 11, mainly §11.1 to §11.5. It needs <a href="#curvature">Curvature</a>, including the Bianchi identity, and <a href="#de-rham">de Rham cohomology</a>.</p>
+</section>
+
+<section>
+<h2>Invariant polynomials</h2>
+<p>The field strength transforms by $F\mapsto g^{-1}Fg$, so no component of it is gauge invariant, but functions of it that are insensitive to conjugation are.</p>
+<p><strong>Definition</strong> (Nakahara §11.1). An <em>invariant polynomial</em> on a Lie algebra $\g$ is a polynomial function $P:\g\to\C$ with $P(g^{-1}Xg)=P(X)$ for all group elements $g$.</p>
+<p>For matrix algebras the basic examples are the traces of powers, $\tr X^k$, and the coefficients of $\det(1+tX)$, and every invariant polynomial is a combination of these. Substituting the curvature for $X$ makes sense because two-forms commute with one another under the wedge product, and the result $P(F)$ is an ordinary differential form of even degree. Being gauge invariant, it is the same in every local gauge, so it is defined on the whole base manifold, however twisted the bundle.</p>
+<p><strong>Theorem</strong> (Chern and Weil). Let $P$ be an invariant polynomial of degree $k$ and $F$ the curvature of a connection on a principal bundle over $M$.</p>
+<ol>
+<li>$P(F)$ is closed: $\dd P(F)=0$.</li>
+<li>If $F'$ is the curvature of another connection on the same bundle, then $P(F')-P(F)$ is exact.</li>
+</ol>
+<p>So the cohomology class $[P(F)]\in H^{2k}(M)$ depends on the bundle and not on the connection. It is a <em>characteristic class</em> of the bundle.</p>
+<p>The first statement is the Bianchi identity at work, and the second uses the fact that connections form an affine space, so any two can be joined by a straight line. A trivial bundle has the flat connection $A=0$, for which $P(F)=0$. A non-zero characteristic class therefore proves that a bundle is not trivial.</p>
+<details class="derivation"><summary>Derivation: both parts, for $P(F)=\tr F^k$</summary>
+<p><em>Closed.</em> The Bianchi identity is $\dd F=F\wedge A-A\wedge F$. Then
+$$\dd\,\tr F^k=k\,\tr\big(\dd F\wedge F^{k-1}\big)=k\,\tr\big(F\wedge A\wedge F^{k-1}-A\wedge F^{k}\big)=0,$$
+using the cyclic property of the trace; moving the one-form $A$ past the even form $F^k$ produces no sign.</p>
+<p><em>Independent of the connection.</em> Let $A_t=A+t\,\tau$ with $\tau=A'-A$, which transforms homogeneously, and let $F_t$ be its curvature. Then $\tfrac{\dd}{\dd t}F_t=\dd\tau+A_t\wedge\tau+\tau\wedge A_t=D_t\tau$, the covariant exterior derivative, and
+$$\frac{\dd}{\dd t}\tr F_t^k=k\,\tr\big(D_t\tau\wedge F_t^{k-1}\big)=k\,\dd\,\tr\big(\tau\wedge F_t^{k-1}\big).$$
+The last step uses $D_tF_t=0$ and the fact that on a gauge-invariant form $D$ reduces to $\dd$. Integrating over $t$,
+$$\tr F'^k-\tr F^k=\dd\Big(k\int_0^1\tr\big(\tau\wedge F_t^{k-1}\big)\,\dd t\Big).$$
+The form in brackets is globally defined because $\tau$ and $F_t$ are both tensorial.</p>
+</details>
+</section>
+
+<section>
+<h2>Chern classes</h2>
+<p>For a complex vector bundle, or a principal bundle with group $U(n)$ or $SU(n)$, the standard choice packages all the invariant polynomials at once.</p>
+<p><strong>Definition</strong> (Nakahara §11.2). The <em>total Chern class</em> is
+$$c(F)=\det\Big(1+\frac{\ii}{2\pi}F\Big)=1+c_1(F)+c_2(F)+\dots,$$
+where $c_j$ is the part of degree $2j$:
+$$c_1=\frac{\ii}{2\pi}\,\tr F,\qquad c_2=\frac{1}{8\pi^2}\big(\tr F\wedge F-\tr F\wedge\tr F\big).$$</p>
+<p>The factors of $\ii/2\pi$ make the classes real, since $F$ is anti-Hermitian, and normalise them so that their integrals over closed submanifolds are integers, the <em>Chern numbers</em>. For $SU(n)$ the trace of $F$ vanishes, so $c_1=0$ and $c_2=\tfrac1{8\pi^2}\tr F\wedge F$.</p>
+<table>
+<thead><tr><th>Bundle</th><th>Class</th><th>Chern number</th><th>In physics</th></tr></thead>
+<tbody>
+<tr><td>$U(1)$ over $S^2$, transition function $\ee^{\ii n\varphi}$</td><td>$c_1$</td><td>$\int_{S^2}c_1=n$</td><td>magnetic charge of a monopole</td></tr>
+<tr><td>$SU(2)$ over $S^4$</td><td>$c_2$</td><td>$\int_{S^4}c_2=-k$</td><td>instanton number $k$</td></tr>
+<tr><td>line bundle of Bloch states over a Brillouin zone $T^2$</td><td>$c_1$</td><td>an integer</td><td>quantised Hall conductance</td></tr>
+</tbody>
+</table>
+<p>The sign in the second row is the convention of <a href="#topology">Winding and θ-vacua</a>, where $k=-\tfrac1{8\pi^2}\int\tr F\wedge F$. The <em>Chern character</em> $\mathrm{ch}(F)=\tr\exp\big(\tfrac{\ii}{2\pi}F\big)$ (Nakahara §11.3) is a different packaging of the same information that behaves simply under the operations on bundles, adding under direct sums and multiplying under tensor products. It is the form in which characteristic classes enter the index theorem.</p>
+</section>
+
+<section>
+<h2>Real bundles: Pontryagin and Euler</h2>
+<p>For a real vector bundle with structure group $O(n)$ the curvature is an antisymmetric matrix of two-forms, and odd powers have zero trace. The surviving classes are the <em>Pontryagin classes</em>, the first being $p_1=-\tfrac1{8\pi^2}\tr R\wedge R$ (Nakahara §11.4). For an oriented bundle of even rank $2m$ there is one more invariant polynomial, the Pfaffian, which is a square root of the determinant, and it gives the <em>Euler class</em>
+$$e(R)=\mathrm{Pf}\Big(\frac{R}{2\pi}\Big).$$</p>
+<p><strong>Theorem</strong> (Gauss, Bonnet, Chern). For the tangent bundle of a compact oriented manifold of even dimension, $\int_Me(R)=\chi(M)$, the Euler characteristic.</p>
+<p>For a surface, $e=K\,\dd A/2\pi$ and this is $\int K\,\dd A=2\pi\chi$: $4\pi$ for a sphere, $0$ for a torus, $-4\pi$ for a surface of genus two. The theorem also explains the hairy ball: the Euler class is the obstruction to a nowhere-vanishing section, so a manifold with $\chi\ne0$ has no nowhere-vanishing vector field.</p>
+</section>
+
+<section>
+<h2>Chern–Simons forms</h2>
+<p>A characteristic form is closed, so locally it is exact, and its local potential can be written in terms of the connection.</p>
+<p><strong>Theorem</strong> (Nakahara §11.5). In any local gauge,
+$$\tr F\wedge F=\dd\,\mathrm{CS}(A),\qquad\mathrm{CS}(A)=\tr\Big(A\wedge\dd A+\tfrac23\,A\wedge A\wedge A\Big).$$</p>
+<p>The <em>Chern–Simons form</em> is not gauge invariant, and it could not be: if it were, it would be globally defined and $\tr F\wedge F$ would be exact, with zero integral. Under a gauge transformation it changes by an exact form and one further term,
+$$\mathrm{CS}(A')=\mathrm{CS}(A)+\dd(\dots)-\tfrac13\,\tr\big(g^{-1}\dd g\big)^3.$$
+The last term is closed, and its integral over a three-sphere, divided by $24\pi^2$, is the winding number of the map $g:S^3\to G$, an element of $\pi_3(G)$. This is how the instanton number is computed from the behaviour of the field at infinity: by Stokes' theorem $\int\tr F\wedge F$ is the integral of the Chern–Simons form over the sphere at infinity, where the field is pure gauge, and only the winding term survives.</p>
+<p>The same structure answers the question of why Chern numbers are integers. For the monopole bundle, covering the sphere by two hemispheres and applying Stokes' theorem on each,
+$$\int_{S^2}F=\oint_{\text{equator}}(A_N-A_S)=-\oint g^{-1}\dd g=-2\pi\ii\,n,$$
+so $\int c_1=n$, the winding number of the transition function $g=\ee^{\ii n\varphi}$. Curvature integrals reduce to boundary terms, boundary terms to transition functions, and transition functions are classified by integers, the homotopy groups of <a href="#homotopy">Homotopy groups</a>.</p>
+</section>
+
+<aside class="lens">
+<p>Several pieces of physics are characteristic classes under other names. The $\theta$-term of QCD, $\tfrac{\theta}{8\pi^2}\int\tr F\wedge F$, is $\theta$ times an integer on every configuration, so it cannot affect the classical equations of motion and still weights the sectors of the path integral differently. The axial anomaly says the divergence of the axial current is proportional to $\tr F\wedge F$, so the change in chirality over all of spacetime is an integer, the index of the Dirac operator. A Chern–Simons form integrated over a three-manifold is an action in its own right, gauge invariant up to multiples of $2\pi$ when its coefficient is quantised. And the Hall conductance of a filled band is the first Chern number of its bundle of Bloch states, which is why it is quantised to parts in a billion in samples that are far from perfect.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Classes that are not visible to curvature because they take values in $\Z_2$, the Stiefel–Whitney classes, decide whether a manifold is orientable and whether it admits spinors; they are in <a href="#spin-structures">Spin structures</a>. The theorem that equates an integral of characteristic classes with the number of zero modes of a differential operator is <a href="#index-theorem">The index theorem</a>. On the Gauge fields plate these ideas are used in <a href="#topology">Winding and θ-vacua</a> and in <a href="#anomalies">Anomalies</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="2" data-tol="0.001" data-tol-mode="abs">
+    <p class="stem">In the figure set $n=2$ and move both deformation sliders anywhere. What is $c_1=\tfrac{\ii}{2\pi}\int_{S^2}F$?</p>
+    <div class="why"><p>$2$, for every setting of the deformations. They add a globally defined one-form to the connection, which changes $F$ by an exact form and the integral by nothing.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Why does the first Chern class of an $SU(n)$ bundle vanish?</p>
+    <ul>
+      <li data-correct>Because the curvature takes values in traceless matrices, and $c_1=\tfrac{\ii}{2\pi}\tr F$. <span class="why">The Lie algebra $\mathfrak{su}(n)$ consists of traceless anti-Hermitian matrices, so $\tr F=0$ identically. The first non-trivial class is $c_2$.</span></li>
+      <li>Because $SU(n)$ bundles are always trivial. <span class="why">Instanton bundles over $S^4$ are $SU(2)$ bundles with $c_2\ne0$.</span></li>
+      <li>Because $F=0$ for $SU(n)$. <span class="why">Yang–Mills fields have non-zero curvature.</span></li>
+      <li>Because $SU(n)$ is simply connected. <span class="why">Related, but not the reason asked for: the vanishing is the algebraic fact $\tr F=0$.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="-12.566" data-tol="0.02" data-tol-mode="abs">
+    <p class="stem">What is the total Gaussian curvature $\int K\,\dd A$ of a closed orientable surface of genus 2, whatever its shape?</p>
+    <div class="why"><p>$2\pi\chi=2\pi(2-2g)=-4\pi\approx-12.566$. A surface with two handles must have negative curvature on balance.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Verify directly that $\dd\,\mathrm{CS}(A)=\tr F\wedge F$ for $\mathrm{CS}(A)=\tr\big(A\wedge\dd A+\tfrac23A^3\big)$.</p>
+    <div class="hint"><p>$\dd\,\tr(A^3)=3\,\tr(\dd A\wedge A^2)$ by cyclicity, and $\tr(A^4)=0$.</p></div>
+    <div class="answer"><p>$\dd\,\tr(A\wedge\dd A)=\tr(\dd A\wedge\dd A)$ and $\dd\,\tfrac23\tr(A^3)=2\,\tr(\dd A\wedge A^2)$, where cyclicity of the trace is used with the sign rule for moving a one-form past a two-form (none). On the other side, $\tr F\wedge F=\tr\big((\dd A+A^2)\wedge(\dd A+A^2)\big)=\tr(\dd A\wedge\dd A)+2\,\tr(\dd A\wedge A^2)+\tr(A^4)$. The last term vanishes: cycling one $A$ from the front to the back of $\tr(A\wedge A\wedge A\wedge A)$ moves a one-form past a three-form and gives a minus sign, so $\tr A^4=-\tr A^4$. The two sides agree.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Explain why the integral of a characteristic form does not depend on the connection, and which feature of the figure displays this.</p>
+    <div class="answer"><p>Two connections on the same bundle differ by a one-form $\tau$ that is tensorial, hence globally defined on the base. The difference of their characteristic forms is $\dd$ of a globally defined form built from $\tau$ and the curvatures, and by Stokes' theorem an exact form integrates to zero over a closed manifold. In the figure the deformation sliders add such a $\tau$: the flux density on the left changes shape, while the curve on the right always ends at the same integer. What the deformations cannot do is change $a(\pi)-a(0)$, because the potential must remain regular at both poles in the respective gauges, and that requirement is the transition function of the bundle.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">The Chern–Simons form $\mathrm{CS}(A)$ is</p>
+    <ul>
+      <li data-correct>a local potential for $\tr F\wedge F$ that changes under gauge transformations by an exact form plus a term measuring the winding of $g$. <span class="why">That non-invariance is essential: it is what allows $\int\tr F\wedge F$ to be non-zero, and it equates the instanton number with a winding number in $\pi_3(G)$.</span></li>
+      <li>a gauge-invariant three-form. <span class="why">Then $\tr F\wedge F$ would be globally exact and all instanton numbers would vanish.</span></li>
+      <li>closed. <span class="why">$\dd\,\mathrm{CS}=\tr F\wedge F$, which is not zero in general.</span></li>
+      <li>defined only for Abelian groups. <span class="why">For $U(1)$ it reduces to $A\wedge\dd A$; the cubic term is the non-Abelian part.</span></li>
+    </ul>
+  </div>
+</div>

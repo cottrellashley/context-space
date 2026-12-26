@@ -1,0 +1,15 @@
+# built by `npm run build`
+public/
+
+# tooling
+node_modules/
+__pycache__/
+*.pyc
+test-output/
+.vercel
+.DS_Store
+
+# held back until the owner agrees to publish them (this repository is public)
+docs/history/
+docs/ROADMAP.md
+docs/owner-brief-context-space.md

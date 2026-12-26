@@ -1,0 +1,58 @@
+THEORY SPACE: TYPE AND SOFTWARE NOTICES
+
+1. The text faces
+
+TS Roman, TS Small, TS Display, TS Caps and TS Mono, served with these pages,
+are modified versions of the Latin Modern fonts:
+
+  Latin Modern. Copyright 2003, 2009 B. Jackowski and J. M. Nowacki
+  (on behalf of TeX users groups).
+  Latin Modern Math. Copyright 2012-2014 B. Jackowski, P. Strzelczyk and
+  P. Pianowski (on behalf of TeX users groups).
+
+Both are released under the GUST Font License, which is the LaTeX Project
+Public License, version 1.3c or later, with the request that derived works be
+renamed: http://tug.org/fonts/licenses/GUST-FONT-LICENSE.txt
+
+What was changed. The fonts were renamed and cut down to the characters these
+pages use. Lowercase Greek, the mathematical symbols and the h-bar were taken
+from Latin Modern Math. Superscripts and subscripts were set from the family's
+own 6, 7 and 12 point cuts, scaled to 70 per cent. A few accented letters
+(such as an R, a mu or a g under a bar) were drawn from a letter and an accent
+of the same cut, and the fixed-width spaces were added. Nothing else was
+redrawn.
+
+These modified fonts are not supported by the authors of Latin Modern. The
+complete, unmodified fonts are at
+https://www.gust.org.pl/projects/e-foundry/latin-modern and
+https://www.gust.org.pl/projects/e-foundry/lm-math
+
+2. The mathematics
+
+Formulas are set by KaTeX 0.16.47, served unmodified.
+
+The MIT License (MIT)
+
+Copyright (c) 2013-2020 Khan Academy and other contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+The KaTeX fonts, served unmodified. Copyright (c) 2009-2010 Design Science,
+Inc. Copyright (c) 2014-2018 Khan Academy. Licensed under the SIL Open Font
+License, version 1.1: http://scripts.sil.org/OFL

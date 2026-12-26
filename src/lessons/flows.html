@@ -1,0 +1,93 @@
+<section>
+<h2>A vector field is an instruction to move</h2>
+<p>A vector field puts a velocity at every point. Read as an instruction, "move with this velocity", it sets every point of the manifold in motion at once, and after time $t$ each point has arrived somewhere. The map from where points start to where they are at time $t$ is the flow of the field. Flows are how a vector field acts on everything else: by carrying functions, vectors and tensors along and comparing them with what was there before. That comparison is the Lie derivative, a derivative that needs no connection and no metric, only a second vector field to say which way to go.</p>
+<figure class="sim" data-sim="flow" data-opts='{"field":"saddle","t":0.8}'>
+<figcaption>A vector field on the plane, its integral curves, and a square patch of points carried along by the flow for time $t$. Under the saddle the patch is stretched one way and squeezed the other, and its area is unchanged. Under a rotation it is turned rigidly. Under the source its area grows like $\ee^{t\,\mathrm{div}X}$. The divergence is the rate at which the flow expands area.</figcaption>
+</figure>
+<p>This page follows Nakahara's §5.3 and the first part of Schuller's Lecture 13. It needs <a href="#tangent-vectors">Tangent vectors</a>; the Lie bracket was introduced in <a href="#tensor-fields">Tensor fields</a>.</p>
+</section>
+
+<section>
+<h2>Integral curves and flows</h2>
+<p><strong>Definition.</strong> An <em>integral curve</em> of a vector field $X$ is a curve $\gamma$ whose velocity at each point is the value of the field there, $\dot\gamma(t)=X_{\gamma(t)}$.</p>
+<p>In a chart this is the system of ordinary differential equations $\dot x^\mu=X^\mu(x)$, so the existence and uniqueness theorem for such systems gives: through every point there is exactly one integral curve, defined at least for a short time. Different integral curves never cross.</p>
+<p><strong>Definition.</strong> The <em>flow</em> of $X$ is the family of maps $\phi_t:M\to M$, where $\phi_t(p)$ is the point reached after time $t$ along the integral curve starting at $p$.</p>
+<p>Uniqueness of solutions gives the group law
+$$\phi_0={\rm id},\qquad\phi_s\circ\phi_t=\phi_{s+t},\qquad\phi_{-t}=\phi_t^{-1},$$
+so each $\phi_t$ is a diffeomorphism and the flow is a <em>one-parameter group of transformations</em>, an action of the additive group $\R$ on $M$. Conversely, any such action is the flow of the vector field of its velocities, $X_p=\tfrac{\dd}{\dd t}\phi_t(p)\big|_{t=0}$. The field is the infinitesimal generator, and one writes $\phi_t=\exp(tX)$.</p>
+<p>A caution: an integral curve may run off to infinity in finite time, as for $X=x^2\,\partial_x$ on the line, so $\phi_t$ need not be defined on all of $M$ for all $t$. A field whose flow exists for all time is called <em>complete</em>. Every vector field on a compact manifold is complete, and so is every left-invariant field on a Lie group.</p>
+<p>For a linear field $X=A^\mu{}_\nu x^\nu\,\partial_\mu$ on $\R^n$ the flow is the matrix exponential, $\phi_t(x)=\ee^{tA}x$, which is what the figure computes. Rotation, with antisymmetric $A$, gives orthogonal matrices: this is the simplest instance of a Lie algebra element generating a one-parameter subgroup of a <a href="#lie-groups">Lie group</a>.</p>
+</section>
+
+<section>
+<h2>The Lie derivative</h2>
+<p>To differentiate a tensor field $T$ along $X$, compare its value at $\phi_t(p)$ with its value at $p$. They live in different tangent spaces, and the flow itself supplies the means to bring one to the other: pull the tensor back along $\phi_t$.</p>
+<p><strong>Definition</strong> (Nakahara §5.3). The <em>Lie derivative</em> of a tensor field $T$ along $X$ is
+$$\mathcal L_XT=\frac{\dd}{\dd t}\Big|_{t=0}\phi_t^*\,T.$$</p>
+<p>For a function this is the directional derivative, $\mathcal L_Xf=X(f)$. For a vector field it is the Lie bracket,
+$$\mathcal L_XY=[X,Y],\qquad[X,Y]^\mu=X^\nu\partial_\nu Y^\mu-Y^\nu\partial_\nu X^\mu,$$
+and for a one-form $(\mathcal L_X\omega)_\mu=X^\nu\partial_\nu\omega_\mu+\omega_\nu\,\partial_\mu X^\nu$. On tensor products it obeys the Leibniz rule, and it commutes with contraction, which fixes it on all tensors. On differential forms it is given by Cartan's formula $\mathcal L_X=\dd\,i_X+i_X\,\dd$.</p>
+<p>Two features distinguish it from a covariant derivative. It needs no extra structure. And it is not tensorial in $X$: $\mathcal L_{fX}Y=f\,\mathcal L_XY-Y(f)\,X$, so its value at a point depends on $X$ in a neighbourhood. One cannot take a Lie derivative "in the direction of a single vector"; a whole field is needed, because the flow of the field is what transports the tensor.</p>
+<p>A tensor field with $\mathcal L_XT=0$ is <em>invariant</em> under the flow, $\phi_t^*T=T$. For the area form $\dd x\wedge\dd y$ of the plane, Cartan's formula gives $\mathcal L_X(\dd x\wedge\dd y)=(\partial_\mu X^\mu)\,\dd x\wedge\dd y$, which is the statement under the figure: divergence-free fields have area-preserving flows. For a metric, $\mathcal L_Xg=0$ defines a <em>Killing vector field</em>, whose flow consists of isometries.</p>
+</section>
+
+<section>
+<h2>What the bracket measures</h2>
+<p>The bracket $[X,Y]$ has a geometric meaning in terms of the two flows. Starting at $p$, flow along $X$ for time $\epsilon$, then along $Y$ for $\epsilon$, then back along $X$, then back along $Y$. The path fails to close, and the gap is
+$$\phi^Y_{-\epsilon}\circ\phi^X_{-\epsilon}\circ\phi^Y_{\epsilon}\circ\phi^X_{\epsilon}(p)=p+\epsilon^2\,[X,Y]_p+O(\epsilon^3)$$
+in any chart.</p>
+<p><strong>Theorem.</strong> The flows of $X$ and $Y$ commute, $\phi^X_s\circ\phi^Y_t=\phi^Y_t\circ\phi^X_s$, if and only if $[X,Y]=0$.</p>
+<p>Coordinate vector fields $\partial/\partial x^\mu$ commute, since their flows are translations of the coordinates. The converse is the useful part: $n$ vector fields that are linearly independent and commute with one another are, locally, the coordinate fields of some chart. A frame of non-commuting fields, such as an orthonormal frame on a curved surface or the left-invariant fields on a non-Abelian Lie group, is not a coordinate frame, and the structure functions $[e_a,e_b]=c_{ab}{}^c\,e_c$ record the obstruction.</p>
+<details class="derivation"><summary>Derivation: $\mathcal L_XY=[X,Y]$</summary>
+<p>Work in a chart to first order in $t$. The flow is $\phi_t(x)^\mu=x^\mu+tX^\mu(x)+O(t^2)$, with Jacobian $\partial\phi_t^\mu/\partial x^\nu=\delta^\mu_\nu+t\,\partial_\nu X^\mu$. Pulling the vector field $Y$ back means taking its value at the displaced point and applying the inverse Jacobian to bring it home:
+$$(\phi_t^*Y)^\mu(x)=\big(\delta^\mu_\nu-t\,\partial_\nu X^\mu\big)\,Y^\nu\big(x+tX\big)=Y^\mu+t\big(X^\nu\partial_\nu Y^\mu-Y^\nu\partial_\nu X^\mu\big)+O(t^2).$$
+The first term in the bracket is the change of $Y$ along the flow; the second corrects for the fact that the flow also turns and stretches the frame in which $Y$ is expressed. The derivative at $t=0$ is $[X,Y]^\mu$.</p>
+</details>
+</section>
+
+<aside class="lens">
+<p>Symmetries in physics are flows that leave something invariant. Noether's theorem starts from a vector field on configuration space whose flow preserves the action. A Hamiltonian $H$ on phase space determines a vector field $X_H$ by $i_{X_H}\omega=\dd H$, time evolution is its flow, and $\mathcal L_{X_H}\omega=0$ is Liouville's theorem, by Cartan's formula in one line. In general relativity the symmetries of a spacetime are its Killing fields, and an infinitesimal change of coordinates changes every tensor field by its Lie derivative, $\delta g_{\mu\nu}=(\mathcal L_\xi g)_{\mu\nu}=\nabla_\mu\xi_\nu+\nabla_\nu\xi_\mu$, which is the gauge transformation of gravity.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Flows that are also group multiplications, the one-parameter subgroups, are in <a href="#lie-groups">Lie groups and Lie algebras</a>. The interplay of $\mathcal L_X$, $\dd$ and $i_X$ on forms is in <a href="#forms">Differential forms</a>. Comparing tensors at different points without a flow needs a <a href="#bundle-connections">connection</a>, and Killing fields belong to <a href="#riemannian">Riemannian geometry</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="2.718" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">In the figure choose the source, $X=\tfrac12(x\,\partial_x+y\,\partial_y)$. By what factor has the area of the patch grown at $t=1$? Give three decimals.</p>
+    <div class="why"><p>$\mathrm{div}X=\tfrac12+\tfrac12=1$, so the area grows by $\ee^{t\,\mathrm{div}X}=\ee\approx2.718$. Each side of the square is stretched by $\ee^{1/2}$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which pair of vector fields on the plane has commuting flows?</p>
+    <ul>
+      <li data-correct>$\partial_x$ and $\partial_y$ <span class="why">Their flows are translations, which commute, and $[\partial_x,\partial_y]=0$.</span></li>
+      <li>$\partial_x$ and $x\,\partial_y$ <span class="why">$[\partial_x,x\,\partial_y]=\partial_y\ne0$: translating in $x$ changes the speed of the shear.</span></li>
+      <li>$\partial_x$ and the rotation field $-y\,\partial_x+x\,\partial_y$ <span class="why">$[\partial_x,-y\,\partial_x+x\,\partial_y]=\partial_y$. Translating then rotating differs from rotating then translating.</span></li>
+      <li>$x\,\partial_x$ and $\partial_x$ <span class="why">$[x\,\partial_x,\partial_x]=-\partial_x$. Scaling and translating do not commute.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Find the flow of $X=x^2\,\partial_x$ on the real line and show that it is not complete.</p>
+    <div class="hint"><p>Solve $\dot x=x^2$ with $x(0)=x_0$ by separating variables.</p></div>
+    <div class="answer"><p>$\dd x/x^2=\dd t$ gives $-1/x=t-1/x_0$, so $\phi_t(x_0)=x_0/(1-tx_0)$. For $x_0&gt;0$ the solution reaches infinity at the finite time $t=1/x_0$, so $\phi_t$ is not defined on the whole line for any $t\ne0$. The group law $\phi_s\circ\phi_t=\phi_{s+t}$ still holds wherever both sides are defined.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="0" data-tol="0.001" data-tol-mode="abs">
+    <p class="stem">What is the divergence of the rotation field $X=-y\,\partial_x+x\,\partial_y$?</p>
+    <div class="why"><p>$\partial_x(-y)+\partial_y(x)=0$. Rotations preserve area, and the patch in the figure keeps its shape as well, because this field is also a Killing field of the Euclidean metric.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">A covariant derivative $\nabla_vT$ can be taken along a single vector $v$ at a point. Why can the Lie derivative not?</p>
+    <div class="answer"><p>The Lie derivative compares $T$ at $p$ with $T$ at nearby points brought back by the flow, and the bringing back uses the derivative of the flow map, which depends on how $X$ varies around $p$. Two fields that agree at $p$ but differ nearby turn and stretch frames differently, and give different Lie derivatives: $\mathcal L_{fX}Y=f\,\mathcal L_XY-Y(f)X$ shows the dependence on the derivative of $f$. A connection supplies a rule for transporting frames that does not depend on the field, which is why $\nabla$ is tensorial in the direction and $\mathcal L$ is not.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">A vector field $X$ satisfies $\mathcal L_Xg=0$ for a metric $g$. Its flow</p>
+    <ul>
+      <li data-correct>consists of isometries: it preserves lengths and angles. <span class="why">$\mathcal L_Xg=0$ integrates to $\phi_t^*g=g$. Such a field is a Killing vector field.</span></li>
+      <li>preserves volume but may change lengths. <span class="why">That is the weaker condition $\mathrm{div}X=0$, the vanishing of the trace of $\mathcal L_Xg$.</span></li>
+      <li>is trivial. <span class="why">Rotations of the plane have $\mathcal L_Xg=0$ and are not trivial.</span></li>
+      <li>follows geodesics. <span class="why">Integral curves of a Killing field need not be geodesics; circles of rotation in the plane are not.</span></li>
+    </ul>
+  </div>
+</div>

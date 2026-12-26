@@ -1,0 +1,284 @@
+<p class="woven"><span class="lab">Woven from</span> <cite data-k="srednicki" data-p="63">ch. 7</cite>, <cite data-k="osborn" data-p="9">§1.2</cite>, <cite data-k="grosche" data-p="36">III.2</cite>, <cite data-k="mackenzie" data-p="8">§2.2</cite>, <cite data-k="dunne" data-p="4">§3</cite> and <cite data-k="etingof" data-p="113">§6.6</cite>. Each takes a different road to the same formulas; every road is kept here, in one notation.</p>
+
+<section>
+<h2>The classical path and its action</h2>
+<p>The oscillator has $L=\tfrac12 m\dot x^2-\tfrac12 m\omega^2x^2$, and its amplitude to go from $x_a$ at time $0$ to $x_b$ at time $T$ is the <a href="#paths">sum over histories</a>
+$$K_\omega(x_b,T;x_a,0)=\int_{x(0)=x_a}^{x(T)=x_b}\D x\;\ee^{\ii S[x]/\hbar},\qquad S[x]=\int_0^T\dd t\,\Big[\tfrac12 m\dot x^2-\tfrac12 m\omega^2x^2\Big].$$
+All the sources begin in the same place: with the one path that classical mechanics would choose.</p>
+<div class="stmt def" data-name="the classical path" data-id="xcl">
+<p>The classical path is the solution of $\ddot x=-\omega^2x$ with $x(0)=x_a$ and $x(T)=x_b$,
+$$x_{\rm cl}(t)=\frac{x_a\sin\omega(T-t)+x_b\sin\omega t}{\sin\omega T}.$$
+It exists and is unique whenever $\sin\omega T\neq0$.</p>
+</div>
+<div class="stmt res" data-name="its action" data-id="scl">
+<p>On the classical path the action is
+$$S_{\rm cl}=\frac{m\omega}{2\sin\omega T}\Big[(x_a^2+x_b^2)\cos\omega T-2x_ax_b\Big].$$</p>
+</div>
+<ol class="steps">
+<li><p>Integrate the kinetic term by parts, for any path:</p>
+$$S[x]=\frac m2\Big[x\dot x\Big]_0^T-\frac m2\int_0^T\dd t\;x\,\big(\ddot x+\omega^2x\big).$$</li>
+<li><p>On a solution of the equation of motion the integral vanishes, so the action is a boundary term:</p>
+$$S_{\rm cl}=\frac m2\Big[x_b\,\dot x_{\rm cl}(T)-x_a\,\dot x_{\rm cl}(0)\Big].$$</li>
+<li><p>Read the two velocities off the classical path:</p>
+$$\dot x_{\rm cl}(T)=\frac{\omega\,(x_b\cos\omega T-x_a)}{\sin\omega T},\qquad \dot x_{\rm cl}(0)=\frac{\omega\,(x_b-x_a\cos\omega T)}{\sin\omega T}.$$</li>
+<li><p>Put them in. As a check, let $\omega\to0$: then $\sin\omega T\to\omega T$, $\cos\omega T\to1$, and</p>
+$$S_{\rm cl}\;\longrightarrow\;\frac{m\,(x_b-x_a)^2}{2T},$$
+<p>the action of the free particle's straight line.</p></li>
+</ol>
+<p class="src"><span class="lab">Sources</span> <cite data-k="osborn" data-p="9">eqs. (1.40)–(1.48)</cite>, which carries out all four steps; <cite data-k="mackenzie" data-p="8">§2.2.2</cite> and <cite data-k="grosche" data-p="36">III.2, eq. (2.13)</cite> state the result.</p>
+</section>
+
+<section>
+<h2>Splitting off the fluctuation</h2>
+<p>Write every path in the sum as the classical one plus a deviation,
+$$x(t)=x_{\rm cl}(t)+y(t),\qquad y(0)=y(T)=0 .$$
+The deviation $y$ is a path that starts and ends at zero. Summing over all $x$ from $x_a$ to $x_b$ is the same as summing over all such $y$.</p>
+<div class="stmt res" data-name="the action splits exactly" data-id="split">
+<p>For the oscillator,
+$$S[x_{\rm cl}+y]=S_{\rm cl}+S[y],\qquad S[y]=\int_0^T\dd t\,\Big[\tfrac12 m\dot y^2-\tfrac12 m\omega^2y^2\Big],$$
+with no cross term and no remainder.</p>
+</div>
+<ol class="steps">
+<li><p>Expand. Because $S$ is quadratic, the expansion stops at second order:</p>
+$$S[x_{\rm cl}+y]=S_{\rm cl}+m\int_0^T\dd t\,\big(\dot x_{\rm cl}\dot y-\omega^2x_{\rm cl}\,y\big)+S[y].$$</li>
+<li><p>Integrate the cross term by parts. The boundary term vanishes because $y$ does at both ends, and what is left is the equation of motion:</p>
+$$m\int_0^T\dd t\,\big(\dot x_{\rm cl}\dot y-\omega^2x_{\rm cl}\,y\big)=m\Big[\dot x_{\rm cl}\,y\Big]_0^T-m\int_0^T\dd t\;y\,\big(\ddot x_{\rm cl}+\omega^2x_{\rm cl}\big)=0 .$$</li>
+<li><p>Change variables in the sliced integral. At each time $t_k$ the new variable is $y_k=x_k-x_{\rm cl}(t_k)$, a shift by a fixed number, so $\prod_k\dd x_k=\prod_k\dd y_k$ and the measure is unchanged.</p></li>
+</ol>
+<div class="stmt res" data-name="the kernel factorises" data-id="factor">
+<p>The kernel is the classical phase times a factor that knows nothing of the endpoints:
+$$K_\omega(x_b,T;x_a,0)=\ee^{\ii S_{\rm cl}/\hbar}\,F_\omega(T),\qquad F_\omega(T)=\int_{y(0)=0}^{y(T)=0}\D y\;\ee^{\ii S[y]/\hbar}.$$</p>
+</div>
+<p>The factor $F_\omega(T)$ is itself a kernel, the amplitude to leave the origin and return to it: $F_\omega(T)=K_\omega(0,T;0,0)$. All dependence on $x_a$ and $x_b$ sits in $S_{\rm cl}$. The same split holds for any Lagrangian quadratic in $x$ and $\dot x$, with coefficients that may depend on time.</p>
+<p class="src"><span class="lab">Sources</span> <cite data-k="mackenzie" data-p="8">eq. (16)</cite>, with the remark that the Jacobian is one; <cite data-k="osborn" data-p="9">eqs. (1.49)–(1.52)</cite>; <cite data-k="grosche" data-p="36">III.2, eq. (2.6)</cite> for the general quadratic Lagrangian.</p>
+</section>
+
+<section>
+<h2>The fluctuation factor, mode by mode</h2>
+<p>What is left is a Gaussian integral over loops $y$. The first way to do it diagonalises the action.</p>
+<ol class="steps">
+<li><p>Expand the loop in sines, which vanish at both ends:</p>
+$$y(t)=\sum_{n=1}^\infty a_n\sin\frac{n\pi t}{T}.$$</li>
+<li><p>The sines are orthogonal on $[0,T]$, each with $\int_0^T\sin^2=T/2$, and so are their derivatives. The action becomes a sum of squares:</p>
+$$S[y]=\frac{mT}{4}\sum_{n=1}^\infty a_n^2\Big(\frac{n^2\pi^2}{T^2}-\omega^2\Big).$$</li>
+<li><p>The coefficients $a_n$ are linear in the slice values $y_k$, so the measure changes by a constant: $\D y=J\prod_n\dd a_n$. The constant $J$ depends on $T$ and on how the limit is taken. It does not depend on $\omega$.</p></li>
+<li><p>Each mode is now a Fresnel integral, $\int\dd a\,\ee^{\ii\lambda a^2/\hbar}=\sqrt{\ii\pi\hbar/\lambda}$:</p>
+$$F_\omega(T)=J\prod_{n=1}^\infty\sqrt{\frac{4\pi\ii\hbar}{mT}}\;\Big(\frac{n^2\pi^2}{T^2}-\omega^2\Big)^{-1/2}.$$</li>
+<li><p>Neither $J$ nor the product has a limit alone. Their ratio to the same expression at $\omega=0$ does:</p>
+$$\frac{F_\omega(T)}{F_0(T)}=\prod_{n=1}^\infty\Big(1-\frac{\omega^2T^2}{n^2\pi^2}\Big)^{-1/2}.$$</li>
+<li><p>This is Euler's product for the sine, taken at $z=\omega T$:</p>
+$$\frac{\sin z}{z}=\prod_{n=1}^\infty\Big(1-\frac{z^2}{n^2\pi^2}\Big)\qquad\Longrightarrow\qquad\frac{F_\omega(T)}{F_0(T)}=\Big(\frac{\omega T}{\sin\omega T}\Big)^{1/2}.$$</li>
+<li><p>The case $\omega=0$ is the free particle, whose kernel from the origin to the origin is already known from <a href="#paths">the first page</a>: $F_0(T)=\sqrt{m/2\pi\ii\hbar T}$.</p></li>
+</ol>
+<div class="stmt res" data-name="the fluctuation factor" data-id="fluct">
+<p>For $0\lt\omega T\lt\pi$,
+$$F_\omega(T)=\sqrt{\frac{m\omega}{2\pi\ii\hbar\sin\omega T}}\,.$$</p>
+</div>
+<p>The unknown normalisation $J$ was never computed. It cancelled against a problem already solved. This is how every determinant of an operator is handled further along the map: as a ratio to a reference whose answer is known.</p>
+<figure class="sim" data-sim="osc-fan" data-opts='{"wT":2.2,"modes":24}'>
+<figcaption>Two computations of one number. Left: classical paths leaving $x_a$ with different velocities, drawn up to the time $T$; the dashed curve is $f(t)=\sin\omega t/\omega$, the separation of two neighbouring paths per unit difference in velocity. Right: the factors $1-\omega^2T^2/n^2\pi^2$ of Euler's product and their running product, which settles on $\sin\omega T/\omega T=f(T)/T$. Slide $\omega T$ through $\pi$: the paths refocus, $f(T)$ passes through zero, and the first factor of the product turns negative.</figcaption>
+</figure>
+<p class="src"><span class="lab">Sources</span> <cite data-k="osborn" data-p="9">eqs. (1.53)–(1.61)</cite> is this calculation, product formula included; <cite data-k="mackenzie" data-p="8">§2.2.2</cite> names it as one of two routes and leaves it to the reader.</p>
+</section>
+
+<section>
+<h2>The same factor from one differential equation</h2>
+<p>The second way never finds an eigenvalue. Go back to the time-sliced integral over the $N-1$ interior points $y_1,\dots,y_{N-1}$, with step $\varepsilon=T/N$. Its exponent is a quadratic form,
+$$\frac{\ii}{\hbar}\sum_{k=0}^{N-1}\varepsilon\Big[\frac m2\Big(\frac{y_{k+1}-y_k}{\varepsilon}\Big)^2-\frac m2\omega^2y_k^2\Big]=\frac{\ii m}{2\hbar\varepsilon}\;y^{\mathsf T}B_N\,y,$$
+where $B_N$ is the tridiagonal matrix with $2-\varepsilon^2\omega^2$ on the diagonal and $-1$ beside it. One Gaussian integral over all the $y_k$, multiplied by the $N$ slice normalisations $(m/2\pi\ii\hbar\varepsilon)^{1/2}$, gives
+$$F_\omega(T)=\lim_{N\to\infty}\sqrt{\frac{m}{2\pi\ii\hbar\;\varepsilon\det B_N}}\,.$$
+Everything now rests on the number $\varepsilon\det B_N$.</p>
+<ol class="steps">
+<li><p>Let $D_k$ be the determinant of the upper-left $k\times k$ block. Expanding along the last row gives a three-term recursion:</p>
+$$D_k=(2-\varepsilon^2\omega^2)\,D_{k-1}-D_{k-2},\qquad D_0=1,\quad D_{-1}=0 .$$</li>
+<li><p>Rearranged, it is a second difference:</p>
+$$\frac{D_k-2D_{k-1}+D_{k-2}}{\varepsilon^2}=-\omega^2D_{k-1}.$$</li>
+<li><p>Set $f(k\varepsilon)=\varepsilon D_{k-1}$. Then $f(0)=0$, $f(\varepsilon)=\varepsilon$, and as $\varepsilon\to0$ the recursion becomes a differential equation with initial conditions.</p></li>
+</ol>
+<div class="stmt res" data-name="Gel'fand and Yaglom" data-id="gy">
+<p>Let $f$ solve the initial-value problem
+$$\ddot f(t)+\omega^2f(t)=0,\qquad f(0)=0,\quad\dot f(0)=1 .$$
+Then $\varepsilon\det B_N\to f(T)$ and
+$$F_\omega(T)=\sqrt{\frac{m}{2\pi\ii\hbar\,f(T)}}\,.$$
+The same holds when $\omega$ depends on time.</p>
+</div>
+<p>For constant $\omega$ the solution is $f(t)=\sin\omega t/\omega$, and the result of the mode sum comes back at once. For $\omega=0$ it is $f(t)=t$, the free particle. The function $f$ has a meaning of its own: two classical paths that leave the same point with velocities differing by $\delta v$ are a distance $f(t)\,\delta v$ apart at time $t$. The amplitude is large where neighbouring classical paths stay close.</p>
+<p>Stated for operators, the theorem compares two determinants without computing either spectrum.</p>
+<div class="stmt res" data-name="a ratio of determinants" data-id="detratio">
+<p>On the interval $[0,L]$ with functions vanishing at both ends,
+$$\frac{\det\big[-\dfrac{\dd^2}{\dd x^2}+V(x)\big]}{\det\big[-\dfrac{\dd^2}{\dd x^2}\big]}=\frac{\phi(L)}{\phi_0(L)},$$
+where $-\phi''+V\phi=0$ with $\phi(0)=0$, $\phi'(0)=1$, and $\phi_0(x)=x$ is the same for $V=0$.</p>
+</div>
+<div class="stmt ex" data-name="a constant potential, both ways" data-id="helm">
+<p>Take $V=\mu^2$. The eigenvalues of $-\dd^2/\dd x^2$ on $[0,L]$ are $n^2\pi^2/L^2$, so the ratio is
+$$\prod_{n=1}^\infty\Big(1+\frac{\mu^2L^2}{n^2\pi^2}\Big)=\frac{\sinh\mu L}{\mu L}.$$
+The initial-value problem gives $\phi(x)=\sinh(\mu x)/\mu$ and the same answer in one line. This is the oscillator in imaginary time: $\mu$ plays the part of $\omega$, and the sine has become a hyperbolic sine.</p>
+</div>
+<p class="src"><span class="lab">Sources</span> <cite data-k="grosche" data-p="36">III.2, eqs. (2.6)–(2.12)</cite> obtains $F$ from $f=\lim\varepsilon\det B$ and the differential equation, for time-dependent coefficients; <cite data-k="dunne" data-p="4">§3, eqs. (9)–(13)</cite> states the theorem for operators and works the constant potential both ways; <cite data-k="mackenzie" data-p="8">§2.2.2</cite> names the position-space route.</p>
+</section>
+
+<section>
+<h2>The kernel</h2>
+<div class="stmt res" data-name="the oscillator's kernel" data-id="kernel">
+<p>For $0\lt\omega T\lt\pi$,
+$$K_\omega(x_b,T;x_a,0)=\sqrt{\frac{m\omega}{2\pi\ii\hbar\sin\omega T}}\;\exp\Big\{\frac{\ii m\omega}{2\hbar\sin\omega T}\Big[(x_a^2+x_b^2)\cos\omega T-2x_ax_b\Big]\Big\}.$$</p>
+</div>
+<p>It has two parts and only two: the phase of the classical path, and one determinant. Nothing else can appear, because the action is quadratic and the split of the second section was exact. As $\omega\to0$ both parts go over to the free particle's,
+$$K_0(x_b,T;x_a,0)=\sqrt{\frac{m}{2\pi\ii\hbar T}}\;\exp\Big[\frac{\ii m(x_b-x_a)^2}{2\hbar T}\Big].$$
+The prefactor is also what the general formula for a quadratic action gives: $-\del^2S_{\rm cl}/\del x_a\del x_b=m\omega/\sin\omega T$, in agreement with the Van Vleck form on <a href="#paths">the first page</a>.</p>
+<p class="src"><span class="lab">Sources</span> <cite data-k="mackenzie" data-p="8">eq. (17)</cite>; <cite data-k="osborn" data-p="9">eq. (1.62)</cite>; <cite data-k="grosche" data-p="36">III.2, eq. (2.14)</cite>.</p>
+</section>
+
+<section>
+<h2>What the kernel knows: the spectrum</h2>
+<p>For any Hamiltonian with discrete levels $E_n$ and eigenfunctions $\psi_n$, inserting a complete set of energy eigenstates into $\langle x_b|\ee^{-\ii HT/\hbar}|x_a\rangle$ gives
+$$K(x_b,T;x_a,0)=\sum_n\psi_n(x_b)\,\psi_n^*(x_a)\,\ee^{-\ii E_nT/\hbar}.$$
+The kernel just found must be this sum. Reading it backwards yields every level and every eigenfunction of the oscillator, with no differential equation solved.</p>
+<ol class="steps">
+<li><p>Go to <a href="#euclid">imaginary time</a>, $T=-\ii\tau$. The phases become decaying weights $\ee^{-E_n\tau/\hbar}$, and the kernel becomes</p>
+$$K_\omega(x_b,-\ii\tau;x_a,0)=\sqrt{\frac{m\omega}{2\pi\hbar\sinh\omega\tau}}\;\exp\Big\{-\frac{m\omega}{2\hbar\sinh\omega\tau}\Big[(x_a^2+x_b^2)\cosh\omega\tau-2x_ax_b\Big]\Big\}.$$</li>
+<li><p>Let $\tau\to\infty$. Only the lowest level survives in the sum. In the kernel, $\sinh\omega\tau$ and $\cosh\omega\tau$ both tend to $\tfrac12\ee^{\omega\tau}$:</p>
+$$K_\omega\;\longrightarrow\;\sqrt{\frac{m\omega}{\pi\hbar}}\;\ee^{-\omega\tau/2}\;\ee^{-m\omega(x_a^2+x_b^2)/2\hbar}.$$
+<p>Comparing with $\psi_0(x_b)\psi_0^*(x_a)\,\ee^{-E_0\tau/\hbar}$ gives the ground state: $E_0=\tfrac12\hbar\omega$ and $\psi_0(x)=(m\omega/\pi\hbar)^{1/4}\,\ee^{-m\omega x^2/2\hbar}$.</p></li>
+<li><p>Set $x_a=x_b=x$ and integrate over $x$. On the left this is $\sum_n\ee^{-E_n\tau/\hbar}$, the partition function at $\beta=\tau/\hbar$. On the right it is one Gaussian integral:</p>
+$$Z(\beta)=\int\dd x\;K_\omega(x,-\ii\hbar\beta;x,0)=\frac{1}{2\sinh(\beta\hbar\omega/2)}=\sum_{n=0}^\infty\ee^{-\beta\hbar\omega(n+\frac12)}.$$
+<p>The levels are $E_n=\hbar\omega(n+\tfrac12)$, each occurring once.</p></li>
+<li><p>For the eigenfunctions, use Mehler's formula for Hermite polynomials,</p>
+$$\sum_{n=0}^\infty\frac{H_n(\xi)H_n(\eta)}{2^n\,n!}\,z^n=\frac{1}{\sqrt{1-z^2}}\;\exp\Big[\frac{2\xi\eta z-(\xi^2+\eta^2)z^2}{1-z^2}\Big],$$
+<p>with $z=\ee^{-\omega\tau}$, $\xi=\sqrt{m\omega/\hbar}\,x_b$ and $\eta=\sqrt{m\omega/\hbar}\,x_a$. Multiplied by $\sqrt{m\omega/\pi\hbar}\;\ee^{-(\xi^2+\eta^2)/2}\,\ee^{-\omega\tau/2}$, its right side is exactly the kernel of step 1, and its left side is the sum over levels.</p></li>
+</ol>
+<div class="stmt res" data-name="levels and eigenfunctions" data-id="spectrum">
+<p>The oscillator has
+$$E_n=\hbar\omega\big(n+\tfrac12\big),\qquad \psi_n(x)=\Big(\frac{m\omega}{\pi\hbar}\Big)^{1/4}\frac{1}{\sqrt{2^n\,n!}}\;H_n\Big(\sqrt{\frac{m\omega}{\hbar}}\,x\Big)\,\ee^{-m\omega x^2/2\hbar},\qquad n=0,1,2,\dots$$</p>
+</div>
+<p>The third step is worth isolating. A trace sets the two ends of the path equal and integrates over where that is: the sum is over closed loops in imaginary time of circumference $\hbar\beta$. For the oscillator the sum over loops can be done, and it returns the partition function of statistical mechanics.</p>
+<p class="src"><span class="lab">Sources</span> <cite data-k="osborn" data-p="9">eqs. (1.63)–(1.66)</cite> for the sum over levels and the ground state at large imaginary time; <cite data-k="grosche" data-p="36">III.2, eqs. (2.15)–(2.18)</cite> for Mehler's formula and all the eigenfunctions; <cite data-k="mackenzie" data-p="25">§5, eqs. (30)–(32)</cite> and <cite data-k="etingof" data-p="113">§6.6 with Example 7.27</cite> for the trace as a sum over loops.</p>
+</section>
+
+<section>
+<h2>Past the first half period</h2>
+<p>The kernel above was stated for $0\lt\omega T\lt\pi$. At $\omega T=\pi$ its prefactor is infinite, and beyond it $\sin\omega T$ is negative and the square root needs a choice of sign. The classical paths show what happens. Every path that leaves $x_a$ at time $0$, whatever its velocity, is at $-x_a$ half a period later, and back at $x_a$ after a full period. The paths refocus.</p>
+<div class="stmt res" data-name="at and beyond the focal times" data-id="maslov">
+<p>At the focal times $T=n\pi/\omega$, $n=1,2,\dots$, the kernel is a delta function with a phase,
+$$K_\omega\Big(x_b,\frac{n\pi}{\omega};x_a,0\Big)=\ee^{-\ii\pi n/2}\;\delta\big(x_b-(-1)^nx_a\big).$$
+Between them, for $n\pi\lt\omega T\lt(n+1)\pi$,
+$$K_\omega(x_b,T;x_a,0)=\sqrt{\frac{m\omega}{2\pi\hbar\,|\sin\omega T|}}\;\ee^{-\ii\frac\pi2\left(\frac12+n\right)}\;\ee^{\ii S_{\rm cl}/\hbar}.$$</p>
+</div>
+<p>Each focal time costs a quarter turn of phase, $\ee^{-\ii\pi/2}$. The mode product shows where it comes from. The factor $1-\omega^2T^2/n^2\pi^2$ is positive until $\omega T$ reaches $n\pi$ and negative afterwards. A mode whose coefficient in the action has changed sign contributes a Fresnel integral with $\ee^{-\ii\pi/4}$ in place of $\ee^{+\ii\pi/4}$, a ratio of $\ee^{-\ii\pi/2}$. So the integer $n$ in the result counts the modes along which the classical path is no longer a minimum of the action but a maximum. That count is the Morse index named in the Geometry lens of <a href="#paths">the first page</a>, and the phase it produces is called the Maslov phase.</p>
+<p>The spectrum gives an independent check. After one full period every term of the sum over levels carries $\ee^{-\ii E_n(2\pi/\omega)/\hbar}=\ee^{-\ii\pi(2n+1)}=-1$, so the kernel must be $-\delta(x_b-x_a)$. The result above at $n=2$ says the same: $\ee^{-\ii\pi}\,\delta(x_b-x_a)$.</p>
+<p class="src"><span class="lab">Sources</span> <cite data-k="grosche" data-p="36">III.2, eqs. (2.19)–(2.21)</cite>, where the phase and the delta function are given. The other sources stop at the first half period.</p>
+</section>
+
+<section>
+<h2>Driving the oscillator: a source and the Green function</h2>
+<p>Add a force $f(t)$ that acts for a while and is then switched off: $L\to L+f(t)\,x$, which is $H\to H-f(t)\,x$. The reason to do so is that derivatives with respect to $f$ bring down factors of $x$ inside the path integral,
+$$\frac{\hbar}{\ii}\,\frac{\delta}{\delta f(t_1)}\int\D x\;\ee^{\frac{\ii}{\hbar}\int\dd t\,(L+fx)}=\int\D x\;x(t_1)\;\ee^{\frac{\ii}{\hbar}\int\dd t\,(L+fx)},$$
+and a factor of $x(t_1)$ inside the integral is the operator $\hat x(t_1)$ between the states at the ends, with several factors arranging themselves in order of time (<a href="#paths">the first page</a>, section 6). One amplitude as a functional of $f$ therefore holds every correlation function.</p>
+<div class="stmt def" data-name="the ground-state amplitude" data-id="vac">
+<p>$\langle0|0\rangle_f$ is the amplitude for the oscillator to begin in its ground state in the far past and to be found in its ground state in the far future, the source acting in between. It is normalised so that $\langle0|0\rangle_{f=0}=1$.</p>
+</div>
+<p>The ground state is selected without writing down its wavefunction. Replace $H$ by $(1-\ii\epsilon)H$ with $\epsilon$ small and positive. In $\ee^{-\ii(1-\ii\epsilon)Ht/\hbar}$ each level then carries an extra factor $\ee^{-\epsilon E_nt/\hbar}$, and over an infinite time every excited level is suppressed relative to the lowest. Any state at the ends that overlaps the ground state is projected onto it. In the Lagrangian the replacement reads $\tfrac12(1+\ii\epsilon)m\dot x^2-\tfrac12(1-\ii\epsilon)m\omega^2x^2$.</p>
+<ol class="steps">
+<li><p>Fourier transform in time, $\tilde x(E)=\int\dd t\,\ee^{\ii Et}x(t)$ and likewise for $f$. Absorbing positive constants into $\epsilon$, the action is</p>
+$$S=\frac12\int\frac{\dd E}{2\pi}\Big[\tilde x(E)\,m\big(E^2-\omega^2+\ii\epsilon\big)\,\tilde x(-E)+\tilde f(E)\tilde x(-E)+\tilde f(-E)\tilde x(E)\Big].$$</li>
+<li><p>Complete the square by shifting the integration variable, $\tilde x(E)\to\tilde x(E)-\dfrac{\tilde f(E)}{m(E^2-\omega^2+\ii\epsilon)}$. A shift leaves the measure unchanged, and</p>
+$$S=\frac12\int\frac{\dd E}{2\pi}\Big[\tilde x(E)\,m\big(E^2-\omega^2+\ii\epsilon\big)\,\tilde x(-E)+\frac{\tilde f(E)\tilde f(-E)}{m\,(-E^2+\omega^2-\ii\epsilon)}\Big].$$</li>
+<li><p>The integral over $\tilde x$ no longer involves $f$. It is $\langle0|0\rangle_{f=0}$, which is one.</p></li>
+</ol>
+<div class="stmt res" data-name="the driven oscillator" data-id="zf">
+<p>With $m$ and $\hbar$ kept,
+$$\langle0|0\rangle_f=\exp\Big[\frac{\ii}{2\hbar}\int\dd t\,\dd t'\;f(t)\,G(t-t')\,f(t')\Big],\qquad G(t)=\int\frac{\dd E}{2\pi}\,\frac{\ee^{-\ii Et}}{m\,(-E^2+\omega^2-\ii\epsilon)}=\frac{\ii}{2m\omega}\,\ee^{-\ii\omega|t|}.$$
+$G$ is a Green function of the oscillator's equation of motion: $m\big(\del_t^2+\omega^2\big)G(t)=\delta(t)$.</p>
+</div>
+<p>The equation of motion has many Green functions, differing by solutions of the free equation. The $\ii\epsilon$ that selected the ground state has also selected one of them. It moves the poles of the integrand to $E=\pm(\omega-\ii\epsilon)$, so that for $t\gt0$ the contour closes below and picks up $\ee^{-\ii\omega t}$, and for $t\lt0$ it closes above and picks up $\ee^{+\ii\omega t}$. The result depends on $|t|$ alone.</p>
+<div class="stmt res" data-name="correlation functions are sums over pairings" data-id="pairings">
+<p>Differentiating twice and setting $f=0$,
+$$\langle0|\,\T\,\hat x(t_1)\hat x(t_2)\,|0\rangle=\frac{\hbar}{\ii}\,G(t_1-t_2)=\frac{\hbar}{2m\omega}\,\ee^{-\ii\omega|t_1-t_2|}.$$
+Four derivatives give three terms, one for each way of pairing the four times,
+$$\langle0|\,\T\,\hat x_1\hat x_2\hat x_3\hat x_4\,|0\rangle=\Big(\frac{\hbar}{\ii}\Big)^2\Big[G_{12}G_{34}+G_{13}G_{24}+G_{14}G_{23}\Big],$$
+and in general the function of $2n$ times is $(\hbar/\ii)^n$ times the sum over all pairings of a product of $n$ factors of $G$. Functions of an odd number of times vanish.</p>
+</div>
+<p>The two-point function agrees with the operator calculation: with $\hat x(t)=\sqrt{\hbar/2m\omega}\,\big(a\,\ee^{-\ii\omega t}+a^\dagger\ee^{\ii\omega t}\big)$, only $a\,a^\dagger$ survives between ground states. The pairing rule is <a href="#gaussian">Wick's theorem</a>, met here for the first time; it is a property of every Gaussian integral.</p>
+<p>In imaginary time the same steps give a decaying exponential in place of the oscillating one, and on a circle of circumference $\hbar\beta$ the propagator is that exponential summed over all windings:
+$$G_{\rm E}(\tau)=\frac{\ee^{-\omega|\tau|}}{2m\omega},\qquad G_\beta(\tau)=\sum_{k=-\infty}^{\infty}G_{\rm E}(\tau-k\hbar\beta)=\frac{\cosh\omega\big(\tfrac12\hbar\beta-\tau\big)}{2m\omega\,\sinh\big(\tfrac12\hbar\beta\omega\big)}\quad(0\le\tau\le\hbar\beta).$$
+These are the objects that <a href="#euclid">Imaginary time</a> measures on a lattice and that <a href="#fields">Free fields</a> generalises, one oscillator for each wavelength.</p>
+<p class="src"><span class="lab">Sources</span> <cite data-k="srednicki" data-p="57">ch. 6, eqs. (6.14)–(6.21)</cite> for sources, functional derivatives and the projection onto the ground state; <cite data-k="srednicki" data-p="63">ch. 7, eqs. (7.1)–(7.18)</cite> for the calculation, written there with $m=1$ and $\hbar=1$; <cite data-k="etingof" data-p="108">§6.3, eq. (6.2)</cite> and <cite data-k="etingof" data-p="113">§6.6, eq. (6.4)</cite> for imaginary time and the circle.</p>
+</section>
+
+<section>
+<h2>The same things in each source</h2>
+<p>The sources use different letters for the same objects. This page keeps the notation of <a href="#paths">Sum over histories</a>.</p>
+<table class="gather">
+<thead><tr><th></th><th>Here</th><th>MacKenzie</th><th>Srednicki</th><th>Grosche</th><th>Etingof</th></tr></thead>
+<tbody>
+<tr><td>Start and end</td><td>$x_a$ at $0$, $x_b$ at $T$</td><td>$q$ at $0$, $q'$ at $T$</td><td>$q'$ at $t'$, $q''$ at $t''$</td><td>$x'$ at $t'$, $x''$ at $t''$</td><td></td></tr>
+<tr><td>Kernel</td><td>$K(x_b,T;x_a,0)$</td><td>$K(q',T;q,0)$</td><td>$\langle q'',t''|q',t'\rangle$</td><td>$K(x'',x';T)$</td><td></td></tr>
+<tr><td>Planck's constant</td><td>kept</td><td>$\hbar=1$</td><td>$\hbar=1$</td><td>kept</td><td>kept</td></tr>
+<tr><td>Fluctuation</td><td>$y(t)$</td><td>$y(t)$</td><td></td><td></td><td></td></tr>
+<tr><td>Frequency</td><td>$\omega$</td><td>$\omega$</td><td>$\omega$</td><td>$\omega$</td><td>$m$</td></tr>
+<tr><td>Source</td><td>$f(t)$</td><td></td><td>$f(t)$</td><td></td><td>$J$</td></tr>
+<tr><td>Green function</td><td>$G$, with $m$ kept</td><td></td><td>$G$, with $m=1$</td><td></td><td>$G$, imaginary time</td></tr>
+</tbody>
+</table>
+<p>Osborn writes the kernel $K(q,q';t)$ with $\hbar=1$ and calls the fluctuation $f$. Etingof's $m$ is a frequency: in field theory the oscillator's frequency becomes a particle's mass, and he names it for what it will become.</p>
+</section>
+
+<section>
+<h2>In one place</h2>
+<table class="gather">
+<thead><tr><th>What</th><th>Formula</th><th>Section</th></tr></thead>
+<tbody>
+<tr><td>Classical action</td><td>$S_{\rm cl}=\dfrac{m\omega}{2\sin\omega T}\big[(x_a^2+x_b^2)\cos\omega T-2x_ax_b\big]$</td><td>1</td></tr>
+<tr><td>Split</td><td>$K_\omega=\ee^{\ii S_{\rm cl}/\hbar}\,F_\omega(T)$</td><td>2</td></tr>
+<tr><td>Fluctuation factor</td><td>$F_\omega(T)=\sqrt{\dfrac{m\omega}{2\pi\ii\hbar\sin\omega T}}=\sqrt{\dfrac{m}{2\pi\ii\hbar f(T)}}$</td><td>3, 4</td></tr>
+<tr><td>Initial-value problem</td><td>$\ddot f+\omega^2f=0,\ f(0)=0,\ \dot f(0)=1$</td><td>4</td></tr>
+<tr><td>Past $n$ focal times</td><td>$\sqrt{\ii\sin\omega T}\ \to\ \sqrt{|\sin\omega T|}\;\ee^{\ii\frac\pi2(\frac12+n)}$</td><td>7</td></tr>
+<tr><td>Levels</td><td>$E_n=\hbar\omega(n+\tfrac12)$</td><td>6</td></tr>
+<tr><td>Partition function</td><td>$Z(\beta)=\dfrac{1}{2\sinh(\beta\hbar\omega/2)}$</td><td>6</td></tr>
+<tr><td>Driven oscillator</td><td>$\langle0|0\rangle_f=\exp\big[\tfrac{\ii}{2\hbar}\int\!\!\int f\,G\,f\big]$</td><td>8</td></tr>
+<tr><td>Green function</td><td>$G(t)=\dfrac{\ii}{2m\omega}\,\ee^{-\ii\omega|t|}$</td><td>8</td></tr>
+<tr><td>Two-point function</td><td>$\langle0|\T\hat x(t_1)\hat x(t_2)|0\rangle=\dfrac{\hbar}{2m\omega}\,\ee^{-\ii\omega|t_1-t_2|}$</td><td>8</td></tr>
+<tr><td>On a thermal circle</td><td>$G_\beta(\tau)=\dfrac{\cosh\omega(\frac12\hbar\beta-\tau)}{2m\omega\sinh(\frac12\hbar\beta\omega)}$</td><td>8</td></tr>
+</tbody>
+</table>
+</section>
+
+<section>
+<h2>What this leaves out</h2>
+<p>The oscillator is exact because its action is quadratic. For any other potential the split of section 2 leaves a remainder, and the classical phase times a determinant is only the first term of an expansion in $\hbar$: that is <a href="#classical-limit">Stationary phase and the classical limit</a>. The determinant route of section 4 meets a new difficulty when the operator has a zero eigenvalue, which is the situation in <a href="#instantons">Tunnelling and instantons</a>. The pairing rule belongs to Gaussian integrals in general and is developed in <a href="#gaussian">Gaussian integrals and Wick</a>. A field is one oscillator for each wavelength, and the Green function of section 8 becomes the propagator of <a href="#fields">Free fields</a>. The thermal circle is the subject of <a href="#euclid">Imaginary time</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="mc">
+    <p class="stem">Why can the fluctuation factor $F_\omega(T)$ not depend on $x_a$ or $x_b$?</p>
+    <ul>
+      <li data-correct>It is an integral over loops $y$ with $y(0)=y(T)=0$, and neither the measure nor $S[y]$ contains the endpoints. <span class="why">Right. The shift $x=x_{\rm cl}+y$ has unit Jacobian and the cross term in the action vanishes, so the endpoints survive only in $S_{\rm cl}$.</span></li>
+      <li>Because the endpoints are integrated over. <span class="why">They are held fixed. The $N-1$ interior points are integrated over.</span></li>
+      <li>Because $\hbar$ is small. <span class="why">Nothing here is an approximation. The split is exact for a quadratic action at any $\hbar$.</span></li>
+      <li>Because the classical path is a minimum of the action. <span class="why">It need not be. Past the first focal time it is not, and the factor is still independent of the endpoints.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="2" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">Predict, then check in the figure: at $\omega T=2.5\pi$, how many factors of Euler's product are negative?</p>
+    <div class="why"><p>The factor $1-\omega^2T^2/n^2\pi^2$ is negative when $n\lt\omega T/\pi=2.5$, so for $n=1$ and $n=2$. Two focal times have been passed, and the kernel's phase is $\ee^{-\ii\frac\pi2(\frac12+2)}$.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Carry out the trace of section 6: show that $\int\dd x\,K_\omega(x,-\ii\tau;x,0)=1/\big(2\sinh(\omega\tau/2)\big)$.</p>
+    <div class="hint"><p>With $x_a=x_b=x$ the exponent is $-\dfrac{m\omega}{\hbar}\,x^2\,\dfrac{\cosh\omega\tau-1}{\sinh\omega\tau}=-\dfrac{m\omega}{\hbar}\,x^2\tanh\dfrac{\omega\tau}{2}$.</p></div>
+    <div class="hint"><p>Use $\sinh\omega\tau\,\tanh\dfrac{\omega\tau}2=2\sinh^2\dfrac{\omega\tau}2$.</p></div>
+    <div class="answer"><p>The Gaussian integral gives $\sqrt{\pi\hbar/\big(m\omega\tanh\frac{\omega\tau}{2}\big)}$. Multiplying by the prefactor $\sqrt{m\omega/2\pi\hbar\sinh\omega\tau}$ leaves $\big(2\sinh\omega\tau\,\tanh\frac{\omega\tau}2\big)^{-1/2}=\big(4\sinh^2\frac{\omega\tau}2\big)^{-1/2}$. Expanding $1/(2\sinh u)=\ee^{-u}/(1-\ee^{-2u})$ as a geometric series with $u=\omega\tau/2$ gives $\sum_n\ee^{-\omega\tau(n+\frac12)}$.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Use the initial-value problem to find the kernel's prefactor for the inverted oscillator, $L=\tfrac12m\dot x^2+\tfrac12m\kappa^2x^2$. Does it have focal times?</p>
+    <div class="hint"><p>The equation is $\ddot f-\kappa^2f=0$ with $f(0)=0$, $\dot f(0)=1$.</p></div>
+    <div class="answer"><p>$f(t)=\sinh\kappa t/\kappa$, so $F(T)=\sqrt{m\kappa/2\pi\ii\hbar\sinh\kappa T}$. The function $f$ never returns to zero: neighbouring classical paths separate exponentially and never refocus, so there are no focal times and no extra phases. The amplitude to return to the origin decays like $\ee^{-\kappa T/2}$.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="3" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">In units of $(\hbar/2m\omega)^2$, what is $\langle0|\hat x^4|0\rangle$? Use the pairing rule at equal times.</p>
+    <div class="why"><p>At equal times each pair contributes $\hbar/2m\omega$, and four operators can be paired in three ways. So $\langle0|\hat x^4|0\rangle=3(\hbar/2m\omega)^2$, the fourth moment of a Gaussian of variance $\hbar/2m\omega$.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">In the mode-by-mode calculation the constant $J$ relating $\D y$ to $\prod_n\dd a_n$ was never found. Explain why that did not matter, and what was used instead.</p>
+    <div class="answer"><p>The change from slice values to sine coefficients is linear and has nothing to do with the potential, so $J$ is the same for every $\omega$. Dividing by the same expression at $\omega=0$ cancels it, together with the divergent parts of the product, and leaves Euler's convergent product. The absolute size was then fixed by the free particle's kernel from the origin to the origin, which had been computed directly from the time-sliced integral.</p></div>
+  </div>
+</div>

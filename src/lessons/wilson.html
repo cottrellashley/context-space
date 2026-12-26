@@ -1,0 +1,110 @@
+<section>
+<h2>Integrate out, then rescale</h2>
+<p>The <a href="#renormalization-idea">renormalization</a> pages treat the cutoff $\Lambda$ as scaffolding to be removed. Wilson took it seriously. Suppose the Euclidean field theory really has modes only up to $|k|=\Lambda$, because it lives on a lattice or because we only claim to describe it below that scale. If we only want correlation functions at momenta far below $\Lambda$, the modes near the cutoff are a nuisance. Wilson's proposal is to integrate them out, a thin shell at a time.</p>
+<p>Split the field into slow and fast parts, $\varphi=\varphi_\lt+\varphi_\gt$, where $\varphi_\lt$ has $|k|\lt\Lambda/b$ and $\varphi_\gt$ lives in the shell $\Lambda/b\lt|k|\lt\Lambda$, with $b\gt1$. Define a new action for the slow modes by doing the fast integral:
+$$\ee^{-S'_{\Lambda/b}[\varphi_\lt]}=\int\D\varphi_\gt\;\ee^{-S_\Lambda[\varphi_\lt+\varphi_\gt]} .$$
+Nothing has been approximated. The partition function is unchanged, and every correlation function of the slow modes is unchanged, because we have only performed some of the integrals in a different order. The price is that $S'$ contains every interaction the fast modes can induce among the slow ones.</p>
+<p>The new theory has cutoff $\Lambda/b$, so it looks like a different kind of object. Wilson's second step restores the cutoff by rescaling lengths and the field,
+$$x=b\,x',\quad k=k'/b,\quad \varphi_\lt(x)=b^{-\Delta_\varphi}\,\varphi'(x'),$$
+with $\Delta_\varphi$ chosen to keep the kinetic term $\tfrac12\int d^dx\,(\del\varphi)^2$ fixed. Counting powers gives $\Delta_\varphi=\tfrac{d-2}{2}$ (at an interacting fixed point it becomes $\tfrac{d-2+\eta}{2}$). After both steps we have an action $R_b[S]$ for a field with the same cutoff $\Lambda$ as before. The renormalization group is this map from actions to actions.</p>
+<figure>
+<svg class="diagram" viewBox="0 0 640 210" role="img" aria-label="Three discs in momentum space. The first has radius Lambda. In the second the outer shell between Lambda over b and Lambda is shaded and labelled as integrated out. In the third the inner disc has been stretched back to radius Lambda.">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <circle cx="100" cy="95" r="70"/>
+    <circle cx="320" cy="95" r="70"/><circle cx="320" cy="95" r="42"/>
+    <circle cx="540" cy="95" r="70"/>
+  </g>
+  <path d="M320 25 a70 70 0 1 0 0.01 0 Z M320 53 a42 42 0 1 1 -0.01 0 Z" fill-rule="evenodd" style="fill: var(--flow); opacity: 0.22"/>
+  <g stroke="currentColor" stroke-width="1.5" fill="none">
+    <path d="M100 95 L149 45"/><path d="M320 95 L349 65"/><path d="M540 95 L589 45"/>
+    <path d="M180 95 H232"/><path d="M226 89 L233 95 L226 101"/><path d="M402 95 H454"/><path d="M448 89 L455 95 L448 101"/>
+  </g>
+  <g fill="currentColor" font-size="14" text-anchor="middle" style="font-family: var(--f-ui)">
+    <text x="133" y="62">Λ</text><text x="347" y="85">Λ/b</text><text x="573" y="62">Λ</text>
+    <text x="100" y="190">modes with |k| &lt; Λ</text>
+    <text x="320" y="190">integrate out the shell</text>
+    <text x="540" y="190">rescale k → bk</text>
+    <text x="206" y="82" font-size="12">split</text><text x="428" y="82" font-size="12">stretch</text>
+  </g>
+</svg>
+<figcaption>One renormalization-group step in momentum space. The fast modes in the shaded shell are integrated out exactly; the slow disc is then stretched back to the original cutoff, which is the same as measuring lengths in units $b$ times larger.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Theory space</h2>
+<p>Write the action as a sum over every local operator allowed by the symmetries, $S=\sum_i g_i\int d^dx\,\mathcal O_i(x)$, with $\mathcal O_i$ running over $\varphi^2,\varphi^4,(\del\varphi)^2,\varphi^6,\varphi^2(\del\varphi)^2,\dots$ The couplings $\{g_i\}$, measured in units of the cutoff, are coordinates on the space of all such theories. The RG step is a map $g\mapsto g'=R_b(g)$ on that space, and for an infinitesimal step $b=\ee^{\delta l}$ it becomes a vector field,
+$$\frac{dg_i}{dl}=\beta_i(g).$$
+Here $l$ grows towards long distances, so this $\beta$ has the opposite sign to $\mu\,dg/d\mu$ on the <a href="#running">running couplings</a> page.</p>
+<p>Without interactions the shell integral only produces a constant, and the whole step is the rescaling. A term $g\int\varphi^n$ with $m$ derivatives then scales as $g'=b^{\,y}g$ with $y=d-n\Delta_\varphi-m$. Couplings with $y\gt0$ grow (relevant), those with $y\lt0$ shrink (irrelevant), and $y=0$ is marginal. In $d=4$ the mass term has $y=2$, $\varphi^4$ has $y=0$ and $\varphi^6$ has $y=-2$. This is <a href="#power-counting">power counting</a>, rederived as a statement about a flow.</p>
+<p>Interactions make the shell integral nontrivial. For $S=\int[\tfrac12(\del\varphi)^2+\tfrac12m^2\varphi^2+\tfrac{\lambda}{4!}\varphi^4]$, the first two terms of the cumulant expansion give
+$$\begin{aligned}\delta m^2&=\frac{\lambda}{2}\int_{\rm shell}\!\frac{d^dk}{(2\pi)^d}\,\frac{1}{k^2+m^2},\\ \delta\lambda&=-\frac{3\lambda^2}{2}\int_{\rm shell}\!\frac{d^dk}{(2\pi)^d}\,\frac{1}{(k^2+m^2)^2},\end{aligned}$$
+plus a $\varphi^6$ term from two vertices joined by a fast propagator, and derivative terms from the momentum dependence of the loops. In $d=4$, with $m=0$, the shell $\Lambda\ee^{-\delta l}\lt|k|\lt\Lambda$ gives $\delta\lambda=-\tfrac{3\lambda^2}{16\pi^2}\,\delta l$. Running towards the infrared weakens $\lambda$, which is the same statement as $\mu\,d\lambda/d\mu=3\lambda^2/16\pi^2$.</p>
+<details class="derivation"><summary>Derivation: Polchinski's exact equation</summary>
+<div class="d-body">
+<p>Use a smooth cutoff: the free part of the action is $\tfrac12\varphi\cdot C_\Lambda^{-1}\varphi$ with $C_\Lambda(p)=K(p^2/\Lambda^2)/p^2$, where $K\to1$ for $p\ll\Lambda$ and $K\to0$ for $p\gg\Lambda$. Call the rest $S_\Lambda$. The Gaussian measure with covariance $C_\Lambda$ factorizes into one with covariance $C_{\Lambda'}$ for the slow field and one with covariance $C_\Lambda-C_{\Lambda'}$ for the fast field. So the slow action is a Gaussian smearing,
+$$\ee^{-S_{\Lambda'}[\varphi]}=\int d\mu_{C_\Lambda-C_{\Lambda'}}(\chi)\;\ee^{-S_\Lambda[\varphi+\chi]} .$$
+Smearing with a Gaussian of covariance $G$ obeys the heat equation $\del_G f=\tfrac12\,\delta^2 f/\delta\varphi\,\delta\varphi$. Differentiating with respect to $\Lambda'$ and renaming,
+$$\begin{aligned}\Lambda\frac{\del S_\Lambda}{\del\Lambda}=\frac12\int &d^dx\,d^dy\;\Lambda\frac{\del C_\Lambda(x-y)}{\del\Lambda}\\ &\times\Big[\frac{\delta S_\Lambda}{\delta\varphi(x)}\frac{\delta S_\Lambda}{\delta\varphi(y)}\\ &\qquad-\frac{\delta^2S_\Lambda}{\delta\varphi(x)\,\delta\varphi(y)}\Big].\end{aligned}$$
+The first term joins two vertices with one fast propagator (a tree); the second closes a fast loop on one vertex. For $S=\tfrac{\lambda}{4!}\int\varphi^4$ the second term alone gives $\delta m^2=\tfrac{\lambda}{2}\,\delta C(0)$, the tadpole above.</p>
+</div>
+</details>
+</section>
+
+<section>
+<h2>A semigroup with fixed points</h2>
+<p>Two steps compose, $R_{b_1}\circ R_{b_2}=R_{b_1b_2}$, and $R_1$ is the identity. There is no inverse. Many different short-distance actions integrate to the same long-distance one, so the information is gone. The RG is a semigroup, and the flow runs one way.</p>
+<p>The correlation length makes this concrete. Measured in units of the cutoff, it obeys $\xi(g')=\xi(g)/b$ exactly, because the same physical length is now measured with a ruler $b$ times longer. A fixed point, $R_b(g^*)=g^*$, therefore has $\xi=0$ or $\xi=\infty$. The first kind are trivial: a magnet at infinite or at zero temperature, or a field of infinite mass. The second kind are scale-invariant theories, and they are critical points. Near one, the linearized flow has eigenvalues $b^{y_i}$; the relevant directions are what you must tune to reach the critical point, and the irrelevant ones are details that the flow forgets. That is the subject of <a href="#fixed-points">fixed points and universality</a>.</p>
+<p>You can watch all of this on a single coupling. For the 1D Ising model, $Z=\sum_{\{s\}}\exp(K\sum_is_is_{i+1})$, sum over every other spin. Each one sits between two survivors and contributes $\sum_{s_2=\pm1}\ee^{Ks_2(s_1+s_3)}=2\cosh K(s_1+s_3)$, which equals $A\,\ee^{K's_1s_3}$ with
+$$K'=\tfrac12\ln\cosh 2K,\quad\text{or}\quad \tanh K'=\tanh^2K .$$
+The map is exact. Its only fixed points are $K=0$ and $K=\infty$, and every finite $K$ flows to $0$, so the 1D chain has no phase transition at any nonzero temperature. In two dimensions decimation generates longer-range and four-spin couplings at once. Migdal and Kadanoff close the map by hand. They move the bonds that would be lost onto the ones that remain, which multiplies $K$ by $2^{d-1}$, and then decimate along a line. With $b=2$ that gives $K'=\tfrac12\ln\cosh(2^dK)$, exact on a hierarchical lattice and approximate on the square one.</p>
+<figure class="sim" data-sim="decimation" data-opts='{"model":"mk2"}'>
+<figcaption>Left: the map $K\mapsto K'$ (blue), the diagonal and the orbit of $K_0$ (amber), with the flow drawn on the $K$ axis underneath. Right: the correlation length $\xi(K)$; every step lands exactly a factor 2 lower. In $d=2$ the map has an unstable fixed point at $K^*=0.3047$; start near it and the orbit lingers before leaving, which is how $\xi$ becomes large. Switch to the 1D chain and every orbit drains to $K=0$.</figcaption>
+</figure>
+<p>The readout gives $K^*=0.3047$ against Onsager's $0.4407$, and the slope $\lambda=R'(K^*)=1.679$. A deviation $\delta K$ grows by $\lambda$ per step while $\xi$ falls by $2$, so $\xi\propto|\delta K|^{-\nu}$ with $\nu=\ln2/\ln\lambda=1.34$; the exact value is $1$. The approximation is crude, but the mechanism is the real one: an exponent is a ratio of logarithms of eigenvalues.</p>
+</section>
+
+<section>
+<h2>Why low-energy physics looks renormalizable</h2>
+<p>Polchinski turned this picture into a proof. Start at a cutoff $\Lambda_0$ with any action at all, irrelevant couplings included, each of order one in units of $\Lambda_0$. Run down to $\Lambda\ll\Lambda_0$. The irrelevant directions contract like $(\Lambda/\Lambda_0)^{|y_i|}$, so the trajectories converge onto a submanifold whose dimension is the number of relevant and marginal couplings. Two bare theories that agree on those few numbers at the scale $\Lambda$ disagree elsewhere only by powers of $\Lambda/\Lambda_0$.</p>
+<p>So renormalizability is a property that any theory acquires after flowing a long way. The handful of measured couplings on the <a href="#renormalization-idea">renormalization</a> pages are coordinates on that submanifold. The non-renormalizable interactions have not disappeared; they are suppressed by powers of the energy over the cutoff, which is the starting point of <a href="#eft">effective field theory</a>.</p>
+</section>
+
+<aside class="lens">
+<p>Treat theory space as an infinite-dimensional manifold $\mathcal T$ and $\beta$ as a vector field on it whose flow $\phi_l$, for $l\ge0$, is the RG. As in Schuller's lecture 18, the flow is built from integral curves of the field; here only the forward half of the one-parameter group exists, because $\phi_l$ is not invertible, just as heat flow cannot be run backwards. Polchinski's equation is literally a heat equation on field space. A zero $g^*$ of $\beta$ has a linearization $A=\del\beta/\del g|_{g^*}$, and $d\phi_l(g^*)=\ee^{lA}$. Under a change of coordinates on $\mathcal T$, such as a field redefinition, $A$ changes by conjugation, so its eigenvalues $y_i$ do not change. That is why critical exponents are universal numbers while most coefficients of a $\beta$-function depend on the scheme. The stable and unstable manifolds of $g^*$ carry the rest of the story.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>We never computed a flow on the whole of $\mathcal T$; nobody can. Real calculations project it onto a few coordinates: the $\epsilon$-expansion near four dimensions, truncations of Polchinski's equation, or a real-space map like the one above. The next page applies the idea where Kadanoff first drew it, to <a href="#block-spins">block spins</a> on the 2D Ising model, and then <a href="#fixed-points">fixed points</a> turn exponents into eigenvalues. The global shape of the flow is the subject of <a href="#theory-space">the geometry of theory space</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="0.6625" data-tol="0.005">
+    <p class="stem">For the 1D Ising chain, decimate once starting from $K=1$. What is $K'$? Give three decimals.</p>
+    <div class="why"><p>$K'=\tfrac12\ln\cosh2=\tfrac12\ln3.7622=0.6625$. Check: $\tanh0.6625=0.5800=\tanh^21$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Why is the renormalization group a semigroup rather than a group?</p>
+    <ul>
+      <li data-correct>Integrating out modes maps many different actions to the same coarse-grained action, so the step cannot be undone. <span class="why">Information about short distances is averaged away; there is no map back.</span></li>
+      <li>Because $b$ must be an integer. <span class="why">Momentum-shell steps allow any real $b\gt1$; the obstruction is information loss, not discreteness.</span></li>
+      <li>Because the fixed points are unstable. <span class="why">Stability of fixed points says nothing about invertibility of the map.</span></li>
+      <li>Because $R_{b_1}\circ R_{b_2}\neq R_{b_1b_2}$. <span class="why">Composition does hold; it is the inverse that is missing.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="9" data-tol="1" data-tol-mode="abs">
+    <p class="stem">Predict, then check in the simulation: with Migdal–Kadanoff in $d=2$, start at $K_0=K^*+0.001$. After how many steps does $K_n$ first exceed $K^*+0.1$?</p>
+    <div class="why"><p>Near $K^*$ the deviation grows by $\lambda=1.679$ per step, so you need $\lambda^n\approx100$, or $n\approx\ln100/\ln1.679\approx8.9$. Iterating the full map gives 9. Starting ten times closer adds $\ln10/\ln\lambda\approx4.5$ steps, which is the mechanism behind $\xi\propto|K-K^*|^{-\nu}$.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Show that one decimation of the 1D chain halves the correlation length exactly.</p>
+    <div class="hint"><p>On an infinite chain, $\vev{s_0s_r}=(\tanh K)^r$: expand $\ee^{Ks_is_{i+1}}=\cosh K\,(1+s_is_{i+1}\tanh K)$ and keep the only product that survives the sum over spins.</p></div>
+    <div class="hint"><p>So $\xi=-1/\ln\tanh K$ in units of the lattice spacing. Use $\tanh K'=\tanh^2K$.</p></div>
+    <div class="answer"><p>$\ln\tanh K'=2\ln\tanh K$, so $\xi(K')=-1/\ln\tanh K'=\tfrac12\xi(K)$. The physical length is unchanged; the new lattice spacing is twice the old one. At $K=1$ this gives $\xi=3.67$ before and $1.84$ after.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Polchinski's argument says low-energy physics is described by a few couplings even if the bare action contains every operator. In your own words, why?</p>
+    <div class="answer"><p>Under the flow towards low energy, irrelevant couplings shrink like $(\Lambda/\Lambda_0)^{|y|}$ relative to the cutoff. Trajectories from very different bare actions converge onto a finite-dimensional submanifold labelled by the relevant and marginal couplings. Once you fix those few numbers by measurement, the remaining dependence on the bare action is suppressed by powers of the energy over the original cutoff. Renormalizability is therefore an emergent property of long-distance physics, and the leftover powers are the corrections an effective field theory keeps track of.</p></div>
+  </div>
+</div>

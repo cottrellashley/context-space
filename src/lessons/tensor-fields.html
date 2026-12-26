@@ -1,0 +1,115 @@
+<section>
+<h2>From one point to every point</h2>
+<p>A wind map puts a velocity at every point of the atmosphere. A metric puts at every point a rule that takes two velocities and returns a number. The electromagnetic field strength takes two directions and returns the flux through the little parallelogram they span. Each is a <em>field</em> of multilinear objects, and making that precise takes two steps: multilinear algebra on a single tangent space, and then a way to say that the object varies smoothly from point to point. The second step produces the tangent bundle, the first example of the structure this whole plate is heading towards.</p>
+<p>This page follows Schuller's Lectures 8, 10 and 11 and Nakahara's §5.2 and §9.1. It needs <a href="#tangent-vectors">Tangent vectors</a>: the spaces $T_pM$ and $T^*_pM$, their chart bases, and how components change.</p>
+</section>
+
+<section>
+<h2>Tensors at a point</h2>
+<p>Let $V$ be a real vector space of dimension $n$ (soon $V=T_pM$) and $V^*$ its dual.</p>
+<p><strong>Definition</strong> (Schuller, Lecture 8). An $(r,s)$-<em>tensor</em> on $V$ is a multilinear map
+$$T:\underbrace{V^*\times\dots\times V^*}_{r}\times\underbrace{V\times\dots\times V}_{s}\to\R.$$
+The $(r,s)$-tensors form a vector space $T^r_sV$ of dimension $n^{r+s}$.</p>
+<p>A $(0,1)$-tensor is a covector. A $(1,0)$-tensor eats a covector, and since $V^{**}\cong V$ in finite dimensions it is a vector. A $(0,2)$-tensor is a bilinear form, such as an inner product. A $(1,1)$-tensor is the same thing as a linear map $A:V\to V$, through $T(\omega,v)=\omega(Av)$. The <em>tensor product</em> of two tensors feeds each its own arguments and multiplies the results, $(T\otimes S)(\omega,\eta,v)=T(\omega,v)\,S(\eta)$, and it is not commutative.</p>
+<p>Given a basis $e_i$ of $V$ with dual basis $\epsilon^i$, the <em>components</em> of $T$ are its values on basis elements,
+$$T^{i_1\dots i_r}{}_{j_1\dots j_s}=T(\epsilon^{i_1},\dots,\epsilon^{i_r},e_{j_1},\dots,e_{j_s}),\qquad T=T^{i_1\dots i_r}{}_{j_1\dots j_s}\;e_{i_1}\otimes\dots\otimes e_{i_r}\otimes\epsilon^{j_1}\otimes\dots\otimes\epsilon^{j_s}.$$
+With $V=T_pM$ and the chart bases $\partial/\partial x^i$, $\dd x^i$, multilinearity and the rules for vectors and covectors give the transformation law at once: one Jacobian $\partial y/\partial x$ for each upper index and one inverse Jacobian $\partial x/\partial y$ for each lower one. For a $(1,1)$-tensor,
+$$T'^{\,a}{}_{b}=\frac{\partial y^a}{\partial x^i}\frac{\partial x^j}{\partial y^b}\,T^i{}_j.$$
+Summing an upper against a lower index, a <em>contraction</em>, removes one of each and is basis-independent: the trace $T^i{}_i$ of a linear map is the simplest case.</p>
+</section>
+
+<section>
+<h2>The tangent bundle</h2>
+<p>To let the point vary, collect all tangent spaces into one set,
+$$TM=\bigsqcup_{p\in M}T_pM,\qquad\pi:TM\to M,\quad\pi(v)=p\ \text{ for }v\in T_pM.$$
+<strong>Theorem</strong> (Schuller, Lecture 10; Nakahara §9.1). $TM$ is a smooth manifold of dimension $2n$, and $\pi$ is smooth.</p>
+<p>The charts come from those of $M$. Over a chart domain $U$ with coordinates $x^i$, a tangent vector $v$ at $p\in U$ is labelled by $2n$ numbers, the coordinates of its base point and its components:
+$$\xi(v)=\big(x^1(p),\dots,x^n(p),\ \dd x^1(v),\dots,\dd x^n(v)\big)\in\R^{2n}.$$
+On an overlap the base coordinates change by the transition map of $M$ and the components by its Jacobian, $(x,v)\mapsto\big(y(x),\ \tfrac{\partial y}{\partial x}(x)\,v\big)$, which is smooth. So the smooth atlas of $M$ induces one on $TM$.</p>
+<p>The set $\pi^{-1}(p)=T_pM$ is the <em>fibre</em> over $p$. Over one chart, $TM$ looks like a product $U\times\R^n$. Globally it need not be a product, and the Jacobians $\partial y/\partial x$, which take values in $GL(n,\R)$, record how the product pieces are glued. That description, local products glued by a group, is the definition of a <a href="#fibre-bundles">fibre bundle</a>.</p>
+<p><strong>Definition.</strong> A <em>vector field</em> is a smooth map $X:M\to TM$ with $\pi\circ X={\rm id}_M$, that is, a smooth choice of one vector in each fibre. Such a map is called a <em>section</em>, and the set of them is written $\Gamma(TM)$.</p>
+<p>Smoothness of $X$ is the same as smoothness of its components $X^i$ in every chart, and the same as the statement that $Xf:p\mapsto X_p(f)$ is a smooth function for every smooth $f$. In the last form a vector field is a derivation of the algebra of functions: $X(fg)=X(f)\,g+f\,X(g)$.</p>
+</section>
+
+<section>
+<h2>Fields form a module</h2>
+<p>Vector fields can be added, and multiplied by real numbers. They can also be multiplied by <em>functions</em>, pointwise: $(fX)_p=f(p)X_p$. So $\Gamma(TM)$ is a module over the ring $C^\infty(M)$, and this is the structure that matters, because a ring is not a field: a function that vanishes somewhere has no inverse.</p>
+<p>The consequence is that a module need not have a basis (Schuller, Lecture 11). Over a chart domain $U$ there is one: every field is $X=X^i\,\partial/\partial x^i$ with unique smooth coefficients, so $\Gamma(TU)$ is free of rank $n$. Globally a basis would be $n$ vector fields that are linearly independent at every point, a <em>global frame</em>, and there may be none.</p>
+<p><strong>Theorem</strong> (hairy ball). Every smooth vector field on $S^2$ vanishes somewhere.</p>
+<p>So on the sphere not even one member of a would-be basis exists, and $\Gamma(TS^2)$ is not a free module. A manifold that does admit a global frame is called <em>parallelizable</em>. $\R^n$, the circle, the torus and every Lie group are. Among the spheres only $S^1$, $S^3$ and $S^7$ are. Parallelizable is the same as $TM\cong M\times\R^n$ globally, so the sphere's tangent bundle is a non-trivial bundle, and the failure is topological: counted with their indices, the zeros of a vector field on a closed surface add up to its Euler characteristic, which is 2 for the sphere and 0 for the torus.</p>
+<figure class="sim" data-sim="hairy" data-opts='{"field":"spin"}'>
+<figcaption>Three smooth vector fields on the sphere. Each has at least one zero, where no direction is chosen. The <em>index</em> of a zero counts how many times the field turns as you walk once round it, and in every case the indices add up to 2, the Euler characteristic of the sphere. A field with no zeros would have total 0, so there is none. On a torus the total is 0 and a nowhere-vanishing field exists.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Tensor fields and the test for being one</h2>
+<p>Covector fields are sections of the cotangent bundle $T^*M$, built the same way, and they form the dual module $\Gamma(T^*M)$.</p>
+<p><strong>Definition</strong> (Schuller, Lecture 11). An $(r,s)$-<em>tensor field</em> on $M$ is a map
+$$T:\Gamma(T^*M)^{\times r}\times\Gamma(TM)^{\times s}\to C^\infty(M)$$
+that is $C^\infty(M)$-linear in each argument: $T(\dots,fX,\dots)=f\,T(\dots,X,\dots)$ for every function $f$, in addition to additivity.</p>
+<p>This agrees with the pointwise picture, a smooth choice of an $(r,s)$-tensor on each $T_pM$, and the reason is the content of the definition. Linearity over functions forces the value of $T(X,\dots)$ at $p$ to depend only on the value of $X$ at $p$ and on no derivative of it. A map that is only $\R$-linear can look at derivatives. That gives a working test.</p>
+<p><strong>Tensoriality test.</strong> An expression built from fields defines a tensor field exactly when a function can be pulled out of each argument.</p>
+<p>The standard example of failure is the <em>Lie bracket</em> $[X,Y]f=X(Yf)-Y(Xf)$. It is a vector field, since the second derivatives cancel, but as a map of $X$ and $Y$ it is not a tensor:
+$$[X,fY]=f\,[X,Y]+X(f)\,Y.$$
+The extra term is typical. Partial derivatives of components, $\partial_iV^j$, fail for the same reason, which is why differentiating a vector field needs additional structure: the <a href="#flows">Lie derivative</a> uses a second vector field, and the covariant derivative uses a connection. The same test will later show that the curvature of a connection, although built from derivatives, is a tensor.</p>
+<details class="derivation"><summary>Derivation: the bracket is a vector field, and how it fails to be a tensor</summary>
+<p>In a chart, $Yf=Y^j\partial_jf$, so
+$$X(Yf)=X^i\partial_i\big(Y^j\partial_jf\big)=X^i(\partial_iY^j)\,\partial_jf+X^iY^j\,\partial_i\partial_jf.$$
+The last term is symmetric under $X\leftrightarrow Y$ and cancels in the difference:
+$$[X,Y]f=\big(X^i\partial_iY^j-Y^i\partial_iX^j\big)\partial_jf.$$
+Only first derivatives of $f$ remain, so $[X,Y]$ is a derivation of functions, a vector field with components $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$. Neither $XY$ nor $YX$ alone is a vector field. Now replace $Y$ by $fY$:
+$$[X,fY]g=X\big(f\,Yg\big)-f\,Y(Xg)=X(f)\,Yg+f\,X(Yg)-f\,Y(Xg)=\big(X(f)\,Y+f\,[X,Y]\big)g.$$
+The bracket at a point therefore depends on how $Y$ changes near that point. It is antisymmetric and satisfies the Jacobi identity $[X,[Y,Z]]+[Y,[Z,X]]+[Z,[X,Y]]=0$, which makes $\Gamma(TM)$ an infinite-dimensional Lie algebra.</p>
+</details>
+</section>
+
+<section>
+<h2>Moving fields along maps</h2>
+<p>For a smooth map $\phi:M\to N$, covariant tensor fields, those with only lower indices, pull back:
+$$(\phi^*T)_p(v_1,\dots,v_s)=T_{\phi(p)}(\phi_*v_1,\dots,\phi_*v_s).$$
+This always works, for any smooth map, and it is how a surface inherits a metric from the space it sits in: the induced metric is $\iota^*g$ for the inclusion $\iota$. Vector fields are less obliging. A vector at $p$ pushes forward to a vector at $\phi(p)$, but a vector <em>field</em> pushes forward to a field only when $\phi$ is a diffeomorphism. Otherwise some points of $N$ receive no vector and others receive several.</p>
+<p>Change of coordinates is the special case $\phi={\rm id}$ described in two charts, and nothing moves. A diffeomorphism $\phi:M\to M$ that is not the identity does move fields, and two metrics related by $g'=\phi^*g$ describe the same geometry. That statement, and not a rule about indices, is the content of general covariance.</p>
+</section>
+
+<aside class="lens">
+<p>The index notation of physics is this multilinear algebra written in components. An equation between tensor fields holds in every chart if it holds in one, because both sides change by the same Jacobians, and that is why laws of nature are written as tensor equations. The metric $g_{\mu\nu}$ is a symmetric, non-degenerate $(0,2)$-field, the field strength $F_{\mu\nu}$ an antisymmetric one, the stress tensor $T^{\mu\nu}$ a symmetric $(2,0)$-field. Matter fields in a gauge theory are sections too, of vector bundles that are not built from the tangent bundle: their fibres are representation spaces of the gauge group, and their gluing maps take values in that group in place of $GL(n,\R)$.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Totally antisymmetric covariant tensor fields are <a href="#forms">differential forms</a>, the objects that can be integrated and that have a derivative needing no extra structure. A symmetric positive-definite $(0,2)$-field is a <a href="#riemannian">Riemannian metric</a>. The construction of $TM$ from local products and Jacobians is generalised in <a href="#fibre-bundles">Fibre bundles</a>, and the problem of differentiating sections is solved by a <a href="#bundle-connections">connection</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="64" data-tol="0" data-tol-mode="abs">
+    <p class="stem">How many components does a $(1,2)$-tensor have at a point of a four-dimensional manifold?</p>
+    <div class="why"><p>$n^{r+s}=4^{3}=64$, before any symmetry is imposed. The Christoffel symbols have this many entries too, but they are not the components of a tensor.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which of these maps is a tensor field?</p>
+    <ul>
+      <li data-correct>$(\omega,X)\mapsto\omega(X)$, for a covector field $\omega$ and a vector field $X$. <span class="why">$(f\omega)(X)=f\,\omega(X)=\omega(fX)$, so a function comes out of either slot. This is the $(1,1)$-tensor field with components $\delta^i_j$.</span></li>
+      <li>$(X,Y)\mapsto[X,Y]$. <span class="why">$[X,fY]=f[X,Y]+X(f)Y$: the extra term spoils linearity over functions.</span></li>
+      <li>$(X,Y)\mapsto X(Y(h))$ for a fixed function $h$. <span class="why">Linear over functions in $X$, but $X\big((fY)h\big)=f\,X(Yh)+X(f)\,Y(h)$.</span></li>
+      <li>$X\mapsto\partial_iX^i$, the sum of partial derivatives of the components. <span class="why">This is not even independent of the chart; a divergence needs a volume form or a connection.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="9" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">The Euclidean metric of the plane is $g=\dd x\otimes\dd x+\dd y\otimes\dd y$. In polar coordinates, what is the component $g_{\theta\theta}=g(\partial_\theta,\partial_\theta)$ at a point with $r=3$?</p>
+    <div class="why"><p>$\partial_\theta=-y\,\partial_x+x\,\partial_y$, so $g(\partial_\theta,\partial_\theta)=y^2+x^2=r^2=9$. In full, $g=\dd r\otimes\dd r+r^2\,\dd\theta\otimes\dd\theta$: two inverse Jacobians, one for each lower index.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">On the plane let $X=\partial_x$ and $Y=x\,\partial_y$. Compute $[X,Y]$, and explain why the answer shows that the bracket at the origin is not determined by the values of $X$ and $Y$ at the origin.</p>
+    <div class="hint"><p>Use $[X,Y]^j=X^i\partial_iY^j-Y^i\partial_iX^j$, or apply both orders to a test function.</p></div>
+    <div class="answer"><p>$X$ has constant components $(1,0)$ and $Y$ has components $(0,x)$, so $[X,Y]^y=X^x\partial_x(x)=1$ and $[X,Y]^x=0$: $[X,Y]=\partial_y$ everywhere. At the origin $Y$ itself vanishes, yet the bracket does not. A tensor fed a zero argument returns zero, so the bracket is not a tensor; it sees the derivative of $Y$.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Vector fields on a chart domain $U$ have a basis as a module over $C^\infty(U)$, but vector fields on the sphere do not. What is the difference, and why does it matter that the coefficients are functions and not numbers?</p>
+    <div class="answer"><p>On $U$ the coordinate fields $\partial/\partial x^i$ are linearly independent at every point, so any field is a unique combination $X^i\partial_i$ with smooth coefficients. On $S^2$ a basis would need fields that are independent at every point, and by the hairy ball theorem every field vanishes somewhere, so at that point it cannot be part of a basis. Over the real numbers $\Gamma(TS^2)$ is a vector space and has a (huge) basis like any vector space; the obstruction appears only for the module over functions, because dividing by a coefficient function that has a zero is not possible. Globally a field cannot always be traded for a list of component functions.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="4" data-tol="0" data-tol-mode="abs">
+    <p class="stem">What is the dimension of the manifold $TS^2$, the tangent bundle of the sphere?</p>
+    <div class="why"><p>$2n=4$: two coordinates for the base point and two components for the vector. It is not diffeomorphic to $S^2\times\R^2$.</p></div>
+  </div>
+</div>

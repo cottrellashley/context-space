@@ -1,0 +1,18 @@
+# Builds the site on every push and pull request, and fails if a file the page needs is missing.
+# The browser checks in tests/ are not run here: they need Playwright and are meant for a developer's machine.
+name: build
+on: [push, pull_request]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm run build
+      - name: Every file of the site is there
+        run: |
+          for f in index.html app.js app.css fonts.css sims.js lessons.html data.json studies.html katex.min.js auto-render.min.js licenses.txt; do
+            test -s "public/$f" || { echo "missing: public/$f"; exit 1; }
+          done

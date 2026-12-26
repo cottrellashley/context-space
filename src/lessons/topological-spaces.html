@@ -1,0 +1,108 @@
+<section>
+<h2>The least structure that knows about continuity</h2>
+<p>Calculus defines continuity with distances: for every $\epsilon$ there is a $\delta$. Yet continuity survives any amount of stretching and bending, which distances do not, so distance cannot be what continuity is really about. What it needs is weaker: a record of which sets of points count as neighbourhoods, sets that contain, along with a point, everything sufficiently near it. A topology is exactly that record, stripped of everything else. It is the weakest structure on a set that lets one speak of continuous maps, convergent sequences, and the properties that survive deformation. Every space in this atlas, manifolds, groups, bundles, the space of gauge fields, is a set with a topology first, and all further structure is added on top.</p>
+<figure class="sim" data-sim="open-sets" data-opts='{"start":"bad"}'>
+<figcaption>A set with three points has eight subsets. Declare some of them open by clicking, and the figure checks whether the collection is a topology. The starting collection is not: it contains $\{a\}$ and $\{b\}$ and lacks their union. Add $\{a,b\}$ and it becomes one. Exactly 29 of the 256 possible collections pass. Only the discrete topology, with all eight subsets, is Hausdorff.</figcaption>
+</figure>
+<p>This page follows Schuller's Lecture 4 and Nakahara's §2.3. It needs only the language of sets and maps.</p>
+</section>
+
+<section>
+<h2>The definition</h2>
+<p><strong>Definition</strong> (Schuller, Lecture 4). Let $M$ be a set. A <em>topology</em> on $M$ is a collection $\mathcal O$ of subsets of $M$ such that</p>
+<ol>
+<li>$\emptyset\in\mathcal O$ and $M\in\mathcal O$;</li>
+<li>if $U,V\in\mathcal O$ then $U\cap V\in\mathcal O$;</li>
+<li>the union of any family of members of $\mathcal O$, finite or infinite, is in $\mathcal O$.</li>
+</ol>
+<p>The pair $(M,\mathcal O)$ is a <em>topological space</em>, the members of $\mathcal O$ are its <em>open sets</em>, and a set is <em>closed</em> if its complement is open.</p>
+<p>Open and closed are not opposites. A set can be both, as $\emptyset$ and $M$ always are, or neither, as $[0,1)$ is in the real line. The asymmetry between the second and third axioms, finite intersections but arbitrary unions, is deliberate. In the real line the intervals $(-\tfrac1n,\tfrac1n)$ are all open, and their intersection over all $n$ is the single point $\{0\}$. If that had to be open, every set would be.</p>
+<p>Every set carries two extreme topologies. The <em>chaotic</em> topology has only $\emptyset$ and $M$; the <em>discrete</em> topology has every subset. Neither is of much use, for opposite reasons, and interesting topologies lie between. A set with one, two, three or four points has 1, 4, 29 or 355 topologies; no general formula is known.</p>
+</section>
+
+<section>
+<h2>The standard topology on $\R^d$</h2>
+<p>The topology that calculus assumes without saying so is built from balls. For $p\in\R^d$ and $r&gt;0$ let $B_r(p)=\{q:\ |q-p|&lt;r\}$.</p>
+<p><strong>Definition.</strong> A subset $U\subseteq\R^d$ is open in the <em>standard topology</em> if every point of $U$ is the centre of some ball contained in $U$.</p>
+<p>The three axioms are quick to check; for the intersection of two open sets, take the smaller of the two radii. Open intervals are open and closed intervals are closed, as the names suggest. Any set with a notion of distance gets a topology the same way, and different distances can give the same one: measuring the plane with the Euclidean distance, or by the larger of $|\Delta x|$ and $|\Delta y|$, replaces round balls by square ones, and a set contains a round ball about each of its points exactly when it contains a square one. Topology keeps what these distances agree on.</p>
+</section>
+
+<section>
+<h2>Continuity</h2>
+<p><strong>Definition.</strong> A map $f:M\to N$ between topological spaces is <em>continuous</em> if the preimage of every open set of $N$ is open in $M$:
+$$V\in\mathcal O_N\ \Longrightarrow\ f^{-1}(V)\in\mathcal O_M.$$</p>
+<p>Continuity is a relation between a map and <em>two</em> topologies, and changing either can change the verdict. Every map out of a discrete space is continuous, and so is every map into a chaotic space. The identity map from $(M,\mathcal O_1)$ to $(M,\mathcal O_2)$ is continuous exactly when $\mathcal O_2\subseteq\mathcal O_1$. The composition of continuous maps is continuous, in one line: $(g\circ f)^{-1}(W)=f^{-1}\big(g^{-1}(W)\big)$.</p>
+<p>The definition uses preimages, and images will not do. The map $x\mapsto x^2$ of the real line is continuous and sends the open interval $(-1,1)$ to $[0,1)$, which is not open.</p>
+<p><strong>Definition.</strong> A <em>homeomorphism</em> is a bijection that is continuous and has a continuous inverse. Two spaces are <em>homeomorphic</em> if one exists between them.</p>
+<p>Homeomorphic spaces are the same as far as topology can tell, and a property is <em>topological</em> if homeomorphisms preserve it. A circle and the boundary of a square are homeomorphic. An open interval and the whole real line are homeomorphic, by $x\mapsto\tan x$, so length and boundedness are not topological properties.</p>
+<details class="derivation"><summary>Derivation: for the standard topology this is the $\epsilon$, $\delta$ definition</summary>
+<p>Suppose $f:\R\to\R$ satisfies the preimage condition, and fix $p$ and $\epsilon&gt;0$. The interval $V=(f(p)-\epsilon,f(p)+\epsilon)$ is open, so $f^{-1}(V)$ is open and contains $p$, so it contains a ball $(p-\delta,p+\delta)$. That is: $|x-p|&lt;\delta$ implies $|f(x)-f(p)|&lt;\epsilon$.</p>
+<p>Conversely suppose the $\epsilon$, $\delta$ condition holds at every point, and let $V$ be open and $p\in f^{-1}(V)$. Since $V$ is open it contains an interval of some radius $\epsilon$ about $f(p)$, and the corresponding $\delta$ gives an interval about $p$ that $f$ maps into $V$, so that interval lies in $f^{-1}(V)$. Every point of the preimage is the centre of a ball inside it, so the preimage is open.</p>
+</details>
+</section>
+
+<section>
+<h2>Building new spaces</h2>
+<p>Three constructions produce nearly every space used in physics from the standard $\R^d$.</p>
+<table>
+<thead><tr><th>Construction</th><th>Open sets</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Subspace $S\subseteq M$</td><td>$U\cap S$ for $U$ open in $M$</td><td>spheres in $\R^{d}$; matrix groups in $\R^{n^2}$</td></tr>
+<tr><td>Product $M\times N$</td><td>unions of products $U\times V$ of open sets</td><td>the torus $S^1\times S^1$; phase spaces</td></tr>
+<tr><td>Quotient $M/\!\sim$</td><td>sets whose preimage under $M\to M/\!\sim$ is open</td><td>gluing; orbit spaces; projective spaces</td></tr>
+</tbody>
+</table>
+<p>The quotient is the one that creates new shapes. An interval with its two end points identified is a circle. A square with opposite sides glued in pairs is a torus. Glue one pair of sides with a flip and the result is a Möbius band; flip both pairs and it is the real projective plane. In each case the quotient topology is the largest one that makes the gluing map continuous, and it can be badly behaved: quotients of perfectly good spaces may fail to be Hausdorff, which is why <a href="#group-actions">orbit spaces</a> need care.</p>
+</section>
+
+<section>
+<h2>Convergence</h2>
+<p>A sequence $q_n$ in a topological space <em>converges</em> to $p$ if every open set containing $p$ contains all but finitely many of the $q_n$. With the standard topology this is the usual notion. With other topologies it can be strange. In the chaotic topology every sequence converges to every point at once. In the discrete topology only sequences that are eventually constant converge. Whether limits are unique is therefore a property of the topology, the <em>Hausdorff</em> property: any two distinct points have disjoint open neighbourhoods. It is the first of the <a href="#invariants">topological invariants</a>, and it is part of the definition of a manifold.</p>
+</section>
+
+<aside class="lens">
+<p>Schuller builds spacetime as a tower, each storey resting on the one below: a set of points; a topology, so that curves can be continuous; a manifold structure, so that they can be differentiable; then connections, metrics and fields. His point in starting so low is that each physical statement uses only some of the storeys, and it pays to know which. "The particle's worldline is continuous" needs the topology and nothing more. Charge quantisation for a monopole and the integer that labels an instanton are statements about topology too: no continuous change of the fields can alter them, which is why they are robust in a way that no quantity computed from a metric can be.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>The properties that distinguish one topological space from another, separation, compactness, connectedness, are in <a href="#invariants">Topological invariants</a>, followed by the algebraic ones, <a href="#homotopy">homotopy</a> and <a href="#homology">homology</a> groups. Topological spaces that look locally like $\R^d$ are <a href="#manifolds">manifolds</a>, where calculus begins.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="4" data-tol="0" data-tol-mode="abs">
+    <p class="stem">How many different topologies are there on a set with two points, $\{a,b\}$?</p>
+    <div class="why"><p>Four: $\{\emptyset,M\}$; $\{\emptyset,\{a\},M\}$; $\{\emptyset,\{b\},M\}$; and all four subsets. Every collection containing $\emptyset$ and $M$ passes here, because any union or intersection gives one of the sets already present.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">On $M=\{a,b,c\}$, which collection is a topology? Check with the figure.</p>
+    <ul>
+      <li data-correct>$\emptyset,\ \{a\},\ \{a,b\},\ M$ <span class="why">The sets are nested, so unions and intersections return members of the collection.</span></li>
+      <li>$\emptyset,\ \{a\},\ \{b\},\ M$ <span class="why">The union $\{a\}\cup\{b\}=\{a,b\}$ is missing.</span></li>
+      <li>$\emptyset,\ \{a,b\},\ \{b,c\},\ M$ <span class="why">The intersection $\{a,b\}\cap\{b,c\}=\{b\}$ is missing.</span></li>
+      <li>$\{a\},\ \{a,b\},\ M$ <span class="why">The empty set is missing.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="5" data-tol="0" data-tol-mode="abs">
+    <p class="stem">What is the smallest number of open sets in a topology on $\{a,b,c\}$ that contains both $\{a\}$ and $\{b\}$?</p>
+    <div class="why"><p>It must contain $\emptyset$, $M$, the two given sets and their union $\{a,b\}$; their intersection is $\emptyset$, already present. Those five sets are closed under union and intersection, so five.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which statement is equivalent to "$f:\R\to\R$ is continuous", for the standard topology?</p>
+    <ul>
+      <li data-correct>The preimage of every open set is open. <span class="why">This is the definition, and for the standard topology it matches the $\epsilon$, $\delta$ condition.</span></li>
+      <li>The image of every open set is open. <span class="why">That is a different property (an open map). $x\mapsto x^2$ is continuous and maps $(-1,1)$ onto $[0,1)$.</span></li>
+      <li>The preimage of every closed interval is a closed interval. <span class="why">The preimage of a closed set under a continuous map is closed, but it need not be an interval: under $x\mapsto x^2$ the preimage of $[1,4]$ is $[-2,-1]\cup[1,2]$.</span></li>
+      <li>The image of every convergent sequence is bounded. <span class="why">Necessary, not sufficient: a function with a finite jump satisfies it.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Let $\mathcal O_1$ and $\mathcal O_2$ be two topologies on the same set $M$. Show that the identity map ${\rm id}:(M,\mathcal O_1)\to(M,\mathcal O_2)$ is continuous if and only if $\mathcal O_2\subseteq\mathcal O_1$. When is it a homeomorphism?</p>
+    <div class="hint"><p>The preimage of a set under the identity map is the set itself.</p></div>
+    <div class="answer"><p>For $V\in\mathcal O_2$, ${\rm id}^{-1}(V)=V$, and continuity demands $V\in\mathcal O_1$. So the identity is continuous exactly when every set open in $\mathcal O_2$ is open in $\mathcal O_1$; one says $\mathcal O_1$ is <em>finer</em>. Its inverse, the identity in the other direction, is continuous when $\mathcal O_1\subseteq\mathcal O_2$. So it is a homeomorphism only if the two topologies are equal. A continuous bijection need not be a homeomorphism: the identity from the discrete real line to the standard real line is the usual example.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Why do the axioms allow arbitrary unions of open sets but only finite intersections?</p>
+    <div class="answer"><p>An open set should contain, with each of its points, some neighbourhood of that point. A union of such sets still does: a point of the union lies in one of the sets, whose neighbourhood of it lies in the union. A finite intersection does too, by taking the smallest of finitely many neighbourhoods. An infinite intersection can shrink the neighbourhoods to nothing, as $\bigcap_n(-\tfrac1n,\tfrac1n)=\{0\}$ shows. If infinite intersections were allowed, single points of the real line would be open and the standard topology would collapse into the discrete one, in which every map is continuous and the notion says nothing.</p></div>
+  </div>
+</div>
