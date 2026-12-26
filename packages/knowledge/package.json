@@ -4,5 +4,8 @@
   "private": true,
   "type": "module",
   "description": "What there is to learn, and what leans on what, as data.",
-  "exports": { ".": "./src/index.ts" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./read": "./src/read.ts"
+  }
 }
