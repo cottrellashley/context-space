@@ -1,5 +1,6 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { atom } from './atom/facts.ts';
+import { bubbleChamber } from './bubble-chamber/facts.ts';
 import { caffeine } from './caffeine/facts.ts';
 import { particleCollision } from './particle-collision/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
@@ -16,6 +17,7 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 /** Every asset there is, one line each, in the order of their names. */
 const shelf: readonly Entry[] = [
   on(atom, () => import('./atom/index.ts')),
+  on(bubbleChamber, () => import('./bubble-chamber/index.ts')),
   on(caffeine, () => import('./caffeine/index.ts')),
   on(particleCollision, () => import('./particle-collision/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),

@@ -72,6 +72,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://webbook.nist.gov/cgi/cbook.cgi?ID=C58082',
   },
+  'nobel-1960': {
+    title: 'Donald A. Glaser, facts, the Nobel Prize in Physics 1960',
+    by: 'The Nobel Foundation',
+    year: 1960,
+    url: 'https://www.nobelprize.org/prizes/physics/1960/glaser/facts/',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
@@ -96,5 +102,11 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'David R. Williams, NASA Space Science Data Coordinated Archive',
     year: 2024,
     url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html',
+  },
+  'woithe-2019': {
+    title: 'Track inspection: how to spot subatomic particles',
+    by: 'J. Woithe, R. Schmidt and F. Naumann, in Science in School 46',
+    year: 2019,
+    url: 'https://scienceinschool.web.cern.ch/wp-content/uploads/2019/03/issue46_bubblechamber.pdf',
   },
 };
