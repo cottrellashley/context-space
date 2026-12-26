@@ -3,10 +3,11 @@ import { clamp } from '@hkp/engine';
 import { add, long, times, unit, type Vec } from '@hkp/solid';
 import { smooth } from './eye.ts';
 import type { Span } from './pace.ts';
+import { PAIR, SMALL_HOLE } from './places.ts';
 
 /** Metres. */
 export const SUN = 6.957e8;
-export type StarId = 'sun' | 'supergiant' | 'red-dwarf' | 'neutron-star';
+export type StarId = 'sun' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'black-hole';
 
 interface Stage {
   /** Years before today, so what is still to come is below nothing. */
@@ -21,7 +22,7 @@ interface End {
   readonly at: number;
   /** The years after which there is more to see in the middle than in the cloud: when to begin to go in, and to be there. */
   readonly calm: readonly [number, number];
-  readonly left: 'white dwarf' | 'neutron star';
+  readonly left: 'white dwarf' | 'neutron star' | 'black hole';
   /** The first years, in which it all happens. */
   readonly first: number;
 }
@@ -71,6 +72,18 @@ const told: Readonly<Record<StarId, Told>> = {
     end: { at: 972, calm: [600, 930], left: 'neutron star', first: 0.3 },
     // it swells in a few hundred thousand years, after nearly thirty million of calm
     slow: [[3.55e6, 3.1e6, 4]],
+  },
+  // nothing is thrown off: the core falls in, and the rest goes with it
+  'black-hole': {
+    name: 'Cygnus X-1',
+    last: -2e6,
+    end: { at: 5e4, calm: [600, 1.5e4], left: 'black hole', first: 1000 },
+    slow: [
+      [6.7e5, 6.47e5, 2],
+      [6.47e5, 6.4e5, 5],
+      [6.4e5, 6e5, 3],
+      [7e4, 5e4, 4],
+    ],
   },
 };
 const storyOf = (id: StarId): Thing => thing(id)!;
@@ -156,14 +169,32 @@ export function haze(id: StarId, ago: number): number {
 export const weight = (ago: number): number =>
   1 - 0.332 * smooth(TIP + 6e6, TIP, ago) - 0.122 * smooth(LATE + 3e6, LATE, ago);
 
+// ---- the star beside the black hole
+const ALONE = -1.3e6;
+/** How far apart the two are. Only the last distance is measured: they were further apart while the first was so wide. */
+export const apart = (ago: number): number => PAIR.apart * (1 + 1.1 * smooth(6.1e5, 6.5e5, ago));
+/** Half the width of the other star. It has grown to what is measured now, and in the end it falls in as well. */
+export const mateWide = (ago: number): number =>
+  ago < ALONE ? 0 : PAIR.wide * (0.45 + 0.55 * smooth(4.7e6, 0, ago));
+/** How much gas goes from one to the other: above nothing it falls to the hole, and below it falls to the other star. */
+export const flow = (ago: number): number =>
+  smooth(5e4, 4.6e4, ago) * smooth(ALONE, ALONE + 5e4, ago) -
+  smooth(6.6e5, 6.5e5, ago) * smooth(6e5, 6.3e5, ago);
+
 /** How far off the eye should stand to see what matters about it at that moment. */
 export function stand(id: StarId, ago: number): number {
   const L = lives[id];
   const r0 = wide(id, id === 'sun' ? 0 : L.born * 0.5);
   const body = (r: number): number => 4.3 * r0 * (r / r0) ** 0.9;
+  const { at, calm, left } = L.end;
+  if (left === 'black hole') {
+    // far enough off for both stars, and then close to the one that has gone dark
+    const both = apart(ago) * 4.9;
+    const u = smooth(calm[0], calm[1], at - ago);
+    return Math.exp(Math.log(both) * (1 - u) + Math.log(SMALL_HOLE * 26) * u);
+  }
   const out = cast(id, ago);
   if (!out) return body(wide(id, ago));
-  const { at, calm, left } = L.end;
   const before = body(wide(id, at + 1e-9));
   const close = left === 'neutron star' ? 1.3e5 : wide(id, ago) * 4.5;
   const cloud = Math.max(before, out * 2.9);
@@ -206,6 +237,55 @@ const cross3 = (a: Vec, b: Vec): Vec => [
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
+/**
+ * Gas that goes from one of a pair to the other, with the hole in the middle and the other star at 1 along the first
+ * axis. `way` is 1 when the hole takes it and winds it into a ring, and -1 when the other star does.
+ */
+export function torn(sec: number, way: number, from: number): Float32Array {
+  const g: number[] = [];
+  const put = (p: Vec, d: Vec, half: number, wide_: number, dark: number, heat: number): void => {
+    g.push(...p, ...unit(d), half, wide_, dark, heat);
+  };
+  const RING = 0.17;
+  /** The way of the gas: straight at first, and then bent aside by the turning of the pair. */
+  const at = (u: number): Vec => {
+    const x = way > 0 ? from + (RING * 0.8 - from) * u : from + (1 - from) * u;
+    return [x, 0, (way > 0 ? 0.2 : -0.14) * Math.sin(u * Math.PI * 0.86) * (way > 0 ? u : 1)];
+  };
+  for (let i = 0; i < 420; i++) {
+    const u = (hash(i, 21) + sec * (0.1 + 0.05 * hash(i, 22))) % 1;
+    const loose = 0.075 * (1 - u) ** 1.2 + 0.012;
+    const off: Vec = [0, (hash(i, 23) - 0.5) * loose * 2, (hash(i, 24) - 0.5) * loose * 2];
+    const p = at(u);
+    const q = at(Math.min(1, u + 0.02));
+    const ends = Math.min(1, u * 8, (1 - u) * 8);
+    put(
+      add(p, off),
+      add(q, p, -1),
+      0.01 + 0.02 * hash(i, 25),
+      1.2,
+      0.85 * ends,
+      0.15 + 0.6 * u * hash(i, 26),
+    );
+  }
+  if (way > 0)
+    for (let i = 0; i < 1100; i++) {
+      const r = RING * (0.05 + 0.95 * hash(i, 31) ** 0.8);
+      const a = -(hash(i, 32) * TAU + (sec * 0.028) / r ** 1.5);
+      const [c, s] = [Math.cos(a), Math.sin(a)];
+      const y = (hash(i, 33) - 0.5) * 0.12 * r;
+      const heat = clamp(1.05 - r / RING + 0.25 * hash(i, 34), 0.1, 1);
+      put(
+        [c * r, y, -s * r],
+        [s, 0, c],
+        (0.05 + 0.16 * hash(i, 35)) * r,
+        1.1 + 0.6 * hash(i, 36),
+        0.85,
+        heat,
+      );
+    }
+  return new Float32Array(g);
+}
 /** A rolling field. The threads of a burst star lie where it goes through nothing, so they join up into a net. */
 const field = (p: Vec, k: number): number =>
   Math.sin(p[0] * 4.1 + 1.7 * Math.sin(p[1] * 3.3 + k)) +

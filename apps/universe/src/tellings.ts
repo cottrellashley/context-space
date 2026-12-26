@@ -36,20 +36,20 @@ const tellings: readonly Telling[] = [
   ...milkyWay.map((t) => ({ ...t, high: [2e18, FAR] as const })),
   ...milkyWay.filter((t) => !t.with).map((t) => ({ ...t, with: ['galaxy'] as const })),
   {
-    with: ['black-hole'],
+    with: ['sagittarius-a'],
     high: [3e12, FAR],
     when: [FAR, 6e6],
     name: 'Sagittarius A*',
     say: 'A black hole in the middle of the galaxy. The stars near it now are too young to be there yet.',
   },
   {
-    with: ['black-hole'],
+    with: ['sagittarius-a'],
     high: [3e12, FAR],
     name: 'Sagittarius A*',
     say: 'A black hole as heavy as four million Suns. Each path has been measured.',
   },
   {
-    with: ['black-hole'],
+    with: ['sagittarius-a'],
     name: 'Sagittarius A*',
     say: 'Its pull bends light, so the far side of the ring of gas is seen above the hole. The gas is drawn thinner than it is.',
   },

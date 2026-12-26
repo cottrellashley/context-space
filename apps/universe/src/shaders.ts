@@ -183,7 +183,7 @@ export const HEART = [
   `${HEAD}
   uniform vec3 mid; uniform vec2 page; out vec2 q; void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec2 p = mid.xy + q * mid.z; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
   `${HEAD}${INK}${STARS}
-  in vec2 q; out vec4 o; uniform vec3 mid, from; uniform mat3 back; uniform vec4 lens; uniform vec2 page; uniform float fade, went, starry, gas;
+  in vec2 q; out vec4 o; uniform vec3 mid, from; uniform mat3 back; uniform vec4 lens, mate; uniform vec2 page; uniform float fade, went, starry, gas;
   // the gas goes round faster the nearer it is, so what is drawn on it is wound up and made afresh, twice over
   float cloud(float r, float a, float s) { float k = 0.; float w = pow(r, -1.5); for (int i = 0; i < 2; i++) { float t = went / 260. + float(i) * .5, f = fract(t), id = floor(t); float b = a - w * (f - .5) * 260. ; k += noise(vec3(cos(b) * r * s + id * 7., sin(b) * r * s, id * 3. + float(i) * 11.)) * (1. - abs(f * 2. - 1.)); } return k; }
   void main() {
@@ -213,6 +213,9 @@ export const HEART = [
     if (fell) { c.rgb += (1. - c.a) * hole; c.a = 1.; }
     else {
       float bent = 1. - smoothstep(.9990, .99999, dot(normalize(d), first)); float px = 2. / (lens.y * page.y); float k = stars(normalize(d), px * 1.15) * starry; vec4 s = vec4(mix(paper, ink, k), 1.); 
+      // the star beside it is seen wherever a bent ray ends on it, so it is drawn out round the hole
+      vec3 e = normalize(d); float m = acos(clamp(dot(e, mate.xyz), -1., 1.)) / acos(clamp(mate.w, -1., 1.));
+      if (mate.w < 1.) { float w = fwidth(m), on = smoothstep(1. + w, 1. - w, m), z = sqrt(max(0., 1. - m * m)); float v = asin(clamp(e.y, -1., 1.)) * 46.; float l = cutw(v + noise(e * 9.) * 1.4, clamp(.62 - .4 * z, .1, .7), 3.6, fwidth(v)); vec3 f_ = dark > .5 ? mix(mix(paper, ink, .30 + .34 * z), ink, l * .55) : mix(mix(paper, sea, .22), ink, l * .55); s.rgb = mix(s.rgb, mix(f_, ink, smoothstep(1. - 5. * w, 1. - 2. * w, m) * .8), on); }
       // light that went nearly all the way round makes one thin bright line about the hole
       float ring_ = smoothstep(3.22, 3.02, low) ; s.rgb = mix(s.rgb, dark > .5 ? core : hot, ring_ * .85);
       s *= edge; c += (1. - c.a) * s;

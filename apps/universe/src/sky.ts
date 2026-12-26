@@ -441,13 +441,20 @@ export class Sky {
     went: number,
     fade: number,
     starry: number,
+    is_: {
+      readonly id: 'black-hole' | 'sagittarius-a';
+      readonly heavy: number;
+      readonly gas: number;
+      /** The star beside it: which way it is from the hole, as the eye has it, and the cosine of half its width there. */
+      readonly mate?: readonly [way: Vec, edge: number];
+    } = { id: 'sagittarius-a', heavy: HEAVY, gas: 1 },
   ): boolean {
-    const M = HEAVY * 1476.625;
+    const M = is_.heavy * 1476.625;
     const away = long(at.off);
     const px = (o.focal * M) / away;
     const r = Math.min(34 * px * 1.06, 6000);
     if (px * 6 < 0.5 || fade < 0.01) return false;
-    const f = places['black-hole'].frame;
+    const f = places[is_.id].frame;
     const t: Mat = [f[0], f[3], f[6], f[1], f[4], f[7], f[2], f[5], f[8]];
     const from = turned(t, times(at.off, 1 / M));
     const inv: Mat = [
@@ -461,7 +468,8 @@ export class Sky {
       back: inv,
       went,
       starry: starry,
-      gas: 1,
+      gas: is_.gas,
+      mate: is_.mate ? [...turned(inv, is_.mate[0]), is_.mate[1]] : [0, 1, 0, 2],
       fade: fade * smooth(1, 4, px * 6),
     });
     return true;
