@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2002,
     url: 'https://www.metmuseum.org/essays/renaissance-violins',
   },
+  'batavialand-2026': {
+    title: 'Questions and answers about the Batavia',
+    by: 'Museum Batavialand, Lelystad',
+    year: 2026,
+    url: 'https://www.batavialand.nl/en/?p=4482',
+  },
   'british-museum-2026': {
     title: 'Queen’s Lyre, found at Ur',
     by: 'The British Museum, object 1928,1010.1.a',
@@ -29,6 +35,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Cadw, for the Welsh Government',
     year: 2026,
     url: 'https://cadw.gov.wales/visit/places-to-visit/pentre-ifan-burial-chamber',
+  },
+  'carter-2006': {
+    title: 'Boat remains and maritime trade in the Persian Gulf during the sixth and fifth millennia BC',
+    by: 'Robert Carter, in Antiquity 80',
+    year: 2006,
+    url: 'https://doi.org/10.1017/S0003598X0009325X',
   },
   'chicago-architecture-center-2026': {
     title: 'Home Insurance Building',
@@ -53,6 +65,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Colette Hemingway, The Metropolitan Museum of Art',
     year: 2003,
     url: 'https://www.metmuseum.org/essays/architecture-in-ancient-greece',
+  },
+  'mariners-museum-2026': {
+    title: 'Carrack, in The Ages of Exploration',
+    by: 'The Mariners’ Museum',
+    year: 2026,
+    url: 'https://exploration.marinersmuseum.org/watercraft/carrack-nao',
   },
   'met-2002': {
     title: 'Ur: The Ziggurat',
