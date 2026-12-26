@@ -92,16 +92,35 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://oceanservice.noaa.gov/facts/jellyfish.html',
   },
+  'osterloff-2026': {
+    title: 'Brontosaurus: Reinstating a prehistoric icon',
+    by: 'Emily Osterloff, for the Natural History Museum in London',
+    year: 2026,
+    url: 'https://www.nhm.ac.uk/discover/brontosaurus-reinstating-a-prehistoric-icon.html',
+  },
   'raichle-2002': {
     title: "Appraising the brain's energy budget",
     by: 'Marcus E. Raichle and Debra A. Gusnard, in Proceedings of the National Academy of Sciences 99',
     year: 2002,
     url: 'https://doi.org/10.1073/pnas.172399499',
   },
+  'renne-2013': {
+    title: 'Time Scales of Critical Events Around the Cretaceous-Paleogene Boundary',
+    by: 'Paul R. Renne and others, in Science 339',
+    year: 2013,
+    url: 'https://ui.adsabs.harvard.edu/abs/2013Sci...339..684R/abstract',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
     year: 2015,
+  },
+  'tschopp-2015': {
+    title:
+      'A specimen-level phylogenetic analysis and taxonomic revision of Diplodocidae (Dinosauria, Sauropoda)',
+    by: 'Emanuel Tschopp, Octávio Mateus and Roger B. J. Benson, in PeerJ 3',
+    year: 2015,
+    url: 'https://peerj.com/articles/857/',
   },
   'watson-1953': {
     title: 'A Structure for Deoxyribose Nucleic Acid',
