@@ -104,6 +104,7 @@
 /* Complexity, upright at the side of the picture, and never taller than the picture has room to be. */
 .dial {
   grid-area: 2 / 1;
+  position: relative;
   align-self: center;
   justify-self: end;
   display: flex;

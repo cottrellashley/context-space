@@ -14,15 +14,20 @@ const cross = (): SVGSVGElement =>
 
 /**
  * Where everything on the page comes from, in full: each source with its link, and each guess with why it is drawn so. It
- * is out of the way until it is asked for, and then it lies over the foot of the picture.
+ * is out of the way until it is asked for, and then it lies over the foot of the picture. At the end of it is the way to
+ * the maker's sheet, for whoever has no keys.
  */
 export class Notes {
   readonly element: HTMLElement;
   readonly #body = make('div', { class: 'body' });
   readonly #onClose: () => void;
 
-  constructor(onClose: () => void) {
+  constructor({ onClose, onMaker }: { onClose: () => void; onMaker: () => void }) {
     this.#onClose = onClose;
+    const toMaker = (): void => {
+      this.close();
+      onMaker();
+    };
     this.element = make(
       'section',
       { class: 'notes', 'aria-label': 'Where this comes from', hidden: true, 'data-own': true },
@@ -33,6 +38,11 @@ export class Notes {
       ),
       make('h2', {}, 'Where this comes from'),
       this.#body,
+      make(
+        'p',
+        { class: 'aside' },
+        make('button', { class: 'reach', type: 'button', on: { click: toMaker } }, 'For the maker'),
+      ),
     );
   }
 

@@ -100,9 +100,15 @@ export class AssetPage {
     this.#heading = new Heading({ leave: options.onLeave, goTo });
     this.#invitations = new Invitations(goTo);
     this.#caption = new Caption(() => this.#openNotes());
-    this.#notes = new Notes(() => {
-      this.#caption.from.setAttribute('aria-expanded', 'false');
-      this.#caption.from.focus({ preventScroll: true });
+    this.#notes = new Notes({
+      onClose: () => {
+        this.#caption.from.setAttribute('aria-expanded', 'false');
+        this.#caption.from.focus({ preventScroll: true });
+      },
+      onMaker: () => {
+        this.#maker.put(true);
+        this.#maker.close.focus({ preventScroll: true });
+      },
     });
     this.#dial = new Dial((complexity) => {
       this.#world.setDial(this.#held!, complexity);
@@ -112,10 +118,7 @@ export class AssetPage {
       library,
       stopwatch: this.#stopwatch,
       toHeight: (px) => goTo('', px),
-      onPut: () => {
-        this.#rest.stir();
-        this.#stage.wake();
-      },
+      onPut: (open) => this.#makeRoom(open),
     });
     this.#rest = atRest(() => this.#settled());
     this.view = make('div', {
@@ -264,14 +267,24 @@ export class AssetPage {
     this.ground.relay(this.element);
   }
 
+  /** The maker's sheet has been laid out, or put away. */
+  #makeRoom(open: boolean): void {
+    this.#refit();
+    this.#rest.stir();
+    if (open) return;
+    this.view.focus({ preventScroll: true });
+    // a reader could not have made it so small, and would be taken to be leaving
+    if (this.ground.reached.frame.px < this.ground.fit) this.ground.go('');
+  }
+
   #take({ complexity, at, hand, maker }: AssetAddress): void {
     const { root } = this.#world;
+    this.#maker.put(maker ?? false);
     this.#world.setDial(root, complexity ?? 0);
     if (at) this.ground.stand(at);
     const start = this.#options.library.get(this.id)?.form.hand?.start;
     if (hand !== undefined) this.#world.setHand(root, hand);
     else if (this.#world.handOf(root) !== start) this.#world.setHand(root, start);
-    this.#maker.put(maker ?? false);
   }
 
   // --------------------------------------------------------------------------------------------------- as it is now drawn

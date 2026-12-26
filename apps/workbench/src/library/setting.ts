@@ -114,11 +114,13 @@ export function set(sorts: readonly Sort[], measure: Measure): Setting {
     let x = indent + air;
     for (let i = from; i < to; i++) {
       const own = room(i, by);
+      const { bounds } = sorts[i]!;
       places.push({
         x: Math.round(x),
         foot,
         width: Math.round(own),
-        px: unit * evenly(sorts[i]!.bounds) * by,
+        // and one that would be wider than the page is as wide as the page
+        px: Math.min(unit * evenly(bounds) * by, own / (bounds[1] - bounds[0])),
         broken: broken[i]!,
       });
       x += own + air + gap + air;

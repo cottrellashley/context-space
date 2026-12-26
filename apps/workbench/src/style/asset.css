@@ -213,6 +213,11 @@
 .notes cite {
   font-style: italic;
 }
+.notes .aside {
+  margin-top: 18px;
+  font: 400 var(--t-sm) / 1.4 var(--f-ui);
+  color: var(--ink-2);
+}
 
 @media (max-height: 640px) {
   .notes {
@@ -223,6 +228,7 @@
 /* The maker's sheet takes the place of the words, and the picture is fitted to what is left. */
 .maker {
   grid-area: 3 / 1;
+  position: relative;
   max-height: 34vh;
   margin: 0 calc(-1 * var(--gut-r)) -6px calc(-1 * var(--gut));
   padding: 0 var(--gut-r) 14px var(--gut);

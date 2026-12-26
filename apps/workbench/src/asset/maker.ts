@@ -28,6 +28,11 @@ const written = (value: Value | undefined): string => {
  */
 export class Maker {
   readonly element: HTMLElement;
+  readonly close = make(
+    'button',
+    { class: 'reach close', type: 'button', on: { click: () => this.put(false) } },
+    'Put away',
+  );
   readonly #library: Library;
   readonly #stopwatch: Stopwatch;
   readonly #rules = make('ul', { class: 'rules' });
@@ -36,7 +41,7 @@ export class Maker {
   readonly #rate = make('p');
   readonly #values = make('dl');
   readonly #heights: readonly HTMLButtonElement[];
-  readonly #onPut: () => void;
+  readonly #onPut: (open: boolean) => void;
   #facts: AnyFacts | undefined;
   #rows: readonly Row[] = [];
   #timer = 0;
@@ -45,7 +50,8 @@ export class Maker {
     library: Library;
     stopwatch: Stopwatch;
     toHeight: (px: number) => void;
-    onPut: () => void;
+    /** The sheet has been laid out, or put away. */
+    onPut: (open: boolean) => void;
   }) {
     this.#library = options.library;
     this.#stopwatch = options.stopwatch;
@@ -60,11 +66,7 @@ export class Maker {
     this.element = make(
       'section',
       { class: 'maker', 'aria-label': 'For the maker', hidden: true, 'data-own': true },
-      make(
-        'button',
-        { class: 'reach close', type: 'button', on: { click: () => this.put(false) } },
-        'Put away',
-      ),
+      this.close,
       make('h2', {}, 'For the maker'),
       make(
         'p',
@@ -91,7 +93,7 @@ export class Maker {
     clearInterval(this.#timer);
     // a time that is another one at every picture cannot be read
     if (open) this.#timer = window.setInterval(() => this.#time(), 400);
-    this.#onPut();
+    this.#onPut(open);
   }
 
   show(facts: AnyFacts, values: Values | undefined, px: number): void {
