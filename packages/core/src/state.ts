@@ -16,7 +16,7 @@ export interface State {
   readonly at: LonLat;
   /** The asset that was picked, if any. */
   readonly picked?: string;
-  /** The page that is open beside the universe. It is the name of an asset, or of a page that somebody wrote. */
+  /** The page that is open beside the universe: the name of an asset, or of anything else that somebody wrote about. */
   readonly page?: string;
   /** The asset that the view goes along with, such as a person on their way through a life. */
   readonly track?: string;
