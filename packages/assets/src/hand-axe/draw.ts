@@ -89,8 +89,8 @@ export function draw(pen: Pen, { px, presence, now }: View<typeof handAxe.values
         ruled(pen, hollow(LIT.place), { angle: LIT.angle, gap: 0.07, weight: 0.45, ink, strength: 0.5 });
       }
       for (const place of near > 0 ? BRIGHT.filter((place) => off(place) === 1) : []) {
-        const rings = ripples(parting[place]!, parting[(place + 1) % edge.length]!, near);
-        pen.within(hollow(place), () => pen.ink(rings, { weight: 0.42, ink }));
+        const rings = ripples(parting[place]!, parting[(place + 1) % edge.length]!, mix(0.45, 1, near));
+        pen.within(hollow(place), () => pen.ink(rings, { weight: 0.42 * ease(near, 0, 0.6), ink }));
       }
     };
     // the first ones were not trimmed
@@ -108,7 +108,7 @@ export function draw(pen: Pen, { px, presence, now }: View<typeof handAxe.values
     pen.ink(lines, { weight: 0.75, ink });
     if (near > 0) {
       const turn = between(parting[TURN]!, 0, near * ease(struck[TURN]!));
-      pen.ink(small, { weight: 0.5, ink });
+      pen.ink(small, { weight: 0.5 * ease(near, 0, 0.4), ink });
       pen.ink((to) => poly(to, turn, false), { weight: 0.5, ink });
     }
     pen.ink((to) => poly(to, edge), { weight: 1.15, ink });

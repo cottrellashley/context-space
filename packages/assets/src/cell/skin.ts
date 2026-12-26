@@ -1,4 +1,4 @@
-import { mix, type Pen, seeded, TAU, type Trace } from '@hkp/engine';
+import { ease, mix, type Pen, seeded, TAU, type Trace } from '@hkp/engine';
 import { nth } from '../_shared/coming.ts';
 import { curve } from '../_shared/curve.ts';
 import { type Dot, flow, poly, solid } from '../_shared/marks.ts';
@@ -65,6 +65,7 @@ export function skin(pen: Pen, seconds: number, threads: number): void {
         poly(to, smaller([...line, at(last)], thread.under), false);
       });
     },
-    { weight: 0.4 },
+    // the first of them are so fine that they do not look like specks
+    { weight: 0.4 * ease(threads, 0, 0.4) },
   );
 }

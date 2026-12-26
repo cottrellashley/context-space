@@ -61,7 +61,8 @@ function net(pen: Pen, all: readonly (readonly Dot[])[], much: number): void {
         if (long > 0) poly(to, between(points, 0, long), false);
       });
     },
-    { weight: 0.4 },
+    // the first of them are so fine that they do not look like specks
+    { weight: 0.4 * ease(much, 0, 0.4) },
   );
 }
 
