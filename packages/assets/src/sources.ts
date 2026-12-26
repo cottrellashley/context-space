@@ -144,6 +144,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2019,
     url: 'https://doi.org/10.1073/pnas.1813268116',
   },
+  'science-museum-2026': {
+    title: 'Month-going longcase clock, about 1680',
+    by: 'Science Museum Group Collection',
+    year: 2026,
+    url: 'https://collection.sciencemuseumgroup.org.uk/objects/co8558706/month-going-longcase-clock-with-a-1-seconds-pendulum',
+  },
   'spar-2004': {
     title: 'The Origins of Writing',
     by: 'Ira Spar, The Metropolitan Museum of Art',
@@ -154,6 +160,12 @@ export const sources: Readonly<Record<string, Source>> = {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
     year: 2015,
+  },
+  'vincent-2003': {
+    title: 'European Clocks in the Seventeenth and Eighteenth Centuries',
+    by: 'Clare Vincent, The Metropolitan Museum of Art',
+    year: 2003,
+    url: 'https://www.metmuseum.org/en/essays/european-clocks-in-the-seventeenth-and-eighteenth-century',
   },
   'wilde-2001': {
     title:

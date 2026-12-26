@@ -8,6 +8,7 @@ import { dolmen } from './dolmen/facts.ts';
 import { lyre } from './lyre/facts.ts';
 import { painting } from './painting/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
+import { pendulumClock } from './pendulum-clock/facts.ts';
 import { phone } from './phone/facts.ts';
 import { ship } from './ship/facts.ts';
 import { stone } from './stone/facts.ts';
@@ -34,6 +35,7 @@ const shelf: readonly Entry[] = [
   on(lyre, () => import('./lyre/index.ts')),
   on(painting, () => import('./painting/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
+  on(pendulumClock, () => import('./pendulum-clock/index.ts')),
   on(phone, () => import('./phone/index.ts')),
   on(ship, () => import('./ship/index.ts')),
   on(stone, () => import('./stone/index.ts')),
