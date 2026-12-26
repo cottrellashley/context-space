@@ -30,23 +30,42 @@ const BANDS = [
   { beyond: -1, ink: 'ink', weight: 0.48 },
 ] as const;
 const bandOf = ({ swing }: Path) => BANDS.find(({ beyond }) => Math.abs(swing) > beyond);
-const BUNDLES = BANDS.map((band) => ({ ...band, paths: PATHS.filter((path) => bandOf(path) === band) }));
+/**
+ * A small drawing has no room for them all. Every fourth path comes in first as it gets larger, then every other one,
+ * and then the rest, each lot between two of these heights in pixels.
+ */
+const ROOM = [
+  [16, 30],
+  [28, 50],
+  [46, 78],
+] as const;
+const lotOf = ({ number }: Path) => ROOM[number % 4 === 0 ? 0 : number % 2 === 0 ? 1 : 2];
+const BUNDLES = BANDS.flatMap((band) =>
+  ROOM.map((room) => ({
+    ...band,
+    room,
+    paths: PATHS.filter((path) => bandOf(path) === band && lotOf(path) === room),
+  })),
+);
 
 export function draw(pen: Pen, view: View): void {
   const { px, seconds, presence } = view;
   const line = contour(px) / px;
 
-  for (const { paths, ink, weight } of BUNDLES) {
+  for (const { paths, room, ink, weight } of BUNDLES) {
+    const there = ease(px, ...room);
+    if (there === 0) continue;
     pen.ink(
       (to) => {
         for (const path of paths) trace(to, path, seconds, drawn(path, presence));
       },
-      { ink, weight },
+      { ink, weight: weight * there },
     );
   }
-  for (const path of FOLLOWED) {
-    pen.ink((to) => trace(to, path, seconds, drawn(path, presence)), { weight: 0.92 });
-  }
+  FOLLOWED.forEach((path, i) => {
+    const there = i % 2 ? ease(px, 12, 26) : 1;
+    if (there > 0) pen.ink((to) => trace(to, path, seconds, drawn(path, presence)), { weight: 0.92 * there });
+  });
   const straight = ease(presence, 0, 0.7);
   pen.ink(
     (to) => {
@@ -71,7 +90,7 @@ function drawParticle(pen: Pen, { px, seconds, presence }: View, line: number): 
   const hand = ease(px, 210, 300);
   FOLLOWED.forEach((path, i) => {
     // no larger than there is room for: small near the ends, and only every other one in a small drawing
-    const room = clamp(2 * Math.sin(Math.PI * along)) * (i % 2 ? ease(px, 40, 80) : 1);
+    const room = clamp(2 * Math.sin(Math.PI * along)) * (i % 2 ? ease(px, 40, 80) : ease(px, 14, 20));
     const size = room * clamp((drawn(path, presence) - along) / 0.04);
     if (size === 0) return;
     const [x, y] = place(path, along, seconds);
