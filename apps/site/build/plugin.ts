@@ -40,9 +40,5 @@ export const olderSite = (): Plugin => ({
       this.emitFile({ type: 'asset', fileName, source: make() });
   },
 
-  transformIndexHtml: {
-    order: 'post',
-    // Vite takes `vite-ignore` out of a tag and leaves the space that was before it
-    handler: (html) => page(html.replaceAll(' >', '>')),
-  },
+  transformIndexHtml: { order: 'post', handler: page },
 });
