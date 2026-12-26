@@ -84,6 +84,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2023,
     url: 'https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus',
   },
+  'miller-2026': {
+    title: 'Earliest Uses of Symbols of Set Theory and Logic',
+    by: 'Jeff Miller, at the MacTutor History of Mathematics Archive',
+    year: 2026,
+    url: 'https://mathshistory.st-andrews.ac.uk/Miller/mathsym/set/',
+  },
   'mohr-2025': {
     title: 'CODATA recommended values of the fundamental physical constants: 2022',
     by: 'Peter J. Mohr and others, in Reviews of Modern Physics 97',
