@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2004,
     url: 'https://arxiv.org/abs/physics/0412078',
   },
+  'angeli-2013': {
+    title: 'Table of experimental nuclear ground state charge radii: An update',
+    by: 'Istvan Angeli and Krassimira Marinova, in Atomic Data and Nuclear Data Tables 99',
+    year: 2013,
+    url: 'https://www-nds.iaea.org/radii',
+  },
   'bissey-2007': {
     title: 'Gluon flux-tube distribution and linear confinement in baryons',
     by: 'F. Bissey and others, in Physical Review D 76',
@@ -59,6 +65,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'National Institute of Standards and Technology',
     year: 2014,
     url: 'https://www.nist.gov/news-events/news/2014/02/toward-new-precision-measuring-neutron-lifetime',
+  },
+  'nist-oxygen': {
+    title: 'Atomic Weights and Isotopic Compositions for Oxygen',
+    by: 'National Institute of Standards and Technology',
+    year: 2026,
+    url: 'https://www.physics.nist.gov/cgi-bin/Compositions/stand_alone.pl?ele=O',
   },
   'planck-2020': {
     title: 'Planck 2018 results. VI. Cosmological parameters',
