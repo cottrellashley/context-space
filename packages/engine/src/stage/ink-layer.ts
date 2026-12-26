@@ -116,7 +116,16 @@ export function inkLayer(
     name: options.name ?? 'ink',
     kind: '2d',
     start() {
-      forget = onArrival(() => arrivals++);
+      // what was drawn before something came has to be drawn again with it, and so has what was lettered without its font
+      const came = (): void => {
+        arrivals++;
+      };
+      const deaf = onArrival(came);
+      document.fonts?.addEventListener('loadingdone', came);
+      forget = () => {
+        deaf();
+        document.fonts?.removeEventListener('loadingdone', came);
+      };
     },
     draw(context, picture) {
       const { screen, dpr, inks } = picture;
