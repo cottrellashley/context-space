@@ -37,6 +37,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2018,
     url: 'https://doi.org/10.1038/s41559-018-0644-x',
   },
+  'beyene-2013': {
+    title: 'The characteristics and chronology of the earliest Acheulean at Konso, Ethiopia',
+    by: 'Yonas Beyene and others, in Proceedings of the National Academy of Sciences 110',
+    year: 2013,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3562807',
+  },
   'clark-2018': {
     title: 'Biology 2e',
     by: 'Mary Ann Clark, Matthew Douglas and Jung Choi, for OpenStax',
