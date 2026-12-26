@@ -340,6 +340,48 @@ describe('the ends of depth, and its places', () => {
   });
 });
 
+describe('two things that lie into each other', () => {
+  it('are both to be gone into, whichever of them the reader came to first', async () => {
+    // as the atoms of a molecule, of which each covers a third of the next
+    const atom = make(
+      'atom',
+      { draw: () => {} },
+      { parts: [{ id: 'kern', asset: 'grain', is: 'made-of', at: { x: 0, y: 0, size: 1e-4 } }] },
+    );
+    const pair = make(
+      'pair',
+      { draw: () => {} },
+      {
+        parts: ['one', 'two'].map((id, i) => {
+          return { id, asset: 'atom', is: 'made-of' as const, at: { x: i * 0.4 - 0.2, y: 0, size: 0.6 } };
+        }),
+      },
+    );
+    const view = await look([pair, atom, grain]);
+    const { camera } = view;
+    camera.fly(view.find('one'), view.now(), { fill: 1 });
+    view.settle();
+    expect(camera.held.path).toBe('one');
+    // a little to one side it is still the first, and it does not go to and fro between the two
+    const held: string[] = [];
+    for (let i = 0; i < 26; i++) {
+      camera.pan(-10, 0);
+      view.picture();
+      if (held.at(-1) !== camera.held.path) held.push(camera.held.path);
+    }
+    expect(held).toEqual(['one', 'two']);
+    expect(view.frameOf('two').x).toBeCloseTo(195, 6);
+    camera.touched = true;
+    for (let i = 0; i < 400; i++) {
+      camera.zoom(1.03);
+      view.picture();
+    }
+    camera.touched = false;
+    view.settle();
+    expect(camera.held.path).toBe('two/kern');
+  });
+});
+
 describe('the place a reader is at', () => {
   it('is kept in the units of the thing, however it is turned', async () => {
     const view = await look([ball, stone, grain]);

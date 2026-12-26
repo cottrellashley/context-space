@@ -316,13 +316,13 @@ export class Camera {
   }
 
   /**
-   * Take hold of what the reader has come to: the part that fills the middle of the screen, or the whole when the part
-   * in hand has become small or gone to one side. Nothing on the screen moves by it.
+   * Take hold of what the reader has come to: the part that fills the middle of the screen, or the one beside it, or the
+   * whole when the part in hand has become small or gone to one side. Nothing on the screen moves by it.
    */
   follow(bodies: readonly Body[], now: Now): void {
     if (this.#motion.kind === 'fly') return;
     // after a flight that was stopped it can be a long way to what there is to hold
-    for (let i = 0; i < 500 && (this.#inwards(bodies) || this.#outwards(now)); i++) {}
+    for (let i = 0; i < 500 && (this.#inwards(bodies) || this.#across(bodies) || this.#outwards(now)); i++) {}
   }
 
   #inwards(bodies: readonly Body[]): boolean {
@@ -334,6 +334,27 @@ export class Camera {
       if (!node.isIn(this.#held) || asideOf(facts, frame, this.#screen) > 0.5) continue;
       const near = nearness(frame, this.#screen, facts) * view.presence;
       if (near > most) [best, most] = [body, near];
+    }
+    if (!best) return false;
+    this.#take(best.node, best.frame);
+    return true;
+  }
+
+  /**
+   * Two parts can lie into each other, as the atoms of a molecule do, and then the first is still near when the reader has
+   * come to the middle of the second. The other has to be a good deal nearer, or the camera would go to and fro.
+   */
+  #across(bodies: readonly Body[]): boolean {
+    const { whole, facts } = this.#held;
+    if (!whole) return false;
+    let best: Body | undefined;
+    let least = Math.min(0.5, asideOf(facts, this.#frame, this.#screen) * 0.8);
+    for (const body of bodies) {
+      const { node, facts, frame } = body;
+      if (node === this.#held || node.whole !== whole || frame.px < fitOf(facts, this.#screen) * 0.7)
+        continue;
+      const aside = asideOf(facts, frame, this.#screen);
+      if (aside < least) [best, least] = [body, aside];
     }
     if (!best) return false;
     this.#take(best.node, best.frame);
