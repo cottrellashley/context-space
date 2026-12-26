@@ -1,0 +1,208 @@
+# Vision
+
+The Human Knowledge Project is a platform for exploring everything people know as one continuous world. You can travel from the widest view of that world down to a single idea you can play with. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md).
+
+## The goal
+
+> To compact all of human knowledge in the most visually intuitive and interactively interesting and engaging as possible.
+
+The deeper aim is to work human curiosity so hard that people break out of the boundaries between knowledge domains. Someone who comes for physics should find themselves in music or biology without noticing a border.
+
+Each part of the goal asks for something specific:
+
+| Part of the goal | What it commits the platform to |
+| --- | --- |
+| Compact | Each idea is reduced to the clearest picture or object that still tells the truth about it. |
+| All of human knowledge | Every domain has a place from the start, even before it has lessons. |
+| Visually intuitive | You grasp the main point by looking, before you read a word. |
+| Interactive | You learn by changing something and watching what follows. |
+| Engaging | There is always a next thing you want to find out. |
+
+It is a platform because four parts have to work together and keep growing: a world to explore, an engine that brings it to life, lessons that teach, and a record of what each person has discovered. A website is only how people reach it. What exists today is the beginning.
+
+## What exists today
+
+The platform already has a front page, courses and lessons. These counts were taken on 26 December 2026.
+
+| Part | Today |
+| --- | --- |
+| The Space (home) | One chart with scale across and complexity up. Time runs back into the page as a pile of ten ages. It shows drawings of 23 things and the names of 14 fields. |
+| Plates (courses) | 116 subjects in 14 fields, joined by 331 connections with a reason on each. Every plate has modules and a shelf of free books and university courses. |
+| Lessons | 49 written, with 53 moving figures and 281 questions. Only 2 of the 116 plates have any. |
+| Paths | Eight made by hand, from 12 to 25 ideas long. |
+| Not built yet | Zoom, the asset library, the history map, committing to a goal, and the question of what it all stands on. |
+
+## What a visit feels like
+
+This example shows the finished experience, from everything to one idea and out again.
+
+1. You open the Space and see all of knowledge in one picture. A faint field moves through the gaps between things.
+2. You scroll, and time runs backward. Cities vanish, continents drift, and the universe narrows toward a point.
+3. You return to today and zoom in on the Earth. Time slows down as you get closer, until you can watch Rome rise and fall.
+4. You decide you want to understand tangent vectors. The way there lights up in yellow across the Space.
+5. You open the Geometry plate. It is a map of ideas and what each one leans on, with your next step lit.
+6. You enter the lesson. You drag a point along a curve and an arrow follows it. Only afterwards does the page tell you what the arrow is called.
+7. A mini-map has stayed in view the whole time. You touch it and rise back up to the plate, then to the Space.
+8. You keep zooming out, past the edge of everything, and reach the question of what it all stands on.
+
+## From high level to granular
+
+There are three places to stop, and one continuous zoom between them. Scrolling moves through time. Zooming moves closer or further away.
+
+| Level | What it is | What you do there |
+| --- | --- | --- |
+| The Space | Home. Everything, by scale, complexity and time. | Roam, travel through time, choose something to reach |
+| A plate | A course, larger than a module and smaller than a degree. It opens on a map of its ideas. | See what leans on what, and pick an idea |
+| A lesson | One idea, as a chapter-like page with text and interactive objects. | Learn it by doing it |
+
+Three rules hold at every level:
+
+- **Movement is continuous.** Going deeper is a zoom or a change of shape, never a jump to an unrelated page.
+- **There is one picture on the screen at a time.** It can be read at a glance, on a phone first.
+- **You always know where you are.** The way back up is as clear as the way down.
+
+### Plates open on their map
+
+The map of geometry and topology is the model: ideas joined by what they lean on, in named regions. Ideas without a lesson yet are drawn in dashes. Field theory's six maps become one map with six regions.
+
+**Proposed:** a plate with no lessons gets a map made from its modules, each leading to a chapter on its shelf. Every plate then opens on a map from the first day.
+
+### The mini-map
+
+The mini-map stays in view on every page below home. It shows the Space at the size of a stamp with your place marked, opening into the map of the plate. Touching either picture takes you up to that level.
+
+### Committing to something
+
+A person can choose something to reach, and the platform builds a visual path to it.
+
+- The path is worked out from what needs what, and skips anything they have marked as understood.
+- It is lit in yellow at all three levels: the plates it crosses, the ideas on a plate's map, and the next step in a lesson.
+- One path is active at a time. It can be put down and picked up again.
+- Where a path crosses a plate with no lessons, the stop is a chapter from that plate's shelf.
+- Later, the goal can be a thing as well as an idea, such as an atomic clock or a brain.
+
+## The field: one continuous background
+
+The field theory background comes back, and it fills the blank space in both the plates and the main page squares. In physics, a field has a value at every point in space, so nowhere is truly empty. Here it says the same about knowledge: there are no gaps between concepts or domains.
+
+It has three jobs:
+
+- **Connect frames.** When a scene changes, the field keeps moving through the change. The old objects dissolve into it and the new ones form out of it.
+- **Connect objects.** Objects inside a tile bend the field around them, so you can see them acting on each other.
+- **Connect tiles.** All tiles look onto the same field. A line that leaves one square continues in the next.
+
+**Proposed** behaviour:
+
+- The field carries meaning. It is denser where ideas are strongly related and calm where they are not. The 331 connections between plates already give it something real to follow.
+- It is drawn in the site's own hand, as fine ink lines, and stays behind everything. Nothing slides over the chart.
+- It responds gently to the pointer or a touch, so the space feels alive before anything is clicked.
+- It stays quiet behind text, and it holds still for people who have asked their device to reduce motion.
+
+### More room on the screen
+
+Objects, labels and panels get smaller so the screen feels larger. The space this frees belongs to the field, which makes the emptiness useful. Text people need to read stays at a comfortable size, and small objects keep a generous area to tap.
+
+## The map: regions that overlap
+
+Position on the Space has a fixed meaning: scale runs across and complexity runs up. Physics describes simple things at every scale, so it lies low and wide. Mathematical Physics returns to the bottom of the Physics region, and the map shows that this part is also a subset of Mathematics.
+
+The mathematics beneath the physical world is only a small part of all mathematics, and that has to be obvious at a glance. The drawing shows how the regions relate, not their final positions.
+
+![Mathematical Physics is the bottom of the Physics region and also a part of Mathematics](images/mathematical-physics.svg)
+
+The field lines run through every border, because a border marks where a name changes and not where an idea stops. You can enter Mathematical Physics from above, as a physicist, or from below, as a mathematician, and arrive at the same place.
+
+**Proposed** rules for the rest of the map:
+
+- **An idea exists once and can belong to several regions.** Waves is one idea that Physics, Mathematics and Music all lead to, not three copies.
+- **Shared areas are destinations in their own right.** Biophysics, physical chemistry and the mathematics of music deserve the same treatment as Mathematical Physics.
+- **Connections say what kind they are.** One idea can require, extend, unify, approximate or emerge from another, and each kind can be drawn differently.
+- **What is low is stable.** Things low on the chart barely change, and things high on it change quickly. The movement of each object can show this.
+- **Culture is a mesh of mind and matter.** Art, poetry and economics belong to both, and the map should show them woven between the two.
+
+## Lessons: where the learning happens
+
+A lesson is something you do, in the way brilliant.org teaches. Today the first question comes almost three quarters of the way down a page. That order turns round: you look, move, predict or choose first, and the definition arrives as the name of what you just found.
+
+**Proposed** pattern, using tangent vectors as the first example:
+
+1. Drag a point along a curve. An arrow follows it, showing how fast and which way.
+2. Three curves pass through the point. Choose which of them share the arrow, then see.
+3. Swap the chart underneath. The two numbers change and the arrow does not.
+4. Swap it once more and set the new numbers yourself. The rule that gets them right is the chain rule.
+5. Read the definition in full, with its source.
+6. Leave through a door to a related idea, with at least one door into a different field.
+
+The full text stays available for reading straight through, so a lesson can stand in for its sources. The teaching always comes from those sources. The platform adds the order, the connections and the colour, and never invents the content.
+
+## The engine: one library of living assets
+
+Everything drawn comes from one core library that works like a game engine. The universe, the Earth, a brain and a tangent vector are all assets. Each is built once, has its own life through time, and is the same asset wherever it appears.
+
+| What you change | What the object does | Example |
+| --- | --- | --- |
+| Time | Lives through its history | The Earth cools, floods, drifts, freezes, turns green and gains borders |
+| Scale | Opens to show its parts | A drop of water opens into molecules, then atoms |
+| Complexity | Gains or sheds detail | A simple pendulum gains a second arm and turns chaotic |
+
+Each asset knows its size, its complexity, when it began and ended, what it is made of, how it changes, how a person can handle it, and where those facts come from.
+
+**Proposed** rules that every asset obeys, and that a script can check:
+
+- Nothing is larger than what it sits in, or older than what it is made of.
+- Every moment can be reached from either side and held there, so nothing jumps.
+- Every change names its source, or says that it is a guess.
+- An asset does not know which page it is on, so it works anywhere.
+
+One clock and one camera serve the whole platform. The clock slows as you zoom in: across the universe a step can be billions of years, and over Europe it is about a century.
+
+**The Earth comes first.** It changes without a jump from 4.6 billion years ago to today. The same Earth then appears in the lesson on manifolds, where you cut it into maps. One asset working at both ends of the platform proves the engine.
+
+## The shape of time
+
+The pile of ages behind the chart takes the S-curve shape of the expanding universe. It is a point at the Big Bang and wide today. The curve is true: it follows from how large the universe was at each of the ten ages.
+
+The tiling stays, and so do tags such as "the Big Bang" and "the first cells", and the TIME label. The earliest sheets are too small to hold words, so the tags stand outside the curve and join their sheet by a fine line. The part you touch stays an even strip for every age.
+
+## The history map
+
+World history becomes something you scroll through, in two views that move together:
+
+- **On the globe:** the borders of the moment, drawn on the Earth.
+- **Unrolled:** a band for every state or people, region by region, as wide as its reach.
+
+You get there by zooming in on the Earth in the last six thousand years, or from the History plate. The Schofield & Sims timeline is the inspiration for the idea only, and none of its drawing is copied.
+
+Two open datasets can supply the facts. Check both licences again before use, and credit them on the page.
+
+| Data | Covers | Source |
+| --- | --- | --- |
+| Continents | The last billion years | [Merdith and others](https://zenodo.org/records/13635864) |
+| Borders of states | 3400 BC to 2024 | [Cliopatria](https://zenodo.org/records/13363121) |
+
+Historians dispute many of these borders, and the page has to say so. Cliopatria covers only states. Hunters, herders and early farmers need another source, or an honest blank.
+
+## What it all stands on
+
+Nobody knows what the world ultimately is, and the platform shows that instead of hiding it. You find it by zooming out past the edge of the Space.
+
+The physical world turns out to lie inside mathematics. The mathematics lies inside a mind. That mind lives in the physical world, which is where you started. The loop has no end.
+
+| If you stop at | You hold |
+| --- | --- |
+| Mathematics | Platonism |
+| Mind | Idealism |
+| Matter | Physicalism, which is what "realism" means here |
+
+The page never says where to stop. Each thing must be seen inside the next, not resting on top of it. Everything keeps its place while you pull back. The scrolling view of time, scale and complexity stays exactly as it is.
+
+## Gamification: curiosity is the reward
+
+Game mechanics are there to pull people further into the world. The lit path is the first one. **Proposed** additions:
+
+- **Discovery.** The Space brightens where you have been, so your own picture of knowledge grows.
+- **Crossings.** Moving between fields through a shared idea is the most celebrated thing you can do, because it is the point of the platform.
+- **Challenges.** Puzzles are solved by handling the object, not only by picking from a list of answers.
+- **Expeditions.** Guided routes follow one idea across many fields, such as waves from the ocean to a violin string to the atom.
+
+Points for simply turning up, and penalties for missing a day, are left out. They reward habit and not curiosity.
