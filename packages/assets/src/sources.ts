@@ -31,6 +31,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2014,
     url: 'https://doi.org/10.1155/2014/503645',
   },
+  'betts-2018': {
+    title: "Integrated genomic and fossil evidence illuminates life's early evolution and eukaryote origin",
+    by: 'Holly C. Betts and others, in Nature Ecology & Evolution 2',
+    year: 2018,
+    url: 'https://doi.org/10.1038/s41559-018-0644-x',
+  },
   'clark-2018': {
     title: 'Biology 2e',
     by: 'Mary Ann Clark, Matthew Douglas and Jung Choi, for OpenStax',
@@ -80,6 +86,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Christopher J. Lepre and others, in Nature 477',
     year: 2011,
     url: 'https://doi.org/10.1038/nature10372',
+  },
+  'miao-2024': {
+    title: '1.63-billion-year-old multicellular eukaryotes from the Chuanlinggou Formation in North China',
+    by: 'Lanyun Miao, Zongjun Yin, Andrew H. Knoll, Yuangao Qu and Maoyan Zhu, in Science Advances 10',
+    year: 2024,
+    url: 'https://doi.org/10.1126/sciadv.adk3208',
   },
   'miller-2026': {
     title: 'Earliest Uses of Symbols of Set Theory and Logic',
