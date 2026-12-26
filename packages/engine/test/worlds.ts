@@ -216,9 +216,10 @@ const HOUSES = (() => {
     return [x, 0.45 - high, 0.05 + random() * 0.06, high] as const;
   }).sort((a, b) => a[1] - b[1]);
 })();
-function town(pen: Pen, { presence }: View): void {
+/** It grows all through its life, so it is another picture at every moment. */
+function town(pen: Pen, { presence, now }: View<{ grown: number }>): void {
   HOUSES.forEach(([x, y, wide, high], i) => {
-    const much = part(presence * HOUSES.length, i, i + 1);
+    const much = part(presence * now.grown * HOUSES.length, i, i + 1);
     if (much <= 0) return;
     const wall: Trace = (to) => to.rect(x, y + high * (1 - much), wide, high * much);
     pen.clear(wall);
@@ -282,8 +283,8 @@ function globe(pen: Pen, { presence, seconds, hand }: View<Values, Spin>): void 
   });
 }
 
-/** Every kind of drawing there is here, and how many pictures a second it asks for. */
-const KINDS: readonly [name: string, form: Form<any, any, any>][] = [
+/** Every kind of drawing there is here, and how many pictures a second it asks for. One in eight changes all the time. */
+const KINDS: readonly [name: string, form: Form<any, any, any>, changes?: true][] = [
   ['pebble', { draw: pebble }],
   ['leaf', { draw: leaf, rate: 13 }],
   ['shell', { draw: shell }],
@@ -291,7 +292,7 @@ const KINDS: readonly [name: string, form: Form<any, any, any>][] = [
   ['tablet', { draw: tablet }],
   ['dust', { draw: dust, rate: 13 }],
   ['tree', { draw: tree, rate: 9 }],
-  ['town', { draw: town }],
+  ['town', { draw: town }, true],
 ];
 
 // -------------------------------------------------------------------------------------------------- a chart of a hundred
@@ -302,10 +303,22 @@ const ROWS = [0.15, 0.062, 0.048, 0.098, 0.036, 0.034, 0.075, 0.027, 0.026, 0.11
 const WIDE = 0.462;
 
 const thing = (i: number): AnyAsset => {
-  const [kind, form] = KINDS[(i * 5 + (i >> 3)) % KINDS.length]!;
+  const [kind, form, changes] = KINDS[(i * 5 + (i >> 3)) % KINDS.length]!;
   // they come about one after another, all through time
   const from = 13.5e9 * 0.8 ** (i % 60) + 200;
-  return make(`${kind}-${i}`, form, { life: { from, rise: from / 12 } });
+  const state = (at: number, id: string, grown: number) => {
+    return { at, id, say: 'It has grown so far.', set: { grown }, source: made_up };
+  };
+  return make(`${kind}-${i}`, form, {
+    life: { from, rise: from / 12 },
+    ...(changes && {
+      values: { grown: 1 },
+      changes: {
+        time: [state(from, 'young', 0.2), state(0, 'old', 1)],
+        between: { grown: 'log' },
+      },
+    }),
+  });
 };
 
 /** A page of specimens, small and large, each with a life of its own. */
