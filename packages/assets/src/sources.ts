@@ -36,6 +36,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2023,
     url: 'https://doi.org/10.7185/geochemlet.2319',
   },
+  'huang-2016': {
+    title: 'Convergent evolution of caffeine in plants by co-option of exapted ancestral enzymes',
+    by: 'Ruiqi Huang and others, in Proceedings of the National Academy of Sciences 113',
+    year: 2016,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5035902',
+  },
   'libbrecht-2019': {
     title: 'Snow Crystals',
     by: 'Kenneth G. Libbrecht',
@@ -48,10 +54,23 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2023,
     url: 'https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus',
   },
+  'nist-2026': {
+    title: 'Caffeine, in the NIST Chemistry WebBook',
+    by: 'National Institute of Standards and Technology',
+    year: 2026,
+    url: 'https://webbook.nist.gov/cgi/cbook.cgi?ID=C58082',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
     year: 2015,
+  },
+  'vignale-2025': {
+    title:
+      'Yerba mate (Ilex paraguariensis) genome provides new insights into convergent evolution of caffeine biosynthesis',
+    by: 'Federico A. Vignale and others, in eLife 13',
+    year: 2025,
+    url: 'https://elifesciences.org/articles/104759',
   },
   'wilde-2001': {
     title:
