@@ -186,6 +186,11 @@ export class Camera {
     return true;
   }
 
+  /** Whether it has gone anywhere since it was last asked how far. */
+  get hasMoved(): boolean {
+    return Object.values(this.#moved).some((much) => Math.abs(much) > 1e-9);
+  }
+
   /**
    * How far it has gone since this was last asked, unbroken by its taking hold of something else. What lies under
    * everything, and is not a thing the camera could hold, is moved by this. Going straight to a place does not count.

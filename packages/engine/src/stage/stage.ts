@@ -34,6 +34,8 @@ const SOON = 0.014;
 const FAR_ENOUGH = 1e3;
 /** So many pictures of the browser's go by, with a hand on the stage and nothing new to draw, before it rests. */
 const IDLE = 12;
+/** So many go by with nothing moving before a picture is drawn in no hurry again, as sharp as it can be. */
+const PAUSE = 6;
 
 export interface StageOptions {
   /** The element the picture fills. It has to have a size of its own. */
@@ -84,6 +86,12 @@ export class Stage {
   /** Seconds that have passed since the last picture and have moved nothing yet. */
   #owed = 0;
   #idle = 0;
+  /** More than 0 while the picture moves, and for some pictures after that. */
+  #hurry = 0;
+  /** The last time round a picture was drawn that moved. */
+  #hurried = false;
+  /** Where the pointer was in the last picture. */
+  #was: Point | undefined;
   #seen = true;
   #stale = true;
   #touched = false;
@@ -200,6 +208,7 @@ export class Stage {
   /** Draw this moment at once and as well as it can be drawn, with the reader's own clock at a given second. */
   shot(seconds = this.#seconds): Picture {
     this.#seconds = seconds;
+    this.#rule();
     const picture = this.#draw(0, false);
     if (this.#stale) this.#ask();
     return picture;
@@ -233,7 +242,8 @@ export class Stage {
   #sleep(): void {
     cancelAnimationFrame(this.#frame);
     clearTimeout(this.#pause);
-    this.#frame = this.#pause = this.#last = this.#owed = this.#idle = 0;
+    this.#frame = this.#pause = this.#last = this.#owed = this.#idle = this.#hurry = 0;
+    this.#hurried = false;
   }
 
   #turn(time: number): void {
@@ -242,7 +252,14 @@ export class Stage {
     const { clock, camera, world } = this;
     const gap = Math.max(0, time - this.#last) / 1000;
     this.#last = time;
+    if (this.#hurried) this.#governor.heed(gap);
+    this.#hurried = false;
     const going = clock.moving || camera.moving;
+    if (going || (this.#touched && this.#hasMoved())) this.#hurry = PAUSE;
+    else if (this.#hurry > 0) {
+      this.#hurry = this.#touched ? this.#hurry - 1 : 0;
+      if (this.#hurry === 0) this.#stale = true;
+    }
     // when only the drawings move by themselves, there is no need for more pictures than they ask for
     const every = 1 / this.#rate();
     // what is drawn seldom has a long time coming to it, and is given all of it
@@ -263,10 +280,11 @@ export class Stage {
     if (!this.still) this.#seconds += dt;
     // what is on its way has to be drawn again, and once more when it has arrived, because then there is no hurry
     this.#stale = on || going;
-    const hurried = going || this.#touched;
-    if (hurried && this.#governor.heed(gap)) this.#fit();
+    this.#hurried = this.#hurry > 0;
+    // a slow device is given fewer pixels while things move, and has all of them for a picture that is looked at
+    this.#rule(this.#hurried ? this.#governor.quality : 1);
     try {
-      this.#draw(dt, hurried);
+      this.#draw(dt, this.#hurried);
     } finally {
       // whoever listens to the pictures may have made a mistake, and that is no reason to stop
       const rate = this.#rate();
@@ -274,6 +292,13 @@ export class Stage {
       else if (rate > 0) this.#ask(1 / rate);
       else this.#sleep();
     }
+  }
+
+  /** Whether the time, the place or the reader's finger is another than in the last picture. */
+  #hasMoved(): boolean {
+    const [is, was] = [this.pointer, this.#was];
+    if (is && was && (is.x !== was.x || is.y !== was.y)) return true;
+    return this.clock.ago !== this.#before || this.camera.hasMoved;
   }
 
   /** How many pictures a second are wanted by what moves of its own accord. */
@@ -314,6 +339,7 @@ export class Stage {
       hurried,
     };
     this.#before = now.ago;
+    this.#was = this.pointer;
     const ready = this.#sheets.filter((sheet) => sheet.ready);
     const boxes = ready.flatMap((sheet) => this.#try(sheet, () => sheet.layer.place?.(scene)) ?? []);
     const picture: Picture = { ...scene, boxes };
@@ -402,14 +428,19 @@ export class Stage {
       this.camera.resize(screen);
       changed = true;
     }
-    this.#dpr = Math.min(devicePixelRatio || 1, this.#sharpness) * this.#governor.quality;
+    return this.#rule() || changed;
+  }
+
+  /** Give the canvases as many pixels as they should have. Says whether any of them has changed, and so is empty now. */
+  #rule(quality = 1): boolean {
+    const { width, height } = this.camera.screen;
+    this.#dpr = Math.min(devicePixelRatio || 1, this.#sharpness) * quality;
+    const [across, down] = [Math.round(width * this.#dpr), Math.round(height * this.#dpr)];
+    let changed = false;
     for (const { canvas } of this.#sheets) {
-      if (!canvas) continue;
-      const width = Math.round(screen.width * this.#dpr);
-      const height = Math.round(screen.height * this.#dpr);
-      if (canvas.width === width && canvas.height === height) continue;
-      canvas.width = width;
-      canvas.height = height;
+      if (!canvas || (canvas.width === across && canvas.height === down)) continue;
+      canvas.width = across;
+      canvas.height = down;
       changed = true;
     }
     return changed;
