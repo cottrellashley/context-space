@@ -2,6 +2,7 @@ import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { ant } from './ant/facts.ts';
 import { brain } from './brain/facts.ts';
 import { cell } from './cell/facts.ts';
+import { crowd } from './crowd/facts.ts';
 import { dinosaur } from './dinosaur/facts.ts';
 import { dna } from './dna/facts.ts';
 import { eye } from './eye/facts.ts';
@@ -23,6 +24,7 @@ const shelf: readonly Entry[] = [
   on(ant, () => import('./ant/index.ts')),
   on(brain, () => import('./brain/index.ts')),
   on(cell, () => import('./cell/index.ts')),
+  on(crowd, () => import('./crowd/index.ts')),
   on(dinosaur, () => import('./dinosaur/index.ts')),
   on(dna, () => import('./dna/index.ts')),
   on(eye, () => import('./eye/index.ts')),

@@ -80,6 +80,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2023,
     url: 'https://doi.org/10.1098/rspb.2022.2490',
   },
+  'moussaid-2012': {
+    title: 'Traffic Instabilities in Self-Organized Pedestrian Crowds',
+    by: 'Mehdi Moussaïd and others, in PLoS Computational Biology 8',
+    year: 2012,
+    url: 'https://doi.org/10.1371/journal.pcbi.1002442',
+  },
   'neubauer-2018': {
     title: 'The evolution of modern human brain shape',
     by: 'Simon Neubauer, Jean-Jacques Hublin and Philipp Gunz, in Science Advances 4',
