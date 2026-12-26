@@ -38,5 +38,6 @@ export const KINDS: readonly Kind[] = [
   { id: 'earth', name: 'The Earth', group: 'planets', from: 4.55e9, size: 1 },
   { id: 'moon', name: 'The Moon', group: 'planets', from: 4.5e9, size: 0.5 },
   { id: 'mars', name: 'Mars', group: 'planets', from: 4.55e9, size: 0.72 },
-  { id: 'exoplanet', name: 'Exoplanet', group: 'planets', from: 6e9, size: 1.2 },
+  { id: 'exoplanet', name: 'Exoplanet', group: 'planets', from: 7.6e9, size: 0.95 },
+  { id: 'hot-jupiter', name: 'Hot Jupiter', group: 'planets', from: 6e9, size: 1.2 },
 ];

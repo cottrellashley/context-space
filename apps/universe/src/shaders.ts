@@ -1,3 +1,5 @@
+import { GLOBES } from './globes.ts';
+
 /** Ink on paper, or chalk on a board. The hatching and the colours are those of the mini-map, for a real camera. */
 const HEAD = `#version 300 es
   precision highp float; precision highp int; precision highp sampler2D;`;
@@ -53,7 +55,7 @@ export const BALL = [
   `${HEAD}
   uniform vec4 lens; uniform vec3 mid; uniform vec2 page; out vec2 q; 
   void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float r = mid.z * 1.25 + 14.; vec2 p = mid.xy + q * r; q *= r; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
-  `${HEAD}${INK}
+  `${HEAD}${INK}${GLOBES}
   in vec2 q; out vec4 o; uniform int kind; uniform float fade, near, heat, wet, frostN, frostS, frostly, young, blue, red, coarse; uniform vec3 mid, wash, c0; uniform mat3 body; uniform vec4 lens; uniform vec2 page;
   void main() {
     vec3 n; float e, px = 1. / mid.z;
@@ -62,7 +64,7 @@ export const BALL = [
       float b = dot(r, c0); vec3 m = c0 - r * b; float d = length(m); float cc = length(c0), rim = 1. ; float h = max(1. - d * d, 0.); 
       vec3 s = r * (b - sqrt(h)) - c0; n = d < 1. ? normalize(s) : normalize(-m); e = (d - 1.) / fwidth(d);
     } else { vec2 u = vec2(q.x, -q.y) * px; float d = length(u); n = vec3(u, sqrt(max(1. - d * d, 0.))); if (kind == 1 && coarse > 0.) { vec3 w = vec3(u / max(d, 1e-3), 0.) * body; d -= coarse * .16 * (noise(w * 1.7 + sec * .07) - .5) + coarse * .05 * (noise(w * 5. - sec * .1) - .5); n = vec3(u, sqrt(max(1. - d * d, 0.))); } e = (d - 1.) * mid.z; if (d >= 1.) n = vec3(u / d, 0.); }
-    float in_ = smoothstep(.6, -.6, e * dpr), edge = smoothstep(1.5, .3, abs(e) * 1. - .1) ; vec3 l = n * body; vec3 c = wash; float bump = 0., much = smoothstep(6., 40., mid.z), glow = 0.;
+    float in_ = smoothstep(.6, -.6, e * dpr), edge = smoothstep(1.5, .3, abs(e) * 1. - .1) ; vec3 l = n * body; vec3 c = wash; float bump = 0., much = smoothstep(6., 40., mid.z), glow = 0., line = 0.;
     if (kind == 1) { // a sun
       float many = mix(5., 1.9, coarse); float g = fbm(l * many + vec3(0., sec * .05, 0.)), f = pow(max(n.z, 0.), .6); float lit = clamp(.35 + .5 * f + (g - .5) * (.5 + .7 * coarse) - .55 * young - .3 * red, 0., 1.);
       c = mix(fire(lit), core, .25 * f * (1. - young) * (1. - red));
@@ -80,8 +82,9 @@ export const BALL = [
       float s = asin(clamp(l.y, -1., 1.)) * 57.29578; float edgeN = frostN + (fbm(l * 6.) - .5) * 14. * smoothstep(0., 8., frostN) , edgeS = frostS + (fbm(l * 6. + 9.) - .5) * 14. * smoothstep(0., 8., frostS);
       float white = max(smoothstep(-.4, .4, s - edgeN), smoothstep(-.4, .4, -s - edgeS)) * frostly; c = mix(c, ice, white * .92);
       much *= .82;
-    } else { bump = (fbm(l * 5.) - .5) * .4; }
-    vec3 t = toned(c, n, bump, much * (1. - glow)); t = mix(t, c, glow); t = mix(t, ink, edge * smoothstep(3., 8., mid.z) * (kind == 1 ? .55 : .95));
+    } else if (kind > 4) globe(kind, l, transpose(body) * lamp, mid.z, c, bump, line, glow);
+    else { bump = (fbm(l * 5.) - .5) * .4; }
+    vec3 t = toned(c, n, bump, much * (1. - glow)); t = mix(t, c, glow); t = mix(t, ink, line * much / .82 * (dark > .5 ? .6 : .9)); t = mix(t, ink, edge * smoothstep(3., 8., mid.z) * (kind == 1 ? .55 : .95));
     float a = max(in_, edge * step(3., mid.z)); if (mid.z < 3.) t = kind == 1 ? mix(dark > .5 ? core : hot, dark > .5 ? ink : sea, blue) : ink;
     o = vec4(t * a, a) * fade;
   }`,

@@ -1,8 +1,8 @@
-import type { Lens } from './earth.ts';
 import { lives } from './lives/index.ts';
 import type { Name } from './names.ts';
 import type { Span } from './pace.ts';
 import type { PlaceId } from './places.ts';
+import type { Fit, Lens } from './universe.ts';
 
 /** What the world tells everything in it, each time it is drawn: where the reader is, when, and what they look for. */
 export interface View {
@@ -57,6 +57,8 @@ export interface World {
 }
 /** Something that lives on the Earth and is not part of it, such as the people in the records. */
 export interface Guest {
+  /** Where it has anything to show. Without this it is asked whenever the Earth is held. */
+  readonly seen?: readonly Fit[];
   wake?(world: World): void;
   show(view: View): Shown;
   /** How fast it would like time to go, in years before 2026. The slowest wish in view is the one that is kept. */
@@ -64,7 +66,7 @@ export interface Guest {
   /** Anything that is different when the wishes are. */
   readonly mood?: string;
   /** A touch on the ground. Says whether it was taken. */
-  touch?(view: View, x: number, y: number): boolean;
+  touch?(view: View, x: number, y: number, spot?: readonly [lon: number, lat: number]): boolean;
 }
 /** Everything that has been asked in. */
 export const guests: Guest[] = [lives];
