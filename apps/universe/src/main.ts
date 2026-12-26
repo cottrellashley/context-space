@@ -15,6 +15,7 @@ import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
 import { back, Eye, facing, smooth } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
+import { records } from './lives/index.ts';
 import { type Name, Names } from './names.ts';
 import { nations } from './nations.ts';
 import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
@@ -1033,6 +1034,16 @@ const side = new SidePage<Stand>($('#open'), {
   stand: () => standHere(),
   back: (s) => goBack(s),
   read: plainPage,
+  find: (words) =>
+    records
+      .search(words)
+      .filter((e) => readable(e.id))
+      .slice(0, 30)
+      .map((e) => ({
+        name: e.name,
+        gloss: records.tags[e.tags?.[0] ?? '']?.name ?? 'in the universe',
+        open: e.id,
+      })),
 });
 /** What the reader is with: something small that they touched, somebody they follow, or else what is held. */
 const withNow = (): string =>
