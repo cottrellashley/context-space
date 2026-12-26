@@ -28,6 +28,9 @@ export type PlaceId =
   | 'red-dwarf'
   | 'neutron-star'
   | 'earth'
+  | 'venus'
+  | 'mars'
+  | 'exoplanet'
   | 'moon';
 /** Somewhere to be. Everything that can be gone to is one of these, and nothing else is known about it by the eye. */
 export interface Place {
@@ -68,8 +71,10 @@ const SKY: readonly (readonly [PlaceId, number, number, number])[] = [
   ['supergiant', 199.79, -8.96, 168.1],
   ['red-dwarf', 313.94, -1.93, 1.301],
   ['neutron-star', 184.56, -5.78, 2000],
+  ['exoplanet', 69.71, -56.64, 12.47],
 ];
-export function neighbours(sun: Vec): Record<'supergiant' | 'red-dwarf' | 'neutron-star', Vec> {
+type Neighbour = 'supergiant' | 'red-dwarf' | 'neutron-star' | 'exoplanet';
+export function neighbours(sun: Vec): Record<Neighbour, Vec> {
   const inward = unit(times(sun, -1));
   // the way that the Sun is going round
   const ahead: Vec = [inward[2], 0, -inward[0]];
@@ -79,7 +84,7 @@ export function neighbours(sun: Vec): Record<'supergiant' | 'red-dwarf' | 'neutr
       const way = add(add(times(inward, cl * cb), ahead, sl * cb), [0, 1, 0], sb);
       return [id, add(sun, way, far * PARSEC)];
     }),
-  ) as Record<'supergiant' | 'red-dwarf' | 'neutron-star', Vec>;
+  ) as Record<Neighbour, Vec>;
 }
 
 export const places: Readonly<Record<PlaceId, Place>> = {
@@ -142,6 +147,33 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     arrive: 1.3e7,
     from: [0.35, 0.36],
     frame: equator,
+  },
+  venus: {
+    id: 'venus',
+    name: 'Venus',
+    within: 'sun',
+    radius: 6.0518e6,
+    near: 6e5,
+    arrive: 1.3e7,
+    from: [0.35, 0.2],
+    frame: ecliptic,
+  },
+  mars: {
+    id: 'mars',
+    name: 'Mars',
+    within: 'sun',
+    radius: 3.3895e6,
+    near: 4e5,
+    arrive: 7.3e6,
+    // the volcanoes and the canyon are on this side
+    from: [-1.75, 0.12],
+    frame: after(ecliptic, after(aboutY(-97.1 * D), aboutZ(25.19 * D))),
+  },
+  exoplanet: {
+    ...star('exoplanet', 'TRAPPIST-1 e', 6e5),
+    radius: 0.92 * EARTH,
+    arrive: 1.35e7,
+    from: [0.55, 0.2],
   },
   moon: {
     id: 'moon',

@@ -9,10 +9,12 @@ export interface Name {
   /** Which comes first when there is not room for all. */
   readonly rank: number;
   readonly face?: 'caps' | 'italic';
-  readonly align?: 'center' | 'left';
+  readonly align?: 'center' | 'left' | 'right';
   /** Where a touch on it leads. */
   readonly to?: (() => void) | undefined;
   readonly spread?: number;
+  /** Where to draw a small ring, for something that is a point on the ground. */
+  readonly ring?: readonly [number, number];
 }
 interface Shown {
   name: Name;
@@ -48,7 +50,7 @@ export class Names {
     for (const n of [...names].sort((a, b) => worth(b) - worth(a))) {
       c.font = font(n);
       const wide = c.measureText(n.text).width * (1 + (n.spread ?? 0));
-      const x0 = n.align === 'left' ? n.x : n.x - wide / 2;
+      const x0 = n.align === 'left' ? n.x : n.align === 'right' ? n.x - wide : n.x - wide / 2;
       const box = { x: x0 - 4, y: n.y - n.size * 0.62, w: wide + 8, h: n.size * 1.24 };
       if (box.x < 4 || box.x + box.w > o.w - 4 || box.y < 4 || box.y + box.h > o.h - 4) continue;
       if (
@@ -82,6 +84,15 @@ export class Names {
       c.lineWidth = 3.2;
       c.globalAlpha = s.k * 0.72;
       c.strokeText(n.text, n.x, n.y);
+      if (n.ring) {
+        c.beginPath();
+        c.arc(n.ring[0], n.ring[1], 3.2, 0, 7);
+        c.stroke();
+        c.strokeStyle = o.ink;
+        c.lineWidth = 1.3;
+        c.globalAlpha = s.k;
+        c.stroke();
+      }
       c.globalAlpha = s.k;
       c.fillText(n.text, n.x, n.y);
     }

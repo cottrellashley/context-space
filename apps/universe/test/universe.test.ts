@@ -29,6 +29,8 @@ const where: Whereabouts = {
   ...neighbours(ofSun(0.4)),
   earth: turned(places.sun.frame, planetAt(2, 0.3)),
   moon: [3.8e8, 0, 0],
+  venus: turned(places.sun.frame, planetAt(1, 0.3)),
+  mars: turned(places.sun.frame, planetAt(3, 0.3)),
 };
 
 describe('the clock', () => {
