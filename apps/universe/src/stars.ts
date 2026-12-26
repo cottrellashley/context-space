@@ -330,7 +330,7 @@ export function stand(id: StarId, ago: number): number {
   const { at, calm, left } = L.end;
   const before = body(wide(id, at + 1e-9));
   const close = left === 'neutron star' ? 1.3e5 : wide(id, ago) * 4.5;
-  const cloud = Math.max(before, out * 2.3);
+  const cloud = Math.max(before, out * 2.9);
   const u = smooth(calm[0], calm[1], at - ago);
   return Math.exp(Math.log(cloud) * (1 - u) + Math.log(close) * u);
 }

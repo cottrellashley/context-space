@@ -1,14 +1,15 @@
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
-import '../../world/src/style.css';
+import '@hkp/minimap/style.css';
 import './style.css';
+import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { clamp, mix } from '@hkp/engine';
 import tokens from '@hkp/look/tokens.json';
+import { MiniMap } from '@hkp/minimap';
 import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
 import { moments, moonFar, say, spans } from './data.ts';
 import { Earth, FIRST_STATE, type Lens, nationsPace, PEOPLE, polities } from './earth.ts';
 import { back, Eye, facing, smooth } from './eye.ts';
-import { nextFrame, rest } from './gate.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { type Name, Names } from './names.ts';
@@ -64,7 +65,8 @@ const resize = (): void => {
   [W, H] = [innerWidth, innerHeight];
   phone = W < 721;
   focal = Math.min(1.25 * W, 1.02 * H) * (phone ? 1.12 : 1);
-  mid = [W / 2, H * (phone ? 0.47 : 0.485)];
+  // on a narrow desk the thing that is held makes room for the map
+  mid = [W / 2 + (phone ? 0 : clamp((1400 - W) * 0.3, 0, 110)), H * (phone ? 0.43 : 0.485)];
 };
 addEventListener('resize', resize);
 resize();
@@ -100,13 +102,8 @@ root.dataset.surface = kept ? kept : matchMedia('(prefers-color-scheme: dark)').
 new MutationObserver(wear).observe(root, { attributeFilter: ['data-surface'] });
 wear();
 $('#side').addEventListener('click', () => {
-  // the map has a button of its own for this, and once it is there it has to know
-  const theirs = map ? $('#surface') : undefined;
-  if (theirs) theirs.click();
-  else {
-    root.dataset.surface = dark ? 'paper' : 'board';
-    localStorage.setItem('ts.surface.v1', root.dataset.surface);
-  }
+  root.dataset.surface = dark ? 'paper' : 'board';
+  localStorage.setItem('ts.surface.v1', root.dataset.surface);
 });
 
 // ------------------------------------------------------------------------------------------------ the state of the world
@@ -848,7 +845,7 @@ function draw(dt: number): void {
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
-      '#here h2, #here p, #places, #date b, #date span, #lens:not([hidden]), #foot, #side',
+      '#here h2, #here p, #mini, #date b, #date span, #lens:not([hidden]), #foot, #side',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -946,49 +943,12 @@ function heading(): { name: string; say: string } {
           : 'The distances are true. The planets are too small to see, so each is drawn as a dot.',
   };
 }
-/** What can be gone to. Things of one kind stand together, and are only listed when one of them is held. */
-const LIST: readonly (readonly [
-  text: string,
-  to: PlaceId,
-  more?: readonly (readonly [string, PlaceId])[],
-])[] = [
-  ['The universe', 'universe'],
-  ['The Milky Way', 'galaxy'],
-  ['A black hole', 'black-hole'],
-  [
-    'Stars',
-    'sun',
-    [
-      ['The Sun', 'sun'],
-      ['A supergiant', 'supergiant'],
-      ['A red dwarf', 'red-dwarf'],
-      ['A neutron star', 'neutron-star'],
-    ],
-  ],
-  ['The Solar System', 'solar-system'],
-  ['The Earth', 'earth'],
-];
-const nav = $('#places');
-const press = (text: string, id: PlaceId): HTMLButtonElement => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.textContent = text;
-  b.addEventListener('click', () => go_(id));
-  return b;
-};
-const kinds = LIST.map(([text, id, more]) => {
-  const b = press(text, id);
-  nav.append(b);
-  if (!more) return { ids: [id], b, each: [] };
-  const box = document.createElement('div');
-  const each = more.map(([t, i]) => ({ id: i, b: press(t, i) }));
-  box.append(...each.map((e) => e.b));
-  nav.append(box);
-  return { ids: more.map((m) => m[1]), b, box, each };
-});
+platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
+/** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
+const map = new MiniMap($('#mini'), { pick: (id) => go_(id as PlaceId), has: (id) => id in places });
 const lensNav = $('#lens');
 for (const [id, text] of [
-  ['all', 'Everything'],
+  ['all', 'Both'],
   ['land', 'Land'],
   ['nations', 'Nations'],
 ] as const) {
@@ -1003,7 +963,18 @@ for (const [id, text] of [
   });
   lensNav.append(b);
 }
-function tell(): void {
+function tell(dt = 0): void {
+  const { id } = eye.place;
+  const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
+  map.show({
+    // what is held stays chosen, even while the view opens wide because it has not been made yet
+    selected: thereIs(id, ago) ? out : id,
+    going: eye.trip?.to,
+    ago,
+    ...(isStar(id) && { age: lives[id].born - ago }),
+    dark,
+    dt,
+  });
   const w = heading();
   write('#here h2', w.name);
   write('#here .say', eye.trip ? '' : w.say);
@@ -1019,20 +990,6 @@ function tell(): void {
   write('#date b', sayWhen(ago, sweep ? Math.max(v, ago / 50) : v));
   write('#date span', saySpeed(v));
   write('#run', running ? 'Hold time' : 'Let time run');
-  const at = eye.trip
-    ? eye.trip.to
-    : eye.high > 7e22
-      ? 'universe'
-      : eye.high > 2e18 && eye.place.id !== 'galaxy'
-        ? 'galaxy'
-        : eye.place.id;
-  const id = at === 'moon' ? 'earth' : at;
-  for (const k of kinds) {
-    const on = k.ids.includes(id);
-    k.b.setAttribute('aria-pressed', String(on));
-    if (k.box) k.box.hidden = !on;
-    for (const e of k.each) e.b.setAttribute('aria-pressed', String(e.id === id));
-  }
   lensNav.hidden = !(ago < 1e6 && eye.place.id === 'earth' && eye.high < 3e8 && !eye.trip);
   for (const b of lensNav.children)
     b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.id === lens));
@@ -1240,7 +1197,7 @@ $('#run').addEventListener('click', () => {
   running = !running;
 });
 addEventListener('keydown', (e) => {
-  if (!map_open && !eye.trip) {
+  if (!eye.trip) {
     const by = { ArrowLeft: [0.09, 0], ArrowRight: [-0.09, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[
       e.key
     ];
@@ -1253,71 +1210,7 @@ addEventListener('keydown', (e) => {
     else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') $('#run').click();
     else return;
     e.preventDefault();
-  } else if (e.key === 'Escape' && map_open) shutMap();
-});
-
-// ---------------------------------------------------------------------------------------------------------- the mini-map
-interface Mini {
-  clock: { ago: number; set(ago: number): void; stop(): void };
-  follow(story: string, thing?: string): void;
-}
-let map: Mini | undefined;
-let map_open = false;
-/** Where each thing on the map is in the world. `ago` says when, if the map's own date would show nothing. */
-const LEADS: Record<string, { to: PlaceId; high?: number; ago?: (t: number) => number; lens?: Lens }> = {
-  Galaxy: { to: 'galaxy' },
-  'Solar System': { to: 'solar-system', ago: (t) => clamp(t, 0, 4.5681e9) },
-  Earth: { to: 'earth', ago: (t) => clamp(t, 0, 4.56e9) },
-  City: { to: 'earth', high: 3.2e6, ago: (t) => clamp(t, 0, 5000), lens: 'all' },
-  Dinosaur: { to: 'earth', ago: (t) => clamp(t, 6.7e7, 2.3e8), lens: 'land' },
-};
-async function openMap(): Promise<void> {
-  $('#mini').hidden = false;
-  map_open = true;
-  setTimeout(() => root.classList.add('map'), 20);
-  rest(false);
-  if (!map) {
-    await import('../../world/src/main.ts');
-    map = (window as unknown as { world: Mini }).world;
-    new MutationObserver(() => offer()).observe($('#about'), {
-      subtree: true,
-      childList: true,
-      characterData: true,
-    });
   }
-  map.clock.stop();
-  map.clock.set(clamp(ago, 0, 1.37e10));
-  map.follow('', eye.high > 2e18 ? 'galaxy' : eye.place.id === 'earth' ? 'earth' : 'system');
-  offer();
-}
-function shutMap(): void {
-  root.classList.remove('map');
-  map_open = false;
-  before = performance.now();
-  nextFrame(frame);
-  setTimeout(() => {
-    if (map_open) return;
-    $('#mini').hidden = true;
-    rest(true);
-  }, 480);
-}
-const offer = (): void => {
-  $('#go').hidden = !LEADS[$('#about h2').textContent ?? ''];
-};
-$('#tomap').addEventListener('click', () => void openMap());
-$('#close').addEventListener('click', shutMap);
-$('#go').addEventListener('click', () => {
-  const lead = LEADS[$('#about h2').textContent ?? ''];
-  if (!lead || !map) return;
-  const t = map.clock.ago;
-  if (lead.lens) lens = lead.lens;
-  shutMap();
-  const view = lead.high ? facing(places.earth, 0.62, 0.58) : undefined;
-  go_(lead.to, {
-    ago: lead.ago ? lead.ago(t) : t,
-    ...(lead.high && { high: lead.high }),
-    ...(view && { view }),
-  });
 });
 
 // --------------------------------------------------------------------------------------------------------------- the beat
@@ -1372,18 +1265,18 @@ function step(dt: number): void {
   place();
 }
 function frame(t: number): void {
-  if (stopped || map_open) return;
+  if (stopped) return;
   const dt = Math.min(0.05, Math.max(0.001, (t - before) / 1000));
   if (before) took.push(t - before);
   before = t;
   step(dt);
   draw(dt);
-  tell();
+  tell(dt);
   if (took.length > 90) {
     const m = took.splice(0).sort((a, b) => a - b)[45]!;
     if (m > 27 && sharp > 1) sharp = Math.max(1, sharp - 0.25);
   }
-  nextFrame(frame);
+  requestAnimationFrame(frame);
 }
 place();
 for (const g of guests) g.wake?.(world);
@@ -1392,7 +1285,6 @@ eye.stand = standing('earth', START);
 eye.settle();
 rule();
 earth.wake();
-rest(true);
 void Promise.all(
   ['400 16px "TS Caps"', 'italic 400 14px "TS Small"', '400 17px "TS Small"', '400 30px "TS Display"'].map(
     (f) => document.fonts.load(f),
@@ -1401,7 +1293,7 @@ void Promise.all(
   place();
   go_('earth', { ago: START });
   acted = 0;
-  nextFrame(frame);
+  requestAnimationFrame(frame);
 });
 /** For looking at a moment without waiting for it. */
 Object.assign(window, {
@@ -1447,7 +1339,7 @@ Object.assign(window, {
       ago = o.run ? ago : when;
       draw(1);
       draw(1);
-      tell();
+      for (let i = 0; i < 90; i++) tell(1 / 30);
       running = false;
       return { ago, speed: v, high: eye.high };
     },
