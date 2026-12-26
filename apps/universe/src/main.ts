@@ -1034,14 +1034,10 @@ platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown a
 
 // ------------------------------------------------------------------------------------- what stands beside the universe
 /** The page says where it wants to go, and the universe takes the reader there. */
-const side = new SidePage<string>($('#open'), {
+const side = new SidePage($('#open'), {
   go: (id, t) =>
     universe.visit(id, { page: universe.state.page ?? null, ...(t !== undefined && { year: NOW - t }) }),
-  stand: () => {
-    keepAddress();
-    return universe.address;
-  },
-  back: (to) => universe.follow(to, true),
+  page: (page) => universe.go({ page }),
   read: plainPage,
   find: (words) =>
     records
@@ -1056,16 +1052,12 @@ const side = new SidePage<string>($('#open'), {
 });
 /** Whether there is a page about something. One that nobody has written is made from its record. */
 const readable = (id: string): boolean => side.has(id) || plainPage(id) !== undefined;
-universe.pages(readable);
+universe.pages((id) => !side.stays && readable(id));
+// there may be no page by the name that was in a link
 side.onchange = () => universe.moved({ page: side.opened ?? null }, undefined, !!eye.trip);
 universe.watch(
   (s) => s.page,
-  (page) => {
-    if (page === side.opened) return;
-    if (!page) side.close();
-    else if (side.opened) side.turn(page);
-    else side.open(page);
-  },
+  (page) => side.turn(page),
 );
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
 const withNow = (): string => universe.state.picked ?? universe.state.track ?? recorded(eye.place.id);
@@ -1082,14 +1074,13 @@ function keepAddress(link = universe.address): void {
   if (link !== location.hash) history.replaceState(history.state, '', link);
 }
 universe.onstep((left, came) => {
-  // a page that is open keeps the steps itself
-  if (side.opened) return;
+  const next = side.step();
   keepAddress(left);
-  history.pushState(null, '', came);
+  history.pushState(next, '', came);
 });
 addEventListener('popstate', () => {
-  if (!side.opened && !new URL(location.href).searchParams.has('read'))
-    universe.follow(location.hash || '#earth', true);
+  universe.follow(location.hash || '#earth', true);
+  side.came();
 });
 
 /** The map has one place for black holes, and both of them belong there. */
@@ -1455,6 +1446,15 @@ void Promise.all(
     go_('earth', { ago: START });
     acted = 0;
   }
+  // pages had an address of their own before the universe did
+  const url = new URL(location.href);
+  const page = url.searchParams.get('read');
+  if (page) {
+    url.searchParams.delete('read');
+    history.replaceState(null, '', url);
+    universe.moved({ page }, undefined, !!eye.trip);
+  }
+  side.came();
   requestAnimationFrame(frame);
 });
 /** For looking at a moment without waiting for it. */
