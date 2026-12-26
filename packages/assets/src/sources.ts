@@ -12,6 +12,24 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'cadw-2026': {
+    title: 'Pentre Ifan Burial Chamber',
+    by: 'Cadw, for the Welsh Government',
+    year: 2026,
+    url: 'https://cadw.gov.wales/visit/places-to-visit/pentre-ifan-burial-chamber',
+  },
+  'chicago-architecture-center-2026': {
+    title: 'Home Insurance Building',
+    by: 'Chicago Architecture Center',
+    year: 2026,
+    url: 'https://www.architecture.org/online-resources/buildings-of-chicago/home-insurance-building',
+  },
+  'empire-state-building-2026': {
+    title: 'Empire State Building, facts and figures',
+    by: 'Empire State Building',
+    year: 2026,
+    url: 'https://www.esbnyc.com/about/facts-figures',
+  },
   'hemingway-2003': {
     title: 'Architecture in Ancient Greece',
     by: 'Colette Hemingway, The Metropolitan Museum of Art',
@@ -29,6 +47,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Pausanias',
     year: 1918,
     url: 'https://cts.perseids.org/read/greekLit/tlg0525/tlg001/perseus-eng2/5.10.3-5.11.4',
+  },
+  'schulz-paulsson-2019': {
+    title: 'Radiocarbon dates and Bayesian modeling support maritime diffusion model for megaliths in Europe',
+    by: 'Bettina Schulz Paulsson, in Proceedings of the National Academy of Sciences 116',
+    year: 2019,
+    url: 'https://doi.org/10.1073/pnas.1813268116',
   },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',

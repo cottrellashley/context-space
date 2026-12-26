@@ -1,4 +1,6 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
+import { city } from './city/facts.ts';
+import { dolmen } from './dolmen/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { stone } from './stone/facts.ts';
 import { temple } from './temple/facts.ts';
@@ -12,6 +14,8 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 
 /** Every asset there is, one line each, in the order of their names. */
 const shelf: readonly Entry[] = [
+  on(city, () => import('./city/index.ts')),
+  on(dolmen, () => import('./dolmen/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(stone, () => import('./stone/index.ts')),
   on(temple, () => import('./temple/index.ts')),
