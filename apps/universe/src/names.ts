@@ -79,8 +79,8 @@ export class Names {
       c.letterSpacing = `${(n.spread ?? 0) * n.size * 0.5}px`;
       c.strokeStyle = o.paper;
       c.fillStyle = o.ink;
-      c.lineWidth = 3.2;
-      c.globalAlpha = s.k * 0.72;
+      c.lineWidth = 4.4;
+      c.globalAlpha = s.k * 0.88;
       c.strokeText(n.text, n.x, n.y);
       c.globalAlpha = s.k;
       c.fillText(n.text, n.x, n.y);
