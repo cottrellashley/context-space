@@ -31,6 +31,19 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2018,
     url: 'https://openstax.org/books/biology-2e/pages/1-introduction',
   },
+  'daugustino-2015': {
+    title: 'Where do trees get their mass from?',
+    by: "Tracy D'Augustino, for Michigan State University Extension",
+    year: 2015,
+    url: 'https://www.canr.msu.edu/news/where_do_trees_get_their_mass_from',
+  },
+  'davies-2024': {
+    title:
+      "Earth's earliest forest: fossilized trees and vegetation-induced sedimentary structures from the Middle Devonian (Eifelian) Hangman Sandstone Formation, Somerset and Devon, SW England",
+    by: 'Neil S. Davies, William J. McMahon and Christopher M. Berry, in Journal of the Geological Society 181',
+    year: 2024,
+    url: 'https://doi.org/10.1144/jgs2023-204',
+  },
   'moody-2024': {
     title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
     by: 'Edmund R. R. Moody and others, in Nature Ecology & Evolution 8',

@@ -4,6 +4,7 @@ import { dna } from './dna/facts.ts';
 import { leaf } from './leaf/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { stone } from './stone/facts.ts';
+import { tree } from './tree/facts.ts';
 
 /** What an asset is comes with the library. How it looks is fetched the first time it is on a screen. */
 const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry => ({
@@ -18,6 +19,7 @@ const shelf: readonly Entry[] = [
   on(leaf, () => import('./leaf/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(stone, () => import('./stone/index.ts')),
+  on(tree, () => import('./tree/index.ts')),
 ];
 
 export const library = (): Library => new Library(shelf);
