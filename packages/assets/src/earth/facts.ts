@@ -10,7 +10,8 @@ export const earth = facts({
   place: {
     size: 12_742_000,
     complexity: 0.2,
-    life: { from: 4.567e9, rise: 4e6 },
+    // from when there is dust for it to be made of
+    life: { from: 4.5679e9, rise: 5e5 },
     source: [
       'nasa-moon',
       'connelly-2012',

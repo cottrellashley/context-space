@@ -11,9 +11,9 @@ const craters = guess('Where the rocks fell is not known. The craters are spread
  */
 export const story: readonly State<EarthValues>[] = [
   {
-    at: 4.567e9,
+    at: 4.5679e9,
     id: 'dust',
-    say: 'Dust and pebbles go round the young Sun.',
+    say: 'Gas and dust turn round the young Sun.',
     set: {
       gathered: 0,
       strike: 0,
@@ -26,7 +26,19 @@ export const story: readonly State<EarthValues>[] = [
       steam: 0,
       air: 0,
     },
-    source: ['connelly-2012', guess('The disc is drawn small, to fit beside what grows in it.')],
+    source: [
+      'connelly-2012',
+      guess(
+        'How much older the disc is than the first grains in it is not known. It is drawn small, to fit here.',
+      ),
+    ],
+  },
+  {
+    at: 4.5673e9,
+    id: 'grains',
+    say: 'The first grains in it are the oldest solid things that have been found.',
+    set: { gathered: 0 },
+    source: 'connelly-2012',
   },
   {
     at: 4.566e9,
@@ -433,6 +445,8 @@ export const stops: readonly Ago[] = [
   // and how it came about
   4.537e9,
   4.563e9,
-  4.5655e9,
-  4.567e9,
+  4.565e9,
+  4.5665e9,
+  4.5673e9,
+  4.5679e9,
 ];
