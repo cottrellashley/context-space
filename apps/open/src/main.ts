@@ -167,6 +167,7 @@ let ago = 0;
 let from = 0;
 /** Whether the reader has been to the ground, after which the date is theirs to move. */
 let landed = false;
+let arrived = 1e9;
 let HIGH = way(13);
 let sec = 0;
 let orb = 20;
@@ -688,6 +689,8 @@ function words(): void {
   knob.style.left = `${clamp((Math.log10(Math.max(1, age)) - FIRST) / (LAST - FIRST)) * 100}%`;
   years.setAttribute('aria-valuetext', dateB.textContent ?? '');
   root.toggle('landed', landed && early);
+  // what the hands can do is said once, and then the sky is left alone
+  root.toggle('quiet', sec - arrived > 14);
 }
 
 // ------------------------------------------------------------------------------------------------------------ the reader
@@ -711,6 +714,7 @@ function start(): void {
   t = 0;
   orb = mapSec;
   landed = false;
+  arrived = 1e9;
   look.yaw = look.pitch = look.vy = look.vp = 0;
   walk.f = walk.r = 0;
   walk.u = Math.max(0, height(0, 0));
@@ -899,6 +903,7 @@ function step(dt: number): void {
     t = Math.min(LONG, t + dt);
     if (t >= LONG) {
       landed = true;
+      arrived = sec;
       set('here');
     }
   } else if (phase === 'here') {
@@ -1082,4 +1087,3 @@ Object.assign(window, {
     },
   },
 });
-
