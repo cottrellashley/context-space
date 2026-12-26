@@ -60,6 +60,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2019,
     url: 'https://arxiv.org/abs/1910.06389',
   },
+  'lorenz-1963': {
+    title: 'Deterministic Nonperiodic Flow',
+    by: 'Edward N. Lorenz, in Journal of the Atmospheric Sciences 20',
+    year: 1963,
+    url: 'https://doi.org/10.1175/1520-0469(1963)020%3C0130:DNF%3E2.0.CO;2',
+  },
   'mcmurry-2023': {
     title: 'Organic Chemistry, tenth edition, 1.1 Atomic Structure: The Nucleus',
     by: 'John McMurry, OpenStax',
