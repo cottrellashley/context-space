@@ -53,6 +53,8 @@ export interface World {
   run(on: boolean): void;
   /** Keeps something in the middle, a little more in every frame. A hand on the page and a journey both come first. */
   hold(to: { lon: number; lat: number; across: number }, dt: number): void;
+  /** Says that the reader has chosen something, so that an open page can turn to it. */
+  chose(id: string): void;
   readonly view: View;
 }
 /** Something that lives on the Earth and is not part of it, such as the people in the records. */
@@ -65,6 +67,12 @@ export interface Guest {
   spans?(view: View): readonly Span[];
   /** Anything that is different when the wishes are. */
   readonly mood?: string;
+  /** What the reader is with now, by the name of its record. */
+  readonly now?: string | undefined;
+  /** Goes to something that it knows, and to a date in years before 2026. Says whether it knows it. */
+  open?(id: string, ago?: number): boolean;
+  /** Lets go of whatever it was with. */
+  leave?(): void;
   /** A touch on the ground. Says whether it was taken. */
   touch?(view: View, x: number, y: number, spot?: readonly [lon: number, lat: number]): boolean;
 }
