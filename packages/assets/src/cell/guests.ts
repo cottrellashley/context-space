@@ -3,11 +3,10 @@
  * living inside. All the others come out of it by dividing, and there is no other way for one to come about.
  */
 import { ease, mix, type Pen, TAU, type Trace } from '@hkp/engine';
-import { type Dot, poly } from '../_shared/marks.ts';
-import { oval } from '../_shared/oval.ts';
+import { body, type Guest, within } from './guest.ts';
 
 /** Where they are at home, and how they lie. The first is the one that the others come from. */
-const HOMES = [
+export const HOMES = [
   [0.36, -0.16, 0.5],
   [0.33, 0.21, -0.5],
   [-0.3, -0.27, -0.45],
@@ -21,18 +20,6 @@ const OUT_OF = [
 ] as const;
 /** The corner beside the cell where the first of them was. */
 const [FAR_X, FAR_Y] = [0.525, -0.415];
-const [LONG, HIGH] = [0.078, 0.036];
-
-interface Guest {
-  readonly x: number;
-  readonly y: number;
-  readonly turn: number;
-  readonly size: number;
-}
-
-const body = ({ x, y, turn, size }: Guest, room = 0): Trace =>
-  oval(x, y, LONG * size + room, HIGH * size + room, turn);
-
 const restless = (i: number, seconds: number): number => 0.1 * Math.sin(seconds + 9 * HOMES[i]![0]);
 
 /** How far the first has come in, from beside the cell to its home. */
@@ -60,36 +47,14 @@ export function taking(rooms: number, seconds: number): { hollow: Trace; weight:
   };
 }
 
-/** What it is like within. As a cell of its own it has a thread of its own. Later it is full of folds. */
-function within(pen: Pen, px: number, rooms: number): void {
-  const loops = ease(px, 60, 110) * (1 - ease(rooms, 0.4, 0.55));
-  if (loops > 0) {
-    const thread = Array.from({ length: 41 }, (_, i): Dot => {
-      const a = 0.75 * i;
-      return [loops * (mix(-0.046, 0.046, i / 40) + 0.011 * Math.cos(a)), loops * 0.015 * Math.sin(a)];
-    });
-    pen.ink((to) => poly(to, thread, false), { weight: 0.5 });
-  }
-  const long = 0.044 * ease(px, 36, 56) * ease(rooms, 0.55, 0.75);
-  if (long > 0) {
-    pen.ink(
-      (to) => {
-        for (let i = -2; i <= 2; i++) {
-          to.moveTo(i * 0.024, -0.026);
-          to.lineTo(i * 0.024, long - 0.026);
-        }
-      },
-      { weight: 0.5 },
-    );
-  }
-}
-
-export function guests(pen: Pen, px: number, seconds: number, rooms: number): void {
+export function guests(pen: Pen, px: number, seconds: number, rooms: number, open: number): void {
   if (rooms === 0) return;
   const all = [first(rooms, seconds)];
   const show = (guest: Guest): void => {
+    // so that no ribosome shows through one that is on its way
+    if (open > 0) pen.wash(body(guest), 'life', { shift: 0 });
     pen.ink(body(guest), { weight: 0.7 });
-    pen.at(guest, () => within(pen, px, rooms));
+    pen.at(guest, () => within(pen, px, rooms, open));
   };
   // until it is in, it has a colour of its own
   if (inside(rooms) < 1) pen.wash(body(all[0]!), 'life', { shift: 0 });
