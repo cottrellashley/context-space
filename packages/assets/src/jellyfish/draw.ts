@@ -1,7 +1,8 @@
-import { ease, type Pen, type Sheet, type Trace, type View } from '@hkp/engine';
+import { ease, mix, type Pen, type Sheet, type Trace, type View } from '@hkp/engine';
 import { nearer, nth } from '../_shared/coming.ts';
 import { type Dot, flow, solid } from '../_shared/marks.ts';
 import { ruled } from '../_shared/ruled.ts';
+import { frill } from './frill.ts';
 
 /** Half the width of the bell when it is at rest. */
 const WIDE = 0.36;
@@ -9,6 +10,8 @@ const SCALLOPS = 6;
 /** Where each rib is, from -1 at the left edge of the bell to 1 at the right. */
 const RIBS = [-0.62, -0.3, 0, 0.3, 0.62];
 const ARMS = [-0.06, 0.05];
+/** How far an arm reaches to each side where it begins, once it is seen to be a frill and not a line. */
+const FRILL = 0.036;
 
 interface Thread {
   readonly x: number;
@@ -61,14 +64,13 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
   const outline = bell(wide);
 
   const hanging = ({ x, long, ahead }: Thread, much = 1): Dot[] =>
-    steps(12).map((step) => {
+    steps(24).map((step) => {
       const u = step * much;
       const wave = 0.034 * u * Math.sin(9 * u + ahead - 2.4 * seconds);
       return [(x * wide * (1 - 0.15 * u)) / WIDE + wave, u * long - 0.05];
     });
-  const arm = (x: number): Dot[] =>
-    steps(9).map((u) => [x + 0.045 * Math.sin(7 * u + 40 * x - 2 * seconds), 0.38 * u - 0.08]);
-
+  const swing = (x: number, u: number): number => x + 0.045 * Math.sin(7 * u + 40 * x - 2 * seconds);
+  const arm = (x: number): Dot[] => steps(20).map((u) => [swing(x, u), 0.38 * u - 0.08]);
   const swimming = (): void => {
     const more = ease(px, 220, 440);
     pen.ink(
@@ -86,18 +88,15 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
       },
       { weight: 0.75 },
     );
-    pen.ink(
-      (to) => {
-        for (const x of ARMS) flow(to, arm(x));
-      },
-      { weight: 1.2 },
-    );
+    const open = ease(px, 240, 520);
+    for (const x of ARMS) {
+      if (open > 0) frill(pen, (u) => [swing(x, u), 0.38 * u - 0.08], FRILL * open, 40 * x - 1.6 * seconds);
+      pen.ink((to) => flow(to, arm(x)), { weight: mix(1.2, 0.5, open) });
+    }
     solid(pen, outline, 'life');
-    pen.ink(
-      (to) => {
-        for (const where of RIBS) rib(to, where, wide);
-      },
-      { weight: 0.6 },
+    // a rib ends where the rim is, wherever that has got to
+    pen.within(outline, () =>
+      pen.ink((to) => RIBS.forEach((where) => void rib(to, where, wide)), { weight: 0.6 }),
     );
     const away: Trace = (to) => {
       rib(to, 0.4, wide);
