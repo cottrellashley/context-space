@@ -15,12 +15,10 @@ import { createCanvas } from '@napi-rs/canvas';
 
 type Old = Record<string, (c: unknown, s: number, t: number, inks: unknown, much: number) => void>;
 
-const text = readFileSync(new URL('../public/app.js', import.meta.url), 'utf8');
-const start = text.indexOf('const things = (() => {');
-const end = text.indexOf('\n})();', start) + 6;
-const old = new Function(`${text.slice(start, end)}\nreturn things;`)() as Old;
-const page = readFileSync(new URL('../public/studies.html', import.meta.url), 'utf8');
-const { geo, extents } = JSON.parse(/id="s-data">(.*?)<\/script>/s.exec(page)![1]!);
+const older = (name: string): string =>
+  readFileSync(new URL(`../apps/site/src/legacy/front/${name}`, import.meta.url), 'utf8');
+const old = new Function(`${older('things.js')}\nreturn things;`)() as Old;
+const [geo, extents] = ['geo.json', 'extents.json'].map((name) => JSON.parse(older(name)));
 
 /** The colours as the older drawings ask for them, with the wash only as far on as it would be. */
 function coloured(inks: Inks, much: number) {

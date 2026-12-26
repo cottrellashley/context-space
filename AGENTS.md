@@ -2,11 +2,21 @@
 
 ## What this is
 
-Theory Space: a static, single-page site for self-study, with one owner who reads it mostly on an iPhone. It was
-built as a Claude artifact. `public/` holds the finished files of that artifact, and Vercel serves them as they are.
-There is no build step and there are no dependencies. Do not add a framework or a bundler without being asked.
+The Human Knowledge Project: everything people know as one continuous world that a reader moves about in. It has one owner,
+who reads it mostly on an iPhone.
 
-The source of the version before this one is in the git history at commit `f6fbed2`. It does not build this version.
+It began as a Claude artifact called Theory Space, a single page for self-study. That page is what visitors see today. An
+engine and a library of drawings are taking it over a part at a time.
+
+- [docs/vision.md](docs/vision.md) is what it is for, and [docs/plan.md](docs/plan.md) is the order it is being built in.
+- [docs/architecture.md](docs/architecture.md) is how the parts fit together. Read it before changing any of them.
+  [docs/decisions/](docs/decisions/) holds the choices that would be expensive to change.
+- [docs/assets.md](docs/assets.md) is how to make a drawing for the library.
+- [content/README.md](content/README.md) is how to add an idea, a plate, or anything else there is to learn.
+- [docs/workflow.md](docs/workflow.md) is how a change gets in.
+
+`npm run build` puts the site together in `dist/`, out of `apps/site` and `content/`, and Vercel serves that. The page from
+before the engine is in `apps/site/src/legacy`. Its README says what is where, and that nothing new is written there.
 
 ## How the owner wants work done
 
@@ -33,13 +43,18 @@ These come from the owner's own reactions over the sessions. They matter more th
 
 ## Before saying a change is done
 
-Serve `public/`, then look at the changed page yourself, on a phone width and a desk width, on paper and on the
-blackboard. Check the console for errors.
+Run `npm run check` and `npm run build`. Serve the site with `npm run dev`, then look at the changed page yourself, on a
+phone width and a desk width, on paper and on the blackboard. Check the console for errors. To look at what readers will get,
+serve `dist/` with `npx vite preview`.
 
 ## Things that will trip you up
 
-- The front page is drawn from `studies.html` and the list of subjects from `plates.html`. Each is set inside a
-  shadow root and carries its own styles and data.
-- In `app.js` a map of ideas is still called a plate (`PLATES`, `#plate-flow`). On the site a plate is a subject.
-- The fonts in `fonts.css` are subsets. A character that is not in them falls back to another face and looks wrong.
+- The front page is drawn from `studies.html` and the list of plates from `plates.html`. Each is set inside a shadow root and
+  carries its own styles and data. The build makes both, from `front/` and `plates/` in `src/legacy` and from `content/`.
+- In the code from before the engine a map of ideas is still called a plate (`PLATES`, `#plate-flow`). On the site a plate is
+  a subject.
+- The files in `src/legacy/app` are one function between them. A name in one of them is known in all.
+- The fonts in `packages/look` are subsets. A character that is not in them falls back to another face and looks wrong.
+- What a reader has done is saved by the id of an idea and the number of an exercise. An id does not change, and a new
+  exercise goes after the others.
 - Outside Claude there is no `window.claude`, so asking is off and progress stays in the reader's browser.

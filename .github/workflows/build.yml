@@ -1,13 +1,19 @@
-# Fails if a file the page needs is missing.
-name: check
-on: [push, pull_request]
+# What everybody runs before a pull request, and the build that Vercel does.
+name: build
+on: [pull_request, push]
+permissions:
+  contents: read
 jobs:
-  check:
+  build:
+    # a push to any other branch is looked at in its pull request
+    if: github.event_name == 'pull_request' || github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Every file of the site is there
-        run: |
-          for f in index.html app.js app.css fonts.css sims.js lessons.html data.json plates.html studies.html katex.min.js auto-render.min.js licenses.txt; do
-            test -s "public/$f" || { echo "missing: public/$f"; exit 1; }
-          done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm run build
