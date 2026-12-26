@@ -1,4 +1,16 @@
-import { aboutX, aboutY, aboutZ, add, after, type Mat, STILL, times, turned, type Vec } from '@hkp/solid';
+import {
+  aboutX,
+  aboutY,
+  aboutZ,
+  add,
+  after,
+  type Mat,
+  STILL,
+  times,
+  turned,
+  unit,
+  type Vec,
+} from '@hkp/solid';
 
 /** Metres. */
 export const AU = 1.495978707e11;
@@ -6,7 +18,17 @@ export const PARSEC = 3.0856776e16;
 export const EARTH = 6.371e6;
 const D = Math.PI / 180;
 
-export type PlaceId = 'universe' | 'galaxy' | 'heart' | 'sun' | 'earth' | 'moon';
+export type PlaceId =
+  | 'universe'
+  | 'galaxy'
+  | 'black-hole'
+  | 'solar-system'
+  | 'sun'
+  | 'supergiant'
+  | 'red-dwarf'
+  | 'neutron-star'
+  | 'earth'
+  | 'moon';
 /** Somewhere to be. Everything that can be gone to is one of these, and nothing else is known about it by the eye. */
 export interface Place {
   readonly id: PlaceId;
@@ -31,6 +53,35 @@ export const AWAY = 8246.7 * PARSEC;
 /** Half of the width of the hole: what falls nearer than this does not come back. */
 export const HOLE = 2 * HEAVY * 1476.625;
 
+const star = (id: PlaceId, name: string, near: number): Place => ({
+  id,
+  name,
+  within: 'galaxy',
+  radius: 0,
+  near,
+  arrive: 1e10,
+  from: [0.7, 0.24],
+  frame: after(aboutZ(0.22), aboutX(-0.15)),
+});
+/** Where the other stars are from here: along the galaxy from its middle, above it, and how far. */
+const SKY: readonly (readonly [PlaceId, number, number, number])[] = [
+  ['supergiant', 199.79, -8.96, 168.1],
+  ['red-dwarf', 313.94, -1.93, 1.301],
+  ['neutron-star', 184.56, -5.78, 2000],
+];
+export function neighbours(sun: Vec): Record<'supergiant' | 'red-dwarf' | 'neutron-star', Vec> {
+  const inward = unit(times(sun, -1));
+  // the way that the Sun is going round
+  const ahead: Vec = [inward[2], 0, -inward[0]];
+  return Object.fromEntries(
+    SKY.map(([id, l, b, far]) => {
+      const [cl, sl, cb, sb] = [Math.cos(l * D), Math.sin(l * D), Math.cos(b * D), Math.sin(b * D)];
+      const way = add(add(times(inward, cl * cb), ahead, sl * cb), [0, 1, 0], sb);
+      return [id, add(sun, way, far * PARSEC)];
+    }),
+  ) as Record<'supergiant' | 'red-dwarf' | 'neutron-star', Vec>;
+}
+
 export const places: Readonly<Record<PlaceId, Place>> = {
   universe: {
     id: 'universe',
@@ -50,8 +101,8 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     from: [0.5, 0.62],
     frame: STILL,
   },
-  heart: {
-    id: 'heart',
+  'black-hole': {
+    id: 'black-hole',
     name: 'Sagittarius A*',
     radius: 0,
     near: HOLE * 5,
@@ -63,12 +114,25 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     id: 'sun',
     name: 'The Sun',
     within: 'galaxy',
-    radius: 6.957e8,
-    near: 1.2e9,
+    radius: 0,
+    near: 9e6,
+    arrive: 2.3e9,
+    from: [0.9, 0.2],
+    frame: ecliptic,
+  },
+  'solar-system': {
+    id: 'solar-system',
+    name: 'The Solar System',
+    within: 'sun',
+    radius: 0,
+    near: 4e11,
     arrive: 9e12,
     from: [0.9, 0.42],
     frame: ecliptic,
   },
+  supergiant: star('supergiant', 'Betelgeuse', 3e4),
+  'red-dwarf': star('red-dwarf', 'Proxima Centauri', 2e7),
+  'neutron-star': star('neutron-star', 'The Crab pulsar', 3e4),
   earth: {
     id: 'earth',
     name: 'The Earth',

@@ -10,6 +10,8 @@
 #here p { margin: 0; }
 #here .touch { font-style: italic; margin-top: 3px; }
 #places { display: grid; justify-items: start; margin-top: 12px; pointer-events: auto; }
+#places div { display: grid; justify-items: start; padding-left: 18px; }
+#places div button { font-style: italic; }
 #places button, #lens button { font-size: 18px; line-height: 1.25; padding: 4px 3px; margin-left: -3px; text-shadow: inherit; }
 #places button[aria-pressed="true"], #lens button[aria-pressed="true"], #date b, #go span { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
 #date { right: 28px; text-align: right; }
@@ -42,6 +44,7 @@
   #lens button { padding: 5px 3px; font-size: 17px; }
   #places { display: flex; flex-wrap: wrap; column-gap: 15px; margin: 4px -44px 0 0; }
   #places button { font-size: 17px; padding: 6px 3px; }
+  #places div { display: contents; }
   #foot { left: 16px; right: 16px; bottom: max(4px, env(safe-area-inset-bottom)); flex-wrap: wrap; gap: 0; justify-content: space-between; }
   #foot button { padding: 8px 0 3px; margin: 0 0 5px; }
   #tape { order: -1; flex: 0 0 calc(100% + 32px); margin: 0 -16px; height: 46px; }

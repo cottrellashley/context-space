@@ -54,18 +54,20 @@ export const BALL = [
   uniform vec4 lens; uniform vec3 mid; uniform vec2 page; out vec2 q; 
   void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float r = mid.z * 1.25 + 14.; vec2 p = mid.xy + q * r; q *= r; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
   `${HEAD}${INK}
-  in vec2 q; out vec4 o; uniform int kind; uniform float fade, near, heat, wet, frostN, frostS, frostly, young; uniform vec3 mid, wash, c0; uniform mat3 body; uniform vec4 lens; uniform vec2 page;
+  in vec2 q; out vec4 o; uniform int kind; uniform float fade, near, heat, wet, frostN, frostS, frostly, young, blue, red, coarse; uniform vec3 mid, wash, c0; uniform mat3 body; uniform vec4 lens; uniform vec2 page;
   void main() {
     vec3 n; float e, px = 1. / mid.z;
     if (near > .5) {
       vec2 p = mid.xy + vec2(q.x, q.y); vec3 r = normalize(vec3((vec2(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2.) - lens.zw) / lens.xy, -1.));
       float b = dot(r, c0); vec3 m = c0 - r * b; float d = length(m); float cc = length(c0), rim = 1. ; float h = max(1. - d * d, 0.); 
       vec3 s = r * (b - sqrt(h)) - c0; n = d < 1. ? normalize(s) : normalize(-m); e = (d - 1.) / fwidth(d);
-    } else { vec2 u = vec2(q.x, -q.y) * px; float d = length(u); n = vec3(u, sqrt(max(1. - d * d, 0.))); e = (d - 1.) * mid.z; if (d >= 1.) n = vec3(u / d, 0.); }
+    } else { vec2 u = vec2(q.x, -q.y) * px; float d = length(u); n = vec3(u, sqrt(max(1. - d * d, 0.))); if (kind == 1 && coarse > 0.) { vec3 w = vec3(u / max(d, 1e-3), 0.) * body; d -= coarse * .16 * (noise(w * 1.7 + sec * .07) - .5) + coarse * .05 * (noise(w * 5. - sec * .1) - .5); n = vec3(u, sqrt(max(1. - d * d, 0.))); } e = (d - 1.) * mid.z; if (d >= 1.) n = vec3(u / d, 0.); }
     float in_ = smoothstep(.6, -.6, e * dpr), edge = smoothstep(1.5, .3, abs(e) * 1. - .1) ; vec3 l = n * body; vec3 c = wash; float bump = 0., much = smoothstep(6., 40., mid.z), glow = 0.;
     if (kind == 1) { // a sun
-      float g = fbm(l * 5. + vec3(0., sec * .05, 0.)), f = pow(max(n.z, 0.), .6); c = mix(fire(clamp(.35 + .5 * f + (g - .5) * .5 - .55 * young, 0., 1.)), core, .25 * f * (1. - young));
-      float k = cut(asin(clamp(l.y, -.999, .999)) * 40. + g * 5., clamp(.55 - .6 * f + (g - .5) * .8, .04, .8), 5.) * much; c = mix(c, dark > .5 ? deep : mix(deep, ink, .3), k * .75); glow = 1.;
+      float many = mix(5., 1.9, coarse); float g = fbm(l * many + vec3(0., sec * .05, 0.)), f = pow(max(n.z, 0.), .6); float lit = clamp(.35 + .5 * f + (g - .5) * (.5 + .7 * coarse) - .55 * young - .3 * red, 0., 1.);
+      c = mix(fire(lit), core, .25 * f * (1. - young) * (1. - red));
+      vec3 cool = dark > .5 ? mix(mix(sea, ink, .3), ink, .75 * lit) : mix(mix(sea, ink, .28), mix(sea, ice, .75), lit); c = mix(c, cool, blue);
+      float k = cut(asin(clamp(l.y, -.999, .999)) * 40. + g * many, clamp(.55 - .6 * f + (g - .5) * .8 + .14 * red, .04, .8), 5.) * much; c = mix(c, blue > .5 ? mix(sea, dark > .5 ? paper : ink, .65) : dark > .5 ? deep : mix(deep, ink, .3), k * .75); glow = 1.;
     } else if (kind == 2) { // the Moon
       float a = 0.; for (int i = 0; i < 3; i++) { float N = i == 0 ? 2.3 : i == 1 ? 5.1 : 11.; vec3 p = l * N, k = floor(p); vec3 s = k + .5 + (vec3(hash(k), hash(k + 4.), hash(k + 8.)) - .5) * .4; float r = .12 + .3 * hash(k + 2.), d = distance(p, s) / r; a += smoothstep(.25, .0, abs(d - 1.)) * dot(normalize(p - s), transpose(body) * lamp) * .5; }
       c = mix(c, ink, .10 * smoothstep(.5, .62, fbm(l * 1.7 + 4.))); bump = -a * .35;
@@ -80,7 +82,7 @@ export const BALL = [
       much *= .82;
     } else { bump = (fbm(l * 5.) - .5) * .4; }
     vec3 t = toned(c, n, bump, much * (1. - glow)); t = mix(t, c, glow); t = mix(t, ink, edge * smoothstep(3., 8., mid.z) * (kind == 1 ? .55 : .95));
-    float a = max(in_, edge * step(3., mid.z)); if (mid.z < 3.) t = kind == 1 ? (dark > .5 ? core : hot) : ink;
+    float a = max(in_, edge * step(3., mid.z)); if (mid.z < 3.) t = kind == 1 ? mix(dark > .5 ? core : hot, dark > .5 ? ink : sea, blue) : ink;
     o = vec4(t * a, a) * fade;
   }`,
 ] as const;

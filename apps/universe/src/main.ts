@@ -5,7 +5,7 @@ import './style.css';
 import { clamp, mix } from '@hkp/engine';
 import tokens from '@hkp/look/tokens.json';
 import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
-import { moments, moonFar, say, spans, sunWide } from './data.ts';
+import { moments, moonFar, say, spans } from './data.ts';
 import { Earth, FIRST_STATE, type Lens, nationsPace, PEOPLE, polities } from './earth.ts';
 import { back, Eye, facing, smooth } from './eye.ts';
 import { nextFrame, rest } from './gate.ts';
@@ -14,9 +14,11 @@ import { guests, type View, type World } from './guest.ts';
 import { type Name, Names } from './names.ts';
 import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
 import {
+  AU,
   HEAVY,
   HOLE,
   local,
+  neighbours,
   ofSun,
   PLANETS,
   type PlaceId,
@@ -26,6 +28,23 @@ import {
 } from './places.ts';
 import { BALL, SKY } from './shaders.ts';
 import { Sky } from './sky.ts';
+import {
+  cast,
+  cloud,
+  colour,
+  isStar,
+  kelvin,
+  lives,
+  magnet,
+  ring,
+  type StarId,
+  SUN,
+  sayOf,
+  spansOf,
+  stand,
+  weight,
+  wide,
+} from './stars.ts';
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 
 const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
@@ -142,9 +161,11 @@ function place(): void {
   where = {
     universe: [0, 0, 0],
     galaxy: [0, 0, 0],
-    heart: [0, 0, 0],
+    'black-hole': [0, 0, 0],
+    'solar-system': [0, 0, 0],
+    ...neighbours(sun),
     sun,
-    earth: turned(E, planetAt(2, planetTurn[2]!.shown)),
+    earth: turned(E, planetAt(2, planetTurn[2]!.shown, 1 / weight(ago))),
     moon: turned(E, [Math.cos(m) * moonAway(), 0.09 * Math.sin(m) * moonAway(), -Math.sin(m) * moonAway()]),
   };
 }
@@ -152,6 +173,53 @@ const moonAway = (): number => {
   const d = moonFar(clamp(ago, 0, 4.4999e9));
   return d < 1e4 ? d * 6.371e6 : d < 2e6 ? d * 1000 : d;
 };
+
+// ------------------------------------------------------------------------------------------- how far off to stand, and when
+/** When the Earth and a smaller world met, and the Moon was made of what flew up. */
+const MEET = 4.4998e9;
+/** What is held to the Sun: all of it was one cloud once. */
+const isHome = (id: PlaceId): boolean =>
+  id === 'solar-system' || id === 'sun' || id === 'earth' || id === 'moon';
+/**
+ * How far off the eye should be to see something happen. Before a thing exists that is the smallest thing that it was
+ * part of: for the Earth it is the ring of dust, then the cloud, then the galaxy, and in the beginning everything.
+ */
+function standing(id: PlaceId, t: number): number {
+  const steps: [far: number, from: number, to: number][] = [];
+  let first = places[id].arrive;
+  if (id !== 'universe' && id !== 'black-hole') {
+    first = places.universe.arrive;
+    steps.push([places.galaxy.arrive, 1.366e10, 1.34e10]);
+  }
+  if (isHome(id)) {
+    steps.push([7e15, 4.65e9, 4.6e9], [9e12, 4.5686e9, 4.5672e9]);
+    if (id === 'sun') steps.push([stand('sun', t), 4.5669e9, 4.5655e9]);
+    else if (id === 'solar-system') steps.push([1.5e12, -7.4e9, -7.58e9]);
+    else if (id === 'earth')
+      steps.push([2.8e7, 4.545e9, 4.505e9], [places.earth.arrive, MEET - 6e5, MEET - 6e6]);
+    else steps.push([places.moon.arrive, 4.499e9, 4.49e9]);
+  } else if (isStar(id)) {
+    const { born } = lives[id];
+    steps.push([stand(id, t), born * 1.02, born * 1.001]);
+  }
+  let far = Math.log(first);
+  for (const [to, a, b] of steps) far = mix(far, Math.log(to), smooth(a, b, t));
+  return Math.exp(far);
+}
+const thereIs = (id: PlaceId, t: number): boolean =>
+  id === 'earth'
+    ? t < 4.5e9
+    : id === 'moon'
+      ? t < 4.49e9
+      : id === 'sun'
+        ? t < 4.5655e9
+        : !isStar(id) || t < lives[id].born;
+function closest(id: PlaceId, t: number): number {
+  if (!thereIs(id, t)) return standing(id, t) * 0.2;
+  // the coasts of deep time are only known roughly
+  if (id === 'earth') return t > 1.2e5 ? 2.2e6 : 0;
+  return isStar(id) ? wide(id, t) * 1.35 : 0;
+}
 
 // ------------------------------------------------------------------------------------------------- the clock and the view
 const universeSpans = spans(moments.universe, 6, 6e6);
@@ -179,6 +247,22 @@ function under(): { lon: number; lat: number; wide: number } {
     wide: Math.max(2, (seen * 180) / Math.PI),
   };
 }
+const sunLife = spansOf('sun');
+const starSpans = {
+  supergiant: spansOf('supergiant'),
+  'red-dwarf': spansOf('red-dwarf'),
+  'neutron-star': spansOf('neutron-star'),
+};
+/** Round today, where it is known where everything is, time goes slowly enough to see it go round a few times. */
+const goingRound = (suns: number, high: number): Span => {
+  const speed = round(suns, high);
+  return { from: speed * 15, to: -speed * 15, speed };
+};
+/** From as far as the whole galaxy one star is nothing, so its beginning has to be waited for by name. */
+const birth = (id: StarId): Span => {
+  const { born } = lives[id];
+  return { from: born * 1.02, to: born, speed: born * 0.008 };
+};
 interface Pace {
   readonly speed: (ago: number) => number;
   readonly edges: readonly number[];
@@ -191,18 +275,30 @@ interface Pace {
 function pace(): Pace {
   const h = eye.high;
   const at = eye.place.id;
-  const home = at === 'sun' || at === 'earth' || at === 'moon';
-  const parts: { share: number; idle: number; spans: readonly Span[]; ease?: number }[] = [
+  const home = isHome(at);
+  const parts: { share: number; idle: number | ((ago: number) => number); spans: readonly Span[] }[] = [
     { share: 1, idle: 3e8, spans: universeSpans },
-    { share: smooth(23, 21.6, Math.log10(h)), idle: 1.1e8, spans: galaxySpans },
+    {
+      share: smooth(23, 21.6, Math.log10(h)),
+      idle: 2.8e8,
+      spans: isStar(at) && at !== 'sun' ? [...galaxySpans, birth(at)] : galaxySpans,
+    },
   ];
-  if (home)
+  if (home) {
     parts.push({
       share: smooth(17.6, 15.4, Math.log10(h)),
       idle: 3e8,
-      spans: [...sunSpans, { from: 3000, to: -3000, speed: round(1, Math.max(h, 2e11)) }],
+      // close to the Sun its own life is what counts, and further off it is the planets going round
+      spans: [...sunSpans, ...sunLife, ...(h > 2.5e11 ? [goingRound(1, h)] : [])],
     });
-  if (at === 'heart')
+  }
+  if (isStar(at) && at !== 'sun')
+    parts.push({
+      share: smooth(20, 18.5, Math.log10(h)),
+      idle: (lives[at].born - lives[at].last) / 12,
+      spans: starSpans[at],
+    });
+  if (at === 'black-hole')
     parts.push({
       share: smooth(18.6, 16.8, Math.log10(h)),
       idle: 3e8,
@@ -220,13 +316,18 @@ function pace(): Pace {
           ? nationsPace([u.lon, u.lat], u.wide)
           : [...earthSpans, ...people, ...nationsPace([u.lon, u.lat], u.wide)];
     const own = lens === 'land' ? [] : guests.flatMap((g) => g.spans?.(view()) ?? []);
-    parts.push({ share, idle: drift, spans: [...mine, ...own] });
+    // where the land lay before two billion years ago is not known, so there is less to watch
+    parts.push({ share, idle: (t) => drift * (1 + 5 * smooth(1.1e9, 2.2e9, t)), spans: [...mine, ...own] });
   }
   return {
     speed: (t) => {
       const wishes: Wish[] = [];
       for (const p of parts)
-        if (p.share > 0.001) wishes.push({ share: p.share, speed: wanted(t, p.idle, p.spans, p.ease) });
+        if (p.share > 0.001)
+          wishes.push({
+            share: p.share,
+            speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
+          });
       return together(wishes);
     },
     edges: parts.filter((p) => p.share > 0.05).flatMap((p) => p.spans.flatMap((s) => [s.from, s.to])),
@@ -285,8 +386,13 @@ let now: Pace;
 const line = new Line();
 let ruled = '';
 /** The future is only there for what can be worked out: things that go round. */
-const youngest = (): number =>
-  (eye.place.id === 'heart' && eye.high < 1e18) || (eye.place.id === 'sun' && eye.high < 1e16) ? -3000 : 0;
+const youngest = (): number => {
+  const { id } = eye.place;
+  if (id === 'black-hole') return eye.high < 1e18 ? -3000 : 0;
+  if (eye.high > 1e18) return 0;
+  if (id === 'solar-system') return lives.sun.last;
+  return isStar(id) ? lives[id].last : 0;
+};
 function rule(): void {
   const u = eye.place.id === 'earth' ? under() : { lon: 0, lat: 0 };
   const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${lens} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()}`;
@@ -319,6 +425,99 @@ let shown: Name[] = [];
 let light: Vec = [0, 0, 1];
 const page = (v: Vec): [number, number] => [mid[0] + (v[0] * focal) / -v[2], mid[1] - (v[1] * focal) / -v[2]];
 
+const PLAIN = { young: 0, blue: 0, red: 0, coarse: 0 };
+const DOT = {
+  ...{ kind: 1, near: 0, c0: [0, 0, 1], body: STILL, fade: 1, young: 0, blue: 0, red: 0, coarse: 0 },
+  ...{ heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 },
+};
+const OTHERS = ['supergiant', 'red-dwarf', 'neutron-star'] as const;
+/** From how near and how far each of them can be told from the rest. */
+const SIGHT = { supergiant: [4e17, 4e20], 'red-dwarf': [3e15, 6e18], 'neutron-star': [5e18, 8e20] } as const;
+const face = (id: StarId): Record<'young' | 'blue' | 'red' | 'coarse', number> => ({
+  ...colour(kelvin(id, ago)),
+  young: id === 'sun' ? smooth(4.53e9, 4.566e9, ago) : 0,
+  coarse: smooth(15, 120, wide(id, ago) / SUN),
+});
+/** How wide the Sun has been so far: what it has taken in does not come back. */
+const widest = (t: number): number => (t < -7.59e9 ? 256 * SUN : wide('sun', t));
+/** One star, whatever it is at this moment, and everything that belongs to it. */
+function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
+  const V = eye.view;
+  const L = lives[id];
+  const v = turned(V, times(off, -1));
+  const far = Math.hypot(...v);
+  const r = wide(id, ago);
+  const there = id === 'sun' ? smooth(4.5679e9, 4.5673e9, ago) : smooth(L.born * 1.002, L.born, ago);
+  const out = cast(id, ago);
+  const since = L.end.at - ago;
+  const frame = after(V, places[id].frame);
+  const f = turned(back(places[id].frame), off);
+  if (id !== 'sun') {
+    // the gas that it is made from falls together
+    const u = smooth(L.born * 1.02, L.born, ago);
+    if (u > 0 && u < 1)
+      sky.strokes(
+        cloud(u, 0.9),
+        frame,
+        f,
+        Math.exp(mix(Math.log(4e20), Math.log(r * 1.5), u)),
+        smooth(1, 0.8, u) * smooth(0, 0.3, u),
+      );
+  }
+  const neutron = out > 0 && L.end.left === 'neutron star';
+  if (out) {
+    const fresh = clamp(1 - Math.log10(Math.max(1, since / L.end.first)) / 4.5);
+    const keep = L.end.left === 'white dwarf' ? smooth(9e4, 2.5e4, since) : 1;
+    sky.strokes(cloud(fresh, 1), frame, f, out, keep * smooth(3e8, 3e11, look.high), {
+      least: 1.2,
+      most: 60,
+    });
+  }
+  if (there < 0.02) return;
+  const px = (R: number): number => (focal * R) / Math.sqrt(Math.max(far * far - R * R, far * far * 0.02));
+  if (neutron) {
+    // for some weeks the cloud itself shines like a star
+    const blaze = smooth(L.end.first * 1.6, L.end.first * 0.25, since);
+    if (blaze > 0.01) {
+      const R = Math.min(out * 0.9, 2.2e13);
+      sky.shine(look, V, off, R, sec, blaze, 2.4);
+      if (v[2] < 0)
+        chip.square(ball, {
+          ...DOT,
+          mid: [...page(v), Math.max(3, px(R))],
+          wash: inks.warm!,
+          fade: blaze,
+          young: -0.9,
+        });
+    }
+    const near = smooth(3e10, 2e8, look.high) * (1 - blaze);
+    const turn = sec * 1.5;
+    const [behind, before] = near > 0.01 ? magnet(turn, f, sec) : [undefined, undefined];
+    if (behind) sky.strokes(behind, frame, f, r, near * 0.9, { most: 400 });
+    if (v[2] < 0)
+      chip.square(ball, {
+        ...DOT,
+        mid: [...page(v), Math.max(2.4, px(r))],
+        body: after(frame, aboutY(turn)),
+        wash: inks.warm!,
+        blue: 1,
+        fade: 1 - blaze,
+      });
+    if (before) sky.strokes(before, frame, f, r, near, { most: 400 });
+    return;
+  }
+  sky.shine(look, V, off, r, sec, there * smooth(3e15, 3e14, look.high));
+  if (id !== 'sun' && v[2] < 0)
+    chip.square(ball, {
+      ...DOT,
+      ...face(id),
+      mid: [...page(v), Math.max(2.6, px(r))],
+      body: after(frame, aboutY(sec * 0.05)),
+      wash: inks.warm!,
+      fade: there,
+    });
+}
+
 function draw(dt: number): void {
   const V = eye.view;
   const h = eye.high;
@@ -333,7 +532,7 @@ function draw(dt: number): void {
   const fromSun = from('sun');
   const look = { view: V, focal, ago, high: h };
   const at = eye.place.id;
-  const home = at === 'sun' || at === 'earth' || at === 'moon';
+  const home = isHome(at);
   chip.same = { ...inks, lens: L, page: [W, H], dpr: sharp, sec, dark: dark ? 1 : 0, lamp: [0, 0, 1] };
   chip.begin(W, H, sharp);
   const inside = smooth(20.2, 18.6, Math.log10(h)) * smooth(1.35e10, 1.25e10, ago);
@@ -347,7 +546,7 @@ function draw(dt: number): void {
     look,
     spun,
     local_,
-    mix(1, at === 'heart' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
+    mix(1, at === 'black-hole' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
   );
 
   // ---- round the Sun
@@ -385,26 +584,30 @@ function draw(dt: number): void {
     const ev = after(V, E);
     const f = turned(back(E), fromSun);
     sky.dust(look, ev, f, sec);
-    sky.paths(look, ev, f);
-    const wide = 6.957e8 * sunWide(ago);
-    sky.shine(look, V, fromSun, wide, sec);
+    const sunR = wide('sun', ago);
+    const loose = 1 / weight(ago);
+    sky.paths(look, ev, f, loose, (ago < -7.5e9 ? widest(ago) : 0) / AU);
+    sky.jets(look, V, fromSun, sec);
+    round_('sun', look, fromSun);
+    const swallowed = (i: number): number =>
+      ago < -7.5e9 ? smooth(1, 1.03, (PLANETS[i]![1] * loose * AU) / widest(ago)) : 1;
     const lit = smooth(4.5679e9, 4.567e9, ago);
     bodies.push({
       id: 'sun',
       name: 'The Sun',
       at: inView('sun'),
-      r: wide,
+      r: sunR,
       kind: 1,
       wash: inks.warm!,
       there: lit,
     });
     PLANETS.forEach(([n, , , , , , r, wash, born], i) => {
-      const there = smooth(born + 3e6, born, ago);
+      const there = smooth(born + 3e6, born, ago) * swallowed(i);
       if (i !== 2)
         bodies.push({
           id: n,
           name: n,
-          at: turned(V, add(turned(E, planetAt(i, planetTurn[i]!.shown)), fromSun, -1)),
+          at: turned(V, add(turned(E, planetAt(i, planetTurn[i]!.shown, loose)), fromSun, -1)),
           r: r * Math.cbrt(there),
           kind: i > 3 && i < 6 ? 3 : 0,
           wash: inks[wash]!,
@@ -418,7 +621,7 @@ function draw(dt: number): void {
       r: 6.371e6,
       kind: 4,
       wash: inks.sea!,
-      there: smooth(4.567e9, 4.55e9, ago),
+      there: smooth(4.567e9, 4.55e9, ago) * swallowed(2),
     });
     bodies.push({
       id: 'moon',
@@ -427,7 +630,7 @@ function draw(dt: number): void {
       r: 1.7374e6,
       kind: 2,
       wash: inks.matter!,
-      there: smooth(4.5e9, 4.4995e9, ago),
+      there: smooth(4.5e9, 4.4995e9, ago) * swallowed(2),
     });
     bodies.sort((a, b) => a.at[2] - b.at[2]);
     const sunAt = bodies.find((b) => b.id === 'sun')!.at;
@@ -455,13 +658,13 @@ function draw(dt: number): void {
       const angular = close ? (focal * b.r) / Math.sqrt(Math.max(1, far * far - b.r * b.r)) : r;
       chip.square(ball, {
         kind: b.kind,
-        near: close ? 1 : 0,
+        near: close && b.kind !== 1 ? 1 : 0,
         mid: [x, y, close ? Math.min(20000, angular * (far / Math.max(-b.at[2], far * 0.2))) : r],
         c0: times(b.at, 1 / b.r),
         body: after(V, bodyFrame),
         wash: b.wash,
         fade: b.there,
-        young: b.id === 'sun' ? smooth(4.53e9, 4.566e9, ago) : 0,
+        ...(b.id === 'sun' ? face('sun') : PLAIN),
         ...(b.kind === 4 ? Earth.ground(ago) : { heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 }),
       });
       if (b.id === 'earth' && size > 26 && inFront) {
@@ -477,6 +680,38 @@ function draw(dt: number): void {
           fade: smooth(26, 60, size),
         });
       }
+      if (b.id === 'earth' && ago > MEET - 4e6 && ago < MEET + 2e6 && h < 1e9) {
+        const e = turned(back(places.earth.frame), from('earth'));
+        const eview = after(V, places.earth.frame);
+        const u = smooth(MEET + 1.6e6, MEET, ago);
+        if (ago > MEET - 5e4) {
+          // it comes in from the right and a little from above, and strikes the edge
+          const t = add(b.at, times([0.95 + 2.7 * (1 - u), 0.6 + 1.1 * (1 - u), 0.5], 6.371e6));
+          if (t[2] < 0)
+            chip.square(ball, {
+              kind: 4,
+              near: 0,
+              mid: [...page(t), (3.4e6 * focal) / -t[2]],
+              c0: [0, 0, 1],
+              body: after(V, aboutY(1.2)),
+              wash: inks.ochre!,
+              fade: smooth(MEET - 5e4, MEET, ago),
+              ...PLAIN,
+              ...Earth.ground(4.5e9),
+            });
+        }
+        if (ago < MEET) {
+          const heat = smooth(MEET - 2.4e6, MEET, ago);
+          sky.strokes(
+            ring(sec, heat, e),
+            eview,
+            e,
+            6.371e6,
+            smooth(MEET - 4e6, MEET - 2e6, ago) * smooth(MEET, MEET - 1e5, ago),
+            { most: 60 },
+          );
+        }
+      }
       const go =
         b.id === 'sun' || b.id === 'earth' || b.id === 'moon' ? () => go_(b.id as PlaceId) : undefined;
       const rank = b.id === 'sun' ? 9 : b.id === 'earth' ? 8 : b.id === 'moon' ? 5 : b.kind === 3 ? 6 : 4;
@@ -486,7 +721,11 @@ function draw(dt: number): void {
           : b.id === 'sun'
             ? 1
             : smooth(8.5, 9, Math.log10(h)) * smooth(15.4, 14.8, Math.log10(h));
-      if (wanted_ > 0.5 && b.id !== (h < 3e8 ? at : ''))
+      const hidden =
+        b.id !== 'sun' &&
+        b.at[2] < sunAt[2] &&
+        Math.hypot(x - page(sunAt)[0], y - page(sunAt)[1]) < (sunR * focal) / -sunAt[2] + 6;
+      if (wanted_ > 0.5 && !hidden && b.id !== (h < 3e8 ? at : ''))
         name({ key: b.id, text: b.name, v: b.at, r: b.r, rank, ...(go && { to: go }) });
     }
   } else if (h < 3e22 && (home || h > 3e19)) {
@@ -501,7 +740,7 @@ function draw(dt: number): void {
         body: STILL,
         wash: inks.warm!,
         fade: smooth(8e22, 2e22, h),
-        young: 0,
+        ...PLAIN,
         heat: 0,
         wet: 0,
         frostN: 90,
@@ -510,13 +749,25 @@ function draw(dt: number): void {
       });
   }
 
+  // ---- the other stars that can be gone to
+  for (const id of OTHERS) {
+    const [low, high] = SIGHT[id];
+    const v = inView(id);
+    if (at === id && h < 1e18) round_(id, look, from(id));
+    if (v[2] >= 0 || ago > lives[id].born || h < low || h > high || !(home || isStar(at))) continue;
+    if (at === id && h < 1e18) continue;
+    const { blue, red } = colour(kelvin(id, ago));
+    chip.square(ball, { ...DOT, mid: [...page(v), 2.6], wash: inks.warm!, blue, red });
+    name({ key: id, text: lives[id].name, v, rank: 7, to: () => go_(id) });
+  }
+
   // ---- the middle of the galaxy
-  const heart = from('heart');
-  const here = at === 'heart';
+  const heart = from('black-hole');
+  const here = at === 'black-hole';
   const lamp0 = chip.same.lamp;
   chip.same = { ...chip.same, lamp: [0, 0, 1] };
   if (here && h < 1e17) {
-    const v = inView('heart');
+    const v = inView('black-hole');
     sky.heart(
       look,
       { mid: page(v), off: heart, back: inv },
@@ -531,7 +782,13 @@ function draw(dt: number): void {
   }
   chip.same = { ...chip.same, lamp: lamp0! };
   if (h > (here ? 6e13 : 3e19) && h < 1e23)
-    name({ key: 'heart', text: 'Sagittarius A*', v: inView('heart'), rank: 9, to: () => go_('heart') });
+    name({
+      key: 'black-hole',
+      text: 'Sagittarius A*',
+      v: inView('black-hole'),
+      rank: 9,
+      to: () => go_('black-hole'),
+    });
   if (h > 8e22)
     name({ key: 'galaxy', text: 'The Milky Way', v: inView('galaxy'), rank: 9, to: () => go_('galaxy') });
 
@@ -628,9 +885,14 @@ function heading(): { name: string; say: string } {
   if (h > 2e18 || at === 'galaxy')
     return {
       name: 'The Milky Way',
-      say: ago > 1.36e10 ? 'It has not been made yet.' : say(moments.galaxy, ago, 1e8),
+      say:
+        isHome(at) && ago > 4.62e9 && ago < 9e9
+          ? 'The Sun and the Earth have not been made yet.'
+          : ago > 1.36e10
+            ? 'It has not been made yet.'
+            : say(moments.galaxy, ago, 1e8),
     };
-  if (at === 'heart') {
+  if (at === 'black-hole') {
     if (h > 3e12)
       return {
         name: 'Sagittarius A*',
@@ -643,6 +905,10 @@ function heading(): { name: string; say: string } {
       name: 'Sagittarius A*',
       say: 'Its pull bends light, so the far side of the ring of gas is seen above the hole. The gas is drawn thinner than it is.',
     };
+  }
+  if (isStar(at) && (at !== 'sun' || ago < 4.5665e9)) {
+    if (ago > lives[at].born) return { name: lives[at].name, say: 'It has not been made yet.' };
+    return { name: lives[at].name, say: sayOf(at, ago) };
   }
   if (ago > 4.6e9 && h < 2e18) return { name: 'Empty space', say: 'The Sun has not been made yet.' };
   if (at === 'moon' && h < 3e8)
@@ -673,21 +939,53 @@ function heading(): { name: string; say: string } {
   return {
     name: h < 5e10 ? 'The Earth and the Moon' : 'The Solar System',
     say:
-      ago > 4.3e9
-        ? say(moments.sun, ago, 1e5)
-        : 'The distances are true. The planets are too small to see, so each is drawn as a dot.',
+      ago < -1e5
+        ? sayOf('sun', ago)
+        : ago > 4.3e9
+          ? say(moments.sun, ago, 1e5)
+          : 'The distances are true. The planets are too small to see, so each is drawn as a dot.',
   };
 }
-const LIST: readonly PlaceId[] = ['universe', 'galaxy', 'heart', 'sun', 'earth'];
+/** What can be gone to. Things of one kind stand together, and are only listed when one of them is held. */
+const LIST: readonly (readonly [
+  text: string,
+  to: PlaceId,
+  more?: readonly (readonly [string, PlaceId])[],
+])[] = [
+  ['The universe', 'universe'],
+  ['The Milky Way', 'galaxy'],
+  ['A black hole', 'black-hole'],
+  [
+    'Stars',
+    'sun',
+    [
+      ['The Sun', 'sun'],
+      ['A supergiant', 'supergiant'],
+      ['A red dwarf', 'red-dwarf'],
+      ['A neutron star', 'neutron-star'],
+    ],
+  ],
+  ['The Solar System', 'solar-system'],
+  ['The Earth', 'earth'],
+];
 const nav = $('#places');
-for (const id of LIST) {
+const press = (text: string, id: PlaceId): HTMLButtonElement => {
   const b = document.createElement('button');
   b.type = 'button';
-  b.dataset.id = id;
-  b.textContent = id === 'heart' ? 'A black hole' : places[id].name;
+  b.textContent = text;
   b.addEventListener('click', () => go_(id));
+  return b;
+};
+const kinds = LIST.map(([text, id, more]) => {
+  const b = press(text, id);
   nav.append(b);
-}
+  if (!more) return { ids: [id], b, each: [] };
+  const box = document.createElement('div');
+  const each = more.map(([t, i]) => ({ id: i, b: press(t, i) }));
+  box.append(...each.map((e) => e.b));
+  nav.append(box);
+  return { ids: more.map((m) => m[1]), b, box, each };
+});
 const lensNav = $('#lens');
 for (const [id, text] of [
   ['all', 'Everything'],
@@ -728,8 +1026,14 @@ function tell(): void {
       : eye.high > 2e18 && eye.place.id !== 'galaxy'
         ? 'galaxy'
         : eye.place.id;
-  for (const b of nav.children) b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.id === at));
-  lensNav.hidden = !(eye.place.id === 'earth' && eye.high < 3e8 && !eye.trip);
+  const id = at === 'moon' ? 'earth' : at;
+  for (const k of kinds) {
+    const on = k.ids.includes(id);
+    k.b.setAttribute('aria-pressed', String(on));
+    if (k.box) k.box.hidden = !on;
+    for (const e of k.each) e.b.setAttribute('aria-pressed', String(e.id === id));
+  }
+  lensNav.hidden = !(ago < 1e6 && eye.place.id === 'earth' && eye.high < 3e8 && !eye.trip);
   for (const b of lensNav.children)
     b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.id === lens));
   $('#tape').setAttribute('aria-valuetext', $('#date b').textContent ?? '');
@@ -748,7 +1052,8 @@ function go_(id: PlaceId, how: Going = {}): void {
   const to = how.ago ?? fitting(id, ago);
   place();
   earth.chosen = -1;
-  eye.go(id, where, { ...(how.high && { high: how.high }), ...(how.view && { view: how.view }) });
+  eye.stand = standing(id, to);
+  eye.go(id, where, { high: how.high ?? eye.stand, ...(how.view && { view: how.view }) });
   sweep = Math.abs(to - ago) > 1e-6 ? { from: ago, to } : undefined;
   running = false;
   runNext = how.run ?? true;
@@ -757,9 +1062,13 @@ function go_(id: PlaceId, how: Going = {}): void {
 }
 /** The moment to arrive at, when none was asked for: the same one, unless there would be nothing there to see. */
 function fitting(id: PlaceId, t: number): number {
-  if (id === 'sun') return t > 4.5682e9 || t < 4.3e9 ? 4.5681e9 : t;
+  if (id === 'solar-system') return t > 4.6e9 || t < 4.3e9 ? 4.5681e9 : t;
+  if (id === 'sun') return t > 4.55e9 || Math.abs(t) < 4e9 ? 3e8 : t;
+  if (id === 'supergiant') return 1.05e6;
+  if (id === 'red-dwarf') return 1e8;
+  if (id === 'neutron-star') return 1700;
   if (id === 'earth') return t > 4.49e9 ? START : t < 1 ? 526 : t;
-  if (id === 'heart') return t > 6e6 || t < 1 ? present() : t;
+  if (id === 'black-hole') return t > 6e6 || t < 1 ? present() : t;
   if (id === 'moon') return t > 4.49e9 ? 4e9 : t;
   return t < 1e8 ? (id === 'universe' ? 1.36e10 : 1.3e10) : t;
 }
@@ -923,9 +1232,9 @@ $('#run').addEventListener('click', () => {
           : id === 'earth'
             ? lens === 'nations'
               ? 5425
-              : 1e9
-            : id === 'sun'
-              ? 4.5681e9
+              : BANG
+            : isHome(id) || isStar(id)
+              ? (isStar(id) ? lives[id].born : 4.6e9) * 1.02
               : 60;
   }
   running = !running;
@@ -957,7 +1266,7 @@ let map_open = false;
 /** Where each thing on the map is in the world. `ago` says when, if the map's own date would show nothing. */
 const LEADS: Record<string, { to: PlaceId; high?: number; ago?: (t: number) => number; lens?: Lens }> = {
   Galaxy: { to: 'galaxy' },
-  'Solar System': { to: 'sun', ago: (t) => clamp(t, 0, 4.5681e9) },
+  'Solar System': { to: 'solar-system', ago: (t) => clamp(t, 0, 4.5681e9) },
   Earth: { to: 'earth', ago: (t) => clamp(t, 0, 4.56e9) },
   City: { to: 'earth', high: 3.2e6, ago: (t) => clamp(t, 0, 5000), lens: 'all' },
   Dinosaur: { to: 'earth', ago: (t) => clamp(t, 6.7e7, 2.3e8), lens: 'land' },
@@ -1017,9 +1326,7 @@ let stopped = false;
 const took: number[] = [];
 function step(dt: number): void {
   sec += dt;
-  // the coasts of deep time are only known roughly
-  eye.least = eye.place.id === 'earth' && ago > 1.2e5 ? 2.2e6 : 0;
-  if (!eye.trip) eye.want = Math.max(eye.want, eye.least);
+  if (!eye.trip) eye.follow(standing(eye.place.id, ago), closest(eye.place.id, ago));
   if (eye.trip) {
     place();
     const u = eye.step(dt, where);
@@ -1046,8 +1353,8 @@ function step(dt: number): void {
     }
   }
   rule();
-  if (running && !eye.trip && (eye.place.id !== 'earth' || eye.high > 3e8 || earth.loaded(ago))) {
-    ago = Math.max(youngest(), ago - now.speed(ago) * dt);
+  if (running && !eye.trip && (stopped || eye.place.id !== 'earth' || eye.high > 3e8 || earth.loaded(ago))) {
+    ago = Math.max(youngest(), ago - (now.speed(ago) * dt) / (1 + (eye.behind / 0.8) ** 2));
     if (ago <= youngest()) running = false;
   }
   if (glide) {
@@ -1080,7 +1387,9 @@ function frame(t: number): void {
 }
 place();
 for (const g of guests) g.wake?.(world);
-eye.high = eye.want = 6e7;
+eye.high = 6e7;
+eye.stand = standing('earth', START);
+eye.settle();
 rule();
 earth.wake();
 rest(true);
@@ -1115,7 +1424,10 @@ Object.assign(window, {
       sweep = undefined;
       eye.place = places[id];
       eye.off = [0, 0, 0];
-      eye.high = eye.want = high;
+      ago = when;
+      eye.stand = standing(id, ago);
+      eye.high = eye.want = high || eye.stand;
+      eye.settle();
       const p = places[id];
       eye.view = facing(
         p,
@@ -1138,6 +1450,27 @@ Object.assign(window, {
       tell();
       running = false;
       return { ago, speed: v, high: eye.high };
+    },
+    /** Lets time run from a moment, without drawing it, and says what is seen every other second. */
+    play(id: PlaceId, from: number, most = 600): string[] {
+      stopped = true;
+      eye.trip = undefined;
+      eye.place = places[id];
+      ago = from;
+      eye.stand = standing(id, ago);
+      eye.high = eye.stand;
+      eye.settle();
+      running = true;
+      const out: string[] = [];
+      let t = 0;
+      for (; t < most && running; t += 1 / 30) {
+        step(1 / 30);
+        if (Math.floor(t / 2) !== Math.floor((t - 1 / 30) / 2))
+          out.push(
+            `${t.toFixed(0)}s ${sayWhen(ago, now.speed(ago))} ${eye.high.toExponential(1)} ${heading().name}: ${heading().say}`,
+          );
+      }
+      return [...out, `${t.toFixed(0)}s end`];
     },
     seconds: (a: number, b: number) => line.seconds(a) - line.seconds(b),
     state: () => ({
