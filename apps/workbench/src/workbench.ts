@@ -54,8 +54,10 @@ export class Workbench {
     // heard before the picture hears it, which has a use of its own for one of these keys
     const key = (event: KeyboardEvent): void => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === ' ' && !(event.target as Element).closest('a, button')) this.line.turn();
-      else if (!this.#page?.key(event)) return;
+      const sideways = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
+      if (event.key === ' ' && !(event.target as Element).closest('a, button')) this.line.run.turn();
+      // in the library nothing else has a use for these two, and the line is a long way from the drawings by the keys
+      else if (!(this.#page ? this.#page.key(event) : sideways && this.line.key(event))) return;
       event.preventDefault();
       event.stopPropagation();
     };
@@ -75,7 +77,7 @@ export class Workbench {
     clock.set(FIRST);
     await Promise.race([ready, new Promise((patience) => setTimeout(patience, PATIENCE))]);
     // unless they have done something themselves by now
-    if (!this.#page && clock.ago === FIRST && !clock.moving) this.line.sweep(BEGINNING);
+    if (!this.#page && clock.ago === FIRST && !clock.moving) this.line.run.sweep(BEGINNING);
   }
 
   /** The asset that is in front, for whoever has a script that looks at it. */
@@ -155,7 +157,8 @@ export class Workbench {
       onLeave: () => this.#leave(),
       tell: (words) => say(this.#voice, words),
     });
-    this.#root.append(page.element);
+    // it is read before the line of time, as the library is
+    this.line.element.before(page.element);
     this.#page = page;
     if (!spot || address.at) {
       page.open();

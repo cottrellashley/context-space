@@ -127,7 +127,7 @@ export class Maker {
     const axes = new Map(curvesOf(facts).map(({ name, axis }) => [name, axis]));
     this.#values.replaceChildren(
       ...this.#rows.flatMap(({ name, value }) => [
-        make('dt', {}, name, make('i', {}, axes.get(name) ?? 'steady')),
+        make('dt', {}, `${name} `, make('i', {}, axes.get(name) ?? 'steady')),
         value,
       ]),
     );

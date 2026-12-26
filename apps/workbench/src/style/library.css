@@ -88,10 +88,10 @@
 .name.two {
   white-space: pre-line;
 }
-.shelf .missing a {
+/* Nobody is told of what is not there. A place is kept for it: one point of ink, where it will stand. */
+.shelf .missing {
   visibility: hidden;
 }
-/* A place is kept for what is not there: one point of ink, where it will stand. */
 .shelf li::after {
   content: "";
   position: absolute;
@@ -106,6 +106,7 @@
   transition: scale 0.3s;
 }
 .shelf .missing::after {
+  visibility: visible;
   scale: 1;
 }
 .moving li {

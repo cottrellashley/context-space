@@ -3,6 +3,7 @@ import '@hkp/look/faces.css';
 import './style/base.css';
 import './style/library.css';
 import './style/asset.css';
+import './style/rail.css';
 import './style/controls.css';
 import { library } from '@hkp/assets';
 import { Workbench } from './workbench.ts';
