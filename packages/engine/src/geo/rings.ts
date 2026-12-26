@@ -14,8 +14,12 @@ const FULL = 4 * Math.PI;
  *
  * On a globe there is no saying which side of a ring is its inside. The smaller part is taken to be the thing itself, so a
  * ring that has the smaller part on its left goes round land, and one that has it on its right goes round a lake.
+ *
+ * The same list also holds lines that have two ends and go round nothing, such as borders. They are said to be `open`.
  */
 export class Rings {
+  /** These are lines with two ends. */
+  readonly open: boolean;
   /** x, y and z of every corner, one ring after the other. */
   points = new Float32Array(96);
   /** The corner each ring begins at, and after the last ring the number of corners. */
@@ -24,11 +28,20 @@ export class Rings {
   sides = new Int8Array(8);
   /** The cap that each ring lies in: x, y and z of its middle, and how far it reaches from there, as an angle. */
   caps = new Float32Array(32);
+  /**
+   * How far along its ring each corner is, as an angle, if anybody has measured it. The first corner of a ring has the length of
+   * the whole of it, because that is where it ends as well.
+   */
+  along: Float32Array | undefined;
   /** How many there are. */
   count = 0;
   /** What all of them enclose together, as a share of the globe: land less lakes. */
   enclosed = 0;
   #corners = 0;
+
+  constructor(open = false) {
+    this.open = open;
+  }
 
   get corners(): number {
     return this.#corners;
@@ -38,6 +51,7 @@ export class Rings {
     this.count = 0;
     this.enclosed = 0;
     this.#corners = 0;
+    this.along = undefined;
     return this;
   }
 
@@ -59,6 +73,29 @@ export class Rings {
     this.starts[ring + 1] = this.#corners;
     this.#measure(ring);
     return ring;
+  }
+
+  /** Measure how far along its ring every corner is. */
+  pace(): this {
+    const { points, starts } = this;
+    const along = new Float32Array(this.#corners);
+    for (let ring = 0; ring < this.count; ring++) {
+      const first = starts[ring]!;
+      const end = starts[ring + 1]!;
+      let far = 0;
+      for (let i = first + 1; i <= (this.open ? end - 1 : end); i++) {
+        const p = (i - 1) * 3;
+        const q = (i < end ? i : first) * 3;
+        far += Math.hypot(
+          points[q]! - points[p]!,
+          points[q + 1]! - points[p + 1]!,
+          points[q + 2]! - points[p + 2]!,
+        );
+        along[i < end ? i : first] = far;
+      }
+    }
+    this.along = along;
+    return this;
   }
 
   /** The cap a ring lies in, and which side of it is the smaller part. */

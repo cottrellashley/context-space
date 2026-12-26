@@ -11,6 +11,8 @@ export interface Mesh {
   readonly corners: Int32Array;
   /** The triangle on the other side of each side. Side i goes from corner i to the next. */
   readonly beside: Int32Array;
+  /** 1 for a triangle that points one way and 0 for one that points the other. Neighbours nearly always differ. */
+  readonly up: Uint8Array;
   /** From one point to the next, roughly, as an angle. */
   readonly step: number;
 }
@@ -81,6 +83,7 @@ function weave(n: number): Mesh {
   };
 
   const corners = new Int32Array(20 * n * n * 3);
+  const up = new Uint8Array(20 * n * n);
   let t = 0;
   for (const [a, b, c] of faces) {
     const rows: number[][] = [];
@@ -111,6 +114,7 @@ function weave(n: number): Mesh {
     }
     for (let i = 0; i < n; i++) {
       for (let j = 0; j <= i; j++) {
+        up[t / 3] = 1;
         corners.set([rows[i]![j]!, rows[i + 1]![j]!, rows[i + 1]![j + 1]!], t);
         t += 3;
         if (j < i) {
@@ -120,7 +124,7 @@ function weave(n: number): Mesh {
       }
     }
   }
-  return { size, points, corners, beside: neighbours(corners, size), step: 1.107 / n };
+  return { size, points, corners, up, beside: neighbours(corners, size), step: 1.107 / n };
 }
 
 /** For each side of each triangle, the triangle that has the same side the other way round. */

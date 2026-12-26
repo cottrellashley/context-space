@@ -37,7 +37,7 @@ function trace(rings: Rings, list: readonly number[], step: number): void {
     lon += list[i]!;
     lat += list[i + 1]!;
     // The first corner over again at the end adds nothing. A ring round a pole gets back to it one whole turn further on.
-    const last = i > 0 && i + 3 >= list.length;
+    const last = !rings.open && i > 0 && i + 3 >= list.length;
     if (last && lat === list[1] && (lon - list[0]!) % round === 0) break;
     const a = lon * step * DEGREE;
     const b = lat * step * DEGREE;
@@ -184,24 +184,20 @@ export interface BorderSpan {
   readonly polity: string;
   readonly from: Ago;
   readonly to: Ago;
-  /** Which of the rings are its own: from the first, up to the last and not with it. */
-  readonly first: number;
-  readonly last: number;
+  /** Each ring as the lines it is made of, one after the other: n is line n, and -n-1 is line n walked backwards. */
+  readonly rings: readonly (readonly number[])[];
 }
 
-/** One period of borders. */
-export function readSpans(raw: unknown): { readonly spans: readonly BorderSpan[]; readonly rings: Rings } {
+/** One period of borders. Two states that share a border name the same line, so a map draws every line once. */
+export function readSpans(raw: unknown): { readonly spans: readonly BorderSpan[]; readonly lines: Rings } {
   const file = opened<{
+    lines: readonly (readonly number[])[];
     spans: readonly { polity: string; from: number; to: number; rings: readonly (readonly number[])[] }[];
   }>(raw, 'borders@1');
   const ago = agoIn(file);
-  const rings = new Rings();
-  const spans = file.spans.map((span): BorderSpan => {
-    const first = rings.count;
-    for (const ring of span.rings) trace(rings, ring, file.step ?? 1);
-    return { polity: span.polity, from: ago(span.from), to: ago(span.to), first, last: rings.count };
-  });
-  return { spans, rings };
+  const lines = new Rings(true);
+  for (const line of file.lines) trace(lines, line, file.step ?? 1);
+  return { spans: file.spans.map((span) => ({ ...span, from: ago(span.from), to: ago(span.to) })), lines };
 }
 
 // ------------------------------------------------------------------------------------------------------------ reach@1

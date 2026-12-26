@@ -15,7 +15,7 @@ import {
   Motion,
   meshOf,
   over,
-  type Rings,
+  Rings,
   Ruling,
   ranked,
   readBorders,
@@ -381,6 +381,51 @@ describe('rings that are cut by the edge of what can be seen', () => {
     expect(cut.empty).toBe(false);
   });
 
+  it('can be drawn a little further out, and more on the side that is turned from the light', () => {
+    const globe = new Globe().set(facing(0, 0), 1, 0.5);
+    const cut = new Cut(globe);
+    const width = (reach: number, out: number, swell: number, lake = false): number[] => {
+      const page = new Traced();
+      cut.clear().add(blob([1, 0, 0], reach, 0, lake).rings);
+      cut.each((part) => part(page), out, swell);
+      const xs = page.loops[0]!.filter((_, i) => i % 2 === 0);
+      return [-Math.min(...xs), Math.max(...xs)];
+    };
+    const [left, right] = width(0.5, 0, 0) as [number, number];
+    for (const lake of [false, true]) {
+      const way = lake ? -1 : 1;
+      const [a, b] = width(0.5, 0.01, 0, lake) as [number, number];
+      expect(a - left).toBeCloseTo(0.01 * way, 4);
+      expect(b - right).toBeCloseTo(0.01 * way, 4);
+    }
+    const [a, b] = width(0.5, 0, 0.01) as [number, number];
+    expect(a - left).toBeCloseTo(0, 4);
+    expect(b - right).toBeGreaterThan(0.006);
+  });
+
+  it('can grow out of their own middle', () => {
+    const roll = dice(8);
+    const globe = new Globe();
+    const cut = new Cut(globe);
+    for (const round of [1, 0.6, 0.2, 0]) {
+      globe.set(someTurn(roll), round, 0.5);
+      const one = blob(someVec(roll), 0.9, 0.2);
+      const middle = one.rings.caps.subarray(0, 3) as unknown as Vec;
+      for (const much of [0.02, 0.4, 0.8]) {
+        const page = new Traced();
+        cut.clear().add(one.rings, globe.eye, 0, 1, much).path(page);
+        for (let i = 0; i < 60; i++) {
+          const v = someVec(roll);
+          const far = apart(middle, v);
+          if (!globe.see(v) || globe.z < 0.05) continue;
+          if (far < 0.6 * much) expect(page.round(globe.x, globe.y)).toBe(1);
+          if (Math.tan(far) > 1.9 * much || far > 1.3) expect(page.round(globe.x, globe.y)).toBe(0);
+        }
+      }
+      expect(cut.clear().add(one.rings, globe.eye, 0, 1, 0).empty).toBe(true);
+    }
+  });
+
   it('can lie in one another and be turned each on its own', () => {
     const roll = dice(9);
     const globe = new Globe();
@@ -425,6 +470,106 @@ describe('rings that are cut by the edge of what can be seen', () => {
         }
       }
     }
+  });
+});
+
+describe('lines that are not whole', () => {
+  /** Part of a circle round the middle of the globe, from one bearing to another. */
+  const arc = (reach: number, from: number, to: number, corners: number): number[] =>
+    Array.from({ length: corners }, (_, i) => {
+      const bearing = from + ((to - from) * i) / (corners - 1);
+      return towards(bearing, HALF - reach);
+    }).flat();
+  const lengthOf = (page: Traced): number =>
+    page.loops.reduce((sum, loop) => {
+      for (let i = 2; i < loop.length; i += 2)
+        sum += Math.hypot(loop[i]! - loop[i - 2]!, loop[i + 1]! - loop[i - 1]!);
+      return sum;
+    }, 0);
+  const drawn = (globe: Globe, rings: Rings, much = 1): Traced => {
+    const page = new Traced();
+    new Cut(globe).add(rings, globe.eye, 0, rings.count, much).lines((part) => part(page));
+    return page;
+  };
+
+  it('have two ends, and go as far as they have been drawn', () => {
+    const line = new Rings(true);
+    const list = arc(0.5, 0, 3, 40);
+    for (let i = 0; i < list.length; i += 3) line.push(list[i]!, list[i + 1]!, list[i + 2]!);
+    line.close();
+    line.pace();
+    // from right above the pole all of it is in sight, and is as long as an arc of that circle
+    const above = new Globe().set(facing(0, HALF), 1, 1);
+    const whole = 3 * Math.sin(0.5);
+    for (const much of [0.1, 0.5, 0.93, 1]) {
+      const page = drawn(above, line, much);
+      expect(page.loops).toHaveLength(1);
+      expect(lengthOf(page)).toBeCloseTo(whole * much, 3);
+    }
+    expect(drawn(above, line, 0).loops).toHaveLength(0);
+    // from the side only what is on this half
+    const side = drawn(new Globe().set(facing(0, 0), 1, 1), line);
+    expect(side.loops).toHaveLength(1);
+    for (const [x, y] of side.loops.map((loop) => loop.slice(-2)))
+      expect(Math.hypot(x!, y!)).toBeCloseTo(1, 3);
+    expect(drawn(new Globe().set(facing(Math.PI, -1), 1, 1), line).loops).toHaveLength(0);
+  });
+
+  it('keep their ends when corners are left out', () => {
+    const line = new Rings(true);
+    const list = arc(0.7, 1, 2, 200);
+    for (let i = 0; i < list.length; i += 3) line.push(list[i]!, list[i + 1]!, list[i + 2]!);
+    line.close();
+    const level = new Detail(line).at(0.01);
+    expect(level.open).toBe(true);
+    expect(level.corners).toBeLessThan(20);
+    expect([...level.points.slice(0, 3)]).toEqual([...line.points.slice(0, 3)]);
+    expect([...level.points.slice(level.corners * 3 - 3, level.corners * 3)]).toEqual([
+      ...line.points.slice(597, 600),
+    ]);
+  });
+
+  it('are broken at the same places however many corners they have', () => {
+    const land = new Detail(blob([1, 0, 0], 0.8, 0.2).rings);
+    const globe = new Globe().set(facing(0.2, 0.1), 1, 1);
+    const lengths = [1e-4, 0.004, 0.02].map((error) => {
+      const page = new Traced();
+      const level = land.at(error);
+      new Cut(globe).add(level).dashes(0.1, 0.4)(page);
+      const all = drawn(globe, level);
+      expect(page.loops.length).toBeGreaterThan(40);
+      return [lengthOf(page) / lengthOf(all), page.loops.length];
+    });
+    for (const [share, count] of lengths) {
+      expect(share).toBeGreaterThan(0.55);
+      expect(share).toBeLessThan(0.65);
+      expect(Math.abs(count! - lengths[0]![1]!)).toBeLessThan(3);
+    }
+    const cut = new Cut(globe).add(land.at(0.004));
+    const whole = new Traced();
+    cut.dashes(0.1, 0)(whole);
+    // the last side of a ring is drawn too, and is not in the other sum
+    const all = lengthOf(drawn(globe, land.at(0.004)));
+    expect(lengthOf(whole)).toBeGreaterThan(all);
+    expect(lengthOf(whole)).toBeLessThan(all * 1.04);
+  });
+
+  it('can be a fringe of strokes that all point away from what is inside', () => {
+    const one = blob([1, 0, 0], 0.5, 0);
+    const globe = new Globe().set(facing(0, 0), 1, 1);
+    const page = new Traced();
+    const cut = new Cut(globe).add(one.rings);
+    cut.fringe((corner) => (corner % 2 ? 0.05 : 0), 0.01)(page);
+    expect(page.loops).toHaveLength(120);
+    const reach = Math.sin(0.5);
+    for (const loop of page.loops) {
+      expect(Math.hypot(loop[0]!, loop[1]!)).toBeCloseTo(reach, 2);
+      expect(Math.hypot(loop[2]!, loop[3]!)).toBeCloseTo(reach + 0.05, 2);
+    }
+    // in one path and a little further out, for rings that lie in one another
+    const wide = new Traced();
+    cut.whole((part) => part(wide), 0.05);
+    expect(wide.area).toBeCloseTo(Math.PI * (reach + 0.05) ** 2, 1);
   });
 });
 
@@ -589,7 +734,7 @@ describe('engraved parallels', () => {
       for (let i = 0; i < loop.length; i += 2) {
         const [x, y] = [loop[i]! * 2, -loop[i + 1]! * 2];
         expect(Math.hypot(x, y)).toBeLessThan(1.02);
-        expect(light(x, y)).toBeLessThan(0.36);
+        expect(light(x, y)).toBeLessThan(0.4);
       }
     }
   });
@@ -673,28 +818,25 @@ describe('larger data', () => {
     });
     expect(periods[0]).toEqual({ from: fromYear(-499), to: fromYear(500), file: 'a.json' });
     expect(polities[0]?.to).toBe(fromYear(476));
-    const { spans, rings } = readSpans({
+    const { spans, lines } = readSpans({
       ...head,
       step: 1,
+      // a square and the one beside it, which share a side
+      lines: [
+        [5, 0, 0, 5],
+        [5, 5, -5, 0, 0, -5, 5, 0],
+        [5, 0, 5, 0, 0, 5, -5, 0],
+        [20, 20, 5, 0, 0, 5, -5, -5],
+      ],
       spans: [
-        { polity: 'rome', from: 0, to: 100, rings: [[0, 0, 5, 0, 0, 5, -5, -5]] },
-        {
-          polity: 'rome',
-          from: 100,
-          to: 200,
-          rings: [
-            [0, 0, 5, 0, 0, 5],
-            [20, 20, 5, 0, 0, 5],
-          ],
-        },
+        { polity: 'rome', from: 0, to: 100, rings: [[0, 1]] },
+        { polity: 'veii', from: 0, to: 100, rings: [[2, -1], [3]] },
       ],
     });
-    expect(spans.map(({ first, last }) => [first, last])).toEqual([
-      [0, 1],
-      [1, 3],
-    ]);
-    // the first corner over again at the end was left out
-    expect(rings.starts[1]).toBe(3);
+    expect(spans[1]).toEqual({ polity: 'veii', from: fromYear(0), to: fromYear(100), rings: [[2, -1], [3]] });
+    expect(lines.open).toBe(true);
+    // a line that comes back to where it began keeps both of its ends
+    expect([...lines.starts.slice(0, 5)]).toEqual([0, 2, 6, 10, 14]);
     const { rome } = readReach({ format: 'reach@1', time: 'year', reach: { rome: [0, 10, 100, 30] } });
     expect(rome?.at(fromYear(50))).toBeCloseTo(20, 9);
   });

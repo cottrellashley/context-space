@@ -26,12 +26,20 @@ export class Cut {
   /** x and y on the page of every point that is in sight, one stretch after the other. */
   #xy = new Float32Array(4096);
   #points = 0;
+  /** For each of them, which way is out, away from what the ring goes round. Worked out when it is first asked for. */
+  #ways = new Float32Array(4096);
+  #pointed = 0;
+  /** How far along its ring each of them is, for lines that are broken. */
+  #along = new Float32Array(2048);
+  /** How far out the outlines are drawn, and how much further on the side that is turned from the light. */
+  #out = 0;
+  #swell = 0;
   /** Where each stretch begins and ends in that list. */
   #from = new Int32Array(64);
   #to = new Int32Array(64);
   /** Where on the edge it comes in and goes out, how far it is along the edge to the next one, and which that is. */
-  #in = new Float64Array(64);
-  #out = new Float64Array(64);
+  #comes = new Float64Array(64);
+  #goes = new Float64Array(64);
   #gap = new Float64Array(64);
   #next = new Int32Array(64);
   /** 1 for a ring that is wholly in sight and has no ends. */
@@ -52,6 +60,7 @@ export class Cut {
 
   clear(): this {
     this.#points = 0;
+    this.#pointed = 0;
     this.#stretches = 0;
     this.#loopCount = 0;
     this.#all = 0;
@@ -68,9 +77,12 @@ export class Cut {
     return this;
   }
 
-  /** Add rings, all of them or a few, each turned by `rows` into the directions of the eye. */
-  add(rings: Rings, rows: Float64Array = this.globe.eye, first = 0, last = rings.count): this {
-    for (let ring = first; ring < last; ring++) this.#ring(rings, ring, rows);
+  /**
+   * Add rings, all of them or a few, each turned by `rows` into the directions of the eye. `much` is how far each has grown out
+   * of its own middle, from 0 to 1, and for a line with two ends how much of it has been drawn, from the first of them on.
+   */
+  add(rings: Rings, rows: Float64Array = this.globe.eye, first = 0, last = rings.count, much = 1): this {
+    if (much > 0) for (let ring = first; ring < last; ring++) this.#ring(rings, ring, rows, much);
     return this;
   }
 
@@ -82,14 +94,19 @@ export class Cut {
     for (let i = 0; i < this.#loopCount; i++) this.#loop(to, this.#loops[i]!);
   };
 
-  /** The same a part at a time, for rings that are all land or all lake. */
-  each(draw: (part: Trace) => void): void {
-    if (this.#all !== 0) {
-      // something is taken out of the whole band, and that has to happen within one path
-      draw(this.path);
-      return;
-    }
-    this.#a = 0;
+  /**
+   * The same a part at a time, for rings that are all land or all lake. With `out` every outline is drawn that much further
+   * out, in the units of the page, which closes the cracks between pieces that lie side by side. Drawn in ink under the land it
+   * leaves a line along the coast, and is much quicker than a stroke. `swell` makes that line heavier to the lower right, as an
+   * engraver does on the side that is turned from the light.
+   */
+  each(draw: (part: Trace) => void, out = 0, swell = 0): void {
+    this.#out = out;
+    this.#swell = swell;
+    if (out !== 0 || swell !== 0) this.#point();
+    // where something is taken out of the whole band, that has to happen within one path
+    if (this.#all !== 0) draw(this.path);
+    this.#a = this.#all !== 0 ? this.#loopCount : 0;
     while (this.#a < this.#loopCount) {
       let corners = 0;
       this.#b = this.#a;
@@ -97,7 +114,92 @@ export class Cut {
       draw(this.#loopsPart);
       this.#a = this.#b;
     }
+    this.#out = 0;
+    this.#swell = 0;
   }
+
+  /** The same in one path, for rings that lie in one another. */
+  whole(draw: (part: Trace) => void, out = 0, swell = 0): void {
+    this.#out = out;
+    this.#swell = swell;
+    if (out !== 0 || swell !== 0) this.#point();
+    draw(this.path);
+    this.#out = 0;
+    this.#swell = 0;
+  }
+
+  /**
+   * Broken lines along what is really there, for a coast that nobody is sure of. `period` is from one line to the next as an
+   * angle on the globe, and `gap` the share of it that is left open. The rings need to have been measured along.
+   */
+  dashes(period: number, gap: number): Trace {
+    this.#period = period;
+    this.#gapShare = gap;
+    return this.#dashes;
+  }
+  #period = 1;
+  #gapShare = 0;
+  readonly #dashes: Trace = (to) => {
+    const period = this.#period;
+    const open = (this.#gapShare / 2) * period;
+    const xy = this.#xy;
+    for (let i = 0; i < this.#stretches; i++) {
+      const first = this.#from[i]!;
+      const last = this.#to[i]! - (this.#whole[i] === 1 ? 0 : 1);
+      let down = false;
+      for (let p = first; p < last; p++) {
+        const q = p + 1 < this.#to[i]! ? p + 1 : first;
+        const end = this.#along[q]!;
+        // the first corner of a ring is also the last, and is written down as the last
+        const start = this.#along[p]! > end ? 0 : this.#along[p]!;
+        const long = end - start || 1;
+        const x = xy[p * 2]!;
+        const y = xy[p * 2 + 1]!;
+        const dx = xy[q * 2]! - x;
+        const dy = xy[q * 2 + 1]! - y;
+        for (let n = Math.floor(start / period); n * period < end; n++) {
+          const a = Math.max(start, n * period + open);
+          const b = Math.min(end, (n + 1) * period - open);
+          if (b <= a) continue;
+          if (!down || a > start) to.moveTo(x + (dx * (a - start)) / long, y + (dy * (a - start)) / long);
+          to.lineTo(x + (dx * (b - start)) / long, y + (dy * (b - start)) / long);
+          down = b === end;
+        }
+      }
+    }
+  };
+
+  /**
+   * A short stroke outwards from every corner, thick where it stands and running out to a point: the broken edge of ice. `long`
+   * gives its length for a corner that is so far along its ring, and `wide` is how thick it is at the foot.
+   */
+  fringe(long: (corner: number, x: number, y: number) => number, wide: number): Trace {
+    this.#point();
+    this.#long = long;
+    this.#wide = wide / 2;
+    return this.#fringe;
+  }
+  #long: (corner: number, x: number, y: number) => number = () => 0;
+  #wide = 0;
+  readonly #fringe: Trace = (to) => {
+    const xy = this.#xy;
+    const ways = this.#ways;
+    const wide = this.#wide;
+    for (let i = 0; i < this.#stretches; i++) {
+      for (let p = this.#from[i]!; p < this.#to[i]!; p++) {
+        const x = xy[p * 2]!;
+        const y = xy[p * 2 + 1]!;
+        const wx = ways[p * 2]!;
+        const wy = ways[p * 2 + 1]!;
+        const long = this.#long(p - this.#from[i]!, wx, wy);
+        if (long <= 0) continue;
+        to.moveTo(x - wy * wide, y + wx * wide);
+        to.lineTo(x + wx * long, y + wy * long);
+        to.lineTo(x + wy * wide, y - wx * wide);
+        to.closePath();
+      }
+    }
+  };
 
   /** Only what is really there, as open lines, without what was put in along the edge. */
   lines(draw: (part: Trace) => void): void {
@@ -153,7 +255,7 @@ export class Cut {
     let i = first;
     do {
       this.#stretch(to, i, i === first);
-      if (this.#gap[i] !== 0) this.globe.rim(to, this.#out[i]!, this.#gap[i]!);
+      if (this.#gap[i] !== 0) this.globe.rim(to, this.#goes[i]!, this.#gap[i]!);
       i = this.#next[i]!;
     } while (i !== first);
     to.closePath();
@@ -163,6 +265,17 @@ export class Cut {
     const xy = this.#xy;
     const end = this.#to[i]! * 2;
     let p = this.#from[i]! * 2;
+    if (this.#out !== 0 || this.#swell !== 0) {
+      const ways = this.#ways;
+      for (; p < end; p += 2) {
+        const wx = ways[p]!;
+        const wy = ways[p + 1]!;
+        const far = this.#out + this.#swell * Math.max(0, wx * 0.72 + wy * 0.69);
+        if (lift && p === this.#from[i]! * 2) to.moveTo(xy[p]! + wx * far, xy[p + 1]! + wy * far);
+        else to.lineTo(xy[p]! + wx * far, xy[p + 1]! + wy * far);
+      }
+      return;
+    }
     if (lift) {
       to.moveTo(xy[p]!, xy[p + 1]!);
       p += 2;
@@ -170,14 +283,37 @@ export class Cut {
     for (; p < end; p += 2) to.lineTo(xy[p]!, xy[p + 1]!);
   }
 
+  /** Work out for every point which way is out. Everything a ring goes round is on its left, so it is to the right. */
+  #point(): void {
+    if (this.#pointed === this.#stretches) return;
+    const xy = this.#xy;
+    if (this.#ways.length < xy.length) this.#ways = new Float32Array(xy.length);
+    const ways = this.#ways;
+    for (let i = 0; i < this.#stretches; i++) {
+      const first = this.#from[i]! * 2;
+      const last = this.#to[i]! * 2 - 2;
+      const whole = this.#whole[i] === 1;
+      for (let p = first; p <= last; p += 2) {
+        const a = p > first ? p - 2 : whole ? last : p;
+        const b = p < last ? p + 2 : whole ? first : p;
+        const dx = xy[b]! - xy[a]!;
+        const dy = xy[b + 1]! - xy[a + 1]!;
+        const length = Math.sqrt(dx * dx + dy * dy) || 1;
+        ways[p] = -dy / length;
+        ways[p + 1] = dx / length;
+      }
+    }
+    this.#pointed = this.#stretches;
+  }
+
   // -------------------------------------------------------------------------------------------------------- one ring
 
-  #ring(rings: Rings, ring: number, m: Float64Array): void {
+  #ring(rings: Rings, ring: number, m: Float64Array, much: number): void {
     const { globe } = this;
     const { points, starts, caps } = rings;
     const first = starts[ring]!;
     const n = starts[ring + 1]! - first;
-    if (n < 3) return;
+    if (n < (rings.open ? 2 : 3)) return;
     const side = rings.sides[ring]!;
     const cos = Math.cos(globe.reach);
     const sin = Math.sin(globe.reach);
@@ -185,13 +321,14 @@ export class Cut {
     // the cap it lies in says of most rings that they are wholly in sight, or wholly out of it
     const c = ring * 4;
     const far = caps[c + 3]!;
+    const a = caps[c]!;
+    const b = caps[c + 1]!;
+    const d = caps[c + 2]!;
+    const x = m[0]! * a + m[1]! * b + m[2]! * d;
+    const y = m[3]! * a + m[4]! * b + m[5]! * d;
+    const z = m[6]! * a + m[7]! * b + m[8]! * d;
     let whole = false;
     if (far < HALF) {
-      const a = caps[c]!;
-      const b = caps[c + 1]!;
-      const d = caps[c + 2]!;
-      const x = m[0]! * a + m[1]! * b + m[2]! * d;
-      const z = m[6]! * a + m[7]! * b + m[8]! * d;
       const right = x * cos - z * sin;
       const left = -x * cos - z * sin;
       const margin = Math.sin(far) + 1e-6;
@@ -209,9 +346,33 @@ export class Cut {
       eye[q + 1] = m[3]! * a + m[4]! * b + m[5]! * d;
       eye[q + 2] = m[6]! * a + m[7]! * b + m[8]! * d;
     }
+    this.#measured = rings.along;
+    this.#first = first;
+    if (rings.open) {
+      this.#trail(n, much, cos, sin);
+      return;
+    }
+    if (much < 1) this.#shrink(n, x, y, z, much);
     const start = whole ? n : this.#crossing(n, cos, sin);
     if (start === n) this.#closed(n, far, side);
     else this.#walk(n, start, cos, sin, far, side);
+  }
+
+  /** How far along the ring in hand its corners are, if that is known, and which corner of all it starts at. */
+  #measured: Float32Array | undefined;
+  #first = 0;
+
+  /** Bring every corner of the ring in hand closer to its middle. */
+  #shrink(n: number, x: number, y: number, z: number, much: number): void {
+    const eye = this.#eye;
+    for (let q = 0; q < n * 3; q += 3) {
+      const near = eye[q]! * x + eye[q + 1]! * y + eye[q + 2]! * z;
+      const up = near * (1 - much);
+      const length = Math.sqrt(near * near + much * much * Math.max(0, 1 - near * near)) || 1;
+      eye[q] = (eye[q]! * much + x * up) / length;
+      eye[q + 1] = (eye[q + 1]! * much + y * up) / length;
+      eye[q + 2] = (eye[q + 2]! * much + z * up) / length;
+    }
   }
 
   /** The first side of a ring that is not wholly in sight. */
@@ -234,7 +395,7 @@ export class Cut {
     const eye = this.#eye;
     const at = this.#open();
     this.#room(n);
-    for (let i = 0; i < n; i++) this.#put(eye[i * 3]!, eye[i * 3 + 1]!, eye[i * 3 + 2]!);
+    for (let i = 0; i < n; i++) this.#put(eye[i * 3]!, eye[i * 3 + 1]!, eye[i * 3 + 2]!, this.#far(i));
     this.#shut(at);
     this.#whole[at] = 1;
     this.#next[at] = at;
@@ -251,6 +412,54 @@ export class Cut {
       }
       if (twice * side < 0) this.#all += side;
     }
+  }
+
+  /** Along a line with two ends, for as much of its length as has been drawn. */
+  #trail(n: number, much: number, cos: number, sin: number): void {
+    const eye = this.#eye;
+    const behind = this.#behind;
+    this.#room(n + 8);
+    const stop = (this.#measured ? this.#far(n - 1) : n - 1) * much;
+    let open = -1;
+    if (eye[0]! * cos <= eye[2]! * sin || -eye[0]! * cos <= eye[2]! * sin) {
+      open = this.#open();
+      this.#put(eye[0]!, eye[1]!, eye[2]!, 0);
+    }
+    for (let i = 1; i < n; i++) {
+      const p = i * 3;
+      const ax = eye[p - 3]!;
+      const ay = eye[p - 2]!;
+      const az = eye[p - 1]!;
+      let bx = eye[p]!;
+      let by = eye[p + 1]!;
+      let bz = eye[p + 2]!;
+      const from = this.#measured ? this.#far(i - 1) : i - 1;
+      const to = this.#measured ? this.#far(i) : i;
+      if (from >= stop) break;
+      if (to > stop) {
+        const u = (stop - from) / (to - from);
+        bx = ax + (bx - ax) * u;
+        by = ay + (by - ay) * u;
+        bz = az + (bz - az) * u;
+      }
+      if (
+        behind.hides(ax * cos - az * sin, -ax * cos - az * sin, bx * cos - bz * sin, -bx * cos - bz * sin)
+      ) {
+        if (open >= 0 && behind.leaves > 0) {
+          const u = behind.leaves;
+          this.#edge(ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
+          this.#shut(open);
+          open = -1;
+        }
+        if (behind.returns < 1) {
+          const u = behind.returns;
+          open = this.#open();
+          this.#edge(ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
+        }
+      }
+      if (open >= 0) this.#put(bx, by, bz, Math.min(to, stop));
+    }
+    if (open >= 0) this.#shut(open);
   }
 
   /** Round the ring once, from a side that is partly out of sight, and past it again to finish what is still open. */
@@ -278,7 +487,8 @@ export class Cut {
       );
       if (crosses && open >= 0 && behind.leaves > 0) {
         const u = behind.leaves;
-        this.#out[open] = this.#edge(ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
+        this.#along[this.#points] = this.#between(i, n, u);
+        this.#goes[open] = this.#edge(ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
         this.#shut(open);
         open = -1;
       }
@@ -286,9 +496,10 @@ export class Cut {
       if (crosses && behind.returns < 1) {
         const u = behind.returns;
         open = this.#open();
-        this.#in[open] = this.#edge(ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
+        this.#along[this.#points] = this.#between(i, n, u);
+        this.#comes[open] = this.#edge(ax + (bx - ax) * u, ay + (by - ay) * u, az + (bz - az) * u);
       }
-      if (open >= 0) this.#put(bx, by, bz);
+      if (open >= 0) this.#put(bx, by, bz, this.#far(i + 1 < n ? i + 1 : 0));
     }
     this.#join(before, far, side);
   }
@@ -302,7 +513,7 @@ export class Cut {
       let best = i;
       let least = Number.POSITIVE_INFINITY;
       for (let j = before; j < this.#stretches; j++) {
-        const away = (this.#in[j]! - this.#out[i]!) * side;
+        const away = (this.#comes[j]! - this.#goes[i]!) * side;
         const gap = away - Math.floor(away / TURN) * TURN;
         if (gap < least) {
           best = j;
@@ -341,8 +552,20 @@ export class Cut {
     return right ? lat + HALF : 3 * HALF - lat;
   }
 
-  #put(x: number, y: number, z: number): void {
+  /** How far along the ring in hand a corner is. */
+  #far(i: number): number {
+    return this.#measured ? this.#measured[this.#first + i]! : 0;
+  }
+
+  /** The same for a point on the way from one corner to the next. */
+  #between(i: number, n: number, u: number): number {
+    const from = i === 0 ? 0 : this.#far(i);
+    return from + (this.#far(i + 1 < n ? i + 1 : 0) - from) * u;
+  }
+
+  #put(x: number, y: number, z: number, along: number): void {
     const { globe } = this;
+    this.#along[this.#points] = along;
     const at = this.#points++ * 2;
     if (globe.round >= 1) {
       this.#xy[at] = globe.size * x;
@@ -361,6 +584,9 @@ export class Cut {
     const larger = new Float32Array(Math.max(need, this.#xy.length * 2));
     larger.set(this.#xy);
     this.#xy = larger;
+    const along = new Float32Array(larger.length / 2);
+    along.set(this.#along);
+    this.#along = along;
   }
 
   #open(): number {
@@ -373,8 +599,8 @@ export class Cut {
       };
       this.#from = grown(this.#from);
       this.#to = grown(this.#to);
-      this.#in = grown(this.#in);
-      this.#out = grown(this.#out);
+      this.#comes = grown(this.#comes);
+      this.#goes = grown(this.#goes);
       this.#gap = grown(this.#gap);
       this.#next = grown(this.#next);
       this.#whole = grown(this.#whole);

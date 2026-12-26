@@ -1,16 +1,17 @@
 import type { Sheet, Trace } from '../draw/pen.ts';
-import { clamp } from '../math/scalar.ts';
+import { clamp, ease } from '../math/scalar.ts';
 import { Behind } from './behind.ts';
 import type { Globe } from './globe.ts';
 
 const HALF = Math.PI / 2;
-/** So many lines are handed to the pen as one path. A browser is slow with a path of thousands of corners. */
-const TOGETHER = 10;
+/** So many corners are handed to the pen as one path. A browser is slow with a path of thousands. */
+const TOGETHER = 700;
 /** The fewest lines from pole to pole. As the globe comes nearer this is doubled, and doubled again. */
 const FEWEST = 6;
-/** From one point of a line to the next, in pixels, and never further than this as an angle. */
-const STRIDE = 8;
-const WIDEST = 0.26;
+/** A line is drawn as many short ones, and this is how far off the true curve they may be, in pixels. */
+const OFF = 0.07;
+/** The furthest from one point of a line to the next, as an angle, so that its tone is followed too. */
+const WIDEST = 0.12;
 
 export interface Rules {
   /** How far apart the lines should be in the middle of the globe, in the units of the drawing. */
@@ -40,7 +41,7 @@ export class Ruling {
   /** The strips that wait to be handed over: their corners, and where each one begins. */
   #xy = new Float32Array(8192);
   #end = 0;
-  readonly #begins = new Int32Array(TOGETHER * 8);
+  #begins = new Int32Array(256);
   #strips = 0;
   /** The far edge of the strip in hand. It is added backwards once the strip has come to its end. */
   #back = new Float32Array(1024);
@@ -78,25 +79,22 @@ export class Ruling {
   draw(globe: Globe, rules: Rules, fill: (part: Trace) => void): void {
     const wanted = Math.log2((Math.PI * globe.size) / (rules.gap * FEWEST));
     const rounds = Math.max(0, Math.floor(wanted));
-    const more = clamp(wanted - rounds);
+    // how much of the ink the new lines have taken over from the old ones
+    const more = ease(wanted - rounds, 0.15, 0.85) / 2;
     const lines = FEWEST * 2 ** (rounds + 1);
     const step = Math.PI / lines;
     this.#face(globe);
     const south = rules.between ? rules.between[0] : -HALF;
     const north = rules.between ? rules.between[1] : HALF;
     const last = Math.min(lines - 1, Math.floor((north + HALF) / step));
-    let together = 0;
     for (let i = Math.max(1, Math.ceil((south + HALF) / step)); i <= last; i++) {
       // every other one has only just come in
-      const share = i % 2 ? more / 2 : 1 - more / 2;
-      if (share < 0.02) continue;
+      const share = i % 2 ? more : 1 - more;
+      if (share < 0.01) continue;
       this.#lat = i * step - HALF;
       this.#half = step * share;
       this.#line(globe, rules);
-      if (++together === TOGETHER || this.#strips > this.#begins.length - 8) {
-        this.#hand(fill);
-        together = 0;
-      }
+      if (this.#end > TOGETHER * 2) this.#hand(fill);
     }
     this.#hand(fill);
   }
@@ -137,9 +135,11 @@ export class Ruling {
       if (edge >= 1) return;
       if (edge > -1) far = Math.acos(edge);
     }
-    const around = far * Math.cos(this.#lat) * globe.size * rules.px;
-    if (around < 0.6) return;
-    const n = Math.min(500, Math.ceil(Math.max((2 * far) / WIDEST, (2 * around) / STRIDE)));
+    const across = Math.cos(this.#lat) * globe.size * rules.px;
+    if (far * across < 0.6) return;
+    // the more the axis leans towards the eye the more the line bows, and the more points it needs
+    const bow = across * Math.max(0.2, Math.abs(this.#nz), Math.abs(this.#nx));
+    const n = Math.ceil((2 * far) / Math.min(WIDEST, Math.sqrt((8 * OFF) / bow)));
     const turn = (2 * far) / n;
     // the sine and the cosine are carried from point to point, which is quicker than asking for them
     const ct = Math.cos(turn);
@@ -266,6 +266,11 @@ export class Ruling {
     const n = this.#length;
     this.#length = 0;
     if (n < 2) return;
+    if (this.#strips === this.#begins.length) {
+      const more = new Int32Array(this.#strips * 2);
+      more.set(this.#begins);
+      this.#begins = more;
+    }
     this.#begins[this.#strips++] = this.#end;
     let at = this.#end + n * 2;
     while (at + n * 2 > this.#xy.length) this.#xy = longer(this.#xy);
