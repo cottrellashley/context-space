@@ -8,19 +8,20 @@ One chapter is built, the Sun and Earth, on the sheet of that name. Everything e
 
 A sheet of time holds a chapter. Scrolling brings the sheet to the top. It stays there while the chapter runs from 0 to 1, and then the next sheet comes.
 
-- **The chapter is a function of one number.** Every grain, line and ball has a place for every value of it. So it runs both ways, stops anywhere, and looks the same each time it comes back. A clock may only turn what turns by itself: an orbit, a flame, the weather.
+- **The chapter is a function of one number.** Every grain, line and ball has a place for every value of it. So it runs both ways, stops anywhere, and looks the same each time it comes back. A clock may only turn what turns by itself: an orbit, a flame, the weather. What the reader throws in is free of the number, and is moved by physics.
+- **A thing has phases.** Which one it is in follows from the date. Each is looked up and has a source.
 - **It has beats.** A beat has a name and one plain sentence. The date in the heading runs with the finger.
 - **It can be watched.** "Watch it happen" plays it through in about half a minute. Any touch takes it over.
 - **It ends as a drawing on the chart.** The last thing it does is put what it made in its place, at its own scale and complexity. That drawing is the same object and not a picture of it.
 
 ## The seven rules of a birth
 
-1. It starts from something already on the page, and a thread leads there before anything else happens.
+1. It starts from something already on the page, and the field opens there before anything else happens.
 2. The new thing is made of the material of the old one. Nothing fades in. If grains fall together, the ball is where they fell.
 3. While it is being born it is large, in the empty paper above. When it is finished it is small, in its place.
-4. What it came from draws back but stays in sight. The solar system goes back to where the Sun stands, and is still turning there.
+4. The camera goes in to the new thing. What it came from is passed on the way and is still there behind.
 5. One loud moment in each chapter, and quiet on both sides of it.
-6. At every beat something at another scale answers. It is a thing that really follows from what is happening, and its thread tightens while it does.
+6. At every beat something at another scale answers. It is a thing that really follows from what is happening, and it happens at the same time.
 7. The last picture of one chapter is the first picture of the next.
 
 ## The journey
@@ -29,8 +30,8 @@ A sheet of time holds a chapter. Scrolling brings the sheet to the top. It stays
 
 | | |
 |---|---|
-| Comes out of | The even gas of the first atoms, which is the haze of threads itself |
-| What happens | The haze gathers along lines. Where the lines cross, stars light, one, then many. They fall into small spirals, and the small ones merge into one that turns |
+| Comes out of | The even gas of the first atoms, which is the field itself, with nothing in it yet |
+| What happens | The gas gathers along lines. Where the lines cross, stars light, one, then many. They fall into small spirals, and the small ones merge into one that turns |
 | The loud moment | The first star lights in a page with no other light in it |
 | Also alive | Heavier atoms are made in the stars, and the atom on the chart gains its shells. The first snow crystal can form only after that |
 | To touch | Turn the galaxy. Hold one star and see it live and burst |
@@ -41,17 +42,17 @@ A sheet of time holds a chapter. Scrolling brings the sheet to the top. It stays
 
 | Beat | What is seen | What else answers |
 |---|---|---|
-| A cloud | Grains stream along a thread out of the galaxy and hang in the empty paper | |
+| A cloud | Grains stream out of the galaxy and hang in the empty paper | |
 | It turns | The cloud winds up, falls inwards and flattens | |
 | A star lights | The middle shrinks and shines, and the inner disc is warm. It does not burn yet | Atoms |
 | The giants gather | Far out, where there is ice, Jupiter and Saturn clear their rings while there is still gas | The snow crystal |
 | Worlds of stone | The gas goes. Near the Sun the last rings become small planets | |
-| The third one out | The system draws back to the Sun's place and the third planet comes forward, molten, with rocks still falling in | |
+| The third one out | The camera flies past the Sun to the third planet. It is molten, with rocks still falling in | |
 | The collision | A smaller planet strikes a glancing blow. This is the loud moment. The Earth is knocked out of shape and a plume goes round it | |
 | The Moon | The plume is a ring, and the ring gathers into the Moon | |
 | A skin of stone | Plates of dark stone close over the glow, with bright seams between them | The first stone |
 | The late impacts | Rocks fall on both, and craters stay | Molecules |
-| The Earth | It goes to its place, with its Moon | The threads of the whole page settle |
+| The Earth | It goes to its place, with its Moon | The field closes over the place where the scene was |
 
 The collision comes before the late impacts, at about 4.5 billion years ago. The impacts then thin out until about 3.5 billion. There was probably no late storm, so none is drawn. The skin of stone comes within a few million years of the collision, so the date hardly moves there and then runs.
 
@@ -64,7 +65,7 @@ The collision comes before the late impacts, at about 4.5 billion years ago. The
 | The loud moment | The first division. It is very small and everything else stops for it |
 | Also alive | Rocks are still falling while life begins, and nothing marks the moment. The crust breaks and sinks, but does not drift yet. The Moon is nearer than today, so the tide is high |
 | To touch | Stir the water. Pull a cell and it divides |
-| Settles | The cell, in the middle of scale, in the row of life. Its green goes along every later thread |
+| Settles | The cell, in the middle of scale, in the row of life. Its green spreads through the field from there |
 | Hands on | The cells turn the sea and then the air, and the Earth changes colour |
 
 ### 4. Animals, the plates and the dinosaurs
@@ -84,7 +85,7 @@ The collision comes before the late impacts, at about 4.5 billion years ago. The
 | | |
 |---|---|
 | Comes out of | That branch |
-| What happens | The branch comes to Africa and goes out from there across the map as threads, while the sea falls and rises with the ice |
+| What happens | The branch comes to Africa and goes out from there across the map as flow lines, while the sea falls and rises with the ice |
 | The loud moment | A hand on a cave wall. The page is dark but for one fire. From here there is violet on the chart |
 | Also alive | The frame of ideas opens out of the first mind that could hold one, as it does now |
 | To touch | Carry the fire, and see what is on the wall |
@@ -97,8 +98,8 @@ The collision comes before the late impacts, at about 4.5 billion years ago. The
 |---|---|
 | Comes out of | The fires. About 12,000 years ago some of them become fields |
 | What happens | The land under them opens flat from the ball into a map, in the violet region of history. How people lived fills the map first: gathering, herding, farming, each a different hatching. Those are judgements of whole regions, so their edges run into each other. The first states are few and come late. Towns are ink points, trade and writing are threads between them, and states grow and part like the plates did, only faster |
-| The loud moment | The first writing. For the first time a thread carries words |
-| Also alive | The Earth goes on turning in its place, small, with its plates still moving, too slowly to see. Counting, music and mathematics each start on a thread from a city |
+| The loud moment | The first writing. For the first time the field carries words |
+| Also alive | The Earth goes on turning in its place, small, with its plates still moving, too slowly to see. Counting, music and mathematics each start from a city |
 | To touch | Hold a city and see who it traded with. Drag time and watch a border move |
 | Settles | History, at the scale of cities and high in complexity |
 | Hands on | The chart of today, which is the last picture of the journey |
@@ -107,7 +108,7 @@ The collision comes before the late impacts, at about 4.5 billion years ago. The
 
 **Line.** Everything is engraved. A ball is cut with lines that follow it and swell where it is dark. A grain is a short stroke along the way it is going. An outline is a little heavier than what is inside it. No blur, no glow and no smooth shading.
 
-**Light.** It comes from the upper left, always. When something is so bright that it has no lines, the paper itself is the light. On the blackboard the same places are chalk.
+**Light.** It comes from the upper left, or from the Sun when the Sun is in the scene. When something is so bright that it has no lines, the paper itself is the light. On the blackboard the same places are chalk.
 
 **Colour.** Each chapter has one colour that belongs to it, and it comes from the thing itself.
 
@@ -130,6 +131,10 @@ Yellow marks words and nothing else.
 
 **Sound.** None is built. When it is, each chapter should have one instrument, and a birth should be heard in the instrument of what it came from. Off until asked for, and it must follow the finger as the picture does.
 
+## How things answer the reader
+
+The table in [the direction](direction.md) says what a pointer, a hold, a scroll, a zoom and no touch at all do. Every chapter needs one thing that the reader can set going and that then obeys real physics.
+
 ## What each chapter must have before it is shown
 
 - It rests anywhere, runs backwards, and looks right at every beat on paper and on the blackboard.
@@ -140,4 +145,4 @@ Yellow marks words and nothing else.
 
 ## Where the built one is
 
-`public/chapter-earth.js` has the beats, the dates, where everything is at a moment, and the drawing of grains and rock. The part of `public/app.js` headed "a chapter" ties it to scrolling and to the chart. When the engine takes over, the number, the beats and the stage are what a chapter should hand it.
+`public/chapter-earth.js` has the beats, the dates, where everything is at a moment, and the drawing of grains. `public/solid.js` draws the balls and `public/bodies.js` moves what is thrown in. The part of `public/app.js` headed "a chapter" ties it to scrolling and to the chart. When the engine takes over, the number, the beats and the stage are what a chapter should hand it.

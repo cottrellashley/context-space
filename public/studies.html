@@ -16,7 +16,7 @@ p, ul { margin: 0; padding: 0; list-style: none; }
 .space { position: relative; width: 100%; height: calc(100vh - var(--bar-h, 52px) - 1px); height: calc(100dvh - var(--bar-h, 52px) - 1px); min-height: 520px; overflow: hidden; background: var(--paper); }
 .stage { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.fore, .threads { pointer-events: none; }
+.fore, .solid { pointer-events: none; }
 .held .stage { cursor: grabbing; }
 
 /* the sheets and the names are drawn, so what the keyboard takes hold of has no face, only a ring when it is reached */
@@ -180,7 +180,7 @@ p, ul { margin: 0; padding: 0; list-style: none; }
   <h1 class="sr" id="s-title">Theory Space</h1>
   <div class="stage">
     <canvas class="back" aria-hidden="true"></canvas>
-    <canvas class="threads" aria-hidden="true"></canvas>
+    <canvas class="solid" aria-hidden="true"></canvas>
     <canvas class="fore" aria-hidden="true"></canvas>
     <div class="when" role="slider" tabindex="0" aria-label="Time" aria-orientation="vertical" aria-valuemin="0" aria-valuemax="9" aria-valuenow="9" aria-valuetext="Today"></div>
     <ul class="names" aria-label="Fields"></ul>
@@ -209,7 +209,8 @@ p, ul { margin: 0; padding: 0; list-style: none; }
         <dt>Time</dt><dd>runs back into the page. Today lies on top of a stack of earlier ages, with the Big Bang at the bottom of it. Touch a sheet to bring it to the top, drag the chart down to go back, or press Play. A sheet covers the time from its date to the date on the sheet in front of it. What did not exist yet is not there, and some of what stands here today had something simpler in its place.</dd>
         <dt>Ideas</dt><dd>have no size. Mathematics, logic and philosophy stand in a frame that opens out of a brain, because that is where ideas are found. Matter obeys a part of mathematics, and physics is the study of that part. Its laws have a page of their own inside Physics: a cube, with a theory at every corner.</dd>
       </dl>
-      <p>Every line on the chart runs from a thing to what it was made from. A violin came from a tree and from hands, the tree from leaves, the leaves from cells and sunlight, and so on back to the first particles. Hold a thing and its own lines draw together. The blue-green lines come down out of mathematics, because matter obeys a part of it, and that part is the strip at the foot. Press Turn to see all the ages from the side, each as wide as the universe was then. The first three are drawn a little larger than they were, or there would be nothing to see.</p>
+      <p>The fine lines behind the chart run the way that things came out of one another, and lie closer where more did. Their colour is that of matter, of life or of the mind. They bend to what is heavy, turn with what turns, and open where something grows.</p>
+      <p>Everything on the chart was made from something that was there before it. A violin came from a tree and from hands, the tree from leaves, the leaves from cells and sunlight, and so on back to the first particles. Hold a thing, and only what it came from stays in ink. Matter obeys a part of mathematics, and that part is the strip at the foot. In the age of the Sun and Earth the scene has depth. Go up and down for time, and sideways to turn it. Tap in it to throw in a rock, and gravity does the rest. Press Turn to see all the ages from the side, each as wide as the universe was then. The first three are drawn a little larger than they were, or there would be nothing to see.</p>
       <p>Touch a thing, or its name, to go in to its field. The three axes then say where that field lies, and the sheet fills with its plates. A plate is a subject smaller than a degree and larger than a module, and there are a hundred and sixteen of them so far. Each has the road of other plates that leads to it, and what to study it from. The two that are highlighted, field theory in physics and geometry in mathematics, can be read here already. All of them are in one list under Plates.</p>
       <p class="aside">The leaf that lies on the edge of the stack says more about whatever you are looking at: a thing, an age, a field or a plate. When a plate is on it, the plates that come before that one and after it keep their ink on the chart, and the others fade. When you are looking at nothing in particular it says where to begin.</p>
       <p>Sizes and dates are rounded. Nobody has agreed on a measure of complexity, so the heights are a judgement, and the same one is used on every page here.</p>

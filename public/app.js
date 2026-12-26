@@ -1048,7 +1048,7 @@ function leafOf(box, D, o, kit) {
     },
     field({ id, thing }) {
       const F = D.fields[id], P = F.figures.flatMap((f) => f.plates), IN = o.inside && o.inside(id), order = IN ? IN.order.flat() : P.map((p) => p.id), by = new Map(P.map((p) => [p.id, p]));
-      return [figure(thing || F.hero, "big", true) + `<h2><a href="#map--${id}" data-field="${id}">${esc(F.name)}</a></h2><p class="tell">${esc(F.say)}</p>${THREADS.say[thing] ? `<p class="tell" data-drop="3">${esc(THREADS.say[thing])}</p>` : ""}`,
+      return [figure(thing || F.hero, "big", true) + `<h2><a href="#map--${id}" data-field="${id}">${esc(F.name)}</a></h2><p class="tell">${esc(F.say)}</p>${DESCENT.say[thing] ? `<p class="tell" data-drop="3">${esc(DESCENT.say[thing])}</p>` : ""}`,
         `<dl data-drop="2"><div><dt>Scale</dt><dd>${esc(F.scale)}</dd></div><div><dt>Complexity</dt><dd>${esc(F.complexity)}</dd></div><div><dt>Time</dt><dd>${esc(F.time)}</dd></div></dl>
         <h3>${count(P.length, "plate")}</h3><p class="run">${run(order.map((i) => plateLink(by.get(i))))}</p>`];
     },
@@ -1238,7 +1238,7 @@ function initStudies(root, o) {
   for (const t of Object.values(D.things)) for (const k of ["tall", "wide"]) t[k][2] *= 0.86;
   for (const [k, strip] of [["tall", 21], ["wide", 25]]) { const B = D[k]; B.type *= 0.94; B.shore = B.h + 1; B.h += 1 + strip; }
   D.fields.laws = Object.assign({ figures: [] }, D.fields[D.laws.in], D.laws, { figures: [], door: null });     // the laws are a page inside the page of physics
-  const stage = $(".stage"), threadC = $("canvas.threads"), turnB = $(".turn"), backC = $("canvas.back"), foreC = $("canvas.fore"), back = backC.getContext("2d"), fore = foreC.getContext("2d");
+  const stage = $(".stage"), solidC = $("canvas.solid"), turnB = $(".turn"), backC = $("canvas.back"), foreC = $("canvas.fore"), back = backC.getContext("2d"), fore = foreC.getContext("2d");
   const when = $(".when"), names = $(".names"), page = $(".field"), say = $(".say"), play = $(".play"), info = $(".info"), about = $(".about");
   const still = window.matchMedia("(prefers-reduced-motion: reduce)"), LAST = D.sheets.length - 1, TAU = Math.PI * 2;
   const clamp = (v, a, b) => (v < a ? a : v > b ? b : v), lerp = (a, b, t) => a + (b - a) * t, smooth = (t) => { t = clamp(t, 0, 1); return t * t * (3 - 2 * t); };
@@ -1258,7 +1258,7 @@ function initStudies(root, o) {
   }
   const lifting = () => { for (const [id, v] of lifts) if (v !== (id === hover ? 1 : 0)) return true; return false; };
   let coast = null, pulling = false, traced = null, tracedField = null;
-  const faded = new Map(), SAY = THREADS.say, T = threadsOf(threadC);
+  const faded = new Map(), SAY = DESCENT.say, solid = solidOf(solidC), field = solid && flowField(solid);
   const busy = () => { for (const k in runs) return true; return !!grip && grip.moved || !!reel || !!spring || !!roller || bumps.size > 0 || lifting() || pulling || !!coast; };
   function advance(dt) {
     for (const k in runs) { const r = runs[k]; r.t += dt * 1000; if (r.t >= r.ms) { delete runs[k]; S[k] = r.to; if (r.then) r.then(); } else S[k] = lerp(r.from, r.to, r.ease(r.t / r.ms)); }
@@ -1394,7 +1394,7 @@ function initStudies(root, o) {
     const y1 = chart.y + chart.h, edge = px(26, 18), type = clamp((stand ? 15.2 : 16.2) * u, 14.5, stand ? 17 : 19), leaf = !wide ? null : stand ? { x: edge, y: y1 + px(84, 72), w: W - 2 * edge, h: H - y1 - px(84, 72) - edge * 0.85, type, across: true } : { x: x + w + px(13, 11), y: chart.y + px(12, 10), w: W - x - w - px(13, 11) - edge, h: H - chart.y - px(12, 10) - px(20, 16), type };
     L = { W, H, wide, stand, key, B, u, dpr, x, w, foot, side, chart, field, kx, ky, k, px, reach, leaf,
       name: clamp(B.type * k, wide ? 13 : 12, 27), small: clamp((wide ? 16 : 13) * Math.max(k, u * 0.94), 11.5, 24), title: px(wide ? 32 : 24, 21), gloss: px(wide ? 17 : 14, 12.5), date: px(wide ? 27 : 21, 15), strip };
-    unfold(); if (T) T.size(W, H, dpr);
+    unfold(); if (solid) solid.size(W, H, dpr);
     for (const c of [backC, foreC]) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
     box.classList.toggle("wide", wide); box.classList.toggle("stand", stand); aside.lay(leaf, dpr);
     box.style.setProperty("--x", x + "px"); box.style.setProperty("--foot", foot + "px"); box.style.setProperty("--u", u.toFixed(4)); box.style.setProperty("--w", w + "px"); box.style.setProperty("--side", side + "px"); box.style.setProperty("--top", chart.y + "px"); box.style.setProperty("--end", chart.x + w + (wide ? LAST * lean * over : 0) + "px"); box.style.setProperty("--base", y1 + "px");
@@ -1443,7 +1443,8 @@ function initStudies(root, o) {
     for (const name in D.things) {
       const T = D.things[name], h = there(name, t);
       if (h <= 0 || name === "youngEarth" && rocky(t)) continue;
-      const p = T[L.key], base = p[2] * L.k; let x = X(p[0]), y = Y(p[1], g), s = base * (bumps.size ? swell(name) : 1) * (1 + 0.3 * cue(name)) * (1 + 0.075 * lift(T.field));
+      const p = T[L.key], base = p[2] * L.k; let x = X(p[0]), y = Y(p[1], g), s = base * (bumps.size ? swell(name) : 1) * (1 + 0.3 * cue(name)) * (1 + 0.04 * lift(T.field));
+      if (!inside) { const [u, v, k] = bend(lenses.filter((l) => !l.over), [x, y]); x = u; y = v; s *= k; }
       if (m < 1 && IDEAS.has(T.field)) { x = lerp(X(L.B.from[0]), x, m); y = lerp(Y(L.B.from[1], g), y, m); s *= m; }      // an idea comes with the frame it stands in
       if (!inside) { const p = { name, x, y, s, base, a: 1 - 0.8 * (faded.get(name) || 0), g: h, field: T.field }; if (turning.has(name)) out.unshift(p); else out.push(p); continue; }      // the older face of the Earth lies under the newer
       const f = stand.get(name);
@@ -1464,6 +1465,7 @@ function initStudies(root, o) {
   function namesOn(t, g) {
     const o = [], m = opened(t), carry = (v, from, id) => (m < 1 && IDEAS.has(id) ? lerp(from, v, m) : v);
     for (const n of D.names) { const b = n.on[0] + 1 - t, e = n.on[1] - t, a = Math.min(b >= 1 ? 1 : part(b, n.on[0] === OPENS && IDEAS.has(n.field) ? 0.84 : 0.6, 1), e <= 0 ? 1 : 1 - part(e, 0, 0.3)) * (n.field === "earth" && t >= CQ && S.j < 1 ? (t === CQ ? smooth(part(S.j, 0.95, 1)) : 0) : 1); if (a > 0) o.push({ field: n.field, text: D.fields[n.field].name, x: carry(X(n[L.key][0]), X(L.B.from[0]), n.field), y: carry(Y(n[L.key][1], g), Y(L.B.from[1], g), n.field) + (1 - a) * 5, a: a * (1 - 0.8 * (faded.get("=" + n.field) || 0)), align: n[L.key][2] || "center" }); }
+    if (lenses.length && !S.z) for (const n of o) if (!IDEAS.has(n.field)) { const [x, y] = bend(lenses.filter((l) => !l.over), [n.x, n.y]); n.x = x; n.y = y; }
     return o;
   }
 
@@ -1506,9 +1508,8 @@ function initStudies(root, o) {
     const c = fore;
     c.setTransform(L.dpr, 0, 0, L.dpr, 0, 0); c.clearRect(0, 0, L.W, L.H);
     const g = ground(), t = clamp(S.t, 0, LAST);
-    spin(g, t);
+    solids(t); if (inside()) bodies.trails(c, earthStage(S.j, still.matches ? 3 : clock % 600, stageAt()), I.dark ? "#f0a868" : "#b5561c");
     if (S.turn < 0.34) { c.globalAlpha = 1 - smooth(S.turn * 3); titles(c, g, t); figure(c, g, t); c.globalAlpha = 1; }
-    if (inside()) scene(c, true);
     if (S.turn === 0) moonOf(c, g, t);
     if (S.turn > 0) stood(c, t);
   }
@@ -1700,106 +1701,45 @@ function initStudies(root, o) {
     c.globalAlpha = 1;
   }
 
-  // ================================================================ the threads (threads.js)
-  // What is on the chart now that stands where `name` does: the Earth has had four faces, and they are one thing to a thread
-  const FACES = ["earth", "earlierEarth", "oceanEarth", "youngEarth"], LINKS = THREADS.links.filter(([c]) => c === "earth" || !FACES.includes(c));
-  const stands = (name, q) => (name === "earth" ? FACES.find((n) => on(D.things[n], q)) : on(D.things[name], q) ? name : null), since = (name) => (name === "earth" ? 6 : D.things[name].on[0]);
-  const LOOP = LINKS.length, LAWS = LOOP + 1, STAND = LAWS + 3, beings = Object.keys(D.things).filter((n) => !FACES.includes(n) || n === "earth");
-  const state = Array.from({ length: STAND + beings.length }, () => [0, 0, 0]);       // grown, drawn together, faded
-  let aims = null, waited = 0;
+  // ================================================================ what a thing came from (descent.js)
+  // The Earth has had four faces, and they are one thing here
+  const FACES = ["earth", "earlierEarth", "oceanEarth", "youngEarth"], LINKS = DESCENT.links.filter(([c]) => c === "earth" || !FACES.includes(c));
+  const stands = (name, q) => (name === "earth" ? FACES.find((n) => on(D.things[n], q)) : on(D.things[name], q) ? name : null);
+  let aims = null;
   // the part of the frame of ideas that the strip under physics was cut from
   function cut() { const [x, y, w, h] = L.B.mind, n = Math.round(w / 11.2), d = w / n, r = Math.max(2, Math.round(n * h * L.ky / (w * L.kx))), e = h / r, up = Math.round(r * 0.42); return L.wide ? [x, y + h - e, d * 9, e, 9, 1] : [x, y + e * up, d, e * (r - up), 1, r - up]; }
-  const bell = (i) => { const h = (n) => { const v = Math.sin(n * 127.1) * 43758.5453; return v - Math.floor(v); }; return [h(i), h(i + 0.37), h(i + 0.71), h(i + 0.13)]; };
-  function weave() {
-    if (!T) return;
-    const W = L.B.w, H = L.B.h, out = [], many = L.wide ? 1 : 0.66, g = L.chart, sx = g.w / W, sy = (g.h - g.head) / H, u = (p) => [p[0] / W, p[1] / H], tone = (f) => (f === "mathematics" || f === "logic" ? 2 : ["physics", "chemistry", "earth"].includes(f) ? 0 : f === "life" ? 1 : 3);
-    const strand = (o) => out.push(Object.assign({ sa: [0, 0], sb: [0, 0], width: 0.7 }, o));
-    LINKS.forEach(([child, parent, beam], j) => {
-      const C = D.things[child], A = D.things[parent], c = C[L.key], a = A[L.key], dx = c[0] - a[0], dy = c[1] - a[1], up = Math.max(0, -dy), long = Math.hypot(dx * sx, dy * sy), n = Math.round((beam ? 7 : 13 + long / 24) * many), Q = since(child);
-      for (let i = 0; i < n; i++) {
-        const [r1, r2, r3, r4] = bell(j * 31.7 + i * 1.93), side = r4 - 0.5, S1 = [(r1 - 0.5) * a[2] * 0.8, -(0.1 + r2 * 0.32) * a[2]], S2 = [(r3 - 0.5) * c[2] * 0.8, (beam ? 0.45 : 0.1 + r2 * 0.32) * c[2]];
-        let from = a, p1, p2;
-        if (beam) { from = L.B.from; S1[0] = S1[1] = 0; p1 = [from[0] + dx * 0.33, from[1] + dy * 0.33]; p2 = [from[0] + dx * 0.7, from[1] + dy * 0.8]; }
-        else { const bow = up > 150 && Math.abs(dx) < up * 0.3 ? up * 0.24 : 0, rise = up * 0.5 + Math.abs(dx) * 0.10 + 10; p1 = [a[0] + dx * 0.12 + bow, a[1] - rise]; p2 = [c[0] - dx * (up > 60 ? 0.1 : 0.4) + bow, c[1] + up * 0.5 - (up > 60 ? 0 : Math.abs(dx) * 0.06)]; }
-        strand({ a: u(from), b: u(c), c: u(p1), d: u(p2), sa: u(S1), sb: u(S2), qa: Math.min(LAST, Q + 1), qb: Q, link: j, amp: beam ? 5 : Math.min(long * (0.05 + 0.12 * r3), 78) , shade: beam ? 0.3 : 0.13 + 0.17 * r2 * r2, inks: [tone(A.field), tone(C.field)] });
-      }
-    });
-    // mathematics comes down out of the frame and becomes the ground: only what leaves the cut row, and no more
-    { const [x, y, w, h] = cut(), n = Math.round(34 * many), foot = L.B.shore + 1, deep = H - foot;
-      for (let i = 0; i < n; i++) { const [r1, r2, r3, r4] = bell(900 + i * 2.3), x0 = x + w * ((i + 0.5) / n), end = [W * (0.12 + 0.86 * r1), foot + deep * r2], left = 7 + (W * 0.05) * (i / n); strand({ a: u([x0, y + h]), c: u([left, y + h + (H - y - h) * 0.55]), d: u([left + 4, foot + deep * 0.5]), b: u(end), qa: 1, qb: 0, link: LOOP, amp: 3 + 8 * r3, shade: 0.42, inks: [2, 2] }); } }
-    // the two births of the chapter: a cloud out of the galaxy, and the Earth out of what goes round the Sun
-    { const A = stageAt(), v = (x, y) => [(x - g.x) / g.w, (y - g.y - g.head) / (g.h - g.head)], G = v(...A.galaxy), C = v(A.cx, A.cy), N = v(A.sun[0], A.sun[1]);
-      for (const [link, a, b, wide] of [[LAWS + 1, G, C, 0.9], [LAWS + 2, N, C, 0.35]]) for (let i = 0; i < 30 * many; i++) { const [r1, r2, r3, r4] = bell(link * 7 + i * 1.3); strand({ a, b, c: [a[0] - 0.02, a[1] - 0.28], d: [b[0] + 0.24, b[1] - 0.02], sa: [(r1 - 0.5) * 0.02, (r2 - 0.5) * 0.02], sb: [(r3 - 0.5) * wide * A.R / g.w, (r4 - 0.5) * wide * A.R / g.h], qa: CQ, qb: CQ, link, amp: 26, shade: 0.3, inks: [0, 0] }); } }
-    // what stands still while the ages go by is a thread that runs straight back. It is seen when the pages turn
-    beings.forEach((name, j) => { const C = D.things[name], c = u(C[L.key]), Q = since(name), young = C.on[1]; for (let i = 0; i < 6; i++) { const [r1, r2, r3] = bell(400 + j * 9.1 + i), s = u([(r1 - 0.5) * C[L.key][2] * 0.5, (r2 - 0.5) * C[L.key][2] * 0.5]); strand({ a: c, b: c, c, d: c, sa: s, sb: s, qa: Q, qb: young, link: STAND + j, amp: 2 + 4 * r3, shade: 0.3, inks: [tone(C.field), tone(C.field)] }); } });
-    T.lay(out);
-  }
-  // On the page of a field the threads run between its plates, from each to those that lean on it
-  let kinds = [], wovenFor = null;
-  function weavePlates() {
-    if (!T || !at) return; wovenFor = at; kinds = []; const out = [], g = L.field, H = g.h - g.head, o0 = stage.getBoundingClientRect(), spots = new Map(), u = (p) => [(p[0] - g.x) / g.w, (p[1] - g.y - g.head) / H];
-    for (const e of page.querySelectorAll("a[href^='#plates--']")) { const s = e.querySelector("em") || e, l = Array.from(s.getClientRects()), a = l[0], b = l[l.length - 1]; if (a && !spots.has(e.getAttribute("href").slice(9))) spots.set(e.getAttribute("href").slice(9), { l: a.left - o0.left - 5, r: Math.max(...l.map((r) => r.right)) - o0.left + 5, y: (a.top + b.bottom) / 2 - o0.top }); }
-    const ink = at === "mathematics" || at === "logic" ? 2 : ["physics", "chemistry", "earth", "laws"].includes(at) ? 0 : at === "life" ? 1 : 3;
-    for (const [id, B] of spots) for (const need of Object.keys((o.plate && o.plate(id) || { needs: {} }).needs)) {
-      const A = spots.get(need); if (!A || at === "laws" || kinds.length > 100) continue; const j = kinds.push([need, id]) - 1, over = B.l - A.r, back = A.l - B.r, a = over > 0 ? [A.r, A.y] : back > 0 ? [A.l, A.y] : [A.r, A.y], b = over > 0 ? [B.l, B.y] : [B.r, B.y], same = over <= 0 && back <= 0, dx = b[0] - a[0], dy = b[1] - a[1], long = Math.hypot(dx, dy), k = same ? Math.max(12, Math.min(90, 26 + long * 0.32, (g.x + g.w - Math.max(a[0], b[0])) * 1.1)) : dx * 0.5, n = L.wide ? 13 : 9;
-      for (let i = 0; i < n; i++) { const [r1, r2, r3] = bell(j * 17.3 + i * 1.7); out.push({ a: u(a), b: u(b), c: u([a[0] + k, a[1] + dy * 0.05]), d: u([same ? b[0] + k : b[0] - k, b[1] - dy * 0.05]), sa: [0, (r1 - 0.5) * 9 / H], sb: [0, (r2 - 0.5) * 9 / H], qa: 0, qb: 0, link: j, amp: Math.min(46, long * (0.05 + 0.12 * r3)), width: 0.7, shade: 0.16 + 0.12 * r1, inks: [ink, ink] }); }
-    }
-    T.lay(out); plied = kinds.map(() => [0, 0, 0]);
-  }
-  let plied = [];
-  function spinPlates() {
-    const g = L.field, f = { o: [g.x, g.y + g.head], u: [g.w, 0], v: [0, g.h - g.head], z: 1 }, k = part(S.z, 0.62, 1), ink = I.dark ? "#a9c592" : "#4d6b35"; let still2 = true;
-    plied.forEach((s, j) => { const own = chosen && kinds[j].includes(chosen); for (const [i, w] of [[1, own ? 1 : 0], [2, chosen && !own ? 1 : 0]]) { s[i] += (w - s[i]) * (still.matches ? 1 : 0.14); if (Math.abs(w - s[i]) > 0.01) still2 = false; } s[0] = k; });
-    T.draw({ frames: D.sheets.map(() => f), links: plied, inks: [I.ink, ink, I.maths, I.mind].map((h) => rgb(h).map((v) => v / 255)), sec: still.matches ? 0 : clock, loose: 1, dpr: L.dpr, turned: 0, now: 0, heart: [0, 0, 1, k], dense: I.dark ? 1.15 : 1, clip: [g.x + 1, g.y + g.head, g.w - 1.5, g.h - g.head] });
-  }
-  // Which threads belong to what is pointed at: those it came by, those they came by, and so on back to the first particles
+  // What is held, what it came from, what that came from, and so on back to the first particles
   function descent(names, q) {
-    const kin = new Map(), things = new Map(names.map((n) => [n, 0])); let edge = names.map((n) => [n, 0]);
-    while (edge.length) { const next = []; for (const [name, k] of edge) LINKS.forEach(([c, p], j) => { if (c !== (FACES.includes(name) ? "earth" : name) || !stands(p, q)) return; if (!kin.has(j)) kin.set(j, k); const real = stands(p, q); if (!things.has(real)) { things.set(real, k + 1); next.push([real, k + 1]); } }); edge = next; }
-    for (const [n, k] of things) { const j = beings.indexOf(FACES.includes(n) ? "earth" : n); if (j >= 0) kin.set(STAND + j, k); }
-    return { kin, things };
+    const things = new Set(names); let edge = names;
+    while (edge.length) { const next = []; for (const name of edge) for (const [c, p] of LINKS) { const real = c === (FACES.includes(name) ? "earth" : name) && stands(p, q); if (real && !things.has(real)) { things.add(real); next.push(real); } } edge = next; }
+    return { things };
   }
   function trace(field, name) {
     if (at || !field) { name = null; field = null; }
     if (field === tracedField && (name || null) === traced) return;
-    tracedField = field; traced = name || null; aims = null; waited = 0;
+    tracedField = field; traced = name || null; if (field) lastHeld.set(field, name); aims = null;
     if (field) {
       const q = age(), all = Object.keys(D.things).filter((n) => D.things[n].field === field && on(D.things[n], q));
-      if (field === "laws") aims = { kin: new Map([[LOOP, 0]]), things: new Map([["icosahedron", 0], ["tokens", 0]]), names: new Set(["mathematics"]) };
+      if (field === "laws") aims = { things: new Set(["icosahedron", "tokens"]), names: new Set(["mathematics"]) };
       else if (field === "physics" && !name) aims = null;
-      else { if (!traced) traced = all.sort((a, b) => D.things[b][L.key][2] - D.things[a][L.key][2])[0] || null; aims = descent(name ? [name] : all, q); aims.names = new Set([field, ...[...aims.things.keys()].map((n) => D.things[n].field)]); if (field === "mathematics") aims.kin.set(LOOP, 0); traced = traced && name ? name : traced; if (!name) tracedName = traced; }
+      else { if (!traced) traced = all.sort((a, b) => D.things[b][L.key][2] - D.things[a][L.key][2])[0] || null; aims = descent(name ? [name] : all, q); aims.names = new Set([field, ...[...aims.things].map((n) => D.things[n].field)]); traced = traced && name ? name : traced; if (!name) tracedName = traced; }
     }
+    if (field && !lastHeld.get(field)) lastHeld.set(field, traced || tracedName);
     pulling = true; wake(); if (L && !L.leaf) speak();
   }
   let tracedName = null;
-  // the threads draw together one generation after another, from the thing back to where it began
+  // what it did not come from goes pale
   function pull(dt) {
-    if (!pulling) return; waited += dt; let moving = false;
+    if (!pulling) return; let moving = false;
     const to = (v, w, k) => { const n = still.matches ? w : v + (w - v) * (1 - Math.exp(-dt * k)); if (Math.abs(w - n) < 0.004) return w; moving = true; return n; };
-    state.forEach((s, j) => { const gen = aims && aims.kin.get(j), own = gen !== undefined && gen !== null, late = own && waited < gen * 0.13; if (late) moving = true; s[1] = to(s[1], own && !late ? 1 : 0, own ? 7 : 4); s[2] = to(s[2], aims && !own ? 1 : 0, 6); });
     for (const n of Object.keys(D.things)) { const v = to(faded.get(n) || 0, aims && !aims.things.has(n) ? 1 : 0, 6); if (v) faded.set(n, v); else faded.delete(n); }
     for (const n of D.names) { const k = "=" + n.field, v = to(faded.get(k) || 0, aims && !aims.names.has(n.field) ? 1 : 0, 6); if (v) faded.set(k, v); else faded.delete(k); }
     pulling = moving;
   }
-  const lead = (name, t) => { const Q = since(name), b = Q + 1 - t, e = D.things[name].on[1] - t, a = starts.get(name) || 0; if (t >= CQ && S.j < 1 && (name === "earth" || name === "stone")) return t > CQ ? 0 : name === "earth" ? smooth(part(S.j, 0.93, 1)) : smooth(part(S.j, 0.74, 0.84)); return Q >= LAST ? 1 : smooth(clamp(b / Math.max(0.3, a + share * 0.75), 0, 1)) * (e <= 0 ? 1 : 1 - part(e, 0, 0.4)); };
-  let lastT = 0, hurry = 0;
-  function spin(g, t) {
-    if (!T) return;
-    if (at && S.z > 0.6) { if (wovenFor !== at) weavePlates(); spinPlates(); return; }
-    if (wovenFor) { wovenFor = null; weave(); }
-    const z = S.z, k = S.turn, m = opened(t), life = I.dark ? "#a9c592" : "#4d6b35", v = Math.abs(S.t + S.j - lastT); lastT = S.t + S.j; hurry += (Math.min(1, v * 14) - hurry) * 0.12;
-    LINKS.forEach(([c, , beam], j) => { state[j][0] = lead(c, t) * (beam ? smooth(m * 3 - 2) : 1); }); state[LOOP][0] = Math.max(lead("icosahedron", t), lead("tokens", t)) * smooth(m * 3 - 2);
-    beings.forEach((n, j) => { state[STAND + j][0] = k > 0 ? 2 * smooth(k * 2 - 0.6) : 0; });
-    const flat = { o: [g.x, g.y + g.head], u: [g.w, 0], v: [0, g.h - g.head], z: 1 }, frames = D.sheets.map((_, q) => (k > 0 ? Object.assign(between(flat, L.turned[q], glide(k)), { z: lerp(1, 0.4 * L.turned[q].a, glide(k)) }) : flat)), h = at ? heartOf(at) : { x: 0, y: 0 };
-    const lit = inside() ? links(g) : state;
-    T.draw({ frames, links: lit, inks: [I.ink, life, I.maths, I.mind].map((h) => rgb(h).map((v) => v / 255)), sec: still.matches ? 0 : clock, loose: 1 + 0.9 * hurry, dpr: L.dpr, turned: smooth(k * 2 - 1), now: t, heart: [h.x, h.y, closer(z), (1 - smooth(z * 1.9)) * smooth(S.axes * 2 - 1)], dense: I.dark ? 1.15 : 1, clip: k > 0 ? null : [g.x + 1, g.y + g.head, g.w - 1.5, g.h - g.head] });
-    if (inside()) scene(null, false); else if (rocky(S.t)) { const st = settled(); show.draw(Object.assign(staging(), { stage: st })); }
-  }
-
   // ================================================================ a chapter: what happens on one sheet (chapter-earth.js)
   // Scrolling comes to its sheet, goes through it from 0 to 1, and goes on to the next. In between it can rest anywhere
   const CHAPTER = EARTH_CHAPTER, CQ = CHAPTER.sheet, LONG = CHAPTER.long;
-  let show = null; if (T) try { show = earthChapter(T.gl); } catch (e) { console.warn("The chapter is not drawn: " + e.message); }
+  let show = null; if (solid) { const make = () => { try { show = earthChapter(solid); } catch (e) { show = null; console.warn("The chapter is not drawn: " + e.message); } }; make(); solid.onrestored = () => { make(); flows(); redraw(); }; }
   const midway = () => S.t === CQ && S.j > 0 && S.j < 1, inside = () => S.t === CQ && S.j < 1 && S.z === 0 && !at && S.turn === 0, beat = () => { let i = 0; while (i < CHAPTER.beats.length - 1 && S.j >= CHAPTER.beats[i + 1][0]) i++; return i; };
   // one length for everything a finger can go along: the sheets, and the chapter between two of them
   const asY = () => (S.t < CQ ? grasp(S.t) : S.t > CQ ? grasp(S.t) + LONG : CQ + (1 - S.j) * LONG);
@@ -1813,41 +1753,68 @@ function initStudies(root, o) {
   // where it plays: in the paper above matter, which is empty in that age
   function stageAt() {
     const g = L.chart, y0 = g.y + g.head, y1 = Y(L.wide ? 262 : 232, g), room = y1 - y0, p = (n) => { const q = D.things[n][L.key]; return [X(q[0]), Y(q[1], g), q[2] * L.k]; };
-    return { cx: g.x + g.w * (L.wide ? 0.44 : 0.5), cy: y0 + room * 0.52, R: Math.min(g.w * (L.wide ? 0.37 : 0.47), room * 0.98), re: Math.min(g.w * 0.155, room * 0.29), sun: p("sun"), earth: p("youngEarth"), galaxy: p("galaxy").slice(0, 2) };
+    return { cx: g.x + g.w * (L.wide ? 0.44 : 0.5), cy: y0 + room * (L.wide ? 0.49 : 0.52), R: Math.min(g.w * (L.wide ? 0.34 : 0.45), room * 0.98), re: Math.min(g.w * 0.155, room * 0.29), yaw: gaze.yaw, pitch: gaze.pitch, earth: p("youngEarth"), galaxy: p("galaxy").slice(0, 2) };
   }
   // the other scales answer: ice beyond the reach of the Sun, stone from the first crust, molecules from what fell last
   const CUES = { snowflake: [0.33, 0.43], stone: [0.82, 0.90], molecule: [0.885, 0.955], atom: [0.255, 0.33] };
   const cue = (n) => { const c = CUES[n]; return c && inside() ? Math.sin(part(S.j, c[0], c[1]) * Math.PI) : 0; };
-  function links() {
-    const j = S.j, all = state.map((s) => s.slice()); LINKS.forEach(([c], i) => { const k = cue(c); if (k > 0) all[i][1] = Math.max(all[i][1], k); });
-    all[LAWS + 1] = [smooth(part(j, 0, 0.05)) * (1 - smooth(part(j, 0.07, 0.16))), 0.25, 0]; all[LAWS + 2] = [smooth(part(j, 0.50, 0.57)) * (1 - smooth(part(j, 0.9, 0.97))), smooth(part(j, 0.52, 0.6)) * 0.85, 0]; return all;
-  }
-  const staging = () => { const h = (v) => rgb(v).map((x) => x / 255), A = stageAt(), g = L.chart; return { dpr: L.dpr, px: L.wide ? Math.max(1, L.u) : 0.85, many: L.wide ? 13000 : 7500, head: [g.y, g.y + g.head], from: [A.galaxy[0], A.galaxy[1], 9 * L.k], inks: { ink: h(I.ink), paper: h(I.paper), warm: h(I.tone.warm), hot: h(I.dark ? "#f08a3c" : "#e8762c"), stone: h(I.tone.matter), cold: h(I.dark ? "#8fc3e6" : "#3f7fa8") } }; };
+  const staging = () => { const h = (v) => rgb(v).map((x) => x / 255), at = D.things.galaxy[L.key], g = L.chart; return { dpr: L.dpr, px: L.wide ? Math.max(1, L.u) : 0.85, many: L.wide ? 13000 : 7500, head: [g.y, g.y + g.head], from: [X(at[0]), Y(at[1], g), 9 * L.k], inks: { chalk: I.dark ? 1 : 0, ink: h(I.ink), paper: h(I.paper), warm: h(I.tone.warm), hot: h(I.dark ? "#f08a3c" : "#e8762c"), stone: h(I.tone.matter), cold: h(I.dark ? "#8fc3e6" : "#3f7fa8") } }; };
   // the same Earth stays on the chart when the chapter is over, until it shows its next face
   const rocky = (t) => show && S.z === 0 && !S.turn && !at && !faded.size && t <= CQ && t > CQ - 0.96 && !(t === CQ && S.j < 1);
   function settled() { const A = stageAt(); A.earth[2] *= 1 + 0.075 * lift("earth"); const st = earthStage(1, still.matches ? 3 : clock % 600, A); return st; }
-  let scenery = null;
-  function scene(c, top) {
-    const A = stageAt(), sec = still.matches ? 3 : clock % 600;
-    if (!top) {
-      if (!show) return; const st = scenery = earthStage(S.j, sec, A);
-      show.draw(Object.assign(staging(), { stage: st }));
-      return;
-    }
-    const st = scenery; if (!st || !c) return; const { S: Y0, planets, go } = st, shown = 1 - smooth(part(go, 0.75, 1));
-    if (shown > 0) {
-      c.save(); c.globalAlpha = shown;
-      const planet = (p) => { if (p.g <= 0.02) return; const r = Math.max(0.8, p.r), a = Math.atan2(Y0.y - p.y, Y0.x - p.x); c.lineWidth = Math.min(1.1, 0.5 + r * 0.06); c.strokeStyle = I.ink; if (p.k === 5) { c.beginPath(); c.ellipse(p.x, p.y, r * 2.1, r * 0.72, -0.3, 0, TAU); c.stroke(); } c.fillStyle = p.k > 3 ? I.tone.sea : p.k === 2 ? I.tone.warm : I.tone.matter; c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.fill(); c.save(); c.clip(); for (let i = -4; i < 5; i++) { const u = i / 4.5 * r, l = Math.sqrt(Math.max(0, r * r - u * u)), sx = -Math.cos(a), sy = -Math.sin(a); c.beginPath(); c.moveTo(p.x - sy * u + sx * r * 0.12, p.y + sx * u + sy * r * 0.12); c.lineTo(p.x - sy * u + sx * l, p.y + sx * u + sy * l); if (r > 3) c.stroke(); } c.restore(); c.beginPath(); c.arc(p.x, p.y, r, 0, TAU); c.stroke(); };
-      for (const p of planets) if (p.z < 0 && !(p.k === 2 && st.E.on)) planet(p);
-      if (st.sun > 0) { c.save(); c.translate(Y0.x, Y0.y); things.sun(c, lerp(0.34 * Y0.R, A.sun[2], go), 1.2 + clock, washed(st.sun), st.sun); c.restore(); }
-      for (const p of planets) if (p.z >= 0 && !(p.k === 2 && st.E.on)) planet(p);
-      c.restore();
-    }
+  // the reader turns it by going sideways, and it swings on for a little. A mouse that only passes over leans it, and with nobody there it sways
+  const gaze = { yaw: 0, pitch: 0, turned: 0, v: 0, lean: [0, 0], to: [0, 0] };
+  function look(dt) {
+    if (!inside() && !gaze.turned) return; if (!grip) { gaze.turned += gaze.v * dt; gaze.v *= Math.exp(-dt * 2.2); } if (!inside()) { gaze.turned = 0; gaze.v = 0; }
+    for (const i of [0, 1]) gaze.lean[i] += (gaze.to[i] - gaze.lean[i]) * (1 - Math.exp(-dt * 4)); const sway = still.matches ? 0 : 0.09 * Math.sin(clock * 0.35);
+    gaze.yaw = gaze.turned + gaze.lean[0] + sway; gaze.pitch = gaze.lean[1];
+  }
+  // ---------------------------------------------------------------- the field (field.js)
+  // Its lines and colours are worked out once for each age, from what stands on the chart then and what came from what
+  const PHASE = { life: 1, psychology: 2, language: 2, arts: 2, economics: 2, society: 2, history: 2, computing: 2, philosophy: 2, mathematics: 3, logic: 3 };
+  function flow(q) {
+    const g = L.chart, w = g.w, h = g.h - g.head, o = [g.x, g.y + g.head], place = (n) => { const p = D.things[n][L.key]; return [X(p[0]) - o[0], Y(p[1], g) - o[1], p[2] * L.k * 0.5]; }, stood = Object.keys(D.things).filter((n) => on(D.things[n], q)), links = [];
+    for (const [c, p] of LINKS) { if (PHASE[D.things[c].field] === 3 || c === "eye") continue; const a = stands(c, q), b = stands(p, q); if (a && b) { const A = place(b), B = place(a); links.push([A[0], A[1], B[0], B[1]]); } }
+    const marks = stood.map((n) => [...place(n), PHASE[D.things[n].field] || 0, 1, (NATURE[n] || {}).pull, (NATURE[n] || {}).turn]); for (let i = 0; i < 6; i++) marks.push([w * (i + 0.5) / 6, h + 6, 0, 3, 0.55]);
+    // physics stands on a part of mathematics, so the field comes up out of the strip at the foot
+    for (const n of ["particle", "atom", "stone", "sun", "snowflake"]) if (stood.includes(n)) { const [x, y] = place(n); links.push([x * 0.94, h + 10, x, y]); }
+    const words = D.names.filter((n) => on(n, q)).map((n) => { const l = textWidth(D.fields[n.field].name, font(L.name, "caps")), k = n[L.key][2] || "center"; return [X(n[L.key][0]) - o[0] + (k === "left" ? l / 2 : k === "right" ? -l / 2 : 0), Y(n[L.key][1], g) - o[1] - L.name * 0.3, l * 0.56, L.name * 0.8]; });
+    return flowOf({ w, h, links, marks, words, near: L.wide ? 11 * Math.max(1, L.u) : 8.5, far: L.wide ? 25 * Math.max(1, L.u) : 19, sigma: Math.min(w, h) * 0.075 });
+  }
+  let working = 0;
+  function flows() { if (!field || !L) return; clearTimeout(working); field.forget(); const next = [age(), ...D.sheets.map((_, q) => q)].filter((q, i, a) => a.indexOf(q) === i), go = () => { if (!alive || !next.length) return; const q = next.shift(); field.hold(q, flow(q)); redraw(); working = setTimeout(go, 30); }; go(); }
+  // where space is stretched now: round a scene, round what is held, and a little round the hand
+  let lenses = []; const palm = { x: 0, y: 0, k: 0, on: false, to: [0, 0] }, lastHeld = new Map();
+  function feel(dt) {
+    const u = 1 - Math.exp(-dt * 7), w = palm.on && !S.turn ? 1 : 0; palm.k += (w - palm.k) * (1 - Math.exp(-dt * (w ? 5 : 2.4))); palm.x += (palm.to[0] - palm.x) * u; palm.y += (palm.to[1] - palm.y) * u; if (palm.k > 0.01 && palm.k < 0.99 || Math.hypot(palm.to[0] - palm.x, palm.to[1] - palm.y) > 0.5 && palm.k > 0.01) redraw();
+    if (inside()) bodies.go(dt, S.j, clock % 600); else bodies.clear();
+    lenses = []; if (S.turn || !L) return;
+    if (inside()) { const A = stageAt(), j = S.j, near = part(j, CHAPTER.hit, CHAPTER.hit + 0.09);
+      // a scene is nearer to the reader than the chart, so it stretches the field and leaves the things in front of it alone
+      lenses.push({ x: A.cx, y: A.cy, over: true, r: A.R * 1.9, open: (0.42 * smooth(part(j, 0.01, 0.12)) + 0.38 * smooth(part(j, 0.5, 0.61))) * (1 - smooth(part(j, 0.94, 1))), twist: 2.4 * smooth(part(j, 0.06, 0.34)) * (1 - smooth(part(j, 0.5, 0.62))), wave: near > 0 && near < 1 ? [near * A.R * 3, A.R * 0.2 * (1 - near)] : [bodies.age * A.R * 1.3, bodies.age < 1.6 ? A.R * 0.06 * (1 - bodies.age / 1.6) : 0] });
+      // and every body in it draws the field in as it goes past
+      const s = earthStage(j, still.matches ? 3 : clock % 600, A), pull = (b, r, k) => { if (b.r > 0.5 || r) lenses.push({ x: b.x, y: b.y, over: true, r: r || b.r * 4.2 + 14, open: -k }); };
+      if (j < 0.5) { for (const b of s.planets) if (b.g > 0.3 && lenses.length < 6) { const q = s.place(b.p); pull({ x: q.x, y: q.y, r: 9 }, A.R * 0.2, 0.3 * b.g); } } else { if (s.E.on) pull(s.E, s.E.r * 2.3, 0.22); if (s.M.g > 0.1) pull(s.M, s.M.r * 3.4, 0.4 * s.M.g); }
+      for (const q of bodies.places(s).slice(-4)) pull({ x: q.x, y: q.y, r: 3 }, A.R * 0.16, 0.3); }
+    for (const [id, v] of lifts) { const T = D.things[lastHeld.get(id)]; if (!T || v < 0.01 || !on(T, age())) continue; const p = T[L.key]; lenses.push({ x: X(p[0]), y: Y(p[1], L.chart), r: Math.max(70, p[2] * L.k * 2.6), open: 0.16 * v }); if (lenses.length > 2) break; }
+  }
+  function lay(t) {
+    const g = ground(), c = L.chart, z = S.z, a = Math.floor(t), f = t - a, k = smooth(S.axes * 2 - 1) * (1 - smooth(S.turn * 3)), h = (v) => rgb(v).map((x) => x / 255); if (!field || k <= 0) return;
+    const heart = at ? heartOf(at) : { x: 0, y: 0 }, lean = inside() ? [Math.max(-6, Math.min(6, -gaze.yaw * 5)), Math.max(-6, Math.min(6, gaze.pitch * 5))] : [0, 0], all = lenses.concat(palm.k > 0.01 && !z ? [{ x: palm.x, y: palm.y, r: L.wide ? 105 : 80, open: 0.42 * palm.k }] : []);
+    field.draw({ ages: [[a, (1 - f) * k], [a + 1, f * k]], at: [c.x + lean[0], c.y + c.head + lean[1]], clip: [g.x + 1, g.y + g.head + 0.5, g.w - 1.5, g.h - g.head - 1], zoom: [heart.x, heart.y, 1 + 2.4 * z], lenses: all, phases: (I.dark ? ["#86a9c4", "#a9c592", "#b9a5dc", "#7cc4c0"] : ["#4f7ea6", "#5f8340", "#7b62ab", "#2b7f7c"]).map(h), ink: h(I.ink2), sec: still.matches ? 0 : clock, strong: (I.dark ? 0.34 : 0.36) * (1 - 0.4 * z), tint: I.dark ? 0.12 : 0.085, dpr: L.dpr });
+  }
+  // what the reader throws in. From there on it is gravity's
+  const bodies = bodiesOf();
+  function toss(x, y) { const A = stageAt(); if (Math.hypot(x - A.cx, y - A.cy) > A.R * 1.15) return false; bodies.toss(earthStage(S.j, clock % 600, A), x, y); wake(); return true; }
+  // what is solid is drawn under the ink of the chart
+  function solids(t) {
+    if (!solid) return; solid.clear(); lay(t); if (!show) return;
+    if (inside()) { const st = earthStage(S.j, still.matches ? 3 : clock % 600, stageAt()); show.draw(Object.assign(staging(), { stage: st }, bodies.shown(st))); } else if (rocky(t)) show.draw(Object.assign(staging(), { stage: settled() }));
   }
   // from then on the Earth has its Moon
   function moonOf(c, g, t) {
-    if (t > CQ || t === CQ && S.j < 1 || rocky(t)) return; const p = D.things.earth[L.key], a0 = 0.6 + ((still.matches ? 3 : clock % 600) * 0.9 + 34) * 0.42, r = p[2] * L.k / 2 * (1 + 0.075 * lift("earth")), x = X(p[0]) + Math.cos(a0) * 1.588 * r + Math.sin(a0) * 0.1 * r, y = Y(p[1], g) + Math.sin(a0) * 0.486 * r - Math.cos(a0) * 0.24 * r, m = r * 0.2, a = (1 - smooth(S.z * 1.9)) * (1 - 0.8 * (faded.get("earth") || 0));
-    if (a <= 0 || Math.sin(a0) < 0 && Math.hypot(x - X(p[0]), y - Y(p[1], g)) < r) return; c.save(); zoomed(c, g); c.globalAlpha = a; c.fillStyle = I.tone.matter; c.beginPath(); c.arc(x, y, m, 0, TAU); c.fill(); c.strokeStyle = I.ink; c.lineWidth = 0.9; c.stroke(); c.save(); c.clip(); c.lineWidth = 0.7; for (let i = -3; i < 4; i++) { c.beginPath(); c.moveTo(x + m * 0.15, y + i * m * 0.3); c.lineTo(x + m, y + i * m * 0.3); c.stroke(); } c.restore(); c.restore();
+    if (t > CQ || t === CQ && S.j < 1 || rocky(t)) return; const { E, M } = settled(), x = M.x, y = M.y, m = M.r, a = (1 - smooth(S.z * 1.9)) * (1 - 0.8 * (faded.get("earth") || 0));
+    if (a <= 0 || M.z < E.z && Math.hypot(x - E.x, y - E.y) < E.r) return; c.save(); zoomed(c, g); c.globalAlpha = a; c.fillStyle = I.tone.matter; c.beginPath(); c.arc(x, y, m, 0, TAU); c.fill(); c.strokeStyle = I.ink; c.lineWidth = 0.9; c.stroke(); c.save(); c.clip(); c.lineWidth = 0.7; for (let i = -3; i < 4; i++) { c.beginPath(); c.moveTo(x + m * 0.15, y + i * m * 0.3); c.lineTo(x + m, y + i * m * 0.3); c.stroke(); } c.restore(); c.restore();
   }
 
   // ================================================================ the pages turned
@@ -1905,6 +1872,7 @@ function initStudies(root, o) {
     before = now;
     if (!still.matches) clock += dt;
     if (moving) { used = now; advance(dt); }
+    look(dt); feel(dt);
     // nothing leaves the sheets between two ages but a finger, or a check that has asked for it
     if (!busy() && !grip && !pinned && S.t % 1 !== 0) letGo(S.t, 0);
     if (moving && !still.matches) live(2.5);
@@ -2094,20 +2062,22 @@ function initStudies(root, o) {
   let asked = null;           // what the leaf has been asked to turn to
   const hovers = (e) => e.pointerType === "mouse" || e.pointerType === "pen";      // a pen is seen above the glass before it touches it
   stage.addEventListener("pointermove", (e) => {
-    const [x, y] = place1(e);
+    const [x, y] = place1(e); if (palm.k < 0.02) { palm.x = x; palm.y = y; } palm.to = [x, y]; palm.on = hovers(e) || !!grip; if (palm.on) wake(); if (hovers(e) && L && !grip && inside()) gaze.to = [(x / L.W - 0.4) * -0.5, (y / L.H - 0.5) * 0.3];
     if (!grip) { if (S.turn > 0) { if (hovers(e) && S.turn === 1) { const n = standUnder(x, y); point(n && D.things[n].field, n); } return; } if (hovers(e) && L && !at && !reel) { const f = fieldUnder(x, y, 7), q = f ? null : sheetUnder(x, y, 0); if (f !== hover || q !== over) { over = q; stage.style.cursor = f || q != null ? "pointer" : ""; redraw(); } point(f, thing); if (f ? !seen || seen.field !== f || seen.thing !== thing : seen) { const k = f && f + thing; if (k !== asked) { asked = k; regard(f ? { field: f, thing } : null, f ? (seen ? 90 : 60) : 900); } } else { asked = f && f + thing; clearTimeout(dwell); } } return; }
     if (e.pointerId !== grip.id) return;
     const dx = x - grip.x, dy = y - grip.y;
-    if (!grip.moved) { if (Math.hypot(dx, dy) < 8 || at) return; grip.moved = true; halt(); delete runs.t; seen = null; none(); grip.t = S.t; grip.at = asY(); grip.x = x; grip.y = y; grip.last = [performance.now(), asY()]; box.classList.add("held"); wake(); return; }
+    if (!grip.moved) { if (Math.hypot(dx, dy) < 8 || at) return; grip.moved = true; halt(); delete runs.t; seen = null; none(); grip.t = S.t; grip.at = asY(); grip.x = x; grip.y = y; grip.last = [performance.now(), asY()]; box.classList.add("held"); grip.turns = inside() && Math.abs(dx) > Math.abs(dy) * 1.2; grip.from = gaze.turned; wake(); return; }
+    if (grip.turns) { const now = performance.now(), was = gaze.turned, gone = Math.max(8, now - grip.last[0]); gaze.turned = grip.from + dx / (L.wide ? 190 : 110) ; gaze.v = lerp(gaze.v, (gaze.turned - was) / gone * 1000, 0.5); grip.last[0] = now; wake(); return; }
     // down and to the left is towards the reader, and brings an older sheet to the top
-    const g = L.chart, A = Math.atan2(g.step, g.lean * (g.vx - g.x)), pull = -dx * Math.cos(A) + dy * Math.sin(A);
+    const g = L.chart, A = Math.atan2(g.step, g.lean * (g.vx - g.x)), pull = midway() ? dy : -dx * Math.cos(A) + dy * Math.sin(A);
     setY(S.turn > 0 ? grip.at + along(dx, dy) * (S.t === CQ && S.j < 1 && S.j > 0 ? 3 : 1) : grip.at + pull / (grip.strip != null ? g.step / Math.sin(A) * 1.6 : L.px(L.wide ? 64 : 80, 58)));
     const now = performance.now(), gone = now - grip.last[0]; if (gone > 24) { grip.v = lerp(grip.v, (asY() - grip.last[1]) / gone * 1000, gone > 90 ? 1 : 0.6); grip.last = [now, asY()]; }
     wake();
   });
   function release(e) {
     if (!grip || e.pointerId !== grip.id) return;
-    const G = grip; grip = null; box.classList.remove("held");
+    const G = grip; grip = null; box.classList.remove("held"); if (e.pointerType !== "mouse") palm.on = false;
+    if (G.turns) { if (performance.now() - G.last[0] > 90) gaze.v = 0; wake(); return; }
     if (G.moved) {
       // a throw carries on for a little, and even a short one turns a sheet
       const v = performance.now() - G.last[0] < 90 ? G.v : 0; if (midway()) { coast = { v: clamp(v, -14, 14) }; wake(); return; } let q = Math.round(S.t + v * 0.17);
@@ -2120,12 +2090,13 @@ function initStudies(root, o) {
     if (at) { const g = ground(); if (G.x < g.x || G.x > g.x + g.w || G.y < g.y || G.y > g.y + g.h) up(); return; }
     if (G.caught) { letGo(S.t, 0); return; }
     if (e.pointerType !== "mouse") none();
+    if (G.strip == null && !G.field && inside() && toss(G.x, G.y)) return;
     if (G.strip != null) { travel(G.strip); if (S.turn > 0) turnTo(0); return; }
     if (S.turn > 0) { turnTo(0); return; }
     if (G.field) { seen = { field: G.field, thing: G.thing }; enter(G.field); }
   }
   stage.addEventListener("pointerup", release); stage.addEventListener("pointercancel", release);
-  stage.addEventListener("pointerleave", () => { if (!grip) { asked = null; none(); } });
+  stage.addEventListener("pointerleave", () => { palm.on = false; gaze.to = [0, 0]; if (!grip) { asked = null; none(); } });
   // on the leaf a hand keeps what is there
   aside.el.addEventListener("pointerenter", () => clearTimeout(dwell)); aside.el.addEventListener("pointerleave", () => { if (seen) regard(null, 900); });
   // Beside a leaf a plate can be looked at before it is opened: with a mouse by going over its name, with a finger by touching it once, and
@@ -2173,7 +2144,7 @@ function initStudies(root, o) {
     if (at) { furnish(at); if (S.z === 1) page.classList.add("on"); }
     // what will be wanted soonest is inked last into the queue, which is taken from its end
     queue = []; for (let q = 0; q <= LAST; q++) for (const k in D.things) if (on(D.things[k], q)) queue.push([k, D.things[k][L.key][2] * L.k]);
-    wovenFor = null; weave(); said = ""; place(); speak(); render(); redraw();
+    said = ""; flows(); place(); speak(); render(); redraw();
   }
   const refit = new ResizeObserver(fresh), recolour = () => { if (!alive) return; readInks(); if (L) { render(); redraw(); } };
   const dressed = new MutationObserver(recolour), scheme = window.matchMedia("(prefers-color-scheme: dark)");
@@ -2212,7 +2183,7 @@ function initStudies(root, o) {
     links() { return new Map(at && S.z > 0.5 ? Array.from(page.querySelectorAll("li a")).map((a) => { const r = a.getClientRects()[0] || a.getBoundingClientRect(); return [a.getAttribute("href").replace("#plates--", ""), { x: r.left, y: r.top + r.height / 2 }]; }) : []); },
     land() { if (still.matches) return; let i = 0; for (const k in D.things) if (D.things[k].on[1] === 0) bumps.set(k, { t: -0.012 * i++ }); wake(); },
   };
-  return () => { alive = false; cancelAnimationFrame(frame); clearTimeout(nap); clearTimeout(rolled); clearTimeout(dwell); clearTimeout(passing); refit.disconnect(); dressed.disconnect(); scheme.removeEventListener("change", recolour); document.removeEventListener("keydown", escape); plates.clear(); if (T) T.stop(); delete host.space; };
+  return () => { alive = false; cancelAnimationFrame(frame); clearTimeout(nap); clearTimeout(rolled); clearTimeout(dwell); clearTimeout(passing); refit.disconnect(); dressed.disconnect(); scheme.removeEventListener("change", recolour); document.removeEventListener("keydown", escape); plates.clear(); if (solid) solid.stop(); delete host.space; };
 }
   let front = null;            // the front page while it is open: { host, space, onward }
   const shadow = (cls, text) => { const host = h("div", { class: cls }), root = host.attachShadow({ mode: "open" }); $main.append(host); root.innerHTML = text; return { host, root }; };
