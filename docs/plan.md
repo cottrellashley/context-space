@@ -10,8 +10,8 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when every conflict in the laws has been tried in a working model.
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
-3. **Build the engine core from scratch.** It has the records, the world state, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Only code and data that proved themselves are carried over.
-   - Done when a new record appears at its right time and place from a data file alone, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on a real phone.
+3. **Build the engine core from scratch.** It has one state (scale, time, the chosen object and the lens), assets with coordinates on it, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Only code and data that proved themselves are carried over.
+   - Done when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on a real phone.
 4. **Prove it on the Earth, from continents to one life.** The view is centred on the Earth, and opens out to the young Solar System before the Earth exists. One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
    - Done when all three can be watched at a speed that suits them, his path can be followed from Boston to Philadelphia by way of London and Paris, and someone else can be followed away from Albany.
 5. **Finish one of each kind.** A planet, a star with its whole life, a cell, an animal, a brain, a city, a person, an event and a mathematical object, all to the same standard and each able to take its facts from a record.
@@ -20,16 +20,16 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when two stories run at once with a live switch, and any asset with a place leads into the universe and back without a cut.
 7. **Fill the world with data.** In space, the short list of chosen things is finished, each with its history and something to read. On the Earth, records come in by kind, and each new lens brings its own. Chosen places get hand-made detail.
    - Done when a kind can be added without a change to the engine, and what is unknown is marked. After that it keeps growing.
-8. **Bring in the plates and lessons.** Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
+8. **Bring in the pages.** They are half of the project and work as a website of their own. They also open beside the universe as side pages. Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
-9. **Open the world of the mind.** The first crossing goes through one sense. Ideas are linked to the people and places they came from.
+9. **Open the world of the mind.** Its border appears on the Earth, where and when minds matter. The first crossing goes through one sense. Ideas are linked to the people and places they came from.
    - Done when a person can cross and come back, always knows which world they are in, and can say what changed on the way.
 10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
     - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.
 
 **The rename** to The Human Knowledge Project can happen at any point before the rebuilt site goes live. The repository becomes `human-knowledge-project`, because repository names cannot contain spaces.
 
-**Lessons keep growing alongside**, because 114 plates have none. The first new plate suggested is mathematical logic and set theory, as the ground under mathematics. The first expedition suggested is waves, running from Mathematical Physics into Music.
+**The pages do not have to wait for the universe.** New plates and lessons can be written at any time, for any subject. **Lessons keep growing alongside**, because 114 plates have none. The first new plate suggested is mathematical logic and set theory, as the ground under mathematics. The first expedition suggested is waves, running from Mathematical Physics into Music.
 
 ## Choices made where ideas pulled apart
 
@@ -46,7 +46,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 
 ## Settled decisions
 
-- Scrolling moves through time, and zooming moves closer or further away. Zooming all the way out reaches the question of what it all stands on.
+- Zooming moves closer or further away, and dragging along a line moves through time. Zooming all the way out reaches the question of what it all stands on.
 - The repository is the only home for plans, code and assets. Each piece of work has its own git worktree and branch, arrives as a pull request, and is reviewed on its Vercel preview.
 - The Vercel site is the real copy of the site.
 
