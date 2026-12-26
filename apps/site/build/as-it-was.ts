@@ -4,7 +4,7 @@
  * `plates.html` are the old ones to the byte, which is how the build was proved, and it is for nothing else.
  *
  * It goes when `data.json` changes on purpose. One thing in it can be seen: a lesson names what it leads to in the order of the
- * ideas. Without this, put them in the order they are read in (`partsOf`), or six lessons will name them by the alphabet.
+ * ideas. Without this they come in the order in which they are read, so six lessons will name them in another order than now.
  */
 import { readFileSync } from 'node:fs';
 import { type Id, inOrder, type Knowledge, type Place, partsOf } from '@hkp/knowledge';
