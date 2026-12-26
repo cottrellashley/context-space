@@ -1,18 +1,43 @@
-import { clamp, ease, mix } from '../math/scalar.ts';
-import { nearness } from '../world/near.ts';
+import { clamp, ease, TAU } from '../math/scalar.ts';
+import { asideOf, fitOf, nearness } from '../world/near.ts';
 import type { Node } from '../world/node.ts';
 import type { Body, Extent, Now, World } from '../world/world.ts';
-import type { Frame } from './placement.ts';
+import { type Frame, fromScreen, toScreen } from './placement.ts';
 
 /** How strongly a long way is taken by going out first and in again. From van Wijk and Nuij, 2003. */
 const RISE = 1.42;
 /** How long a push takes to die away, in seconds. */
 const GLIDE = 0.32;
+/** How far a hand can take the camera past an end of depth, as a power of e, and to one side, as a share of the screen. */
+const GIVE = { depth: 0.35, aside: 0.3 };
+/** How soon it goes back to the end when the hand is gone, in seconds. */
+const BACK = 0.09;
+/** And how fast at the most, as a power of e a second, because the end can be a long way off. */
+const FASTEST = 9;
 
 type Motion =
   | { readonly kind: 'none' }
-  | { readonly kind: 'glide'; vx: number; vy: number; vz: number; readonly x: number; readonly y: number }
-  | { readonly kind: 'fly'; readonly path: Flight; readonly seconds: number; spent: number };
+  | {
+      readonly kind: 'glide';
+      vx: number;
+      vy: number;
+      vz: number;
+      readonly x: number;
+      readonly y: number;
+      readonly fade: number;
+    }
+  | {
+      readonly kind: 'fly';
+      readonly from: Node;
+      /** Where that was on the screen when it set off, and how large the screen was. */
+      readonly start: Frame;
+      readonly screen: Extent;
+      readonly to: Node;
+      readonly fill: number;
+      readonly seconds: number;
+      spent: number;
+      now: Now;
+    };
 
 /** Where the reader is, in a form that can be kept in an address and come back to. */
 export interface Standpoint {
@@ -23,6 +48,8 @@ export interface Standpoint {
   readonly y: number;
   /** How tall that thing is, against the shorter side of the screen. */
   readonly size: number;
+  /** How far it is turned, clockwise, in radians. Left out, it stands upright. */
+  readonly turn?: number;
 }
 
 /**
@@ -40,12 +67,26 @@ export interface Moved {
 
 const NOWHERE: Moved = { x: 0, y: 0, zoom: 0, turn: 0 };
 
+const SQUARE = [-0.5, 0.5, -0.5, 0.5] as const;
+
+/** How far a thing may be from the middle of the screen, in pixels. What is to the left or above is less than nothing. */
+interface Sides {
+  readonly left: number;
+  readonly right: number;
+  readonly up: number;
+  readonly down: number;
+}
+const FAR = Number.POSITIVE_INFINITY;
+const ANYWHERE: Sides = { left: -FAR, right: FAR, up: -FAR, down: FAR };
+
 /**
  * The one camera, from a particle to the universe.
  *
  * It does not keep a place in some great system of numbers, because no number reaches that far. It keeps hold of one
  * thing, and knows where that thing is on the screen. As the reader goes in it takes hold of something smaller, and
  * as they go out of something larger. Nothing on the screen moves when it changes hands.
+ *
+ * It has ends, so that nobody gets lost. A hand can pull it a little past them, and it goes back when it is let go.
  */
 export class Camera {
   #held: Node;
@@ -54,8 +95,26 @@ export class Camera {
   #motion: Motion = { kind: 'none' };
   #moved = NOWHERE;
   readonly #world: World;
-  /** The least and the most the thing in hand may be, against the shorter side of the screen. */
+  /** How much of the screen the first thing fills to begin with. */
+  readonly #home: number;
+  /** The least and the most the thing in hand may be, as many times as large as it is when it just fits the screen. */
   limits: { readonly out: number; readonly in: number };
+  /** Whether a hand is on it. The stage says so. */
+  touched = false;
+  /** The smallest and the largest the thing in hand may be, in pixels, from what was on the screen when it was last drawn. */
+  #least = 0;
+  #most = Number.POSITIVE_INFINITY;
+  /**
+   * The same end of the way in for a hand that is on it. What a reader went in to can leave the screen, and then the
+   * end is far behind them. It does not come after them until they let go.
+   */
+  #roof = Number.POSITIVE_INFINITY;
+  /** How far what is in the first thing reaches from its middle, in its own units: left, right, top and bottom. */
+  #extent: readonly [number, number, number, number] = SQUARE;
+  /** The point it last went in to or out from. It goes back by the way it came. */
+  #about: { readonly x: number; readonly y: number };
+  /** What it was before the window began to change, and what came of it. */
+  #resized: { readonly frame: Frame; readonly screen: Extent; readonly to: Frame } | undefined;
 
   constructor(
     world: World,
@@ -65,7 +124,9 @@ export class Camera {
     this.#world = world;
     this.#held = world.root;
     this.#screen = screen;
-    this.#frame = this.#fitting(options.fill ?? 0.8);
+    this.#home = options.fill ?? 0.8;
+    this.#frame = this.#fitting(world.root, this.#home);
+    this.#about = { x: screen.width / 2, y: screen.height / 2 };
     this.limits = options.limits ?? { out: 0.4, in: 14 };
   }
 
@@ -82,37 +143,41 @@ export class Camera {
     return this.#screen;
   }
 
+  /** Whether it is on its way, or has to go back to where there is something to see. */
   get moving(): boolean {
-    return this.#motion.kind !== 'none';
+    if (this.#motion.kind !== 'none') return true;
+    if (this.touched) return false;
+    const { depth, x, y } = this.#past;
+    return depth !== 0 || x !== 0 || y !== 0;
   }
 
   get flying(): boolean {
     return this.#motion.kind === 'fly';
   }
 
+  /** Whether all of the first thing is in view, as it was to begin with. */
+  get home(): boolean {
+    const { x, y, px, turn } = this.#fitting(this.#world.root, this.#home);
+    const f = this.#frame;
+    return (
+      this.#held === this.#world.root &&
+      Math.hypot(f.x - x, f.y - y) < 1 &&
+      Math.abs(f.px / px - 1) < 0.01 &&
+      f.turn === turn
+    );
+  }
+
   get standpoint(): Standpoint {
-    const { x, y, px } = this.#frame;
-    return {
-      in: this.#held.path,
-      x: (this.#screen.width / 2 - x) / px,
-      y: (this.#screen.height / 2 - y) / px,
-      size: px / this.#side,
-    };
+    const { px, turn } = this.#frame;
+    const [x, y] = fromScreen(this.#frame, this.#screen.width / 2, this.#screen.height / 2);
+    return { in: this.#held.path, x, y, size: px / sideOf(this.#screen), ...(turn !== 0 && { turn }) };
   }
 
   /** Straight to a place. Says whether there is such a place. */
   stand(at: Standpoint): boolean {
     const node = this.#world.find(at.in);
     if (!node) return false;
-    this.#motion = { kind: 'none' };
-    this.#held = node;
-    const px = at.size * this.#side;
-    this.#frame = {
-      x: this.#screen.width / 2 - at.x * px,
-      y: this.#screen.height / 2 - at.y * px,
-      px,
-      turn: 0,
-    };
+    this.#put(node, centred(this.#screen, at.x, at.y, at.size * sideOf(this.#screen), at.turn));
     return true;
   }
 
@@ -126,74 +191,117 @@ export class Camera {
     return moved;
   }
 
-  /** The screen has another size. What was in the middle stays there, and as large against the screen as it was. */
+  /**
+   * The screen has another size. What was in the middle stays there. What was all in view still is, and what was larger
+   * than the screen stays as large against its shorter side.
+   */
   resize(screen: Extent): void {
-    const by = Math.min(screen.width, screen.height) / this.#side;
-    this.#scale(by, this.#screen.width / 2, this.#screen.height / 2);
-    const { x, y } = this.#frame;
-    this.#frame = {
-      ...this.#frame,
-      x: x + (screen.width - this.#screen.width) / 2,
-      y: y + (screen.height - this.#screen.height) / 2,
-    };
+    // from what it was before the window began to change, so that a phone turned over and back shows the same again
+    const { frame, screen: old } =
+      this.#resized?.to === this.#frame ? this.#resized : { frame: this.#frame, screen: this.#screen };
+    const to = refit(this.#held, frame, old, screen);
+    this.#scale(to.px / this.#frame.px, this.#screen.width / 2, this.#screen.height / 2);
+    this.#frame = to;
     this.#screen = screen;
-    if (this.#motion.kind === 'fly') this.#motion = { kind: 'none' };
+    this.#about = { x: screen.width / 2, y: screen.height / 2 };
+    this.#resized = { frame, screen: old, to };
   }
 
   /** Go in, or out if it is less than 1, keeping the point under the finger where it is. */
   zoom(by: number, x = this.#screen.width / 2, y = this.#screen.height / 2): void {
     this.#motion = { kind: 'none' };
-    this.#scale(by, x, y);
+    this.#deepen(by, x, y);
   }
 
-  pan(dx: number, dy: number): void {
+  /** Move across. With `free` it goes as far as it is told, as under two fingers, and otherwise it gives at the edges. */
+  pan(dx: number, dy: number, free = false): void {
     this.#motion = { kind: 'none' };
-    this.#move({ ...this.#frame, x: this.#frame.x + dx, y: this.#frame.y + dy });
+    this.#shift(dx, dy, free);
   }
 
-  /** Let go while moving: pixels a second across and down, and how many times larger a second, as a power of e. */
-  glide(vx: number, vy: number, vz = 0, x = this.#screen.width / 2, y = this.#screen.height / 2): void {
+  /**
+   * Let go while moving: pixels a second across and down, and how many times larger a second, as a power of e. `fade`
+   * is how soon it dies away. It goes as far as that many seconds at the speed it is given.
+   */
+  glide(
+    vx: number,
+    vy: number,
+    vz = 0,
+    x = this.#screen.width / 2,
+    y = this.#screen.height / 2,
+    fade = GLIDE,
+  ): void {
     this.#motion =
-      Math.hypot(vx, vy) > 8 || Math.abs(vz) > 0.05 ? { kind: 'glide', vx, vy, vz, x, y } : { kind: 'none' };
+      Math.hypot(vx, vy) > 8 || Math.abs(vz) > 0.05
+        ? { kind: 'glide', vx, vy, vz, x, y, fade }
+        : { kind: 'none' };
+  }
+
+  /** Go in some way more, quickly and smoothly, as for one click of a wheel. Clicks add up. */
+  nudge(by: number, x = this.#screen.width / 2, y = this.#screen.height / 2): void {
+    const motion = this.#motion;
+    const left = motion.kind === 'glide' && motion.fade === BACK ? motion.vz * BACK : 0;
+    this.glide(0, 0, (left + Math.log(by)) / BACK, x, y, BACK);
   }
 
   stop(): void {
     this.#motion = { kind: 'none' };
   }
 
-  /** Go to a thing, so that it fills this much of the shorter side of the screen. */
+  /** Go to a thing, so that it fills this much of the screen. */
   fly(to: Node, now: Now, options: { fill?: number; seconds?: number } = {}): void {
-    const from = this.#world.frameOf(to, this.#held, this.#frame, now);
-    this.#held = to;
-    this.#frame = from;
-    const path = flight(from, this.#fitting(options.fill ?? 0.8), this.#screen);
-    const seconds = options.seconds ?? clamp(path.length * 0.42, 0.5, 4.5);
-    this.#motion = seconds > 0 ? { kind: 'fly', path, seconds, spent: 0 } : { kind: 'none' };
-    if (seconds <= 0) this.#frame = path.at(1);
+    const fill = options.fill ?? (to === this.#world.root ? this.#home : 0.8);
+    const motion: Motion = {
+      kind: 'fly',
+      from: this.#held,
+      start: this.#frame,
+      screen: this.#screen,
+      to,
+      fill,
+      seconds: 0,
+      spent: 0,
+      now,
+    };
+    const way = this.#passage(motion);
+    const seconds = options.seconds ?? (way.length < 1e-6 ? 0 : clamp(way.length * 0.42, 0.5, 4.5));
+    if (seconds > 0) {
+      this.#take(way.at(0)[0], way.at(0)[1]);
+      this.#motion = { ...motion, seconds };
+    } else this.#put(to, this.#fitting(to, fill));
   }
 
-  /** Let some seconds pass. Says whether there is more to come. */
-  tick(seconds: number): boolean {
+  /** Let some seconds pass. Says whether there is more to come. A flight has to know what time it is where it is going. */
+  tick(seconds: number, now?: Now): boolean {
     const motion = this.#motion;
     if (motion.kind === 'glide') {
-      const left = Math.exp(-seconds / GLIDE);
-      const much = GLIDE * (1 - left);
-      this.#move({
-        ...this.#frame,
-        x: this.#frame.x + motion.vx * much,
-        y: this.#frame.y + motion.vy * much,
-      });
-      if (motion.vz !== 0) this.#scale(Math.exp(motion.vz * much), motion.x, motion.y);
+      const left = Math.exp(-seconds / motion.fade);
+      const click = motion.fade === BACK;
+      const over = click
+        ? Math.abs(motion.vz) * left * BACK < 5e-4
+        : Math.hypot(motion.vx, motion.vy) * left < 8 && Math.abs(motion.vz) * left < 0.05;
+      // a click goes all the way, so that one in and one out lead to the same place
+      const much = motion.fade * (over && click ? 1 : 1 - left);
+      this.#shift(motion.vx * much, motion.vy * much, false);
+      if (motion.vz !== 0) this.#deepen(Math.exp(motion.vz * much), motion.x, motion.y);
       motion.vx *= left;
       motion.vy *= left;
       motion.vz *= left;
-      if (Math.hypot(motion.vx, motion.vy) < 8 && Math.abs(motion.vz) < 0.05) this.stop();
+      if (over) this.stop();
     } else if (motion.kind === 'fly') {
       motion.spent += seconds;
+      motion.now = now ?? motion.now;
       const u = clamp(motion.spent / motion.seconds);
-      this.#move(motion.path.at(ease(u)));
-      if (u >= 1) this.stop();
+      if (u < 1) {
+        const [node, frame] = this.#passage(motion).at(ease(u));
+        this.#hold(node, motion.now);
+        this.#move(frame);
+        return true;
+      }
+      this.#hold(motion.to, motion.now);
+      this.#move(this.#fitting(motion.to, motion.fill));
+      this.stop();
     }
+    if (!this.touched) this.#settle(seconds);
     return this.moving;
   }
 
@@ -203,72 +311,169 @@ export class Camera {
    */
   follow(bodies: readonly Body[], now: Now): void {
     if (this.#motion.kind === 'fly') return;
-    for (let i = 0; i < 6 && (this.#inwards(bodies) || this.#outwards(now)); i++) {}
-  }
-
-  #off(frame: Frame): number {
-    return Math.hypot(frame.x - this.#screen.width / 2, frame.y - this.#screen.height / 2) / frame.px;
+    // after a flight that was stopped it can be a long way to what there is to hold
+    for (let i = 0; i < 500 && (this.#inwards(bodies) || this.#outwards(now)); i++) {}
   }
 
   #inwards(bodies: readonly Body[]): boolean {
     let best: Body | undefined;
     let most = 0;
     for (const body of bodies) {
-      if (body.node.whole !== this.#held) continue;
-      if (body.frame.px < this.#side * 0.7 || this.#off(body.frame) > 0.5) continue;
-      const near = nearness(body.frame, this.#screen) * body.view.presence;
+      const { node, facts, frame, view } = body;
+      if (frame.px < fitOf(facts, this.#screen) * 0.7 || node === this.#held) continue;
+      if (!node.isIn(this.#held) || asideOf(facts, frame, this.#screen) > 0.5) continue;
+      const near = nearness(frame, this.#screen, facts) * view.presence;
       if (near > most) [best, most] = [body, near];
     }
     if (!best) return false;
-    this.#frame = best.frame;
-    this.#held = best.node;
+    this.#take(best.node, best.frame);
     return true;
   }
 
   #outwards(now: Now): boolean {
-    const whole = this.#held.whole;
-    if (!whole || (this.#frame.px > this.#side * 0.4 && this.#off(this.#frame) < 0.9)) return false;
-    this.#frame = this.#world.frameOf(whole, this.#held, this.#frame, now);
-    this.#held = whole;
+    const { whole, facts } = this.#held;
+    const small = this.#frame.px <= fitOf(facts, this.#screen) * 0.4;
+    if (!whole || (!small && asideOf(facts, this.#frame, this.#screen) < 0.9)) return false;
+    this.#hold(whole, now);
     return true;
   }
 
   /**
-   * Keep the reader from getting lost: neither so far out nor so far in that there is nothing to see. Going in can go
-   * on for as long as a part that is on the screen is still small. Says whether it had to do anything.
+   * See where the ends are, from what is on the screen. The way out ends when the first thing has become small. The way
+   * in ends when there is nothing on the screen that is still to be come to. Says whether the reader is past one. What
+   * is in the first thing can be gone to as well, and it is placed by the moment.
    */
-  hold(bodies: readonly Body[]): boolean {
+  hold(bodies: readonly Body[], now?: Now): boolean {
     if (this.#motion.kind === 'fly') return false;
-    const side = this.#side;
-    const before = this.#frame;
-    let most = side * this.limits.in;
+    const { facts, whole } = this.#held;
+    const fit = fitOf(facts, this.#screen);
+    let most = fit * this.limits.in;
     for (const body of bodies) {
-      if (body.node.whole !== this.#held) continue;
-      const { x, y, px } = body.frame;
-      const near = x > -px && y > -px && x < this.#screen.width + px && y < this.#screen.height + px;
-      if (near) most = Math.max(most, (this.#frame.px * side) / px);
+      if (body.node === this.#held || !body.node.isIn(this.#held)) continue;
+      most = Math.max(most, (this.#frame.px * fitOf(body.facts, this.#screen)) / body.frame.px);
     }
-    const least = this.#held.whole ? 0 : side * this.limits.out;
-    const to = clamp(this.#frame.px, least, most);
-    if (to !== this.#frame.px)
-      this.#scale(to / this.#frame.px, this.#screen.width / 2, this.#screen.height / 2);
-    // the middle of the screen stays over the thing in hand, if there is nothing it is part of
-    if (!this.#held.whole) {
-      const reach = Math.max(0, (this.#frame.px * 1.1 - side) / 2);
-      const middle = [this.#screen.width / 2, this.#screen.height / 2] as const;
-      const x = middle[0] + clamp(this.#frame.x - middle[0], -reach, reach);
-      const y = middle[1] + clamp(this.#frame.y - middle[1], -reach, reach);
-      if (x !== this.#frame.x || y !== this.#frame.y) this.#move({ ...this.#frame, x, y });
-    }
-    return this.#frame !== before;
+    this.#least = whole ? 0 : fit * Math.min(this.limits.out, this.#home);
+    this.#most = most;
+    this.#roof = Math.max(most, Math.min(this.#roof, this.#frame.px));
+    if (!whole) this.#extent = this.#extentOf(this.#held, now);
+    const { depth, x, y } = this.#past;
+    return depth !== 0 || x !== 0 || y !== 0;
   }
 
-  get #side(): number {
-    return Math.min(this.#screen.width, this.#screen.height);
+  /** A thing with what is in it. A moon can be a long way outside what it goes round. */
+  #extentOf(node: Node, now: Now | undefined): readonly [number, number, number, number] {
+    let [left, right, top, bottom]: readonly [number, number, number, number] = node.facts.bounds ?? SQUARE;
+    if (now) {
+      for (const part of node.parts) {
+        const { x, y, size } = this.#world.placeOf(part, now)!;
+        const [a, b, c, d] = part.facts.bounds ?? SQUARE;
+        const far = size * Math.max(-a, b, -c, d);
+        left = Math.min(left, x - far);
+        right = Math.max(right, x + far);
+        top = Math.min(top, y - far);
+        bottom = Math.max(bottom, y + far);
+      }
+    }
+    return [left, right, top, bottom];
   }
 
-  #fitting(fill: number): Frame {
-    return { x: this.#screen.width / 2, y: this.#screen.height / 2, px: this.#side * fill, turn: 0 };
+  /**
+   * How far the first thing may be moved to each side: as far as going in to any place on it would move it, and on
+   * something in it as well. So it stays in the middle as long as all of it is in view, no edge of it is ever further
+   * in than it was to begin with, and wherever a reader goes in they are left where they went.
+   */
+  get #reach(): Sides {
+    if (this.#held.whole) return ANYWHERE;
+    const { px } = this.#frame;
+    const { facts } = this.#held;
+    const first = fitOf(facts, this.#screen) * Math.min(this.#home, 1);
+    const [left, right, top, bottom] = facts.bounds ?? SQUARE;
+    const [wide, high] = [Math.max(-left, right) * first, Math.max(-top, bottom) * first];
+    const [west, east, north, south] = this.#extent;
+    // to see what is on its right it has to go to the left
+    return {
+      left: -Math.max(0, east * px - wide),
+      right: Math.max(0, -west * px - wide),
+      up: -Math.max(0, south * px - high),
+      down: Math.max(0, -north * px - high),
+    };
+  }
+
+  /** How far it is past the ends: a power of e, more than nothing if it is too far in, and pixels right and down. */
+  get #past(): { readonly depth: number; readonly x: number; readonly y: number } {
+    const { px, x, y } = this.#frame;
+    const { left, right, up, down } = this.#reach;
+    const beyond = (at: number, low: number, high: number, least: number): number => {
+      const by = at > high ? at - high : at < low ? at - low : 0;
+      return Math.abs(by) < least ? 0 : by;
+    };
+    return {
+      depth: beyond(Math.log(px), Math.log(this.#least), Math.log(this.#most), 1e-4),
+      x: beyond(x - this.#screen.width / 2, left, right, 0.05),
+      y: beyond(y - this.#screen.height / 2, up, down, 0.05),
+    };
+  }
+
+  /** Go some of the way back from past the ends. */
+  #settle(seconds: number): void {
+    const much = 1 - Math.exp(-seconds / BACK);
+    const { depth } = this.#past;
+    if (depth !== 0) {
+      const by = clamp(depth * much, -FASTEST * seconds, FASTEST * seconds);
+      const { x, y } = this.#about;
+      this.#scale(Math.exp(-(Math.abs(depth) < 5e-4 ? depth : by)), x, y);
+    }
+    const { x, y } = this.#past;
+    if (x !== 0 || y !== 0) {
+      const some = (far: number): number => (Math.abs(far) < 0.3 ? far : far * much);
+      this.#move({ ...this.#frame, x: this.#frame.x - some(x), y: this.#frame.y - some(y) });
+    }
+  }
+
+  /** Go in or out, and less and less readily once past an end. */
+  #deepen(by: number, x: number, y: number): void {
+    const { px } = this.#frame;
+    const at = Math.log(px);
+    const to = pull(at, Math.log(by), Math.log(this.#least), Math.log(this.#roof), GIVE.depth);
+    this.#about = { x, y };
+    this.#scale(Math.exp(to - at), x, y);
+  }
+
+  #shift(dx: number, dy: number, free: boolean): void {
+    const { x, y } = this.#frame;
+    const { left, right, up, down } = this.#reach;
+    const { width, height } = this.#screen;
+    const along = (at: number, by: number, side: number, low: number, high: number): number =>
+      free ? at + by : side / 2 + pull(at - side / 2, by, low, high, side * GIVE.aside);
+    this.#move({
+      ...this.#frame,
+      x: along(x, dx, width, left, right),
+      y: along(y, dy, height, up, down),
+    });
+  }
+
+  #fitting(node: Node, fill: number): Frame {
+    return centred(this.#screen, 0, 0, fitOf(node.facts, this.#screen) * fill);
+  }
+
+  /** Be somewhere else at once. */
+  #put(node: Node, frame: Frame): void {
+    this.#motion = { kind: 'none' };
+    this.#roof = Number.POSITIVE_INFINITY;
+    this.#take(node, frame);
+  }
+
+  /** Take hold of something else that is known to be here on the screen. Its ends are found when it is next drawn. */
+  #take(node: Node, frame: Frame): void {
+    this.#roof *= frame.px / this.#frame.px;
+    this.#least = 0;
+    this.#most = Number.POSITIVE_INFINITY;
+    this.#held = node;
+    this.#frame = frame;
+  }
+
+  #hold(node: Node, now: Now): void {
+    if (node !== this.#held) this.#take(node, this.#world.frameOf(node, this.#held, this.#frame, now));
   }
 
   #scale(by: number, x: number, y: number): void {
@@ -281,7 +486,7 @@ export class Camera {
     const from = this.#frame;
     const { x, y, zoom, turn } = this.#moved;
     const by = to.px / from.px;
-    const round = to.turn - from.turn;
+    const round = shortWay(to.turn - from.turn);
     const cos = Math.cos(round) * by;
     const sin = Math.sin(round) * by;
     // where the middle of the screen has gone to, and then what was already on the account
@@ -294,6 +499,59 @@ export class Camera {
     };
     this.#frame = to;
   }
+
+  /**
+   * The way of a flight, and what to hold on it. The two ends can be as far apart as a galaxy and a grain, so the frame
+   * of either is only to be trusted while it is small or close by: that of the smaller one, if it is in the other, and
+   * otherwise that of the first until halfway and that of the second from there.
+   */
+  #passage(flight: Motion & { kind: 'fly' }): { length: number; at(u: number): readonly [Node, Frame] } {
+    const { from, to, fill, now } = flight;
+    const start =
+      flight.screen === this.#screen ? flight.start : refit(from, flight.start, flight.screen, this.#screen);
+    const there = this.#world.frameOf(to, from, start, now);
+    const way = passage(start, there, this.#fitting(to, fill), this.#screen);
+    const inwards = to.isIn(from);
+    const outwards = !inwards && from.isIn(to);
+    return {
+      length: way.length,
+      at: (u) => (inwards || (u >= 0.5 && !outwards) ? [to, way.second(u)] : [from, way.first(u)]),
+    };
+  }
+}
+
+/** The same turn, taken the short way round. */
+const shortWay = (turn: number): number => turn - Math.round(turn / TAU) * TAU;
+
+const sideOf = (screen: Extent): number => Math.min(screen.width, screen.height);
+
+/** Where a thing has to be, so that a point of it is in the middle of the screen. */
+function centred(screen: Extent, x: number, y: number, px: number, turn = 0): Frame {
+  const [dx, dy] = toScreen({ x: 0, y: 0, px, turn }, x, y);
+  return { x: screen.width / 2 - dx, y: screen.height / 2 - dy, px, turn };
+}
+
+/** The same view in a window of another size. */
+function refit(node: Node, frame: Frame, from: Extent, to: Extent): Frame {
+  const fit = fitOf(node.facts, from);
+  const by = frame.px <= fit * 1.001 ? fitOf(node.facts, to) / fit : sideOf(to) / sideOf(from);
+  return {
+    x: to.width / 2 + (frame.x - from.width / 2) * by,
+    y: to.height / 2 + (frame.y - from.height / 2) * by,
+    px: frame.px * by,
+    turn: frame.turn,
+  };
+}
+
+/**
+ * Where something gets to that is pulled along between two ends that give. Between them it follows exactly. Past one it
+ * follows less and less, never gets further than `give`, and comes back by the way it went.
+ */
+function pull(at: number, by: number, low: number, high: number, give: number): number {
+  const asked = (over: number): number => (over <= 0 ? over : (give * over) / Math.max(give - over, 1e-6));
+  const given = (over: number): number => (over <= 0 ? over : (give * over) / (give + over));
+  const hand = (at > high ? high + asked(at - high) : at < low ? low - asked(low - at) : at) + by;
+  return hand > high ? high + given(hand - high) : hand < low ? low - given(low - hand) : hand;
 }
 
 export interface Flight {
@@ -302,60 +560,71 @@ export interface Flight {
   at(u: number): Frame;
 }
 
-/**
- * The smoothest way from one view of a thing to another: out, across and in, at a pace that looks even to the eye.
- * It is worked out from the nearer end at each moment, so that it holds however different the two sizes are.
- */
+/** The smoothest way from one view of a thing to another: out, across and in, at a pace that looks even to the eye. */
 export function flight(from: Frame, to: Frame, screen: Extent): Flight {
-  const middle = [screen.width / 2, screen.height / 2] as const;
-  const width = screen.width;
-  // in the units of the thing: where the middle of the screen is, and how much of it the screen covers
-  const w0 = width / from.px;
-  const w1 = width / to.px;
-  const x0 = (middle[0] - from.x) / from.px;
-  const y0 = (middle[1] - from.y) / from.px;
-  const x1 = (middle[0] - to.x) / to.px;
-  const y1 = (middle[1] - to.y) / to.px;
-  const dx = x1 - x0;
-  const dy = y1 - y0;
+  const way = passage(from, from, to, screen);
+  return { length: way.length, at: (u) => (u < 0.5 ? way.first(u) : way.second(u)) };
+}
+
+/** The same between two things. Where either of them is on the way is worked out from its own end. */
+interface Passage {
+  readonly length: number;
+  first(u: number): Frame;
+  second(u: number): Frame;
+}
+
+/** From `start`, where the first thing is now, to `goal`, where the second will be. That one is `there` now. */
+function passage(start: Frame, there: Frame, goal: Frame, screen: Extent): Passage {
+  const [mx, my] = [screen.width / 2, screen.height / 2];
+  // all of it is measured on the screen as it is at the start: how much of that the view covers, first and last, and
+  // where the middle of the last view is
+  const w0 = screen.width;
+  const w1 = (screen.width * there.px) / goal.px;
+  const aim = fromScreen(goal, mx, my);
+  const [gx, gy] = toScreen(there, ...aim);
+  const [dx, dy] = [gx - mx, gy - my];
   const d = Math.hypot(dx, dy);
-  const turn = (u: number): number => mix(from.turn, to.turn, u);
-  const frame = (x: number, y: number, w: number, u: number): Frame => {
-    const px = width / w;
-    return { x: middle[0] - x * px, y: middle[1] - y * px, px, turn: turn(u) };
+  const round = shortWay(goal.turn - there.turn);
+
+  /** The view with its middle so far along, seen from the first thing, or so far from the end, seen from the second. */
+  const before = (far: number, larger: number, u: number): Frame => {
+    const middle = fromScreen(start, mx + (d && (dx / d) * far), my + (d && (dy / d) * far));
+    return centred(screen, ...middle, start.px * larger, start.turn + round * u);
   };
-  const r2 = RISE * RISE;
+  const after = (left: number, larger: number, u: number): Frame => {
+    const [x, y] = fromScreen({ ...there, x: 0, y: 0 }, d && (dx / d) * left, d && (dy / d) * left);
+    return centred(screen, aim[0] - x, aim[1] - y, goal.px * larger, goal.turn - round * (1 - u));
+  };
+  const ends = (length: number, first: Passage['first'], second: Passage['second']): Passage => ({
+    length,
+    first: (u) => (u <= 0 ? start : first(u)),
+    second: (u) => (u >= 1 ? goal : second(u)),
+  });
 
   if (d < 1e-6 * Math.min(w0, w1)) {
-    const length = Math.abs(Math.log(w1 / w0)) / RISE;
-    return {
-      length,
-      at: (u) =>
-        u <= 0 ? from : u >= 1 ? to : frame(mix(x0, x1, u), mix(y0, y1, u), w0 * (w1 / w0) ** u, u),
-    };
+    const larger = w0 / w1;
+    return ends(
+      Math.abs(Math.log(larger)) / RISE,
+      (u) => before(d * u, larger ** u, u),
+      (u) => after(d * (1 - u), larger ** (u - 1), u),
+    );
   }
+  const r2 = RISE * RISE;
   const b0 = (w1 * w1 - w0 * w0 + r2 * r2 * d * d) / (2 * w0 * r2 * d);
   const b1 = (w1 * w1 - w0 * w0 - r2 * r2 * d * d) / (2 * w1 * r2 * d);
   const s0 = -Math.asinh(b0);
   const s1 = -Math.asinh(b1);
-  const length = (s1 - s0) / RISE;
-  /** How far across, from an end where the width is w and the way starts at r, after going s of it. */
-  const across = (w: number, r: number, s: number): number =>
-    // the difference of two nearly equal numbers, written so that nothing is lost
-    (w / r2) * (Math.sinh(s) / Math.cosh(s + r));
-  return {
-    length,
-    at(u) {
-      if (u <= 0) return from;
-      if (u >= 1) return to;
+  // the difference of two nearly equal numbers, written so that nothing is lost
+  const across = (w: number, r: number, s: number): number => (w / r2) * (Math.sinh(s) / Math.cosh(s + r));
+  return ends(
+    (s1 - s0) / RISE,
+    (u) => {
       const s = u * (s1 - s0);
-      if (u < 0.5) {
-        const f = across(w0, s0, s) / d;
-        return frame(x0 + dx * f, y0 + dy * f, (w0 * Math.cosh(s0)) / Math.cosh(s + s0), u);
-      }
-      const t = s1 - s0 - s;
-      const f = across(w1, -s1, t) / d;
-      return frame(x1 - dx * f, y1 - dy * f, (w1 * Math.cosh(s1)) / Math.cosh(t - s1), u);
+      return before(across(w0, s0, s), Math.cosh(s + s0) / Math.cosh(s0), u);
     },
-  };
+    (u) => {
+      const s = (1 - u) * (s1 - s0);
+      return after(across(w1, -s1, s), Math.cosh(s - s1) / Math.cosh(s1), u);
+    },
+  );
 }

@@ -26,6 +26,8 @@ function discard(canvas: HTMLCanvasElement, context: Sheet['context']): void {
 const LEAP = 0.1;
 /** The browser gives the next picture within about this many seconds of being asked. A longer wait is left to a timer. */
 const SOON = 0.014;
+/** So many seconds that whatever is on its way has arrived. */
+const FAR_ENOUGH = 1e3;
 /** So many pictures of the browser's go by, with a hand on the stage and nothing new to draw, before it rests. */
 const IDLE = 12;
 
@@ -174,6 +176,7 @@ export class Stage {
   /** The reader has a hand on it, so the next pictures should be quick ones. */
   set touched(is: boolean) {
     this.#touched = is;
+    this.camera.touched = is;
     this.wake();
   }
 
@@ -245,7 +248,9 @@ export class Stage {
     const dt = this.#owed;
     this.#owed = this.#idle = 0;
     const carried = world.tick(dt, this.now, this.still);
-    const on = [clock.tick(Math.min(dt, LEAP), time), camera.tick(Math.min(dt, LEAP)), carried].some(Boolean);
+    const ticked = clock.tick(Math.min(dt, LEAP), time);
+    // for a reader who wants it still, what has to go back to its place is there at once
+    const on = camera.tick(this.still ? FAR_ENOUGH : Math.min(dt, LEAP), this.now) || ticked || carried;
     if (!this.still) this.#seconds += dt;
     // what is on its way has to be drawn again, and once more when it has arrived, because then there is no hurry
     this.#stale = on || going;
@@ -256,7 +261,7 @@ export class Stage {
     } finally {
       // a mistake in one layer is for the console, and is no reason for everything else to stop
       const rate = this.#rate();
-      if (this.#stale || this.#touched) this.#ask();
+      if (this.#stale || this.#touched || camera.moving) this.#ask();
       else if (rate > 0) this.#ask(1 / rate);
       else this.#sleep();
     }
@@ -274,20 +279,18 @@ export class Stage {
 
   #draw(dt: number, hurried: boolean): Picture {
     const { camera, world, clock } = this;
-    const look = (): { now: Now; bodies: readonly Body[] } => {
-      clock.lean(leanings(world, camera.held, camera.frame, camera.screen, clock.ago, clock.outer));
-      const { now } = this;
-      return { now, bodies: world.survey(camera.held, camera.frame, camera.screen, now) };
-    };
-    let { now, bodies } = look();
+    const { held, frame, screen } = camera;
+    clock.lean(leanings(world, held, frame, screen, clock.ago, clock.outer, this.#seconds));
+    const { now } = this;
+    const bodies = world.survey(held, frame, screen, now);
     camera.follow(bodies, now);
-    if (camera.hold(bodies)) ({ now, bodies } = look());
+    camera.hold(bodies, now);
     this.#bodies = bodies;
     const { pace } = now;
     const chosen = this.#ties && bodies.find((b) => b.path === this.#chosen);
     const scene: Scene = {
       bodies,
-      screen: camera.screen,
+      screen,
       dpr: this.#dpr,
       now,
       camera,
@@ -360,29 +363,48 @@ export class Stage {
     return { width: Math.max(1, this.host.clientWidth), height: Math.max(1, this.host.clientHeight) };
   }
 
-  #fit(): void {
+  /** Make the camera and the canvases as large as the host. Says whether any of them has changed. */
+  #fit(): boolean {
+    // a host that is hidden has no size, and the reader's place is kept for when it is shown again
+    if (this.host.clientWidth === 0 || this.host.clientHeight === 0) return false;
+    let changed = false;
     const screen = this.#measure();
     if (screen.width !== this.camera.screen.width || screen.height !== this.camera.screen.height) {
       this.camera.resize(screen);
+      changed = true;
     }
     this.#dpr = Math.min(devicePixelRatio || 1, this.#sharpness) * this.#governor.quality;
     for (const { canvas } of this.#sheets) {
       if (!canvas) continue;
       const width = Math.round(screen.width * this.#dpr);
       const height = Math.round(screen.height * this.#dpr);
-      if (canvas.width !== width) canvas.width = width;
-      if (canvas.height !== height) canvas.height = height;
+      if (canvas.width === width && canvas.height === height) continue;
+      canvas.width = width;
+      canvas.height = height;
+      changed = true;
     }
+    return changed;
+  }
+
+  /** Draw at once if anything has another size, because a canvas that has been given a new size is empty. */
+  #refit(): void {
+    if (!this.#fit()) return;
+    this.#draw(0, false);
+    this.wake();
   }
 
   #watch(): void {
-    const refit = new ResizeObserver(() => {
-      this.#fit();
-      // drawn at once, because a canvas that has been given a new size is empty
-      this.#draw(0, false);
-      this.wake();
-    });
+    const refit = new ResizeObserver(() => this.#refit());
     refit.observe(this.host);
+    // the page can be carried to a screen with other pixels, or made larger, and stay the same size to itself
+    let density: MediaQueryList | undefined;
+    const dense = (): void => {
+      density?.removeEventListener('change', dense);
+      density = matchMedia(`(resolution: ${devicePixelRatio}dppx)`);
+      density.addEventListener('change', dense);
+      this.#refit();
+    };
+    dense();
     // several sightings can come at once, and the last is the one that holds
     const sight = new IntersectionObserver((entries) => {
       this.#seen = entries.at(-1)?.isIntersecting ?? true;
@@ -391,7 +413,10 @@ export class Stage {
     });
     sight.observe(this.host);
     const recolour = (): void => {
-      this.#inks = readInks(this.host);
+      const inks = readInks(this.host);
+      // the page has other reasons to change its classes, and to ink everything again is a good deal of work
+      if (JSON.stringify(inks) === JSON.stringify(this.#inks)) return;
+      this.#inks = inks;
       this.wake();
     };
     const root = new MutationObserver(recolour);
@@ -413,6 +438,7 @@ export class Stage {
     document.fonts?.addEventListener('loadingdone', wake);
     this.#ends.push(
       () => refit.disconnect(),
+      () => density?.removeEventListener('change', dense),
       () => sight.disconnect(),
       () => root.disconnect(),
       () => document.removeEventListener('visibilitychange', back),
