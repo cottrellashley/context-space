@@ -56,7 +56,7 @@ describe('the words', () => {
         for (const ago of [13.7e9, 9e9, 4.6e9, 4.5e9, 4.4e9, 3e9, 1e8, 3e5, 1e4, 2000, 0, -5e9])
           for (const lens of ['all', 'land', 'nations'] as Lens[])
             expect(telling({ at, high: 10 ** h, ago, lens }).name).toBeTruthy();
-    expect(telling({ at: 'mars', high: 7e6, ago: 3.8e9, lens: 'all' }).say).toContain('Rivers');
+    expect(telling({ at: 'mars', high: 7e6, ago: 3.8e9, lens: 'all' }).say).toContain('Water cuts valleys');
     expect(telling({ at: 'earth', high: 1e7, ago: 500, lens: 'land' }).say).not.toContain('States');
   });
 });

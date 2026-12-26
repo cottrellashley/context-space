@@ -60,6 +60,7 @@ import {
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 import { telling } from './tellings.ts';
 import { type Asset, fits, type Lens, Universe } from './universe.ts';
+import { storySpans } from './worlds.ts';
 
 const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
 const root = document.documentElement;
@@ -282,7 +283,12 @@ const goingRound = (suns: number, high: number): Span => {
   return { from: speed * 15, to: -speed * 15, speed };
 };
 /** Mars had most of its history early on. */
-const marsYoung: readonly Span[] = [{ from: 4.55e9, to: 3e9, speed: 9e7 }];
+const worldSpans = {
+  moon: storySpans('moon'),
+  mars: storySpans('mars'),
+  venus: storySpans('venus'),
+  exoplanet: storySpans('exoplanet'),
+};
 /** What happened lately on something slows time down there. The dates come from the things themselves. */
 const lately = (id: PlaceId): Span[] => {
   const dates = assets.flatMap((a) => (a.on === id ? a.seen.map((f) => f.when?.[0] ?? 0) : []));
@@ -335,7 +341,7 @@ function pace(): Pace {
       idle: 3e8,
       spans: [{ from: 3000, to: -3000, speed: round(HEAVY, h) }],
     });
-  if (at === 'earth' || at === 'moon') {
+  if (at === 'earth') {
     // fast enough that a plate, which goes five centimetres in a year, can be seen to go across the page
     const drift = clamp(((h / focal) * 42) / 0.05, 1e5, 1.9e7);
     const share = smooth(9.6, 8.5, Math.log10(h));
@@ -350,11 +356,11 @@ function pace(): Pace {
     // where the land lay before two billion years ago is not known, so there is less to watch
     parts.push({ share, idle: (t) => drift * (1 + 5 * smooth(1.1e9, 2.2e9, t)), spans: [...mine, ...own] });
   }
-  if (at === 'mars' || at === 'venus' || at === 'exoplanet')
+  if (at === 'mars' || at === 'venus' || at === 'exoplanet' || at === 'moon')
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
       idle: 2.4e8,
-      spans: [...(at === 'mars' ? marsYoung : []), ...lately(at)],
+      spans: [...worldSpans[at], ...lately(at)],
     });
   return {
     speed: (t) => {
@@ -819,7 +825,7 @@ function draw(dt: number): void {
         if (!close) continue;
       }
       const bodyFrame =
-        b.id === 'earth' || b.id === 'mars' || b.id === 'venus'
+        b.id === 'earth' || b.id === 'mars' || b.id === 'venus' || b.id === 'moon'
           ? places[b.id].frame
           : after(E, aboutY(sec * 0.05));
       chip.same = { ...chip.same, lamp: light };

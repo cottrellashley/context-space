@@ -191,7 +191,8 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     radius: 1.7374e6,
     near: 5e5,
     arrive: 5e6,
-    from: [0.35, 0.2],
+    // from the side that the Earth sees
+    from: [0.05, 0.12],
     frame: equator,
   },
 };
@@ -199,7 +200,7 @@ export const places: Readonly<Record<PlaceId, Place>> = {
 /** Mean distance, stretch, where the near point is and where it was at the start of 2000, and the years it takes. */
 export const PLANETS = [
   ['Mercury', 0.3871, 0.2056, 77.46, 252.25, 0.2408, 2.44e6, 'matter', 4.52e9],
-  ['Venus', 0.7233, 0.0068, 131.53, 181.98, 0.6152, 6.052e6, 'ochre', 4.51e9],
+  ['Venus', 0.7233, 0.0068, 131.53, 181.98, 0.6152, 6.052e6, 'ochre', 4.55e9],
   ['The Earth', 1, 0.0167, 102.95, 100.46, 1, 6.371e6, 'sea', 4.5e9],
   ['Mars', 1.5237, 0.0934, 336.04, 355.45, 1.8808, 3.39e6, 'ochre', 4.55e9],
   ['Jupiter', 5.2034, 0.0484, 14.75, 34.4, 11.862, 6.991e7, 'ochre', 4.564e9],

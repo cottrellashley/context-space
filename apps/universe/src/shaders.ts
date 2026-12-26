@@ -1,4 +1,5 @@
 import { GLOBES } from './globes.ts';
+import { MOON } from './moon.ts';
 
 /** Ink on paper, or chalk on a board. The hatching and the colours are those of the mini-map, for a real camera. */
 const HEAD = `#version 300 es
@@ -55,7 +56,7 @@ export const BALL = [
   `${HEAD}
   uniform vec4 lens; uniform vec3 mid; uniform vec2 page; out vec2 q; 
   void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float r = mid.z * 1.25 + 14.; vec2 p = mid.xy + q * r; q *= r; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
-  `${HEAD}${INK}${GLOBES}
+  `${HEAD}${INK}${GLOBES}${MOON}
   in vec2 q; out vec4 o; uniform int kind; uniform float fade, near, heat, wet, frostN, frostS, frostly, young, blue, red, coarse; uniform vec3 mid, wash, c0; uniform mat3 body; uniform vec4 lens; uniform vec2 page;
   void main() {
     vec3 n; float e, px = 1. / mid.z;
@@ -71,8 +72,7 @@ export const BALL = [
       vec3 cool = dark > .5 ? mix(mix(sea, ink, .3), ink, .75 * lit) : mix(mix(sea, ink, .28), mix(sea, ice, .75), lit); c = mix(c, cool, blue);
       float k = cut(asin(clamp(l.y, -.999, .999)) * 40. + g * many, clamp(.55 - .6 * f + (g - .5) * .8 + .14 * red, .04, .8), 5.) * much; c = mix(c, blue > .5 ? mix(sea, dark > .5 ? paper : ink, .65) : dark > .5 ? deep : mix(deep, ink, .3), k * .75); glow = 1.;
     } else if (kind == 2) { // the Moon
-      float a = 0.; for (int i = 0; i < 3; i++) { float N = i == 0 ? 2.3 : i == 1 ? 5.1 : 11.; vec3 p = l * N, k = floor(p); vec3 s = k + .5 + (vec3(hash(k), hash(k + 4.), hash(k + 8.)) - .5) * .4; float r = .12 + .3 * hash(k + 2.), d = distance(p, s) / r; a += smoothstep(.25, .0, abs(d - 1.)) * dot(normalize(p - s), transpose(body) * lamp) * .5; }
-      c = mix(c, ink, .10 * smoothstep(.5, .62, fbm(l * 1.7 + 4.))); bump = -a * .35;
+      moon(l, transpose(body) * lamp, mid.z, c, bump, line, glow);
     } else if (kind == 3) { float b = sin(l.y * 19. + 1.2 * sin(l.y * 7.)) + .6 * sin(l.y * 43. + fbm(l * 4.) * 3.); c = mix(c, ochre, .3 + .25 * b); bump = b * .10; }
     else if (kind == 4) { // the Earth, before its lands are laid on it
       float g = fbm(l * 3.1), cell = abs(noise(l * 7. + g * 2.) - .5), crack = smoothstep(.07, .015, cell + .05 * noise(l * 21.)); vec3 rock = mix(mix(paper, matter, .8), ochre, .35 + .3 * g);
