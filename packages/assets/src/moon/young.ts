@@ -1,7 +1,7 @@
 import { type Cut, clamp, ease, type Globe, mix, once, type Pen, Ruling } from '@hkp/engine';
 import { carried, moltenAt } from '../_shared/molten.ts';
 import { layRafts } from '../_shared/rafts.ts';
-import { LEAN, OPEN } from '../_shared/struck.ts';
+import { LEAN, OPEN } from '../_shared/round.ts';
 import { type Going, Swarm } from '../_shared/swarm.ts';
 import type { Colours } from './colours.ts';
 

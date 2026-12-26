@@ -1,5 +1,5 @@
 import { clamp, ease, mix, once, type Pen, seeded, TAU } from '@hkp/engine';
-import { LEAN, OPEN } from '../_shared/struck.ts';
+import { LEAN, OPEN } from '../_shared/round.ts';
 import { type Going, Swarm } from '../_shared/swarm.ts';
 
 const dust = once(
@@ -54,8 +54,8 @@ export function drawDust(
   dust().draw(pen, side, going);
 }
 
-/** Where in the disc the Earth was struck: at its right end, where the disc comes round from behind. */
-const STRUCK = 0.25;
+/** Where in the disc the Earth was struck: at its left end, where the disc comes round from behind. */
+const STRUCK = Math.PI - 0.3;
 
 /** What was thrown off flies out from where the Earth was struck, and is drawn out into a ring as it goes round. */
 export function drawThrown(
@@ -65,10 +65,12 @@ export function drawThrown(
   ring: number,
   seconds: number,
 ): void {
-  const flown = (turn: number): number => clamp((struck - 0.52 - turn * 0.2) / 0.28);
+  // it begins when the body that struck is nearly inside, and one piece follows another
+  const flown = (turn: number): number => clamp((struck - 0.63 - turn * 0.17) / 0.2);
   const going: Going = {
     seconds: seconds * ease(struck, 0.7, 1),
-    much: (turn) => clamp((struck - 0.53 - turn * 0.2) * 30) * clamp((ring - turn * 0.9) * 10),
+    // each is small where it comes out, so the stream has a point to begin from
+    much: (turn) => ease(flown(turn), 0, 0.3) * clamp((ring - turn * 0.9) * 10),
     far: (far, turn) => mix(0.36 + 0.1 * turn, far, 1 - (1 - flown(turn)) ** 2),
     angle: (angle, turn) => STRUCK - (STRUCK + TAU - angle) * ease(flown(turn)) ** 1.2,
   };
@@ -97,7 +99,7 @@ export function drawFlung(pen: Pen, x: number, y: number, much: number): void {
       const a = out + way;
       const [c, s] = [Math.cos(a), Math.sin(a)];
       // none of them goes further than the edge of the picture
-      const room = Math.min(c > 0 ? (0.63 - x) / c : 9, s < 0 ? (0.53 + y) / -s : 9);
+      const room = Math.min(c < 0 ? (0.63 + x) / -c : 9, s < 0 ? (0.53 + y) / -s : 9);
       const head = Math.min(0.12 + far, room) * (1 - (1 - u) ** 2);
       const tail = head * mix(0.25, 1, clamp(u * 1.1) ** 1.6) * (1 - 0.6 * long * (1 - u));
       const w = ((wide * 1.5) / pen.px) * (1 - u ** 3);

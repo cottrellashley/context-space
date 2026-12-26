@@ -1,4 +1,5 @@
 import { type Ago, type Curve, clamp, curve, DEGREE, facing, type Globe, TAU } from '@hkp/engine';
+import { roundAt } from '../_shared/round.ts';
 
 /** How the Moon is being held. One plain value, so a page can set it as well as a finger can. */
 export interface Held {
@@ -20,11 +21,6 @@ export interface When {
   readonly seconds: number;
   readonly now: { readonly circling: number };
 }
-
-/** How long it takes to go round once, in seconds. */
-export const ROUND = 120;
-/** The longitude that faces the reader at the start, when it goes round something. It is also where on its round it is then. */
-export const FIRST = -40 * DEGREE;
 
 /** As seen from the Earth it rocks from side to side and nods, a little out of step, by as much as it truly does. */
 const ROCKS = 7.9 * DEGREE;
@@ -60,7 +56,7 @@ export function strayed({ seconds, now }: When): readonly [lon: number, lat: num
   const alone = 1 - now.circling;
   const u = (seconds / ONCE) * TAU;
   return [
-    now.circling * (FIRST - (seconds / ROUND) * TAU) + alone * ROCKS * Math.sin(u),
+    now.circling * roundAt(seconds) + alone * ROCKS * Math.sin(u),
     alone * NODS * Math.sin(u * 0.83 + 0.9) - alone * NODS * Math.sin(0.9),
   ];
 }

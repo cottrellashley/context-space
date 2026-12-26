@@ -1,4 +1,5 @@
 import { facts, guess } from '@hkp/engine';
+import { moon } from './moon.ts';
 import { stops, story } from './story.ts';
 import { VALUES } from './values.ts';
 
@@ -20,6 +21,7 @@ export const earth = facts({
   },
   values: VALUES,
   changes: { time: story },
+  parts: [moon],
   bounds: [-0.64, 0.64, -0.54, 0.54],
   stops,
 });

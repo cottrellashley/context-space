@@ -8,10 +8,3 @@ export const STRUCK: Ago = 4.5e9;
 
 /** So many years after the Earth was struck. */
 export const afterwards = (years: number): Ago => STRUCK - years;
-
-/**
- * How the ring lies on the page that was thrown off then: how far it is tipped towards the reader, and how far it leans. The dust that
- * the Earth was made of lies the same way, and so does the round of the Moon, which was made of the ring.
- */
-export const OPEN = 0.34;
-export const LEAN = -0.5;

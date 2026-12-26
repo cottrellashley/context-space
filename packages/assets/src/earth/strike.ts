@@ -17,12 +17,12 @@ import { around } from '../_shared/around.ts';
 import { chalkAt, shadeAt } from '../_shared/light.ts';
 import { chance } from './land.ts';
 
-/** Where it strikes, as the eye has it: to the upper right, and towards the reader. */
-export const AT: Vec = unit([0.52, 0.4, 0.755]);
+/** Where it strikes, as the eye has it: to the upper left, and towards the reader. It is where the ring will come round from behind. */
+export const AT: Vec = unit([-0.5, 0.42, 0.755]);
 /** Its radius: about the size of Mars, which is just over half as wide as the Earth. */
 const SMALL = 0.245;
 /** Where it is first seen, as a point in the distance. */
-const AFAR = [0.62, 0.5] as const;
+const AFAR = [-0.61, 0.52] as const;
 /** It has come this far when it touches, and this far when it has gone in. */
 const TOUCH = 0.42;
 const GONE = 0.66;
