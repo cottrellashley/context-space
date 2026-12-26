@@ -3,10 +3,12 @@ import { boat } from './boat/facts.ts';
 import { book } from './book/facts.ts';
 import { city } from './city/facts.ts';
 import { coins } from './coins/facts.ts';
+import { computerChip } from './computer-chip/facts.ts';
 import { dolmen } from './dolmen/facts.ts';
 import { lyre } from './lyre/facts.ts';
 import { painting } from './painting/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
+import { phone } from './phone/facts.ts';
 import { ship } from './ship/facts.ts';
 import { stone } from './stone/facts.ts';
 import { tablet } from './tablet/facts.ts';
@@ -27,10 +29,12 @@ const shelf: readonly Entry[] = [
   on(book, () => import('./book/index.ts')),
   on(city, () => import('./city/index.ts')),
   on(coins, () => import('./coins/index.ts')),
+  on(computerChip, () => import('./computer-chip/index.ts')),
   on(dolmen, () => import('./dolmen/index.ts')),
   on(lyre, () => import('./lyre/index.ts')),
   on(painting, () => import('./painting/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
+  on(phone, () => import('./phone/index.ts')),
   on(ship, () => import('./ship/index.ts')),
   on(stone, () => import('./stone/index.ts')),
   on(tablet, () => import('./tablet/index.ts')),

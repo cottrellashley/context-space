@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1435,
     url: 'http://employees.oneonta.edu/farberas/arth/arth213/alberti_on_painting.html',
   },
+  'apple-2024': {
+    title: 'iPhone 16, technical specifications',
+    by: 'Apple',
+    year: 2024,
+    url: 'https://support.apple.com/en-us/121029',
+  },
   'arkenberg-2002': {
     title: 'Renaissance Violins',
     by: 'Rebecca Arkenberg, The Metropolitan Museum of Art',
@@ -59,6 +65,18 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Chicago Architecture Center',
     year: 2026,
     url: 'https://www.architecture.org/online-resources/buildings-of-chicago/home-insurance-building',
+  },
+  'computer-history-museum-2026': {
+    title: '1958: All Semiconductor “Solid Circuit” is Demonstrated, in The Silicon Engine',
+    by: 'Computer History Museum',
+    year: 2026,
+    url: 'https://www.computerhistory.org/siliconengine/all-semiconductor-solid-circuit-is-demonstrated/',
+  },
+  'connelly-2014': {
+    title: 'Simon says be smart',
+    by: 'Charlotte Connelly, Science Museum',
+    year: 2014,
+    url: 'https://blog.sciencemuseum.org.uk/simon-says-be-smart',
   },
   'empire-state-building-2026': {
     title: 'Empire State Building, facts and figures',
@@ -107,6 +125,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Pausanias',
     year: 1918,
     url: 'https://cts.perseids.org/read/greekLit/tlg0525/tlg001/perseus-eng2/5.10.3-5.11.4',
+  },
+  'renesas-2026': {
+    title: 'PLQP0032GB-A, a package with 32 leads',
+    by: 'Renesas Electronics',
+    year: 2026,
+    url: 'https://www.renesas.com/en/package/pkg7475',
   },
   'schmandt-besserat-2026': {
     title: 'Tokens: their Significance for the Origin of Counting and Writing',
