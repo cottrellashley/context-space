@@ -1,7 +1,7 @@
 import { ease, mix, type Pen, type View } from '@hkp/engine';
 import { past } from '../_shared/coming.ts';
 import { disc, turned } from '../_shared/marks.ts';
-import { type Corner, NAMES, name, namesReach, SIGNS, signs } from './letters.ts';
+import { type Corner, NAMES, name, namesReach, signs, signsAt } from './letters.ts';
 import { CONSTANTS, countAt, THEORIES } from './theories.ts';
 
 /** From the middle of the cube to the middle of a face. */
@@ -74,10 +74,10 @@ function corner(pen: Pen, { px, presence, still, corners, reach }: Cube, i: numb
   const grown = i === 0 ? ease(presence, 0, 0.1) : past(ease(presence, begins + 0.02, begins + 0.24));
   if (grown === 0) return;
   const [x, y] = corners[i]!;
-  const asked = THEORIES[i]!.open && px >= SIGNS;
-  const radius = RADIUS * grown * (asked ? OPEN : 1);
+  const asked = THEORIES[i]!.open ? signsAt(px) : 0;
+  const radius = RADIUS * grown * mix(1, OPEN, asked);
   pen.clear(disc(x, y, radius));
-  pen.ink(disc(x, y, radius), { weight: 1.05, ...(asked ? { dash: [2.6, 3.2] } : {}) });
-  if (asked) pen.letters('?', x, y, { size: 1.3 * radius, face: 'ui' });
-  if (px >= NAMES) name(pen, i, { px, x, y, side: x / reach, radius, grown: Math.min(grown, still) });
+  pen.ink(disc(x, y, radius), { weight: 1.05, ...(asked > 0 ? { dash: [2.6, 3.2 * asked] } : {}) });
+  if (asked > 0) pen.letters('?', x, y, { size: 1.3 * radius * asked, face: 'ui' });
+  name(pen, i, { px, x, y, side: x / reach, radius, grown: Math.min(grown, still) });
 }

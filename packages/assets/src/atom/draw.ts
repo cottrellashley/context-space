@@ -20,15 +20,18 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
   const nucleus = Math.max(1.3 / px, NUCLEUS / times ** 0.2) * past(clamp(presence * 2.5));
   const wide = mix(0.6, 1, slow(presence));
   const all = places();
+  // a small one has fewer dots, or it would be a smudge
+  const room = ease(px, 50, 84);
 
   pen.fill((to) => {
     for (let i = 0; i < FEW * times * presence; i++) {
       // An electron does not go round. It is found in one place or another, so a dot goes out and one comes elsewhere.
       const turns = seconds / STAYS + i * 0.618;
       const place = all[(i + Math.floor(turns) * 97) % all.length]!;
-      if (px < 64 && i % 5 > 2 && place.out > 0.24) continue;
       const since = turns % 1;
-      const radius = place.size * usual * clamp(Math.min(since, 1 - since) / 0.08);
+      const there = i % 5 > 2 && place.out > 0.24 ? room : 1;
+      const radius = place.size * usual * there * clamp(Math.min(since, 1 - since) / 0.08);
+      if (radius === 0) continue;
       const out = place.out ** wide * REACH;
       // the nucleus is drawn far too large, so that it can be seen, and what it would cover is left out
       if (out < nucleus * 1.35 + radius) continue;

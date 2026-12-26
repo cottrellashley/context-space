@@ -6,8 +6,11 @@ import { CONSTANTS, THEORIES } from './theories.ts';
 export type Corner = readonly [x: number, y: number, nearness: number];
 
 /** How tall the cube has to be before there is room for the signs of the constants, and then for the names. In pixels. */
-export const SIGNS = 150;
+const SIGNS = 150;
 export const NAMES = 300;
+/** They grow in just before that, so that nothing appears at once while somebody comes nearer. */
+export const signsAt = (px: number): number => ease(px, 0.93 * SIGNS, SIGNS);
+const namesAt = (px: number): number => ease(px, 0.95 * NAMES, NAMES);
 
 /** How wide a letter is for its height, more or less. The pen cannot say, and it is only needed for leaving room. */
 const LETTER = 0.46;
@@ -23,8 +26,8 @@ export const namesReach = (px: number): number => (1 + OUT) * half(LONGEST, name
 
 /** The sign of a constant stands about half way along its edge, and the edge is broken for it. */
 export function signs(pen: Pen, corners: readonly Corner[], px: number, grown: number): void {
-  if (px < SIGNS || grown === 0) return;
-  const usual = (mix(15, 34, ease(px, SIGNS, 1000)) / px) * grown;
+  const usual = (mix(15, 34, ease(px, SIGNS, 1000)) / px) * grown * signsAt(px);
+  if (usual === 0) return;
   const [x0, y0, near0] = corners[0]!;
   for (const { bit, sign } of CONSTANTS) {
     const [x1, y1, near1] = corners[bit]!;
@@ -51,8 +54,8 @@ interface Beside {
 
 /** The name of one of the upper corners stands above it, and that of one of the lower corners below. */
 export function name(pen: Pen, corner: number, { px, x, y, side, radius, grown }: Beside): void {
-  if (grown === 0) return;
-  const size = nameSize(px) * Math.min(1, grown);
+  const size = nameSize(px) * Math.min(1, grown) * namesAt(px);
+  if (size === 0) return;
   const lines = THEORIES[corner]!.name;
   const above = (corner & 2) !== 0;
   const middle = x + side * OUT * half(Math.max(...lines.map((line) => line.length)), size);

@@ -1,4 +1,4 @@
-import { clamp, once, type Pen, seeded, TAU, type View } from '@hkp/engine';
+import { clamp, ease, once, type Pen, seeded, TAU, type View } from '@hkp/engine';
 import { past, slow } from '../_shared/coming.ts';
 
 /** How far the arms reach, from the middle. */
@@ -21,17 +21,19 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
   const turn = seconds * 0.1 - 2.6 * (1 - grown);
   const times = clamp((px / 150) ** 1.3, 1, MOST);
   const usual = Math.max(0.42 / px, 1 / 104 / times ** 0.7);
+  // a small one has fewer, or it would be a smudge
+  const room = ease(px, 56, 92);
 
   pen.at({ x: 0, y: 0, size: 1, turn: -0.4 }, () => {
     pen.fill((to) => {
       for (const { out, angle, size, comes } of stars().slice(0, Math.round(FEW * times))) {
         if (comes > presence * 1.25) continue;
-        // a small one has fewer, or it would be a smudge
-        if (px < 72 && Math.round(comes * FEW) % 5 > 2 && size < 1.4) continue;
+        const there = Math.round(comes * FEW) % 5 > 2 && size < 1.4 ? room : 1;
+        if (there === 0) continue;
         const x = Math.cos(angle - turn) * out * reach;
         const y = Math.sin(angle - turn) * out * reach * SLANT;
-        to.moveTo(x + size * usual, y);
-        to.arc(x, y, size * usual, 0, TAU);
+        to.moveTo(x + size * usual * there, y);
+        to.arc(x, y, size * usual * there, 0, TAU);
       }
       const middle = past(clamp(presence * 2)) / times ** 0.35;
       to.moveTo(CORE[0] * middle, 0);

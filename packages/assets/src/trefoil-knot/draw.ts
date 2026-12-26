@@ -1,4 +1,4 @@
-import { contour, ease, once, type Pen, type Sheet, TAU, type View } from '@hkp/engine';
+import { clamp, contour, ease, once, type Pen, type Sheet, TAU, type View } from '@hkp/engine';
 import { slow } from '../_shared/coming.ts';
 import { type Dot, poly, turned } from '../_shared/marks.ts';
 import { type Place, Tube } from './tube.ts';
@@ -38,7 +38,7 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
   };
   // the line round it is laid outside it
   const radius = (RADIUS + (0.4 * contour(px)) / px) * slow(presence * 20);
-  const steps = px < 60 ? 90 : px < 400 ? 180 : 300;
+  const steps = Math.round(clamp(px * 0.6, 90, 300));
   const tube = new Tube(line, { from: 0, to: TAU * presence, radius, steps });
   const covers = (to: Sheet): void => tube.covers(to);
   pen.clear(covers);

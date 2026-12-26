@@ -1,5 +1,5 @@
 import { contour, ease, mix, once, type Pen, type View } from '@hkp/engine';
-import { type Dot, disc } from '../_shared/marks.ts';
+import { type Dot, disc, flow } from '../_shared/marks.ts';
 
 type Point = readonly [x: number, y: number, z: number];
 
@@ -12,22 +12,17 @@ const START: Point = [0.773735644676, -1.612183963956, 23.661266455099];
 const STEPS = 6732;
 /** How much time there is in a step. */
 const STEP = 0.003;
+/** A smooth curve through one point in so many of them cannot be told from the path. */
+const EVERY = 6;
 
 /** One path, which is drawn by a bead, and the bead goes on along it. */
 export function draw(pen: Pen, { px, seconds, presence }: View): void {
   const all = path();
   // a small one is drawn with part of the path, or it would be a blot
-  const drawn = Math.round((px < 60 ? 0.6 : 1) * presence * STEPS);
-  const every = px < 60 ? 6 : px < 400 ? 3 : 1;
-  pen.ink(
-    (to) => {
-      to.moveTo(...all[0]!);
-      for (let i = every; i < drawn; i += every) to.lineTo(...all[i]!);
-      to.lineTo(...all[drawn]!);
-    },
-    { weight: 0.42, ink: 'maths' },
-  );
+  const drawn = Math.round(mix(0.6, 1, ease(px, 44, 90)) * presence * STEPS);
   const line = contour(px) / px;
+  const so = [...fewer().slice(0, Math.ceil(drawn / EVERY)), all[drawn]!];
+  pen.ink((to) => flow(to, so), { weight: 0.42, ink: 'maths' });
   bead(pen, all[drawn]!, line * (1 - ease(presence, 0.85, 0.95)));
   const at = (seconds * 180) % STEPS;
   const [a, b] = [all[Math.floor(at)]!, all[Math.floor(at) + 1]!];
@@ -69,3 +64,4 @@ const path = once((): Dot[] => {
   }
   return dots;
 });
+const fewer = once((): Dot[] => path().filter((_, i) => i % EVERY === 0));

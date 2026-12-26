@@ -1,4 +1,4 @@
-import { ease, mix, type Pen, type Sheet, TAU, type View } from '@hkp/engine';
+import { ease, type Pen, type Sheet, TAU, type View } from '@hkp/engine';
 import { slow } from '../_shared/coming.ts';
 import type { Dot } from '../_shared/marks.ts';
 
@@ -74,7 +74,7 @@ function detail(pen: Pen, presence: number, px: number): void {
         }
       }
       // where the plate stood for a while before it went on growing
-      plate(to, PLATE * mix(1, 0.66, ease(px, 260, 380)) * slow(presence / 0.2));
+      plate(to, 0.66 * PLATE * ease(px, 240, 340) * slow(presence / 0.2));
     },
     { weight: 0.5 },
   );
