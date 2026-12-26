@@ -1,37 +1,21 @@
-import { type Field, fieldOf, fields, subjects } from '@hkp/border';
-import type { Page } from '@hkp/pages';
+import { fields, subjects } from '@hkp/border';
 
-/** A plain page for a field or a subject of the mind, made from the list of subjects. Nothing is added to it. */
-export function mindPage(id: string): Page | undefined {
-  if (!id.startsWith('mind:')) return undefined;
-  const own = id.slice(5);
-  const s = subjects.get(own);
-  if (s) {
-    const on = [...subjects.values()].filter((x) => x.needs.some(([n]) => n === own));
-    return {
-      id,
-      name: s.name,
-      gloss: fieldOf(own)!.name.toLowerCase(),
-      parts: [
-        { title: 'What is in it', text: [{ list: s.parts.map(([name, gloss]) => `*${name}*: ${gloss}`) }] },
-        ...(s.needs.length
-          ? [
-              {
-                title: 'What it leans on',
-                text: [
-                  { list: s.needs.map(([n, why]) => `[${subjects.get(n)!.name}](go:mind:${n}): ${why}`) },
-                ],
-              },
-            ]
-          : []),
-        ...(s.maps.length
-          ? [{ title: 'Lessons', text: s.maps.map((m) => `[Open the map of its lessons](plate:${m})`) }]
-          : []),
-        ...(s.books ? [{ title: 'Books', text: [s.books] }] : []),
-      ],
-      ties: on.map((x) => ({ say: `${x.name} leans on it`, to: `mind:${x.id}` })),
-    };
-  }
-  const f: Field | undefined = fields.find((x) => x.id === own);
-  return f && { id, name: f.name, ties: f.subjects.map((x) => ({ say: x.name, to: `mind:${x.id}` })) };
+const slug = (name: string): string =>
+  name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** The page about a subject of the mind, which somebody may have written, or the part of the contents that is a field. */
+export function pageOf(id: string, written: (page: string) => boolean): string | undefined {
+  const s = subjects.get(id);
+  if (s) return written(slug(s.name)) ? slug(s.name) : `subject:${id}`;
+  const f = fields.find((x) => x.id === id);
+  return f && `contents:${slug(f.name)}`;
+}
+/** What in the mind a page is about, if it is about anything there. */
+export function mindOf(page: string): string | undefined {
+  const own = page.startsWith('subject:') ? page.slice(8) : undefined;
+  if (own !== undefined) return subjects.has(own) ? own : undefined;
+  return [...subjects.values()].find((s) => slug(s.name) === page)?.id;
 }

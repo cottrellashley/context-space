@@ -24,7 +24,7 @@ It is a world with its own things in it. They come from the site's own list of s
 
 - From far off there are only the fields. Closer, each subject has its name. Closest, what is in it stands round it.
 - A line joins a subject to what it leans on. A blue-green one is mathematics.
-- A touch on a name goes there. "Read about it" opens a page made from the same list, and its links move the mind.
+- A touch on a name goes there. "Read about it" opens the page about the subject, and the mind and an open page follow each other.
 
 ![Set theory, close by](images/two-worlds-subject.png)
 

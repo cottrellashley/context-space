@@ -81,6 +81,11 @@ export class Border {
   /** How large the ball of the universe is on the page, in pixels. */
   #ball = Number.POSITIVE_INFINITY;
   #cruise = false;
+  /** A sheet that nobody sees, for asking where the lids are. */
+  readonly #aside = Object.assign(document.createElement('canvas'), { width: 1, height: 1 }).getContext(
+    '2d',
+  )!;
+  #rest: { readonly turn: number; readonly at: readonly [Point, Point] } | undefined;
   #sec = 0;
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
 
@@ -99,7 +104,9 @@ export class Border {
     // what stands at the foot: the date and the line of time, or a page
     const foot = p.phone ? Math.max(p.bottom + 8, 176) : 96;
     const side = p.phone ? 10 : 22;
-    this.#lay = layOut({ x: side, y: top, w: w - side * 2, h: Math.max(120, p.h - top - foot) });
+    // the tab of the page beside it keeps the right edge, while there is no page
+    const tab = p.right || p.bottom ? side : 40;
+    this.#lay = layOut({ x: side, y: top, w: w - side - tab, h: Math.max(120, p.h - top - foot) });
     const { ball, end } = this.#lay;
     this.far = EDGE * Math.hypot(p.focal / ball, 1);
     this.#half = [w / 2, p.h / 2];
@@ -421,7 +428,7 @@ export class Border {
       c.save();
       c.globalAlpha = plain;
       c.setTransform(dpr * s, 0, 0, dpr * s, dpr * x, dpr * y);
-      this.#ends(pens, s, plain);
+      this.#ends(pens, s, plain, this.#lids(turn));
       c.restore();
     }
     // the eye lies along the join, and comes upright as the reader comes to face it
@@ -442,7 +449,8 @@ export class Border {
       pens: {
         ink: pens.ink,
         paper: pens.paper,
-        iris: pens.line,
+        // on the blackboard the line is too pale for something so small
+        iris: pens.dark ? '#a88cf5' : pens.line,
         black: pens.dark ? '#0a0d0c' : pens.ink,
         light: pens.dark ? pens.ink : pens.paper,
       },
@@ -503,8 +511,23 @@ export class Border {
     }
   }
 
+  /** Where the lids end at the front of the eye when it is open and still, for the outline to run into. In parts of the ball. */
+  #lids(turn: number): readonly [Point, Point] {
+    if (this.#rest?.turn !== turn) {
+      const { upper, lower } = drawEye(this.#aside, {
+        ...{ x: 0, y: 0, r: 100, turn },
+        pens: { ink: '#000', paper: '#fff', iris: '#000' },
+      });
+      const first = (l: readonly Point[]): Point => {
+        const p = l.reduce((a, b) => (b[0] < a[0] ? b : a), [Number.POSITIVE_INFINITY, 0] as Point);
+        return [p[0] / 100, p[1] / 100];
+      };
+      this.#rest = { turn, at: [first(upper), first(lower)] };
+    }
+    return this.#rest.at;
+  }
   /** Both ends and the lines that run through them, in the measures of the whole view. */
-  #ends(pens: Pens, s: number, plain: number): void {
+  #ends(pens: Pens, s: number, plain: number, front: readonly [Point, Point]): void {
     const c = this.#c;
     const L = this.#lay;
     const { universe: U, mind: M, end: R, eye: E, r } = L;
@@ -523,7 +546,9 @@ export class Border {
       const ups = (a: number): number => (on(C, R, a)[0] - E[0]) * n[0] + (on(C, R, a)[1] - E[1]) * n[1];
       const first = ups(phi + open) > ups(phi - open) ? 1 : -1;
       const lids: readonly [Point, Point] =
-        side < 0 ? [from(-0.93, 0.56), from(-0.98, -0.46)] : [from(-0.36, 0.2), from(-0.36, -0.12)];
+        side < 0
+          ? [from(front[0][0], -front[0][1]), from(front[1][0], -front[1][1])]
+          : [from(-0.36, 0.2), from(-0.36, -0.12)];
       const reach = (P: Point, Q: Point, a: number, w: number): [Point, Point] => {
         const l = Math.hypot(P[0] - Q[0], P[1] - Q[1]) * 0.42;
         return [
@@ -597,8 +622,14 @@ export class Border {
     c.restore();
 
     // shade on the side that is away from the light, in strokes that lie one way
-    const shade = new Path2D();
-    for (const C of [U, M])
+    c.lineWidth = 0.85 * thin;
+    c.strokeStyle = pens.ink;
+    c.globalAlpha = plain * 0.6;
+    for (const [C, edge] of [
+      [U, left],
+      [M, right],
+    ] as const) {
+      const shade = new Path2D();
       for (let a = -0.42; a < 1.95; a += 4.4 / R) {
         const k = Math.sin(((a + 0.42) / 2.37) * Math.PI) ** 0.8;
         const P = on(C, R, a);
@@ -607,10 +638,11 @@ export class Border {
         shade.moveTo(...P);
         shade.quadraticCurveTo(P[0] - l * 0.5, P[1] - l * 0.2, P[0] - l * 0.86, P[1] - l * 0.52);
       }
-    c.lineWidth = 0.85 * thin;
-    c.strokeStyle = pens.ink;
-    c.globalAlpha = plain * 0.6;
-    c.stroke(shade);
+      c.save();
+      c.clip(edge);
+      c.stroke(shade);
+      c.restore();
+    }
     c.globalAlpha = plain;
     c.lineWidth = 2.1 * thin;
     c.stroke(left);

@@ -17,7 +17,7 @@ import { back, Eye, facing, smooth } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { LensList } from './lens.ts';
-import { mindPage } from './mind.ts';
+import { mindOf, pageOf } from './mind.ts';
 import { type Name, Names } from './names.ts';
 import { nations } from './nations.ts';
 import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
@@ -1076,7 +1076,7 @@ const side = new SidePage<string>($('#open'), {
     if (to.startsWith('mind:')) toMind(to.slice(5));
     else universe.follow(to, true);
   },
-  read: (id) => mindPage(id) ?? plainPage(id),
+  read: plainPage,
   find: (words) =>
     records
       .search(words)
@@ -1089,9 +1089,16 @@ const side = new SidePage<string>($('#open'), {
       })),
 });
 /** Whether there is a page about something. One that nobody has written is made from its record. */
-const readable = (id: string): boolean => side.has(id) || (mindPage(id) ?? plainPage(id)) !== undefined;
+const readable = (id: string): boolean => side.has(id) || plainPage(id) !== undefined;
 universe.pages(readable);
-side.onchange = () => universe.moved({ page: side.opened ?? null }, undefined, !!eye.trip);
+side.onchange = () => {
+  universe.moved({ page: side.opened ?? null }, undefined, !!eye.trip);
+  // in the mind, a page about another subject moves the view to it
+  const about = side.opened && border.where === 'mind' ? mindOf(side.opened) : undefined;
+  if (about && about !== border.picked) border.visit(about);
+};
+/** What the open page in the mind was last told about. */
+let turned_ = border.picked;
 universe.watch(
   (s) => s.page,
   (page) => {
@@ -1104,9 +1111,7 @@ universe.watch(
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
 const withNow = (): string =>
   border.where === 'mind'
-    ? border.picked
-      ? `mind:${border.picked}`
-      : ''
+    ? ((border.picked && pageOf(border.picked, (page) => side.has(page))) ?? '')
     : (universe.state.picked ?? universe.state.track ?? recorded(eye.place.id));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
@@ -1178,7 +1183,12 @@ function tell(dt = 0): void {
   $('#mini').hidden = world_ !== 'universe';
   $('#out').hidden = world_ !== 'mind';
   const id_ = withNow();
-  $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
+  if (turned_ !== border.picked) {
+    turned_ = border.picked;
+    // and a page about a subject turns to the one that is touched
+    if (id_ && side.opened && mindOf(side.opened) && side.opened !== id_) side.open(id_);
+  }
+  $('#here .read').hidden = !!eye.trip || side.opened === id_ || !(world_ === 'mind' ? id_ : readable(id_));
   write(
     '#here .touch',
     eye.high > 3e26 && world_ === 'universe' && !eye.trip
