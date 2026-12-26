@@ -1,5 +1,5 @@
 import { ease, mix, type Pen, type Sheet, TAU, type Trace, type View } from '@hkp/engine';
-import { bloom, nth } from '../_shared/coming.ts';
+import { about, nth, slow } from '../_shared/coming.ts';
 import { curve } from '../_shared/curve.ts';
 import { between, flow, poly, solid } from '../_shared/marks.ts';
 import { oval } from '../_shared/oval.ts';
@@ -82,5 +82,5 @@ export function draw(pen: Pen, view: View): void {
     pen.ink((to) => flow(to, CENTRAL), { ink });
     pen.ink(outline, { weight: 1.25, ink });
   };
-  bloom(pen, view.presence, all, 0);
+  about(pen, 0, 0, slow(view.presence), all);
 }

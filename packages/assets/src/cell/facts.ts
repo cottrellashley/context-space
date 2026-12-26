@@ -16,5 +16,5 @@ export const cell = facts({
     ],
   },
   values: {},
-  bounds: [-0.62, 0.62, -0.51, 0.51],
+  bounds: [-0.63, 0.63, -0.52, 0.52],
 });

@@ -1,5 +1,5 @@
 import { ease, type Pen, type Sheet, type View } from '@hkp/engine';
-import { about, sprout } from '../_shared/coming.ts';
+import { about, slow } from '../_shared/coming.ts';
 import { type Dot, flow, solid } from '../_shared/marks.ts';
 
 /** Where it hangs from its twig. */
@@ -66,5 +66,7 @@ function blade(pen: Pen, px: number): void {
 
 export function draw(pen: Pen, { px, seconds, presence }: View): void {
   const wind = 0.03 * Math.sin(0.9 * seconds) + 0.012 * Math.sin(2.3 * seconds);
-  sprout(pen, presence, () => about(pen, ...TWIG, 1, () => blade(pen, px), wind), ...TWIG);
+  // it grows from its twig, and straightens as it does
+  const grown = slow(presence);
+  about(pen, ...TWIG, grown, () => blade(pen, px), wind - 0.7 * (1 - grown));
 }
