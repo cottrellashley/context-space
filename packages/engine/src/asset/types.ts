@@ -90,8 +90,9 @@ export interface Part<V extends Values = Values> {
   readonly asset: string;
   /** `made-of`: the whole could not be there before it. `inside`: it is only found there. The rules differ. */
   readonly is: 'made-of' | 'inside';
+  /** A part is placed by the moment, and not by how tall the whole is on the screen. */
   readonly at: Placement | ((moment: Moment<V>) => Placement);
-  /** It comes into view while the whole grows from the first height to the second, in pixels. */
+  /** Left out, it comes into view as the whole opens. Given, at heights of its own. See `Facts.opens`. */
   readonly opens?: readonly [from: number, to: number];
   /** Drawn before the whole and so behind it. */
   readonly behind?: boolean;
@@ -114,6 +115,8 @@ export interface Facts<V extends Values = Values> {
   readonly values: V;
   readonly changes?: Changes<V>;
   readonly parts?: readonly Part<V>[];
+  /** It opens to show its parts while it grows from the first height to the second, in pixels. */
+  readonly opens?: readonly [from: number, to: number];
   /** How far the drawing reaches, in its own units: left, right, top, bottom. Left out, it is half a unit each way. */
   readonly bounds?: readonly [left: number, right: number, top: number, bottom: number];
   /** The moments that matter in its own life. Time slows to these as the reader goes in. */
@@ -127,6 +130,8 @@ export interface Moment<V extends Values = Values> {
   /** Every value as it is at this moment. */
   readonly now: V;
   readonly ago: Ago;
+  /** The stretch of time the picture stands for. From far away it is long, and quick changes run together in it. */
+  readonly span: readonly [younger: Ago, older: Ago];
   /** Seconds the reader has been watching. It stands still for a reader who has asked for less motion. */
   readonly seconds: number;
 }
@@ -138,7 +143,10 @@ export interface Moment<V extends Values = Values> {
 export interface View<V extends Values = Values, H = undefined, D extends Data = Data> extends Moment<V> {
   /** Its height on the screen, in CSS pixels. Say more when there is more room. */
   readonly px: number;
-  /** How much of it there is yet, from 0 to 1. */
+  /**
+   * How much of it there is yet, from 0 to 1. It grows as the thing comes about, and also as the whole it is part of
+   * opens to show it. A drawing answers in a way of its own: a tree branches, a city goes up house by house.
+   */
   readonly presence: number;
   /** How far it has opened to show its parts, from 0 to 1. */
   readonly open: number;

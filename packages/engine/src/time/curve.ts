@@ -25,12 +25,18 @@ export interface Curve<T extends Value = number> {
   readonly first: number;
   readonly last: number;
   at(x: number): T;
+  /**
+   * What it comes to over a stretch, taken as a whole. From far away a stretch is long, and the ice ages in it are one
+   * grey winter. Close to it is short, and they come one by one.
+   */
+  over(a: number, b: number): T;
 }
 
 export const steady = <T extends Value>(value: T): Curve<T> => ({
   first: Number.NEGATIVE_INFINITY,
   last: Number.POSITIVE_INFINITY,
   at: () => value,
+  over: () => value,
 });
 
 /** `rest` comes to a stop at the first key and the last. `run` passes them at the pace it had. */
@@ -73,7 +79,7 @@ export function curve<T extends Value>(
     const end = xs.length - 2;
     if (near <= end && x >= xs[near]! && x <= xs[near + 1]!) return near;
     let low = 0;
-    let high = end;
+    let high = Math.max(end, 0);
     while (low < high) {
       const middle = (low + high + 1) >> 1;
       if (xs[middle]! <= x) low = middle;
@@ -82,23 +88,32 @@ export function curve<T extends Value>(
     near = low;
     return low;
   };
+  const at = (x: number): T => {
+    const i = stretch(x);
+    return (listed ? tracks.map((t) => t.at(x, i)) : only.at(x, i)) as T;
+  };
   return {
     first: xs[0]!,
     last: xs[xs.length - 1]!,
-    at(x) {
-      const i = stretch(x);
-      return (listed ? tracks.map((t) => t(x, i)) : only(x, i)) as T;
+    at,
+    over(a, b) {
+      const i = stretch(a);
+      const j = stretch(b);
+      // too short to tell from a moment, where the sums below would lose their last figures
+      const width = xs.length > 1 ? xs[i + 1]! - xs[i]! : 1;
+      if (!(b - a > width * 1e-6)) return at((a + b) / 2);
+      return (listed ? tracks.map((t) => t.over(a, i, b, j)) : only.over(a, i, b, j)) as T;
     },
   };
 }
 
-/** One number along the keys: a cubic whose slopes are chosen so that it never passes a key and comes back (Steffen, 1990). */
-function track(
-  xs: readonly number[],
-  given: readonly number[],
-  between: Between,
-  ends: Ends,
-): (x: number, i: number) => number {
+interface Track {
+  at(x: number, i: number): number;
+  over(a: number, i: number, b: number, j: number): number;
+}
+
+/** One number along the keys: a cubic whose slopes keep it from passing a key and coming back (Steffen, 1990). */
+function track(xs: readonly number[], given: readonly number[], between: Between, ends: Ends): Track {
   const n = xs.length;
   const ys = [...given];
   if (ys.some((y) => !Number.isFinite(y))) throw new Error('A key has a value that is not a number.');
@@ -110,11 +125,14 @@ function track(
     for (let i = 1; i < n; i++) ys[i] = ys[i]! - Math.round((ys[i]! - ys[i - 1]!) / TAU) * TAU;
   }
   const back = between === 'log' ? Math.exp : (y: number) => y;
-  if (n === 1) return () => back(ys[0]!);
+  if (n === 1) {
+    const value = back(ys[0]!);
+    return { at: () => value, over: () => value };
+  }
 
   const steps = xs.slice(1).map((x, i) => x - xs[i]!);
   const rises = ys.slice(1).map((y, i) => (y - ys[i]!) / steps[i]!);
-  const slopes = ys.map((_, i) => {
+  const slope = ys.map((_, i) => {
     if (i === 0) return ends === 'run' ? rises[0]! : 0;
     if (i === n - 1) return ends === 'run' ? rises[n - 2]! : 0;
     const a = rises[i - 1]!;
@@ -123,21 +141,53 @@ function track(
     const through = (a * steps[i]! + b * steps[i - 1]!) / (steps[i - 1]! + steps[i]!);
     return 2 * Math.sign(a) * Math.min(Math.abs(a), Math.abs(b), Math.abs(through) / 2);
   });
+  // a straight line is the cubic whose slopes at both ends are its own
+  const leaving = (i: number): number => (between === 'linear' ? rises[i]! : slope[i]!);
+  const arriving = (i: number): number => (between === 'linear' ? rises[i]! : slope[i + 1]!);
 
-  return (x, i) => {
-    if (x <= xs[0]!) return back(ys[0]!);
-    if (x >= xs[n - 1]!) return back(ys[n - 1]!);
+  /** What has gathered under the curve from the start of stretch i to the fraction u of it. */
+  const gathered = (i: number, u: number): number => {
     const h = steps[i]!;
-    const u = (x - xs[i]!) / h;
-    const y0 = ys[i]!;
-    const y1 = ys[i + 1]!;
-    if (between === 'linear') return y0 + (y1 - y0) * u;
-    const v = 1 - u;
-    return back(
-      v * v * (1 + 2 * u) * y0 +
-        u * v * v * h * slopes[i]! +
-        u * u * (3 - 2 * u) * y1 -
-        u * u * v * h * slopes[i + 1]!,
+    const u2 = u * u;
+    const u3 = u2 * u;
+    const u4 = u3 * u;
+    return (
+      h *
+      ((u4 / 2 - u3 + u) * ys[i]! +
+        (u4 / 4 - (2 * u3) / 3 + u2 / 2) * h * leaving(i) +
+        (u3 - u4 / 2) * ys[i + 1]! +
+        (u4 / 4 - u3 / 3) * h * arriving(i))
     );
+  };
+  const before = [0];
+  for (let i = 0; i < n - 1; i++) before.push(before[i]! + gathered(i, 1));
+
+  return {
+    at(x, i) {
+      if (x <= xs[0]!) return back(ys[0]!);
+      if (x >= xs[n - 1]!) return back(ys[n - 1]!);
+      const h = steps[i]!;
+      const u = (x - xs[i]!) / h;
+      const v = 1 - u;
+      return back(
+        v * v * (1 + 2 * u) * ys[i]! +
+          u * v * v * h * leaving(i) +
+          u * u * (3 - 2 * u) * ys[i + 1]! -
+          u * u * v * h * arriving(i),
+      );
+    },
+    over(a, i, b, j) {
+      const low = Math.max(a, xs[0]!);
+      const high = Math.min(b, xs[n - 1]!);
+      let sum = 0;
+      if (a < xs[0]!) sum += (Math.min(b, xs[0]!) - a) * ys[0]!;
+      if (b > xs[n - 1]!) sum += (b - Math.max(a, xs[n - 1]!)) * ys[n - 1]!;
+      if (high > low) {
+        const from = gathered(i, (low - xs[i]!) / steps[i]!);
+        const to = gathered(j, (high - xs[j]!) / steps[j]!);
+        sum += i === j ? to - from : before[j]! - before[i]! + to - from;
+      }
+      return back(sum / (b - a));
+    },
   };
 }

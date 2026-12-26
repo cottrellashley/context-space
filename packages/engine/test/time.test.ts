@@ -94,6 +94,41 @@ describe('a curve', () => {
   });
 });
 
+describe('a stretch of a curve', () => {
+  const keys = [0, 4, 1, 5, 2, 2, 7].map((value, i) => ({ at: i * i * 3, value }));
+
+  it('is the mean of what is in it', () => {
+    for (const between of ['smooth', 'linear'] as const) {
+      const c = curve(keys, between);
+      for (const [a, b] of [
+        [1, 2],
+        [2, 40],
+        [-10, 5],
+        [90, 200],
+        [-50, 300],
+        [-9, -3],
+        [30, 30.001],
+      ] as const) {
+        const n = 20000;
+        let sum = 0;
+        for (let i = 0; i < n; i++) sum += c.at(a + ((b - a) * (i + 0.5)) / n);
+        expect(c.over(a, b)).toBeCloseTo(sum / n, 4);
+      }
+    }
+  });
+
+  it('closes in on the moment as it gets shorter', () => {
+    const c = curve(keys);
+    for (const w of [1, 1e-3, 1e-6, 1e-9, 0])
+      expect(Math.abs(c.over(20 - w, 20 + w) - c.at(20))).toBeLessThan(w + 1e-7);
+  });
+
+  it('turns quick changes into one steady value', () => {
+    const c = curve(Array.from({ length: 401 }, (_, i) => ({ at: i, value: i % 2 })));
+    for (let x = 100; x < 300; x += 0.37) expect(Math.abs(c.over(x - 40, x + 40) - 0.5)).toBeLessThan(0.01);
+  });
+});
+
 describe('a tempo', () => {
   it('goes one step to each stop, and can be turned round', () => {
     const t = tempo(AGES);
@@ -112,6 +147,10 @@ describe('a tempo', () => {
       return t.agoAt(t.stepAt(2000) + 0.1) - 2000;
     };
     expect(years(0)).toBeGreaterThan(400);
+    // evenly spaced stops are run through evenly
+    expect(tempo(CENTURIES).agoAt(0.5)).toBeCloseTo(50, 0);
+    // and the last centuries get more room than their share
+    expect(far.stepAt(100)).toBeGreaterThan(0.1);
     expect(years(1)).toBeCloseTo(10, 0);
     for (let i = 0; i < 10; i++) expect(years((i + 1) / 10)).toBeLessThan(years(i / 10));
   });
@@ -127,7 +166,7 @@ describe('the clock', () => {
   it('comes back to the same moment, however far in the reader is', () => {
     for (const share of [0, 0.3, 1]) {
       const clock = new Clock({ tempo: tempo(AGES), ago: 1200 });
-      clock.lean(tempo(CENTURIES), share);
+      clock.lean([[tempo(CENTURIES), share]]);
       for (let i = 0; i < 50; i++) clock.step(0.037);
       for (let i = 0; i < 50; i++) clock.step(-0.037);
       expect(clock.ago).toBeCloseTo(1200, 4);
@@ -152,7 +191,7 @@ describe('the clock', () => {
       before = clock.ago;
       ticks++;
       // a change of tempo on the way does no harm
-      clock.lean(tempo(CENTURIES), ticks / 60);
+      clock.lean([[tempo(CENTURIES), ticks / 60]]);
     }
     expect(clock.ago).toBe(3.8e9);
     expect(ticks).toBeGreaterThan(55);

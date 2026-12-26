@@ -14,7 +14,7 @@ const CLOSEST = 1.7;
 /** A pen for a canvas. One is made for each canvas, and it is moved from drawing to drawing with `begin`. */
 export class CanvasPen implements Pen {
   readonly #to: Context;
-  readonly #dpr: number;
+  readonly dpr: number;
   inks: Inks;
   px = 1;
   #line = 1;
@@ -22,7 +22,7 @@ export class CanvasPen implements Pen {
   constructor(context: Context, inks: Inks, dpr = 1) {
     this.#to = context;
     this.inks = inks;
-    this.#dpr = dpr;
+    this.dpr = dpr;
   }
 
   /** The canvas underneath, for a drawing that needs what the pen does not have. Such a drawing cannot change pens. */
@@ -33,10 +33,10 @@ export class CanvasPen implements Pen {
   /** Put the pen where a thing is, with the thing's own units, and draw it. */
   begin(frame: Frame, draw: () => void, strength = 1): void {
     const c = this.#to;
-    const cos = Math.cos(frame.turn) * frame.px * this.#dpr;
-    const sin = Math.sin(frame.turn) * frame.px * this.#dpr;
+    const cos = Math.cos(frame.turn) * frame.px * this.dpr;
+    const sin = Math.sin(frame.turn) * frame.px * this.dpr;
     c.save();
-    c.setTransform(cos, sin, -sin, cos, frame.x * this.#dpr, frame.y * this.#dpr);
+    c.setTransform(cos, sin, -sin, cos, frame.x * this.dpr, frame.y * this.dpr);
     c.globalAlpha = strength;
     c.lineCap = 'round';
     c.lineJoin = 'round';

@@ -11,6 +11,9 @@ import { curve } from './curve.ts';
 export interface Tempo {
   /** The moments a step leads to, from the youngest to the oldest. */
   readonly stops: readonly Ago[];
+  /** The youngest moment and the oldest that it reaches. */
+  readonly first: Ago;
+  readonly last: Ago;
   /** How many steps back from the first stop a moment is. Always grows with age, so it can be turned round. */
   stepAt(ago: Ago): number;
   agoAt(step: number): Ago;
@@ -25,16 +28,19 @@ export function tempo(stops: readonly Ago[]): Tempo {
   }
   const first = stops[0]!;
   const last = stops[stops.length - 1]!;
-  // Within the first step time runs evenly, and from there on it runs by powers of ten.
-  const near = stops[1]! - first;
-  const depth = (ago: Ago): number => Math.log(ago - first + near);
+  // Between two stops time runs by powers of ten, from a little before the first. How little is read off the first
+  // three: stops at even distances are run through evenly, and the ten ages start at about a century.
+  const one = stops[1]! - first;
+  const two = (stops[2] ?? first + 2 * one) - first;
+  const start = two > 2.001 * one ? (one * one) / (two - 2 * one) : 1000 * (last - first);
+  const depth = (ago: Ago): number => Math.log1p((ago - first) / start);
   const line = curve(
     stops.map((ago, i) => ({ at: depth(ago), value: i })),
     'smooth',
     'run',
   );
   const stepAt = (ago: Ago): number => line.at(depth(clamp(ago, first, last)));
-  return { stops, stepAt, agoAt: (step) => invert(stepAt, first, last, step) };
+  return { stops, first, last, stepAt, agoAt: (step) => invert(stepAt, first, last, step) };
 }
 
 /**
@@ -44,18 +50,19 @@ export function tempo(stops: readonly Ago[]): Tempo {
 export function blend(outer: Tempo, inner: Tempo | undefined, share: number): Tempo {
   if (!inner || share <= 0) return outer;
   const u = clamp(share);
-  const young = inner.stops[0]!;
-  const old = inner.stops[inner.stops.length - 1]!;
+  const young = inner.first;
+  const old = inner.last;
   const beyond = (ago: Ago): number => {
     if (ago < young) return outer.stepAt(ago) - outer.stepAt(young);
     if (ago > old) return outer.stepAt(ago) - outer.stepAt(old);
     return 0;
   };
   const stepAt = (ago: Ago): number => (1 - u) * outer.stepAt(ago) + u * (inner.stepAt(ago) + beyond(ago));
-  const first = outer.stops[0]!;
-  const last = outer.stops[outer.stops.length - 1]!;
+  const { first, last } = outer;
   return {
     stops: u > 0.5 ? inner.stops : outer.stops,
+    first,
+    last,
     stepAt,
     agoAt: (step) => invert(stepAt, first, last, step),
   };

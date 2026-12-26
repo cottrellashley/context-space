@@ -6,6 +6,8 @@ import { blend, type Tempo } from './tempo.ts';
 const GLIDE = 0.42;
 /** Slower than this, in steps a second, a push is over. */
 const STILL = 0.004;
+/** Half the stretch of time that a picture stands for, in steps. */
+const BLUR = 0.05;
 
 type Motion =
   | { readonly kind: 'none' }
@@ -23,7 +25,7 @@ export class Clock {
   constructor(options: { tempo: Tempo; ago?: Ago }) {
     this.#outer = options.tempo;
     this.#pace = options.tempo;
-    this.#ago = this.#within(options.ago ?? options.tempo.stops[0]!);
+    this.#ago = this.#within(options.ago ?? options.tempo.first);
   }
 
   get ago(): Ago {
@@ -43,9 +45,18 @@ export class Clock {
     return this.#motion.kind === 'play';
   }
 
-  /** Take on the tempo of a thing, as far as the reader has gone in to it. The moment stays as it is. */
-  lean(inner: Tempo | undefined, share: number): void {
-    this.#pace = blend(this.#outer, inner, share);
+  /** Take on the tempo of the things the reader is close to, each as far as they have gone in to it. */
+  lean(towards: readonly (readonly [inner: Tempo, share: number])[]): void {
+    this.#pace = towards.reduce((pace, [inner, share]) => blend(pace, inner, share), this.#outer);
+  }
+
+  /** The stretch of time a picture at this moment stands for: a tenth of a step, and less where time comes to an end. */
+  get span(): readonly [younger: Ago, older: Ago] {
+    const step = this.#pace.stepAt(this.#ago);
+    const half = Math.min(BLUR, step, this.#pace.stepAt(this.#pace.last) - step);
+    return half <= 0
+      ? [this.#ago, this.#ago]
+      : [this.#pace.agoAt(step - half), this.#pace.agoAt(step + half)];
   }
 
   /** Straight to a moment. */
@@ -72,7 +83,7 @@ export class Clock {
   }
 
   /** Let time run, towards today if the speed is less than nothing. */
-  play(speed = -0.35, until: Ago = speed < 0 ? this.#outer.stops[0]! : this.#outer.stops.at(-1)!): void {
+  play(speed = -0.35, until: Ago = speed < 0 ? this.#outer.first : this.#outer.last): void {
     this.#motion = { kind: 'play', speed, until: this.#within(until) };
   }
 
@@ -126,6 +137,6 @@ export class Clock {
   }
 
   #within(ago: Ago): Ago {
-    return clamp(ago, this.#outer.stops[0]!, this.#outer.stops.at(-1)!);
+    return clamp(ago, this.#outer.first, this.#outer.last);
   }
 }
