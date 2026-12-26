@@ -41,7 +41,7 @@ Each script says at its top what to download and how to run it. `node tools/eart
 - **Coasts in deep time are today's coasts.** The model moves the outlines that land has now. The seas that once covered
   North America and Europe are not in it.
 - **A few small plates spin faster than the model is looked at.** Half of the turns are within a hundredth of a degree of the
-  model and 99 in 100 within one degree. The worst, of small pieces in the Pacific, is 12 degrees out for a few million years.
+  model and 99 in 100 within one degree. The worst is a small one, 12 degrees out for a few million years.
 - **Early climate is mostly guesses.** Heat before 540 million years ago, how much was molten, and how much land was green are
   marked `guess`. The other points name a source, which was read in part for some of them.
 - **Heat and carbon dioxide after 482 million years ago come from PhanDA**, whose data has no stated licence. Single values are
