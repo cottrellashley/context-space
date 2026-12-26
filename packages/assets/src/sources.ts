@@ -61,12 +61,6 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2024,
     url: 'https://www.cam.ac.uk/stories/earths-earliest-forest-somerset',
   },
-  'daugustino-2015': {
-    title: 'Where do trees get their mass from?',
-    by: "Tracy D'Augustino, for Michigan State University Extension",
-    year: 2015,
-    url: 'https://www.canr.msu.edu/news/where_do_trees_get_their_mass_from',
-  },
   'davies-2024': {
     title:
       "Earth's earliest forest: fossilized trees and vegetation-induced sedimentary structures from the Middle Devonian (Eifelian) Hangman Sandstone Formation, Somerset and Devon, SW England",

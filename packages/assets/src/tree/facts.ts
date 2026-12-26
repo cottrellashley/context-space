@@ -13,7 +13,7 @@ export const tree = facts({
     ],
     complexity: 0.33,
     life: { from: 3.9e8 },
-    source: ['davies-2024', 'daugustino-2015', guess('The size today is that of a tree in a park.')],
+    source: ['clark-2018', 'davies-2024', guess('The size today is that of a tree in a park.')],
   },
   values: { modern: 1 },
   changes: {
