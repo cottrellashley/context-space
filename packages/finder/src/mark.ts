@@ -1,10 +1,12 @@
 /** Longitude and latitude, in degrees. */
 export type LonLat = readonly [lon: number, lat: number];
 
-/** What something is: an event, and of those a battle. A lens chooses by the first, and a drawing by both. */
+/** What something is: an event, and of those a battle. A drawing goes by these two, and a lens by them and by the tags. */
 export interface Sort {
   readonly type: string;
   readonly kind: string;
+  /** Everything else that can be said of it in a word, such as `war` or `chemistry`. */
+  readonly tags?: readonly string[];
   /** What its size is counted in. */
   readonly in?: 'people' | 'metres';
 }
@@ -38,6 +40,8 @@ export interface Mark {
   /** The same record goes on in another mark, before this one or after it. So it does not appear or go away there. */
   readonly after?: boolean;
   readonly before?: boolean;
+  /** How long the whole record lasts, in years, where this mark is only a piece of it. */
+  readonly whole?: number;
   /** Its dates are only the first and the last that are known, so nothing happened then. */
   readonly quiet?: boolean;
   /** A few words more, such as the war that a battle was part of. */
@@ -61,14 +65,22 @@ export interface Table {
   readonly close: Float32Array;
   /** Two to a mark. Nothing is known of its size where this is 0. */
   readonly size: Float32Array;
-  readonly sort: Uint8Array;
-  /** 1: it goes on from another mark. 2: another mark goes on from it. 4: nothing happens at its first or last date. */
+  /** 0 where the mark is the whole record. */
+  readonly whole: Float32Array;
+  readonly sort: Uint16Array;
+  /**
+   * 1: it goes on from another mark. 2: another mark goes on from it. 4: nothing happens at its first or last date. 8: it
+   * is not to be shown, because the same thing is here in a better form.
+   */
   readonly joins: Uint8Array;
   readonly sorts: readonly Sort[];
   id(i: number): string;
   name(i: number): string;
   more(i: number): string;
 }
+
+/** A sheet remembers which sorts are on it as 32 bits. Where there are more sorts than that, the last bit is for the rest. */
+export const bitOf = (sort: number): number => 1 << Math.min(31, sort);
 
 /** The widest view, as a power of 2, that a mark is ever worth showing in. */
 export const most = (t: Table, i: number): number => Math.max(t.across[i * 2]!, t.across[i * 2 + 1]!);
@@ -89,7 +101,8 @@ export const blank = (
   over: new Float32Array(count),
   close: new Float32Array(count),
   size: new Float32Array(count * 2),
-  sort: new Uint8Array(count),
+  whole: new Float32Array(count),
+  sort: new Uint16Array(count),
   joins: new Uint8Array(count),
   sorts,
   id: none,
@@ -98,8 +111,35 @@ export const blank = (
   ...words,
 });
 
+/** Some of the marks of a table, as a table of their own. */
+export function part(t: Table, ids: ArrayLike<number>): Table {
+  const out = blank(ids.length, t.sorts, {
+    id: (i) => t.id(ids[i]!),
+    name: (i) => t.name(ids[i]!),
+    more: (i) => t.more(ids[i]!),
+  });
+  for (const key of [
+    'from',
+    'to',
+    'at',
+    'across',
+    'over',
+    'close',
+    'size',
+    'whole',
+    'sort',
+    'joins',
+  ] as const) {
+    const wide = t.count ? t[key].length / t.count : 1;
+    for (let i = 0; i < ids.length; i++) {
+      for (let k = 0; k < wide; k++) out[key][i * wide + k] = t[key][ids[i]! * wide + k]!;
+    }
+  }
+  return out;
+}
+
 export function tableOf(marks: readonly Mark[]): Table {
-  const word = (s: Sort): string => `${s.type} ${s.kind}`;
+  const word = (s: Sort): string => [s.type, s.kind, ...(s.tags ?? [])].join();
   const sorts = [...new Map(marks.map((m) => [word(m.sort), m.sort])).values()];
   const places = new Map(sorts.map((s, i) => [word(s), i]));
   const t = blank(marks.length, sorts, {
@@ -116,6 +156,7 @@ export function tableOf(marks: readonly Mark[]): Table {
     t.over[i] = Math.log2(m.over);
     if (m.close) t.close[i] = Math.log2(m.close);
     if (m.size) t.size.set(m.size, i * 2);
+    if (m.whole) t.whole[i] = m.whole;
     t.sort[i] = places.get(word(m.sort))!;
     t.joins[i] = (m.after ? 1 : 0) + (m.before ? 2 : 0) + (m.quiet ? 4 : 0);
   });

@@ -6,8 +6,9 @@ export const x = (lon: number, lat: number): number => Math.cos(lat * rad) * Mat
 export const y = (lon: number, lat: number): number => Math.cos(lat * rad) * Math.sin(lon * rad);
 export const z = (lat: number): number => Math.sin(lat * rad);
 
-/** The straight line between two points of the ground, as a part of the Earth's radius, for metres along it. */
-export const chord = (metres: number): number => 2 * Math.sin(Math.min(Math.PI, metres / EARTH) / 2);
+/** The straight line between two points of the ground, as a part of the ball's radius, for metres along it. */
+export const chord = (metres: number, radius = EARTH): number =>
+  2 * Math.sin(Math.min(Math.PI, metres / radius) / 2);
 
 /** Where something is, part of the way along the shortest line from one place to another. */
 export function between(

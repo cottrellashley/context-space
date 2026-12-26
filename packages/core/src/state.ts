@@ -18,6 +18,10 @@ export interface State {
   readonly picked?: string;
   /** The page that is open beside the universe. It is the name of an asset, or of a page that somebody wrote. */
   readonly page?: string;
+  /** The asset that the view goes along with, such as a person on their way through a life. */
+  readonly track?: string;
+  /** The idea that the reader is inside, in the world of the mind, and the one who held it and let them in. */
+  readonly mind?: { readonly idea: string; readonly by: string };
   readonly running: boolean;
 }
 
@@ -27,12 +31,13 @@ export type Goal = {
 };
 
 const TRAVEL = ['object', 'across', 'year', 'at'] as const;
-/** The part of a goal that takes a journey. The rest of it can be done at once. */
-export type Journey = Pick<Goal, (typeof TRAVEL)[number]>;
+/** The part of a goal that takes a journey, and whether time should run at the end of it. The rest can be done at once. */
+export type Journey = Pick<Goal, (typeof TRAVEL)[number] | 'running'>;
 
 export function journeyIn(goal: Goal): Journey | undefined {
-  const parts = TRAVEL.filter((k) => goal[k] !== undefined).map((k) => [k, goal[k]]);
-  return parts.length ? (Object.fromEntries(parts) as Journey) : undefined;
+  if (!TRAVEL.some((k) => goal[k] !== undefined)) return undefined;
+  const parts = [...TRAVEL, 'running' as const].filter((k) => goal[k] !== undefined).map((k) => [k, goal[k]]);
+  return Object.fromEntries(parts) as Journey;
 }
 
 export function changed(state: State, goal: Goal): State {

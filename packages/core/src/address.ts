@@ -14,7 +14,7 @@ export interface Address extends Goal {
 
 const short = (n: number, places: number): string => String(Number(n.toFixed(places)));
 
-export function write({ id, year, across, at, lens, page, picked, object }: Address): string {
+export function write({ id, year, across, at, lens, page, track, mind, object }: Address): string {
   const q: string[] = [];
   const add = (key: string, value: string | null | undefined): void => {
     if (value) q.push(`${key}=${encodeURIComponent(value).replaceAll('%2C', ',')}`);
@@ -24,8 +24,9 @@ export function write({ id, year, across, at, lens, page, picked, object }: Addr
   if (across) add('across', String(Number(across.toPrecision(3))));
   if (at) add('at', at.map((n) => short(n, 3)).join());
   add('lens', lens);
-  if (picked !== id) add('picked', picked);
   add('page', page);
+  add('with', track);
+  if (mind) add('mind', `${mind.idea},${mind.by}`);
   return `#${encodeURIComponent(id)}${q.length ? `?${q.join('&')}` : ''}`;
 }
 
@@ -41,7 +42,8 @@ export function read(link: string): Address | undefined {
   };
   const at = q.get('at')?.split(',').map(Number);
   const [year, across] = [number('year'), number('across')];
-  const words = { object: q.get('on'), lens: q.get('lens'), page: q.get('page'), picked: q.get('picked') };
+  const words = { object: q.get('on'), lens: q.get('lens'), page: q.get('page'), track: q.get('with') };
+  const [idea, by] = q.get('mind')?.split(',') ?? [];
   let id: string;
   try {
     id = decodeURIComponent(name);
@@ -54,5 +56,6 @@ export function read(link: string): Address | undefined {
     ...(across !== undefined && across > 0 && { across }),
     ...(at?.length === 2 && at.every(Number.isFinite) && { at: at as unknown as LonLat }),
     ...(Object.fromEntries(Object.entries(words).filter(([, v]) => v)) as Goal),
+    ...(idea && by && { mind: { idea, by } }),
   };
 }

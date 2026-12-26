@@ -211,13 +211,74 @@ describe('finding what a view needs', () => {
     expect(large).toBeLessThan(small + 9);
   });
 
-  it('looks only for the types that it is asked for', async () => {
+  it('looks only for what it is asked for, by type, by kind or by tag', async () => {
     const clock = { at: 0 };
     const finder = new Finder(() => clock.at);
     finder.add(atlasOf(t));
-    const found = await settle(finder, view({ types: ['place'], room: 1e9, across: 1e6, reach: 1e7 }), clock);
-    expect(found.length).toBeGreaterThan(3);
-    expect(new Set(found.map((f) => f.sort.kind))).toEqual(new Set(['town']));
+    for (const tags of [['place'], ['town']]) {
+      const found = await settle(finder, view({ tags, room: 1e9, across: 1e6, reach: 1e7 }), clock);
+      expect(found.length).toBeGreaterThan(3);
+      expect(new Set(found.map((f) => f.sort.kind))).toEqual(new Set(['town']));
+    }
+  });
+
+  it('knows any number of tags', async () => {
+    const words = Array.from({ length: 90 }, (_, i) => `tag-${i}`);
+    const marks = words.map(
+      (w, i): Mark => ({
+        of: w,
+        name: w,
+        sort: { type: 'thing', kind: 'thing', tags: [w, i % 2 ? 'odd' : 'even'] },
+        from: 1000,
+        to: 2000,
+        at: [10 + i / 100, 45],
+        across: 1e7,
+        over: 1e4,
+      }),
+    );
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(tableOf(marks)));
+    const ids = async (tags?: string[]) =>
+      (await settle(finder, view({ tags, room: 1e9 }), clock)).map((f) => f.id).sort();
+    expect(await ids()).toEqual([...words].sort());
+    expect(await ids(['tag-3', 'tag-77'])).toEqual(['tag-3', 'tag-77']);
+    expect(await ids(['odd'])).toHaveLength(45);
+    expect(await ids(['thing'])).toHaveLength(90);
+    expect(await ids(['nothing'])).toEqual([]);
+  });
+
+  it('leaves out what is shown in a better form', async () => {
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(t));
+    const v = view({ across: 1e6, reach: 1e7, year: 2000, stretch: 40 });
+    const [first, second] = await settle(finder, v, clock);
+    const before = finder.change(v).total;
+    finder.leave([first!.id]);
+    const found = finder.look({ ...v, held: new Set([first!.id]) });
+    expect(found.map((f) => f.id)).not.toContain(first!.id);
+    expect(found[0]!.id).toBe(second!.id);
+    expect(finder.change(v).total).toBeLessThan(before);
+  });
+
+  it('measures the ground of a smaller ball by its own size', async () => {
+    const mark = { sort: SORTS[1]!, from: 0, to: 2000, across: 1e8, over: 1e4 };
+    const marks: Mark[] = [
+      { ...mark, of: 'near', name: 'Near', at: [0, 10] },
+      { ...mark, of: 'far', name: 'Far', at: [0, 40] },
+    ];
+    const seen = async (radius: number): Promise<string[]> => {
+      const clock = { at: 0 };
+      const finder = new Finder(() => clock.at, radius);
+      finder.add(atlasOf(tableOf(marks)));
+      const v = view({ at: [0, 0], reach: 1e6, year: 1000 });
+      return (await settle(finder, v, clock)).map((f) => f.id);
+    };
+    // ten degrees are 1,112 km on the Earth, and 303 km on the Moon
+    expect(await seen(6.371e6)).toEqual(['near']);
+    expect(await seen(1.7374e6)).toEqual(['near']);
+    expect(await seen(1e6)).toEqual(['near', 'far']);
   });
 
   it('asks again for a sheet that did not come', async () => {

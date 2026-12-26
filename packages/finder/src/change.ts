@@ -66,9 +66,15 @@ export class Change {
    * Going a year further can never alter this by more than a year, whatever the changes are, because what was found from
    * the old date is found from the new one by looking one year further. So a speed that is made from it cannot jump. Each
    * change only adds to a crowd, so a great number of them slows time and never stops it.
+   *
+   * Where there is less than that in all, it is how far one has to look to have seen everything, and longer the less it is.
    */
   stretch(year: number, much = 1): number {
-    if (this.total < much) return Infinity;
+    if (!this.total) return Infinity;
+    const all = this.total * (1 - 1e-6);
+    return all < much ? (this.#around(year, all) * much) / all : this.#around(year, much);
+  }
+  #around(year: number, much: number): number {
     const within = (h: number): number => this.upTo(year + h) - this.upTo(year - h);
     let high = Math.max(1e-6, Math.abs(year) * 1e-12);
     while (within(high) < much) high *= 4;
