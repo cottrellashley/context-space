@@ -1,78 +1,62 @@
 /**
- * Makes the Earth's curves and its main moments from what was gathered by hand.
+ * Makes the curves and the moments of the Earth, the Moon and life from what was gathered by hand.
  *
  *   node tools/earth/curves.ts
  *
- * `evidence/gathered.json` has every point with its source, how sure it is, the range that others give and a note. To
- * change the Earth's climate, change it there and run this again.
+ * `evidence/gathered.json` has the Earth as a whole, and `evidence/early.json` has its birth, the Moon and life. To
+ * change one of them, change it there and run this again.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
+import {
+  ago,
+  type GatheredCurve,
+  type GatheredEvent,
+  publish,
+  publishCurves,
+  publishMoments,
+} from '../evidence.ts';
 
-type Sure = 'measured' | 'modelled' | 'guess';
-interface Gathered {
-  readonly curves: Readonly<
-    Record<
-      string,
-      {
-        readonly unit: string;
-        readonly interpolate: 'linear' | 'smooth' | 'log';
-        readonly points: readonly {
-          readonly ma: number;
-          readonly value: number;
-          readonly source: string | null;
-          readonly confidence: Sure;
-        }[];
-      }
-    >
-  >;
-  readonly events: readonly {
-    readonly id: string;
-    readonly name: string;
-    readonly begin_ma: number;
-    readonly end_ma: number;
-    readonly what: string;
-    readonly source: string | null;
-    readonly confidence: Sure;
-  }[];
+type Curves = Readonly<Record<string, GatheredCurve>>;
+interface Asset {
+  readonly curves: Curves;
+  readonly stages: readonly GatheredEvent[];
+}
+interface Basin {
+  readonly name: string;
+  readonly ma: number;
+  readonly low: number | null;
+  readonly high: number | null;
+  readonly lon: number;
+  readonly lat: number;
+  readonly diameter_km: number;
+  readonly confidence: string;
+  readonly source: string;
+  readonly place_source: string;
 }
 
-const here = new URL('evidence/gathered.json', import.meta.url);
-const out = new URL('../../packages/assets/src/earth/data/', import.meta.url);
-const gathered: Gathered = JSON.parse(readFileSync(here, 'utf8'));
-const ago = (ma: number): number => Math.round(ma * 1e6);
-const camel = (name: string): string => name.replace(/_(\w)/g, (_, letter: string) => letter.toUpperCase());
+const read = (file: string) => JSON.parse(readFileSync(new URL(`evidence/${file}`, import.meta.url), 'utf8'));
+const whole: { readonly curves: Curves; readonly events: readonly GatheredEvent[] } = read('gathered.json');
+const { earth, moon, life }: { earth: Asset; moon: Asset & { basins: readonly Basin[] }; life: Asset } =
+  read('early.json').assets;
 
-const cited = new Set<string>();
-const cite = (source: string | null): string | null => {
-  if (source) cited.add(source);
-  return source;
-};
-const write = (file: string, format: string, body: object): void => {
-  const sources = [...cited].sort();
-  cited.clear();
-  writeFileSync(new URL(file, out), `${JSON.stringify({ format, time: 'ago', sources, ...body })}\n`);
-};
+publishCurves('earth', { ...whole.curves, ...earth.curves });
+publishMoments('earth', [...whole.events, ...earth.stages]);
+publishCurves('moon', { distance: whole.curves.moon_distance!, ...moon.curves });
+publishMoments('moon', moon.stages);
+publishCurves('life', life.curves);
+publishMoments('life', life.stages);
 
-const curves = Object.fromEntries(
-  Object.entries(gathered.curves).map(([name, c]) => [
-    camel(name),
-    {
-      unit: c.unit,
-      between: c.interpolate,
-      keys: c.points.map((p) => [ago(p.ma), p.value, cite(p.source), p.confidence]).reverse(),
-    },
-  ]),
-);
-write('curves.json', 'curves@1', { curves });
-
-const moments = gathered.events.map((e) => ({
-  id: e.id,
-  name: e.name,
-  at: ago(e.begin_ma),
-  until: ago(e.end_ma),
-  say: e.what,
-  source: cite(e.source),
-  sure: e.confidence,
+publish('moon', 'basins.json', 'basins@1', (cite) => ({
+  basins: moon.basins.map((b) => ({
+    name: b.name,
+    at: ago(b.ma),
+    range: [ago(b.high ?? b.ma), ago(b.low ?? b.ma)],
+    lon: b.lon,
+    lat: b.lat,
+    km: b.diameter_km,
+    source: cite(b.source),
+    place: cite(b.place_source),
+    sure: b.confidence,
+  })),
 }));
-write('moments.json', 'moments@1', { moments });
-console.log(`${Object.keys(curves).length} curves, ${moments.length} moments`);
+console.log(`moon: ${moon.basins.length} basins`);

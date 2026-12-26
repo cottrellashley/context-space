@@ -68,3 +68,40 @@ describe('the borders of states', () => {
     for (const p of index.polities) for (const id of p.of ?? []) expect(states.get(id)?.whole, id).toBe(true);
   });
 });
+
+describe('how people lived', () => {
+  const { at, sure, regions, lines, levels, sources: named } = JSON.parse(text('ways.json'));
+  const kinds = ['foraging', 'shifting', 'farming', 'herding', 'cities'];
+  /** In how many regions a way of living had at least this level. */
+  const count = (kind: string, year: number, level: number): number =>
+    regions.filter((r: any) => Number(r[kind][at.indexOf(year)]) >= level).length;
+
+  it('has an answer for every region at every date, and says which date is a guess', () => {
+    expect(regions).toHaveLength(146);
+    for (const id of named) expect(sources[id]?.credit, id).toBeDefined();
+    expect(sure).toHaveLength(at.length);
+    for (const r of regions)
+      for (const kind of kinds) {
+        expect(r[kind], `${r.name}: ${kind}`).toHaveLength(at.length);
+        for (const level of r[kind]) expect(levels[level], `${r.name}: ${kind}`).toBeDefined();
+      }
+  });
+
+  it('counts what the study itself counted', () => {
+    expect(count('foraging', -8050, 2)).toBe(120);
+    expect(count('farming', -4050, 2)).toBe(12);
+    expect(count('farming', -50, 2)).toBe(65);
+    expect(count('shifting', -1050, 2)).toBe(75);
+    expect(count('herding', -1050, 2)).toBe(64);
+  });
+
+  it('closes every ring', () => {
+    for (const r of regions) {
+      expect(r.rings.length, r.name).toBeGreaterThan(0);
+      for (const list of r.rings) {
+        const ring = ringOf(list, lines);
+        expect(ring.at(-1), r.name).toEqual(ring[0]);
+      }
+    }
+  });
+});

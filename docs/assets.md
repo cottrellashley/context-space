@@ -171,6 +171,9 @@ from the point before. Multiply by `step` for degrees. Outer edges run countercl
 | `curves@1` | Amounts through time. `curves: { oxygen: { unit, between, keys: [[at, value, source, "measured" \| "modelled" \| "guess"]…] } }`. |
 | `borders@1` | An index: `periods: [{ from, to, file }]` and `polities: [{ id, name, region, from, to }]`. Each period is a file of `spans: [{ polity, from, to, rings }]`. A span is repeated in every period that it touches. |
 | `reach@1` | How far each state reached. `reach: { rome: [year, km2, year, km2…] }`. |
+| `moments@1` | What happened. `moments: [{ id, name, at, until, say, look?, dispute?, source, rivals?, sure, after? }]`. `say` is for the reader and `look` for whoever draws it. `rivals` are the sources of the dispute. `after: { begin, end, unit }` counts from the collision that made the Moon. |
+| `basins@1` | Great craters. `basins: [{ name, at, range: [oldest, youngest], lon, lat, km, source, place, sure }]`. |
+| `ways@1` | How people lived. `at` is a list of years, and each region has a string for `foraging`, `herding`, `shifting` fields, `farming` in fields that stay, and `cities`. The first letter of a string is for the first year. `levels` gives the share of the land that 0 to 3 stand for. For cities 0 is none, 1 is disputed and 2 is some. `rings` name shared `lines`, as in the files of `borders@1`. |
 
 ## The rules
 

@@ -199,12 +199,12 @@
    "what": "How common foraging, herding, farming and towns were in 146 regions at 10 dates from 10,000 years ago to 1850",
    "version": "2019",
    "date": "2019",
-   "licence": "CC0 data, MIT code, CC BY figures (as stated in the paper; Dataverse page not opened)",
+   "licence": "CC0 data, MIT code, CC BY figures (as stated in the paper)",
    "url": "https://doi.org/10.7910/DVN/CNCANQ",
    "size": "not verified",
    "format": "tables and region outlines",
    "usable": true,
-   "why": "Best open source for peoples without states. It records ways of living, not named cultures."
+   "why": "Best open source for peoples without states. It records ways of living, not named cultures. Used, from the first author's copy at github.com/LucasStephens/archaeoglobe, because Dataverse was closed."
   },
   {
    "name": "Historical basemaps (Ourednik)",

@@ -12,12 +12,54 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'alibert-2018': {
+    title: 'The formation of Jupiter by hybrid pebble-planetesimal accretion',
+    by: 'Y. Alibert and others, in Nature Astronomy 2, 873',
+    year: 2018,
+    url: 'https://arxiv.org/pdf/1809.05383',
+  },
+  'avdellidou-2024': {
+    title: "Dating the Solar System's giant planet orbital instability using enstatite meteorites",
+    by: 'C. Avdellidou and others, in Science',
+    year: 2024,
+    url: 'https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/science.adg8092.pdf',
+  },
+  'bahcall-2001': {
+    title: 'Solar models: current epoch and time dependences, neutrinos, and helioseismological properties',
+    by: 'J. N. Bahcall, M. H. Pinsonneault and S. Basu, in Astrophysical Journal',
+    year: 2001,
+    url: 'https://ar5iv.labs.arxiv.org/html/astro-ph/0010346',
+  },
+  'baraffe-1998': {
+    title: 'Evolutionary models for solar metallicity low-mass stars',
+    by: 'I. Baraffe and others, in Astronomy and Astrophysics',
+    year: 1998,
+    url: 'https://arxiv.org/pdf/astro-ph/9805009',
+  },
+  'barr-2016': {
+    title: "On the origin of Earth's Moon",
+    by: 'A. C. Barr, in Journal of Geophysical Research: Planets',
+    year: 2016,
+    url: 'https://arxiv.org/pdf/1608.08959',
+  },
   'batchelor-2019': {
     title: 'The configuration of Northern Hemisphere ice sheets through the Quaternary',
     by: 'C. L. Batchelor and others, in Nature Communications',
     year: 2019,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6697730',
     licence: 'CC BY 4.0',
+  },
+  'batygin-2025': {
+    title: "Determination of Jupiter's primordial physical state",
+    by: 'K. Batygin and F. C. Adams, in Nature Astronomy',
+    year: 2025,
+    url: 'https://arxiv.org/abs/2505.12652v1',
+  },
+  'belokurov-2022': {
+    title: "From dawn till disk: Milky Way's turbulent youth revealed by the APOGEE+Gaia data",
+    by: 'V. Belokurov and A. Kravtsov, in Monthly Notices of the Royal Astronomical Society',
+    year: 2022,
+    url: 'https://ar5iv.labs.arxiv.org/html/2203.04980',
   },
   'bennett-2025': {
     title: 'Cliopatria: a geospatial database of world-wide political entities from 3400BCE to 2024CE',
@@ -33,6 +75,24 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'B. Bereiter and others, in Geophysical Research Letters',
     year: 2015,
     url: 'https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2edc.txt',
+  },
+  'bland-hawthorn-2016': {
+    title: 'The Galaxy in context: structural, kinematic, and integrated properties',
+    by: 'J. Bland-Hawthorn and O. Gerhard, in Annual Review of Astronomy and Astrophysics',
+    year: 2016,
+    url: 'https://ar5iv.arxiv.org/html/1602.07702',
+  },
+  'booth-2009': {
+    title: "The history of the Solar System's debris disc: observable properties of the Kuiper belt",
+    by: 'M. Booth and others, in Monthly Notices of the Royal Astronomical Society',
+    year: 2009,
+    url: 'https://ar5iv.arxiv.org/html/0906.3755',
+  },
+  'bosman-2022': {
+    title: 'Hydrogen reionisation ends by z = 5.3',
+    by: 'S. E. I. Bosman and others, in Monthly Notices of the Royal Astronomical Society',
+    year: 2022,
+    url: 'https://arxiv.org/pdf/2108.03699',
   },
   'burgess-2015': {
     title:
@@ -61,11 +121,42 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2022,
     url: 'https://mn.uio.no/ceed/english/about/blog/2022/global-sea-level-in-deep-time.html',
   },
+  'dal-corso-2020': {
+    title: 'Extinction and dawn of the modern world in the Carnian (Late Triassic)',
+    by: 'J. Dal Corso and others, in Science Advances 6',
+    year: 2020,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7494334',
+    licence: 'CC BY 4.0',
+  },
   'daley-2018': {
     title: 'Early fossil record of Euarthropoda and the Cambrian Explosion',
     by: 'A. C. Daley and others, in PNAS',
     year: 2018,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6003487',
+  },
+  'dauphas-2025': {
+    title: 'Completion of lunar magma ocean solidification at 4.43 Ga',
+    by: 'N. Dauphas and others, in PNAS 122',
+    year: 2025,
+    url: 'https://par.nsf.gov/servlets/purl/10631666',
+  },
+  'deason-2024': {
+    title: 'Galactic archaeology with Gaia',
+    by: 'A. J. Deason and V. Belokurov, in New Astronomy Reviews',
+    year: 2024,
+    url: 'https://arxiv.org/html/2402.12443v2',
+  },
+  'desch-2023': {
+    title: 'Statistical chronometry of meteorites',
+    by: 'S. J. Desch and others, at arXiv:2212.00390',
+    year: 2023,
+    url: 'https://ar5iv.labs.arxiv.org/html/2212.00390',
+  },
+  'desch-2024': {
+    title: "The Sun's birth environment: context for meteoritics",
+    by: 'S. Desch and others, in Space Science Reviews',
+    year: 2024,
+    url: 'https://link.springer.com/article/10.1007/s11214-024-01113-x',
   },
   'dhuime-2018': {
     title:
@@ -73,6 +164,52 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'B. Dhuime, C. J. Hawkesworth, H. Delavault and P. A. Cawood, in Philosophical Transactions of the Royal Society A 376',
     year: 2018,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC6189557',
+  },
+  'djokic-2017': {
+    title: 'Earliest signs of life on land preserved in ca. 3.5 Ga hot spring deposits',
+    by: 'T. Djokic and others, in Nature Communications 8',
+    year: 2017,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5436104',
+    licence: 'CC BY 4.0',
+  },
+  'dohrmann-2017': {
+    title: 'Dating early animal evolution using phylogenomic data',
+    by: 'M. Dohrmann and G. Worheide, in Scientific Reports',
+    year: 2017,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5472626',
+  },
+  'donlon-2023': {
+    title: 'The debris of the "last major merger" is dynamically young',
+    by: 'T. Donlon and others, at arXiv:2310.09376',
+    year: 2023,
+    url: 'https://arxiv.org/pdf/2310.09376',
+  },
+  'donnan-2024': {
+    title:
+      'JWST PRIMER: a new multi-field determination of the evolving galaxy UV luminosity function at redshifts 9-15',
+    by: 'C. T. Donnan and others',
+    year: 2024,
+    url: 'https://arxiv.org/html/2403.03171v3',
+  },
+  'durbin-2026': {
+    title:
+      'Re-evaluating molecular clock maximum age calibrations revives pre-Ediacaran divergence estimates for animals',
+    by: 'O. L. Durbin and others, in Science Advances, read through the University of Oxford news page',
+    year: 2026,
+    url: 'https://www.ox.ac.uk/news/2026-09-23-new-study-suggests-animals-may-have-evolved-vastly-earlier-than-fossil-evidence',
+  },
+  'esa-2020': {
+    title:
+      'Galactic crash may have triggered Solar System formation, a news account of Ruiz-Lara and others (2020) in Nature Astronomy',
+    by: 'European Space Agency',
+    year: 2020,
+    url: 'https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_crash_may_have_triggered_Solar_System_formation',
+  },
+  'eso-2014': {
+    title: 'Revolutionary ALMA image reveals planetary genesis, eso1436',
+    by: 'European Southern Observatory',
+    year: 2014,
+    url: 'https://www.eso.org/public/news/eso1436/',
   },
   'farhat-2022': {
     title: 'The resonant tidal evolution of the Earth-Moon distance',
@@ -87,6 +224,49 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2012,
     url: 'https://arxiv.org/pdf/1204.4449',
   },
+  'fixsen-2009': {
+    title: 'The temperature of the cosmic microwave background',
+    by: 'D. J. Fixsen, in Astrophysical Journal',
+    year: 2009,
+    url: 'https://pdf.arxiv.org/pdf/0911.1955',
+  },
+  'fournier-2021': {
+    title: 'The Archean origin of oxygenic photosynthesis',
+    by: 'G. P. Fournier and others, in Proceedings of the Royal Society B, read through an account by MIT News',
+    year: 2021,
+    url: 'https://news.mit.edu/2021/photosynthesis-evolution-origins-0928',
+  },
+  'frankel-2019': {
+    title: 'The inside-out growth of the Galactic disk',
+    by: 'N. Frankel and others, in Astrophysical Journal',
+    year: 2019,
+    url: 'https://ar5iv.labs.arxiv.org/html/1909.07118',
+  },
+  'gibson-2018': {
+    title: 'Precise age of Bangiomorpha pubescens dates the origin of eukaryotic photosynthesis',
+    by: 'T. M. Gibson and others, in Geology',
+    year: 2018,
+    url: 'https://authors.library.caltech.edu/83811',
+  },
+  'gizmodo-2018': {
+    title:
+      "World's oldest fossils aren't actually fossils, new research suggests, a news account of Allwood and others (2018) in Nature",
+    by: 'G. Dvorsky, in Gizmodo',
+    year: 2018,
+    url: 'https://gizmodo.com/world-s-oldest-fossils-aren-t-actually-fossils-new-res-1829821110',
+  },
+  'griffith-2026': {
+    title: 'A hand stencil at Liang Metanduno, Sulawesi, a news account of a paper in Nature',
+    by: 'EurekAlert',
+    year: 2026,
+    url: 'https://www.eurekalert.org/news-releases/1112900',
+  },
+  'gudel-2007': {
+    title: 'The Sun in time: activity and environment',
+    by: 'M. Gudel, in Living Reviews in Solar Physics',
+    year: 2007,
+    url: 'https://ar5iv.arxiv.org/html/0712.1763',
+  },
   'gumsley-2017': {
     title: 'Timing and tempo of the Great Oxidation Event',
     by: 'A. P. Gumsley and others, in PNAS',
@@ -99,11 +279,24 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1987,
     url: 'https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/miller2005/miller2005-haq87.txt',
   },
+  'haug-2017': {
+    title: 'The presumed oldest flying insect: more likely a myriapod?',
+    by: 'C. Haug and J. T. Haug, in PeerJ 5, e3402',
+    year: 2017,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5452959',
+  },
   'hoffman-2017': {
     title: 'Snowball Earth climate dynamics and Cryogenian geology-geobiology',
     by: 'P. F. Hoffman and others, in Science Advances',
     year: 2017,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351',
+  },
+  'huang-2018': {
+    title:
+      'The Disk Substructures at High Angular Resolution Project (DSHARP): II. Characteristics of annular substructures',
+    by: 'J. Huang and others',
+    year: 2018,
+    url: 'https://ar5iv.labs.arxiv.org/html/1812.04041',
   },
   'ics-2026': {
     title: 'International Chronostratigraphic Chart, v2026/06',
@@ -117,6 +310,24 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'E. J. Judd and others, in Science',
     year: 2024,
     url: 'https://github.com/EJJudd/PhanDA',
+  },
+  'kegerreis-2022': {
+    title: 'Immediate origin of the Moon as a post-impact satellite',
+    by: 'J. A. Kegerreis and others, in Astrophysical Journal Letters 937, L40',
+    year: 2022,
+    url: 'https://arxiv.org/pdf/2210.01814',
+  },
+  'kenyon-2016': {
+    title: 'Rocky planet formation: quick and neat',
+    by: 'S. J. Kenyon and others, in Astrophysical Journal',
+    year: 2016,
+    url: 'https://ar5iv.arxiv.org/html/1608.05410',
+  },
+  'klessen-2023': {
+    title: 'The first stars: formation, properties, and impact',
+    by: 'R. S. Klessen and S. C. O. Glover, in Annual Review of Astronomy and Astrophysics',
+    year: 2023,
+    url: 'https://ar5iv.labs.arxiv.org/html/2303.12500',
   },
   'kocsis-2023': {
     title: 'PaleoMAP PaleoCoastlines, v7.3',
@@ -137,11 +348,29 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2021,
     url: 'https://doi.org/10.3390/life11111142',
   },
+  'korenaga-2023': {
+    title: "Rapid solidification of Earth's magma ocean limits early lunar recession",
+    by: 'J. Korenaga, in Icarus',
+    year: 2023,
+    url: 'https://arxiv.org/pdf/2304.04866',
+  },
   'krissansen-totton-2018': {
     title: 'Constraining the climate and ocean pH of the early Earth with a geological carbon cycle model',
     by: 'J. Krissansen-Totton, G. Arney and D. C. Catling, in PNAS',
     year: 2018,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5910859',
+  },
+  'kruijer-2017': {
+    title: 'Age of Jupiter inferred from the distinct genetics and formation times of meteorites',
+    by: 'T. S. Kruijer and others, in PNAS 114, 6712',
+    year: 2017,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263',
+  },
+  'kuhn-2024': {
+    title: 'JWST reveals a surprisingly high fraction of galaxies being spiral-like at 0.5 <= z <= 4',
+    by: 'V. Kuhn and others, in Astrophysical Journal Letters 968, L15',
+    year: 2024,
+    url: 'https://ar5iv.labs.arxiv.org/html/2312.12389',
   },
   'lambeck-2014': {
     title: 'Sea level and global ice volumes from the Last Glacial Maximum to the Holocene',
@@ -149,11 +378,75 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2014,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469',
   },
+  'lammer-2021': {
+    title: 'Formation of Venus, Earth and Mars: constrained by isotopes',
+    by: 'H. Lammer and others, in Space Science Reviews',
+    year: 2021,
+    url: 'https://arxiv.org/pdf/2102.06173',
+  },
+  'liu-2022': {
+    title: 'Early Solar System instability triggered by dispersal of the gaseous disk',
+    by: 'B. Liu, S. N. Raymond and S. A. Jacobson, in Nature 604',
+    year: 2022,
+    url: 'https://web3.arxiv.org/pdf/2205.02026',
+  },
+  'long-2025': {
+    title: 'Earliest amniote tracks recalibrate the timeline of tetrapod evolution',
+    by: 'J. A. Long and others, in Nature 641',
+    year: 2025,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12119326/',
+    licence: 'CC BY 4.0',
+  },
+  'lund-2019': {
+    title:
+      "Jupiter's unknown journey revealed, a news account of Pirani and others (2019) in Astronomy and Astrophysics",
+    by: 'Lund University',
+    year: 2019,
+    url: 'https://www.lunduniversity.lu.se/article/jupiters-unknown-journey-revealed',
+  },
+  'lunine-2009': {
+    title: 'Dynamical models of terrestrial planet formation',
+    by: 'J. I. Lunine and others, at arXiv:0906.4369',
+    year: 2009,
+    url: 'https://ar5iv.labs.arxiv.org/html/0906.4369',
+  },
   'lyons-2021': {
     title: "Oxygenation, life, and the planetary system during Earth's middle history",
     by: 'T. W. Lyons and others, in Astrobiology',
     year: 2021,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8403206',
+  },
+  'madau-2014': {
+    title: 'Cosmic star-formation history',
+    by: 'P. Madau and M. Dickinson, in Annual Review of Astronomy and Astrophysics 52, 415',
+    year: 2014,
+    url: 'https://ned.ipac.caltech.edu/level5/March14/Madau/Madau5.html',
+  },
+  'madau-2017': {
+    title: 'Radiation backgrounds at cosmic dawn: X-rays from compact binaries',
+    by: 'P. Madau and T. Fragos, in Astrophysical Journal',
+    year: 2017,
+    url: 'https://arxiv.org/pdf/1606.07887',
+  },
+  'marchi-2014': {
+    title: "Widespread mixing and burial of Earth's Hadean crust by asteroid impacts",
+    by: 'S. Marchi and others, in Nature 511',
+    year: 2014,
+    url: 'https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/papers/P163.pdf',
+  },
+  'maurice-2020': {
+    title: 'A long-lived magma ocean on a young Moon',
+    by: 'M. Maurice and others, in Science Advances',
+    year: 2020,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7351470',
+    licence: 'CC BY 4.0',
+  },
+  'miao-2024': {
+    title: '1.63-billion-year-old multicellular eukaryotes from the Chuanlinggou Formation in North China',
+    by: 'L. Miao and others, in Science Advances',
+    year: 2024,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10807817/',
+    licence: 'CC BY 4.0',
   },
   'mills-2023': {
     title: 'Evolution of atmospheric O2 through the Phanerozoic, revisited',
@@ -168,11 +461,60 @@ export const sources: Readonly<Record<string, Source>> = {
     url: 'https://github.com/bjwmills/SCION',
     licence: 'Apache-2.0',
   },
+  'mirabal-2026': {
+    title: 'A two-stage settling of the Milky Way disk revealed by precise ChronoGal ages',
+    by: 'D. Mirabal and others, at arXiv:2610.03164',
+    year: 2026,
+    url: 'https://arxiv.org/pdf/2610.03164',
+  },
+  'mojzsis-2019': {
+    title: 'Onset of giant planet migration before 4480 million years ago',
+    by: 'S. J. Mojzsis and others, in Astrophysical Journal 881, 44',
+    year: 2019,
+    url: 'https://arxiv.org/pdf/1903.08825',
+  },
+  'moody-2024': {
+    title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
+    by: 'E. R. R. Moody and others, in Nature Ecology and Evolution 8',
+    year: 2024,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11383801/',
+    licence: 'CC BY 4.0',
+  },
+  'morbidelli-2012': {
+    title: 'A sawtooth-like timeline for the first billion years of lunar bombardment',
+    by: 'A. Morbidelli and others, in Earth and Planetary Science Letters',
+    year: 2012,
+    url: 'https://arxiv.org/pdf/1208.4624',
+  },
+  'morbidelli-2018': {
+    title: 'The timeline of the lunar bombardment: revisited',
+    by: 'A. Morbidelli and others, in Icarus 305, 262-276',
+    year: 2018,
+    url: 'https://arxiv.org/pdf/1801.03756',
+  },
   'morris-2018': {
     title: 'The timescale of early land plant evolution',
     by: 'J. L. Morris and others, in PNAS',
     year: 2018,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/5877938',
+  },
+  'naidu-2025': {
+    title: 'A cosmic miracle: a remarkably luminous galaxy at z = 14.44',
+    by: 'R. P. Naidu and others',
+    year: 2025,
+    url: 'https://arxiv.org/abs/2505.11263v2',
+  },
+  'nasa-planets': {
+    title: 'Planetary fact sheet (metric)',
+    by: 'NASA Space Science Data Coordinated Archive',
+    year: 2026,
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html',
+  },
+  'natgeo-2018': {
+    title: 'Dickinsonia as an animal, a news account of Bobrovskiy and others (2018) in Science',
+    by: 'National Geographic',
+    year: 2018,
+    url: 'https://www.nationalgeographic.com/science/2018/09/news-ediacaran-ancient-life-fossil-dickinsonia/',
   },
   'natural-earth': {
     title: 'Natural Earth, version 5',
@@ -181,17 +523,107 @@ export const sources: Readonly<Record<string, Source>> = {
     url: 'https://www.naturalearthdata.com',
     licence: 'public domain',
   },
+  'needham-2017': {
+    title: 'Lunar volcanism produced a transient atmosphere around the ancient Moon',
+    by: 'D. H. Needham and D. A. Kring, in Earth and Planetary Science Letters 478',
+    year: 2017,
+    url: 'https://core.ac.uk/download/304594013.pdf',
+  },
+  'nepal-2024': {
+    title:
+      'Discovery of the local counterpart of disc galaxies at z > 4: the oldest thin disc of the Milky Way using Gaia-RVS',
+    by: 'S. Nepal and others, in Astronomy and Astrophysics 688, A167',
+    year: 2024,
+    url: 'https://web3.arxiv.org/abs/2402.00561',
+  },
+  'nepal-2024b': {
+    title: 'Insights from super-metal-rich stars: is the Milky Way bar young?',
+    by: 'S. Nepal and others, in Astronomy and Astrophysics',
+    year: 2024,
+    url: 'https://web3.arxiv.org/abs/2311.16993',
+  },
+  'nesvorny-2011': {
+    title: "Young Solar System's fifth giant planet?",
+    by: 'D. Nesvorny, in Astrophysical Journal Letters',
+    year: 2011,
+    url: 'https://arxiv.org/pdf/1109.2949',
+  },
+  'nesvorny-2018': {
+    title: 'Dynamical evolution of the early Solar System',
+    by: 'D. Nesvorny, in Annual Review of Astronomy and Astrophysics 56, 137',
+    year: 2018,
+    url: 'https://ar5iv.labs.arxiv.org/html/1807.06647',
+  },
+  'nesvorny-2018b': {
+    title:
+      'Evidence for very early migration of the Solar System planets from the Patroclus-Menoetius binary Jupiter Trojan',
+    by: 'D. Nesvorny and others, in Nature Astronomy 2, 878',
+    year: 2018,
+    url: 'https://ar5iv.labs.arxiv.org/html/1809.04007',
+  },
+  'nesvorny-2023': {
+    title:
+      'Early bombardment of the Moon: connecting the lunar crater record to the terrestrial planet formation',
+    by: 'D. Nesvorny and others, in Icarus',
+    year: 2023,
+    url: 'https://arxiv.org/pdf/2303.17736',
+  },
+  'neukum-2001': {
+    title: 'Lunar chronology, with its numbers as Nesvorny and others (2023) give them',
+    by: 'G. Neukum and others',
+    year: 2001,
+    url: 'https://arxiv.org/pdf/2303.17736',
+  },
+  'neumann-2015': {
+    title: 'Lunar impact basins revealed by Gravity Recovery and Interior Laboratory measurements',
+    by: 'G. A. Neumann and others, in Science Advances',
+    year: 2015,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4646831',
+  },
+  'nhm-2022': {
+    title:
+      'Earliest known mammal is identified using fossil tooth records, a news account of Cabreira and others (2022) in Journal of Anatomy',
+    by: 'Natural History Museum, London',
+    year: 2022,
+    url: 'https://www.nhm.ac.uk/press-office/press-releases/earliest-known-mammal-is-identified-using-fossil-tooth-records.html',
+  },
+  'nhm-2025': {
+    title:
+      'New early bird species revealed by fossils unearthed in China, a news account of a paper in Nature',
+    by: 'Natural History Museum, London',
+    year: 2025,
+    url: 'https://www.nhm.ac.uk/discover/news/2025/february/new-early-bird-species-revealed-fossils-unearthed-china.html',
+  },
+  'nimmo-2024': {
+    title: 'Tidally driven remelting around 4.35 billion years ago indicates the Moon is old',
+    by: 'F. Nimmo, T. Kleine and A. Morbidelli, in Nature 636',
+    year: 2024,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/',
+    licence: 'CC BY 4.0',
+  },
   'noaa-2026': {
     title: 'Trends in atmospheric carbon dioxide, global monthly mean',
     by: 'NOAA Global Monitoring Laboratory',
     year: 2026,
     url: 'https://gml.noaa.gov/ccgg/trends/global.html',
   },
+  'nutman-2016': {
+    title: 'Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures',
+    by: 'A. P. Nutman and others, in Nature 537',
+    year: 2016,
+    url: 'https://core.ac.uk/download/81226506.pdf',
+  },
   'odea-2016': {
     title: 'Formation of the Isthmus of Panama',
     by: "A. O'Dea and others, in Science Advances",
     year: 2016,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4988774',
+  },
+  'omran-2020': {
+    title: 'A constructive way to think about different hydrothermal environments for the origins of life',
+    by: 'A. Omran and M. Pasek, in Life 10, 36',
+    year: 2020,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC7235985',
   },
   'openstax-history-1': {
     title: 'World History, Volume 1, section 2.3',
@@ -213,11 +645,42 @@ export const sources: Readonly<Record<string, Source>> = {
     url: 'https://ourworldindata.org/global-land-for-agriculture',
     licence: 'CC BY 4.0',
   },
+  'payne-2009': {
+    title:
+      'Two-phase increase in the maximum size of life over 3.5 billion years reflects biological innovation and environmental opportunity',
+    by: 'J. L. Payne and others, in PNAS',
+    year: 2009,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC2607246',
+  },
+  'payne-2011': {
+    title: 'The evolutionary consequences of oxygenic photosynthesis: a body size perspective',
+    by: 'J. L. Payne and others, in Photosynthesis Research',
+    year: 2011,
+    url: 'https://boyerlab.utk.edu/reprints/2010_PayneEtAl_PhotosynthRes_BSoxygen.pdf',
+  },
   'pearce-2018': {
     title: 'Constraining the time interval for the origin of life on Earth',
     by: 'B. K. D. Pearce and others, in Astrobiology',
     year: 2018,
     url: 'https://arxiv.org/pdf/1808.09460',
+  },
+  'planck-2020': {
+    title: 'Planck 2018 results. VI. Cosmological parameters',
+    by: 'Planck Collaboration, in Astronomy and Astrophysics 641, A6',
+    year: 2020,
+    url: 'https://arxiv.org/pdf/1807.06209',
+  },
+  'raymond-2020': {
+    title: 'Origin and dynamical evolution of the asteroid belt',
+    by: 'S. N. Raymond and D. Nesvorny, at arXiv:2012.07932',
+    year: 2020,
+    url: 'https://ar5iv.arxiv.org/html/2012.07932',
+  },
+  'raymond-2024': {
+    title: 'The Solar System: structural overview, origins and evolution',
+    by: 'S. N. Raymond, at arXiv:2404.14982',
+    year: 2024,
+    url: 'https://arxiv.org/pdf/2404.14982',
   },
   'richter-2017': {
     title:
@@ -226,12 +689,68 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2017,
     url: 'https://openresearch-repository.anu.edu.au/handle/1885/138054',
   },
+  'rusta-2024': {
+    title: 'Linking high-z and low-z: are we observing the progenitors of the Milky Way with JWST?',
+    by: 'E. Rusta and others',
+    year: 2024,
+    url: 'https://arxiv.org/pdf/2407.06255',
+  },
+  'salmon-2012': {
+    title: 'Lunar accretion from a Roche-interior fluid disk',
+    by: 'J. Salmon and R. M. Canup, in Astrophysical Journal',
+    year: 2012,
+    url: 'https://arxiv.org/pdf/1210.0932',
+  },
+  'salomo-2017': {
+    title: 'The emergence of earliest angiosperms may be earlier than fossil evidence indicates',
+    by: 'K. Salomo and others, in Systematic Botany 42',
+    year: 2017,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5792071',
+  },
+  'sanders-2024': {
+    title:
+      "The epoch of the Milky Way's bar formation: dynamical modelling of Mira variables in the nuclear stellar disc",
+    by: 'J. L. Sanders and others, in Monthly Notices of the Royal Astronomical Society 530, 2972',
+    year: 2024,
+    url: 'https://ar5iv.labs.arxiv.org/html/2311.00035',
+  },
+  'schonbachler-2025': {
+    title:
+      'Initial conditions of planet formation: time constraints from small bodies and the lifetime of reservoirs in the solar protoplanetary disk',
+    by: 'M. Schonbachler and others, in Space Science Reviews',
+    year: 2025,
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12534327/',
+  },
+  'schroder-2008': {
+    title: 'Distant future of the Sun and Earth revisited',
+    by: 'K.-P. Schroder and R. C. Smith, in Monthly Notices of the Royal Astronomical Society 386, 155',
+    year: 2008,
+    url: 'https://ar5iv.arxiv.org/html/0801.4031',
+  },
   'scotese-2021': {
     title: 'Phanerozoic paleotemperatures, as the temperature curve kept with the SCION model',
     by: 'C. R. Scotese and others',
     year: 2021,
     url: 'https://github.com/bjwmills/SCION/tree/main/data',
     licence: 'Apache-2.0',
+  },
+  'segura-2026': {
+    title: 'Setting the stage: the early history of the Solar System',
+    by: 'A. Segura and others, at arXiv:2607.27543',
+    year: 2026,
+    url: 'https://arxiv.org/pdf/2607.27543',
+  },
+  'sepkoski-2002': {
+    title: 'A compendium of fossil marine animal genera',
+    by: 'J. J. Sepkoski, in Bulletins of American Paleontology 363, read as the package sepkoski by L. A. Jones',
+    year: 2002,
+    url: 'https://github.com/palaeoverse/sepkoski',
+  },
+  'snaith-2015': {
+    title: 'Reconstructing the star formation history of the Milky Way disc(s) from chemical abundances',
+    by: 'O. Snaith and others, in Astronomy and Astrophysics',
+    year: 2015,
+    url: 'https://arxiv.org/pdf/1410.3829',
   },
   'sperling-2022': {
     title: 'Breathless through time',
@@ -258,16 +777,82 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2020,
     url: 'https://eprints.whiterose.ac.uk/id/eprint/157363',
   },
+  'stephens-2019': {
+    title: 'Archaeological assessment reveals Earth’s early transformation through land use',
+    by: 'L. Stephens and others, in Science 365',
+    year: 2019,
+    url: 'https://doi.org/10.1126/science.aax1192',
+    licence: 'CC0',
+    credit:
+      'How people lived from ArchaeoGLOBE, by 255 archaeologists. It is their judgement of whole regions, and not a survey.',
+  },
+  'stevens-2013': {
+    title: 'Palaeontological evidence for an Oligocene divergence between Old World monkeys and apes',
+    by: 'N. J. Stevens and others, in Nature',
+    year: 2013,
+    url: 'https://people.ohio.edu/oconnorp/PDFs/Stevens%20et%20al%202013%20Paleontological%20evidence%20for%20an%20Oligocene%20divergence.pdf',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
     year: 2015,
+  },
+  'su-2025': {
+    title: "South Pole-Aitken massive impact 4.25 billion years ago revealed by Chang'e-6 samples",
+    by: 'B. Su and others, in National Science Review',
+    year: 2025,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC12086667/',
+    licence: 'CC BY 4.0',
+  },
+  'sues-2016': {
+    title: 'Dating the origin of dinosaurs',
+    by: 'H.-D. Sues, in PNAS 113, 480-481',
+    year: 2016,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4725533',
+  },
+  'tan-2024': {
+    title: 'Resolved mass assembly and star formation in Milky Way progenitors since z = 5 from JWST/CANUCS',
+    by: 'V. Y. Y. Tan and others',
+    year: 2024,
+    url: 'https://arxiv.org/html/2412.07829v2',
   },
   'tierney-2020': {
     title: 'Glacial cooling and climate sensitivity revisited',
     by: 'J. E. Tierney and others, in Nature 584',
     year: 2020,
     url: 'https://doi.org/10.1038/s41586-020-2617-x',
+  },
+  'tsujimoto-2026': {
+    title:
+      "Solar twins in Gaia DR3 GSP-Spec II. Age distribution and its implications for the Sun's migration",
+    by: 'T. Tsujimoto and others, in Astronomy and Astrophysics',
+    year: 2026,
+    url: 'https://arxiv.org/html/2603.11155v1',
+  },
+  'tsukui-2025': {
+    title: 'The emergence of galactic thin and thick discs across cosmic history',
+    by: 'T. Tsukui and others, in Monthly Notices of the Royal Astronomical Society',
+    year: 2025,
+    url: 'https://arxiv.org/html/2409.15909v2',
+  },
+  'umeda-2025': {
+    title:
+      'Probing the cosmic reionization history with JWST: Gunn-Peterson and Lyman-alpha damping wing absorption at 4.5 < z < 13',
+    by: 'H. Umeda and others',
+    year: 2025,
+    url: 'https://arxiv.org/pdf/2504.04683',
+  },
+  'uw-2023': {
+    title: 'Grassy habitats in early Miocene Africa, a news account of two papers in Science',
+    by: 'University of Washington News',
+    year: 2023,
+    url: 'https://www.washington.edu/news/2023/04/13/grassy-habitat-africa/',
+  },
+  'valentine-1994': {
+    title: 'Morphological complexity increase in metazoans',
+    by: 'J. W. Valentine, A. G. Collins and C. P. Meyer, in Paleobiology 20, 131-142',
+    year: 1994,
+    url: 'https://cambridge.org/core/journals/paleobiology/article/morphological-complexity-increase-in-metazoans/9EE2E02A3B9E1C72A78B21A9B8A92BB0',
   },
   'van-der-meer-2022': {
     title:
@@ -276,6 +861,24 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2022,
     url: 'https://doi.org/10.1016/j.gr.2022.07.014',
     licence: 'CC BY 4.0',
+  },
+  'van-dokkum-2013': {
+    title: 'The assembly of Milky Way-like galaxies since z ~ 2.5',
+    by: 'P. G. van Dokkum and others, in Astrophysical Journal Letters',
+    year: 2013,
+    url: 'https://ar5iv.arxiv.org/html/1304.2391',
+  },
+  'walsh-2019': {
+    title: 'Planetesimals to terrestrial planets: collisional evolution amidst a dissipating gas disk',
+    by: 'K. J. Walsh and H. F. Levison, in Icarus',
+    year: 2019,
+    url: 'https://ar5iv.arxiv.org/html/1908.00897',
+  },
+  'weiss-2021': {
+    title: 'History of the solar nebula from meteorite paleomagnetism',
+    by: 'B. P. Weiss, X.-N. Bai and R. R. Fu, in Science Advances 7',
+    year: 2021,
+    url: 'https://arxiv.org/abs/2103.02011v1',
   },
   'wikipedia-craton': {
     title: 'Craton',
@@ -288,6 +891,30 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Wikipedia',
     year: 2026,
     url: 'https://en.wikipedia.org/wiki/Ediacaran_biota',
+  },
+  'wikipedia-general-sherman': {
+    title: 'General Sherman (tree)',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/General_Sherman_(tree)',
+  },
+  'wikipedia-haikouichthys': {
+    title: 'Haikouichthys',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Haikouichthys',
+  },
+  'wikipedia-lunar-magma-ocean': {
+    title: 'Lunar magma ocean',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Lunar_magma_ocean',
+  },
+  'wikipedia-lunar-mare': {
+    title: 'Lunar mare',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Lunar_mare',
   },
   'wikipedia-pangaea': {
     title: 'Pangaea',
@@ -327,10 +954,35 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2023,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10638303',
   },
+  'wuchterl-2001': {
+    title:
+      'The first million years of the Sun: a calculation of formation and early evolution of a solar-mass star',
+    by: 'G. Wuchterl and R. S. Klessen, in Astrophysical Journal Letters',
+    year: 2001,
+    url: 'https://arxiv.org/pdf/astro-ph/0109051',
+  },
+  'xiang-2022': {
+    title: "A time-resolved picture of our Milky Way's early formation history",
+    by: 'M. Xiang and H.-W. Rix, in Nature 603, 599',
+    year: 2022,
+    url: 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8942851/',
+  },
+  'xiang-2025': {
+    title: "The formation and survival of the Milky Way's oldest stellar disk",
+    by: 'M. Xiang and others, in Nature Astronomy',
+    year: 2025,
+    url: 'https://arxiv.org/html/2410.09705v1',
+  },
   'zahnle-2007': {
     title: 'Emergence of a habitable planet',
     by: 'K. Zahnle and others, in Space Science Reviews',
     year: 2007,
     url: 'https://sseh.uchicago.edu/doc/Zahnle2007.pdf',
+  },
+  'zellner-2017': {
+    title: 'Cataclysm no more: new views on the timing and delivery of lunar impactors',
+    by: 'N. E. B. Zellner, in Origins of Life and Evolution of Biospheres',
+    year: 2017,
+    url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5602003',
   },
 };
