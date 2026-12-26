@@ -11,6 +11,7 @@ import {
   readOutlines,
   readPlates,
 } from '@hkp/engine';
+import { type Lights, readLights } from './people.ts';
 
 /** The land and the plates it rides on, with fewer corners to draw the smaller it is. */
 export interface Land extends Plates {
@@ -44,7 +45,7 @@ export const today = file(new URL('./data/today.json', import.meta.url).href, (r
     const even = some.evenly(0.012);
     for (let ring = 0; ring < even.count; ring++) {
       // round a small glacier there would be nothing but strokes
-      if (even.caps[ring * 4 + 3]! < 0.03) continue;
+      if (even.caps[ring * 4 + 3]! < 0.05) continue;
       for (let i = even.starts[ring]! * 3; i < even.starts[ring + 1]! * 3; i += 3) {
         feet.push(even.points[i]!, even.points[i + 1]!, even.points[i + 2]!);
       }
@@ -89,6 +90,12 @@ export const sheets = file(
 export const shelves = file(
   new URL('./more/shelf.json', import.meta.url).href,
   (raw): Depths => readDepths(raw),
+);
+
+/** The larger towns of today, for their lights. */
+export const lights = file(
+  new URL('./more/lights.json', import.meta.url).href,
+  (raw): Lights => readLights(raw),
 );
 
 /** Today's coasts with the plates they stand on. Both have to have arrived. */

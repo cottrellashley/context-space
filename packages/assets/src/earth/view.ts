@@ -1,5 +1,6 @@
 import type { View } from '@hkp/engine';
-import type { amounts, deserts, land, sheets, shelves, today } from './data.ts';
+import type { borders } from './borders.ts';
+import type { amounts, deserts, land, lights, sheets, shelves, today } from './data.ts';
 import type { EarthValues } from './facts.ts';
 import type { Held } from './pose.ts';
 
@@ -12,6 +13,8 @@ export interface EarthData {
   readonly deserts: typeof deserts;
   readonly sheets: typeof sheets;
   readonly shelves: typeof shelves;
+  readonly lights: typeof lights;
+  readonly borders: typeof borders;
 }
 
 export type EarthView = View<EarthValues, Held, EarthData>;

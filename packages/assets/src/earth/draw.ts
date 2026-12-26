@@ -1,9 +1,11 @@
 import { clamp, ease, Globe, mix, type Pen } from '@hkp/engine';
 import { drawAir } from './air.ts';
 import { Amounts } from './amounts.ts';
+import { drawBorders } from './borders.ts';
 import { coloursOf } from './colours.ts';
-import { crescent } from './edge.ts';
+import { crescent, onGlobe } from './edge.ts';
 import { Ground } from './ground.ts';
+import { drawCities, drawLights } from './people.ts';
 import { pose } from './pose.ts';
 import { AT, Strike } from './strike.ts';
 import { drawTone } from './tone.ts';
@@ -57,9 +59,15 @@ export function draw(pen: Pen, view: EarthView): void {
 
 /** The ground, and the tone that is engraved over it. */
 function drawBall(pen: Pen, view: EarthView): void {
-  const { now, seconds } = view;
+  const { now, seconds, ago, data } = view;
   ground.draw(pen, view, amounts, coloursOf(pen.inks));
+  if (data.borders && data.today) {
+    const { borders, today } = data;
+    onGlobe(pen, globe, () => drawBorders(pen, globe, borders, today, ago));
+  }
   const molten = now.molten * (now.strike < 1 ? ease(now.strike, 0.5, 0.95) : 1);
   drawTone(pen, globe, molten, seconds);
   if (now.strike > 0 && now.strike < 1) strike.drawSplash(pen, globe, now.strike);
+  if (data.lights) drawLights(pen, globe, data.lights, ago);
+  drawCities(pen, globe, ago, ease(ago, 226, 126));
 }

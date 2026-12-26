@@ -25,31 +25,40 @@ export function drawWaterlines(pen: Pen, shores: readonly Cut[], sea: string, su
 
 /** The lakes of today. Those of the north were dug by the ice, and come out from under it. */
 export class Lakes {
-  readonly #cut: Cut;
   readonly #globe: Globe;
+  readonly #all: Cut;
+  /** Those that are large enough on the page to have a shore in ink. */
+  readonly #large: Cut;
 
   constructor(globe: Globe) {
     this.#globe = globe;
-    this.#cut = new Cut(globe);
+    this.#all = new Cut(globe);
+    this.#large = new Cut(globe);
   }
 
   draw(pen: Pen, lakes: Detail, ago: number, sea: string): void {
     if (ago > 4e6) return;
-    const cut = this.#cut.clear();
-    const radius = pen.px * this.#globe.size;
-    const level = lakes.at(0.8 / radius);
+    const all = this.#all.clear();
+    const large = this.#large.clear();
+    const { eye, size } = this.#globe;
+    const radius = pen.px * size;
+    const level = lakes.at(0.5 / radius);
     const origin = lakes.originOf(level);
     for (let i = 0; i < level.count; i++) {
+      // a lake of two pixels is a speck, and a hundred of them are dirt
+      const wide = level.caps[i * 4 + 3]! * radius;
+      const seen = partLog(wide, 2, 4);
+      if (seen <= 0) continue;
       const north = level.caps[i * 4 + 2]! > 0.62;
       const late = 1 + 0.4 * chance(origin[i]!);
       const much = north
         ? 1 - ease(ago, 7e3 * late, 1.2e4 * late)
         : 1 - ease(ago, 1.6e6 * late, 2.8e6 * late);
-      cut.add(level, this.#globe.eye, i, i + 1, much);
+      all.add(level, eye, i, i + 1, much * seen);
+      if (wide > 7) large.add(level, eye, i, i + 1, much * partLog(wide, 7, 11));
     }
-    // a shore of its own is for a globe that is large enough, because round a lake of three pixels it would be nothing but ink
-    const line = 0.75 * coastline(pen.px) * partLog(pen.px, 420, 900);
-    if (line > 0) cut.each((part) => pen.fill(part), line / 2, 0.4 * line);
-    cut.each((part) => pen.fill(part, sea), -line / 2);
+    const line = 0.75 * coastline(pen.px);
+    large.each((part) => pen.fill(part), line / 2, 0.4 * line);
+    all.each((part) => pen.fill(part, sea), -line / 2);
   }
 }
