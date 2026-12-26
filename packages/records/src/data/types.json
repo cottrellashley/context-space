@@ -9,6 +9,8 @@
  "idea": {"drawn": true},
  "work": {"drawn": true},
  "eruption": {"face": "italic", "rank": 13, "touch": "visit"},
+ "landform": {"face": "caps", "rank": 12, "touch": "visit"},
+ "landing": {"face": "italic", "rank": 13, "touch": "visit"},
  "galaxy": {"drawn": true},
  "system": {"drawn": true},
  "star": {"drawn": true},
