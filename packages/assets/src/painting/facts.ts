@@ -3,7 +3,7 @@ import { facts, fromYear, guess } from '@hkp/engine';
 export const painting = facts({
   id: 'painting',
   name: 'a painting in a frame',
-  say: 'Colour on a flat board, made to be looked into as if through a window.',
+  say: 'Colour on a flat board, made to be looked into like an open window on another place.',
   realm: 'mind',
   place: {
     size: 0.8,
