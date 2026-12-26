@@ -128,7 +128,11 @@ export class Globe {
     const way = by < 0 ? -1 : 1;
     let left = Math.abs(by);
     let at = from - Math.floor(from / (2 * Math.PI)) * 2 * Math.PI;
-    if (way < 0 && at === 0) at = 2 * Math.PI;
+    if (way < 0 && at === 0) {
+      at = 2 * Math.PI;
+      // from the foot of the right side back to the foot of the left one
+      if (k < 1) this.#side(to, false, -HALF, wide);
+    }
     while (left > 1e-12) {
       const right = way > 0 ? at < Math.PI : at <= Math.PI;
       const end = way > 0 ? (right ? Math.PI : 2 * Math.PI) : right ? 0 : Math.PI;
@@ -160,7 +164,7 @@ export class Globe {
     const { round: k, size } = this;
     if (k >= 1) {
       to.moveTo(size, 0);
-      to.arc(0, 0, size, 0, 2 * Math.PI);
+      to.arc(0, 0, size, 0, -2 * Math.PI, true);
     } else {
       const wide = k < FLAT ? size * this.reach : (size * Math.sin(k * this.reach)) / k;
       to.moveTo(wide * Math.cos(k * HALF), k < FLAT ? size * HALF : (size * Math.sin(k * HALF)) / k);

@@ -42,6 +42,8 @@ export class Cut {
   #goes = new Float64Array(64);
   #gap = new Float64Array(64);
   #next = new Int32Array(64);
+  /** 1 for a stretch that another one goes on to already. */
+  #taken = new Uint8Array(64);
   /** 1 for a ring that is wholly in sight and has no ends. */
   #whole = new Uint8Array(64);
   #stretches = 0;
@@ -98,7 +100,8 @@ export class Cut {
    * The same a part at a time, for rings that are all land or all lake. With `out` every outline is drawn that much further
    * out, in the units of the page, which closes the cracks between pieces that lie side by side. Drawn in ink under the land it
    * leaves a line along the coast, and is much quicker than a stroke. `swell` makes that line heavier to the lower right, as an
-   * engraver does on the side that is turned from the light.
+   * engraver does on the side that is turned from the light. Nothing is pushed over the edge of the globe, so while it is round
+   * there is no need to draw within its outline, which would be slow.
    */
   each(draw: (part: Trace) => void, out = 0, swell = 0): void {
     this.#out = out;
@@ -169,38 +172,6 @@ export class Cut {
     }
   };
 
-  /**
-   * A short stroke outwards from every corner, thick where it stands and running out to a point: the broken edge of ice. `long`
-   * gives its length for a corner that is so far along its ring, and `wide` is how thick it is at the foot.
-   */
-  fringe(long: (corner: number, x: number, y: number) => number, wide: number): Trace {
-    this.#point();
-    this.#long = long;
-    this.#wide = wide / 2;
-    return this.#fringe;
-  }
-  #long: (corner: number, x: number, y: number) => number = () => 0;
-  #wide = 0;
-  readonly #fringe: Trace = (to) => {
-    const xy = this.#xy;
-    const ways = this.#ways;
-    const wide = this.#wide;
-    for (let i = 0; i < this.#stretches; i++) {
-      for (let p = this.#from[i]!; p < this.#to[i]!; p++) {
-        const x = xy[p * 2]!;
-        const y = xy[p * 2 + 1]!;
-        const wx = ways[p * 2]!;
-        const wy = ways[p * 2 + 1]!;
-        const long = this.#long(p - this.#from[i]!, wx, wy);
-        if (long <= 0) continue;
-        to.moveTo(x - wy * wide, y + wx * wide);
-        to.lineTo(x + wx * long, y + wy * long);
-        to.lineTo(x + wy * wide, y - wx * wide);
-        to.closePath();
-      }
-    }
-  };
-
   /** Only what is really there, as open lines, without what was put in along the edge. */
   lines(draw: (part: Trace) => void): void {
     this.#a = 0;
@@ -267,12 +238,22 @@ export class Cut {
     let p = this.#from[i]! * 2;
     if (this.#out !== 0 || this.#swell !== 0) {
       const ways = this.#ways;
+      const { size } = this.globe;
+      const most = this.globe.round >= 1 ? size * size : Number.POSITIVE_INFINITY;
       for (; p < end; p += 2) {
         const wx = ways[p]!;
         const wy = ways[p + 1]!;
         const far = this.#out + this.#swell * Math.max(0, wx * 0.72 + wy * 0.69);
-        if (lift && p === this.#from[i]! * 2) to.moveTo(xy[p]! + wx * far, xy[p + 1]! + wy * far);
-        else to.lineTo(xy[p]! + wx * far, xy[p + 1]! + wy * far);
+        let x = xy[p]! + wx * far;
+        let y = xy[p + 1]! + wy * far;
+        const from = x * x + y * y;
+        if (from > most) {
+          const back = size / Math.sqrt(from);
+          x *= back;
+          y *= back;
+        }
+        if (lift && p === this.#from[i]! * 2) to.moveTo(x, y);
+        else to.lineTo(x, y);
       }
       return;
     }
@@ -507,23 +488,33 @@ export class Cut {
   /**
    * Join the stretches of one ring. Land lies on its left, so where the ring goes out of sight the land goes on along the edge
    * counterclockwise, to the first place where the ring comes back. Round a lake it is the other way about.
+   *
+   * A coast with fewer corners than it should have can cross itself, and then two ends may want to go on to the same place. Every
+   * place is given away only once, so that each outline closes, and the end that comes too late goes back along the edge to one
+   * that is still free if that is nearer.
    */
   #join(before: number, far: number, side: number): void {
+    const taken = this.#taken;
+    for (let i = before; i < this.#stretches; i++) taken[i] = 0;
     for (let i = before; i < this.#stretches; i++) {
       let best = i;
       let least = Number.POSITIVE_INFINITY;
+      let nearest = Number.POSITIVE_INFINITY;
       for (let j = before; j < this.#stretches; j++) {
         const away = (this.#comes[j]! - this.#goes[i]!) * side;
         const gap = away - Math.floor(away / TURN) * TURN;
-        if (gap < least) {
+        if (gap < nearest) nearest = gap;
+        if (gap < least && taken[j] === 0) {
           best = j;
           least = gap;
         }
       }
+      if (least > nearest && least > Math.PI) least -= TURN;
       // A ring that only touches the edge leaves and comes back at one point, and the last figure of a sum must not send the
       // join all the way round instead. The most of the edge that can lie inside a ring is from its near side over a pole and
       // back, which is twice as far as the ring is wide.
       if (least > far * 4 + 1e-3) least = 0;
+      taken[best] = 1;
       this.#gap[i] = least * side;
       this.#next[i] = best;
     }
@@ -603,6 +594,7 @@ export class Cut {
       this.#goes = grown(this.#goes);
       this.#gap = grown(this.#gap);
       this.#next = grown(this.#next);
+      this.#taken = grown(this.#taken);
       this.#whole = grown(this.#whole);
     }
     this.#from[i] = this.#points;

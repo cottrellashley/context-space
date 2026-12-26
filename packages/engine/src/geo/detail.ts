@@ -11,6 +11,8 @@ export class Detail {
   readonly all: Rings;
   /** Which of all the rings each ring of a level is. */
   readonly #from = new Map<Rings, Int32Array>();
+  /** And which of all the corners each corner is. */
+  readonly #corners = new Map<Rings, Int32Array>();
   readonly #levels = new Map<number, Rings>();
   readonly #worth: Float32Array;
 
@@ -38,6 +40,13 @@ export class Detail {
     return from;
   }
 
+  /** For each corner of a level, which of all the corners it is. */
+  cornersOf(level: Rings): Int32Array {
+    const corners = this.#corners.get(level);
+    if (!corners) throw new Error('These rings are not a level of this one.');
+    return corners;
+  }
+
   #thin(error: number): Rings {
     const { points, starts, caps, count, along } = this.all;
     const worth = this.#worth;
@@ -45,6 +54,7 @@ export class Detail {
     const from: number[] = [];
     // measured along the finest line, so that a mark on a coast stays where it is while corners come and go
     const far: number[] = [];
+    const which: number[] = [];
     for (let ring = 0; ring < count; ring++) {
       // an island too small to be seen is left out whole
       if (caps[ring * 4 + 3]! < error * 2 && !this.all.open) continue;
@@ -52,12 +62,14 @@ export class Detail {
         if (worth[i]! < error) continue;
         level.push(points[i * 3]!, points[i * 3 + 1]!, points[i * 3 + 2]!);
         far.push(along![i]!);
+        which.push(i);
       }
       level.close();
       from.push(ring);
     }
     level.along = Float32Array.from(far);
     this.#from.set(level, Int32Array.from(from));
+    this.#corners.set(level, Int32Array.from(which));
     return level;
   }
 

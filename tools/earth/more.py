@@ -1,6 +1,9 @@
 """
-Makes what the drawing of the Earth needs besides `today.json`: how far the land would reach if the sea fell by two hundred
-metres, which is where the ice ages laid it bare, and where the deserts are.
+Makes what the drawing of the Earth needs besides `today.json`: `ground.json`, which says where the deserts are, and `shelf.json`,
+which says how high the ground is beside every coast, so that the sea can fall and lay it bare as it did in the ice ages.
+
+Natural Earth has the coast and the line where the sea is two hundred metres deep. Between the two the ground is taken to slope
+evenly, which is not so in truth, but puts the shore in between.
 
     pip install shapely==2.1.2 numpy
     git clone --depth 1 https://github.com/nvkelso/natural-earth-vector /somewhere/natural-earth
@@ -12,12 +15,19 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from land import Flat, deltas, joined
+import shapely
+from land import Flat, deltas
+from shapely.affinity import scale
 from shapely.geometry import MultiPolygon, Polygon, box
 from shapely.ops import unary_union
 
-OUT = Path(__file__).resolve().parents[2] / "packages/assets/src/earth/more/ground.json"
+OUT = Path(__file__).resolve().parents[2] / "packages/assets/src/earth/more"
 STEP = 0.05  # degrees
+
+# West, south, how many columns and rows, and from one to the next, in degrees.
+SHELF = (-180, -58, 240, 141, 1.5, 1)
+# The height of the ground is told in steps of four metres, from this far under the sea to this far above it.
+DEEP, HIGH, EACH = -200, 40, 4
 
 # Deserts that lie close together are drawn as one. Each group is laid on a flat map of its own.
 GROUPS = {
@@ -55,27 +65,32 @@ def parts(shape) -> list[Polygon]:
     return [p for p in (shape.geoms if isinstance(shape, MultiPolygon) else [shape]) if not p.is_empty]
 
 
-def shallow(folder: Path) -> list[dict]:
-    """Everything that is not deep sea."""
+def shelf(folder: Path) -> str:
+    """How high the ground is at each point of the grid, one letter for each, from # on."""
+    west, south, wide, tall, east, north = SHELF
     deep = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in polygons(folder, "ne_10m_bathymetry_K_200")])
-    # The sea comes in tiles that do not quite meet. What is left between two of them is thinner than any shelf.
-    dry = box(-180, -90, 180, 90).difference(deep)
-    dry = parts(dry.buffer(-0.06, join_style="mitre").buffer(0.06, join_style="mitre").simplify(0.05))
-    alone, north, south, holes = [], [], [], []
-    for p in dry:
-        west, low, east, high = p.bounds
-        cut = max(-west, east) > 179.9
-        (alone if not cut else north if low > -60 else south).append(on_globe(list(p.exterior.coords)))
-        holes += [on_globe(list(h.coords)) for h in p.interiors]
-    shapes = []
-    for group in [[r] for r in alone] + [g for g in (north, south) if g]:
-        for ring, hole in joined(group, 14, 12_000, 6, hollow=1e12):
-            if not hole:
-                shapes.append({"kind": "shallow", "ring": deltas(ring, STEP)})
-    for h in holes:
-        for ring, _ in joined([h], 14, 12_000, 6, hollow=1e12):
-            shapes.append({"kind": "shallow", "hole": True, "ring": deltas(ring[::-1], STEP)})
-    return shapes
+    # the sea comes in tiles that do not quite meet
+    deep = deep.buffer(0.06).buffer(-0.06).simplify(0.08)
+    land = unary_union([Polygon(p[0], p[1:]).buffer(0) for p in polygons(folder, "ne_50m_land")]).simplify(0.08)
+    lon = west + east * np.arange(wide)
+    text = []
+    for row in range(tall):
+        lat = south + north * row
+        # distances are measured on a map that is right along this parallel, with some of the far side joined on
+        near = box(-180, lat - 14, 180, lat + 14)
+        squash = np.cos(np.radians(lat))
+        edges = []
+        for whole in (deep, land):
+            part = whole.intersection(near)
+            round_ = unary_union([part, shapely.affinity.translate(part, 360), shapely.affinity.translate(part, -360)])
+            edges.append(scale(round_, squash, 1, origin=(0, 0)))
+        at = shapely.points(lon * squash, np.full(wide, lat))
+        to_deep, to_land = (shapely.distance(at, e) for e in edges)
+        inland = shapely.distance(at, edges[1].boundary)
+        height = np.where(to_land > 0, DEEP * to_land / np.maximum(to_land + to_deep, 1e-6), inland * 20)
+        step = np.clip(np.round((height - DEEP) / EACH), 0, (HIGH - DEEP) / EACH).astype(int)
+        text += [chr(35 + d + (35 + d >= 92)) for d in step.tolist()]
+    return "".join(text)
 
 
 def deserts(folder: Path) -> list[dict]:
@@ -105,19 +120,15 @@ def deserts(folder: Path) -> list[dict]:
 
 
 def main(folder: Path) -> None:
-    shapes = shallow(folder) + deserts(folder)
-    data = {
-        "format": "outlines@1",
-        "time": "ago",
-        "sources": ["natural-earth"],
-        "at": 0,
-        "step": STEP,
-        "shapes": shapes,
+    west, south, wide, tall, east, north = SHELF
+    head = {"time": "ago", "sources": ["natural-earth"]}
+    grid = {"west": west, "south": south, "wide": wide, "tall": tall, "step": [east, north], "rows": [shelf(folder)]}
+    files = {
+        "ground": {"format": "outlines@1", **head, "at": 0, "step": STEP, "shapes": deserts(folder)},
+        "shelf": {"format": "depths@1", **head, "at": [0], "from": DEEP, "each": EACH, "grids": [grid]},
     }
-    OUT.write_text(json.dumps(data, separators=(",", ":")) + "\n")
-    for kind in ("shallow", "desert"):
-        some = [s for s in shapes if s["kind"] == kind]
-        print(kind, len(some), "shapes,", sum(len(s["ring"]) // 2 for s in some), "points")
+    for name, data in files.items():
+        (OUT / f"{name}.json").write_text(json.dumps(data, separators=(",", ":")) + "\n")
 
 
 if __name__ == "__main__":

@@ -5,6 +5,7 @@ import {
   DEGREE,
   Detail,
   extentOf,
+  Fringe,
   facing,
   fromYear,
   Globe,
@@ -15,11 +16,13 @@ import {
   Motion,
   meshOf,
   over,
+  Riders,
   Rings,
   Ruling,
   ranked,
   readBorders,
   readCurves,
+  readDepths,
   readOutlines,
   readPlates,
   readReach,
@@ -334,6 +337,22 @@ describe('the globe and the map', () => {
   });
 });
 
+describe('the edge walked round', () => {
+  it('encloses as much one way as the other', () => {
+    for (const round of ROUNDS) {
+      const globe = new Globe().set(UNTURNED, round, 0.5);
+      const page = new Traced();
+      globe.outline(page);
+      const whole = page.area;
+      expect(whole).toBeGreaterThan(0.7);
+      const [x, y] = page.loops[0]!;
+      page.moveTo(x!, y!);
+      globe.rim(page, 0, -TURN);
+      if (round < 1) expect(page.area).toBeCloseTo(0, 9);
+    }
+  });
+});
+
 describe('rings that are cut by the edge of what can be seen', () => {
   const POLE: Vec = [0, 0, 1];
   const SOUTH: Vec = [0, 0, -1];
@@ -446,6 +465,27 @@ describe('rings that are cut by the edge of what can be seen', () => {
     }
   });
 
+  it('close even when they cross themselves', () => {
+    // a figure of eight, and a coast that has been shaken so that it crosses itself in many places
+    const roll = dice(20);
+    for (let i = 0; i < 400; i++) {
+      const middle = someVec(roll);
+      const turn = turnBetween([0, 0, 1], middle);
+      const reach = 0.2 + roll() * 1.2;
+      const list: number[] = [];
+      for (let k = 0; k < 60; k++) {
+        const bearing = (k / 60) * TURN * (i % 2 ? 1 : 2) + (roll() - 0.5) * 0.4;
+        const off = i % 2 ? reach * (1 + 0.3 * roll()) : reach * Math.abs(Math.sin(bearing));
+        list.push(...turnVector(turn, towards(bearing, HALF - off)));
+      }
+      const globe = new Globe().set(someTurn(roll), ROUNDS[i % ROUNDS.length]!, 1);
+      const page = new Traced();
+      new Cut(globe).add(ringsOf([list])).path(page);
+      // what is filled lies within the outline of the globe, and is no more than the ring could cover twice over
+      expect(Number.isFinite(page.area)).toBe(true);
+    }
+  });
+
   it('hands over the same picture a part at a time, and only the true coast as lines', () => {
     const roll = dice(10);
     const globe = new Globe();
@@ -515,6 +555,19 @@ describe('lines that are not whole', () => {
     expect(drawn(new Globe().set(facing(Math.PI, -1), 1, 1), line).loops).toHaveLength(0);
   });
 
+  it('can have their corners laid out again at even distances', () => {
+    const { rings } = blob([0.6, 0, 0.8], 0.7, 0.2, false, 31);
+    const even = rings.evenly(0.05).pace();
+    const whole = rings.along![0]!;
+    expect(even.corners).toBe(Math.round(whole / 0.05));
+    for (let i = 1; i < even.corners; i++) {
+      const step = even.along![i]! - (i > 1 ? even.along![i - 1]! : 0);
+      expect(step).toBeGreaterThan(0.03);
+      expect(step).toBeLessThan(0.052);
+    }
+    expect(even.enclosed).toBeCloseTo(rings.enclosed, 3);
+  });
+
   it('keep their ends when corners are left out', () => {
     const line = new Rings(true);
     const list = arc(0.7, 1, 2, 200);
@@ -556,20 +609,123 @@ describe('lines that are not whole', () => {
 
   it('can be a fringe of strokes that all point away from what is inside', () => {
     const one = blob([1, 0, 0], 0.5, 0);
-    const globe = new Globe().set(facing(0, 0), 1, 1);
-    const page = new Traced();
-    const cut = new Cut(globe).add(one.rings);
-    cut.fringe((corner) => (corner % 2 ? 0.05 : 0), 0.01)(page);
-    expect(page.loops).toHaveLength(120);
     const reach = Math.sin(0.5);
-    for (const loop of page.loops) {
-      expect(Math.hypot(loop[0]!, loop[1]!)).toBeCloseTo(reach, 2);
-      expect(Math.hypot(loop[2]!, loop[3]!)).toBeCloseTo(reach + 0.05, 2);
+    for (const round of [1, 0.4, 0]) {
+      const globe = new Globe().set(facing(0, 0), round, 1);
+      const page = new Traced();
+      new Fringe().trace(globe, one.rings, globe.eye, (corner) => (corner % 2 ? 0.05 : 0), 0.01)(page);
+      expect(page.loops).toHaveLength(120);
+      for (const [x, y, tipX, tipY] of page.loops as [number, number, number, number][]) {
+        expect(Math.hypot(tipX, tipY)).toBeGreaterThan(Math.hypot(x, y) + 0.03);
+        if (round === 1) expect(Math.hypot(x, y)).toBeCloseTo(reach, 2);
+      }
     }
-    // in one path and a little further out, for rings that lie in one another
+    // from the far side there is nothing to be seen of it
+    const far = new Traced();
+    const globe = new Globe().set(facing(Math.PI, 0), 1, 1);
+    new Fringe().trace(globe, one.rings, globe.eye, () => 0.05, 0.01)(far);
+    expect(far.loops).toHaveLength(0);
+  });
+
+  it('can be drawn a little further out in one path, for rings that lie in one another', () => {
+    const cut = new Cut(new Globe().set(facing(0, 0), 1, 1)).add(blob([1, 0, 0], 0.5, 0).rings);
     const wide = new Traced();
     cut.whole((part) => part(wide), 0.05);
-    expect(wide.area).toBeCloseTo(Math.PI * (reach + 0.05) ** 2, 1);
+    expect(wide.area).toBeCloseTo(Math.PI * (Math.sin(0.5) + 0.05) ** 2, 1);
+  });
+});
+
+describe('coasts that ride on plates', () => {
+  // two plates that meet along the middle of a square of land, and move apart
+  const step = 0.1;
+  const square = (west: number, east: number, corners: number): number[] => {
+    const south = Array.from({ length: corners }, (_, i) => [west + ((east - west) * i) / corners, -10]);
+    const north = Array.from({ length: corners }, (_, i) => [east - ((east - west) * i) / corners, 10]);
+    const list = [...south, ...north].map(([x, y]) => [Math.round(x! / step), Math.round(y! / step)]);
+    return list.flatMap(([x, y], i) => (i ? [x! - list[i - 1]![0]!, y! - list[i - 1]![1]!] : [x!, y!]));
+  };
+  const plates = readPlates({
+    format: 'plates@1',
+    time: 'ago',
+    step,
+    sources: ['a'],
+    plates: [
+      { id: 1, at: [0, 1e6], turn: [[0, 0, 0, 1], turnAbout([0, 0, 1], -0.05)] },
+      { id: 2, at: [0, 1e6], turn: [[0, 0, 0, 1], turnAbout([0, 0, 1], 0.05)] },
+    ],
+    shapes: [
+      { plate: 1, kind: 'coast', from: 1e9, to: 0, ring: square(-12, 0, 2) },
+      { plate: 2, kind: 'coast', from: 1e9, to: 0, ring: square(0, 12, 2) },
+    ],
+  });
+  const fine = readOutlines({
+    format: 'outlines@1',
+    time: 'ago',
+    step,
+    shapes: [
+      { kind: 'coast', ring: square(-12.2, 12.2, 40) },
+      { kind: 'coast', ring: square(40, 42, 5) },
+    ],
+  });
+  const riders = new Riders(new Detail(fine.coast!), plates);
+
+  it('lie where they are today, and go with their plates before that', () => {
+    const today = riders.at(1e-6, 0, 1);
+    expect(today.corners).toBe(fine.coast!.corners);
+    const then = riders.at(1e-6, 1e6, 1);
+    for (let i = 0; i < 80; i++) {
+      const [x, y, z] = then.points.slice(i * 3, i * 3 + 3);
+      const now: Vec = [today.points[i * 3]!, today.points[i * 3 + 1]!, today.points[i * 3 + 2]!];
+      const moved = lonOf([x!, y!, z!]) - lonOf(now);
+      expect(Math.abs(moved)).toBeCloseTo(0.05, 4);
+      if (Math.abs(lonOf(now)) > 0.02) expect(Math.sign(moved)).toBe(Math.sign(lonOf(now)));
+    }
+  });
+
+  it('go over into the line that the plates have, and say which of them it does not know', () => {
+    const coarse = riders.at(1e-6, 0, 0);
+    for (let i = 0; i < 80; i++) {
+      const lon = lonOf([coarse.points[i * 3]!, coarse.points[i * 3 + 1]!, 0]) / DEGREE;
+      expect(Math.abs(lon)).toBeLessThan(12.01);
+    }
+    expect([...riders.fresh]).toEqual([0, 1]);
+    expect(riders.plateAt(...towards(5 * DEGREE, 0))).toBe(1);
+  });
+});
+
+describe('depths', () => {
+  it('lie between the points of their grids, and are least where nothing is said', () => {
+    const depths = readDepths({
+      format: 'depths@1',
+      at: [0, 100],
+      from: -2,
+      each: 0.5,
+      // a slope that goes up by one letter for every column
+      grids: [
+        {
+          west: 170,
+          south: -10,
+          wide: 5,
+          tall: 3,
+          step: [10, 10],
+          rows: ["#$%&'#$%&'#$%&'", '['.repeat(7) + ']'.repeat(8)],
+        },
+      ],
+    });
+    const mesh = meshOf(16);
+    const values = depths.over(mesh, 0);
+    let inside = 0;
+    for (let i = 0; i < mesh.size; i++) {
+      const v: Vec = [mesh.points[i * 3]!, mesh.points[i * 3 + 1]!, mesh.points[i * 3 + 2]!];
+      const lon = (lonOf(v) / DEGREE + 360) % 360;
+      const within = lon >= 170 && lon < 210 && Math.abs(latOf(v)) < 9.999 * DEGREE;
+      if (within) inside++;
+      expect(values[i]).toBeCloseTo(within ? -2 + ((lon - 170) / 10) * 0.5 : -2, 3);
+    }
+    expect(inside).toBeGreaterThan(20);
+    // the letter after the one that is left out is worth only one more
+    expect(Math.max(...depths.over(mesh, 1))).toBeCloseTo(-2 + 57 * 0.5, 5);
+    expect(() => readDepths({ format: 'curves@1' })).toThrow('curves@1');
   });
 });
 

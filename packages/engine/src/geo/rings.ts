@@ -75,6 +75,49 @@ export class Rings {
     return ring;
   }
 
+  /** The same rings with corners of their own, for what moves them. None of them moves further than `far`, as an angle. */
+  twin(far: number): Rings {
+    const twin = new Rings(this.open);
+    twin.points = this.points.slice(0, this.#corners * 3);
+    twin.starts = this.starts;
+    twin.sides = this.sides;
+    twin.along = this.along;
+    twin.caps = this.caps.slice(0, this.count * 4);
+    for (let ring = 0; ring < this.count; ring++) twin.caps[ring * 4 + 3]! += far;
+    twin.count = this.count;
+    twin.enclosed = this.enclosed;
+    twin.#corners = this.#corners;
+    return twin;
+  }
+
+  /** The same rings with their corners at even distances, about `step` apart, for what stands along them. */
+  evenly(step: number): Rings {
+    const even = new Rings(this.open);
+    const { points, starts } = this;
+    const along = this.along ?? this.pace().along!;
+    for (let ring = 0; ring < this.count; ring++) {
+      const first = starts[ring]!;
+      const end = starts[ring + 1]!;
+      const whole = this.open ? along[end - 1]! : along[first]!;
+      const n = Math.max(this.open ? 1 : 3, Math.round(whole / step));
+      let i = first;
+      for (let k = 0; k < (this.open ? n + 1 : n); k++) {
+        const far = (whole * k) / n;
+        const last = this.open ? end - 2 : end - 1;
+        while (i < last && along[i + 1]! <= far) i++;
+        const from = i === first ? 0 : along[i]!;
+        const next = i + 1 < end ? i + 1 : first;
+        const u = Math.min(1, (far - from) / (along[next]! - from || 1));
+        const at = (c: number): number => points[i * 3 + c]! * (1 - u) + points[next * 3 + c]! * u;
+        const [x, y, z] = [at(0), at(1), at(2)];
+        const length = Math.hypot(x, y, z) || 1;
+        even.push(x / length, y / length, z / length);
+      }
+      even.close();
+    }
+    return even;
+  }
+
   /** Measure how far along its ring every corner is. */
   pace(): this {
     const { points, starts } = this;

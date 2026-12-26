@@ -21,6 +21,8 @@ export class Level {
    * a mark that belongs to a side stays with it.
    */
   sides = new Int32Array(1024);
+  /** How far along that side it has got, from 0 to 1. */
+  shares = new Float32Array(1024);
   /** For each corner, the triangle that the line crosses on its way to the next. */
   triangles = new Int32Array(1024);
   readonly #above: Uint8Array;
@@ -103,11 +105,15 @@ export class Level {
       const larger = new Int32Array(at * 2);
       larger.set(this.sides);
       this.sides = larger;
+      const shares = new Float32Array(at * 2);
+      shares.set(this.shares);
+      this.shares = shares;
       const crossed = new Int32Array(at * 2);
       crossed.set(this.triangles);
       this.triangles = crossed;
     }
     this.sides[at] = Math.min(side, beside[side]!);
+    this.shares[at] = u;
     this.rings.push(x / length, y / length, z / length);
   }
 }
