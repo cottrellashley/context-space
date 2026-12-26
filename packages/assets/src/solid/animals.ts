@@ -91,8 +91,11 @@ function animal(
   pace: number,
   leap: number,
   wash: 'life' | 'mind',
+  px: number,
   { ears = 0, fur = 0, jaw = 0, hair = 0, dress = 0 }: Coat = {},
 ): Piece[] {
+  // a small one is made of fewer corners
+  const near = px > 170;
   const walk = sec * pace;
   const spine = (s: number, along: Vec): Vec =>
     add(
@@ -209,7 +212,7 @@ function animal(
             [1.13 - low * 0.34, -0.13, 0.02, 0.02],
           ]),
           [0, 0, 1],
-          22,
+          near ? 22 : 12,
         )
         .shape(`${key}/skull`, round + 1),
       wash,
@@ -260,7 +263,7 @@ function animal(
               [1.2, -0.15, 0.02, 0.02],
             ]),
             [0, 0, 1],
-            22,
+            near ? 22 : 12,
           )
           .shape(`${key}/hair`, round + 1),
         wash: 'ochre',
@@ -323,14 +326,14 @@ function animal(
     }
   }
   out.unshift({
-    shape: new Maker().tube(body, [0, 0, 1], 22).shape(`${key}/body`, ++round),
+    shape: new Maker().tube(body, [0, 0, 1], near ? 22 : 12).shape(`${key}/body`, ++round),
     wash,
     outline: 1.15,
   });
   if (b.head > 0.056)
     out.push({ shape: bead, at: eye, size: Math.max(0.0065, b.head * 0.11), wash: 'ink', outline: 0 });
 
-  if (fur * (1 - upright) > 0.05) {
+  if (near && fur * (1 - upright) > 0.05) {
     const strokes = new Float32Array(FUR.length * GRAIN);
     FUR.forEach(([along, about, long], i) => {
       const f = 4 + along * (body.length - 13);
@@ -373,7 +376,7 @@ function animal(
     }
     for (let i = T + 2; i <= T + B - 1; i++) {
       const f = body[i]!;
-      const low = clamp(1.5 - ((i - T) / B) * 1.9);
+      const low = clamp(1.9 - ((i - T) / B) * 2.1);
       cloth.push({
         at: f.at,
         tall: mix(f.tall * 1.1, b.deep * 1.5, low),
@@ -384,7 +387,7 @@ function animal(
     cloth.push({ at: add(top.at, [0, 0.008, 0]), tall: top.tall * 0.7, wide: top.wide * 0.7 });
     cloth.unshift({ at: add(cloth[0]!.at, [0, 0.004, 0]), tall: 0.002, wide: 0.002 });
     out.push({
-      shape: new Maker().tube(cloth, [0, 0, 1], 24).shape(`${key}/cloth`, round),
+      shape: new Maker().tube(cloth, [0, 0, 1], near ? 24 : 12).shape(`${key}/cloth`, round),
       wash: 'ochre',
       line: 'ochre',
     });
@@ -524,7 +527,7 @@ function animal(
             outline: 0.7,
           });
     }
-    out.push({ shape: new Maker().tube(pts, [0, 0, 1], 14).shape(`${key}/${id}`, round), wash });
+    out.push({ shape: new Maker().tube(pts, [0, 0, 1], near ? 14 : 8).shape(`${key}/${id}`, round), wash });
   };
   const toes = (1 - clamp(upright * 4)) * (1 - clamp(b.out * 2.2)) * (1 - b.fin);
   const gait = upright > 0.5 ? Math.PI : Math.PI / 2;
@@ -574,9 +577,9 @@ export const creature: Thing = {
   tall: 1.2,
   rest: 1.1,
   touch: 'It jumps.',
-  pieces({ ago, sec, since: t }) {
+  pieces({ ago, sec, px, since: t }) {
     const b = read(line.at(Math.log(ago + 1)));
-    return animal('line', b, sec, 3.4, jump(t), ago < 2.5e6 ? 'mind' : 'life', {
+    return animal('line', b, sec, 3.4, jump(t), ago < 2.5e6 ? 'mind' : 'life', px, {
       ears: since(ago, 2.4e8, 1.4e8),
       fur: since(ago, 2.6e8, 1.8e8) * (1 - since(ago, 3e6, 1.2e6)),
       hair: since(ago, 2.2e6, 1e6),
@@ -609,8 +612,8 @@ export const dinosaur: Thing = {
   tall: 1.25,
   rest: 1.3,
   touch: 'It jumps, a little.',
-  pieces({ ago, sec, since: t }) {
-    return animal('dino', read(dinos.at(ago)), sec, 2.1, jump(t) * 0.5, 'life', {
+  pieces({ ago, sec, px, since: t }) {
+    return animal('dino', read(dinos.at(ago)), sec, 2.1, jump(t) * 0.5, 'life', px, {
       jaw: clamp((1.2e8 - ago) / 4e7),
     });
   },
