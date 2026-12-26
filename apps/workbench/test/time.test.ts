@@ -4,7 +4,7 @@ import { sayAge } from '../src/ages.ts';
 import { lifeLine, marksOf, within } from '../src/asset/life-line.ts';
 
 const source = guess('Made up for this test.');
-const thing = (life: Life | 'always', states: readonly number[] = []): AnyFacts =>
+const thing = (life: Life | 'always', states: readonly number[] = [], stops?: readonly number[]): AnyFacts =>
   facts({
     id: 'thing',
     name: 'a thing',
@@ -12,6 +12,7 @@ const thing = (life: Life | 'always', states: readonly number[] = []): AnyFacts 
     realm: 'matter',
     place: { size: 1, complexity: 0.5, life, source },
     values: {},
+    ...(stops ? { stops } : {}),
     ...(states.length > 0
       ? { changes: { time: states.map((at, i) => ({ at, id: `s${i}`, say: 'It is so.', set: {}, source })) } }
       : {}),
@@ -21,6 +22,15 @@ describe('the time of one thing', () => {
   it('gives each of its states as much room as any other', () => {
     const tempo = lifeLine(thing({ from: 4.5e9 }, [0, 2e4, 1.5e8, 4.5e9]));
     expect([0, 2e4, 1.5e8, 4.5e9].map((at) => Math.round(tempo.stepAt(at)))).toEqual([0, 1, 2, 3]);
+  });
+
+  it('goes on until today, or until its end, also where nothing is marked', () => {
+    const moon = thing({ from: 4.5e9 }, [1.1e8, 3.9e9], [5e7, 1.1e8, 3.9e9, 4.4e9]);
+    expect(lifeLine(moon)).toMatchObject({ first: 0, last: 4.5e9 });
+    expect(marksOf(moon, lifeLine(moon)).map((mark) => mark.at)).toEqual([0, 1.1e8, 3.9e9]);
+    const mammoth = thing({ from: 7e5, to: 4e3 }, [1e5, 5e5]);
+    expect(lifeLine(mammoth).first).toBeLessThan(4e3);
+    expect(marksOf(mammoth, lifeLine(mammoth)).map((mark) => mark.at)).toEqual([4e3, 1e5, 5e5]);
   });
 
   it('runs evenly from a little before it began until today, if nothing is marked in it', () => {

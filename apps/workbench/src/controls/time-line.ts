@@ -186,21 +186,34 @@ export class TimeLine {
     return this.#before ? mix(placeOf(this.#before.tempo, ago), to, this.#share) : to;
   }
 
-  /** Put the marks in their places, and leave out the words that would run into the ones before them. */
+  /**
+   * Put the marks in their places, each with its words if there is room for them. The two ends of the line come first in
+   * that, and then the older before the younger.
+   */
   #space(): void {
     if (!this.#course) return;
     const width = this.#rail.element.clientWidth;
     const put = (ticks: readonly Tick[], much: number): void => {
+      // everything is measured before anything is moved, or the browser would lay out the page once for each of them
+      const set = [...ticks]
+        .sort((a, b) => b.at - a.at)
+        .map((tick) => {
+          const along = this.#at(tick.at);
+          const wide = tick.label.offsetWidth;
+          // in the middle under its mark, unless that would lead past the margin of the page
+          const left = clamp(along * width - wide / 2, -OUT.left, width + OUT.right - wide);
+          return { ...tick, along, wide, left };
+        });
+      const last = set.at(-1);
+      if (!last) return;
       let end = Number.NEGATIVE_INFINITY;
-      for (const { at, element, label } of [...ticks].sort((a, b) => b.at - a.at)) {
-        const along = this.#at(at);
+      for (const one of set) {
+        const { element, label, along, wide, left } = one;
+        const free = left > end + APART && (one === last || left + wide + APART < last.left);
+        const fits = much === 1 && wide > 0 && free;
         element.style.left = `${(along * 100).toFixed(3)}%`;
         element.style.setProperty('--much', much.toFixed(3));
-        const wide = label.offsetWidth;
-        // in the middle under its mark, unless that would lead past the margin of the page
-        const left = clamp(along * width - wide / 2, -OUT.left, width + OUT.right - wide);
         label.style.left = `${(left - along * width).toFixed(1)}px`;
-        const fits = much === 1 && wide > 0 && left > end + APART;
         label.classList.toggle('out', !fits);
         if (fits) end = left + wide;
       }
