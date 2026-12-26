@@ -250,7 +250,8 @@ export class Stage {
     this.#frame = 0;
     if (this.#gone) return;
     const { clock, camera, world } = this;
-    const gap = Math.max(0, time - this.#last) / 1000;
+    // some time has gone by, whatever the browser says: a picture without any is one that was asked for by itself
+    const gap = Math.max(1, time - this.#last) / 1000;
     this.#last = time;
     if (this.#hurried) this.#governor.heed(gap);
     this.#hurried = false;
@@ -306,8 +307,7 @@ export class Stage {
     if (this.still) return 0;
     let rate = 0;
     for (const { layer } of this.#sheets) rate = Math.max(rate, layer.rate ?? 0);
-    for (const { form, frame } of this.#bodies)
-      if (frame.px > 6) rate = Math.max(rate, rateOf(form, frame.px));
+    for (const { form, frame } of this.#bodies) rate = Math.max(rate, rateOf(form, frame.px));
     return Math.min(rate, 60);
   }
 
@@ -446,10 +446,13 @@ export class Stage {
     return changed;
   }
 
-  /** Draw at once if anything has another size, because a canvas that has been given a new size is empty. */
+  /**
+   * Draw at once if anything has another size, because a canvas that has been given a new size is empty. Such changes come
+   * many on end, as when the bar of a phone's browser slides away, so this is a quick picture, and a good one follows it.
+   */
   #refit(): void {
     if (!this.#fit()) return;
-    this.#draw(0, false);
+    this.#draw(0, true);
     this.wake();
   }
 

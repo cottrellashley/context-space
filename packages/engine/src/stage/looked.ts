@@ -1,7 +1,7 @@
 import type { View } from '../asset/types.ts';
 
 type Told = View<any, any>;
-type Notes = Map<string, unknown>;
+type Notes = Record<string, unknown>;
 
 /**
  * What a drawing looked at in its view. A drawing may use nothing else, so its picture follows from this alone: as long
@@ -9,9 +9,9 @@ type Notes = Map<string, unknown>;
  * things look at nothing that changes, and that is what lets a phone show a whole chart of them.
  */
 export class Looked {
-  readonly #view: Notes = new Map();
-  readonly #now: Notes = new Map();
-  readonly #data: Notes = new Map();
+  readonly #view: Notes = {};
+  readonly #now: Notes = {};
+  readonly #data: Notes = {};
 
   /** The view as it is given to the drawing. What is looked at in it is noted. */
   through(view: Told): Told {
@@ -26,16 +26,24 @@ export class Looked {
    * is does not count if `anySize` is given.
    */
   isSame(view: Told, rate: number, anySize = false): boolean {
-    for (const [name, was] of this.#view) {
-      if (name === 'now' || name === 'data' || (anySize && name === 'px')) continue;
-      const is = view[name as keyof Told];
-      if (name === 'seconds') {
-        if (Math.floor((was as number) * rate) !== Math.floor((is as number) * rate)) return false;
-      } else if (!alike(was, is)) return false;
-    }
-    for (const [name, was] of this.#now) if (!alike(was, view.now[name])) return false;
-    for (const [name, was] of this.#data) if (was !== view.data[name]) return false;
-    return true;
+    return (
+      this.#isAlike(this.#view, view, rate, anySize) &&
+      all(this.#now, this.#now, view.now, alike) &&
+      all(this.#data, this.#data, view.data, Object.is)
+    );
+  }
+
+  /** Whether it stays as it is from one view to the next, whatever its size, and whatever has come of its data. */
+  isStill(from: Told, to: Told, rate: number): boolean {
+    return this.#isAlike(from, to, rate, true) && all(this.#now, from.now, to.now, alike);
+  }
+
+  #isAlike(a: object, b: object, rate: number, anySize: boolean): boolean {
+    return all(this.#view, a as Notes, b as Notes, (was, is, name) => {
+      if (name === 'now' || name === 'data' || (anySize && name === 'px')) return true;
+      if (name === 'seconds') return Math.floor((was as number) * rate) === Math.floor((is as number) * rate);
+      return alike(was, is);
+    });
   }
 }
 
@@ -43,10 +51,21 @@ const noting = <T extends object>(of: T, notes: Notes): T =>
   new Proxy(of, {
     get(target, name) {
       const value: unknown = Reflect.get(target, name);
-      if (typeof name === 'string') notes.set(name, value);
+      if (typeof name === 'string') notes[name] = value;
       return value;
     },
   });
+
+/** Whether two records have the same under each of some names. */
+function all(
+  names: Notes,
+  a: Notes,
+  b: Notes,
+  isSame: (was: unknown, is: unknown, name: string) => boolean,
+): boolean {
+  for (const name in names) if (!isSame(a[name], b[name], name)) return false;
+  return true;
+}
 
 /** Whether two values are the same, but for a difference that is much too small to be seen. */
 const alike = (a: unknown, b: unknown): boolean =>

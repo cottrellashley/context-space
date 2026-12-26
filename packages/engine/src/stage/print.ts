@@ -26,6 +26,7 @@ interface Edges {
 export interface Reach extends Edges {
   /** Where it was cut off, and without end on the sides on which it was not. */
   readonly cut: Edges;
+  readonly isCut: boolean;
   /** Whether any of it is on the screen. What is only beside it may be there in the next picture. */
   readonly isOn: boolean;
 }
@@ -61,6 +62,7 @@ export function reachOf({ facts, frame, view }: Body, screen: Extent): Reach {
     top: Math.max(top, cut.top),
     bottom: Math.min(bottom, cut.bottom),
     cut,
+    isCut: Object.values(cut).some(Number.isFinite),
     isOn: x + right > 0 && x + left < screen.width && y + bottom > 0 && y + top < screen.height,
   };
 }
@@ -76,74 +78,82 @@ export const sizeOf = ({ left, right, top, bottom }: Reach, dpr: number): number
 export const pixelOf = (at: number, { dpr, hurried }: Picture): number =>
   dpr >= 2 || !hurried ? Math.round(at * dpr) : at * dpr;
 
-/** A drawing that has been inked once on a canvas of its own, and can be shown again and again. */
+/** Where a print is on its canvas, all of it in whole pixels of the device. */
+interface Place {
+  readonly context: CanvasRenderingContext2D;
+  readonly dpr: number;
+  /** How much of the canvas is used, and where the middle of the thing is on it. */
+  readonly width: number;
+  readonly height: number;
+  readonly x: number;
+  readonly y: number;
+  readonly reach: Reach;
+}
+
+/**
+ * What is known of how a thing was last drawn. It can have been inked on a canvas of its own, which is the print and can be
+ * shown again and again, or straight on the page.
+ */
 export class Print {
-  readonly #canvas = document.createElement('canvas');
-  readonly #context = this.#canvas.getContext('2d')!;
-  /** The body it was made from. Nothing, if it has not been made yet. */
+  /** The body as it was then, and what its drawing looked at. Nothing, if it has never been drawn. */
   of: Body | undefined;
   looked = new Looked();
-  #dpr = 1;
-  /** How much of the canvas is used, and where the middle of the thing is on it, in whole pixels of the device. */
-  #width = 0;
-  #height = 0;
-  #x = 0;
-  #y = 0;
-  #cut: Edges = { left: -FAR, right: FAR, top: -FAR, bottom: FAR };
-  /** How long it took to make, in milliseconds. */
-  took = 0;
-  /** When the thing was last drawn, here or straight on the page, and when it was last on the screen, in pictures. */
+  /** When that was, and when the thing was last on the screen, counted in pictures. */
   made = 0;
   shown = 0;
-  /** In how many pictures on end it has been another drawing each time. */
+  /** The body as it was in the last picture. */
+  last: Body | undefined;
+  /** For about how many pictures on end it has been another drawing in each. */
   restless = 0;
-  /** The thing was drawn straight on the page, and there is nothing here to show. */
-  isBare = false;
+  /** How long the print took to make, in milliseconds, with all that a browser puts off until a canvas is used. */
+  took = 0;
+  #place: Place | undefined;
+
+  /** Whether there is no print, because the thing was drawn straight on the page. */
+  get isBare(): boolean {
+    return this.#place === undefined;
+  }
 
   /** What it takes of the memory of the device, in pixels. */
   get pixels(): number {
-    return this.#canvas.width * this.#canvas.height;
+    const canvas = this.#place?.context.canvas;
+    return canvas ? canvas.width * canvas.height : 0;
   }
 
-  make(body: Body, reach: Reach, { dpr, inks }: Picture, on: CanvasRenderingContext2D): void {
+  /** Make the print. Says how many milliseconds of that were spent on drawing. */
+  make(body: Body, reach: Reach, { dpr, inks }: Picture, on: CanvasRenderingContext2D): number {
     const began = performance.now();
-    this.isBare = false;
-    this.of = body;
-    this.looked = new Looked();
-    this.#dpr = dpr;
-    this.#cut = reach.cut;
     // the middle is on a whole pixel, so that a line comes out as sharp here as it would on the page
-    this.#x = Math.ceil(-reach.left * dpr);
-    this.#y = Math.ceil(-reach.top * dpr);
-    this.#width = Math.max(0, this.#x + Math.ceil(reach.right * dpr));
-    this.#height = Math.max(0, this.#y + Math.ceil(reach.bottom * dpr));
-    this.#clear();
-    const { px, turn } = body.frame;
+    const [x, y] = [Math.ceil(-reach.left * dpr), Math.ceil(-reach.top * dpr)];
+    const [width, height] = [x + Math.ceil(reach.right * dpr), y + Math.ceil(reach.bottom * dpr)];
+    const context = this.#blank(width, height, reach.isCut);
+    this.#place = { context, dpr, width, height, x, y, reach };
+    const start = performance.now();
+    let spent = 0;
     try {
-      if (this.#isEmpty) return;
-      const pen = new CanvasPen(this.#context, inks, dpr);
-      const view = this.looked.through(body.view);
-      drawBody(pen, { ...body, view, strength: 1 }, { x: this.#x / dpr, y: this.#y / dpr, px, turn });
+      const { px, turn } = body.frame;
+      const pen = new CanvasPen(context, inks, dpr);
+      drawBody(pen, { ...this.#note(body), strength: 1 }, { x: x / dpr, y: y / dpr, px, turn });
+      spent = performance.now() - start;
       // The browser puts off all this work until the canvas is used. Used here, it is done now, and its time counts.
-      on.drawImage(this.#canvas, 0, 0, 1, 1, 0, 0, 1, 1);
+      on.drawImage(context.canvas, 0, 0, 1, 1, 0, 0, 1, 1);
     } finally {
       this.took = performance.now() - began;
     }
+    return spent;
   }
 
-  /** Draw the thing straight on the page instead. Nothing is kept but what the drawing looked at. */
-  pass(pen: CanvasPen, body: Body, frame: Frame): void {
+  /** Draw the thing straight on the page instead. `isSame` says that it comes out as it did the last time. */
+  pass(pen: CanvasPen, body: Body, frame: Frame, isSame: boolean): void {
     this.#free();
-    this.isBare = true;
-    this.of = body;
-    this.looked = new Looked();
-    drawBody(pen, { ...body, view: this.looked.through(body.view) }, frame);
+    const isNoted = isSame && this.of?.view.px === body.view.px;
+    drawBody(pen, isNoted ? body : this.#note(body), frame);
   }
 
   /** Whether it was made as large and as sharp, and turned as far, as a body is now. */
   isExact({ frame }: Body, dpr: number): boolean {
     const was = this.of?.frame;
-    return was !== undefined && was.px === frame.px && was.turn === frame.turn && this.#dpr === dpr;
+    return was?.px === frame.px && was.turn === frame.turn && this.#place?.dpr === dpr;
   }
 
   /** How many times larger the thing is now than when this was made. */
@@ -151,22 +161,25 @@ export class Print {
     return frame.px / (this.of?.frame.px ?? frame.px);
   }
 
-  /** Whether all that is on the screen of a body is on it. */
+  /** Whether there is a print, and all that is on the screen of a body is on it. */
   covers(body: Body, screen: Extent): boolean {
+    if (!this.#place) return false;
+    const { cut, isCut } = this.#place.reach;
+    const { left, right, top, bottom } = cut;
     const { x, y, turn } = body.frame;
-    if (this.#isCut && turn !== this.of?.frame.turn) return false;
+    if (isCut && turn !== this.of?.frame.turn) return false;
     const by = this.stretchTo(body);
-    const { left, right, top, bottom } = this.#cut;
     const isAcross = x + left * by <= 0 && x + right * by >= screen.width;
     return isAcross && y + top * by <= 0 && y + bottom * by >= screen.height;
   }
 
   /** Put it where a body is now, larger or smaller or turned if it has to be. */
   show(on: CanvasRenderingContext2D, body: Body, picture: Picture): void {
-    if (!this.of || this.#isEmpty) return;
+    if (!this.#place || !this.of) return;
+    const { context, width, height, ...from } = this.#place;
     const { x, y, turn } = body.frame;
     const { dpr } = picture;
-    const by = (this.stretchTo(body) * dpr) / this.#dpr;
+    const by = (this.stretchTo(body) * dpr) / from.dpr;
     const round = turn - this.of.frame.turn;
     if (Math.abs(by - 1) < 1e-5 && round === 0) {
       on.setTransform(1, 0, 0, 1, pixelOf(x, picture), pixelOf(y, picture));
@@ -175,8 +188,7 @@ export class Print {
       on.setTransform(cos, sin, -sin, cos, x * dpr, y * dpr);
     }
     on.globalAlpha = body.strength;
-    const [w, h] = [this.#width, this.#height];
-    on.drawImage(this.#canvas, 0, 0, w, h, -this.#x, -this.#y, w, h);
+    on.drawImage(context.canvas, 0, 0, width, height, -from.x, -from.y, width, height);
   }
 
   end(): void {
@@ -186,29 +198,31 @@ export class Print {
 
   /** Give back the memory it holds. A phone is slow to notice for itself. */
   #free(): void {
-    if (this.pixels > 0) this.#canvas.width = this.#canvas.height = 0;
+    if (this.#place) this.#place.context.canvas.width = this.#place.context.canvas.height = 0;
+    this.#place = undefined;
   }
 
-  get #isEmpty(): boolean {
-    return this.#width === 0 || this.#height === 0;
+  /** The body for its drawing to look at, with note taken of what it looks at. */
+  #note(body: Body): Body {
+    this.of = body;
+    this.looked = new Looked();
+    return { ...body, view: this.looked.through(body.view) };
   }
 
-  get #isCut(): boolean {
-    return Object.values(this.#cut).some(Number.isFinite);
-  }
-
-  #clear(): void {
-    const { width, height } = this.#canvas;
-    const [w, h] = [this.#width, this.#height];
-    if (width < w || height < h || width * height > 2 * w * h) {
+  /** An empty canvas of at least that size. One that is large enough is wiped and used again, because making one is slow. */
+  #blank(width: number, height: number, isCut: boolean): CanvasRenderingContext2D {
+    const context = this.#place?.context ?? document.createElement('canvas').getContext('2d')!;
+    const { canvas } = context;
+    const all = canvas.width * canvas.height;
+    if (canvas.width < width || canvas.height < height || all > 2 * width * height) {
       // a little larger than it has to be, for a thing that is growing
-      const spare = this.#isCut ? 1 : 1.1;
-      this.#canvas.width = Math.ceil(w * spare);
-      this.#canvas.height = Math.ceil(h * spare);
+      const spare = isCut ? 1 : 1.1;
+      canvas.width = Math.ceil(width * spare);
+      canvas.height = Math.ceil(height * spare);
     } else {
-      // a canvas that is large enough is wiped and used again, because making one is slow
-      this.#context.setTransform(1, 0, 0, 1, 0, 0);
-      this.#context.clearRect(0, 0, width, height);
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.clearRect(0, 0, canvas.width, canvas.height);
     }
+    return context;
   }
 }

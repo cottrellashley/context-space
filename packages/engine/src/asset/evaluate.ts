@@ -103,9 +103,14 @@ export function presenceOf(life: Life | 'always', ago: Ago, pace: Tempo): number
   return much;
 }
 
+/** A thing that is no taller than this, in pixels, is not seen to move by itself. */
+const SMALL = 6;
+
 /** How many drawings a second a thing needs at a height on the screen, when nothing changes but the seconds. */
-export const rateOf = (form: Form<any, any, any> | undefined, px: number): number =>
-  Math.min(typeof form?.rate === 'function' ? form.rate(px) : (form?.rate ?? 0), 60);
+export function rateOf(form: Form<any, any, any> | undefined, px: number): number {
+  if (!form?.rate || px <= SMALL) return 0;
+  return Math.min(typeof form.rate === 'function' ? form.rate(px) : form.rate, 60);
+}
 
 /** How tall a thing is at a moment, in metres. */
 export function metresOf(facts: AnyFacts, ago: Ago): number | null {

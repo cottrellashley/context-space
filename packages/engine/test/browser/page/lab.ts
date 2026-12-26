@@ -121,11 +121,11 @@ async function crowd(
     worlds.make<engine.Values, number>(`thing-${i}`, {
       draw(pen, { seconds, hand }) {
         hands[`thing-${i}`] = hand;
-        const until = performance.now() + 3;
-        while (performance.now() < until);
+        busy(3);
         of[`thing-${i}`] = (of[`thing-${i}`] ?? 0) + 1;
         pen.fill((to) => to.arc(0, 0, 0.5, 0, 7));
         pen.ink((to) => to.arc(0, 0, form.rate ? 0.3 + (seconds % 1) / 9 : 0.3, 0, 7), { ink: 'paper' });
+        if (hand % 2) pen.clear((to) => to.arc(0, 0.25, 0.15, 0, 7));
       },
       hand: { hint: 'Touch it.', start: 0, on: (state) => state + 1 },
       ...form,
@@ -143,6 +143,12 @@ async function crowd(
 }
 
 const { watched } = window as unknown as { watched: Watched };
+
+/** Take so many milliseconds, as a drawing with a good deal in it does. */
+function busy(ms: number): void {
+  const until = performance.now() + ms;
+  while (performance.now() < until);
+}
 
 /** Wait until nothing on the page is waiting for a picture. Gives up after some seconds, and says so. */
 async function rest(seconds = 8): Promise<boolean> {
@@ -237,6 +243,7 @@ const found = {
   sets: [] as Set[],
   set,
   crowd,
+  busy,
   settle,
   rest,
   frames,

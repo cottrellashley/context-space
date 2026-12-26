@@ -69,21 +69,31 @@ describe('a drawing that is kept', () => {
     }
   });
 
-  it('has as much ink as the drawing when the reader is on the way through it', async () => {
+  it('is there as a whole, and not line by line, when the reader is on the way through it', async () => {
     const { page } = await open(PHONE, { still: true });
     const seen = await page.evaluate(async () => {
+      // one coat over the other, which is as much ink as one, and a third one later
       const sheet = lab.worlds.make('sheet', {
-        draw: (pen) => pen.fill((to) => to.rect(-0.5, -0.5, 1, 1)),
+        draw(pen, { ago }) {
+          for (let i = 0; i < (ago > 1e9 ? 3 : 2); i++) pen.fill((to) => to.rect(-0.5, -0.5, 1, 1));
+        },
       });
       const set = await lab.set({ assets: lab.worlds.rows([sheet], 1), controls: false });
-      set.stage.camera.zoom(5500 / lab.frameOf(set, 'sheet')!.px, 195, 422);
-      set.stage.wake();
+      const { stage } = set;
+      stage.camera.zoom(5500 / lab.frameOf(set, 'sheet')!.px, 195, 422);
+      stage.wake();
       await lab.rest();
-      return { strength: set.stage.bodies.at(-1)!.strength, ink: lab.inked(set) };
+      const ink = [lab.inked(set)];
+      stage.clock.set(2e9);
+      stage.shot();
+      ink.push(lab.inked(set));
+      await lab.rest();
+      ink.push(lab.inked(set));
+      return { strength: stage.bodies.at(-1)!.strength, ink };
     });
     expect(seen.strength).toBeGreaterThan(0.1);
     expect(seen.strength).toBeLessThan(0.9);
-    expect(seen.ink).toBeCloseTo(seen.strength, 2);
+    for (const ink of seen.ink) expect(ink).toBeCloseTo(seen.strength, 2);
   });
 
   it('is inked again only if something has changed that it looks at', async () => {
@@ -101,6 +111,8 @@ describe('a drawing that is kept', () => {
           {
             draw(pen, view) {
               inked[id] = (inked[id] ?? 0) + 1;
+              // one that is drawn in no time is drawn again with every picture
+              lab.busy(0.5);
               pen.ink((to) => to.rect(-0.5, -0.5, 1, 1));
               draw(pen, view as unknown as V);
             },
@@ -134,6 +146,11 @@ describe('a drawing that is kept', () => {
       await lab.rest();
       const moved = { ...inked };
       const right = [lab.differs(set)];
+      // once they have stayed as they are for a few pictures, all of them are kept
+      for (let i = 0; i < 4; i++) {
+        set.stage.wake();
+        await lab.frames(1);
+      }
       for (const id in inked) inked[id] = 0;
       arrive('word');
       await lab.rest();
@@ -155,6 +172,7 @@ describe('a drawing that is kept', () => {
       const sheet = lab.worlds.make('sheet', {
         draw(pen, { px }) {
           inked++;
+          lab.busy(0.5);
           pen.fill((to) => to.rect(-0.5, -0.5, 1, 1));
           pen.ink((to) => to.arc(0, 0, px / 1e4, 0, 7), { ink: 'maths' });
         },
@@ -265,7 +283,14 @@ describe('many drawings that take a while', () => {
       const { stage } = set;
       stage.camera.zoom(1.4, 195, 422);
       stage.shot();
-      const far = lab.differs(set);
+      const far = [lab.differs(set)];
+      stage.wake();
+      await lab.rest();
+      // and one of them has changed while nothing has moved
+      const { node } = stage.bodies.find(({ path }) => path === 'thing-9')!;
+      stage.world.setHand(node, 1);
+      stage.shot();
+      far.push(lab.differs(set));
       await lab.rest();
       const style = document.createElement('style');
       style.textContent =
@@ -282,11 +307,107 @@ describe('many drawings that take a while', () => {
       });
       document.documentElement.dataset.surface = 'board';
       await lab.rest();
-      return { far, shades: shades.map((all) => new Set(all).size), last: shades.at(-1)![0] };
+      // and the reader does not have to wait for them when things begin to move again
+      const { length } = set.each;
+      stage.touched = true;
+      stage.camera.pan(2, 1);
+      await lab.frames(3);
+      stage.touched = false;
+      const moved = set.each.slice(length).map(({ of }) => Object.keys(of).length);
+      return { far, moved, shades: shades.map((all) => new Set(all).size), last: shades.at(-1)![0] };
     });
-    expect(seen.far).toBeLessThan(SAME);
+    for (const far of seen.far) expect(far).toBeLessThan(SAME);
     expect(new Set(seen.shades)).toEqual(new Set([1]));
     expect(seen.last).toBe(true);
+    expect(seen.moved.length).toBeGreaterThan(0);
+    expect(Math.max(...seen.moved)).toBeLessThanOrEqual(1);
+  });
+});
+
+describe('a great many of the same small thing', () => {
+  it('take no more room and no more time than it takes to draw them, and are all there at once', async () => {
+    const { page } = await open();
+    const seen = await page.evaluate(async () => {
+      // as molecules in a drop of water: a few hundred that jostle, each turned its own way, and that open all at once
+      let inked = 0;
+      const { make } = lab.worlds;
+      const molecule = make('molecule', {
+        draw(pen) {
+          inked++;
+          for (const [x, y, r] of [
+            [0, 0, 0.42],
+            [-0.3, 0.3, 0.2],
+            [0.3, 0.3, 0.2],
+          ] as const) {
+            pen.fill((to) => to.arc(x, y, r, 0, 7), 'rule');
+            pen.ink((to) => to.arc(x, y, r, 0, 7));
+          }
+        },
+      });
+      const drop = make(
+        'drop',
+        { draw: (pen) => pen.ink((to) => to.arc(0, 0, 0.5, 0, 7)), rate: 30 },
+        {
+          parts: Array.from({ length: 900 }, (_, i) => ({
+            id: `m-${i}`,
+            asset: 'molecule',
+            is: 'made-of' as const,
+            at: ({ seconds }: { seconds: number }) => ({
+              x: ((i % 30) - 14.5) * 0.032 + 0.003 * Math.sin(seconds * 3 + i),
+              y: (Math.floor(i / 30) - 14.5) * 0.032 + 0.003 * Math.cos(seconds * 2 + i),
+              size: 0.027,
+              turn: i,
+            }),
+            opens: [1500, 1500] as const,
+          })),
+        },
+      );
+      const set = await lab.set({ assets: [drop, molecule], controls: false });
+      const { stage } = set;
+      stage.camera.zoom(1490 / stage.camera.frame.px, 195, 422);
+      stage.wake();
+      await lab.frames(20);
+      const screens = () =>
+        [...lab.watched.canvases].reduce((sum, c) => sum + c.width * c.height, 0) / (1170 * 2532);
+      const missing = () =>
+        stage.bodies.filter(({ path, frame: { x, y } }) => {
+          const isIn = path !== '' && x > 1 && x < 389 && y > 1 && y < 843;
+          return isIn && lab.inkAt(set, x, y)[3]! < 250;
+        }).length;
+      const holes: number[] = [];
+      stage.touched = true;
+      for (let i = 0; i < 12; i++) {
+        stage.camera.zoom(1.02, 195, 422);
+        stage.wake();
+        await lab.frames(1);
+        holes.push(missing());
+      }
+      stage.touched = false;
+      const made = lab.watched.canvases.size;
+      let most = 0;
+      let pictures = 0;
+      inked = 0;
+      stage.onPicture(() => pictures++);
+      for (let i = 0; i < 60; i++) {
+        await lab.frames(1);
+        most = Math.max(most, screens());
+      }
+      return {
+        bodies: stage.bodies.length,
+        holes,
+        most,
+        made: lab.watched.canvases.size - made,
+        each: inked / pictures / stage.bodies.length,
+        far: lab.differs(set),
+      };
+    });
+    expect(seen.bodies).toBeGreaterThan(60);
+    // none of them is late in the picture in which they open
+    expect(Math.max(...seen.holes)).toBe(0);
+    expect(seen.most).toBeLessThan(4);
+    expect(seen.made).toBeLessThan(10);
+    expect(seen.each).toBeLessThan(1.1);
+    expect(seen.far).toBeLessThan(SAME);
   });
 });
 
@@ -337,6 +458,7 @@ describe('the canvas of the drawings', () => {
       const ball = lab.worlds.make('ball', {
         draw(pen, { ago }) {
           inked++;
+          lab.busy(0.5);
           pen.fill((to) => to.arc(0, 0, 0.5, 0, 7), 'rule');
           pen.ink((to) => to.arc(0, 0, 0.1 + ago / 5e10, 0, 7), { ink: 'maths' });
         },
