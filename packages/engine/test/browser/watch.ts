@@ -2,6 +2,8 @@
 export interface Watched {
   /** Pictures asked of the browser so far, and how many of them are still being waited for. */
   asked: number;
+  /** Milliseconds spent on pictures, for whoever wants to know. It is put back to nothing by them. */
+  spent: number;
   readonly waiting: Set<number>;
   readonly timers: Set<number>;
   /** Every canvas that was ever made. One that has been given up has no size. */
@@ -20,6 +22,7 @@ export function watch(): void {
   const forget = window.cancelAnimationFrame.bind(window);
   const watched: Watched = {
     asked: 0,
+    spent: 0,
     waiting: new Set(),
     timers: new Set(),
     canvases: new Set(),
@@ -37,7 +40,9 @@ export function watch(): void {
     }
     const id = ask((time) => {
       watched.waiting.delete(id);
+      const began = performance.now();
       call(time);
+      watched.spent += performance.now() - began;
     });
     watched.waiting.add(id);
     return id;

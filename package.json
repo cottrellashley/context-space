@@ -21,6 +21,7 @@
     "types": "tsc --noEmit",
     "test": "vitest run",
     "test:browser": "vitest run --config vitest.browser.config.ts",
+    "bench": "node packages/engine/test/browser/bench.ts",
     "sheet": "node tools/sheet.ts",
     "look": "node tools/look.ts"
   },
