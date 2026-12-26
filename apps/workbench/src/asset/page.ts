@@ -153,7 +153,7 @@ export class AssetPage {
   open(from?: Coming): void {
     const { ground } = this;
     this.#hold(this.#world.root);
-    this.#say(from?.px ?? 0);
+    this.#say(from?.px ?? 0, false);
     this.#measure();
     ground.lay(this.element);
     this.#stage = new Stage({
@@ -221,10 +221,11 @@ export class AssetPage {
   /** What a key does that is not the picture's own. Says whether it did anything. */
   key(event: KeyboardEvent): boolean {
     if (event.key === 'Escape') {
-      const whole = this.#held?.whole;
+      const { held } = this.ground.reached;
       if (this.#notes.open) this.#notes.close();
       else if (this.#maker.open) this.#maker.put(false);
-      else if (whole) this.ground.go(whole.path);
+      else if (this.ground.close) this.ground.go(held.path);
+      else if (held.whole) this.ground.go(held.whole.path);
       else this.#options.onLeave();
       return true;
     }
@@ -280,7 +281,7 @@ export class AssetPage {
     const { ago } = this.clock;
     const dial = this.#world.dialOf(held);
     this.#hold(held);
-    this.#say(frame.px);
+    this.#say(frame.px, this.ground.close);
     this.#maker.show(held.facts, picture.bodies.find((body) => body.node === held)?.view.now, frame.px);
     this.#options.onPicture();
 
@@ -300,13 +301,13 @@ export class AssetPage {
     this.#dial.lay(held.facts.changes?.complexity ?? []);
   }
 
-  /** What there is to say of what the reader has come to, when it is so tall. */
-  #say(px: number): void {
+  /** What there is to say of what the reader has come to, when it is so tall. `close` is closer than all of it has room for. */
+  #say(px: number, close: boolean): void {
     const held = this.#held!;
     const { ago, pace } = this.clock;
     const dial = this.#world.dialOf(held);
     const hand = this.#options.library.get(held.facts.id)?.form.hand;
-    this.#heading.show(held, ago);
+    this.#heading.show({ held, ago, close });
     this.#invitations.show({ held, ago, pace, px, hint: hand?.hint });
     this.#caption.show(this.#teller.tell(held.facts, standing(ago, px, dial)));
     this.#dial.show(dial);

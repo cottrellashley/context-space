@@ -1,6 +1,6 @@
 import type { Frame, Node, Stage, Standpoint } from '@hkp/engine';
 import { make } from '../make.ts';
-import { fitIn, groundFor } from './fit.ts';
+import { fitIn, groundFor, type Size } from './fit.ts';
 
 /** The reader can bring a thing down to this share of what fits before the camera holds against them. */
 const LEAST = 0.4;
@@ -19,6 +19,7 @@ export class Ground {
   readonly #view: HTMLElement;
   readonly #root: Node;
   #stage: Stage | undefined;
+  #size: Size = { width: 0, height: 0 };
   #fit = 0;
   /** Where it lies, and how much fits on it, in one line for telling whether that has changed. */
   #lies = '';
@@ -64,6 +65,7 @@ export class Ground {
       height: box.height,
     };
     const { left, top, width, height } = groundFor(room, whole);
+    this.#size = { width: box.width, height: box.height };
     const fit = fitIn(this.#root.facts, room);
     const lies = `${left} ${top} ${width} ${height} ${fit}`;
     if (lies === this.#lies) return false;
@@ -90,11 +92,12 @@ export class Ground {
   }
 
   /** Show a thing so tall, in pixels, or as tall as there is room for. It takes the time it needs if none is given. */
-  go(path: string, px = this.#fitOf(path), seconds?: number): void {
+  go(path: string, px?: number, seconds?: number): void {
     const node = this.#stage!.world.find(path);
     if (!node) return;
-    if (node === this.#root) this.loosen(px);
-    this.#stage!.go(path, { fill: px / this.#unit(node), ...(seconds === undefined ? {} : { seconds }) });
+    const tall = px ?? this.#fitOf(node);
+    if (node === this.#root) this.loosen(tall);
+    this.#stage!.go(path, { fill: tall / this.#unit(node), ...(seconds === undefined ? {} : { seconds }) });
   }
 
   /** Stand where an address says. */
@@ -115,6 +118,12 @@ export class Ground {
     if (held === this.#root) return { held, frame };
     const whole = world.frameOf(this.#root, held, frame, now);
     return whole.px < this.#fit * WHOLE ? { held: this.#root, frame: whole } : { held, frame };
+  }
+
+  /** Whether the reader is closer to that than all of it has room for. */
+  get close(): boolean {
+    const { held, frame } = this.reached;
+    return frame.px > this.#fitOf(held) * WHOLE;
   }
 
   /** Whether all of it is in its room, as it is to begin with. */
@@ -140,11 +149,8 @@ export class Ground {
     camera.limits = { ...camera.limits, out: least / this.#unit(this.#root) };
   }
 
-  #fitOf(path: string): number {
-    const node = this.#stage!.world.find(path);
-    if (!node || node === this.#root) return this.#fit;
-    const { width, height } = this.room.getBoundingClientRect();
-    return fitIn(node.facts, { width, height });
+  #fitOf(node: Node): number {
+    return node === this.#root ? this.#fit : fitIn(node.facts, this.#size);
   }
 
   /**

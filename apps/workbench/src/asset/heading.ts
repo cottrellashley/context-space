@@ -3,9 +3,17 @@ import { make, say } from '../make.ts';
 import { heading } from '../words/names.ts';
 import { saySize } from '../words/size.ts';
 
+/** What the reader has come to, for the head of the page. */
+interface Come {
+  readonly held: Node;
+  readonly ago: Ago;
+  /** They are closer to it than all of it has room for. */
+  readonly close: boolean;
+}
+
 /**
- * What the camera has hold of, with its true size, and the way back out: the library, and everything that this is part of.
- * The largest comes first, and each can be gone back to.
+ * What the camera has hold of, with its true size, and the way back out: the library, everything that this is part of, and
+ * all of the thing itself for a reader who is too close to see that. The largest comes first, and each can be gone back to.
  */
 export class Heading {
   readonly element: HTMLElement;
@@ -16,6 +24,7 @@ export class Heading {
   readonly #out: HTMLAnchorElement;
   readonly #goTo: (path: string) => void;
   #held: Node | undefined;
+  #close = false;
 
   constructor({ leave, goTo }: { leave: () => void; goTo: (path: string) => void }) {
     this.#goTo = goTo;
@@ -43,22 +52,19 @@ export class Heading {
     );
   }
 
-  show(held: Node, ago: Ago): void {
+  show({ held, ago, close }: Come): void {
     const metres = metresOf(held.facts, ago);
     say(this.#size, metres === null ? 'no size' : saySize(metres));
-    if (held === this.#held) return;
+    if (held === this.#held && close === this.#close) return;
     this.#held = held;
-    const wholes = held.line
-      .slice(0, -1)
-      .map((whole) =>
-        make(
-          'button',
-          { class: 'reach', type: 'button', on: { click: () => this.#goTo(whole.path) } },
-          heading(whole.facts.name),
-        ),
-      );
-    this.#way.replaceChildren(this.#out, ...wholes);
+    this.#close = close;
+    const wholes = held.line.slice(0, -1).map((whole) => this.#step(heading(whole.facts.name), whole));
+    this.#way.replaceChildren(this.#out, ...wholes, ...(close ? [this.#step('All of it', held)] : []));
     this.#name.textContent = heading(held.facts.name);
     this.#gloss.textContent = held.facts.say;
+  }
+
+  #step(name: string, to: Node): HTMLButtonElement {
+    return make('button', { class: 'reach', type: 'button', on: { click: () => this.#goTo(to.path) } }, name);
   }
 }
