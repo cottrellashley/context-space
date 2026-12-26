@@ -99,6 +99,13 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2011,
     url: 'https://doi.org/10.1038/nature10372',
   },
+  'mcnichol-2021': {
+    title:
+      'Evaluating and Improving Small Subunit rRNA PCR Primer Coverage for Bacteria, Archaea, and Eukaryotes Using Metagenomes from Global Ocean Surveys',
+    by: 'Jesse McNichol, Paul M. Berube, Steven J. Biller and Jed A. Fuhrman, in mSystems 6',
+    year: 2021,
+    url: 'https://doi.org/10.1128/mSystems.00565-21',
+  },
   'meyer-1999': {
     title: 'Archaeopteris is the earliest known modern tree',
     by: 'Brigitte Meyer-Berthaud, Stephen E. Scheckler and Jobst Wendt, in Nature 398',

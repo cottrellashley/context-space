@@ -13,6 +13,10 @@ export const dna = facts({
     source: [
       'watson-1953',
       'alberts-2002',
+      // which way it is wound, and what goes with what
+      'clark-2018',
+      // the order of the rungs, which can be read when it is large
+      'mcnichol-2021',
       'moody-2024',
       guess('Everything alive has it, so it is taken to be as old as the ancestor they all share.'),
     ],
