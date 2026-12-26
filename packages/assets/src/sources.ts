@@ -12,6 +12,18 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'arkenberg-2002': {
+    title: 'Renaissance Violins',
+    by: 'Rebecca Arkenberg, The Metropolitan Museum of Art',
+    year: 2002,
+    url: 'https://www.metmuseum.org/essays/renaissance-violins',
+  },
+  'british-museum-2026': {
+    title: 'Queen’s Lyre, found at Ur',
+    by: 'The British Museum, object 1928,1010.1.a',
+    year: 2026,
+    url: 'https://artsandculture.google.com/asset/queen-s-lyre/hQGYmBMqQ6fKOw',
+  },
   'cadw-2026': {
     title: 'Pentre Ifan Burial Chamber',
     by: 'Cadw, for the Welsh Government',
@@ -29,6 +41,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Empire State Building',
     year: 2026,
     url: 'https://www.esbnyc.com/about/facts-figures',
+  },
+  'hemingway-2002': {
+    title: 'The Kithara in Ancient Greece',
+    by: 'Colette Hemingway, The Metropolitan Museum of Art',
+    year: 2002,
+    url: 'https://www.metmuseum.org/essays/the-kithara-in-ancient-greece',
   },
   'hemingway-2003': {
     title: 'Architecture in Ancient Greece',
@@ -83,6 +101,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Simon A. Wilde, John W. Valley, William H. Peck and Colin M. Graham, in Nature 409',
     year: 2001,
     url: 'https://doi.org/10.1038/35051550',
+  },
+  'wolfe-2026': {
+    title: 'Violin acoustics: an introduction',
+    by: 'Joe Wolfe, University of New South Wales',
+    year: 2026,
+    url: 'https://www.phys.unsw.edu.au/jw/violintro.html',
   },
   'woolley-1924': {
     title: 'The Ziggurat of Ur',

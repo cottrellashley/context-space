@@ -2,12 +2,14 @@ import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { book } from './book/facts.ts';
 import { city } from './city/facts.ts';
 import { dolmen } from './dolmen/facts.ts';
+import { lyre } from './lyre/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { stone } from './stone/facts.ts';
 import { tablet } from './tablet/facts.ts';
 import { temple } from './temple/facts.ts';
 import { tokens } from './tokens/facts.ts';
 import { town } from './town/facts.ts';
+import { violin } from './violin/facts.ts';
 
 /** What an asset is comes with the library. How it looks is fetched the first time it is on a screen. */
 const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry => ({
@@ -20,12 +22,14 @@ const shelf: readonly Entry[] = [
   on(book, () => import('./book/index.ts')),
   on(city, () => import('./city/index.ts')),
   on(dolmen, () => import('./dolmen/index.ts')),
+  on(lyre, () => import('./lyre/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(stone, () => import('./stone/index.ts')),
   on(tablet, () => import('./tablet/index.ts')),
   on(temple, () => import('./temple/index.ts')),
   on(tokens, () => import('./tokens/index.ts')),
   on(town, () => import('./town/index.ts')),
+  on(violin, () => import('./violin/index.ts')),
 ];
 
 export const library = (): Library => new Library(shelf);
