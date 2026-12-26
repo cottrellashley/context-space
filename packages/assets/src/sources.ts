@@ -62,6 +62,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1997,
     url: 'https://doi.org/10.1038/42842',
   },
+  'lepeco-2025': {
+    title: 'A hell ant from the Lower Cretaceous of Brazil',
+    by: 'Anderson Lepeco and others, in Current Biology 35',
+    year: 2025,
+    url: 'https://doi.org/10.1016/j.cub.2025.03.023',
+  },
   'moody-2024': {
     title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
     by: 'Edmund R. R. Moody and others, in Nature Ecology & Evolution 8',
@@ -109,5 +115,11 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Simon A. Wilde, John W. Valley, William H. Peck and Colin M. Graham, in Nature 409',
     year: 2001,
     url: 'https://doi.org/10.1038/35051550',
+  },
+  'zollikofer-1994': {
+    title: 'Stepping patterns in ants: I. Influence of speed and curvature',
+    by: 'Christoph P. E. Zollikofer, in Journal of Experimental Biology 192',
+    year: 1994,
+    url: 'https://doi.org/10.1242/jeb.192.1.95',
   },
 };
