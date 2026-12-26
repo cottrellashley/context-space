@@ -54,6 +54,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2016,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5035902',
   },
+  'joyce-2013': {
+    title: "Euclid's Elements, book XIII, proposition 16",
+    by: 'Euclid, in the edition of David E. Joyce, Clark University',
+    year: 2013,
+    url: 'https://mathcs.clarku.edu/~djoyce/elements/bookXIII/propXIII16.html',
+  },
   'libbrecht-2019': {
     title: 'Snow Crystals',
     by: 'Kenneth G. Libbrecht',
