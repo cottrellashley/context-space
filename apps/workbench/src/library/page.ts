@@ -95,7 +95,7 @@ export class LibraryPage {
     this.#title = make(
       'header',
       { class: 'title' },
-      surfaceButton(),
+      surfaceButton().element,
       make('h1', {}, 'The library'),
       make('p', { class: 'lede' }, 'Everything drawn so far, at one moment of time.'),
       make(

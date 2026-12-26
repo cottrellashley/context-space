@@ -23,9 +23,14 @@ function turn(): void {
 }
 
 /** The disc that is half dark. It turns the paper over to the blackboard, and back. */
-export function surfaceButton(): HTMLButtonElement {
-  const name = (): string => (now() === 'board' ? 'Switch to paper' : 'Switch to the blackboard');
-  const button = make(
+export interface SurfaceButton {
+  readonly element: HTMLButtonElement;
+  /** The page it is on is going. */
+  end(): void;
+}
+
+export function surfaceButton(): SurfaceButton {
+  const element = make(
     'button',
     { class: 'glyph', type: 'button', on: { click: turn } },
     mark(
@@ -35,10 +40,19 @@ export function surfaceButton(): HTMLButtonElement {
       mark('path', { d: 'M12 4a8 8 0 0 1 0 16z', class: 'solid' }),
     ),
   );
-  const label = (): void => button.setAttribute('aria-label', name());
+  const name = (): void =>
+    element.setAttribute('aria-label', now() === 'board' ? 'Switch to paper' : 'Switch to the blackboard');
   // there is one of these on each page, and either may have been used
-  new MutationObserver(label).observe(root, { attributes: true, attributeFilter: ['data-surface'] });
-  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', label);
-  label();
-  return button;
+  const watch = new MutationObserver(name);
+  watch.observe(root, { attributes: true, attributeFilter: ['data-surface'] });
+  const scheme = matchMedia('(prefers-color-scheme: dark)');
+  scheme.addEventListener('change', name);
+  name();
+  return {
+    element,
+    end() {
+      watch.disconnect();
+      scheme.removeEventListener('change', name);
+    },
+  };
 }

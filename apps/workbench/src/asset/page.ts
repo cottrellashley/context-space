@@ -81,6 +81,8 @@ export class AssetPage {
   #tall = 0;
   #was = '';
   #told = '';
+  /** The timer of a fitting that has been put off. */
+  #later = 0;
   /** What the reader has done to it, when that last changed, and how often it has been found changing still. */
   #hand: { state: unknown; at: number; looks: number } = { state: undefined, at: 0, looks: 0 };
 
@@ -128,13 +130,15 @@ export class AssetPage {
     });
     this.ground = new Ground(this.view, this.#world.root);
     this.#words = make('div', { class: 'words' }, this.#invitations.element, this.#caption.element);
+    const surface = surfaceButton();
+    this.#ends.push(surface.end);
     this.element = make(
       'main',
       { class: 'asset' },
       this.view,
       this.ground.room,
       this.#heading.element,
-      make('div', { class: 'corner' }, surfaceButton()),
+      make('div', { class: 'corner' }, surface.element),
       this.#dial.element,
       this.#words,
       this.#notes.element,
@@ -236,6 +240,7 @@ export class AssetPage {
   }
 
   end(): void {
+    clearTimeout(this.#later);
     this.#rest.end();
     this.#maker.end();
     for (const end of this.#ends) end();
@@ -254,8 +259,9 @@ export class AssetPage {
 
   /** The window has another size, or the words need more of it. What is on its way is let come to its end first. */
   #refit(): void {
+    clearTimeout(this.#later);
     if (this.#stage.camera.flying) {
-      setTimeout(() => this.#refit(), 100);
+      this.#later = window.setTimeout(() => this.#refit(), 100);
       return;
     }
     this.#caption.fit();
