@@ -9,6 +9,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@hkp/border": "*",
     "@hkp/chosen": "*",
     "@hkp/finder": "*",
     "@hkp/minimap": "*",

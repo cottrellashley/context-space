@@ -1,68 +1,50 @@
 # The border between the universe and the mind
 
-The whole universe is at one end of one shape. The world of the mind is at the other. An eye is between them. This replaces the earlier plan, a line drawn round one person.
+The whole universe is at one end of a shape. The world of the mind is at the other. An eye is between them. Each end is a world to go into, so each has as much of the page as it can, and the join between them is short.
 
-Nothing here is built. The pictures are the real model with the shape drawn over it by hand. The universe in them is the model's own.
+![Both worlds from outside](images/two-worlds-both.png)
 
-The form comes from a drawing by the physicist John Wheeler, a letter U that ends in an eye looking back at its own beginning. He used it to ask whether those who look at the universe have a part in making it. [Physicists disagree about that](https://discovermagazine.com/the-sciences/does-the-universe-exist-if-were-not-looking), and the site does not take a side. Our drawing is our own.
-
-## The two ways to draw it
-
-### The universe in a cone
-
-![The universe held at one end, an eye, and the mind at the other end](images/two-worlds-cone.png)
-
-The universe, as it is at the date you are at, sits whole in one end. That end narrows to the eye. Its lines gather, enter the pupil, and open out behind it as the mind.
-
-The shape is a place and not a date. Go back in time and the universe inside it shrinks, as it does in the model now. The line of time at the foot of the page works as before.
-
-### The shape as time
-
-![The Big Bang at the thin end, today at the eye](images/two-worlds-time.png)
-
-The thin end is the Big Bang and the eye is now. The universe widens on the way. The eye looks across the gap at the beginning, as in Wheeler's drawing. The early part is stretched so that it can be seen.
-
-This tells the better story in one look. It has two costs. It is a second line of time beside the one at the foot of the page, and at any date before today the reader is in the middle of the shape and not at the end with the eye.
-
-**The first is the one to build**, because it holds the whole universe at every date. The second could be a picture on the page about Wheeler.
+The form comes from a drawing by the physicist John Wheeler, a letter U that ends in an eye looking back at its own beginning. He used it to ask whether those who look at the universe have a part in making it. [Physicists disagree about that](https://discovermagazine.com/the-sciences/does-the-universe-exist-if-were-not-looking), and the site does not take a side. The shape is a drawing and not a claim about how things are.
 
 ## Finding it and going through
 
-1. Zoom out until the universe is a ball with empty page round it. The model already does this.
-2. Go on, and the shape closes round the ball. Then the eye comes into view, and the mind.
-3. Touch the eye or the mind, or zoom in on either. You follow the lines through the pupil.
-4. To return, zoom out of the mind. You come to the same shape from the other side, and go back through the same eye.
+1. Zoom out until the whole universe is on the page. The shape closes round it by itself, because the two are drawn to one scale.
+2. Touch the mind or the eye, or zoom in over them. The eye turns to face you, and its pupil opens on the mind.
+3. Inside, the mind fills the page and the shape is gone. Zoom out, press Escape or use "Back to both worlds" to return.
 
-![Passing through the pupil](images/two-worlds-through.png)
+![The eye turning to face the reader](images/two-worlds-eye.png)
 
-Both worlds therefore have the same outside. The date does not change on the way, and time waits. What was held in the universe is still held when you return.
+The date does not change on the way, and time waits in the mind. From outside, moving time makes the universe larger or smaller inside its end.
 
-## The mind's end
+## Inside the mind
 
-It has no far edge. Its outline fades, because nobody knows where it stops. Near the eye is what comes from the senses. Further on are mathematics, philosophy, art and the rest, placed by the links between them. The three names in the picture only show where names would go.
+![The mind](images/two-worlds-mind.png)
 
-## One person as a small eye
+It is a world with its own things in it. They come from the site's own list of subjects, in `public/plates.html`, so nothing was made up for it: nine fields, 67 subjects, what is in each, and what each leans on. The subjects of matter, such as physics and chemistry, are left out, because what they study is in the other world.
 
-![A small eye at Franklin, 1752](images/two-worlds-person.png)
+- From far off there are only the fields. Closer, each subject has its name. Closest, what is in it stands round it.
+- A line joins a subject to what it leans on. A blue-green one is mathematics.
+- A touch on a name goes there. "Read about it" opens a page made from the same list, and its links move the mind.
 
-Franklin can still be a way in. At a date when somebody is recorded as holding an idea, a small copy of the same eye opens where they are. It leads to the same mind, and arrives at that idea. So there is one kind of border, met at two sizes.
+![Set theory, close by](images/two-worlds-subject.png)
 
-You can go in by one person and come out by another who held the same idea, such as Dalibard at Marly in May 1752. The records decide who has an eye. Nobody without one should be taken to have had no ideas, only none that are recorded.
+Fields stand where they were put by hand, near what they lean on. How far apart they are means nothing more.
 
 ## On a phone
 
+The two ends stand one above the other.
+
 ![The shape on a phone](images/two-worlds-phone.png)
 
-It stands upright between the heading and the mini-map. Both ends are large enough to touch. A side page covers it while open.
+## How it is built
 
-## What it needs
+`packages/border` holds the shape, the way through and the mind. It draws on a canvas over the sky. `packages/eye` draws the eye. The universe asks the border four things: where the middle of the page is, how far the eye may go, whether a zoom, a drag or a touch was meant for it, and which names to show. `tools/border/make.ts` writes the list of subjects again when the site's list changes.
 
-- **From the universe model:** room to zoom out past the ball, and the shape drawn as one solid that can turn a little.
-- **From the state:** which world the reader is in, and by which eye they came.
-- **From the visual direction:** the eye as a piece of its own, in the same hatching as the globes.
+A link to `mind:sets` goes to a subject from anywhere.
 
 ## What is not settled
 
-- Whether the eye is shut at dates before anybody was there to see. It would open when the first mind is recorded, and choosing that date is a claim.
-- Whether the mind has a mini-map of its own.
-- Whether the shape is a view of the world from outside, which nobody has, or only a map. The page should say that it is a drawing.
+- **A person as a way in.** A small copy of the same eye could open where somebody held an idea, such as Franklin in 1752. It is drawn in the history of this file and not built.
+- **Time in the mind.** The subjects have no dates. The ideas in the records do, and could be placed among the subjects.
+- **Whether the eye is shut** at dates before anybody was there to see. Choosing when it opens is a claim.
+- **Physics in both worlds.** The laws of nature are found in the universe and written in the mind. For now they are only in the first.
