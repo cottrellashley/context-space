@@ -1,4 +1,4 @@
-import { facts, fromYear } from '@hkp/engine';
+import { facts, fromYear, guess } from '@hkp/engine';
 
 export const pendulumClock = facts({
   id: 'pendulum-clock',
@@ -9,7 +9,11 @@ export const pendulumClock = facts({
     size: 2.04,
     complexity: 0.78,
     life: { from: fromYear(1656) },
-    source: ['vincent-2003', 'science-museum-2026'],
+    source: [
+      'vincent-2003',
+      'science-museum-2026',
+      guess('It is drawn as the tall clocks were some twenty years after the first one.'),
+    ],
   },
   values: {},
   bounds: [-0.245, 0.24, -0.53, 0.485],
