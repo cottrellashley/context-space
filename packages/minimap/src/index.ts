@@ -109,6 +109,14 @@ const SPREAD: Readonly<Record<'tall' | 'wide', readonly (readonly Point[])[]>> =
       [0.31, 0.74],
       [0.69, 0.75],
     ],
+    [
+      [0.16, 0.27],
+      [0.5, 0.22],
+      [0.84, 0.27],
+      [0.17, 0.74],
+      [0.5, 0.77],
+      [0.81, 0.73],
+    ],
   ],
   wide: [
     [],
@@ -134,6 +142,14 @@ const SPREAD: Readonly<Record<'tall' | 'wide', readonly (readonly Point[])[]>> =
       [0.5, 0.36],
       [0.7, 0.56],
       [0.9, 0.36],
+    ],
+    [
+      [0.09, 0.36],
+      [0.25, 0.57],
+      [0.41, 0.36],
+      [0.58, 0.57],
+      [0.74, 0.36],
+      [0.9, 0.57],
     ],
   ],
 };
@@ -258,7 +274,7 @@ export class MiniMap {
       const own = this.#in(g.id);
       const c = place(this.#at[g.id]);
       own.forEach((s, i) => {
-        const [u, v] = SPREAD[wide ? 'wide' : 'tall'][Math.min(5, own.length)]![i] ?? [0.5, 0.5];
+        const [u, v] = SPREAD[wide ? 'wide' : 'tall'][Math.min(6, own.length)]![i] ?? [0.5, 0.5];
         s.spread = place([u, v]);
         // they are close together until the map opens there
         s.home = [c[0] + (u - 0.5) * w * 0.24, c[1] + (v - 0.5) * (h - top) * 0.26];
