@@ -3,7 +3,9 @@ import { city } from './city/facts.ts';
 import { dolmen } from './dolmen/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { stone } from './stone/facts.ts';
+import { tablet } from './tablet/facts.ts';
 import { temple } from './temple/facts.ts';
+import { tokens } from './tokens/facts.ts';
 import { town } from './town/facts.ts';
 
 /** What an asset is comes with the library. How it looks is fetched the first time it is on a screen. */
@@ -18,7 +20,9 @@ const shelf: readonly Entry[] = [
   on(dolmen, () => import('./dolmen/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(stone, () => import('./stone/index.ts')),
+  on(tablet, () => import('./tablet/index.ts')),
   on(temple, () => import('./temple/index.ts')),
+  on(tokens, () => import('./tokens/index.ts')),
   on(town, () => import('./town/index.ts')),
 ];
 

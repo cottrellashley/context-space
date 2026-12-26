@@ -48,11 +48,23 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1918,
     url: 'https://cts.perseids.org/read/greekLit/tlg0525/tlg001/perseus-eng2/5.10.3-5.11.4',
   },
+  'schmandt-besserat-2026': {
+    title: 'Tokens: their Significance for the Origin of Counting and Writing',
+    by: 'Denise Schmandt-Besserat, University of Texas at Austin',
+    year: 2026,
+    url: 'https://sites.utexas.edu/dsb/tokens/tokens/',
+  },
   'schulz-paulsson-2019': {
     title: 'Radiocarbon dates and Bayesian modeling support maritime diffusion model for megaliths in Europe',
     by: 'Bettina Schulz Paulsson, in Proceedings of the National Academy of Sciences 116',
     year: 2019,
     url: 'https://doi.org/10.1073/pnas.1813268116',
+  },
+  'spar-2004': {
+    title: 'The Origins of Writing',
+    by: 'Ira Spar, The Metropolitan Museum of Art',
+    year: 2004,
+    url: 'https://www.metmuseum.org/essays/the-origins-of-writing',
   },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
