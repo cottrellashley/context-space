@@ -312,6 +312,19 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2017,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC5452959',
   },
+  'head-2010': {
+    title:
+      'Global distribution of large lunar craters: implications for resurfacing and impactor populations',
+    by: 'J. W. Head and others, in Science 329',
+    year: 2010,
+    url: 'https://doi.org/10.1126/science.1195050',
+  },
+  'hiesinger-2011': {
+    title: 'Ages and stratigraphy of lunar mare basalts: a synthesis',
+    by: 'H. Hiesinger and others, in Geological Society of America Special Papers 477',
+    year: 2011,
+    url: 'https://elib.dlr.de/73840/',
+  },
   'highlighting-japan-2022': {
     title: 'The lighting of Japan',
     by: 'Highlighting Japan, Government of Japan',
@@ -791,6 +804,14 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2015,
     url: 'https://arxiv.org/pdf/1410.3829',
   },
+  'solar-system-scope': {
+    title: 'Solar textures: the Moon',
+    by: 'Solar System Scope, from pictures by NASA',
+    year: 2017,
+    url: 'https://www.solarsystemscope.com/textures/',
+    licence: 'CC BY 4.0',
+    credit: 'Outlines of the dark plains of the Moon taken from a map by Solar System Scope. CC BY 4.0.',
+  },
   'sperling-2022': {
     title: 'Breathless through time',
     by: 'E. A. Sperling and others, in Biological Bulletin',
@@ -919,6 +940,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2021,
     url: 'https://arxiv.org/abs/2103.02011v1',
   },
+  'wikipedia-copernicus': {
+    title: 'Copernicus (lunar crater)',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Copernicus_(lunar_crater)',
+  },
   'wikipedia-craton': {
     title: 'Craton',
     by: 'Wikipedia',
@@ -973,6 +1000,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://en.wikipedia.org/wiki/Pangaea',
   },
+  'wikipedia-ray-system': {
+    title: 'Ray system',
+    by: 'Wikipedia, with its pages on each crater',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Ray_system',
+  },
   'wikipedia-street-light': {
     title: 'Street light',
     by: 'Wikipedia',
@@ -984,6 +1017,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Wikipedia',
     year: 2026,
     url: 'https://en.wikipedia.org/wiki/Supercontinent',
+  },
+  'wikipedia-tycho': {
+    title: 'Tycho (lunar crater)',
+    by: 'Wikipedia',
+    year: 2026,
+    url: 'https://en.wikipedia.org/wiki/Tycho_(lunar_crater)',
   },
   'wikipedia-uruk': {
     title: 'Uruk',
