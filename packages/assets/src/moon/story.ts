@@ -1,6 +1,7 @@
 import { type Ago, guess, type State } from '@hkp/engine';
 import { afterwards } from '../_shared/struck.ts';
 import type { MoonValues } from './values.ts';
+import { FIRST_VISIT, LAST_VISIT } from './visits.ts';
 
 /** What happened to the Moon, from the oldest to the youngest. */
 export const story: readonly State<MoonValues>[] = [
@@ -88,11 +89,20 @@ export const story: readonly State<MoonValues>[] = [
     set: {},
     source: 'wikipedia-tycho',
   },
+  {
+    at: LAST_VISIT,
+    id: 'visited',
+    say: 'Twelve people have walked on it, at the six places that are marked.',
+    set: {},
+    source: ['nasa-apollo-program', 'nasa-apollo-sites'],
+  },
 ];
 
 /** The moments that matter, the ones above and those between which something happens that needs room. */
 export const stops: readonly Ago[] = [
   0,
+  LAST_VISIT,
+  FIRST_VISIT,
   9.5e7,
   1.1e8,
   7.75e8,

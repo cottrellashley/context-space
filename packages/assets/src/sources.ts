@@ -550,6 +550,18 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2025,
     url: 'https://arxiv.org/abs/2505.11263v2',
   },
+  'nasa-apollo-program': {
+    title: 'What was the Apollo program?',
+    by: 'NASA STEM Team',
+    year: 2025,
+    url: 'https://www.nasa.gov/learning-resources/for-kids-and-students/what-was-the-apollo-program-grades-5-8/',
+  },
+  'nasa-apollo-sites': {
+    title: 'Apollo landing site coordinates',
+    by: 'NASA Space Science Data Coordinated Archive',
+    year: 2017,
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/lunar/lunar_sites.html',
+  },
   'nasa-moon': {
     title: 'Moon fact sheet',
     by: 'NASA Space Science Data Coordinated Archive',

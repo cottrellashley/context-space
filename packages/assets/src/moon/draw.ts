@@ -9,6 +9,7 @@ import { pose } from './pose.ts';
 import { drawRays, drawThrown } from './rays.ts';
 import { drawNight } from './shade.ts';
 import type { MoonView } from './view.ts';
+import { drawVisits } from './visits.ts';
 import { drawCrust, drawCurrents, drawRubble, grown } from './young.ts';
 
 const globe = new Globe();
@@ -44,6 +45,7 @@ function drawBall(pen: Pen, view: MoonView, size: number, colours: Colours): voi
   drawCrust(pen, globe, patch, now.crust, ease(CLOSED - view.ago, 0, 2.2e8), colours);
   drawGround(pen, view, colours);
   drawNight(pen, size, 1 - ease(now.molten, 0.1, 0.7));
+  drawVisits(pen, globe, view.ago);
   // the outline is heavier on the side that is turned from the light, and in chalk on the side that is turned to it
   const heavy = 0.0045 * (pen.inks.board ? -1 : 1);
   crescent(pen, globe, -heavy, -heavy * 0.9);
