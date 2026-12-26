@@ -1,23 +1,16 @@
-import { clamp, ease, mix, type Pen, type Trace } from '@hkp/engine';
-import { limb } from './limb.ts';
-import { type Dot, flow, pairs } from './marks.ts';
+import { clamp, ease, mix, type Pen, TAU, type Trace } from '@hkp/engine';
+import { armLine, BACK, FRONT, legLine } from './figure.ts';
+import type { Dot } from './marks.ts';
+import { ring } from './ring.ts';
+import { arm, hips, leg } from './stride.ts';
 
-/** From the shoulders over the chest to the seat, and up the back. */
-const TRUNK = pairs([
-  -0.03, -0.35, 0.02, -0.352, 0.05, -0.3, 0.062, -0.225, 0.046, -0.13, 0.048, -0.04, 0.046, 0.028, 0, 0.046,
-  -0.05, 0.03, -0.058, -0.03, -0.04, -0.13, -0.054, -0.225, -0.056, -0.3,
-]);
-/** From the brow down the face to the chin, and up the back of the head and over it. */
-const HEAD = pairs([
-  0.0605, -0.453, 0.058, -0.441, 0.0715, -0.421, 0.06, -0.4125, 0.0615, -0.406, 0.0565, -0.4005, 0.0595,
-  -0.3945, 0.055, -0.388, 0.0545, -0.379, 0.043, -0.371, 0.02, -0.375, -0.012, -0.382, -0.0275, -0.4, -0.033,
-  -0.419, -0.0325, -0.4395, -0.0265, -0.459, -0.0155, -0.476, -0.001, -0.487, 0.0155, -0.4915, 0.0315, -0.489,
-  0.0455, -0.4795, 0.0555, -0.4665,
-]);
-const SHOULDER: Dot = [0.004, -0.292];
-const HIP: Dot = [0, 0.005];
-/** Where the feet are set down. */
-export const GROUND = 0.47;
+export { GROUND } from './stride.ts';
+
+const SHOULDER: Dot = [-0.002, -0.296];
+/** How high the hips are in the outline of the body. */
+const HIPS = -0.008;
+/** How far the body leans into the walk. */
+const LEAN = 0.03;
 /** Up to this height in pixels it is one black shape, with no lines in it. */
 const SMALL = 64;
 
@@ -27,45 +20,6 @@ const joined =
   (to) => {
     for (const shape of shapes) shape(to);
   };
-
-/** The far end of something that hangs from a point and leans forward by so much. */
-const hung = ([x, y]: Dot, lean: number, long: number): Dot => [
-  x + long * Math.sin(lean),
-  y + long * Math.cos(lean),
-];
-
-function arm(turn: number, bend: number): Trace {
-  const lean = 0.36 * Math.sin(turn);
-  const elbow = hung(SHOULDER, lean, 0.155);
-  const wrist = hung(elbow, lean + bend, 0.135);
-  const fingers = hung(wrist, lean + 1.4 * bend, 0.036);
-  return joined(
-    limb(SHOULDER, elbow, 0.024, 0.017),
-    limb(elbow, wrist, 0.017, 0.011),
-    limb(wrist, fingers, 0.0115, 0.0085),
-  );
-}
-
-/**
- * A leg, and how far down it reaches. It is in front of the body at a quarter of a turn, where its heel comes down. It
- * goes back straight and flat on its foot, and comes forward again bent at the knee.
- */
-function leg(turn: number): { readonly shape: Trace; readonly down: number } {
-  const lean = 0.4 * Math.sin(turn);
-  const bend = 0.1 + 0.42 * Math.max(0, Math.cos(turn + 0.5));
-  const toeUp = 0.22 * Math.max(0, Math.sin(turn + 0.25)) ** 4 - 0.75 * Math.max(0, Math.cos(turn + 1.5));
-  const knee = hung(HIP, lean, 0.225);
-  const heel = hung(knee, lean - bend, 0.225);
-  const toe = hung(heel, Math.PI / 2 + toeUp, 0.062);
-  return {
-    shape: joined(
-      limb(HIP, knee, 0.047, 0.031),
-      limb(knee, heel, 0.031, 0.017),
-      limb(heel, toe, 0.017, 0.01),
-    ),
-    down: Math.max(heel[1] + 0.017, toe[1] + 0.01),
-  };
-}
 
 export interface Walker {
   draw(pen: Pen): void;
@@ -80,40 +34,45 @@ export interface Walker {
  * paper parts the arm and the leg that are nearer from what is behind them.
  */
 export function walker(seconds: number): Walker {
-  const turn = 3.3 * seconds;
-  const [farLeg, nearLeg] = [leg(turn), leg(turn + Math.PI)];
-  const far = joined(arm(turn + Math.PI, 0.22), farLeg.shape);
-  const near = joined(
-    nearLeg.shape,
-    (to) => flow(to, TRUNK, true),
-    limb([0.002, -0.335], [0.008, -0.385], 0.024, 0.021),
-    (to) => flow(to, HEAD, true),
-  );
-  const nearArm = arm(turn, 0.26);
-  const whole = joined(far, near, nearArm);
-  // their weight goes down onto each foot in turn, and one foot is always on the ground
-  const down = { x: 0, y: GROUND - Math.max(farLeg.down, nearLeg.down), size: 1 };
+  const stride = ((((3.3 * seconds) / TAU + 0.25) % 1) + 1) % 1;
+  const other = (stride + 0.5) % 1;
+  const rise = hips(stride) - HIPS;
+  const carried = ([x, y]: Dot): Dot => [x + LEAN * (HIPS - y), y + rise];
+  const [front, back] = [FRONT.map(carried), BACK.map(carried)];
+  const shoulder = carried(SHOULDER);
 
-  /** The lines come up from the ground, and stop below the shoulder, because the arm grows out of it. */
-  const line = (pen: Pen, front: Trace): void => {
+  /** The body is in the outline of each leg, so that both legs grow out of it. */
+  const standing = (when: number): Trace => ring([...front, ...legLine(leg(when)), ...back]);
+  const [near, farLeg] = [standing(stride), standing(other)];
+  const [nearArm, farArm] = [other, stride].map((when) => ring(armLine(arm(shoulder, when)))) as [
+    Trace,
+    Trace,
+  ];
+  const behind = joined(farArm, farLeg, near);
+  const whole = joined(behind, nearArm);
+
+  /** The lines come up from the ground, and stop where a limb grows out of the body. */
+  const line = (pen: Pen, edge: Trace, highest: number): void => {
     if (pen.px <= SMALL) return;
-    const top = mix(0.5, SHOULDER[1] + 0.012, ease(pen.px, SMALL, 2 * SMALL));
+    const top = mix(0.5, highest, ease(pen.px, SMALL, 2 * SMALL));
     pen.within(
       (to) => to.rect(-1, top, 2, 1),
-      () => pen.ink(front, { ink: pen.inks.paper, weight: clamp(pen.px / 75, 1, 2.4) }),
+      () => pen.ink(edge, { ink: pen.inks.paper, weight: clamp(pen.px / 75, 1, 2.4) }),
     );
   };
+  const armpit = shoulder[1] + 0.012;
+  const groin = rise - 0.031;
 
   return {
-    draw: (pen) =>
-      pen.at(down, () => {
-        pen.fill(far);
-        pen.within(far, () => line(pen, near));
-        pen.fill(near);
-        pen.within(near, () => line(pen, nearArm));
-        pen.fill(nearArm);
-      }),
-    rim: (pen) => pen.at(down, () => line(pen, whole)),
-    within: (pen, draw) => pen.at(down, () => pen.within(whole, () => pen.at({ ...down, y: -down.y }, draw))),
+    draw(pen) {
+      pen.fill(joined(farArm, farLeg));
+      pen.within(farArm, () => line(pen, near, armpit));
+      pen.within(farLeg, () => line(pen, near, groin));
+      pen.fill(near);
+      pen.within(behind, () => line(pen, nearArm, armpit));
+      pen.fill(nearArm);
+    },
+    rim: (pen) => line(pen, whole, armpit),
+    within: (pen, draw) => pen.within(whole, draw),
   };
 }

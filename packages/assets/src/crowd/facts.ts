@@ -19,5 +19,5 @@ export const crowd = facts({
   // the one in front. Those behind are drawn with the crowd, because a part cannot be told to be out of step
   parts: [{ id: 'person', asset: 'person', is: 'made-of', at: { x: 0, y: 0, size: 1 } }],
   opens: [240, 240],
-  bounds: [-0.54, 0.51, -0.505, 0.48],
+  bounds: [-0.53, 0.555, -0.51, 0.485],
 });

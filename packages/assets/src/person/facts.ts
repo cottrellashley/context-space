@@ -13,5 +13,5 @@ export const person = facts({
     source: ['hublin-2017', 'roser-2021'],
   },
   values: {},
-  bounds: [-0.275, 0.23, -0.505, 0.48],
+  bounds: [-0.26, 0.28, -0.51, 0.485],
 });
