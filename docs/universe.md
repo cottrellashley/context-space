@@ -110,7 +110,7 @@ To add something is to fill in a folder and hand it in. The folder has the name 
 
 An asset has to have `id`, `tags`, `name`, `when`, `matters`, a `source`, and either `where` or a tie that says what it is held by or found in. All else is optional, and an asset with nothing more gets a plain page by itself.
 
-A page begins with its name and a short gloss between two lines of `---`. Then come a paragraph that sums it up and parts under `##`. A line of its own places something in it: `[Words](sim:swing)`, `[Words](plate:integral)` or `[Words](lesson:paths)`, which opens a lesson that the site has already. A page never says how it looks. That way every page is in the style of the site, and stays in it when the style changes.
+A page begins with its name and a short gloss between two lines of `---`. Then come a paragraph that sums it up and parts under `##`. A line of its own places something in it: `[Words](sim:swing)`, `[Words](plate:integral)` or `[Words](lesson:paths)`, which opens a lesson that the site has already. Its sources are those of its asset, and a list under `## Sources` if it has more. A page never says how it looks. That way every page is in the style of the site, and stays in it when the style changes.
 
 ### What has no place or date of its own
 
@@ -130,7 +130,7 @@ An electron is everywhere, and an algorithm is nowhere. Neither gets a made-up p
 | Time | 19 April 1775 to 3 September 1783 | 1 October 1908 to 26 May 1927 | from the first seconds on |
 | Brings along | three battles | the day of the moving assembly line | the day it was found, J. J. Thomson, and a page |
 | Tied to | four events that were here already, such as the Declaration of Independence | | the first atoms, which were here already |
-| Its page leads to | a plain one | a plain one | the lesson on many ways at once, and the plate of the path integral |
+| Its page leads to | a plain one | a plain one | the page on quantum mechanics, and the lesson on the sum over histories |
 
 No program was written for any of them.
 
@@ -166,10 +166,11 @@ This is for an agent or a person who reads sources and adds what they find. Many
 | Somebody in two places at once, or faster than anybody could go | A source with no day on which it was read |
 | Words that are too long, or carry the marks of a copied page | A simulation with a program of its own |
 | A tag that is not in the list, or a first tag that is a subject | A page that is not in the folder |
-| A page without a name, with HTML in it, or with a `go` link to an asset that isn't here | |
+| A page without a name, a first paragraph or a source, or with HTML in it | |
+| A link in a page to an asset, page, lesson, plate, simulation or figure that isn't here | |
 | A picture without a licence, or a file that has no place in a folder | |
 
-Not checked yet: whether a simulation names a real object of the engine with numbers it can take, and whether the plates and lessons that a page links to exist. Both wait for lists from the engine and from the pages.
+Not checked yet: whether a simulation names a real object of the engine with numbers it can take, which waits for a list from the engine, and whether the fonts of the site have every letter that is used.
 
 The checks find what is badly formed and what cannot be. They do not find what is false. Before a large import, a second agent that has not seen the first one's work should open the sources of a sample of it, and the share of mistakes decides whether the rest goes in. That is not built. Nor is a check that `say` is not too close to the words of its source.
 

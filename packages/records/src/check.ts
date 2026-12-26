@@ -16,7 +16,7 @@ export interface Recipe {
   readonly sources?: Readonly<Record<string, Source>>;
   readonly tags?: Tags;
 }
-/** What else can be in the folder, by its path from there. Only pages have their text read. */
+/** What else can be in the folder, by its path from there. What a page says is read by `tools/records/pages.ts`. */
 export interface Folder {
   readonly files: Readonly<Record<string, string>>;
 }
@@ -56,7 +56,7 @@ export function check(recipe: Recipe, shelf: Shelf, folder: Folder = { files: {}
   for (const [id, s] of Object.entries(recipe.sources ?? {})) {
     if (!s.read) out.push({ id, is: 'ask', say: 'This source does not say on which day it was read.' });
   }
-  out.push(...brought(recipe, folder, known));
+  out.push(...brought(recipe, folder));
   out.push(...twins(sound, shelf.assets));
   // what cannot be true shows when all of them are in the world together
   const ids = new Set(sound.map((e) => e.id));
@@ -103,7 +103,7 @@ function tagged(e: Written, tags: Tags, no: (say: string) => void): void {
 const PARTS =
   /^(recipe\.json|pages\/[a-z0-9-]+\.md|plates\/[a-z0-9-]+\.(json|svg)|sims\/[a-z0-9-]+\.(json|ts)|pictures\/[a-z0-9-]+\.(jpg|png|webp))$/;
 /** What the folder brings besides the recipe. */
-function brought(recipe: Recipe, { files }: Folder, known: ReadonlyMap<string, Written>): Finding[] {
+function brought(recipe: Recipe, { files }: Folder): Finding[] {
   const out: Finding[] = [];
   const pages = new Set(recipe.assets.map((e) => e.page));
   for (const [path, text] of Object.entries(files)) {
@@ -112,16 +112,6 @@ function brought(recipe: Recipe, { files }: Folder, known: ReadonlyMap<string, W
     const [part, file = ''] = path.split('/');
     const name = file.replace(/\.\w+$/, '');
     if (part === 'pages' && !pages.has(name)) no('No asset in the recipe has this page.');
-    if (part === 'pages') {
-      if (!/^---\n[\s\S]*?^name: *\S[\s\S]*?^---$/m.test(text)) no('It does not begin with its name.');
-      if (/<\/?[a-z!]/i.test(text))
-        no('It has HTML in it. A page is words, and links to simulations and plates.');
-      for (const [, id = '', , date] of text.matchAll(/\]\(go:([^)@]*)(@([^)]*))?\)/g)) {
-        if (!known.has(id)) no(`It leads to "${id}", and that is not here.`);
-        if (date !== undefined && !Number.isFinite(Number(date || 'x')))
-          no(`"${date}" is not a number of years.`);
-      }
-    }
     if (part === 'pictures') {
       const s = recipe.sources?.[`picture-${name}`];
       if (!s?.licence) no(`It needs a source called "picture-${name}" that says its licence.`);
