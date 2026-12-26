@@ -1,7 +1,9 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
+  type AnyAsset,
   bodyAt,
   Camera,
+  Clock,
   entry,
   type Frame,
   faultsOf,
@@ -11,12 +13,14 @@ import {
   leanings,
   type Moved,
   type Now,
+  type Outside,
   outOf,
   presenceOf,
   tempo,
   World,
 } from '../src/index.ts';
 import { ball, grain, shelf, stone, top } from './fixtures.ts';
+import { make } from './worlds.ts';
 
 const AGES = tempo([0, 6e3, 3e5, 1.5e8, 6e8, 3.8e9, 4.6e9, 13.6e9, 13.79962e9, 13.8e9]);
 const screen = { width: 390, height: 844 };
@@ -92,6 +96,31 @@ describe('a world', () => {
     expect(bodyAt(bodies, 195, 422)?.path).toBe('');
   });
 
+  it('finds what a finger is on before what it is only near', async () => {
+    const row = make(
+      'row',
+      { draw: () => {} },
+      {
+        parts: [0, 1, 2].map((i) => ({
+          id: `p${i}`,
+          asset: 'grain',
+          is: 'inside' as const,
+          at: { x: i * 0.03, y: 0, size: 0.02 },
+          opens: [10, 20] as const,
+        })),
+      },
+    );
+    const own = new Library([row, grain].map(entry));
+    const world = new World({ library: own, root: 'row' });
+    // things ten pixels tall and fifteen apart, so that the room each is given for a finger covers its neighbours
+    const bodies = world.survey(world.root, { x: 100, y: 422, px: 500, turn: 0 }, screen, at(0));
+    for (const i of [0, 1, 2]) expect(bodyAt(bodies, 100 + i * 15, 422)?.path).toBe(`p${i}`);
+    expect(bodyAt(bodies, 100 + 18, 422 + 9)?.path).toBe('p1');
+    // and a small one that is close by before the large one that it is on
+    expect(bodyAt(bodies, 100 - 14, 422)?.path).toBe('p0');
+    expect(bodyAt(bodies, 100 - 60, 422)?.path).toBe('');
+  });
+
   it('can go round in a circle', () => {
     const world = new World({
       library,
@@ -109,6 +138,88 @@ describe('a world', () => {
     expect(outer.parts.find((p) => p.part!.id === 'stone')).toBe(world.root);
     expect(world.find('../moon')!.facts.id).toBe('stone');
     expect(world.find('../moon')!.path).toBe('../moon');
+  });
+});
+
+describe('very far in', () => {
+  const settle = async (assets: readonly AnyAsset[], outside?: (id: string) => Outside | undefined) => {
+    const own = new Library(assets.map(entry));
+    await Promise.all(own.ids.map((id) => own.load(id)));
+    return new World({ library: own, root: assets[0]!.facts.id, ...(outside && { outside }) });
+  };
+  const paths = (world: World, from: string, px: number, ago: number) =>
+    world.survey(world.find(from)!, { x: 195, y: 422, px, turn: 0 }, screen, at(ago)).map((b) => b.path);
+
+  it('what the reader has gone into hides nothing when its own time is over', async () => {
+    const world = await settle([ball, stone, grain]);
+    // the stone is older than the ball, so there is a time when there is a stone and no ball
+    expect(paths(world, 'stone', 300, 4.1e9)).toEqual(['stone']);
+    expect(paths(world, '', 300, 4.1e9)).toEqual([]);
+  });
+
+  it('a world that goes round in a circle can be looked at before there was anybody to think of it', async () => {
+    const mind = make(
+      'mind',
+      { draw: () => {} },
+      {
+        life: { from: 3e5 },
+        parts: [{ id: 'all', asset: 'ball', is: 'inside', at: { x: 0, y: 0, size: 1e-3 } }],
+      },
+    );
+    const outside = (id: string) => (id === 'ball' ? { asset: 'mind', part: 'all' } : undefined);
+    const world = await settle([ball, stone, grain, mind], outside);
+    expect(paths(world, '', 300, 2e9)).toContain('');
+  });
+
+  it('goes out to a whole of which not every part is in the library', async () => {
+    const whole = make(
+      'whole',
+      { draw: () => {} },
+      {
+        parts: [
+          { id: 'here', asset: 'grain', is: 'inside', at: { x: 0, y: 0, size: 0.1 } },
+          { id: 'gone', asset: 'not-made-yet', is: 'inside', at: { x: 0.3, y: 0, size: 0.1 } },
+        ],
+      },
+    );
+    const world = await settle([grain, whole], () => ({ asset: 'whole', part: 'here' }));
+    expect(world.root.whole!.parts.map((p) => p.part!.id)).toEqual(['here']);
+  });
+
+  it('a part that shrinks away to nothing, or is put nowhere, does not take the camera with it', async () => {
+    for (const size of [0, Number.NaN]) {
+      const whole = make(
+        'whole',
+        { draw: () => {} },
+        {
+          parts: [
+            {
+              id: 'part',
+              asset: 'grain',
+              is: 'inside',
+              at: ({ ago }) => ({ x: ago > 1e9 ? size : 0.1, y: 0, size: ago > 1e9 ? size : 0.1 }),
+            },
+          ],
+        },
+      );
+      const world = await settle([whole, grain]);
+      const camera = new Camera(world, screen);
+      camera.fly(world.find('part')!, at(0), { seconds: 0 });
+      for (const ago of [0, 2e9, 0]) {
+        const now = at(ago);
+        for (let i = 0; i < 200; i++) {
+          camera.zoom(ago > 1e9 ? 0.98 : 1.02);
+          camera.tick(1 / 60, now);
+          const bodies = world.survey(camera.held, camera.frame, screen, now);
+          camera.follow(bodies, now);
+          camera.hold(bodies);
+        }
+        const { x, y, px } = camera.frame;
+        expect(Number.isFinite(x + y + px)).toBe(true);
+      }
+      camera.fly(world.root, at(0), { seconds: 0 });
+      expect(paths(world, camera.held.path, camera.frame.px, 0)).toContain('');
+    }
   });
 });
 
@@ -138,6 +249,21 @@ describe('a hand', () => {
     }
     expect(turned[0]).toBeGreaterThan(0);
     expect(turned[1]).toBe(turned[0]);
+  });
+
+  it('moves by the same amount for every picture, though the browser counts in whole milliseconds', async () => {
+    const { world, look, state } = await setUp(false);
+    look(here);
+    world.setHand(world.root, { turned: 0, speed: 1 });
+    // the clock of a browser that says 16, 17, 17 where a sixtieth of a second has passed each time
+    const by: number[] = [];
+    for (let i = 0; i < 60; i++) {
+      const { turned, speed } = state();
+      world.tick((i % 3 === 0 ? 16 : 17) / 1000, at(0));
+      by.push((state().turned - turned) / speed);
+      look(here);
+    }
+    expect(Math.max(...by) / Math.min(...by)).toBeLessThan(1.001);
   });
 
   it('runs by itself if it is made to, but not out of sight, and not for a reader who wants it still', async () => {
@@ -290,8 +416,51 @@ describe('the tempo of what the reader is close to', () => {
     const moon = world.find('moon')!;
     const held = world.frameOf(moon, world.root, { ...frame, px: 420 }, at(0));
     expect(leanings(world, moon, held, screen, 0, AGES)[0]![1]).toBeCloseTo(share(420)[0]!, 9);
-    // before it was there, there is nothing to slow down for
-    expect(leanings(world, world.root, { ...frame, px: 800 }, screen, 13e9, AGES)).toEqual([]);
+    // before it was there, there is nothing to slow down for, and time passes as it does for the whole
+    const clock = new Clock({ tempo: AGES, ago: 13e9 });
+    clock.lean(leanings(world, world.root, { ...frame, px: 800 }, screen, 13e9, AGES));
+    clock.step(-0.1);
+    expect(AGES.stepAt(clock.ago)).toBeCloseTo(AGES.stepAt(13e9) - 0.1, 9);
+  });
+});
+
+describe('time close to a thing', () => {
+  const close = { x: 195, y: 422, px: 800, turn: 0 };
+
+  it('goes at the pace of the thing however deep in it the reader is', async () => {
+    const world = new World({ library, root: 'ball' });
+    const pace = (path: string, px: number): number => {
+      const clock = new Clock({ tempo: AGES, ago: 2.5e9 });
+      clock.lean(leanings(world, world.find(path)!, { ...close, px }, screen, clock.ago, AGES));
+      clock.step(0.5);
+      return clock.ago;
+    };
+    expect(pace('', 800)).toBeCloseTo(3e9, -7);
+    // in the grain in the stone in the ball, which is then a hundred thousand times as tall again
+    for (const px of [100, 1e4, 1e9, 1e14]) expect(pace('stone/grain', px)).toBe(pace('', 800));
+  });
+
+  it('comes back to the same moment when the hand does, through the beginning of a thing too', async () => {
+    const world = new World({ library, root: 'ball' });
+    for (const px of [250, 420, 800]) {
+      const clock = new Clock({ tempo: AGES, ago: 3.2e9 });
+      const lean = () => clock.lean(leanings(world, world.root, { ...close, px }, screen, clock.ago, AGES));
+      const go = (steps: number): void => {
+        lean();
+        clock.step(steps);
+      };
+      for (let i = 0; i < 60; i++) go(0.03);
+      expect(clock.ago).toBeGreaterThan(4.1e9);
+      for (let i = 0; i < 60; i++) go(-0.03);
+      expect(clock.ago / 3.2e9).toBeCloseTo(1, 9);
+    }
+  });
+
+  it('has the stops of the thing, and beyond its life those of the whole', () => {
+    const world = new World({ library, root: 'ball' });
+    const clock = new Clock({ tempo: AGES });
+    clock.lean(leanings(world, world.root, close, screen, 0, AGES));
+    expect(clock.pace.stops).toEqual([0, 1e9, 2e9, 3e9, 4e9, 4.6e9, 13.6e9, 13.79962e9, 13.8e9]);
   });
 });
 

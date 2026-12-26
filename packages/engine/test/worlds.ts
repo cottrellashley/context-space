@@ -402,6 +402,47 @@ export const nest = (ratio = 1e-3, levels = LEVELS): AnyAsset[] =>
     ),
   ).concat(make('pebble', { draw: pebble }));
 
+/** Two of the same side by side, so that there is a way from deep in the one to deep in the other. */
+export const twins = (ratio = 1e-3, levels = 7): AnyAsset[] => [
+  make(
+    'twins',
+    { draw: (pen) => pen.ink((to) => to.rect(-0.5, -0.5, 1, 1)) },
+    {
+      size: 1e27,
+      parts: [
+        { id: 'left', asset: 'level-0', is: 'inside', at: { x: -0.24, y: 0.1, size: 0.3 } },
+        { id: 'right', asset: 'level-0', is: 'inside', at: { x: 0.25, y: -0.2, size: 0.3, turn: 3 } },
+      ],
+    },
+  ),
+  ...nest(ratio, levels),
+];
+
+/** A thing much wider than it is tall, as many are. */
+export const boat = make(
+  'boat',
+  {
+    draw(pen, { presence }) {
+      grown(pen, presence, () => {
+        const hull: Trace = (to) => {
+          to.moveTo(-1.2, 0.1);
+          to.bezierCurveTo(-0.8, 0.55, 0.8, 0.55, 1.2, 0.05);
+          to.closePath();
+        };
+        pen.wash(hull, 'ochre');
+        pen.ink(hull);
+        pen.ink((to) => {
+          to.moveTo(0, 0.1);
+          to.lineTo(0, -0.5);
+          to.lineTo(0.7, 0);
+          to.lineTo(0, 0);
+        });
+      });
+    },
+  },
+  { bounds: [-1.22, 1.22, -0.52, 0.52] },
+);
+
 // ------------------------------------------------------------------------------------------------------- and the awkward
 
 /** It cannot be drawn between two moments, as when somebody has made a mistake. */

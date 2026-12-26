@@ -47,7 +47,7 @@ export class Node {
     if (!mine) throw new Error(`${outside.asset} has no part called ${outside.part}.`);
     this.#whole = whole;
     this.#part = mine;
-    whole.#parts = parts.map((p) => (p === mine ? this : whole.#make(p)));
+    whole.#parts = whole.#known(parts).map((p) => (p === mine ? this : whole.#make(p)));
     return whole;
   }
 
@@ -56,12 +56,14 @@ export class Node {
     return this.whole && this.#part;
   }
 
-  /** A part that is not in the library is passed over here. The rules are what complain of it. */
   get parts(): readonly Node[] {
-    this.#parts ??= ((this.facts.parts ?? []) as readonly Part[])
-      .filter((p) => this.#world.library.has(p.asset))
-      .map((p) => this.#make(p));
+    this.#parts ??= this.#known((this.facts.parts ?? []) as readonly Part[]).map((p) => this.#make(p));
     return this.#parts;
+  }
+
+  /** A part that is not in the library is passed over here. The rules are what complain of it. */
+  #known(parts: readonly Part[]): readonly Part[] {
+    return parts.filter((p) => this.#world.library.has(p.asset));
   }
 
   /** Follow a path from here. */
@@ -72,6 +74,13 @@ export class Node {
       node = name === '..' ? node?.whole : node?.parts.find((n) => n.#part?.id === name);
     }
     return node;
+  }
+
+  /** Whether it is somewhere inside another. */
+  isIn(other: Node): boolean {
+    let whole = this.#whole;
+    while (whole && whole !== other) whole = whole.#whole;
+    return whole !== undefined;
   }
 
   /** The nodes from the outermost that has been come to, down to this one. */

@@ -60,7 +60,11 @@ export function blend(outer: Tempo, inner: Tempo | undefined, share: number): Te
   const stepAt = (ago: Ago): number => (1 - u) * outer.stepAt(ago) + u * (inner.stepAt(ago) + beyond(ago));
   const { first, last } = outer;
   return {
-    stops: u > 0.5 ? inner.stops : outer.stops,
+    get stops() {
+      if (u <= 0.5) return outer.stops;
+      const { stops } = outer;
+      return [...stops.filter((s) => s < young), ...inner.stops, ...stops.filter((s) => s > old)];
+    },
     first,
     last,
     stepAt,
