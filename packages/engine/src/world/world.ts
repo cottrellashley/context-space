@@ -258,12 +258,6 @@ export class World {
   }
 }
 
-/** Every value of a thing at this moment, with what is settled of it by the whole that it is in. */
-function valuesHere(node: Node, now: Now, px: number, dial: number): Values {
-  const values = valuesOf(node.facts, now.span, px, dial);
-  return node.part?.set ? { ...values, ...node.part.set } : values;
-}
-
 /** Whether any of a thing is on the screen. */
 function reaches(facts: AnyFacts, frame: Frame, screen: Extent): boolean {
   const [left, right, top, bottom] = facts.bounds ?? [-0.5, 0.5, -0.5, 0.5];
@@ -271,6 +265,12 @@ function reaches(facts: AnyFacts, frame: Frame, screen: Extent): boolean {
   return (
     frame.x + far > 0 && frame.x - far < screen.width && frame.y + far > 0 && frame.y - far < screen.height
   );
+}
+
+/** Every value of a thing at this moment, with what is settled of it by the whole that it is in. */
+function valuesHere(node: Node, now: Now, px: number, dial: number): Values {
+  const values = valuesOf(node.facts, now.span, px, dial);
+  return node.part?.set ? { ...values, ...node.part.set } : values;
 }
 
 /** Data is asked for only when a drawing looks at it. */
