@@ -20,7 +20,9 @@ describe('moments', () => {
     expect(sayAgo(3e5)).toBe('300,000 years ago');
     expect(sayAgo(fromBC(753))).toBe('753 BC');
     expect(sayAgo(fromBC(1))).toBe('1 BC');
-    expect(sayAgo(fromYear(1))).toBe('1');
+    expect(sayAgo(fromYear(1))).toBe('AD 1');
+    expect(sayAgo(fromYear(999))).toBe('AD 999');
+    expect(sayAgo(fromYear(1000))).toBe('1000');
     expect(sayAgo(fromYear(1969))).toBe('1969');
   });
 });
