@@ -1,0 +1,182 @@
+import earcut from 'earcut';
+
+/** Outlines cut into triangles that lie on a ball, and lines cut into short straight pieces. Runs beside the page. */
+export interface Mesh {
+  /** x, y, z on a ball of 1, and then three numbers of its own. */
+  readonly points: Float32Array;
+  readonly order: Uint32Array;
+}
+export interface Lines {
+  /** Two ends on a ball of 1, and then three numbers of its own. */
+  readonly ends: Float32Array;
+}
+type Tag = readonly [number, number, number];
+type Flat = number[];
+const D = Math.PI / 180;
+/** No side of a triangle is longer than this, in degrees, so that the flat pieces stay close to the ball. */
+const MOST = 5;
+
+export class Cutter {
+  #points: number[] = [];
+  #order: number[] = [];
+
+  /** Rings are flat lists of longitude and latitude in degrees. The first is the edge and the others are holes in it. */
+  add(rings: readonly Flat[], tag: Tag): void {
+    const flat: number[] = [];
+    const holes: number[] = [];
+    rings.forEach((r, i) => {
+      if (i) holes.push(flat.length / 2);
+      for (const v of r) flat.push(v);
+    });
+    const cut = earcut(flat, holes, 2);
+    const seat = new Map<string, number>();
+    const start = this.#points.length / 6;
+    const put = (lon: number, lat: number): number => {
+      const c = Math.cos(lat * D);
+      this.#points.push(c * Math.cos(lon * D), Math.sin(lat * D), -c * Math.sin(lon * D), ...tag);
+      return this.#points.length / 6 - 1;
+    };
+    for (let i = 0; i < flat.length; i += 2) put(flat[i]!, flat[i + 1]!);
+    const middle = (a: number, b: number): number => {
+      const key = a < b ? `${a},${b}` : `${b},${a}`;
+      let m = seat.get(key);
+      if (m === undefined) {
+        flat.push((flat[a * 2]! + flat[b * 2]!) / 2, (flat[a * 2 + 1]! + flat[b * 2 + 1]!) / 2);
+        m = flat.length / 2 - 1;
+        put(flat[m * 2]!, flat[m * 2 + 1]!);
+        seat.set(key, m);
+      }
+      return m;
+    };
+    const work: number[] = [];
+    for (let i = 0; i < cut.length; i += 3) work.push(cut[i]!, cut[i + 1]!, cut[i + 2]!);
+    while (work.length) {
+      const [c, b, a] = [work.pop()!, work.pop()!, work.pop()!];
+      const far = (p: number, q: number): number =>
+        Math.hypot(flat[p * 2]! - flat[q * 2]!, flat[p * 2 + 1]! - flat[q * 2 + 1]!);
+      const [ab, bc, ca] = [far(a, b), far(b, c), far(c, a)];
+      const most = Math.max(ab, bc, ca);
+      if (most <= MOST) this.#order.push(start + a, start + b, start + c);
+      else if (most === ab) work.push(a, middle(a, b), c, middle(a, b), b, c);
+      else if (most === bc) work.push(b, middle(b, c), a, middle(b, c), c, a);
+      else work.push(c, middle(c, a), b, middle(c, a), a, b);
+    }
+  }
+  mesh(): Mesh {
+    return { points: new Float32Array(this.#points), order: new Uint32Array(this.#order) };
+  }
+}
+
+/** The points of a list in which each is told as the step from the one before. */
+export function steps(list: readonly number[], step: number): Flat {
+  const out: number[] = [];
+  let [x, y] = [0, 0];
+  for (let i = 0; i < list.length; i += 2) {
+    x += list[i]!;
+    y += list[i + 1]!;
+    out.push(x * step, y * step);
+  }
+  return out;
+}
+/** Closes a coast that goes right round a pole over that pole. */
+export function closed(ring: Flat): Flat {
+  const out = [...ring];
+  let turn = 0;
+  for (let i = 2; i < out.length; i += 2) {
+    const d = Math.round((out[i - 2]! - out[i]!) / 360) * 360;
+    out[i] = out[i]! + d;
+  }
+  turn = out[out.length - 2]! - out[0]!;
+  if (Math.abs(turn) > 300) {
+    let north = 0;
+    for (let i = 1; i < out.length; i += 2) north += out[i]!;
+    const pole = north > 0 ? 90 : -90;
+    out.push(out[0]! + Math.sign(turn) * 360, out[1]!, out[0]! + Math.sign(turn) * 360, pole, out[0]!, pole);
+  }
+  return out;
+}
+export function strokes(ring: Flat, tag: Tag, out: number[], shut: boolean): void {
+  const n = ring.length / 2;
+  const at = (i: number): number[] => {
+    const [lon, lat] = [ring[(i % n) * 2]! * D, ring[(i % n) * 2 + 1]! * D];
+    return [Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)];
+  };
+  let a = at(0);
+  for (let i = 1; i < n + (shut ? 1 : 0); i++) {
+    const b = at(i);
+    // the seam where a map is cut is no edge of anything
+    const [u, v] = [ring[((i - 1) % n) * 2]!, ring[(i % n) * 2]!];
+    if (!(Math.abs(u) > 179.9 && Math.abs(u - v) < 0.01)) out.push(...a, ...b, ...tag);
+    a = b;
+  }
+}
+export function area(ring: Flat): number {
+  let s = 0;
+  const n = ring.length;
+  for (let i = 0; i < n; i += 2) {
+    const [x0, y0, x1, y1] = [ring[i]!, ring[i + 1]!, ring[(i + 2) % n]!, ring[(i + 3) % n]!];
+    s += (x1 - x0) * (Math.sin(y0 * D) + Math.sin(y1 * D));
+  }
+  // square degrees at the equator, and more than nothing for an outer edge
+  return -s / 2 / D;
+}
+export function inside(ring: Flat, lon: number, lat: number): boolean {
+  let odd = false;
+  for (let i = 0, k = ring.length - 2; i < ring.length; k = i, i += 2) {
+    const [x, y, X, Y] = [ring[i]!, ring[i + 1]!, ring[k]!, ring[k + 1]!];
+    if (y > lat !== Y > lat && lon < ((X - x) * (lat - y)) / (Y - y) + x) odd = !odd;
+  }
+  return odd;
+}
+/** Somewhere well inside an outline to write its name, and how much room there is on each side, in degrees. */
+export function seat(ring: Flat): [lon: number, lat: number, wide: number] {
+  let best: [number, number, number] = [ring[0]!, ring[1]!, 0];
+  let [low, high] = [90, -90];
+  for (let i = 1; i < ring.length; i += 2) {
+    low = Math.min(low, ring[i]!);
+    high = Math.max(high, ring[i]!);
+  }
+  for (let s = 1; s < 10; s++) {
+    const lat = low + ((high - low) * s) / 10;
+    const cuts: number[] = [];
+    for (let i = 0, k = ring.length - 2; i < ring.length; k = i, i += 2) {
+      const [x, y, X, Y] = [ring[i]!, ring[i + 1]!, ring[k]!, ring[k + 1]!];
+      if (y > lat !== Y > lat) cuts.push(((X - x) * (lat - y)) / (Y - y) + x);
+    }
+    cuts.sort((a, b) => a - b);
+    for (let i = 0; i + 1 < cuts.length; i += 2) {
+      const room = (cuts[i + 1]! - cuts[i]!) * Math.cos(lat * D);
+      // the middle rows are a little better than the ends
+      const worth = room * (1 - Math.abs(s - 5) * 0.06);
+      if (worth > best[2]) best = [(cuts[i]! + cuts[i + 1]!) / 2, lat, worth];
+    }
+  }
+  return best;
+}
+/** Fewer points along a line whose ends stay, so that two neighbours who share it go on sharing it. */
+export function plainer(line: Flat, least: number): Flat {
+  const n = line.length / 2;
+  if (n < 3) return line;
+  const keep = new Uint8Array(n);
+  keep[0] = keep[n - 1] = 1;
+  const work = [[0, n - 1]];
+  while (work.length) {
+    const [a, b] = work.pop() as [number, number];
+    const [x, y] = [line[a * 2]!, line[a * 2 + 1]!];
+    const [dx, dy] = [line[b * 2]! - x, line[b * 2 + 1]! - y];
+    const l = Math.hypot(dx, dy);
+    let [most, at] = [least, -1];
+    for (let i = a + 1; i < b; i++) {
+      const [px, py] = [line[i * 2]! - x, line[i * 2 + 1]! - y];
+      const d = l < 1e-9 ? Math.hypot(px, py) : Math.abs(px * dy - py * dx) / l;
+      if (d > most) [most, at] = [d, i];
+    }
+    if (at > 0) {
+      keep[at] = 1;
+      work.push([a, at], [at, b]);
+    }
+  }
+  const out: number[] = [];
+  for (let i = 0; i < n; i++) if (keep[i]) out.push(line[i * 2]!, line[i * 2 + 1]!);
+  return out;
+}
