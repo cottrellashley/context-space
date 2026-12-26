@@ -1,6 +1,6 @@
-import { type Box, join, nothing } from './box.ts';
+import { type Box, join } from './box.ts';
 import type { Table } from './mark.ts';
-import { type Contents, FORMAT, RANKS, readSheet, type Sheet } from './sheet.ts';
+import { type Contents, FINE, FORMAT, readSheet, type Sheet } from './sheet.ts';
 
 /** What is known of a sheet before it is fetched, and its marks after. */
 export interface Leaf {
@@ -16,7 +16,8 @@ export interface Leaf {
   /** The widest view, as a power of 2, that anything on it or under it matters in. */
   most: number;
   readonly count: number;
-  readonly ranks: readonly number[];
+  /** How many changes it has of each rank. */
+  readonly changes: readonly number[];
   marks?: Table;
   asked: boolean;
   /** When it came and when it was last of use, in seconds. */
@@ -36,9 +37,6 @@ export class Atlas {
     this.#get = get;
     const leaves: Leaf[] = contents.parent.map((_, i) => {
       const own = Float64Array.from(contents.box.slice(i * 8, i * 8 + 8));
-      const ranks = contents.ranks[i]!.split(' ').map((n) => Number.parseInt(n, 36));
-      let top = RANKS - 1;
-      while (top > 0 && !ranks[top]) top--;
       return {
         atlas: this,
         number: i,
@@ -47,10 +45,9 @@ export class Atlas {
         all: Float64Array.from(own),
         holds: contents.holds[i]!,
         holdsAll: contents.holds[i]!,
-        // nothing on it matters in a wider view than the end of its highest rank, and the highest has no end
-        most: top === RANKS - 1 ? 64 : top + 10,
+        most: contents.most[i]! / FINE,
         count: contents.marks[i]!,
-        ranks,
+        changes: contents.changes[i]!.split(' ').map((n) => Number.parseInt(n, 36)),
         asked: false,
         came: 0,
         used: 0,
@@ -91,5 +88,3 @@ export async function openAtlas(folder: string): Promise<Atlas> {
   };
   return new Atlas((await get('contents')) as Contents, async (n) => (await get(String(n))) as Sheet);
 }
-
-export { nothing };

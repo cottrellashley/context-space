@@ -5,6 +5,8 @@ export type LonLat = readonly [lon: number, lat: number];
 export interface Sort {
   readonly type: string;
   readonly kind: string;
+  /** What its size is counted in. */
+  readonly in?: 'people' | 'metres';
 }
 
 /**
@@ -22,14 +24,20 @@ export interface Mark {
   readonly at: LonLat;
   /** Where it has got to at the end, if it was on its way. */
   readonly by?: LonLat;
-  /** The widest view, in metres, and the longest stretch of time, in years, in which it is still worth showing. */
-  readonly across: number;
+  /**
+   * The widest view, in metres, in which it is still worth showing. A city that grows matters more at the end of a mark
+   * than at the beginning, so it can be two numbers.
+   */
+  readonly across: number | readonly [number, number];
+  /** The longest stretch of time, in years, in which it is still worth showing. */
   readonly over: number;
-  /** How large it is, in metres across, at the beginning and at the end. */
+  /** How large it is at the beginning and at the end, in what its sort is counted in. */
   readonly size?: readonly [number, number];
   /** The same record goes on in another mark, before this one or after it. So it does not appear or go away there. */
   readonly after?: boolean;
   readonly before?: boolean;
+  /** Its dates are only the first and the last that are known, so nothing happened then. */
+  readonly quiet?: boolean;
   /** A few words more, such as the war that a battle was part of. */
   readonly more?: string;
 }
@@ -44,18 +52,22 @@ export interface Table {
   readonly to: Float64Array;
   /** Four to a mark: where it is at the beginning and at the end. */
   readonly at: Float64Array;
+  /** Two to a mark, at the beginning and at the end. */
   readonly across: Float32Array;
   readonly over: Float32Array;
-  /** Two to a mark, in metres. Nothing is known of its size where this is 0. */
+  /** Two to a mark. Nothing is known of its size where this is 0. */
   readonly size: Float32Array;
   readonly sort: Uint8Array;
-  /** 1: it goes on from another mark. 2: another mark goes on from it. */
+  /** 1: it goes on from another mark. 2: another mark goes on from it. 4: nothing happens at its first or last date. */
   readonly joins: Uint8Array;
   readonly sorts: readonly Sort[];
   id(i: number): string;
   name(i: number): string;
   more(i: number): string;
 }
+
+/** The widest view, as a power of 2, that a mark is ever worth showing in. */
+export const most = (t: Table, i: number): number => Math.max(t.across[i * 2]!, t.across[i * 2 + 1]!);
 
 const none = (): string => '';
 
@@ -69,7 +81,7 @@ export const blank = (
   from: new Float64Array(count),
   to: new Float64Array(count),
   at: new Float64Array(count * 4),
-  across: new Float32Array(count),
+  across: new Float32Array(count * 2),
   over: new Float32Array(count),
   size: new Float32Array(count * 2),
   sort: new Uint8Array(count),
@@ -94,11 +106,12 @@ export function tableOf(marks: readonly Mark[]): Table {
     t.from[i] = m.from;
     t.to[i] = m.to;
     t.at.set([...m.at, ...(m.by ?? m.at)], i * 4);
-    t.across[i] = Math.log2(m.across);
+    const [a, b] = typeof m.across === 'number' ? [m.across, m.across] : m.across;
+    t.across.set([Math.log2(a), Math.log2(b)], i * 2);
     t.over[i] = Math.log2(m.over);
     if (m.size) t.size.set(m.size, i * 2);
     t.sort[i] = places.get(word(m.sort))!;
-    t.joins[i] = (m.after ? 1 : 0) + (m.before ? 2 : 0);
+    t.joins[i] = (m.after ? 1 : 0) + (m.before ? 2 : 0) + (m.quiet ? 4 : 0);
   });
   return t;
 }

@@ -2,7 +2,7 @@ import type { Atlas, Leaf } from './atlas.ts';
 import { between, chord, x, y, z } from './ball.ts';
 import { away } from './box.ts';
 import { Change } from './change.ts';
-import type { LonLat, Table } from './mark.ts';
+import { type LonLat, most, type Sort, type Table } from './mark.ts';
 
 /** Where somebody looks, when, and how closely. */
 export interface View {
@@ -28,15 +28,14 @@ export interface View {
 export interface Found {
   readonly id: string;
   readonly name: string;
-  readonly type: string;
-  readonly kind: string;
+  readonly sort: Sort;
   readonly more: string;
   readonly atlas: Atlas;
   readonly from: number;
   readonly to: number;
   /** The widest view, in metres, in which it matters. */
   readonly across: number;
-  /** Where it is, and how large in metres. That is 0 if nobody knows. */
+  /** Where it is, and how large in what its sort is counted in. That is 0 if nobody knows. */
   at: LonLat;
   size: number;
   /** From 0 to 1. It rises and falls smoothly with the date, the place and the width of the view. */
@@ -127,12 +126,12 @@ export class Finder {
       f = {
         id: t.id(i),
         name: t.name(i),
-        ...t.sorts[t.sort[i]!]!,
+        sort: t.sorts[t.sort[i]!]!,
         more: t.more(i),
         atlas: leaf.atlas,
         from: t.from[i]!,
         to: t.to[i]!,
-        across: 2 ** t.across[i]!,
+        across: 2 ** most(t, i),
         at: [t.at[i * 4]!, t.at[i * 4 + 1]!],
         size: t.size[i * 2]!,
         strength,
@@ -141,7 +140,7 @@ export class Finder {
     }
     f.strength = strength;
     const [a, b] = [t.size[i * 2]!, t.size[i * 2 + 1]!];
-    const u = Math.min(1, Math.max(0, (year - f.from) / (f.to - f.from))) || 0;
+    const u = part(t, i, year);
     f.size = a > 0 && b > 0 ? a * (b / a) ** u : 0;
     if (moves(t, i)) {
       f.at = between([t.at[i * 4]!, t.at[i * 4 + 1]!], [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!], u);
@@ -237,6 +236,10 @@ const meets = (b: Float64Array, from: number, to: number): boolean => b[6]! <= t
 const moves = (t: Table, i: number): boolean =>
   t.at[i * 4] !== t.at[i * 4 + 2] || t.at[i * 4 + 1] !== t.at[i * 4 + 3];
 
+/** How much of a mark is over at a date, from 0 to 1. */
+const part = (t: Table, i: number, year: number): number =>
+  Math.min(1, Math.max(0, (year - t.from[i]!) / (t.to[i]! - t.from[i]!))) || 0;
+
 /** The sheets still to be opened, as a heap with the most important on top. */
 function push(row: Leaf[], leaf: Leaf | undefined, eye: Eye, least: number): void {
   if (!leaf || leaf.most <= least || !(leaf.holdsAll & eye.bits(leaf.atlas))) return;
@@ -272,8 +275,7 @@ function pull(row: Leaf[]): Leaf {
 function near(t: Table, i: number, year: number, eye: Eye): number {
   let [lon, lat] = [t.at[i * 4]!, t.at[i * 4 + 1]!];
   if (moves(t, i)) {
-    const u = Math.min(1, Math.max(0, (year - t.from[i]!) / (t.to[i]! - t.from[i]!)));
-    [lon, lat] = between([lon, lat], [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!], u);
+    [lon, lat] = between([lon, lat], [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!], part(t, i, year));
   }
   const [dx, dy, dz] = [x(lon, lat) - eye.x, y(lon, lat) - eye.y, z(lat) - eye.z];
   const d = dx * dx + dy * dy + dz * dz;
@@ -292,13 +294,15 @@ function gather(
   for (let i = 0; i < t.count; i++) {
     const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
     if (v.year < from - v.before || v.year > to + v.after) continue;
-    if (!((1 << t.sort[i]!) & bits) || t.across[i]! <= wide - OPEN) continue;
-    let part = come * ease((t.across[i]! - wide + OPEN) / OPEN);
+    if (!((1 << t.sort[i]!) & bits) || most(t, i) <= wide - OPEN) continue;
+    const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
+    const much = a === b ? a : a + (b - a) * part(t, i, v.year);
+    let here = come * ease((much - wide + OPEN) / OPEN);
     // where another mark of the same record takes over, one of the two is always there
-    if (v.year < from) part *= joins & 1 ? 0 : ease(1 - (from - v.year) / v.before);
-    if (v.year > to) part *= joins & 2 ? 0 : ease(1 - (v.year - to) / v.after);
-    if (part > 0) part *= near(t, i, v.year, eye);
-    if (part > 0) seen.push({ leaf, i, much: t.across[i]! + luck(leaf, i), part });
+    if (v.year < from) here *= joins & 1 ? 0 : ease(1 - (from - v.year) / v.before);
+    if (v.year > to) here *= joins & 2 ? 0 : ease(1 - (v.year - to) / v.after);
+    if (here > 0) here *= near(t, i, v.year, eye);
+    if (here > 0) seen.push({ leaf, i, much: much + luck(leaf, i), part: here });
   }
 }
 
@@ -335,7 +339,8 @@ function count(
 ): void {
   for (let i = 0; i < t.count; i++) {
     if (!((1 << t.sort[i]!) & bits)) continue;
-    let much = weigh(t.across[i]! - wide);
+    const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
+    let much = t.joins[i]! & 4 && !moves(t, i) ? 0 : weigh((a + b) / 2 - wide);
     if (much > 0) much *= near(t, i, (t.from[i]! + t.to[i]!) / 2, eye);
     if (much <= 0) continue;
     const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
@@ -343,10 +348,10 @@ function count(
     const soft = 2 ** t.over[i]! / 100;
     if (to - from < soft * 2) {
       const mid = (from + to) / 2;
-      if (joins !== 3) parts.push(mid - soft, mid + soft, much);
+      if (joins < 3) parts.push(mid - soft, mid + soft, much);
     } else {
-      if (!(joins & 1) && from > -Infinity) parts.push(from - soft, from + soft, much);
-      if (!(joins & 2) && to < Infinity) parts.push(to - soft, to + soft, much);
+      if (!(joins & 5) && from > -Infinity) parts.push(from - soft, from + soft, much);
+      if (!(joins & 6) && to < Infinity) parts.push(to - soft, to + soft, much);
     }
     if (moves(t, i)) {
       const [ax, ay, az, bx, by, bz] = ends(t, i);
@@ -362,10 +367,10 @@ const ends = (t: Table, i: number): [number, number, number, number, number, num
   return [x(lonA, latA), y(lonA, latA), z(latA), x(lonB, latB), y(lonB, latB), z(latB)];
 };
 
-/** The same for a sheet that is not here, from how many marks of each rank it has. */
+/** The same for a sheet that is not here, from how many changes of each rank it has. */
 function guess(leaf: Leaf, eye: Eye, wide: number, parts: number[]): void {
   let much = 0;
-  for (let r = 0; r < leaf.ranks.length; r++) much += leaf.ranks[r]! * weigh(r + 9.5 - wide);
+  for (let r = 0; r < leaf.changes.length; r++) much += leaf.changes[r]! * weigh(r + 9.5 - wide);
   if (much <= 0) return;
   const b = leaf.own;
   const half = Math.hypot(b[1]! - b[0]!, b[3]! - b[2]!, b[5]! - b[4]!) / 2;

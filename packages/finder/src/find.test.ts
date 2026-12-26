@@ -4,7 +4,7 @@ import { chord, x, y, z } from './ball.ts';
 import { Change } from './change.ts';
 import { cut, FULL } from './cut.ts';
 import { Finder, type View } from './find.ts';
-import { blank, type Mark, type Table, tableOf } from './mark.ts';
+import { blank, type Mark, most, type Table, tableOf } from './mark.ts';
 import { contentsOf, type Sheet, sheetOf } from './sheet.ts';
 
 /** The same numbers every time, so that a test which fails can be run again. */
@@ -39,7 +39,7 @@ function world(count: number, seed = 1): Table {
     t.from[i] = from;
     t.to[i] = Math.min(2026, from + [0.003 + roll(), 400 * roll(), 0.2 * roll()][kind]!);
     t.at.set(kind === 2 ? [...at, at[0]! + 20 * roll(), at[1]! + 5 * roll()] : [...at, ...at], i * 4);
-    t.across[i] = Math.log2(20_000 / (roll() + 1e-3) ** 1.0);
+    t.across.fill(Math.log2(20_000 / (roll() + 1e-3)), i * 2, i * 2 + 2);
     t.over[i] = Math.log2(3 + 2000 * roll() ** 3);
   }
   return t;
@@ -90,8 +90,8 @@ describe('cutting marks into sheets', () => {
   it('puts what matters most on top', () => {
     for (const s of sheets) {
       if (s.parent < 0) continue;
-      const above = Math.min(...Array.from(sheets[s.parent]!.own, (i) => t.across[i]!));
-      expect(Math.max(...Array.from(s.own, (i) => t.across[i]!))).toBeLessThanOrEqual(above);
+      const above = Math.min(...Array.from(sheets[s.parent]!.own, (i) => most(t, i)));
+      expect(Math.max(...Array.from(s.own, (i) => most(t, i)))).toBeLessThanOrEqual(above);
     }
   });
 
@@ -133,7 +133,7 @@ describe('finding what a view needs', () => {
         const [lon, lat] = [t.at[m * 4]!, t.at[m * 4 + 1]!];
         const far = Math.hypot(x(lon, lat) - cx, y(lon, lat) - cy, z(lat) - cz);
         const here = far < chord(v.reach) && t.from[m]! <= v.year + 0.9 && t.to[m]! >= v.year - 2.5;
-        if (here && 2 ** t.across[m]! > across) all.push(t.id(m));
+        if (here && 2 ** most(t, m) > across) all.push(t.id(m));
       }
       const names = new Set(found.map((f) => f.id));
       expect(all.filter((id) => !names.has(id))).toEqual([]);
@@ -216,7 +216,7 @@ describe('finding what a view needs', () => {
     finder.add(atlasOf(t));
     const found = await settle(finder, view({ types: ['place'], room: 1e9, across: 1e6, reach: 1e7 }), clock);
     expect(found.length).toBeGreaterThan(3);
-    expect(new Set(found.map((f) => f.kind))).toEqual(new Set(['town']));
+    expect(new Set(found.map((f) => f.sort.kind))).toEqual(new Set(['town']));
   });
 
   it('asks again for a sheet that did not come', async () => {
