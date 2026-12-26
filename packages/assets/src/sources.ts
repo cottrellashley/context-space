@@ -12,6 +12,12 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'chaisson-2026': {
+    title: 'Cosmic Evolution, epoch 1: particle evolution',
+    by: 'Eric J. Chaisson, Center for Astrophysics, Harvard and Smithsonian',
+    year: 2026,
+    url: 'https://lweb.cfa.harvard.edu/~ejchaisson/cosmic_evolution/docs/text/text_part_3.html',
+  },
   'christensen-dalsgaard-2021': {
     title: 'Solar structure and evolution',
     by: 'Jørgen Christensen-Dalsgaard, in Living Reviews in Solar Physics 18',
@@ -53,6 +59,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'John McMurry, OpenStax',
     year: 2023,
     url: 'https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus',
+  },
+  'mohr-2025': {
+    title: 'CODATA recommended values of the fundamental physical constants: 2022',
+    by: 'Peter J. Mohr and others, in Reviews of Modern Physics 97',
+    year: 2025,
+    url: 'https://doi.org/10.1103/RevModPhys.97.025002',
   },
   'nist-2026': {
     title: 'Caffeine, in the NIST Chemistry WebBook',
