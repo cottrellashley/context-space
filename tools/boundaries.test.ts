@@ -8,7 +8,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** What each part may import. An arrow that is not here is one that points the wrong way. */
 const MAY: Record<string, readonly string[]> = {
   'packages/engine/src': [],
-  'packages/assets/src': ['@hkp/engine'],
+  'packages/assets/src': ['@hkp/engine', '@hkp/solid'],
+  'packages/solid/src': [],
   'packages/field/src': ['@hkp/engine'],
   'packages/knowledge/src': [],
 };

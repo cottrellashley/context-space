@@ -1,0 +1,11 @@
+{
+  "name": "@hkp/world",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A model to react to: every story alive in one world, and a choice of which one to follow.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+}

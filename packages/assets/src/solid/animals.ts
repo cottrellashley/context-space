@@ -1,0 +1,327 @@
+import { clamp, curve, mix } from '@hkp/engine';
+import { add, bead, lerp, Maker, type Piece, times, type Vec } from '@hkp/solid';
+import type { Thing } from './thing.ts';
+
+/**
+ * One body for every animal here. A spine runs from the tail to the snout, and two pairs of limbs hang from it. What
+ * tells a fish from a person is a list of lengths, and each list is a moment. Between two moments the lengths go over
+ * into one another, so the line that leads to us is one animal that changes.
+ */
+interface Body {
+  trunk: number;
+  deep: number;
+  wide: number;
+  tail: number;
+  tailFat: number;
+  neck: number;
+  up: number;
+  head: number;
+  snout: number;
+  hind: number;
+  hindFat: number;
+  fore: number;
+  pitch: number;
+  fin: number;
+  swim: number;
+  out: number;
+}
+const PARTS = [
+  'trunk',
+  'deep',
+  'wide',
+  'tail',
+  'tailFat',
+  'neck',
+  'up',
+  'head',
+  'snout',
+  'hind',
+  'hindFat',
+  'fore',
+  'pitch',
+  'fin',
+  'swim',
+  'out',
+] as const;
+type List = readonly number[];
+// trunk deep wide tail fat neck up head snout hind fat fore pitch fin swim out
+const LINE: readonly (readonly [number, List])[] = [
+  [6.2e8, [0.3, 0.05, 0.05, 0.3, 0.6, 0.02, 0, 0.05, 0.0, 0, 0.02, 0, 0, 0, 0.9, 0]],
+  [5.6e8, [0.36, 0.05, 0.12, 0.34, 0.7, 0.03, 0, 0.055, 0.01, 0, 0.02, 0, 0, 0, 1, 0]],
+  [5.18e8, [0.34, 0.075, 0.045, 0.42, 0.75, 0.03, 0, 0.06, 0.03, 0, 0.02, 0, 0, 0.5, 1, 0]],
+  [4.2e8, [0.36, 0.135, 0.075, 0.42, 0.62, 0.02, 0, 0.1, 0.07, 0.04, 0.03, 0.05, 0, 1, 0.8, 0.7]],
+  [3.75e8, [0.42, 0.105, 0.095, 0.42, 0.6, 0.05, 0.15, 0.09, 0.1, 0.17, 0.04, 0.16, 0.02, 0.35, 0.5, 1]],
+  [3.1e8, [0.4, 0.09, 0.085, 0.5, 0.5, 0.08, 0.45, 0.07, 0.07, 0.2, 0.035, 0.19, 0.04, 0, 0.3, 0.8]],
+  [2.2e8, [0.32, 0.105, 0.085, 0.46, 0.26, 0.07, 0.6, 0.085, 0.085, 0.2, 0.04, 0.17, 0.02, 0, 0.12, 0.25]],
+  [6.5e7, [0.31, 0.11, 0.09, 0.5, 0.24, 0.08, 0.7, 0.09, 0.075, 0.24, 0.042, 0.21, 0.04, 0, 0.1, 0.15]],
+  [2.3e7, [0.31, 0.105, 0.105, 0.03, 0.3, 0.08, 0.6, 0.1, 0.05, 0.3, 0.048, 0.38, 0.42, 0, 0, 0.12]],
+  [4e6, [0.29, 0.075, 0.095, 0.01, 0.3, 0.08, 1.2, 0.082, 0.035, 0.42, 0.045, 0.4, 1.3, 0, 0, 0.05]],
+  [3e5, [0.29, 0.062, 0.098, 0.005, 0.3, 0.1, 1.5, 0.078, 0.012, 0.47, 0.046, 0.41, 1.5, 0, 0, 0.02]],
+  [0, [0.29, 0.058, 0.095, 0.005, 0.3, 0.1, 1.52, 0.078, 0.01, 0.48, 0.043, 0.41, 1.52, 0, 0, 0.02]],
+];
+const line = curve(
+  LINE.map(([at, value]) => ({ at: Math.log(at + 1), value })),
+  'smooth',
+);
+const read = (v: readonly number[]): Body =>
+  Object.fromEntries(PARTS.map((k, i) => [k, v[i]!])) as unknown as Body;
+
+let round = 0;
+function animal(
+  key: string,
+  b: Body,
+  sec: number,
+  pace: number,
+  leap: number,
+  wash: 'life' | 'mind',
+): Piece[] {
+  const walk = sec * pace;
+  const spine = (s: number, along: Vec): Vec =>
+    add(
+      along,
+      [0, 0, 1],
+      b.swim * 0.085 * Math.sin(sec * 3.2 - s * 5.2) * (0.25 + 1.1 * Math.max(0, 1 - s) ** 1.4),
+    );
+  const turn = (a: number): Vec => [Math.cos(a), Math.sin(a), 0];
+  const ground = -0.5;
+  const step = b.hind > 0.1 ? Math.abs(Math.sin(walk)) * 0.018 : 0.02 * Math.sin(sec * 1.1);
+  const upright = clamp((b.pitch - 0.3) / 0.9);
+  const stand = mix(0, 1, clamp(b.hind / 0.15));
+  const hip: Vec = [
+    mix(-b.trunk * 0.35, 0, upright),
+    mix(0, ground + b.hind * mix(0.97, 0.62, b.out * 0.8) + 0.02, stand) + step + leap,
+    0,
+  ];
+  const back = turn(b.pitch + 0.02 * Math.sin(walk * 2));
+  const shoulder = add(hip, back, b.trunk);
+  const crown = add(shoulder, turn(b.up), b.neck);
+  const body: { at: Vec; tall: number; wide: number }[] = [];
+  const total = b.tail + b.trunk + b.neck + b.head * 2;
+  let run = 0;
+  const put = (at: Vec, tall: number, wide: number, d: number): void => {
+    run += d;
+    body.push({ at: spine(run / total, at), tall, wide });
+  };
+  // the tail
+  const T = 12;
+  for (let i = 0; i <= T; i++) {
+    const u = 1 - i / T;
+    const droop = b.tail * (0.18 * u * u * stand - 0.24 * u * u * upright);
+    const sway = 0.12 * b.tail * u * u * Math.sin(walk + u * 2) * (1 - b.swim);
+    const d = times(turn(b.pitch * (1 - u * 0.5)), -u * b.tail);
+    const fat = (1 - u) ** mix(1.3, 0.55, b.tailFat) * b.tailFat;
+    put(
+      add(add(hip, d), [0, -droop, sway]),
+      Math.max(0.004, b.deep * (fat + 0.12 * (1 - u))),
+      Math.max(0.004, b.wide * (fat * 0.8 + 0.12 * (1 - u))),
+      i ? b.tail / T : 0,
+    );
+  }
+  const B = 10;
+  for (let i = 1; i <= B; i++) {
+    const u = i / B;
+    const belly = 0.78 + 0.3 * Math.sin(u * Math.PI) + 0.06 * u;
+    const breath = 1 + 0.02 * Math.sin(sec * 1.8);
+    put(
+      lerp(hip, shoulder, u),
+      b.deep * belly * breath * mix(1, 0.92 + 0.2 * u, upright),
+      b.wide * belly * mix(1, 0.82 + 0.42 * u, upright),
+      b.trunk / B,
+    );
+  }
+  // the neck runs into the head
+  const face = turn(mix(b.up * 0.25 - 0.1, 0.25, 0) * (1 - upright));
+  const N = 5;
+  for (let i = 1; i <= N; i++) {
+    const u = i / N;
+    const thin = mix(b.deep, b.head * mix(0.95, 0.52, upright), u ** 0.6);
+    put(
+      lerp(shoulder, crown, u),
+      thin,
+      mix(b.wide * mix(1, 0.75, u), b.head * mix(0.8, 0.52, upright), u ** mix(0.6, 0.35, upright)),
+      b.neck / N,
+    );
+  }
+  const out: Piece[] = [];
+  let eye: Vec;
+  if (upright > 0.55) {
+    // a head that is carried on top is a ball of its own
+    const h = add(crown, [0.012 + b.snout * 0.3, b.head * 0.85, 0]);
+    put(add(crown, [0, 0.01, 0]), b.head * 0.4, b.head * 0.4, 0.01);
+    out.push({ shape: bead, at: h, size: [b.head * 0.98, b.head * 1.2, b.head * 0.84], wash });
+    if (b.snout > 0.014)
+      out.push({
+        shape: bead,
+        at: add(h, [b.head * 0.7, -b.head * 0.45, 0]),
+        size: [b.snout * 1.5, b.head * 0.42, b.head * 0.5],
+        wash,
+      });
+    eye = add(h, [b.head * 0.72, b.head * 0.05, b.head * 0.55]);
+  } else {
+    // a skull that rounds off, and a muzzle that runs out of it
+    const H = 16;
+    const far = b.head * 1.5 + b.snout;
+    const break_ = (b.head * 1.5) / far;
+    for (let i = 1; i <= H; i++) {
+      const u = Math.sin(((i / H) * Math.PI) / 2);
+      const skull = Math.sqrt(Math.max(0, 1 - ((u / break_ - 0.3) / 0.7) ** 2)) * (u / break_ < 1 ? 1 : 0);
+      const muzzle =
+        Math.sqrt(Math.max(0, 1 - u ** 6)) *
+        mix(0.72, 0.4, clamp((u - 0.3) / 0.6)) *
+        clamp((b.snout / b.head) * 2);
+      const r = Math.max(0.001, b.head * Math.max(skull * 0.95, muzzle));
+      const before = Math.sin((((i - 1) / H) * Math.PI) / 2);
+      put(
+        add(add(crown, face, u * far), [0, -b.head * 0.22 * clamp((u - break_ * 0.5) * 2), 0]),
+        r,
+        r * 0.82,
+        (u - before) * far,
+      );
+    }
+    const f = body.at(-H + 4)!;
+    eye = add(f.at, [0, f.tall * 0.38, f.wide * 0.88]);
+  }
+  out.unshift({ shape: new Maker().tube(body).shape(`${key}/body`, ++round), wash, outline: 1.15 });
+  if (b.head > 0.056)
+    out.push({ shape: bead, at: eye, size: Math.max(0.0065, b.head * 0.11), wash: 'ink', outline: 0 });
+
+  // limbs: two bones each, and the knee is wherever they meet
+  const limb = (
+    id: string,
+    from: Vec,
+    long: number,
+    fat: number,
+    phase: number,
+    side: number,
+    knee: number,
+    free: number,
+  ): void => {
+    if (long < 0.03) return;
+    const paddle = b.fin * clamp(1 - (long - 0.06) / 0.1);
+    const swing = Math.sin(walk + phase);
+    const lift = Math.max(0, Math.cos(walk + phase));
+    const reach = long * 0.34;
+    const root = add(from, [0, -b.deep * 0.25 * (1 - upright), side * b.wide * mix(0.62, 0.72, upright)]);
+    const planted: Vec = [
+      from[0] + swing * reach,
+      ground + 0.012 + lift * 0.055 * (long / 0.3) + leap * 1.15,
+      side * (b.wide * 0.6 + b.out * long * 0.62),
+    ];
+    const hanging: Vec = [root[0] + swing * long * 0.4 * 0.9, root[1] - long * 0.9, root[2] + side * 0.02];
+    const swum: Vec = add(root, [
+      -long * 0.75,
+      -long * 0.6 + 0.02 * Math.sin(sec * 2.6 + phase),
+      side * long * 0.75,
+    ]);
+    let foot = lerp(planted, hanging, free);
+    foot = lerp(foot, swum, paddle);
+    const d = add(foot, root, -1);
+    const dist = Math.min(long * 0.995, Math.hypot(...d));
+    const bend = Math.sqrt(Math.max(0, (long / 2) ** 2 - (dist / 2) ** 2));
+    const k = add(add(root, d, 0.5), [
+      knee * bend * (1 - b.out * 0.6),
+      b.out * bend * 0.8,
+      side * b.out * bend * 0.5,
+    ]);
+    const pts: { at: Vec; tall: number; wide: number }[] = [];
+    const bone = (p: Vec, q: Vec, r: number, s: number, first: boolean): void => {
+      for (let i = first ? 0 : 1; i <= 5; i++) {
+        const u = i / 5;
+        const w = mix(r, s, u) * (1 + 0.18 * Math.sin(u * Math.PI));
+        pts.push({
+          at: lerp(p, q, u),
+          tall: w * mix(1, 1.7 + 1.6 * u, paddle),
+          wide: w * mix(1, 0.35, paddle),
+        });
+      }
+    };
+    bone(root, k, fat * 1.45, fat * 0.85, true);
+    bone(k, foot, fat * 0.85, fat * 0.5, false);
+    const toe = add(foot, [free > 0.5 ? 0.008 : fat * 1.7, free > 0.5 ? -fat * 1.4 : -0.004, 0]);
+    pts.push(
+      { at: lerp(foot, toe, 0.6), tall: fat * 0.5, wide: fat * 0.62 },
+      { at: toe, tall: fat * 0.12, wide: fat * 0.2 },
+    );
+    out.push({ shape: new Maker().tube(pts, [0, 0, 1], 10).shape(`${key}/${id}`, round), wash });
+  };
+  const gait = upright > 0.5 ? Math.PI : Math.PI / 2;
+  limb('h1', hip, b.hind, b.hindFat, 0, 1, 1, 0);
+  limb('h2', hip, b.hind, b.hindFat, Math.PI, -1, 1, 0);
+  // arms hang when the body stands up, or when they are too short to reach the ground
+  const loose = Math.max(
+    clamp((b.pitch - 0.7) * 2),
+    b.fin > 0.05 ? 0 : clamp((0.62 - b.fore / Math.max(b.hind, 0.01)) * 5),
+  );
+  const arm = add(shoulder, back, -b.trunk * 0.08);
+  limb('f1', arm, b.fore, b.hindFat * mix(0.85, 0.68, upright), gait, 1, -1, loose);
+  limb('f2', arm, b.fore, b.hindFat * mix(0.85, 0.68, upright), gait + Math.PI, -1, -1, loose);
+  // fins stand on the spine, thin as paper
+  if (b.fin > 0.05) {
+    const sail = (id: string, i: number, j: number, high: number, sign: number): void => {
+      const pts = Array.from({ length: 9 }, (_, n) => {
+        const f = body[Math.round(mix(i, j, n / 8))]!;
+        const h = Math.sin((n / 8) * Math.PI) ** 0.7 * high * b.fin;
+        return {
+          at: add(f.at, [-h * 0.5, sign * (f.tall * 0.8 + h * 0.5), 0]),
+          tall: Math.max(0.002, h * 0.75),
+          wide: 0.006,
+        };
+      });
+      out.push({ shape: new Maker().tube(pts, [0, 0, 1], 8).shape(`${key}/${id}`, round), wash });
+    };
+    sail('back', 13, 19, 0.11, 1);
+    sail('belly', 9, 13, 0.06, -1);
+    sail('tail1', 0, 5, 0.14, 1);
+    sail('tail2', 0, 5, 0.12, -1);
+  }
+  return out;
+}
+
+const jump = (t: number): number => (t < 0.7 ? 0.5 * t * (0.7 - t) * 2.4 : 0);
+
+export const creature: Thing = {
+  id: 'creature',
+  name: 'Our line',
+  phase: 1,
+  scale: 0.2,
+  complexity: 0.56,
+  from: 6.3e8,
+  rise: 6e7,
+  out: ['cell'],
+  tall: 1.2,
+  rest: 1.1,
+  touch: 'It jumps.',
+  pieces({ ago, sec, since: t }) {
+    const b = read(line.at(Math.log(ago + 1)));
+    return animal('line', b, sec, 3.4, jump(t), ago < 2.5e6 ? 'mind' : 'life');
+  },
+};
+
+const DINO: readonly (readonly [number, List])[] = [
+  [2.31e8, [0.24, 0.075, 0.06, 0.42, 0.42, 0.13, 0.95, 0.045, 0.05, 0.3, 0.036, 0.13, 0.3, 0, 0, 0.05]],
+  [1.9e8, [0.32, 0.1, 0.085, 0.5, 0.5, 0.3, 0.8, 0.036, 0.035, 0.3, 0.048, 0.2, 0.1, 0, 0, 0.05]],
+  [1.5e8, [0.32, 0.14, 0.11, 0.6, 0.48, 0.46, 0.78, 0.034, 0.03, 0.31, 0.056, 0.33, 0.06, 0, 0, 0.05]],
+  [1.0e8, [0.32, 0.14, 0.11, 0.55, 0.5, 0.36, 0.7, 0.05, 0.06, 0.34, 0.06, 0.22, 0.1, 0, 0, 0.05]],
+  [6.9e7, [0.3, 0.115, 0.085, 0.52, 0.62, 0.12, 0.95, 0.082, 0.12, 0.38, 0.058, 0.09, 0.16, 0, 0, 0.05]],
+];
+const dinos = curve(
+  DINO.map(([at, value]) => ({ at, value })),
+  'smooth',
+);
+export const dinosaur: Thing = {
+  id: 'dinosaur',
+  name: 'Dinosaurs',
+  phase: 1,
+  scale: 1.2,
+  complexity: 0.5,
+  from: 2.34e8,
+  rise: 8e6,
+  to: 6.6052e7,
+  out: ['cell', 'creature'],
+  tall: 1.25,
+  rest: 1.3,
+  touch: 'It jumps, a little.',
+  pieces({ ago, sec, since: t }) {
+    return animal('dino', read(dinos.at(ago)), sec, 2.1, jump(t) * 0.5, 'life');
+  },
+};
