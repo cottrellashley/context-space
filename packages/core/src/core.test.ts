@@ -144,13 +144,13 @@ describe('the rule', () => {
       const seen = new Map(u.seen.map((s) => [s.id, s.strength]));
       for (const e of records.all) {
         const { from, to } = records.span(e);
-        // where nobody knows where somebody was, there is no place to show them in
-        const known = !e.where || records.where(e, Math.min(to, Math.max(from, u.state.year)));
+        // while nobody knows where somebody was, there is no place to show them in. What is over is where it was last
+        const { year } = u.state;
+        const known = !e.where || year < from || year > to || records.where(e, year);
         const should = known ? strength(records, e, { ...u.state, stretch, reach }) : 0;
-        expect(seen.get(e.id) ?? 0, `${e.id} in ${JSON.stringify(goal)}`).toBeCloseTo(
-          should < 0.004 ? 0 : should,
-          2,
-        );
+        const off = Math.abs((seen.get(e.id) ?? 0) - (should < 0.004 ? 0 : should));
+        // the last place that is known can be some months older than the end
+        expect(off, `${e.id} in ${JSON.stringify(goal)}`).toBeLessThan(year > to ? 0.03 : 0.005);
         compared++;
         if (should > 0.004) shown++;
       }
@@ -444,6 +444,16 @@ describe('pages and links', () => {
     u.visit('earth');
     expect(u.follow('#cygnus-x-1')).toBe(true);
     expect(u.state.object).toBe('black-hole');
+  });
+
+  it('does not see from the Moon what is on the ground of the Earth', () => {
+    const u = make();
+    u.go({ year: 1999.5, across: 1.2e7, at: [-30, 20], lens: 'animals' });
+    u.moved({}, { corner: 0.8, off: 2, room: 200, stretch: 10 });
+    expect(names(u)).toContain('arctic-tern');
+    u.go({ object: 'moon' });
+    expect(u.seen.filter((s) => s.asset.on === 'earth' && s.at)).toEqual([]);
+    expect(names(u)).not.toContain('arctic-tern');
   });
 
   it('picks what is in the picture without moving the universe', () => {
