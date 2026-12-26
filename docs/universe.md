@@ -187,7 +187,7 @@ This is our reading of the licences and not a lawyer's.
 ## What is not settled
 
 - Areas can't be added as data: the range of an animal, or the lands where a language is spoken. The borders of states are read from files of their own.
-- Pages, plates and simulations in a folder are checked, but nothing shows them in the universe yet.
+- A page in a folder is found and shown by itself. A simulation or a plate in a folder is checked, but only its caption is shown yet. The ones that the site has already do work in a page.
 - The universe does not use `arrival(id)` yet. So `#electron` opens nothing, though the day it was found opens as it should.
 - Between two bodies there is no way to draw yet. Somebody on the way to the Moon is shown where they set out from.
 - `matters` is set by hand. An import needs a first value that is worked out, for example from how many languages have an article on the thing.

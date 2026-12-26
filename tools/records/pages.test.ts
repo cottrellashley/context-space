@@ -14,7 +14,7 @@ it('lets a page through when every address on it goes somewhere', () => {
       'name: The hill\nfigure: buildup',
       { 'sims/swing.json': '{}' },
     ),
-  ).toEqual([]);
+  ).toEqual(['The site can not show this yet. A reader sees only its caption.']);
 });
 it('says which address goes nowhere', () => {
   expect(said('Gone [away](go:nowhere), to [a lesson](lesson:none).\n\n[Look](sim:none)')).toHaveLength(3);
