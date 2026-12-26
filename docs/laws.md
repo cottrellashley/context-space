@@ -78,9 +78,14 @@ The laws began with a map, and the open world was added to it. That is now the o
 | K6 | It is a world to explore and not a sandbox. Nobody generates things in it or changes what happened. | Nothing a visitor does changes a record. | Settled, C22 |
 | K7 | Records come at every size: galaxies, continents, civilisations, peoples, battles, single people and animals. Each belongs to larger ones and holds smaller ones. | From one person, move out to their city, their nation and their age, and back. | Settled |
 | K8 | Every record says how sure it is. A date can be a day, a year or a range, and a place can be a house, a city or a guess. Where sources disagree, more than one answer is kept. | Compare a date known to the day with one known to the century. They look different. | Exploring |
-| K9 | Where nothing is known, the world says so and does not fill the gap. | Go somewhere with no evidence. It can be told apart from a place where nothing happened. | Exploring, C25 |
+| K9 | Where nothing is known, the world says so and does not fill the gap. The way between two known places is ours, and is drawn differently from them. | Go somewhere with no evidence. It can be told apart from a place where nothing happened. | Exploring, C25 |
 | K10 | Each kind of record has a finished form of its own, so a new one looks right on the day it is added. Important ones can be given more. | Add ten people as data. All look like they belong, and none has the look of a placeholder. | Exploring, C23 |
 | K11 | A real person is shown only as the evidence allows. No words, faces or meetings are invented. | Every line spoken and every likeness has a source. | Exploring |
+| K12 | A record that cannot be true is refused. | Put one person in two places at once, or move them faster than anybody could travel then. The check fails and names the record. | Exploring |
+| K13 | Importance is two numbers: the widest view and the longest stretch of time in which a thing is still worth showing. | An afternoon in 1752 is not on show while the clock runs through an ice age, however close the view is. | Exploring, C24 |
+| K14 | The words are written for this project, and the facts carry a source that can be opened. A record brought in from elsewhere says so until a person has read it. | Open any fact and reach its source. A reader can tell an imported record from a checked one. | Exploring |
+
+K12 to K14, and much of the evidence for K1 to K5, come from the first set of 121 records, whose form was made for one life. A black hole, a comet and the first atoms then went in without changing the code that reads them. Areas, such as the range of a species or a language, have not been tried. Neither have large numbers. The form is described in `records.md`, on its own branch.
 
 Encyclopaedias keep knowledge as pages. Here each page has a real time and place, so a person can go there.
 
@@ -322,12 +327,12 @@ Each of these needs a decision or a working model before the rebuild.
 | C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only when travelling. |
 | C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
 | C18 | Everything that exists is alive whether or not anyone is looking (W2). But in the mind, what is not held fades (M9). | Keep both, as the difference a person can feel between the worlds. The physical world carries on without them, and the mind needs them. |
-| C19 | Every record has a time and a place. But a theorem or a style of music has no place of its own. | Keep the idea in the world of the mind, and link it to what does have a place: who found it, where, when, and where it was used. |
-| C20 | Speed is to follow the zoom. But the whole Earth is in view both for moving continents and for 12,000 years of nations, and those need very different speeds. | Let three things set the speed together: how close the view is, which date it has reached, and which lens is on. Try it in a model early. |
+| C19 | Every record has a time and a place. But a theorem or a style of music has no place of its own. | Keep the idea in the world of the mind, and link it to what does have a place: who found it, where, when, and where it was used. The first records follow this: an idea is wherever somebody holds it, and travels when they do or when it is written down. |
+| C20 | Speed is to follow the zoom. But the whole Earth is in view both for moving continents and for 12,000 years of nations, and those need very different speeds. | Let three things set the speed together: how close the view is, which date it has reached, and which lens is on. Try it in a model early. Events need a say too: an ocean crossing takes six weeks out of a life of 84 years, so the clock has to slow for it and hurry through quiet years. |
 | C21 | Things are to be seen changing as they really do. But at a speed that moves continents, a day lasts far less than one frame. | Average what is too fast to see. Let an object under close view keep its own motion, and say that it is not to the same clock. The first flight supports this: the date, the sky and falling things could not share one hurried clock. |
 | C22 | The world is not a sandbox. But throwing a rock near a planet was proposed as something to do, and the project is becoming a game. | Keep experiments inside lessons, where they belong to an idea. In the world, let people move, turn, open and follow things. |
 | C23 | Anything can be added as data. But every asset must have the same care, and nobody can make millions of them by hand. | Put the care into each kind: one excellent ship, city, battle and person, each shaped by its data. Give the most important ones a form of their own. |
-| C24 | The world could hold millions of records. But the page must be readable at a glance, on a phone. | Show only what matters most at this depth, date and lens, and bring in more on the way closer. |
+| C24 | The world could hold millions of records. But the page must be readable at a glance, on a phone. | Show only what matters most at this depth, date and lens, and bring in more on the way closer. K13 is the first attempt at a measure. |
 | C25 | The world shows what is recorded. But records favour recent times, people who wrote, and the powerful. An empty place could look as if nothing happened there. | Mark what is unknown. Use evidence from archaeology where there is no writing, and check each lens for whom it leaves out. |
 | C26 | Everything is to be drawn by one renderer (W7). But the map stretches space, while the open world needs a real camera. The first flight used one renderer for each. | Aim for one, by keeping how a surface is drawn apart from how it is seen. Try it before the rebuild. |
 
@@ -375,8 +380,8 @@ Each of these needs a decision or a working model before the rebuild.
 
 ### About the records
 
-34. **Where does the data come from?** [Wikidata](https://en.wikipedia.org/wiki/Wikidata) is the obvious start. It is free to use without conditions, and it already holds things with dates, links and references. How complete its places and movements are has to be tested.
-35. **Who can add a record, and who checks it?** It could be only the project, invited people or everyone.
+34. **Where does the data come from?** [Wikidata](https://en.wikipedia.org/wiki/Wikidata) is the obvious start. It is free to use without conditions, and it already holds things with dates, links and references. How complete its places and movements are has to be tested. Wikipedia can be a source for facts, but its wording is not copied. The data set of Founders Online does not allow commercial use, so it is linked to and not copied.
+35. **Who can add a record, and who checks it?** It could be only the project, invited people or everyone. One proposal is that most records are brought in from open data, and people correct the ones that matter.
 36. **How close can a visitor get to a person from history?** They could be a mark moving over the Earth, or a figure in a room.
 37. **Are living people included?** Following somebody's movements is a different matter while they are alive. The suggestion is to leave them out at first.
 38. **How much is there to read?** Each record could have a line, a page or a full article.
@@ -414,3 +419,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | 26 December 2026 | Added M9 to M13, C18 and questions 31 to 33, from the first model of a crossing into the world of the mind. They wait for the owner's reaction |
 | 26 December 2026 | Put the big picture at the centre: one real universe, with everything known as a record in it. Added the laws for records and lenses (K1 to K11, V1 to V4), T7, T8, O14 to O16, C19 to C25 and questions 34 to 40. Rewrote T6, O10, C3, C5 and C11. Three questions are answered |
 | 26 December 2026 | Added what the first flight into the open world taught: C26, a change to O11, and notes on C10, C21 and questions 9, 10, 13 and 14. The details are in `open-world.md`, in a separate pull request |
+| 26 December 2026 | Added K12 to K14 from the first set of records, a change to K9, and notes on C19, C20, C24 and questions 34 and 35 |
