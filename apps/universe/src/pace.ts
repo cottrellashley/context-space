@@ -67,13 +67,23 @@ export class Line {
   #at: readonly number[] = base;
   #sum = new Float64Array(0);
   #edges = '';
+  #more: readonly number[] = [];
 
-  /** `first` is the youngest moment and `last` the oldest that can be reached. */
-  set(speed: (ago: number) => Speed, edges: readonly number[], first: number, last: number): void {
+  /**
+   * `first` is the youngest moment and `last` the oldest that can be reached. The speed is measured closely round every
+   * edge, and once at each of the moments in `more`.
+   */
+  set(
+    speed: (ago: number) => Speed,
+    edges: readonly number[],
+    first: number,
+    last: number,
+    more: readonly number[] = [],
+  ): void {
     const key = `${first} ${last} ${edges.join()}`;
-    if (key !== this.#edges) {
-      this.#edges = key;
-      const all = new Set(base.filter((x) => x > first && x < last));
+    if (key !== this.#edges || more !== this.#more) {
+      [this.#edges, this.#more] = [key, more];
+      const all = new Set([...base, ...more].filter((x) => x > first && x < last));
       for (const e of [first, last, ...edges]) {
         if (e < first || e > last) continue;
         all.add(e);

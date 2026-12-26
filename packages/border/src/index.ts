@@ -109,8 +109,25 @@ export class Border {
     this.#lay = layOut({ x: side, y: top, w: w - side - tab, h: Math.max(120, p.h - top - foot) });
     const { ball, end } = this.#lay;
     this.far = EDGE * Math.hypot(p.focal / ball, 1);
+    const was = this.#half;
     this.#half = [w / 2, p.h / 2];
+    const spot = (): Point | undefined => {
+      const p = this.#full.subjects.get(this.picked ?? '') ?? this.#full.fields.get(this.picked ?? '');
+      return p && [p.x, p.y];
+    };
+    const old = spot();
     this.#full = layMind(w * 0.5 * 0.86, p.h * 0.5 * (p.phone ? 0.82 : 0.8));
+    // everything in the mind has moved a little with the size of the page, and the view goes with it
+    const [kx, ky] = [this.#half[0] / was[0], this.#half[1] / was[1]];
+    const now = spot();
+    const moved = (l: Look): Look =>
+      old && now
+        ? { m: l.m, x: l.x + now[0] - old[0], y: l.y + now[1] - old[1] }
+        : { m: l.m, x: l.x * kx, y: l.y * ky };
+    this.look = moved(this.look);
+    this.#aim = moved(this.#aim);
+    if (this.#flight)
+      this.#flight = { ...this.#flight, from: moved(this.#flight.from), to: moved(this.#flight.to) };
     this.#small = layMind(end * 0.86, end * 0.86);
     this.look = kept(this.look, ...this.#half);
     this.#aim = kept(this.#aim, ...this.#half);
