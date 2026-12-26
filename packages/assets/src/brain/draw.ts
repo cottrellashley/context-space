@@ -63,7 +63,7 @@ function running(pen: Pen, { seconds, presence }: View): void {
   const lit = (to: Sheet): void => {
     for (let i = 0; i < RUNNING; i++) {
       const time = 0.62 * seconds + 0.27 * i;
-      const line = LINES[(9 * Math.floor(time) + 17 * i) % LINES.length]!;
+      const line = LINES[(23 * Math.floor(time) + 8 * i) % LINES.length]!;
       const head = 1.6 * (time % 1);
       poly(to, between(line, head - long, head), false);
     }
