@@ -1,0 +1,8 @@
+[
+ {"id": "everything", "name": "Everything"},
+ {"id": "people", "name": "People", "kinds": ["person", "event", "work"]},
+ {"id": "states", "name": "States", "kinds": ["state", "place"]},
+ {"id": "ideas", "name": "Ideas", "kinds": ["idea", "work"], "about": "idea"},
+ {"id": "animals", "name": "Animals", "kinds": ["animal"]},
+ {"id": "sky", "name": "The sky", "kinds": ["body"]}
+]

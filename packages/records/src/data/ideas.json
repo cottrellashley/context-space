@@ -1,0 +1,17 @@
+[
+ {"id": "lightning-is-electricity",
+  "kind": "idea",
+  "name": "Lightning is electricity",
+  "say": "An idea has no place of its own. It is wherever somebody holds it, and it travels when they write it down.",
+  "when": "1749~/..",
+  "matters": {"across":9000000,"over":400},
+  "map": {"region":"mind","complexity":0.6},
+  "arrive": {"when":"1747-05-25","across":11000000},
+  "source": "bf-letters",
+  "links": [
+   {"as":"held by","to":"benjamin-franklin","when":"1749~/1790-04-17","source":"bf-letters"},
+   {"as":"held by","to":"experiments-and-observations","when":"1751-04/..","source":"bf-letters"},
+   {"as":"held by","to":"thomas-dalibard","when":"1752~/1778~","source":"wp-dalibard"},
+   {"as":"held by","to":"joseph-priestley","when":"1761~/1804-02-06","source":"wp-priestley","sure":"likely"}
+  ]}
+]

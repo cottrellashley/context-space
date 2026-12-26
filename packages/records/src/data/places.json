@@ -1,0 +1,482 @@
+[
+ {"id": "boston",
+  "kind": "place",
+  "name": "Boston",
+  "matters": {"across":4000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-71.057,42.36]}}
+  ]},
+ {"id": "philadelphia",
+  "kind": "place",
+  "name": "Philadelphia",
+  "matters": {"across":6000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-75.145,39.952]}}
+  ]},
+ {"id": "new-york",
+  "kind": "place",
+  "name": "New York",
+  "matters": {"across":4000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-74.012,40.705]}}
+  ]},
+ {"id": "london",
+  "kind": "place",
+  "name": "London",
+  "matters": {"across":8000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-0.125,51.508]}}
+  ]},
+ {"id": "paris",
+  "kind": "place",
+  "name": "Paris",
+  "matters": {"across":8000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[2.341,48.857]}}
+  ]},
+ {"id": "passy",
+  "kind": "place",
+  "name": "Passy",
+  "matters": {"across":60000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[2.279,48.857]}}
+  ]},
+ {"id": "edinburgh",
+  "kind": "place",
+  "name": "Edinburgh",
+  "matters": {"across":3000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-3.19,55.951]}}
+  ]},
+ {"id": "albany",
+  "kind": "place",
+  "name": "Albany",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-73.755,42.65]}}
+  ]},
+ {"id": "montreal",
+  "kind": "place",
+  "name": "Montreal",
+  "matters": {"across":3000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-73.554,45.505]}}
+  ]},
+ {"id": "cambridge",
+  "kind": "place",
+  "name": "Cambridge",
+  "matters": {"across":100000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-71.12,42.375]}}
+  ]},
+ {"id": "falmouth",
+  "kind": "place",
+  "name": "Falmouth",
+  "matters": {"across":800000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-5.07,50.155]}}
+  ]},
+ {"id": "portsmouth",
+  "kind": "place",
+  "name": "Portsmouth",
+  "matters": {"across":800000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.1,50.795]}}
+  ]},
+ {"id": "southampton",
+  "kind": "place",
+  "name": "Southampton",
+  "matters": {"across":600000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.404,50.9]}}
+  ]},
+ {"id": "plymouth",
+  "kind": "place",
+  "name": "Plymouth",
+  "matters": {"across":1000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-4.14,50.37]}}
+  ]},
+ {"id": "le-havre",
+  "kind": "place",
+  "name": "Le Havre",
+  "matters": {"across":800000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[0.107,49.494]}}
+  ]},
+ {"id": "auray",
+  "kind": "place",
+  "name": "Auray",
+  "matters": {"across":600000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-2.98,47.667]}}
+  ]},
+ {"id": "nantes",
+  "kind": "place",
+  "name": "Nantes",
+  "matters": {"across":1200000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.553,47.218]}}
+  ]},
+ {"id": "bordeaux",
+  "kind": "place",
+  "name": "Bordeaux",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-0.58,44.84]}}
+  ]},
+ {"id": "marly",
+  "kind": "place",
+  "name": "Marly-la-Ville",
+  "matters": {"across":150000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[2.5,49.083]}}
+  ]},
+ {"id": "dublin",
+  "kind": "place",
+  "name": "Dublin",
+  "matters": {"across":2000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-6.26,53.345]}}
+  ]},
+ {"id": "amsterdam",
+  "kind": "place",
+  "name": "Amsterdam",
+  "matters": {"across":2000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[4.9,52.372]}}
+  ]},
+ {"id": "leiden",
+  "kind": "place",
+  "name": "Leiden",
+  "matters": {"across":200000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[4.494,52.158]}}
+  ]},
+ {"id": "brussels",
+  "kind": "place",
+  "name": "Brussels",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[4.35,50.847]}}
+  ]},
+ {"id": "pyrmont",
+  "kind": "place",
+  "name": "Bad Pyrmont",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[9.252,51.987]}}
+  ]},
+ {"id": "hanover",
+  "kind": "place",
+  "name": "Hanover",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[9.735,52.372]}}
+  ]},
+ {"id": "cologne",
+  "kind": "place",
+  "name": "Cologne",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[6.957,50.938]}}
+  ]},
+ {"id": "ferney",
+  "kind": "place",
+  "name": "Ferney",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[6.108,46.256]}}
+  ]},
+ {"id": "geneva",
+  "kind": "place",
+  "name": "Geneva",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[6.143,46.204]}}
+  ]},
+ {"id": "potsdam",
+  "kind": "place",
+  "name": "Potsdam",
+  "matters": {"across":1500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[13.04,52.4]}}
+  ]},
+ {"id": "cirey",
+  "kind": "place",
+  "name": "Cirey",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[4.946,48.403]}}
+  ]},
+ {"id": "braintree",
+  "kind": "place",
+  "name": "Braintree",
+  "matters": {"across":120000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-71,42.24]}}
+  ]},
+ {"id": "mount-vernon",
+  "kind": "place",
+  "name": "Mount Vernon",
+  "matters": {"across":1000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-77.086,38.708]}}
+  ]},
+ {"id": "monticello",
+  "kind": "place",
+  "name": "Monticello",
+  "matters": {"across":1000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-78.452,38.008]}}
+  ]},
+ {"id": "williamsburg",
+  "kind": "place",
+  "name": "Williamsburg",
+  "matters": {"across":800000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-76.7,37.271]}}
+  ]},
+ {"id": "richmond",
+  "kind": "place",
+  "name": "Richmond",
+  "matters": {"across":1000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-77.436,37.54]}}
+  ]},
+ {"id": "trenton",
+  "kind": "place",
+  "name": "Trenton",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-74.763,40.22]}}
+  ]},
+ {"id": "morristown",
+  "kind": "place",
+  "name": "Morristown",
+  "matters": {"across":400000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-74.481,40.797]}}
+  ]},
+ {"id": "valley-forge",
+  "kind": "place",
+  "name": "Valley Forge",
+  "matters": {"across":300000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-75.45,40.1]}}
+  ]},
+ {"id": "newburgh",
+  "kind": "place",
+  "name": "Newburgh",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-74.01,41.503]}}
+  ]},
+ {"id": "yorktown",
+  "kind": "place",
+  "name": "Yorktown",
+  "matters": {"across":600000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-76.507,37.234]}}
+  ]},
+ {"id": "annapolis",
+  "kind": "place",
+  "name": "Annapolis",
+  "matters": {"across":700000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-76.492,38.978]}}
+  ]},
+ {"id": "bethlehem",
+  "kind": "place",
+  "name": "Bethlehem",
+  "matters": {"across":400000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-75.381,40.618]}}
+  ]},
+ {"id": "gnadenhutten",
+  "kind": "place",
+  "name": "Gnadenhütten",
+  "matters": {"across":400000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-75.72,40.826]}}
+  ]},
+ {"id": "lancaster",
+  "kind": "place",
+  "name": "Lancaster",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-76.306,40.038]}}
+  ]},
+ {"id": "frederick",
+  "kind": "place",
+  "name": "Frederick",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-77.411,39.414]}}
+  ]},
+ {"id": "canajoharie",
+  "kind": "place",
+  "name": "Canajoharie",
+  "matters": {"across":600000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-74.572,42.905]}}
+  ]},
+ {"id": "lake-george",
+  "kind": "place",
+  "name": "Lake George",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-73.713,43.42]}}
+  ]},
+ {"id": "bridgetown",
+  "kind": "place",
+  "name": "Bridgetown",
+  "matters": {"across":3000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-59.615,13.1]}}
+  ]},
+ {"id": "leeds",
+  "kind": "place",
+  "name": "Leeds",
+  "matters": {"across":1000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.549,53.8]}}
+  ]},
+ {"id": "warrington",
+  "kind": "place",
+  "name": "Warrington",
+  "matters": {"across":600000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-2.597,53.39]}}
+  ]},
+ {"id": "calne",
+  "kind": "place",
+  "name": "Calne",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-2.005,51.437]}}
+  ]},
+ {"id": "birmingham",
+  "kind": "place",
+  "name": "Birmingham",
+  "matters": {"across":1200000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.9,52.48]}}
+  ]},
+ {"id": "cape-town",
+  "kind": "place",
+  "name": "Cape Town",
+  "matters": {"across":8000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[18.424,-33.92]}}
+  ]},
+ {"id": "tahiti",
+  "kind": "place",
+  "name": "Tahiti",
+  "matters": {"across":10000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-149.5,-17.5]}}
+  ]},
+ {"id": "batavia",
+  "kind": "place",
+  "name": "Batavia",
+  "matters": {"across":8000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[106.83,-6.13]}}
+  ]},
+ {"id": "madeira",
+  "kind": "place",
+  "name": "Madeira",
+  "matters": {"across":5000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-16.91,32.65]}}
+  ]},
+ {"id": "rio",
+  "kind": "place",
+  "name": "Rio de Janeiro",
+  "matters": {"across":8000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-43.17,-22.9]}}
+  ]},
+ {"id": "botany-bay",
+  "kind": "place",
+  "name": "Botany Bay",
+  "matters": {"across":6000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[151.2,-34]}}
+  ]},
+ {"id": "kealakekua",
+  "kind": "place",
+  "name": "Kealakekua Bay",
+  "matters": {"across":6000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-155.93,19.48]}}
+  ]},
+ {"id": "queen-charlotte",
+  "kind": "place",
+  "name": "Queen Charlotte Sound",
+  "matters": {"across":5000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[174.25,-41.1]}}
+  ]}
+]
