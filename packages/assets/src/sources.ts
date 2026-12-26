@@ -42,6 +42,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2002,
     url: 'https://www.metmuseum.org/essays/ur-the-ziggurat',
   },
+  'ohogan-2015': {
+    title: 'The beginnings of the codex',
+    by: 'Cillian O’Hogan, British Library',
+    year: 2015,
+    url: 'https://www.bl.uk/stories/blogs/posts/the-beginnings-of-the-codex',
+  },
   'pausanias-1918': {
     title: 'Description of Greece, 5.10.3, translated by W. H. S. Jones and H. A. Ormerod',
     by: 'Pausanias',
