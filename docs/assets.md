@@ -107,8 +107,8 @@ It is told everything in its `view`, and may use nothing else: no clock, no chan
 | `hand` | What the reader has done to it. |
 | `data` | Larger data. Each is `undefined` until it has arrived, and the drawing manages without. |
 
-Ask the pen for marks and not for pixels: `ink` for a line, `wash` for flat colour, `clear` for bare paper, `hatch` and `dots` for
-tone, `letters` for type. Ask for colours by what they are for, such as `sea` or `maths`, and the drawing works on paper and on the
+Ask the pen for marks and not for pixels: `ink` for a line, `swell` for one that grows heavier and lighter, `wash` for flat colour,
+`clear` for bare paper, `hatch` and `dots` for tone, `letters` for type. Ask for colours by what they are for, such as `sea` or `maths`, and the drawing works on paper and on the
 blackboard. A weight of 1 is the usual contour and 0.5 a fine line.
 
 The hand is an engraver's: a contour, a flat wash a little out of register, and tone made of lines and dots. No shading that

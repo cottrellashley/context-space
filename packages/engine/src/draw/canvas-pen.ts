@@ -73,6 +73,21 @@ export class CanvasPen implements Pen {
     c.restore();
   }
 
+  swell(points: ArrayLike<number>, weight: (i: number) => number, ink: Line | (string & {}) = 'ink'): void {
+    const c = this.#to;
+    const last = (points.length >> 1) - 1;
+    const half = (i: number): number => (weight(i) * this.#line) / this.px / 2;
+    // One shape for all of it, because pieces laid end to end show where they meet.
+    c.beginPath();
+    for (let i = 1, from = 0; i <= last; i++) {
+      if (i < last && !turnsBack(points, i)) continue;
+      strip(c, points, from, i, half);
+      from = i;
+    }
+    c.fillStyle = this.#colour(ink);
+    c.fill();
+  }
+
   wash(
     trace: Trace,
     tone: Tone | (string & {}),
@@ -235,4 +250,43 @@ export class CanvasPen implements Pen {
   #colour(ink: string): string {
     return this.inks.line[ink as Line] ?? ink;
   }
+}
+
+/** Whether a line of points turns so sharply at the i-th that it has to be cut in two there. */
+function turnsBack(points: ArrayLike<number>, i: number): boolean {
+  const [ax, ay] = [points[2 * i]! - points[2 * i - 2]!, points[2 * i + 1]! - points[2 * i - 1]!];
+  const [bx, by] = [points[2 * i + 2]! - points[2 * i]!, points[2 * i + 3]! - points[2 * i + 1]!];
+  return ax * bx + ay * by < 0.5 * Math.hypot(ax, ay) * Math.hypot(bx, by);
+}
+
+/** Some of a line as a shape: up one side of it, round the end, and back down the other. */
+function strip(
+  to: Context,
+  points: ArrayLike<number>,
+  from: number,
+  last: number,
+  half: (i: number) => number,
+): void {
+  const way = (i: number): number => {
+    const a = Math.max(i - 1, from);
+    const b = Math.min(i + 1, last);
+    return Math.atan2(points[2 * b + 1]! - points[2 * a + 1]!, points[2 * b]! - points[2 * a]!);
+  };
+  const beside = (i: number, side: 1 | -1): void => {
+    const angle = way(i);
+    const out = side * half(i);
+    to.lineTo(points[2 * i]! - Math.sin(angle) * out, points[2 * i + 1]! + Math.cos(angle) * out);
+  };
+  const round = (i: number, angle: number): void =>
+    to.arc(points[2 * i]!, points[2 * i + 1]!, half(i), angle + Math.PI / 2, angle - Math.PI / 2, true);
+  const start = way(from) + Math.PI;
+  to.moveTo(
+    points[2 * from]! - Math.sin(start) * half(from),
+    points[2 * from + 1]! + Math.cos(start) * half(from),
+  );
+  round(from, start);
+  for (let i = from + 1; i < last; i++) beside(i, 1);
+  round(last, way(last));
+  for (let i = last - 1; i > from; i--) beside(i, -1);
+  to.closePath();
 }

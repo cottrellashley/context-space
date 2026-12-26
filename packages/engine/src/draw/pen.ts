@@ -67,6 +67,11 @@ export interface Pen {
   readonly px: number;
   /** A line. */
   ink(trace: Trace, stroke?: Stroke): void;
+  /**
+   * A line that is heavier in some places than in others, as a graver cuts it. `points` is x, y, x, y… and `weight`
+   * says how heavy it is at the i-th of them: 1 is the usual contour, and where it is 0 there is no line.
+   */
+  swell(points: ArrayLike<number>, weight: (i: number) => number, ink?: Line | (string & {})): void;
   /** A flat colour, laid a little out of register as on a hand-coloured plate. */
   wash(
     trace: Trace,
