@@ -15,24 +15,24 @@ const away =
     to.closePath();
   };
 
+/** No drawing reaches further than this from its middle, along the way that the light goes. */
+const FAR = 1;
+
 /**
  * Tone that is ruled again as one comes closer. By the time the drawing is twice as tall new lines have come in
  * between the old ones, and so on, so that the tone is as close on a whole screen as it is on a small one. They come
  * from the side that is in the shade, so that it is darker there on the way.
  */
 export function ruled(pen: Pen, within: Trace, lines: Hatching): void {
-  pen.hatch(within, lines);
   let { gap } = lines;
-  for (let tall = TALL; pen.px > tall; tall *= 2) {
-    const between = {
-      x: (-Math.sin(lines.angle) * gap) / 2,
-      y: (Math.cos(lines.angle) * gap) / 2,
-      size: 1,
-    };
-    const shaded = away(mix(0.7, -0.7, ease(pen.px, tall, 2 * tall)));
-    pen.within(shaded, () =>
-      pen.within(within, () => pen.at(between, () => pen.hatch(ALL, { ...lines, gap }))),
-    );
-    gap /= 2;
-  }
+  let tall = TALL;
+  for (; pen.px >= 2 * tall; tall *= 2) gap /= 2;
+  pen.hatch(within, { ...lines, gap });
+
+  const come = ease(pen.px, tall, 2 * tall);
+  if (come === 0) return;
+  const between = { x: (-Math.sin(lines.angle) * gap) / 2, y: (Math.cos(lines.angle) * gap) / 2, size: 1 };
+  pen.within(away(mix(FAR, -FAR, come)), () =>
+    pen.within(within, () => pen.at(between, () => pen.hatch(ALL, { ...lines, gap }))),
+  );
 }
