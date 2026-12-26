@@ -1,6 +1,8 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { downQuark } from './down-quark/facts.ts';
+import { neutron } from './neutron/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
+import { proton } from './proton/facts.ts';
 import { stone } from './stone/facts.ts';
 import { tangentVector } from './tangent-vector/facts.ts';
 import { upQuark } from './up-quark/facts.ts';
@@ -14,7 +16,9 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 /** Every asset there is, one line each, in the order of their names. */
 const shelf: readonly Entry[] = [
   on(downQuark, () => import('./down-quark/index.ts')),
+  on(neutron, () => import('./neutron/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
+  on(proton, () => import('./proton/index.ts')),
   on(stone, () => import('./stone/index.ts')),
   on(tangentVector, () => import('./tangent-vector/index.ts')),
   on(upQuark, () => import('./up-quark/index.ts')),

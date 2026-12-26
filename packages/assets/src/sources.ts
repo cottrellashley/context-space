@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2004,
     url: 'https://arxiv.org/abs/physics/0412078',
   },
+  'bissey-2007': {
+    title: 'Gluon flux-tube distribution and linear confinement in baryons',
+    by: 'F. Bissey and others, in Physical Review D 76',
+    year: 2007,
+    url: 'https://arxiv.org/abs/hep-lat/0606016',
+  },
   'cern-2026': {
     title: 'The early universe',
     by: 'CERN',
@@ -36,11 +42,23 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2012,
     url: 'https://bohr.physics.berkeley.edu/classes/250/f12/notes/manifold.pdf',
   },
+  'mohr-2025': {
+    title: 'CODATA recommended values of the fundamental physical constants: 2022',
+    by: 'Peter J. Mohr and others, in Reviews of Modern Physics 97',
+    year: 2025,
+    url: 'https://doi.org/10.1103/RevModPhys.97.025002',
+  },
   'navas-2024': {
     title: 'Review of Particle Physics',
     by: 'S. Navas and others, in Physical Review D 110',
     year: 2024,
     url: 'https://pdg.lbl.gov/2024/',
+  },
+  'nist-2014': {
+    title: 'Toward New Precision in Measuring the Neutron Lifetime',
+    by: 'National Institute of Standards and Technology',
+    year: 2014,
+    url: 'https://www.nist.gov/news-events/news/2014/02/toward-new-precision-measuring-neutron-lifetime',
   },
   'planck-2020': {
     title: 'Planck 2018 results. VI. Cosmological parameters',
@@ -58,6 +76,12 @@ export const sources: Readonly<Record<string, Source>> = {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
     year: 2015,
+  },
+  'walker-loud-2018': {
+    title: 'Dissecting the Mass of the Proton',
+    by: 'André Walker-Loud, in Physics 11, 118',
+    year: 2018,
+    url: 'https://doi.org/10.1103/Physics.11.118',
   },
   'wilde-2001': {
     title:
