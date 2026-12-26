@@ -7,11 +7,18 @@ import {
   extentOf,
   facing,
   Globe,
+  hills,
+  Level,
   latOf,
   lonOf,
   Motion,
+  meshOf,
+  over,
   type Rings,
+  Ruling,
+  ranked,
   ringsOf,
+  rough,
   rowsOf,
   type Sheet,
   slerp,
@@ -466,4 +473,117 @@ describe('fewer corners', () => {
     }
     return least;
   }
+});
+
+describe('a value everywhere', () => {
+  it('stands on a mesh that is closed and even', () => {
+    for (const n of [1, 2, 7, 24]) {
+      const mesh = meshOf(n);
+      expect(mesh.size).toBe(10 * n * n + 2);
+      expect(mesh.points.length).toBe(mesh.size * 3);
+      expect(mesh.corners.length).toBe(20 * n * n * 3);
+      let [shortest, longest] = [9, 0];
+      for (let i = 0; i < mesh.corners.length; i++) {
+        const next = (side: number) => mesh.corners[side % 3 === 2 ? side - 2 : side + 1]!;
+        const other = mesh.beside[i]!;
+        expect(mesh.corners[other]).toBe(next(i));
+        expect(next(other)).toBe(mesh.corners[i]);
+        const at = (p: number): Vec => [
+          mesh.points[p * 3]!,
+          mesh.points[p * 3 + 1]!,
+          mesh.points[p * 3 + 2]!,
+        ];
+        const [a, b] = [at(mesh.corners[i]!), at(next(i))];
+        shortest = Math.min(shortest, apart(a, b));
+        longest = Math.max(longest, apart(a, b));
+      }
+      expect(longest / shortest).toBeLessThan(1.5);
+    }
+    expect(meshOf(7)).toBe(meshOf(7));
+  });
+
+  it('has a shore at every level, with what is above it on the inside', () => {
+    const roll = dice(12);
+    const mesh = meshOf(18);
+    const ground = rough(5, 0.7, 3);
+    const values = over(mesh, ground);
+    const level = new Level(mesh);
+    const globe = new Globe();
+    const cut = new Cut(globe);
+    let before = 1;
+    for (const height of [-2, -0.5, -0.25, -0.1, 0, 0.1, 0.25, 0.5, 2]) {
+      level.trace(values, height);
+      expect(level.share).toBeLessThanOrEqual(before);
+      before = level.share;
+      expect((level.all ? 1 : 0) + level.rings.enclosed).toBeCloseTo(level.share, 1);
+      for (const round of [1, 0.6, 0.3, 0]) {
+        globe.set(someTurn(roll), round, 0.5);
+        cut.clear();
+        if (level.all) cut.fill();
+        const page = new Traced();
+        cut.add(level.rings).path(page);
+        for (let i = 0; i < 80; i++) {
+          const v = someVec(roll);
+          const high = ground(...v) - height;
+          if (!globe.see(v) || Math.abs(high) < 0.1 || globe.z < 0.05) continue;
+          expect(page.round(globe.x, globe.y)).toBe(high > 0 ? 1 : 0);
+        }
+      }
+    }
+  });
+
+  it('can be told as shares of the globe', () => {
+    const values = ranked(over(meshOf(20), hills(3)));
+    for (const share of [0.1, 0.5, 0.9]) {
+      expect(new Level(meshOf(20)).trace(values, 1 - share).share).toBeCloseTo(share, 2);
+    }
+  });
+});
+
+describe('engraved parallels', () => {
+  /** How much of what can be seen is ink. */
+  const inked = (globe: Globe, tone: number, gap: number): number => {
+    let ink = 0;
+    new Ruling().draw(globe, { gap, px: 400, tone: () => tone }, (part) => {
+      const page = new Traced();
+      part(page);
+      for (const loop of page.loops) {
+        const alone = new Traced();
+        alone.loops.push(loop);
+        ink += Math.abs(alone.area);
+      }
+    });
+    const whole = new Traced();
+    globe.outline(whole);
+    return ink / Math.abs(whole.area);
+  };
+
+  it('keep their tone while the globe unrolls and while new lines come in', () => {
+    const roll = dice(14);
+    for (const round of ROUNDS) {
+      const globe = new Globe().set(facing(roll() * TURN, 0.3 * round, 0.4 * round), round, 0.5);
+      for (const gap of [0.03, 0.025, 0.02, 0.017, 0.014]) {
+        expect(Math.abs(inked(globe, 0.4, gap) - 0.4)).toBeLessThan(0.05);
+      }
+    }
+  });
+
+  it('thin out to nothing in the light, and stay inside the edge', () => {
+    const globe = new Globe().set(facing(0.4, 0.3, 0.4), 1, 0.5);
+    const light = (x: number, y: number) => x * -0.6 + y * 0.6;
+    const loops: number[][] = [];
+    new Ruling().draw(globe, { gap: 0.02, px: 400, tone: (x, y) => 0.3 - light(x, y) }, (part) => {
+      const page = new Traced();
+      part(page);
+      loops.push(...page.loops);
+    });
+    expect(loops.length).toBeGreaterThan(20);
+    for (const loop of loops) {
+      for (let i = 0; i < loop.length; i += 2) {
+        const [x, y] = [loop[i]! * 2, -loop[i + 1]! * 2];
+        expect(Math.hypot(x, y)).toBeLessThan(1.02);
+        expect(light(x, y)).toBeLessThan(0.36);
+      }
+    }
+  });
 });
