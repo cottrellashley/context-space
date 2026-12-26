@@ -53,6 +53,7 @@ export class Workbench {
     this.#way = new Way((hash, cut) => this.#to(this.#read(hash), cut));
     // heard before the picture hears it, which has a use of its own for one of these keys
     const key = (event: KeyboardEvent): void => {
+      root.classList.add('keyed');
       if (event.altKey || event.ctrlKey || event.metaKey) return;
       const sideways = event.key === 'ArrowLeft' || event.key === 'ArrowRight';
       if (event.key === ' ' && !(event.target as Element).closest('a, button')) this.line.run.turn();
@@ -62,6 +63,7 @@ export class Workbench {
       event.stopPropagation();
     };
     document.addEventListener('keydown', key, { capture: true });
+    document.addEventListener('pointerdown', () => root.classList.remove('keyed'), { capture: true });
 
     const address = this.#read(location.hash);
     if (address.page === 'library') {

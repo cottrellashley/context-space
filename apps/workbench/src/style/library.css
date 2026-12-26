@@ -70,6 +70,10 @@
 .shelf a:has(.two) {
   bottom: -48px;
 }
+/* Whoever comes back out is put on the drawing they came from. It is shown only to a reader who uses the keys. */
+body:not(.keyed) .shelf a {
+  outline: none;
+}
 .shelf canvas {
   position: absolute;
   left: 0;

@@ -59,7 +59,7 @@ export class Teller {
 }
 
 /** So many lines are kept free for the sentence, at the most. */
-const MOST = 3;
+const MOST = 4;
 /** Taller than this, in pixels, who says so has gone on to a second line. */
 const ONE = 30;
 

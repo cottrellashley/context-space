@@ -30,12 +30,18 @@
   margin-right: 52px;
 }
 
-/* Words that the picture may come to lie under keep a little paper round every letter, as names on a map do. */
-.head,
-.words,
-.dial p {
-  -webkit-text-stroke: 5px var(--paper);
-  paint-order: stroke fill;
+/*
+ * Words that the picture may come to lie under keep a little paper round every letter, as names on a map do. Chrome before
+ * 123 puts that paper over the letters and not under them. It can be told by a colour function that came with the same
+ * version, and goes without.
+ */
+@supports (color: light-dark(#000, #fff)) {
+  .head,
+  .words,
+  .dial p {
+    -webkit-text-stroke: 5px var(--paper);
+    paint-order: stroke fill;
+  }
 }
 
 .head {
@@ -71,7 +77,8 @@
   font: 400 1.75rem / 1.2 var(--f-caps);
   letter-spacing: 0.045em;
 }
-.view:focus-visible ~ .head h1 {
+/* The keys go to the picture. It is said to whoever uses them, and not to whoever has come by a link and has no keys. */
+.keyed .view:focus ~ .head h1 {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
