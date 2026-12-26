@@ -96,7 +96,7 @@ waits while the eye is still catching up**, so that nothing is over before it ca
 
 **A star is a row of data.** Its birth, widths, heats, cloud and stages, with their sources, come from `packages/chosen`.
 `stars.ts` adds only how it is shown: how it ends, and where time has to slow so that a change can be seen. The four are real
-stars on the same clock as everything else, so the future is a date like any other.
+stars on the same clock as everything else, so the future is a date like any other. The date of Betelgeuse's end is a guess and says so.
 
 **An explosion** can not be approached by the same rule as an age: it lasts a moment, so its stretch says how quickly time may
 come in to it.
