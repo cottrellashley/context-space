@@ -6,6 +6,7 @@ import {
   Detail,
   extentOf,
   facing,
+  fromYear,
   Globe,
   hills,
   Level,
@@ -17,6 +18,12 @@ import {
   type Rings,
   Ruling,
   ranked,
+  readBorders,
+  readCurves,
+  readOutlines,
+  readPlates,
+  readReach,
+  readSpans,
   ringsOf,
   rough,
   rowsOf,
@@ -585,5 +592,116 @@ describe('engraved parallels', () => {
         expect(light(x, y)).toBeLessThan(0.36);
       }
     }
+  });
+});
+
+describe('larger data', () => {
+  const plates = {
+    format: 'plates@1',
+    time: 'ago',
+    sources: ['a'],
+    known: 9e8,
+    step: 0.1,
+    plates: [
+      { id: 'one', at: [0, 1e8], turn: [UNTURNED, turnAbout([0, 0, 1], 1)] },
+      { id: 2, at: [0], turn: [UNTURNED] },
+    ],
+    shapes: [
+      { plate: 2, kind: 'coast', from: 2e8, to: 0, ring: [100, 100, 100, 0, 0, 100, -100, 0] },
+      { plate: 'one', kind: 'craton', from: 9e8, to: 1e8, ring: [0, 0, 0, 100, 100, 0, -100, -100] },
+    ],
+  };
+
+  it('reads plates, with every ring as directions', () => {
+    const { rings, shapes, motion, known } = readPlates(plates);
+    expect(known).toBe(9e8);
+    expect(shapes[0]).toEqual({ plate: 1, kind: 'coast', from: 2e8, to: 0 });
+    expect(shapes[1]?.plate).toBe(0);
+    expect([rings.count, rings.starts[1], rings.starts[2]]).toEqual([2, 4, 7]);
+    const third: Vec = [rings.points[6]!, rings.points[7]!, rings.points[8]!];
+    expect(apart(third, towards(20 * DEGREE, 20 * DEGREE))).toBeLessThan(1e-6);
+    // the first runs counterclockwise and the second does not, so one is land and the other a lake
+    expect([rings.sides[0], rings.sides[1]]).toEqual([1, -1]);
+    const [one] = motion.pose(5e7).rows;
+    expect(Math.atan2(one![3]!, one![0]!)).toBeCloseTo(0.5, 6);
+  });
+
+  it('reads outlines by their kind, and closes one that goes round a pole', () => {
+    const all = readOutlines({
+      format: 'outlines@1',
+      time: 'ago',
+      sources: ['a'],
+      step: 1,
+      shapes: [
+        { kind: 'ice', ring: [0, 80, 90, 0, 90, 0, 90, 0, 90, 0] },
+        { kind: 'coast', ring: [0, 0, 5, 0, 0, 5, -5, -5] },
+        { kind: 'ice', ring: [170, 0, 20, 0, 0, 5, -20, -5] },
+      ],
+    });
+    expect(Object.keys(all)).toEqual(['ice', 'coast']);
+    expect([all.ice?.count, all.ice?.starts[1], all.coast?.corners]).toEqual([2, 4, 3]);
+    expect(all.ice?.sides[0]).toBe(1);
+  });
+
+  it('reads curves and turns years into years ago', () => {
+    const { oxygen } = readCurves({
+      format: 'curves@1',
+      time: 'year',
+      sources: ['a'],
+      curves: {
+        oxygen: {
+          unit: 'percent',
+          between: 'linear',
+          keys: [
+            [1900, 20, 'a', 'measured'],
+            [2000, 30, 'b', 'guess'],
+          ],
+        },
+      },
+    });
+    expect(oxygen?.unit).toBe('percent');
+    expect(oxygen?.line.at(fromYear(1950))).toBeCloseTo(25, 9);
+    expect(oxygen?.keys[1]).toEqual({ at: fromYear(2000), value: 30, source: 'b', how: 'guess' });
+  });
+
+  it('reads borders and how far they reached', () => {
+    const head = { format: 'borders@1', time: 'year', sources: ['a'] };
+    const { periods, polities } = readBorders({
+      ...head,
+      periods: [{ from: -499, to: 500, file: 'a.json' }],
+      polities: [{ id: 'rome', name: 'Rome', region: 'europe', from: -752, to: 476 }],
+    });
+    expect(periods[0]).toEqual({ from: fromYear(-499), to: fromYear(500), file: 'a.json' });
+    expect(polities[0]?.to).toBe(fromYear(476));
+    const { spans, rings } = readSpans({
+      ...head,
+      step: 1,
+      spans: [
+        { polity: 'rome', from: 0, to: 100, rings: [[0, 0, 5, 0, 0, 5, -5, -5]] },
+        {
+          polity: 'rome',
+          from: 100,
+          to: 200,
+          rings: [
+            [0, 0, 5, 0, 0, 5],
+            [20, 20, 5, 0, 0, 5],
+          ],
+        },
+      ],
+    });
+    expect(spans.map(({ first, last }) => [first, last])).toEqual([
+      [0, 1],
+      [1, 3],
+    ]);
+    // the first corner over again at the end was left out
+    expect(rings.starts[1]).toBe(3);
+    const { rome } = readReach({ format: 'reach@1', time: 'year', reach: { rome: [0, 10, 100, 30] } });
+    expect(rome?.at(fromYear(50))).toBeCloseTo(20, 9);
+  });
+
+  it('refuses a file of another kind', () => {
+    expect(() => readPlates({ ...plates, format: 'plates@2' })).toThrow('plates@2');
+    expect(() => readCurves(undefined)).toThrow('no known format');
+    expect(() => readPlates({ ...plates, plates: [] })).toThrow('no such plate');
   });
 });
