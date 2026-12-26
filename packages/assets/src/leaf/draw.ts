@@ -1,67 +1,81 @@
-import { ease, type Pen, type Sheet, type View } from '@hkp/engine';
-import { about, slow } from '../_shared/coming.ts';
-import { type Dot, flow, solid } from '../_shared/marks.ts';
+import { ease, mix, type Pen, type Sheet, type View } from '@hkp/engine';
+import { about, nth, slow } from '../_shared/coming.ts';
+import { curve } from '../_shared/curve.ts';
+import { between, type Dot, flow, poly, solid } from '../_shared/marks.ts';
+import { NET } from './net.ts';
+import { edge, FINE, LIGHT, type Line, rib, SHADE, STOUT, TWIG, vein } from './shape.ts';
 
-/** Where it hangs from its twig. */
-const TWIG: Dot = [-0.4, 0.52];
+const along = (line: Line, count: number): Dot[] =>
+  Array.from({ length: count + 1 }, (_, i) => line(i / count));
 
-/** A place on the rib, u of the way from the stalk to the tip. */
-const rib = (u: number): Dot => [-0.3 + 0.62 * u + 0.1 * Math.sin(u * Math.PI), 0.4 - 0.88 * u];
+const STALK = curve([TWIG, ...along(rib, 12)]);
+const STOUT_VEINS = [LIGHT, SHADE].flatMap((side) => STOUT.map((place) => along(vein(place, side), 12)));
+const FINE_VEINS = FINE.map((place) => along(vein(place, SHADE), 12));
+/** The blade widens quickly at the stalk and closes quickly at the tip, so there are more points at both. */
+const EDGES = [LIGHT, SHADE].map((side) => along((u) => edge(0.5 - 0.5 * Math.cos(Math.PI * u), side), 40));
+const outline = (to: Sheet): void => {
+  for (const points of EDGES) flow(to, points);
+};
 
-type Side = 1 | -1;
-const LIGHT: Side = 1;
-const SHADE: Side = -1;
-
-/** A place on the edge, straight out from the rib. */
-function edge(u: number, side: Side): Dot {
-  const [x, y] = rib(u);
-  const [ax, ay] = rib(Math.max(0, u - 0.01));
-  const [bx, by] = rib(Math.min(1, u + 0.01));
-  const wide = (0.275 * Math.sin(Math.PI * u ** 0.72) ** 0.86) / Math.hypot(bx - ax, by - ay);
-  return [x + side * (by - ay) * wide, y - side * (bx - ax) * wide];
+/** The two sides of a vein that is so thick where it begins, and comes to nothing where it ends. */
+function sides(line: readonly Dot[], thick: number): Dot[][] {
+  const last = line.length - 1;
+  return [-1, 1].map((side) =>
+    line.map(([x, y], i): Dot => {
+      const [[ax, ay], [bx, by]] = [line[Math.max(0, i - 1)]!, line[Math.min(last, i + 1)]!];
+      const out = (side * thick * (1 - i / last) ** 0.7) / 2 / Math.hypot(bx - ax, by - ay);
+      return [x + out * (by - ay), y - out * (bx - ax)];
+    }),
+  );
 }
 
-interface Vein {
-  readonly from: Dot;
-  readonly bend: Dot;
-  readonly to: Dot;
-}
-
-/** A vein leaves the rib at u, and bends towards the tip on its way out. */
-function vein(u: number, side: Side): Vein {
-  const [from, along, to] = [rib(u), rib(u + 0.154), edge(u + 0.154, side)];
-  const bend: Dot = [
-    (from[0] + to[0]) / 2 + (along[0] - from[0]) * 0.1,
-    (from[1] + to[1]) / 2 + (along[1] - from[1]) * 0.02,
-  ];
-  return { from, bend, to };
-}
-
-/** They leave the rib at even distances, and every third is a stout one. The others are the tone of the shaded side. */
-const PLACES = Array.from({ length: 22 }, (_, i) => 0.0327 + 0.0373 * i);
-const STOUT = PLACES.filter((_, i) => i % 3 === 1 && i < 20).flatMap((u) => [vein(u, LIGHT), vein(u, SHADE)]);
-const FINE = PLACES.filter((_, i) => i % 3 !== 1).map((u) => vein(u, SHADE));
-
-const RIB = Array.from({ length: 13 }, (_, i) => rib(i / 12));
-/** The blade widens quickly at first, so there are more points near the stalk. */
-const EDGES = [LIGHT, SHADE].map((side) => Array.from({ length: 25 }, (_, i) => edge((i / 24) ** 2, side)));
-
-function veins(to: Sheet, all: readonly Vein[]): void {
-  for (const { from, bend, to: end } of all) {
-    to.moveTo(...from);
-    to.quadraticCurveTo(...bend, ...end);
+/**
+ * The veins and the stalk. From further off each is one line. Close to they have a thickness, and they are pale and run
+ * into each other: they are all drawn first, and then what is inside any of them is made bare.
+ */
+function vessels(pen: Pen, open: number): void {
+  const all = [
+    { lines: STOUT_VEINS, thick: 0.0065, weight: [0.72, 1.1] },
+    { lines: [STALK], thick: 0.0145, weight: [1.3, 1.6] },
+  ].map(({ lines, thick, weight: [far, near] }) => ({
+    outlines: lines.map((line) => {
+      const [left, right] = sides(line, thick * open);
+      return [...left!.reverse(), ...right!];
+    }),
+    weight: mix(far!, near!, open),
+  }));
+  for (const { outlines, weight } of all) {
+    pen.ink((to) => outlines.forEach((outline) => void poly(to, outline, false)), { weight });
   }
+  if (open === 0) return;
+  for (const outline of all.flatMap(({ outlines }) => outlines)) pen.clear((to) => poly(to, outline));
+}
+
+/** The smallest veins come one after another, here and there, each from the one that it leaves. */
+function net(pen: Pen, all: readonly (readonly Dot[])[], much: number): void {
+  if (much === 0) return;
+  pen.ink(
+    (to) => {
+      all.forEach((points, i) => {
+        const long = nth(much, (i * 89) % all.length, all.length, 12);
+        if (long > 0) poly(to, between(points, 0, long), false);
+      });
+    },
+    { weight: 0.4 },
+  );
 }
 
 function blade(pen: Pen, px: number): void {
-  const outline = (to: Sheet): void => {
-    for (const points of EDGES) flow(to, points);
-  };
   solid(pen, outline, 'life');
-  pen.ink((to) => veins(to, FINE), { weight: 0.45, strength: 0.85 * ease(px, 30, 60) });
-  pen.ink((to) => veins(to, STOUT), { weight: 0.72 });
+  net(pen, NET.shade, ease(px, 260, 520));
+  net(pen, NET.light, ease(px, 360, 640));
+  net(pen, NET.links, ease(px, 560, 900));
+  pen.ink((to) => FINE_VEINS.forEach((line) => void poly(to, line, false)), {
+    weight: 0.45,
+    strength: 0.85 * ease(px, 30, 60),
+  });
   pen.ink(outline, { weight: 1.05 });
-  pen.ink((to) => flow(to, [TWIG, ...RIB]), { weight: 1.3 });
+  vessels(pen, ease(px, 240, 560));
 }
 
 export function draw(pen: Pen, { px, seconds, presence }: View): void {
