@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2004,
     url: 'https://arxiv.org/abs/physics/0412078',
   },
+  'cern-2026': {
+    title: 'The early universe',
+    by: 'CERN',
+    year: 2026,
+    url: 'https://home.cern/science/physics/early-universe/',
+  },
   'lemos-2026': {
     title: 'Comments on the origin of pendulums: the controversy surrounding the pulsilogium',
     by: 'Luan Santos Lemos, in Revista Brasileira de Ensino de Física 48',
@@ -29,6 +35,18 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Robert G. Littlejohn, for Physics 250 at the University of California, Berkeley',
     year: 2012,
     url: 'https://bohr.physics.berkeley.edu/classes/250/f12/notes/manifold.pdf',
+  },
+  'navas-2024': {
+    title: 'Review of Particle Physics',
+    by: 'S. Navas and others, in Physical Review D 110',
+    year: 2024,
+    url: 'https://pdg.lbl.gov/2024/',
+  },
+  'planck-2020': {
+    title: 'Planck 2018 results. VI. Cosmological parameters',
+    by: 'Planck Collaboration, in Astronomy and Astrophysics 641, A6',
+    year: 2020,
+    url: 'https://arxiv.org/pdf/1807.06209',
   },
   'shinbrot-1992': {
     title: 'Chaos in a double pendulum',
@@ -47,5 +65,11 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Simon A. Wilde, John W. Valley, William H. Peck and Colin M. Graham, in Nature 409',
     year: 2001,
     url: 'https://doi.org/10.1038/35051550',
+  },
+  'zeus-2016': {
+    title: 'Limits on the effective quark radius from inclusive ep scattering at HERA',
+    by: 'ZEUS Collaboration, in Physics Letters B 757',
+    year: 2016,
+    url: 'https://arxiv.org/abs/1604.01280',
   },
 };
