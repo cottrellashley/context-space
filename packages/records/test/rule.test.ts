@@ -8,6 +8,7 @@ import {
   type State,
   strength,
   touchable,
+  year,
 } from '../src/index.ts';
 
 const world = open();
@@ -63,6 +64,43 @@ describe('one rule for everything', () => {
     expect(touchable(world.get('kite-experiment')!, 0.3)).toBe(false);
     expect(opens(world.get('boston')!)).toBe(false);
     expect(world.plain('kite-experiment')!.ties.map((t) => t.name)).toContain('Benjamin Franklin');
+  });
+  it('knows the ground of other bodies', () => {
+    const of = { source: 's', matters: { across: 1e8, over: 1e10 } };
+    const planet = { ...of, type: 'planet', when: '../..', where: world.get('uranus')!.where! };
+    const mars: Entry = { ...planet, id: 'mars', name: 'Mars', size: 6.779e6 };
+    const moon: Entry = { ...planet, id: 'moon', name: 'The Moon', size: 3.4748e6 };
+    const peak: Entry = {
+      ...of,
+      id: 'olympus-mons',
+      type: 'mountain',
+      name: 'Olympus Mons',
+      when: 'Y-37E8S2/..',
+      where: [{ at: { on: 'mars', point: [226.2, 18.65] } }],
+    };
+    const walker: Entry = {
+      ...of,
+      id: 'walker',
+      type: 'person',
+      name: 'Somebody',
+      where: [
+        { at: { on: 'earth', point: [-80.6, 28.6] }, when: '1969-07-10/1969-07-16' },
+        { at: { on: 'moon', point: [23.47, 0.67] }, when: '1969-07-20/1969-07-21' },
+        { at: { on: 'earth', point: [-169, 13] }, when: '1969-07-24' },
+      ],
+    };
+    const w = new Records([mars, moon, peak, walker], {}, []);
+    const at = (e: Entry, object: string, when: number, more: Partial<State> = {}): number =>
+      strength(w, e, { object, year: when, across: 1e6, stretch: 0.001, ...more });
+    expect(w.troubles).toEqual([]);
+    expect(at(peak, 'mars', 2000, { at: [-133.8, 18], reach: 5e5 })).toBe(1);
+    expect(at(peak, 'mars', 2000, { at: [40, 18], reach: 5e5 })).toBe(0);
+    expect(at(peak, 'earth', 2000)).toBe(0);
+    expect(w.where(walker, year(1969, 7, 21))?.on).toBe('moon');
+    expect(at(walker, 'moon', year(1969, 7, 21))).toBe(1);
+    expect(at(walker, 'earth', year(1969, 7, 21))).toBe(0);
+    expect(w.where(walker, year(1969, 7, 18))).toMatchObject({ on: 'earth', lost: true });
+    expect(w.path(walker, 'moon')).toHaveLength(2);
   });
   it('takes a type that it has never heard of', () => {
     const wreck: Entry = {

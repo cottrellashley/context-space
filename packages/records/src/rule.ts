@@ -63,13 +63,16 @@ export function strength(records: Records, e: Entry, s: State): number {
   if (!e.where) {
     return k * Math.max(0, ...records.holders(e, s.year).map((h) => (h.where ? strength(records, h, s) : 0)));
   }
-  if (!records.within(s.object).includes(records.objectOf(e) ?? '') && e.id !== s.object) return 0;
   const { from, to } = records.span(e);
+  const where = records.where(e, Math.min(to, Math.max(from, s.year)));
+  // somebody who has gone to the Moon belongs to it while they are there
+  const object = (!e.within && where?.on) || records.objectOf(e) || '';
+  if (!records.within(s.object).includes(object) && e.id !== s.object) return 0;
   k *= there(from, to, s);
   if (k <= 0 || !s.at || !s.reach) return k;
-  const ground = records.where(e, Math.min(to, Math.max(from, s.year)))?.ground;
-  if (!ground) return k;
-  return k * ease((1 - chord(apart(s.at, ground)) / chord(s.reach * EDGE)) / (1 - 1 / EDGE));
+  if (!where?.ground || where.on !== s.object) return k;
+  const reach = (s.reach * EARTH) / records.radius(s.object);
+  return k * ease((1 - chord(apart(s.at, where.ground)) / chord(reach * EDGE)) / (1 - 1 / EDGE));
 }
 
 /** Whether there is something behind it: a page, or words of its own. A bare name has nothing. */

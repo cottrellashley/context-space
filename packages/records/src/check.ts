@@ -100,7 +100,7 @@ function form(e: Entry, no: (say: string) => void): void {
     const at = s.at;
     if (typeof at !== 'object' || !('point' in at)) continue;
     const [lon, lat] = at.point;
-    if (!(Math.abs(lon) <= 180 && Math.abs(lat) <= 90)) no(`There is no such place: ${lon}, ${lat}.`);
+    if (!(Math.abs(lon) <= 360 && Math.abs(lat) <= 90)) no(`There is no such place: ${lon}, ${lat}.`);
     if (lon === 0 && lat === 0) no('0, 0 is what a missing place looks like.');
   }
 }
@@ -168,5 +168,6 @@ function meet(a: Entry, b: Entry): boolean {
   if (p.from > q.to + 2 || q.from > p.to + 2) return false;
   const [x, y] = [a.where?.[0]?.at, b.where?.[0]?.at];
   if (typeof x !== 'object' || typeof y !== 'object' || !('point' in x) || !('point' in y)) return true;
+  if (x.on !== y.on) return false;
   return apart(x.point, y.point) < 2e5;
 }

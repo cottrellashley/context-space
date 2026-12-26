@@ -1,6 +1,7 @@
 import {
   along,
   apart,
+  EARTH,
   type Line,
   type LonLat,
   lineOf,
@@ -23,7 +24,9 @@ interface Timed {
   readonly ends: Window;
 }
 export interface Where {
-  /** On the Earth. */
+  /** The body whose ground it is on, such as `earth` or `mars`. */
+  readonly on?: string;
+  /** On that ground, in degrees to the east and to the north. */
   readonly ground?: LonLat;
   /** In space, in metres from the middle of the Earth, in the directions of the sky. */
   readonly space?: Metres;
@@ -140,6 +143,23 @@ export class Records {
     return at && 'point' in at ? at.point : undefined;
   }
 
+  /** The body that a place is on the ground of. */
+  #body(at: At | undefined, deep = 0): string | undefined {
+    if (typeof at !== 'string') return at && 'on' in at ? at.on : undefined;
+    return deep > 6 ? undefined : this.#body(this.#by.get(at)?.where?.[0]?.at, deep + 1);
+  }
+  /** The way from one place to another in metres, over the ground of the body that both are on. */
+  #far(a: At, b: At): number | undefined {
+    const [p, q] = [this.#fixed(a), this.#fixed(b)];
+    const on = this.#body(a);
+    return p && q && on === this.#body(b) ? (apart(p, q) * this.radius(on)) / EARTH : undefined;
+  }
+  /** Half of how wide a body is, in metres. */
+  radius(body?: string): number {
+    const size = body && body !== 'earth' ? this.#by.get(body)?.size : undefined;
+    return size ? size / 2 : EARTH;
+  }
+
   /** The stays in order. Being there at an event counts as a stay, so it is not written down twice. */
   #wayOf(e: Entry): Timed[] {
     const whole = this.span(e);
@@ -176,9 +196,9 @@ export class Records {
     const own: Timed = { stay, from: span.from, to: span.to, starts: span.starts, ends: span.ends };
     // stays with doubtful dates can overlap, so of those that fit the date it is the nearest one
     const near = way
-      .map((s, i) => ({ s, i, there: this.#fixed(s.stay.at) }))
+      .map((s, i) => ({ s, i }))
       .filter(({ s }) => s.from < span.to - DAY / 2 && s.to > span.from + DAY / 2)
-      .map((o) => ({ ...o, far: o.there ? apart(here, o.there) : Infinity }))
+      .map((o) => ({ ...o, far: this.#far(at!, o.s.stay.at) ?? Infinity }))
       .sort((p, q) => p.far - q.far)[0];
     if (!near) {
       const k = way.findIndex((s) => s.from >= span.to - DAY);
@@ -212,8 +232,7 @@ export class Records {
     if (a.ends.from > b.starts.to + 1e-9) {
       this.#wrong(e, `is in two places at once, in ${a.stay.when} and in ${b.stay.when}`);
     }
-    const [p, q] = [this.#fixed(a.stay.at), this.#fixed(b.stay.at)];
-    const far = p && q ? apart(p, q) : 0;
+    const far = this.#far(a.stay.at, b.stay.at) ?? 0;
     // nothing went more than about 600 km in a day before the railways
     if (b.from < 1830 && far > 1.5e5 && b.starts.to - a.ends.from < (far / 6e5) * DAY) {
       this.#wrong(e, `goes ${Math.round(far / 1000)} km too fast to be there in ${b.stay.when}`);
@@ -235,9 +254,11 @@ export class Records {
     let line = this.#lines.get(key);
     if (line === undefined) {
       const [a, b] = [way[i]!, way[(i + 1) % way.length]!];
+      // from one body to another there is no way over the ground
+      const same = this.#body(a.stay.at) === this.#body(b.stay.at);
       const from = this.#fixed(a.stay.at) ?? this.#carried(a.stay.at, a.to);
       const to = this.#fixed(b.stay.at) ?? this.#carried(b.stay.at, b.from);
-      line = from && to ? lineOf([from, ...(b.stay.via ?? []), to]) : null;
+      line = from && to && same ? lineOf([from, ...(b.stay.via ?? []), to]) : null;
       this.#lines.set(key, line);
     }
     return line ?? undefined;
@@ -262,7 +283,10 @@ export class Records {
     if (next < 0) return undefined;
     const line = this.#leg(e, way, next - 1);
     const b = way[next]!;
-    if (!line) return undefined;
+    if (!line) {
+      const at = this.#place(s.stay, s.to, deep);
+      return at && { ...at, known: false, lost: true };
+    }
     const leaves = this.#leaves(s, b, line);
     if (year < leaves) return { ...this.#moving(s.stay, line.points[0]!), lost: true };
     return this.#moving(b.stay, along(line, (year - leaves) / (b.from - leaves)));
@@ -273,7 +297,8 @@ export class Records {
     return b.from - a.to > Math.max(2 * needs, 60 * DAY) ? b.from - needs : a.to;
   }
   #moving(stay: Stay, ground: LonLat): Where {
-    return { ground, known: false, stay, ...(stay.sure ? { sure: stay.sure } : {}) };
+    const on = this.#body(stay.at);
+    return { ...(on && { on }), ground, known: false, stay, ...(stay.sure ? { sure: stay.sure } : {}) };
   }
 
   #place(stay: Stay, year: number, deep: number): Where | undefined {
@@ -284,7 +309,8 @@ export class Records {
       const w = by && this.where(by, year, deep + 1);
       return w && { ...w, ...own, known: w.known };
     }
-    if ('point' in at) return { ground: at.point, ...(at.borders ? { borders: at.borders } : {}), ...own };
+    if ('point' in at)
+      return { on: at.on, ground: at.point, ...(at.borders ? { borders: at.borders } : {}), ...own };
     if ('everywhere' in at) return { space: [0, 0, 0], everywhere: true, ...own };
     if ('round' in at) {
       return {
@@ -330,20 +356,22 @@ export class Records {
 
   /**
    * The whole way of a record over the ground, in order of time. A point is known if it is where the record is said to have
-   * been, and lies between two of those if not. A stay gives two points, for its beginning and its end.
+   * been, and lies between two of those if not. A stay gives two points, for its beginning and its end. It is the way over
+   * one body, which is the Earth if no other is asked for.
    */
-  path(e: Entry): PathPoint[] {
+  path(e: Entry, on = 'earth'): PathPoint[] {
     const way = this.#ways.get(e.id)!;
     const out: PathPoint[] = [];
     if (e.repeats) return out;
     way.forEach((s, i) => {
+      if ((this.#body(s.stay.at) ?? on) !== on) return;
       const at = this.#fixed(s.stay.at);
       const sure = s.stay.sure ? { sure: s.stay.sure } : {};
       if (at) out.push({ at, year: s.from, known: true, ...sure }, { at, year: s.to, known: true, ...sure });
       else if (typeof s.stay.at === 'string' && this.#by.has(s.stay.at)) {
         // it goes where the thing goes that carries it
         const carrier = this.#by.get(s.stay.at)!;
-        for (const p of this.path(carrier)) {
+        for (const p of this.path(carrier, on)) {
           if (p.year >= s.from && p.year <= s.to) out.push({ ...p, ...sure });
         }
       }
