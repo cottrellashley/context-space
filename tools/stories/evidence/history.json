@@ -1,0 +1,2976 @@
+{
+ "about": "The story of civilisation in amounts and dated moments. measured = counted, or dated from what was dug up; modelled = worked out from a model, or from a book that sums up other work; guess = our own figure or general knowledge, and it says so. low and high are the published limits or the rival estimates that we opened, else null. States and regions with cities were counted from borders.json and ways.json in this repository, and nothing was added up from reach.json. Curves taken from Our World in Data are its open files on GitHub, some of which stop between 2014 and 2019, so hold the last value after that. OpenStax means two textbooks whose source files were searched for each subject, and full means that the passages used were read and not every word of the book. Web pages were read through a tool that answers questions on them. Weak: everything before about AD 1800 that counts people, the size of old cities, the first year of anything that spread slowly, and the moments with general knowledge in their dispute. Terms that forbid selling or changing the text (OpenStax, The Rise of Metallurgy in Eurasia) bind their words and pictures, and only facts are used here.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "hyde-2017": {
+   "cite": "Klein Goldewijk K. et al., 2017, History Database of the Global Environment (HYDE 3.2), as copied by Our World in Data",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Land%20Use%20Data%20-%20HYDE%20%282017%29",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "owid-co2-2025": {
+   "cite": "Our World in Data, CO2 and greenhouse gas emissions data, with population from HYDE, Gapminder and the United Nations, and emissions from the Global Carbon Project",
+   "url": "https://github.com/owid/co2-data",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "un-wup-2018": {
+   "cite": "United Nations, 2018, World Urbanization Prospects, as copied by Our World in Data",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Urban%20and%20rural%20population%201950-2050%20-%20UN%20World%20Urbanization%20Prospects%202018",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "wikipedia-largest-cities": {
+   "cite": "Wikipedia, List of largest cities throughout history, a table of figures by Morris (2010), Modelski (2003) and Chandler (1987)",
+   "url": "https://en.wikipedia.org/wiki/List_of_largest_cities_throughout_history",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "smil-bp-2020": {
+   "cite": "Smil V., 2017, Energy Transitions, and BP, 2020, Statistical Review, as joined by Our World in Data",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Global%20Primary%20Energy%20Consumption%20-%20Vaclav%20Smil%20%282017%29%20%26%20BP%20Statistics%20%282020%29",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "owid-literacy-2019": {
+   "cite": "Our World in Data, 2019, Global literacy since 1800, from OECD (2014) How Was Life? and UNESCO",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Global%20literacy%20since%201800%20%28OWID%20based%20on%20OECD%20%26%20UNESCO%20%282019%29%29",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "owid-child-mortality-2019": {
+   "cite": "Our World in Data, 2019, Global child mortality since 1800, from Gapminder and the World Bank",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Global%20child%20mortality%20%28since%201800%29%20-%20based%20on%20Gapminder%20and%20World%20Bank%20%282019%29",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "owid-trade": {
+   "cite": "Ortiz-Ospina E. et al., Trade and Globalization, Our World in Data",
+   "url": "https://ourworldindata.org/trade-and-globalization",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "klasing-2012": {
+   "cite": "Klasing M. J. and Milionis P., 2012, Quantifying the evolution of world trade, 1870-1949, working paper of the article in the Journal of International Economics (2014)",
+   "url": "https://mpra.ub.uni-muenchen.de/39555/1/MPRA_paper_39555.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "owid-pwt-2015": {
+   "cite": "Feenstra R. C., Inklaar R. and Timmer M. P., 2015, Penn World Table 9.0, world trade over output as worked out by Our World in Data",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Globalization%20over%205%20centuries%20-%20PWT%209.0%2C%20Klasing%20%26%20Milionis%20%282014%29%2C%20and%20Estevadeordal%2C%20Frantz%2C%20and%20",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "owid-smallpox-2011": {
+   "cite": "World Health Organization, 2011, reported cases of smallpox by year, as copied by Our World in Data",
+   "url": "https://github.com/owid/owid-datasets/tree/master/datasets/Global%20Smallpox%20Cases",
+   "licence": "CC BY 4.0 for the work of Our World in Data. The figures keep the terms of their makers",
+   "read": "dataset"
+  },
+  "bennett-2025": {
+   "cite": "Bennett J. S. et al., 2025, Cliopatria: a geospatial database of world-wide political entities from 3400BCE to 2024CE, Scientific Data. Read as packages/assets/src/history/data/borders.json",
+   "url": "https://doi.org/10.1038/s41597-025-04516-9",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "stephens-2019": {
+   "cite": "Stephens L. et al., 2019, Archaeological assessment reveals Earth's early transformation through land use, Science 365. Read as packages/assets/src/history/data/ways.json",
+   "url": "https://doi.org/10.1126/science.aax1192",
+   "licence": "CC0",
+   "read": "dataset"
+  },
+  "os-neolithic": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Neolithic Revolution\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00090/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-mesopotamia": {
+   "cite": "OpenStax, World History, Volume 1, section \"Ancient Mesopotamia\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00105/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-glossary": {
+   "cite": "OpenStax, World History, Volume 1, section \"Glossary\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00162/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-indus": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Indus Valley Civilization\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00107/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-china": {
+   "cite": "OpenStax, World History, Volume 1, section \"Ancient China\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00127/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-babylon": {
+   "cite": "OpenStax, World History, Volume 1, section \"From Old Babylon to the Medes\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00109/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-persia": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Persian Empire\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00111/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-early-americas": {
+   "cite": "OpenStax, World History, Volume 1, section \"Early Cultures and Civilizations in the Americas\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00115/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-africa-farming": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Emergence of Farming and the Bantu Migrations\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00095/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-east-west": {
+   "cite": "OpenStax, World History, Volume 1, section \"East-West Interactions in the Early Middle Ages\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00154/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-indian-ocean": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Indian Ocean World in the Early Middle Ages\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00153/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-medieval-africa": {
+   "cite": "OpenStax, World History, Volume 1, section \"Culture and Society in Medieval Africa\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00149/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-black-death": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Black Death from East to West\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00159/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-reformation": {
+   "cite": "OpenStax, World History, Volume 2, section \"The Protestant Reformation\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00063/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-slave-trade": {
+   "cite": "OpenStax, World History, Volume 2, section \"The Atlantic Slave Trade\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00066/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-enlightenment": {
+   "cite": "OpenStax, World History, Volume 2, section \"The Enlightenment\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00017/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-industrial": {
+   "cite": "OpenStax, World History, Volume 2, section \"Capitalism and the First Industrial Revolution\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00078/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-second-industrial": {
+   "cite": "OpenStax, World History, Volume 2, section \"The Second Industrial Revolution\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00068/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-colonial": {
+   "cite": "OpenStax, World History, Volume 2, section \"Colonial Empires\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00070/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-out-of-ashes": {
+   "cite": "OpenStax, World History, Volume 2, section \"Out of the Ashes\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00048/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-decolonization": {
+   "cite": "OpenStax, World History, Volume 2, section \"Global Tensions and Decolonization\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00037/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-science-today": {
+   "cite": "OpenStax, World History, Volume 2, section \"Science and Technology for Today’s World\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00082/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-us-1960s": {
+   "cite": "OpenStax, U.S. History, section \"Coming Apart, Coming Together\"",
+   "url": "https://github.com/openstax/osbooks-us-history/blob/main/modules/m50194/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-moon": {
+   "cite": "OpenStax, Astronomy, section \"Dating Planetary Surfaces\"",
+   "url": "https://github.com/openstax/osbooks-astronomy/blob/main/modules/m59820/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "wu-2012": {
+   "cite": "Wu X. et al., 2012, Early pottery at 20,000 years ago in Xianrendong Cave, China, Science 336",
+   "url": "https://ro.uow.edu.au/smhpapers/3047",
+   "licence": null,
+   "read": "abstract"
+  },
+  "unesco-kuk": {
+   "cite": "UNESCO, Kuk Early Agricultural Site",
+   "url": "https://whc.unesco.org/en/list/887",
+   "licence": null,
+   "read": "full"
+  },
+  "unesco-caral": {
+   "cite": "UNESCO, Sacred City of Caral-Supe",
+   "url": "https://whc.unesco.org/en/list/1269/",
+   "licence": null,
+   "read": "full"
+  },
+  "radivojevic-2021": {
+   "cite": "Radivojević M. et al. (editors), 2021, The Rise of Metallurgy in Eurasia, chapter 52, Archaeopress",
+   "url": "https://discovery.ucl.ac.uk/10134153/8/Radivojevic_Ch52_The%20Rise%20of%20Metallurgy%20in%20Eurasia.pdf",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "full"
+  },
+  "wikipedia-wheel": {
+   "cite": "Wikipedia, Ljubljana Marshes Wheel",
+   "url": "https://en.wikipedia.org/wiki/Ljubljana_Marshes_Wheel",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "met-writing": {
+   "cite": "The Metropolitan Museum of Art, The origins of writing. Opened for the phases of the clay tablet and not again",
+   "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-cascajal": {
+   "cite": "Wikipedia, Cascajal Block",
+   "url": "https://en.wikipedia.org/wiki/Cascajal_Block",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "met-nok": {
+   "cite": "The Metropolitan Museum of Art, Nok terracottas (500 B.C. to 200 A.D.)",
+   "url": "https://www.metmuseum.org/essays/nok-terracottas-500-b-c-200-a-d",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-printing-east-asia": {
+   "cite": "Wikipedia, History of printing in East Asia. Opened for the phases of the book and not again",
+   "url": "https://en.wikipedia.org/wiki/History_of_printing_in_East_Asia",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "wilmshurst-2011": {
+   "cite": "Wilmshurst J. M. et al., 2011, High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267",
+   "licence": null,
+   "read": "full"
+  },
+  "koch-2019": {
+   "cite": "Koch A. et al., 2019, Earth system impacts of the European arrival and Great Dying in the Americas after 1492, Quaternary Science Reviews",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/154711/1/1-s2.0-S0277379118307261-main.pdf",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "cornell-2023": {
+   "cite": "Cornell University, 2023, Rare drought coincided with Hittite Empire collapse, on Manning S. W. et al., 2023, Nature",
+   "url": "https://news.cornell.edu/node/325828",
+   "licence": null,
+   "read": "full"
+  }
+ },
+ "assets": {
+  "history": {
+   "curves": {
+    "population": {
+     "label": "People alive",
+     "unit": "million people",
+     "meaning": "Everyone in the world. Before about 1800 it is worked out from land and scattered records",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.012025,
+       "value": 4.43,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The oldest figure rests on very little and should be read as an order of size"
+      },
+      {
+       "ma": 0.011025,
+       "value": 5.62,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.010025,
+       "value": 7.24,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.009025,
+       "value": 9.58,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.008025,
+       "value": 13.2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.007025,
+       "value": 19.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.006025,
+       "value": 28.8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.005025,
+       "value": 44.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.004025,
+       "value": 72.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.003025,
+       "value": 110.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.002026,
+       "value": 232.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.001526,
+       "value": 253.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.001026,
+       "value": 323.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000826,
+       "value": 445.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000726,
+       "value": 456.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000626,
+       "value": 442.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "Lower than in 1300, after the plague"
+      },
+      {
+       "ma": 0.000526,
+       "value": 503.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000426,
+       "value": 516.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000326,
+       "value": 592.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000276,
+       "value": 753.3,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000226,
+       "value": 983.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000176,
+       "value": 1276.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 1627.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000101,
+       "value": 1979.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 2493.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 5.1e-05,
+       "value": 4071.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 6172.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-co2-2025",
+       "note": null
+      },
+      {
+       "ma": 1e-06,
+       "value": 8232.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-co2-2025",
+       "note": null
+      }
+     ]
+    },
+    "urban_share": {
+     "label": "People in towns and cities",
+     "unit": "percent of all people",
+     "meaning": "The share of people who live in a town or city. What counts as one differs from land to land",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 0.012025,
+       "value": 0.033,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "Villages counted by the model as towns; read it as nearly none"
+      },
+      {
+       "ma": 0.009025,
+       "value": 0.14,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "Villages counted by the model as towns; read it as nearly none"
+      },
+      {
+       "ma": 0.007025,
+       "value": 0.38,
+       "low": 0.1,
+       "high": 0.38,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.006025,
+       "value": 1.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.005025,
+       "value": 1.8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.004025,
+       "value": 2.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.003025,
+       "value": 3.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.002026,
+       "value": 3.5,
+       "low": 1,
+       "high": 3.5,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.001526,
+       "value": 5.1,
+       "low": 1.7,
+       "high": 5.1,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.001026,
+       "value": 6.1,
+       "low": 2.6,
+       "high": 6.1,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.000526,
+       "value": 7.1,
+       "low": 4.1,
+       "high": 7.1,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.000426,
+       "value": 7.6,
+       "low": 5.2,
+       "high": 7.6,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.000326,
+       "value": 7.8,
+       "low": 5.1,
+       "high": 7.8,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.000226,
+       "value": 9.5,
+       "low": 7.3,
+       "high": 9.5,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 0.000176,
+       "value": 13.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 24.0,
+       "low": 16.4,
+       "high": 24.0,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "The other limit is from the same makers seven years earlier"
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 29.6,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "un-wup-2018",
+       "note": "By each country's own idea of a town"
+      },
+      {
+       "ma": 5.1e-05,
+       "value": 37.7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "un-wup-2018",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 46.7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "un-wup-2018",
+       "note": null
+      },
+      {
+       "ma": 8e-06,
+       "value": 55.3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "un-wup-2018",
+       "note": "A newer count by the United Nations, with one rule for all lands, was not opened and gives other shares"
+      }
+     ]
+    },
+    "largest_city": {
+     "label": "The largest city",
+     "unit": "people",
+     "meaning": "How many people lived in the largest city of its time. Authors differ by up to four times before 1800",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.009025,
+       "value": 1000,
+       "low": 1000,
+       "high": 2000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Jericho or Çatalhöyük"
+      },
+      {
+       "ma": 0.008025,
+       "value": 3000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Çatalhöyük"
+      },
+      {
+       "ma": 0.006025,
+       "value": 5000,
+       "low": 4000,
+       "high": 5000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Uruk and Tell Brak"
+      },
+      {
+       "ma": 0.005525,
+       "value": 14000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Uruk"
+      },
+      {
+       "ma": 0.005025,
+       "value": 45000,
+       "low": 30000,
+       "high": 45000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Uruk, or Memphis by one author"
+      },
+      {
+       "ma": 0.004525,
+       "value": 20000,
+       "low": 20000,
+       "high": 60000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Nippur or Lagash"
+      },
+      {
+       "ma": 0.004025,
+       "value": 60000,
+       "low": 40000,
+       "high": 65000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Memphis or Ur"
+      },
+      {
+       "ma": 0.003525,
+       "value": 75000,
+       "low": 60000,
+       "high": 75000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Uruk or Thebes"
+      },
+      {
+       "ma": 0.003025,
+       "value": 100000,
+       "low": 50000,
+       "high": 120000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Haojing in China or Thebes in Egypt"
+      },
+      {
+       "ma": 0.002525,
+       "value": 150000,
+       "low": 150000,
+       "high": 200000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Babylon"
+      },
+      {
+       "ma": 0.002225,
+       "value": 400000,
+       "low": 350000,
+       "high": 600000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Chang'an, Pataliputra or Alexandria"
+      },
+      {
+       "ma": 0.002025,
+       "value": 1000000,
+       "low": 800000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Rome"
+      },
+      {
+       "ma": 0.001826,
+       "value": 800000,
+       "low": 600000,
+       "high": 1200000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Rome"
+      },
+      {
+       "ma": 0.001626,
+       "value": 500000,
+       "low": 300000,
+       "high": 800000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Rome or Constantinople"
+      },
+      {
+       "ma": 0.001426,
+       "value": 600000,
+       "low": 500000,
+       "high": 600000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Chang'an, Constantinople or Ctesiphon"
+      },
+      {
+       "ma": 0.001226,
+       "value": 1000000,
+       "low": 700000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Chang'an or Baghdad"
+      },
+      {
+       "ma": 0.001026,
+       "value": 1000000,
+       "low": 350000,
+       "high": 1200000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Kaifeng, Baghdad or Cordoba"
+      },
+      {
+       "ma": 0.000826,
+       "value": 1000000,
+       "low": 255000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Hangzhou, Kaifeng or Baghdad"
+      },
+      {
+       "ma": 0.000626,
+       "value": 500000,
+       "low": 487000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Nanjing"
+      },
+      {
+       "ma": 0.000526,
+       "value": 600000,
+       "low": 600000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Beijing"
+      },
+      {
+       "ma": 0.000426,
+       "value": 700000,
+       "low": 700000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Beijing"
+      },
+      {
+       "ma": 0.000326,
+       "value": 650000,
+       "low": 650000,
+       "high": 1000000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Beijing, Constantinople or Ayutthaya"
+      },
+      {
+       "ma": 0.000226,
+       "value": 1100000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Beijing"
+      },
+      {
+       "ma": 0.000176,
+       "value": 2320000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "London"
+      },
+      {
+       "ma": 0.000126,
+       "value": 6600000,
+       "low": 6480000,
+       "high": 6600000,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "London"
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 12463000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "New York"
+      },
+      {
+       "ma": 5.1e-05,
+       "value": 20500000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Tokyo"
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 26400000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wikipedia-largest-cities",
+       "note": "Tokyo"
+      }
+     ]
+    },
+    "farmed_land": {
+     "label": "Land under crops and pasture",
+     "unit": "million square kilometres",
+     "meaning": "Fields and grazing land together. Grazing land runs from rich meadow to dry range",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.010025,
+       "value": 0.000107,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "Crops only. The model has no grazing land yet"
+      },
+      {
+       "ma": 0.009025,
+       "value": 0.0218,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.008025,
+       "value": 0.16,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.007025,
+       "value": 0.421,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.006025,
+       "value": 0.761,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.005025,
+       "value": 1.21,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.004025,
+       "value": 1.86,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.003025,
+       "value": 2.69,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.002026,
+       "value": 4.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.001526,
+       "value": 4.21,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.001026,
+       "value": 5.52,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000726,
+       "value": 7.65,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000626,
+       "value": 7.13,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": "Less than in 1300, after the plague"
+      },
+      {
+       "ma": 0.000526,
+       "value": 7.79,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000426,
+       "value": 8.56,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000326,
+       "value": 9.62,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000226,
+       "value": 13.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000176,
+       "value": 17.8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 25.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 38.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 4.6e-05,
+       "value": 45.9,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 48.3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "hyde-2017",
+       "note": null
+      },
+      {
+       "ma": 1e-05,
+       "value": 48.7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "hyde-2017",
+       "note": null
+      }
+     ]
+    },
+    "energy_per_person": {
+     "label": "Energy used for each person",
+     "unit": "megawatt hours a year",
+     "meaning": "All fuel and power, with wood and straw, shared out over everyone alive. Food for people and animals is left out. Our division of one published series by another",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 0.000226,
+       "value": 5.75,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": "Nearly all of it is wood and other plants that are burned"
+      },
+      {
+       "ma": 0.000206,
+       "value": 5.75,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 0.000176,
+       "value": 6.11,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 0.000156,
+       "value": 6.41,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 7.44,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 0.000116,
+       "value": 8.84,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 0.000106,
+       "value": 9.48,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 9.6e-05,
+       "value": 9.57,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 8.6e-05,
+       "value": 9.83,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 11.2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 6.6e-05,
+       "value": 13.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 5.6e-05,
+       "value": 17.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 4.6e-05,
+       "value": 18.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 3.6e-05,
+       "value": 18.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 18.2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 1.6e-05,
+       "value": 20.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      },
+      {
+       "ma": 7e-06,
+       "value": 20.3,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smil-bp-2020",
+       "note": null
+      }
+     ]
+    },
+    "literacy": {
+     "label": "Grown people who can read",
+     "unit": "percent of people aged 15 and over",
+     "meaning": "Reading and writing a short simple sentence. Before 1950 it is pieced together from few countries",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 0.000206,
+       "value": 12.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-literacy-2019",
+       "note": "The makers use the same figure for 1800"
+      },
+      {
+       "ma": 0.000156,
+       "value": 18.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 21.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000106,
+       "value": 31.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 8.6e-05,
+       "value": 41.9,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 56.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 6.6e-05,
+       "value": 60.7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 5.6e-05,
+       "value": 65.8,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 4.6e-05,
+       "value": 70.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 3.6e-05,
+       "value": 75.7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 81.9,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      },
+      {
+       "ma": 1e-05,
+       "value": 86.2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-literacy-2019",
+       "note": null
+      }
+     ]
+    },
+    "child_mortality": {
+     "label": "Children who die before the age of five",
+     "unit": "percent of all children born",
+     "meaning": "Of a hundred children born, how many do not live to be five",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 0.000226,
+       "value": 43.3,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000186,
+       "value": 40.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000146,
+       "value": 38.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 36.2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000106,
+       "value": 32.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 8.6e-05,
+       "value": 23.9,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 6.6e-05,
+       "value": 18.5,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 5.6e-05,
+       "value": 14.5,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 4.6e-05,
+       "value": 11.6,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 3.6e-05,
+       "value": 9.32,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 7.71,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 1.6e-05,
+       "value": 5.15,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      },
+      {
+       "ma": 9e-06,
+       "value": 3.91,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-child-mortality-2019",
+       "note": null
+      }
+     ]
+    },
+    "trade_share": {
+     "label": "Trade between countries",
+     "unit": "percent of all output",
+     "meaning": "Exports and imports together, set against everything made in the world. A thing that is shipped is counted twice, once as it leaves and once as it lands. Two series are joined at 1950",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 0.000226,
+       "value": 8,
+       "low": null,
+       "high": 10,
+       "confidence": "guess",
+       "source": "owid-trade",
+       "note": "The source says only that it was never over 10 before 1800. The 8 is ours"
+      },
+      {
+       "ma": 0.000156,
+       "value": 18,
+       "low": 14,
+       "high": 18,
+       "confidence": "modelled",
+       "source": "klasing-2012",
+       "note": "The lower limit leaves out a correction for prices"
+      },
+      {
+       "ma": 0.000113,
+       "value": 32,
+       "low": 23,
+       "high": 32,
+       "confidence": "modelled",
+       "source": "klasing-2012",
+       "note": "The highest before the wars"
+      },
+      {
+       "ma": 8.7e-05,
+       "value": 11,
+       "low": 10,
+       "high": 11,
+       "confidence": "modelled",
+       "source": "klasing-2012",
+       "note": null
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 19.7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 6.6e-05,
+       "value": 21.9,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 5.6e-05,
+       "value": 25.1,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 5.2e-05,
+       "value": 35.4,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 4.6e-05,
+       "value": 39.6,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 3.6e-05,
+       "value": 38.2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 47.8,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 1.8e-05,
+       "value": 62.1,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 1.7e-05,
+       "value": 52.3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      },
+      {
+       "ma": 1.2e-05,
+       "value": 58.3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-pwt-2015",
+       "note": null
+      }
+     ]
+    },
+    "states": {
+     "label": "States on the map",
+     "unit": "states",
+     "meaning": "Different names in the border data at that year, with wholes made of parts left out. Lands with no state in the data are not counted, and Africa, the Americas and the Pacific are thin in it",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 0.005326,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.005026,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.004526,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.004426,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.004326,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.004226,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.004126,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.004026,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003926,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003826,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003726,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003626,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003526,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003426,
+       "value": 10,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003326,
+       "value": 8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003226,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003126,
+       "value": 9,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.003026,
+       "value": 9,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002926,
+       "value": 11,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002826,
+       "value": 14,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002726,
+       "value": 34,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002626,
+       "value": 35,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002526,
+       "value": 46,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002426,
+       "value": 32,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002326,
+       "value": 39,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002226,
+       "value": 42,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002126,
+       "value": 41,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.002026,
+       "value": 46,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001926,
+       "value": 43,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001826,
+       "value": 41,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001726,
+       "value": 43,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001626,
+       "value": 53,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001526,
+       "value": 55,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001426,
+       "value": 73,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001326,
+       "value": 72,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001226,
+       "value": 82,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001126,
+       "value": 120,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.001026,
+       "value": 130,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000926,
+       "value": 152,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000826,
+       "value": 151,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000726,
+       "value": 158,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000626,
+       "value": 157,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000526,
+       "value": 135,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000426,
+       "value": 114,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000326,
+       "value": 114,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000226,
+       "value": 132,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000176,
+       "value": 159,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000151,
+       "value": 126,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000126,
+       "value": 103,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 0.000101,
+       "value": 102,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 7.6e-05,
+       "value": 105,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 5.1e-05,
+       "value": 157,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 2.6e-05,
+       "value": 188,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bennett-2025",
+       "note": null
+      },
+      {
+       "ma": 2e-06,
+       "value": 193,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bennett-2025",
+       "note": null
+      }
+     ]
+    },
+    "city_regions": {
+     "label": "Regions with cities",
+     "unit": "of 146 regions",
+     "meaning": "Regions, each about as large as France, where archaeologists agree that there were cities. It says nothing of how many",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 0.012076,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "stephens-2019",
+       "note": "The first row of the data is itself a guess"
+      },
+      {
+       "ma": 0.010076,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.008076,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.006076,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.004076,
+       "value": 20,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.003076,
+       "value": 27,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.002076,
+       "value": 57,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.001076,
+       "value": 91,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000526,
+       "value": 103,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000276,
+       "value": 110,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      },
+      {
+       "ma": 0.000176,
+       "value": 129,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "stephens-2019",
+       "note": null
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "pottery",
+     "name": "Pots of fired clay",
+     "begin_ma": 0.02,
+     "end_ma": 0.019,
+     "what": "People in China make the first pots that we know of, long before anyone farms.",
+     "look": "A rough, round-bottomed pot stands in a cave fire with smoke on its sides. A few people sit round it, and there are no fields.",
+     "confidence": "measured",
+     "source": "wu-2012",
+     "dispute": "The date is from charcoal and bone in the same layers. Pots were also made very early in Japan and in Russia, and later on their own in other lands."
+    },
+    {
+     "id": "fields-near-east",
+     "name": "Wheat and barley",
+     "begin_ma": 0.012,
+     "end_ma": 0.01,
+     "what": "People in the Near East begin to sow wild wheat and barley.",
+     "look": "Pale gold squares, small and uneven, open beside huts between two rivers. People still hunt on the hills round about.",
+     "confidence": "measured",
+     "source": "os-neolithic",
+     "dispute": "It was slow, with thousands of years between the first sowing and grain that could not live without us."
+    },
+    {
+     "id": "fields-china",
+     "name": "Rice and millet",
+     "begin_ma": 0.010025,
+     "end_ma": 0.009525,
+     "what": "People by the Yangtze and the Yellow River begin to farm rice and millet on their own.",
+     "look": "Wet green squares by the southern river and dry ones by the northern river, with pigs and round houses beside them.",
+     "confidence": "measured",
+     "source": "os-neolithic",
+     "dispute": "Whether the rice of these first villages was wild or already tamed is argued over."
+    },
+    {
+     "id": "herding",
+     "name": "Herds",
+     "begin_ma": 0.01,
+     "end_ma": 0.006,
+     "what": "People begin to keep sheep and goats, then hens, horses and llamas, each in a different land.",
+     "look": "Animals that used to scatter now move together with a person behind them. Sheep in the Near East, hens in South Asia, horses on the grassland of Central Asia, llamas in Peru.",
+     "confidence": "measured",
+     "source": "os-neolithic",
+     "dispute": "The dates are round numbers. Horses and hens in particular are placed much later by some recent studies, which were not opened."
+    },
+    {
+     "id": "fields-mesoamerica",
+     "name": "Squash, peppers and maize",
+     "begin_ma": 0.008525,
+     "end_ma": 0.007025,
+     "what": "People in Mexico begin to grow squash and peppers, and later maize.",
+     "look": "Low vines on a dry hillside, then thin stalks among them with ears no longer than a finger. The ears lengthen slowly.",
+     "confidence": "measured",
+     "source": "os-neolithic",
+     "dispute": "Books differ by thousands of years. One chapter gives 6500 BC for squash and about six thousand years ago for maize, and another book has maize by 5000 BC."
+    },
+    {
+     "id": "copper",
+     "name": "Metal from stone",
+     "begin_ma": 0.007025,
+     "end_ma": 0.006525,
+     "what": "People in the Balkans heat green stone in a fire and pour out copper.",
+     "look": "Green stones go into a small glowing pit. A bright orange bead runs out and is hammered into an awl.",
+     "confidence": "measured",
+     "source": "radivojevic-2021",
+     "dispute": "Whether smelting began in one place or in several is argued over, and others look to Iran and Turkey."
+    },
+    {
+     "id": "fields-new-guinea",
+     "name": "Bananas, taro and yam",
+     "begin_ma": 0.007,
+     "end_ma": 0.0064,
+     "what": "People in the mountains of New Guinea raise mounds on wet ground to grow bananas, taro and yam.",
+     "look": "Rows of small round mounds at the edge of a misty swamp, with broad leaves on them. Straight ditches are dug much later, from about 4,000 years ago.",
+     "confidence": "measured",
+     "source": "unesco-kuk",
+     "dispute": "People may have used plants here for 10,000 years. When that became farming is a matter of words as well as dates."
+    },
+    {
+     "id": "bronze",
+     "name": "Bronze",
+     "begin_ma": 0.006025,
+     "end_ma": 0.005025,
+     "what": "Smiths in Mesopotamia melt tin with copper and get a harder metal.",
+     "look": "Two streams of metal meet in one mould and come out gold in colour. Traders carry the tin from far away.",
+     "confidence": "modelled",
+     "source": "os-mesopotamia",
+     "dispute": "The oldest bronzes were often copper with arsenic and not tin. Thailand and China have their own stories, and the dates for Thailand are disputed."
+    },
+    {
+     "id": "fields-africa",
+     "name": "Sorghum and yams",
+     "begin_ma": 0.006,
+     "end_ma": 0.005025,
+     "what": "People in the Sahara and in West Africa begin to farm sorghum and yams of their own.",
+     "look": "Grassland with tall red-brown heads of grain, and to the west small clearings at the edge of the forest. Cattle move between them.",
+     "confidence": "modelled",
+     "source": "os-africa-farming",
+     "dispute": "People gathered and ground these grains from perhaps 9000 BC. The same book gives several dates for when they began to farm them."
+    },
+    {
+     "id": "wheel",
+     "name": "The wheel",
+     "begin_ma": 0.005525,
+     "end_ma": 0.005025,
+     "what": "Carts with solid wooden wheels appear within a few hundred years from Europe to Mesopotamia.",
+     "look": "A heavy disc made of planks turns with its axle, and an ox pulls the cart. The track behind it stays in the mud.",
+     "confidence": "measured",
+     "source": "wikipedia-wheel",
+     "dispute": "Nobody knows who was first. The oldest wooden wheel found is from Slovenia and is 5,100 to 5,350 years old, and wheels of that age in Mesopotamia are known only from pictures. Wheels on small clay animals were known in ancient Mexico, but no carts."
+    },
+    {
+     "id": "writing-mesopotamia",
+     "name": "Writing in Mesopotamia",
+     "begin_ma": 0.005225,
+     "end_ma": 0.005025,
+     "what": "Clerks in Uruk begin to write on clay to keep account of goods.",
+     "look": "A reed presses numbers into wet clay, and then a small picture beside each number. Tablets pile up in baskets.",
+     "confidence": "measured",
+     "source": "met-writing",
+     "dispute": "Whether Egypt or Mesopotamia wrote first is not settled."
+    },
+    {
+     "id": "writing-egypt",
+     "name": "Writing in Egypt",
+     "begin_ma": 0.005025,
+     "end_ma": 0.005025,
+     "what": "Egyptians write with small pictures that stand for sounds as well as things.",
+     "look": "Birds, reeds and eyes line up in columns on stone and, in ink, on papyrus.",
+     "confidence": "modelled",
+     "source": "os-glossary",
+     "dispute": "Labels from a tomb at Abydos may be up to two hundred years older. It may have been invented alone or after hearing of writing elsewhere."
+    },
+    {
+     "id": "caral",
+     "name": "Caral",
+     "begin_ma": 0.005025,
+     "end_ma": 0.003825,
+     "what": "A city of great mounds stands in a dry valley of Peru, as old as the pyramids of Egypt.",
+     "look": "Stepped mounds of stone and earth round open courts, with sunken circles before them. Fish comes up from the coast on foot. There are no walls.",
+     "confidence": "measured",
+     "source": "unesco-caral",
+     "dispute": "Whether to call it a city or a holy place is argued over. A knotted cord found here may be an early form of the record keeping that the Inca used, and that is the site's own claim."
+    },
+    {
+     "id": "indus",
+     "name": "The Indus cities",
+     "begin_ma": 0.004625,
+     "end_ma": 0.003925,
+     "what": "Cities of brick with straight streets and drains stand along the Indus.",
+     "look": "A grid of baked brick with a well in many houses and covered drains down the streets. No palace and no great tomb stands out.",
+     "confidence": "measured",
+     "source": "os-indus",
+     "dispute": "Their writing has not been read. Why the cities emptied is not known. A drier climate and rivers that moved are the most common answers."
+    },
+    {
+     "id": "writing-china",
+     "name": "Writing in Shang China",
+     "begin_ma": 0.003425,
+     "end_ma": 0.003071,
+     "what": "Scribes of the Shang kings cut questions to their ancestors into bone and shell.",
+     "look": "A crack runs across a heated bone beside a column of small signs. Behind it stand huge bronze vessels.",
+     "confidence": "measured",
+     "source": "os-china",
+     "dispute": "The oldest writing may have been on bamboo or silk that has rotted away. The year when the Shang fell is given as 1046 or 1045 BC."
+    },
+    {
+     "id": "olmec",
+     "name": "The Olmec",
+     "begin_ma": 0.003375,
+     "end_ma": 0.002925,
+     "what": "People on the Gulf coast of Mexico build great platforms and carve huge heads of stone.",
+     "look": "A stone head taller than a person is hauled up out of the forest on rollers. Red floors and stone drains lie on the flat top of the platform.",
+     "confidence": "measured",
+     "source": "os-early-americas",
+     "dispute": "Whether later peoples in Mexico took their gods and calendar from the Olmec or grew up beside them is argued over."
+    },
+    {
+     "id": "bronze-age-collapse",
+     "name": "The end of the Bronze Age",
+     "begin_ma": 0.003225,
+     "end_ma": 0.003125,
+     "what": "Kingdoms from Greece to Mesopotamia fall apart within about a hundred years.",
+     "look": "Lights go out one after another round the eastern Mediterranean. The sea lanes thin, and some borders vanish.",
+     "confidence": "measured",
+     "source": "os-babylon",
+     "dispute": "Drought, hunger, disease, war and people on the move all played a part, and nobody can say which came first. Egypt and Assyria shrank but lasted."
+    },
+    {
+     "id": "iron",
+     "name": "Iron",
+     "begin_ma": 0.003225,
+     "end_ma": 0.002525,
+     "what": "Smiths in the Near East and in Africa learn to win iron from common stone.",
+     "look": "A clay chimney glows at night with men at the bellows. A dark spongy lump comes out and is beaten into a hoe.",
+     "confidence": "modelled",
+     "source": "os-africa-farming",
+     "dispute": "Most scholars in the source think that Africans found out how to do it on their own, from about 1000 BC. Others still doubt the oldest dates."
+    },
+    {
+     "id": "dry-years",
+     "name": "Three dry years",
+     "begin_ma": 0.003223,
+     "end_ma": 0.003221,
+     "what": "Rain fails for three years running in the heart of the Hittite kingdom.",
+     "look": "Junipers on a brown hill add three rings as thin as a hair. Grain stores empty, and people leave a walled city.",
+     "confidence": "measured",
+     "source": "cornell-2023",
+     "dispute": "The years are good to about three either way. Drought may have been the last push and not the only cause."
+    },
+    {
+     "id": "writing-mesoamerica",
+     "name": "Writing in Mexico",
+     "begin_ma": 0.002925,
+     "end_ma": 0.002525,
+     "what": "People in southern Mexico invent writing with no help from any other land.",
+     "look": "Rows of small signs cut into a green stone block and then into slabs beside a stair. Later the Maya cover whole walls with them.",
+     "confidence": "modelled",
+     "source": "wikipedia-cascajal",
+     "dispute": "The oldest piece, a block that may be from before 900 BC, was found in loose earth, and some doubt that it is writing at all. Zapotec signs from about 500 BC are safer."
+    },
+    {
+     "id": "persia",
+     "name": "The Persian Empire",
+     "begin_ma": 0.002575,
+     "end_ma": 0.002355,
+     "what": "Cyrus and those after him join lands from the Indus to Egypt under one king.",
+     "look": "One inked shape spreads over many smaller ones and keeps their names. A road runs across it with a rider changing horses.",
+     "confidence": "measured",
+     "source": "os-persia",
+     "dispute": "Assyria and others had ruled wide lands before. The end, when Alexander took it, is from general knowledge."
+    },
+    {
+     "id": "nok",
+     "name": "The Nok",
+     "begin_ma": 0.002525,
+     "end_ma": 0.001826,
+     "what": "Farmers in Nigeria work iron and make tall figures of fired clay.",
+     "look": "Hollow clay heads with cut-out eyes stand among fields, and small furnaces smoke behind them.",
+     "confidence": "measured",
+     "source": "met-nok",
+     "dispute": "The years are those given by a museum, and newer digs start the culture earlier, by general knowledge. Most figures were found with no record of where they lay, so what they meant is not known."
+    },
+    {
+     "id": "silk-roads",
+     "name": "The Silk Roads",
+     "begin_ma": 0.002225,
+     "end_ma": 0.001726,
+     "what": "Traders pass silk, glass, horses and ideas from hand to hand between China and Rome.",
+     "look": "A dotted line of camels from oasis to oasis. No one walks the whole way, and each stretch lights in turn.",
+     "confidence": "modelled",
+     "source": "os-east-west",
+     "dispute": "There were many roads and no single one. The name is from the nineteenth century, and goods crossed Asia long before."
+    },
+    {
+     "id": "paper",
+     "name": "Paper",
+     "begin_ma": 0.001921,
+     "end_ma": 0.001921,
+     "what": "A Chinese court official shows the emperor how to make paper from bark and rags.",
+     "look": "A screen is lifted out of a vat of pulp, and water runs away through it. A thin sheet is left and dries on a wall.",
+     "confidence": "guess",
+     "source": null,
+     "dispute": "The year 105 is from an old Chinese history and from general knowledge. Scraps found in dry tombs seem to be older."
+    },
+    {
+     "id": "zero",
+     "name": "A sign for nothing",
+     "begin_ma": 0.001426,
+     "end_ma": 0.001026,
+     "what": "Mathematicians in India write any number with ten signs, one of them for nothing, and the signs travel west.",
+     "look": "A dot sits in an empty column and holds the place. The ten signs pass along the trade lines and change their shapes a little at each port.",
+     "confidence": "modelled",
+     "source": "os-enlightenment",
+     "dispute": "Babylon and the Maya had signs for an empty place too. How old the Indian dot is depends on a manuscript whose date is disputed, by general knowledge."
+    },
+    {
+     "id": "printing",
+     "name": "Printing",
+     "begin_ma": 0.001376,
+     "end_ma": 0.000576,
+     "what": "Printers in China cut whole pages into wood, and later printers in Korea and Germany set single letters.",
+     "look": "A block is inked, paper is laid on it and rubbed, and the same page comes away again and again. Then the page breaks up into small metal letters.",
+     "confidence": "measured",
+     "source": "wikipedia-printing-east-asia",
+     "dispute": "The oldest print is dated between 650 and 670 by its finders and later by others. The Korean book from metal type is from 1377, and the year for Germany is from general knowledge."
+    },
+    {
+     "id": "indian-ocean",
+     "name": "The Indian Ocean trade",
+     "begin_ma": 0.001326,
+     "end_ma": 0.000526,
+     "what": "Ships ride the winds that turn each half year and join East Africa, Arabia, India and China.",
+     "look": "Lines of sails go one way across the ocean in summer and back in winter. Ports with coral houses light up along the coast of Africa.",
+     "confidence": "measured",
+     "source": "os-east-west",
+     "dispute": "Trade here is far older. The years are those when the towns of the Swahili coast grew."
+    },
+    {
+     "id": "polynesia",
+     "name": "The far islands of the Pacific",
+     "begin_ma": 0.001001,
+     "end_ma": 0.000736,
+     "what": "Sailors in double canoes reach the last large empty lands but Antarctica, from Hawaii to New Zealand.",
+     "look": "Two hulls under one sail leave a green island at dusk. Points light one by one across the emptiest ocean on the globe.",
+     "confidence": "measured",
+     "source": "wilmshurst-2011",
+     "dispute": "These dates come from short-lived plants only. Older estimates put Hawaii and others some hundreds of years earlier, and some scholars still prefer them. Samoa had been reached by about 800 BC."
+    },
+    {
+     "id": "great-zimbabwe",
+     "name": "Great Zimbabwe",
+     "begin_ma": 0.000826,
+     "end_ma": 0.000576,
+     "what": "A city of stone walls without mortar grows rich on cattle and gold in southern Africa.",
+     "look": "High curved walls of fitted granite with no roof. Cattle come in at evening, and beads and bowls from Asia arrive from the coast.",
+     "confidence": "modelled",
+     "source": "os-medieval-africa",
+     "dispute": "Colonial writers claimed that Africans could not have built it, and they were wrong. The thirteenth century is from the source, and the end is from general knowledge."
+    },
+    {
+     "id": "black-death",
+     "name": "The Black Death",
+     "begin_ma": 0.000688,
+     "end_ma": 0.000675,
+     "what": "Plague travels along the trade roads and kills about three people in ten in Europe, and as many in Egypt and Syria.",
+     "look": "The caravan lines carry a dark stain west and south. City lights dim, and fields go back to grass.",
+     "confidence": "modelled",
+     "source": "os-black-death",
+     "dispute": "Where it began is not certain. Graves by a lake in Central Asia from 1338 are the best clue. How many died in China is not known, and estimates for Europe run higher and lower."
+    },
+    {
+     "id": "americas-joined",
+     "name": "The Americas joined to the rest",
+     "begin_ma": 0.000534,
+     "end_ma": 0.000426,
+     "what": "After Spanish ships arrive, about nine in ten of the people of the Americas die in a hundred years.",
+     "look": "Thin lines cross the Atlantic. Behind them lights go out all over two continents, and forest closes over the fields.",
+     "confidence": "modelled",
+     "source": "koch-2019",
+     "dispute": "The study puts the dead at 39 to 72 million of 45 to 78 million alive in 1492. Others have argued for far fewer and for more. New diseases killed most, and war, forced work and lost land made them deadlier."
+    },
+    {
+     "id": "slave-trade",
+     "name": "The Atlantic slave trade",
+     "begin_ma": 0.000526,
+     "end_ma": 0.000159,
+     "what": "Traders from Europe carry about twelve million Africans over the ocean to be slaves.",
+     "look": "A heavy line runs from West and Central Africa to Brazil and the Caribbean. It does not come back with people. On the ships the dead go into the sea.",
+     "confidence": "modelled",
+     "source": "os-slave-trade",
+     "dispute": "About two million died on the way, by this source. Those who died before the ships sailed were never counted. The last years are from general knowledge. Other slave trades crossed the Sahara and the Indian Ocean."
+    },
+    {
+     "id": "steam",
+     "name": "Steam",
+     "begin_ma": 0.00025,
+     "end_ma": 0.000176,
+     "what": "Coal fires begin to do the work of arms, animals, wind and water.",
+     "look": "A beam rocks above a brick house, and a wheel turns. Chimneys multiply in England, then in Europe and North America.",
+     "confidence": "measured",
+     "source": "os-industrial",
+     "dispute": "The first useful steam pump is from 1698. Why this began in England is one of the longest arguments in history. Cotton grown by slaves fed the mills."
+    },
+    {
+     "id": "smallpox",
+     "name": "Vaccines and the end of smallpox",
+     "begin_ma": 0.00023,
+     "end_ma": 4.9e-05,
+     "what": "A cowpox scratch protects people from smallpox, and in the end the disease is gone.",
+     "look": "A small scar on an arm, then on thousands of arms. A red map pales land by land until the last spot in East Africa goes out.",
+     "confidence": "measured",
+     "source": "owid-smallpox-2011",
+     "dispute": "Older ways of giving a mild case were used in China, India and Africa before. The year 1796 is from general knowledge. Two people fell ill in 1978 after an accident in a laboratory."
+    },
+    {
+     "id": "electricity",
+     "name": "Electric light",
+     "begin_ma": 0.000148,
+     "end_ma": 0.000126,
+     "what": "Electric lamps and motors begin to run on power sent through wires.",
+     "look": "A street of yellow gas flames turns white. Wires go up on poles, and the night side of the globe begins to show cities.",
+     "confidence": "measured",
+     "source": "os-second-industrial",
+     "dispute": "Many people made lamps before Swan and Edison. Most homes in the world had no power until well after 1950, by general knowledge."
+    },
+    {
+     "id": "africa-divided",
+     "name": "Africa divided",
+     "begin_ma": 0.000142,
+     "end_ma": 0.000112,
+     "what": "The rulers of Europe share out nearly all of Africa among themselves and ask no African.",
+     "look": "Straight lines are drawn over the inked shapes of older states, which fade under them. Railways run from mines to ports.",
+     "confidence": "measured",
+     "source": "os-colonial",
+     "dispute": "Europe held nine tenths of Africa by 1900. Ethiopia and Liberia kept out. Many fought, and in the Congo and elsewhere great numbers died."
+    },
+    {
+     "id": "world-wars",
+     "name": "Two world wars",
+     "begin_ma": 0.000112,
+     "end_ma": 8.1e-05,
+     "what": "Two wars between large states kill tens of millions of people, most of them in the second.",
+     "look": "Lines of trenches face each other across mud. Then, after twenty years, fires burn on three continents and on the sea, and trains run to camps where the Nazis murder the Jews of Europe and others.",
+     "confidence": "measured",
+     "source": "os-out-of-ashes",
+     "dispute": "The years are 1914 to 1918 and 1939 to 1945, and in Asia the second began in 1937. More than eight million soldiers died in the first. Counts for the second run from about 50 to 80 million, by general knowledge."
+    },
+    {
+     "id": "atom-bomb",
+     "name": "The atom bomb",
+     "begin_ma": 8.1e-05,
+     "end_ma": 8.1e-05,
+     "what": "One bomb destroys Hiroshima, and a second destroys Nagasaki three days later.",
+     "look": "A white flash, then silence, then a cloud that climbs and spreads at the top. Below it the city is grey and flat.",
+     "confidence": "measured",
+     "source": "os-out-of-ashes",
+     "dispute": "More than seventy thousand people died at once in Hiroshima, and many more later. Whether it was needed to end the war is still argued over."
+    },
+    {
+     "id": "independence",
+     "name": "The empires end",
+     "begin_ma": 7.9e-05,
+     "end_ma": 5.1e-05,
+     "what": "Dozens of colonies in Asia and Africa become states of their own.",
+     "look": "Large single colours on the map break into many. Flags change at midnight in one capital after another.",
+     "confidence": "measured",
+     "source": "os-decolonization",
+     "dispute": "Some won it by talks and others by long wars. The new states kept most of the borders that Europe had drawn."
+    },
+    {
+     "id": "moon-landing",
+     "name": "The first step on the Moon",
+     "begin_ma": 5.7e-05,
+     "end_ma": 5.7e-05,
+     "what": "Two people walk on another world for the first time.",
+     "look": "A grey plain with no air and a black sky. A figure in white comes down a ladder, and the Earth hangs small and blue.",
+     "confidence": "measured",
+     "source": "os-us-1960s",
+     "dispute": null
+    },
+    {
+     "id": "internet",
+     "name": "The internet",
+     "begin_ma": 3.9e-05,
+     "end_ma": 2.1e-05,
+     "what": "Computers all over the world are joined, and a billion people come to use them together.",
+     "look": "Thin bright lines run under the oceans, and points light at their ends. Screens glow in more and more hands.",
+     "confidence": "measured",
+     "source": "os-science-today",
+     "dispute": "It grew out of a research network of the 1960s, so any first year is a choice. Many people still have no use of it."
+    },
+    {
+     "id": "today",
+     "name": "Today",
+     "begin_ma": 0.0,
+     "end_ma": 0.0,
+     "what": "More than eight thousand million people live in nearly two hundred states, and over half of them live in towns.",
+     "look": "The night side is a net of light with dark seas between. Ships, planes and messages cross it all the time.",
+     "confidence": "modelled",
+     "source": "owid-co2-2025",
+     "dispute": "Ink on a map hides as much as it shows. How the people are shared out and what a town is depend on who counts."
+    }
+   ]
+  }
+ },
+ "meetings": [
+  {
+   "id": "ice-ends-fields-begin",
+   "ma_begin": 0.012,
+   "ma_end": 0.01,
+   "from": "earth/surfaceTemperature",
+   "to": "history/fields-near-east",
+   "say": "Farming begins soon after the last ice age ends.",
+   "how": "Warmer and steadier weather passes from the Earth to the fields. The white edge draws back in the north as the first gold squares open in the Near East.",
+   "source": "os-neolithic",
+   "confidence": "modelled",
+   "dispute": "That the one led to the other is likely but not proven. People farmed in some warm lands and not in others."
+  },
+  {
+   "id": "wild-grass-to-grain",
+   "ma_begin": 0.012,
+   "ma_end": 0.01,
+   "from": "life/grasslands",
+   "to": "history/fields-near-east",
+   "say": "Wheat and barley are wild grasses that people learned to sow.",
+   "how": "Seed passes from the hillside to the hand and back to the ground. The same stalk is seen thin and scattered, and then thick and in rows.",
+   "source": "os-neolithic",
+   "confidence": "measured",
+   "dispute": "The great spread of grassland was millions of years earlier, and the grasses of warm lands in it are not the kin of wheat."
+  },
+  {
+   "id": "food-to-people",
+   "ma_begin": 0.012,
+   "ma_end": 0.005,
+   "from": "life/farming",
+   "to": "history/population",
+   "say": "Land that is farmed feeds many more people than land that is hunted.",
+   "how": "Food passes to people. The number of people climbs from a few million to over forty million while fields spread.",
+   "source": "os-neolithic",
+   "confidence": "modelled",
+   "dispute": "Early farmers were often smaller and sicker than foragers, by general knowledge. There were more of them all the same."
+  },
+  {
+   "id": "goods-to-signs",
+   "ma_begin": 0.005225,
+   "ma_end": 0.005025,
+   "from": "history/largest_city",
+   "to": "history/writing-mesopotamia",
+   "say": "A city with more goods than anyone can remember begins to write numbers down.",
+   "how": "Jars and animals pass into marks on clay. The crowd at the store grows, and a clerk presses one dent for each jar. This is where the story of the city meets the stories of mathematics and of the mind.",
+   "source": "met-writing",
+   "confidence": "measured",
+   "dispute": "That counting came before writing is well shown in Mesopotamia. In China and Mexico the oldest signs we have are about gods, kings and dates."
+  },
+  {
+   "id": "drought-and-collapse",
+   "ma_begin": 0.003223,
+   "ma_end": 0.003125,
+   "from": "history/dry-years",
+   "to": "history/bronze-age-collapse",
+   "say": "Three years without enough rain help to break the Hittite kingdom.",
+   "how": "The Earth sends no rain, and grain fails. The hills brown first, and then one capital goes dark.",
+   "source": "cornell-2023",
+   "confidence": "modelled",
+   "dispute": "The drought is measured in tree rings. How much it did is a judgement, because some neighbours came through."
+  },
+  {
+   "id": "zero-travels",
+   "ma_begin": 0.001326,
+   "ma_end": 0.001026,
+   "from": "history/indian-ocean",
+   "to": "history/zero",
+   "say": "Trade with India carries its numbers to other lands.",
+   "how": "Signs pass from hand to hand with cloth and spice. A row of ten small signs moves along the sea lanes, and sums on a merchant's board grow shorter.",
+   "source": "os-indian-ocean",
+   "confidence": "modelled",
+   "dispute": "Scholars in Baghdad carried them as much as traders did. The source speaks of mathematics going from India to China by trade, and of zero spreading as trade grew, and it does not follow one route."
+  },
+  {
+   "id": "roads-to-plague",
+   "ma_begin": 0.000688,
+   "ma_end": 0.000675,
+   "from": "history/silk-roads",
+   "to": "history/black-death",
+   "say": "The roads that carry silk also carry plague.",
+   "how": "A germ passes along with fleas, rats and people. The dotted line of the caravans stays the same and its colour changes.",
+   "source": "os-black-death",
+   "confidence": "modelled",
+   "dispute": "The roads were in their Mongol age by then and not that of Rome. How fast it moved by land is argued over."
+  },
+  {
+   "id": "forest-returns",
+   "ma_begin": 0.000534,
+   "ma_end": 0.000406,
+   "from": "history/americas-joined",
+   "to": "earth/carbonDioxide",
+   "say": "So many people die in the Americas that forest covers their fields and takes carbon dioxide out of the air.",
+   "how": "Empty fields give their ground to trees, and the trees take in carbon. Green closes over the squares, and the curve of carbon dioxide dips by a few parts in a million.",
+   "source": "koch-2019",
+   "confidence": "modelled",
+   "dispute": "The study gives the new forest about half of a fall of 7 to 10 parts in a million. Others put the fall down to a cooler climate, and models do not find so large an effect."
+  },
+  {
+   "id": "print-to-readers",
+   "ma_begin": 0.000576,
+   "ma_end": 0.000126,
+   "from": "history/printing",
+   "to": "history/literacy",
+   "say": "Printing puts the same words into thousands of hands and gives people a reason to read.",
+   "how": "Ideas pass from one mind to many at once. Pages scatter from one press, and lamps are lit beside them.",
+   "source": "os-reformation",
+   "confidence": "modelled",
+   "dispute": "The source shows ideas spreading by print in Europe. Most people in the world could not read until the twentieth century, when schools were opened to them."
+  },
+  {
+   "id": "coal-to-air",
+   "ma_begin": 0.00025,
+   "ma_end": 1e-06,
+   "from": "history/steam",
+   "to": "earth/carbonDioxide",
+   "say": "Burning coal, oil and gas puts carbon back into the air far faster than it was laid down.",
+   "how": "Carbon passes from rock through fire to air. In 1800 it is about 0.03 thousand million tonnes of carbon dioxide a year, and in 2024 nearly 39. Smoke rises from more and more points, and the curve bends upward.",
+   "source": "owid-co2-2025",
+   "confidence": "measured",
+   "dispute": "The tonnes are well known since about 1950 and worked out before. That they warm the Earth is not in doubt among those who study it."
+  },
+  {
+   "id": "vaccine-to-children",
+   "ma_begin": 0.00023,
+   "ma_end": 4.9e-05,
+   "from": "history/smallpox",
+   "to": "history/child_mortality",
+   "say": "Vaccines are one reason why most children now live to grow up.",
+   "how": "A mild germ teaches the body to know a deadly one. As the red map pales, the share of children who die falls with it.",
+   "source": "owid-smallpox-2011",
+   "confidence": "guess",
+   "dispute": "The source counts cases and not lives saved. Clean water, food, care and money all helped, and how much each did is argued over."
+  },
+  {
+   "id": "rock-from-the-moon",
+   "ma_begin": 5.7e-05,
+   "ma_end": 5.7e-05,
+   "from": "history/moon-landing",
+   "to": "moon/quiet-moon",
+   "say": "Rock brought home by the first visitors shows that the Moon has been quiet for a very long time.",
+   "how": "Stones pass from the Moon to a laboratory. A grey rock is sawn open on a bench, and its age is read.",
+   "source": "os-moon",
+   "confidence": "measured",
+   "dispute": null
+  }
+ ]
+}
