@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is a platform for exploring everything people know as one continuous world. You can travel from the widest view of that world down to a single idea you can play with. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md).
+The Human Knowledge Project is a platform for exploring everything people know as one continuous world. You can travel from the widest view of that world down to a single idea you can play with. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 

@@ -1,0 +1,171 @@
+# The laws of the world
+
+These are the requirements for The Human Knowledge Project, written so that each one can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
+
+This is a living document. [vision.md](vision.md) says what the platform is for and [plan.md](plan.md) says what is built when. Where either differs from this page, this page is newer.
+
+## How to read it
+
+| Status | What it means |
+| --- | --- |
+| **Settled** | The project's owner asked for it or agreed to it. How it is achieved may still be open. |
+| **Exploring** | Our own proposal, or something no preview has shown to work yet. It can change. |
+| **Conflict** | It pulls against another law. The number points to [Conflicts](#conflicts). |
+
+Every law has a number that never changes and is never used again. A law that is dropped moves to [Tried and dropped](#tried-and-dropped).
+
+In these laws, an **asset** is one thing or idea in the world, such as the Earth or a tangent vector. The **subject** is the asset that has the reader's attention now. A **story** is an ordered track of subjects through the world. The **field** is the flow of fine lines that fills the space.
+
+## The ten that matter most
+
+1. There is one world, and everything in it is alive at once. (W1, W2)
+2. The world knows the state of everything in it and what the reader is doing. (W3, W4)
+3. A story chooses what gets attention. It never decides what exists. (S1, S2)
+4. The field belongs to the space, so its lines travel with the things in it. (F5)
+5. When something opens, space itself stretches around it. (F4)
+6. Connections are the way the field flows, not lines drawn between pairs. (F2)
+7. Assets are real three-dimensional things with physics of their own. (A1, A3)
+8. How they travel through the world is choreographed. (A4)
+9. Each new thing is born out of something that is already there. (S5)
+10. Every part has the same care, and feels made by the same hand. (Q1, Q2)
+
+## The world
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| W1 | There is one world. The things, the field, the camera, time and sound are parts of it and read the same state. | Move, grow or change one asset. The field, its neighbours and its name all answer in the same frame, with no code written for that asset. | Settled |
+| W2 | Everything that exists at the current moment is alive, whether or not anyone is looking at it. | Pick any asset that is not the subject and watch it for ten seconds. It moves or changes in a way that is true to it. | Settled, C4 |
+| W3 | The world keeps the time, region, scale, complexity, phase and importance of every asset. | At any moment, the world can list all six for every asset. | Settled |
+| W4 | The world knows what the reader is doing: pointer, touch, scroll, zoom, selection and the state of the page. Any asset can respond to it. | Each input changes something in the world state, and an asset can be shown reacting to it. | Settled |
+| W5 | Every asset has a place given by its scale and its complexity, and lives in a region. | Two assets with a known order in scale or complexity always appear in that order when nothing is open. | Settled, C6 |
+| W6 | The same state gives the same picture, apart from what the reader has set moving. | Leave a moment and come back to it from either side. The two pictures match. | Exploring, C5 |
+
+## Space and the field
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| F1 | One field runs behind everything. It is a home for the assets and stays subtle. | Look at the page for one second. You notice the assets first. All text can be read over the field without effort. | Settled |
+| F2 | The direction and density of the flow come from the real connections between concepts. No line belongs to a single pair. | Remove a group of connections from the data. The flow between those concepts gets visibly thinner. | Settled |
+| F3 | The field knows which region it is in and what stands in it: where each asset is, and what it is like. It reacts as they change. | Give an asset more mass, spin or activity. The field near it changes, and differently for each. | Settled |
+| F4 | When an asset opens, the space around it stretches like a change of coordinates. The lines there spread out and thin, and the rest of space makes room. | Compare the line spacing at the asset with its size. Both have grown by the same factor. | Settled |
+| F5 | The lines belong to the space and not to the screen. When an asset moves to the centre and grows, the lines around it travel with it and spread apart in one smooth morph. | Mark one line beside an asset in a corner, then open it. The line stays on the same side of the asset throughout. Nothing slides past it, pops or is redrawn. | Settled |
+| F6 | The reader can always tell how far they have zoomed in, compared with the rest of space. | Show someone a still of an opened asset. From the field alone they can say that it has been magnified. | Settled |
+| F7 | Regions such as matter, life and mind are colour phases of one field. They melt into each other without borders. | No edge can be found where one region ends. Someone new can still point to where life is. | Settled |
+| F8 | One mapping of the whole space moves the assets, the names and the field together. It never folds. | Every asset, name and line gets its position from the same function. No two places in space ever land on the same point. | Exploring |
+| F9 | Going deep brings in finer lines gradually between the ones already there. | Zoom in steadily. The page never empties of lines, and no line appears in a single frame. | Exploring |
+| F10 | Nothing in the field is decoration. If it bends, something bends it. | For any bend, the world state can name the cause. | Exploring |
+
+## Time
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| T1 | Scrolling moves through time, and zooming moves through depth. | Each does only its own job, on a phone and on a desk. | Settled |
+| T2 | One date holds for the whole world. | Stop anywhere. Every asset on the screen is in its true state for the date shown. | Settled |
+| T3 | Scrolling never freezes the world, and every scale tells its own part of the moment. | Scroll through the making of the Earth. At least one asset at a very different scale changes for a real reason. | Settled |
+| T4 | Change is continuous in both directions. | Scroll slowly forward and back through any change. No frame jumps. | Settled |
+| T5 | Things change at the pace they really did, for the scale of time being shown. | Compare any asset at five dates with its sources. | Settled |
+| T6 | Time runs at a speed that suits the subject. It slows for a collision told in hours and for a civilisation told in centuries. | Every phase of a story lasts long enough on the screen to be seen. | Exploring, C3 |
+
+## Assets
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| A1 | An asset is a real three-dimensional thing. It has form, depth and dimensions, and it can be seen from more than one side. | Move the camera around it. It has another side, and it hides what is behind it. | Settled, C1 |
+| A2 | Every asset has researched phases. The date decides which phase it is in. | For any date, the asset gives its phase and a source for it. | Settled |
+| A3 | An asset has its own simulated physics where that is possible. Where it is not, its behaviour is prescribed from the state of the world. | Disturb an asset that has physics. What follows obeys its law. Every other asset lists the state it reacts to. | Settled |
+| A4 | How assets travel through the space on a scroll, click or zoom is choreographed. | The same action from the same state gives the same movement. | Settled |
+| A5 | An asset keeps its own motion while it is being carried. | Open a spinning planet. It never stops, restarts or changes speed because of the move. | Exploring, C5 |
+| A6 | An asset is alive at rest. | Touch nothing for ten seconds. It still moves as the real thing would. | Settled |
+| A7 | Every asset knows what matters most about it, and keeps that when it is small. | Shrink it until it is tiny. It can still be recognised, and still shows what it is doing. | Settled |
+| A8 | No asset depends on being the subject, and any asset can become it. | Choose every asset in turn, at a random date. Each one opens properly. | Settled |
+| A9 | Every kind of asset gets the same level of care. Cells, animals, brains, cities and mathematical objects match the planets. | Put one asset from each region side by side. None looks like it had less attention. | Settled |
+| A10 | Every fact has a source, or is marked as a guess. | A script lists the source of every date, size and phase. | Settled |
+
+## Stories
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| S1 | The reader can choose between several stories in the same world. | At least two can be followed from beginning to end. | Settled |
+| S2 | Changing the story changes what is large and central. All the other stories keep playing, smaller, in their own regions. | Switch story in the middle of an event. The old subject shrinks to its place and carries on from the same state. | Settled |
+| S3 | The switch happens live, in one movement. | There is no loading, cut or fade. | Settled |
+| S4 | A story is data: subjects, dates and words. Adding one needs no new engine code. | Add a story by adding a file. | Exploring |
+| S5 | Each new thing grows out of something already on the page, and then settles at its own scale and complexity. | Pause at any birth. You can point to what it is coming from. | Settled |
+| S6 | A birth is a moment of drama. It arrives with force, and it still belongs to what was there. | People watching for the first time notice it without being told, and nobody describes it as a pop-up. | Settled |
+| S7 | Where two stories meet, both show it. When life puts oxygen in the air, the Earth changes. | For each listed meeting, both assets visibly respond at the same date. | Exploring |
+| S8 | Evidence wins over a neater story. | Every order of events matches the dated sources. The Moon's collision comes before the late impacts. | Exploring |
+
+The first story runs from the galaxy to the Solar System, the Earth, the Moon, life, the moving continents, the first farmers and then the map of history. The proposed set is cosmos, life, mind, civilisation and mathematics.
+
+## Interaction
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| I1 | Everything the reader does gets an answer from the world. | Try a pointer, touch, hold, scroll, zoom and drag. Each has a visible answer from both an asset and the field. | Settled |
+| I2 | Any asset can be opened with a click or a tap. | Every asset on the screen responds, at any size. | Settled |
+| I3 | The reader can set something going, and real physics takes it from there. | Throw a rock near a planet. It orbits, escapes or crashes. | Exploring |
+| I4 | A person always knows where they are and how to get back. | Someone new, dropped anywhere in the world, gets home without help. | Settled |
+| I5 | A person who asks their device for less motion still gets the whole story. | With reduced motion on, every phase can be reached as a still picture. | Exploring |
+| I6 | Everything that can be touched is easy to touch, however small it is drawn. | Every target is at least 44 pixels across on a phone. | Exploring |
+
+## Quality
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| Q1 | It is one work. Assets, field, motion, light, colour and sound share one theme and one energy. | Show a still from each part to someone new. They say that all of them come from the same place. | Settled |
+| Q2 | It is built with the care of a major game, as if every part had its own team. | Each part is reviewed by itself, against this page, before it is shown. | Settled |
+| Q3 | It is visually stunning. It is not enough that it works. | The owner's reaction decides. | Settled |
+| Q4 | Nothing is added as a separate feature. Each addition works through the world, the field and the assets. | Remove the addition. Something else in the world feels poorer. | Settled |
+| Q5 | It runs smoothly on a phone. | Measure it on a real iPhone. The target is 60 frames a second, and never below 30. **Nothing has been measured on a phone yet.** | Exploring |
+| Q6 | Sound follows the same clock, camera and state as everything else. | Scrub backward and the sound follows. It is silent until asked for. | Exploring |
+
+## Conflicts
+
+Each of these needs a decision or a working model before the rebuild.
+
+| No. | What pulls apart | Recommendation |
+| --- | --- | --- |
+| C1 | The look is drawn, like an engraving, and that look was approved in the planets scene. But assets must also be real three-dimensional things, and stunning. An earlier rule also forbade shaded spheres. | Drop the old rule. Keep the drawn line and light it in true 3D, then judge it on a cell, a brain and a city, not only on planets. |
+| C2 | The front page's pile of ages was agreed as settled, and it was to take the S-curve of the expanding universe. A first version of that curve, as a slider, was rejected. The living world may leave no room for a pile. | Let the shape of time be the shape of the space itself. Show it in a preview before deciding whether the pile stays. |
+| C3 | There is one date for the whole world. But the stories of mind and civilisation fit in the last sliver of time. | Keep one date. Let the subject set how fast it runs. |
+| C4 | Everything is alive at once. But the page must be readable at a glance, on a phone first. | Only the subject has full detail and words. The rest keep to their simplest true movement. Test how many a phone can hold. |
+| C5 | Simulated physics depends on what happened before. But the reader can scroll to any moment, from either side. | The date decides the phase and the main motion. Simulation adds life on top, and anything the reader threw in is let go when they leave that moment. |
+| C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs inside the mind. | Place ideas by region and complexity. Let the region of mathematics run from the mind down to the foot of physics, as one colour phase. |
+| C7 | A chosen path was to be lit in yellow. But yellow connection lines on the field were rejected as ugly and disconnected. | Let the field itself carry the path, by gathering and brightening along it. Keep yellow for words, if anywhere. |
+| C8 | Everything is to be rebuilt from the ground up. But saved progress, and every address that ever worked, was to keep working. | Rebuild the world and the engine. Carry over the lessons, the 116 plates, the researched data, the saved progress and the addresses. |
+
+## Open questions
+
+1. **How do plates and lessons fit into the living world?** Opening an asset could lead straight into its plate and lesson, or they could stay as pages of their own.
+2. **Which stories come first?** Five are proposed above. The first release may need only two or three.
+3. **What happens to the date when the reader switches to a story that has not begun yet?** Time could travel to where that story starts, or the reader could be shown how far away it is.
+4. **What does the reader see first?** It could be today with everything alive, or the beginning of time.
+5. **What colour is each region?** History is violet. The others are still being tried.
+6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
+7. **How does zooming out past everything work here?** It should reach the question of what it all stands on.
+8. **Is sound in the first release?**
+
+## Tried and dropped
+
+These were shown and rejected. They are kept here so that nobody builds them again.
+
+| What was tried | Why it was dropped | The law it led to |
+| --- | --- | --- |
+| A field of lines behind the old page, unrelated to what stood on it | It was hard on the eyes and had nothing to do with the concepts | F1, F2, F3 |
+| Yellow lines from a chosen subject to the subjects it is linked to | They were ugly and looked separate from everything else | F2, C7 |
+| The shape of the universe as a slider beside the page | It was static, and a feature added on the side | Q4, C2 |
+| Each request built as its own separate feature | The parts were basic and did not belong together | W1, Q4 |
+| A line from every thing to the thing it came from | There were too many lines, and they were messy without making anything clearer | F2 |
+| Flat drawings of three-dimensional things | The mood was right, but it needed real depth | A1 |
+| The field opening like a lens at one spot on the screen | The lines grew in place and did not travel with the asset | F5, F8 |
+| One polished story, with planets better made than anything else | The world felt disconnected, and the reader was stuck with one story | A9, S1, S2 |
+| A map laid out as circles on hills | Nobody could tell what it meant | W5 |
+
+## Keeping it in step
+
+- After every preview, each reaction becomes a new law, a changed status or an entry in **Tried and dropped**.
+- A law moves from **Exploring** to **Settled** only when the owner says so. A working experiment is evidence for it, not agreement.
+- The rebuild starts when no conflict is left open and the owner has agreed to this page.
+
+| Date | What changed |
+| --- | --- |
+| 26 December 2026 | First version, from the reactions to the first previews |
