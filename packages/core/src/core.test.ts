@@ -1,5 +1,5 @@
-import { atlasOf, byPlace, byTime, chord, type Mark, upTo, x, y, z } from '@hkp/finder';
-import { DAY, type Entry, open, Records } from '@hkp/records';
+import { atlasOf, type Mark } from '@hkp/finder';
+import { DAY, type Entry, open, Records, strength } from '@hkp/records';
 import { describe, expect, it } from 'vitest';
 import { read, write } from './address.ts';
 import { atlasShelf, recordShelf } from './shelves.ts';
@@ -30,17 +30,26 @@ const battles: Mark[] = [
   more: 'a war',
 }));
 
+const plus = (more: readonly Entry[]): Records =>
+  new Records([...records.all, ...more], records.sources, records.lenses, records.tags);
 function make(more: readonly Entry[] = []): Universe {
   let t = 0;
-  const all = more.length ? new Records([...records.all, ...more], records.sources, records.lenses) : records;
+  const all = more.length ? plus(more) : records;
   const u = new Universe({
     start,
-    objects: ['universe', 'sun', 'earth', 'moon'],
+    objects: {
+      universe: {},
+      galaxy: { within: 'universe' },
+      'solar-system': { within: 'galaxy' },
+      sun: { within: 'solar-system' },
+      earth: { within: 'solar-system', radius: 6.371e6 },
+      mars: { within: 'solar-system', radius: 3.3895e6 },
+      moon: { within: 'earth', radius: 1.7374e6 },
+    },
     lenses: all.lenses,
     now: () => (t += 1),
   });
-  const shelf = recordShelf(all);
-  u.add(shelf, shelf.placeless);
+  u.add(recordShelf(all));
   const atlas = atlasOf(battles, {
     name: 'Battles',
     source: { title: 'A list', url: 'https://a.example', licence: 'open' },
@@ -106,45 +115,48 @@ describe('one state', () => {
 });
 
 describe('the rule', () => {
-  it('shows exactly what somebody who works it out for every record would show', () => {
+  it('gives every record what it has by the rule that is written down in the records', () => {
     const u = make();
-    for (const [year, across, at, lens] of [
-      [1754.48, 3e6, [-75, 41], 'everything'],
-      [1757.7, 6e6, [-30, 45], 'everything'],
-      [1776.52, 1e6, [-75, 40], 'people'],
-      [1066.6, 1.2e7, [0, 45], 'everything'],
-      [1769.8, 2e7, [170, -30], 'everything'],
-      [-44, 5e6, [15, 42], 'states'],
-    ] as const) {
-      u.go({ year, across, at, lens });
-      u.moved({}, { corner: 0.8, off: 2, room: 1e6 });
-      const stretch = u.change.stretch(year);
-      const types = records.lenses.find((l) => l.id === lens)?.types;
-      const [cx, cy, cz] = [x(at[0], at[1]), y(at[0], at[1]), z(at[1])];
-      const seen = new Map(u.seen.map((s) => [`${s.id} ${s.from.toFixed(4)}`, s.strength]));
-      let compared = 0;
-      for (const leaf of u.finder('earth').atlases[0]!.leaves) {
-        const t = leaf.marks!;
-        for (let i = 0; i < t.count; i++) {
-          const still = t.at[i * 4] === t.at[i * 4 + 2] && t.at[i * 4 + 1] === t.at[i * 4 + 3];
-          if (!still || t.joins[i]) continue;
-          const [lon, lat] = [t.at[i * 4]!, t.at[i * 4 + 1]!];
-          const far = Math.hypot(x(lon, lat) - cx, y(lon, lat) - cy, z(lat) - cz);
-          const should =
-            byPlace(far, chord(u.reach)) *
-            byTime(year, t.from[i]!, t.to[i]!, stretch) *
-            upTo(t.across[i * 2]!, Math.log2(across)) *
-            upTo(t.over[i]!, Math.log2(stretch)) *
-            (!types || types.includes(t.sorts[t.sort[i]!]!.type) ? 1 : 0);
-          expect(seen.get(`${t.id(i)} ${t.from[i]!.toFixed(4)}`) ?? 0).toBeCloseTo(
-            should < 0.004 ? 0 : should,
-            2,
-          );
-          compared++;
-        }
+    let [compared, shown] = [0, 0];
+    for (const goal of [
+      { year: 1754.48, across: 3e6, at: [-75, 41] },
+      { year: 1757.7, across: 6e6, at: [-30, 45] },
+      { year: 1776.52, across: 1e6, at: [-75, 40], lens: 'people' },
+      { year: 1752.46, across: 3e6, at: [-75, 40], picked: 'benjamin-franklin' },
+      { year: 1752.46, across: 6e7, at: [-60, 40], picked: 'kite-experiment' },
+      { year: 1066.6, across: 1.2e7, at: [0, 45] },
+      { year: 1769.8, across: 2e7, at: [170, -30], picked: 'james-cook' },
+      { year: 1790.4, across: 4e6, at: [-75, 40] },
+      { year: -44, across: 5e6, at: [15, 42], lens: 'states' },
+      { year: 1999.5, across: 1.2e7, at: [-30, 20], lens: 'animals' },
+      { year: 1815.4, across: 4e6, at: [118, -8], lens: 'eruptions' },
+      { year: -2.5e8, across: 1.5e7, at: [10, 0], stretch: 2e7 },
+      { year: 1759.2, across: 1e12, at: [0, 0] },
+      { year: 1759.2, across: 1e12, at: [0, 0], object: 'solar-system', lens: 'sky' },
+      { year: 1990, across: 1e20, at: [0, 0], object: 'galaxy' },
+      { year: 2015, across: 5e6, at: [140, 0], object: 'mars', stretch: 10 },
+      { year: -3.4e9, across: 5e6, at: [230, 10], object: 'mars', stretch: 1e8 },
+    ] as (Partial<State> & { stretch?: number })[]) {
+      const { stretch: clock, ...state } = goal;
+      u.go({ object: 'earth', lens: 'everything', picked: null, ...state });
+      u.moved({}, { corner: 0.8, off: 2, room: 1e6, ...(clock && { stretch: clock }) });
+      const { stretch, reach } = u;
+      const seen = new Map(u.seen.map((s) => [s.id, s.strength]));
+      for (const e of records.all) {
+        const { from, to } = records.span(e);
+        // where nobody knows where somebody was, there is no place to show them in
+        const known = !e.where || records.where(e, Math.min(to, Math.max(from, u.state.year)));
+        const should = known ? strength(records, e, { ...u.state, stretch, reach }) : 0;
+        expect(seen.get(e.id) ?? 0, `${e.id} in ${JSON.stringify(goal)}`).toBeCloseTo(
+          should < 0.004 ? 0 : should,
+          2,
+        );
+        compared++;
+        if (should > 0.004) shown++;
       }
-      expect(compared).toBeGreaterThan(40);
     }
+    expect(compared).toBeGreaterThan(2000);
+    expect(shown).toBeGreaterThan(150);
   });
 
   it('follows the example in the laws', () => {
@@ -161,7 +173,7 @@ describe('the rule', () => {
     const u = make();
     const event = u.asset('albany-congress')!;
     u.visit('albany-congress');
-    u.go({ lens: 'animals', across: 9e6 });
+    u.go({ lens: 'eruptions', across: 9e6 });
     const there = event.links.filter((l) => l.as === 'there').map((l) => l.to);
     expect(there.length).toBeGreaterThan(1);
     expect(names(u)).toEqual(expect.arrayContaining(['albany-congress', ...there]));
@@ -172,7 +184,7 @@ describe('the rule', () => {
   it('takes in a person that nobody prepared for', () => {
     const someone: Entry = {
       id: 'mary-somebody',
-      type: 'person',
+      type: 'human',
       name: 'Mary Somebody',
       when: '1720/1790',
       where: [
@@ -206,8 +218,117 @@ describe('the rule', () => {
     expect(franklin.links.map((l) => l.to)).toContain('lightning-is-electricity');
     expect(u.ideas.map((i) => i.asset.id)).toContain('lightning-is-electricity');
     expect(u.ideas[0]!.by).toContain('benjamin-franklin');
+    // a lens for ideas shows them, though nobody who holds one is in it
+    u.go({ lens: 'ideas', picked: null, page: null, track: null });
+    expect(names(u)).toContain('lightning-is-electricity');
+    expect(names(u)).not.toContain('benjamin-franklin');
+    expect(u.ideasOf('benjamin-franklin').map((a) => a.id)).toEqual(['lightning-is-electricity']);
     u.go({ year: 1730 });
     expect(u.ideas).toEqual([]);
+    expect(u.ideasOf('benjamin-franklin')).toEqual([]);
+  });
+
+  it('chooses by tag, and has to be told of a new one nowhere', () => {
+    const at = { on: 'earth', point: [2.35, 48.85] } as const;
+    const about = { matters: { across: 5e6, over: 500 }, source: 'wp-herschel', say: 'Something.' };
+    const entries = [
+      {
+        ...about,
+        id: 'a-chemist',
+        type: 'human',
+        name: 'A chemist',
+        when: '1743/1794',
+        where: [{ at }],
+        tags: ['human', 'chemistry'],
+      },
+      {
+        ...about,
+        id: 'a-general',
+        type: 'human',
+        name: 'A general',
+        when: '1743/1794',
+        where: [{ at }],
+        tags: ['human', 'warfare'],
+      },
+    ] as unknown as Entry[];
+    const u = make(entries);
+    u.go({ year: 1770, across: 2e6, at: [2, 48], lens: 'people' });
+    expect(names(u)).toEqual(expect.arrayContaining(['a-chemist', 'a-general']));
+    u.go({ lens: 'chemistry' });
+    expect(names(u)).toContain('a-chemist');
+    expect(names(u)).not.toContain('a-general');
+  });
+
+  it('shows one thing once, in the form that a person wrote', () => {
+    const own: Entry = {
+      id: 'hastings',
+      type: 'event',
+      kind: 'battle',
+      name: 'Hastings',
+      say: 'William of Normandy wins England.',
+      when: '1066-10-14',
+      where: [{ at: { on: 'earth', point: [0.49, 50.91] } }],
+      matters: { across: 2e7, over: 900 },
+      same: { wikidata: 'Q2' },
+      source: 'wp-herschel',
+    };
+    const view = { year: 1066.8, across: 1e6, at: [0, 51] as const };
+    const without = make();
+    without.go(view);
+    expect(names(without)).toContain('Q2');
+    const u = make([own]);
+    u.go(view);
+    expect(names(u)).toContain('hastings');
+    expect(names(u)).not.toContain('Q2');
+  });
+
+  it('lets only what has something behind it be picked', () => {
+    const u = make();
+    u.go({ year: 1754.5, across: 4e5, at: [-71, 42.3] });
+    const seen = new Map(u.seen.map((s) => [s.id, s]));
+    expect(seen.get('boston')).toMatchObject({ strength: 1, touch: false });
+    expect(u.seen.some((s) => s.touch)).toBe(true);
+  });
+});
+
+describe('going along with somebody', () => {
+  it('meets whoever is alive at this date at this date, and anybody else at their best one', () => {
+    const u = make();
+    u.go({ year: 1750.3, across: 8e6 });
+    u.visit('benjamin-franklin');
+    expect(u.state).toMatchObject({ year: 1750.3, track: 'benjamin-franklin', running: true });
+    expect(u.state.at[0]).toBeCloseTo(-75, 0);
+    u.visit('laki-1783');
+    expect(u.state.year).toBeCloseTo(1783.4, 0);
+    expect(u.state).toMatchObject({ picked: 'laki-1783', track: 'benjamin-franklin', running: false });
+    u.visit('tambora-1815');
+    expect(u.state.track).toBeUndefined();
+  });
+
+  it('comes closer to something, and stays as close as it is', () => {
+    const u = make();
+    u.go({ across: 2e7 });
+    u.visit('laki-1783');
+    expect(u.state.across).toBe(3e6);
+    u.go({ across: 1.5e6 });
+    u.visit('tambora-1815');
+    expect(u.state.across).toBe(1.5e6);
+    u.visit('curiosity');
+    expect(u.state).toMatchObject({ object: 'mars', across: 9e5 });
+  });
+
+  it('reaches an idea through somebody who held it', () => {
+    const u = make();
+    u.visit('lightning-is-electricity');
+    expect(u.state).toMatchObject({ object: 'earth', picked: 'lightning-is-electricity' });
+    expect(names(u)).toContain('lightning-is-electricity');
+    const by = u.ideas[0]!.by![0]!;
+    u.go({ mind: { idea: 'lightning-is-electricity', by } });
+    const other = make();
+    expect(other.follow(u.address)).toBe(true);
+    expect(other.state.mind).toEqual(u.state.mind);
+    u.back();
+    expect(u.state.mind).toBeUndefined();
   });
 });
 
@@ -227,6 +348,22 @@ describe('pages and links', () => {
     u.back();
     expect(u.state).toEqual(left);
     expect(u.back()).toBe(false);
+  });
+
+  it('comes back to where a journey was going, when it was left on the way', () => {
+    const u = make();
+    const asked: object[] = [];
+    u.carry((j) => asked.push(j));
+    u.visit('mars');
+    u.moved({ object: 'earth', across: 4e9 }, undefined, true);
+    u.visit('laki-1783');
+    u.moved({ object: 'earth', across: 2e9 }, undefined, true);
+    u.back();
+    expect(asked.at(-1)).toMatchObject({ object: 'mars', year: start.year, running: false });
+    expect(asked.at(-1)).not.toHaveProperty('across');
+    u.moved({ object: 'mars', across: 8e6 });
+    u.back();
+    expect(asked.at(-1)).toMatchObject({ object: 'earth', across: start.across, at: start.at });
   });
 
   it('picks what is in the picture without moving the universe', () => {

@@ -1,8 +1,8 @@
 import type { Atlas, Leaf } from './atlas.ts';
-import { between, chord, x, y, z } from './ball.ts';
+import { between, chord, EARTH, x, y, z } from './ball.ts';
 import { away } from './box.ts';
 import { Change } from './change.ts';
-import { type LonLat, most, type Sort, type Table } from './mark.ts';
+import { bitOf, type LonLat, most, type Sort, type Table } from './mark.ts';
 import { AFTER, BEFORE, byPlace, byTime, EDGE, ease, upTo } from './rule.ts';
 
 /** Where somebody looks, when, and how closely. */
@@ -18,8 +18,8 @@ export interface View {
   readonly stretch: number;
   /** The date that will have been reached in a moment, so that what is needed there can be fetched. */
   readonly soon?: number;
-  /** Only these types. Left out, all of them. */
-  readonly types?: readonly string[];
+  /** Only what is at least one of these, by its type, its kind or its tags. Left out, everything. */
+  readonly tags?: readonly string[] | undefined;
   /** Records that are to be shown whatever their type and importance, if they are here now. */
   readonly held?: ReadonlySet<string>;
   /** How many can be shown at once. */
@@ -38,7 +38,7 @@ export interface Found {
   /** The widest view, in metres, and the longest stretch of time, in years, in which it matters. */
   readonly across: number;
   readonly over: number;
-  /** Where it is, and how large in what its sort is counted in. That is 0 if nobody knows. */
+  /** Where it is, on the ground, and how large in what its sort is counted in. That is 0 if nobody knows. */
   at: LonLat;
   size: number;
   /** From 0 to 1. It rises and falls smoothly with the date, the place and the width of the view. */
@@ -75,13 +75,17 @@ export class Finder {
   /** Where the marks of each record are, for the sheets that are here. */
   readonly #ids = new Map<string, { leaf: Leaf; i: number }[]>();
   readonly #now: () => number;
+  readonly #radius: number;
+  readonly #left = new Set<string>();
   #coming = 0;
   #kept: Leaf[] = [];
   /** Goes up by one whenever a sheet comes, so that whoever keeps an answer can tell that it is out of date. */
   version = 0;
 
-  constructor(now: () => number = () => performance.now() / 1000) {
+  /** `radius` is that of the ball that everything lies on, in metres. */
+  constructor(now: () => number = () => performance.now() / 1000, radius = EARTH) {
     this.#now = now;
+    this.#radius = radius;
   }
 
   add(atlas: Atlas): void {
@@ -90,9 +94,19 @@ export class Finder {
     this.version++;
   }
 
+  /** Leaves out these records from now on, because something better is shown in their place. */
+  leave(ids: Iterable<string>): void {
+    for (const id of ids) {
+      this.#left.add(id);
+      for (const { leaf, i } of this.#ids.get(id) ?? []) leaf.marks!.joins[i]! |= LEFT;
+    }
+    this.version++;
+  }
+
   #learn(leaf: Leaf): void {
     const t = leaf.marks!;
     for (let i = 0; i < t.count; i++) {
+      if (this.#left.has(t.id(i))) t.joins[i]! |= LEFT;
       const list = this.#ids.get(t.id(i));
       if (list) list.push({ leaf, i });
       else this.#ids.set(t.id(i), [{ leaf, i }]);
@@ -117,7 +131,7 @@ export class Finder {
   /** What to show now, the most important first. */
   look(view: View): Found[] {
     const now = this.#now();
-    const eye = eyeOf(view);
+    const eye = eyeOf(view, this.#radius);
     const least = Math.log2(view.across) - 1;
     const row: Leaf[] = [];
     const seen: Seen[] = [];
@@ -136,6 +150,7 @@ export class Finder {
     }
     for (const id of view.held ?? []) {
       for (const { leaf, i } of this.#ids.get(id) ?? []) {
+        if (leaf.marks!.joins[i]! & LEFT) continue;
         const here = then(leaf.marks!, i, view) * near(leaf.marks!, i, view.year, eye);
         // more than anything else can matter, so it always has room
         if (here > 0) seen.push({ leaf, i, much: HELD, part: here });
@@ -217,62 +232,85 @@ export class Finder {
     for (const leaf of this.#kept.splice(KEEP * 0.75)) this.#forget(leaf);
   }
 
+  /** How strongly one record is there, whatever the lens. It is for what is only seen through it, such as an idea. */
+  strength(id: string, view: View): number {
+    const eye = eyeOf(view, this.#radius);
+    const [wide, long] = [Math.log2(view.across), Math.log2(view.stretch)];
+    let most = 0;
+    for (const { leaf, i } of this.#ids.get(id) ?? []) {
+      const t = leaf.marks!;
+      const worth = view.held?.has(id) ? 1 : scaleOf(t, i, view.year, wide, long);
+      if (worth > most) most = Math.max(most, worth * then(t, i, view) * near(t, i, view.year, eye));
+    }
+    return most;
+  }
+
   /**
    * How much changes in this view, at every date there is. Sheets that have come are counted mark by mark. For the others
    * it is enough to know how many marks they have and between which dates, so nothing is fetched for this.
    */
-  change(view: Pick<View, 'at' | 'across' | 'reach' | 'types'>): Change {
-    const eye = eyeOf({ ...view, year: 0, stretch: 1e13 });
+  change(view: Pick<View, 'at' | 'across' | 'reach' | 'tags'>): Change {
+    const eye = eyeOf({ ...view, year: 0, stretch: 1e13 }, this.#radius);
     const wide = Math.log2(view.across);
     const parts: number[] = [];
     const row: Leaf[] = this.atlases.flatMap((a) => a.leaves[0] ?? []);
     while (row.length) {
       const leaf = row.pop()!;
       if (leaf.most <= wide - 1 || away(leaf.all, eye.x, eye.y, eye.z) >= eye.far) continue;
-      const bits = eye.bits(leaf.atlas);
-      if (!(leaf.holdsAll & bits)) continue;
+      const lens = eye.lens(leaf.atlas);
+      if (!(leaf.holdsAll & lens.bits)) continue;
       for (const l of leaf.under) row.push(l);
-      if (!(leaf.holds & bits) || away(leaf.own, eye.x, eye.y, eye.z) >= eye.far) continue;
-      if (leaf.marks) count(leaf.marks, view, eye, wide, bits, parts);
+      if (!(leaf.holds & lens.bits) || away(leaf.own, eye.x, eye.y, eye.z) >= eye.far) continue;
+      if (leaf.marks) count(leaf.marks, chord(view.across / 4, this.#radius), eye, wide, lens, parts);
       else guess(leaf, eye, wide, parts);
     }
     return new Change(parts);
   }
 }
 
+/** The mark is not to be shown. */
+const LEFT = 8;
+/** Which sorts of an atlas a view takes in: one by one, and as the bits that a sheet has. */
+interface Takes {
+  readonly bits: number;
+  readonly sorts: readonly boolean[];
+}
 /** A view in the terms of the boxes. */
 interface Eye {
   readonly x: number;
   readonly y: number;
   readonly z: number;
-  /** How far it sees, and the square of a little more than that, where everything has faded out. */
-  readonly reach: number;
+  /** How far off everything has faded out, and the square of it. */
+  readonly edge: number;
   readonly far: number;
   readonly from: number;
   readonly to: number;
-  bits(a: Atlas): number;
+  lens(a: Atlas): Takes;
 }
+/** Whether something is at least one of these, by its type, its kind or its tags. */
+export const isAny = (s: Sort, tags: readonly string[]): boolean =>
+  tags.includes(s.type) || tags.includes(s.kind) || !!s.tags?.some((t) => tags.includes(t));
 
-function eyeOf(v: Omit<View, 'room' | 'held'>): Eye {
-  const known = new Map<Atlas, number>();
+function eyeOf(v: Omit<View, 'room' | 'held'>, radius: number): Eye {
+  const known = new Map<Atlas, Takes>();
+  const edge = chord(v.reach * EDGE, radius);
   const [from, to] = [v.year - v.stretch * AFTER, v.year + v.stretch * BEFORE];
   return {
     x: x(...v.at),
     y: y(...v.at),
     z: z(v.at[1]),
-    reach: chord(v.reach),
-    far: (chord(v.reach) * EDGE) ** 2,
+    edge,
+    far: edge ** 2,
     from: Math.min(from, v.soon ?? from),
     to: Math.max(to, v.soon ?? to),
-    bits(a) {
-      let bits = known.get(a);
-      if (bits === undefined) {
-        bits = v.types
-          ? a.contents.sorts.reduce((s, k, i) => (v.types!.includes(k.type) ? s | (1 << i) : s), 0)
-          : -1;
-        known.set(a, bits);
+    lens(a) {
+      let takes = known.get(a);
+      if (!takes) {
+        const sorts = a.contents.sorts.map((s) => !v.tags || isAny(s, v.tags));
+        takes = { sorts, bits: sorts.reduce((b, yes, i) => (yes ? b | bitOf(i) : b), 0) };
+        known.set(a, takes);
       }
-      return bits;
+      return takes;
     },
   };
 }
@@ -287,7 +325,7 @@ const part = (t: Table, i: number, year: number): number =>
 
 /** The sheets still to be opened, as a heap with the most important on top. */
 function push(row: Leaf[], leaf: Leaf | undefined, eye: Eye, least: number): void {
-  if (!leaf || leaf.most <= least || !(leaf.holdsAll & eye.bits(leaf.atlas))) return;
+  if (!leaf || leaf.most <= least || !(leaf.holdsAll & eye.lens(leaf.atlas).bits)) return;
   if (!meets(leaf.all, eye.from, eye.to) || away(leaf.all, eye.x, eye.y, eye.z) >= eye.far) return;
   let i = row.push(leaf) - 1;
   while (i > 0) {
@@ -324,20 +362,27 @@ function near(t: Table, i: number, year: number, eye: Eye): number {
   }
   const [dx, dy, dz] = [x(lon, lat) - eye.x, y(lon, lat) - eye.y, z(lat) - eye.z];
   const d = dx * dx + dy * dy + dz * dz;
-  return byPlace(Math.sqrt(d), eye.reach);
+  return byPlace(Math.sqrt(d), eye.edge);
 }
+
+/** How much it matters at a date, as a power of 2. */
+const muchOf = (t: Table, i: number, year: number): number => {
+  const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
+  return a === b ? a : a + (b - a) * part(t, i, year);
+};
+/** Whether it is worth showing in a view so wide and a clock so fast, both as powers of 2. */
+const scaleOf = (t: Table, i: number, year: number, wide: number, long: number): number =>
+  upTo(muchOf(t, i, year), wide) * upTo(t.over[i]!, long) * (t.close[i]! ? upTo(wide, t.close[i]!) : 1);
 
 function gather(leaf: Leaf, v: View, eye: Eye, come: number, seen: Seen[]): void {
   const t = leaf.marks!;
-  const [bits, wide, long] = [eye.bits(leaf.atlas), Math.log2(v.across), Math.log2(v.stretch)];
+  const [{ sorts }, wide, long] = [eye.lens(leaf.atlas), Math.log2(v.across), Math.log2(v.stretch)];
   for (let i = 0; i < t.count; i++) {
     if (v.year < t.from[i]! - v.stretch * BEFORE || v.year > t.to[i]! + v.stretch * AFTER) continue;
-    if (!((1 << t.sort[i]!) & bits) || most(t, i) <= wide - 1 || v.held?.has(t.id(i))) continue;
-    const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
-    const much = a === b ? a : a + (b - a) * part(t, i, v.year);
-    const scale = upTo(much, wide) * upTo(t.over[i]!, long) * (t.close[i]! ? upTo(wide, t.close[i]!) : 1);
+    if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT || most(t, i) <= wide - 1 || v.held?.has(t.id(i))) continue;
+    const scale = scaleOf(t, i, v.year, wide, long);
     const here = scale && come * scale * then(t, i, v) * near(t, i, v.year, eye);
-    if (here > 0) seen.push({ leaf, i, much: much + luck(leaf, i), part: here });
+    if (here > 0) seen.push({ leaf, i, much: muchOf(t, i, v.year) + luck(leaf, i), part: here });
   }
 }
 
@@ -345,7 +390,7 @@ function gather(leaf: Leaf, v: View, eye: Eye, come: number, seen: Seen[]): void
 function then(t: Table, i: number, v: Pick<View, 'year' | 'stretch'>): number {
   const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
   if ((v.year < from && joins & 1) || (v.year > to && joins & 2)) return 0;
-  return byTime(v.year, from, to, v.stretch);
+  return byTime(v.year, from, to, v.stretch, t.whole[i]! || to - from);
 }
 
 /**
@@ -371,16 +416,10 @@ function floorOf(seen: readonly { much: number; part: number }[], room: number, 
 /** How much of a change something is: a small part of one if it only just matters in this view, and a whole one if it is great. */
 const weigh = (over: number): number => upTo(over, 0) * Math.min(1, 2 ** over / SMALL);
 
-function count(
-  t: Table,
-  v: Pick<View, 'across'>,
-  eye: Eye,
-  wide: number,
-  bits: number,
-  parts: number[],
-): void {
+/** Going as far as `far` is a change of its own. */
+function count(t: Table, far: number, eye: Eye, wide: number, { sorts }: Takes, parts: number[]): void {
   for (let i = 0; i < t.count; i++) {
-    if (!((1 << t.sort[i]!) & bits)) continue;
+    if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT) continue;
     const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
     let much = t.joins[i]! & 4 && !moves(t, i) ? 0 : weigh((a + b) / 2 - wide);
     if (much > 0) much *= near(t, i, (t.from[i]! + t.to[i]!) / 2, eye);
@@ -397,8 +436,7 @@ function count(
     }
     if (moves(t, i)) {
       const [ax, ay, az, bx, by, bz] = ends(t, i);
-      // going across a quarter of the view is a change of its own
-      const way = Math.hypot(ax - bx, ay - by, az - bz) / chord(v.across / 4);
+      const way = Math.hypot(ax - bx, ay - by, az - bz) / far;
       parts.push(from, Math.max(to, from + 1e-4), much * way);
     }
   }

@@ -1,6 +1,6 @@
 import { type Box, join } from './box.ts';
 import { cut } from './cut.ts';
-import { type Mark, type Table, tableOf } from './mark.ts';
+import { type Mark, part, type Table, tableOf } from './mark.ts';
 import { type Contents, contentsOf, FINE, FORMAT, readSheet, type Sheet, sheetOf } from './sheet.ts';
 
 /** What is known of a sheet before it is fetched, and its marks after. */
@@ -84,10 +84,10 @@ export class Atlas {
 export function atlasOf(marks: readonly Mark[], about: Pick<Contents, 'name' | 'source' | 'page'>): Atlas {
   const table = tableOf(marks);
   const sheets = cut(table);
-  const read = (n: number): Sheet => sheetOf(table, sheets[n]!.own);
-  const atlas = new Atlas(contentsOf(table, sheets, about), async (n) => read(n));
+  const atlas = new Atlas(contentsOf(table, sheets, about), async (n) => sheetOf(table, sheets[n]!.own));
   for (const leaf of atlas.leaves) {
-    leaf.marks = readSheet(read(leaf.number), table.sorts);
+    // not through the form of a file, which rounds
+    leaf.marks = part(table, sheets[leaf.number]!.own);
     leaf.asked = true;
     leaf.came = -1;
   }

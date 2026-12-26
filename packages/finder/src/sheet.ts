@@ -1,6 +1,6 @@
 import { type Box, nothing, take } from './box.ts';
 import type { Cut } from './cut.ts';
-import { blank, most, type Sort, type Table } from './mark.ts';
+import { bitOf, blank, most, type Sort, type Table } from './mark.ts';
 
 /**
  * The files. An atlas is one contents page and any number of sheets, all of them JSON, and nothing has to run on the
@@ -49,6 +49,7 @@ export interface Sheet {
   readonly sort: readonly number[];
   readonly joins?: readonly number[];
   readonly size?: readonly number[];
+  readonly whole?: readonly number[];
   readonly words?: readonly string[];
   readonly more?: readonly number[];
 }
@@ -67,6 +68,10 @@ export function sheetOf(t: Table, ids: Int32Array): Sheet {
   const close = each(ids, (i) => Math.round(t.close[i]! * FINE));
   const joins = each(ids, (i) => t.joins[i]!);
   const size = each(ids, (i) => [Math.round(t.size[i * 2]!), Math.round(t.size[i * 2 + 1]!)]).flat();
+  // between two marks of the same record nothing asks how long it lasts
+  const whole = each(ids, (i) =>
+    (t.joins[i]! & 3) === 3 || t.whole[i] === Infinity ? 0 : to(t.whole[i]!, t.whole[i]! < 100 ? 2 : 0),
+  );
   return {
     id: each(ids, (i) => t.id(i)),
     name: each(ids, (i) => t.name(i)),
@@ -81,6 +86,7 @@ export function sheetOf(t: Table, ids: Int32Array): Sheet {
     sort: each(ids, (i) => t.sort[i]!),
     ...(joins.some(Boolean) ? { joins } : {}),
     ...(size.some(Boolean) ? { size } : {}),
+    ...(whole.some(Boolean) ? { whole } : {}),
     ...(more.some(Boolean) ? { words, more: more.map((w) => words.indexOf(w)) } : {}),
   };
 }
@@ -103,6 +109,7 @@ export function readSheet(s: Sheet, sorts: readonly Sort[]): Table {
     t.across[i * 2 + 1] = (s.then ?? s.across)[i]! / FINE;
     t.over[i] = s.over[i]! / FINE;
     if (s.close) t.close[i] = s.close[i]! / FINE;
+    if (s.whole) t.whole[i] = s.whole[i]!;
     t.sort[i] = s.sort[i]!;
     if (s.joins) t.joins[i] = s.joins[i]!;
   }
@@ -122,8 +129,8 @@ export function contentsOf(
     for (const i of own) {
       take(b, t, i);
       if (!(t.joins[i]! & 4)) changes[rankOf(most(t, i))]!++;
-      top = Math.max(top, Math.round(most(t, i) * FINE));
-      holds |= 1 << t.sort[i]!;
+      top = Math.max(top, Math.ceil(most(t, i) * FINE));
+      holds |= bitOf(t.sort[i]!);
     }
     // rounded outwards, so that nothing falls out of its own box
     for (let k = 0; k < 6; k += 2) {
