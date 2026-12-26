@@ -44,7 +44,14 @@ export class CanvasPen implements Pen {
     c.lineJoin = 'round';
     this.px = frame.px;
     this.#line = contour(frame.px);
-    draw();
+    try {
+      draw();
+    } catch (error) {
+      // A mistake can come in the middle of anything, with clippings and turnings still in force. More of these than
+      // were saved does no harm, and the next drawing starts from nothing again.
+      for (let i = 0; i < 64; i++) c.restore();
+      throw error;
+    }
     c.restore();
   }
 

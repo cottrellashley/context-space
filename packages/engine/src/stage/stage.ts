@@ -13,6 +13,10 @@ interface Sheet {
   readonly layer: AnyLayer;
   readonly canvas: HTMLCanvasElement | undefined;
   context: CanvasRenderingContext2D | WebGL2RenderingContext | undefined;
+  /** It has been started and not stopped since, so it can draw. */
+  ready: boolean;
+  /** It has made a mistake, and that has been said. */
+  failed: boolean;
 }
 
 /** Take a canvas away, and give back what it holds now. A phone allows only so much, and is slow to notice for itself. */
@@ -206,8 +210,9 @@ export class Stage {
     this.#gone = true;
     this.#sleep();
     for (const sheet of this.#sheets) {
-      sheet.layer.stop?.();
-      if (sheet.canvas) discard(sheet.canvas, sheet.context);
+      const { canvas, context } = sheet;
+      this.#stop(sheet);
+      if (canvas) discard(canvas, context);
     }
     for (const end of this.#ends) end();
     this.#listeners.clear();
@@ -263,7 +268,7 @@ export class Stage {
     try {
       this.#draw(dt, hurried);
     } finally {
-      // a mistake in one layer is for the console, and is no reason for everything else to stop
+      // whoever listens to the pictures may have made a mistake, and that is no reason to stop
       const rate = this.#rate();
       if (this.#stale || this.#touched || camera.moving) this.#ask();
       else if (rate > 0) this.#ask(1 / rate);
@@ -309,16 +314,34 @@ export class Stage {
       hurried,
     };
     this.#before = now.ago;
-    const boxes = this.#sheets.flatMap(({ layer }) => layer.place?.(scene) ?? []);
+    const ready = this.#sheets.filter((sheet) => sheet.ready);
+    const boxes = ready.flatMap((sheet) => this.#try(sheet, () => sheet.layer.place?.(scene)) ?? []);
     const picture: Picture = { ...scene, boxes };
     let more = false;
-    for (const { layer, context } of this.#sheets) {
-      if (layer.kind !== 'none' && !context) continue;
-      if ((layer.draw as (c: unknown, p: Picture) => boolean)(context, picture)) more = true;
+    for (const sheet of ready) {
+      const draw = sheet.layer.draw as (c: unknown, p: Picture) => boolean;
+      if (this.#try(sheet, () => draw.call(sheet.layer, sheet.context, picture))) more = true;
     }
     for (const listener of this.#listeners) listener(picture);
     if (more) this.#stale = true;
     return picture;
+  }
+
+  /** A mistake in one layer is said once, and is no reason for the others to go without. */
+  #try<T>(sheet: Sheet, act: () => T): T | undefined {
+    try {
+      return act();
+    } catch (error) {
+      if (!sheet.failed) console.error(`The layer ${sheet.layer.name} has a mistake in it.`, error);
+      sheet.failed = true;
+      return undefined;
+    }
+  }
+
+  #stop(sheet: Sheet): void {
+    if (sheet.ready) sheet.layer.stop?.();
+    sheet.ready = false;
+    sheet.context = undefined;
   }
 
   // --------------------------------------------------------------------------------------------------------- setting up
@@ -326,7 +349,7 @@ export class Stage {
   #lay(layer: AnyLayer): void {
     if (layer.kind === 'none') {
       layer.start?.(undefined, this.host);
-      this.#sheets.push({ layer, canvas: undefined, context: undefined });
+      this.#sheets.push({ layer, canvas: undefined, context: undefined, ready: true, failed: false });
       return;
     }
     const canvas = document.createElement('canvas');
@@ -335,31 +358,33 @@ export class Stage {
     canvas.style.cssText =
       'position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none';
     this.host.append(canvas);
-    const sheet: Sheet = { layer, canvas, context: undefined };
+    const sheet: Sheet = { layer, canvas, context: undefined, ready: false, failed: false };
     const begin = (): void => {
       const context = canvas.getContext(layer.kind) as CanvasRenderingContext2D & WebGL2RenderingContext;
       // a device without WebGL goes without that layer, and the rest of the picture stands
-      sheet.context = context ?? undefined;
-      if (context) layer.start?.(context, this.host);
+      if (!context) return;
+      sheet.context = context;
+      layer.start?.(context, this.host);
+      sheet.ready = true;
     };
     begin();
-    if (layer.kind === 'webgl2') {
-      const lost = (event: Event): void => {
-        event.preventDefault();
-        sheet.context = undefined;
-        layer.stop?.();
-      };
-      const found = (): void => {
-        begin();
-        this.wake();
-      };
-      canvas.addEventListener('webglcontextlost', lost);
-      canvas.addEventListener('webglcontextrestored', found);
-      this.#ends.push(() => {
-        canvas.removeEventListener('webglcontextlost', lost);
-        canvas.removeEventListener('webglcontextrestored', found);
-      });
-    }
+    // A phone that needs the memory takes it, and gives it back later with nothing in it. A WebGL context comes back
+    // only if somebody says that it is wanted, and a 2D one only if nobody says anything.
+    const kind = layer.kind === 'webgl2' ? 'webglcontext' : 'context';
+    const lost = (event: Event): void => {
+      if (layer.kind === 'webgl2') event.preventDefault();
+      this.#stop(sheet);
+    };
+    const found = (): void => {
+      begin();
+      this.wake();
+    };
+    canvas.addEventListener(`${kind}lost`, lost);
+    canvas.addEventListener(`${kind}restored`, found);
+    this.#ends.push(() => {
+      canvas.removeEventListener(`${kind}lost`, lost);
+      canvas.removeEventListener(`${kind}restored`, found);
+    });
     this.#sheets.push(sheet);
   }
 
