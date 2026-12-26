@@ -4,6 +4,8 @@ import { blend, type Tempo } from './tempo.ts';
 
 /** How long a push takes to die away, in seconds. About what a finger expects of a phone. */
 const GLIDE = 0.42;
+/** How soon a click of a wheel is gone after, in seconds. */
+const CLICK = 0.09;
 /** Slower than this, in steps a second, a push is over. */
 const STILL = 0.004;
 /** Half the stretch of time that a picture stands for, in steps. */
@@ -11,7 +13,7 @@ const BLUR = 0.05;
 
 type Motion =
   | { readonly kind: 'none' }
-  | { readonly kind: 'glide'; speed: number }
+  | { readonly kind: 'glide'; speed: number; readonly fade: number }
   | { readonly kind: 'travel'; readonly to: Ago; readonly seconds: number; spent: number }
   | { readonly kind: 'play'; readonly speed: number; readonly until: Ago };
 
@@ -20,7 +22,7 @@ type Motion =
  * the time of one clock: each is told when it is set going, and it goes on once for a picture, whoever asks first.
  */
 export class Clock {
-  #ago: Ago;
+  #ago: Ago = 0;
   #pace: Tempo;
   #motion: Motion = { kind: 'none' };
   readonly #listeners = new Set<() => void>();
@@ -50,6 +52,11 @@ export class Clock {
 
   get playing(): boolean {
     return this.#motion.kind === 'play';
+  }
+
+  /** The moment it is on its way to, or the one it shows. */
+  get goal(): Ago {
+    return this.#motion.kind === 'travel' ? this.#motion.to : this.#ago;
   }
 
   /** Be told whenever it is set going, or put to another moment. */
@@ -88,7 +95,15 @@ export class Clock {
 
   /** Let go while moving, at this many steps a second. */
   glide(speed: number): void {
-    this.#motion = Math.abs(speed) > STILL ? { kind: 'glide', speed } : { kind: 'none' };
+    this.#motion = Math.abs(speed) > STILL ? { kind: 'glide', speed, fade: GLIDE } : { kind: 'none' };
+    this.#tell();
+  }
+
+  /** Some steps more, quickly and smoothly, as for one click of a wheel. Clicks add up, and back again leads back. */
+  nudge(steps: number): void {
+    const motion = this.#motion;
+    const left = motion.kind === 'glide' && motion.fade === CLICK ? motion.speed * CLICK : 0;
+    this.#motion = { kind: 'glide', speed: (left + steps) / CLICK, fade: CLICK };
     this.#tell();
   }
 
@@ -121,12 +136,15 @@ export class Clock {
       case 'none':
         return false;
       case 'glide': {
-        const left = Math.exp(-seconds / GLIDE);
+        const { fade } = motion;
+        const left = Math.exp(-seconds / fade);
         const before = this.#ago;
-        this.#move(motion.speed * GLIDE * (1 - left));
+        const over = Math.abs(motion.speed * left) < STILL;
+        // a click goes all the way to where it was meant to go
+        this.#move(motion.speed * fade * (over && fade === CLICK ? 1 : 1 - left));
         motion.speed *= left;
         // it is over when it has died away, or has come to an end of time
-        if (Math.abs(motion.speed) < STILL || (seconds > 0 && this.#ago === before)) this.stop();
+        if (over || (seconds > 0 && this.#ago === before)) this.stop();
         break;
       }
       case 'travel': {
@@ -164,7 +182,8 @@ export class Clock {
     if (steps !== 0) this.#ago = this.#within(this.#pace.agoAt(this.#pace.stepAt(this.#ago) + steps));
   }
 
+  /** What is not a moment at all, as from an address with a slip in it, leaves the clock where it is. */
   #within(ago: Ago): Ago {
-    return clamp(ago, this.outer.first, this.outer.last);
+    return Number.isNaN(ago) ? this.#ago : clamp(ago, this.outer.first, this.outer.last);
   }
 }

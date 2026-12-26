@@ -142,6 +142,19 @@ function inked(of: Set, layer = 'ink'): number {
   return sum / (255 * (data.length / 4));
 }
 
+/** Wait until time and the camera have stopped, whatever moves by itself on the stage. Says whether they have. */
+async function settle(of: Set = lab.sets[0]!, seconds = 8): Promise<boolean> {
+  const { clock, camera } = of.stage;
+  const until = performance.now() + seconds * 1000;
+  let quiet = 0;
+  while (performance.now() < until) {
+    await watched.frame();
+    quiet = clock.moving || camera.moving || of.stage.touched ? 0 : quiet + 1;
+    if (quiet > 4) return true;
+  }
+  return false;
+}
+
 const found = {
   engine,
   worlds,
@@ -149,6 +162,7 @@ const found = {
   watched,
   sets: [] as Set[],
   set,
+  settle,
   rest,
   frames,
   frameOf,

@@ -213,4 +213,36 @@ describe('the clock', () => {
     while (clock.tick(1 / 30)) {}
     expect(clock.ago).toBe(0);
   });
+
+  it('goes on by the clicks of a wheel, which add up, and back by them to the same moment', () => {
+    const clock = new Clock({ tempo: tempo(AGES), ago: 6e8 });
+    const before = clock.pace.stepAt(clock.ago);
+    const run = (): void => {
+      for (let i = 0; i < 200 && clock.tick(1 / 60); i++);
+      expect(clock.moving).toBe(false);
+    };
+    clock.nudge(0.5);
+    clock.tick(1 / 60);
+    // quickly, and not all at once
+    expect(clock.pace.stepAt(clock.ago) - before).toBeGreaterThan(0.05);
+    expect(clock.pace.stepAt(clock.ago) - before).toBeLessThan(0.2);
+    clock.nudge(0.5);
+    run();
+    expect(clock.pace.stepAt(clock.ago) - before).toBeCloseTo(1, 9);
+    clock.nudge(-1);
+    run();
+    expect(clock.ago / 6e8).toBeCloseTo(1, 9);
+  });
+
+  it('knows where it is going, and stays where it is when it is sent nowhere', () => {
+    const clock = new Clock({ tempo: tempo(AGES), ago: 6e8 });
+    clock.travel(3e5);
+    expect(clock.goal).toBe(3e5);
+    clock.stop();
+    expect(clock.goal).toBe(6e8);
+    clock.set(Number.NaN);
+    expect(clock.ago).toBe(6e8);
+    clock.set(Number.POSITIVE_INFINITY);
+    expect(clock.ago).toBe(13.8e9);
+  });
 });

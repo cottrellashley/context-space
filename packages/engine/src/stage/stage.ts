@@ -173,6 +173,10 @@ export class Stage {
     this.#ask();
   }
 
+  get touched(): boolean {
+    return this.#touched;
+  }
+
   /** The reader has a hand on it, so the next pictures should be quick ones. */
   set touched(is: boolean) {
     this.#touched = is;

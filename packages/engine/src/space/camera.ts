@@ -155,6 +155,11 @@ export class Camera {
     return this.#motion.kind === 'fly';
   }
 
+  /** What it is on its way to, or the thing it has hold of. */
+  get goal(): Node {
+    return this.#motion.kind === 'fly' ? this.#motion.to : this.#held;
+  }
+
   /** Whether all of the first thing is in view, as it was to begin with. */
   get home(): boolean {
     const { x, y, px, turn } = this.#fitting(this.#world.root, this.#home);
@@ -237,11 +242,11 @@ export class Camera {
         : { kind: 'none' };
   }
 
-  /** Go in some way more, quickly and smoothly, as for one click of a wheel. Clicks add up. */
-  nudge(by: number, x = this.#screen.width / 2, y = this.#screen.height / 2): void {
+  /** Go in some way more, or across, quickly and smoothly, as for one click of a wheel. Clicks add up. */
+  nudge(by: number, x = this.#screen.width / 2, y = this.#screen.height / 2, dx = 0): void {
     const motion = this.#motion;
-    const left = motion.kind === 'glide' && motion.fade === BACK ? motion.vz * BACK : 0;
-    this.glide(0, 0, (left + Math.log(by)) / BACK, x, y, BACK);
+    const left = motion.kind === 'glide' && motion.fade === BACK ? motion : { vx: 0, vz: 0 };
+    this.glide(left.vx + dx / BACK, 0, left.vz + Math.log(by) / BACK, x, y, BACK);
   }
 
   stop(): void {
@@ -277,7 +282,7 @@ export class Camera {
       const left = Math.exp(-seconds / motion.fade);
       const click = motion.fade === BACK;
       const over = click
-        ? Math.abs(motion.vz) * left * BACK < 5e-4
+        ? Math.abs(motion.vz) * left * BACK < 5e-4 && Math.abs(motion.vx) * left * BACK < 0.3
         : Math.hypot(motion.vx, motion.vy) * left < 8 && Math.abs(motion.vz) * left < 0.05;
       // a click goes all the way, so that one in and one out lead to the same place
       const much = motion.fade * (over && click ? 1 : 1 - left);
