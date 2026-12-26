@@ -102,6 +102,7 @@ It is told everything in its `view`, and may use nothing else: no clock, no chan
 | `now` | Every value at this moment. |
 | `presence` | How much of it there is yet, from 0 to 1. Let it come about in a way of its own: a tree branches, a city goes up house by house. Do not fade it. The engine lays the colour on after the ink. |
 | `px` | Its height on the screen. Leave out what would be a smudge when it is small, and say more when it is large. |
+| `turn` | How far it is turned on the screen, because it is part of something that is. Turn back by as much what has to stay upright. |
 | `open` | How far it has opened to show its parts. Make room for them. |
 | `seconds` | For what moves by itself. Set `rate` to the pictures a second that it needs, and no more. It can be a function of `px`. |
 | `hand` | What the reader has done to it. |

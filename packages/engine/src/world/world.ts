@@ -220,6 +220,7 @@ export class World {
         span: now.span,
         seconds: now.seconds,
         px: frame.px,
+        turn: frame.turn,
         presence,
         open: ease(frame.px, from, to),
         complexity: dial,

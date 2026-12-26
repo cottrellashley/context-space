@@ -92,6 +92,18 @@ describe('a world', () => {
     expect(bodyAt(bodies, 195, 422)?.path).toBe('');
   });
 
+  it('tells a drawing how large it is on the screen, and how far it is turned', () => {
+    const world = new World({ library, root: 'ball' });
+    const frame = { x: 195, y: 422, px: 200, turn: 0.3 };
+    const [moon] = world.survey(world.root, { ...frame, px: 500 }, screen, at(1e9)).slice(-1);
+    expect(moon!.path).toBe('stone');
+    expect(moon!.view.turn).toBeCloseTo(0.3, 9);
+    const held = world.find('moon')!;
+    const own = world.survey(held, frame, screen, at(1e9)).find((b) => b.path === 'moon')!;
+    expect(own.view.px).toBe(200);
+    expect(own.view.turn).toBe(0.3);
+  });
+
   it('can go round in a circle', () => {
     const world = new World({
       library,

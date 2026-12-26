@@ -146,6 +146,8 @@ export interface Moment<V extends Values = Values> {
 export interface View<V extends Values = Values, H = undefined, D extends Data = Data> extends Moment<V> {
   /** Its height on the screen, in CSS pixels. Say more when there is more room. */
   readonly px: number;
+  /** How far it is turned on the screen. What has to stay upright, such as a letter, is turned back by as much. */
+  readonly turn: number;
   /**
    * How much of it there is yet, from 0 to 1. It grows as the thing comes about, and also as the whole it is part of
    * opens to show it. A drawing answers in a way of its own: a tree branches, a city goes up house by house.

@@ -113,7 +113,7 @@ describe('pendulum', () => {
 
 describe('pendulum in a hand', () => {
   const moment = momentAt(1);
-  const view = { ...moment, px: 312, presence: 1, open: 0, complexity: 1, data: {} };
+  const view = { ...moment, px: 312, turn: 0, presence: 1, open: 0, complexity: 1, data: {} };
 
   /** A finger that takes hold at a point and draws the weight away at some speed, for a third of a second. */
   function dragged(state: Swing, [x, y]: readonly [number, number], vx: number, vy: number): Swing {
