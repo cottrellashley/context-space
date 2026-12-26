@@ -24,6 +24,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://doi.org/10.1590/1806-9126-RBEF-2026-0067',
   },
+  'littlejohn-2012': {
+    title: 'Notes 1: Manifolds, Tangent Vectors and Covectors',
+    by: 'Robert G. Littlejohn, for Physics 250 at the University of California, Berkeley',
+    year: 2012,
+    url: 'https://bohr.physics.berkeley.edu/classes/250/f12/notes/manifold.pdf',
+  },
   'shinbrot-1992': {
     title: 'Chaos in a double pendulum',
     by: 'Troy Shinbrot, Celso Grebogi, Jack Wisdom and James A. Yorke, in American Journal of Physics 60',
