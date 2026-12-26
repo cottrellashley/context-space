@@ -76,7 +76,7 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     if (!hands || !body || !hand || body.frame.px < 40) return false;
     if (!hand.over) return true;
     const [x, y] = fromScreen(body.frame, at.x, at.y);
-    return hand.over(world.handOf(body.node), x, y, momentOf(body));
+    return hand.over(world.handOf(body.node), x, y, body.view);
   };
 
   // -------------------------------------------------------------------------------------------------- the fingers

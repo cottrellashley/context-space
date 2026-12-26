@@ -202,8 +202,11 @@ export interface Hand<V extends Values = Values, H = unknown> {
   step?(state: H, moment: Moment<V>): H;
   /** It goes on by itself from the start, before anybody has touched it. */
   readonly runs?: boolean;
-  /** Whether a point is on something that can be taken hold of. Left out, all of it can. */
-  over?(state: H, x: number, y: number, moment: Moment<V>): boolean;
+  /**
+   * Whether a point is on something that can be taken hold of. Left out, all of it can. A finger is as wide on a small
+   * thing as on a large one, so this is told how large the thing is on the screen: `REACH / view.px`.
+   */
+  over?(state: H, x: number, y: number, view: View<V, H>): boolean;
 }
 
 /** The length of one step of `Hand.step`, in seconds. */
