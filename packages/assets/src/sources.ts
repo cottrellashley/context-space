@@ -41,6 +41,14 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2015,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4643808',
   },
+  'cao-2024': {
+    title: "Earth's tectonic and plate boundary evolution over 1.8 billion years, version 2.4 of the model",
+    by: 'X. Cao, A. S. Collins, S. Pisarevsky, N. Flament, S. Li, D. Hasterok and R. D. Müller, in Geoscience Frontiers',
+    year: 2024,
+    url: 'https://zenodo.org/records/13628813',
+    licence: 'CC BY 4.0',
+    credit: 'Moving continents from the plate model of Cao and others (2024), simplified. CC BY 4.0.',
+  },
   'catling-2020': {
     title: 'The Archean atmosphere',
     by: 'D. C. Catling and K. J. Zahnle, in Science Advances',

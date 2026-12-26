@@ -3,6 +3,30 @@
  "licence_note": "For a public website repository, prefer CC0, public domain and CC BY, in that order: the last asks only for credit. Avoid non-commercial (NC) and no-derivatives (ND) data. Share-alike (CC BY-SA, GPL) data passes its terms on to what is built from it, so keep it out or in a separate, labelled folder. No stated licence means no permission to copy. This is a working reading, not legal advice.",
  "datasets": [
   {
+   "name": "Plate model of Cao and others (2024)",
+   "what": "Turns of every plate and outlines of coasts and continents for the last 1.8 billion years. It carries on the model of Merdith and others (2021), which covers 1 billion.",
+   "version": "2.4",
+   "date": "2024-09-02",
+   "licence": "CC BY 4.0 (read on record page)",
+   "url": "https://zenodo.org/records/13628813",
+   "size": "20.7 MB",
+   "format": "GPML and rotation files, for GPlates",
+   "usable": true,
+   "why": "In use, for plates.json. It is in a palaeomagnetic frame, so latitudes are meant to be true and longitudes in deep time are not known."
+  },
+  {
+   "name": "Cliopatria",
+   "what": "Outlines of states from 3400 BC to 2024.",
+   "version": "commit 04b4e06 of 24 November 2026",
+   "date": "2026-11-24",
+   "licence": "CC BY 4.0 (LICENSE file read)",
+   "url": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+   "size": "47 MB zipped",
+   "format": "GeoJSON",
+   "usable": true,
+   "why": "In use, for the borders. States only. It has gaps of its own, such as Mexico from 1913 to 1919."
+  },
+  {
    "name": "PALEOMAP PaleoDEMs (Scotese & Wright)",
    "what": "Land height and sea depth maps of the Phanerozoic, 88 maps",
    "version": "v2",

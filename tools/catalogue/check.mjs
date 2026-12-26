@@ -41,7 +41,7 @@ for (const a of assets) {
   if (!fieldIds.has(a.field)) fail(a, `field ${a.field} is not on the site`);
   if (!waveIds.has(a.wave)) fail(a, `wave ${a.wave} is not defined`);
   if (!['S', 'M', 'L'].includes(a.effort)) fail(a, `effort ${a.effort} is not S, M or L`);
-  if (!(a.complexity >= 0 && a.complexity <= 10)) fail(a, 'complexity is not between 0 and 10');
+  if (!(a.complexity >= 0 && a.complexity <= 1)) fail(a, 'complexity is not between 0 and 1');
   if (!a.teaches?.length) fail(a, 'teaches nothing');
   for (const p of a.teaches ?? []) if (!plateIds.has(p)) fail(a, `plate ${p} is not on the site`);
 

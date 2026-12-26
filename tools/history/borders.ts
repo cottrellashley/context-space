@@ -143,7 +143,8 @@ for (const s of spans) {
 // Cut time into files that a phone can fetch, at round years.
 const source = { sources: ['bennett-2025'] };
 const periodFile = (from: number, to: number): string => {
-  const here = merged.filter((s) => s.from < to && s.to > from).sort((a, b) => a.from - b.from);
+  // What only touches a period is in it too: one state gives way to the next across the edge between two files.
+  const here = merged.filter((s) => s.from <= to && s.to >= from).sort((a, b) => a.from - b.from);
   const shared = new Lines();
   for (const s of here) for (const ring of s.rings) shared.see(ring);
   const spans = here.map((s) => ({ ...s, rings: s.rings.map((ring) => shared.add(ring)) }));

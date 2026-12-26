@@ -8,7 +8,7 @@
    "parts": "What it is made of. An id if the part is an asset, otherwise plain words. To list what a zoom reveals, take the parts and every asset whose inside is this one.",
    "size_log10_m": "Smallest and largest width or length across all the forms the asset takes, in powers of ten metres.",
    "size_note": "Optional. What is being measured, when it is not obvious.",
-   "complexity": "A judgement from 0 to 10, as on the front page. Nobody has agreed on a measure.",
+   "complexity": "A judgement from 0 to 1, as the engine counts it. Nobody has agreed on a measure.",
    "life": "Years before today, rounded. Where the note says guess, no source gives the date.",
    "older_ok": "The reason a whole may be older than an asset it contains.",
    "guess": "What the sources given do not yet cover.",
@@ -21,47 +21,80 @@
  "scales": [
   {
    "name": "particle",
-   "log10_m": [-19, -14.8]
+   "log10_m": [
+    -19,
+    -14.8
+   ]
   },
   {
    "name": "nucleus",
-   "log10_m": [-14.8, -11]
+   "log10_m": [
+    -14.8,
+    -11
+   ]
   },
   {
    "name": "atom and molecule",
-   "log10_m": [-11, -8]
+   "log10_m": [
+    -11,
+    -8
+   ]
   },
   {
    "name": "cell",
-   "log10_m": [-8, -4]
+   "log10_m": [
+    -8,
+    -4
+   ]
   },
   {
    "name": "hand",
-   "log10_m": [-4, -0.5]
+   "log10_m": [
+    -4,
+    -0.5
+   ]
   },
   {
    "name": "person and building",
-   "log10_m": [-0.5, 2]
+   "log10_m": [
+    -0.5,
+    2
+   ]
   },
   {
    "name": "city and land",
-   "log10_m": [2, 6]
+   "log10_m": [
+    2,
+    6
+   ]
   },
   {
    "name": "planet and star",
-   "log10_m": [6, 12.5]
+   "log10_m": [
+    6,
+    12.5
+   ]
   },
   {
    "name": "solar system",
-   "log10_m": [12.5, 18]
+   "log10_m": [
+    12.5,
+    18
+   ]
   },
   {
    "name": "galaxy",
-   "log10_m": [18, 23]
+   "log10_m": [
+    18,
+    23
+   ]
   },
   {
    "name": "universe",
-   "log10_m": [23, 27]
+   "log10_m": [
+    23,
+    27
+   ]
   }
  ],
  "waves": [
@@ -108,8 +141,11 @@
    "name": "The Earth",
    "field": "earth",
    "kind": "thing",
-   "size_log10_m": [7.1, 7.1],
-   "complexity": 6,
+   "size_log10_m": [
+    7.1,
+    7.1
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 4540000000,
     "end_years_ago": null,
@@ -159,8 +195,11 @@
    "name": "A wave",
    "field": "physics",
    "kind": "process",
-   "size_log10_m": [-15, 25],
-   "complexity": 1,
+   "size_log10_m": [
+    -15,
+    25
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -204,8 +243,11 @@
    "name": "A vibrating string",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-1, -0.3],
-   "complexity": 2,
+   "size_log10_m": [
+    -1,
+    -0.3
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 5000,
     "end_years_ago": null,
@@ -258,8 +300,11 @@
    "name": "An ocean wave",
    "field": "earth",
    "kind": "process",
-   "size_log10_m": [-2, 5.3],
-   "complexity": 2,
+   "size_log10_m": [
+    -2,
+    5.3
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 4400000000,
     "end_years_ago": null,
@@ -311,7 +356,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -355,7 +400,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 2,
+   "complexity": 0.2,
    "life": null,
    "inside": "manifold",
    "parts": [
@@ -397,8 +442,11 @@
    "name": "A cell",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-6.6, -3.9],
-   "complexity": 5,
+   "size_log10_m": [
+    -6.6,
+    -3.9
+   ],
+   "complexity": 0.5,
    "life": {
     "begin_years_ago": 3800000000,
     "end_years_ago": null,
@@ -454,8 +502,11 @@
    "name": "DNA",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-8.7, -5],
-   "complexity": 4,
+   "size_log10_m": [
+    -8.7,
+    -5
+   ],
+   "complexity": 0.4,
    "life": {
     "begin_years_ago": 3800000000,
     "end_years_ago": null,
@@ -510,8 +561,11 @@
    "name": "An atom",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-10.2, -9.2],
-   "complexity": 2,
+   "size_log10_m": [
+    -10.2,
+    -9.2
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13799600000,
     "end_years_ago": null,
@@ -563,8 +617,11 @@
    "name": "A violin",
    "field": "arts",
    "kind": "thing",
-   "size_log10_m": [-0.4, -0.2],
-   "complexity": 6,
+   "size_log10_m": [
+    -0.4,
+    -0.2
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 475,
     "end_years_ago": null,
@@ -612,8 +669,11 @@
    "name": "Sound",
    "field": "physics",
    "kind": "process",
-   "size_log10_m": [-1.8, 1.3],
-   "complexity": 2,
+   "size_log10_m": [
+    -1.8,
+    1.3
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -659,8 +719,11 @@
    "name": "An ear",
    "field": "psychology",
    "kind": "thing",
-   "size_log10_m": [-2.3, -1],
-   "complexity": 7,
+   "size_log10_m": [
+    -2.3,
+    -1
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 120000000,
     "end_years_ago": null,
@@ -704,7 +767,7 @@
    "field": "chemistry",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 2,
+   "complexity": 0.2,
    "life": null,
    "inside": null,
    "parts": [
@@ -750,7 +813,7 @@
    "field": "physics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -792,8 +855,11 @@
    "name": "A molecule",
    "field": "chemistry",
    "kind": "thing",
-   "size_log10_m": [-9.6, -6],
-   "complexity": 3,
+   "size_log10_m": [
+    -9.6,
+    -6
+   ],
+   "complexity": 0.3,
    "life": {
     "begin_years_ago": 13799600000,
     "end_years_ago": null,
@@ -842,7 +908,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 1,
+   "complexity": 0.1,
    "life": null,
    "inside": null,
    "parts": [
@@ -886,8 +952,11 @@
    "name": "A pendulum clock",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-1, 0.5],
-   "complexity": 4,
+   "size_log10_m": [
+    -1,
+    0.5
+   ],
+   "complexity": 0.4,
    "life": {
     "begin_years_ago": 370,
     "end_years_ago": null,
@@ -935,7 +1004,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -977,8 +1046,11 @@
    "name": "An orbit",
    "field": "physics",
    "kind": "process",
-   "size_log10_m": [6, 21],
-   "complexity": 2,
+   "size_log10_m": [
+    6,
+    21
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13600000000,
     "end_years_ago": null,
@@ -1020,8 +1092,11 @@
    "name": "A star",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [4.3, 12.3],
-   "complexity": 2,
+   "size_log10_m": [
+    4.3,
+    12.3
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13600000000,
     "end_years_ago": null,
@@ -1067,8 +1142,11 @@
    "name": "The universe",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [17, 26.9],
-   "complexity": 1,
+   "size_log10_m": [
+    17,
+    26.9
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -1122,8 +1200,11 @@
    "name": "The cosmic web",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [23, 25.2],
-   "complexity": 2,
+   "size_log10_m": [
+    23,
+    25.2
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13700000000,
     "end_years_ago": null,
@@ -1168,8 +1249,11 @@
    "name": "A galaxy",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [18.5, 22.5],
-   "complexity": 2,
+   "size_log10_m": [
+    18.5,
+    22.5
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13500000000,
     "end_years_ago": null,
@@ -1218,8 +1302,11 @@
    "name": "The solar system",
    "field": "earth",
    "kind": "thing",
-   "size_log10_m": [13, 16.2],
-   "complexity": 3,
+   "size_log10_m": [
+    13,
+    16.2
+   ],
+   "complexity": 0.3,
    "life": {
     "begin_years_ago": 4567000000,
     "end_years_ago": null,
@@ -1267,8 +1354,11 @@
    "name": "A ringed planet",
    "field": "earth",
    "kind": "thing",
-   "size_log10_m": [6.6, 8.5],
-   "complexity": 3,
+   "size_log10_m": [
+    6.6,
+    8.5
+   ],
+   "complexity": 0.3,
    "life": {
     "begin_years_ago": 4500000000,
     "end_years_ago": null,
@@ -1313,8 +1403,11 @@
    "name": "A nucleus",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-14.8, -13.8],
-   "complexity": 2,
+   "size_log10_m": [
+    -14.8,
+    -13.8
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -1360,8 +1453,11 @@
    "name": "A quark",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-19, -18],
-   "complexity": 1,
+   "size_log10_m": [
+    -19,
+    -18
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -1404,8 +1500,11 @@
    "name": "Particles meeting",
    "field": "physics",
    "kind": "process",
-   "size_log10_m": [-18, -14],
-   "complexity": 1,
+   "size_log10_m": [
+    -18,
+    -14
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -1457,8 +1556,11 @@
    "name": "Spreading",
    "field": "physics",
    "kind": "process",
-   "size_log10_m": [-9, 3],
-   "complexity": 1,
+   "size_log10_m": [
+    -9,
+    3
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -1505,8 +1607,11 @@
    "name": "Feedback",
    "field": "mathematics",
    "kind": "process",
-   "size_log10_m": [-6, 7.1],
-   "complexity": 4,
+   "size_log10_m": [
+    -6,
+    7.1
+   ],
+   "complexity": 0.4,
    "life": {
     "begin_years_ago": 3800000000,
     "end_years_ago": null,
@@ -1555,8 +1660,11 @@
    "name": "Natural selection",
    "field": "life",
    "kind": "process",
-   "size_log10_m": [-6, 1.5],
-   "complexity": 5,
+   "size_log10_m": [
+    -6,
+    1.5
+   ],
+   "complexity": 0.5,
    "life": {
     "begin_years_ago": 3800000000,
     "end_years_ago": null,
@@ -1598,8 +1706,11 @@
    "name": "A nerve cell",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-5, -2],
-   "complexity": 6,
+   "size_log10_m": [
+    -5,
+    -2
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 600000000,
     "end_years_ago": null,
@@ -1648,8 +1759,11 @@
    "name": "A brain",
    "field": "psychology",
    "kind": "thing",
-   "size_log10_m": [-3.5, -0.7],
-   "complexity": 9,
+   "size_log10_m": [
+    -3.5,
+    -0.7
+   ],
+   "complexity": 0.9,
    "life": {
     "begin_years_ago": 525000000,
     "end_years_ago": null,
@@ -1699,8 +1813,11 @@
    "name": "A person",
    "field": "psychology",
    "kind": "thing",
-   "size_log10_m": [-0.3, 0.3],
-   "complexity": 9,
+   "size_log10_m": [
+    -0.3,
+    0.3
+   ],
+   "complexity": 0.9,
    "life": {
     "begin_years_ago": 300000,
     "end_years_ago": null,
@@ -1751,8 +1868,11 @@
    "name": "A city",
    "field": "society",
    "kind": "thing",
-   "size_log10_m": [3, 5],
-   "complexity": 10,
+   "size_log10_m": [
+    3,
+    5
+   ],
+   "complexity": 1.0,
    "life": {
     "begin_years_ago": 5200,
     "end_years_ago": null,
@@ -1804,8 +1924,11 @@
    "name": "A leaf",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-3, 0.3],
-   "complexity": 5,
+   "size_log10_m": [
+    -3,
+    0.3
+   ],
+   "complexity": 0.5,
    "life": {
     "begin_years_ago": 400000000,
     "end_years_ago": null,
@@ -1846,8 +1969,11 @@
    "name": "A tree",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-1, 2.1],
-   "complexity": 6,
+   "size_log10_m": [
+    -1,
+    2.1
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 387000000,
     "end_years_ago": null,
@@ -1890,8 +2016,11 @@
    "name": "A forest",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [2, 6.5],
-   "complexity": 7,
+   "size_log10_m": [
+    2,
+    6.5
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 387000000,
     "end_years_ago": null,
@@ -1937,8 +2066,11 @@
    "name": "A stone",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-2, 1],
-   "complexity": 1,
+   "size_log10_m": [
+    -2,
+    1
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 4567000000,
     "end_years_ago": null,
@@ -1977,8 +2109,11 @@
    "name": "A crystal",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-9, 0],
-   "complexity": 2,
+   "size_log10_m": [
+    -9,
+    0
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 7000000000,
     "end_years_ago": null,
@@ -2020,7 +2155,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 2,
+   "complexity": 0.2,
    "life": null,
    "inside": null,
    "parts": [
@@ -2060,7 +2195,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 2,
+   "complexity": 0.2,
    "life": null,
    "inside": null,
    "parts": [
@@ -2098,7 +2233,7 @@
    "field": "logic",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -2137,7 +2272,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -2178,8 +2313,11 @@
    "name": "A field",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-15, 22],
-   "complexity": 1,
+   "size_log10_m": [
+    -15,
+    22
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13800000000,
     "end_years_ago": null,
@@ -2225,8 +2363,11 @@
    "name": "A box of gas",
    "field": "physics",
    "kind": "thing",
-   "size_log10_m": [-8, 0],
-   "complexity": 1,
+   "size_log10_m": [
+    -8,
+    0
+   ],
+   "complexity": 0.1,
    "life": {
     "begin_years_ago": 13799600000,
     "end_years_ago": null,
@@ -2266,8 +2407,11 @@
    "name": "A vortex",
    "field": "physics",
    "kind": "process",
-   "size_log10_m": [-3, 6.4],
-   "complexity": 3,
+   "size_log10_m": [
+    -3,
+    6.4
+   ],
+   "complexity": 0.3,
    "life": {
     "begin_years_ago": 4400000000,
     "end_years_ago": null,
@@ -2311,8 +2455,11 @@
    "name": "A snowflake",
    "field": "chemistry",
    "kind": "thing",
-   "size_log10_m": [-4, -1.7],
-   "complexity": 2,
+   "size_log10_m": [
+    -4,
+    -1.7
+   ],
+   "complexity": 0.2,
    "life": {
     "begin_years_ago": 4400000000,
     "end_years_ago": null,
@@ -2357,7 +2504,7 @@
    "field": "chemistry",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -2392,8 +2539,11 @@
    "name": "A chemical reaction",
    "field": "chemistry",
    "kind": "process",
-   "size_log10_m": [-9.6, -1],
-   "complexity": 3,
+   "size_log10_m": [
+    -9.6,
+    -1
+   ],
+   "complexity": 0.3,
    "life": {
     "begin_years_ago": 13799600000,
     "end_years_ago": null,
@@ -2440,8 +2590,11 @@
    "name": "A protein",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-8.7, -7],
-   "complexity": 5,
+   "size_log10_m": [
+    -8.7,
+    -7
+   ],
+   "complexity": 0.5,
    "life": {
     "begin_years_ago": 3800000000,
     "end_years_ago": null,
@@ -2488,8 +2641,11 @@
    "name": "A heart",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-3.5, 0.2],
-   "complexity": 6,
+   "size_log10_m": [
+    -3.5,
+    0.2
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 520000000,
     "end_years_ago": null,
@@ -2530,8 +2686,11 @@
    "name": "An eye",
    "field": "philosophy",
    "kind": "thing",
-   "size_log10_m": [-4, -0.6],
-   "complexity": 7,
+   "size_log10_m": [
+    -4,
+    -0.6
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 517000000,
     "end_years_ago": null,
@@ -2574,8 +2733,11 @@
    "name": "An ant",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-3, -1.4],
-   "complexity": 6,
+   "size_log10_m": [
+    -3,
+    -1.4
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 140000000,
     "end_years_ago": null,
@@ -2616,8 +2778,11 @@
    "name": "A dinosaur",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-0.5, 1.5],
-   "complexity": 7,
+   "size_log10_m": [
+    -0.5,
+    1.5
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 230000000,
     "end_years_ago": 66000000,
@@ -2655,8 +2820,11 @@
    "name": "A jellyfish",
    "field": "life",
    "kind": "thing",
-   "size_log10_m": [-2.5, 0.3],
-   "complexity": 4,
+   "size_log10_m": [
+    -2.5,
+    0.3
+   ],
+   "complexity": 0.4,
    "life": {
     "begin_years_ago": 600000000,
     "end_years_ago": null,
@@ -2702,7 +2870,7 @@
    "field": "life",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 5,
+   "complexity": 0.5,
    "life": null,
    "inside": null,
    "parts": [
@@ -2744,8 +2912,11 @@
    "name": "A crowd",
    "field": "society",
    "kind": "thing",
-   "size_log10_m": [0.5, 3],
-   "complexity": 9,
+   "size_log10_m": [
+    0.5,
+    3
+   ],
+   "complexity": 0.9,
    "life": {
     "begin_years_ago": 300000,
     "end_years_ago": null,
@@ -2788,8 +2959,11 @@
    "name": "A clay tablet",
    "field": "language",
    "kind": "thing",
-   "size_log10_m": [-1.7, -0.5],
-   "complexity": 7,
+   "size_log10_m": [
+    -1.7,
+    -0.5
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 5200,
     "end_years_ago": null,
@@ -2839,8 +3013,11 @@
    "name": "A book",
    "field": "language",
    "kind": "thing",
-   "size_log10_m": [-1.3, 0],
-   "complexity": 8,
+   "size_log10_m": [
+    -1.3,
+    0
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 1925,
     "end_years_ago": null,
@@ -2887,7 +3064,7 @@
    "field": "language",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 5,
+   "complexity": 0.5,
    "life": null,
    "inside": null,
    "parts": [
@@ -2922,8 +3099,11 @@
    "name": "A voice",
    "field": "language",
    "kind": "thing",
-   "size_log10_m": [-1.2, -0.7],
-   "complexity": 8,
+   "size_log10_m": [
+    -1.2,
+    -0.7
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 300000,
     "end_years_ago": null,
@@ -2964,8 +3144,11 @@
    "name": "A temple",
    "field": "history",
    "kind": "thing",
-   "size_log10_m": [0.7, 2.1],
-   "complexity": 8,
+   "size_log10_m": [
+    0.7,
+    2.1
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 11600,
     "end_years_ago": null,
@@ -3009,8 +3192,11 @@
    "name": "A trading ship",
    "field": "economics",
    "kind": "thing",
-   "size_log10_m": [1, 2.6],
-   "complexity": 8,
+   "size_log10_m": [
+    1,
+    2.6
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 4500,
     "end_years_ago": null,
@@ -3053,8 +3239,11 @@
    "name": "Coins",
    "field": "economics",
    "kind": "thing",
-   "size_log10_m": [-2.4, -1.2],
-   "complexity": 7,
+   "size_log10_m": [
+    -2.4,
+    -1.2
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 2650,
     "end_years_ago": null,
@@ -3095,8 +3284,11 @@
    "name": "A transistor",
    "field": "computing",
    "kind": "thing",
-   "size_log10_m": [-8, -2],
-   "complexity": 6,
+   "size_log10_m": [
+    -8,
+    -2
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 79,
     "end_years_ago": null,
@@ -3142,8 +3334,11 @@
    "name": "A chip",
    "field": "computing",
    "kind": "thing",
-   "size_log10_m": [-2.3, -1.3],
-   "complexity": 8,
+   "size_log10_m": [
+    -2.3,
+    -1.3
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 68,
     "end_years_ago": null,
@@ -3190,8 +3385,11 @@
    "name": "This page, on a phone",
    "field": "computing",
    "kind": "thing",
-   "size_log10_m": [-1, -0.5],
-   "complexity": 9,
+   "size_log10_m": [
+    -1,
+    -0.5
+   ],
+   "complexity": 0.9,
    "life": {
     "begin_years_ago": 53,
     "end_years_ago": null,
@@ -3239,7 +3437,7 @@
    "field": "computing",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -3277,7 +3475,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -3314,7 +3512,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -3355,8 +3553,11 @@
    "name": "Dice",
    "field": "mathematics",
    "kind": "thing",
-   "size_log10_m": [-2.3, -1.7],
-   "complexity": 4,
+   "size_log10_m": [
+    -2.3,
+    -1.7
+   ],
+   "complexity": 0.4,
    "life": {
     "begin_years_ago": 12000,
     "end_years_ago": null,
@@ -3402,7 +3603,7 @@
    "field": "logic",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 2,
+   "complexity": 0.2,
    "life": null,
    "inside": null,
    "parts": [
@@ -3437,7 +3638,7 @@
    "field": "logic",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 1,
+   "complexity": 0.1,
    "life": null,
    "inside": null,
    "parts": [
@@ -3471,7 +3672,7 @@
    "field": "computing",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 6,
+   "complexity": 0.6,
    "life": null,
    "inside": null,
    "parts": [
@@ -3510,7 +3711,7 @@
    "field": "logic",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -3553,7 +3754,7 @@
    "field": "mathematics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -3593,7 +3794,7 @@
    "field": "economics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 5,
+   "complexity": 0.5,
    "life": null,
    "inside": null,
    "parts": [
@@ -3631,7 +3832,7 @@
    "field": "economics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -3669,7 +3870,7 @@
    "field": "physics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 3,
+   "complexity": 0.3,
    "life": null,
    "inside": null,
    "parts": [
@@ -3706,7 +3907,7 @@
    "field": "physics",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 4,
+   "complexity": 0.4,
    "life": null,
    "inside": null,
    "parts": [
@@ -3742,8 +3943,11 @@
    "name": "A hand axe",
    "field": "history",
    "kind": "thing",
-   "size_log10_m": [-1.1, -0.5],
-   "complexity": 6,
+   "size_log10_m": [
+    -1.1,
+    -0.5
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 1760000,
     "end_years_ago": null,
@@ -3782,8 +3986,11 @@
    "name": "A hand on a cave wall",
    "field": "arts",
    "kind": "thing",
-   "size_log10_m": [-1, -0.6],
-   "complexity": 8,
+   "size_log10_m": [
+    -1,
+    -0.6
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 67800,
     "end_years_ago": null,
@@ -3823,8 +4030,11 @@
    "name": "A painting",
    "field": "arts",
    "kind": "thing",
-   "size_log10_m": [-1, 1],
-   "complexity": 8,
+   "size_log10_m": [
+    -1,
+    1
+   ],
+   "complexity": 0.8,
    "life": {
     "begin_years_ago": 51200,
     "end_years_ago": null,
@@ -3869,8 +4079,11 @@
    "name": "A lyre",
    "field": "arts",
    "kind": "thing",
-   "size_log10_m": [-0.4, 0.02],
-   "complexity": 7,
+   "size_log10_m": [
+    -0.4,
+    0.02
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 4600,
     "end_years_ago": null,
@@ -3911,8 +4124,11 @@
    "name": "Tokens for counting",
    "field": "mathematics",
    "kind": "thing",
-   "size_log10_m": [-2, -1.3],
-   "complexity": 6,
+   "size_log10_m": [
+    -2,
+    -1.3
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 9500,
     "end_years_ago": null,
@@ -3951,8 +4167,11 @@
    "name": "A tomb of stones",
    "field": "history",
    "kind": "thing",
-   "size_log10_m": [0.3, 1.3],
-   "complexity": 7,
+   "size_log10_m": [
+    0.3,
+    1.3
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 6500,
     "end_years_ago": null,
@@ -3992,8 +4211,11 @@
    "name": "A river boat",
    "field": "economics",
    "kind": "thing",
-   "size_log10_m": [0.4, 1.1],
-   "complexity": 7,
+   "size_log10_m": [
+    0.4,
+    1.1
+   ],
+   "complexity": 0.7,
    "life": {
     "begin_years_ago": 10000,
     "end_years_ago": null,
@@ -4032,8 +4254,11 @@
    "name": "A walled town",
    "field": "society",
    "kind": "thing",
-   "size_log10_m": [2, 3.2],
-   "complexity": 9,
+   "size_log10_m": [
+    2,
+    3.2
+   ],
+   "complexity": 0.9,
    "life": {
     "begin_years_ago": 9500,
     "end_years_ago": null,
@@ -4074,8 +4299,11 @@
    "name": "Written law",
    "field": "society",
    "kind": "thing",
-   "size_log10_m": [-1, 0.4],
-   "complexity": 9,
+   "size_log10_m": [
+    -1,
+    0.4
+   ],
+   "complexity": 0.9,
    "life": {
     "begin_years_ago": 4070,
     "end_years_ago": null,
@@ -4117,8 +4345,11 @@
    "name": "The carbon cycle",
    "field": "earth",
    "kind": "process",
-   "size_log10_m": [-9, 7.1],
-   "complexity": 6,
+   "size_log10_m": [
+    -9,
+    7.1
+   ],
+   "complexity": 0.6,
    "life": {
     "begin_years_ago": 3800000000,
     "end_years_ago": null,
@@ -4162,7 +4393,7 @@
    "field": "philosophy",
    "kind": "abstract",
    "size_log10_m": null,
-   "complexity": 6,
+   "complexity": 0.6,
    "life": null,
    "inside": null,
    "parts": [
