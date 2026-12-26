@@ -38,10 +38,12 @@ import {
   cast,
   cloud,
   colour,
+  haze,
   isStar,
   kelvin,
   lives,
   magnet,
+  over,
   ring,
   type StarId,
   SUN,
@@ -499,10 +501,10 @@ function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
         smooth(1, 0.8, u) * smooth(0, 0.3, u),
       );
   }
-  const neutron = out > 0 && L.end.left === 'neutron star';
+  const neutron = over(id, is.ago) && L.end.left === 'neutron star';
   if (out) {
     const fresh = clamp(1 - Math.log10(Math.max(1, since / L.end.first)) / 4.5);
-    const keep = L.end.left === 'white dwarf' ? smooth(9e4, 2.5e4, since) : 1;
+    const keep = haze(id, is.ago);
     sky.strokes(cloud(fresh, 1), frame, f, out, keep * smooth(3e8, 3e11, look.high), {
       least: 1.2,
       most: 60,
@@ -525,7 +527,8 @@ function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
           young: -0.9,
         });
     }
-    const near = smooth(3e10, 2e8, look.high) * (1 - blaze);
+    // after ten million years it turns too slowly to send out anything
+    const near = smooth(3e10, 2e8, look.high) * (1 - blaze) * smooth(-1.1e7, -9e6, is.ago);
     const turn = sec * 1.5;
     const [behind, before] = near > 0.01 ? magnet(turn, f, sec) : [undefined, undefined];
     if (behind) sky.strokes(behind, frame, f, r, near * 0.9, { most: 400 });
@@ -1065,7 +1068,7 @@ function go_(id: PlaceId, how: Going = {}): void {
 function fitting(id: PlaceId, t: number): number {
   if (id === 'solar-system') return t > 4.6e9 || t < 4.3e9 ? 4.5681e9 : t;
   if (id === 'sun') return t > 4.55e9 || Math.abs(t) < 4e9 ? 3e8 : t;
-  if (id === 'supergiant') return 1.05e6;
+  if (id === 'supergiant') return 1.12e5;
   if (id === 'red-dwarf') return 1e8;
   if (id === 'neutron-star') return 1700;
   if (id === 'earth') return t > 4.49e9 ? START : t < 1 ? 526 : t;
