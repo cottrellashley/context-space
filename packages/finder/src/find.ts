@@ -60,6 +60,12 @@ const AT_ONCE = 6;
 const KEEP = 160;
 /** How many changes that are only just worth showing make as much as one great event. */
 const SMALL = 8;
+/** Time waits for so many of all that comes in a view: those that matter most. */
+const WAITS = 20;
+/** The years in a second at which there is time to see something, as a part of the longest stretch that it is worth showing in. */
+const SLOWLY = 0.013;
+/** Whoever goes further than across the view is out of it again, so no way counts for more changes than this. */
+const FURTHEST = 6;
 
 /** A little of its own for each mark, so that of many that matter the same there is always a first. */
 const luck = (leaf: Leaf, i: number): number =>
@@ -265,7 +271,7 @@ export class Finder {
       if (leaf.marks) count(leaf.marks, chord(view.across / 4, this.#radius), eye, wide, lens, parts, waits);
       else guess(leaf, eye, wide, parts);
     }
-    return new Change(parts, waits);
+    return new Change(parts, chosenOf(waits));
   }
 }
 
@@ -435,8 +441,7 @@ function count(
     much *= here;
     if (much <= 0) continue;
     const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
-    // what has only just come into the view is hardly waited for
-    if (!(joins & 5) && from > -Infinity) waits.push(from, 2 ** t.over[i]! / (here * upTo(over, 0)) ** 2);
+    if (!(joins & 5) && from > -Infinity) waits.push(from, t.over[i]!, over, here);
     // what matters for a thousand years is not over in a day
     const soft = 2 ** t.over[i]! / 100;
     if (to - from < soft * 2) {
@@ -448,10 +453,25 @@ function count(
     }
     if (moves(t, i)) {
       const [ax, ay, az, bx, by, bz] = ends(t, i);
-      const way = Math.hypot(ax - bx, ay - by, az - bz) / far;
+      const way = Math.min(FURTHEST, Math.hypot(ax - bx, ay - by, az - bz) / far);
       parts.push(from, Math.max(to, from + 1e-4), much * way);
     }
   }
+}
+
+/** Of all that comes, what time waits for, each with the years in a second that it wants. */
+function chosenOf(all: readonly number[]): number[] {
+  const rank: number[] = [];
+  for (let i = 0; i < all.length; i += 4) rank.push(all[i + 2]!);
+  rank.sort((a, b) => b - a);
+  const floor = Math.max(-1, rank[WAITS] ?? -1);
+  const out: number[] = [];
+  for (let i = 0; i < all.length; i += 4) {
+    // what has only just come among them is hardly waited for
+    const k = all[i + 3]! * ease(all[i + 2]! - floor);
+    if (k > 0) out.push(all[i]!, (SLOWLY * 2 ** all[i + 1]!) / k ** 2);
+  }
+  return out;
 }
 
 const ends = (t: Table, i: number): [number, number, number, number, number, number] => {
