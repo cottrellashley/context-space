@@ -413,14 +413,18 @@ function animal(
     const root = add(from, [
       0,
       -b.deep * 0.25 * (1 - upright),
-      side * b.wide * mix(0.56, knee > 0 ? 0.5 - 0.12 * dress : 0.86, upright),
+      side * b.wide * mix(0.56, knee > 0 ? 0.5 - 0.12 * dress : 0.86 + 0.2 * dress, upright),
     ]);
     const planted: Vec = [
       from[0] + swing * reach,
       ground + 0.012 + lift * 0.055 * (long / 0.3) + leap * 1.15,
       side * (b.wide * 0.6 + b.out * long * 0.62),
     ];
-    const hanging: Vec = [root[0] + swing * long * 0.4 * 0.9, root[1] - long * 0.9, root[2] + side * 0.02];
+    const hanging: Vec = [
+      root[0] + swing * long * 0.4 * 0.9,
+      root[1] - long * 0.9,
+      root[2] + side * (0.02 + 0.035 * dress),
+    ];
     const swum: Vec = add(root, [
       -long * 0.75,
       -long * 0.6 + 0.02 * Math.sin(sec * 2.6 + phase),
