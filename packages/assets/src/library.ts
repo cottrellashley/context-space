@@ -9,6 +9,7 @@ import { proton } from './proton/facts.ts';
 import { stone } from './stone/facts.ts';
 import { tangentVector } from './tangent-vector/facts.ts';
 import { upQuark } from './up-quark/facts.ts';
+import { waterMolecule } from './water-molecule/facts.ts';
 
 /** What an asset is comes with the library. How it looks is fetched the first time it is on a screen. */
 const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry => ({
@@ -28,6 +29,7 @@ const shelf: readonly Entry[] = [
   on(stone, () => import('./stone/index.ts')),
   on(tangentVector, () => import('./tangent-vector/index.ts')),
   on(upQuark, () => import('./up-quark/index.ts')),
+  on(waterMolecule, () => import('./water-molecule/index.ts')),
 ];
 
 export const library = (): Library => new Library(shelf);

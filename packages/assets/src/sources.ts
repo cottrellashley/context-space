@@ -36,6 +36,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://home.cern/science/physics/early-universe/',
   },
+  'chaplin-2021': {
+    title: 'Water Structure and Science: the water molecule',
+    by: 'Martin Chaplin, at London South Bank University',
+    year: 2021,
+    url: 'https://water.lsbu.ac.uk/water/water_molecule.html',
+  },
   'clementi-1963': {
     title: 'Atomic Screening Constants from SCF Functions',
     by: 'E. Clementi and D. L. Raimondi, in Journal of Chemical Physics 38',
@@ -112,6 +118,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'André Walker-Loud, in Physics 11, 118',
     year: 2018,
     url: 'https://doi.org/10.1103/Physics.11.118',
+  },
+  'whalen-2025': {
+    title: 'Abundant water from primordial supernovae at cosmic dawn',
+    by: 'D. J. Whalen, M. A. Latif and C. Jessop, in Nature Astronomy',
+    year: 2025,
+    url: 'https://doi.org/10.1038/s41550-025-02479-w',
   },
   'wilde-2001': {
     title:
