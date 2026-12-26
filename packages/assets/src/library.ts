@@ -1,6 +1,7 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { cell } from './cell/facts.ts';
 import { dna } from './dna/facts.ts';
+import { leaf } from './leaf/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { stone } from './stone/facts.ts';
 
@@ -14,6 +15,7 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 const shelf: readonly Entry[] = [
   on(cell, () => import('./cell/index.ts')),
   on(dna, () => import('./dna/index.ts')),
+  on(leaf, () => import('./leaf/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(stone, () => import('./stone/index.ts')),
 ];

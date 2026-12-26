@@ -18,6 +18,13 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2002,
     url: 'https://www.ncbi.nlm.nih.gov/books/NBK26834/',
   },
+  'beerling-2001': {
+    title:
+      'Evolution of leaf-form in land plants linked to atmospheric CO2 decline in the Late Palaeozoic era',
+    by: 'David J. Beerling, Colin P. Osborne and William G. Chaloner, in Nature 410',
+    year: 2001,
+    url: 'https://doi.org/10.1038/35066546',
+  },
   'clark-2018': {
     title: 'Biology 2e',
     by: 'Mary Ann Clark, Matthew Douglas and Jung Choi, for OpenStax',
