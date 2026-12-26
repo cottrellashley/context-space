@@ -16,7 +16,7 @@ Every law has a number that never changes and is never used again. A law that is
 
 In these laws, an **asset** is one thing or idea in the world, such as the Earth or a tangent vector. The **subject** is the asset that has the reader's attention now. A **story** is an ordered track of subjects through the world. The **field** is the flow of fine lines that fills the space.
 
-The world is seen in two ways. The **map** is the view with the field, where things are placed by scale and complexity. The **open world** is the simulated universe that the map leads into, where things are where they really are. Laws that do not name one of them hold for both. The laws of the field are about the map.
+The project has three connected spaces. The **map** is the view with the field, where things are placed by scale and complexity. The **open world** is the simulated universe that the map leads into, where things are where they really are. The **world of the mind** is a second simulated world, for what minds make. Laws that do not name one of these hold for all of them. The laws of the field are about the map.
 
 ## The laws that matter most
 
@@ -31,14 +31,15 @@ The world is seen in two ways. The **map** is the view with the field, where thi
 9. Each new thing is born out of something that is already there. (S5)
 10. The world on the front page is the map to an open world that can be travelled. (O1, O3)
 11. The Earth is where the open world is richest. (O6)
-12. Every lesson has something real to experiment with. (L1)
-13. Every part has the same care, and feels made by the same hand. (Q1, Q2)
+12. The mind has a world of its own, and the senses are the way between the two. (M1, M2)
+13. Every lesson has something real to experiment with. (L1)
+14. Every part has the same care, and feels made by the same hand. (Q1, Q2)
 
 ## The world
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| W1 | There is one world. The things, the field, the camera, time and sound are parts of it and read the same state. | Move, grow or change one asset. The field, its neighbours and its name all answer in the same frame, with no code written for that asset. | Settled |
+| W1 | There is one world. The things, the field, the camera, time and sound are parts of it and read the same state. | Move, grow or change one asset. The field, its neighbours and its name all answer in the same frame, with no code written for that asset. | Settled, C15 |
 | W2 | Everything that exists at the current moment is alive, whether or not anyone is looking at it. | Pick any asset that is not the subject and watch it for ten seconds. It moves or changes in a way that is true to it. | Settled, C4 |
 | W3 | The world keeps the time, region, scale, complexity, phase and importance of every asset. | At any moment, the world can list all six for every asset. | Settled |
 | W4 | The world knows what the reader is doing: pointer, touch, scroll, zoom, selection and the state of the page. Any asset can respond to it. | Each input changes something in the world state, and an asset can be shown reacting to it. | Settled |
@@ -56,7 +57,7 @@ The world is seen in two ways. The **map** is the view with the field, where thi
 | F4 | When an asset opens, the space around it stretches like a change of coordinates. The lines there spread out and thin, and the rest of space makes room. | Compare the line spacing at the asset with its size. Both have grown by the same factor. | Settled |
 | F5 | The lines belong to the space and not to the screen. When an asset moves to the centre and grows, the lines around it travel with it and spread apart in one smooth morph. | Mark one line beside an asset in a corner, then open it. The line stays on the same side of the asset throughout. Nothing slides past it, pops or is redrawn. | Settled |
 | F6 | The reader can always tell how far they have zoomed in, compared with the rest of space. | Show someone a still of an opened asset. From the field alone they can say that it has been magnified. | Settled |
-| F7 | Regions such as matter, life and mind are colour phases of one field. They melt into each other without borders. | No edge can be found where one region ends. Someone new can still point to where life is. | Settled |
+| F7 | Regions such as matter, life and mind are colour phases of one field. They melt into each other without borders. | No edge can be found where one region ends. Someone new can still point to where life is. | Settled, C16 |
 | F8 | One mapping of the whole space moves the assets, the names and the field together. It never folds. | Every asset, name and line gets its position from the same function. No two places in space ever land on the same point. | Exploring |
 | F9 | Going deep brings in finer lines gradually between the ones already there. | Zoom in steadily. The page never empties of lines, and no line appears in a single frame. | Exploring |
 | F10 | Nothing in the field is decoration. If it bends, something bends it. | For any bend, the world state can name the cause. | Exploring |
@@ -132,6 +133,27 @@ The proposed set of five, still being explored:
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
+## The world of the mind
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| M1 | The mind has a simulated world of its own, separate from the physical one. Mathematics, philosophy, art and everything else that minds make are found there. | A person can be in one world or the other, and always knows which. | Settled |
+| M2 | The senses are the boundary between the two worlds: eyes, ears, touch and the rest, and the mind that joins them. | Every way across goes through a sense or a mind. | Settled, C13 |
+| M3 | Each sense leads to its own part of the world of the mind. | Cross through the ear and you arrive somewhere different than through the eye. | Exploring |
+| M4 | The world of the mind has laws of its own. Nearness means that ideas are related, and things follow from each other by reason and not by force. | Put two ideas side by side. The world can say why they are near. | Exploring |
+| M5 | It runs on the same engine and is made by the same hand, and still feels like another place. | Someone new can tell from a still which world it shows, and says that both belong to one work. | Exploring |
+| M6 | What crosses the boundary is changed by crossing, and can be followed. A vibrating string becomes a note, and then harmony. | Follow one thing across and back. It is recognisably the same thing on both sides. | Exploring |
+| M7 | The map leads to both worlds. "Take me there" goes to whichever one the asset belongs to. | Choose a planet and then a theorem. Each journey ends in the right world. | Exploring, C12 |
+| M8 | The two worlds are a way to explore. They are not a claim that mind and matter are truly separate. | Nothing on the site says that they are. | Exploring, C14 |
+
+## The game
+
+The project is starting to become a game. What kind of game is open, and the questions are [listed below](#about-the-game). One rule is proposed now, so that the answers do not pull it away from its purpose.
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| G1 | What a person gains in the game is understanding. Nothing can be won without it, and nothing rewards only turning up. | For each reward, name what the person now understands that they did not before. | Exploring, C17 |
+
 ## Lessons
 
 A lesson is a ground-level page that teaches one idea, such as Newton's laws within classical mechanics.
@@ -191,13 +213,18 @@ Each of these needs a decision or a working model before the rebuild.
 | C3 | There is one date for the whole world. But the stories of mind and civilisation fit in the last sliver of time. | Keep one date. Let the subject set how fast it runs. |
 | C4 | Everything is alive at once. But the page must be readable at a glance, on a phone first. | Only the subject has full detail and words. The rest keep to their simplest true movement. Test how many a phone can hold. |
 | C5 | Simulated physics depends on what happened before. But the reader can scroll to any moment, from either side. | The date decides the phase and the main motion. Simulation adds life on top, and anything the reader threw in is let go when they leave that moment. |
-| C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs inside the mind. | Place ideas by region and complexity. Let the region of mathematics run from the mind down to the foot of physics, as one colour phase. |
+| C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs to the mind. | Give mathematics its home in the world of the mind, where place comes from how ideas are related. On the map, let Mathematical Physics be where that world shows through at the foot of physics. |
 | C7 | A chosen path was to be lit in yellow. But yellow connection lines on the field were rejected as ugly and disconnected. | Let the field itself carry the path, by gathering and brightening along it. Keep yellow for words, if anywhere. |
 | C8 | Everything is to be rebuilt from the ground up. But saved progress, and every address that ever worked, was to keep working. | Rebuild the world and the engine. Carry over the lessons, the 116 plates, the researched data, the saved progress and the addresses. |
 | C9 | The map has a drawn look. A simulated universe usually looks realistic. But everything must feel made by one hand. | Carry the drawn line and its light into the open world. Try one place both ways before deciding. |
 | C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Say so wherever something is enlarged. |
 | C11 | An Earth that is alive at every date and scale is a vast amount to simulate. But it must be finished to a very high standard, and run on a phone. | Build a few places on the Earth completely, and join them. Let the rest follow the researched data in a simpler form. |
-| C12 | "Take me there" should work for any asset. But a mathematical idea has no place or date. | Take the person to where the idea can be seen at work, or to the people who first wrote it down. |
+| C12 | "Take me there" should work for any asset. But a mathematical idea has no place or date in the physical universe. | The world of the mind answers this. Take the person there, and offer a second journey to where the idea can be seen at work. |
+| C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. |
+| C14 | Two separate worlds suggest that mind and matter are different things. But the platform was to leave that open: matter lies inside mathematics, mathematics inside a mind, and the mind inside matter again. | Keep both. The boundary is how the worlds are travelled. Going far enough into either world leads round to the other, so the loop stays true. |
+| C15 | There is one world, with one state (W1). But the mind is now a separate world. | One engine and one state hold both worlds. Each has its own laws of space and time. |
+| C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only when travelling. |
+| C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
 
 ## Open questions
 
@@ -216,6 +243,24 @@ Each of these needs a decision or a working model before the rebuild.
 13. **Can any existing open simulation be built on?** That depends on its licence and on whether it fits the laws.
 14. **Should any of PhET's own simulations appear in lessons, at least until ours exist?** They would look different from everything else, which pulls against L2 and Q1. PhET's [licence page](https://phet.colorado.edu/mn/licensing/html) says that simulations published before 29 March 2026 can be used under CC BY 4.0, with credit and with the logo left visible. Newer ones have [other terms](https://phet.colorado.edu/en/terms-of-use), which have not been read yet.
 15. **What does a lesson do when its idea is hard to simulate?** Some ideas in history, philosophy or pure mathematics have no physics to play with.
+16. **What does the world of the mind look like?** It could be a landscape, a building, or something with no physical likeness at all.
+17. **How does time work there?** An idea has a date when someone first had it, but it does not age. Scrolling through time could show when each idea was found.
+18. **Whose mind is it?** It could be one person's, everyone's together, or the mind of the person playing.
+19. **Where do history, money, language and cities belong?** They are made by minds and have effects in the physical world, so they may live on the boundary.
+20. **Is crossing possible before there were eyes, or minds?** If not, the world of the mind opens at a certain date.
+
+### About the game
+
+21. **What does the player do from one minute to the next?** Exploring, experimenting, solving, building and collecting are all possible.
+22. **Who is the player?** They could be an unseen observer, a traveller with a body and senses, or a mind.
+23. **Is there a goal?** It could be open-ended, or lead towards something.
+24. **Why does someone come back tomorrow?**
+25. **What stays with the player?** Places found, ideas understood and paths travelled could all be kept.
+26. **Can the player change anything, or only see it?**
+27. **Can the player fail?**
+28. **How do lessons and the game meet?** A lesson could give the player a new ability, such as a sense or a tool that opens more of the world.
+29. **Is it played alone or with others?**
+30. **What happens in the first five minutes?**
 
 ## Tried and dropped
 
@@ -244,3 +289,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | 26 December 2026 | First version, from the reactions to the first previews |
 | 26 December 2026 | Added the open world, with the present world as its map. A model with one world, several stories and a live switch was well received, which supports S1, S2 and S3 |
 | 26 December 2026 | Added the laws for lessons, with a simulation inside each one |
+| 26 December 2026 | Added the world of the mind, with the senses as its boundary, and the questions that come with being a game |

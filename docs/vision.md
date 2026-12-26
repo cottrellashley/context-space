@@ -91,6 +91,14 @@ The world on the front page is also a map. Behind it is an open world: a simulat
 
 The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
 
+## The world of the mind
+
+The mind has a world of its own, separate from the physical one and just as open to explore. It holds mathematics, philosophy, art and everything else that minds make.
+
+The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
+
+This part is still being explored. It does not claim that mind and matter are truly separate. That question stays open, as [What it all stands on](#what-it-all-stands-on) describes.
+
 ## The field: one continuous background
 
 The field theory background comes back, and it fills the blank space in both the plates and the main page squares. In physics, a field has a value at every point in space, so nowhere is truly empty. Here it says the same about knowledge: there are no gaps between concepts or domains.
