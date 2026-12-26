@@ -1,0 +1,4198 @@
+{
+ "about": {
+  "title": "Catalogue of visual assets, draft",
+  "project": "The Human Knowledge Project",
+  "status": "A plan. Nothing here is built, except that the Earth is under way.",
+  "reading": {
+   "inside": "Where the asset is found when a reader zooms in today. It says nothing about which came first.",
+   "parts": "What it is made of. An id if the part is an asset, otherwise plain words. To list what a zoom reveals, take the parts and every asset whose inside is this one.",
+   "size_log10_m": "Smallest and largest width or length across all the forms the asset takes, in powers of ten metres.",
+   "size_note": "Optional. What is being measured, when it is not obvious.",
+   "complexity": "A judgement from 0 to 10, as on the front page. Nobody has agreed on a measure.",
+   "life": "Years before today, rounded. Where the note says guess, no source gives the date.",
+   "older_ok": "The reason a whole may be older than an asset it contains.",
+   "guess": "What the sources given do not yet cover.",
+   "existing": "Drawings in studies.html that this asset takes over, separated by commas.",
+   "data": "The formula or open dataset that would drive it. Where it says to confirm, the licence has not been read.",
+   "sources": "checked says whether the page was opened, or only seen in search results. Those only seen need reading before the asset is built.",
+   "changes_with": "Short phrases for the plan. Where neither a source nor a formula fixes the steps in between, they are to be marked as guesses when built."
+  }
+ },
+ "scales": [
+  {
+   "name": "particle",
+   "log10_m": [-19, -14.8]
+  },
+  {
+   "name": "nucleus",
+   "log10_m": [-14.8, -11]
+  },
+  {
+   "name": "atom and molecule",
+   "log10_m": [-11, -8]
+  },
+  {
+   "name": "cell",
+   "log10_m": [-8, -4]
+  },
+  {
+   "name": "hand",
+   "log10_m": [-4, -0.5]
+  },
+  {
+   "name": "person and building",
+   "log10_m": [-0.5, 2]
+  },
+  {
+   "name": "city and land",
+   "log10_m": [2, 6]
+  },
+  {
+   "name": "planet and star",
+   "log10_m": [6, 12.5]
+  },
+  {
+   "name": "solar system",
+   "log10_m": [12.5, 18]
+  },
+  {
+   "name": "galaxy",
+   "log10_m": [18, 23]
+  },
+  {
+   "name": "universe",
+   "log10_m": [23, 27]
+  }
+ ],
+ "waves": [
+  {
+   "n": 0,
+   "name": "The Earth",
+   "why": "The one large thing in hand already. Every later asset borrows its clock and its zoom.",
+   "done_when": "It runs from molten rock to today’s borders without a jump."
+  },
+  {
+   "n": 1,
+   "name": "Prove the engine",
+   "why": "Eight small assets, each testing something different.",
+   "done_when": "A reader can go from cell to DNA to atom, draw a cell back through time, pull a tangent vector over a surface, and see one wave drive both the string and a real sea."
+  },
+  {
+   "n": 2,
+   "name": "The first journey",
+   "why": "What is still needed to walk from an ocean wave to a violin, a sound, an ear and an atom’s light, and the assets most used elsewhere.",
+   "done_when": "The journey can be walked end to end, and its wave is one asset throughout."
+  },
+  {
+   "n": 3,
+   "name": "Top to bottom",
+   "why": "Fills the whole chain from universe to quark, with the processes that act at every level.",
+   "done_when": "A reader can zoom from the universe to a quark without a gap."
+  },
+  {
+   "n": 4,
+   "name": "The fields",
+   "why": "Gives each of the fourteen fields its main figures and brings most of today’s drawings into the library.",
+   "done_when": "Today’s front page sheet, and the page of each field, can be drawn from the library."
+  },
+  {
+   "n": 5,
+   "name": "People and their ideas",
+   "why": "Older drawings, society, the arts and the abstract objects they lean on.",
+   "done_when": "Every drawing on the site today comes from the library."
+  }
+ ],
+ "assets": [
+  {
+   "id": "earth",
+   "name": "The Earth",
+   "field": "earth",
+   "kind": "thing",
+   "size_log10_m": [7.1, 7.1],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 4540000000,
+    "end_years_ago": null,
+    "note": "The site’s sheet rounds this to 4.6 billion years."
+   },
+   "inside": "solar-system",
+   "parts": [
+    "stone",
+    "iron core",
+    "ocean",
+    "air"
+   ],
+   "changes_with": {
+    "time": "molten, then sea, then drifting land, then borders",
+    "scale": "globe to coast to street",
+    "complexity": "bare rock to living skin"
+   },
+   "hand": "turn it, and draw time back",
+   "teaches": [
+    "rocks",
+    "deeptime",
+    "climate",
+    "oceans",
+    "planets",
+    "cities",
+    "modern"
+   ],
+   "data": "Natural Earth coasts and borders, public domain, as already used on the site",
+   "sources": [
+    {
+     "cite": "Calcium–aluminium-rich inclusion, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Calcium%E2%80%93aluminium-rich_inclusion",
+     "checked": "opened"
+    },
+    {
+     "cite": "Evidence from detrital zircons for crust and oceans 4.4 Gyr ago, Wilde and others 2001",
+     "url": "https://ui.adsabs.harvard.edu/abs/2001Natur.409..175W/abstract",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "earth, earlierEarth, oceanEarth, youngEarth",
+   "wave": 0,
+   "effort": "L"
+  },
+  {
+   "id": "wave",
+   "name": "A wave",
+   "field": "physics",
+   "kind": "process",
+   "size_log10_m": [-15, 25],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "Sound crossed the hot gas of the early universe. A wave is a pattern, so this is the date of the first medium."
+   },
+   "inside": null,
+   "parts": [
+    "crest",
+    "trough"
+   ],
+   "changes_with": {
+    "time": "travels, spreads, dies away",
+    "scale": "wavelength sets what it is",
+    "complexity": "one sine, then a sum of many"
+   },
+   "hand": "drag the crest; add a second wave",
+   "teaches": [
+    "waves",
+    "em",
+    "quantum",
+    "speech",
+    "harmony",
+    "diffeq",
+    "oceans",
+    "perception"
+   ],
+   "data": "u = A sin(kx − ωt), and sums of these",
+   "sources": [
+    {
+     "cite": "Vibrations and Waves, MIT 8.03SC",
+     "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 1,
+   "effort": "M"
+  },
+  {
+   "id": "vibrating-string",
+   "name": "A vibrating string",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-1, -0.3],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 5000,
+    "end_years_ago": null,
+    "note": "Dated to the first pictured harps, about 3000 BC, which is a rounded guess. Hunting bows are older and left no strings."
+   },
+   "inside": "violin",
+   "parts": [
+    "fixed ends",
+    "nodes"
+   ],
+   "changes_with": {
+    "time": "plucked shape breaks into standing waves",
+    "scale": "half the length, twice the pitch",
+    "complexity": "one mode, then all of them"
+   },
+   "hand": "pluck it; touch it halfway",
+   "teaches": [
+    "waves",
+    "harmony",
+    "diffeq",
+    "analysis",
+    "mechanics",
+    "gravity"
+   ],
+   "data": "f = (n/2L)√(T/μ)",
+   "sources": [
+    {
+     "cite": "Strings, standing waves and harmonics, UNSW",
+     "url": "https://newt.phys.unsw.edu.au/jw/strings.html",
+     "checked": "opened"
+    },
+    {
+     "cite": "Vibrations and Waves, MIT 8.03SC",
+     "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+     "checked": "opened"
+    },
+    {
+     "cite": "Arched harp, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Arched_harp",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 1,
+   "effort": "M",
+   "size_note": "Sounding length. A piano string is longer; its size limit rises when a piano is added."
+  },
+  {
+   "id": "ocean-wave",
+   "name": "An ocean wave",
+   "field": "earth",
+   "kind": "process",
+   "size_log10_m": [-2, 5.3],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 4400000000,
+    "end_years_ago": null,
+    "note": "As old as the first ocean, which zircons put at about 4.4 billion years."
+   },
+   "inside": "earth",
+   "parts": [
+    "crest",
+    "water moving in circles",
+    "foam"
+   ],
+   "changes_with": {
+    "time": "wind builds it, distance sorts it, shore breaks it",
+    "scale": "ripple to swell to tsunami",
+    "complexity": "one swell to a confused sea"
+   },
+   "hand": "raise the wind; pull a wave ashore",
+   "teaches": [
+    "oceans",
+    "waves",
+    "fluids",
+    "climate"
+   ],
+   "data": "NOAA NDBC buoy heights and periods, free to use and redistribute; ω² = gk tanh(kh)",
+   "sources": [
+    {
+     "cite": "NDBC standard meteorological buoy data, NOAA ERDDAP",
+     "url": "https://coastwatch.pfeg.noaa.gov/erddap/info/cwwcNDBCMet/index.html",
+     "checked": "opened"
+    },
+    {
+     "cite": "Linear theory of ocean surface waves, in Stewart, Introduction to Physical Oceanography",
+     "url": "https://geo.libretexts.org/Bookshelves/Oceanography/Introduction_to_Physical_Oceanography_(Stewart)/16%3A_Ocean_Waves/16.1%3A_Linear_Theory_of_Ocean_Surface_Waves",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Evidence from detrital zircons for crust and oceans 4.4 Gyr ago, Wilde and others 2001",
+     "url": "https://ui.adsabs.harvard.edu/abs/2001Natur.409..175W/abstract",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 1,
+   "effort": "L"
+  },
+  {
+   "id": "manifold",
+   "name": "A curved surface",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "tangent-vector",
+    "chart",
+    "atlas"
+   ],
+   "changes_with": {
+    "scale": "looks flat when close enough",
+    "complexity": "sphere, torus, then any dimension"
+   },
+   "hand": "turn it; slide a chart across it",
+   "teaches": [
+    "geometry",
+    "relativity",
+    "mechanics",
+    "analysis",
+    "fieldtheory",
+    "robots"
+   ],
+   "data": "parametric surfaces: sphere, torus, saddle",
+   "sources": [
+    {
+     "cite": "Algebraic Topology, Allen Hatcher",
+     "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+     "checked": "opened"
+    },
+    {
+     "cite": "Lecture Notes on General Relativity, Sean Carroll",
+     "url": "https://arxiv.org/abs/gr-qc/9712019",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 1,
+   "effort": "M"
+  },
+  {
+   "id": "tangent-vector",
+   "name": "A tangent vector",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 2,
+   "life": null,
+   "inside": "manifold",
+   "parts": [
+    "foot",
+    "direction"
+   ],
+   "changes_with": {
+    "scale": "a small step on the surface becomes the arrow",
+    "complexity": "one arrow, then a plane, then a field"
+   },
+   "hand": "drag its foot; change the curve through it",
+   "teaches": [
+    "geometry",
+    "calculus",
+    "mechanics",
+    "relativity",
+    "diffeq",
+    "fluids"
+   ],
+   "data": "derivative of a curve at a point",
+   "sources": [
+    {
+     "cite": "Lecture Notes on General Relativity, Sean Carroll",
+     "url": "https://arxiv.org/abs/gr-qc/9712019",
+     "checked": "opened"
+    },
+    {
+     "cite": "Algebraic Topology, Allen Hatcher",
+     "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 1,
+   "effort": "M"
+  },
+  {
+   "id": "cell",
+   "name": "A cell",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-6.6, -3.9],
+   "complexity": 5,
+   "life": {
+    "begin_years_ago": 3800000000,
+    "end_years_ago": null,
+    "note": "The site’s date. Undisputed traces are 3.5 billion years old and older claims are argued over. Cells with a nucleus are known from about 1.65 billion years ago."
+   },
+   "inside": "neuron",
+   "parts": [
+    "dna",
+    "protein",
+    "membrane",
+    "mitochondria"
+   ],
+   "changes_with": {
+    "time": "bare cell, then one with a nucleus, then many joined",
+    "scale": "membrane opens on to machinery",
+    "complexity": "bacterium to specialised tissue"
+   },
+   "hand": "cut it open; let it divide",
+   "teaches": [
+    "cells",
+    "biochem",
+    "biophysics",
+    "embryo",
+    "immunity",
+    "evolution",
+    "physiology",
+    "drugs"
+   ],
+   "data": "drawn from measured sizes; no single dataset",
+   "sources": [
+    {
+     "cite": "Earliest known life forms, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Earliest_life",
+     "checked": "opened"
+    },
+    {
+     "cite": "Meet the eukaryote, Quanta Magazine",
+     "url": "https://quantamagazine.org/meet-the-eukaryote-the-first-cell-to-get-organized-20241028",
+     "checked": "opened"
+    },
+    {
+     "cite": "The relative scale of biological molecules and structures, Scitable",
+     "url": "https://www.nature.com/scitable/content/the-relative-scale-of-biological-molecules-and-14704956",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "cell",
+   "wave": 1,
+   "effort": "L"
+  },
+  {
+   "id": "dna",
+   "name": "DNA",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-8.7, -5],
+   "complexity": 4,
+   "life": {
+    "begin_years_ago": 3800000000,
+    "end_years_ago": null,
+    "note": "A guess: at least as old as the cells that carry it. RNA may have come first."
+   },
+   "inside": "cell",
+   "parts": [
+    "atom",
+    "molecule",
+    "base pairs",
+    "sugar and phosphate backbone"
+   ],
+   "changes_with": {
+    "time": "unzips and copies; letters change over generations",
+    "scale": "helix coils up into a chromosome",
+    "complexity": "four letters to a genome"
+   },
+   "hand": "unzip it; swap a letter",
+   "teaches": [
+    "genetics",
+    "biochem",
+    "evolution",
+    "information",
+    "biophysics",
+    "archaeology"
+   ],
+   "data": "Protein Data Bank entry 1BNA, CC0 1.0",
+   "sources": [
+    {
+     "cite": "Structure 1BNA, RCSB Protein Data Bank",
+     "url": "https://rcsb.org/structure/1bna",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Usage policies, Worldwide Protein Data Bank",
+     "url": "https://www.wwpdb.org/about/usage-policies",
+     "checked": "opened"
+    },
+    {
+     "cite": "The relative scale of biological molecules and structures, Scitable",
+     "url": "https://www.nature.com/scitable/content/the-relative-scale-of-biological-molecules-and-14704956",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "dna",
+   "wave": 1,
+   "effort": "M",
+   "size_note": "From the width of the helix to a packed chromosome. Pulled straight it would be far longer."
+  },
+  {
+   "id": "atom",
+   "name": "An atom",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-10.2, -9.2],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13799600000,
+    "end_years_ago": null,
+    "note": "Most formed 370,000 to 380,000 years after the Big Bang."
+   },
+   "inside": "molecule",
+   "parts": [
+    "nucleus",
+    "electron cloud"
+   ],
+   "changes_with": {
+    "time": "the cloud rings, jumps and gives out light",
+    "scale": "a cloud with almost all its mass in a point",
+    "complexity": "hydrogen to uranium"
+   },
+   "hand": "lift the electron a step; let it fall",
+   "teaches": [
+    "atoms",
+    "quantum",
+    "physchem",
+    "inorganic",
+    "instruments",
+    "waves"
+   ],
+   "data": "hydrogen wavefunctions, Eₙ = −13.6 eV / n²",
+   "sources": [
+    {
+     "cite": "Bohr radius, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bohr_radius",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Atomic radii of the elements, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Atomic_radii_of_the_elements_(data_page)",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": "atom",
+   "wave": 1,
+   "effort": "M"
+  },
+  {
+   "id": "violin",
+   "name": "A violin",
+   "field": "arts",
+   "kind": "thing",
+   "size_log10_m": [-0.4, -0.2],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 475,
+    "end_years_ago": null,
+    "note": "The four-string violin is placed at about 1550 in northern Italy."
+   },
+   "inside": null,
+   "parts": [
+    "vibrating-string",
+    "bridge",
+    "body",
+    "bow"
+   ],
+   "changes_with": {
+    "time": "bow grips and slips; plates ring",
+    "scale": "strings, then wood, then air",
+    "complexity": "one string to a chord"
+   },
+   "hand": "bow it; stop a string",
+   "teaches": [
+    "harmony",
+    "musichistory",
+    "waves",
+    "perception",
+    "aesthetics"
+   ],
+   "data": "string modes with measured body resonances; open data for the body still to find",
+   "sources": [
+    {
+     "cite": "Renaissance violins, The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/renaissance-violins",
+     "checked": "opened"
+    },
+    {
+     "cite": "How does a violin work?, UNSW",
+     "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "violin",
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "sound-wave",
+   "name": "Sound",
+   "field": "physics",
+   "kind": "process",
+   "size_log10_m": [-1.8, 1.3],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "Sound in air is younger; pressure waves are as old as matter."
+   },
+   "inside": null,
+   "parts": [
+    "squeezed air",
+    "thinned air"
+   ],
+   "changes_with": {
+    "time": "runs out from its source",
+    "scale": "high notes are short, low notes long",
+    "complexity": "pure tone, note, voice"
+   },
+   "hand": "move a loudspeaker; slide the pitch",
+   "teaches": [
+    "waves",
+    "speech",
+    "harmony",
+    "perception",
+    "fluids"
+   ],
+   "data": "wave equation for pressure",
+   "sources": [
+    {
+     "cite": "Vibrations and Waves, MIT 8.03SC",
+     "url": "https://ocw.mit.edu/courses/8-03sc-physics-iii-vibrations-and-waves-fall-2016/",
+     "checked": "opened"
+    },
+    {
+     "cite": "Strings, standing waves and harmonics, UNSW",
+     "url": "https://newt.phys.unsw.edu.au/jw/strings.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "S"
+  },
+  {
+   "id": "ear",
+   "name": "An ear",
+   "field": "psychology",
+   "kind": "thing",
+   "size_log10_m": [-2.3, -1],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 120000000,
+    "end_years_ago": null,
+    "note": "The coiled inner ear, about 120 million years ago. Simpler hearing organs are far older."
+   },
+   "inside": "person",
+   "parts": [
+    "ear drum",
+    "three small bones",
+    "cochlea",
+    "hair cells"
+   ],
+   "changes_with": {
+    "time": "straight organ, then a coil",
+    "scale": "drum to hairs in one passage",
+    "complexity": "each place answers one pitch"
+   },
+   "hand": "send in a note; see where it lands",
+   "teaches": [
+    "perception",
+    "speech",
+    "physiology",
+    "harmony",
+    "waves"
+   ],
+   "data": "place and frequency along the cochlea, by formula",
+   "sources": [
+    {
+     "cite": "Evolution of the cochlea, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Evolution_of_the_cochlea",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "spectrum",
+   "name": "A spectrum",
+   "field": "chemistry",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 2,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "lines",
+    "bands"
+   ],
+   "changes_with": {
+    "time": "lines shift as the source moves",
+    "scale": "the same picture for light and for sound",
+    "complexity": "one line, a series, a smear"
+   },
+   "hand": "pass light through; match the lines",
+   "teaches": [
+    "analytical",
+    "waves",
+    "stars",
+    "atoms",
+    "speech",
+    "instruments",
+    "quantum",
+    "electronics"
+   ],
+   "data": "Rydberg formula for hydrogen. NIST reference tables may be copyrighted, so cite them and do not copy them",
+   "sources": [
+    {
+     "cite": "Handbook of Basic Atomic Spectroscopic Data: hydrogen, NIST",
+     "url": "https://physics.nist.gov/PhysRefData/Handbook/Tables/hydrogentable2.htm",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "NIST data and licensing statements",
+     "url": "https://www.nist.gov/open/license",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "wavefunction",
+   "name": "A quantum wave",
+   "field": "physics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "wave",
+    "probability"
+   ],
+   "changes_with": {
+    "time": "spreads, splits, interferes",
+    "scale": "fades into a path when large",
+    "complexity": "one particle, then an entangled pair"
+   },
+   "hand": "open two slits; look, and see it change",
+   "teaches": [
+    "quantum",
+    "qcomputing",
+    "physchem",
+    "devices",
+    "philsci"
+   ],
+   "data": "Schrödinger’s equation",
+   "sources": [
+    {
+     "cite": "Lectures on Theoretical Physics, David Tong",
+     "url": "https://www.damtp.cam.ac.uk/user/tong/teaching.html",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Bohr radius, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Bohr_radius",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "molecule",
+   "name": "A molecule",
+   "field": "chemistry",
+   "kind": "thing",
+   "size_log10_m": [-9.6, -6],
+   "complexity": 3,
+   "life": {
+    "begin_years_ago": 13799600000,
+    "end_years_ago": null,
+    "note": "Rounded to the site’s date for atoms. Helium hydride may have formed somewhat earlier, about 100,000 years after the Big Bang."
+   },
+   "inside": "dna",
+   "parts": [
+    "atom",
+    "bonds"
+   ],
+   "changes_with": {
+    "time": "shakes, bends, breaks and joins",
+    "scale": "ball to chain to folded giant",
+    "complexity": "two atoms to a polymer"
+   },
+   "hand": "turn it; stretch a bond",
+   "teaches": [
+    "organic",
+    "physchem",
+    "analytical",
+    "biochem",
+    "inorganic",
+    "drugs",
+    "materials"
+   ],
+   "data": "PubChem 3D structures; licence differs by contributor, to confirm",
+   "sources": [
+    {
+     "cite": "PubChem, data.gov catalogue",
+     "url": "https://catalog.data.gov/dataset/pubchem",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": "molecule",
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "function",
+   "name": "A function",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 1,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "input",
+    "rule",
+    "output"
+   ],
+   "changes_with": {
+    "time": "the point runs along the curve",
+    "scale": "zoom in and a smooth curve turns straight",
+    "complexity": "line, curve, surface"
+   },
+   "hand": "drag the point; pull the curve",
+   "teaches": [
+    "calculus",
+    "analysis",
+    "sets",
+    "categories",
+    "languages",
+    "econometrics"
+   ],
+   "data": "any formula",
+   "sources": [
+    {
+     "cite": "Differential Equations, MIT 18.03SC",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+     "checked": "opened"
+    },
+    {
+     "cite": "Category Theory in Context, Emily Riehl",
+     "url": "https://math.jhu.edu/%7Eeriehl/context.pdf",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "S"
+  },
+  {
+   "id": "pendulum",
+   "name": "A pendulum clock",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-1, 0.5],
+   "complexity": 4,
+   "life": {
+    "begin_years_ago": 370,
+    "end_years_ago": null,
+    "note": "Huygens, December 1656."
+   },
+   "inside": null,
+   "parts": [
+    "bob",
+    "rod",
+    "escapement"
+   ],
+   "changes_with": {
+    "time": "swings, and slowly dies unless pushed",
+    "scale": "longer is slower",
+    "complexity": "one swing, then two joined and chaotic"
+   },
+   "hand": "pull the bob; lengthen the rod",
+   "teaches": [
+    "mechanics",
+    "diffeq",
+    "instruments",
+    "waves",
+    "histsci"
+   ],
+   "data": "θ″ = −(g/L) sin θ",
+   "sources": [
+    {
+     "cite": "Early pendulum clock by Salomon Coster, Science Museum Group",
+     "url": "https://collection.sciencemuseumgroup.org.uk/objects/co1031/early-pendulum-clock-by-salomon-coster-c-1657",
+     "checked": "opened"
+    },
+    {
+     "cite": "Differential Equations, MIT 18.03SC",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+     "checked": "opened"
+    }
+   ],
+   "existing": "pendulum",
+   "wave": 2,
+   "effort": "S"
+  },
+  {
+   "id": "graph",
+   "name": "A network",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "points",
+    "links"
+   ],
+   "changes_with": {
+    "time": "grows link by link; things spread along it",
+    "scale": "clusters fold into single points",
+    "complexity": "path, tree, tangle"
+   },
+   "hand": "pull a point; cut a link",
+   "teaches": [
+    "combinatorics",
+    "systems",
+    "algorithms",
+    "sociology",
+    "ecology",
+    "immunity",
+    "neuro",
+    "trade",
+    "mathbio",
+    "langmind"
+   ],
+   "data": "generated graphs",
+   "sources": [
+    {
+     "cite": "Graph Theory, Reinhard Diestel",
+     "url": "https://diestel-graph-theory.com/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "orbit",
+   "name": "An orbit",
+   "field": "physics",
+   "kind": "process",
+   "size_log10_m": [6, 21],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13600000000,
+    "end_years_ago": null,
+    "note": "A guess: once there were stars to go round."
+   },
+   "inside": null,
+   "parts": [
+    "centre",
+    "moving body"
+   ],
+   "changes_with": {
+    "time": "sweeps equal areas in equal times",
+    "scale": "moon, planet, star round a galaxy",
+    "complexity": "circle, ellipse, three bodies"
+   },
+   "hand": "throw a planet; change its speed",
+   "teaches": [
+    "mechanics",
+    "planets",
+    "stars",
+    "relativity",
+    "histsci",
+    "diffeq"
+   ],
+   "data": "JPL approximate planetary elements, published with permission, no licence stated; Kepler’s laws",
+   "sources": [
+    {
+     "cite": "Approximate positions of the planets, JPL",
+     "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "star",
+   "name": "A star",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [4.3, 12.3],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13600000000,
+    "end_years_ago": null,
+    "note": "First stars a few hundred million years after the Big Bang. The Sun is one of them, 4.6 billion years old."
+   },
+   "inside": "galaxy",
+   "parts": [
+    "core",
+    "atom",
+    "hot gas"
+   ],
+   "changes_with": {
+    "time": "gathers, burns, swells, collapses",
+    "scale": "neutron star to supergiant",
+    "complexity": "hydrogen to iron, in shells"
+   },
+   "hand": "add mass and see how it ends",
+   "teaches": [
+    "stars",
+    "atoms",
+    "cosmology",
+    "fluids"
+   ],
+   "data": "mass and luminosity relation; black-body colour",
+   "sources": [
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    },
+    {
+     "cite": "Sun facts, NASA",
+     "url": "https://science.nasa.gov/sun/facts",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "sun",
+   "wave": 2,
+   "effort": "M"
+  },
+  {
+   "id": "universe",
+   "name": "The universe",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [17, 26.9],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "13.8 billion years."
+   },
+   "inside": null,
+   "parts": [
+    "cosmic-web",
+    "dark energy",
+    "dark matter",
+    "old light"
+   ],
+   "changes_with": {
+    "time": "expands and cools",
+    "scale": "even at the largest scale, lumpy below it",
+    "complexity": "plain gas to everything"
+   },
+   "hand": "let it expand; run it back",
+   "teaches": [
+    "cosmology",
+    "relativity",
+    "gravity",
+    "metaphysics"
+   ],
+   "data": "expansion from Planck 2018 parameters",
+   "sources": [
+    {
+     "cite": "Observable universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Observable_universe",
+     "checked": "opened"
+    },
+    {
+     "cite": "Planck 2018 results. VI. Cosmological parameters",
+     "url": "https://arxiv.org/abs/1807.06209v1",
+     "checked": "opened"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "L",
+   "size_note": "The part we can see today, 8.8 × 10²⁶ m across, and that same part at about one second, scaled by temperature.",
+   "older_ok": "The universe comes first and its contents form inside it."
+  },
+  {
+   "id": "cosmic-web",
+   "name": "The cosmic web",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [23, 25.2],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13700000000,
+    "end_years_ago": null,
+    "note": "A guess for when threads first gathered. Ripples are older."
+   },
+   "inside": "universe",
+   "parts": [
+    "galaxy",
+    "threads",
+    "voids"
+   ],
+   "changes_with": {
+    "time": "faint ripples pull into threads",
+    "scale": "foam, then thread, then cluster",
+    "complexity": "smooth to knotted"
+   },
+   "hand": "fly through it; press play on gravity",
+   "teaches": [
+    "cosmology",
+    "stars"
+   ],
+   "data": "Sloan Digital Sky Survey galaxy positions, public domain",
+   "sources": [
+    {
+     "cite": "Sloan Digital Sky Survey, collaboration and data policy",
+     "url": "https://sdss.org/collaboration/",
+     "checked": "opened"
+    },
+    {
+     "cite": "Sloan Great Wall, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sloan_Great_Wall",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "L",
+   "older_ok": "Threads of gas and dark matter gathered before the first galaxies lit up in them."
+  },
+  {
+   "id": "galaxy",
+   "name": "A galaxy",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [18.5, 22.5],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13500000000,
+    "end_years_ago": null,
+    "note": "The earliest confirmed one is seen 280 million years after the Big Bang."
+   },
+   "inside": "cosmic-web",
+   "parts": [
+    "star",
+    "gas and dust"
+   ],
+   "changes_with": {
+    "time": "small clumps merge and wind into arms",
+    "scale": "smudge to arms to single stars",
+    "complexity": "clump, disc, spiral"
+   },
+   "hand": "spin it; find the Sun",
+   "teaches": [
+    "stars",
+    "cosmology",
+    "relativity"
+   ],
+   "data": "logarithmic spiral by formula. Gaia star positions are CC BY-NC 3.0 IGO, so not for commercial use",
+   "sources": [
+    {
+     "cite": "Webb and the galaxy MoM-z14, NASA",
+     "url": "https://science.nasa.gov/missions/webb/nasa-webb-pushes-boundaries-of-observable-universe-closer-to-big-bang",
+     "checked": "opened"
+    },
+    {
+     "cite": "The Milky Way galaxy, NASA Imagine the Universe",
+     "url": "https://imagine.gsfc.nasa.gov/science/objects/milkyway1.html",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Gaia data licence, ESA",
+     "url": "https://cosmos.esa.int/web/gaia-users/license",
+     "checked": "opened"
+    }
+   ],
+   "existing": "galaxy",
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "solar-system",
+   "name": "The solar system",
+   "field": "earth",
+   "kind": "thing",
+   "size_log10_m": [13, 16.2],
+   "complexity": 3,
+   "life": {
+    "begin_years_ago": 4567000000,
+    "end_years_ago": null,
+    "note": "Counted from the oldest dated solids."
+   },
+   "inside": "galaxy",
+   "parts": [
+    "star",
+    "planet",
+    "earth",
+    "leftover ice and rock"
+   ],
+   "changes_with": {
+    "time": "cloud, disc, planets",
+    "scale": "Neptune’s orbit to the far comets",
+    "complexity": "dust to worlds"
+   },
+   "hand": "turn the clock; ride a planet",
+   "teaches": [
+    "planets",
+    "mechanics",
+    "stars",
+    "histsci"
+   ],
+   "data": "JPL approximate planetary elements, published with permission, no licence stated",
+   "sources": [
+    {
+     "cite": "Calcium–aluminium-rich inclusion, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Calcium%E2%80%93aluminium-rich_inclusion",
+     "checked": "opened"
+    },
+    {
+     "cite": "Approximate positions of the planets, JPL",
+     "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "M",
+   "older_ok": "The date is that of its first solids. The planets grew from them afterwards."
+  },
+  {
+   "id": "planet",
+   "name": "A ringed planet",
+   "field": "earth",
+   "kind": "thing",
+   "size_log10_m": [6.6, 8.5],
+   "complexity": 3,
+   "life": {
+    "begin_years_ago": 4500000000,
+    "end_years_ago": null,
+    "note": "Saturn. Its rings may be only 10 to 100 million years old."
+   },
+   "inside": "solar-system",
+   "parts": [
+    "rings",
+    "cloud bands",
+    "core"
+   ],
+   "changes_with": {
+    "time": "bare for most of its life, then ringed",
+    "scale": "rings open into lumps of ice",
+    "complexity": "rock world, gas world"
+   },
+   "hand": "tilt it; pass through the rings",
+   "teaches": [
+    "planets",
+    "stars",
+    "mechanics"
+   ],
+   "data": "measured radii",
+   "sources": [
+    {
+     "cite": "Saturn’s rings relatively new, NASA",
+     "url": "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+     "checked": "opened"
+    },
+    {
+     "cite": "Approximate positions of the planets, JPL",
+     "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": "saturn",
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "nucleus",
+   "name": "A nucleus",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-14.8, -13.8],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "The lightest formed in the first minutes; heavier ones in stars."
+   },
+   "inside": "atom",
+   "parts": [
+    "quark",
+    "protons",
+    "neutrons"
+   ],
+   "changes_with": {
+    "time": "splits, joins or decays",
+    "scale": "protons and neutrons, then quarks",
+    "complexity": "one proton to over two hundred parts"
+   },
+   "hand": "add a neutron; wait for it to decay",
+   "teaches": [
+    "atoms",
+    "stars",
+    "instruments",
+    "archaeology"
+   ],
+   "data": "R = r₀A^⅓",
+   "sources": [
+    {
+     "cite": "Charge radius, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Charge_radius",
+     "checked": "opened"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "quark",
+   "name": "A quark",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-19, -18],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "Free in the first microseconds, bound ever since."
+   },
+   "inside": "nucleus",
+   "parts": [
+    "no known parts"
+   ],
+   "changes_with": {
+    "time": "changes colour and kind",
+    "scale": "still a point at the smallest scale tried",
+    "complexity": "six kinds"
+   },
+   "hand": "try to pull one out",
+   "teaches": [
+    "fieldtheory",
+    "atoms"
+   ],
+   "data": "none; drawn as a point",
+   "sources": [
+    {
+     "cite": "Quarks, HyperPhysics",
+     "url": "https://hyperphysics.gsu.edu/hbase/Particles/quark.html",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S",
+   "size_note": "No size has been found. This is the limit reached by experiment, quoted from general knowledge and still to be sourced."
+  },
+  {
+   "id": "scattering",
+   "name": "Particles meeting",
+   "field": "physics",
+   "kind": "process",
+   "size_log10_m": [-18, -14],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "Constant in the first moments; rarer now."
+   },
+   "inside": null,
+   "parts": [
+    "quark",
+    "particles in",
+    "particles out"
+   ],
+   "changes_with": {
+    "time": "in, meet, out",
+    "scale": "a dot, then many ways it could happen",
+    "complexity": "two particles, then a crowded bath"
+   },
+   "hand": "aim two particles; count what comes out",
+   "teaches": [
+    "fieldtheory",
+    "gravity",
+    "instruments",
+    "atoms",
+    "cosmology"
+   ],
+   "data": "Feynman rules; CERN Open Data events, licence to confirm by record",
+   "sources": [
+    {
+     "cite": "Quantum Field Theory, David Tong",
+     "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "CERN Open Data, about",
+     "url": "https://opendata.cern.ch/docs/about",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": "particle, chamber",
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "diffusion",
+   "name": "Spreading",
+   "field": "physics",
+   "kind": "process",
+   "size_log10_m": [-9, 3],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "As old as matter with heat in it."
+   },
+   "inside": null,
+   "parts": [
+    "walkers",
+    "drift"
+   ],
+   "changes_with": {
+    "time": "a drop becomes a haze",
+    "scale": "jagged steps, then a smooth curve",
+    "complexity": "one walker to a crowd"
+   },
+   "hand": "let a drop fall; follow one grain",
+   "teaches": [
+    "statmech",
+    "probability",
+    "biophysics",
+    "finance",
+    "diffeq",
+    "materials"
+   ],
+   "data": "random walk; ∂u/∂t = D∇²u",
+   "sources": [
+    {
+     "cite": "The Brownian Movement, Feynman Lectures, chapter 41 (copy)",
+     "url": "https://achintzeus1994.github.io/assets/Feynman_Lectures/Lecture_41_The_Brownian_Movement.pdf",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Introduction to Probability, Grinstead and Snell",
+     "url": "https://textbooks.aimath.org/textbooks/approved-textbooks/grinstead-snell/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "feedback",
+   "name": "Feedback",
+   "field": "mathematics",
+   "kind": "process",
+   "size_log10_m": [-6, 7.1],
+   "complexity": 4,
+   "life": {
+    "begin_years_ago": 3800000000,
+    "end_years_ago": null,
+    "note": "A guess: as old as living cells that hold themselves steady."
+   },
+   "inside": null,
+   "parts": [
+    "sensor",
+    "action",
+    "delay"
+   ],
+   "changes_with": {
+    "time": "settles, swings or runs away",
+    "scale": "cell, body, climate",
+    "complexity": "one loop, then loops in loops"
+   },
+   "hand": "turn up the gain; add a delay",
+   "teaches": [
+    "optimization",
+    "physiology",
+    "climate",
+    "electronics",
+    "robots",
+    "macro",
+    "ecology"
+   ],
+   "data": "x′ = −k(x − x₀), with delay",
+   "sources": [
+    {
+     "cite": "Feedback Systems, Åström and Murray",
+     "url": "https://authors.library.caltech.edu/records/yzs24-xsx88",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Differential Equations, MIT 18.03SC",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "natural-selection",
+   "name": "Natural selection",
+   "field": "life",
+   "kind": "process",
+   "size_log10_m": [-6, 1.5],
+   "complexity": 5,
+   "life": {
+    "begin_years_ago": 3800000000,
+    "end_years_ago": null,
+    "note": "As old as life. The date is a guess with it."
+   },
+   "inside": null,
+   "parts": [
+    "variation",
+    "inheritance",
+    "survival"
+   ],
+   "changes_with": {
+    "time": "a common form becomes rare",
+    "scale": "one birth, then a whole population",
+    "complexity": "gene, body, behaviour"
+   },
+   "hand": "darken the trees; wait",
+   "teaches": [
+    "evolution",
+    "genetics",
+    "behaviour",
+    "mathbio",
+    "games"
+   ],
+   "data": "replicator equation",
+   "sources": [
+    {
+     "cite": "The peppered moth, Ask A Biologist, Arizona State University",
+     "url": "https://askabiologist.asu.edu/peppered-moth",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "neuron",
+   "name": "A nerve cell",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-5, -2],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 600000000,
+    "end_years_ago": null,
+    "note": "Range in the literature: 635 to 540 million years."
+   },
+   "inside": "brain",
+   "parts": [
+    "cell",
+    "dendrites",
+    "axon",
+    "synapses"
+   ],
+   "changes_with": {
+    "time": "charges, fires, rests; its links strengthen",
+    "scale": "one cell, then a thicket",
+    "complexity": "nerve net to cortex"
+   },
+   "hand": "feed it signals until it fires",
+   "teaches": [
+    "neuro",
+    "learning",
+    "cells",
+    "physiology",
+    "cognition"
+   ],
+   "data": "NeuroMorpho.Org shapes; one catalogue lists ODbL 1.0, terms to confirm at the source",
+   "sources": [
+    {
+     "cite": "Early animal evolution and the origins of nervous systems, Budd 2015",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650121",
+     "checked": "opened"
+    },
+    {
+     "cite": "NeuroMorpho.Org, data.gov catalogue",
+     "url": "https://catalog.data.gov/dataset/neuromorpho",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "M",
+   "size_note": "Branches inside the brain. Axons down the body run much longer."
+  },
+  {
+   "id": "brain",
+   "name": "A brain",
+   "field": "psychology",
+   "kind": "thing",
+   "size_log10_m": [-3.5, -0.7],
+   "complexity": 9,
+   "life": {
+    "begin_years_ago": 525000000,
+    "end_years_ago": null,
+    "note": "Oldest fossil brain known."
+   },
+   "inside": "person",
+   "parts": [
+    "neuron",
+    "folds",
+    "blood vessels"
+   ],
+   "changes_with": {
+    "time": "grows, prunes, learns",
+    "scale": "lobes, folds, cells",
+    "complexity": "a knot of nerves to a cortex"
+   },
+   "hand": "light up what a task uses",
+   "teaches": [
+    "consciousness",
+    "cognition",
+    "perception",
+    "mathpsych",
+    "neuro",
+    "philmind",
+    "langmind",
+    "clinical"
+   ],
+   "data": "BigBrain model, licence to confirm",
+   "sources": [
+    {
+     "cite": "525-million-year-old fossil and brain evolution, US National Science Foundation",
+     "url": "https://www.nsf.gov/news/525-million-year-old-fossil-defies-textbook-explanation",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "BigBrain: an ultrahigh-resolution 3D human brain model",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/23788795/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "brain",
+   "wave": 3,
+   "effort": "L"
+  },
+  {
+   "id": "person",
+   "name": "A person",
+   "field": "psychology",
+   "kind": "thing",
+   "size_log10_m": [-0.3, 0.3],
+   "complexity": 9,
+   "life": {
+    "begin_years_ago": 300000,
+    "end_years_ago": null,
+    "note": "Oldest known Homo sapiens."
+   },
+   "inside": "city",
+   "parts": [
+    "brain",
+    "heart",
+    "eye",
+    "ear",
+    "vocal-tract",
+    "cell",
+    "hands"
+   ],
+   "changes_with": {
+    "time": "child, adult, old age",
+    "scale": "skin opens on to organs",
+    "complexity": "one alone, then among others"
+   },
+   "hand": "let them age; open a layer",
+   "teaches": [
+    "physiology",
+    "childhood",
+    "traits",
+    "social",
+    "clinical",
+    "neuro",
+    "prehistory",
+    "anthropology",
+    "drugs"
+   ],
+   "data": "drawn from proportions",
+   "sources": [
+    {
+     "cite": "Modern humans: when, where and how did we evolve?, Natural History Museum",
+     "url": "https://nhm.ac.uk/discover/modern-humans-homo-sapiens-when-where-how-did-we-evolve.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": "person",
+   "wave": 3,
+   "effort": "L",
+   "size_note": "Inside a city by default today. People are far older than cities."
+  },
+  {
+   "id": "city",
+   "name": "A city",
+   "field": "society",
+   "kind": "thing",
+   "size_log10_m": [3, 5],
+   "complexity": 10,
+   "life": {
+    "begin_years_ago": 5200,
+    "end_years_ago": null,
+    "note": "Uruk, about 3200 BC."
+   },
+   "inside": "earth",
+   "parts": [
+    "person",
+    "temple",
+    "streets",
+    "houses"
+   ],
+   "changes_with": {
+    "time": "walled core, then rings, then sprawl",
+    "scale": "plan, street, room",
+    "complexity": "one market to many districts"
+   },
+   "hand": "lay a road and see it grow",
+   "teaches": [
+    "cities",
+    "politics",
+    "publiclaw",
+    "privatelaw",
+    "sociology",
+    "modern",
+    "ir",
+    "publicecon",
+    "buildings"
+   ],
+   "data": "OpenStreetMap streets and buildings, ODbL",
+   "sources": [
+    {
+     "cite": "Uruk: the first city, The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/uruk-the-first-city",
+     "checked": "opened"
+    },
+    {
+     "cite": "Copyright and licence, OpenStreetMap",
+     "url": "https://www.openstreetmap.org/copyright",
+     "checked": "opened"
+    }
+   ],
+   "existing": "city",
+   "wave": 3,
+   "effort": "L"
+  },
+  {
+   "id": "leaf",
+   "name": "A leaf",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-3, 0.3],
+   "complexity": 5,
+   "life": {
+    "begin_years_ago": 400000000,
+    "end_years_ago": null,
+    "note": "Tiny ones in the Early Devonian, a rounded date."
+   },
+   "inside": "tree",
+   "parts": [
+    "cell",
+    "veins",
+    "pores"
+   ],
+   "changes_with": {
+    "time": "opens, turns, falls",
+    "scale": "blade, vein, pore, cell",
+    "complexity": "scale to broad blade"
+   },
+   "hand": "open its pores; move the sun",
+   "teaches": [
+    "plants",
+    "biochem",
+    "climate",
+    "evolution"
+   ],
+   "data": "venation by growth rule",
+   "sources": [
+    {
+     "cite": "Evolution of leaf form and CO2, Osborne and others 2004",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC478576",
+     "checked": "opened"
+    }
+   ],
+   "existing": "leaf",
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "tree",
+   "name": "A tree",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-1, 2.1],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 387000000,
+    "end_years_ago": null,
+    "note": "Fossil forest at Cairo, New York."
+   },
+   "inside": "forest",
+   "parts": [
+    "leaf",
+    "rings",
+    "roots"
+   ],
+   "changes_with": {
+    "time": "seedling to giant, a ring a year",
+    "scale": "crown, twig, leaf",
+    "complexity": "one stem to thousands of tips"
+   },
+   "hand": "grow it; read its rings",
+   "teaches": [
+    "plants",
+    "ecology",
+    "evolution",
+    "archaeology",
+    "behaviour",
+    "mathbio"
+   ],
+   "data": "branching rule",
+   "sources": [
+    {
+     "cite": "The world’s oldest forest, Binghamton University",
+     "url": "https://www.binghamton.edu/news/story/3780/the-first-trees-preserving-the-worlds-oldest-forest-in-upstate-new-york",
+     "checked": "opened"
+    }
+   ],
+   "existing": "tree",
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "forest",
+   "name": "A forest",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [2, 6.5],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 387000000,
+    "end_years_ago": null,
+    "note": "Same fossil forest."
+   },
+   "inside": "earth",
+   "parts": [
+    "tree",
+    "floor",
+    "canopy"
+   ],
+   "changes_with": {
+    "time": "bare ground to old growth; fire resets it",
+    "scale": "green patch to single crowns",
+    "complexity": "one species to a web"
+   },
+   "hand": "clear a patch; wait",
+   "teaches": [
+    "ecology",
+    "climate",
+    "plants",
+    "evolution"
+   ],
+   "data": "stand growth model; tree-cover data still to choose",
+   "sources": [
+    {
+     "cite": "The world’s oldest forest, Binghamton University",
+     "url": "https://www.binghamton.edu/news/story/3780/the-first-trees-preserving-the-worlds-oldest-forest-in-upstate-new-york",
+     "checked": "opened"
+    },
+    {
+     "cite": "The largest rainforests in the world, Live Science",
+     "url": "https://livescience.com/largest-rainforests-in-the-world",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "stone",
+   "name": "A stone",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-2, 1],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 4567000000,
+    "end_years_ago": null,
+    "note": "The first solids of the solar system."
+   },
+   "inside": "earth",
+   "parts": [
+    "crystal"
+   ],
+   "changes_with": {
+    "time": "melts, sets, is squeezed, wears down",
+    "scale": "lump, grain, crystal",
+    "complexity": "one mineral to a mix"
+   },
+   "hand": "break it; heat it",
+   "teaches": [
+    "rocks",
+    "deeptime",
+    "materials",
+    "condensed"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "Calcium–aluminium-rich inclusion, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Calcium%E2%80%93aluminium-rich_inclusion",
+     "checked": "opened"
+    }
+   ],
+   "existing": "stone",
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "crystal",
+   "name": "A crystal",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-9, 0],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 7000000000,
+    "end_years_ago": null,
+    "note": "The oldest grains held in a laboratory. The first formed earlier."
+   },
+   "inside": "stone",
+   "parts": [
+    "atom",
+    "repeating cell"
+   ],
+   "changes_with": {
+    "time": "grows face by face",
+    "scale": "flat face, then rows of atoms",
+    "complexity": "simple cube to flawed solid"
+   },
+   "hand": "build the lattice; slip a layer",
+   "teaches": [
+    "condensed",
+    "materials",
+    "inorganic",
+    "algebra",
+    "devices"
+   ],
+   "data": "lattice geometry",
+   "sources": [
+    {
+     "cite": "Seven-billion-year-old stardust, University of Chicago",
+     "url": "https://news.uchicago.edu/story/uchicago-field-museum-scientists-discover-oldest-material-earth-7-billion-year-old-stardust",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "distribution",
+   "name": "A bell curve",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 2,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "counts",
+    "spread"
+   ],
+   "changes_with": {
+    "time": "heap builds up one at a time",
+    "scale": "steps smooth into a curve",
+    "complexity": "one peak, then many"
+   },
+   "hand": "drop balls; widen the spread",
+   "teaches": [
+    "statistics",
+    "probability",
+    "econometrics",
+    "mathpsych",
+    "traits",
+    "learning",
+    "finance"
+   ],
+   "data": "normal curve by formula",
+   "sources": [
+    {
+     "cite": "Introduction to Probability, Grinstead and Snell",
+     "url": "https://textbooks.aimath.org/textbooks/approved-textbooks/grinstead-snell/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "linear-map",
+   "name": "A linear map",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 2,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "grid",
+    "arrows"
+   ],
+   "changes_with": {
+    "time": "the grid shears and turns",
+    "complexity": "two directions, then thousands"
+   },
+   "hand": "drag two arrows and carry the grid",
+   "teaches": [
+    "calculus",
+    "algebra",
+    "learning",
+    "quantum",
+    "optimization",
+    "robots"
+   ],
+   "data": "2 × 2 matrices",
+   "sources": [
+    {
+     "cite": "Linear Algebra, MIT 18.06SC",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "proof-tree",
+   "name": "A proof",
+   "field": "logic",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "quantifiers",
+    "premises",
+    "steps",
+    "conclusion"
+   ],
+   "changes_with": {
+    "scale": "a whole branch folds into one line",
+    "complexity": "one step to a book"
+   },
+   "hand": "pull a step out and see what falls",
+   "teaches": [
+    "logic",
+    "reason",
+    "philmath",
+    "computability",
+    "languages"
+   ],
+   "data": "natural deduction rules",
+   "sources": [
+    {
+     "cite": "The Open Logic Text",
+     "url": "https://builds.openlogicproject.org/open-logic-complete.pdf",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "symmetry-group",
+   "name": "A solid and its turns",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "faces",
+    "turns"
+   ],
+   "changes_with": {
+    "time": "turns and comes back to itself",
+    "complexity": "four faces to twenty, then continuous"
+   },
+   "hand": "turn it; combine two turns",
+   "teaches": [
+    "algebra",
+    "geometry",
+    "physchem",
+    "condensed",
+    "fieldtheory"
+   ],
+   "data": "60 turns of the icosahedron",
+   "sources": [
+    {
+     "cite": "Group Theory, James Milne",
+     "url": "https://www.jmilne.org/math/CourseNotes/GT.pdf",
+     "checked": "opened"
+    },
+    {
+     "cite": "Icosahedral symmetry, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Icosahedral_symmetry",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "icosahedron",
+   "wave": 3,
+   "effort": "M"
+  },
+  {
+   "id": "electromagnetic-field",
+   "name": "A field",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-15, 22],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13800000000,
+    "end_years_ago": null,
+    "note": "From the start; it split off from the weak force in the first instant."
+   },
+   "inside": null,
+   "parts": [
+    "charges",
+    "field lines"
+   ],
+   "changes_with": {
+    "time": "shakes loose as light",
+    "scale": "one charge to a galaxy",
+    "complexity": "one charge, a magnet, a wave"
+   },
+   "hand": "move a charge and watch the lines",
+   "teaches": [
+    "em",
+    "electronics",
+    "fieldtheory",
+    "condensed",
+    "waves"
+   ],
+   "data": "Maxwell’s equations",
+   "sources": [
+    {
+     "cite": "Lectures on Theoretical Physics, David Tong",
+     "url": "https://www.damtp.cam.ac.uk/user/tong/teaching.html",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "gas",
+   "name": "A box of gas",
+   "field": "physics",
+   "kind": "thing",
+   "size_log10_m": [-8, 0],
+   "complexity": 1,
+   "life": {
+    "begin_years_ago": 13799600000,
+    "end_years_ago": null,
+    "note": "As old as the first atoms and molecules."
+   },
+   "inside": null,
+   "parts": [
+    "molecule",
+    "walls"
+   ],
+   "changes_with": {
+    "time": "mixes and settles",
+    "scale": "flying dots, then one pressure",
+    "complexity": "gas, liquid, solid"
+   },
+   "hand": "heat it; press the lid",
+   "teaches": [
+    "statmech",
+    "physchem",
+    "climate",
+    "information"
+   ],
+   "data": "kinetic theory",
+   "sources": [
+    {
+     "cite": "Lectures on Kinetic Theory, David Tong",
+     "url": "https://www.damtp.cam.ac.uk/user/tong/kinetic.html",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "vortex",
+   "name": "A vortex",
+   "field": "physics",
+   "kind": "process",
+   "size_log10_m": [-3, 6.4],
+   "complexity": 3,
+   "life": {
+    "begin_years_ago": 4400000000,
+    "end_years_ago": null,
+    "note": "A guess for Earth, once it had air and sea. Swirls elsewhere are older."
+   },
+   "inside": null,
+   "parts": [
+    "calm centre",
+    "arms"
+   ],
+   "changes_with": {
+    "time": "forms, wanders, breaks up",
+    "scale": "bath to storm",
+    "complexity": "one swirl to turbulence"
+   },
+   "hand": "put a rock in the stream",
+   "teaches": [
+    "fluids",
+    "climate",
+    "oceans"
+   ],
+   "data": "Navier–Stokes, simplified",
+   "sources": [
+    {
+     "cite": "A vortex street in the Arctic, NASA",
+     "url": "https://science.nasa.gov/earth/earth-observatory/a-vortex-street-in-the-arctic-2270/",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Largest tropical cyclone, Guinness World Records",
+     "url": "https://www.guinnessworldrecords.com/world-records/largest-tropical-cyclone-",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "snowflake",
+   "name": "A snowflake",
+   "field": "chemistry",
+   "kind": "thing",
+   "size_log10_m": [-4, -1.7],
+   "complexity": 2,
+   "life": {
+    "begin_years_ago": 4400000000,
+    "end_years_ago": null,
+    "note": "A guess, bounded by the first water on Earth. Ice in space is older."
+   },
+   "inside": "earth",
+   "parts": [
+    "molecule",
+    "six arms"
+   ],
+   "changes_with": {
+    "time": "branches as it falls",
+    "scale": "star, branch, six-sided plate",
+    "complexity": "plain plate to fern"
+   },
+   "hand": "change the cold and the damp",
+   "teaches": [
+    "inorganic",
+    "condensed",
+    "climate"
+   ],
+   "data": "growth by temperature and dampness",
+   "sources": [
+    {
+     "cite": "A Taxonomy of Snow Crystal Growth Behaviors, Kenneth Libbrecht",
+     "url": "https://arxiv.org/pdf/2306.13087",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Evidence from detrital zircons for crust and oceans 4.4 Gyr ago, Wilde and others 2001",
+     "url": "https://ui.adsabs.harvard.edu/abs/2001Natur.409..175W/abstract",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "snowflake",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "periodic-table",
+   "name": "The periodic table",
+   "field": "chemistry",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "elements",
+    "shells"
+   ],
+   "changes_with": {
+    "time": "fills in as elements are found",
+    "complexity": "hydrogen to 118"
+   },
+   "hand": "run along a row; drop down a column",
+   "teaches": [
+    "inorganic",
+    "atoms",
+    "physchem",
+    "histsci"
+   ],
+   "data": "electron filling order; IUPAC table for names",
+   "sources": [
+    {
+     "cite": "Periodic Table of Elements, IUPAC",
+     "url": "https://iupac.org/what-we-do/periodic-table-of-elements/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "reaction",
+   "name": "A chemical reaction",
+   "field": "chemistry",
+   "kind": "process",
+   "size_log10_m": [-9.6, -1],
+   "complexity": 3,
+   "life": {
+    "begin_years_ago": 13799600000,
+    "end_years_ago": null,
+    "note": "Rounded, with the first molecules."
+   },
+   "inside": null,
+   "parts": [
+    "molecule",
+    "barrier",
+    "catalyst"
+   ],
+   "changes_with": {
+    "time": "over the hill and down",
+    "scale": "one collision, then a whole flask",
+    "complexity": "one step to a chain"
+   },
+   "hand": "heat it; lower the hill",
+   "teaches": [
+    "organic",
+    "physchem",
+    "biochem",
+    "inorganic",
+    "drugs"
+   ],
+   "data": "rate law, k = A e^(−E/RT)",
+   "sources": [
+    {
+     "cite": "Basics of reaction profiles, LibreTexts",
+     "url": "https://chem.libretexts.org/Bookshelves/Physical_and_Theoretical_Chemistry_Textbook_Maps/Supplemental_Modules_(Physical_and_Theoretical_Chemistry)/Kinetics/06%3A_Modeling_Reaction_Kinetics/6.03%3A_Reaction_Profiles/6.3.02%3A_Basics_of_Reaction_Profiles",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Chronology of the universe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Chronology_of_the_universe",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "protein",
+   "name": "A protein",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-8.7, -7],
+   "complexity": 5,
+   "life": {
+    "begin_years_ago": 3800000000,
+    "end_years_ago": null,
+    "note": "A guess: as old as cells."
+   },
+   "inside": "cell",
+   "parts": [
+    "atom",
+    "chain",
+    "folds"
+   ],
+   "changes_with": {
+    "time": "folds, grips, lets go",
+    "scale": "ribbon to atoms",
+    "complexity": "one chain to a machine"
+   },
+   "hand": "pull it straight and let it fold",
+   "teaches": [
+    "biochem",
+    "biophysics",
+    "drugs",
+    "genetics",
+    "learning"
+   ],
+   "data": "Protein Data Bank structures, CC0 1.0",
+   "sources": [
+    {
+     "cite": "Usage policies, Worldwide Protein Data Bank",
+     "url": "https://www.wwpdb.org/about/usage-policies",
+     "checked": "opened"
+    },
+    {
+     "cite": "The relative scale of biological molecules and structures, Scitable",
+     "url": "https://www.nature.com/scitable/content/the-relative-scale-of-biological-molecules-and-14704956",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "heart",
+   "name": "A heart",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-3.5, 0.2],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 520000000,
+    "end_years_ago": null,
+    "note": "Oldest fossil heart and vessels."
+   },
+   "inside": "person",
+   "parts": [
+    "cell",
+    "valves",
+    "muscle"
+   ],
+   "changes_with": {
+    "time": "beats",
+    "scale": "pump to muscle fibre",
+    "complexity": "a tube to four chambers"
+   },
+   "hand": "squeeze it; block a valve",
+   "teaches": [
+    "physiology",
+    "fluids",
+    "drugs"
+   ],
+   "data": "pressure and volume loop",
+   "sources": [
+    {
+     "cite": "An exceptionally preserved arthropod cardiovascular system from the early Cambrian",
+     "url": "https://www.nature.com/articles/ncomms4560",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M",
+   "size_note": "Upper end is the largest whale. A person’s is about a fist."
+  },
+  {
+   "id": "eye",
+   "name": "An eye",
+   "field": "philosophy",
+   "kind": "thing",
+   "size_log10_m": [-4, -0.6],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 517000000,
+    "end_years_ago": null,
+    "note": "Well-preserved eyes in the early Cambrian. The first were older."
+   },
+   "inside": "person",
+   "parts": [
+    "lens",
+    "retina",
+    "cell"
+   ],
+   "changes_with": {
+    "time": "patch, cup, pinhole, lens",
+    "scale": "eye to single receptor",
+    "complexity": "light and dark to full image"
+   },
+   "hand": "deepen the cup; bring it into focus",
+   "teaches": [
+    "philmind",
+    "perception",
+    "metaphysics",
+    "evolution",
+    "philsci",
+    "consciousness"
+   ],
+   "data": "lens formula",
+   "sources": [
+    {
+     "cite": "The evolution of vision, Natural History Museum",
+     "url": "https://nhm.ac.uk/discover/eyes-on-the-prize-evolution-of-vision.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": "eye",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "ant",
+   "name": "An ant",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-3, -1.4],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 140000000,
+    "end_years_ago": null,
+    "note": "Estimates run from 140 to 168 million years."
+   },
+   "inside": "forest",
+   "parts": [
+    "cell",
+    "six legs",
+    "feelers"
+   ],
+   "changes_with": {
+    "time": "trails fade unless walked",
+    "scale": "one ant, then a colony",
+    "complexity": "simple rules, clever nest"
+   },
+   "hand": "drop food; block a trail",
+   "teaches": [
+    "behaviour",
+    "ecology",
+    "evolution",
+    "algorithms"
+   ],
+   "data": "trail-laying rule",
+   "sources": [
+    {
+     "cite": "Ants are surprisingly ancient, Harvard Gazette",
+     "url": "https://news.harvard.edu/gazette/story/2006/04/ants-are-surprisingly-ancient-arising-140-168-million-years-ago-2/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "ant",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "dinosaur",
+   "name": "A dinosaur",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-0.5, 1.5],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 230000000,
+    "end_years_ago": 66000000,
+    "note": "Birds are living dinosaurs; the end date is for the rest."
+   },
+   "inside": null,
+   "parts": [
+    "bones",
+    "cell"
+   ],
+   "changes_with": {
+    "time": "small runner to giant, then gone",
+    "scale": "skeleton to bone",
+    "complexity": "two legs to herds"
+   },
+   "hand": "bring one back to its own time",
+   "teaches": [
+    "evolution",
+    "deeptime"
+   ],
+   "data": "skeleton proportions; open bone scans still to find",
+   "sources": [
+    {
+     "cite": "Where did dinosaurs come from?, Natural History Museum",
+     "url": "https://nhm.ac.uk/discover/where-did-dinosaurs-come-from.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": "dinosaur",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "jellyfish",
+   "name": "A jellyfish",
+   "field": "life",
+   "kind": "thing",
+   "size_log10_m": [-2.5, 0.3],
+   "complexity": 4,
+   "life": {
+    "begin_years_ago": 600000000,
+    "end_years_ago": null,
+    "note": "The site’s sheet, and a guess. The oldest swimming jellyfish fossil is 505 million years old."
+   },
+   "inside": null,
+   "parts": [
+    "neuron",
+    "bell",
+    "arms"
+   ],
+   "changes_with": {
+    "time": "pulses",
+    "scale": "bell to stinging cell",
+    "complexity": "nerves without a brain"
+   },
+   "hand": "tap it and watch it pulse",
+   "teaches": [
+    "evolution",
+    "neuro",
+    "oceans"
+   ],
+   "data": "pulse by formula",
+   "sources": [
+    {
+     "cite": "Oldest known species of swimming jellyfish, Royal Ontario Museum",
+     "url": "https://www.rom.on.ca/news-releases/royal-ontario-museum-researchers-identify-oldest-known-species-swimming-jellyfish",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Early animal evolution and the origins of nervous systems, Budd 2015",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650121",
+     "checked": "opened"
+    }
+   ],
+   "existing": "jellyfish",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "descent-tree",
+   "name": "A tree of descent",
+   "field": "life",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 5,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "branches",
+    "shared ancestors"
+   ],
+   "changes_with": {
+    "time": "splits; most branches stop",
+    "scale": "all of it, then one twig",
+    "complexity": "one line to millions"
+   },
+   "hand": "pick two tips and find where they meet",
+   "teaches": [
+    "evolution",
+    "langchange",
+    "immunity",
+    "genetics",
+    "religion"
+   ],
+   "data": "Open Tree of Life, CC0 where no earlier terms apply; Glottolog, CC BY 4.0",
+   "sources": [
+    {
+     "cite": "Data rights, Open Tree of Life",
+     "url": "https://tree.opentreeoflife.org/about/licenses",
+     "checked": "opened"
+    },
+    {
+     "cite": "Glottolog",
+     "url": "https://glottolog.org/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "L"
+  },
+  {
+   "id": "crowd",
+   "name": "A crowd",
+   "field": "society",
+   "kind": "thing",
+   "size_log10_m": [0.5, 3],
+   "complexity": 9,
+   "life": {
+    "begin_years_ago": 300000,
+    "end_years_ago": null,
+    "note": "As old as people."
+   },
+   "inside": "city",
+   "parts": [
+    "person"
+   ],
+   "changes_with": {
+    "time": "gathers, copies, scatters",
+    "scale": "faces, then flow",
+    "complexity": "pair, group, public"
+   },
+   "hand": "change one mind and watch",
+   "teaches": [
+    "sociology",
+    "anthropology",
+    "religion",
+    "social",
+    "traits",
+    "childhood",
+    "clinical",
+    "politics"
+   ],
+   "data": "copying rule on a network",
+   "sources": [
+    {
+     "cite": "Modern humans: when, where and how did we evolve?, Natural History Museum",
+     "url": "https://nhm.ac.uk/discover/modern-humans-homo-sapiens-when-where-how-did-we-evolve.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": "crowd",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "clay-tablet",
+   "name": "A clay tablet",
+   "field": "language",
+   "kind": "thing",
+   "size_log10_m": [-1.7, -0.5],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 5200,
+    "end_years_ago": null,
+    "note": "Uruk, about 3200 to 3100 BC."
+   },
+   "inside": null,
+   "parts": [
+    "wedges",
+    "columns"
+   ],
+   "changes_with": {
+    "time": "pictures turn into signs",
+    "scale": "tablet to single wedge",
+    "complexity": "tally to story"
+   },
+   "hand": "press a mark into wet clay",
+   "teaches": [
+    "langchange",
+    "ancient",
+    "grammar",
+    "macro"
+   ],
+   "data": "Met Museum open-access images, CC0 where marked",
+   "sources": [
+    {
+     "cite": "The origins of writing, The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
+     "checked": "opened"
+    },
+    {
+     "cite": "Tokens and writing, Denise Schmandt-Besserat",
+     "url": "https://sites.utexas.edu/dsb/tokens/tokens-and-writing-the-cognitive-development/",
+     "checked": "opened"
+    },
+    {
+     "cite": "Image and data resources, The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/policies/image-resources",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "tablet",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "book",
+   "name": "A book",
+   "field": "language",
+   "kind": "thing",
+   "size_log10_m": [-1.3, 0],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 1925,
+    "end_years_ago": null,
+    "note": "Earliest Latin codex fragment, about AD 100."
+   },
+   "inside": null,
+   "parts": [
+    "pages",
+    "lines",
+    "letters"
+   ],
+   "changes_with": {
+    "time": "roll, codex, print",
+    "scale": "spine, page, letter",
+    "complexity": "list to novel"
+   },
+   "hand": "turn the page",
+   "teaches": [
+    "poetry",
+    "drama",
+    "novel",
+    "grammar",
+    "langmind",
+    "langchange",
+    "thinkers",
+    "religion",
+    "earlymodern"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "The beginnings of the codex, British Library",
+     "url": "https://www.bl.uk/stories/blogs/posts/the-beginnings-of-the-codex",
+     "checked": "opened"
+    }
+   ],
+   "existing": "book",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "syntax-tree",
+   "name": "A sentence as a tree",
+   "field": "language",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 5,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "words",
+    "phrases"
+   ],
+   "changes_with": {
+    "scale": "a phrase folds into one word",
+    "complexity": "two words to a nest of clauses"
+   },
+   "hand": "move a phrase",
+   "teaches": [
+    "grammar",
+    "languages",
+    "langmind",
+    "reason"
+   ],
+   "data": "phrase rules",
+   "sources": [
+    {
+     "cite": "Syntax, MIT 24.902",
+     "url": "https://ocw.mit.edu/courses/24-902-language-and-its-structure-ii-syntax-fall-2015/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "vocal-tract",
+   "name": "A voice",
+   "field": "language",
+   "kind": "thing",
+   "size_log10_m": [-1.2, -0.7],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 300000,
+    "end_years_ago": null,
+    "note": "A guess: as old as our species. When speech began is disputed."
+   },
+   "inside": "person",
+   "parts": [
+    "folds",
+    "tongue",
+    "lips"
+   ],
+   "changes_with": {
+    "time": "shape slides from vowel to vowel",
+    "scale": "throat to ripple of air",
+    "complexity": "cry, vowel, word"
+   },
+   "hand": "move the tongue and hear the vowel",
+   "teaches": [
+    "speech",
+    "langmind",
+    "waves",
+    "physiology"
+   ],
+   "data": "tube resonances",
+   "sources": [
+    {
+     "cite": "Voice acoustics: an introduction, UNSW",
+     "url": "https://newt.phys.unsw.edu.au/jw/voice.html",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "temple",
+   "name": "A temple",
+   "field": "history",
+   "kind": "thing",
+   "size_log10_m": [0.7, 2.1],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 11600,
+    "end_years_ago": null,
+    "note": "Göbekli Tepe, from 9600 BC. The drawing is of a Greek one, much later."
+   },
+   "inside": "city",
+   "parts": [
+    "stone",
+    "columns",
+    "roof"
+   ],
+   "changes_with": {
+    "time": "raised, used, ruined",
+    "scale": "front, column, joint",
+    "complexity": "ring of stones to vault"
+   },
+   "hand": "take away a column",
+   "teaches": [
+    "ancient",
+    "medieval",
+    "buildings",
+    "aesthetics",
+    "thinkers",
+    "ethics",
+    "polphil"
+   ],
+   "data": "statics of post and beam",
+   "sources": [
+    {
+     "cite": "Göbekli Tepe, UNESCO",
+     "url": "https://whc.unesco.org/en/list/1572/",
+     "checked": "opened"
+    }
+   ],
+   "existing": "temple",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "ship",
+   "name": "A trading ship",
+   "field": "economics",
+   "kind": "thing",
+   "size_log10_m": [1, 2.6],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 4500,
+    "end_years_ago": null,
+    "note": "Khufu’s ship, about 2500 BC, is an early large one."
+   },
+   "inside": null,
+   "parts": [
+    "hull",
+    "sail",
+    "cargo"
+   ],
+   "changes_with": {
+    "time": "oar, sail, steam, container",
+    "scale": "fleet, hull, crate",
+    "complexity": "one hold to a trade route"
+   },
+   "hand": "load it; set a course",
+   "teaches": [
+    "trade",
+    "macro",
+    "publicecon",
+    "earlymodern",
+    "ir",
+    "oceans"
+   ],
+   "data": "none yet; open voyage records to be checked",
+   "sources": [
+    {
+     "cite": "Khufu ship, about 2500 BC, The Collector",
+     "url": "https://www.thecollector.com/gallery/khufu-ship-giza/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "ship",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "coins",
+   "name": "Coins",
+   "field": "economics",
+   "kind": "thing",
+   "size_log10_m": [-2.4, -1.2],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 2650,
+    "end_years_ago": null,
+    "note": "Lydia, seventh century BC."
+   },
+   "inside": null,
+   "parts": [
+    "metal",
+    "stamp"
+   ],
+   "changes_with": {
+    "time": "passes hand to hand; wears",
+    "scale": "one coin, then a flow",
+    "complexity": "metal, promise, number"
+   },
+   "hand": "spend one and follow it",
+   "teaches": [
+    "micro",
+    "behavioural",
+    "finance",
+    "econometrics",
+    "macro"
+   ],
+   "data": "exchange model",
+   "sources": [
+    {
+     "cite": "The coins of Sardis, Archaeological Exploration of Sardis",
+     "url": "https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis",
+     "checked": "opened"
+    }
+   ],
+   "existing": "coins",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "transistor",
+   "name": "A transistor",
+   "field": "computing",
+   "kind": "thing",
+   "size_log10_m": [-8, -2],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 79,
+    "end_years_ago": null,
+    "note": "December 1947."
+   },
+   "inside": "chip",
+   "parts": [
+    "atom",
+    "gate",
+    "channel"
+   ],
+   "changes_with": {
+    "time": "opens and shuts",
+    "scale": "shrinks a millionfold",
+    "complexity": "one switch to a gate"
+   },
+   "hand": "raise the gate voltage",
+   "teaches": [
+    "devices",
+    "electronics",
+    "chips",
+    "machines"
+   ],
+   "data": "switching curve by formula",
+   "sources": [
+    {
+     "cite": "The Silicon Engine timeline, Computer History Museum",
+     "url": "https://www.computerhistory.org/siliconengine/timeline",
+     "checked": "opened"
+    },
+    {
+     "cite": "Computation Structures, MIT 6.004",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/syllabus",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "chip",
+   "name": "A chip",
+   "field": "computing",
+   "kind": "thing",
+   "size_log10_m": [-2.3, -1.3],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 68,
+    "end_years_ago": null,
+    "note": "Kilby, 1958."
+   },
+   "inside": "phone",
+   "parts": [
+    "transistor",
+    "wires",
+    "logic gates"
+   ],
+   "changes_with": {
+    "time": "gets denser",
+    "scale": "city plan, block, switch",
+    "complexity": "one circuit to billions"
+   },
+   "hand": "dive in until you reach a switch",
+   "teaches": [
+    "chips",
+    "devices",
+    "electronics",
+    "machines",
+    "logic"
+   ],
+   "data": "layout by rule",
+   "sources": [
+    {
+     "cite": "The Silicon Engine timeline, Computer History Museum",
+     "url": "https://www.computerhistory.org/siliconengine/timeline",
+     "checked": "opened"
+    },
+    {
+     "cite": "Computation Structures, MIT 6.004",
+     "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/pages/syllabus",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "chip",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "phone",
+   "name": "This page, on a phone",
+   "field": "computing",
+   "kind": "thing",
+   "size_log10_m": [-1, -0.5],
+   "complexity": 9,
+   "life": {
+    "begin_years_ago": 53,
+    "end_years_ago": null,
+    "note": "First handheld call, 1973. The drawing is of today’s kind."
+   },
+   "inside": null,
+   "parts": [
+    "chip",
+    "screen",
+    "radio"
+   ],
+   "changes_with": {
+    "time": "brick to glass",
+    "scale": "screen, board, chip",
+    "complexity": "one call to everything"
+   },
+   "hand": "open it a layer at a time",
+   "teaches": [
+    "systems",
+    "machines",
+    "learning",
+    "robots",
+    "qcomputing"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "The cellphone celebrates 50 years, Smithsonian Magazine",
+     "url": "https://www.smithsonianmag.com/innovation/from-the-brick-to-the-iphone-the-cellphone-celebrates-50-years-180981910/",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "The Silicon Engine timeline, Computer History Museum",
+     "url": "https://www.computerhistory.org/siliconengine/timeline",
+     "checked": "opened"
+    }
+   ],
+   "existing": "phone",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "search-tree",
+   "name": "A search tree",
+   "field": "computing",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "nodes",
+    "branches"
+   ],
+   "changes_with": {
+    "time": "grows, leans, is set straight",
+    "scale": "a branch folds into a number",
+    "complexity": "ten items to a billion"
+   },
+   "hand": "look something up",
+   "teaches": [
+    "algorithms",
+    "languages",
+    "systems",
+    "information",
+    "cryptography"
+   ],
+   "data": "binary search",
+   "sources": [
+    {
+     "cite": "Binary search trees, Sedgewick and Wayne",
+     "url": "https://algs4.cs.princeton.edu/32bst",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "searchTree",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "primes",
+   "name": "The primes",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "whole numbers"
+   ],
+   "changes_with": {
+    "time": "the sieve crosses out",
+    "scale": "ragged near, regular far off",
+    "complexity": "counting to deep pattern"
+   },
+   "hand": "cross out multiples",
+   "teaches": [
+    "numbers",
+    "algebra",
+    "cryptography",
+    "philmath"
+   ],
+   "data": "sieve of Eratosthenes",
+   "sources": [
+    {
+     "cite": "Group Theory, James Milne",
+     "url": "https://www.jmilne.org/math/CourseNotes/GT.pdf",
+     "checked": "opened"
+    }
+   ],
+   "existing": "primes",
+   "wave": 4,
+   "effort": "S",
+   "guess": "The source covers remainders and groups; a number theory source is still to be opened."
+  },
+  {
+   "id": "attractor",
+   "name": "A strange attractor",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "orbit",
+    "two wings"
+   ],
+   "changes_with": {
+    "time": "two close starts part",
+    "scale": "layers within layers",
+    "complexity": "point, loop, tangle"
+   },
+   "hand": "start two dots side by side",
+   "teaches": [
+    "diffeq",
+    "climate",
+    "mechanics",
+    "calculus"
+   ],
+   "data": "Lorenz equations, σ = 10, ρ = 28, β = 8/3",
+   "sources": [
+    {
+     "cite": "Lorenz system, University of Florida",
+     "url": "https://cmp.phys.ufl.edu/PHZ4710/files/unit5/Lorenz-system.html",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Differential Equations, MIT 18.03SC",
+     "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+     "checked": "opened"
+    }
+   ],
+   "existing": "attractor",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "dice",
+   "name": "Dice",
+   "field": "mathematics",
+   "kind": "thing",
+   "size_log10_m": [-2.3, -1.7],
+   "complexity": 4,
+   "life": {
+    "begin_years_ago": 12000,
+    "end_years_ago": null,
+    "note": "Reported for North America; cubes came later."
+   },
+   "inside": null,
+   "parts": [
+    "faces"
+   ],
+   "changes_with": {
+    "time": "tumbles and settles",
+    "scale": "one throw, then ten thousand",
+    "complexity": "one die to a game"
+   },
+   "hand": "throw them, then throw a thousand",
+   "teaches": [
+    "probability",
+    "statistics",
+    "games",
+    "information",
+    "behavioural"
+   ],
+   "data": "fair die by formula",
+   "sources": [
+    {
+     "cite": "The oldest known dice, Science News",
+     "url": "https://www.sciencenews.org/article/oldest-known-dice-north-america",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Introduction to Probability, Grinstead and Snell",
+     "url": "https://textbooks.aimath.org/textbooks/approved-textbooks/grinstead-snell/",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "dice",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "quantifiers",
+   "name": "For all, and there is",
+   "field": "logic",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 2,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "∀",
+    "∃"
+   ],
+   "changes_with": {
+    "complexity": "one claim, then claims in order"
+   },
+   "hand": "swap the two and see it break",
+   "teaches": [
+    "reason",
+    "logic",
+    "computability",
+    "grammar"
+   ],
+   "data": "first-order logic",
+   "sources": [
+    {
+     "cite": "The Open Logic Text",
+     "url": "https://builds.openlogicproject.org/open-logic-complete.pdf",
+     "checked": "opened"
+    }
+   ],
+   "existing": "quantifiers",
+   "wave": 3,
+   "effort": "S"
+  },
+  {
+   "id": "sets",
+   "name": "A set",
+   "field": "logic",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 1,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "members"
+   ],
+   "changes_with": {
+    "time": "builds up from nothing",
+    "complexity": "empty to infinite"
+   },
+   "hand": "put one set inside another",
+   "teaches": [
+    "sets",
+    "categories",
+    "philmath"
+   ],
+   "data": "axioms of ZFC",
+   "sources": [
+    {
+     "cite": "The Open Logic Text",
+     "url": "https://builds.openlogicproject.org/open-logic-complete.pdf",
+     "checked": "opened"
+    }
+   ],
+   "existing": "braces",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "neural-network",
+   "name": "An artificial neural network",
+   "field": "computing",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 6,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "layers",
+    "weights"
+   ],
+   "changes_with": {
+    "time": "weights shift as it learns",
+    "scale": "whole net to one unit",
+    "complexity": "one unit to billions"
+   },
+   "hand": "draw a digit and see it light up",
+   "teaches": [
+    "learning",
+    "algorithms",
+    "neuro",
+    "philmind",
+    "robots"
+   ],
+   "data": "trained in the page on drawn shapes",
+   "sources": [
+    {
+     "cite": "Linear Algebra, MIT 18.06SC",
+     "url": "https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "M",
+   "guess": "The source covers the matrices only; a machine learning source is still to be opened."
+  },
+  {
+   "id": "turing-machine",
+   "name": "A Turing machine",
+   "field": "logic",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "tape",
+    "head",
+    "rules"
+   ],
+   "changes_with": {
+    "time": "step by step along the tape",
+    "complexity": "two rules to any program"
+   },
+   "hand": "write its rules; let it run",
+   "teaches": [
+    "computability",
+    "machines",
+    "languages",
+    "philmind",
+    "logic"
+   ],
+   "data": "state table",
+   "sources": [
+    {
+     "cite": "Theory of Computation, MIT 18.404J",
+     "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+     "checked": "opened"
+    },
+    {
+     "cite": "The Open Logic Text",
+     "url": "https://builds.openlogicproject.org/open-logic-complete.pdf",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "game-table",
+   "name": "A game",
+   "field": "mathematics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "players",
+    "choices",
+    "payoffs"
+   ],
+   "changes_with": {
+    "time": "played again, trust can grow",
+    "complexity": "two choices to an auction"
+   },
+   "hand": "choose, then choose again",
+   "teaches": [
+    "games",
+    "micro",
+    "ir",
+    "politics",
+    "ethics",
+    "behavioural",
+    "behaviour"
+   ],
+   "data": "payoff matrix",
+   "sources": [
+    {
+     "cite": "Game Theory, Yale ECON 159",
+     "url": "https://oyc.yale.edu/economics/econ-159",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "market",
+   "name": "A market",
+   "field": "economics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 5,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "buyers",
+    "sellers",
+    "price"
+   ],
+   "changes_with": {
+    "time": "price hunts for its level",
+    "scale": "one bargain to a curve",
+    "complexity": "one good to many"
+   },
+   "hand": "shift demand; set a tax",
+   "teaches": [
+    "micro",
+    "publicecon",
+    "trade",
+    "macro"
+   ],
+   "data": "supply and demand curves",
+   "sources": [
+    {
+     "cite": "The Economy 2.0, CORE Econ",
+     "url": "https://books.core-econ.org/the-economy/index.html",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "lorenz-curve",
+   "name": "A curve of shares",
+   "field": "economics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "people in order",
+    "share of income"
+   ],
+   "changes_with": {
+    "time": "bows out and in over the years",
+    "scale": "village, country, world",
+    "complexity": "one number or the whole curve"
+   },
+   "hand": "pull the curve towards equal",
+   "teaches": [
+    "publicecon",
+    "trade",
+    "sociology",
+    "polphil",
+    "statistics"
+   ],
+   "data": "World Bank Poverty and Inequality Platform percentiles, CC BY 4.0",
+   "sources": [
+    {
+     "cite": "Poverty and Inequality Platform percentiles, World Bank",
+     "url": "https://datacatalog.worldbank.org/search/dataset/0063646/poverty-and-inequality-platform-pip-percentiles",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "path-sum",
+   "name": "Every path at once",
+   "field": "physics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 3,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "paths",
+    "turning arrows"
+   ],
+   "changes_with": {
+    "time": "arrows turn along each path",
+    "scale": "one path wins when things are large",
+    "complexity": "two slits to every path"
+   },
+   "hand": "bend a path; add up the arrows",
+   "teaches": [
+    "fieldtheory",
+    "quantum",
+    "mechanics",
+    "gravity"
+   ],
+   "data": "path integral",
+   "sources": [
+    {
+     "cite": "Quantum Field Theory, David Tong",
+     "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "histories",
+   "wave": 5,
+   "effort": "M"
+  },
+  {
+   "id": "laws-cube",
+   "name": "The laws, on a cube",
+   "field": "physics",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 4,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "three constants",
+    "eight theories"
+   ],
+   "changes_with": {
+    "complexity": "plain mechanics to quantum gravity"
+   },
+   "hand": "turn a constant on",
+   "teaches": [
+    "mechanics",
+    "quantum",
+    "relativity",
+    "gravity",
+    "fieldtheory",
+    "philsci"
+   ],
+   "data": "the constants c, ħ and G",
+   "sources": [
+    {
+     "cite": "Lectures on Theoretical Physics, David Tong",
+     "url": "https://www.damtp.cam.ac.uk/user/tong/teaching.html",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "cube",
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "hand-axe",
+   "name": "A hand axe",
+   "field": "history",
+   "kind": "thing",
+   "size_log10_m": [-1.1, -0.5],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 1760000,
+    "end_years_ago": null,
+    "note": "Kokiselei, Kenya."
+   },
+   "inside": null,
+   "parts": [
+    "one worked stone",
+    "flake scars"
+   ],
+   "changes_with": {
+    "time": "struck, flake by flake",
+    "scale": "outline to scar",
+    "complexity": "broken edge to balanced form"
+   },
+   "hand": "strike a flake",
+   "teaches": [
+    "archaeology",
+    "prehistory",
+    "anthropology"
+   ],
+   "data": "none; open scans still to find",
+   "sources": [
+    {
+     "cite": "Humans shaped stone axes 1.8 million years ago, Rutgers",
+     "url": "https://www.rutgers.edu/news/humans-shaped-stone-axes-18-million-years-ago-study-says",
+     "checked": "opened"
+    }
+   ],
+   "existing": "handAxe",
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "handprint",
+   "name": "A hand on a cave wall",
+   "field": "arts",
+   "kind": "thing",
+   "size_log10_m": [-1, -0.6],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 67800,
+    "end_years_ago": null,
+    "note": "Sulawesi, at least this old."
+   },
+   "inside": null,
+   "parts": [
+    "pigment",
+    "rock"
+   ],
+   "changes_with": {
+    "time": "breath by breath, then fades",
+    "scale": "hand to grain of pigment",
+    "complexity": "mark to picture"
+   },
+   "hand": "hold your hand to it",
+   "teaches": [
+    "painting",
+    "prehistory",
+    "anthropology",
+    "aesthetics"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "Oldest cave art ever found, Scientific American",
+     "url": "https://www.scientificamerican.com/article/oldest-cave-art-ever-found-discovered-in-indonesia/",
+     "checked": "opened"
+    }
+   ],
+   "existing": "handprint",
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "painting",
+   "name": "A painting",
+   "field": "arts",
+   "kind": "thing",
+   "size_log10_m": [-1, 1],
+   "complexity": 8,
+   "life": {
+    "begin_years_ago": 51200,
+    "end_years_ago": null,
+    "note": "Oldest dated picture of a thing."
+   },
+   "inside": null,
+   "parts": [
+    "ground",
+    "paint",
+    "frame"
+   ],
+   "changes_with": {
+    "time": "sketch, layers, varnish",
+    "scale": "scene to brush mark",
+    "complexity": "outline, depth, abstraction"
+   },
+   "hand": "peel back a layer",
+   "teaches": [
+    "painting",
+    "film",
+    "aesthetics"
+   ],
+   "data": "Met Museum open-access images, CC0 where marked",
+   "sources": [
+    {
+     "cite": "Narrative cave art in Indonesia by 51,200 years ago",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/38961284/",
+     "checked": "seen in search results"
+    },
+    {
+     "cite": "Image and data resources, The Metropolitan Museum of Art",
+     "url": "https://www.metmuseum.org/policies/image-resources",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": "painting",
+   "wave": 4,
+   "effort": "M"
+  },
+  {
+   "id": "lyre",
+   "name": "A lyre",
+   "field": "arts",
+   "kind": "thing",
+   "size_log10_m": [-0.4, 0.02],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 4600,
+    "end_years_ago": null,
+    "note": "Ur, about 2600 BC."
+   },
+   "inside": null,
+   "parts": [
+    "vibrating-string",
+    "sound box",
+    "arms"
+   ],
+   "changes_with": {
+    "time": "plucked, then rings down",
+    "scale": "frame to string",
+    "complexity": "few strings to a scale"
+   },
+   "hand": "tune it by ratios",
+   "teaches": [
+    "musichistory",
+    "harmony",
+    "ancient",
+    "waves"
+   ],
+   "data": "string formula, shared with the violin",
+   "sources": [
+    {
+     "cite": "Silver lyre from Ur, British Museum",
+     "url": "https://www.britishmuseum.org/collection/object/W_1929-1017-2",
+     "checked": "opened"
+    }
+   ],
+   "existing": "lyre",
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "tokens",
+   "name": "Tokens for counting",
+   "field": "mathematics",
+   "kind": "thing",
+   "size_log10_m": [-2, -1.3],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 9500,
+    "end_years_ago": null,
+    "note": "Clay tokens from about 7500 BC."
+   },
+   "inside": null,
+   "parts": [
+    "cones",
+    "balls"
+   ],
+   "changes_with": {
+    "time": "loose, sealed in clay, then pressed as signs",
+    "complexity": "one for one, then numerals"
+   },
+   "hand": "match tokens to sheep",
+   "teaches": [
+    "numbers",
+    "prehistory",
+    "philmath",
+    "langchange"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "Tokens and writing, Denise Schmandt-Besserat",
+     "url": "https://sites.utexas.edu/dsb/tokens/tokens-and-writing-the-cognitive-development/",
+     "checked": "opened"
+    }
+   ],
+   "existing": "tokens",
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "dolmen",
+   "name": "A tomb of stones",
+   "field": "history",
+   "kind": "thing",
+   "size_log10_m": [0.3, 1.3],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 6500,
+    "end_years_ago": null,
+    "note": "North-west France, fifth millennium BC."
+   },
+   "inside": null,
+   "parts": [
+    "stone",
+    "capstone"
+   ],
+   "changes_with": {
+    "time": "raised, covered, laid bare",
+    "scale": "mound to joint",
+    "complexity": "one chamber to passages"
+   },
+   "hand": "lever up the capstone",
+   "teaches": [
+    "prehistory",
+    "archaeology",
+    "buildings",
+    "religion"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "Radiocarbon dates for megaliths in Europe, Schulz Paulsson 2019",
+     "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6397522/",
+     "checked": "opened"
+    }
+   ],
+   "existing": "dolmen",
+   "wave": 4,
+   "effort": "S"
+  },
+  {
+   "id": "boat",
+   "name": "A river boat",
+   "field": "economics",
+   "kind": "thing",
+   "size_log10_m": [0.4, 1.1],
+   "complexity": 7,
+   "life": {
+    "begin_years_ago": 10000,
+    "end_years_ago": null,
+    "note": "Pesse canoe, about 8000 BC."
+   },
+   "inside": null,
+   "parts": [
+    "hull",
+    "paddle"
+   ],
+   "changes_with": {
+    "time": "log, reed, plank",
+    "complexity": "one paddler to a crew"
+   },
+   "hand": "load it until it sinks",
+   "teaches": [
+    "trade",
+    "prehistory",
+    "ancient",
+    "fluids"
+   ],
+   "data": "buoyancy",
+   "sources": [
+    {
+     "cite": "Pesse canoe, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Pesse_canoe",
+     "checked": "opened"
+    }
+   ],
+   "existing": "boat",
+   "wave": 5,
+   "effort": "S"
+  },
+  {
+   "id": "town",
+   "name": "A walled town",
+   "field": "society",
+   "kind": "thing",
+   "size_log10_m": [2, 3.2],
+   "complexity": 9,
+   "life": {
+    "begin_years_ago": 9500,
+    "end_years_ago": null,
+    "note": "Çatalhöyük, from about 7500 BC. The site shows it at 6,000 years."
+   },
+   "inside": "earth",
+   "parts": [
+    "person",
+    "houses",
+    "wall"
+   ],
+   "changes_with": {
+    "time": "house on house, layer on layer",
+    "scale": "mound, lane, hearth",
+    "complexity": "kin to offices"
+   },
+   "hand": "dig down a level",
+   "teaches": [
+    "cities",
+    "archaeology",
+    "prehistory",
+    "politics"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "Çatalhöyük, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
+     "checked": "opened"
+    }
+   ],
+   "existing": "town",
+   "wave": 5,
+   "effort": "M"
+  },
+  {
+   "id": "law-code",
+   "name": "Written law",
+   "field": "society",
+   "kind": "thing",
+   "size_log10_m": [-1, 0.4],
+   "complexity": 9,
+   "life": {
+    "begin_years_ago": 4070,
+    "end_years_ago": null,
+    "note": "Ur-Nammu, about 2100 to 2050 BC."
+   },
+   "inside": null,
+   "parts": [
+    "clauses",
+    "signs"
+   ],
+   "changes_with": {
+    "time": "tablet, stone, statute book",
+    "scale": "monument to single clause",
+    "complexity": "if this then that, to rights"
+   },
+   "hand": "try a case against it",
+   "teaches": [
+    "publiclaw",
+    "privatelaw",
+    "politics",
+    "ancient",
+    "polphil",
+    "ethics"
+   ],
+   "data": "none",
+   "sources": [
+    {
+     "cite": "Code of Ur-Nammu, World History Encyclopedia",
+     "url": "https://www.worldhistory.org/Code_of_Ur-Nammu/",
+     "checked": "opened"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "M"
+  },
+  {
+   "id": "carbon-cycle",
+   "name": "The carbon cycle",
+   "field": "earth",
+   "kind": "process",
+   "size_log10_m": [-9, 7.1],
+   "complexity": 6,
+   "life": {
+    "begin_years_ago": 3800000000,
+    "end_years_ago": null,
+    "note": "A guess: the living half begins with life."
+   },
+   "inside": "earth",
+   "parts": [
+    "air",
+    "sea",
+    "rock",
+    "life"
+   ],
+   "changes_with": {
+    "time": "a breath a year, and a rise",
+    "scale": "leaf to globe",
+    "complexity": "rock and sea, then life, then us"
+   },
+   "hand": "burn some; plant some",
+   "teaches": [
+    "climate",
+    "oceans",
+    "ecology",
+    "publicecon",
+    "biochem"
+   ],
+   "data": "NOAA Mauna Loa CO₂ record, terms to confirm",
+   "sources": [
+    {
+     "cite": "Trends in CO2, NOAA Global Monitoring Laboratory",
+     "url": "https://gml.noaa.gov/ccgg/trends/data.html",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "M"
+  },
+  {
+   "id": "cave",
+   "name": "Plato’s cave",
+   "field": "philosophy",
+   "kind": "abstract",
+   "size_log10_m": null,
+   "complexity": 6,
+   "life": null,
+   "inside": null,
+   "parts": [
+    "fire",
+    "shadows",
+    "way out"
+   ],
+   "changes_with": {
+    "time": "one prisoner turns round",
+    "complexity": "shadow, thing, idea"
+   },
+   "hand": "turn round",
+   "teaches": [
+    "metaphysics",
+    "thinkers",
+    "philsci",
+    "polphil",
+    "ethics"
+   ],
+   "data": "drawn from the Republic",
+   "sources": [
+    {
+     "cite": "The Allegory of the Cave, University of Notre Dame",
+     "url": "https://philolibrary.crc.nd.edu/?p=5630",
+     "checked": "seen in search results"
+    }
+   ],
+   "existing": null,
+   "wave": 5,
+   "effort": "S"
+  }
+ ]
+}
