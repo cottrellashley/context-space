@@ -7,6 +7,12 @@ const BUDGET = 7;
 const REST = 1 / 30;
 
 /**
+ * How the page goes on. `free` is as it is in front of the reader. While it is `calm` nothing on it moves by itself, but what
+ * is still missing is drawn. While it is `halted` nothing is.
+ */
+type Going = 'free' | 'calm' | 'halted';
+
+/**
  * Many small living drawings on one page, with one clock. Only those near the screen are drawn, and of those only the ones
  * that would look different, so a page of sixty costs about as much as the handful that are moving.
  */
@@ -23,7 +29,7 @@ export class Press {
   #seconds = 0;
   #frame = 0;
   #last = 0;
-  #running = false;
+  #going: Going = 'halted';
   #touched = false;
   /** Something has changed besides the seconds. */
   #called = true;
@@ -42,7 +48,7 @@ export class Press {
           if (isIntersecting) {
             this.#near.add(figure);
             figure.come();
-          } else {
+          } else if (this.#going === 'free') {
             this.#near.delete(figure);
             figure.rest();
           }
@@ -100,14 +106,26 @@ export class Press {
     this.wake();
   }
 
+  /** The page is in front of the reader. */
   run(): void {
-    this.#running = true;
+    this.#going = 'free';
+    // what has left the screen since it was last so has not been put away, and is looked for now
+    for (const element of this.#of.keys()) {
+      this.#sight.unobserve(element);
+      this.#sight.observe(element);
+    }
     this.wake();
   }
 
-  /** Nothing is drawn while another page is in front. */
+  /** The page goes by as a whole, on the way in to a drawing or out of one. What has gone off the screen by that is kept. */
+  calm(): void {
+    this.#going = 'calm';
+    this.wake();
+  }
+
+  /** Another page is in front. */
   halt(): void {
-    this.#running = false;
+    this.#going = 'halted';
     cancelAnimationFrame(this.#frame);
     this.#frame = 0;
     this.#last = 0;
@@ -132,11 +150,17 @@ export class Press {
   }
 
   #ask(): void {
-    if (this.#running && !this.#frame) this.#frame = requestAnimationFrame((time) => this.#turn(time));
+    if (this.#going !== 'halted' && !this.#frame)
+      this.#frame = requestAnimationFrame((time) => this.#turn(time));
   }
 
   #turn(time: number): void {
     this.#frame = 0;
+    if (this.#going === 'calm') {
+      this.#last = 0;
+      if (this.#print(BUDGET, new Set())) this.wake();
+      return;
+    }
     // after a wait the seconds go on from where they were, and do not catch up
     const dt = this.#last ? Math.min((time - this.#last) / 1000, 0.1) : 0;
     if (!this.#called && !this.#touched && !this.clock.moving && this.#last && dt < REST - 0.004) {

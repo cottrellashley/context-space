@@ -123,7 +123,7 @@ export class Workbench {
     if (!page) return;
     this.#root.classList.remove('within');
     this.shelf.reveal(page.id);
-    this.shelf.press.run();
+    this.shelf.press.calm();
     this.shelf.press.proof();
     const spot = this.shelf.spotOf(page.id);
     const done = (): void => {
@@ -167,6 +167,8 @@ export class Workbench {
       this.#front(page);
     } else {
       const { seconds } = this.shelf.press.now;
+      // the library holds still while it goes by, so that all the time there is goes into the one drawing that is looked at
+      this.shelf.press.calm();
       page.open({ px: spot.px, seconds, hand: this.shelf.handOf(address.id) });
       this.shelf.hide(address.id, true);
       this.#passage = new Passage(this.shelf, page, this.line);
