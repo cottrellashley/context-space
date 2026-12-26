@@ -9,9 +9,11 @@ import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import type { Span as Watch } from './pace.ts';
 import { EDGE, LAND } from './shaders.ts';
+import type { Lens } from './universe.ts';
 import type { Answer, Ask, Label } from './worker.ts';
 
-export type Lens = 'all' | 'land' | 'nations';
+export type { Lens };
+
 const files = import.meta.glob<string>('../../../packages/assets/src/history/data/borders-*.json', {
   query: '?url',
   import: 'default',

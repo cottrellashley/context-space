@@ -101,3 +101,24 @@ simulation. The Sun follows Schröder and Smith (2008), Betelgeuse Joyce and oth
 
 **An explosion** can not be approached by the same rule as an age: it lasts a moment, so its stretch says how quickly time may
 come in to it.
+
+## One state, and everything else is an asset
+
+`apps/universe/src/universe.ts` holds the state: what is held, how far off the eye is, the date and the lens. A thing
+says where in that space it is found, with a `Fit`: held with what, from how near to how far off, from when until when,
+and through which lens. What it leaves out does not matter. Names, the words at the head of the page and the states of
+history all use this one form, and the ways into the world of the mind will too (`mind` on an asset, `doors` on the
+universe). Nothing is placed on the page by hand.
+
+To add something on the ground of a planet, add one entry to `apps/universe/src/things.json`. It then has a name that
+comes and goes with the date, can be touched and gone to, and slows time down if its date is recent. Mars was added
+this way: three old places and three landings. To add something new that can be held, give it a place in `places.ts`, a
+line in `assets.ts` and its words in `tellings.ts`, and a look if it has a new one.
+
+Two kinds of thing still bring their own rules, because there are thousands of them: the states and the records. They
+come in as guests (`guest.ts`), and say with the same `Fit` when they should be asked.
+
+Whatever stands beside the universe reads the state, is told of changes with `watch`, and says in `room` how much of
+the page it covers, so that the held thing stays in the middle of what is left.
+
+Not true to life: the small craters on Mars, and the changes on it over time, which were set by eye.
