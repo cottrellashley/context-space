@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1435,
     url: 'http://employees.oneonta.edu/farberas/arth/arth213/alberti_on_painting.html',
   },
+  'apple-2017': {
+    title: 'The future is here: iPhone X',
+    by: 'Apple',
+    year: 2017,
+    url: 'https://www.apple.com/uk/newsroom/2017/09/the-future-is-here-iphone-x/',
+  },
   'apple-2024': {
     title: 'iPhone 16, technical specifications',
     by: 'Apple',
@@ -77,6 +83,18 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Charlotte Connelly, Science Museum',
     year: 2014,
     url: 'https://blog.sciencemuseum.org.uk/simon-says-be-smart',
+  },
+  'cooper-hewitt-iphone-2026': {
+    title: 'iPhone Model 2G, 2007',
+    by: 'Cooper Hewitt, Smithsonian Design Museum',
+    year: 2026,
+    url: 'https://si.edu/es/object/iphone-model-2g%3Achndm_2009-29-1',
+  },
+  'cooper-hewitt-simon-2026': {
+    title: 'Simon personal communicator, 1993',
+    by: 'Cooper Hewitt, Smithsonian Design Museum',
+    year: 2026,
+    url: 'https://si.edu/es/object/simon%3Achndm_1996-23-1-a_d',
   },
   'empire-state-building-2026': {
     title: 'Empire State Building, facts and figures',

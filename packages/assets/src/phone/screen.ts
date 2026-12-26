@@ -37,10 +37,28 @@ function many(seconds: number): number {
   return THINGS.length * (1 - gone);
 }
 
-/** Draw as much of the screen as has come, from its foot up. */
-export function drawScreen(pen: Pen, seconds: number, presence: number): void {
-  const highest = SHEET.top - BEHIND.many * BEHIND.up;
-  built(pen, presence, () => chart(pen, many(seconds)), highest - 0.01, SHEET.foot + 0.01);
+/** The highest that the chart reaches, which is the edge of the last sheet, and how wide and how tall it is. */
+const HIGHEST = SHEET.top - BEHIND.many * BEHIND.up;
+const [WIDE, TALL] = [SHEET.right - SHEET.left, SHEET.foot - HIGHEST];
+/** It is drawn to stand on a screen as tall as this, a little below the middle of it. */
+const SCREEN = 0.952;
+
+/** Draw as much of the screen as is lit, from its foot up. On a small screen the chart is small. */
+export function drawScreen(
+  pen: Pen,
+  glass: { readonly x: number; readonly y: number; readonly width: number; readonly height: number },
+  seconds: number,
+  lit: number,
+): void {
+  const size = Math.min(1, glass.width / (1.24 * WIDE), glass.height / (1.1 * TALL));
+  // where there is less room above and below it, it stands less far from the middle
+  const low = ((SHEET.foot + HIGHEST) / 2) * ((glass.height - size * TALL) / (SCREEN - TALL));
+  const place = {
+    x: glass.x + glass.width / 2,
+    y: glass.y + glass.height / 2 + low - (size * (SHEET.foot + HIGHEST)) / 2,
+    size,
+  };
+  pen.at(place, () => built(pen, lit, () => chart(pen, many(seconds)), HIGHEST - 0.01, SHEET.foot + 0.01));
 }
 
 function chart(pen: Pen, come: number): void {
