@@ -160,7 +160,9 @@ export class Universe {
     const journey = journeyIn(goal);
     // a reader can take back what they opened, closed or went to, and not each turn of the ball
     const left =
-      step && ('page' in goal || 'picked' in goal || 'mind' in goal || goal.object) ? this.address : undefined;
+      step && ('page' in goal || 'picked' in goal || 'mind' in goal || goal.object)
+        ? this.address
+        : undefined;
     if (!journey || !this.#carry) this.#set(goal);
     else {
       const { object, across, year, at, running, ...rest } = goal;
@@ -197,8 +199,8 @@ export class Universe {
       this.#go({ ...nothing, picked: id, ...goal }, step);
       return;
     }
-    const lives = s.year > a.from && s.year < a.to;
-    const stays = lives && (a.goes || this.seen.some((o) => o.id === id && o.strength >= CLEAR));
+    const stays =
+      this.#placed(a, s.year) && (a.goes || this.seen.some((o) => o.id === id && o.strength >= CLEAR));
     const year = goal.year ?? (stays ? s.year : a.arrive.year);
     // an idea is reached through somebody who held it
     const by = a.arrive.at ?? this.#loose.find((l) => l.asset === a)?.holders?.(year)[0];
@@ -224,6 +226,18 @@ export class Universe {
   #holding(id: string | undefined): string | undefined {
     if (id === undefined || this.objects[id]) return id;
     return this.#holding(this.asset(id)?.on);
+  }
+  /** Whether it is there at a date, and somebody knows where. */
+  #placed(a: Asset, year: number): boolean {
+    if (year < a.from || year > a.to) return false;
+    const l = this.#loose.find((o) => o.asset === a);
+    if (l) return !l.where || !!l.where(year);
+    return (
+      a.on === undefined ||
+      this.finder(a.on)
+        .marks(a.id)
+        .some((m) => year >= m.from && year <= m.to)
+    );
   }
   #lives(id: string, year: number): boolean {
     const a = this.asset(id);
@@ -283,14 +297,10 @@ export class Universe {
     this.#carry = by;
   }
   /**
-   * Says where the eye is now, and what the reader has left behind on the way. It is called in every frame, and `going` is
-   * true for as long as a journey lasts.
+   * Says where the eye is now, and anything else that came about without a step of the reader's. It is called in every
+   * frame, and `going` is true for as long as a journey lasts.
    */
-  moved(
-    now: Pick<Goal, 'object' | 'across' | 'year' | 'at' | 'running' | 'picked' | 'track'>,
-    sight?: Sight,
-    going = false,
-  ): void {
+  moved(now: Goal, sight?: Sight, going = false): void {
     if (sight) this.#sight = sight;
     if (!going) this.#bound = undefined;
     this.#set(now);
