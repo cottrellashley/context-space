@@ -110,6 +110,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2013,
     url: 'https://ui.adsabs.harvard.edu/abs/2013Sci...339..684R/abstract',
   },
+  'roser-2021': {
+    title: 'Human Height',
+    by: 'Max Roser, Cameron Appel and Hannah Ritchie, for Our World in Data',
+    year: 2021,
+    url: 'https://ourworldindata.org/human-height',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
