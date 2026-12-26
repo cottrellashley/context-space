@@ -20,6 +20,7 @@ export const OUTLINE = pairs([
 /** Where it is in its own shade: the lower side of its neck, and all that is under it. */
 export const THROAT = pairs([
   -0.74, -0.4, -0.68, -0.28, -0.61, -0.165, -0.53, -0.05, -0.43, 0.035, -0.33, 0.09, -0.33, 0.3, -0.9, 0.3,
+  -0.9, -0.34,
 ]);
 export const UNDERSIDE = pairs([
   -0.2, 0.12, 0.06, 0.145, 0.25, 0.125, 0.42, 0.08, 1.4, 0.115, 1.4, 0.4, -0.2, 0.4,
