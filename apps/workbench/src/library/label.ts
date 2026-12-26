@@ -51,4 +51,9 @@ export class Label {
     this.element.style.width = `${width}px`;
     this.element.style.left = `${Math.round((room - width) / 2)}px`;
   }
+
+  /** Show so many hundredths of it, from its first letter on. */
+  show(much: number): void {
+    this.element.style.clipPath = much === 100 ? '' : `inset(-4px ${100 - much}% -4px 0)`;
+  }
 }

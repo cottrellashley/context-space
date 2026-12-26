@@ -29,7 +29,7 @@ interface Item {
   readonly label: Label;
   /** How wide the room is that it has been given, in pixels. */
   room: number;
-  /** How much of the name is there, so that it is only changed when it has changed. */
+  /** How much of the name is there, in hundredths, or GONE. It is kept so that a name is only changed when it has to be. */
   much: number;
 }
 
@@ -49,6 +49,8 @@ const UNDER = { narrow: 50, wide: 58 };
 const SECOND = 18;
 /** The tallest a drawing is, however few there are. */
 const TALLEST = 156;
+/** Neither the name nor anything of the drawing is there. */
+const GONE = -1;
 
 /**
  * Every asset there is, on one page and with one clock. Each keeps its place whatever the moment is. What was not there
@@ -84,7 +86,7 @@ export class LibraryPage {
           onOpen(id);
         };
         const link = make('a', { href: `#${id}`, on: { click: open } }, figure.canvas, label.element);
-        return [id, { facts, figure, element: make('li', {}, link), link, label, room: 0, much: -1 }];
+        return [id, { facts, figure, element: make('li', {}, link), link, label, room: 0, much: Number.NaN }];
       }),
     );
     this.#orders = ORDERS.map((order) =>
@@ -268,11 +270,11 @@ export class LibraryPage {
     for (const item of this.#items.values()) {
       const presence = presenceOf(item.facts.place.life, ago, pace);
       // the name is set letter by letter once there is something to be named
-      const much = Math.round(ease(presence, 0.3, 0.95) * 100);
+      const much = presence === 0 ? GONE : Math.round(ease(presence, 0.3, 0.95) * 100);
       if (much === item.much) continue;
       item.much = much;
-      item.label.element.style.clipPath = much === 100 ? '' : `inset(-4px ${100 - much}% -4px 0)`;
-      item.element.classList.toggle('missing', presence === 0);
+      item.label.show(Math.max(much, 0));
+      item.element.classList.toggle('missing', much === GONE);
     }
   }
 }
