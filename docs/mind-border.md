@@ -1,93 +1,68 @@
-# The border to the world of the mind
+# The border between the universe and the mind
 
-A design on paper for one part of the universe model. Nothing here is built. The pictures are the real model at the kite, June 1752, with the border drawn over it by hand.
+The whole universe is at one end of one shape. The world of the mind is at the other. An eye is between them. This replaces the earlier plan, a line drawn round one person.
 
-## In short
+Nothing here is built. The pictures are the real model with the shape drawn over it by hand. The universe in them is the model's own.
 
-When you hold a person, an event or a work that carries an idea, a broken line appears round it. Zoom in past it and you are among the ideas. Zoom out and you are back on the Earth, at the same date. At any other time there is no border.
+The form comes from a drawing by the physicist John Wheeler, a letter U that ends in an eye looking back at its own beginning. He used it to ask whether those who look at the universe have a part in making it. [Physicists disagree about that](https://discovermagazine.com/the-sciences/does-the-universe-exist-if-were-not-looking), and the site does not take a side. Our drawing is our own.
 
-![The border round Franklin in Philadelphia, June 1752](images/mind-border-edge.png)
+## The two ways to draw it
 
-## When it is there
+### The universe in a cone
 
-No list of places is kept. The border follows from the records, so a new record brings its own. All of these must be true:
+![The universe held at one end, an eye, and the mind at the other end](images/two-worlds-cone.png)
 
-1. The Earth is held, and something on it is selected.
-2. At this date, that thing is recorded as holding an idea, with a source. An event counts when somebody or something in it does.
-3. The view is close. The line begins to show when the page is about 3,000 km wide and is plain at 1,000 km.
-4. The lens is one that shows people or ideas. With land or nations alone there is no border.
+The universe, as it is at the date you are at, sits whole in one end. That end narrows to the eye. Its lines gather, enter the pupil, and open out behind it as the mind.
 
-The widths are a first guess, to be set by eye in the model.
+The shape is a place and not a date. Go back in time and the universe inside it shrinks, as it does in the model now. The line of time at the foot of the page works as before.
 
-## The first ones
+### The shape as time
 
-| Selected | Date | The idea | What it tests |
-| --- | --- | --- | --- |
-| Franklin, Philadelphia | from 25 May 1747 | Electricity is one fluid that rubbing moves and does not make, and points draw it off ([letter to Collinson](https://founders.archives.gov/documents/Franklin/01-03-02-0059)) | A border that is absent, then appears in a life |
-| Franklin, Philadelphia | from 29 April 1749 | Lightning is electricity ([letter to Mitchell](https://founders.archives.gov/documents/Franklin/01-03-02-0149)) | A second idea joins the first |
-| *Experiments and Observations*, London | from April 1751 | The same ideas, in print ([the book](https://founders.archives.gov/documents/Franklin/01-04-02-0039)) | A holder that is not a person |
-| Dalibard, Marly-la-Ville | 10 May 1752 | Lightning is electricity ([Dalibard](https://en.wikipedia.org/wiki/Thomas-Fran%C3%A7ois_Dalibard)) | Going in by one person and out by another |
-| Cook, Tahiti | 3 June 1769 | Timing Venus across the Sun from far apart gives the Sun's distance ([the transit](https://en.wikipedia.org/wiki/1769_transit_of_Venus_observed_from_Tahiti)) | An idea about the sky, held on the Earth |
-| A drawing, Blombos Cave | about 73,000 years ago | Not known ([the find](https://pubmed.ncbi.nlm.nih.gov/30209394/)) | A mind was here, and what it held is lost |
+![The Big Bang at the thin end, today at the eye](images/two-worlds-time.png)
 
-The kite is the best first test, because it has a side page too. The records say Franklin is there and holds the idea.
+The thin end is the Big Bang and the eye is now. The universe widens on the way. The eye looks across the gap at the beginning, as in Wheeler's drawing. The early part is stretched so that it can be seen.
 
-These have no border: the Earth 240 million years ago, a nation, or a person with no recorded idea. The last is a gap in the records and not in the person. Deborah Franklin stands beside her husband in the picture and has none. The page should never suggest that she had no ideas.
+This tells the better story in one look. It has two costs. It is a second line of time beside the one at the foot of the page, and at any date before today the reader is in the middle of the shape and not at the end with the eye.
 
-## What you see at the edge
+**The first is the one to build**, because it holds the whole universe at every date. The second could be a picture on the page about Wheeler.
 
-- One fine broken line in violet, round the selected thing. It is broken because it is not an object on the ground. Its size on the page is not a distance.
-- The field lines of the mini-map run faintly inside it.
-- The name of the idea stands above the line in italic. With several, the one that matters most is named.
-- It fades in and never pulses. Names of towns under the idea's name give way.
+## Finding it and going through
 
-## Crossing
+1. Zoom out until the universe is a ball with empty page round it. The model already does this.
+2. Go on, and the shape closes round the ball. Then the eye comes into view, and the mind.
+3. Touch the eye or the mind, or zoom in on either. You follow the lines through the pupil.
+4. To return, zoom out of the mind. You come to the same shape from the other side, and go back through the same eye.
 
-Zoom in, touch the line, or press Enter when it has the focus. The line opens until it nearly fills the view.
+![Passing through the pupil](images/two-worlds-through.png)
 
-![Inside, with the Earth still showing round the rim](images/mind-border-inside.png)
+Both worlds therefore have the same outside. The date does not change on the way, and time waits. What was held in the universe is still held when you return.
 
-| | On the Earth | Inside |
-| --- | --- | --- |
-| Scale | Metres | How much you take in: one idea close up, all that this holder is recorded as holding further out |
-| Time | The date | The same date. It waits while you cross, and the line of time still works |
-| Selected | The person, event or work | The same, until you touch an idea |
-| Mini-map | Planets and so on | Ideas |
+## The mind's end
 
-The Earth stays in sight round the rim, so you always know where you are and by whom you came in.
+It has no far edge. Its outline fades, because nobody knows where it stops. Near the eye is what comes from the senses. Further on are mathematics, philosophy, art and the rest, placed by the links between them. The three names in the picture only show where names would go.
 
-Ideas are placed by recorded links only. A full line means one rests on the other and a source says so. The links in the picture are an example and are not in the records yet. If there are no links, there are only names, and no closeness is made up.
+## One person as a small eye
 
-If you move time, ideas come and go as the holder takes them up. If you move past the holder's life, you are returned to the Earth.
+![A small eye at Franklin, 1752](images/two-worlds-person.png)
 
-## Coming back
+Franklin can still be a way in. At a date when somebody is recorded as holding an idea, a small copy of the same eye opens where they are. It leads to the same mind, and arrives at that idea. So there is one kind of border, met at two sizes.
 
-**The way you came.** Zoom out, touch the rim or press Escape. The Earth is at the scale and place where you left it. The date is the one you now have.
+You can go in by one person and come out by another who held the same idea, such as Dalibard at Marly in May 1752. The records decide who has an eye. Nobody without one should be taken to have had no ideas, only none that are recorded.
 
-**By somebody else.** Touch an idea and its other holders are listed with their dates. Choose Dalibard and you come out at Marly. If he did not hold it at this date, time moves to when he did, and the page says so. Franklin never went to Marly for the test. The book carried the idea there, so the way out can show that too.
+## On a phone
 
-This second way is why the border is useful. It joins places and years that the globe keeps apart.
+![The shape on a phone](images/two-worlds-phone.png)
 
-## Sharing the screen
+It stands upright between the heading and the mini-map. Both ends are large enough to touch. A side page covers it while open.
 
-This has been worked out with the thread that makes the side pages.
+## What it needs
 
-- **On a desk** the page has the right edge. The border needs no edge, and is centred in what the page leaves free.
-- **On a phone** the page has the lower half, so the border shows only when the page is closed or small.
-- A page on something with a border ends in one line that offers the way across. It does the same as zooming in.
-- The page stays open as you cross, turns to the idea's page if there is one, and turns back when you return.
-
-![The border on a phone, with no page open](images/mind-border-phone.png)
-
-## What it needs from the rest
-
-- **From the state:** which idea the reader is inside and by which holder, so that an address and the way back can restore it. Also how much room a page has taken.
-- **From the records:** the ideas held by one asset at one date, and a link for "rests on" with its own source. Both now exist in the records branch. Still to come are a link for "against" and a way to say that what was held is not known.
-- **From the zoom:** the border takes over the zoom from about 300 km wide, but only when it is there. Without a border the Earth goes on as now. When the Earth has closer detail, such as a street, the crossing moves below it.
+- **From the universe model:** room to zoom out past the ball, and the shape drawn as one solid that can turn a little.
+- **From the state:** which world the reader is in, and by which eye they came.
+- **From the visual direction:** the eye as a piece of its own, in the same hatching as the globes.
 
 ## What is not settled
 
-- Zooming in means both "nearer to the ground" and "into the mind". If that confuses, the crossing should be by touch alone.
-- A holder with one idea gives a thin inside. Most will have one at first.
-- Whether an idea can be held by a whole people, such as a religion or a law, and where its border would then be.
-- The border only says who is recorded as holding what. It says nothing about whether mind is inside matter or matter inside mind.
+- Whether the eye is shut at dates before anybody was there to see. It would open when the first mind is recorded, and choosing that date is a claim.
+- Whether the mind has a mini-map of its own.
+- Whether the shape is a view of the world from outside, which nobody has, or only a map. The page should say that it is a drawing.
