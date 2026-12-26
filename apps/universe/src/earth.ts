@@ -64,7 +64,7 @@ for (const p of polities) {
 let felt = '';
 let watched: Watch[] = [];
 /**
- * The speeds that nations ask for, from how much changes in the part of the world that is in view: about two states a
+ * The speeds that nations ask for, from how much changes in the part of the world that is in view: about five states a
  * second come or go. `at` is the middle of the view, and `wide` how much of the world it shows, in degrees.
  */
 export function nationsPace(at: readonly [number, number], wide: number): readonly Watch[] {
@@ -95,7 +95,8 @@ export function nationsPace(at: readonly [number, number], wide: number): readon
     watched.push({
       from: 2026 - year,
       to: 2026 - year - HOLD * BIN,
-      speed: clamp((2.2 * of) / Math.max(k, 1), 7, 70),
+      // and closer to, where one border fills more of the page, more slowly
+      speed: clamp((5 * of) / Math.max(k, 1), 13, 90) * clamp(Math.sqrt(wide / 60), 0.15, 1),
     });
   }
   return watched;

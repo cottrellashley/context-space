@@ -47,3 +47,37 @@ A whole Earth cannot be simulated from its atoms upward, on any computer. What c
 - **C9, drawn or realistic.** The drawn line carries over to a ground you can stand on, on paper and on the blackboard. No realistic version was made to compare with.
 - **Time needs more than one speed.** The date, the sky and the things that fly each need a speed of their own. A single clock that is hurried for one of them breaks the others.
 - **Controls.** One finger looks round, a hold walks, a tap acts, a pinch goes through scale, and a line at the foot goes through time. These have not been tried by hand on a phone.
+
+## The second model: one universe to move through
+
+`apps/universe`, served at `/universe/`. It opens on the Earth with time running. There is one eye and one clock, and
+everything is reached by them: the other galaxies, the Milky Way, the black hole in the middle of it, the young Sun and its
+planets, and the Earth. The map of the first world opens over it, and "Take me there" moves the same eye.
+
+**The eye** looks at one place from some way off. A drag turns it and a pinch changes how far off it is. A journey only
+changes those numbers, so there is no cut anywhere, and the same code goes to the Earth and to the black hole. Each place is
+measured from the one that carries it, and only what two places do not share is added up. Ten metres on the Moon and the
+width of the galaxy can stand in the same sum.
+
+**The clock** has one rule, in `pace.ts`. Whatever is in view asks for a speed at which its own changes can be seen.
+
+- Continents ask for the speed at which a plate, going five centimetres a year, crosses the page.
+- Nations ask for about five beginnings or endings a second in the part of the world in view.
+- Planets and stars ask for a share of the time they take to go round at the distance being looked at. This gives years among
+  the planets and minutes beside the black hole, with the mass as the only difference.
+
+The slowest wish wins. Outside its own stretch of time a wish grows with the distance to it, so the clock slows down before it
+gets there. This is what settles the whole Earth being in view for both continents and nations: the date decides, because
+before 12,000 years ago there are no nations to ask. The lens can take a wish away. The line of time is that speed added up,
+so one centimetre is always the same number of seconds of watching.
+
+**What is what**
+
+| Seen | From |
+| --- | --- |
+| Continents, coasts, ice, plants, borders, farming | Data |
+| Paths of the stars round the black hole, planets, bent light | Worked out from measured numbers |
+| Where each galaxy and each star of the Milky Way is, clouds, jets, the pattern in the gas | Made up to look right |
+
+**Not yet right**: plates have no mountains or sea bed; days and nights are left out, because they pass too quickly to look at;
+the gas round the black hole is drawn thinner than it is; and nothing here has been timed on a real phone.

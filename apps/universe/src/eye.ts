@@ -65,6 +65,9 @@ export class Eye {
   spin: [number, number] = [0, 0];
   trip: Trip | undefined;
 
+  /** Further off than a place allows, when what is known of it now is too coarse to be seen from there. */
+  least = 0;
+
   static readonly FAR = 1.3e27;
 
   /** How far round a turn of the hand by one pixel goes, so that the ground stays under the finger. */
@@ -105,7 +108,7 @@ export class Eye {
   }
   zoom(by: number): void {
     if (this.trip) return;
-    this.want = clamp(this.want * by, this.place.near, Eye.FAR);
+    this.want = clamp(this.want * by, Math.max(this.least, this.place.near), Eye.FAR);
   }
   go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat } = {}): number {
     const p = places[to];
