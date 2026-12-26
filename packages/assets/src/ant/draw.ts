@@ -1,4 +1,4 @@
-import { ease, mix, type Pen, type Trace, type View } from '@hkp/engine';
+import { ease, mix, type Pen, type Sheet, type Trace, type View } from '@hkp/engine';
 import { nearer, nth } from '../_shared/coming.ts';
 import { disc, poly } from '../_shared/marks.ts';
 import { oval } from '../_shared/oval.ts';
@@ -13,18 +13,20 @@ const body: Trace = (to) => {
   for (const [y, rx, ry] of BODY) oval(0, y, rx, ry)(to);
 };
 
-/** The lines where its plates meet. They reach from side to side once it is large. */
-const plates =
+/** A line across it, where two plates meet. */
+function across(to: Sheet, y: number, wide: number, deep: number, from: number): void {
+  to.moveTo(wide * Math.cos(from), y + deep * Math.sin(from));
+  to.ellipse(0, y, wide, deep, 0, from, Math.PI - from);
+}
+/** On the hind part. They reach from side to side once it is large. */
+const rings =
   (open: number): Trace =>
   (to) => {
-    const from = mix(0.3, 0.02, open);
-    const line = (y: number, wide: number, deep: number): void => {
-      to.moveTo(wide * Math.cos(from), y + deep * Math.sin(from));
-      to.ellipse(0, y, wide, deep, 0, from, Math.PI - from);
-    };
-    for (const y of RINGS) line(y, mix(0.082, HIND[1], open), 0.03);
-    if (open > 0) for (const y of SEAMS) line(y, MIDDLE[1] * open, 0.012);
+    for (const y of RINGS) across(to, y, mix(0.082, HIND[1], open), 0.03, mix(0.3, 0.02, open));
   };
+const seams: Trace = (to) => {
+  for (const y of SEAMS) across(to, y, MIDDLE[1], 0.012, 0.02);
+};
 
 const jaws =
   (much: number): Trace =>
@@ -81,7 +83,9 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
       },
       { weight: 0.85 },
     );
-    if (hairy > 0) pen.ink(hairs(EDGE, hairy), { weight: 0.45 });
+    // what is so fine comes in faint, so that it does not start as specks
+    const hair = 0.45 * ease(hairy, 0, 0.5);
+    if (hairy > 0) pen.ink(hairs(EDGE, hairy), { weight: hair });
     if (open > 0) pen.ink((to) => walking.forEach((one) => void claws(to, one, open)), { weight: 0.7 });
     // close to, they are thicker than the line
     pen.fill((to) => {
@@ -89,14 +93,17 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
       for (const one of feeling) feeler(to, one, open);
       body(to);
     });
-    if (hairy > 0) pen.ink(hairs(LIT, hairy), { weight: 0.45, ink: paper });
+    if (hairy > 0) pen.ink(hairs(LIT, hairy), { weight: hair, ink: paper });
     if (near > 0) {
       pen.fill(jaws(near));
       pen.fill(eyes(near));
       if (open > 0) pen.fill(facets(open), paper);
       pen.ink(eyes(near), { weight: 0.6, ink: paper });
     }
-    pen.within(body, () => pen.ink(plates(open), { weight: 0.6, ink: paper }));
+    pen.within(body, () => {
+      pen.ink(rings(open), { weight: 0.6, ink: paper });
+      if (open > 0) pen.ink(seams, { weight: 0.6 * ease(open, 0, 0.6), ink: paper });
+    });
   };
   pen.at({ x: 0, y: 0, size: 1, turn: LEAN }, () => nearer(pen, presence, all, 0, 0.35, 0, 0));
 }
