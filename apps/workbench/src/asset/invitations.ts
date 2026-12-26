@@ -24,14 +24,34 @@ export class Invitations {
   readonly #goTo: (path: string, px?: number) => void;
   /** What the way in was last made for. */
   #within = '';
+  /** How wide it was when it was last measured, and how tall it has been since it became so. */
+  #wide = 0;
+  #tall = 0;
 
   constructor(goTo: (path: string, px?: number) => void) {
     this.#goTo = goTo;
     this.element = make('div', { class: 'invitations' }, this.#further, this.#hint);
   }
 
-  show({ held, ago, pace, px, hint }: Shown): void {
-    say(this.#hint, hint ?? '');
+  /**
+   * The room to keep for it, in pixels, on a page so wide. It is as much as it has needed until now, so that nothing moves
+   * when a part comes that can be gone to, and goes again.
+   */
+  tallest(width: number): number {
+    if (width !== this.#wide) this.#tall = 0;
+    this.#wide = width;
+    this.#tall = Math.max(this.#tall, this.element.offsetHeight);
+    return this.#tall;
+  }
+
+  show(shown: Shown): void {
+    say(this.#hint, shown.hint ?? '');
+    this.#lead(shown);
+    this.element.hidden = !this.#hint.firstChild && !this.#further.firstChild;
+  }
+
+  /** What there is further in. */
+  #lead({ held, ago, pace, px }: Shown): void {
     // of parts that are alike one is enough, and what is not there at this moment cannot be gone to
     const parts = new Map<string, Node>();
     for (const part of held.parts) {

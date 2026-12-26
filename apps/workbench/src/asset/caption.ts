@@ -50,6 +50,8 @@ export class Teller {
 
 /** So many lines are kept free for the sentence, at the most. */
 const MOST = 3;
+/** Taller than this, in pixels, who says so has gone on to a second line. */
+const ONE = 30;
 
 /** The sentence under the picture, and in one line who says so. That line opens the notes, which say it in full. */
 export class Caption {
@@ -77,8 +79,18 @@ export class Caption {
     if (said.id === this.#said?.id && said.words === this.#said.words) return false;
     this.#said = said;
     say(this.#say, said.words);
-    say(this.from, sayFrom(said.from));
+    this.fit();
     return true;
+  }
+
+  /** Say who says so in the fullest way that has room on one line. */
+  fit(): void {
+    if (!this.#said) return;
+    const { full, short } = sayFrom(this.#said.from);
+    for (const words of [full, short, full]) {
+      say(this.from, words);
+      if (this.from.offsetHeight < ONE) return;
+    }
   }
 
   /** How tall the longest of these sentences would be, in pixels, but never more than a few lines. */

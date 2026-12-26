@@ -1,6 +1,6 @@
 import { type AnyFacts, Clock, ease, type Library, type Now, presenceOf } from '@hkp/engine';
 import type { LibraryAddress } from '../address.ts';
-import { AGES, ageAt, WHOLE } from '../ages.ts';
+import { AGES, WHOLE } from '../ages.ts';
 import { surfaceButton } from '../controls/surface.ts';
 import type { Course } from '../controls/time-line.ts';
 import { make } from '../make.ts';
@@ -272,9 +272,6 @@ export class LibraryPage {
     }
   }
 }
-
-/** The words beside the date on this page. Of today there is no more to say than that it is today. */
-export const ageOf = (ago: number): string => (ago < 0.5 ? '' : ageAt(ago).name);
 
 /** How far a drawing reaches, in its own units: left, right, top, bottom. */
 const reach = (facts: AnyFacts): readonly [number, number, number, number] =>

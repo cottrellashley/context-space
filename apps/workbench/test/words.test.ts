@@ -1,4 +1,4 @@
-import { facts, guess } from '@hkp/engine';
+import { type From, facts, guess } from '@hkp/engine';
 import { describe, expect, it } from 'vitest';
 import { sayAbsence, sayLife } from '../src/words/life.ts';
 import { heading } from '../src/words/names.ts';
@@ -107,13 +107,21 @@ describe('a source in one line', () => {
 
   it('says how many more there are, and that something is a guess', () => {
     const why = guess('Nobody has measured it.');
-    expect(sayFrom('wilde-2001')).toBe('Simon A. Wilde and others, 2001');
-    expect(sayFrom(['wilde-2001', why])).toBe('Simon A. Wilde and others, 2001, and a guess');
-    expect(sayFrom(['wilde-2001', 'strogatz-2015', why])).toBe(
-      'Simon A. Wilde and others, 2001, and one more',
-    );
-    expect(sayFrom(why)).toBe('A guess, and why');
-    expect(sayFrom('nobody-1066')).toBe('nobody-1066, which is not in the list');
+    const full = (from: From): string => sayFrom(from).full;
+    expect(full('wilde-2001')).toBe('Simon A. Wilde and others, 2001');
+    expect(full(['wilde-2001', why])).toBe('Simon A. Wilde and others, 2001, and a guess');
+    expect(full(['wilde-2001', 'strogatz-2015', why])).toBe('Simon A. Wilde and others, 2001, and one more');
+    expect(full(why)).toBe('A guess, and why');
+    expect(full('nobody-1066')).toBe('nobody-1066, which is not in the list');
+  });
+
+  it('is shorter where there is no room, and still says that something is a guess', () => {
+    const why = guess('Nobody has measured it.');
+    const short = (from: From): string => sayFrom(from).short;
+    expect(short('strogatz-2015')).toBe('Steven H. Strogatz, 2015');
+    expect(short(['strogatz-2015', why])).toBe('Steven H. Strogatz, and a guess');
+    expect(short(['strogatz-2015', 'wilde-2001'])).toBe('Steven H. Strogatz and others');
+    expect(short(['wilde-2001', why])).toBe('Simon A. Wilde and others, and a guess');
   });
 
   it('is given once, however many facts it stands behind', () => {

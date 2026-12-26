@@ -6,9 +6,10 @@ import {
   readAddress,
   writeAddress,
 } from './address.ts';
+import { sayAge } from './ages.ts';
 import { AssetPage } from './asset/page.ts';
 import { TimeLine } from './controls/time-line.ts';
-import { AGES_COURSE, ageOf, LibraryPage } from './library/page.ts';
+import { AGES_COURSE, LibraryPage } from './library/page.ts';
 import { make, say } from './make.ts';
 import { Passage } from './passage.ts';
 import { Way } from './way.ts';
@@ -44,12 +45,15 @@ export class Workbench {
     });
     root.append(make('div', { class: 'under' }, this.shelf.element), this.line.element, this.#voice);
     this.#way = new Way((hash, cut) => this.#to(this.#read(hash), cut));
-    document.addEventListener('keydown', (event) => {
-      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey) return;
+    // heard before the picture hears it, which has a use of its own for one of these keys
+    const key = (event: KeyboardEvent): void => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
       if (event.key === ' ' && !(event.target as Element).closest('a, button')) this.line.run();
       else if (!this.#page?.key(event)) return;
       event.preventDefault();
-    });
+      event.stopPropagation();
+    };
+    document.addEventListener('keydown', key, { capture: true });
 
     const address = this.#read(location.hash);
     if (address.page === 'library') {
@@ -164,7 +168,7 @@ export class Workbench {
       document.title = `${heading(page.facts.name)}, from the library`;
     } else {
       this.shelf.press.run();
-      this.line.hold(this.shelf.press, AGES_COURSE, ageOf);
+      this.line.hold(this.shelf.press, AGES_COURSE, sayAge);
       document.title = 'The library';
     }
   }

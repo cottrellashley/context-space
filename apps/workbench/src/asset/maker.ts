@@ -32,7 +32,8 @@ export class Maker {
   readonly #stopwatch: Stopwatch;
   readonly #rules = make('ul', { class: 'rules' });
   readonly #here = make('span', { class: 'here' });
-  readonly #speed = make('p', { class: 'speed' });
+  readonly #speed = make('p');
+  readonly #rate = make('p');
   readonly #values = make('dl');
   readonly #heights: readonly HTMLButtonElement[];
   readonly #onPut: () => void;
@@ -74,6 +75,7 @@ export class Maker {
         this.#here,
       ),
       this.#speed,
+      this.#rate,
       this.#rules,
       this.#values,
     );
@@ -104,10 +106,8 @@ export class Maker {
 
   #time(): void {
     const { usual, longest } = this.#stopwatch.spent;
-    say(
-      this.#speed,
-      `${usual.toFixed(1)} ms to draw, ${longest.toFixed(1)} at the longest, ${this.#stopwatch.aSecond} a second`,
-    );
+    say(this.#speed, `${usual.toFixed(1)} ms to draw, ${longest.toFixed(1)} at the longest`);
+    say(this.#rate, `${this.#stopwatch.aSecond} pictures a second`);
   }
 
   /** The page is going. */

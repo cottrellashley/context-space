@@ -15,21 +15,32 @@
 }
 .time-words {
   display: flex;
-  align-items: baseline;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
   height: 30px;
+}
+/* On a phone there is room for these beside the longest date if they are set in two lines. The last is level with the date. */
+.time-name {
+  padding-bottom: 5px;
+  font: italic 400 var(--t-sm) / 16px var(--f-ui);
+  color: var(--ink-2);
+  text-wrap: balance;
+}
+.date {
+  margin-left: auto;
   line-height: 30px;
   white-space: nowrap;
-}
-.time-name {
-  font: italic 400 var(--t-sm) / 30px var(--f-ui);
-  color: var(--ink-2);
 }
 .date .mark {
   padding: 0 4px;
   margin-right: -4px;
   font: 400 1.5rem / 1 var(--f-display);
+}
+@media (max-width: 379px) {
+  .date .mark {
+    font-size: 1.25rem;
+  }
 }
 .time-row {
   display: flex;
@@ -152,14 +163,21 @@
   :root {
     --foot: calc(98px + env(safe-area-inset-bottom, 0px));
   }
+  /* every mark has its name under it here */
+  .time-name {
+    display: none;
+  }
 }
 
-/* Complexity, upright at the side of the picture. */
+/* Complexity, upright at the side of the picture, and never taller than the picture has room to be. */
 .dial {
   grid-area: 2 / 1;
   align-self: center;
   justify-self: end;
+  display: flex;
+  flex-direction: column;
   width: 44px;
+  max-height: 100%;
   margin-right: -10px;
   text-align: center;
   font: italic 400 var(--t-xs) / 1.6 var(--f-ui);
@@ -170,7 +188,8 @@
 }
 .upright {
   position: relative;
-  height: clamp(110px, 24vh, 240px);
+  flex: 0 1 clamp(110px, 24vh, 240px);
+  min-height: 72px;
   margin: 8px 0;
   cursor: pointer;
   touch-action: none;

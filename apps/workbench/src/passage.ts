@@ -33,11 +33,11 @@ export class Passage {
       this.#line.share = ease(u);
     });
     this.#finish = () => {
-      page.stage.go('', { fill: page.fill(page.fit), seconds: 0 });
+      page.ground.go('', page.ground.fit, 0);
       this.#clear();
       done();
     };
-    page.stage.go('', { fill: page.fill(page.fit), seconds: IN });
+    page.ground.go('', page.ground.fit, IN);
   }
 
   /** Back to where it is in the library, and to the moment that the library shows. */
@@ -46,8 +46,8 @@ export class Passage {
     const { camera } = page.stage;
     this.#line.turnTo(AGES_COURSE);
     this.#begin();
-    page.stage.go('', { fill: page.fill(spot.px), seconds: OUT });
-    const far = Math.min(1, Math.log(camera.frame.px / spot.px) / Math.log(page.fit / spot.px));
+    page.ground.go('', spot.px, OUT);
+    const far = Math.min(1, Math.log(camera.frame.px / spot.px) / Math.log(page.ground.fit / spot.px));
     page.clock.travel(this.#library.clock.ago, OUT * 0.9);
     this.#follow(spot, far, (u) => {
       this.#line.share = ease(1 - u);
@@ -87,8 +87,8 @@ export class Passage {
     const { camera } = page.stage;
     const { element } = this.#library;
     const box = element.getBoundingClientRect();
-    const middle = page.middle;
-    const most = page.fit / spot.px;
+    const { middle, fit } = page.ground;
+    const most = fit / spot.px;
     element.style.transformOrigin = `${spot.x - box.left}px ${spot.y - box.top}px`;
     const off = page.stage.onPicture(() => {
       const by = camera.frame.px / spot.px;

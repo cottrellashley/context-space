@@ -8,7 +8,6 @@ import {
   type Node,
   type Picture,
   Stage,
-  type Standpoint,
   World,
 } from '@hkp/engine';
 import type { AssetAddress } from '../address.ts';
@@ -19,7 +18,7 @@ import { make } from '../make.ts';
 import { atRest, type Rest } from '../rest.ts';
 import { heading } from '../words/names.ts';
 import { allSaid, Caption, standing, Teller } from './caption.ts';
-import { fitIn, groundFor, type Room } from './fit.ts';
+import { Ground } from './ground.ts';
 import { Heading } from './heading.ts';
 import { Invitations } from './invitations.ts';
 import { lifeLine, marksOf, within } from './life-line.ts';
@@ -64,8 +63,9 @@ export class AssetPage {
   readonly course: Course;
   readonly #options: AssetPageOptions;
   readonly #world: World;
-  readonly #view: HTMLElement;
-  readonly #room = make('div', { class: 'room' });
+  /** What the picture is on. */
+  readonly view: HTMLElement;
+  readonly ground: Ground;
   readonly #words: HTMLElement;
   readonly #heading: Heading;
   readonly #invitations: Invitations;
@@ -78,9 +78,9 @@ export class AssetPage {
   readonly #rest: Rest;
   readonly #ends: (() => void)[] = [];
   #stage!: Stage;
-  /** How tall it is when all of it is in the room that is left for it. */
-  #fit = 0;
   #held: Node | undefined;
+  /** How tall it was when it last came to rest. */
+  #tall = 0;
   #was = '';
   #told = '';
   /** What the reader has done to it, when that last changed, and how often it has been found changing still. */
@@ -96,7 +96,7 @@ export class AssetPage {
     this.clock = new Clock({ tempo, ago: address.ago ?? within(this.facts, options.ago) });
     this.#world = new World({ library, root: address.id });
 
-    const goTo = (path: string, px?: number): void => this.#goTo(path, px);
+    const goTo = (path: string, px?: number): void => this.ground.go(path, px);
     this.#heading = new Heading({ leave: options.onLeave, goTo });
     this.#invitations = new Invitations(goTo);
     this.#caption = new Caption(() => this.#openNotes());
@@ -105,32 +105,33 @@ export class AssetPage {
       this.#caption.from.focus({ preventScroll: true });
     });
     this.#dial = new Dial((complexity) => {
-      this.#world.setDial(this.#stage.camera.held, complexity);
+      this.#world.setDial(this.#held!, complexity);
       this.#stage.wake();
     });
     this.#maker = new Maker({
       library,
       stopwatch: this.#stopwatch,
-      toHeight: (px) => this.#goTo('', px),
+      toHeight: (px) => goTo('', px),
       onPut: () => {
         this.#rest.stir();
         this.#stage.wake();
       },
     });
     this.#rest = atRest(() => this.#settled());
-    this.#view = make('div', {
+    this.view = make('div', {
       class: 'view',
       tabindex: 0,
       role: 'application',
       'aria-label': `${heading(this.facts.name)}. Up and down go through time, plus and minus go in and out.`,
       'aria-describedby': 'caption',
     });
+    this.ground = new Ground(this.view, this.#world.root);
     this.#words = make('div', { class: 'words' }, this.#invitations.element, this.#caption.element);
     this.element = make(
       'main',
       { class: 'asset' },
-      this.#view,
-      this.#room,
+      this.view,
+      this.ground.room,
       this.#heading.element,
       make('div', { class: 'corner' }, surfaceButton()),
       this.#dial.element,
@@ -145,45 +146,27 @@ export class AssetPage {
     return this.#stage;
   }
 
-  get view(): HTMLElement {
-    return this.#view;
-  }
-
-  get fit(): number {
-    return this.#fit;
-  }
-
-  /** A height in pixels as the stage takes it. */
-  fill(px: number): number {
-    this.#loosen(px);
-    return px / this.#side;
-  }
-
-  /** The middle of the picture on the screen. */
-  get middle(): { x: number; y: number } {
-    const box = this.#view.getBoundingClientRect();
-    return { x: box.left + box.width / 2, y: box.top + box.height / 2 };
-  }
-
   /**
    * Put it on the page: as tall as fits, or as it was in the library if that is where it comes from. The page has to be in
    * the document by now, because the words are measured first and the picture gets the room that they leave.
    */
   open(from?: Coming): void {
-    const { address } = this.#options;
+    const { ground } = this;
     this.#hold(this.#world.root);
     this.#say(from?.px ?? 0);
     this.#measure();
-    const side = this.#lay();
+    ground.lay(this.element);
     this.#stage = new Stage({
-      host: this.#view,
+      host: this.view,
       world: this.#world,
       clock: this.clock,
       layers: [this.#stopwatch.under, inkLayer(), this.#stopwatch.over],
-      fill: (from?.px ?? this.#fit) / side,
+      fill: ground.share,
     });
-    this.#loosen(from?.px ?? this.#fit);
-    this.#take({ hand: from?.hand, ...address });
+    ground.stage = this.#stage;
+    ground.go('', from?.px ?? ground.fit, 0);
+    this.#take({ hand: from?.hand, ...this.#options.address });
+    this.#tall = from ? ground.fit : this.#stage.camera.frame.px;
     if (from) this.#stage.shot(from.seconds);
     this.#ends.push(
       controls(this.#stage, { onTouch: () => {} }),
@@ -191,7 +174,9 @@ export class AssetPage {
     );
     const refit = (): void => this.#refit();
     const watch = new ResizeObserver(refit);
-    watch.observe(this.#room);
+    watch.observe(ground.room);
+    // what can be done with it is known when its drawing has come
+    watch.observe(this.#invitations.element);
     // the words take up another room once their own type is there
     document.fonts.addEventListener('loadingdone', refit);
     this.#ends.push(
@@ -202,16 +187,14 @@ export class AssetPage {
 
   /** The state of the page, for its address. */
   get address(): AssetAddress {
-    const { camera } = this.#stage;
     const { ago } = this.clock;
     const dial = this.#world.dialOf(this.#world.root);
-    const at = this.#standpoint(camera.standpoint);
     return {
       page: 'asset',
       id: this.id,
       ago: ago === within(this.facts, 0) ? undefined : ago,
       complexity: dial === 0 ? undefined : dial,
-      at,
+      at: this.ground.standpoint,
       hand: this.#handled,
       maker: this.#maker.open || undefined,
     };
@@ -230,7 +213,7 @@ export class AssetPage {
   /** Be as an address says. */
   go(address: AssetAddress): void {
     this.clock.set(address.ago ?? within(this.facts, 0));
-    if (!address.at) this.#goTo('', this.#fit, 0);
+    if (!address.at) this.ground.go('', this.ground.fit, 0);
     this.#take(address);
     this.#stage.wake();
   }
@@ -238,8 +221,10 @@ export class AssetPage {
   /** What a key does that is not the picture's own. Says whether it did anything. */
   key(event: KeyboardEvent): boolean {
     if (event.key === 'Escape') {
+      const whole = this.#held?.whole;
       if (this.#notes.open) this.#notes.close();
       else if (this.#maker.open) this.#maker.put(false);
+      else if (whole) this.ground.go(whole.path);
       else this.#options.onLeave();
       return true;
     }
@@ -258,87 +243,30 @@ export class AssetPage {
     this.element.remove();
   }
 
-  // ---------------------------------------------------------------------------------------------------- where things are
+  // ------------------------------------------------------------------------------------------------------- how it stands
 
-  get #side(): number {
-    return Math.min(this.#view.clientWidth, this.#view.clientHeight);
-  }
-
-  /** Leave room for the longest caption there will be. */
+  /** Keep room for the invitations, and for the longest caption there will be. */
   #measure(): void {
-    this.#words.style.setProperty('--kept', `${this.#caption.tallest(allSaid(this.facts))}px`);
-  }
-
-  /** Lay the stage so that its middle is in the middle of what the words leave. Gives its shorter side. */
-  #lay(): number {
-    const box = this.#room.getBoundingClientRect();
-    const page = this.element.getBoundingClientRect();
-    const room: Room = {
-      left: box.left - page.left,
-      top: box.top - page.top,
-      width: box.width,
-      height: box.height,
-    };
-    const ground = groundFor(room, page);
-    const { style } = this.#view;
-    style.left = `${ground.left}px`;
-    style.top = `${ground.top}px`;
-    style.width = `${ground.width}px`;
-    style.height = `${ground.height}px`;
-    this.#fit = fitIn(this.facts, room);
-    return Math.min(ground.width, ground.height);
+    const { style, clientWidth } = this.#words;
+    style.setProperty('--row', `${this.#invitations.tallest(clientWidth)}px`);
+    style.setProperty('--kept', `${this.#caption.tallest(allSaid(this.facts))}px`);
   }
 
   /** The window has another size, or the words need more of it. What is on its way is let come to its end first. */
   #refit(): void {
-    const { camera } = this.#stage;
-    if (camera.flying) {
+    if (this.#stage.camera.flying) {
       setTimeout(() => this.#refit(), 100);
       return;
     }
-    const share = camera.frame.px / this.#fit;
-    const before = this.#fit;
+    this.#caption.fit();
     this.#measure();
-    this.#lay();
-    if (this.#fit === before) return;
-    // the camera hears of the new size from the stage. What was fitted to the room is fitted to it again.
-    requestAnimationFrame(() => {
-      if (camera.held === this.#world.root && Math.abs(share - 1) < 0.02) this.#goTo('', this.#fit, 0);
-    });
-  }
-
-  /** Let the camera go as far out as this height, and no further than is of use. */
-  #loosen(px: number): void {
-    const least = Math.min(px, this.#fit * 0.4) / this.#side;
-    this.#stage.camera.limits = { ...this.#stage.camera.limits, out: least * 0.98 };
-  }
-
-  #goTo(path: string, px = this.#fitOf(path), seconds?: number): void {
-    this.#stage.go(path, { fill: this.fill(px), ...(seconds === undefined ? {} : { seconds }) });
-  }
-
-  /** How tall to show a part, or the whole of it. */
-  #fitOf(path: string): number {
-    const node = this.#world.find(path);
-    if (!node || node === this.#world.root) return this.#fit;
-    const { width, height } = this.#room.getBoundingClientRect();
-    return fitIn(node.facts, { left: 0, top: 0, width, height });
-  }
-
-  /** Where the reader stands, or nothing if it is where the page begins. */
-  #standpoint(at: Standpoint): Standpoint | undefined {
-    const usual = this.#fit / this.#side;
-    const same = at.in === '' && Math.abs(at.size / usual - 1) < 0.02 && Math.hypot(at.x, at.y) < 0.01;
-    return same ? undefined : at;
+    this.ground.relay(this.element);
   }
 
   #take({ complexity, at, hand, maker }: AssetAddress): void {
     const { root } = this.#world;
     this.#world.setDial(root, complexity ?? 0);
-    if (at) {
-      this.#loosen(at.size * this.#side);
-      this.#stage.camera.stand(at);
-    }
+    if (at) this.ground.stand(at);
     const start = this.#options.library.get(this.id)?.form.hand?.start;
     if (hand !== undefined) this.#world.setHand(root, hand);
     else if (this.#world.handOf(root) !== start) this.#world.setHand(root, start);
@@ -348,7 +276,7 @@ export class AssetPage {
   // --------------------------------------------------------------------------------------------------- as it is now drawn
 
   #show(picture: Picture): void {
-    const { held, frame } = this.#stage.camera;
+    const { held, frame } = this.ground.reached;
     const { ago } = this.clock;
     const dial = this.#world.dialOf(held);
     this.#hold(held);
@@ -365,14 +293,14 @@ export class AssetPage {
     if (picture.hurried) this.#hand.looks = 0;
   }
 
-  /** The camera has taken hold of a part, or of the whole. */
+  /** The reader has come to a part, or to the whole. */
   #hold(held: Node): void {
     if (held === this.#held) return;
     this.#held = held;
     this.#dial.lay(held.facts.changes?.complexity ?? []);
   }
 
-  /** What there is to say of what the camera holds, when it is so tall. */
+  /** What there is to say of what the reader has come to, when it is so tall. */
   #say(px: number): void {
     const held = this.#held!;
     const { ago, pace } = this.clock;
@@ -386,15 +314,19 @@ export class AssetPage {
 
   /** Nothing has moved for a moment. */
   #settled(): void {
-    const { camera } = this.#stage;
     // what has been thrown comes to rest a little later, or never, as a pendulum
     if (performance.now() - this.#hand.at < STEADY && this.#hand.looks++ < 10) this.#rest.stir();
-    if (camera.held === this.#world.root && camera.frame.px < this.#fit * LEFT && !this.#maker.open) {
+    const { held, frame } = this.ground.reached;
+    const { px } = frame;
+    const smaller = px < this.#tall * 0.95;
+    this.#tall = px;
+    // an address or a maker can ask for it as small as this too, and that is not going away
+    if (held === this.#world.root && smaller && px < this.ground.fit * LEFT && !this.#maker.open) {
       this.#options.onLeave();
       return;
     }
     const said = this.#caption.said;
-    const words = `${heading(camera.held.facts.name)}. ${said?.words ?? ''}`;
+    const words = `${heading(held.facts.name)}. ${said?.words ?? ''}`;
     if (said && words !== this.#told) {
       this.#told = words;
       this.#options.tell(words);
