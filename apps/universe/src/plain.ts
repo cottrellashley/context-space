@@ -1,11 +1,8 @@
 import type { Page } from '@hkp/pages';
-import { records } from './lives/index.ts';
+import { records, universe } from './universe.ts';
 
 /** What a place is called in the records, where that is not the name of its type. */
-const CALLED: Readonly<Record<string, string>> = { 'black-hole': 'cygnus-x-1' };
-export const recorded = (place: string): string => CALLED[place] ?? place;
-/** The place that a record is about, or the same name again. */
-export const placed = (id: string): string => Object.keys(CALLED).find((k) => CALLED[k] === id) ?? id;
+export const recorded = (place: string): string => universe.objects[place]?.record ?? place;
 
 /** A plain page for anything in the records, made from what is written there. Nothing is added to it. */
 export function plainPage(id: string): Page | undefined {

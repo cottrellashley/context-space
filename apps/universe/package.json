@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@hkp/chosen": "*",
+    "@hkp/core": "*",
     "@hkp/finder": "*",
     "@hkp/minimap": "*",
     "@hkp/pages": "*",

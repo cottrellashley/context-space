@@ -400,6 +400,48 @@ describe('how much changes in a view', () => {
     expect(guess.total / true_.total).toBeLessThan(2);
   });
 
+  it('gives a clock the same for every date at once', () => {
+    const finder = new Finder(() => 0);
+    finder.add(atlasOf(t));
+    const all = finder.change(view({ across: 3e6, reach: 3e6 }));
+    const few = new Change([1976.5, 1976.6, 0.5, 2012.6, 2012.7, 0.5]);
+    for (const [change, much] of [
+      [all, 1],
+      [all, 2.5],
+      [few, 1],
+      [few, 3],
+    ] as const) {
+      const fast = change.along(much);
+      for (let year = -9000; year < 2500; year += 7.3) {
+        const is = change.stretch(year, much);
+        expect(Math.abs(fast(year) - is) / is).toBeLessThan(0.1);
+      }
+    }
+    expect(new Change([]).along()(1066)).toBe(Infinity);
+  });
+
+  it('waits for the little that happens, however long ago the rest was', () => {
+    // a lake that dried up, and two landings that matter for twenty years each
+    const parts = [-3.8e9, -3.7e9, 1, 1976.5, 1976.6, 0.5, 2012.6, 2012.7, 0.5];
+    const change = new Change(parts, [-3.8e9, 1e8, 1976.5, 20, 2012.6, 20]);
+    expect(new Change(parts).stretch(1976.5, 2.5)).toBeGreaterThan(1e9);
+    expect(change.stretch(1976.5, 2.5)).toBeCloseTo(20, 6);
+    expect(change.stretch(1900, 2.5)).toBeCloseTo(96.5, 6);
+    expect(change.stretch(-1e9, 2.5)).toBeGreaterThan(5e8);
+    const fast = change.along(2.5);
+    expect(fast(1976.5)).toBeCloseTo(20, 6);
+    let [at, was] = [-4e9, change.stretch(-4e9, 2.5)];
+    while (at < 2026) {
+      const on = was * 0.05;
+      const now = change.stretch(at + on, 2.5);
+      expect(Math.abs(now - was)).toBeLessThanOrEqual(on * 2.6);
+      [at, was] = [at + on, now];
+    }
+    // one date is not waited for if it is close to another that is waited for longer
+    expect(new Change([], [100, 50, 101, 10, 130, 45]).stretch(100)).toBeCloseTo(11, 6);
+    expect(new Change([], [100, 50, 101, 10, 130, 45]).stretch(130)).toBeCloseTo(39, 6);
+  });
+
   it('counts one change once, and does not stop for a thousand of them', () => {
     const one = new Change([1000, 1001, 1]);
     expect(one.upTo(999)).toBe(0);

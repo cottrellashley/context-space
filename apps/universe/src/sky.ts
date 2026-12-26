@@ -426,12 +426,12 @@ export class Sky {
     return smooth(4e12, 5e13, o.high) * smooth(3e17, 5e15, o.high) > 0.4 ? out : [];
   }
 
-  /** Lines that somebody has drawn on the ground, `turn` being how the Earth lies before the eye. */
-  onGround(lines: readonly number[], turn: Mat, fromEarth: Vec): void {
+  /** Lines that somebody has drawn on the ground of a ball, `turn` being how it lies before the eye. */
+  onGround(lines: readonly number[], turn: Mat, from: Vec, radius: number): void {
     const n = lines.length / EACH;
     if (!n) return;
     this.#chip.fill(this.#round, new Float32Array(lines), n, true);
-    this.#draw(this.#round, turn, times(fromEarth, -1), 6.371e6, 1);
+    this.#draw(this.#round, turn, times(from, -1), radius, 1);
   }
 
   /** The hole itself. `went` is time for the gas, in the time that light takes to cross half of the hole's radius. */

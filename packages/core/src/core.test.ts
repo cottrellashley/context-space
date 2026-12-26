@@ -106,10 +106,10 @@ describe('one state', () => {
       (page) => told.push(page),
     );
     u.moved({ year: 1755 });
-    u.pick('albany-congress');
+    u.go({ page: 'albany-congress' });
     u.moved({ year: 1756 });
     stop();
-    u.pick(null);
+    u.go({ page: null });
     expect(told).toEqual([undefined, 'albany-congress']);
   });
 });
@@ -219,7 +219,7 @@ describe('the rule', () => {
     expect(u.ideas.map((i) => i.asset.id)).toContain('lightning-is-electricity');
     expect(u.ideas[0]!.by).toContain('benjamin-franklin');
     // a lens for ideas shows them, though nobody who holds one is in it
-    u.go({ lens: 'ideas', picked: null, page: null, track: null });
+    u.go({ lens: 'ideas', picked: null, track: null });
     expect(names(u)).toContain('lightning-is-electricity');
     expect(names(u)).not.toContain('benjamin-franklin');
     expect(u.ideasOf('benjamin-franklin').map((a) => a.id)).toEqual(['lightning-is-electricity']);
@@ -315,6 +315,11 @@ describe('going along with somebody', () => {
     expect(u.state.across).toBe(1.5e6);
     u.visit('curiosity');
     expect(u.state).toMatchObject({ object: 'mars', across: 9e5 });
+    // what is seen from here already is not a reason to go further away
+    u.go({ object: 'earth', year: 1752.46, across: 2e5, at: [-75, 40] });
+    expect(u.seen.find((s) => s.id === 'kite-experiment')!.strength).toBeGreaterThan(0.5);
+    u.visit('kite-experiment');
+    expect(u.state).toMatchObject({ picked: 'kite-experiment', across: 2e5 });
   });
 
   it('reaches an idea through somebody who held it', () => {
@@ -327,51 +332,170 @@ describe('going along with somebody', () => {
     const other = make();
     expect(other.follow(u.address)).toBe(true);
     expect(other.state.mind).toEqual(u.state.mind);
-    u.back();
-    expect(u.state.mind).toBeUndefined();
+    other.go({ mind: null });
+    expect(other.address).not.toContain('mind');
   });
 });
+
+/** What the history of a browser does with the steps. */
+function history(u: Universe) {
+  const links = [u.address];
+  let at = 0;
+  u.onstep((left, came) => {
+    links.splice(at, links.length, left, came);
+    at++;
+  });
+  return {
+    links,
+    back: () => at > 0 && u.follow(links[--at]!, true),
+  };
+}
+const near = (a: Universe['state'], b: Universe['state']): void => {
+  expect({ ...a, year: 0, at: 0, across: 0 }).toEqual({ ...b, year: 0, at: 0, across: 0 });
+  expect(Math.abs(a.year - b.year)).toBeLessThan(DAY / 5);
+  expect(a.at[0]).toBeCloseTo(b.at[0], 1);
+  expect(a.at[1]).toBeCloseTo(b.at[1], 1);
+  expect(a.across / b.across).toBeCloseTo(1, 2);
+};
 
 describe('pages and links', () => {
   it('goes three pages deep and comes back to where the universe was left', () => {
     const u = make();
+    const steps = history(u);
     const left = u.state;
-    u.visit('albany-congress');
+    u.visit('albany-congress', { page: 'albany-congress' });
     const first = u.state;
-    u.visit('benjamin-franklin');
-    u.visit('philadelphia');
+    u.visit('benjamin-franklin', { page: 'lesson:paths' });
+    u.visit('philadelphia', { page: 'philadelphia' });
     expect(u.state.page).toBe('philadelphia');
-    u.back();
-    expect(u.state.page).toBe('benjamin-franklin');
-    u.back();
-    expect(u.state).toEqual(first);
-    u.back();
-    expect(u.state).toEqual(left);
-    expect(u.back()).toBe(false);
+    expect(steps.back()).toBe(true);
+    expect(u.state).toMatchObject({ page: 'lesson:paths', track: 'benjamin-franklin', running: false });
+    steps.back();
+    near(u.state, first);
+    steps.back();
+    near(u.state, left);
+    expect(steps.back()).toBe(false);
   });
 
   it('comes back to where a journey was going, when it was left on the way', () => {
     const u = make();
+    const steps = history(u);
     const asked: object[] = [];
     u.carry((j) => asked.push(j));
     u.visit('mars');
     u.moved({ object: 'earth', across: 4e9 }, undefined, true);
     u.visit('laki-1783');
     u.moved({ object: 'earth', across: 2e9 }, undefined, true);
-    u.back();
+    steps.back();
     expect(asked.at(-1)).toMatchObject({ object: 'mars', year: start.year, running: false });
     expect(asked.at(-1)).not.toHaveProperty('across');
     u.moved({ object: 'mars', across: 8e6 });
-    u.back();
+    steps.back();
     expect(asked.at(-1)).toMatchObject({ object: 'earth', across: start.across, at: start.at });
+  });
+
+  it('takes one step for one touch, and none for turning, zooming or a lens', () => {
+    const u = make();
+    const { links } = history(u);
+    u.moved({ across: 3e6, at: [10, 10], year: 1700 });
+    u.go({ lens: 'people' });
+    u.go({ year: 1750 });
+    expect(links).toHaveLength(1);
+    u.visit('benjamin-franklin', { page: 'kite' });
+    expect(links).toHaveLength(2);
+    expect(links[0]).toContain('year=1750');
+    u.go({ page: null });
+    expect(links).toHaveLength(3);
+    // nothing is asked for twice
+    u.go({ page: null });
+    expect(links).toHaveLength(3);
+  });
+
+  it('turns an open page to what is picked, if there is one about it, and never opens one', () => {
+    const u = make();
+    u.pages((id) => id === 'philadelphia' || id === 'boston');
+    u.pick('philadelphia');
+    expect(u.state).toMatchObject({ picked: 'philadelphia' });
+    expect(u.state.page).toBeUndefined();
+    u.go({ page: 'kite' });
+    u.visit('laki-1783');
+    expect(u.state.page).toBe('kite');
+    u.visit('boston');
+    expect(u.state.page).toBe('boston');
+    u.pick('philadelphia');
+    expect(u.state.page).toBe('philadelphia');
+    // a link on the page keeps the page
+    u.visit('boston', { page: u.state.page! });
+    expect(u.state.page).toBe('philadelphia');
+  });
+
+  it('holds a thing by the name of its record as well', () => {
+    const u = new Universe({
+      start,
+      objects: { ...make().objects, 'black-hole': { within: 'galaxy', record: 'cygnus-x-1' } },
+      lenses: records.lenses,
+    });
+    u.add(recordShelf(records));
+    u.pages((id) => records.get(id) !== undefined);
+    u.go({ page: 'benjamin-franklin' });
+    u.visit('cygnus-x-1');
+    expect(u.state).toMatchObject({ object: 'black-hole', page: 'cygnus-x-1' });
+    expect(u.state.picked).toBeUndefined();
+    u.visit('earth');
+    expect(u.follow('#cygnus-x-1')).toBe(true);
+    expect(u.state.object).toBe('black-hole');
   });
 
   it('picks what is in the picture without moving the universe', () => {
     const u = make();
     const { year, across, at } = u.state;
     u.pick('Q1');
-    expect(u.state).toMatchObject({ year, across, at, page: 'Q1', picked: 'Q1' });
+    expect(u.state).toMatchObject({ year, across, at, picked: 'Q1' });
     expect(u.asset('Q1')).toMatchObject({ imported: true, source: { url: 'https://b.example/Q1' } });
+  });
+
+  it('lets go of what was picked when it is out of the picture', () => {
+    const u = make();
+    u.visit('laki-1783');
+    const { year } = u.state;
+    u.moved({ year: year + 0.1 });
+    expect(u.state.picked).toBe('laki-1783');
+    // not while it is still on the way there
+    u.moved({ year: 1500 }, undefined, true);
+    expect(u.state.picked).toBe('laki-1783');
+    u.moved({ year: 1500 });
+    expect(u.state.picked).toBeUndefined();
+    u.visit('laki-1783');
+    u.moved({});
+    u.moved({ at: [120, -20] });
+    expect(u.state.picked).toBeUndefined();
+  });
+
+  it('stays at the date that the reader has come to, for what can be seen then', () => {
+    const u = make();
+    u.go({ year: 1779.5, across: 6e6, at: [-75, 40] });
+    expect(names(u)).toContain('philadelphia');
+    u.visit('philadelphia');
+    expect(u.state.year).toBe(1779.5);
+    // from far away it is met when it is seen best
+    u.go({ year: 1779.5, across: 6e6, at: [120, 30] });
+    u.visit('american-revolutionary-war');
+    expect(u.state.year).not.toBe(1779.5);
+    u.go({ year: 1779.5 });
+    u.visit('american-revolutionary-war');
+    expect(u.state.year).toBe(1779.5);
+  });
+
+  it('offers only the lenses that show something on what is held', () => {
+    const u = make();
+    const offered = (): string[] => u.offered.map((l) => l.id);
+    expect(offered()).toContain('people');
+    expect(offered()).not.toContain('sky');
+    u.visit('mars');
+    expect(offered()).toEqual(expect.arrayContaining(['everything', 'people']));
+    expect(offered()).not.toContain('animals');
+    u.visit('solar-system');
+    expect(offered()).toEqual(['everything', 'sky']);
   });
 
   it('has an address for every view, and finds the same view from it', () => {
@@ -381,8 +505,7 @@ describe('pages and links', () => {
     const [link, view] = [u.address, u.state];
     const other = make();
     expect(other.follow(link)).toBe(true);
-    expect({ ...other.state, year: 0, at: 0 }).toEqual({ ...view, year: 0, at: 0 });
-    expect(Math.abs(other.state.year - view.year)).toBeLessThan(DAY / 5);
+    near(other.state, view);
     expect(other.follow('#nobody-knows-this')).toBe(false);
     expect(other.follow('#earth')).toBe(true);
   });
@@ -398,6 +521,9 @@ describe('pages and links', () => {
     };
     expect(read(write(to))).toEqual(to);
     expect(read('#benjamin-franklin')).toEqual({ id: 'benjamin-franklin' });
+    expect(write({ id: 'kite', page: 'kite' })).toBe('#kite?page');
+    expect(read('#kite?page')).toEqual({ id: 'kite', page: 'kite' });
+    expect(write({ id: 'earth', page: 'lesson:paths' })).toBe('#earth?page=lesson:paths');
     expect(read('#earth?year=soon&across=-3&at=1')).toEqual({ id: 'earth' });
     expect(read('/a/page')).toBeUndefined();
     expect(read('#%E0%A4%A')).toBeUndefined();
