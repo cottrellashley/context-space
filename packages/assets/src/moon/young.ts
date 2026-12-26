@@ -25,10 +25,14 @@ const rubble = once(
 /** The size of the Moon while it gathers, as a share of what it is in the end. */
 export const grown = (gathered: number): number => mix(0.16, 1, clamp(gathered) ** 0.62);
 
-/** The pieces go round and fall in one after another, the nearest and the furthest alike. `size` is the radius of the Moon. */
+/**
+ * The pieces come one after another, go round, and fall in one after another, the nearest and the furthest alike. `come` is how much
+ * of them there is, and `size` the radius of the Moon.
+ */
 export function drawRubble(
   pen: Pen,
   side: 'behind' | 'before',
+  come: number,
   gathered: number,
   seconds: number,
   size: number,
@@ -37,7 +41,7 @@ export function drawRubble(
   const falls = (turn: number): number => 0.02 + 0.84 * turn;
   const going: Going = {
     seconds: seconds * 1.6,
-    much: (turn) => 1 - clamp((gathered - falls(turn) - 0.09) * 40),
+    much: (turn) => clamp((come - turn * 0.9) * 10) * (1 - clamp((gathered - falls(turn) - 0.09) * 40)),
     far: (far, turn) => mix(far, Math.min(far, size * 0.88), ease(gathered, falls(turn), falls(turn) + 0.1)),
   };
   rubble().draw(pen, side, going, colours.hot);

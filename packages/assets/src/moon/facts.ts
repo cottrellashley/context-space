@@ -11,8 +11,8 @@ export const moon = facts({
   place: {
     size: 3_474_800,
     complexity: 0.1,
-    // from when the ring round the Earth begins to come together
-    life: { from: afterwards(0.15), rise: 2 },
+    // from when there is a ring round the Earth for it to come out of
+    life: { from: afterwards(0.15), rise: 0.35 },
     source: ['nasa-moon', 'salmon-2012', guess('It is matter, and less goes on in it than in the Earth.')],
   },
   values: VALUES,

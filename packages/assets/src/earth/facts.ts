@@ -11,8 +11,8 @@ export const earth = facts({
   place: {
     size: 12_742_000,
     complexity: 0.2,
-    // from when there is dust for it to be made of
-    life: { from: 4.5679e9, rise: 5e5 },
+    // all of the dust that it was made of is there when its story begins, and has come in the half million years before
+    life: { from: 4.5684e9, rise: 5e5 },
     source: [
       'nasa-moon',
       'connelly-2012',
@@ -22,6 +22,7 @@ export const earth = facts({
   values: VALUES,
   changes: { time: story },
   parts: [moon],
-  bounds: [-0.64, 0.64, -0.54, 0.54],
+  // with room for the Moon on its way round
+  bounds: [-0.64, 0.64, -0.64, 0.64],
   stops,
 });

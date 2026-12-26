@@ -5,7 +5,7 @@ import type { MoonValues } from './values.ts';
 /** What happened to the Moon, from the oldest to the youngest. */
 export const story: readonly State<MoonValues>[] = [
   {
-    at: afterwards(0.15),
+    at: afterwards(0.5),
     id: 'gathers',
     say: 'What was thrown off the Earth comes together close by, and becomes the Moon.',
     set: { gathered: 0, molten: 1, crust: 0 },
@@ -92,7 +92,7 @@ export const story: readonly State<MoonValues>[] = [
 
 /** The moments that matter, the ones above and those between which something happens that needs room. */
 export const stops: readonly Ago[] = [
-  5e7,
+  0,
   9.5e7,
   1.1e8,
   7.75e8,

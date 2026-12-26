@@ -25,9 +25,15 @@ export function draw(pen: Pen, view: MoonView): void {
   const colours = coloursOf(pen.inks);
   const size = 0.5 * presence ** 0.7 * grown(now.gathered);
   pose(globe, hand, view, size);
-  if (size * px < 0.3) return;
   const gathering = now.gathered < 1;
-  if (gathering) drawRubble(pen, 'behind', now.gathered, seconds, size, colours);
+  if (gathering) drawRubble(pen, 'behind', presence, now.gathered, seconds, size, colours);
+  if (size * px >= 0.3) drawBall(pen, view, size, colours);
+  if (gathering) drawRubble(pen, 'before', presence, now.gathered, seconds, size, colours);
+}
+
+/** The Moon itself, however large it is by now. */
+function drawBall(pen: Pen, view: MoonView, size: number, colours: Colours): void {
+  const { now, seconds, px } = view;
   pen.clear(globe.outline);
   // the wash is laid a little out of register, and leaves a crescent of paper towards the light
   shifted(pen, globe, 0.04 * size, 0.036 * size, now.crust < 1 ? colours.hot : colours.high);
@@ -42,7 +48,6 @@ export function draw(pen: Pen, view: MoonView): void {
   const heavy = 0.0045 * (pen.inks.board ? -1 : 1);
   crescent(pen, globe, -heavy, -heavy * 0.9);
   pen.ink(globe.outline, { weight: 1.05 });
-  if (gathering) drawRubble(pen, 'before', now.gathered, seconds, size, colours);
 }
 
 /** All that has happened to the crust: basins, lava, craters and their rays. */

@@ -9,8 +9,8 @@ const dust = once(
       dust: 1100,
       trails: 210,
       stones: 46,
-      between: [0.03, 0.7],
-      inward: 0.55,
+      between: [0.03, 0.8],
+      inward: 0.6,
       open: OPEN,
       lean: LEAN,
     }),
@@ -99,7 +99,7 @@ export function drawFlung(pen: Pen, x: number, y: number, much: number): void {
       const a = out + way;
       const [c, s] = [Math.cos(a), Math.sin(a)];
       // none of them goes further than the edge of the picture
-      const room = Math.min(c < 0 ? (0.63 + x) / -c : 9, s < 0 ? (0.53 + y) / -s : 9);
+      const room = Math.min(c < 0 ? (0.63 + x) / -c : 9, s < 0 ? (0.63 + y) / -s : 9);
       const head = Math.min(0.12 + far, room) * (1 - (1 - u) ** 2);
       const tail = head * mix(0.25, 1, clamp(u * 1.1) ** 1.6) * (1 - 0.6 * long * (1 - u));
       const w = ((wide * 1.5) / pen.px) * (1 - u ** 3);
