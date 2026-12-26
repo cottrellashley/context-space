@@ -3,6 +3,7 @@ import { clamp } from '../math/scalar.ts';
 import { fromScreen } from '../space/placement.ts';
 import type { Stage } from '../stage/stage.ts';
 import type { Body } from '../world/world.ts';
+import { aim, MISS } from './aim.ts';
 
 export interface ControlOptions {
   /** Scrolling and dragging up and down move through time. Turn it off where the page itself has to scroll. */
@@ -56,6 +57,11 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     return { x: e.clientX - box.left, y: e.clientY - box.top };
   };
   const step = (dy: number): number => dy / (camera.screen.height * DRAG);
+  /** Go in on what is meant by a place on the screen, or out from the place itself. */
+  const zoom = (by: number, at: Finger, miss?: number): void => {
+    const about = aim(stage.bodies, at, by, camera.screen, miss);
+    camera.zoom(by, about.x, about.y);
+  };
 
   // ---------------------------------------------------------------------------------------------------- the hand
 
@@ -186,8 +192,8 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
       case 'pinch': {
         if (fingers.size < 2) break;
         const now = spread();
+        zoom(now.d / pinched.d, pinched, MISS.fingers);
         camera.pan(now.x - pinched.x, now.y - pinched.y);
-        camera.zoom(now.d / pinched.d, now.x, now.y);
         pinched = now;
         mark(now.x, now.y, Math.log(now.d));
         break;
@@ -213,7 +219,10 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
       // one finger of two has left: the other does nothing until it is lifted too
       if (was?.kind === 'pinch') {
         const v = speed();
-        if (!stage.still) camera.glide(v.x * 0.6, v.y * 0.6, v.z * 0.8, pinched.x, pinched.y);
+        // it goes on about the thing itself, which stays where the fingers have brought it
+        const by = v.z > 0 ? Number.POSITIVE_INFINITY : 1;
+        const about = aim(stage.bodies, pinched, by, camera.screen, MISS.fingers);
+        if (!stage.still) camera.glide(v.x * 0.6, v.y * 0.6, v.z * 0.8, about.x, about.y);
         doing = { kind: 'spent' };
         stage.touched = false;
       }
@@ -270,9 +279,8 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     const dy = e.deltaY * unit;
     if (e.ctrlKey || e.metaKey) {
       if (!depth) return;
-      const at = place(e);
       // a pad sends small numbers and many of them, a wheel large ones and few
-      camera.zoom(Math.exp(-clamp(dy, -60, 60) * 0.0085), at.x, at.y);
+      zoom(Math.exp(-clamp(dy, -60, 60) * 0.0085), place(e));
     } else if (time) {
       if (Math.abs(dx) > Math.abs(dy) * 1.2) {
         if (!depth) return;
@@ -360,7 +368,7 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     if (fingers.size > 0 || !depth) return;
     const g = e as Event & { scale: number; clientX: number; clientY: number };
     const box = host.getBoundingClientRect();
-    camera.zoom(g.scale / scale, g.clientX - box.left, g.clientY - box.top);
+    zoom(g.scale / scale, { x: g.clientX - box.left, y: g.clientY - box.top });
     scale = g.scale;
     stage.wake();
   };
