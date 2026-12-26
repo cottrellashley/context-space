@@ -1,4 +1,5 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
+import { brain } from './brain/facts.ts';
 import { cell } from './cell/facts.ts';
 import { dna } from './dna/facts.ts';
 import { leaf } from './leaf/facts.ts';
@@ -14,6 +15,7 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 
 /** Every asset there is, one line each, in the order of their names. */
 const shelf: readonly Entry[] = [
+  on(brain, () => import('./brain/index.ts')),
   on(cell, () => import('./cell/index.ts')),
   on(dna, () => import('./dna/index.ts')),
   on(leaf, () => import('./leaf/index.ts')),

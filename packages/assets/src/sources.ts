@@ -50,6 +50,18 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2024,
     url: 'https://doi.org/10.1038/s41559-024-02461-1',
   },
+  'neubauer-2018': {
+    title: 'The evolution of modern human brain shape',
+    by: 'Simon Neubauer, Jean-Jacques Hublin and Philipp Gunz, in Science Advances 4',
+    year: 2018,
+    url: 'https://doi.org/10.1126/sciadv.aao5961',
+  },
+  'raichle-2002': {
+    title: "Appraising the brain's energy budget",
+    by: 'Marcus E. Raichle and Debra A. Gusnard, in Proceedings of the National Academy of Sciences 99',
+    year: 2002,
+    url: 'https://doi.org/10.1073/pnas.172399499',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
