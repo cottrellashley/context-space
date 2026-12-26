@@ -1,0 +1,11 @@
+{
+  "name": "@hkp/site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The site people visit: the Space, the plates and the lessons.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+}
