@@ -1,6 +1,6 @@
 import { type Canvas, createCanvas } from '@napi-rs/canvas';
 import { describe, expect, it } from 'vitest';
-import { CanvasPen, contour, PAPER, type Pen } from '../src/index.ts';
+import { CanvasPen, contour, PAPER, type Pen, type Trace } from '../src/index.ts';
 import { difference } from '../src/testing/index.ts';
 
 const PX = 100;
@@ -21,6 +21,20 @@ const inkAt = (canvas: Canvas, x: number): number => {
   return sum;
 };
 const level = Array.from({ length: 41 }, (_, i) => [-0.9 + 0.045 * i, 0]).flat();
+
+describe('a line of no weight', () => {
+  it('is not there, whatever was drawn before it', () => {
+    const across: Trace = (to) => {
+      to.moveTo(-0.9, 0);
+      to.lineTo(0.9, 0);
+    };
+    const canvas = paper((pen) => {
+      pen.ink(across, { weight: 0 });
+      pen.hatch(across, { angle: 0, gap: 0.1, weight: 0 });
+    });
+    expect(inkAt(canvas, PX)).toBe(0);
+  });
+});
 
 describe('a line that swells', () => {
   it('is as heavy at every point as it was asked to be, and is not there where it was asked not to be', () => {

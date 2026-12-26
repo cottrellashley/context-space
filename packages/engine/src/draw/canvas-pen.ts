@@ -51,8 +51,9 @@ export class CanvasPen implements Pen {
   ink(trace: Trace, stroke: Stroke = {}): void {
     const c = this.#to;
     const strength = stroke.strength ?? 1;
-    if (strength <= 0) return;
     const width = ((stroke.weight ?? 1) * this.#line) / this.px;
+    // a canvas takes no notice of a width of 0, and would draw with the last one it was given
+    if (strength <= 0 || width <= 0) return;
     c.beginPath();
     trace(c);
     c.lineWidth = width;
@@ -135,7 +136,8 @@ export class CanvasPen implements Pen {
   hatch(within: Trace, lines: Hatching): void {
     const c = this.#to;
     const strength = lines.strength ?? 1;
-    if (strength <= 0) return;
+    const weight = lines.weight ?? 0.5;
+    if (strength <= 0 || weight <= 0) return;
     const gap = Math.max(lines.gap, CLOSEST / this.px);
     c.save();
     c.beginPath();
@@ -150,7 +152,7 @@ export class CanvasPen implements Pen {
       c.moveTo(-reach, i * gap);
       c.lineTo(reach, i * gap);
     }
-    c.lineWidth = ((lines.weight ?? 0.5) * this.#line) / this.px;
+    c.lineWidth = (weight * this.#line) / this.px;
     c.strokeStyle = this.#colour(lines.ink ?? 'ink');
     c.globalAlpha *= strength;
     c.stroke();
