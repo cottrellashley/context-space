@@ -25,6 +25,7 @@ export function stretches(records: Records, e: Entry): Stretch[] {
   for (let i = 1; i < path.length; i++) {
     const from = path[i - 1]!;
     let far = apart(from.at, path[i]!.at);
+    if (far < 1) continue;
     // one journey, however many points it is drawn with
     while (i < path.length - 1 && !path[i]!.known) {
       i++;

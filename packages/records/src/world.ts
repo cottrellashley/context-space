@@ -32,6 +32,8 @@ export interface Where {
   /** False while it is on the way from one known place to the next. */
   readonly known: boolean;
   readonly sure?: Sure;
+  /** Nobody wrote down where it was, for longer than the way to the next place takes. It is left where it was last. */
+  readonly lost?: true;
   /** The stay it is in, or the one it is on its way to. */
   readonly stay: Stay;
 }
@@ -252,7 +254,15 @@ export class Records {
     if (next < 0) return undefined;
     const line = this.#leg(e, way, next - 1);
     const b = way[next]!;
-    return line && this.#moving(b.stay, along(line, (year - s.to) / (b.from - s.to)));
+    if (!line) return undefined;
+    const leaves = this.#leaves(s, b, line);
+    if (year < leaves) return { ...this.#moving(s.stay, line.points[0]!), lost: true };
+    return this.#moving(b.stay, along(line, (year - leaves) / (b.from - leaves)));
+  }
+  /** When it set out. A year between two places is not a year on the road, so the way is given the time it needs. */
+  #leaves(a: Timed, b: Timed, line: Line): number {
+    const needs = (line.run.at(-1)! / 5e4 + 3) * DAY;
+    return b.from - a.to > Math.max(2 * needs, 60 * DAY) ? b.from - needs : a.to;
   }
   #moving(stay: Stay, ground: LonLat): Where {
     return { ground, known: false, stay, ...(stay.sure ? { sure: stay.sure } : {}) };
@@ -333,8 +343,10 @@ export class Records {
       const line = b && b.from > s.to ? this.#leg(e, way, i) : undefined;
       if (!b || !line) return;
       const long = line.run.at(-1)! || 1;
+      const leaves = this.#leaves(s, b, line);
+      if (leaves > s.to) out.push({ at: line.points[0]!, year: leaves, known: false });
       line.points.slice(1, -1).forEach((p, k) => {
-        const year = s.to + ((b.from - s.to) * line.run[k + 1]!) / long;
+        const year = leaves + ((b.from - leaves) * line.run[k + 1]!) / long;
         out.push({ at: p, year, known: false, ...(b.stay.sure ? { sure: b.stay.sure } : {}) });
       });
     });

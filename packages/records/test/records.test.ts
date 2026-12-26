@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apart, open, readWhen, sayWhen, stretches, year } from '../src/index.ts';
+import { apart, open, Records, readWhen, sayWhen, stretches, year } from '../src/index.ts';
 
 const world = open();
 const franklin = world.get('benjamin-franklin')!;
@@ -58,6 +58,20 @@ describe('a life', () => {
   it('draws its path in order of time', () => {
     const years = world.path(franklin).map((p) => p.year);
     expect(years).toEqual([...years].sort((a, b) => a - b));
+  });
+  it('does not stretch a journey over a year that nobody wrote about', () => {
+    const at = (lon: number, when: string) => ({ at: { on: 'earth', point: [lon, 40] as const }, when });
+    const e = {
+      id: 'somebody',
+      kind: 'person',
+      name: 'Somebody',
+      source: 's',
+      matters: { across: 1, over: 1 },
+      where: [at(-75, '1700'), at(-73, '1702')],
+    };
+    const one = new Records([e], {}, []);
+    expect(one.where(e, 1701.5)).toMatchObject({ known: false, lost: true, ground: [-75, 40] });
+    expect(one.where(e, 1701.999)?.lost).toBeUndefined();
   });
   it('is carried by a ship', () => {
     const cook = world.where(world.get('james-cook')!, 1769.5)!;

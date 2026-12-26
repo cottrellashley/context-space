@@ -86,7 +86,7 @@ function visit(event: Entry): void {
   if (!at) return;
   if (followed && !records.where(followed.entry, year)) followed = undefined;
   visited = event;
-  const across = clamp(world.view.across, 8e5, 3e6);
+  const across = clamp(world.view.across, 8e5, 1.8e6);
   if (followed) followed.across = followed.wide = across;
   world.go({ lon: at[0], lat: at[1], across, year, run: false });
 }
@@ -122,7 +122,7 @@ function heading(year: number): Shown['heading'] {
   if (visited) {
     const who = others(visited);
     const say = `${sayWhen(visited.when!)}. ${visited.say ?? ''}`;
-    return { name: visited.name, say: who.length ? `${say} Touch a name to follow it from here.` : say };
+    return { name: visited.name, say: who.length ? `${say} Touch a name to go on with them.` : say };
   }
   if (!followed) return undefined;
   const { entry } = followed;
@@ -138,7 +138,9 @@ function heading(year: number): Shown['heading'] {
   if (!w) return { name: entry.name, say: followed.ended ? 'The record ends here.' : (entry.say ?? '') };
   if (entry.repeats) return { name: entry.name, say: entry.say ?? '' };
   const place = nameOf(w);
+  if (!place && w.lost) return { name: entry.name, say: 'Nobody wrote down where.' };
   if (!place) return { name: entry.name, say: w.known ? '' : 'On the way.' };
+  if (w.lost) return { name: entry.name, say: `Last known in ${place}.` };
   const sure = w.sure === 'guess' ? 'perhaps ' : w.sure === 'likely' ? 'probably ' : '';
   return {
     name: entry.name,
@@ -160,7 +162,7 @@ function trail(f: Followed, view: View, at: LonLat): Stroke[] {
   let n = 0;
   for (let i = 1; i < path.length; i++) {
     const [a, b] = [path[i - 1]!, path[i]!];
-    if (a.known && b.known && a.year !== b.year && a.at[0] === b.at[0] && a.at[1] === b.at[1]) continue;
+    if (a.at[0] === b.at[0] && a.at[1] === b.at[1]) continue;
     if (a.year > view.year) break;
     const end: LonLat = b.year > view.year ? at : b.at;
     n++;
@@ -332,8 +334,12 @@ export const lives: Guest = {
     });
   },
   show,
-  spans: () => followed?.spans ?? [],
+  spans() {
+    if (!visited) return followed?.spans ?? [];
+    const at = NOW - middle(visited);
+    return [...(followed?.spans ?? []), { from: at + DAY, to: at - DAY, speed: DAY / 2, ease: 8 }];
+  },
   get mood() {
-    return followed?.entry.id ?? '';
+    return `${followed?.entry.id} ${visited?.id}`;
   },
 };
