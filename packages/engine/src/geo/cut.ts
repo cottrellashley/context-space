@@ -13,7 +13,7 @@ const MOST = 320;
 /** A whole ring with no more corners than this is drawn round. */
 const PEBBLE = 7;
 /** How far from a corner it begins to be rounded, as a share of the side that leads to it. */
-const ROUNDED = Number((globalThis as any).ROUNDED ?? 0.36);
+const ROUNDED = 0.36;
 
 /**
  * Rings as they are seen on the globe or the map: each is walked along, the stretches in sight are kept, the exact points

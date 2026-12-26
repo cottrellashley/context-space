@@ -49,7 +49,7 @@ const night = (globe: Globe): number =>
   clamp((0.2 - lit(globe.x / globe.size, -globe.y / globe.size, globe.z)) / 0.24) * clamp(globe.z * 6);
 
 /** From this height on a town of each size has a light of its own: only the largest on a small globe, and all of them on a large one. */
-const SEEN = [0, 560, 300, 130, 60] as const;
+const SEEN = [0, 760, 420, 210, 110] as const;
 
 /** The lights of towns on the side of the Earth that is dark: little gaps of bare paper in the engraving, or chalk on the board. */
 export function drawLights(pen: Pen, globe: Globe, lights: Lights, ago: Ago): void {
@@ -57,7 +57,7 @@ export function drawLights(pen: Pen, globe: Globe, lights: Lights, ago: Ago): vo
   const round = ease(globe.round, 0.8, 1);
   if (round <= 0 || ago > lights.from[0]!) return;
   const { board, line, paper } = pen.inks;
-  const large = 0.75 + 0.35 * partLog(pen.px, 200, 900);
+  const large = 0.5 + 0.6 * partLog(pen.px, 110, 900);
   const dots = (more: number) => (to: { moveTo(x: number, y: number): void; arc: CanvasPath['arc'] }) => {
     for (let i = 0; i < lights.count && lights.from[i]! >= ago; i++) {
       const size = lights.sizes[i]!;

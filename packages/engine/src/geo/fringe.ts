@@ -74,12 +74,34 @@ export class Fringe {
     const q = w * x - u * z;
     const r = u * y - v * x;
     const wide = this.#wide;
-    globe.lay(x - u * wide, y - v * wide, z - w * wide);
-    to.moveTo(globe.x, globe.y);
-    globe.lay(x + p * long, y + q * long, z + r * long);
-    to.lineTo(globe.x, globe.y);
+    globe.lay(x, y, z);
+    this.#x = globe.x;
+    this.#y = globe.y;
+    this.#end(to, x - u * wide, y - v * wide, z - w * wide, wide, true);
+    this.#end(to, x + p * long, y + q * long, z + r * long, long, false);
     // it is filled, and what is filled is closed by itself
-    globe.lay(x + u * wide, y + v * wide, z + w * wide);
-    to.lineTo(globe.x, globe.y);
+    this.#end(to, x + u * wide, y + v * wide, z + w * wide, wide, false);
+  }
+
+  /** Where the foot of the stroke in hand stands on the page. */
+  #x = 0;
+  #y = 0;
+
+  /**
+   * One of the three points of a stroke, which is so far from its foot. A flat map is stretched beside the poles, and the ground with
+   * it, but a stroke is only a mark, so it comes out no wider and no longer than it would be on the globe.
+   */
+  #end(to: Sheet, x: number, y: number, z: number, far: number, first: boolean): void {
+    const globe = this.#globe!;
+    globe.lay(x, y, z);
+    let dx = globe.x - this.#x;
+    let dy = globe.y - this.#y;
+    if (globe.round < 1) {
+      const less = Math.min(1, (far * globe.size) / Math.max(1e-12, Math.sqrt(dx * dx + dy * dy)));
+      dx *= less;
+      dy *= less;
+    }
+    if (first) to.moveTo(this.#x + dx, this.#y + dy);
+    else to.lineTo(this.#x + dx, this.#y + dy);
   }
 }
