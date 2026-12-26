@@ -5,7 +5,7 @@
   "description": "Everything people know, as one continuous world: an engine, a library of living assets, and the site they make.",
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": ">=22.18"
   },
   "workspaces": [
     "packages/*",
@@ -19,7 +19,8 @@
     "lint": "biome check .",
     "format": "biome check --write .",
     "types": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "sheet": "node tools/sheet.ts"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.12",

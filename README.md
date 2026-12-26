@@ -12,7 +12,7 @@ Live at https://context-space.vercel.app
 
 ## Start
 
-It needs Node 22.12 or newer.
+It needs Node 22.18 or newer.
 
 ```sh
 npm ci

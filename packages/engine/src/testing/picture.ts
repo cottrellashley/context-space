@@ -222,3 +222,25 @@ export async function sheet(
   });
   return canvas;
 }
+
+/** How far a drawing goes beyond the bounds it gives, in its own units, at a moment. 0 if it keeps to them. */
+export async function spillOf(asset: AnyAsset, shot: Shot = {}, library?: Library): Promise<number> {
+  const { px = 200, inks = PAPER } = shot;
+  const margin = 0.6;
+  const canvas = await shoot(asset, { ...shot, px, inks, margin, dpr: 1 }, library);
+  const [left, right, top, bottom] = asset.facts.bounds ?? [-0.5, 0.5, -0.5, 0.5];
+  const data = pixels(canvas);
+  const [r, g, b] = [data[0]!, data[1]!, data[2]!];
+  let spill = 0;
+  for (let y = 0; y < canvas.height; y++) {
+    for (let x = 0; x < canvas.width; x++) {
+      const i = (y * canvas.width + x) * 4;
+      if (Math.abs(data[i]! - r) + Math.abs(data[i + 1]! - g) + Math.abs(data[i + 2]! - b) < 24) continue;
+      const u = (x + 0.5) / px - margin + left;
+      const v = (y + 0.5) / px - margin + top;
+      spill = Math.max(spill, left - u, u - right, top - v, v - bottom);
+    }
+  }
+  // the width of a line lies on both sides of it, and is not counted
+  return Math.max(0, spill - 2 / px);
+}
