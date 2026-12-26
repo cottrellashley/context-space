@@ -63,6 +63,46 @@ Each could keep the same shape: something physical, a last physical event, a sig
 
 Only the row for the eye has been researched here. The rest is an outline.
 
+## How it fits a world made of records
+
+The larger aim is an encyclopedia with a real universe underneath it. Everything is a record with a time, a place and links, and new records can simply be added. The world of the mind fits this if an idea is a record too.
+
+**An idea has no place of its own. What holds it has one.** So an idea is never put on the globe. It is found there through its holdings, and each of those has a time and a place like anything else.
+
+| Record | What it says | Time and place |
+| --- | --- | --- |
+| **Idea** | What it is, what it is like, what it rests on, what it contradicts | None of its own |
+| **Holding** | Who or what holds the idea: a person, a book, a building, a tool | From when, to when, and where the holder is |
+| **Crossing** | One holder passes it to another, by which sense, carried by what | Leaves one place and time, arrives at another |
+
+A crossing is an event like a battle or a meeting, so it needs no special kind of record. An idea with no holder left is lost, and one that is found again in a book has a gap in its line.
+
+### One idea, followed
+
+| When | Where | What happens | In these terms |
+| --- | --- | --- | --- |
+| By March 1747 | London to Philadelphia | Peter Collinson sends an electric tube with directions, and Franklin starts experimenting. | A thing crosses, and starts a thought |
+| From 1747 | Philadelphia to London | Franklin writes his findings and proposals to Collinson. | Crossing, by letter |
+| April 1751 | London | The letters are printed as a book. | A new holder, with many copies |
+| Before May 1752 | France | Dalibard translates it. | Crossing, by book |
+| 10 May 1752 | Marly-la-Ville | A tall metal rod, put up to test the idea, draws electricity from a cloud. | The idea acts on the physical world |
+| June 1752 | Philadelphia | By Priestley's later account, Franklin flies the kite. | The same idea, tested again |
+
+Sources: [Franklin to Collinson, 28 March 1747](https://founders.archives.gov/documents/Franklin/01-03-02-0055), [the book of April 1751](https://founders.archives.gov/documents/Franklin/01-04-02-0039), [the kite](https://founders.archives.gov/documents/Franklin/01-04-02-0135), and [Dalibard](https://en.wikipedia.org/wiki/Thomas-Fran%C3%A7ois_Dalibard), which is a secondary source to replace. The dates between are only as exact as these.
+
+### What a person would see
+
+- **From the physical side**, an idea is a lens. Choose it and the globe shows who held it at the date on the clock, and its crossings as journeys, some taking weeks by ship.
+- **From the mind's side**, the same records are arranged by what they are like and what they rest on. Franklin's idea stands beside other ideas about electricity, whoever had them.
+- **The way between** is any holder. Go to Franklin in 1747, and his mind opens onto the ideas he is recorded as holding then.
+- **Time is shared.** Both worlds read one clock. At a date before anybody held an idea, its place in the mind is empty.
+
+### What to be careful about
+
+- A holding needs evidence, such as a letter or a book. We can say what somebody wrote, and seldom what they thought.
+- Two people can reach one idea separately. Then it has two beginnings and no crossing between them, and the record must allow it.
+- "First held" means first recorded. For mathematics it must not say whether the idea was made or found. That stays open, like the larger question.
+
 ## What the science says
 
 | Finding | Source |
