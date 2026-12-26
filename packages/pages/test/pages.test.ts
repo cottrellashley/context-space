@@ -1,8 +1,9 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { chance } from '../src/figures/buildup.ts';
 import { figures } from '../src/figures/index.ts';
 import { addressesIn, read } from '../src/markdown.ts';
+import { pages, sourced } from '../src/written.ts';
 
 const at = (path: string): URL => new URL(path, import.meta.url);
 const site = JSON.parse(readFileSync(at('../../../public/data.json'), 'utf8')) as {
@@ -10,7 +11,7 @@ const site = JSON.parse(readFileSync(at('../../../public/data.json'), 'utf8')) a
   plates: { id: string }[];
 };
 const sims = [...readFileSync(at('../../../public/sims.js'), 'utf8').matchAll(/TS\.sim\("([^"]+)"/g)];
-const names = readdirSync(at('../src/written/')).map((f) => f.replace('.md', ''));
+const names = [...pages.keys()];
 const KNOWN: Record<string, readonly string[]> = {
   page: names,
   figure: Object.keys(figures),
@@ -18,17 +19,32 @@ const KNOWN: Record<string, readonly string[]> = {
   plate: site.plates.map((p) => p.id),
   sim: sims.map((m) => m[1]!),
 };
-const written = (id: string) => read(id, readFileSync(at(`../src/written/${id}.md`), 'utf8'));
 
 describe('the written pages', () => {
-  it.each(names)('%s can be read, has sources, and leads somewhere', (id) => {
-    const page = written(id);
+  it.each(names)('%s can be read, has sources, and leads somewhere', async (id) => {
+    const page = await pages.get(id)!();
     expect(page.sources?.length).toBeGreaterThan(0);
     for (const { way, id: to, ago } of addressesIn(page)) {
       if (way === 'go') expect(ago === undefined || Number.isFinite(ago), to).toBe(true);
       else expect(KNOWN[way], `${way}:${to}`).toContain(to);
     }
   });
+});
+
+it('a page in a recipe has the sources of what points to it, once each', async () => {
+  expect(pages.has('electron')).toBe(true);
+  const page = { id: 'a', name: 'A', say: 'A', sources: [{ title: 'Mine', url: 'https://one' }] };
+  const sources = {
+    x: { title: 'One', url: 'https://one' },
+    y: { title: 'Two', url: 'https://two' },
+    z: { title: 'Three', url: 'https://three' },
+  };
+  const assets = [
+    { page: 'a', source: 'x' },
+    { page: 'a', source: 'y' },
+    { page: 'b', source: 'z' },
+  ];
+  expect(sourced(page, { assets, sources }).sources?.map((s) => s.title)).toEqual(['Mine', 'Two']);
 });
 
 describe('reading a page', () => {
