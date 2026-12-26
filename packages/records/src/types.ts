@@ -46,8 +46,14 @@ export interface Link {
 /** Anything that has a time, a place, or neither but is held by something that has. */
 export interface Entry {
   readonly id: string;
-  /** A word from `lenses.json`. It chooses a lens and a mark, and nothing in the reader depends on it. */
-  readonly kind: string;
+  /** What it is: a person, an event, a star, a planet. It chooses a lens and a mark, and the reader does not depend on it. */
+  readonly type: string;
+  /** Which of its type it is, such as a battle, a supergiant or an ice giant. The map shows the others beside it. */
+  readonly kind?: string;
+  /** One of the few that can be picked on the map. The rest are met on the way. */
+  readonly chosen?: true;
+  /** The name of its history in stages, for something that changes as it ages, such as a star. */
+  readonly history?: string;
   readonly name: string;
   readonly say?: string;
   readonly when?: string;
@@ -73,7 +79,7 @@ export interface Entry {
 export interface Lens {
   readonly id: string;
   readonly name: string;
-  readonly kinds?: readonly string[];
+  readonly types?: readonly string[];
 }
 export interface Source {
   readonly title: string;

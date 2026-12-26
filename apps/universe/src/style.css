@@ -18,6 +18,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #lens button[aria-pressed="true"], #date b { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
 #mini { width: 300px; height: 230px; margin: 14px 0 0 -6px; pointer-events: auto; }
 #mini.minimap { overflow: clip; }
+/* over land the map would be lost, so the page shows through a little behind it */
+#mini::before { content: ""; position: absolute; inset: 0; background: var(--paper); opacity: 0.8; mask: linear-gradient(90deg, #0000, #000 18px calc(100% - 18px), #0000), linear-gradient(#0000, #000 18px calc(100% - 18px), #0000); mask-composite: intersect; }
 #date { right: 28px; text-align: right; }
 #date b { display: inline-block; font: 400 30px/1.2 "TS Display", serif; padding: 0 4px; white-space: nowrap; }
 #date span { display: block; font-style: italic; padding-right: 4px; margin-top: 2px; }

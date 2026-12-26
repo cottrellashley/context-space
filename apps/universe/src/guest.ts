@@ -1,4 +1,5 @@
 import type { Lens } from './earth.ts';
+import { lives } from './lives/index.ts';
 import type { Name } from './names.ts';
 import type { Span } from './pace.ts';
 import type { PlaceId } from './places.ts';
@@ -24,6 +25,8 @@ export interface View {
   readonly dark: boolean;
   readonly width: number;
   readonly height: number;
+  /** Seconds since the reader last moved the view by hand. */
+  readonly idle: number;
   /** A point of the ground on the page, or nothing when it is round the back. */
   put(lon: number, lat: number): { readonly x: number; readonly y: number } | undefined;
 }
@@ -48,6 +51,8 @@ export interface World {
   /** Goes anywhere on the Earth by the way that everything uses. `across` is how wide the page should be there. */
   go(to: { lon: number; lat: number; across: number; year?: number; run?: boolean }): void;
   run(on: boolean): void;
+  /** Keeps something in the middle, a little more in every frame. A hand on the page and a journey both come first. */
+  hold(to: { lon: number; lat: number; across: number }, dt: number): void;
   readonly view: View;
 }
 /** Something that lives on the Earth and is not part of it, such as the people in the records. */
@@ -56,8 +61,10 @@ export interface Guest {
   show(view: View): Shown;
   /** How fast it would like time to go, in years before 2026. The slowest wish in view is the one that is kept. */
   spans?(view: View): readonly Span[];
+  /** Anything that is different when the wishes are. */
+  readonly mood?: string;
   /** A touch on the ground. Says whether it was taken. */
   touch?(view: View, x: number, y: number): boolean;
 }
 /** Everything that has been asked in. */
-export const guests: Guest[] = [];
+export const guests: Guest[] = [lives];
