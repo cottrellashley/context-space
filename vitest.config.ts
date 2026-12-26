@@ -8,6 +8,8 @@ export default defineConfig({
       'apps/*/test/**/*.test.ts',
       'tools/**/*.test.ts',
     ],
+    // these need a browser, and have a command of their own
+    exclude: ['**/node_modules/**', '**/test/browser/**'],
     // the rules draw every asset many times over its life
     testTimeout: 60_000,
   },

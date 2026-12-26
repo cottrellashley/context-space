@@ -20,6 +20,7 @@
     "format": "biome check --write .",
     "types": "tsc --noEmit",
     "test": "vitest run",
+    "test:browser": "vitest run --config vitest.browser.config.ts",
     "sheet": "node tools/sheet.ts",
     "look": "node tools/look.ts"
   },
@@ -27,6 +28,7 @@
     "@biomejs/biome": "2.6.12",
     "@napi-rs/canvas": "1.2.1",
     "@types/node": "22.20.8",
+    "playwright-core": "1.63.0",
     "typescript": "7.1.2",
     "vite": "8.4.6",
     "vitest": "5.1.2"
