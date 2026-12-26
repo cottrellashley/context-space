@@ -192,7 +192,7 @@ export class MiniMap {
       b.type = 'button';
       this.#way.append(b);
     }
-    this.#all.textContent = 'Everything';
+    this.#all.textContent = 'All types';
     this.#all.addEventListener('click', () => this.#look(undefined));
     this.#type.addEventListener('click', () => this.#look(this.#was));
     root.append(this.#canvas, this.#way);
@@ -287,7 +287,7 @@ export class MiniMap {
 
   show(state: MapState): void {
     const { dt, dark, ago } = state;
-    if (!this.#w || !this.#root.offsetParent) return;
+    if (!this.#w || !this.#root.getClientRects().length) return;
     this.#sec += this.#still.matches ? 0 : dt;
     if (this.#dark !== dark) {
       this.#dark = dark;
@@ -388,7 +388,7 @@ export class MiniMap {
     const e = this.#engraver;
     if (!e || !this.#flow) return;
     e.begin(this.#w, this.#h, Math.min(devicePixelRatio || 1, 2), this.#sec);
-    e.field([[this.#flow, 1]], this.#layNow(), [], { strong: dark ? 0.42 : 0.5, tint: dark ? 0.06 : 0.07 });
+    e.field([[this.#flow, 1]], this.#layNow(), [], { strong: dark ? 0.42 : 0.5, tint: dark ? 0.03 : 0.025 });
     for (const s of this.#spots) {
       if (s.ink < 0.02) continue;
       const own = s.kind.id === selected && age !== undefined ? age : s.kind.from - ago;
