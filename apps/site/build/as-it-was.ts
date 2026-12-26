@@ -6,7 +6,6 @@
 import { readFileSync } from 'node:fs';
 import { type Id, inOrder, type Knowledge, type Place, partsOf } from '@hkp/knowledge';
 import type { dataOf } from './data.ts';
-import type { frontOf } from './front.ts';
 
 interface Was {
   readonly ideas: readonly Id[];
@@ -94,26 +93,5 @@ export function dataAsItWas(data: ReturnType<typeof dataOf>, knowledge: Knowledg
       return { ...first, w, h, flow: 'x', nodes: Object.fromEntries(places), parts, edges, streams };
     }),
     old_plates: data.old_plates,
-  };
-}
-
-export function frontAsItWas(front: ReturnType<typeof frontOf>) {
-  const { folds, ...lines } = front.geo.brain;
-  // the last place of each of its long lines was written by hand, without the point
-  const line = (numbers: readonly number[]) => [...numbers.slice(0, -2).map(pointed), ...numbers.slice(-2)];
-  const brain = {
-    ...Object.fromEntries(Object.entries(lines).map(([name, numbers]) => [name, line(numbers)])),
-    folds: folds.map((fold) => fold.map(pointed)),
-  };
-  return {
-    ...front,
-    fields: Object.fromEntries(
-      Object.entries(front.fields).map(([id, field]) => [
-        id,
-        { ...field, figures: field.figures.map((figure) => ({ ...figure, up: pointed(figure.up) })) },
-      ]),
-    ),
-    ago: front.ago.map((years) => (years === 6e-6 ? raw('6e-06') : years)),
-    geo: { ...front.geo, brain },
   };
 }

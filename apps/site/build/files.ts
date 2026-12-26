@@ -5,7 +5,7 @@
 import type { Knowledge } from '@hkp/knowledge';
 import { read } from '@hkp/knowledge/read';
 import { tokensCss } from '../../../tools/look.ts';
-import { dataAsItWas, frontAsItWas, orderAsItWas } from './as-it-was.ts';
+import { dataAsItWas, orderAsItWas } from './as-it-was.ts';
 import { dataOf } from './data.ts';
 import { fonts } from './fonts.ts';
 import { frontOf } from './front.ts';
@@ -40,8 +40,7 @@ const inside = (folder: string, markup: string, id: string, data: unknown): stri
 function front(): string {
   const all = knowledge();
   const [geo, extents] = ['front/geo.json', 'front/extents.json'].map((path) => JSON.parse(older(path)));
-  const data = frontAsItWas(frontOf(all, { geo, extents }));
-  return inside('front', counted(older('front/markup.html'), all), 's-data', data);
+  return inside('front', counted(older('front/markup.html'), all), 's-data', frontOf(all, { geo, extents }));
 }
 
 function plates(): string {
