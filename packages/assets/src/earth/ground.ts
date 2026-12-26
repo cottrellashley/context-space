@@ -1,5 +1,5 @@
 import { Cut, clamp, ease, type Globe, mix, mixInk, type Pen } from '@hkp/engine';
-import { onGlobe, shifted } from '../_shared/edge.ts';
+import { crescent, onGlobe, shifted } from '../_shared/edge.ts';
 import { layRafts } from '../_shared/rafts.ts';
 import type { Amounts } from './amounts.ts';
 import { Cap } from './caps.ts';
@@ -18,6 +18,8 @@ import { drawWaterlines, Lakes } from './water.ts';
 /** When plants began to spread over the land, and when today's deserts came to be drawn as they are. */
 const PLANTS = 4.75e8;
 const DESERTS = [3e6, 1e7] as const;
+/** How far out of register the wash lies that covers the globe, to the right and down. */
+const WASH = [0.022, 0.019] as const;
 
 /** Everything that lies on the globe, from the bottom of the sea to the top of the ice, but for the tone that is engraved over it. */
 export class Ground {
@@ -56,7 +58,7 @@ export class Ground {
     const { now, ago } = view;
     this.#freeze(ago, amounts);
     // the sea is washed a little out of register, and leaves a crescent of paper towards the light
-    shifted(pen, globe, 0.022, 0.019, now.flood > 0 ? colours.sea : colours.rock);
+    shifted(pen, globe, ...WASH, now.flood > 0 ? colours.sea : colours.rock);
     onGlobe(pen, globe, () => {
       this.#seaIce.draw(pen, this.#onSea, colours.ice);
       if (now.flood < 1) this.#first(pen, view, colours);
@@ -122,6 +124,8 @@ export class Ground {
     const close = (1.2 / px) * (1 - open);
     rafts.each((part) => pen.fill(part), close + line, 0.8 * line);
     rafts.each((part) => pen.fill(part, mixInk(colours.crust, colours.rock, 1 - open)), close);
+    // lava glows to its very edge, and the wash of cold rock leaves a crescent of paper there
+    if (open < 1) crescent(pen, globe, WASH[0] * (1 - open), WASH[1] * (1 - open), pen.inks.paper);
   }
 
   /** The land that rides on the plates, and what lies on it. */
