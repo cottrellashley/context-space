@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2002,
     url: 'https://www.ncbi.nlm.nih.gov/books/NBK26834/',
   },
+  'clark-2018': {
+    title: 'Biology 2e',
+    by: 'Mary Ann Clark, Matthew Douglas and Jung Choi, for OpenStax',
+    year: 2018,
+    url: 'https://openstax.org/books/biology-2e/pages/1-introduction',
+  },
   'moody-2024': {
     title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
     by: 'Edmund R. R. Moody and others, in Nature Ecology & Evolution 8',
