@@ -1,12 +1,19 @@
 # The laws of the world
 
-These are the requirements for The Human Knowledge Project: one universe that can be travelled, and everything in it an asset with coordinates. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
+These are the requirements for The Human Knowledge Project: an encyclopaedia of human knowledge with a game engine and a whole website in it. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
 
 This is a living document. [vision.md](vision.md) says what the platform is for and [plan.md](plan.md) says what is built when. Where either differs from this page, this page is newer.
 
 ## The system
 
-There is one universe. What a person sees of it depends on four things.
+The project has two halves of equal weight, and they share the same assets.
+
+- **The universe** shows things in their place and time. A person travels to them.
+- **The pages** explain things. A person learns at their own pace, through plates, lessons and simulations.
+
+Every subject belongs: wars and cars as much as physics, chemistry and computer science.
+
+What a person sees of the universe depends on four things.
 
 | | What it is | How a person changes it |
 | --- | --- | --- |
@@ -17,9 +24,11 @@ There is one universe. What a person sees of it depends on four things.
 
 Everything else is an **asset with coordinates**. A star, a continent, a battle, a person and an idea each say at which scales, at which dates, around which object and through which lenses they are there. When the four settings meet an asset's coordinates, it can be seen and chosen. When they do not, it is out of the way.
 
-So there is only one way to add anything: give it coordinates.
+An asset also carries **tags**, which say what it is. Benjamin Franklin is a human, and an electron is a particle. Tags let lenses, the mini-map and the pages find it.
 
-For example, the Albany Congress of 1754 appears when the view is on the Earth, close enough to see the American colonies, in the summer of 1754, through a lens that shows events. Zoom out to the Solar System, or move ten years on, and it is gone.
+So there is only one way to add anything. It is like filling in a recipe and handing it in: what it is, when and where it was, what it is linked to, how it looks and moves, and the pages that explain it.
+
+For example, the Albany Congress of 1754 appears when the view is on the Earth, close enough to see the American colonies, in the summer of 1754, through a lens that looks for the tag "event". Zoom out to the Solar System, or move ten years on, and it is gone.
 
 The universe has two boundaries. At one, a **side page** opens to explain what was chosen. At the other, the **world of the mind** begins.
 
@@ -29,6 +38,17 @@ The universe has two boundaries. At one, a **side page** opens to explain what w
 | U2 | Everything in the universe is an asset with coordinates: when, where, at which scales, around which object, through which lenses, and what it is linked to. Assets come at every size, and each belongs to larger ones and holds smaller ones. | Choose any asset. The world can list all of its coordinates. From one person, move out to their city, their nation and their age. | Settled, C19 |
 | U3 | The state decides what can be seen and what can be chosen, and nothing else does. Coming closer brings out more of what matters there. | For any state, a script can list what should be visible. The screen shows exactly that, and every asset it shows opens with a click or a tap. | Settled, C24 |
 | U4 | Any new data can be put into the system by giving it coordinates. A new asset, story or lens needs no change to the engine. | Add a person nobody prepared for, using only a data file. They are there at the right dates, places and scales. | Settled, C23 |
+| U5 | Every asset has tags that say what it is. Lenses, the mini-map and the pages all choose by tag. | Tag one new asset "human" and nothing else. It appears wherever humans are shown, and nowhere has to be told about it. | Settled, C33 |
+| U6 | An asset is added by handing in one filled-in recipe. It can bring its own pages, simulations and forms with it, beside those that the engine already has. | Someone who has never seen the engine adds an asset from the recipe alone. If something is missing, they are told what. | Settled, C34 |
+
+## The pages
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| P1 | The pages are a complete website of their own. A person can learn from them without going through the universe. | Arrive on a page from a search engine. Its plate, its lessons and its neighbours can all be reached from there. | Settled |
+| P2 | Any subject can have a place, whether or not there is anything to see in the universe. | Add computer science. Its plates and lessons work before it has a single object in the universe. | Settled, C35 |
+| P3 | Choosing an asset can lead to the plates that explain it, and a plate can lead back to its assets. | Choose an electron and reach quantum mechanics. From there, find the electron again. | Settled |
+| P4 | Whole simulations and interactive objects can be put inside a page, in the same theme as everything else. | Put an asset from the universe into a lesson. It works there, and looks as if it was made for it. | Settled |
 
 ## The boundaries
 
@@ -52,10 +72,11 @@ Every law has a number that never changes and is never used again. A law that is
 
 ## Words used here
 
-- An **asset** is anything in the universe. It has a **record**, which is what we know about it, and a **form**, which is how it looks and behaves. One form can serve many records of the same kind.
+- An **asset** is anything in the universe. It has a **record**, which is what we know about it, and a **form**, which is how it looks and behaves. One form can serve many records of the same kind. It can have pages too.
 - The **chosen** thing, or the **subject**, is the one the view is centred on.
 - A **story** is a route through the assets.
 - The **map** is the front page as it is today, where things are placed by scale and complexity on the **field**, a flow of fine lines. Beside the universe it becomes the **mini-map**. The laws of the field are about the map.
+- A **plate** is a subject to study, made of ideas and lessons.
 - The **open world** is the universe seen from inside, where things are where and when they really were.
 - **Complexity** has two uses. In the universe it is the object that is chosen. On the map it is also the direction from simple things at the bottom to complex things at the top.
 
@@ -233,7 +254,7 @@ A lesson is a ground-level page that teaches one idea, such as Newton's laws wit
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
 | L1 | A lesson has a hands-on simulation of the idea it teaches, inside the page. | On the page about forces, a person can push something and see how it moves. | Settled |
-| L2 | The simulations are our own, built on the same engine and with the same look as the rest. | A simulation from a lesson and an asset from the map look like one family. | Exploring |
+| L2 | The simulations in lessons are our own, built on the same engine. | Every simulation in a lesson uses the shared engine. | Exploring |
 | L3 | A simulation obeys the real law it teaches. | Change one quantity. The result matches the formula on the page. | Exploring |
 | L4 | The person tries something first, and the explanation follows. | The first thing to do is on the first screen of the page. | Exploring |
 | L5 | The text and the simulation act on each other. | A step in the text can set up the simulation, and can tell when the person has reached the answer. | Exploring |
@@ -299,6 +320,9 @@ Each of these needs a decision or a working model before the rebuild.
 | C30 | Scrolling was agreed as the way through time. But time is now a line to drag, and in a world with a camera scrolling usually zooms. A side page also has to scroll. An earlier time slider was rejected as ugly and separate. | In the universe, let scrolling zoom and let the line move time. Let a side page scroll by itself. Make the line part of the world, showing the history of the chosen thing and not a plain control. Scrolling to zoom is the working choice for now, and the current model works that way. The owner has not confirmed it. |
 | C31 | A side page is to open beside the universe. But a phone has no room beside anything. | On a phone, let the page rise from the bottom and leave the picture in the upper part. |
 | C32 | The mind has a world of its own (M1). But its border is to appear only on the Earth, where and when it matters. Ideas also explain stars and atoms, far from any mind. | Let side pages explain the ideas behind a star or an atom. Let the border open where somebody was thinking, so that every way into the mind starts with a person. |
+| C33 | Anyone can invent a tag. But if one person writes "human" and another "person", half of them will be missed. | Keep one list of tags, where some belong under others: a human is an animal, and an animal is alive. A recipe with an unknown tag is stopped with a suggestion. |
+| C34 | An asset can bring its own pages and code. But everything must look made by one hand (Q1), run on a phone (Q5) and be safe to open. | Give recipes a shared set of page parts, forms and simulations to choose from. Let an asset bring its own only when none of those fits, and review it first. |
+| C35 | Everything in the universe has a time and a place. But an electron is everywhere, and an algorithm is nowhere. | Let an electron be found by scale: go close enough to matter and it is there. Let an algorithm have pages, and a place only where it was invented or is at work. |
 
 ## Open questions
 
@@ -411,3 +435,4 @@ Three conflicts were settled. Time follows what is in view (T6), which answers C
 | 26 December 2026 | Narrowed to a chosen set of things, always centred. Two working choices were taken that the owner has not confirmed: the list, and time running past today (C28) |
 | 26 December 2026 | Added what the working models taught. The first flight is behind C10, C21 and C26, and the second behind T9, T10, N8 and the notes on C20, C27 and C28. The reasons are in `open-world.md`, which has not reached the main branch yet. The owner has not reacted to the second one yet |
 | 26 December 2026 | Put the whole system at the head: scale, time, complexity and lens, with everything as an asset with coordinates (U1 to U4). Added the two boundaries (B1 to B5) and C30 to C32. Folded 27 laws into others and settled three conflicts |
+| 26 December 2026 | Named the two halves, the universe and the pages (P1 to P4). Added tags and the recipe (U5, U6) and C33 to C35. The details of a recipe are being worked out separately |

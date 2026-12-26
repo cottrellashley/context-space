@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is an encyclopaedia with a real universe underneath it. What it covers has its place there, in space and in time, and you can travel to it. In space it keeps to a few chosen things. On the Earth it goes into detail. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
+The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 
@@ -20,7 +20,29 @@ Each part of the goal asks for something specific:
 
 ## The big picture
 
-Imagine an encyclopaedia where no page is only a page. Each thing it describes stands where it really was, at the time it really happened. You reach it by travelling there.
+This is more than a simulation, and more than a website. It has two halves of equal weight.
+
+| | The universe | The pages |
+| --- | --- | --- |
+| What it is | A world to travel through, built on a game engine | A complete website of plates and lessons |
+| What it is good for | Seeing where and when things were, and how they changed | Understanding how and why, at your own pace |
+| How it feels | You go there | You sit down with it |
+
+They share the same assets and the same look, and there is a way across from each to the other.
+
+Take an electron. In the universe you find it by going close enough to matter. Choose it, and you can go on to the pages on quantum mechanics. There you take the lessons in your own time, with whole simulations inside them that look and feel like the universe you came from. Any of those can lead you back.
+
+### Every subject belongs
+
+Wars, cars, physics, chemistry, computer science and music all have a place. Some are best seen in the universe, such as a battle. Some are best learned on a page, such as an algorithm. Most have something of both.
+
+### Adding knowledge is like filling in a recipe
+
+A new thing is described once: what it is, when and where it was, what it is linked to, how it looks and moves, and the pages that explain it. Then it is handed in, and it appears wherever it belongs.
+
+**Tags** say what a thing is. Benjamin Franklin is tagged as a human. That one word is enough for him to be found by anyone looking for people.
+
+## The universe
 
 There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
 
@@ -50,7 +72,7 @@ From far away the Earth is a planet. Closer in there are continents, then states
 
 ### 5. Lenses choose what you look at
 
-The world underneath is always the same. A lens decides which part of it comes forward: civilisations, peoples, animals and more. Change the lens over the same place and date, and you see another side of the same moment.
+The world underneath is always the same. A lens looks for certain tags, and so decides which part of it comes forward: civilisations, peoples, animals and more. Change the lens over the same place and date, and you see another side of the same moment.
 
 ### What it is not
 
@@ -60,14 +82,15 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 
 | Part | What it is for |
 | --- | --- |
-| The universe | The centre. A chosen set of things, where and when they really were. |
+| The universe | One half. A chosen set of things, where and when they really were. |
+| The pages | The other half. Plates and lessons on every subject. |
 | The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. Once something is chosen, it shows the others of its kind. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
-| Side pages | One edge of the universe. A page opens beside it to explain what you chose, and leads on to plates and lessons. |
+| Side pages | The way from one half to the other. A page opens beside the universe to explain what you chose, and leads on to plates and lessons. |
 | Lessons | Where an idea is explained, with something to experiment with. |
-| The world of the mind | The other edge. Its border appears on the Earth, at the times and on the things where minds matter. |
+| The world of the mind | The far edge of the universe. Its border appears on the Earth, at the times and on the things where minds matter. |
 
-It is a platform because these parts share one body of knowledge and keep growing with it. A website is only how people reach it. What exists today is the beginning.
+It is a platform because these parts share one body of knowledge and keep growing with it. What exists today is the beginning.
 
 ## What exists today
 
@@ -133,7 +156,7 @@ A person can choose something to reach, and the platform builds a visual path to
 
 ## The map and the open world
 
-The world on the front page is the map to the open universe described [above](#the-big-picture).
+The world on the front page is the map to the open universe described [above](#the-universe).
 
 - **On the map**, things are placed by scale and complexity, on the field. Stories play out there, and any asset can be opened.
 - **"Take me there"** leaves the map for the open world. The person travels smoothly through time and scale until they arrive at the real place and moment.
