@@ -19,6 +19,7 @@ const MAY: Record<string, readonly string[]> = {
   'packages/minimap/src': ['@hkp/engine', '@hkp/solid', '@hkp/assets/solid', '@hkp/look/tokens.json'],
   'packages/field/src': ['@hkp/engine'],
   'packages/knowledge/src': [],
+  'packages/border/src': ['@hkp/engine', '@hkp/eye', '@hkp/look/tokens.json'],
 };
 /** The half of the engine that has to run where there is no page. */
 const PAGELESS = ['math', 'time', 'space', 'asset', 'world', 'geo'];
