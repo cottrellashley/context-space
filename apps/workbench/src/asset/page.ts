@@ -77,6 +77,8 @@ export class AssetPage {
   readonly #ends: (() => void)[] = [];
   #stage!: Stage;
   #held: Node | undefined;
+  /** The drawings that did not come. */
+  readonly #lost = new Set<string>();
   /** How tall it was when it last came to rest. */
   #tall = 0;
   #was = '';
@@ -314,6 +316,12 @@ export class AssetPage {
     if (held === this.#held) return;
     this.#held = held;
     this.#dial.lay(held.facts.changes?.complexity ?? []);
+    const { id } = held.facts;
+    // it is on its way already, so this only waits for it with the rest
+    this.#options.library.load(id).catch(() => {
+      this.#lost.add(id);
+      this.#stage.wake();
+    });
   }
 
   /** What there is to say of what the reader has come to, when it is so tall. `close` is closer than all of it has room for. */
@@ -323,7 +331,7 @@ export class AssetPage {
     const dial = this.#world.dialOf(held);
     const hand = this.#options.library.get(held.facts.id)?.form.hand;
     this.#heading.show({ held, ago, close });
-    this.#invitations.show({ held, ago, pace, px, hint: hand?.hint });
+    this.#invitations.show({ held, ago, pace, px, hint: hand?.hint, lost: this.#lost.has(held.facts.id) });
     this.#caption.show(this.#teller.tell(held.facts, standing(ago, px, dial)));
     this.#dial.show(dial);
   }

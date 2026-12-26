@@ -137,7 +137,8 @@ body:not(.keyed) .shelf a {
 html:has(> .within) {
   overflow: hidden;
 }
-.within .library {
+.within .library,
+.within .missing::after {
   visibility: hidden;
 }
 .shelf .away canvas {

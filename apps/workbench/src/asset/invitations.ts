@@ -9,12 +9,15 @@ interface Shown {
   readonly px: number;
   /** What can be done with it, once its drawing has come. */
   readonly hint: string | undefined;
+  /** Its drawing was asked for more than once and has not come. */
+  readonly lost: boolean;
 }
 
 /** A state along scale has been reached when the thing is this much taller than the state asks for. */
 const PAST = 1.15;
 /** Of a thing with very many parts, so many are named. */
 const NAMED = 2;
+const LOST = 'The drawing could not be fetched. Load the page again.';
 
 /** What the reader can do from here: go further in, to a part or to a closer look, and take hold of the thing. */
 export class Invitations {
@@ -45,7 +48,7 @@ export class Invitations {
   }
 
   show(shown: Shown): void {
-    say(this.#hint, shown.hint ?? '');
+    say(this.#hint, shown.lost ? LOST : (shown.hint ?? ''));
     this.#lead(shown);
     this.element.hidden = !this.#hint.firstChild && !this.#further.firstChild;
   }
