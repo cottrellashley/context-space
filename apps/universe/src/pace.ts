@@ -8,6 +8,8 @@ export interface Span {
   readonly from: number;
   readonly to: number;
   readonly speed: Speed;
+  /** How sharply time comes in to it. A stretch that is one of many wants more than the rest. */
+  readonly ease?: number;
 }
 /** Something in view that has a wish about the speed of time, and how much of the view it has, from 0 to 1. */
 export interface Wish {
@@ -25,7 +27,7 @@ export function wanted(ago: number, idle: Speed, spans: readonly Span[], ease = 
   let sum = 1 / (idle * idle) ** 2;
   for (const s of spans) {
     const off = ago > s.from ? ago - s.from : ago < s.to ? s.to - ago : 0;
-    const here = s.speed + ease * off;
+    const here = s.speed + (s.ease ?? ease) * off;
     sum += 1 / (here * here) ** 2;
   }
   return 1 / Math.sqrt(Math.sqrt(sum));

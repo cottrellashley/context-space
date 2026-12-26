@@ -96,6 +96,8 @@ let ago = 2.6e8;
 let running = false;
 let lens: Lens = 'all';
 let sec = 0;
+/** When the reader last moved the view by hand. */
+let moved = -99;
 /** A journey through time that goes with a journey through space. */
 let sweep: { from: number; to: number } | undefined;
 const eye = new Eye();
@@ -244,6 +246,7 @@ function view(dt = 0): View {
     dark,
     width: W,
     height: H,
+    idle: sec - moved,
     put: (lon, lat) => {
       const p = local(lon, lat);
       if (dot(p, e) < R * 1.0002) return undefined;
@@ -267,6 +270,11 @@ const world: World = {
   run: (on) => {
     running = on;
   },
+  hold: ({ lon, lat, across }, dt) => {
+    if (points.size || eye.trip || eye.place.id !== 'earth') return;
+    const D = Math.PI / 180;
+    eye.lean(facing(places.earth, lon * D, lat * D), (across * focal) / W, 1 - Math.exp(-dt * 2.4));
+  },
   get view() {
     return view();
   },
@@ -280,7 +288,7 @@ const youngest = (): number =>
   (eye.place.id === 'heart' && eye.high < 1e18) || (eye.place.id === 'sun' && eye.high < 1e16) ? -3000 : 0;
 function rule(): void {
   const u = eye.place.id === 'earth' ? under() : { lon: 0, lat: 0 };
-  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${lens} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()}`;
+  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${lens} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${guests.map((g) => g.mood ?? '').join()}`;
   if (key === ruled) return;
   ruled = key;
   now = pace();
@@ -793,6 +801,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (!p) return;
   const [dx, dy] = [e.clientX - p.x, e.clientY - p.y];
   if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 5) p.moved = true;
+  if (p.moved) moved = sec;
   if (points.size === 1 && p.moved) {
     eye.drag(dx, dy, focal);
     const dt = Math.max(8, performance.now() - p.t);
@@ -845,6 +854,7 @@ canvas.addEventListener(
   (e) => {
     e.preventDefault();
     acted += 0.1;
+    moved = sec;
     toward(
       Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -140, 140) * (e.ctrlKey ? 0.012 : 0.0028)),
       e.clientX,
