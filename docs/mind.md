@@ -1,6 +1,6 @@
 # The world of the mind
 
-How a second world could behave, where it meets the physical one, and what one crossing taught us. Everything here is a proposal until it has been reacted to. The model is at `/prototype/mind/`.
+How a second world could behave, where it meets the physical one, and what one crossing taught us. Everything here is a proposal until it has been reacted to. The model of one crossing has been set aside and is in the history of this branch at `b9e3390`. How the border works inside the universe is in [mind-border.md](mind-border.md).
 
 The site does not say which view of reality is true. This page describes how a world in a game behaves. It is not a claim about what minds are.
 
