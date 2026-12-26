@@ -11,8 +11,8 @@ export interface City {
 
 /**
  * Some of the large cities of each age, with the year they are first counted among them and the year they were left or fell. A year
- * is written as astronomers do, with 1 BC as 0. The first years are from "Historical urban community sizes" in Wikipedia, which
- * gathers estimates by several historians. Those who were left behind, and when, is rounded.
+ * is written as astronomers do, with 1 BC as 0. The first years are those of the page on historical urban community sizes in
+ * Wikipedia, which gathers estimates by several historians. Those who were left behind, and when, is rounded.
  */
 const LIST: readonly (readonly [name: string, lon: number, lat: number, from: number, to?: number])[] = [
   ['Uruk', 45.6, 31.3, -3699, 300],
