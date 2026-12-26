@@ -12,12 +12,15 @@ export interface Room extends Size {
   readonly top: number;
 }
 
+/** Nothing is shown smaller than this, in pixels. An asset has to be good at this height, and at none below it. */
+export const SMALLEST = 24;
+
 /** How tall a drawing can be so that all of it is within some room, when its middle is in the middle of it. */
 export function fitIn(facts: AnyFacts, room: Size): number {
   const [left, right, top, bottom] = facts.bounds ?? [-0.5, 0.5, -0.5, 0.5];
   const across = room.width / (2 * Math.max(-left, right));
   const down = room.height / (2 * Math.max(-top, bottom));
-  return Math.max(24, Math.min(across, down));
+  return Math.max(SMALLEST, Math.min(across, down));
 }
 
 /**

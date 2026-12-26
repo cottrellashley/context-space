@@ -1,6 +1,6 @@
 import type { Frame, Node, Stage, Standpoint } from '@hkp/engine';
 import { make } from '../make.ts';
-import { fitIn, groundFor, type Size } from './fit.ts';
+import { fitIn, groundFor, type Size, SMALLEST } from './fit.ts';
 
 /** The reader can bring a thing down to this share of what fits before the camera holds against them. */
 const LEAST = 0.4;
@@ -100,11 +100,13 @@ export class Ground {
     this.#stage!.go(path, { fill: tall / this.#unit(node), ...(seconds === undefined ? {} : { seconds }) });
   }
 
-  /** Stand where an address says. */
+  /** Stand where an address says, but not so far off that there is nothing to be seen. */
   stand(at: Standpoint): void {
     const { camera } = this.#stage!;
-    this.loosen(at.size * Math.min(camera.screen.width, camera.screen.height));
-    camera.stand(at);
+    const across = Math.min(camera.screen.width, camera.screen.height);
+    const size = Math.max(at.size, SMALLEST / across);
+    this.loosen(size * across);
+    camera.stand({ ...at, size });
     this.#stage!.wake();
   }
 

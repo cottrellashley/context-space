@@ -1,10 +1,11 @@
 import { sources } from '@hkp/assets';
 import { type AnyFacts, curvesOf, faultsOf, type Library, type Value, type Values } from '@hkp/engine';
 import { make, say } from '../make.ts';
+import { SMALLEST } from './fit.ts';
 import type { Stopwatch } from './stopwatch.ts';
 
 /** The heights an asset has to look right at, in pixels. */
-export const HEIGHTS = [24, 80, 300, 1000] as const;
+const HEIGHTS = [SMALLEST, 80, 300, 1000] as const;
 
 interface Row {
   readonly name: string;
