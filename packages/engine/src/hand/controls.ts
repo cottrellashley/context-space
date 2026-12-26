@@ -60,10 +60,10 @@ function dress(host: HTMLElement, { time, depth, hands }: Required<ControlOption
   };
   const before = Object.keys(wear).map((name) => [name, style[name]] as const);
   Object.assign(style, wear);
-  const tab = host.getAttribute('tabindex');
-  if (tab === null) host.tabIndex = 0;
+  const reached = host.hasAttribute('tabindex');
+  if (!reached) host.tabIndex = 0;
   return () => {
     for (const [name, was] of before) if (was !== undefined) style[name as 'cursor'] = was;
-    if (tab === null) host.removeAttribute('tabindex');
+    if (!reached) host.removeAttribute('tabindex');
   };
 }
