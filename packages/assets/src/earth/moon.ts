@@ -1,4 +1,4 @@
-import { curve, ease, type Part } from '@hkp/engine';
+import { curve, ease, mix, type Part } from '@hkp/engine';
 import { placeAt, roundAt } from '../_shared/round.ts';
 import { afterwards } from '../_shared/struck.ts';
 import type { Held } from './pose.ts';
@@ -27,6 +27,12 @@ const away = curve([
   { at: afterwards(200), value: 0 },
 ]);
 
+/** While it is new it keeps to the ring that it was made of. From then on it is never quite out of sight, as `placeAt` says. */
+const free = curve([
+  { at: afterwards(1e5), value: 1 },
+  { at: afterwards(200), value: 0 },
+]);
+
 export const moon: Part<EarthValues> = {
   id: 'moon',
   asset: 'moon',
@@ -34,9 +40,8 @@ export const moon: Part<EarthValues> = {
   loose: true,
   opens: [48, 96],
   at: ({ ago, seconds }) => {
-    const [x, y] = placeAt(roundAt(seconds));
-    const far = NEAR + (FAR - NEAR) * away.at(ago);
-    return { x: x * far, y: y * far, size: SIZE };
+    const [x, y] = placeAt(roundAt(seconds), mix(NEAR, FAR, away.at(ago)), free.at(ago));
+    return { x, y, size: SIZE };
   },
   behind: ({ seconds }) => Math.cos(roundAt(seconds)) > 0,
   // it goes before the map comes to where it was

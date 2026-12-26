@@ -1,4 +1,4 @@
-import { DEGREE, TAU } from '@hkp/engine';
+import { DEGREE, ease, mix, TAU } from '@hkp/engine';
 
 /**
  * How the things lie on the page that go round the Earth: the dust that it was made of, the ring that was thrown off when it was
@@ -21,10 +21,20 @@ const FIRST = -94 * DEGREE;
  */
 export const roundAt = (seconds: number): number => FIRST - (seconds / ROUND) * TAU;
 
-/** The place on the page of what is so far round, at a distance of one from the middle. */
-export function placeAt(round: number): readonly [x: number, y: number] {
-  const across = Math.sin(round);
-  const up = OPEN * Math.cos(round);
+/** From the middle of the Earth to its edge, in heights of the Earth. */
+const EDGE = 0.5;
+
+/**
+ * The place on the page of what is so far round, when its round is so wide.
+ *
+ * On a true round the Moon would be out of sight behind the Earth for most of a minute each time, and a reader who went to it
+ * then would arrive at nothing but the Earth. `seen` is from 0 to 1, and at 1 it follows the edge of the Earth on the far side,
+ * where half of it looks over.
+ */
+export function placeAt(round: number, wide: number, seen: number): readonly [x: number, y: number] {
+  const far = Math.cos(round);
+  const across = mix(wide, EDGE, seen * ease(far, -0.1, 0.8)) * Math.sin(round);
+  const up = mix(wide * OPEN, EDGE, seen * ease(far, -0.5, 0.5)) * far;
   const [c, s] = [Math.cos(LEAN), Math.sin(LEAN)];
   return [across * c + up * s, across * s - up * c];
 }

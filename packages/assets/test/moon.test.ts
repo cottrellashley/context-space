@@ -1,5 +1,7 @@
-import { type Gesture, Globe } from '@hkp/engine';
+import { type Gesture, Globe, type Placement } from '@hkp/engine';
 import { describe, expect, it } from 'vitest';
+import { afterwards } from '../src/_shared/struck.ts';
+import { moon } from '../src/earth/moon.ts';
 import { hand } from '../src/moon/hand.ts';
 import { type Held, pose, START, type When } from '../src/moon/pose.ts';
 
@@ -50,5 +52,43 @@ describe('the hand of the Moon', () => {
     for (let i = 0; i < 120 * 12 && held.speed !== 0; i++) held = hand.step!(held, moment);
     expect(held.speed).toBe(0);
     expect(hand.step!(held, moment)).toBe(held);
+  });
+});
+
+describe('the round of the Moon about the Earth', () => {
+  type Round = Parameters<Exclude<typeof moon.at, Placement>>[0];
+  /** How far its middle is from the middle of the Earth, how far its edge is from its own middle, and whether it is behind. */
+  const seen = (seconds: number, ago: number) => {
+    const moment = { seconds, ago } as unknown as Round;
+    const { x, y, size } = (moon.at as (moment: Round) => Placement)(moment);
+    const behind = (moon.behind as (moment: Round) => boolean)(moment);
+    return { x, y, off: Math.hypot(x, y), wide: size / 2, behind };
+  };
+  const EDGE = 0.5;
+
+  it('goes before the Earth and behind it, and changes over where the two do not touch', () => {
+    for (const ago of [0, 1e9, 3e9, 4.4e9, 4.49e9, afterwards(200)]) {
+      let last = seen(0, ago);
+      let changes = 0;
+      for (let seconds = 0.1; seconds < 151; seconds += 0.1) {
+        const now = seen(seconds, ago);
+        expect(Math.hypot(now.x - last.x, now.y - last.y)).toBeLessThan(0.004);
+        if (now.behind !== last.behind) {
+          changes++;
+          expect(now.off).toBeGreaterThan(EDGE + now.wide);
+        }
+        last = now;
+      }
+      expect(changes).toBe(2);
+    }
+  });
+
+  it('is never lost behind the Earth, so that who goes to it finds it', () => {
+    for (const ago of [0, 1e8, 1e9, 3e9, 4.4e9]) {
+      for (let seconds = 0; seconds < 150; seconds += 0.5) {
+        const { off, behind } = seen(seconds, ago);
+        if (behind) expect(off).toBeGreaterThan(EDGE - 0.01);
+      }
+    }
   });
 });
