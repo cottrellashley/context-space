@@ -13,7 +13,6 @@ const middle = (from: number, to: number): number => {
   return (a + b) / 2;
 };
 
-const tagsOf = (e: Entry): readonly string[] => (e as { tags?: readonly string[] }).tags ?? [];
 const goes = (e: Entry): boolean => looks[e.type]?.touch === 'follow';
 
 /** A record as marks on the ground of one body: one for each stay, and one for each piece of the way between. */
@@ -21,11 +20,10 @@ export function marksOf(records: Records, e: Entry, on: string): Mark[] {
   if (e.repeats) return [];
   const path = records.path(e, on);
   const { from, to } = records.span(e);
-  const tags = tagsOf(e);
   const about = {
     of: e.id,
     name: e.name,
-    sort: { type: e.type, kind: e.kind ?? e.type, ...(tags.length && { tags }) },
+    sort: { type: e.type, kind: e.kind ?? e.type, tags: records.tagsOf(e) },
     across: e.matters.across,
     over: e.matters.over,
     ...(e.matters.close && { close: e.matters.close }),
@@ -49,19 +47,24 @@ export function marksOf(records: Records, e: Entry, on: string): Mark[] {
 function assetOf(records: Records, e: Entry): Asset {
   const { from, to } = records.span(e);
   const when = e.arrive ? readWhen(e.arrive.when) : { from, to };
+  const there = records.arrival(e);
   return {
     id: e.id,
     name: e.name,
     type: e.type,
     kind: e.kind ?? e.type,
-    tags: tagsOf(e),
+    tags: records.tagsOf(e),
     on: records.objectOf(e),
     from,
     to,
     across: e.matters.across,
     over: e.matters.over,
     close: e.matters.close,
-    arrive: { year: middle(when.from, when.to), across: e.arrive?.across ?? e.matters.across / 4 },
+    arrive: {
+      year: Math.min(to, Math.max(from, middle(when.from, when.to))),
+      across: there?.across ?? e.matters.across / 4,
+      ...(there && there.at !== e && { at: there.at.id }),
+    },
     ...(goes(e) && { goes: true }),
     links: records.tied(e).map(({ as, other }) => ({ as, to: other.id, name: other.name })),
     ...(e.say && { say: e.say }),

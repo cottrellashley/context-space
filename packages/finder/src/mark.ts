@@ -118,21 +118,12 @@ export function part(t: Table, ids: ArrayLike<number>): Table {
     name: (i) => t.name(ids[i]!),
     more: (i) => t.more(ids[i]!),
   });
-  for (const key of [
-    'from',
-    'to',
-    'at',
-    'across',
-    'over',
-    'close',
-    'size',
-    'whole',
-    'sort',
-    'joins',
-  ] as const) {
-    const wide = t.count ? t[key].length / t.count : 1;
+  for (const [key, column] of Object.entries(out)) {
+    if (!ArrayBuffer.isView(column)) continue;
+    const [to, old] = [column as Float64Array, t[key as 'at']];
+    const wide = t.count ? old.length / t.count : 1;
     for (let i = 0; i < ids.length; i++) {
-      for (let k = 0; k < wide; k++) out[key][i * wide + k] = t[key][ids[i]! * wide + k]!;
+      for (let k = 0; k < wide; k++) to[i * wide + k] = old[ids[i]! * wide + k]!;
     }
   }
   return out;

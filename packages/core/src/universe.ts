@@ -21,8 +21,7 @@ import { changed, type Goal, type Journey, journeyIn, type State } from './state
 export interface Lens {
   readonly id: string;
   readonly name: string;
-  /** What it shows, by type, by kind or by tag. Without any, it shows everything. */
-  readonly types?: readonly string[] | undefined;
+  /** It shows whatever has at least one of these. Without any, it shows everything. */
   readonly tags?: readonly string[] | undefined;
 }
 
@@ -200,9 +199,9 @@ export class Universe {
     const s = this.#state;
     const year = goal.year ?? (a.goes && s.year > a.from && s.year < a.to ? s.year : a.arrive.year);
     // an idea is reached through somebody who held it
-    const by = this.#loose.find((l) => l.asset === a)?.holders?.(year)[0];
-    const object = this.#holding(a.on ?? (by && this.asset(by)?.on));
-    const at = this.where(id, year);
+    const by = a.arrive.at ?? this.#loose.find((l) => l.asset === a)?.holders?.(year)[0];
+    const object = this.#holding(a.on ?? (by === undefined ? undefined : this.asset(by)?.on));
+    const at = this.where(by ?? id, year);
     const wide = a.arrive.across;
     const across = object === s.object ? Math.min(wide, Math.max(wide * 0.3, s.across)) : wide;
     const along = s.track !== undefined && this.#lives(s.track, year);
@@ -301,8 +300,10 @@ export class Universe {
   // ----------------------------------------------------------------------------------------------------- what can be seen
 
   get #tags(): readonly string[] | undefined {
-    const lens = this.lenses.find((l) => l.id === this.#state.lens);
-    return lens?.tags ?? lens?.types;
+    const { lens } = this.#state;
+    const named = this.lenses.find((l) => l.id === lens);
+    // every tag is a lens as well, and those with a name are the ones that are offered
+    return named ? named.tags : [lens];
   }
   /** What was picked and everything that is tied to it, and whoever the view goes along with. */
   get held(): ReadonlySet<string> {

@@ -22,8 +22,8 @@ export interface Asset {
   readonly across: number;
   readonly over: number;
   readonly close?: number | undefined;
-  /** The view in which it is seen best. */
-  readonly arrive: { readonly year: number; readonly across: number };
+  /** The view in which it is seen best, and what to go to if it has no place of its own. */
+  readonly arrive: { readonly year: number; readonly across: number; readonly at?: string };
   /** It goes from place to place, so the view can go along with it. */
   readonly goes?: boolean;
   readonly links: readonly Tie[];

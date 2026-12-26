@@ -31,9 +31,10 @@ const battles: Mark[] = [
 }));
 
 const plus = (more: readonly Entry[]): Records =>
-  new Records([...records.all, ...more], records.sources, records.lenses);
-function make(more: readonly Entry[] = [], all = more.length ? plus(more) : records): Universe {
+  new Records([...records.all, ...more], records.sources, records.lenses, records.tags);
+function make(more: readonly Entry[] = []): Universe {
   let t = 0;
+  const all = more.length ? plus(more) : records;
   const u = new Universe({
     start,
     objects: {
@@ -144,7 +145,7 @@ describe('the rule', () => {
       for (const e of records.all) {
         const { from, to } = records.span(e);
         // where nobody knows where somebody was, there is no place to show them in
-        const known = e.type === 'idea' || records.where(e, Math.min(to, Math.max(from, u.state.year)));
+        const known = !e.where || records.where(e, Math.min(to, Math.max(from, u.state.year)));
         const should = known ? strength(records, e, { ...u.state, stretch, reach }) : 0;
         expect(seen.get(e.id) ?? 0, `${e.id} in ${JSON.stringify(goal)}`).toBeCloseTo(
           should < 0.004 ? 0 : should,
@@ -183,7 +184,7 @@ describe('the rule', () => {
   it('takes in a person that nobody prepared for', () => {
     const someone: Entry = {
       id: 'mary-somebody',
-      type: 'person',
+      type: 'human',
       name: 'Mary Somebody',
       when: '1720/1790',
       where: [
@@ -234,31 +235,28 @@ describe('the rule', () => {
       {
         ...about,
         id: 'a-chemist',
-        type: 'person',
+        type: 'human',
         name: 'A chemist',
         when: '1743/1794',
         where: [{ at }],
-        tags: ['chemistry'],
+        tags: ['human', 'chemistry'],
       },
       {
         ...about,
         id: 'a-general',
-        type: 'person',
+        type: 'human',
         name: 'A general',
         when: '1743/1794',
         where: [{ at }],
-        tags: ['war'],
+        tags: ['human', 'warfare'],
       },
     ] as unknown as Entry[];
-    const all = new Records([...records.all, ...entries], records.sources, [
-      ...records.lenses,
-      { id: 'chemistry', name: 'Chemistry', types: ['chemistry'] },
-    ]);
-    const u = make([], all);
+    const u = make(entries);
     u.go({ year: 1770, across: 2e6, at: [2, 48], lens: 'people' });
     expect(names(u)).toEqual(expect.arrayContaining(['a-chemist', 'a-general']));
     u.go({ lens: 'chemistry' });
-    expect(names(u)).toEqual(['a-chemist']);
+    expect(names(u)).toContain('a-chemist');
+    expect(names(u)).not.toContain('a-general');
   });
 
   it('shows one thing once, in the form that a person wrote', () => {
