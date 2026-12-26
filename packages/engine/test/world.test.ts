@@ -121,6 +121,37 @@ describe('a world', () => {
       'Its part "hot" sets "colour", which is not one of the values of "ball".',
     ]);
   });
+  it('lets a part go away for what the reader does to the whole', async () => {
+    const spun = top(false);
+    const shy = asset(
+      facts({
+        ...spun.facts,
+        id: 'shy',
+        parts: [
+          {
+            id: 'grain',
+            asset: 'grain',
+            is: 'inside',
+            at: { x: 0, y: 0, size: 0.02 },
+            shown: (hand?: { turned: number }) => 1 - (hand?.turned ?? 0),
+          },
+        ],
+      }),
+      spun.form,
+    );
+    const shelf = new Library([entry(shy), entry(grain)]);
+    const world = new World({ library: shelf, root: 'shy' });
+    const there = () =>
+      world
+        .survey(world.root, { x: 195, y: 422, px: 600, turn: 0 }, screen, at(0))
+        .find((b) => b.path === 'grain')?.view.presence;
+    expect(there()).toBe(1);
+    await shelf.load('shy');
+    world.setHand(world.root, { turned: 0.75, speed: 0 });
+    expect(there()).toBe(0.25);
+    world.setHand(world.root, { turned: 1, speed: 0 });
+    expect(there()).toBeUndefined();
+  });
   it('can go round in a circle', () => {
     const world = new World({
       library,

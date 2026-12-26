@@ -127,7 +127,8 @@ parts: [
 `made-of` is for what the whole could not be there without. `inside` is for what is only found there. `loose` says that the
 drawing does not keep to true sizes, as when the Moon is brought close enough to be seen beside the Earth. `behind` puts it
 behind the whole, always or at some moments. `set` settles some of its values for good, for a part that has to be a little
-different here from how it is by itself.
+different here from how it is by itself. `shown` lets it go away for something that the reader does to the whole, as the Moon
+does when the Earth is unrolled into a map.
 
 ## The hand
 

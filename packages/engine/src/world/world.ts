@@ -197,7 +197,7 @@ export class World {
     for (const part of node.parts) {
       const how = part.part!;
       const [a, b] = how.opens ?? [from, to];
-      const open = ease(frame.px, a, b);
+      const open = ease(frame.px, a, b) * (how.shown?.(this.handOf(node)) ?? 1);
       if (open <= 0) continue;
       const place = into(frame, this.placeOf(part, now)!);
       const behind = typeof how.behind === 'function' ? how.behind(this.#momentOf(node, now)) : how.behind;

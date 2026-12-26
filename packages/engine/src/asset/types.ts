@@ -102,6 +102,11 @@ export interface Part<V extends Values = Values> {
   /** Its size within the drawing is not its true size within the whole. */
   readonly loose?: boolean;
   /**
+   * How much of it is there for what the reader has done to the whole, from 0 to 1. The Moon goes away while the Earth is
+   * unrolled, because it has no place beside a map. The hand is `undefined` until the drawing of the whole has arrived.
+   */
+  readonly shown?: (hand: any) => number;
+  /**
    * What is settled of it here, whatever its own story says. By itself the Moon shows the face that we know, and beside
    * the Earth it turns once each time it goes round. It never changes, so a picture of it that was kept stays true.
    */
