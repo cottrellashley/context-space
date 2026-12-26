@@ -90,12 +90,15 @@ export class Sky {
     ) as [Held, Held, Held, Held, Held];
     const some = dice(7);
     const gauss = (): number => (some() + some() + some() + some() - 2) * 1.0;
+    /** How far off the furthest things that can be seen are now, in millions of parsecs. */
+    const EDGE = 14160;
     // galaxies lie along threads that meet in knots. Where these lie is made up
     const N = phone ? 5000 : 9000;
     const web = new Float32Array(N * EACH);
-    const knots = Array.from({ length: 170 }, () => {
+    const knots = Array.from({ length: 260 }, (_, i) => {
       const v = unit([gauss(), gauss(), gauss()]);
-      return times(v, 14000 * Math.cbrt(some()));
+      // all that can be seen is a ball with us in the middle, and some lie at its edge so that it has the shape of one
+      return times(v, EDGE * (i < 110 ? 0.97 : Math.cbrt(some())));
     });
     for (let i = 0; i < N; i++) {
       const a = knots[Math.floor(some() * knots.length)]!;
@@ -104,7 +107,8 @@ export class Sky {
       ]!;
       const u = some() ** 1.6;
       const w = 160 + 420 * u;
-      const p = add(add(times(a, 1 - u), near.k, u), [gauss() * w, gauss() * w, gauss() * w]);
+      const q = add(add(times(a, 1 - u), near.k, u), [gauss() * w, gauss() * w, gauss() * w]);
+      const p = times(q, Math.min(1, EDGE / long(q)));
       const d = unit([gauss(), gauss(), gauss()]);
       web.set([...p, ...d, 9 + 14 * some(), 0.8 + 1.1 * some() ** 3, 0.35 + 0.6 * some(), -1], i * EACH);
     }
