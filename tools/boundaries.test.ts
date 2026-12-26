@@ -12,6 +12,7 @@ const MAY: Record<string, readonly string[]> = {
   'packages/finder/src': [],
   'packages/core/src': ['@hkp/finder', '@hkp/records'],
   'packages/engine/src': [],
+  'packages/eye/src': [],
   'packages/assets/src': ['@hkp/engine', '@hkp/solid'],
   'packages/solid/src': [],
   'packages/pages/src': ['@hkp/engine', '@hkp/solid', '@hkp/minimap'],
