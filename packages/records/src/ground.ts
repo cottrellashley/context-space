@@ -38,7 +38,36 @@ export interface Line {
   readonly points: readonly LonLat[];
   readonly run: readonly number[];
 }
-export function lineOf(corners: readonly LonLat[], each = 1.2e5): Line {
+/** A way that turns gently through its corners, since a ship does not turn on a point. */
+function eased(corners: readonly LonLat[]): readonly LonLat[] {
+  if (corners.length < 3) return corners;
+  const p = corners.map(toward);
+  const out: LonLat[] = [corners[0]!];
+  for (let i = 1; i < p.length; i++) {
+    const [a, b] = [p[i - 1]!, p[i]!];
+    const far = angle(a, b);
+    const [before, next] = [p[i - 2] ?? a, p[i + 1] ?? b];
+    // each corner is passed in the direction from the one before it to the one after it, by the length of the piece
+    const lean = (u: Metres, v: Metres): Metres => {
+      const d: Metres = [v[0] - u[0], v[1] - u[1], v[2] - u[2]];
+      const k = far / Math.max(1e-9, Math.hypot(...d));
+      return [d[0] * k, d[1] * k, d[2] * k];
+    };
+    const [m, n] = [lean(before, b), lean(a, next)];
+    const pieces = Math.max(1, Math.ceil((far * EARTH) / 1.2e5));
+    for (let k = 1; k < pieces; k++) {
+      const t = k / pieces;
+      const [t2, t3] = [t * t, t * t * t];
+      const at = (j: 0 | 1 | 2): number =>
+        (2 * t3 - 3 * t2 + 1) * a[j] + (t3 - 2 * t2 + t) * m[j] + (3 * t2 - 2 * t3) * b[j] + (t3 - t2) * n[j];
+      out.push(lonLat([at(0), at(1), at(2)]));
+    }
+    out.push(corners[i]!);
+  }
+  return out;
+}
+export function lineOf(places: readonly LonLat[], each = 1.2e5): Line {
+  const corners = eased(places);
   const points: LonLat[] = [corners[0]!];
   const run = [0];
   for (let i = 1; i < corners.length; i++) {

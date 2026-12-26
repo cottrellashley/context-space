@@ -131,6 +131,14 @@ export class Eye {
     r = unit(add(r, b, -dot(r, b)));
     this.view = rows(r, cross(b, r), b);
   }
+  /** Comes round to another way of looking, by a part of what is left. */
+  lean(to: Mat, high: number, part: number): void {
+    if (this.trip) return;
+    this.view = slerp(this.view, to, part);
+    this.want = Math.exp(
+      Math.log(this.want) + (Math.log(clamp(high, this.place.near, Eye.FAR)) - Math.log(this.want)) * part,
+    );
+  }
   zoom(by: number): void {
     if (this.trip) return;
     this.want = clamp(this.want * by, Math.max(this.least, this.place.near), Eye.FAR);

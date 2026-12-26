@@ -8,7 +8,9 @@ export interface Span {
   readonly from: number;
   readonly to: number;
   readonly speed: Speed;
-  /** For something that is over in a moment: how quickly time comes in to it. */
+  /** How sharply time comes in to it and goes out of it. A stretch that is one of many wants more than the rest. */
+  readonly ease?: number;
+  /** The same for coming in alone. It is for something that is over in a moment. */
   readonly haste?: number;
 }
 /** Something in view that has a wish about the speed of time, and how much of the view it has, from 0 to 1. */
@@ -27,7 +29,8 @@ export function wanted(ago: number, idle: Speed, spans: readonly Span[], ease = 
   let sum = 1 / idle ** 8;
   for (const s of spans) {
     const off = ago > s.from ? ago - s.from : ago < s.to ? s.to - ago : 0;
-    const here = s.speed + (ago > s.from ? (s.haste ?? ease) : ease) * off;
+    const sharp = s.ease ?? ease;
+    const here = s.speed + (ago > s.from ? (s.haste ?? sharp) : sharp) * off;
     sum += 1 / here ** 8;
   }
   return sum ** -0.125;

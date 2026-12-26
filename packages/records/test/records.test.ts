@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { apart, open, paceOf, readWhen, sayWhen, year } from '../src/index.ts';
+import { apart, open, Records, readWhen, sayWhen, stretches, year } from '../src/index.ts';
 
 const world = open();
 const franklin = world.get('benjamin-franklin')!;
@@ -59,6 +59,20 @@ describe('a life', () => {
     const years = world.path(franklin).map((p) => p.year);
     expect(years).toEqual([...years].sort((a, b) => a - b));
   });
+  it('does not stretch a journey over a year that nobody wrote about', () => {
+    const at = (lon: number, when: string) => ({ at: { on: 'earth', point: [lon, 40] as const }, when });
+    const e = {
+      id: 'somebody',
+      type: 'person',
+      name: 'Somebody',
+      source: 's',
+      matters: { across: 1, over: 1 },
+      where: [at(-75, '1700'), at(-73, '1702')],
+    };
+    const one = new Records([e], {}, []);
+    expect(one.where(e, 1701.5)).toMatchObject({ known: false, lost: true, ground: [-75, 40] });
+    expect(one.where(e, 1701.999)?.lost).toBeUndefined();
+  });
   it('is carried by a ship', () => {
     const cook = world.where(world.get('james-cook')!, 1769.5)!;
     const ship = world.where(world.get('hms-endeavour')!, 1769.5)!;
@@ -68,13 +82,11 @@ describe('a life', () => {
     const met = new Set(world.steps(franklin).flatMap((s) => (s.of ? world.present(s.of) : [])));
     expect(met.size).toBeGreaterThan(5);
   });
-  it('gives a crossing time to be seen', () => {
-    const pace = paceOf(world, franklin)!;
-    const crossing = world.path(franklin).filter((p) => !p.known);
-    const share = crossing.filter((p) => pace.second(p.year) > 0).length;
-    expect(share).toBe(crossing.length);
-    expect(pace.seconds).toBeGreaterThan(20);
-    expect(pace.seconds).toBeLessThan(180);
-    expect(pace.year(pace.second(1757.5))).toBeCloseTo(1757.5, 3);
+  it('gives every journey time to be seen, and every event time to be read', () => {
+    const all = stretches(world, franklin);
+    const voyage = all.find((s) => s.from < 1757.5 && s.to > 1757.5)!;
+    expect(voyage.seconds).toBeGreaterThan(2);
+    for (const s of world.steps(franklin))
+      expect(all.some((x) => x.from < s.year && x.to > s.year)).toBe(true);
   });
 });

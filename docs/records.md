@@ -9,7 +9,7 @@ The records are in `packages/records/src/data`. The reader is in `packages/recor
 ```json
 {
   "id": "uranus-is-found",
-  "kind": "event",
+  "type": "event",
   "name": "A new planet",
   "say": "Herschel sees something that is not a star from his house in Bath.",
   "when": "1781-03-13",
@@ -24,6 +24,9 @@ The records are in `packages/records/src/data`. The reader is in `packages/recor
 
 | Part | What it says |
 | --- | --- |
+| `type`, `kind` | What it is, such as a star or an event, and which of those, such as a supergiant or a battle |
+| `chosen` | It is one of the few that can be picked on the mini-map. The rest are met on the way |
+| `history` | The name of its stages, for a thing that changes as it ages. What to show before it exists is in there too |
 | `when` | A date or a span in EDTF, the date format of the Library of Congress that is now in ISO 8601-2. `1755-04-22~` is about that day. `..` is an open end. Dates are in our calendar, also before it was used |
 | `where` | Its stays, in order. Between two stays it is on its way, and the reader says so. A stay has its own dates, source and doubt |
 | `at` | A point on a body, another record that carries it, a path round the Sun, a direction and distance from the Sun, or everywhere |
@@ -48,6 +51,10 @@ The records are in `packages/records/src/data`. The reader is in `packages/recor
 | One clock is enough | A 64-bit number of years is good to about a minute and a half at the Big Bang, and to far less than a second today |
 
 The form was made for Franklin and then tried on things that are nothing like him. A black hole, a comet, a planet, an exploded star, the first atoms and a bird that crosses the world every year went in without a change to the reader.
+
+## Few to pick, many to meet
+
+The world does not hold everything there is. A record is in it because there is something to read about it. Only a few are `chosen`, and they are what the mini-map offers: a black hole, the Earth, a life. Picking one shows the others of its `type`. All other records are met by going closer, or by following something that leads to them.
 
 ## What already exists
 
@@ -89,7 +96,7 @@ How to cut millions of records into small files, and find the right ones for a v
 
 ## Lenses
 
-A lens is a list of kinds in `lenses.json`: people, states, ideas, animals and the sky. A new one is a line of data. The form can also carry works, routes, families and wars, through `kind` and `links`. A lens that colours the land, such as language or religion, needs areas. A record can point to the borders of a state, and other areas have not been tried.
+A lens is a list of types in `lenses.json`: people, states, ideas, animals and the sky. A new one is a line of data. The form can also carry works, routes, families and wars, through `type`, `kind` and `links`. A lens that colours the land, such as language or religion, needs areas. A record can point to the borders of a state, and other areas have not been tried.
 
 ## Weak spots
 
