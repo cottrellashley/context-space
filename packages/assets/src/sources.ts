@@ -81,6 +81,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2011,
     url: 'https://doi.org/10.1038/nature10372',
   },
+  'miller-2026': {
+    title: 'Earliest Uses of Symbols of Set Theory and Logic',
+    by: 'Jeff Miller, at the MacTutor History of Mathematics Archive',
+    year: 2026,
+    url: 'https://mathshistory.st-andrews.ac.uk/Miller/mathsym/set/',
+  },
   'moody-2024': {
     title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
     by: 'Edmund R. R. Moody and others, in Nature Ecology & Evolution 8',
