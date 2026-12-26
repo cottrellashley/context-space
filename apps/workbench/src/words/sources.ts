@@ -37,11 +37,9 @@ export function sayFrom(from: From): Naming {
   const full = source ? cite(source) : `${first}, which is not in the list`;
   if (all.length === 1 || !source) return { full, short: full };
   const [name = '', ...others] = authors(source);
-  const several = ids.length > 1;
-  const lead = several || others.length > 1 ? `${name} and others` : [name, ...others].join(' and ');
-  return several
-    ? { full: `${full}, and ${count(ids.length - 1)} more`, short: lead }
-    : { full: `${full}, and a guess`, short: `${lead}, and a guess` };
+  const lead = others.length > 1 ? `${name} and others` : [name, ...others].join(' and ');
+  const rest = ids.length > 1 ? `and ${count(ids.length - 1)} more` : 'and a guess';
+  return { full: `${full}, ${rest}`, short: `${lead}, ${rest}` };
 }
 
 /** Each thing a fact was taken from, once. */

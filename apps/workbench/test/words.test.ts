@@ -120,7 +120,7 @@ describe('a source in one line', () => {
     const short = (from: From): string => sayFrom(from).short;
     expect(short('strogatz-2015')).toBe('Steven H. Strogatz, 2015');
     expect(short(['strogatz-2015', why])).toBe('Steven H. Strogatz, and a guess');
-    expect(short(['strogatz-2015', 'wilde-2001'])).toBe('Steven H. Strogatz and others');
+    expect(short(['strogatz-2015', 'wilde-2001'])).toBe('Steven H. Strogatz, and one more');
     expect(short(['wilde-2001', why])).toBe('Simon A. Wilde and others, and a guess');
   });
 

@@ -16,10 +16,21 @@ export type Standing = Readonly<Record<Axis, number>>;
 
 const statesOf = (facts: AnyFacts, axis: Axis): readonly State[] => facts.changes?.[axis] ?? [];
 
+const ofLife = (facts: AnyFacts): Said => ({
+  id: 'life',
+  words: sayLife(facts.place.life),
+  from: facts.place.source,
+});
+const ofState = (axis: Axis, { id, say, source }: State): Said => ({
+  id: `${axis}:${id}`,
+  words: say,
+  from: source,
+});
+
 /** Everything that could be said of a thing, for leaving enough room for the longest of it. */
-export const allSaid = (facts: AnyFacts): readonly string[] => [
-  sayLife(facts.place.life),
-  ...AXES.flatMap((axis) => statesOf(facts, axis).map((state) => state.say)),
+export const allSaid = (facts: AnyFacts): readonly Said[] => [
+  ofLife(facts),
+  ...AXES.flatMap((axis) => statesOf(facts, axis).map((state) => ofState(axis, state))),
 ];
 
 /**
@@ -43,8 +54,7 @@ export class Teller {
     } else this.#axis = AXES.find((axis) => reached[axis] !== this.#reached[axis]) ?? this.#axis;
     this.#reached = reached;
     const state = this.#axis && stateOf(facts, this.#axis, at[this.#axis]);
-    if (state) return { id: `${this.#axis}:${state.id}`, words: state.say, from: state.source };
-    return { id: 'life', words: sayLife(facts.place.life), from: facts.place.source };
+    return this.#axis && state ? ofState(this.#axis, state) : ofLife(facts);
   }
 }
 
@@ -52,6 +62,15 @@ export class Teller {
 const MOST = 3;
 /** Taller than this, in pixels, who says so has gone on to a second line. */
 const ONE = 30;
+
+/** Say who says so in the fullest way that has room on one line. */
+function fit(line: HTMLElement, from: From): void {
+  const { full, short } = sayFrom(from);
+  for (const words of [full, short, full]) {
+    say(line, words);
+    if (line.offsetHeight < ONE) return;
+  }
+}
 
 /** The sentence under the picture, and in one line who says so. That line opens the notes, which say it in full. */
 export class Caption {
@@ -83,25 +102,24 @@ export class Caption {
     return true;
   }
 
-  /** Say who says so in the fullest way that has room on one line. */
+  /** The line has another width. */
   fit(): void {
-    if (!this.#said) return;
-    const { full, short } = sayFrom(this.#said.from);
-    for (const words of [full, short, full]) {
-      say(this.from, words);
-      if (this.from.offsetHeight < ONE) return;
-    }
+    if (this.#said) fit(this.from, this.#said.from);
   }
 
-  /** How tall the longest of these sentences would be, in pixels, but never more than a few lines. */
-  tallest(sentences: readonly string[]): number {
-    const probe = make('p', { class: 'say probe', 'aria-hidden': 'true' });
-    this.element.append(probe);
-    const tallOf = (words: string): number => {
-      probe.textContent = words;
-      return probe.offsetHeight;
+  /** How tall the tallest of these would be, in pixels. A sentence that is too long for its room is not counted in full. */
+  tallest(all: readonly Said[]): number {
+    const sentence = make('p', { class: 'say' }, 'A');
+    const line = make('p', { class: 'from' });
+    const probe = make('div', { class: 'caption probe', 'aria-hidden': 'true' }, sentence, line);
+    this.element.after(probe);
+    const most = sentence.offsetHeight * MOST;
+    const tallOf = ({ words, from }: Said): number => {
+      say(sentence, words);
+      fit(line, from);
+      return probe.offsetHeight - Math.max(sentence.offsetHeight - most, 0);
     };
-    const tall = Math.min(Math.max(...sentences.map(tallOf)), tallOf('A') * MOST);
+    const tall = Math.max(...all.map(tallOf));
     probe.remove();
     return tall;
   }

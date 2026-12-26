@@ -8,8 +8,6 @@
   padding: max(4px, env(safe-area-inset-top, 0px)) var(--gut-r) calc(var(--foot) + 6px) var(--gut);
   overflow: hidden;
   pointer-events: none;
-  /* How tall the line is that says who says so. */
-  --who: 29px;
 }
 .asset :is(a, button, [role="slider"], section) {
   pointer-events: auto;
@@ -96,8 +94,8 @@
 }
 
 /*
- * The words stand right under the picture. Room is kept for the invitations and for as many lines as the longest sentence
- * has, and what is longer still goes on upwards, over the foot of the picture.
+ * The words stand right under the picture. Room is kept for the invitations and for the longest caption, and what is longer
+ * still goes on upwards, over the foot of the picture.
  */
 .words {
   grid-area: 3 / 1;
@@ -105,7 +103,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  height: calc(var(--kept, 0px) + var(--row, 0px) + var(--who));
+  height: calc(var(--kept, 0px) + var(--row, 0px));
 }
 .words > * {
   flex: none;
