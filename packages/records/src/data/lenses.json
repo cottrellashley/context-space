@@ -4,5 +4,7 @@
  {"id": "states", "name": "States", "types": ["state", "place"]},
  {"id": "ideas", "name": "Ideas", "types": ["idea", "work"], "about": "idea"},
  {"id": "animals", "name": "Animals", "types": ["animal"]},
- {"id": "sky", "name": "The sky", "types": ["star", "planet", "black-hole", "comet", "nebula"]}
+ {"id": "land", "name": "Land", "types": ["continent"]},
+ {"id": "sky", "name": "The sky", "types": ["galaxy", "system", "star", "planet", "black-hole", "comet", "nebula"]},
+ {"id": "eruptions", "name": "Eruptions", "types": ["eruption"]}
 ]

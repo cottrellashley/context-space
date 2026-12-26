@@ -4,8 +4,12 @@ import {
   DAY,
   type Entry,
   type LonLat,
+  type Look,
+  looks,
   open,
+  opens,
   type PathPoint,
+  readWhen,
   type Step,
   sayWhen,
   stretches,
@@ -21,8 +25,8 @@ import type { Span } from '../pace.ts';
  */
 const records = open();
 const NOW = 2026;
-/** How long a time is taken to be in view when nobody is followed, in years. */
-const OVER = 60;
+/** How long a stretch of time is in view while the clock is held, in years. */
+const OVER = 4;
 
 interface Followed {
   readonly entry: Entry;
@@ -50,6 +54,11 @@ const inSpan = (e: Entry, year: number): boolean => {
 const middle = (e: Entry): number => {
   const s = records.span(e);
   return (s.from + Math.min(s.to, s.from + 3 * DAY)) / 2;
+};
+
+const middleOf = (when: string): number => {
+  const w = readWhen(when);
+  return (w.from + w.to) / 2;
 };
 
 function follow(entry: Entry, from?: number): void {
@@ -81,12 +90,15 @@ function follow(entry: Entry, from?: number): void {
   world.go({ lon: at[0], lat: at[1], across, year, run: true });
 }
 function visit(event: Entry): void {
-  const year = middle(event);
+  const { from, to } = records.span(event);
+  // what lasts for ages is looked at in the age that it says itself
+  const year = to - from > 2 && event.arrive ? middleOf(event.arrive.when) : middle(event);
   const at = records.where(event, year)?.ground;
   if (!at) return;
   if (followed && !records.where(followed.entry, year)) followed = undefined;
   visited = event;
-  const across = clamp(world.view.across, 8e5, 1.8e6);
+  const wide = (event.arrive?.across ?? 0) > 5e6 ? event.arrive!.across : 1.8e6;
+  const across = clamp(world.view.across, 8e5, wide);
   if (followed) followed.across = followed.wide = across;
   world.go({ lon: at[0], lat: at[1], across, year, run: false });
 }
@@ -208,28 +220,38 @@ function round(e: Entry, year: number): PathPoint[] {
   return out;
 }
 
-/** What is shown of a type. The world draws states and the sky itself, and an idea is wherever its holders are. */
-const LOOK: Readonly<Record<string, { rank: number; face: 'caps' | 'italic'; to?: (e: Entry) => void }>> = {
-  person: { rank: 14, face: 'caps', to: (e) => follow(e) },
-  animal: { rank: 11, face: 'caps', to: (e) => follow(e) },
-  thing: { rank: 10, face: 'italic', to: (e) => follow(e) },
-  event: { rank: 12, face: 'italic', to: visit },
-  place: { rank: 5, face: 'caps' },
-};
+/** How a type is marked, and what a touch on it does. A type that is new is marked as an event is. */
+const lookOf = (e: Entry): Look => looks[e.type] ?? {};
+const touch = (e: Entry): void => (lookOf(e).touch === 'follow' ? follow(e) : visit(e));
+
+/** How long a stretch the clock is about. While it is held there is time to look at anything. */
+let over = OVER;
+let last = 0;
+function clock(v: View): number {
+  const speed = v.dt > 0 && v.running ? Math.abs(v.year - last) / v.dt : 0;
+  last = v.year;
+  over += (Math.max(OVER, speed * 3) - over) * clamp(v.dt * 3);
+  return over;
+}
 
 function show(view: View): Shown {
   if (asked) {
     // an address with the name of a record in it begins there
     const e = records.get(asked);
     asked = '';
-    if (e && LOOK[e.type]?.to) {
-      if (e.type === 'event') visit(e);
+    if (e?.where && !lookOf(e).drawn) {
+      if (lookOf(e).touch !== 'follow') visit(e);
       else follow(e, Math.max(records.span(e).from, -1e5) + DAY);
     }
   }
   if (view.lens === 'land') return {};
   const { year } = view;
-  if (visited && Math.abs(year - middle(visited)) > 0.2 && view.running) visited = undefined;
+  const about = clock(view);
+  if (visited && view.running) {
+    const { from, to } = records.span(visited);
+    if (year < from - 0.2 || year > Math.min(to, from + (to - from > 2 ? Infinity : 0.2)) + 0.2)
+      visited = undefined;
+  }
   // far enough off is the way out
   if (followed && view.across > 4.5e7 && view.idle < 1) leave();
   const strokes: Stroke[] = [];
@@ -265,8 +287,14 @@ function show(view: View): Shown {
   }
   const met = found.size;
   if (view.lens === 'all' || followed) {
-    for (const { entry, where } of records.worth({ year, across: view.across, over: OVER })) {
-      if (where.ground && LOOK[entry.type] && !found.has(entry)) found.set(entry, where.ground);
+    for (const { entry, where, strength } of records.worth({
+      object: 'earth',
+      year,
+      across: view.across,
+      stretch: about,
+    })) {
+      if (strength > 0.4 && where.ground && !lookOf(entry).drawn && !found.has(entry))
+        found.set(entry, where.ground);
     }
   }
 
@@ -276,27 +304,28 @@ function show(view: View): Shown {
   let i = 0;
   for (const [e, at] of found) {
     const first = i++ < met;
-    const look = LOOK[e.type];
-    const p = look && view.put(at[0], at[1]);
-    if (!look || !p) continue;
+    const look = lookOf(e);
+    const p = view.put(at[0], at[1]);
+    if (!p) continue;
     const key = `${Math.round(p.x / 24)} ${Math.round(p.y / 24)}`;
     const n = taken.get(key) ?? 0;
     // a crowd is not a list
     if (n > (first ? 6 : 3)) continue;
     taken.set(key, n + 1);
     const mine = e === followed?.entry;
+    const face = look.face ?? 'italic';
     const size =
-      look.face === 'italic' ? (view.phone ? 14.5 : 16) : e.type === 'place' ? 13 : view.phone ? 15 : 17;
+      face === 'italic' ? (view.phone ? 14.5 : 16) : e.type === 'place' ? 13 : view.phone ? 15 : 17;
     names.push({
       key: `r ${e.id}`,
       text: e.name,
       x: p.x + 12,
       y: p.y + (n ? 4 + n * (view.phone ? 23 : 20) : 0) - (n ? 0 : 1),
       size: mine ? size + 2 : size,
-      rank: mine ? 1000 : first ? 500 - n : look.rank - n,
-      face: look.face,
+      rank: mine ? 1000 : first ? 500 - n : (look.rank ?? 9) - n,
+      face,
       align: 'left',
-      ...(mine ? { to: leave } : look.to && { to: () => look.to!(e) }),
+      ...(mine ? { to: leave } : opens(e) && { to: () => touch(e) }),
     });
     if (!mine && !(e === visited)) strokes.push(spot(at, e.type === 'place' ? 3.5 : 5));
   }
@@ -336,6 +365,8 @@ export const lives: Guest = {
   show,
   spans() {
     if (!visited) return followed?.spans ?? [];
+    // nothing happens in one day of a thing that lasts for ages
+    if (records.span(visited).to - records.span(visited).from > 2) return followed?.spans ?? [];
     const at = NOW - middle(visited);
     return [...(followed?.spans ?? []), { from: at + DAY, to: at - DAY, speed: DAY / 2, ease: 8 }];
   },

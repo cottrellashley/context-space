@@ -36,7 +36,7 @@ export interface Stay {
 /** A tie to another record. It is written once, on one of the two, and can be read from both. */
 export interface Link {
   /** `there` means that it was present, so the other record was at this one's place and time. */
-  readonly as: 'there' | 'about' | 'held by' | 'out of';
+  readonly as: 'there' | 'about' | 'held by' | 'out of' | 'rests on';
   readonly to: string;
   readonly when?: string;
   readonly sure?: Sure;
@@ -64,7 +64,16 @@ export interface Entry {
   /** How large it is, in metres across. */
   readonly size?: number;
   /** The widest view, in metres, and the longest stretch of time, in years, in which it is still worth showing. */
-  readonly matters: { readonly across: number; readonly over: number };
+  readonly matters: {
+    readonly across: number;
+    readonly over: number;
+    /** The narrowest view, in metres, in which it still means something. The name of a continent has no use in a street. */
+    readonly close?: number;
+  };
+  /** The page that explains it, by name. Without one, a plain page is made from what is in here. */
+  readonly page?: string;
+  /** The object it belongs to. Its place says so already, unless it is an object that others belong to. */
+  readonly within?: string;
   /** Where the map puts it. Its scale comes from `size`. */
   readonly map?: { readonly region: string; readonly complexity: number };
   /** The best date and width of view to arrive at. */
@@ -81,7 +90,21 @@ export interface Lens {
   readonly name: string;
   readonly types?: readonly string[];
 }
+/** How a type of asset is marked. One that is not in `types.json` is marked as an event is. */
+export interface Look {
+  readonly face?: 'caps' | 'italic';
+  /** Which comes first where there is not room for all. */
+  readonly rank?: number;
+  /** What a touch does: goes along its way, or goes to it. */
+  readonly touch?: 'follow' | 'visit';
+  /** The world draws it by itself, so it needs no mark. */
+  readonly drawn?: true;
+}
 export interface Source {
   readonly title: string;
   readonly url: string;
+  /** The day it was read, because a page can change after that. */
+  readonly read?: string;
+  /** The licence of whatever was copied from it. Facts that are told in our own words need none. */
+  readonly licence?: string;
 }

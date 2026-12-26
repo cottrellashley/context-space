@@ -85,6 +85,13 @@ export function readWhen(text: string): Span {
   return { from: starts.from, to: ends.to, starts, ends, doubt: starts.doubt || ends.doubt };
 }
 
+/** So many years in words, with three figures. */
+function long(years: number): string {
+  const [n, word] =
+    years >= 1e9 ? [years / 1e9, ' billion'] : years >= 1e6 ? [years / 1e6, ' million'] : [years, ''];
+  return `${Number(n.toPrecision(3)).toLocaleString('en-GB')}${word} years`;
+}
+
 /** A moment of the calendar in words, to the day, the month or the year. */
 export function sayYear(at: number, to: 'day' | 'month' | 'year' = 'day'): string {
   const y = Math.floor(at);
@@ -96,11 +103,12 @@ export function sayYear(at: number, to: 'day' | 'month' | 'year' = 'day'): strin
   return to === 'month' ? `${MONTHS[m]} ${y}` : `${Math.floor(n) + 1} ${MONTHS[m]} ${y}`;
 }
 
-/** A date as it was recorded, in words, with its doubt. Only for dates of the calendar. */
+/** A date as it was recorded, in words, with its doubt. Before the last ice age it is so many years ago. */
 export function sayWhen(text: string): string {
   const word = (t: string): string => {
     if (t === '..') return 'now';
     const w = one(t);
+    if (w.to < -10000) return `${w.doubt ? 'about ' : ''}${long(2000 - (w.from + w.to) / 2)} ago`;
     const wide = w.to - w.from;
     const s = sayYear(
       w.from + Math.min(wide / 4, DAY / 4),

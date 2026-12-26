@@ -20,6 +20,7 @@
     "format": "biome check --write .",
     "types": "tsc --noEmit",
     "test": "vitest run",
+    "assets:check": "node tools/records/check.ts",
     "sheet": "node tools/sheet.ts",
     "look": "node tools/look.ts"
   },
