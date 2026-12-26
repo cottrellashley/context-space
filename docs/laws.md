@@ -144,9 +144,16 @@ Universe Simulator shows what is possible in a browser. It is inspiration for th
 | M3 | Each sense leads to its own part of the world of the mind. | Cross through the ear and you arrive somewhere different than through the eye. | Exploring |
 | M4 | The world of the mind has laws of its own. Nearness means that ideas are related, and things follow from each other by reason and not by force. | Put two ideas side by side. The world can say why they are near. | Exploring |
 | M5 | It runs on the same engine and is made by the same hand, and still feels like another place. | Someone new can tell from a still which world it shows, and says that both belong to one work. | Exploring |
-| M6 | What crosses the boundary is changed by crossing, and can be followed. A vibrating string becomes a note, and then harmony. | Follow one thing across and back. It is recognisably the same thing on both sides. | Exploring |
+| M6 | What crosses the boundary is changed by crossing, and can be followed. A vibrating string becomes a note, and then harmony. | Follow one thing across and back. It is recognisably the same thing on both sides, and the person can say what was lost, changed and added on the way. | Exploring |
 | M7 | The map leads to both worlds. "Take me there" goes to whichever one the asset belongs to. | Choose a planet and then a theorem. Each journey ends in the right world. | Exploring, C12 |
 | M8 | The two worlds are a way to explore. They are not a claim that mind and matter are truly separate. | Nothing on the site says that they are. | Exploring, C14 |
+| M9 | Nothing stays in the mind unless something holds it: a sense, attention, memory or a reason. | Look away from an imagined picture and it fades. Look away from a finished proof and it still stands. | Exploring, C18 |
+| M10 | Attention is limited. Holding one thing lets another go. | Keep taking hold of new things. The first ones begin to fade, and the person can see why. | Exploring |
+| M11 | Two readings of the same thing push each other out. | The same stars can be seen as a hunter or as a canoe, and never as both at once. | Exploring |
+| M12 | While a sense is open, it corrects what the mind imagines. | Close the eye and a star can be moved. Open it and the star goes back. | Exploring |
+| M13 | No idea passes straight from one mind to another. It goes out through a hand or a voice, crosses the physical world and comes in through a sense. | Follow an idea between two people. Part of its way is ink, sound or something else physical. | Exploring |
+
+M9 to M13 come from the first model of a crossing, from a star through the eye. The thinking behind them is in `mind.md`, which is in a separate pull request. The owner has not reacted to them yet, and only sight has been modelled, so M3 is untested.
 
 ## The game
 
@@ -222,11 +229,12 @@ Each of these needs a decision or a working model before the rebuild.
 | C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Say so wherever something is enlarged. |
 | C11 | An Earth that is alive at every date and scale is a vast amount to simulate. But it must be finished to a very high standard, and run on a phone. | Build a few places on the Earth completely, and join them. Let the rest follow the researched data in a simpler form. |
 | C12 | "Take me there" should work for any asset. But a mathematical idea has no place or date in the physical universe. | The world of the mind answers this. Take the person there, and offer a second journey to where the idea can be seen at work. |
-| C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. |
+| C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. The first model suggests how: a mind asks how far away a star is, and measuring gives the real distance. |
 | C14 | Two separate worlds suggest that mind and matter are different things. But the platform was to leave that open: matter lies inside mathematics, mathematics inside a mind, and the mind inside matter again. | Keep both. The boundary is how the worlds are travelled. Going far enough into either world leads round to the other, so the loop stays true. |
 | C15 | There is one world, with one state (W1). But the mind is now a separate world. | One engine and one state hold both worlds. Each has its own laws of space and time. |
 | C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only when travelling. |
 | C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
+| C18 | Everything that exists is alive whether or not anyone is looking (W2). But in the mind, what is not held fades (M9). | Keep both, as the difference a person can feel between the worlds. The physical world carries on without them, and the mind needs them. |
 
 ## Open questions
 
@@ -264,6 +272,12 @@ Each of these needs a decision or a working model before the rebuild.
 29. **Is it played alone or with others?**
 30. **What happens in the first five minutes?**
 
+### From the first crossing
+
+31. **Should the open world have no colour until somebody looks at it?** It is striking in the model of the crossing. It would also change much of what is already drawn.
+32. **What does the mind still hold when a person comes back?** Forgetting is true to M9, and could be frustrating.
+33. **Which sense is crossed next?** A plucked string through the ear would test whether each sense leads somewhere different (M3).
+
 ## Tried and dropped
 
 These were shown and rejected. They are kept here so that nobody builds them again.
@@ -292,3 +306,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | 26 December 2026 | Added the open world, with the present world as its map. A model with one world, several stories and a live switch was well received, which supports S1, S2 and S3. Its builders report that it is the first to have W7, F5 and F8 together. They stay as they are until the owner has judged them |
 | 26 December 2026 | Added the laws for lessons, with a simulation inside each one |
 | 26 December 2026 | Added the world of the mind, with the senses as its boundary, and the questions that come with being a game |
+| 26 December 2026 | Added M9 to M13, C18 and questions 31 to 33, from the first model of a crossing into the world of the mind. They wait for the owner's reaction |
