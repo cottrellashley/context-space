@@ -189,15 +189,28 @@ export interface BorderSpan {
 }
 
 /** One period of borders. Two states that share a border name the same line, so a map draws every line once. */
-export function readSpans(raw: unknown): { readonly spans: readonly BorderSpan[]; readonly lines: Rings } {
+export function readSpans(raw: unknown): {
+  /** The stretch of time that the file has. A state may have been there before it, or go on after it. */
+  readonly from: Ago;
+  readonly to: Ago;
+  readonly spans: readonly BorderSpan[];
+  readonly lines: Rings;
+} {
   const file = opened<{
+    from: number;
+    to: number;
     lines: readonly (readonly number[])[];
     spans: readonly { polity: string; from: number; to: number; rings: readonly (readonly number[])[] }[];
   }>(raw, 'borders@1');
   const ago = agoIn(file);
   const lines = new Rings(true);
   for (const line of file.lines) trace(lines, line, file.step ?? 1);
-  return { spans: file.spans.map((span) => ({ ...span, from: ago(span.from), to: ago(span.to) })), lines };
+  return {
+    from: ago(file.from),
+    to: ago(file.to),
+    spans: file.spans.map((span) => ({ ...span, from: ago(span.from), to: ago(span.to) })),
+    lines,
+  };
 }
 
 // ------------------------------------------------------------------------------------------------------------ reach@1

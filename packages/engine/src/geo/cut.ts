@@ -10,6 +10,8 @@ const TURN = Math.PI * 2;
  * corners at a time.
  */
 const MOST = 320;
+/** A whole ring with no more corners than this is drawn round. */
+const PEBBLE = 7;
 
 /**
  * Rings as they are seen on the globe or the map: each is walked along, the stretches in sight are kept, the exact points
@@ -227,12 +229,38 @@ export class Cut {
   }
 
   #loop(to: Sheet, first: number): void {
+    if (this.#whole[first] === 1 && this.#to[first]! - this.#from[first]! <= PEBBLE) {
+      this.#pebble(to, first);
+      return;
+    }
     let i = first;
     do {
       this.#stretch(to, i, i === first);
       if (this.#gap[i] !== 0) this.globe.rim(to, this.#goes[i]!, this.#gap[i]!);
       i = this.#next[i]!;
     } while (i !== first);
+    to.closePath();
+  }
+
+  /** A ring of a few corners, drawn round. It is an island so small that its corners are not its own but ours. */
+  #pebble(to: Sheet, i: number): void {
+    const first = this.#from[i]!;
+    const n = this.#to[i]! - first;
+    const xy = this.#xy;
+    const ways = this.#ways;
+    const wide = this.#out !== 0 || this.#swell !== 0;
+    const at = (k: number, c: 0 | 1): number => {
+      const p = (first + (k % n)) * 2;
+      if (!wide) return xy[p + c]!;
+      const far = this.#out + this.#swell * Math.max(0, ways[p]! * 0.72 + ways[p + 1]! * 0.69);
+      return xy[p + c]! + ways[p + c]! * far;
+    };
+    to.moveTo((at(0, 0) + at(1, 0)) / 2, (at(0, 1) + at(1, 1)) / 2);
+    for (let k = 1; k <= n; k++) {
+      const x = at(k, 0);
+      const y = at(k, 1);
+      to.quadraticCurveTo(x, y, (x + at(k + 1, 0)) / 2, (y + at(k + 1, 1)) / 2);
+    }
     to.closePath();
   }
 

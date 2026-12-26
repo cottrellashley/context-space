@@ -102,11 +102,16 @@ class Traced implements Sheet {
   rect(): void {
     throw new Error('Nothing here is made of boxes.');
   }
-  quadraticCurveTo(): void {
-    throw new Error('Nothing here is made of curves.');
+  quadraticCurveTo(cx: number, cy: number, x: number, y: number): void {
+    const [ax, ay] = this.loops.at(-1)!.slice(-2) as [number, number];
+    for (let i = 1; i <= 6; i++) {
+      const u = i / 6;
+      const [a, b, c] = [(1 - u) ** 2, 2 * u * (1 - u), u ** 2];
+      this.lineTo(a * ax + b * cx + c * x, a * ay + b * cy + c * y);
+    }
   }
   bezierCurveTo(): void {
-    throw new Error('Nothing here is made of curves.');
+    throw new Error('Nothing here is made of such curves.');
   }
 
   /** How often it runs round a point, counterclockwise as the reader sees it. */
@@ -582,6 +587,32 @@ describe('lines that are not whole', () => {
     ]);
   });
 
+  it('are drawn round when they have only a few corners', () => {
+    // an island of four corners, seen from straight above
+    const island = ringsOf([
+      [
+        [0.02, 0],
+        [0, 0.02],
+        [-0.02, 0],
+        [0, -0.02],
+      ].flatMap(([lon, lat]) => towards(lon!, lat!)),
+    ]);
+    const cut = new Cut(new Globe().set(facing(0, 0), 1, 1)).add(island);
+    const page = new Traced();
+    cut.path(page);
+    expect(page.loops).toHaveLength(1);
+    // never further out than its corners, never nearer than half way, and with no corner of its own
+    const far = Array.from({ length: page.loops[0]!.length / 2 }, (_, i) =>
+      Math.hypot(page.loops[0]![i * 2]!, page.loops[0]![i * 2 + 1]!),
+    );
+    expect(Math.max(...far)).toBeLessThan(0.0165);
+    expect(Math.min(...far)).toBeGreaterThan(0.0125);
+    // and it can be drawn wider, like any other
+    const wider = new Traced();
+    cut.each((part) => part(wider), 0.01);
+    expect(wider.area).toBeGreaterThan(page.area * 1.8);
+  });
+
   it('are broken at the same places however many corners they have', () => {
     const land = new Detail(blob([1, 0, 0], 0.8, 0.2).rings);
     const globe = new Globe().set(facing(0.2, 0.1), 1, 1);
@@ -980,9 +1011,11 @@ describe('larger data', () => {
     });
     expect(periods[0]).toEqual({ from: fromYear(-499), to: fromYear(500), file: 'a.json' });
     expect(polities[0]?.to).toBe(fromYear(476));
-    const { spans, lines } = readSpans({
+    const { from, to, spans, lines } = readSpans({
       ...head,
       step: 1,
+      from: -99,
+      to: 100,
       // a square and the one beside it, which share a side
       lines: [
         [5, 0, 0, 5],
@@ -996,6 +1029,7 @@ describe('larger data', () => {
       ],
     });
     expect(spans[1]).toEqual({ polity: 'veii', from: fromYear(0), to: fromYear(100), rings: [[2, -1], [3]] });
+    expect([from, to]).toEqual([fromYear(-99), fromYear(100)]);
     expect(lines.open).toBe(true);
     // a line that comes back to where it began keeps both of its ends
     expect([...lines.starts.slice(0, 5)]).toEqual([0, 2, 6, 10, 14]);
