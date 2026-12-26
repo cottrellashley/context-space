@@ -15,6 +15,12 @@ import { Passage } from './passage.ts';
 import { Way } from './way.ts';
 import { heading } from './words/names.ts';
 
+/** The moment that the first run through time begins at. Before the first stars there is nothing to be seen. */
+const FIRST = 13.6e9;
+/** How long it takes, in seconds, and how long it is put off for drawings that are late, in milliseconds. */
+const BEGINNING = 8;
+const PATIENCE = 2500;
+
 /**
  * The whole of it: the library, one asset at a time over it, and the line of time that they share. It knows which page is
  * in front and how to get from the one to the other. What is on a page is the page's own business.
@@ -48,7 +54,7 @@ export class Workbench {
     // heard before the picture hears it, which has a use of its own for one of these keys
     const key = (event: KeyboardEvent): void => {
       if (event.altKey || event.ctrlKey || event.metaKey) return;
-      if (event.key === ' ' && !(event.target as Element).closest('a, button')) this.line.run();
+      if (event.key === ' ' && !(event.target as Element).closest('a, button')) this.line.turn();
       else if (!this.#page?.key(event)) return;
       event.preventDefault();
       event.stopPropagation();
@@ -59,7 +65,17 @@ export class Workbench {
     if (address.page === 'library') {
       this.#front(undefined);
       this.shelf.go(address);
+      if (!location.hash && !this.#quiet.matches) this.#begin();
     } else this.#to(address, true);
+  }
+
+  /** Whoever comes with no more than the address of the workbench is shown first how it all came to be. */
+  async #begin(): Promise<void> {
+    const { clock, ready } = this.shelf;
+    clock.set(FIRST);
+    await Promise.race([ready, new Promise((patience) => setTimeout(patience, PATIENCE))]);
+    // unless they have done something themselves by now
+    if (!this.#page && clock.ago === FIRST && !clock.moving) this.line.sweep(BEGINNING);
   }
 
   /** The asset that is in front, for whoever has a script that looks at it. */

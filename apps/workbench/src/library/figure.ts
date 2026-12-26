@@ -39,6 +39,7 @@ export class Figure {
   readonly id: string;
   readonly canvas: HTMLCanvasElement;
   readonly world: World;
+  readonly #library: Library;
   readonly #looked: Looked = { time: false, data: false };
   #pen: CanvasPen | undefined;
   #px = 0;
@@ -56,6 +57,7 @@ export class Figure {
 
   constructor(library: Library, id: string, offset: number) {
     this.id = id;
+    this.#library = library;
     this.world = new World({ library, root: id });
     this.#offset = offset;
     this.canvas = document.createElement('canvas');
@@ -99,6 +101,11 @@ export class Figure {
   /** Something that was sent for has come. It may be this drawing, or data that this drawing asked for. */
   heed(): void {
     if (this.#waiting || this.#looked.data) this.#stale = true;
+  }
+
+  /** It has come near the screen. Its drawing is sent for even if it is not there at this moment, to be here when it is. */
+  come(): void {
+    this.#library.get(this.id);
   }
 
   /** Its canvas is given back while it is far off the screen, because a phone has only so much room for them. */

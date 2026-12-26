@@ -57,6 +57,8 @@ export class LibraryPage {
   readonly element: HTMLElement;
   readonly clock = new Clock({ tempo: WHOLE });
   readonly press: Press;
+  /** When the page has been set, and the drawings that it begins with are here. */
+  readonly ready: Promise<unknown>;
   readonly #items: Map<string, Item>;
   readonly #list: HTMLUListElement;
   readonly #title: HTMLElement;
@@ -116,9 +118,16 @@ export class LibraryPage {
     // the drawings are set by how wide their names are, so nothing is set until there is type to measure
     const begin = (): void => {
       this.#measure();
+      this.#set();
       new ResizeObserver(() => this.#set()).observe(this.element);
     };
-    document.fonts.load('15px "TS Caps"').then(begin, begin);
+    this.ready = document.fonts
+      .load('15px "TS Caps"')
+      .then(begin, begin)
+      .then(() => {
+        const first = items.filter(({ element }) => element.getBoundingClientRect().top < innerHeight);
+        return Promise.allSettled(first.map(({ facts }) => library.load(facts.id)));
+      });
   }
 
   /** The state of the page, for its address. */

@@ -39,8 +39,10 @@ export class Press {
       (entries) => {
         for (const { target, isIntersecting } of entries) {
           const figure = this.#of.get(target)!;
-          if (isIntersecting) this.#near.add(figure);
-          else {
+          if (isIntersecting) {
+            this.#near.add(figure);
+            figure.come();
+          } else {
             this.#near.delete(figure);
             figure.rest();
           }

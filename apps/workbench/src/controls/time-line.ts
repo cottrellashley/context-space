@@ -52,7 +52,7 @@ export class TimeLine {
   readonly #place = make('div', { class: 'place' });
   readonly #left = make('span', { class: 'time-name' });
   readonly #date = make('span', { class: 'mark' });
-  readonly #run: HTMLButtonElement;
+  readonly #button: HTMLButtonElement;
   #drawn: Drawn | undefined;
   #course: Course | undefined;
   /** Where the line is coming from, while it is on the way from one course to another, and how far it has got. */
@@ -61,14 +61,16 @@ export class TimeLine {
   #shown: Tick[] = [];
   #leaving: Tick[] = [];
   #nameOf: (ago: Ago) => string = () => '';
-  /** Time has been asked to run, and is still on its way back to the beginning. */
+  /** Time is running by itself. */
+  #going = false;
+  /** It has been asked to run, and is still on its way back to the beginning. */
   #waiting = false;
   #timer = 0;
 
   constructor() {
-    this.#run = make(
+    this.#button = make(
       'button',
-      { class: 'glyph run', type: 'button', 'aria-label': 'Let time run', on: { click: () => this.run() } },
+      { class: 'glyph run', type: 'button', 'aria-label': 'Let time run', on: { click: () => this.turn() } },
       mark(
         'svg',
         { viewBox: '0 0 24 24', 'aria-hidden': 'true' },
@@ -109,7 +111,7 @@ export class TimeLine {
         this.#left,
         make('span', { class: 'date' }, this.#date),
       ),
-      make('div', { class: 'time-row' }, this.#run, this.#track),
+      make('div', { class: 'time-row' }, this.#button, this.#track),
     );
     this.#listen();
     new ResizeObserver(() => this.#space()).observe(this.#track);
@@ -164,7 +166,7 @@ export class TimeLine {
     if (this.#waiting && !clock.moving) {
       this.#waiting = false;
       // unless somebody has stopped it on the way back
-      if (clock.ago >= this.#course!.tempo.last) this.#go();
+      if (clock.ago >= this.#course!.tempo.last) this.#run();
     }
     const at = this.#at(clock.ago);
     this.#place.style.transform = `translateX(${(at * 100).toFixed(3)}%)`;
@@ -173,10 +175,10 @@ export class TimeLine {
     const name = this.#nameOf(clock.ago);
     say(this.#date, date.charAt(0).toUpperCase() + date.slice(1));
     say(this.#left, name);
-    const running = clock.playing || this.#waiting || this.#timer !== 0;
-    if (this.#run.classList.contains('on') !== running) {
-      this.#run.classList.toggle('on', running);
-      this.#run.setAttribute('aria-label', running ? 'Stop time' : 'Let time run');
+    if (!clock.moving && !this.#waiting && !this.#timer) this.#going = false;
+    if (this.#button.classList.contains('on') !== this.#going) {
+      this.#button.classList.toggle('on', this.#going);
+      this.#button.setAttribute('aria-label', this.#going ? 'Stop time' : 'Let time run');
     }
     const words = name ? `${date}, ${name}` : date;
     if (this.#track.getAttribute('aria-valuetext') !== words) {
@@ -186,46 +188,56 @@ export class TimeLine {
   }
 
   /** Let time run towards today, or stop it. From the end of the line it goes back to the beginning first. */
-  run(): void {
+  turn(): void {
     const drawn = this.#drawn;
     if (!drawn) return;
     const { clock } = drawn;
-    if (clock.playing || this.#waiting || this.#timer) this.stop();
-    else {
-      const { tempo } = this.#course!;
-      if (tempo.stepAt(clock.ago) < 0.02) {
-        if (drawn.still) clock.set(tempo.last);
-        else clock.travel(tempo.last, 1.4);
-        this.#waiting = true;
-      } else this.#go();
-    }
+    const { tempo } = this.#course!;
+    if (this.#going) this.stop();
+    else if (tempo.stepAt(clock.ago) < 0.02) {
+      if (drawn.still) clock.set(tempo.last);
+      else clock.travel(tempo.last, 1.4);
+      this.#going = true;
+      this.#waiting = true;
+    } else this.#run();
     drawn.wake();
     this.show();
   }
 
+  /** Let time go to today in so many seconds, slowly at first and slowly at the last, when there is most to be seen. */
+  sweep(seconds: number): void {
+    this.#going = true;
+    this.#drawn!.clock.travel(this.#course!.tempo.first, seconds);
+    this.#drawn!.wake();
+  }
+
+  #run(): void {
+    const { clock, still } = this.#drawn!;
+    const { tempo } = this.#course!;
+    this.#going = true;
+    if (still) this.#next();
+    else clock.play(-tempo.stepAt(tempo.last) / RUN, tempo.first);
+  }
+
   stop(): void {
+    this.#going = false;
     this.#waiting = false;
     clearTimeout(this.#timer);
     this.#timer = 0;
     this.#drawn?.clock.stop();
   }
 
-  #go(): void {
-    const { clock, still } = this.#drawn!;
+  /** From one mark to the next, with time to look at each. */
+  #next(): void {
+    const { clock } = this.#drawn!;
     const { tempo } = this.#course!;
-    if (!still) {
-      clock.play(-tempo.stepAt(tempo.last) / RUN, tempo.first);
-      return;
-    }
-    // from one mark to the next, with time to look at each
-    const next = [...tempo.stops]
-      .reverse()
-      .find((stop) => tempo.stepAt(stop) < tempo.stepAt(clock.ago) - 0.02);
+    const here = tempo.stepAt(clock.ago);
+    const next = [...tempo.stops].reverse().find((stop) => tempo.stepAt(stop) < here - 0.02);
     this.#timer = 0;
     if (next === undefined) return;
     this.#timer = window.setTimeout(() => {
       clock.set(next);
-      this.#go();
+      this.#next();
       this.#drawn?.wake();
     }, HOLD);
   }
