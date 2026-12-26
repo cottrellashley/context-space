@@ -456,9 +456,13 @@ export class Records {
     }
     return out;
   }
-  /** The ideas that an asset is tied to. If there are any, it lies on the border with the world of the mind. */
-  minds(e: Entry): Entry[] {
-    return [...new Set(this.tied(e).flatMap((t) => (t.other.type === 'idea' ? [t.other] : [])))];
+  /** The ideas that an asset is tied to, at a date if there is one. If there are any, it lies on the border with the world of the mind. */
+  minds(e: Entry, year?: number): Entry[] {
+    const then = this.tied(e).filter(({ link }) => {
+      const w = link.when && year !== undefined ? readWhen(link.when) : undefined;
+      return !w || (year! >= w.from && year! <= w.to);
+    });
+    return [...new Set(then.flatMap((t) => (t.other.type === 'idea' ? [t.other] : [])))];
   }
   /** What a plain page needs, with every name looked up, for an asset that has no page of its own. */
   plain(id: string): Plain | undefined {

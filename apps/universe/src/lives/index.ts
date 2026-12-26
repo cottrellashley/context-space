@@ -9,6 +9,7 @@ import {
   open,
   opens,
   type PathPoint,
+  readWhen,
   type Step,
   sayWhen,
   stretches,
@@ -55,6 +56,11 @@ const middle = (e: Entry): number => {
   return (s.from + Math.min(s.to, s.from + 3 * DAY)) / 2;
 };
 
+const middleOf = (when: string): number => {
+  const w = readWhen(when);
+  return (w.from + w.to) / 2;
+};
+
 function follow(entry: Entry, from?: number): void {
   const v = world.view;
   const path = records.path(entry);
@@ -84,12 +90,15 @@ function follow(entry: Entry, from?: number): void {
   world.go({ lon: at[0], lat: at[1], across, year, run: true });
 }
 function visit(event: Entry): void {
-  const year = middle(event);
+  const { from, to } = records.span(event);
+  // what lasts for ages is looked at in the age that it says itself
+  const year = to - from > 2 && event.arrive ? middleOf(event.arrive.when) : middle(event);
   const at = records.where(event, year)?.ground;
   if (!at) return;
   if (followed && !records.where(followed.entry, year)) followed = undefined;
   visited = event;
-  const across = clamp(world.view.across, 8e5, 1.8e6);
+  const wide = (event.arrive?.across ?? 0) > 5e6 ? event.arrive!.across : 1.8e6;
+  const across = clamp(world.view.across, 8e5, wide);
   if (followed) followed.across = followed.wide = across;
   world.go({ lon: at[0], lat: at[1], across, year, run: false });
 }
@@ -238,7 +247,11 @@ function show(view: View): Shown {
   if (view.lens === 'land') return {};
   const { year } = view;
   const about = clock(view);
-  if (visited && Math.abs(year - middle(visited)) > 0.2 && view.running) visited = undefined;
+  if (visited && view.running) {
+    const { from, to } = records.span(visited);
+    if (year < from - 0.2 || year > Math.min(to, from + (to - from > 2 ? Infinity : 0.2)) + 0.2)
+      visited = undefined;
+  }
   // far enough off is the way out
   if (followed && view.across > 4.5e7 && view.idle < 1) leave();
   const strokes: Stroke[] = [];
@@ -352,6 +365,8 @@ export const lives: Guest = {
   show,
   spans() {
     if (!visited) return followed?.spans ?? [];
+    // nothing happens in one day of a thing that lasts for ages
+    if (records.span(visited).to - records.span(visited).from > 2) return followed?.spans ?? [];
     const at = NOW - middle(visited);
     return [...(followed?.spans ?? []), { from: at + DAY, to: at - DAY, speed: DAY / 2, ease: 8 }];
   },

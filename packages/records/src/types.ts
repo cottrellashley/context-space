@@ -36,7 +36,7 @@ export interface Stay {
 /** A tie to another record. It is written once, on one of the two, and can be read from both. */
 export interface Link {
   /** `there` means that it was present, so the other record was at this one's place and time. */
-  readonly as: 'there' | 'about' | 'held by' | 'out of';
+  readonly as: 'there' | 'about' | 'held by' | 'out of' | 'rests on';
   readonly to: string;
   readonly when?: string;
   readonly sure?: Sure;
@@ -103,4 +103,8 @@ export interface Look {
 export interface Source {
   readonly title: string;
   readonly url: string;
+  /** The day it was read, because a page can change after that. */
+  readonly read?: string;
+  /** The licence of whatever was copied from it. Facts that are told in our own words need none. */
+  readonly licence?: string;
 }

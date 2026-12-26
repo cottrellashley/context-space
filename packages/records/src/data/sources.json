@@ -78,7 +78,5 @@
  "planck-2020": {"title": "Planck 2018 results VI, Planck Collaboration (2020)", "url": "https://doi.org/10.1051/0004-6361/201833910"},
  "egevang-2010": {"title": "Tracking of Arctic terns, Egevang and others (2010)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/"},
  "chosen": {"title":"The histories of the chosen things, with their own sources","url":"https://github.com/cottrellashley/context-space/tree/claude/project-thread-moyns3/packages/chosen"},
- "wp-pangaea": {"title":"Pangaea, Wikipedia","url":"https://en.wikipedia.org/wiki/Pangaea"},
- "wp-laki": {"title":"Laki, Wikipedia","url":"https://en.wikipedia.org/wiki/Laki"},
- "wp-tambora": {"title":"1815 eruption of Mount Tambora, Wikipedia","url":"https://en.wikipedia.org/wiki/1815_eruption_of_Mount_Tambora"}
+ "wp-pangaea": {"title":"Pangaea, Wikipedia","url":"https://en.wikipedia.org/wiki/Pangaea"}
 }

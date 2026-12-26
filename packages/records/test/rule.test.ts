@@ -45,6 +45,7 @@ describe('one rule for everything', () => {
     const idea = 'lightning-is-electricity';
     expect(on(idea, { year: 1760 })).toBe(1);
     expect(on(idea, { year: 1700 })).toBe(0);
+    expect(world.minds(world.get('benjamin-franklin')!, 1740)).toEqual([]);
     expect(world.minds(world.get('kite-experiment')!).map((e) => e.id)).toEqual([idea]);
   });
   it('keeps what is picked in sight, with all that it is tied to', () => {

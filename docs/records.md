@@ -4,38 +4,7 @@ One form for anything that has a time and a place: a person, a meeting, a battle
 
 The records are in `packages/records/src/data`. The reader is in `packages/records/src`, and it draws nothing. It answers four questions: where is this at a date, what is its whole way, what happens along it, and what is worth showing in this view.
 
-## The form
-
-```json
-{
-  "id": "uranus-is-found",
-  "type": "event",
-  "name": "A new planet",
-  "say": "Herschel sees something that is not a star from his house in Bath.",
-  "when": "1781-03-13",
-  "where": [{ "at": "bath" }],
-  "links": [{ "as": "there", "to": "william-herschel" }, { "as": "about", "to": "uranus" }],
-  "matters": { "across": 15000000, "over": 1000 },
-  "map": { "region": "history", "complexity": 0.7 },
-  "arrive": { "when": "1781-03-13", "across": 1200000 },
-  "source": "wp-herschel"
-}
-```
-
-| Part | What it says |
-| --- | --- |
-| `type`, `kind` | What it is, such as a star or an event, and which of those, such as a supergiant or a battle |
-| `chosen` | It is one of the few that can be picked on the mini-map. The rest are met on the way |
-| `history` | The name of its stages, for a thing that changes as it ages. What to show before it exists is in there too |
-| `when` | A date or a span in EDTF, the date format of the Library of Congress that is now in ISO 8601-2. `1755-04-22~` is about that day. `..` is an open end. Dates are in our calendar, also before it was used |
-| `where` | Its stays, in order. Between two stays it is on its way, and the reader says so. A stay has its own dates, source and doubt |
-| `at` | A point on a body, another record that carries it, a path round the Sun, a direction and distance from the Sun, or everywhere |
-| `links` | `there` was present, `about` is its subject, `held by` holds an idea, `out of` is what it came from. A link is written once and read from both ends |
-| `matters` | The widest view, in metres, and the longest stretch of time, in years, in which it is still worth showing |
-| `map` | Its place on the mini-map. The map's own scale comes from `size` |
-| `arrive` | The date and the width of view that the world goes to when it is picked on the mini-map |
-| `sure` | `likely` or `guess`. Left out, the source says it plainly |
-| `source`, `note` | Where it comes from, and what is disputed |
+The form itself, and the rule that decides what is seen, are in [universe.md](universe.md).
 
 ## What we learned
 
@@ -68,25 +37,6 @@ The world does not hold everything there is. A record is in it because there is 
 | Cliopatria | Borders of states, which are in the history asset | CC BY 4.0 |
 
 Facts are free to use, and somebody's wording is not. So `say` is always written here.
-
-## How a record is checked
-
-The reader already refuses these, and the tests fail on them:
-
-- a date that is not a date
-- a link, a place or a source that is not there
-- a person in two places at once
-- a person who goes faster than anybody could at the time
-- a person said to be at an event when they were far away
-
-A doubtful date gives way to a better one, and only a clash that no reading can mend is a mistake.
-
-Before a record from outside is shown, it should also pass these, which are not built:
-
-- each stay has a source that a person can open, and two sources agree or the record says that they do not
-- it is not already here under another name, by its Wikidata number, or by name, date and place
-- the name of a living person needs a reason to be here
-- an imported record is marked as one until a person has read it, and a reader can see which it is
 
 ## Growing
 

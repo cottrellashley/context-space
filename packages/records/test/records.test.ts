@@ -15,6 +15,9 @@ describe('dates', () => {
   it('says them in words', () => {
     expect(sayWhen('1755-04-22~')).toBe('about 22 April 1755');
     expect(sayWhen('1752-06')).toBe('June 1752');
+    expect(sayWhen('Y-335E6S3~/Y-175E6S3~')).toBe(
+      'about 335 million years ago to about 175 million years ago',
+    );
   });
 });
 

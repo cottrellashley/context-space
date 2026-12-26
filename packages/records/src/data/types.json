@@ -8,5 +8,12 @@
  "state": {"drawn": true},
  "idea": {"drawn": true},
  "work": {"drawn": true},
- "eruption": {"face": "italic", "rank": 13, "touch": "visit"}
+ "eruption": {"face": "italic", "rank": 13, "touch": "visit"},
+ "galaxy": {"drawn": true},
+ "system": {"drawn": true},
+ "star": {"drawn": true},
+ "planet": {"drawn": true},
+ "black-hole": {"drawn": true},
+ "comet": {"drawn": true},
+ "nebula": {"drawn": true}
 }
