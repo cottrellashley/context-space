@@ -77,12 +77,17 @@ export class CanvasPen implements Pen {
   swell(points: ArrayLike<number>, weight: (i: number) => number, ink: Line | (string & {}) = 'ink'): void {
     const c = this.#to;
     const last = (points.length >> 1) - 1;
-    const half = (i: number): number => (weight(i) * this.#line) / this.px / 2;
+    const half = room(last + 1);
+    for (let i = 0; i <= last; i++) half[i] = (weight(i) * this.#line) / this.px / 2;
     // One shape for all of it, because pieces laid end to end show where they meet.
     c.beginPath();
     for (let i = 1, from = 0; i <= last; i++) {
-      if (i < last && !turnsBack(points, i)) continue;
-      strip(c, points, from, i, half);
+      // where it has no weight there is nothing to draw
+      const gone = half[i]! <= 0;
+      if (!gone || half[i - 1]! > 0) {
+        if (i < last && !gone && !turnsBack(points, i)) continue;
+        strip(c, points, half, from, i);
+      }
       from = i;
     }
     c.fillStyle = this.#colour(ink);
@@ -254,41 +259,45 @@ export class CanvasPen implements Pen {
   }
 }
 
+let halves = new Float64Array(64);
+/** Room for so many numbers, kept from one line to the next, because a drawing may have a thousand lines. */
+function room(count: number): Float64Array {
+  if (halves.length < count) halves = new Float64Array(2 * count);
+  return halves;
+}
+
 /** Whether a line of points turns so sharply at the i-th that it has to be cut in two there. */
 function turnsBack(points: ArrayLike<number>, i: number): boolean {
-  const [ax, ay] = [points[2 * i]! - points[2 * i - 2]!, points[2 * i + 1]! - points[2 * i - 1]!];
-  const [bx, by] = [points[2 * i + 2]! - points[2 * i]!, points[2 * i + 3]! - points[2 * i + 1]!];
-  return ax * bx + ay * by < 0.5 * Math.hypot(ax, ay) * Math.hypot(bx, by);
+  const ax = points[2 * i]! - points[2 * i - 2]!;
+  const ay = points[2 * i + 1]! - points[2 * i - 1]!;
+  const bx = points[2 * i + 2]! - points[2 * i]!;
+  const by = points[2 * i + 3]! - points[2 * i + 1]!;
+  return ax * bx + ay * by < 0.5 * Math.sqrt((ax * ax + ay * ay) * (bx * bx + by * by));
 }
 
 /** Some of a line as a shape: up one side of it, round the end, and back down the other. */
-function strip(
-  to: Context,
-  points: ArrayLike<number>,
-  from: number,
-  last: number,
-  half: (i: number) => number,
-): void {
-  const way = (i: number): number => {
-    const a = Math.max(i - 1, from);
-    const b = Math.min(i + 1, last);
-    return Math.atan2(points[2 * b + 1]! - points[2 * a + 1]!, points[2 * b]! - points[2 * a]!);
-  };
+function strip(to: Context, points: ArrayLike<number>, half: Float64Array, from: number, last: number): void {
   const beside = (i: number, side: 1 | -1): void => {
-    const angle = way(i);
-    const out = side * half(i);
-    to.lineTo(points[2 * i]! - Math.sin(angle) * out, points[2 * i + 1]! + Math.cos(angle) * out);
+    const dx = points[2 * i + 2]! - points[2 * i - 2]!;
+    const dy = points[2 * i + 3]! - points[2 * i - 1]!;
+    const out = (side * half[i]!) / (Math.sqrt(dx * dx + dy * dy) || 1);
+    to.lineTo(points[2 * i]! - dy * out, points[2 * i + 1]! + dx * out);
   };
-  const round = (i: number, angle: number): void =>
-    to.arc(points[2 * i]!, points[2 * i + 1]!, half(i), angle + Math.PI / 2, angle - Math.PI / 2, true);
-  const start = way(from) + Math.PI;
+  /** The way it goes where it comes to an end, as an angle. */
+  const way = (i: number, before: number): number =>
+    Math.atan2(points[2 * i + 1]! - points[2 * before + 1]!, points[2 * i]! - points[2 * before]!);
+  const round = (i: number, angle: number): void => {
+    if (half[i]! <= 0) to.lineTo(points[2 * i]!, points[2 * i + 1]!);
+    else to.arc(points[2 * i]!, points[2 * i + 1]!, half[i]!, angle + Math.PI / 2, angle - Math.PI / 2, true);
+  };
+  const start = way(from, from + 1);
   to.moveTo(
-    points[2 * from]! - Math.sin(start) * half(from),
-    points[2 * from + 1]! + Math.cos(start) * half(from),
+    points[2 * from]! - Math.sin(start) * half[from]!,
+    points[2 * from + 1]! + Math.cos(start) * half[from]!,
   );
   round(from, start);
   for (let i = from + 1; i < last; i++) beside(i, 1);
-  round(last, way(last));
+  round(last, way(last, last - 1));
   for (let i = last - 1; i > from; i--) beside(i, -1);
   to.closePath();
 }
