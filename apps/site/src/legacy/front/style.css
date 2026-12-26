@@ -78,6 +78,11 @@ p, ul { margin: 0; padding: 0; list-style: none; }
 .in .say span + a, .past .say button { display: table; margin-top: 0.1em; }
 /* while time runs there is no way back to touch, and its line is kept so that the words above it do not move */
 .space:not(.wide).playing .say { padding-bottom: 1.46em; }
+/* On a phone the bar has room for the mark and not for the name (04-bar.css). So the name is written here while the page opens, where the
+   first of these words will come. */
+@media (max-width: 43.74em) {
+  .space:not(.down) #s-title { left: var(--x); bottom: calc(max(calc(var(--u) * 11px), env(safe-area-inset-bottom, 0px)) + 1.4em); width: auto; height: auto; clip-path: none; margin: 0; font: 400 clamp(13px, calc(var(--u) * 15.5px), 24px)/1.36 var(--f-caps); letter-spacing: 0.04em; animation: said 0.4s ease-out; }
+}
 
 .play { position: absolute; left: max(12px, calc(var(--u) * 14px)); top: calc(var(--u) * 6px); height: 40px; padding: 0 8px 0 2px; display: flex; align-items: center; gap: 7px; font: 400 clamp(14px, calc(var(--u) * 15px), 23px)/1 var(--f-ui); }
 .play svg { width: 0.8em; height: 0.93em; overflow: visible; }

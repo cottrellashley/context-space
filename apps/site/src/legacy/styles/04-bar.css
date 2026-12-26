@@ -5,8 +5,13 @@
 .bar-in { display: flex; align-items: center; gap: 4px; height: var(--bar-h); padding-left: var(--gut); padding-right: calc(var(--gut-r) - 10px); max-width: 96rem; margin: 0 auto; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-right: 10px; flex: none; }
 .brand-mark { width: 26px; height: 26px; flex: none; }
-.brand-name { font: 400 1.0625rem/1 var(--f-caps); letter-spacing: 0.06em; white-space: nowrap; display: none; }
-@media (min-width: 620px) { .brand-name { display: inline; } .brand { margin-right: 22px; } }
+/* The name is nearly as long as the four links together. On a phone the mark stands for it and has it as its label. From 700px there is
+   room for the words, a size smaller until 900px. A lesson has its own title to put in the bar, so there they wait until both fit, at
+   1260px. Widths of the screen are given in em here, because a reader who has made all letters larger needs more room for them. */
+.brand-name { font: 400 0.875rem/1 var(--f-caps); letter-spacing: 0.04em; white-space: nowrap; display: none; }
+@media (min-width: 43.75em) { .brand { margin-right: 22px; } .bar:not(.reading) .brand-name { display: inline; } }
+@media (min-width: 56.25em) { .brand-name { font-size: 1.0625rem; letter-spacing: 0.06em; } }
+@media (min-width: 78.75em) { .brand-name { display: inline; } }
 .nav { display: flex; align-items: center; gap: 2px; flex: none; }
 .nav a { font: 400 var(--t-ui)/1 var(--f-ui); text-decoration: none; padding: 10px 9px; white-space: nowrap; background-position: 0 calc(100% - 8px); background-size: 100% 60%; }
 .nav a:hover { text-decoration: underline; text-decoration-color: var(--rule-2); }
@@ -24,6 +29,7 @@
 .here-s:empty { display: none; }
 .here-s .katex { font-size: 1em; }
 @media (min-width: 1180px) { .here-s { display: none; } }
+.bar:not(.reading) .bar-here { padding: 0; }
 .bar.scrolled .bar-here { opacity: 1; visibility: visible; transition: opacity 0.2s; }
 .bar-here:hover { color: var(--ink); }
 @media (max-width: 760px) {
@@ -41,11 +47,16 @@
 .bar-btn:hover { background: var(--panel-2); }
 .bar-btn svg { width: 19px; height: 19px; flex: none; }
 .bar-btn kbd, .bar-btn .bar-btn-t { display: none; }
-/* four sections in the bar: on a phone the gaps close up, and on the narrowest screens the mark gives way (Map leads to the same place) */
-@media (max-width: 479px) { .bar-in { gap: 2px; } .brand { margin-right: 4px; } .nav a { padding-left: 6px; padding-right: 6px; } .bar-btn { min-width: 36px; padding: 0 6px; } }
-@media (max-width: 374px) { .brand { display: none; } }
-@media (max-width: 359px) { .nav { gap: 0; } .nav a { padding-left: 2px; padding-right: 2px; font-size: 0.92em; } .bar-btn { min-width: 34px; padding: 0 5px; } }
-@media (min-width: 900px) { .bar-btn kbd, .bar-btn .bar-btn-t { display: inline; } .bar-btn .bar-btn-t { color: var(--muted); } }
+/* the mark and four sections in the bar: on a phone the gaps close up, and on the narrowest screens the margins and the words do too */
+@media (max-width: 29.95em) { .bar-in { gap: 2px; } .brand { margin-right: 4px; } .nav a { padding-left: 6px; padding-right: 6px; } .bar-btn { min-width: 36px; padding: 0 6px; } }
+@media (max-width: 23.4em) { .brand { margin-right: 2px; } .nav a { padding-left: 5px; padding-right: 5px; } .bar-btn { min-width: 34px; padding: 0 5px; } .bar.scrolled.reading .brand { display: none; } }
+@media (max-width: 22.45em) {
+  .bar-in { gap: 0; padding-left: 16px; padding-right: 8px; } .brand { margin-right: 4px; } .brand-mark { width: 24px; height: 24px; }
+  .nav { gap: 0; } .nav a { padding-left: 4px; padding-right: 4px; font-size: 0.875em; } .bar-btn { min-width: 30px; padding: 0 4px; }
+}
+/* narrower than any phone, and what is left of one when the page is made larger: here the mark gives way (Map leads to the same place) */
+@media (max-width: 19.6em) { .brand { display: none; } }
+@media (min-width: 56.25em) { .bar-btn kbd, .bar-btn .bar-btn-t { display: inline; } .bar-btn .bar-btn-t { color: var(--muted); } }
 .bar-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
 .bar-progress i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
 

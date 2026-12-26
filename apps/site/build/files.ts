@@ -22,7 +22,7 @@ const counted = (words: string, { plates }: Knowledge): string =>
 function lessons(): string {
   const written = [...knowledge().ideas.values()].filter((idea) => idea.lesson !== undefined);
   return [
-    '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>Theory Space: lessons</title></head><body>\n',
+    '<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>The Human Knowledge Project: lessons</title></head><body>\n',
     ...written.map(({ id, lesson }) => `<template id="node-${id}">\n${lesson}</template>\n`),
     '</body></html>\n',
   ].join('');
