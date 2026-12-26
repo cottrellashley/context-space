@@ -23,7 +23,7 @@ An asset has coordinates, words and ties. A file of assets is data, and nothing 
 | Coordinate | Field | Meaning |
 | --- | --- | --- |
 | Object | `where[].at`, or `within` | What it belongs to. A person belongs to the Earth, the Earth to the Solar System, and that to the galaxy |
-| Place | `where` | Its stays, in order: a point on the ground, a path round the Sun, a direction and distance, another asset that carries it, or everywhere |
+| Place | `where` | Its stays, in order: a point on the ground of the Earth, Mars or any other body, a path round the Sun, a direction and distance, another asset that carries it, or everywhere |
 | Time | `when`, `where[].when` | Dates in EDTF, from `Y-13786630E3` to `1776-09-11`. `~` is about, `?` is perhaps, `..` is an open end |
 | Scale | `matters.across`, `matters.close` | The widest and the narrowest view, in metres, in which it means something |
 | Clock | `matters.over` | The longest stretch of time, in years, in which it is still worth showing |
@@ -141,5 +141,6 @@ This is our reading of the licences and not a lawyer's.
 ## What is not settled
 
 - Areas, as said above.
+- Between two bodies there is no way to draw yet. Somebody on the way to the Moon is shown where they set out from.
 - `matters` is set by hand. An import needs a first value that is worked out, for example from how many languages have an article on the thing.
 - The checks hold one version of each fact. Two sources that disagree are told in `note`, and cannot be compared by a program.
