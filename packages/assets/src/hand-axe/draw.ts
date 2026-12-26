@@ -3,12 +3,13 @@ import { bloom, nth } from '../_shared/coming.ts';
 import { between, type Dot, disc, poly, solid } from '../_shared/marks.ts';
 import { ruled } from '../_shared/ruled.ts';
 import type { handAxe } from './facts.ts';
+import { ripples, trimmed } from './flakes.ts';
 import { AT_FIRST, EDGE, GRAINS, MEETS, RIDGE, ROUGH } from './shape.ts';
 
 /** Of the lines to the ridge these carry it on to both ends. The others hang, because they part one hollow from the next. */
 const TOP = 0;
 const FOOT = 6;
-/** And from this one no line is drawn, because one hollow only turns into the next there. */
+/** One hollow only turns into the next here, so the line is fine, and is not seen from further off. */
 const TURN = 5;
 /** Where a flake was struck off there is a hollow, from one place on the edge to the next. These are in the shade. */
 const HOLLOWS = [
@@ -21,6 +22,8 @@ const HOLLOWS = [
 ];
 /** And this one is nearly in the light. */
 const LIT = { place: 8, angle: 0.3 };
+/** In these the light falls straight, so that one sees the ripples of the blow. */
+const BRIGHT = [6, 7, 8, 9, 10];
 const ink = 'mind';
 
 /** How low the line from a place on the edge to the ridge hangs in its middle. */
@@ -70,17 +73,30 @@ export function draw(pen: Pen, { px, presence, now }: View<typeof handAxe.values
   const hollow =
     (place: number): Trace =>
     (to) =>
-      poly(to, [...parting[place]!.toReversed(), ...parting[place + 1]!]);
+      poly(to, [...parting[place]!.toReversed(), ...parting[(place + 1) % edge.length]!]);
+
+  /** How much one sees of what is only seen from close to. */
+  const near = ease(px, 240, 480);
 
   bloom(pen, presence / 0.3, () => {
     solid(pen, (to) => poly(to, edge), 'matter');
     skin(pen, px, edge, off);
-    for (const { place, angle } of HOLLOWS.filter(({ place }) => off(place) === 1)) {
-      ruled(pen, hollow(place), { angle, gap: 0.036, weight: 0.55, ink, strength: 0.85 });
-    }
-    if (off(LIT.place) === 1) {
-      ruled(pen, hollow(LIT.place), { angle: LIT.angle, gap: 0.07, weight: 0.45, ink, strength: 0.5 });
-    }
+    const tone = (): void => {
+      for (const { place, angle } of HOLLOWS.filter(({ place }) => off(place) === 1)) {
+        ruled(pen, hollow(place), { angle, gap: 0.036, weight: 0.55, ink, strength: 0.85 });
+      }
+      if (off(LIT.place) === 1) {
+        ruled(pen, hollow(LIT.place), { angle: LIT.angle, gap: 0.07, weight: 0.45, ink, strength: 0.5 });
+      }
+      for (const place of near > 0 ? BRIGHT.filter((place) => off(place) === 1) : []) {
+        const rings = ripples(parting[place]!, parting[(place + 1) % edge.length]!, near);
+        pen.within(hollow(place), () => pen.ink(rings, { weight: 0.42, ink }));
+      }
+    };
+    // the first ones were not trimmed
+    const small = trimmed(edge, (side) => (off(side) === 1 ? near * ease(now.fine) : 0));
+    if (near === 0) tone();
+    else pen.within(small, tone, 'outside');
     const lines: Trace = (to) => {
       parting.forEach((line, i) => {
         if (i !== TURN) poly(to, between(line, 0, struck[i]!), false);
@@ -90,6 +106,11 @@ export function draw(pen: Pen, { px, presence, now }: View<typeof handAxe.values
       }
     };
     pen.ink(lines, { weight: 0.75, ink });
+    if (near > 0) {
+      const turn = between(parting[TURN]!, 0, near * ease(struck[TURN]!));
+      pen.ink(small, { weight: 0.5, ink });
+      pen.ink((to) => poly(to, turn, false), { weight: 0.5, ink });
+    }
     pen.ink((to) => poly(to, edge), { weight: 1.15, ink });
   });
 }
