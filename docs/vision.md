@@ -24,11 +24,13 @@ Imagine an encyclopaedia where no page is only a page. Each thing it describes s
 
 There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
 
-So you choose from a short list of things, each with something worth reading about. The view is always centred on the one you chose. You zoom in and out on it, turn it, and move through its history. Five ideas make it work.
+What you see depends on four things: how close you are, the date, the object you have chosen, and the lens you look through. Everything in the universe is an asset with coordinates on those four. When your view meets its coordinates, it appears and can be opened. That is also how anything new is added: it is given its coordinates, and the world does the rest.
+
+Five ideas follow from this.
 
 ### 1. You always look at something chosen
 
-In space the list is short: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map shows what your choice is one of. With a planet chosen, you see Venus, Mars and the planets of other stars beside the Earth. With a star chosen, you see the kinds of star.
+The view is always centred on the thing you chose. You zoom in and out on it, turn it, and move through its history. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map shows what your choice is one of. With a planet chosen, you see Venus, Mars and the planets of other stars beside the Earth. With a star chosen, you see the kinds of star.
 
 The Earth is the main thing to zoom in on, and most of the detail is there. If you go back to before it formed, the view opens out to the young Solar System, where there is a change to watch.
 
@@ -61,8 +63,9 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | The universe | The centre. A chosen set of things, where and when they really were. |
 | The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. Once something is chosen, it shows the others of its kind. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
+| Side pages | One edge of the universe. A page opens beside it to explain what you chose, and leads on to plates and lessons. |
 | Lessons | Where an idea is explained, with something to experiment with. |
-| The world of the mind | Where ideas themselves live, linked to the people and places they came from. |
+| The world of the mind | The other edge. Its border appears on the Earth, at the times and on the things where minds matter. |
 
 It is a platform because these parts share one body of knowledge and keep growing with it. A website is only how people reach it. What exists today is the beginning.
 
@@ -94,7 +97,7 @@ This example shows the finished experience, from everything to one idea and out 
 
 ## From high level to granular
 
-For learning a subject there are three places to stop, with one continuous zoom between them. They are reached from the map, and from any record in the universe that has a lesson. Scrolling moves through time. Zooming moves closer or further away.
+For learning a subject there are three places to stop, with one continuous zoom between them. They are reached from the map, and from any record in the universe that has a lesson. Zooming moves closer or further away. Time is moved by dragging along a line.
 
 | Level | What it is | What you do there |
 | --- | --- | --- |
@@ -141,6 +144,8 @@ What happened comes from the records. Simulation adds the movement in between, s
 ## The world of the mind
 
 The mind has a world of its own, separate from the physical one and just as open to explore. It holds mathematics, philosophy, art and everything else that minds make.
+
+You reach it from the Earth. Its border appears only at the times and on the things where the mind matters, such as a person at work on an idea. Before there were minds, there is no border.
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
 
@@ -235,7 +240,7 @@ The tiling stays, and so do tags such as "the Big Bang" and "the first cells", a
 
 ## The history map
 
-World history becomes something you scroll through, in two views that move together:
+World history becomes something you move through, in two views that move together:
 
 - **On the globe:** the borders of the moment, drawn on the Earth.
 - **Unrolled:** a band for every state or people, region by region, as wide as its reach.
@@ -263,7 +268,7 @@ The physical world turns out to lie inside mathematics. The mathematics lies ins
 | Mind | Idealism |
 | Matter | Physicalism, which is what "realism" means here |
 
-The page never says where to stop. Each thing must be seen inside the next, not resting on top of it. Everything keeps its place while you pull back. The scrolling view of time, scale and complexity stays exactly as it is.
+The page never says where to stop. Each thing must be seen inside the next, not resting on top of it. Everything keeps its place while you pull back.
 
 ## Gamification: curiosity is the reward
 
