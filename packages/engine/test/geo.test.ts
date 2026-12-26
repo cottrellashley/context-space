@@ -1,0 +1,469 @@
+import { describe, expect, it } from 'vitest';
+import {
+  apart,
+  Cut,
+  DEGREE,
+  Detail,
+  extentOf,
+  facing,
+  Globe,
+  latOf,
+  lonOf,
+  Motion,
+  type Rings,
+  ringsOf,
+  rowsOf,
+  type Sheet,
+  slerp,
+  type Turn,
+  towards,
+  turnAbout,
+  turnAfter,
+  turnBack,
+  turnBetween,
+  turnThrough,
+  turnVector,
+  UNTURNED,
+  type Vec,
+} from '../src/index.ts';
+
+const HALF = Math.PI / 2;
+const TURN = Math.PI * 2;
+/** From a globe to a flat map, with the places where the sums change their way of doing it. */
+const ROUNDS = [1, 0.999, 0.9, 0.7, 0.51, 0.5, 0.49, 0.35, 0.2, 0.05, 0.011, 0.009, 0.002, 0.0005, 0];
+
+/** Numbers that look random and are the same every time. */
+function dice(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (Math.imul(s, 1664525) + 1013904223) | 0;
+    return ((s ^ (s >>> 15)) >>> 0) / 2 ** 32;
+  };
+}
+
+const someVec = (roll: () => number): Vec => {
+  const z = roll() * 2 - 1;
+  const lon = roll() * TURN;
+  return [Math.sqrt(1 - z * z) * Math.cos(lon), Math.sqrt(1 - z * z) * Math.sin(lon), z];
+};
+const someTurn = (roll: () => number): Turn => turnAbout(someVec(roll), roll() * TURN);
+
+/** What is traced on it, as lists of corners. An arc becomes many short lines, by the same rules as on a canvas. */
+class Traced implements Sheet {
+  readonly loops: number[][] = [];
+
+  moveTo(x: number, y: number): void {
+    this.loops.push([x, y]);
+  }
+  lineTo(x: number, y: number): void {
+    if (!Number.isFinite(x + y)) throw new Error('This is no place on the page.');
+    this.loops.at(-1)?.push(x, y);
+  }
+  ellipse(
+    x: number,
+    y: number,
+    rx: number,
+    ry: number,
+    _turn: number,
+    from: number,
+    to: number,
+    back = false,
+  ): void {
+    const whole = back ? from - to >= TURN : to - from >= TURN;
+    const far = (back ? from - to : to - from) % TURN;
+    const sweep = whole ? TURN : far < 0 ? far + TURN : far;
+    const n = Math.max(2, Math.ceil(sweep * 150));
+    for (let i = 0; i <= n; i++) {
+      const a = from + ((back ? -1 : 1) * sweep * i) / n;
+      this.lineTo(x + rx * Math.cos(a), y + ry * Math.sin(a));
+    }
+  }
+  arc(x: number, y: number, radius: number, from: number, to: number, back = false): void {
+    this.ellipse(x, y, radius, radius, 0, from, to, back);
+  }
+  closePath(): void {}
+  rect(): void {
+    throw new Error('Nothing here is made of boxes.');
+  }
+  quadraticCurveTo(): void {
+    throw new Error('Nothing here is made of curves.');
+  }
+  bezierCurveTo(): void {
+    throw new Error('Nothing here is made of curves.');
+  }
+
+  /** How often it runs round a point, counterclockwise as the reader sees it. */
+  round(x: number, y: number): number {
+    let count = 0;
+    for (const loop of this.loops) {
+      const n = loop.length;
+      for (let i = 0; i < n; i += 2) {
+        const [ay, by] = [loop[i + 1]!, loop[(i + 3) % n]!];
+        if (ay > y === by > y) continue;
+        const [ax, bx] = [loop[i]!, loop[(i + 2) % n]!];
+        if (ax + ((y - ay) / (by - ay)) * (bx - ax) > x) count += by < ay ? 1 : -1;
+      }
+    }
+    return count;
+  }
+
+  get area(): number {
+    let twice = 0;
+    for (const loop of this.loops) {
+      const n = loop.length;
+      for (let i = 0; i < n; i += 2)
+        twice += loop[(i + 2) % n]! * loop[i + 1]! - loop[i]! * loop[(i + 3) % n]!;
+    }
+    return twice / 2;
+  }
+}
+
+/** A place with a coast that wanders in and out, and a way to say what is inside it. */
+interface Blob {
+  readonly rings: Rings;
+  inside(v: Vec): boolean;
+  /** How far a direction is from the coast, roughly. */
+  off(v: Vec): number;
+}
+function blob(middle: Vec, reach: number, rough = 0.25, lake = false, corners = 240): Blob {
+  const turn = turnBetween([0, 0, 1], middle);
+  const back = turnBack(turn);
+  const coast = (bearing: number) =>
+    reach * (1 + rough * (Math.sin(3 * bearing + 1) * 0.6 + Math.sin(5 * bearing) * 0.4));
+  const list: number[] = [];
+  for (let i = 0; i < corners; i++) {
+    const bearing = ((lake ? -i : i) / corners) * TURN;
+    list.push(...turnVector(turn, towards(bearing, HALF - coast(bearing))));
+  }
+  const off = (v: Vec) => {
+    const from = turnVector(back, v);
+    return HALF - latOf(from) - coast(lonOf(from));
+  };
+  return { rings: ringsOf([list]), inside: (v) => (lake ? off(v) > 0 : off(v) < 0), off };
+}
+
+/** Whether a picture is right: every place that can be seen lies inside the outline if and only if it is inside the thing. */
+function expectTrue(globe: Globe, cut: Cut, blobs: readonly Blob[], roll: () => number, lakes = 0): void {
+  const page = new Traced();
+  cut.path(page);
+  let asked = 0;
+  for (let i = 0; i < 90; i++) {
+    const v = someVec(roll);
+    if (!globe.see(v)) continue;
+    // the outline between two corners is a straight line on the page, so right beside the coast it may be a little off
+    if (blobs.some((one) => Math.abs(one.off(v)) < 0.05)) continue;
+    const edge = globe.round >= 1 ? globe.z : globe.reach - Math.abs(eyeLon(globe, v));
+    if (edge * Math.cos(eyeLat(globe, v)) < 0.02) continue;
+    const expected = blobs.reduce((sum, one) => sum + (one.inside(v) ? 1 : 0), 0) - lakes;
+    const found = page.round(globe.x, globe.y);
+    if (found !== expected) {
+      throw new Error(
+        `Round ${globe.round}, at ${lonOf(v) / DEGREE}, ${latOf(v) / DEGREE}: ${found} and not ${expected}.`,
+      );
+    }
+    asked++;
+  }
+  expect(asked).toBeGreaterThan(5);
+}
+const inEye = (globe: Globe, v: Vec): Vec => {
+  const m = globe.eye;
+  const row = (i: number) => m[i]! * v[0] + m[i + 1]! * v[1] + m[i + 2]! * v[2];
+  return [row(0), row(3), row(6)];
+};
+const eyeLon = (globe: Globe, v: Vec): number => {
+  const [x, , z] = inEye(globe, v);
+  return Math.atan2(x, z);
+};
+const eyeLat = (globe: Globe, v: Vec): number => Math.asin(inEye(globe, v)[1]);
+
+describe('directions and turnings', () => {
+  it('go from a longitude and a latitude and back', () => {
+    const v = towards(2, -1.2);
+    expect(lonOf(v)).toBeCloseTo(2, 12);
+    expect(latOf(v)).toBeCloseTo(-1.2, 12);
+    expect(towards(0, 0)).toEqual([1, 0, 0]);
+    expect(towards(HALF, 0)[1]).toBeCloseTo(1, 12);
+    expect(apart([1, 0, 0], [0, 0, -1])).toBeCloseTo(HALF, 12);
+    expect(apart(towards(0, 0), towards(1e-9, 0))).toBeCloseTo(1e-9, 15);
+  });
+
+  it('turn counterclockwise about their axis, one after the other', () => {
+    const quarter = turnAbout([0, 0, 1], HALF);
+    expect(turnVector(quarter, [1, 0, 0])[1]).toBeCloseTo(1, 12);
+    const roll = dice(1);
+    for (let i = 0; i < 20; i++) {
+      const [a, b, v] = [someTurn(roll), someTurn(roll), someVec(roll)];
+      const step = turnVector(b, turnVector(a, v));
+      expect(apart(turnVector(turnAfter(b, a), v), step)).toBeLessThan(1e-9);
+      expect(apart(turnVector(turnBack(a), turnVector(a, v)), v)).toBeLessThan(1e-9);
+      const rows = rowsOf(a);
+      const [x, y, z] = turnVector(a, v);
+      expect(rows[0]! * v[0] + rows[1]! * v[1] + rows[2]! * v[2]).toBeCloseTo(x, 12);
+      expect(rows[3]! * v[0] + rows[4]! * v[1] + rows[5]! * v[2]).toBeCloseTo(y, 12);
+      expect(rows[6]! * v[0] + rows[7]! * v[1] + rows[8]! * v[2]).toBeCloseTo(z, 12);
+      const w = someVec(roll);
+      expect(apart(turnVector(turnBetween(v, w), v), w)).toBeLessThan(1e-7);
+    }
+    expect(apart(turnVector(turnBetween([0, 1, 0], [0, -1, 0]), [0, 1, 0]), [0, -1, 0])).toBeLessThan(1e-7);
+  });
+
+  it('go from one to another the short way and at an even pace', () => {
+    const from = turnAbout([0, 0, 1], 0.2);
+    const to = turnAbout([0, 0, 1], 1.8);
+    const far = to.map((v) => -v) as unknown as Turn;
+    for (const end of [to, far]) {
+      for (const u of [0, 0.25, 0.5, 1]) {
+        const v = turnVector(slerp(from, end, u), [1, 0, 0]);
+        expect(lonOf(v)).toBeCloseTo(0.2 + 1.6 * u, 9);
+      }
+    }
+    expect(slerp(from, from, 0.5)).toEqual(from);
+  });
+
+  it('give a turning for every moment, whichever way time runs', () => {
+    const spin = turnThrough([300, 0, 100], [turnAbout([0, 0, 1], 1.5), UNTURNED, turnAbout([0, 0, 1], 0.5)]);
+    for (const [moment, angle] of [
+      [-5, 0],
+      [100, 0.5],
+      [50, 0.25],
+      [200, 1],
+      [9e9, 1.5],
+      [150, 0.75],
+      [20, 0.1],
+    ] as const) {
+      expect(lonOf(turnVector(spin(moment), [1, 0, 0]))).toBeCloseTo(angle, 9);
+    }
+  });
+
+  it('carry many things at once to where they were', () => {
+    const roll = dice(3);
+    const at = [0, 1, 2, 5, 9];
+    const tracks = Array.from({ length: 6 }, () => {
+      let turn = UNTURNED;
+      const turns = at.map(() => (turn = turnAfter(turnAbout(someVec(roll), 0.2 * roll()), turn)));
+      // some of them written the other way about, as they are in files
+      return { at, turn: turns.map((q, i) => (i % 2 ? q : (q.map((v) => -v) as unknown as Turn))) };
+    });
+    const motion = new Motion(tracks);
+    for (const moment of [0, 0.5, 4, 1.2, 9, 30, 0.1]) {
+      motion.pose(moment);
+      tracks.forEach(({ turn }, i) => {
+        const v = someVec(roll);
+        const m = motion.rows[i]!;
+        const row = (j: number) => m[j]! * v[0] + m[j + 1]! * v[1] + m[j + 2]! * v[2];
+        const there = turnVector(turnThrough(at, turn)(moment), v);
+        expect(apart([row(0), row(3), row(6)], there)).toBeLessThan(2e-4);
+      });
+    }
+  });
+});
+
+describe('the globe and the map', () => {
+  it('has the place in the middle and north up, or leaning to the right', () => {
+    const globe = new Globe().set(facing(0.3, -0.4));
+    globe.see(towards(0.3, -0.4));
+    expect([globe.x, globe.y, globe.z].map((v) => Math.round(v * 1e9) / 1e9)).toEqual([0, 0, 1]);
+    globe.see(towards(0.3, -0.3));
+    expect(globe.x).toBeCloseTo(0, 9);
+    expect(globe.y).toBeLessThan(0);
+    globe.see(towards(0.4, -0.4));
+    expect(globe.x).toBeGreaterThan(0);
+    globe.set(facing(0.3, -0.4, 0.4)).see(towards(0.3, -0.3));
+    expect(globe.x).toBeGreaterThan(0);
+  });
+
+  it('is a ball at one end and a plain map at the other', () => {
+    const globe = new Globe().set(UNTURNED, 1, 1);
+    globe.see(towards(0.5, 0.25));
+    expect(globe.x).toBeCloseTo(Math.cos(0.25) * Math.sin(0.5), 12);
+    expect(globe.y).toBeCloseTo(-Math.sin(0.25), 12);
+    globe.set(UNTURNED, 0, 1).see(towards(2.5, 0.25));
+    expect(globe.x).toBeCloseTo(2.5, 12);
+    expect(globe.y).toBeCloseTo(-0.25, 12);
+  });
+
+  it('knows which place it has drawn at a point, all the way from the one to the other', () => {
+    const roll = dice(4);
+    for (const round of ROUNDS) {
+      const globe = new Globe().set(someTurn(roll), round, 0.5);
+      const [wide, high] = extentOf(round).map((v) => v * 0.5) as [number, number];
+      for (let i = 0; i < 40; i++) {
+        const v = someVec(roll);
+        if (!globe.see(v)) continue;
+        expect(Math.abs(globe.x)).toBeLessThan(wide + 1e-6);
+        expect(Math.abs(globe.y)).toBeLessThan(high + 1e-6);
+        const found = globe.find(globe.x, globe.y);
+        // at the very edge of a ball the eye looks along the ground, and the last figures count for a lot
+        if (round < 1 || globe.z > 0.1) expect(apart(found!, v)).toBeLessThan(1e-6);
+      }
+      expect(globe.find(wide * 1.01, 0)).toBeUndefined();
+      expect(globe.find(0, high * 1.01)).toBeUndefined();
+    }
+  });
+
+  it('has one closed edge with everything that can be seen inside it', () => {
+    const roll = dice(5);
+    let before = 0;
+    for (const round of [...ROUNDS].reverse()) {
+      const globe = new Globe().set(someTurn(roll), round, 0.5);
+      const page = new Traced();
+      globe.outline(page);
+      for (let i = 0; i < 40; i++) {
+        const v = someVec(roll);
+        if (globe.see(v) && globe.z > 0.02) expect(Math.abs(page.round(globe.x, globe.y))).toBe(1);
+      }
+      // from the largest map to the smallest ball, with no jump where the sums change
+      const area = Math.abs(page.area);
+      if (round <= 0.05 && before > 0) expect(area / before).toBeCloseTo(1, 1);
+      before = area;
+    }
+  });
+});
+
+describe('rings that are cut by the edge of what can be seen', () => {
+  const POLE: Vec = [0, 0, 1];
+  const SOUTH: Vec = [0, 0, -1];
+
+  for (const [name, place] of [
+    ['round the north pole', () => POLE],
+    ['round the south pole', () => SOUTH],
+    ['round the middle', (g: Globe) => g.find(0, 0)!],
+    ['round the point opposite the eye', (g: Globe) => g.find(0, 0)!.map((v) => -v) as unknown as Vec],
+    ['across the cut', (g: Globe) => g.find(extentOf(g.round)[0] * g.size * 0.9999, 0)!],
+    ['anywhere', () => undefined],
+  ] as const) {
+    it(`are filled on the right side: ${name}`, () => {
+      const roll = dice(name.length);
+      const globe = new Globe();
+      const cut = new Cut(globe);
+      for (const round of ROUNDS) {
+        for (const reach of [0.12, 0.5, 1.1, 1.45]) {
+          for (const lake of [false, true]) {
+            for (const turn of [someTurn(roll), facing(roll() * TURN, 0), facing(roll() * TURN, 0.4, 0.3)]) {
+              globe.set(turn, round, 0.5);
+              const one = blob(place(globe) ?? someVec(roll), reach, 0.2, lake);
+              cut.clear().add(one.rings);
+              if (lake) cut.fill();
+              expectTrue(globe, cut, [one], roll);
+            }
+          }
+        }
+      }
+    });
+  }
+
+  it('are left out when they are wholly hidden and whole when they are wholly seen', () => {
+    const globe = new Globe().set(facing(0, 0));
+    const cut = new Cut(globe).add(blob(towards(Math.PI, 0.1), 0.6).rings);
+    expect(cut.empty).toBe(true);
+    const page = new Traced();
+    cut.path(page);
+    expect(page.loops).toEqual([]);
+    cut
+      .clear()
+      .add(blob(towards(0.2, 0.1), 0.6, 0.2, false, 100).rings)
+      .path(page);
+    expect(page.loops.map((loop) => loop.length)).toEqual([200]);
+    expect(cut.empty).toBe(false);
+  });
+
+  it('can lie in one another and be turned each on its own', () => {
+    const roll = dice(9);
+    const globe = new Globe();
+    const cut = new Cut(globe);
+    for (const round of ROUNDS) {
+      for (let i = 0; i < 6; i++) {
+        globe.set(someTurn(roll), round, 0.5);
+        const middle = someVec(roll);
+        const [land, water, island] = [
+          blob(middle, 1.2, 0.1),
+          blob(middle, 0.7, 0.1, true),
+          blob(middle, 0.3, 0.1),
+        ];
+        cut.clear().add(land.rings).add(water.rings).add(island.rings);
+        // land and island are inside what they enclose, and the lake is inside what is outside it
+        expectTrue(globe, cut, [land, water, island], roll, 1);
+      }
+    }
+  });
+
+  it('hands over the same picture a part at a time, and only the true coast as lines', () => {
+    const roll = dice(10);
+    const globe = new Globe();
+    const cut = new Cut(globe);
+    for (const round of ROUNDS) {
+      globe.set(someTurn(roll), round, 0.5);
+      const blobs = Array.from({ length: 12 }, () => blob(someVec(roll), 0.15 + roll() * 0.7, 0.2));
+      cut.clear();
+      for (const one of blobs) cut.add(one.rings);
+      const parts = new Traced();
+      cut.each((part) => part(parts));
+      const whole = new Traced();
+      cut.path(whole);
+      expect(parts.loops.length).toBe(whole.loops.length);
+      expect(parts.area).toBeCloseTo(whole.area, 9);
+      const lines = new Traced();
+      cut.lines((part) => part(lines));
+      for (const loop of lines.loops) {
+        for (let i = 0; i + 3 < loop.length; i += 2) {
+          const v = globe.find((loop[i]! + loop[i + 2]!) / 2, (loop[i + 1]! + loop[i + 3]!) / 2);
+          if (v) expect(Math.min(...blobs.map((one) => Math.abs(one.off(v))))).toBeLessThan(0.06);
+        }
+      }
+    }
+  });
+});
+
+describe('fewer corners', () => {
+  const all = ringsOf(
+    Array.from({ length: 5 }, (_, i) => {
+      const at = blob(towards(i, 0.4 * i - 1), 0.05 * 4 ** (i / 2), 0.35, i === 3, 900);
+      return at.rings.points.subarray(0, at.rings.corners * 3);
+    }),
+  );
+  const detail = new Detail(all);
+
+  it('leave out only what would not be seen, and never put one back on the way out', () => {
+    const has = (rings: Rings) => {
+      const corners = new Set<string>();
+      for (let i = 0; i < rings.corners; i++) corners.add(rings.points.subarray(i * 3, i * 3 + 3).join());
+      return corners;
+    };
+    let finer = has(all);
+    for (const error of [1e-4, 1e-3, 1e-2, 3e-2]) {
+      const level = detail.at(error);
+      const here = has(level);
+      expect(here.size).toBeLessThan(finer.size);
+      for (const corner of here) expect(finer.has(corner)).toBe(true);
+      finer = here;
+      // every corner that was left out is close to the line that is left
+      const from = detail.originOf(level);
+      for (let ring = 0; ring < level.count; ring++) {
+        const origin = from[ring]!;
+        for (let i = all.starts[origin]!; i < all.starts[origin + 1]!; i += 7) {
+          expect(offLine(all.points, i, level, ring)).toBeLessThan(error);
+        }
+        expect(level.sides[ring]).toBe(all.sides[origin]);
+      }
+    }
+    expect(detail.at(0.004)).toBe(detail.at(0.0041));
+  });
+
+  function offLine(points: Float32Array, i: number, level: Rings, ring: number): number {
+    const p = [points[i * 3]!, points[i * 3 + 1]!, points[i * 3 + 2]!];
+    const [first, end] = [level.starts[ring]!, level.starts[ring + 1]!];
+    let least = Number.POSITIVE_INFINITY;
+    for (let a = first; a < end; a++) {
+      const b = a + 1 < end ? a + 1 : first;
+      const from = [0, 1, 2].map((j) => level.points[a * 3 + j]!);
+      const along = [0, 1, 2].map((j) => level.points[b * 3 + j]! - from[j]!);
+      const length = along.reduce((sum, v) => sum + v * v, 0) || 1;
+      const u = Math.max(
+        0,
+        Math.min(1, along.reduce((sum, v, j) => sum + v * (p[j]! - from[j]!), 0) / length),
+      );
+      least = Math.min(least, Math.hypot(...[0, 1, 2].map((j) => from[j]! + along[j]! * u - p[j]!)));
+    }
+    return least;
+  }
+});

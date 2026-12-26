@@ -8,6 +8,7 @@ export * from './draw/canvas-pen.ts';
 export * from './draw/draw-body.ts';
 export * from './draw/inks.ts';
 export * from './draw/pen.ts';
+export * from './geo/index.ts';
 export * from './hand/controls.ts';
 export * from './math/scalar.ts';
 export * from './space/camera.ts';
