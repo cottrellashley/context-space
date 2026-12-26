@@ -2,6 +2,7 @@ import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { atom } from './atom/facts.ts';
 import { bubbleChamber } from './bubble-chamber/facts.ts';
 import { caffeine } from './caffeine/facts.ts';
+import { cubeOfLaws } from './cube-of-laws/facts.ts';
 import { particleCollision } from './particle-collision/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { snowflake } from './snowflake/facts.ts';
@@ -19,6 +20,7 @@ const shelf: readonly Entry[] = [
   on(atom, () => import('./atom/index.ts')),
   on(bubbleChamber, () => import('./bubble-chamber/index.ts')),
   on(caffeine, () => import('./caffeine/index.ts')),
+  on(cubeOfLaws, () => import('./cube-of-laws/index.ts')),
   on(particleCollision, () => import('./particle-collision/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(snowflake, () => import('./snowflake/index.ts')),

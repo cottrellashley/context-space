@@ -24,6 +24,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2021,
     url: 'https://arxiv.org/abs/2007.06488',
   },
+  'christian-1998': {
+    title: 'Why the Quantum Must Yield to Gravity',
+    by: 'Joy Christian',
+    year: 1998,
+    url: 'https://arxiv.org/abs/gr-qc/9810078',
+  },
   'connelly-2012': {
     title: 'The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk',
     by: 'James N. Connelly and others, in Science 338',
@@ -77,6 +83,18 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'The Nobel Foundation',
     year: 1960,
     url: 'https://www.nobelprize.org/prizes/physics/1960/glaser/facts/',
+  },
+  'okun-2001': {
+    title: 'Cube or hypercube of natural units?',
+    by: 'L. B. Okun',
+    year: 2001,
+    url: 'https://arxiv.org/abs/hep-ph/0112339',
+  },
+  'oriti-2018': {
+    title: 'The Bronstein hypercube of quantum gravity',
+    by: 'Daniele Oriti',
+    year: 2018,
+    url: 'https://arxiv.org/abs/1803.02577',
   },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
