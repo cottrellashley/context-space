@@ -1,4 +1,4 @@
-import { seeded } from '@hkp/engine';
+import { mix, seeded } from '@hkp/engine';
 import type { Dot } from '../_shared/marks.ts';
 
 export interface Branch {
@@ -17,12 +17,40 @@ export interface Grown {
   readonly leaves: readonly Leaf[];
 }
 
+/** The rule by which a tree grows, which is the same at every fork or nearly so. */
+export interface Habit {
+  readonly trunk: number;
+  /** How long the branches of a fork are, where the one they come out of is `length`. `luck` is from 0 to 1. */
+  readonly next: (length: number, fork: number, luck: number) => number;
+  /** How far the outermost branches of a fork turn aside. */
+  readonly spread: (fork: number) => number;
+  /** How far a branch hangs over, away from the middle. */
+  readonly hang: number;
+}
+
+/** It forks low down, and every branch forks again. */
+export const MODERN: Habit = {
+  trunk: 0.27,
+  next: (length, _, luck) => length * (0.66 + luck * 0.16),
+  spread: (fork) => (fork === 0 ? 0.62 : 0.52),
+  hang: 0,
+};
+
+/** A bare stem with all of its branches at the top, like a palm or a tree fern, and each of them like a hand. */
+const FRONDS = [0, 0.035, 0.035, 0.14, 0.085, 0.05, 0.035];
+export const FIRST: Habit = {
+  trunk: 0.65,
+  next: (_, fork, luck) => FRONDS[fork]! * (0.8 + 0.4 * luck),
+  spread: (fork) => (fork < 2 ? 0.6 : 0.34),
+  hang: 0.12,
+};
+
 /** How often it forks between the foot and a twig. */
 const FORKS = 6;
 const LEAVES_ON_A_TWIG = 5;
 
-/** A tree that has grown from its foot, by the same rule at every fork. The same seed always grows the same tree. */
-export function grown(seed: number): Grown {
+/** A tree that has grown from its foot. The same seed forks in the same places, whatever the habit. */
+export function grown(seed: number, habit: Habit): Grown {
   const chance = seeded(seed);
   const around = (width: number): number => (chance() - 0.5) * width;
   const branches: Branch[][] = Array.from({ length: FORKS + 1 }, () => []);
@@ -41,13 +69,35 @@ export function grown(seed: number): Grown {
       return;
     }
     const children = fork === 0 || chance() < 0.4 ? 3 : 2;
-    const spread = fork === 0 ? 0.62 : 0.52;
+    const spread = habit.spread(fork);
     for (let i = 0; i < children; i++) {
       const turn = ((2 * i) / (children - 1) - 1) * spread + around(0.35);
-      grow(end, angle + turn, length * (0.66 + chance() * 0.16), fork + 1);
+      const over = habit.hang * Math.sign(ax);
+      grow(end, angle + turn + over, habit.next(length, fork + 1, chance()), fork + 1);
     }
   }
 
-  grow([0, 0.5], -Math.PI / 2, 0.27, 0);
+  grow([0, 0.5], -Math.PI / 2, habit.trunk, 0);
   return { branches, leaves };
+}
+
+const way = (a: Dot, b: Dot, u: number): Dot => [mix(a[0], b[0], u), mix(a[1], b[1], u)];
+
+/** Part of the way from a tree of one habit to one of another. Both have to be of the same seed. */
+export function turning(a: Grown, b: Grown, u: number): Grown {
+  if (u === 0) return a;
+  if (u === 1) return b;
+  return {
+    branches: a.branches.map((fork, i) =>
+      fork.map((one, j) => {
+        const other = b.branches[i]![j]!;
+        return {
+          from: way(one.from, other.from, u),
+          bend: way(one.bend, other.bend, u),
+          to: way(one.to, other.to, u),
+        };
+      }),
+    ),
+    leaves: a.leaves.map(({ at, size }, i) => ({ at: way(at, b.leaves[i]!.at, u), size })),
+  };
 }

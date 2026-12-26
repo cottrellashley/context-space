@@ -43,6 +43,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2018,
     url: 'https://openstax.org/books/biology-2e/pages/1-introduction',
   },
+  'collins-2024': {
+    title: "Earth's earliest forest revealed in Somerset fossils",
+    by: 'Sarah Collins, for the University of Cambridge',
+    year: 2024,
+    url: 'https://www.cam.ac.uk/stories/earths-earliest-forest-somerset',
+  },
   'daugustino-2015': {
     title: 'Where do trees get their mass from?',
     by: "Tracy D'Augustino, for Michigan State University Extension",
@@ -86,6 +92,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Christopher J. Lepre and others, in Nature 477',
     year: 2011,
     url: 'https://doi.org/10.1038/nature10372',
+  },
+  'meyer-1999': {
+    title: 'Archaeopteris is the earliest known modern tree',
+    by: 'Brigitte Meyer-Berthaud, Stephen E. Scheckler and Jobst Wendt, in Nature 398',
+    year: 1999,
+    url: 'https://doi.org/10.1038/19516',
   },
   'miao-2024': {
     title: '1.63-billion-year-old multicellular eukaryotes from the Chuanlinggou Formation in North China',
@@ -147,6 +159,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://www.nhm.ac.uk/discover/brontosaurus-reinstating-a-prehistoric-icon.html',
   },
+  'perkins-2007': {
+    title: 'Forest primeval: the oldest known trees finally gain a crown',
+    by: 'Sid Perkins, in Science News',
+    year: 2007,
+    url: 'https://www.sciencenews.org/article/forest-primeval-oldest-known-trees-finally-gain-crown',
+  },
   'raichle-2002': {
     title: "Appraising the brain's energy budget",
     by: 'Marcus E. Raichle and Debra A. Gusnard, in Proceedings of the National Academy of Sciences 99',
@@ -170,6 +188,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Robert Sedgewick and Kevin Wayne',
     year: 2011,
     url: 'https://algs4.cs.princeton.edu/33balanced',
+  },
+  'stein-2007': {
+    title: "Giant cladoxylopsid trees resolve the enigma of the Earth's earliest forest stumps at Gilboa",
+    by: 'William E. Stein and others, in Nature 446',
+    year: 2007,
+    url: 'https://doi.org/10.1038/nature05705',
   },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
