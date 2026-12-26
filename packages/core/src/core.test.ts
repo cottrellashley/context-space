@@ -429,6 +429,23 @@ describe('pages and links', () => {
     expect(u.state.page).toBe('philadelphia');
   });
 
+  it('holds a thing by the name of its record as well', () => {
+    const u = new Universe({
+      start,
+      objects: { ...make().objects, 'black-hole': { within: 'galaxy', record: 'cygnus-x-1' } },
+      lenses: records.lenses,
+    });
+    u.add(recordShelf(records));
+    u.pages((id) => records.get(id) !== undefined);
+    u.go({ page: 'benjamin-franklin' });
+    u.visit('cygnus-x-1');
+    expect(u.state).toMatchObject({ object: 'black-hole', page: 'cygnus-x-1' });
+    expect(u.state.picked).toBeUndefined();
+    u.visit('earth');
+    expect(u.follow('#cygnus-x-1')).toBe(true);
+    expect(u.state.object).toBe('black-hole');
+  });
+
   it('picks what is in the picture without moving the universe', () => {
     const u = make();
     const { year, across, at } = u.state;

@@ -185,14 +185,16 @@ export class Universe {
   #visit(id: string, goal: Goal, step: boolean): void {
     const s = this.#state;
     const a = this.asset(id);
+    const held = this.#body(id);
+    const name = (held && this.objects[held]?.record) ?? id;
     const nothing = {
       ...{ picked: null, track: null, mind: null },
-      ...(s.page && this.#written(id) && { page: id }),
+      ...(s.page && this.#written(name) && { page: name }),
       // a date that somebody names is a moment to look at
       ...(goal.year !== undefined && { running: false }),
     } as const;
-    if (this.objects[id]) {
-      this.#go({ ...nothing, object: id, ...goal }, step);
+    if (held) {
+      this.#go({ ...nothing, object: held, ...goal }, step);
       return;
     }
     if (!a) {
@@ -226,8 +228,12 @@ export class Universe {
   }
   /** The nearest that can be held, of an object and all that hold it. */
   #holding(id: string | undefined): string | undefined {
-    if (id === undefined || this.objects[id]) return id;
-    return this.#holding(this.asset(id)?.on);
+    if (id === undefined) return undefined;
+    return this.#body(id) ?? this.#holding(this.asset(id)?.on);
+  }
+  /** What the view can be held on by this name, or by the name of its record. */
+  #body(id: string): string | undefined {
+    return this.objects[id] ? id : Object.keys(this.objects).find((o) => this.objects[o]!.record === id);
   }
   /** Whether it is there at a date, and somebody knows where. */
   #placed(a: Asset, year: number): boolean {
@@ -253,7 +259,7 @@ export class Universe {
   /** Follows a link. It says whether the link led into the universe. A step that is taken back is not told again. */
   follow(link: string, back = false): boolean {
     const to = read(link);
-    if (!to || (!this.objects[to.id] && !this.asset(to.id) && !to.at)) return false;
+    if (!to || (!this.#body(to.id) && !this.asset(to.id) && !to.at)) return false;
     const { id, ...goal } = to;
     // what is not in the link was not there, unless it is somebody whom the view goes along with anyway
     const none = { page: null, ...(!this.asset(id)?.goes && { track: null }) };
