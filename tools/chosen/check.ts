@@ -166,11 +166,24 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
   return out;
 }
 
-/** Things that other files may name before they are written. */
-export const LIST =
-  'universe galaxy solar-system sun red-dwarf supergiant white-dwarf neutron-star black-hole sagittarius-a mercury venus earth moon mars jupiter saturn uranus neptune exoplanet hot-jupiter comet asteroid'.split(
-    ' ',
-  );
+/** Everything on the list, in order of worth within each type. A file may name one before it is written. */
+export const LIST = [
+  ...['universe', 'galaxy', 'solar-system'],
+  ...['sun', 'supergiant', 'red-dwarf', 'neutron-star', 'white-dwarf', 'black-hole', 'sagittarius-a'],
+  ...[
+    'earth',
+    'mars',
+    'venus',
+    'exoplanet',
+    'jupiter',
+    'saturn',
+    'hot-jupiter',
+    'mercury',
+    'neptune',
+    'uranus',
+  ],
+  ...['moon', 'comet', 'asteroid'],
+];
 
 if (process.argv[1] && import.meta.filename === process.argv[1]) {
   const only = process.argv.slice(2).map((f) => basename(f, '.json'));
