@@ -1,0 +1,151 @@
+import { aboutX, aboutY, aboutZ, add, after, type Mat, STILL, times, turned, type Vec } from '@hkp/solid';
+
+/** Metres. */
+export const AU = 1.495978707e11;
+export const PARSEC = 3.0856776e16;
+export const EARTH = 6.371e6;
+const D = Math.PI / 180;
+
+export type PlaceId = 'universe' | 'galaxy' | 'heart' | 'sun' | 'earth' | 'moon';
+/** Somewhere to be. Everything that can be gone to is one of these, and nothing else is known about it by the eye. */
+export interface Place {
+  readonly id: PlaceId;
+  readonly name: string;
+  /** What it is carried by. Its own place is measured from there, so that no number is ever very long. */
+  readonly within?: PlaceId;
+  /** How large it is, or 0 when it has no ground. */
+  readonly radius: number;
+  /** The closest that the eye can come to it, and where it stands when it arrives. */
+  readonly near: number;
+  readonly arrive: number;
+  readonly from: readonly [along: number, above: number];
+  /** Which way is up there. */
+  readonly frame: Mat;
+}
+
+const ecliptic = after(aboutY(1.1), aboutX(60.2 * D));
+const equator = after(ecliptic, aboutZ(23.44 * D));
+/** The black hole's mass, in Suns, and how far from it we are: GRAVITY Collaboration (2020). */
+export const HEAVY = 4.261e6;
+export const AWAY = 8246.7 * PARSEC;
+/** Half of the width of the hole: what falls nearer than this does not come back. */
+export const HOLE = 2 * HEAVY * 1476.625;
+
+export const places: Readonly<Record<PlaceId, Place>> = {
+  universe: {
+    id: 'universe',
+    name: 'The universe',
+    radius: 0,
+    near: 4e23,
+    arrive: 4e26,
+    from: [0.4, 0.35],
+    frame: STILL,
+  },
+  galaxy: {
+    id: 'galaxy',
+    name: 'The Milky Way',
+    radius: 0,
+    near: 3e19,
+    arrive: 1.05e21,
+    from: [0.5, 0.62],
+    frame: STILL,
+  },
+  heart: {
+    id: 'heart',
+    name: 'Sagittarius A*',
+    radius: 0,
+    near: HOLE * 5,
+    arrive: HOLE * 26,
+    from: [0.6, 0.2],
+    frame: after(aboutZ(0.35), aboutX(-0.3)),
+  },
+  sun: {
+    id: 'sun',
+    name: 'The Sun',
+    within: 'galaxy',
+    radius: 6.957e8,
+    near: 1.2e9,
+    arrive: 9e12,
+    from: [0.9, 0.42],
+    frame: ecliptic,
+  },
+  earth: {
+    id: 'earth',
+    name: 'The Earth',
+    within: 'sun',
+    radius: EARTH,
+    near: 4e4,
+    arrive: 1.3e7,
+    from: [0.35, 0.36],
+    frame: equator,
+  },
+  moon: {
+    id: 'moon',
+    name: 'The Moon',
+    within: 'earth',
+    radius: 1.7374e6,
+    near: 5e5,
+    arrive: 5e6,
+    from: [0.35, 0.2],
+    frame: equator,
+  },
+};
+
+/** Mean distance, stretch, where the near point is and where it was at the start of 2000, and the years it takes. */
+export const PLANETS = [
+  ['Mercury', 0.3871, 0.2056, 77.46, 252.25, 0.2408, 2.44e6, 'matter', 4.52e9],
+  ['Venus', 0.7233, 0.0068, 131.53, 181.98, 0.6152, 6.052e6, 'ochre', 4.51e9],
+  ['The Earth', 1, 0.0167, 102.95, 100.46, 1, 6.371e6, 'sea', 4.5e9],
+  ['Mars', 1.5237, 0.0934, 336.04, 355.45, 1.8808, 3.39e6, 'ochre', 4.55e9],
+  ['Jupiter', 5.2034, 0.0484, 14.75, 34.4, 11.862, 6.991e7, 'ochre', 4.564e9],
+  ['Saturn', 9.5371, 0.0542, 92.43, 49.94, 29.457, 5.823e7, 'warm', 4.563e9],
+  ['Uranus', 19.191, 0.0472, 170.96, 313.23, 84.02, 2.536e7, 'sea', 4.5625e9],
+  ['Neptune', 30.069, 0.0086, 44.97, 304.88, 164.79, 2.462e7, 'sea', 4.562e9],
+] as const;
+
+/** Kepler's equation: how far round something is, seen from the middle of its path. */
+export function anomaly(mean: number, e: number): number {
+  const m = Math.atan2(Math.sin(mean), Math.cos(mean));
+  let E = e > 0.8 ? Math.PI * Math.sign(m || 1) : m;
+  for (let i = 0; i < 12; i++) {
+    const d = (E - e * Math.sin(E) - m) / (1 - e * Math.cos(E));
+    E -= d;
+    if (Math.abs(d) < 1e-9) break;
+  }
+  return E;
+}
+/** Where a planet is, `turns` times round since the start of 2000, measured in the plane that they share. */
+export function planetAt(i: number, turns: number, size = 1): Vec {
+  const [, a, e, near, start] = PLANETS[i]!;
+  const E = anomaly((start - near) * D + turns * 2 * Math.PI, e);
+  const [x, z] = [a * (Math.cos(E) - e), a * Math.sqrt(1 - e * e) * Math.sin(E)];
+  const w = near * D;
+  const k = AU * size;
+  return [(x * Math.cos(w) - z * Math.sin(w)) * k, 0, -(x * Math.sin(w) + z * Math.cos(w)) * k];
+}
+
+/** Where each place is inside the one that carries it, now. The rest of the world is worked out from this. */
+export type Whereabouts = Readonly<Record<PlaceId, Vec>>;
+const chain = (id: PlaceId): PlaceId[] => {
+  const out: PlaceId[] = [id];
+  for (let p = places[id].within; p; p = places[p].within) out.push(p);
+  return out;
+};
+/** From one place to another. Only what the two do not share is added up, so near things stay exact. */
+export function between(a: PlaceId, b: PlaceId, at: Whereabouts): Vec {
+  const [up, down] = [chain(a), chain(b)];
+  while (up.length && down.length && up.at(-1) === down.at(-1)) {
+    up.pop();
+    down.pop();
+  }
+  let v: Vec = [0, 0, 0];
+  for (const p of down.reverse()) v = add(v, at[p]);
+  for (const p of up) v = add(v, at[p], -1);
+  return v;
+}
+export const local = (lon: number, lat: number): Vec => [
+  Math.cos(lat * D) * Math.cos(lon * D),
+  Math.sin(lat * D),
+  -Math.cos(lat * D) * Math.sin(lon * D),
+];
+export const ofSun = (turn: number): Vec => times(turned(aboutY(turn), [1, 0, 0]), AWAY);

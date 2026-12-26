@@ -1,0 +1,220 @@
+import {
+  area,
+  Cutter,
+  closed,
+  inside,
+  type Lines,
+  type Mesh,
+  plainer,
+  seat,
+  steps,
+  strokes,
+} from './shapes.ts';
+
+interface Shape {
+  readonly kind: string;
+  readonly plate: number;
+  readonly from: number;
+  readonly to: number;
+  readonly ring: readonly number[];
+  readonly hole?: true;
+}
+interface Span {
+  readonly polity: string;
+  readonly from: number;
+  readonly to: number;
+  readonly rings: readonly (readonly number[])[];
+}
+export interface Label {
+  readonly id: number;
+  readonly from: number;
+  readonly to: number;
+  readonly lon: number;
+  readonly lat: number;
+  /** Room for a name, in degrees. */
+  readonly wide: number;
+  /** In square degrees at the equator. */
+  readonly area: number;
+}
+export type Ask =
+  | { readonly want: 'plates' | 'today' | 'ways'; readonly url: string; readonly ids?: undefined }
+  | { readonly want: 'borders'; readonly url: string; readonly ids: readonly string[] }
+  | {
+      readonly want: 'who';
+      readonly url: string;
+      readonly lon: number;
+      readonly lat: number;
+      readonly year: number;
+    };
+export interface Answer {
+  readonly want: Ask['want'];
+  readonly url: string;
+  readonly mesh?: Mesh;
+  readonly over?: Mesh;
+  readonly lines?: Lines;
+  readonly labels?: readonly Label[];
+  /** For plates: the moments and the turns of each. For ways: a value for each region at each date. */
+  readonly plates?: readonly { at: readonly number[]; turn: readonly (readonly number[])[] }[];
+  readonly values?: { readonly wide: number; readonly tall: number; readonly data: Uint8Array };
+  readonly who?: number;
+}
+
+/** An outer edge with the holes that are in it. */
+function grouped(rings: readonly number[][]): number[][][] {
+  const outer = rings.filter((r) => area(r) >= 0).map((r) => [r]);
+  for (const h of rings) {
+    if (area(h) >= 0) continue;
+    const home = outer
+      .filter((o) => inside(o[0]!, h[0]!, h[1]!))
+      .sort((a, b) => area(a[0]!) - area(b[0]!))[0];
+    home?.push(h);
+  }
+  return outer;
+}
+const kept = new Map<string, { id: number; from: number; to: number; rings: number[][] }[]>();
+
+async function answer(q: Ask): Promise<Answer> {
+  if (q.want === 'who') {
+    const all = (kept.get(q.url) ?? []).filter((s) => s.from <= q.year && s.to > q.year);
+    let [who, least] = [-1, Number.POSITIVE_INFINITY];
+    for (const s of all) {
+      const size = s.rings.reduce((a, r) => a + area(r), 0);
+      if (size < least && s.rings.reduce((o, r) => o !== inside(r, q.lon, q.lat), false))
+        [who, least] = [s.id, size];
+    }
+    return { want: q.want, url: q.url, who };
+  }
+  const data = await (await fetch(q.url)).json();
+  const land = new Cutter();
+  const edges: number[] = [];
+  if (q.want === 'plates') {
+    const seat_ = new Map((data.plates as { id: number }[]).map((p, i) => [p.id, i]));
+    for (const s of data.shapes as Shape[]) {
+      if (s.kind !== 'coast' || !seat_.has(s.plate) || s.hole) continue;
+      const ring = steps(s.ring, data.step);
+      const tag = [seat_.get(s.plate)!, s.from / 1e6, s.to / 1e6] as const;
+      land.add([closed(ring)], tag);
+      strokes(ring, tag, edges, true);
+    }
+    return {
+      want: q.want,
+      url: q.url,
+      mesh: land.mesh(),
+      lines: { ends: new Float32Array(edges) },
+      plates: data.plates,
+    };
+  }
+  if (q.want === 'today') {
+    const over = new Cutter();
+    const all = (data.shapes as Shape[]).map((s) => ({ ...s, flat: steps(s.ring, data.step) }));
+    const kinds = ['coast', 'lake', 'ice', 'shelf'];
+    for (const kind of kinds) {
+      const mine = all.filter((s) => s.kind === kind);
+      const tag = [kinds.indexOf(kind), 0, 0] as const;
+      const holes = mine.filter((s) => s.hole);
+      for (const s of mine) {
+        if (s.hole) continue;
+        const own = holes.filter((h) => inside(s.flat, h.flat[0]!, h.flat[1]!)).map((h) => h.flat);
+        (kind === 'coast' ? land : over).add([closed(s.flat), ...own], tag);
+        if (kind === 'coast' || kind === 'lake') strokes(s.flat, tag, edges, true);
+      }
+    }
+    return {
+      want: q.want,
+      url: q.url,
+      mesh: land.mesh(),
+      over: over.mesh(),
+      lines: { ends: new Float32Array(edges) },
+    };
+  }
+  const lines = (data.lines as number[][]).map((l) => plainer(steps(l, data.step), 0.025));
+  const ring = (r: readonly number[]): number[] => {
+    const out: number[] = [];
+    for (const l of r) {
+      const line = lines[l < 0 ? ~l : l]!;
+      const n = line.length / 2;
+      for (let i = 0; i < n - 1; i++) {
+        const k = l < 0 ? n - 1 - i : i;
+        out.push(line[k * 2]!, line[k * 2 + 1]!);
+      }
+    }
+    return out;
+  };
+  if (q.want === 'ways') {
+    const regions = data.regions as Record<string, string & number[][]>[];
+    const tall = data.at.length as number;
+    const values = new Uint8Array(regions.length * tall * 4);
+    regions.forEach((r, i) => {
+      for (const g of grouped(r.rings!.map(ring))) land.add(g, [i, 0, 0]);
+      for (let k = 0; k < tall; k++)
+        values.set(
+          [
+            Math.max(+r.farming![k]!, +r.shifting![k]! * 0.7),
+            +r.herding![k]!,
+            +r.foraging![k]!,
+            +r.cities![k]!,
+          ].map((v) => Math.round(v * 85)),
+          (k * regions.length + i) * 4,
+        );
+    });
+    return {
+      want: q.want,
+      url: q.url,
+      mesh: land.mesh(),
+      values: { wide: regions.length, tall, data: values },
+    };
+  }
+  const number = new Map((q.ids ?? []).map((id, i) => [id, i]));
+  // what is still there today has no end
+  const spans = (data.spans as Span[])
+    .map((s) => (s.to >= 2025 ? { ...s, to: 9999 } : s))
+    .filter((s) => number.has(s.polity));
+  const labels: Label[] = [];
+  const held = [];
+  const starts = new Set(spans.map((s) => `${number.get(s.polity)} ${s.from}`));
+  const ends = new Set(spans.map((s) => `${number.get(s.polity)} ${s.to}`));
+  const uses = new Map<number, [number, number][]>();
+  for (const s of spans) {
+    const id = number.get(s.polity)!;
+    const rings = s.rings.map(ring).filter((r) => r.length >= 6);
+    held.push({ id, from: s.from, to: s.to, rings });
+    const groups = grouped(rings);
+    // a state that only changes its shape does so at once, and one that begins or ends comes and goes
+    const begins = !ends.has(`${id} ${s.from}`);
+    const stops = !starts.has(`${id} ${s.to}`) && s.to < 9999;
+    for (const g of groups) land.add(g, [id, s.from + (begins ? 0.25 : 0), s.to + (stops ? 0.25 : 0)]);
+    for (const r of s.rings)
+      for (const l of r) {
+        const k = l < 0 ? ~l : l;
+        if (!uses.has(k)) uses.set(k, []);
+        uses.get(k)!.push([s.from, s.to]);
+      }
+    const main = groups.map((g) => g[0]!).sort((a, b) => area(b) - area(a))[0];
+    if (!main) continue;
+    const [lon, lat, wide] = seat(main);
+    labels.push({ id, from: s.from, to: s.to, lon, lat, wide, area: rings.reduce((a, r) => a + area(r), 0) });
+  }
+  kept.set(q.url, held);
+  // a line is there for as long as anybody has it, and is drawn once
+  for (const [k, list] of uses) {
+    list.sort((a, b) => a[0] - b[0]);
+    let [from, to] = list[0]!;
+    for (const [a, b] of [...list.slice(1), [Number.POSITIVE_INFINITY, 0] as [number, number]]) {
+      if (a <= to) to = Math.max(to, b);
+      else {
+        strokes(lines[k]!, [0, from, to], edges, false);
+        [from, to] = [a, b];
+      }
+    }
+  }
+  return { want: q.want, url: q.url, mesh: land.mesh(), lines: { ends: new Float32Array(edges) }, labels };
+}
+
+if (typeof document === 'undefined' && typeof addEventListener === 'function')
+  addEventListener('message', async (e: MessageEvent<Ask>) => {
+    const a = await answer(e.data);
+    const move = [a.mesh?.points, a.mesh?.order, a.over?.points, a.over?.order, a.lines?.ends]
+      .filter((x) => x !== undefined)
+      .map((x) => x.buffer as ArrayBuffer);
+    postMessage(a, { transfer: move });
+  });
