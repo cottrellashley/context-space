@@ -12,10 +12,28 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'alberts-2002': {
+    title: 'Molecular Biology of the Cell, fourth edition',
+    by: 'Bruce Alberts, Alexander Johnson, Julian Lewis, Martin Raff, Keith Roberts and Peter Walter',
+    year: 2002,
+    url: 'https://www.ncbi.nlm.nih.gov/books/NBK26834/',
+  },
+  'moody-2024': {
+    title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
+    by: 'Edmund R. R. Moody and others, in Nature Ecology & Evolution 8',
+    year: 2024,
+    url: 'https://doi.org/10.1038/s41559-024-02461-1',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
     year: 2015,
+  },
+  'watson-1953': {
+    title: 'A Structure for Deoxyribose Nucleic Acid',
+    by: 'James D. Watson and Francis H. C. Crick, in Nature 171',
+    year: 1953,
+    url: 'https://doi.org/10.1038/171737a0',
   },
   'wilde-2001': {
     title:
