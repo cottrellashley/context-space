@@ -6,22 +6,26 @@ This is the build order for the vision in [vision.md](vision.md), with the decis
 
 The first two stages settle what is wanted, using previews that will be thrown away. Everything from stage 3 onward is built from the ground up. No dates are set.
 
-1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, and drawn 3D on a phone.
+1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, drawn 3D on a phone, and one journey from the map into an open world.
    - Done when every conflict in the laws has been tried in a working model.
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
-3. **Build the engine core from scratch.** It has the world state, the clock, the mapping of space, the field, 3D rendering, phases, physics and choreography. Only code and data that proved themselves are carried over.
+3. **Build the engine core from scratch.** It has the world state, the clock, the mapping of space, the field, 3D rendering, phases, physics and choreography. It serves both the map and the open world. Only code and data that proved themselves are carried over.
    - Done when two stories run at once in one world with a live switch between them, using one simple asset from each region, and it runs smoothly on a real phone.
 4. **Build one finished asset for each region.** A planet, a cell, an animal, a brain, a city and a mathematical object, all to the same standard.
    - Done when none of them looks like it had less attention than the others.
 5. **Build the first story from end to end.** It runs from the galaxy to the Solar System, the Earth, life and the map of history. The other stories stay alive around it.
    - Done when the whole story plays in both directions, each thing is born from the one before, and every date has a source.
-6. **Build the other stories**, and the moments where they meet.
+6. **Open the first place in the open world.** "Take me there" leads from the map to the Solar System and down to the Earth, through time and scale.
+   - Done when a person can travel there and back without a cut, wander off the path, and find the map showing where and when they are.
+7. **Fill the Earth, one place and moment at a time.** Each brings the detail it needs, such as chemistry, life, climate or history.
+   - Done when the first few places are finished and joined, and adding another needs no change to the engine. After that it keeps growing.
+8. **Build the other stories**, and the moments where they meet.
    - Done when every story in the first set can be followed from beginning to end.
-7. **Bring in the plates and lessons.** Plates open on their map and the mini-map stays in view. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Then comes committing to a path. Saved progress and old addresses carry over.
+9. **Bring in the plates and lessons.** Plates open on their map and the mini-map stays in view. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
-8. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
-   - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.
+10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
+    - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.
 
 **The rename** to The Human Knowledge Project can happen at any point before the rebuilt site goes live. The repository becomes `human-knowledge-project`, because repository names cannot contain spaces.
 

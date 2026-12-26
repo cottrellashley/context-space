@@ -16,7 +16,9 @@ Every law has a number that never changes and is never used again. A law that is
 
 In these laws, an **asset** is one thing or idea in the world, such as the Earth or a tangent vector. The **subject** is the asset that has the reader's attention now. A **story** is an ordered track of subjects through the world. The **field** is the flow of fine lines that fills the space.
 
-## The ten that matter most
+The world is seen in two ways. The **map** is the view with the field, where things are placed by scale and complexity. The **open world** is the simulated universe that the map leads into, where things are where they really are. Laws that do not name one of them hold for both. The laws of the field are about the map.
+
+## The laws that matter most
 
 1. There is one world, and everything in it is alive at once. (W1, W2)
 2. The world knows the state of everything in it and what the reader is doing. (W3, W4)
@@ -27,7 +29,9 @@ In these laws, an **asset** is one thing or idea in the world, such as the Earth
 7. Assets are real three-dimensional things with physics of their own. (A1, A3)
 8. How they travel through the world is choreographed. (A4)
 9. Each new thing is born out of something that is already there. (S5)
-10. Every part has the same care, and feels made by the same hand. (Q1, Q2)
+10. The world on the front page is the map to an open world that can be travelled. (O1, O3)
+11. The Earth is where the open world is richest. (O6)
+12. Every part has the same care, and feels made by the same hand. (Q1, Q2)
 
 ## The world
 
@@ -108,6 +112,25 @@ The proposed set of five, still being explored:
 | Mind | The same as life up to the first brains, then the brain |
 | Mathematics | The same as mind up to the first writing, then a mathematical solid |
 
+## The open world
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| O1 | There is an open world behind the map: a simulated universe that a person can move about in. The map is how they find their way around it. | Every place in the open world can be reached from the map. | Settled |
+| O2 | The map keeps working as it does now. It is a full experience of its own and not only a menu. | Someone who never leaves the map can still follow every story. | Settled |
+| O3 | Opening an asset on the map offers "Take me there". | Choose any asset that has a place in the universe. One more action starts the journey to it. | Settled, C12 |
+| O4 | The journey moves smoothly through both time and scale until it arrives. | Travel from today's galaxy to the young Earth. The date and the scale both change all the way, with no cut or loading screen. | Settled |
+| O5 | Time and scale can be travelled in the open world as well as space. | From one place, a person can go to an earlier date, and to something larger or smaller. | Settled |
+| O6 | The Earth is the dense centre. Chemistry, life, climate and history all happen there, in far more detail than anywhere else. | Pick ten random dates in the Earth's life. Each has something worth going to see. | Settled, C11 |
+| O7 | The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest. | Add chemistry to one place without changing any other. | Settled |
+| O8 | A person can wander freely and is not kept on a path. | Leave a journey halfway and go somewhere else. | Settled |
+| O9 | The map and the open world share one state. | Change the date in one and look at the other. Both show the same moment, and the same asset in the same phase. | Exploring |
+| O10 | Full simulation runs only near the person. Everything further away runs in a simpler form that agrees with it. | Walk away from a place and come back. It is in the state it should be in by then. | Exploring, C5 |
+| O11 | Things have their true sizes and distances in the open world. | Compare any two with their sources. | Exploring, C10 |
+| O12 | The map stays in reach in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read, and the map is one action away. | Exploring |
+
+Existing browser simulations, such as Universe Simulator and PhET, show what is possible. They are inspiration for the approach. Nothing is copied from them, and nothing is reused without checking its licence.
+
 ## Interaction
 
 | No. | Law | How to test it | Status |
@@ -144,10 +167,14 @@ Each of these needs a decision or a working model before the rebuild.
 | C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs inside the mind. | Place ideas by region and complexity. Let the region of mathematics run from the mind down to the foot of physics, as one colour phase. |
 | C7 | A chosen path was to be lit in yellow. But yellow connection lines on the field were rejected as ugly and disconnected. | Let the field itself carry the path, by gathering and brightening along it. Keep yellow for words, if anywhere. |
 | C8 | Everything is to be rebuilt from the ground up. But saved progress, and every address that ever worked, was to keep working. | Rebuild the world and the engine. Carry over the lessons, the 116 plates, the researched data, the saved progress and the addresses. |
+| C9 | The map has a drawn look. A simulated universe usually looks realistic. But everything must feel made by one hand. | Carry the drawn line and its light into the open world. Try one place both ways before deciding. |
+| C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Say so wherever something is enlarged. |
+| C11 | An Earth that is alive at every date and scale is a vast amount to simulate. But it must be finished to a very high standard, and run on a phone. | Build a few places on the Earth completely, and join them. Let the rest follow the researched data in a simpler form. |
+| C12 | "Take me there" should work for any asset. But a mathematical idea has no place or date. | Take the person to where the idea can be seen at work, or to the people who first wrote it down. |
 
 ## Open questions
 
-1. **How do plates and lessons fit into the living world?** Opening an asset could lead straight into its plate and lesson, or they could stay as pages of their own.
+1. **How do plates and lessons fit into the living world?** Opening an asset could lead straight into its plate and lesson, they could stay as pages of their own, or they could be found at places in the open world.
 2. **Which stories come first?** Five are proposed above. The first release may need only two or three.
 3. **What happens to the date when the reader switches to a story that has not begun yet?** If all stories share one beginning (S9), the reader could simply stay where they are until the stories part.
 4. **What does the reader see first?** It could be today with everything alive, or the beginning of time.
@@ -155,6 +182,11 @@ Each of these needs a decision or a working model before the rebuild.
 6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
 7. **How does zooming out past everything work here?** It should reach the question of what it all stands on.
 8. **Is sound in the first release?**
+9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk.
+10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell.
+11. **Which journey is built first?** From the Solar System down to the Earth would test the most with the least.
+12. **What is simulated live, and what follows prepared data?**
+13. **Can any existing open simulation be built on?** That depends on its licence and on whether it fits the laws.
 
 ## Tried and dropped
 
@@ -181,3 +213,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | Date | What changed |
 | --- | --- |
 | 26 December 2026 | First version, from the reactions to the first previews |
+| 26 December 2026 | Added the open world, with the present world as its map. A model with one world, several stories and a live switch was well received, which supports S1, S2 and S3 |

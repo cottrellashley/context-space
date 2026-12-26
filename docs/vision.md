@@ -81,6 +81,16 @@ A person can choose something to reach, and the platform builds a visual path to
 - Where a path crosses a plate with no lessons, the stop is a chapter from that plate's shelf.
 - Later, the goal can be a thing as well as an idea, such as an atomic clock or a brain.
 
+## The map and the open world
+
+The world on the front page is also a map. Behind it is an open world: a simulated universe that a person can travel through, in time and in scale as well as in space.
+
+- **On the map**, things are placed by scale and complexity, on the field. Stories play out there, and any asset can be opened.
+- **"Take me there"** leaves the map for the open world. The person travels smoothly through time and scale until they arrive at the real place and moment.
+- **The Earth is the dense centre.** Most of the universe is simple and nearly empty. On the Earth, chemistry, life, climate and history are all happening together, so that is where the most detail goes.
+
+The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
+
 ## The field: one continuous background
 
 The field theory background comes back, and it fills the blank space in both the plates and the main page squares. In physics, a field has a value at every point in space, so nowhere is truly empty. Here it says the same about knowledge: there are no gaps between concepts or domains.
