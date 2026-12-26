@@ -7,5 +7,6 @@
  "place": {"face": "caps", "rank": 5},
  "state": {"drawn": true},
  "idea": {"drawn": true},
- "work": {"drawn": true}
+ "work": {"drawn": true},
+ "eruption": {"face": "italic", "rank": 13, "touch": "visit"}
 }
