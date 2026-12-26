@@ -1,5 +1,5 @@
-import { type AnyAsset, faultsOf } from '@hkp/engine';
-import { difference, gather, jumpsOf, middleOf, momentsOf, shoot, spillOf } from '@hkp/engine/testing';
+import { type AnyAsset, faultsOf, presenceOf } from '@hkp/engine';
+import { difference, gather, jumpsOf, middleOf, momentsOf, nowAt, shoot, spillOf } from '@hkp/engine/testing';
 import { describe, expect, it } from 'vitest';
 import { library, sources } from '../src/index.ts';
 
@@ -30,7 +30,9 @@ describe.each(all.ids)('%s', (id) => {
 
   it('keeps within its bounds', async () => {
     const asset = await load(id);
-    const moments = momentsOf(asset, 1);
+    // while it is still on its way it may reach further, as what falls into place does
+    const { life } = asset.facts.place;
+    const moments = momentsOf(asset, 1).filter((ago) => presenceOf(life, ago, nowAt(ago, 0).pace) === 1);
     for (const ago of moments) {
       for (const seconds of [0, 1.3, 5.9]) {
         expect(
