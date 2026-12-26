@@ -1,4 +1,15 @@
-import { type Ago, Cut, ease, type Globe, mix, type Pen, partLog, type Rings, rowsAfter } from '@hkp/engine';
+import {
+  type Ago,
+  Cut,
+  contour,
+  ease,
+  type Globe,
+  mix,
+  type Pen,
+  partLog,
+  type Rings,
+  rowsAfter,
+} from '@hkp/engine';
 import type { Cap } from './caps.ts';
 import { type Land, ridersOf, type Today } from './data.ts';
 
@@ -121,7 +132,10 @@ export class Coasts {
 
 /** What the pieces of land are widened by, so that no crack is left between two that lie against each other. In units. */
 export const closing = (globe: Globe, px: number, ago: Ago): number =>
-  Math.max(0.4 / px, 0.0016 * globe.size * ease(ago, FINE[0], FINE[1]));
+  Math.max(0.4 / px, globe.size * (0.0016 * ease(ago, FINE[0], FINE[1]) + 0.0074 * ease(ago, 4e7, 2.5e8)));
+
+/** How much of a coast is left open, to say that nobody can know where it was. Up to a billion years ago there is a good guess. */
+export const unsure = (ago: Ago): number => 0.46 * ease(ago, 9.5e8, 1.6e9);
 
 /** How wide the line of a coast is, in units. */
 export const coastline = (px: number): number => mix(0.55, 1, partLog(px, 60, 900)) / px;
@@ -132,4 +146,28 @@ export const coastline = (px: number): number => mix(0.55, 1, partLog(px, 60, 90
  */
 export function drawCoasts(pen: Pen, coasts: Coasts, close: number, line: number): void {
   for (const cut of coasts.all) cut.each((part) => pen.fill(part), close + line, 0.7 * line);
+}
+
+/** From one gap in a broken coast to the next, in pixels, and up to twice as many. */
+const APART = 11;
+
+/**
+ * Break the coasts, by laying the colour of the sea over them here and there. The gaps stay as wide as they are on the page while
+ * the globe grows, and where there comes to be room between two of them another one opens.
+ */
+export function breakCoasts(pen: Pen, coasts: Coasts, open: number, wide: number, sea: string): void {
+  if (open <= 0) return;
+  const radius = pen.px * coasts.globe.size;
+  // so far apart on the globe that it looks well at one height, and then half that at twice the height
+  const finest = Math.log2(radius / 64);
+  const step = Math.floor(finest);
+  const apart = APART / 64 / 2 ** step;
+  const share = open / 2 ** (finest - step);
+  const next = ease(finest - step, 0.25, 1);
+  const stroke = { ink: sea, weight: (2.4 * wide * pen.px + 1) / contour(pen.px), ends: 'flat' } as const;
+  for (const cut of coasts.all) {
+    if (cut.empty) continue;
+    pen.ink(cut.dashes(apart, 1 - share), stroke);
+    if (next > 0) pen.ink(cut.dashes(apart, 1 - share * next, apart / 2), stroke);
+  }
 }

@@ -1,10 +1,6 @@
-import { Cut, clamp, ease, Fringe, type Globe, type Inks, mixInk, type Pen, Rings } from '@hkp/engine';
+import { Cut, clamp, ease, Fringe, type Globe, type Pen, type Rings } from '@hkp/engine';
 import type { Cap } from './caps.ts';
 import { chance } from './land.ts';
-
-/** Ice is bare paper. On the blackboard, where paper is dark, it is the side of the chalk. */
-export const iceIn = (inks: Inks): string =>
-  inks.board ? mixInk(inks.paper, inks.line.ink, 0.62) : inks.paper;
 
 const fringe = new Fringe();
 
@@ -48,8 +44,7 @@ export class PolarIce {
     this.#cuts = [new Cut(globe), new Cut(globe)];
   }
 
-  draw(pen: Pen, caps: readonly Cap[]): void {
-    const colour = iceIn(pen.inks);
+  draw(pen: Pen, caps: readonly Cap[], colour: string): void {
     caps.forEach((cap, i) => {
       if (cap.none) return;
       const around = Math.sin(Math.min(Math.PI / 2, (90 - cap.reach) * (Math.PI / 180)));
@@ -63,5 +58,3 @@ export class PolarIce {
     });
   }
 }
-
-export const nothing = new Rings();

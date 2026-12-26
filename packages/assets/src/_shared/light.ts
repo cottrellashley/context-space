@@ -1,15 +1,13 @@
-import { clamp } from '@hkp/engine';
+import { clamp, type Vec } from '@hkp/engine';
 
 /**
  * Where the light on a globe comes from: the upper left, and a little from the reader's side. x is to the right, y is up and z
  * is towards the eye. The Earth and the Moon are lit by the same Sun, so they share it.
  */
-const X = -0.547;
-const Y = 0.517;
-const Z = 0.657;
+export const SUN: Vec = [-0.547, 0.517, 0.657];
 
 /** How squarely the light falls on a place of a globe, from 1 where it is overhead to -1 on the far side. */
-export const lit = (x: number, y: number, z: number): number => X * x + Y * y + Z * z;
+export const lit = (x: number, y: number, z: number): number => SUN[0] * x + SUN[1] * y + SUN[2] * z;
 
 const rounded = (u: number): number => u * u * (3 - 2 * u);
 
