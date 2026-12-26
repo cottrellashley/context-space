@@ -1,4 +1,5 @@
 import { type Ago, clamp, ease, extentOf, facing, type Globe, mix } from '@hkp/engine';
+import type { Gone } from '../_shared/turning.ts';
 import { homeAt } from './home.ts';
 
 /**
@@ -18,6 +19,8 @@ export interface Held {
   readonly goal: 0 | 1;
   /** Nobody has taken hold of it yet, so it turns by itself. */
   readonly free: boolean;
+  /** How far a finger has gone that has hold of it. It is there only as long as the finger is. */
+  readonly gone?: Gone;
 }
 
 export const START: Held = { turn: 0, tilt: 0, speed: 0, flat: 0, goal: 0, free: true };

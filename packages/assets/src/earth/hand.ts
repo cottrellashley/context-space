@@ -1,5 +1,5 @@
 import { type Ago, clamp, Globe, type Hand, STEP } from '@hkp/engine';
-import { FASTEST, followed, PUSH, STEEPEST, slower, TIP } from '../_shared/turning.ts';
+import { FASTEST, followed, type Gone, PUSH, STEEPEST, slower, TIP, tips } from '../_shared/turning.ts';
 import { homeAt } from './home.ts';
 import { type Held, pose, SPIN, START } from './pose.ts';
 import type { EarthValues } from './values.ts';
@@ -10,25 +10,29 @@ const globe = new Globe();
 interface When {
   readonly ago: Ago;
   readonly seconds: number;
+  /** How tall it is on the screen, if that is known. */
+  readonly px?: number;
 }
 
 /** How long it takes to unroll, in seconds. */
 const UNROLLS = 1.35;
 
 /** The same Earth, held. What it has turned by itself since the page was opened becomes its own, so it does not jump. */
-const taken = (held: Held, { seconds }: When): Held => ({
-  ...held,
-  turn: held.free ? held.turn - seconds * SPIN : held.turn,
+const taken = ({ turn, tilt, flat, goal, free }: Held, { seconds }: When): Held => ({
+  turn: free ? turn - seconds * SPIN : turn,
+  tilt,
   speed: 0,
+  flat,
+  goal,
   free: false,
 });
 
-/** The same Earth, with the place that was under the finger under it again. */
-function dragged(held: Held, x: number, y: number, dx: number, dy: number, { ago, seconds }: When): Held {
+/** The same Earth after a finger has gone from one place to another. `gone` is how far it has gone since it took hold. */
+function dragged(held: Held, from: Gone, by: Gone, gone: Gone, { ago, seconds, px }: When): Held {
   const put = (turn: number, tilt: number): void => {
     pose(globe, { ...held, turn, tilt }, seconds, ago);
   };
-  const { turn, tilt } = followed(globe, put, held, [x, y], [dx, dy]);
+  const { turn, tilt } = followed(globe, put, held, from, by, tips(gone, px));
   return { ...held, turn, tilt: level(tilt, ago) };
 }
 
@@ -43,18 +47,20 @@ export const hand: Hand<EarthValues, Held> = {
   start: START,
   on(state, gesture, moment) {
     const held = taken(state, moment);
+    const [far, down] = state.gone ?? [0, 0];
     switch (gesture.kind) {
       case 'grab':
         return held;
       case 'drag': {
         const { x, y, dx, dy } = gesture;
-        return dragged(held, x - dx, y - dy, dx, dy, moment);
+        const gone = [far + dx, down + dy] as const;
+        return { ...dragged(held, [x - dx, y - dy], [dx, dy], gone, moment), gone };
       }
       case 'release': {
         const { x, y, vx, vy } = gesture;
         if (vx === 0 && vy === 0) return held;
         const soon = 1 / 60;
-        const next = dragged(held, x, y, vx * soon, vy * soon, moment);
+        const next = dragged(held, [x, y], [vx * soon, vy * soon], [far, down], moment);
         return { ...held, speed: clamp((next.turn - held.turn) / soon, -FASTEST, FASTEST) };
       }
       case 'tap':

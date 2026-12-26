@@ -1,5 +1,6 @@
 import { type Ago, type Curve, clamp, curve, DEGREE, facing, type Globe, TAU } from '@hkp/engine';
 import { roundAt } from '../_shared/round.ts';
+import type { Gone } from '../_shared/turning.ts';
 
 /** How the Moon is being held. One plain value, so a page can set it as well as a finger can. */
 export interface Held {
@@ -11,6 +12,8 @@ export interface Held {
   readonly speed: number;
   /** Nobody has taken hold of it yet, so it moves by itself. */
   readonly free: boolean;
+  /** How far a finger has gone that has hold of it. It is there only as long as the finger is. */
+  readonly gone?: Gone;
 }
 
 export const START: Held = { turn: 0, tilt: 0, speed: 0, free: true };

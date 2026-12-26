@@ -1,5 +1,5 @@
 import { clamp, Globe, type Hand, STEP } from '@hkp/engine';
-import { FASTEST, followed, PUSH, STEEPEST, slower, TIP } from '../_shared/turning.ts';
+import { FASTEST, followed, type Gone, PUSH, STEEPEST, slower, TIP, tips } from '../_shared/turning.ts';
 import { type Held, homeAt, pose, START, strayed, type When } from './pose.ts';
 import type { MoonValues } from './values.ts';
 
@@ -18,12 +18,12 @@ function level(tilt: number, when: When): number {
   return clamp(tilt, -STEEPEST - home, STEEPEST - home);
 }
 
-/** The same Moon, with the place that was under the finger under it again. */
-function dragged(held: Held, x: number, y: number, dx: number, dy: number, when: When): Held {
+/** The same Moon after a finger has gone from one place to another. `gone` is how far it has gone since it took hold. */
+function dragged(held: Held, from: Gone, by: Gone, gone: Gone, when: When & { readonly px?: number }): Held {
   const put = (turn: number, tilt: number): void => {
     pose(globe, { ...held, turn, tilt }, when);
   };
-  const { turn, tilt } = followed(globe, put, held, [x, y], [dx, dy]);
+  const { turn, tilt } = followed(globe, put, held, from, by, tips(gone, when.px));
   return { ...held, turn, tilt: level(tilt, when) };
 }
 
@@ -32,18 +32,20 @@ export const hand: Hand<MoonValues, Held> = {
   start: START,
   on(state, gesture, moment) {
     const held = taken(state, moment);
+    const [far, down] = state.gone ?? [0, 0];
     switch (gesture.kind) {
       case 'grab':
         return held;
       case 'drag': {
         const { x, y, dx, dy } = gesture;
-        return dragged(held, x - dx, y - dy, dx, dy, moment);
+        const gone = [far + dx, down + dy] as const;
+        return { ...dragged(held, [x - dx, y - dy], [dx, dy], gone, moment), gone };
       }
       case 'release': {
         const { x, y, vx, vy } = gesture;
         if (vx === 0 && vy === 0) return held;
         const soon = 1 / 60;
-        const next = dragged(held, x, y, vx * soon, vy * soon, moment);
+        const next = dragged(held, [x, y], [vx * soon, vy * soon], [far, down], moment);
         return { ...held, speed: clamp((next.turn - held.turn) / soon, -FASTEST, FASTEST) };
       }
       case 'key':
