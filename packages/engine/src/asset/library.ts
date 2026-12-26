@@ -1,4 +1,4 @@
-import { arrived, patiently } from '../data/supply.ts';
+import { Errand, Refused } from '../data/supply.ts';
 import type { AnyAsset, AnyFacts } from './types.ts';
 
 /** One line of the library: what an asset is, and where its drawing is to be had. */
@@ -16,13 +16,19 @@ export const entry = (asset: AnyAsset): Entry => ({ facts: asset.facts, load: as
  */
 export class Library {
   readonly #entries = new Map<string, Entry>();
-  readonly #loaded = new Map<string, AnyAsset>();
-  readonly #loading = new Map<string, Promise<AnyAsset>>();
+  readonly #drawings = new Map<string, Errand<AnyAsset>>();
 
   constructor(entries: Iterable<Entry>) {
     for (const e of entries) {
-      if (this.#entries.has(e.facts.id)) throw new Error(`Two assets are called ${e.facts.id}.`);
-      this.#entries.set(e.facts.id, e);
+      const { id } = e.facts;
+      if (this.#entries.has(id)) throw new Error(`Two assets are called ${id}.`);
+      this.#entries.set(id, e);
+      const errand = new Errand(`the asset ${id}`, async () => {
+        const asset = await e.load();
+        if (asset.facts !== e.facts) throw new Refused(`The asset loaded for ${id} has facts of its own.`);
+        return asset;
+      });
+      this.#drawings.set(id, errand);
     }
   }
 
@@ -42,24 +48,11 @@ export class Library {
 
   /** The asset if it is at hand. If it is not it is sent for, and `onArrival` tells when it has come. */
   get(id: string): AnyAsset | undefined {
-    const found = this.#loaded.get(id);
-    if (!found && !this.#loading.has(id)) this.load(id).catch(() => {});
-    return found;
+    return this.#drawings.get(id)?.get();
   }
 
+  /** The same for whoever can wait for it. It is an error if it cannot be had now, and it can be asked for again. */
   load(id: string): Promise<AnyAsset> {
-    const found = this.#loading.get(id);
-    if (found) return found;
-    const given = this.#entries.get(id);
-    if (!given) return Promise.reject(new Error(`There is no asset called ${id}.`));
-    const promise = patiently(() => given.load()).then((asset) => {
-      if (asset.facts !== given.facts) throw new Error(`The asset loaded for ${id} has facts of its own.`);
-      this.#loaded.set(id, asset);
-      arrived();
-      return asset;
-    });
-    promise.catch((error) => console.error(`Could not load the asset ${id}.`, error));
-    this.#loading.set(id, promise);
-    return promise;
+    return this.#drawings.get(id)?.load() ?? Promise.reject(new Error(`There is no asset called ${id}.`));
   }
 }

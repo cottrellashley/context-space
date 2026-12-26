@@ -1,43 +1,23 @@
 import type { Supply } from '../asset/types.ts';
 import type { Ago } from '../time/ago.ts';
+import { Errand, fetchJson, Refused } from './errand.ts';
+
+export * from './arrival.ts';
+export * from './errand.ts';
 
 type Need = { readonly ago: Ago; readonly px: number };
 
-const listeners = new Set<() => void>();
+/** When something has come, everything on a screen has been drawn again within this many milliseconds. */
+const LOOKED = 1000;
 
-/** Be told when something that was asked for has arrived, so that what waited for it can be drawn again. */
-export function onArrival(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
-}
-
-export const arrived = (): void => {
-  for (const listener of [...listeners]) listener();
-};
-
-const wait = (ms: number): Promise<void> => new Promise((done) => setTimeout(done, ms));
-
-/** Ask up to three times, because a phone on a train loses a request now and then. */
-export async function patiently<T>(ask: () => Promise<T>, pause = 400): Promise<T> {
-  for (let i = 0; ; i++) {
-    try {
-      return await ask();
-    } catch (error) {
-      if (i === 2) throw error;
-      await wait(pause * (i + 1));
-    }
+/** Fetch a file and make of it what is needed. One that is not what it should be would be the same another time. */
+async function readFrom<T>(url: string, read: (raw: unknown) => T): Promise<T> {
+  const raw = await fetchJson(url);
+  try {
+    return read(raw);
+  } catch (error) {
+    throw new Refused(`${url} is not what it should be. ${error}`, { cause: error });
   }
-}
-
-/** Fetch a file of JSON. In tests, where there is no server, a file: address is read from the disk. */
-export async function fetchJson(url: string): Promise<unknown> {
-  if (url.startsWith('file:')) {
-    const { readFile } = await import(/* @vite-ignore */ 'node:fs/promises');
-    return JSON.parse(await readFile(new URL(url), 'utf8'));
-  }
-  const answer = await fetch(url);
-  if (!answer.ok) throw new Error(`${url} answered ${answer.status}`);
-  return answer.json();
 }
 
 /**
@@ -45,24 +25,8 @@ export async function fetchJson(url: string): Promise<unknown> {
  * is only seen close to.
  */
 export function file<T>(url: string, read: (raw: unknown) => T, options: { readonly from?: number } = {}): Supply<T> {
-  let value: T | undefined;
-  let asked = false;
-  const ask = (): void => {
-    asked = true;
-    patiently(() => fetchJson(url)).then(
-      (raw) => {
-        value = read(raw);
-        arrived();
-      },
-      (error) => console.error(`Could not load ${url}.`, error),
-    );
-  };
-  return {
-    get(need) {
-      if (value === undefined && !asked && need.px >= (options.from ?? 0)) ask();
-      return value;
-    },
-  };
+  const errand = new Errand(url, () => readFrom(url, read));
+  return { get: ({ px }) => (px >= (options.from ?? 0) ? errand.get() : errand.value) };
 }
 
 /** What a book of files holds: which file has a moment, and the moments it reaches from and to. */
@@ -74,48 +38,53 @@ export interface Page {
 
 /**
  * Many files, one for each stretch of time. The one for the moment is fetched, and so is the next one along, so that
- * it is there when the reader gets to it. `pages` may itself have to be fetched first.
+ * it is there when the reader gets to it. `pages` may itself have to be fetched first. `keep` is how many are held on to
+ * after nothing on any screen needs them any more.
  */
 export function book<T>(
   pages: Supply<readonly Page[]>,
   read: (raw: unknown) => T,
   options: { readonly from?: number; readonly keep?: number } = {},
 ): Supply<T> {
-  const held = new Map<string, { value?: T; used: number }>();
+  const { from = 0, keep = 6 } = options;
+  const held = new Map<string, { readonly errand: Errand<T>; used: number }>();
   let turn = 0;
   let before: Ago | undefined;
-  const ask = (page: Page): T | undefined => {
-    let entry = held.get(page.url);
-    if (!entry) {
-      entry = { used: ++turn };
-      held.set(page.url, entry);
-      const mine = entry;
-      patiently(() => fetchJson(page.url)).then(
-        (raw) => {
-          mine.value = read(raw);
-          arrived();
-        },
-        (error) => console.error(`Could not load ${page.url}.`, error),
-      );
-      const spare = [...held].sort((a, b) => a[1].used - b[1].used);
-      for (const [url] of spare.slice(0, Math.max(0, held.size - (options.keep ?? 6)))) held.delete(url);
+  let isOlder = false;
+
+  /** Let go of the oldest that nobody has looked at since a turn, until there are no more than are to be kept. */
+  const tidy = (since: number): void => {
+    const spare = [...held].filter(([, { errand, used }]) => errand.value !== undefined && used <= since);
+    spare.sort(([, a], [, b]) => a.used - b.used);
+    for (const [url] of spare.slice(0, Math.max(0, held.size - keep))) held.delete(url);
+  };
+  const ask = (url: string): T | undefined => {
+    let page = held.get(url);
+    if (!page) {
+      const errand = new Errand(url, async () => {
+        const value = await readFrom(url, read);
+        // all that is on a screen looks again now, and what it does not look at then it does not need
+        setTimeout(tidy, LOOKED, turn);
+        return value;
+      });
+      page = { errand, used: 0 };
+      held.set(url, page);
     }
-    entry.used = ++turn;
-    return entry.value;
+    page.used = ++turn;
+    return page.errand.get();
   };
   return {
     get(need: Need) {
-      if (need.px < (options.from ?? 0)) return undefined;
+      if (need.px < from) return undefined;
       const all = pages.get(need);
-      if (!all) return undefined;
-      const i = all.findIndex((p) => need.ago <= p.from && need.ago >= p.to);
-      const page = all[i];
-      if (!page) return undefined;
-      const older = before !== undefined && need.ago > before;
+      const page = all?.find((p) => need.ago <= p.from && need.ago >= p.to);
+      if (!all || !page) return undefined;
+      // while time stands still the reader is thought to go on the way they went
+      if (before !== undefined && need.ago !== before) isOlder = need.ago > before;
       before = need.ago;
-      const value = ask(page);
-      const next = all.find((p) => (older ? p.to === page.from : p.from === page.to) && p !== page);
-      if (next) ask(next);
+      const value = ask(page.url);
+      const next = all.find((p) => (isOlder ? p.to === page.from : p.from === page.to) && p !== page);
+      if (next) ask(next.url);
       return value;
     },
   };
