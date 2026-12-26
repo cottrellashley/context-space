@@ -184,7 +184,7 @@ Each of these needs a decision or a working model before the rebuild.
 8. **Is sound in the first release?**
 9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk.
 10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell.
-11. **Which journey is built first?** From the Solar System down to the Earth would test the most with the least.
+11. **Which journey is built first?** The working choice, for the first model only, is from the Solar System down to the early Earth, because it tests time, scale and detail together. The owner has not decided this yet.
 12. **What is simulated live, and what follows prepared data?**
 13. **Can any existing open simulation be built on?** That depends on its licence and on whether it fits the laws.
 
