@@ -144,7 +144,9 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
     for (const { edge } of by) pen.ink(edge, { weight: 1.05 });
     if (clawed > 0) pen.ink(by[1]!.claws, { weight: 0.6 });
 
-    if (near > 0) for (const { folds } of by) pen.ink(folds, { weight: 0.55 });
+    // the folds are so fine at first that they do not look like specks
+    const fine = 0.55 * ease(near, 0, 0.4);
+    if (near > 0) for (const { folds } of by) pen.ink(folds, { weight: fine });
     face(pen, nod, near);
   };
   nearer(pen, presence, all, 0.8);
