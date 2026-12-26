@@ -18,6 +18,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1435,
     url: 'http://employees.oneonta.edu/farberas/arth/arth213/alberti_on_painting.html',
   },
+  'allan-2022': {
+    title: 'The Evolution of Sails in 18th-Century Warships',
+    by: 'Philip K. Allan, Naval History, volume 36, number 1, US Naval Institute',
+    year: 2022,
+    url: 'https://www.usni.org/magazines/naval-history/2022/february/evolution-sails-18th-century-warships',
+  },
   'apple-2017': {
     title: 'The future is here: iPhone X',
     by: 'Apple',

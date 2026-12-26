@@ -12,7 +12,10 @@ export const ship = facts({
     source: [
       'mariners-museum-2026',
       'batavialand-2026',
-      guess('It is as high as the Batavia of 1628, and has the sails of a later ship.'),
+      'allan-2022',
+      guess(
+        'It is as high as the Batavia of 1628, and has the sails of a later ship. The first with three masts had a slanting sail on the last of them, and sails with three corners were set at the bow only from 1705 on.',
+      ),
     ],
   },
   values: {},
