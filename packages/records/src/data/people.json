@@ -363,5 +363,22 @@
    {"when":"1750~/1752-05-05~","sure":"guess","source":"wp-dalibard","at":"paris"},
    {"when":"1752-05-10","source":"wp-dalibard","at":"marly"},
    {"when":"1752-05-13~/1778~","sure":"guess","source":"wp-dalibard","at":"paris"}
+  ]},
+ {"id": "william-herschel",
+  "kind": "person",
+  "name": "William Herschel",
+  "say": "A musician from Hanover who built his own telescopes and found a planet.",
+  "when": "1738-11-15/1822-08-25",
+  "matters": {"across": 12000000.0, "over": 300},
+  "map": {"region": "history", "complexity": 0.8},
+  "arrive": {"when": "1781-03-13", "across": 1200000.0},
+  "source": "wp-herschel",
+  "where": [
+   {"when":"1738-11-15/1757~","at":"hanover","say":"He is born into a family of army musicians."},
+   {"when":"1761~","at":"sunderland"},
+   {"when":"1766~/1782-07-31","at":"bath","say":"He comes to play the organ at the Octagon Chapel."},
+   {"when":"1782-08-01/1785-06~","at":"datchet"},
+   {"when":"1785-06~/1786-04-02","at":"old-windsor"},
+   {"when":"1786-04-03/1822-08-25","at":"slough","say":"He moves to a house in Slough and lives there for the rest of his life."}
   ]}
 ]

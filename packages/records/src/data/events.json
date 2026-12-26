@@ -298,5 +298,64 @@
   "links": [
    {"as":"there","to":"benjamin-franklin"},
    {"as":"there","to":"george-washington"}
+  ]},
+ {"id": "first-atoms",
+  "kind": "event",
+  "name": "The first atoms",
+  "say": "The universe cools until atoms can form, and light travels freely for the first time.",
+  "when": "Y-13786630E3S8~",
+  "matters": {"across": 9e+26, "over": 14000000000.0},
+  "map": {"region": "space", "complexity": 0.1},
+  "arrive": {"when": "Y-13786630E3S8", "across": 8e+23},
+  "source": "planck-2020",
+  "note": "The date before today is good to about 20 million years. That it came some 370,000 years after the beginning is known much better.",
+  "where": [
+   {"at":{"everywhere":true}}
+  ]},
+ {"id": "guest-star",
+  "kind": "event",
+  "name": "A new star by day",
+  "say": "The astronomers of the Song court write down a star that was not there before. It is so bright that it shows by day for 23 days.",
+  "when": "1054-07-10~/1056-04-12~",
+  "matters": {"across": 15000000.0, "over": 3000},
+  "map": {"region": "history", "complexity": 0.6},
+  "arrive": {"when": "1054-07-10", "across": 4000000.0},
+  "source": "wp-sn-1054",
+  "where": [
+   {"at":"kaifeng","sure":"likely"}
+  ],
+  "links": [
+   {"as":"about","to":"crab-nebula"}
+  ]},
+ {"id": "comet-returns",
+  "kind": "event",
+  "name": "The comet comes back",
+  "say": "Halley had said that it would return about now, and had not lived to see it. A farmer near Dresden finds it on Christmas night.",
+  "when": "1758-12-25",
+  "matters": {"across": 15000000.0, "over": 1000},
+  "map": {"region": "history", "complexity": 0.7},
+  "arrive": {"when": "1758-12-25", "across": 1500000.0},
+  "source": "wp-halley",
+  "where": [
+   {"at":{"on":"earth","point":[13.8,51.0]}}
+  ],
+  "links": [
+   {"as":"about","to":"halleys-comet"}
+  ]},
+ {"id": "uranus-is-found",
+  "kind": "event",
+  "name": "A new planet",
+  "say": "Herschel sees something that is not a star from his house in Bath. Weeks of watching show that it is a planet.",
+  "when": "1781-03-13",
+  "matters": {"across": 15000000.0, "over": 1000},
+  "map": {"region": "history", "complexity": 0.7},
+  "arrive": {"when": "1781-03-13", "across": 1200000.0},
+  "source": "wp-herschel",
+  "where": [
+   {"at":"bath"}
+  ],
+  "links": [
+   {"as":"there","to":"william-herschel"},
+   {"as":"about","to":"uranus"}
   ]}
 ]

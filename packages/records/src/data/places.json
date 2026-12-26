@@ -478,5 +478,53 @@
   "source": "natural-earth",
   "where": [
    {"at":{"on":"earth","point":[174.25,-41.1]}}
+  ]},
+ {"id": "kaifeng",
+  "kind": "place",
+  "name": "Kaifeng",
+  "matters": {"across": 3000000.0, "over": 20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[114.35,34.79]}}
+  ]},
+ {"id": "bath",
+  "kind": "place",
+  "name": "Bath",
+  "matters": {"across": 600000.0, "over": 20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-2.36,51.38]}}
+  ]},
+ {"id": "sunderland",
+  "kind": "place",
+  "name": "Sunderland",
+  "matters": {"across": 600000.0, "over": 20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.38,54.91]}}
+  ]},
+ {"id": "datchet",
+  "kind": "place",
+  "name": "Datchet",
+  "matters": {"across": 200000.0, "over": 20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-0.579,51.484]}}
+  ]},
+ {"id": "old-windsor",
+  "kind": "place",
+  "name": "Old Windsor",
+  "matters": {"across": 200000.0, "over": 20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-0.58,51.46]}}
+  ]},
+ {"id": "slough",
+  "kind": "place",
+  "name": "Slough",
+  "matters": {"across": 200000.0, "over": 20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-0.595,51.51]}}
   ]}
 ]
