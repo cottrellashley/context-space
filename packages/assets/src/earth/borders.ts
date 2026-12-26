@@ -18,7 +18,7 @@ import type { Today } from './data.ts';
 // Which years each file has is written down in borders.json as well. It is told again here, because that file has every state in
 // it, and the drawing needs none of that.
 const page = (from: number, to: number, url: string) => ({ from: fromYear(from), to: fromYear(to), url });
-const PAGES = [
+export const PAGES = [
   page(-3399, 300, new URL('../history/data/borders-01.json', import.meta.url).href),
   page(300, 800, new URL('../history/data/borders-02.json', import.meta.url).href),
   page(800, 1100, new URL('../history/data/borders-03.json', import.meta.url).href),
