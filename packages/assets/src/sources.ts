@@ -12,6 +12,12 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'carniani-2024': {
+    title: 'Spectroscopic confirmation of two luminous galaxies at a redshift of 14',
+    by: 'Stefano Carniani and others',
+    year: 2024,
+    url: 'https://arxiv.org/abs/2405.18485',
+  },
   'chaisson-2026': {
     title: 'Cosmic Evolution, epoch 1: particle evolution',
     by: 'Eric J. Chaisson, Center for Astrophysics, Harvard and Smithsonian',
@@ -84,6 +90,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2025,
     url: 'https://doi.org/10.1103/RevModPhys.97.025002',
   },
+  'nasa-milky-way': {
+    title: 'How Big is Our Galaxy, the Milky Way?',
+    by: 'NASA',
+    year: 2026,
+    url: 'https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/',
+  },
   'nist-2026': {
     title: 'Caffeine, in the NIST Chemistry WebBook',
     by: 'National Institute of Standards and Technology',
@@ -144,5 +156,11 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'J. Woithe, R. Schmidt and F. Naumann, in Science in School 46',
     year: 2019,
     url: 'https://scienceinschool.web.cern.ch/wp-content/uploads/2019/03/issue46_bubblechamber.pdf',
+  },
+  'xiao-2025': {
+    title: 'PANORAMIC: Discovery of an ultra-massive grand-design spiral galaxy at z ~ 5.2',
+    by: 'Mengyuan Xiao and others, in Astronomy and Astrophysics 696',
+    year: 2025,
+    url: 'https://doi.org/10.1051/0004-6361/202453487',
   },
 };
