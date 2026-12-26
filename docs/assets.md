@@ -17,9 +17,11 @@ packages/assets/src/earth/
 ```
 
 Shapes and ways of coming about that many drawings use are in `packages/assets/src/_shared/`: `marks.ts` and `coming.ts`.
+What a few assets share because one is made of the others has a folder of its own there, such as `water/`.
 
 `facts.ts` is loaded for every asset at once, so that the whole library is known before anything is drawn. It holds no
-drawing and imports nothing but the engine. The rest is fetched the first time the asset is on a screen.
+drawing. It imports nothing but the engine and, where there are many parts, the file that says where they are. The rest is
+fetched the first time the asset is on a screen.
 
 A new asset gets one line in `packages/assets/src/library.ts`.
 
@@ -129,6 +131,9 @@ parts: [
 drawing does not keep to true sizes, as when the Moon is brought close enough to be seen beside the Earth. `behind` puts it
 behind the whole, always or at some moments.
 
+Where it takes a while to work out where they all are, `parts` can be a getter, as in `drop/facts.ts`. Then it is done when
+the asset is first looked at, and not when the library is read.
+
 ## The hand
 
 What a reader has done is one plain value. It changes by a gesture, and by the passing of time in steps of 1/120 of a second,
@@ -181,7 +186,7 @@ from the point before. Multiply by `step` for degrees. Outer edges run countercl
 2. **Nothing jumps.** Every asset is drawn all along its life, and wherever two neighbouring pictures differ the gap is halved
    until the difference has gone. If it does not go, that is a jump, and the test says at which moment.
 3. **Every change names its source**, or says that it is a guess and why.
-4. **An asset does not know where it is.** It imports the engine and its own folder.
+4. **An asset does not know where it is.** It imports the engine, its own folder and `_shared`.
 5. The same view gives the same picture, twice, and whatever was drawn before it.
 6. Its drawing stays within its `bounds`.
 
