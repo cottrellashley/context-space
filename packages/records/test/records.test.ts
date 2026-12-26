@@ -63,7 +63,7 @@ describe('a life', () => {
     const at = (lon: number, when: string) => ({ at: { on: 'earth', point: [lon, 40] as const }, when });
     const e = {
       id: 'somebody',
-      kind: 'person',
+      type: 'person',
       name: 'Somebody',
       source: 's',
       matters: { across: 1, over: 1 },

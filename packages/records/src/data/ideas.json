@@ -1,6 +1,6 @@
 [
  {"id": "lightning-is-electricity",
-  "kind": "idea",
+  "type": "idea",
   "name": "Lightning is electricity",
   "say": "An idea has no place of its own. It is wherever somebody holds it, and it travels when they write it down.",
   "when": "1749~/..",

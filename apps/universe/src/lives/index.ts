@@ -208,7 +208,7 @@ function round(e: Entry, year: number): PathPoint[] {
   return out;
 }
 
-/** What is shown of a kind. The world draws states and the sky itself, and an idea is wherever its holders are. */
+/** What is shown of a type. The world draws states and the sky itself, and an idea is wherever its holders are. */
 const LOOK: Readonly<Record<string, { rank: number; face: 'caps' | 'italic'; to?: (e: Entry) => void }>> = {
   person: { rank: 14, face: 'caps', to: (e) => follow(e) },
   animal: { rank: 11, face: 'caps', to: (e) => follow(e) },
@@ -222,8 +222,8 @@ function show(view: View): Shown {
     // an address with the name of a record in it begins there
     const e = records.get(asked);
     asked = '';
-    if (e && LOOK[e.kind]?.to) {
-      if (e.kind === 'event') visit(e);
+    if (e && LOOK[e.type]?.to) {
+      if (e.type === 'event') visit(e);
       else follow(e, Math.max(records.span(e).from, -1e5) + DAY);
     }
   }
@@ -266,7 +266,7 @@ function show(view: View): Shown {
   const met = found.size;
   if (view.lens === 'all' || followed) {
     for (const { entry, where } of records.worth({ year, across: view.across, over: OVER })) {
-      if (where.ground && LOOK[entry.kind] && !found.has(entry)) found.set(entry, where.ground);
+      if (where.ground && LOOK[entry.type] && !found.has(entry)) found.set(entry, where.ground);
     }
   }
 
@@ -276,7 +276,7 @@ function show(view: View): Shown {
   let i = 0;
   for (const [e, at] of found) {
     const first = i++ < met;
-    const look = LOOK[e.kind];
+    const look = LOOK[e.type];
     const p = look && view.put(at[0], at[1]);
     if (!look || !p) continue;
     const key = `${Math.round(p.x / 24)} ${Math.round(p.y / 24)}`;
@@ -286,7 +286,7 @@ function show(view: View): Shown {
     taken.set(key, n + 1);
     const mine = e === followed?.entry;
     const size =
-      look.face === 'italic' ? (view.phone ? 14.5 : 16) : e.kind === 'place' ? 13 : view.phone ? 15 : 17;
+      look.face === 'italic' ? (view.phone ? 14.5 : 16) : e.type === 'place' ? 13 : view.phone ? 15 : 17;
     names.push({
       key: `r ${e.id}`,
       text: e.name,
@@ -298,7 +298,7 @@ function show(view: View): Shown {
       align: 'left',
       ...(mine ? { to: leave } : look.to && { to: () => look.to!(e) }),
     });
-    if (!mine && !(e === visited)) strokes.push(spot(at, e.kind === 'place' ? 3.5 : 5));
+    if (!mine && !(e === visited)) strokes.push(spot(at, e.type === 'place' ? 3.5 : 5));
   }
   const said = heading(year);
   return { names, strokes, ...(said && { heading: said }) };

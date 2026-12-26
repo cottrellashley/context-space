@@ -394,6 +394,11 @@ export class Records {
     return out;
   }
 
+  /** The few that can be picked, and beside each other those of one type. */
+  chosen(type?: string): Entry[] {
+    return this.all.filter((e) => e.chosen && (!type || e.type === type));
+  }
+
   /** Everything that a record is tied to, whichever of the two the tie is written on. */
   tied(e: Entry): { readonly as: Link['as']; readonly other: Entry; readonly link: Link }[] {
     const to = (e.links ?? []).flatMap((link) => {
@@ -425,11 +430,11 @@ export class Records {
    * long a time it still matters in, and only that decides. An event stays in sight for a while on either side.
    */
   worth(view: View): { readonly entry: Entry; readonly where: Where; readonly now: boolean }[] {
-    const kinds = this.lenses.find((l) => l.id === view.lens)?.kinds;
+    const types = this.lenses.find((l) => l.id === view.lens)?.types;
     const out: { entry: Entry; where: Where; now: boolean }[] = [];
     for (const entry of this.all) {
       if (entry.matters.across < view.across || entry.matters.over < view.over) continue;
-      if (kinds && !kinds.includes(entry.kind)) continue;
+      if (types && !types.includes(entry.type)) continue;
       const w = this.span(entry);
       const near = w.to - w.from < view.over / 40 ? view.over / 120 : 0;
       if (view.year < w.from - near || view.year > w.to + near) continue;
