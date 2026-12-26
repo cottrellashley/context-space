@@ -1,11 +1,9 @@
 import {
   Cut,
   clamp,
-  cross,
   ease,
   Fringe,
   Globe,
-  hills,
   mix,
   mixInk,
   type Pen,
@@ -15,6 +13,7 @@ import {
   unit,
   type Vec,
 } from '@hkp/engine';
+import { around } from '../_shared/around.ts';
 import { chalkAt, shadeAt } from '../_shared/light.ts';
 import { chance } from './land.ts';
 
@@ -27,27 +26,6 @@ const AFAR = [0.62, 0.5] as const;
 /** It has come this far when it touches, and this far when it has gone in. */
 const TOUCH = 0.42;
 const GONE = 0.66;
-
-/** A ring about the place it strikes, so many radians from it, uneven by a share of that. */
-function around(rings: Rings, middle: Vec, far: number, uneven: number, corners: number): Rings {
-  const side = unit(cross([0, 1, 0], middle));
-  const up = cross(middle, side);
-  rings.clear();
-  for (let i = 0; i < corners; i++) {
-    const a = (i / corners) * 2 * Math.PI;
-    const [c, s] = [Math.cos(a), Math.sin(a)];
-    const reach = clamp(far * (1 + uneven * edge(c * 2.2 + 5, s * 2.2, far * 0.6)), 0.001, Math.PI - 0.001);
-    const [p, q] = [Math.sin(reach), Math.cos(reach)];
-    rings.push(
-      middle[0] * q + (side[0] * c + up[0] * s) * p,
-      middle[1] * q + (side[1] * c + up[1] * s) * p,
-      middle[2] * q + (side[2] * c + up[2] * s) * p,
-    );
-  }
-  rings.close();
-  return rings;
-}
-const edge = hills(77);
 
 /** What is told in directions of the eye is turned by nothing. */
 const STILL = new Float64Array([1, 0, 0, 0, 1, 0, 0, 0, 1]);
@@ -73,7 +51,7 @@ export class Strike {
     const far = Strike.melted(strike);
     if (far <= 0.01) return cut;
     if (far > Math.PI - 0.15) return cut.fill();
-    around(this.#melt, AT, far, 0.22, 96);
+    around(this.#melt.clear(), AT, far, 0.22, 96);
     if (this.#melt.sides[0] === -1) cut.fill();
     return cut.add(this.#melt, STILL);
   }
@@ -83,7 +61,7 @@ export class Strike {
     const far = Strike.melted(strike);
     const much = ease(strike, TOUCH, TOUCH + 0.06) * (1 - ease(strike, 0.74, 0.92));
     if (much <= 0 || far <= 0) return;
-    const rings = around(this.#splash, AT, Math.min(far, 3), 0.22, 120);
+    const rings = around(this.#splash.clear(), AT, Math.min(far, 3), 0.22, 120);
     const pixel = 1 / (pen.px * globe.size);
     pen.fill(
       this.#fringe.trace(
@@ -119,7 +97,7 @@ export class Strike {
       const whole = open <= -0.999 || strike < TOUCH;
       if (whole) cut.fill();
       else {
-        around(this.#rim, AT, Math.acos(open), 0, 72);
+        around(this.#rim.clear(), AT, Math.acos(open), 0, 72);
         if (this.#rim.sides[0] === -1) cut.fill();
         cut.add(this.#rim, STILL);
       }

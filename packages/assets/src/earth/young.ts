@@ -1,9 +1,6 @@
-import { clamp, ease, hills, mix, once, type Pen, type Sheet, seeded, TAU, type Trace } from '@hkp/engine';
-import { type Going, Swarm } from './swarm.ts';
-
-/** The disc that the Earth was made of, and the ring that the Moon was made of, lie the same way on the page. */
-const OPEN = 0.34;
-const LEAN = -0.5;
+import { clamp, ease, mix, once, type Pen, seeded, TAU } from '@hkp/engine';
+import { LEAN, OPEN } from '../_shared/struck.ts';
+import { type Going, Swarm } from '../_shared/swarm.ts';
 
 const dust = once(
   () =>
@@ -34,25 +31,6 @@ const thrown = once(
 
 /** The size of the young Earth as it gathers, as a share of what it is now. */
 export const grown = (gathered: number): number => 0.95 * clamp((gathered - 0.03) / 0.97) ** 0.75;
-
-/** How far from round it still is. Only when it is large enough does its own weight pull it into a ball. */
-export const uneven = (size: number): number => 0.3 * (1 - ease(size, 0.1, 0.5));
-
-const lumps = hills(63);
-
-/** The outline of a body that is not round yet, about 0, 0. */
-export function lumpy(radius: number, much: number, turn: number): Trace {
-  return (to: Sheet) => {
-    for (let i = 0; i < 96; i++) {
-      const a = (i / 96) * TAU;
-      const [c, s] = [Math.cos(a + turn), Math.sin(a + turn)];
-      const far = radius * (1 + much * (0.7 * lumps(c * 1.1, s * 1.1, 3) + 0.4 * lumps(c * 2.7, s * 2.7, 9)));
-      if (i === 0) to.moveTo(far * Math.cos(a), far * Math.sin(a));
-      else to.lineTo(far * Math.cos(a), far * Math.sin(a));
-    }
-    to.closePath();
-  };
-}
 
 /**
  * Dust and stones come into being along their rounds, one after another, and in the same way they fall in to what is growing in
@@ -127,7 +105,6 @@ export function drawFlung(pen: Pen, x: number, y: number, much: number): void {
       to.moveTo(x + c * tail - s * w, y + s * tail + c * w);
       to.lineTo(x + c * head, y + s * head);
       to.lineTo(x + c * tail + s * w, y + s * tail - c * w);
-      to.closePath();
     }
   }, pen.inks.line.ochre);
 }

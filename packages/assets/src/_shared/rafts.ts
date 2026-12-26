@@ -52,7 +52,7 @@ export const rafts = once((): Rings => {
     }
     rings.close();
   }
-  return rings;
+  return rings.pace();
 });
 
 /** The corners of a wide ring round a direction. */
@@ -89,22 +89,34 @@ function cutBy(ring: readonly Vec[], side: Vec): Vec[] {
 /** A number from 0 to 1 for each raft that says when its turn comes. */
 const turnOf = (i: number): number => ((i * 37) % COUNT) / COUNT;
 
-/**
- * Lay the rafts out as far as they have formed. They freeze one after another, and before the crust holds some of them crack off
- * and sink again, and others form where they were.
- */
-export function layRafts(cut: Cut, eye: Float64Array, crust: number): Cut {
+/** How a crust forms. */
+export interface Crust {
+  /** From 0 to 1. */
+  readonly much: number;
+  /**
+   * A crust of heavy rock does not hold at first: some of its rafts crack off and sink again, and others form where they were. A
+   * crust of light rock floats, and nothing of it is lost.
+   */
+  readonly heavy: boolean;
+}
+
+/** How large a raft has become. They freeze one after another. */
+function grown(i: number, { much, heavy }: Crust): number {
+  const turn = turnOf(i);
+  const size = ease(much, turn * 0.55, turn * 0.55 + 0.3);
+  // of a heavy crust every third one goes down once
+  if (!heavy || i % 3 !== 0) return size;
+  const down = 0.42 + 0.3 * turnOf(i + 11);
+  return size * (1 - ease(much, down - 0.1, down) * (1 - ease(much, down + 0.02, down + 0.2)));
+}
+
+/** Lay the rafts out as far as they have formed, or only those that have come to their full size. */
+export function layRafts(cut: Cut, eye: Float64Array, crust: Crust, whole = false): Cut {
   const rings = rafts();
   cut.clear();
   for (let i = 0; i < rings.count; i++) {
-    const turn = turnOf(i);
-    let much = ease(crust, turn * 0.55, turn * 0.55 + 0.3);
-    // every third one goes down once
-    if (i % 3 === 0) {
-      const down = 0.42 + 0.3 * turnOf(i + 11);
-      much *= 1 - ease(crust, down - 0.1, down) * (1 - ease(crust, down + 0.02, down + 0.2));
-    }
-    if (much > 0.02) cut.add(rings, eye, i, i + 1, much < 1 ? much * 0.985 : 1);
+    const size = grown(i, crust);
+    if (size > (whole ? 0.999 : 0.02)) cut.add(rings, eye, i, i + 1, size < 1 ? size * 0.985 : 1);
   }
   return cut;
 }

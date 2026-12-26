@@ -1,4 +1,4 @@
-import { mixInk, type Pen, type Sheet, seeded, TAU } from '@hkp/engine';
+import { ease, mix, mixInk, type Pen, type Sheet, seeded, TAU } from '@hkp/engine';
 
 /** How a swarm is being drawn: how much there is of one of its pieces, and where it has got to. */
 export interface Going {
@@ -36,6 +36,10 @@ export interface SwarmPlan {
   /** How far the disc is tipped towards the reader, and how far it leans on the page. */
   readonly open: number;
   readonly lean: number;
+  /** The radius of the largest stone. Left out, it is that of a stone in the disc that the Earth was made of. */
+  readonly largest?: number;
+  /** The stones are molten, and round. */
+  readonly drops?: boolean;
 }
 
 /** Radians a second for something that goes round at a distance of one. What is nearer goes round faster, as Kepler found. */
@@ -71,15 +75,18 @@ export class Swarm {
     this.#dust = Array.from({ length: plan.dust }, (_, i) => piece(i % 9 === 0 ? 2 : i % 3 === 0 ? 1 : 0));
     this.#trails = Array.from({ length: plan.trails }, () => piece(0.08 + 0.75 * chance() ** 2));
     this.#stones = Array.from({ length: plan.stones }, (_, i) =>
-      piece(0.006 + 0.022 * chance() ** 2.4, 6 + (i % 5)),
+      piece(((plan.largest ?? 0.028) / 14) * (3 + 11 * chance() ** 2.4), 6 + (i % 5)),
     );
   }
 
-  draw(pen: Pen, side: Side, going: Going): void {
+  /** The stones are the colour of rock, unless they are given another. */
+  draw(pen: Pen, side: Side, going: Going, colour?: string): void {
+    const { board, tone, line } = pen.inks;
+    const rock = colour ?? (board ? mixInk(tone.matter, line.ink, 0.25) : tone.matter);
     pen.at({ x: 0, y: 0, size: 1, turn: this.#plan.lean }, () => {
       this.#drawTrails(pen, side, going);
       this.#drawDust(pen, side, going);
-      this.#drawStones(pen, side, going);
+      this.#drawStones(pen, side, going, rock);
     });
   }
 
@@ -126,10 +133,8 @@ export class Swarm {
     }
   }
 
-  #drawStones(pen: Pen, side: Side, going: Going): void {
-    const { inks } = pen;
-    const { open, lean } = this.#plan;
-    const light = inks.board ? mixInk(inks.tone.matter, inks.line.ink, 0.25) : inks.tone.matter;
+  #drawStones(pen: Pen, side: Side, going: Going, colour: string): void {
+    const { open, lean, drops = false } = this.#plan;
     for (const stone of this.#stones) {
       const much = going.much(stone.turn);
       if (much <= 0) continue;
@@ -141,6 +146,10 @@ export class Swarm {
       if (height < 0.5) continue;
       const turn = stone.lie + going.seconds * 0.3 * (stone.turn - 0.5);
       const shape = (to: Sheet): void => {
+        if (drops) {
+          to.arc(0, 0, 1, 0, TAU);
+          return;
+        }
         const n = stone.corners.length;
         for (let k = 0; k < n; k++) {
           const a = turn + (k / n) * TAU;
@@ -155,8 +164,11 @@ export class Swarm {
       pen.at({ x, y, size, turn: -lean }, () => {
         // the stone in ink, and over it the side that is lit, a little smaller and nearer to the light
         pen.fill(shape);
-        const inner = 0.84 - 0.8 / Math.max(3, height);
-        if (inner > 0.1) pen.at({ x: -0.13, y: -0.12, size: inner }, () => pen.fill(shape, light));
+        // A small one is mostly ink, and a large one has a line round it.
+        const large = ease(height, 4, 14);
+        const inner = mix(0.84 - 0.8 / Math.max(3, height), 1 - 2.1 / Math.max(3, height), large);
+        const off = mix(0.13, 1 / Math.max(3, height), large);
+        if (inner > 0.1) pen.at({ x: -off, y: -off * 0.92, size: inner }, () => pen.fill(shape, colour));
       });
     }
   }

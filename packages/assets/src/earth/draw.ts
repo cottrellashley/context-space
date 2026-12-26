@@ -1,16 +1,17 @@
 import { clamp, ease, Globe, mix, type Pen } from '@hkp/engine';
+import { crescent, onGlobe } from '../_shared/edge.ts';
+import { lumpy, uneven } from '../_shared/lumps.ts';
 import { drawAir } from './air.ts';
 import { Amounts } from './amounts.ts';
 import { drawBorders } from './borders.ts';
 import { coloursOf } from './colours.ts';
-import { crescent, onGlobe } from './edge.ts';
 import { Ground } from './ground.ts';
 import { drawCities, drawLights } from './people.ts';
 import { pose } from './pose.ts';
 import { AT, Strike } from './strike.ts';
 import { drawTone } from './tone.ts';
 import type { EarthView } from './view.ts';
-import { drawDust, drawFlung, drawThrown, grown, lumpy, uneven } from './young.ts';
+import { drawDust, drawFlung, drawThrown, grown } from './young.ts';
 
 const globe = new Globe();
 const strike = new Strike();

@@ -1,9 +1,9 @@
 import { Cut, clamp, ease, type Globe, mix, mixInk, type Pen } from '@hkp/engine';
+import { onGlobe, shifted } from '../_shared/edge.ts';
+import { layRafts } from '../_shared/rafts.ts';
 import type { Amounts } from './amounts.ts';
 import { Cap } from './caps.ts';
 import type { Colours } from './colours.ts';
-import { layRafts } from './crust.ts';
-import { onGlobe, shifted } from './edge.ts';
 import { Flood } from './flood.ts';
 import { drawEdge, PolarIce } from './ice.ts';
 import { breakCoasts, Coasts, closing, coastline, drawCoasts, unsure } from './land.ts';
@@ -115,7 +115,7 @@ export class Ground {
     }
     pen.fill(globe.outline, colours.hot);
     if (now.crust <= 0) return;
-    const rafts = layRafts(this.#high, globe.eye, now.crust);
+    const rafts = layRafts(this.#high, globe.eye, { much: now.crust, heavy: true });
     // the lines between the rafts close up as the last of the cracks do
     const open = 1 - ease(now.crust, 0.86, 1);
     const line = coastline(px) * open;
