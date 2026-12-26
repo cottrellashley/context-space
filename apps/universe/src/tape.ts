@@ -144,7 +144,7 @@ export class Tape {
 function short(ago: number, gap: number): string {
   if (ago < 1 && gap > 1000) return 'today';
   if (ago >= 12500) {
-    if (ago >= 1e9) return `${Number((ago / 1e9).toFixed(3))} billion`;
+    if (ago >= 1e9) return `${Number((ago / 1e9).toFixed(gap < 1e6 ? 4 : 3))} billion`;
     if (ago >= 1e6) return `${Number((ago / 1e6).toFixed(3))} million`;
     return Math.round(ago).toLocaleString('en-GB');
   }

@@ -91,8 +91,16 @@ $('#side').addEventListener('click', () => {
 });
 
 // ------------------------------------------------------------------------------------------------ the state of the world
+/** All the land is one, and about to break. */
+const START = 2.35e8;
+/** This very moment, for what can be worked out to the minute. */
+const present = (): number => {
+  const d = new Date();
+  const y = d.getUTCFullYear();
+  return 2026 - y - (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
+};
 /** Years before 2026. Everything that can be seen follows from this, from where the eye is, and from the lens. */
-let ago = 2.6e8;
+let ago = START;
 let running = false;
 let lens: Lens = 'all';
 let sec = 0;
@@ -149,9 +157,10 @@ const moonAway = (): number => {
 const universeSpans = spans(moments.universe, 6, 6e6);
 const galaxySpans = spans(moments.galaxy, 16, 4e7);
 const sunSpans = spans(moments.sun, 6, 4e4);
-/** What took less than a hundred thousand years would stop the drift of the continents, so it is passed by. */
+/** Only what can be seen to happen slows time down: the melted Earth, the first sea and the great ice ages. */
+const SEEN = ['magma-ocean', 'first-crust', 'huronian', 'sturtian', 'marinoan', 'northern-ice'];
 const earthSpans = spans(
-  moments.earth.filter((m) => m.at - (m.until ?? m.at) > 1e5),
+  moments.earth.filter((m) => SEEN.includes(m.id)),
   6,
   1e5,
 );
@@ -463,7 +472,7 @@ function draw(dt: number): void {
           mid: b.at,
           size: angular,
           ago: Math.max(ago, 0),
-          soft: clamp(running || held ? v * 0.5 : 1, 1, 60),
+          soft: clamp(running || held ? v * 0.3 : 1, 1, 14),
           lens,
           fade: smooth(26, 60, size),
         });
@@ -481,7 +490,7 @@ function draw(dt: number): void {
         name({ key: b.id, text: b.name, v: b.at, r: b.r, rank, ...(go && { to: go }) });
     }
   } else if (h < 3e22 && (home || h > 3e19)) {
-    name({ key: 'sun', text: 'The Sun', v: inView('sun'), rank: 8, to: () => go_('sun') });
+    if (ago < 4.568e9) name({ key: 'sun', text: 'The Sun', v: inView('sun'), rank: 8, to: () => go_('sun') });
     const v = inView('sun');
     if (v[2] < 0 && ago < 4.568e9)
       chip.square(ball, {
@@ -749,8 +758,8 @@ function go_(id: PlaceId, how: Going = {}): void {
 /** The moment to arrive at, when none was asked for: the same one, unless there would be nothing there to see. */
 function fitting(id: PlaceId, t: number): number {
   if (id === 'sun') return t > 4.5682e9 || t < 4.3e9 ? 4.5681e9 : t;
-  if (id === 'earth') return t > 4.49e9 || t < 0 ? 2.6e8 : t;
-  if (id === 'heart') return t > 6e6 ? 34 : t;
+  if (id === 'earth') return t > 4.49e9 ? START : t < 1 ? 526 : t;
+  if (id === 'heart') return t > 6e6 || t < 1 ? present() : t;
   if (id === 'moon') return t > 4.49e9 ? 4e9 : t;
   return t < 1e8 ? (id === 'universe' ? 1.36e10 : 1.3e10) : t;
 }
@@ -1008,6 +1017,9 @@ let stopped = false;
 const took: number[] = [];
 function step(dt: number): void {
   sec += dt;
+  // the coasts of deep time are only known roughly
+  eye.least = eye.place.id === 'earth' && ago > 1.2e5 ? 2.2e6 : 0;
+  if (!eye.trip) eye.want = Math.max(eye.want, eye.least);
   if (eye.trip) {
     place();
     const u = eye.step(dt, where);
@@ -1078,7 +1090,7 @@ void Promise.all(
   ),
 ).then(() => {
   place();
-  go_('earth', { ago: 2.6e8 });
+  go_('earth', { ago: START });
   acted = 0;
   nextFrame(frame);
 });
@@ -1127,6 +1139,7 @@ Object.assign(window, {
       running = false;
       return { ago, speed: v, high: eye.high };
     },
+    seconds: (a: number, b: number) => line.seconds(a) - line.seconds(b),
     state: () => ({
       ago,
       high: eye.high,
