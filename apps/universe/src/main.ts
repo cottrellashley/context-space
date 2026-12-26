@@ -410,10 +410,11 @@ function view(dt = 0): View {
     put: (lon, lat) => {
       const p = local(lon, lat);
       if (dot(p, e) < radius * 1.0002) return undefined;
-      const v = turned(eye.view, turned(frame, add(times(p, radius), e, -1)));
+      const away = add(times(p, radius), e, -1);
+      const v = turned(eye.view, turned(frame, away));
       if (v[2] >= 0) return undefined;
       const [x, y] = page(v);
-      return { x, y };
+      return { x, y, face: -dot(p, away) / Math.hypot(...away) };
     },
   };
 }

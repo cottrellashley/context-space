@@ -2,7 +2,7 @@ import { type Asset, atlasShelf, type Seen } from '@hkp/core';
 import { clamp } from '@hkp/engine';
 import { openAtlas } from '@hkp/finder';
 import { type LonLat, looks } from '@hkp/records';
-import type { Guest, Shown, Stroke, View } from '../guest.ts';
+import { EDGE_ON, type Guest, type Shown, type Stroke, type View } from '../guest.ts';
 import { leave, met, spot } from '../lives/index.ts';
 import type { Name } from '../names.ts';
 import { universe } from '../universe.ts';
@@ -71,7 +71,7 @@ function show(view: View): Shown {
     const mine = id === track;
     if (id === picked && !mine) strokes.push(spot(at, 17, 'hi'));
     if (!mine) strokes.push(...mark(asset, at, view, s.strength, s.size));
-    if (s.strength < 0.35) return;
+    if (s.strength < 0.35 || (p.face < EDGE_ON && !mine && id !== picked)) return;
     // those at the same place stand under each other, and a crowd is not a list
     const key = `${Math.round(p.x / 24)} ${Math.round(p.y / 24)}`;
     const n = asset.imported ? 0 : (taken.get(key) ?? 0);

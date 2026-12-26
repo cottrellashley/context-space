@@ -30,9 +30,14 @@ export interface View {
   readonly height: number;
   /** Seconds since the reader last moved the view by hand. */
   readonly idle: number;
-  /** A point of the ground on the page, or nothing when it is round the back. */
-  put(lon: number, lat: number): { readonly x: number; readonly y: number } | undefined;
+  /** A point of the ground on the page, and how squarely it faces the reader: 1 straight on, 0 at the edge. */
+  put(
+    lon: number,
+    lat: number,
+  ): { readonly x: number; readonly y: number; readonly face: number } | undefined;
 }
+/** Ground that faces the reader less than this is too near the edge of the ball to be named. */
+export const EDGE_ON = 0.42;
 /** A line on the ground, between two points in degrees that are not far apart. */
 export interface Stroke {
   readonly from: readonly [lon: number, lat: number];
