@@ -5,7 +5,8 @@
 import { type Canvas, createCanvas } from '@napi-rs/canvas';
 import { lifeOf } from '../asset/evaluate.ts';
 import { entry, Library } from '../asset/library.ts';
-import type { AnyAsset, Life, State } from '../asset/types.ts';
+import type { AnyAsset, Life, State, Supply } from '../asset/types.ts';
+import { allHere } from '../data/supply.ts';
 import { CanvasPen } from '../draw/canvas-pen.ts';
 import { drawBody } from '../draw/draw-body.ts';
 import { type Inks, PAPER } from '../draw/inks.ts';
@@ -44,14 +45,15 @@ export const nowAt = (ago: Ago, seconds: number, pace: Tempo = INSTANT): Now => 
   seconds,
 });
 
-/** Load what an asset fetches, so that a picture of it is complete. */
+/** Load what an asset fetches for some moments, so that all of it is at hand when they are drawn one after another. */
 export async function gather(asset: AnyAsset, moments: readonly { ago: Ago; px: number }[]): Promise<void> {
-  const data = Object.values(asset.form.data ?? {}) as { get(need: { ago: Ago; px: number }): unknown }[];
-  for (let i = 0; i < 400; i++) {
-    const missing = data.some((supply) => moments.some((need) => supply.get(need) === undefined));
-    if (!missing) return;
-    await new Promise((done) => setTimeout(done, 5));
-  }
+  const data = Object.values(asset.form.data ?? {}) as Supply[];
+  const ask = (): void => {
+    for (const supply of data) for (const need of moments) supply.get(need);
+  };
+  ask();
+  // a list of files may have to come before it is known which of them is wanted
+  while (await allHere()) ask();
 }
 
 /** One asset, drawn as the stage would draw it, on its own. */
@@ -67,13 +69,17 @@ export async function shoot(asset: AnyAsset, shot: Shot = {}, library?: Library)
   const height = Math.ceil((bottom - top + 2 * margin) * px);
   const canvas = createCanvas(Math.ceil(width * dpr), Math.ceil(height * dpr));
   const context = canvas.getContext('2d') as unknown as CanvasRenderingContext2D;
-  context.fillStyle = inks.paper;
-  context.fillRect(0, 0, canvas.width, canvas.height);
   const pen = new CanvasPen(context, inks, dpr);
   const frame = { x: (margin - left) * px, y: (margin - top) * px, px, turn: 0 };
-  for (const body of world.survey(world.root, frame, { width, height }, nowAt(ago, seconds, shot.pace))) {
-    drawBody(pen, body);
-  }
+  const draw = (): void => {
+    context.fillStyle = inks.paper;
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    const now = nowAt(ago, seconds, shot.pace);
+    for (const body of world.survey(world.root, frame, { width, height }, now)) drawBody(pen, body);
+  };
+  draw();
+  // what is in it, and what that fetches, is sent for when it is first looked at
+  while (await allHere()) draw();
   return canvas;
 }
 
