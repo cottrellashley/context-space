@@ -82,7 +82,7 @@ The universe should feel like Universe Simulator, with time and a mini-map added
 | N6 | A type is included only if we know something about it that is worth discussing. | Each type has sources and at least one thing to read. | Settled |
 | N7 | The rest of the universe is still there as a setting, so that it feels vast. | Someone new says that they are in a universe and not in a list. | Exploring |
 
-**A first set to react to.** This is a proposal, and it is short on purpose.
+**The working list.** It is short on purpose. Work goes ahead with it for now, and the owner has not confirmed it.
 
 | Group | What can be chosen |
 | --- | --- |
@@ -365,7 +365,7 @@ Each of these needs a decision or a working model before the rebuild.
 | C25 | The world shows what is recorded. But records favour recent times, people who wrote, and the powerful. An empty place could look as if nothing happened there. | Mark what is unknown. Use evidence from archaeology where there is no writing, and check each lens for whom it leaves out. |
 | C26 | Everything is to be drawn by one renderer (W7). But the map stretches space, while the open world needs a real camera. The first flight used one renderer for each. | Aim for one, by keeping how a surface is drawn apart from how it is seen. Try it before the rebuild. |
 | C27 | One date holds for the whole world (T2). But a kind of star has no date of its own: such stars have formed at many times. | Show each type through one example, real where there is one. Show its age as well as the date, and say when an example is typical and not real. |
-| C28 | The universe runs up to today (O16). But the story of some things is not over. The Sun will become a red giant, and red dwarfs outlive the present universe many times over. | Let the history of a chosen thing run on past today where science can say what comes, and mark it clearly as a prediction. |
+| C28 | The universe runs up to today (O16). But the story of some things is not over. The Sun will become a red giant, and red dwarfs outlive the present universe many times over. | Let the history of a chosen thing run on past today where science can say what comes, and mark it clearly as a prediction. This is the working choice for now. The owner has not confirmed it. |
 | C29 | The map is to keep working as it does today, with everything on it (O2). But the mini-map is to show only what is related to the choice (N4). | Let it do both. With nothing chosen it shows everything. When something is chosen, it closes in on that family, and one touch opens it out again. |
 
 ## Open questions
@@ -422,7 +422,7 @@ Each of these needs a decision or a working model before the rebuild.
 
 ### About the chosen set
 
-41. **Is the first set right?** What is missing, and what is not worth its place?
+41. **Is the working list right?** What is missing, and what is not worth its place? The owner has not confirmed it yet.
 42. **How is something chosen while the view is already on another thing?** It could be from the mini-map only, or also by touching it in the picture.
 
 ## Tried and dropped
@@ -465,3 +465,4 @@ These were assumed in earlier versions of this page, and the owner corrected the
 | 26 December 2026 | Added what the first flight into the open world taught: C26, a change to O11, and notes on C10, C21 and questions 9, 10, 13 and 14. The details are in `open-world.md`, in a separate pull request |
 | 26 December 2026 | Added K12 to K14 from the first set of records, a change to K9, and notes on C19, C20, C24 and questions 34 and 35 |
 | 26 December 2026 | Narrowed the universe to chosen things, always centred, with their types on the mini-map (N1 to N7, C27 to C29, questions 41 and 42). Changed K1, K7, O1, O5, O8, O14 and O16, which had assumed free flight or a full catalogue |
+| 26 December 2026 | Took two working choices that the owner has not confirmed: the list of things to choose, and letting time run past today as a marked prediction (C28) |
