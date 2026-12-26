@@ -9,6 +9,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@hkp/finder": "*",
     "@hkp/minimap": "*",
     "@hkp/records": "*",
     "earcut": "3.3.0"
