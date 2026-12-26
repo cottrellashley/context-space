@@ -101,6 +101,11 @@ export interface Part<V extends Values = Values> {
   readonly behind?: boolean | ((moment: Moment<V>) => boolean);
   /** Its size within the drawing is not its true size within the whole. */
   readonly loose?: boolean;
+  /**
+   * What is settled of it here, whatever its own story says. By itself the Moon shows the face that we know, and beside
+   * the Earth it turns once each time it goes round. It never changes, so a picture of it that was kept stays true.
+   */
+  readonly set?: Values;
 }
 
 // ------------------------------------------------------------------------------------------------------------ facts

@@ -1,9 +1,11 @@
 import { beforeAll, describe, expect, it } from 'vitest';
 import {
+  asset,
   bodyAt,
   Camera,
   entry,
   type Frame,
+  facts,
   faultsOf,
   flight,
   into,
@@ -92,6 +94,33 @@ describe('a world', () => {
     expect(bodyAt(bodies, 195, 422)?.path).toBe('');
   });
 
+  it('settles for good what is said of a part, and leaves the same thing alone by itself', async () => {
+    const hot = { id: 'hot', asset: 'ball', is: 'inside', at: { x: 0, y: 0, size: 0.5 } } as const;
+    const pair = asset(
+      facts({
+        ...stone.facts,
+        id: 'pair',
+        place: { ...stone.facts.place, size: 1e8 },
+        values: {},
+        parts: [{ ...hot, set: { heat: 0.25 } }],
+      }),
+      stone.form,
+    );
+    const shelf = new Library([entry(pair), entry(ball), entry(stone), entry(grain)]);
+    await Promise.all(shelf.ids.map((id) => shelf.load(id)));
+    const heat = (root: string, path: string) => {
+      const world = new World({ library: shelf, root });
+      const frame = { x: 195, y: 400, px: 400, turn: 0 };
+      return world.survey(world.root, frame, screen, at(3.5e9)).find((b) => b.path === path)?.view.now.heat;
+    };
+    expect(heat('pair', 'hot')).toBe(0.25);
+    expect(heat('ball', '')).toBeCloseTo(0.5);
+
+    const wrong = { ...pair.facts, parts: [{ ...hot, set: { colour: 1 } }] };
+    expect(faultsOf(wrong as never, shelf, new Set()).map((f) => f.what)).toEqual([
+      'Its part "hot" sets "colour", which is not one of the values of "ball".',
+    ]);
+  });
   it('can go round in a circle', () => {
     const world = new World({
       library,

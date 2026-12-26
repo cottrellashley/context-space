@@ -7,6 +7,7 @@ import {
   type Moment,
   type Part,
   STEP,
+  type Values,
   type View,
 } from '../asset/types.ts';
 import { clamp, ease, easeLog } from '../math/scalar.ts';
@@ -212,7 +213,7 @@ export class World {
         this.#hands.set(node.path, { state: form.hand.start, spare: 0, moving: true, touched: false });
       }
       const view: View<any, any> = {
-        now: valuesOf(facts, now.span, frame.px, dial),
+        now: valuesHere(node, now, frame.px, dial),
         ago: now.ago,
         span: now.span,
         seconds: now.seconds,
@@ -246,7 +247,7 @@ export class World {
     let moment = this.#moments.get(node);
     if (!moment) {
       moment = {
-        now: valuesOf(node.facts, now.span, USUAL, this.dialOf(node)),
+        now: valuesHere(node, now, USUAL, this.dialOf(node)),
         ago: now.ago,
         span: now.span,
         seconds: now.seconds,
@@ -255,6 +256,12 @@ export class World {
     }
     return moment;
   }
+}
+
+/** Every value of a thing at this moment, with what is settled of it by the whole that it is in. */
+function valuesHere(node: Node, now: Now, px: number, dial: number): Values {
+  const values = valuesOf(node.facts, now.span, px, dial);
+  return node.part?.set ? { ...values, ...node.part.set } : values;
 }
 
 /** Whether any of a thing is on the screen. */

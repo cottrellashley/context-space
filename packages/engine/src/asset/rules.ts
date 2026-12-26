@@ -80,6 +80,14 @@ export function faultsOf(facts: AnyFacts, library: Library, sources: ReadonlySet
       continue;
     }
     const other = library.facts(part.asset);
+    for (const name of Object.keys(part.set ?? {})) {
+      if (!(name in other.values)) {
+        fault(
+          'part',
+          `Its part "${part.id}" sets "${name}", which is not one of the values of "${part.asset}".`,
+        );
+      }
+    }
     faults.push(...sizes(facts, other, part), ...ages(facts, other, part));
   }
   if (facts.stops?.some((s, i, all) => i > 0 && s <= all[i - 1]!)) {
