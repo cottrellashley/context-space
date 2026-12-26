@@ -51,7 +51,7 @@ export interface Set {
   end(): void;
 }
 
-/** Put a stage on the page, with everything it shows at hand, and wait until it has been drawn. */
+/** Put a stage on the page, with everything it shows at hand, and wait until it has been drawn and looked at. */
 async function set(setting: Setting = {}): Promise<Set> {
   const assets = setting.assets ?? SHELVES[setting.world ?? 'ball']();
   const library = new Library(assets.map(entry));
@@ -98,7 +98,7 @@ async function set(setting: Setting = {}): Promise<Set> {
     },
   };
   lab.sets.push(made);
-  await rest();
+  await frames(5);
   return made;
 }
 
@@ -125,6 +125,23 @@ async function frames(many: number): Promise<void> {
 const frameOf = (of: Set, path: string): engine.Frame | undefined =>
   of.stage.bodies.find((body) => body.path === path)?.frame;
 
+/** The colour of the ink at a point of a stage, in CSS pixels: red, green, blue and how much of it there is. */
+function inkAt(of: Set, x: number, y: number, layer = 'ink'): number[] {
+  const canvas = of.host.querySelector<HTMLCanvasElement>(`canvas[data-layer="${layer}"]`)!;
+  const dpr = canvas.width / of.host.clientWidth;
+  const context = canvas.getContext('2d')!;
+  return [...context.getImageData(Math.round(x * dpr), Math.round(y * dpr), 1, 1).data];
+}
+
+/** How much ink there is on a stage, as a share of what it would take to cover it. */
+function inked(of: Set, layer = 'ink'): number {
+  const canvas = of.host.querySelector<HTMLCanvasElement>(`canvas[data-layer="${layer}"]`)!;
+  const { data } = canvas.getContext('2d')!.getImageData(0, 0, canvas.width, canvas.height);
+  let sum = 0;
+  for (let i = 3; i < data.length; i += 4) sum += data[i]!;
+  return sum / (255 * (data.length / 4));
+}
+
 const found = {
   engine,
   worlds,
@@ -135,6 +152,8 @@ const found = {
   rest,
   frames,
   frameOf,
+  inkAt,
+  inked,
 };
 declare global {
   var lab: typeof found;

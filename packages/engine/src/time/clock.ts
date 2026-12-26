@@ -15,11 +15,17 @@ type Motion =
   | { readonly kind: 'travel'; readonly to: Ago; readonly seconds: number; spent: number }
   | { readonly kind: 'play'; readonly speed: number; readonly until: Ago };
 
-/** The one clock. Everything on every page is drawn for the moment it shows, and for nothing else. */
+/**
+ * The one clock. Everything on every page is drawn for the moment it shows, and for nothing else. Many stages can show
+ * the time of one clock: each is told when it is set going, and it goes on once for a picture, whoever asks first.
+ */
 export class Clock {
   #ago: Ago;
   #pace: Tempo;
   #motion: Motion = { kind: 'none' };
+  readonly #listeners = new Set<() => void>();
+  /** The picture it last went on for. */
+  #picture: number | undefined;
   /** The tempo of the whole, in force where the reader is close to nothing in particular. */
   readonly outer: Tempo;
 
@@ -46,6 +52,12 @@ export class Clock {
     return this.#motion.kind === 'play';
   }
 
+  /** Be told whenever it is set going, or put to another moment. */
+  onMove(listener: () => void): () => void {
+    this.#listeners.add(listener);
+    return () => this.#listeners.delete(listener);
+  }
+
   /** Take on the tempo of the things the reader is close to, each as far as they have gone in to it. */
   lean(towards: readonly (readonly [inner: Tempo, share: number])[]): void {
     this.#pace = towards.reduce((pace, [inner, share]) => blend(pace, inner, share), this.outer);
@@ -64,36 +76,46 @@ export class Clock {
   set(ago: Ago): void {
     this.#motion = { kind: 'none' };
     this.#ago = this.#within(ago);
+    this.#tell();
   }
 
   /** By a number of steps, back in time if it is more than nothing. Going back again leads to the same moment. */
   step(steps: number): void {
     this.#motion = { kind: 'none' };
     this.#move(steps);
+    this.#tell();
   }
 
   /** Let go while moving, at this many steps a second. */
   glide(speed: number): void {
     this.#motion = Math.abs(speed) > STILL ? { kind: 'glide', speed } : { kind: 'none' };
+    this.#tell();
   }
 
   /** Go to a moment, passing through everything between. */
   travel(to: Ago, seconds = 1.2): void {
     const goal = this.#within(to);
     this.#motion = goal === this.#ago ? { kind: 'none' } : { kind: 'travel', to: goal, seconds, spent: 0 };
+    this.#tell();
   }
 
   /** Let time run, towards today if the speed is less than nothing. */
   play(speed = -0.35, until: Ago = speed < 0 ? this.outer.first : this.outer.last): void {
     this.#motion = { kind: 'play', speed, until: this.#within(until) };
+    this.#tell();
   }
 
   stop(): void {
     this.#motion = { kind: 'none' };
   }
 
-  /** Let some seconds of the reader's own time pass. Says whether there is more to come. */
-  tick(seconds: number): boolean {
+  /**
+   * Let some seconds of the reader's own time pass. Says whether there is more to come. Stages that share the clock
+   * name the picture they are drawing, and only the first of them moves it.
+   */
+  tick(seconds: number, picture?: number): boolean {
+    if (picture !== undefined && picture === this.#picture) return this.moving;
+    this.#picture = picture;
     const motion = this.#motion;
     switch (motion.kind) {
       case 'none':
@@ -103,7 +125,8 @@ export class Clock {
         const before = this.#ago;
         this.#move(motion.speed * GLIDE * (1 - left));
         motion.speed *= left;
-        if (Math.abs(motion.speed) < STILL || this.#ago === before) this.stop();
+        // it is over when it has died away, or has come to an end of time
+        if (Math.abs(motion.speed) < STILL || (seconds > 0 && this.#ago === before)) this.stop();
         break;
       }
       case 'travel': {
@@ -131,6 +154,10 @@ export class Clock {
       }
     }
     return this.moving;
+  }
+
+  #tell(): void {
+    for (const listener of this.#listeners) listener();
   }
 
   #move(steps: number): void {

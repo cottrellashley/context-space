@@ -15,6 +15,20 @@ interface Sheet {
   context: CanvasRenderingContext2D | WebGL2RenderingContext | undefined;
 }
 
+/** Take a canvas away, and give back what it holds now. A phone allows only so much, and is slow to notice for itself. */
+function discard(canvas: HTMLCanvasElement, context: Sheet['context']): void {
+  if (context && 'getExtension' in context) context.getExtension('WEBGL_lose_context')?.loseContext();
+  canvas.remove();
+  canvas.width = canvas.height = 0;
+}
+
+/** After this long a wait, in seconds, what is on its way goes on from where it was and does not leap ahead. */
+const LEAP = 0.1;
+/** The browser gives the next picture within about this many seconds of being asked. A longer wait is left to a timer. */
+const SOON = 0.014;
+/** So many pictures of the browser's go by, with a hand on the stage and nothing new to draw, before it rests. */
+const IDLE = 12;
+
 export interface StageOptions {
   /** The element the picture fills. It has to have a size of its own. */
   readonly host: HTMLElement;
@@ -56,8 +70,14 @@ export class Stage {
   pointer: Point | undefined;
   #before: Ago;
   #seconds = 0;
+  /** The picture that has been asked of the browser, or the timer that will ask for it. */
   #frame = 0;
+  #pause = 0;
+  /** When the loop last came round, in milliseconds. 0 when it is at rest. */
   #last = 0;
+  /** Seconds that have passed since the last picture and have moved nothing yet. */
+  #owed = 0;
+  #idle = 0;
   #seen = true;
   #stale = true;
   #touched = false;
@@ -78,7 +98,13 @@ export class Stage {
       this.#measure(),
       options.fill === undefined ? {} : { fill: options.fill },
     );
-    if (getComputedStyle(host).position === 'static') host.style.position = 'relative';
+    if (getComputedStyle(host).position === 'static') {
+      const { position } = host.style;
+      host.style.position = 'relative';
+      this.#ends.push(() => {
+        host.style.position = position;
+      });
+    }
     for (const layer of options.layers) this.#lay(layer);
     this.#fit();
     this.#watch();
@@ -163,54 +189,82 @@ export class Stage {
   /** Draw this moment at once and as well as it can be drawn, with the reader's own clock at a given second. */
   shot(seconds = this.#seconds): Picture {
     this.#seconds = seconds;
-    return this.#draw(0, false);
+    const picture = this.#draw(0, false);
+    if (this.#stale) this.#ask();
+    return picture;
   }
 
   end(): void {
     if (this.#gone) return;
     this.#gone = true;
-    cancelAnimationFrame(this.#frame);
-    for (const end of this.#ends) end();
+    this.#sleep();
     for (const sheet of this.#sheets) {
       sheet.layer.stop?.();
-      sheet.canvas?.remove();
+      if (sheet.canvas) discard(sheet.canvas, sheet.context);
     }
+    for (const end of this.#ends) end();
     this.#listeners.clear();
   }
 
-  #ask(): void {
+  /** Ask the browser for a picture, at once or after some seconds. */
+  #ask(wait = 0): void {
     if (this.#frame || this.#gone || !this.#seen) return;
-    this.#frame = requestAnimationFrame((time) => this.#turn(time));
+    clearTimeout(this.#pause);
+    this.#pause = 0;
+    // what is set going from rest has been going for half a picture by the time the first one is drawn
+    if (this.#last === 0) this.#last = performance.now() - 8;
+    if (wait > SOON) this.#pause = window.setTimeout(() => this.#ask(), (wait - SOON) * 1000);
+    else this.#frame = requestAnimationFrame((time) => this.#turn(time));
+  }
+
+  /** Nothing is wanted any more until something wakes it. */
+  #sleep(): void {
+    cancelAnimationFrame(this.#frame);
+    clearTimeout(this.#pause);
+    this.#frame = this.#pause = this.#last = this.#owed = this.#idle = 0;
   }
 
   #turn(time: number): void {
     this.#frame = 0;
     if (this.#gone) return;
-    const gap = this.#last ? (time - this.#last) / 1000 : 0;
-    const dt = Math.min(gap, 0.1);
     const { clock, camera, world } = this;
-    const moving = clock.moving || camera.moving || this.#touched;
+    const gap = Math.max(0, time - this.#last) / 1000;
+    this.#last = time;
+    const going = clock.moving || camera.moving;
     // when only the drawings move by themselves, there is no need for more pictures than they ask for
-    const rate = this.still ? 0 : this.#rate();
-    if (!moving && !this.#stale && gap < 1 / rate - 0.004) {
-      this.#ask();
+    const every = 1 / this.#rate();
+    // what is drawn seldom has a long time coming to it, and is given all of it
+    this.#owed = Math.min(this.#owed + gap, Math.max(LEAP, Number.isFinite(every) ? every * 1.5 : 0));
+    if (!going && !this.#stale && this.#owed < every - 0.004) {
+      // a hand that is on the stage is about to move, and one that has not moved for a while is resting there
+      if (this.#touched && this.#idle++ < IDLE) this.#ask();
+      else if (Number.isFinite(every)) this.#ask(every - this.#owed);
+      else this.#sleep();
       return;
     }
-    this.#last = time;
+    const dt = this.#owed;
+    this.#owed = this.#idle = 0;
     const carried = world.tick(dt, this.now, this.still);
-    const on = [clock.tick(dt), camera.tick(dt), carried].some(Boolean);
+    const on = [clock.tick(Math.min(dt, LEAP), time), camera.tick(Math.min(dt, LEAP)), carried].some(Boolean);
     if (!this.still) this.#seconds += dt;
-    this.#stale = false;
-    if (moving && this.#governor.heed(gap)) this.#fit();
-    this.#draw(dt, moving);
-    // what is still on its way has to be drawn again, whatever the drawings themselves ask for
-    if (on || this.#touched) this.#stale = true;
-    if (this.#stale || (!this.still && this.#rate() > 0)) this.#ask();
-    else this.#last = 0;
+    // what is on its way has to be drawn again, and once more when it has arrived, because then there is no hurry
+    this.#stale = on || going;
+    const hurried = going || this.#touched;
+    if (hurried && this.#governor.heed(gap)) this.#fit();
+    try {
+      this.#draw(dt, hurried);
+    } finally {
+      // a mistake in one layer is for the console, and is no reason for everything else to stop
+      const rate = this.#rate();
+      if (this.#stale || this.#touched) this.#ask();
+      else if (rate > 0) this.#ask(1 / rate);
+      else this.#sleep();
+    }
   }
 
   /** How many pictures a second are wanted by what moves of its own accord. */
   #rate(): number {
+    if (this.still) return 0;
     let rate = 0;
     for (const { layer } of this.#sheets) rate = Math.max(rate, layer.rate ?? 0);
     for (const { form, frame } of this.#bodies)
@@ -283,14 +337,20 @@ export class Stage {
     };
     begin();
     if (layer.kind === 'webgl2') {
-      canvas.addEventListener('webglcontextlost', (event) => {
+      const lost = (event: Event): void => {
         event.preventDefault();
         sheet.context = undefined;
         layer.stop?.();
-      });
-      canvas.addEventListener('webglcontextrestored', () => {
+      };
+      const found = (): void => {
         begin();
         this.wake();
+      };
+      canvas.addEventListener('webglcontextlost', lost);
+      canvas.addEventListener('webglcontextrestored', found);
+      this.#ends.push(() => {
+        canvas.removeEventListener('webglcontextlost', lost);
+        canvas.removeEventListener('webglcontextrestored', found);
       });
     }
     this.#sheets.push(sheet);
@@ -323,10 +383,11 @@ export class Stage {
       this.wake();
     });
     refit.observe(this.host);
-    const sight = new IntersectionObserver(([entry]) => {
-      this.#seen = entry?.isIntersecting ?? true;
-      this.#last = 0;
+    // several sightings can come at once, and the last is the one that holds
+    const sight = new IntersectionObserver((entries) => {
+      this.#seen = entries.at(-1)?.isIntersecting ?? true;
       if (this.#seen) this.wake();
+      else this.#sleep();
     });
     sight.observe(this.host);
     const recolour = (): void => {
@@ -340,6 +401,13 @@ export class Stage {
     });
     const scheme = matchMedia('(prefers-color-scheme: dark)');
     const wake = (): void => this.wake();
+    // a picture that was asked for just before the page was put away may never have come
+    const back = (): void => {
+      if (document.hidden) return;
+      this.#sleep();
+      this.wake();
+    };
+    document.addEventListener('visibilitychange', back);
     scheme.addEventListener('change', recolour);
     this.#quiet.addEventListener('change', wake);
     document.fonts?.addEventListener('loadingdone', wake);
@@ -347,10 +415,12 @@ export class Stage {
       () => refit.disconnect(),
       () => sight.disconnect(),
       () => root.disconnect(),
+      () => document.removeEventListener('visibilitychange', back),
       () => scheme.removeEventListener('change', recolour),
       () => this.#quiet.removeEventListener('change', wake),
       () => document.fonts?.removeEventListener('loadingdone', wake),
       onArrival(wake),
+      this.clock.onMove(wake),
     );
   }
 }
