@@ -52,10 +52,25 @@ describe('setting drawings on a page', () => {
     expect(lines.at(-2)![0]!.x).toBeLessThan(40);
   });
 
-  it('makes one that would be wider than the page as wide as the page', () => {
-    const [snake] = set([{ bounds: [-5, 5, -0.5, 0.5], name: { one: 60, two: 60 } }], phone).places;
-    expect(snake!.width).toBe(phone.width);
-    expect(snake!.px * 10).toBeCloseTo(phone.width);
+  it('makes nothing much larger than the rest, however far it reaches', () => {
+    const name = { one: 60, two: 60 };
+    const [snake, cloud, usual] = set(
+      [
+        { bounds: [-5, 5, -0.5, 0.5], name },
+        { bounds: [-2.65, 2.65, -2.65, 2.65], name },
+        { bounds: [-0.5, 0.5, -0.5, 0.5], name },
+      ],
+      { ...phone, width: 1200 },
+    ).places;
+    expect(snake!.width).toBeLessThan(2 * usual!.width);
+    expect(cloud!.width).toBeLessThan(1.3 * usual!.width);
+  });
+
+  it('lets nothing be wider than the page', () => {
+    const bounds = [-0.9, 0.9, -0.4, 0.4] as const;
+    const [narrow] = set([{ bounds, name: { one: 300, two: 180 } }], { ...phone, width: 120 }).places;
+    expect(narrow!.width).toBe(120);
+    expect(narrow!.px * 1.8).toBeCloseTo(120);
   });
 });
 

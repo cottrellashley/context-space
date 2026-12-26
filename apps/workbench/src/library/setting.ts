@@ -52,13 +52,16 @@ const GIVE = [0.84, 1.22] as const;
 /** A name that is wider than a drawing of the usual shape is tall, by this much, is set in two lines. */
 const LONG = 1.35;
 
+/** And no drawing is much taller or wider than one of the usual shape is tall, however far it reaches. */
+const MOST = { tall: 1.26, wide: 1.8 } as const;
+
 /**
- * A long low thing and a tall thin one do not look the same size when they are the same height, so each is brought part
- * of the way towards covering the same area.
+ * How large a drawing is to be against the usual. A long low thing and a tall thin one do not look the same size when they
+ * are the same height, so each is brought part of the way towards covering the same area.
  */
 export function evenly([left, right, top, bottom]: Sort['bounds']): number {
-  const by = ((right - left) * (bottom - top)) ** -0.3;
-  return Math.min(Math.max(by, 0.66), 1.24);
+  const [wide, tall] = [right - left, bottom - top];
+  return Math.min((wide * tall) ** -0.3, 1.24, MOST.tall / tall, MOST.wide / wide);
 }
 
 interface Line {
@@ -119,7 +122,7 @@ export function set(sorts: readonly Sort[], measure: Measure): Setting {
         x: Math.round(x),
         foot,
         width: Math.round(own),
-        // and one that would be wider than the page is as wide as the page
+        // and one that would be wider than a very narrow page is as wide as the page
         px: Math.min(unit * evenly(bounds) * by, own / (bounds[1] - bounds[0])),
         broken: broken[i]!,
       });
