@@ -163,9 +163,20 @@ export class LibraryPage {
     return { x: box.left + x, y: box.top + y, px: item.figure.px };
   }
 
-  /** Bring a drawing on to the screen, if it is not on it. */
+  /** Bring all of a drawing on to the screen, if it is not on it. */
   reveal(id: string): void {
     this.#items.get(id)?.element.scrollIntoView({ block: 'nearest' });
+  }
+
+  /**
+   * Where a drawing is that the reader has chosen. Whoever has the page read out can choose one that is not on the
+   * screen, and it is brought there first, because nothing that is out of sight is drawn.
+   */
+  chosen(id: string): Spot | undefined {
+    const spot = this.spotOf(id);
+    if (!spot || (spot.y > 0 && spot.y < innerHeight)) return spot;
+    this.reveal(id);
+    return this.spotOf(id);
   }
 
   linkOf(id: string): HTMLAnchorElement | undefined {

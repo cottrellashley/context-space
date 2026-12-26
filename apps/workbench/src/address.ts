@@ -33,6 +33,9 @@ export interface AssetAddress {
   readonly maker?: boolean | undefined;
 }
 
+/** The most characters that what the reader has done may take up. A very long address would be of no use to anybody. */
+const LONG = 400;
+
 /** A number as short as it can be written with so many figures: 2.4e9, 0.125, 57. */
 export function brief(value: number, figures: number): string {
   const near = Number(value.toPrecision(figures));
@@ -59,7 +62,7 @@ export function writeAddress(address: Address): string {
       add('y', brief(at.y, 4));
       add('size', brief(at.size, 4));
     }
-    add('hand', address.hand === undefined ? undefined : encodeURIComponent(JSON.stringify(address.hand)));
+    add('hand', wrap(address.hand));
     if (address.maker) words.push('maker');
   }
   const id = address.page === 'library' ? 'library' : address.id;
@@ -104,6 +107,15 @@ function plainly(name: string): string {
   } catch {
     return name;
   }
+}
+
+/** What the reader has done, as short as it can be written, or nothing if it would still be too long. */
+function wrap(hand: unknown): string | undefined {
+  // a whole number may stand for something that has no neighbours, so only the others are cut short
+  const text = JSON.stringify(hand, (_, value: unknown) =>
+    typeof value === 'number' && !Number.isInteger(value) ? Number(value.toPrecision(5)) : value,
+  );
+  return text === undefined || text.length > LONG ? undefined : encodeURIComponent(text);
 }
 
 function unwrap(text: string | null): unknown {

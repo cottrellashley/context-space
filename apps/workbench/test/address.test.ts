@@ -37,6 +37,17 @@ describe('an address', () => {
     }
   });
 
+  it('says what the reader has done in a few figures, or not at all', () => {
+    const handed = (hand: unknown): string | undefined => {
+      const [, text] = writeAddress({ page: 'asset', id: 'pendulum', hand }).split('hand=');
+      return text && decodeURIComponent(text);
+    };
+    expect(handed({ turn: 4.419998710975587, seed: 1_234_567_891 })).toBe('{"turn":4.42,"seed":1234567891}');
+    const many = (length: number): number[] => Array.from({ length }, (_, i) => i / 7);
+    expect(handed(many(40))).toMatch(/^\[0,0\.14286,0\.28571,/);
+    expect(handed(many(400))).toBeUndefined();
+  });
+
   it('makes nothing of what it cannot read', () => {
     expect(read('#earth?ago=yesterday&complexity=&size=-3&hand={')).toEqual({
       page: 'asset',

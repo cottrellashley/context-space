@@ -30,8 +30,6 @@ import { Stopwatch } from './stopwatch.ts';
 const LEFT = 0.72;
 /** What the reader has done to a thing has come to rest when it has not changed for so many milliseconds. */
 const STEADY = 300;
-/** The most characters that it may take up in an address. */
-const LONG = 400;
 
 export interface AssetPageOptions {
   readonly library: Library;
@@ -208,9 +206,7 @@ export class AssetPage {
     const { root } = this.#world;
     const state = this.#world.handOf(root);
     const start = this.#options.library.get(this.id)?.form.hand?.start;
-    if (state === start || performance.now() - this.#hand.at < STEADY) return undefined;
-    // a very long address would be of no use to anybody
-    return (JSON.stringify(state)?.length ?? LONG) < LONG ? state : undefined;
+    return state === start || performance.now() - this.#hand.at < STEADY ? undefined : state;
   }
 
   /** Be as an address says. */

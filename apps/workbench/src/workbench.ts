@@ -145,7 +145,7 @@ export class Workbench {
 
   #toAsset(address: AssetAddress, cut: boolean): void {
     this.#page?.end();
-    const spot = cut || this.#page ? undefined : this.shelf.spotOf(address.id);
+    const spot = cut || this.#page ? undefined : this.shelf.chosen(address.id);
     const page = new AssetPage({
       library: this.library,
       address,

@@ -82,12 +82,13 @@ export class Ground {
   /** Lay it again, because the window or the words have another size. What was fitted to the room is fitted to it again. */
   relay(page: HTMLElement): void {
     const { camera } = this.#stage!;
-    const { fitted } = this;
+    const { held } = this.reached;
+    const snug = this.#snug;
     if (!this.lay(page)) return;
     const { clientWidth: width, clientHeight: height } = this.#view;
     camera.resize({ width, height });
     this.loosen(this.#fit);
-    if (fitted) this.go('', this.#fit, 0);
+    if (snug) this.go(held.path, undefined, 0);
     this.#stage!.wake();
   }
 
@@ -128,15 +129,19 @@ export class Ground {
     return frame.px > this.#fitOf(held) * WHOLE;
   }
 
-  /** Whether all of it is in its room, as it is to begin with. */
-  get fitted(): boolean {
+  /** Whether it is as tall as fits, and in the middle of its room. */
+  get #snug(): boolean {
     const { held, frame } = this.reached;
     const { width, height } = this.#stage!.camera.screen;
     return (
-      held === this.#root &&
-      Math.abs(frame.px / this.#fit - 1) < NEAR.height &&
+      Math.abs(frame.px / this.#fitOf(held) - 1) < NEAR.height &&
       Math.hypot(frame.x - width / 2, frame.y - height / 2) < NEAR.place * frame.px
     );
+  }
+
+  /** Whether the reader is with the whole of the asset, as the page begins. */
+  get fitted(): boolean {
+    return this.reached.held === this.#root && this.#snug;
   }
 
   /** Where the reader stands, or nothing if it is where the page begins. */

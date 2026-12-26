@@ -173,8 +173,12 @@ export class Rail {
     };
     element.addEventListener('pointerup', up);
     element.addEventListener('pointercancel', up);
-    // a drag along the edge of the screen is not a wish to leave the page
-    element.addEventListener('touchstart', (event) => event.preventDefault(), { passive: false });
+    // A drag along the edge of the screen is not a wish to leave the page. While the page still runs on from a push of
+    // the finger the browser no longer asks.
+    const keep = (event: TouchEvent): void => {
+      if (event.cancelable) event.preventDefault();
+    };
+    element.addEventListener('touchstart', keep, { passive: false });
   }
 
   #listenToWheelAndKeys(): void {
