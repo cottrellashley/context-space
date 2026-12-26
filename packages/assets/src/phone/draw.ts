@@ -33,10 +33,12 @@ function front(pen: Pen, now: Shape, seconds: number, lit: number): void {
   // it speaks through this. On the oldest ones it is above the screen, and now it is within it
   const slot = 0.2245 * half;
   pen.fill(roundBox(-slot, aerial - 0.4496, 2 * slot, 0.026, 0.013), 'mind');
-  if (button > 0) {
+  const radius = Math.min(button, 0.4 * (foot - RIM));
+  if (radius > 0) {
     // in the middle of what is left between the screen and the rim
-    const round = disc(0, 0.5 - (foot + RIM) / 2, Math.min(button, 0.4 * (foot - RIM)));
+    const round = disc(0, 0.5 - (foot + RIM) / 2, radius);
     pen.clear(round);
-    pen.ink(round, { weight: 0.8, ink: 'mind' });
+    // its line grows with it, or it would come and go as a speck
+    pen.ink(round, { weight: 0.8 * ease(radius, 0, 0.012), ink: 'mind' });
   }
 }
