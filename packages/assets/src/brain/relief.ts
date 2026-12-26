@@ -1,4 +1,5 @@
 import type { Sheet } from '@hkp/engine';
+import { nth } from '../_shared/coming.ts';
 import type { Dot } from '../_shared/marks.ts';
 
 /** How wide the shaded side of a fold is where it is widest. */
@@ -27,9 +28,17 @@ export function slope(line: readonly Dot[]): Slope {
   return { line, reach };
 }
 
-/** The shaded sides of all of them, so far as they reach. All go round the same way, so that they add up. */
-export function slopes(to: Sheet, all: readonly Slope[], far: number): void {
-  for (const { line, reach } of all) {
+const middle = (line: readonly Dot[]): number => line.reduce((sum, [x, y]) => sum + x + y, 0) / line.length;
+
+/** In the order they come in, from the lower right, which is in the shade, to the upper left. */
+export const fromTheShade = (all: readonly Slope[]): Slope[] =>
+  [...all].sort((a, b) => middle(b.line) - middle(a.line));
+
+/** The shaded sides, one after another while `much` goes from 0 to 1. All go round the same way, so that they add up. */
+export function slopes(to: Sheet, all: readonly Slope[], much: number): void {
+  all.forEach(({ line, reach }, order) => {
+    const far = nth(much, order, all.length, 4);
+    if (far === 0) return;
     const there = line.map(([x, y], i): Dot => [x + reach[i]![0] * far, y + reach[i]![1] * far]);
     const round = [...line, ...there.reverse()];
     const area = round.reduce((sum, [x, y], i) => {
@@ -42,5 +51,5 @@ export function slopes(to: Sheet, all: readonly Slope[], far: number): void {
       else to.lineTo(x, y);
     });
     to.closePath();
-  }
+  });
 }
