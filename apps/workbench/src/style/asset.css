@@ -1,0 +1,341 @@
+/* One asset. The picture has the whole of the screen, and the words lie on the paper round it. */
+.asset {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  padding: max(4px, env(safe-area-inset-top, 0px)) var(--gut-r) calc(var(--foot) + 6px) var(--gut);
+  overflow: hidden;
+  pointer-events: none;
+  /* How tall the line of invitations is, with the air under it, and how tall the line that says who says so. */
+  --row: 31px;
+  --who: 29px;
+}
+.asset :is(a, button, [role="slider"], section) {
+  pointer-events: auto;
+}
+.view {
+  position: absolute;
+  pointer-events: auto;
+  outline: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+/*
+ * What the words leave for the picture. It is only there to be measured. The invitations stand in its lower corners, where
+ * most drawings leave the paper bare.
+ */
+.room {
+  grid-area: 2 / 1;
+  margin: 8px 0 calc(8px - var(--row));
+  visibility: hidden;
+}
+.asset:has(.dial:not([hidden])) .room {
+  margin-right: 52px;
+}
+
+/* Words that the picture may come to lie under keep a little paper round every letter, as names on a map do. */
+.head,
+.words,
+.dial p {
+  -webkit-text-stroke: 5px var(--paper);
+  paint-order: stroke fill;
+}
+
+.head {
+  grid-area: 1 / 1;
+  position: relative;
+}
+.way {
+  display: flex;
+  gap: 18px;
+  margin-right: 44px;
+  font: 400 var(--t-sm) / 38px var(--f-ui);
+  white-space: nowrap;
+}
+.reach {
+  position: relative;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 0.24em;
+}
+.named {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+}
+.size {
+  font: 400 var(--t-sm) / 1.4 var(--f-ui);
+  color: var(--ink-2);
+}
+.head h1 {
+  font: 400 1.75rem / 1.2 var(--f-caps);
+  letter-spacing: 0.045em;
+}
+.view:focus-visible ~ .head h1 {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.gloss {
+  font: italic 400 var(--t-body) / 1.35 var(--f-body);
+  text-wrap: pretty;
+}
+.corner {
+  position: absolute;
+  top: max(4px, env(safe-area-inset-top, 0px));
+  right: calc(var(--gut-r) - 12px);
+}
+
+/* A small thing to touch in a line of words is as large to a finger as it has to be. */
+.reach::after {
+  content: "";
+  position: absolute;
+  inset: -12px -8px;
+}
+
+/*
+ * The words under the picture stand on the foot of the page. Room is kept for as many lines as the longest sentence has, and
+ * one that is longer still goes on upwards, over the foot of the picture.
+ */
+.words {
+  grid-area: 3 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: calc(var(--kept, 0px) + var(--row) + var(--who));
+}
+.invitations {
+  display: flex;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 21px;
+  margin-bottom: 10px;
+  font: 400 var(--t-sm) / 21px var(--f-ui);
+}
+.further {
+  flex: none;
+}
+.further:empty {
+  display: none;
+}
+.further i {
+  color: var(--muted);
+}
+.further button {
+  margin: 0 8px 0 5px;
+}
+.hint {
+  font-style: italic;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+.caption .say:not(.probe) {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: var(--kept, 0px);
+}
+.say {
+  font: 400 var(--t-body) / 1.38 var(--f-body);
+  text-wrap: pretty;
+}
+.probe {
+  position: absolute;
+  left: 0;
+  right: 0;
+  visibility: hidden;
+}
+.caption {
+  position: relative;
+}
+.from {
+  display: block;
+  margin: 3px 0 5px;
+  max-width: 100%;
+  text-align: left;
+  font: 400 var(--t-sm) / 21px var(--f-ui);
+  color: var(--ink-2);
+}
+
+/* The notes lie over the foot of the picture, on paper of their own. */
+.notes {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  bottom: var(--foot);
+  max-height: min(64%, 520px);
+  padding: 6px var(--gut-r) 20px var(--gut);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+}
+.asset h2 {
+  margin: 0;
+  font: 400 1.125rem / 44px var(--f-caps);
+  letter-spacing: 0.045em;
+  white-space: nowrap;
+}
+.asset h3 {
+  margin: 16px 0 0;
+  font: italic 400 var(--t-body) / 1.4 var(--f-body);
+  color: var(--ink-2);
+}
+.close.glyph {
+  float: right;
+  margin-right: -10px;
+}
+.notes li {
+  margin-top: 8px;
+  font: 400 var(--t-sm) / 1.45 var(--f-ui);
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+.notes li i {
+  color: var(--ink-2);
+}
+.notes a {
+  text-decoration-thickness: 1px;
+  text-decoration-color: var(--rule-2);
+  text-underline-offset: 0.2em;
+}
+.notes cite {
+  font-style: italic;
+}
+
+@media (max-height: 640px) {
+  .notes {
+    max-height: calc(100% - var(--foot) - 84px);
+  }
+}
+
+/* The maker's sheet takes the place of the words, and the picture is fitted to what is left. */
+.maker {
+  grid-area: 3 / 1;
+  max-height: 34vh;
+  margin: 0 calc(-1 * var(--gut-r)) -6px calc(-1 * var(--gut));
+  padding: 0 var(--gut-r) 14px var(--gut);
+  overflow: auto;
+  overscroll-behavior: contain;
+  background: var(--paper);
+  border-top: 1px solid var(--rule);
+  font: 400 var(--t-xs) / 1.6 var(--f-mono);
+}
+.asset:has(.maker:not([hidden])) .words {
+  display: none;
+}
+.asset:has(.maker:not([hidden])) .room {
+  margin-bottom: 14px;
+}
+.maker .close {
+  float: right;
+  font: 400 var(--t-sm) / 44px var(--f-ui);
+}
+.maker .close::after {
+  inset: 0 -8px;
+}
+.maker i {
+  font-family: var(--f-ui);
+  color: var(--muted);
+}
+.heights {
+  display: flex;
+  align-items: center;
+  font-size: var(--t-sm);
+}
+.heights .here {
+  margin-left: 6px;
+}
+.heights i + .here {
+  min-width: 4ch;
+}
+.heights button {
+  min-width: 44px;
+  height: 44px;
+}
+.heights [aria-pressed="true"] {
+  background-position: 50% 13px;
+  background-size: calc(100% - 8px) 18px;
+}
+.rules .fault {
+  color: var(--bad);
+}
+.maker dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0 16px;
+  margin: 10px 0 0;
+}
+.maker dt i {
+  margin-left: 10px;
+}
+.maker dd {
+  margin: 0;
+  text-align: right;
+  white-space: pre;
+}
+
+/* On the way in the words come once the picture has. */
+.arriving :is(.head, .words, .dial, .corner) {
+  opacity: var(--come, 0);
+}
+
+@media (min-width: 720px) {
+  .head h1 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Where the screen is wide the words stand beside the picture. */
+@media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
+  .asset {
+    grid-template: auto minmax(0, 1fr) auto / minmax(240px, 340px) minmax(0, 1fr);
+    column-gap: 40px;
+  }
+  .asset .room {
+    grid-area: 1 / 2 / 4 / 3;
+    margin: clamp(8px, 3vh, 32px) 0;
+  }
+  .notes {
+    right: auto;
+    width: calc(var(--gut) + 400px);
+    max-height: 70%;
+  }
+  .maker {
+    grid-area: auto;
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: var(--foot);
+    width: 320px;
+    max-height: none;
+    margin: 0;
+    padding-top: 48px;
+    border-top: 0;
+    border-left: 1px solid var(--rule);
+  }
+  .asset:has(.maker:not([hidden])) {
+    padding-right: 344px;
+  }
+  .asset:has(.maker:not([hidden])) .words {
+    display: flex;
+  }
+  .corner {
+    z-index: 1;
+  }
+  .named,
+  .invitations {
+    display: block;
+  }
+  .words {
+    height: auto;
+  }
+}
