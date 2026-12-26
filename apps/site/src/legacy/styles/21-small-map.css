@@ -1,0 +1,15 @@
+/* ---------- the small map on a page: the front page over the map ---------- */
+/* at the head of a narrow page the two stand side by side, with their caption running under both; in the rail one is over the other */
+.minimap { position: relative; flex: 0 1 auto; display: flex; align-items: flex-start; gap: 20px; padding-bottom: 26px; --mm-h: 96px; }
+.mm-world { display: block; flex: none; width: 84px; margin-top: 2px; }
+.mm-zoom { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.mm-zoom path { fill: none; stroke: var(--rule-2); stroke-width: 0.9; }
+.minimap .locator.main { width: 168px; }
+.minimap .locator.main > svg { width: min(100%, calc(var(--mm-h) * var(--ar, 1.9))); margin-left: auto; }
+.minimap .lc-cap { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
+@media (max-width: 374px) { .minimap { gap: 14px; } .mm-world { width: 66px; margin-top: 12px; } .minimap .locator.main { width: 136px; } .l-top .l-glyph { width: 50px; height: 50px; } }
+@media (min-width: 600px) { .minimap { gap: 30px; --mm-h: 120px; } .mm-world { width: 108px; } .minimap .locator.main { width: 240px; } }
+.l-pl { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+a.l-plate { text-decoration: none; }
+a.l-plate:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+

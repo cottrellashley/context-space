@@ -1,0 +1,12 @@
+/* ---------- home: contents ---------- */
+.parts { display: grid; gap: 30px 44px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+.part h3 { display: flex; gap: 0.6em; align-items: baseline; margin: 0; font: 400 1.0625rem/1.25 var(--f-caps); letter-spacing: 0.06em; border-bottom: 1px solid var(--ink); padding-bottom: 7px; }
+.part h3 i { margin-left: auto; font: italic 400 var(--t-sm)/1.2 var(--f-ui); letter-spacing: 0; color: var(--muted); text-align: right; }
+.part ol { list-style: none; margin: 0; padding: 0; }
+.part li a { display: grid; grid-template-columns: 1.7em minmax(0, 1fr); align-items: baseline; padding: 9px 0 10px; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.part li .mk { align-self: start; margin-top: 0.42em; }
+.part li .t { font: 400 1.125rem/1.25 var(--f-body); }
+.part li a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-2); }
+.part li small { display: block; grid-column: 2; font: 400 var(--t-sm)/1.42 var(--f-ui); color: var(--ink-2); margin-top: 2px; }
+@media (max-width: 560px) { .part li small { display: none; } }
+

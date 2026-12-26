@@ -1,0 +1,8 @@
+/* Theory Space. Two surfaces: paper (a typeset monograph) and blackboard (slate and chalk).
+   Type: Latin Modern throughout, the face of the equations; display, text and small optical cuts.
+   Layout: a left-aligned book page; figures break out to the full width; no cards. */
+/*@tokens*/
+
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

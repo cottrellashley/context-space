@@ -1,0 +1,22 @@
+/* ---------- page frames ---------- */
+.page { display: block; min-height: 70vh; padding: 0 var(--gut-r) 96px var(--gut); max-width: 96rem; margin: 0 auto; outline: none; }
+.colophon { max-width: 96rem; margin: 0 auto; padding: 22px var(--gut-r) 56px var(--gut); border-top: 1px solid var(--rule); font: 400 var(--t-sm)/1.55 var(--f-ui); color: var(--muted); }
+.colophon p { margin: 0 0 0.5em; max-width: 46rem; }
+.colophon kbd { color: var(--ink-2); }
+.boot { padding: 18vh 0 0; font: italic 400 var(--t-lede)/1.4 var(--f-body); color: var(--muted); }
+.fail { max-width: var(--measure); padding: 12vh 0 0; }
+.fail h1 { font: 400 var(--t-h2)/1.15 var(--f-display); margin: 0 0 0.4em; }
+.fail p { margin: 0 0 1em; }
+
+/* section heads shared by the home, library and books pages */
+.sec-h { font: 400 var(--t-h2)/1.12 var(--f-display); margin: 0 0 0.3em; letter-spacing: -0.005em; }
+.sec-note { margin: 0 0 1.1em; max-width: var(--measure); color: var(--ink-2); font: 400 var(--t-sm)/1.5 var(--f-ui); }
+.rule-top { border-top: 1px solid var(--rule); padding-top: 26px; margin-top: 44px; }
+
+/* how far the reader has gone, in words */
+.now-stat { font: 400 var(--t-sm)/1.4 var(--f-ui); color: var(--muted); }
+.idea-list { display: inline; }
+.idea-list a { text-decoration: none; }
+.idea-list a:hover .il { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-2); }
+.idea-list .mk { margin-right: 0.32em; }
+

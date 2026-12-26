@@ -1,0 +1,63 @@
+/* Theory Space
+   A physicist's two working surfaces. Paper: a typeset monograph in Latin Modern, the face of the
+   equations, with live figures printed in the same type. Blackboard: slate and chalk.
+   Layout: a left-aligned book page (text column, outer margin for the outline) with figures that
+   break out to the full width. Nothing sits in a card; structure comes from numbers, margins and rules.
+   Colour is data: black type; colour only in figures, in the knobs you can turn (blue),
+   and in your own marks (highlighter on paper, yellow chalk on slate).
+   The colour tokens for both surfaces are generated above this file by the build. */
+
+:root {
+  --f-body: "TS Roman", "Latin Modern Roman", "CMU Serif", Georgia, "Times New Roman", serif;
+  --f-ui: "TS Small", "TS Roman", "Latin Modern Roman", Georgia, "Times New Roman", serif;
+  --f-display: "TS Display", "TS Roman", "Latin Modern Roman", Georgia, serif;
+  --f-caps: "TS Caps", "TS Small", Georgia, serif;
+  --f-mono: "TS Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  --t-xs: 0.8125rem;      /* 13px  small cut: key, ticks of the interface */
+  --t-sm: 0.9375rem;      /* 15px  small cut: captions, controls, lists */
+  --t-ui: 1rem;           /* 16px  small cut: buttons, navigation */
+  --t-body: 1.125rem;     /* 18px on a phone, 19px from 720px */
+  --t-lede: 1.3125rem;
+  --t-h3: 1.25rem;
+  --t-h2: 1.625rem;
+  --t-h1: clamp(2.5rem, 1.5rem + 4.6vw, 4.25rem);
+  --measure: 33em;        /* about 70 characters of Latin Modern */
+  --gut: max(20px, env(safe-area-inset-left, 0px));
+  --gut-r: max(20px, env(safe-area-inset-right, 0px));
+  --bar-h: 52px;
+  --rail: 0px;            /* width of the outline rail; set from 1180px */
+  --wide: 62rem;          /* figures: text column plus the outer margin */
+}
+@media (min-width: 720px) { :root { --t-body: 1.1875rem; --t-lede: 1.4375rem; --t-h2: 1.875rem; --gut: max(32px, env(safe-area-inset-left, 0px)); --gut-r: max(32px, env(safe-area-inset-right, 0px)); } }
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-padding-top: calc(var(--bar-h) + 20px); }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 400 var(--t-body)/1.5 var(--f-body);
+  font-kerning: normal; font-feature-settings: "kern", "liga"; text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden; overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; }
+[hidden] { display: none !important; }
+::selection { background: var(--sel); color: var(--sel-ink); }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 0.055em; text-underline-offset: 0.2em; text-decoration-color: var(--rule-2); }
+a:hover { text-decoration-color: currentColor; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1, h2, h3 { text-wrap: balance; font-weight: 400; }
+p { text-wrap: pretty; }
+kbd { font: 400 0.8em/1 var(--f-mono); border: 1px solid var(--rule-2); border-bottom-width: 2px; border-radius: 3px; padding: 0.12em 0.36em; }
+.nowrap { white-space: nowrap; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.caps { font-family: var(--f-caps); letter-spacing: 0.045em; font-feature-settings: "kern"; }
+.ui { font-family: var(--f-ui); }
+
+/* The reader's mark: a pass of highlighter on paper, an underline of yellow chalk on slate. */
+.hl, .nav a[aria-current="page"], .toc a[aria-current="true"] .tt {
+  background-image: linear-gradient(to top, var(--hi) 0, var(--hi) var(--hl-size), transparent var(--hl-size));
+  background-repeat: no-repeat; color: var(--hl-ink);
+}
+

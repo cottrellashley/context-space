@@ -1,0 +1,11 @@
+/* pictograms: lines keep their weight at every size; dots grow with the drawing */
+.glyph { display: block; overflow: visible; }
+.glyph g { stroke-width: 1.3px; }
+.glyph path, .glyph circle, .glyph rect { vector-effect: non-scaling-stroke; }
+.l-glyph g { stroke-width: 1.7px; }
+sub { font-size: 0.72em; line-height: 0; vertical-align: -0.22em; }
+
+/* state marks: shape first, never colour alone */
+.mk { width: 0.86em; height: 0.86em; flex: none; overflow: visible; vertical-align: -0.06em; }
+.mk * { vector-effect: non-scaling-stroke; }
+

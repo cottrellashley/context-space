@@ -1,0 +1,39 @@
+/* ---------- the locator: the plate in miniature, with one idea marked ---------- */
+.locator { display: block; padding: 0; border: 0; background: none; color: inherit; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.locator > svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lc-e { fill: none; stroke: var(--rule-2); stroke-width: 0.75px; vector-effect: non-scaling-stroke; }
+.lc-e.own { stroke: var(--ink-2); stroke-width: 0.9px; }
+.lc-e.hot { stroke: var(--ink); stroke-width: 1.6px; }
+.lc-h { fill: var(--ink); }
+.lc-n { fill: var(--paper); stroke: var(--rule-2); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.lc-n.got { fill: var(--rule-2); }
+.lc-n.own { stroke: var(--ink-2); }
+.lc-n.own.got { fill: var(--ink-2); }
+.lc-n.near, .lc-n.next { stroke: var(--ink); stroke-width: 1.3px; }
+.lc-n.near.got, .lc-n.next.got { fill: var(--ink); }
+.lc-n.here { fill: var(--hl-num); stroke: none; }
+.lc-halo { fill: var(--hi); fill-opacity: var(--here-op); stroke: var(--here-ring); stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.lc-ring { fill: none; stroke: var(--hl-num); }
+.lc-go { fill: none; stroke: var(--hl-num); stroke-linecap: round; }
+.lc-cap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 14px; margin-top: 6px; font: italic 400 var(--t-xs)/1.5 var(--f-ui); color: var(--muted); }
+.lc-key { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.lc-keymark { width: 15px; height: 15px; flex: none; overflow: visible; }
+.lc-open { font-style: normal; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); white-space: nowrap; }
+.locator:hover .lc-open { text-decoration-color: currentColor; }
+
+/* the chosen route, written out under the plate */
+.route { display: grid; gap: 6px 36px; grid-template-columns: minmax(0, 1fr); margin: 22px 0 0; max-width: 72rem; }
+@media (min-width: 900px) { .route { grid-template-columns: minmax(0, 22rem) minmax(0, 1fr); } }
+.route h3 { font: 400 1.5rem/1.15 var(--f-display); margin: 0 0 0.25em; }
+.route-blurb { margin: 0 0 0.9em; color: var(--ink-2); font: 400 var(--t-ui)/1.5 var(--f-ui); }
+.route-act { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; }
+.route-act span { font: italic 400 var(--t-sm)/1.3 var(--f-ui); color: var(--muted); }
+.route-stops { list-style: none; margin: 0; padding: 0; font: 400 var(--t-ui)/1.3 var(--f-ui); columns: 2; column-gap: 28px; counter-reset: stop; }
+@media (min-width: 1100px) { .route-stops { columns: 3; } }
+@media (max-width: 460px) { .route-stops { columns: 1; } }
+.route-stops li { break-inside: avoid; counter-increment: stop; }
+.route-stops a { display: grid; grid-template-columns: 1.6em 1.25em minmax(0, 1fr); align-items: baseline; padding: 6px 0; text-decoration: none; border-bottom: 1px solid var(--rule); }
+.route-stops a::before { content: counter(stop); color: var(--muted); font-variant-numeric: tabular-nums; }
+.route-stops a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-2); }
+.route-stops .mk { align-self: center; }
+

@@ -1,0 +1,88 @@
+/* ---------- a map of ideas (called a plate in the code) ---------- */
+.legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin: 0; padding: 0; list-style: none; font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--ink-2); }
+.legend li { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
+.routes-pick { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; margin: 14px 0 12px; padding: 0; list-style: none; font: 400 var(--t-ui)/1.3 var(--f-ui); }
+.routes-pick b { font-weight: 400; font-style: italic; color: var(--muted); }
+.routes-pick button { background-color: transparent; border: 0; padding: 7px 0; min-height: 36px; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.24em; text-decoration-color: var(--rule-2); background-position: 0 calc(100% - 6px); background-size: 100% 58%; }
+.routes-pick button:hover { text-decoration-color: currentColor; }
+.routes-pick button[aria-pressed="true"] { text-decoration: none; }
+.plate {
+  position: relative; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut)); border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink);
+  overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; scrollbar-width: thin; overscroll-behavior-x: contain;
+}
+.plate svg { display: block; height: auto; width: 100%; min-width: 1180px; max-width: none; font-family: var(--f-ui); -webkit-tap-highlight-color: transparent; }
+@media (min-width: 1500px) { .plate { margin-left: 0; margin-right: 0; } }
+.plate .stream { fill: none; stroke: var(--stream); stroke-width: 1; stroke-linecap: round; }
+.plate .stream-head { fill: var(--stream); stroke: none; }
+.plate .edge { fill: none; stroke: var(--ink-2); stroke-width: 1.15; }
+.plate .edge-head { fill: var(--ink-2); stroke: none; }
+.plate .edge.dim, .plate .edge-head.dim { opacity: 0.18; }
+.plate .edge.hot { stroke: var(--ink); stroke-width: 2; }
+.plate .edge-head.hot { fill: var(--ink); }
+.plate .part-name { font: 400 15px/1 var(--f-caps); letter-spacing: 0.07em; fill: var(--ink); }
+.plate .part-blurb { font: italic 400 13.5px/1 var(--f-ui); fill: var(--muted); }
+.plate .halo { stroke: var(--paper); stroke-width: 5px; stroke-linejoin: round; paint-order: stroke; }
+.plate .route-line { fill: none; stroke: var(--route-ink); stroke-width: 1.1; stroke-dasharray: 1.5 5; stroke-linecap: round; stroke-linejoin: round; }
+.plate .route-stop { fill: var(--hi); opacity: var(--ready-op); }
+.plate .route-n { font: italic 400 13px/1 var(--f-ui); fill: var(--hl-num); }
+.plate .routed .node:not(.on-route) { opacity: 0.34; }
+.plate .routed .node.next .ready { opacity: 0; }
+.plate .routed .edge, .plate .routed .edge-head { opacity: 0.3; }
+.plate .node { cursor: pointer; outline: none; }
+.plate .node .disc { fill: var(--paper); stroke: var(--ink-2); stroke-width: 1; }
+.plate .node .ring-w { fill: none; stroke: var(--ink); stroke-width: 1.7; display: none; }
+.plate .node .gl { color: var(--ink); }
+.plate .node .lab { font: 400 14px/1 var(--f-ui); fill: var(--ink); }
+.plate .node.new .gl { opacity: 0.82; }
+.plate .node.seen .disc { stroke: var(--ink); stroke-width: 1.9; }
+.plate .node.shaky .disc { stroke: none; }
+.plate .node.shaky .ring-w { display: inline; }
+.plate .node.got .disc { fill: var(--ink); stroke: var(--ink); }
+.plate .node.got .gl { color: var(--paper); }
+.plate .node.planned .disc { stroke-dasharray: 2.5 3; stroke: var(--muted); }
+.plate .node.planned .gl, .plate .node.planned .lab { opacity: 0.55; }
+.plate .node .ready { fill: var(--hi); opacity: 0; }
+.plate .node.next .ready { opacity: var(--ready-op); }
+.plate .node:hover .disc, .plate .node:focus-visible .disc { stroke: var(--ink); stroke-width: 2.4; }
+.plate .node.got:hover .disc { stroke-width: 1; }
+.plate .node:focus-visible .lab { text-decoration: underline; }
+.plate .node.dim { opacity: 0.3; }
+.msheet-plates .fig-n { font: 400 1.0625rem/1.2 var(--f-caps); letter-spacing: 0.05em; color: var(--muted); }
+/* a link to another plate: its numeral beside the point */
+.plate .port { font: italic 400 12px/1 var(--f-ui); fill: var(--ink-2); }
+.plate .port-tick { fill: none; stroke: var(--ink-2); stroke-width: 1; }
+.map-tip i { display: block; margin-top: 5px; opacity: 0.86; }
+/* where the reader is: a ring of highlighter round the point, and the words */
+.plate .here-halo { fill: var(--hi); fill-opacity: var(--here-op); stroke: var(--here-ring); stroke-width: 1.5; }
+.plate .here-lab { font: italic 400 14px/1 var(--f-ui); fill: var(--hl-num); }
+.plate .node.here .ready { opacity: 0; }
+.plate .routed .node.here { opacity: 1; }
+.plate .part-name.on { font-weight: 700; }
+/* the ground of one part, shaded */
+.terr { opacity: var(--terr-op); }
+.terr path { fill: none; stroke: var(--ink); stroke-linecap: round; stroke-linejoin: round; }
+.terr circle { fill: var(--ink); }
+/* a plate wider than its window carries a miniature that shows which window it is */
+.plate-wrap { position: relative; margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut)); }
+.plate-wrap > .plate { margin: 0; }
+@media (min-width: 1500px) { .plate-wrap { margin-left: 0; margin-right: 0; } }
+/* it sits in the top corner, above the highest point of the map, so it never lies over anything to pick */
+.plate-over { position: absolute; inset: 0; z-index: 2; display: none; flex-direction: column; justify-content: flex-start; align-items: flex-start; pointer-events: none; }
+.plate-wrap.panned .plate-over { display: flex; }
+.plate-nav { position: sticky; top: calc(var(--bar-h) + 8px); width: 124px; margin: 8px; padding: 6px 7px; background: var(--paper); border: 1px solid var(--ink); border-radius: 2px; pointer-events: auto; touch-action: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.plate-nav svg { display: block; width: 100%; height: auto; overflow: visible; }
+.lc-frame { fill: var(--ink); fill-opacity: 0.06; stroke: var(--ink); stroke-width: 1.25px; vector-effect: non-scaling-stroke; }
+.plate-jump { display: none; align-items: center; gap: 2px 4px; flex-wrap: wrap; margin: 8px 0 0; font: 400 var(--t-ui)/1 var(--f-ui); }
+.plate-jump span { font-style: italic; color: var(--muted); margin-right: 8px; }
+.plate-jump button { min-width: 40px; min-height: 40px; padding: 0 8px; background: none; border: 0; border-radius: 3px; color: var(--ink); font: 400 1.0625rem/1 var(--f-ui); }
+.plate-jump button:hover { background: var(--panel-2); }
+.plate-wrap.panned ~ .plate-jump { display: flex; }
+@media (max-width: 480px) { .plate-jump span { margin-right: 2px; } .plate-jump button { min-width: 34px; padding: 0 4px; } }
+.plate-cap { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; align-items: baseline; margin: 10px 0 0; font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--ink-2); }
+.plate-cap p { margin: 0; max-width: 44rem; }
+.plate-cap .fig-n { font-family: var(--f-caps); letter-spacing: 0.045em; color: var(--ink); margin-right: 0.5em; }
+.plate-pan { display: none; font-style: italic; color: var(--muted); }
+.plate-wrap.panned ~ .plate-cap .plate-pan { display: inline; }
+.map-tip { position: fixed; z-index: 70; pointer-events: none; max-width: 19rem; background: var(--ink); color: var(--paper); font: 400 var(--t-sm)/1.4 var(--f-ui); padding: 8px 11px 9px; border-radius: 3px; }
+.map-tip b { display: block; font: 400 1.0625rem/1.25 var(--f-body); margin-bottom: 2px; }
+

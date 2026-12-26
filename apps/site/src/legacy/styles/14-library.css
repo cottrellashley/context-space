@@ -1,0 +1,21 @@
+/* ---------- library ---------- */
+.page-head { padding: clamp(22px, 5vw, 56px) 0 6px; max-width: 46rem; }
+.page-head h1 { font: 400 var(--t-h1)/1 var(--f-display); margin: 0 0 0.3em -0.03em; letter-spacing: -0.018em; }
+.page-head p { font: italic 400 var(--t-lede)/1.4 var(--f-body); margin: 0; max-width: 31em; }
+.page-head p.plain { font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--muted); margin-top: 0.9em; }
+.lib-group { margin-top: 40px; }
+.lib-group > h2 { font: 400 var(--t-h2)/1.14 var(--f-display); margin: 0 0 0.2em; padding-top: 18px; border-top: 1.5px solid var(--ink); }
+.lib { display: grid; gap: 0 48px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 27rem), 1fr)); }
+.lib .item { padding: 18px 0 20px; border-bottom: 1px solid var(--rule); min-width: 0; font: 400 var(--t-ui)/1.5 var(--f-ui); }
+.lib .item h3 { margin: 0 0 2px; font: italic 400 1.3125rem/1.22 var(--f-body); }
+.lib .item .by { color: var(--ink-2); margin: 0 0 7px; }
+.lib .item p { margin: 0 0 7px; }
+.lib .item .for { font: 400 1.0625rem/1.45 var(--f-body); }
+.lib .item .meta { color: var(--ink-2); font-size: var(--t-sm); }
+.lib .item .meta .k { font-style: italic; color: var(--muted); margin-right: 0.4em; }
+.lib .item details { margin-top: 4px; }
+.lib .item details summary { cursor: pointer; font-size: var(--t-sm); color: var(--ink-2); padding: 5px 0; }
+.lib .item details ol { margin: 4px 0 0; padding-left: 0; list-style: none; font-size: var(--t-sm); line-height: 1.5; max-height: 19rem; overflow: auto; border-left: 2px solid var(--rule-2); padding-left: 1.05em; }
+.lib .item details li { display: flex; gap: 0.8em; justify-content: space-between; }
+.lib .item details li span { color: var(--muted); white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+

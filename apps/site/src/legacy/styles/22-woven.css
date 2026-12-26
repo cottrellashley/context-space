@@ -1,0 +1,27 @@
+/* ---------------- pages woven from the sources ---------------- */
+/* which sources a page is written from, and which a section follows */
+.prose > p.woven { font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--ink-2); margin: 0 0 1.7em; padding: 9px 0 10px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); text-wrap: pretty; }
+.prose p.src { font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--ink-2); margin: 1.15em 0 0; text-wrap: pretty; }
+.prose .lab { font-family: var(--f-caps); letter-spacing: 0.045em; color: var(--ink); margin-right: 0.5em; }
+/* numbered statements, set as a book sets them: a run-in head in small capitals, results in italic */
+.prose .stmt { margin: 1.35em 0; }
+.prose .stmt > :last-child { margin-bottom: 0; }
+.prose .stmt-h { font-family: var(--f-caps); font-style: normal; letter-spacing: 0.04em; margin-right: 0.35em; }
+.prose .stmt-n { font-family: var(--f-body); font-style: italic; letter-spacing: 0; }
+.prose .stmt.res > p, .prose .stmt.res > ul, .prose .stmt.res > ol { font-style: italic; }
+.prose .stmt.res em, .prose .stmt.res i { font-style: normal; }
+.prose .sref { white-space: nowrap; }
+/* a derivation in view: each step says what is done, then shows it */
+.prose ol.steps { list-style: none; padding-left: 0; margin: 1.1em 0 1.3em; counter-reset: step; }
+.prose ol.steps > li { counter-increment: step; position: relative; padding-left: 2em; margin: 0 0 0.85em; }
+.prose ol.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 1.25em; text-align: right; color: var(--muted); font-variant-numeric: lining-nums; }
+.prose ol.steps > li > :last-child { margin-bottom: 0; }
+.prose ol.steps > li > p { margin-bottom: 0.3em; }
+@media (max-width: 520px) { .prose ol.steps > li { padding-left: 1.55em; } .prose ol.steps > li::before { width: 1em; } }
+/* tables that gather: what the sources call each thing, and the page's results in one place */
+/* a formula's hidden text for screen readers is positioned absolutely; inside a table that scrolls sideways it must scroll with the table */
+.tablebox { position: relative; }
+.prose table.gather td:first-child, .prose table.gather th:first-child { white-space: nowrap; }
+.prose table.gather td .katex-display { margin: 0.2em 0; text-align: left; }
+.prose table.gather td .katex-display > .katex { text-align: left; }
+

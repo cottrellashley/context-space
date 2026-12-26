@@ -1,0 +1,170 @@
+/* The front page: a chart that fills the screen, drawn on canvas, with the words set round it.
+   This sits inside a shadow root. The site's colour tokens and typefaces come through; nothing else does.
+   drawing.js gives the sizes: --x where the chart begins, --w how wide it is, --top where the sheet on top begins, --foot how much is
+   left under the chart, --side the column of words beside it on a wide page, and --u the size of everything against a phone's or a desk's. */
+:host { display: block; color: var(--ink); font: 400 16px/1.4 var(--f-ui); }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); -webkit-tap-highlight-color: transparent; }
+a:hover { text-decoration-color: currentColor; }
+p, ul { margin: 0; padding: 0; list-style: none; }
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+
+.space { position: relative; width: 100%; height: calc(100vh - var(--bar-h, 52px) - 1px); height: calc(100dvh - var(--bar-h, 52px) - 1px); min-height: 520px; overflow: hidden; background: var(--paper); }
+.stage { position: absolute; inset: 0; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.fore { pointer-events: none; }
+.held .stage { cursor: grabbing; }
+
+/* the sheets and the names are drawn, so what the keyboard takes hold of has no face, only a ring when it is reached */
+.when, .names button { position: absolute; pointer-events: none; }
+.names button { color: transparent; font-size: 1px; overflow: hidden; }
+.names button:focus-visible { outline-offset: 0; }
+
+/* the page of a field: its figures are drawn on the canvas, over the places kept for them here */
+.field { position: absolute; display: flex; padding: 0 calc(var(--u) * 12px); gap: calc(var(--u) * 10px); pointer-events: none; }
+.field .col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+.field .em { display: inline-block; vertical-align: bottom; margin-right: calc(var(--u) * 8px); }
+.field ul { margin-top: 0.34em; font: 400 var(--type, 16px)/1.16 var(--f-ui); }
+.field li { padding: 0.2em 0; text-wrap: balance; opacity: 0; transform: translateY(6px); transition: opacity 0.16s ease-out, transform 0.16s ease-out; }
+.field li:has(small) { padding: 0.32em 0; }
+.field small { display: block; margin-top: 0.12em; font: italic 400 max(12.5px, 0.82em)/1.25 var(--f-ui); color: var(--ink-2); text-wrap: pretty; }
+.plain small { display: none; }
+.field a { pointer-events: none; padding: 0.18em 0; }
+.field.on li { opacity: 1; transform: none; transition: opacity 0.42s ease-out, transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1); transition-delay: calc(var(--i, 0) * 0.05s + var(--k, 0) * 0.045s); }
+.field.on a { pointer-events: auto; }
+.field li:nth-child(2) { --k: 1; } .field li:nth-child(3) { --k: 2; } .field li:nth-child(4) { --k: 3; } .field li:nth-child(n+5) { --k: 4; }
+.space:not(.wide).in .play { display: none; }
+.wide .field:not(.cube) { justify-content: space-around; padding: 0 calc(var(--u) * 26px); gap: calc(var(--u) * 26px); }
+.wide .field .col { flex: 0 1 auto; justify-content: flex-start; max-width: 15em; min-width: min-content; }
+.wide .field.tight:not(.cube) { padding: 0 calc(var(--u) * 14px); gap: calc(var(--u) * 14px); }
+/* the cube of the laws: every corner is a theory, and opens its plate */
+.cube { display: block; padding: 0; font: 400 var(--type)/1.12 var(--f-ui); }
+.cube svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cube path { fill: none; stroke: var(--ink); stroke-width: 1.1; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.cube path.axis { stroke-width: 2; } .cube path.far { stroke: var(--rule-2); }
+.cube.on path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s 0.05s ease-out; } .cube.on path.k1 { transition-delay: 0.2s; } .cube.on path.k2 { transition-delay: 0.35s; }
+.corner, .way { position: absolute; width: 0; height: 0; white-space: nowrap; opacity: 0; }
+.cube.on .corner, .cube.on .way { opacity: 1; transition: opacity 0.4s 0.35s ease-out; }
+.corner { text-decoration-color: transparent; }
+.corner i { position: absolute; left: calc(-1 * var(--r)); top: calc(-1 * var(--r)); width: calc(2 * var(--r)); height: calc(2 * var(--r)); border: 1.4px solid var(--ink); border-radius: 50%; background: var(--paper); font: 400 0.8em/1 var(--f-ui); display: grid; place-items: center; }
+.corner i::after { content: ""; position: absolute; inset: -13px; }
+.corner:hover i, .corner.now i { background: var(--ink); } .corner.now em, .corner.near em { text-decoration-color: currentColor; text-decoration-thickness: 2px; }
+.corner.open i { border-style: dashed; left: calc(-1.6 * var(--r)); top: calc(-1.6 * var(--r)); width: calc(3.2 * var(--r)); height: calc(3.2 * var(--r)); } .corner.open:hover i { background: var(--paper); }
+.corner span { position: absolute; padding: 0.12em 0.2em; }
+.corner em { font-style: normal; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--rule-2); text-shadow: 0 0 2px var(--paper), 0 0 2px var(--paper), 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 5px var(--paper), 0 0 5px var(--paper); }
+.corner .have { -webkit-box-decoration-break: clone; box-decoration-break: clone; text-shadow: none; text-decoration-color: transparent; } .corner:has(.have) i { background: var(--hi); }
+.board .corner .have { text-decoration-color: var(--hi); }
+.br span { left: calc(var(--r) * 1.1); top: calc(var(--r) * 0.9); } .tl span { right: calc(var(--r) * 1.1); bottom: calc(var(--r) * 0.7); text-align: right; } .t span { left: 0; bottom: calc(var(--r) * 2.1); transform: translateX(-50%); text-align: center; } .t.open span { bottom: calc(var(--r) * 2.7); }
+.way { font: italic 400 0.94em/1.2 var(--f-ui); color: var(--ink-2); } .way b { font: italic 400 1.35em/1 var(--f-body); color: var(--ink); }
+.way { width: max-content; height: auto; } .way0 { transform: translate(-50%, 0.35em); } .way1 { transform: translate(calc(-100% - 0.6em), -50%); text-align: right; } .way1 b { display: block; } .way2 { transform: translate(0.75em, 0.1em); }
+/* a plate that has pages to read here carries the reader's mark */
+.have { background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 72% / 100% 0.5em; text-decoration-color: transparent; }
+.board .have { color: var(--hi); background: none; text-decoration-color: var(--hi); text-decoration-thickness: 2px; }
+
+/* the words under the chart */
+.words { position: absolute; left: var(--x); right: calc(var(--u) * 44px); bottom: max(calc(var(--u) * 11px), env(safe-area-inset-bottom, 0px)); font: 400 clamp(14px, calc(var(--u) * 15.5px), 24px)/1.36 var(--f-ui); color: var(--ink-2); }
+.words p { text-wrap: pretty; }
+.words .lead { color: var(--ink-2); }
+.onward a { color: var(--ink); }
+.say button { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); white-space: nowrap; color: var(--ink); }
+.say a { white-space: nowrap; color: var(--ink); }
+/* new words come in softly. It is done with their colour, because opacity gives them a layer of their own, and that made Safari's engine a
+   third slower while the chart was moving */
+.say > *, .say span a { animation: said 0.4s ease-out; } @keyframes said { from { color: transparent; text-decoration-color: transparent; } }
+.in .onward, .past .onward, .playing .onward { display: none; }
+.in .say span + a, .past .say button { display: table; margin-top: 0.1em; }
+/* while time runs there is no way back to touch, and its line is kept so that the words above it do not move */
+.space:not(.wide).playing .say { padding-bottom: 1.46em; }
+
+.play { position: absolute; left: max(12px, calc(var(--u) * 14px)); top: calc(var(--u) * 6px); height: 40px; padding: 0 8px 0 2px; display: flex; align-items: center; gap: 7px; font: 400 clamp(14px, calc(var(--u) * 15px), 23px)/1 var(--f-ui); }
+.play svg { width: 0.8em; height: 0.93em; overflow: visible; }
+.play path { fill: var(--hi); stroke: var(--ink); stroke-width: 1.2; stroke-linejoin: round; }
+.play .halt, .playing .play .go { display: none; } .playing .play .halt { display: inline; }
+.board .play path { fill: none; stroke: var(--hi); }
+.info { position: absolute; right: 6px; bottom: max(2px, calc(env(safe-area-inset-bottom, 0px) - 6px)); width: 44px; height: 44px; display: grid; place-items: center; }
+.info span { width: 23px; height: 23px; border: 1px solid currentColor; border-radius: 50%; display: grid; place-items: center; font: 400 14px/1 var(--f-ui); opacity: 0.62; }
+.info:hover span { opacity: 1; }
+
+/* A wide page has a leaf for them, which lies on the edges of the pile (leaf.js). What is under it shows on two sides of it, it is a few
+   sheets thick, and a line is pressed into it a little way in, as the edge of a copper plate is into the paper of a print */
+.lede { display: none; }
+.wide .words { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; left: 0; right: auto; bottom: 0; white-space: nowrap; } .wide .onward { display: none; }
+.wide .lede { display: block; position: absolute; left: calc(var(--end) + var(--u) * 20px); right: calc(var(--u) * 26px); top: calc(var(--u) * 21px); font: 400 clamp(18px, calc(var(--u) * 23.5px), 38px)/1.2 var(--f-display); text-wrap: balance; }
+.stand .lede { display: none; }
+.wide .play { left: calc(var(--u) * 26px); top: calc(var(--u) * 12px); font-size: clamp(14.5px, calc(var(--u) * 16.5px), 26px); }
+.wide .info { left: calc(var(--x) + var(--w) - 40px); right: auto; top: calc(var(--base) + var(--u) * 34px); bottom: auto; }
+.wide.in .play { display: none; }
+
+.leaf { position: absolute; z-index: 1; background: var(--paper); border: 0.8px solid var(--edge); font: 400 var(--lt)/1.36 var(--f-ui); color: var(--ink);
+  box-shadow: 1.4px 1.4px 0 -0.4px var(--paper), 1.4px 1.4px 0 0.3px var(--edge), 2.8px 2.8px 0 -0.4px var(--paper), 2.8px 2.8px 0 0.3px var(--edge), 3px 5px 7px rgba(16, 16, 28, 0.13), 10px 18px 38px rgba(16, 16, 28, 0.17), -3px 3px 12px rgba(16, 16, 28, 0.06);
+  opacity: 0; transform: translate(26px, -18px) rotate(1.1deg); visibility: hidden; }
+.down .leaf { opacity: 1; transform: none; visibility: visible; transition: opacity 0.28s ease-out, transform 0.62s cubic-bezier(0.2, 0.75, 0.2, 1); }
+.board .leaf { box-shadow: 1.4px 1.4px 0 -0.4px var(--paper), 1.4px 1.4px 0 0.3px var(--edge), 2.8px 2.8px 0 -0.4px var(--paper), 2.8px 2.8px 0 0.3px var(--edge), 4px 8px 14px rgba(0, 0, 0, 0.34), 12px 20px 44px rgba(0, 0, 0, 0.4); }
+.leaf::before { content: ""; position: absolute; inset: 0.45em; border: 1px solid var(--rule); pointer-events: none; }
+.leaf canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.leaf .lf { position: absolute; inset: 0; padding: 1.25em 1.45em 1.1em; display: flex; flex-direction: column; overflow: hidden; }
+.leaf .lf > div { display: contents; } .leaf .lf > div > * { flex: none; }
+/* the reader's marker is drawn along the line once the words are there */
+.leaf .lf :is(mark, .when-, .now a, .toc .on span, .have) { animation: marked 0.5s 0.2s cubic-bezier(0.3, 0.1, 0.2, 1) backwards; } @keyframes marked { from { background-size: 0 0.45em; } }
+.across .lf { display: grid; grid-template-columns: 1fr 1.2fr; grid-template-rows: 100%; column-gap: 2.6em; padding: 1.35em 1.6em 1.2em; } .across .lf > div { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; } .across .lf > div > h3:first-child { margin-top: 0.3em; } .across .lf > div { padding: 0 0.4em 0.6em; margin: 0 -0.4em -0.4em; } .leaf.across .at.big { min-height: 4em; }
+.leaf h2 { font: 400 2.05em/1.06 var(--f-display); margin: 0; text-wrap: balance; }
+.leaf h2 a { text-underline-offset: 0.16em; } .leaf .leads { cursor: pointer; }
+.leaf h3 { font: italic 400 1em/1.3 var(--f-ui); color: var(--ink-2); margin: 0.95em 0 0.28em; display: flex; justify-content: space-between; }
+.leaf .at.big { flex: 1 1 0; min-height: 5.6em; margin-bottom: 0.5em; display: flex; align-items: flex-end; justify-content: center; }
+.leaf .at.tail.big { min-height: 8em; margin: 1em 0 0; }
+.leaf .at.big span { font: italic 400 0.9em/1.2 var(--f-ui); color: var(--muted); }
+.leaf .at.small span { display: none; }
+.leaf .at.small { position: absolute; right: 1.3em; top: 1.2em; width: 5.4em; height: 5em; }
+.leaf .beside h2 { padding-right: 3.1em; min-height: 2.36em; }
+.leaf .say- { font-size: 1.62em; line-height: 1.16; }
+.leaf .beside .say- { padding-right: 3.9em; min-height: 3em; }
+.leaf .lead { font-style: italic; color: var(--ink-2); }
+.leaf .tell { margin-top: 0.42em; color: var(--ink-2); text-wrap: pretty; }
+.leaf .toc { margin: 0; padding: 0; list-style: none; }
+.leaf .toc li { position: relative; display: flex; align-items: baseline; padding: 0.17em 0; } .leaf .toc a::after { content: ""; position: absolute; inset: 0; }
+.leaf .toc a { flex: none; max-width: 88%; text-decoration: none; padding: 0.06em 0.14em; margin: 0 -0.14em; }
+.leaf .toc i { flex: 1; height: 0; margin: 0 0.45em; border-bottom: 1.4px dotted var(--rule-2); } .leaf .toc b { font-weight: 400; color: var(--ink-2); }
+@media (pointer: coarse) { .leaf .toc li { padding: 0.27em 0; } }
+.leaf dl { margin: 0.8em 0 0; } .leaf dl div { display: flex; gap: 0.6em; padding: 0.08em 0; align-items: baseline; }
+.leaf dt { font: 400 1.16em/1.2 var(--f-display); flex: none; } .leaf dd { margin: 0; font-style: italic; color: var(--ink-2); }
+.leaf .run a, .leaf .order a, .leaf .first a { text-decoration-color: var(--rule); } .leaf .run a:hover, .leaf .order a:hover, .leaf .first a:hover { text-decoration-color: currentColor; }
+.leaf .here { margin-top: 0.7em; } .leaf .now, .leaf .stat { color: var(--ink-2); } .leaf .now b { font-weight: 400; color: var(--ink); } .leaf .now b a { text-decoration-color: transparent; }
+.leaf li, .leaf li p, .leaf .run { text-wrap: pretty; } .leaf .run { line-height: 1.5; } .leaf .caps { font: 400 1.06em/1.3 var(--f-caps); }
+.leaf mark { color: inherit; background: none; padding: 0 0.12em; margin: 0 -0.12em; } .leaf mark a { text-decoration-color: transparent; }
+.leaf .when- { font: 400 1.36em/1.2 var(--f-display); align-self: flex-start; padding: 0 0.14em; margin: 0 -0.14em 0.1em; }
+/* all of time on one line. The mark goes along it from the age that was here before */
+.leaf .whole { margin-top: 1.15em; } .leaf .whole div { position: relative; height: 0.7em; border-bottom: 1.2px solid var(--ink); margin: 0 0.1em; } .leaf .whole i { position: absolute; bottom: 0; width: 0; height: 0.5em; margin-left: -0.5px; border-left: 1px solid var(--ink); }
+.leaf .whole b { position: absolute; bottom: -0.36em; width: 0.62em; height: 0.62em; margin-left: -0.31em; border: 1.2px solid var(--ink); border-radius: 50%; background: var(--hi); animation: along 0.9s cubic-bezier(0.3, 0.1, 0.2, 1); } @keyframes along { from { left: var(--from); } }
+.leaf .whole p { display: flex; justify-content: space-between; margin-top: 0.45em; font: italic 400 0.9em/1.2 var(--f-ui); color: var(--ink-2); }
+/* the reader's marker, and what it is on a blackboard */
+.leaf mark, .leaf .when-, .leaf .now b a, .leaf .toc .on span, .leaf .toc a:hover span, .leaf .toc a:focus-visible span { background: linear-gradient(var(--hi), var(--hi)) no-repeat 0 76% / 100% 0.45em; }
+.board .leaf mark a, .board .leaf .when-, .board .leaf .now b a, .board .leaf .toc .on span, .board .leaf .toc a:hover span, .board .leaf .toc a:focus-visible span { color: var(--hi); text-decoration: underline 2px var(--hi); text-underline-offset: 0.2em; }
+.board .leaf mark, .board .leaf .when-, .board .leaf .now b a, .board .leaf .toc .on span, .board .leaf .toc a:hover span, .board .leaf .toc a:focus-visible span { background: none; }
+.leaf .order, .leaf .first, .leaf .mods, .leaf .read { margin: 0; padding: 0; list-style: none; }
+.leaf .order li, .leaf .first li { display: flex; gap: 0.7em; } .leaf .order li + li { margin-top: 0.22em; } .leaf .order i, .leaf .first i { flex: none; width: 2.2em; color: var(--muted); } .leaf .order i { width: 0.75em; } .leaf .order p { line-height: 1.42; }
+.leaf .first { margin-top: 0.4em; } .leaf .first li + li { margin-top: 0.14em; }
+.leaf .first em, .leaf .mods em { font-size: 0.95em; color: var(--ink-2); margin-left: 0.22em; }
+.leaf small { display: block; font: italic 400 0.9em/1.26 var(--f-ui); color: var(--ink-2); text-wrap: pretty; }
+.leaf .mods li { padding-left: 0.9em; text-indent: -0.9em; } .leaf .mods li + li { margin-top: 0.26em; } .leaf .read li + li { margin-top: 0.36em; }
+.leaf .foot { margin-top: auto; padding-top: 0.8em; display: flex; justify-content: space-between; gap: 1em; } .leaf .foot button, .leaf .foot a { padding: 0.5em 0; margin: -0.5em 0; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); }
+/* the plate that is on the leaf, on the page of its field, and those that have nothing to do with it */
+.field a { transition: color 0.18s ease-out; } .field a.now, .field a.near { text-decoration-color: currentColor; text-decoration-thickness: 2px; } .field a.off:not(.near) { color: var(--muted); text-decoration-color: var(--rule); }
+
+.about { position: absolute; inset: 0; background: var(--paper); overflow: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; z-index: 2; }
+.about-in { max-width: 37rem; padding: 14px max(20px, env(safe-area-inset-left, 0px)) 40px; font: 400 17px/1.5 var(--f-body); }
+.about h2 { font: 400 30px/1.1 var(--f-display); margin: 10px 0 14px; text-wrap: balance; }
+.about p { margin: 0 0 1em; text-wrap: pretty; }
+.about dl { margin: 0 0 1.1em; }
+.about dt { font: 400 22px/1.2 var(--f-display); margin-top: 0.7em; }
+.about dd { margin: 0.1em 0 0; text-wrap: pretty; }
+.space:not(.wide) .about .aside { display: none; }
+.about .fine { font: 400 15px/1.45 var(--f-ui); color: var(--ink-2); }
+.about .close { float: right; height: 44px; font: italic 400 16px/1 var(--f-ui); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+
+/* a phone on its side has little height, and the smallest phones little of either: the page is as tall as the chart needs, and scrolls */
+@media (max-width: 349px) { .space { min-height: 590px; } }
+@media (max-height: 560px), (max-width: 349px) and (max-height: 642px) { .stage { touch-action: pan-y; } }
+@media (prefers-reduced-motion: reduce) { .field li, .cube path, .corner, .way { transition: none !important; } .say > *, .say span a, .leaf .whole b, .leaf .lf :is(mark, .when-, .now a, .toc .on span, .have) { animation: none; } .field a { transition: none; } .down .leaf { transition: none; } }

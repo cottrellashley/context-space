@@ -1,0 +1,51 @@
+/* ---------- top bar ---------- */
+.skip { position: absolute; left: -999px; top: 6px; z-index: 60; background: var(--ink); color: var(--paper); padding: 8px 12px; font: 400 var(--t-sm)/1 var(--f-ui); }
+.skip:focus { left: 8px; }
+.bar { position: sticky; top: 0; z-index: 30; background: var(--paper); border-bottom: 1px solid var(--rule); }
+.bar-in { display: flex; align-items: center; gap: 4px; height: var(--bar-h); padding-left: var(--gut); padding-right: calc(var(--gut-r) - 10px); max-width: 96rem; margin: 0 auto; }
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; margin-right: 10px; flex: none; }
+.brand-mark { width: 26px; height: 26px; flex: none; }
+.brand-name { font: 400 1.0625rem/1 var(--f-caps); letter-spacing: 0.06em; white-space: nowrap; display: none; }
+@media (min-width: 620px) { .brand-name { display: inline; } .brand { margin-right: 22px; } }
+.nav { display: flex; align-items: center; gap: 2px; flex: none; }
+.nav a { font: 400 var(--t-ui)/1 var(--f-ui); text-decoration: none; padding: 10px 9px; white-space: nowrap; background-position: 0 calc(100% - 8px); background-size: 100% 60%; }
+.nav a:hover { text-decoration: underline; text-decoration-color: var(--rule-2); }
+/* "Map" carries the plate at the size of a word, with the reader's place marked on it */
+.nav a[data-nav="map"] { display: inline-flex; align-items: center; gap: 8px; padding-top: 6px; padding-bottom: 6px; }
+.nav a[data-nav="map"][aria-current="page"] { background-image: none; color: inherit; }
+.nav a[data-nav="map"][aria-current="page"] .nav-t { background-image: linear-gradient(to top, var(--hi) 0, var(--hi) var(--hl-size), transparent var(--hl-size)); background-repeat: no-repeat; background-position: 0 calc(100% - 1px); background-size: 100% 60%; color: var(--hl-ink); padding: 3px 5px; margin: -3px -5px; }
+.nav-map { display: block; flex: none; width: 40px; height: 21px; }
+.nav-map svg { display: block; width: 40px; height: 21px; overflow: visible; } .nav-map .mg { width: 23px; height: 25.3px; margin: -3px 0 -2px auto; }
+.nav-map .mg-speck, .nav-map .mg-mind, .nav-map .mg-sheet.fine { display: none; } .nav-map .mg-sheet, .nav-map .mg-page { stroke: var(--ink-2); } .nav-map .mg-axis { stroke-width: 1.3px; }
+/* the page being read, named in the bar once its title has scrolled away; it opens the map */
+.bar-here { flex: 1 1 0; min-width: 0; height: 44px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 1px; background: none; border: 0; border-radius: 3px; font: italic 400 var(--t-sm)/1.2 var(--f-ui); color: var(--muted); padding: 0 12px; opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s 0.2s; }
+.here-t, .here-s { display: block; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.here-s { font: 400 var(--t-xs)/1.2 var(--f-ui); }
+.here-s:empty { display: none; }
+.here-s .katex { font-size: 1em; }
+@media (min-width: 1180px) { .here-s { display: none; } }
+.bar.scrolled .bar-here { opacity: 1; visibility: visible; transition: opacity 0.2s; }
+.bar-here:hover { color: var(--ink); }
+@media (max-width: 760px) {
+  /* on a phone the locator at the head of a page docks here once it has scrolled away, and the page's
+     title takes the place of the links */
+  .nav-map { display: none; }
+  .bar.scrolled.reading .nav-map { display: block; }
+  .bar.scrolled.reading .nav a:not([data-nav="map"]), .bar.scrolled.reading .nav-t { display: none; }
+  .bar.scrolled.reading .nav a[data-nav="map"] { padding-right: 4px; }
+  .bar-here { align-items: flex-start; padding: 0; }
+  .here-t { color: var(--ink-2); }
+  .bar.scrolled.reading .bar-here { padding: 0 6px 0 2px; }
+}
+.bar-btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; min-width: 40px; justify-content: center; padding: 0 10px; background: none; border: 0; border-radius: 3px; font: 400 var(--t-ui)/1 var(--f-ui); color: var(--ink); flex: none; }
+.bar-btn:hover { background: var(--panel-2); }
+.bar-btn svg { width: 19px; height: 19px; flex: none; }
+.bar-btn kbd, .bar-btn .bar-btn-t { display: none; }
+/* four sections in the bar: on a phone the gaps close up, and on the narrowest screens the mark gives way (Map leads to the same place) */
+@media (max-width: 479px) { .bar-in { gap: 2px; } .brand { margin-right: 4px; } .nav a { padding-left: 6px; padding-right: 6px; } .bar-btn { min-width: 36px; padding: 0 6px; } }
+@media (max-width: 374px) { .brand { display: none; } }
+@media (max-width: 359px) { .nav { gap: 0; } .nav a { padding-left: 2px; padding-right: 2px; font-size: 0.92em; } .bar-btn { min-width: 34px; padding: 0 5px; } }
+@media (min-width: 900px) { .bar-btn kbd, .bar-btn .bar-btn-t { display: inline; } .bar-btn .bar-btn-t { color: var(--muted); } }
+.bar-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; pointer-events: none; }
+.bar-progress i { display: block; height: 100%; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+

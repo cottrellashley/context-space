@@ -1,0 +1,49 @@
+/* ---------- the map, opened over a page ---------- */
+.msheet { position: fixed; inset: 0; z-index: 45; display: grid; place-items: center; padding: 14px; background: var(--scrim); }
+.msheet-box { max-width: 100%; max-height: 100%; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--ink); border-radius: 4px; box-shadow: var(--shadow); overflow: hidden; outline: none; }
+.msheet-head { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 26px; align-items: baseline; padding: 12px 20px 0; flex: none; }
+.msheet-head h2 { font: 400 1.5rem/1.15 var(--f-display); margin: 0; }
+.msheet-where { grid-column: 1; margin: 2px 0 0; font: 400 var(--t-sm)/1.45 var(--f-ui); color: var(--ink-2); }
+.msheet-where b { font-weight: 400; color: var(--ink); background-image: linear-gradient(to top, var(--hi) 0, var(--hi) var(--hl-size), transparent var(--hl-size)); background-repeat: no-repeat; -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.14em; margin: 0 -0.14em; }
+.msheet-x { grid-column: 3; grid-row: 1 / span 2; align-self: start; min-height: 40px; }
+.msheet .msheet-slot .plate svg { margin: 0 auto; }
+.msheet-slot { display: contents; }
+.msheet-plates { grid-column: 1 / -1; display: flex; gap: 0 26px; margin-top: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.msheet-plates::-webkit-scrollbar { display: none; }
+.msheet-plates button { flex: none; white-space: nowrap; }
+.msheet-plates button { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 3px 0; background: none; border: 0; color: var(--ink-2); font: 400 var(--t-ui)/1.2 var(--f-ui); }
+.msheet-plates svg { height: 28px; width: auto; max-width: none; flex: none; overflow: visible; }
+.msheet-plates button[aria-pressed="true"] { color: var(--ink); }
+.msheet-plates button[aria-pressed="true"] .msheet-pn { background-image: linear-gradient(to top, var(--hi) 0, var(--hi) var(--hl-size), transparent var(--hl-size)); background-repeat: no-repeat; color: var(--hl-ink); padding: 0 0.14em; margin: 0 -0.14em; }
+.msheet-plates button:not([aria-pressed="true"]) .msheet-pn { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); }
+.msheet .routes-pick { margin: 6px 20px 0; flex: none; }
+.msheet-route { margin: 0 20px 8px; font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--ink-2); flex: none; }
+.msheet-route:empty { margin-bottom: 4px; }
+.msheet-route b { font-weight: 400; color: var(--ink); }
+.msheet-route .link-btn { font-size: inherit; min-height: 0; padding: 0; }
+.msheet .plate-wrap { flex: 0 1 auto; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.msheet .plate { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
+.msheet-foot { display: flex; flex-wrap: wrap; gap: 4px 26px; align-items: center; justify-content: space-between; padding: 8px 20px 10px; flex: none; }
+.msheet-front { font: 400 var(--t-sm)/1.4 var(--f-ui); margin-left: auto; }
+@media (max-width: 1100px) {
+  /* no room for the whole map: the sheet takes the screen and the map slides sideways in it */
+  .msheet { padding: 0; }
+  .msheet-box { width: 100%; height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+  .msheet .plate-wrap { flex: 1 1 0; border-top: 1.5px solid var(--ink); border-bottom: 1px solid var(--ink); }
+  .msheet .plate { flex: 1 1 0; border: 0; display: grid; align-content: safe center; }
+}
+@media (max-width: 760px) {
+  .msheet-head { padding: 10px var(--gut-r) 0 var(--gut); }
+  .msheet-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .msheet-x { grid-column: 2; }
+  .msheet-plates { margin-top: 4px; gap: 0 20px; }
+  /* the routes in one line that slides sideways, so the map keeps the room */
+  .msheet .routes-pick { margin: 2px 0 0; padding: 0 var(--gut-r) 0 var(--gut); flex-wrap: nowrap; gap: 0 18px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .msheet .routes-pick::-webkit-scrollbar { display: none; }
+  .msheet .routes-pick li { flex: none; }
+  .msheet-route { margin: 0 var(--gut-r) 6px var(--gut); }
+  .msheet-foot { padding: 4px var(--gut-r) max(6px, env(safe-area-inset-bottom, 0px)) var(--gut); }
+  .msheet-foot .legend { display: none; }
+  .msheet-front { padding: 8px 0; }
+}
+

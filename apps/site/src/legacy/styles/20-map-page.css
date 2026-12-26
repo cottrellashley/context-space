@@ -1,0 +1,45 @@
+/* ---------- a map on a page of its own ---------- */
+.pl-head { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px 48px; align-items: end; }
+.pl-k { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9em; font: 400 var(--t-ui)/1.3 var(--f-ui) !important; margin: 0 0 0.7em !important; color: var(--muted); }
+.pl-k .fig-n { font-family: var(--f-caps); letter-spacing: 0.06em; color: var(--ink); }
+.pl-k a { color: var(--ink-2); }
+/* the front page in miniature, with this map's place marked: the way back up */
+.pl-world { display: block; text-decoration: none; }
+.pl-world svg { display: block; width: 100%; height: auto; overflow: visible; }
+.pl-world .lc-cap { display: block; margin-top: 7px; text-wrap: pretty; }
+.pl-world:hover .mg-axis, .mm-world:hover .mg-axis { stroke-width: 2.2px; }
+/* on a narrow page it sits small in the corner of the head, beside the plate's numeral */
+@media (max-width: 899px) {
+  .pl-world { position: absolute; right: 0; top: clamp(14px, 5vw - 6px, 40px); width: 96px; }
+  .pl-world .lc-cap { display: none; }
+  .pl-k, .pl-head h1 { padding-right: 112px; }
+}
+@media (min-width: 900px) { .pl-head { grid-template-columns: minmax(0, 1fr) 17rem; } .pl-world { margin: 0 0 8px; } .pl-world svg { width: 152px; } }
+.pl-body { margin-top: 22px; }
+.pl-sheet .legend { margin-top: 12px; }
+.pl-body .routes-pick { margin: 6px 0; }
+.pl-contents { margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--rule); }
+.pl-route:empty { display: none; }
+.pl-none { max-width: var(--measure); margin: 22px 0 0; color: var(--ink-2); }
+.plate-jump button { font-size: var(--t-ui); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); }
+.stop-pl { margin-left: 0.6em; font: 400 0.8125rem/1 var(--f-caps); letter-spacing: 0.04em; color: var(--muted); }
+/* a small plate beside its contents on a wide page */
+@media (min-width: 1180px) {
+  .pl-page.narrow .pl-body { display: grid; grid-template-columns: minmax(0, var(--plate-w, 760px)) minmax(18rem, 1fr); gap: 0 56px; align-items: start; }
+  .pl-page.narrow .pl-body .plate-wrap, .pl-page.narrow .pl-body .plate { margin-left: 0; margin-right: 0; }
+  .pl-page.narrow .pl-contents { margin-top: 0; padding-top: 0; border-top: 0; }
+  .pl-page.narrow .pl-contents .parts { grid-template-columns: minmax(0, 1fr); }
+}
+.tocome { list-style: none; margin: 0; padding: 0; columns: 22rem 3; column-gap: 44px; font: 400 var(--t-ui)/1.4 var(--f-ui); }
+.tocome li { break-inside: avoid; padding: 8px 0 9px; border-bottom: 1px solid var(--rule); }
+.tocome .t { display: block; }
+.tocome small { display: block; margin-top: 1px; font: 400 var(--t-sm)/1.45 var(--f-ui); color: var(--muted); }
+.tocome small a { color: inherit; text-decoration: none; }
+.tocome small a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; }
+.pl-near { margin: 0 0 18px; }
+.pl-link { text-decoration: none; white-space: nowrap; }
+.pl-link .fig-n { font-family: var(--f-caps); letter-spacing: 0.05em; color: var(--muted); margin-right: 0.45em; }
+.pl-link .t { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--rule-2); }
+.pl-link:hover .t { text-decoration-color: currentColor; }
+.pl-ends { max-width: 43rem; padding-top: 12px; border-top: 1px solid var(--rule); font: 400 var(--t-ui)/1.35 var(--f-ui); }
+

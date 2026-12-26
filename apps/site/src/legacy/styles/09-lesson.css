@@ -1,0 +1,94 @@
+/* ---------- lesson ---------- */
+.lesson { display: grid; grid-template-columns: minmax(0, 1fr); column-gap: 48px; align-items: start; }
+.lesson > * { min-width: 0; }
+.l-head { padding: clamp(22px, 5vw, 56px) 0 8px; max-width: 46rem; position: relative; }
+.l-where { display: flex; flex-wrap: wrap; gap: 0 0.75em; align-items: baseline; margin: 0 0 0.9em; font: 400 var(--t-ui)/1.3 var(--f-ui); color: var(--muted); }
+.l-part { font: inherit; font-family: var(--f-caps); letter-spacing: 0.06em; color: var(--ink); background: none; border: 0; padding: 0; text-align: left; }
+.l-part:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+/* the head of a page: its emblem, and beside it the page's place on the map */
+.l-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; margin: 0 0 10px; }
+.l-top .l-glyph { margin-bottom: 0; }
+.locator.main { flex: 0 1 auto; }
+/* at the head of a page the locator says where; where it stays in the margin it also shows the next stop */
+.locator.main .lc-ring, .locator.main .lc-go, .locator.main .lc-key.next { display: none; }
+.l-where .code { color: var(--ink); font-variant-numeric: lining-nums; }
+.l-glyph { width: clamp(66px, 12vw, 92px); height: clamp(66px, 12vw, 92px); margin: 0 0 10px -4px; color: var(--ink); display: block; }
+.l-head h1 { font: 400 var(--t-h1)/1 var(--f-display); margin: 0 0 0.28em -0.03em; letter-spacing: -0.018em; }
+.l-idea { font: italic 400 var(--t-lede)/1.4 var(--f-body); margin: 0 0 1.05em; max-width: 30em; }
+.l-links { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 1em; margin: 0; font: 400 var(--t-ui)/1.5 var(--f-ui); }
+.l-links dt { font-style: italic; color: var(--muted); }
+.l-links dd { margin: 0; }
+.l-links .sep { color: var(--muted); }
+.l-plate { margin-left: 0.7em; font: italic 400 var(--t-sm)/1.5 var(--f-ui); color: var(--muted); white-space: nowrap; }
+@media (max-width: 420px) { .l-plate { display: block; margin-left: 0; white-space: normal; } }
+.l-facts { margin: 0.9em 0 0; font: 400 var(--t-sm)/1.5 var(--f-ui); color: var(--muted); }
+
+/* the route as a line of stops: solid behind, dotted ahead, the present stop under the highlighter */
+.rline { margin: 1.15em 0 0; padding: 11px 0 0; border-top: 1px solid var(--rule); max-width: 43rem; font: 400 var(--t-ui)/1.35 var(--f-ui); }
+.rline-k { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 1em; margin: 0 0 3px; }
+.rline-k b { font-weight: 400; }
+.rline-k span { font-style: italic; color: var(--muted); font-size: var(--t-sm); white-space: nowrap; }
+.rline-stops { list-style: none; display: flex; margin: 0 -4px; padding: 0 4px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; }
+.rline-stops::-webkit-scrollbar { display: none; }
+.rline-stops li { flex: 1 0 24px; position: relative; display: flex; justify-content: center; min-width: 24px; }
+.rline-stops li::before { content: ""; position: absolute; top: 50%; right: 50%; width: 100%; border-top: 1.5px solid var(--ink); }
+.rline-stops li:first-child::before { display: none; }
+.rline-stops li.ahead::before { border-top: 1.5px dotted var(--ink-2); }
+.rline.compact .rline-stops li { flex-basis: 22px; min-width: 22px; }
+.rline-stops .stop { position: relative; display: grid; place-items: center; width: 24px; height: 34px; text-decoration: none; }
+.rline.compact .rline-stops .stop { width: 22px; }
+.rline-stops .stop::before { content: ""; position: absolute; left: 50%; top: 50%; width: 15px; height: 15px; margin: -7.5px 0 0 -7.5px; border-radius: 50%; background: var(--paper); }
+.rline-stops .here .stop::before { width: 25px; height: 25px; margin: -12.5px 0 0 -12.5px; background: color-mix(in srgb, var(--hi) calc(var(--here-op) * 100%), var(--paper)); box-shadow: 0 0 0 1px var(--here-ring); }
+.rline-stops .mk { position: relative; width: 12px; height: 12px; }
+.rline-stops .here .mk { color: var(--hl-num); }
+.rline-stops a.stop:hover .mk { transform: scale(1.25); }
+.rline-ends { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 20px; margin: 2px 0 0; }
+.rline-ends > * { display: block; min-width: 0; text-decoration: none; }
+.rline-ends small { display: block; font: italic 400 var(--t-sm)/1.3 var(--f-ui); color: var(--muted); }
+.rline-ends a span { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; text-decoration-color: var(--rule-2); }
+.rline-ends a:hover span { text-decoration-color: currentColor; }
+.rline-ends .next { text-align: right; }
+.rline-also { margin: 9px 0 0; font: 400 var(--t-sm)/1.55 var(--f-ui); color: var(--ink-2); }
+.in-btn { cursor: pointer; color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.22em; text-decoration-color: var(--rule-2); }
+.in-btn:hover { text-decoration-color: currentColor; }
+.rline-also .idea-list a, .rline-also a { white-space: normal; }
+.rline-also .mk { margin-right: 0.32em; }
+
+/* the outline: inline under the head on small screens, a rail in the outer margin on wide ones */
+.toc { margin: 22px 0 0; padding: 14px 0 4px; border-top: 1px solid var(--rule); max-width: var(--measure); font: 400 var(--t-ui)/1.3 var(--f-ui); }
+.toc-h { font: italic 400 var(--t-sm)/1.2 var(--f-ui); color: var(--muted); margin: 0 0 6px; }
+.toc ol { list-style: none; margin: 0; padding: 0; }
+@media (min-width: 600px) and (max-width: 1179px) { .toc ol { columns: 2; column-gap: 34px; } .toc li { break-inside: avoid; } }
+.toc li a { display: grid; grid-template-columns: 1.6em minmax(0, 1fr); padding: 5px 0; text-decoration: none; color: var(--ink-2); }
+.toc li a .n { color: var(--muted); font-variant-numeric: tabular-nums; }
+.toc li a:hover .t { text-decoration: underline; text-decoration-thickness: 1px; text-decoration-color: var(--rule-2); }
+.toc a[aria-current="true"] { color: var(--ink); }
+.toc a[aria-current="true"] .tt { -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 0.12em; margin: 0 -0.12em; }
+.toc a[aria-current="true"] .n { color: var(--ink); }
+.rail-loc:empty { display: none; }
+@media (min-width: 1180px) {
+  :root { --rail: 18rem; }
+  /* The outer margin: the page's place on the map, then its outline. Each holds its place while the text moves;
+     at the foot of a page the outline slides away under the map, which stays to the last line. */
+  .lesson { grid-template-columns: 15rem minmax(0, 1fr); column-gap: 3rem; padding-bottom: 96px; margin-bottom: -96px; }
+  .lesson > * { grid-column: 2; }
+  .lesson > .rail { grid-column: 1; grid-row: 1 / span 12; align-self: stretch; margin: calc(clamp(22px, 5vw, 56px) - 22px) 0 0; }
+  .rail-loc { position: sticky; top: var(--bar-h); z-index: 1; background: var(--paper); padding: 22px 0 16px; border-bottom: 1px solid var(--rule); }
+  .rail-loc::after { content: ""; position: absolute; left: 0; right: 0; top: calc(100% + 1px); height: 12px; background: linear-gradient(var(--paper), transparent); pointer-events: none; }
+  .rail .minimap { display: grid; width: 100%; justify-items: start; row-gap: 24px; padding-bottom: 0; --mm-h: 150px; }
+  .rail .mm-world { width: 124px; margin-top: 0; }
+  .rail .minimap .lc-cap { position: static; margin-top: 6px; }
+  .rail .minimap .locator.main > svg { margin-left: 0; }
+  .rail .locator.main { width: 100%; }
+  .rail .locator.main .lc-ring, .rail .locator.main .lc-go { display: inline; }
+  .rail .locator.main .lc-key.next { display: inline-flex; }
+  .rail .lc-cap { justify-content: flex-start; gap: 0 12px; }
+  .rail .lc-open { flex: 1 0 100%; margin-top: 2px; }
+  .rail .toc { position: sticky; top: calc(var(--bar-h) + var(--loc-h, 212px)); max-height: calc(100vh - var(--bar-h) - var(--loc-h, 212px) - 22px); overflow: auto; scrollbar-width: thin;
+    margin: 0; padding: 13px 0 0; border-top: 0; font-size: var(--t-sm); }
+  .toc li a { padding: 4px 0; grid-template-columns: 1.5em minmax(0, 1fr); }
+  /* the margin already carries the map: the foot of the page need not draw it again */
+  .locator.end { display: none; }
+  .onward .onward-grid { grid-template-columns: minmax(0, 1fr); }
+}
+

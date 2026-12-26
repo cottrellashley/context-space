@@ -1,0 +1,12 @@
+/* ---------- the front page in miniature ---------- */
+/* the same chart, small: scale across, complexity up, the sheets of time behind it, and one place marked */
+.mg { display: block; width: 100%; height: auto; overflow: visible; }
+.mg * { vector-effect: non-scaling-stroke; }
+.mg-sheet { fill: var(--paper); stroke: var(--rule-2); stroke-width: 0.6px; }
+.mg-page { fill: var(--paper); stroke: var(--rule-2); stroke-width: 0.8px; }
+.mg-axis { fill: none; stroke: var(--ink); stroke-width: 1.5px; stroke-linejoin: round; stroke-linecap: round; }
+.mg-mind { fill: var(--th-mind); fill-opacity: 0.6; stroke: var(--sx-mind-line); stroke-width: 0.6px; stroke-linejoin: round; }
+.mg-speck { fill: var(--ink); } .mg-speck.life { fill: color-mix(in srgb, var(--good) 72%, var(--th-life)); } .mg-speck.mind { fill: var(--sx-mind-line); } .mg-speck.maths { fill: var(--sx-math-line); }
+.mg .lc-halo { fill: var(--hi); fill-opacity: 1; stroke: #0e0e10; stroke-width: 1px; }
+.mg .lc-n.here { fill: #0e0e10; stroke: none; }
+
