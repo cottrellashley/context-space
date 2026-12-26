@@ -344,7 +344,8 @@ export function spansOf(id: StarId): readonly Span[] {
       from: L.end.at + L.end.first * 0.4,
       to: L.end.at - L.end.first,
       speed: L.end.first / 4,
-      haste: 1.8,
+      ease: 1.8,
+      after: 0.75,
     });
   return out;
 }
