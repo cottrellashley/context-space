@@ -1,6 +1,6 @@
 # The laws of the world
 
-These are the requirements for The Human Knowledge Project, written so that each one can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
+These are the requirements for The Human Knowledge Project: one real universe that can be travelled, with everything people know placed inside it. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
 
 This is a living document. [vision.md](vision.md) says what the platform is for and [plan.md](plan.md) says what is built when. Where either differs from this page, this page is newer.
 
@@ -14,26 +14,108 @@ This is a living document. [vision.md](vision.md) says what the platform is for 
 
 Every law has a number that never changes and is never used again. A law that is dropped moves to [Tried and dropped](#tried-and-dropped).
 
-In these laws, an **asset** is one thing or idea in the world, such as the Earth or a tangent vector. The **subject** is the asset that has the reader's attention now. A **story** is an ordered track of subjects through the world. The **field** is the flow of fine lines that fills the space.
+In these laws:
 
-The project has three connected spaces. The **map** is the view with the field, where things are placed by scale and complexity. The **open world** is the simulated universe that the map leads into, where things are where they really are. The **world of the mind** is a second simulated world, for what minds make. Laws that do not name one of these hold for all of them. The laws of the field are about the map.
+- A **record** is what the world knows about one thing: what kind it is, when and where it was, what it is linked to, and how that is known. A planet, an empire, a battle, a person and an idea are all records.
+- An **asset** is how a record looks and behaves. One asset can serve many records of the same kind.
+- A **lens** chooses which kinds of record are shown, such as civilisations, peoples or animals.
+- A **story** is a route through the records.
+- The **subject** is whatever has the reader's attention now.
+
+There is one body of records, and three ways to be among them. The **open world** is the real universe, where things are where and when they really were. The **map** is the smaller view on the front page, where the same things are placed by scale and complexity, on the **field**, the flow of fine lines that fills the space. The **world of the mind** is for what minds make. Laws that do not name one of these hold for all of them. The laws of the field are about the map.
 
 ## The laws that matter most
 
-1. There is one world, and everything in it is alive at once. (W1, W2)
-2. The world knows the state of everything in it and what the reader is doing. (W3, W4)
-3. A story chooses what gets attention. It never decides what exists. (S1, S2)
-4. The field belongs to the space, so its lines travel with the things in it. (F5)
-5. When something opens, space itself stretches around it. (F4)
-6. Connections are the way the field flows, not lines drawn between pairs. (F2)
-7. Assets are real three-dimensional things with physics of their own. (A1, A3)
-8. How they travel through the world is choreographed. (A4)
-9. Each new thing is born out of something that is already there. (S5)
-10. The world on the front page is the map to an open world that can be travelled. (O1, O3)
-11. The Earth is where the open world is richest. (O6)
-12. The mind has a world of its own, and the senses are the way between the two. (M1, M2)
-13. Every lesson has something real to experiment with. (L1)
-14. Every part has the same care, and feels made by the same hand. (Q1, Q2)
+1. There is one real universe, from the Big Bang to today, and everything known has its place in it. (K1, O16)
+2. Adding knowledge means adding data. The world shows it without being rebuilt. (K2)
+3. A life, a battle and an empire are all things that can be found, followed and travelled through. (K3, K4, K5)
+4. A person can always zoom in and out, from the whole universe to one real object. (O14)
+5. Coming closer brings out what matters there. (O15)
+6. Time moves at the speed that makes the change in view worth watching. (T6)
+7. A lens chooses what is shown. It never changes what happened. (V1, V2)
+8. It is a world to explore and not a sandbox for making things. (K6)
+9. Everything in it is alive at once, and knows the state of the world. (W1, W2, W3, W4)
+10. Assets are real three-dimensional things, and none gets less care than the others. (A1, A9)
+11. The front page is the map to this universe, and "Take me there" leads into it. (O1, O3)
+12. On the map, space itself moves and stretches with the things in it. (F4, F5)
+13. The mind has a world of its own, and the senses are the way between the two. (M1, M2)
+14. Every lesson has something real to experiment with. (L1)
+15. Every part feels made by the same hand. (Q1, Q2)
+
+## What the big picture changed
+
+The laws began with a map, and the open world was added to it. That is now the other way round. The universe with its records is the centre, and each other part is a way of seeing it or learning from it.
+
+| Part | How it fits |
+| --- | --- |
+| The map | A small view of the same records, placed by scale and complexity. It is for finding your way and for seeing everything at once. |
+| Stories | Routes through the records. The path of one life is a story that nobody has to write, because its record already holds it. |
+| Lessons | Where a record is explained. An idea's record leads to its lesson, and the lesson leads back to where the idea is at work or was found. |
+| The world of the mind | Where the ideas themselves are. Each idea is linked to the people, dates and places in the physical world that it passed through. |
+| Plates | Collections of ideas on one subject, with what leans on what. |
+
+| Earlier law or question | What happens to it |
+| --- | --- |
+| T6, time suits the subject | Now settled and much wider. Speed follows the depth, the date and the lens. |
+| S4, a story is data | A special case of K2. |
+| S9, a reader can follow a single thing | Now part of K5, and settled there. |
+| O9, the map and the open world share one state | Follows from K1. |
+| O10, full simulation runs only near the person | Rewritten. The records say what happened, and simulation only fills in the movement. |
+| I3, setting things going | In doubt, because the world is not a sandbox. See C22. |
+| C5, simulation against scrubbing through time | Much smaller, because the records decide the state at every date. |
+| C11, a living Earth is too much to build | Changed. Data gives breadth everywhere, and hand-made detail gives depth in chosen places. |
+| Questions 12, 19 and 26 | Answered. |
+
+## Records
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| K1 | There is one real universe underneath everything. Whatever existed or happened is a record in it, with a time, a place and links to other records. | Choose any record. The world can say when it was, where it was and what it is linked to. | Settled, C19 |
+| K2 | The world accepts new data. A new record appears at its own time and place, at the right size and linked to the others, with no change to the engine. | Add a person nobody prepared for, using only a data file. They are there on the right dates and in the right places. | Settled, C23 |
+| K3 | A record can move and change. A life is a path through space and time, and an empire is a shape that grows and shrinks. | Choose a date in the life. The world shows where the person was, or between which two known places. | Settled |
+| K4 | An event is a record too, and links everyone and everything that took part. | Go to a congress or a battle. Those who were there are there, and each leads to their own life. | Settled |
+| K5 | A person can travel along anything that has a path, and step across to whatever it met. | Follow one life from birth to death through its real places. At an event, leave with somebody else. | Settled |
+| K6 | It is a world to explore and not a sandbox. Nobody generates things in it or changes what happened. | Nothing a visitor does changes a record. | Settled, C22 |
+| K7 | Records come at every size: galaxies, continents, civilisations, peoples, battles, single people and animals. Each belongs to larger ones and holds smaller ones. | From one person, move out to their city, their nation and their age, and back. | Settled |
+| K8 | Every record says how sure it is. A date can be a day, a year or a range, and a place can be a house, a city or a guess. Where sources disagree, more than one answer is kept. | Compare a date known to the day with one known to the century. They look different. | Exploring |
+| K9 | Where nothing is known, the world says so and does not fill the gap. | Go somewhere with no evidence. It can be told apart from a place where nothing happened. | Exploring, C25 |
+| K10 | Each kind of record has a finished form of its own, so a new one looks right on the day it is added. Important ones can be given more. | Add ten people as data. All look like they belong, and none has the look of a placeholder. | Exploring, C23 |
+| K11 | A real person is shown only as the evidence allows. No words, faces or meetings are invented. | Every line spoken and every likeness has a source. | Exploring |
+
+Encyclopaedias keep knowledge as pages. Here each page has a real time and place, so a person can go there.
+
+### One life as a test
+
+Benjamin Franklin's life is the first test, because it crosses an ocean several times and meets many other records. These few facts were looked up on 26 December 2026.
+
+| When | Where | What | How exact |
+| --- | --- | --- | --- |
+| 17 January 1706 | Boston | [Born](https://benjaminfranklinhouse.org/?p=4838) | Day |
+| 1723 | Boston to Philadelphia | [Runs away to become a printer](https://benjaminfranklinhouse.org/?p=4838) | Year |
+| 1724 | London | [Goes to continue his training](https://benjaminfranklinhouse.org/?p=4838) | Year |
+| 19 June to 11 July 1754 | The court house, Albany | [The Albany Congress](https://founders.archives.gov/documents/Franklin/01-05-02-0096), with commissioners from seven colonies | Day and building |
+| 1757 to 1762, and 1764 to 1775 | London | [Agent for the Pennsylvania Assembly, and later for other colonies](https://benjaminfranklinhouse.org/?p=4838) | Year |
+| 21 December 1776 | Paris | [Arrives](https://www.ushistory.org/FRANKLIN/info/timeline2.htm) | Day |
+| 1785 | Philadelphia | [Returns from France](https://benjaminfranklinhouse.org/?p=4838) | Year |
+| 17 April 1790 | Philadelphia | [Dies](https://www.ushistory.org/FRANKLIN/info/timeline2.htm), aged 84 | Day |
+
+Even these eight rows show what the world needs:
+
+- **Some dates are exact and some are not**, inside one life (K8).
+- **The way between two places is mostly unknown.** The path can show that a journey was made. It cannot show a route unless there is a source for it (K9).
+- **An event is a crossroads.** At Albany a visitor can leave with [Thomas Hutchinson](https://founders.archives.gov/documents/Franklin/01-05-02-0096), who arrived last, on 21 June (K4, K5).
+- **Links bring in people whom history often leaves out.** Franklin arrived in London in 1757 with [two enslaved men](https://benjaminfranklinhouse.org/?p=4838). They are records too.
+
+## Lenses
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| V1 | A lens chooses which kinds of record are shown: civilisations, peoples, animals and so on. | At one place and date, change the lens. Different records come forward. | Settled |
+| V2 | A lens changes only what is shown. The place, the date and the facts stay the same. | Change the lens and change it back. Nothing has moved. | Exploring |
+| V3 | A lens also says what counts as important, and so what appears first and how fast time runs. | At one depth, the lens of animals and the lens of nations bring out different things at different speeds. | Exploring, C20 |
+| V4 | Adding a lens needs no new engine code. | Add one with a data file. | Exploring |
+
+A lens and a story do different jobs. A lens says what kinds of thing to look at, and a story says where to go next. They can be used together.
 
 ## The world
 
@@ -72,7 +154,9 @@ The project has three connected spaces. The **map** is the view with the field, 
 | T3 | Scrolling never freezes the world, and every scale tells its own part of the moment. | Scroll through the making of the Earth. At least one asset at a very different scale changes for a real reason. | Settled |
 | T4 | Change is continuous in both directions. | Scroll slowly forward and back through any change. No frame jumps. | Settled |
 | T5 | Things change at the pace they really did, for the scale of time being shown. | Compare any asset at five dates with its sources. | Settled |
-| T6 | Time runs at a speed that suits the subject. It slows for a collision told in hours and for a civilisation told in centuries. | Every phase of a story lasts long enough on the screen to be seen. | Exploring, C3 |
+| T6 | The speed of time follows what is in view. It runs on a logarithmic scale, so that the change worth seeing in that region can always be seen. | Watching the whole Earth from 3 billion years ago, the continents move visibly. From 12,000 years ago to today, nations rise and fall around the world. | Settled, C3, C20 |
+| T7 | The world shows how fast time is running, and a speed is never changed by a jump. | Zoom in from the Earth to a city. Someone watching can say how much time one step covers, and sees it shrink smoothly. | Exploring |
+| T8 | What changes too fast for the present speed is averaged. What changes too slowly stands still. | At the speed of moving continents, days and seasons do not flicker. | Exploring, C21 |
 
 ## Assets
 
@@ -119,7 +203,7 @@ The proposed set of five, still being explored:
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| O1 | There is an open world behind the map: a simulated universe that a person can move about in. The map is how they find their way around it. | Every place in the open world can be reached from the map. | Settled |
+| O1 | The open world is a real universe that a person can move about in. The map is how they quickly find any concept in it. | Find any concept on the map and select it. The universe goes to that place and time. | Settled, C12 |
 | O2 | The map keeps working as it does now. It is a full experience of its own and not only a menu. | Someone who never leaves the map can still follow every story. | Settled |
 | O3 | Opening an asset on the map offers "Take me there". | Choose any asset that has a place in the universe. One more action starts the journey to it. | Settled, C12 |
 | O4 | The journey moves smoothly through both time and scale until it arrives. | Travel from today's galaxy to the young Earth. The date and the scale both change smoothly all the way. | Settled |
@@ -128,10 +212,13 @@ The proposed set of five, still being explored:
 | O7 | The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest. | Add chemistry to one place without changing any other. | Settled |
 | O8 | A person can wander freely and is not kept on a path. | Leave a journey halfway and go somewhere else. | Settled |
 | O9 | The map and the open world share one state. | Change the date in one and look at the other. Both show the same moment, and the same asset in the same phase. | Exploring |
-| O10 | Full simulation runs only near the person. Everything further away runs in a simpler form that agrees with it. | Walk away from a place and come back. It is in the state it should be in by then. | Exploring, C5 |
+| O10 | The records say what happened, at every date. Simulation adds the movement in between, and full detail runs only near the person. | Leave a place and come back, or arrive from the past or the future. It is always in the state its records give. | Exploring, C5 |
 | O11 | Things have their true sizes and distances in the open world. | Compare any two with their sources. | Exploring, C10 |
 | O12 | The map stays in reach in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read, and the map is one action away. | Exploring |
 | O13 | The hand-over between the map and the open world has no cut and no loading screen, and a thing looks the same on both sides of it. | Film the hand-over. No single frame shows a different thing or an empty screen. | Exploring |
+| O14 | A person can zoom in and out at any time, from the whole universe down to one real object, and turn it to see it from any side. | Start at a galaxy and reach a single object on the Earth in one unbroken zoom. Then go back out. | Settled |
+| O15 | Coming closer brings out what is relevant there, in more and more detail. | Zoom in on a continent. States, then cities, then people and events come forward, and what no longer matters falls back. | Settled, C24 |
+| O16 | The universe runs from the Big Bang to today, and all of it can be visited. Stars, black holes and the making of the Solar System are things and events to handle and study, just like people and battles. | Go to the birth of a star and to a congress. Both can be turned, zoomed into, followed through time and read about in the same way. | Settled |
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
@@ -195,7 +282,7 @@ So a lesson can end by taking the person to where the idea is at work in the ope
 | --- | --- | --- | --- |
 | I1 | Everything the reader does gets an answer from the world. | Try a pointer, touch, hold, scroll, zoom and drag. Each has a visible answer from both an asset and the field. | Settled |
 | I2 | Any asset can be opened with a click or a tap. | Every asset on the screen responds, at any size. | Settled |
-| I3 | The reader can set something going, and real physics takes it from there. | Throw a rock near a planet. It orbits, escapes or crashes. | Exploring |
+| I3 | The reader can set something going, and real physics takes it from there. | Throw a rock near a planet. It orbits, escapes or crashes. | Exploring, C22 |
 | I4 | A person always knows where they are and how to get back. | Someone new, dropped anywhere in the world, gets home without help. | Settled |
 | I5 | A person who asks their device for less motion still gets the whole story. | With reduced motion on, every phase can be reached as a still picture. | Exploring |
 | I6 | Everything that can be touched is easy to touch, however small it is drawn. | Every target is at least 44 pixels across on a phone. | Exploring |
@@ -219,15 +306,15 @@ Each of these needs a decision or a working model before the rebuild.
 | --- | --- | --- |
 | C1 | The look is drawn, like an engraving, and that look was approved in the planets scene. But assets must also be real three-dimensional things, and stunning. An earlier rule also forbade shaded spheres. | Drop the old rule. Keep the drawn line and light it in true 3D, then judge it on a cell, a brain and a city, not only on planets. |
 | C2 | The front page's pile of ages was agreed as settled, and it was to take the S-curve of the expanding universe. A first version of that curve, as a slider, was rejected. The living world may leave no room for a pile. | Let the shape of time be the shape of the space itself. Show it in a preview before deciding whether the pile stays. |
-| C3 | There is one date for the whole world. But the stories of mind and civilisation fit in the last sliver of time. | Keep one date. Let the subject set how fast it runs. |
+| C3 | There is one date for the whole world. But the stories of mind and civilisation fit in the last sliver of time. | Keep one date. Let what is in view set how fast it runs (T6). |
 | C4 | Everything is alive at once. But the page must be readable at a glance, on a phone first. | Only the subject has full detail and words. The rest keep to their simplest true movement. Test how many a phone can hold. |
-| C5 | Simulated physics depends on what happened before. But the reader can scroll to any moment, from either side. | The date decides the phase and the main motion. Simulation adds life on top, and anything the reader threw in is let go when they leave that moment. |
+| C5 | Simulated physics depends on what happened before. But the reader can scroll to any moment, from either side. | The records decide the state and the main motion at every date. Simulation adds life on top, and never decides what happened. |
 | C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs to the mind. | Give mathematics its home in the world of the mind, where place comes from how ideas are related. On the map, let Mathematical Physics be where that world shows through at the foot of physics. |
 | C7 | A chosen path was to be lit in yellow. But yellow connection lines on the field were rejected as ugly and disconnected. | Let the field itself carry the path, by gathering and brightening along it. Keep yellow for words, if anywhere. |
 | C8 | Everything is to be rebuilt from the ground up. But saved progress, and every address that ever worked, was to keep working. | Rebuild the world and the engine. Carry over the lessons, the 116 plates, the researched data, the saved progress and the addresses. |
 | C9 | The map has a drawn look. A simulated universe usually looks realistic. But everything must feel made by one hand. | Carry the drawn line and its light into the open world. Try one place both ways before deciding. |
 | C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Say so wherever something is enlarged. |
-| C11 | An Earth that is alive at every date and scale is a vast amount to simulate. But it must be finished to a very high standard, and run on a phone. | Build a few places on the Earth completely, and join them. Let the rest follow the researched data in a simpler form. |
+| C11 | An Earth that is alive at every date and scale is a vast amount to make. But it must be finished to a very high standard, and run on a phone. | Let data give breadth: every place shows what is recorded there. Let hand-made detail give depth in a few chosen places, and add more over time. |
 | C12 | "Take me there" should work for any asset. But a mathematical idea has no place or date in the physical universe. | The world of the mind answers this. Take the person there, and offer a second journey to where the idea can be seen at work. |
 | C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. The first model suggests how: a mind asks how far away a star is, and measuring gives the real distance. |
 | C14 | Two separate worlds suggest that mind and matter are different things. But the platform was to leave that open: matter lies inside mathematics, mathematics inside a mind, and the mind inside matter again. | Keep both. The boundary is how the worlds are travelled. Going far enough into either world leads round to the other, so the loop stays true. |
@@ -235,6 +322,13 @@ Each of these needs a decision or a working model before the rebuild.
 | C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only when travelling. |
 | C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
 | C18 | Everything that exists is alive whether or not anyone is looking (W2). But in the mind, what is not held fades (M9). | Keep both, as the difference a person can feel between the worlds. The physical world carries on without them, and the mind needs them. |
+| C19 | Every record has a time and a place. But a theorem or a style of music has no place of its own. | Keep the idea in the world of the mind, and link it to what does have a place: who found it, where, when, and where it was used. |
+| C20 | Speed is to follow the zoom. But the whole Earth is in view both for moving continents and for 12,000 years of nations, and those need very different speeds. | Let three things set the speed together: how close the view is, which date it has reached, and which lens is on. Try it in a model early. |
+| C21 | Things are to be seen changing as they really do. But at a speed that moves continents, a day lasts far less than one frame. | Average what is too fast to see. Let an object under close view keep its own motion, and say that it is not to the same clock. |
+| C22 | The world is not a sandbox. But throwing a rock near a planet was proposed as something to do, and the project is becoming a game. | Keep experiments inside lessons, where they belong to an idea. In the world, let people move, turn, open and follow things. |
+| C23 | Anything can be added as data. But every asset must have the same care, and nobody can make millions of them by hand. | Put the care into each kind: one excellent ship, city, battle and person, each shaped by its data. Give the most important ones a form of their own. |
+| C24 | The world could hold millions of records. But the page must be readable at a glance, on a phone. | Show only what matters most at this depth, date and lens, and bring in more on the way closer. |
+| C25 | The world shows what is recorded. But records favour recent times, people who wrote, and the powerful. An empty place could look as if nothing happened there. | Mark what is unknown. Use evidence from archaeology where there is no writing, and check each lens for whom it leaves out. |
 
 ## Open questions
 
@@ -249,14 +343,14 @@ Each of these needs a decision or a working model before the rebuild.
 9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk.
 10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell.
 11. **Which journey is built first?** The working choice, for the first model only, is from the Solar System down to the early Earth, because it tests time, scale and detail together. The owner has not decided this yet.
-12. **What is simulated live, and what follows prepared data?**
+12. **What is simulated live, and what follows prepared data?** Answered: records say what happened, and simulation only adds movement (O10).
 13. **Can any existing open simulation be built on?** That depends on its licence and on whether it fits the laws.
 14. **Should any of PhET's own simulations appear in lessons, at least until ours exist?** They would look different from everything else, which pulls against L2 and Q1. PhET's [licence page](https://phet.colorado.edu/mn/licensing/html) says that simulations published before 29 March 2026 can be used under CC BY 4.0, with credit and with the logo left visible. Newer ones have [other terms](https://phet.colorado.edu/en/terms-of-use), which have not been read yet.
 15. **What does a lesson do when its idea is hard to simulate?** Some ideas in history, philosophy or pure mathematics have no physics to play with.
 16. **What does the world of the mind look like?** It could be a landscape, a building, or something with no physical likeness at all.
 17. **How does time work there?** An idea has a date when someone first had it, but it does not age. Scrolling through time could show when each idea was found.
 18. **Whose mind is it?** It could be one person's, everyone's together, or the mind of the person playing.
-19. **Where do history, money, language and cities belong?** They are made by minds and have effects in the physical world, so they may live on the boundary.
+19. **Where do history, money, language and cities belong?** Answered for whatever existed or happened: it has a time and a place, so it is in the physical world (K1). The ideas behind it are in the world of the mind.
 20. **Is crossing possible before there were eyes, or minds?** If not, the world of the mind opens at a certain date.
 
 ### About the game
@@ -266,7 +360,7 @@ Each of these needs a decision or a working model before the rebuild.
 23. **Is there a goal?** It could be open-ended, or lead towards something.
 24. **Why does someone come back tomorrow?**
 25. **What stays with the player?** Places found, ideas understood and paths travelled could all be kept.
-26. **Can the player change anything, or only see it?**
+26. **Can the player change anything, or only see it?** Answered: they explore, and do not change what happened (K6). Experiments are in question under C22.
 27. **Can the player fail?**
 28. **How do lessons and the game meet?** A lesson could give the player a new ability, such as a sense or a tool that opens more of the world.
 29. **Is it played alone or with others?**
@@ -277,6 +371,16 @@ Each of these needs a decision or a working model before the rebuild.
 31. **Should the open world have no colour until somebody looks at it?** It is striking in the model of the crossing. It would also change much of what is already drawn.
 32. **What does the mind still hold when a person comes back?** Forgetting is true to M9, and could be frustrating.
 33. **Which sense is crossed next?** A plucked string through the ear would test whether each sense leads somewhere different (M3).
+
+### About the records
+
+34. **Where does the data come from?** [Wikidata](https://en.wikipedia.org/wiki/Wikidata) is the obvious start. It is free to use without conditions, and it already holds things with dates, links and references. How complete its places and movements are has to be tested.
+35. **Who can add a record, and who checks it?** It could be only the project, invited people or everyone.
+36. **How close can a visitor get to a person from history?** They could be a mark moving over the Earth, or a figure in a room.
+37. **Are living people included?** Following somebody's movements is a different matter while they are alive. The suggestion is to leave them out at first.
+38. **How much is there to read?** Each record could have a line, a page or a full article.
+39. **Which lenses come first?** Civilisations, peoples and animals have been named.
+40. **What does the Earth show before 1.8 billion years ago?** The best open model of the continents [stops there](https://zenodo.org/records/13628813), so older positions would be guesses.
 
 ## Tried and dropped
 
@@ -307,3 +411,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | 26 December 2026 | Added the laws for lessons, with a simulation inside each one |
 | 26 December 2026 | Added the world of the mind, with the senses as its boundary, and the questions that come with being a game |
 | 26 December 2026 | Added M9 to M13, C18 and questions 31 to 33, from the first model of a crossing into the world of the mind. They wait for the owner's reaction |
+| 26 December 2026 | Put the big picture at the centre: one real universe, with everything known as a record in it. Added the laws for records and lenses (K1 to K11, V1 to V4), T7, T8, O14 to O16, C19 to C25 and questions 34 to 40. Rewrote T6, O10, C3, C5 and C11. Three questions are answered |

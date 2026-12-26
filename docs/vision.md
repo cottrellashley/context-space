@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is a platform for exploring everything people know as one continuous world. You can travel from the widest view of that world down to a single idea you can play with. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
+The Human Knowledge Project is an encyclopaedia with a real universe underneath it. Everything people know has its place there, in space and in time, and you can travel to it. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 
@@ -18,7 +18,45 @@ Each part of the goal asks for something specific:
 | Interactive | You learn by changing something and watching what follows. |
 | Engaging | There is always a next thing you want to find out. |
 
-It is a platform because four parts have to work together and keep growing: a world to explore, an engine that brings it to life, lessons that teach, and a record of what each person has discovered. A website is only how people reach it. What exists today is the beginning.
+## The big picture
+
+Imagine an encyclopaedia where no page is only a page. Each thing it describes stands where it really was, at the time it really happened. You reach it by travelling there.
+
+There is one open universe, and it runs from the Big Bang to today. You can zoom from all of it down to a single real object, turn that object round, and go out again at any moment. You can also move through time. A star being born or a black hole is something to visit and study, in the same way as a person or a battle. Four ideas make it work.
+
+### 1. Everything is a record with a time and a place
+
+A galaxy, a continent, an empire, a battle and a person are all records. Each says when and where it was, how it moved or changed, what it was linked to, and how we know.
+
+Because of this the world simply accepts new knowledge. Take the life of Benjamin Franklin. We know when he lived, where he went and what he took part in. Add that as data, and his path appears across the Atlantic in the right years. The congress he attended in Albany in 1754 is a record too, and so is everyone else who was there. You can arrive with Franklin and leave with somebody else.
+
+### 2. The speed of time follows what you are looking at
+
+The same step through time means something different at each depth. From 3 billion years ago to today, the whole Earth moves fast enough for you to see its continents drift. From 12,000 years ago to today, you see nations rise and fall. Inside one life, a step is a year or a day. The scale is logarithmic, and it adjusts as you go in and out.
+
+### 3. Coming closer brings out what matters there
+
+From far away the Earth is a planet. Closer in there are continents, then states, cities, people and single events. Each thing appears when it becomes relevant, and gains detail as you approach.
+
+### 4. Lenses choose what you look at
+
+The world underneath is always the same. A lens decides which part of it comes forward: civilisations, peoples, animals and more. Change the lens over the same place and date, and you see another side of the same moment.
+
+### What it is not
+
+It is not a sandbox. Space games such as Universe Sandbox show how good it feels to move freely through a universe. There, people make things and see what happens. Here, people explore what is known.
+
+### How each part fits
+
+| Part | What it is for |
+| --- | --- |
+| The universe | The centre. Everything known, where and when it really was. |
+| The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. |
+| Stories | Routes through the universe, such as the making of the Earth or one person's life. |
+| Lessons | Where an idea is explained, with something to experiment with. |
+| The world of the mind | Where ideas themselves live, linked to the people and places they came from. |
+
+It is a platform because these parts share one body of knowledge and keep growing with it. A website is only how people reach it. What exists today is the beginning.
 
 ## What exists today
 
@@ -36,18 +74,19 @@ The platform already has a front page, courses and lessons. These counts were ta
 
 This example shows the finished experience, from everything to one idea and out again.
 
-1. You open the Space and see all of knowledge in one picture. A faint field moves through the gaps between things.
-2. You scroll, and time runs backward. Cities vanish, continents drift, and the universe narrows toward a point.
-3. You return to today and zoom in on the Earth. Time slows down as you get closer, until you can watch Rome rise and fall.
-4. You decide you want to understand tangent vectors. The way there lights up in yellow across the Space.
-5. You open the Geometry plate. It is a map of ideas and what each one leans on, with your next step lit.
-6. You enter the lesson. You drag a point along a curve and an arrow follows it. Only afterwards does the page tell you what the arrow is called.
-7. A mini-map has stayed in view the whole time. You touch it and rise back up to the plate, then to the Space.
-8. You keep zooming out, past the edge of everything, and reach the question of what it all stands on.
+1. You open the map and see all of knowledge in one picture. A faint field moves through the gaps between things.
+2. You choose the Earth and press "Take me there". The galaxy opens around you, then the Solar System, and the Earth grows until it fills the view.
+3. You go back through time. Continents slide apart and together under your hand.
+4. You come forward again to the last 12,000 years, and time slows. The first cities appear, then empires spread and break up.
+5. You move closer to North America in 1754. Colonies come into view, then towns, then a meeting in Albany. You open it and see who was there.
+6. You follow Benjamin Franklin from there to London and Paris, and then to the end of his life in Philadelphia.
+7. On the way you open his work on electricity. A lesson lets you charge something and see what it does.
+8. The idea leads on into the world of the mind, where it stands beside the ideas it is related to.
+9. You keep zooming out, past the edge of everything, and reach the question of what it all stands on.
 
 ## From high level to granular
 
-There are three places to stop, and one continuous zoom between them. Scrolling moves through time. Zooming moves closer or further away.
+For learning a subject there are three places to stop, with one continuous zoom between them. They are reached from the map, and from any record in the universe that has a lesson. Scrolling moves through time. Zooming moves closer or further away.
 
 | Level | What it is | What you do there |
 | --- | --- | --- |
@@ -83,13 +122,13 @@ A person can choose something to reach, and the platform builds a visual path to
 
 ## The map and the open world
 
-The world on the front page is also a map. Behind it is an open world: a simulated universe that a person can travel through, in time and in scale as well as in space.
+The world on the front page is the map to the open universe described [above](#the-big-picture).
 
 - **On the map**, things are placed by scale and complexity, on the field. Stories play out there, and any asset can be opened.
 - **"Take me there"** leaves the map for the open world. The person travels smoothly through time and scale until they arrive at the real place and moment.
 - **The Earth is the dense centre.** Most of the universe is simple and nearly empty. On the Earth, chemistry, life, climate and history are all happening together, so that is where the most detail goes.
 
-The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
+What happened comes from the records. Simulation adds the movement in between, such as water flowing or a planet turning. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
 
 ## The world of the mind
 
@@ -174,7 +213,9 @@ Each asset knows its size, its complexity, when it began and ended, what it is m
 - Every change names its source, or says that it is a guess.
 - An asset does not know which page it is on, so it works anywhere.
 
-One clock and one camera serve the whole platform. The clock slows as you zoom in: across the universe a step can be billions of years, and over Europe it is about a century.
+One clock and one camera serve the whole platform. The clock follows what is in view: across the universe a step can be billions of years, and inside one life it can be a day.
+
+An asset is the look and behaviour of a kind of thing, and a record gives it its facts. One finished sailing ship can serve every recorded voyage, so the world can take in new knowledge without new drawing each time.
 
 **The Earth comes first.** It changes without a jump from 4.6 billion years ago to today. The same Earth then appears in the lesson on manifolds, where you cut it into maps. One asset working at both ends of the platform proves the engine.
 
@@ -191,16 +232,16 @@ World history becomes something you scroll through, in two views that move toget
 - **On the globe:** the borders of the moment, drawn on the Earth.
 - **Unrolled:** a band for every state or people, region by region, as wide as its reach.
 
-You get there by zooming in on the Earth in the last six thousand years, or from the History plate. The Schofield & Sims timeline is the inspiration for the idea only, and none of its drawing is copied.
+This is the Earth seen through the lens of civilisations. You get there by zooming in on the last 12,000 years, or from the History plate. The Schofield & Sims timeline is the inspiration for the idea only, and none of its drawing is copied.
 
 Two open datasets can supply the facts. Check both licences again before use, and credit them on the page.
 
 | Data | Covers | Source |
 | --- | --- | --- |
-| Continents | The last billion years | [Merdith and others](https://zenodo.org/records/13635864) |
+| Continents | The last 1.8 billion years | [Cao and others](https://zenodo.org/records/13628813) |
 | Borders of states | 3400 BC to 2024 | [Cliopatria](https://zenodo.org/records/13363121) |
 
-Historians dispute many of these borders, and the page has to say so. Cliopatria covers only states. Hunters, herders and early farmers need another source, or an honest blank.
+Historians dispute many of these borders, and the page has to say so. The continents have no reliable map before 1.8 billion years ago, so anything older is shown as a guess. Cliopatria covers only states. Hunters, herders and early farmers need another source, or an honest blank.
 
 ## What it all stands on
 
