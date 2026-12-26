@@ -12,6 +12,12 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'alberti-1435': {
+    title: 'On Painting, translated by John R. Spencer',
+    by: 'Leon Battista Alberti',
+    year: 1435,
+    url: 'http://employees.oneonta.edu/farberas/arth/arth213/alberti_on_painting.html',
+  },
   'arkenberg-2002': {
     title: 'Renaissance Violins',
     by: 'Rebecca Arkenberg, The Metropolitan Museum of Art',
@@ -23,6 +29,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Museum Batavialand, Lelystad',
     year: 2026,
     url: 'https://www.batavialand.nl/en/?p=4482',
+  },
+  'borromeo-2020': {
+    title: 'Framing the Heron Panel: Iconographic and Technical Comparanda',
+    by: 'Borromeo, Collins, Cooper, Merck, Murray and Neuman, in Mummy Portraits of Roman Egypt, Getty Publications',
+    year: 2020,
+    url: 'https://www.getty.edu/publications/mummyportraits/part-one/9/',
   },
   'british-museum-2026': {
     title: 'Queen’s Lyre, found at Ur',
@@ -65,6 +77,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Colette Hemingway, The Metropolitan Museum of Art',
     year: 2003,
     url: 'https://www.metmuseum.org/essays/architecture-in-ancient-greece',
+  },
+  'kroll-2010': {
+    title: 'The Coins of Sardis',
+    by: 'John H. Kroll, in The Lydians and Their World',
+    year: 2010,
+    url: 'https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis',
   },
   'mariners-museum-2026': {
     title: 'Carrack, in The Ages of Exploration',
