@@ -31,7 +31,8 @@ The world is seen in two ways. The **map** is the view with the field, where thi
 9. Each new thing is born out of something that is already there. (S5)
 10. The world on the front page is the map to an open world that can be travelled. (O1, O3)
 11. The Earth is where the open world is richest. (O6)
-12. Every part has the same care, and feels made by the same hand. (Q1, Q2)
+12. Every lesson has something real to experiment with. (L1)
+13. Every part has the same care, and feels made by the same hand. (Q1, Q2)
 
 ## The world
 
@@ -129,7 +130,33 @@ The proposed set of five, still being explored:
 | O11 | Things have their true sizes and distances in the open world. | Compare any two with their sources. | Exploring, C10 |
 | O12 | The map stays in reach in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read, and the map is one action away. | Exploring |
 
-Existing browser simulations, such as Universe Simulator and PhET, show what is possible. They are inspiration for the approach. Nothing is copied from them, and nothing is reused without checking its licence.
+Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
+
+## Lessons
+
+A lesson is a ground-level page that teaches one idea, such as Newton's laws within classical mechanics.
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| L1 | A lesson has a hands-on simulation of the idea it teaches, inside the page. | On the page about forces, a person can push something and see how it moves. | Settled |
+| L2 | The simulations are our own, built on the same engine and with the same look as the rest. | A simulation from a lesson and an asset from the map look like one family. | Exploring |
+| L3 | A simulation obeys the real law it teaches. | Change one quantity. The result matches the formula on the page. | Exploring |
+| L4 | The person tries something first, and the explanation follows. | The first thing to do is on the first screen of the page. | Exploring |
+| L5 | The text and the simulation act on each other. | A step in the text can set up the simulation, and can tell when the person has reached the answer. | Exploring |
+| L6 | One simulation can serve both a lesson and the open world. | The same rule runs in both, from one place in the code. Correcting it once corrects both. | Exploring |
+| L7 | What a lesson teaches comes from its sources. | Every statement can be traced to a listed source. | Settled |
+
+PhET is the example for how good a simulation inside a lesson can be: one idea, a few controls, and an answer at once.
+
+**How one simulation serves two places.** A simulation has three parts, and only the first is shared as it is.
+
+| Part | In a lesson | In the open world |
+| --- | --- | --- |
+| The rule, such as force, mass and motion | The same | The same |
+| The setting | A clean space with one or two objects, and friction switched on or off | A real place, such as a rock falling on the young Moon, with everything else acting too |
+| The controls | Sliders and numbers for the quantities being taught | Hands only. The person throws, pushes or lets go |
+
+So a lesson can end by taking the person to where the idea is at work in the open world, and a place in the open world can open the lesson that explains it.
 
 ## Interaction
 
@@ -187,6 +214,8 @@ Each of these needs a decision or a working model before the rebuild.
 11. **Which journey is built first?** The working choice, for the first model only, is from the Solar System down to the early Earth, because it tests time, scale and detail together. The owner has not decided this yet.
 12. **What is simulated live, and what follows prepared data?**
 13. **Can any existing open simulation be built on?** That depends on its licence and on whether it fits the laws.
+14. **Should any of PhET's own simulations appear in lessons, at least until ours exist?** They would look different from everything else, which pulls against L2 and Q1. PhET's [licence page](https://phet.colorado.edu/mn/licensing/html) says that simulations published before 29 March 2026 can be used under CC BY 4.0, with credit and with the logo left visible. Newer ones have [other terms](https://phet.colorado.edu/en/terms-of-use), which have not been read yet.
+15. **What does a lesson do when its idea is hard to simulate?** Some ideas in history, philosophy or pure mathematics have no physics to play with.
 
 ## Tried and dropped
 
@@ -214,3 +243,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | --- | --- |
 | 26 December 2026 | First version, from the reactions to the first previews |
 | 26 December 2026 | Added the open world, with the present world as its map. A model with one world, several stories and a live switch was well received, which supports S1, S2 and S3 |
+| 26 December 2026 | Added the laws for lessons, with a simulation inside each one |

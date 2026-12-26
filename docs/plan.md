@@ -22,7 +22,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when the first few places are finished and joined, and adding another needs no change to the engine. After that it keeps growing.
 8. **Build the other stories**, and the moments where they meet.
    - Done when every story in the first set can be followed from beginning to end.
-9. **Bring in the plates and lessons.** Plates open on their map and the mini-map stays in view. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Then comes committing to a path. Saved progress and old addresses carry over.
+9. **Bring in the plates and lessons.** Plates open on their map and the mini-map stays in view. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson whose simulation is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
 10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
     - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.

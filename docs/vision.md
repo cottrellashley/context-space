@@ -134,6 +134,8 @@ The field lines run through every border, because a border marks where a name ch
 
 A lesson is something you do, in the way brilliant.org teaches. Today the first question comes almost three quarters of the way down a page. That order turns round: you look, move, predict or choose first, and the definition arrives as the name of what you just found.
 
+Each lesson has a hands-on simulation of its idea inside the page. A lesson on Newton's laws has forces to push with. The same rule can then be met again at work in the open world.
+
 **Proposed** pattern, using tangent vectors as the first example:
 
 1. Drag a point along a curve. An arrow follows it, showing how fast and which way.
