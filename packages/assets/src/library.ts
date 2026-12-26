@@ -9,6 +9,7 @@ import { pendulum } from './pendulum/facts.ts';
 import { snowflake } from './snowflake/facts.ts';
 import { stone } from './stone/facts.ts';
 import { sun } from './sun/facts.ts';
+import { trefoilKnot } from './trefoil-knot/facts.ts';
 
 /** What an asset is comes with the library. How it looks is fetched the first time it is on a screen. */
 const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry => ({
@@ -28,6 +29,7 @@ const shelf: readonly Entry[] = [
   on(snowflake, () => import('./snowflake/index.ts')),
   on(stone, () => import('./stone/index.ts')),
   on(sun, () => import('./sun/index.ts')),
+  on(trefoilKnot, () => import('./trefoil-knot/index.ts')),
 ];
 
 export const library = (): Library => new Library(shelf);

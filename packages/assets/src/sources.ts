@@ -102,6 +102,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2018,
     url: 'https://arxiv.org/abs/1803.02577',
   },
+  'przytycki-2006': {
+    title: '3-coloring and other elementary invariants of knots',
+    by: 'Józef H. Przytycki',
+    year: 2006,
+    url: 'https://arxiv.org/abs/math/0608172',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
