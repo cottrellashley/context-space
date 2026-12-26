@@ -1,17 +1,39 @@
-# Theory Space
+# The Human Knowledge Project
 
-An atlas for self-study. The front page is a chart of scale, complexity and time. The plates list 116 subjects in
-the order they lean on each other, and two of them, quantum field theory and geometry, can be read here already.
+A platform for exploring everything people know as one continuous world. You can travel from the widest view of that world
+down to a single idea you can play with.
 
 Live at https://context-space.vercel.app
 
-The site is plain static files in `public/`: one page, hash routes, no build step and no server. `vercel.json` tells
-Vercel to serve that folder, and every push to the production branch deploys.
+- [docs/vision.md](docs/vision.md) is what it is for, and [docs/plan.md](docs/plan.md) is the order it is being built in.
+- [docs/architecture.md](docs/architecture.md) is how it is built.
+- [docs/assets.md](docs/assets.md) is how to make something for the library.
+- [docs/workflow.md](docs/workflow.md) is how a change gets in.
 
-To preview it, run `python3 -m http.server 5173 --bind 127.0.0.1 --directory public` and open
-http://127.0.0.1:5173/.
+## Start
 
-These are finished files. The source for the previous version (its lessons, figures, build tools, tests and docs) is
-in the git history at commit `f6fbed2`; it does not build this version.
+It needs Node 22.18 or newer.
 
-Type and software notices are in `public/licenses.txt`. No licence has been chosen for the site's own code and text.
+```sh
+npm ci
+npm run dev          # the site
+npm run workbench    # one asset at a time
+npm run check        # style, types, tests and the rules of the space
+npm run build        # what Vercel does, into dist/
+```
+
+## Where things are
+
+```
+packages/engine      the clock, the camera, the asset format, the pen and the stage
+packages/assets      the library, one folder for each asset
+packages/look        the colours and the type
+packages/knowledge   what there is to learn and what leans on what
+content              the words themselves
+apps/site            the site
+apps/workbench       where an asset is made and looked at
+tools                scripts for data and for checks
+docs                 how and why
+```
+
+Type and software notices are in `apps/site/static/licenses.txt`. No licence has been chosen for the project's own code and text.

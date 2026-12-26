@@ -1,0 +1,64 @@
+/* Made by `npm run look`. Edit tokens.json and fonts/faces.json. */
+@font-face {
+  font-family: "TS Roman";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSRoman-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Roman";
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+  src: url("fonts/TSRoman-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Roman";
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSRoman-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Small";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSSmall-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Small";
+  font-weight: 400;
+  font-style: italic;
+  font-display: block;
+  src: url("fonts/TSSmall-Italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Small";
+  font-weight: 700;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSSmall-Bold.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Display";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSDisplay-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Caps";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSCaps-Regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "TS Mono";
+  font-weight: 400;
+  font-style: normal;
+  font-display: block;
+  src: url("fonts/TSMono-Regular.woff2") format("woff2");
+}

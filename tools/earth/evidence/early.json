@@ -1,0 +1,3627 @@
+{
+ "about": "Facts for a drawing of the first 700 million years of the Earth and Moon, and of life from its start to farming. Companion to gathered.json, same shape and rules. confidence: measured = read from rock or instruments; modelled = from a published model, clock or reconstruction, or our arithmetic on one; guess = our figure, and a guess that names a source sits inside a date or range from it. All times after the collision hang on an impact at 4500 Ma, which is a choice within 4530 to 4400. Stages just after it carry an extra field after_impact with a plain clock, since hours and years are tiny fractions of a million years. The look fields mix sourced facts with our picture of them; they say so where it matters most. Pages were read through a text extractor, so check a figure against the original before quoting it. These sources were taken over from gathered.json and not opened again: farhat-2022, eulenfeld-2022, daley-2018, morris-2018, hoffman-2017, gumsley-2017, richter-2017, openstax-history-1, stein-2020, sprain-2019, burgess-2015, ics-2026. Not found: a numeric history of productivity or biomass, Payne's table of body sizes (values are in a figure and a supplement), and a dated curve of mare area. The heat, the molten share and the distance of the Moon after the collision are kept in gathered.json, so that there is one curve for one thing.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "barr-2016": {
+   "cite": "Barr A.C., 2016, On the origin of Earth's Moon, Journal of Geophysical Research: Planets (arXiv:1608.08959)",
+   "url": "https://arxiv.org/pdf/1608.08959",
+   "licence": null,
+   "read": "full"
+  },
+  "brasser-2020": {
+   "cite": "Brasser R., Werner S.C. & Mojzsis S.J., 2020, Impact bombardment chronology of the terrestrial planets from 4.5 Ga to 3.5 Ga, Icarus (arXiv:1910.11282)",
+   "url": "https://arxiv.org/pdf/1910.11282",
+   "licence": null,
+   "read": "full"
+  },
+  "burgess-2015": {
+   "cite": "Burgess S.D. & Bowring S.A., 2015, High-precision geochronology confirms voluminous magmatism before, during, and after Earth's most severe extinction, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4643808",
+   "licence": null,
+   "read": "full"
+  },
+  "crockford-2023": {
+   "cite": "Crockford P.W. et al., 2023, The geologic history of primary productivity, Current Biology 33",
+   "url": "https://ui.adsabs.harvard.edu/abs/2023CBio...33E4741C",
+   "licence": null,
+   "read": "abstract"
+  },
+  "dal-corso-2020": {
+   "cite": "Dal Corso J. et al., 2020, Extinction and dawn of the modern world in the Carnian (Late Triassic), Science Advances 6",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7494334",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "daley-2018": {
+   "cite": "Daley A.C. et al., 2018, Early fossil record of Euarthropoda and the Cambrian Explosion, PNAS 115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003487",
+   "licence": null,
+   "read": "full"
+  },
+  "dauphas-2025": {
+   "cite": "Dauphas N. et al., 2025, Completion of lunar magma ocean solidification at 4.43 Ga, PNAS 122",
+   "url": "https://par.nsf.gov/servlets/purl/10631666",
+   "licence": null,
+   "read": "full"
+  },
+  "djokic-2017": {
+   "cite": "Djokic T. et al., 2017, Earliest signs of life on land preserved in ca. 3.5 Ga hot spring deposits, Nature Communications 8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5436104",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "dohrmann-2017": {
+   "cite": "Dohrmann M. & Worheide G., 2017, Dating early animal evolution using phylogenomic data, Scientific Reports",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5472626",
+   "licence": null,
+   "read": "full"
+  },
+  "durbin-2026": {
+   "cite": "Durbin O.L. et al., 2026, Re-evaluating molecular clock maximum age calibrations revives pre-Ediacaran divergence estimates for animals, Science Advances, read through the University of Oxford news page",
+   "url": "https://www.ox.ac.uk/news/2026-09-23-new-study-suggests-animals-may-have-evolved-vastly-earlier-than-fossil-evidence",
+   "licence": null,
+   "read": "full"
+  },
+  "eulenfeld-2022": {
+   "cite": "Eulenfeld T. & Heubeck C., 2022, Constraints on Moon's orbit 3.2 billion years ago from tidal bundle data, JGR Planets",
+   "url": "https://arxiv.org/pdf/2207.05464",
+   "licence": null,
+   "read": "full"
+  },
+  "farhat-2022": {
+   "cite": "Farhat M. et al., 2022, The resonant tidal evolution of the Earth-Moon distance, Astronomy & Astrophysics",
+   "url": "https://arxiv.org/pdf/2207.00438",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "fournier-2021": {
+   "cite": "Fournier G.P. et al., 2021, on the Archean origin of oxygenic photosynthesis, Proceedings of the Royal Society B, read through the MIT News account of the paper",
+   "url": "https://news.mit.edu/2021/photosynthesis-evolution-origins-0928",
+   "licence": null,
+   "read": "full"
+  },
+  "gibson-2018": {
+   "cite": "Gibson T.M. et al., 2018, Precise age of Bangiomorpha pubescens dates the origin of eukaryotic photosynthesis, Geology",
+   "url": "https://authors.library.caltech.edu/83811",
+   "licence": null,
+   "read": "abstract"
+  },
+  "gizmodo-2018": {
+   "cite": "Dvorsky G., 2018, World's oldest fossils aren't actually fossils, new research suggests, Gizmodo (reports Allwood A.C. et al., 2018, Nature, which was not opened)",
+   "url": "https://gizmodo.com/world-s-oldest-fossils-aren-t-actually-fossils-new-res-1829821110",
+   "licence": null,
+   "read": "full"
+  },
+  "greer-2023": {
+   "cite": "Greer J. et al., 2023, 4.46 Ga zircons anchor chronology of lunar magma ocean, Geochemical Perspectives Letters",
+   "url": "https://www.geochemicalperspectivesletters.org/article2334/",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "abstract"
+  },
+  "griffith-2026": {
+   "cite": "EurekAlert, 2026, on a hand stencil at Liang Metanduno, Sulawesi (reports a paper in Nature, doi 10.1038/s41586-025-09968-y)",
+   "url": "https://www.eurekalert.org/news-releases/1112900",
+   "licence": null,
+   "read": "full"
+  },
+  "gumsley-2017": {
+   "cite": "Gumsley A.P. et al., 2017, Timing and tempo of the Great Oxidation Event, PNAS",
+   "url": "https://portal.research.lu.se/en/publications/timing-and-tempo-of-the-great-oxidation-event/",
+   "licence": null,
+   "read": "abstract"
+  },
+  "haug-2017": {
+   "cite": "Haug C. & Haug J.T., 2017, The presumed oldest flying insect: more likely a myriapod?, PeerJ 5, e3402",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5452959",
+   "licence": null,
+   "read": "full"
+  },
+  "hoffman-2017": {
+   "cite": "Hoffman P.F. et al., 2017, Snowball Earth climate dynamics and Cryogenian geology-geobiology, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351",
+   "licence": null,
+   "read": "full"
+  },
+  "ics-2026": {
+   "cite": "International Commission on Stratigraphy, International Chronostratigraphic Chart v2026/06, data file chart.ttl (Cohen K. et al., 2025, Episodes 48, 105-115)",
+   "url": "https://github.com/i-c-stratigraphy/chart",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "kegerreis-2022": {
+   "cite": "Kegerreis J.A. et al., 2022, Immediate origin of the Moon as a post-impact satellite, Astrophysical Journal Letters 937, L40 (arXiv:2210.01814)",
+   "url": "https://arxiv.org/pdf/2210.01814",
+   "licence": null,
+   "read": "full"
+  },
+  "korenaga-2023": {
+   "cite": "Korenaga J., 2023, Rapid solidification of Earth's magma ocean limits early lunar recession, Icarus (arXiv:2304.04866)",
+   "url": "https://arxiv.org/pdf/2304.04866",
+   "licence": null,
+   "read": "full"
+  },
+  "lammer-2021": {
+   "cite": "Lammer H. et al., 2021, Formation of Venus, Earth and Mars: constrained by isotopes, Space Science Reviews (arXiv:2102.06173)",
+   "url": "https://arxiv.org/pdf/2102.06173",
+   "licence": null,
+   "read": "full"
+  },
+  "long-2025": {
+   "cite": "Long J.A. et al., 2025, Earliest amniote tracks recalibrate the timeline of tetrapod evolution, Nature 641",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12119326/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "marchi-2009": {
+   "cite": "Marchi S. et al., 2009, A new chronology for the Moon and Mercury, coefficients read as quoted in Nesvorny et al. 2023, equation 1",
+   "url": "https://arxiv.org/pdf/0903.5137",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "marchi-2014": {
+   "cite": "Marchi S. et al., 2014, Widespread mixing and burial of Earth's Hadean crust by asteroid impacts, Nature 511",
+   "url": "https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/papers/P163.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "maurice-2020": {
+   "cite": "Maurice M. et al., 2020, A long-lived magma ocean on a young Moon, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7351470",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "miao-2024": {
+   "cite": "Miao L. et al., 2024, 1.63-billion-year-old multicellular eukaryotes from the Chuanlinggou Formation in North China, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10807817/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "moody-2024": {
+   "cite": "Moody E.R.R. et al., 2024, The nature of the last universal common ancestor and its impact on the early Earth system, Nature Ecology & Evolution 8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383801/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "morbidelli-2012": {
+   "cite": "Morbidelli A. et al., 2012, A sawtooth-like timeline for the first billion years of lunar bombardment, Earth and Planetary Science Letters (arXiv:1208.4624)",
+   "url": "https://arxiv.org/pdf/1208.4624",
+   "licence": null,
+   "read": "full"
+  },
+  "morbidelli-2018": {
+   "cite": "Morbidelli A. et al., 2018, The timeline of the lunar bombardment: revisited, Icarus 305, 262-276 (arXiv:1801.03756)",
+   "url": "https://arxiv.org/pdf/1801.03756",
+   "licence": null,
+   "read": "full"
+  },
+  "morris-2018": {
+   "cite": "Morris J.L. et al., 2018, The timescale of early land plant evolution, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938",
+   "licence": null,
+   "read": "full"
+  },
+  "natgeo-2018": {
+   "cite": "National Geographic, 2018, on Dickinsonia as an animal (reports Bobrovskiy I. et al., 2018, Science)",
+   "url": "https://www.nationalgeographic.com/science/2018/09/news-ediacaran-ancient-life-fossil-dickinsonia/",
+   "licence": null,
+   "read": "full"
+  },
+  "needham-2017": {
+   "cite": "Needham D.H. & Kring D.A., 2017, Lunar volcanism produced a transient atmosphere around the ancient Moon, Earth and Planetary Science Letters 478",
+   "url": "https://core.ac.uk/download/304594013.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2023": {
+   "cite": "Nesvorny D. et al., 2023, Early bombardment of the Moon: connecting the lunar crater record to the terrestrial planet formation, Icarus (arXiv:2303.17736)",
+   "url": "https://arxiv.org/pdf/2303.17736",
+   "licence": null,
+   "read": "full"
+  },
+  "neukum-2001": {
+   "cite": "Neukum G. et al., 2001 lunar chronology, coefficients read as quoted in Nesvorny et al. 2023, equation 1; the 2001 paper was not opened",
+   "url": "https://arxiv.org/pdf/2303.17736",
+   "licence": null,
+   "read": "full"
+  },
+  "nhm-2022": {
+   "cite": "Natural History Museum, London, 2022, Earliest known mammal is identified using fossil tooth records (reports Cabreira S.F. et al., 2022, Journal of Anatomy)",
+   "url": "https://www.nhm.ac.uk/press-office/press-releases/earliest-known-mammal-is-identified-using-fossil-tooth-records.html",
+   "licence": null,
+   "read": "full"
+  },
+  "nhm-2025": {
+   "cite": "Natural History Museum, London, 2025, New early bird species revealed by fossils unearthed in China (reports a paper in Nature)",
+   "url": "https://www.nhm.ac.uk/discover/news/2025/february/new-early-bird-species-revealed-fossils-unearthed-china.html",
+   "licence": null,
+   "read": "full"
+  },
+  "nimmo-2024": {
+   "cite": "Nimmo F., Kleine T. & Morbidelli A., 2024, Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "nutman-2016": {
+   "cite": "Nutman A.P. et al., 2016, Rapid emergence of life shown by discovery of 3,700-million-year-old microbial structures, Nature 537",
+   "url": "https://core.ac.uk/download/81226506.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "omran-2020": {
+   "cite": "Omran A. & Pasek M., 2020, A constructive way to think about different hydrothermal environments for the origins of life, Life 10, 36",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235985",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-history-1": {
+   "cite": "OpenStax, World History Volume 1, section 2.3, The Neolithic Revolution",
+   "url": "https://openstax.org/books/world-history-volume-1/pages/2-3-the-neolithic-revolution",
+   "licence": null,
+   "read": "full"
+  },
+  "payne-2009": {
+   "cite": "Payne J.L. et al., 2009, Two-phase increase in the maximum size of life over 3.5 billion years reflects biological innovation and environmental opportunity, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2607246",
+   "licence": null,
+   "read": "full"
+  },
+  "payne-2011": {
+   "cite": "Payne J.L. et al., 2011, The evolutionary consequences of oxygenic photosynthesis: a body size perspective, Photosynthesis Research",
+   "url": "https://boyerlab.utk.edu/reprints/2010_PayneEtAl_PhotosynthRes_BSoxygen.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "pearce-2018": {
+   "cite": "Pearce B.K.D. et al., 2018, Constraining the time interval for the origin of life on Earth, Astrobiology (arXiv:1808.09460)",
+   "url": "https://arxiv.org/pdf/1808.09460",
+   "licence": null,
+   "read": "full"
+  },
+  "richter-2017": {
+   "cite": "Richter D. et al., 2017, The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age, Nature",
+   "url": "https://openresearch-repository.anu.edu.au/handle/1885/138054",
+   "licence": null,
+   "read": "abstract"
+  },
+  "rubie-2024": {
+   "cite": "Rubie D.C. et al., 2024, Tungsten isotope evolution during Earth's formation and new constraints on the viability of accretion simulations (arXiv:2411.17681)",
+   "url": "https://arxiv.org/pdf/2411.17681v1",
+   "licence": null,
+   "read": "full"
+  },
+  "salmon-2012": {
+   "cite": "Salmon J. & Canup R.M., 2012, Lunar accretion from a Roche-interior fluid disk, Astrophysical Journal (arXiv:1210.0932)",
+   "url": "https://arxiv.org/pdf/1210.0932",
+   "licence": null,
+   "read": "full"
+  },
+  "salomo-2017": {
+   "cite": "Salomo K. et al., 2017, The emergence of earliest angiosperms may be earlier than fossil evidence indicates, Systematic Botany 42",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5792071",
+   "licence": null,
+   "read": "full"
+  },
+  "sepkoski-2002": {
+   "cite": "Sepkoski J.J., 2002, A compendium of fossil marine animal genera, Bulletins of American Paleontology 363, read as the R package sepkoski by L.A. Jones (stage ages as set in the package)",
+   "url": "https://github.com/palaeoverse/sepkoski",
+   "licence": "GPL-3.0 (package); counts here are our own, the file is not copied",
+   "read": "dataset"
+  },
+  "sprain-2019": {
+   "cite": "Sprain C.J. et al., 2019, The eruptive tempo of Deccan volcanism in relation to the Cretaceous-Paleogene boundary, Science",
+   "url": "https://par.nsf.gov/servlets/purl/10111636",
+   "licence": null,
+   "read": "full"
+  },
+  "stein-2020": {
+   "cite": "Stein W.E. et al., 2020, Mid-Devonian Archaeopteris roots signal revolutionary change in earliest fossil forests, Current Biology",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/157363",
+   "licence": null,
+   "read": "abstract"
+  },
+  "stevens-2013": {
+   "cite": "Stevens N.J. et al., 2013, Palaeontological evidence for an Oligocene divergence between Old World monkeys and apes, Nature",
+   "url": "https://people.ohio.edu/oconnorp/PDFs/Stevens%20et%20al%202013%20Paleontological%20evidence%20for%20an%20Oligocene%20divergence.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "su-2025": {
+   "cite": "Su B. et al., 2025, South Pole-Aitken massive impact 4.25 billion years ago revealed by Chang'e-6 samples, National Science Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12086667/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "sues-2016": {
+   "cite": "Sues H.-D., 2016, Dating the origin of dinosaurs, PNAS 113, 480-481",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4725533",
+   "licence": null,
+   "read": "full"
+  },
+  "thiemens-2019": {
+   "cite": "Thiemens M.M. et al., 2019, Early Moon formation inferred from hafnium-tungsten systematics, Nature Geoscience",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7617097",
+   "licence": null,
+   "read": "full"
+  },
+  "uw-2023": {
+   "cite": "University of Washington News, 2023, on grassy habitats in early Miocene Africa (reports two papers in Science, 14 April 2023)",
+   "url": "https://www.washington.edu/news/2023/04/13/grassy-habitat-africa/",
+   "licence": null,
+   "read": "full"
+  },
+  "valentine-1994": {
+   "cite": "Valentine J.W., Collins A.G. & Meyer C.P., 1994, Morphological complexity increase in metazoans, Paleobiology 20, 131-142",
+   "url": "https://cambridge.org/core/journals/paleobiology/article/morphological-complexity-increase-in-metazoans/9EE2E02A3B9E1C72A78B21A9B8A92BB0",
+   "licence": null,
+   "read": "abstract"
+  },
+  "wikipedia-general-sherman": {
+   "cite": "Wikipedia, General Sherman (tree)",
+   "url": "https://en.wikipedia.org/wiki/General_Sherman_(tree)",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-haikouichthys": {
+   "cite": "Wikipedia, Haikouichthys",
+   "url": "https://en.wikipedia.org/wiki/Haikouichthys",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-lunar-magma-ocean": {
+   "cite": "Wikipedia, Lunar magma ocean",
+   "url": "https://en.wikipedia.org/wiki/Lunar_magma_ocean",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-lunar-mare": {
+   "cite": "Wikipedia, Lunar mare",
+   "url": "https://en.wikipedia.org/wiki/Lunar_mare",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "zahnle-2007": {
+   "cite": "Zahnle K. et al., 2007, Emergence of a habitable planet, Space Science Reviews",
+   "url": "https://sseh.uchicago.edu/doc/Zahnle2007.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "zellner-2017": {
+   "cite": "Zellner N.E.B., 2017, Cataclysm no more: new views on the timing and delivery of lunar impactors, Origins of Life and Evolution of Biospheres",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5602003",
+   "licence": null,
+   "read": "full"
+  },
+  "neumann-2015": {
+   "cite": "Neumann G.A. et al., 2015, Lunar impact basins revealed by Gravity Recovery and Interior Laboratory measurements, Science Advances (Table 1)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4646831",
+   "licence": null,
+   "read": "full"
+  }
+ },
+ "assets": {
+  "earth": {
+   "curves": {
+    "mass": {
+     "label": "Mass of the Earth",
+     "unit": "fraction of today, 0 to 1",
+     "meaning": "How much of the Earth has gathered. The early figures are read off isotopes and models; published histories differ by tens of millions of years.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567,
+       "value": 0,
+       "low": 0,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Start of the Solar System; dust and small bodies"
+      },
+      {
+       "ma": 4563,
+       "value": 0.55,
+       "low": 0.5,
+       "high": 0.6,
+       "confidence": "modelled",
+       "source": "lammer-2021",
+       "note": "When the gas disc cleared, about 4 million years in. A slower history built only from collisions would be lower here"
+      },
+      {
+       "ma": 4537,
+       "value": 0.8,
+       "low": 0.8,
+       "high": null,
+       "confidence": "modelled",
+       "source": "lammer-2021",
+       "note": "At least 0.8 within 10 to 30 million years; placed at the late end"
+      },
+      {
+       "ma": 4501,
+       "value": 0.887,
+       "low": null,
+       "high": 0.95,
+       "confidence": "modelled",
+       "source": "kegerreis-2022",
+       "note": "Mass of the young Earth before the impact in the standard run; 0.920 and 0.953 in runs with smaller impactors"
+      },
+      {
+       "ma": 4500,
+       "value": 0.995,
+       "low": 0.995,
+       "high": 0.999,
+       "confidence": "modelled",
+       "source": "morbidelli-2018",
+       "note": "After the impact all but the last helping had arrived. That is about 0.005 of the Earth; Rubie et al. 2024 have about 0.003, Marchi et al. 2014 0.001 to 0.005. Impact date is a choice"
+      },
+      {
+       "ma": 4000,
+       "value": 0.9999,
+       "low": null,
+       "high": 1,
+       "confidence": "guess",
+       "source": "morbidelli-2018",
+       "note": "Source: the leftovers fade away; the figure is ours"
+      },
+      {
+       "ma": 0,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "lammer-2021",
+       "note": "Today by definition; that paper gives masses as fractions of this"
+      }
+     ]
+    },
+    "impacts_decline": {
+     "label": "Impacts, steady decline",
+     "unit": "times the rate today",
+     "meaning": "Rate of craters over 1 km on the Moon, taken as the shape for the Earth too. Our slope of equation 6 in Nesvorny et al. 2023, divided by its constant term. The version most recent work prefers.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4490,
+       "value": 68700.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula; the Moon keeps no record this old"
+      },
+      {
+       "ma": 4450,
+       "value": 29000.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula; the Moon keeps no record this old"
+      },
+      {
+       "ma": 4400,
+       "value": 12500.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula; the Moon keeps no record this old"
+      },
+      {
+       "ma": 4350,
+       "value": 6230.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 4300,
+       "value": 3420.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 4250,
+       "value": 2010.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 4200,
+       "value": 1240.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 4150,
+       "value": 798.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 4100,
+       "value": 530.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 4000,
+       "value": 252.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3920,
+       "value": 147.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3850,
+       "value": 95.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3800,
+       "value": 70.8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3700,
+       "value": 40.8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3500,
+       "value": 15.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3200,
+       "value": 4.84,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 3000,
+       "value": 2.75,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 2500,
+       "value": 1.31,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 2000,
+       "value": 1.07,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 1000,
+       "value": 1.01,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      },
+      {
+       "ma": 0,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2023",
+       "note": "Computed from the published formula"
+      }
+     ]
+    },
+    "impacts_neukum": {
+     "label": "Impacts, classic crater clock",
+     "unit": "times the rate today",
+     "meaning": "The curve behind most crater ages: slope of the Neukum formula divided by its constant term. The rival is the same form with the Marchi 2009 coefficients. Not tied to samples before about 3,900 to 4,000 Ma.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4490,
+       "value": 14700.0,
+       "low": 14700.0,
+       "high": 15100.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4450,
+       "value": 11100.0,
+       "low": 11000.0,
+       "high": 11100.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4400,
+       "value": 7860.0,
+       "low": 7440.0,
+       "high": 7860.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4350,
+       "value": 5560.0,
+       "low": 5020.0,
+       "high": 5560.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4300,
+       "value": 3930.0,
+       "low": 3390.0,
+       "high": 3930.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4250,
+       "value": 2780.0,
+       "low": 2290.0,
+       "high": 2780.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4200,
+       "value": 1970.0,
+       "low": 1550.0,
+       "high": 1970.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4150,
+       "value": 1390.0,
+       "low": 1050.0,
+       "high": 1390.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4100,
+       "value": 984.0,
+       "low": 707.0,
+       "high": 984.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009); extrapolated, no samples"
+      },
+      {
+       "ma": 4000,
+       "value": 493.0,
+       "low": 323.0,
+       "high": 493.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3920,
+       "value": 283.0,
+       "low": 173.0,
+       "high": 283.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3850,
+       "value": 175.0,
+       "low": 100.0,
+       "high": 175.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3800,
+       "value": 124.0,
+       "low": 68.0,
+       "high": 124.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3700,
+       "value": 62.5,
+       "low": 31.5,
+       "high": 62.5,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3500,
+       "value": 16.4,
+       "low": 7.35,
+       "high": 16.4,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3200,
+       "value": 2.92,
+       "low": 1.6,
+       "high": 2.92,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 3000,
+       "value": 1.48,
+       "low": 1.13,
+       "high": 1.48,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 2500,
+       "value": 1.02,
+       "low": 1.0,
+       "high": 1.02,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 2000,
+       "value": 1.0,
+       "low": 1.0,
+       "high": 1.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 1000,
+       "value": 1.0,
+       "low": 1.0,
+       "high": 1.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      },
+      {
+       "ma": 0,
+       "value": 1.0,
+       "low": 1.0,
+       "high": 1.0,
+       "confidence": "modelled",
+       "source": "neukum-2001",
+       "note": "Range is the rival coefficients (marchi-2009)"
+      }
+     ]
+    },
+    "impacts_cataclysm": {
+     "label": "Impacts, with a late spike",
+     "unit": "times the rate today",
+     "meaning": "The weaker, sawtooth form of the late heavy bombardment: a fall, a jump at about 4,100 Ma, then a second fall. Craters over 20 km. Disputed, and one of its authors now prefers the steady decline.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4490,
+       "value": 9400.0,
+       "low": 9400.0,
+       "high": 12500.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4450,
+       "value": 3140.0,
+       "low": 3140.0,
+       "high": 3620.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4400,
+       "value": 1570.0,
+       "low": 1430.0,
+       "high": 1570.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4350,
+       "value": 966.0,
+       "low": 705.0,
+       "high": 966.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4300,
+       "value": 655.0,
+       "low": 387.0,
+       "high": 655.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4250,
+       "value": 471.0,
+       "low": 228.0,
+       "high": 471.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4200,
+       "value": 354.0,
+       "low": 142.0,
+       "high": 354.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4150,
+       "value": 273.0,
+       "low": 91.4,
+       "high": 273.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma"
+      },
+      {
+       "ma": 4101,
+       "value": 217.0,
+       "low": 61.2,
+       "high": 217.0,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Range is the two published fits before 4,100 Ma; the quiet before the spike"
+      },
+      {
+       "ma": 4099,
+       "value": 994.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Start of the spike: the source says 5 to 10 times the rate just before"
+      },
+      {
+       "ma": 4000,
+       "value": 501.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3920,
+       "value": 288.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3850,
+       "value": 178.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3800,
+       "value": 126.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3700,
+       "value": 63.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3500,
+       "value": 16.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3200,
+       "value": 2.96,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 3000,
+       "value": 1.49,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 2500,
+       "value": 1.02,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 2000,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 1000,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      },
+      {
+       "ma": 0,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "morbidelli-2012",
+       "note": "Same as the classic clock from here on"
+      }
+     ]
+    },
+    "largest_impactor": {
+     "label": "Largest body to hit",
+     "unit": "km across",
+     "meaning": "Largest single body likely to strike the Earth around each date. These come from chance draws in models, so they are typical sizes, not known events, except the last.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4500,
+       "value": 6800,
+       "low": 5500,
+       "high": 7000,
+       "confidence": "guess",
+       "source": "kegerreis-2022",
+       "note": "Source gives the mass, 0.133 of the Earth (runs from 0.067). Width is our estimate for a rocky body of that mass"
+      },
+      {
+       "ma": 4450,
+       "value": 3000,
+       "low": 1000,
+       "high": 4000,
+       "confidence": "modelled",
+       "source": "marchi-2014",
+       "note": "Largest early bodies can exceed about 3,000 km; one to four over 1,000 km"
+      },
+      {
+       "ma": 4300,
+       "value": 500,
+       "low": 200,
+       "high": 1000,
+       "confidence": "modelled",
+       "source": "marchi-2014",
+       "note": "Median date of the last body over 500 km, big enough to boil the oceans"
+      },
+      {
+       "ma": 4000,
+       "value": 200,
+       "low": 200,
+       "high": 500,
+       "confidence": "guess",
+       "source": "marchi-2014",
+       "note": "In about one run in ten a 500 km body comes as late as this; the value is ours"
+      },
+      {
+       "ma": 3800,
+       "value": 60,
+       "low": 20,
+       "high": 64,
+       "confidence": "guess",
+       "source": "nesvorny-2023",
+       "note": "Sizes that source gives for the makers of the Orientale and Schrodinger basins on the Moon; the Earth, a bigger target, probably took larger"
+      },
+      {
+       "ma": 66.05,
+       "value": 10,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Chicxulub asteroid; usual textbook size, no source opened here"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "growing-earth",
+     "name": "The Earth grows",
+     "begin_ma": 4567,
+     "end_ma": 4500.001,
+     "what": "Dust, pebbles and small planets fall together to build the Earth.",
+     "look": "A small dark world with glowing scars, getting larger. Moon- to Mars-sized bodies strike it; each leaves a wide molten patch that skins over and dulls. The look is inferred, only the growth is sourced.",
+     "confidence": "modelled",
+     "source": "lammer-2021",
+     "dispute": "Fast growth from pebbles, mostly done in a few million years, against slow growth by collisions over tens of millions."
+    },
+    {
+     "id": "approach",
+     "name": "Another world closes in",
+     "begin_ma": 4500.001,
+     "end_ma": 4500.0,
+     "what": "A planet about the size of Mars drifts onto a path that crosses ours.",
+     "look": "A second round world swells in the sky from a dot to wider than the horizon. It comes in at 45 degrees and about 9 km a second, so contact is a glancing blow, not a bullseye.",
+     "confidence": "modelled",
+     "source": "kegerreis-2022",
+     "dispute": "Theia's mass is put at 0.07 to 0.13 of the Earth in these runs; other models use very different bodies and speeds."
+    },
+    {
+     "id": "contact",
+     "name": "The collision",
+     "begin_ma": 4500,
+     "end_ma": 4499.99999999943,
+     "what": "The two worlds strike a glancing blow and both melt where they touch.",
+     "look": "The impactor smears into a long arm of molten rock and iron flung past the limb. The arm splits in the first hours: the inner part falls back and strikes again, the outer part swings on.",
+     "confidence": "modelled",
+     "source": "kegerreis-2022",
+     "dispute": "Only one family of simulations; the date is 4,430 to 4,530 Ma.",
+     "after_impact": {
+      "begin": 0,
+      "end": 5,
+      "unit": "hours"
+     }
+    },
+    {
+     "id": "hours-after",
+     "name": "The first day and a half",
+     "begin_ma": 4499.99999999943,
+     "end_ma": 4499.999999996007,
+     "what": "Within hours a clump as heavy as the Moon may already be in orbit.",
+     "look": "A white-hot, bulging, fast-spinning Earth trails a spiral of glowing debris. One large round clump rides at the end of the arm, clear of the Earth, with its skin at 4,000 degrees or more.",
+     "confidence": "modelled",
+     "source": "kegerreis-2022",
+     "dispute": "Finest simulations make a moon at once; older ones make only a disc.",
+     "after_impact": {
+      "begin": 5,
+      "end": 35,
+      "unit": "hours"
+     }
+    },
+    {
+     "id": "debris-disc",
+     "name": "A disc of melt and vapour",
+     "begin_ma": 4499.999999996007,
+     "end_ma": 4499.9998,
+     "what": "What did not fall back circles the Earth as a hot disc.",
+     "look": "A flat, glowing ring of melt droplets and rock vapour near 2,000 K, reaching out to about three Earth radii. It cools from its faces, spreads, and feeds small moons at its outer edge.",
+     "confidence": "modelled",
+     "source": "salmon-2012",
+     "dispute": "If the Moon formed whole in hours, this disc is thin and only adds a coating.",
+     "after_impact": {
+      "begin": 0.004,
+      "end": 200,
+      "unit": "years"
+     }
+    },
+    {
+     "id": "rock-vapour-sky",
+     "name": "A sky of rock vapour",
+     "begin_ma": 4499.99999999,
+     "end_ma": 4499.999,
+     "what": "For about a thousand years the air is vaporised rock and it rains lava.",
+     "look": "The Earth looks like a small star, or a fiery Jupiter wrapped in bright clouds. No surface can be seen, only white to orange cloud bands near 2,500 K, dropping about a metre of molten rain a day.",
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "dispute": null,
+     "after_impact": {
+      "begin": 0.01,
+      "end": 1000,
+      "unit": "years"
+     }
+    },
+    {
+     "id": "magma-ocean",
+     "name": "A planet of lava",
+     "begin_ma": 4499.999,
+     "end_ma": 4498,
+     "what": "The rock clouds clear and leave a deep ocean of molten rock under steam.",
+     "look": "Dull red-orange under thick haze. Dark plates of crust skin over, crack, tip and founder, and bright seams open between them; the plates grow wider as it cools.",
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "dispute": "About 2 million years to freeze at the surface, or about 100,000 years in Korenaga 2023; the foundering plates are a picture taken from lava lakes, with no source here.",
+     "after_impact": {
+      "begin": 0.001,
+      "end": 2,
+      "unit": "million years"
+     }
+    },
+    {
+     "id": "steam-ocean",
+     "name": "The ocean hangs in the air",
+     "begin_ma": 4499.9989,
+     "end_ma": 4498,
+     "what": "All the water of the oceans is steam, a blanket that keeps the lava hot.",
+     "look": "A white, featureless ball of cloud. The red glow below shows only as a faint warmth through thin places, and fades as the rock freezes.",
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "dispute": "Overlaps the magma ocean; ends early if that froze early.",
+     "after_impact": {
+      "begin": 0.0011,
+      "end": 2,
+      "unit": "million years"
+     }
+    },
+    {
+     "id": "first-rain",
+     "name": "The first rain",
+     "begin_ma": 4498,
+     "end_ma": 4497.99,
+     "what": "The rock freezes, the steam breaks, and it rains for thousands of years.",
+     "look": "Dark solid ground at last, hissing. Rain sheets fall at about a metre a year, flash to steam in low places, then pool; the pools join until water covers nearly everything.",
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "dispute": "The rate is sourced; thousands of years is our sum from that rate and the depth of the sea.",
+     "after_impact": {
+      "begin": 2,
+      "end": 2.01,
+      "unit": "million years"
+     }
+    },
+    {
+     "id": "hot-ocean",
+     "name": "A hot sea under a heavy sky",
+     "begin_ma": 4497.99,
+     "end_ma": 4400,
+     "what": "A deep, hot ocean lies under air about a hundred times as heavy as ours.",
+     "look": "A steaming, dark green to grey sea with few or no lands, orange haze above, volcano plumes and frequent bright strikes. The Moon stands several times wider than now. Colours are ours.",
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "dispute": "It may have cooled in 10 million years or stayed hot for many tens of millions."
+    },
+    {
+     "id": "early-bombardment",
+     "name": "The long bombardment",
+     "begin_ma": 4490,
+     "end_ma": 3500,
+     "what": "Leftovers from the making of the planets keep falling, fewer as time goes on.",
+     "look": "Early on, a giant strike every so often turns part of the globe red and wraps it in steam. Later strikes are smaller: a flash, a ring of splash, a dark round scar that crust and sea slowly erase.",
+     "confidence": "modelled",
+     "source": "nesvorny-2023",
+     "dispute": "Steady fall in recent work; a spike in the older view."
+    },
+    {
+     "id": "first-crust",
+     "name": "The oldest grains",
+     "begin_ma": 4404,
+     "end_ma": 4380,
+     "what": "The oldest bits of the Earth we can hold are tiny zircon crystals from this time.",
+     "look": "Small, dark, low patches of crust, often drowned and resurfaced with fresh melt. At close range, a pale crystal growing in cooling rock.",
+     "confidence": "measured",
+     "source": "pearce-2018",
+     "dispute": "4,404 Ma, give or take 8; Brasser et al. 2020 use 4,380 as the oldest."
+    },
+    {
+     "id": "last-boiling",
+     "name": "The last time the sea boiled",
+     "begin_ma": 4320,
+     "end_ma": 4300,
+     "what": "A body over 500 km wide could still boil the oceans about now.",
+     "look": "A body about a twenty-fifth as wide as the Earth comes down. A shell of rock vapour races round, the blue goes white, and the sea steams away and rains back.",
+     "confidence": "modelled",
+     "source": "marchi-2014",
+     "dispute": "A median from chance simulations, not a known event; in one run in ten it comes as late as 4,000 Ma."
+    },
+    {
+     "id": "late-heavy-bombardment",
+     "name": "The late heavy bombardment, if it happened",
+     "begin_ma": 3950,
+     "end_ma": 3700,
+     "what": "Some Moon rocks once hinted at a sudden storm of impacts about now.",
+     "look": "Draw no storm. Show the tail end: a few large strikes on the Moon and the Earth, spaced well apart.",
+     "confidence": "modelled",
+     "source": "morbidelli-2018",
+     "dispute": "The storm rests largely on samples splashed with debris from one basin, Imbrium; most recent studies prefer a steady decline."
+    }
+   ]
+  },
+  "moon": {
+   "curves": {
+    "surface_molten": {
+     "label": "Moon surface that is molten",
+     "unit": "share of surface, 0 to 1",
+     "meaning": "Share of the face that is open melt. Dates from the sources, shares mostly ours.",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 4499.999999996007,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "kegerreis-2022",
+       "note": "Outer layers molten, about 4,000 K or more"
+      },
+      {
+       "ma": 4499.9998,
+       "value": 1,
+       "low": 0.5,
+       "high": 1,
+       "confidence": "guess",
+       "source": "salmon-2012",
+       "note": "Source: large bodies stay above 1,000 K for about 100 years and arriving debris is melt"
+      },
+      {
+       "ma": 4499.99,
+       "value": 0.5,
+       "low": 0,
+       "high": 1,
+       "confidence": "guess",
+       "source": "wikipedia-lunar-magma-ocean",
+       "note": "Pale crust floats up once about 80 percent of the melt has set; how soon is not given"
+      },
+      {
+       "ma": 4499,
+       "value": 0.1,
+       "low": 0,
+       "high": 1,
+       "confidence": "guess",
+       "source": "maurice-2020",
+       "note": "A floating lid forms and slows the cooling; share and date are ours"
+      },
+      {
+       "ma": 4429,
+       "value": 0.01,
+       "low": 0,
+       "high": 0.1,
+       "confidence": "guess",
+       "source": "dauphas-2025",
+       "note": "Over 99 percent of the magma ocean set by 4,429 Ma, give or take 76"
+      },
+      {
+       "ma": 4360,
+       "value": 0.01,
+       "low": 0,
+       "high": 0.1,
+       "confidence": "guess",
+       "source": null,
+       "note": "Quiet before the tidal heating"
+      },
+      {
+       "ma": 4350,
+       "value": 0.3,
+       "low": 0,
+       "high": 1,
+       "confidence": "guess",
+       "source": "nimmo-2024",
+       "note": "Tides melt the inside and new lava recycles the crust; the share open at once is ours"
+      },
+      {
+       "ma": 4320,
+       "value": 0.01,
+       "low": 0,
+       "high": 0.3,
+       "confidence": "guess",
+       "source": "nimmo-2024",
+       "note": "Heating lasts a few to several tens of million years"
+      },
+      {
+       "ma": 3500,
+       "value": 0.001,
+       "low": 0,
+       "high": null,
+       "confidence": "guess",
+       "source": "needham-2017",
+       "note": "Mare lava, a little at a time"
+      },
+      {
+       "ma": 0,
+       "value": 0,
+       "low": 0,
+       "high": 0,
+       "confidence": "guess",
+       "source": null,
+       "note": "No open lava today; common knowledge, no source opened"
+      }
+     ]
+    },
+    "magma_ocean_left": {
+     "label": "Liquid left in the Moon's magma ocean",
+     "unit": "share of its first volume, 0 to 1",
+     "meaning": "How much of the global melt is still liquid under the crust.",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 4499.9998,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "barr-2016",
+       "note": "First depth put at 200 to 300 km there, 1,000 km or more elsewhere"
+      },
+      {
+       "ma": 4499,
+       "value": 0.2,
+       "low": 0,
+       "high": 1,
+       "confidence": "guess",
+       "source": "wikipedia-lunar-magma-ocean",
+       "note": "Crust starts at about 80 percent set; the date is ours"
+      },
+      {
+       "ma": 4429,
+       "value": 0.01,
+       "low": 0,
+       "high": 0.2,
+       "confidence": "modelled",
+       "source": "dauphas-2025",
+       "note": "Over 99 percent set at 4,429 Ma, give or take 76. In Maurice et al. 2020 setting takes 150 to 200 million years from 4,425 Ma"
+      },
+      {
+       "ma": 4250,
+       "value": 0,
+       "low": 0,
+       "high": 0.01,
+       "confidence": "guess",
+       "source": "maurice-2020",
+       "note": "End of the slowest version"
+      }
+     ]
+    },
+    "maria": {
+     "label": "Dark plains",
+     "unit": "share of the whole Moon, 0 to 1",
+     "meaning": "Share covered by the dark lava plains. Only the final share is measured; the climb is our curve through the published dates.",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 4200,
+       "value": 0,
+       "low": 0,
+       "high": null,
+       "confidence": "guess",
+       "source": "wikipedia-lunar-mare",
+       "note": "Oldest dated mare rock is about 4,200 Ma"
+      },
+      {
+       "ma": 3900,
+       "value": 0.01,
+       "low": 0,
+       "high": null,
+       "confidence": "guess",
+       "source": "needham-2017",
+       "note": "Main flooding begins about 3,900 Ma"
+      },
+      {
+       "ma": 3800,
+       "value": 0.04,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "needham-2017",
+       "note": "Serenitatis fills about now"
+      },
+      {
+       "ma": 3500,
+       "value": 0.11,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "needham-2017",
+       "note": "Greatest outpouring; Imbrium and Procellarum"
+      },
+      {
+       "ma": 3100,
+       "value": 0.15,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "needham-2017",
+       "note": "End of the peak"
+      },
+      {
+       "ma": 2030,
+       "value": 0.158,
+       "low": null,
+       "high": 0.16,
+       "confidence": "guess",
+       "source": "wikipedia-lunar-mare",
+       "note": "Youngest returned samples, from Chang'e-5"
+      },
+      {
+       "ma": 1200,
+       "value": 0.16,
+       "low": null,
+       "high": 0.16,
+       "confidence": "modelled",
+       "source": "wikipedia-lunar-mare",
+       "note": "Youngest flows by crater counts"
+      },
+      {
+       "ma": 0,
+       "value": 0.16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wikipedia-lunar-mare",
+       "note": "Today, nearly all on the near side"
+      }
+     ]
+    }
+   },
+   "basins": [
+    {
+     "name": "South Pole-Aitken",
+     "ma": 4247,
+     "low": 4242,
+     "high": 4252,
+     "diameter_km": 2400,
+     "confidence": "measured",
+     "source": "su-2025",
+     "note": "Far side. Dated from impact melt brought back by Chang'e-6; the most certain old basin",
+     "lat": -53.0,
+     "lon": -169.0,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Nectaris",
+     "ma": 4200,
+     "low": 3920,
+     "high": 4290,
+     "diameter_km": 885,
+     "confidence": "modelled",
+     "source": "zellner-2017",
+     "note": "3,920 to 4,200 Ma there and called uncertain; 4,210 to 4,290 in Nesvorny et al. 2023",
+     "lat": -15.6,
+     "lon": 35.1,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Serenitatis",
+     "ma": 4000,
+     "low": 3830,
+     "high": 4100,
+     "diameter_km": 923,
+     "confidence": "guess",
+     "source": "zellner-2017",
+     "note": "3,830 to 4,100 or older; the value is ours",
+     "lat": 25.4,
+     "lon": 18.8,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Crisium",
+     "ma": 3900,
+     "low": null,
+     "high": null,
+     "diameter_km": 1076,
+     "confidence": "modelled",
+     "source": "zellner-2017",
+     "note": "Uncertain",
+     "lat": 16.8,
+     "lon": 58.4,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Korolev",
+     "ma": 3900,
+     "low": null,
+     "high": null,
+     "diameter_km": 417,
+     "confidence": "modelled",
+     "source": "su-2025",
+     "note": "By crater counts",
+     "lat": -4.4,
+     "lon": -157.8,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Imbrium",
+     "ma": 3920,
+     "low": 3720,
+     "high": 3930,
+     "diameter_km": 1321,
+     "confidence": "measured",
+     "source": "nesvorny-2023",
+     "note": "The big ring on the near side. 3,850 to 3,920 in Su et al. 2025, 3,720 to 3,930 in Zellner 2017",
+     "lat": 37,
+     "lon": -18.5,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Apollo",
+     "ma": 3870,
+     "low": 3870,
+     "high": 4100,
+     "diameter_km": 492,
+     "confidence": "modelled",
+     "source": "su-2025",
+     "note": "The 3,870 date is that paper's proposal; crater counts say 3,900 to 4,100",
+     "lat": -36.1,
+     "lon": -151.7,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Schrodinger",
+     "ma": 3800,
+     "low": null,
+     "high": null,
+     "diameter_km": 326,
+     "confidence": "modelled",
+     "source": "su-2025",
+     "note": "By crater counts",
+     "lat": -74.9,
+     "lon": 133.5,
+     "place_source": "neumann-2015"
+    },
+    {
+     "name": "Orientale",
+     "ma": 3800,
+     "low": 3700,
+     "high": 3850,
+     "diameter_km": 937,
+     "confidence": "modelled",
+     "source": "su-2025",
+     "note": "The bull's-eye on the edge; 3,700 to 3,850 in Morbidelli et al. 2012",
+     "lat": -20.1,
+     "lon": -94.8,
+     "place_source": "neumann-2015"
+    }
+   ],
+   "stages": [
+    {
+     "id": "moon-gathers",
+     "name": "The Moon gathers",
+     "begin_ma": 4499.99999999943,
+     "end_ma": 4499.9998,
+     "what": "The Moon comes together close to the Earth, in hours or in a century or so.",
+     "look": "Fast version: one glowing clump rounds itself off within a day. Slow version: many red-hot moonlets collide outside the ring and one wins, then the ring feeds it small ones for about 200 years.",
+     "confidence": "modelled",
+     "source": "salmon-2012",
+     "dispute": "Hours in Kegerreis et al. 2022; a few months in simple models; about 100 to 200 years when the disc behaves as a fluid.",
+     "after_impact": {
+      "begin": 0.0006,
+      "end": 200,
+      "unit": "years"
+     }
+    },
+    {
+     "id": "molten-moon",
+     "name": "A molten Moon",
+     "begin_ma": 4499.9998,
+     "end_ma": 4499,
+     "what": "The young Moon is a ball of lava filling much more of the sky than today.",
+     "look": "An orange-red disc about ten times as wide as our Moon at first, with a thin dark skin that keeps splitting. Width is our sum from the distance of about 6 Earth radii.",
+     "confidence": "modelled",
+     "source": "salmon-2012",
+     "dispute": null,
+     "after_impact": {
+      "begin": 200,
+      "end": 1000000,
+      "unit": "years"
+     }
+    },
+    {
+     "id": "pale-crust",
+     "name": "A pale crust floats up",
+     "begin_ma": 4499,
+     "end_ma": 4429,
+     "what": "Light crystals float to the top and make the Moon's bright highlands.",
+     "look": "Pale grey rafts gather and join over the red until only cracks glow. The bright face of the Moon today is this crust.",
+     "confidence": "modelled",
+     "source": "dauphas-2025",
+     "dispute": "Finished near 4,430 Ma in one study; others allow 200 million years."
+    },
+    {
+     "id": "moon-remelts",
+     "name": "The Moon melts again",
+     "begin_ma": 4360,
+     "end_ma": 4320,
+     "what": "The pull of the Earth may have kneaded the Moon until it melted a second time.",
+     "look": "The grey face breaks out in wide lava floods, old scars vanish, then it dulls again. Give it a slow squeeze in and out, too small to see in life.",
+     "confidence": "modelled",
+     "source": "nimmo-2024",
+     "dispute": "A new idea that would explain why so many Moon rocks give the same age, 4,350 Ma."
+    },
+    {
+     "id": "basins",
+     "name": "The Moon is scarred",
+     "begin_ma": 4250,
+     "end_ma": 3700,
+     "what": "Forty to fifty great basins are punched into the Moon over hundreds of millions of years.",
+     "look": "Strike after strike, well spaced: flash, spreading curtain of debris, rings that freeze in place, rays that fade. Imbrium comes late and is the one to feature.",
+     "confidence": "modelled",
+     "source": "morbidelli-2018",
+     "dispute": "Basins older than about 4,350 Ma may have been wiped away."
+    },
+    {
+     "id": "south-pole-aitken",
+     "name": "The great southern basin",
+     "begin_ma": 4247,
+     "end_ma": 4247,
+     "what": "A huge impact opens the largest and oldest basin we can date on the Moon.",
+     "look": "On the far side, a hollow 2,400 km wide with a pool of melt that glows, crusts over and darkens. From the Earth only a glare round the edge would show.",
+     "confidence": "measured",
+     "source": "su-2025",
+     "dispute": null
+    },
+    {
+     "id": "imbrium",
+     "name": "Imbrium",
+     "begin_ma": 3920,
+     "end_ma": 3920,
+     "what": "A late impact makes the huge ring that later fills to become a dark eye of the Moon.",
+     "look": "On the near side, upper left as seen from the north. Debris streaks radiate across the whole face, which is why its dust turns up in so many samples.",
+     "confidence": "measured",
+     "source": "nesvorny-2023",
+     "dispute": "3,720 to 3,930 Ma in the literature."
+    },
+    {
+     "id": "dark-plains",
+     "name": "The dark plains fill",
+     "begin_ma": 3900,
+     "end_ma": 1200,
+     "what": "Lava wells up into the basins and paints the face we know.",
+     "look": "Low red cracks inside the basins, then smooth dark sheets that spread to the rims and stop. Serenitatis first, then Imbrium and the wide Procellarum plain; mostly by 3,100 Ma.",
+     "confidence": "modelled",
+     "source": "needham-2017",
+     "dispute": null
+    },
+    {
+     "id": "quiet-moon",
+     "name": "The Moon goes quiet",
+     "begin_ma": 1200,
+     "end_ma": 0,
+     "what": "Little changes but small craters, while the Moon slowly drifts away.",
+     "look": "A still grey face, slightly smaller in the sky as time runs on. A rare small strike leaves bright rays.",
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "dispute": null
+    }
+   ]
+  },
+  "life": {
+   "curves": {
+    "marine_genera": {
+     "label": "Kinds of sea animal",
+     "unit": "genera",
+     "meaning": "Number of genera of marine animals known to cross each boundary, counted by us from first and last appearances. It is the raw fossil count, with no correction for how much rock survives. The package's own plotted totals also count a genus in the stage after it died out, so they are higher and were not used.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 538.8,
+       "value": 26,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Fortunian"
+      },
+      {
+       "ma": 529.0,
+       "value": 137,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 2"
+      },
+      {
+       "ma": 521.0,
+       "value": 160,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 3"
+      },
+      {
+       "ma": 514.0,
+       "value": 186,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 4"
+      },
+      {
+       "ma": 509.0,
+       "value": 198,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wuliuan"
+      },
+      {
+       "ma": 504.5,
+       "value": 320,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Drumian"
+      },
+      {
+       "ma": 500.5,
+       "value": 316,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Guzhangian"
+      },
+      {
+       "ma": 497.0,
+       "value": 194,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Paibian"
+      },
+      {
+       "ma": 494.0,
+       "value": 297,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Jiangshanian"
+      },
+      {
+       "ma": 489.5,
+       "value": 414,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 10"
+      },
+      {
+       "ma": 485.4,
+       "value": 188,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tremadocian"
+      },
+      {
+       "ma": 477.7,
+       "value": 474,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Floian"
+      },
+      {
+       "ma": 470.0,
+       "value": 721,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Dapingian"
+      },
+      {
+       "ma": 467.3,
+       "value": 675,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Darriwilian"
+      },
+      {
+       "ma": 458.4,
+       "value": 1123,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sandbian"
+      },
+      {
+       "ma": 453.0,
+       "value": 1371,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Katian"
+      },
+      {
+       "ma": 445.3,
+       "value": 1837,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Ordovician, first blow, so the fall shows as sudden"
+      },
+      {
+       "ma": 445.2,
+       "value": 1260,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hirnantian"
+      },
+      {
+       "ma": 443.8,
+       "value": 717,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rhuddanian"
+      },
+      {
+       "ma": 440.8,
+       "value": 1006,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aeronian"
+      },
+      {
+       "ma": 438.5,
+       "value": 1066,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Telychian"
+      },
+      {
+       "ma": 433.4,
+       "value": 1042,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sheinwoodian"
+      },
+      {
+       "ma": 430.5,
+       "value": 1009,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Homerian"
+      },
+      {
+       "ma": 427.4,
+       "value": 1186,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gorstian"
+      },
+      {
+       "ma": 425.6,
+       "value": 1083,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ludfordian"
+      },
+      {
+       "ma": 423.0,
+       "value": 1185,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pridoli"
+      },
+      {
+       "ma": 419.2,
+       "value": 946,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lochkovian"
+      },
+      {
+       "ma": 410.8,
+       "value": 1303,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pragian"
+      },
+      {
+       "ma": 407.6,
+       "value": 1449,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Emsian"
+      },
+      {
+       "ma": 393.3,
+       "value": 1340,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Eifelian"
+      },
+      {
+       "ma": 387.7,
+       "value": 1390,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Givetian"
+      },
+      {
+       "ma": 382.7,
+       "value": 1027,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Frasnian"
+      },
+      {
+       "ma": 372.3,
+       "value": 1551,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the Late Devonian, so the fall shows as sudden"
+      },
+      {
+       "ma": 372.2,
+       "value": 853,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Famennian"
+      },
+      {
+       "ma": 358.9,
+       "value": 693,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tournaisian"
+      },
+      {
+       "ma": 346.7,
+       "value": 1154,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Visean"
+      },
+      {
+       "ma": 330.9,
+       "value": 1210,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serpukhovian"
+      },
+      {
+       "ma": 323.2,
+       "value": 881,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bashkirian"
+      },
+      {
+       "ma": 315.2,
+       "value": 1066,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Moscovian"
+      },
+      {
+       "ma": 307.0,
+       "value": 1091,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kasimovian"
+      },
+      {
+       "ma": 303.7,
+       "value": 1068,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gzhelian"
+      },
+      {
+       "ma": 298.9,
+       "value": 912,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Asselian"
+      },
+      {
+       "ma": 293.52,
+       "value": 1158,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sakmarian"
+      },
+      {
+       "ma": 290.1,
+       "value": 1214,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Artinskian"
+      },
+      {
+       "ma": 283.5,
+       "value": 1214,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kungurian"
+      },
+      {
+       "ma": 273.01,
+       "value": 1075,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Roadian"
+      },
+      {
+       "ma": 266.9,
+       "value": 1167,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wordian"
+      },
+      {
+       "ma": 264.28,
+       "value": 1106,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Capitanian"
+      },
+      {
+       "ma": 259.51,
+       "value": 724,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wuchiapingian"
+      },
+      {
+       "ma": 254.14,
+       "value": 782,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Changhsingian"
+      },
+      {
+       "ma": 252.002,
+       "value": 782,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Permian, so the fall shows as sudden"
+      },
+      {
+       "ma": 251.902,
+       "value": 269,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Induan"
+      },
+      {
+       "ma": 251.2,
+       "value": 376,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Olenekian"
+      },
+      {
+       "ma": 247.2,
+       "value": 393,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Anisian"
+      },
+      {
+       "ma": 242.0,
+       "value": 620,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ladinian"
+      },
+      {
+       "ma": 237.0,
+       "value": 696,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Carnian"
+      },
+      {
+       "ma": 227.0,
+       "value": 803,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Norian"
+      },
+      {
+       "ma": 208.5,
+       "value": 726,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rhaetian"
+      },
+      {
+       "ma": 201.5,
+       "value": 818,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Triassic, so the fall shows as sudden"
+      },
+      {
+       "ma": 201.4,
+       "value": 477,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hettangian"
+      },
+      {
+       "ma": 199.5,
+       "value": 759,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sinemurian"
+      },
+      {
+       "ma": 192.9,
+       "value": 877,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pliensbachian"
+      },
+      {
+       "ma": 184.2,
+       "value": 919,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Toarcian"
+      },
+      {
+       "ma": 174.7,
+       "value": 887,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aalenian"
+      },
+      {
+       "ma": 170.9,
+       "value": 1068,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bajocian"
+      },
+      {
+       "ma": 168.2,
+       "value": 1192,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bathonian"
+      },
+      {
+       "ma": 165.3,
+       "value": 1286,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Callovian"
+      },
+      {
+       "ma": 161.5,
+       "value": 1229,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Oxfordian"
+      },
+      {
+       "ma": 154.8,
+       "value": 1523,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kimmeridgian"
+      },
+      {
+       "ma": 149.2,
+       "value": 1511,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tithonian"
+      },
+      {
+       "ma": 145.0,
+       "value": 1181,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Berriasian"
+      },
+      {
+       "ma": 139.8,
+       "value": 1470,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Valanginian"
+      },
+      {
+       "ma": 132.6,
+       "value": 1538,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hauterivian"
+      },
+      {
+       "ma": 125.77,
+       "value": 1745,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Barremian"
+      },
+      {
+       "ma": 121.4,
+       "value": 1600,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aptian"
+      },
+      {
+       "ma": 113.0,
+       "value": 1661,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Albian"
+      },
+      {
+       "ma": 100.5,
+       "value": 1700,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Cenomanian"
+      },
+      {
+       "ma": 93.9,
+       "value": 2243,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Turonian"
+      },
+      {
+       "ma": 89.8,
+       "value": 2355,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Coniacian"
+      },
+      {
+       "ma": 86.3,
+       "value": 2564,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Santonian"
+      },
+      {
+       "ma": 83.6,
+       "value": 2670,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Campanian"
+      },
+      {
+       "ma": 72.1,
+       "value": 2878,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Maastrichtian"
+      },
+      {
+       "ma": 66.1,
+       "value": 3398,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Cretaceous, so the fall shows as sudden"
+      },
+      {
+       "ma": 66.0,
+       "value": 1656,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Danian"
+      },
+      {
+       "ma": 61.6,
+       "value": 1938,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Selandian"
+      },
+      {
+       "ma": 59.2,
+       "value": 1938,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Thanetian"
+      },
+      {
+       "ma": 56.0,
+       "value": 2223,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ypresian"
+      },
+      {
+       "ma": 47.8,
+       "value": 3209,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lutetian"
+      },
+      {
+       "ma": 41.2,
+       "value": 3753,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bartonian"
+      },
+      {
+       "ma": 37.71,
+       "value": 3672,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Priabonian"
+      },
+      {
+       "ma": 33.9,
+       "value": 3438,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rupelian"
+      },
+      {
+       "ma": 27.82,
+       "value": 3722,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Chattian"
+      },
+      {
+       "ma": 23.03,
+       "value": 3879,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aquitanian"
+      },
+      {
+       "ma": 20.44,
+       "value": 4999,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Burdigalian"
+      },
+      {
+       "ma": 15.98,
+       "value": 5178,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Langhian"
+      },
+      {
+       "ma": 13.82,
+       "value": 5397,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serravallian"
+      },
+      {
+       "ma": 11.63,
+       "value": 5069,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tortonian"
+      },
+      {
+       "ma": 7.246,
+       "value": 5398,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Messinian"
+      },
+      {
+       "ma": 5.333,
+       "value": 4842,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Zanclean"
+      },
+      {
+       "ma": 0,
+       "value": 5233,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Living genera with a fossil record; recent counts run high because living forms are easier to know"
+      }
+     ]
+    },
+    "largest_body": {
+     "label": "Largest living thing",
+     "unit": "power of ten of volume in cubic mm",
+     "meaning": "Volume of the largest known organism of any kind. The paper gives its rise in powers of ten, with most values only in a figure, so points marked modelled are our sums from the text.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 3500,
+       "value": -3.8,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "payne-2009",
+       "note": "Total rise is about 16 powers of ten; counted back from the giant sequoia"
+      },
+      {
+       "ma": 1950,
+       "value": -3.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "payne-2009",
+       "note": "Before the first jump of about 6 powers of ten; little change since the start"
+      },
+      {
+       "ma": 1890,
+       "value": 2.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "payne-2009",
+       "note": "After the first jump, at about 1,900 Ma: Grypania, a coiled ribbon. Its date and nature are debated"
+      },
+      {
+       "ma": 600,
+       "value": 2.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "payne-2009",
+       "note": "Flat for over a billion years. Second jump of about 6 powers of ten begins"
+      },
+      {
+       "ma": 558,
+       "value": 6.7,
+       "low": 6,
+       "high": 6.8,
+       "confidence": "guess",
+       "source": "payne-2011",
+       "note": "Dickinsonia: our sum for an oval about 1.2 by 1 m and 5 mm thick; thickness from this source, width from National Geographic, date from gizmodo-2018"
+      },
+      {
+       "ma": 450,
+       "value": 8.4,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "payne-2011",
+       "note": "Giant straight-shelled cephalopod, corrected down from the 2009 paper"
+      },
+      {
+       "ma": 0,
+       "value": 12.2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wikipedia-general-sherman",
+       "note": "Giant sequoia, trunk of 1,487 cubic metres"
+      }
+     ]
+    },
+    "largest_animal": {
+     "label": "Largest animal",
+     "unit": "power of ten of volume in cubic mm",
+     "meaning": "As above, for animals only. Dinosaurs add little to the record on this scale.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 558,
+       "value": 6.7,
+       "low": 6,
+       "high": 6.8,
+       "confidence": "guess",
+       "source": "payne-2011",
+       "note": "Dickinsonia, our sum"
+      },
+      {
+       "ma": 450,
+       "value": 8.4,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "payne-2011",
+       "note": "Straight-shelled cephalopod"
+      },
+      {
+       "ma": 0,
+       "value": 10.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "payne-2009",
+       "note": "Blue whale, about 1.5 powers of ten below the giant sequoia"
+      }
+     ]
+    },
+    "cell_types": {
+     "label": "Kinds of cell in the most complex animal",
+     "unit": "cell types",
+     "meaning": "A published measure of complexity: how many kinds of cell the most complex animal of the day is built from. The paper finds a roughly steady climb of about one type each 3 million years, a little faster at first.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 3480,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Single cells"
+      },
+      {
+       "ma": 700,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Animals not yet known; some algae already had a few kinds"
+      },
+      {
+       "ma": 600,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "valentine-1994",
+       "note": "Origin of animals near 600 Ma in that paper; four types as in the simplest living animals"
+      },
+      {
+       "ma": 300,
+       "value": 102,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "valentine-1994",
+       "note": "Halfway along a straight line; no figure given"
+      },
+      {
+       "ma": 0,
+       "value": 200,
+       "low": 200,
+       "high": null,
+       "confidence": "measured",
+       "source": "valentine-1994",
+       "note": "Over 200 in humans and their kin"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "origin",
+     "name": "Life begins, somewhere",
+     "begin_ma": 4500,
+     "end_ma": 4200,
+     "what": "Nobody knows where or exactly when life began.",
+     "look": "Show two or three candidate places side by side and commit to none: a chimney on the sea floor, a steaming pool on land, a shallow vent between them. Nothing alive need be shown.",
+     "confidence": "guess",
+     "source": "omran-2020",
+     "dispute": "Deep vents, land hot springs or shallow vents; it may have begun more than once."
+    },
+    {
+     "id": "luca",
+     "name": "The shared ancestor",
+     "begin_ma": 4330,
+     "end_ma": 4090,
+     "what": "Everything alive today descends from one kind of cell that lived about now.",
+     "look": "A plain rod or ball under a microscope among many others, for it lived in a community. It ate hydrogen and carbon dioxide and had no need of light or oxygen.",
+     "confidence": "modelled",
+     "source": "moody-2024",
+     "dispute": "From molecular clocks, about 700 million years before the oldest widely accepted fossil; the full range is 3,940 to 4,520 Ma."
+    },
+    {
+     "id": "disputed-traces",
+     "name": "Faint traces",
+     "begin_ma": 3700,
+     "end_ma": 3700,
+     "what": "Carbon and small cones in Greenland rock may be signs of life, or may not.",
+     "look": "Grey, squeezed rock with cone shapes 1 to 4 cm high. Draw them faintly.",
+     "confidence": "modelled",
+     "source": "nutman-2016",
+     "dispute": "A second team says the cones were made by the rock being squeezed (gizmodo-2018)."
+    },
+    {
+     "id": "stromatolites",
+     "name": "Living rock",
+     "begin_ma": 3480,
+     "end_ma": 3400,
+     "what": "Mats of microbes build the first widely accepted fossils, in and near hot springs.",
+     "look": "Low domes and cones of thin rusty layers in shallow water and at the edge of steaming pools. Slimy skins on top, a few millimetres of growth at a time.",
+     "confidence": "measured",
+     "source": "djokic-2017",
+     "dispute": "Date is firm; that microbes made them is widely but not wholly accepted."
+    },
+    {
+     "id": "oxygen-makers",
+     "name": "Living on light and water",
+     "begin_ma": 3400,
+     "end_ma": 2900,
+     "what": "Some bacteria learn to split water with sunlight and give off oxygen.",
+     "look": "Blue-green films spread over sunlit mats with small bubbles caught in them. The sky does not change yet.",
+     "confidence": "modelled",
+     "source": "fournier-2021",
+     "dispute": "From molecular clocks; the first sure sign in the rocks is the rise of oxygen, about 2,430 Ma."
+    },
+    {
+     "id": "oxygen-rises",
+     "name": "Oxygen fills the air",
+     "begin_ma": 2460,
+     "end_ma": 2060,
+     "what": "Oxygen builds up in the air for the first time and rusts the land.",
+     "look": "The haze thins and the sky turns bluer, bare ground reddens. The sky colour is our inference. Ice comes and goes at the same time.",
+     "confidence": "modelled",
+     "source": "gumsley-2017",
+     "dispute": "Fits and starts, not one step."
+    },
+    {
+     "id": "complex-cells",
+     "name": "Cells with rooms inside",
+     "begin_ma": 1650,
+     "end_ma": 1635,
+     "what": "The first sure fossils of cells like ours, with inner parts, date from here.",
+     "look": "Round, wrinkled or spiny cells many times wider than a bacterium, drifting in dim coastal water.",
+     "confidence": "measured",
+     "source": "miao-2024",
+     "dispute": "The larger, older ribbon called Grypania, about 1,900 Ma, may or may not be one."
+    },
+    {
+     "id": "first-many-celled",
+     "name": "Threads of many cells",
+     "begin_ma": 1635,
+     "end_ma": 1635,
+     "what": "Cells of this kind are already living joined together in threads.",
+     "look": "Unbranched green-brown threads up to nearly 1 mm long and as thin as a hair, built like a row of barrels.",
+     "confidence": "measured",
+     "source": "miao-2024",
+     "dispute": null
+    },
+    {
+     "id": "red-algae",
+     "name": "Red seaweed",
+     "begin_ma": 1060,
+     "end_ma": 1030,
+     "what": "A small red seaweed is the oldest fossil that clearly belongs to a living group of complex life.",
+     "look": "Tufts of fine reddish threads standing up from a holdfast on shallow rock. The habit is from general knowledge, the date is sourced.",
+     "confidence": "measured",
+     "source": "gibson-2018",
+     "dispute": "The parts that catch light in such cells may go back to about 1,250 Ma, by molecular clock."
+    },
+    {
+     "id": "first-animals",
+     "name": "The first animals",
+     "begin_ma": 800,
+     "end_ma": 600,
+     "what": "Animals begin at some point here, small, soft and leaving no sure fossil.",
+     "look": "Leave it dim: tiny soft blobs or sponges on a dark sea floor, clearly marked as a guess.",
+     "confidence": "modelled",
+     "source": "durbin-2026",
+     "dispute": "Clocks say 800 to 700 Ma or even up to 1,000 Ma (dohrmann-2017); no body fossils are known from before the Ediacaran."
+    },
+    {
+     "id": "life-under-ice",
+     "name": "Life under the ice",
+     "begin_ma": 717.5,
+     "end_ma": 634.7,
+     "what": "Life lasts through two global freezes.",
+     "look": "White globe with a dark band of cracks or meltwater ponds. Close up, green and brown mats in ponds on dusty ice.",
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "dispute": "How much open water remained is argued over."
+    },
+    {
+     "id": "ediacaran",
+     "name": "Quilted creatures",
+     "begin_ma": 570,
+     "end_ma": 538.8,
+     "what": "Soft, strange creatures up to over a metre long spread across the sea floor.",
+     "look": "Upright fronds sway on stalks; flat ribbed ovals like Dickinsonia lie on a wrinkled microbial mat. No eyes, no legs, no chase.",
+     "confidence": "measured",
+     "source": "natgeo-2018",
+     "dispute": "Traces of cholesterol suggest that Dickinsonia was an animal; many of the others are still unplaced."
+    },
+    {
+     "id": "cambrian",
+     "name": "The Cambrian explosion",
+     "begin_ma": 538.8,
+     "end_ma": 500,
+     "what": "Most main groups of animals appear in the rocks, with eyes, legs and shells.",
+     "look": "The mat is churned up. Trilobites from about 521 Ma, spiny crawlers, and large swimmers with grasping arms. Everything now moves with purpose.",
+     "confidence": "measured",
+     "source": "daley-2018",
+     "dispute": "A fast real burst, or partly a burst of things that fossilise."
+    },
+    {
+     "id": "first-fish",
+     "name": "The first fish",
+     "begin_ma": 518,
+     "end_ma": 518,
+     "what": "A swimmer 2.5 cm long carries the beginnings of a backbone.",
+     "look": "A slim, pale, thumb-long sliver with zigzag muscle bands, a low sail-like fin and no jaws, in a loose shoal.",
+     "confidence": "measured",
+     "source": "wikipedia-haikouichthys",
+     "dispute": "An early cousin of the backboned animals, perhaps not a full member."
+    },
+    {
+     "id": "land-plants",
+     "name": "Green on land",
+     "begin_ma": 515,
+     "end_ma": 469,
+     "what": "Small plants related to mosses creep onto wet ground.",
+     "look": "A thin green film and low cushions beside streams, on otherwise bare brown rock.",
+     "confidence": "modelled",
+     "source": "morris-2018",
+     "dispute": "Clocks say as early as 515 Ma; first sure spores about 469 Ma."
+    },
+    {
+     "id": "end-ordovician",
+     "name": "End-Ordovician extinction",
+     "begin_ma": 444,
+     "end_ma": 443.1,
+     "what": "About 86 percent of species are lost as ice grows and sea level falls.",
+     "look": null,
+     "confidence": "modelled",
+     "source": "owid-extinctions",
+     "dispute": null
+    },
+    {
+     "id": "first-insects",
+     "name": "Six legs on land",
+     "begin_ma": 410,
+     "end_ma": 400,
+     "what": "Tiny insect relatives live among the first knee-high plants.",
+     "look": "A springtail about a millimetre long among leafless green stems by a hot spring. Sizes are ours.",
+     "confidence": "measured",
+     "source": "haug-2017",
+     "dispute": "Clocks put insects much earlier; a famous jaw once called the oldest insect may be a centipede."
+    },
+    {
+     "id": "forests",
+     "name": "The first forests",
+     "begin_ma": 393,
+     "end_ma": 383,
+     "what": "Trees with deep roots turn bare land into forest.",
+     "look": "Trunks with fern-like leaves over dark soil, streams no longer braided but held by roots.",
+     "confidence": "measured",
+     "source": "stein-2020",
+     "dispute": null
+    },
+    {
+     "id": "four-legs",
+     "name": "Walking ashore",
+     "begin_ma": 390,
+     "end_ma": 355,
+     "what": "Fish with limbs leave the first four-footed tracks.",
+     "look": "A low, wet, salamander-shaped animal hauls over tidal mud and leaves paired prints. Water stays close by.",
+     "confidence": "measured",
+     "source": "long-2025",
+     "dispute": "Known first from tracks, with bones coming later in the record."
+    },
+    {
+     "id": "late-devonian",
+     "name": "Late Devonian extinctions",
+     "begin_ma": 372.15,
+     "end_ma": 358.86,
+     "what": "About 75 percent of species are lost in several steps.",
+     "look": null,
+     "confidence": "modelled",
+     "source": "owid-extinctions",
+     "dispute": null
+    },
+    {
+     "id": "amniotes",
+     "name": "Eggs away from water",
+     "begin_ma": 358.9,
+     "end_ma": 354,
+     "what": "Clawed tracks show animals that no longer needed to breed in water.",
+     "look": "A small lizard-shaped animal with clawed toes crosses rain-pitted mud.",
+     "confidence": "measured",
+     "source": "long-2025",
+     "dispute": "A 2025 find, up to 40 million years older than the next oldest; not yet matched by bones."
+    },
+    {
+     "id": "end-permian",
+     "name": "End-Permian extinction",
+     "begin_ma": 251.941,
+     "end_ma": 251.88,
+     "what": "The worst extinction known; estimates run from about 81 to 96 percent of sea species.",
+     "look": null,
+     "confidence": "measured",
+     "source": "burgess-2015",
+     "dispute": null
+    },
+    {
+     "id": "dinosaurs",
+     "name": "Dinosaurs",
+     "begin_ma": 231,
+     "end_ma": 66.052,
+     "what": "Dinosaurs start small and rare, then rule the land for well over a hundred million years.",
+     "look": "First a light two-legged runner among larger crocodile-like beasts. After about 232 Ma they spread; giants come later.",
+     "confidence": "measured",
+     "source": "sues-2016",
+     "dispute": "They may have begun in the Early to Middle Triassic and spread after about 232 Ma (dal-corso-2020); the oldest agreed bones are about 231 Ma."
+    },
+    {
+     "id": "mammals",
+     "name": "The first mammals",
+     "begin_ma": 225,
+     "end_ma": 205,
+     "what": "Small furry animals live in the shadow of the dinosaurs.",
+     "look": "A shrew-like animal about 20 cm long with bright eyes, out at night in leaf litter.",
+     "confidence": "measured",
+     "source": "nhm-2022",
+     "dispute": "225 Ma if Brasilodon counts, about 205 Ma by the older choice, Morganucodon."
+    },
+    {
+     "id": "end-triassic",
+     "name": "End-Triassic extinction",
+     "begin_ma": 201.4,
+     "end_ma": 201.4,
+     "what": "About 80 percent of species are lost as lava erupts along the future Atlantic; dated here to the period boundary.",
+     "look": null,
+     "confidence": "modelled",
+     "source": "ics-2026",
+     "dispute": null
+    },
+    {
+     "id": "birds",
+     "name": "Birds",
+     "begin_ma": 149,
+     "end_ma": 0,
+     "what": "One branch of small feathered dinosaurs takes to the air.",
+     "look": "A pigeon-sized flier with a short tail glides between trees; long-tailed kinds live beside it. Body size is ours.",
+     "confidence": "measured",
+     "source": "nhm-2025",
+     "dispute": "Where to draw the line between bird and dinosaur is a matter of choice."
+    },
+    {
+     "id": "flowers",
+     "name": "Flowers",
+     "begin_ma": 130,
+     "end_ma": 0,
+     "what": "Flowering plants appear as small blooms and later take over most of the land.",
+     "look": "Low plants with small plain flowers by water, then colour spreading across the green continents.",
+     "confidence": "measured",
+     "source": "salomo-2017",
+     "dispute": "Clocks suggest far older roots, even about 284 Ma, with no agreed fossils to match."
+    },
+    {
+     "id": "dinosaurs-end",
+     "name": "The day the dinosaurs ended",
+     "begin_ma": 66.052,
+     "end_ma": 66.052,
+     "what": "An asteroid ends the age of the great dinosaurs, though birds live on.",
+     "look": "Flash over the Gulf of Mexico, a dark shroud round the globe, green going brown, then ferns.",
+     "confidence": "measured",
+     "source": "sprain-2019",
+     "dispute": "Huge lava floods in India at the same time may have added to it."
+    },
+    {
+     "id": "apes",
+     "name": "Apes",
+     "begin_ma": 25.2,
+     "end_ma": 0,
+     "what": "The first apes known from fossils live in African woodland.",
+     "look": "A tailless climber moves along branches in a warm, broken wood.",
+     "confidence": "measured",
+     "source": "stevens-2013",
+     "dispute": "Clocks put the split from monkeys at 25 to 30 Ma."
+    },
+    {
+     "id": "grasslands",
+     "name": "Grass opens the land",
+     "begin_ma": 21,
+     "end_ma": 8,
+     "what": "Grass spreads and turns woods into open country.",
+     "look": "Woodland thins to a mosaic, then gold plains with herds. The greens of the continents shift paler.",
+     "confidence": "modelled",
+     "source": "uw-2023",
+     "dispute": "Patches in Africa by about 20 Ma; the wide spread long dated to 10 to 8 Ma."
+    },
+    {
+     "id": "people",
+     "name": "People",
+     "begin_ma": 0.315,
+     "end_ma": 0,
+     "what": "Our own species appears in Africa and spreads to almost all land.",
+     "look": "Small groups, fires at night, footprints leading off along a coast.",
+     "confidence": "measured",
+     "source": "richter-2017",
+     "dispute": "Oldest fossils about 315,000 years, give or take 34,000."
+    },
+    {
+     "id": "art",
+     "name": "A hand on a wall",
+     "begin_ma": 0.0678,
+     "end_ma": 0.0678,
+     "what": "Someone in Sulawesi blows paint round a hand and leaves the oldest dated picture.",
+     "look": "A red spray outline of a hand with narrowed fingers on pale limestone, by firelight.",
+     "confidence": "measured",
+     "source": "griffith-2026",
+     "dispute": "A minimum age; older art may yet be found."
+    },
+    {
+     "id": "farming",
+     "name": "Farming",
+     "begin_ma": 0.012,
+     "end_ma": 0.005,
+     "what": "People begin to sow, tend and store.",
+     "look": "Square patches of lighter green by rivers, first in the Near East, then in several places on their own.",
+     "confidence": "measured",
+     "source": "openstax-history-1",
+     "dispute": null
+    },
+    {
+     "id": "first-cities",
+     "name": "First cities",
+     "begin_ma": 0.006,
+     "end_ma": 0.005,
+     "what": "Uruk in Mesopotamia grows into one of the first cities.",
+     "look": null,
+     "confidence": "measured",
+     "source": "wikipedia-uruk",
+     "dispute": null
+    }
+   ]
+  }
+ },
+ "order": {
+  "answer": "before",
+  "plain": "The collision that made the Moon came first, at about 4,500 Ma, and the bombardment came after it and faded over the next billion years.",
+  "reason": "The basins that define the bombardment are scars on the Moon, so the Moon has to exist first. Even the oldest dated basin is about 180 to 280 million years younger than the collision, and the classic late window is about 600 million years younger.",
+  "collision": [
+   {
+    "what": "Hafnium and tungsten in Moon rocks",
+    "ma": 4517,
+    "low": 4507,
+    "high": 4527,
+    "source": "thiemens-2019",
+    "note": "About 50 million years after the start of the Solar System, range 40.5 to 60, counted here from 4,567"
+   },
+   {
+    "what": "Moon is old and was remelted",
+    "ma": 4480,
+    "low": 4430,
+    "high": 4530,
+    "source": "nimmo-2024",
+    "note": "Range given; the middle is ours"
+   },
+   {
+    "what": "Oldest Moon zircons, a minimum age",
+    "ma": 4460,
+    "low": 4429,
+    "high": 4491,
+    "source": "greer-2023",
+    "note": "The Moon must be older"
+   },
+   {
+    "what": "Moon magma ocean over 99 percent set",
+    "ma": 4429,
+    "low": 4353,
+    "high": 4505,
+    "source": "dauphas-2025",
+    "note": "Implies the Moon formed about 4,450 Ma or earlier"
+   },
+   {
+    "what": "Slow-cooling magma ocean, the young-Moon case",
+    "ma": 4425,
+    "low": 4400,
+    "high": 4450,
+    "source": "maurice-2020",
+    "note": "Hard to square with the 4,460 zircons unless those are at the edge of their error"
+   }
+  ],
+  "collision_to_draw": {
+   "ma": 4500,
+   "low": 4400,
+   "high": 4530,
+   "note": "Our choice. It matches gathered.json and lies inside most of the ranges above."
+  },
+  "basins": [
+   {
+    "what": "South Pole-Aitken",
+    "ma": 4247,
+    "low": 4242,
+    "high": 4252,
+    "source": "su-2025",
+    "note": "Far side. Dated from impact melt brought back by Chang'e-6; the most certain old basin"
+   },
+   {
+    "what": "Nectaris",
+    "ma": 4200,
+    "low": 3920,
+    "high": 4290,
+    "source": "zellner-2017",
+    "note": "3,920 to 4,200 Ma there and called uncertain; 4,210 to 4,290 in Nesvorny et al. 2023"
+   },
+   {
+    "what": "Imbrium",
+    "ma": 3920,
+    "low": 3720,
+    "high": 3930,
+    "source": "nesvorny-2023",
+    "note": "The big ring on the near side. 3,850 to 3,920 in Su et al. 2025, 3,720 to 3,930 in Zellner 2017"
+   },
+   {
+    "what": "Orientale",
+    "ma": 3800,
+    "low": 3700,
+    "high": 3850,
+    "source": "su-2025",
+    "note": "The bull's-eye on the edge; 3,700 to 3,850 in Morbidelli et al. 2012"
+   }
+  ],
+  "for_spike": [
+   {
+    "point": "Impact-melted rocks from the Apollo sites cluster near 3,900 Ma, with few older.",
+    "source": "zellner-2017"
+   },
+   {
+    "point": "A sudden shift of the giant planets could have shaken the asteroid belt and sent a second wave at about 4,100 Ma, 5 to 10 times the rate just before.",
+    "source": "morbidelli-2012"
+   },
+   {
+    "point": "A steady decline predicts about ten times more basins than the 40 to 50 we see, unless the oldest were erased.",
+    "source": "morbidelli-2018"
+   }
+  ],
+  "against_spike": [
+   {
+    "point": "Most Apollo sites lie within reach of debris from Imbrium, so the cluster may record one impact many times over.",
+    "source": "zellner-2017"
+   },
+   {
+    "point": "Moon meteorites and other samples show impacts spread over a long time, and basin ages span over 400 million years.",
+    "source": "zellner-2017"
+   },
+   {
+    "point": "South Pole-Aitken is now dated to 4,247 Ma from rock brought back from it, and crater clocks set by the near side had already put it at 4,260 to 4,310 Ma.",
+    "source": "su-2025"
+   },
+   {
+    "point": "Imbrium at 3,920 Ma fits a steady decline as a late but not strange chance event, at 15 to 35 percent odds.",
+    "source": "nesvorny-2023"
+   },
+   {
+    "point": "A remelted Moon at 4,350 Ma would have wiped the oldest basins, which removes the missing-basin problem.",
+    "source": "nimmo-2024"
+   },
+   {
+    "point": "A 2018 study by authors of the spike model says its preference goes to the steady decline.",
+    "source": "morbidelli-2018"
+   }
+  ],
+  "verdict": "Most recent work favours a steady decline. The spike is not ruled out.",
+  "sequence": [
+   "growing-earth",
+   "approach",
+   "contact",
+   "hours-after",
+   "debris-disc",
+   "moon-gathers",
+   "rock-vapour-sky",
+   "magma-ocean",
+   "steam-ocean",
+   "first-rain",
+   "hot-ocean",
+   "pale-crust",
+   "first-crust",
+   "moon-remelts",
+   "last-boiling",
+   "luca",
+   "south-pole-aitken",
+   "imbrium",
+   "dark-plains",
+   "stromatolites"
+  ]
+ },
+ "at_scale": [
+  {
+   "ma": 4567,
+   "solar_system": {
+    "text": "the Sun is new and a disc of gas and dust turns round it",
+    "source": "lammer-2021"
+   },
+   "earth": {
+    "text": "not yet a planet",
+    "source": "lammer-2021"
+   },
+   "life": {
+    "text": "none",
+    "source": null
+   },
+   "note": "Date of the start from ics-2026"
+  },
+  {
+   "ma": 4563,
+   "solar_system": {
+    "text": "the gas clears and the giant planets have formed",
+    "source": "brasser-2020"
+   },
+   "earth": {
+    "text": "perhaps half built",
+    "source": "lammer-2021"
+   },
+   "life": {
+    "text": "none",
+    "source": null
+   },
+   "note": "That the giants formed before the gas cleared is implied, not quoted"
+  },
+  {
+   "ma": 4500,
+   "solar_system": {
+    "text": "one of the last giant collisions",
+    "source": "rubie-2024"
+   },
+   "earth": {
+    "text": "struck, melted, and given a Moon",
+    "source": "kegerreis-2022"
+   },
+   "life": {
+    "text": "none",
+    "source": null
+   },
+   "note": "Drawn date; range 4,400 to 4,530"
+  },
+  {
+   "ma": 4498,
+   "solar_system": {
+    "text": "leftover rubble still thick",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "lava freezes and the first rain falls",
+    "source": "zahnle-2007"
+   },
+   "life": {
+    "text": "none known",
+    "source": "omran-2020"
+   },
+   "note": "Could be nearer 4,499.9"
+  },
+  {
+   "ma": 4350,
+   "solar_system": {
+    "text": "impacts falling away",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "sea, scraps of crust, a close Moon that melts again",
+    "source": "nimmo-2024"
+   },
+   "life": {
+    "text": "possibly under way",
+    "source": "moody-2024"
+   },
+   "note": "Remelting is a proposal"
+  },
+  {
+   "ma": 4247,
+   "solar_system": {
+    "text": "a huge body digs the Moon's oldest dated basin",
+    "source": "su-2025"
+   },
+   "earth": {
+    "text": "crust often buried by impact melt",
+    "source": "marchi-2014"
+   },
+   "life": {
+    "text": "the shared ancestor of all life, by molecular clock",
+    "source": "moody-2024"
+   },
+   "note": "Two independent dates that happen to fall together"
+  },
+  {
+   "ma": 3920,
+   "solar_system": {
+    "text": "Imbrium is struck on the Moon",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "strikes fewer but still large",
+    "source": "marchi-2014"
+   },
+   "life": {
+    "text": "microbes, unseen in the rocks",
+    "source": "moody-2024"
+   },
+   "note": "Disputed storm; draw it as a tail"
+  },
+  {
+   "ma": 3480,
+   "solar_system": {
+    "text": "dark plains flood the Moon",
+    "source": "needham-2017"
+   },
+   "earth": {
+    "text": "hot springs on volcanic land",
+    "source": "djokic-2017"
+   },
+   "life": {
+    "text": "oldest widely accepted fossils",
+    "source": "djokic-2017"
+   },
+   "note": ""
+  },
+  {
+   "ma": 2430,
+   "solar_system": {
+    "text": "quiet",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "oxygen rises and ice spreads",
+    "source": "gumsley-2017"
+   },
+   "life": {
+    "text": "light-eating bacteria change the air",
+    "source": "fournier-2021"
+   },
+   "note": ""
+  },
+  {
+   "ma": 1635,
+   "solar_system": {
+    "text": "quiet",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "little oxygen, long calm",
+    "source": "miao-2024"
+   },
+   "life": {
+    "text": "complex cells, some in threads",
+    "source": "miao-2024"
+   },
+   "note": "The calm is a common reading and is not in the cited paper"
+  },
+  {
+   "ma": 717.5,
+   "solar_system": {
+    "text": "Moon about 58 Earth radii away",
+    "source": "farhat-2022"
+   },
+   "earth": {
+    "text": "frozen from pole to tropics",
+    "source": "hoffman-2017"
+   },
+   "life": {
+    "text": "algae hold on; animals perhaps just begun",
+    "source": "durbin-2026"
+   },
+   "note": "Moon figure read between two dated points"
+  },
+  {
+   "ma": 538.8,
+   "solar_system": {
+    "text": "quiet",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "shallow seas over the continents",
+    "source": "daley-2018"
+   },
+   "life": {
+    "text": "most animal groups appear",
+    "source": "daley-2018"
+   },
+   "note": "The seas are our wording"
+  },
+  {
+   "ma": 251.9,
+   "solar_system": {
+    "text": "quiet",
+    "source": "nesvorny-2023"
+   },
+   "earth": {
+    "text": "Siberian lava and a poisoned sea",
+    "source": "burgess-2015"
+   },
+   "life": {
+    "text": "worst extinction; about 269 of 782 sea genera carry on",
+    "source": "sepkoski-2002"
+   },
+   "note": "Counts are ours from the raw list"
+  },
+  {
+   "ma": 66.052,
+   "solar_system": {
+    "text": "one asteroid finds the Earth",
+    "source": "sprain-2019"
+   },
+   "earth": {
+    "text": "impact in Mexico, lava in India",
+    "source": "sprain-2019"
+   },
+   "life": {
+    "text": "great dinosaurs end, birds and mammals go on",
+    "source": "sprain-2019"
+   },
+   "note": ""
+  },
+  {
+   "ma": 0,
+   "solar_system": {
+    "text": "Moon 60 Earth radii away and still leaving",
+    "source": "farhat-2022"
+   },
+   "earth": {
+    "text": "ice at both poles, cities and farms",
+    "source": "openstax-history-1"
+   },
+   "life": {
+    "text": "one species reads its own history",
+    "source": "richter-2017"
+   },
+   "note": "Wording ours"
+  }
+ ]
+}
