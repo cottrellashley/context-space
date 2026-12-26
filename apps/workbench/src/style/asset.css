@@ -27,7 +27,7 @@
   visibility: hidden;
 }
 .asset:has(.dial:not([hidden])) .room {
-  margin-right: 52px;
+  margin-right: 3.25rem;
 }
 
 /*
@@ -264,12 +264,6 @@
   align-items: center;
   font-size: var(--t-sm);
 }
-.heights .here {
-  margin-left: 6px;
-}
-.heights i + .here {
-  min-width: 4ch;
-}
 .heights button {
   min-width: 44px;
   height: 44px;
@@ -310,7 +304,7 @@
 /* Where the screen is wide the words stand beside the picture. */
 @media (min-width: 900px), (orientation: landscape) and (max-height: 520px) {
   .asset {
-    grid-template: auto minmax(0, 1fr) auto / minmax(240px, 340px) minmax(0, 1fr);
+    grid-template: auto minmax(0, 1fr) auto / minmax(15rem, 21.25rem) minmax(0, 1fr);
     column-gap: 40px;
   }
   .asset .room {
@@ -319,7 +313,7 @@
   }
   .notes {
     right: auto;
-    width: calc(var(--gut) + 400px);
+    width: calc(var(--gut) + 25rem);
     max-height: 70%;
   }
   .maker {
@@ -328,7 +322,7 @@
     right: 0;
     top: 0;
     bottom: var(--foot);
-    width: calc(var(--gut-r) + 320px);
+    width: calc(var(--gut-r) + 20rem);
     max-height: none;
     margin: 0;
     padding-top: 48px;
@@ -337,7 +331,7 @@
     border-left: 1px solid var(--rule);
   }
   .asset:has(.maker:not([hidden])) {
-    padding-right: calc(var(--gut-r) + 344px);
+    padding-right: calc(var(--gut-r) + 21.5rem);
   }
   .asset:has(.maker:not([hidden])) .words {
     display: flex;

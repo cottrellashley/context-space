@@ -14,6 +14,8 @@ interface Row {
 
 const known: ReadonlySet<string> = new Set(Object.keys(sources));
 
+const row = (name: string, value: HTMLElement): readonly HTMLElement[] => [make('dt', {}, name), value];
+
 /** A number to four figures and always as wide, so that a column of them can be read while it runs. */
 const written = (value: Value | undefined): string => {
   if (value === undefined) return '';
@@ -37,9 +39,10 @@ export class Maker {
   readonly #library: Library;
   readonly #stopwatch: Stopwatch;
   readonly #rules = make('ul', { class: 'rules' });
-  readonly #here = make('span', { class: 'here' });
-  readonly #speed = make('p');
-  readonly #rate = make('p');
+  readonly #height = make('dd');
+  readonly #usual = make('dd');
+  readonly #longest = make('dd');
+  readonly #rate = make('dd');
   readonly #values = make('dl');
   readonly #heights: readonly HTMLButtonElement[];
   readonly #onPut: (open: boolean) => void;
@@ -69,17 +72,17 @@ export class Maker {
       { class: 'maker', 'aria-label': 'For the maker', hidden: true, 'data-own': true },
       this.close,
       make('h2', {}, 'For the maker'),
-      make(
-        'p',
-        { class: 'heights' },
-        make('i', {}, 'Pixels'),
-        ...this.#heights,
-        make('i', {}, 'here'),
-        this.#here,
-      ),
-      this.#speed,
-      this.#rate,
+      make('p', { class: 'heights' }, make('i', {}, 'Pixels'), ...this.#heights),
       this.#rules,
+      // each number has a line to itself and stands at its end, so that nothing moves when it changes its width
+      make(
+        'dl',
+        {},
+        ...row('height', this.#height),
+        ...row('to draw it', this.#usual),
+        ...row('at the longest', this.#longest),
+        ...row('pictures', this.#rate),
+      ),
       this.#values,
     );
   }
@@ -101,7 +104,7 @@ export class Maker {
     if (!this.open) return;
     if (facts !== this.#facts) this.#lay(facts);
     for (const { name, value } of this.#rows) say(value, written(values?.[name] as Value | undefined));
-    say(this.#here, String(Math.round(px)));
+    say(this.#height, `${Math.round(px)} pixels`);
     this.#heights.forEach((button, i) => {
       button.setAttribute('aria-pressed', String(Math.abs(px - HEIGHTS[i]!) < 0.5));
     });
@@ -109,8 +112,9 @@ export class Maker {
 
   #time(): void {
     const { usual, longest } = this.#stopwatch.spent;
-    say(this.#speed, `${usual.toFixed(1)} ms to draw, ${longest.toFixed(1)} at the longest`);
-    say(this.#rate, `${this.#stopwatch.aSecond} pictures a second`);
+    say(this.#usual, `${usual.toFixed(1)} ms`);
+    say(this.#longest, `${longest.toFixed(1)} ms`);
+    say(this.#rate, `${this.#stopwatch.aSecond} a second`);
   }
 
   /** The page is going. */

@@ -14,7 +14,9 @@
 
   --gut: max(20px, env(safe-area-inset-left, 0px));
   --gut-r: max(20px, env(safe-area-inset-right, 0px));
-  --foot: calc(80px + max(6px, env(safe-area-inset-bottom, 0px)));
+  /* the line that the moment is written on, and with it the whole of the foot */
+  --moment: 1.875rem;
+  --foot: calc(50px + var(--moment) + max(6px, env(safe-area-inset-bottom, 0px)));
 }
 @media (min-width: 720px) {
   :root {

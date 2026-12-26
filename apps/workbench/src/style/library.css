@@ -121,7 +121,7 @@ body:not(.keyed) .shelf a {
 @media (min-width: 1004px) {
   .title {
     float: left;
-    width: 330px;
+    width: 20.625rem;
   }
   .shelf {
     margin-top: 0;

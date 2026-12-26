@@ -12,24 +12,31 @@
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
+  container-type: inline-size;
 }
 .time-words {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 12px;
-  height: 30px;
+  height: var(--moment);
 }
 /* On a phone there is room for these beside the longest date if they are set in two lines. The last is level with the date. */
 .time-name {
   padding-bottom: 5px;
-  font: italic 400 var(--t-sm) / 16px var(--f-ui);
+  font: italic 400 var(--t-sm) / 1.07 var(--f-ui);
   color: var(--ink-2);
   text-wrap: balance;
 }
+/* Type set much larger than usual leaves room for the date alone. */
+@container (max-width: 16rem) {
+  .time-name {
+    display: none;
+  }
+}
 .date {
   margin-left: auto;
-  line-height: 30px;
+  line-height: var(--moment);
   white-space: nowrap;
 }
 .date .mark {
@@ -94,7 +101,7 @@
 }
 @media (min-width: 1200px) {
   :root {
-    --foot: calc(98px + env(safe-area-inset-bottom, 0px));
+    --foot: calc(68px + var(--moment) + env(safe-area-inset-bottom, 0px));
   }
   /* every mark has its name under it here */
   .time-name {
@@ -116,15 +123,15 @@
   justify-self: end;
   display: flex;
   flex-direction: column;
-  width: 44px;
+  width: 2.75rem;
   max-height: 100%;
-  margin-right: -10px;
+  margin-right: -0.625rem;
   text-align: center;
   font: italic 400 var(--t-xs) / 1.6 var(--f-ui);
   color: var(--muted);
 }
 .dial p {
-  margin: 0 -10px;
+  margin: 0 -0.625rem;
 }
 .dial .rail {
   flex: 0 1 clamp(110px, 24vh, 240px);
