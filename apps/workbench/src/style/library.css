@@ -94,6 +94,15 @@ body:not(.keyed) .shelf a {
 .name.two {
   white-space: pre-line;
 }
+/* A mouse is shown what it would open. A finger has no need of that, and would leave the line behind it. */
+@media (hover: hover) {
+  .shelf a:hover .name {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--rule-2);
+    text-underline-offset: 0.24em;
+  }
+}
 /* Nobody is told of what is not there. A place is kept for it: one point of ink, where it will stand. */
 .shelf .missing {
   visibility: hidden;
