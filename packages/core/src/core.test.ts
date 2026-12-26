@@ -315,6 +315,11 @@ describe('going along with somebody', () => {
     expect(u.state.across).toBe(1.5e6);
     u.visit('curiosity');
     expect(u.state).toMatchObject({ object: 'mars', across: 9e5 });
+    // what is seen from here already is not a reason to go further away
+    u.go({ object: 'earth', year: 1752.46, across: 2e5, at: [-75, 40] });
+    expect(u.seen.find((s) => s.id === 'kite-experiment')!.strength).toBeGreaterThan(0.5);
+    u.visit('kite-experiment');
+    expect(u.state).toMatchObject({ picked: 'kite-experiment', across: 2e5 });
   });
 
   it('reaches an idea through somebody who held it', () => {

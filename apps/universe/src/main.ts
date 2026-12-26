@@ -1414,6 +1414,21 @@ Object.assign(window, {
       is.running = false;
       return { ago: is.ago, speed: v, high: eye.high };
     },
+    /** Lets so many seconds go by without drawing them. */
+    step(dt: number): void {
+      step(dt);
+      settle(dt);
+    },
+    /** The names that are on the page. */
+    shown: () => shown,
+    /** Takes the reader to the end of a journey at once, and lets some more seconds go by there. */
+    arrive(more = 0): void {
+      for (let i = 0; i < 3000 && eye.trip; i++) step(1 / 30);
+      for (let i = 0; i < 30 + more * 30; i++) {
+        step(1 / 30);
+        settle(1 / 30);
+      }
+    },
     /** Lets time run from a moment, without drawing it, and says what is seen every other second. */
     play(id: PlaceId, from: number, most = 600): string[] {
       stopped = true;
@@ -1437,6 +1452,7 @@ Object.assign(window, {
       return [...out, `${t.toFixed(0)}s end`];
     },
     seconds: (a: number, b: number) => line.seconds(a) - line.seconds(b),
+    speedAt: (ago: number) => now.speed(ago),
     state: () => ({
       ago: is.ago,
       high: eye.high,

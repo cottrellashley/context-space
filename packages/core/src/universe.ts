@@ -199,15 +199,17 @@ export class Universe {
       this.#go({ ...nothing, picked: id, ...goal }, step);
       return;
     }
-    const stays =
-      this.#placed(a, s.year) && (a.goes || this.seen.some((o) => o.id === id && o.strength >= CLEAR));
+    const here = this.seen.some((o) => o.id === id && o.strength >= CLEAR);
+    const stays = this.#placed(a, s.year) && (a.goes || here);
     const year = goal.year ?? (stays ? s.year : a.arrive.year);
     // an idea is reached through somebody who held it
     const by = a.arrive.at ?? this.#loose.find((l) => l.asset === a)?.holders?.(year)[0];
     const object = this.#holding(a.on ?? (by === undefined ? undefined : this.asset(by)?.on));
     const at = this.where(by ?? id, year);
     const wide = a.arrive.across;
-    const across = object === s.object ? Math.min(wide, Math.max(wide * 0.3, s.across)) : wide;
+    // nobody is taken further away from what they see, and nobody is left too close to what they have not seen yet
+    const across =
+      object === s.object ? Math.min(wide, here ? s.across : Math.max(wide * 0.3, s.across)) : wide;
     const along = s.track !== undefined && this.#lives(s.track, year);
     this.#go(
       {

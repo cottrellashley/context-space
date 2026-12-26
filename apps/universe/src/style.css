@@ -15,7 +15,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #here p { margin: 0; }
 #here .touch { font-style: italic; margin-top: 3px; }
 #lens button { font-size: 18px; line-height: 1.25; padding: 4px 3px; text-shadow: inherit; }
-#lens .now[aria-expanded="false"], #lens [aria-pressed="true"], #date b { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
+#lens [aria-expanded="true"], #date b { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
 #mini { width: 300px; height: 230px; margin: 14px 0 0 -6px; pointer-events: auto; }
 #mini.minimap { overflow: clip; }
 /* over land the map would be lost, so the page shows through a little behind it */
@@ -24,8 +24,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #date b { display: inline-block; font: 400 30px/1.2 "TS Display", serif; padding: 0 4px; white-space: nowrap; }
 #date span { display: block; font-style: italic; padding-right: 4px; margin-top: 2px; }
 #lens { position: relative; display: grid; justify-items: end; margin-top: 12px; pointer-events: auto; }
-#lens .now[aria-expanded="true"] { font-style: italic; }
-#lens .all { display: grid; justify-items: end; position: relative; isolation: isolate; }
+#lens .now { padding: 4px 0 1px; margin-right: 4px; border-bottom: 1px solid var(--rule-2); }
+#lens .now[aria-expanded="true"] { padding: 4px 4px 1px; margin-right: 0; border-color: #0000; }
+#lens .all { display: grid; justify-items: end; position: relative; isolation: isolate; margin-top: 4px; }
 /* over land the list would be lost, so the page shows through behind it */
 #lens .all::before { content: ""; position: absolute; z-index: -1; inset: -16px -20px -18px -34px; background: var(--paper); opacity: 0.9; mask: linear-gradient(90deg, #0000, #000 34px calc(100% - 20px), #0000), linear-gradient(#0000, #000 18px calc(100% - 18px), #0000); mask-composite: intersect; }
 #foot { position: absolute; left: 28px; right: 28px; bottom: 12px; display: flex; align-items: center; gap: 26px; }
@@ -49,7 +50,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   #date span { padding: 0; margin: 0; }
   #lens { position: fixed; right: 14px; bottom: max(8px, calc(4px + env(safe-area-inset-bottom))); margin: 0; z-index: 2; }
   #lens button { padding: 5px 3px; font-size: 17px; }
-  #lens .all { position: absolute; right: 0; bottom: calc(100% + 6px); }
+  #lens .now { padding: 8px 0 3px; margin: 0; }
+  #lens .now[aria-expanded="true"] { padding: 8px 4px 3px; margin: 0 -4px 0 0; }
+  #lens .all { position: absolute; right: 0; bottom: calc(100% + 6px); margin: 0; }
   #lens .all button { padding: 8px 3px; }
   #foot { left: 16px; right: 16px; bottom: max(4px, env(safe-area-inset-bottom)); flex-wrap: wrap; gap: 0; justify-content: space-between; }
   #foot button { padding: 8px 0 3px; margin: 0 0 5px; }

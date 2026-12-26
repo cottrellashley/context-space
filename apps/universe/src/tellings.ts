@@ -103,6 +103,8 @@ const tellings: readonly Telling[] = [
       name: 'The Earth',
       say: 'States come and go. Historians dispute many of these borders.',
     },
+    // through a lens without states there is nothing to add to what is on the ground
+    { when: [FIRST_STATE, -FAR], name: 'The Earth', say: '' },
     {
       when: [4.3e9, 1.8e9],
       name: 'The Earth',

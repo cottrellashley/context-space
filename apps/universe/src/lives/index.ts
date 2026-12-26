@@ -81,9 +81,9 @@ function stepAt({ steps }: Followed, year: number): Step | undefined {
   const lasts = now.of ? Math.max(records.span(now.of).to, now.year + 20 * DAY) : now.year + 120 * DAY;
   return year <= lasts ? now : undefined;
 }
-const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 const nameOf = (w: Where): string | undefined =>
   typeof w.stay.at === 'string' ? records.get(w.stay.at)?.name : w.stay.title;
+const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (names: readonly string[]): string =>
   names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
@@ -97,7 +97,7 @@ function heading(year: number): Shown['heading'] {
   const event = visited();
   if (event) {
     const who = others(event);
-    const say = `${event.when ? `${sayWhen(event.when)}. ` : ''}${event.say ?? ''}`;
+    const say = `${event.when ? `${capital(sayWhen(event.when))}. ` : ''}${event.say ?? ''}`;
     return { name: event.name, say: who.length ? `${say} Touch a name to go on with them.` : say };
   }
   if (!followed) return undefined;

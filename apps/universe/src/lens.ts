@@ -4,13 +4,14 @@ import type { Lens } from '@hkp/core';
 export class LensList {
   readonly #el: HTMLElement;
   readonly #choose: (id: string) => void;
-  readonly #now = button('now');
+  readonly #now = button('');
   readonly #all = document.createElement('div');
   #told = '';
 
   constructor(el: HTMLElement, choose: (id: string) => void) {
     this.#el = el;
     this.#choose = choose;
+    this.#now.className = 'now';
     this.#all.className = 'all';
     el.append(this.#now, this.#all);
     this.#open(false);
@@ -37,15 +38,16 @@ export class LensList {
     // a tag can be a lens as well, and then it has no name of its own here
     this.#now.textContent = offered.find((l) => l.id === chosen)?.name ?? chosen;
     this.#all.replaceChildren(
-      ...offered.map((l) => {
-        const b = button(l.name);
-        b.setAttribute('aria-pressed', String(l.id === chosen));
-        b.addEventListener('click', () => {
-          this.#open(false);
-          this.#choose(l.id);
-        });
-        return b;
-      }),
+      ...offered
+        .filter((l) => l.id !== chosen)
+        .map((l) => {
+          const b = button(l.name);
+          b.addEventListener('click', () => {
+            this.#open(false);
+            this.#choose(l.id);
+          });
+          return b;
+        }),
     );
   }
 }
