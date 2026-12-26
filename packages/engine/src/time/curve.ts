@@ -166,6 +166,8 @@ function track(xs: readonly number[], given: readonly number[], between: Between
     at(x, i) {
       if (x <= xs[0]!) return back(ys[0]!);
       if (x >= xs[n - 1]!) return back(ys[n - 1]!);
+      // between two keys that are equal nothing changes, and it comes out exactly as it is
+      if (ys[i] === ys[i + 1]) return back(ys[i]!);
       const h = steps[i]!;
       const u = (x - xs[i]!) / h;
       const v = 1 - u;
@@ -177,6 +179,8 @@ function track(xs: readonly number[], given: readonly number[], between: Between
       );
     },
     over(a, i, b, j) {
+      if (b <= xs[0]!) return back(ys[0]!);
+      if (a >= xs[n - 1]!) return back(ys[n - 1]!);
       const low = Math.max(a, xs[0]!);
       const high = Math.min(b, xs[n - 1]!);
       let sum = 0;
@@ -187,7 +191,14 @@ function track(xs: readonly number[], given: readonly number[], between: Between
         const to = gathered(j, (high - xs[j]!) / steps[j]!);
         sum += i === j ? to - from : before[j]! - before[i]! + to - from;
       }
-      return back(sum / (b - a));
+      // the sums lose their last figures, and what holds all the way through has to come out exactly as it is
+      let least = ys[i]!;
+      let most = least;
+      for (let k = i + 1; k <= j + 1; k++) {
+        least = Math.min(least, ys[k]!);
+        most = Math.max(most, ys[k]!);
+      }
+      return back(Math.min(most, Math.max(least, sum / (b - a))));
     },
   };
 }

@@ -123,6 +123,12 @@ describe('a stretch of a curve', () => {
       expect(Math.abs(c.over(20 - w, 20 + w) - c.at(20))).toBeLessThan(w + 1e-7);
   });
 
+  it('leaves what does not change exactly as it is, however long it is', () => {
+    const c = curve([0, 0.1, 3e7, 4.5e9, 4.6e9].map((at, i) => ({ at, value: i === 0 ? 0 : 0.7 })));
+    for (let a = 0.2; a < 6e9; a *= 1.7) expect(c.over(a, a * 1.3)).toBe(0.7);
+    expect(c.over(-3, -1)).toBe(0);
+  });
+
   it('turns quick changes into one steady value', () => {
     const c = curve(Array.from({ length: 401 }, (_, i) => ({ at: i, value: i % 2 })));
     for (let x = 100; x < 300; x += 0.37) expect(Math.abs(c.over(x - 40, x + 40) - 0.5)).toBeLessThan(0.01);
