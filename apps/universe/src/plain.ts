@@ -1,5 +1,5 @@
 import type { Page } from '@hkp/pages';
-import { records } from './lives/index.ts';
+import { records } from './universe.ts';
 
 /** A plain page for anything in the records, made from what is written there. Nothing is added to it. */
 export function plainPage(id: string): Page | undefined {

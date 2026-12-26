@@ -9,10 +9,7 @@ import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import type { Span as Watch } from './pace.ts';
 import { EDGE, LAND } from './shaders.ts';
-import type { Lens } from './universe.ts';
 import type { Answer, Ask, Label } from './worker.ts';
-
-export type { Lens };
 
 const files = import.meta.glob<string>('../../../packages/assets/src/history/data/borders-*.json', {
   query: '?url',
@@ -33,7 +30,7 @@ export const PEOPLE = 12000;
 export const FIRST_STATE = 5425;
 
 /** Where the regions of the data are, so that time can slow down for the ones being looked at. */
-const REGIONS: Record<string, readonly [number, number]> = {
+export const REGIONS: Readonly<Record<string, readonly [lon: number, lat: number]>> = {
   'west-asia': [45, 33],
   'southern-europe': [15, 41],
   'east-asia': [112, 34],
@@ -226,7 +223,8 @@ export class Earth {
     size: number;
     ago: number;
     soft: number;
-    lens: Lens;
+    /** Whether the lens shows what people have made of the land: their fields and their borders. */
+    states: boolean;
     fade: number;
   }): void {
     this.#clock++;
@@ -284,7 +282,7 @@ export class Earth {
       chip.triangles(h);
     };
     lay(lands.mesh, kind, when, soil);
-    const people = o.lens === 'land' ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
+    const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
     if (people > 0 && this.#ways) {
       const year = toYear(ago);
       let i = WAYS_AT.findIndex((y) => y > year);
@@ -302,7 +300,7 @@ export class Earth {
       });
     }
     if (fine) lay(now.over, 2, 0, 1 - ground.frostly!);
-    if (o.lens !== 'land' && ago < 5600) {
+    if (o.states && ago < 5600) {
       for (const url of this.#periods(ago, clamp(o.soft * 14, 4, 260))) {
         const p = this.#have.get(url);
         if (!p) continue;
