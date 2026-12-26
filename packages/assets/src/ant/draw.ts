@@ -1,70 +1,30 @@
-import { ease, type Pen, type Trace, type View } from '@hkp/engine';
-import { nearer } from '../_shared/coming.ts';
-import { limb } from '../_shared/limb.ts';
-import { type Dot, poly } from '../_shared/marks.ts';
+import { ease, mix, type Pen, type Trace, type View } from '@hkp/engine';
+import { nearer, nth } from '../_shared/coming.ts';
+import { disc, poly } from '../_shared/marks.ts';
 import { oval } from '../_shared/oval.ts';
+import { EDGE, type Hair, LIT } from './hairs.ts';
+import { claws, feeler, leg } from './limbs.ts';
+import { BODY, feelers, HIND, legs, MIDDLE, RINGS, SEAMS, SIDES } from './shape.ts';
 
-/** Seen from above, with its head up. The head, the middle, the narrow waist and what is behind it: y, rx, ry. */
-const BODY = [
-  [-0.215, 0.072, 0.082],
-  [-0.047, 0.048, 0.098],
-  [0.066, 0.022, 0.02],
-  [0.222, 0.092, 0.138],
-] as const;
-/** Where the plates of the hind part meet. */
-const RINGS = [0.137, 0.197, 0.257];
-/** All six legs are on the middle part. This is the right side: where each leg leaves it, its knee and its foot. */
-const LEGS: readonly Leg[] = [
-  [
-    [0.03, -0.08],
-    [0.17, -0.2],
-    [0.31, -0.33],
-  ],
-  [
-    [0.03, -0.03],
-    [0.21, 0],
-    [0.37, 0.03],
-  ],
-  [
-    [0.03, 0.02],
-    [0.17, 0.14],
-    [0.31, 0.36],
-  ],
-];
 /** It is on its way to the upper right. */
 const LEAN = 0.5;
 
-type Leg = readonly [hip: Dot, knee: Dot, foot: Dot];
-type Side = 1 | -1;
-const SIDES: readonly Side[] = [-1, 1];
-
-/** It walks on three legs at a time: the first and the last of one side, and the middle one of the other. */
-function leg([hip, knee, foot]: Leg, i: number, side: Side, seconds: number): Leg {
-  const three = (i + (side === 1 ? 1 : 0)) % 2;
-  const step = 0.035 * Math.sin(6 * seconds + Math.PI * three);
-  return [
-    [side * hip[0], hip[1]],
-    [side * knee[0], knee[1] + step],
-    [side * foot[0], foot[1] + 1.4 * step],
-  ];
-}
-
-/** It feels its way with these, each for itself. */
-function feeler(side: Side, seconds: number): Leg {
-  const feel = 0.014 * Math.sin(6 * seconds + 2.1 * side);
-  return [
-    [side * 0.03, -0.27],
-    [side * 0.1, -0.37],
-    [side * (0.15 + feel), -0.47],
-  ];
-}
-
-const rings: Trace = (to) => {
-  for (const y of RINGS) {
-    to.moveTo(0.082 * Math.cos(0.3), y + 0.03 * Math.sin(0.3));
-    to.ellipse(0, y, 0.082, 0.03, 0, 0.3, Math.PI - 0.3);
-  }
+const body: Trace = (to) => {
+  for (const [y, rx, ry] of BODY) oval(0, y, rx, ry)(to);
 };
+
+/** The lines where its plates meet. They reach from side to side once it is large. */
+const plates =
+  (open: number): Trace =>
+  (to) => {
+    const from = mix(0.3, 0.02, open);
+    const line = (y: number, wide: number, deep: number): void => {
+      to.moveTo(wide * Math.cos(from), y + deep * Math.sin(from));
+      to.ellipse(0, y, wide, deep, 0, from, Math.PI - from);
+    };
+    for (const y of RINGS) line(y, mix(0.082, HIND[1], open), 0.03);
+    if (open > 0) for (const y of SEAMS) line(y, MIDDLE[1] * open, 0.012);
+  };
 
 const jaws =
   (much: number): Trace =>
@@ -77,40 +37,66 @@ const jaws =
     }
   };
 
+/** Its eyes, and the many small ones that each is made of. */
+const [EYE_X, EYE_Y] = [0.047, -0.222];
 const eyes =
   (much: number): Trace =>
   (to) => {
-    for (const side of SIDES) oval(side * 0.047, -0.222, 0.012 * much, 0.022 * much, side * 0.25)(to);
+    for (const side of SIDES) oval(side * EYE_X, EYE_Y, 0.012 * much, 0.022 * much, side * 0.25)(to);
+  };
+const facets =
+  (open: number): Trace =>
+  (to) => {
+    for (const side of SIDES) {
+      for (let i = 0; i < 40; i++) {
+        const [a, far] = [2.39996 * i, 0.84 * Math.sqrt((i + 0.5) / 40)];
+        const [x, y] = [0.012 * far * Math.cos(a), 0.022 * far * Math.sin(a)];
+        const [cos, sin] = [Math.cos(0.25), side * Math.sin(0.25)];
+        disc(side * EYE_X + x * cos - y * sin, EYE_Y + x * sin + y * cos, 0.0011 * open)(to);
+      }
+    }
+  };
+
+const hairs =
+  (all: readonly Hair[], much: number): Trace =>
+  (to) => {
+    all.forEach(([[x, y], [ex, ey]], i) => {
+      const long = nth(much, (i * 101) % all.length, all.length, 40);
+      if (long === 0) return;
+      to.moveTo(x, y);
+      to.lineTo(mix(x, ex, long), mix(y, ey, long));
+    });
   };
 
 export function draw(pen: Pen, { px, seconds, presence }: View): void {
-  const legs = SIDES.flatMap((side) => LEGS.map((one, i) => leg(one, i, side, seconds)));
-  const feelers = SIDES.map((side) => feeler(side, seconds));
-  const walking = (): void => {
+  const [walking, feeling] = [legs(seconds), feelers(seconds)];
+  const near = ease(px, 90, 200);
+  const open = ease(px, 240, 480);
+  const hairy = ease(px, 300, 640);
+  const paper = pen.inks.paper;
+  const all = (): void => {
     pen.ink(
       (to) => {
-        for (const line of [...legs, ...feelers]) poly(to, line, false);
+        for (const line of [...walking, ...feeling]) poly(to, line, false);
       },
       { weight: 0.85 },
     );
+    if (hairy > 0) pen.ink(hairs(EDGE, hairy), { weight: 0.45 });
+    if (open > 0) pen.ink((to) => walking.forEach((one) => void claws(to, one, open)), { weight: 0.7 });
     // close to, they are thicker than the line
     pen.fill((to) => {
-      for (const [hip, knee, foot] of legs) {
-        limb(hip, knee, 0.007, 0.0055)(to);
-        limb(knee, foot, 0.005, 0.002)(to);
-      }
-      for (const [root, elbow, tip] of feelers) {
-        limb(root, elbow, 0.003, 0.003)(to);
-        limb(elbow, tip, 0.003, 0.004)(to);
-      }
-      for (const [y, rx, ry] of BODY) oval(0, y, rx, ry)(to);
+      for (const one of walking) leg(to, one, open);
+      for (const one of feeling) feeler(to, one, open);
+      body(to);
     });
-    const near = ease(px, 90, 200);
+    if (hairy > 0) pen.ink(hairs(LIT, hairy), { weight: 0.45, ink: paper });
     if (near > 0) {
       pen.fill(jaws(near));
-      pen.ink(eyes(near), { weight: 0.6, ink: pen.inks.paper });
+      pen.fill(eyes(near));
+      if (open > 0) pen.fill(facets(open), paper);
+      pen.ink(eyes(near), { weight: 0.6, ink: paper });
     }
-    pen.ink(rings, { weight: 0.6, ink: pen.inks.paper });
+    pen.within(body, () => pen.ink(plates(open), { weight: 0.6, ink: paper }));
   };
-  pen.at({ x: 0, y: 0, size: 1, turn: LEAN }, () => nearer(pen, presence, walking, 0, 0.35, 0, 0));
+  pen.at({ x: 0, y: 0, size: 1, turn: LEAN }, () => nearer(pen, presence, all, 0, 0.35, 0, 0));
 }

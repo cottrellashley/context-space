@@ -43,6 +43,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2013,
     url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC3562807',
   },
+  'bolton-2026': {
+    title: 'Morphological Terms',
+    by: 'Barry Bolton and others, for AntWiki',
+    year: 2026,
+    url: 'https://www.antwiki.org/wiki/Morphological_Terms',
+  },
   'clark-2018': {
     title: 'Biology 2e',
     by: 'Mary Ann Clark, Matthew Douglas and Jung Choi, for OpenStax',

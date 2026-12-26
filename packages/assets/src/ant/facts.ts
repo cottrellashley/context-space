@@ -13,6 +13,8 @@ export const ant = facts({
     source: [
       'lepeco-2025',
       'zollikofer-1994',
+      // what its legs, its feelers and its plates are made of, which is seen when it is large
+      'bolton-2026',
       guess('The size is that of a worker of a common garden ant with its legs stretched out.'),
     ],
   },
