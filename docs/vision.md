@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is an encyclopaedia with a real universe underneath it. Everything people know has its place there, in space and in time, and you can travel to it. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
+The Human Knowledge Project is an encyclopaedia with a real universe underneath it. What it covers has its place there, in space and in time, and you can travel to it. In space it keeps to a few chosen things. On the Earth it goes into detail. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 
@@ -22,36 +22,44 @@ Each part of the goal asks for something specific:
 
 Imagine an encyclopaedia where no page is only a page. Each thing it describes stands where it really was, at the time it really happened. You reach it by travelling there.
 
-There is one open universe, and it runs from the Big Bang to today. You can zoom from all of it down to a single real object, turn that object round, and go out again at any moment. You can also move through time. A star being born or a black hole is something to visit and study, in the same way as a person or a battle. Four ideas make it work.
+There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
 
-### 1. Everything is a record with a time and a place
+So you choose from a short list of things, each with something worth reading about. The view is always centred on the one you chose. You zoom in and out on it, turn it, and move through its history. Five ideas make it work.
 
-A galaxy, a continent, an empire, a battle and a person are all records. Each says when and where it was, how it moved or changed, what it was linked to, and how we know.
+### 1. You always look at something chosen
+
+In space the list is short: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map shows what your choice is one of. With a planet chosen, you see Venus, Mars and the planets of other stars beside the Earth. With a star chosen, you see the kinds of star.
+
+The Earth is the main thing to zoom in on, and most of the detail is there. If you go back to before it formed, the view opens out to the young Solar System, where there is a change to watch.
+
+### 2. Everything is a record with a time and a place
+
+A star, a continent, an empire, a battle and a person are all records. Each says when and where it was, how it moved or changed, what it was linked to, and how we know.
 
 Because of this the world simply accepts new knowledge. Take the life of Benjamin Franklin. We know when he lived, where he went and what he took part in. Add that as data, and his path appears across the Atlantic in the right years. The congress he attended in Albany in 1754 is a record too, and so is everyone else who was there. You can arrive with Franklin and leave with somebody else.
 
-### 2. The speed of time follows what you are looking at
+### 3. The speed of time follows what you are looking at
 
 The same step through time means something different at each depth. From 3 billion years ago to today, the whole Earth moves fast enough for you to see its continents drift. From 12,000 years ago to today, you see nations rise and fall. Inside one life, a step is a year or a day. The scale is logarithmic, and it adjusts as you go in and out.
 
-### 3. Coming closer brings out what matters there
+### 4. Coming closer brings out what matters there
 
 From far away the Earth is a planet. Closer in there are continents, then states, cities, people and single events. Each thing appears when it becomes relevant, and gains detail as you approach.
 
-### 4. Lenses choose what you look at
+### 5. Lenses choose what you look at
 
 The world underneath is always the same. A lens decides which part of it comes forward: civilisations, peoples, animals and more. Change the lens over the same place and date, and you see another side of the same moment.
 
 ### What it is not
 
-It is not a sandbox. Space games such as Universe Sandbox show how good it feels to move freely through a universe. There, people make things and see what happens. Here, people explore what is known.
+It is not a sandbox. In space games such as Universe Sandbox, people make things and see what happens. Here, people explore what is known. It is also not a catalogue of space. Most stars and galaxies are there only as the setting.
 
 ### How each part fits
 
 | Part | What it is for |
 | --- | --- |
-| The universe | The centre. Everything known, where and when it really was. |
-| The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. |
+| The universe | The centre. A chosen set of things, where and when they really were. |
+| The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. Once something is chosen, it shows the others of its kind. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
 | Lessons | Where an idea is explained, with something to experiment with. |
 | The world of the mind | Where ideas themselves live, linked to the people and places they came from. |

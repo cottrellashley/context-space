@@ -12,13 +12,13 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
 3. **Build the engine core from scratch.** It has the records, the world state, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Only code and data that proved themselves are carried over.
    - Done when a new record appears at its right time and place from a data file alone, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on a real phone.
-4. **Prove it on the Earth, from continents to one life.** One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
+4. **Prove it on the Earth, from continents to one life.** The view is centred on the Earth, and opens out to the young Solar System before the Earth exists. One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
    - Done when all three can be watched at a speed that suits them, his path can be followed from Boston to Philadelphia by way of London and Paris, and someone else can be followed away from Albany.
-5. **Finish one of each kind.** A planet, a cell, an animal, a brain, a city, a person, an event and a mathematical object, all to the same standard and each able to take its facts from a record.
+5. **Finish one of each kind.** A planet, a star with its whole life, a cell, an animal, a brain, a city, a person, an event and a mathematical object, all to the same standard and each able to take its facts from a record.
    - Done when none looks like it had less attention, and ten new records of one kind look right on the day they are added.
 6. **Rebuild the map over the same records.** It has the field, the stories and "Take me there".
    - Done when two stories run at once with a live switch, and any asset with a place leads into the universe and back without a cut.
-7. **Fill the world with data.** Records come in by kind, and each new lens brings its own. Chosen places get hand-made detail.
+7. **Fill the world with data.** In space, the short list of chosen things is finished, each with its history and something to read. On the Earth, records come in by kind, and each new lens brings its own. Chosen places get hand-made detail.
    - Done when a kind can be added without a change to the engine, and what is unknown is marked. After that it keeps growing.
 8. **Bring in the plates and lessons.** Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
@@ -39,6 +39,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 | First lesson | A vibrating string, or tangent vectors | Tangent vectors. It is already written, so it tests the new pattern soonest. Waves becomes the first expedition. |
 | What gets built first | The visual changes, or the engine | Neither. Working models and agreed laws come first, then the engine from scratch. The field, the assets and the stories all run on it. |
 | What the centre is | The map, or the open universe | The universe. The map is a smaller view of the same records. |
+| How much of space to include | Everything, or a chosen few | A chosen few, each with a story. The rest is the setting. |
 | How the world is filled | By hand, or from data | Both. Data puts everything in its place. Hand-made detail goes into each kind of thing, and into a few chosen places. |
 | Where mathematics sits | At the bottom under Physics, or inside the mind | Both. Mathematical Physics sits at the bottom of Physics, and the whole of mathematics lies inside the mind. |
 | Which game engine | An existing engine, or one of our own | Our own. The space, the field and the assets have to share one state and one mapping. It is written in TypeScript and built with Vite, with no libraries at run time. |

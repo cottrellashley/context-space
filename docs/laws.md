@@ -1,6 +1,6 @@
 # The laws of the world
 
-These are the requirements for The Human Knowledge Project: one real universe that can be travelled, with everything people know placed inside it. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
+These are the requirements for The Human Knowledge Project: one real universe that can be travelled, holding a chosen set of things worth reading about, with most of the detail on the Earth. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
 
 This is a living document. [vision.md](vision.md) says what the platform is for and [plan.md](plan.md) says what is built when. Where either differs from this page, this page is newer.
 
@@ -26,21 +26,23 @@ There is one body of records, and three ways to be among them. The **open world*
 
 ## The laws that matter most
 
-1. There is one real universe, from the Big Bang to today, and everything known has its place in it. (K1, O16)
-2. Adding knowledge means adding data. The world shows it without being rebuilt. (K2)
-3. A life, a battle and an empire are all things that can be found, followed and travelled through. (K3, K4, K5)
-4. A person can always zoom in and out, from the whole universe to one real object. (O14)
-5. Coming closer brings out what matters there. (O15)
+1. There is one real universe, from the Big Bang to today, holding a chosen set of things worth reading about. (K1, N1, O16)
+2. The view is always centred on the chosen thing. A person zooms in and out on it, turns it, and moves it through time. (N2, O14)
+3. Time shows the chosen thing's own history. (N3)
+4. The mini-map shows what the chosen thing is one of, and the others of its kind. (N4)
+5. The Earth is the main thing to zoom in on, and holds most of the detail. (O6)
 6. Time moves at the speed that makes the change in view worth watching. (T6)
-7. A lens chooses what is shown. It never changes what happened. (V1, V2)
-8. It is a world to explore and not a sandbox for making things. (K6)
-9. Everything in it is alive at once, and knows the state of the world. (W1, W2, W3, W4)
-10. Assets are real three-dimensional things, and none gets less care than the others. (A1, A9)
-11. The front page is the map to this universe, and "Take me there" leads into it. (O1, O3)
-12. On the map, space itself moves and stretches with the things in it. (F4, F5)
-13. The mind has a world of its own, and the senses are the way between the two. (M1, M2)
-14. Every lesson has something real to experiment with. (L1)
-15. Every part feels made by the same hand. (Q1, Q2)
+7. A life, a battle and an empire can be found, followed and travelled through. (K3, K4, K5)
+8. Coming closer brings out what matters there, and a lens chooses which kind of thing that is. (O15, V1)
+9. Adding knowledge means adding data. (K2)
+10. It is a world to explore and not a sandbox. (K6)
+11. Everything in view is alive, and knows the state of the world. (W1, W2, W3, W4)
+12. Assets are real three-dimensional things, and none gets less care than the others. (A1, A9)
+13. The front page is the map to this universe. Choosing something there goes to it. (O1, O3)
+14. On the map, space itself moves and stretches with the things in it. (F4, F5)
+15. The mind has a world of its own, and the senses are the way between the two. (M1, M2)
+16. Every lesson has something real to experiment with. (L1)
+17. Every part feels made by the same hand. (Q1, Q2)
 
 ## What the big picture changed
 
@@ -66,17 +68,44 @@ The laws began with a map, and the open world was added to it. That is now the o
 | C11, a living Earth is too much to build | Changed. Data gives breadth everywhere, and hand-made detail gives depth in chosen places. |
 | Questions 12, 19 and 26 | Answered. |
 
+## Choosing what to look at
+
+The universe should feel like Universe Simulator, with time and a mini-map added and most of the catalogue taken away. It is about stories and not about every object that exists.
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| N1 | Only a small, chosen set of things in space can be selected. Each is there because it changed in a way worth reading about. | For anything that can be selected, there is something to read and a change to watch. Background stars and galaxies cannot be selected. | Settled |
+| N2 | The view is always centred on the chosen thing. A person zooms in and out on it and turns it, and does not fly freely. | From any state, zoom all the way in. You always arrive at the chosen thing and never in empty space. | Settled |
+| N3 | Time shows the chosen thing's own history, from how it formed to what became of it. | Choose a kind of star and move through time. It forms, changes and ends as that kind does. | Settled, C27, C28 |
+| N4 | The mini-map follows the choice, and shows the types related to it. With a planet chosen it shows Earth, Venus, Mars and planets of other stars. With a star chosen it shows the kinds of star. | Choose a planet and then a star. The mini-map changes each time, and everything on it can be chosen. | Settled, C29 |
+| N5 | Before the chosen thing exists, the view shows the smallest scale at which a change can be seen. | Choose the Earth and go back past its birth. The view opens out to the young Solar System, and closes in again when the Earth forms. | Settled |
+| N6 | A type is included only if we know something about it that is worth discussing. | Each type has sources and at least one thing to read. | Settled |
+| N7 | The rest of the universe is still there as a setting, so that it feels vast. | Someone new says that they are in a universe and not in a list. | Exploring |
+
+**A first set to react to.** This is a proposal, and it is short on purpose.
+
+| Group | What can be chosen |
+| --- | --- |
+| The whole | The young universe, the Milky Way |
+| Stars, by how heavy they were at birth | A red dwarf, a star like the Sun, a heavy star that becomes a supergiant |
+| What stars leave behind | A white dwarf, a neutron star, a black hole |
+| Planets and moons | Mercury, Venus, Earth, the Moon, Mars, Jupiter, Saturn, Uranus, Neptune, and a few planets of other stars |
+| Smaller things | A comet, an asteroid |
+| On the Earth | Everything the records and lenses bring |
+
+Some of these are not separate kinds of star. A supergiant, a neutron star and some black holes are stages in the life of a heavy star. So choosing a neutron star can lead to the right moment in that life, and moving back through time shows the star it used to be.
+
 ## Records
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| K1 | There is one real universe underneath everything. Whatever existed or happened is a record in it, with a time, a place and links to other records. | Choose any record. The world can say when it was, where it was and what it is linked to. | Settled, C19 |
+| K1 | There is one real universe underneath everything. Each thing or event included is a record in it, with a time, a place and links to other records. | Choose any record. The world can say when it was, where it was and what it is linked to. | Settled, C19 |
 | K2 | The world accepts new data. A new record appears at its own time and place, at the right size and linked to the others, with no change to the engine. | Add a person nobody prepared for, using only a data file. They are there on the right dates and in the right places. | Settled, C23 |
 | K3 | A record can move and change. A life is a path through space and time, and an empire is a shape that grows and shrinks. | Choose a date in the life. The world shows where the person was, or between which two known places. | Settled |
 | K4 | An event is a record too, and links everyone and everything that took part. | Go to a congress or a battle. Those who were there are there, and each leads to their own life. | Settled |
 | K5 | A person can travel along anything that has a path, and step across to whatever it met. | Follow one life from birth to death through its real places. At an event, leave with somebody else. | Settled |
 | K6 | It is a world to explore and not a sandbox. Nobody generates things in it or changes what happened. | Nothing a visitor does changes a record. | Settled, C22 |
-| K7 | Records come at every size: galaxies, continents, civilisations, peoples, battles, single people and animals. Each belongs to larger ones and holds smaller ones. | From one person, move out to their city, their nation and their age, and back. | Settled |
+| K7 | Records come at every size: the galaxy, continents, civilisations, peoples, battles, single people and animals. Each belongs to larger ones and holds smaller ones. | From one person, move out to their city, their nation and their age, and back. | Settled |
 | K8 | Every record says how sure it is. A date can be a day, a year or a range, and a place can be a house, a city or a guess. Where sources disagree, more than one answer is kept. | Compare a date known to the day with one known to the century. They look different. | Exploring |
 | K9 | Where nothing is known, the world says so and does not fill the gap. The way between two known places is ours, and is drawn differently from them. | Go somewhere with no evidence. It can be told apart from a place where nothing happened. | Exploring, C25 |
 | K10 | Each kind of record has a finished form of its own, so a new one looks right on the day it is added. Important ones can be given more. | Add ten people as data. All look like they belong, and none has the look of a placeholder. | Exploring, C23 |
@@ -208,22 +237,22 @@ The proposed set of five, still being explored:
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| O1 | The open world is a real universe that a person can move about in. The map is how they quickly find any concept in it. | Find any concept on the map and select it. The universe goes to that place and time. | Settled, C12 |
+| O1 | The open world is a real universe with a chosen set of things to visit. The map is how they quickly find them. | Choose anything on the map that has a time and a place. The universe goes to that place and time. | Settled, C12 |
 | O2 | The map keeps working as it does now. It is a full experience of its own and not only a menu. | Someone who never leaves the map can still follow every story. | Settled |
 | O3 | Opening an asset on the map offers "Take me there". | Choose any asset that has a place in the universe. One more action starts the journey to it. | Settled, C12 |
 | O4 | The journey moves smoothly through both time and scale until it arrives. | Travel from today's galaxy to the young Earth. The date and the scale both change smoothly all the way. | Settled |
-| O5 | Time and scale can be travelled in the open world as well as space. | From one place, a person can go to an earlier date, and to something larger or smaller. | Settled |
+| O5 | Time and scale can be travelled around whatever is chosen. | From one chosen thing, a person can go to an earlier date, and see it from further out or closer in. | Settled |
 | O6 | The Earth is the dense centre. Chemistry, life, climate and history all happen there, in far more detail than anywhere else. | Pick ten random dates in the Earth's life. Each has something worth going to see. | Settled, C11 |
 | O7 | The simulation is flexible. Each place adds the kinds of detail it needs and leaves out the rest. | Add chemistry to one place without changing any other. | Settled |
-| O8 | A person can wander freely and is not kept on a path. | Leave a journey halfway and go somewhere else. | Settled |
+| O8 | A person can leave a journey or a story at any point and choose something else that is offered. | Leave a journey halfway and choose another thing. The view goes there. | Settled |
 | O9 | The map and the open world share one state. | Change the date in one and look at the other. Both show the same moment, and the same asset in the same phase. | Exploring |
 | O10 | The records say what happened, at every date. Simulation adds the movement in between, and full detail runs only near the person. | Leave a place and come back, or arrive from the past or the future. It is always in the state its records give. | Exploring, C5 |
 | O11 | Things have their true sizes and distances in the open world, once the picture has opened out from the map. | Compare any two with their sources. | Exploring, C10 |
 | O12 | The map stays in reach in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read, and the map is one action away. | Exploring |
 | O13 | The hand-over between the map and the open world has no cut and no loading screen, and a thing looks the same on both sides of it. | Film the hand-over. No single frame shows a different thing or an empty screen. | Exploring |
-| O14 | A person can zoom in and out at any time, from the whole universe down to one real object, and turn it to see it from any side. | Start at a galaxy and reach a single object on the Earth in one unbroken zoom. Then go back out. | Settled |
+| O14 | A person can zoom in and out at any time, from the whole universe down to the chosen object, and turn it to see it from any side. | Start at a galaxy and reach a single object on the Earth in one unbroken zoom. Then go back out. | Settled |
 | O15 | Coming closer brings out what is relevant there, in more and more detail. | Zoom in on a continent. States, then cities, then people and events come forward, and what no longer matters falls back. | Settled, C24 |
-| O16 | The universe runs from the Big Bang to today, and all of it can be visited. Stars, black holes and the making of the Solar System are things and events to handle and study, just like people and battles. | Go to the birth of a star and to a congress. Both can be turned, zoomed into, followed through time and read about in the same way. | Settled |
+| O16 | The universe runs from the Big Bang to today, and its important changes can be visited. Stars, black holes and the making of the Solar System can be handled and studied, just like people and battles. | Go to the birth of a star and to a congress. Both can be turned, zoomed into, followed through time and read about in the same way. | Settled, C28 |
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
@@ -318,7 +347,7 @@ Each of these needs a decision or a working model before the rebuild.
 | C7 | A chosen path was to be lit in yellow. But yellow connection lines on the field were rejected as ugly and disconnected. | Let the field itself carry the path, by gathering and brightening along it. Keep yellow for words, if anywhere. |
 | C8 | Everything is to be rebuilt from the ground up. But saved progress, and every address that ever worked, was to keep working. | Rebuild the world and the engine. Carry over the lessons, the 116 plates, the researched data, the saved progress and the addresses. |
 | C9 | The map has a drawn look. A simulated universe usually looks realistic. But everything must feel made by one hand. | Carry the drawn line and its light into the open world. Try one place both ways before deciding. |
-| C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Say so wherever something is enlarged. In the first flight the eye crosses an equal number of powers of ten each second, small things never shrink below a dot, and a ring marks the Earth. |
+| C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Moving only between chosen things (N2) takes away the long empty journeys. Say so wherever something is enlarged. In the first flight the eye crosses an equal number of powers of ten each second, small things never shrink below a dot, and a ring marks the Earth. |
 | C11 | An Earth that is alive at every date and scale is a vast amount to make. But it must be finished to a very high standard, and run on a phone. | Let data give breadth: every place shows what is recorded there. Let hand-made detail give depth in a few chosen places, and add more over time. |
 | C12 | "Take me there" should work for any asset. But a mathematical idea has no place or date in the physical universe. | The world of the mind answers this. Take the person there, and offer a second journey to where the idea can be seen at work. |
 | C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. The first model suggests how: a mind asks how far away a star is, and measuring gives the real distance. |
@@ -332,9 +361,12 @@ Each of these needs a decision or a working model before the rebuild.
 | C21 | Things are to be seen changing as they really do. But at a speed that moves continents, a day lasts far less than one frame. | Average what is too fast to see. Let an object under close view keep its own motion, and say that it is not to the same clock. The first flight supports this: the date, the sky and falling things could not share one hurried clock. |
 | C22 | The world is not a sandbox. But throwing a rock near a planet was proposed as something to do, and the project is becoming a game. | Keep experiments inside lessons, where they belong to an idea. In the world, let people move, turn, open and follow things. |
 | C23 | Anything can be added as data. But every asset must have the same care, and nobody can make millions of them by hand. | Put the care into each kind: one excellent ship, city, battle and person, each shaped by its data. Give the most important ones a form of their own. |
-| C24 | The world could hold millions of records. But the page must be readable at a glance, on a phone. | Show only what matters most at this depth, date and lens, and bring in more on the way closer. K13 is the first attempt at a measure. |
+| C24 | The world could hold millions of records. But the page must be readable at a glance, on a phone. | In space, the short list settles this (N1). On the Earth, show only what matters most at this depth, date and lens, and bring in more on the way closer. K13 is the first attempt at a measure. |
 | C25 | The world shows what is recorded. But records favour recent times, people who wrote, and the powerful. An empty place could look as if nothing happened there. | Mark what is unknown. Use evidence from archaeology where there is no writing, and check each lens for whom it leaves out. |
 | C26 | Everything is to be drawn by one renderer (W7). But the map stretches space, while the open world needs a real camera. The first flight used one renderer for each. | Aim for one, by keeping how a surface is drawn apart from how it is seen. Try it before the rebuild. |
+| C27 | One date holds for the whole world (T2). But a kind of star has no date of its own: such stars have formed at many times. | Show each type through one example, real where there is one. Show its age as well as the date, and say when an example is typical and not real. |
+| C28 | The universe runs up to today (O16). But the story of some things is not over. The Sun will become a red giant, and red dwarfs outlive the present universe many times over. | Let the history of a chosen thing run on past today where science can say what comes, and mark it clearly as a prediction. |
+| C29 | The map is to keep working as it does today, with everything on it (O2). But the mini-map is to show only what is related to the choice (N4). | Let it do both. With nothing chosen it shows everything. When something is chosen, it closes in on that family, and one touch opens it out again. |
 
 ## Open questions
 
@@ -346,9 +378,9 @@ Each of these needs a decision or a working model before the rebuild.
 6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
 7. **How does zooming out past everything work here?** It should reach the question of what it all stands on.
 8. **Is sound in the first release?**
-9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk. The first flight uses drag to look, hold to walk, tap to act, pinch for scale and a line at the foot for time. Nobody has tried it by hand on a phone yet.
+9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk. The first flight uses drag to look, hold to walk, tap to act, pinch for scale and a line at the foot for time. Nobody has tried it by hand on a phone yet. Free flight is ruled out by N2, so what is needed is turning, zooming, moving through time and choosing something else.
 10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell. The first flight is accurate to under a millimetre on the ground. Anything smaller than a grain of sand is untested.
-11. **Which journey is built first?** The working choice, for the first model only, is from the Solar System down to the early Earth, because it tests time, scale and detail together. The owner has not decided this yet.
+11. **Which journey is built first?** The working choice, for the first model only, is from the Solar System down to the early Earth, because it tests time, scale and detail together. The owner has not decided this yet. It fits N5 well, because the Earth forms during the journey.
 12. **What is simulated live, and what follows prepared data?** Answered: records say what happened, and simulation only adds movement (O10).
 13. **Can any existing open simulation be built on?** That depends on its licence and on whether it fits the laws. Universe Simulator's code cannot, because no licence was found for it.
 14. **Should any of PhET's own simulations appear in lessons, at least until ours exist?** They would look different from everything else, which pulls against L2 and Q1. PhET's [licence page](https://phet.colorado.edu/mn/licensing/html) says that simulations published before 29 March 2026 can be used under CC BY 4.0, with credit and with the logo left visible. Newer ones have [other terms](https://phet.colorado.edu/en/terms-of-use), which have not been read yet. A PhET post of 30 March 2026 is reported to say that its simulations moved to a licence that rules out commercial use. That disagrees with the page above about the older ones, so ask PhET before relying on either.
@@ -388,6 +420,11 @@ Each of these needs a decision or a working model before the rebuild.
 39. **Which lenses come first?** Civilisations, peoples and animals have been named.
 40. **What does the Earth show before 1.8 billion years ago?** The best open model of the continents [stops there](https://zenodo.org/records/13628813), so older positions would be guesses.
 
+### About the chosen set
+
+41. **Is the first set right?** What is missing, and what is not worth its place?
+42. **How is something chosen while the view is already on another thing?** It could be from the mini-map only, or also by touching it in the picture.
+
 ## Tried and dropped
 
 These were shown and rejected. They are kept here so that nobody builds them again.
@@ -403,6 +440,13 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | The field opening like a lens at one spot on the screen | The lines grew in place and did not travel with the asset | F5, F8 |
 | One polished story, with planets better made than anything else | The planets had a renderer and clock of their own, inside a page that was otherwise flat and still. The world felt disconnected, and the reader was stuck with one story | A9, S1, S2, W7 |
 | A map laid out as circles on hills | Nobody could tell what it meant | W5 |
+
+These were assumed in earlier versions of this page, and the owner corrected them.
+
+| What was assumed | What replaced it |
+| --- | --- |
+| A person flies and wanders freely through all of space | The view is always centred on something chosen (N2) |
+| Everything in the universe can be visited | A short list, each with something to read (N1) |
 
 ## Keeping it in step
 
@@ -420,3 +464,4 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | 26 December 2026 | Put the big picture at the centre: one real universe, with everything known as a record in it. Added the laws for records and lenses (K1 to K11, V1 to V4), T7, T8, O14 to O16, C19 to C25 and questions 34 to 40. Rewrote T6, O10, C3, C5 and C11. Three questions are answered |
 | 26 December 2026 | Added what the first flight into the open world taught: C26, a change to O11, and notes on C10, C21 and questions 9, 10, 13 and 14. The details are in `open-world.md`, in a separate pull request |
 | 26 December 2026 | Added K12 to K14 from the first set of records, a change to K9, and notes on C19, C20, C24 and questions 34 and 35 |
+| 26 December 2026 | Narrowed the universe to chosen things, always centred, with their types on the mini-map (N1 to N7, C27 to C29, questions 41 and 42). Changed K1, K7, O1, O5, O8, O14 and O16, which had assumed free flight or a full catalogue |
