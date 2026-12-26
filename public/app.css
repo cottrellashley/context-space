@@ -656,7 +656,6 @@ textarea::placeholder { color: var(--muted); font-style: italic; }
 .lib .item .for { font: 400 1.0625rem/1.45 var(--f-body); }
 .lib .item .meta { color: var(--ink-2); font-size: var(--t-sm); }
 .lib .item .meta .k { font-style: italic; color: var(--muted); margin-right: 0.4em; }
-.lib .item .local { font: 400 0.8125rem/1.4 var(--f-mono); color: var(--muted); overflow-wrap: anywhere; }
 .lib .item details { margin-top: 4px; }
 .lib .item details summary { cursor: pointer; font-size: var(--t-sm); color: var(--ink-2); padding: 5px 0; }
 .lib .item details ol { margin: 4px 0 0; padding-left: 0; list-style: none; font-size: var(--t-sm); line-height: 1.5; max-height: 19rem; overflow: auto; border-left: 2px solid var(--rule-2); padding-left: 1.05em; }

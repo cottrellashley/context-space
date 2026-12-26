@@ -3217,7 +3217,7 @@ function initPlates(root, D, o) {
     if (!items.length) return null;
     return h("section", { class: "block refs", "aria-label": "Further reading" },
       h("h2", { text: "Further reading" }),
-      h("p", { class: "block-sub", text: "Each link opens the PDF at the page. The same files are in ~/workspace/ref/papers/qft on your machine." }),
+      h("p", { class: "block-sub", text: "Each link opens the PDF at the page." }),
       h("ol", null, items));
   }
 
@@ -3303,8 +3303,7 @@ function initPlates(root, D, o) {
   function renderLibrary() {
     $main.append(h("header", { class: "page-head" },
       h("h1", { text: "Library" }),
-      h("p", { text: "Lecture notes chosen for the path-integral road to renormalization, with their contents and the exact pages each idea points to." }),
-      h("p", { class: "plain", text: "Copies live in ~/workspace/ref/papers/qft." })));
+      h("p", { text: "Lecture notes chosen for the path-integral road to renormalization, with their contents and the exact pages each idea points to." })));
     const usedBy = new Map();
     for (const [nid, rs] of Object.entries(LIB.readings || {})) for (const r of rs) { if (!usedBy.has(r.key)) usedBy.set(r.key, new Set()); if (NODES.has(nid)) usedBy.get(r.key).add(nid); }
     const groups = [["first", "Start here"], ["core", "The core"], ["deep", "Going deeper"]];
@@ -3326,7 +3325,6 @@ function initPlates(root, D, o) {
           h("p", { class: "meta" }, it.approach ? h("span", null, h("span", { class: "k", text: "Approach" }), it.approach + ". ") : null,
             open.length ? h("span", null, h("span", { class: "k", text: "Open" }), ...open.flatMap((a, i) => (i ? [", ", a] : [a])), ".") : null),
           used.length ? h("p", { class: "meta" }, h("span", { class: "k", text: "Used by" }), ideaList(used)) : null,
-          it.local ? h("p", { class: "local", text: it.local.replace(/^\/home\/[^/]+/, "~") }) : null,
           toc);
       }))));
     }
