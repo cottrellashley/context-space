@@ -48,6 +48,18 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 1955,
     url: 'https://doi.org/10.1093/biomet/42.1-2.1',
   },
+  'feynman-1948': {
+    title: 'Space-Time Approach to Non-Relativistic Quantum Mechanics',
+    by: 'R. P. Feynman, in Reviews of Modern Physics 20',
+    year: 1948,
+    url: 'https://doi.org/10.1103/RevModPhys.20.367',
+  },
+  'feynman-1964': {
+    title: 'The Principle of Least Action, chapter 19 of The Feynman Lectures on Physics, volume II',
+    by: 'Richard P. Feynman, Robert B. Leighton and Matthew Sands',
+    year: 1964,
+    url: 'https://www.feynmanlectures.caltech.edu/II_19.html',
+  },
   'hergt-2024': {
     title: 'Some Times in Standard Cosmology',
     by: 'Lukas Tobias Hergt and Douglas Scott',

@@ -13,6 +13,7 @@ import { quantifiers } from './quantifiers/facts.ts';
 import { saturn } from './saturn/facts.ts';
 import { snowflake } from './snowflake/facts.ts';
 import { stone } from './stone/facts.ts';
+import { sumOverHistories } from './sum-over-histories/facts.ts';
 import { sun } from './sun/facts.ts';
 import { trefoilKnot } from './trefoil-knot/facts.ts';
 
@@ -38,6 +39,7 @@ const shelf: readonly Entry[] = [
   on(saturn, () => import('./saturn/index.ts')),
   on(snowflake, () => import('./snowflake/index.ts')),
   on(stone, () => import('./stone/index.ts')),
+  on(sumOverHistories, () => import('./sum-over-histories/index.ts')),
   on(sun, () => import('./sun/index.ts')),
   on(trefoilKnot, () => import('./trefoil-knot/index.ts')),
 ];
