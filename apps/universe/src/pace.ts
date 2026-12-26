@@ -8,6 +8,8 @@ export interface Span {
   readonly from: number;
   readonly to: number;
   readonly speed: Speed;
+  /** For something that is over in a moment: how quickly time comes in to it. */
+  readonly haste?: number;
 }
 /** Something in view that has a wish about the speed of time, and how much of the view it has, from 0 to 1. */
 export interface Wish {
@@ -22,13 +24,13 @@ export interface Wish {
  */
 export function wanted(ago: number, idle: Speed, spans: readonly Span[], ease = 0.75): Speed {
   // a soft least, so that the speed has no corner in it
-  let sum = 1 / (idle * idle) ** 2;
+  let sum = 1 / idle ** 8;
   for (const s of spans) {
     const off = ago > s.from ? ago - s.from : ago < s.to ? s.to - ago : 0;
-    const here = s.speed + ease * off;
-    sum += 1 / (here * here) ** 2;
+    const here = s.speed + (ago > s.from ? (s.haste ?? ease) : ease) * off;
+    sum += 1 / here ** 8;
   }
-  return 1 / Math.sqrt(Math.sqrt(sum));
+  return sum ** -0.125;
 }
 
 /** From the widest thing in view to the closest. Each takes over the clock as far as it fills the view. */
@@ -50,7 +52,7 @@ const STEP = 0.09;
 /** The moments that a line of time is measured at: closer and closer together towards today, and round every edge. */
 const base = (() => {
   const out: number[] = [];
-  for (let x = Math.asinh(-3000 * 50); x < Math.asinh(1.4e10 * 50); x += STEP) out.push(Math.sinh(x) / 50);
+  for (let x = Math.asinh(-5e12 * 50); x < Math.asinh(1.4e10 * 50); x += STEP) out.push(Math.sinh(x) / 50);
   return out;
 })();
 

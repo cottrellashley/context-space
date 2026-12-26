@@ -14,9 +14,17 @@ export const NOW = 2026;
 
 /** A moment as it is said at the head of the page. `fine` is how many years are worth telling apart. */
 export function sayWhen(ago: number, fine: number): string {
+  if (ago <= -12500) return `in ${sayWhen(-ago, fine).replace(' ago', '')}`;
   if (ago >= 12500) {
-    const [n, word] = ago >= 1e9 ? [ago / 1e9, ' billion'] : ago >= 1e6 ? [ago / 1e6, ' million'] : [ago, ''];
-    const step = fine / (ago >= 1e9 ? 1e9 : ago >= 1e6 ? 1e6 : 1);
+    const [n, word] =
+      ago >= 1e12
+        ? [ago / 1e12, ' trillion']
+        : ago >= 1e9
+          ? [ago / 1e9, ' billion']
+          : ago >= 1e6
+            ? [ago / 1e6, ' million']
+            : [ago, ''];
+    const step = fine / (ago >= 1e12 ? 1e12 : ago >= 1e9 ? 1e9 : ago >= 1e6 ? 1e6 : 1);
     const places = clamp(Math.ceil(-Math.log10(step * 1.01)), 0, 3);
     const s = word ? n.toFixed(ago >= 1e6 ? places : 0) : (Math.round(n / 100) * 100).toLocaleString('en-GB');
     return `${s}${word} years ago`;
@@ -45,6 +53,7 @@ export function saySpeed(v: number): string {
     return (Math.round(x / p) * p).toLocaleString('en-GB');
   };
   const many = (x: number, word: string): string => (n(x) === '1' ? `one ${word}` : `${n(x)} ${word}s`);
+  if (v >= 0.95e12) return `${n(v / 1e12)} trillion years each second`;
   if (v >= 0.95e9) return `${n(v / 1e9)} billion years each second`;
   if (v >= 0.95e6) return `${n(v / 1e6)} million years each second`;
   if (v >= 0.9) return `${many(v, 'year')} each second`;
@@ -101,7 +110,7 @@ export class Tape {
     let free = W + 40;
     for (let i = 0; i < 60 && ago <= oldest; i++) {
       const gap = nice(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
-      const calendar = ago < 12500 && gap <= 1000;
+      const calendar = Math.abs(ago) < 12500 && gap <= 1000;
       // whole years of the calendar, or whole numbers of years ago
       const year = NOW - ago;
       // there was no year 0, so before Christ the round numbers lie one year over
@@ -142,8 +151,10 @@ export class Tape {
   }
 }
 function short(ago: number, gap: number): string {
-  if (ago < 1 && gap > 1000) return 'today';
-  if (ago >= 12500) {
+  if (Math.abs(ago) < 1 && gap > 1000) return 'today';
+  if (ago <= -12500 || (ago < 0 && gap > 1000)) return `in ${short(-ago, gap)}`;
+  if (ago >= 12500 || gap > 1000) {
+    if (ago >= 1e12) return `${Number((ago / 1e12).toFixed(2))} trillion`;
     if (ago >= 1e9) return `${Number((ago / 1e9).toFixed(gap < 1e6 ? 4 : 3))} billion`;
     if (ago >= 1e6) return `${Number((ago / 1e6).toFixed(3))} million`;
     return Math.round(ago).toLocaleString('en-GB');

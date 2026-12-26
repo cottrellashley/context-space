@@ -52,7 +52,7 @@ A whole Earth cannot be simulated from its atoms upward, on any computer. What c
 
 `apps/universe`, served at `/universe/`. It opens on the Earth with time running. There is one eye and one clock, and
 everything is reached by them: the other galaxies, the Milky Way, the black hole in the middle of it, the young Sun and its
-planets, and the Earth. The map of the first world opens over it, and "Take me there" moves the same eye.
+planets, and the Earth. A small map shows what can be chosen, by type, and moves the same eye.
 
 **The eye** looks at one place from some way off. A drag turns it and a pinch changes how far off it is. A journey only
 changes those numbers, so there is no cut anywhere, and the same code goes to the Earth and to the black hole. Each place is
@@ -81,3 +81,23 @@ so one centimetre is always the same number of seconds of watching.
 
 **Not yet right**: plates have no mountains or sea bed; days and nights are left out, because they pass too quickly to look at;
 the gas round the black hole is drawn thinner than it is; and nothing here has been timed on a real phone.
+
+## One thing is held
+
+The view is always centred on one of ten things: the universe, the Milky Way, the black hole in it, four stars, the Solar
+System, the Earth and the Moon. Everything else is scenery. The reader turns it, zooms, and moves time.
+
+**Where to stand** is a function of the thing and the date (`standing` in `main.ts`, `stand` in `stars.ts`). When the thing is
+not there yet it gives the smallest thing it was part of where something can be seen to change. Holding the Earth from the
+Big Bang therefore goes through the web of galaxies, the Milky Way, the cloud, the ring of dust, the meeting that made the
+Moon, the drifting lands and the nations, in about eight and a half minutes, with nothing staged but two moments: the
+meeting itself, and how the clouds of burst stars are drawn. What the reader chose is kept in proportion to it, and **time
+waits while the eye is still catching up**, so that nothing is over before it can be seen.
+
+**A star is a row of data** (`stars.ts`): when it was born, its width and heat at the corners of its life, its stages with the
+seconds they deserve, and how it ends. The four are real stars on the same clock as everything else, so the future is a date
+like any other. The date of Betelgeuse's end is a guess and says so. The ways between published corners are smooth lines, not a
+simulation. The Sun follows Schröder and Smith (2008), Betelgeuse Joyce and others (2020).
+
+**An explosion** can not be approached by the same rule as an age: it lasts a moment, so its stretch says how quickly time may
+come in to it.

@@ -65,8 +65,41 @@ export class Eye {
   spin: [number, number] = [0, 0];
   trip: Trip | undefined;
 
-  /** Further off than a place allows, when what is known of it now is too coarse to be seen from there. */
+  /** The closest that shows anything at this moment. */
   least = 0;
+  /** How far off to stand at this moment, to see what matters about the thing that is held. It changes with the date. */
+  stand = places.earth.arrive;
+  /** What the reader chose last, and how far off it was right to stand at that moment. */
+  #chose = places.earth.arrive;
+  #then = places.earth.arrive;
+
+  /**
+   * As time goes by the thing in view grows, bursts, or was never there, and the eye goes with it. What the reader
+   * chose is kept: closer than usual stays as much closer, and a wide view stays wide until it would be too close.
+   */
+  follow(stand: number, least: number): void {
+    this.stand = stand;
+    this.least = least;
+    if (this.trip) return;
+    const k = this.#chose / this.#then;
+    this.want = clamp(
+      k > 1.6 ? Math.max(stand, this.#chose) : stand * k,
+      Math.max(least, this.place.near),
+      Eye.FAR,
+    );
+  }
+  #choose(): void {
+    this.#chose = this.want;
+    this.#then = this.stand;
+  }
+  settle(): void {
+    this.want = this.high;
+    this.#choose();
+  }
+  /** How many times too far or too close the eye still is, as a logarithm. Time waits for it. */
+  get behind(): number {
+    return this.trip ? 0 : Math.abs(Math.log(this.want / this.high));
+  }
 
   static readonly FAR = 1.3e27;
 
@@ -101,6 +134,7 @@ export class Eye {
   zoom(by: number): void {
     if (this.trip) return;
     this.want = clamp(this.want * by, Math.max(this.least, this.place.near), Eye.FAR);
+    this.#choose();
   }
   go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat } = {}): number {
     const p = places[to];
@@ -127,7 +161,8 @@ export class Eye {
     const T = this.trip;
     if (!T) {
       const k = 1 - Math.exp(-dt * 9);
-      this.high = Math.exp(Math.log(this.high) + (Math.log(this.want) - Math.log(this.high)) * k);
+      const more = Math.log(this.want / this.high) * k;
+      this.high *= Math.exp(clamp(more, -5.5 * dt, 5.5 * dt));
       if (Math.hypot(...this.spin) > 1e-5) this.turn(this.spin[0] * dt, this.spin[1] * dt);
       const slow = Math.exp(-dt * 2.6);
       this.spin = [this.spin[0] * slow, this.spin[1] * slow];
@@ -154,6 +189,7 @@ export class Eye {
     if (u >= 1) {
       this.off = [0, 0, 0];
       this.trip = undefined;
+      this.settle();
       return 1;
     }
     return u;

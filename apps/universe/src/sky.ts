@@ -20,6 +20,7 @@ function dice(seed: number): () => number {
   };
 }
 const EACH = 10;
+const PATH = 200;
 
 /** The measured stars round the black hole: how each lies, and when it was last closest. */
 const orbits = table.stars.map((s) => {
@@ -75,6 +76,8 @@ export class Sky {
   readonly #work = new Float32Array(9000 * EACH);
   readonly #stars: { r: number; a: number; y: number; wild: Vec; size: number; birth: number }[];
   readonly #bits: { r: number; a: number; y: number; wild: Vec; size: number; id: number }[];
+  #first = -1;
+  readonly #lines: Float32Array;
   #discAt = -1;
   readonly #discData: Float32Array;
 
@@ -146,15 +149,15 @@ export class Sky {
     const lines: number[] = [];
     PLANETS.forEach((_, i) => {
       let a = times(planetAt(i, 0), 1 / AU);
-      for (let k = 1; k <= 200; k++) {
-        const b = times(planetAt(i, k / 200), 1 / AU);
+      for (let k = 1; k <= PATH; k++) {
+        const b = times(planetAt(i, k / PATH), 1 / AU);
         const d = add(b, a, -1);
         const l = long(d);
         lines.push(...times(add(a, b), 0.5), ...times(d, 1 / l), l / 2, 1, i === 2 ? 0.75 : 0.42, -1);
         a = b;
       }
     });
-    chip.fill(this.#paths, new Float32Array(lines), lines.length / EACH, false);
+    this.#lines = new Float32Array(lines);
   }
 
   #draw(h: Held, view: Mat, off: Vec, size: number, fade: number, more: Record<string, number> = {}): void {
@@ -286,35 +289,43 @@ export class Sky {
     this.#draw(this.#dust, view, times(fromSun, -1), AU, seen, { least: 1.1 });
   }
 
-  /** The Sun's own light, and while it was still growing, the two jets that it threw out from its poles. */
-  shine(o: Look, view: Mat, fromSun: Vec, radius: number, sec: number): void {
-    const px = -turned(view, times(fromSun, -1))[2] / o.focal;
+  /** The light of a star, as short strokes round it. `much` is how strongly it is drawn. */
+  shine(o: Look, view: Mat, from: Vec, radius: number, sec: number, much: number, far = 1): void {
+    const px = -turned(view, times(from, -1))[2] / o.focal;
     const k = Math.max(radius, px * 2.4);
-    const fade =
-      smooth(3e15, 3e14, o.high) *
-      smooth(4.5679e9, 4.5673e9, o.ago) *
-      smooth(o.focal * 0.4, o.focal * 0.12, radius / px);
+    const fade = much * smooth(o.focal * 0.6, o.focal * 0.3, radius / px);
     const g = this.#work;
     let n = 0;
     const [r, u]: [Vec, Vec] = [
       [view[0], view[1], view[2]],
       [view[3], view[4], view[5]],
     ];
-    for (let i = 0; i < 40; i++) {
-      const a = (i / 40) * TAU + sec * 0.03;
-      const long_ = 0.22 + 0.2 * (i % 2) + 0.06 * Math.sin(sec * 2 + i * 2.4);
+    const N = far > 1 ? 90 : 40;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * TAU + sec * 0.03;
+      const long_ = (0.22 + 0.2 * (i % 2) + 0.06 * Math.sin(sec * 2 + i * 2.4)) * far;
       const d = add(times(r, Math.cos(a)), u, Math.sin(a));
-      g.set([...times(d, 1.45 + long_), ...d, long_, 1.2, 0.95, -1], n++ * EACH);
+      g.set([...times(d, 1.25 + 0.2 / far + long_), ...d, long_, 1.2, 0.95, far > 1 ? 0.9 : -1], n++ * EACH);
     }
     this.#chip.fill(this.#round, g, n, true);
-    this.#draw(this.#round, view, times(fromSun, -1), k, fade);
+    this.#draw(this.#round, view, times(from, -1), k, fade);
+  }
+  /** Any strokes at all, measured in `size` from the middle of a place. */
+  strokes(lines: Float32Array, view: Mat, from: Vec, size: number, fade: number, more = {}): void {
+    if (fade < 0.01) return;
+    this.#chip.fill(this.#round, lines, lines.length / EACH, true);
+    this.#draw(this.#round, view, times(from, -1), size, fade, more);
+  }
+  /** While the Sun was still growing it threw out two jets from its poles. */
+  jets(o: Look, view: Mat, fromSun: Vec, sec: number): void {
+    const g = this.#work;
     const jet =
       smooth(4.5676e9, 4.5672e9, o.ago) *
       smooth(4.5645e9, 4.5662e9, o.ago) *
       smooth(4e11, 2e12, o.high) *
       smooth(3e15, 6e14, o.high);
     if (jet > 0.01) {
-      n = 0;
+      let n = 0;
       for (let i = 0; i < 520; i++) {
         const [h1, h2] = [(i * 0.618034) % 1, (i * 0.754878) % 1];
         const side = i % 2 ? 1 : -1;
@@ -342,13 +353,20 @@ export class Sky {
       this.#draw(this.#round, view, times(fromSun, -1), AU, jet);
     }
   }
-  paths(o: Look, view: Mat, fromSun: Vec): void {
+  /** `wide` is how much wider the paths are than now, because the Sun holds its planets less as it loses weight. */
+  paths(o: Look, view: Mat, fromSun: Vec, wide_: number, inner: number): void {
     const born = smooth(4.5635e9, 4.555e9, o.ago);
+    const each = PATH;
+    const first = PLANETS.findIndex(([, a]) => a * wide_ > inner);
+    if (first !== this.#first) {
+      this.#first = first;
+      this.#chip.fill(this.#paths, this.#lines.subarray(first * each * EACH), (8 - first) * each, false);
+    }
     this.#draw(
       this.#paths,
       view,
       times(fromSun, -1),
-      AU,
+      AU * wide_,
       smooth(3e10, 4e11, o.high) * smooth(3e15, 4e14, o.high) * born,
     );
   }
@@ -425,7 +443,7 @@ export class Sky {
     const px = (o.focal * M) / away;
     const r = Math.min(34 * px * 1.06, 6000);
     if (px * 6 < 0.5 || fade < 0.01) return false;
-    const f = places.heart.frame;
+    const f = places['black-hole'].frame;
     const t: Mat = [f[0], f[3], f[6], f[1], f[4], f[7], f[2], f[5], f[8]];
     const from = turned(t, times(at.off, 1 / M));
     const inv: Mat = [
