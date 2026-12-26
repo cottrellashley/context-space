@@ -153,6 +153,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2021,
     url: 'https://ourworldindata.org/human-height',
   },
+  'sedgewick-2011': {
+    title: 'Algorithms, fourth edition',
+    by: 'Robert Sedgewick and Kevin Wayne',
+    year: 2011,
+    url: 'https://algs4.cs.princeton.edu/33balanced',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
@@ -177,6 +183,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Simon A. Wilde, John W. Valley, William H. Peck and Colin M. Graham, in Nature 409',
     year: 2001,
     url: 'https://doi.org/10.1038/35051550',
+  },
+  'windley-1960': {
+    title: 'Trees, Forests and Rearranging',
+    by: 'P. F. Windley, in The Computer Journal 3',
+    year: 1960,
+    url: 'https://doi.org/10.1093/comjnl/3.2.84',
   },
   'zollikofer-1994': {
     title: 'Stepping patterns in ants: I. Influence of speed and curvature',

@@ -13,6 +13,7 @@ import { jellyfish } from './jellyfish/facts.ts';
 import { leaf } from './leaf/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { person } from './person/facts.ts';
+import { searchTree } from './search-tree/facts.ts';
 import { stone } from './stone/facts.ts';
 import { tree } from './tree/facts.ts';
 
@@ -38,6 +39,7 @@ const shelf: readonly Entry[] = [
   on(leaf, () => import('./leaf/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(person, () => import('./person/index.ts')),
+  on(searchTree, () => import('./search-tree/index.ts')),
   on(stone, () => import('./stone/index.ts')),
   on(tree, () => import('./tree/index.ts')),
 ];
