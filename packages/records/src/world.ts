@@ -12,8 +12,9 @@ import {
   UNIT,
 } from './ground.ts';
 import { type State, strength } from './rule.ts';
+import { type Tags, upward } from './tags.ts';
 import type { At, Entry, Lens, Link, Source, Stay, Sure } from './types.ts';
-import { DAY, readWhen, type Span, type Window } from './when.ts';
+import { DAY, plain, readWhen, type Span, type Window } from './when.ts';
 
 /** A stay with its dates as numbers. Those that share a doubtful date have been made to fit. */
 interface Timed {
@@ -85,17 +86,25 @@ export interface Plain {
 export class Records {
   readonly all: readonly Entry[];
   readonly lenses: readonly Lens[];
+  readonly tags: Tags;
   readonly sources: Readonly<Record<string, Source>>;
   /** What cannot be true. A record with an entry here should not be shown. */
   readonly troubles: { readonly id: string; readonly say: string }[] = [];
   readonly #by = new Map<string, Entry>();
+  readonly #tags = new Map<Entry, readonly string[]>();
   readonly #back = new Map<string, (Link & { readonly from: string })[]>();
   readonly #spans = new Map<string, Span>();
   readonly #ways = new Map<string, Timed[]>();
   readonly #lines = new Map<string, Line | null>();
   readonly #steps = new Map<string, readonly Step[]>();
 
-  constructor(all: readonly Entry[], sources: Readonly<Record<string, Source>>, lenses: readonly Lens[]) {
+  constructor(
+    all: readonly Entry[],
+    sources: Readonly<Record<string, Source>>,
+    lenses: readonly Lens[],
+    tags: Tags = {},
+  ) {
+    this.tags = tags;
     this.all = all;
     this.sources = sources;
     this.lenses = lenses;
@@ -452,12 +461,48 @@ export class Records {
   present(event: Entry): Entry[] {
     return (event.links ?? []).flatMap((l) => (l.as === 'there' ? (this.#by.get(l.to) ?? []) : []));
   }
-  /** Who and what holds an idea at a date. An idea has no place but theirs. */
-  holders(idea: Entry, year: number): Entry[] {
+  /** All that an asset is tagged with, and every wider tag above those. */
+  tagsOf(e: Entry): readonly string[] {
+    let all = this.#tags.get(e);
+    if (!all) {
+      all = upward(this.tags, e.tags ?? [e.kind ?? e.type, e.type]);
+      this.#tags.set(e, all);
+    }
+    return all;
+  }
+  /** Whether a lens takes it in. Every tag is a lens, and those in `lenses.json` are the ones that are offered. */
+  through(e: Entry, lens?: string): boolean {
+    if (!lens) return true;
+    const named = this.lenses.find((l) => l.id === lens);
+    const wanted = named ? named.tags : [lens];
+    return !wanted || this.tagsOf(e).some((t) => wanted.includes(t));
+  }
+  /** Everything whose name or tags have all of these words in them. The best known come first. */
+  search(words: string): Entry[] {
+    const asked = plain(words).split(' ').filter(Boolean);
+    if (!asked.length) return [];
+    const hits = this.all.filter((e) => {
+      const text = plain([e.name, ...this.tagsOf(e).map((t) => this.tags[t]?.name ?? t)].join(' '));
+      return asked.every((w) => ` ${text}`.includes(` ${w}`));
+    });
+    const named = (e: Entry): number => (` ${plain(e.name)}`.includes(` ${asked[0]}`) ? 1 : 0);
+    return hits.sort((a, b) => named(b) - named(a) || b.matters.across - a.matters.across);
+  }
+  /** Where a reader is taken to. What has no place of its own is met at something that has. */
+  arrival(e: Entry): { readonly at: Entry; readonly year: number; readonly across: number } | undefined {
+    const at = e.arrive?.at ? this.#by.get(e.arrive.at) : e.where ? e : this.holders(e)[0];
+    if (!at) return undefined;
+    const { from, to } = this.span(at);
+    const w = e.arrive ? readWhen(e.arrive.when) : { from, to: Math.min(to, from + 1) };
+    return { at, year: (w.from + w.to) / 2, across: e.arrive?.across ?? at.matters.across / 4 };
+  }
+
+  /** Who and what holds an idea at a date, or has an electron in it. What has no place is wherever they are. */
+  holders(idea: Entry, year?: number): Entry[] {
     return (idea.links ?? []).flatMap((l) => {
-      if (l.as !== 'held by') return [];
+      if (l.as !== 'held by' && l.as !== 'found in') return [];
       const w = l.when ? readWhen(l.when) : undefined;
-      return w && (year < w.from || year > w.to) ? [] : (this.#by.get(l.to) ?? []);
+      return w && year !== undefined && (year < w.from || year > w.to) ? [] : (this.#by.get(l.to) ?? []);
     });
   }
 

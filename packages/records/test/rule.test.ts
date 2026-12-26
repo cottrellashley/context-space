@@ -113,7 +113,7 @@ describe('one rule for everything', () => {
       matters: { across: 1e6, over: 200 },
       where: [{ at: { on: 'earth', point: [0, 0] } }],
     };
-    const w = new Records([wreck], {}, [{ id: 'wrecks', name: 'Wrecks', types: ['wreck'] }]);
+    const w = new Records([wreck], {}, [{ id: 'wrecks', name: 'Wrecks', tags: ['wreck'] }]);
     const seen = w.worth({
       object: 'earth',
       across: 5e5,
@@ -124,5 +124,20 @@ describe('one rule for everything', () => {
       reach: 5e5,
     });
     expect(seen.map((x) => [x.entry.id, touchable(x.entry, x.strength)])).toEqual([['a-wreck', true]]);
+  });
+  it('shows an electron only in what has one', () => {
+    const e = world.get('electron')!;
+    expect(on('electron', { year: 1897.33, across: 1e6 })).toBeCloseTo(1);
+    expect(on('electron', { year: 1700, across: 1e6 })).toBe(0);
+    expect(world.arrival(e)?.at.id).toBe('electron-is-found');
+  });
+  it('takes any tag as a lens, with all that is under it', () => {
+    const through = (id: string, lens: string): boolean => world.through(world.get(id)!, lens);
+    expect(through('staten-island-conference', 'event')).toBe(true);
+    expect(through('staten-island-conference', 'wars')).toBe(false);
+    expect(through('lexington-and-concord', 'wars')).toBe(true);
+    expect(through('ford-model-t', 'machine')).toBe(true);
+    expect(world.search('car').map((e) => e.id)).toContain('ford-model-t');
+    expect(world.search('human electricity').map((e) => e.id)).toContain('benjamin-franklin');
   });
 });

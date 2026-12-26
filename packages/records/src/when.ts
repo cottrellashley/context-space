@@ -120,3 +120,13 @@ export function sayWhen(text: string): string {
   if (b === undefined) return word(a);
   return b === '..' ? `from ${word(a)}` : `${word(a)} to ${word(b)}`;
 }
+
+/** Words without capitals, accents, signs and a leading article, for comparing them. */
+export const plain = (s: string): string =>
+  s
+    .normalize('NFD')
+    .replace(/\p{M}/gu, '')
+    .toLowerCase()
+    .replace(/^(the|a|an) /, '')
+    .replace(/[^\p{L}\p{N}]+/gu, ' ')
+    .trim();
