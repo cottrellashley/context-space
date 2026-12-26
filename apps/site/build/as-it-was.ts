@@ -1,7 +1,10 @@
 /**
- * Where what was served before there was a build differs from what the build makes of `content/`, and nobody can see it: the
- * ideas in the order they were once written down in, names that nothing reads, 1.0 where 1 is meant. With this the new files
- * are the old ones to the byte, which is how the build was proved, and it is for nothing else.
+ * Where what was served before there was a build differs from what the build makes of `content/`: the ideas and the sources in
+ * the order they were once written down in, names that nothing reads, 1.0 where 1 is meant. With this `data.json` and
+ * `plates.html` are the old ones to the byte, which is how the build was proved, and it is for nothing else.
+ *
+ * It goes when `data.json` changes on purpose. One thing in it can be seen: a lesson names what it leads to in the order of the
+ * ideas. Without this, put them in the order they are read in (`partsOf`), or six lessons will name them by the alphabet.
  */
 import { readFileSync } from 'node:fs';
 import { type Id, inOrder, type Knowledge, type Place, partsOf } from '@hkp/knowledge';

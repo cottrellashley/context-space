@@ -80,7 +80,10 @@ A reader's answers are kept by the number of the exercise. So a new exercise goe
 - **A route**: `routes/<id>.json`, with the ideas in the order to read them in.
 - **A text for the library**: `library/<id>.json`, and its id at the end of `library` in `order.json`. A text has its number
   in its address, so none is ever taken out or moved.
-- **A book**: `books/<id>.json`, with its chapters. An idea cites a chapter, and the chapter need not name the idea.
+- **A book**: `books/<id>.json`, with its chapters. An idea cites a chapter, and the chapter need not name the idea. The
+  pages know the two books there are by name (`09-map-page.js`, `17-reading.js` and `20-books.js` in
+  `apps/site/src/legacy/app`), so a third one is a change to the code as well.
 - **A field**: `fields/<id>.json` with at least one drawing and one plate, its place in `order.json`, its name on the chart in
   `front/names.json`, at least one thing in `front/things.json`, and a point for its plates to be at in `front/points.json`.
-  The drawings themselves are in `apps/site/src/legacy/front/things.js`.
+  The drawings themselves are in `apps/site/src/legacy/front/things.js`, and how far each of them reaches is in `extents.json`
+  beside it.

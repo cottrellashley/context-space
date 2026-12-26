@@ -8,7 +8,7 @@ import { inSite } from '../build/source.ts';
 
 /**
  * The site as it was served before there was a build, when these files lay finished in `public/`: the SHA-256 of each. Whoever
- * changes one of them on purpose takes it off the list. When the list is empty this test goes, and `build/as-it-was.*` too.
+ * changes one of them on purpose takes it off the list. `build/as-it-was.*` goes with `data.json`, and this test with the last.
  */
 const SERVED = {
   'app.js': '787553c95cd33aa37bc63d9086c4e790eaad456542a21c315f235ac5b8f7fe22',
