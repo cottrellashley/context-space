@@ -5,8 +5,8 @@ import { surfaceButton } from '../controls/surface.ts';
 import type { Course } from '../controls/time-line.ts';
 import { make } from '../make.ts';
 import { atRest, type Rest } from '../rest.ts';
-import { heading } from '../words/names.ts';
 import { Figure } from './figure.ts';
+import { Label } from './label.ts';
 import { inOrder, ORDERS, type Order } from './order.ts';
 import { Press } from './press.ts';
 import { type Place, type Setting, set } from './setting.ts';
@@ -26,9 +26,8 @@ interface Item {
   readonly figure: Figure;
   readonly element: HTMLLIElement;
   readonly link: HTMLAnchorElement;
-  readonly name: HTMLElement;
-  /** How wide its name is, and how wide the room is that it has been given, in pixels. */
-  wide: number;
+  readonly label: Label;
+  /** How wide the room is that it has been given, in pixels. */
   room: number;
   /** How much of the name is there, so that it is only changed when it has changed. */
   much: number;
@@ -46,6 +45,8 @@ export interface LibraryPageOptions {
 /** Between one drawing and the next, and under them, in pixels. */
 const GAP = { narrow: 18, wide: 34 };
 const UNDER = { narrow: 50, wide: 58 };
+/** How much more there is under them for the second line of a name. The style has the same. */
+const SECOND = 18;
 /** The tallest a drawing is, however few there are. */
 const TALLEST = 156;
 
@@ -75,15 +76,15 @@ export class LibraryPage {
         const facts = library.facts(id);
         // spread over the beat by the golden section, so that no two that are neighbours fall together
         const figure = new Figure(library, id, (i * 0.618) % 1);
-        const name = make('span', { class: 'name' }, heading(facts.name));
+        const label = new Label(facts.name);
         const open = (event: MouseEvent): void => {
           // a reader who asks for another tab gets one
           if (event.metaKey || event.ctrlKey || event.shiftKey) return;
           event.preventDefault();
           onOpen(id);
         };
-        const link = make('a', { href: `#${id}`, on: { click: open } }, figure.canvas, name);
-        return [id, { facts, figure, element: make('li', {}, link), link, name, wide: 0, room: 0, much: -1 }];
+        const link = make('a', { href: `#${id}`, on: { click: open } }, figure.canvas, label.element);
+        return [id, { facts, figure, element: make('li', {}, link), link, label, room: 0, much: -1 }];
       }),
     );
     this.#orders = ORDERS.map((order) =>
@@ -117,7 +118,7 @@ export class LibraryPage {
     this.#arrange();
     // the drawings are set by how wide their names are, so nothing is set until there is type to measure
     const begin = (): void => {
-      this.#measure();
+      for (const { label } of items) label.measure();
       this.#set();
       new ResizeObserver(() => this.#set()).observe(this.element);
     };
@@ -205,20 +206,13 @@ export class LibraryPage {
     });
   }
 
-  #measure(): void {
-    for (const item of this.#items.values()) item.wide = Math.ceil(item.name.getBoundingClientRect().width);
-  }
-
   #set(): void {
     const width = this.#list.clientWidth;
     if (width === 0) return;
     const wide = width >= 620;
     const beside = width >= 940;
     const items = [...this.#list.children].map((element) => this.#itemOf(element));
-    const sorts = items.map(({ facts, wide: name }) => ({
-      bounds: reach(facts),
-      name,
-    }));
+    const sorts = items.map(({ facts, label }) => ({ bounds: reach(facts), name: label }));
     const title = this.#title.getBoundingClientRect();
     const put = (unit: number): Setting =>
       set(sorts, {
@@ -226,6 +220,7 @@ export class LibraryPage {
         unit,
         gap: wide ? GAP.wide : GAP.narrow,
         under: wide ? UNDER.wide : UNDER.narrow,
+        second: SECOND,
         ...(beside ? { corner: { width: title.width + 40, height: title.height - 20 } } : {}),
       });
     // as large as it can be with everything on one screen, and if there is too much for that the page is scrolled
@@ -247,15 +242,15 @@ export class LibraryPage {
   }
 
   /** Put one drawing where it has been set: its room on the page, its canvas, and its name in the middle under it. */
-  #place(item: Item, { x, foot, width, px }: Place): void {
-    const { element, figure, name } = item;
+  #place(item: Item, { x, foot, width, px, broken }: Place): void {
+    const { element, figure, label } = item;
     const [, , top, bottom] = reach(item.facts);
     const height = Math.round((bottom - top) * px);
     item.room = width;
     element.style.width = `${width}px`;
     element.style.height = `${height}px`;
     element.style.transform = `translate(${x}px, ${foot - height}px)`;
-    name.style.left = `${Math.round((width - item.wide) / 2)}px`;
+    label.put(width, broken);
     const middle = middleOf(item, px);
     figure.put(px, middle.x, middle.y);
   }
@@ -276,7 +271,7 @@ export class LibraryPage {
       const much = Math.round(ease(presence, 0.3, 0.95) * 100);
       if (much === item.much) continue;
       item.much = much;
-      item.name.style.clipPath = much === 100 ? '' : `inset(-4px ${100 - much}% -4px 0)`;
+      item.label.element.style.clipPath = much === 100 ? '' : `inset(-4px ${100 - much}% -4px 0)`;
       item.element.classList.toggle('missing', presence === 0);
     }
   }
