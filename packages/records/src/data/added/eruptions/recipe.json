@@ -1,6 +1,6 @@
-{"entries": [
+{"assets": [
  {"id": "laki-1783",
-  "type": "eruption",
+  "tags": ["eruption", "geology"],
   "name": "Laki erupts",
   "say": "A line of craters opens in Iceland and pours out gas for eight months. A dry fog lies over Europe, and Franklin, who lives near Paris, writes about it.",
   "when": "1783-06-08/1784-02-07",
@@ -11,7 +11,7 @@
   "note": "Franklin thought of a volcano in Iceland as one of the causes, and named the wrong one.",
   "where": [{"at": {"on": "earth", "point": [-18.226, 64.065]}}]},
  {"id": "tambora-1815",
-  "type": "eruption",
+  "tags": ["eruption", "geology"],
   "name": "Tambora erupts",
   "say": "The eruption reaches its height on 10 April. The next year is so cold that harvests fail far away.",
   "when": "1815-04-05/1815-07-15",

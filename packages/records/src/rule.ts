@@ -11,7 +11,7 @@ export interface State {
   readonly across: number;
   /** A year of the calendar, with its fraction. */
   readonly year: number;
-  /** A lens from `lenses.json`. Left out, everything. */
+  /** A lens from `lenses.json`, or any tag. Left out, everything. */
   readonly lens?: string;
   /**
    * How many years on either side of the date hold as much change as a person can take in. A slow clock is about days, and
@@ -38,8 +38,7 @@ function worthy(records: Records, e: Entry, s: State): number {
     const picked = records.get(s.picked);
     if (picked && (picked === e || records.tied(picked).some((t) => t.other === e))) return 1;
   }
-  const types = records.lenses.find((l) => l.id === s.lens)?.types;
-  if (types && !types.includes(e.type)) return 0;
+  if (!records.through(e, s.lens)) return 0;
   const { across, over, close } = e.matters;
   return upTo(s.across, across) * upTo(s.stretch, over) * (close ? upTo(close, s.across) : 1);
 }
@@ -59,7 +58,7 @@ function there(from: number, to: number, s: State): number {
 export function strength(records: Records, e: Entry, s: State): number {
   let k = worthy(records, e, s);
   if (k <= 0) return 0;
-  // an idea has no place and no object of its own, so it is as strongly there as the strongest of its holders
+  // what has no place of its own, such as an idea or an electron, is as strongly there as the strongest of its holders
   if (!e.where) {
     return k * Math.max(0, ...records.holders(e, s.year).map((h) => (h.where ? strength(records, h, s) : 0)));
   }

@@ -1,6 +1,6 @@
 [
  {"id": "marriage-1730",
-  "type": "event",
+  "tags": ["event"],
   "name": "Franklin and Deborah Read marry",
   "say": "They announce that they will live as husband and wife. Her first husband has vanished, so there can be no church wedding.",
   "when": "1730-09-01",
@@ -15,7 +15,7 @@
    {"as":"there","to":"deborah-franklin"}
   ]},
  {"id": "letters-to-collinson",
-  "type": "event",
+  "tags": ["event", "electricity"],
   "name": "Franklin’s letters go to London",
   "say": "For four years he writes what he finds about electricity to Peter Collinson, who shows the letters to the Royal Society.",
   "when": "1747/1750",
@@ -31,7 +31,7 @@
    {"as":"out of","to":"benjamin-franklin"}
   ]},
  {"id": "experiments-and-observations",
-  "type": "work",
+  "tags": ["work", "electricity"],
   "name": "The letters become a book",
   "say": "A printer at St John’s Gate makes them into a pamphlet that sells for half a crown.",
   "when": "1751-04",
@@ -45,7 +45,7 @@
    {"as":"about","to":"lightning-is-electricity"}
   ]},
  {"id": "marly-experiment",
-  "type": "event",
+  "tags": ["experiment", "electricity"],
   "name": "Lightning is caught at Marly",
   "say": "A tall iron rod, set up as Franklin’s book proposed, draws electricity from a low cloud.",
   "when": "1752-05-10",
@@ -61,7 +61,7 @@
   ]},
  {"id": "kite-experiment",
   "page": "kite-experiment",
-  "type": "event",
+  "tags": ["experiment", "electricity"],
   "name": "The kite",
   "say": "He is said to have flown a kite in a storm and drawn a spark from a key. The story was written down fifteen years later.",
   "when": "1752-06",
@@ -77,7 +77,7 @@
    {"as":"about","to":"lightning-is-electricity"}
   ]},
  {"id": "albany-congress",
-  "type": "event",
+  "tags": ["meeting", "politics"],
   "name": "The Albany Congress",
   "say": "Seven colonies meet the Six Nations. Franklin is asked to draft a plan of union for the colonies.",
   "when": "1754-06-19/1754-07-11",
@@ -92,8 +92,7 @@
    {"as":"there","to":"hendrick-theyanoguin"}
   ]},
  {"id": "battle-of-the-monongahela",
-  "type": "event",
-  "kind": "battle",
+  "tags": ["battle", "warfare"],
   "name": "The Battle of the Monongahela",
   "say": "About 900 French and Native fighters break a British army of over two thousand. Braddock is mortally wounded, and Washington is unhurt.",
   "when": "1755-07-09",
@@ -108,7 +107,7 @@
    {"as":"there","to":"edward-braddock"}
   ]},
  {"id": "examination-1766",
-  "type": "event",
+  "tags": ["event", "politics"],
   "name": "Franklin is examined in the House of Commons",
   "say": "He answers 174 questions about the Stamp Act. It is repealed soon after.",
   "when": "1766-02-13",
@@ -122,7 +121,7 @@
    {"as":"there","to":"benjamin-franklin"}
   ]},
  {"id": "transit-of-venus-1769",
-  "type": "event",
+  "tags": ["event", "astronomy"],
   "name": "Venus crosses the Sun",
   "say": "Cook’s party times it from Tahiti, to help measure how far away the Sun is.",
   "when": "1769-06-03",
@@ -136,7 +135,7 @@
    {"as":"there","to":"james-cook"}
   ]},
  {"id": "at-humes-house",
-  "type": "event",
+  "tags": ["event"],
   "name": "A month at Hume’s house",
   "say": "He arrives late one Saturday, lodges at an inn, and is then taken in by David Hume.",
   "when": "1771-10-27/1771-11-21",
@@ -151,7 +150,7 @@
    {"as":"there","to":"david-hume"}
   ]},
  {"id": "the-cockpit",
-  "type": "event",
+  "tags": ["event", "politics"],
   "name": "The hearing in the Cockpit",
   "say": "The king’s lawyer abuses him for an hour before some thirty-five lords. He stands without moving or answering.",
   "when": "1774-01-29",
@@ -166,7 +165,7 @@
    {"as":"there","to":"joseph-priestley"}
   ]},
  {"id": "conference-at-cambridge",
-  "type": "event",
+  "tags": ["meeting"],
   "name": "A conference at Washington’s headquarters",
   "say": "They work out how to keep an army in the field through the winter.",
   "when": "1775-10-18/1775-10-22",
@@ -181,7 +180,7 @@
    {"as":"there","to":"george-washington"}
   ]},
  {"id": "declaration-of-independence",
-  "type": "event",
+  "tags": ["event", "politics"],
   "name": "The Declaration of Independence",
   "say": "Congress adopts it. Franklin, Adams and Jefferson were on the committee that drafted it.",
   "when": "1776-07-04",
@@ -197,7 +196,7 @@
    {"as":"there","to":"thomas-jefferson"}
   ]},
  {"id": "staten-island-conference",
-  "type": "event",
+  "tags": ["meeting"],
   "name": "The conference on Staten Island",
   "say": "Lord Howe offers pardon and they ask for independence. It lasts one afternoon.",
   "when": "1776-09-11",
@@ -213,7 +212,7 @@
    {"as":"there","to":"john-adams"}
   ]},
  {"id": "treaty-of-alliance",
-  "type": "event",
+  "tags": ["treaty"],
   "name": "France joins the war",
   "say": "The treaty that Franklin came for is signed.",
   "when": "1778-02-06",
@@ -227,7 +226,7 @@
    {"as":"there","to":"benjamin-franklin"}
   ]},
  {"id": "franklin-meets-voltaire",
-  "type": "event",
+  "tags": ["meeting"],
   "name": "Franklin meets Voltaire",
   "say": "They meet at the Academy of Sciences, and the crowd is not content until they have embraced. Voltaire has a month to live.",
   "when": "1778-04-29",
@@ -243,7 +242,7 @@
    {"as":"there","to":"john-adams"}
   ]},
  {"id": "passport-for-cook",
-  "type": "event",
+  "tags": ["event"],
   "name": "A passport for Captain Cook",
   "say": "He asks American ships to let Cook pass in peace. Cook has been dead for twenty-four days, and Europe will not hear of it until January.",
   "when": "1779-03-10",
@@ -258,7 +257,7 @@
    {"as":"about","to":"james-cook"}
   ]},
  {"id": "treaty-of-paris",
-  "type": "event",
+  "tags": ["treaty"],
   "name": "The Treaty of Paris",
   "say": "Britain accepts that the United States are independent.",
   "when": "1783-09-03",
@@ -273,7 +272,7 @@
    {"as":"there","to":"john-adams"}
   ]},
  {"id": "first-free-flight",
-  "type": "event",
+  "tags": ["event", "engineering"],
   "name": "The first people to fly",
   "say": "Two men cross Paris under a balloon of hot air. Franklin watches from the garden it starts from.",
   "when": "1783-11-21",
@@ -287,7 +286,7 @@
    {"as":"there","to":"benjamin-franklin"}
   ]},
  {"id": "constitutional-convention",
-  "type": "event",
+  "tags": ["meeting", "politics"],
   "name": "The Constitution is written",
   "say": "The convention sits for four months in the State House. Franklin and Washington both sign.",
   "when": "1787-05-25/1787-09-17",
@@ -302,7 +301,7 @@
    {"as":"there","to":"george-washington"}
   ]},
  {"id": "first-atoms",
-  "type": "event",
+  "tags": ["event", "physics", "astronomy"],
   "name": "The first atoms",
   "say": "The universe cools until atoms can form, and light travels freely for the first time.",
   "when": "Y-13786630E3S8~",
@@ -315,7 +314,7 @@
    {"at":{"everywhere":true}}
   ]},
  {"id": "guest-star",
-  "type": "event",
+  "tags": ["discovery", "astronomy"],
   "name": "A new star by day",
   "say": "The astronomers of the Song court write down a star that was not there before. It is so bright that it shows by day for 23 days.",
   "when": "1054-07-10~/1056-04-12~",
@@ -330,7 +329,7 @@
    {"as":"about","to":"crab-nebula"}
   ]},
  {"id": "comet-returns",
-  "type": "event",
+  "tags": ["discovery", "astronomy"],
   "name": "The comet comes back",
   "say": "Halley had said that it would return about now, and had not lived to see it. A farmer near Dresden finds it on Christmas night.",
   "when": "1758-12-25",
@@ -345,7 +344,7 @@
    {"as":"about","to":"halleys-comet"}
   ]},
  {"id": "uranus-is-found",
-  "type": "event",
+  "tags": ["discovery", "astronomy"],
   "name": "A new planet",
   "say": "Herschel sees something that is not a star from his house in Bath. Weeks of watching show that it is a planet.",
   "when": "1781-03-13",

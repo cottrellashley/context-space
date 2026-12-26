@@ -33,10 +33,20 @@ export interface Stay {
   readonly source?: string;
 }
 
+export const TIES = [
+  'there',
+  'about',
+  'held by',
+  'found in',
+  'part of',
+  'made of',
+  'out of',
+  'rests on',
+] as const;
 /** A tie to another record. It is written once, on one of the two, and can be read from both. */
 export interface Link {
   /** `there` means that it was present, so the other record was at this one's place and time. */
-  readonly as: 'there' | 'about' | 'held by' | 'out of' | 'rests on';
+  readonly as: (typeof TIES)[number];
   readonly to: string;
   readonly when?: string;
   readonly sure?: Sure;
@@ -46,9 +56,10 @@ export interface Link {
 /** Anything that has a time, a place, or neither but is held by something that has. */
 export interface Entry {
   readonly id: string;
-  /** What it is: a person, an event, a star, a planet. It chooses a lens and a mark, and the reader does not depend on it. */
+  /** What it is, and then what it is about, in words from `tags.json`. */
+  readonly tags?: readonly string[];
+  /** Read from the tags, and never written down: how it is marked, and the first of its tags. */
   readonly type: string;
-  /** Which of its type it is, such as a battle, a supergiant or an ice giant. The map shows the others beside it. */
   readonly kind?: string;
   /** One of the few that can be picked on the map. The rest are met on the way. */
   readonly chosen?: true;
@@ -77,7 +88,12 @@ export interface Entry {
   /** Where the map puts it. Its scale comes from `size`. */
   readonly map?: { readonly region: string; readonly complexity: number };
   /** The best date and width of view to arrive at. */
-  readonly arrive?: { readonly when: string; readonly across: number };
+  readonly arrive?: {
+    readonly when: string;
+    readonly across: number;
+    /** Another asset to arrive at, for one that has no place of its own. */
+    readonly at?: string;
+  };
   /** More than 1 lets time run faster past it, and less than 1 slower. */
   readonly pace?: number;
   readonly same?: Readonly<Record<string, string>>;
@@ -88,9 +104,22 @@ export interface Entry {
 export interface Lens {
   readonly id: string;
   readonly name: string;
-  readonly types?: readonly string[];
+  /** It takes in all that has one of these tags, or a tag that is under one of them. */
+  readonly tags?: readonly string[];
 }
-/** How a type of asset is marked. One that is not in `types.json` is marked as an event is. */
+/** An asset as it is written down. */
+export type Written = Omit<Entry, 'type' | 'kind'> & { readonly tags: readonly string[] };
+
+/** A word that says what things are, or what they are about. */
+export interface Tag {
+  readonly name: string;
+  readonly means: string;
+  /** The wider tags that it is under. What has this tag has those as well. */
+  readonly in?: readonly string[];
+  /** How a thing of this sort is marked. Without it, as the nearest wider tag says. */
+  readonly look?: Look;
+}
+/** How an asset is marked. One without a look is marked as an event is. */
 export interface Look {
   readonly face?: 'caps' | 'italic';
   /** Which comes first where there is not room for all. */

@@ -11,7 +11,7 @@ The code is in `packages/records`. What the form taught us on the way is in [rec
 | object | What is held: the Earth, a star, the galaxy | The mini-map, or a touch |
 | across | How wide the view is, in metres | Zoom |
 | year | The date | The line of time |
-| lens | Which types are looked at | The lenses |
+| lens | Which tags are looked at | The lenses, or any tag |
 | picked | What was touched last | A touch, or a link in a page |
 
 Two more follow from these and are never set by hand. `at` is what is in the middle of the view. `stretch` is how many years round the date hold as much change as a person can take in, and it also gives the speed of time.
@@ -27,15 +27,15 @@ An asset has coordinates, words and ties. A file of assets is data, and nothing 
 | Time | `when`, `where[].when` | Dates in EDTF, from `Y-13786630E3` to `1776-09-11`. `~` is about, `?` is perhaps, `..` is an open end |
 | Scale | `matters.across`, `matters.close` | The widest and the narrowest view, in metres, in which it means something |
 | Clock | `matters.over` | The longest stretch of time, in years, in which it is still worth showing |
-| Lens | `type` | A lens is a list of types, in `lenses.json` |
+| Lens | `tags` | What it is, and what it is about. Every tag can be a lens |
 
 | Words and ties | Field | Meaning |
 | --- | --- | --- |
-| Name | `id`, `name`, `type`, `kind` | An event, and of those a battle. A star, and of those a supergiant |
+| Name | `id`, `name` | |
 | Words | `say`, `note` | One or two plain sentences, and what is disputed |
 | Trust | `source`, `sure` | Where it comes from, and `likely` or `guess` where the source does not say it plainly |
 | Page | `page` | The name of the page that explains it. Several assets may share one |
-| Ties | `links` | `there` was present, `about` is its subject, `held by` holds an idea, `out of` is what it came from, `rests on` is an idea that this one needs |
+| Ties | `links` | `there` was present, `about` is its subject, `held by` holds an idea, `found in` has it in it, `part of` and `made of` join a battle to its war, `out of` is what it came from, `rests on` is an idea that this one needs |
 | Arrival | `arrive` | The date and the width of view that a reader is taken to |
 | Choice | `chosen`, `history` | It can be picked on the mini-map, and the name of its stages if it changes as it ages |
 
@@ -51,10 +51,10 @@ An asset is there as strongly as the product of seven parts. Each is a number fr
 | 4 | Close end | The view is no narrower than `close`, if it has one | It is half as wide |
 | 5 | Clock | The stretch is no longer than `over` | It is twice as long |
 | 6 | Place | It lies inside what the view sees | It is 1.15 times as far off |
-| 7 | Lens | Its type is in the lens | It is not |
+| 7 | Lens | One of its tags, or a wider one, is in the lens | None is |
 
 - What is picked, and all that it is tied to, skips 3, 4, 5 and 7. So a page can show what it talks about.
-- An idea has no place. It is as strongly there as the strongest of its holders.
+- What has no place is as strongly there as the strongest asset that it is held by or found in.
 - Where there is not room for all, those with the largest `across` are shown.
 - An asset can be touched when it is at least half there and has a page or words. A bare name cannot.
 
@@ -65,7 +65,7 @@ An asset is there as strongly as the product of seven parts. Each is a number fr
 | | A star | A continent | An empire | A battle | A person | An idea |
 | --- | --- | --- | --- | --- | --- | --- |
 | `id` | `sun` | `pangaea` | `british-empire` | `battle-of-the-monongahela` | `benjamin-franklin` | `lightning-is-electricity` |
-| `type`, `kind` | star, a star like the Sun | continent | state | event, battle | person | idea |
+| First tag | star | continent | state | battle | human | idea |
 | Object | the Solar System | the Earth | the Earth | the Earth | the Earth | that of its holders |
 | Place | the middle | a point for its name | the outlines of its lands | one point | 64 stays and the ways between | none |
 | Time | from 4.57 billion years ago | 335 to 175 million years ago | 1706 to 2000 here | 9 July 1755 | 1706 to 1790 | from about 1749 |
@@ -82,27 +82,67 @@ All six are in the data, and a test asks the rule about each of them.
 - In a page, `[words](go:guest-star)` moves the universe to an asset, and `[words](page:neutron-star)` opens another page. `go:supergiant@-100000` adds a date, in years before 2026.
 - An asset lies on the border with the mind if it is tied to an idea. `minds(asset)` works that out from the ties, so nobody has to mark it.
 
-## A new kind of data needs no new code
+## Tags
 
-Volcanic eruptions were added to test this. It took one new file, two lines of data, and no program:
+Tags are the words that say what a thing is and what it is about. They are in one list, `tags.json`, and each has a name, a meaning and the wider tag that it is under: a car is a vehicle, a vehicle is a machine, and a machine is a made thing. So an asset says only `car`, and is found under all four.
 
-1. Two assets of the type `eruption`, and their two sources, in `data/added/eruptions.json`. Every file in that folder is taken in as it is.
-2. One line in `types.json`, for how it is marked and what a touch does. Without it, the type is marked as an event is.
-3. One line in `lenses.json`, if it should have a lens of its own.
+- **The first tag says what the thing is.** It decides how the thing is marked and what a touch does.
+- **The rest say what it is about.** These are all under `subject`: physics, chemistry, computer science, warfare. Franklin is `human`, and about `electricity` and `politics`.
+- **A tag never repeats a coordinate.** There is no tag for the 1770s or for France, because the dates and the place say so.
+- **A wider tag is never written beside a narrower one.** It follows by itself.
 
-They then come up as the reader gets closer, slow the clock when they are visited, can be touched, and can be opened by address. The same steps fit earthquakes, shipwrecks, books, inventions or the finds of fossils.
+They take the place of the fixed types and kinds, which are gone from the data. A lens is now a short list of tags with a name, and only the ones worth offering are in `lenses.json`. Any other tag works as a lens too. Search looks at names and at tags, so "human electricity" finds Franklin.
 
-It does need new code when a thing has to be drawn in a way that nothing is drawn yet. Areas are the first case: the range of an animal, or the lands where a language is spoken. The borders of states are read from their own files today, and no other area can be added as data yet.
+Many hands keep to one list because a new tag comes in with the recipe that needs it, and has to say what it is under and what it means. The check refuses one that is here already under nearly the same name, and shows every new one to a reader. It can't tell that `automobile` and `car` are the same thing. The reader has to.
+
+## The recipe
+
+To add something is to fill in a folder and hand it in. The folder has the name of its subject and goes in `packages/records/src/data/added`.
+
+| In the folder | | What it is |
+| --- | --- | --- |
+| `recipe.json` | required | `assets`, their `sources`, and any new `tags` |
+| `pages/electron.md` | optional | A page in plain text. Its name is the `page` of an asset in the recipe |
+| `sims/swing.json` | optional | A simulation: the name of an object of the engine, and its numbers |
+| `sims/swing.ts` | optional | A simulation with a program of its own. A person always reads it first |
+| `plates/orbits.json` | optional | A map of ideas |
+| `pictures/tube.jpg` | optional | A picture. Its source is `picture-tube` in the recipe, with a licence |
+
+An asset has to have `id`, `tags`, `name`, `when`, `matters`, a `source`, and either `where` or a tie that says what it is held by or found in. All else is optional, and an asset with nothing more gets a plain page by itself.
+
+A page begins with its name and a short gloss between two lines of `---`. Then come a paragraph that sums it up and parts under `##`. A line of its own places something in it: `[Words](sim:swing)`, `[Words](plate:integral)` or `[Words](lesson:paths)`, which opens a lesson that the site has already. A page never says how it looks. That way every page is in the style of the site, and stays in it when the style changes.
+
+### What has no place or date of its own
+
+An electron is everywhere, and an algorithm is nowhere. Neither gets a made-up place. Each is tied to what does have one, and is there whenever that is:
+
+- **An electron** is `found in` the first atoms and in the day on which Thomson told people of it. So it comes up at both.
+- **An algorithm** is `held by` the person or the book that has it, as an idea is.
+- `arrive.at` names the one to go to when a reader picks it from the mini-map or a search.
+
+### Three examples
+
+| | A war | A car | An electron |
+| --- | --- | --- | --- |
+| Folder | `american-revolutionary-war` | `ford-model-t` | `electron` |
+| Tags | `war`, `politics` | `car`, `engineering` | `particle`, `electricity`, `quantum-mechanics` |
+| Place | a point for its name, marked as a guess | the two factories in Detroit, one after the other | none. It is found in two events |
+| Time | 19 April 1775 to 3 September 1783 | 1 October 1908 to 26 May 1927 | from the first seconds on |
+| Brings along | three battles | the day of the moving assembly line | the day it was found, J. J. Thomson, and a page |
+| Tied to | four events that were here already, such as the Declaration of Independence | | the first atoms, which were here already |
+| Its page leads to | a plain one | a plain one | the lesson on many ways at once, and the plate of the path integral |
+
+No program was written for any of them.
 
 ## Adding assets without asking anyone
 
-This is for an agent or a person who reads sources and adds what they find. Many can work at the same time, because each writes a file of its own.
+This is for an agent or a person who reads sources and adds what they find. Many can work at the same time, because each fills in a folder of their own.
 
 1. Take a piece of work that nobody else has, such as one person, one war or one list.
 2. Look for it first: by its Wikidata number, then by name, date and place. If it is here, tie to it or add to it.
-3. Write one file in `packages/records/src/data/added`, as `{ "entries": [], "sources": {} }`. Events come first, and the people who were there are tied to them.
-4. Run `npm run assets:check -- your-file.json`. Put right every `No`. Answer every `Ask` in the text of the pull request.
-5. Open a pull request with that file alone. If somebody else has added the same thing in the meantime, the tests fail when the two come together, and the later one gives way.
+3. Fill in one folder, as above. Events come first, and the people who were there are tied to them.
+4. Run `npm run assets:check -- path/to/your-folder`. Put right every `No`. Answer every `Ask` in the text of the pull request.
+5. Open a pull request with that folder alone. If somebody else has added the same thing in the meantime, the tests fail when the two come together, and the later one gives way.
 
 | What to write | How |
 | --- | --- |
@@ -119,12 +159,17 @@ This is for an agent or a person who reads sources and adds what they find. Many
 
 | `No`, and it stays out | `Ask`, and a reader decides |
 | --- | --- |
-| A field that nothing reads, or one that is missing | A type that is new |
+| A field that nothing reads, or one that is missing | A tag that is new |
 | A date or a place that cannot be, or none at all | The same name, date and place as an asset that is here |
 | A tie, a place or a source that is not there | Nothing to say |
 | The same `id` or Wikidata number as an asset that is here | A person who may be alive |
 | Somebody in two places at once, or faster than anybody could go | A source with no day on which it was read |
-| Words that are too long, or carry the marks of a copied page | |
+| Words that are too long, or carry the marks of a copied page | A simulation with a program of its own |
+| A tag that is not in the list, or a first tag that is a subject | A page that is not in the folder |
+| A page without a name, with HTML in it, or with a `go` link to an asset that isn't here | |
+| A picture without a licence, or a file that has no place in a folder | |
+
+Not checked yet: whether a simulation names a real object of the engine with numbers it can take, and whether the plates and lessons that a page links to exist. Both wait for lists from the engine and from the pages.
 
 The checks find what is badly formed and what cannot be. They do not find what is false. Before a large import, a second agent that has not seen the first one's work should open the sources of a sample of it, and the share of mistakes decides whether the rest goes in. That is not built. Nor is a check that `say` is not too close to the words of its source.
 
@@ -140,7 +185,9 @@ This is our reading of the licences and not a lawyer's.
 
 ## What is not settled
 
-- Areas, as said above.
+- Areas can't be added as data: the range of an animal, or the lands where a language is spoken. The borders of states are read from files of their own.
+- Pages, plates and simulations in a folder are checked, but nothing shows them in the universe yet.
+- The universe does not use `arrival(id)` yet. So `#electron` opens nothing, though the day it was found opens as it should.
 - Between two bodies there is no way to draw yet. Somebody on the way to the Moon is shown where they set out from.
 - `matters` is set by hand. An import needs a first value that is worked out, for example from how many languages have an article on the thing.
 - The checks hold one version of each fact. Two sources that disagree are told in `note`, and cannot be compared by a program.

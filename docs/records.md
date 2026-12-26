@@ -23,7 +23,7 @@ The form was made for Franklin and then tried on things that are nothing like hi
 
 ## Few to pick, many to meet
 
-The world does not hold everything there is. A record is in it because there is something to read about it. Only a few are `chosen`, and they are what the mini-map offers: a black hole, the Earth, a life. Picking one shows the others of its `type`. All other records are met by going closer, or by following something that leads to them.
+The world does not hold everything there is. A record is in it because there is something to read about it. Only a few are `chosen`, and they are what the mini-map offers: a black hole, the Earth, a life. Picking one shows the others of its sort. All other records are met by going closer, or by following something that leads to them.
 
 ## What already exists
 
@@ -46,7 +46,7 @@ How to cut millions of records into small files, and find the right ones for a v
 
 ## Lenses
 
-A lens is a list of types in `lenses.json`: people, states, ideas, animals and the sky. A new one is a line of data. The form can also carry works, routes, families and wars, through `type`, `kind` and `links`. A lens that colours the land, such as language or religion, needs areas. A record can point to the borders of a state, and other areas have not been tried.
+A lens is a list of tags in `lenses.json`, and any tag works as one. [universe.md](universe.md) says how tags are kept in order. A lens that colours the land, such as language or religion, needs areas. A record can point to the borders of a state, and other areas have not been tried.
 
 ## Weak spots
 

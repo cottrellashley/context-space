@@ -1,0 +1,67 @@
+{"assets": [
+ {"id": "american-revolutionary-war",
+  "tags": ["war", "politics"],
+  "name": "The American Revolutionary War",
+  "say": "Thirteen colonies fight Great Britain for eight years. With help from France they become the United States.",
+  "when": "1775-04-19/1783-09-03",
+  "matters": {"across": 25000000.0, "over": 500},
+  "map": {"region": "history", "complexity": 0.8},
+  "arrive": {"when": "1775-04-19", "across": 6000000.0},
+  "source": "wp-revolutionary-war",
+  "note": "The point is only where we put its name. It was also fought in the Caribbean, in Europe and at sea.",
+  "where": [
+   {"at": {"on": "earth", "point": [-76.5, 41.2]}, "sure": "guess"}
+  ],
+  "links": [
+   {"as": "made of", "to": "declaration-of-independence"},
+   {"as": "made of", "to": "staten-island-conference"},
+   {"as": "made of", "to": "treaty-of-alliance"},
+   {"as": "made of", "to": "treaty-of-paris"}
+  ]},
+ {"id": "lexington-and-concord",
+  "tags": ["battle"],
+  "name": "Lexington and Concord",
+  "say": "A short fight at Lexington, and a longer one at Concord, begin the war.",
+  "when": "1775-04-19",
+  "matters": {"across": 5000000.0, "over": 200},
+  "map": {"region": "history", "complexity": 0.8},
+  "source": "wp-revolutionary-war",
+  "where": [
+   {"at": {"on": "earth", "point": [-71.23, 42.45]}}
+  ],
+  "links": [
+   {"as": "part of", "to": "american-revolutionary-war"}
+  ]},
+ {"id": "saratoga-1777",
+  "tags": ["battle"],
+  "name": "Saratoga",
+  "say": "A British army under Burgoyne gives itself up. France and Spain begin to believe that the colonies can win.",
+  "when": "1777-09-19/1777-10-17",
+  "matters": {"across": 6000000.0, "over": 200},
+  "map": {"region": "history", "complexity": 0.8},
+  "source": "wp-revolutionary-war",
+  "where": [
+   {"at": {"on": "earth", "point": [-73.64, 43.0]}}
+  ],
+  "links": [
+   {"as": "part of", "to": "american-revolutionary-war"}
+  ]},
+ {"id": "yorktown-1781",
+  "tags": ["battle"],
+  "name": "Yorktown",
+  "say": "French ships close the way out by sea, and Cornwallis gives up his army to Washington.",
+  "when": "1781-09/1781-10",
+  "matters": {"across": 6000000.0, "over": 200},
+  "map": {"region": "history", "complexity": 0.8},
+  "source": "wp-revolutionary-war",
+  "where": [
+   {"at": {"on": "earth", "point": [-76.51, 37.24]}}
+  ],
+  "links": [
+   {"as": "part of", "to": "american-revolutionary-war"},
+   {"as": "there", "to": "george-washington"}
+  ]}
+],
+"sources": {
+ "wp-revolutionary-war": {"title": "American Revolutionary War, Wikipedia", "url": "https://en.wikipedia.org/wiki/American_Revolutionary_War", "read": "2026-12-26"}
+}}
