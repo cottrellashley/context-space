@@ -59,7 +59,9 @@ const folder = join(import.meta.dirname, 'evidence');
 
 export function evidence(): Record<string, Evidence> {
   const files = readdirSync(folder).filter((f) => f.endsWith('.json'));
-  return Object.fromEntries(files.map((f) => [basename(f, '.json'), JSON.parse(readFileSync(join(folder, f), 'utf8'))]));
+  return Object.fromEntries(
+    files.map((f) => [basename(f, '.json'), JSON.parse(readFileSync(join(folder, f), 'utf8'))]),
+  );
 }
 
 /** Everything that is wrong with one file. `ids` are all the things that can be named. */
@@ -67,7 +69,8 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
   const out: string[] = [];
   const used = new Set<string>();
   const words = (where: string, text: string | null | undefined) => {
-    if (text && /[—–→·!*]/.test(text)) out.push(`${where}: has a dash, arrow, dot, exclamation mark or star: ${text.slice(0, 60)}`);
+    if (text && /[—–→·!*]/.test(text))
+      out.push(`${where}: has a dash, arrow, dot, exclamation mark or star: ${text.slice(0, 60)}`);
   };
   const sourced = (where: string, source: string[] | string | null, sure: string) => {
     const list = source === null ? [] : typeof source === 'string' ? [source] : source;
@@ -85,7 +88,8 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
       if (!Number.isFinite(d)) out.push(`${where}: a date is not a number`);
       if (i && d >= dates[i - 1]!) out.push(`${where}: ${d} does not come after ${dates[i - 1]}`);
     });
-  for (const [key, s] of Object.entries(file.sources)) if (!READ.includes(s.read) || !s.url || !s.cite) out.push(`source ${key}: not complete`);
+  for (const [key, s] of Object.entries(file.sources))
+    if (!READ.includes(s.read) || !s.url || !s.cite) out.push(`source ${key}: not complete`);
 
   for (const t of file.things) {
     const w = t.id;
@@ -95,7 +99,8 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
     if (t.say.split(/\s+/).length > 12) out.push(`${w}: say has more than twelve words`);
     words(w, t.say);
     if (t.within !== null && !ids.has(t.within)) out.push(`${w}: is in ${t.within}, which is not a thing`);
-    if (!(t.between[0] >= t.began && t.began >= t.between[1])) out.push(`${w}: began is not between its limits`);
+    if (!(t.between[0] >= t.began && t.began >= t.between[1]))
+      out.push(`${w}: began is not between its limits`);
     if (t.ends !== null && t.ends >= t.began) out.push(`${w}: ends before it begins`);
 
     if (!t.before.length && t.id !== 'universe') out.push(`${w}: does not say what to show before it`);
@@ -109,22 +114,35 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
     if (!t.amounts.across) out.push(`${w}: has no size`);
     for (const [name, a] of Object.entries(t.amounts)) {
       if (!AMOUNTS.includes(name)) out.push(`${w}: no amount is called ${name}`);
-      falls(`${w} ${name}`, a.points.map((p) => p.at));
+      falls(
+        `${w} ${name}`,
+        a.points.map((p) => p.at),
+      );
       for (const p of a.points) {
         const here = `${w} ${name} at ${p.at}`;
         if (p.value !== null) {
-          if (!Number.isFinite(p.value) || (a.between === 'log' && p.value <= 0)) out.push(`${here}: value is ${p.value}`);
-          if ((p.low ?? p.value) > p.value || (p.high ?? p.value) < p.value) out.push(`${here}: is outside its own range`);
+          if (!Number.isFinite(p.value) || (a.between === 'log' && p.value <= 0))
+            out.push(`${here}: value is ${p.value}`);
+          if ((p.low ?? p.value) > p.value || (p.high ?? p.value) < p.value)
+            out.push(`${here}: is outside its own range`);
         } else if (name === 'across') out.push(`${here}: has no size`);
         if (p.at < 0 && p.sure === 'measured') out.push(`${here}: the future is not measured`);
         sourced(here, p.source, p.sure);
         words(here, p.note);
       }
     }
-    if (t.colours) falls(`${w} colours`, t.colours.map((c) => c.at));
-    for (const c of t.colours ?? []) if (!/^#[0-9a-f]{6}$/.test(c.hex)) out.push(`${w}: ${c.hex} is not a colour`);
+    if (t.colours)
+      falls(
+        `${w} colours`,
+        t.colours.map((c) => c.at),
+      );
+    for (const c of t.colours ?? [])
+      if (!/^#[0-9a-f]{6}$/.test(c.hex)) out.push(`${w}: ${c.hex} is not a colour`);
 
-    falls(`${w} stages`, t.stages.map((s) => s.at));
+    falls(
+      `${w} stages`,
+      t.stages.map((s) => s.at),
+    );
     if (t.stages[0]?.at !== t.began) out.push(`${w}: its first stage does not start when it began`);
     const seen = new Set<string>();
     for (const s of t.stages) {
@@ -140,7 +158,8 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
       words(`${here} dispute`, s.dispute);
       if (s.at < 0 && s.sure === 'measured') out.push(`${here}: the future is not measured`);
       sourced(here, s.source, s.sure);
-      if (!t.amounts.across?.points.some((p) => p.at === s.at)) out.push(`${here}: has no size when it starts`);
+      if (!t.amounts.across?.points.some((p) => p.at === s.at))
+        out.push(`${here}: has no size when it starts`);
     }
   }
   for (const key of Object.keys(file.sources)) if (!used.has(key)) out.push(`source ${key}: nothing uses it`);
