@@ -51,7 +51,10 @@ export function inkLayer(
   /** The print for a body, if it is one that is kept. It may still have to be inked. */
   const keep = (body: Body, picture: Picture): Print | undefined => {
     const [left, right, top, bottom] = boundsOf(body);
-    if (Math.max(right - left, bottom - top) * body.frame.px > LARGEST || body.frame.turn !== 0) {
+    // its bounds are those of the whole of it, and what falls into place or sails in comes from outside them
+    const isComing = body.view.presence < 1;
+    const across = Math.max(right - left, bottom - top) * body.frame.px;
+    if (isComing || across > LARGEST || body.frame.turn !== 0) {
       prints.delete(body.path);
       return undefined;
     }

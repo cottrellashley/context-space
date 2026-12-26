@@ -120,7 +120,10 @@ export interface Facts<V extends Values = Values> {
   readonly parts?: readonly Part<V>[];
   /** It opens to show its parts while it grows from the first height to the second, in pixels. */
   readonly opens?: readonly [from: number, to: number];
-  /** How far the drawing reaches, in its own units: left, right, top, bottom. Left out, it is half a unit each way. */
+  /**
+   * How far the drawing reaches when all of it is there, in its own units: left, right, top, bottom. Left out, it is half
+   * a unit each way.
+   */
   readonly bounds?: readonly [left: number, right: number, top: number, bottom: number];
   /** The moments that matter in its own life. Time slows to these as the reader goes in. */
   readonly stops?: readonly Ago[];
