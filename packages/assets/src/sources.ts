@@ -50,6 +50,13 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2024,
     url: 'https://doi.org/10.1144/jgs2023-204',
   },
+  'delatorre-2016': {
+    title:
+      'The origins of the Acheulean: past and present perspectives on a major transition in human evolution',
+    by: 'Ignacio de la Torre, in Philosophical Transactions of the Royal Society B 371',
+    year: 2016,
+    url: 'https://doi.org/10.1098/rstb.2015.0245',
+  },
   'hublin-2017': {
     title: 'New fossils from Jebel Irhoud, Morocco and the pan-African origin of Homo sapiens',
     by: 'Jean-Jacques Hublin and others, in Nature 546',
@@ -67,6 +74,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Anderson Lepeco and others, in Current Biology 35',
     year: 2025,
     url: 'https://doi.org/10.1016/j.cub.2025.03.023',
+  },
+  'lepre-2011': {
+    title: 'An earlier origin for the Acheulian',
+    by: 'Christopher J. Lepre and others, in Nature 477',
+    year: 2011,
+    url: 'https://doi.org/10.1038/nature10372',
   },
   'moody-2024': {
     title: 'The nature of the last universal common ancestor and its impact on the early Earth system',
