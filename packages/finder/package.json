@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/finder",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds the records that matter in a view, out of any number of them, and fetches only the ones the view needs.",
+  "exports": { ".": "./src/index.ts", "./cut": "./src/cut.ts" }
+}

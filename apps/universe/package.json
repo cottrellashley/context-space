@@ -9,6 +9,7 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@hkp/finder": "*",
     "@hkp/minimap": "*",
     "@hkp/pages": "*",
     "@hkp/records": "*",

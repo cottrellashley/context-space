@@ -1,0 +1,353 @@
+import { describe, expect, it } from 'vitest';
+import { Atlas } from './atlas.ts';
+import { chord, x, y, z } from './ball.ts';
+import { Change } from './change.ts';
+import { cut, FULL } from './cut.ts';
+import { Finder, type View } from './find.ts';
+import { blank, type Mark, most, type Table, tableOf } from './mark.ts';
+import { contentsOf, type Sheet, sheetOf } from './sheet.ts';
+
+/** The same numbers every time, so that a test which fails can be run again. */
+function dice(seed: number): () => number {
+  let s = seed;
+  return () => {
+    s = (s + 0x6d2b79f5) | 0;
+    let t = Math.imul(s ^ (s >>> 15), 1 | s);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 2 ** 32;
+  };
+}
+
+const SORTS = [
+  { type: 'event', kind: 'battle' },
+  { type: 'place', kind: 'town' },
+  { type: 'person', kind: 'person' },
+];
+
+/** A made-up world: people crowd together in places and in our own time, and few things matter to many. */
+function world(count: number, seed = 1): Table {
+  const roll = dice(seed);
+  const towns = Array.from({ length: 60 }, () => [roll() * 360 - 180, Math.asin(roll() * 1.7 - 0.8) * 57.3]);
+  const t = blank(count, SORTS, { id: (i) => `m${i}`, name: (i) => `Mark ${i}` });
+  for (let i = 0; i < count; i++) {
+    const [lon, lat] = towns[Math.floor(roll() ** 2 * towns.length)]!;
+    const wide = 12 * roll() ** 2;
+    const at = [lon! + (roll() - 0.5) * wide, lat! + (roll() - 0.5) * wide];
+    const from = 2026 - 5000 * roll() ** 4;
+    const kind = roll() < 0.8 ? 0 : roll() < 0.7 ? 1 : 2;
+    t.sort[i] = kind;
+    t.from[i] = from;
+    t.to[i] = Math.min(2026, from + [0.003 + roll(), 400 * roll(), 0.2 * roll()][kind]!);
+    t.at.set(kind === 2 ? [...at, at[0]! + 20 * roll(), at[1]! + 5 * roll()] : [...at, ...at], i * 4);
+    t.across.fill(Math.log2(20_000 / (roll() + 1e-3)), i * 2, i * 2 + 2);
+    t.over[i] = Math.log2(3 + 2000 * roll() ** 3);
+  }
+  return t;
+}
+
+const about = { name: 'Made up', source: { title: 'Nobody', url: 'https://example.org', licence: 'none' } };
+function atlasOf(t: Table, asked: number[] = []): Atlas {
+  const sheets = cut(t);
+  // through the text of a file and back, as it would be on the web
+  const files = new Map<number, string>();
+  return new Atlas(JSON.parse(JSON.stringify(contentsOf(t, sheets, about))), async (n) => {
+    asked.push(n);
+    if (!files.has(n)) files.set(n, JSON.stringify(sheetOf(t, sheets[n]!.own)));
+    return JSON.parse(files.get(n)!) as Sheet;
+  });
+}
+/** Looks until nothing more is on its way, and long enough after it for everything to have faded in. */
+async function settle(finder: Finder, view: View, clock: { at: number }) {
+  for (let k = 0; k < 400; k++) {
+    clock.at += 1;
+    const found = finder.look(view);
+    if (!finder.state.coming) return found;
+    await new Promise((r) => setTimeout(r, 0));
+  }
+  throw new Error('It is still fetching.');
+}
+const view = (over: Partial<View> = {}): View => ({
+  at: [10, 45],
+  across: 3e6,
+  reach: 2e6,
+  year: 1500,
+  stretch: 6,
+  room: 40,
+  ...over,
+});
+
+describe('cutting marks into sheets', () => {
+  const t = world(20_000);
+  const sheets = cut(t);
+
+  it('puts every mark on one sheet', () => {
+    const all = sheets.flatMap((s) => [...s.own]).sort((a, b) => a - b);
+    expect(all).toEqual(Array.from({ length: t.count }, (_, i) => i));
+    expect(Math.max(...sheets.map((s) => s.own.length))).toBeLessThanOrEqual(FULL);
+  });
+
+  it('puts what matters most on top', () => {
+    for (const s of sheets) {
+      if (s.parent < 0) continue;
+      const above = Math.min(...Array.from(sheets[s.parent]!.own, (i) => most(t, i)));
+      expect(Math.max(...Array.from(s.own, (i) => most(t, i)))).toBeLessThanOrEqual(above);
+    }
+  });
+
+  it('fills its sheets', () => {
+    expect(sheets.length).toBeLessThan((3 * t.count) / FULL);
+  });
+
+  it('can cut marks that are all in one place at one time', () => {
+    const same = blank(3000, SORTS);
+    expect(cut(same).reduce((n, s) => n + s.own.length, 0)).toBe(3000);
+  });
+});
+
+describe('finding what a view needs', () => {
+  const t = world(30_000);
+
+  it('finds the same as somebody who reads every record', async () => {
+    const roll = dice(7);
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(t));
+    for (let k = 0; k < 25; k++) {
+      const across = 2 ** (15 + 8 * roll());
+      const i = Math.floor(roll() * t.count);
+      const v = view({
+        at: [t.at[i * 4]!, t.at[i * 4 + 1]!],
+        across,
+        reach: across * 0.6,
+        year: t.from[i]!,
+        stretch: 2,
+        room: 1e9,
+      });
+      const found = await settle(finder, v, clock);
+      const [cx, cy, cz] = [x(...v.at), y(...v.at), z(v.at[1])];
+      const all: string[] = [];
+      for (let m = 0; m < t.count; m++) {
+        if (t.sort[m] === 2) continue;
+        const [lon, lat] = [t.at[m * 4]!, t.at[m * 4 + 1]!];
+        const far = Math.hypot(x(lon, lat) - cx, y(lon, lat) - cy, z(lat) - cz);
+        const here =
+          far < chord(v.reach) &&
+          t.from[m]! <= v.year + 0.25 &&
+          t.to[m]! >= v.year - 2.5 &&
+          2 ** t.over[m]! > 2.2;
+        if (here && 2 ** most(t, m) > across) all.push(t.id(m));
+      }
+      const names = new Set(found.map((f) => f.id));
+      expect(all.filter((id) => !names.has(id))).toEqual([]);
+    }
+  });
+
+  it('shows the most important when there is not enough room, and no more than there is room for', async () => {
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(t));
+    const wide = view({ across: 1.5e5, reach: 1e7, year: 1950, stretch: 40 });
+    const all = await settle(finder, { ...wide, room: 1e9 }, clock);
+    const some = await settle(finder, { ...wide, room: 30 }, clock);
+    expect(all.length).toBeGreaterThan(200);
+    expect(some.reduce((s, f) => s + f.strength, 0)).toBeLessThan(30.5);
+    const least = Math.min(...some.map((f) => f.across));
+    const better = all.filter((f) => f.strength > 0.99 && f.across > least * 2.5);
+    expect(better.filter((f) => !some.some((s) => s.id === f.id))).toEqual([]);
+  });
+
+  it('never lets anything pop', async () => {
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(t));
+    const path = Array.from({ length: 400 }, (_, k) => {
+      const across = 1.2e7 * 2 ** (-6 * (k / 400));
+      return view({ across, reach: across * 0.7, at: [10 + k / 40, 45], year: 1900 + k / 40, room: 30 });
+    });
+    for (const v of path) await settle(finder, v, clock);
+    let before = new Map<string, number>();
+    let most = 0;
+    path.forEach((v, k) => {
+      const now = new Map(finder.look(v).map((f) => [`${f.id} ${f.from}`, f.strength]));
+      if (k)
+        for (const id of new Set([...now.keys(), ...before.keys()])) {
+          most = Math.max(most, Math.abs((now.get(id) ?? 0) - (before.get(id) ?? 0)));
+        }
+      before = now;
+    });
+    expect(most).toBeLessThan(0.12);
+  });
+
+  it('fetches about as much from a large world as from a small one', async () => {
+    const need = async (count: number) => {
+      const asked: number[] = [];
+      const clock = { at: 0 };
+      const finder = new Finder(() => clock.at);
+      const big = world(count, 3);
+      finder.add(atlasOf(big, asked));
+      const roll = dice(5);
+      const each: number[] = [];
+      for (let k = 0; k < 12; k++) {
+        const i = Math.floor(roll() * big.count);
+        const across = 2 ** (17 + 6 * roll());
+        const had = asked.length;
+        await settle(
+          finder,
+          view({
+            at: [big.at[i * 4]!, big.at[i * 4 + 1]!],
+            across,
+            reach: across * 0.6,
+            year: big.from[i]!,
+            stretch: 0.4,
+          }),
+          clock,
+        );
+        each.push(asked.length - had);
+      }
+      return each.reduce((a, b) => a + b) / each.length;
+    };
+    const [small, large] = [await need(5_000), await need(80_000)];
+    expect(large).toBeLessThan(12);
+    expect(large).toBeLessThan(small + 9);
+  });
+
+  it('looks only for the types that it is asked for', async () => {
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(t));
+    const found = await settle(finder, view({ types: ['place'], room: 1e9, across: 1e6, reach: 1e7 }), clock);
+    expect(found.length).toBeGreaterThan(3);
+    expect(new Set(found.map((f) => f.sort.kind))).toEqual(new Set(['town']));
+  });
+
+  it('asks again for a sheet that did not come', async () => {
+    const whole = atlasOf(world(100));
+    let tries = 0;
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(
+      new Atlas(whole.contents, async () => {
+        if (++tries < 3) throw new Error('no line');
+        return sheetOf(world(100), cut(world(100))[0]!.own);
+      }),
+    );
+    const v = view({ across: 1e5, reach: 2e7, year: 2000, stretch: 350 });
+    for (let k = 0; k < 5; k++) {
+      finder.look(v);
+      await new Promise((r) => setTimeout(r, 0));
+      clock.at += 1;
+    }
+    expect(tries).toBe(3);
+    expect(finder.look(v).length).toBeGreaterThan(5);
+  });
+
+  it('carries what is on its way, and lets one piece of a life follow another', async () => {
+    const life: Mark[] = [
+      {
+        of: 'a',
+        name: 'A',
+        sort: SORTS[2]!,
+        from: 1700,
+        to: 1723,
+        at: [-71, 42],
+        across: 1e7,
+        over: 100,
+        before: true,
+      },
+      {
+        of: 'a',
+        name: 'A',
+        sort: SORTS[2]!,
+        from: 1723,
+        to: 1724,
+        at: [-71, 42],
+        by: [0, 51],
+        across: 1e7,
+        over: 100,
+        after: true,
+        before: true,
+      },
+      {
+        of: 'a',
+        name: 'A',
+        sort: SORTS[2]!,
+        from: 1724,
+        to: 1790,
+        at: [0, 51],
+        across: 1e7,
+        over: 100,
+        after: true,
+      },
+    ];
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(tableOf(life)));
+    const v = view({ at: [-35, 48], reach: 5e6, across: 6e6 });
+    await settle(finder, { ...v, year: 1723.5 }, clock);
+    for (let year = 1722; year < 1726; year += 0.01) {
+      const found = finder.look({ ...v, year });
+      expect(found.reduce((s, f) => s + f.strength, 0)).toBeGreaterThan(0.999);
+    }
+    const [half] = finder.look({ ...v, year: 1723.5 });
+    expect(half!.at[0]).toBeGreaterThan(-45);
+    expect(half!.at[0]).toBeLessThan(-25);
+    expect(half!.at[1]).toBeGreaterThan(50);
+  });
+});
+
+describe('how much changes in a view', () => {
+  const t = world(30_000);
+
+  it('gives a speed that cannot jump, whatever the records are', () => {
+    const finder = new Finder(() => 0);
+    finder.add(atlasOf(t));
+    const change = finder.change(view({ across: 5e6, reach: 4e6 }));
+    let [at, was] = [-3000, change.stretch(-3000)];
+    while (at < 2026) {
+      const on = Math.min(was * 0.05, 5);
+      const now = change.stretch(at + on);
+      expect(Math.abs(now - was)).toBeLessThanOrEqual(on * 1.0001 + was * 1e-5);
+      expect(now).toBeGreaterThan(0);
+      [at, was] = [at + on, now];
+    }
+  });
+
+  it('crosses all of history in a time that a person can wait for', () => {
+    const finder = new Finder(() => 0);
+    finder.add(atlasOf(t));
+    for (const across of [1.2e7, 3e6, 3e5]) {
+      const change = finder.change(view({ across, reach: across * 0.7 }));
+      let [year, seconds] = [-3000, 0];
+      while (year < 2026 && seconds < 2000) {
+        year += Math.min(200, 0.75 * change.stretch(year)) / 20;
+        seconds += 1 / 20;
+      }
+      expect(seconds).toBeGreaterThan(20);
+      expect(seconds).toBeLessThan(600);
+    }
+  });
+
+  it('is nearly right before anything has been fetched', async () => {
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(t));
+    const v = view({ across: 6e6, reach: 5e6, room: 1e9 });
+    const guess = finder.change(v);
+    for (let year = -3000; year < 2030; year += 40) await settle(finder, { ...v, year, stretch: 30 }, clock);
+    const true_ = finder.change(v);
+    expect(guess.total / true_.total).toBeGreaterThan(0.5);
+    expect(guess.total / true_.total).toBeLessThan(2);
+  });
+
+  it('counts one change once, and does not stop for a thousand of them', () => {
+    const one = new Change([1000, 1001, 1]);
+    expect(one.upTo(999)).toBe(0);
+    expect(one.upTo(1000.5)).toBeCloseTo(0.5);
+    expect(one.upTo(1e9)).toBe(1);
+    expect(one.perYear(1000.5)).toBeCloseTo(1);
+    expect(one.stretch(900)).toBeCloseTo(101, 3);
+    expect(new Change([]).stretch(0)).toBe(Infinity);
+    const crowd = new Change(Array.from({ length: 1000 }, (_, i) => [i, i + 1, 1]).flat());
+    expect(crowd.stretch(500)).toBeCloseTo(0.5, 3);
+  });
+});

@@ -1,0 +1,6504 @@
+{
+ "about": "Twenty-two assets that people made, and the map of how they lived. The counts under history and city were made from ways.json and borders.json in this repository. A region counts as having foragers, fields or herds if the level is 1 or more, fields being either shifting or settled, and as having cities if the level is 2 or more, as docs/journey.md counts them. States are the different names in borders.json whose years take in the date, so a state that is there twice counts once. They still count a whole and its parts apart, and tools/stories/evidence/history.json leaves the wholes out, so its numbers are up to three lower. Web pages were opened through a tool that takes the text out of a page and answers questions on it, so full there means that the page was opened and not that every word was read. OpenStax means two textbooks whose source files were searched for each subject, and the passages used were read. Pages marked search-snippet were not opened for this work. A second pass opened sources for the main line: history, city, town, clay-tablet, temple, ship, boat, book, coins, painting, hand-axe and law-code. It moved the end of the hand axe from 130,000 to 250,000 years ago, gave the trading ship the size of a real wreck, and brought in Africa, the Andes and the Pacific. Weak: every phase marked guess, where the date is from general knowledge and says so; the times that changes take, which are nearly all ours; sizes where a dispute says so; and the numbers for thresholds along scale and complexity, which are choices. The sizes under history are the width of the globe.",
+ "sources": {
+  "stephens-2019": {
+   "cite": "Stephens L. et al., 2019, Archaeological assessment reveals Earth's early transformation through land use, Science 365. Read as packages/assets/src/history/data/ways.json",
+   "url": "https://doi.org/10.1126/science.aax1192",
+   "licence": "CC0",
+   "read": "dataset"
+  },
+  "bennett-2025": {
+   "cite": "Bennett J. S. et al., 2025, Cliopatria: a geospatial database of world-wide political entities from 3400BCE to 2024CE, Scientific Data. Read as packages/assets/src/history/data/borders.json",
+   "url": "https://doi.org/10.1038/s41597-025-04516-9",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "life-moments": {
+   "cite": "This repository, packages/assets/src/life/data/moments.json, moments people, art, farming and first-cities, with its own sources",
+   "url": "https://en.wikipedia.org/wiki/Uruk",
+   "licence": null,
+   "read": "dataset"
+  },
+  "richter-2017": {
+   "cite": "Richter D. et al., 2017, The age of the hominin fossils from Jebel Irhoud, Morocco, Nature. Taken from the repository's own data",
+   "url": "https://openresearch-repository.anu.edu.au/handle/1885/138054",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "rutgers-2011": {
+   "cite": "Rutgers University, 2011, Humans shaped stone axes 1.8 million years ago, study says",
+   "url": "https://www.rutgers.edu/news/humans-shaped-stone-axes-18-million-years-ago-study-says",
+   "licence": null,
+   "read": "full"
+  },
+  "eurekalert-2026": {
+   "cite": "EurekAlert, 2026, news account of the hand stencil at Liang Metanduno, Sulawesi",
+   "url": "https://www.eurekalert.org/news-releases/1112900",
+   "licence": null,
+   "read": "full"
+  },
+  "oktaviana-2024": {
+   "cite": "Oktaviana A. A. et al., 2024, Narrative cave art in Indonesia by 51,200 years ago, Nature",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38961284/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "british-museum-lyre": {
+   "cite": "British Museum, Silver lyre from Ur, 1929,1017.2",
+   "url": "https://www.britishmuseum.org/collection/object/W_1929-1017-2",
+   "licence": null,
+   "read": "full"
+  },
+  "met-violins": {
+   "cite": "The Metropolitan Museum of Art, Renaissance violins",
+   "url": "https://www.metmuseum.org/essays/renaissance-violins",
+   "licence": null,
+   "read": "full"
+  },
+  "unsw-violin": {
+   "cite": "University of New South Wales, How does a violin work?",
+   "url": "https://newt.phys.unsw.edu.au/jw/violintro.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "schmandt-besserat-tokens": {
+   "cite": "Schmandt-Besserat D., Tokens and writing: the cognitive development",
+   "url": "https://sites.utexas.edu/dsb/tokens/tokens-and-writing-the-cognitive-development/",
+   "licence": null,
+   "read": "full"
+  },
+  "schulz-paulsson-2019": {
+   "cite": "Schulz Paulsson B., 2019, Radiocarbon dates and Bayesian modeling support maritime diffusion model for megaliths in Europe, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6397522/",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-dugout": {
+   "cite": "Wikipedia, Dugout canoe",
+   "url": "https://en.wikipedia.org/wiki/Dugout_canoe",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "wikipedia-pesse": {
+   "cite": "Wikipedia, Pesse canoe. Opened when the catalogue was made and not again",
+   "url": "https://en.wikipedia.org/wiki/Pesse_canoe",
+   "licence": "CC BY-SA 4.0",
+   "read": "search-snippet"
+  },
+  "wikipedia-maritime": {
+   "cite": "Wikipedia, Maritime timeline",
+   "url": "https://en.wikipedia.org/wiki/Maritime_timeline",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "wikipedia-khufu": {
+   "cite": "Wikipedia, Khufu ship",
+   "url": "https://en.wikipedia.org/wiki/Khufu_ship",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "wikipedia-catalhoyuk": {
+   "cite": "Wikipedia, Çatalhöyük",
+   "url": "https://en.wikipedia.org/wiki/%C3%87atalh%C3%B6y%C3%BCk",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "wikipedia-history-of-cities": {
+   "cite": "Wikipedia, History of cities",
+   "url": "https://en.wikipedia.org/wiki/History_of_cities",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "met-writing": {
+   "cite": "The Metropolitan Museum of Art, The origins of writing",
+   "url": "https://www.metmuseum.org/essays/the-origins-of-writing",
+   "licence": null,
+   "read": "full"
+  },
+  "hunger-dejong-2014": {
+   "cite": "Hunger H. and de Jong T., 2014, Almanac W22340a from Uruk: the latest datable cuneiform tablet",
+   "url": "https://dare.uva.nl/id/0281f463-9e7f-4ce7-b805-d4016dd5c429",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "british-library-codex": {
+   "cite": "British Library, The beginnings of the codex",
+   "url": "https://www.bl.uk/stories/blogs/posts/the-beginnings-of-the-codex",
+   "licence": null,
+   "read": "full"
+  },
+  "cabinet-diamond-sutra": {
+   "cite": "University of Oxford, Cabinet, The world's earliest dated printed book: the Diamond Sutra, 868 CE",
+   "url": "https://www.cabinet.ox.ac.uk/worlds-earliest-dated-printed-book-diamond-sutra-868-ce",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-printing-east-asia": {
+   "cite": "Wikipedia, History of printing in East Asia",
+   "url": "https://en.wikipedia.org/wiki/History_of_printing_in_East_Asia",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "unesco-gobekli": {
+   "cite": "UNESCO, Göbekli Tepe",
+   "url": "https://whc.unesco.org/en/list/1572/",
+   "licence": null,
+   "read": "full"
+  },
+  "worldhistory-temple": {
+   "cite": "Mark J. J., Temple, World History Encyclopedia",
+   "url": "https://www.worldhistory.org/Temple/",
+   "licence": null,
+   "read": "full"
+  },
+  "sardis-kroll": {
+   "cite": "Kroll J. H., The coins of Sardis, Archaeological Exploration of Sardis",
+   "url": "https://sardisexpedition.org/en/essays/latw-kroll-coins-of-sardis",
+   "licence": null,
+   "read": "full"
+  },
+  "worldhistory-ur-nammu": {
+   "cite": "Code of Ur-Nammu, World History Encyclopedia",
+   "url": "https://www.worldhistory.org/Code_of_Ur-Nammu/",
+   "licence": null,
+   "read": "full"
+  },
+  "core-econ": {
+   "cite": "CORE Econ, The Economy 2.0. Opened when the catalogue was made and not again",
+   "url": "https://books.core-econ.org/the-economy/index.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "computer-history-museum": {
+   "cite": "Computer History Museum, The Silicon Engine timeline",
+   "url": "https://www.computerhistory.org/siliconengine/timeline",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-transistor-count": {
+   "cite": "Wikipedia, Transistor count, the first five sixths of the page",
+   "url": "https://en.wikipedia.org/wiki/Transistor_count",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "smithsonian-2023": {
+   "cite": "Smithsonian Magazine, 2023, From the brick to the iPhone, the cellphone celebrates 50 years",
+   "url": "https://www.smithsonianmag.com/innovation/from-the-brick-to-the-iphone-the-cellphone-celebrates-50-years-180981910/",
+   "licence": null,
+   "read": "full"
+  },
+  "os-early-humans": {
+   "cite": "OpenStax, World History, Volume 1, section \"Early Human Evolution and Migration\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00088/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-neolithic": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Neolithic Revolution\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00090/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-mesopotamia": {
+   "cite": "OpenStax, World History, Volume 1, section \"Ancient Mesopotamia\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00105/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-egypt": {
+   "cite": "OpenStax, World History, Volume 1, section \"Ancient Egypt\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00106/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-indus": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Indus Valley Civilization\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00107/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-china": {
+   "cite": "OpenStax, World History, Volume 1, section \"Ancient China\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00127/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-roman-republic": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Roman Republic\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00135/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-early-americas": {
+   "cite": "OpenStax, World History, Volume 1, section \"Early Cultures and Civilizations in the Americas\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00115/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-american-empires": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Age of Empires in the Americas\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00116/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-east-west": {
+   "cite": "OpenStax, World History, Volume 1, section \"East-West Interactions in the Early Middle Ages\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00154/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-mongols": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Mongol Empire Fragments\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00146/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-sahel": {
+   "cite": "OpenStax, World History, Volume 1, section \"The People of the Sahel\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00151/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-crossing": {
+   "cite": "OpenStax, World History, Volume 2, section \"Crossing the Atlantic\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00064/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-slave-trade": {
+   "cite": "OpenStax, World History, Volume 2, section \"The Atlantic Slave Trade\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00066/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-industrial": {
+   "cite": "OpenStax, World History, Volume 2, section \"Capitalism and the First Industrial Revolution\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00078/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-revolutions": {
+   "cite": "OpenStax, World History, Volume 2, section \"Revolutions: America, France, and Haiti\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00019/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-depression": {
+   "cite": "OpenStax, World History, Volume 2, section \"The Great Depression\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00024/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-perspective": {
+   "cite": "OpenStax, World History, Volume 2, section \"Developing a Global Perspective\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00050/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-us-constitution": {
+   "cite": "OpenStax, U.S. History, section \"The Constitutional Convention and Federal Constitution\"",
+   "url": "https://github.com/openstax/osbooks-us-history/blob/main/modules/m50036/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-us-steam": {
+   "cite": "OpenStax, U.S. History, section \"A Vibrant Capitalist Republic\"",
+   "url": "https://github.com/openstax/osbooks-us-history/blob/main/modules/m50045/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-colonial": {
+   "cite": "OpenStax, World History, Volume 2, section \"Colonial Empires\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00070/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-decolonization": {
+   "cite": "OpenStax, World History, Volume 2, section \"Global Tensions and Decolonization\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00037/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-science-today": {
+   "cite": "OpenStax, World History, Volume 2, section \"Science and Technology for Today’s World\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00082/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "os-africa-farming": {
+   "cite": "OpenStax, World History, Volume 1, section \"The Emergence of Farming and the Bantu Migrations\"",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00095/index.cnxml",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "unesco-caral": {
+   "cite": "UNESCO, Sacred City of Caral-Supe",
+   "url": "https://whc.unesco.org/en/list/1269/",
+   "licence": null,
+   "read": "full"
+  },
+  "unesco-kuk": {
+   "cite": "UNESCO, Kuk Early Agricultural Site",
+   "url": "https://whc.unesco.org/en/list/887",
+   "licence": null,
+   "read": "full"
+  },
+  "wilmshurst-2011": {
+   "cite": "Wilmshurst J. M. et al., 2011, High-precision radiocarbon dating shows recent and rapid initial human colonization of East Polynesia, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3033267",
+   "licence": null,
+   "read": "full"
+  },
+  "koch-2019": {
+   "cite": "Koch A. et al., 2019, Earth system impacts of the European arrival and Great Dying in the Americas after 1492, Quaternary Science Reviews",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/154711/1/1-s2.0-S0277379118307261-main.pdf",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "met-chinese-landscape": {
+   "cite": "The Metropolitan Museum of Art, Landscape painting in Chinese art",
+   "url": "https://www.metmuseum.org/en/essays/landscape-painting-in-chinese-art",
+   "licence": null,
+   "read": "full"
+  },
+  "met-oil": {
+   "cite": "The Metropolitan Museum of Art, Painting in oil in the Low Countries and its spread to southern Europe",
+   "url": "https://www.metmuseum.org/essays/painting-in-oil-in-the-low-countries-and-its-spread-to-southern-europe",
+   "licence": null,
+   "read": "full"
+  },
+  "smithsonian-cuneiform": {
+   "cite": "Smithsonian Magazine, The mystery of the world's oldest writing system remained unsolved until four scholars raced to decipher it",
+   "url": "https://www.smithsonianmag.com/history/mystery-worlds-oldest-writing-system-remained-unsolved-until-four-scholars-raced-decipher-it-180985954/",
+   "licence": null,
+   "read": "full"
+  },
+  "worldhistory-uluburun": {
+   "cite": "Uluburun Shipwreck, World History Encyclopedia",
+   "url": "https://www.worldhistory.org/Uluburun_Shipwreck/",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-tang-code": {
+   "cite": "Wikipedia, Tang Code",
+   "url": "https://en.wikipedia.org/wiki/Tang_Code",
+   "licence": "CC BY-SA 4.0",
+   "read": "full"
+  },
+  "cabinet-paper-money": {
+   "cite": "University of Oxford, Cabinet, Printing and the state: the first paper money",
+   "url": "https://www.cabinet.ox.ac.uk/node/6959",
+   "licence": null,
+   "read": "full"
+  }
+ },
+ "new_laws": [
+  {
+   "id": "layering",
+   "name": "Layer on layer",
+   "formula": "h = r t, so the deeper a thing lies the older it is",
+   "kind": "exact",
+   "solver": "formula"
+  }
+ ],
+ "assets": {
+  "history": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "foragers",
+     "name": "Foragers everywhere",
+     "say": "Everyone alive hunts, fishes and gathers.",
+     "from": 315000,
+     "to": 12000,
+     "turn": 250000,
+     "form": "foragers",
+     "look": "A globe with no lines on it. Small fires show at night in Africa, then along coasts, then on nearly every land.",
+     "trigger": {
+      "say": "Our species appears in Africa.",
+      "kind": "event",
+      "of": "life/people"
+     },
+     "matters": [
+      "Fires and no borders",
+      "Every land but the ice is reached",
+      "Nothing is sown"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "Small groups move on a little at a time and spread out.",
+       "how": "bake"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "New places are reached from the nearest ones.",
+       "how": "step"
+      }
+     ],
+     "hand": "Turn the globe and look for the fires",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.8,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "richter-2017",
+      "life-moments"
+     ],
+     "sure": "modelled",
+     "dispute": "The land use data begins at about 12,000 years ago, when 136 of 146 regions have foragers, and that first row is itself a guess. How people spread before then is not in the repository."
+    },
+    {
+     "id": "first-fields",
+     "name": "The first fields",
+     "say": "A few people begin to sow seed and keep animals, first in the Near East and then in several other places on their own.",
+     "from": 12000,
+     "to": 8000,
+     "turn": 3900,
+     "form": "first-fields",
+     "look": "Small squares of lighter green appear by rivers in the Near East, then in China and Pakistan. A few show in Mexico and in the mountains of New Guinea. The rest of the globe keeps its fires.",
+     "trigger": {
+      "say": "People begin to sow, tend and store.",
+      "kind": "event",
+      "of": "life/farming"
+     },
+     "matters": [
+      "A few green squares",
+      "Foragers still nearly everywhere"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "Each region is likelier to farm once its neighbours do.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_some_fields_10076_years_ago": 4,
+        "regions_with_some_fields_8076_years_ago": 27,
+        "regions_with_foragers_8076_years_ago": 136
+       }
+      }
+     ],
+     "hand": "Sow a field and see where it spreads",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.82,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "os-neolithic",
+      "life-moments",
+      "unesco-kuk"
+     ],
+     "sure": "measured",
+     "dispute": "Farming began at different times in different places. Squash in Mexico is put at about 6500 BC and taro in New Guinea at perhaps 7000 BC, but the mounds there that are surely gardens are 7,000 to 6,400 years old. The data judges whole regions, so small early fields may not show."
+    },
+    {
+     "id": "villages",
+     "name": "Villages and herds",
+     "say": "Fields and herds spread through whole regions, and people stay in one place.",
+     "from": 8000,
+     "to": 6000,
+     "turn": 2000,
+     "form": "villages",
+     "look": "Green spreads over Europe, South Asia and China. Tan patches of herds open beside it and across the Sahara, which is still grassland. Small clusters of roofs stay where they are.",
+     "trigger": {
+      "say": "Farming has reached 27 of 146 regions.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Green and tan patches grow",
+      "Clusters of roofs"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "Fields and herds pass from neighbour to neighbour.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_some_fields_6076_years_ago": 62,
+        "regions_with_herds_6076_years_ago": 52
+       }
+      },
+      {
+       "law": "growth-division",
+       "say": "A village that has more food than it needs grows and splits.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Follow one herd",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.86,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "os-africa-farming",
+      "unesco-kuk"
+     ],
+     "sure": "modelled",
+     "dispute": "The amounts are judgements by archaeologists about regions as large as France or Siberia."
+    },
+    {
+     "id": "first-cities",
+     "name": "First cities, first writing",
+     "say": "Cities grow by a few great rivers, and the first states appear on the map.",
+     "from": 6000,
+     "to": 3000,
+     "turn": 1000,
+     "form": "first-cities",
+     "look": "Bright points light by the Tigris and Euphrates, the Nile, the Indus and the rivers of China, and one on the dry coast of Peru. One small patch of ink, the cities of Sumer, is the first state with an edge.",
+     "trigger": {
+      "say": "Uruk grows into one of the first cities.",
+      "kind": "event",
+      "of": "life/first-cities"
+     },
+     "matters": [
+      "A few bright points by rivers",
+      "The first inked borders"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "A place with more people makes more of everything, and draws more in.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_cities_6076_years_ago": 5,
+        "regions_with_cities_4076_years_ago": 20,
+        "states_5325_years_ago": 1,
+        "states_5025_years_ago": 4,
+        "states_4025_years_ago": 5
+       }
+      },
+      {
+       "law": "by-hand",
+       "say": "Borders are drawn as the data gives them.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Touch a bright point to name the city",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.92,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "bennett-2025",
+      "life-moments",
+      "unesco-caral",
+      "os-mesopotamia"
+     ],
+     "sure": "measured",
+     "dispute": "The border data starts with Sumer in 3400 BC and leaves out what is not counted as a state. Caral in Peru, from 3000 BC, and Kerma in Nubia, from about 2400 BC, are thin or missing in it, so the page should say that this is one reading."
+    },
+    {
+     "id": "empires",
+     "name": "Empires",
+     "say": "Large states take in many peoples, and most of the land is still outside them.",
+     "from": 3000,
+     "to": 534,
+     "turn": 500,
+     "form": "empires",
+     "look": "Patches of ink widen, meet and break. Persia, Han China, Rome, Aksum and Teotihuacan come and go, and roads and sea lanes join them. Late in the phase points light on the last empty islands of the Pacific.",
+     "trigger": {
+      "say": "States multiply from a dozen to more than forty in 500 years.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Large inked shapes that grow and break",
+      "Bright points on every farmed land"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Borders follow the data from date to date.",
+       "how": "bake"
+      },
+      {
+       "law": "settlement-growth",
+       "say": "Cities thicken along roads and coasts.",
+       "how": "bake",
+       "numbers": {
+        "states_3025_years_ago": 12,
+        "states_2525_years_ago": 46,
+        "states_1026_years_ago": 131,
+        "regions_with_cities_2076_years_ago": 57,
+        "regions_with_cities_1076_years_ago": 91,
+        "mongol_empire_km2_776_years_ago": 24047305
+       }
+      }
+     ],
+     "hand": "Slide through the years and watch the edges move",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.95,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "bennett-2025",
+      "os-early-americas",
+      "os-africa-farming",
+      "wilmshurst-2011"
+     ],
+     "sure": "measured",
+     "dispute": "Borders in this age were often zones and not lines, and historians dispute many of them. African, American and Pacific states are thinly covered in the source, so an empty map there does not mean an empty land."
+    },
+    {
+     "id": "joined-world",
+     "name": "One joined world",
+     "say": "Ships join the Americas to Africa, Europe and Asia, by trade, by conquest and by slavery, and most of the first peoples of the Americas die.",
+     "from": 534,
+     "to": 226,
+     "turn": 100,
+     "form": "joined-world",
+     "look": "Thin lines cross the Atlantic and then the Pacific, and stay. Lights go out across the Americas and forest closes over fields. Ink spreads from the coasts inward, and older states vanish.",
+     "trigger": {
+      "say": "Ships from Spain reach the Caribbean in 1492.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Lines across every ocean",
+      "Old states vanish as others spread"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "Crops, goods and diseases pass along the sea lanes.",
+       "how": "step"
+      },
+      {
+       "law": "by-hand",
+       "say": "Borders follow the data from date to date.",
+       "how": "bake",
+       "numbers": {
+        "states_534_years_ago": 136,
+        "regions_with_some_fields_276_years_ago": 132,
+        "regions_with_cities_276_years_ago": 110
+       }
+      }
+     ],
+     "hand": "Send a ship and see what it carries",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.97,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "bennett-2025",
+      "os-crossing",
+      "koch-2019",
+      "os-slave-trade"
+     ],
+     "sure": "modelled",
+     "dispute": "Asia, Africa and Europe had been joined by land and sea long before. One study finds that about nine in ten people in the Americas had died by 1600, and the numbers alive in 1492 are argued over. About twelve million Africans were shipped as slaves."
+    },
+    {
+     "id": "industry",
+     "name": "The age of industry",
+     "say": "Coal, railways and steamships let a few empires hold much of the land.",
+     "from": 226,
+     "to": 81,
+     "turn": 100,
+     "form": "industry",
+     "look": "Rails and smoke spread from a few points, and the inked shapes become fewer and much larger. City lights thicken at the coasts.",
+     "trigger": {
+      "say": "Steam power leaves the mines and mills.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Few, very large shapes",
+      "Rails and smoke",
+      "Cities in nearly every region"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Cities grow faster than the land round them.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_cities_176_years_ago": 129,
+        "regions_with_some_fields_176_years_ago": 142
+       }
+      },
+      {
+       "law": "by-hand",
+       "say": "Borders follow the data from date to date.",
+       "how": "bake",
+       "numbers": {
+        "states_176_years_ago": 160,
+        "states_126_years_ago": 105
+       }
+      }
+     ],
+     "hand": "Lay a railway",
+     "place": {
+      "size": 12742000,
+      "complexity": 0.98,
+      "region": "history"
+     },
+     "source": [
+      "stephens-2019",
+      "bennett-2025",
+      "os-industrial",
+      "os-colonial"
+     ],
+     "sure": "modelled",
+     "dispute": "Where to begin is a choice. The land use data ends in 1850. By 1900 Europe held nine tenths of Africa, and Ethiopia and Liberia kept out."
+    },
+    {
+     "id": "today",
+     "name": "Today",
+     "say": "The empires break into nearly two hundred states, and slightly over half of all people live in cities.",
+     "from": 81,
+     "to": 0,
+     "turn": 40,
+     "form": "today",
+     "look": "The large shapes split into many, first in Asia and then in Africa. At night the lights of cities draw the coasts on their own.",
+     "trigger": {
+      "say": "The Second World War ends and colonies win their independence.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Nearly two hundred outlines",
+      "City lights at night"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Borders follow the data from date to date.",
+       "how": "bake",
+       "numbers": {
+        "states_81_years_ago": 95,
+        "states_51_years_ago": 157,
+        "states_2_years_ago": 194
+       }
+      },
+      {
+       "law": "settlement-growth",
+       "say": "Lights grow with the people under them.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Turn the globe to night",
+     "place": {
+      "size": 12742000,
+      "complexity": 1.0,
+      "region": "history"
+     },
+     "source": [
+      "bennett-2025",
+      "wikipedia-history-of-cities",
+      "os-decolonization"
+     ],
+     "sure": "measured",
+     "dispute": "The count is of different names in the border data at that year, and the source has gaps of its own. Other lists count states otherwise."
+    }
+   ]
+  },
+  "hand-axe": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "first",
+     "name": "The first hand axes",
+     "say": "Someone in Kenya strikes a stone on both sides until it has a point and two edges.",
+     "from": 1760000,
+     "to": 700000,
+     "turn": 60000,
+     "form": "rough-axe",
+     "look": "A thick, crooked stone with a few deep scars and a point at one end. Each blow knocks off a flake that drops away.",
+     "trigger": {
+      "say": "A knapper strikes one stone with another.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A point and two edges",
+      "A few deep scars"
+     ],
+     "physics": [
+      {
+       "law": "fracture",
+       "say": "A crack runs from the blow and curves out to the side, and leaves a hollow scar.",
+       "how": "bake"
+      },
+      {
+       "law": "by-hand",
+       "say": "One flake after another.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Strike a flake",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.55,
+      "region": "history"
+     },
+     "source": [
+      "rutgers-2011",
+      "os-early-humans"
+     ],
+     "sure": "measured",
+     "dispute": "The date is for Kokiselei in Kenya, read from the direction of the old magnetic field in the mud. The textbook gives about 1.7 million years. Older ones may be found."
+    },
+    {
+     "id": "even",
+     "name": "Thinner and more even",
+     "say": "Hand axes become thin and nearly the same on both sides.",
+     "from": 700000,
+     "to": 250000,
+     "turn": 200000,
+     "form": "even-axe",
+     "look": "A flat drop shape with many small, shallow scars. The two sides match, and the edge runs all the way round.",
+     "trigger": {
+      "say": "Makers learn to prepare an edge before they strike it.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Two sides that match",
+      "Many small scars"
+     ],
+     "physics": [
+      {
+       "law": "fracture",
+       "say": "Softer blows with bone or antler take thin, wide flakes.",
+       "how": "bake"
+      },
+      {
+       "law": "geometry",
+       "say": "The two halves are close to mirror images.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Fold the outline in half",
+     "place": {
+      "size": 0.15,
+      "complexity": 0.6,
+      "region": "history"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "When they became finer is argued over, and some early ones are fine and some late ones rough. This date is from general knowledge, and no source for it was opened."
+    },
+    {
+     "id": "dropped",
+     "name": "Left in the ground",
+     "say": "People turn to lighter tools made of flakes, and the old axes lie where they fell.",
+     "from": 250000,
+     "to": 0,
+     "turn": 60000,
+     "form": "buried-axe",
+     "look": "Small sharp flakes lie about a fire. Beside them the old drop shape sinks into gravel and is stained brown, with its edge a little dulled.",
+     "trigger": {
+      "say": "Other ways of making tools take over.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "The drop shape",
+      "A stained skin"
+     ],
+     "physics": [
+      {
+       "law": "erosion",
+       "say": "Water and grit round the edge.",
+       "how": "bake"
+      },
+      {
+       "law": "diffusion",
+       "say": "Stain creeps into the stone from outside.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Lift it out of the gravel",
+     "place": {
+      "size": 0.15,
+      "complexity": 0.6,
+      "region": "history"
+     },
+     "source": [
+      "os-early-humans"
+     ],
+     "sure": "modelled",
+     "dispute": "About 250,000 years ago is when a newer way of making tools appears in Europe, North Africa and south-west Asia. In other lands hand axes went on much longer. An earlier version of this file said 130,000."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "cobble",
+      "name": "A cobble",
+      "say": "A smooth stone is picked for its size and weight.",
+      "from": 0,
+      "to": 0.25,
+      "turn": 0,
+      "form": "cobble",
+      "look": "A rounded stone turns slowly in the light.",
+      "trigger": {
+       "say": "A stone is picked up.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Rounded and whole"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "A plain rounded form.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Turn it over",
+      "place": {
+       "size": 0.2,
+       "complexity": 0.1,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "broken-edge",
+      "name": "A broken edge",
+      "say": "One blow takes off a flake and leaves a sharp edge.",
+      "from": 0.25,
+      "to": 0.5,
+      "turn": 0.1,
+      "form": "one-flake",
+      "look": "One bright hollow shows where the flake came away.",
+      "trigger": {
+       "say": "One blow lands near the rim.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One sharp edge"
+      ],
+      "physics": [
+       {
+        "law": "fracture",
+        "say": "The crack starts under the blow and runs to the surface.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Strike near the rim",
+      "place": {
+       "size": 0.2,
+       "complexity": 0.3,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "both-sides",
+      "name": "Worked on both sides",
+      "say": "The stone is turned over and struck again and again.",
+      "from": 0.5,
+      "to": 0.75,
+      "turn": 0.1,
+      "form": "two-faces",
+      "look": "Scars from each side meet in a wavy edge.",
+      "trigger": {
+       "say": "The stone is turned after each blow.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Scars that meet in an edge"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "Each scar is the place to strike next.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Turn it and strike",
+      "place": {
+       "size": 0.18,
+       "complexity": 0.5,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "balanced",
+      "name": "A balanced form",
+      "say": "The last small flakes bring both sides into balance.",
+      "from": 0.75,
+      "to": 1,
+      "turn": 0.15,
+      "form": "balanced-axe",
+      "look": "The outline settles into a drop and the edge runs straight.",
+      "trigger": {
+       "say": "Small flakes are taken from the edge.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A drop shape"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The outline is nearly its own mirror image.",
+        "how": "exact"
+       },
+       {
+        "law": "by-hand",
+        "say": "The shape is held in mind before it is there.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Trim the edge",
+      "place": {
+       "size": 0.15,
+       "complexity": 0.6,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "handprint": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "blown",
+     "name": "A hand on a wall",
+     "say": "Someone in Sulawesi holds a hand to the rock and sends red paint round it.",
+     "from": 67800,
+     "to": 67799,
+     "turn": 0.001,
+     "form": "blown-hand",
+     "look": "By firelight a red mist builds up on pale limestone. The hand is lifted away and its shape stays, bare in the red.",
+     "trigger": {
+      "say": "A hand is held to the wall and paint is sent round it.",
+      "kind": "event",
+      "of": "life/art"
+     },
+     "matters": [
+      "The bare shape of a hand",
+      "Red round it",
+      "Firelight"
+     ],
+     "physics": [
+      {
+       "law": "ballistic",
+       "say": "Drops fly straight from the mouth and stop where they land.",
+       "how": "bake"
+      },
+      {
+       "law": "chance",
+       "say": "Many random drops add up to an even red.",
+       "how": "step"
+      },
+      {
+       "law": "by-hand",
+       "say": "Breath by breath.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Hold your hand to it",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.8,
+      "region": "arts"
+     },
+     "source": [
+      "eurekalert-2026",
+      "life-moments"
+     ],
+     "sure": "measured",
+     "dispute": "It is at least 67,800 years old, because that is the age of the mineral on top of it. The paint may be older. That it was blown from the mouth is the usual reading of such hands and is not in the source."
+    },
+    {
+     "id": "narrowed",
+     "name": "Fingers made narrow",
+     "say": "Someone goes back to the picture and makes the fingers thin, like claws.",
+     "from": 67799,
+     "to": 67700,
+     "turn": 1,
+     "form": "narrow-hand",
+     "look": "Red creeps in from both sides of each finger until the fingers are thin and pointed.",
+     "trigger": {
+      "say": "Someone changes the outline.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Thin, pointed fingers"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "The outline is altered after the hand is gone.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Draw a finger thinner",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.8,
+      "region": "arts"
+     },
+     "source": [
+      "eurekalert-2026"
+     ],
+     "sure": "modelled",
+     "dispute": "How long after the first paint this was done is not known. One year is our choice. What it meant is a guess."
+    },
+    {
+     "id": "crust",
+     "name": "A skin of stone",
+     "say": "Water leaves a thin skin of mineral over the paint, and people go on painting round it.",
+     "from": 67700,
+     "to": 20000,
+     "turn": 30000,
+     "form": "crusted-hand",
+     "look": "Small pale knobs of mineral grow over the red. In time other pictures appear beside it on the same wall.",
+     "trigger": {
+      "say": "Water seeps down the wall.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "The hand under pale spots",
+      "Newer pictures beside it"
+     ],
+     "physics": [
+      {
+       "law": "layering",
+       "say": "Mineral is laid down layer on layer, and its age tells the least age of what is below.",
+       "how": "exact"
+      },
+      {
+       "law": "decay",
+       "say": "Uranium in the mineral turns to thorium at a known rate.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Scrape down to the red",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.8,
+      "region": "arts"
+     },
+     "source": [
+      "eurekalert-2026"
+     ],
+     "sure": "measured",
+     "dispute": "The cave was used for art for at least 35,000 years, until about 20,000 years ago. The dates for the other pictures here are not given one by one."
+    },
+    {
+     "id": "fragment",
+     "name": "What is left",
+     "say": "Most of the hand has gone, and what is left is the oldest dated picture that we know.",
+     "from": 20000,
+     "to": 0,
+     "turn": 20000,
+     "form": "faded-hand",
+     "look": "A faint red patch with the tips of a few fingers. The rest has flaked away or gone under the crust.",
+     "trigger": {
+      "say": "The last painters leave the cave.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A few finger tips in faint red"
+     ],
+     "physics": [
+      {
+       "law": "erosion",
+       "say": "Flakes of rock fall and take the paint with them.",
+       "how": "bake"
+      },
+      {
+       "law": "layering",
+       "say": "The mineral goes on growing.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Fill in the missing part",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.75,
+      "region": "arts"
+     },
+     "source": [
+      "eurekalert-2026"
+     ],
+     "sure": "measured",
+     "dispute": "The hand is in pieces today. How fast it faded is not known, so the slow fade is ours."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "outline",
+      "name": "A hand",
+      "say": "From far away it is one hand.",
+      "from": 0,
+      "to": 160,
+      "turn": 0,
+      "form": "hand-outline",
+      "look": "A pale hand in a red cloud.",
+      "trigger": {
+       "say": "It is seen from far away.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A hand"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The bare shape is the shadow of the hand.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 0.2,
+       "complexity": 0.8,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "spray",
+      "name": "A cloud of drops",
+      "say": "Closer in, the red is a cloud of small drops.",
+      "from": 160,
+      "to": 900,
+      "turn": 40,
+      "form": "spray",
+      "look": "Dots crowd together near the hand and thin out away from it.",
+      "trigger": {
+       "say": "It is seen from nearer.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Drops that thin out"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "Where each drop lands is chance, and the cloud as a whole is not.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Blow more paint",
+      "place": {
+       "size": 0.05,
+       "complexity": 0.6,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "grains",
+      "name": "Grains of red earth",
+      "say": "Closer still, each drop is made of grains of ground red earth.",
+      "from": 900,
+      "to": null,
+      "turn": 200,
+      "form": "grains",
+      "look": "Rough red grains sit in the hollows of the rock under a clear crust.",
+      "trigger": {
+       "say": "It is seen from very near.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Red grains on rock"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "The grains were ground and mixed by people.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Look between the grains",
+      "place": {
+       "size": 0.0005,
+       "complexity": 0.4,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "painting": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "rock-scene",
+     "name": "A scene on rock",
+     "say": "People in Sulawesi paint figures that seem to do something together.",
+     "from": 51200,
+     "to": 5000,
+     "turn": 1,
+     "form": "rock-scene",
+     "look": "Dark red figures on a rough, pale wall. The bumps of the rock show through, and firelight makes them seem to move.",
+     "trigger": {
+      "say": "Someone paints more than one figure into one picture.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Two or three red figures",
+      "Rough rock behind"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Line by line on bare rock.",
+       "how": "bake"
+      },
+      {
+       "law": "optics",
+       "say": "A moving flame makes the shadows of the bumps move.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Move the light",
+     "place": {
+      "size": 2,
+      "complexity": 0.7,
+      "region": "arts"
+     },
+     "source": [
+      "oktaviana-2024",
+      "eurekalert-2026"
+     ],
+     "sure": "measured",
+     "dispute": "The age is a least age, from mineral over the paint. The dates of the two finds were read from a title and from a news account, not from the papers."
+    },
+    {
+     "id": "painted-walls",
+     "name": "Painted walls",
+     "say": "Painters cover flat plaster in tombs, temples and palaces with clear outlines and even colour.",
+     "from": 5000,
+     "to": 1100,
+     "turn": 1500,
+     "form": "wall-painting",
+     "look": "Flat colours inside firm lines, set out in rows on the plaster of a tomb. People are as large as they are important and not as they are near.",
+     "trigger": {
+      "say": "Builders give painters flat, plastered walls.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Firm outlines",
+      "Flat, even colour"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "Colour sinks into wet plaster and is held there.",
+       "how": "exact"
+      },
+      {
+       "law": "by-hand",
+       "say": "Lines first and colour after.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Fill an outline",
+     "place": {
+      "size": 3,
+      "complexity": 0.75,
+      "region": "arts"
+     },
+     "source": [
+      "os-egypt"
+     ],
+     "sure": "guess",
+     "dispute": "That Egyptians painted the walls of tombs is from the source. The years are ours, and Crete, Ajanta in India and Bonampak in Mexico each have their own."
+    },
+    {
+     "id": "ink",
+     "name": "Ink and distance",
+     "say": "In China a few strokes of ink on silk or paper stand for mountains and mist.",
+     "from": 1100,
+     "to": 590,
+     "turn": 300,
+     "form": "ink-landscape",
+     "look": "Grey peaks fade upward into bare silk. A tiny traveller at the foot gives the size of it.",
+     "trigger": {
+      "say": "Painters begin to leave parts of the picture empty.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Dark near, pale far",
+      "Empty space that reads as mist"
+     ],
+     "physics": [
+      {
+       "law": "diffusion",
+       "say": "Wet ink creeps out along the fibres.",
+       "how": "exact"
+      },
+      {
+       "law": "optics",
+       "say": "Far things are paler because of the air between.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Touch the brush to wet paper",
+     "place": {
+      "size": 1.6,
+      "complexity": 0.8,
+      "region": "arts"
+     },
+     "source": [
+      "met-chinese-landscape"
+     ],
+     "sure": "modelled",
+     "dispute": "The museum puts the ink pictures of scholars early in the Song dynasty, which began in 960, and landscape as an art of its own late in the Tang. The years here are our choice within that."
+    },
+    {
+     "id": "oil",
+     "name": "Layers of oil",
+     "say": "Thin layers of clear oil paint give light, shadow and depth.",
+     "from": 590,
+     "to": 150,
+     "turn": 150,
+     "form": "oil-painting",
+     "look": "Light seems to come from inside the picture. Floors and walls run toward one point.",
+     "trigger": {
+      "say": "Painters in the Low Countries build up colour in thin layers of oil.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Light and shadow",
+      "Depth"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "Light goes through the thin layers and comes back from the ground below.",
+       "how": "exact"
+      },
+      {
+       "law": "geometry",
+       "say": "Lines that run away from us meet at one point.",
+       "how": "exact"
+      },
+      {
+       "law": "reaction-rate",
+       "say": "Oil dries by joining with oxygen and not by losing water.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Peel back a layer",
+     "place": {
+      "size": 1,
+      "complexity": 0.8,
+      "region": "arts"
+     },
+     "source": [
+      "met-oil"
+     ],
+     "sure": "measured",
+     "dispute": "Oil was used in northern Europe from the twelfth century at least, and earlier still in Afghanistan by general knowledge. What was new in the fifteenth century was how it was used. The year when the phase ends is ours."
+    },
+    {
+     "id": "free-colour",
+     "name": "Colour set free",
+     "say": "Once cameras can copy what is seen, painters are free to paint something else.",
+     "from": 150,
+     "to": 0,
+     "turn": 50,
+     "form": "modern-painting",
+     "look": "The outline breaks into separate strokes, then into plain shapes and fields of colour.",
+     "trigger": {
+      "say": "Photographs become common.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Separate strokes of colour",
+      "No need to be like anything"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "Small strokes of two colours mix in the eye.",
+       "how": "exact"
+      },
+      {
+       "law": "by-hand",
+       "say": "Stroke by stroke.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Step back until the strokes join",
+     "place": {
+      "size": 1,
+      "complexity": 0.8,
+      "region": "arts"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "That the camera caused it is one story among several. This date is from general knowledge. No source for it was opened."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "outline",
+      "name": "An outline",
+      "say": "One line is enough to make an animal.",
+      "from": 0,
+      "to": 0.25,
+      "turn": 0,
+      "form": "line-only",
+      "look": "One dark line closes on itself and becomes a back, a horn and a leg.",
+      "trigger": {
+       "say": "A line is drawn.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One line"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "The line is drawn in the order that a hand would draw it.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Draw the line",
+      "place": {
+       "size": 1,
+       "complexity": 0.4,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "flat",
+      "name": "Flat colour",
+      "say": "Colour fills the outline.",
+      "from": 0.25,
+      "to": 0.5,
+      "turn": 0.1,
+      "form": "flat-colour",
+      "look": "Even colour runs up to the line and stops.",
+      "trigger": {
+       "say": "The outline is filled.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One even colour"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "Colour goes in after the line.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Pour in a colour",
+      "place": {
+       "size": 1,
+       "complexity": 0.5,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "shade",
+      "name": "Light and dark",
+      "say": "Shading makes the flat shape look round.",
+      "from": 0.5,
+      "to": 0.75,
+      "turn": 0.15,
+      "form": "shaded",
+      "look": "A lit side and a dark side appear, and a shadow falls on the ground.",
+      "trigger": {
+       "say": "A light is put on one side.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A light side and a dark side"
+      ],
+      "physics": [
+       {
+        "law": "optics",
+        "say": "How bright a surface looks depends on how it is turned to the light.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Move the light",
+      "place": {
+       "size": 1,
+       "complexity": 0.65,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "depth",
+      "name": "Depth",
+      "say": "Lines that meet at one point make a room out of a flat board.",
+      "from": 0.75,
+      "to": 1,
+      "turn": 0.15,
+      "form": "perspective",
+      "look": "The floor runs back and figures shrink with distance.",
+      "trigger": {
+       "say": "One point is chosen for all the lines to meet at.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Lines that meet at one point"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Height in the picture falls as one over the distance.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Drag the point",
+      "place": {
+       "size": 1,
+       "complexity": 0.8,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "lyre": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "ur",
+     "name": "A lyre at Ur",
+     "say": "A lyre covered in silver, with a bull's head, is made and played at Ur.",
+     "from": 4625,
+     "to": 4600,
+     "turn": 1,
+     "form": "silver-lyre",
+     "look": "Two arms rise from a box and hold a bar, and the strings fan down between them. Each string blurs when it is plucked and then grows still.",
+     "trigger": {
+      "say": "A player plucks a string.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Strings between two arms",
+      "The bull's head"
+     ],
+     "physics": [
+      {
+       "law": "standing-wave",
+       "say": "A shorter, tighter or lighter string gives a higher note.",
+       "how": "exact"
+      },
+      {
+       "law": "resonance",
+       "say": "The box takes up the note and makes it loud.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pluck it",
+     "place": {
+      "size": 0.975,
+      "complexity": 0.7,
+      "region": "arts"
+     },
+     "source": [
+      "british-museum-lyre"
+     ],
+     "sure": "measured",
+     "dispute": "The museum gives 2600 BC. Remains of eleven strings are reported. How they were tuned is not known from the object."
+    },
+    {
+     "id": "buried",
+     "name": "Buried",
+     "say": "The lyre is put in a grave, and its wood rots away.",
+     "from": 4600,
+     "to": 98,
+     "turn": 20,
+     "form": "crushed-lyre",
+     "look": "Silent. The wood goes and the earth presses the silver flat.",
+     "trigger": {
+      "say": "It is laid in a grave with the dead.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Flattened silver in earth"
+     ],
+     "physics": [
+      {
+       "law": "reaction-rate",
+       "say": "Silver turns slowly to a dull salt in wet, salty ground.",
+       "how": "exact"
+      },
+      {
+       "law": "statics",
+       "say": "With the wood gone nothing holds up the weight of the earth.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Brush away the earth",
+     "place": {
+      "size": 0.975,
+      "complexity": 0.5,
+      "region": "arts"
+     },
+     "source": [
+      "british-museum-lyre"
+     ],
+     "sure": "modelled",
+     "dispute": "How soon after it was made it was buried is not given. The 25 years are ours."
+    },
+    {
+     "id": "rebuilt",
+     "name": "Put together again",
+     "say": "Diggers and conservators put the lyre back together on a clear frame.",
+     "from": 98,
+     "to": 0,
+     "turn": 60,
+     "form": "restored-lyre",
+     "look": "Bright silver again on a frame of clear plastic. Its new strings are nylon.",
+     "trigger": {
+      "say": "It is dug up at Ur in the 1920s.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "The whole outline again",
+      "A clear frame"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Piece by piece, first in wax and later in plastic.",
+       "how": "bake"
+      },
+      {
+       "law": "standing-wave",
+       "say": "The new strings would ring as the old ones did if their tension were the same.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Compare the old parts with the new",
+     "place": {
+      "size": 0.975,
+      "complexity": 0.7,
+      "region": "arts"
+     },
+     "source": [
+      "british-museum-lyre"
+     ],
+     "sure": "measured",
+     "dispute": "The first repair, in 1936, failed in 1949, and the present form dates from the 1960s. The shape is partly a reconstruction. The year of the find is read from the museum number."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "one-string",
+      "name": "One string",
+      "say": "One string between two points gives one note.",
+      "from": 0,
+      "to": 0.3,
+      "turn": 0,
+      "form": "one-string",
+      "look": "One string swings in a single arc and dies away.",
+      "trigger": {
+       "say": "A string is plucked.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One string that blurs"
+      ],
+      "physics": [
+       {
+        "law": "standing-wave",
+        "say": "The note is the speed of the wave over twice the length.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Pluck it",
+      "place": {
+       "size": 0.9,
+       "complexity": 0.3,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "few-strings",
+      "name": "A few strings",
+      "say": "Strings of different lengths and tightness give a few notes that sound well together.",
+      "from": 0.3,
+      "to": 0.65,
+      "turn": 0.1,
+      "form": "few-strings",
+      "look": "Three or four strings blur at different speeds.",
+      "trigger": {
+       "say": "More strings are tied to the bar.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Several strings"
+      ],
+      "physics": [
+       {
+        "law": "standing-wave",
+        "say": "Notes whose rates are as two to one or three to two sound close.",
+        "how": "exact",
+        "numbers": {
+         "octave_ratio": 2,
+         "fifth_ratio": 1.5
+        }
+       }
+      ],
+      "hand": "Tune one against another",
+      "place": {
+       "size": 0.9,
+       "complexity": 0.5,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "scale",
+      "name": "A scale",
+      "say": "With enough strings the player has a whole scale at hand.",
+      "from": 0.65,
+      "to": 1,
+      "turn": 0.15,
+      "form": "full-lyre",
+      "look": "Eleven strings ripple in turn, and the box hums with them.",
+      "trigger": {
+       "say": "The gaps are filled in, string by string.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A full fan of strings"
+      ],
+      "physics": [
+       {
+        "law": "standing-wave",
+        "say": "Fifths laid on fifths and brought back by octaves fill in a scale.",
+        "how": "exact",
+        "numbers": {
+         "fifth_ratio": 1.5,
+         "octave_ratio": 2,
+         "strings_found": 11
+        }
+       },
+       {
+        "law": "resonance",
+        "say": "The box answers some notes more than others.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Run a finger across them",
+      "place": {
+       "size": 0.975,
+       "complexity": 0.7,
+       "region": "arts"
+      },
+      "source": [
+       "british-museum-lyre"
+      ],
+      "sure": "modelled",
+      "dispute": "Tuning by fifths is written of on later clay tablets. That this lyre was tuned so is a guess."
+     }
+    ]
+   }
+  },
+  "violin": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "string",
+     "name": "A string",
+     "say": "A string on its own is almost silent.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0,
+     "form": "bare-string",
+     "look": "A tight string moves in a saw tooth under the bow. One corner runs round and round it.",
+     "trigger": {
+      "say": "A bow is drawn across it.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One string",
+      "A corner that runs along it"
+     ],
+     "physics": [
+      {
+       "law": "stick-slip",
+       "say": "The bow holds the string, and then it slips, once for each turn of the corner.",
+       "how": "step"
+      },
+      {
+       "law": "standing-wave",
+       "say": "The rate depends on length, tension and weight.",
+       "how": "exact",
+       "numbers": {
+        "a_string_hz": 440
+       }
+      }
+     ],
+     "hand": "Draw the bow",
+     "place": {
+      "size": 0.33,
+      "complexity": 0.3,
+      "region": "arts"
+     },
+     "source": [
+      "unsw-violin"
+     ],
+     "sure": "guess",
+     "dispute": "The pitch of 440 is the modern standard and was not used in 1550."
+    },
+    {
+     "id": "four-strings",
+     "name": "Four strings in fifths",
+     "say": "Four strings, each a fifth above the last, cover all the notes.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.1,
+     "form": "four-strings",
+     "look": "Four strings of different thickness stand side by side over an arched bridge.",
+     "trigger": {
+      "say": "Three more strings are added.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Four strings",
+      "An arched bridge"
+     ],
+     "physics": [
+      {
+       "law": "standing-wave",
+       "say": "Each string is three to two with its neighbour.",
+       "how": "exact",
+       "numbers": {
+        "fifth_ratio": 1.5,
+        "g_string_hz": 195.6,
+        "d_string_hz": 293.3,
+        "a_string_hz": 440,
+        "e_string_hz": 660
+       }
+      }
+     ],
+     "hand": "Stop a string with a finger",
+     "place": {
+      "size": 0.33,
+      "complexity": 0.4,
+      "region": "arts"
+     },
+     "source": [
+      "met-violins"
+     ],
+     "sure": "measured",
+     "dispute": "The tuning in fifths came from the rebec. The rates are worked out from 440 and the ratio."
+    },
+    {
+     "id": "body",
+     "name": "A body to sing with",
+     "say": "The bridge rocks and shakes a thin wooden box, and the box moves the air.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.15,
+     "form": "violin-body",
+     "look": "The bridge rocks from foot to foot. The front plate swells and sinks, and air goes in and out of the two holes.",
+     "trigger": {
+      "say": "The strings are set on a hollow box.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "The waisted body",
+      "Two curved holes"
+     ],
+     "physics": [
+      {
+       "law": "resonance",
+       "say": "The box and the air in it answer best at a few rates of their own.",
+       "how": "bake"
+      },
+      {
+       "law": "elastic",
+       "say": "Thin arched plates bend and spring back.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Press the plates",
+     "place": {
+      "size": 0.6,
+      "complexity": 0.55,
+      "region": "arts"
+     },
+     "source": [
+      "met-violins",
+      "unsw-violin"
+     ],
+     "sure": "modelled",
+     "dispute": "The waist gives room for the bow. The page on how it works was seen only in search results."
+    },
+    {
+     "id": "played",
+     "name": "Played",
+     "say": "A player shapes every note with the bow and the fingers.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.15,
+     "form": "played-violin",
+     "look": "The bow travels and the fingers rock. Two strings sound together.",
+     "trigger": {
+      "say": "A player takes it up.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "The bow across the strings"
+     ],
+     "physics": [
+      {
+       "law": "stick-slip",
+       "say": "Speed, pressure and place of the bow decide between a clear note and a scrape.",
+       "how": "step"
+      },
+      {
+       "law": "resonance",
+       "say": "The shake of a finger moves the note in and out of what the box likes best.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Bow two strings at once",
+     "place": {
+      "size": 0.6,
+      "complexity": 0.6,
+      "region": "arts"
+     },
+     "source": [
+      "met-violins"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "fiddle",
+      "name": "Out of the fiddles",
+      "say": "Makers in northern Italy join parts of three older instruments into one with four strings.",
+      "from": 476,
+      "to": 420,
+      "turn": 50,
+      "form": "early-violin",
+      "look": "A small, waisted fiddle with a short neck plays for singers and dancers.",
+      "trigger": {
+       "say": "Louder dance music is wanted.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A small waisted body",
+       "Four strings"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "The strings are from one older instrument and the body from two others.",
+        "how": "bake"
+       },
+       {
+        "law": "resonance",
+        "say": "A larger body is louder.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Hear it with a rebec",
+      "place": {
+       "size": 0.6,
+       "complexity": 0.6,
+       "region": "arts"
+      },
+      "source": [
+       "met-violins"
+      ],
+      "sure": "measured",
+      "dispute": "About 1550, and called probable by the museum. Bowed strings are much older in Asia and in the Arab world."
+     },
+     {
+      "id": "ensemble",
+      "name": "Into the orchestra",
+      "say": "Composers bring the violin in with other instruments, and it takes the place of the viols.",
+      "from": 420,
+      "to": 220,
+      "turn": 50,
+      "form": "baroque-violin",
+      "look": "Rows of violins with outcurved bows move together.",
+      "trigger": {
+       "say": "Monteverdi and others write for it in the seventeenth century.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Many bows moving together"
+      ],
+      "physics": [
+       {
+        "law": "standing-wave",
+        "say": "Many strings slightly out of step sound warm and wide.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Add another player",
+      "place": {
+       "size": 0.6,
+       "complexity": 0.6,
+       "region": "arts"
+      },
+      "source": [
+       "met-violins"
+      ],
+      "sure": "measured",
+      "dispute": "The museum says the seventeenth century. The year is our choice."
+     },
+     {
+      "id": "concert",
+      "name": "Built for large halls",
+      "say": "The neck is made longer and the strings tighter, so that one violin can fill a hall.",
+      "from": 220,
+      "to": 0,
+      "turn": 40,
+      "form": "modern-violin",
+      "look": "The same body with a longer, tilted neck and a bow that curves inward.",
+      "trigger": {
+       "say": "Concerts move to large halls.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A longer neck",
+       "A bow that curves inward"
+      ],
+      "physics": [
+       {
+        "law": "standing-wave",
+        "say": "The note rises with the root of the tension, so a tighter string can be heavier and louder.",
+        "how": "exact"
+       },
+       {
+        "law": "statics",
+        "say": "Tighter strings press harder on the bridge, so a stronger bar is fitted inside.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Tighten the string",
+      "place": {
+       "size": 0.6,
+       "complexity": 0.6,
+       "region": "arts"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": "This date is from general knowledge. No source for it was opened."
+     }
+    ]
+   }
+  },
+  "tokens": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "plain",
+     "name": "One token for one thing",
+     "say": "People keep count with small clay shapes, one for each measure of grain or each animal.",
+     "from": 9525,
+     "to": 5525,
+     "turn": 500,
+     "form": "plain-tokens",
+     "look": "A handful of small cones, balls, discs and cylinders in plain clay. One is moved each time a sheep goes by.",
+     "trigger": {
+      "say": "Farmers have stores and herds to keep count of.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A small pile of simple shapes"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "One token goes down for one thing, so no number word is needed.",
+       "how": "step",
+       "numbers": {
+        "shapes": 12
+       }
+      }
+     ],
+     "hand": "Match tokens to sheep",
+     "place": {
+      "size": 0.02,
+      "complexity": 0.4,
+      "region": "mathematics"
+     },
+     "source": [
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "modelled",
+     "dispute": "That these small objects were all counters is the view of one scholar, and others think that many had other uses."
+    },
+    {
+     "id": "complex",
+     "name": "Many shapes",
+     "say": "Towns need to count many more kinds of goods, and the shapes multiply.",
+     "from": 5525,
+     "to": 5325,
+     "turn": 200,
+     "form": "complex-tokens",
+     "look": "Little jars, animals, loaves and garments, some with lines cut into them.",
+     "trigger": {
+      "say": "Workshops in the first cities make many kinds of goods.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Many different small shapes"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Each kind of thing has a shape of its own.",
+       "how": "step",
+       "numbers": {
+        "shapes": 350
+       }
+      }
+     ],
+     "hand": "Sort them by kind",
+     "place": {
+      "size": 0.02,
+      "complexity": 0.5,
+      "region": "mathematics"
+     },
+     "source": [
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "modelled",
+     "dispute": "The link between shape and goods is argued over for many of them."
+    },
+    {
+     "id": "sealed",
+     "name": "Sealed in a ball",
+     "say": "Tokens for a debt are shut in a hollow clay ball, and their shapes are pressed on the outside first.",
+     "from": 5325,
+     "to": 5225,
+     "turn": 50,
+     "form": "envelope",
+     "look": "A clay ball the size of a fist closes round the tokens. Marks on its skin show what is inside.",
+     "trigger": {
+      "say": "Someone wants to be sure that a debt is not changed.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A ball with marks on it",
+      "Tokens hidden inside"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The marks outside must match the tokens inside.",
+       "how": "step"
+      }
+     ],
+     "hand": "Break it open and check",
+     "place": {
+      "size": 0.07,
+      "complexity": 0.55,
+      "region": "mathematics"
+     },
+     "source": [
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "pressed",
+     "name": "Only the marks",
+     "say": "The marks alone are enough, so the ball becomes a flat tablet.",
+     "from": 5225,
+     "to": 5125,
+     "turn": 50,
+     "form": "impressed-tablet",
+     "look": "The ball flattens into a small slab with round and wedge shaped dents.",
+     "trigger": {
+      "say": "Accountants see that the tokens inside are not needed.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Dents in rows"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A dent stands for the token that made it.",
+       "how": "step"
+      }
+     ],
+     "hand": "Press a token into clay",
+     "place": {
+      "size": 0.05,
+      "complexity": 0.6,
+      "region": "mathematics"
+     },
+     "source": [
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "measured",
+     "dispute": "That tokens led to writing is widely told and also disputed. They may have been one source among several."
+    },
+    {
+     "id": "numbers",
+     "name": "Signs for numbers",
+     "say": "A sign for ten and a sign for one can be used with any kind of thing.",
+     "from": 5125,
+     "to": 0,
+     "turn": 100,
+     "form": "number-signs",
+     "look": "Three round marks and three wedges stand beside one drawn jar. The number and the thing have come apart.",
+     "trigger": {
+      "say": "A scribe draws the thing once and writes how many.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Marks for how many, a drawing for what"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Round marks are tens and wedges are ones, and they are added up.",
+       "how": "step",
+       "numbers": {
+        "sign_ten": 10,
+        "sign_one": 1,
+        "example_total": 33
+       }
+      }
+     ],
+     "hand": "Write a number of sheep",
+     "place": {
+      "size": 0.05,
+      "complexity": 0.6,
+      "region": "mathematics"
+     },
+     "source": [
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "measured",
+     "dispute": "The tablet read here is from Godin Tepe in Iran and records 33 measures of oil. Tokens went on being used in places for a long time."
+    }
+   ]
+  },
+  "dolmen": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "closed",
+     "name": "A closed stone box",
+     "say": "People in north-west France set slabs on edge and lay a great stone on top.",
+     "from": 6525,
+     "to": 6350,
+     "turn": 150,
+     "form": "closed-dolmen",
+     "look": "Three or four upright slabs, and one heavy stone that is levered and dragged up a ramp until it settles.",
+     "trigger": {
+      "say": "Long mounds of earth for the dead come first, and then stone.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "One great stone on uprights"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "The top stone stays because its weight falls inside its supports.",
+       "how": "exact"
+      },
+      {
+       "law": "by-hand",
+       "say": "Ramp, levers, ropes and many people.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Lever up the capstone",
+     "place": {
+      "size": 3,
+      "complexity": 0.6,
+      "region": "history"
+     },
+     "source": [
+      "schulz-paulsson-2019"
+     ],
+     "sure": "measured",
+     "dispute": "The first ones fall between 4794 and 3986 BC. The model places them in the second half of the fifth millennium. How the stones were raised is worked out and not recorded."
+    },
+    {
+     "id": "passage",
+     "name": "A way in",
+     "say": "A passage is added, so that the dead can be visited again and again.",
+     "from": 6350,
+     "to": 5900,
+     "turn": 250,
+     "form": "passage-grave",
+     "look": "A low stone passage leads into a round chamber under a wide mound of earth and stones.",
+     "trigger": {
+      "say": "Graves are built to be opened again.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A dark doorway in a green mound"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "Each ring of stones leans in over the one below until they meet.",
+       "how": "exact"
+      },
+      {
+       "law": "by-hand",
+       "say": "Stone first and then the mound.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Crawl in with a light",
+     "place": {
+      "size": 20,
+      "complexity": 0.7,
+      "region": "history"
+     },
+     "source": [
+      "schulz-paulsson-2019"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest well dated one is at about 4371 to 4263 BC in western France."
+    },
+    {
+     "id": "spread",
+     "name": "Along the coasts",
+     "say": "The building of stone tombs spreads by sea along the coasts of Europe.",
+     "from": 5900,
+     "to": 3000,
+     "turn": 600,
+     "form": "mound-grave",
+     "look": "Mounds rise one after another along the coasts of Iberia, Ireland, Britain and Scandinavia.",
+     "trigger": {
+      "say": "Seafarers carry the idea.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Mounds along a shore"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "The idea passes from one coast to the next by boat.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Follow the coast",
+     "place": {
+      "size": 20,
+      "complexity": 0.7,
+      "region": "history"
+     },
+     "source": [
+      "schulz-paulsson-2019"
+     ],
+     "sure": "modelled",
+     "dispute": "That it began in one place and spread by sea is the reading of one large study. An older view has it begin in several places."
+    },
+    {
+     "id": "other-lands",
+     "name": "Other lands, other tombs",
+     "say": "Long afterwards people in Korea and elsewhere raise great stones over their own dead.",
+     "from": 3000,
+     "to": 1500,
+     "turn": 500,
+     "form": "table-dolmen",
+     "look": "A wide flat stone lies on low blocks in a field with hundreds of others.",
+     "trigger": {
+      "say": "Farming villages in Korea begin to bury some of their dead under great stones.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A wide flat stone on low legs"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "A low, wide form is hard to tip over.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Try to tip it",
+     "place": {
+      "size": 5,
+      "complexity": 0.65,
+      "region": "history"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "No link with the older European tombs is known. This date is from general knowledge. No source for it was opened."
+    },
+    {
+     "id": "bare",
+     "name": "Laid bare",
+     "say": "Rain and ploughs take the earth away and leave the stones standing.",
+     "from": 1500,
+     "to": 0,
+     "turn": 1500,
+     "form": "bare-dolmen",
+     "look": "The green mound sinks year by year until the slabs stand in the open with lichen on them.",
+     "trigger": {
+      "say": "Nobody looks after the mound any longer.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Bare stones in a field"
+     ],
+     "physics": [
+      {
+       "law": "erosion",
+       "say": "The mound creeps downhill and washes away.",
+       "how": "bake"
+      },
+      {
+       "law": "statics",
+       "say": "The stones stand without it.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Wash the earth away",
+     "place": {
+      "size": 3,
+      "complexity": 0.6,
+      "region": "history"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "It went on for thousands of years and not from one date. Some tombs may never have been covered to the top."
+    }
+   ]
+  },
+  "boat": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "log",
+     "name": "A hollow log",
+     "say": "Someone burns and scrapes out a log and sits in it.",
+     "from": 10000,
+     "to": 8000,
+     "turn": 1000,
+     "form": "log-boat",
+     "look": "A pine log smoulders along its top and is scraped hollow. It rolls a little on the water, and one person paddles.",
+     "trigger": {
+      "say": "The ice has gone and forests stand by the rivers.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A low, hollow log",
+      "One paddler"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "It sinks until the water it pushes aside weighs as much as it does.",
+       "how": "exact"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "Each stroke leaves a small whirl behind.",
+       "how": "step"
+      }
+     ],
+     "hand": "Load it until it sinks",
+     "place": {
+      "size": 3,
+      "complexity": 0.5,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-dugout",
+      "wikipedia-pesse"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest is the Pesse canoe from the Netherlands, 8040 to 7510 BC. Boats must be far older, because people had reached Australia tens of thousands of years before."
+    },
+    {
+     "id": "many-rivers",
+     "name": "On many rivers",
+     "say": "People in Nigeria and in China paddle log boats of their own.",
+     "from": 8000,
+     "to": 7000,
+     "turn": 1000,
+     "form": "long-dugout",
+     "look": "A longer, thinner hull with pointed ends. Several paddles move together.",
+     "trigger": {
+      "say": "People settle by lakes and rivers.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A long, thin hull"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "A longer hull carries more before it sinks as deep.",
+       "how": "exact"
+      },
+      {
+       "law": "statics",
+       "say": "It tips over once its weight is outside the lift of the water.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Lean over the side",
+     "place": {
+      "size": 8,
+      "complexity": 0.55,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-dugout",
+      "os-sahel"
+     ],
+     "sure": "measured",
+     "dispute": "The Dufuna canoe in Nigeria and the Kuahuqiao canoe in China are each called about 8,000 years old. Fishers on the Niger used such boats for thousands of years after. The source gives no lengths, so the size is a guess."
+    },
+    {
+     "id": "reed",
+     "name": "Bundles of reeds and a sail",
+     "say": "Boats of tied reeds carry goods, and some of them have a sail.",
+     "from": 7000,
+     "to": 4500,
+     "turn": 1000,
+     "form": "reed-boat",
+     "look": "Bundles of reeds are bound tight and turned up at both ends. A small square sail fills.",
+     "trigger": {
+      "say": "People by the Persian Gulf and the great rivers have reeds and little timber.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Upturned ends",
+      "A small sail"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "Reeds hold air, so the boat floats even when it leaks.",
+       "how": "exact"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "The sail pushes because it slows the wind.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Raise the sail",
+     "place": {
+      "size": 7,
+      "complexity": 0.6,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-maritime"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest picture of a reed boat with a sail is from the fifth millennium BC. The size is a guess."
+    },
+    {
+     "id": "planks",
+     "name": "Planks",
+     "say": "Boards tied or pegged together make a boat wider than any tree.",
+     "from": 4500,
+     "to": 3525,
+     "turn": 800,
+     "form": "plank-boat",
+     "look": "Boards curve up from a flat floor and are laced with rope. A steersman stands at the back with a long oar.",
+     "trigger": {
+      "say": "Metal tools cut long boards.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Boards with stitches",
+      "Wider than a log"
+     ],
+     "physics": [
+      {
+       "law": "elastic",
+       "say": "Boards are bent and pull against their ropes.",
+       "how": "exact"
+      },
+      {
+       "law": "buoyancy",
+       "say": "Wet boards swell and close the gaps.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pull the ropes tight",
+     "place": {
+      "size": 12,
+      "complexity": 0.7,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-khufu",
+      "wikipedia-dugout"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is that of the great Egyptian ship of about 2500 BC, which was made in this way. Plain river boats of planks were surely older. The oldest from Britain are about a thousand years younger."
+    },
+    {
+     "id": "outrigger",
+     "name": "Out to the islands",
+     "say": "Sailors with a float set out to one side, or with two hulls, reach islands that nobody has seen.",
+     "from": 3525,
+     "to": 110,
+     "turn": 700,
+     "form": "outrigger-canoe",
+     "look": "A slim hull with a float held out on poles and a sail like a claw, and later two hulls side by side. It lifts over ocean swell under many stars.",
+     "trigger": {
+      "say": "People from Luzon cross open ocean to the Marianas.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A float set out to one side",
+      "A claw shaped sail"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "The float is a long lever against tipping over.",
+       "how": "exact"
+      },
+      {
+       "law": "water-wave",
+       "say": "Swell bends round islands, and sailors feel it.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Steer by a star",
+     "place": {
+      "size": 12,
+      "complexity": 0.75,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-maritime",
+      "wikipedia-dugout",
+      "wilmshurst-2011"
+     ],
+     "sure": "modelled",
+     "dispute": "The crossing to the Marianas is put at about 1500 BC, and Samoa at about 800 or 900 BC. The last leg, to Hawaii, Rapa Nui and New Zealand, came between about AD 1200 and 1290 by the shortest count, and some scholars put it earlier. No hull of the first age has been found, so the form is taken from later canoes."
+    },
+    {
+     "id": "motor",
+     "name": "An engine on the back",
+     "say": "A small engine pushes the same old shapes along rivers all over the world.",
+     "from": 110,
+     "to": 0,
+     "turn": 60,
+     "form": "motor-canoe",
+     "look": "A long wooden or plastic hull with a small motor leaves a wide, folding wake.",
+     "trigger": {
+      "say": "Small petrol engines become cheap.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A wake in the shape of a V"
+     ],
+     "physics": [
+      {
+       "law": "water-wave",
+       "say": "The wake keeps the same angle at any slow speed.",
+       "how": "exact",
+       "numbers": {
+        "half_angle_deg": 19.47
+       }
+      },
+      {
+       "law": "buoyancy",
+       "say": "It floats by the same rule as the log.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open the throttle",
+     "place": {
+      "size": 8,
+      "complexity": 0.7,
+      "region": "economics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "Log boats are still made and paddled in many lands. This date is from general knowledge. No source for it was opened."
+    }
+   ]
+  },
+  "ship": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "royal",
+     "name": "A king's ship",
+     "say": "A cedar ship over forty metres long is built for the king of Egypt.",
+     "from": 4525,
+     "to": 3300,
+     "turn": 1,
+     "form": "cedar-ship",
+     "look": "A long, slim hull of cedar with high curved ends. It is tied together with grass rope and has no keel.",
+     "trigger": {
+      "say": "It is built for Khufu and sealed in a pit by his pyramid.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "High curved ends",
+      "A long, slim hull"
+     ],
+     "physics": [
+      {
+       "law": "elastic",
+       "say": "The hull is held in shape by rope that pulls it together.",
+       "how": "exact"
+      },
+      {
+       "law": "buoyancy",
+       "say": "It floats high because it is wide and light.",
+       "how": "exact",
+       "numbers": {
+        "length_m": 43.4,
+        "width_m": 5.9
+       }
+      }
+     ],
+     "hand": "Tie the planks",
+     "place": {
+      "size": 43.4,
+      "complexity": 0.65,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-khufu"
+     ],
+     "sure": "measured",
+     "dispute": "It has no rigging and little room to row, so it may have been towed or never used. It is a ship of a king and not of a trader."
+    },
+    {
+     "id": "sail",
+     "name": "Sails and jars",
+     "say": "Trading ships carry copper, tin, glass and jars from shore to shore.",
+     "from": 3300,
+     "to": 1876,
+     "turn": 800,
+     "form": "sailing-trader",
+     "look": "A round, deep hull under a square sail, with copper bars laid in rows and jars above them. It heels, and the sail is let out.",
+     "trigger": {
+      "say": "Cities want metal and timber that they do not have.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "One broad sail",
+      "Jars in the hold"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "The wind pushes the sail and the hull resists going sideways, so it goes forward.",
+       "how": "exact"
+      },
+      {
+       "law": "statics",
+       "say": "Heavy cargo low down keeps it upright.",
+       "how": "exact"
+      },
+      {
+       "law": "buoyancy",
+       "say": "It rides lower with each jar.",
+       "how": "exact",
+       "numbers": {
+        "length_m": 15,
+        "width_m": 5,
+        "cargo_t": 20,
+        "copper_t": 10
+       }
+      }
+     ],
+     "hand": "Load it and set a course",
+     "place": {
+      "size": 15,
+      "complexity": 0.7,
+      "region": "economics"
+     },
+     "source": [
+      "worldhistory-uluburun",
+      "wikipedia-maritime"
+     ],
+     "sure": "modelled",
+     "dispute": "The ship is the wreck at Uluburun in Turkey, from 1330 to 1300 BC. It was about 15 metres long, as worked out from what was left. No sail was found, and we take it from pictures of the time. Ships with one or two sails also crossed the Red Sea and the Indian Ocean, at other dates."
+    },
+    {
+     "id": "junk",
+     "name": "Large ships of the monsoon",
+     "say": "Large ships cross the Indian Ocean and the seas of China with the wind that turns each half year.",
+     "from": 1876,
+     "to": 534,
+     "turn": 600,
+     "form": "monsoon-ship",
+     "look": "Several masts with ribbed sails like fans. Beside them go dhows from Arabia and Africa, sewn with cord, under one slanted sail. The wind blows one way for half the year and then back.",
+     "trigger": {
+      "say": "Large ships from south-east Asia trade with both China and India.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Several ribbed sails",
+      "A deep hull"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "Ribs hold the sail flat, so it can sail closer to the wind.",
+       "how": "exact"
+      },
+      {
+       "law": "convection",
+       "say": "Land heats faster than sea, so the wind changes with the season.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Wait for the wind to turn",
+     "place": {
+      "size": 50,
+      "complexity": 0.75,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-maritime",
+      "os-east-west"
+     ],
+     "sure": "modelled",
+     "dispute": "The source dates the large ships at AD 150, the ribbed sail in China to the twelfth century and Zheng He's voyages from 1405. The size is a guess, and sizes in old texts are disputed."
+    },
+    {
+     "id": "ocean",
+     "name": "Across every ocean",
+     "say": "Ships with three masts carry silver, sugar and people taken as slaves across the oceans.",
+     "from": 534,
+     "to": 207,
+     "turn": 60,
+     "form": "three-master",
+     "look": "Three masts of square and slanted sails above a deep, tarred hull. It is out of sight of land for weeks.",
+     "trigger": {
+      "say": "Ships from Spain cross the Atlantic in 1492.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Three masts full of sail",
+      "No land in sight"
+     ],
+     "physics": [
+      {
+       "law": "fluid-flow",
+       "say": "Square sails run with the wind, and slanted ones work across it.",
+       "how": "exact"
+      },
+      {
+       "law": "water-wave",
+       "say": "Long swells pass under the hull.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Trim the sails",
+     "place": {
+      "size": 30,
+      "complexity": 0.78,
+      "region": "economics"
+     },
+     "source": [
+      "os-crossing",
+      "os-slave-trade"
+     ],
+     "sure": "measured",
+     "dispute": "Ships with three masts and two kinds of sail are from the source, and so are the twelve million people carried from Africa as slaves. The size is from general knowledge. The people of the Pacific had crossed wider water in canoes long before."
+    },
+    {
+     "id": "steam",
+     "name": "Steam and iron",
+     "say": "A coal fire turns a screw, and ships no longer wait for the wind.",
+     "from": 207,
+     "to": 75,
+     "turn": 60,
+     "form": "steamship",
+     "look": "Smoke trails from a funnel above an iron hull. The masts grow shorter and then go.",
+     "trigger": {
+      "say": "A ship crosses the Atlantic partly by steam in 1819.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A funnel and smoke",
+      "An iron hull"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "Iron floats as long as the hull holds enough air.",
+       "how": "exact"
+      },
+      {
+       "law": "phase-change",
+       "say": "Water becomes steam and pushes a piston.",
+       "how": "exact"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "A screw throws water back and the ship goes forward.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Stoke the fire",
+     "place": {
+      "size": 98,
+      "complexity": 0.8,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-maritime",
+      "os-us-steam"
+     ],
+     "sure": "measured",
+     "dispute": "It took most of the century. Fulton's paddle steamer ran from New York to Albany in 1807, the first iron steamer crossed the Atlantic in 1845, and steam on the long run to China paid only from 1866. The length is from general knowledge."
+    },
+    {
+     "id": "container",
+     "name": "Boxes",
+     "say": "Every kind of cargo goes into the same steel box, and ships grow as long as a street.",
+     "from": 75,
+     "to": 0,
+     "turn": 40,
+     "form": "container-ship",
+     "look": "A long, low hull stacked with coloured boxes, with a small white bridge. Cranes lift one box after another.",
+     "trigger": {
+      "say": "The first ships built for containers begin work in 1951.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Stacks of coloured boxes"
+     ],
+     "physics": [
+      {
+       "law": "buoyancy",
+       "say": "Each box pushes the hull a little deeper.",
+       "how": "exact"
+      },
+      {
+       "law": "statics",
+       "say": "Boxes are placed so that the ship stays level.",
+       "how": "exact"
+      },
+      {
+       "law": "water-wave",
+       "say": "A longer ship can go faster before it has to climb its own wave.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Stack it without tipping it",
+     "place": {
+      "size": 400,
+      "complexity": 0.8,
+      "region": "economics"
+     },
+     "source": [
+      "wikipedia-maritime"
+     ],
+     "sure": "measured",
+     "dispute": "The well known first voyage of a converted tanker with containers was in 1956. The length is for the largest today and is from general knowledge."
+    }
+   ]
+  },
+  "town": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "roofs",
+     "name": "Houses with no streets",
+     "say": "Farmers build mud houses wall to wall and walk about on the roofs.",
+     "from": 9525,
+     "to": 8725,
+     "turn": 500,
+     "form": "roof-town",
+     "look": "A honeycomb of flat roofs with ladders sticking out of holes. Smoke rises from the same holes.",
+     "trigger": {
+      "say": "People who farm stay in one place.",
+      "kind": "event",
+      "of": "life/farming"
+     },
+     "matters": [
+      "Flat roofs with ladders",
+      "No streets"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Each new house leans on the last one.",
+       "how": "bake"
+      },
+      {
+       "law": "settlement-growth",
+       "say": "The town grows by filling in its own edge.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Climb down a ladder",
+     "place": {
+      "size": 150,
+      "complexity": 0.8,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-catalhoyuk",
+      "os-neolithic"
+     ],
+     "sure": "measured",
+     "dispute": "This is Çatalhöyük in Turkey, from about 7500 BC. Jericho and others were there before it, and many towns had lanes."
+    },
+    {
+     "id": "full",
+     "name": "The town at its fullest",
+     "say": "Several hundred people live here, bury their dead under the floor and paint their walls.",
+     "from": 8725,
+     "to": 7625,
+     "turn": 300,
+     "form": "packed-town",
+     "look": "Roofs at many heights, with ovens and people on top. A cut through a house shows a white room, a hearth and a platform.",
+     "trigger": {
+      "say": "The town reaches its middle years, about 6700 BC.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Packed roofs at many heights",
+      "People on top"
+     ],
+     "physics": [
+      {
+       "law": "layering",
+       "say": "Each house is filled with its own rubble and built again higher up.",
+       "how": "exact",
+       "numbers": {
+        "mound_height_m": 20,
+        "years": 1900,
+        "mean_rise_mm_per_year": 10.5,
+        "levels": 18
+       }
+      },
+      {
+       "law": "settlement-growth",
+       "say": "More houses mean less open ground.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Lift off a roof",
+     "place": {
+      "size": 400,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-catalhoyuk"
+     ],
+     "sure": "modelled",
+     "dispute": "Older guesses gave 5,000 to 7,000 people. Newer work gives 600 to 800 in an average year."
+    },
+    {
+     "id": "lanes",
+     "name": "Lanes, ditches and gates",
+     "say": "Later towns leave lanes between the houses and gather round a wall, a ditch or a mound.",
+     "from": 7625,
+     "to": 5000,
+     "turn": 1500,
+     "form": "walled-village",
+     "look": "Houses stand apart round an open space. A ditch or a wall draws a ring with one gate in it, and in Peru the houses gather round a sunken circle and a mound.",
+     "trigger": {
+      "say": "Çatalhöyük is left, and other towns are laid out in other ways.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A ring with a gate",
+      "Open space in the middle"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "The ring is dug or built by many people at once.",
+       "how": "bake"
+      },
+      {
+       "law": "geometry",
+       "say": "A ring holds the most ground for the least wall.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Close the gate",
+     "place": {
+      "size": 300,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-catalhoyuk",
+      "os-neolithic",
+      "unesco-caral"
+     ],
+     "sure": "modelled",
+     "dispute": "The end of Çatalhöyük, about 5600 BC or a little before, is sourced. So is a ditch round the early village of Bashidang in China, which is older than this phase. The towns of Caral in Peru, from 3000 BC, had no known walls. The dates of the phase are ours."
+    },
+    {
+     "id": "market-town",
+     "name": "Towns between cities",
+     "say": "Towns with a market, a shrine and a wall stand a day or so apart on every settled land.",
+     "from": 5000,
+     "to": 200,
+     "turn": 1500,
+     "form": "market-town",
+     "look": "Roofs crowd inside a wall round a square. Roads run out through the gates to fields and to the next town. On the coast of East Africa the houses are of coral and the road is the sea.",
+     "trigger": {
+      "say": "Cities grow, and towns grow up round them.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A wall and a square",
+      "Roads through the gates"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Each town serves the fields that people can walk from in a day.",
+       "how": "bake"
+      },
+      {
+       "law": "supply-demand",
+       "say": "Goods come in where they fetch most.",
+       "how": "step"
+      }
+     ],
+     "hand": "Hold a market day",
+     "place": {
+      "size": 800,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [
+      "stephens-2019",
+      "os-east-west"
+     ],
+     "sure": "guess",
+     "dispute": "The dates differ widely. The data has cities in 20 of 146 regions by about 4,000 years ago and counts no towns. The Swahili towns grew from about the seventh century. The form is a common one and not one real place."
+    },
+    {
+     "id": "open-town",
+     "name": "The walls come down",
+     "say": "Railways and guns make town walls useless, and houses spread along the roads.",
+     "from": 200,
+     "to": 0,
+     "turn": 80,
+     "form": "railway-town",
+     "look": "The ring of wall becomes a road or a park. A station, chimneys and rows of new houses stand outside it.",
+     "trigger": {
+      "say": "A railway reaches the town.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Streets that run past the old ring",
+      "A station"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Houses follow the ways that people travel.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Lay a line to the next town",
+     "place": {
+      "size": 1500,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "This date is from general knowledge. No source for it was opened."
+    }
+   ]
+  },
+  "city": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "core",
+     "name": "A temple and a crowd",
+     "say": "Villages by the Euphrates grow together round a temple and become Uruk.",
+     "from": 6000,
+     "to": 5225,
+     "turn": 700,
+     "form": "temple-core",
+     "look": "Mud brick houses thicken round a high white platform. Reed boats come up the canals.",
+     "trigger": {
+      "say": "Uruk grows into one of the first cities.",
+      "kind": "event",
+      "of": "life/first-cities"
+     },
+     "matters": [
+      "A high temple",
+      "Houses crowding round it"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "The place draws in people faster than they are born there.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_cities_6076_years_ago": 5
+       }
+      }
+     ],
+     "hand": "Dig a canal",
+     "place": {
+      "size": 1000,
+      "complexity": 0.93,
+      "region": "society"
+     },
+     "source": [
+      "stephens-2019",
+      "life-moments",
+      "met-writing"
+     ],
+     "sure": "measured",
+     "dispute": "There were large settlements at about this time in Ukraine and in Syria too. Whether to call them cities is argued over."
+    },
+    {
+     "id": "first-city",
+     "name": "The first great city",
+     "say": "Uruk covers 250 hectares and needs clerks to keep count of it.",
+     "from": 5225,
+     "to": 4625,
+     "turn": 300,
+     "form": "uruk",
+     "look": "A dense brown city with canals, workshops and two temple quarters. Lines of people carry grain to the stores.",
+     "trigger": {
+      "say": "Writing and officials appear at Uruk.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A dense plan round great temples",
+      "Canals"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Output rises a little faster than the number of people.",
+       "how": "bake",
+       "numbers": {
+        "area_ha": 250,
+        "width_if_round_m": 1784
+       }
+      },
+      {
+       "law": "crowd",
+       "say": "People keep to the lanes and slow down where they meet.",
+       "how": "step"
+      }
+     ],
+     "hand": "Follow a load of grain",
+     "place": {
+      "size": 1800,
+      "complexity": 0.97,
+      "region": "society"
+     },
+     "source": [
+      "met-writing"
+     ],
+     "sure": "measured",
+     "dispute": "The area is for the end of the fourth millennium BC. The Metropolitan Museum calls it the first city in world history, and others would not."
+    },
+    {
+     "id": "grid",
+     "name": "Streets laid straight",
+     "say": "In the Indus valley, China and Peru cities are laid out to a plan.",
+     "from": 4625,
+     "to": 2225,
+     "turn": 300,
+     "form": "grid-city",
+     "look": "At Mohenjo-daro brick streets cross at right angles, with covered drains beside them. At Caral in Peru great stepped mounds stand round sunken circles.",
+     "trigger": {
+      "say": "Cities rise on other rivers, on their own.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Straight streets that cross",
+      "Brick drains"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "A plan is made before the houses.",
+       "how": "bake"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "Drains fall gently so that water runs away.",
+       "how": "exact"
+      },
+      {
+       "law": "settlement-growth",
+       "say": "Blocks fill in along the grid.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_cities_4076_years_ago": 20
+       }
+      }
+     ],
+     "hand": "Pour water into a drain",
+     "place": {
+      "size": 2000,
+      "complexity": 0.97,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-history-of-cities",
+      "stephens-2019",
+      "os-indus",
+      "unesco-caral"
+     ],
+     "sure": "measured",
+     "dispute": "Mohenjo-daro dates from about 2600 BC, and 50,000 people is an estimate. The drains are described in the source, and the straight streets are from general knowledge. Caral in Peru, from 3000 to 1800 BC, is as old and had no known wall. Whether it was a city or a holy place is argued over."
+    },
+    {
+     "id": "capital",
+     "name": "Great capitals",
+     "say": "Great capitals hold a hundred thousand people and more, with avenues, markets and walls.",
+     "from": 2225,
+     "to": 226,
+     "turn": 500,
+     "form": "imperial-city",
+     "look": "A broad avenue runs between pyramids at Teotihuacan. In Chang'an, Rome and Baghdad the wards, markets and walls spread to the horizon.",
+     "trigger": {
+      "say": "Large states bring food and people to one place.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A great avenue",
+      "Walls and gates"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "The city is as large as the food that can be carried to it.",
+       "how": "bake",
+       "numbers": {
+        "teotihuacan_people": 125000,
+        "regions_with_cities_2076_years_ago": 57,
+        "regions_with_cities_1076_years_ago": 91
+       }
+      },
+      {
+       "law": "crowd",
+       "say": "Streams of people form lanes by themselves.",
+       "how": "step"
+      }
+     ],
+     "hand": "Walk down the avenue",
+     "place": {
+      "size": 6000,
+      "complexity": 0.98,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-history-of-cities",
+      "stephens-2019",
+      "os-early-americas",
+      "os-roman-republic"
+     ],
+     "sure": "measured",
+     "dispute": "Teotihuacan may have held 100,000 people by AD 300, and another source says 125,000 in AD 200. Rome may have passed a million in the first century BC. Jenne-Jeno in West Africa begins in the third century BC. Great Zimbabwe and Cusco belong here too, and were built without wheels or carts. Chang'an and Baghdad are from general knowledge."
+    },
+    {
+     "id": "industrial",
+     "name": "Smoke and rails",
+     "say": "Factories and railways make cities of over a million people.",
+     "from": 226,
+     "to": 100,
+     "turn": 80,
+     "form": "industrial-city",
+     "look": "Rows of brick houses and chimneys spread out from the stations. Gas lamps are lit at dusk under brown smoke.",
+     "trigger": {
+      "say": "Steam engines let factories stand in towns.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Chimneys and smoke",
+      "Rows of the same house"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Rings of houses grow round each station.",
+       "how": "bake",
+       "numbers": {
+        "regions_with_cities_176_years_ago": 129
+       }
+      },
+      {
+       "law": "spread-on-network",
+       "say": "Disease runs along shared water until pipes are laid.",
+       "how": "step"
+      }
+     ],
+     "hand": "Lay a railway",
+     "place": {
+      "size": 15000,
+      "complexity": 0.99,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-history-of-cities",
+      "stephens-2019"
+     ],
+     "sure": "measured",
+     "dispute": "London passed a million in the early nineteenth century. Some cities in China and Rome may have reached a million earlier."
+    },
+    {
+     "id": "sprawl",
+     "name": "Towers and sprawl",
+     "say": "Lifts take cities up and cars take them out, and slightly over half of all people now live in them.",
+     "from": 100,
+     "to": 0,
+     "turn": 60,
+     "form": "modern-city",
+     "look": "Glass towers in the middle and low roofs to the edge of sight. Roads carry moving threads of light at night.",
+     "trigger": {
+      "say": "Cars and lifts become common.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Towers in the middle",
+      "Threads of light on the roads"
+     ],
+     "physics": [
+      {
+       "law": "settlement-growth",
+       "say": "Streets and output follow powers of the number of people.",
+       "how": "bake",
+       "numbers": {
+        "urban_share_over_percent": 50
+       }
+      },
+      {
+       "law": "crowd",
+       "say": "Traffic flows freely until it is dense and then stops in waves.",
+       "how": "step"
+      }
+     ],
+     "hand": "Lay a road and see it grow",
+     "place": {
+      "size": 50000,
+      "complexity": 1.0,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-history-of-cities"
+     ],
+     "sure": "measured",
+     "dispute": "The source says about a million people move into cities each day. The width is for a large one and is a guess."
+    }
+   ]
+  },
+  "clay-tablet": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "counts",
+     "name": "Marks for counting",
+     "say": "Clerks press counters into a flat piece of wet clay and leave the count.",
+     "from": 5225,
+     "to": 5125,
+     "turn": 50,
+     "form": "impressed-tablet",
+     "look": "A small pad of clay with round dents and wedges in it. Nothing on it is a word yet.",
+     "trigger": {
+      "say": "Clay balls full of counters are replaced by flat tablets.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Round dents in clay"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Each mark is pressed in turn.",
+       "how": "bake"
+      },
+      {
+       "law": "elastic",
+       "say": "Wet clay gives way and keeps the dent.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Press a mark into wet clay",
+     "place": {
+      "size": 0.05,
+      "complexity": 0.55,
+      "region": "language"
+     },
+     "source": [
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "measured",
+     "dispute": "About 3200 BC, though tablets of this kind may be a century older. The oldest from Uruk are given as 3300 to 2900 BC in some captions."
+    },
+    {
+     "id": "pictures",
+     "name": "Pictures of things",
+     "say": "A picture is drawn beside each number, so the clay says what was counted.",
+     "from": 5125,
+     "to": 4900,
+     "turn": 100,
+     "form": "picture-tablet",
+     "look": "A reed draws a jar, a head and an ear of barley in small boxes. Numbers are pressed beside them.",
+     "trigger": {
+      "say": "A clerk draws the thing once instead of pressing it many times.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Small pictures in boxes",
+      "Numbers beside them"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Drawn with a point, box by box.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Draw a jar",
+     "place": {
+      "size": 0.06,
+      "complexity": 0.6,
+      "region": "language"
+     },
+     "source": [
+      "met-writing",
+      "schmandt-besserat-tokens"
+     ],
+     "sure": "measured",
+     "dispute": "About 6,000 tablets of this early kind are known. Whether each picture came from a token is disputed."
+    },
+    {
+     "id": "wedges",
+     "name": "Wedges",
+     "say": "The pictures break up into wedges, because pressing is quicker than drawing.",
+     "from": 4900,
+     "to": 4625,
+     "turn": 275,
+     "form": "wedge-tablet",
+     "look": "The jar turns into a few strokes, each with a thick head and a thin tail. Lines fill up from edge to edge.",
+     "trigger": {
+      "say": "Clerks write all day and find a faster way.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Rows of wedges"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "One corner of a cut reed makes every mark.",
+       "how": "bake"
+      },
+      {
+       "law": "geometry",
+       "say": "A reed with a square corner leaves a three sided dent.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Tilt the reed",
+     "place": {
+      "size": 0.09,
+      "complexity": 0.65,
+      "region": "language"
+     },
+     "source": [
+      "met-writing"
+     ],
+     "sure": "modelled",
+     "dispute": "The change took centuries, and the museum gives no single date. We place it between 3000 and 2600 BC."
+    },
+    {
+     "id": "sounds",
+     "name": "Signs for sounds",
+     "say": "Signs begin to stand for sounds, and then the clay can hold any sentence.",
+     "from": 4625,
+     "to": 2500,
+     "turn": 300,
+     "form": "text-tablet",
+     "look": "A tablet the size of a hand, full of fine wedges on both sides. Letters, laws, prayers and stories are all written like this.",
+     "trigger": {
+      "say": "Scribes use the sound of a sign and not only its meaning.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Fine wedges from edge to edge"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A picture is read for its sound, as a drawn bee could stand for the word be.",
+       "how": "step"
+      },
+      {
+       "law": "by-hand",
+       "say": "Written line by line while the clay is wet.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Write your name in wedges",
+     "place": {
+      "size": 0.12,
+      "complexity": 0.7,
+      "region": "language"
+     },
+     "source": [
+      "met-writing",
+      "os-mesopotamia",
+      "os-china"
+     ],
+     "sure": "measured",
+     "dispute": "A few signs were used for sounds between 3200 and 3000 BC. Steady use follows 2600 BC. Writing was also invented in China and in Mesoamerica, on bone, bronze and stone."
+    },
+    {
+     "id": "last",
+     "name": "The last tablets",
+     "say": "Ink and alphabets take over, and only a few astronomers still write on clay.",
+     "from": 2500,
+     "to": 1950,
+     "turn": 550,
+     "form": "star-tablet",
+     "look": "Few hands still write. A small tablet with columns of numbers gives the places of the planets.",
+     "trigger": {
+      "say": "Letters in ink on skin and papyrus are quicker to learn.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A small tablet of numbers"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "The old signs are copied by a few families of scholars.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Find a planet in the list",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.7,
+      "region": "language"
+     },
+     "source": [
+      "smithsonian-cuneiform",
+      "hunger-dejong-2014"
+     ],
+     "sure": "measured",
+     "dispute": "The last tablet that can be dated is an almanac of about AD 75. A few may have been written later. When clay began to lose ground to ink differs from place to place, and the first year is ours."
+    },
+    {
+     "id": "read-again",
+     "name": "Lost and read again",
+     "say": "Nobody can read the wedges for more than sixteen hundred years, until scholars work them out.",
+     "from": 1950,
+     "to": 0,
+     "turn": 100,
+     "form": "museum-tablet",
+     "look": "Broken tablets lie in the earth, some baked hard by fires that burned the houses. Then one lies under a lamp, and light from the side brings out the wedges.",
+     "trigger": {
+      "say": "The last person who can read it dies.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A broken corner",
+      "Shadows in the wedges"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "Light from the side fills each wedge with shadow.",
+       "how": "exact"
+      },
+      {
+       "law": "heat",
+       "say": "A burning house bakes the clay and so saves it.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Move the lamp",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.7,
+      "region": "language"
+     },
+     "source": [
+      "smithsonian-cuneiform"
+     ],
+     "sure": "measured",
+     "dispute": "Knowledge of the signs had faded by the second century AD. Four scholars read the same text apart from each other in 1857 and agreed."
+    }
+   ]
+  },
+  "book": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "roll",
+     "name": "A roll",
+     "say": "Words are written in columns on a long strip that is rolled up.",
+     "from": 4500,
+     "to": 2450,
+     "turn": 500,
+     "form": "scroll",
+     "look": "One hand unrolls while the other rolls up. Columns of ink pass between them.",
+     "trigger": {
+      "say": "Egyptians learn to make a smooth sheet out of papyrus.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Two rolls with a strip between",
+      "Columns of writing"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "The roll grows thicker as the root of the length wound on it.",
+       "how": "exact"
+      },
+      {
+       "law": "elastic",
+       "say": "The sheet is springy and tries to roll up again.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Unroll it",
+     "place": {
+      "size": 0.25,
+      "complexity": 0.65,
+      "region": "language"
+     },
+     "source": [
+      "british-library-codex",
+      "os-egypt"
+     ],
+     "sure": "modelled",
+     "dispute": "That books were papyrus rolls in the early first century is from the source. The beginning, about 2500 BC, is from general knowledge."
+    },
+    {
+     "id": "strips",
+     "name": "Strips of bamboo",
+     "say": "In China each line is written down one strip of bamboo, and the strips are tied side by side.",
+     "from": 2450,
+     "to": 1926,
+     "turn": 300,
+     "form": "bamboo-book",
+     "look": "Narrow strips with a line of signs on each, tied with cord. They roll up like a mat.",
+     "trigger": {
+      "say": "Bamboo is at hand and paper is not.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Narrow strips tied in a row",
+      "One line on each"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Strip by strip and then the cord.",
+       "how": "bake"
+      },
+      {
+       "law": "statics",
+       "say": "Many stiff strips and a cord make something that bends one way only.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Cut the cord",
+     "place": {
+      "size": 0.24,
+      "complexity": 0.65,
+      "region": "language"
+     },
+     "source": [
+      "os-east-west"
+     ],
+     "sure": "modelled",
+     "dispute": "Bamboo strips with writing survive from the fifth to third centuries BC. Older ones have rotted, so the beginning is not known. Rolls went on in Egypt and round the Mediterranean at the same time."
+    },
+    {
+     "id": "codex",
+     "name": "Pages that turn",
+     "say": "Sheets are folded and sewn at one side, so a reader can open the book anywhere.",
+     "from": 1926,
+     "to": 1376,
+     "turn": 300,
+     "form": "codex",
+     "look": "The strip becomes a stack of leaves held at one edge. It opens flat, with writing on both sides.",
+     "trigger": {
+      "say": "Travellers and early Christians like a book that is small and opens anywhere.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Two pages open from a fold"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Fold, sew and cover.",
+       "how": "bake"
+      },
+      {
+       "law": "elastic",
+       "say": "Each page bends over and falls flat.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn the page",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.75,
+      "region": "language"
+     },
+     "source": [
+      "british-library-codex",
+      "os-american-empires"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest scrap of a Latin book of this kind is from about AD 100. Greek literature stayed on rolls until the fourth century. The Maya and the Aztecs made folded books of bark paper on their own, and in Peru the Inca kept records in knotted cords and had no books."
+    },
+    {
+     "id": "woodblock",
+     "name": "Printed from wood",
+     "say": "In China a whole page is cut into a block of wood, inked and printed again and again.",
+     "from": 1376,
+     "to": 986,
+     "turn": 300,
+     "form": "woodblock-book",
+     "look": "Paper is laid on an inked block and brushed, and lifts away with a page on it. Then the next sheet, and the next.",
+     "trigger": {
+      "say": "Buddhists want many copies of the same prayer.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "The same page again and again",
+      "Black ink on thin paper"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Cut once and printed many times.",
+       "how": "bake"
+      },
+      {
+       "law": "rule",
+       "say": "Every copy is the mirror image of the block.",
+       "how": "step",
+       "numbers": {
+        "blocks_of_the_korean_canon": 81258
+       }
+      }
+     ],
+     "hand": "Brush the paper",
+     "place": {
+      "size": 0.27,
+      "complexity": 0.78,
+      "region": "language"
+     },
+     "source": [
+      "wikipedia-printing-east-asia",
+      "cabinet-diamond-sutra"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest print is dated between 650 and 670 by its finders, and another source puts the invention in the eighth century. The oldest that carries its own date is from 11 May 868, and it is a scroll."
+    },
+    {
+     "id": "type",
+     "name": "Letters that move",
+     "say": "Single letters are set in rows, printed, and taken apart to be used again.",
+     "from": 986,
+     "to": 212,
+     "turn": 400,
+     "form": "type-book",
+     "look": "Small blocks slide into lines, take ink and press a page. Then they scatter and form the next page.",
+     "trigger": {
+      "say": "Bi Sheng makes type of baked clay in China, about 1040.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Letters that slide into place",
+      "Sharp black lines"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A few dozen or a few thousand pieces make any page.",
+       "how": "step"
+      },
+      {
+       "law": "by-hand",
+       "say": "Set, print and take apart.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Set your name in type",
+     "place": {
+      "size": 0.3,
+      "complexity": 0.8,
+      "region": "language"
+     },
+     "source": [
+      "wikipedia-printing-east-asia"
+     ],
+     "sure": "measured",
+     "dispute": "The oldest surviving book from metal type is Korean, from 1377. Gutenberg's press in Mainz, about 1450, is from general knowledge, and it is what made printing cheap in Europe."
+    },
+    {
+     "id": "cheap",
+     "name": "Books for everyone",
+     "say": "Steam presses and paper made from wood make a book cost less than a meal.",
+     "from": 212,
+     "to": 19,
+     "turn": 100,
+     "form": "paperback",
+     "look": "Paper runs off a roll as wide as a room. Stacks of the same small book go out to shops and schools.",
+     "trigger": {
+      "say": "Steam drives the press.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Stacks of the same book"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "As the price falls many more are bought.",
+       "how": "step"
+      },
+      {
+       "law": "reaction-rate",
+       "say": "Paper from wood goes yellow and brittle with acid.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Run the press",
+     "place": {
+      "size": 0.18,
+      "complexity": 0.8,
+      "region": "language"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "A steam press printed a London newspaper in 1814, by general knowledge. No source for this phase could be opened."
+    },
+    {
+     "id": "screen",
+     "name": "Books on a screen",
+     "say": "The words leave the paper and flow to fit any screen.",
+     "from": 19,
+     "to": 0,
+     "turn": 10,
+     "form": "screen-book",
+     "look": "The lines break again as the page changes width. Beside it the paper book is still open.",
+     "trigger": {
+      "say": "Screens become small enough to hold like a book.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Lines that flow to fit"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Each line takes words until the next one will not fit.",
+       "how": "step"
+      }
+     ],
+     "hand": "Make the page narrow",
+     "place": {
+      "size": 0.17,
+      "complexity": 0.8,
+      "region": "language"
+     },
+     "source": [
+      "os-science-today"
+     ],
+     "sure": "guess",
+     "dispute": "The source dates the first phone of this kind to 2007. That books moved to screens then is from general knowledge. Paper books are still printed."
+    }
+   ]
+  },
+  "temple": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "rings",
+     "name": "Rings of stones",
+     "say": "Hunters raise carved pillars in rings, before there are fields or towns.",
+     "from": 11625,
+     "to": 10225,
+     "turn": 500,
+     "form": "pillar-rings",
+     "look": "Tall stones shaped like the letter T stand in a ring and face two larger ones in the middle. Foxes and birds are carved on them.",
+     "trigger": {
+      "say": "Many groups gather on one hill, Göbekli Tepe in Turkey.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Tall T shaped stones in a ring"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "Each pillar stands in a slot cut in the rock.",
+       "how": "exact",
+       "numbers": {
+        "pillar_height_m": 5.5
+       }
+      },
+      {
+       "law": "by-hand",
+       "say": "Cut lying down and then raised.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Raise a pillar",
+     "place": {
+      "size": 20,
+      "complexity": 0.7,
+      "region": "history"
+     },
+     "source": [
+      "unesco-gobekli"
+     ],
+     "sure": "measured",
+     "dispute": "Built between 9600 and 8200 BC. Whether to call it a temple, and whether it had roofs, is argued over. The width of the rings is from general knowledge."
+    },
+    {
+     "id": "filled",
+     "name": "Filled with earth",
+     "say": "The rings fill with rubble and are forgotten.",
+     "from": 10225,
+     "to": 6525,
+     "turn": 1000,
+     "form": "buried-rings",
+     "look": "Earth rises round the pillars until only a rounded hill is left.",
+     "trigger": {
+      "say": "People stop building there.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A bare, rounded hill"
+     ],
+     "physics": [
+      {
+       "law": "layering",
+       "say": "Rubble slides in and builds up.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Dig a trench",
+     "place": {
+      "size": 20,
+      "complexity": 0.5,
+      "region": "history"
+     },
+     "source": [
+      "unesco-gobekli"
+     ],
+     "sure": "modelled",
+     "dispute": "Only the end of the building is dated in the source. Whether it was filled on purpose or by slides is disputed. People kept shrines in their houses meanwhile."
+    },
+    {
+     "id": "platform",
+     "name": "A house for a god",
+     "say": "In Sumer a small shrine is built again and again on the ruins of the last, until it stands on a height.",
+     "from": 6525,
+     "to": 3500,
+     "turn": 1000,
+     "form": "platform-temple",
+     "look": "A white mud brick hall on a platform. Each new one swallows the old, and the platform becomes a stepped tower. In Peru stepped mounds stand behind sunken circles.",
+     "trigger": {
+      "say": "Farming towns can feed priests and builders.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A white hall on steps"
+     ],
+     "physics": [
+      {
+       "law": "layering",
+       "say": "Each building is the footing of the next.",
+       "how": "exact"
+      },
+      {
+       "law": "statics",
+       "say": "A stepped heap can go high because it is wide below.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Build on top of the last one",
+     "place": {
+      "size": 50,
+      "complexity": 0.8,
+      "region": "history"
+     },
+     "source": [
+      "worldhistory-temple",
+      "unesco-caral",
+      "os-mesopotamia"
+     ],
+     "sure": "modelled",
+     "dispute": "The first Sumerian temple is put at about 4500 BC. At Caral in Peru great mounds were built between 3000 and 1800 BC, with no link to Sumer."
+    },
+    {
+     "id": "columns",
+     "name": "Rows of columns",
+     "say": "Egyptians and later Greeks build in stone, with beams laid on rows of columns.",
+     "from": 3500,
+     "to": 1376,
+     "turn": 700,
+     "form": "column-temple",
+     "look": "Light falls in stripes between thick columns. The gaps are narrow, because stone beams break if they are long.",
+     "trigger": {
+      "say": "Builders move from brick and wood to cut stone.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A row of columns",
+      "A flat beam across them"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "A beam is squeezed on top and pulled below, and stone is weak when it is pulled.",
+       "how": "exact"
+      },
+      {
+       "law": "fracture",
+       "say": "A crack starts under the middle of a beam that is too long.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Take away a column",
+     "place": {
+      "size": 70,
+      "complexity": 0.8,
+      "region": "history"
+     },
+     "source": [
+      "os-egypt",
+      "worldhistory-temple"
+     ],
+     "sure": "modelled",
+     "dispute": "The halls of columns at Karnak in Egypt are described in the source, and their beginning is from general knowledge. The Greek dates run from 650 BC, and the Parthenon was built from 447 to 432 BC."
+    },
+    {
+     "id": "towers",
+     "name": "Mountains of stone",
+     "say": "In India, Java, Cambodia and Mexico temples rise like mountains.",
+     "from": 1376,
+     "to": 500,
+     "turn": 300,
+     "form": "tower-temple",
+     "look": "Carved towers and steep stairs climb in steps to a small room at the top. The stone is carved all over.",
+     "trigger": {
+      "say": "Kings pay for temples that can be seen from far away.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A stepped mountain of carved stone",
+      "A small room at the top"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "Each course sits a little inside the one below.",
+       "how": "exact"
+      },
+      {
+       "law": "by-hand",
+       "say": "Built first and carved from the top down.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Climb the stairs",
+     "place": {
+      "size": 60,
+      "complexity": 0.8,
+      "region": "history"
+     },
+     "source": [
+      "worldhistory-temple",
+      "os-east-west",
+      "os-early-americas"
+     ],
+     "sure": "measured",
+     "dispute": "Borobudur begins about 650 in the source, though others put it near 800. Palenque's temples date from 692, Tanjavur from about 1010 and Angkor Wat from 1122. The heights are from general knowledge."
+    },
+    {
+     "id": "standing",
+     "name": "Ruined and in use",
+     "say": "Some temples have lost their roofs, and in others the lamps are still lit each day.",
+     "from": 500,
+     "to": 0,
+     "turn": 400,
+     "form": "ruin-temple",
+     "look": "Grass and fallen drums lie round a broken row of columns. In a living temple a bell rings and smoke rises.",
+     "trigger": {
+      "say": "Beliefs change in some lands and last in others.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A broken row of columns",
+      "A lamp still lit"
+     ],
+     "physics": [
+      {
+       "law": "statics",
+       "say": "A column stands on its own as long as its weight falls inside its foot.",
+       "how": "exact"
+      },
+      {
+       "law": "erosion",
+       "say": "Rain rounds the carving and roots open the joints.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Set a fallen drum back",
+     "place": {
+      "size": 70,
+      "complexity": 0.75,
+      "region": "history"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "There is no one date for this. Temples fell at every age, by neglect, by quarrying and by war."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "ring",
+      "name": "A ring",
+      "say": "Upright stones mark a place off from the rest of the world.",
+      "from": 0,
+      "to": 0.35,
+      "turn": 0,
+      "form": "ring",
+      "look": "Plain stones stand in a circle.",
+      "trigger": {
+       "say": "Stones are set on end.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Stones in a ring"
+      ],
+      "physics": [
+       {
+        "law": "statics",
+        "say": "Each stone stands by itself.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Set a stone upright",
+      "place": {
+       "size": 20,
+       "complexity": 0.4,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "post-beam",
+      "name": "Post and beam",
+      "say": "A stone laid across two others makes a doorway.",
+      "from": 0.35,
+      "to": 0.7,
+      "turn": 0.1,
+      "form": "post-beam",
+      "look": "A flat stone is lowered onto two posts, and then a row of them makes a hall.",
+      "trigger": {
+       "say": "A beam is laid on two posts.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Two posts and a beam"
+      ],
+      "physics": [
+       {
+        "law": "statics",
+        "say": "The pull along the bottom of the beam grows with the square of the gap.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Make the gap wider until it breaks",
+      "place": {
+       "size": 10,
+       "complexity": 0.6,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "vault",
+      "name": "Arch and vault",
+      "say": "Wedge shaped stones lean on each other and close over a wide room.",
+      "from": 0.7,
+      "to": 1,
+      "turn": 0.15,
+      "form": "vault",
+      "look": "Stones climb from both sides on a wooden frame. The last one goes in and the frame is taken away.",
+      "trigger": {
+       "say": "The last stone goes in at the top.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A round arch"
+      ],
+      "physics": [
+       {
+        "law": "statics",
+        "say": "Every stone is squeezed and none is pulled, so long as the line of force stays inside.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Take away the frame",
+      "place": {
+       "size": 25,
+       "complexity": 0.8,
+       "region": "history"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "coins": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "electrum",
+     "name": "Stamped lumps",
+     "say": "In Lydia small lumps of gold and silver mixed are weighed out and stamped with a lion.",
+     "from": 2650,
+     "to": 2575,
+     "turn": 50,
+     "form": "electrum-coin",
+     "look": "A pale yellow bean of metal is set on an anvil and struck once. A lion's head comes up on one side and a rough square on the other.",
+     "trigger": {
+      "say": "A king promises that each lump is good.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A small lump with a lion's head"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Weigh, place and strike.",
+       "how": "bake"
+      },
+      {
+       "law": "geometry",
+       "say": "Each size is a set fraction of one unit.",
+       "how": "exact",
+       "numbers": {
+        "third_stater_g": 4.7,
+        "smallest_lion_paw_g": 0.15,
+        "smallest_width_mm": 4,
+        "gold_percent": 54,
+        "silver_percent": 44
+       }
+      }
+     ],
+     "hand": "Strike one",
+     "place": {
+      "size": 0.012,
+      "complexity": 0.6,
+      "region": "economics"
+     },
+     "source": [
+      "sardis-kroll"
+     ],
+     "sure": "measured",
+     "dispute": "They were in use by the late seventh century BC. Cast bronze money in the shape of spades and knives in China may be as old."
+    },
+    {
+     "id": "gold-silver",
+     "name": "Pure gold, pure silver",
+     "say": "King Croesus replaces the mixed metal with coins of gold and coins of silver.",
+     "from": 2575,
+     "to": 2246,
+     "turn": 25,
+     "form": "croesus-coin",
+     "look": "Two thick little coins lie side by side, one deep yellow and one white. A lion and a bull face each other.",
+     "trigger": {
+      "say": "Refiners at Sardis learn to part gold from silver.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "One yellow and one white coin"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "The two metals trade at a rate that has to be kept up.",
+       "how": "step",
+       "numbers": {
+        "gold_stater_g": 8.06,
+        "silver_siglos_g": 5.35
+       }
+      }
+     ],
+     "hand": "Change gold for silver",
+     "place": {
+      "size": 0.017,
+      "complexity": 0.65,
+      "region": "economics"
+     },
+     "source": [
+      "sardis-kroll"
+     ],
+     "sure": "measured",
+     "dispute": "About the middle of the sixth century BC. The picture on the coin is from general knowledge."
+    },
+    {
+     "id": "cast",
+     "name": "Strings of coins",
+     "say": "In China round bronze coins with a square hole are cast by the thousand and carried on strings.",
+     "from": 2246,
+     "to": 1002,
+     "turn": 150,
+     "form": "holed-coin",
+     "look": "Bronze runs down a channel into rows of moulds like leaves on a branch. The coins are broken off and strung.",
+     "trigger": {
+      "say": "The Qin state makes one kind of coin for all China.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A round coin with a square hole"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "Small coins of little worth make small trades easy.",
+       "how": "step"
+      },
+      {
+       "law": "phase-change",
+       "say": "Bronze is poured as a liquid and sets in the mould.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Pour the bronze",
+     "place": {
+      "size": 0.024,
+      "complexity": 0.65,
+      "region": "economics"
+     },
+     "source": [
+      "cabinet-paper-money",
+      "os-china"
+     ],
+     "sure": "modelled",
+     "dispute": "The round coin with a square hole and the strings are from one source, and the single coin of the first emperor of Qin, from 221 BC, is from the other. Round coins with holes are older than Qin, and casting is from general knowledge. Elsewhere coins were struck."
+    },
+    {
+     "id": "promise",
+     "name": "Paper promises",
+     "say": "Merchants in China carry a paper that can be changed for coins, and the paper itself becomes money.",
+     "from": 1002,
+     "to": 55,
+     "turn": 200,
+     "form": "paper-money",
+     "look": "A heavy string of coins goes into a chest, and a printed sheet comes out. The sheet passes on from hand to hand.",
+     "trigger": {
+      "say": "Strings of coins are too heavy for large payments, and copper runs short.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A sheet of paper for a chest of coins"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "It works because the next person will take it.",
+       "how": "step"
+      },
+      {
+       "law": "supply-demand",
+       "say": "If too many are printed each one buys less.",
+       "how": "step"
+      }
+     ],
+     "hand": "Print too many",
+     "place": {
+      "size": 0.25,
+      "complexity": 0.7,
+      "region": "economics"
+     },
+     "source": [
+      "cabinet-paper-money",
+      "os-mongols"
+     ],
+     "sure": "modelled",
+     "dispute": "Merchants used paper bills in the Tang dynasty, before 907, and notes for everyone came in the Song, after 960. The year is our choice between them. The Mongol rulers later printed so much that it lost its worth."
+    },
+    {
+     "id": "number",
+     "name": "Mostly numbers",
+     "say": "Coins are no longer worth their metal, and most money is a number in a bank.",
+     "from": 55,
+     "to": 0,
+     "turn": 30,
+     "form": "modern-coin",
+     "look": "A thin, light coin with a crisp milled edge passes over a counter. Beside it a number falls in one place and rises in another.",
+     "trigger": {
+      "say": "The dollar is cut loose from gold in 1971.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A thin coin",
+      "A number that moves"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "What leaves one account enters another, so the sum stays the same.",
+       "how": "step"
+      },
+      {
+       "law": "spread-on-network",
+       "say": "It is worth something as long as others think so.",
+       "how": "step"
+      }
+     ],
+     "hand": "Spend one and follow it",
+     "place": {
+      "size": 0.024,
+      "complexity": 0.7,
+      "region": "economics"
+     },
+     "source": [
+      "os-depression"
+     ],
+     "sure": "guess",
+     "dispute": "Most countries gave up the tie to gold in the early 1930s, by the source. The last tie, of the dollar, was cut in 1971, by general knowledge, so the year is one of two that could be used."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "flow",
+      "name": "A flow",
+      "say": "From far off money is a flow between people.",
+      "from": 0,
+      "to": 60,
+      "turn": 0,
+      "form": "coin-flow",
+      "look": "Small bright dots pass from hand to hand and gather in a few places.",
+      "trigger": {
+       "say": "It is seen from far away.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Dots that pass along"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "Even fair, random swaps leave a few with much and many with little.",
+        "how": "step"
+       }
+      ],
+      "hand": "Drop in more coins",
+      "place": {
+       "size": 100,
+       "complexity": 0.7,
+       "region": "economics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "coin",
+      "name": "One coin",
+      "say": "Close up it is one coin with a picture and a rim.",
+      "from": 60,
+      "to": 600,
+      "turn": 20,
+      "form": "one-coin",
+      "look": "It spins, wobbles faster and faster, and falls flat.",
+      "trigger": {
+       "say": "It is seen from near.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A round disc with a head on it"
+      ],
+      "physics": [
+       {
+        "law": "spin",
+        "say": "As it falls flat it wobbles faster.",
+        "how": "step"
+       }
+      ],
+      "hand": "Spin it",
+      "place": {
+       "size": 0.024,
+       "complexity": 0.6,
+       "region": "economics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "wear",
+      "name": "Worn by hands",
+      "say": "Closer still, the high parts have been rubbed away by thousands of hands.",
+      "from": 600,
+      "to": null,
+      "turn": 150,
+      "form": "worn-coin",
+      "look": "Scratches and a soft shine lie where the hair and nose used to be.",
+      "trigger": {
+       "say": "It is seen from very near.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Smooth high places"
+      ],
+      "physics": [
+       {
+        "law": "erosion",
+        "say": "Each hand takes a little from the highest places first.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Rub it",
+      "place": {
+       "size": 0.005,
+       "complexity": 0.5,
+       "region": "economics"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "law-code": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "tablet",
+     "name": "If this, then that",
+     "say": "A king of Ur has his laws written on clay, each as an if and a then.",
+     "from": 4125,
+     "to": 3797,
+     "turn": 50,
+     "form": "law-tablet",
+     "look": "A tablet in eight columns. One clause lights up, and then the penalty that follows from it.",
+     "trigger": {
+      "say": "A king wants the same rule to hold in every city.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Columns of short clauses"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "If this has been done, then that follows.",
+       "how": "step",
+       "numbers": {
+        "laws": 57,
+        "columns": 8
+       }
+      },
+      {
+       "law": "by-hand",
+       "say": "Clause by clause.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Try a case against it",
+     "place": {
+      "size": 0.2,
+      "complexity": 0.7,
+      "region": "society"
+     },
+     "source": [
+      "worldhistory-ur-nammu",
+      "os-mesopotamia"
+     ],
+     "sure": "measured",
+     "dispute": "About 2100 to 2050 BC by the usual dating, and a little later by another. Older laws are mentioned in texts and have not been found. The size is a guess."
+    },
+    {
+     "id": "stone",
+     "name": "Cut in stone",
+     "say": "Hammurabi has his laws cut into a tall black stone and set up where people can see it.",
+     "from": 3797,
+     "to": 2475,
+     "turn": 20,
+     "form": "law-stele",
+     "look": "A dark pillar taller than a person. At the top the king stands before a god, and below are rows of fine wedges.",
+     "trigger": {
+      "say": "Hammurabi of Babylon sets up his laws.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A tall dark stone",
+      "A king and a god at the top"
+     ],
+     "physics": [
+      {
+       "law": "by-hand",
+       "say": "Cut line by line.",
+       "how": "bake"
+      },
+      {
+       "law": "rule",
+       "say": "Penalties differ with who did it and to whom.",
+       "how": "step",
+       "numbers": {
+        "laws": 282
+       }
+      }
+     ],
+     "hand": "Read one clause",
+     "place": {
+      "size": 2.25,
+      "complexity": 0.8,
+      "region": "society"
+     },
+     "source": [
+      "worldhistory-ur-nammu",
+      "os-mesopotamia"
+     ],
+     "sure": "measured",
+     "dispute": "About 1772 BC by one source and about 1780 BC by another. The textbook says that several stones were set up. Whether judges used it or it was there to be admired is argued over. The height is from general knowledge."
+    },
+    {
+     "id": "scrolls",
+     "name": "Books of law",
+     "say": "Officials in China and in Rome gather laws into sets that cover almost everything.",
+     "from": 2475,
+     "to": 239,
+     "turn": 400,
+     "form": "law-scrolls",
+     "look": "Bundles of bamboo strips and rolls of paper and papyrus on shelves. A clerk pulls out the one that fits the case.",
+     "trigger": {
+      "say": "Large states need one law for many judges.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Shelves of rolls and strips"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A general rule is brought down to one case.",
+       "how": "step",
+       "numbers": {
+        "articles_in_the_tang_code": 502
+       }
+      }
+     ],
+     "hand": "Find the law that fits",
+     "place": {
+      "size": 1,
+      "complexity": 0.85,
+      "region": "society"
+     },
+     "source": [
+      "wikipedia-tang-code",
+      "os-roman-republic",
+      "os-china"
+     ],
+     "sure": "measured",
+     "dispute": "Rome's Twelve Tables were set up in public after a strike of the common people in 450 BC. The first emperor of Qin gave northern China one law in 221 BC. The Tang code, with 502 articles, was put in force in 652 and is the oldest Chinese code that survives whole."
+    },
+    {
+     "id": "constitution",
+     "name": "A law above the ruler",
+     "say": "A written law says what the government itself may not do.",
+     "from": 239,
+     "to": 78,
+     "turn": 60,
+     "form": "constitution",
+     "look": "A printed sheet with signatures under it. Lines run down from it to courts, a parliament and a president.",
+     "trigger": {
+      "say": "The United States writes a constitution in 1787.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "One page with names under it"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A law that goes against the highest law does not stand.",
+       "how": "step"
+      },
+      {
+       "law": "feedback",
+       "say": "One part of the state can stop another.",
+       "how": "step"
+      }
+     ],
+     "hand": "Pass a law and test it",
+     "place": {
+      "size": 0.7,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [
+      "os-us-constitution",
+      "os-revolutions"
+     ],
+     "sure": "measured",
+     "dispute": "The first plan for the United States was ratified in 1781, and the present one was written in 1787. It let slavery go on. Limits on rulers are older and are known in many lands, and Sicily had a written one in 1231. Haiti, free from 1804, was made by people who had been slaves."
+    },
+    {
+     "id": "rights",
+     "name": "Rights for everyone",
+     "say": "States declare together that every person has the same rights.",
+     "from": 78,
+     "to": 0,
+     "turn": 30,
+     "form": "rights",
+     "look": "The page is translated again and again, in many scripts. Beneath it are cases that are still being argued.",
+     "trigger": {
+      "say": "The United Nations adopts a declaration of rights in 1948.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "The same page in many scripts"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "One state after another takes the words into its own law.",
+       "how": "step"
+      },
+      {
+       "law": "by-hand",
+       "say": "Written by people from many lands.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Change the script",
+     "place": {
+      "size": 0.3,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [
+      "os-perspective"
+     ],
+     "sure": "measured",
+     "dispute": "The declaration is from 1948. It is not a law by itself, and how far it is kept differs from place to place."
+    }
+   ]
+  },
+  "crowd": {
+   "along": "scale",
+   "phases": [
+    {
+     "id": "flow",
+     "name": "A flow",
+     "say": "From far above a crowd moves like a liquid.",
+     "from": 0,
+     "to": 80,
+     "turn": 0,
+     "form": "flow",
+     "look": "A dark mass bends round corners, thins out and thickens. Waves run back through it where it is dense.",
+     "trigger": {
+      "say": "It is seen from far above.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A mass that flows"
+     ],
+     "physics": [
+      {
+       "law": "crowd",
+       "say": "Each one keeps a distance and heads for a goal, and lanes form by themselves.",
+       "how": "step"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "Where it is dense it moves like something poured.",
+       "how": "step"
+      }
+     ],
+     "hand": "Put a pillar in the way",
+     "place": {
+      "size": 300,
+      "complexity": 0.85,
+      "region": "society"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "figures",
+     "name": "Many people",
+     "say": "Nearer, it is people who watch each other and copy.",
+     "from": 80,
+     "to": 500,
+     "turn": 30,
+     "form": "figures",
+     "look": "Separate figures turn their heads. One looks up, then three, then all of them.",
+     "trigger": {
+      "say": "It is seen from a rooftop.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Separate figures",
+      "Heads that turn together"
+     ],
+     "physics": [
+      {
+       "law": "spread-on-network",
+       "say": "A person is likelier to look up when more of the others do.",
+       "how": "step"
+      },
+      {
+       "law": "crowd",
+       "say": "They turn with their neighbours.",
+       "how": "step"
+      }
+     ],
+     "hand": "Change one mind and watch",
+     "place": {
+      "size": 30,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "faces",
+     "name": "Faces",
+     "say": "Close up there is no crowd, only one person and then another.",
+     "from": 500,
+     "to": null,
+     "turn": 150,
+     "form": "faces",
+     "look": "A few faces, each busy with something of its own. One of them looks back at you.",
+     "trigger": {
+      "say": "It is seen from within.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A face"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "Each reads the others' faces and answers with their own.",
+       "how": "step"
+      }
+     ],
+     "hand": "Meet someone's eyes",
+     "place": {
+      "size": 1.7,
+      "complexity": 0.9,
+      "region": "society"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "pair",
+      "name": "Two",
+      "say": "Two people take turns.",
+      "from": 0,
+      "to": 0.3,
+      "turn": 0,
+      "form": "pair",
+      "look": "Two figures face each other. One speaks and the other nods.",
+      "trigger": {
+       "say": "One person meets another.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Two figures"
+      ],
+      "physics": [
+       {
+        "law": "feedback",
+        "say": "Each answers the other.",
+        "how": "step"
+       }
+      ],
+      "hand": "Say something",
+      "place": {
+       "size": 1.7,
+       "complexity": 0.7,
+       "region": "society"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "group",
+      "name": "A group",
+      "say": "In a small group everyone knows what everyone else has seen.",
+      "from": 0.3,
+      "to": 0.65,
+      "turn": 0.1,
+      "form": "group",
+      "look": "Eight or ten people stand in a ring. A smile goes round it.",
+      "trigger": {
+       "say": "More people join.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A ring of people"
+      ],
+      "physics": [
+       {
+        "law": "spread-on-network",
+        "say": "In a ring everyone is next to nearly everyone.",
+        "how": "step"
+       }
+      ],
+      "hand": "Start a rumour",
+      "place": {
+       "size": 5,
+       "complexity": 0.8,
+       "region": "society"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "public",
+      "name": "A public",
+      "say": "In a public most people never meet and still move each other.",
+      "from": 0.65,
+      "to": 1,
+      "turn": 0.2,
+      "form": "public",
+      "look": "Thousands of figures joined by faint threads. A change starts in one corner and sweeps across, or dies out.",
+      "trigger": {
+       "say": "The group grows until nobody knows everyone.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Many small figures",
+       "A wave of change"
+      ],
+      "physics": [
+       {
+        "law": "spread-on-network",
+        "say": "Below a certain number of links a change dies out, and above it goes everywhere.",
+        "how": "step"
+       },
+       {
+        "law": "chance",
+        "say": "Small groups swing widely and large ones hardly at all.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Start the change in one corner",
+      "place": {
+       "size": 300,
+       "complexity": 0.9,
+       "region": "society"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "market": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "bargain",
+     "name": "One bargain",
+     "say": "A buyer and a seller look for a price that suits both.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0,
+     "form": "bargain",
+     "look": "Two hands and one basket. The asking price comes down and the offer goes up until they meet.",
+     "trigger": {
+      "say": "Someone wants what someone else has.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two people and one price"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "They can agree on any price between the least that one will take and the most that the other will give.",
+       "how": "step"
+      }
+     ],
+     "hand": "Make an offer",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "economics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "many",
+     "name": "Many buyers and sellers",
+     "say": "With many people trading, the price settles near one level.",
+     "from": 0.3,
+     "to": 0.6,
+     "turn": 0.1,
+     "form": "stalls",
+     "look": "Stalls and shoppers. The prices called out begin far apart and draw together.",
+     "trigger": {
+      "say": "More people come to trade.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Stalls",
+      "Prices that draw together"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "Each tries a price and changes it after seeing what others pay.",
+       "how": "step"
+      },
+      {
+       "law": "chance",
+       "say": "The more trades there are, the less one odd trade matters.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open another stall",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "economics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "curves",
+     "name": "Two curves",
+     "say": "Drawn as a graph, what is offered and what is wanted cross at one price.",
+     "from": 0.6,
+     "to": 0.85,
+     "turn": 0.15,
+     "form": "curves",
+     "look": "One line rises and one falls. A dot slides along them and comes to rest where they cross.",
+     "trigger": {
+      "say": "Every buyer and seller is lined up by price.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two lines that cross"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "Above the crossing goods are left over, and below it there are not enough.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Shift the demand or set a tax",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "economics"
+     },
+     "source": [
+      "core-econ"
+     ],
+     "sure": "guess",
+     "dispute": "It is a model. It holds best where there are many small traders who all know the prices. The book was not opened for this."
+    },
+    {
+     "id": "linked",
+     "name": "Many markets",
+     "say": "A change in one market moves the price in the next.",
+     "from": 0.85,
+     "to": 1,
+     "turn": 0.1,
+     "form": "linked-markets",
+     "look": "Many small graphs joined by threads. One is pushed, and the others sway and settle.",
+     "trigger": {
+      "say": "The price of one good depends on another.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Graphs joined by threads"
+     ],
+     "physics": [
+      {
+       "law": "supply-demand",
+       "say": "When one thing gets dear people buy another in its place.",
+       "how": "step"
+      },
+      {
+       "law": "feedback",
+       "say": "Slow answers make prices swing past their level.",
+       "how": "step"
+      }
+     ],
+     "hand": "Make bread scarce",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "economics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    }
+   ]
+  },
+  "transistor": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "point",
+     "name": "A crystal and two points",
+     "say": "Two gold points pressed on a crystal of germanium make a weak signal stronger.",
+     "from": 79,
+     "to": 72,
+     "turn": 0,
+     "form": "point-contact",
+     "look": "A plastic wedge edged with gold foil is held on a small grey slab by a bent spring.",
+     "trigger": {
+      "say": "Bardeen and Brattain make it work in December 1947.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Two points on a crystal"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "A small current at one point controls a larger one at the other.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Touch the wire",
+     "place": {
+      "size": 0.01,
+      "complexity": 0.4,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum"
+     ],
+     "sure": "measured",
+     "dispute": "The size is a guess. Shockley thought of a better form a few weeks later."
+    },
+    {
+     "id": "silicon",
+     "name": "A sandwich in a can",
+     "say": "The points are replaced by layers inside one crystal, and germanium gives way to silicon.",
+     "from": 72,
+     "to": 66,
+     "turn": 4,
+     "form": "junction",
+     "look": "Three thin layers in a small metal can with three legs.",
+     "trigger": {
+      "say": "The first silicon transistors are sold in 1954.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A small can on three legs"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "A little current into the thin middle layer lets a large one through.",
+       "how": "exact"
+      },
+      {
+       "law": "diffusion",
+       "say": "Charges wander across the middle layer and are caught on the far side.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open the can",
+     "place": {
+      "size": 0.005,
+      "complexity": 0.45,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "mos",
+     "name": "A gate",
+     "say": "A metal plate over a thin skin of glass opens and shuts a path in the silicon below.",
+     "from": 66,
+     "to": 55,
+     "turn": 8,
+     "form": "mos",
+     "look": "A flat strip with a gate on top. When the gate is charged a thin bright path forms under it.",
+     "trigger": {
+      "say": "Atalla and Kahng show it working in 1960.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A gate over a path"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "The path forms once the gate passes a certain voltage.",
+       "how": "exact"
+      },
+      {
+       "law": "electromagnetism",
+       "say": "The gate draws charges through the glass without touching them.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Raise the gate voltage",
+     "place": {
+      "size": 0.0001,
+      "complexity": 0.55,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum"
+     ],
+     "sure": "measured",
+     "dispute": "The size is a guess."
+    },
+    {
+     "id": "shrink",
+     "name": "Smaller and smaller",
+     "say": "The same form is made again at a smaller size, year after year.",
+     "from": 55,
+     "to": 15,
+     "turn": 30,
+     "form": "planar",
+     "look": "The strip shrinks while the picture stays the same, and its neighbours crowd in from every side.",
+     "trigger": {
+      "say": "A whole processor is put on one chip in 1971.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "The same shape, much smaller"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "When every length and voltage falls together it still works, and faster.",
+       "how": "exact",
+       "numbers": {
+        "process_1971_nm": 10000,
+        "process_1978_nm": 3000,
+        "process_1985_nm": 1500,
+        "process_1993_nm": 800,
+        "process_2006_nm": 90
+       }
+      },
+      {
+       "law": "optics",
+       "say": "The pattern is printed with light, so the light has to have a short enough wave.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Shrink it by half",
+     "place": {
+      "size": 1e-05,
+      "complexity": 0.6,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum",
+      "wikipedia-transistor-count"
+     ],
+     "sure": "measured",
+     "dispute": "The size given is the name of the process, which was close to a real length at first and later was not."
+    },
+    {
+     "id": "standing",
+     "name": "On its edge",
+     "say": "The path is stood up as a fin, so that the gate can hold it from three sides.",
+     "from": 15,
+     "to": 0,
+     "turn": 5,
+     "form": "fin",
+     "look": "A thin wall of silicon with the gate folded over it. In the newest kind the gate goes all the way round thin sheets.",
+     "trigger": {
+      "say": "A flat path has become so short that it leaks when it should be shut.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A thin fin with a gate folded over it"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "A gate on more sides shuts the path more fully.",
+       "how": "exact"
+      },
+      {
+       "law": "quantum-state",
+       "say": "Through a very thin wall some of the charges leak as waves.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Wrap the gate round",
+     "place": {
+      "size": 5e-08,
+      "complexity": 0.6,
+      "region": "computing"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": "A process called 3 nanometres has no part of that length. This date is from general knowledge. No source for it was opened."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "off",
+      "name": "Shut",
+      "say": "With no charge on the gate nothing gets through.",
+      "from": 0,
+      "to": 0.35,
+      "turn": 0,
+      "form": "off",
+      "look": "Dots of charge wait on the left. The way across is dark.",
+      "trigger": {
+       "say": "The gate is left alone.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A dark gap"
+      ],
+      "physics": [
+       {
+        "law": "switch",
+        "say": "Below the threshold almost nothing flows.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Leave it alone",
+      "place": {
+       "size": 1e-05,
+       "complexity": 0.4,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "on",
+      "name": "Open",
+      "say": "A charge on the gate opens the way.",
+      "from": 0.35,
+      "to": 0.7,
+      "turn": 0.1,
+      "form": "on",
+      "look": "A bright path forms under the gate and the dots stream across.",
+      "trigger": {
+       "say": "The gate is charged.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A bright path"
+      ],
+      "physics": [
+       {
+        "law": "switch",
+        "say": "Above the threshold the current grows with the gate voltage.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Raise the gate voltage",
+      "place": {
+       "size": 1e-05,
+       "complexity": 0.5,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "logic",
+      "name": "Several together",
+      "say": "Four of them make a gate that says no only when both of its inputs say yes.",
+      "from": 0.7,
+      "to": 1,
+      "turn": 0.15,
+      "form": "nand",
+      "look": "Two above and two below. As the inputs change, one pair opens while the other shuts.",
+      "trigger": {
+       "say": "Switches are wired together.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Four switches and one answer"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "The answer is off only if both inputs are on.",
+        "how": "step",
+        "numbers": {
+         "transistors": 4
+        }
+       }
+      ],
+      "hand": "Change the two inputs",
+      "place": {
+       "size": 1e-05,
+       "complexity": 0.6,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": "The count is for the usual kind of circuit with two types of transistor."
+     }
+    ]
+   }
+  },
+  "chip": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "sliver",
+     "name": "Parts in one sliver",
+     "say": "Jack Kilby makes a whole circuit out of one sliver of germanium.",
+     "from": 68,
+     "to": 66,
+     "turn": 0,
+     "form": "kilby",
+     "look": "A rough sliver glued to glass, with loose gold wires looping over it.",
+     "trigger": {
+      "say": "Kilby shows a circuit in one piece in 1958.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A sliver with loops of wire"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "Every part is made of the same stuff.",
+       "how": "exact"
+      },
+      {
+       "law": "by-hand",
+       "say": "Wired by hand.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Follow a wire",
+     "place": {
+      "size": 0.011,
+      "complexity": 0.5,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum"
+     ],
+     "sure": "measured",
+     "dispute": "The size is from general knowledge. Kilby and Noyce each have a claim to the invention."
+    },
+    {
+     "id": "flat",
+     "name": "Printed flat",
+     "say": "The parts and the wires are printed on the flat face of a slice of silicon.",
+     "from": 66,
+     "to": 55,
+     "turn": 3,
+     "form": "planar-chip",
+     "look": "A tiny square with a few shapes and bright metal lines, all lying flat.",
+     "trigger": {
+      "say": "The first flat circuit is made in 1960.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A few shapes joined by bright lines"
+     ],
+     "physics": [
+      {
+       "law": "optics",
+       "say": "Light through a mask draws the pattern.",
+       "how": "exact"
+      },
+      {
+       "law": "diffusion",
+       "say": "Added atoms soak into the silicon through the openings.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Print a layer",
+     "place": {
+      "size": 0.002,
+      "complexity": 0.6,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "processor",
+     "name": "A computer on a chip",
+     "say": "All the working parts of a computer fit on one chip.",
+     "from": 55,
+     "to": 20,
+     "turn": 5,
+     "form": "microprocessor",
+     "look": "A plan of streets and blocks can just be made out, with rows of memory and tangles of logic.",
+     "trigger": {
+      "say": "The first processor on one chip is sold in 1971.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Blocks and streets like a small town"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "It fetches an order, carries it out and goes to the next.",
+       "how": "step",
+       "numbers": {
+        "transistors_1971": 2250,
+        "transistors_1978": 29000,
+        "transistors_1985": 275000,
+        "transistors_1993": 3100000
+       }
+      },
+      {
+       "law": "switch",
+       "say": "Each step is made of switches.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Step it once",
+     "place": {
+      "size": 0.0035,
+      "complexity": 0.7,
+      "region": "computing"
+     },
+     "source": [
+      "computer-history-museum",
+      "wikipedia-transistor-count"
+     ],
+     "sure": "measured",
+     "dispute": "Counts depend on what is counted, and 2,300 is often given for the first one. The width is worked out from an area of 12 square millimetres."
+    },
+    {
+     "id": "billion",
+     "name": "A thousand million switches",
+     "say": "One chip holds more switches than there are people in a large country.",
+     "from": 20,
+     "to": 5,
+     "turn": 10,
+     "form": "dense-chip",
+     "look": "A shimmering plan that goes on giving more detail as you come closer. Several blocks work side by side.",
+     "trigger": {
+      "say": "Switches are printed with ever finer light.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A fine plan that shimmers"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "Switches use power each time they change, so most must rest.",
+       "how": "exact",
+       "numbers": {
+        "transistors_2006": 1700000000
+       }
+      },
+      {
+       "law": "optics",
+       "say": "The fine lines split white light into colours.",
+       "how": "exact"
+      },
+      {
+       "law": "heat",
+       "say": "Heat spreads out from the busiest blocks.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Dive in until you reach a switch",
+     "place": {
+      "size": 0.024,
+      "complexity": 0.8,
+      "region": "computing"
+     },
+     "source": [
+      "wikipedia-transistor-count"
+     ],
+     "sure": "measured",
+     "dispute": "The number is for the first processor to pass a thousand million, in 2006. The width is worked out from an area of 596 square millimetres."
+    },
+    {
+     "id": "joined",
+     "name": "Chips joined to chips",
+     "say": "Several chips are set close together so that they work as one.",
+     "from": 5,
+     "to": 0,
+     "turn": 3,
+     "form": "joined-chips",
+     "look": "Dark tiles sit edge to edge on one base, and light runs between them.",
+     "trigger": {
+      "say": "One piece of silicon can hardly be made any larger.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Tiles set edge to edge"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "The switches are still the same kind of switch.",
+       "how": "exact",
+       "numbers": {
+        "transistors_2025": 184000000000
+       }
+      },
+      {
+       "law": "heat",
+       "say": "Taking the heat away is the limit.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Lift off a tile",
+     "place": {
+      "size": 0.04,
+      "complexity": 0.8,
+      "region": "computing"
+     },
+     "source": [
+      "wikipedia-transistor-count"
+     ],
+     "sure": "measured",
+     "dispute": "The number is for two joined chips in one computer of 2025. The start of the phase and the size are guesses."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "plan",
+      "name": "A plan like a city",
+      "say": "From far off a chip looks like a city from the air.",
+      "from": 0,
+      "to": 300,
+      "turn": 0,
+      "form": "plan",
+      "look": "Blocks of different shades with straight ways between them.",
+      "trigger": {
+       "say": "It is seen whole.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Blocks and straight lines"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "Blocks that talk most lie side by side.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 0.01,
+       "complexity": 0.8,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "block",
+      "name": "A block",
+      "say": "One block is rows and rows of the same small pattern.",
+      "from": 300,
+      "to": 1500,
+      "turn": 100,
+      "form": "block",
+      "look": "Even rows with layers of wire crossing above them.",
+      "trigger": {
+       "say": "It is seen from nearer.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "Even rows under crossing wires"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "One small pattern is repeated.",
+        "how": "step"
+       }
+      ],
+      "hand": "Lift off the wires",
+      "place": {
+       "size": 0.0001,
+       "complexity": 0.7,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "switch",
+      "name": "A switch",
+      "say": "At the bottom there is one switch.",
+      "from": 1500,
+      "to": null,
+      "turn": 400,
+      "form": "switch",
+      "look": "One gate over one path, open and then shut.",
+      "trigger": {
+       "say": "It is seen from very near.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "One gate"
+      ],
+      "physics": [
+       {
+        "law": "switch",
+        "say": "It is on or off.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Open it",
+      "place": {
+       "size": 5e-08,
+       "complexity": 0.6,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "phone": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "first-call",
+     "name": "The first call",
+     "say": "A man on a street in New York makes a call with a telephone that has no wire.",
+     "from": 53,
+     "to": 43,
+     "turn": 0,
+     "form": "prototype",
+     "look": "A tall, heavy block with an aerial and rows of buttons, held to the ear with a bent arm.",
+     "trigger": {
+      "say": "The first call from a hand held phone is made in 1973.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A block with an aerial"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "The voice rides on a radio wave to a mast.",
+       "how": "exact"
+      },
+      {
+       "law": "switch",
+       "say": "One mast hands the call to the next as the caller walks.",
+       "how": "step"
+      }
+     ],
+     "hand": "Make a call",
+     "place": {
+      "size": 0.2286,
+      "complexity": 0.6,
+      "region": "computing"
+     },
+     "source": [
+      "smithsonian-2023"
+     ],
+     "sure": "measured",
+     "dispute": "The size is that of the model sold later. The city is from general knowledge."
+    },
+    {
+     "id": "brick",
+     "name": "The brick",
+     "say": "The first ones on sale weigh as much as a bag of sugar and talk for half an hour.",
+     "from": 43,
+     "to": 33,
+     "turn": 0,
+     "form": "brick",
+     "look": "The same block in the hand of someone in a suit. Its battery runs down as you watch.",
+     "trigger": {
+      "say": "It goes on sale in 1983.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A thick block with an aerial"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "Short waves carry the call, so the aerial can be short.",
+       "how": "exact"
+      },
+      {
+       "law": "reaction-rate",
+       "say": "Charge runs out as the battery's chemicals are used up.",
+       "how": "exact",
+       "numbers": {
+        "height_m": 0.2286,
+        "weight_kg": 1.13,
+        "talk_minutes": 35,
+        "charge_hours": 10,
+        "price_usd": 3500
+       }
+      }
+     ],
+     "hand": "Watch the battery",
+     "place": {
+      "size": 0.2286,
+      "complexity": 0.65,
+      "region": "computing"
+     },
+     "source": [
+      "smithsonian-2023"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "small",
+     "name": "Small and folding",
+     "say": "Phones shrink until they fit in a pocket, and people begin to type on them.",
+     "from": 33,
+     "to": 19,
+     "turn": 12,
+     "form": "flip-phone",
+     "look": "It snaps open on a hinge, with small keys and a small lit screen.",
+     "trigger": {
+      "say": "Chips and batteries get smaller.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A small folding phone with keys"
+     ],
+     "physics": [
+      {
+       "law": "elastic",
+       "say": "A spring in the hinge snaps it open and shut.",
+       "how": "exact"
+      },
+      {
+       "law": "switch",
+       "say": "The voice is now sent as numbers.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Snap it shut",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.75,
+      "region": "computing"
+     },
+     "source": [
+      "smithsonian-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "The source has folding phones in the 1990s, a phone with full keys by 2002 and a very thin one in 2004. The start year and the size are ours."
+    },
+    {
+     "id": "glass",
+     "name": "A sheet of glass",
+     "say": "The keys go, and the whole front becomes a screen that feels a finger.",
+     "from": 19,
+     "to": 0,
+     "turn": 5,
+     "form": "smartphone",
+     "look": "A dark sheet lights up under a thumb. Pictures slide and stop as if they had weight.",
+     "trigger": {
+      "say": "The first iPhone is sold in 2007.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A lit sheet of glass"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "A finger draws charge from a fine grid under the glass.",
+       "how": "exact"
+      },
+      {
+       "law": "feedback",
+       "say": "What slides slows down as if it were rubbing on something.",
+       "how": "exact"
+      },
+      {
+       "law": "rule",
+       "say": "Everything on it is a program that runs step by step.",
+       "how": "step"
+      }
+     ],
+     "hand": "Slide this page",
+     "place": {
+      "size": 0.15,
+      "complexity": 0.9,
+      "region": "computing"
+     },
+     "source": [
+      "smithsonian-2023"
+     ],
+     "sure": "measured",
+     "dispute": "A phone with a touch screen was made in 1993. The size is of today's kind and is a guess."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "screen",
+      "name": "The screen",
+      "say": "From arm's length it is a page.",
+      "from": 0,
+      "to": 400,
+      "turn": 0,
+      "form": "screen",
+      "look": "This very page, small, inside the phone.",
+      "trigger": {
+       "say": "It is seen from arm's length.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A lit page"
+      ],
+      "physics": [
+       {
+        "law": "optics",
+        "say": "Dots too small to see make one picture.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 0.15,
+       "complexity": 0.9,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "board",
+      "name": "The board",
+      "say": "Under the glass a battery fills most of the space, and a narrow board does the work.",
+      "from": 400,
+      "to": 1200,
+      "turn": 100,
+      "form": "board",
+      "look": "Dark chips on a green or black board beside a large flat battery.",
+      "trigger": {
+       "say": "The glass is lifted off.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A battery and a narrow board"
+      ],
+      "physics": [
+       {
+        "law": "heat",
+        "say": "Heat spreads from the chips into the case.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Lift off the glass",
+      "place": {
+       "size": 0.1,
+       "complexity": 0.85,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "chips",
+      "name": "The chip",
+      "say": "On the board one chip runs everything.",
+      "from": 1200,
+      "to": null,
+      "turn": 300,
+      "form": "phone-chip",
+      "look": "One black square opens to show the plan inside it.",
+      "trigger": {
+       "say": "One chip is opened.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "One black square"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "Orders are carried out one after another, very fast.",
+        "how": "step"
+       }
+      ],
+      "hand": "Open the chip",
+      "place": {
+       "size": 0.01,
+       "complexity": 0.8,
+       "region": "computing"
+      },
+      "source": [],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  }
+ }
+}

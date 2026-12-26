@@ -1,0 +1,5575 @@
+{
+ "about": "Forms and hands along scale and complexity are choices. Sources marked full, and Madden (abstract), were opened through a reader that answers questions about a page, so none was read line by line; long ones were cut before the end. For every source marked search-snippet only the title in the search results was seen. A form that rests on one of those is marked guess: its mathematics is standard, was written from general knowledge, and still needs the source opened. Checked by computing: the ball and patch bulges, slopes, giant component shares, slot and dice shares, the count of 343 and 169 relations, turns of the solids, thin tree sizes and 1.4404, prime counts and gaps to a million, the Lorenz exponent (0.906 in our own run), the settling rate at rho 10, the loop at rho 350 and its period, the 107 steps and 13 ones, the pair of NAND weights, and the shares under both Lorenz curves. Weak: the start of cubic dice (5000 years) is a guess with no source, and the sizes of dice are choices within the catalogue's range. The four payoffs in the game are the usual ones and are not on the page that was read. The order of the attractor's phases is by how tangled the path is and not by rho, which goes 10, 350, 28. The 1.75e11 weights of one language model and the 784, 30, 10 network were not checked in their sources. A second pass opened pages for function, distribution, linear-map, proof-tree, symmetry-group, quantifiers, sets, neural-network and tangent-vector. There, modelled means that the page supports the form, and numbers that it does not give follow from the formula. Phases that no opened page supports are still marked guess: function as pairs, the path and the tree of the graph, two peaks, the folded proof, one key for all, the first four sets, the field of arrows, words in pairs, groups and nests, and the network with billions of weights. The page on solids gives the orders 12, 24 and 60 and does not name the solids that have them. The author has taken the book on neural networks off his own site, and a copy at LibreTexts was read. Histories were added along time for graph, distribution, linear-map, proof-tree, symmetry-group, quantifiers, sets and neural-network. Function and manifold already have a second axis, and a file can hold only one, so their history is in the story of mathematics.",
+ "sources": {
+  "carroll-1997": {
+   "cite": "Carroll S., 1997, Lecture Notes on General Relativity, chapter 2, Manifolds",
+   "url": "https://ned.ipac.caltech.edu/level5/March01/Carroll3/Carroll2.html",
+   "licence": null,
+   "read": "full"
+  },
+  "hatcher-2002": {
+   "cite": "Hatcher A., 2002, Algebraic Topology, Cambridge University Press",
+   "url": "https://pi.math.cornell.edu/~hatcher/AT/ATpage.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "riehl-2016": {
+   "cite": "Riehl E., 2016, Category Theory in Context, Dover",
+   "url": "https://math.jhu.edu/%7Eeriehl/context.pdf",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "mit-1803sc": {
+   "cite": "Differential Equations, MIT OpenCourseWare 18.03SC",
+   "url": "https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "mit-6006": {
+   "cite": "Introduction to Algorithms, MIT OpenCourseWare 6.006, lecture 6, AVL trees",
+   "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/83cdd705cd418d10d9769b741e34a2b8_MIT6_006F11_lec06.pdf",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "mit-18404": {
+   "cite": "Theory of Computation, MIT OpenCourseWare 18.404J",
+   "url": "https://ocw.mit.edu/courses/18-404j-theory-of-computation-fall-2020/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "mit-24902": {
+   "cite": "Language and its Structure II: Syntax, MIT OpenCourseWare 24.902",
+   "url": "https://ocw.mit.edu/courses/24-902-language-and-its-structure-ii-syntax-fall-2015/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "barabasi-2016": {
+   "cite": "Barabási A.-L., 2016, Network Science, chapter 3, Random Networks",
+   "url": "https://ucilnica.fri.uni-lj.si/pluginfile.php/1147/course/section/1508/book_chapter_3.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "grinstead-1997": {
+   "cite": "Grinstead C. and Snell J., 1997, Introduction to Probability, chapter 9, Central Limit Theorem",
+   "url": "https://stats.libretexts.org/Bookshelves/Probability_Theory/Introductory_Probability_(Grinstead_and_Snell)/09%3A_Central_Limit_Theorem",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "open-logic": {
+   "cite": "The Open Logic Text, Open Logic Project",
+   "url": "https://builds.openlogicproject.org/open-logic-complete.pdf",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "anderson-2022": {
+   "cite": "Anderson C. et al., 2022, Essentials of Linguistics, 2nd edition, chapter 6, Syntax",
+   "url": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/part/chapter-6-syntax/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "sedgewick-wayne": {
+   "cite": "Sedgewick R. and Wayne K., Algorithms, 4th edition, lecture slides 3.3, Balanced Search Trees",
+   "url": "https://algs4.cs.princeton.edu/lectures/keynote/33BalancedSearchTrees.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "caldwell-primes": {
+   "cite": "Caldwell C., How Many Primes Are There?, The PrimePages",
+   "url": "https://t5k.org/howmany.html",
+   "licence": null,
+   "read": "full"
+  },
+  "sprott-lespec": {
+   "cite": "Sprott J. C., Lyapunov Exponent Spectrum Software, University of Wisconsin",
+   "url": "https://sprott.physics.wisc.edu/chaos/lespec.htm",
+   "licence": null,
+   "read": "full"
+  },
+  "madden-2026": {
+   "cite": "Madden R., 2026, Probability in the Pleistocene: Origins and Antiquity of Native American Dice, Games of Chance, and Gambling, American Antiquity 91(3)",
+   "url": "https://www.cambridge.org/core/journals/american-antiquity/article/probability-in-the-pleistocene-origins-and-antiquity-of-native-american-dice-games-of-chance-and-gambling/E38C7B1F4CE7F417D8EFAC5AFEEF20A2",
+   "licence": null,
+   "read": "abstract"
+  },
+  "sciencenews-dice": {
+   "cite": "The oldest known dice date back about 12,000 years in North America, Science News, 2026",
+   "url": "https://www.sciencenews.org/article/oldest-known-dice-north-america",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "eerkens-2022": {
+   "cite": "Eerkens J. and de Voogt A., 2022, Why are Roman-period dice asymmetrical? An experimental and quantitative approach, Archaeological and Anthropological Sciences 14",
+   "url": "https://escholarship.org/content/qt3vt2q0ng/qt3vt2q0ng.pdf?t=rg1ngb",
+   "licence": null,
+   "read": "full"
+  },
+  "ucdavis-2018": {
+   "cite": "Nikos-Rose K., 2018, It's Not How You Play the Game, but How the Dice Were Made, UC Davis, on Eerkens and de Voogt, Acta Archaeologica",
+   "url": "https://ucdavis.edu/news/its-not-how-you-play-game-how-dice",
+   "licence": null,
+   "read": "full"
+  },
+  "brown-2020": {
+   "cite": "Brown T. et al., 2020, Language Models are Few-Shot Learners, arXiv 2005.14165",
+   "url": "https://arxiv.org/abs/2005.14165",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "bbchallenge-2025": {
+   "cite": "The bbchallenge Collaboration, 2025, Determination of the fifth Busy Beaver value, arXiv 2509.12337",
+   "url": "https://arxiv.org/pdf/2509.12337",
+   "licence": null,
+   "read": "full"
+  },
+  "kuhn-sep": {
+   "cite": "Kuhn S., Prisoner's Dilemma, Stanford Encyclopedia of Philosophy, fall 2008 edition",
+   "url": "https://plato.stanford.edu/archives/fall2008/entries/prisoner-dilemma/",
+   "licence": null,
+   "read": "full"
+  },
+  "worldbank-gini": {
+   "cite": "Gini index, metadata glossary, World Bank",
+   "url": "https://databank.worldbank.org/metadataglossary/gender-statistics/series/SI.POV.GINI",
+   "licence": null,
+   "read": "full"
+  },
+  "plato-republic": {
+   "cite": "Plato, The Republic, Book VII, translated by B. Jowett",
+   "url": "https://s2.smu.edu/jkobylka/plato.htm",
+   "licence": null,
+   "read": "full"
+  },
+  "mactutor-groups": {
+   "cite": "MacTutor History of Mathematics, The development of group theory, University of St Andrews",
+   "url": "https://mathshistory.st-andrews.ac.uk/HistTopics/Development_group_theory",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-sets": {
+   "cite": "Ferreirós J., The Early Development of Set Theory, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/settheory-early/",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-quantifiers": {
+   "cite": "Quantifiers and Quantification, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/ENTRIES/quantification/",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-symmetry": {
+   "cite": "Symmetry and Symmetry Breaking, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/ENTRIES/symmetry-breaking/",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-timeline": {
+   "cite": "Timeline of mathematics, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Mathematical_timeline",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-derivative": {
+   "cite": "OpenStax, Calculus Volume 1, section 3.1, Defining the Derivative",
+   "url": "https://openstax.org/books/calculus-volume-1/pages/3-1-defining-the-derivative",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-matrix": {
+   "cite": "Computational complexity of matrix multiplication, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Computational_complexity_of_matrix_multiplication",
+   "licence": null,
+   "read": "full"
+  },
+  "mathlib-2021": {
+   "cite": "The Lean community, 2021, The bottom line, on the mathlib library at the end of 2021",
+   "url": "https://leanprover-community.github.io/blog/posts/2021-the-bottom-line",
+   "licence": null,
+   "read": "full"
+  },
+  "wiki-ann": {
+   "cite": "History of artificial neural networks, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/History_of_artificial_neural_networks",
+   "licence": null,
+   "read": "full"
+  },
+  "nielsen-perceptrons": {
+   "cite": "Nielsen M., Neural Networks and Deep Learning, section 1.2, Perceptrons, as kept by LibreTexts",
+   "url": "https://eng.libretexts.org/Bookshelves/Computer_Science/Applied_Programming/Neural_Networks_and_Deep_Learning_(Nielsen)/01%3A_Using_neural_nets_to_recognize_handwritten_digits/1.02%3A_Perceptrons",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-saddle": {
+   "cite": "OpenStax, Calculus Volume 3, section 4.7, Maxima/Minima Problems",
+   "url": "https://openstax.org/books/calculus-volume-3/pages/4-7-maxima-minima-problems",
+   "licence": null,
+   "read": "full"
+  },
+  "sep-deduction": {
+   "cite": "Natural Deduction Systems in Logic, Stanford Encyclopedia of Philosophy",
+   "url": "https://plato.stanford.edu/entries/natural-deduction/",
+   "licence": null,
+   "read": "full"
+  },
+  "tudelft-maps": {
+   "cite": "Linear Algebra, TU Delft interactive textbook, section 3.3, Some important classes of linear transformations",
+   "url": "https://interactivetextbooks.tudelft.nl/linear-algebra/Chapter3/GeometryofLinearTransformations.html",
+   "licence": null,
+   "read": "full"
+  },
+  "margalit-eigen": {
+   "cite": "Margalit D. and Rabinoff J., Interactive Linear Algebra, Eigenvectors and Eigenvalues",
+   "url": "https://textbooks.math.gatech.edu/ila/eigenvectors.html",
+   "licence": null,
+   "read": "full"
+  },
+  "anderson-ambiguity": {
+   "cite": "Anderson C. et al., 2022, Essentials of Linguistics, 2nd edition, chapter 6, Structural ambiguity",
+   "url": "https://ecampusontario.pressbooks.pub/essentialsoflinguistics2/chapter/structural-ambiguity/",
+   "licence": "CC BY-NC-SA 4.0",
+   "read": "full"
+  },
+  "wiki-galton": {
+   "cite": "Galton board, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Galton_board",
+   "licence": null,
+   "read": "full"
+  },
+  "arapura-turns": {
+   "cite": "Arapura D., notes on algebra, chapter 14, Finite subgroups of the rotation group, Purdue University",
+   "url": "https://www.math.purdue.edu/~arapura/algebra/algebra14.pdf",
+   "licence": null,
+   "read": "full"
+  }
+ },
+ "assets": {
+  "manifold": {
+   "along": "scale",
+   "phases": [
+    {
+     "id": "whole",
+     "name": "The whole surface",
+     "say": "Seen from far off, the surface is plainly curved and closes on itself.",
+     "from": 0,
+     "to": 800,
+     "turn": 40,
+     "form": "whole",
+     "look": "A ball in fine ink lines, turning slowly. Its lines of latitude bunch up towards the edge and pass behind.",
+     "trigger": {
+      "say": "It comes into view from far off.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A round outline",
+      "Lines that bend and close",
+      "A small patch marked on it"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A cap that spans an angle of φ bulges by ½ tan(φ/4) of its own width. Half the ball bulges by half its width.",
+       "how": "exact",
+       "numbers": {
+        "cap_angle_deg": 180,
+        "bulge_per_width": 0.5,
+        "ball_total_curvature_4pi": 1
+       }
+      }
+     ],
+     "hand": "Turn it",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "carroll-1997"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "patch",
+     "name": "A patch and its chart",
+     "say": "Closer in, a patch of the surface still bends, and it can be laid on a flat page as a chart.",
+     "from": 800,
+     "to": 12000,
+     "turn": 400,
+     "form": "patch",
+     "look": "One patch fills the view with its grid. A flat chart floats over it, and each crossing of the grid is tied to its place on the chart.",
+     "trigger": {
+      "say": "It grows until the edge of the ball leaves the page.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A bent grid",
+      "A flat chart above it",
+      "Where two charts overlap"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A chart gives every point of the patch a pair of numbers. No one chart covers a ball, and two are enough.",
+       "how": "exact",
+       "numbers": {
+        "charts_needed_for_a_ball": 2,
+        "seen_angle_deg": 23.1,
+        "bulge_px_when_ball_is_4000_px": 40.4,
+        "seen_width_px": 800
+       }
+      }
+     ],
+     "hand": "Slide the chart across it",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "carroll-1997"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "flat",
+     "name": "Flat, as far as you can see",
+     "say": "Close enough in, the surface cannot be told from a flat page.",
+     "from": 12000,
+     "to": null,
+     "turn": 8000,
+     "form": "flat",
+     "look": "A square grid with straight lines, still but for a small dot walking over it. Nothing on the page shows that the lines will ever meet.",
+     "trigger": {
+      "say": "It grows until its bend is thinner than a line of ink.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A straight, square grid",
+      "No sign of a bend"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "The bulge across the view is w²/8R, so it halves each time the ball doubles in size.",
+       "how": "exact",
+       "numbers": {
+        "bulge_px_when_ball_is_40000_px": 4.0,
+        "seen_width_px": 800,
+        "seen_angle_deg": 2.29
+       }
+      }
+     ],
+     "hand": "Zoom out until the bend comes back",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "carroll-1997"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "sphere",
+      "name": "A ball",
+      "say": "On a ball every loop can be drawn in to a point.",
+      "from": 0,
+      "to": 0.3,
+      "turn": 0.05,
+      "form": "sphere",
+      "look": "A ball with a loop of thread on it. The loop slides over the surface and shrinks to nothing.",
+      "trigger": {
+       "say": "It is the first surface to be drawn.",
+       "kind": "clock",
+       "of": null
+      },
+      "matters": [
+       "A round outline",
+       "A loop that can shrink"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The bend over the whole of it adds up to 2π times 2, whatever shape it is pressed into.",
+        "how": "exact",
+        "numbers": {
+         "euler_number": 2,
+         "holes": 0,
+         "total_curvature_rad": 12.566
+        }
+       }
+      ],
+      "hand": "Pull the loop tight",
+      "place": {
+       "size": null,
+       "complexity": 0.25,
+       "region": "mathematics"
+      },
+      "source": [
+       "hatcher-2002",
+       "carroll-1997"
+      ],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "torus",
+      "name": "A ring",
+      "say": "A ring has a hole, and a loop around it cannot be drawn in.",
+      "from": 0.3,
+      "to": 0.5,
+      "turn": 0.1,
+      "form": "torus",
+      "look": "A square sheet rolls into a tube and the tube bends round to meet itself. A loop of thread stays caught around the hole.",
+      "trigger": {
+       "say": "The reader joins the opposite sides of a square.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A hole through the middle",
+       "A loop that is caught"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "It bends like a ball on its outside and like a saddle on its inside, and the two add up to nothing.",
+        "how": "exact",
+        "numbers": {
+         "euler_number": 0,
+         "holes": 1,
+         "total_curvature_rad": 0
+        }
+       }
+      ],
+      "hand": "Join the sides of the square",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "mathematics"
+      },
+      "source": [
+       "carroll-1997"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "two-holes",
+      "name": "A ring with two holes",
+      "say": "More holes can be added, and each one makes another kind of surface.",
+      "from": 0.5,
+      "to": 0.7,
+      "turn": 0.08,
+      "form": "two-holes",
+      "look": "A second ring grows from the side of the first and the two run together into one skin with two holes.",
+      "trigger": {
+       "say": "The reader joins on another ring.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Two holes",
+       "One unbroken skin"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Each new hole takes 2 from the Euler number, 2 − 2g.",
+        "how": "exact",
+        "numbers": {
+         "euler_number": -2,
+         "holes": 2,
+         "total_curvature_rad": -12.566
+        }
+       }
+      ],
+      "hand": "Add another ring",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "mathematics"
+      },
+      "source": [
+       "carroll-1997"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "three-dimensions",
+      "name": "A space that comes back round",
+      "say": "With three dimensions the surface is a room, and leaving by one wall brings you in at the wall across from it.",
+      "from": 0.7,
+      "to": 1,
+      "turn": 0.1,
+      "form": "three-dimensions",
+      "look": "A cube of thin lines with a bird flying in it. The bird goes out through one face and at the same moment comes in through the opposite one.",
+      "trigger": {
+       "say": "The reader joins the opposite walls of a room.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A room with no edge",
+       "What leaves comes back on the far side"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "A place in it is three numbers, and each is counted only up to its remainder.",
+        "how": "exact",
+        "numbers": {
+         "dimensions": 3,
+         "pairs_of_walls_joined": 3
+        }
+       }
+      ],
+      "hand": "Fly out through a wall",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "mathematics"
+      },
+      "source": [
+       "carroll-1997"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "tangent-vector": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "step",
+     "name": "A small step",
+     "say": "A step from one point to a near one almost says which way the path is going.",
+     "from": 0,
+     "to": 0.15,
+     "turn": 0.02,
+     "form": "step",
+     "look": "A path over the surface with two dots on it and a straight line between them. As the second dot slides towards the first, the line swings round and settles.",
+     "trigger": {
+      "say": "The reader puts a second dot on the path.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two dots on a path",
+      "A short line between them"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "On a circle the step points off by half the angle that it spans, so the error goes as the step does.",
+       "how": "exact",
+       "numbers": {
+        "error_deg_for_step_of_1_radius": 28.65,
+        "error_deg_for_step_of_0_1_radius": 2.86,
+        "error_deg_for_step_of_0_01_radius": 0.286
+       }
+      }
+     ],
+     "hand": "Slide the two dots together",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "mathematics"
+     },
+     "source": [
+      "openstax-derivative",
+      "carroll-1997"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "arrow",
+     "name": "An arrow at a point",
+     "say": "When the step has shrunk to nothing, what is left is an arrow that belongs to one point.",
+     "from": 0.15,
+     "to": 0.35,
+     "turn": 0.05,
+     "form": "arrow",
+     "look": "One arrow with its foot on the surface. It touches along the path and leaves the surface at once, and it grows when the path is run faster.",
+     "trigger": {
+      "say": "The two dots meet.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A foot on the surface",
+      "The way it points",
+      "How long it is"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "It is the rate of change along the path, v = dx/dλ. Paths that agree at the point in heading and speed give the same arrow.",
+       "how": "exact",
+       "numbers": {
+        "length_when_run_twice_as_fast": 2
+       }
+      }
+     ],
+     "hand": "Drag its foot, or bend the path through it",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "mathematics"
+     },
+     "source": [
+      "carroll-1997"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "plane",
+     "name": "The plane of arrows",
+     "say": "All the arrows at one point make a flat plane that touches the surface there.",
+     "from": 0.35,
+     "to": 0.6,
+     "turn": 0.08,
+     "form": "plane",
+     "look": "More paths run through the point and each leaves its arrow, until they lie in a flat sheet that rests on the surface. Two of them are inked darker, and any other is so much of one and so much of the other.",
+     "trigger": {
+      "say": "More paths are drawn through the same point.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A flat sheet touching at one point",
+      "Arrows fanned out from one foot",
+      "Two that make all the others"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "The plane has as many dimensions as the surface. Arrows add tip to foot, and v = a e₁ + b e₂.",
+       "how": "exact",
+       "numbers": {
+        "dimensions_on_a_surface": 2,
+        "arrows_needed_to_make_the_rest": 2
+       }
+      }
+     ],
+     "hand": "Add two arrows, then tilt the point",
+     "place": {
+      "size": null,
+      "complexity": 0.25,
+      "region": "mathematics"
+     },
+     "source": [
+      "carroll-1997"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "field",
+     "name": "A field of arrows",
+     "say": "Give every point an arrow of its own and the surface has a flow.",
+     "from": 0.6,
+     "to": 1,
+     "turn": 0.1,
+     "form": "field",
+     "look": "Short arrows all over the surface, each in the plane of its own point. Small dots ride along them, and on a ball there is always a place where they swirl or stop.",
+     "trigger": {
+      "say": "Every point is given its arrow.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Many arrows, one at each point",
+      "Dots that follow them",
+      "The place where the flow stops"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Around the still points of a field on a ball the turns add up to 2, so there is at least one. On a ring they add up to 0 and there need be none.",
+       "how": "exact",
+       "numbers": {
+        "sum_of_turns_on_a_ball": 2,
+        "sum_of_turns_on_a_ring": 0
+       }
+      },
+      {
+       "law": "rule",
+       "say": "A dot rides the field by taking one short step after another along the arrow under it.",
+       "how": "step"
+      }
+     ],
+     "hand": "Comb the arrows flat",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "carroll-1997",
+      "hatcher-2002"
+     ],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "leaves",
+      "name": "The arrow leaves the surface",
+      "say": "From far off the arrow and the path soon part.",
+      "from": 0,
+      "to": 1200,
+      "turn": 30,
+      "form": "leaves",
+      "look": "The arrow runs straight off into the air while the path bends away beneath it.",
+      "trigger": {
+       "say": "It is seen from far off.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "A straight arrow",
+       "A path that bends away"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The gap grows as the square of the way gone, about s²/2R.",
+        "how": "exact",
+        "numbers": {
+         "gap_in_radii_at_half_a_radius": 0.125,
+         "gap_in_radii_at_a_tenth": 0.005
+        }
+       }
+      ],
+      "hand": "Zoom in on the foot",
+      "place": {
+       "size": null,
+       "complexity": 0.2,
+       "region": "mathematics"
+      },
+      "source": [
+       "openstax-derivative"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "agrees",
+      "name": "The arrow and the path agree",
+      "say": "Close to its foot, the arrow and the path are one line.",
+      "from": 1200,
+      "to": null,
+      "turn": 600,
+      "form": "agrees",
+      "look": "The path has straightened until it lies along the arrow. Only the foot and the head tell one from the other.",
+      "trigger": {
+       "say": "It grows until the gap is thinner than a line of ink.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "One line where there were two",
+       "The foot"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Ten times closer in, the gap is a hundred times smaller and looks ten times smaller.",
+        "how": "exact",
+        "numbers": {
+         "gap_in_radii_at_a_hundredth": 5e-05,
+         "times_smaller_to_the_eye": 10
+        }
+       }
+      ],
+      "hand": "Zoom out until they part",
+      "place": {
+       "size": null,
+       "complexity": 0.2,
+       "region": "mathematics"
+      },
+      "source": [
+       "openstax-derivative"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "function": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "pairs",
+     "name": "A thing in, a thing out",
+     "say": "A function takes each thing you give it to exactly one thing.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0.05,
+     "form": "pairs",
+     "look": "Dots on the left and dots on the right, with one thread from each dot on the left. Two threads may end at one dot, and no dot sends out two.",
+     "trigger": {
+      "say": "A first dot is put in.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One thread from every dot",
+      "No dot with two"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Three things can be sent to two things in 2³ ways.",
+       "how": "exact",
+       "numbers": {
+        "ways_from_3_to_2": 8
+       }
+      }
+     ],
+     "hand": "Tie each thread",
+     "place": {
+      "size": null,
+      "complexity": 0.05,
+      "region": "mathematics"
+     },
+     "source": [
+      "riehl-2016"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "line",
+     "name": "A straight line",
+     "say": "When equal steps in give equal steps out, the function is a line.",
+     "from": 0.2,
+     "to": 0.4,
+     "turn": 0.08,
+     "form": "line",
+     "look": "A dot runs along the floor and another climbs with it, and the path that they mark is straight.",
+     "trigger": {
+      "say": "The dots are packed side by side.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A straight line",
+      "The same climb at every step"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "y = m x + c, and the slope m is the same everywhere.",
+       "how": "exact",
+       "numbers": {
+        "slope_drawn": 0.5
+       }
+      }
+     ],
+     "hand": "Tilt the line",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "mathematics"
+     },
+     "source": [
+      "openstax-derivative"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "curve",
+     "name": "A curve",
+     "say": "On a curve the slope changes from point to point.",
+     "from": 0.4,
+     "to": 0.7,
+     "turn": 0.1,
+     "form": "curve",
+     "look": "The line bends into a bowl. A short straight piece rides along it with the dot and tips as it goes.",
+     "trigger": {
+      "say": "The reader pulls the line out of true.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A bend",
+      "The slope at the dot"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "For y = x² the slope at x is 2x. A step of h away from 1 gives 2 + h, which settles on 2.",
+       "how": "exact",
+       "numbers": {
+        "slope_at_1": 2,
+        "slope_with_step_0_1": 2.1,
+        "slope_with_step_0_01": 2.01
+       }
+      }
+     ],
+     "hand": "Drag the dot, then pull the curve",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "mathematics"
+     },
+     "source": [
+      "openstax-derivative"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "surface",
+     "name": "A surface",
+     "say": "With two things going in, the function is a landscape.",
+     "from": 0.7,
+     "to": 1,
+     "turn": 0.12,
+     "form": "surface",
+     "look": "A sheet of fine lines with a saddle in it. A ball set down on it shows which way is steepest.",
+     "trigger": {
+      "say": "A second thing goes in.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A sheet that rises and falls",
+      "The steepest way down"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "For z = x² − y² the slope is 2x one way and −2y the other. At the middle both are 0 and it is neither a top nor a bottom.",
+       "how": "exact",
+       "numbers": {
+        "slope_x_at_1": 2,
+        "slope_y_at_1": -2,
+        "slope_at_middle": 0
+       }
+      }
+     ],
+     "hand": "Set a ball on it",
+     "place": {
+      "size": null,
+      "complexity": 0.25,
+      "region": "mathematics"
+     },
+     "source": [
+      "openstax-saddle"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "bent",
+      "name": "Curved from here",
+      "say": "At its full size the curve bends.",
+      "from": 0,
+      "to": 1000,
+      "turn": 20,
+      "form": "bent",
+      "look": "The whole bowl of the curve, with a small ring drawn around one point.",
+      "trigger": {
+       "say": "It is seen whole.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "The bend"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Across a width of 1 the curve y = x² leaves its straight line by up to 0.25.",
+        "how": "exact",
+        "numbers": {
+         "gap_at_half_width_0_5": 0.25
+        }
+       }
+      ],
+      "hand": "Zoom in on the ring",
+      "place": {
+       "size": null,
+       "complexity": 0.15,
+       "region": "mathematics"
+      },
+      "source": [
+       "openstax-derivative"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "straight",
+      "name": "Straight from close to",
+      "say": "Look closely at any point of a smooth curve and it turns straight.",
+      "from": 1000,
+      "to": null,
+      "turn": 500,
+      "form": "straight",
+      "look": "Inside the ring the curve has become a line, and its slope can be read off.",
+      "trigger": {
+       "say": "It grows until the bend is thinner than the ink.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "A straight piece",
+       "Its slope"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "A hundred times closer in, the gap from the straight line is ten thousand times smaller.",
+        "how": "exact",
+        "numbers": {
+         "gap_at_half_width_0_005": 2.5e-05
+        }
+       }
+      ],
+      "hand": "Zoom out until it bends",
+      "place": {
+       "size": null,
+       "complexity": 0.15,
+       "region": "mathematics"
+      },
+      "source": [
+       "openstax-derivative"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "graph": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "path",
+     "name": "A path",
+     "say": "Points joined one after another make a path, and one cut breaks it in two.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0.05,
+     "form": "path",
+     "look": "A string of dots that sags and swings when it is pulled.",
+     "trigger": {
+      "say": "The first two points are joined.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Dots in a row",
+      "Links between them"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A path of n points has n − 1 links, and the ends are n − 1 links apart.",
+       "how": "exact",
+       "numbers": {
+        "points": 10,
+        "links": 9,
+        "steps_end_to_end": 9
+       }
+      },
+      {
+       "law": "elastic",
+       "say": "Each link pulls like a spring so that the drawing settles.",
+       "how": "step"
+      }
+     ],
+     "hand": "Pull a point, or cut a link",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "mathematics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "tree",
+     "name": "A tree",
+     "say": "In a tree there is exactly one way from any point to any other.",
+     "from": 0.2,
+     "to": 0.4,
+     "turn": 0.08,
+     "form": "tree",
+     "look": "The string forks and forks again. Cut one link and a whole branch drops away.",
+     "trigger": {
+      "say": "A point takes on a second branch.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Forks",
+      "No way round"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "It has as few links as the path did, and the ends are far closer.",
+       "how": "exact",
+       "numbers": {
+        "points": 15,
+        "links": 14,
+        "steps_end_to_end": 6
+       }
+      },
+      {
+       "law": "elastic",
+       "say": "Each link pulls like a spring so that the drawing settles.",
+       "how": "step"
+      }
+     ],
+     "hand": "Cut a link and see what falls",
+     "place": {
+      "size": null,
+      "complexity": 0.25,
+      "region": "mathematics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "scraps",
+     "name": "Scraps",
+     "say": "Join points by chance, with fewer than one link for each point on average, and only scraps form.",
+     "from": 0.4,
+     "to": 0.55,
+     "turn": 0.06,
+     "form": "scraps",
+     "look": "A field of dots with links dropped in at random. There are pairs, threes and loners, and no piece is large.",
+     "trigger": {
+      "say": "Links are dropped in by chance.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Many small pieces",
+      "Points left alone"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "Each pair is linked with a chance p, and a point has p(N − 1) links on average. Below 1 the largest piece is only about ln N points.",
+       "how": "exact",
+       "numbers": {
+        "mean_links_per_point": 0.5,
+        "critical_mean_links": 1
+       }
+      }
+     ],
+     "hand": "Drop in more links",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "barabasi-2016"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "giant",
+     "name": "One great piece",
+     "say": "Just past one link for each point, most of the scraps run together into one.",
+     "from": 0.55,
+     "to": 0.8,
+     "turn": 0.05,
+     "form": "giant",
+     "look": "The same dots, and in a few more links the scraps catch on one another. One piece spreads across the page and is inked darker.",
+     "trigger": {
+      "say": "The average passes one link for each point.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "One piece that holds most points",
+      "Small scraps outside it"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "The share S of points in the great piece solves S = 1 − e^(−kS).",
+       "how": "exact",
+       "numbers": {
+        "critical_mean_links": 1,
+        "share_at_1_5_links": 0.583,
+        "share_at_2_links": 0.797,
+        "share_at_3_links": 0.94
+       }
+      }
+     ],
+     "hand": "Add links one at a time and watch for the jump",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "barabasi-2016"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "tangle",
+     "name": "A tangle",
+     "say": "With a few more links nobody is left out, and everyone is a few steps from everyone.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "tangle",
+     "look": "A dense net. Set a mark going at one point and it is everywhere in a few beats.",
+     "trigger": {
+      "say": "The average passes the logarithm of the number of points.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Everything joined",
+      "Few steps between any two"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "It is all in one piece once k passes ln N. Any two are about ln N / ln k steps apart.",
+       "how": "exact",
+       "numbers": {
+        "points": 100,
+        "mean_links_to_join_all": 4.6,
+        "steps_apart_at_10_links": 2
+       }
+      },
+      {
+       "law": "spread-on-network",
+       "say": "What starts at one point passes along its links.",
+       "how": "step"
+      }
+     ],
+     "hand": "Start something at one point",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "mathematics"
+     },
+     "source": [
+      "barabasi-2016"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "bridges",
+      "name": "Bridges into links",
+      "say": "Euler shows that a walk over seven bridges depends only on what is joined to what.",
+      "from": 290,
+      "to": 67,
+      "turn": 20,
+      "form": "bridges",
+      "look": "A river town with seven bridges shrinks to four dots and seven lines. A walker tries each way round and is always left with a bridge.",
+      "trigger": {
+       "say": "A town asks for a walk that crosses each bridge once.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Four dots",
+       "Seven links between them"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "A walk over every link once needs no more than two dots with an odd number of links. Here all four are odd.",
+        "how": "exact",
+        "numbers": {
+         "dots": 4,
+         "links": 7,
+         "dots_with_an_odd_number": 4,
+         "most_odd_dots_for_a_walk": 2
+        }
+       }
+      ],
+      "hand": "Try to walk every bridge once",
+      "place": {
+       "size": null,
+       "complexity": 0.1,
+       "region": "mathematics"
+      },
+      "source": [
+       "wiki-timeline"
+      ],
+      "sure": "modelled",
+      "dispute": "Euler wrote in the 1730s and drew no dots and lines. That picture came later. The end of this phase is a choice."
+     },
+     {
+      "id": "chance-links",
+      "name": "Links by chance",
+      "say": "Networks too large to draw are studied by tying dots at random and asking what is likely.",
+      "from": 67,
+      "to": 0,
+      "turn": 8,
+      "form": "chance-links",
+      "look": "Many dots with links that flicker in and out by the throw of a die. The scraps run together all at once.",
+      "trigger": {
+       "say": "The question turns from one network to all of them.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Many dots",
+       "One great piece"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "Each pair is tied with the same chance, and a great piece appears at one link for each dot.",
+        "how": "exact",
+        "numbers": {
+         "critical_mean_links": 1
+        }
+       }
+      ],
+      "hand": "Turn the chance up",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "mathematics"
+      },
+      "source": [
+       "barabasi-2016"
+      ],
+      "sure": "guess",
+      "dispute": "The year is that of the first papers by Erdős and Rényi and comes from general knowledge. Gilbert wrote the same year."
+     }
+    ]
+   }
+  },
+  "distribution": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "few",
+     "name": "A few balls",
+     "say": "The first few balls fall anywhere and make no shape.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.03,
+     "form": "few",
+     "look": "Balls drop one at a time through ten rows of pins. Each goes left or right at every pin and lands in one of eleven slots.",
+     "trigger": {
+      "say": "The first ball is dropped.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Balls in slots",
+      "No shape yet"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "At every pin the chance is one half each way, so each of the 1024 ways down is as likely as any other.",
+       "how": "exact",
+       "numbers": {
+        "rows_of_pins": 10,
+        "slots": 11,
+        "ways_down": 1024
+       }
+      },
+      {
+       "law": "ballistic",
+       "say": "A ball falls and bounces between the pins.",
+       "how": "step"
+      }
+     ],
+     "hand": "Drop a ball",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "mathematics"
+     },
+     "source": [
+      "wiki-galton"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "heap",
+     "name": "A heap in steps",
+     "say": "After many balls the middle slots are full and the end ones almost empty.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.08,
+     "form": "heap",
+     "look": "A stepped heap, tall in the middle and even on both sides.",
+     "trigger": {
+      "say": "Hundreds of balls have been dropped.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Tallest in the middle",
+      "Steps down on both sides"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "A slot k gets C(10, k) / 1024 of the balls, because more ways lead to the middle.",
+       "how": "exact",
+       "numbers": {
+        "share_middle_slot": 0.246,
+        "share_next_slot": 0.205,
+        "share_end_slot": 0.00098,
+        "spread_slots": 1.58
+       }
+      }
+     ],
+     "hand": "Drop a thousand",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "mathematics"
+     },
+     "source": [
+      "wiki-galton"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "bell",
+     "name": "The bell curve",
+     "say": "With more rows the steps grow too fine to see and the heap becomes a smooth curve.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.1,
+     "form": "bell",
+     "look": "The steps narrow and melt into one curve with its two bends. A band in the middle shades two thirds of what is under it.",
+     "trigger": {
+      "say": "The rows of pins grow in number.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "One smooth hump",
+      "How wide it is"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "y = e^(−(x − μ)²/2σ²) / σ√(2π), and the curve changes its bend at one σ from the middle.",
+       "how": "exact",
+       "numbers": {
+        "share_within_1_sd": 0.6827,
+        "share_within_2_sd": 0.9545,
+        "share_within_3_sd": 0.9973
+       }
+      }
+     ],
+     "hand": "Widen the spread",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "mathematics"
+     },
+     "source": [
+      "wiki-galton"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "two-peaks",
+     "name": "Two peaks",
+     "say": "When two kinds are mixed the curve can have two peaks, and its average may describe nobody.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.08,
+     "form": "two-peaks",
+     "look": "The hump pulls apart into two. The mark for the average stands in the dip between them.",
+     "trigger": {
+      "say": "Two groups are poured into one heap.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two humps",
+      "The average in the dip"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "Two equal bells of the same width show two peaks only when their middles are more than 2σ apart.",
+       "how": "exact",
+       "numbers": {
+        "sd_apart_when_peaks_part": 2,
+        "sd_apart_drawn": 4
+       }
+      }
+     ],
+     "hand": "Pull the two groups apart",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "ways-counted",
+      "name": "Counting the ways",
+      "say": "Pascal and Fermat count every way a game can end.",
+      "from": 372,
+      "to": 152,
+      "turn": 20,
+      "form": "ways-counted",
+      "look": "A small tree of heads and tails opens from one coin, and its ends are heaped by how many heads they have.",
+      "trigger": {
+       "say": "A game is stopped early and the stakes have to be shared.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A tree of ways",
+       "Heaps of equal ends"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "After four throws of a coin the 16 ways fall into heaps of 1, 4, 6, 4 and 1.",
+        "how": "exact",
+        "numbers": {
+         "throws": 4,
+         "ways": 16,
+         "largest_heap": 6
+        }
+       }
+      ],
+      "hand": "Add one more throw",
+      "place": {
+       "size": null,
+       "complexity": 0.15,
+       "region": "mathematics"
+      },
+      "source": [
+       "wiki-timeline"
+      ],
+      "sure": "modelled",
+      "dispute": "The triangle of these numbers was known in India, Persia and China long before. De Moivre found the smooth curve in 1733, by general knowledge."
+     },
+     {
+      "id": "falling-balls",
+      "name": "A board that draws it",
+      "say": "Galton builds a board on which falling balls draw the curve by themselves.",
+      "from": 152,
+      "to": 0,
+      "turn": 10,
+      "form": "falling-balls",
+      "look": "Balls rattle down through rows of pins and pile up in slots, and the tops of the piles make a bell.",
+      "trigger": {
+       "say": "Galton shows his board at a lecture in London.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Balls among pins",
+       "A bell of piles"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "Each pin sends a ball left or right with the same chance, and many small chances add up to a bell.",
+        "how": "exact",
+        "numbers": {
+         "chance_of_right_at_a_pin": 0.5
+        }
+       }
+      ],
+      "hand": "Pour the balls in",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "mathematics"
+      },
+      "source": [
+       "wiki-galton"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "linear-map": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "stretch",
+     "name": "A stretch",
+     "say": "Pull one arrow longer and the whole grid stretches with it.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0.05,
+     "form": "stretch",
+     "look": "A square grid with two arrows at its middle. One is pulled out, and each square becomes the same oblong.",
+     "trigger": {
+      "say": "The reader pulls one arrow.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two arrows",
+      "A grid that follows"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "(x, y) goes to (a x, d y), and every area is multiplied by a d. An arrow along either side only grows, by a or by d.",
+       "how": "exact",
+       "numbers": {
+        "a": 2,
+        "d": 1,
+        "area_times": 2
+       }
+      }
+     ],
+     "hand": "Pull an arrow",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "mathematics"
+     },
+     "source": [
+      "margalit-eigen"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "shear",
+     "name": "A lean and a turn",
+     "say": "Wherever the two arrows go, the grid follows, and its lines stay straight and evenly spaced.",
+     "from": 0.2,
+     "to": 0.4,
+     "turn": 0.08,
+     "form": "shear",
+     "look": "The grid leans like a pack of cards, then turns as a whole. The middle never moves.",
+     "trigger": {
+      "say": "The reader swings an arrow round.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Lines stay straight",
+      "The middle stays still"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "(x, y) goes to x times the first arrow and y times the second. A lean keeps every area, for ad − bc is still 1.",
+       "how": "exact",
+       "numbers": {
+        "shear": 1,
+        "area_times": 1
+       }
+      }
+     ],
+     "hand": "Drag both arrows and carry the grid",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "mathematics"
+     },
+     "source": [
+      "tudelft-maps"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "kept",
+     "name": "The ways it keeps",
+     "say": "Most arrows are swung round, but a few only grow or shrink.",
+     "from": 0.4,
+     "to": 0.6,
+     "turn": 0.08,
+     "form": "kept",
+     "look": "A ring of arrows. As the map acts they all swing, except two that keep to their lines and are inked darker.",
+     "trigger": {
+      "say": "The reader looks for an arrow that does not swing.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two lines that do not turn",
+      "How much each one grows"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A v = λ v. For the rows 2, 1 and 1, 2 the kept lines are the two diagonals.",
+       "how": "exact",
+       "numbers": {
+        "growth_on_first_line": 3,
+        "growth_on_second_line": 1,
+        "area_times": 3
+       }
+      }
+     ],
+     "hand": "Turn an arrow until it keeps its line",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "mathematics"
+     },
+     "source": [
+      "margalit-eigen"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "flat",
+     "name": "Pressed flat",
+     "say": "When the two arrows fall on one line the whole plane is pressed into it, and it cannot be undone.",
+     "from": 0.6,
+     "to": 0.8,
+     "turn": 0.06,
+     "form": "flat",
+     "look": "The grid closes like a fan until all of it lies along one line. Points that were far apart land on each other.",
+     "trigger": {
+      "say": "The two arrows are laid along one line.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A plane pressed to a line",
+      "Different points in one place"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "ad − bc = 0, so there is no way back.",
+       "how": "exact",
+       "numbers": {
+        "area_times": 0,
+        "dimensions_left": 1
+       }
+      }
+     ],
+     "hand": "Lay one arrow on the other",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "mathematics"
+     },
+     "source": [
+      "tudelft-maps",
+      "margalit-eigen"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "many",
+     "name": "Many directions",
+     "say": "With hundreds of directions the arrows no longer fit on a page, but the rule is the same.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "many",
+     "look": "The grid gives way to a table of small squares, dark for large numbers. A strip of numbers goes in on one side and a strip comes out below.",
+     "trigger": {
+      "say": "More directions are added than can be drawn.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A table of numbers",
+      "A strip in and a strip out"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Each number out is a sum over all the numbers in, y = A x.",
+       "how": "exact",
+       "numbers": {
+        "numbers_in": 784,
+        "numbers_out": 30,
+        "numbers_in_the_table": 23520
+       }
+      }
+     ],
+     "hand": "Brush numbers into the strip",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "margalit-eigen",
+      "wiki-matrix"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "rods-in-rows",
+      "name": "Rods in rows",
+      "say": "Reckoners in China lay the numbers of several unknowns in a table and clear it row by row.",
+      "from": 2175,
+      "to": 172,
+      "turn": 100,
+      "form": "rods-in-rows",
+      "look": "Rods in a grid of cells. One row is taken from another until a staircase of blanks is left.",
+      "trigger": {
+       "say": "A sum has several unknowns at once.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A table of rods",
+       "Blanks in a staircase"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "Take a multiple of one row from another, and the answer does not change.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Take one row from another",
+      "place": {
+       "size": null,
+       "complexity": 0.2,
+       "region": "mathematics"
+      },
+      "source": [
+       "wiki-timeline"
+      ],
+      "sure": "modelled",
+      "dispute": "The date is for the book of Nine Chapters and is round. The way is older than what survives."
+     },
+     {
+      "id": "tables-that-multiply",
+      "name": "Tables that multiply",
+      "say": "A table of numbers becomes a thing of its own, which can be multiplied and made into a group.",
+      "from": 172,
+      "to": 57,
+      "turn": 10,
+      "form": "tables-that-multiply",
+      "look": "Two square tables slide together and a third drops out. Swap the two and a different one drops out.",
+      "trigger": {
+       "say": "Cayley treats tables as things to reckon with.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Two tables into one",
+       "The order matters"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "For two tables of 2 by 2 the school way takes 8 products.",
+        "how": "exact",
+        "numbers": {
+         "products_for_2_by_2": 8
+        }
+       }
+      ],
+      "hand": "Swap the two tables",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "mathematics"
+      },
+      "source": [
+       "mactutor-groups",
+       "wiki-matrix"
+      ],
+      "sure": "modelled",
+      "dispute": "The year is that in which Cayley counted tables among groups. Others used them before him under other names."
+     },
+     {
+      "id": "fewer-products",
+      "name": "Fewer products",
+      "say": "Strassen finds that tables can be multiplied with less work than anyone thought.",
+      "from": 57,
+      "to": 0,
+      "turn": 1,
+      "form": "fewer-products",
+      "look": "Eight small blocks light up and then only seven. Large tables fold into blocks, and the saving repeats at each fold.",
+      "trigger": {
+       "say": "Strassen tries to show that eight are needed and finds seven.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Seven blocks and not eight",
+       "Tables folded in tables"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "With 7 products for 2 by 2 the work grows as n to the power log₂ 7. The best power known in 2026 is 2.371177.",
+        "how": "exact",
+        "numbers": {
+         "products_for_2_by_2": 7,
+         "power_of_n": 2.8074,
+         "best_power_known_2026": 2.371177
+        }
+       }
+      ],
+      "hand": "Fold the table again",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "computing"
+      },
+      "source": [
+       "wiki-matrix"
+      ],
+      "sure": "modelled",
+      "dispute": "What Strassen set out to show is from general knowledge."
+     }
+    ]
+   }
+  },
+  "proof-tree": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "step",
+     "name": "One step",
+     "say": "If the lines above are true, the line below has to be.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.05,
+     "form": "step",
+     "look": "Two short lines of writing, a rule drawn under them, and a third line beneath it.",
+     "trigger": {
+      "say": "The reader lays down two claims.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two lines above",
+      "One line below"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "From A, and from if A then B, you may write B.",
+       "how": "step",
+       "numbers": {
+        "lines_above": 2,
+        "lines_below": 1
+       }
+      }
+     ],
+     "hand": "Take away a line and see what falls",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "logic"
+     },
+     "source": [
+      "sep-deduction"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "branches",
+     "name": "Steps upon steps",
+     "say": "What one step proves, the next can use, and the proof grows into a tree.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.08,
+     "form": "branches",
+     "look": "Each upper line has a rule of its own above it, up to claims that stand on nothing. The conclusion is at the foot.",
+     "trigger": {
+      "say": "A line at the top is asked to prove itself.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "The conclusion at the foot",
+      "What it stands on"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A line stands only while every line above it does. Three layers of two make 2⁴ − 1 lines.",
+       "how": "step",
+       "numbers": {
+        "layers_of_steps": 3,
+        "lines": 15
+       }
+      }
+     ],
+     "hand": "Pull out a step and see what falls",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "logic"
+     },
+     "source": [
+      "sep-deduction"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "suppose",
+     "name": "Suppose",
+     "say": "A proof can suppose something for a while and pay it back at the end.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.08,
+     "form": "suppose",
+     "look": "One leaf is written in brackets. When the step that uses it up is made, the leaf is struck through and the claim below begins with if.",
+     "trigger": {
+      "say": "The reader supposes something.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A leaf in brackets",
+      "The step that strikes it out"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "If B follows from supposing A, you may write if A then B, and A is no longer owed.",
+       "how": "step",
+       "numbers": {
+        "claims_still_owed": 0
+       }
+      }
+     ],
+     "hand": "Suppose something, then pay it back",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "logic"
+     },
+     "source": [
+      "sep-deduction"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "folded",
+     "name": "A book of proofs",
+     "say": "Whole branches fold into one line that others can stand on.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.1,
+     "form": "folded",
+     "look": "Branches close like fans into single named lines, and the lines stack into a deep tree. Tap a name and its branch opens.",
+     "trigger": {
+      "say": "A branch is given a name.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Folded branches with names",
+      "A long way down to the foot"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A proved line may be used again without its proof. Folding hides steps and removes none.",
+       "how": "step"
+      }
+     ],
+     "hand": "Fold a branch, then open it",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "from-axioms",
+      "name": "From a few claims",
+      "say": "Euclid rests every line on earlier ones, down to a few that are taken as given.",
+      "from": 2325,
+      "to": 92,
+      "turn": 100,
+      "form": "from-axioms",
+      "look": "A few lines at the foot of a page and hundreds above them, each with fine threads to the ones that it uses.",
+      "trigger": {
+       "say": "Euclid sets the geometry of his day in order.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A few lines at the foot",
+       "Threads from each line down"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "A line stands only on lines that come before it.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Pull out one line at the foot",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "logic"
+      },
+      "source": [
+       "wiki-timeline"
+      ],
+      "sure": "modelled",
+      "dispute": "The date is round, and much in the book is by others before him."
+     },
+     {
+      "id": "drawn-as-tree",
+      "name": "Drawn as a tree",
+      "say": "Gentzen draws a proof as a tree, with what is supposed at the leaves and what is proved at the root.",
+      "from": 92,
+      "to": 50,
+      "turn": 5,
+      "form": "drawn-as-tree",
+      "look": "Lines gather in pairs over a short bar and run down to one. A leaf that has been paid back is struck out.",
+      "trigger": {
+       "say": "Two logicians set down the steps that people really use.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Leaves above",
+       "One line at the root"
+      ],
+      "physics": [
+       {
+        "law": "by-hand",
+        "say": "To prove if A then B, suppose A, reach B, and strike A out.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Strike out a leaf",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "logic"
+      },
+      "source": [
+       "sep-deduction"
+      ],
+      "sure": "modelled",
+      "dispute": "Jaśkowski published the same idea in the same year, and drew boxes and not trees."
+     },
+     {
+      "id": "by-machine",
+      "name": "Too long to read",
+      "say": "The proof that four colours are enough has so many cases that a computer has to check them.",
+      "from": 50,
+      "to": 6,
+      "turn": 1,
+      "form": "by-machine",
+      "look": "A tree with one branch that opens into a great comb of small leaves. A mark runs along them faster than the eye can follow.",
+      "trigger": {
+       "say": "Appel and Haken let a computer do the last part.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A branch with too many leaves",
+       "A mark that runs along them"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "Each case is settled by the same few steps.",
+        "how": "step"
+       }
+      ],
+      "hand": "Slow the mark down",
+      "place": {
+       "size": null,
+       "complexity": 0.5,
+       "region": "logic"
+      },
+      "source": [
+       "wiki-timeline"
+      ],
+      "sure": "modelled",
+      "dispute": "Many did not take it for a proof at first. Later it was checked again with a proof assistant, by general knowledge."
+     },
+     {
+      "id": "shared-library",
+      "name": "A library of proofs",
+      "say": "Proofs are written so that a computer checks every step, and tens of thousands stand on one another.",
+      "from": 6,
+      "to": 0,
+      "turn": 3,
+      "form": "shared-library",
+      "look": "Whole trees fold into single lines and the lines fill shelves. A new one lights every line below it as it is checked.",
+      "trigger": {
+       "say": "People build one library together.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Shelves of folded proofs",
+       "A light that runs to the foot"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "A line is let in only when a small checker accepts every step.",
+        "how": "step",
+        "numbers": {
+         "theorems_end_of_2020": 44038,
+         "theorems_end_of_2021": 72847,
+         "definitions_end_of_2021": 24861,
+         "people_end_of_2021": 209
+        }
+       }
+      ],
+      "hand": "Open a line to the foot",
+      "place": {
+       "size": null,
+       "complexity": 0.6,
+       "region": "logic"
+      },
+      "source": [
+       "mathlib-2021"
+      ],
+      "sure": "measured",
+      "dispute": "The counts are for one library. It began a few years earlier, and other proof assistants are decades older."
+     }
+    ]
+   }
+  },
+  "symmetry-group": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "four-faces",
+     "name": "Four faces",
+     "say": "There are 12 ways to turn this solid so that it looks as if it had not moved.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.05,
+     "form": "four-faces",
+     "look": "A solid with four three-sided faces. It turns about a corner by a third of the way round and fits its own outline again.",
+     "trigger": {
+      "say": "The reader turns it.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Four faces",
+      "It fits its own outline"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Any edge can be laid on any edge in two ways, so the turns number twice the edges. 1 + 8 + 3 = 12.",
+       "how": "exact",
+       "numbers": {
+        "turns": 12,
+        "edges": 6
+       }
+      }
+     ],
+     "hand": "Turn it until it fits",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "mathematics"
+     },
+     "source": [
+      "arapura-turns"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "cube",
+     "name": "A cube",
+     "say": "A cube has 24 turns, and doing two of them in the other order can end somewhere else.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.08,
+     "form": "cube",
+     "look": "A cube with one marked face. Two copies are given the same two turns in opposite order and end up different.",
+     "trigger": {
+      "say": "The reader makes one turn after another.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Six faces",
+      "The order of two turns"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Twice its 12 edges. 1 + 9 + 8 + 6 = 24. Any two turns made one after the other are again one of the 24.",
+       "how": "exact",
+       "numbers": {
+        "turns": 24,
+        "edges": 12
+       }
+      }
+     ],
+     "hand": "Make two turns, then swap them",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "arapura-turns"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "twenty-faces",
+     "name": "Twenty faces",
+     "say": "The most that a solid with equal, regular faces can have is 60 turns.",
+     "from": 0.5,
+     "to": 0.8,
+     "turn": 0.08,
+     "form": "twenty-faces",
+     "look": "A solid with twenty three-sided faces. It turns about a corner by fifths, about a face by thirds and about an edge by halves.",
+     "trigger": {
+      "say": "It is cut to twenty faces.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Twenty faces",
+      "Five round each corner"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "24 fifth turns, 20 third turns, 15 half turns and the one that does nothing.",
+       "how": "exact",
+       "numbers": {
+        "turns": 60,
+        "edges": 30,
+        "fifth_turns": 24,
+        "third_turns": 20,
+        "half_turns": 15
+       }
+      }
+     ],
+     "hand": "Combine two turns",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "arapura-turns"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "ball",
+     "name": "A ball",
+     "say": "A ball fits its own outline however it is turned, by any amount.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "ball",
+     "look": "The faces grow finer and round off into a ball. It turns freely and only a mark on it shows that it has.",
+     "trigger": {
+      "say": "Its faces are rounded away.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A smooth outline",
+      "A mark that shows the turn"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A turn is a line to turn about and an angle, which takes three numbers. There is no smallest turn.",
+       "how": "exact",
+       "numbers": {
+        "numbers_that_name_a_turn": 3
+       }
+      }
+     ],
+     "hand": "Spin it by any amount",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "mathematics"
+     },
+     "source": [
+      "arapura-turns"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "carved-stones",
+      "name": "Stones with many faces",
+      "say": "People in Scotland carve balls of stone with knobs set evenly all round.",
+      "from": 4025,
+      "to": 194,
+      "turn": 200,
+      "form": "carved-stones",
+      "look": "A stone ball that fits the hand, with six even knobs. It turns and looks the same again.",
+      "trigger": {
+       "say": "A carver shares out the ball evenly.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Even knobs",
+       "The same from many sides"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "A ball with six even knobs has the turns of a cube.",
+        "how": "exact",
+        "numbers": {
+         "knobs_drawn": 6,
+         "turns": 24
+        }
+       }
+      ],
+      "hand": "Turn it until it looks the same",
+      "place": {
+       "size": null,
+       "complexity": 0.1,
+       "region": "mathematics"
+      },
+      "source": [
+       "wiki-timeline"
+      ],
+      "sure": "modelled",
+      "dispute": "What the balls were for is not known, and nothing shows that anyone counted the turns. The date is round."
+     },
+     {
+      "id": "swaps",
+      "name": "Swaps of the roots",
+      "say": "Galois looks at which swaps of the answers to an equation leave everything true.",
+      "from": 194,
+      "to": 172,
+      "turn": 2,
+      "form": "swaps",
+      "look": "Five dots change places in pairs and rings. Some swaps are inked and the rest fade.",
+      "trigger": {
+       "say": "Galois asks why the fifth power has no formula.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Five dots",
+       "Swaps between them"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Five things can be put in order in 120 ways, and the 60 even ones cannot be broken into smaller steps.",
+        "how": "exact",
+        "numbers": {
+         "orders_of_five": 120,
+         "even_orders": 60
+        }
+       }
+      ],
+      "hand": "Swap two dots",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "mathematics"
+      },
+      "source": [
+       "mactutor-groups"
+      ],
+      "sure": "measured",
+      "dispute": "He wrote in 1831 and was printed only in 1846. Lagrange, Ruffini, Cauchy and Abel had come close."
+     },
+     {
+      "id": "table",
+      "name": "Only the table",
+      "say": "Cayley sees that what the things are does not matter, only how one move follows another.",
+      "from": 172,
+      "to": 154,
+      "turn": 2,
+      "form": "table",
+      "look": "The dots fade and a square table is left, with each sign once in every row and column.",
+      "trigger": {
+       "say": "Cayley writes down what every group has in common.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A square table",
+       "Each sign once in a row"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "Read the row, read the column, and the cell says what the two moves come to.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Pick two moves and find their cell",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "mathematics"
+      },
+      "source": [
+       "mactutor-groups"
+      ],
+      "sure": "measured",
+      "dispute": "Few took it up at the time, and he came back to it in 1878."
+     },
+     {
+      "id": "geometry-by-moves",
+      "name": "A geometry is its moves",
+      "say": "Klein says that a geometry is what stays the same under a group of moves.",
+      "from": 154,
+      "to": 87,
+      "turn": 5,
+      "form": "geometry-by-moves",
+      "look": "A figure slides, turns, stretches and is seen aslant. As more moves are let in, fewer things about it stay the same.",
+      "trigger": {
+       "say": "Klein looks for what all the geometries share.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A figure that moves",
+       "What stays the same"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Slides and turns keep lengths. Stretches keep only angles and shape.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Let in one more kind of move",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "mathematics"
+      },
+      "source": [
+       "mactutor-groups"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "particles",
+      "name": "What a particle is",
+      "say": "Wigner sorts the particles by how they answer to the turns and shifts of space and time.",
+      "from": 87,
+      "to": 0,
+      "turn": 5,
+      "form": "particles",
+      "look": "Dots stand at the corners of a pattern that turns about its middle. One corner is empty, and then it is filled.",
+      "trigger": {
+       "say": "Groups are brought to the atom.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A pattern of dots",
+       "One empty corner"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The pattern of ten has rows of 4, 3, 2 and 1. The last was missing and was foretold.",
+        "how": "exact",
+        "numbers": {
+         "particles_in_the_pattern": 10,
+         "year_foretold": 1962
+        }
+       }
+      ],
+      "hand": "Turn the pattern",
+      "place": {
+       "size": null,
+       "complexity": 0.5,
+       "region": "physics"
+      },
+      "source": [
+       "sep-symmetry"
+      ],
+      "sure": "measured",
+      "dispute": "The rows of the pattern are from general knowledge. The particle was seen in 1964."
+     }
+    ]
+   }
+  },
+  "syntax-tree": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "pair",
+     "name": "Two words",
+     "say": "Two words can join to make a sentence.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.05,
+     "form": "pair",
+     "look": "The words birds and sing stand side by side, and two thin lines rise from them and meet.",
+     "trigger": {
+      "say": "Two words are put together.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two words",
+      "The point where they join"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A sentence is a noun phrase and a verb phrase.",
+       "how": "step",
+       "numbers": {
+        "words": 2,
+        "ways_to_pair_up": 1
+       }
+      }
+     ],
+     "hand": "Swap the words",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "language"
+     },
+     "source": [
+      "anderson-2022",
+      "mit-24902"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "phrases",
+     "name": "Words in groups",
+     "say": "Words make groups, and a group moves as one.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.08,
+     "form": "phrases",
+     "look": "The words the small bird hang from one point and sang in the garden from another. Lift the point and all of its words come with it.",
+     "trigger": {
+      "say": "A word brings others along.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Groups that hang together",
+      "One top"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Each phrase is built from a word and other phrases. What can be replaced by one word is a group.",
+       "how": "step",
+       "numbers": {
+        "words": 7
+       }
+      }
+     ],
+     "hand": "Move a group",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "language"
+     },
+     "source": [
+      "anderson-2022",
+      "mit-24902"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "two-readings",
+     "name": "One string, two trees",
+     "say": "The same words in the same order can hang from two different trees.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.06,
+     "form": "two-readings",
+     "look": "I saw the man with the telescope. The last three words swing from the man to the seeing and back, and the words never change places.",
+     "trigger": {
+      "say": "A group could hang from two places.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One row of words",
+      "Two ways to hang it"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The tree carries the meaning and not the row alone. Seven words can be paired up in 132 ways, and grammar allows few of them.",
+       "how": "step",
+       "numbers": {
+        "readings": 2,
+        "words": 7,
+        "ways_to_pair_up": 132
+       }
+      }
+     ],
+     "hand": "Hang the last group somewhere else",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "language"
+     },
+     "source": [
+      "anderson-ambiguity"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "nest",
+     "name": "Sentences in sentences",
+     "say": "A sentence can hold another sentence, and that one another, with no last one.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.08,
+     "form": "nest",
+     "look": "This is the cat that chased the rat that ate the malt. Each clause opens inside the last, and each can fold into one word.",
+     "trigger": {
+      "say": "A clause is put inside a clause.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "The same shape inside itself",
+      "Clauses that fold away"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The rule for a sentence calls on a phrase whose rule can call on a sentence.",
+       "how": "step",
+       "numbers": {
+        "clauses_drawn": 3
+       }
+      }
+     ],
+     "hand": "Add another clause",
+     "place": {
+      "size": null,
+      "complexity": 0.6,
+      "region": "language"
+     },
+     "source": [
+      "anderson-2022",
+      "mit-24902"
+     ],
+     "sure": "guess",
+     "dispute": null
+    }
+   ]
+  },
+  "search-tree": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "ten",
+     "name": "Ten things in order",
+     "say": "Smaller goes left and larger goes right, so each look throws away a whole side.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0.05,
+     "form": "ten",
+     "look": "Ten numbers hung in a tree. A mark drops from the top and turns left or right at each number until it lands.",
+     "trigger": {
+      "say": "The first numbers are put in.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A top and its two sides",
+      "The mark on its way down"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Compare, then go left or right. Ten things fit in four levels.",
+       "how": "step",
+       "numbers": {
+        "things": 10,
+        "looks_at_most": 4
+       }
+      }
+     ],
+     "hand": "Look something up",
+     "place": {
+      "size": null,
+      "complexity": 0.25,
+      "region": "computing"
+     },
+     "source": [
+      "sedgewick-wayne"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "leaning",
+     "name": "All to one side",
+     "say": "Put things in already sorted and the tree grows into a stick.",
+     "from": 0.2,
+     "to": 0.4,
+     "turn": 0.06,
+     "form": "leaning",
+     "look": "Each new number hangs to the right of the last, and the tree leans over into one long chain. The mark has to walk all of it.",
+     "trigger": {
+      "say": "Numbers arrive in order.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One long chain",
+      "A slow walk down"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The worst case is one look for each of the N things.",
+       "how": "step",
+       "numbers": {
+        "things": 1000,
+        "looks_at_most": 1000,
+        "looks_on_average_random_order": 13.8
+       }
+      }
+     ],
+     "hand": "Put in 1, 2, 3, 4",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "computing"
+     },
+     "source": [
+      "sedgewick-wayne"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "set-straight",
+     "name": "Set straight",
+     "say": "The tree turns about a link, keeps its order, and is short again.",
+     "from": 0.4,
+     "to": 0.6,
+     "turn": 0.06,
+     "form": "set-straight",
+     "look": "A point swings up and the one above it swings down. The chain folds into a tree with level feet, and left to right nothing has changed places.",
+     "trigger": {
+      "say": "One side grows too deep.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A turn about one link",
+      "Level feet"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A turn keeps the order. With red and black links no way down is longer than 2 log₂ N.",
+       "how": "step",
+       "numbers": {
+        "things": 1000,
+        "looks_at_most_red_black": 19.9,
+        "looks_when_level": 10
+       }
+      }
+     ],
+     "hand": "Turn it about a link",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "computing"
+     },
+     "source": [
+      "sedgewick-wayne"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "sparest",
+     "name": "The thinnest that will do",
+     "say": "The thinnest tree that still keeps its balance grows by the golden ratio.",
+     "from": 0.6,
+     "to": 0.8,
+     "turn": 0.06,
+     "form": "sparest",
+     "look": "At every point one side is one level deeper than the other. Each tree is made of the last two, joined under a new top.",
+     "trigger": {
+      "say": "As many points as possible are taken away.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One side always a level deeper",
+      "Each made of the two before"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "n(h) = n(h−1) + n(h−2) + 1, so it grows by φ at each level and its depth is at most 1.44 log₂ N.",
+       "how": "exact",
+       "numbers": {
+        "golden_ratio": 1.6180339887,
+        "depth_factor": 1.4404,
+        "points_in_7_levels": 33,
+        "points_in_10_levels": 143
+       }
+      }
+     ],
+     "hand": "Take points away until it tips",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "computing"
+     },
+     "source": [
+      "mit-6006"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "billion",
+     "name": "A billion things",
+     "say": "In a tree of a billion things, any one is thirty looks away.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "billion",
+     "look": "The tree runs off the foot of the page and its far branches fold into numbers. The mark drops through thirty levels and lands.",
+     "trigger": {
+      "say": "The tree is filled.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Thirty levels",
+      "Branches folded into numbers"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Each level doubles what the tree can hold, 2³⁰ − 1 in thirty.",
+       "how": "step",
+       "numbers": {
+        "things": 1000000000.0,
+        "looks_when_level": 30,
+        "things_in_30_levels": 1073741823
+       }
+      }
+     ],
+     "hand": "Look up one in a billion",
+     "place": {
+      "size": null,
+      "complexity": 0.55,
+      "region": "computing"
+     },
+     "source": [
+      "sedgewick-wayne"
+     ],
+     "sure": "guess",
+     "dispute": null
+    }
+   ]
+  },
+  "primes": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "sieve",
+     "name": "Crossing out",
+     "say": "Cross out every multiple of two, three, five and seven, and what is left below a hundred is prime.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0.05,
+     "form": "sieve",
+     "look": "The numbers to a hundred in rows. A stroke hops through them in twos, then threes, and the ones it never hits are inked.",
+     "trigger": {
+      "say": "The reader picks a number to cross out by.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Numbers left standing",
+      "The hop of each stroke"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "A number that is not prime has a factor no larger than its square root, so to 100 it is enough to go to 7.",
+       "how": "step",
+       "numbers": {
+        "primes_to_100": 25,
+        "last_number_to_cross_by": 7
+       }
+      }
+     ],
+     "hand": "Cross out multiples",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "mathematics"
+     },
+     "source": [
+      "caldwell-primes"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "stairs",
+     "name": "A ragged stair",
+     "say": "Count the primes as you go and the count climbs in uneven steps.",
+     "from": 0.3,
+     "to": 0.6,
+     "turn": 0.08,
+     "form": "stairs",
+     "look": "A stair that goes up by one at each prime. Some treads are two long and some much longer, and no pattern holds.",
+     "trigger": {
+      "say": "The count is drawn as a line.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Uneven steps",
+      "Pairs close together"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "π(x) goes up by one at every prime.",
+       "how": "exact",
+       "numbers": {
+        "primes_to_100": 25,
+        "primes_to_1000": 168,
+        "longest_gap_below_100": 8
+       }
+      }
+     ],
+     "hand": "Walk up the stair",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "caldwell-primes"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "curve",
+     "name": "A smooth climb",
+     "say": "Seen to a million the stair is a smooth curve that a short formula follows.",
+     "from": 0.6,
+     "to": 1,
+     "turn": 0.1,
+     "form": "curve",
+     "look": "The stair has shrunk into a line that bends over very slowly. A second fine line lies almost on top of it.",
+     "trigger": {
+      "say": "The count goes on to a million.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "A smooth curve",
+      "The formula lying on it"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "Near x about 1 number in ln x is prime. Adding that up gives Li(x), which is within 130 at a million.",
+       "how": "exact",
+       "numbers": {
+        "primes_to_million": 78498,
+        "li_at_million": 78628,
+        "x_over_ln_x_at_million": 72382,
+        "ln_of_million": 13.82
+       }
+      }
+     ],
+     "hand": "Slide along to a million",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "mathematics"
+     },
+     "source": [
+      "caldwell-primes"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "smooth",
+      "name": "Regular from far off",
+      "say": "From far off the primes thin out in a steady way.",
+      "from": 0,
+      "to": 600,
+      "turn": 20,
+      "form": "smooth",
+      "look": "A smooth line that climbs and slowly bends.",
+      "trigger": {
+       "say": "It is seen from far off.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "A smooth curve"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "The count is close to x / ln x, and their ratio goes to 1.",
+        "how": "exact",
+        "numbers": {
+         "ratio_at_million": 1.084,
+         "ratio_at_hundred_million": 1.061
+        }
+       }
+      ],
+      "hand": "Zoom in",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "mathematics"
+      },
+      "source": [
+       "caldwell-primes"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "ragged",
+      "name": "Ragged from close to",
+      "say": "Close to, nobody can see where the next prime will be.",
+      "from": 600,
+      "to": null,
+      "turn": 300,
+      "form": "ragged",
+      "look": "The line breaks into stairs with treads of every length, and the primes are written on them.",
+      "trigger": {
+       "say": "It grows until single steps show.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "Uneven steps",
+       "The primes by name"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Every gap after the first is even. Below a million the longest runs from 492113 to 492227.",
+        "how": "exact",
+        "numbers": {
+         "longest_gap_below_million": 114
+        }
+       }
+      ],
+      "hand": "Guess the next one",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "mathematics"
+      },
+      "source": [
+       "caldwell-primes"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "attractor": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "rest",
+     "name": "Coming to rest",
+     "say": "Driven gently, every path winds in to a point and stops.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0.08,
+     "form": "rest",
+     "look": "A dot spirals in towards one of two still points and settles there. A second dot, started beside it, ends in the same place.",
+     "trigger": {
+      "say": "The drive is turned up a little from nothing.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A spiral that closes in",
+      "A still point"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "x′ = σ(y − x), y′ = x(ρ − z) − y, z′ = xy − βz, taken in short steps. The still points are at x = y = ±√(β(ρ − 1)), z = ρ − 1.",
+       "how": "step",
+       "numbers": {
+        "sigma": 10,
+        "rho": 10,
+        "beta": 2.6667,
+        "still_x": 4.899,
+        "still_z": 9,
+        "rate_of_settling": -0.595,
+        "seconds_a_turn": 1.018
+       }
+      }
+     ],
+     "hand": "Let go of a dot anywhere",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "mit-1803sc"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "loop",
+     "name": "A loop",
+     "say": "Driven very hard, the path settles into one loop and goes round it for ever.",
+     "from": 0.35,
+     "to": 0.6,
+     "turn": 0.08,
+     "form": "loop",
+     "look": "The dot swings wide around both still points and comes back exactly to where it was. The same line is drawn over and over.",
+     "trigger": {
+      "say": "The drive is turned up as far as it goes.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One closed line",
+      "It repeats"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The same three equations with a stronger drive. The path closes on itself.",
+       "how": "step",
+       "numbers": {
+        "sigma": 10,
+        "rho": 350,
+        "beta": 2.6667,
+        "time_for_one_round": 0.388
+       }
+      }
+     ],
+     "hand": "Nudge the dot off its loop",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "mit-1803sc"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "tangle",
+     "name": "The two wings",
+     "say": "In between, the path never settles, never repeats and never leaves its two wings.",
+     "from": 0.6,
+     "to": 1,
+     "turn": 0.1,
+     "form": "tangle",
+     "look": "The dot goes round one wing a few times, crosses to the other, and nobody can say when. Two dots started side by side keep together, then part.",
+     "trigger": {
+      "say": "The drive is set between the two.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two wings",
+      "Two dots that part"
+     ],
+     "physics": [
+      {
+       "law": "chaos",
+       "say": "A small gap grows about tenfold every 2.5 units of time, while volume shrinks, so the path lies on a set between a sheet and a solid.",
+       "how": "step",
+       "numbers": {
+        "sigma": 10,
+        "rho": 28,
+        "beta": 2.6667,
+        "lyapunov": 0.90563,
+        "smallest_lyapunov": -14.57219,
+        "kaplan_yorke_dimension": 2.06215,
+        "time_for_tenfold_gap": 2.54,
+        "still_points_let_go_above_rho": 24.74
+       }
+      }
+     ],
+     "hand": "Start two dots side by side",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "mathematics"
+     },
+     "source": [
+      "sprott-lespec"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "wings",
+      "name": "Two sheets",
+      "say": "From far off each wing looks like one thin sheet.",
+      "from": 0,
+      "to": 1500,
+      "turn": 30,
+      "form": "wings",
+      "look": "Two wings made of loops, like an open book.",
+      "trigger": {
+       "say": "It is seen whole.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "Two wings"
+      ],
+      "physics": [
+       {
+        "law": "chaos",
+        "say": "It is only a little more than a surface.",
+        "how": "step",
+        "numbers": {
+         "kaplan_yorke_dimension": 2.06215
+        }
+       }
+      ],
+      "hand": "Zoom in on an edge",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "mathematics"
+      },
+      "source": [
+       "sprott-lespec"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "layers",
+      "name": "Sheets within sheets",
+      "say": "Close to, a wing is many sheets, and each of those is many more.",
+      "from": 1500,
+      "to": null,
+      "turn": 800,
+      "form": "layers",
+      "look": "A cut through one wing. A line opens into lines with gaps between, and each line opens again.",
+      "trigger": {
+       "say": "It grows until the sheets part.",
+       "kind": "amount",
+       "of": null
+      },
+      "matters": [
+       "Lines with gaps between",
+       "The same again inside"
+      ],
+      "physics": [
+       {
+        "law": "chaos",
+        "say": "The path is stretched and folded over and over. The sheets are squeezed so hard that a true drawing needs the cut to be stretched.",
+        "how": "bake",
+        "numbers": {
+         "squeeze_exponent": -14.57219
+        }
+       }
+      ],
+      "hand": "Zoom in again",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "mathematics"
+      },
+      "source": [
+       "sprott-lespec"
+      ],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "dice": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "two-sided",
+     "name": "Two-sided dice",
+     "say": "The oldest dice known were thrown in North America, and each had two sides like a coin.",
+     "from": 12000,
+     "to": 5000,
+     "turn": 500,
+     "form": "two-sided",
+     "look": "A handful of small flat pieces, marked on one side. They are tossed together and land face up or face down.",
+     "trigger": {
+      "say": "People make small pieces to throw in games.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Two sides, one of them marked",
+      "Several thrown at once"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "With n pieces, k marked sides come up C(n, k) / 2ⁿ of the time if both sides are as likely.",
+       "how": "exact",
+       "numbers": {
+        "sides": 2,
+        "pieces_drawn": 4,
+        "share_all_marked": 0.0625,
+        "share_two_marked": 0.375
+       }
+      },
+      {
+       "law": "ballistic",
+       "say": "They fly, turn over and slap down.",
+       "how": "step"
+      }
+     ],
+     "hand": "Toss the handful",
+     "place": {
+      "size": 0.02,
+      "complexity": 0.35,
+      "region": "mathematics"
+     },
+     "source": [
+      "madden-2026",
+      "sciencenews-dice"
+     ],
+     "sure": "modelled",
+     "dispute": "They were no later than 12,000 years ago, and a news report puts them at 12,900. That they are dice is argued from later Native American games, and it has been questioned. Two-sided dice did not end when cubes began. The date given for the end is a choice."
+    },
+    {
+     "id": "hand-cut",
+     "name": "Hand-cut cubes",
+     "say": "Early cubes were cut by hand, and most were a little lopsided.",
+     "from": 5000,
+     "to": 926,
+     "turn": 300,
+     "form": "hand-cut",
+     "look": "A cube that is plainly wider one way than the other, with its spots set out in no fixed order. It comes to rest on its broad sides more often.",
+     "trigger": {
+      "say": "People cut dice with six sides.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Six faces",
+      "A lopsided shape",
+      "Spots in no fixed order"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "A flattened cube favours its two broad faces, so the shares are no longer a sixth each.",
+       "how": "exact",
+       "numbers": {
+        "faces": 6,
+        "share_each_if_true": 0.16667,
+        "share_of_roman_dice_lopsided_low": 0.8,
+        "share_of_roman_dice_lopsided_high": 0.9
+       }
+      },
+      {
+       "law": "ballistic",
+       "say": "It tumbles and loses speed at each bounce.",
+       "how": "step"
+      }
+     ],
+     "hand": "Throw it many times and count",
+     "place": {
+      "size": 0.012,
+      "complexity": 0.4,
+      "region": "mathematics"
+     },
+     "source": [
+      "eerkens-2022",
+      "ucdavis-2018"
+     ],
+     "sure": "guess",
+     "dispute": "The date of the first cubes was not found in a source that was opened, so the start is a guess. The lopsided shape is measured for Roman dice, made before the year 400. From then to 1100 dice are very rare in the Netherlands, where most of these were studied."
+    },
+    {
+     "id": "small",
+     "name": "Small dice with new spots",
+     "say": "When dice came back after the Dark Ages they were small, and one stood opposite two.",
+     "from": 926,
+     "to": 576,
+     "turn": 50,
+     "form": "small",
+     "look": "A small cube. Turn it over and one is opposite two, three opposite four, and five opposite six.",
+     "trigger": {
+      "say": "Dice become common again around the year 1100.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Smaller than before",
+      "One opposite two"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Opposite faces add up to 3, 7 and 11.",
+       "how": "exact",
+       "numbers": {
+        "opposite_sum_1": 3,
+        "opposite_sum_2": 7,
+        "opposite_sum_3": 11
+       }
+      },
+      {
+       "law": "ballistic",
+       "say": "It tumbles and loses speed at each bounce.",
+       "how": "step"
+      }
+     ],
+     "hand": "Turn it over and add the two sides",
+     "place": {
+      "size": 0.008,
+      "complexity": 0.4,
+      "region": "mathematics"
+     },
+     "source": [
+      "ucdavis-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is for the Netherlands."
+    },
+    {
+     "id": "true-cube",
+     "name": "The true cube",
+     "say": "Dice became even cubes, with opposite sides that add up to seven.",
+     "from": 576,
+     "to": 0,
+     "turn": 50,
+     "form": "true-cube",
+     "look": "A clean cube with six opposite one, five opposite two and four opposite three. No face comes up more than another.",
+     "trigger": {
+      "say": "Makers settle on one shape and one order around 1450.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "An even cube",
+      "Opposite sides make seven"
+     ],
+     "physics": [
+      {
+       "law": "chance",
+       "say": "Each face has a chance of 1 in 6. After n throws its share is off by about √(5/36n).",
+       "how": "exact",
+       "numbers": {
+        "share_each": 0.16667,
+        "mean": 3.5,
+        "spread": 1.708,
+        "opposite_sum": 7,
+        "error_after_100": 0.0373,
+        "error_after_10000": 0.0037
+       }
+      },
+      {
+       "law": "ballistic",
+       "say": "It tumbles and loses speed at each bounce.",
+       "how": "step"
+      }
+     ],
+     "hand": "Throw it, then throw a thousand",
+     "place": {
+      "size": 0.014,
+      "complexity": 0.45,
+      "region": "mathematics"
+     },
+     "source": [
+      "ucdavis-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is for the Netherlands. Why the shape was settled then is an argument, and ideas of chance were changing at the time."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "one",
+      "name": "One die",
+      "say": "With one die every face is as likely as every other.",
+      "from": 0,
+      "to": 0.3,
+      "turn": 0.05,
+      "form": "one",
+      "look": "One cube tumbles and settles. Below it six columns grow and stay level.",
+      "trigger": {
+       "say": "The reader throws it.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One cube",
+       "Six level columns"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "1 in 6 for each face.",
+        "how": "exact",
+        "numbers": {
+         "share_each": 0.16667,
+         "mean": 3.5
+        }
+       }
+      ],
+      "hand": "Throw it",
+      "place": {
+       "size": 0.014,
+       "complexity": 0.3,
+       "region": "mathematics"
+      },
+      "source": [
+       "grinstead-1997"
+      ],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "two",
+      "name": "Two dice",
+      "say": "With two dice seven comes up most, because more pairs make it.",
+      "from": 0.3,
+      "to": 0.6,
+      "turn": 0.08,
+      "form": "two",
+      "look": "Two cubes roll together. The columns for their sum rise into a tent with its top at seven.",
+      "trigger": {
+       "say": "A second die is thrown with the first.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Two cubes",
+       "A tent with its top at seven"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "The 36 pairs give 1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1 ways for the sums 2 to 12.",
+        "how": "exact",
+        "numbers": {
+         "pairs": 36,
+         "share_of_seven": 0.16667,
+         "share_of_twelve": 0.02778
+        }
+       }
+      ],
+      "hand": "Throw both",
+      "place": {
+       "size": 0.014,
+       "complexity": 0.4,
+       "region": "mathematics"
+      },
+      "source": [
+       "grinstead-1997"
+      ],
+      "sure": "guess",
+      "dispute": null
+     },
+     {
+      "id": "many",
+      "name": "A thousand throws",
+      "say": "One throw tells you nothing, and a thousand tell you almost exactly.",
+      "from": 0.6,
+      "to": 1,
+      "turn": 0.1,
+      "form": "many",
+      "look": "Dice pour across the page and the columns stop jumping. They settle on their shares.",
+      "trigger": {
+       "say": "The reader throws a thousand.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Many throws",
+       "Columns that settle"
+      ],
+      "physics": [
+       {
+        "law": "chance",
+        "say": "For the share of any one face the error goes as 1/√n, so ten times nearer needs a hundred times as many throws.",
+        "how": "exact",
+        "numbers": {
+         "error_after_100": 0.0373,
+         "error_after_1000": 0.0118,
+         "error_after_10000": 0.0037
+        }
+       }
+      ],
+      "hand": "Throw a thousand",
+      "place": {
+       "size": 0.014,
+       "complexity": 0.5,
+       "region": "mathematics"
+      },
+      "source": [
+       "grinstead-1997"
+      ],
+      "sure": "guess",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "quantifiers": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "there-is",
+     "name": "There is one",
+     "say": "To show that there is one, you only have to find it.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.05,
+     "form": "there-is",
+     "look": "Nine doors, all shut. One is found open and the claim is won, and the rest need not be tried.",
+     "trigger": {
+      "say": "The reader makes a claim about one thing.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One that is found"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "One case that holds is enough.",
+       "how": "step",
+       "numbers": {
+        "things": 9,
+        "cases_needed": 1
+       }
+      }
+     ],
+     "hand": "Find one",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "logic"
+     },
+     "source": [
+      "sep-quantifiers",
+      "sep-deduction"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "for-all",
+     "name": "For all",
+     "say": "To show it for all, every one must be tried, and a single failure ends it.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.06,
+     "form": "for-all",
+     "look": "The same nine doors. A mark goes along them all, and the first that is shut brings the claim down.",
+     "trigger": {
+      "say": "The claim is made about every thing.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Every one of them",
+      "The one that breaks it"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Not for all is the same as there is one that is not.",
+       "how": "step",
+       "numbers": {
+        "things": 9,
+        "cases_that_break_it": 1
+       }
+      }
+     ],
+     "hand": "Try to break it",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "logic"
+     },
+     "source": [
+      "sep-quantifiers",
+      "sep-deduction"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "each-its-own",
+     "name": "For each there is one",
+     "say": "For every lock there is a key, and it may be a different key each time.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.06,
+     "form": "each-its-own",
+     "look": "Three locks and three keys with a thread from each lock to a key that opens it. Every lock has at least one thread.",
+     "trigger": {
+      "say": "The two are put in order.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A thread from every lock",
+      "Different keys"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The key is chosen after the lock is known. Of the 512 ways to join three locks and three keys, 343 make this true.",
+       "how": "step",
+       "numbers": {
+        "ways_in_all": 512,
+        "ways_true": 343
+       }
+      }
+     ],
+     "hand": "Give every lock a key",
+     "place": {
+      "size": null,
+      "complexity": 0.25,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "one-for-all",
+     "name": "There is one for all",
+     "say": "Swap the two and it says that one key opens every lock, which is much more to ask.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.06,
+     "form": "one-for-all",
+     "look": "The same locks and keys. Now one key must hold all three threads, and most ways of tying them fail.",
+     "trigger": {
+      "say": "The reader swaps the two.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One key for every lock",
+      "It fails where the other held"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The key is chosen before the lock is known. This makes the last claim true as well, and the last claim does not make this one true.",
+       "how": "step",
+       "numbers": {
+        "ways_in_all": 512,
+        "ways_true": 169
+       }
+      }
+     ],
+     "hand": "Swap the two and see it break",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "in-words",
+      "name": "All, some and none",
+      "say": "Aristotle works out which claims about all, some and none follow from which.",
+      "from": 2375,
+      "to": 147,
+      "turn": 50,
+      "form": "in-words",
+      "look": "Two rings, one inside the other, or apart, or crossing. A short sentence stands beside each.",
+      "trigger": {
+       "say": "Aristotle looks for what makes an argument hold.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Two rings",
+       "All, some or none"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "All dogs are animals, and all animals breathe, so all dogs breathe.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Slide one ring into the other",
+      "place": {
+       "size": null,
+       "complexity": 0.1,
+       "region": "logic"
+      },
+      "source": [
+       "wiki-timeline",
+       "sep-quantifiers"
+      ],
+      "sure": "modelled",
+      "dispute": "The date is round. The rings are a much later way to draw it."
+     },
+     {
+      "id": "in-signs",
+      "name": "Signs that bind",
+      "say": "Frege gives all and some their own signs, so that one can stand inside the other.",
+      "from": 147,
+      "to": 98,
+      "turn": 5,
+      "form": "in-signs",
+      "look": "The words fade and a sign steps to the front with a fine thread to each place that it rules.",
+      "trigger": {
+       "say": "Frege wants proofs with nothing left to guess.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A sign at the front",
+       "Threads to what it rules"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "There is one is the same as not all are not.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Swap the two signs",
+      "place": {
+       "size": null,
+       "complexity": 0.25,
+       "region": "logic"
+      },
+      "source": [
+       "sep-quantifiers"
+      ],
+      "sure": "modelled",
+      "dispute": "By general knowledge Peirce and Mitchell found the same on their own a few years later, and today we use signs like theirs and not those of Frege."
+     },
+     {
+      "id": "own-subject",
+      "name": "A language of its own",
+      "say": "The language of all and some becomes a subject that mathematicians study for itself.",
+      "from": 98,
+      "to": 0,
+      "turn": 5,
+      "form": "own-subject",
+      "look": "One sentence stands over many small worlds. It lights up in those where it is true and stays dark in the rest.",
+      "trigger": {
+       "say": "Hilbert and Ackermann set it out in a book.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "One sentence",
+       "Worlds where it is true"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "A claim for all holds in a world when each thing in it passes. In a world of n things that takes n looks.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Change the world under it",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "logic"
+      },
+      "source": [
+       "sep-quantifiers"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "sets": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "empty",
+     "name": "Nothing in it",
+     "say": "There is a set with nothing in it, and there is only one.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0.05,
+     "form": "empty",
+     "look": "A pair of curly brackets with nothing between them.",
+     "trigger": {
+      "say": "The brackets are drawn before anything is put in.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Two brackets",
+      "Nothing inside"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A set is what is in it, so two sets with nothing in them are the same set.",
+       "how": "exact",
+       "numbers": {
+        "members": 0,
+        "subsets": 1
+       }
+      }
+     ],
+     "hand": "Shake it to see that it is empty",
+     "place": {
+      "size": null,
+      "complexity": 0.03,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "members",
+     "name": "A few things",
+     "say": "A set is only its members, with no order and no repeats.",
+     "from": 0.2,
+     "to": 0.4,
+     "turn": 0.06,
+     "form": "members",
+     "look": "Three things lie between the brackets and drift. Shuffle them, or drop in one that is there already, and it is the same set.",
+     "trigger": {
+      "say": "The reader puts things in.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "What is inside",
+      "No order"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Two sets are equal when they have the same members.",
+       "how": "exact",
+       "numbers": {
+        "members": 3,
+        "subsets": 8
+       }
+      }
+     ],
+     "hand": "Drop in the same thing twice",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "nested",
+     "name": "Sets in sets",
+     "say": "A set can be put inside another, and from the empty set alone the counting numbers can be built.",
+     "from": 0.4,
+     "to": 0.6,
+     "turn": 0.08,
+     "form": "nested",
+     "look": "Brackets close around brackets. Nothing, then a set that holds nothing, then a set that holds both.",
+     "trigger": {
+      "say": "The reader puts one set inside another.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Brackets inside brackets",
+      "Each number holds those before it"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Each number is the set of the ones before it, n + 1 = n ∪ {n}.",
+       "how": "step",
+       "numbers": {
+        "members_of_the_set_for_3": 3
+       }
+      }
+     ],
+     "hand": "Put one set inside another",
+     "place": {
+      "size": null,
+      "complexity": 0.15,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "endless",
+     "name": "A set with no end",
+     "say": "The even numbers can be paired off with all the counting numbers, so there are as many of each.",
+     "from": 0.6,
+     "to": 0.8,
+     "turn": 0.08,
+     "form": "endless",
+     "look": "Two rows run off the page, one, two, three over two, four, six. A thread ties each to its partner and none is left out.",
+     "trigger": {
+      "say": "The counting is never stopped.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two rows without end",
+      "A thread for every one"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "n goes to 2n, and nothing on either side is left over.",
+       "how": "exact",
+       "numbers": {
+        "partner_of_100": 200
+       }
+      }
+     ],
+     "hand": "Tie the two rows together",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "logic"
+     },
+     "source": [
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "larger",
+     "name": "Larger than endless",
+     "say": "No list, even an endless one, can hold every endless row of noughts and ones.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.06,
+     "form": "larger",
+     "look": "A list of endless rows of noughts and ones. A mark goes down the slant, flips what it meets, and writes a row that is on no line of the list.",
+     "trigger": {
+      "say": "The reader tries to list them all.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A slant down the list",
+      "A row that is not on it"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The new row differs from row n in place n. So a set always has more subsets than members, and for n members there are 2ⁿ.",
+       "how": "step",
+       "numbers": {
+        "members": 10,
+        "subsets": 1024
+       }
+      }
+     ],
+     "hand": "Flip the slant",
+     "place": {
+      "size": null,
+      "complexity": 0.25,
+      "region": "logic"
+     },
+     "source": [
+      "sep-sets"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "paired-off",
+      "name": "Endless and larger",
+      "say": "Cantor shows that the points of a line cannot be put in a list, though the fractions can.",
+      "from": 152,
+      "to": 134,
+      "turn": 2,
+      "form": "paired-off",
+      "look": "Two endless rows are tied thread by thread. A third thing, a plain line, has points that no thread reaches.",
+      "trigger": {
+       "say": "Cantor asks whether all endless things are the same size.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Threads between two rows",
+       "Points left over"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "Two sets are the same size when their members can be paired with none left over.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Tie the next pair",
+      "place": {
+       "size": null,
+       "complexity": 0.3,
+       "region": "logic"
+      },
+      "source": [
+       "sep-sets"
+      ],
+      "sure": "measured",
+      "dispute": "Dedekind helped him by letter in 1873. That the fractions can be listed is from general knowledge."
+     },
+     {
+      "id": "the-slant",
+      "name": "The slant",
+      "say": "With one mark down the slant of a list Cantor makes a row that the list does not hold.",
+      "from": 134,
+      "to": 124,
+      "turn": 1,
+      "form": "the-slant",
+      "look": "A square of noughts and ones without end. The slant flips and slides out as a new row.",
+      "trigger": {
+       "say": "Cantor finds a shorter proof that works for any set.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A slant",
+       "A new row"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The new row differs from row n in place n. A set always has more subsets than members.",
+        "how": "exact",
+        "numbers": {
+         "members": 3,
+         "subsets": 8
+        }
+       }
+      ],
+      "hand": "Flip the slant",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "logic"
+      },
+      "source": [
+       "sep-sets"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "paradox",
+      "name": "A set that cannot be",
+      "say": "Russell finds a set that is in itself only if it is not.",
+      "from": 124,
+      "to": 118,
+      "turn": 1,
+      "form": "paradox",
+      "look": "A box goes into itself and has to come out, in and out, and never rests.",
+      "trigger": {
+       "say": "Russell asks about the set of all sets that are not in themselves.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A box that will not rest"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "If it is in, it is out. If it is out, it is in.",
+        "how": "step"
+       }
+      ],
+      "hand": "Try to leave it in",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "logic"
+      },
+      "source": [
+       "sep-sets"
+      ],
+      "sure": "measured",
+      "dispute": "Zermelo had found it on his own."
+     },
+     {
+      "id": "with-rules",
+      "name": "Sets with rules",
+      "say": "Zermelo writes down which sets may be made, and the trouble stops.",
+      "from": 118,
+      "to": 0,
+      "turn": 2,
+      "form": "with-rules",
+      "look": "Boxes are built up in layers from nothing, and each may hold only what lies below it.",
+      "trigger": {
+       "say": "Zermelo writes rules to keep the trouble out.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Layers of boxes",
+       "Nothing holds itself"
+      ],
+      "physics": [
+       {
+        "law": "rule",
+        "say": "A new set may be cut only out of one that is there already.",
+        "how": "step"
+       }
+      ],
+      "hand": "Build the next layer",
+      "place": {
+       "size": null,
+       "complexity": 0.4,
+       "region": "logic"
+      },
+      "source": [
+       "sep-sets"
+      ],
+      "sure": "measured",
+      "dispute": "The picture in layers came later, near 1930."
+     }
+    ]
+   }
+  },
+  "neural-network": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "unit",
+     "name": "One unit",
+     "say": "One unit adds up what comes in and speaks up if there is enough.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.05,
+     "form": "unit",
+     "look": "Two lines run into one ring and one runs out. The lines are thick or thin by their weight, and the ring fills when the sum passes a level.",
+     "trigger": {
+      "say": "The reader switches on what goes in.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Lines in and one line out",
+      "Thick lines count for more"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "It is on when w₁x₁ + w₂x₂ + b is above 0. With −2, −2 and 3 it is off only when both are on, for the sum is then −1.",
+       "how": "exact",
+       "numbers": {
+        "weight_1": -2,
+        "weight_2": -2,
+        "bias": 3,
+        "sum_when_both_are_on": -1
+       }
+      }
+     ],
+     "hand": "Change a weight",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "computing"
+     },
+     "source": [
+      "nielsen-perceptrons"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "layers",
+     "name": "A layer in between",
+     "say": "Put units behind units and they can tell what one alone cannot.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.08,
+     "form": "layers",
+     "look": "Two dots go in, a few rings stand in the middle, and one ring comes out. On a page beside it a single straight cut becomes a bent one.",
+     "trigger": {
+      "say": "One unit is not enough to tell the two kinds apart.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A layer in the middle",
+      "A cut that bends"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "No one straight cut picks out the two cases where just one of a pair is on. A second layer can.",
+       "how": "exact",
+       "numbers": {
+        "cases": 4,
+        "straight_cuts_that_work": 0
+       }
+      }
+     ],
+     "hand": "Add a unit in the middle",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "computing"
+     },
+     "source": [
+      "nielsen-perceptrons",
+      "wiki-ann"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "learns",
+     "name": "It learns",
+     "say": "Shown its mistakes, it shifts every weight a little, thousands of times over.",
+     "from": 0.5,
+     "to": 0.8,
+     "turn": 0.08,
+     "form": "learns",
+     "look": "A drawn figure goes in at one side and one of ten rings lights up. When it is wrong a ripple runs back and the lines thicken and thin.",
+     "trigger": {
+      "say": "It is shown an answer and is wrong.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Lines that change",
+      "The answer that lights up"
+     ],
+     "physics": [
+      {
+       "law": "learning",
+       "say": "Each weight moves against the slope of the error.",
+       "how": "step",
+       "numbers": {
+        "numbers_in": 784,
+        "middle_units": 30,
+        "answers": 10,
+        "weights_and_biases": 23860
+       }
+      }
+     ],
+     "hand": "Draw a figure and see it light up",
+     "place": {
+      "size": null,
+      "complexity": 0.6,
+      "region": "computing"
+     },
+     "source": [
+      "wiki-ann"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "deep",
+     "name": "Many layers",
+     "say": "The largest have billions of weights in many layers, and no one sets them by hand.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "deep",
+     "look": "Layer stands behind layer into the distance, too many lines to draw, so each layer becomes one sheet of tone. A pulse goes through them all.",
+     "trigger": {
+      "say": "Layers and weights are added.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "Layer behind layer",
+      "Too many lines to draw"
+     ],
+     "physics": [
+      {
+       "law": "learning",
+       "say": "It is the same rule as for the small one, with far more to move. The number is that of one language model from 2020.",
+       "how": "bake",
+       "numbers": {
+        "weights": 175000000000.0
+       }
+      }
+     ],
+     "hand": "Step into one layer",
+     "place": {
+      "size": null,
+      "complexity": 0.75,
+      "region": "computing"
+     },
+     "source": [
+      "brown-2020"
+     ],
+     "sure": "guess",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "on-or-off",
+      "name": "Units on paper",
+      "say": "McCulloch and Pitts show on paper that simple units, on or off, can do logic.",
+      "from": 83,
+      "to": 69,
+      "turn": 1,
+      "form": "on-or-off",
+      "look": "A few rings with lines between them. They go on and off in turn, and nothing about them ever changes.",
+      "trigger": {
+       "say": "Two people ask what nerve cells could work out.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Rings on or off",
+       "Fixed lines"
+      ],
+      "physics": [
+       {
+        "law": "switch",
+        "say": "A unit goes on when enough of what comes in is on.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Switch on what goes in",
+      "place": {
+       "size": null,
+       "complexity": 0.2,
+       "region": "computing"
+      },
+      "source": [
+       "wiki-ann"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "perceptron",
+      "name": "A machine that is taught",
+      "say": "Rosenblatt builds a machine whose weights change when it is wrong.",
+      "from": 69,
+      "to": 40,
+      "turn": 1,
+      "form": "perceptron",
+      "look": "A square of lamps, a tangle of wires and a row of knobs that turn by themselves after each mistake.",
+      "trigger": {
+       "say": "Rosenblatt lets the weights move.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Knobs that turn",
+       "One layer that learns"
+      ],
+      "physics": [
+       {
+        "law": "learning",
+        "say": "A weight moves only when the answer is wrong.",
+        "how": "step"
+       }
+      ],
+      "hand": "Tell it that it is wrong",
+      "place": {
+       "size": null,
+       "complexity": 0.35,
+       "region": "computing"
+      },
+      "source": [
+       "wiki-ann",
+       "nielsen-perceptrons"
+      ],
+      "sure": "modelled",
+      "dispute": "In 1969 Minsky and Papert proved what one layer cannot do, and interest and money fell. That did not hold for more layers, and Ivakhnenko and Amari had taught deep ones in the 1960s."
+     },
+     {
+      "id": "blame-runs-back",
+      "name": "Blame runs back",
+      "say": "The error is sent back through the layers, so that those in the middle can learn too.",
+      "from": 40,
+      "to": 14,
+      "turn": 2,
+      "form": "blame-runs-back",
+      "look": "A figure runs through three layers and a ripple runs back. Each line it passes grows a little thicker or thinner.",
+      "trigger": {
+       "say": "A way to share out the blame becomes widely known.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Layers in the middle",
+       "A ripple that runs back"
+      ],
+      "physics": [
+       {
+        "law": "learning",
+        "say": "Each weight moves against the slope of the error, and the slope is worked out from the last layer to the first.",
+        "how": "step"
+       }
+      ],
+      "hand": "Send the error back",
+      "place": {
+       "size": null,
+       "complexity": 0.5,
+       "region": "computing"
+      },
+      "source": [
+       "wiki-ann"
+      ],
+      "sure": "measured",
+      "dispute": "Rumelhart and others made it known in 1986. Linnainmaa had it in 1970, and Werbos on his own soon after."
+     },
+     {
+      "id": "deep-nets",
+      "name": "Many layers",
+      "say": "A network with many layers wins a contest at naming pictures by a wide margin.",
+      "from": 14,
+      "to": 9,
+      "turn": 1,
+      "form": "deep-nets",
+      "look": "Pictures go in at one end. Edges light in the first layers, then patches, then whole things.",
+      "trigger": {
+       "say": "More pictures and faster chips are at hand.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "Many layers",
+       "Edges, then parts, then things"
+      ],
+      "physics": [
+       {
+        "law": "learning",
+        "say": "It is the same rule as before, with more layers and more pictures.",
+        "how": "step"
+       }
+      ],
+      "hand": "Peel off a layer",
+      "place": {
+       "size": null,
+       "complexity": 0.6,
+       "region": "computing"
+      },
+      "source": [
+       "wiki-ann"
+      ],
+      "sure": "measured",
+      "dispute": "Networks of this kind were reading post codes by 1989."
+     },
+     {
+      "id": "attention",
+      "name": "Every word looks at the rest",
+      "say": "A new kind of network lets every word look at every other at once.",
+      "from": 9,
+      "to": 0,
+      "turn": 1,
+      "form": "attention",
+      "look": "A row of words with fine lines from each to all the others. A few of the lines darken as the next word is chosen.",
+      "trigger": {
+       "say": "A paper drops the older loops and keeps only the looking.",
+       "kind": "event",
+       "of": null
+      },
+      "matters": [
+       "A row of words",
+       "Lines from each to all"
+      ],
+      "physics": [
+       {
+        "law": "learning",
+        "say": "For n words there are n × n looks.",
+        "how": "step",
+        "numbers": {
+         "looks_for_10_words": 100
+        }
+       }
+      ],
+      "hand": "Pick a word and see what it looks at",
+      "place": {
+       "size": null,
+       "complexity": 0.7,
+       "region": "computing"
+      },
+      "source": [
+       "wiki-ann"
+      ],
+      "sure": "modelled",
+      "dispute": "Whether such a network understands what it writes is not agreed."
+     }
+    ]
+   }
+  },
+  "turing-machine": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "two-rules",
+     "name": "Two rules",
+     "say": "A head reads one square, writes one square and moves one step.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0.05,
+     "form": "two-rules",
+     "look": "A strip of squares and a head over one of them. It turns each nought into a one, moves on, and stops at the first gap.",
+     "trigger": {
+      "say": "The reader starts it.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A strip of squares",
+      "The head over one of them"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "What it reads and the state it is in say what to write, which way to go and which state comes next.",
+       "how": "step",
+       "numbers": {
+        "moves_each_step": 1
+       }
+      }
+     ],
+     "hand": "Step it by hand",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "logic"
+     },
+     "source": [
+      "bbchallenge-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "beaver",
+     "name": "A few rules, a long run",
+     "say": "Four states are enough to keep it busy for 107 steps before it stops.",
+     "from": 0.3,
+     "to": 0.55,
+     "turn": 0.08,
+     "form": "beaver",
+     "look": "The head shuttles to and fro over a growing patch of ones. Each row of the page is one step, and the rows make a jagged triangle.",
+     "trigger": {
+      "say": "The reader gives it more states.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A patch that grows",
+      "It does stop"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "From an empty tape, no machine with four states and two marks that stops runs for longer. With two states the most is 6 steps, and with three 21.",
+       "how": "step",
+       "numbers": {
+        "states": 4,
+        "steps_before_it_stops": 107,
+        "ones_left": 13,
+        "most_steps_2_states": 6,
+        "most_steps_3_states": 21
+       }
+      }
+     ],
+     "hand": "Write its rules and let it run",
+     "place": {
+      "size": null,
+      "complexity": 0.35,
+      "region": "logic"
+     },
+     "source": [
+      "bbchallenge-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "any-program",
+     "name": "Any program",
+     "say": "One machine can read the rules of any other from its tape and do what that one would do.",
+     "from": 0.55,
+     "to": 0.8,
+     "turn": 0.08,
+     "form": "any-program",
+     "look": "Part of the strip now holds rules written as marks. The head runs to the rules, back to the work, and to the rules again.",
+     "trigger": {
+      "say": "The rules of one machine are written on the tape of another.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Rules written on the tape",
+      "The head going back and forth"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The rules are data, so one fixed machine can follow any table.",
+       "how": "step"
+      }
+     ],
+     "hand": "Give it another machine to follow",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "logic"
+     },
+     "source": [
+      "mit-18404",
+      "open-logic"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "will-it-stop",
+     "name": "Will it stop?",
+     "say": "No machine can tell, for every machine, whether it will ever stop.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.06,
+     "form": "will-it-stop",
+     "look": "Many small machines run side by side. Some have stopped and are inked dark, and the others are still going, and nothing on them says which will.",
+     "trigger": {
+      "say": "The reader asks if it will stop.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Some stopped, some still going",
+      "No sure sign"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "If the longest run for every number of states could be worked out, waiting that long would settle it, and that is impossible. For five states it took a proof checked by computer.",
+       "how": "step",
+       "numbers": {
+        "states": 5,
+        "longest_run_steps": 47176870,
+        "ones_left": 4098
+       }
+      }
+     ],
+     "hand": "Bet on which will stop",
+     "place": {
+      "size": null,
+      "complexity": 0.55,
+      "region": "logic"
+     },
+     "source": [
+      "bbchallenge-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "game-table": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "once",
+     "name": "Played once",
+     "say": "Each does better by letting the other down, whatever the other does, and so both do worse.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0.05,
+     "form": "once",
+     "look": "A table with two rows and two columns and two numbers in each box. Two hands choose at the same moment and one box is inked.",
+     "trigger": {
+      "say": "Both players choose.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two choices each",
+      "The box where they land"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "The payoffs run temptation, reward, punishment, sucker, from high to low, so to defect always pays more.",
+       "how": "step",
+       "numbers": {
+        "temptation": 5,
+        "reward": 3,
+        "punishment": 1,
+        "sucker": 0
+       }
+      }
+     ],
+     "hand": "Choose, then see what the other chose",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "mathematics"
+     },
+     "source": [
+      "kuhn-sep"
+     ],
+     "sure": "modelled",
+     "dispute": "The four numbers are a common choice and not the only one. Only their order matters."
+    },
+    {
+     "id": "again",
+     "name": "Played again",
+     "say": "When they may meet again, it can pay to be kind first and then do as you were done by.",
+     "from": 0.3,
+     "to": 0.6,
+     "turn": 0.08,
+     "form": "again",
+     "look": "The table is stamped again and again in a row. One wrong turn echoes down the row until someone lets it go.",
+     "trigger": {
+      "say": "The same two meet again.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A row of rounds",
+      "A wrong that echoes"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Begin by helping, then copy the last move. With these payoffs, against one who never forgives, helping is steady if the chance of another round is at least (T − R)/(T − P). To forgive one wrong in three is as generous as it can safely be.",
+       "how": "step",
+       "numbers": {
+        "chance_of_another_round_needed": 0.5,
+        "share_of_wrongs_forgiven": 0.3333
+       }
+      }
+     ],
+     "hand": "Choose, then choose again",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "mathematics"
+     },
+     "source": [
+      "kuhn-sep"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "many-players",
+     "name": "Many players",
+     "say": "When it takes many to help and each can leave it to the others, too few may do so.",
+     "from": 0.6,
+     "to": 0.8,
+     "turn": 0.08,
+     "form": "many-players",
+     "look": "A ring of players around one pot. Each who puts in pays, and the pot fills for all of them only if enough put in.",
+     "trigger": {
+      "say": "More players sit down.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One pot for all",
+      "Enough hands or too few"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "Everyone gains B if more than n help, and each helper pays C. It is steady when nobody helps, and also when just enough do.",
+       "how": "step",
+       "numbers": {
+        "steady_ends": 2
+       }
+      }
+     ],
+     "hand": "Put in, or hold back",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "mathematics"
+     },
+     "source": [
+      "kuhn-sep"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "auction",
+     "name": "A sealed auction",
+     "say": "Rules can be made so that it is best for everyone to tell the truth.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.06,
+     "form": "auction",
+     "look": "Sealed notes go into a box. The highest wins and pays what the second highest wrote.",
+     "trigger": {
+      "say": "The reader changes the rules of the game.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Sealed notes",
+      "The winner pays the second price"
+     ],
+     "physics": [
+      {
+       "law": "rule",
+       "say": "What you write settles only whether you win and never what you pay, so to write what it is worth to you is never worse.",
+       "how": "step",
+       "numbers": {
+        "highest_bid_drawn": 10,
+        "second_bid_drawn": 7,
+        "price_paid": 7
+       }
+      }
+     ],
+     "hand": "Write a bid",
+     "place": {
+      "size": null,
+      "complexity": 0.55,
+      "region": "mathematics"
+     },
+     "source": [],
+     "sure": "guess",
+     "dispute": null
+    }
+   ]
+  },
+  "lorenz-curve": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "equal",
+     "name": "All alike",
+     "say": "If everyone had the same, the curve would be a straight line.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0.05,
+     "form": "equal",
+     "look": "People stand in a row from poorest to richest, all with the same pile. The line above them runs straight from corner to corner.",
+     "trigger": {
+      "say": "The reader shares it all out evenly.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A straight line across a square"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "The poorest half have half, so L(p) = p.",
+       "how": "exact",
+       "numbers": {
+        "gini": 0,
+        "share_of_poorest_half": 0.5
+       }
+      }
+     ],
+     "hand": "Take from one and give to another",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "economics"
+     },
+     "source": [
+      "worldbank-gini"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "bow",
+     "name": "A bow",
+     "say": "The more unequal the shares, the further the curve bows from the line.",
+     "from": 0.25,
+     "to": 0.55,
+     "turn": 0.08,
+     "form": "bow",
+     "look": "The piles at one end shrink and the line sags like a hammock. The space between it and the straight line is hatched.",
+     "trigger": {
+      "say": "Some have more than others.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "How far it bows",
+      "The hatched gap"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "The Gini is the hatched part of the triangle under the straight line. The curve drawn is L(p) = p^(7/3).",
+       "how": "exact",
+       "numbers": {
+        "gini": 0.4,
+        "share_of_poorest_half": 0.198,
+        "share_of_richest_tenth": 0.218
+       }
+      }
+     ],
+     "hand": "Pull the curve towards equal",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "economics"
+     },
+     "source": [
+      "worldbank-gini"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "crossed",
+     "name": "Two curves, one number",
+     "say": "Two places can have the same number and share things out quite differently.",
+     "from": 0.55,
+     "to": 0.85,
+     "turn": 0.08,
+     "form": "crossed",
+     "look": "Two curves bow by the same amount and cross. In one the poor have least, and in the other a few at the top have most.",
+     "trigger": {
+      "say": "A second place is laid over the first.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two curves that cross",
+      "One number for both"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "L(p) = p^(7/3) and its mirror 1 − (1 − p)^(3/7) enclose the same area.",
+       "how": "exact",
+       "numbers": {
+        "gini": 0.4,
+        "poorest_half_first": 0.198,
+        "poorest_half_second": 0.257,
+        "richest_tenth_first": 0.218,
+        "richest_tenth_second": 0.373
+       }
+      }
+     ],
+     "hand": "Lay one over the other",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "economics"
+     },
+     "source": [
+      "worldbank-gini"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "all-to-one",
+     "name": "All to one",
+     "say": "If one person had everything, the curve would lie along the floor and then leap.",
+     "from": 0.85,
+     "to": 1,
+     "turn": 0.05,
+     "form": "all-to-one",
+     "look": "All the piles but the last are gone. The line runs flat along the bottom and shoots up at the corner.",
+     "trigger": {
+      "say": "The reader gives it all to one.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A flat line",
+      "A leap at the end"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "For n people the Gini is then 1 − 1/n.",
+       "how": "exact",
+       "numbers": {
+        "gini_for_100_people": 0.99,
+        "share_of_poorest_half": 0
+       }
+      }
+     ],
+     "hand": "Give it all to one",
+     "place": {
+      "size": null,
+      "complexity": 0.45,
+      "region": "economics"
+     },
+     "source": [
+      "worldbank-gini"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "cave": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "shadows",
+     "name": "Shadows on a wall",
+     "say": "People chained since childhood see only shadows, and take them for all there is.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0.05,
+     "form": "shadows",
+     "look": "A row of seated figures seen from behind, and shapes sliding over the wall in front of them. The light flickers.",
+     "trigger": {
+      "say": "They have been chained there since they were children.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Shadows on a wall",
+      "People who cannot turn"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A flat thing at a from the fire throws a shadow b / a times its size on a wall at b from the fire.",
+       "how": "exact",
+       "numbers": {
+        "fire_to_thing_drawn": 1,
+        "fire_to_wall_drawn": 3,
+        "times_larger": 3
+       }
+      }
+     ],
+     "hand": "Move a thing in front of the fire",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "philosophy"
+     },
+     "source": [
+      "plato-republic"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "turned",
+     "name": "Turned round",
+     "say": "One is freed and turns round, and the light hurts.",
+     "from": 0.2,
+     "to": 0.4,
+     "turn": 0.06,
+     "form": "turned",
+     "look": "One figure stands and turns. Behind the row are a low wall, people carrying figures along it, and the fire.",
+     "trigger": {
+      "say": "One is freed and made to turn.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One who faces the other way",
+      "The fire and the wall"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "Eyes used to the dark are dazzled, then settle by degrees.",
+       "how": "step"
+      }
+     ],
+     "hand": "Turn round",
+     "place": {
+      "size": null,
+      "complexity": 0.55,
+      "region": "philosophy"
+     },
+     "source": [
+      "plato-republic"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "climb",
+     "name": "The way up",
+     "say": "Outside, the eyes learn slowly, first shadows, then reflections, then the things themselves.",
+     "from": 0.4,
+     "to": 0.65,
+     "turn": 0.08,
+     "form": "climb",
+     "look": "A steep, rough passage, and daylight at the top of it. Outside, a tree is seen first as a shadow, then in water, then as itself.",
+     "trigger": {
+      "say": "One is dragged up into the daylight.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A steep way up",
+      "A tree and its reflection"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "A still pool shows each thing as far below its surface as it stands above.",
+       "how": "exact"
+      },
+      {
+       "law": "feedback",
+       "say": "Each sight can be borne only once the one before it can.",
+       "how": "step",
+       "numbers": {
+        "sights_in_order": 3
+       }
+      }
+     ],
+     "hand": "Climb, and wait for your eyes",
+     "place": {
+      "size": null,
+      "complexity": 0.6,
+      "region": "philosophy"
+     },
+     "source": [
+      "plato-republic"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "sun",
+     "name": "The sun",
+     "say": "Last of all one can look at the sun, by which all the rest is seen.",
+     "from": 0.65,
+     "to": 0.85,
+     "turn": 0.08,
+     "form": "sun",
+     "look": "First the moon and stars by night, then day comes and the sun stands in its own place.",
+     "trigger": {
+      "say": "The eyes are ready.",
+      "kind": "amount",
+      "of": null
+     },
+     "matters": [
+      "The sun in its own place",
+      "All that it lights"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "The brightest comes last.",
+       "how": "step"
+      }
+     ],
+     "hand": "Look up",
+     "place": {
+      "size": null,
+      "complexity": 0.65,
+      "region": "philosophy"
+     },
+     "source": [
+      "plato-republic"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "return",
+     "name": "Back down",
+     "say": "The one who goes back can no longer see in the dark, and the others laugh.",
+     "from": 0.85,
+     "to": 1,
+     "turn": 0.05,
+     "form": "return",
+     "look": "The figure sits in the old place again and gropes at the shadows, while the others name them quickly.",
+     "trigger": {
+      "say": "One goes back for the others.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One who came back",
+      "The same wall"
+     ],
+     "physics": [
+      {
+       "law": "feedback",
+       "say": "Eyes used to the sun need time in the dark as well.",
+       "how": "step"
+      }
+     ],
+     "hand": "Go back and try to tell them",
+     "place": {
+      "size": null,
+      "complexity": 0.7,
+      "region": "philosophy"
+     },
+     "source": [
+      "plato-republic"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  }
+ }
+}
