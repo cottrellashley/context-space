@@ -26,36 +26,42 @@ import {
   local,
   neighbours,
   ofSun,
+  PAIR,
   PLANETS,
   type PlaceId,
   places,
   planetAt,
   type Whereabouts,
 } from './places.ts';
-import { plainPage } from './plain.ts';
+import { plainPage, recorded } from './plain.ts';
 import { BALL, SKY } from './shaders.ts';
 import { Sky } from './sky.ts';
 import {
+  apart,
   cast,
   cloud,
   colour,
+  flow,
   haze,
   isStar,
   kelvin,
   lives,
   magnet,
+  mateWide,
   over,
   ring,
   type StarId,
   SUN,
   spansOf,
   stand,
+  torn,
   weight,
   wide,
 } from './stars.ts';
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 import { telling } from './tellings.ts';
-import { NOW, START, universe } from './universe.ts';
+import { NOW, records, START, universe } from './universe.ts';
+import { storySpans } from './worlds.ts';
 
 const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
 const root = document.documentElement;
@@ -182,6 +188,7 @@ class Turning {
 const galaxyTurn = new Turning(2.25e8);
 const planetTurn = PLANETS.map((p) => new Turning(p[5]));
 const moonTurn = new Turning(27.3217 / 365.25);
+const pairTurn = new Turning(PAIR.years);
 let gasTime = 0;
 let where: Whereabouts;
 function place(): void {
@@ -191,7 +198,7 @@ function place(): void {
   where = {
     universe: [0, 0, 0],
     galaxy: [0, 0, 0],
-    'black-hole': [0, 0, 0],
+    'sagittarius-a': [0, 0, 0],
     'solar-system': [0, 0, 0],
     ...neighbours(sun),
     sun,
@@ -218,7 +225,7 @@ const isHome = (id: PlaceId): boolean => HOME.includes(id);
 function standing(id: PlaceId, t: number): number {
   const steps: [far: number, from: number, to: number][] = [];
   let first = places[id].arrive;
-  if (id !== 'universe' && id !== 'black-hole') {
+  if (id !== 'universe' && id !== 'sagittarius-a') {
     first = places.universe.arrive;
     steps.push([places.galaxy.arrive, 1.366e10, 1.34e10]);
   }
@@ -290,14 +297,19 @@ const starSpans = {
   supergiant: spansOf('supergiant'),
   'red-dwarf': spansOf('red-dwarf'),
   'neutron-star': spansOf('neutron-star'),
+  'black-hole': spansOf('black-hole'),
 };
 /** Round today, where it is known where everything is, time goes slowly enough to see it go round a few times. */
 const goingRound = (suns: number, high: number): Span => {
   const speed = round(suns, high);
   return { from: speed * 15, to: -speed * 15, speed };
 };
-/** Mars had most of its history early on. */
-const marsYoung: readonly Span[] = [{ from: 4.55e9, to: 3e9, speed: 9e7 }];
+const worldSpans = {
+  moon: storySpans('moon'),
+  mars: storySpans('mars'),
+  venus: storySpans('venus'),
+  exoplanet: storySpans('exoplanet'),
+};
 /** From as far as the whole galaxy one star is nothing, so its beginning has to be waited for by name. */
 const birth = (id: StarId): Span => {
   const { born } = lives[id];
@@ -340,7 +352,7 @@ function pace(): Pace {
       idle: (lives[at].born - lives[at].last) / 12,
       spans: starSpans[at],
     });
-  if (at === 'black-hole')
+  if (at === 'sagittarius-a')
     parts.push({
       share: smooth(18.6, 16.8, Math.log10(h)),
       idle: 3e8,
@@ -352,7 +364,7 @@ function pace(): Pace {
     (idle: (t: number) => number) =>
     (t: number): number =>
       known ? (idle(t) ** -8 + (0.75 * known(NOW - t)) ** -8) ** -0.125 : idle(t);
-  if (at === 'earth' || at === 'moon') {
+  if (at === 'earth') {
     // fast enough that a plate, which goes five centimetres in a year, can be seen to go across the page
     const drift = clamp(((h / focal) * 42) / 0.05, 1e5, 1.9e7);
     const share = smooth(9.6, 8.5, Math.log10(h));
@@ -366,11 +378,11 @@ function pace(): Pace {
       spans: [...earthSpans, ...states, ...own],
     });
   }
-  if (at === 'mars' || at === 'venus' || at === 'exoplanet')
+  if (at === 'mars' || at === 'venus' || at === 'exoplanet' || at === 'moon')
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
       idle: till(() => 2.4e8),
-      spans: at === 'mars' ? marsYoung : [],
+      spans: worldSpans[at],
     });
   return {
     speed: (t) => {
@@ -398,10 +410,11 @@ function view(dt = 0): View {
     put: (lon, lat) => {
       const p = local(lon, lat);
       if (dot(p, e) < radius * 1.0002) return undefined;
-      const v = turned(eye.view, turned(frame, add(times(p, radius), e, -1)));
+      const away = add(times(p, radius), e, -1);
+      const v = turned(eye.view, turned(frame, away));
       if (v[2] >= 0) return undefined;
       const [x, y] = page(v);
-      return { x, y };
+      return { x, y, face: -dot(p, away) / Math.hypot(...away) };
     },
   };
 }
@@ -441,7 +454,7 @@ let counted: typeof universe.change | undefined;
 /** The future is only there for what can be worked out: things that go round. */
 const youngest = (): number => {
   const { id } = eye.place;
-  if (id === 'black-hole') return eye.high < 1e18 ? -3000 : 0;
+  if (id === 'sagittarius-a') return eye.high < 1e18 ? -3000 : 0;
   if (eye.high > 1e18) return 0;
   if (id === 'solar-system') return lives.sun.last;
   return isStar(id) ? lives[id].last : 0;
@@ -484,9 +497,14 @@ const DOT = {
   ...{ kind: 1, near: 0, c0: [0, 0, 1], body: STILL, fade: 1, young: 0, blue: 0, red: 0, coarse: 0 },
   ...{ heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 },
 };
-const OTHERS = ['supergiant', 'red-dwarf', 'neutron-star'] as const;
+const OTHERS = ['supergiant', 'red-dwarf', 'neutron-star', 'black-hole'] as const;
 /** From how near and how far each of them can be told from the rest. */
-const SIGHT = { supergiant: [4e17, 4e20], 'red-dwarf': [3e15, 6e18], 'neutron-star': [5e18, 8e20] } as const;
+const SIGHT = {
+  'black-hole': [5e18, 8e20],
+  supergiant: [4e17, 4e20],
+  'red-dwarf': [3e15, 6e18],
+  'neutron-star': [5e18, 8e20],
+} as const;
 const face = (id: StarId): Record<'young' | 'blue' | 'red' | 'coarse', number> => ({
   ...colour(kelvin(id, is.ago)),
   young: id === 'sun' ? smooth(4.53e9, 4.566e9, is.ago) : 0,
@@ -494,6 +512,72 @@ const face = (id: StarId): Record<'young' | 'blue' | 'red' | 'coarse', number> =
 });
 /** How wide the Sun has been so far: what it has taken in does not come back. */
 const widest = (t: number): number => (t < -7.59e9 ? 256 * SUN : wide('sun', t));
+/** Two stars that go round each other, one of which has become a black hole. The hole is the middle of the place. */
+function pair(look: Parameters<Sky['shine']>[0], off: Vec, there: number): void {
+  if (there < 0.02) return;
+  const V = eye.view;
+  const frame = after(V, places['black-hole'].frame);
+  const f = turned(back(places['black-hole'].frame), off);
+  const gap = apart(is.ago);
+  const round_ = after(frame, aboutY(-pairTurn.shown * Math.PI * 2));
+  const g = turned(aboutY(pairTurn.shown * Math.PI * 2), f);
+  const hole = turned(V, times(off, -1));
+  const mate = add(hole, turned(round_, [gap, 0, 0]));
+  const big = mateWide(is.ago);
+  const gone = over('black-hole', is.ago);
+  const r = gone ? 0 : wide('black-hole', is.ago);
+  const disc = (at: Vec, R: number, look_: object): void => {
+    const far = Math.hypot(...at);
+    if (at[2] >= -R || far < R) return;
+    chip.square(ball, {
+      ...DOT,
+      ...look_,
+      mid: [...page(at), Math.max(2.4, (focal * R) / Math.sqrt(far * far - R * R))],
+      body: after(frame, aboutY(sec * 0.05)),
+      wash: inks.warm!,
+      fade: there,
+    });
+  };
+  const draws: [number, () => void][] = [];
+  if (big) draws.push([mate[2], () => disc(mate, big, colour(31000))]);
+  if (!gone) draws.push([hole[2], () => disc(hole, r, face('black-hole'))]);
+  const run = flow(is.ago);
+  const way = run < 0 ? -1 : 1;
+  if (run)
+    draws.push([
+      hole[2] + 1e-6 * Math.abs(hole[2]),
+      () =>
+        sky.strokes(
+          torn(sec, way, way > 0 ? 1 - (big / gap) * 0.96 : (r / gap) * 0.96),
+          round_,
+          g,
+          gap,
+          Math.abs(run) * there * smooth(3e8, 6e9, look.high) * smooth(3e13, 3e12, look.high),
+          { most: 60 },
+        ),
+    ]);
+  draws.sort((a, b) => a[0] - b[0]);
+  for (const [, draw_] of draws) draw_();
+  if (gone && look.high < 1e10) {
+    const lamp0 = chip.same.lamp;
+    chip.same = { ...chip.same, lamp: [0, 0, 1] };
+    const way_ = add(mate, hole, -1);
+    sky.heart(
+      look,
+      { mid: page(hole), off, back: back(V) },
+      gasTime,
+      smooth(5e4, 4.99e4, is.ago),
+      dark ? 0.8 : 0.5,
+      {
+        id: 'black-hole',
+        heavy: PAIR.heavy,
+        gas: Math.max(0, run),
+        ...(big && { mate: [unit(way_), Math.sqrt(1 - (big / gap) ** 2)] as const }),
+      },
+    );
+    chip.same = { ...chip.same, lamp: lamp0! };
+  }
+}
 /** One star, whatever it is at this moment, and everything that belongs to it. */
 function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
   const V = eye.view;
@@ -517,6 +601,10 @@ function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
         Math.exp(mix(Math.log(4e20), Math.log(r * 1.5), u)),
         smooth(1, 0.8, u) * smooth(0, 0.3, u),
       );
+  }
+  if (id === 'black-hole') {
+    pair(look, off, there);
+    return;
   }
   const neutron = over(id, is.ago) && L.end.left === 'neutron star';
   if (out) {
@@ -660,7 +748,7 @@ function draw(dt: number): void {
     look,
     spun,
     local_,
-    mix(1, at === 'black-hole' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
+    mix(1, at === 'sagittarius-a' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
   );
 
   // ---- round the Sun
@@ -744,7 +832,7 @@ function draw(dt: number): void {
         if (!close) continue;
       }
       const bodyFrame =
-        b.id === 'earth' || b.id === 'mars' || b.id === 'venus'
+        b.id === 'earth' || b.id === 'mars' || b.id === 'venus' || b.id === 'moon'
           ? places[b.id].frame
           : after(E, aboutY(sec * 0.05));
       chip.same = { ...chip.same, lamp: light };
@@ -843,12 +931,12 @@ function draw(dt: number): void {
   }
 
   // ---- the middle of the galaxy
-  const heart = from('black-hole');
-  const here = at === 'black-hole';
+  const heart = from('sagittarius-a');
+  const here = at === 'sagittarius-a';
   const lamp0 = chip.same.lamp;
   chip.same = { ...chip.same, lamp: [0, 0, 1] };
   if (here && h < 1e17) {
-    const v = inView('black-hole');
+    const v = inView('sagittarius-a');
     sky.heart(
       look,
       { mid: page(v), off: heart, back: inv },
@@ -908,7 +996,7 @@ function draw(dt: number): void {
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
-      '#here h2, #here p, #mini, #date b, #date span, #lens:not([hidden]), #foot, #side',
+      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot, #side, .side-tab:not([hidden])',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -956,6 +1044,16 @@ const side = new SidePage<string>($('#open'), {
   },
   back: (to) => universe.follow(to, true),
   read: plainPage,
+  find: (words) =>
+    records
+      .search(words)
+      .filter((e) => readable(e.id))
+      .slice(0, 30)
+      .map((e) => ({
+        name: e.name,
+        gloss: records.tags[e.tags?.[0] ?? '']?.name ?? 'in the universe',
+        open: e.id,
+      })),
 });
 /** Whether there is a page about something. One that nobody has written is made from its record. */
 const readable = (id: string): boolean => side.has(id) || plainPage(id) !== undefined;
@@ -971,7 +1069,7 @@ universe.watch(
   },
 );
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
-const withNow = (): string => universe.state.picked ?? universe.state.track ?? eye.place.id;
+const withNow = (): string => universe.state.picked ?? universe.state.track ?? recorded(eye.place.id);
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -995,13 +1093,15 @@ addEventListener('popstate', () => {
     universe.follow(location.hash || '#earth', true);
 });
 
+/** The map has one place for black holes, and both of them belong there. */
+const kindOf = (id: PlaceId): PlaceId => (id === 'sagittarius-a' ? 'black-hole' : id);
 function tell(dt = 0): void {
   const { id } = eye.place;
   const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
-    selected: thereIs(id, is.ago) ? out : id,
-    going: eye.trip?.to,
+    selected: kindOf(thereIs(id, is.ago) ? out : id),
+    going: eye.trip && kindOf(eye.trip.to),
     ago: is.ago,
     ...(isStar(id) && { age: lives[id].born - is.ago }),
     dark,
@@ -1072,8 +1172,9 @@ function fitting(id: PlaceId, t: number): number {
   if (id === 'supergiant') return 1.12e5;
   if (id === 'red-dwarf') return 1e8;
   if (id === 'neutron-star') return 1700;
+  if (id === 'black-hole') return 6.8e4;
   if (id === 'earth') return t > 4.49e9 ? START : t < 1 ? 526 : t;
-  if (id === 'black-hole') return t > 6e6 || t < 1 ? present() : t;
+  if (id === 'sagittarius-a') return t > 6e6 || t < 1 ? present() : t;
   if (id === 'moon') return t > 4.49e9 ? 4e9 : t;
   if (id === 'mars') return t > 4.5e9 || t < 3e9 ? 4.2e9 : t;
   if (id === 'venus') return t > 4.4e9 || t < 1 ? START : t;
@@ -1313,6 +1414,7 @@ function step(dt: number): void {
   galaxyTurn.step(dt, 0.1);
   for (const [i, p] of planetTurn.entries()) p.step(dt, 0.5 / (1 + i * 0.32));
   moonTurn.step(dt, 0.12);
+  pairTurn.step(dt, 0.05);
   // the gas round the hole keeps going at least slowly, and never too fast to follow
   const crossing = HOLE / 2 / 2.998e8 / 3.15576e7;
   gasTime += clamp(is.running ? (now.speed(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);

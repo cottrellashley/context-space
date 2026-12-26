@@ -1,7 +1,7 @@
 ---
 name: Quantum mechanics
-gloss: a plate, in physics
-note: The site has no map of its own for quantum mechanics yet. Its lessons on it are the ones about the path integral.
+gloss: a subject, in physics
+note: There is no map for quantum mechanics itself yet. The lessons above are from the map of the path integral, in field theory.
 ---
 
 The rules for things as small as [an electron](page:electron).
@@ -15,15 +15,6 @@ The rules for things as small as [an electron](page:electron).
 [Touch an idea to read its lesson. An arrow runs from an idea to one that leans on it.](plate:integral)
 
 Begin with [Sum over histories](lesson:paths). Then [the harmonic oscillator](lesson:oscillator) puts it to work, and [the classical limit](lesson:classical-limit) shows how the ordinary world comes out of it.
-
-## What else is on this plate
-
-- *Wave mechanics*. Schrödinger’s equation, wells, barriers, hydrogen.
-- *Spin and symmetry*. Angular momentum, identical particles.
-- *Approximation*. Perturbation theory, scattering.
-- *Entanglement*. Bell’s theorem, measurement, decoherence.
-
-These have no lessons yet. The courses below cover them.
 
 ## Sources
 

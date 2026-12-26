@@ -48,7 +48,7 @@ describe('the universe of this app', () => {
     for (const e of records.all) {
       expect(universe.follow(`#${e.id}`), e.id).toBe(true);
       const { object, picked } = universe.state;
-      expect(picked ?? object).toBe(e.id);
+      expect(picked ?? universe.objects[object]?.record ?? object).toBe(e.id);
       if (picked && (e.where || records.holders(e).length)) expect(names(), e.id).toContain(e.id);
     }
   });
@@ -61,7 +61,7 @@ describe('the words', () => {
         for (const ago of [13.7e9, 9e9, 4.6e9, 4.5e9, 4.4e9, 3e9, 1e8, 3e5, 1e4, 2000, 0, -5e9])
           for (const states of [true, false])
             expect(telling({ at, high: 10 ** h, ago, states }).name).toBeTruthy();
-    expect(telling({ at: 'mars', high: 7e6, ago: 3.8e9, states: true }).say).toContain('Rivers');
+    expect(telling({ at: 'mars', high: 7e6, ago: 3.8e9, states: true }).say).toContain('Water cuts valleys');
     expect(telling({ at: 'earth', high: 1e7, ago: 500, states: false }).say).not.toContain('States');
   });
 });

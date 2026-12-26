@@ -1,5 +1,8 @@
 import type { Page } from '@hkp/pages';
-import { records } from './universe.ts';
+import { records, universe } from './universe.ts';
+
+/** What a place is called in the records, where that is not the name of its type. */
+export const recorded = (place: string): string => universe.objects[place]?.record ?? place;
 
 /** A plain page for anything in the records, made from what is written there. Nothing is added to it. */
 export function plainPage(id: string): Page | undefined {

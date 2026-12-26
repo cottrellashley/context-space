@@ -84,7 +84,7 @@ the gas round the black hole is drawn thinner than it is; and nothing here has b
 
 ## One thing is held
 
-The view is always centred on one of ten things: the universe, the Milky Way, the black hole in it, four stars, the Solar
+The view is always centred on one of a few things: the universe, the Milky Way, the black hole in it, five stars, the Solar
 System, the Earth and the Moon. Everything else is scenery. The reader turns it, zooms, and moves time.
 
 **Where to stand** is a function of the thing and the date (`standing` in `main.ts`, `stand` in `stars.ts`). When the thing is
@@ -97,6 +97,16 @@ waits while the eye is still catching up**, so that nothing is over before it ca
 **A star is a row of data.** Its birth, widths, heats, cloud and stages, with their sources, come from `packages/chosen`.
 `stars.ts` adds only how it is shown: how it ends, and where time has to slow so that a change can be seen. The four are real
 stars on the same clock as everything else, so the future is a date like any other. The date of Betelgeuse's end is a guess and says so.
+
+**The Moon, Mars, Venus and TRAPPIST-1 e** take their words and their pace from the same histories (`worlds.ts`). The Moon is
+drawn in `moon.ts`: its basins open where and when `packages/assets` has them, and lava then fills the dark lands. Nothing that
+is still to come to these four is drawn, so their time ends today.
+
+**The black hole on the map is one that was a star**, Cygnus X-1. Its place holds a pair: the star that falls in, and the one
+that stays beside it. How heavy, wide and far apart they are now comes from Miller-Jones and others (2021). How far apart they
+were before, how the gas is bent and when the star fell in are ours. Rays of light are followed round the hole and end on the
+other star, so it is seen drawn out along the edge. The giant one in the middle of the galaxy, Sagittarius A*, is a place of
+its own, reached by its name in the galaxy.
 
 **An explosion** can not be approached by the same rule as an age: it lasts a moment, so its stretch says how quickly time may
 come in to it.

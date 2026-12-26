@@ -23,7 +23,7 @@ import { sayWhen } from '../src/tape.ts';
 const where: Whereabouts = {
   universe: [0, 0, 0],
   galaxy: [0, 0, 0],
-  'black-hole': [0, 0, 0],
+  'sagittarius-a': [0, 0, 0],
   sun: ofSun(0.4),
   'solar-system': [0, 0, 0],
   ...neighbours(ofSun(0.4)),
@@ -92,7 +92,7 @@ describe('places', () => {
   it('keeps the Moon exact, though both are far from the middle of the galaxy', () => {
     expect(between('earth', 'moon', where)).toEqual([3.8e8, 0, 0]);
     expect(long(between('earth', 'sun', where)) / AU).toBeCloseTo(1, 1);
-    expect(long(between('black-hole', 'sun', where)) / AWAY).toBeCloseTo(1, 9);
+    expect(long(between('sagittarius-a', 'sun', where)) / AWAY).toBeCloseTo(1, 9);
   });
   it('solves the way round for the most stretched path', () => {
     for (let m = -3; m < 3; m += 0.1) {
@@ -105,7 +105,7 @@ describe('places', () => {
 describe('the eye', () => {
   it('goes from the Earth to the black hole in one unbroken move', () => {
     const eye = new Eye();
-    eye.go('black-hole', where);
+    eye.go('sagittarius-a', where);
     let before = eye.from('galaxy', where);
     let high = eye.high;
     for (let i = 0; i < 3000 && eye.trip; i++) {
@@ -116,8 +116,8 @@ describe('the eye', () => {
       expect(moved / Math.max(high, eye.high)).toBeLessThan(0.35);
       [before, high] = [now, eye.high];
     }
-    expect(eye.place.id).toBe('black-hole');
-    expect(eye.high / places['black-hole'].arrive).toBeCloseTo(1, 6);
+    expect(eye.place.id).toBe('sagittarius-a');
+    expect(eye.high / places['sagittarius-a'].arrive).toBeCloseTo(1, 6);
   });
   it('keeps the ground under the finger', () => {
     const eye = new Eye();

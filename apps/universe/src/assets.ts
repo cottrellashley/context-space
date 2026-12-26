@@ -45,7 +45,7 @@ export interface Label {
 
 /** What was one cloud once, with the Sun. */
 export const HOME: readonly PlaceId[] = ['solar-system', 'sun', 'venus', 'earth', 'moon', 'mars'];
-const STARS: readonly PlaceId[] = ['sun', 'supergiant', 'red-dwarf', 'neutron-star'];
+const STARS: readonly PlaceId[] = ['sun', 'supergiant', 'red-dwarf', 'neutron-star', 'black-hole'];
 const FAR = Number.POSITIVE_INFINITY;
 /** A planet has its name from beside another one to well outside the Solar System, but not when it fills the page. */
 const planet = (id: PlaceId | undefined): Fit[] => [
@@ -65,7 +65,7 @@ const scenery = (name: string, rank: number): Label => ({ id: name, name, rank, 
 export const labels: readonly Label[] = [
   // not from outside everything, where it would be one grain among them all
   chosen('galaxy', 9, { high: [8e22, 7e26] }),
-  chosen('black-hole', 9, { high: [3e19, 1e23] }, { with: ['black-hole'], high: [6e13, 1e23] }),
+  chosen('sagittarius-a', 9, { high: [3e19, 1e23] }, { with: ['sagittarius-a'], high: [6e13, 1e23] }),
   chosen('sun', 9, { with: HOME, high: [0, 3e22] }, { high: [3e19, 3e22], when: [4.568e9, -FAR] }),
   chosen('supergiant', 7, {
     with: [...HOME, ...STARS, 'exoplanet'],
@@ -81,6 +81,11 @@ export const labels: readonly Label[] = [
     with: [...HOME, ...STARS, 'exoplanet'],
     high: [5e18, 8e20],
     when: [lives['neutron-star'].born, -FAR],
+  }),
+  chosen('black-hole', 7, {
+    with: [...HOME, ...STARS, 'exoplanet'],
+    high: [5e18, 8e20],
+    when: [lives['black-hole'].born, -FAR],
   }),
   chosen('exoplanet', 7, { with: [...HOME, 'exoplanet'], high: [6e16, 4e19], when: [7.6e9, -FAR] }),
   chosen('earth', 8, ...planet('earth')),

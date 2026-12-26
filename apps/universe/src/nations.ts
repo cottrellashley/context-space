@@ -1,7 +1,7 @@
 import type { Asset, Shelf } from '@hkp/core';
 import { clamp } from '@hkp/engine';
 import { type Earth, FIRST_STATE, polities, REGIONS } from './earth.ts';
-import type { Guest } from './guest.ts';
+import { EDGE_ON, type Guest } from './guest.ts';
 import type { Name } from './names.ts';
 import { EARTH } from './places.ts';
 import { sayWhen } from './tape.ts';
@@ -74,13 +74,13 @@ export const nations = (earth: Earth): Guest => {
           [earth.chosen, largest] = [l.id, l.area];
         const front = sin * Math.sin(l.lat * D) + cos * Math.cos(l.lat * D) * Math.cos((l.lon - v.lon) * D);
         if (front * far < 1.03 && far > 1.03) continue;
+        const p = v.put(l.lon, l.lat);
+        if (!p || (p.face < EDGE_ON && idOf(l.id) !== picked)) continue;
         const wide = (l.wide * 111000) / mpp;
         const text = polities[l.id]!.name;
         const tilt = clamp(front * 1.3 - 0.15, 0.2, 1);
         const size = clamp((wide * tilt * 1.35) / Math.max(7, text.length), 0, v.phone ? 21 : 27);
-        if (size < 8 && Math.sqrt(l.area) * (111000 / mpp) < 44) continue;
-        const p = v.put(l.lon, l.lat);
-        if (!p) continue;
+        if (size < 8 && Math.sqrt(l.area) * (111000 / mpp) * p.face < 44) continue;
         names.push({
           key: `n${l.id}`,
           text,

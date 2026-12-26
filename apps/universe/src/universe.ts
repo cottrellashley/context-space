@@ -17,8 +17,15 @@ function within(id: PlaceId): PlaceId | undefined {
   if (id === 'moon') return 'earth';
   return ['sun', 'earth', 'venus', 'mars'].includes(id) ? 'solar-system' : 'galaxy';
 }
+/** Objects that a record is about under another name: the black hole on the map is a real one. */
+const NAMED: Partial<Record<PlaceId, { readonly record: string }>> = {
+  'black-hole': { record: 'cygnus-x-1' },
+};
 const objects: Readonly<Record<string, Held>> = Object.fromEntries(
-  Object.values(places).map((p) => [p.id, { within: within(p.id), ...(p.radius && { radius: p.radius }) }]),
+  Object.values(places).map((p) => [
+    p.id,
+    { within: within(p.id), ...(p.radius && { radius: p.radius }), ...NAMED[p.id] },
+  ]),
 );
 
 /**
