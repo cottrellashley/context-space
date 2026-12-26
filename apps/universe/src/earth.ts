@@ -1,0 +1,336 @@
+import { clamp, toYear } from '@hkp/engine';
+import { after, type Mat, times, type Vec } from '@hkp/solid';
+import platesUrl from '../../../packages/assets/src/earth/data/plates.json?url';
+import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
+import index from '../../../packages/assets/src/history/data/borders.json' with { type: 'json' };
+import waysUrl from '../../../packages/assets/src/history/data/ways.json?url';
+import { iceNorth, iceSouth, molten, oceans, plants } from './data.ts';
+import { back, smooth } from './eye.ts';
+import type { Chip, Held, Program } from './gl.ts';
+import type { Span as Watch } from './pace.ts';
+import { EDGE, LAND } from './shaders.ts';
+import type { Lens } from './universe.ts';
+import type { Answer, Ask, Label } from './worker.ts';
+
+export type { Lens };
+
+const files = import.meta.glob<string>('../../../packages/assets/src/history/data/borders-*.json', {
+  query: '?url',
+  import: 'default',
+  eager: true,
+});
+const periods = index.periods.map((p) => ({
+  from: p.from,
+  to: p.to,
+  url: Object.entries(files).find(([k]) => k.endsWith(p.file))![1],
+}));
+export const polities = index.polities;
+/** A state that is made of others is left out, or it would be laid over them. */
+const ids = polities.map((p) => ('whole' in p && p.whole ? '' : p.id));
+const WAYS_AT = [-10050, -8050, -6050, -4050, -2050, -1050, -50, 950, 1500, 1750, 1850];
+/** The first farmers, and the first states. */
+export const PEOPLE = 12000;
+export const FIRST_STATE = 5425;
+
+/** Where the regions of the data are, so that time can slow down for the ones being looked at. */
+const REGIONS: Record<string, readonly [number, number]> = {
+  'west-asia': [45, 33],
+  'southern-europe': [15, 41],
+  'east-asia': [112, 34],
+  'western-europe': [5, 49],
+  'south-asia': [78, 23],
+  'eastern-europe': [33, 52],
+  'south-east-asia': [106, 10],
+  'northern-europe': [15, 61],
+  'north-africa': [15, 27],
+  'central-america': [-92, 17],
+  'south-america': [-62, -15],
+  'central-asia': [67, 43],
+  'west-africa': [-3, 12],
+  'east-africa': [38, 5],
+  'central-africa': [20, -2],
+  'north-america': [-98, 42],
+  'southern-africa': [26, -26],
+  oceania: [140, -20],
+};
+const D = Math.PI / 180;
+/** How many states begin or end in each quarter of a century, for each region. */
+const busy = new Map<string, Float32Array>();
+const FIRST = -3500;
+const BIN = 25;
+for (const p of polities) {
+  if (!busy.has(p.region)) busy.set(p.region, new Float32Array(Math.ceil((2050 - FIRST) / BIN)));
+  const b = busy.get(p.region)!;
+  for (const y of [p.from, p.to]) if (y < 2020) b[Math.floor((y - FIRST) / BIN)]! += 1;
+}
+let felt = '';
+let watched: Watch[] = [];
+/**
+ * The speeds that nations ask for, from how much changes in the part of the world that is in view: about five states a
+ * second come or go. `at` is the middle of the view, and `wide` how much of the world it shows, in degrees.
+ */
+export function nationsPace(at: readonly [number, number], wide: number): readonly Watch[] {
+  const key = `${Math.round(at[0] / 6)},${Math.round(at[1] / 6)},${Math.round(Math.log2(wide) * 4)}`;
+  if (key === felt) return watched;
+  felt = key;
+  const n = busy.get('west-asia')!.length;
+  const sum = new Float32Array(n);
+  for (const [r, [lon, lat]] of Object.entries(REGIONS)) {
+    const c =
+      Math.sin(lat * D) * Math.sin(at[1] * D) +
+      Math.cos(lat * D) * Math.cos(at[1] * D) * Math.cos((lon - at[0]) * D);
+    const share = smooth(Math.cos((wide * 0.75 + 14) * D), Math.cos(wide * 0.3 * D), c);
+    const b = busy.get(r)!;
+    for (let i = 0; i < n; i++) sum[i]! += b[i]! * share;
+  }
+  watched = [];
+  // two centuries at a time, so that one busy year does not stop the clock
+  const HOLD = 8;
+  for (let i = 0; i < n; i += HOLD) {
+    let k = 0;
+    let of = 0;
+    for (let j = Math.max(0, i - HOLD / 2); j < Math.min(n, i + HOLD * 1.5); j++) {
+      k += sum[j]!;
+      of += BIN;
+    }
+    const year = FIRST + i * BIN;
+    watched.push({
+      from: 2026 - year,
+      to: 2026 - year - HOLD * BIN,
+      // and closer to, where one border fills more of the page, more slowly
+      speed: clamp((5 * of) / Math.max(k, 1), 13, 90) * clamp(Math.sqrt(wide / 60), 0.15, 1),
+    });
+  }
+  return watched;
+}
+
+export class Earth {
+  readonly #chip: Chip;
+  readonly #land: Program;
+  readonly #edge: Program;
+  readonly #worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
+  readonly #have = new Map<
+    string,
+    { mesh?: Held; over?: Held; lines?: Held; labels: readonly Label[]; used: number }
+  >();
+  readonly #asked = new Set<string>();
+  #plates: NonNullable<Answer['plates']> = [];
+  #turns: WebGLTexture;
+  readonly #data = new Float32Array(1024 * 4);
+  #turned = Number.NaN;
+  #ways: WebGLTexture | undefined;
+  #clock = 0;
+  chosen = -1;
+  onwho: ((id: number) => void) | undefined;
+
+  constructor(chip: Chip) {
+    this.#chip = chip;
+    this.#land = chip.program(LAND);
+    this.#edge = chip.program(EDGE);
+    this.#turns = chip.texture(1024, 1, this.#data);
+    this.#worker.addEventListener('message', (e: MessageEvent<Answer>) => this.#got(e.data));
+  }
+  #ask(q: Ask): void {
+    if (this.#asked.has(q.url)) return;
+    this.#asked.add(q.url);
+    this.#worker.postMessage(q);
+  }
+  /** Asks for what is needed first. */
+  wake(): void {
+    this.#ask({ want: 'plates', url: platesUrl });
+    this.#ask({ want: 'today', url: todayUrl });
+    this.#ask({ want: 'ways', url: waysUrl });
+  }
+  get ready(): boolean {
+    return this.#have.has(platesUrl) && this.#have.has(todayUrl) && !!this.#ways;
+  }
+  #got(a: Answer): void {
+    if (a.want === 'who') {
+      this.onwho?.(a.who ?? -1);
+      return;
+    }
+    if (a.plates) this.#plates = a.plates;
+    if (a.values) this.#ways = this.#chip.texture(a.values.wide, a.values.tall, a.values.data);
+    this.#turned = Number.NaN;
+    this.#have.set(a.url, {
+      ...(a.mesh && { mesh: this.#chip.mesh(a.mesh) }),
+      ...(a.over && { over: this.#chip.mesh(a.over) }),
+      ...(a.lines && { lines: this.#chip.lines(a.lines) }),
+      labels: a.labels ?? [],
+      used: this.#clock,
+    });
+  }
+  #periods(ago: number, slack: number): string[] {
+    const year = toYear(ago);
+    // the one that comes next is asked for before it is reached
+    const near = periods.filter((p) => p.from <= year + slack && (p.to > year - slack || p.to >= 2026));
+    for (const p of near) this.#ask({ want: 'borders', url: p.url, ids });
+    return near.filter((p) => p.from <= year && (p.to > year || p.to >= 2026)).map((p) => p.url);
+  }
+  loaded(ago: number): boolean {
+    return this.ready && (ago > FIRST_STATE || this.#periods(ago, 0).every((u) => this.#have.has(u)));
+  }
+  who(lon: number, lat: number, ago: number): void {
+    const url = this.#periods(ago, 0)[0];
+    if (url && ago < FIRST_STATE)
+      this.#worker.postMessage({ want: 'who', url, lon, lat, year: toYear(ago) } satisfies Ask);
+    else this.onwho?.(-1);
+  }
+  labels(ago: number): readonly Label[] {
+    if (ago > FIRST_STATE) return [];
+    const year = toYear(ago);
+    return this.#periods(ago, 0)
+      .flatMap((u) => this.#have.get(u)?.labels ?? [])
+      .filter((l) => l.from <= year && l.to > year);
+  }
+  /** What the ball under the lands should look like. */
+  static ground(ago: number): Record<string, number> {
+    const heat = smooth(0.012, 0.75, molten(ago)) * smooth(3.4e9, 4.2e9, ago);
+    return {
+      heat,
+      wet: ago > 4.3e9 ? smooth(0.2, 0.75, oceans(ago)) : 1,
+      frostN: iceNorth(ago),
+      frostS: iceSouth(ago),
+      // from the end of the last ice the coasts of the ice itself are known
+      frostly: smooth(2500, 11000, ago),
+    };
+  }
+  #turn(ago: number): void {
+    const known = Math.min(ago, 1.8e9);
+    if (Math.abs(known - this.#turned) < 1) return;
+    this.#turned = known;
+    this.#plates.forEach((p, i) => {
+      const k = p.at.findIndex((t) => t >= known);
+      let q: number[];
+      if (k <= 0) q = [...p.turn[k < 0 ? p.turn.length - 1 : 0]!];
+      else {
+        const [a, b] = [p.turn[k - 1]!, p.turn[k]!];
+        const u = (known - p.at[k - 1]!) / (p.at[k]! - p.at[k - 1]!);
+        q = a.map((v, j) => v * (1 - u) + b[j]! * u);
+      }
+      const l = Math.hypot(...q);
+      // their z is the pole, and ours is y
+      this.#data.set([q[0]! / l, q[2]! / l, -q[1]! / l, q[3]! / l], i * 4);
+    });
+    this.#chip.texture(1024, 1, this.#data, this.#turns);
+  }
+
+  /**
+   * Lays the lands on the ball. `mid` is its middle as the eye sees it and `size` its radius on the page.
+   * `soft` is how many years a border takes to come and go, so that it can be seen to.
+   */
+  draw(o: {
+    view: Mat;
+    frame: Mat;
+    mid: Vec;
+    size: number;
+    ago: number;
+    soft: number;
+    lens: Lens;
+    fade: number;
+  }): void {
+    this.#clock++;
+    const { ago, size } = o;
+    const chip = this.#chip;
+    const frame = after(o.view, o.frame);
+    const inv = back(frame);
+    const c = times(o.mid, 1 / 6.371e6);
+    const eye: Vec = [
+      -(inv[0] * c[0] + inv[1] * c[1] + inv[2] * c[2]),
+      -(inv[3] * c[0] + inv[4] * c[1] + inv[5] * c[2]),
+      -(inv[6] * c[0] + inv[7] * c[1] + inv[8] * c[2]),
+    ];
+    const ground = Earth.ground(ago);
+    const soil = o.fade * smooth(4.42e9, 4.05e9, ago);
+    if (soil < 0.01) return;
+    this.#turn(ago);
+    const same = {
+      frame,
+      c0: c,
+      eye,
+      turns: this.#turns,
+      ways: this.#ways ?? this.#turns,
+      ...ground,
+      green: plants(ago),
+      chosen: this.chosen,
+      relief: smooth(150, 900, size),
+      row: [0, 0],
+      soft: o.soft,
+    };
+    const old = this.#have.get(platesUrl);
+    const now = this.#have.get(todayUrl);
+    // the coasts of today are drawn more finely, and only for as long as they were much as they are
+    const fine = now && ago < 1.2e5;
+    const lands = fine ? now : old;
+    if (!lands) return;
+    const kind = fine ? 1 : 0;
+    const when = Math.min(ago / 1e6, 3999);
+    const wide = clamp(size * 0.028, 3, 17);
+    chip.nearest(() => {
+      chip.use(this.#edge, {
+        ...same,
+        kind,
+        when,
+        wide,
+        line: clamp(size / 420, 0.45, 1.15),
+        mode: 0,
+        fade: soil,
+      });
+      chip.each(lands.lines!);
+    });
+    const lay = (h: Held | undefined, kind: number, when: number, fade: number, more = {}): void => {
+      if (!h || fade < 0.01) return;
+      chip.use(this.#land, { ...same, kind, when, fade, ...more });
+      chip.triangles(h);
+    };
+    lay(lands.mesh, kind, when, soil);
+    const people = o.lens === 'land' ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
+    if (people > 0 && this.#ways) {
+      const year = toYear(ago);
+      let i = WAYS_AT.findIndex((y) => y > year);
+      if (i < 0) i = WAYS_AT.length;
+      const row = [
+        Math.max(0, i - 1),
+        i === 0 || i === WAYS_AT.length
+          ? 0
+          : clamp((year - WAYS_AT[i - 1]!) / (WAYS_AT[i]! - WAYS_AT[i - 1]!)),
+      ];
+      const big = 2 ** Math.round(Math.log2(clamp((size * D) / 7, 0.35, 3)) * 2) / 1;
+      lay(this.#have.get(waysUrl)?.mesh, 3, 0, people * smooth(60, 160, size), {
+        row,
+        big: Math.sqrt(big) * 0.9,
+      });
+    }
+    if (fine) lay(now.over, 2, 0, 1 - ground.frostly!);
+    if (o.lens !== 'land' && ago < 5600) {
+      for (const url of this.#periods(ago, clamp(o.soft * 14, 4, 260))) {
+        const p = this.#have.get(url);
+        if (!p) continue;
+        p.used = this.#clock;
+        const year = toYear(ago);
+        lay(p.mesh, 4, year, o.fade);
+        chip.nearest(() => {
+          chip.use(this.#edge, {
+            ...same,
+            kind: 4,
+            when: year,
+            wide: 2,
+            line: clamp(size / 900, 0.3, 0.85),
+            mode: 1,
+            fade: o.fade * 0.85,
+          });
+          chip.each(p.lines!);
+        });
+      }
+      // two stretches of history are kept, and the rest is made again when it is wanted
+      const held = [...this.#have]
+        .filter(([u]) => periods.some((p) => p.url === u))
+        .sort((a, b) => b[1].used - a[1].used);
+      for (const [url, h] of held.slice(4)) {
+        for (const x of [h.mesh, h.lines]) if (x) chip.drop(x);
+        this.#have.delete(url);
+        this.#asked.delete(url);
+      }
+    }
+  }
+}

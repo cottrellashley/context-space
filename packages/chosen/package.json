@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/chosen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The few things in space that a reader can choose, each with its own history, as data.",
+  "exports": { ".": "./src/index.ts", "./things.json": "./src/data/things.json" }
+}

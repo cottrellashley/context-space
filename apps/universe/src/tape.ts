@@ -1,0 +1,164 @@
+import { clamp } from '@hkp/engine';
+import type { Line } from './pace.ts';
+
+/** How far apart two seconds of watching are, in pixels. */
+export const SECOND = 46;
+const nice = (x: number): number => {
+  const p = 10 ** Math.floor(Math.log10(x));
+  return p * (x / p <= 1 ? 1 : x / p <= 2 ? 2 : x / p <= 5 ? 5 : 10);
+};
+const MONTHS = 'January February March April May June July August September October November December'.split(
+  ' ',
+);
+export const NOW = 2026;
+
+/** A moment as it is said at the head of the page. `fine` is how many years are worth telling apart. */
+export function sayWhen(ago: number, fine: number): string {
+  if (ago <= -12500) return `in ${sayWhen(-ago, fine).replace(' ago', '')}`;
+  if (ago >= 12500) {
+    const [n, word] =
+      ago >= 1e12
+        ? [ago / 1e12, ' trillion']
+        : ago >= 1e9
+          ? [ago / 1e9, ' billion']
+          : ago >= 1e6
+            ? [ago / 1e6, ' million']
+            : [ago, ''];
+    const step = fine / (ago >= 1e12 ? 1e12 : ago >= 1e9 ? 1e9 : ago >= 1e6 ? 1e6 : 1);
+    const places = clamp(Math.ceil(-Math.log10(step * 1.01)), 0, 3);
+    const s = word ? n.toFixed(ago >= 1e6 ? places : 0) : (Math.round(n / 100) * 100).toLocaleString('en-GB');
+    return `${s}${word} years ago`;
+  }
+  const year = NOW - ago;
+  if (fine < 0.25 && year > 1582) {
+    const whole = Math.floor(year);
+    const leap = (whole % 4 === 0 && whole % 100 !== 0) || whole % 400 === 0;
+    const t = new Date(Date.UTC(whole, 0, 1) + (year - whole) * (leap ? 366 : 365) * 864e5);
+    const day = `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
+    if (fine > 0.003) return `${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`;
+    if (fine > 1e-4) return day;
+    return `${day}, ${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')}`;
+  }
+  const y = Math.floor(year + 1e-9);
+  return y > 0
+    ? y < 1000
+      ? `AD ${y}`
+      : String(y)
+    : `${(1 - y).toLocaleString('en-GB').replace(',', y > -9999 ? '' : ',')} BC`;
+}
+/** The speed of time, as one would say it: "4 million years each second". */
+export function saySpeed(v: number): string {
+  const n = (x: number): string => {
+    const p = 10 ** Math.max(0, Math.floor(Math.log10(x)));
+    return (Math.round(x / p) * p).toLocaleString('en-GB');
+  };
+  const many = (x: number, word: string): string => (n(x) === '1' ? `one ${word}` : `${n(x)} ${word}s`);
+  if (v >= 0.95e12) return `${n(v / 1e12)} trillion years each second`;
+  if (v >= 0.95e9) return `${n(v / 1e9)} billion years each second`;
+  if (v >= 0.95e6) return `${n(v / 1e6)} million years each second`;
+  if (v >= 0.9) return `${many(v, 'year')} each second`;
+  if (v >= 1.8 / 12) return `${many(v * 12, 'month')} each second`;
+  if (v >= 1 / 365) return `${many(v * 365.25, 'day')} each second`;
+  if (v >= 1 / 8766) return `${many(v * 8766, 'hour')} each second`;
+  return `${many(Math.max(1, v * 525960), 'minute')} each second`;
+}
+
+/** The line of time at the foot of the page. The needle stands still and time runs under it. */
+export class Tape {
+  readonly #canvas: HTMLCanvasElement;
+  readonly #c: CanvasRenderingContext2D;
+  constructor(canvas: HTMLCanvasElement) {
+    this.#canvas = canvas;
+    this.#c = canvas.getContext('2d')!;
+  }
+  draw(o: {
+    line: Line;
+    ago: number;
+    first: number;
+    last: number;
+    speed: (ago: number) => number;
+    marks: readonly { at: number; name: string }[];
+    ink: string;
+    muted: string;
+    hi: string;
+    dpr: number;
+  }): void {
+    const { clientWidth: W, clientHeight: H } = this.#canvas;
+    if (!W) return;
+    const [w, h] = [Math.round(W * o.dpr), Math.round(H * o.dpr)];
+    if (this.#canvas.width !== w || this.#canvas.height !== h)
+      [this.#canvas.width, this.#canvas.height] = [w, h];
+    const c = this.#c;
+    c.setTransform(o.dpr, 0, 0, o.dpr, 0, 0);
+    c.clearRect(0, 0, W, H);
+    const mid = W / 2;
+    const s0 = o.line.seconds(o.ago);
+    const x = (ago: number): number => mid - (o.line.seconds(ago) - s0) * SECOND;
+    const [left, right] = [Math.max(0, x(o.last)), Math.min(W, x(o.first))];
+    const Y = 16.5;
+    c.strokeStyle = o.ink;
+    c.lineWidth = 1;
+    c.beginPath();
+    c.moveTo(left, Y);
+    c.lineTo(right, Y);
+    c.stroke();
+    c.textAlign = 'center';
+    c.font = 'italic 400 14px "TS Small", serif';
+    // ticks: from the right, at whole numbers of whatever suits the speed there
+    let ago = Math.max(o.first, o.line.ago(s0 - (W - mid) / SECOND));
+    const oldest = Math.min(o.last, o.line.ago(s0 + mid / SECOND));
+    let free = W + 40;
+    for (let i = 0; i < 60 && ago <= oldest; i++) {
+      const gap = nice(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
+      const calendar = Math.abs(ago) < 12500 && gap <= 1000;
+      // whole years of the calendar, or whole numbers of years ago
+      const year = NOW - ago;
+      // there was no year 0, so before Christ the round numbers lie one year over
+      const over = year < 0.5 && gap > 1.5 ? 1 : 0;
+      const at = calendar
+        ? NOW - Math.floor((year - over) / gap + 1e-9) * gap - over
+        : Math.ceil(ago / gap - 1e-9) * gap;
+      if (at > oldest) break;
+      const px = x(at);
+      const text = short(at, gap);
+      const half = c.measureText(text).width / 2;
+      c.beginPath();
+      c.moveTo(px, Y - 5);
+      c.lineTo(px, Y + 5);
+      c.stroke();
+      if (px + half < free - 10 && px - half > 0 && px + half < W) {
+        c.fillStyle = o.muted;
+        c.fillText(text, px, Y + 21);
+        free = px - half;
+      }
+      ago = at + gap * 0.51;
+      if (calendar) ago = at + gap * 0.999;
+    }
+    c.fillStyle = o.ink;
+    for (const m of o.marks) {
+      const px = x(m.at);
+      if (px < -5 || px > W + 5) continue;
+      c.beginPath();
+      c.arc(px, Y, 2.6, 0, 7);
+      c.fill();
+    }
+    c.beginPath();
+    c.arc(mid, Y, 6.5, 0, 7);
+    c.fillStyle = o.hi;
+    c.fill();
+    c.lineWidth = 1.4;
+    c.stroke();
+  }
+}
+function short(ago: number, gap: number): string {
+  if (Math.abs(ago) < 1 && gap > 1000) return 'today';
+  if (ago <= -12500 || (ago < 0 && gap > 1000)) return `in ${short(-ago, gap)}`;
+  if (ago >= 12500 || gap > 1000) {
+    if (ago >= 1e12) return `${Number((ago / 1e12).toFixed(2))} trillion`;
+    if (ago >= 1e9) return `${Number((ago / 1e9).toFixed(gap < 1e6 ? 4 : 3))} billion`;
+    if (ago >= 1e6) return `${Number((ago / 1e6).toFixed(3))} million`;
+    return Math.round(ago).toLocaleString('en-GB');
+  }
+  if (gap >= 0.99) return sayWhen(ago, 1);
+  return sayWhen(ago, gap * 0.4);
+}

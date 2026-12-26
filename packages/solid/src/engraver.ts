@@ -1,0 +1,490 @@
+import { BENDS, type Bend, type Lay, MAPPING } from './mapping.ts';
+import type { Grains, Line, Piece, Skin, Solid, Wash } from './parts.ts';
+import { GRAIN } from './parts.ts';
+import { type Shape, STRIDE } from './shapes.ts';
+import { type Mat, STILL, type Vec } from './space.ts';
+
+type Colour = readonly [number, number, number];
+export interface Surface {
+  readonly dark: boolean;
+  readonly washes: Readonly<Record<Wash, Colour>>;
+  readonly lines: Readonly<Record<Line, Colour>>;
+  /** The colours of matter, life, mind and mathematics in the field. */
+  readonly phases: readonly [Colour, Colour, Colour, Colour];
+}
+
+/** Where a thing is on the page, how tall it is there, and how it is turned. */
+export interface Stand {
+  readonly at: readonly [x: number, y: number, z: number];
+  readonly px: number;
+  readonly turn: Mat;
+  /** How much of it there is, from 0 to 1. What is less than all there is drawn paler, as paper shows through. */
+  readonly ink: number;
+}
+
+export interface Flow {
+  readonly key: string;
+  readonly lines: Float32Array;
+  readonly wash: Float32Array;
+}
+
+const SKINS: Readonly<Record<Skin, number>> = {
+  plain: 0,
+  earth: 1,
+  star: 2,
+  moon: 3,
+  bands: 4,
+  folds: 5,
+  glass: 6,
+  void: 7,
+};
+/** From how many heights away a thing is looked at. */
+const FAR = 5;
+const LIGHT: Vec = [-0.52, 0.6, 0.61];
+
+const HEAD = `#version 300 es
+  precision highp float;
+  uniform vec2 page; uniform float dpr;
+  vec4 onPage(vec2 p, float z) { return vec4(p.x * dpr / page.x * 2. - 1., 1. - p.y * dpr / page.y * 2., clamp(-z / 3000., -1., 1.), 1.); }`;
+const STAND = `
+  uniform vec3 at; uniform float px; uniform mat3 turn;
+  vec4 stood(vec3 v) { v = turn * v * px; float f = ${FAR}. * px / max(.6 * px, ${FAR}. * px - v.z); return vec4(at.x + v.x * f, at.y - v.y * f, at.z + v.z, f); }`;
+
+const SOLID_V = `${HEAD}${STAND}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
+  uniform vec3 where, size; uniform mat3 own; uniform float hull; uniform vec4 lamp;
+  out vec3 N, Q, L, E; out vec2 C;
+  void main() {
+    vec3 v = where + own * (p * size); vec4 s = stood(v);
+    N = turn * normalize(own * (n / max(size, vec3(1e-5)))); Q = p; C = c * max(size.x, max(size.y, size.z)); E = e;
+    L = lamp.w > .5 ? turn * normalize(lamp.xyz - v) : vec3(${LIGHT.join(', ')});
+    if (hull > 0.) { vec2 d = (turn * (own * (o / max(size, vec3(1e-5))))).xy; s.xy += vec2(d.x, -d.y) / max(length(d), 1e-4) * hull * min(1., length(d) * 9.); s.z -= 1.5; }
+    gl_Position = onPage(s.xy, s.z);
+  }`;
+
+const SOLID_F = `#version 300 es
+  precision highp float; in vec3 N, Q, L, E; in vec2 C; out vec4 o_;
+  uniform vec3 wash, ink, paper, hot, warm, sea, life, ice, ochre; uniform vec4 how; uniform int skin; uniform float hull, dpr, gap, sec, solid, dark, kick; uniform sampler2D map; uniform float px, big;
+  float h(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
+  float fbm(vec3 x) { return .55 * n3(x) + .28 * n3(x * 2.03 + 3.1) + .17 * n3(x * 4.1 + 7.7); }
+  float crack(vec3 x) { vec3 i = floor(x), f = fract(x); float a = 9., b = 9.; for (int X = -1; X < 2; X++) for (int Y = -1; Y < 2; Y++) for (int Z = -1; Z < 2; Z++) { vec3 g = vec3(X, Y, Z), q = g + .5 + .42 * sin(sec * .1 + 6.28 * vec3(h(i + g), h(i + g + 5.2), h(i + g + 9.7))) - f; float d = dot(q, q); if (d < a) { b = a; a = d; } else b = min(b, d); } return sqrt(b) - sqrt(a); }
+  // lines at an even distance on the page, whatever the size and the turning. Where a thing grows, new lines come in between the old
+  float cut(float c, float t) {
+    float w = max(fwidth(c), 1e-6), s = log2(w * gap * dpr), k = exp2(ceil(s)), more = ceil(s) - s, v = c / k, f = w / k * .75;
+    float a = abs(fract(v) - .5) * 2., b = abs(fract(v + .5) - .5) * 2.; a = 1. - a; b = 1. - b; f *= 2.;
+    float u = t * mix(1., .5, more), w2 = t * .5 * more, one = smoothstep(u + f, u - f, a), two = smoothstep(w2 + f, w2 - f, b) * smoothstep(0., .25, more);
+    return max(one, two) * smoothstep(1.4, .7, f) * smoothstep(.0, .07, t);
+  }
+  void main() {
+    if (hull > 0.) { o_ = vec4(ink, 1.) * solid; return; }
+    if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
+    vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;
+    if (skin == 1) {
+      vec3 u = normalize(q); float lat = asin(clamp(u.y, -1., 1.)), lon = atan(-u.z, u.x), m = fbm(u * 2.3 + vec3(sec * .03, 0., 0.)), flow = fbm(u * 2.6 + m * 1.5 + vec3(0., sec * .03, 0.)), k = crack(u * 2.7 + .3 * m), skinned = smoothstep(.02, .12, k - mix(.62, -.1, how.y)) * smoothstep(0., .12, how.y);
+      vec2 uv = vec2(lon / 6.2831853 + .5, .5 - lat / 3.14159265); vec4 t = textureLod(map, uv, 0.); float e = .0035 * 220. / max(px, 60.);
+      float land = smoothstep(.42, .58, t.r) * step(.001, how.z), coast = 0.; for (int i = 0; i < 4; i++) { vec2 g = vec2(i == 0 ? e : i == 1 ? -e : 0., i == 2 ? e * 2. : i == 3 ? -e * 2. : 0.); coast = max(coast, abs(textureLod(map, uv + g, 0.).r - t.r)); }
+      vec3 dry = mix(ochre, life, clamp(t.g * 1.3, 0., 1.)), rock = mix(mix(warm, hot, smoothstep(.36, .72, flow)), mix(paper, ink, .16), skinned); rock = mix(rock, mix(warm, hot, .5), (1. - smoothstep(0., mix(.2, .06, how.y), k)) * how.x);
+      c = mix(rock, mix(mix(paper, sea, .95), dry, land), how.z); float cold = smoothstep(how.w + .05, how.w - .03, (1.5708 - abs(lat)) / 1.5708 + .05 * (m - .5)); c = mix(c, ice, cold * how.z); ring = max(coast * how.z * .9, how.y * (1. - how.z) * .55 * (1. - smoothstep(0., .05, k)));
+      glow = how.x * (1. - skinned); bump = (land * .16 - .10 + .3 * (flow - .5) * (land + how.x)) * (1. - cold); d.x += (flow - .5) * .25 * (how.x + .3 * land);
+    } else if (skin == 2) { float f = fbm(normalize(q) * 3. + vec3(0., sec * .1, 0.)); c = mix(wash, mix(hot, warm, how.x), mix(.28, .8, how.x) * smoothstep(.45, .75, f)); glow = 1.; lum = 1. - .5 * smoothstep(.55, .1, n.z); }
+    else if (skin == 3) { vec3 u = normalize(q); float f = fbm(u * 2.2 + 4.); c = mix(c, mix(paper, ink, .28), smoothstep(.52, .6, f) * how.z); c = mix(c, mix(warm, hot, smoothstep(.4, .65, f)), how.x); glow = how.x; for (int i = 0; i < 14; i++) { float a = float(i); vec3 v = normalize(vec3(h(vec3(a, 1.3, 2.)), h(vec3(a, 4.7, 1.)), h(vec3(a, 9.1, 6.))) - .5); float w = .08 + .16 * h(vec3(a, 2., 8.)), g = distance(u, v) / w; ring = max(ring, (1. - smoothstep(0., .16, abs(g - 1.))) * how.y * .8); bump += .2 * (1. - smoothstep(.8, 1., g)) * how.y; } }
+    else if (skin == 4) { float b = .5 + .5 * sin(q.y * 17. + 2. * fbm(q * 2.)); c = mix(paper, wash, .4 + .6 * b); bump = .22 * (b - .5) * how.x; }
+    else if (skin == 5) {
+      vec3 u = q * 3.7; vec3 w = vec3(n3(u + 9.), n3(u + 21.), n3(u + 33.)) - .5; float f = n3(u * 1.15 + w * 2.4) , g = abs(sin(f * 15.)); float groove = smoothstep(.42, .0, g) * how.x; ring = smoothstep(.20, .02, g / (1. + .2 * fwidth(g))) * how.x; bump = groove * .45; d.x += f * .5 * how.x;
+      float wave = smoothstep(.16, .0, abs(distance(q, vec3(.7, .3, .2)) - how.y)); c = mix(c, mix(wash, ink, .4), wave * .8);
+    } else if (skin == 6) { float open = dot(normalize(q), normalize(vec3(.28, .22, 1.))); if (open > 1. - how.x) discard; ring = smoothstep(1. - how.x - .035, 1. - how.x - .02, open); if (face < 0.) { lum = lum * .4 + .25; c = mix(wash, paper, .55); } }
+    // ink where the light does not reach, and on the blackboard chalk where it does
+    float shade = clamp(.40 - .62 * lum + bump + .12 * smoothstep(.45, .1, n.z), 0., 1.), lit = clamp(.10 + .52 * lum - bump * .8, 0., 1.), t = mix(shade, lit, dark); t *= 1. - .85 * glow; t = clamp(t * mix(.72, 1.05, smoothstep(20., 160., big)), 0., .93);
+    float k = cut(d.x, t); k = max(k, cut(d.y, clamp((t - .56) * 1.5, 0., .8)));
+    c = mix(c, mix(c, dark > .5 ? paper : ink, mix(.22, .55, dark)), smoothstep(.15, -.7, lum) * (1. - glow)); c = mix(c, paper, .30 * smoothstep(.55, 1., lum) * (1. - glow) * (1. - dark));
+    vec3 ew = E / max(fwidth(E), vec3(1e-6)); float eg = 1. - smoothstep(.5 * dpr, 1.0 * dpr, min(ew.x, min(ew.y, ew.z))); if (E.x + E.y + E.z > 26.) eg = 0.;
+    k = max(max(k * .9, ring), eg * .85 * smoothstep(5., 26., big));
+    o_ = vec4(mix(c, mix(ink, hot * .5, glow * .5), k), 1.) * solid;
+  }`;
+
+const GRAIN_V = `${HEAD}${STAND}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec2 k; uniform float width; out float a; out vec2 on; out float half_;
+  void main() {
+    vec4 A = stood(p - d * k.x), B = stood(p + d * k.x); vec2 u = B.xy - A.xy; float l = length(u); u = l > .01 ? u / l : vec2(1., 0.); float e = float(gl_VertexID / 2), s = float(gl_VertexID % 2) * 2. - 1.; half_ = width * .5 * clamp(px / 190., .55, 1.5) * mix(.8, 1.2, A.w - .5);
+    vec2 P = mix(A.xy - u * half_, B.xy + u * half_, e) + vec2(-u.y, u.x) * s * (half_ + .8); on = vec2(s * (half_ + .8), 0.); a = k.y; gl_Position = onPage(P, mix(A.z, B.z, e));
+  }`;
+const GRAIN_F = `#version 300 es
+  precision highp float; in float a, half_; in vec2 on; out vec4 o; uniform vec3 wash; uniform float solid, dpr;
+  void main() { float k = smoothstep(half_ + .6 / dpr, half_ - .6 / dpr, abs(on.x)) * a * solid; if (k < .02) discard; o = vec4(wash * k, k); }`;
+
+const FIELD_V = `${HEAD}
+  layout(location=0) in vec4 ab; layout(location=1) in vec4 q; layout(location=2) in vec4 z; layout(location=3) in vec4 phase; ${MAPPING}
+  out vec4 tint; out vec2 on; out float along, seed, quick, room;
+  void main() {
+    vec2 a = bent(laid(ab.xy)), b = bent(laid(ab.zw)), d = b - a; float l = max(length(d), 1e-3), was = max(length(ab.zw - ab.xy), 1e-3); vec2 n_ = vec2(-(ab.w - ab.y), ab.z - ab.x) / was; d /= l;
+    // how far the next line has come to be from this one
+    vec2 m = laid((ab.xy + ab.zw) * .5 + n_ * 3.) - laid((ab.xy + ab.zw) * .5); room = abs(dot(m, vec2(-d.y, d.x))) / 3.;
+    float e = float(gl_VertexID / 2), s = float(gl_VertexID % 2) * 2. - 1.; vec2 P = mix(a - d * .3, b + d * .3, e) + vec2(-d.y, d.x) * s * 4.;
+    gl_Position = onPage(P, -2990.); on = vec2(s * 4., mix(z.x, z.y, e)); along = mix(q.x, q.y, e); seed = q.z; quick = q.w; tint = phase;
+  }`;
+const FIELD_F = `#version 300 es
+  precision highp float; in vec4 tint; in vec2 on; in float along, seed, quick, room; out vec4 o; uniform vec3 c0, c1, c2, c3; uniform float dpr, sec, strong, k;
+  void main() {
+    float gap = 190. + 150. * seed, s = fract((along - sec * (5. + 4. * seed) * quick) / gap + seed * 7.) * gap, open = clamp(sqrt(room), .5, 2.2), head = s < 7. ? (7. - s) * .36 * open : 0., wave = .5 + .5 * sin(along / 120. - sec * .22 * quick + seed * 20.);
+    // a line that has more room is a little heavier, and lines that are pressed together share the ink of one
+    float w = max(.40 * mix(.9, 1.35, clamp(open - 1., 0., 1.)), head * .8), a = smoothstep(w + .55 / dpr + .25, w - .25, abs(on.x)), t = tint.x + tint.y + tint.z + tint.w; vec3 c = (c0 * tint.x + c1 * tint.y + c2 * tint.z + c3 * tint.w) / max(t, .01);
+    a *= mix(1., on.y, smoothstep(2.5, 1.2, room)) * strong * k * mix(.6, 1., wave) * (head > 0. ? 1.3 : 1.) * clamp(room * 1.15, .12, 1.) * clamp(t * 1.6, .35, 1.); if (a < .003) discard; o = vec4(c * a, a);
+  }`;
+const WASH_V = `${HEAD}
+  layout(location=0) in vec2 p; layout(location=1) in vec4 phase; ${MAPPING} uniform vec3 c0, c1, c2, c3; uniform float k, tint; out vec4 col;
+  void main() { gl_Position = onPage(laid(p), -2995.); float t = phase.x + phase.y + phase.z + phase.w; col = vec4((c0 * phase.x + c1 * phase.y + c2 * phase.z + c3 * phase.w) / max(t, .01), t * t * tint * k); }`;
+const WASH_F = `#version 300 es
+  precision highp float; in vec4 col; out vec4 o; void main() { float n = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5) - .5, a = col.a + n / 255.; o = vec4(col.rgb * a, a); }`;
+
+interface Program {
+  readonly p: WebGLProgram;
+  readonly u: (name: string) => WebGLUniformLocation | null;
+}
+type Uniform = number | readonly number[] | Float32Array;
+interface Held {
+  readonly vao: WebGLVertexArrayObject;
+  readonly buffer: WebGLBuffer;
+  version: number;
+  count: number;
+}
+
+/** Draws everything that is solid, and the field behind it, on one canvas and with one depth. */
+export class Engraver {
+  readonly #gl: WebGL2RenderingContext;
+  readonly #canvas: HTMLCanvasElement;
+  #solid!: Program;
+  #grain!: Program;
+  #field!: Program;
+  #wash!: Program;
+  #held = new Map<string, Held>();
+  #maps = new Map<string, { readonly texture: WebGLTexture; version: number }>();
+  #none!: WebGLTexture;
+  #surface: Surface;
+  #dpr = 1;
+  #sec = 0;
+  /** The page was taken away from the graphics chip and given back. */
+  onrestored: (() => void) | undefined;
+
+  static on(canvas: HTMLCanvasElement, surface: Surface): Engraver | undefined {
+    const gl = canvas.getContext('webgl2', {
+      alpha: true,
+      antialias: true,
+      depth: true,
+      powerPreference: 'low-power',
+    });
+    return gl ? new Engraver(canvas, gl, surface) : undefined;
+  }
+
+  private constructor(canvas: HTMLCanvasElement, gl: WebGL2RenderingContext, surface: Surface) {
+    this.#canvas = canvas;
+    this.#gl = gl;
+    this.#surface = surface;
+    this.#start();
+    canvas.addEventListener('webglcontextlost', (e) => e.preventDefault());
+    canvas.addEventListener('webglcontextrestored', () => {
+      this.#start();
+      this.onrestored?.();
+    });
+  }
+
+  set surface(surface: Surface) {
+    this.#surface = surface;
+  }
+
+  #start(): void {
+    const gl = this.#gl;
+    this.#held.clear();
+    this.#maps.clear();
+    this.#solid = this.#program(SOLID_V, SOLID_F);
+    this.#grain = this.#program(GRAIN_V, GRAIN_F);
+    this.#field = this.#program(FIELD_V, FIELD_F);
+    this.#wash = this.#program(WASH_V, WASH_F);
+    this.#none = gl.createTexture()!;
+    gl.bindTexture(gl.TEXTURE_2D, this.#none);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    gl.enable(gl.BLEND);
+    gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+    gl.depthFunc(gl.LEQUAL);
+  }
+
+  #program(vertex: string, fragment: string): Program {
+    const gl = this.#gl;
+    const p = gl.createProgram()!;
+    for (const [type, text] of [
+      [gl.VERTEX_SHADER, vertex],
+      [gl.FRAGMENT_SHADER, fragment],
+    ] as const) {
+      const shader = gl.createShader(type)!;
+      gl.shaderSource(shader, text);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) {
+        throw new Error(gl.getShaderInfoLog(shader) ?? 'A shader did not compile.');
+      }
+      gl.attachShader(p, shader);
+    }
+    gl.linkProgram(p);
+    const found = new Map<string, WebGLUniformLocation | null>();
+    return {
+      p,
+      u: (name) => {
+        if (!found.has(name)) found.set(name, gl.getUniformLocation(p, name));
+        return found.get(name) ?? null;
+      },
+    };
+  }
+
+  #set(program: Program, values: Readonly<Record<string, Uniform>>): void {
+    const gl = this.#gl;
+    for (const [name, value] of Object.entries(values)) {
+      const u = program.u(name);
+      if (!u) continue;
+      if (typeof value === 'number') gl.uniform1f(u, value);
+      else if (value.length === 9) gl.uniformMatrix3fv(u, true, value);
+      else if (value.length === 2) gl.uniform2fv(u, value);
+      else if (value.length === 3) gl.uniform3fv(u, value);
+      else gl.uniform4fv(u, value);
+    }
+  }
+
+  /** A clean page. `sec` is for what moves by itself. */
+  begin(width: number, height: number, dpr: number, sec: number): void {
+    const gl = this.#gl;
+    const [w, h] = [Math.round(width * dpr), Math.round(height * dpr)];
+    if (this.#canvas.width !== w || this.#canvas.height !== h)
+      [this.#canvas.width, this.#canvas.height] = [w, h];
+    this.#dpr = dpr;
+    this.#sec = sec;
+    gl.viewport(0, 0, w, h);
+    gl.disable(gl.SCISSOR_TEST);
+    gl.depthMask(true);
+    gl.clearColor(0, 0, 0, 0);
+    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+  }
+
+  get #page(): Record<string, Uniform> {
+    return { page: [this.#canvas.width, this.#canvas.height], dpr: this.#dpr, sec: this.#sec };
+  }
+
+  #vertices(
+    key: string,
+    version: number,
+    data: Float32Array,
+    count: number,
+    parts: readonly number[],
+    each: boolean,
+  ): Held {
+    const gl = this.#gl;
+    let held = this.#held.get(key);
+    if (!held) {
+      held = { vao: gl.createVertexArray()!, buffer: gl.createBuffer()!, version: Number.NaN, count: 0 };
+      this.#held.set(key, held);
+      gl.bindVertexArray(held.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.buffer);
+      const stride = parts.reduce((a, b) => a + b, 0) * 4;
+      let from = 0;
+      parts.forEach((n, i) => {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, n, gl.FLOAT, false, stride, from);
+        if (each) gl.vertexAttribDivisor(i, 1);
+        from += n * 4;
+      });
+    }
+    if (held.version !== version) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, data, gl.DYNAMIC_DRAW);
+      held.version = version;
+    }
+    held.count = count;
+    return held;
+  }
+
+  #shape(shape: Shape): Held {
+    return this.#vertices(
+      shape.key,
+      shape.version,
+      shape.data,
+      shape.data.length / STRIDE,
+      [3, 3, 3, 2, 3],
+      false,
+    );
+  }
+
+  /** The field. `flows` are the ages that are seen now and how much of each. */
+  field(
+    flows: readonly (readonly [Flow, number])[],
+    lay: Lay,
+    bends: readonly Bend[],
+    look: { readonly strong: number; readonly tint: number },
+  ): void {
+    const gl = this.#gl;
+    if (gl.isContextLost()) return;
+    gl.disable(gl.DEPTH_TEST);
+    gl.depthMask(false);
+    const where = new Float32Array(BENDS * 4);
+    const how = new Float32Array(BENDS * 2);
+    bends.slice(0, BENDS).forEach((b, i) => {
+      where.set([b.at[0], b.at[1], b.reach, b.pull], i * 4);
+      how.set([b.ring, b.push], i * 2);
+    });
+    const [c0, c1, c2, c3] = this.#surface.phases;
+    const same = {
+      ...this.#page,
+      box: lay.box,
+      lay: [...lay.focus, ...lay.centre],
+      depth: lay.depth,
+      c0,
+      c1,
+      c2,
+      c3,
+      ...look,
+    };
+    for (const program of [this.#wash, this.#field]) {
+      gl.useProgram(program.p);
+      this.#set(program, same);
+      gl.uniform4fv(program.u('bendAt'), where);
+      gl.uniform2fv(program.u('bendHow'), how);
+      for (const [flow, k] of flows) {
+        if (k < 0.01) continue;
+        this.#set(program, { k });
+        if (program === this.#wash) {
+          const v = this.#vertices(`${flow.key}/wash`, 0, flow.wash, flow.wash.length / 6, [2, 4], false);
+          gl.bindVertexArray(v.vao);
+          gl.drawArrays(gl.TRIANGLES, 0, v.count);
+        } else {
+          const v = this.#vertices(
+            `${flow.key}/lines`,
+            0,
+            flow.lines,
+            flow.lines.length / 16,
+            [4, 4, 4, 4],
+            true,
+          );
+          gl.bindVertexArray(v.vao);
+          gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, v.count);
+        }
+      }
+    }
+  }
+
+  /** One thing, with everything that it is made of. */
+  thing(id: string, pieces: readonly Piece[], stand: Stand): void {
+    const gl = this.#gl;
+    if (gl.isContextLost() || stand.ink < 0.01 || stand.px < 1) return;
+    gl.enable(gl.DEPTH_TEST);
+    const place = { ...this.#page, at: stand.at, px: stand.px, turn: stand.turn, solid: stand.ink };
+    const solids = pieces.filter((p): p is Solid => 'shape' in p);
+    if (solids.length) this.#solids(solids, stand, place);
+    pieces.forEach((p, i) => {
+      if ('grains' in p && p.count) this.#grains(`${id}/${i}`, p, place);
+    });
+  }
+
+  #solids(solids: readonly Solid[], stand: Stand, place: Record<string, Uniform>): void {
+    const gl = this.#gl;
+    const { washes: w, lines, dark } = this.#surface;
+    const S = this.#solid;
+    gl.useProgram(S.p);
+    this.#set(S, {
+      ...place,
+      paper: w.paper,
+      hot: w.hot,
+      warm: w.warm,
+      sea: w.sea,
+      life: w.life,
+      ice: w.ice,
+      ochre: w.ochre,
+      gap: Math.max(2.4, Math.min(3.6, 2.2 + stand.px / 300)),
+      dark: dark ? 1 : 0,
+    });
+    gl.depthMask(true);
+    for (const s of solids) {
+      const v = this.#shape(s.shape);
+      const size: Vec = typeof s.size === 'number' ? [s.size, s.size, s.size] : (s.size ?? [1, 1, 1]);
+      const big = Math.max(...size) * stand.px * (s.fine ?? 1);
+      if (big < 0.25) continue;
+      this.#set(S, {
+        where: s.at ?? [0, 0, 0],
+        size,
+        own: s.turn ?? STILL,
+        wash: w[s.wash],
+        ink: lines[s.line ?? 'ink'],
+        how: s.how ?? [0, 0, 0, 0],
+        lamp: s.lamp ? [...s.lamp, 1] : [0, 0, 0, 0],
+        big,
+      });
+      gl.uniform1i(S.u('skin'), SKINS[s.skin ?? 'plain']);
+      gl.activeTexture(gl.TEXTURE0);
+      gl.bindTexture(gl.TEXTURE_2D, s.map ? this.#map(s.map) : this.#none);
+      gl.bindVertexArray(v.vao);
+      const line = (s.outline ?? 1) * Math.max(0.55, Math.min(1.35, 0.4 + big / 160));
+      if (line > 0 && s.outline !== 0) {
+        gl.enable(gl.CULL_FACE);
+        gl.cullFace(gl.FRONT);
+        this.#set(S, { hull: line });
+        gl.drawArrays(gl.TRIANGLES, 0, v.count);
+        gl.disable(gl.CULL_FACE);
+      }
+      this.#set(S, { hull: 0 });
+      if (s.skin !== 'glass') {
+        gl.enable(gl.CULL_FACE);
+        gl.cullFace(gl.BACK);
+      }
+      gl.drawArrays(gl.TRIANGLES, 0, v.count);
+      gl.disable(gl.CULL_FACE);
+    }
+  }
+
+  #map(map: NonNullable<Solid['map']>): WebGLTexture {
+    const gl = this.#gl;
+    let held = this.#maps.get(map.key);
+    if (!held) {
+      held = { texture: gl.createTexture()!, version: Number.NaN };
+      this.#maps.set(map.key, held);
+    }
+    gl.bindTexture(gl.TEXTURE_2D, held.texture);
+    if (held.version !== map.version) {
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, map.image);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      held.version = map.version;
+    }
+    return held.texture;
+  }
+
+  #sent = 0;
+  #grains(key: string, g: Grains, place: Record<string, Uniform>): void {
+    const gl = this.#gl;
+    const G = this.#grain;
+    const v = this.#vertices(
+      key,
+      ++this.#sent,
+      g.grains.subarray(0, g.count * GRAIN),
+      g.count,
+      [3, 3, 2],
+      true,
+    );
+    gl.useProgram(G.p);
+    this.#set(G, { ...place, wash: this.#surface.washes[g.wash], width: g.width ?? 1.3 });
+    gl.depthMask(false);
+    gl.bindVertexArray(v.vao);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, v.count);
+    gl.depthMask(true);
+  }
+
+  /** Forget the lines of an age that will not be seen again. */
+  forget(key: string): void {
+    for (const part of [`${key}/wash`, `${key}/lines`]) {
+      const held = this.#held.get(part);
+      if (!held) continue;
+      this.#gl.deleteBuffer(held.buffer);
+      this.#gl.deleteVertexArray(held.vao);
+      this.#held.delete(part);
+    }
+  }
+
+  stop(): void {
+    this.onrestored = undefined;
+    this.#gl.getExtension('WEBGL_lose_context')?.loseContext();
+  }
+}

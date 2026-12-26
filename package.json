@@ -1,0 +1,35 @@
+{
+  "name": "human-knowledge-project",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Everything people know, as one continuous world: an engine, a library of living assets, and the site they make.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace @hkp/site",
+    "workbench": "npm run dev --workspace @hkp/workbench",
+    "build": "node tools/build.mjs",
+    "check": "npm run lint && npm run types && npm run test",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "types": "tsc --noEmit",
+    "test": "vitest run",
+    "assets:check": "node tools/records/check.ts",
+    "sheet": "node tools/sheet.ts",
+    "look": "node tools/look.ts"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "@napi-rs/canvas": "1.2.1",
+    "@types/node": "22.20.8",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

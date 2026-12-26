@@ -1,0 +1,225 @@
+import { GLOBES } from './globes.ts';
+import { MOON } from './moon.ts';
+
+/** Ink on paper, or chalk on a board. The hatching and the colours are those of the mini-map, for a real camera. */
+const HEAD = `#version 300 es
+  precision highp float; precision highp int; precision highp sampler2D;`;
+const INK = `
+  uniform vec3 paper, ink, sea, life, ice, ochre, matter, warm, mind, maths, deep, hot, core, hi; uniform float dark, dpr, sec;
+  uniform vec3 lamp;
+  float cutw(float c, float t, float gap, float w) {
+    float s = log2(max(w, 1e-9) * gap * dpr), k = exp2(ceil(s)), more = ceil(s) - s, v = c / k, f = w / k * 1.5;
+    float a = 1. - abs(fract(v) - .5) * 2., b = 1. - abs(fract(v + .5) - .5) * 2.;
+    float u = t * mix(1., .5, more), w2 = t * .5 * more, one = smoothstep(u + f, u - f, a), two = smoothstep(w2 + f, w2 - f, b) * smoothstep(0., .25, more);
+    return max(one, two) * smoothstep(1.4, .7, f) * smoothstep(.0, .07, t);
+  }
+  float cut(float c, float t, float gap) { return cutw(c, t, gap, fwidth(c)); }
+  vec3 fire(float g) { return g < .5 ? mix(deep, hot, g * 2.) : mix(hot, core, g * 2. - 1.); }
+  float hash(vec3 p) { p = fract(p * .3183099 + vec3(.71, .113, .419)); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
+  float noise(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f);
+    return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
+      mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
+  float fbm(vec3 p) { return noise(p) * .54 + noise(p * 2.03 + 7.) * .27 + noise(p * 4.1 + 3.) * .13 + noise(p * 8.3) * .06; }
+  // ink where the light does not reach, and on the blackboard chalk where it does. The lines go round with the light
+  vec3 toned(vec3 c, vec3 n, float bump, float much) {
+    float lum = dot(n, lamp), t = mix(clamp(.34 - .66 * lum + bump + .10 * smoothstep(.45, .1, n.z), 0., .9), clamp(.05 + .42 * lum - bump * .8, 0., .8), dark) * much;
+    vec3 side = normalize(cross(lamp, vec3(.12, .2, 1.)));
+    float k = cut(asin(clamp(dot(n, side), -.9995, .9995)) * 60. + bump * 2., t, dark > .5 ? 5. : 4.6);
+    c = mix(c, mix(c, dark > .5 ? paper : ink, dark > .5 ? .55 : .20), smoothstep(.15, -.75, lum));
+    return mix(c, ink, k * (dark > .5 ? .42 : .8));
+  }`;
+
+const SHEET_V = `${HEAD}
+  out vec2 at; void main() { vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); at = p; gl_Position = vec4(p, 0., 1.); }`;
+
+const STARS = `
+  // a star for each small piece of the sky, at the same place whichever way it is reached
+  float stars(vec3 d, float px) {
+    float k = 0.; 
+    for (int i = 0; i < 2; i++) { float N = i == 0 ? 26. : 57.; vec3 p = d * N, c = floor(p); float h = hash(c + float(i) * 31.);
+      if (h > (i == 0 ? .86 : .91)) { vec3 s = normalize(c + .5 + (vec3(hash(c + 3.), hash(c + 5.), hash(c + 9.)) - .5) * .5); float e = distance(d, s), r = px * (.7 + 1.5 * pow(hash(c + 11.), 6.)) * (i == 0 ? 1.1 : .75); k = max(k, smoothstep(r + px * .6, r - px * .6, e) * (i == 0 ? .8 : .55)); } }
+    return k;
+  }`;
+
+export const SKY = [
+  SHEET_V,
+  `${HEAD}${INK}${STARS}
+  in vec2 at; out vec4 o; uniform vec4 lens; uniform mat3 back; uniform float fade;
+  void main() { vec3 r = normalize(back * vec3((at - lens.zw) / lens.xy, -1.)); o = vec4(ink, 1.) * stars(r, 2. / (lens.y * page_h())) * fade; }`.replace(
+    'void main',
+    'uniform vec2 page; float page_h() { return page.y; } void main',
+  ),
+] as const;
+
+/** Round things. Near ones are met by a ray, and far ones are a circle on the page. */
+export const BALL = [
+  `${HEAD}
+  uniform vec4 lens; uniform vec3 mid; uniform vec2 page; out vec2 q; 
+  void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float r = mid.z * 1.25 + 14.; vec2 p = mid.xy + q * r; q *= r; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
+  `${HEAD}${INK}${GLOBES}${MOON}
+  in vec2 q; out vec4 o; uniform int kind; uniform float fade, near, heat, wet, frostN, frostS, frostly, young, blue, red, coarse; uniform vec3 mid, wash, c0; uniform mat3 body; uniform vec4 lens; uniform vec2 page;
+  void main() {
+    vec3 n; float e, px = 1. / mid.z;
+    if (near > .5) {
+      vec2 p = mid.xy + vec2(q.x, q.y); vec3 r = normalize(vec3((vec2(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2.) - lens.zw) / lens.xy, -1.));
+      float b = dot(r, c0); vec3 m = c0 - r * b; float d = length(m); float cc = length(c0), rim = 1. ; float h = max(1. - d * d, 0.); 
+      vec3 s = r * (b - sqrt(h)) - c0; n = d < 1. ? normalize(s) : normalize(-m); e = (d - 1.) / fwidth(d);
+    } else { vec2 u = vec2(q.x, -q.y) * px; float d = length(u); n = vec3(u, sqrt(max(1. - d * d, 0.))); if (kind == 1 && coarse > 0.) { vec3 w = vec3(u / max(d, 1e-3), 0.) * body; d -= coarse * .16 * (noise(w * 1.7 + sec * .07) - .5) + coarse * .05 * (noise(w * 5. - sec * .1) - .5); n = vec3(u, sqrt(max(1. - d * d, 0.))); } e = (d - 1.) * mid.z; if (d >= 1.) n = vec3(u / d, 0.); }
+    float in_ = smoothstep(.6, -.6, e * dpr), edge = smoothstep(1.5, .3, abs(e) * 1. - .1) ; vec3 l = n * body; vec3 c = wash; float bump = 0., much = smoothstep(6., 40., mid.z), glow = 0., line = 0.;
+    if (kind == 1) { // a sun
+      float many = mix(5., 1.9, coarse); float g = fbm(l * many + vec3(0., sec * .05, 0.)), f = pow(max(n.z, 0.), .6); float lit = clamp(.35 + .5 * f + (g - .5) * (.5 + .7 * coarse) - .55 * young - .3 * red, 0., 1.);
+      c = mix(fire(lit), core, .25 * f * (1. - young) * (1. - red));
+      vec3 cool = dark > .5 ? mix(mix(sea, ink, .3), ink, .75 * lit) : mix(mix(sea, ink, .28), mix(sea, ice, .75), lit); c = mix(c, cool, blue);
+      float k = cut(asin(clamp(l.y, -.999, .999)) * 40. + g * many, clamp(.55 - .6 * f + (g - .5) * .8 + .14 * red, .04, .8), 5.) * much; c = mix(c, blue > .5 ? mix(sea, dark > .5 ? paper : ink, .65) : dark > .5 ? deep : mix(deep, ink, .3), k * .75); glow = 1.;
+    } else if (kind == 2) { // the Moon
+      moon(l, transpose(body) * lamp, mid.z, c, bump, line, glow);
+    } else if (kind == 3) { float b = sin(l.y * 19. + 1.2 * sin(l.y * 7.)) + .6 * sin(l.y * 43. + fbm(l * 4.) * 3.); c = mix(c, ochre, .3 + .25 * b); bump = b * .10; }
+    else if (kind == 4) { // the Earth, before its lands are laid on it
+      float g = fbm(l * 3.1), cell = abs(noise(l * 7. + g * 2.) - .5), crack = smoothstep(.07, .015, cell + .05 * noise(l * 21.)); vec3 rock = mix(mix(paper, matter, .8), ochre, .35 + .3 * g);
+      float lava = clamp(max(crack, smoothstep(.62 - .5 * heat, .72 - .4 * heat, g + .1)) * smoothstep(.0, .12, heat), 0., 1.);
+      c = mix(rock, sea, wet); c = mix(c, fire(clamp(.25 + .8 * g * heat + .3 * crack * heat, 0., 1.)), lava * (1. - wet)); bump = (g - .5) * .5 * (1. - wet); glow = lava * (1. - wet) * .8;
+      // far from any coast the sea is ruled as an old chart is
+      float s = asin(clamp(l.y, -1., 1.)) * 57.29578; float edgeN = frostN + (fbm(l * 6.) - .5) * 14. * smoothstep(0., 8., frostN) , edgeS = frostS + (fbm(l * 6. + 9.) - .5) * 14. * smoothstep(0., 8., frostS);
+      float white = max(smoothstep(-.4, .4, s - edgeN), smoothstep(-.4, .4, -s - edgeS)) * frostly; c = mix(c, ice, white * .92);
+      much *= .82;
+    } else if (kind > 4) globe(kind, l, transpose(body) * lamp, mid.z, c, bump, line, glow);
+    else { bump = (fbm(l * 5.) - .5) * .4; }
+    vec3 t = toned(c, n, bump, much * (1. - glow)); t = mix(t, c, glow); t = mix(t, ink, line * much / .82 * (dark > .5 ? .6 : .9)); t = mix(t, ink, edge * smoothstep(3., 8., mid.z) * (kind == 1 ? .55 : .95));
+    float a = max(in_, edge * step(3., mid.z)); if (mid.z < 3.) t = kind == 1 ? mix(dark > .5 ? core : hot, dark > .5 ? ink : sea, blue) : ink;
+    o = vec4(t * a, a) * fade;
+  }`,
+] as const;
+
+const TURN = `
+  uniform mat3 frame; uniform vec3 c0; uniform vec4 lens; uniform sampler2D turns; uniform int kind; uniform float when, soft; uniform vec3 eye;
+  vec3 carried(vec3 p, float plate) { if (kind != 0) return p; vec4 q = texelFetch(turns, ivec2(int(plate), 0), 0); return p + 2. * cross(q.xyz, cross(q.xyz, p) + q.w * p); }
+  float there(vec3 t) { return kind == 0 ? step(when, t.y) * step(t.z, when) : kind == 4 ? (fract(t.y) > .1 ? smoothstep(t.y - .3, t.y + soft, when) : step(t.y, when)) * (fract(t.z) > .1 ? 1. - smoothstep(t.z - .2 - soft, t.z - .2, when) : step(when, t.z - .0001)) : 1.; }
+  vec4 laid(vec3 n) { vec3 v = c0 + frame * n; return vec4(v.x * lens.x - v.z * lens.z, v.y * lens.y - v.z * lens.w, 0., -v.z); }`;
+
+/** Lands, lakes, ice, how people lived and nations: flat pieces that lie on the ball. */
+export const LAND = [
+  `${HEAD}${TURN}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n; flat out vec3 own; flat out float life_; flat out vec4 way;
+  uniform sampler2D ways; uniform vec2 row; uniform float up;
+  void main() {
+    n = carried(p, t.x); own = t; life_ = there(t); way = vec4(0.);
+    if (kind == 3) way = mix(texelFetch(ways, ivec2(int(t.x), int(row.x)), 0), texelFetch(ways, ivec2(int(t.x), min(int(row.x) + 1, int(row.y >= 0. ? row.x + 1. : row.x))), 0), max(row.y, 0.));
+    gl_Position = life_ > .002 ? laid(n) : vec4(2., 2., 2., 1.);
+  }`,
+  `${HEAD}${INK}
+  in vec3 n; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, relief;
+  vec3 wash(float id) { float h = hash(vec3(id * 1.37, id * .73, 5.)); return h < .27 ? ochre : h < .52 ? warm : h < .76 ? mind : maths; }
+  void main() {
+    vec3 u = normalize(n); if (dot(u, eye) < 1.) discard;
+    vec3 v = frame * u; float a = 1.; vec3 c;
+    float lat = asin(clamp(u.y, -1., 1.)) * 57.29578;
+    if (kind <= 1) {
+      float g = fbm(u * 9.), hi_ = fbm(u * 26. + g), dry = smoothstep(9., 17., abs(lat)) * smoothstep(40., 27., abs(lat));
+      c = mix(mix(ochre, paper, .25), life, clamp(green * 1.5 - dry * .75 * smoothstep(.30, .46, g + .12) + (hi_ - .5) * .5, 0., 1.)); c = mix(c, mix(mix(paper, matter, .8), ochre, .4), .5 * (1. - smoothstep(0., .12, green)));
+      float eN = frostN + (fbm(u * 6.) - .5) * 14. * smoothstep(0., 8., frostN), eS = frostS + (fbm(u * 6. + 9.) - .5) * 14. * smoothstep(0., 8., frostS);
+      c = mix(c, ice, max(smoothstep(-.4, .4, lat - eN + 3.), smoothstep(-.4, .4, -lat - eS + 3.)) * frostly * .95);
+      c = toned(c, v, (hi_ - .5) * .55 * relief, .82);
+    } else if (kind == 2) { c = toned(own.x < 1.5 ? sea : ice, v, 0., .7); a = own.x < 1.5 ? 1. : .94; }
+    else if (kind == 3) {
+      // small strokes, closer together where more of the land was used
+      float s = asin(clamp(u.y, -1., 1.)) * 57.29578, lo = atan(-u.z, u.x) * 57.29578 * cos(floor(s * big) / big / 57.29578); vec2 g = vec2(lo, s) * big, id = floor(g), f = fract(g) - .5; float h = hash(vec3(id, 3.)), h2 = hash(vec3(id, 8.));
+      float w = fwidth(g.y); float farm = way.r, herd = way.g * .8; f += (vec2(h, h2) - .5) * .35; bool plough = h2 * (farm + herd) < farm; float d = plough ? max(abs(f.y) - .10, abs(f.x) - .30) : length(f) - .15;
+      float k = smoothstep(w, -w, d) * step(h, max(farm, herd) * .95); a = k * .8 * smoothstep(.5, .25, w); c = plough ? (dark > .5 ? mix(ochre, hot, .6) : mix(ochre, deep, .75)) : mix(ink, life, .3);
+    } else { c = own.x == chosen ? mix(hi, paper, dark > .5 ? .45 : .1) : mix(wash(own.x), paper, dark > .5 ? .0 : .08); if (dark > .5 && own.x != chosen) c *= 1.25; c = toned(c, v, (fbm(u * 26.) - .5) * .4 * relief, .6); a = .93 * life_; }
+    a *= fade; o = vec4(c * a, a);
+  }`,
+] as const;
+
+/** Lines on the ball. Each writes how far it is from its middle as its depth, so the nearest line wins, and lines that
+ * follow a coast at a distance come out whole, as an engraver of charts would draw them. */
+export const EDGE = [
+  `${HEAD}${TURN}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 r; layout(location=2) in vec3 t; uniform vec2 page; uniform float wide, dpr; out vec2 q; flat out float l_; out float alive; flat out float front;
+  void main() {
+    vec3 a = carried(p, t.x), b = carried(r, t.x); alive = there(t); q = vec2(0.); l_ = 0.;
+    if (alive < .002 || dot(a, eye) < 1. || dot(b, eye) < 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
+    vec4 A = laid(a), B = laid(b); vec2 u = A.xy / A.w * page * .5, v = B.xy / B.w * page * .5, d = v - u; float l = length(d); d = l > 1e-4 ? d / l : vec2(1., 0.);
+    vec3 e1 = normalize(eye - a); front = mix(.22, 1., smoothstep(.0, .75, dot(a, e1))); float w = max(wide * front, 1.6) + 1.5; vec2 s = vec2(gl_VertexID & 1, gl_VertexID >> 1); vec2 at = mix(u - d * w, v + d * w, s.x) + vec2(-d.y, d.x) * (s.y * 2. - 1.) * w; q = vec2(mix(-w, l + w, s.x), (s.y * 2. - 1.) * w); l_ = l;
+    gl_Position = vec4(at / page * 2., 0., 1.);
+  }`,
+  `${HEAD}${INK}
+  in vec2 q; flat in float l_; in float alive; flat in float front; out vec4 o; uniform float wide, fade, line; uniform int mode;
+  void main() {
+    float d = length(vec2(q.x - clamp(q.x, 0., l_), q.y)); if (d > max(wide * front, 1.6) + 1.) discard; gl_FragDepth = d / (wide + 2.);
+    float k; 
+    if (mode == 0) { float w = wide * front, g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5); k = smoothstep(line, line + .8, d) > .5 ? smoothstep(.22, .42, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.; k = max(k, smoothstep(line + .7, line - .4, d)); if (d < 2.2 && d > line + .7) k = 0.; }
+    else k = smoothstep(line + .6, line - .5, d) * alive;
+    if (k < .01) { if (mode == 0) { o = vec4(0.); return; } discard; }
+    o = vec4(ink * k, k) * fade;
+  }`,
+] as const;
+
+/** Many small strokes at true places: stars, dust, galaxies and paths. */
+export const GRAIN = [
+  `${HEAD}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec4 s; // half length, width in pixels, how dark, heat
+  uniform mat3 view; uniform vec3 off; uniform vec4 lens; uniform vec2 page; uniform float size, wide, least, most; out vec2 q; flat out vec4 w; flat out float l_;
+  void main() {
+    vec3 a = view * (p * size + off - d * s.x * size), b = view * (p * size + off + d * s.x * size); w = s; q = vec2(0.); l_ = 0.;
+    float zn = -1e-7 * max(1., length(off)); if (a.z > zn && b.z > zn) { gl_Position = vec4(2., 2., 2., 1.); return; }
+    if (a.z > zn) a = mix(b, a, (zn - b.z) / (a.z - b.z)); if (b.z > zn) b = mix(a, b, (zn - a.z) / (b.z - a.z));
+    vec2 u = (a.xy / -a.z * lens.xy + lens.zw) * page * .5, v = (b.xy / -b.z * lens.xy + lens.zw) * page * .5; vec2 e = v - u; float l = length(e); 
+    if (most > 0. && l > most) { vec2 m = (u + v) * .5; e *= most / l; u = m - e * .5; v = m + e * .5; l = most; }
+    if (l > 6. * max(page.x, page.y)) { gl_Position = vec4(2., 2., 2., 1.); return; }
+    e = l > 1e-3 ? e / l : vec2(1., 0.); float h = s.y * wide * .5, r = h + 1.; if (l < least) { vec2 m = (u + v) * .5; u = m - e * least * .5; v = m + e * least * .5; l = least; }
+    vec2 k = vec2(gl_VertexID & 1, gl_VertexID >> 1); vec2 at = mix(u - e * r, v + e * r, k.x) + vec2(-e.y, e.x) * (k.y * 2. - 1.) * r; q = vec2(mix(-r, l + r, k.x), (k.y * 2. - 1.) * r); l_ = l; w.y = h; gl_Position = vec4(at / page * 2., 0., 1.);
+  }`,
+  `${HEAD}${INK}
+  in vec2 q; flat in vec4 w; flat in float l_; out vec4 o; uniform float fade;
+  void main() { float d = length(vec2(q.x - clamp(q.x, 0., l_), q.y)); float k = smoothstep(w.y + .6, w.y - .6, d) * w.z * fade; if (k < .01) discard; o = vec4((w.w < 0. ? ink : w.w > 1.5 ? hi : fire(w.w)) * k, k); }`,
+] as const;
+
+/**
+ * The black hole. For every point of the page a ray of light is followed back through the bent space round it, as
+ * Schwarzschild worked it out for a hole that does not turn, until it falls in, gets away, or crosses the ring of gas.
+ * Lengths are in halves of the hole's radius.
+ */
+export const HEART = [
+  `${HEAD}
+  uniform vec3 mid; uniform vec2 page; out vec2 q; void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; vec2 p = mid.xy + q * mid.z; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
+  `${HEAD}${INK}${STARS}
+  in vec2 q; out vec4 o; uniform vec3 mid, from; uniform mat3 back; uniform vec4 lens, mate; uniform vec2 page; uniform float fade, went, starry, gas;
+  // the gas goes round faster the nearer it is, so what is drawn on it is wound up and made afresh, twice over
+  float cloud(float r, float a, float s) { float k = 0.; float w = pow(r, -1.5); for (int i = 0; i < 2; i++) { float t = went / 260. + float(i) * .5, f = fract(t), id = floor(t); float b = a - w * (f - .5) * 260. ; k += noise(vec3(cos(b) * r * s + id * 7., sin(b) * r * s, id * 3. + float(i) * 11.)) * (1. - abs(f * 2. - 1.)); } return k; }
+  void main() {
+    vec2 p = mid.xy + q * mid.z; vec3 d = normalize(back * vec3((vec2(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2.) - lens.zw) / lens.xy, -1.)), x = from;
+    vec3 first = d; const float OUT = 34.; float b = dot(x, d), far = dot(x, x), cl = far - b * b; vec4 c = vec4(0.); float edge = smoothstep(1., .82, length(q));
+    if (far > OUT * OUT) { float h = OUT * OUT - cl; if (h < 0. || b > 0.) { discard; } x += d * (-b - sqrt(h)); }
+    vec3 L = cross(x, d); float h2 = dot(L, L), low = 1e9; bool fell = false; float y0 = x.y;
+    for (int i = 0; i < 220; i++) {
+      float r2 = dot(x, x), r = sqrt(r2); low = min(low, r); if (r < 2.02) { fell = true; break; } if (r > OUT * 1.02 && dot(x, d) > 0.) break;
+      float s = clamp(r * .075, .06, 1.9) * (r < 4. ? .55 : 1.); vec3 g = -3. * h2 * x / (r2 * r2 * r); d += g * s * .5; vec3 n = x + d * s; float m2 = dot(n, n); d += -3. * h2 * n / (m2 * m2 * sqrt(m2)) * s * .5;
+      if (x.y * n.y < 0.) {
+        vec3 z = mix(x, n, x.y / (x.y - n.y)); float R = length(z.xz);
+        if (R > 6. && R < 27. && c.a < .97) {
+          float a = atan(-z.z, z.x), v = inversesqrt(R), g0 = sqrt(1. - 3. / R); vec3 go = normalize(vec3(-z.z, 0., z.x)) * -1.; go = vec3(-sin(a), 0., -cos(a));
+          float shift = g0 / (1. + v * dot(normalize(d), go)); float k = cloud(R, a, .55), fine = cloud(R, a, 1.7); 
+          float lit = pow(shift, 3.) * pow(6. / R, 1.1) * (1. - sqrt(6. / R) * .88) * 5.2 * (.45 + 1.1 * k); lit = clamp(lit, 0., 1.35);
+          float px = length(vec2(dFdx(R), dFdy(R))); float rim = smoothstep(27., 19., R + k * 5.) * smoothstep(6., 6.5, R);
+          float w = max(1.2 * 2. / (page.y * lens.y) * sqrt(far) * (1. + .5 * abs(normalize(d).y) ), 1e-4) / max(abs(normalize(d).y), .10);
+          float line = cutw((R + (k - .5) * 1.1) * 3., clamp(.16 + .62 * (dark > .5 ? lit : 1. - lit * .8) + (fine - .5) * .5, .05, .9), 3.6, w * 3.);
+          vec3 wash_ = fire(clamp(lit * .82, 0., 1.)); vec3 col = dark > .5 ? mix(wash_ * (.42 + .3 * lit), mix(wash_, core, .45 * lit), line) : mix(mix(wash_, paper, .12), mix(deep, ink, .72), line * .8);
+          float A = rim * clamp(.62 + lit, 0., .97) * gas; c.rgb += (1. - c.a) * A * col; c.a += (1. - c.a) * A;
+        }
+      }
+      x = n;
+    }
+    vec3 hole = dark > .5 ? paper * .16 : ink;
+    if (fell) { c.rgb += (1. - c.a) * hole; c.a = 1.; }
+    else {
+      float bent = 1. - smoothstep(.9990, .99999, dot(normalize(d), first)); float px = 2. / (lens.y * page.y); float k = stars(normalize(d), px * 1.15) * starry; vec4 s = vec4(mix(paper, ink, k), 1.); 
+      // the star beside it is seen wherever a bent ray ends on it, so it is drawn out round the hole
+      vec3 e = normalize(d); float m = acos(clamp(dot(e, mate.xyz), -1., 1.)) / acos(clamp(mate.w, -1., 1.));
+      if (mate.w < 1.) { float w = fwidth(m), on = smoothstep(1. + w, 1. - w, m), z = sqrt(max(0., 1. - m * m)); float v = asin(clamp(e.y, -1., 1.)) * 46.; float l = cutw(v + noise(e * 9.) * 1.4, clamp(.62 - .4 * z, .1, .7), 3.6, fwidth(v)); vec3 f_ = dark > .5 ? mix(mix(paper, ink, .30 + .34 * z), ink, l * .55) : mix(mix(paper, sea, .22), ink, l * .55); s.rgb = mix(s.rgb, mix(f_, ink, smoothstep(1. - 5. * w, 1. - 2. * w, m) * .8), on); }
+      // light that went nearly all the way round makes one thin bright line about the hole
+      float ring_ = smoothstep(3.22, 3.02, low) ; s.rgb = mix(s.rgb, dark > .5 ? core : hot, ring_ * .85);
+      s *= edge; c += (1. - c.a) * s;
+    }
+    o = c * fade;
+  }`,
+] as const;

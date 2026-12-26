@@ -1,0 +1,18 @@
+{
+  "name": "@hkp/pages",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The page that opens beside the universe, what is written on it, and its pictures.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./read": "./src/markdown.ts",
+    "./style.css": "./src/style.css"
+  },
+  "dependencies": {
+    "@hkp/engine": "*",
+    "@hkp/look": "*",
+    "@hkp/minimap": "*",
+    "@hkp/solid": "*"
+  }
+}

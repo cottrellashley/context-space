@@ -1,0 +1,5870 @@
+{
+ "about": "Facts for a drawing of the Earth from its formation to today. confidence: measured = read from rock, ice or instruments; modelled = from a published model, reconstruction or judgement of the literature, or simple arithmetic on one; guess = our own figure. A guess that names a source sits inside a range or date from that source, but the figure is ours. low and high are published limits or rival estimates where found, else null. Ages in the first 100 million years are tied to an impact at 4500 Ma, which is a choice within 4520 to 4420. Sources marked abstract were not read in full; pages were read through a text extractor, so check figures against the original before quoting them. Eras follow ICS chart v2026/06.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "zahnle-2007": {
+   "cite": "Zahnle K. et al., 2007, Emergence of a habitable planet, Space Science Reviews",
+   "url": "https://sseh.uchicago.edu/doc/Zahnle2007.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "pearce-2018": {
+   "cite": "Pearce B.K.D. et al., 2018, Constraining the time interval for the origin of life on Earth, Astrobiology (arXiv:1808.09460)",
+   "url": "https://arxiv.org/pdf/1808.09460",
+   "licence": null,
+   "read": "full"
+  },
+  "korenaga-2021": {
+   "cite": "Korenaga J., 2021, Was there land on the early Earth?, Life 11, 1142",
+   "url": "https://doi.org/10.3390/life11111142",
+   "licence": null,
+   "read": "full"
+  },
+  "dhuime-2018": {
+   "cite": "Dhuime B., Hawkesworth C.J., Delavault H. & Cawood P.A., 2018, Rates of generation and destruction of the continental crust: implications for continental growth, Philosophical Transactions of the Royal Society A 376, 20170403",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6189557",
+   "licence": null,
+   "read": "full"
+  },
+  "kocsis-2023": {
+   "cite": "Kocsis A.T. & Scotese C.R., 2023, PaleoMAP PaleoCoastlines data, v7.3, Zenodo (areas.csv)",
+   "url": "https://zenodo.org/records/7994000",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "mills-2025": {
+   "cite": "Mills B.J.W. et al., 2025, SCION Earth evolution model v1.3, GitHub (data and forcings folders)",
+   "url": "https://github.com/bjwmills/SCION",
+   "licence": "Apache-2.0",
+   "read": "dataset"
+  },
+  "scotese-2021": {
+   "cite": "Scotese C.R. et al., 2021 global average temperature curve, read as the file Scotese_GAT_2021.mat inside the SCION repository; the paper itself was not opened",
+   "url": "https://github.com/bjwmills/SCION/tree/main/data",
+   "licence": "Apache-2.0 (repository)",
+   "read": "dataset"
+  },
+  "van-der-meer-2022": {
+   "cite": "van der Meer D.G. et al., 2022, Long-term Phanerozoic global mean sea level: insights from strontium isotope variations and estimates of continental glaciation, Gondwana Research",
+   "url": "https://doi.org/10.1016/j.gr.2022.07.014",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "ceed-2022": {
+   "cite": "Centre for Earth Evolution and Dynamics, University of Oslo, 2022, Global sea level in deep time (blog on Marcilly et al. 2022, Gondwana Research)",
+   "url": "https://mn.uio.no/ceed/english/about/blog/2022/global-sea-level-in-deep-time.html",
+   "licence": null,
+   "read": "full"
+  },
+  "haq-1987": {
+   "cite": "Haq B.U. et al., 1987 sea level curve as archived with Miller K.G. et al., 2005, NOAA Paleoclimatology",
+   "url": "https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/miller2005/miller2005-haq87.txt",
+   "licence": "CC0 on data.gov, though its rights field says otherRestrictions",
+   "read": "dataset"
+  },
+  "kominz-2008": {
+   "cite": "Kominz M.A. et al., 2008 New Jersey backstripped sea level as archived with Miller K.G. et al., 2005, NOAA Paleoclimatology",
+   "url": "https://www.ncei.noaa.gov/pub/data/paleo/contributions_by_author/miller2005/miller2005-kominz08.txt",
+   "licence": "CC0 on data.gov, though its rights field says otherRestrictions",
+   "read": "dataset"
+  },
+  "spratt-2016": {
+   "cite": "Spratt R.M. & Lisiecki L.E., 2016, A late Pleistocene sea level stack, Climate of the Past 12, 1079-1092 (series read from the copy in the R package gsloid)",
+   "url": "https://doi.org/10.5194/cp-12-1079-2016",
+   "licence": "CC BY 3.0 (article)",
+   "read": "dataset"
+  },
+  "lambeck-2014": {
+   "cite": "Lambeck K. et al., 2014, Sea level and global ice volumes from the Last Glacial Maximum to the Holocene, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469",
+   "licence": null,
+   "read": "full"
+  },
+  "judd-2024": {
+   "cite": "Judd E.J. et al., 2024, A 485-million-year history of Earth's surface temperature, Science (PhanDA_GMSTandCO2_percentiles.csv)",
+   "url": "https://github.com/EJJudd/PhanDA",
+   "licence": "No licence stated in the repository",
+   "read": "dataset"
+  },
+  "tierney-2020": {
+   "cite": "Tierney J.E. et al., 2020, Glacial cooling and climate sensitivity revisited, Nature 584",
+   "url": "https://doi.org/10.1038/s41586-020-2617-x",
+   "licence": null,
+   "read": "abstract"
+  },
+  "catling-2020": {
+   "cite": "Catling D.C. & Zahnle K.J., 2020, The Archean atmosphere, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912",
+   "licence": null,
+   "read": "full"
+  },
+  "krissansen-totton-2018": {
+   "cite": "Krissansen-Totton J., Arney G. & Catling D.C., 2018, Constraining the climate and ocean pH of the early Earth with a geological carbon cycle model, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910859",
+   "licence": null,
+   "read": "full"
+  },
+  "hoffman-2017": {
+   "cite": "Hoffman P.F. et al., 2017, Snowball Earth climate dynamics and Cryogenian geology-geobiology, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351",
+   "licence": null,
+   "read": "full"
+  },
+  "gumsley-2017": {
+   "cite": "Gumsley A.P. et al., 2017, Timing and tempo of the Great Oxidation Event, PNAS",
+   "url": "https://portal.research.lu.se/en/publications/timing-and-tempo-of-the-great-oxidation-event/",
+   "licence": null,
+   "read": "abstract"
+  },
+  "lyons-2021": {
+   "cite": "Lyons T.W. et al., 2021, Oxygenation, life, and the planetary system during Earth's middle history, Astrobiology 21, 906-923",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8403206",
+   "licence": null,
+   "read": "full"
+  },
+  "sperling-2022": {
+   "cite": "Sperling E.A. et al., 2022, Breathless through time, Biological Bulletin",
+   "url": "https://doi.org/10.1086/721754",
+   "licence": null,
+   "read": "full"
+  },
+  "mills-2023": {
+   "cite": "Mills B.J.W. et al., 2023, Evolution of atmospheric O2 through the Phanerozoic, revisited, Annual Review of Earth and Planetary Sciences",
+   "url": "https://doi.org/10.1146/annurev-earth-032320-095425",
+   "licence": null,
+   "read": "abstract"
+  },
+  "bereiter-2015": {
+   "cite": "Bereiter B. et al., 2015, Revision of the EPICA Dome C CO2 record from 800 to 600 kyr before present, Geophysical Research Letters (NOAA data file)",
+   "url": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/antarctica2015co2edc.txt",
+   "licence": "CC0 on data.gov, though its rights field says otherRestrictions",
+   "read": "dataset"
+  },
+  "noaa-2026": {
+   "cite": "NOAA Global Monitoring Laboratory, 2026, Trends in atmospheric carbon dioxide, global monthly mean",
+   "url": "https://gml.noaa.gov/ccgg/trends/global.html",
+   "licence": null,
+   "read": "full"
+  },
+  "wong-hearing-2026": {
+   "cite": "Macdonald F.A. et al., 2019 ice-latitude compilation as tabulated by Wong Hearing T.W. et al., 2026, A Phanerozoic-style icehouse climate in the middle Ediacaran, EGUsphere preprint (Data S2)",
+   "url": "https://github.com/twwh01/MEIH",
+   "licence": "GPL-3.0 (repository); single figures quoted here, the file is not copied",
+   "read": "dataset"
+  },
+  "farhat-2022": {
+   "cite": "Farhat M. et al., 2022, The resonant tidal evolution of the Earth-Moon distance, Astronomy & Astrophysics",
+   "url": "https://arxiv.org/pdf/2207.00438",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "eulenfeld-2022": {
+   "cite": "Eulenfeld T. & Heubeck C., 2022, Constraints on Moon's orbit 3.2 billion years ago from tidal bundle data, JGR Planets",
+   "url": "https://arxiv.org/pdf/2207.05464",
+   "licence": null,
+   "read": "full"
+  },
+  "feulner-2012": {
+   "cite": "Feulner G., 2012, The faint young Sun problem, Reviews of Geophysics (gives the formula of Gough 1981)",
+   "url": "https://arxiv.org/pdf/1204.4449",
+   "licence": null,
+   "read": "full"
+  },
+  "morris-2018": {
+   "cite": "Morris J.L. et al., 2018, The timescale of early land plant evolution, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938",
+   "licence": null,
+   "read": "full"
+  },
+  "stein-2020": {
+   "cite": "Stein W.E. et al., 2020, Mid-Devonian Archaeopteris roots signal revolutionary change in earliest fossil forests, Current Biology",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/157363",
+   "licence": null,
+   "read": "abstract"
+  },
+  "owid-land": {
+   "cite": "Our World in Data, share of land that is glacier, barren and habitable",
+   "url": "https://ourworldindata.org/global-land-for-agriculture",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "ics-2026": {
+   "cite": "International Commission on Stratigraphy, International Chronostratigraphic Chart v2026/06, data file chart.ttl (Cohen K. et al., 2025, Episodes 48, 105-115)",
+   "url": "https://github.com/i-c-stratigraphy/chart",
+   "licence": "CC BY 4.0",
+   "read": "dataset"
+  },
+  "nance-2022": {
+   "cite": "Nance R.D., 2022, The supercontinent cycle and Earth's long-term climate, Annals of the New York Academy of Sciences 1515, 33-49",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9796656",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-supercontinent": {
+   "cite": "Wikipedia, Supercontinent",
+   "url": "https://en.wikipedia.org/wiki/Supercontinent",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-pangaea": {
+   "cite": "Wikipedia, Pangaea",
+   "url": "https://en.wikipedia.org/wiki/Pangaea",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-craton": {
+   "cite": "Wikipedia, Craton",
+   "url": "https://en.wikipedia.org/wiki/Craton",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-ediacaran-biota": {
+   "cite": "Wikipedia, Ediacaran biota",
+   "url": "https://en.wikipedia.org/wiki/Ediacaran_biota",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-uruk": {
+   "cite": "Wikipedia, Uruk",
+   "url": "https://en.wikipedia.org/wiki/Uruk",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "openstax-history-1": {
+   "cite": "OpenStax, World History Volume 1, section 2.3, The Neolithic Revolution",
+   "url": "https://openstax.org/books/world-history-volume-1/pages/2-3-the-neolithic-revolution",
+   "licence": null,
+   "read": "full"
+  },
+  "daley-2018": {
+   "cite": "Daley A.C. et al., 2018, Early fossil record of Euarthropoda and the Cambrian Explosion, PNAS 115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6003487",
+   "licence": null,
+   "read": "full"
+  },
+  "owid-extinctions": {
+   "cite": "Our World in Data, mass extinctions (species loss from Barnosky et al. 2011, Nature 471)",
+   "url": "https://ourworldindata.org/mass-extinctions",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "burgess-2015": {
+   "cite": "Burgess S.D. & Bowring S.A., 2015, High-precision geochronology confirms voluminous magmatism before, during, and after Earth's most severe extinction, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4643808",
+   "licence": null,
+   "read": "full"
+  },
+  "sprain-2019": {
+   "cite": "Sprain C.J. et al., 2019, The eruptive tempo of Deccan volcanism in relation to the Cretaceous-Paleogene boundary, Science",
+   "url": "https://par.nsf.gov/servlets/purl/10111636",
+   "licence": null,
+   "read": "full"
+  },
+  "wu-2023": {
+   "cite": "Wu et al., 2023, Paleogene India-Eurasia collision constrained by observed plate rotation, Nature Communications",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10638303",
+   "licence": null,
+   "read": "full"
+  },
+  "odea-2016": {
+   "cite": "O'Dea A. et al., 2016, Formation of the Isthmus of Panama, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4988774",
+   "licence": null,
+   "read": "full"
+  },
+  "batchelor-2019": {
+   "cite": "Batchelor C.L. et al., 2019, The configuration of Northern Hemisphere ice sheets through the Quaternary, Nature Communications",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6697730",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "richter-2017": {
+   "cite": "Richter D. et al., 2017, The age of the hominin fossils from Jebel Irhoud, Morocco, and the origins of the Middle Stone Age, Nature",
+   "url": "https://openresearch-repository.anu.edu.au/handle/1885/138054",
+   "licence": null,
+   "read": "abstract"
+  }
+ },
+ "curves": {
+  "surface_molten": {
+   "label": "Molten surface",
+   "unit": "share of surface, 0 to 1",
+   "meaning": "Share of the surface that is magma ocean or fresh lava. The share itself is a judgement: sources give durations, not shares. Large later lava fields such as the Siberian Traps are listed as events and not counted here.",
+   "interpolate": "smooth",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 0.5,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": null,
+     "note": "Growing Earth; no source gives a share"
+    },
+    {
+     "ma": 4510,
+     "value": 0.5,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the Moon-forming impact; unknown"
+    },
+    {
+     "ma": 4501,
+     "value": 0.5,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the impact; unknown"
+    },
+    {
+     "ma": 4500,
+     "value": 1,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Global"
+    },
+    {
+     "ma": 4499.999,
+     "value": 1,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Still global under the rock clouds"
+    },
+    {
+     "ma": 4499.9,
+     "value": 0.95,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": "korenaga-2023",
+     "note": "Low: in this model the ocean is solid after about 100,000 years"
+    },
+    {
+     "ma": 4498,
+     "value": 0.5,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": "zahnle-2007",
+     "note": "Source: about 2 million years to freeze at the surface"
+    },
+    {
+     "ma": 4480,
+     "value": 0.05,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": "zahnle-2007",
+     "note": "Source: mantle solid at about 20 million years. Pearce et al. 2018 allow up to 100"
+    },
+    {
+     "ma": 4400,
+     "value": 0.02,
+     "low": 0,
+     "high": null,
+     "confidence": "guess",
+     "source": "marchi-2014",
+     "note": "Fresh impact melt covers ground again and again; share at any moment is ours"
+    },
+    {
+     "ma": 4000,
+     "value": 0.01,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Hot young Earth, some lava"
+    },
+    {
+     "ma": 2500,
+     "value": 0.001,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 0,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Lava today is far below 0.1 percent"
+    }
+   ]
+  },
+  "ocean_cover": {
+   "label": "Ocean cover",
+   "unit": "share of surface, 0 to 1",
+   "meaning": "Share of the globe under water, ice-covered sea included. Before 825 Ma it is very uncertain. Two different map sets meet between 580 and 535 Ma. Lost crust makes Palaeozoic land too small in such maps.",
+   "interpolate": "linear",
+   "points": [
+    {
+     "ma": 4500,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Rock vapour and magma ocean, no liquid water"
+    },
+    {
+     "ma": 4498,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "The steam cannot fall as rain until the lava has skinned over"
+    },
+    {
+     "ma": 4497.99,
+     "value": 0.9,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "It rains for some thousands of years and the water comes back (Zahnle 2007); the source gives no share"
+    },
+    {
+     "ma": 4300,
+     "value": 0.8,
+     "low": 0.6,
+     "high": null,
+     "confidence": "modelled",
+     "source": "korenaga-2021",
+     "note": "Reading of his argument that continents could expose about 20 percent or more; up to 40 percent in one model. Contested"
+    },
+    {
+     "ma": 4000,
+     "value": 0.98,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "korenaga-2021",
+     "note": "Source: only isolated islands; the figure is ours"
+    },
+    {
+     "ma": 3000,
+     "value": 0.95,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Continents beginning to emerge"
+    },
+    {
+     "ma": 2500,
+     "value": 0.78,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "korenaga-2021",
+     "note": "Source: continents emerged and exposed land has changed little since; figure is ours"
+    },
+    {
+     "ma": 825,
+     "value": 0.746,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "mills-2025",
+     "note": "One minus land share, computed by us from the land mask in the model climate files"
+    },
+    {
+     "ma": 780,
+     "value": 0.757,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "mills-2025",
+     "note": "One minus land share, computed by us from the land mask in the model climate files"
+    },
+    {
+     "ma": 720,
+     "value": 0.783,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "mills-2025",
+     "note": "One minus land share, computed by us from the land mask in the model climate files; water here is frozen over in the snowball"
+    },
+    {
+     "ma": 680,
+     "value": 0.803,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "mills-2025",
+     "note": "One minus land share, computed by us from the land mask in the model climate files; water here is frozen over in the snowball"
+    },
+    {
+     "ma": 635,
+     "value": 0.804,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "mills-2025",
+     "note": "One minus land share, computed by us from the land mask in the model climate files"
+    },
+    {
+     "ma": 580,
+     "value": 0.816,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "mills-2025",
+     "note": "One minus land share, computed by us from the land mask in the model climate files"
+    },
+    {
+     "ma": 535,
+     "value": 0.82,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 515,
+     "value": 0.839,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 500,
+     "value": 0.837,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 475,
+     "value": 0.864,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 450,
+     "value": 0.844,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 440,
+     "value": 0.822,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 420,
+     "value": 0.854,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 390,
+     "value": 0.837,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 375,
+     "value": 0.846,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 355,
+     "value": 0.816,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 340,
+     "value": 0.8,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 320,
+     "value": 0.774,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 300,
+     "value": 0.788,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 275,
+     "value": 0.764,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 260,
+     "value": 0.761,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 250,
+     "value": 0.741,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 240,
+     "value": 0.748,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 220,
+     "value": 0.747,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 200,
+     "value": 0.741,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 180,
+     "value": 0.689,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 170,
+     "value": 0.722,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 160,
+     "value": 0.751,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 150,
+     "value": 0.71,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 140,
+     "value": 0.708,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 130,
+     "value": 0.702,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 120,
+     "value": 0.753,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 105,
+     "value": 0.731,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 90,
+     "value": 0.773,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 80,
+     "value": 0.794,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 70,
+     "value": 0.743,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 60,
+     "value": 0.721,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 50,
+     "value": 0.74,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 40,
+     "value": 0.695,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 30,
+     "value": 0.693,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 20,
+     "value": 0.706,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 10,
+     "value": 0.702,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 5,
+     "value": 0.706,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    },
+    {
+     "ma": 0,
+     "value": 0.719,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "kocsis-2023",
+     "note": "One minus land_sum in areas.csv. Flooded shelf counts as sea"
+    }
+   ]
+  },
+  "continental_area": {
+   "label": "Continental crust",
+   "unit": "fraction of today",
+   "meaning": "Amount of continental crust relative to today. Follows the growth model of Dhuime and co-workers as quoted in two reviews. These are crust volume, used as a stand-in for area. Low and high show rival models: Korenaga has the full amount by about 4.2 to 4.0 billion years ago, others much less.",
+   "interpolate": "smooth",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "No crust yet"
+    },
+    {
+     "ma": 4500,
+     "value": 0,
+     "low": 0,
+     "high": 0,
+     "confidence": "guess",
+     "source": null,
+     "note": "Magma ocean"
+    },
+    {
+     "ma": 4200,
+     "value": 0.12,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": "korenaga-2021",
+     "note": "High: Rosas and Korenaga reach today's amount by about 4.2 Ga. The value is interpolated"
+    },
+    {
+     "ma": 4031,
+     "value": 0.25,
+     "low": 0,
+     "high": 1,
+     "confidence": "modelled",
+     "source": "korenaga-2021",
+     "note": "About a quarter by the end of the Hadean in Dhuime et al., as quoted by Korenaga, who thinks the model is flawed"
+    },
+    {
+     "ma": 3000,
+     "value": 0.65,
+     "low": 0.6,
+     "high": 1,
+     "confidence": "modelled",
+     "source": "dhuime-2018",
+     "note": "Four models have at least 60 to 80 percent by 3 Ga; box models 63 and 70 percent. High from Korenaga"
+    },
+    {
+     "ma": 2500,
+     "value": 0.75,
+     "low": 0.44,
+     "high": 1,
+     "confidence": "modelled",
+     "source": "korenaga-2021",
+     "note": "Three quarters by the end of the Archean (Dhuime). Low 44 percent from box model 1 in growth2018"
+    },
+    {
+     "ma": 500,
+     "value": 1,
+     "low": null,
+     "high": 1.14,
+     "confidence": "guess",
+     "source": "dhuime-2018",
+     "note": "High: box models overshoot to 108 and 114 percent; the value is ours"
+    },
+    {
+     "ma": 0,
+     "value": 1,
+     "low": 1,
+     "high": 1,
+     "confidence": "measured",
+     "source": "dhuime-2018",
+     "note": "Today by definition (7.2 billion cubic km)"
+    }
+   ]
+  },
+  "sea_level": {
+   "label": "Sea level",
+   "unit": "metres relative to today",
+   "meaning": "Global mean sea level. Starts at 539 Ma; no usable figures were found before that. Reconstructions differ by 100 m or more, and the points come from four of them, so jumps between neighbours can be a change of source. The smoothed sea level stack does not capture single peaks.",
+   "interpolate": "linear",
+   "points": [
+    {
+     "ma": 539,
+     "value": 100,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "No figure found; rising into the Cambrian"
+    },
+    {
+     "ma": 500,
+     "value": 250,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "ceed-2022",
+     "note": "More than 250 m in Marcilly et al. 2022; van der Meer gives no figure this old"
+    },
+    {
+     "ma": 444,
+     "value": 150,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Hirnantian ice age fall, no figure found; van der Meer calls it dramatic"
+    },
+    {
+     "ma": 385,
+     "value": 128,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Middle Devonian peak"
+    },
+    {
+     "ma": 338,
+     "value": 125,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Mississippian peak"
+    },
+    {
+     "ma": 300,
+     "value": 60,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Late Palaeozoic ice age; swings of tens of metres"
+    },
+    {
+     "ma": 268,
+     "value": 152,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Permian peak"
+    },
+    {
+     "ma": 260,
+     "value": 152,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "End of the Permian peak"
+    },
+    {
+     "ma": 245,
+     "value": 52,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "152 m less the stated fall of about 100 m"
+    },
+    {
+     "ma": 200,
+     "value": 7,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "haq-1987",
+     "note": "Low: near today in Marcilly et al. 2022"
+    },
+    {
+     "ma": 155,
+     "value": 194,
+     "low": 147,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Late Jurassic peak. Low: Haq 1987 at 150 Ma"
+    },
+    {
+     "ma": 117,
+     "value": 217,
+     "low": 159,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Aptian peak. Low: Haq 1987 near 110 to 120 Ma"
+    },
+    {
+     "ma": 91,
+     "value": 211,
+     "low": 50,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Turonian peak. Low: Kominz 2008 at 90 Ma, a far lower estimate"
+    },
+    {
+     "ma": 80,
+     "value": 226,
+     "low": 72,
+     "high": 280,
+     "confidence": "modelled",
+     "source": "haq-1987",
+     "note": "High: Marcilly et al. 2022. Low: Kominz 2008"
+    },
+    {
+     "ma": 51,
+     "value": 209,
+     "low": 93,
+     "high": null,
+     "confidence": "modelled",
+     "source": "van-der-meer-2022",
+     "note": "Early Eocene. Low: Kominz 2008"
+    },
+    {
+     "ma": 40,
+     "value": 152,
+     "low": 53,
+     "high": null,
+     "confidence": "modelled",
+     "source": "haq-1987",
+     "note": "Low: Kominz 2008"
+    },
+    {
+     "ma": 35,
+     "value": 45,
+     "low": 45,
+     "high": 148,
+     "confidence": "modelled",
+     "source": "kominz-2008",
+     "note": "High: Haq 1987 near 30 to 40 Ma. The drop here marks Antarctic ice"
+    },
+    {
+     "ma": 30,
+     "value": 0,
+     "low": 0,
+     "high": 148,
+     "confidence": "modelled",
+     "source": "kominz-2008",
+     "note": "High: Haq 1987"
+    },
+    {
+     "ma": 20,
+     "value": -1,
+     "low": -1,
+     "high": 64,
+     "confidence": "modelled",
+     "source": "kominz-2008",
+     "note": "High: Haq 1987"
+    },
+    {
+     "ma": 10,
+     "value": -5,
+     "low": -5,
+     "high": -2,
+     "confidence": "modelled",
+     "source": "kominz-2008",
+     "note": "High: Haq 1987"
+    },
+    {
+     "ma": 3,
+     "value": 10,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Warm Pliocene, likely above today"
+    },
+    {
+     "ma": 1,
+     "value": -40,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Glacial cycles, mid value"
+    },
+    {
+     "ma": 0.78,
+     "value": -13.0,
+     "low": -38.8,
+     "high": 1.1,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.75,
+     "value": -74.1,
+     "low": -92.8,
+     "high": -50.6,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.72,
+     "value": -88.9,
+     "low": -104.7,
+     "high": -67.3,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.7,
+     "value": -21.4,
+     "low": -45.8,
+     "high": 6.0,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.65,
+     "value": -79.9,
+     "low": -104.2,
+     "high": -64.3,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.63,
+     "value": -108.5,
+     "low": -139.2,
+     "high": -77.3,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.61,
+     "value": -17.7,
+     "low": -55.3,
+     "high": 11.6,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.57,
+     "value": -9.1,
+     "low": -33.5,
+     "high": 6.6,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.55,
+     "value": -62.8,
+     "low": -82.7,
+     "high": -45.1,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.5,
+     "value": -22.6,
+     "low": -55.5,
+     "high": 11.1,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.48,
+     "value": -32.8,
+     "low": -49.5,
+     "high": -17.5,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.45,
+     "value": -97.8,
+     "low": -117.0,
+     "high": -80.2,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Longer stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.43,
+     "value": -119.4,
+     "low": -149.4,
+     "high": -97.7,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.42,
+     "value": -58.1,
+     "low": -84.6,
+     "high": -27.3,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.4,
+     "value": 14.6,
+     "low": -19.4,
+     "high": 34.2,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.38,
+     "value": -26.5,
+     "low": -58.1,
+     "high": -9.4,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.35,
+     "value": -97.0,
+     "low": -113.6,
+     "high": -81.6,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.34,
+     "value": -96.8,
+     "low": -118.9,
+     "high": -80.7,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.32,
+     "value": -8.4,
+     "low": -32.9,
+     "high": 9.9,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.3,
+     "value": -42.9,
+     "low": -66.0,
+     "high": -22.3,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.28,
+     "value": -46.1,
+     "low": -68.1,
+     "high": -25.9,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.27,
+     "value": -98.2,
+     "low": -107.0,
+     "high": -76.7,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.25,
+     "value": -91.8,
+     "low": -117.0,
+     "high": -70.8,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.24,
+     "value": -26.3,
+     "low": -51.7,
+     "high": -14.8,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.22,
+     "value": -49.3,
+     "low": -71.7,
+     "high": -28.9,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.205,
+     "value": -14.4,
+     "low": -37.8,
+     "high": 1.8,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.18,
+     "value": -68.1,
+     "low": -88.3,
+     "high": -50.9,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.16,
+     "value": -87.0,
+     "low": -107.3,
+     "high": -68.1,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.15,
+     "value": -90.8,
+     "low": -113.4,
+     "high": -71.8,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.14,
+     "value": -118.9,
+     "low": -135.8,
+     "high": -103.4,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.13,
+     "value": -73.7,
+     "low": -103.3,
+     "high": -40.2,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.125,
+     "value": -6.7,
+     "low": -32.8,
+     "high": 3.8,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.12,
+     "value": 2.7,
+     "low": -20.1,
+     "high": 14.0,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.11,
+     "value": -46.4,
+     "low": -58.8,
+     "high": -35.6,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.1,
+     "value": -19.5,
+     "low": -36.3,
+     "high": -9.3,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.09,
+     "value": -43.6,
+     "low": -59.5,
+     "high": -28.9,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.08,
+     "value": -30.9,
+     "low": -46.3,
+     "high": -19.4,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.07,
+     "value": -65.4,
+     "low": -79.2,
+     "high": -42.7,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.065,
+     "value": -82.7,
+     "low": -97.6,
+     "high": -70.8,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.06,
+     "value": -84.7,
+     "low": -101.4,
+     "high": -66.0,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.05,
+     "value": -68.3,
+     "low": -84.9,
+     "high": -58.5,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.04,
+     "value": -85.9,
+     "low": -98.9,
+     "high": -76.2,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.03,
+     "value": -105.8,
+     "low": -119.6,
+     "high": -97.6,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack; low and high are its bootstrap limits"
+    },
+    {
+     "ma": 0.021,
+     "value": -134,
+     "low": null,
+     "high": -130,
+     "confidence": "modelled",
+     "source": "lambeck-2014",
+     "note": "Lowest point of the last glacial. High: Spratt and Lisiecki"
+    },
+    {
+     "ma": 0.0165,
+     "value": -124,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "lambeck-2014",
+     "note": "Worked back from about 120 m of rise between 16.5 and 7 ka and 4 m after"
+    },
+    {
+     "ma": 0.01,
+     "value": -24.6,
+     "low": -50.2,
+     "high": -9.9,
+     "confidence": "modelled",
+     "source": "spratt-2016",
+     "note": "Shorter stack"
+    },
+    {
+     "ma": 0.0067,
+     "value": -4,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "lambeck-2014",
+     "note": "About 3 m of rise to 4.2 ka and up to 1 m after"
+    },
+    {
+     "ma": 0.0042,
+     "value": -1,
+     "low": null,
+     "high": 0,
+     "confidence": "modelled",
+     "source": "lambeck-2014",
+     "note": "Up to 1 m of rise since"
+    },
+    {
+     "ma": 0,
+     "value": 0,
+     "low": 0,
+     "high": 0,
+     "confidence": "measured",
+     "source": "lambeck-2014",
+     "note": "Reference level"
+    }
+   ]
+  },
+  "surface_temperature": {
+   "label": "Surface temperature",
+   "unit": "degrees Celsius, global mean",
+   "meaning": "Global mean surface temperature. From 482 Ma it is the PhanDA data set, one value for each stage. Before 540 Ma almost all points are guesses inside wide published ranges.",
+   "interpolate": "linear",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 1000,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Growing Earth, partly molten"
+    },
+    {
+     "ma": 4510,
+     "value": 1000,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the impact; unknown"
+    },
+    {
+     "ma": 4501,
+     "value": 1000,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the impact; unknown"
+    },
+    {
+     "ma": 4500,
+     "value": 7727,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "About 8,000 K at the surface in impact simulations"
+    },
+    {
+     "ma": 4499.999999,
+     "value": 2227,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Cloud tops of rock vapour near 2,500 K; the one-year mark is our choice inside the first thousand years"
+    },
+    {
+     "ma": 4499.999,
+     "value": 2227,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "End of the rock-vapour atmosphere, about 1,000 years after"
+    },
+    {
+     "ma": 4499.9989,
+     "value": 1527,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Magma ocean under steam near 1,800 K; the step just after 1,000 years is our choice"
+    },
+    {
+     "ma": 4498,
+     "value": 1527,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Surface begins to freeze and steam can rain out, about 2 million years after. Korenaga 2023 has the magma ocean solid in about 100,000 years"
+    },
+    {
+     "ma": 4497.9,
+     "value": 227,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Hot ocean near 500 K under about 100 bar of carbon dioxide; rain falling a metre a year would take a few thousand years"
+    },
+    {
+     "ma": 4480,
+     "value": 227,
+     "low": 0,
+     "high": 227,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Warm until the carbon dioxide is drawn into the mantle: as little as 10 million years, or many tens of millions"
+    },
+    {
+     "ma": 4400,
+     "value": 50,
+     "low": 0,
+     "high": 227,
+     "confidence": "guess",
+     "source": "zahnle-2007",
+     "note": "Source: old zircons do not settle whether the water was near 0 or near 227 degrees; the figure is ours"
+    },
+    {
+     "ma": 4000,
+     "value": 20,
+     "low": -2,
+     "high": 41,
+     "confidence": "guess",
+     "source": "krissansen-totton-2018",
+     "note": "Range is the model range for the whole Archean (271 to 314 K); the middle value is our choice"
+    },
+    {
+     "ma": 3000,
+     "value": 20,
+     "low": -2,
+     "high": 41,
+     "confidence": "guess",
+     "source": "krissansen-totton-2018",
+     "note": "Same range; middle value is our choice. Oxygen isotopes read at face value give 50 to 85, doubted by Catling and Zahnle"
+    },
+    {
+     "ma": 2470,
+     "value": 18,
+     "low": 0,
+     "high": 40,
+     "confidence": "guess",
+     "source": "catling-2020",
+     "note": "Range 0 to 40 from the source; value ours"
+    },
+    {
+     "ma": 2450,
+     "value": -40,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Global glaciation; no mean temperature found"
+    },
+    {
+     "ma": 2426,
+     "value": -40,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "As above"
+    },
+    {
+     "ma": 2420,
+     "value": 25,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Warm after the thaw"
+    },
+    {
+     "ma": 1500,
+     "value": 18,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "No figure found for the middle Proterozoic"
+    },
+    {
+     "ma": 720,
+     "value": 15,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the first snowball"
+    },
+    {
+     "ma": 717,
+     "value": -40,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Snowball; models vary and no mean was found in the source"
+    },
+    {
+     "ma": 660,
+     "value": -30,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Snowball, warming slowly as CO2 builds up"
+    },
+    {
+     "ma": 658,
+     "value": 35,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Hot thaw"
+    },
+    {
+     "ma": 652,
+     "value": 18,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 640,
+     "value": -40,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Second snowball"
+    },
+    {
+     "ma": 636,
+     "value": -30,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 634,
+     "value": 35,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Hot thaw"
+    },
+    {
+     "ma": 600,
+     "value": 18,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 540,
+     "value": 22.1,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "scotese-2021",
+     "note": "PhanDA does not reach this far back"
+    },
+    {
+     "ma": 520,
+     "value": 24.3,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "scotese-2021",
+     "note": "PhanDA does not reach this far back"
+    },
+    {
+     "ma": 500,
+     "value": 23.2,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "scotese-2021",
+     "note": "PhanDA does not reach this far back"
+    },
+    {
+     "ma": 481.965,
+     "value": 32.1,
+     "low": 22.6,
+     "high": 36.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tremadocian, 5th to 95th percentile"
+    },
+    {
+     "ma": 474.17,
+     "value": 31.5,
+     "low": 23.3,
+     "high": 39.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Floian, 5th to 95th percentile"
+    },
+    {
+     "ma": 470.34,
+     "value": 30.9,
+     "low": 23.3,
+     "high": 35.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Dapingian, 5th to 95th percentile"
+    },
+    {
+     "ma": 463.8,
+     "value": 31.0,
+     "low": 24.6,
+     "high": 35.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Darriwilian, 5th to 95th percentile"
+    },
+    {
+     "ma": 455.465,
+     "value": 27.3,
+     "low": 22.4,
+     "high": 32.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sandbian, 5th to 95th percentile"
+    },
+    {
+     "ma": 448.98,
+     "value": 27.8,
+     "low": 23.0,
+     "high": 32.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Katian, 5th to 95th percentile"
+    },
+    {
+     "ma": 444.14,
+     "value": 20.8,
+     "low": 14.8,
+     "high": 27.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Hirnantian, 5th to 95th percentile"
+    },
+    {
+     "ma": 440.83,
+     "value": 19.5,
+     "low": 13.0,
+     "high": 24.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aeronian/Rhuddanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 435.76,
+     "value": 24.4,
+     "low": 17.7,
+     "high": 30.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Telychian, 5th to 95th percentile"
+    },
+    {
+     "ma": 431.775,
+     "value": 19.9,
+     "low": 13.6,
+     "high": 25.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sheinwoodian, 5th to 95th percentile"
+    },
+    {
+     "ma": 428.68,
+     "value": 21.0,
+     "low": 15.0,
+     "high": 26.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Homerian, 5th to 95th percentile"
+    },
+    {
+     "ma": 425.875,
+     "value": 25.6,
+     "low": 18.8,
+     "high": 32.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Gorstian, 5th to 95th percentile"
+    },
+    {
+     "ma": 423.87,
+     "value": 34.0,
+     "low": 28.2,
+     "high": 38.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Ludfordian, 5th to 95th percentile"
+    },
+    {
+     "ma": 420.865,
+     "value": 33.2,
+     "low": 25.5,
+     "high": 38.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Pridoli, 5th to 95th percentile"
+    },
+    {
+     "ma": 414.75,
+     "value": 28.8,
+     "low": 23.4,
+     "high": 33.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Pragian/Lochkovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 402.4,
+     "value": 25.3,
+     "low": 21.8,
+     "high": 29.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Emsian, 5th to 95th percentile"
+    },
+    {
+     "ma": 389.8,
+     "value": 22.5,
+     "low": 18.8,
+     "high": 26.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Eifelian, 5th to 95th percentile"
+    },
+    {
+     "ma": 382.1,
+     "value": 25.7,
+     "low": 21.5,
+     "high": 30.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Givetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 375.0,
+     "value": 27.9,
+     "low": 23.6,
+     "high": 31.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Frasnian, 5th to 95th percentile"
+    },
+    {
+     "ma": 365.2,
+     "value": 23.8,
+     "low": 20.0,
+     "high": 27.5,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Famennian, 5th to 95th percentile"
+    },
+    {
+     "ma": 353.015,
+     "value": 21.8,
+     "low": 18.9,
+     "high": 24.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tournaisian, 5th to 95th percentile"
+    },
+    {
+     "ma": 338.535,
+     "value": 12.8,
+     "low": 7.4,
+     "high": 17.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Visean, 5th to 95th percentile"
+    },
+    {
+     "ma": 326.87,
+     "value": 12.0,
+     "low": 9.0,
+     "high": 15.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Serpukhovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 319.275,
+     "value": 14.1,
+     "low": 10.6,
+     "high": 20.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bashkirian, 5th to 95th percentile"
+    },
+    {
+     "ma": 311.085,
+     "value": 18.1,
+     "low": 15.0,
+     "high": 22.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Moscovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 305.35,
+     "value": 14.5,
+     "low": 11.3,
+     "high": 18.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Kasimovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 301.285,
+     "value": 16.5,
+     "low": 14.3,
+     "high": 19.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Gzhelian, 5th to 95th percentile"
+    },
+    {
+     "ma": 296.205,
+     "value": 20.2,
+     "low": 15.2,
+     "high": 27.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Asselian, 5th to 95th percentile"
+    },
+    {
+     "ma": 292.015,
+     "value": 20.8,
+     "low": 12.6,
+     "high": 26.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sakmarian, 5th to 95th percentile"
+    },
+    {
+     "ma": 286.905,
+     "value": 20.8,
+     "low": 15.6,
+     "high": 24.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Artinskian, 5th to 95th percentile"
+    },
+    {
+     "ma": 278.835,
+     "value": 18.7,
+     "low": 15.1,
+     "high": 24.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Kungurian, 5th to 95th percentile"
+    },
+    {
+     "ma": 271.79,
+     "value": 13.5,
+     "low": 8.8,
+     "high": 18.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Roadian, 5th to 95th percentile"
+    },
+    {
+     "ma": 264.38,
+     "value": 18.7,
+     "low": 14.3,
+     "high": 22.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Capitanian/Wordian, 5th to 95th percentile"
+    },
+    {
+     "ma": 256.895,
+     "value": 22.2,
+     "low": 19.1,
+     "high": 24.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Wuchiapingian, 5th to 95th percentile"
+    },
+    {
+     "ma": 253.07,
+     "value": 18.0,
+     "low": 14.3,
+     "high": 20.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Changhsingian, 5th to 95th percentile"
+    },
+    {
+     "ma": 250.89,
+     "value": 28.5,
+     "low": 24.3,
+     "high": 32.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Induan, 5th to 95th percentile"
+    },
+    {
+     "ma": 245.67,
+     "value": 25.8,
+     "low": 20.1,
+     "high": 32.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Anisian/Olenekian, 5th to 95th percentile"
+    },
+    {
+     "ma": 239.23,
+     "value": 19.2,
+     "low": 9.3,
+     "high": 24.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Ladinian, 5th to 95th percentile"
+    },
+    {
+     "ma": 232.15,
+     "value": 23.4,
+     "low": 18.1,
+     "high": 29.5,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Carnian, 5th to 95th percentile"
+    },
+    {
+     "ma": 216.52,
+     "value": 25.0,
+     "low": 21.0,
+     "high": 28.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Norian, 5th to 95th percentile"
+    },
+    {
+     "ma": 203.55,
+     "value": 22.3,
+     "low": 18.5,
+     "high": 25.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Rhaetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 197.13,
+     "value": 25.1,
+     "low": 21.2,
+     "high": 30.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sinemurian/Hettangian, 5th to 95th percentile"
+    },
+    {
+     "ma": 188.55,
+     "value": 24.1,
+     "low": 20.9,
+     "high": 30.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Pliensbachian, 5th to 95th percentile"
+    },
+    {
+     "ma": 179.45,
+     "value": 26.4,
+     "low": 23.2,
+     "high": 29.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Toarcian, 5th to 95th percentile"
+    },
+    {
+     "ma": 172.8,
+     "value": 23.2,
+     "low": 16.3,
+     "high": 28.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aalenian, 5th to 95th percentile"
+    },
+    {
+     "ma": 169.535,
+     "value": 21.4,
+     "low": 14.4,
+     "high": 23.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bajocian, 5th to 95th percentile"
+    },
+    {
+     "ma": 166.73,
+     "value": 17.8,
+     "low": 11.1,
+     "high": 20.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bathonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 163.41,
+     "value": 20.1,
+     "low": 17.0,
+     "high": 24.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Callovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 158.155,
+     "value": 23.9,
+     "low": 21.4,
+     "high": 30.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Oxfordian, 5th to 95th percentile"
+    },
+    {
+     "ma": 152.01,
+     "value": 24.5,
+     "low": 21.2,
+     "high": 29.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Kimmeridgian, 5th to 95th percentile"
+    },
+    {
+     "ma": 146.17,
+     "value": 27.3,
+     "low": 23.7,
+     "high": 31.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tithonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 140.4,
+     "value": 27.0,
+     "low": 21.3,
+     "high": 35.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Berriasian, 5th to 95th percentile"
+    },
+    {
+     "ma": 135.15,
+     "value": 28.2,
+     "low": 22.5,
+     "high": 37.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Valanginian, 5th to 95th percentile"
+    },
+    {
+     "ma": 129.55,
+     "value": 27.3,
+     "low": 20.8,
+     "high": 31.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Hauterivian, 5th to 95th percentile"
+    },
+    {
+     "ma": 123.95,
+     "value": 30.5,
+     "low": 22.9,
+     "high": 35.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Barremian, 5th to 95th percentile"
+    },
+    {
+     "ma": 117.3,
+     "value": 32.0,
+     "low": 24.4,
+     "high": 37.5,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aptian, 5th to 95th percentile"
+    },
+    {
+     "ma": 106.85,
+     "value": 26.0,
+     "low": 23.0,
+     "high": 31.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Albian, 5th to 95th percentile"
+    },
+    {
+     "ma": 97.2,
+     "value": 34.1,
+     "low": 28.5,
+     "high": 40.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Cenomanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 91.645,
+     "value": 35.6,
+     "low": 31.1,
+     "high": 43.7,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Turonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 87.545,
+     "value": 32.3,
+     "low": 29.9,
+     "high": 40.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Coniacian, 5th to 95th percentile"
+    },
+    {
+     "ma": 84.675,
+     "value": 31.4,
+     "low": 28.3,
+     "high": 38.5,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Santonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 77.91,
+     "value": 28.1,
+     "low": 24.4,
+     "high": 31.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Campanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 69.085,
+     "value": 24.5,
+     "low": 21.6,
+     "high": 26.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Maastrichtian, 5th to 95th percentile"
+    },
+    {
+     "ma": 62.62,
+     "value": 28.8,
+     "low": 25.4,
+     "high": 31.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Selandian/Danian, 5th to 95th percentile"
+    },
+    {
+     "ma": 57.62,
+     "value": 25.6,
+     "low": 24.6,
+     "high": 28.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Thanetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 55.85,
+     "value": 33.6,
+     "low": 30.3,
+     "high": 39.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "PETM, 5th to 95th percentile"
+    },
+    {
+     "ma": 52.035,
+     "value": 32.3,
+     "low": 29.7,
+     "high": 37.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Ypresian, 5th to 95th percentile"
+    },
+    {
+     "ma": 44.55,
+     "value": 27.0,
+     "low": 24.6,
+     "high": 32.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Lutetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 39.37,
+     "value": 28.0,
+     "low": 26.1,
+     "high": 30.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bartonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 35.805,
+     "value": 26.1,
+     "low": 24.7,
+     "high": 27.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Priabonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 30.595,
+     "value": 23.4,
+     "low": 21.1,
+     "high": 25.1,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Rupelian, 5th to 95th percentile"
+    },
+    {
+     "ma": 25.165,
+     "value": 23.4,
+     "low": 21.7,
+     "high": 24.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Chattian, 5th to 95th percentile"
+    },
+    {
+     "ma": 21.745,
+     "value": 22.1,
+     "low": 19.7,
+     "high": 24.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aquitanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 18.22,
+     "value": 24.1,
+     "low": 21.4,
+     "high": 26.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Burdigalian, 5th to 95th percentile"
+    },
+    {
+     "ma": 14.905,
+     "value": 23.8,
+     "low": 20.7,
+     "high": 26.8,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Langhian, 5th to 95th percentile"
+    },
+    {
+     "ma": 12.725,
+     "value": 23.6,
+     "low": 21.3,
+     "high": 25.4,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Serravallian, 5th to 95th percentile"
+    },
+    {
+     "ma": 9.44,
+     "value": 20.6,
+     "low": 19.2,
+     "high": 22.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tortonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 6.29,
+     "value": 16.9,
+     "low": 15.7,
+     "high": 18.3,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Messinian, 5th to 95th percentile"
+    },
+    {
+     "ma": 4.465,
+     "value": 16.3,
+     "low": 15.0,
+     "high": 18.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Zanclean, 5th to 95th percentile"
+    },
+    {
+     "ma": 3.09,
+     "value": 15.6,
+     "low": 14.4,
+     "high": 17.9,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Piacenzian, 5th to 95th percentile"
+    },
+    {
+     "ma": 2.19,
+     "value": 14.2,
+     "low": 12.9,
+     "high": 16.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Gelasian, 5th to 95th percentile"
+    },
+    {
+     "ma": 1.287,
+     "value": 12.8,
+     "low": 11.8,
+     "high": 14.0,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Calabrian, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.4515,
+     "value": 11.8,
+     "low": 10.6,
+     "high": 13.2,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Chibanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.07035,
+     "value": 11.4,
+     "low": 10.5,
+     "high": 12.6,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Upper Pleistocene, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.021,
+     "value": 7.9,
+     "low": 7.5,
+     "high": 8.3,
+     "confidence": "modelled",
+     "source": "tierney-2020",
+     "note": "PhanDA Holocene mean less 6.1 degrees of glacial cooling"
+    },
+    {
+     "ma": 0.00585,
+     "value": 14.0,
+     "low": 13.0,
+     "high": 14.5,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Holocene, 5th to 95th percentile"
+    },
+    {
+     "ma": 0,
+     "value": 14.0,
+     "low": 13.0,
+     "high": 14.5,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Holocene mean carried to today; recent warming is not included"
+    }
+   ]
+  },
+  "oxygen": {
+   "label": "Oxygen in the air",
+   "unit": "percent of present level",
+   "meaning": "Oxygen relative to today. Best drawn on a log scale. Before the Great Oxidation the value is an upper limit.",
+   "interpolate": "log",
+   "points": [
+    {
+     "ma": 4500,
+     "value": 0.0001,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Taken to be as low as in the Archean"
+    },
+    {
+     "ma": 4000,
+     "value": 0.0001,
+     "low": null,
+     "high": 0.0001,
+     "confidence": "modelled",
+     "source": "catling-2020",
+     "note": "Less than one millionth of present; upper limit"
+    },
+    {
+     "ma": 2460,
+     "value": 0.0001,
+     "low": null,
+     "high": 0.0001,
+     "confidence": "modelled",
+     "source": "catling-2020",
+     "note": "Upper limit until the Great Oxidation"
+    },
+    {
+     "ma": 2426,
+     "value": 0.3,
+     "low": 0.3,
+     "high": null,
+     "confidence": "modelled",
+     "source": "catling-2020",
+     "note": "Least level needed for lasting oxygen, placed at the date of Gumsley et al."
+    },
+    {
+     "ma": 2200,
+     "value": 10,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Swings during the Great Oxidation; no agreed figure"
+    },
+    {
+     "ma": 2060,
+     "value": 10,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "End of the Lomagundi event"
+    },
+    {
+     "ma": 1800,
+     "value": 1,
+     "low": 0.1,
+     "high": 10,
+     "confidence": "modelled",
+     "source": "lyons-2021",
+     "note": "1 percent is the middle of published figures, from under 0.1 to 10"
+    },
+    {
+     "ma": 800,
+     "value": 1,
+     "low": 0.1,
+     "high": 10,
+     "confidence": "modelled",
+     "source": "lyons-2021",
+     "note": "As above, before the later rise"
+    },
+    {
+     "ma": 539,
+     "value": 36,
+     "low": 10,
+     "high": 48,
+     "confidence": "modelled",
+     "source": "mills-2023",
+     "note": "5 to 10 percent of the air, turned into percent of today by dividing by 21. Low from Sperling et al."
+    },
+    {
+     "ma": 490,
+     "value": 36,
+     "low": 10,
+     "high": 48,
+     "confidence": "modelled",
+     "source": "mills-2023",
+     "note": "As above"
+    },
+    {
+     "ma": 420,
+     "value": 73,
+     "low": 24,
+     "high": 170,
+     "confidence": "modelled",
+     "source": "sperling-2022",
+     "note": "Charcoal appears, so air had at least about 15 percent oxygen"
+    },
+    {
+     "ma": 380,
+     "value": 83,
+     "low": 71,
+     "high": 95,
+     "confidence": "modelled",
+     "source": "mills-2023",
+     "note": "Devonian rise to 15 to 20 percent of the air"
+    },
+    {
+     "ma": 300,
+     "value": 119,
+     "low": 119,
+     "high": 170,
+     "confidence": "modelled",
+     "source": "mills-2023",
+     "note": "Above 25 percent of the air; high limit from charcoal in Sperling et al."
+    },
+    {
+     "ma": 150,
+     "value": 110,
+     "low": 73,
+     "high": 170,
+     "confidence": "guess",
+     "source": "sperling-2022",
+     "note": "Range from charcoal; value ours"
+    },
+    {
+     "ma": 0,
+     "value": 100,
+     "low": 100,
+     "high": 100,
+     "confidence": "measured",
+     "source": "sperling-2022",
+     "note": "Today by definition"
+    }
+   ]
+  },
+  "carbon_dioxide": {
+   "label": "Carbon dioxide",
+   "unit": "ppm (before 539 Ma, one millionth of a bar)",
+   "meaning": "Carbon dioxide in the air. Early values come from pressures in bar, times one million, so they are not true ppm. Best drawn on a log scale. The last step from 276 to 425 is the industrial rise.",
+   "interpolate": "log",
+   "points": [
+    {
+     "ma": 4500,
+     "value": 100000000.0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "About 100 bar"
+    },
+    {
+     "ma": 4480,
+     "value": 100000000.0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "About 100 bar over a hot ocean"
+    },
+    {
+     "ma": 4000,
+     "value": 60000,
+     "low": 6000,
+     "high": 600000,
+     "confidence": "modelled",
+     "source": "catling-2020",
+     "note": "0.006 to 0.6 bar; value is the geometric middle"
+    },
+    {
+     "ma": 2700,
+     "value": 21000,
+     "low": 3000,
+     "high": 150000,
+     "confidence": "modelled",
+     "source": "catling-2020",
+     "note": "Range of soils from 2.77 to 2.69 Ga, 0.003 to 0.15 bar; geometric middle"
+    },
+    {
+     "ma": 2500,
+     "value": 11000,
+     "low": 4000,
+     "high": 150000,
+     "confidence": "modelled",
+     "source": "catling-2020",
+     "note": "0.004 to 0.03 bar needed to offset the faint Sun; high from a 2.46 Ga soil"
+    },
+    {
+     "ma": 1500,
+     "value": 3000,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "No figure found"
+    },
+    {
+     "ma": 720,
+     "value": 1500,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the first snowball"
+    },
+    {
+     "ma": 717,
+     "value": 300,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Low CO2 at onset"
+    },
+    {
+     "ma": 659,
+     "value": 32000,
+     "low": 10000,
+     "high": 100000,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Level thought needed to end a snowball; geometric middle"
+    },
+    {
+     "ma": 645,
+     "value": 1500,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 640,
+     "value": 300,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Low CO2 at onset"
+    },
+    {
+     "ma": 635,
+     "value": 32000,
+     "low": 10000,
+     "high": 100000,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "As for the first snowball"
+    },
+    {
+     "ma": 600,
+     "value": 3000,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 539,
+     "value": 3000,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "No figure read"
+    },
+    {
+     "ma": 481.965,
+     "value": 3261,
+     "low": 2286,
+     "high": 4665,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tremadocian, 5th to 95th percentile"
+    },
+    {
+     "ma": 474.17,
+     "value": 3326,
+     "low": 2330,
+     "high": 4785,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Floian, 5th to 95th percentile"
+    },
+    {
+     "ma": 470.34,
+     "value": 3243,
+     "low": 2287,
+     "high": 4674,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Dapingian, 5th to 95th percentile"
+    },
+    {
+     "ma": 463.8,
+     "value": 2553,
+     "low": 1242,
+     "high": 4313,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Darriwilian, 5th to 95th percentile"
+    },
+    {
+     "ma": 455.465,
+     "value": 482,
+     "low": 329,
+     "high": 685,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sandbian, 5th to 95th percentile"
+    },
+    {
+     "ma": 448.98,
+     "value": 483,
+     "low": 341,
+     "high": 690,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Katian, 5th to 95th percentile"
+    },
+    {
+     "ma": 444.14,
+     "value": 624,
+     "low": 345,
+     "high": 1156,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Hirnantian, 5th to 95th percentile"
+    },
+    {
+     "ma": 440.83,
+     "value": 620,
+     "low": 349,
+     "high": 1069,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aeronian/Rhuddanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 435.76,
+     "value": 631,
+     "low": 370,
+     "high": 1062,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Telychian, 5th to 95th percentile"
+    },
+    {
+     "ma": 431.775,
+     "value": 505,
+     "low": 279,
+     "high": 912,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sheinwoodian, 5th to 95th percentile"
+    },
+    {
+     "ma": 428.68,
+     "value": 524,
+     "low": 288,
+     "high": 903,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Homerian, 5th to 95th percentile"
+    },
+    {
+     "ma": 425.875,
+     "value": 1187,
+     "low": 369,
+     "high": 4613,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Gorstian, 5th to 95th percentile"
+    },
+    {
+     "ma": 423.87,
+     "value": 1245,
+     "low": 398,
+     "high": 4506,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Ludfordian, 5th to 95th percentile"
+    },
+    {
+     "ma": 420.865,
+     "value": 1282,
+     "low": 430,
+     "high": 4031,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Pridoli, 5th to 95th percentile"
+    },
+    {
+     "ma": 414.75,
+     "value": 2018,
+     "low": 606,
+     "high": 3888,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Pragian/Lochkovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 402.4,
+     "value": 2035,
+     "low": 1228,
+     "high": 3434,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Emsian, 5th to 95th percentile"
+    },
+    {
+     "ma": 389.8,
+     "value": 708,
+     "low": 353,
+     "high": 1329,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Eifelian, 5th to 95th percentile"
+    },
+    {
+     "ma": 382.1,
+     "value": 1004,
+     "low": 667,
+     "high": 1575,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Givetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 375.0,
+     "value": 982,
+     "low": 693,
+     "high": 1394,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Frasnian, 5th to 95th percentile"
+    },
+    {
+     "ma": 365.2,
+     "value": 807,
+     "low": 382,
+     "high": 1400,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Famennian, 5th to 95th percentile"
+    },
+    {
+     "ma": 353.015,
+     "value": 396,
+     "low": 193,
+     "high": 781,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tournaisian, 5th to 95th percentile"
+    },
+    {
+     "ma": 338.535,
+     "value": 460,
+     "low": 255,
+     "high": 819,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Visean, 5th to 95th percentile"
+    },
+    {
+     "ma": 326.87,
+     "value": 350,
+     "low": 175,
+     "high": 623,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Serpukhovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 319.275,
+     "value": 326,
+     "low": 245,
+     "high": 435,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bashkirian, 5th to 95th percentile"
+    },
+    {
+     "ma": 311.085,
+     "value": 337,
+     "low": 183,
+     "high": 663,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Moscovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 305.35,
+     "value": 426,
+     "low": 158,
+     "high": 1239,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Kasimovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 301.285,
+     "value": 458,
+     "low": 207,
+     "high": 1149,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Gzhelian, 5th to 95th percentile"
+    },
+    {
+     "ma": 296.205,
+     "value": 517,
+     "low": 82,
+     "high": 1864,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Asselian, 5th to 95th percentile"
+    },
+    {
+     "ma": 292.015,
+     "value": 468,
+     "low": 118,
+     "high": 1540,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sakmarian, 5th to 95th percentile"
+    },
+    {
+     "ma": 286.905,
+     "value": 764,
+     "low": 212,
+     "high": 2543,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Artinskian, 5th to 95th percentile"
+    },
+    {
+     "ma": 278.835,
+     "value": 662,
+     "low": 420,
+     "high": 1246,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Kungurian, 5th to 95th percentile"
+    },
+    {
+     "ma": 271.79,
+     "value": 339,
+     "low": 159,
+     "high": 641,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Roadian, 5th to 95th percentile"
+    },
+    {
+     "ma": 264.38,
+     "value": 473,
+     "low": 228,
+     "high": 831,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Capitanian/Wordian, 5th to 95th percentile"
+    },
+    {
+     "ma": 256.895,
+     "value": 604,
+     "low": 356,
+     "high": 1098,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Wuchiapingian, 5th to 95th percentile"
+    },
+    {
+     "ma": 253.07,
+     "value": 789,
+     "low": 484,
+     "high": 1546,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Changhsingian, 5th to 95th percentile"
+    },
+    {
+     "ma": 250.89,
+     "value": 711,
+     "low": 434,
+     "high": 1685,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Induan, 5th to 95th percentile"
+    },
+    {
+     "ma": 245.67,
+     "value": 655,
+     "low": 155,
+     "high": 2477,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Anisian/Olenekian, 5th to 95th percentile"
+    },
+    {
+     "ma": 239.23,
+     "value": 714,
+     "low": 401,
+     "high": 1375,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Ladinian, 5th to 95th percentile"
+    },
+    {
+     "ma": 232.15,
+     "value": 954,
+     "low": 711,
+     "high": 1292,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Carnian, 5th to 95th percentile"
+    },
+    {
+     "ma": 216.52,
+     "value": 1005,
+     "low": 740,
+     "high": 1445,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Norian, 5th to 95th percentile"
+    },
+    {
+     "ma": 203.55,
+     "value": 1266,
+     "low": 1035,
+     "high": 1550,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Rhaetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 197.13,
+     "value": 1066,
+     "low": 601,
+     "high": 1762,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Sinemurian/Hettangian, 5th to 95th percentile"
+    },
+    {
+     "ma": 188.55,
+     "value": 822,
+     "low": 595,
+     "high": 1134,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Pliensbachian, 5th to 95th percentile"
+    },
+    {
+     "ma": 179.45,
+     "value": 797,
+     "low": 612,
+     "high": 1031,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Toarcian, 5th to 95th percentile"
+    },
+    {
+     "ma": 172.8,
+     "value": 1092,
+     "low": 803,
+     "high": 1470,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aalenian, 5th to 95th percentile"
+    },
+    {
+     "ma": 169.535,
+     "value": 899,
+     "low": 657,
+     "high": 1218,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bajocian, 5th to 95th percentile"
+    },
+    {
+     "ma": 166.73,
+     "value": 936,
+     "low": 633,
+     "high": 1389,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bathonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 163.41,
+     "value": 871,
+     "low": 530,
+     "high": 1606,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Callovian, 5th to 95th percentile"
+    },
+    {
+     "ma": 158.155,
+     "value": 741,
+     "low": 528,
+     "high": 1036,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Oxfordian, 5th to 95th percentile"
+    },
+    {
+     "ma": 152.01,
+     "value": 771,
+     "low": 605,
+     "high": 983,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Kimmeridgian, 5th to 95th percentile"
+    },
+    {
+     "ma": 146.17,
+     "value": 724,
+     "low": 567,
+     "high": 913,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tithonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 140.4,
+     "value": 830,
+     "low": 654,
+     "high": 1036,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Berriasian, 5th to 95th percentile"
+    },
+    {
+     "ma": 135.15,
+     "value": 842,
+     "low": 543,
+     "high": 1168,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Valanginian, 5th to 95th percentile"
+    },
+    {
+     "ma": 129.55,
+     "value": 810,
+     "low": 507,
+     "high": 1150,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Hauterivian, 5th to 95th percentile"
+    },
+    {
+     "ma": 123.95,
+     "value": 752,
+     "low": 569,
+     "high": 965,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Barremian, 5th to 95th percentile"
+    },
+    {
+     "ma": 117.3,
+     "value": 867,
+     "low": 727,
+     "high": 1028,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aptian, 5th to 95th percentile"
+    },
+    {
+     "ma": 106.85,
+     "value": 812,
+     "low": 698,
+     "high": 944,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Albian, 5th to 95th percentile"
+    },
+    {
+     "ma": 97.2,
+     "value": 860,
+     "low": 733,
+     "high": 1004,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Cenomanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 91.645,
+     "value": 754,
+     "low": 588,
+     "high": 978,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Turonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 87.545,
+     "value": 721,
+     "low": 465,
+     "high": 1165,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Coniacian, 5th to 95th percentile"
+    },
+    {
+     "ma": 84.675,
+     "value": 621,
+     "low": 403,
+     "high": 965,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Santonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 77.91,
+     "value": 971,
+     "low": 696,
+     "high": 1492,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Campanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 69.085,
+     "value": 943,
+     "low": 831,
+     "high": 1066,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Maastrichtian, 5th to 95th percentile"
+    },
+    {
+     "ma": 62.62,
+     "value": 810,
+     "low": 559,
+     "high": 1078,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Selandian/Danian, 5th to 95th percentile"
+    },
+    {
+     "ma": 57.62,
+     "value": 958,
+     "low": 812,
+     "high": 1124,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Thanetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 55.85,
+     "value": 1271,
+     "low": 1074,
+     "high": 1530,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "PETM, 5th to 95th percentile"
+    },
+    {
+     "ma": 52.035,
+     "value": 1183,
+     "low": 1052,
+     "high": 1326,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Ypresian, 5th to 95th percentile"
+    },
+    {
+     "ma": 44.55,
+     "value": 1049,
+     "low": 912,
+     "high": 1204,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Lutetian, 5th to 95th percentile"
+    },
+    {
+     "ma": 39.37,
+     "value": 879,
+     "low": 764,
+     "high": 1007,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Bartonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 35.805,
+     "value": 805,
+     "low": 711,
+     "high": 907,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Priabonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 30.595,
+     "value": 621,
+     "low": 552,
+     "high": 696,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Rupelian, 5th to 95th percentile"
+    },
+    {
+     "ma": 25.165,
+     "value": 521,
+     "low": 424,
+     "high": 650,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Chattian, 5th to 95th percentile"
+    },
+    {
+     "ma": 21.745,
+     "value": 585,
+     "low": 499,
+     "high": 679,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Aquitanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 18.22,
+     "value": 593,
+     "low": 520,
+     "high": 680,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Burdigalian, 5th to 95th percentile"
+    },
+    {
+     "ma": 14.905,
+     "value": 778,
+     "low": 665,
+     "high": 910,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Langhian, 5th to 95th percentile"
+    },
+    {
+     "ma": 12.725,
+     "value": 559,
+     "low": 499,
+     "high": 622,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Serravallian, 5th to 95th percentile"
+    },
+    {
+     "ma": 9.44,
+     "value": 420,
+     "low": 383,
+     "high": 459,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Tortonian, 5th to 95th percentile"
+    },
+    {
+     "ma": 6.29,
+     "value": 374,
+     "low": 341,
+     "high": 407,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Messinian, 5th to 95th percentile"
+    },
+    {
+     "ma": 4.465,
+     "value": 295,
+     "low": 243,
+     "high": 359,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Zanclean, 5th to 95th percentile"
+    },
+    {
+     "ma": 3.09,
+     "value": 263,
+     "low": 241,
+     "high": 288,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Piacenzian, 5th to 95th percentile"
+    },
+    {
+     "ma": 2.19,
+     "value": 297,
+     "low": 273,
+     "high": 321,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Gelasian, 5th to 95th percentile"
+    },
+    {
+     "ma": 1.287,
+     "value": 253,
+     "low": 235,
+     "high": 271,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Calabrian, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.6299,
+     "value": 200.8,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "bereiter-2015",
+     "note": "Ice core, glacial"
+    },
+    {
+     "ma": 0.4515,
+     "value": 239,
+     "low": 223,
+     "high": 256,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Chibanian, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.1405,
+     "value": 184.1,
+     "low": 180,
+     "high": 188.2,
+     "confidence": "measured",
+     "source": "bereiter-2015",
+     "note": "Ice core, glacial"
+    },
+    {
+     "ma": 0.1256,
+     "value": 275.6,
+     "low": 274.8,
+     "high": 276.4,
+     "confidence": "measured",
+     "source": "bereiter-2015",
+     "note": "Ice core, warm interglacial"
+    },
+    {
+     "ma": 0.07035,
+     "value": 240,
+     "low": 225,
+     "high": 256,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Upper Pleistocene, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.0209,
+     "value": 187.3,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "bereiter-2015",
+     "note": "Ice core, last glacial maximum"
+    },
+    {
+     "ma": 0.00585,
+     "value": 276,
+     "low": 256,
+     "high": 298,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Holocene, 5th to 95th percentile"
+    },
+    {
+     "ma": 0.0002,
+     "value": 276,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "judd-2024",
+     "note": "Holocene mean carried to just before industry"
+    },
+    {
+     "ma": 0,
+     "value": 425,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "noaa-2026",
+     "note": "Global mean for September 2026, preliminary"
+    }
+   ]
+  },
+  "ice_edge_north": {
+   "label": "Northern ice edge",
+   "unit": "degrees latitude",
+   "meaning": "Northern hemisphere. Absolute latitude in degrees of the lowest latitude ice reached; 90 means none and 0 a frozen globe. It is the farthest reach on one continent, not a ring round the globe. Hemisphere is our reading of the region named in the compilation.",
+   "interpolate": "linear",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "No ice; molten or hot"
+    },
+    {
+     "ma": 2465,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Glacial rocks at 3.5, 2.9 and 2.7 Ga are known but their latitude was not found"
+    },
+    {
+     "ma": 2460,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "gumsley-2017",
+     "note": "First global glaciation, somewhere between 2460 and 2426 Ma"
+    },
+    {
+     "ma": 2426,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "gumsley-2017",
+     "note": "As above; later Huronian ice ages up to about 2240 Ma are not drawn"
+    },
+    {
+     "ma": 2420,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Thaw"
+    },
+    {
+     "ma": 718,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed"
+    },
+    {
+     "ma": 717,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Sturtian snowball, onset 717.5 to 716.3 Ma. Whether the sea froze fully at the equator is argued"
+    },
+    {
+     "ma": 659.3,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Sturtian thaw 659.3 to 658.5 Ma"
+    },
+    {
+     "ma": 658.5,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Thaw"
+    },
+    {
+     "ma": 650,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed"
+    },
+    {
+     "ma": 640,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Marinoan snowball, onset loosely 650 to 639 Ma"
+    },
+    {
+     "ma": 636,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Marinoan thaw 636.0 to 634.7 Ma"
+    },
+    {
+     "ma": 634.7,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Thaw"
+    },
+    {
+     "ma": 596,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No northern ice listed"
+    },
+    {
+     "ma": 300,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Compilation gives southern ice only; van der Meer models a possible northern cap to 68 degrees"
+    },
+    {
+     "ma": 168,
+     "value": 90,
+     "low": 71.5,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation. SCION lists brief ice to 71.5 degrees in the Jurassic and Early Cretaceous; hemisphere not given"
+    },
+    {
+     "ma": 110,
+     "value": 90,
+     "low": 71.5,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation. SCION lists brief ice to 71.5 degrees in the Jurassic and Early Cretaceous; hemisphere not given"
+    },
+    {
+     "ma": 6,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Greenland ice before 5 Ma was not looked up"
+    },
+    {
+     "ma": 5,
+     "value": 60,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Greenland"
+    },
+    {
+     "ma": 3,
+     "value": 60,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Greenland"
+    },
+    {
+     "ma": 2,
+     "value": 50,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Canada"
+    },
+    {
+     "ma": 1,
+     "value": 40,
+     "low": 37,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Midwest of the United States, coldest times. Low: Ohio River, van der Meer"
+    },
+    {
+     "ma": 0.78,
+     "value": 64.3,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.75,
+     "value": 51.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.72,
+     "value": 48.5,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.7,
+     "value": 62.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.63,
+     "value": 44.5,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.57,
+     "value": 65.1,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.5,
+     "value": 62.3,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.43,
+     "value": 42.2,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.4,
+     "value": 67.0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.35,
+     "value": 46.8,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.32,
+     "value": 65.2,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.27,
+     "value": 46.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.24,
+     "value": 61.5,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.22,
+     "value": 56.8,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.205,
+     "value": 64.0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.15,
+     "value": 48.1,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.14,
+     "value": 42.3,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.125,
+     "value": 65.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.11,
+     "value": 57.4,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.09,
+     "value": 57.9,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.08,
+     "value": 60.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.065,
+     "value": 49.8,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.05,
+     "value": 52.8,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.04,
+     "value": 49.2,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.03,
+     "value": 45.0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our scaling: 67 today to 40 at the glacial maximum, in step with sea level"
+    },
+    {
+     "ma": 0.021,
+     "value": 40,
+     "low": 37,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Last glacial maximum, North America"
+    },
+    {
+     "ma": 0.0165,
+     "value": 43,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our estimate during melting"
+    },
+    {
+     "ma": 0.01,
+     "value": 58,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our estimate; remnant ice in Canada"
+    },
+    {
+     "ma": 0.007,
+     "value": 66,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Our estimate; ice sheets nearly gone"
+    },
+    {
+     "ma": 0,
+     "value": 67,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "van-der-meer-2022",
+     "note": "Permanent ice today"
+    }
+   ]
+  },
+  "ice_edge_south": {
+   "label": "Southern ice edge",
+   "unit": "degrees latitude",
+   "meaning": "Southern hemisphere. Absolute latitude in degrees of the lowest latitude ice reached; 90 means none and 0 a frozen globe. It is the farthest reach on one continent, not a ring round the globe. Hemisphere is our reading of the region named in the compilation.",
+   "interpolate": "linear",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "No ice; molten or hot"
+    },
+    {
+     "ma": 2465,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Glacial rocks at 3.5, 2.9 and 2.7 Ga are known but their latitude was not found"
+    },
+    {
+     "ma": 2460,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "gumsley-2017",
+     "note": "First global glaciation, somewhere between 2460 and 2426 Ma"
+    },
+    {
+     "ma": 2426,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "gumsley-2017",
+     "note": "As above; later Huronian ice ages up to about 2240 Ma are not drawn"
+    },
+    {
+     "ma": 2420,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Thaw"
+    },
+    {
+     "ma": 718,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed"
+    },
+    {
+     "ma": 717,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Sturtian snowball, onset 717.5 to 716.3 Ma. Whether the sea froze fully at the equator is argued"
+    },
+    {
+     "ma": 659.3,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Sturtian thaw 659.3 to 658.5 Ma"
+    },
+    {
+     "ma": 658.5,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Thaw"
+    },
+    {
+     "ma": 650,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed"
+    },
+    {
+     "ma": 640,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Marinoan snowball, onset loosely 650 to 639 Ma"
+    },
+    {
+     "ma": 636,
+     "value": 0,
+     "low": 0,
+     "high": null,
+     "confidence": "modelled",
+     "source": "hoffman-2017",
+     "note": "Marinoan thaw 636.0 to 634.7 Ma"
+    },
+    {
+     "ma": 634.7,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Thaw"
+    },
+    {
+     "ma": 596,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation"
+    },
+    {
+     "ma": 593,
+     "value": 37,
+     "low": 30,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Middle Ediacaran ice, onset uncertain; about 40 degrees on one plate model, 30 on another"
+    },
+    {
+     "ma": 579,
+     "value": 37,
+     "low": 30,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "As above. A later ice age at 565 to 550 Ma is too uncertain to draw"
+    },
+    {
+     "ma": 575,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "Thaw date ours"
+    },
+    {
+     "ma": 459,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation"
+    },
+    {
+     "ma": 456,
+     "value": 80,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 454,
+     "value": 70,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 447,
+     "value": 60,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 446,
+     "value": 50,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 444,
+     "value": 40,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 443,
+     "value": 50,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 442,
+     "value": 60,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 441,
+     "value": 70,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 440,
+     "value": 80,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 439,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "guess",
+     "source": null,
+     "note": "End of ice; van der Meer infers small Silurian caps"
+    },
+    {
+     "ma": 366,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation"
+    },
+    {
+     "ma": 361,
+     "value": 80,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 359,
+     "value": 70,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 358,
+     "value": 80,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 357,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation"
+    },
+    {
+     "ma": 339,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation"
+    },
+    {
+     "ma": 338,
+     "value": 85,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 336,
+     "value": 75,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 334,
+     "value": 65,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 332,
+     "value": 55,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 318,
+     "value": 50,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 310,
+     "value": 50,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 299,
+     "value": 40,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 298,
+     "value": 45,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 296,
+     "value": 55,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 294,
+     "value": 65,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 278,
+     "value": 70,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 277,
+     "value": 75,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 260,
+     "value": 80,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Ice was on Gondwana, near the South Pole"
+    },
+    {
+     "ma": 259,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation"
+    },
+    {
+     "ma": 168,
+     "value": 90,
+     "low": 71.5,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation. SCION lists brief ice to 71.5 degrees in the Jurassic and Early Cretaceous"
+    },
+    {
+     "ma": 110,
+     "value": 90,
+     "low": 71.5,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed in the compilation. SCION lists brief ice to 71.5 degrees in the Jurassic and Early Cretaceous"
+    },
+    {
+     "ma": 38,
+     "value": 90,
+     "low": null,
+     "high": 90,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "No ice listed"
+    },
+    {
+     "ma": 35,
+     "value": 80,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctica"
+    },
+    {
+     "ma": 34,
+     "value": 70,
+     "low": 63.4,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctica. Low from the SCION compilation"
+    },
+    {
+     "ma": 27,
+     "value": 60,
+     "low": null,
+     "high": 67.4,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctic Peninsula. High from SCION"
+    },
+    {
+     "ma": 26,
+     "value": 65,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctica"
+    },
+    {
+     "ma": 16,
+     "value": 70,
+     "low": null,
+     "high": 78.7,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctica, warm interval. High from SCION"
+    },
+    {
+     "ma": 14,
+     "value": 65,
+     "low": 63.3,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctica"
+    },
+    {
+     "ma": 6,
+     "value": 60,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "wong-hearing-2026",
+     "note": "Antarctic Peninsula"
+    },
+    {
+     "ma": 1,
+     "value": 64,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Antarctic ice changed less than northern ice"
+    },
+    {
+     "ma": 0.021,
+     "value": 63,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Slightly wider at the glacial maximum; figure is ours"
+    },
+    {
+     "ma": 0,
+     "value": 66.5,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "van-der-meer-2022",
+     "note": "Permanent ice today"
+    }
+   ]
+  },
+  "land_plants": {
+   "label": "Plant cover on land",
+   "unit": "share of land, 0 to 1",
+   "meaning": "Share of land with plants on it. Nobody has measured this in the past. The shape follows the plant weathering effect used in the SCION model, scaled so that today is 0.76. Microbial crusts are not counted. Starts at 475 Ma.",
+   "interpolate": "smooth",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "No plants"
+    },
+    {
+     "ma": 515,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "morris-2018",
+     "note": "Earliest date for land plants by molecular clock; cover unknown"
+    },
+    {
+     "ma": 475,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "mills-2025",
+     "note": "Model effect still zero"
+    },
+    {
+     "ma": 469,
+     "value": 0.02,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "morris-2018",
+     "note": "Source: first spores of land plants; cover is ours"
+    },
+    {
+     "ma": 450,
+     "value": 0.09,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "mills-2025",
+     "note": "0.112 of full effect in the model"
+    },
+    {
+     "ma": 425,
+     "value": 0.11,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "mills-2025",
+     "note": "0.15 of full effect"
+    },
+    {
+     "ma": 400,
+     "value": 0.11,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "mills-2025",
+     "note": "0.15 of full effect"
+    },
+    {
+     "ma": 375,
+     "value": 0.44,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "mills-2025",
+     "note": "0.575 of full effect, forests spreading"
+    },
+    {
+     "ma": 350,
+     "value": 0.75,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": "mills-2025",
+     "note": "Almost full effect"
+    },
+    {
+     "ma": 251.9,
+     "value": 0.4,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Plants set back at the end of the Permian; size unknown"
+    },
+    {
+     "ma": 245,
+     "value": 0.75,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Recovery"
+    },
+    {
+     "ma": 0.05,
+     "value": 0.68,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Glacial"
+    },
+    {
+     "ma": 0.021,
+     "value": 0.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "More ice and desert at the glacial maximum; figure is ours"
+    },
+    {
+     "ma": 0.01,
+     "value": 0.76,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": ""
+    },
+    {
+     "ma": 0,
+     "value": 0.76,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "owid-land",
+     "note": "Land that is neither glacier (10 percent) nor barren (14 percent)"
+    }
+   ]
+  },
+  "day_length": {
+   "label": "Length of the day",
+   "unit": "hours",
+   "meaning": "Length of the solar day. Starts when the Moon forms. Points come from rock rhythms read through a tidal model. The step back near 620 to 500 Ma is scatter between sites, not a real change.",
+   "interpolate": "smooth",
+   "points": [
+    {
+     "ma": 4500,
+     "value": 5,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "About 5 hours just after the Moon formed"
+    },
+    {
+     "ma": 4499.9,
+     "value": 5.8,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
+    },
+    {
+     "ma": 4490,
+     "value": 6.5,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
+    },
+    {
+     "ma": 4350,
+     "value": 7.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
+    },
+    {
+     "ma": 4000,
+     "value": 11.9,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
+    },
+    {
+     "ma": 3200,
+     "value": 15.17,
+     "low": 11.5,
+     "high": 15.82,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Moodies tidal beds. Low from Eulenfeld and Heubeck 2022, who get 0.70 of today and 12.9 hours from the same beds"
+    },
+    {
+     "ma": 2460,
+     "value": 16.98,
+     "low": 16.48,
+     "high": 17.48,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Joffre banded iron"
+    },
+    {
+     "ma": 1400,
+     "value": 18.7,
+     "low": 18.45,
+     "high": 18.95,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Xiamaling"
+    },
+    {
+     "ma": 900,
+     "value": 19.87,
+     "low": 18.88,
+     "high": 20.86,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Cottonwood tidal beds"
+    },
+    {
+     "ma": 620,
+     "value": 22.27,
+     "low": 20.54,
+     "high": 22.5,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Elatina tidal beds, Williams reading; another reading gives 56.04 Earth radii and 20.56 hours"
+    },
+    {
+     "ma": 500,
+     "value": 21.82,
+     "low": 21.66,
+     "high": 21.98,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Luoyixi"
+    },
+    {
+     "ma": 445,
+     "value": 22.53,
+     "low": 22.43,
+     "high": 22.63,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Yangtze"
+    },
+    {
+     "ma": 270,
+     "value": 22.9,
+     "low": 22.79,
+     "high": 23.01,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Lucaogou"
+    },
+    {
+     "ma": 55,
+     "value": 23.8,
+     "low": 23.56,
+     "high": 24.04,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Walvis Ridge"
+    },
+    {
+     "ma": 0,
+     "value": 24,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "farhat-2022",
+     "note": "Today"
+    }
+   ]
+  },
+  "moon_distance": {
+   "label": "Distance to the Moon",
+   "unit": "thousand km",
+   "meaning": "Mean distance to the Moon. Starts when the Moon forms. Same sites as the day length.",
+   "interpolate": "smooth",
+   "points": [
+    {
+     "ma": 4499.9998,
+     "value": 39.5,
+     "low": 24.2,
+     "high": 51.0,
+     "confidence": "modelled",
+     "source": "salmon-2012",
+     "note": "A Moon gathered from a disc, about 200 years after. One made at once in the collision would have been 7 Earth radii away at its nearest"
+    },
+    {
+     "ma": 4499.9,
+     "value": 51.0,
+     "low": 44.6,
+     "high": 57.3,
+     "confidence": "modelled",
+     "source": "korenaga-2023",
+     "note": "When the magma ocean is solid, about 100,000 years after. Turned from Earth radii"
+    },
+    {
+     "ma": 4490,
+     "value": 76.5,
+     "low": 51.0,
+     "high": 254.8,
+     "confidence": "guess",
+     "source": "korenaga-2023",
+     "note": "High: the older model of Zahnle et al. 2015, quoted there, reaches about 40 by now. The value is ours. Turned from Earth radii"
+    },
+    {
+     "ma": 4350,
+     "value": 121.0,
+     "low": 101.9,
+     "high": 140.2,
+     "confidence": "modelled",
+     "source": "nimmo-2024",
+     "note": "Where the Moon must be for tides to remelt it at 4,350 Ma. Turned from Earth radii"
+    },
+    {
+     "ma": 4000,
+     "value": 242.1,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Shape between the points before and after is ours. Turned from Earth radii"
+    },
+    {
+     "ma": 3200,
+     "value": 296.3,
+     "low": 240.9,
+     "high": 305.8,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Moodies tidal beds. Low from Eulenfeld and Heubeck 2022, who get 0.70 of today and 12.9 hours from the same beds"
+    },
+    {
+     "ma": 2460,
+     "value": 320.4,
+     "low": 314.3,
+     "high": 326.6,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Joffre banded iron"
+    },
+    {
+     "ma": 1400,
+     "value": 339.8,
+     "low": 337.1,
+     "high": 342.4,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Xiamaling"
+    },
+    {
+     "ma": 900,
+     "value": 351.2,
+     "low": 342.0,
+     "high": 360.4,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Cottonwood tidal beds"
+    },
+    {
+     "ma": 620,
+     "value": 371.3,
+     "low": 357.2,
+     "high": 373.1,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Elatina tidal beds, Williams reading; another reading gives 56.04 Earth radii and 20.56 hours"
+    },
+    {
+     "ma": 500,
+     "value": 367.8,
+     "low": 366.6,
+     "high": 369.1,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Luoyixi"
+    },
+    {
+     "ma": 445,
+     "value": 373.2,
+     "low": 372.5,
+     "high": 374.0,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Yangtze"
+    },
+    {
+     "ma": 270,
+     "value": 376.0,
+     "low": 375.2,
+     "high": 376.8,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Lucaogou"
+    },
+    {
+     "ma": 55,
+     "value": 382.3,
+     "low": 380.6,
+     "high": 384.0,
+     "confidence": "modelled",
+     "source": "farhat-2022",
+     "note": "Walvis Ridge"
+    },
+    {
+     "ma": 0,
+     "value": 383.6,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "farhat-2022",
+     "note": "Today, long-term mean"
+    }
+   ]
+  },
+  "sun_luminosity": {
+   "label": "Brightness of the Sun",
+   "unit": "fraction of today",
+   "meaning": "Total light of the Sun, from L = 1 / (1 + 0.4 (1 - t / 4570)), with t the age of the Sun in millions of years.",
+   "interpolate": "linear",
+   "points": [
+    {
+     "ma": 4567,
+     "value": 0.714,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981; less good for the first 200 million years"
+    },
+    {
+     "ma": 4250,
+     "value": 0.729,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 4000,
+     "value": 0.741,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 3750,
+     "value": 0.753,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 3500,
+     "value": 0.765,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 3250,
+     "value": 0.779,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 3000,
+     "value": 0.792,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 2750,
+     "value": 0.806,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 2500,
+     "value": 0.82,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 2250,
+     "value": 0.835,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 2000,
+     "value": 0.851,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 1750,
+     "value": 0.867,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 1500,
+     "value": 0.884,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 1250,
+     "value": 0.901,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 1000,
+     "value": 0.92,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 750,
+     "value": 0.938,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 500,
+     "value": 0.958,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 250,
+     "value": 0.979,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    },
+    {
+     "ma": 0,
+     "value": 1.0,
+     "low": null,
+     "high": null,
+     "confidence": "measured",
+     "source": "feulner-2012",
+     "note": "Formula of Gough 1981"
+    }
+   ]
+  }
+ },
+ "events": [
+  {
+   "id": "oldest-hint-of-water",
+   "name": "Oldest hint of water",
+   "begin_ma": 4400,
+   "end_ma": 4400,
+   "what": "Oxygen in old zircons points to liquid water, though other readings exist.",
+   "confidence": "modelled",
+   "source": "pearce-2018"
+  },
+  {
+   "id": "first-cratons",
+   "name": "First cratons",
+   "begin_ma": 4000,
+   "end_ma": 2500,
+   "what": "Thick, stable cores of the continents form.",
+   "confidence": "modelled",
+   "source": "wikipedia-craton"
+  },
+  {
+   "id": "plate-tectonics",
+   "name": "Onset of plate tectonics (disputed)",
+   "begin_ma": 3000,
+   "end_ma": 2500,
+   "what": "Subduction may have become widespread about now; other dates, earlier and later, are defended.",
+   "confidence": "modelled",
+   "source": "dhuime-2018"
+  },
+  {
+   "id": "great-oxidation",
+   "name": "Great Oxidation",
+   "begin_ma": 2460,
+   "end_ma": 2060,
+   "what": "Oxygen builds up in the air for the first time, in fits and starts.",
+   "confidence": "modelled",
+   "source": "gumsley-2017"
+  },
+  {
+   "id": "huronian",
+   "name": "Huronian glaciation",
+   "begin_ma": 2460,
+   "end_ma": 2240,
+   "what": "A run of ice ages, the first of them perhaps global.",
+   "confidence": "modelled",
+   "source": "gumsley-2017"
+  },
+  {
+   "id": "columbia",
+   "name": "Columbia, also called Nuna",
+   "begin_ma": 1820,
+   "end_ma": 1350,
+   "what": "Most continents are joined in one of the first supercontinents; another review gives 1,600 to 1,400 Ma.",
+   "confidence": "modelled",
+   "source": "wikipedia-supercontinent"
+  },
+  {
+   "id": "rodinia",
+   "name": "Rodinia",
+   "begin_ma": 1000,
+   "end_ma": 750,
+   "what": "A supercontinent gathers and then breaks up from about 825 Ma.",
+   "confidence": "modelled",
+   "source": "wikipedia-supercontinent"
+  },
+  {
+   "id": "sturtian",
+   "name": "Sturtian snowball",
+   "begin_ma": 717.5,
+   "end_ma": 658.5,
+   "what": "Ice reaches the tropics and covers most of the globe.",
+   "confidence": "measured",
+   "source": "hoffman-2017"
+  },
+  {
+   "id": "marinoan",
+   "name": "Marinoan snowball",
+   "begin_ma": 649.9,
+   "end_ma": 634.7,
+   "what": "A second, shorter global freeze whose start is poorly dated.",
+   "confidence": "measured",
+   "source": "hoffman-2017"
+  },
+  {
+   "id": "gondwana",
+   "name": "Gondwana",
+   "begin_ma": 550,
+   "end_ma": 175,
+   "what": "The southern continents are joined in one landmass.",
+   "confidence": "modelled",
+   "source": "wikipedia-supercontinent"
+  },
+  {
+   "id": "late-palaeozoic-ice",
+   "name": "Late Palaeozoic ice age",
+   "begin_ma": 338,
+   "end_ma": 260,
+   "what": "Ice sheets grow and shrink on Gondwana.",
+   "confidence": "modelled",
+   "source": "wong-hearing-2026"
+  },
+  {
+   "id": "pangaea-assembly",
+   "name": "Pangaea comes together",
+   "begin_ma": 335,
+   "end_ma": 250,
+   "what": "The continents join into one landmass.",
+   "confidence": "modelled",
+   "source": "wikipedia-pangaea"
+  },
+  {
+   "id": "siberian-traps",
+   "name": "Siberian Traps",
+   "begin_ma": 252.24,
+   "end_ma": 251.38,
+   "what": "Huge floods of lava cover much of Siberia.",
+   "confidence": "measured",
+   "source": "burgess-2015"
+  },
+  {
+   "id": "pangaea-breakup",
+   "name": "Pangaea breaks up",
+   "begin_ma": 230,
+   "end_ma": 55,
+   "what": "Rifts open in stages and the continents drift apart.",
+   "confidence": "modelled",
+   "source": "wikipedia-pangaea"
+  },
+  {
+   "id": "atlantic-opening",
+   "name": "Atlantic opens",
+   "begin_ma": 175,
+   "end_ma": 0,
+   "what": "North America and Africa rift apart; the ocean is still widening.",
+   "confidence": "modelled",
+   "source": "wikipedia-pangaea"
+  },
+  {
+   "id": "gondwana-breakup",
+   "name": "Gondwana breaks up",
+   "begin_ma": 150,
+   "end_ma": 140,
+   "what": "The southern continents begin to separate.",
+   "confidence": "modelled",
+   "source": "wikipedia-pangaea"
+  },
+  {
+   "id": "deccan",
+   "name": "Deccan Traps",
+   "begin_ma": 66.413,
+   "end_ma": 65.422,
+   "what": "Lava floods western India on both sides of the end of the Cretaceous.",
+   "confidence": "measured",
+   "source": "sprain-2019"
+  },
+  {
+   "id": "chicxulub",
+   "name": "Chicxulub impact and end-Cretaceous extinction",
+   "begin_ma": 66.052,
+   "end_ma": 66.052,
+   "what": "An asteroid hits Mexico and about 76 percent of species are lost.",
+   "confidence": "measured",
+   "source": "sprain-2019"
+  },
+  {
+   "id": "india-asia",
+   "name": "India meets Asia",
+   "begin_ma": 60,
+   "end_ma": 35,
+   "what": "India runs into Asia and the Himalaya begin to rise; the start is put at 55 Ma, give or take 5.",
+   "confidence": "modelled",
+   "source": "wu-2023"
+  },
+  {
+   "id": "petm",
+   "name": "Palaeocene-Eocene thermal maximum",
+   "begin_ma": 56,
+   "end_ma": 55.7,
+   "what": "A short, sharp warming; the mean surface reaches about 34 degrees.",
+   "confidence": "modelled",
+   "source": "judd-2024"
+  },
+  {
+   "id": "antarctic-ice",
+   "name": "Antarctic ice sheet",
+   "begin_ma": 35,
+   "end_ma": 0,
+   "what": "Ice spreads over Antarctica at about 34 Ma and stays.",
+   "confidence": "modelled",
+   "source": "wong-hearing-2026"
+  },
+  {
+   "id": "panama",
+   "name": "Isthmus of Panama closes",
+   "begin_ma": 2.8,
+   "end_ma": 2.8,
+   "what": "Land joins the Americas and parts two oceans; some argue for a much older date.",
+   "confidence": "measured",
+   "source": "odea-2016"
+  },
+  {
+   "id": "northern-ice",
+   "name": "Northern ice sheets",
+   "begin_ma": 2.7,
+   "end_ma": 0,
+   "what": "Large ice sheets begin to come and go in the north.",
+   "confidence": "modelled",
+   "source": "batchelor-2019"
+  },
+  {
+   "id": "last-glacial-maximum",
+   "name": "Last glacial maximum",
+   "begin_ma": 0.029,
+   "end_ma": 0.021,
+   "what": "Ice is at its widest and the sea falls about 134 m below today.",
+   "confidence": "modelled",
+   "source": "lambeck-2014"
+  }
+ ],
+ "eras": [
+  {
+   "name": "Hadean",
+   "rank": "eon",
+   "begin_ma": 4567.0,
+   "end_ma": 4031.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Archean",
+   "rank": "eon",
+   "begin_ma": 4031.0,
+   "end_ma": 2500.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Proterozoic",
+   "rank": "eon",
+   "begin_ma": 2500.0,
+   "end_ma": 538.8,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Phanerozoic",
+   "rank": "eon",
+   "begin_ma": 538.8,
+   "end_ma": 0.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Eoarchean",
+   "rank": "era",
+   "begin_ma": 4031.0,
+   "end_ma": 3600.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Paleoarchean",
+   "rank": "era",
+   "begin_ma": 3600.0,
+   "end_ma": 3200.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Mesoarchean",
+   "rank": "era",
+   "begin_ma": 3200.0,
+   "end_ma": 2800.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Neoarchean",
+   "rank": "era",
+   "begin_ma": 2800.0,
+   "end_ma": 2500.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Paleoproterozoic",
+   "rank": "era",
+   "begin_ma": 2500.0,
+   "end_ma": 1600.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Mesoproterozoic",
+   "rank": "era",
+   "begin_ma": 1600.0,
+   "end_ma": 1000.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Neoproterozoic",
+   "rank": "era",
+   "begin_ma": 1000.0,
+   "end_ma": 538.8,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Paleozoic",
+   "rank": "era",
+   "begin_ma": 538.8,
+   "end_ma": 251.902,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Mesozoic",
+   "rank": "era",
+   "begin_ma": 251.902,
+   "end_ma": 66.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Cenozoic",
+   "rank": "era",
+   "begin_ma": 66.0,
+   "end_ma": 0.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Siderian",
+   "rank": "period",
+   "begin_ma": 2500.0,
+   "end_ma": 2300.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Rhyacian",
+   "rank": "period",
+   "begin_ma": 2300.0,
+   "end_ma": 2050.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Orosirian",
+   "rank": "period",
+   "begin_ma": 2050.0,
+   "end_ma": 1800.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Statherian",
+   "rank": "period",
+   "begin_ma": 1800.0,
+   "end_ma": 1600.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Calymmian",
+   "rank": "period",
+   "begin_ma": 1600.0,
+   "end_ma": 1400.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Ectasian",
+   "rank": "period",
+   "begin_ma": 1400.0,
+   "end_ma": 1200.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Stenian",
+   "rank": "period",
+   "begin_ma": 1200.0,
+   "end_ma": 1000.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Tonian",
+   "rank": "period",
+   "begin_ma": 1000.0,
+   "end_ma": 720.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Cryogenian",
+   "rank": "period",
+   "begin_ma": 720.0,
+   "end_ma": 635.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Ediacaran",
+   "rank": "period",
+   "begin_ma": 635.0,
+   "end_ma": 538.8,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Cambrian",
+   "rank": "period",
+   "begin_ma": 538.8,
+   "end_ma": 486.85,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Ordovician",
+   "rank": "period",
+   "begin_ma": 486.85,
+   "end_ma": 443.1,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Silurian",
+   "rank": "period",
+   "begin_ma": 443.1,
+   "end_ma": 419.62,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Devonian",
+   "rank": "period",
+   "begin_ma": 419.62,
+   "end_ma": 358.86,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Carboniferous",
+   "rank": "period",
+   "begin_ma": 358.86,
+   "end_ma": 298.9,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Permian",
+   "rank": "period",
+   "begin_ma": 298.9,
+   "end_ma": 251.902,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Triassic",
+   "rank": "period",
+   "begin_ma": 251.902,
+   "end_ma": 201.4,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Jurassic",
+   "rank": "period",
+   "begin_ma": 201.4,
+   "end_ma": 143.1,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Cretaceous",
+   "rank": "period",
+   "begin_ma": 143.1,
+   "end_ma": 66.0,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Paleogene",
+   "rank": "period",
+   "begin_ma": 66.0,
+   "end_ma": 23.04,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Neogene",
+   "rank": "period",
+   "begin_ma": 23.04,
+   "end_ma": 2.58,
+   "source": "ics-2026"
+  },
+  {
+   "name": "Quaternary",
+   "rank": "period",
+   "begin_ma": 2.58,
+   "end_ma": 0.0,
+   "source": "ics-2026"
+  }
+ ]
+}

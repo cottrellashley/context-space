@@ -1,0 +1,1 @@
+function e(e,t,...n){let r=document.createElementNS(`http://www.w3.org/2000/svg`,e);for(let e in t)r.setAttribute(e,String(t[e]));return r.append(...n),r}export{e as t};

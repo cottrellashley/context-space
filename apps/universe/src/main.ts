@@ -1,0 +1,1568 @@
+import '@hkp/look/tokens.css';
+import '@hkp/look/faces.css';
+import '@hkp/minimap/style.css';
+import '@hkp/pages/style.css';
+import './style.css';
+import { type Plates, platesFrom } from '@hkp/assets/solid';
+import { clamp, mix } from '@hkp/engine';
+import tokens from '@hkp/look/tokens.json';
+import { MiniMap } from '@hkp/minimap';
+import { SidePage } from '@hkp/pages';
+import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
+import { assets, HOME } from './assets.ts';
+import { moments, moonFar, spans } from './data.ts';
+import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
+import { back, Eye, facing, smooth } from './eye.ts';
+import { Chip } from './gl.ts';
+import { guests, type View, type World } from './guest.ts';
+import { type Name, Names } from './names.ts';
+import { nations } from './nations.ts';
+import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
+import {
+  AU,
+  HEAVY,
+  HOLE,
+  local,
+  neighbours,
+  ofSun,
+  PAIR,
+  PLANETS,
+  type PlaceId,
+  places,
+  planetAt,
+  type Whereabouts,
+} from './places.ts';
+import { placed, plainPage, recorded } from './plain.ts';
+import { BALL, SKY } from './shaders.ts';
+import { Sky } from './sky.ts';
+import {
+  apart,
+  cast,
+  cloud,
+  colour,
+  flow,
+  haze,
+  isStar,
+  kelvin,
+  lives,
+  magnet,
+  mateWide,
+  over,
+  ring,
+  type StarId,
+  SUN,
+  spansOf,
+  stand,
+  torn,
+  weight,
+  wide,
+} from './stars.ts';
+import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
+import { telling } from './tellings.ts';
+import { type Asset, fits, type Lens, Universe } from './universe.ts';
+import { storySpans } from './worlds.ts';
+
+const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
+const root = document.documentElement;
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const canvas = $<HTMLCanvasElement>('#sky');
+const BANG = 13.787e9;
+
+// ------------------------------------------------------------------------------------------------------------- the page
+let W = 1;
+let H = 1;
+let phone = false;
+let focal = 1;
+let mid: readonly [number, number] = [0, 0];
+let sharp = Math.min(devicePixelRatio || 1, 2);
+const resize = (): void => {
+  [W, H] = [innerWidth, innerHeight];
+  phone = W < 721;
+  const { right, bottom } = is.room;
+  focal = Math.min(1.25 * (W - right), 1.02 * (H - (phone ? bottom : 0))) * (phone ? 1.12 : 1);
+  // on a narrow desk the thing that is held makes room for the map
+  const aside = clamp((1400 - W + right * 0.6) * 0.3, 0, 110) * (1 - right / W);
+  mid = [
+    (W - right) / 2 + (phone ? 0 : aside),
+    (H - bottom) * (phone ? mix(0.43, 0.6, clamp(bottom / (H * 0.5))) : 0.485),
+  ];
+};
+addEventListener('resize', resize);
+
+const hex = (s: string): Vec =>
+  [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16) / 255) as unknown as Vec;
+let dark = false;
+let inks: Record<string, Vec> = {};
+let words: Record<'ink' | 'paper' | 'muted' | 'hi', string> = { ink: '', paper: '', muted: '', hi: '' };
+function wear(): void {
+  dark = root.dataset.surface === 'board';
+  const t = tokens[dark ? 'board' : 'paper'];
+  words = { ink: t.ink, paper: t.paper, muted: t['ink-2'], hi: t.hi };
+  inks = {
+    paper: hex(t.paper),
+    ink: hex(t.ink),
+    hi: hex(t.hi),
+    sea: hex(t['th-sea']),
+    life: hex(t['th-life']),
+    ochre: hex(t['th-ochre']),
+    matter: hex(t['th-matter']),
+    warm: hex(t['th-warm']),
+    mind: hex(t['th-mind']),
+    maths: hex(t['th-maths']),
+    ice: hex(dark ? '#dfe7e6' : '#ffffff'),
+    deep: hex(dark ? '#8e3517' : '#b84e24'),
+    hot: hex(dark ? '#e2743a' : '#e8833c'),
+    core: hex(dark ? '#ffd990' : '#ffd878'),
+  };
+}
+const kept = localStorage.getItem('ts.surface.v1');
+root.dataset.surface = kept ? kept : matchMedia('(prefers-color-scheme: dark)').matches ? 'board' : 'paper';
+new MutationObserver(wear).observe(root, { attributeFilter: ['data-surface'] });
+wear();
+$('#side').addEventListener('click', () => {
+  root.dataset.surface = dark ? 'paper' : 'board';
+  localStorage.setItem('ts.surface.v1', root.dataset.surface);
+});
+
+// ------------------------------------------------------------------------------------------------ the state of the world
+/** All the land is one, and about to break. */
+const START = 2.35e8;
+/** This very moment, for what can be worked out to the minute. */
+const present = (): number => {
+  const d = new Date();
+  const y = d.getUTCFullYear();
+  return 2026 - y - (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
+};
+/** Years before 2026. Everything that can be seen follows from this, from where the eye is, and from the lens. */
+const eye = new Eye();
+const is = new Universe(eye, assets, START);
+resize();
+let sec = 0;
+/** When the reader last moved the view by hand. */
+let moved = -99;
+/** A journey through time that goes with a journey through space. */
+let sweep: { from: number; to: number } | undefined;
+
+/** Something that goes round. When its years fly past too fast to be seen it goes as fast as can still be watched. */
+class Turning {
+  shown: number;
+  #last: number;
+  constructor(readonly years: number) {
+    this.shown = this.#last = this.#true();
+  }
+  #true(): number {
+    return (26 - is.ago) / this.years;
+  }
+  step(dt: number, most: number): void {
+    const now = this.#true();
+    const d = now - this.#last;
+    this.#last = now;
+    this.shown += clamp(d, -most * dt, most * dt);
+    // and when they slow down again it comes round to where it really is
+    if (Math.abs(d) <= most * dt) {
+      const off = now - this.shown;
+      this.shown += (off - Math.round(off)) * (1 - Math.exp(-dt * 1.5));
+    }
+  }
+}
+const galaxyTurn = new Turning(2.25e8);
+const planetTurn = PLANETS.map((p) => new Turning(p[5]));
+const moonTurn = new Turning(27.3217 / 365.25);
+const pairTurn = new Turning(PAIR.years);
+let gasTime = 0;
+let where: Whereabouts;
+function place(): void {
+  const sun = ofSun(-galaxyTurn.shown * Math.PI * 2 + 0.5);
+  const E = places.sun.frame;
+  const m = moonTurn.shown * Math.PI * 2;
+  where = {
+    universe: [0, 0, 0],
+    galaxy: [0, 0, 0],
+    'sagittarius-a': [0, 0, 0],
+    'solar-system': [0, 0, 0],
+    ...neighbours(sun),
+    sun,
+    venus: turned(E, planetAt(1, planetTurn[1]!.shown, 1 / weight(is.ago))),
+    mars: turned(E, planetAt(3, planetTurn[3]!.shown, 1 / weight(is.ago))),
+    earth: turned(E, planetAt(2, planetTurn[2]!.shown, 1 / weight(is.ago))),
+    moon: turned(E, [Math.cos(m) * moonAway(), 0.09 * Math.sin(m) * moonAway(), -Math.sin(m) * moonAway()]),
+  };
+}
+const moonAway = (): number => {
+  const d = moonFar(clamp(is.ago, 0, 4.4999e9));
+  return d < 1e4 ? d * 6.371e6 : d < 2e6 ? d * 1000 : d;
+};
+
+// ------------------------------------------------------------------------------------------- how far off to stand, and when
+/** When the Earth and a smaller world met, and the Moon was made of what flew up. */
+const MEET = 4.4998e9;
+/** What is held to the Sun: all of it was one cloud once. */
+const isHome = (id: PlaceId): boolean => HOME.includes(id);
+/**
+ * How far off the eye should be to see something happen. Before a thing exists that is the smallest thing that it was
+ * part of: for the Earth it is the ring of dust, then the cloud, then the galaxy, and in the beginning everything.
+ */
+function standing(id: PlaceId, t: number): number {
+  const steps: [far: number, from: number, to: number][] = [];
+  let first = places[id].arrive;
+  if (id !== 'universe' && id !== 'sagittarius-a') {
+    first = places.universe.arrive;
+    steps.push([places.galaxy.arrive, 1.366e10, 1.34e10]);
+  }
+  if (isHome(id)) {
+    steps.push([7e15, 4.65e9, 4.6e9], [9e12, 4.5686e9, 4.5672e9]);
+    if (id === 'sun') steps.push([stand('sun', t), 4.5669e9, 4.5655e9]);
+    else if (id === 'solar-system') steps.push([1.5e12, -7.4e9, -7.58e9]);
+    else if (id === 'earth')
+      steps.push([2.8e7, 4.545e9, 4.505e9], [places.earth.arrive, MEET - 6e5, MEET - 6e6]);
+    else if (id === 'moon') steps.push([places.moon.arrive, 4.499e9, 4.49e9]);
+    else steps.push([places[id].arrive, 4.558e9, 4.546e9]);
+  } else if (isStar(id)) {
+    const { born } = lives[id];
+    steps.push([stand(id, t), born * 1.02, born * 1.001]);
+  } else if (id === 'exoplanet') steps.push([places.exoplanet.arrive, 7.75e9, 7.62e9]);
+  let far = Math.log(first);
+  for (const [to, a, b] of steps) far = mix(far, Math.log(to), smooth(a, b, t));
+  return Math.exp(far);
+}
+const thereIs = (id: PlaceId, t: number): boolean =>
+  id === 'earth'
+    ? t < 4.5e9
+    : id === 'moon'
+      ? t < 4.49e9
+      : id === 'sun'
+        ? t < 4.5655e9
+        : id === 'venus' || id === 'mars'
+          ? t < 4.55e9
+          : id === 'exoplanet'
+            ? t < 7.6e9
+            : !isStar(id) || t < lives[id].born;
+function closest(id: PlaceId, t: number): number {
+  if (!thereIs(id, t)) return standing(id, t) * 0.2;
+  // the coasts of deep time are only known roughly
+  if (id === 'earth') return t > 1.2e5 ? 2.2e6 : 0;
+  return isStar(id) ? wide(id, t) * 1.35 : 0;
+}
+
+// ------------------------------------------------------------------------------------------------- the clock and the view
+const universeSpans = spans(moments.universe, 6, 6e6);
+const galaxySpans = spans(moments.galaxy, 16, 4e7);
+const sunSpans = spans(moments.sun, 6, 4e4);
+/** Only what can be seen to happen slows time down: the melted Earth, the first sea and the great ice ages. */
+const SEEN = ['magma-ocean', 'first-crust', 'huronian', 'sturtian', 'marinoan', 'northern-ice'];
+const earthSpans = spans(
+  moments.earth.filter((m) => SEEN.includes(m.id)),
+  6,
+  1e5,
+);
+const people: readonly Span[] = [
+  { from: PEOPLE, to: 6500, speed: 330 },
+  { from: 6500, to: FIRST_STATE, speed: 130 },
+];
+/** The middle of the view of the Earth, in degrees, and how much of the Earth is in it. */
+function under(): { lon: number; lat: number; wide: number } {
+  const b = turned(back(places.earth.frame), [eye.view[6], eye.view[7], eye.view[8]]);
+  const reach = Math.acos(clamp(places.earth.radius / (places.earth.radius + eye.high), 0, 1));
+  const seen = Math.min(reach, (eye.high / places.earth.radius) * (Math.min(W, H) / focal) * 0.6);
+  return {
+    lon: (Math.atan2(-b[2], b[0]) * 180) / Math.PI,
+    lat: (Math.asin(clamp(b[1], -1, 1)) * 180) / Math.PI,
+    wide: Math.max(2, (seen * 180) / Math.PI),
+  };
+}
+const sunLife = spansOf('sun');
+const starSpans = {
+  supergiant: spansOf('supergiant'),
+  'red-dwarf': spansOf('red-dwarf'),
+  'neutron-star': spansOf('neutron-star'),
+  'black-hole': spansOf('black-hole'),
+};
+/** Round today, where it is known where everything is, time goes slowly enough to see it go round a few times. */
+const goingRound = (suns: number, high: number): Span => {
+  const speed = round(suns, high);
+  return { from: speed * 15, to: -speed * 15, speed };
+};
+/** Mars had most of its history early on. */
+const worldSpans = {
+  moon: storySpans('moon'),
+  mars: storySpans('mars'),
+  venus: storySpans('venus'),
+  exoplanet: storySpans('exoplanet'),
+};
+/** What happened lately on something slows time down there. The dates come from the things themselves. */
+const lately = (id: PlaceId): Span[] => {
+  const dates = assets.flatMap((a) => (a.on === id ? a.seen.map((f) => f.when?.[0] ?? 0) : []));
+  const first = Math.max(0, ...dates.filter((d) => d < 1e4));
+  return first ? [{ from: first * 1.15, to: 0, speed: first / 14, ease: 1.8, after: 0.75 }] : [];
+};
+/** From as far as the whole galaxy one star is nothing, so its beginning has to be waited for by name. */
+const birth = (id: StarId): Span => {
+  const { born } = lives[id];
+  return { from: born * 1.02, to: born, speed: born * 0.008 };
+};
+interface Pace {
+  readonly speed: (ago: number) => number;
+  readonly edges: readonly number[];
+}
+/**
+ * The speed of time at every moment, for the view as it is now. It has three parts: how close the eye is says which
+ * thing fills the view, that thing says how fast it changes at that moment, and the lens says which of its changes
+ * count. Nothing here is set by hand for one zoom.
+ */
+function pace(): Pace {
+  const h = eye.high;
+  const at = eye.place.id;
+  const home = isHome(at);
+  const parts: { share: number; idle: number | ((ago: number) => number); spans: readonly Span[] }[] = [
+    { share: 1, idle: 3e8, spans: universeSpans },
+    {
+      share: smooth(23, 21.6, Math.log10(h)),
+      idle: 2.8e8,
+      spans: isStar(at) && at !== 'sun' ? [...galaxySpans, birth(at)] : galaxySpans,
+    },
+  ];
+  if (home) {
+    parts.push({
+      share: smooth(17.6, 15.4, Math.log10(h)),
+      idle: 3e8,
+      // close to the Sun its own life is what counts, and further off it is the planets going round
+      spans: [...sunSpans, ...sunLife, ...(h > 2.5e11 ? [goingRound(1, h)] : [])],
+    });
+  }
+  if (isStar(at) && at !== 'sun')
+    parts.push({
+      share: smooth(20, 18.5, Math.log10(h)),
+      idle: (lives[at].born - lives[at].last) / 12,
+      spans: starSpans[at],
+    });
+  if (at === 'sagittarius-a')
+    parts.push({
+      share: smooth(18.6, 16.8, Math.log10(h)),
+      idle: 3e8,
+      spans: [{ from: 3000, to: -3000, speed: round(HEAVY, h) }],
+    });
+  if (at === 'earth') {
+    // fast enough that a plate, which goes five centimetres in a year, can be seen to go across the page
+    const drift = clamp(((h / focal) * 42) / 0.05, 1e5, 1.9e7);
+    const share = smooth(9.6, 8.5, Math.log10(h));
+    const u = under();
+    const mine =
+      is.lens === 'land'
+        ? earthSpans
+        : is.lens === 'nations'
+          ? nationsPace([u.lon, u.lat], u.wide)
+          : [...earthSpans, ...people, ...nationsPace([u.lon, u.lat], u.wide)];
+    const own = is.lens === 'land' ? [] : guests.flatMap((g) => g.spans?.(view()) ?? []);
+    // where the land lay before two billion years ago is not known, so there is less to watch
+    parts.push({ share, idle: (t) => drift * (1 + 5 * smooth(1.1e9, 2.2e9, t)), spans: [...mine, ...own] });
+  }
+  if (at === 'mars' || at === 'venus' || at === 'exoplanet' || at === 'moon')
+    parts.push({
+      share: smooth(9.6, 8.5, Math.log10(h)),
+      idle: 2.4e8,
+      spans: [...worldSpans[at], ...lately(at)],
+    });
+  return {
+    speed: (t) => {
+      const wishes: Wish[] = [];
+      for (const p of parts)
+        if (p.share > 0.001)
+          wishes.push({
+            share: p.share,
+            speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
+          });
+      return together(wishes);
+    },
+    edges: parts.filter((p) => p.share > 0.05).flatMap((p) => p.spans.flatMap((s) => [s.from, s.to])),
+  };
+}
+/** What the guests are told. */
+function view(dt = 0): View {
+  const u = under();
+  const e = turned(back(places.earth.frame), eye.from('earth', where));
+  const R = places.earth.radius;
+  return {
+    place: eye.place.id,
+    ago: is.ago,
+    year: 2026 - is.ago,
+    high: eye.high,
+    across: (eye.high * W) / focal,
+    lon: u.lon,
+    lat: u.lat,
+    lens: is.lens,
+    running: is.running,
+    dt,
+    sec,
+    phone,
+    dark,
+    width: W,
+    height: H,
+    idle: sec - moved,
+    put: (lon, lat) => {
+      const p = local(lon, lat);
+      if (dot(p, e) < R * 1.0002) return undefined;
+      const v = turned(eye.view, turned(places.earth.frame, add(times(p, R), e, -1)));
+      if (v[2] >= 0) return undefined;
+      const [x, y] = page(v);
+      return { x, y };
+    },
+  };
+}
+const world: World = {
+  go: ({ lon, lat, across, year, run }) => {
+    const D = Math.PI / 180;
+    go_('earth', {
+      high: (across * focal) / W,
+      view: facing(places.earth, lon * D, lat * D),
+      ...(year !== undefined && { ago: 2026 - year }),
+      ...(run !== undefined && { run }),
+    });
+  },
+  run: (on) => {
+    is.running = on;
+  },
+  hold: ({ lon, lat, across }, dt) => {
+    if (points.size || eye.trip || eye.place.id !== 'earth') return;
+    const D = Math.PI / 180;
+    eye.lean(facing(places.earth, lon * D, lat * D), (across * focal) / W, 1 - Math.exp(-dt * 2.4));
+  },
+  chose: (id) => side.turn(id),
+  get view() {
+    return view();
+  },
+};
+let said: { readonly name: string; readonly say: string } | undefined;
+let now: Pace;
+const line = new Line();
+let ruled = '';
+/** The future is only there for what can be worked out: things that go round. */
+const youngest = (): number => {
+  const { id } = eye.place;
+  if (id === 'sagittarius-a') return eye.high < 1e18 ? -3000 : 0;
+  if (eye.high > 1e18) return 0;
+  if (id === 'solar-system') return lives.sun.last;
+  return isStar(id) ? lives[id].last : 0;
+};
+function rule(): void {
+  const u = eye.place.id === 'earth' ? under() : { lon: 0, lat: 0 };
+  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${is.lens} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${guests.map((g) => g.mood ?? '').join()}`;
+  if (key === ruled) return;
+  ruled = key;
+  now = pace();
+  line.set(now.speed, [...new Set(now.edges)], youngest(), BANG);
+}
+
+// ------------------------------------------------------------------------------------------------------------ the drawing
+const chip = new Chip(canvas);
+const skySheet = chip.program(SKY);
+const ball = chip.program(BALL);
+const sky = new Sky(chip, phone);
+const earth = new Earth(chip);
+const names = new Names($<HTMLCanvasElement>('#labels'));
+const tape = new Tape($<HTMLCanvasElement>('#tape'));
+canvas.addEventListener('webglcontextlost', () => location.reload());
+
+interface Body {
+  readonly id: string;
+  readonly name: string;
+  readonly at: Vec;
+  readonly r: number;
+  readonly kind: number;
+  readonly wash: Vec;
+  readonly there: number;
+}
+let shown: Name[] = [];
+let light: Vec = [0, 0, 1];
+const page = (v: Vec): [number, number] => [mid[0] + (v[0] * focal) / -v[2], mid[1] - (v[1] * focal) / -v[2]];
+
+const PLAIN = { young: 0, blue: 0, red: 0, coarse: 0 };
+const DOT = {
+  ...{ kind: 1, near: 0, c0: [0, 0, 1], body: STILL, fade: 1, young: 0, blue: 0, red: 0, coarse: 0 },
+  ...{ heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 },
+};
+const OTHERS = ['supergiant', 'red-dwarf', 'neutron-star', 'black-hole'] as const;
+/** From how near and how far each of them can be told from the rest. */
+const SIGHT = {
+  'black-hole': [5e18, 8e20],
+  supergiant: [4e17, 4e20],
+  'red-dwarf': [3e15, 6e18],
+  'neutron-star': [5e18, 8e20],
+} as const;
+const face = (id: StarId): Record<'young' | 'blue' | 'red' | 'coarse', number> => ({
+  ...colour(kelvin(id, is.ago)),
+  young: id === 'sun' ? smooth(4.53e9, 4.566e9, is.ago) : 0,
+  coarse: smooth(15, 120, wide(id, is.ago) / SUN),
+});
+/** How wide the Sun has been so far: what it has taken in does not come back. */
+const widest = (t: number): number => (t < -7.59e9 ? 256 * SUN : wide('sun', t));
+/** Two stars that go round each other, one of which has become a black hole. The hole is the middle of the place. */
+function pair(look: Parameters<Sky['shine']>[0], off: Vec, there: number): void {
+  if (there < 0.02) return;
+  const V = eye.view;
+  const frame = after(V, places['black-hole'].frame);
+  const f = turned(back(places['black-hole'].frame), off);
+  const gap = apart(is.ago);
+  const round_ = after(frame, aboutY(-pairTurn.shown * Math.PI * 2));
+  const g = turned(aboutY(pairTurn.shown * Math.PI * 2), f);
+  const hole = turned(V, times(off, -1));
+  const mate = add(hole, turned(round_, [gap, 0, 0]));
+  const big = mateWide(is.ago);
+  const gone = over('black-hole', is.ago);
+  const r = gone ? 0 : wide('black-hole', is.ago);
+  const disc = (at: Vec, R: number, look_: object): void => {
+    const far = Math.hypot(...at);
+    if (at[2] >= -R || far < R) return;
+    chip.square(ball, {
+      ...DOT,
+      ...look_,
+      mid: [...page(at), Math.max(2.4, (focal * R) / Math.sqrt(far * far - R * R))],
+      body: after(frame, aboutY(sec * 0.05)),
+      wash: inks.warm!,
+      fade: there,
+    });
+  };
+  const draws: [number, () => void][] = [];
+  if (big) draws.push([mate[2], () => disc(mate, big, colour(31000))]);
+  if (!gone) draws.push([hole[2], () => disc(hole, r, face('black-hole'))]);
+  const run = flow(is.ago);
+  const way = run < 0 ? -1 : 1;
+  if (run)
+    draws.push([
+      hole[2] + 1e-6 * Math.abs(hole[2]),
+      () =>
+        sky.strokes(
+          torn(sec, way, way > 0 ? 1 - (big / gap) * 0.96 : (r / gap) * 0.96),
+          round_,
+          g,
+          gap,
+          Math.abs(run) * there * smooth(3e8, 6e9, look.high) * smooth(3e13, 3e12, look.high),
+          { most: 60 },
+        ),
+    ]);
+  draws.sort((a, b) => a[0] - b[0]);
+  for (const [, draw_] of draws) draw_();
+  if (gone && look.high < 1e10) {
+    const lamp0 = chip.same.lamp;
+    chip.same = { ...chip.same, lamp: [0, 0, 1] };
+    const way_ = add(mate, hole, -1);
+    sky.heart(
+      look,
+      { mid: page(hole), off, back: back(V) },
+      gasTime,
+      smooth(5e4, 4.99e4, is.ago),
+      dark ? 0.8 : 0.5,
+      {
+        id: 'black-hole',
+        heavy: PAIR.heavy,
+        gas: Math.max(0, run),
+        ...(big && { mate: [unit(way_), Math.sqrt(1 - (big / gap) ** 2)] as const }),
+      },
+    );
+    chip.same = { ...chip.same, lamp: lamp0! };
+  }
+}
+/** One star, whatever it is at this moment, and everything that belongs to it. */
+function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
+  const V = eye.view;
+  const L = lives[id];
+  const v = turned(V, times(off, -1));
+  const far = Math.hypot(...v);
+  const r = wide(id, is.ago);
+  const there = id === 'sun' ? smooth(4.5679e9, 4.5673e9, is.ago) : smooth(L.born * 1.002, L.born, is.ago);
+  const out = cast(id, is.ago);
+  const since = L.end.at - is.ago;
+  const frame = after(V, places[id].frame);
+  const f = turned(back(places[id].frame), off);
+  if (id !== 'sun') {
+    // the gas that it is made from falls together
+    const u = smooth(L.born * 1.02, L.born, is.ago);
+    if (u > 0 && u < 1)
+      sky.strokes(
+        cloud(u, 0.9),
+        frame,
+        f,
+        Math.exp(mix(Math.log(4e20), Math.log(r * 1.5), u)),
+        smooth(1, 0.8, u) * smooth(0, 0.3, u),
+      );
+  }
+  if (id === 'black-hole') {
+    pair(look, off, there);
+    return;
+  }
+  const neutron = over(id, is.ago) && L.end.left === 'neutron star';
+  if (out) {
+    const fresh = clamp(1 - Math.log10(Math.max(1, since / L.end.first)) / 4.5);
+    const keep = haze(id, is.ago);
+    sky.strokes(cloud(fresh, 1), frame, f, out, keep * smooth(3e8, 3e11, look.high), {
+      least: 1.2,
+      most: 60,
+    });
+  }
+  if (there < 0.02) return;
+  const px = (R: number): number => (focal * R) / Math.sqrt(Math.max(far * far - R * R, far * far * 0.02));
+  if (neutron) {
+    // for some weeks the cloud itself shines like a star
+    const blaze = smooth(L.end.first * 1.6, L.end.first * 0.25, since);
+    if (blaze > 0.01) {
+      const R = Math.min(out * 0.9, 2.2e13);
+      sky.shine(look, V, off, R, sec, blaze, 2.4);
+      if (v[2] < 0)
+        chip.square(ball, {
+          ...DOT,
+          mid: [...page(v), Math.max(3, px(R))],
+          wash: inks.warm!,
+          fade: blaze,
+          young: -0.9,
+        });
+    }
+    // after ten million years it turns too slowly to send out anything
+    const near = smooth(3e10, 2e8, look.high) * (1 - blaze) * smooth(-1.1e7, -9e6, is.ago);
+    const turn = sec * 1.5;
+    const [behind, before] = near > 0.01 ? magnet(turn, f, sec) : [undefined, undefined];
+    if (behind) sky.strokes(behind, frame, f, r, near * 0.9, { most: 400 });
+    if (v[2] < 0)
+      chip.square(ball, {
+        ...DOT,
+        mid: [...page(v), Math.max(2.4, px(r))],
+        body: after(frame, aboutY(turn)),
+        wash: inks.warm!,
+        blue: 1,
+        fade: 1 - blaze,
+      });
+    if (before) sky.strokes(before, frame, f, r, near, { most: 400 });
+    return;
+  }
+  sky.shine(look, V, off, r, sec, there * smooth(3e15, 3e14, look.high));
+  if (id !== 'sun' && v[2] < 0)
+    chip.square(ball, {
+      ...DOT,
+      ...face(id),
+      mid: [...page(v), Math.max(2.6, px(r))],
+      body: after(frame, aboutY(sec * 0.05)),
+      wash: inks.warm!,
+      fade: there,
+    });
+}
+
+/** A name beside a thing, unless the thing is behind the reader or so large that it needs none. */
+function nameAt(
+  key: string,
+  text: string,
+  v: Vec,
+  r: number,
+  rank: number,
+  to?: (() => void) | '',
+): Name | undefined {
+  if (v[2] >= 0) return undefined;
+  const [x, y] = page(v);
+  const px = (r * focal) / -v[2];
+  if (px > 70) return undefined;
+  const size = phone ? 14 : 16;
+  // beside the edge of the page it stands on the other side
+  const left = x + px * 0.75 + 9 + text.length * size * 0.66 > W - 6;
+  const dx = (px * 0.75 + 9) * (left ? -1 : 1);
+  const align = left ? 'right' : 'left';
+  return { key, text, x: x + dx, y: y - px * 0.75 - 8, size, rank, align, to: to || undefined };
+}
+/** The name of something on the ground, with a small ring where it is, when that side is turned to the reader. */
+function onGround(a: Asset, off: Vec): Name | undefined {
+  const p = places[a.on!];
+  const e = turned(back(p.frame), off);
+  const l = local(a.lon!, a.lat!);
+  if (dot(l, e) < p.radius * 1.12 && dot(l, unit(e)) < 0.35) return undefined;
+  const v = turned(eye.view, turned(p.frame, add(times(l, p.radius), e, -1)));
+  const n = nameAt(a.id, a.name, v, 0, is.picked === a ? 99 : a.rank, () => chosen(a.id));
+  return n && { ...n, ring: page(v) };
+}
+/** TRAPPIST-1 e, and the small red star that it always shows the same side to. */
+function far_(off: Vec): void {
+  const V = eye.view;
+  const F = places.exoplanet.frame;
+  const born = smooth(7.62e9, 7.55e9, is.ago);
+  if (born < 0.02) return;
+  const v = turned(V, times(off, -1));
+  const s = add(v, turned(V, turned(F, [4.376e9, 0, 0])));
+  const balls = [
+    { v: s, r: 8.29e7, kind: 1, least: 2.6 },
+    { v, r: places.exoplanet.radius, kind: 7, least: 1.7 },
+  ].sort((a, b) => a.v[2] - b.v[2]);
+  for (const b of balls) {
+    if (b.v[2] >= 0) continue;
+    const far = Math.hypot(...b.v);
+    const lamp: Vec = b.kind === 1 ? [0, 0, 1] : unit(add(unit(add(s, v, -1)), [-0.3, 0.35, 0.75], 0.8));
+    chip.same = { ...chip.same, lamp };
+    chip.square(ball, {
+      ...DOT,
+      kind: b.kind,
+      mid: [...page(b.v), Math.max(b.least, (focal * b.r) / Math.sqrt(Math.max(1, far * far - b.r * b.r)))],
+      body: after(V, F),
+      wash: b.kind === 1 ? inks.warm! : inks.sea!,
+      red: b.kind === 1 ? 1 : 0,
+      fade: born,
+    });
+  }
+  chip.same = { ...chip.same, lamp: [0, 0, 1] };
+}
+
+function draw(dt: number): void {
+  const V = eye.view;
+  const h = eye.high;
+  const L: [number, number, number, number] = [
+    (2 * focal) / W,
+    (2 * focal) / H,
+    (mid[0] / W) * 2 - 1,
+    1 - (mid[1] / H) * 2,
+  ];
+  const from = (id: PlaceId): Vec => eye.from(id, where);
+  const inView = (id: PlaceId): Vec => turned(V, times(from(id), -1));
+  const fromSun = from('sun');
+  const look = { view: V, focal, ago: is.ago, high: h };
+  const at = eye.place.id;
+  const home = isHome(at);
+  chip.same = {
+    ...inks,
+    lens: L,
+    page: [W, H],
+    dpr: sharp,
+    sec,
+    dark: dark ? 1 : 0,
+    lamp: [0, 0, 1],
+    age: is.ago / 1e9,
+  };
+  chip.begin(W, H, sharp);
+  const inside = smooth(20.2, 18.6, Math.log10(h)) * smooth(1.35e10, 1.25e10, is.ago);
+  const inv = back(V);
+  chip.sheet(skySheet, { back: inv, fade: inside * (dark ? 0.8 : 0.5) });
+  const fromGalaxy = from('galaxy');
+  sky.web(look, fromGalaxy);
+  const spun = after(V, aboutY(-galaxyTurn.shown * Math.PI * 2));
+  const local_ = turned(aboutY(galaxyTurn.shown * Math.PI * 2), fromGalaxy);
+  sky.disc(
+    look,
+    spun,
+    local_,
+    mix(1, at === 'sagittarius-a' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
+  );
+
+  // ---- round the Sun
+  const E = places.sun.frame;
+  const near = h < 1e17 && home;
+  const bodies: Body[] = [];
+  const list: Name[] = [];
+  /** Where each thing is on the page, for the things that are not simply in the middle of their own place. */
+  const spots = new Map<string, { v: Vec; r: number } | undefined>();
+  if (near) {
+    const ev = after(V, E);
+    const f = turned(back(E), fromSun);
+    sky.dust(look, ev, f, sec);
+    const sunR = wide('sun', is.ago);
+    const loose = 1 / weight(is.ago);
+    sky.paths(look, ev, f, loose, (is.ago < -7.5e9 ? widest(is.ago) : 0) / AU);
+    sky.jets(look, V, fromSun, sec);
+    round_('sun', look, fromSun);
+    const swallowed = (i: number): number =>
+      is.ago < -7.5e9 ? smooth(1, 1.03, (PLANETS[i]![1] * loose * AU) / widest(is.ago)) : 1;
+    const lit = smooth(4.5679e9, 4.567e9, is.ago);
+    bodies.push({
+      id: 'sun',
+      name: 'The Sun',
+      at: inView('sun'),
+      r: sunR,
+      kind: 1,
+      wash: inks.warm!,
+      there: lit,
+    });
+    PLANETS.forEach(([n, , , , , , r, wash, born], i) => {
+      const there = smooth(born + 3e6, born, is.ago) * swallowed(i);
+      if (i !== 2)
+        bodies.push({
+          id: i === 1 ? 'venus' : i === 3 ? 'mars' : n,
+          name: n,
+          at: turned(V, add(turned(E, planetAt(i, planetTurn[i]!.shown, loose)), fromSun, -1)),
+          r: r * Math.cbrt(there),
+          kind: i === 1 ? 6 : i === 3 ? 5 : i > 3 && i < 6 ? 3 : 0,
+          wash: inks[wash]!,
+          there,
+        });
+    });
+    bodies.push({
+      id: 'earth',
+      name: 'The Earth',
+      at: inView('earth'),
+      r: 6.371e6,
+      kind: 4,
+      wash: inks.sea!,
+      there: smooth(4.567e9, 4.55e9, is.ago) * swallowed(2),
+    });
+    bodies.push({
+      id: 'moon',
+      name: 'The Moon',
+      at: inView('moon'),
+      r: 1.7374e6,
+      kind: 2,
+      wash: inks.matter!,
+      there: smooth(4.5e9, 4.4995e9, is.ago) * swallowed(2),
+    });
+    bodies.sort((a, b) => a.at[2] - b.at[2]);
+    const sunAt = bodies.find((b) => b.id === 'sun')!.at;
+    for (const b of bodies) {
+      if (b.there < 0.02) continue;
+      const far = Math.hypot(...b.at);
+      const size = (b.r * focal) / Math.max(1, -b.at[2]);
+      const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 3 ? 2.3 : 1.7;
+      const close = far < b.r * 60;
+      if (!close && b.at[2] >= 0) continue;
+      if (b.id === 'moon' && h > 6e10) continue;
+      const [x, y] = b.at[2] < 0 ? page(b.at) : [mid[0], mid[1]];
+      const inFront = b.at[2] < 0;
+      // round the Earth the reader brings a lamp, because its night and day are far too quick to look at
+      const lamp: Vec = unit([-0.52, 0.55, 0.72]);
+      const real = unit(add(sunAt, b.at, -1));
+      const own = b.id === at ? smooth(9.4, 8.6, Math.log10(h)) : 0;
+      light = b.kind === 1 ? [0, 0, 1] : unit(add(times(real, 1 - own), lamp, own));
+      const r = inFront ? Math.max(size, least) : 9000;
+      if (x < -r * 1.3 - 20 || x > W + r * 1.3 + 20 || y < -r * 1.3 - 20 || y > H + r * 1.3 + 20) {
+        if (!close) continue;
+      }
+      const bodyFrame =
+        b.id === 'earth' || b.id === 'mars' || b.id === 'venus' || b.id === 'moon'
+          ? places[b.id].frame
+          : after(E, aboutY(sec * 0.05));
+      chip.same = { ...chip.same, lamp: light };
+      const angular = close ? (focal * b.r) / Math.sqrt(Math.max(1, far * far - b.r * b.r)) : r;
+      chip.square(ball, {
+        kind: b.kind,
+        near: close && b.kind !== 1 ? 1 : 0,
+        mid: [x, y, close ? Math.min(20000, angular * (far / Math.max(-b.at[2], far * 0.2))) : r],
+        c0: times(b.at, 1 / b.r),
+        body: after(V, bodyFrame),
+        wash: b.wash,
+        fade: b.there,
+        ...(b.id === 'sun' ? face('sun') : PLAIN),
+        ...(b.kind === 4 ? Earth.ground(is.ago) : { heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 }),
+      });
+      if (b.id === 'earth' && size > 26 && inFront) {
+        const v = now.speed(Math.max(is.ago, 0));
+        earth.draw({
+          view: V,
+          frame: places.earth.frame,
+          mid: b.at,
+          size: angular,
+          ago: Math.max(is.ago, 0),
+          soft: clamp(is.running || held ? v * 0.3 : 1, 1, 14),
+          lens: is.lens,
+          fade: smooth(26, 60, size),
+        });
+      }
+      if (b.id === 'earth' && is.ago > MEET - 4e6 && is.ago < MEET + 2e6 && h < 1e9) {
+        const e = turned(back(places.earth.frame), from('earth'));
+        const eview = after(V, places.earth.frame);
+        const u = smooth(MEET + 1.6e6, MEET, is.ago);
+        if (is.ago > MEET - 5e4) {
+          // it comes in from the right and a little from above, and strikes the edge
+          const t = add(b.at, times([0.95 + 2.7 * (1 - u), 0.6 + 1.1 * (1 - u), 0.5], 6.371e6));
+          if (t[2] < 0)
+            chip.square(ball, {
+              kind: 4,
+              near: 0,
+              mid: [...page(t), (3.4e6 * focal) / -t[2]],
+              c0: [0, 0, 1],
+              body: after(V, aboutY(1.2)),
+              wash: inks.ochre!,
+              fade: smooth(MEET - 5e4, MEET, is.ago),
+              ...PLAIN,
+              ...Earth.ground(4.5e9),
+            });
+        }
+        if (is.ago < MEET) {
+          const heat = smooth(MEET - 2.4e6, MEET, is.ago);
+          sky.strokes(
+            ring(sec, heat, e),
+            eview,
+            e,
+            6.371e6,
+            smooth(MEET - 4e6, MEET - 2e6, is.ago) * smooth(MEET, MEET - 1e5, is.ago),
+            { most: 60 },
+          );
+        }
+      }
+      const behind =
+        b.id !== 'sun' &&
+        b.at[2] < sunAt[2] &&
+        Math.hypot(x - page(sunAt)[0], y - page(sunAt)[1]) < (sunR * focal) / -sunAt[2] + 6;
+      if (b.there > 0.5 && !behind) spots.set(b.id, { v: b.at, r: b.r });
+    }
+  } else if (h < 3e22 && (home || h > 3e19)) {
+    const v = inView('sun');
+    if (v[2] < 0 && is.ago < 4.568e9)
+      chip.square(ball, {
+        kind: 1,
+        near: 0,
+        mid: [...page(v), 2.8],
+        c0: [0, 0, 1],
+        body: STILL,
+        wash: inks.warm!,
+        fade: smooth(8e22, 2e22, h),
+        ...PLAIN,
+        heat: 0,
+        wet: 0,
+        frostN: 90,
+        frostS: 90,
+        frostly: 0,
+      });
+  }
+
+  // ---- the other stars that can be gone to
+  for (const id of OTHERS) {
+    const [low, high] = SIGHT[id];
+    const v = inView(id);
+    if (at === id && h < 1e18) round_(id, look, from(id));
+    if (v[2] >= 0 || is.ago > lives[id].born || h < low || h > high || !(home || isStar(at))) continue;
+    if (at === id && h < 1e18) continue;
+    const { blue, red } = colour(kelvin(id, is.ago));
+    chip.square(ball, { ...DOT, mid: [...page(v), 2.6], wash: inks.warm!, blue, red });
+  }
+
+  // ---- the middle of the galaxy
+  const heart = from('sagittarius-a');
+  const here = at === 'sagittarius-a';
+  const lamp0 = chip.same.lamp;
+  chip.same = { ...chip.same, lamp: [0, 0, 1] };
+  if (here && h < 1e17) {
+    const v = inView('sagittarius-a');
+    sky.heart(
+      look,
+      { mid: page(v), off: heart, back: inv },
+      gasTime,
+      smooth(1.32e10, 1.2e10, is.ago),
+      inside * (dark ? 0.8 : 0.5),
+    );
+    for (const s of sky.swarm(look, heart, 2026 - is.ago)) {
+      const p = turned(V, add(s.at, heart, -1));
+      if (h < 2.5e15) {
+        const n = nameAt(s.name, s.name, p, 0, s.name === 'S2' ? 6 : 2);
+        if (n) list.push({ ...n, size: 14 });
+      }
+    }
+  }
+  chip.same = { ...chip.same, lamp: lamp0! };
+
+  // ---- a planet of another star, with its star on the side that it always shows to it
+  if (at === 'exoplanet' && h < 1e17) far_(from('exoplanet'));
+  else if (h > 6e16 && h < 4e19 && (home || at === 'exoplanet') && is.ago < 7.6e9) {
+    const v = inView('exoplanet');
+    if (v[2] < 0) chip.square(ball, { ...DOT, mid: [...page(v), 1.9], wash: inks.warm!, red: 1 });
+  }
+
+  // ---- everything that has a name and is found here
+  for (const a of is.here) {
+    const n = a.on ? onGround(a, from(a.on)) : named(a);
+    if (n) list.push(n);
+  }
+  function named(a: Asset): Name | undefined {
+    const id = a.holds;
+    const inside = near && (!id || isHome(id)) && id !== 'solar-system';
+    const s = inside ? spots.get(a.id) : id && thereIs(id, is.ago) ? { v: inView(id), r: 0 } : undefined;
+    return s && nameAt(a.id, a.name, s.v, s.r, a.rank, id && (() => chosen(a.id)));
+  }
+
+  // ---- whoever else is on the Earth
+  said = undefined;
+  if (at === 'earth' && h < 3e8) {
+    const seen = view(dt);
+    const e = turned(back(places.earth.frame), from('earth'));
+    const lines: number[] = [];
+    for (const g of guests) {
+      if (g.seen && !g.seen.some((f) => fits(f, is))) continue;
+      const s = g.show(seen);
+      list.push(...(s.names ?? []));
+      said ??= s.heading;
+      for (const l of s.strokes ?? []) {
+        const [a, b] = [local(...l.from), local(...l.to)];
+        if (Math.min(dot(a, e), dot(b, e)) < places.earth.radius) continue;
+        const d = add(b, a, -1);
+        const long = Math.max(1e-9, Math.hypot(...d));
+        const heat = l.pen === undefined ? -1 : l.pen === 'hi' ? 2 : l.pen;
+        lines.push(...times(add(a, b), 0.5), ...times(d, 1 / long), long / 2, l.wide, l.dark, heat);
+      }
+    }
+    sky.onGround(lines, after(V, places.earth.frame), e);
+  }
+
+  shown = list;
+  const boxes = [
+    ...document.querySelectorAll(
+      '#here h2, #here p, #mini, #date b, #date span, #lens:not([hidden]), #foot, #side',
+    ),
+  ].map((x) => {
+    const b = x.getBoundingClientRect();
+    return { x: b.x - 6, y: b.y - 3, w: b.width + 12, h: b.height + 6 };
+  });
+  names.draw(shown, boxes, { w: W, h: H, dpr: sharp, ink: words.ink, paper: words.paper, dt });
+  tape.draw({
+    line,
+    ago: is.ago,
+    first: youngest(),
+    last: BANG,
+    speed: now.speed,
+    marks: marksHere(),
+    ink: words.ink,
+    muted: words.ink,
+    hi: words.hi,
+    dpr: Math.min(devicePixelRatio || 1, 2),
+  });
+}
+const marksHere = (): { at: number; name: string }[] => [];
+
+// ------------------------------------------------------------------------------------------------------------- the words
+const write = (q: string, text: string): void => {
+  const el = $(q);
+  if (el.textContent !== text) el.textContent = text;
+};
+let acted = 0;
+function heading(): { readonly name: string; readonly say: string } {
+  if (is.picked && !eye.trip) return { name: is.picked.name, say: is.picked.say ?? '' };
+  if (said && !eye.trip) return said;
+  return telling(is);
+}
+platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
+/** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
+/** The page beside the universe. It says where it wants to go, and the universe takes the reader there. */
+const side = new SidePage<Stand>($('#open'), {
+  go: (id, t) => reach(id, t),
+  stand: () => standHere(),
+  back: (s) => goBack(s),
+  read: plainPage,
+});
+/** What the reader is with: something small that they touched, somebody they follow, or else what is held. */
+const withNow = (): string =>
+  is.picked?.id ?? guests.find((g) => is.at === 'earth' && g.now)?.now ?? recorded(is.at);
+/** Whether there is a page about something. One that nobody has written is made from its record. */
+const readable = (id: string): boolean => side.has(id) || plainPage(id) !== undefined;
+$('#here .read').addEventListener('click', () => side.open(withNow()));
+/** A touch by the reader. A page that is open turns to what they chose. */
+function chosen(id: string): void {
+  pick(id);
+  side.turn(id);
+}
+/** Anywhere at all, by its name: something that is held, something small on it, or anything in the records. */
+function reach(to: string, t?: number): void {
+  const id = placed(to);
+  const how: Going = t === undefined ? {} : { ago: t, run: false };
+  if (id in places || is.find(id)) {
+    for (const g of guests) g.leave?.();
+    pick(id, how);
+  } else guests.some((g) => g.open?.(id, t));
+}
+const map = new MiniMap($('#mini'), { pick: chosen, has: (id) => id in places });
+const lensNav = $('#lens');
+for (const [id, text] of [
+  ['all', 'Both'],
+  ['land', 'Land'],
+  ['nations', 'Nations'],
+] as const) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.dataset.id = id;
+  b.textContent = text;
+  b.addEventListener('click', () => {
+    is.lens = id;
+    // the lens changes what is shown and how fast time goes, and never the date
+    ruled = '';
+  });
+  lensNav.append(b);
+}
+/** The map has one place for black holes, and both of them belong there. */
+const kindOf = (id: PlaceId): PlaceId => (id === 'sagittarius-a' ? 'black-hole' : id);
+function tell(dt = 0): void {
+  const { id } = eye.place;
+  const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
+  map.show({
+    // what is held stays chosen, even while the view opens wide because it has not been made yet
+    selected: kindOf(thereIs(id, is.ago) ? out : id),
+    going: eye.trip && kindOf(eye.trip.to),
+    ago: is.ago,
+    ...(isStar(id) && { age: lives[id].born - is.ago }),
+    dark,
+    dt,
+  });
+  side.show({ ago: is.ago, dark, dt });
+  if (Math.abs(side.room.right - is.room.right) + Math.abs(side.room.bottom - is.room.bottom) > 0.1) {
+    Object.assign(is.room, side.room);
+    resize();
+  }
+  const w = heading();
+  write('#here h2', w.name);
+  write('#here .say', eye.trip ? '' : w.say);
+  const id_ = withNow();
+  $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
+  write(
+    '#here .touch',
+    acted > 2 || eye.trip
+      ? ''
+      : phone
+        ? 'Drag to turn it. Pinch to come closer. Drag the line below to move through time.'
+        : 'Drag to turn it. Scroll to come closer. Drag the line below to move through time.',
+  );
+  const v = now.speed(Math.max(is.ago, youngest()));
+  write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
+  write('#date span', saySpeed(v));
+  write('#run', is.running ? 'Hold time' : 'Let time run');
+  lensNav.hidden = !(is.ago < 1e6 && eye.place.id === 'earth' && eye.high < 3e8 && !eye.trip);
+  for (const b of lensNav.children)
+    b.setAttribute('aria-pressed', String((b as HTMLElement).dataset.id === is.lens));
+  $('#tape').setAttribute('aria-valuetext', $('#date b').textContent ?? '');
+}
+
+// ----------------------------------------------------------------------------------------------------------- the journeys
+interface Going {
+  readonly ago?: number;
+  readonly high?: number;
+  readonly view?: Mat;
+  readonly run?: boolean;
+}
+let runNext = false;
+/** Something small that the reader is on the way to. */
+let toPick: Asset | undefined;
+/** What a touch on a name, on the map or on a link does: it holds a thing, or goes to a smaller thing on one. */
+function pick(id: string, how: Going = {}): void {
+  const a = is.find(id);
+  if (a?.on === undefined) {
+    if (id in places) go_(id as PlaceId, how);
+    return;
+  }
+  const D = Math.PI / 180;
+  const [from, until] = a.seen.find((f) => f.when)?.when ?? [Number.POSITIVE_INFINITY, 0];
+  go_(a.on, {
+    ago: is.ago <= from && is.ago >= until ? is.ago : from * 0.999,
+    ...(a.close && { high: a.close }),
+    view: facing(places[a.on], (a.lon ?? 0) * D, (a.lat ?? 0) * D),
+    run: false,
+    ...how,
+  });
+  toPick = a;
+}
+/** The one way to get anywhere. The names in the sky use it, and so do the list and the mini-map. */
+function go_(id: PlaceId, how: Going = {}): void {
+  const to = how.ago ?? fitting(id, is.ago);
+  place();
+  earth.chosen = -1;
+  is.picked = toPick = undefined;
+  eye.stand = standing(id, to);
+  eye.go(id, where, { high: how.high ?? eye.stand, ...(how.view && { view: how.view }) });
+  sweep = Math.abs(to - is.ago) > 1e-6 ? { from: is.ago, to } : undefined;
+  is.running = false;
+  runNext = how.run ?? true;
+  acted++;
+  if (still.matches) step(20);
+}
+/** The moment to arrive at, when none was asked for: the same one, unless there would be nothing there to see. */
+function fitting(id: PlaceId, t: number): number {
+  if (id === 'solar-system') return t > 4.6e9 || t < 4.3e9 ? 4.5681e9 : t;
+  if (id === 'sun') return t > 4.55e9 || Math.abs(t) < 4e9 ? 3e8 : t;
+  if (id === 'supergiant') return 1.12e5;
+  if (id === 'red-dwarf') return 1e8;
+  if (id === 'neutron-star') return 1700;
+  if (id === 'black-hole') return 6.8e4;
+  if (id === 'earth') return t > 4.49e9 ? START : t < 1 ? 526 : t;
+  if (id === 'sagittarius-a') return t > 6e6 || t < 1 ? present() : t;
+  if (id === 'moon') return t > 4.49e9 ? 4e9 : t;
+  if (id === 'mars') return t > 4.5e9 || t < 3e9 ? 4.2e9 : t;
+  if (id === 'venus') return t > 4.4e9 || t < 1 ? START : t;
+  if (id === 'exoplanet') return t > 7.5e9 || t < 1 ? 2e9 : t;
+  return t < 1e8 ? (id === 'universe' ? 1.36e10 : 1.3e10) : t;
+}
+/** Where the reader stands, to be given back later by whatever takes them somewhere else for a while. */
+interface Stand {
+  readonly at: PlaceId;
+  readonly high: number;
+  readonly view: Mat;
+  readonly ago: number;
+  readonly lens: Lens;
+  readonly picked?: string | undefined;
+  /** Whoever was followed. */
+  readonly with?: string | undefined;
+}
+const standHere = (): Stand => ({
+  at: is.going ?? is.at,
+  high: eye.high,
+  view: eye.view,
+  ago: is.ago,
+  lens: is.lens,
+  picked: is.picked?.id,
+  with: is.at === 'earth' ? guests.find((g) => g.now)?.now : undefined,
+});
+function goBack(s: Stand): void {
+  is.look(s.lens);
+  ruled = '';
+  if (s.with && guests.some((g) => g.open?.(s.with!, s.ago))) return;
+  for (const g of guests) g.leave?.();
+  go_(s.at, { high: s.high, view: s.view, ago: s.ago, run: false });
+  toPick = s.picked ? is.find(s.picked) : undefined;
+}
+const bend = (x: number): number => Math.asinh(x * 20);
+const unbend = (x: number): number => Math.sinh(x) / 20;
+
+// ------------------------------------------------------------------------------------------------------------ the reader
+const points = new Map<number, { x: number; y: number; sx: number; sy: number; moved: boolean; t: number }>();
+let held = false;
+let pinch = 0;
+let flick: [number, number] = [0, 0];
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture(e.pointerId);
+  points.set(e.pointerId, {
+    x: e.clientX,
+    y: e.clientY,
+    sx: e.clientX,
+    sy: e.clientY,
+    moved: false,
+    t: performance.now(),
+  });
+  eye.spin = [0, 0];
+  flick = [0, 0];
+  pinch = 0;
+});
+/** Comes closer to what is under the hand, and not only to the middle. */
+function toward(by: number, x: number, y: number): void {
+  const before = eye.want;
+  eye.zoom(by);
+  const k = eye.want / before;
+  if (eye.place.id === 'earth' && eye.high < 5e7 && k !== 1) {
+    pull[0] += (x - mid[0]) * (1 - 1 / k) * k;
+    pull[1] += (y - mid[1]) * (1 - 1 / k) * k;
+  }
+}
+/** How much further the ground has to come so that the place under the hand stays there, while the eye catches up. */
+const pull: [number, number] = [0, 0];
+canvas.addEventListener('pointermove', (e) => {
+  const p = points.get(e.pointerId);
+  if (!p) return;
+  const [dx, dy] = [e.clientX - p.x, e.clientY - p.y];
+  if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 5) p.moved = true;
+  if (p.moved) moved = sec;
+  if (points.size === 1 && p.moved) {
+    eye.drag(dx, dy, focal);
+    const dt = Math.max(8, performance.now() - p.t);
+    flick = [mix(flick[0], (dx / dt) * 1000, 0.4), mix(flick[1], (dy / dt) * 1000, 0.4)];
+  }
+  [p.x, p.y, p.t] = [e.clientX, e.clientY, performance.now()];
+  if (points.size === 2) {
+    const [a, b] = [...points.values()] as [typeof p, typeof p];
+    a.moved = b.moved = true;
+    const d = Math.hypot(a.x - b.x, a.y - b.y);
+    eye.drag(dx / 2, dy / 2, focal);
+    if (pinch) toward((pinch / d) ** 1.25, (a.x + b.x) / 2, (a.y + b.y) / 2);
+    pinch = d;
+  }
+});
+let tapped = 0;
+const up = (e: PointerEvent): void => {
+  const p = points.get(e.pointerId);
+  points.delete(e.pointerId);
+  pinch = 0;
+  if (!p) return;
+  if (p.moved) {
+    acted++;
+    if (!points.size && performance.now() - p.t < 60 && !still.matches) {
+      const k = Math.min(eye.high / (focal * (eye.place.radius || 1e-9)), 0.0055);
+      eye.spin = [-flick[0] * k, -flick[1] * k];
+    }
+    return;
+  }
+  if (e.type !== 'pointerup' || points.size) return;
+  const to = names.at(p.x, p.y);
+  if (to) {
+    to();
+    return;
+  }
+  if (performance.now() - tapped < 320) {
+    toward(0.4, p.x, p.y);
+    tapped = 0;
+    return;
+  }
+  tapped = performance.now();
+  const spot = ground(p.x, p.y);
+  if (
+    spot &&
+    guests.some((g) => (!g.seen || g.seen.some((f) => fits(f, is))) && g.touch?.(view(), p.x, p.y, spot))
+  )
+    return;
+  is.picked = undefined;
+};
+canvas.addEventListener('pointerup', up);
+canvas.addEventListener('pointercancel', up);
+canvas.addEventListener(
+  'wheel',
+  (e) => {
+    e.preventDefault();
+    acted += 0.1;
+    moved = sec;
+    toward(
+      Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -140, 140) * (e.ctrlKey ? 0.012 : 0.0028)),
+      e.clientX,
+      e.clientY,
+    );
+  },
+  { passive: false },
+);
+/** The longitude and latitude at a point of the page, if the Earth is there. */
+function ground(x: number, y: number): [number, number] | undefined {
+  if (eye.place.id !== 'earth' || eye.high > 3e8) return undefined;
+  const d = unit(turned(back(eye.view), [(x - mid[0]) / focal, (mid[1] - y) / focal, -1]));
+  const e = eye.from('earth', where);
+  const R = places.earth.radius;
+  const b = dot(e, d);
+  const q = b * b - dot(e, e) + R * R;
+  if (q < 0) return undefined;
+  const p = turned(back(places.earth.frame), unit(add(e, d, -b - Math.sqrt(q))));
+  return [(Math.atan2(-p[2], p[0]) * 180) / Math.PI, (Math.asin(clamp(p[1], -1, 1)) * 180) / Math.PI];
+}
+const timeline = $('#tape');
+let tug: { x: number; t: number; v: number; ran: boolean } | undefined;
+let glide = 0;
+const toTime = (seconds: number): void => {
+  is.ago = clamp(line.ago(line.seconds(is.ago) + seconds), youngest(), BANG);
+};
+timeline.addEventListener('pointerdown', (e) => {
+  if (eye.trip) return;
+  timeline.setPointerCapture(e.pointerId);
+  tug = { x: e.clientX, t: performance.now(), v: 0, ran: is.running };
+  is.running = false;
+  held = true;
+  glide = 0;
+  acted++;
+});
+timeline.addEventListener('pointermove', (e) => {
+  if (!tug) return;
+  const t = performance.now();
+  const d = (e.clientX - tug.x) / SECOND;
+  toTime(d);
+  tug.v = mix(tug.v, (d / Math.max(8, t - tug.t)) * 1000, 0.4);
+  [tug.x, tug.t] = [e.clientX, t];
+});
+const letGo = (): void => {
+  if (!tug) return;
+  if (performance.now() - tug.t < 60 && !still.matches) glide = tug.v;
+  is.running = tug.ran;
+  tug = undefined;
+  held = false;
+};
+timeline.addEventListener('pointerup', letGo);
+timeline.addEventListener('pointercancel', letGo);
+$('#run').addEventListener('click', () => {
+  glide = 0;
+  if (!is.running && is.ago <= youngest() + 1e-9) {
+    // from the end there is only the way back, so it begins again where this view has something to tell
+    const id = eye.place.id;
+    is.ago =
+      eye.high > 7e22
+        ? BANG
+        : eye.high > 2e18
+          ? 1.36e10
+          : id === 'earth'
+            ? is.lens === 'nations'
+              ? 5425
+              : BANG
+            : isHome(id) || isStar(id)
+              ? (isStar(id) ? lives[id].born : 4.6e9) * 1.02
+              : 60;
+  }
+  is.running = !is.running;
+});
+addEventListener('keydown', (e) => {
+  if (!eye.trip) {
+    const by = { ArrowLeft: [0.09, 0], ArrowRight: [-0.09, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[
+      e.key
+    ];
+    if (document.activeElement === timeline && (e.key === 'ArrowLeft' || e.key === 'ArrowRight'))
+      toTime(e.key === 'ArrowLeft' ? 0.5 : -0.5);
+    else if (by)
+      eye.turn(-by[0]! * Math.min(1, eye.high / 1e7 || 1), -by[1]! * Math.min(1, eye.high / 1e7 || 1));
+    else if (e.key === '+' || e.key === '=') eye.zoom(0.75);
+    else if (e.key === '-') eye.zoom(1.33);
+    else if (e.key === ' ' && document.activeElement?.tagName !== 'BUTTON') $('#run').click();
+    else return;
+    e.preventDefault();
+  }
+});
+
+// --------------------------------------------------------------------------------------------------------------- the beat
+let before = 0;
+let stopped = false;
+const took: number[] = [];
+function step(dt: number): void {
+  sec += dt;
+  if (!eye.trip) eye.follow(standing(eye.place.id, is.ago), closest(eye.place.id, is.ago));
+  if (eye.trip) {
+    place();
+    const u = eye.step(dt, where);
+    if (sweep) {
+      const k = smooth(0.12, 0.9, u);
+      is.ago = u >= 1 ? sweep.to : unbend(mix(bend(sweep.from), bend(sweep.to), k));
+    }
+    if (u >= 1) {
+      sweep = undefined;
+      is.picked = toPick;
+      toPick = undefined;
+      is.running = runNext && is.ago > youngest();
+    }
+  } else {
+    const h0 = eye.high;
+    eye.step(dt, where);
+    // the ground moves as the eye comes nearer, so that what was under the hand stays under it
+    if (Math.abs(pull[0]) + Math.abs(pull[1]) > 0.01) {
+      const left =
+        Math.abs(Math.log(eye.want / h0)) > 1e-5
+          ? clamp(Math.log(eye.high / h0) / Math.log(eye.want / h0))
+          : 1;
+      eye.drag(pull[0] * left * (eye.want / eye.high), pull[1] * left * (eye.want / eye.high), focal);
+      pull[0] *= 1 - left;
+      pull[1] *= 1 - left;
+    }
+  }
+  rule();
+  if (
+    is.running &&
+    !eye.trip &&
+    (stopped || eye.place.id !== 'earth' || eye.high > 3e8 || earth.loaded(is.ago))
+  ) {
+    is.ago = Math.max(youngest(), is.ago - (now.speed(is.ago) * dt) / (1 + (eye.behind / 0.8) ** 2));
+    if (is.ago <= youngest()) is.running = false;
+  }
+  if (glide) {
+    toTime(glide * dt);
+    glide *= Math.exp(-dt * 3);
+    if (Math.abs(glide) < 0.02) glide = 0;
+  }
+  if (is.ago < youngest()) is.ago = Math.min(youngest(), is.ago - Math.min(-1e-9, is.ago * dt * 3));
+  galaxyTurn.step(dt, 0.1);
+  for (const [i, p] of planetTurn.entries()) p.step(dt, 0.5 / (1 + i * 0.32));
+  moonTurn.step(dt, 0.12);
+  pairTurn.step(dt, 0.05);
+  // the gas round the hole keeps going at least slowly, and never too fast to follow
+  const crossing = HOLE / 2 / 2.998e8 / 3.15576e7;
+  gasTime += clamp(is.running ? (now.speed(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);
+  place();
+}
+function frame(t: number): void {
+  if (stopped) return;
+  const dt = Math.min(0.05, Math.max(0.001, (t - before) / 1000));
+  if (before) took.push(t - before);
+  before = t;
+  step(dt);
+  is.settle();
+  draw(dt);
+  tell(dt);
+  if (took.length > 90) {
+    const m = took.splice(0).sort((a, b) => a - b)[45]!;
+    if (m > 27 && sharp > 1) sharp = Math.max(1, sharp - 0.25);
+  }
+  requestAnimationFrame(frame);
+}
+place();
+guests.push(nations(earth));
+for (const g of guests) g.wake?.(world);
+eye.high = 6e7;
+eye.stand = standing('earth', START);
+eye.settle();
+rule();
+earth.wake();
+void Promise.all(
+  ['400 16px "TS Caps"', 'italic 400 14px "TS Small"', '400 17px "TS Small"', '400 30px "TS Display"'].map(
+    (f) => document.fonts.load(f),
+  ),
+).then(() => {
+  place();
+  go_('earth', { ago: START });
+  acted = 0;
+  requestAnimationFrame(frame);
+});
+/** For looking at a moment without waiting for it. */
+Object.assign(window, {
+  universe: {
+    is,
+    side,
+    reach,
+    pick,
+    stand: standHere,
+    back: goBack,
+    eye,
+    earth,
+    go: go_,
+    stop: () => {
+      stopped = true;
+    },
+    async at(
+      id: PlaceId,
+      high: number,
+      when: number,
+      o: { along?: number; above?: number; lens?: Lens; lon?: number; lat?: number; run?: number } = {},
+    ) {
+      stopped = true;
+      is.lens = o.lens ?? 'all';
+      eye.trip = undefined;
+      sweep = undefined;
+      eye.place = places[id];
+      eye.off = [0, 0, 0];
+      is.ago = when;
+      eye.stand = standing(id, is.ago);
+      eye.high = eye.want = high || eye.stand;
+      eye.settle();
+      const p = places[id];
+      eye.view = facing(
+        p,
+        o.lon === undefined ? (o.along ?? p.from[0]) : (o.lon * Math.PI) / 180,
+        o.lat === undefined ? (o.above ?? p.from[1]) : (o.lat * Math.PI) / 180,
+      );
+      is.ago = when;
+      acted = 9;
+      is.running = false;
+      for (let i = 0; i < 4; i++) step(1 / 30);
+      is.settle();
+      draw(1);
+      for (let i = 0; i < 100 && id === 'earth' && !earth.loaded(is.ago); i++)
+        await new Promise((r) => setTimeout(r, 100));
+      is.running = true;
+      for (let i = 0; i < (o.run ?? 0) * 30; i++) step(1 / 30);
+      const v = now.speed(is.ago);
+      is.ago = o.run ? is.ago : when;
+      is.settle();
+      draw(1);
+      draw(1);
+      for (let i = 0; i < 90; i++) tell(1 / 30);
+      is.running = false;
+      return { ago: is.ago, speed: v, high: eye.high };
+    },
+    /** Lets time run from a moment, without drawing it, and says what is seen every other second. */
+    play(id: PlaceId, from: number, most = 600): string[] {
+      stopped = true;
+      eye.trip = undefined;
+      eye.place = places[id];
+      is.ago = from;
+      eye.stand = standing(id, is.ago);
+      eye.high = eye.stand;
+      eye.settle();
+      is.running = true;
+      const out: string[] = [];
+      let t = 0;
+      for (; t < most && is.running; t += 1 / 30) {
+        step(1 / 30);
+        if (Math.floor(t / 2) !== Math.floor((t - 1 / 30) / 2))
+          out.push(
+            `${t.toFixed(0)}s ${sayWhen(is.ago, now.speed(is.ago))} ${eye.high.toExponential(1)} ${heading().name}: ${heading().say}`,
+          );
+      }
+      return [...out, `${t.toFixed(0)}s end`];
+    },
+    seconds: (a: number, b: number) => line.seconds(a) - line.seconds(b),
+    state: () => ({
+      ago: is.ago,
+      high: eye.high,
+      place: eye.place.id,
+      trip: eye.trip?.t,
+      running: is.running,
+      sharp,
+      speed: now.speed(is.ago),
+    }),
+  },
+});

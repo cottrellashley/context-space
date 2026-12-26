@@ -1,0 +1,9 @@
+{
+  "name": "@hkp/minimap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The small map beside the universe: the kinds of whatever the reader has selected. It asks, and the universe goes.",
+  "exports": { ".": "./src/index.ts", "./style.css": "./src/style.css" },
+  "dependencies": { "@hkp/assets": "*", "@hkp/engine": "*", "@hkp/look": "*", "@hkp/solid": "*" }
+}

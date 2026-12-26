@@ -1,0 +1,53 @@
+import type { Shape } from './shapes.ts';
+import type { Mat, Vec } from './space.ts';
+
+/** A colour by what it is for. Each has its own value on paper and on the blackboard. */
+export type Wash =
+  'paper' | 'matter' | 'sea' | 'warm' | 'life' | 'mind' | 'maths' | 'ochre' | 'hot' | 'ice' | 'ink';
+export type Line = 'ink' | 'mind' | 'maths' | 'ochre';
+
+/**
+ * What is on the surface of a thing. `how` is four numbers whose sense depends on the skin.
+ *
+ * - `plain`: nothing.
+ * - `earth`: how molten, how much crust, how full the sea, how far the ice has come, each from 0 to 1.
+ * - `star`: it gives light and takes none. How much paler what wells up in it is than the rest, for a red one.
+ * - `moon`: how molten, how cratered, how much dark plain.
+ * - `bands`: how strong.
+ * - `folds`: how deep, and how far a wave of thought has gone over it.
+ * - `void`: no light comes from it at all, on paper and on the blackboard alike.
+ * - `glass`: how far it is open at the front, so that what is inside is seen.
+ */
+export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass' | 'void';
+
+/** A surface somewhere in the thing it belongs to. */
+export interface Solid {
+  readonly shape: Shape;
+  readonly at?: Vec;
+  readonly size?: number | Vec;
+  readonly turn?: Mat;
+  readonly wash: Wash;
+  readonly line?: Line;
+  readonly skin?: Skin;
+  readonly how?: readonly [number, number, number, number];
+  /** The light comes from here and not from the upper left. */
+  readonly lamp?: Vec;
+  /** How heavy its outline is. 1 is the usual. */
+  readonly outline?: number;
+  /** The size of one of its pieces against the whole, when it is made of many. */
+  readonly fine?: number;
+  /** A map of the whole surface, from pole to pole. */
+  readonly map?: { readonly key: string; readonly version: number; readonly image: TexImageSource };
+}
+
+/** Many small strokes. Eight numbers for each: its place, which way it goes, how long it is, how dark. */
+export interface Grains {
+  readonly grains: Float32Array;
+  readonly count: number;
+  readonly wash: Wash;
+  /** Its width in pixels when the thing is large. */
+  readonly width?: number;
+}
+
+export type Piece = Solid | Grains;
+export const GRAIN = 8;
