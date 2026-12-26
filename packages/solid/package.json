@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/solid",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Solid things, all cut by one engraver's hand: shapes, grains, the light and the flow that they stand in.",
+  "exports": { ".": "./src/index.ts" }
+}

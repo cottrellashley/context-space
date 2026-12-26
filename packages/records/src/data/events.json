@@ -1,0 +1,362 @@
+[
+ {"id": "marriage-1730",
+  "type": "event",
+  "name": "Franklin and Deborah Read marry",
+  "say": "They announce that they will live as husband and wife. Her first husband has vanished, so there can be no church wedding.",
+  "when": "1730-09-01",
+  "matters": {"across":2000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "wp-deborah",
+  "where": [
+   {"at":"philadelphia"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"deborah-franklin"}
+  ]},
+ {"id": "letters-to-collinson",
+  "type": "event",
+  "name": "Franklin’s letters go to London",
+  "say": "For four years he writes what he finds about electricity to Peter Collinson, who shows the letters to the Royal Society.",
+  "when": "1747/1750",
+  "matters": {"across":6000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-letters",
+  "where": [
+   {"when":"1747-05-25","at":"philadelphia"},
+   {"when":"1750-09-27","via":[[-75.4,39.7],[-75.5,39.4],[-75,38.8],[-58,42],[-35,47],[-12,49.6],[-5.2,49.8],[-3,50.1],[1.4,51.2]],"by":"sea","at":"london"}
+  ],
+  "links": [
+   {"as":"about","to":"lightning-is-electricity"},
+   {"as":"out of","to":"benjamin-franklin"}
+  ]},
+ {"id": "experiments-and-observations",
+  "type": "work",
+  "name": "The letters become a book",
+  "say": "A printer at St John’s Gate makes them into a pamphlet that sells for half a crown.",
+  "when": "1751-04",
+  "matters": {"across":2000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-letters",
+  "where": [
+   {"at":"london"}
+  ],
+  "links": [
+   {"as":"about","to":"lightning-is-electricity"}
+  ]},
+ {"id": "marly-experiment",
+  "type": "event",
+  "name": "Lightning is caught at Marly",
+  "say": "A tall iron rod, set up as Franklin’s book proposed, draws electricity from a low cloud.",
+  "when": "1752-05-10",
+  "matters": {"across":3000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "wp-dalibard",
+  "where": [
+   {"at":"marly"}
+  ],
+  "links": [
+   {"as":"there","to":"thomas-dalibard"},
+   {"as":"about","to":"lightning-is-electricity"}
+  ]},
+ {"id": "kite-experiment",
+  "type": "event",
+  "name": "The kite",
+  "say": "He is said to have flown a kite in a storm and drawn a spark from a key. The story was written down fifteen years later.",
+  "when": "1752-06",
+  "matters": {"across":6000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-kite",
+  "note": "The place in the city and the exact day are not known.",
+  "where": [
+   {"sure":"likely","at":"philadelphia"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"about","to":"lightning-is-electricity"}
+  ]},
+ {"id": "albany-congress",
+  "type": "event",
+  "name": "The Albany Congress",
+  "say": "Seven colonies meet the Six Nations. Franklin is asked to draft a plan of union for the colonies.",
+  "when": "1754-06-19/1754-07-11",
+  "matters": {"across":6000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-albany",
+  "where": [
+   {"at":"albany"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"hendrick-theyanoguin"}
+  ]},
+ {"id": "battle-of-the-monongahela",
+  "type": "event",
+  "kind": "battle",
+  "name": "The Battle of the Monongahela",
+  "say": "About 900 French and Native fighters break a British army of over two thousand. Braddock is mortally wounded, and Washington is unhurt.",
+  "when": "1755-07-09",
+  "matters": {"across":5000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "abt-monongahela",
+  "where": [
+   {"at":{"on":"earth","point":[-79.87,40.4]}}
+  ],
+  "links": [
+   {"as":"there","to":"george-washington"},
+   {"as":"there","to":"edward-braddock"}
+  ]},
+ {"id": "examination-1766",
+  "type": "event",
+  "name": "Franklin is examined in the House of Commons",
+  "say": "He answers 174 questions about the Stamp Act. It is repealed soon after.",
+  "when": "1766-02-13",
+  "matters": {"across":6000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-examination",
+  "where": [
+   {"at":"london"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"}
+  ]},
+ {"id": "transit-of-venus-1769",
+  "type": "event",
+  "name": "Venus crosses the Sun",
+  "say": "Cook’s party times it from Tahiti, to help measure how far away the Sun is.",
+  "when": "1769-06-03",
+  "matters": {"across":20000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "wp-cook-1",
+  "where": [
+   {"at":"tahiti"}
+  ],
+  "links": [
+   {"as":"there","to":"james-cook"}
+  ]},
+ {"id": "at-humes-house",
+  "type": "event",
+  "name": "A month at Hume’s house",
+  "say": "He arrives late one Saturday, lodges at an inn, and is then taken in by David Hume.",
+  "when": "1771-10-27/1771-11-21",
+  "matters": {"across":1500000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-hume",
+  "where": [
+   {"at":"edinburgh"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"david-hume"}
+  ]},
+ {"id": "the-cockpit",
+  "type": "event",
+  "name": "The hearing in the Cockpit",
+  "say": "The king’s lawyer abuses him for an hour before some thirty-five lords. He stands without moving or answering.",
+  "when": "1774-01-29",
+  "matters": {"across":6000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-cockpit",
+  "where": [
+   {"at":"london"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"joseph-priestley"}
+  ]},
+ {"id": "conference-at-cambridge",
+  "type": "event",
+  "name": "A conference at Washington’s headquarters",
+  "say": "They work out how to keep an army in the field through the winter.",
+  "when": "1775-10-18/1775-10-22",
+  "matters": {"across":3000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-cambridge",
+  "where": [
+   {"at":"cambridge"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"george-washington"}
+  ]},
+ {"id": "declaration-of-independence",
+  "type": "event",
+  "name": "The Declaration of Independence",
+  "say": "Congress adopts it. Franklin, Adams and Jefferson were on the committee that drafted it.",
+  "when": "1776-07-04",
+  "matters": {"across":20000000,"over":2000},
+  "map": {"region":"history","complexity":0.8},
+  "source": "na-declaration",
+  "where": [
+   {"at":"philadelphia"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"john-adams"},
+   {"as":"there","to":"thomas-jefferson"}
+  ]},
+ {"id": "staten-island-conference",
+  "type": "event",
+  "name": "The conference on Staten Island",
+  "say": "Lord Howe offers pardon and they ask for independence. It lasts one afternoon.",
+  "when": "1776-09-11",
+  "matters": {"across":2000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-staten",
+  "note": "One source for Adams gives 15 September. The minutes of the meeting say the 11th.",
+  "where": [
+   {"at":{"on":"earth","point":[-74.253,40.503]}}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"john-adams"}
+  ]},
+ {"id": "treaty-of-alliance",
+  "type": "event",
+  "name": "France joins the war",
+  "say": "The treaty that Franklin came for is signed.",
+  "when": "1778-02-06",
+  "matters": {"across":6000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "wp-alliance",
+  "where": [
+   {"at":"paris"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"}
+  ]},
+ {"id": "franklin-meets-voltaire",
+  "type": "event",
+  "name": "Franklin meets Voltaire",
+  "say": "They meet at the Academy of Sciences, and the crowd is not content until they have embraced. Voltaire has a month to live.",
+  "when": "1778-04-29",
+  "matters": {"across":3000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "ja-voltaire",
+  "where": [
+   {"at":"paris"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"voltaire"},
+   {"as":"there","to":"john-adams"}
+  ]},
+ {"id": "passport-for-cook",
+  "type": "event",
+  "name": "A passport for Captain Cook",
+  "say": "He asks American ships to let Cook pass in peace. Cook has been dead for twenty-four days, and Europe will not hear of it until January.",
+  "when": "1779-03-10",
+  "matters": {"across":3000000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-cook",
+  "where": [
+   {"at":"passy"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"about","to":"james-cook"}
+  ]},
+ {"id": "treaty-of-paris",
+  "type": "event",
+  "name": "The Treaty of Paris",
+  "say": "Britain accepts that the United States are independent.",
+  "when": "1783-09-03",
+  "matters": {"across":15000000,"over":2000},
+  "map": {"region":"history","complexity":0.8},
+  "source": "na-paris",
+  "where": [
+   {"at":"paris"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"john-adams"}
+  ]},
+ {"id": "first-free-flight",
+  "type": "event",
+  "name": "The first people to fly",
+  "say": "Two men cross Paris under a balloon of hot air. Franklin watches from the garden it starts from.",
+  "when": "1783-11-21",
+  "matters": {"across":8000000,"over":2000},
+  "map": {"region":"history","complexity":0.8},
+  "source": "bf-balloon",
+  "where": [
+   {"at":{"on":"earth","point":[2.267,48.859]}}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"}
+  ]},
+ {"id": "constitutional-convention",
+  "type": "event",
+  "name": "The Constitution is written",
+  "say": "The convention sits for four months in the State House. Franklin and Washington both sign.",
+  "when": "1787-05-25/1787-09-17",
+  "matters": {"across":12000000,"over":1000},
+  "map": {"region":"history","complexity":0.8},
+  "source": "na-constitution",
+  "where": [
+   {"at":"philadelphia"}
+  ],
+  "links": [
+   {"as":"there","to":"benjamin-franklin"},
+   {"as":"there","to":"george-washington"}
+  ]},
+ {"id": "first-atoms",
+  "type": "event",
+  "name": "The first atoms",
+  "say": "The universe cools until atoms can form, and light travels freely for the first time.",
+  "when": "Y-13786630E3S8~",
+  "matters": {"across": 9e+26, "over": 14000000000.0},
+  "map": {"region": "space", "complexity": 0.1},
+  "arrive": {"when": "Y-13786630E3S8", "across": 8e+23},
+  "source": "planck-2020",
+  "note": "The date before today is good to about 20 million years. That it came some 370,000 years after the beginning is known much better.",
+  "where": [
+   {"at":{"everywhere":true}}
+  ]},
+ {"id": "guest-star",
+  "type": "event",
+  "name": "A new star by day",
+  "say": "The astronomers of the Song court write down a star that was not there before. It is so bright that it shows by day for 23 days.",
+  "when": "1054-07-10~/1056-04-12~",
+  "matters": {"across": 15000000.0, "over": 3000},
+  "map": {"region": "history", "complexity": 0.6},
+  "arrive": {"when": "1054-07-10", "across": 4000000.0},
+  "source": "wp-sn-1054",
+  "where": [
+   {"at":"kaifeng","sure":"likely"}
+  ],
+  "links": [
+   {"as":"about","to":"crab-nebula"}
+  ]},
+ {"id": "comet-returns",
+  "type": "event",
+  "name": "The comet comes back",
+  "say": "Halley had said that it would return about now, and had not lived to see it. A farmer near Dresden finds it on Christmas night.",
+  "when": "1758-12-25",
+  "matters": {"across": 15000000.0, "over": 1000},
+  "map": {"region": "history", "complexity": 0.7},
+  "arrive": {"when": "1758-12-25", "across": 1500000.0},
+  "source": "wp-halley",
+  "where": [
+   {"at":{"on":"earth","point":[13.8,51.0]}}
+  ],
+  "links": [
+   {"as":"about","to":"halleys-comet"}
+  ]},
+ {"id": "uranus-is-found",
+  "type": "event",
+  "name": "A new planet",
+  "say": "Herschel sees something that is not a star from his house in Bath. Weeks of watching show that it is a planet.",
+  "when": "1781-03-13",
+  "matters": {"across": 15000000.0, "over": 1000},
+  "map": {"region": "history", "complexity": 0.7},
+  "arrive": {"when": "1781-03-13", "across": 1200000.0},
+  "source": "wp-herschel",
+  "where": [
+   {"at":"bath"}
+  ],
+  "links": [
+   {"as":"there","to":"william-herschel"},
+   {"as":"about","to":"uranus"}
+  ]}
+]

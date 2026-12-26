@@ -1,0 +1,11 @@
+{
+  "name": "@hkp/open",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A model to react to: one flight from the map of the Solar System to the ground of the early Earth.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+}

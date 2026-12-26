@@ -1,0 +1,219 @@
+import { readFileSync } from 'node:fs';
+import { long, turned } from '@hkp/solid';
+import { describe, expect, it } from 'vitest';
+import { Eye } from '../src/eye.ts';
+import { Line, round, together, wanted } from '../src/pace.ts';
+import {
+  AU,
+  AWAY,
+  anomaly,
+  between,
+  EARTH,
+  HEAVY,
+  neighbours,
+  ofSun,
+  places,
+  planetAt,
+  type Whereabouts,
+} from '../src/places.ts';
+import { area, Cutter, closed, inside, plainer, steps } from '../src/shapes.ts';
+import { lives, type StarId, SUN, sayOf, spansOf, stand, wide } from '../src/stars.ts';
+import { sayWhen } from '../src/tape.ts';
+
+const where: Whereabouts = {
+  universe: [0, 0, 0],
+  galaxy: [0, 0, 0],
+  'black-hole': [0, 0, 0],
+  sun: ofSun(0.4),
+  'solar-system': [0, 0, 0],
+  ...neighbours(ofSun(0.4)),
+  earth: turned(places.sun.frame, planetAt(2, 0.3)),
+  moon: [3.8e8, 0, 0],
+};
+
+describe('the clock', () => {
+  const spans = [{ from: 5000, to: 0, speed: 20 }];
+  const speed = (t: number) => wanted(t, 2e7, spans);
+  it('is fast in deep time and slow in history', () => {
+    expect(speed(1e9)).toBeGreaterThan(1.8e7);
+    expect(speed(2000)).toBeLessThan(21);
+  });
+  it('never jumps', () => {
+    // from one picture to the next, all the way from the oldest rocks to today
+    for (let t = 4e9; t > 1; ) {
+      const next = t - speed(t) / 60;
+      expect(Math.abs(Math.log(speed(next) / speed(t)))).toBeLessThan(0.02);
+      t = next;
+    }
+  });
+  it('comes to every stretch before it is over', () => {
+    let t = 2.6e8;
+    let inside_ = 0;
+    for (let i = 0; i < 60 * 600 && t > 0; i++) {
+      t -= speed(t) / 60;
+      if (t < 5000) inside_++;
+    }
+    expect(inside_ / 60).toBeGreaterThan(200);
+  });
+  it('agrees with the line of time', () => {
+    const line = new Line();
+    line.set(speed, [5000, 0], 0, 1.3787e10);
+    for (const t of [3, 900, 4999, 5001, 1e5, 3e7, 2e9])
+      expect(line.ago(line.seconds(t)) / t).toBeCloseTo(1, 6);
+    // ten seconds of running is ten seconds of line
+    let t = 3e6;
+    const s = line.seconds(t);
+    for (let i = 0; i < 6000; i++) t -= speed(t) / 600;
+    expect(s - line.seconds(t)).toBeCloseTo(10, 0);
+  });
+  it('hands over from the wide to the close', () => {
+    expect(
+      together([
+        { share: 1, speed: 1e8 },
+        { share: 1, speed: 3 },
+      ]),
+    ).toBeCloseTo(3);
+    expect(
+      together([
+        { share: 1, speed: 1e8 },
+        { share: 0, speed: 3 },
+      ]),
+    ).toBeCloseTo(1e8, -2);
+  });
+  it('gives minutes beside the hole, and years among its stars', () => {
+    expect(round(HEAVY, 3.3e11) * 525960).toBeLessThan(20);
+    expect(round(HEAVY, 1e15)).toBeGreaterThan(1);
+  });
+});
+
+describe('places', () => {
+  it('keeps the Moon exact, though both are far from the middle of the galaxy', () => {
+    expect(between('earth', 'moon', where)).toEqual([3.8e8, 0, 0]);
+    expect(long(between('earth', 'sun', where)) / AU).toBeCloseTo(1, 1);
+    expect(long(between('black-hole', 'sun', where)) / AWAY).toBeCloseTo(1, 9);
+  });
+  it('solves the way round for the most stretched path', () => {
+    for (let m = -3; m < 3; m += 0.1) {
+      const E = anomaly(m, 0.9867);
+      expect(E - 0.9867 * Math.sin(E)).toBeCloseTo(m, 6);
+    }
+  });
+});
+
+describe('the eye', () => {
+  it('goes from the Earth to the black hole in one unbroken move', () => {
+    const eye = new Eye();
+    eye.go('black-hole', where);
+    let before = eye.from('galaxy', where);
+    let high = eye.high;
+    for (let i = 0; i < 3000 && eye.trip; i++) {
+      eye.step(1 / 60, where);
+      const now = eye.from('galaxy', where);
+      const moved = long([now[0] - before[0], now[1] - before[1], now[2] - before[2]]);
+      // never by more than a part of how far off it is, or it would be a cut
+      expect(moved / Math.max(high, eye.high)).toBeLessThan(0.35);
+      [before, high] = [now, eye.high];
+    }
+    expect(eye.place.id).toBe('black-hole');
+    expect(eye.high / places['black-hole'].arrive).toBeCloseTo(1, 6);
+  });
+  it('keeps the ground under the finger', () => {
+    const eye = new Eye();
+    eye.high = eye.want = 1e6;
+    const spot = (): readonly number[] => [eye.view[6], eye.view[7], eye.view[8]];
+    const a = spot();
+    eye.drag(100, 0, 800);
+    const b = spot();
+    const angle = Math.acos(a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]!);
+    // sideways the ground is as much shorter as the latitude makes it
+    const off = Math.sin(
+      Math.acos(
+        a[0]! * places.earth.frame[1] + a[1]! * places.earth.frame[4] + a[2]! * places.earth.frame[7],
+      ),
+    );
+    expect(angle / (((100 / 800) * 1e6) / EARTH)).toBeCloseTo(off, 2);
+  });
+});
+
+describe('shapes', () => {
+  const d = JSON.parse(
+    readFileSync(new URL('../../../packages/assets/src/earth/data/today.json', import.meta.url), 'utf8'),
+  );
+  it('covers as much of the ball with triangles as the coasts go round', () => {
+    const biggest = d.shapes
+      .filter((s: { kind: string }) => s.kind === 'coast')
+      .map((s: { ring: number[] }) => closed(steps(s.ring, d.step)))
+      .sort((a: number[], b: number[]) => area(b) - area(a))[0];
+    const c = new Cutter();
+    c.add([biggest], [0, 0, 0]);
+    const { points, order } = c.mesh();
+    let sum = 0;
+    const at = (i: number): number[] => [0, 1, 2].map((k) => points[order[i]! * 6 + k]!);
+    for (let i = 0; i < order.length; i += 3) {
+      const [p, q, r] = [at(i), at(i + 1), at(i + 2)] as [number[], number[], number[]];
+      const [u, v] = [q.map((x, k) => x - p[k]!), r.map((x, k) => x - p[k]!)] as [number[], number[]];
+      sum +=
+        Math.hypot(
+          u[1]! * v[2]! - u[2]! * v[1]!,
+          u[2]! * v[0]! - u[0]! * v[2]!,
+          u[0]! * v[1]! - u[1]! * v[0]!,
+        ) / 2;
+    }
+    const want = area(biggest) * (Math.PI / 180) ** 2;
+    expect(sum / want).toBeGreaterThan(0.99);
+    expect(sum / want).toBeLessThan(1.01);
+  });
+  it('knows inside from outside, and keeps the ends of a line', () => {
+    expect(inside([0, 0, 10, 0, 10, 10, 0, 10], 5, 5)).toBe(true);
+    expect(inside([0, 0, 10, 0, 10, 10, 0, 10], 15, 5)).toBe(false);
+    expect(plainer([0, 0, 1, 0.001, 2, 0], 0.01)).toEqual([0, 0, 2, 0]);
+  });
+});
+
+describe('dates', () => {
+  it('has no year 0', () => {
+    expect(sayWhen(2025, 1)).toBe('AD 1');
+    expect(sayWhen(2026, 1)).toBe('1 BC');
+    expect(sayWhen(276, 1)).toBe('1750');
+    expect(sayWhen(6.6e7, 1e6)).toBe('66 million years ago');
+  });
+});
+
+describe('the stars', () => {
+  const all = Object.keys(lives) as StarId[];
+  it('grow and shrink without a jump, until they burst', () => {
+    for (const id of all) {
+      const { born, last, end } = lives[id];
+      for (const k of spansOf(id)) {
+        let was = wide(id, k.from);
+        for (let t = k.from; t > Math.max(k.to, last); t -= k.speed / 30) {
+          const is = wide(id, t);
+          if (t > end.at || t < end.at - end.first)
+            expect(Math.abs(Math.log(is / was)), `${id} ${t}`).toBeLessThan(0.35);
+          was = is;
+        }
+      }
+      expect(born).toBeGreaterThan(last);
+    }
+  });
+  it('never stand inside themselves', () => {
+    for (const id of all)
+      for (let i = 0; i <= 4000; i++) {
+        const t = lives[id].born + ((lives[id].last - lives[id].born) * i) / 4000;
+        expect(stand(id, t), `${id} ${t}`).toBeGreaterThan(wide(id, t) * 1.35);
+      }
+  });
+  it('have something to say at every moment of their lives', () => {
+    for (const id of all)
+      for (let i = 1; i < 2000; i++) {
+        const from = Math.min(lives[id].born, 4.5665e9);
+        const t = from + ((lives[id].last - from) * i) / 2000;
+        expect(sayOf(id, t), `${id} ${t}`).not.toBe('');
+      }
+  });
+  it('are as wide today as they have been measured', () => {
+    expect(wide('sun', 0) / SUN).toBeCloseTo(1);
+    expect(wide('supergiant', 0) / SUN).toBeCloseTo(764);
+    expect(wide('sun', -7.59e9) / SUN).toBeCloseTo(256);
+  });
+});

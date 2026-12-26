@@ -1,0 +1,8 @@
+[
+ {"id": "everything", "name": "Everything"},
+ {"id": "people", "name": "People", "types": ["person", "event", "work"]},
+ {"id": "states", "name": "States", "types": ["state", "place"]},
+ {"id": "ideas", "name": "Ideas", "types": ["idea", "work"], "about": "idea"},
+ {"id": "animals", "name": "Animals", "types": ["animal"]},
+ {"id": "sky", "name": "The sky", "types": ["star", "planet", "black-hole", "comet", "nebula"]}
+]

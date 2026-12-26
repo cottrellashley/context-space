@@ -1,0 +1,98 @@
+[
+ {"id": "british-empire",
+  "type": "state",
+  "name": "The British Empire",
+  "say": "It holds a line of colonies in America until 1783.",
+  "when": "1706/2000",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["kingdom-of-great-britain","british-colonial-empire"],"point":[-1.8,52.6]}}
+  ]},
+ {"id": "kingdom-of-france",
+  "type": "state",
+  "name": "France",
+  "say": "It loses Canada to Britain in 1763, and helps the United States from 1778.",
+  "when": "0990/1792",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["kingdom-of-france","new-france","first-french-colonial-empire","french-india"],"point":[2.4,46.6]}}
+  ]},
+ {"id": "spanish-empire",
+  "type": "state",
+  "name": "The Spanish Empire",
+  "say": "The largest state in the Americas in Franklin’s lifetime.",
+  "when": "1516/1932",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["kingdom-of-spain","spanish-empire"],"point":[-3.7,40]}}
+  ]},
+ {"id": "united-states",
+  "type": "state",
+  "name": "The United States",
+  "say": "It begins with the Declaration of Independence.",
+  "when": "1776/..",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["united-states-of-america"],"point":[-80,39]}}
+  ]},
+ {"id": "mughal-empire",
+  "type": "state",
+  "name": "The Mughal Empire",
+  "say": "It loses nine tenths of its land while Franklin is alive.",
+  "when": "1529/1859",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["mughal-empire"],"point":[78,26]}}
+  ]},
+ {"id": "qing-dynasty",
+  "type": "state",
+  "name": "Qing China",
+  "say": "It grows by about a quarter while Franklin is alive.",
+  "when": "1645/1912",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["qing-dynasty"],"point":[108,34]}}
+  ]},
+ {"id": "ottoman-empire",
+  "type": "state",
+  "name": "The Ottoman Empire",
+  "say": "It holds the eastern Mediterranean.",
+  "when": "1305/1924",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["ottoman-empire"],"point":[33,39.5]}}
+  ]},
+ {"id": "russian-empire",
+  "type": "state",
+  "name": "The Russian Empire",
+  "say": "It reaches the Pacific.",
+  "when": "1721/1917",
+  "matters": {"across":40000000,"over":3000},
+  "map": {"region":"history","complexity":0.9},
+  "source": "cliopatria",
+  "note": "Borders are one reading of history. Historians dispute many of them.",
+  "where": [
+   {"at":{"on":"earth","borders":["russian-empire"],"point":[60,60]}}
+  ]}
+]
