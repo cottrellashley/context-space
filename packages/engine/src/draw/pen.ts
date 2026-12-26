@@ -19,6 +19,10 @@ export interface Sheet {
     counterclockwise?: boolean,
   ): void;
   rect(x: number, y: number, width: number, height: number): void;
+  /**
+   * Only a line needs this. What is filled is closed by itself, and a browser measures the whole path each time it is asked to close a
+   * part of it, so a path of hundreds of small shapes is drawn many times quicker without.
+   */
   closePath(): void;
 }
 

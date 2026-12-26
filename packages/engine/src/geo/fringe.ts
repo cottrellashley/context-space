@@ -78,8 +78,8 @@ export class Fringe {
     to.moveTo(globe.x, globe.y);
     globe.lay(x + p * long, y + q * long, z + r * long);
     to.lineTo(globe.x, globe.y);
+    // it is filled, and what is filled is closed by itself
     globe.lay(x + u * wide, y + v * wide, z + w * wide);
     to.lineTo(globe.x, globe.y);
-    to.closePath();
   }
 }

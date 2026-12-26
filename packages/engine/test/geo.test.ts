@@ -401,7 +401,9 @@ describe('rings that are cut by the edge of what can be seen', () => {
       .clear()
       .add(blob(towards(0.2, 0.1), 0.6, 0.2, false, 100).rings)
       .path(page);
-    expect(page.loops.map((loop) => loop.length)).toEqual([200]);
+    // two numbers for each of its hundred corners, and two more for the way back to the first
+    expect(page.loops.map((loop) => loop.length)).toEqual([202]);
+    expect(page.loops[0]!.slice(-2)).toEqual(page.loops[0]!.slice(0, 2));
     expect(cut.empty).toBe(false);
   });
 
@@ -632,10 +634,7 @@ describe('lines that are not whole', () => {
     const cut = new Cut(globe).add(land.at(0.004));
     const whole = new Traced();
     cut.dashes(0.1, 0)(whole);
-    // the last side of a ring is drawn too, and is not in the other sum
-    const all = lengthOf(drawn(globe, land.at(0.004)));
-    expect(lengthOf(whole)).toBeGreaterThan(all);
-    expect(lengthOf(whole)).toBeLessThan(all * 1.04);
+    expect(lengthOf(whole)).toBeCloseTo(lengthOf(drawn(globe, land.at(0.004))), 9);
     // moved along by half a period, the lines are where the gaps were, and the two together are all of it
     const lines = new Traced();
     const gaps = new Traced();

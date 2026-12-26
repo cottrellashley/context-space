@@ -202,7 +202,7 @@ export class Cut {
   readonly #linesPart: Trace = (to) => {
     for (let i = this.#a; i < this.#b; i++) {
       this.#stretch(to, i, true);
-      if (this.#whole[i]) to.closePath();
+      if (this.#whole[i]) to.lineTo(this.#startX, this.#startY);
     }
   };
 
@@ -239,7 +239,7 @@ export class Cut {
       if (this.#gap[i] !== 0) this.globe.rim(to, this.#goes[i]!, this.#gap[i]!);
       i = this.#next[i]!;
     } while (i !== first);
-    to.closePath();
+    to.lineTo(this.#startX, this.#startY);
   }
 
   /** A ring of a few corners, drawn round. It is an island so small that its corners are not its own but ours. */
@@ -261,7 +261,18 @@ export class Cut {
       const y = at(k, 1);
       to.quadraticCurveTo(x, y, (x + at(k + 1, 0)) / 2, (y + at(k + 1, 1)) / 2);
     }
-    to.closePath();
+  }
+
+  /**
+   * Where the outline in hand began. It is closed with a line to there. `closePath` would do the same, but each time a browser is
+   * asked for that it measures the whole path again, and with hundreds of rings in one path that took longer than all the rest.
+   */
+  #startX = 0;
+  #startY = 0;
+  #start(to: Sheet, x: number, y: number): void {
+    this.#startX = x;
+    this.#startY = y;
+    to.moveTo(x, y);
   }
 
   #stretch(to: Sheet, i: number, lift: boolean): void {
@@ -284,13 +295,13 @@ export class Cut {
           x *= back;
           y *= back;
         }
-        if (lift && p === this.#from[i]! * 2) to.moveTo(x, y);
+        if (lift && p === this.#from[i]! * 2) this.#start(to, x, y);
         else to.lineTo(x, y);
       }
       return;
     }
     if (lift) {
-      to.moveTo(xy[p]!, xy[p + 1]!);
+      this.#start(to, xy[p]!, xy[p + 1]!);
       p += 2;
     }
     for (; p < end; p += 2) to.lineTo(xy[p]!, xy[p + 1]!);

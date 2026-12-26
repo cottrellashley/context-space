@@ -281,6 +281,7 @@ export class Ruling {
     this.#end = at;
   }
 
+  /** The strips are not closed one by one, because what is filled is closed by itself, and asking a browser for it is slow. */
   #trace(to: Sheet): void {
     const xy = this.#xy;
     for (let i = 0; i < this.#strips; i++) {
@@ -288,7 +289,6 @@ export class Ruling {
       let p = this.#begins[i]!;
       to.moveTo(xy[p]!, xy[p + 1]!);
       for (p += 2; p < end; p += 2) to.lineTo(xy[p]!, xy[p + 1]!);
-      to.closePath();
     }
   }
 }
