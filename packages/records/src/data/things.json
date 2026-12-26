@@ -1,0 +1,27 @@
+[
+ {"id": "hms-endeavour",
+  "kind": "thing",
+  "name": "HMS Endeavour",
+  "say": "The ship of Cook’s first voyage.",
+  "when": "1768-08-26/1771-07-12",
+  "size": 32,
+  "matters": {"across":25000000,"over":60},
+  "map": {"region":"history","complexity":0.8},
+  "arrive": {"when":"1769-10-06","across":9000000},
+  "source": "wp-cook-1",
+  "where": [
+   {"when":"1768-08-26","source":"wp-cook-1","at":"plymouth"},
+   {"when":"1768-11-15/1768-12-02","via":[[-6,48],[-16.9,32.6],[-23,14],[-30,0]],"by":"sea","source":"wp-cook-1","at":"rio"},
+   {"when":"1769-04-13/1769-07-13","via":[[-60,-50],[-67,-56.2],[-85,-58],[-120,-40]],"by":"sea","source":"wp-cook-1","at":"tahiti"},
+   {"when":"1769-10-07","via":[[-151,-30],[-148,-40]],"by":"sea","title":"New Zealand","say":"The ship reaches New Zealand and sails right round it.","source":"wp-cook-1","at":{"on":"earth","point":[178,-38.7]}},
+   {"when":"1770-01-16~/1770-02-05","via":[[178.8,-37.6],[172.5,-34.2],[173.5,-39.3]],"by":"sea","sure":"likely","source":"wp-cook-1","at":"queen-charlotte"},
+   {"when":"1770-04-19","via":[[178,-40.5],[167.5,-47.6],[172.3,-40.5]],"by":"sea","source":"wp-cook-1","at":{"on":"earth","point":[149.3,-37.8]}},
+   {"when":"1770-04-29/1770-05-06","via":[[150.3,-37.5]],"by":"sea","say":"They land on the east coast of Australia for the first time.","source":"wp-cook-1","at":"botany-bay"},
+   {"when":"1770-06-11","via":[[153.9,-28.6],[153.3,-24.6],[149.5,-20.3]],"by":"sea","title":"The Great Barrier Reef","say":"The ship runs aground on the Great Barrier Reef.","source":"wp-cook-1","at":{"on":"earth","point":[145.6,-15.8]}},
+   {"when":"1770-06-16/1770-08-03","source":"wp-cook-1","at":{"on":"earth","point":[145.25,-15.46]}},
+   {"when":"1770-08-22","source":"wp-cook-1","at":{"on":"earth","point":[142.4,-10.7]}},
+   {"when":"1770-10-10~/1770-12-26","via":[[130,-9.5],[115,-10]],"by":"sea","sure":"likely","source":"wp-cook-1","at":"batavia"},
+   {"when":"1771-03-14~/1771-04-15~","via":[[104,-7],[70,-20],[32,-31.5],[22,-35.5]],"by":"sea","sure":"likely","source":"wp-cook-1","at":"cape-town"},
+   {"when":"1771-07-12","via":[[-5.7,-15.9],[-25,5],[-28,38],[-5.2,49.6]],"by":"sea","source":"wp-cook-1","at":{"on":"earth","point":[1.41,51.2]}}
+  ]}
+]

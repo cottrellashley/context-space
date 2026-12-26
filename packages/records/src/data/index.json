@@ -1,0 +1,11 @@
+{
+ "format": "records@1",
+ "files": [
+  "places.json",
+  "people.json",
+  "events.json",
+  "things.json",
+  "ideas.json",
+  "states.json"
+ ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/records",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Everything that has a time and a place, as data, and the reader that says where each of it is at a date.",
+  "exports": { ".": "./src/index.ts" }
+}

@@ -613,6 +613,7 @@ let acted = 0;
 function heading(): { name: string; say: string } {
   const h = eye.high;
   const at = eye.place.id;
+  if (said && !eye.trip) return said;
   if (h > 7e22)
     return { name: 'The universe', say: say(moments.universe, ago, 2e8) || 'Each stroke is a galaxy.' };
   if (h > 2e18 || at === 'galaxy')
