@@ -35,7 +35,7 @@
   "where": [
    {"at":{"on":"earth","borders":["kingdom-of-spain","spanish-empire"],"point":[-3.7,40]}}
   ]},
- {"id": "united-states",
+ {"id": "united-states","page": "united-states",
   "type": "state",
   "name": "The United States",
   "say": "It begins with the Declaration of Independence.",

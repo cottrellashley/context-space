@@ -10,6 +10,7 @@ import {
   toward,
   UNIT,
 } from './ground.ts';
+import { type State, strength } from './rule.ts';
 import type { At, Entry, Lens, Link, Source, Stay, Sure } from './types.ts';
 import { DAY, readWhen, type Span, type Window } from './when.ts';
 
@@ -58,13 +59,20 @@ export interface Step {
   /** How wide a view suits it, in metres. */
   readonly across: number;
 }
-export interface View {
-  readonly year: number;
-  /** How wide the view is, in metres. */
-  readonly across: number;
-  /** How long a time the clock is about, in years. */
-  readonly over: number;
-  readonly lens?: string;
+export interface Plain {
+  readonly id: string;
+  readonly name: string;
+  readonly say: string;
+  readonly when?: string;
+  readonly sure?: Sure;
+  readonly note?: string;
+  readonly sources: readonly Source[];
+  readonly ties: readonly {
+    readonly as: Link['as'];
+    readonly id: string;
+    readonly name: string;
+    readonly type: string;
+  }[];
 }
 
 /**
@@ -425,21 +433,61 @@ export class Records {
     });
   }
 
-  /**
-   * What is worth showing in a view, and where it is, with what matters most first. Each record says how wide a view and how
-   * long a time it still matters in, and only that decides. An event stays in sight for a while on either side.
-   */
-  worth(view: View): { readonly entry: Entry; readonly where: Where; readonly now: boolean }[] {
-    const types = this.lenses.find((l) => l.id === view.lens)?.types;
-    const out: { entry: Entry; where: Where; now: boolean }[] = [];
+  /** The object that an asset belongs to. A person belongs to the Earth, and the Earth to the Solar System. */
+  objectOf(e: Entry, deep = 0): string | undefined {
+    if (e.within) return e.within;
+    const at = e.where?.[0]?.at;
+    if (at === undefined || deep > 6) return undefined;
+    if (typeof at === 'string') {
+      const by = this.#by.get(at);
+      return by && this.objectOf(by, deep + 1);
+    }
+    if ('on' in at) return at.on;
+    if ('round' in at) return 'solar-system';
+    return 'toward' in at ? 'galaxy' : 'universe';
+  }
+  /** An object and all that hold it, from the inside out. */
+  within(object: string): string[] {
+    const out = [object];
+    for (let e = this.#by.get(object); e; e = this.#by.get(out.at(-1)!)) {
+      const next = this.objectOf(e);
+      if (!next || out.includes(next)) break;
+      out.push(next);
+    }
+    return out;
+  }
+  /** The ideas that an asset is tied to. If there are any, it lies on the border with the world of the mind. */
+  minds(e: Entry): Entry[] {
+    return [...new Set(this.tied(e).flatMap((t) => (t.other.type === 'idea' ? [t.other] : [])))];
+  }
+  /** What a plain page needs, with every name looked up, for an asset that has no page of its own. */
+  plain(id: string): Plain | undefined {
+    const e = this.#by.get(id);
+    if (!e) return undefined;
+    const places = (e.where ?? []).flatMap((s) => s.source ?? []);
+    const sources = [...new Set([e.source, ...places, ...(e.links ?? []).flatMap((l) => l.source ?? [])])];
+    const sure = e.where?.length === 1 ? e.where[0]!.sure : undefined;
+    return {
+      id,
+      name: e.name,
+      say: e.say ?? '',
+      ...(e.when && { when: e.when }),
+      ...(sure && { sure }),
+      ...(e.note && { note: e.note }),
+      sources: sources.flatMap((s) => this.sources[s] ?? []),
+      ties: this.tied(e).map((t) => ({ as: t.as, id: t.other.id, name: t.other.name, type: t.other.type })),
+    };
+  }
+
+  /** What is worth showing, where it is and how strongly it is there, with what matters most first. */
+  worth(s: State): { readonly entry: Entry; readonly where: Where; readonly strength: number }[] {
+    const out: { entry: Entry; where: Where; strength: number }[] = [];
     for (const entry of this.all) {
-      if (entry.matters.across < view.across || entry.matters.over < view.over) continue;
-      if (types && !types.includes(entry.type)) continue;
+      const k = strength(this, entry, s);
+      if (k <= 0) continue;
       const w = this.span(entry);
-      const near = w.to - w.from < view.over / 40 ? view.over / 120 : 0;
-      if (view.year < w.from - near || view.year > w.to + near) continue;
-      const where = this.where(entry, Math.max(w.from, Math.min(w.to, view.year)));
-      if (where) out.push({ entry, where, now: view.year >= w.from && view.year <= w.to });
+      const where = this.where(entry, Math.max(w.from, Math.min(w.to, s.year)));
+      if (where) out.push({ entry, where, strength: k });
     }
     return out.sort((a, b) => b.entry.matters.across - a.entry.matters.across);
   }

@@ -1,0 +1,11 @@
+{
+ "person": {"face": "caps", "rank": 14, "touch": "follow"},
+ "animal": {"face": "caps", "rank": 11, "touch": "follow"},
+ "thing": {"face": "italic", "rank": 10, "touch": "follow"},
+ "event": {"face": "italic", "rank": 12, "touch": "visit"},
+ "continent": {"face": "caps", "rank": 20, "touch": "visit"},
+ "place": {"face": "caps", "rank": 5},
+ "state": {"drawn": true},
+ "idea": {"drawn": true},
+ "work": {"drawn": true}
+}

@@ -64,7 +64,16 @@ export interface Entry {
   /** How large it is, in metres across. */
   readonly size?: number;
   /** The widest view, in metres, and the longest stretch of time, in years, in which it is still worth showing. */
-  readonly matters: { readonly across: number; readonly over: number };
+  readonly matters: {
+    readonly across: number;
+    readonly over: number;
+    /** The narrowest view, in metres, in which it still means something. The name of a continent has no use in a street. */
+    readonly close?: number;
+  };
+  /** The page that explains it, by name. Without one, a plain page is made from what is in here. */
+  readonly page?: string;
+  /** The object it belongs to. Its place says so already, unless it is an object that others belong to. */
+  readonly within?: string;
   /** Where the map puts it. Its scale comes from `size`. */
   readonly map?: { readonly region: string; readonly complexity: number };
   /** The best date and width of view to arrive at. */
@@ -80,6 +89,16 @@ export interface Lens {
   readonly id: string;
   readonly name: string;
   readonly types?: readonly string[];
+}
+/** How a type of asset is marked. One that is not in `types.json` is marked as an event is. */
+export interface Look {
+  readonly face?: 'caps' | 'italic';
+  /** Which comes first where there is not room for all. */
+  readonly rank?: number;
+  /** What a touch does: goes along its way, or goes to it. */
+  readonly touch?: 'follow' | 'visit';
+  /** The world draws it by itself, so it needs no mark. */
+  readonly drawn?: true;
 }
 export interface Source {
   readonly title: string;

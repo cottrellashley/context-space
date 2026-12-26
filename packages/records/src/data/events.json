@@ -60,6 +60,7 @@
    {"as":"about","to":"lightning-is-electricity"}
   ]},
  {"id": "kite-experiment",
+  "page": "kite-experiment",
   "type": "event",
   "name": "The kite",
   "say": "He is said to have flown a kite in a storm and drawn a spark from a key. The story was written down fifteen years later.",
