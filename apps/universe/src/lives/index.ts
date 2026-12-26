@@ -23,7 +23,7 @@ import type { Span } from '../pace.ts';
  * Whoever and whatever is in the records, in the world. Nothing in here knows of a person, a place or an event by name:
  * a record says where it is, how wide a view it is worth showing in, and what happens along its way.
  */
-const records = open();
+export const records = open();
 const NOW = 2026;
 /** How long a stretch of time is in view while the clock is held, in years. */
 const OVER = 4;
@@ -224,6 +224,24 @@ function round(e: Entry, year: number): PathPoint[] {
 const lookOf = (e: Entry): Look => looks[e.type] ?? {};
 const touch = (e: Entry): void => (lookOf(e).touch === 'follow' ? follow(e) : visit(e));
 
+/** Goes to anything in the records, by the way that suits it. What has no place is met at something that has. */
+function openIt(id: string, ago?: number): boolean {
+  const entry = records.get(id);
+  const to = entry && records.arrival(entry);
+  if (!entry || !to) return false;
+  const e = to.at;
+  const year = ago === undefined ? undefined : NOW - ago;
+  if (lookOf(e).drawn) {
+    const at = records.where(e, year ?? to.year)?.ground;
+    if (!at) return false;
+    leave();
+    world.go({ lon: at[0], lat: at[1], across: to.across, year: year ?? to.year, run: false });
+  } else if (lookOf(e).touch === 'follow')
+    follow(e, year ?? (e === entry ? Math.max(records.span(e).from, -1e5) + DAY : to.year));
+  else visit(e);
+  return true;
+}
+
 /** How long a stretch the clock is about. While it is held there is time to look at anything. */
 let over = OVER;
 let last = 0;
@@ -237,12 +255,8 @@ function clock(v: View): number {
 function show(view: View): Shown {
   if (asked) {
     // an address with the name of a record in it begins there
-    const e = records.get(asked);
+    openIt(asked);
     asked = '';
-    if (e?.where && !lookOf(e).drawn) {
-      if (lookOf(e).touch !== 'follow') visit(e);
-      else follow(e, Math.max(records.span(e).from, -1e5) + DAY);
-    }
   }
   if (view.lens === 'land') return {};
   const { year } = view;
@@ -325,7 +339,14 @@ function show(view: View): Shown {
       rank: mine ? 1000 : first ? 500 - n : (look.rank ?? 9) - n,
       face,
       align: 'left',
-      ...(mine ? { to: leave } : opens(e) && { to: () => touch(e) }),
+      ...(mine
+        ? { to: leave }
+        : opens(e) && {
+            to: () => {
+              touch(e);
+              world.chose(e.id);
+            },
+          }),
     });
     if (!mine && !(e === visited)) strokes.push(spot(at, e.type === 'place' ? 3.5 : 5));
   }
@@ -363,6 +384,11 @@ export const lives: Guest = {
     });
   },
   show,
+  open: openIt,
+  leave,
+  get now() {
+    return visited?.id ?? followed?.entry.id;
+  },
   spans() {
     if (!visited) return followed?.spans ?? [];
     // nothing happens in one day of a thing that lasts for ages

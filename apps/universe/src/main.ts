@@ -1,11 +1,13 @@
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
+import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { clamp, mix } from '@hkp/engine';
 import tokens from '@hkp/look/tokens.json';
 import { MiniMap } from '@hkp/minimap';
+import { SidePage } from '@hkp/pages';
 import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
 import { assets, HOME } from './assets.ts';
 import { moments, moonFar, spans } from './data.ts';
@@ -29,6 +31,7 @@ import {
   planetAt,
   type Whereabouts,
 } from './places.ts';
+import { plainPage } from './plain.ts';
 import { BALL, SKY } from './shaders.ts';
 import { Sky } from './sky.ts';
 import {
@@ -67,11 +70,13 @@ let sharp = Math.min(devicePixelRatio || 1, 2);
 const resize = (): void => {
   [W, H] = [innerWidth, innerHeight];
   phone = W < 721;
-  focal = Math.min(1.25 * W, 1.02 * H) * (phone ? 1.12 : 1);
+  const { right, bottom } = is.room;
+  focal = Math.min(1.25 * (W - right), 1.02 * (H - (phone ? bottom : 0))) * (phone ? 1.12 : 1);
   // on a narrow desk the thing that is held makes room for the map
+  const aside = clamp((1400 - W + right * 0.6) * 0.3, 0, 110) * (1 - right / W);
   mid = [
-    (W - is.room.right) / 2 + (phone ? 0 : clamp((1400 - W) * 0.3, 0, 110) * (is.room.right ? 0.5 : 1)),
-    (H - is.room.bottom) * (phone ? (is.room.bottom ? 0.52 : 0.43) : 0.485),
+    (W - right) / 2 + (phone ? 0 : aside),
+    (H - bottom) * (phone ? mix(0.43, 0.6, clamp(bottom / (H * 0.5))) : 0.485),
   ];
 };
 addEventListener('resize', resize);
@@ -406,6 +411,7 @@ const world: World = {
     const D = Math.PI / 180;
     eye.lean(facing(places.earth, lon * D, lat * D), (across * focal) / W, 1 - Math.exp(-dt * 2.4));
   },
+  chose: (id) => side.turn(id),
   get view() {
     return view();
   },
@@ -574,7 +580,7 @@ function onGround(a: Asset, off: Vec): Name | undefined {
   const l = local(a.lon!, a.lat!);
   if (dot(l, e) < p.radius * 1.12 && dot(l, unit(e)) < 0.35) return undefined;
   const v = turned(eye.view, turned(p.frame, add(times(l, p.radius), e, -1)));
-  const n = nameAt(a.id, a.name, v, 0, is.picked === a ? 99 : a.rank, () => pick(a.id));
+  const n = nameAt(a.id, a.name, v, 0, is.picked === a ? 99 : a.rank, () => chosen(a.id));
   return n && { ...n, ring: page(v) };
 }
 /** TRAPPIST-1 e, and the small red star that it always shows the same side to. */
@@ -866,7 +872,7 @@ function draw(dt: number): void {
     const id = a.holds;
     const inside = near && (!id || isHome(id)) && id !== 'solar-system';
     const s = inside ? spots.get(a.id) : id && thereIs(id, is.ago) ? { v: inView(id), r: 0 } : undefined;
-    return s && nameAt(a.id, a.name, s.v, s.r, a.rank, id && (() => pick(a.id)));
+    return s && nameAt(a.id, a.name, s.v, s.r, a.rank, id && (() => chosen(a.id)));
   }
 
   // ---- whoever else is on the Earth
@@ -930,7 +936,32 @@ function heading(): { readonly name: string; readonly say: string } {
 }
 platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
-const map = new MiniMap($('#mini'), { pick, has: (id) => id in places });
+/** The page beside the universe. It says where it wants to go, and the universe takes the reader there. */
+const side = new SidePage<Stand>($('#open'), {
+  go: (id, t) => reach(id, t),
+  stand: () => standHere(),
+  back: (s) => goBack(s),
+  read: plainPage,
+});
+/** What the reader is with: something small that they touched, somebody they follow, or else what is held. */
+const withNow = (): string => is.picked?.id ?? guests.find((g) => is.at === 'earth' && g.now)?.now ?? is.at;
+/** Whether there is a page about something. One that nobody has written is made from its record. */
+const readable = (id: string): boolean => side.has(id) || plainPage(id) !== undefined;
+$('#here .read').addEventListener('click', () => side.open(withNow()));
+/** A touch by the reader. A page that is open turns to what they chose. */
+function chosen(id: string): void {
+  pick(id);
+  side.turn(id);
+}
+/** Anywhere at all, by its name: something that is held, something small on it, or anything in the records. */
+function reach(id: string, t?: number): void {
+  const how: Going = t === undefined ? {} : { ago: t, run: false };
+  if (id in places || is.find(id)) {
+    for (const g of guests) g.leave?.();
+    pick(id, how);
+  } else guests.some((g) => g.open?.(id, t));
+}
+const map = new MiniMap($('#mini'), { pick: chosen, has: (id) => id in places });
 const lensNav = $('#lens');
 for (const [id, text] of [
   ['all', 'Both'],
@@ -960,9 +991,16 @@ function tell(dt = 0): void {
     dark,
     dt,
   });
+  side.show({ ago: is.ago, dark, dt });
+  if (Math.abs(side.room.right - is.room.right) + Math.abs(side.room.bottom - is.room.bottom) > 0.1) {
+    Object.assign(is.room, side.room);
+    resize();
+  }
   const w = heading();
   write('#here h2', w.name);
   write('#here .say', eye.trip ? '' : w.say);
+  const id_ = withNow();
+  $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
   write(
     '#here .touch',
     acted > 2 || eye.trip
@@ -1046,6 +1084,8 @@ interface Stand {
   readonly ago: number;
   readonly lens: Lens;
   readonly picked?: string | undefined;
+  /** Whoever was followed. */
+  readonly with?: string | undefined;
 }
 const standHere = (): Stand => ({
   at: is.going ?? is.at,
@@ -1054,10 +1094,13 @@ const standHere = (): Stand => ({
   ago: is.ago,
   lens: is.lens,
   picked: is.picked?.id,
+  with: is.at === 'earth' ? guests.find((g) => g.now)?.now : undefined,
 });
 function goBack(s: Stand): void {
   is.look(s.lens);
   ruled = '';
+  if (s.with && guests.some((g) => g.open?.(s.with!, s.ago))) return;
+  for (const g of guests) g.leave?.();
   go_(s.at, { high: s.high, view: s.view, ago: s.ago, run: false });
   toPick = s.picked ? is.find(s.picked) : undefined;
 }
@@ -1250,7 +1293,6 @@ addEventListener('keydown', (e) => {
 // --------------------------------------------------------------------------------------------------------------- the beat
 let before = 0;
 let stopped = false;
-let roomy = false;
 const took: number[] = [];
 function step(dt: number): void {
   sec += dt;
@@ -1310,8 +1352,6 @@ function frame(t: number): void {
   const dt = Math.min(0.05, Math.max(0.001, (t - before) / 1000));
   if (before) took.push(t - before);
   before = t;
-  if (is.room.right || is.room.bottom || roomy) resize();
-  roomy = is.room.right + is.room.bottom > 0;
   step(dt);
   is.settle();
   draw(dt);
@@ -1344,6 +1384,8 @@ void Promise.all(
 Object.assign(window, {
   universe: {
     is,
+    side,
+    reach,
     pick,
     stand: standHere,
     back: goBack,

@@ -15,6 +15,7 @@ import { GROUPS, type GroupId, KINDS, type Kind } from './kinds.ts';
 import { LOOKS } from './looks.ts';
 
 export { GROUPS, KINDS, type Kind } from './kinds.ts';
+export { LOOKS } from './looks.ts';
 
 /** What the universe tells the map on each frame. The map keeps no state of the world for itself. */
 export interface MapState {
@@ -40,7 +41,8 @@ export interface MapAsks {
 type Colour = readonly [number, number, number];
 const hex = (s: string): Colour =>
   [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16) / 255) as unknown as Colour;
-function surfaceOf(dark: boolean): Surface {
+/** The colours of the two surfaces, for anything else that is drawn in this way. */
+export function surfaceOf(dark: boolean): Surface {
   const t = tokens[dark ? 'board' : 'paper'];
   const c = (k: keyof typeof t): Colour => hex(t[k]);
   return {

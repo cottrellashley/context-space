@@ -1,22 +1,36 @@
 ---
 name: The electron
-gloss: a small particle with an electric charge
-idea: lightning-is-electricity
+gloss: a part of every atom
+figure: buildup
+note: This picture is worked out from the rule for two slits. It is not a recording of an experiment.
 ---
-The electron is a particle, and it carries an electric charge. Every atom has at least one. Nobody has found any size to it.
 
-- [The first seconds](go:first-atoms@13787000000) *Left over*. Nearly all the electrons there were met their opposites and vanished. About one in a billion was left.
-- [The first atoms](go:first-atoms@13786630000) *Bound*. Some hundred thousand years later it was cool enough for electrons to stay with atoms.
-- [April 1897](go:electron-is-found@129) *Found*. J. J. Thomson said that the rays in an empty glass tube are streams of particles, far lighter than any atom.
+It arrives in one place, like a grain. Where it can arrive is spread out, like a wave.
 
-## Where it is
+- [The first seconds](go:first-atoms@13787000000) *Left over*. Nearly all the electrons there were meet their opposites and vanish. About one in a billion is left.
+- [The first atoms](go:first-atoms@13786630000) *Bound*. It has become cool enough for electrons to stay with atoms.
+- [1897](go:electron-is-found@129) *Found*. J. J. Thomson bends the rays in an empty glass tube. They are made of particles, and he says that these are parts of atoms.
+- [1924](go:electron@102) *Perhaps a wave*. Louis de Broglie suggests that matter has a wavelength.
+- [1927](go:electron@99) *A wave*. Clinton Davisson and Lester Germer fire electrons at a crystal of nickel. They come back in a pattern, as waves would.
+- [1989](go:electron@37) *One at a time*. Akira Tonomura and others watch the pattern grow from single electrons.
 
-There are electrons in everything, so this page has no place of its own. The universe takes you to where they first settled into atoms, and to [the day when people learned of them](go:electron-is-found).
+## What the picture shows
 
-## How it moves
+Each dot is one electron that has passed two slits. Nothing says where the next one will land. The stripes come only when there are many.
 
-An electron can behave like a wave. In 1927 two groups sent electrons through a crystal or a thin film of metal, and saw the pattern that waves make. What this means is the subject of quantum mechanics.
+Close one slit and the stripes go. So with both open, each electron has to do with both of them, although it is always found in one place.
 
-[Many ways at once](lesson:paths)
+## The idea behind it
 
-[The map of these ideas](plate:integral)
+[Quantum mechanics](page:quantum-mechanics) gives the rule. Add something for every way that the electron could have gone, and the sum says how likely each place is. [Sum over histories](lesson:paths) is the lesson that builds it, step by step.
+
+## Where you have met it
+
+The spark at the key of [Franklin’s kite](page:kite-experiment) was electrons on the move, nearly a century and a half before anybody knew of them.
+
+## Sources
+
+- [Wikipedia, Electron](https://en.wikipedia.org/wiki/Electron)
+- [American Physical Society, Discovery of the electron](https://www.aps.org/apsnews/2000/10/discovery-of-the-electron)
+- [Wikipedia, Davisson and Germer's experiment](https://en.wikipedia.org/wiki/Davisson-Germer_experiment)
+- [Physics World, The double-slit experiment](https://physicsworld.com/a/the-double-slit-experiment/)
