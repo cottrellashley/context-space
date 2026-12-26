@@ -36,6 +36,18 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://home.cern/science/physics/early-universe/',
   },
+  'clementi-1963': {
+    title: 'Atomic Screening Constants from SCF Functions',
+    by: 'E. Clementi and D. L. Raimondi, in Journal of Chemical Physics 38',
+    year: 1963,
+    url: 'https://doi.org/10.1063/1.1733573',
+  },
+  'cordero-2008': {
+    title: 'Covalent radii revisited',
+    by: 'Beatriz Cordero and others, in Dalton Transactions',
+    year: 2008,
+    url: 'https://doi.org/10.1039/b801115j',
+  },
   'lemos-2026': {
     title: 'Comments on the origin of pendulums: the controversy surrounding the pulsilogium',
     by: 'Luan Santos Lemos, in Revista Brasileira de Ensino de Física 48',
@@ -59,6 +71,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'S. Navas and others, in Physical Review D 110',
     year: 2024,
     url: 'https://pdg.lbl.gov/2024/',
+  },
+  'nave-2026': {
+    title: 'HyperPhysics: The Most Probable Radius',
+    by: 'R. Nave, at Georgia State University',
+    year: 2026,
+    url: 'https://hyperphysics.gsu.edu/hbase/quantum/hydr.html',
   },
   'nist-2014': {
     title: 'Toward New Precision in Measuring the Neutron Lifetime',
