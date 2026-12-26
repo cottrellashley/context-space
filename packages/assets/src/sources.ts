@@ -84,6 +84,13 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://www.esbnyc.com/about/facts-figures',
   },
+  'heath-1908': {
+    title: "The Thirteen Books of Euclid's Elements, translated from the text of Heiberg",
+    by: 'T. L. Heath',
+    year: 1908,
+    url: 'https://www.maths.tcd.ie/~dwilkins/Euclid/Elements_Heath1908/BookI/EuclidElementsBk01Definitions_Heath1908.php',
+    licence: 'Public domain',
+  },
   'hemingway-2002': {
     title: 'The Kithara in Ancient Greece',
     by: 'Colette Hemingway, The Metropolitan Museum of Art',

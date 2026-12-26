@@ -1,7 +1,8 @@
 import { clamp, ease, mix, type Pen, TAU, type Trace, type View } from '@hkp/engine';
 import { box } from '../_shared/boxes.ts';
-import { opened } from '../_shared/coming.ts';
-import { type Dot, flow, solid } from '../_shared/marks.ts';
+import { nth, opened } from '../_shared/coming.ts';
+import { between, type Dot, flow, solid } from '../_shared/marks.ts';
+import { setIn, TYPE, type Word } from './text.ts';
 
 /** One long edge of a page, from the spine outwards: the four points that a curve is made with. */
 type Edge = readonly [spine: Dot, near: Dot, far: Dot, end: Dot];
@@ -23,6 +24,9 @@ const UNDER = [
 const [BEGIN, END] = [0.2, 0.9];
 /** Where a line ends that has the great letter beside it, and where the last line of a chapter ends. */
 const [BESIDE, LAST] = [0.515, 0.57];
+
+/** A large page has this many lines, and a small one has room for only so many. */
+const [MOST, FEWEST] = [9, 6];
 
 /** A page is turned every so many seconds, and takes this long. */
 const [EVERY, TURN] = [7.5, 1.4];
@@ -60,6 +64,26 @@ function on({ upper, lower }: Page, out: number, down: number): Dot {
   return [x, mix(top, along(lower, out)[1], down)];
 }
 
+/** The points of a line of type, from its left to its right. */
+function rule(leaf: Page, from: number, till: number, down: number): Dot[] {
+  const [left, right] = leaf.upper[3][0] < 0 ? [till, from] : [from, till];
+  return Array.from({ length: 13 }, (_, i) => on(leaf, mix(left, right, i / 12), down));
+}
+
+const lengthOf = (points: readonly Dot[]): number =>
+  points.reduce(
+    (sum, [x, y], i) => sum + (i ? Math.hypot(x - points[i - 1]![0], y - points[i - 1]![1]) : 0),
+    0,
+  );
+
+/** What is written, on a left page and the right one beside it, and then on the next two, and so on round again. */
+const WRITTEN = ((): Word[][][] => {
+  const upTo = (till: number, lines: number): number[] =>
+    Array(lines).fill(lengthOf(rule(page(1, 0), BEGIN, till, 0)));
+  const lines = [...upTo(BESIDE, 4), ...upTo(END, MOST - 4), ...upTo(END, MOST - 1), ...upTo(LAST, 1)];
+  return setIn(lines).flatMap((opening) => [opening.slice(0, MOST), opening.slice(MOST)]);
+})();
+
 /** Round a page, but for the side that is in the spine. */
 const outline =
   ({ upper, lower }: Page, under = 0): Trace =>
@@ -74,7 +98,9 @@ const outline =
 
 export function draw(pen: Pen, { px, seconds, presence }: View): void {
   // there is room for more lines on a larger page, and they come in at the foot of it
-  const lines = mix(6, 9, ease(px, 45, 75));
+  const lines = mix(FEWEST, MOST, ease(px, 45, 75));
+  // and from near they can be read
+  const near = ease(px, 300, 400);
   opened(pen, presence, () => {
     for (const [under, weight] of UNDER) {
       for (const side of [-1, 1]) {
@@ -83,14 +109,17 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
         pen.ink(edge, { weight, ink: 'mind' });
       }
     }
-    leaf(pen, -1, 0, lines);
-    leaf(pen, 1, 0, lines);
-
     // it lies still for a while before a page is turned, so that nobody comes to it half way through one
     const turned = ((seconds % EVERY) - (EVERY - TURN)) / TURN;
+    // the pages are counted from the first, two to an opening. The left one lies there and the right one is turned
+    const left = 2 * Math.floor(seconds / EVERY);
+    const text = (page: number): readonly Word[][] => WRITTEN[page % WRITTEN.length]!;
+    leaf(pen, { across: -1, up: 0, lines, near, text: text(left) });
+    leaf(pen, { across: 1, up: 0, lines, near, text: text(turned > 0 ? left + 3 : left + 1) });
     if (turned > 0) {
       const angle = (ease(turned) * TAU) / 2;
-      leaf(pen, Math.cos(angle), Math.sin(angle), lines);
+      const [across, up] = [Math.cos(angle), Math.sin(angle)];
+      leaf(pen, { across, up, lines, near, text: text(across < 0 ? left + 2 : left + 1) });
     }
 
     pen.ink(
@@ -103,16 +132,26 @@ export function draw(pen: Pen, { px, seconds, presence }: View): void {
   });
 }
 
+interface Leaf {
+  readonly across: number;
+  readonly up: number;
+  /** How many lines there is room for. */
+  readonly lines: number;
+  /** How far they have turned into words, from 0 to 1. */
+  readonly near: number;
+  readonly text: readonly Word[][];
+}
+
 /** A page and what is on it. A chapter begins on every left one, with a great letter, and ends on every right one. */
-function leaf(pen: Pen, across: number, up: number, lines: number): void {
+function leaf(pen: Pen, { across, up, lines, near, text }: Leaf): void {
   const isLeft = across < 0;
   const leaf = page(across, up);
   const edge = outline(leaf);
   solid(pen, edge, 'mind', 0.035 * Math.abs(across));
   if (!isLeft) {
-    // it is darker where it goes down into the spine
+    // it is darker where it goes down into the spine, but not so far out that it is in the way of the words
     pen.within(edge, () =>
-      pen.hatch(box(0, -1, 0.0915 * across, 2), {
+      pen.hatch(box(0, -1, mix(0.0915, 0.075, near) * across, 2), {
         angle: 1.2,
         gap: 0.045,
         weight: 0.5,
@@ -122,17 +161,18 @@ function leaf(pen: Pen, across: number, up: number, lines: number): void {
     );
   }
 
-  pen.ink(
-    (to) => {
-      for (let row = 0; row < lines; row++) {
-        const down = (row + 1) / (lines + 1);
-        const end = isLeft ? endOnLeft(down, lines - row) : endOnRight(lines - row);
-        const points = Array.from({ length: 5 }, (_, i) => on(leaf, mix(BEGIN, end, i / 4), down));
-        flow(to, points);
-      }
-    },
-    { weight: 0.62, ink: 'mind' },
-  );
+  const write = (): void => {
+    for (let row = 0; row < lines; row++) {
+      const down = (row + 1) / (lines + 1);
+      const end = isLeft ? endOnLeft(down, lines - row) : endOnRight(lines - row);
+      // the first lines are the first that can be read
+      type(pen, rule(leaf, BEGIN, end, down), text[row]!, nth(near, row, MOST));
+    }
+  };
+  // on a page that stands nearly on its edge the ends of the words would stick out
+  if (near > 0 && up > 0) pen.within(edge, write);
+  else write();
+
   if (isLeft) {
     const [x, y] = on(leaf, 0.75, 0.265);
     pen.at({ x, y, size: 1 }, () =>
@@ -151,3 +191,34 @@ function endOnLeft(down: number, left: number): number {
 /** The same on a right page, where the last line is a short one. */
 const endOnRight = (left: number): number =>
   left < 1 ? mix(BEGIN, LAST, left) : mix(LAST, END, clamp(left - 1));
+
+/** One line of type. From far away it is a line, and as one comes near its words stand up out of it. */
+function type(pen: Pen, line: readonly Dot[], words: readonly Word[], near: number): void {
+  const stroke = { weight: 0.62, ink: 'mind' };
+  if (near === 0) {
+    pen.ink((to) => flow(to, line), stroke);
+    return;
+  }
+  words.forEach(({ text, wide, from, till }, i) => {
+    const middle = (from + till) / 2;
+    if (near < 1) {
+      // what is left of the line under this word
+      const start = i === 0 ? 0 : (words[i - 1]!.till + from) / 2;
+      const end = i === words.length - 1 ? 1 : (till + words[i + 1]!.from) / 2;
+      pen.ink((to) => flow(to, between(line, mix(start, middle, near), mix(end, middle, near))), stroke);
+    }
+    const [a, b] = [between(line, from, middle)[0]!, between(line, middle, till).at(-1)!];
+    const place = {
+      x: (a[0] + b[0]) / 2,
+      y: (a[1] + b[1]) / 2,
+      size: 1,
+      turn: Math.atan2(b[1] - a[1], b[0] - a[0]),
+    };
+    pen.at(place, () =>
+      // a page that is being turned is seen from its side, and so are the words on it
+      pen.stretch(Math.hypot(b[0] - a[0], b[1] - a[1]) / wide, near, () =>
+        pen.letters(text, 0, -0.306 * TYPE, { size: TYPE, face: 'body', ink: 'mind' }),
+      ),
+    );
+  });
+}

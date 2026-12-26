@@ -10,7 +10,12 @@ export const book = facts({
     complexity: 0.75,
     // the oldest piece of one is from about this year, and by the fourth century books were no longer rolls
     life: { from: fromYear(100), rise: 250 },
-    source: ['ohogan-2015', guess('The size is that of a page as wide as a hand is long.')],
+    source: [
+      'ohogan-2015',
+      // the words that are written in it
+      'heath-1908',
+      guess('The size is that of a page as wide as a hand is long.'),
+    ],
   },
   values: {},
   bounds: [-0.62, 0.615, -0.42, 0.37],
