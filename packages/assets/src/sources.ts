@@ -96,6 +96,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/',
   },
+  'nasa-saturn': {
+    title: 'Saturn: Facts',
+    by: 'NASA',
+    year: 2026,
+    url: 'https://science.nasa.gov/saturn/facts',
+  },
   'nist-2026': {
     title: 'Caffeine, in the NIST Chemistry WebBook',
     by: 'National Institute of Standards and Technology',
@@ -119,6 +125,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Daniele Oriti',
     year: 2018,
     url: 'https://arxiv.org/abs/1803.02577',
+  },
+  'pds-2026': {
+    title: "Vital Statistics for Saturn's Rings",
+    by: 'The Ring-Moon Systems Node of the Planetary Data System, SETI Institute',
+    year: 2026,
+    url: 'https://pds-rings.seti.org/saturn/saturn_rings_table.html',
   },
   'przytycki-2006': {
     title: '3-coloring and other elementary invariants of knots',
@@ -150,6 +162,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'David R. Williams, NASA Space Science Data Coordinated Archive',
     year: 2024,
     url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html',
+  },
+  'williams-2025': {
+    title: 'Saturn Fact Sheet',
+    by: 'David R. Williams, NASA Space Science Data Coordinated Archive',
+    year: 2025,
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html',
   },
   'woithe-2019': {
     title: 'Track inspection: how to spot subatomic particles',
