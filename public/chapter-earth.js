@@ -17,21 +17,23 @@ const EARTH_CHAPTER = {
   beats: [
     [0.00, "A cloud", "Gas and dust that older stars left behind begin to fall together."],
     [0.11, "It turns", "As it falls it turns faster, and it flattens into a disc."],
-    [0.26, "A star lights", "The middle is hot enough to burn. Its light drives the gas away."],
-    [0.35, "Planets gather", "Near the Sun only stone and iron stay solid. Further out there is ice as well."],
+    [0.26, "A star lights", "The middle shrinks, grows hot and shines."],
+    [0.33, "The giants gather", "Far out there is ice. Jupiter and Saturn grow first, and take gas."],
+    [0.43, "Worlds of stone", "The gas is gone. Near the Sun only stone and iron are left to gather."],
     [0.51, "The third one out", "Thousands of collisions build it. It is liquid rock all the way round."],
     [0.645, "The collision", "Another young planet strikes it a glancing blow."],
     [0.72, "The Moon", "What was thrown off goes round as a ring, and the ring gathers into the Moon."],
     [0.81, "A skin of stone", "The surface cools and cracks and sinks, and cools again."],
-    [0.88, "The late impacts", "Rocks that were left over still fall on both. The Moon keeps the scars."],
+    [0.88, "The late impacts", "Rocks that were left over still fall on both, fewer and fewer. The Moon keeps the scars."],
     [0.955, "The Earth", "It takes its place on the chart."],
   ],
-  dates: [[0, 4.6], [0.26, 4.567], [0.51, 4.55], [0.645, 4.51], [0.68, 4.5], [0.81, 4.45], [0.88, 4.1], [0.955, 3.85], [1, 3.8]],
+  // from docs/journey.md in the science of the journey. The date of the collision is a choice inside a range
+  dates: [[0, 4.568], [0.26, 4.567], [0.33, 4.566], [0.43, 4.563], [0.51, 4.55], [0.645, 4.51], [0.68, 4.5], [0.81, 4.498], [0.87, 4.45], [0.91, 4.25], [0.94, 3.92], [1, 3.8]],
 };
 
 const { earthStage, earthChapter } = (() => {
   const TAU = Math.PI * 2, clamp = (v, a = 0, b = 1) => (v < a ? a : v > b ? b : v), ss = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t;
-  const ORBITS = [0.17, 0.235, 0.31, 0.385, 0.55, 0.71, 0.85, 0.97], BODY = [0.010, 0.016, 0.017, 0.012, 0.048, 0.041, 0.027, 0.026], FIRST = [2.1, 0.4, 5.3, 3.3, 1.2, 4.1, 2.7, 5.9], FLAT = 0.37, TILT = -0.13, HIT = 0.68;
+  const ORBITS = [0.17, 0.235, 0.31, 0.385, 0.55, 0.71, 0.85, 0.97], BODY = [0.010, 0.016, 0.017, 0.012, 0.048, 0.041, 0.027, 0.026], FIRST = [2.1, 0.4, 5.3, 3.3, 1.2, 4.1, 2.7, 5.9], GATHER = [[0.42, 0.500], [0.415, 0.502], [0.41, 0.505], [0.425, 0.506], [0.325, 0.410], [0.335, 0.420], [0.36, 0.445], [0.37, 0.455]], FLAT = 0.37, TILT = -0.13, HIT = 0.68;
   const spin = (r) => 0.17 / Math.pow(r, 1.5);
   // `at`: { cx, cy, R, re, sun: [x, y, s], earth: [x, y, s] } in pixels: the middle of the scene, the reach of the disc, the size of the Earth in it, and the two places on the chart where they end
   function earthStage(j, sec, at) {
@@ -39,7 +41,7 @@ const { earthStage, earthChapter } = (() => {
     // the system draws back to where the Sun stands on the chart while its third planet comes forward
     const near = Math.sin(clamp((j - 0.47) / 0.13) * Math.PI) * 0.28, S = { x: mix(at.cx, at.sun[0], go), y: mix(at.cy, at.sun[1], go), R: mix(at.R, at.sun[2] * 1.15, go) * (1 + near) };
     const round = (r, a, o = S) => { const x = Math.cos(a) * r * o.R, y = Math.sin(a) * r * o.R * FLAT; return [o.x + x * cos - y * sin, o.y + x * sin + y * cos, Math.sin(a)]; };
-    const planets = ORBITS.map((r, k) => { const g = ss(0.345 + k * 0.008, 0.475 + k * 0.006, j), a = FIRST[k] + spin(r) * turn, [x, y, z] = round(r, a); return { x, y, z, r: BODY[k] * S.R * 1.25 * Math.cbrt(g), a, g, k }; });
+    const planets = ORBITS.map((r, k) => { const g = ss(GATHER[k][0], GATHER[k][1], j), a = FIRST[k] + spin(r) * turn, [x, y, z] = round(r, a); return { x, y, z, r: BODY[k] * S.R * 1.25 * Math.cbrt(g), a, g, k }; });
     const p3 = planets[2], out = ss(0.51, 0.605, j), big = at.re * mix(0.86, 1, ss(0.6, 0.7, j)) , blow = ss(HIT, HIT + 0.006, j) * (1 - ss(HIT + 0.01, HIT + 0.06, j));
     const E = { x: mix(mix(p3.x, at.cx, out), at.earth[0], home), y: mix(mix(p3.y, at.cy, out), at.earth[1], home), r: mix(mix(p3.r, big, out), at.earth[2] * 0.5, home), blow, flash: ss(HIT - 0.002, HIT + 0.002, j) * (1 - ss(HIT + 0.004, HIT + 0.034, j)), on: j > 0.505, spin: sec * 0.10 + j * 22,
       heat: 1 - ss(0.755, 0.885, j), crust: ss(0.755, 0.885, j), fire: ss(HIT, HIT + 0.004, j) * (1 - ss(HIT + 0.02, 0.80, j)), last: ss(0.94, 1, j), scars: ss(0.86, 0.95, j) };
@@ -47,14 +49,14 @@ const { earthStage, earthChapter } = (() => {
     const w = (j - 0.625) / (HIT - 0.625), way = 1 - clamp(w), T = { r: at.re * 0.52, x: E.x + (0.93 + way * way * 3.4 + way * 1.4) * at.re * 1.12, y: E.y - (0.86 + way * 0.75 - way * way * 0.1) * at.re * 0.98, on: w > 0 && j < HIT + 0.012, sink: ss(HIT, HIT + 0.012, j) };
     // and what is made of it
     const m = ss(0.735, 0.825, j), rho = mix(mix(2.25, 2.75, ss(0.8, 0.93, j)), 1.62, home), ma = 0.6 + turn * 0.42, M = { g: m, rho, a: ma, r: E.r * 0.273 * Math.cbrt(m), x: E.x + Math.cos(ma) * rho * E.r * 0.98 + Math.sin(ma) * E.r * 0.10, y: E.y + Math.sin(ma) * rho * E.r * 0.30 - Math.cos(ma) * E.r * 0.24, z: Math.sin(ma) };
-    return { j, sec, turn, S, planets, E, T, M, go, home, sun: ss(0.245, 0.315, j), FLAT, TILT, ORBITS, HIT };
+    return { j, sec, turn, S, planets, E, T, M, go, home, sun: ss(0.245, 0.315, j), FLAT, TILT, ORBITS, GATHER, HIT };
   }
 
   function earthChapter(gl) {
     const GRAIN = `#version 300 es
     precision highp float;
     layout(location=0) in vec4 h; layout(location=1) in vec4 k;
-    uniform vec2 page; uniform float dpr, j, turn, sec, tilt, flat_, px; uniform vec3 S, from; uniform vec4 E, M; uniform float orbit[8], first[8]; uniform int part; uniform vec3 ink, warm, cold, gold; uniform vec2 head;
+    uniform vec2 page; uniform float dpr, j, turn, sec, tilt, flat_, px; uniform vec3 S, from; uniform vec4 E, M; uniform float orbit[8], first[8]; uniform vec2 gather[8]; uniform int part; uniform vec3 ink, warm, cold, gold; uniform vec2 head;
     out vec4 col; out float across;
     const float PI = 3.14159265;
     float ss(float a, float b, float v) { return smoothstep(a, b, v); }
@@ -67,14 +69,14 @@ const { earthStage, earthChapter } = (() => {
       for (int i = 0; i < 3; i++) { float f = pow(1.9, float(i)); c.xy += .115 / f * vec2(sin(c.y * 6.5 * f + sec * .16 + 1.3 * f), cos(c.x * 5.2 * f - sec * .13 + 2.1 * f)); }                      // the cloud has a slow weather of its own
       float r = .10 + .97 * pow(k.x, .72), late = k.y * .05, f = ss(.075 + late, .255 + late, J); int n = 0; float best = 9.; for (int i = 0; i < 8; i++) { float d = abs(r - orbit[i]) / (.3 + orbit[i]); if (d < best) { best = d; n = i; } }
       bool belt = (r > .435 && r < .485) || r > 1.03; float rn = belt ? r : orbit[n], sun = step(k.z, .30), gas = (1. - sun) * step(k.w, .42);
-      float g = belt ? 0. : ss(.335 + float(n) * .008 + h.w * .035, .455 + float(n) * .006 + h.w * .035, J);
+      float g = belt ? 0. : ss(gather[n].x - .01 + h.w * .025, gather[n].y - .02 + h.w * .025, J);
       float a0 = atan(c.y, c.x), ra = length(c.xy), rel = mod(a0 - first[n] + 40. * PI, 2. * PI) - PI, orb = belt ? a0 + spin(r) * T : first[n] + PI + rel * pow(1. - g, 1.3) + PI * 0. + spin(rn) * T;
       if (!belt) orb = first[n] + spin(rn) * T + rel * pow(1. - g, 1.3);
       // it winds up as it falls in
       float wind = f * (2.4 + 1.1 / (r + .12)), a = mix(a0, orb, f) - (1. - f) * f * wind * 1.6, q = mix(ra, mix(r, rn, ss(0., .75, g)), f);
       a = a0 + (orb - a0) * f * f + (f - f * f) * wind;
       float fall = sun * ss(.12 + h.x * .10, .27 + h.x * .03, J); q *= 1. - fall * .985; a += fall * 5.;
-      float blown = gas * ss(.27 + r * .05, .40 + r * .06, J); q += blown * (1.0 + h.y * .9);
+      float blown = gas * ss(.385 + r * .03, .455 + r * .035, J); q += blown * (1.0 + h.y * .9);
       float z = mix(c.y, (h.w - .5) * .035 * (.4 + r), f), depth = sin(a) * q;
       vec2 p = vec2(cos(a) * q, mix(c.y, depth * flat_ - z * .9, f)); p.x = mix(c.x, p.x, f);
       float come = ss(-.12 + h.z * .10, -.03 + h.z * .115, J - .0), seen = come * (1. - ss(.8, 1., fall)) * (1. - ss(.0, .85, blown)) * (1. - ss(.86, 1., g));
@@ -95,7 +97,7 @@ const { earthStage, earthChapter } = (() => {
     }
     // rocks still falling on it, all the time that the chapter rests there
     vec4 falling(float J, float T, float d) {
-      float early = ss(.555, .60, J) * (1. - ss(.63, .655, J)), late = ss(.868, .895, J) * (1. - ss(.94, .955, J)), many = max(early, late), t = fract(sec * (.32 + .3 * h.x) + h.y) + d, a = (h.z < .72 ? -2.35 : .55) + (h.w - .5) * .75, b = a + (k.y - .5) * 2.3;
+      float early = ss(.555, .60, J) * (1. - ss(.63, .655, J)), late = ss(.868, .895, J) * mix(1., .3, ss(.895, .945, J)) * (1. - ss(.945, .96, J)), many = max(early, late), t = fract(sec * (.32 + .3 * h.x) + h.y) + d, a = (h.z < .72 ? -2.35 : .55) + (h.w - .5) * .75, b = a + (k.y - .5) * 2.3;
       bool moon = k.x > .86 && late > 0.; vec2 c = moon ? M.xy : E.xy; float r = moon ? E.z * .27 : E.z; vec2 hit = c + vec2(cos(b), sin(b)) * r * (.35 + .6 * k.y), dir = normalize(vec2(cos(a), sin(a) * .8)); float go = clamp(t / .82, 0., 1.);
       return vec4(hit + dir * (1. - go) * E.z * (3.4 + k.z), step(k.w, many * .6) * ss(0., .12, t) * (1. - step(.82, t)), 1.);
     }
@@ -153,7 +155,7 @@ const { earthStage, earthChapter } = (() => {
       const { stage: s, inks: I } = f, { j, S, E, T, M } = s; gl.disable(gl.SCISSOR_TEST); gl.useProgram(G.p); gl.bindVertexArray(vao);
       const set = (P, o) => { for (const k in o) { const v = o[k], u = P.u(k); if (typeof v === "number") gl.uniform1f(u, v); else gl["uniform" + v.length + "fv"](u, v); } };
       set(G, { page: [gl.canvas.width, gl.canvas.height], dpr: f.dpr, j, turn: s.turn, sec: s.sec, tilt: s.TILT, flat_: s.FLAT, px: f.px, S: [S.x, S.y, S.R], from: f.from, E: [E.x, E.y, E.r, 0], M: [M.x, M.y, M.rho, M.a], ink: I.ink, warm: I.hot, cold: I.cold, gold: I.warm, head: f.head });
-      gl.uniform1fv(G.u("orbit"), s.ORBITS); gl.uniform1fv(G.u("first"), s.planets.map((p) => p.a - 0.17 / Math.pow(s.ORBITS[p.k], 1.5) * s.turn));
+      gl.uniform1fv(G.u("orbit"), s.ORBITS); gl.uniform2fv(G.u("gather"), s.GATHER.flat()); gl.uniform1fv(G.u("first"), s.planets.map((p) => p.a - 0.17 / Math.pow(s.ORBITS[p.k], 1.5) * s.turn));
       const grains = (part, n) => { gl.useProgram(G.p); gl.bindVertexArray(vao); gl.uniform1i(G.u("part"), part); gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, Math.min(MOST, n)); };
       if (j < 0.68) grains(0, f.many);
       const ball = (x, y, r, o) => { gl.useProgram(B.p); gl.bindVertexArray(none); set(B, Object.assign({ page: [gl.canvas.width, gl.canvas.height], dpr: f.dpr, at: [x, y, r], reach: 1.35, sec: s.sec, px: f.px, ink: I.ink, paper: I.paper, warm: I.warm, hot: I.hot, stone: I.stone, light: [-0.62, -0.42, 0.66], blow: 0, flash: 0, scars: 0, crust: 0, heat: 1, seed: 0, spin: 0, fire: 0, last: 0 }, o)); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4); };

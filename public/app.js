@@ -1816,7 +1816,7 @@ function initStudies(root, o) {
     return { cx: g.x + g.w * (L.wide ? 0.44 : 0.5), cy: y0 + room * 0.52, R: Math.min(g.w * (L.wide ? 0.37 : 0.47), room * 0.98), re: Math.min(g.w * 0.155, room * 0.29), sun: p("sun"), earth: p("youngEarth"), galaxy: p("galaxy").slice(0, 2) };
   }
   // the other scales answer: ice beyond the reach of the Sun, stone from the first crust, molecules from what fell last
-  const CUES = { snowflake: [0.37, 0.47], stone: [0.82, 0.90], molecule: [0.885, 0.955], atom: [0.255, 0.33] };
+  const CUES = { snowflake: [0.33, 0.43], stone: [0.82, 0.90], molecule: [0.885, 0.955], atom: [0.255, 0.33] };
   const cue = (n) => { const c = CUES[n]; return c && inside() ? Math.sin(part(S.j, c[0], c[1]) * Math.PI) : 0; };
   function links() {
     const j = S.j, all = state.map((s) => s.slice()); LINKS.forEach(([c], i) => { const k = cue(c); if (k > 0) all[i][1] = Math.max(all[i][1], k); });

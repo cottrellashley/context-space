@@ -2,7 +2,7 @@
 
 From the first galaxies to the first cities, in one scroll. This is for every team that builds a part of the journey. It is a proposal until the owner has used the first stretch. Read [the direction](direction.md) first.
 
-One chapter is built, the Sun and Earth, on the sheet of that name. Everything else here is planned. Dates marked "about" are for the science work to confirm, and where that work and this page differ, that work is right.
+One chapter is built, the Sun and Earth, on the sheet of that name. Everything else here is planned. The order of events and the dates are in `docs/journey.md`, which comes with the science work. Where that page and this one differ, that page is right.
 
 ## How a chapter works
 
@@ -43,8 +43,9 @@ A sheet of time holds a chapter. Scrolling brings the sheet to the top. It stays
 |---|---|---|
 | A cloud | Grains stream along a thread out of the galaxy and hang in the empty paper | |
 | It turns | The cloud winds up, falls inwards and flattens | |
-| A star lights | The middle burns, the inner disc is warm, the gas is driven off | Atoms |
-| Planets gather | Rings clear and the grains of each become a planet. Beyond a certain distance they are icy blue | The snow crystal |
+| A star lights | The middle shrinks and shines, and the inner disc is warm. It does not burn yet | Atoms |
+| The giants gather | Far out, where there is ice, Jupiter and Saturn clear their rings while there is still gas | The snow crystal |
+| Worlds of stone | The gas goes. Near the Sun the last rings become small planets | |
 | The third one out | The system draws back to the Sun's place and the third planet comes forward, molten, with rocks still falling in | |
 | The collision | A smaller planet strikes a glancing blow. This is the loud moment. The Earth is knocked out of shape and a plume goes round it | |
 | The Moon | The plume is a ring, and the ring gathers into the Moon | |
@@ -52,7 +53,7 @@ A sheet of time holds a chapter. Scrolling brings the sheet to the top. It stays
 | The late impacts | Rocks fall on both, and craters stay | Molecules |
 | The Earth | It goes to its place, with its Moon | The threads of the whole page settle |
 
-The collision comes before the late impacts. That is the order the evidence gives, about 4.5 and about 3.9 billion years ago. Whether the late impacts were one burst or the tail of a long decline is disputed, so the sentence claims neither.
+The collision comes before the late impacts, at about 4.5 billion years ago. The impacts then thin out until about 3.5 billion. There was probably no late storm, so none is drawn. The skin of stone comes within a few million years of the collision, so the date hardly moves there and then runs.
 
 ### 3. The sea and the first cells
 
@@ -61,7 +62,7 @@ The collision comes before the late impacts. That is the order the evidence give
 | Comes out of | The cooling Earth at the end of the last chapter. It comes forward again |
 | What happens | Steam closes round it, and it rains until the low ground is sea. We go down through the water to a vent in the floor. Molecules there join into chains, a skin closes round some of them, and one divides |
 | The loud moment | The first division. It is very small and everything else stops for it |
-| Also alive | The plates begin to move. The Moon is nearer than today, so the tide is high |
+| Also alive | Rocks are still falling while life begins, and nothing marks the moment. The crust breaks and sinks, but does not drift yet. The Moon is nearer than today, so the tide is high |
 | To touch | Stir the water. Pull a cell and it divides |
 | Settles | The cell, in the middle of scale, in the row of life. Its green goes along every later thread |
 | Hands on | The cells turn the sea and then the air, and the Earth changes colour |
@@ -71,7 +72,7 @@ The collision comes before the late impacts. That is the order the evidence give
 | | |
 |---|---|
 | Comes out of | The cell. It divides and does not come apart |
-| What happens | The Earth stays large through this chapter, and its plates move to the real reconstructions, at one rate for the whole of it. Over it a tree of life grows from the cell. Its branches are threads, and they end where a kind of life ended |
+| What happens | The Earth stays large through this chapter, and its plates move to the real reconstructions, at one rate for the whole of it. Drifting plates fade in from about 3 billion years ago, and that date is disputed. Over it a tree of life grows from the cell. Its branches are threads, and they end where a kind of life ended |
 | The loud moment | The impact at about 66 million years ago. It is the collision of chapter 2 again, much smaller, and most branches stop |
 | Also alive | Ice comes and goes at the poles. Coal is laid down, and stone gains layers |
 | To touch | Hold a branch and see what it came from. Turn the Earth and see what lived there |
@@ -95,7 +96,7 @@ The collision comes before the late impacts. That is the order the evidence give
 | | |
 |---|---|
 | Comes out of | The fires. About 12,000 years ago some of them become fields |
-| What happens | The land under them opens flat from the ball into a map, in the violet region of history. Towns are ink points, trade and writing are threads between them, and states grow and part like the plates did, only faster |
+| What happens | The land under them opens flat from the ball into a map, in the violet region of history. How people lived fills the map first: gathering, herding, farming, each a different hatching. Those are judgements of whole regions, so their edges run into each other. The first states are few and come late. Towns are ink points, trade and writing are threads between them, and states grow and part like the plates did, only faster |
 | The loud moment | The first writing. For the first time a thread carries words |
 | Also alive | The Earth goes on turning in its place, small, with its plates still moving, too slowly to see. Counting, music and mathematics each start on a thread from a city |
 | To touch | Hold a city and see who it traded with. Drag time and watch a border move |
