@@ -39,6 +39,7 @@ In these laws, an **asset** is one thing or idea in the world, such as the Earth
 | W4 | The world knows what the reader is doing: pointer, touch, scroll, zoom, selection and the state of the page. Any asset can respond to it. | Each input changes something in the world state, and an asset can be shown reacting to it. | Settled |
 | W5 | Every asset has a place given by its scale and its complexity, and lives in a region. | Two assets with a known order in scale or complexity always appear in that order when nothing is open. | Settled, C6 |
 | W6 | The same state gives the same picture, apart from what the reader has set moving. | Leave a moment and come back to it from either side. The two pictures match. | Exploring, C5 |
+| W7 | Everything is drawn by one renderer, on one clock, through one mapping. No asset gets special treatment. | No asset has a renderer or clock of its own. Any asset can be swapped for another of its kind with no change to the engine. | Exploring |
 
 ## Space and the field
 
@@ -93,8 +94,19 @@ In these laws, an **asset** is one thing or idea in the world, such as the Earth
 | S6 | A birth is a moment of drama. It arrives with force, and it still belongs to what was there. | People watching for the first time notice it without being told, and nobody describes it as a pop-up. | Settled |
 | S7 | Where two stories meet, both show it. When life puts oxygen in the air, the Earth changes. | For each listed meeting, both assets visibly respond at the same date. | Exploring |
 | S8 | Evidence wins over a neater story. | Every order of events matches the dated sources. The Moon's collision comes before the late impacts. | Exploring |
+| S9 | All stories share one beginning, and part where the things themselves parted. A reader can also follow a single thing. | Before the first cell, the life story and the civilisation story show the same subjects. | Exploring |
 
-The first story runs from the galaxy to the Solar System, the Earth, the Moon, life, the moving continents, the first farmers and then the map of history. The proposed set is cosmos, life, mind, civilisation and mathematics.
+The first story runs from the galaxy to the Solar System, the Earth, the Moon, life, the moving continents, the first farmers and then the map of history.
+
+The proposed set of five, still being explored:
+
+| Story | Its subjects in order |
+| --- | --- |
+| Cosmos | Atom, galaxy, Solar System, Earth |
+| Life | The same as cosmos, then DNA, the cell and our own line of animals up to people |
+| Civilisation | The same as life up to people, then the city |
+| Mind | The same as life up to the first brains, then the brain |
+| Mathematics | The same as mind up to the first writing, then a mathematical solid |
 
 ## Interaction
 
@@ -137,7 +149,7 @@ Each of these needs a decision or a working model before the rebuild.
 
 1. **How do plates and lessons fit into the living world?** Opening an asset could lead straight into its plate and lesson, or they could stay as pages of their own.
 2. **Which stories come first?** Five are proposed above. The first release may need only two or three.
-3. **What happens to the date when the reader switches to a story that has not begun yet?** Time could travel to where that story starts, or the reader could be shown how far away it is.
+3. **What happens to the date when the reader switches to a story that has not begun yet?** If all stories share one beginning (S9), the reader could simply stay where they are until the stories part.
 4. **What does the reader see first?** It could be today with everything alive, or the beginning of time.
 5. **What colour is each region?** History is violet. The others are still being tried.
 6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
@@ -157,7 +169,7 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | A line from every thing to the thing it came from | There were too many lines, and they were messy without making anything clearer | F2 |
 | Flat drawings of three-dimensional things | The mood was right, but it needed real depth | A1 |
 | The field opening like a lens at one spot on the screen | The lines grew in place and did not travel with the asset | F5, F8 |
-| One polished story, with planets better made than anything else | The world felt disconnected, and the reader was stuck with one story | A9, S1, S2 |
+| One polished story, with planets better made than anything else | The planets had a renderer and clock of their own, inside a page that was otherwise flat and still. The world felt disconnected, and the reader was stuck with one story | A9, S1, S2, W7 |
 | A map laid out as circles on hills | Nobody could tell what it meant | W5 |
 
 ## Keeping it in step
