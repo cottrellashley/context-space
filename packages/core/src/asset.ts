@@ -72,4 +72,6 @@ export interface Held {
   readonly within?: string | undefined;
   /** Half of how wide it is, in metres, if it has ground to stand on. */
   readonly radius?: number | undefined;
+  /** What the records call it, if it has another name here, as the black hole that stands for its type has. */
+  readonly record?: string | undefined;
 }

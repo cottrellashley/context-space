@@ -80,13 +80,15 @@ export class Universe {
   readonly #same: string[] = [];
   readonly #now: () => number;
   readonly #watchers = new Set<() => void>();
-  /** Where the universe was left, the latest at the end. */
-  readonly #left: Goal[] = [];
+  readonly #steps = new Set<(left: string, came: string) => void>();
+  #written: (id: string) => boolean = () => false;
   #state: State;
   /** Where a journey that has begun will end. */
   #bound: Journey | undefined;
   #sight: Sight = { corner: 0.9, off: 2, room: 40 };
   #carry: ((to: Journey) => void) | undefined;
+  /** Whether what was picked has come into the picture. */
+  #met = false;
   #seen: readonly Seen[] | undefined;
   #change: { key: string; is: Change } | undefined;
   #held: { of: string | undefined; ids: ReadonlySet<string> } = { of: undefined, ids: new Set() };
@@ -152,74 +154,98 @@ export class Universe {
    * does, the universe is simply there.
    */
   go(goal: Goal): void {
-    const journey = journeyIn(goal);
-    // a page and what it is about are left together, and come back together
-    if ('page' in goal || 'picked' in goal || 'mind' in goal || goal.object) this.#left.push(this.#place);
-    if (!journey || !this.#carry) {
-      this.#set(goal);
-      return;
-    }
-    const { object, across, year, at, running, ...rest } = goal;
-    this.#set(rest);
-    this.#bound = journey;
-    this.#carry(journey);
+    this.#go(goal, true);
   }
-  /** Where the reader is, or is on the way to. */
-  get #place(): Goal {
-    const { running: _, picked = null, page = null, track = null, mind = null, ...rest } = this.#state;
-    const { running: __, ...bound } = this.#bound ?? {};
-    // where a journey leads only to an object, how close to stand there is for whoever draws it to say
-    const { across, at, ...where } = rest;
-    return {
-      ...where,
-      ...(!bound.object && { across, at }),
-      ...bound,
-      picked,
-      page,
-      track,
-      mind,
-      running: false,
-    };
+  #go(goal: Goal, step: boolean): void {
+    const journey = journeyIn(goal);
+    // a reader can take back what they opened, closed or went to, and not each turn of the ball
+    const left =
+      step && ('page' in goal || 'picked' in goal || 'mind' in goal || goal.object)
+        ? this.address
+        : undefined;
+    if (!journey || !this.#carry) this.#set(goal);
+    else {
+      const { object, across, year, at, running, ...rest } = goal;
+      this.#set(rest);
+      this.#bound = journey;
+      this.#carry(journey);
+    }
+    if (left === undefined) return;
+    const came = this.address;
+    if (came !== left) for (const tell of this.#steps) tell(left, came);
   }
   /**
-   * Goes to an asset, to where and when it is seen best, and opens its page. Whoever is alive at the date that the reader
-   * has come to is met at that date, and the view goes along with them from there.
+   * Goes to an object or an asset, to where and when it is seen best. What is in the picture already is met at the date
+   * that the reader has come to, and so is anybody who is alive then, and the view goes along with them from there. A page
+   * that is open turns to it, if there is one about it.
    */
   visit(id: string, goal: Goal = {}): void {
+    this.#visit(id, goal, true);
+  }
+  #visit(id: string, goal: Goal, step: boolean): void {
+    const s = this.#state;
     const a = this.asset(id);
-    const nothing = { picked: null, track: null, mind: null } as const;
-    if (this.objects[id]) {
-      this.go({ ...nothing, object: id, page: a?.page ?? null, ...goal });
+    const held = this.#body(id);
+    const name = (held && this.objects[held]?.record) ?? id;
+    const nothing = {
+      ...{ picked: null, track: null, mind: null },
+      ...(s.page && this.#written(name) && { page: name }),
+      // a date that somebody names is a moment to look at
+      ...(goal.year !== undefined && { running: false }),
+    } as const;
+    if (held) {
+      this.#go({ ...nothing, object: held, ...goal }, step);
       return;
     }
     if (!a) {
-      this.go({ ...nothing, picked: id, page: id, ...goal });
+      this.#go({ ...nothing, picked: id, ...goal }, step);
       return;
     }
-    const s = this.#state;
-    const year = goal.year ?? (a.goes && s.year > a.from && s.year < a.to ? s.year : a.arrive.year);
+    const here = this.seen.some((o) => o.id === id && o.strength >= CLEAR);
+    const stays = this.#placed(a, s.year) && (a.goes || here);
+    const year = goal.year ?? (stays ? s.year : a.arrive.year);
     // an idea is reached through somebody who held it
     const by = a.arrive.at ?? this.#loose.find((l) => l.asset === a)?.holders?.(year)[0];
     const object = this.#holding(a.on ?? (by === undefined ? undefined : this.asset(by)?.on));
     const at = this.where(by ?? id, year);
     const wide = a.arrive.across;
-    const across = object === s.object ? Math.min(wide, Math.max(wide * 0.3, s.across)) : wide;
+    // nobody is taken further away from what they see, and nobody is left too close to what they have not seen yet
+    const across =
+      object === s.object ? Math.min(wide, here ? s.across : Math.max(wide * 0.3, s.across)) : wide;
     const along = s.track !== undefined && this.#lives(s.track, year);
-    this.go({
-      ...nothing,
-      ...(object && { object, across, year }),
-      ...(at && { at }),
-      picked: id,
-      page: id,
-      track: a.goes ? id : along ? s.track! : null,
-      running: !!a.goes,
-      ...goal,
-    });
+    this.#go(
+      {
+        running: !!a.goes,
+        ...nothing,
+        ...(object && { object, across, year }),
+        ...(at && { at }),
+        picked: id,
+        track: a.goes ? id : along ? s.track! : null,
+        ...goal,
+      },
+      step,
+    );
   }
   /** The nearest that can be held, of an object and all that hold it. */
   #holding(id: string | undefined): string | undefined {
-    if (id === undefined || this.objects[id]) return id;
-    return this.#holding(this.asset(id)?.on);
+    if (id === undefined) return undefined;
+    return this.#body(id) ?? this.#holding(this.asset(id)?.on);
+  }
+  /** What the view can be held on by this name, or by the name of its record. */
+  #body(id: string): string | undefined {
+    return this.objects[id] ? id : Object.keys(this.objects).find((o) => this.objects[o]!.record === id);
+  }
+  /** Whether it is there at a date, and somebody knows where. */
+  #placed(a: Asset, year: number): boolean {
+    if (year < a.from || year > a.to) return false;
+    const l = this.#loose.find((o) => o.asset === a);
+    if (l) return !l.where || !!l.where(year);
+    return (
+      a.on === undefined ||
+      this.finder(a.on)
+        .marks(a.id)
+        .some((m) => year >= m.from && year <= m.to)
+    );
   }
   #lives(id: string, year: number): boolean {
     const a = this.asset(id);
@@ -227,36 +253,49 @@ export class Universe {
   }
   /** Picks what is already in the picture, or lets go of it. The universe stays where it is. */
   pick(id: string | null): void {
-    if (id === null && !this.#state.picked && !this.#state.page) return;
-    this.go({ picked: id, page: id });
+    if (id === (this.#state.picked ?? null)) return;
+    this.go({ picked: id, ...(id && this.#state.page && this.#written(id) && { page: id }) });
   }
-  /** Goes back to where the universe was left, with the page that was open there. It says whether there was anything. */
-  back(): boolean {
-    const to = this.#left.pop();
-    if (!to) return false;
-    const kept = this.#left.length;
-    this.go(to);
-    this.#left.length = kept;
-    return true;
-  }
-  /** Follows a link. It says whether the link led into the universe. */
-  follow(link: string): boolean {
+  /** Follows a link. It says whether the link led into the universe. A step that is taken back is not told again. */
+  follow(link: string, back = false): boolean {
     const to = read(link);
-    if (!to || (!this.objects[to.id] && !this.asset(to.id) && !to.at)) return false;
+    if (!to || (!this.#body(to.id) && !this.asset(to.id) && !to.at)) return false;
     const { id, ...goal } = to;
-    this.visit(id, goal);
+    // what is not in the link was not there, unless it is somebody whom the view goes along with anyway
+    const none = { page: null, ...(!this.asset(id)?.goes && { track: null }) };
+    this.#visit(id, back ? { ...none, ...goal } : goal, !back);
     return true;
   }
-  /** This very view as a link. */
+  /**
+   * This very view as a link, or the one that the reader is on the way to. Following it leads back here, so whoever wants
+   * to return to where they were only has to keep it.
+   */
   get address(): string {
-    const { running: _, picked, page, track, ...rest } = this.#state;
-    const id = picked ?? rest.object;
+    const { running: _, picked, page, track, across, at, ...rest } = this.#state;
+    const { running: __, ...bound } = this.#bound ?? {};
+    const object = bound.object ?? rest.object;
+    const id = picked ?? object;
     return write({
       ...rest,
+      // where a journey leads only to an object, how close to stand there is for whoever draws it to say
+      ...(!bound.object && { across, ...(this.objects[object]?.radius && { at }) }),
+      ...bound,
+      object,
       id,
-      ...(page && page !== id && { page }),
+      ...(page && { page }),
       ...(track && track !== id && { track }),
     });
+  }
+  /**
+   * Tells whoever keeps the steps of the reader, such as the history of a browser: where they left from and where they went,
+   * as links.
+   */
+  onstep(tell: (left: string, came: string) => void): void {
+    this.#steps.add(tell);
+  }
+  /** Says which things have a page about them, so that an open page can turn to what is picked. */
+  pages(written: (id: string) => boolean): void {
+    this.#written = written;
   }
 
   // ------------------------------------------------------------------------------------------------------ for who draws it
@@ -265,19 +304,26 @@ export class Universe {
   carry(by: (to: Journey) => void): void {
     this.#carry = by;
   }
-  /** Says where the eye is now. It is called in every frame, and `going` is true for as long as a journey lasts. */
-  moved(
-    now: Partial<Pick<State, 'object' | 'across' | 'year' | 'at' | 'running'>>,
-    sight?: Sight,
-    going = false,
-  ): void {
+  /**
+   * Says where the eye is now, and anything else that came about without a step of the reader's. It is called in every
+   * frame, and `going` is true for as long as a journey lasts.
+   */
+  moved(now: Goal, sight?: Sight, going = false): void {
     if (sight) this.#sight = sight;
     if (!going) this.#bound = undefined;
     this.#set(now);
+    const { picked } = this.#state;
+    if (going || picked === undefined) return;
+    // what was picked is let go when it is out of the picture, by its date or by its place
+    const here = this.seen.some((s) => s.id === picked);
+    if (this.#met && !here) this.#set({ picked: null });
+    else this.#met = here;
   }
 
   #set(goal: Goal): void {
-    this.#state = changed(this.#state, goal);
+    const was = this.#state;
+    this.#state = changed(was, goal);
+    if (this.#state.picked !== was.picked) this.#met = false;
     this.#seen = undefined;
     for (const w of [...this.#watchers]) w();
   }
@@ -304,6 +350,19 @@ export class Universe {
     const named = this.lenses.find((l) => l.id === lens);
     // every tag is a lens as well, and those with a name are the ones that are offered
     return named ? named.tags : [lens];
+  }
+  /** The lenses through which there is anything to see on what is held, at one date or another. */
+  get offered(): readonly Lens[] {
+    const { object } = this.#state;
+    const sorts = this.#shelves.flatMap((s) => s.atlases[object]?.contents.sorts ?? []);
+    const loose = this.#loose.filter((l) => (l.holders ? sorts.length > 0 : l.asset.on === object));
+    const here = [...sorts, ...loose.map((l) => l.asset)];
+    return this.lenses.filter(({ tags }) => !tags || here.some((h) => isAny(h, tags)));
+  }
+  /** Whether the lens shows things of this sort. */
+  shows(...tags: string[]): boolean {
+    const wanted = this.#tags;
+    return !wanted || tags.some((t) => wanted.includes(t));
   }
   /** What was picked and everything that is tied to it, and whoever the view goes along with. */
   get held(): ReadonlySet<string> {

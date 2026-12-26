@@ -1,15 +1,14 @@
-import { HOME } from './assets.ts';
+import { type Fit, fits, HOME, type Moment } from './assets.ts';
 import { moments, say } from './data.ts';
 import { FIRST_STATE, PEOPLE } from './earth.ts';
 import type { PlaceId } from './places.ts';
 import { isStar, lives, sayOf } from './stars.ts';
-import { type Fit, fits, type State } from './universe.ts';
 import { storySay, type WorldId } from './worlds.ts';
 
 /** What the head of the page says, and where in the universe it says it. The first that fits is used. */
 interface Telling extends Fit {
   readonly name: string;
-  readonly say: string | ((s: State) => string);
+  readonly say: string | ((s: Moment) => string);
 }
 const FAR = Number.POSITIVE_INFINITY;
 const NOT_YET = 'It has not been made yet.';
@@ -79,16 +78,18 @@ const tellings: readonly Telling[] = [
   ...planet('earth', 'The Earth', 4.567e9, [
     {
       when: [PEOPLE, FIRST_STATE],
-      lens: ['all', 'nations'],
+      states: true,
       name: 'The Earth',
       say: 'People begin to farm. Each small mark is land that is ploughed or grazed.',
     },
     {
       when: [FIRST_STATE, -FAR],
-      lens: ['all', 'nations'],
+      states: true,
       name: 'The Earth',
       say: 'States come and go. Historians dispute many of these borders.',
     },
+    // through a lens without states there is nothing to add to what is on the ground
+    { when: [FIRST_STATE, -FAR], name: 'The Earth', say: '' },
     {
       when: [4.3e9, 1.8e9],
       name: 'The Earth',
@@ -110,7 +111,7 @@ const tellings: readonly Telling[] = [
     say: 'The distances are true. The planets are too small to see, so each is drawn as a dot.',
   },
 ];
-export function telling(s: State): { readonly name: string; readonly say: string } {
+export function telling(s: Moment): { readonly name: string; readonly say: string } {
   const t = tellings.find((x) => fits(x, s))!;
   return { name: t.name, say: typeof t.say === 'string' ? t.say : t.say(s) };
 }

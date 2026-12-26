@@ -253,6 +253,7 @@ export class Finder {
     const eye = eyeOf({ ...view, year: 0, stretch: 1e13 }, this.#radius);
     const wide = Math.log2(view.across);
     const parts: number[] = [];
+    const waits: number[] = [];
     const row: Leaf[] = this.atlases.flatMap((a) => a.leaves[0] ?? []);
     while (row.length) {
       const leaf = row.pop()!;
@@ -261,10 +262,10 @@ export class Finder {
       if (!(leaf.holdsAll & lens.bits)) continue;
       for (const l of leaf.under) row.push(l);
       if (!(leaf.holds & lens.bits) || away(leaf.own, eye.x, eye.y, eye.z) >= eye.far) continue;
-      if (leaf.marks) count(leaf.marks, chord(view.across / 4, this.#radius), eye, wide, lens, parts);
+      if (leaf.marks) count(leaf.marks, chord(view.across / 4, this.#radius), eye, wide, lens, parts, waits);
       else guess(leaf, eye, wide, parts);
     }
-    return new Change(parts);
+    return new Change(parts, waits);
   }
 }
 
@@ -417,14 +418,25 @@ function floorOf(seen: readonly { much: number; part: number }[], room: number, 
 const weigh = (over: number): number => upTo(over, 0) * Math.min(1, 2 ** over / SMALL);
 
 /** Going as far as `far` is a change of its own. */
-function count(t: Table, far: number, eye: Eye, wide: number, { sorts }: Takes, parts: number[]): void {
+function count(
+  t: Table,
+  far: number,
+  eye: Eye,
+  wide: number,
+  { sorts }: Takes,
+  parts: number[],
+  waits: number[],
+): void {
   for (let i = 0; i < t.count; i++) {
     if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT) continue;
-    const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
-    let much = t.joins[i]! & 4 && !moves(t, i) ? 0 : weigh((a + b) / 2 - wide);
-    if (much > 0) much *= near(t, i, (t.from[i]! + t.to[i]!) / 2, eye);
+    const over = (t.across[i * 2]! + t.across[i * 2 + 1]!) / 2 - wide;
+    let much = t.joins[i]! & 4 && !moves(t, i) ? 0 : weigh(over);
+    const here = much > 0 ? near(t, i, (t.from[i]! + t.to[i]!) / 2, eye) : 0;
+    much *= here;
     if (much <= 0) continue;
     const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
+    // what has only just come into the view is hardly waited for
+    if (!(joins & 5) && from > -Infinity) waits.push(from, 2 ** t.over[i]! / (here * upTo(over, 0)) ** 2);
     // what matters for a thousand years is not over in a day
     const soft = 2 ** t.over[i]! / 100;
     if (to - from < soft * 2) {

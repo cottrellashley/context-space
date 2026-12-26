@@ -24,7 +24,8 @@ interface Plate {
   readonly blurb: string;
   readonly w: number;
   readonly h: number;
-  readonly nodes: Readonly<
+  /** None, if the map is not drawn yet. */
+  readonly nodes?: Readonly<
     Record<string, { x: number; y: number; lines?: string[]; ax?: string; lx?: number; ly?: number }>
   >;
   readonly parts?: Readonly<Record<string, { x: number; y: number; anchor?: string }>>;
@@ -65,7 +66,7 @@ interface Site {
   readonly math: (within: HTMLElement) => void;
 }
 
-const got = async (path: string): Promise<Response> => {
+export const got = async (path: string): Promise<Response> => {
   const r = await fetch(path);
   if (!r.ok) throw new Error(`${path} did not load.`);
   return r;
@@ -78,7 +79,7 @@ const put = (tag: 'script' | 'link', its: Record<string, string>): Promise<void>
     document.head.append(e);
   });
 /** Keeps a promise, unless it fails, so that it can be tried again. */
-const once = <T>(make: () => Promise<T>): (() => Promise<T>) => {
+export const once = <T>(make: () => Promise<T>): (() => Promise<T>) => {
   let kept: Promise<T> | undefined;
   return () => {
     kept ??= make().catch((e) => {
@@ -88,7 +89,8 @@ const once = <T>(make: () => Promise<T>): (() => Promise<T>) => {
     return kept;
   };
 };
-const site = once(async (): Promise<Site> => {
+/** The maps, the lessons and what is needed to show them. */
+export const site = once(async (): Promise<Site> => {
   const [data, styles] = await Promise.all([
     got('/data.json').then((r) => r.json() as Promise<Data>),
     got('/app.css').then((r) => r.text()),
@@ -126,7 +128,8 @@ const s = (tag: string, its: Readonly<Record<string, string | number>>, words = 
   e.textContent = words;
   return e;
 };
-const plateOf = (data: Data, id: string): Plate | undefined => data.plates.find((p) => id in p.nodes);
+export const plateOf = (data: Data, id: string): Plate | undefined =>
+  data.plates.find((p) => p.nodes && id in p.nodes);
 
 /** The map itself: each idea a point, with an arrow to each idea that leans on it. */
 function map({ data, kit }: Site, plate: Plate, asks: Asks, here?: string): HTMLElement {
@@ -153,7 +156,7 @@ function map({ data, kit }: Site, plate: Plate, asks: Asks, here?: string): HTML
     return { ...e, els };
   });
   for (const idea of data.nodes) {
-    const at = plate.nodes[idea.id];
+    const at = plate.nodes?.[idea.id];
     if (!at) continue;
     const g = s('g', {
       class: idea.id === here ? 'node here' : 'node',
@@ -200,8 +203,8 @@ function map({ data, kit }: Site, plate: Plate, asks: Asks, here?: string): HTML
   }
   const out = el('div', 'plate');
   out.append(root);
-  if (here) {
-    const at = plate.nodes[here]!;
+  const at = here && plate.nodes?.[here];
+  if (at) {
     requestAnimationFrame(() => {
       out.scrollLeft = (at.x / plate.w) * out.scrollWidth - out.clientWidth / 2;
     });
@@ -213,7 +216,7 @@ function map({ data, kit }: Site, plate: Plate, asks: Asks, here?: string): HTML
 export async function plateIn(id: string, words: string, asks: Asks): Promise<Shown | undefined> {
   const all = await site();
   const plate = all.data.plates.find((p) => p.id === id);
-  if (!plate) return undefined;
+  if (!plate?.nodes) return undefined;
   return { el: el('div', 'side-site side-wide', map(all, plate, asks), el('p', 'side-caption', words)) };
 }
 /** A simulation to be set among the words of a page. */
@@ -256,7 +259,7 @@ export interface Whole extends Shown {
 export async function plate(id: string, asks: Asks, here?: string): Promise<Whole | undefined> {
   const all = await site();
   const its = all.data.plates.find((p) => p.id === id);
-  if (!its) return undefined;
+  if (!its?.nodes) return undefined;
   const root = el(
     'div',
     'side-site',
@@ -334,7 +337,6 @@ export async function lesson(id: string, asks: Asks): Promise<Whole | undefined>
   const idea = nodes.find((n) => n.id === id);
   const from = every.getElementById(`node-${id}`) as HTMLTemplateElement | null;
   if (!idea || !from) return undefined;
-  const on = plateOf(all.data, id);
   const prose = el('div', 'prose');
   prose.append(document.importNode(from.content, true));
   weave(prose, library?.items ?? []);
@@ -368,16 +370,6 @@ export async function lesson(id: string, asks: Asks): Promise<Whole | undefined>
     'side-site',
     el('h1', '', idea.title),
     el('p', 'side-gloss', idea.short),
-    ...(on
-      ? [
-          el(
-            'p',
-            'side-near',
-            'On the map: ',
-            link(on.name, 'page', () => asks.open(`plate:${on.id}`)),
-          ),
-        ]
-      : []),
     ...list(
       'It leans on',
       nodes.filter((n) => idea.needs.includes(n.id)),

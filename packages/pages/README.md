@@ -49,3 +49,16 @@ Neither needs a browser.
 ## What is missing
 
 Exercises are not on the page. A lesson links to them on the site.
+
+## The way about
+
+The page is a website of its own in a side tab. A tab at the edge of the screen is always there while the page is shut,
+and opens the contents. From there a reader goes from a subject to its map and its lessons, and nothing they do moves the
+universe. Only a `go:` link does that.
+
+- `contents`, or `contents:physics` with one part of it unfolded. It also finds things by name.
+- `subject:geometry` is made from the site's own list of plates (`/plates.html`). A page in `written` that has the name
+  of a subject, such as `quantum-mechanics`, takes its place, and what the list says is added at its foot.
+- A line above the title says where a subject, a map or a lesson is.
+- `turn(id)` leaves these pages, and maps and lessons, as they are. It only changes a page about a thing.
+- `find(words)`, if the world has it, adds things from the world to what is found.

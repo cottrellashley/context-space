@@ -12,13 +12,13 @@ const MAY: Record<string, readonly string[]> = {
   'packages/finder/src': [],
   'packages/core/src': ['@hkp/finder', '@hkp/records'],
   'packages/engine/src': [],
+  'packages/eye/src': [],
   'packages/assets/src': ['@hkp/engine', '@hkp/solid'],
   'packages/solid/src': [],
   'packages/pages/src': ['@hkp/engine', '@hkp/solid', '@hkp/minimap'],
   'packages/minimap/src': ['@hkp/engine', '@hkp/solid', '@hkp/assets/solid', '@hkp/look/tokens.json'],
   'packages/field/src': ['@hkp/engine'],
   'packages/knowledge/src': [],
-  'packages/eye/src': [],
   'packages/border/src': ['@hkp/engine', '@hkp/eye', '@hkp/look/tokens.json'],
 };
 /** The half of the engine that has to run where there is no page. */
