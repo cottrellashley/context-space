@@ -11,13 +11,14 @@ export type Line = 'ink' | 'mind' | 'maths' | 'ochre';
  *
  * - `plain`: nothing.
  * - `earth`: how molten, how much crust, how full the sea, how far the ice has come, each from 0 to 1.
- * - `star`: it gives light and takes none.
+ * - `star`: it gives light and takes none. How much paler what wells up in it is than the rest, for a red one.
  * - `moon`: how molten, how cratered, how much dark plain.
  * - `bands`: how strong.
  * - `folds`: how deep, and how far a wave of thought has gone over it.
+ * - `void`: no light comes from it at all, on paper and on the blackboard alike.
  * - `glass`: how far it is open at the front, so that what is inside is seen.
  */
-export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass';
+export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass' | 'void';
 
 /** A surface somewhere in the thing it belongs to. */
 export interface Solid {

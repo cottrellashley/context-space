@@ -1,0 +1,11 @@
+.minimap { position: relative; overflow: hidden; color: var(--ink); }
+.minimap canvas { position: absolute; inset: 0; width: 100%; height: 100%; mask: linear-gradient(90deg, #0000, #000 14px calc(100% - 14px), #0000), linear-gradient(#0000, #000 14px calc(100% - 14px), #0000); mask-composite: intersect; }
+.minimap-way { position: absolute; left: 0; top: 0; z-index: 2; display: flex; gap: 16px; margin: 0; }
+.minimap button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.minimap-way button { font: 400 17px/1.25 "TS Small", serif; padding: 5px 3px; text-shadow: 0 0 4px var(--paper), 0 0 6px var(--paper); }
+.minimap-way button[aria-current="true"], .minimap-kind[aria-current="true"] span { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
+.minimap .minimap-kind { position: absolute; left: 0; top: 0; display: flex; align-items: flex-end; justify-content: center; white-space: nowrap; will-change: transform; }
+.minimap-kind span { font: 400 14px/1.15 "TS Caps", serif; padding: 0 2px; text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 5px var(--paper); }
+.minimap button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.minimap[data-wide] .minimap-kind span { font-size: 12.5px; }
+.minimap[data-wide] .minimap-way button { font-size: 16px; padding: 3px; }

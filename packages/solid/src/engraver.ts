@@ -36,6 +36,7 @@ const SKINS: Readonly<Record<Skin, number>> = {
   bands: 4,
   folds: 5,
   glass: 6,
+  void: 7,
 };
 /** From how many heights away a thing is looked at. */
 const FAR = 5;
@@ -77,6 +78,7 @@ const SOLID_F = `#version 300 es
   }
   void main() {
     if (hull > 0.) { o_ = vec4(ink, 1.) * solid; return; }
+    if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
     vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;
     if (skin == 1) {
       vec3 u = normalize(q); float lat = asin(clamp(u.y, -1., 1.)), lon = atan(-u.z, u.x), m = fbm(u * 2.3 + vec3(sec * .03, 0., 0.)), flow = fbm(u * 2.6 + m * 1.5 + vec3(0., sec * .03, 0.)), k = crack(u * 2.7 + .3 * m), skinned = smoothstep(.02, .12, k - mix(.62, -.1, how.y)) * smoothstep(0., .12, how.y);
@@ -85,7 +87,7 @@ const SOLID_F = `#version 300 es
       vec3 dry = mix(ochre, life, clamp(t.g * 1.3, 0., 1.)), rock = mix(mix(warm, hot, smoothstep(.36, .72, flow)), mix(paper, ink, .16), skinned); rock = mix(rock, mix(warm, hot, .5), (1. - smoothstep(0., mix(.2, .06, how.y), k)) * how.x);
       c = mix(rock, mix(mix(paper, sea, .95), dry, land), how.z); float cold = smoothstep(how.w + .05, how.w - .03, (1.5708 - abs(lat)) / 1.5708 + .05 * (m - .5)); c = mix(c, ice, cold * how.z); ring = max(coast * how.z * .9, how.y * (1. - how.z) * .55 * (1. - smoothstep(0., .05, k)));
       glow = how.x * (1. - skinned); bump = (land * .16 - .10 + .3 * (flow - .5) * (land + how.x)) * (1. - cold); d.x += (flow - .5) * .25 * (how.x + .3 * land);
-    } else if (skin == 2) { float f = fbm(normalize(q) * 3. + vec3(0., sec * .1, 0.)); c = mix(wash, hot, .28 * smoothstep(.5, .75, f)); glow = 1.; lum = 1. - .5 * smoothstep(.55, .1, n.z); }
+    } else if (skin == 2) { float f = fbm(normalize(q) * 3. + vec3(0., sec * .1, 0.)); c = mix(wash, mix(hot, warm, how.x), mix(.28, .8, how.x) * smoothstep(.45, .75, f)); glow = 1.; lum = 1. - .5 * smoothstep(.55, .1, n.z); }
     else if (skin == 3) { vec3 u = normalize(q); float f = fbm(u * 2.2 + 4.); c = mix(c, mix(paper, ink, .28), smoothstep(.52, .6, f) * how.z); c = mix(c, mix(warm, hot, smoothstep(.4, .65, f)), how.x); glow = how.x; for (int i = 0; i < 14; i++) { float a = float(i); vec3 v = normalize(vec3(h(vec3(a, 1.3, 2.)), h(vec3(a, 4.7, 1.)), h(vec3(a, 9.1, 6.))) - .5); float w = .08 + .16 * h(vec3(a, 2., 8.)), g = distance(u, v) / w; ring = max(ring, (1. - smoothstep(0., .16, abs(g - 1.))) * how.y * .8); bump += .2 * (1. - smoothstep(.8, 1., g)) * how.y; } }
     else if (skin == 4) { float b = .5 + .5 * sin(q.y * 17. + 2. * fbm(q * 2.)); c = mix(paper, wash, .4 + .6 * b); bump = .22 * (b - .5) * how.x; }
     else if (skin == 5) {
