@@ -34,7 +34,10 @@ export function problemsIn(file: any, known: ReadonlySet<string>, laws: Readonly
   };
   const set = (asset: string, { along, phases }: any): void => {
     const say = (text: string): void => void wrong.push(`${asset} (${along}): ${text}`);
-    if (!(along in AXES)) return say('goes along no axis');
+    if (!(along in AXES)) {
+      say('goes along no axis');
+      return;
+    }
     if (!(phases?.length >= 2 && phases.length <= 8)) say(`has ${phases?.length} phases`);
     const down = along === 'time';
     phases.forEach((p: any, i: number) => {
@@ -56,15 +59,22 @@ export function problemsIn(file: any, known: ReadonlySet<string>, laws: Readonly
       if (!(p.matters?.length >= 1 && p.matters.length <= 3)) bad('needs one to three things that matter');
       if (!['clock', 'amount', 'event', 'hand'].includes(p.trigger?.kind)) bad('has no kind of trigger');
       if (!p.trigger?.say) bad('does not say what sets it off');
-      if (p.trigger?.of && !happens(p.trigger.of, p.trigger.kind)) bad(`waits for ${p.trigger.of}, which is not in the data`);
-      if (p.trigger?.kind === 'amount' && p.trigger.of && p.trigger.above === undefined && p.trigger.below === undefined)
+      if (p.trigger?.of && !happens(p.trigger.of, p.trigger.kind))
+        bad(`waits for ${p.trigger.of}, which is not in the data`);
+      if (
+        p.trigger?.kind === 'amount' &&
+        p.trigger.of &&
+        p.trigger.above === undefined &&
+        p.trigger.below === undefined
+      )
         bad('waits for an amount and gives no level');
       if (!p.physics?.length) bad('follows no law');
       for (const l of p.physics ?? []) {
         if (!own.has(l.law)) bad(`follows ${l.law}, which is not a law in the list`);
         if (!['exact', 'step', 'bake'].includes(l.how)) bad(`${l.law} is worked out by ${l.how}`);
         if (!l.say) bad(`${l.law} says nothing`);
-        for (const [k, v] of Object.entries(l.numbers ?? {})) if (!Number.isFinite(v)) bad(`${k} is not a number`);
+        for (const [k, v] of Object.entries(l.numbers ?? {}))
+          if (!Number.isFinite(v)) bad(`${k} is not a number`);
       }
       const { size, complexity, region } = p.place ?? {};
       if (size !== null && !(size > 0)) bad(`has size ${size}`);
@@ -87,7 +97,8 @@ export function problemsIn(file: any, known: ReadonlySet<string>, laws: Readonly
   for (const [key, s] of Object.entries<any>(file.sources)) {
     if (!used.has(key)) wrong.push(`the source ${key} is not used`);
     if (!s.cite || !/^https?:/.test(s.url)) wrong.push(`the source ${key} has no title or address`);
-    if (!['full', 'abstract', 'search-snippet', 'dataset'].includes(s.read)) wrong.push(`the source ${key} was read ${s.read}`);
+    if (!['full', 'abstract', 'search-snippet', 'dataset'].includes(s.read))
+      wrong.push(`the source ${key} was read ${s.read}`);
   }
   return wrong;
 }
@@ -99,7 +110,9 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const known = new Set([...catalogue().map((a) => a.id), ...MORE]);
   const asked = process.argv.slice(2);
   const folder = new URL('evidence/', HERE);
-  const files = asked.length ? asked.map((f) => pathToFileURL(f)) : readdirSync(folder).map((f) => new URL(f, folder));
+  const files = asked.length
+    ? asked.map((f) => pathToFileURL(f))
+    : readdirSync(folder).map((f) => new URL(f, folder));
   const wrong: string[] = [];
   const seen = new Set<string>();
   for (const f of files) {
