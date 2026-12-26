@@ -27,3 +27,5 @@ Everything there is came out of something that was there before it. That is the 
 `public/threads.js` holds what came from what, in which words, and how a thread is drawn. The part of `public/app.js` headed "the threads" lays them on the chart, on the page of a field and through the turned pages. Without WebGL2 the chart is drawn as before, without threads.
 
 The links and their sentences are common knowledge, written for this page and not taken from a source. They need checking against the listed sources.
+
+[The storyboard](storyboard.md) carries this through the journey from the galaxy to the first cities.

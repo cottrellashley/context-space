@@ -97,6 +97,7 @@ function threadsOf(canvas) {
   }
   const lv = new Float32Array(MOST * 4);
   return {
+    gl,
     // a browser keeps only so many of these, and the front page is opened many times
     stop() { const x = gl.getExtension("WEBGL_lose_context"); kept = null; if (x) x.loseContext(); },
     size(w, h, dpr) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); gl.viewport(0, 0, canvas.width, canvas.height); },
