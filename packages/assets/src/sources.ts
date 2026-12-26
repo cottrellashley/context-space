@@ -24,6 +24,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2012,
     url: 'https://doi.org/10.1126/science.1226919',
   },
+  'hergt-2024': {
+    title: 'Some Times in Standard Cosmology',
+    by: 'Lukas Tobias Hergt and Douglas Scott',
+    year: 2024,
+    url: 'https://arxiv.org/abs/2411.07703',
+  },
   'hofmann-2023': {
     title: "Earth's first glaciation at 2.9 Ga revealed by triple oxygen isotopes",
     by: 'A. Hofmann and I. N. Bindeman, in Geochemical Perspectives Letters 26',
@@ -35,6 +41,12 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Kenneth G. Libbrecht',
     year: 2019,
     url: 'https://arxiv.org/abs/1910.06389',
+  },
+  'mcmurry-2023': {
+    title: 'Organic Chemistry, tenth edition, 1.1 Atomic Structure: The Nucleus',
+    by: 'John McMurry, OpenStax',
+    year: 2023,
+    url: 'https://openstax.org/books/organic-chemistry/pages/1-1-atomic-structure-the-nucleus',
   },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',

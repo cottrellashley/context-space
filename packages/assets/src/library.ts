@@ -1,4 +1,5 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
+import { atom } from './atom/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { snowflake } from './snowflake/facts.ts';
 import { stone } from './stone/facts.ts';
@@ -12,6 +13,7 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 
 /** Every asset there is, one line each, in the order of their names. */
 const shelf: readonly Entry[] = [
+  on(atom, () => import('./atom/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(snowflake, () => import('./snowflake/index.ts')),
   on(stone, () => import('./stone/index.ts')),
