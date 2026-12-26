@@ -12,7 +12,7 @@ export const jellyfish = facts({
     life: { from: 5.05e8 },
     source: [
       'moon-2023',
-      'noaa-2026',
+      'nos-2026',
       guess(
         'The size is that of one with a bell as wide as a hand. There are much smaller and much larger ones.',
       ),

@@ -148,7 +148,7 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2018,
     url: 'https://doi.org/10.1126/sciadv.aao5961',
   },
-  'noaa-2026': {
+  'nos-2026': {
     title: 'What are jellyfish made of?',
     by: 'The National Ocean Service of the National Oceanic and Atmospheric Administration',
     year: 2026,
