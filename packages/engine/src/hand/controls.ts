@@ -345,8 +345,12 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
 
   // ------------------------------------------------------------------------------------------------------- listening
 
-  if (!host.hasAttribute('tabindex')) host.tabIndex = 0;
-  const action = host.style.touchAction;
+  const before = {
+    tab: host.getAttribute('tabindex'),
+    action: host.style.touchAction,
+    cursor: host.style.cursor,
+  };
+  if (before.tab === null) host.tabIndex = 0;
   host.style.touchAction = time ? 'none' : 'pan-y';
   /** Safari has gestures of its own for two fingers on a pad, and would zoom the whole page with them. */
   let scale = 1;
@@ -378,7 +382,9 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
   for (const [name, listener, how] of heard) host.addEventListener(name, listener, how);
   return () => {
     for (const [name, listener, how] of heard) host.removeEventListener(name, listener, how);
-    host.style.touchAction = action;
     clearTimeout(resting);
+    host.style.touchAction = before.action;
+    host.style.cursor = before.cursor;
+    if (before.tab === null) host.removeAttribute('tabindex');
   };
 }

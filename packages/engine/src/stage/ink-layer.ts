@@ -165,6 +165,7 @@ export function inkLayer(
     },
     stop() {
       forget?.();
+      for (const print of prints.values()) print.canvas.width = print.canvas.height = 0;
       prints.clear();
       pen = undefined;
     },
