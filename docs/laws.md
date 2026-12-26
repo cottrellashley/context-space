@@ -30,7 +30,10 @@ So there is only one way to add anything. It is like filling in a recipe and han
 
 For example, the Albany Congress of 1754 appears when the view is on the Earth, close enough to see the American colonies, in the summer of 1754, through a lens that looks for the tag "event". Zoom out to the Solar System, or move ten years on, and it is gone.
 
-The universe has two boundaries. At one, a **side page** opens to explain what was chosen. At the other, the **world of the mind** begins.
+There are two boundaries, and they are different in kind.
+
+- **The side** separates the world from the website. The pages beside it have their own navigation.
+- **The border to the mind** is inside the world. The entire physical universe is at one end, and the world of the mind is at the other.
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
@@ -54,11 +57,14 @@ The universe has two boundaries. At one, a **side page** opens to explain what w
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| B1 | Choosing a concept or a plate can open a side page that explains it. The universe stays in view beside it. | Choose something. Its explanation opens without the picture being lost. | Settled, C31 |
+| B1 | The side separates the world from a website that has its own navigation. Choosing something can open its page there, and the world stays in view. | Choose something, and its page opens beside the world. Then move through the site without touching the world. | Settled, C31 |
 | B2 | A side page can lead on to further pages, such as a plate, a lesson or a related concept. | Go three pages deep and come back. The universe is where it was left. | Settled |
-| B3 | The border to the world of the mind appears on the Earth, at the times and on the assets where the mind matters. | Look at the Earth before there were minds. There is no border. Choose a person at work on an idea, and it is there. | Settled, C32 |
-| B4 | An idea is reached through the place and date where somebody held it. | Choose a theorem on the map. The view goes to where it was found, and the border opens there. | Exploring, C32 |
+| B6 | The border to the world of the mind is inside the world. It lies between the entire physical universe and the world of the mind, and not between single things. | From the widest view, a person can point to the physical universe, the border and the world of the mind. | Settled, C32 |
+| B7 | The whole has one shape. The physical universe is held in one end, which narrows like a cone to an eye. Beyond the eye is the world of the mind. | Someone new sees the widest view and says that the universe is looking, or being looked at. | Exploring, C36 |
+| B4 | An idea can also be reached through the place and date where somebody held it. That person is a small version of the same eye. | Choose a theorem on the map. The view goes to where it was found, and leads on through that person into the mind. | Exploring, C32 |
 | B5 | The page and the universe act on each other. | A step in the page can move the universe, and choosing something else in the universe changes the page. | Exploring |
+
+The shape in B7 starts from a drawing of John Wheeler's participatory universe: a large U filled with stars, with an eye growing out of one end and looking across at the other. The U stands for the universe, and [the eye is made by it](https://arxiv.org/pdf/1304.2277). Here the idea is taken further, with the world of the mind behind the eye. It is drawn again in the project's own hand and not copied. B7 stays open until the owner has reacted to drawings of it.
 
 ## How to read it
 
@@ -319,21 +325,22 @@ Each of these needs a decision or a working model before the rebuild.
 | C29 | The map is to keep working as it does today, with everything on it (O2). But the mini-map is to show only what is related to the choice (N4). | Let it do both. With nothing chosen it shows everything. When something is chosen, it closes in on that family, and one touch opens it out again. |
 | C30 | Scrolling was agreed as the way through time. But time is now a line to drag, and in a world with a camera scrolling usually zooms. A side page also has to scroll. An earlier time slider was rejected as ugly and separate. | In the universe, let scrolling zoom and let the line move time. Let a side page scroll by itself. Make the line part of the world, showing the history of the chosen thing and not a plain control. Scrolling to zoom is the working choice for now, and the current model works that way. The owner has not confirmed it. |
 | C31 | A side page is to open beside the universe. But a phone has no room beside anything. | On a phone, let the page rise from the bottom and leave the picture in the upper part. |
-| C32 | The mind has a world of its own (M1). But its border is to appear only on the Earth, where and when it matters. Ideas also explain stars and atoms, far from any mind. | Let side pages explain the ideas behind a star or an atom. Let the border open where somebody was thinking, so that every way into the mind starts with a person. |
+| C32 | The mind lies beyond the whole universe (B6). But minds are also inside it, in single people on the Earth, and before a certain date there were none. | Let there be two ways through one eye: go out past everything, or follow one person's senses in. Before there were minds, let the eye be closed. |
 | C33 | Anyone can invent a tag. But if one person writes "human" and another "person", half of them will be missed. | Keep one list of tags, where some belong under others: a human is an animal, and an animal is alive. A recipe with an unknown tag is stopped with a suggestion. |
 | C34 | An asset can bring its own pages and code. But everything must look made by one hand (Q1), run on a phone (Q5) and be safe to open. | Give recipes a shared set of page parts, forms and simulations to choose from. Let an asset bring its own only when none of those fits, and review it first. |
 | C35 | Everything in the universe has a time and a place. But an electron is everywhere, and an algorithm is nowhere. | Let an electron be found by scale: go close enough to matter and it is there. Let an algorithm have pages, and a place only where it was invented or is at work. |
+| C36 | The shape comes from Wheeler's idea that observers take part in making the universe real. Physicists have mostly been sceptical of it. But the site is not to say which view of reality is true (M8). | Use the shape as a picture of how the two worlds join. If the idea itself is explained, let that be on a page, with who holds it and who does not. |
 
 ## Open questions
 
-The missing numbers were answered. Plates and lessons open as side pages (B1, B2). Records say what happened, and simulation only adds movement (O10). Whatever existed or happened belongs to the physical world. The mind cannot be entered before there were minds (B3). Visitors do not change what happened (K6). A thing can be chosen on the mini-map or in the picture.
+The missing numbers were answered. Plates and lessons open as side pages (B1, B2). Records say what happened, and simulation only adds movement (O10). Whatever existed or happened belongs to the physical world. Visitors do not change what happened (K6). A thing can be chosen on the mini-map or in the picture.
 
 2. **Which stories come first?** Five are proposed above. The first release may need only two or three.
 3. **What happens to the date when the reader switches to a story that has not begun yet?** If all stories share one beginning, the reader could simply stay where they are until the stories part.
 4. **What does the reader see first?** It could be today with everything alive, or the beginning of time.
 5. **What colour is each region?** History is violet. The others are still being tried.
 6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
-7. **How does zooming out past everything work here?** It should reach the question of what it all stands on.
+7. **How does zooming out past everything work here?** It should reach the question of what it all stands on. The shape in B7 may be the answer: go out far enough and the universe is seen in one end of it, with the mind at the other.
 8. **Is sound in the first release?**
 9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk. The first flight uses drag to look, hold to walk, tap to act, pinch for scale and a line at the foot for time. Nobody has tried it by hand on a phone yet. Free flight is ruled out by N2, so what is needed is turning, zooming, moving through time and choosing something else.
 10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell. The first flight is accurate to under a millimetre on the ground. Anything smaller than a grain of sand is untested.
@@ -362,6 +369,9 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 31. **Should the open world have no colour until somebody looks at it?** It is striking in the model of the crossing. It would also change much of what is already drawn.
 32. **What does the mind still hold when a person comes back?** Forgetting is true to M9, and could be frustrating.
 33. **Which sense is crossed next?** A plucked string through the ear would test whether each sense leads somewhere different (M3).
+43. **What is seen of the shape from inside the universe?** It could be there only at the widest view, or always hinted at.
+44. **Does the eye look back at the beginning?** In Wheeler's drawing it faces the thin end. That could join the two ends into the loop of matter and mind.
+45. **Can the shape also be the shape of time?** The universe began small and grew, so one end could be the Big Bang. That may settle C2 as well.
 
 ### About the records
 
@@ -399,6 +409,7 @@ These were assumed in earlier versions of this page, and the owner corrected the
 | --- | --- |
 | A person flies and wanders freely through all of space | The view is always centred on something chosen (N2) |
 | Everything in the universe can be visited | A short list, each with something to read (N1) |
+| The border to the mind appears only on the Earth, at certain times and on certain things (B3) | It lies between the whole physical universe and the mind (B6) |
 
 ## Folded in
 
@@ -420,7 +431,7 @@ These numbers are retired, because another law now covers what they said.
 | O3 | O1, O4 |
 | O10 | O7 |
 
-Three conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is entered from inside the one universe (B3), which answers C15.
+Three conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15.
 
 ## Keeping it in step
 
@@ -436,3 +447,4 @@ Three conflicts were settled. Time follows what is in view (T6), which answers C
 | 26 December 2026 | Added what the working models taught. The first flight is behind C10, C21 and C26, and the second behind T9, T10, N8 and the notes on C20, C27 and C28. The reasons are in `open-world.md`, which has not reached the main branch yet. The owner has not reacted to the second one yet |
 | 26 December 2026 | Put the whole system at the head: scale, time, complexity and lens, with everything as an asset with coordinates (U1 to U4). Added the two boundaries (B1 to B5) and C30 to C32. Folded 27 laws into others and settled three conflicts |
 | 26 December 2026 | Named the two halves, the universe and the pages (P1 to P4). Added tags and the recipe (U5, U6) and C33 to C35. The details of a recipe are being worked out separately |
+| 26 December 2026 | Corrected the two boundaries. The side separates the world from the website (B1). The border to the mind lies between the whole physical universe and the mind (B6), with a shape still to be drawn (B7). B3 is dropped. Rewrote B4 and C32, and added C36 and questions 43 to 45 |

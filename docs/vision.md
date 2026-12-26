@@ -86,9 +86,9 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | The pages | The other half. Plates and lessons on every subject. |
 | The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. Once something is chosen, it shows the others of its kind. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
-| Side pages | The way from one half to the other. A page opens beside the universe to explain what you chose, and leads on to plates and lessons. |
+| Side pages | Where the two halves meet. The website stands beside the universe with its own navigation, and opens the page of whatever you chose. |
 | Lessons | Where an idea is explained, with something to experiment with. |
-| The world of the mind | The far edge of the universe. Its border appears on the Earth, at the times and on the things where minds matter. |
+| The world of the mind | The other end of the world. The whole physical universe is at one end, and an eye is the way between them. |
 
 It is a platform because these parts share one body of knowledge and keep growing with it. What exists today is the beginning.
 
@@ -168,7 +168,9 @@ What happened comes from the records. Simulation adds the movement in between, s
 
 The mind has a world of its own, separate from the physical one and just as open to explore. It holds mathematics, philosophy, art and everything else that minds make.
 
-You reach it from the Earth. Its border appears only at the times and on the things where the mind matters, such as a person at work on an idea. Before there were minds, there is no border.
+Go out past everything, and you see the entire physical universe held in one end of a single shape. It narrows like a cone to an eye. Behind the eye is the world of the mind.
+
+The idea starts from a drawing of John Wheeler's participatory universe, a great U full of stars that ends in an eye. **Proposed:** a person can be a small version of the same eye, so you can also cross by following what one of them saw.
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
 
@@ -281,7 +283,7 @@ Historians dispute many of these borders, and the page has to say so. The contin
 
 ## What it all stands on
 
-Nobody knows what the world ultimately is, and the platform shows that instead of hiding it. You find it by zooming out past the edge of the Space.
+Nobody knows what the world ultimately is, and the platform shows that instead of hiding it. You find it by zooming out past the edge of everything, where the universe and the mind are seen as two ends of one shape.
 
 The physical world turns out to lie inside mathematics. The mathematics lies inside a mind. That mind lives in the physical world, which is where you started. The loop has no end.
 

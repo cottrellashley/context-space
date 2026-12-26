@@ -22,7 +22,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when a kind can be added without a change to the engine, and what is unknown is marked. After that it keeps growing.
 8. **Bring in the pages.** They are half of the project and work as a website of their own. They also open beside the universe as side pages. Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
-9. **Open the world of the mind.** Its border appears on the Earth, where and when minds matter. The first crossing goes through one sense. Ideas are linked to the people and places they came from.
+9. **Open the world of the mind.** The whole physical universe is at one end of a single shape, and the mind is at the other, with an eye between them. The shape is drawn and agreed first. The first crossing goes through one sense. Ideas are linked to the people and places they came from.
    - Done when a person can cross and come back, always knows which world they are in, and can say what changed on the way.
 10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
     - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.
