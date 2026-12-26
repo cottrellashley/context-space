@@ -1,4 +1,5 @@
 import { clamp } from '@hkp/engine';
+import type { Found } from './contents.ts';
 import { el } from './el.ts';
 import { figures } from './figures/index.ts';
 import type { Shown } from './site.ts';
@@ -6,11 +7,13 @@ import { type Asks, link, written } from './text.ts';
 import type { Block, Figure, Page } from './types.ts';
 import { pages } from './written.ts';
 
+export type { Found } from './contents.ts';
 export { addressesIn, linksIn, read } from './markdown.ts';
 export type { Block, Figure, Page, Part, Placed, Source, Stage } from './types.ts';
 
 /** The lessons are a large part of the page, so they come when one is asked for. */
 const site = () => import('./site.ts');
+const about = () => import('./contents.ts');
 
 /** What the page needs from the world. It knows nothing else about it. */
 export interface SideAsks<Token = unknown> {
@@ -21,6 +24,8 @@ export interface SideAsks<Token = unknown> {
   back(token: Token): void;
   /** A plain page for something that nobody has written about yet. */
   read?(id: string): Promise<Page | undefined> | Page | undefined;
+  /** The things in the world that these words find, for the contents. Only those with a page, the best first. */
+  find?(words: string): readonly Found[];
   /** Goes across to an idea. Without it, no way across is offered. */
   cross?(idea: string): void;
 }
@@ -42,6 +47,8 @@ interface Entry<Token> {
 
 /** What takes the whole page as soon as it is opened. */
 const LARGE = /^(lesson|plate):(.+)$/;
+/** The pages of the site itself. They are about no one thing in the world, so they stay when the reader picks one. */
+const SITE = /^(contents|subject|lesson|plate)(?::(.+))?$/;
 
 export class SidePage<Token = unknown> {
   /** How many pixels of the world it covers, now. */
@@ -51,6 +58,8 @@ export class SidePage<Token = unknown> {
   readonly #page = el('section', 'side');
   readonly #head = el('header', 'side-head');
   readonly #body = el('div', 'side-body');
+  /** The tab at the side, while the page is shut. */
+  readonly #tab = el('button', 'side-tab', 'Contents');
   readonly #back: HTMLButtonElement;
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
   #past: Entry<Token>[] = [];
@@ -62,6 +71,7 @@ export class SidePage<Token = unknown> {
   #figures: Figure[] = [];
   #shown: Shown[] = [];
   readonly #wider: HTMLButtonElement;
+  readonly #contents = link('Contents', 'plain', () => void this.#turnTo('contents', 'new'));
   #marks: { at: number; el: HTMLElement }[] = [];
   #reached = -2;
   #asked = 0;
@@ -87,6 +97,7 @@ export class SidePage<Token = unknown> {
     this.#head.append(
       grip,
       this.#back,
+      this.#contents,
       this.#wider,
       link('Close', 'plain', () => this.close()),
     );
@@ -94,7 +105,9 @@ export class SidePage<Token = unknown> {
     this.#page.setAttribute('aria-label', 'Page');
     this.#page.tabIndex = -1;
     this.#page.hidden = true;
-    root.append(this.#page);
+    this.#tab.type = 'button';
+    this.#tab.addEventListener('click', () => this.open('contents'));
+    root.append(this.#page, this.#tab);
     this.#page.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.close();
       // the world has keys of its own
@@ -122,8 +135,8 @@ export class SidePage<Token = unknown> {
   }
   /** The reader chose something else in the world. An open page follows, if there is one for it. */
   turn(id: string): void {
-    if (this.#size === 'shut' || id === this.opened) return;
-    if (this.has(id) || this.#asks.read) void this.#turnTo(id, 'new');
+    if (this.#size === 'shut' || id === this.opened || SITE.test(this.opened ?? '')) return;
+    if (this.has(id) || this.#asks.read) void this.#turnTo(id, 'turn');
   }
   close(): void {
     // what is still on its way does not open after this
@@ -197,7 +210,7 @@ export class SidePage<Token = unknown> {
     void this.#turnTo(id, 'back');
   }
 
-  async #turnTo(id: string, how: 'new' | 'keep' | 'back'): Promise<void> {
+  async #turnTo(id: string, how: 'new' | 'turn' | 'keep' | 'back'): Promise<void> {
     const asked = ++this.#asked;
     const same = this.#here === id && this.#size !== 'shut';
     // everything that the page needs is fetched before the old one goes
@@ -210,13 +223,16 @@ export class SidePage<Token = unknown> {
     if (!same && !make) return;
     const large = LARGE.test(id);
     if (how !== 'back') {
+      // a reader who goes from page to page keeps the size they chose
+      const stays = how === 'new' && this.#size === 'whole';
       this.#leave();
-      this.#past.push({ id, scroll: 0, size: large ? 'whole' : 'open' });
-      this.#address(id, how === 'new' ? 'new' : 'same');
+      this.#past.push({ id, scroll: 0, size: large || stays ? 'whole' : 'open' });
+      this.#address(id, how === 'keep' ? 'same' : 'new');
     }
     const now = this.#past.at(-1)!;
     now.size = this.#wish ?? now.size;
     this.#back.hidden = this.#past.length < 2;
+    this.#contents.hidden = id.startsWith('contents');
     if (make) {
       this.#clear();
       this.#here = id;
@@ -227,29 +243,30 @@ export class SidePage<Token = unknown> {
     this.#body.scrollTop = now.scroll;
     this.#seek = this.#waits ? now.scroll : 0;
     if (make) {
-      if (how === 'new') this.#page.focus({ preventScroll: true });
+      if (how === 'new' || how === 'turn') this.#page.focus({ preventScroll: true });
       this.onchange?.();
     }
   }
   /** Fetches what an address opens, and gives back the way to put it on the page, which tells its name. */
   async #make(id: string): Promise<(() => string) | undefined> {
     const asks = this.#links();
-    const [, way, what] = LARGE.exec(id) ?? [];
+    const [, way, what] = SITE.exec(id) ?? [];
     if (way) {
-      const from = this.#past.at(-1)?.id;
-      const whole =
-        way === 'lesson'
-          ? await (await site()).lesson(what!, asks)
-          : await (await site()).plate(what!, asks, from?.startsWith('lesson:') ? from.slice(7) : undefined);
+      const [it, up] = await Promise.all([
+        this.#fromSite(way, what, asks),
+        // the contents are the top
+        way === 'contents' ? undefined : about().then((a) => a.trail(id, asks)),
+      ]);
       return (
-        whole &&
+        it &&
         (() => {
-          this.#shown = [whole];
-          this.#body.replaceChildren(whole.el);
-          return whole.name;
+          this.#shown = [it];
+          this.#body.replaceChildren(...(up ? [up.el] : []), it.el);
+          return it.name;
         })
       );
     }
+    const own = pages.has(id);
     const page = (await pages.get(id)?.()) ?? (await this.#asks.read?.(id));
     if (!page) return undefined;
     const wanted = [
@@ -258,11 +275,25 @@ export class SidePage<Token = unknown> {
         p.text.map((t) => (typeof t === 'object' && 'way' in t && t.way === 'figure' ? t.id : undefined)),
       ),
     ].filter((f) => f !== undefined);
+    // a page can be read without the list of subjects, if that does not come
+    const up = own
+      ? await about()
+          .then((a) => a.trail(id, asks))
+          .catch(() => undefined)
+      : undefined;
     const made = new Map(await Promise.all(wanted.map(async (f) => [f, await figures[f]?.()] as const)));
     return () => {
-      this.#write(page, (f) => made.get(f)?.());
+      this.#write(page, (f) => made.get(f)?.(), own);
+      if (up) this.#body.prepend(up.el);
       return page.name;
     };
+  }
+  async #fromSite(way: string, what = '', asks: Asks): Promise<(Shown & { name: string }) | undefined> {
+    if (way === 'contents') return (await about()).contents(what || undefined, asks, this.#asks.find);
+    if (way === 'subject') return (await about()).subject(what, asks);
+    if (way === 'lesson') return (await site()).lesson(what, asks);
+    const from = this.#past.at(-1)?.id;
+    return (await site()).plate(what, asks, from?.startsWith('lesson:') ? from.slice(7) : undefined);
   }
   #clear(): void {
     for (const it of this.#shown) it.stop?.();
@@ -280,19 +311,20 @@ export class SidePage<Token = unknown> {
     };
   }
   /** A place on the page for something that comes from the site, filled when it has come. */
-  #place(ask: Promise<Shown | undefined>, words: string): HTMLElement {
-    const here = el('div', 'side-place', el('p', 'side-caption', words));
+  #place(ask: Promise<Shown | undefined>, words = ''): HTMLElement {
+    const here = el('div', 'side-place', ...(words ? [el('p', 'side-caption', words)] : []));
     this.#waits++;
     ask.then(
       (it) => {
-        if (!it || !here.isConnected) return;
+        if (!here.isConnected) return;
         this.#waits--;
+        if (!it) return;
         this.#shown.push(it);
         here.replaceWith(it.el);
         // a simulation takes its full height a moment later
         if (this.#seek) requestAnimationFrame(() => requestAnimationFrame(() => this.#reseek()));
       },
-      () => here.append(el('p', 'side-caption', 'It did not load.')),
+      () => words && here.append(el('p', 'side-caption', 'It did not load.')),
     );
     return here;
   }
@@ -321,7 +353,7 @@ export class SidePage<Token = unknown> {
     return el('figure', '', ...(figure?.el ? [figure.el] : []), el('figcaption', '', written(b.words, asks)));
   }
 
-  #write(page: Page, make: (id: string) => Figure | undefined): void {
+  #write(page: Page, make: (id: string) => Figure | undefined, own: boolean): void {
     const main = page.figure ? make(page.figure) : undefined;
     if (main) this.#figures.push(main);
     const asks = this.#links();
@@ -349,6 +381,8 @@ export class SidePage<Token = unknown> {
       if (part.title) out.push(el('h2', '', part.title));
       out.push(...part.text.map((t) => this.#block(t, make)));
     }
+    // a page about a subject goes on with what the list of subjects says of it
+    if (own) out.push(this.#place(about().then((a) => a.more(page.id, asks))));
     if (page.ties?.length) {
       out.push(el('h2', '', 'Tied to'));
       out.push(
@@ -405,6 +439,7 @@ export class SidePage<Token = unknown> {
     this.#page.dataset.size = size;
     // for the world around it, which has less room for its own words
     this.#root.dataset.page = size;
+    this.#tab.hidden = size !== 'shut';
     this.#wider.textContent = size === 'whole' ? 'Beside the universe' : 'Full page';
     if (size !== 'shut') this.#page.hidden = false;
   }

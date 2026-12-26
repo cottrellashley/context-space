@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { type Area, search, slug, subjectAt } from '../src/contents.ts';
 import { chance } from '../src/figures/buildup.ts';
 import { figures } from '../src/figures/index.ts';
 import { addressesIn, read } from '../src/markdown.ts';
@@ -78,4 +79,36 @@ it('two slits have dark places where one slit has none', () => {
   expect(chance(0, true)).toBe(1);
   expect(chance(1 / 12, true)).toBeCloseTo(0);
   expect(chance(1 / 12, false)).toBeGreaterThan(0.9);
+});
+
+describe('the contents', () => {
+  const list = readFileSync(at('../../../public/plates.html'), 'utf8').match(
+    /id="p-data"[^>]*>(.*?)<\/script>/s,
+  )!;
+  const all = JSON.parse(list[1]!) as Parameters<typeof search>[1] & { fields: readonly Area[] };
+  const subjects = all.fields.flatMap((f) => f.plates);
+  const lessons = site as unknown as Parameters<typeof search>[2];
+  it('leads only to subjects and maps that there are', () => {
+    const ids = new Set(subjects.map((s) => s.id));
+    const maps = site.plates.map((p) => p.id);
+    for (const s of subjects) {
+      for (const to of [...Object.keys(s.needs), ...Object.keys(s.deeper)]) expect(ids, s.id).toContain(to);
+      for (const m of s.maps) expect(maps, s.id).toContain(m.split('--')[0]);
+    }
+    expect(new Set(all.fields.map((f) => slug(f.name))).size).toBe(all.fields.length);
+  });
+  it('gives a subject its written page, if it has one', () => {
+    const quantum = subjects.find((s) => s.name === 'Quantum mechanics')!;
+    expect(subjectAt(quantum)).toBe('quantum-mechanics');
+    expect(subjectAt(subjects.find((s) => s.id === 'geometry')!)).toBe('subject:geometry');
+  });
+  it('finds names before parts, and each page once', () => {
+    const others = [{ name: 'Quantum mechanics', gloss: 'a page', open: 'quantum-mechanics' }];
+    const found = search('quantum', all, lessons, others);
+    expect(found[0]?.open).toBe('quantum-mechanics');
+    expect(new Set(found.map((f) => f.open)).size).toBe(found.length);
+    expect(search('entanglement', all, lessons).map((f) => f.open)).toContain('quantum-mechanics');
+    expect(search('sum over', all, lessons)[0]?.open).toBe('lesson:paths');
+    expect(search('q', all, lessons)).toEqual([]);
+  });
 });
