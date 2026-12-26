@@ -605,6 +605,12 @@ describe('lines that are not whole', () => {
     const all = lengthOf(drawn(globe, land.at(0.004)));
     expect(lengthOf(whole)).toBeGreaterThan(all);
     expect(lengthOf(whole)).toBeLessThan(all * 1.04);
+    // moved along by half a period, the lines are where the gaps were, and the two together are all of it
+    const lines = new Traced();
+    const gaps = new Traced();
+    cut.dashes(0.1, 0.4)(lines);
+    cut.dashes(0.1, 0.6, 0.05)(gaps);
+    expect(lengthOf(lines) + lengthOf(gaps)).toBeCloseTo(lengthOf(whole), 4);
   });
 
   it('can be a fringe of strokes that all point away from what is inside', () => {

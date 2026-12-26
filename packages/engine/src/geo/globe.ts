@@ -34,6 +34,8 @@ export const extentOf = (round: number): readonly [width: number, height: number
 export class Globe {
   /** Turns the directions of the Earth into those of the eye: three rows of three. */
   readonly eye = new Float64Array(9);
+  /** The turning it was given. */
+  turn: Turn = UNTURNED;
   /** 1 is a globe and 0 is a flat map. */
   round = 1;
   /** The radius of the globe, and on a flat map the length of one radian. */
@@ -53,6 +55,7 @@ export class Globe {
 
   set(turn: Turn, round = 1, size = 0.5): this {
     rowsAfter(rowsOf(turn, this.#rows), FACING, this.eye);
+    this.turn = turn;
     this.round = round;
     this.size = size;
     this.reach = Math.min(Math.PI - SEAM, HALF / Math.max(round, FLAT));

@@ -133,15 +133,18 @@ export class Cut {
 
   /**
    * Broken lines along what is really there, for a coast that nobody is sure of. `period` is from one line to the next as an
-   * angle on the globe, and `gap` the share of it that is left open. The rings need to have been measured along.
+   * angle on the globe, and `gap` the share of it that is left open. `from` moves all of them along by an angle. The rings need
+   * to have been measured along.
    */
-  dashes(period: number, gap: number): Trace {
+  dashes(period: number, gap: number, from = 0): Trace {
     this.#period = period;
     this.#gapShare = gap;
+    this.#moved = from;
     return this.#dashes;
   }
   #period = 1;
   #gapShare = 0;
+  #moved = 0;
   readonly #dashes: Trace = (to) => {
     const period = this.#period;
     const open = (this.#gapShare / 2) * period;
@@ -152,9 +155,10 @@ export class Cut {
       let down = false;
       for (let p = first; p < last; p++) {
         const q = p + 1 < this.#to[i]! ? p + 1 : first;
-        const end = this.#along[q]!;
+        const end = this.#along[q]! - this.#moved;
         // the first corner of a ring is also the last, and is written down as the last
-        const start = this.#along[p]! > end ? 0 : this.#along[p]!;
+        const before = this.#along[p]! - this.#moved;
+        const start = before > end ? -this.#moved : before;
         const long = end - start || 1;
         const x = xy[p * 2]!;
         const y = xy[p * 2 + 1]!;
