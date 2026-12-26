@@ -42,6 +42,12 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2012,
     url: 'https://doi.org/10.1126/science.1226919',
   },
+  'david-1955': {
+    title: 'Studies in the History of Probability and Statistics I. Dicing and Gaming',
+    by: 'F. N. David, in Biometrika 42',
+    year: 1955,
+    url: 'https://doi.org/10.1093/biomet/42.1-2.1',
+  },
   'hergt-2024': {
     title: 'Some Times in Standard Cosmology',
     by: 'Lukas Tobias Hergt and Douglas Scott',
