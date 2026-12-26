@@ -105,6 +105,9 @@ export class World {
   setDial(node: Node, complexity: number): void {
     this.#dials.set(node.path, clamp(complexity));
     this.#moments.clear();
+    // what has come to rest may have to move, now that there is more of it or less
+    const hand = this.#hands.get(node.path);
+    if (hand) hand.moving = true;
   }
 
   /**

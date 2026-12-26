@@ -16,7 +16,7 @@ import {
   tempo,
   World,
 } from '../src/index.ts';
-import { ball, grain, shelf, stone, top } from './fixtures.ts';
+import { ball, grain, shelf, stone, top, vane } from './fixtures.ts';
 
 const AGES = tempo([0, 6e3, 3e5, 1.5e8, 6e8, 3.8e9, 4.6e9, 13.6e9, 13.79962e9, 13.8e9]);
 const screen = { width: 390, height: 844 };
@@ -154,6 +154,17 @@ describe('a hand', () => {
     look(here);
     expect(world.tick(0.05, at(0))).toBe(true);
     expect(state().turned).toBeGreaterThan(turned);
+  });
+
+  it('that has come to rest goes on when the reader turns the dial of its thing', async () => {
+    const own = new Library([entry(vane)]);
+    await own.load('vane');
+    const world = new World({ library: own, root: 'vane' });
+    world.survey(world.root, here, screen, at(0));
+    expect(world.tick(0.05, at(0))).toBe(false);
+    world.setDial(world.root, 1);
+    world.tick(0.05, at(0));
+    expect(world.handOf(world.root)).toBe(1);
   });
 });
 

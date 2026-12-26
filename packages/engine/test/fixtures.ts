@@ -92,4 +92,26 @@ export const top = (runs: boolean) =>
     },
   );
 
+/** A vane that turns to where the wind is, and there is more wind along its complexity. */
+export const vane = asset(
+  facts({
+    id: 'vane',
+    name: 'a vane',
+    say: 'A vane.',
+    realm: 'matter',
+    place: { size: 0.5, complexity: 0, life: 'always', source: made_up },
+    values: { wind: 0 },
+    changes: {
+      complexity: [
+        { at: 0, id: 'calm', say: 'There is no wind.', set: { wind: 0 }, source: made_up },
+        { at: 1, id: 'gale', say: 'There is much wind.', set: { wind: 1 }, source: made_up },
+      ],
+    },
+  }),
+  {
+    draw: (pen, { hand }: { hand: number }) => pen.ink((to) => to.rect(-0.3, -0.3, 0.6, 0.6 * hand)),
+    hand: { hint: 'Turn it.', start: 0, on: (state) => state, step: (_, { now }) => now.wind, runs: true },
+  },
+);
+
 export const shelf = (): Library => new Library([entry(ball), entry(stone), entry(grain)]);
