@@ -3,6 +3,7 @@ import { brain } from './brain/facts.ts';
 import { cell } from './cell/facts.ts';
 import { dna } from './dna/facts.ts';
 import { eye } from './eye/facts.ts';
+import { jellyfish } from './jellyfish/facts.ts';
 import { leaf } from './leaf/facts.ts';
 import { pendulum } from './pendulum/facts.ts';
 import { stone } from './stone/facts.ts';
@@ -20,6 +21,7 @@ const shelf: readonly Entry[] = [
   on(cell, () => import('./cell/index.ts')),
   on(dna, () => import('./dna/index.ts')),
   on(eye, () => import('./eye/index.ts')),
+  on(jellyfish, () => import('./jellyfish/index.ts')),
   on(leaf, () => import('./leaf/index.ts')),
   on(pendulum, () => import('./pendulum/index.ts')),
   on(stone, () => import('./stone/index.ts')),

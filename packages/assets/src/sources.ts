@@ -68,11 +68,23 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2024,
     url: 'https://doi.org/10.1038/s41559-024-02461-1',
   },
+  'moon-2023': {
+    title: 'A macroscopic free-swimming medusa from the middle Cambrian Burgess Shale',
+    by: 'Justin Moon, Jean-Bernard Caron and Joseph Moysiuk, in Proceedings of the Royal Society B 290',
+    year: 2023,
+    url: 'https://doi.org/10.1098/rspb.2022.2490',
+  },
   'neubauer-2018': {
     title: 'The evolution of modern human brain shape',
     by: 'Simon Neubauer, Jean-Jacques Hublin and Philipp Gunz, in Science Advances 4',
     year: 2018,
     url: 'https://doi.org/10.1126/sciadv.aao5961',
+  },
+  'noaa-2026': {
+    title: 'What are jellyfish made of?',
+    by: 'The National Ocean Service of the National Oceanic and Atmospheric Administration',
+    year: 2026,
+    url: 'https://oceanservice.noaa.gov/facts/jellyfish.html',
   },
   'raichle-2002': {
     title: "Appraising the brain's energy budget",
