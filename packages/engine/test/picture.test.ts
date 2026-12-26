@@ -37,6 +37,15 @@ describe('a picture', () => {
     expect(difference(a, await shoot(ball, { ago: 0, px: 120 }))).toBeGreaterThan(0.01);
   });
 
+  it('of a thing that is only a point has less of it while there is less of the thing', async () => {
+    const paper = await shoot(ball, { ago: 5e9, px: 2.3, dpr: 8 });
+    const ink = async (ago: number) => difference(paper, await shoot(ball, { ago, px: 2.3, dpr: 8 }));
+    const [barely, half, whole] = [await ink(3.99e9), await ink(3.95e9), await ink(3e9)];
+    expect(whole).toBeGreaterThan(0.1);
+    expect(half).toBeLessThan(whole * 0.5);
+    expect(barely).toBeLessThan(whole * 0.02);
+  });
+
   it('changes without a jump, and one that jumps is caught', async () => {
     expect(await jumpsOf(ball)).toEqual([]);
     const [jump] = await jumpsOf(blinker);

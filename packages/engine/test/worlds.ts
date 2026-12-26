@@ -339,6 +339,32 @@ export function chart(): AnyAsset[] {
   return [page, ...things];
 }
 
+/** A page with the same number of things in each of its rows, all of them open to see. */
+export function rows(things: readonly AnyAsset[], columns: number, turn = 0): AnyAsset[] {
+  const many = Math.ceil(things.length / columns);
+  const side = Math.min(WIDE / columns, 1 / many);
+  const parts = things.map(
+    ({ facts }, i): Part => ({
+      id: facts.id,
+      asset: facts.id,
+      is: 'inside',
+      at: {
+        x: ((i % columns) - (columns - 1) / 2) * side,
+        y: (Math.floor(i / columns) - (many - 1) / 2) * side,
+        size: side * 0.9,
+        turn,
+      },
+      opens: [1, 2],
+    }),
+  );
+  const page = make(
+    'page',
+    { draw: () => {} },
+    { parts, bounds: [-WIDE / 2, WIDE / 2, -0.5, 0.5], size: 1e27 },
+  );
+  return [page, ...things];
+}
+
 // ------------------------------------------------------------------------------------------------ things to take hold of
 
 /** What a thing was told, so that a test can read it back. */

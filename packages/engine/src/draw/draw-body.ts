@@ -4,7 +4,7 @@ import type { Body } from '../world/world.ts';
 import type { CanvasPen } from './canvas-pen.ts';
 
 /** Smaller than this a thing is a point of ink, because a drawing would only be a smudge. In pixels. */
-const POINT = 2.4;
+export const POINT = 2.4;
 
 /** Draw one body with a pen, where it is or in another place. */
 export function drawBody(pen: CanvasPen, body: Body, frame: Frame = body.frame): void {
@@ -12,7 +12,7 @@ export function drawBody(pen: CanvasPen, body: Body, frame: Frame = body.frame):
   if (view.px < POINT) {
     pen.begin(
       frame,
-      () => pen.fill((to) => to.arc(0, 0, 0.42, 0, Math.PI * 2)),
+      () => pen.fill((to) => to.arc(0, 0, 0.42 * view.presence, 0, Math.PI * 2)),
       strength * Math.min(1, view.px / POINT),
     );
     return;

@@ -1,196 +1,215 @@
 import { rateOf } from '../asset/evaluate.ts';
-import { onArrival } from '../data/supply.ts';
 import { CanvasPen } from '../draw/canvas-pen.ts';
-import { drawBody } from '../draw/draw-body.ts';
+import { drawBody, POINT } from '../draw/draw-body.ts';
 import type { Inks } from '../draw/inks.ts';
 import type { Body } from '../world/world.ts';
 import type { Layer, Picture } from './layer.ts';
+import { type Print, pixelOf, type Reach, reachOf, sizeOf } from './print.ts';
+import { Prints } from './prints.ts';
 
-/** A drawing wider than this, in CSS pixels, is made afresh each time and not kept. */
-const LARGEST = 440;
-/** How long the inking of kept drawings may take in one picture while things move, in milliseconds. */
-const BUDGET = 5;
-/** While things move, a kept drawing may be shown this much larger or smaller than it was made. */
-const GIVE = 1.3;
-const MARGIN = 6;
+/** How long the inking may take in one picture, in milliseconds: while things move, and when they have come to rest. */
+const BUDGET = { moving: 4, resting: 8 };
+/** While things move a print is shown until it is this many times larger or smaller than it was made. */
+const SOFT = 1.06;
+/** The same for one that takes longer to make than there is time for. */
+const SOFTER = 1.3;
+/** Stretched more than this it is a blot, and nothing is better, unless it has come to that under the reader's eyes. */
+const BLOT = 3;
+/** What is new, or in the reader's hand, comes before everything that has not waited for this many pictures. */
+const SOON = 30;
+/** What cannot be shown as it is comes before everything, and what is only beside the screen comes last. */
+const MUST = 1e9;
+const LAST = 1e-6;
+/** How much of the memory of the device the prints may take, in screens. */
+const ROOM = 5;
 
-/** A drawing that is kept, and what it was made from. The same view gives the same picture, so it can be used again. */
-interface Print {
-  readonly canvas: HTMLCanvasElement;
-  readonly pen: CanvasPen;
-  readonly inks: Inks;
-  readonly dpr: number;
-  /** What it was made from, or nothing if it has not been made yet. */
-  of: Body | undefined;
-  beat: number;
-  arrivals: number;
-  /** Where the middle of the thing is on the canvas, in CSS pixels. */
-  x: number;
-  y: number;
-  /** When it was last made, and when it was last shown, counted in pictures. */
-  made: number;
-  shown: number;
+/** A thing that is to be shown, and what of it. */
+interface Item {
+  readonly body: Body;
+  readonly reach: Reach;
+}
+
+/** One whose print has to be made again, and how much: the more the larger it is and the longer it has waited. */
+interface Want extends Item {
+  readonly print: Print;
+  readonly much: number;
 }
 
 /**
- * The drawings. Large ones are drawn afresh for every picture. Small ones are inked once and printed until something
- * about them changes, which is what lets a phone show a whole chart of them moving at once.
+ * The drawings. Each is inked once and printed until something changes that it looks at, which is what lets a phone show
+ * a whole chart of them moving at once.
+ *
+ * There is only so much time in a picture. What there is no time for is shown as it was last inked, at the size and in
+ * the place it has now, and has its turn in one of the next pictures. A drawing that is a little behind is better than
+ * a picture that is late.
  */
 export function inkLayer(
   options: { readonly name?: string; readonly only?: (body: Body) => boolean } = {},
 ): Layer<'2d'> {
-  const prints = new Map<string, Print>();
-  let pen: CanvasPen | undefined;
-  let arrivals = 0;
+  const prints = new Prints();
+  let inks: Inks | undefined;
+  /** What is on the page now, from the back to the front. Nothing, if that is not known. */
+  let page: { readonly items: readonly Item[]; readonly size: string } | undefined;
+  /** What there is no room to keep, and is drawn straight on the page. */
+  let loose: ReadonlySet<string> = new Set();
+  /** The pictures so far. */
   let count = 0;
-  let forget: (() => void) | undefined;
+  let deafen: (() => void) | undefined;
+  /** The assets whose drawings have a mistake in them that has been spoken of. */
+  const said = new Set<string>();
 
-  const beatOf = (body: Body, picture: Picture): number =>
-    picture.still ? 0 : Math.floor(body.view.seconds * rateOf(body.form, body.frame.px));
-
-  /** The print for a body, if it is one that is kept. It may still have to be inked. */
-  const keep = (body: Body, picture: Picture): Print | undefined => {
-    const [left, right, top, bottom] = boundsOf(body);
-    if (Math.max(right - left, bottom - top) * body.frame.px > LARGEST || body.frame.turn !== 0) {
-      prints.delete(body.path);
-      return undefined;
-    }
-    let print = prints.get(body.path);
-    if (!print || print.inks !== picture.inks || print.dpr !== picture.dpr) {
-      const canvas = print?.canvas ?? document.createElement('canvas');
-      const { inks, dpr } = picture;
-      print = {
-        canvas,
-        pen: new CanvasPen(canvas.getContext('2d')!, inks, dpr),
-        inks,
-        dpr,
-        of: undefined,
-        beat: 0,
-        arrivals,
-        x: 0,
-        y: 0,
-        made: 0,
-        shown: 0,
-      };
-      prints.set(body.path, print);
-    }
-    print.shown = count;
-    return print;
+  const forget = (): void => {
+    prints.clear();
+    page = undefined;
   };
 
-  const isFresh = (print: Print, body: Body, picture: Picture): boolean =>
-    print.of !== undefined &&
-    print.arrivals === arrivals &&
-    print.beat === beatOf(body, picture) &&
-    print.of.form === body.form &&
-    print.of.strength === body.strength &&
-    alike(print.of.view, body.view);
+  /** Draw something that may have a mistake in it, which is said once and is no reason for the others to go without. */
+  const carefully = ({ facts }: Body, draw: () => void): void => {
+    try {
+      draw();
+    } catch (error) {
+      if (said.has(facts.id)) return;
+      said.add(facts.id);
+      console.error(`The drawing of ${facts.id} has a mistake in it.`, error);
+    }
+  };
 
-  /** Whether an old print will do for now: it shows the same thing, at about the same size. */
-  const willDo = (print: Print, body: Body): boolean =>
-    print.of !== undefined &&
-    print.of.form === body.form &&
-    Math.max(body.frame.px / print.of.frame.px, print.of.frame.px / body.frame.px) < GIVE;
+  /** How much a print has to be made again. 0 if it is as good as new, or will do while things move. */
+  const wantOf = (print: Print, body: Body, { screen, dpr, hurried }: Picture): number => {
+    const { form, frame, view, path } = body;
+    const weight = Math.sqrt(frame.px);
+    const stretch = print.stretchTo(body);
+    // what was drawn straight on the page in the last picture must not be missing from this one
+    if (!print.of || (!hurried && stretch > BLOT)) return loose.has(path) ? MUST : SOON * weight;
+    if (!print.covers(body, screen)) return MUST;
+    if (print.of.form !== form || !print.looked.isSame(view, rateOf(form, frame.px), true)) {
+      return weight * (count - print.made) * (print.of.view.hand === view.hand ? 1 : SOON);
+    }
+    const much = Math.abs(Math.log(stretch)) / Math.log(print.took > BUDGET.moving ? SOFTER : SOFT);
+    if (hurried) return much > 1 ? weight * much : 0;
+    return print.isExact(body, dpr) ? 0 : weight * (1 + much);
+  };
 
-  const make = (print: Print, body: Body, picture: Picture): void => {
-    const [left, right, top, bottom] = boundsOf(body);
-    const { px } = body.frame;
-    const width = Math.ceil(((right - left) * px + 2 * MARGIN) * picture.dpr);
-    const height = Math.ceil(((bottom - top) * px + 2 * MARGIN) * picture.dpr);
-    const { canvas } = print;
-    // a canvas that is large enough is wiped and used again, because making one is slow
-    if (canvas.width < width || canvas.height < height || canvas.width > width * 1.6) {
-      canvas.width = Math.ceil(width * 1.12);
-      canvas.height = Math.ceil(height * 1.12);
-    } else print.pen.canvas.clearRect(0, 0, canvas.width, canvas.height);
-    print.x = MARGIN - left * px;
-    print.y = MARGIN - top * px;
-    drawBody(print.pen, body, { x: print.x, y: print.y, px, turn: 0 });
-    print.of = body;
-    print.beat = beatOf(body, picture);
-    print.arrivals = arrivals;
-    print.made = count;
+  /** Make the prints that are wanted most, as far as there is time. Says whether any of them has to wait. */
+  const ink = (wants: Want[], picture: Picture, on: CanvasRenderingContext2D, budget: number): boolean => {
+    const room = roomFor(picture);
+    const began = performance.now();
+    let isBehind = false;
+    wants.sort((a, b) => b.much - a.much);
+    wants.forEach(({ body, reach, print, much }, i) => {
+      if (i > 0 && much < MUST && performance.now() - began > budget) {
+        isBehind = true;
+        return;
+      }
+      prints.makeRoom(sizeOf(reach, picture.dpr) - print.pixels, room, count);
+      carefully(body, () => print.make(body, reach, picture, on));
+      print.made = count;
+      page = undefined;
+    });
+    return isBehind;
+  };
+
+  /** Put everything on the page, from the back to the front. */
+  const lay = (items: readonly Item[], picture: Picture, on: CanvasRenderingContext2D): void => {
+    on.setTransform(1, 0, 0, 1, 0, 0);
+    on.clearRect(0, 0, on.canvas.width, on.canvas.height);
+    const { inks, dpr } = picture;
+    const pen = new CanvasPen(on, inks, dpr);
+    for (const { body } of items) {
+      if (loose.has(body.path)) {
+        const { x, y, px, turn } = body.frame;
+        const frame = { x: pixelOf(x, picture) / dpr, y: pixelOf(y, picture) / dpr, px, turn };
+        carefully(body, () => drawBody(pen, body, frame));
+      } else prints.get(body.path).show(on, body, picture);
+    }
   };
 
   return {
     name: options.name ?? 'ink',
     kind: '2d',
     start() {
-      // what was drawn before something came has to be drawn again with it, and so has what was lettered without its font
-      const came = (): void => {
-        arrivals++;
+      // a phone can take what is on the canvases of a page that is out of sight, and does not say so
+      const back = (): void => {
+        page = undefined;
       };
-      const deaf = onArrival(came);
-      document.fonts?.addEventListener('loadingdone', came);
-      forget = () => {
-        deaf();
-        document.fonts?.removeEventListener('loadingdone', came);
+      // what was lettered without its font has to be lettered again
+      document.fonts?.addEventListener('loadingdone', forget);
+      document.addEventListener('visibilitychange', back);
+      deafen = () => {
+        document.fonts?.removeEventListener('loadingdone', forget);
+        document.removeEventListener('visibilitychange', back);
       };
     },
     draw(context, picture) {
-      const { screen, dpr, inks } = picture;
-      if (pen?.canvas !== context || pen.inks !== inks || pen.dpr !== dpr)
-        pen = new CanvasPen(context, inks, dpr);
+      const { screen, hurried, still } = picture;
       count++;
-      const bodies = options.only ? picture.bodies.filter(options.only) : picture.bodies;
-      const kept = bodies.map((body) => keep(body, picture));
+      // the two surfaces are never mixed, so what was inked for the other one is of no use
+      const isTurned = inks !== picture.inks;
+      if (isTurned) forget();
+      inks = picture.inks;
+      // nothing comes after a picture that is asked for by itself, so everything has to be in it
+      const isWhole = isTurned || still || (picture.dt === 0 && !hurried);
+      const budget = isWhole ? Number.POSITIVE_INFINITY : hurried ? BUDGET.moving : BUDGET.resting;
 
-      // While things move the time for inking is short, and it goes to the prints that have waited longest. A drawing
-      // that is a little behind is better than a picture that is late.
-      let behind = false;
-      const began = performance.now();
-      const stale = bodies
-        .flatMap((body, i) => {
-          const print = kept[i];
-          return print && !isFresh(print, body, picture) ? [{ print, body }] : [];
-        })
-        .sort((a, b) => a.print.made - b.print.made);
-      for (const { print, body } of stale) {
-        if (picture.hurried && willDo(print, body) && performance.now() - began > BUDGET) behind = true;
-        else make(print, body, picture);
-      }
-
-      context.setTransform(1, 0, 0, 1, 0, 0);
-      context.clearRect(0, 0, Math.ceil(screen.width * dpr), Math.ceil(screen.height * dpr));
-      bodies.forEach((body, i) => {
-        const print = kept[i];
-        if (!print) {
-          drawBody(pen!, body);
-          return;
-        }
-        const by = body.frame.px / print.of!.frame.px;
-        // on whole pixels when it is at its own size, so that its lines stay as sharp as they were made
-        const at = (v: number): number => (by === 1 ? Math.round(v * dpr) : v * dpr);
-        context.drawImage(
-          print.canvas,
-          at(body.frame.x - print.x * by),
-          at(body.frame.y - print.y * by),
-          print.canvas.width * by,
-          print.canvas.height * by,
-        );
+      const items = picture.bodies.flatMap((body): Item[] => {
+        const isMine = (body.form || body.view.px < POINT) && options.only?.(body) !== false;
+        return isMine ? [{ body, reach: reachOf(body, screen) }] : [];
       });
-      for (const [path, print] of prints) if (count - print.shown > 240) prints.delete(path);
-      return behind;
+      const seen = items.filter(({ reach }) => reach.isOn);
+      const large = tooLarge(seen, picture);
+
+      const wants: Want[] = [];
+      for (const { body, reach } of isWhole ? seen : items) {
+        if (large.has(body.path)) {
+          prints.drop(body.path);
+          continue;
+        }
+        const print = prints.get(body.path);
+        print.shown = reach.isOn ? count : count - 1;
+        const much = wantOf(print, body, picture);
+        // what is beside the screen is made ready if there is time, because it may come on to it next
+        if (much > 0) wants.push({ body, reach, print, much: reach.isOn ? much : LAST });
+      }
+      loose = large;
+      const isBehind = ink(wants, picture, context, budget);
+
+      const size = `${context.canvas.width} ${context.canvas.height}`;
+      if (loose.size > 0 || page?.size !== size || !isSame(page.items, seen)) lay(seen, picture, context);
+      page = { items: seen, size };
+      prints.tidy(count);
+      return isBehind;
     },
     stop() {
-      forget?.();
-      for (const print of prints.values()) print.canvas.width = print.canvas.height = 0;
-      prints.clear();
-      pen = undefined;
+      deafen?.();
+      forget();
+      inks = undefined;
     },
   };
 }
 
-const boundsOf = (body: Body): readonly [number, number, number, number] =>
-  body.facts.bounds ?? [-0.5, 0.5, -0.5, 0.5];
+/** How many pixels of the device all the prints together may have. */
+const roomFor = ({ screen, dpr }: Picture): number => ROOM * screen.width * screen.height * dpr * dpr;
 
-/** Whether two views would give the same drawing. The seconds are left to the beat of the drawing. */
-const alike = (a: Body['view'], b: Body['view']): boolean =>
-  a.px === b.px &&
-  a.presence === b.presence &&
-  a.open === b.open &&
-  a.complexity === b.complexity &&
-  a.hand === b.hand &&
-  a.ago === b.ago &&
-  a.span[0] === b.span[0] &&
-  a.span[1] === b.span[1];
+/** What has to go without a print if there is not room for all of them: the largest, because there are few of those. */
+function tooLarge(items: readonly Item[], picture: Picture): ReadonlySet<string> {
+  const found = new Set<string>();
+  const sizes = items.map(({ body, reach }) => ({ path: body.path, size: sizeOf(reach, picture.dpr) }));
+  let over = sizes.reduce((sum, { size }) => sum + size, 0) - roomFor(picture);
+  if (over <= 0) return found;
+  for (const { path, size } of sizes.sort((a, b) => b.size - a.size)) {
+    if (over <= 0) break;
+    over -= size;
+    found.add(path);
+  }
+  return found;
+}
+
+/** Whether the same things are in the same places, and there as much. */
+const isSame = (a: readonly Item[], b: readonly Item[]): boolean =>
+  a.length === b.length &&
+  a.every(({ body: { path, strength, frame } }, i) => {
+    const other = b[i]!.body;
+    const { x, y, px, turn } = other.frame;
+    const isThere = frame.x === x && frame.y === y && frame.px === px && frame.turn === turn;
+    return isThere && path === other.path && strength === other.strength;
+  });
