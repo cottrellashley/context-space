@@ -12,6 +12,18 @@ export interface Source {
 
 /** In the order of their keys. */
 export const sources: Readonly<Record<string, Source>> = {
+  'christensen-dalsgaard-2021': {
+    title: 'Solar structure and evolution',
+    by: 'Jørgen Christensen-Dalsgaard, in Living Reviews in Solar Physics 18',
+    year: 2021,
+    url: 'https://arxiv.org/abs/2007.06488',
+  },
+  'connelly-2012': {
+    title: 'The Absolute Chronology and Thermal Processing of Solids in the Solar Protoplanetary Disk',
+    by: 'James N. Connelly and others, in Science 338',
+    year: 2012,
+    url: 'https://doi.org/10.1126/science.1226919',
+  },
   'strogatz-2015': {
     title: 'Nonlinear Dynamics and Chaos, second edition',
     by: 'Steven H. Strogatz',
@@ -23,5 +35,11 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Simon A. Wilde, John W. Valley, William H. Peck and Colin M. Graham, in Nature 409',
     year: 2001,
     url: 'https://doi.org/10.1038/35051550',
+  },
+  'williams-2024': {
+    title: 'Sun Fact Sheet',
+    by: 'David R. Williams, NASA Space Science Data Coordinated Archive',
+    year: 2024,
+    url: 'https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html',
   },
 };
