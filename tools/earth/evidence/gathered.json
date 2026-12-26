@@ -172,7 +172,7 @@
   },
   "morris-2018": {
    "cite": "Morris J.L. et al., 2018, The timescale of early land plant evolution, PNAS",
-   "url": "https://pmc.ncbi.nlm.nih.gov/articles/5877938",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5877938",
    "licence": null,
    "read": "full"
   },
@@ -311,13 +311,40 @@
      "note": "Before the Moon-forming impact; unknown"
     },
     {
+     "ma": 4501,
+     "value": 0.5,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the impact; unknown"
+    },
+    {
      "ma": 4500,
      "value": 1,
      "low": null,
      "high": null,
      "confidence": "modelled",
      "source": "zahnle-2007",
-     "note": "Global magma ocean after the impact; the impact date is uncertain by tens of millions of years"
+     "note": "Global"
+    },
+    {
+     "ma": 4499.999,
+     "value": 1,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Still global under the rock clouds"
+    },
+    {
+     "ma": 4499.9,
+     "value": 0.95,
+     "low": 0,
+     "high": 1,
+     "confidence": "guess",
+     "source": "korenaga-2023",
+     "note": "Low: in this model the ocean is solid after about 100,000 years"
     },
     {
      "ma": 4498,
@@ -326,7 +353,7 @@
      "high": 1,
      "confidence": "guess",
      "source": "zahnle-2007",
-     "note": "Source: the surface takes about 2 million years to freeze; the half is our choice"
+     "note": "Source: about 2 million years to freeze at the surface"
     },
     {
      "ma": 4480,
@@ -335,7 +362,16 @@
      "high": 1,
      "confidence": "guess",
      "source": "zahnle-2007",
-     "note": "Source: mantle solid about 20 million years after impact; share is our choice. Pearce et al. allow up to 100 million years"
+     "note": "Source: mantle solid at about 20 million years. Pearce et al. 2018 allow up to 100"
+    },
+    {
+     "ma": 4400,
+     "value": 0.02,
+     "low": 0,
+     "high": null,
+     "confidence": "guess",
+     "source": "marchi-2014",
+     "note": "Fresh impact melt covers ground again and again; share at any moment is ours"
     },
     {
      "ma": 4000,
@@ -382,13 +418,22 @@
      "note": "Rock vapour and magma ocean, no liquid water"
     },
     {
-     "ma": 4480,
+     "ma": 4498,
+     "value": 0,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "The steam cannot fall as rain until the lava has skinned over"
+    },
+    {
+     "ma": 4497.99,
      "value": 0.9,
      "low": null,
      "high": null,
      "confidence": "guess",
      "source": null,
-     "note": "Steam condenses to a hot shallow ocean (Zahnle 2007); share not given by the source"
+     "note": "It rains for some thousands of years and the water comes back (Zahnle 2007); the source gives no share"
     },
     {
      "ma": 4300,
@@ -1576,49 +1621,85 @@
      "note": "Before the impact; unknown"
     },
     {
-     "ma": 4500,
-     "value": 7700,
+     "ma": 4501,
+     "value": 1000,
      "low": null,
      "high": null,
-     "confidence": "modelled",
-     "source": "zahnle-2007",
-     "note": "About 8,000 K at first, for a very short time"
+     "confidence": "guess",
+     "source": null,
+     "note": "Before the impact; unknown"
     },
     {
-     "ma": 4499.9,
-     "value": 2200,
+     "ma": 4500,
+     "value": 7727,
      "low": null,
      "high": null,
      "confidence": "modelled",
      "source": "zahnle-2007",
-     "note": "Near 2,500 K cloud tops in the first thousand years; used here as a step down"
+     "note": "About 8,000 K at the surface in impact simulations"
+    },
+    {
+     "ma": 4499.999999,
+     "value": 2227,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Cloud tops of rock vapour near 2,500 K; the one-year mark is our choice inside the first thousand years"
+    },
+    {
+     "ma": 4499.999,
+     "value": 2227,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "End of the rock-vapour atmosphere, about 1,000 years after"
+    },
+    {
+     "ma": 4499.9989,
+     "value": 1527,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Magma ocean under steam near 1,800 K; the step just after 1,000 years is our choice"
     },
     {
      "ma": 4498,
-     "value": 1530,
+     "value": 1527,
      "low": null,
      "high": null,
      "confidence": "modelled",
      "source": "zahnle-2007",
-     "note": "Near 1,800 K until the steam falls as rain"
+     "note": "Surface begins to freeze and steam can rain out, about 2 million years after. Korenaga 2023 has the magma ocean solid in about 100,000 years"
+    },
+    {
+     "ma": 4497.9,
+     "value": 227,
+     "low": null,
+     "high": null,
+     "confidence": "modelled",
+     "source": "zahnle-2007",
+     "note": "Hot ocean near 500 K under about 100 bar of carbon dioxide; rain falling a metre a year would take a few thousand years"
     },
     {
      "ma": 4480,
-     "value": 230,
-     "low": null,
-     "high": null,
+     "value": 227,
+     "low": 0,
+     "high": 227,
      "confidence": "modelled",
      "source": "zahnle-2007",
-     "note": "Warm ocean near 500 K under about 100 bar of CO2"
+     "note": "Warm until the carbon dioxide is drawn into the mantle: as little as 10 million years, or many tens of millions"
     },
     {
      "ma": 4400,
-     "value": 0,
-     "low": -3,
-     "high": 230,
-     "confidence": "modelled",
+     "value": 50,
+     "low": 0,
+     "high": 227,
+     "confidence": "guess",
      "source": "zahnle-2007",
-     "note": "Low: about 270 K and ice covered if the CO2 was taken down fast. High: still hot if it was not"
+     "note": "Source: old zircons do not settle whether the water was near 0 or near 227 degrees; the figure is ours"
     },
     {
      "ma": 4000,
@@ -4864,31 +4945,40 @@
      "note": "About 5 hours just after the Moon formed"
     },
     {
-     "ma": 4490,
-     "value": 7.9,
+     "ma": 4499.9,
+     "value": 5.8,
      "low": null,
      "high": null,
      "confidence": "guess",
      "source": null,
-     "note": "Worked out from our guess for the Moon by keeping total spin constant"
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
     },
     {
-     "ma": 4400,
-     "value": 9.8,
+     "ma": 4490,
+     "value": 6.5,
      "low": null,
      "high": null,
      "confidence": "guess",
      "source": null,
-     "note": "Worked out from our guess for the Moon by keeping total spin constant"
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
+    },
+    {
+     "ma": 4350,
+     "value": 7.6,
+     "low": null,
+     "high": null,
+     "confidence": "guess",
+     "source": null,
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
     },
     {
      "ma": 4000,
-     "value": 12.8,
+     "value": 11.9,
      "low": null,
      "high": null,
      "confidence": "guess",
      "source": null,
-     "note": "Worked out from our guess for the Moon by keeping total spin constant"
+     "note": "Worked out from the distance of the Moon by keeping the total spin of the two"
     },
     {
      "ma": 3200,
@@ -4989,40 +5079,49 @@
    "interpolate": "smooth",
    "points": [
     {
-     "ma": 4500,
-     "value": 19.1,
-     "low": null,
-     "high": null,
+     "ma": 4499.9998,
+     "value": 39.5,
+     "low": 24.2,
+     "high": 51.0,
      "confidence": "modelled",
-     "source": "zahnle-2007",
-     "note": "About 3 Earth radii just after it formed"
+     "source": "salmon-2012",
+     "note": "A Moon gathered from a disc, about 200 years after. One made at once in the collision would have been 7 Earth radii away at its nearest"
+    },
+    {
+     "ma": 4499.9,
+     "value": 51.0,
+     "low": 44.6,
+     "high": 57.3,
+     "confidence": "modelled",
+     "source": "korenaga-2023",
+     "note": "When the magma ocean is solid, about 100,000 years after. Turned from Earth radii"
     },
     {
      "ma": 4490,
-     "value": 130,
-     "low": null,
-     "high": null,
+     "value": 76.5,
+     "low": 51.0,
+     "high": 254.8,
      "confidence": "guess",
-     "source": null,
-     "note": "Early retreat was fast; no figure found, shape is ours"
+     "source": "korenaga-2023",
+     "note": "High: the older model of Zahnle et al. 2015, quoted there, reaches about 40 by now. The value is ours. Turned from Earth radii"
     },
     {
-     "ma": 4400,
-     "value": 190,
-     "low": null,
-     "high": null,
-     "confidence": "guess",
-     "source": null,
-     "note": "Early retreat was fast; no figure found, shape is ours"
+     "ma": 4350,
+     "value": 121.0,
+     "low": 101.9,
+     "high": 140.2,
+     "confidence": "modelled",
+     "source": "nimmo-2024",
+     "note": "Where the Moon must be for tides to remelt it at 4,350 Ma. Turned from Earth radii"
     },
     {
      "ma": 4000,
-     "value": 260,
+     "value": 242.1,
      "low": null,
      "high": null,
      "confidence": "guess",
      "source": null,
-     "note": "Early retreat was fast; no figure found, shape is ours"
+     "note": "Shape between the points before and after is ours. Turned from Earth radii"
     },
     {
      "ma": 3200,
@@ -5298,35 +5397,8 @@
  },
  "events": [
   {
-   "id": "moon-impact",
-   "name": "Moon-forming impact",
-   "begin_ma": 4520,
-   "end_ma": 4420,
-   "what": "A body the size of a small planet hits the young Earth and the Moon forms from the debris; the exact date is uncertain.",
-   "confidence": "modelled",
-   "source": "pearce-2018"
-  },
-  {
-   "id": "magma-ocean",
-   "name": "Magma ocean",
-   "begin_ma": 4500,
-   "end_ma": 4480,
-   "what": "The surface is molten rock, freezing at the top in about two million years.",
-   "confidence": "modelled",
-   "source": "zahnle-2007"
-  },
-  {
-   "id": "first-crust",
-   "name": "First crust and oldest zircons",
-   "begin_ma": 4404,
-   "end_ma": 4404,
-   "what": "The oldest dated mineral grains, zircons from Australia, form in early crust.",
-   "confidence": "measured",
-   "source": "pearce-2018"
-  },
-  {
-   "id": "first-oceans",
-   "name": "First oceans",
+   "id": "oldest-hint-of-water",
+   "name": "Oldest hint of water",
    "begin_ma": 4400,
    "end_ma": 4400,
    "what": "Oxygen in old zircons points to liquid water, though other readings exist.",
@@ -5341,24 +5413,6 @@
    "what": "Thick, stable cores of the continents form.",
    "confidence": "modelled",
    "source": "wikipedia-craton"
-  },
-  {
-   "id": "late-bombardment",
-   "name": "Late heavy bombardment (disputed)",
-   "begin_ma": 3920,
-   "end_ma": 3850,
-   "what": "Many large lunar basins date from this time, but whether there was a burst of impacts is disputed.",
-   "confidence": "modelled",
-   "source": "pearce-2018"
-  },
-  {
-   "id": "earliest-life",
-   "name": "Earliest evidence of life (disputed)",
-   "begin_ma": 3700,
-   "end_ma": 3400,
-   "what": "Carbon and layered mounds in Greenland rocks suggest life by 3,700 Ma; clear microfossils come at 3,400 Ma.",
-   "confidence": "modelled",
-   "source": "pearce-2018"
   },
   {
    "id": "plate-tectonics",
@@ -5424,15 +5478,6 @@
    "source": "hoffman-2017"
   },
   {
-   "id": "ediacaran-biota",
-   "name": "Ediacaran biota",
-   "begin_ma": 600,
-   "end_ma": 538.8,
-   "what": "Soft-bodied, frond-like and quilted creatures live on the sea floor.",
-   "confidence": "modelled",
-   "source": "wikipedia-ediacaran-biota"
-  },
-  {
    "id": "gondwana",
    "name": "Gondwana",
    "begin_ma": 550,
@@ -5440,51 +5485,6 @@
    "what": "The southern continents are joined in one landmass.",
    "confidence": "modelled",
    "source": "wikipedia-supercontinent"
-  },
-  {
-   "id": "cambrian-explosion",
-   "name": "Cambrian explosion",
-   "begin_ma": 540,
-   "end_ma": 500,
-   "what": "Most main groups of animals appear; the first trilobites come at about 521 Ma.",
-   "confidence": "modelled",
-   "source": "daley-2018"
-  },
-  {
-   "id": "first-land-plants",
-   "name": "First land plants",
-   "begin_ma": 515,
-   "end_ma": 469,
-   "what": "Plants related to mosses reach land; the first sure spores date from about 469 Ma.",
-   "confidence": "modelled",
-   "source": "morris-2018"
-  },
-  {
-   "id": "end-ordovician",
-   "name": "End-Ordovician extinction",
-   "begin_ma": 444,
-   "end_ma": 443.1,
-   "what": "About 86 percent of species are lost as ice grows and sea level falls.",
-   "confidence": "modelled",
-   "source": "owid-extinctions"
-  },
-  {
-   "id": "first-forests",
-   "name": "First forests",
-   "begin_ma": 393,
-   "end_ma": 383,
-   "what": "Trees with deep roots form the first forests.",
-   "confidence": "measured",
-   "source": "stein-2020"
-  },
-  {
-   "id": "late-devonian",
-   "name": "Late Devonian extinctions",
-   "begin_ma": 372.15,
-   "end_ma": 358.86,
-   "what": "About 75 percent of species are lost in several steps.",
-   "confidence": "modelled",
-   "source": "owid-extinctions"
   },
   {
    "id": "late-palaeozoic-ice",
@@ -5514,15 +5514,6 @@
    "source": "burgess-2015"
   },
   {
-   "id": "end-permian",
-   "name": "End-Permian extinction",
-   "begin_ma": 251.941,
-   "end_ma": 251.88,
-   "what": "The worst extinction known; estimates run from about 81 to 96 percent of sea species.",
-   "confidence": "measured",
-   "source": "burgess-2015"
-  },
-  {
    "id": "pangaea-breakup",
    "name": "Pangaea breaks up",
    "begin_ma": 230,
@@ -5530,15 +5521,6 @@
    "what": "Rifts open in stages and the continents drift apart.",
    "confidence": "modelled",
    "source": "wikipedia-pangaea"
-  },
-  {
-   "id": "end-triassic",
-   "name": "End-Triassic extinction",
-   "begin_ma": 201.4,
-   "end_ma": 201.4,
-   "what": "About 80 percent of species are lost as lava erupts along the future Atlantic; dated here to the period boundary.",
-   "confidence": "modelled",
-   "source": "ics-2026"
   },
   {
    "id": "atlantic-opening",
@@ -5622,15 +5604,6 @@
    "source": "batchelor-2019"
   },
   {
-   "id": "homo-sapiens",
-   "name": "Homo sapiens",
-   "begin_ma": 0.315,
-   "end_ma": 0,
-   "what": "The oldest known fossils of our species, from Morocco, are about 315,000 years old, give or take 34,000.",
-   "confidence": "measured",
-   "source": "richter-2017"
-  },
-  {
    "id": "last-glacial-maximum",
    "name": "Last glacial maximum",
    "begin_ma": 0.029,
@@ -5638,24 +5611,6 @@
    "what": "Ice is at its widest and the sea falls about 134 m below today.",
    "confidence": "modelled",
    "source": "lambeck-2014"
-  },
-  {
-   "id": "farming",
-   "name": "Start of farming",
-   "begin_ma": 0.012,
-   "end_ma": 0.005,
-   "what": "People begin to grow crops, first in the Near East and later on their own in several other places.",
-   "confidence": "measured",
-   "source": "openstax-history-1"
-  },
-  {
-   "id": "first-cities",
-   "name": "First cities",
-   "begin_ma": 0.006,
-   "end_ma": 0.005,
-   "what": "Uruk in Mesopotamia grows into one of the first cities.",
-   "confidence": "measured",
-   "source": "wikipedia-uruk"
   }
  ],
  "eras": [

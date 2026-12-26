@@ -11,8 +11,17 @@ In `packages/assets/src/earth/data/`:
 | --- | --- | --- | --- |
 | `plates.json` | Continents and coasts riding on 322 plates, over 1.8 billion years | `tools/earth/plates.py` | Cao and others (2024), CC BY 4.0 |
 | `today.json` | Coasts, ice, ice shelves and lakes of today, finer, for looking at from close to | `tools/earth/today.py` | Natural Earth, public domain |
-| `curves.json` | Thirteen amounts through time: sea level, heat, oxygen, carbon dioxide, ice, plants, the Moon and more | `tools/earth/curves.ts` | `tools/earth/evidence/gathered.json` |
-| `moments.json` | Forty things that happened, with a sentence for each | `tools/earth/curves.ts` | the same |
+| `curves.json` | Eighteen amounts through time: sea level, heat, oxygen, carbon dioxide, ice, plants, impacts and more | `tools/earth/curves.ts` | `gathered.json` and `early.json` in `tools/earth/evidence/` |
+| `moments.json` | What happened to the Earth, with a sentence for each | the same | the same |
+
+In `universe/`, `galaxy/`, `solar-system/`, `sun/`, `moon/` and `life/`, each with a `data/` of its own:
+
+| File | What | Made by | From |
+| --- | --- | --- | --- |
+| `curves.json`, `moments.json` | Its amounts through time, and what happened to it | `tools/cosmos/curves.ts` for the first four, `tools/earth/curves.ts` for the Moon and life | `tools/cosmos/evidence/cosmos.json`, and the same two as the Earth |
+| `moon/data/basins.json` | Nine great basins: where, how wide, and when | `tools/earth/curves.ts` | `early.json`, with places from Neumann and others (2015) |
+
+[journey.md](journey.md) puts all of these in one order.
 
 In `packages/assets/src/history/data/`:
 
@@ -21,9 +30,10 @@ In `packages/assets/src/history/data/`:
 | `borders.json` | Every state, its region and its years, and which file has which years | `tools/history/borders.ts` | Cliopatria (2025), CC BY 4.0 |
 | `borders-01.json` to `-15` | The outlines, one file for each stretch of time | the same | the same |
 | `reach.json` | How much land each state had, in square kilometres | the same | the same |
+| `ways.json` | How common foraging, herding and farming were in 146 regions at eleven dates, and where there were cities | `tools/history/ways.ts` | ArchaeoGLOBE (Stephens and others, 2019), CC0 |
 
 Each script says at its top what to download and how to run it. `node tools/earth/globes.ts out.png` and
-`node tools/history/maps.ts out.png` draw plain pictures of the data, to look for what is wrong with it.
+`node tools/history/maps.ts out.png` and `node tools/history/lives.ts out.png` draw plain pictures of the data, to look for what is wrong with it.
 
 ## Drawing it
 
@@ -48,7 +58,13 @@ Each script says at its top what to download and how to run it. `node tools/eart
   given here with credit. Ask its authors before publishing more of it.
 - **Borders are one reading of history.** Historians dispute many of them, and the page has to say so. The source has gaps of its
   own, such as Mexico from 1913 to 1919. It ends in 2024, and its last borders are carried to today.
-- **Most of the world is blank for most of history.** The source holds states. ArchaeoGLOBE (Stephens and others, 2019, CC0) says
-  how people lived, region by region, and is the best open source found for the rest. It is not in yet.
+- **Most of the world has no border for most of history.** The source holds states. `ways.json` says how people lived everywhere, and is
+  the ground to draw the borders on.
+- **`ways.json` is a judgement and not a survey.** 255 archaeologists said how much of a region was used in each way: none, under 1 in 100,
+  under 1 in 5, or more. A region is as large as France or Siberia. Its edges are for counting, so let one run into the next and do not
+  ink them. Nothing is said about names or peoples.
+- **`ways.json` came from the copy that the first author keeps on GitHub,** because the archive at Harvard is closed until January 2027. Its
+  counts are the ones that the paper gives. Compare it with the archive when that is open.
+- **Hawaii, Polynesia, Micronesia and Melanesia are small six-sided marks in `ways.json`,** and not islands. Use the coasts instead.
 
 Every dataset that was looked at, with its licence and why it was used or left, is in `tools/earth/evidence/datasets.json`.

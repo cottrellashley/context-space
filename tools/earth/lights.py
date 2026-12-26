@@ -4,8 +4,8 @@ that is dark.
 
 Where the towns are and how large they are comes from Natural Earth. The years do not. Public lamps came first to London (gas in
 Pall Mall, 1807), and for some countries the first is known: those are in `FIRST`, from the articles on street lights and on gas
-lighting in Wikipedia. From there the years are worked out, the richer the country and the larger the town the earlier. They
-give the right look for a whole continent and are not to be believed for any one town.
+lighting in Wikipedia, and for Japan from the magazine of its government. From there the years are worked out, the richer the country
+and the larger the town the earlier. They give the right look for a whole continent and are not to be believed for any one town.
 
     python3 -I tools/earth/lights.py ne_10m_populated_places_simple.geojson ne_110m_admin_0_countries.geojson
 """
@@ -15,6 +15,7 @@ import sys
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parents[2] / "packages/assets/src/earth/more/lights.json"
+SOURCES = ["highlighting-japan-2022", "natural-earth", "wikipedia-gas-lighting", "wikipedia-street-light"]
 STEP = 0.1  # degrees
 SMALLEST = 150_000
 # How large a town is, as a number from 1 to 4.
@@ -90,7 +91,7 @@ def main(places: str, countries: str) -> None:
         flat += [lon, lat, size, year]
     OUT.write_text(
         json.dumps(
-            {"format": "lights@1", "time": "year", "sources": ["natural-earth"], "step": STEP, "lights": flat},
+            {"format": "lights@1", "time": "year", "sources": SOURCES, "step": STEP, "lights": flat},
             separators=(",", ":"),
         )
         + "\n"
