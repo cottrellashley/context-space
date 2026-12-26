@@ -109,6 +109,14 @@ const SPREAD: Readonly<Record<'tall' | 'wide', readonly (readonly Point[])[]>> =
       [0.31, 0.74],
       [0.69, 0.75],
     ],
+    [
+      [0.16, 0.27],
+      [0.5, 0.22],
+      [0.84, 0.27],
+      [0.17, 0.74],
+      [0.5, 0.77],
+      [0.81, 0.73],
+    ],
   ],
   wide: [
     [],
@@ -134,6 +142,14 @@ const SPREAD: Readonly<Record<'tall' | 'wide', readonly (readonly Point[])[]>> =
       [0.5, 0.36],
       [0.7, 0.56],
       [0.9, 0.36],
+    ],
+    [
+      [0.09, 0.36],
+      [0.25, 0.57],
+      [0.41, 0.36],
+      [0.58, 0.57],
+      [0.74, 0.36],
+      [0.9, 0.57],
     ],
   ],
 };
@@ -192,7 +208,7 @@ export class MiniMap {
       b.type = 'button';
       this.#way.append(b);
     }
-    this.#all.textContent = 'Everything';
+    this.#all.textContent = 'All types';
     this.#all.addEventListener('click', () => this.#look(undefined));
     this.#type.addEventListener('click', () => this.#look(this.#was));
     root.append(this.#canvas, this.#way);
@@ -258,7 +274,7 @@ export class MiniMap {
       const own = this.#in(g.id);
       const c = place(this.#at[g.id]);
       own.forEach((s, i) => {
-        const [u, v] = SPREAD[wide ? 'wide' : 'tall'][Math.min(5, own.length)]![i] ?? [0.5, 0.5];
+        const [u, v] = SPREAD[wide ? 'wide' : 'tall'][Math.min(6, own.length)]![i] ?? [0.5, 0.5];
         s.spread = place([u, v]);
         // they are close together until the map opens there
         s.home = [c[0] + (u - 0.5) * w * 0.24, c[1] + (v - 0.5) * (h - top) * 0.26];
@@ -287,7 +303,7 @@ export class MiniMap {
 
   show(state: MapState): void {
     const { dt, dark, ago } = state;
-    if (!this.#w || !this.#root.offsetParent) return;
+    if (!this.#w || !this.#root.getClientRects().length) return;
     this.#sec += this.#still.matches ? 0 : dt;
     if (this.#dark !== dark) {
       this.#dark = dark;
@@ -388,7 +404,7 @@ export class MiniMap {
     const e = this.#engraver;
     if (!e || !this.#flow) return;
     e.begin(this.#w, this.#h, Math.min(devicePixelRatio || 1, 2), this.#sec);
-    e.field([[this.#flow, 1]], this.#layNow(), [], { strong: dark ? 0.42 : 0.5, tint: dark ? 0.06 : 0.07 });
+    e.field([[this.#flow, 1]], this.#layNow(), [], { strong: dark ? 0.42 : 0.5, tint: dark ? 0.03 : 0.025 });
     for (const s of this.#spots) {
       if (s.ink < 0.02) continue;
       const own = s.kind.id === selected && age !== undefined ? age : s.kind.from - ago;

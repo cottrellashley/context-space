@@ -279,7 +279,27 @@ export const LOOKS: Readonly<Record<string, Look>> = {
       ];
     },
   },
+  // nobody has seen it, so it is left as an unfinished drawing: rings about the point that is always under its star
   exoplanet: {
+    pieces: () => {
+      const pen = new Pen(220);
+      const axis: Vec = [-0.5, 0.2, 0.843];
+      const across: Vec = [0.86, 0, 0.51];
+      const up: Vec = [0.102, 0.98, -0.172];
+      for (let k = 1; k < 7; k++) {
+        const [c, s] = [Math.cos(k * 0.262), Math.sin(k * 0.262)];
+        const many = k === 6 ? 60 : Math.round(26 * s);
+        for (let i = 0; i < many; i++) {
+          const [x, y] = [Math.cos((i / many) * TAU), Math.sin((i / many) * TAU)];
+          const on = (j: 0 | 1 | 2): number => 0.364 * (axis[j] * c + (across[j] * x + up[j] * y) * s);
+          const way = (j: 0 | 1 | 2): number => up[j] * x - across[j] * y;
+          pen.put([on(0), on(1), on(2)], [way(0), way(1), way(2)], 0.021, k === 6 ? 0.9 : 0.6);
+        }
+      }
+      return [{ shape: ball, size: 0.36, wash: 'matter', outline: 1.2 }, pen.piece('ink', 1)];
+    },
+  },
+  'hot-jupiter': {
     pieces: ({ sec }) => {
       // so close to its star that its air is blown away behind it
       const pen = new Pen(170);

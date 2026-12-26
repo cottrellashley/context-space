@@ -4,7 +4,7 @@ import { chord, x, y, z } from './ball.ts';
 import { Change } from './change.ts';
 import { cut, FULL } from './cut.ts';
 import { Finder, type View } from './find.ts';
-import { blank, type Mark, type Table, tableOf } from './mark.ts';
+import { blank, type Mark, most, type Table, tableOf } from './mark.ts';
 import { contentsOf, type Sheet, sheetOf } from './sheet.ts';
 
 /** The same numbers every time, so that a test which fails can be run again. */
@@ -39,7 +39,7 @@ function world(count: number, seed = 1): Table {
     t.from[i] = from;
     t.to[i] = Math.min(2026, from + [0.003 + roll(), 400 * roll(), 0.2 * roll()][kind]!);
     t.at.set(kind === 2 ? [...at, at[0]! + 20 * roll(), at[1]! + 5 * roll()] : [...at, ...at], i * 4);
-    t.across[i] = Math.log2(20_000 / (roll() + 1e-3) ** 1.0);
+    t.across.fill(Math.log2(20_000 / (roll() + 1e-3)), i * 2, i * 2 + 2);
     t.over[i] = Math.log2(3 + 2000 * roll() ** 3);
   }
   return t;
@@ -71,8 +71,7 @@ const view = (over: Partial<View> = {}): View => ({
   across: 3e6,
   reach: 2e6,
   year: 1500,
-  before: 2,
-  after: 8,
+  stretch: 6,
   room: 40,
   ...over,
 });
@@ -90,8 +89,8 @@ describe('cutting marks into sheets', () => {
   it('puts what matters most on top', () => {
     for (const s of sheets) {
       if (s.parent < 0) continue;
-      const above = Math.min(...Array.from(sheets[s.parent]!.own, (i) => t.across[i]!));
-      expect(Math.max(...Array.from(s.own, (i) => t.across[i]!))).toBeLessThanOrEqual(above);
+      const above = Math.min(...Array.from(sheets[s.parent]!.own, (i) => most(t, i)));
+      expect(Math.max(...Array.from(s.own, (i) => most(t, i)))).toBeLessThanOrEqual(above);
     }
   });
 
@@ -121,8 +120,7 @@ describe('finding what a view needs', () => {
         across,
         reach: across * 0.6,
         year: t.from[i]!,
-        before: 1,
-        after: 3,
+        stretch: 2,
         room: 1e9,
       });
       const found = await settle(finder, v, clock);
@@ -132,8 +130,12 @@ describe('finding what a view needs', () => {
         if (t.sort[m] === 2) continue;
         const [lon, lat] = [t.at[m * 4]!, t.at[m * 4 + 1]!];
         const far = Math.hypot(x(lon, lat) - cx, y(lon, lat) - cy, z(lat) - cz);
-        const here = far < chord(v.reach) && t.from[m]! <= v.year + 0.9 && t.to[m]! >= v.year - 2.5;
-        if (here && 2 ** t.across[m]! > across) all.push(t.id(m));
+        const here =
+          far < chord(v.reach) &&
+          t.from[m]! <= v.year + 0.25 &&
+          t.to[m]! >= v.year - 2.5 &&
+          2 ** t.over[m]! > 2.2;
+        if (here && 2 ** most(t, m) > across) all.push(t.id(m));
       }
       const names = new Set(found.map((f) => f.id));
       expect(all.filter((id) => !names.has(id))).toEqual([]);
@@ -144,7 +146,7 @@ describe('finding what a view needs', () => {
     const clock = { at: 0 };
     const finder = new Finder(() => clock.at);
     finder.add(atlasOf(t));
-    const wide = view({ across: 1.5e5, reach: 1e7, year: 1950, before: 20, after: 60 });
+    const wide = view({ across: 1.5e5, reach: 1e7, year: 1950, stretch: 40 });
     const all = await settle(finder, { ...wide, room: 1e9 }, clock);
     const some = await settle(finder, { ...wide, room: 30 }, clock);
     expect(all.length).toBeGreaterThan(200);
@@ -196,8 +198,7 @@ describe('finding what a view needs', () => {
             across,
             reach: across * 0.6,
             year: big.from[i]!,
-            before: 0.2,
-            after: 0.6,
+            stretch: 0.4,
           }),
           clock,
         );
@@ -216,7 +217,7 @@ describe('finding what a view needs', () => {
     finder.add(atlasOf(t));
     const found = await settle(finder, view({ types: ['place'], room: 1e9, across: 1e6, reach: 1e7 }), clock);
     expect(found.length).toBeGreaterThan(3);
-    expect(new Set(found.map((f) => f.kind))).toEqual(new Set(['town']));
+    expect(new Set(found.map((f) => f.sort.kind))).toEqual(new Set(['town']));
   });
 
   it('asks again for a sheet that did not come', async () => {
@@ -230,7 +231,7 @@ describe('finding what a view needs', () => {
         return sheetOf(world(100), cut(world(100))[0]!.own);
       }),
     );
-    const v = view({ across: 1e5, reach: 2e7, year: 2000, before: 500, after: 500 });
+    const v = view({ across: 1e5, reach: 2e7, year: 2000, stretch: 350 });
     for (let k = 0; k < 5; k++) {
       finder.look(v);
       await new Promise((r) => setTimeout(r, 0));
@@ -332,8 +333,7 @@ describe('how much changes in a view', () => {
     finder.add(atlasOf(t));
     const v = view({ across: 6e6, reach: 5e6, room: 1e9 });
     const guess = finder.change(v);
-    for (let year = -3000; year < 2030; year += 40)
-      await settle(finder, { ...v, year, before: 40, after: 40 }, clock);
+    for (let year = -3000; year < 2030; year += 40) await settle(finder, { ...v, year, stretch: 30 }, clock);
     const true_ = finder.change(v);
     expect(guess.total / true_.total).toBeGreaterThan(0.5);
     expect(guess.total / true_.total).toBeLessThan(2);

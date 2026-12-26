@@ -138,6 +138,7 @@ export class Eye {
     this.want = Math.exp(
       Math.log(this.want) + (Math.log(clamp(high, this.place.near, Eye.FAR)) - Math.log(this.want)) * part,
     );
+    this.#choose();
   }
   zoom(by: number): void {
     if (this.trip) return;

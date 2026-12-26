@@ -1,4 +1,5 @@
 import type { Lens } from './earth.ts';
+import { finds } from './finds/index.ts';
 import { lives } from './lives/index.ts';
 import type { Name } from './names.ts';
 import type { Span } from './pace.ts';
@@ -67,4 +68,4 @@ export interface Guest {
   touch?(view: View, x: number, y: number): boolean;
 }
 /** Everything that has been asked in. */
-export const guests: Guest[] = [lives];
+export const guests: Guest[] = [lives, finds];

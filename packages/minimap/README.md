@@ -5,7 +5,11 @@ no state of the world.
 
 ```ts
 import '@hkp/minimap/style.css';
+import { platesFrom } from '@hkp/assets/solid';
 import { MiniMap } from '@hkp/minimap';
+
+// the land on its Earth
+platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
 
 const map = new MiniMap(element, { pick: (id) => goTo(id), has: (id) => canGoTo(id) });
 // on each frame

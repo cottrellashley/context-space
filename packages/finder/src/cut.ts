@@ -1,6 +1,6 @@
 import { chord, x, y, z } from './ball.ts';
 import { away, type Box, nothing } from './box.ts';
-import type { Table } from './mark.ts';
+import { most, type Table } from './mark.ts';
 
 /** How many marks go on one sheet. More make fewer files to fetch, and each of them larger. */
 export const FULL = 512;
@@ -21,7 +21,7 @@ export interface Cut {
  */
 export function cut(t: Table, full = FULL): Cut[] {
   const order = new Int32Array(t.count).map((_, i) => i);
-  order.sort((a, b) => t.across[b]! - t.across[a]! || a - b);
+  order.sort((a, b) => most(t, b) - most(t, a) || a - b);
   const axes = lay(t);
   const sheets: Cut[] = [];
   let row: { parent: number; ids: Int32Array }[] = t.count ? [{ parent: -1, ids: order }] : [];
@@ -102,7 +102,7 @@ function include(b: Box, axes: readonly Float64Array[], i: number): void {
 
 function meets(t: Table, axes: readonly Float64Array[], b: Box, i: number): boolean {
   const window = 2 ** t.over[i]! / 50;
-  const [mid, reach] = [axes[3]![i]!, chord(2 ** t.across[i]! * 0.6)];
+  const [mid, reach] = [axes[3]![i]!, chord(2 ** most(t, i) * 0.6)];
   if (b[6]! > mid + window || b[7]! < mid - window) return false;
   return away(b, axes[0]![i]!, axes[1]![i]!, axes[2]![i]!) < reach * reach;
 }
