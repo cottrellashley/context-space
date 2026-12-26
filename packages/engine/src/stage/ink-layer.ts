@@ -1,6 +1,6 @@
 import { rateOf } from '../asset/evaluate.ts';
 import { CanvasPen } from '../draw/canvas-pen.ts';
-import { drawBody, POINT } from '../draw/draw-body.ts';
+import { POINT } from '../draw/draw-body.ts';
 import type { Inks } from '../draw/inks.ts';
 import type { Body } from '../world/world.ts';
 import type { Layer, Picture } from './layer.ts';
@@ -22,6 +22,12 @@ const MUST = 1e9;
 const LAST = 1e-6;
 /** How much of the memory of the device the prints may take, in screens. */
 const ROOM = 5;
+/**
+ * What has been another drawing in this many pictures on end is not kept, if it covers this share of the screen. It would
+ * be a second canvas and one more copy for every picture, and none of them would ever be used again.
+ */
+const RESTLESS = 3;
+const LARGE = 0.25;
 
 /** A thing that is to be shown, and what of it. */
 interface Item {
@@ -50,8 +56,10 @@ export function inkLayer(
   let inks: Inks | undefined;
   /** What is on the page now, from the back to the front. Nothing, if that is not known. */
   let page: { readonly items: readonly Item[]; readonly size: string } | undefined;
-  /** What there is no room to keep, and is drawn straight on the page. */
+  /** What is drawn straight on the page: what there is no room to keep, and what it would be of no use to keep. */
   let loose: ReadonlySet<string> = new Set();
+  /** How long that took in the last picture, in milliseconds. */
+  let passed = 0;
   /** The pictures so far. */
   let count = 0;
   let deafen: (() => void) | undefined;
@@ -74,15 +82,20 @@ export function inkLayer(
     }
   };
 
+  /** Whether the thing would come out as another drawing now, whatever its size. */
+  const isOld = ({ of, looked }: Print, { form, frame, view }: Body): boolean =>
+    of !== undefined && (of.form !== form || !looked.isSame(view, rateOf(form, frame.px), true));
+
   /** How much a print has to be made again. 0 if it is as good as new, or will do while things move. */
   const wantOf = (print: Print, body: Body, { screen, dpr, hurried }: Picture): number => {
-    const { form, frame, view, path } = body;
+    const { frame, view, path } = body;
     const weight = Math.sqrt(frame.px);
     const stretch = print.stretchTo(body);
     // what was drawn straight on the page in the last picture must not be missing from this one
-    if (!print.of || (!hurried && stretch > BLOT)) return loose.has(path) ? MUST : SOON * weight;
+    if (!print.of || print.isBare || (!hurried && stretch > BLOT))
+      return loose.has(path) ? MUST : SOON * weight;
     if (!print.covers(body, screen)) return MUST;
-    if (print.of.form !== form || !print.looked.isSame(view, rateOf(form, frame.px), true)) {
+    if (isOld(print, body)) {
       return weight * (count - print.made) * (print.of.view.hand === view.hand ? 1 : SOON);
     }
     const much = Math.abs(Math.log(stretch)) / Math.log(print.took > BUDGET.moving ? SOFTER : SOFT);
@@ -115,12 +128,17 @@ export function inkLayer(
     on.clearRect(0, 0, on.canvas.width, on.canvas.height);
     const { inks, dpr } = picture;
     const pen = new CanvasPen(on, inks, dpr);
+    passed = 0;
     for (const { body } of items) {
+      const print = prints.get(body.path);
       if (loose.has(body.path)) {
+        const began = performance.now();
         const { x, y, px, turn } = body.frame;
         const frame = { x: pixelOf(x, picture) / dpr, y: pixelOf(y, picture) / dpr, px, turn };
-        carefully(body, () => drawBody(pen, body, frame));
-      } else prints.get(body.path).show(on, body, picture);
+        carefully(body, () => print.pass(pen, body, frame));
+        print.made = count;
+        passed += performance.now() - began;
+      } else print.show(on, body, picture);
     }
   };
 
@@ -156,22 +174,22 @@ export function inkLayer(
         return isMine ? [{ body, reach: reachOf(body, screen) }] : [];
       });
       const seen = items.filter(({ reach }) => reach.isOn);
-      const large = tooLarge(seen, picture);
+      const straight = tooLarge(seen, picture);
 
       const wants: Want[] = [];
       for (const { body, reach } of isWhole ? seen : items) {
-        if (large.has(body.path)) {
-          prints.drop(body.path);
-          continue;
-        }
         const print = prints.get(body.path);
         print.shown = reach.isOn ? count : count - 1;
+        print.restless = isOld(print, body) && print.made === count - 1 ? print.restless + 1 : 0;
+        const isLarge = sizeOf(reach, picture.dpr) > (LARGE / ROOM) * roomFor(picture);
+        if (print.restless >= RESTLESS && isLarge && body.strength === 1) straight.add(body.path);
+        if (straight.has(body.path)) continue;
         const much = wantOf(print, body, picture);
         // what is beside the screen is made ready if there is time, because it may come on to it next
         if (much > 0) wants.push({ body, reach, print, much: reach.isOn ? much : LAST });
       }
-      loose = large;
-      const isBehind = ink(wants, picture, context, budget);
+      loose = straight;
+      const isBehind = ink(wants, picture, context, budget - passed);
 
       const size = `${context.canvas.width} ${context.canvas.height}`;
       if (loose.size > 0 || page?.size !== size || !isSame(page.items, seen)) lay(seen, picture, context);
@@ -191,7 +209,7 @@ export function inkLayer(
 const roomFor = ({ screen, dpr }: Picture): number => ROOM * screen.width * screen.height * dpr * dpr;
 
 /** What has to go without a print if there is not room for all of them: the largest, because there are few of those. */
-function tooLarge(items: readonly Item[], picture: Picture): ReadonlySet<string> {
+function tooLarge(items: readonly Item[], picture: Picture): Set<string> {
   const found = new Set<string>();
   const sizes = items.map(({ body, reach }) => ({ path: body.path, size: sizeOf(reach, picture.dpr) }));
   let over = sizes.reduce((sum, { size }) => sum + size, 0) - roomFor(picture);

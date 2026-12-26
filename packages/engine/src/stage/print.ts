@@ -1,5 +1,6 @@
 import { CanvasPen } from '../draw/canvas-pen.ts';
 import { drawBody } from '../draw/draw-body.ts';
+import type { Frame } from '../space/placement.ts';
 import type { Body, Extent } from '../world/world.ts';
 import type { Picture } from './layer.ts';
 import { Looked } from './looked.ts';
@@ -91,9 +92,13 @@ export class Print {
   #cut: Edges = { left: -FAR, right: FAR, top: -FAR, bottom: FAR };
   /** How long it took to make, in milliseconds. */
   took = 0;
-  /** When it was last made, and when it was last on the screen, counted in pictures. */
+  /** When the thing was last drawn, here or straight on the page, and when it was last on the screen, in pictures. */
   made = 0;
   shown = 0;
+  /** In how many pictures on end it has been another drawing each time. */
+  restless = 0;
+  /** The thing was drawn straight on the page, and there is nothing here to show. */
+  isBare = false;
 
   /** What it takes of the memory of the device, in pixels. */
   get pixels(): number {
@@ -102,6 +107,7 @@ export class Print {
 
   make(body: Body, reach: Reach, { dpr, inks }: Picture, on: CanvasRenderingContext2D): void {
     const began = performance.now();
+    this.isBare = false;
     this.of = body;
     this.looked = new Looked();
     this.#dpr = dpr;
@@ -123,6 +129,15 @@ export class Print {
     } finally {
       this.took = performance.now() - began;
     }
+  }
+
+  /** Draw the thing straight on the page instead. Nothing is kept but what the drawing looked at. */
+  pass(pen: CanvasPen, body: Body, frame: Frame): void {
+    this.#free();
+    this.isBare = true;
+    this.of = body;
+    this.looked = new Looked();
+    drawBody(pen, { ...body, view: this.looked.through(body.view) }, frame);
   }
 
   /** Whether it was made as large and as sharp, and turned as far, as a body is now. */
@@ -164,10 +179,14 @@ export class Print {
     on.drawImage(this.#canvas, 0, 0, w, h, -this.#x, -this.#y, w, h);
   }
 
-  /** Give back the memory it holds. A phone is slow to notice for itself. */
   end(): void {
-    this.#canvas.width = this.#canvas.height = 0;
+    this.#free();
     this.of = undefined;
+  }
+
+  /** Give back the memory it holds. A phone is slow to notice for itself. */
+  #free(): void {
+    if (this.pixels > 0) this.#canvas.width = this.#canvas.height = 0;
   }
 
   get #isEmpty(): boolean {

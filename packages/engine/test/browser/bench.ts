@@ -11,6 +11,8 @@
  */
 import { PHONE, startLab, type Tab } from './browser.ts';
 
+/** Close up to a town, at a time when it grows. It is larger than the screen, and another drawing in every picture. */
+const INSIDE = "stage.clock.set(3e9); stage.go('town-3', { seconds: 0, fill: 2.6 })";
 /** What moves, and what is looked at. The script is sent to the page as text, and `way` is 1 there and -1 back. */
 const MOVES: Readonly<Record<string, { readonly act: string; readonly at?: string }>> = {
   'time, slowly': { act: 'stage.clock.step(0.006 * way)' },
@@ -27,11 +29,11 @@ const MOVES: Readonly<Record<string, { readonly act: string; readonly at?: strin
   },
   'inside a town: time': {
     act: 'stage.clock.step(0.006 * way)',
-    at: "stage.go('town-3', { seconds: 0, fill: 2.6 })",
+    at: INSIDE,
   },
   'inside a town: across': {
     act: 'stage.camera.pan(5 * way, 4 * way)',
-    at: "stage.go('town-3', { seconds: 0, fill: 2.6 })",
+    at: INSIDE,
   },
   'nothing but what lives': { act: '' },
 };

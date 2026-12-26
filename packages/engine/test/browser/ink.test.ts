@@ -330,6 +330,47 @@ describe('the canvas of the drawings', () => {
     expect(seen.after).toBeCloseTo(seen.before, 6);
   });
 
+  it('is drawn on straight by a large thing that is never twice the same, for as long as that is so', async () => {
+    const { page } = await open();
+    const seen = await page.evaluate(async () => {
+      let inked = 0;
+      const ball = lab.worlds.make('ball', {
+        draw(pen, { ago }) {
+          inked++;
+          pen.fill((to) => to.arc(0, 0, 0.5, 0, 7), 'rule');
+          pen.ink((to) => to.arc(0, 0, 0.1 + ago / 5e10, 0, 7), { ink: 'maths' });
+        },
+      });
+      const set = await lab.set({ assets: [ball], ago: 1e9, controls: false });
+      const { stage } = set;
+      const screens = () =>
+        [...lab.watched.canvases].reduce((sum, c) => sum + c.width * c.height, 0) / (1170 * 2532);
+      const run = async (act: () => void) => {
+        inked = 0;
+        for (let i = 0; i < 20; i++) {
+          act();
+          stage.wake();
+          await lab.frames(1);
+        }
+        return { inked, screens: screens(), far: lab.differs(set) };
+      };
+      await lab.rest();
+      stage.touched = true;
+      const time = await run(() => stage.clock.step(0.02));
+      const across = await run(() => stage.camera.pan(1, 0));
+      stage.touched = false;
+      await lab.rest();
+      return { time, across, far: lab.differs(set) };
+    });
+    // there is the canvas of the page, and no other while time goes by
+    expect(seen.time.screens).toBeCloseTo(1, 1);
+    expect(seen.time.inked).toBeLessThanOrEqual(22);
+    // when it only moves it is kept again, and carried along
+    expect(seen.across.screens).toBeGreaterThan(1.2);
+    expect(seen.across.inked).toBeLessThan(4);
+    for (const far of [seen.time.far, seen.across.far, seen.far]) expect(far).toBeLessThan(SAME);
+  });
+
   it('is not joined by more others than a phone has room for', async () => {
     const { page } = await open();
     const seen = await page.evaluate(async () => {
