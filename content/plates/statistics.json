@@ -1,0 +1,21 @@
+{
+  "name": "Statistics",
+  "field": "mathematics",
+  "under": "dice",
+  "at": "chance",
+  "modules": [
+    { "name": "estimation", "holds": "samples, likelihood, confidence intervals" },
+    { "name": "testing", "holds": "null hypotheses, p-values, power" },
+    { "name": "models", "holds": "regression, analysis of variance" },
+    { "name": "Bayes", "holds": "priors, posteriors, hierarchical models" },
+    { "name": "cause and effect", "holds": "experiments, confounding, causal graphs" }
+  ],
+  "needs": {
+    "probability": "how far chance alone can go"
+  },
+  "deeper": {
+    "reason": "when evidence supports a claim"
+  },
+  "books": "Wasserman; Gelman and others",
+  "shelf": [{ "source": "openintro" }, { "source": "bda" }, { "source": "esl" }]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Spin structures",
+  "say": "Spinor fields need the frame bundle lifted to the double cover of the rotation group. Whether that can be done, and in how many ways, is decided by the topology of the manifold.",
+  "part": "inv",
+  "needs": ["principal-bundles", "covering-groups"],
+  "usedIn": ["fermions"],
+  "keywords": "spin structure, spin group, frame bundle, orthonormal frame bundle, lift, double cover, Stiefel-Whitney class, obstruction, spinor bundle, spin connection, Dirac operator, periodic and antiperiodic, Clifford algebra, vielbein",
+  "place": { "at": [1118, 592], "lines": ["Spin", "structures"] },
+  "plan": [
+    "The orthonormal frame bundle and what it means to lift it through Spin(n) → SO(n).",
+    "The obstruction, the second Stiefel–Whitney class, and the count of inequivalent spin structures, with the circle and the torus as examples.",
+    "The spinor bundle, the spin connection and the Dirac operator, ready for the index theorem."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 11,
+      "why": "§11.6 introduces Stiefel–Whitney classes, the obstruction to orientability and to spin structures."
+    },
+    {
+      "book": "schuller",
+      "chapter": 27,
+      "why": "Spin structures as a lift of the frame bundle, the spin connection and spinor fields as sections of an associated bundle."
+    }
+  ],
+  "reading": [
+    {
+      "text": "marsh",
+      "where": "§5.7 Spinor bundles",
+      "page": 36,
+      "why": "Spinor bundles and the spin connection."
+    }
+  ]
+}

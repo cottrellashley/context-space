@@ -1,0 +1,20 @@
+{
+  "name": "Ethics",
+  "field": "philosophy",
+  "under": "temple",
+  "at": "proof",
+  "modules": [
+    { "name": "right and wrong", "holds": "results, duties, character" },
+    { "name": "where values come from", "holds": "realism, relativism" },
+    { "name": "hard cases", "holds": "life, death, animals, the future" }
+  ],
+  "needs": {
+    "reason": "arguments that have to be weighed"
+  },
+  "deeper": {
+    "social": "how people do in fact judge",
+    "games": "why cooperation can last"
+  },
+  "books": "Shafer-Landau; Singer",
+  "shelf": [{ "source": "m24231" }, { "source": "gendler" }, { "source": "sandel" }]
+}

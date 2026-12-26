@@ -1,0 +1,22 @@
+{
+  "name": "The solid Earth",
+  "field": "earth",
+  "under": "stone",
+  "at": "earth",
+  "modules": [
+    { "name": "minerals and rocks", "holds": "crystals, magma, rock remade by heat" },
+    { "name": "moving plates", "holds": "drift, ridges, volcanoes" },
+    { "name": "earthquakes", "holds": "faults, waves, hazard" },
+    { "name": "the deep", "holds": "mantle, core, the magnetic field" }
+  ],
+  "needs": {
+    "inorganic": "what a mineral is",
+    "fluids": "a mantle that flows"
+  },
+  "deeper": {
+    "waves": "earthquakes, used as an X-ray",
+    "materials": "how rock bends and breaks"
+  },
+  "books": "Fowler; Grotzinger and Jordan",
+  "shelf": [{ "source": "m12001" }]
+}

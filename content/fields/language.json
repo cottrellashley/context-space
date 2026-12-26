@@ -1,0 +1,26 @@
+{
+  "name": "Language",
+  "world": "mind",
+  "say": "How people say what they mean.",
+  "scale": "from one breath to half a continent",
+  "complexity": "signs that other minds take in",
+  "time": "since the first people",
+  "since": 2,
+  "hero": "book",
+  "figures": [
+    {
+      "draw": "book",
+      "mark": "book",
+      "height": [92, 150],
+      "column": 0,
+      "row": 0,
+      "up": 0.6,
+      "order": ["langchange", "langmind", "grammar", "speech"]
+    }
+  ],
+  "order": ["speech", "grammar", "langmind", "langchange"],
+  "cut": "by size",
+  "why": "Size once more: sounds, then words and sentences, then the mind that learns them and the centuries that change them.",
+  "link": { "name": "Linguistics at Cambridge", "url": "https://www.mmll.cam.ac.uk/node/80" },
+  "start": ["richards", "slp"]
+}

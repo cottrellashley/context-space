@@ -1,0 +1,18 @@
+{
+  "name": "The novel",
+  "field": "arts",
+  "under": "book",
+  "at": "poetry",
+  "modules": [
+    { "name": "beginnings", "holds": "Genji, Don Quixote" },
+    { "name": "realism", "holds": "Austen, George Eliot, Tolstoy" },
+    { "name": "modernism", "holds": "Proust, Joyce, Woolf" },
+    { "name": "the wider world", "holds": "Achebe, Rushdie, Morrison" }
+  ],
+  "needs": {},
+  "deeper": {
+    "modern": "the century it described",
+    "philmind": "other minds, from the inside"
+  },
+  "shelf": [{ "source": "quixote" }, { "source": "hungerford" }, { "source": "fry" }]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "Representations",
+  "say": "A representation lets a group act by matrices. The irreducible ones are the building blocks, labelled by highest weights, and particle multiplets are named after them.",
+  "part": "sym",
+  "needs": ["lie-groups"],
+  "keywords": "representation, irreducible, reducible, Schur lemma, adjoint representation, fundamental representation, weight, highest weight, raising and lowering operators, Casimir, spin, su(2), su(3), tensor product, Clebsch-Gordan, multiplet, quarks, eightfold way",
+  "place": { "at": [576, 658], "lines": ["Representations"], "nudge": [14, 0] },
+  "plan": [
+    "Representations of a group and of its algebra, irreducibility and Schur's lemma, and the Casimir operator.",
+    "su(2) solved by raising and lowering operators: every irreducible representation is a ladder of 2j + 1 weights.",
+    "Weights and highest weights for su(3), with the triplet, the octet and the decuplet drawn as weight diagrams, the pattern that organises the hadrons."
+  ],
+  "books": [
+    {
+      "book": "schuller",
+      "chapter": 17,
+      "why": "Representations of Lie algebras and Lie groups, the adjoint representation, Casimir operators and reducibility."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 17 Representation theory of Lie groups and Lie algebras",
+      "page": 152,
+      "why": "The written notes of Lecture 17."
+    }
+  ]
+}

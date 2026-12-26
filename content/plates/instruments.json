@@ -1,0 +1,25 @@
+{
+  "name": "Lasers, clocks, detectors",
+  "field": "physics",
+  "under": "pendulum",
+  "at": "clock",
+  "modules": [
+    { "name": "lasers", "holds": "stimulated emission, cavities, pulses" },
+    { "name": "clocks", "holds": "quartz, caesium, optical lattices" },
+    { "name": "detectors", "holds": "photons, particles, cameras" },
+    { "name": "precision", "holds": "noise, interferometers, squeezed light" }
+  ],
+  "needs": {
+    "atoms": "the transition a clock counts"
+  },
+  "deeper": {
+    "electronics": "pulling a signal out of noise",
+    "statistics": "errors, and how they add up"
+  },
+  "books": "Saleh and Teich; Riehle",
+  "shelf": [
+    { "source": "lasers" },
+    { "source": "feynman", "part": "volume III, on the ammonia maser" },
+    { "source": "ketterle" }
+  ]
+}

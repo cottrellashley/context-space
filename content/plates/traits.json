@@ -1,0 +1,20 @@
+{
+  "name": "Personality and intelligence",
+  "field": "psychology",
+  "under": "crowd",
+  "at": "psychology",
+  "modules": [
+    { "name": "personality", "holds": "the big five, how stable it is" },
+    { "name": "intelligence", "holds": "general ability, testing, fairness" },
+    { "name": "genes and upbringing", "holds": "twins, heritability" }
+  ],
+  "needs": {
+    "statistics": "correlation, and the factors behind it"
+  },
+  "deeper": {
+    "mathpsych": "how a good test is built",
+    "genetics": "how much is inherited"
+  },
+  "books": "Maltby and others",
+  "shelf": [{ "source": "bloom" }, { "source": "revelle" }]
+}

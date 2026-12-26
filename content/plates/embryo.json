@@ -1,0 +1,21 @@
+{
+  "name": "Development",
+  "field": "life",
+  "under": "cell",
+  "at": "cells",
+  "modules": [
+    { "name": "first days", "holds": "cleavage, layers, folding" },
+    { "name": "patterns", "holds": "gradients, segments, Hox genes" },
+    { "name": "organs", "holds": "limbs, hearts, when to stop growing" },
+    { "name": "regrowth", "holds": "stem cells, regeneration" }
+  ],
+  "needs": {
+    "cells": "division, signals and genes, in order"
+  },
+  "deeper": {
+    "diffeq": "Turing’s spots and stripes",
+    "evolution": "the same toolkit in a fly and a mouse"
+  },
+  "books": "Wolpert and others",
+  "shelf": [{ "source": "gilbert" }]
+}

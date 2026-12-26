@@ -1,0 +1,45 @@
+{
+  "name": "Stationary phase and the classical limit",
+  "say": "An integral of a rapidly turning phase is decided by the points where the phase stands still. For the sum over histories those points are the classical paths.",
+  "part": "hist",
+  "needs": ["paths"],
+  "keywords": "stationary phase, steepest descent, Laplace's method, saddle point, classical limit, least action, principle of stationary action, Euler-Lagrange equation, Hessian, signature, Morse lemma, asymptotic expansion, Stirling's formula, Borel summation, semiclassical approximation, fluctuation determinant, Fresnel integral, Riemann-Lebesgue lemma",
+  "place": {
+    "at": [84, 168],
+    "lines": ["Stationary phase &", "the classical limit"],
+    "side": "right",
+    "bends": { "paths": [2, -52, -4, 50] }
+  },
+  "reading": [
+    {
+      "text": "mackenzie",
+      "where": "§3 The Classical Limit: “Derivation” of the Principle of Least Action",
+      "page": 12,
+      "why": "The argument in words: why neighbours of the classical path add and all the others cancel."
+    },
+    {
+      "text": "etingof",
+      "where": "§2.3 The steepest descent formula",
+      "page": 38,
+      "why": "The theorems: Laplace’s method and stationary phase in one and in many variables, with proofs through the Morse lemma."
+    },
+    {
+      "text": "etingof",
+      "where": "§2.5 Nonanalyticity of I(ħ) and Borel summation",
+      "page": 41,
+      "why": "Why the expansion in ħ has zero radius of convergence, and how the integral is recovered from it."
+    },
+    {
+      "text": "mnev",
+      "where": "§3.2 Stationary phase formula",
+      "page": 29,
+      "why": "The same theorem on a manifold, proved by localisation; §3.7 writes every correction as a sum over graphs."
+    },
+    {
+      "text": "etingof",
+      "where": "§1.1 Classical mechanics",
+      "page": 20,
+      "why": "Least action as the vanishing of a first variation, and why “stationary” is the honest word."
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+<section>
+<h2>Comparing phases at different points</h2>
+<p>A charged field $\psi(x)$ is complex, and its phase at a single point has no meaning: multiply $\psi$ by $\ee^{\ii\alpha}$ everywhere and nothing observable changes. Once that freedom is allowed to vary from point to point, $\psi\mapsto\ee^{\ii\alpha(x)}\psi$, the ordinary derivative stops making sense. The difference $\psi(x+\epsilon u)-\psi(x)$ subtracts numbers that live in two different copies of $\C$, each with its own unmeasurable phase convention. To differentiate, you need a rule that identifies the copy over $x+\epsilon u$ with the copy over $x$, at least to first order in $\epsilon$. The gauge potential is that rule, written out in one particular set of phase conventions:
+$$D_\mu\psi=\partial_\mu\psi+A_\mu\psi .$$
+General relativity faces the same problem for tangent vectors and solves it the same way. Christoffel symbols compare tangent spaces at nearby points; a gauge potential compares internal spaces. In both cases the rule is extra structure, called a connection, and its curvature measures how far the comparison depends on the path taken.</p>
+<p>A sphere shows that path dependence before any definitions. Carry an arrow round a loop, keeping it tangent and turning it no more than the surface forces, and it comes home rotated by the area the loop encloses. That rotation is a holonomy, and a gauge field has holonomies of the same kind, valued in its gauge group.</p>
+<figure class="sim" data-sim="holonomy" data-opts='{"loop":"latitude","colat":40}'>
+<figcaption>The blue vector is carried round the loop by $\dot v=-(v\cdot\dot p)\,p$, which keeps it tangent to the unit sphere and lets it turn only as much as the sphere forces. It returns (crimson) turned counterclockwise by the enclosed area $\Omega$, mod $2\pi$, because the curvature is $K=1$. Change the colatitude, switch to the octant triangle, or draw a loop; each experiment lands on the sawtooth at right. The orange points are the Berry phase of a spin-½ whose field direction follows the same loop, computed from the overlaps $\prod_i\braket{\mathbf n_i|\mathbf n_{i+1}}$; the section on Berry's phase below explains the factor between the two.</figcaption>
+</figure>
+<p>This page sets up the language of connections precisely, in the order Schuller uses (his Lectures 19 to 25) and Nakahara covers in Chapters 9 and 10: principal bundles, connection one-forms, curvature, parallel transport and holonomy. The sphere returns after the definitions, as an example of each of them.</p>
+<aside data-label="Conventions">
+<p>Nakahara and Schuller use anti-Hermitian gauge fields, and so does this page. $A=A_\mu\dd x^\mu$ takes values in the Lie algebra $\mathfrak g$ (anti-Hermitian matrices for $U(N)$ and $SU(N)$), $D=\dd+A$, and $F=\dd A+A\wedge A$. To translate: for $U(1)$ with charge $e$, $A=-\ii e\,A^{\rm phys}_\mu\dd x^\mu$; for $SU(N)$, $A=-\ii g\,A^a_\mu T^a\dd x^\mu$ with Hermitian generators normalised by $\tr T^aT^b=\tfrac12\delta^{ab}$.</p>
+</aside>
+</section>
+
+<section>
+<h2>Principal bundles and gauges</h2>
+<p><strong>Definition.</strong> A principal $G$-bundle is a smooth manifold $P$ with a smooth, free right action $P\times G\to P$, $(p,g)\mapsto pg$, and a projection $\pi:P\to M$ onto the space of orbits, such that every $x\in M$ has a neighbourhood $U$ with a $G$-equivariant diffeomorphism $\pi^{-1}(U)\cong U\times G$. Each fibre $\pi^{-1}(x)$ is a copy of $G$ on which $G$ acts simply transitively, but with no point singled out as the identity.</p>
+<p>A local section $\sigma:U\to P$, with $\pi\circ\sigma={\rm id}_U$, singles one out in every fibre over $U$. It is the same thing as a local trivialisation $(x,g)\mapsto\sigma(x)g$, and it is what a physicist calls a choice of gauge. Matter lives in an associated bundle. Given a representation $\rho:G\to GL(V)$, the bundle $P\times_\rho V$ is the quotient of $P\times V$ by $(pg,v)\sim(p,\rho(g)v)$, and a matter field is a section of it. Equivalently (Schuller, Lecture 25) a matter field is an equivariant function $\phi:P\to V$ with $\phi(pg)=\rho(g)^{-1}\phi(p)$, and the field a physicist writes down in the gauge $\sigma$ is $\psi_\sigma=\phi\circ\sigma$. Change gauge to $\sigma'=\sigma g$, for any smooth $g:U\to G$, and equivariance gives
+$$\psi_{\sigma'}=\rho(g)^{-1}\,\psi_\sigma .$$
+The transformation law of matter therefore follows from the geometry. For $U(1)$ with $g=\ee^{-\ii\alpha}$ it is the familiar $\psi\mapsto\ee^{\ii\alpha}\psi$.</p>
+<figure>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 36px">
+<svg class="diagram" viewBox="50 8 330 312" style="flex: 0 1 330px; min-width: 0" role="img" aria-label="A principal bundle drawn as a cylinder of vertical fibres over a base circle M. A wavy section sigma crosses every fibre once. The horizontal lift of the base loop gamma winds once round the cylinder and returns to the fibre over x0 higher than it started, at p times g_gamma; the gap between the two is the holonomy.">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <g stroke-width="1.4" opacity="0.75">
+      <ellipse cx="200" cy="48" rx="120" ry="26"/>
+      <path d="M80 48 V198 M320 48 V198"/>
+      <path d="M80 198 A120 26 0 0 0 320 198"/>
+      <path d="M80 198 A120 26 0 0 1 320 198" stroke-dasharray="4 4" opacity="0.6"/>
+    </g>
+    <path d="M88.2 57.4 V207.4 M137.3 70.2 V220.2 M223.8 73.5 V223.5 M294.0 64.2 V214.2" stroke-width="1" opacity="0.35"/>
+    <path d="M320.0 81.9 L319.3 85.5 L317.4 88.8 L314.1 91.9 L309.6 94.6 L303.9 96.9 L297.1 98.8 L289.2 100.4 L280.3 101.5 L270.5 102.2 L260.0 102.6 L248.8 102.6 L237.1 102.3 L224.9 101.8 L212.5 101.0 L200.0 100.1 L187.5 99.1 L175.1 98.0 L162.9 96.9 L151.2 95.8 L140.0 94.6 L129.5 93.5 L119.7 92.4 L110.8 91.2 L102.9 90.1 L96.1 89.0 L90.4 87.8 L85.9 86.5 L82.6 85.1 L80.7 83.5 L80.0 81.9" style="stroke: var(--s7)" stroke-width="1.8"/>
+    <path d="M80.1 81.3 L81.2 79.4 L83.6 77.3 L87.2 75.0 L92.1 72.6 L98.2 70.0 L105.4 67.4 L113.7 64.7 L122.9 61.9 L132.9 59.3 L143.7 56.7 L155.0 54.3 L166.9 52.2 L179.2 50.3 L191.6 48.9 L204.2 47.8 L216.7 47.3 L229.0 47.2 L241.0 47.7 L252.6 48.6 L263.6 50.1 L273.9 52.1 L283.4 54.6 L291.9 57.4 L299.5 60.7 L306.0 64.2 L311.3 67.9 L315.4 71.7 L318.2 75.5 L319.7 79.4 L320.0 81.9" style="stroke: var(--s7)" stroke-width="1.4" stroke-dasharray="4 4" opacity="0.6"/>
+    <path d="M137.3 198.2 L126.9 195.6 L117.4 192.7 L108.7 189.7 L101.1 186.5 L94.5 183.1 L89.1 179.5 L84.9 175.9 L82.0 172.2 L80.4 168.4 L80.0 164.6 M320.0 134.0 L319.0 135.7 L316.7 137.3 L313.1 138.8 L308.3 140.3 L302.3 141.6 L295.2 142.8 L287.0 143.8 L277.9 144.6 L267.9 145.2 L257.2 145.5 L245.9 145.6 L234.1 145.5 L221.8 145.0 L209.4 144.3 L196.8 143.3 L184.3 142.0 L172.0 140.5 L159.9 138.6 L148.3 136.5 L141.5 135.1" style="stroke: var(--accent)" stroke-width="2.6"/>
+    <path d="M80.0 164.6 L81.0 160.9 L83.3 157.1 L86.9 153.4 L91.7 149.9 L97.7 146.4 L104.8 143.1 L113.0 140.0 L122.1 137.0 L132.1 134.3 L142.8 131.8 L154.1 129.6 L165.9 127.6 L178.2 125.9 L190.6 124.5 L203.2 123.3 L215.7 122.5 L228.0 121.9 L240.1 121.6 L251.7 121.6 L262.7 121.8 L273.1 122.3 L282.6 123.0 L291.3 123.9 L298.9 125.0 L305.5 126.3 L310.9 127.7 L315.1 129.2 L318.0 130.7 L319.6 132.4 L320.0 134.0" style="stroke: var(--accent)" stroke-width="1.8" stroke-dasharray="5 4" opacity="0.55"/>
+    <path d="M146 140 V192" style="stroke: var(--mark)" stroke-width="2"/>
+    <path d="M141 140 H151 M141 192 H151" style="stroke: var(--mark)" stroke-width="2"/>
+    <ellipse cx="200" cy="268" rx="120" ry="26" stroke-width="2.4"/>
+    <path d="M336 196 V246" stroke-width="1.5"/>
+    <path d="M330 238 L336 248 L342 238" stroke-width="1.5"/>
+  </g>
+  <g style="fill: var(--accent)"><path d="M136.8 134.1 L147.6 131.2 L145.6 139.0 Z"/></g>
+  <g fill="currentColor"><path d="M104.5 284.2 L115.5 281.3 L113.4 289.6 Z"/></g>
+  <g fill="currentColor">
+    <circle cx="137.3" cy="198.2" r="4"/>
+    <circle cx="137.3" cy="290.2" r="4"/>
+  </g>
+  <g style="fill: var(--mark)"><circle cx="137.3" cy="134.2" r="4.5"/></g>
+  <g fill="currentColor" font-size="14" style="font-family: var(--f-ui)">
+    <text x="330" y="30">P</text>
+    <text x="330" y="96" style="fill: var(--s7)">σ</text>
+    <text x="348" y="227">π</text>
+    <text x="330" y="278">M</text>
+    <text x="124" y="214">p</text>
+    <text x="152" y="120" style="fill: var(--mark)">p g<tspan font-size="10" dy="4">γ</tspan></text>
+    <text x="155" y="171" style="fill: var(--mark)">g<tspan font-size="10" dy="4">γ</tspan></text>
+    <text x="236" y="172" style="fill: var(--accent)">γ↑</text>
+    <text x="120" y="310">x<tspan font-size="10" dy="4">0</tspan></text>
+    <text x="250" y="310">γ</text>
+  </g>
+</svg>
+<svg class="diagram" viewBox="440 30 236 285" style="flex: 0 1 236px; min-width: 0" role="img" aria-label="The tangent space at a point p of the bundle splits into a vertical line V_p along the fibre and a slanted horizontal line H_p chosen by the connection; the right action R_g carries H_p to the horizontal space H_pg at p g.">
+  <g fill="none" stroke="currentColor" stroke-linecap="round">
+    <path d="M545 38 V292" stroke-width="1.2" opacity="0.45"/>
+    <path d="M462 236 L628 172" stroke-width="2.4" style="stroke: var(--accent)"/>
+    <path d="M462 112 L628 86" stroke-width="2.4" style="stroke: var(--accent)" opacity="0.8"/>
+    <path d="M545 204 V158" stroke-width="2.2"/>
+    <path d="M539 168 L545 156 L551 168" stroke-width="2.2"/>
+    <path d="M528 198 C510 175 510 130 528 108" stroke-width="1.4" stroke-dasharray="4 3"/>
+    <path d="M520 114 L529 106 L531 117" stroke-width="1.4"/>
+  </g>
+  <g fill="currentColor"><circle cx="545" cy="204" r="4"/><circle cx="545" cy="99" r="4"/></g>
+  <g fill="currentColor" font-size="13" style="font-family: var(--f-ui)">
+    <text x="553" y="222">p</text>
+    <text x="553" y="117">p g</text>
+    <text x="553" y="164">V<tspan font-size="10" dy="4">p</tspan><tspan dy="-4"> = ker π</tspan><tspan font-size="10" dy="4">*</tspan></text>
+    <text x="566" y="206" style="fill: var(--accent)">H<tspan font-size="10" dy="4">p</tspan><tspan dy="-4"> = ker ω</tspan><tspan font-size="10" dy="4">p</tspan></text>
+    <text x="462" y="80" style="fill: var(--accent)">H<tspan font-size="10" dy="4">pg</tspan><tspan dy="-4"> = (R</tspan><tspan font-size="10" dy="4">g</tspan><tspan dy="-4">)</tspan><tspan font-size="10" dy="4">*</tspan><tspan dy="-4">H</tspan><tspan font-size="10" dy="4">p</tspan></text>
+    <text x="476" y="158">R<tspan font-size="10" dy="4">g</tspan></text>
+    <text x="478" y="300">T<tspan font-size="10" dy="4">p</tspan><tspan dy="-4">P = H</tspan><tspan font-size="10" dy="4">p</tspan><tspan dy="-4"> ⊕ V</tspan><tspan font-size="10" dy="4">p</tspan></text>
+  </g>
+</svg>
+</div>
+<figcaption>A principal bundle over a circle $M$, drawn with each fibre unrolled into a vertical line. The section $\sigma$ (violet) is a gauge, a choice of one point in every fibre. The horizontal lift $\gamma^\uparrow$ (blue) of the base loop $\gamma$ moves only along horizontal directions and comes back to the fibre over $x_0$ at $p\,g_\gamma$ instead of $p$. The gap $g_\gamma$ is the holonomy. The second picture zooms in on one point: the tangent space splits into the vertical line along the fibre and the horizontal space chosen by the connection; the right action carries horizontal spaces to horizontal spaces.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>A connection is a choice of horizontal</h2>
+<p>At each $p\in P$ the directions along the fibre form the vertical subspace $V_p=\ker\pi_*$. They are spanned by the fundamental vector fields $X^A_p=\frac{\dd}{\dd t}\,p\,\ee^{tA}\big|_{t=0}$, one for each $A\in\mathfrak g$. The bundle offers nothing comparable across the fibres, and that is the gap a connection fills.</p>
+<p><strong>Definition</strong> (Schuller, Lecture 21). A connection on $P$ is a smooth assignment of a subspace $H_p\subset T_pP$ to each $p\in P$ such that $T_pP=H_p\oplus V_p$ and $(R_g)_*H_p=H_{pg}$ for every $g\in G$.</p>
+<p><strong>Theorem.</strong> Connections are in one-to-one correspondence with $\mathfrak g$-valued one-forms $\omega$ on $P$ satisfying
+$$\omega(X^A)=A,\qquad R_g^{\,*}\,\omega=\mathrm{Ad}_{g^{-1}}\circ\omega ,$$
+through $H_p=\ker\omega_p$. The first condition says that $\omega$ reads the vertical part of a vector as an element of the Lie algebra. The second is the equivariance of the horizontal spaces.</p>
+<p>The gauge potential is the pull-back $A=\sigma^*\omega$, a $\mathfrak g$-valued one-form on $U\subset M$; Schuller calls it the Yang–Mills field. <strong>Theorem</strong> (Schuller, Lecture 22). If two sections are related by $\sigma'=\sigma g$ on the overlap of their domains, then
+$$A'=g^{-1}Ag+g^{-1}\dd g .$$
+The last term is the pull-back along $g$ of the Maurer–Cartan form of $G$. Read this way, a gauge transformation is a change of local section. The connection $\omega$ on $P$ is untouched; only its description on $M$ changes. The inhomogeneous term is why $A_\mu(x)$ is not a tensor and why no experiment returns its value at a point.</p>
+<details class="derivation"><summary>Derivation: the gauge transformation of $A$</summary>
+<p>Let $X$ be a tangent vector at $x$, realised as $\dot\gamma(0)$. Differentiate $\sigma'(\gamma(t))=\sigma(\gamma(t))\,g(\gamma(t))$ with the product rule for the action map:
+$$\sigma'_*X=(R_{g})_*\,\sigma_*X+\frac{\dd}{\dd t}\Big[\sigma(x)\,g(x)\,g(x)^{-1}g(\gamma(t))\Big]_{t=0}=(R_g)_*\,\sigma_*X+X^{\,g^{-1}\dd g(X)}_{\sigma'(x)} .$$
+The second term is the fundamental vector field generated by the Lie-algebra element $g^{-1}\dd g(X)$. Now apply $\omega$. Equivariance gives $\omega\big((R_g)_*\sigma_*X\big)=\mathrm{Ad}_{g^{-1}}\,\omega(\sigma_*X)=g^{-1}A(X)\,g$, and the first defining property gives $\omega(X^B)=B$. Hence $A'(X)=\omega(\sigma'_*X)=g^{-1}A(X)\,g+g^{-1}\dd g(X)$.</p>
+</details>
+</section>
+
+<section>
+<h2>Curvature</h2>
+<p>Curvature asks whether you can move horizontally round a small loop and land back on your starting point in the fibre. Schuller defines it as the covariant exterior derivative $\Omega=D\omega$, which is $\dd\omega$ evaluated on the horizontal parts of its arguments, and proves (Lecture 24)
+$$\Omega=\dd\omega+\tfrac12[\omega\wedge\omega],\qquad F=\sigma^*\Omega=\dd A+A\wedge A,\qquad F_{\mu\nu}=\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu].$$
+On horizontal vector fields $X,Y$ the formula reduces to $\Omega(X,Y)=-\omega([X,Y])$: curvature is the vertical part of the bracket of two horizontal fields. By the Frobenius theorem it vanishes exactly when the horizontal distribution is integrable, which on $M$ means that locally $A=g^{-1}\dd g$, a pure gauge.</p>
+<p>Unlike $A$, the field strength transforms homogeneously, $F'=g^{-1}Fg$, because it is a two-form with values in the adjoint bundle $P\times_{\rm Ad}\mathfrak g$. Applying $D$ to its definition gives the Bianchi identity
+$$DF\equiv\dd F+[A,F]=0 ,$$
+which holds for every connection whatsoever, as a consequence of $\dd^2=0$. For $U(1)$ it reads $\dd F=0$, that is $\nabla\cdot\mathbf B=0$ and $\nabla\times\mathbf E+\partial_t\mathbf B=0$. Half of Maxwell's equations are therefore true of any connection, whatever the dynamics. The other half come from an action. In Euclidean signature, with the conventions above,
+$$S_{\rm YM}=-\frac{1}{g^2}\int_M\tr F\wedge\star F=-\frac{1}{2g^2}\int\dd^4x\,\tr F_{\mu\nu}F_{\mu\nu}=\frac14\int\dd^4x\,F^a_{\mu\nu}F^a_{\mu\nu}\;\ge 0,$$
+where $F^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g f^{abc}A^b_\mu A^c_\nu$ and $[T^a,T^b]=\ii f^{abc}T^c$. The minus signs are there because the trace of the square of an anti-Hermitian matrix is negative. Varying $A$ gives $D\star F=0$. The free Maxwell field, the gauge analogue of the scalar on <a href="#fields">Free fields</a>, is the abelian case, where $A\wedge A=0$ and the action is quadratic.</p>
+</section>
+
+<section>
+<h2>Parallel transport and holonomy</h2>
+<p>Given a curve $\gamma$ in $M$ and a point $p$ over $\gamma(0)$, there is exactly one horizontal lift $\gamma^\uparrow$ through $p$: $\pi\circ\gamma^\uparrow=\gamma$ and $\omega(\dot\gamma^\uparrow)=0$. In a gauge, write $\gamma^\uparrow(t)=\sigma(\gamma(t))\,g(t)$. Horizontality becomes an ordinary differential equation for $g$ (Schuller, Lecture 23), solved by a path-ordered exponential with later times to the left:
+$$\dot g(t)=-A\big(\dot\gamma(t)\big)\,g(t),\qquad g(t)=\mathcal P\exp\Big(-\int_0^t A\big(\dot\gamma(s)\big)\,\dd s\Big)\,g(0).$$
+For a loop based at $x_0$ the lift closes only up to the fibre, $\gamma^\uparrow(1)=\gamma^\uparrow(0)\,g_\gamma$, and $g_\gamma$ is the holonomy. Starting from $ph$ instead of $p$ replaces $g_\gamma$ by $h^{-1}g_\gamma h$. Its conjugacy class is therefore gauge invariant, and so is its trace in any representation $R$, the Wilson loop
+$$W_R(\gamma)=\tr_R\,\mathcal P\exp\Big(-\oint_\gamma A\Big).$$
+Round a small parallelogram spanned by $\epsilon u$ and then $\epsilon v$, the holonomy is
+$$g_\gamma=1-\epsilon^2F_{\mu\nu}u^\mu v^\nu+\order(\epsilon^3),$$
+so curvature is holonomy per unit area. The Ambrose–Singer theorem turns this into a global statement. The Lie algebra of the holonomy group at $p$ is spanned by the values of $\Omega$ on pairs of horizontal vectors at all points reachable from $p$ by horizontal curves.</p>
+<p>Now return to the sphere at the top of the page. Its Levi-Civita connection is a connection on the frame bundle, a principal $SO(2)$-bundle, and tangent vectors are sections of an associated bundle; the arrow's rotation is the holonomy $g_\gamma\in SO(2)$. The structure group is abelian, so the holonomy is the exponential of the enclosed curvature, and Stokes' theorem turns transport round the loop into the integral of $K$ over the inside. A latitude circle at colatitude $\theta_0$ encloses $2\pi(1-\cos\theta_0)$. A vector carried round a small circle near the pole barely turns. One carried round the equator, which is a geodesic, turns by $2\pi$, which is no turn at all. The octant, a geodesic triangle with three right angles, turns it by $\pi/2$, the spherical excess $A+B+C-\pi$ of Girard's theorem.</p>
+<details class="derivation"><summary>Derivation: the holonomy of a small loop</summary>
+<p>Go round the parallelogram $x\to x+\epsilon u\to x+\epsilon u+\epsilon v\to x+\epsilon v\to x$. Each leg contributes $\exp(X_i)$ with $X_1=-\epsilon A_u$, $X_2=-\epsilon A_v$, $X_3=+\epsilon A_u$, $X_4=+\epsilon A_v$, each component evaluated at the midpoint of its leg. Multiply them with the later legs on the left and combine with the Baker–Campbell–Hausdorff formula, $\log\big(\ee^{X_4}\ee^{X_3}\ee^{X_2}\ee^{X_1}\big)=\sum_iX_i+\tfrac12\sum_{i\gt j}[X_i,X_j]+\order(\epsilon^3)$. Taylor expanding the midpoints gives $\sum_iX_i=\epsilon^2(\partial_vA_u-\partial_uA_v)$, and the commutators add up to $\epsilon^2[A_v,A_u]$. So the holonomy is $\exp\big(-\epsilon^2F_{uv}\big)$ with $F_{uv}=\partial_uA_v-\partial_vA_u+[A_u,A_v]$, which is $F=\dd A+A\wedge A$ evaluated on $(u,v)$.</p>
+</details>
+</section>
+
+<section>
+<h2>Two more holonomies: Berry and Aharonov–Bohm</h2>
+<p>Read the sphere instead as the space of directions $\mathbf n$ of a magnetic field, and let a spin-½ follow the field adiabatically in the state $\ket{\mathbf n,+}$ aligned with it. When the field direction traces a loop that encloses solid angle $\Omega$ counterclockwise (seen from outside), the state comes back as $\ee^{\ii\gamma}\ket{\mathbf n,+}$ times the dynamical phase $\ee^{-\ii\int E\,\dd t}$, with Berry's phase
+$$\gamma=-\tfrac12\,\Omega\pmod{2\pi}.$$
+The anti-aligned state gets $+\tfrac12\Omega$. This is the holonomy of the connection $\mathcal A=\ii\braket{\mathbf n,+|\,\dd\,|\mathbf n,+}$ on the line bundle of aligned states, a magnetic monopole in parameter space with total flux $-2\pi$. The tangent bundle of the sphere carries total curvature $+4\pi=2\pi\chi(S^2)$. The two bundles have first Chern numbers $2$ and $-1$, and that ratio is the factor $-\tfrac12$ between the two families of points in the simulation. The loop and the area are the same; the bundle decides the phase.</p>
+<p>The Aharonov–Bohm effect changes the base space instead. An electron passes on either side of a long solenoid carrying flux $\Phi$. Outside the solenoid $F=0$, so the connection is flat, yet the two paths differ by the holonomy
+$$\exp\Big(\ii e\oint A^{\rm phys}_\mu\,\dd x^\mu\Big)=\ee^{\ii e\Phi}\qquad(\hbar=1),$$
+and the interference fringes move by $e\Phi/2\pi$ of a fringe spacing. The region the electron explores is space minus a line, which has loops that cannot be shrunk to a point. A flat connection can have non-trivial holonomy round such loops, and it is the holonomy that the experiment measures. Wu and Yang summarised this in 1975: the field strength underdescribes electromagnetism, the phase $e\oint A^{\rm phys}$ overdescribes it, and the phase factor $\ee^{\ii e\oint A^{\rm phys}}$ describes it exactly. Fluxes that differ by a multiple of $2\pi/e$ give identical physics, which is the root of Dirac's quantisation condition for monopoles.</p>
+</section>
+
+<section>
+<h2>The dictionary</h2>
+<p>Wu and Yang's paper included a translation table between the physicists' words and the mathematicians'. An expanded version:</p>
+<table>
+<thead><tr><th>Gauge theory</th><th>Bundle geometry</th></tr></thead>
+<tbody>
+<tr><td>gauge group; choice of gauge</td><td>structure group $G$ of a principal bundle $P$; local section $\sigma$</td></tr>
+<tr><td>gauge potential $A_\mu$</td><td>pull-back $\sigma^*\omega$ of a connection one-form</td></tr>
+<tr><td>gauge transformation</td><td>change of local section, $A\mapsto g^{-1}Ag+g^{-1}\dd g$; actively, a vertical automorphism of $P$</td></tr>
+<tr><td>field strength $F_{\mu\nu}$</td><td>curvature, pulled back: $\sigma^*\Omega$</td></tr>
+<tr><td>charged matter field</td><td>section of an associated vector bundle $P\times_\rho V$</td></tr>
+<tr><td>covariant derivative $D_\mu$</td><td>derivative defined by parallel transport on the associated bundle</td></tr>
+<tr><td>phase factor; Wilson loop</td><td>parallel transport; trace of a holonomy</td></tr>
+<tr><td>homogeneous Maxwell equations</td><td>Bianchi identity $DF=0$</td></tr>
+<tr><td>Dirac monopole charge; instanton number</td><td>first Chern number of a $U(1)$ bundle over $S^2$; minus the second Chern number, $k=-c_2$, of an $SU(2)$ bundle over $S^4$</td></tr>
+</tbody>
+</table>
+</section>
+
+<aside class="lens">
+<p>Schuller insists on the order connection, then parallel transport, then covariant derivative, in decreasing generality. A connection lives on $P$ and refers to no representation. Its parallel transport on $P$ induces parallel transport on every associated bundle at once, $[p,v]\mapsto[\gamma^\uparrow_p(1),v]$. Only when the typical fibre is a vector space does a covariant derivative appear, as the derivative of a section against its own parallel transport. Physics usually starts at the end, with $D_\mu$ acting on a multiplet, which is why one gauge field seems to have different covariant derivatives on quarks and on gluons: they are one $\omega$ on one $P$, seen through different associated bundles. The same machinery applied to the frame bundle $LM$, with the section given by a chart's coordinate basis, returns the Christoffel symbols as a Yang–Mills field and their inhomogeneous transformation law as the gauge map (Schuller, Lecture 22).</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Everything here is classical. To quantise, the path integral has to run over connections, and because the action cannot see gauge transformations it really runs over the orbit space $\mathcal A/\mathcal G$ of connections modulo gauge. Making sense of that is the subject of <a href="#gauge-fixing">Integrating over gauge orbits</a>. Bundles can also be twisted. Over $S^2$ and $S^4$ there are $U(1)$ and $SU(2)$ bundles with no global section, classified by Chern numbers; in Euclidean four dimensions they give the instantons and θ-vacua of <a href="#topology">Winding and θ-vacua</a>. A connection also defines a Dirac operator, and the way its spectrum responds to curvature is the subject of <a href="#anomalies">Anomalies</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="180" data-tol="0.5" data-tol-mode="abs">
+    <p class="stem">Predict, then check in the simulation: a tangent vector is carried once round the latitude circle at colatitude $\theta_0=60^\circ$. By how many degrees has it turned when it gets back?</p>
+    <div class="why"><p>The circle encloses $\Omega=2\pi(1-\cos60^\circ)=\pi$, and on the unit sphere the holonomy angle is the enclosed area. The vector comes back pointing the opposite way. Set the slider to $60^\circ$ and the crimson arrow is anti-parallel to the dashed one.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Under a change of local section $\sigma\mapsto\sigma g$, which of these changes only by conjugation, $X\mapsto g^{-1}Xg$?</p>
+    <ul>
+      <li data-correct>The field strength $F=\dd A+A\wedge A$. <span class="why">The inhomogeneous pieces cancel between $\dd A$ and $A\wedge A$, so $F'=g^{-1}Fg$. Curvature is a two-form with values in the adjoint bundle.</span></li>
+      <li>The gauge potential $A$. <span class="why">It picks up the extra term $g^{-1}\dd g$, the Maurer–Cartan form pulled back along $g$.</span></li>
+      <li>$\partial_\mu A_\nu-\partial_\nu A_\mu$ on its own. <span class="why">For a non-abelian group this is not covariant; the commutator $[A_\mu,A_\nu]$ is needed to cancel the terms it generates.</span></li>
+      <li>The Wilson loop $W_R(\gamma)$. <span class="why">The Wilson loop does not change at all: the holonomy is conjugated and the trace removes the conjugation.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="-0.785" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">A spin-½ follows a magnetic field whose direction runs once round the octant (equator, equator, north pole), counterclockwise seen from outside. What Berry phase does the aligned state acquire, in radians?</p>
+    <div class="why"><p>The octant encloses $\Omega=4\pi/8=\pi/2$, so $\gamma=-\Omega/2=-\pi/4\approx-0.785$. A tangent vector carried round the same loop turns by $+\pi/2$. Choose the geodesic triangle in the simulation to see both.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Show that a flat connection ($F=0$) on a simply connected region $U$ is pure gauge: there is $g:U\to G$ with $A=g^{-1}\dd g$.</p>
+    <div class="hint"><p>Fix $x_0\in U$ and define $g(x)$ by parallel transport from $x_0$ to $x$ along some path. Why is this independent of the path?</p></div>
+    <div class="hint"><p>Two paths from $x_0$ to $x$ form a loop, which can be shrunk to a point in $U$. The holonomy of a contractible loop is built from curvature, by the small-loop formula applied to the pieces of a homotopy.</p></div>
+    <div class="answer"><p>With $F=0$ the holonomy round every contractible loop is the identity, so transport from $x_0$ defines a single-valued horizontal section $s$ over $U$. Choosing $s$ as the gauge gives $s^*\omega=0$, because $s$ is horizontal. Writing $s=\sigma h$ for the original section, the transformation law gives $0=h^{-1}Ah+h^{-1}\dd h$, so $A=-\dd h\,h^{-1}=g^{-1}\dd g$ with $g=h^{-1}$. This is the Frobenius statement in the text: zero curvature means the horizontal distribution is integrable.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">In the Aharonov–Bohm experiment the electron only travels where $F=0$, yet the interference pattern depends on the enclosed flux. What exactly is being measured, and why does this not make the gauge potential itself observable?</p>
+    <div class="answer"><p>The experiment measures the holonomy $\ee^{\ii e\oint A^{\rm phys}}=\ee^{\ii e\Phi}$ of a flat $U(1)$ connection round a loop that cannot be contracted, because the solenoid removes a line from space. Holonomies are gauge invariant, and for a flat connection they depend only on the homotopy class of the loop, so the result is a property of the connection, not of a gauge choice. The potential at a point is still unobservable: any $A^{\rm phys}+\dd\alpha/e$ gives the same holonomy. The lesson is that the gauge-invariant content of a connection is its set of holonomies, of which the curvature is only the infinitesimal part.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">What kind of statement is the Bianchi identity $DF=0$?</p>
+    <ul>
+      <li data-correct>An identity true for every connection. <span class="why">It follows from $F=\dd A+A\wedge A$ and $\dd^2=0$, with no dynamics involved. For $U(1)$ it is the pair of homogeneous Maxwell equations.</span></li>
+      <li>The Yang–Mills equation of motion. <span class="why">That is $D\star F=0$, which comes from varying the action.</span></li>
+      <li>A gauge condition. <span class="why">It restricts nothing: every connection satisfies it.</span></li>
+      <li>A statement that holds only for abelian groups. <span class="why">It holds for every structure group; the commutator term in $D$ makes it work in the non-abelian case.</span></li>
+    </ul>
+  </div>
+</div>

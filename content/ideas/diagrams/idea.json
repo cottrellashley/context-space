@@ -1,0 +1,39 @@
+{
+  "name": "Feynman diagrams",
+  "say": "Every Wick pairing draws a graph; pairings that draw the same graph add up to one term, weighted by one over the graph's symmetry.",
+  "part": "pert",
+  "needs": ["zerod"],
+  "keywords": "Wick contraction, symmetry factor, automorphism group, vacuum bubbles, connected correlator, 1PI, one-particle irreducible, Feynman rules, momentum space, propagator, vertex factor, loop momentum, Betti number, Euler characteristic",
+  "place": { "at": [380, 302], "lines": ["Feynman", "diagrams"] },
+  "books": [
+    { "book": "nakahara", "chapter": 3 },
+    { "book": "nakahara", "chapter": 4 },
+    { "book": "schuller", "chapter": 5 }
+  ],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§2.3.1 Feynman diagrams (ch. QFT in zero dimensions)",
+      "page": 31,
+      "why": "Diagrams as bookkeeping for Wick pairings in d = 0, with symmetry factors 1/|Aut Γ|."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 9 The Path Integral for Interacting Field Theory",
+      "page": 71,
+      "why": "Expanding the interaction into vertices and propagators, with symmetry factors worked out explicitly."
+    },
+    {
+      "text": "etingof",
+      "where": "§3.2 Feynman diagrams and Feynman's theorem",
+      "page": 52,
+      "why": "Precise theorem: the asymptotic coefficients are sums over graphs weighted by 1/|Aut Γ|."
+    },
+    {
+      "text": "polyak",
+      "where": "§2.4 First Feynman graphs",
+      "page": 6,
+      "why": "Pairings drawn as graphs for the first time, picture-first and in finite dimensions."
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Philosophy of logic",
+  "field": "logic",
+  "under": "quantifiers",
+  "at": "proof",
+  "modules": [
+    { "name": "arguments", "holds": "validity, soundness, fallacies, hidden premises" },
+    { "name": "truth", "holds": "what follows from what, vagueness, the liar" },
+    { "name": "induction", "holds": "Hume’s problem, confirmation, the best explanation" },
+    { "name": "other logics", "holds": "modal, intuitionistic, many-valued, relevant" }
+  ],
+  "needs": {},
+  "deeper": {
+    "cognition": "how people do in fact reason",
+    "grammar": "what all, some and if mean in speech"
+  },
+  "books": "Quine; Haack; Priest",
+  "shelf": [{ "source": "rayo" }, { "source": "sep_conseq" }]
+}

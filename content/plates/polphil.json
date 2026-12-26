@@ -1,0 +1,20 @@
+{
+  "name": "Political philosophy",
+  "field": "philosophy",
+  "under": "temple",
+  "at": "proof",
+  "modules": [
+    { "name": "authority", "holds": "consent, the social contract" },
+    { "name": "justice", "holds": "Rawls, Nozick, equality" },
+    { "name": "liberty", "holds": "rights, toleration" }
+  ],
+  "needs": {
+    "ethics": "what people owe one another"
+  },
+  "deeper": {
+    "politics": "how states do behave",
+    "publicecon": "what fairness costs"
+  },
+  "books": "Kymlicka; Rawls",
+  "shelf": [{ "source": "ssmith" }, { "source": "sandel" }]
+}

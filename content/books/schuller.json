@@ -1,0 +1,176 @@
+{
+  "title": "Lectures on the Geometric Anatomy of Theoretical Physics",
+  "by": "Frederic P. Schuller (FAU Erlangen–Nürnberg, 2013/14)",
+  "url": "https://www.youtube.com/playlist?list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+  "found": "Video ids and titles parsed from the playlist page's embedded data (fetched 2026-12-05); lecture list cross-checked with https://mathswithphysics.blogspot.com/2016/07/lectures-on-geometric-anatomy-of.html . 'notes' gives the PDF page of the matching chapter in Simon Rea's notes (library key 'rea-schuller'), which cover lectures 1–25.",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Introduction/Logic of propositions and predicates",
+      "url": "https://www.youtube.com/watch?v=V49i_LM8B0E&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 8 }
+    },
+    {
+      "number": 2,
+      "title": "Axioms of set theory",
+      "url": "https://www.youtube.com/watch?v=AAJB9l-HAZs&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 14 }
+    },
+    {
+      "number": 3,
+      "title": "Classification of sets",
+      "url": "https://www.youtube.com/watch?v=6EIWRg-6ftQ&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 22 }
+    },
+    {
+      "number": 4,
+      "title": "Topological spaces – construction and purpose",
+      "url": "https://www.youtube.com/watch?v=1wyOoLUjUeI&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 31 }
+    },
+    {
+      "number": 5,
+      "title": "Topological spaces – some heavily used invariants",
+      "url": "https://www.youtube.com/watch?v=hiD6Tz06k30&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 38 }
+    },
+    {
+      "number": 6,
+      "title": "Topological manifolds and manifold bundles",
+      "url": "https://www.youtube.com/watch?v=uGEV0Wk0eIk&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 46 },
+      "ideas": ["connections"]
+    },
+    {
+      "number": 7,
+      "title": "Differentiable structures: definition and classification",
+      "url": "https://www.youtube.com/watch?v=Fa6SRAwY80Y&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 54 }
+    },
+    {
+      "number": 8,
+      "title": "Tensor space theory I: over a field",
+      "url": "https://www.youtube.com/watch?v=4l-qzZOZt50&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 60 }
+    },
+    {
+      "number": 9,
+      "title": "Differential structures: the pivotal concept of tangent vector spaces",
+      "url": "https://www.youtube.com/watch?v=UPGoXBfm6Js&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 75 }
+    },
+    {
+      "number": 10,
+      "title": "Construction of the tangent bundle",
+      "url": "https://www.youtube.com/watch?v=XZcKSoI17r0&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 85 }
+    },
+    {
+      "number": 11,
+      "title": "Tensor space theory II: over a ring",
+      "url": "https://www.youtube.com/watch?v=V0TPgeiyWCo&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 93 }
+    },
+    {
+      "number": 12,
+      "title": "Grassmann algebra and de Rham cohomology",
+      "url": "https://www.youtube.com/watch?v=QLnzIOGIvfo&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 104 },
+      "ideas": ["topology"]
+    },
+    {
+      "number": 13,
+      "title": "Lie groups and their Lie algebras",
+      "url": "https://www.youtube.com/watch?v=mJ8ZDdA10GY&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 117 }
+    },
+    {
+      "number": 14,
+      "title": "Classification of Lie algebras and Dynkin diagrams",
+      "url": "https://www.youtube.com/watch?v=Vlbcd_lPNMA&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 124 }
+    },
+    {
+      "number": 15,
+      "title": "The Lie group SL(2,C) and its Lie algebra sl(2,C)",
+      "url": "https://www.youtube.com/watch?v=H1D09cuFWlM&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 136 }
+    },
+    {
+      "number": 16,
+      "title": "Dynkin diagrams from Lie algebras, and vice versa",
+      "url": "https://www.youtube.com/watch?v=G9uVcit_VwY&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 146 }
+    },
+    {
+      "number": 17,
+      "title": "Representation theory of Lie groups and Lie algebras",
+      "url": "https://www.youtube.com/watch?v=h-d8TUg022A&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 152 }
+    },
+    {
+      "number": 18,
+      "title": "Reconstruction of a Lie group from its algebra",
+      "url": "https://www.youtube.com/watch?v=7qO5y6Es9Ns&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 164 }
+    },
+    {
+      "number": 19,
+      "title": "Principal fibre bundles",
+      "url": "https://www.youtube.com/watch?v=vYAXjTGr_eM&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 169 }
+    },
+    {
+      "number": 20,
+      "title": "Associated fibre bundles",
+      "url": "https://www.youtube.com/watch?v=q2GYZz6q3QI&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 181 }
+    },
+    {
+      "number": 21,
+      "title": "Connections and connection 1-forms",
+      "url": "https://www.youtube.com/watch?v=jFvyeufXyW0&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 186 }
+    },
+    {
+      "number": 22,
+      "title": "Local representations of a connection on the base manifold: Yang–Mills fields",
+      "url": "https://www.youtube.com/watch?v=KhagmmNvOvQ&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 190 }
+    },
+    {
+      "number": 23,
+      "title": "Parallel transport",
+      "url": "https://www.youtube.com/watch?v=jGHaZc2fuX8&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 197 }
+    },
+    {
+      "number": 24,
+      "title": "Curvature and torsion on principal bundles",
+      "url": "https://www.youtube.com/watch?v=j36o4DLLK2k&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 203 }
+    },
+    {
+      "number": 25,
+      "title": "Covariant derivatives",
+      "url": "https://www.youtube.com/watch?v=ClIVG7ilm_Q&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "notes": { "text": "rea-schuller", "page": 208 }
+    },
+    {
+      "number": 26,
+      "title": "Application: Quantum mechanics on curved spaces",
+      "url": "https://www.youtube.com/watch?v=C93KzJ7-Es4&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic"
+    },
+    {
+      "number": 27,
+      "title": "Application: Spin structures",
+      "url": "https://www.youtube.com/watch?v=Way8FfcMpf0&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic",
+      "ideas": ["fermions"]
+    },
+    {
+      "number": 28,
+      "title": "Application: Kinematical and dynamical symmetries",
+      "url": "https://www.youtube.com/watch?v=F3oGhXNhIDo&list=PLPH7f_7ZlzxTi6kS4vCmv4ZKm9u8g5yic"
+    }
+  ]
+}

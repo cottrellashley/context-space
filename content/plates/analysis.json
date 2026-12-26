@@ -1,0 +1,21 @@
+{
+  "name": "Analysis",
+  "field": "mathematics",
+  "under": "attractor",
+  "at": "change",
+  "modules": [
+    { "name": "real analysis", "holds": "sequences, continuity, compactness" },
+    { "name": "complex analysis", "holds": "residues, conformal maps, analytic continuation" },
+    { "name": "measure", "holds": "Lebesgue’s integral, null sets, convergence theorems" },
+    { "name": "spaces of functions", "holds": "Hilbert and Banach spaces, Fourier series, operators" }
+  ],
+  "needs": {
+    "sets": "what a real number is, from the axioms",
+    "calculus": "the limits it makes exact"
+  },
+  "deeper": {
+    "quantum": "where its operators went to work"
+  },
+  "books": "Rudin; Stein and Shakarchi",
+  "shelf": [{ "source": "lebl" }, { "source": "mira" }]
+}

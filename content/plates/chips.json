@@ -1,0 +1,22 @@
+{
+  "name": "Chips",
+  "field": "computing",
+  "under": "chip",
+  "at": "computers",
+  "modules": [
+    { "name": "gates in silicon", "holds": "CMOS, memory arrays" },
+    { "name": "drawing one", "holds": "layout, timing, verification" },
+    { "name": "making one", "holds": "lithography, etching, deposition, yield" },
+    { "name": "the end of shrinking", "holds": "heat, leakage, stacking" }
+  ],
+  "needs": {
+    "devices": "the transistor, billions of times",
+    "electronics": "the gates it is drawn from"
+  },
+  "deeper": {
+    "materials": "every layer is a materials problem",
+    "waves": "printing lines finer than the light"
+  },
+  "books": "Weste and Harris; Campbell",
+  "shelf": [{ "source": "hu", "part": "chapters 3 and 7" }, { "source": "mse460" }]
+}

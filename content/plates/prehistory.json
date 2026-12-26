@@ -1,0 +1,21 @@
+{
+  "name": "Prehistory",
+  "field": "history",
+  "under": "dolmen",
+  "at": "history",
+  "modules": [
+    { "name": "out of Africa", "holds": "how people spread" },
+    { "name": "ice-age life", "holds": "hunting, cave art" },
+    { "name": "farming", "holds": "wheat, rice, maize, herds" },
+    { "name": "the first cities", "holds": "Uruk, the Indus, writing" }
+  ],
+  "needs": {
+    "archaeology": "there is nothing written to read"
+  },
+  "deeper": {
+    "evolution": "who these people were",
+    "deeptime": "the ice going back"
+  },
+  "books": "Scarre",
+  "shelf": [{ "source": "m3987" }, { "source": "smart1" }]
+}

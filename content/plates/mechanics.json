@@ -1,0 +1,20 @@
+{
+  "name": "Classical mechanics",
+  "field": "physics",
+  "under": "pendulum",
+  "at": "cm",
+  "modules": [
+    { "name": "Newton’s laws", "holds": "force, energy, momentum, orbits" },
+    { "name": "least action", "holds": "Lagrangians, constraints, Noether’s theorem" },
+    { "name": "phase space", "holds": "Hamiltonians, Poisson brackets, chaos" },
+    { "name": "spinning bodies", "holds": "moments of inertia, tops, gyroscopes" }
+  ],
+  "needs": {
+    "diffeq": "every law of motion is one"
+  },
+  "deeper": {
+    "geometry": "phase space as a curved space"
+  },
+  "books": "Goldstein; Arnold",
+  "shelf": [{ "source": "shankar1" }, { "source": "feynman", "part": "volume I" }, { "source": "tong_dyn" }]
+}

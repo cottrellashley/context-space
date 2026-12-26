@@ -1,0 +1,28 @@
+{
+  "name": "Set theory",
+  "field": "logic",
+  "under": "braces",
+  "world": "maths",
+  "at": "sets",
+  "modules": [
+    { "name": "sets and functions", "holds": "relations, equivalence, the countable and the uncountable" },
+    {
+      "name": "the axioms, ZFC",
+      "holds": "extensionality, pairing, union, power set, infinity, separation, replacement, foundation, choice"
+    },
+    { "name": "infinities", "holds": "ordinals, cardinals, Cantor’s diagonal" },
+    {
+      "name": "independence",
+      "holds": "the continuum hypothesis, Gödel’s constructible sets, Cohen’s forcing"
+    }
+  ],
+  "needs": {
+    "logic": "the language the axioms are written in"
+  },
+  "deeper": {
+    "philmath": "whether sets are out there at all",
+    "categories": "the same ground, laid another way"
+  },
+  "books": "Halmos; Enderton; Jech",
+  "shelf": [{ "source": "button" }, { "source": "iep_sets" }, { "source": "rayo" }]
+}

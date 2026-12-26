@@ -1,0 +1,46 @@
+{
+  "name": "Connections on bundles",
+  "say": "A connection declares which directions in a principal bundle are horizontal. Pulled back to the base by a section it is the gauge potential, and changing the section is a gauge transformation.",
+  "part": "bun",
+  "needs": ["principal-bundles", "forms"],
+  "usedIn": ["connections"],
+  "keywords": "connection, horizontal subspace, vertical subspace, Ehresmann connection, connection one-form, fundamental vector field, equivariance, gauge potential, Yang-Mills field, local section, gauge transformation, Maurer-Cartan form, compatibility condition",
+  "place": { "at": [780, 380], "lines": ["Connections", "on bundles"], "side": "above" },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 10,
+      "why": "§10.1 defines connections on principal bundles, the connection one-form, its local form as the gauge potential, and horizontal lifts."
+    },
+    {
+      "book": "schuller",
+      "chapter": 21,
+      "why": "A connection as a horizontal distribution, and the connection one-form with its two defining properties."
+    },
+    {
+      "book": "schuller",
+      "chapter": 22,
+      "why": "The Yang–Mills field as the pull-back by a local section, and the gauge map between two sections."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 21 Connections and connection 1-forms",
+      "page": 186,
+      "why": "The written notes of Lecture 21."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 22 Local representations of a connection on the base manifold: Yang–Mills fields",
+      "page": 190,
+      "why": "The written notes of Lecture 22."
+    },
+    {
+      "text": "marsh",
+      "where": "§5.1 Connections on bundles",
+      "page": 28,
+      "why": "Connections on bundles, with the horizontal distribution drawn."
+    }
+  ]
+}

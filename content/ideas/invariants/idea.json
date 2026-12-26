@@ -1,0 +1,33 @@
+{
+  "name": "Topological invariants",
+  "say": "Homeomorphic spaces share every property phrased in open sets: compactness, connectedness, the Euler characteristic. An invariant that differs proves two spaces different.",
+  "part": "top",
+  "needs": ["topological-spaces"],
+  "keywords": "homeomorphism, compact, Heine-Borel, connected, path-connected, Hausdorff, paracompact, partition of unity, Euler characteristic, genus, classification of surfaces, invariant",
+  "place": { "at": [176, 190], "lines": ["Topological", "invariants"], "nudge": [14, 0] },
+  "plan": [
+    "Homeomorphism as the notion of sameness, and why a single differing invariant settles a question that no amount of searching for a map could.",
+    "Separation, compactness (with Heine–Borel) and paracompactness, the property that lets partitions of unity exist.",
+    "Connected and path-connected spaces, and the Euler characteristic of a polyhedron, with the classification of closed surfaces as the example."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 2,
+      "why": "§2.4 treats homeomorphisms and the first invariants: compactness, connectedness and the Euler characteristic."
+    },
+    {
+      "book": "schuller",
+      "chapter": 5,
+      "why": "Separation properties, compactness and paracompactness, connectedness and path-connectedness."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 5 Topological spaces – some heavily used invariants",
+      "page": 38,
+      "why": "The written notes of Lecture 5."
+    }
+  ]
+}

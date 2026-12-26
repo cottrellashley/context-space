@@ -1,0 +1,20 @@
+{
+  "tall": {
+    "size": [323, 408],
+    "type": 14,
+    "line": 398,
+    "ideas": [6, 12, 134, 133],
+    "brain": [160, 166],
+    "scale": [[74, "atom"], [133, "cell"], [181, "hand"], [224, "person"], [289, "galaxy"]],
+    "complexity": [[364, "matter"], [276, "life"], [180, "minds"], [76, "culture"]]
+  },
+  "wide": {
+    "size": [840, 480],
+    "type": 19,
+    "line": 466,
+    "ideas": [14, 18, 344, 130],
+    "brain": [447, 194],
+    "scale": [[178, "atom"], [330, "cell"], [470, "hand"], [562, "person"], [690, "city"], [784, "galaxy"]],
+    "complexity": [[414, "matter"], [308, "life"], [204, "minds"], [92, "culture"]]
+  }
+}

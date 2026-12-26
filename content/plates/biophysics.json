@@ -1,0 +1,21 @@
+{
+  "name": "Biophysics",
+  "field": "life",
+  "under": "cell",
+  "at": "cells",
+  "modules": [
+    { "name": "molecular machines", "holds": "motors, pumps, channels" },
+    { "name": "soft matter", "holds": "membranes, polymers, crowding" },
+    { "name": "tools", "holds": "optical tweezers, electron microscopes" },
+    { "name": "noise", "holds": "diffusion, chance in small numbers" }
+  ],
+  "needs": {
+    "cells": "the machinery to be explained",
+    "statmech": "life where heat shakes everything"
+  },
+  "deeper": {
+    "waves": "microscopes past the limit of light"
+  },
+  "books": "Phillips and others; Nelson",
+  "shelf": [{ "source": "bialek" }]
+}

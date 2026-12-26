@@ -1,0 +1,21 @@
+{
+  "name": "Mental health",
+  "field": "psychology",
+  "under": "crowd",
+  "at": "psychology",
+  "modules": [
+    { "name": "disorders", "holds": "anxiety, depression, psychosis" },
+    { "name": "therapies", "holds": "talking, changing habits, what works" },
+    { "name": "drugs and the brain", "holds": "transmitters, side effects" }
+  ],
+  "needs": {
+    "cognition": "how thoughts feed a mood",
+    "neuro": "what a drug changes"
+  },
+  "deeper": {
+    "drugs": "how a treatment is tested",
+    "social": "the people around the patient"
+  },
+  "books": "Kring and Johnson; Davey",
+  "shelf": [{ "source": "gabrieli" }, { "source": "bloom" }]
+}

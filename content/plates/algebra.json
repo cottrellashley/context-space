@@ -1,0 +1,21 @@
+{
+  "name": "Algebra",
+  "field": "mathematics",
+  "under": "primes",
+  "at": "numbers",
+  "modules": [
+    { "name": "groups", "holds": "symmetry, quotients, actions" },
+    { "name": "rings and fields", "holds": "polynomials, ideals, Galois theory" },
+    { "name": "modules", "holds": "vector spaces over rings, tensor products" },
+    { "name": "representations", "holds": "groups as matrices, characters" }
+  ],
+  "needs": {
+    "sets": "its language of sets, maps and proof",
+    "calculus": "matrices, the first examples"
+  },
+  "deeper": {
+    "categories": "the pattern behind the patterns"
+  },
+  "books": "Dummit and Foote; Artin",
+  "shelf": [{ "source": "judson" }, { "source": "milne" }]
+}

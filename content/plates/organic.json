@@ -1,0 +1,20 @@
+{
+  "name": "Organic chemistry",
+  "field": "chemistry",
+  "under": "molecule",
+  "at": "molecules",
+  "modules": [
+    { "name": "shape", "holds": "chirality, conformation" },
+    { "name": "mechanisms", "holds": "substitution, addition, carbonyls" },
+    { "name": "synthesis", "holds": "planning backwards, protecting groups" },
+    { "name": "big molecules", "holds": "sugars, peptides, polymers" }
+  ],
+  "needs": {
+    "physchem": "the orbitals and rates behind each step"
+  },
+  "deeper": {
+    "analytical": "how you know what you made"
+  },
+  "books": "Clayden, Greeves and Warren",
+  "shelf": [{ "source": "mcmurry" }, { "source": "mcbride" }]
+}

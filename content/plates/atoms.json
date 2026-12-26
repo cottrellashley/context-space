@@ -1,0 +1,20 @@
+{
+  "name": "Atoms and nuclei",
+  "field": "physics",
+  "under": "atom",
+  "at": "atoms",
+  "modules": [
+    { "name": "atoms", "holds": "shells, spectra, cold atoms" },
+    { "name": "molecules", "holds": "bonds, rotation, vibration" },
+    { "name": "nuclei", "holds": "binding, the shell model, radioactivity" },
+    { "name": "reactions", "holds": "fission, fusion, cross sections" }
+  ],
+  "needs": {
+    "quantum": "shells, spin and tunnelling"
+  },
+  "deeper": {
+    "fieldtheory": "where the nuclear forces come from"
+  },
+  "books": "Foot; Krane",
+  "shelf": [{ "source": "tong_tqm" }, { "source": "tong_pp" }, { "source": "ketterle" }]
+}

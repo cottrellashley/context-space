@@ -1,0 +1,35 @@
+{
+  "name": "Grassmann variables",
+  "say": "Anticommuting variables turn a Gaussian integral's 1/det A into det A and give every closed fermion loop a minus sign.",
+  "part": "hist",
+  "needs": ["gaussian"],
+  "keywords": "Grassmann numbers, anticommuting variables, Berezin integral, exterior algebra, Pfaffian, determinant, fermion loop, minus sign, Faddeev-Popov ghosts, Pauli exclusion, supermanifold, Berezinian, Mathai-Quillen",
+  "place": { "at": [280, 170], "lines": ["Grassmann", "variables"], "nudge": [14, 0] },
+  "books": [{ "book": "nakahara", "chapter": 1 }, { "book": "schuller", "chapter": 12 }],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§2.5 Fermions and Grassmann variables (ch. QFT in zero dimensions)",
+      "page": 44,
+      "why": "Berezin integration in d = 0: the Jacobian appears upside down, so Gaussians give det instead of 1/det."
+    },
+    {
+      "text": "osborn",
+      "where": "§2.3 Fermionic Fields",
+      "page": 39,
+      "why": "Grassmann Gaussian integrals to fermionic path integrals, ending with the extra −1 for each closed fermion loop."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 53 Functional Determinants",
+      "page": 326,
+      "why": "Bosonic (det)⁻¹ versus fermionic det from Gaussian path integrals, re-expressed as one-loop diagrams with the fermion-loop sign."
+    },
+    {
+      "text": "etingof",
+      "where": "§8.10 Gaussian integrals in an odd space",
+      "page": 169,
+      "why": "Pfaffians and odd Gaussians done rigorously, mirroring the bosonic theory."
+    }
+  ]
+}

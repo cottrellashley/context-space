@@ -1,0 +1,21 @@
+{
+  "name": "Computer architecture",
+  "field": "computing",
+  "under": "phone",
+  "at": "computers",
+  "modules": [
+    { "name": "instructions", "holds": "instruction sets, arithmetic, the datapath" },
+    { "name": "pipelines", "holds": "hazards, branch prediction" },
+    { "name": "memory", "holds": "caches, virtual memory" },
+    { "name": "many at once", "holds": "multicore, graphics processors, accelerators" }
+  ],
+  "needs": {
+    "electronics": "gates, clocks and registers"
+  },
+  "deeper": {
+    "chips": "what the silicon will allow",
+    "computability": "what no machine can do"
+  },
+  "books": "Patterson and Hennessy",
+  "shelf": [{ "source": "m6004" }, { "source": "nand" }]
+}

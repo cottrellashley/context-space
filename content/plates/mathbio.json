@@ -1,0 +1,21 @@
+{
+  "name": "Mathematical biology",
+  "field": "life",
+  "under": "tree",
+  "at": "life",
+  "modules": [
+    { "name": "populations", "holds": "growth, cycles, chaos" },
+    { "name": "epidemics", "holds": "thresholds, waves of infection" },
+    { "name": "patterns", "holds": "diffusion, Turing’s stripes, travelling waves" },
+    { "name": "networks", "holds": "genes, metabolism, nerves" }
+  ],
+  "needs": {
+    "diffeq": "growth, spread and pattern",
+    "ecology": "populations to count"
+  },
+  "deeper": {
+    "probability": "luck, when the numbers are small"
+  },
+  "books": "Murray",
+  "shelf": [{ "source": "tong_bio" }]
+}

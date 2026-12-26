@@ -1,0 +1,35 @@
+{
+  "name": "Free fields",
+  "say": "A free field is a Gaussian over infinitely many variables; its correlations die away over a distance 1/m, the correlation length.",
+  "part": "hist",
+  "needs": ["gaussian", "oscillator"],
+  "keywords": "free field, Gaussian free field, generating functional, propagator, Green's function, Klein-Gordon, Yukawa potential, Bessel function K0, correlation length, massless limit, scale invariance, lattice regularisation, Brillouin zone, stochastic quantisation, Langevin equation, critical slowing down, heat kernel, Laplace-Beltrami operator",
+  "place": { "at": [280, 432], "lines": ["Free fields"], "nudge": [0, 5] },
+  "books": [{ "book": "nakahara", "chapter": 1 }, { "book": "nakahara", "chapter": 7 }],
+  "reading": [
+    {
+      "text": "srednicki",
+      "where": "Ch. 8 The Path Integral for Free Field Theory",
+      "page": 67,
+      "why": "Z₀(J) = exp(i/2 ∫JΔJ) by completing the square: the infinite-dimensional Gaussian made concrete."
+    },
+    {
+      "text": "osborn",
+      "where": "§2.1 Free Scalar Field Theory",
+      "page": 26,
+      "why": "The generating functional Z[J] and functional derivatives giving the Green's functions."
+    },
+    {
+      "text": "tong-sft",
+      "where": "§2.2.3 The Correlation Length",
+      "page": 50,
+      "why": "The Gaussian two-point function in Euclidean space and how the correlation length ξ appears and diverges at criticality."
+    },
+    {
+      "text": "mackenzie",
+      "where": "§8.1 Free scalar field",
+      "page": 38,
+      "why": "The same Gaussian calculation in short lecture-note form, from ⟨0|0⟩_J to the Feynman propagator."
+    }
+  ]
+}

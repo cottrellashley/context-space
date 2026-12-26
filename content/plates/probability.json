@@ -1,0 +1,21 @@
+{
+  "name": "Probability",
+  "field": "mathematics",
+  "under": "dice",
+  "at": "chance",
+  "modules": [
+    { "name": "chance", "holds": "events, conditional probability, expectation, Bayes’ rule" },
+    { "name": "the long run", "holds": "laws of large numbers, the central limit theorem" },
+    { "name": "processes", "holds": "Markov chains, random walks, martingales" },
+    { "name": "continuous noise", "holds": "Brownian motion, Itô’s calculus" }
+  ],
+  "needs": {
+    "calculus": "areas under a curve"
+  },
+  "deeper": {
+    "analysis": "measure, which puts it on firm ground",
+    "reason": "what a probability is"
+  },
+  "books": "Grimmett and Stirzaker; Durrett",
+  "shelf": [{ "source": "stat110" }, { "source": "snell" }, { "source": "tsitsiklis" }]
+}

@@ -1,0 +1,39 @@
+{
+  "name": "The idea of renormalization",
+  "say": "Bare couplings depend on the cutoff and are never measured. Predictions written in terms of measured couplings forget the cutoff.",
+  "part": "ren",
+  "needs": ["regularization", "power-counting"],
+  "keywords": "bare coupling, renormalized coupling, renormalization condition, cutoff independence, renormalizable, Landau pole, triviality, phi^4, measured coupling",
+  "place": { "at": [334, 234], "lines": ["The idea of", "renormalization"] },
+  "books": [
+    { "book": "nakahara", "chapter": 5 },
+    { "book": "schuller", "chapter": 6 },
+    { "book": "schuller", "chapter": 7 }
+  ],
+  "reading": [
+    {
+      "text": "delamotte-hint",
+      "where": "§II A toy model for renormalization",
+      "page": 2,
+      "why": "A toy function shows why the bare g₀ and cutoff Λ must be traded for a measured quantity at a scale μ."
+    },
+    {
+      "text": "agvm",
+      "where": "§8.1 Removing infinities",
+      "page": 80,
+      "why": "Physical value = bare value + quantum corrections, with a regulator; the historical and modern logic."
+    },
+    {
+      "text": "skinner",
+      "where": "§5.2.2 Counterterms and the continuum limit (ch. The Renormalization Group)",
+      "page": 83,
+      "why": "Counterterms read off from RG flow: how bare couplings must depend on the cutoff for a continuum limit."
+    },
+    {
+      "text": "hollowood",
+      "where": "§1 The Continuum Limit",
+      "page": 9,
+      "why": "Taking the cutoff to infinity while keeping low-energy physics fixed is an inverse RG flow problem."
+    }
+  ]
+}

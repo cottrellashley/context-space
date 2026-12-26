@@ -1,0 +1,50 @@
+{
+  "name": "Renormalization",
+  "short": "Renormalization",
+  "say": "Where loops diverge, how the infinities are absorbed into what is measured, and why couplings come to depend on scale.",
+  "where": "Where the corrections from short distances first matter, from 10^-12 metres inward.",
+  "size": [800, 664],
+  "leans": ["integral"],
+  "parts": [
+    {
+      "id": "inf",
+      "name": "Infinities",
+      "say": "where loops blow up",
+      "at": [44, 48],
+      "order": ["divergences", "power-counting", "regularization"]
+    },
+    {
+      "id": "ren",
+      "name": "Renormalization",
+      "say": "trading bare for measured",
+      "at": [412, 184],
+      "order": [
+        "renormalization-idea",
+        "counterterms",
+        "running",
+        "callan-symanzik",
+        "asymptotic-freedom",
+        "birkhoff"
+      ]
+    }
+  ],
+  "coming": [
+    {
+      "name": "φ⁴ theory at one loop",
+      "from": { "skinner": "5.1", "srednicki": "14–17, 20", "osborn": "4.2–4.3" }
+    },
+    { "name": "QED at one loop", "from": { "skinner": "5.2", "srednicki": "62–66" } },
+    { "name": "Ward identities", "from": { "srednicki": "67–68", "osborn": "3.2" } },
+    { "name": "Renormalization schemes", "from": { "srednicki": "27", "manohar": "7" } },
+    { "name": "Renormalization to all orders", "from": { "srednicki": "19", "coleman": "28" } },
+    { "name": "The Hopf algebra of graphs", "from": { "manchon": "I–II" } },
+    { "name": "Infrared divergences", "from": { "srednicki": "26" } },
+    { "name": "The effective potential", "from": { "osborn": "4.4", "srednicki": "21, 31" } },
+    {
+      "name": "Spontaneous symmetry breaking",
+      "from": { "srednicki": "30, 32", "etingof": "11.7", "tong-sft": "4.1" }
+    },
+    { "name": "Loops with fermions", "from": { "srednicki": "51–52" } },
+    { "name": "Triviality and the Landau pole", "from": { "huang": "8, 13", "morris": "3.3" } }
+  ]
+}

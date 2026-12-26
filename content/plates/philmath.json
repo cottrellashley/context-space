@@ -1,0 +1,21 @@
+{
+  "name": "Philosophy of mathematics",
+  "field": "logic",
+  "under": "braces",
+  "at": "proof",
+  "modules": [
+    { "name": "what numbers are", "holds": "Platonism, nominalism, structuralism" },
+    { "name": "the search for foundations", "holds": "logicism, formalism, intuitionism" },
+    { "name": "certainty", "holds": "why axioms are believed, proofs by computer" },
+    { "name": "why it fits the world", "holds": "applied mathematics, Wigner’s puzzle" }
+  ],
+  "needs": {
+    "reason": "what makes an argument good",
+    "sets": "the paradoxes that forced the axioms"
+  },
+  "deeper": {
+    "childhood": "how a mind comes to count"
+  },
+  "books": "Shapiro; Benacerraf and Putnam",
+  "shelf": [{ "source": "iep" }, { "source": "button" }, { "source": "sep_math" }]
+}

@@ -1,0 +1,61 @@
+{
+  "title": "Lectures on Batalin-Vilkovisky formalism and its applications in topological quantum field theory",
+  "by": ["Pavel Mnev"],
+  "short": "Mnev",
+  "year": 2017,
+  "pages": 155,
+  "url": "https://arxiv.org/abs/1707.08096",
+  "pdf": "https://arxiv.org/pdf/1707.08096",
+  "arxiv": "1707.08096",
+  "level": "deep",
+  "approach": "mathematical (BV, supergeometry)",
+  "best": "Feynman diagrams as perturbative integrals, then Faddeev–Popov, BRST and BV in supergeometric language, with TQFT applications.",
+  "contents": [
+    { "title": "Preface", "page": 4 },
+    { "number": "1", "title": "Introduction/motivation", "page": 4 },
+    { "number": "1.1", "title": "Atiyah's axioms of topological quantum field theory", "page": 4 },
+    { "number": "1.2", "title": "The idea of path integral construction of quantum field theory", "page": 7 },
+    { "number": "1.3", "title": "Tentative program of the course", "page": 11 },
+    { "number": "2", "title": "Classical Chern-Simons theory", "page": 13 },
+    { "number": "2.1", "title": "Chern-Simons theory on a closed 3-manifold", "page": 13 },
+    { "number": "2.2", "title": "Chern-Simons theory on manifolds with boundary", "page": 18 },
+    { "number": "3", "title": "Feynman diagrams", "page": 28 },
+    { "number": "3.1", "title": "Gauss and Fresnel integrals", "page": 28 },
+    { "number": "3.2", "title": "Stationary phase formula", "page": 29 },
+    { "number": "3.3", "title": "Gaussian expectation values. Wick's lemma", "page": 33 },
+    { "number": "3.4", "title": "A reminder on graphs and graph automorphisms", "page": 36 },
+    {
+      "number": "3.5",
+      "title": "Back to integrals: Gaussian expectation value of a product of homogeneous polynomials",
+      "page": 38
+    },
+    { "number": "3.6", "title": "Perturbed Gaussian integral", "page": 40 },
+    { "number": "3.7", "title": "Stationary phase formula with corrections", "page": 49 },
+    { "number": "3.8", "title": "Berezin integral", "page": 51 },
+    { "number": "3.9", "title": "Gaussian integral over an odd vector space", "page": 53 },
+    { "number": "3.10", "title": "Perturbative integral over a vector superspace", "page": 54 },
+    { "number": "3.11", "title": "Digression: the logic of perturbative path integral", "page": 58 },
+    { "number": "4", "title": "Batalin-Vilkovisky formalism", "page": 64 },
+    { "number": "4.1", "title": "Faddeev-Popov construction", "page": 64 },
+    { "number": "4.2", "title": "Elements of supergeometry", "page": 73 },
+    { "number": "4.3", "title": "BRST formalism", "page": 83 },
+    { "number": "4.4", "title": "Odd-symplectic manifolds", "page": 88 },
+    {
+      "number": "4.5",
+      "title": "Algebraic picture: BV algebras. Master equation and canonical transformations of its solutions",
+      "page": 93
+    },
+    {
+      "number": "4.6",
+      "title": "Half-densities on odd-symplectic manifolds. Canonical BV Laplacian. Integral forms",
+      "page": 96
+    },
+    { "number": "4.7", "title": "Fiber BV integrals", "page": 100 },
+    { "number": "4.8", "title": "Batalin-Vilkovisky formalism", "page": 102 },
+    { "number": "4.9", "title": "AKSZ sigma models", "page": 114 },
+    { "number": "5", "title": "Applications", "page": 131 },
+    { "number": "5.1", "title": "Cellular BF theory", "page": 131 },
+    { "number": "5.2", "title": "Perturbative Chern-Simons theory", "page": 145 },
+    { "title": "References", "page": 153 }
+  ]
+}

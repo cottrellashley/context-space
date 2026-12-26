@@ -1,0 +1,23 @@
+{
+  "name": "Homology",
+  "say": "Cut a space into simplices and take boundaries: cycles that bound nothing count its holes, and the count does not depend on the cutting.",
+  "part": "top",
+  "needs": ["invariants"],
+  "usedIn": ["loops"],
+  "keywords": "simplex, simplicial complex, chain, boundary operator, cycle, boundary, homology group, Betti number, torsion, Euler-Poincare theorem, triangulation, torus, projective plane, Klein bottle",
+  "place": { "at": [280, 212], "lines": ["Homology"] },
+  "plan": [
+    "Simplices, simplicial complexes and triangulations of the spaces met so far.",
+    "Chains, cycles and boundaries; the boundary operator squares to zero, and homology is cycles modulo boundaries.",
+    "Worked computations for the circle, sphere, torus, Klein bottle and projective plane, with torsion appearing in the last two.",
+    "Betti numbers and the Euler–Poincaré theorem: the alternating sum of Betti numbers is the Euler characteristic.",
+    "Why homology is easier to compute than homotopy, and what each one misses."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 3,
+      "why": "Simplicial complexes (§3.2), their homology groups (§3.3) and the general properties, Betti numbers and the Euler–Poincaré theorem (§3.4)."
+    }
+  ]
+}

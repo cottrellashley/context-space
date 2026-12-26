@@ -1,0 +1,153 @@
+{
+  "title": "Notes from Sidney Coleman's Physics 253a",
+  "by": ["Sidney Coleman"],
+  "short": "Coleman",
+  "year": 2011,
+  "pages": 335,
+  "url": "https://arxiv.org/abs/1110.5013",
+  "pdf": "https://arxiv.org/pdf/1110.5013",
+  "arxiv": "1110.5013",
+  "level": "core",
+  "approach": "canonical",
+  "best": "Coleman's famous Harvard course: renormalized perturbation theory and counterterms built up by hand in toy models, with his characteristic clarity.",
+  "note": "Notes by Brian Hill of the 1986–87 lectures, typeset and posted in 2011.",
+  "contents": [
+    { "title": "Preface", "page": 2 },
+    {
+      "number": "1",
+      "title": "September 23: Units; Translational invariance, Rotational invariance and Lorentz invariance for a single free particle",
+      "page": 7
+    },
+    {
+      "number": "2",
+      "title": "September 25: Position operator; Violation of Causality; Pair Production; Fock Space; Occupation number representation; SHO; …",
+      "page": 14
+    },
+    {
+      "number": "3",
+      "title": "September 30: Causality, observables and quantum fields; Constructing the quantum field from Fock space operators axiomatically; Translational invariance; …",
+      "page": 21
+    },
+    {
+      "number": "4",
+      "title": "October 2: Constructing Fock space from the quantum field axiomatically; …",
+      "page": 28
+    },
+    {
+      "number": "5",
+      "title": "October 7: Hamiltonian recovered in free scalar theory up to infinite constant; Normal ordering; Symmetries and conservation laws, Noether's theorem; …",
+      "page": 38
+    },
+    {
+      "number": "6",
+      "title": "October 9: Lorentz transformations; Angular momentum conservation; Internal symmetries; SO(2) internal symmetry; Charged field; SO(n) internal symmetry",
+      "page": 49
+    },
+    {
+      "number": "7",
+      "title": "October 14: Lorentz transformation properties of conserved quantities; Discrete symmetries; -; Charge conjugation; Parity; Ambiguity of choice of parity; …",
+      "page": 58
+    },
+    {
+      "number": "8",
+      "title": "October 16: Scattering theory overview; Low budget scattering theory; Turning on and off function; …",
+      "page": 70
+    },
+    {
+      "number": "9",
+      "title": "October 21: Diagrammatic perturbation theory in Model 3; Vertex in model 1; Connected diagrams; Thm: all Wick diagrams =:econnected Wick diagrams:; …",
+      "page": 83
+    },
+    {
+      "number": "10",
+      "title": "October 23: Model 2 finished; Vacuum energy c.t.; S matrix is 1; Ground state energy; Yukawa potential; Ground state wave function; …",
+      "page": 93
+    },
+    {
+      "number": "11",
+      "title": "October 28: Feynman diagrams in Model 3; Feynman rules in model 3; A catalog of all Feynman diagrams in model 3 to O(g2); Scattering amplitude at O(g2); …",
+      "page": 103
+    },
+    {
+      "number": "12",
+      "title": "October 30: ``Nucleon\"-anti``nucleon\" scattering at O(g2); Energy eigenstate pole; Meson-``nucleon\" scattering; ``Nucleon\"-anti``nucleon\" annihilation; …",
+      "page": 112
+    },
+    {
+      "number": "13",
+      "title": "November 4: Applications of Differential tran. prob.unit time; Decay; Cross sections, flux; Final state phase space simplified for two bodies; dd; …",
+      "page": 131
+    },
+    {
+      "number": "14",
+      "title": "November 6: Fourier transform of the new blob; A second interpretation of Feynman diagrams with lines off the mass shell; …",
+      "page": 144
+    },
+    {
+      "number": "15",
+      "title": "November 13: LSZ formula proved; A second look at Model 3 and its renormalization; Renormalization conditions",
+      "page": 163
+    },
+    {
+      "number": "16",
+      "title": "November 18: Perturbative determination of a c.t.; Problems with derivative couplings; Rephrasing renormalization conditions in terms of Green's functions; …",
+      "page": 171
+    },
+    {
+      "number": "17",
+      "title": "November 20: Perturbative determination of c.t.; Corrections to external lines in the computation of S matrix elements; One loop correction to meson self energy; …",
+      "page": 182
+    },
+    {
+      "number": "18",
+      "title": "November 25: Rephrasing coupling constant renormalization in terms of a 1PI function; Experimental significance of the definition; …",
+      "page": 196
+    },
+    {
+      "number": "19",
+      "title": "December 2: Unstable particles, lifetime, method of stationary phase; Where it begins again; Lorentz transformation laws of fields; Equivalent representations; …",
+      "page": 207
+    },
+    {
+      "number": "20",
+      "title": "December 4: Parametrizing the Lorentz group; Commutation relations for the generators; decomposition into two sets obeying SO(3) commutation relations; …",
+      "page": 226
+    },
+    {
+      "number": "21",
+      "title": "December 9: Lagrangian made of two component spinors; Solution of Weyl equations of motion; Weyl particles; Dirac Lagrangian; Four-component spinors; …",
+      "page": 240
+    },
+    {
+      "number": "22",
+      "title": "December 11: Plane wave solutions of the Dirac equation; Pauli's theorem; Dirac adjoint; Pauli-Feynman notation; Parity; Bilinears; Orthogonality; Completeness; …",
+      "page": 249
+    },
+    { "number": "23", "title": "December 16: Canonical quantization of the Dirac Lagrangian", "page": 267 },
+    {
+      "number": "24",
+      "title": "December 18: Perturbation theory for spinors; Time ordered product; Wick's theorem; Calculation of the contraction (propagator); Wick diagrams; Feynman diagrams; …",
+      "page": 273
+    },
+    {
+      "number": "25",
+      "title": "January 6: Parity for spinors; Fermion and antifermion have opposite intrinsic parity; Charge conjugation; Majorana basis; …",
+      "page": 289
+    },
+    {
+      "number": "26",
+      "title": "January 8: Effect of PT on states; Proof of CPT theorem in perturbation theory; Renormalization of spinor theories; Propagator",
+      "page": 301
+    },
+    {
+      "number": "27",
+      "title": "January 13: 1PI part of propagator; Spectral representation for propagator;(p) to O(g2) in meson-nucleon theory; Coupling constant renormalization; …",
+      "page": 312
+    },
+    {
+      "number": "28",
+      "title": "January 15: Regularization; Regulator fields; Dim'l regularization; Minimal subtraction; BPHZ renormalizability; Renormalization and symmetry; …",
+      "page": 322
+    }
+  ]
+}

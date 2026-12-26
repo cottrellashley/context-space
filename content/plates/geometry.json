@@ -1,0 +1,25 @@
+{
+  "name": "Geometry and topology",
+  "field": "mathematics",
+  "under": "icosahedron",
+  "at": "geometry",
+  "modules": [
+    { "name": "topology", "holds": "continuity, homotopy, homology", "map": "geometry--top" },
+    { "name": "manifolds", "holds": "charts, tangent spaces, differential forms", "map": "geometry--man" },
+    { "name": "Lie groups", "holds": "Lie algebras, the exponential map", "map": "geometry--sym" },
+    {
+      "name": "fibre bundles",
+      "holds": "connections, curvature, characteristic classes",
+      "map": "geometry--bun"
+    }
+  ],
+  "needs": {
+    "algebra": "groups, for symmetries and for holes",
+    "analysis": "limits and derivatives on a curved space"
+  },
+  "deeper": {
+    "fieldtheory": "gauge fields, where bundles meet physics"
+  },
+  "books": "following Nakahara and Schuller",
+  "shelf": [{ "source": "hatcher" }, { "source": "schuller" }, { "source": "rea" }]
+}

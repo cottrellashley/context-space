@@ -1,0 +1,21 @@
+{
+  "name": "Public economics",
+  "field": "economics",
+  "under": "ship",
+  "at": "economics",
+  "modules": [
+    { "name": "when markets fail", "holds": "public goods, spillovers" },
+    { "name": "taxes and benefits", "holds": "who pays, who gains" },
+    { "name": "work, health and school" },
+    { "name": "the environment", "holds": "carbon prices, commons" }
+  ],
+  "needs": {
+    "micro": "what a market gets right"
+  },
+  "deeper": {
+    "ethics": "what counts as fair",
+    "politics": "who decides"
+  },
+  "books": "Gruber",
+  "shelf": [{ "source": "core" }, { "source": "wargo" }]
+}

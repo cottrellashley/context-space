@@ -1,0 +1,20 @@
+{
+  "name": "Analytical chemistry",
+  "field": "chemistry",
+  "under": "molecule",
+  "at": "molecules",
+  "modules": [
+    { "name": "separating", "holds": "chromatography, electrophoresis" },
+    { "name": "weighing", "holds": "mass spectrometry" },
+    { "name": "spectra", "holds": "infrared, nuclear magnetic resonance" },
+    { "name": "crystals", "holds": "X-ray and electron diffraction" }
+  ],
+  "needs": {
+    "physchem": "how a molecule takes in light"
+  },
+  "deeper": {
+    "waves": "diffraction, which finds the atoms"
+  },
+  "books": "Harris; Williams and Fleming",
+  "shelf": [{ "source": "harvey" }]
+}

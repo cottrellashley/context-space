@@ -1,0 +1,19 @@
+{
+  "name": "Anthropology",
+  "field": "society",
+  "under": "crowd",
+  "at": "society",
+  "modules": [
+    { "name": "fieldwork", "holds": "living among others, writing it down" },
+    { "name": "kinship", "holds": "families, marriage" },
+    { "name": "exchange", "holds": "gifts, debt, markets" },
+    { "name": "ritual", "holds": "myth, magic, taboo" }
+  ],
+  "needs": {},
+  "deeper": {
+    "evolution": "the one species they all belong to",
+    "langchange": "peoples, traced by their words"
+  },
+  "books": "Eriksen",
+  "shelf": [{ "source": "perspectives" }, { "source": "m21a" }]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Number theory",
+  "field": "mathematics",
+  "under": "primes",
+  "at": "numbers",
+  "modules": [
+    { "name": "primes and remainders", "holds": "congruences, Euler’s theorem, quadratic reciprocity" },
+    { "name": "algebraic numbers", "holds": "number fields, ideals, unique factorization" },
+    { "name": "primes in the large", "holds": "the zeta function, the prime number theorem" },
+    { "name": "elliptic curves", "holds": "rational points, modular forms, Fermat’s last theorem" }
+  ],
+  "needs": {
+    "algebra": "rings, fields and remainders"
+  },
+  "deeper": {
+    "analysis": "counting primes with a complex function",
+    "logic": "truths about numbers that escape proof"
+  },
+  "books": "Hardy and Wright; Ireland and Rosen",
+  "shelf": [{ "source": "stein" }, { "source": "shoup" }, { "source": "milne_ec" }]
+}

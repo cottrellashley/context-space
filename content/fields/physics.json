@@ -1,0 +1,79 @@
+{
+  "name": "Physics",
+  "world": "matter",
+  "say": "What there is, and its laws.",
+  "door": ["its laws", "laws"],
+  "scale": "from a particle to the whole sky",
+  "complexity": "the simplest things there are",
+  "time": "since the Big Bang",
+  "since": 9,
+  "hero": "atom",
+  "figures": [
+    {
+      "draw": "particle",
+      "mark": "particle",
+      "height": [46, 74],
+      "column": 0,
+      "row": 2,
+      "up": 0,
+      "order": ["fieldtheory", "gravity"]
+    },
+    {
+      "draw": "atom",
+      "mark": "atom",
+      "height": [48, 80],
+      "column": 0,
+      "row": 1,
+      "up": 0.22,
+      "order": ["quantum", "atoms"]
+    },
+    {
+      "draw": "stone",
+      "mark": "hand",
+      "height": [38, 62],
+      "column": 0,
+      "row": 0,
+      "up": 0.62,
+      "order": ["condensed", "materials"]
+    },
+    {
+      "draw": "pendulum",
+      "mark": "person",
+      "height": [58, 104],
+      "column": 1,
+      "row": 0,
+      "up": 1,
+      "order": ["mechanics", "waves", "em", "statmech", "fluids", "instruments"]
+    },
+    {
+      "draw": "galaxy",
+      "mark": "galaxy",
+      "height": [46, 78],
+      "column": 1,
+      "row": 1,
+      "up": 0.12,
+      "order": ["relativity", "stars", "cosmology"]
+    }
+  ],
+  "order": [
+    "mechanics",
+    "waves",
+    "em",
+    "relativity",
+    "quantum",
+    "statmech",
+    "fluids",
+    "atoms",
+    "condensed",
+    "materials",
+    "instruments",
+    "stars",
+    "cosmology",
+    "fieldtheory",
+    "gravity"
+  ],
+  "cut": "by the laws",
+  "why": "The one you know. Most of these begin where two earlier runs meet, as field theory does. Materials science is here because it starts from crystals and bands.",
+  "link": { "name": "Materials science at Cambridge", "url": "https://www.natsci.tripos.cam.ac.uk/node/173" },
+  "start": ["feynman", "tong_all", "zwiebach"]
+}

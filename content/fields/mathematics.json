@@ -1,0 +1,54 @@
+{
+  "name": "Mathematics",
+  "world": "maths",
+  "say": "Matter obeys a small part of it.",
+  "scale": "ideas have no size",
+  "complexity": "each idea built on others",
+  "time": "for 5,000 years",
+  "since": 0.97,
+  "hero": "icosahedron",
+  "figures": [
+    {
+      "draw": "primes",
+      "height": [62, 104],
+      "column": 0,
+      "row": 1,
+      "up": 0.1,
+      "order": ["algebra", "numbers", "combinatorics"]
+    },
+    { "draw": "icosahedron", "height": [72, 124], "column": 0, "row": 0, "up": 0.9, "order": ["geometry"] },
+    {
+      "draw": "attractor",
+      "height": [70, 116],
+      "column": 1,
+      "row": 0,
+      "up": 0.6,
+      "order": ["diffeq", "analysis", "calculus", "optimization"]
+    },
+    {
+      "draw": "dice",
+      "height": [62, 104],
+      "column": 1,
+      "row": 1,
+      "up": 0.2,
+      "order": ["information", "games", "statistics", "probability"]
+    }
+  ],
+  "order": [
+    "calculus",
+    "algebra",
+    "analysis",
+    "numbers",
+    "combinatorics",
+    "diffeq",
+    "geometry",
+    "probability",
+    "statistics",
+    "optimization",
+    "games",
+    "information"
+  ],
+  "cut": "by structure",
+  "why": "The strands a mathematics degree runs side by side. Calculus is where everyone starts, and set theory gives the rest their language.",
+  "start": ["axler", "hatcher", "stat110"]
+}

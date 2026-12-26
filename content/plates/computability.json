@@ -1,0 +1,20 @@
+{
+  "name": "Computability",
+  "field": "logic",
+  "under": "quantifiers",
+  "world": "maths",
+  "at": "logic",
+  "modules": [
+    { "name": "machines", "holds": "Turing machines, recursive functions, the lambda calculus" },
+    { "name": "limits", "holds": "the halting problem, undecidable problems, reductions" },
+    { "name": "languages", "holds": "finite automata, grammars, the Chomsky hierarchy" }
+  ],
+  "needs": {
+    "logic": "rules so exact a machine can follow"
+  },
+  "deeper": {
+    "sets": "why most functions have no program"
+  },
+  "books": "Sipser; Boolos, Burgess and Jeffrey",
+  "shelf": [{ "source": "slc" }, { "source": "sipser" }]
+}

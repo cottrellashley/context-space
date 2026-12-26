@@ -1,0 +1,35 @@
+{
+  "name": "The effective action",
+  "say": "Add a source J: log Z(J) sums the connected diagrams, and its Legendre transform Γ(φ) sums the one-particle-irreducible ones.",
+  "part": "pert",
+  "needs": ["diagrams"],
+  "keywords": "generating functional, source, connected correlators, W[J], Legendre transform, 1PI, quantum effective action, vertex functions, effective potential, one loop, functional determinant, convexity, Maxwell construction, Coleman–Weinberg",
+  "place": { "at": [478, 314], "lines": ["The effective", "action"], "side": "above" },
+  "books": [{ "book": "nakahara", "chapter": 1 }],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§2.4.3 The 1PI effective action (ch. QFT in zero dimensions)",
+      "page": 40,
+      "why": "Γ as the Legendre transform of W = log Z, and connected graphs as trees of 1PI blobs, all in 0 dimensions."
+    },
+    {
+      "text": "osborn",
+      "where": "§2.2.3 One Particle Irreducible Graphs",
+      "page": 36,
+      "why": "The generating functional Γ for 1PI graphs and its Legendre relation to W[J]."
+    },
+    {
+      "text": "etingof",
+      "where": "§3.14 1-particle irreducible diagrams and the Legendre transform",
+      "page": 71,
+      "why": "Proof that the Legendre transform of the connected generating function sums the 1PI diagrams."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 21 The Quantum Action",
+      "page": 139,
+      "why": "The quantum (1PI) effective action, whose tree diagrams reproduce the full amplitudes."
+    }
+  ]
+}

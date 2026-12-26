@@ -1,0 +1,28 @@
+{
+  "name": "Differential forms",
+  "say": "Differential forms are the antisymmetric tensors, the things that can be integrated. They carry a product ∧ and a derivative d with d² = 0, and neither needs a metric.",
+  "part": "man",
+  "needs": ["tensor-fields"],
+  "keywords": "differential form, p-form, wedge product, exterior algebra, Grassmann algebra, exterior derivative, d squared is zero, closed, exact, pull-back, interior product, Cartan formula, volume form, orientation, gradient curl divergence",
+  "place": { "at": [478, 252], "lines": ["Differential", "forms"], "nudge": [0, 5] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 5,
+      "why": "§5.4 defines forms, the wedge product, the exterior derivative, the interior product and their relation to the Lie derivative."
+    },
+    {
+      "book": "schuller",
+      "chapter": 12,
+      "why": "The Grassmann algebra of forms, the pull-back, and the exterior derivative with its defining properties."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 12 Grassmann algebra and de Rham cohomology",
+      "page": 104,
+      "why": "The written notes of Lecture 12."
+    }
+  ]
+}

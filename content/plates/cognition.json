@@ -1,0 +1,22 @@
+{
+  "name": "Cognitive psychology",
+  "field": "psychology",
+  "under": "brain",
+  "at": "cognition",
+  "modules": [
+    { "name": "attention", "holds": "filters, limits, search" },
+    { "name": "memory", "holds": "working, lasting, forgetting" },
+    { "name": "thinking", "holds": "reasoning, problems, expertise" },
+    { "name": "judgement", "holds": "heuristics and biases" }
+  ],
+  "needs": {
+    "statistics": "an effect, told from chance"
+  },
+  "deeper": {
+    "information": "how many bits a mind can hold",
+    "computability": "the mind, treated as a program",
+    "neuro": "where in the brain it happens"
+  },
+  "books": "Eysenck and Keane",
+  "shelf": [{ "source": "bloom" }, { "source": "gabrieli" }, { "source": "m965" }, { "source": "miller" }]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Electronics",
+  "field": "computing",
+  "under": "chip",
+  "at": "computers",
+  "modules": [
+    { "name": "circuits", "holds": "resistors, capacitors, filters" },
+    { "name": "amplifiers", "holds": "transistors at work, feedback" },
+    { "name": "signals", "holds": "sampling, Fourier, noise" },
+    { "name": "digital logic", "holds": "gates, flip-flops, counters" }
+  ],
+  "needs": {
+    "em": "currents, voltages and fields"
+  },
+  "deeper": {
+    "logic": "and, or and not, built out of switches"
+  },
+  "books": "Horowitz and Hill",
+  "shelf": [{ "source": "m6002" }, { "source": "signals" }]
+}

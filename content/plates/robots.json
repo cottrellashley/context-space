@@ -1,0 +1,22 @@
+{
+  "name": "Robotics",
+  "field": "computing",
+  "under": "phone",
+  "at": "computers",
+  "modules": [
+    { "name": "bodies", "holds": "joints, grasping, walking" },
+    { "name": "seeing", "holds": "cameras, mapping, finding itself on the map" },
+    { "name": "acting", "holds": "feedback, planning a path" },
+    { "name": "learning to move", "holds": "imitation, trial and error" }
+  ],
+  "needs": {
+    "mechanics": "how a jointed body moves",
+    "optimization": "feedback, and a planned path"
+  },
+  "deeper": {
+    "learning": "skills no one can write down",
+    "perception": "how animals solve the same problem"
+  },
+  "books": "Lynch and Park; Thrun and others",
+  "shelf": [{ "source": "tedrake" }, { "source": "lynch" }]
+}

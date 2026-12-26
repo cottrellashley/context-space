@@ -1,0 +1,23 @@
+[
+  { "field": "chemistry", "ages": ["stars", "today"], "tall": [82, 313], "wide": [205, 368] },
+  { "field": "life", "ages": ["cells", "today"], "tall": [159, 318], "wide": [402, 372] },
+  { "field": "earth", "ages": ["earth", "today"], "tall": [284, 300], "wide": [732, 326] },
+  { "field": "psychology", "ages": ["people", "today"], "tall": [174, 206], "wide": [470, 252] },
+  { "field": "society", "ages": ["cities", "today"], "tall": [281, 181], "wide": [724, 216] },
+  { "field": "language", "ages": ["cities", "today"], "tall": [178, 127], "wide": [470, 163] },
+  { "field": "computing", "ages": ["today", "today"], "tall": [198, 35], "wide": [496, 48], "begins": true },
+  { "field": "arts", "ages": ["cities", "today"], "tall": [239, 65], "wide": [568, 72], "begins": true },
+  { "field": "arts", "ages": ["people", "people"], "tall": [216, 67], "wide": [522, 64], "begins": true },
+  { "field": "economics", "ages": ["cities", "today"], "tall": [273, 129], "wide": [640, 158] },
+  { "field": "history", "ages": ["cities", "today"], "tall": [256, 231], "wide": [650, 256] },
+  {
+    "field": "history",
+    "ages": ["people", "people"],
+    "tall": [199, 126],
+    "wide": [494, 140],
+    "begins": true
+  },
+  { "field": "mathematics", "ages": ["cities", "today"], "tall": [72, 89], "wide": [90, 134] },
+  { "field": "logic", "ages": ["today", "today"], "tall": [31, 137], "wide": [194, 134] },
+  { "field": "philosophy", "ages": ["people", "today"], "tall": [95, 137], "wide": [290, 134] }
+]

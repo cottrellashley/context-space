@@ -1,0 +1,39 @@
+{
+  "name": "Tunnelling & instantons",
+  "say": "Tunnelling through a barrier is a classical path in imaginary time; it splits the levels of a double well by an amount like exp(−S₀/ħ).",
+  "part": "hist",
+  "needs": ["euclid"],
+  "keywords": "instanton, kink, double well, tunnelling, tunnel splitting, inverted potential, dilute instanton gas, zero mode, collective coordinate, fluctuation determinant, Poschl-Teller, Bogomolny bound, gradient flow, Morse theory, topological charge, theta vacua, Chern class, BPST instanton, self-dual, large-order behaviour, Borel summability, resurgence, WKB",
+  "place": { "at": [280, 572], "lines": ["Tunnelling &", "instantons"] },
+  "books": [
+    { "book": "nakahara", "chapter": 1 },
+    { "book": "nakahara", "chapter": 10 },
+    { "book": "nakahara", "chapter": 11 }
+  ],
+  "reading": [
+    {
+      "text": "mackenzie",
+      "where": "§9.3 Instantons in the Double Well Potential",
+      "page": 47,
+      "why": "The instanton in the inverted double well, then the sum over instanton–anti-instanton chains that gives the tunnelling splitting."
+    },
+    {
+      "text": "tong-gauge",
+      "where": "§2.3.2 Tunnelling: Another Quantum Mechanics Analogy",
+      "page": 67,
+      "why": "Double-well tunnelling and the dilute-gas sum, set up as the warm-up for Yang–Mills instantons."
+    },
+    {
+      "text": "vandoren",
+      "where": "§10 Instantons as most probable tunnelling paths",
+      "page": 66,
+      "why": "Euclidean instantons as the maximal tunnelling amplitude between vacua of different winding number."
+    },
+    {
+      "text": "marino",
+      "where": "§3.1 Trans-series in Quantum Mechanics",
+      "page": 29,
+      "why": "Instanton sectors as terms of a trans-series and their tie to the divergence of perturbation theory."
+    }
+  ]
+}

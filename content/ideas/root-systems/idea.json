@@ -1,0 +1,39 @@
+{
+  "name": "Roots and Dynkin diagrams",
+  "say": "A simple Lie algebra is determined by a few vectors, its simple roots. Their angles and lengths fit in a Dynkin diagram, and the possible diagrams form a short list.",
+  "part": "sym",
+  "needs": ["lie-groups"],
+  "keywords": "Killing form, semisimple, simple Lie algebra, Cartan subalgebra, root, root system, simple root, Weyl group, Cartan matrix, Dynkin diagram, classification, A_n, B_n, C_n, D_n, E_8, G_2, F_4, rank",
+  "place": { "at": [780, 670], "lines": ["Roots & Dynkin", "diagrams"] },
+  "plan": [
+    "The Killing form and Cartan's criterion; Cartan subalgebras and the decomposition of the algebra into root spaces.",
+    "Root systems and their rigidity: only four angles and three length ratios can occur between two roots.",
+    "Simple roots, the Cartan matrix and Dynkin diagrams, and the classification into four families and five exceptions."
+  ],
+  "books": [
+    {
+      "book": "schuller",
+      "chapter": 14,
+      "why": "The Killing form, Cartan subalgebras, roots and the classification of complex simple Lie algebras by Dynkin diagrams."
+    },
+    {
+      "book": "schuller",
+      "chapter": 16,
+      "why": "Reading a Dynkin diagram off an algebra, with sl(2,ℂ), and rebuilding the algebra from the diagram."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 14 Classification of Lie algebras and Dynkin diagrams",
+      "page": 124,
+      "why": "The written notes of Lecture 14."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 16 Dynkin diagrams from Lie algebras, and vice versa",
+      "page": 146,
+      "why": "The written notes of Lecture 16."
+    }
+  ]
+}

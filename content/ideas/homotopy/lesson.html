@@ -1,0 +1,121 @@
+<section>
+<h2>Loops that cannot be undone</h2>
+<p>Wind a loop of string round a pole and no amount of sliding it about will free it, short of cutting. Wind it twice and it is trapped in a different way, and the two cannot be turned into one another either. Counting the ways a loop can be caught in a space gives an algebraic object, a group, attached to the space, and it is unchanged by any continuous deformation of the space. Such groups are how topology becomes computable, and they are what physicists use to classify the things that cannot be removed by smooth changes of a field: vortices, monopoles, instantons.</p>
+<figure class="sim" data-sim="winding" data-opts='{"mode":"field","w":2}'>
+<figcaption>A map from the circle to the plane with the origin removed, shown two ways: as a field of arrows on the circle, and as the closed curve the arrows trace out. Drag the handles to deform it. The number of times the curve winds round the origin does not change under any deformation that avoids the origin, and it jumps by one whenever the curve is pulled across it. Maps with different winding numbers lie in different homotopy classes, and the classes are labelled exactly by the integers.</figcaption>
+</figure>
+<p>This page follows Nakahara's Chapter 4. Schuller treats the fundamental group briefly among the invariants of his Lecture 5. It needs <a href="#invariants">Topological invariants</a> for homeomorphism and connectedness.</p>
+</section>
+
+<section>
+<h2>The fundamental group</h2>
+<p>A <em>path</em> in a topological space $X$ is a continuous map $\alpha:[0,1]\to X$, and a <em>loop</em> based at $x_0$ is a path with $\alpha(0)=\alpha(1)=x_0$. Two loops are <em>homotopic</em>, $\alpha\simeq\beta$, if one can be deformed into the other through loops based at $x_0$: there is a continuous $F:[0,1]\times[0,1]\to X$ with $F(s,0)=\alpha(s)$, $F(s,1)=\beta(s)$ and $F(0,t)=F(1,t)=x_0$.</p>
+<p>Loops can be multiplied by running one after the other, $\alpha*\beta$, and reversed, $\alpha^{-1}(s)=\alpha(1-s)$. On loops themselves these operations are not associative and have no inverses. On homotopy classes they are and do.</p>
+<p><strong>Theorem</strong> (Nakahara §4.1). The homotopy classes of loops based at $x_0$ form a group $\pi_1(X,x_0)$ under $[\alpha][\beta]=[\alpha*\beta]$, with the constant loop as identity and $[\alpha]^{-1}=[\alpha^{-1}]$. It is the <em>fundamental group</em> of $X$.</p>
+<p>If $X$ is path-connected, the groups at different base points are isomorphic, by conjugating with a path between them, and one writes $\pi_1(X)$. A continuous map $f:X\to Y$ sends loops to loops and induces a homomorphism $f_*:\pi_1(X)\to\pi_1(Y)$, and homotopy-equivalent spaces have isomorphic fundamental groups. A path-connected space with trivial $\pi_1$ is <em>simply connected</em>.</p>
+<table>
+<thead><tr><th>Space</th><th>$\pi_1$</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>$\R^n$, a ball</td><td>trivial</td><td>shrink every loop along straight lines</td></tr>
+<tr><td>circle $S^1$; punctured plane</td><td>$\Z$</td><td>winding number</td></tr>
+<tr><td>sphere $S^n$, $n\ge2$</td><td>trivial</td><td>a loop misses a point, and the rest is $\R^n$</td></tr>
+<tr><td>torus $T^2$</td><td>$\Z\times\Z$</td><td>product of two circles</td></tr>
+<tr><td>projective space $\RP^n$, $n\ge2$</td><td>$\Z_2$</td><td>a path joining antipodal points closes up</td></tr>
+<tr><td>$SU(2)=S^3$</td><td>trivial</td><td>a three-sphere</td></tr>
+<tr><td>$SO(3)=\RP^3$</td><td>$\Z_2$</td><td>a rotation by $2\pi$ is a loop that is not contractible; by $4\pi$ it is</td></tr>
+<tr><td>figure of eight; plane minus two points</td><td>free group on two generators</td><td>non-Abelian: the order of windings matters</td></tr>
+</tbody>
+</table>
+<details class="derivation"><summary>Derivation: $\pi_1(S^1)=\Z$, by lifting</summary>
+<p>Let $p:\R\to S^1$, $p(t)=\ee^{2\pi\ii t}$, which wraps the line round the circle. Every loop $\alpha$ in $S^1$ based at $1$ has a unique continuous <em>lift</em> $\tilde\alpha:[0,1]\to\R$ with $\tilde\alpha(0)=0$ and $p\circ\tilde\alpha=\alpha$: follow the angle continuously. Since $\alpha(1)=1$, the end point $\tilde\alpha(1)$ is an integer $n$, the winding number of $\alpha$.</p>
+<p>Homotopies lift as well, and during a homotopy of loops the end point of the lift moves continuously through integers, so it stays put. Hence the winding number depends only on the class $[\alpha]$. Conversely, two loops with the same winding number have lifts with the same end points in $\R$, and the straight-line homotopy $(1-u)\tilde\alpha+u\tilde\beta$ between the lifts projects to a homotopy between the loops. Finally the lift of $\alpha*\beta$ is the lift of $\alpha$ followed by the lift of $\beta$ shifted by $n_\alpha$, so winding numbers add. The map $[\alpha]\mapsto n$ is an isomorphism $\pi_1(S^1)\to\Z$.</p>
+</details>
+</section>
+
+<section>
+<h2>Covering spaces</h2>
+<p>The proof above used a second space lying over the circle. In general a <em>covering</em> $p:\tilde X\to X$ is a fibre bundle with discrete fibre: each point of $X$ has a neighbourhood whose preimage is a stack of disjoint copies of it. Paths and homotopies lift uniquely once a starting point is chosen, which is what makes coverings a tool for computing $\pi_1$.</p>
+<p><strong>Theorem.</strong> A reasonable connected space $X$, in particular any connected manifold, has a simply connected covering $\tilde X$, unique up to isomorphism, the <em>universal cover</em>. It is a principal bundle over $X$ whose structure group is the discrete group $\pi_1(X)$, and $X=\tilde X/\pi_1(X)$.</p>
+<p>The line covers the circle with group $\Z$; the sphere $S^n$ covers $\RP^n$ with group $\Z_2$; and $SU(2)$ covers $SO(3)$ with group $\Z_2$, which is the origin of spin, taken up in <a href="#covering-groups">Covering groups and spin</a>. Parallel transport gives a second link to geometry: for a flat connection, holonomy depends only on the homotopy class of the loop, so it defines a homomorphism $\pi_1(M)\to G$.</p>
+</section>
+
+<section>
+<h2>Higher homotopy groups</h2>
+<p>Loops are maps of a circle. Replacing the circle by a sphere of any dimension gives a family of groups.</p>
+<p><strong>Definition</strong> (Nakahara §4.5). The $n$-th <em>homotopy group</em> $\pi_n(X,x_0)$ is the set of homotopy classes of maps $S^n\to X$ sending a base point to $x_0$, with the product obtained by pinching the sphere into two. For $n\ge2$ it is Abelian.</p>
+<table>
+<thead><tr><th></th><th>$\pi_1$</th><th>$\pi_2$</th><th>$\pi_3$</th><th>$\pi_4$</th></tr></thead>
+<tbody>
+<tr><td>$S^1=U(1)$</td><td>$\Z$</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>$S^2$</td><td>0</td><td>$\Z$</td><td>$\Z$</td><td>$\Z_2$</td></tr>
+<tr><td>$S^3=SU(2)$</td><td>0</td><td>0</td><td>$\Z$</td><td>$\Z_2$</td></tr>
+<tr><td>$SO(3)$</td><td>$\Z_2$</td><td>0</td><td>$\Z$</td><td>$\Z_2$</td></tr>
+<tr><td>$SU(3)$</td><td>0</td><td>0</td><td>$\Z$</td><td>0</td></tr>
+</tbody>
+</table>
+<p>Three patterns are worth remembering. $\pi_n(S^n)=\Z$, the class of a map being its <em>degree</em>, the number of times it wraps the sphere over itself, and $\pi_k(S^n)=0$ for $k&lt;n$. For every compact Lie group $\pi_2(G)=0$, and for every compact simple one $\pi_3(G)=\Z$. And, unlike homology, homotopy groups do not stop at the dimension of the space: $\pi_3(S^2)=\Z$, generated by the Hopf map $S^3\to S^2$.</p>
+<p>The last fact is one line once fibre bundles are available. A bundle $F\to E\to B$ gives a long exact sequence
+$$\cdots\to\pi_n(F)\to\pi_n(E)\to\pi_n(B)\to\pi_{n-1}(F)\to\cdots.$$
+For the Hopf bundle $S^1\to S^3\to S^2$, the vanishing of $\pi_n(S^1)$ for $n\ge2$ gives $\pi_3(S^2)\cong\pi_3(S^3)=\Z$, and the end of the sequence gives $\pi_2(S^2)\cong\pi_1(S^1)=\Z$. For a group over a coset space, $H\to G\to G/H$ with $G$ simply connected, it gives $\pi_2(G/H)\cong\pi_1(H)$, the formula that counts magnetic monopoles in a theory where $G$ is broken to $H$.</p>
+</section>
+
+<section>
+<h2>Defects and textures</h2>
+<p>An ordered medium, a magnet, a superfluid, a liquid crystal, is described by an order parameter taking values in a space $M=G/H$, where $G$ is the symmetry of the disordered phase and $H$ what is left of it (Nakahara §4.8 to §4.10). A <em>defect</em> is a place where the order parameter is undefined. Surround it by a sphere of the right dimension, a circle round a line in three dimensions, a two-sphere round a point: the order parameter restricted to that sphere is a map into $M$, and if its homotopy class is non-trivial no smooth rearrangement can remove the defect.</p>
+<table>
+<thead><tr><th>Medium</th><th>$M$</th><th>Line defects, $\pi_1(M)$</th><th>Point defects, $\pi_2(M)$</th></tr></thead>
+<tbody>
+<tr><td>superfluid helium-4</td><td>$S^1$</td><td>$\Z$: quantised vortices</td><td>none</td></tr>
+<tr><td>Heisenberg ferromagnet</td><td>$S^2$</td><td>none</td><td>$\Z$: hedgehogs</td></tr>
+<tr><td>nematic liquid crystal</td><td>$\RP^2$</td><td>$\Z_2$: disclinations that annihilate in pairs</td><td>$\Z$</td></tr>
+</tbody>
+</table>
+<p>The same reasoning classifies solitons in field theory. Gauge transformations on the sphere at infinity of Euclidean four-space are maps $S^3\to G$, classified by $\pi_3(G)=\Z$: this integer is the <a href="#instantons">instanton</a> number, and it is the winding number that labels the sectors of the <a href="#topology">θ-vacuum</a>.</p>
+</section>
+
+<aside class="lens">
+<p>Dirac's belt trick demonstrates $\pi_1(SO(3))=\Z_2$ with a belt and a book. Turn the book through $360°$ and the belt is twisted in a way that cannot be undone without turning the book back. Turn it through $720°$ and the twist can be removed by passing the belt round the book, which never rotates. A rotation by $2\pi$ is a non-contractible loop in the rotation group and its square is contractible. Quantum mechanics permits wave functions that change sign round such a loop, and those are the particles of half-integer spin.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Homotopy groups are hard to compute; the groups of spheres are not known in general. The more tractable invariants that count holes by cycles and boundaries are in <a href="#homology">Homology</a>, and their analytic counterpart in <a href="#de-rham">de Rham cohomology</a>. The classification of bundles over spheres by $\pi_{n-1}(G)$ was used in <a href="#fibre-bundles">Fibre bundles</a>, and the integers found here reappear as integrals of curvature in <a href="#characteristic-classes">Characteristic classes</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="3" data-tol="0" data-tol-mode="abs">
+    <p class="stem">What is the winding number of the loop $\theta\mapsto\ee^{3\ii\theta}$, $0\le\theta\le2\pi$, in the circle?</p>
+    <div class="why"><p>Its lift to the line is $t\mapsto3t$ in units of full turns, ending at 3. It is three times the generator of $\pi_1(S^1)=\Z$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which of these spaces is simply connected?</p>
+    <ul>
+      <li data-correct>The sphere $S^2$. <span class="why">Any loop can be moved off some point, and the sphere minus a point is a plane, where every loop shrinks.</span></li>
+      <li>The torus. <span class="why">$\pi_1=\Z\times\Z$.</span></li>
+      <li>The rotation group $SO(3)$. <span class="why">$\pi_1=\Z_2$; its simply connected cover is $SU(2)$.</span></li>
+      <li>The plane with the origin removed. <span class="why">$\pi_1=\Z$, the winding number of the figure.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="2" data-tol="0" data-tol-mode="abs">
+    <p class="stem">How many elements does the fundamental group of the rotation group $SO(3)$ have?</p>
+    <div class="why"><p>Two: $\pi_1(SO(3))=\Z_2$. The non-trivial element is the class of a rotation through $2\pi$ about any axis, and composing it with itself gives a contractible loop.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Use the long exact sequence of the bundle $U(1)\to SU(2)\to SU(2)/U(1)=S^2$ to find $\pi_2(S^2)$ from the homotopy groups of $SU(2)$ and $U(1)$.</p>
+    <div class="hint"><p>Write the piece $\pi_2(SU(2))\to\pi_2(S^2)\to\pi_1(U(1))\to\pi_1(SU(2))$ and insert the known groups.</p></div>
+    <div class="answer"><p>$\pi_2(SU(2))=0$ and $\pi_1(SU(2))=0$ because $SU(2)=S^3$, and $\pi_1(U(1))=\Z$. The sequence reads $0\to\pi_2(S^2)\to\Z\to0$, and exactness makes the middle map an isomorphism: $\pi_2(S^2)=\Z$. Physically: when $SU(2)$ is broken to $U(1)$ the vacuum manifold is $S^2$, and its point defects, the 't Hooft–Polyakov monopoles, are labelled by an integer which is the winding of the unbroken $U(1)$, the magnetic charge.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">A superfluid has stable vortex lines and a Heisenberg ferromagnet does not. Explain the difference from the order parameter spaces.</p>
+    <div class="answer"><p>A line defect is detected by the order parameter on a circle surrounding it, a loop in the order parameter space $M$. For the superfluid $M=S^1$, the phase of the condensate, and loops are classified by $\pi_1(S^1)=\Z$: a vortex with non-zero winding cannot be removed, and its circulation is quantised. For the ferromagnet $M=S^2$, the direction of magnetisation, and $\pi_1(S^2)=0$: any configuration of spins on the surrounding circle can be continuously combed to a constant by tilting the spins out of the plane, so a line singularity can relax away. The ferromagnet has point defects instead, because $\pi_2(S^2)=\Z$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which statement about higher homotopy groups is true?</p>
+    <ul>
+      <li data-correct>$\pi_3(S^2)=\Z$, generated by the Hopf map. <span class="why">Homotopy groups can be non-trivial above the dimension of the space. The exact sequence of the Hopf bundle gives $\pi_3(S^2)\cong\pi_3(S^3)$.</span></li>
+      <li>$\pi_n(X)=0$ whenever $n$ exceeds the dimension of $X$. <span class="why">True for homology, false for homotopy; $\pi_3(S^2)$ is the first counter-example.</span></li>
+      <li>$\pi_2(G)=\Z$ for every compact Lie group. <span class="why">$\pi_2(G)=0$ for every compact Lie group. It is $\pi_3$ that is $\Z$ for the simple ones.</span></li>
+      <li>$\pi_2$ is non-Abelian in general. <span class="why">Only $\pi_1$ can be non-Abelian; the higher groups are always Abelian.</span></li>
+    </ul>
+  </div>
+</div>

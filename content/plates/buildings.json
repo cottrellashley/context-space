@@ -1,0 +1,19 @@
+{
+  "name": "Architecture",
+  "field": "arts",
+  "under": "temple",
+  "at": "poetry",
+  "modules": [
+    { "name": "standing up", "holds": "arches, domes, frames" },
+    { "name": "temples and cathedrals" },
+    { "name": "the modern city", "holds": "steel, glass, concrete" }
+  ],
+  "needs": {},
+  "deeper": {
+    "mechanics": "why an arch stands",
+    "materials": "what stone and steel will bear",
+    "cities": "the streets around it"
+  },
+  "books": "Kostof",
+  "shelf": [{ "source": "m4605" }, { "source": "kleiner" }]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Group actions and orbits",
+  "say": "A group acting on a manifold sorts its points into orbits. When the action is free every orbit is a copy of the group, and the space of orbits is a new manifold.",
+  "part": "sym",
+  "needs": ["lie-groups"],
+  "usedIn": ["gauge-fixing"],
+  "keywords": "group action, left action, right action, orbit, stabiliser, isotropy group, free action, transitive action, homogeneous space, coset space, quotient, fundamental vector field, S^2 = SO(3)/SO(2), orbit-stabiliser theorem, equivariant map",
+  "place": { "at": [576, 470], "lines": ["Group actions", "& orbits"], "nudge": [14, 0] },
+  "plan": [
+    "Left and right actions, orbits and stabilisers, and the orbit–stabiliser theorem that identifies an orbit with a coset space G/H.",
+    "Free, transitive and effective actions; homogeneous spaces such as the spheres, and the fundamental vector fields an action induces.",
+    "Quotients by free and proper actions as manifolds, which is exactly the situation a principal bundle axiomatises."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 5,
+      "why": "§5.7 treats actions of Lie groups on manifolds: orbits, isotropy groups, induced vector fields and the adjoint representation."
+    },
+    {
+      "book": "schuller",
+      "chapter": 19,
+      "why": "Left and right actions, free and transitive actions, orbits and stabilisers, as the preparation for principal bundles."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 19 Principal fibre bundles",
+      "page": 169,
+      "why": "The written notes of Lecture 19."
+    }
+  ]
+}

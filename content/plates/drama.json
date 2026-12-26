@@ -1,0 +1,17 @@
+{
+  "name": "Drama",
+  "field": "arts",
+  "under": "book",
+  "at": "poetry",
+  "modules": [
+    { "name": "tragedy", "holds": "Sophocles, Aristotle on plot" },
+    { "name": "Shakespeare", "holds": "histories, comedies, tragedies" },
+    { "name": "the modern stage", "holds": "Ibsen, Chekhov, Beckett" },
+    { "name": "other stages", "holds": "Noh, kathakali, opera" }
+  ],
+  "needs": {},
+  "deeper": {
+    "ancient": "the city that watched it"
+  },
+  "shelf": [{ "source": "shake" }, { "source": "m21l009" }]
+}

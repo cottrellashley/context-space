@@ -1,0 +1,22 @@
+{
+  "name": "Categories and types",
+  "field": "logic",
+  "under": "braces",
+  "world": "maths",
+  "at": "sets",
+  "modules": [
+    { "name": "categories", "holds": "objects and arrows, functors, natural transformations" },
+    { "name": "universal properties", "holds": "products, limits, adjoints, Yoneda’s lemma" },
+    { "name": "types", "holds": "typed lambda calculus, dependent types, proofs as programs" },
+    { "name": "other foundations", "holds": "toposes, homotopy type theory, univalence" }
+  ],
+  "needs": {
+    "sets": "sets and functions, the first category"
+  },
+  "deeper": {
+    "algebra": "where most of its examples live",
+    "geometry": "the maps it was invented to compare"
+  },
+  "books": "Lawvere and Schanuel; Awodey; Mac Lane",
+  "shelf": [{ "source": "riehl" }, { "source": "hott" }]
+}

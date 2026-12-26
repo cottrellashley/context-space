@@ -1,0 +1,19 @@
+{
+  "name": "The medieval world",
+  "field": "history",
+  "under": "temple",
+  "at": "history",
+  "modules": [
+    { "name": "after Rome", "holds": "Byzantium, the Franks" },
+    { "name": "Islam", "holds": "the caliphates, Baghdad, al-Andalus" },
+    { "name": "the steppe and the Silk Roads", "holds": "Turks, Mongols, trade" },
+    { "name": "Europe", "holds": "lords, towns, plague" }
+  ],
+  "needs": {},
+  "deeper": {
+    "ancient": "what it inherited",
+    "religion": "what people lived by"
+  },
+  "books": "Wickham",
+  "shelf": [{ "source": "freedman" }]
+}

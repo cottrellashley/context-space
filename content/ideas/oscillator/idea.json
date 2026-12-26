@@ -1,0 +1,47 @@
+{
+  "name": "The harmonic oscillator",
+  "say": "The one path integral every source does in full: a classical action, a determinant, and a kernel that holds the whole spectrum.",
+  "part": "hist",
+  "needs": ["paths"],
+  "keywords": "harmonic oscillator, Mehler kernel, fluctuation determinant, Gel'fand-Yaglom, sine modes, Euler product, classical action, Maslov phase, caustic, focal point, partition function, ground state, source, Green function, Feynman propagator, i epsilon, time-ordered product, pairings, thermal correlator, Hermite functions, zeta function",
+  "place": { "at": [118, 394], "lines": ["The harmonic", "oscillator"], "nudge": [-26, 0] },
+  "books": [{ "book": "nakahara", "chapter": 1 }],
+  "reading": [
+    {
+      "text": "srednicki",
+      "where": "Ch. 7 The Path Integral for the Harmonic Oscillator",
+      "page": 63,
+      "why": "The oscillator driven by a source: the ground-state amplitude, the Green function with its iε, and every time-ordered product as a sum over pairings."
+    },
+    {
+      "text": "osborn",
+      "where": "§1.2 Path Integral in One-Particle Quantum Mechanics",
+      "page": 9,
+      "why": "The kernel in full: the classical action, the sine-mode expansion of the fluctuation and Euler’s product for the sine."
+    },
+    {
+      "text": "grosche",
+      "where": "III.2 The Harmonic Oscillator",
+      "page": 36,
+      "why": "Any quadratic Lagrangian: the fluctuation factor from one differential equation, Mehler’s formula for the spectrum, and the phases past each half period."
+    },
+    {
+      "text": "mackenzie",
+      "where": "§2.2 Examples",
+      "page": 8,
+      "why": "The shortest route: split off the classical path, and two ways to do what is left."
+    },
+    {
+      "text": "dunne",
+      "where": "§3 Gel'fand-Yaglom theorem: ordinary differential operators",
+      "page": 4,
+      "why": "A determinant from an initial-value problem, with no eigenvalues computed."
+    },
+    {
+      "text": "etingof",
+      "where": "§6.6 The partition function",
+      "page": 113,
+      "why": "Imaginary time on a circle: the propagator summed over windings, and the partition function it gives."
+    }
+  ]
+}

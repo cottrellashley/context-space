@@ -1,0 +1,40 @@
+{
+  "name": "Where infinities come from",
+  "say": "Loop integrals diverge at short distances, because a quantum field fluctuates without bound at a single point.",
+  "part": "inf",
+  "needs": ["loops"],
+  "keywords": "ultraviolet divergence, UV, infrared divergence, IR, tadpole, bubble, coincident points, propagator singularity, products of distributions, cutoff, heat kernel, Seeley–DeWitt coefficients",
+  "place": {
+    "at": [120, 238],
+    "lines": ["Where infinities", "come from"],
+    "side": "above",
+    "nudge": [-26, 0]
+  },
+  "books": [{ "book": "nakahara", "chapter": 12 }, { "book": "nakahara", "chapter": 7 }],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§5.1 One-loop renormalization of φ⁴ theory (ch. Perturbative Renormalization)",
+      "page": 99,
+      "why": "The tadpole with a momentum cutoff: a quadratic (plus logarithmic) divergence in the mass."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 14 Loop Corrections to the Propagator",
+      "page": 109,
+      "why": "The divergent bubble evaluated step by step: Feynman parameters, Wick rotation, d-dimensional integrals."
+    },
+    {
+      "text": "osborn",
+      "where": "§4.1.2 Appearance of Divergences in Feynman Integrals",
+      "page": 55,
+      "why": "Where loop integrals diverge, and the degree of divergence D = dL − 2I."
+    },
+    {
+      "text": "coleman",
+      "where": "Lecture 17 (November 20): one-loop meson self-energy",
+      "page": 184,
+      "why": "Coleman meets the log-divergent self-energy integral in his toy model and shows what the counterterms must absorb."
+    }
+  ]
+}

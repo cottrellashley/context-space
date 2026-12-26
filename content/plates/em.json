@@ -1,0 +1,20 @@
+{
+  "name": "Electromagnetism",
+  "field": "physics",
+  "under": "pendulum",
+  "at": "sr",
+  "modules": [
+    { "name": "charges and currents", "holds": "fields, potentials, magnets" },
+    { "name": "Maxwell’s equations", "holds": "induction, waves" },
+    { "name": "fields in matter", "holds": "conductors, dielectrics" },
+    { "name": "radiation", "holds": "antennas, moving charges, gauge freedom" }
+  ],
+  "needs": {
+    "waves": "light, as a wave in the field"
+  },
+  "deeper": {
+    "geometry": "the whole theory in two short lines"
+  },
+  "books": "Griffiths; Jackson",
+  "shelf": [{ "source": "feynman", "part": "volume II" }, { "source": "tong_em" }, { "source": "shankar2" }]
+}

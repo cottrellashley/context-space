@@ -1,0 +1,17 @@
+{
+  "name": "Integration and Stokes’ theorem",
+  "say": "The integral of dω over a region equals the integral of ω over its boundary. The fundamental theorem of calculus, Green, Gauss and the classical Stokes theorem are all this one statement.",
+  "part": "man",
+  "needs": ["forms"],
+  "keywords": "integration of forms, orientation, partition of unity, chain, boundary, Stokes theorem, Green theorem, divergence theorem, Gauss, fundamental theorem of calculus, flux, circulation, manifold with boundary",
+  "place": { "at": [576, 190], "lines": ["Stokes’", "theorem"] },
+  "plan": [
+    "Orientation, and the integral of an n-form as the one integral that needs no measure and no metric: the change-of-variables Jacobian is built into the form.",
+    "Chains and their boundaries, and Stokes' theorem with its proof on a cube.",
+    "The classical theorems of vector calculus read off as special cases, and the pairing between forms and chains that de Rham cohomology is built on."
+  ],
+  "books": [
+    { "book": "nakahara", "chapter": 5, "why": "§5.5 defines orientation and the integral of a form." },
+    { "book": "nakahara", "chapter": 6, "why": "§6.1 proves Stokes' theorem on chains." }
+  ]
+}

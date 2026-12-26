@@ -1,0 +1,40 @@
+{
+  "name": "Fibre bundles",
+  "say": "A fibre bundle looks like a product of base and fibre over every small patch. The twisting is recorded in the transition functions that glue the patches together.",
+  "part": "bun",
+  "needs": ["tensor-fields"],
+  "keywords": "fibre bundle, total space, base space, fibre, projection, local trivialisation, transition function, cocycle condition, structure group, section, trivial bundle, Mobius band, cylinder, vector bundle, line bundle, pull-back bundle, bundle map",
+  "place": { "at": [576, 392], "lines": ["Fibre bundles"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 9,
+      "why": "Tangent bundles (§9.1), the definition of a fibre bundle with its transition functions, bundle maps, pull-backs (§9.2), and vector bundles (§9.3)."
+    },
+    {
+      "book": "schuller",
+      "chapter": 6,
+      "why": "Bundles as a map onto a base with fibres, sections, sub-bundles, bundle morphisms and pull-back bundles."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 6 Topological manifolds and manifold bundles",
+      "page": 46,
+      "why": "The written notes of Lecture 6."
+    },
+    {
+      "text": "marsh",
+      "where": "§3.1 Fiber bundles",
+      "page": 7,
+      "why": "Fibre bundles with pictures: base, fibre, local trivialisations and transition functions."
+    },
+    {
+      "text": "marsh",
+      "where": "§4.2 Vector bundles",
+      "page": 15,
+      "why": "Vector bundles and their sections."
+    }
+  ]
+}

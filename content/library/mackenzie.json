@@ -1,0 +1,47 @@
+{
+  "title": "Path Integral Methods and Applications",
+  "by": ["Richard MacKenzie"],
+  "short": "MacKenzie",
+  "year": 2000,
+  "pages": 55,
+  "url": "https://arxiv.org/abs/quant-ph/0004090",
+  "pdf": "https://arxiv.org/pdf/quant-ph/0004090",
+  "arxiv": "quant-ph/0004090",
+  "level": "first",
+  "approach": "path integral (quantum mechanics)",
+  "best": "The best first pass: time slicing, the classical limit, topology (Aharonov–Bohm, statistics), statistical mechanics and double-well instantons.",
+  "contents": [
+    { "number": "1", "title": "Introduction", "page": 2 },
+    { "number": "1.1", "title": "Historical remarks", "page": 2 },
+    { "number": "1.2", "title": "Motivation", "page": 2 },
+    { "number": "1.3", "title": "Outline", "page": 3 },
+    { "number": "2", "title": "Path Integrals in Quantum Mechanics", "page": 5 },
+    { "number": "2.1", "title": "General discussion", "page": 5 },
+    { "number": "2.2", "title": "Examples", "page": 8 },
+    {
+      "number": "3",
+      "title": "The Classical Limit: “Derivation” of the Principle of Least Action",
+      "page": 12
+    },
+    {
+      "number": "4",
+      "title": "Topology and Path Integrals in Quantum Mechanics: Three Applications",
+      "page": 14
+    },
+    { "number": "4.1", "title": "Aharonov-Bohm effect", "page": 14 },
+    { "number": "4.2", "title": "Particle Statistics", "page": 17 },
+    { "number": "4.3", "title": "Magnetic Monopoles and Charge Quantization", "page": 22 },
+    { "number": "5", "title": "Statistical Mechanics via Path Integrals", "page": 25 },
+    { "number": "6", "title": "Perturbation Theory in Quantum Mechanics", "page": 28 },
+    { "number": "7", "title": "Green’s Functions in Quantum Mechanics", "page": 34 },
+    { "number": "8", "title": "Green’s Functions in Quantum Field Theory", "page": 38 },
+    { "number": "8.1", "title": "Free scalar field", "page": 38 },
+    { "number": "8.2", "title": "Interacting scalar field theory", "page": 40 },
+    { "number": "9", "title": "Instantons in Quantum Mechanics", "page": 43 },
+    { "number": "9.1", "title": "General discussion", "page": 43 },
+    { "number": "9.2", "title": "Single Well in the Semiclassical Approximation", "page": 46 },
+    { "number": "9.3", "title": "Instantons in the Double Well Potential", "page": 47 },
+    { "number": "9.4", "title": "Instantons in a Periodic Potential", "page": 52 },
+    { "number": "10", "title": "Summary and Gross Omissions", "page": 54 }
+  ]
+}

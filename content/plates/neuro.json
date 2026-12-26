@@ -1,0 +1,23 @@
+{
+  "name": "Neurobiology",
+  "field": "life",
+  "under": "person",
+  "at": "brains",
+  "modules": [
+    { "name": "neurons", "holds": "channels, the action potential, synapses" },
+    { "name": "sensing and moving", "holds": "retina, reflexes, cortex" },
+    { "name": "learning", "holds": "plasticity, the hippocampus" },
+    { "name": "circuits", "holds": "rhythms, sleep, reward" }
+  ],
+  "needs": {
+    "cells": "channels, signals and synapses",
+    "em": "voltage across a membrane"
+  },
+  "deeper": {
+    "diffeq": "Hodgkin and Huxley’s equations",
+    "information": "how much a spike can say",
+    "learning": "reward signals, worked out for machines"
+  },
+  "books": "Kandel and others; Dayan and Abbott",
+  "shelf": [{ "source": "m901" }, { "source": "neurod" }, { "source": "m940" }, { "source": "kanwisher" }]
+}

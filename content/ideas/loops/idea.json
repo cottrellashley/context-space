@@ -1,0 +1,35 @@
+{
+  "name": "Loops and ħ",
+  "say": "Every propagator carries ħ and every vertex 1/ħ, so a diagram with L loops carries L−1 powers of ħ: loops count quantum fluctuations.",
+  "part": "pert",
+  "needs": ["effective-action", "fields"],
+  "keywords": "loop expansion, semiclassical expansion, stationary phase, counting powers of hbar, tree diagrams, classical field equation, one-loop determinant, two loops, ring diagrams, Euler characteristic, first Betti number, one-loop effective potential",
+  "place": { "at": [576, 322], "lines": ["Loops and ħ"] },
+  "books": [{ "book": "nakahara", "chapter": 1 }, { "book": "nakahara", "chapter": 3 }],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§2.4.1 Connected graphs and a loop expansion (ch. QFT in zero dimensions)",
+      "page": 36,
+      "why": "Euler's formula shows an ℓ-loop graph carries ħ^ℓ, so the ħ expansion is the loop expansion."
+    },
+    {
+      "text": "osborn",
+      "where": "§4.4 Effective Potentials",
+      "page": 77,
+      "why": "The one-loop effective potential from the fluctuation determinant about a constant background (the Coleman–Weinberg computation)."
+    },
+    {
+      "text": "dunne",
+      "where": "§3 Gel'fand–Yaglom theorem: ordinary differential operators",
+      "page": 4,
+      "why": "Computing a one-loop determinant from an initial-value problem, without eigenvalues."
+    },
+    {
+      "text": "etingof",
+      "where": "§3.6 The loop expansion",
+      "page": 60,
+      "why": "Why physicists call the ħ expansion of log Z the loop expansion, stated as a theorem."
+    }
+  ]
+}

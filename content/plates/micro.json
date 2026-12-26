@@ -1,0 +1,21 @@
+{
+  "name": "Microeconomics",
+  "field": "economics",
+  "under": "coins",
+  "at": "economics",
+  "modules": [
+    { "name": "people and firms", "holds": "demand, cost, choice" },
+    { "name": "markets", "holds": "equilibrium, monopoly, welfare" },
+    { "name": "strategy", "holds": "rivals, entry, bargaining" },
+    { "name": "who knows what", "holds": "signals, contracts, insurance" }
+  ],
+  "needs": {
+    "calculus": "the best choice, where a slope is zero"
+  },
+  "deeper": {
+    "games": "when your move depends on mine",
+    "ethics": "what counts as better off"
+  },
+  "books": "Varian; Mas-Colell, Whinston and Green",
+  "shelf": [{ "source": "core" }, { "source": "models" }, { "source": "townsend" }]
+}

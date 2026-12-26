@@ -1,0 +1,48 @@
+{
+  "name": "Psychology",
+  "world": "mind",
+  "say": "What it is to have a mind.",
+  "scale": "from one nerve to a crowd",
+  "complexity": "things that sense and decide",
+  "time": "since the first people",
+  "since": 2,
+  "hero": "brain",
+  "figures": [
+    {
+      "draw": "brain",
+      "mark": "brain",
+      "height": [84, 136],
+      "column": 0,
+      "row": 1,
+      "up": 0.35,
+      "order": ["consciousness", "cognition", "perception", "mathpsych"]
+    },
+    {
+      "draw": "crowd",
+      "mark": "people",
+      "height": [84, 136],
+      "column": 1,
+      "row": 0,
+      "up": 0.75,
+      "order": ["social", "traits", "childhood", "clinical"]
+    }
+  ],
+  "order": [
+    "perception",
+    "cognition",
+    "mathpsych",
+    "traits",
+    "childhood",
+    "social",
+    "clinical",
+    "consciousness"
+  ],
+  "cut": "by question",
+  "why": "The British Psychological Society sets the core of the degree: brains, thinking, growing up, living with others, and how people differ. Mathematical psychology is here too, where chance and matrices meet the mind.",
+  "link": {
+    "name": "Psychology at Queen’s Belfast",
+    "url": "https://www.qub.ac.uk/home/courses/undergraduate/2025/psychology-bsc-c800"
+  },
+  "note": "Above here the subjects stack. From here down most of them start afresh, so more of their lines are dotted: worth having, not needed first.",
+  "start": ["bloom", "gabrieli"]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Metrics and curvature",
+  "say": "A metric measures lengths and angles on a manifold and singles out one way to differentiate vectors. The curvature of that connection is the geometry general relativity is made of.",
+  "part": "man",
+  "needs": ["tensor-fields"],
+  "usedIn": ["theory-space"],
+  "keywords": "Riemannian metric, pseudo-Riemannian, Levi-Civita connection, Christoffel symbols, geodesic, Riemann tensor, Ricci tensor, scalar curvature, torsion, Killing vector, isometry, Hodge star, Laplacian, vielbein, Gauss-Bonnet",
+  "place": { "at": [478, 132], "lines": ["Metrics &", "curvature"], "nudge": [14, 0] },
+  "plan": [
+    "Metrics, and the theorem that exactly one connection on the tangent bundle is compatible with a metric and free of torsion.",
+    "Geodesics and the Riemann tensor, with its symmetries, the Ricci tensor and the scalar curvature.",
+    "Non-coordinate bases, the Hodge star and the Laplacian on forms, which turn Maxwell's equations into dF = 0 and d⋆F = ⋆J."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 7,
+      "why": "Metrics, parallel transport and covariant derivatives (§7.1, §7.2), curvature and torsion (§7.3), the Levi-Civita connection and geodesics (§7.4), holonomy (§7.5), Killing fields (§7.7), Hodge theory (§7.9)."
+    }
+  ]
+}

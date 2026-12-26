@@ -1,0 +1,19 @@
+{
+  "name": "Sociology",
+  "field": "society",
+  "under": "crowd",
+  "at": "society",
+  "modules": [
+    { "name": "class and power", "holds": "inequality, mobility" },
+    { "name": "institutions", "holds": "family, work, school" },
+    { "name": "networks", "holds": "ties, trust, how ideas spread" },
+    { "name": "modern life", "holds": "cities, media, risk" }
+  ],
+  "needs": {},
+  "deeper": {
+    "statistics": "what a survey can show",
+    "combinatorics": "who knows whom, as a graph"
+  },
+  "books": "Giddens and Sutton",
+  "shelf": [{ "source": "szelenyi" }]
+}

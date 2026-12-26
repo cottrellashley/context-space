@@ -1,0 +1,35 @@
+{
+  "name": "Fixed points & universality",
+  "say": "Critical exponents are eigenvalues of the RG at a fixed point, so every system whose flow reaches the same fixed point shares them.",
+  "part": "flow",
+  "needs": ["block-spins", "running"],
+  "keywords": "fixed point, linearized RG, relevant, irrelevant, marginal, critical exponents, scaling relations, universality class, critical surface, Wilson–Fisher, epsilon expansion, mean field, upper critical dimension, O(n) model",
+  "place": { "at": [356, 206], "lines": ["Fixed points &", "universality"], "nudge": [-14, 0] },
+  "books": [{ "book": "nakahara", "chapter": 5 }, { "book": "schuller", "chapter": 18 }],
+  "reading": [
+    {
+      "text": "tong-sft",
+      "where": "§3.5 The Epsilon Expansion",
+      "page": 92,
+      "why": "φ⁴ in d = 4 − ε: the Wilson–Fisher fixed point (§3.5.1) and its critical exponents."
+    },
+    {
+      "text": "skinner",
+      "where": "§5.3.4 The Wilson–Fisher critical point (ch. The Renormalization Group)",
+      "page": 94,
+      "why": "Wilson–Fisher from the local potential approximation, with relevant and irrelevant eigen-directions."
+    },
+    {
+      "text": "tong-sft",
+      "where": "§3.1.1 Universality Explained",
+      "page": 63,
+      "why": "Universality as many points of theory space flowing to one fixed point, with relevant and irrelevant directions."
+    },
+    {
+      "text": "delamotte-nprg",
+      "where": "§1.5.1 Scaling relations – linearization of the flow around the fixed point",
+      "page": 16,
+      "why": "Critical exponents as eigenvalues of the linearized RG flow, and the scaling relations that follow."
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "Parallel transport and holonomy",
+  "say": "A curve in the base lifts to a horizontal curve in the bundle. Round a loop the lift returns shifted by a group element, the holonomy, given by a path-ordered exponential.",
+  "part": "bun",
+  "needs": ["bundle-connections"],
+  "usedIn": ["connections"],
+  "keywords": "horizontal lift, parallel transport, path-ordered exponential, holonomy, holonomy group, Wilson loop, Wilson line, non-abelian, ordering, Aharonov-Bohm, Berry phase, restricted holonomy, loop",
+  "place": { "at": [890, 380], "lines": ["Parallel transport", "& holonomy"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 10,
+      "why": "§10.1 constructs the horizontal lift and parallel transport; §10.2 defines the holonomy group."
+    },
+    {
+      "book": "schuller",
+      "chapter": 23,
+      "why": "The horizontal lift of a curve, the differential equation it solves, the path-ordered exponential, and parallel transport on associated bundles."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 23 Parallel transport",
+      "page": 197,
+      "why": "The written notes of Lecture 23."
+    },
+    {
+      "text": "marsh",
+      "where": "§5.2 Parallel transport on the frame bundle",
+      "page": 28,
+      "why": "Parallel transport on the frame bundle, in pictures."
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+[
+  { "id": "today", "ago": 0, "when": "Today", "what": "everything there is to study", "hero": "histories" },
+  {
+    "id": "cities",
+    "ago": 6000,
+    "when": "6,000 years ago",
+    "what": "the first cities",
+    "say": "Farms feed the first towns.",
+    "hero": "town"
+  },
+  {
+    "id": "people",
+    "ago": 300000,
+    "when": "300,000 years ago",
+    "what": "the first people",
+    "say": "Stone tools and painted caves.",
+    "hero": "handprint"
+  },
+  {
+    "id": "dinosaurs",
+    "ago": 150000000,
+    "when": "150 million years ago",
+    "what": "the dinosaurs",
+    "say": "Plants and animals cover the land.",
+    "hero": "dinosaur"
+  },
+  {
+    "id": "animals",
+    "ago": 600000000,
+    "when": "600 million years ago",
+    "what": "the first animals",
+    "say": "A few living things begin to move.",
+    "hero": "jellyfish"
+  },
+  {
+    "id": "cells",
+    "ago": 3800000000,
+    "when": "3.8 billion years ago",
+    "what": "the first cells",
+    "say": "Life begins, and copies itself.",
+    "hero": "cell"
+  },
+  {
+    "id": "earth",
+    "ago": 4600000000,
+    "when": "4.6 billion years ago",
+    "what": "the Sun and Earth",
+    "say": "Planets gather round a new Sun.",
+    "hero": "youngEarth"
+  },
+  {
+    "id": "stars",
+    "ago": 13600000000,
+    "when": "13.6 billion years ago",
+    "what": "the first stars",
+    "say": "Stars make the heavier elements.",
+    "hero": "galaxy"
+  },
+  {
+    "id": "atoms",
+    "ago": 13799620000,
+    "when": "380,000 years later",
+    "what": "the first atoms",
+    "say": "Cool enough for atoms to hold.",
+    "hero": "atom"
+  },
+  {
+    "id": "bang",
+    "ago": 13800000000,
+    "when": "13.8 billion years ago",
+    "what": "the Big Bang",
+    "say": "Hot, and nothing is bound yet.",
+    "hero": "chamber"
+  }
+]

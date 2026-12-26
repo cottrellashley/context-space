@@ -1,0 +1,58 @@
+{
+  "name": "Principal bundles",
+  "say": "In a principal bundle the fibre is the group itself, with no identity marked. A local section is a choice of gauge, and every bundle a field can live in is associated to it.",
+  "part": "bun",
+  "needs": ["fibre-bundles", "group-actions"],
+  "usedIn": ["connections", "gauge-fixing"],
+  "keywords": "principal bundle, structure group, free right action, local section, gauge, trivial bundle, global section, frame bundle, associated bundle, equivariant function, Hopf fibration, monopole bundle, transition function, reduction of structure group",
+  "place": { "at": [676, 424], "lines": ["Principal", "bundles"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 9,
+      "why": "§9.4 defines principal bundles, constructs associated bundles and gives the test for triviality; the Hopf map and the monopole bundle are worked out."
+    },
+    {
+      "book": "schuller",
+      "chapter": 19,
+      "why": "Principal G-bundles as bundles whose fibres are the orbits of a free right action; the frame bundle; principal bundle maps and triviality."
+    },
+    {
+      "book": "schuller",
+      "chapter": 20,
+      "why": "Associated bundles: the quotient of P × F by the group, and sections as equivariant functions on P."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 19 Principal fibre bundles",
+      "page": 169,
+      "why": "The written notes of Lecture 19."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 20 Associated fibre bundles",
+      "page": 181,
+      "why": "The written notes of Lecture 20."
+    },
+    {
+      "text": "marsh",
+      "where": "§3.3 Principal bundles",
+      "page": 10,
+      "why": "Principal bundles, drawn; the right action and the identification of fibres with the group."
+    },
+    {
+      "text": "marsh",
+      "where": "§4.1 Associated bundles",
+      "page": 13,
+      "why": "Associated bundles and how a gauge choice turns sections into fields."
+    },
+    {
+      "text": "skinner",
+      "where": "§7.1 Principal bundles and vector bundles",
+      "page": 154,
+      "why": "Principal and vector bundles as the setting of Yang–Mills theory."
+    }
+  ]
+}

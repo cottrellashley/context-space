@@ -1,0 +1,25 @@
+{
+  "name": "History of music",
+  "field": "arts",
+  "under": "violin",
+  "at": "poetry",
+  "modules": [
+    { "name": "chant to Bach", "holds": "polyphony, opera" },
+    { "name": "Haydn to Mahler", "holds": "symphony, song" },
+    { "name": "the twentieth century", "holds": "Stravinsky, jazz, tape" },
+    { "name": "music of the world", "holds": "raga, gamelan, drumming" }
+  ],
+  "needs": {
+    "harmony": "the rules each age rewrote"
+  },
+  "deeper": {
+    "anthropology": "music where it is lived"
+  },
+  "books": "Burkholder, Grout and Palisca; Taruskin",
+  "shelf": [
+    { "source": "m21m011" },
+    { "source": "m21m235" },
+    { "source": "m21m250" },
+    { "source": "m21m260" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "Painting and sculpture",
+  "field": "arts",
+  "under": "painting",
+  "at": "poetry",
+  "modules": [
+    { "name": "the ancient world", "holds": "Egypt, Greece" },
+    { "name": "China and Japan", "holds": "ink, landscape, prints" },
+    { "name": "the Renaissance", "holds": "perspective, oil" },
+    { "name": "the moderns", "holds": "Cézanne, Picasso, abstraction" }
+  ],
+  "needs": {},
+  "deeper": {
+    "perception": "how paint turns into depth",
+    "inorganic": "pigments, and why some fade"
+  },
+  "books": "Gombrich",
+  "shelf": [{ "source": "met" }, { "source": "smart1" }, { "source": "smart3" }]
+}

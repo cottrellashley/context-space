@@ -1,0 +1,35 @@
+{
+  "name": "Running couplings",
+  "say": "The coupling you measure depends on the energy at which you measure it. The β-function is the vector field that moves it.",
+  "part": "ren",
+  "needs": ["counterterms"],
+  "keywords": "beta function, running coupling, Landau pole, asymptotic freedom, screening, antiscreening, Lambda QCD, dimensional transmutation, renormalization scale, thresholds, decoupling, scheme dependence",
+  "place": { "at": [562, 256], "lines": ["Running", "couplings"], "nudge": [0, 5] },
+  "books": [{ "book": "nakahara", "chapter": 5 }, { "book": "schuller", "chapter": 18 }],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§5.1.1 Running couplings and their β-functions (ch. The Renormalization Group)",
+      "page": 76,
+      "why": "Running couplings defined by integrating out modes; β-functions as the flow of the Wilsonian action."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 28 The Renormalization Group",
+      "page": 178,
+      "why": "μ-independence of physics gives the running coupling and β-function in MS-bar."
+    },
+    {
+      "text": "agvm",
+      "where": "§8.2 The beta-function and asymptotic freedom",
+      "page": 84,
+      "why": "Running QED charge, the Landau pole and the opposite sign for non-abelian theories."
+    },
+    {
+      "text": "huang",
+      "where": "§8 The Landau ghost",
+      "page": 13,
+      "why": "The history and meaning of the Landau pole, and why it worried physicists."
+    }
+  ]
+}

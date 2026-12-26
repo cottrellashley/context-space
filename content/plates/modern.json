@@ -1,0 +1,19 @@
+{
+  "name": "The modern world",
+  "field": "history",
+  "under": "city",
+  "at": "history",
+  "modules": [
+    { "name": "revolutions", "holds": "America, France, Haiti" },
+    { "name": "industry", "holds": "coal, railways, factories" },
+    { "name": "the world wars", "holds": "1914, 1939, genocide" },
+    { "name": "after empire", "holds": "independence, cold war" }
+  ],
+  "needs": {},
+  "deeper": {
+    "earlymodern": "the empires it began with",
+    "macro": "booms, slumps and why"
+  },
+  "books": "Bayly; Hobsbawm",
+  "shelf": [{ "source": "merriman" }, { "source": "freeman" }, { "source": "blight" }]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "de Rham cohomology",
+  "say": "Every exact form is closed; the closed forms that are not exact detect the holes of a manifold. Their classes form a topological invariant computed with calculus.",
+  "part": "man",
+  "needs": ["stokes"],
+  "usedIn": ["gauge-fixing", "anomalies"],
+  "keywords": "closed form, exact form, de Rham cohomology, Poincare lemma, period, de Rham theorem, Betti number, winding form, punctured plane, Poincare duality, Kunneth formula, cohomology ring, BRST cohomology",
+  "place": { "at": [676, 150], "lines": ["de Rham", "cohomology"] },
+  "plan": [
+    "Closed forms modulo exact forms: the de Rham cohomology groups, and their first computations for the line, circle, sphere and torus.",
+    "The Poincaré lemma with its homotopy operator, and homotopy invariance of cohomology.",
+    "Periods: integrating a closed form over a cycle, and de Rham's theorem that this pairing with homology is perfect.",
+    "Poincaré duality and the Künneth formula for products.",
+    "Physics: potentials exist locally and cohomology says when they exist globally; charges as periods."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 6,
+      "why": "de Rham cohomology groups (§6.2), Poincaré's lemma (§6.3) and their structure: Poincaré duality, the Künneth formula (§6.4)."
+    },
+    {
+      "book": "schuller",
+      "chapter": 12,
+      "why": "The de Rham cohomology groups as closed forms modulo exact ones."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 12 Grassmann algebra and de Rham cohomology",
+      "page": 104,
+      "why": "The written notes of Lecture 12."
+    }
+  ]
+}

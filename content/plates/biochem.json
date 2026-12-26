@@ -1,0 +1,22 @@
+{
+  "name": "Biochemistry",
+  "field": "life",
+  "under": "dna",
+  "at": "molecules",
+  "modules": [
+    { "name": "proteins", "holds": "folding, structure, binding" },
+    { "name": "enzymes", "holds": "catalysis, kinetics, inhibition" },
+    { "name": "metabolism", "holds": "sugar into energy, respiration" },
+    { "name": "membranes", "holds": "lipids, pumps" }
+  ],
+  "needs": {
+    "organic": "sugars, amino acids and how they react"
+  },
+  "deeper": {
+    "statmech": "why a protein folds",
+    "learning": "predicting the fold",
+    "analytical": "the shapes, read from crystals"
+  },
+  "books": "Nelson and Cox (Lehninger)",
+  "shelf": [{ "source": "alberts", "part": "part I" }, { "source": "libre_bio" }]
+}

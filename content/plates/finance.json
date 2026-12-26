@@ -1,0 +1,21 @@
+{
+  "name": "Finance",
+  "field": "economics",
+  "under": "coins",
+  "at": "economics",
+  "modules": [
+    { "name": "assets and risk", "holds": "bonds, portfolios" },
+    { "name": "options", "holds": "hedging, Black and Scholes" },
+    { "name": "banks", "holds": "runs, crises, regulation" }
+  ],
+  "needs": {
+    "probability": "prices that walk at random",
+    "micro": "what sets a price"
+  },
+  "deeper": {
+    "diffeq": "option pricing, a heat equation",
+    "behavioural": "bubbles and panics"
+  },
+  "books": "Hull; Brealey, Myers and Allen",
+  "shelf": [{ "source": "shiller" }, { "source": "geana" }, { "source": "lo" }]
+}

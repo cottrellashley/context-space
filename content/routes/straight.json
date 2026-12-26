@@ -1,0 +1,19 @@
+{
+  "name": "Straight to renormalization",
+  "say": "The shortest honest road from Feynman's sum over paths to running couplings and fixed points.",
+  "ideas": [
+    "paths",
+    "gaussian",
+    "zerod",
+    "diagrams",
+    "loops",
+    "divergences",
+    "power-counting",
+    "regularization",
+    "renormalization-idea",
+    "counterterms",
+    "running",
+    "wilson",
+    "fixed-points"
+  ]
+}

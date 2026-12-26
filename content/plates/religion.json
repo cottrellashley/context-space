@@ -1,0 +1,19 @@
+{
+  "name": "Religion",
+  "field": "society",
+  "under": "crowd",
+  "at": "society",
+  "modules": [
+    { "name": "texts", "holds": "scripture, commentary, translation" },
+    { "name": "practice", "holds": "prayer, pilgrimage, law" },
+    { "name": "traditions", "holds": "Hindu, Buddhist, Jewish, Christian, Muslim, and others" },
+    { "name": "religion and the state", "holds": "tolerance, conflict" }
+  ],
+  "needs": {},
+  "deeper": {
+    "anthropology": "ritual, watched in the field",
+    "ancient": "the world the texts came from"
+  },
+  "books": "Smart",
+  "shelf": [{ "source": "hayes" }, { "source": "dmartin" }]
+}

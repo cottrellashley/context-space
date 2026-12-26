@@ -1,0 +1,28 @@
+{
+  "name": "Tangent vectors",
+  "say": "A tangent vector is a directional derivative: the velocity of a curve, acting on functions. A chart gives it components, and the chain rule says how they change.",
+  "part": "man",
+  "needs": ["manifolds"],
+  "keywords": "tangent vector, tangent space, velocity, derivation, directional derivative, Leibniz rule, chart-induced basis, components, Jacobian, push-forward, differential, cotangent space, covector, gradient, pull-back, chain rule",
+  "place": { "at": [280, 356], "lines": ["Tangent", "vectors"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 5,
+      "why": "§5.2 builds vectors as derivatives along curves, one-forms as their duals, and induced maps between tangent spaces."
+    },
+    {
+      "book": "schuller",
+      "chapter": 9,
+      "why": "The tangent space as the space of velocities acting on functions, its dimension, chart-induced bases and the change of components."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 9 Differential structures: the pivotal concept of tangent vector spaces",
+      "page": 75,
+      "why": "The written notes of Lecture 9."
+    }
+  ]
+}

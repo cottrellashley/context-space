@@ -1,0 +1,34 @@
+{
+  "name": "QFT in zero dimensions",
+  "say": "One ordinary integral already holds Feynman diagrams, symmetry factors, and the reason perturbation theory diverges.",
+  "part": "pert",
+  "needs": ["gaussian"],
+  "keywords": "toy model, asymptotic series, Borel summation, Dyson argument, symmetry factor, vacuum diagrams",
+  "place": { "at": [280, 316], "lines": ["QFT in zero", "dimensions"] },
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§2.3 Perturbation theory (ch. QFT in zero dimensions)",
+      "page": 27,
+      "why": "The 0-dimensional φ⁴ integral as an asymptotic, not convergent, series, and a first look at Borel resummation."
+    },
+    {
+      "text": "abs",
+      "where": "§2 Resurgent Analysis of a Quartic-Potential Integral",
+      "page": 7,
+      "why": "A whole chapter on one 0-dimensional quartic integral: Stokes phenomena, Borel transforms, large-order behaviour."
+    },
+    {
+      "text": "marino",
+      "where": "§2.4 Beyond classical asymptotics: Borel resummation",
+      "page": 16,
+      "why": "Borel transforms, Borel sums and their ambiguities, explained cleanly."
+    },
+    {
+      "text": "etingof",
+      "where": "§3.9 Counting trees and Cayley's theorem",
+      "page": 63,
+      "why": "0-dimensional Feynman calculus as a counting machine: Cayley's n^(n−2) from an integral."
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Behavioural economics",
+  "field": "economics",
+  "under": "coins",
+  "at": "economics",
+  "modules": [
+    { "name": "risk and loss", "holds": "prospect theory, framing" },
+    { "name": "now and later", "holds": "self-control, saving" },
+    { "name": "fairness", "holds": "trust, punishment" },
+    { "name": "nudges", "holds": "defaults, field trials" }
+  ],
+  "needs": {
+    "micro": "the rational choice it corrects",
+    "cognition": "heuristics and biases"
+  },
+  "deeper": {
+    "social": "what people owe a group"
+  },
+  "books": "Cartwright; Dhami",
+  "shelf": [{ "source": "m1413" }]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "Flows and the Lie bracket",
+  "say": "A vector field moves every point along its integral curves. The Lie bracket measures the failure of two flows to commute, and the Lie derivative differentiates along a flow.",
+  "part": "man",
+  "needs": ["tangent-vectors"],
+  "keywords": "vector field, integral curve, flow, one-parameter group, exponential of a vector field, Lie bracket, commutator, Lie derivative, Jacobi identity, Frobenius theorem, coordinate basis, holonomic",
+  "place": { "at": [380, 474], "lines": ["Flows & the", "Lie bracket"], "nudge": [-14, 0] },
+  "plan": [
+    "Integral curves and the flow of a vector field as a one-parameter group of diffeomorphisms.",
+    "The Lie bracket as the second-order gap left when two flows are followed round a small parallelogram, and as the commutator of derivations.",
+    "The Lie derivative of functions, vector fields and forms, and Frobenius' theorem: when a field of planes is tangent to surfaces."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 5,
+      "why": "§5.3 covers integral curves, one-parameter groups of transformations, the Lie derivative and the Lie bracket."
+    },
+    {
+      "book": "schuller",
+      "chapter": 13,
+      "why": "The commutator of vector fields and the push-forward by a diffeomorphism, as used to define left-invariant fields."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 13 Lie groups and their Lie algebras",
+      "page": 117,
+      "why": "The written notes of Lecture 13."
+    }
+  ]
+}

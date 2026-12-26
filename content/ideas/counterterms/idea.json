@@ -1,0 +1,34 @@
+{
+  "name": "Counterterms",
+  "say": "Split each bare parameter into a renormalized value plus a counterterm. Subtract subdivergences first and every counterterm is local.",
+  "part": "ren",
+  "needs": ["renormalization-idea"],
+  "keywords": "counterterm, renormalized perturbation theory, MS-bar, minimal subtraction, dimensional regularization, BPHZ, forest formula, overlapping divergences, subdivergence, locality, Z factor",
+  "place": { "at": [448, 246], "lines": ["Counterterms"], "nudge": [0, 5] },
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§5.1 One-loop renormalization of φ⁴ theory (ch. Perturbative Renormalization)",
+      "page": 98,
+      "why": "Mass and coupling counterterms at one loop, on-shell vs MS-bar (§5.1.4)."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 27 Other Renormalization Schemes",
+      "page": 172,
+      "why": "From the on-shell scheme to MS-bar, and why the choice of scheme is a convention."
+    },
+    {
+      "text": "hollowood",
+      "where": "§3 RG and Perturbation Theory",
+      "page": 23,
+      "why": "MS-bar counterterms for φ⁴ in d = 4 − ε and how μ plays the role of the Wilsonian cutoff."
+    },
+    {
+      "text": "coleman",
+      "where": "Lecture 16 (November 18): perturbative determination of counterterms",
+      "page": 171,
+      "why": "Renormalized perturbation theory by hand: counterterms fixed order by order by renormalization conditions."
+    }
+  ]
+}

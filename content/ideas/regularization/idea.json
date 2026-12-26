@@ -1,0 +1,35 @@
+{
+  "name": "Regularization",
+  "say": "Make every loop integral finite on purpose: cut off momenta, put spacetime on a lattice, or continue to non-integer dimension.",
+  "part": "inf",
+  "needs": ["divergences"],
+  "keywords": "cutoff, Pauli–Villars, lattice, fermion doubling, Nielsen–Ninomiya, dimensional regularization, epsilon expansion, 1/epsilon pole, MS, MS-bar, minimal subtraction, zeta function, functional determinant, gauge invariance, chiral symmetry",
+  "place": { "at": [224, 248], "lines": ["Regularization"], "nudge": [0, 5] },
+  "books": [{ "book": "nakahara", "chapter": 12 }, { "book": "nakahara", "chapter": 13 }],
+  "reading": [
+    {
+      "text": "osborn",
+      "where": "§4.2 Regularisation",
+      "page": 58,
+      "why": "Momentum cutoff, what a good regulator must do, then dimensional regularisation (§4.2.1)."
+    },
+    {
+      "text": "coleman",
+      "where": "Lecture 28 (January 15): regularization",
+      "page": 322,
+      "why": "Regulator fields (Pauli–Villars style) and dimensional regularization side by side, then minimal subtraction."
+    },
+    {
+      "text": "manohar",
+      "where": "§5.1 Dimensional Regularization",
+      "page": 37,
+      "why": "Why dim reg suits EFTs (no powers of the cutoff), with the MS-bar conventions spelled out."
+    },
+    {
+      "text": "tong-gauge",
+      "where": "§4.1 Scalar Fields on the Lattice",
+      "page": 215,
+      "why": "Lattice regularization: discrete spacetime with an honest, finite-dimensional measure."
+    }
+  ]
+}

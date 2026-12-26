@@ -1,0 +1,20 @@
+{
+  "name": "Combinatorics and graphs",
+  "field": "mathematics",
+  "under": "primes",
+  "at": "numbers",
+  "modules": [
+    { "name": "counting", "holds": "permutations, recurrences, generating functions" },
+    { "name": "graphs", "holds": "trees, matchings, colourings, flows" },
+    { "name": "random graphs", "holds": "thresholds, small worlds, the probabilistic method" },
+    { "name": "unavoidable order", "holds": "pigeonholes, Ramsey theory" }
+  ],
+  "needs": {
+    "sets": "finite sets, and proof by induction"
+  },
+  "deeper": {
+    "probability": "proving that a thing exists by chance"
+  },
+  "books": "Diestel; van Lint and Wilson",
+  "shelf": [{ "source": "keller" }, { "source": "diestel" }, { "source": "m6042" }]
+}

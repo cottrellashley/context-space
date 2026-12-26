@@ -1,0 +1,38 @@
+{
+  "title": "A hint of renormalization",
+  "by": ["Bertrand Delamotte"],
+  "short": "Delamotte, Hint",
+  "year": 2002,
+  "pages": 17,
+  "url": "https://arxiv.org/abs/hep-th/0212049",
+  "pdf": "https://arxiv.org/pdf/hep-th/0212049",
+  "arxiv": "hep-th/0212049",
+  "level": "first",
+  "approach": "toy model / conceptual",
+  "best": "Renormalization and the RG with no field theory at all: a toy function shows why bare parameters must go and logs must resum.",
+  "contents": [
+    { "number": "I", "title": "Introduction", "page": 1 },
+    { "number": "II", "title": "A toy model for renormalization", "page": 2 },
+    { "number": "III", "title": "Renormalizable theories with dimensionless couplings", "page": 5 },
+    { "number": "IV", "title": "Renormalization group", "page": 7 },
+    {
+      "number": "IV.A",
+      "title": "Renormalization group for renormalizable theories with dimensionless couplings",
+      "page": 8
+    },
+    { "number": "V", "title": "Summary", "page": 10 },
+    {
+      "number": "App. A",
+      "title": "Toy models for renormalizable and non-renormalizable perturbation expansions",
+      "page": 13
+    },
+    { "number": "App. B", "title": "Derivation of Eq. (22)", "page": 14 },
+    { "number": "App. C", "title": "Logarithmic divergences", "page": 14 },
+    { "number": "App. D", "title": "Renormalization group improved expansion", "page": 14 },
+    {
+      "number": "App. E",
+      "title": "The renormalization group applied to a differential equation",
+      "page": 15
+    }
+  ]
+}

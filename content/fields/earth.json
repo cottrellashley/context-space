@@ -1,0 +1,47 @@
+{
+  "name": "Earth",
+  "world": "matter",
+  "say": "The ground, the sea and the air.",
+  "scale": "from a grain of rock to a planet",
+  "complexity": "simple parts, acting together",
+  "time": "for 4.6 billion years",
+  "since": 6,
+  "hero": "earth",
+  "figures": [
+    {
+      "draw": "stone",
+      "mark": "rock",
+      "height": [56, 90],
+      "column": 0,
+      "row": 1,
+      "up": 0.1,
+      "order": ["deeptime", "rocks"]
+    },
+    {
+      "draw": "earth",
+      "mark": "the Earth",
+      "height": [84, 140],
+      "column": 0,
+      "row": 0,
+      "up": 0.8,
+      "order": ["climate", "oceans"]
+    },
+    {
+      "draw": "saturn",
+      "mark": "Saturn",
+      "height": [92, 150],
+      "column": 1,
+      "row": 1,
+      "up": 0.3,
+      "order": ["planets"]
+    }
+  ],
+  "order": ["rocks", "deeptime", "climate", "oceans", "planets"],
+  "cut": "inside and out",
+  "why": "The rock underneath, the past written in it, the air and the sea, and the other planets.",
+  "link": {
+    "name": "Second-year science at Cambridge",
+    "url": "https://www.natsci.tripos.cam.ac.uk/course-structure/part-ib"
+  },
+  "start": ["m12001", "ronsmith"]
+}

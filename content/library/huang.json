@@ -1,0 +1,34 @@
+{
+  "title": "A Critical History of Renormalization",
+  "by": ["Kerson Huang"],
+  "short": "Huang",
+  "year": 2013,
+  "pages": 27,
+  "url": "https://arxiv.org/abs/1310.5533",
+  "pdf": "https://arxiv.org/pdf/1310.5533",
+  "arxiv": "1310.5533",
+  "level": "first",
+  "approach": "historical",
+  "best": "A short critical history from Lorentz and Dyson to Wilson and Polchinski that explains why renormalization looks the way it does.",
+  "contents": [
+    { "number": "1", "title": "Dedication", "page": 1 },
+    { "number": "2", "title": "Lorentz: electron self-force and radiation damping", "page": 2 },
+    { "number": "3", "title": "The triumph of QED", "page": 4 },
+    {
+      "number": "4",
+      "title": "Dyson: subtraction=multiplication, or the magic of perturbative renormalization",
+      "page": 5
+    },
+    { "number": "5", "title": "Gell-Mann & Low: it's all a matter of scale", "page": 8 },
+    { "number": "6", "title": "Asymptotic freedom", "page": 9 },
+    { "number": "7", "title": "The renormalization group (RG)", "page": 11 },
+    { "number": "8", "title": "The Landau ghost", "page": 13 },
+    { "number": "9", "title": "Renormalizability", "page": 15 },
+    { "number": "10", "title": "Wilson's renormalization theory", "page": 17 },
+    { "number": "11", "title": "In the space of all possible Lagrangians", "page": 20 },
+    { "number": "12", "title": "Polchinski's functional equation", "page": 21 },
+    { "number": "13", "title": "Why triviality is not a problem", "page": 24 },
+    { "number": "14", "title": "Asymptotic freedom and the big bang", "page": 25 },
+    { "title": "References", "page": 26 }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Politics",
+  "field": "society",
+  "under": "city",
+  "at": "society",
+  "modules": [
+    { "name": "the state", "holds": "power, legitimacy" },
+    { "name": "choosing rulers", "holds": "elections, parties" },
+    { "name": "comparing countries", "holds": "democracies, autocracies" },
+    { "name": "policy", "holds": "how a law gets made" }
+  ],
+  "needs": {},
+  "deeper": {
+    "games": "what no voting system can do",
+    "statistics": "what a poll can tell you",
+    "polphil": "what a state is for"
+  },
+  "books": "Heywood; Caramani",
+  "shelf": [{ "source": "ssmith" }, { "source": "rae" }]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Covariant derivatives",
+  "say": "On an associated vector bundle, parallel transport defines a derivative of sections. In a gauge it is d + A, and its square is the curvature.",
+  "part": "bun",
+  "needs": ["curvature"],
+  "usedIn": ["connections"],
+  "keywords": "covariant derivative, associated vector bundle, section, equivariant function, exterior covariant derivative, d + A, minimal coupling, adjoint bundle, Ricci identity, commutator of covariant derivatives, Yang-Mills action, Levi-Civita",
+  "place": { "at": [1118, 380], "lines": ["Covariant", "derivatives"] },
+  "plan": [
+    "A section of an associated bundle as an equivariant function on the principal bundle, and its covariant derivative as the ordinary derivative along horizontal directions.",
+    "The local formula ∇ = d + ρ(A), one connection giving a different-looking derivative in each representation, and D² = F.",
+    "The examples: minimal coupling in electromagnetism, the adjoint bundle and DF = 0, and the Levi-Civita derivative as the case of the frame bundle."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 10,
+      "why": "§10.4 derives the covariant derivative on associated vector bundles; §10.5 reads electromagnetism and Yang–Mills theory in this language; §10.6 treats Berry's phase."
+    },
+    {
+      "book": "schuller",
+      "chapter": 25,
+      "why": "The covariant derivative of a section of an associated vector bundle, built from the connection on the principal bundle."
+    },
+    {
+      "book": "schuller",
+      "chapter": 26,
+      "why": "An application: quantum mechanics on a curved space, where the wave function is a section and the momentum a covariant derivative."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 25 Covariant derivatives",
+      "page": 208,
+      "why": "The written notes of Lecture 25."
+    },
+    {
+      "text": "marsh",
+      "where": "§5.3 The exterior covariant derivative on bundles",
+      "page": 31,
+      "why": "The exterior covariant derivative on bundles."
+    },
+    {
+      "text": "bilal",
+      "where": "§2.2 Gauge transformations, covariant derivative and field strength",
+      "page": 8,
+      "why": "Gauge transformations, covariant derivative and field strength in the conventions physicists use."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Consciousness",
+  "field": "psychology",
+  "under": "brain",
+  "at": "consciousness",
+  "modules": [
+    { "name": "watching a brain", "holds": "scans, electrodes, timing" },
+    { "name": "awareness", "holds": "blindsight, masking, rivalry" },
+    { "name": "states", "holds": "sleep, dreams, anaesthesia" },
+    { "name": "theories", "holds": "workspace, integration, prediction" }
+  ],
+  "needs": {
+    "neuro": "the activity that goes with it",
+    "cognition": "attention, and what can be reported"
+  },
+  "deeper": {
+    "philmind": "what there is to explain",
+    "information": "one theory counts it in bits"
+  },
+  "books": "Blackmore; Gazzaniga, Ivry and Mangun",
+  "shelf": [{ "source": "sep_con" }, { "source": "sep_ncc" }, { "source": "m2408" }]
+}

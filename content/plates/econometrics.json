@@ -1,0 +1,20 @@
+{
+  "name": "Econometrics",
+  "field": "economics",
+  "under": "coins",
+  "at": "economics",
+  "modules": [
+    { "name": "regression", "holds": "fit, bias, errors" },
+    { "name": "cause and effect", "holds": "natural experiments, instruments" },
+    { "name": "time series", "holds": "trends, forecasts" }
+  ],
+  "needs": {
+    "statistics": "regression, and its errors",
+    "micro": "something to test"
+  },
+  "deeper": {
+    "learning": "prediction, when cause can wait"
+  },
+  "books": "Wooldridge; Angrist and Pischke",
+  "shelf": [{ "source": "angrist" }]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Weather and climate",
+  "field": "earth",
+  "under": "earth",
+  "at": "earth",
+  "modules": [
+    { "name": "the atmosphere", "holds": "winds, storms, clouds" },
+    { "name": "the balance of heat", "holds": "sunlight, greenhouse gases, feedbacks" },
+    { "name": "the carbon cycle", "holds": "oceans, forests, fuel" },
+    { "name": "forecasting", "holds": "models, chaos, uncertainty" }
+  ],
+  "needs": {
+    "fluids": "air on a spinning planet",
+    "physchem": "how a gas traps heat"
+  },
+  "deeper": {
+    "diffeq": "chaos, and why forecasts run out",
+    "deeptime": "climates that came before"
+  },
+  "books": "Marshall and Plumb; Ruddiman",
+  "shelf": [{ "source": "m12003" }, { "source": "ronsmith" }, { "source": "m12340" }, { "source": "stull" }]
+}

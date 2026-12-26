@@ -1,0 +1,35 @@
+{
+  "name": "Curvature",
+  "say": "Curvature is the holonomy of an infinitesimal loop: the failure of horizontal directions to fit into surfaces. It satisfies the Bianchi identity whatever the connection.",
+  "part": "bun",
+  "needs": ["parallel-transport"],
+  "usedIn": ["connections"],
+  "keywords": "curvature, curvature two-form, covariant exterior derivative, Cartan structure equation, field strength, Bianchi identity, Ambrose-Singer theorem, flat connection, Frobenius, integrability, Dirac monopole, Chern number, torsion",
+  "place": { "at": [1004, 380], "lines": ["Curvature"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 10,
+      "why": "§10.3 defines the covariant exterior derivative and the curvature two-form, proves Cartan's structure equation and the Bianchi identity, and states the Ambrose–Singer theorem."
+    },
+    {
+      "book": "schuller",
+      "chapter": 24,
+      "why": "Curvature as the covariant exterior derivative of the connection one-form; the structure equation; torsion on the frame bundle."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 24 Curvature and torsion on principal bundles",
+      "page": 203,
+      "why": "The written notes of Lecture 24."
+    },
+    {
+      "text": "marsh",
+      "where": "§5.4 Curvature on principal bundles",
+      "page": 32,
+      "why": "Curvature on principal bundles and its meaning as an infinitesimal holonomy."
+    }
+  ]
+}

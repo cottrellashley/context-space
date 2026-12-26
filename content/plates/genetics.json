@@ -1,0 +1,21 @@
+{
+  "name": "Genes and genomes",
+  "field": "life",
+  "under": "cell",
+  "at": "cells",
+  "modules": [
+    { "name": "inheritance", "holds": "Mendel, linkage, maps" },
+    { "name": "genes to proteins", "holds": "transcription, translation, switches" },
+    { "name": "genomes", "holds": "sequencing, comparison" },
+    { "name": "rewriting", "holds": "cloning, gene editing" }
+  ],
+  "needs": {
+    "biochem": "DNA, and the enzymes that copy it"
+  },
+  "deeper": {
+    "statistics": "which gene goes with which trait",
+    "algorithms": "putting a genome together from scraps"
+  },
+  "books": "Alberts and others; Griffiths and others",
+  "shelf": [{ "source": "alberts", "part": "part II" }, { "source": "m703" }]
+}

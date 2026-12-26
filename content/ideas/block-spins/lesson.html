@@ -1,0 +1,84 @@
+<section>
+<h2>Kadanoff's blocks</h2>
+<p>Take the Ising model on a square lattice, $H=-J\sum_{\vev{ij}}s_is_j$ with $s_i=\pm1$, and write $K=J/k_BT$. In two dimensions Onsager solved it: there is a transition at $T_c=2/\ln(1+\sqrt2)\approx2.269$ (with $J=k_B=1$). Below $T_c$ the spins order; above it they do not; at $T_c$ the correlation length $\xi$ diverges.</p>
+<p>In 1966, before Wilson, Kadanoff asked what the model looks like if you stop resolving individual spins. Group the lattice into blocks of $b\times b$ spins. Close to $T_c$, where $\xi\gg b$, the spins inside a block are strongly correlated and act almost as one, so replace each block by a single <em>block spin</em>. With $b=3$ the natural rule is the majority: nine values of $\pm1$ always have an odd sum, so
+$$s'_B=\operatorname{sign}\sum_{i\in B}s_i$$
+is always defined. The block spins sit on a lattice with spacing $3a$. Measure lengths in that spacing and you have a new Ising-like model, and you can block it again.</p>
+<p>The construction is exact at the level of probabilities. Write $\mathcal H=H/k_BT$ for the reduced Hamiltonian. The block configuration has weight
+$$\ee^{-\mathcal H'[s']}=\sum_{\{s\}}\;\prod_B\delta\Big(s'_B,\ \operatorname{sign}\sum_{i\in B}s_i\Big)\;\ee^{-\mathcal H[s]},$$
+and because every configuration $\{s\}$ maps to exactly one $\{s'\}$, the partition function is unchanged. The new Hamiltonian $\mathcal H'$ is not of nearest-neighbour form. It contains next-nearest-neighbour couplings, four-spin couplings and in principle every interaction the symmetry allows. Blocking is a map on the space of all such couplings, the real-space version of <a href="#wilson">Wilson's step</a>.</p>
+<p>One thing is exact without any calculation. The correlation length is a physical distance, so in units of the new lattice spacing it shrinks by the block size:
+$$\xi'=\xi/b .$$</p>
+</section>
+
+<section>
+<h2>Watching the flow</h2>
+<figure class="sim" data-sim="ising">
+<figcaption>The model at temperature $T$, updated by Wolff cluster moves, and its block-spin images after one, two and three $3\times3$ majority steps, each drawn at the same physical size. The chart tracks the nearest-neighbour correlation $\vev{s_is_j}$ at each level; the dashed tick is Kaufman's exact value for this lattice. Start at $T_c$ and compare the panels. Then try $T=2.0$ and $T=2.4$; earlier runs stay on the chart, so you can see three temperatures flow apart.</figcaption>
+</figure>
+<p>Below $T_c$, say $T=2.0$, the original lattice is mostly one colour with small islands of the other. Each blocking erases islands smaller than a block, so the images become uniform and the nearest-neighbour correlation climbs towards 1. The block spins are flowing to the zero-temperature fixed point, $K=\infty$, where every spin agrees.</p>
+<p>Above $T_c$ the flow goes the other way. At $T=2.4$ Onsager's solution gives $\xi^{-1}=-\ln\tanh K-2K$, so $\xi=10.2$ lattice spacings. One blocking leaves $3.4$ block spacings, two leave $1.1$, and after three the blocks are nearly independent. The images turn into noise and the correlation falls towards zero, the signature of the high-temperature fixed point $K=0$.</p>
+<p>At $T_c$ none of this happens. The original lattice has clusters of every size, and so does each blocked copy. The chart stays nearly flat at about 0.7 to 0.75; the small rise at the last level is a finite-size effect, since a $9\times9$ block lattice is only nine blocks across. At long distances a configuration at $T_c$ is a fixed point of blocking in the statistical sense: its block spins have the same large-scale distribution as the original spins.</p>
+<aside class="note">
+<p>The numbers in the readout are checked against exact results. Away from $T_c$, $\vev{|m|}$ matches Yang's formula $m=(1-\sinh^{-4}2K)^{1/8}$ and the energy matches Onsager's, within statistical errors of a few parts in $10^4$. At $T_c$ the infinite-lattice energy is $-\sqrt2$, while Kaufman's exact result for this $243\times243$ torus is $-1.4168$; the simulation agrees with the second, as it must.</p>
+</aside>
+</section>
+
+<section>
+<h2>Counting steps to a fixed point</h2>
+<p>Write $t=(T-T_c)/T_c$. Since $T_c$ is the only temperature that maps to itself, blocking must move $t$ away from zero, and near $T_c$ it does so linearly: $t'=b^{y_t}\,t$ for some exponent $y_t\gt0$. Combine this with $\xi'=\xi/b$:
+$$\xi(t)=b\,\xi(b^{y_t}t)\;\Longrightarrow\;\xi(t)=A\,|t|^{-\nu},\quad \nu=\frac1{y_t}.$$
+The exponent of the correlation length is the eigenvalue of one linearized RG step, expressed in logarithms. For the 2D Ising model $\nu=1$, so $y_t=1$: one $3\times3$ blocking triples the distance from $T_c$. Start at $t=0.01$ and three blockings take you to $t\approx0.27$, out of the critical region. That is why the panels look alike at $T_c$ and differ by the third level a little away from it.</p>
+<p>The magnetic field is the other relevant direction. A uniform field $h$ adds $h\sum_is_i$, and the block spin carries the sum over its block, so $h'=b^{y_h}h$ with $y_h=d-\Delta_\sigma=15/8$ in two dimensions. Two relevant directions, $t$ and $h$, are exactly the two knobs an experimentalist must tune to reach a critical point. Everything else in $\mathcal H'$ is irrelevant and flows away, which is the content of the next page, <a href="#fixed-points">fixed points and universality</a>.</p>
+</section>
+
+<section>
+<h2>Why the cluster updates matter</h2>
+<p>A local Monte Carlo update, such as flipping one spin with the <a href="#euclid">Metropolis rule</a>, moves information one lattice spacing per step. At $T_c$, where correlated regions span the whole system, it needs a time growing like $L^z$ with $z\approx2.17$ to decorrelate. This is critical slowing down. Switch the simulation to Metropolis at $T_c$ and you will watch domains coarsen for a long time without reaching equilibrium.</p>
+<p>The Wolff algorithm avoids this by flipping whole clusters. Pick a random spin and grow a cluster from it, adding each neighbour with the same sign with probability $p=1-\ee^{-2K}$, then flip the cluster. This choice of $p$ makes every flip satisfy detailed balance exactly, with no rejected moves. The clusters are the geometric objects whose size is set by $\xi$, so the algorithm moves at the speed of the physics.</p>
+<aside class="warn">
+<p>Cluster algorithms are unusually sensitive to subtle defects in the random numbers. In 1992 Ferrenberg, Landau and Wong found that generators passing the standard tests gave Wolff energies at $T_c$ that were off by many standard deviations. Building this page, a 32-bit generator showed the same symptom at four standard deviations; the 128-bit generator now used does not. Measurement times also need care: stopping each sweep after a fixed number of flipped spins makes the sampling depend on the cluster sizes, which biases averages near $T_c$, so the simulation runs a fixed number of clusters between measurements.</p>
+</aside>
+</section>
+
+<aside class="lens">
+<p>At $T_c$ there is no length scale, and the symmetry grows. A theory invariant under translations, rotations and dilations, with local interactions, is generally invariant under all conformal maps, and in two dimensions those form an infinite-dimensional family: every holomorphic map of a domain. The critical Ising model becomes a conformal field theory with central charge $c=\tfrac12$. Its geometry is visible directly. Fix $+$ spins on one arc of a boundary and $-$ on the other; the interface between the two phases is a random curve. As the lattice spacing goes to zero it converges to Schramm–Loewner evolution $\mathrm{SLE}_\kappa$ with $\kappa=3$ (Chelkak, Duminil-Copin, Hongler, Kemppainen and Smirnov). SLE describes the curve by the conformal map $g_t$ that uniformizes its complement, $\del_tg_t(z)=2/(g_t(z)-\sqrt\kappa B_t)$ with $B_t$ a Brownian motion, and the curve has fractal dimension $1+\kappa/8=11/8$. The self-similarity you see in the panels is the shadow of this conformal invariance.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>We watched the flow but never wrote down $H'$. Doing so numerically, by matching correlation functions of the block spins, is Swendsen's Monte Carlo renormalization group, and it extracts $y_t$ and $y_h$ from data like these. Majority rule is one choice among many; different rules give different fixed-point Hamiltonians but the same eigenvalues $y_t$ and $y_h$. Why the eigenvalues, and not the Hamiltonians, are what experiments see is the subject of <a href="#fixed-points">fixed points and universality</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="mc">
+    <p class="stem">Predict before you try it: at $T=2.0$, how does the nearest-neighbour correlation of the block spins after three blockings compare with that of the original spins?</p>
+    <ul>
+      <li data-correct>Larger, close to 1. <span class="why">Below $T_c$ blocking removes minority islands smaller than a block; the block spins flow towards the $T=0$ fixed point, where all agree.</span></li>
+      <li>Smaller, close to 0. <span class="why">That is what happens above $T_c$, where blocking makes the system look hotter.</span></li>
+      <li>About the same. <span class="why">Only at $T_c$ is the distribution unchanged by blocking.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="1.14" data-tol="0.15" data-tol-mode="abs">
+    <p class="stem">At $T=2.4$ the exact correlation length is $10.2$ lattice spacings. After two $3\times3$ blockings, how many block spacings is it?</p>
+    <div class="why"><p>Each blocking divides it by 3: $10.2/9=1.14$. After a third it is $0.38$, so the blocks are almost uncorrelated, which is why the chart's last point is close to zero at this temperature.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Why is a $3\times3$ majority rule always well defined?</p>
+    <ul>
+      <li data-correct>The sum of nine values $\pm1$ is odd, so it is never zero. <span class="why">With $2\times2$ blocks ties occur and need a tie-breaking rule, often a random one.</span></li>
+      <li>Because the spins in a block are always correlated. <span class="why">At high temperature they are nearly independent; the rule is still defined.</span></li>
+      <li>Because the lattice size is a power of three. <span class="why">That makes the blocks tile the lattice, but has nothing to do with ties.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Assume one blocking maps $t\mapsto b^{y_t}t$ near $T_c$. Show that $\xi\propto|t|^{-1/y_t}$, and use $\nu=1$ to say how far from $T_c$ the system is after three $3\times3$ blockings if it started at $t=0.01$.</p>
+    <div class="hint"><p>$\xi$ in lattice units obeys $\xi(t)=b\,\xi(t')$. Iterate $n$ times until $b^{ny_t}|t|$ is of order one.</p></div>
+    <div class="hint"><p>At that point $\xi$ is a few lattice spacings, so $\xi(t)\approx b^n$ with $b^{ny_t}|t|\sim1$.</p></div>
+    <div class="answer"><p>$b^n\sim|t|^{-1/y_t}$, so $\xi\propto|t|^{-\nu}$ with $\nu=1/y_t$. With $y_t=1$ and $b=3$, $t$ triples at each step: $0.01\to0.03\to0.09\to0.27$.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Explain why a configuration at $T_c$ looks statistically the same after blocking, while at any other temperature it does not.</p>
+    <div class="answer"><p>Blocking divides the correlation length, in lattice units, by $b$. A distribution can map to itself only if its correlation length is unchanged by that division, so $\xi=0$ or $\xi=\infty$. At $T_c$, $\xi=\infty$ and correlations decay as a power law with no length scale, so there is nothing for the blocking to shrink. At any other temperature $\xi$ is finite, and after enough blockings it is smaller than a block: the picture becomes uniform (below $T_c$) or random (above).</p></div>
+  </div>
+</div>

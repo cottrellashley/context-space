@@ -1,0 +1,21 @@
+{
+  "name": "Stars and galaxies",
+  "field": "physics",
+  "under": "galaxy",
+  "at": "galaxy",
+  "modules": [
+    { "name": "light from the sky", "holds": "spectra, brightness, distance" },
+    { "name": "stars", "holds": "structure, fusion, collapse" },
+    { "name": "what stars leave", "holds": "white dwarfs, neutron stars, black holes" },
+    { "name": "galaxies", "holds": "the Milky Way, quasars, clusters" }
+  ],
+  "needs": {
+    "atoms": "fusion, and the lines in a spectrum",
+    "statmech": "the pressure that holds a star up"
+  },
+  "deeper": {
+    "relativity": "what happens when a star collapses"
+  },
+  "books": "Carroll and Ostlie",
+  "shelf": [{ "source": "bailyn" }, { "source": "elements" }]
+}

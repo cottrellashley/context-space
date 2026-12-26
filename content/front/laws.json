@@ -1,0 +1,50 @@
+{
+  "name": "The laws",
+  "field": "physics",
+  "say": "Three constants, eight theories.",
+  "axes": [["c", "fast"], ["ħ", "small"], ["G", "heavy"]],
+  "corners": [
+    { "id": "cm", "on": [0, 0, 0], "name": ["classical", "mechanics"], "plate": "mechanics", "side": "br" },
+    { "id": "sr", "on": [1, 0, 0], "name": ["special", "relativity"], "plate": "em", "side": "br" },
+    { "id": "qm", "on": [0, 1, 0], "name": ["quantum", "mechanics"], "plate": "quantum", "side": "br" },
+    {
+      "id": "fieldtheory",
+      "on": [1, 1, 0],
+      "name": ["quantum", "field", "theory"],
+      "short": ["quantum", "field theory"],
+      "plate": "fieldtheory",
+      "side": "br"
+    },
+    {
+      "id": "ng",
+      "on": [0, 0, 1],
+      "name": ["Newton’s", "gravity"],
+      "plate": "mechanics",
+      "side": "tl",
+      "wide": "br"
+    },
+    {
+      "id": "gr",
+      "on": [1, 0, 1],
+      "name": ["general", "relativity"],
+      "plate": "relativity",
+      "side": "tl",
+      "wide": "br"
+    },
+    {
+      "id": "qmg",
+      "on": [0, 1, 1],
+      "name": ["quantum mechanics", "in gravity"],
+      "plate": "quantum",
+      "side": "t"
+    },
+    {
+      "id": "qg",
+      "on": [1, 1, 1],
+      "name": ["quantum", "gravity"],
+      "plate": "gravity",
+      "side": "t",
+      "open": true
+    }
+  ]
+}

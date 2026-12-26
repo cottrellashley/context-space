@@ -1,0 +1,21 @@
+{
+  "name": "Quantum gravity",
+  "field": "physics",
+  "under": "particle",
+  "at": "qg",
+  "modules": [
+    { "name": "hot black holes", "holds": "Hawking’s radiation, entropy, lost information" },
+    { "name": "strings", "holds": "the worldsheet, extra dimensions, branes" },
+    { "name": "holography", "holds": "gravity from its own boundary" },
+    { "name": "other roads", "holds": "loops, spin networks, causal sets" }
+  ],
+  "needs": {
+    "fieldtheory": "what works for every other force"
+  },
+  "deeper": {
+    "information": "what becomes of what falls in",
+    "geometry": "the shapes of extra dimensions"
+  },
+  "books": "Zwiebach; Polchinski; Rovelli",
+  "shelf": [{ "source": "tong_string" }]
+}

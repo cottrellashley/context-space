@@ -1,0 +1,21 @@
+{
+  "name": "Physiology",
+  "field": "life",
+  "under": "person",
+  "at": "life",
+  "modules": [
+    { "name": "heart and lungs", "holds": "pressure, flow, breathing" },
+    { "name": "balance", "holds": "kidneys, hormones, temperature" },
+    { "name": "movement", "holds": "muscle, bone, exercise" },
+    { "name": "food", "holds": "digestion, appetite" }
+  ],
+  "needs": {
+    "cells": "what each tissue is made of"
+  },
+  "deeper": {
+    "fluids": "blood through a vessel",
+    "optimization": "feedback, which keeps things steady"
+  },
+  "books": "Boron and Boulpaep",
+  "shelf": [{ "source": "openap" }, { "source": "hst542" }]
+}

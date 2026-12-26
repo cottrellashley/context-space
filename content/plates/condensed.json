@@ -1,0 +1,22 @@
+{
+  "name": "Condensed matter",
+  "field": "physics",
+  "under": "stone",
+  "at": "solids",
+  "modules": [
+    { "name": "crystals and bands", "holds": "lattices, phonons, metals, insulators" },
+    { "name": "magnets", "holds": "exchange, spin waves, domains" },
+    { "name": "superconductors", "holds": "Cooper pairs, the Josephson effect" },
+    { "name": "topological matter", "holds": "the quantum Hall effect" }
+  ],
+  "needs": {
+    "quantum": "one electron in a lattice",
+    "statmech": "the other billion trillion"
+  },
+  "deeper": {
+    "fieldtheory": "the same path integrals, in a metal",
+    "geometry": "the topology of a band"
+  },
+  "books": "Ashcroft and Mermin; Simon",
+  "shelf": [{ "source": "tong_solid" }, { "source": "tong_hall" }]
+}

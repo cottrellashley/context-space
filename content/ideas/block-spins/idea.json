@@ -1,0 +1,34 @@
+{
+  "name": "Block spins",
+  "say": "Replace each block of spins by its majority and look again. Away from T_c the picture flows to order or noise; at T_c it looks the same.",
+  "part": "flow",
+  "needs": ["wilson"],
+  "keywords": "Kadanoff, block spin, majority rule, 2D Ising model, Wolff cluster algorithm, correlation length, scale invariance, critical slowing down, conformal invariance, SLE",
+  "place": { "at": [232, 138], "lines": ["Block spins"] },
+  "reading": [
+    {
+      "text": "delamotte-nprg",
+      "where": "§1.4.1 Blocks of spins",
+      "page": 9,
+      "why": "Majority-rule block spins on the triangular-lattice Ising model, and the induced flow of couplings."
+    },
+    {
+      "text": "delamotte-nprg",
+      "where": "§1.5.4 The example of the two-dimensional Ising model on the triangular lattice",
+      "page": 21,
+      "why": "The block-spin recursion computed, with fixed point and critical exponents."
+    },
+    {
+      "text": "kadanoff-rsrg",
+      "where": "§III.A Results from block spin calculations",
+      "page": 15,
+      "why": "How well block-spin schemes reproduce the 2D Ising critical indices, from the 1975 results on."
+    },
+    {
+      "text": "rosten",
+      "where": "§II.A Blocking",
+      "page": 11,
+      "why": "Kadanoff blocking as the conceptual root of the exact RG, with the picture of averaging spin blocks."
+    }
+  ]
+}

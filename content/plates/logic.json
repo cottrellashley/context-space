@@ -1,0 +1,19 @@
+{
+  "name": "Mathematical logic",
+  "field": "logic",
+  "under": "quantifiers",
+  "world": "maths",
+  "at": "logic",
+  "modules": [
+    { "name": "statements", "holds": "connectives, quantifiers, formal languages" },
+    { "name": "proof", "holds": "natural deduction, soundness, completeness" },
+    { "name": "models", "holds": "compactness, Löwenheim and Skolem, nonstandard numbers" },
+    { "name": "incompleteness", "holds": "arithmetic in code, Gödel’s theorems, Tarski on truth" }
+  ],
+  "needs": {},
+  "deeper": {
+    "reason": "why these rules and not others"
+  },
+  "books": "Enderton; Boolos, Burgess and Jeffrey",
+  "shelf": [{ "source": "openlogic" }, { "source": "leary" }]
+}

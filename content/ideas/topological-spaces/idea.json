@@ -1,0 +1,28 @@
+{
+  "name": "Topological spaces",
+  "say": "A topology is a choice of which subsets count as open. Continuity, convergence and connectedness are defined from that choice alone, with no distances.",
+  "part": "top",
+  "needs": [],
+  "keywords": "topology, open set, closed set, continuity, preimage, convergence, Hausdorff, induced topology, subspace topology, product topology, quotient topology, homeomorphism, basis, neighbourhood, finite topology, Sierpinski space",
+  "place": { "at": [70, 336], "lines": ["Topological", "spaces"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 2,
+      "why": "§2.3 defines topological spaces, continuous maps, neighbourhoods and the Hausdorff property."
+    },
+    {
+      "book": "schuller",
+      "chapter": 4,
+      "why": "Topologies, the chaotic and discrete examples, induced and product topologies, convergence and continuity."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 4 Topological spaces – construction and purpose",
+      "page": 31,
+      "why": "The written notes of Lecture 4."
+    }
+  ]
+}

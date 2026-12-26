@@ -1,0 +1,124 @@
+<section>
+<h2>Two integrals that should be numbers</h2>
+<p>At one loop the path integral of $\varphi^4$ theory corrects the propagator and the four-point vertex. Use the Euclidean action of this course, $S_E=\int d^4x\,[\tfrac12(\del\varphi)^2+\tfrac12m^2\varphi^2+\tfrac{\lambda}{4!}\varphi^4]$. The <a href="#effective-action">effective action</a> to order $\lambda$ and $\lambda^2$ gives the one-particle-irreducible two- and four-point functions
+$$\begin{aligned}\Gamma^{(2)}(p)&=p^2+m^2+\frac{\lambda}{2}\int\frac{d^4k}{(2\pi)^4}\,\frac{1}{k^2+m^2}+O(\lambda^2),\\[2pt]\Gamma^{(4)}(p_i)&=\lambda-\frac{\lambda^2}{2}\big[B(p_1+p_2)+B(p_1+p_3)+B(p_1+p_4)\big]+O(\lambda^3),\end{aligned}$$
+with the bubble
+$$B(p)=\int\frac{d^4k}{(2\pi)^4}\,\frac{1}{(k^2+m^2)\big((k+p)^2+m^2\big)} .$$
+The first integral is the tadpole: two of the four legs of one vertex are joined into a loop. The $\tfrac12$ is its symmetry factor. The second is the bubble: two vertices joined by two lines. Both are supposed to be finite corrections to measured numbers, the mass and the scattering strength. Neither exists.</p>
+<figure>
+<svg class="diagram" viewBox="0 0 640 240" role="img" aria-label="The one-loop tadpole, a loop attached at one vertex to a straight line, and the one-loop bubble, two vertices joined by two lines with two external legs on each side">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M40 160 H280"/>
+    <circle cx="160" cy="105" r="55"/>
+    <circle cx="480" cy="112" r="60"/>
+    <path d="M420 112 L368 70 M420 112 L368 154 M540 112 L592 70 M540 112 L592 154"/>
+  </g>
+  <g fill="currentColor" stroke="none">
+    <circle cx="160" cy="160" r="4.5"/><circle cx="420" cy="112" r="4.5"/><circle cx="540" cy="112" r="4.5"/>
+    <path d="M86 155 L96 160 L86 165 Z"/><path d="M226 155 L236 160 L226 165 Z"/>
+    <path d="M155 45 L165 50 L155 55 Z"/>
+    <path d="M475 47 L485 52 L475 57 Z"/><path d="M485 167 L475 172 L485 177 Z"/>
+  </g>
+  <g fill="currentColor" font-size="18" text-anchor="middle" style="font-family: var(--f-ui)">
+    <text x="91" y="186" font-style="italic">p</text><text x="231" y="186" font-style="italic">p</text>
+    <text x="160" y="36" font-style="italic">k</text>
+    <text x="480" y="38" font-style="italic">k + p</text><text x="480" y="200" font-style="italic">k</text>
+    <text x="352" y="112" font-style="italic">p</text>
+    <text x="160" y="228" font-size="16">tadpole: one vertex, ω = 2</text>
+    <text x="480" y="228" font-size="16">bubble: two vertices, ω = 0</text>
+  </g>
+</svg>
+<figcaption>The two one-loop graphs of $\varphi^4$ theory with a divergent integral. Left, the tadpole, which shifts the mass. Right, the bubble in one channel, $-\tfrac12\lambda^2B(p)$, which corrects the coupling; momentum $p$ enters on the left and flows round the loop. The number $\omega$ is the power of the cutoff each graph grows with, and $\omega=0$ means a logarithm.</figcaption>
+</figure>
+<p>Count powers of $k$ at large $k$. The measure $d^4k$ gives $k^3\,dk$. The tadpole's integrand falls like $k^{-2}$, so the integral grows like $\int^{\Lambda}k\,dk\sim\Lambda^2$. The bubble falls like $k^{-4}$, so it grows like $\int^{\Lambda}dk/k=\ln\Lambda$. Cut both off at $|k|=\Lambda$ and you can do them exactly:
+$$\begin{aligned}\int^{\Lambda}\frac{d^4k}{(2\pi)^4}\frac{1}{k^2+m^2}&=\frac{1}{16\pi^2}\Big[\Lambda^2-m^2\ln\Big(1+\frac{\Lambda^2}{m^2}\Big)\Big],\\[2pt]B(0)=\int^{\Lambda}\frac{d^4k}{(2\pi)^4}\frac{1}{(k^2+m^2)^2}&=\frac{1}{16\pi^2}\Big[\ln\Big(1+\frac{\Lambda^2}{m^2}\Big)-\frac{\Lambda^2}{\Lambda^2+m^2}\Big].\end{aligned}$$
+The mass shift is $\delta m^2\approx\lambda\Lambda^2/(32\pi^2)$, quadratic in the cutoff. The four-point function becomes $\Gamma^{(4)}\approx\lambda-\frac{3\lambda^2}{16\pi^2}\ln\frac{\Lambda}{m}$, logarithmic. Both blow up as $\Lambda\to\infty$, and nothing in the theory tells us what $\Lambda$ is.</p>
+</section>
+
+<section>
+<h2>Watching an integral diverge</h2>
+<p>Every one-loop integral of this type has the form $I_a(d)=\int\frac{d^dk}{(2\pi)^d}\,(k^2+m^2)^{-a}$, with $a=1$ for the tadpole and $a=2$ for the bubble at zero momentum. Go to spherical coordinates. The angular integral gives the area $\Omega_d=2\pi^{d/2}/\Gamma(d/2)$ of the unit sphere $S^{d-1}$, and what is left is one radial integral,
+$$I_a(d)=\frac{\Omega_d}{(2\pi)^d}\int_0^\infty dk\,\frac{k^{d-1}}{(k^2+m^2)^a}.$$
+At large $k$ the integrand behaves like $k^{d-1-2a}$, so the integral converges when $\omega=d-2a$ is negative, diverges like $\Lambda^{\omega}$ when $\omega$ is positive, and diverges like $\ln\Lambda$ on the boundary $\omega=0$. When it converges it equals the master formula $\frac{\Gamma(a-d/2)}{(4\pi)^{d/2}\Gamma(a)}m^{d-2a}$.</p>
+<figure class="sim" data-sim="cutoff" data-opts='{"d":4,"a":1,"m":1,"L":30,"view":"log"}'>
+<figcaption>Left: the radial integrand times $k$, against $\ln k$, so the shaded area is exactly the integral up to the cutoff $\Lambda$. Right: $I(\Lambda)$ on log–log axes. For the tadpole ($a=1$) the area sits in the last few e-folds below $\Lambda$. Switch to the bubble ($a=2$): the curve flattens into a plateau at height $1/(8\pi^2)$, so every e-fold of momentum adds the same area, which is what a logarithm is. Then lower $d$ slowly from 4 towards 3 and watch the bubble converge, slowly at first.</figcaption>
+</figure>
+<p>Try two settings in the simulation deliberately. Set $a=2$ and $d=3.9$: the integral converges, but its distance from the limit shrinks only like $\Lambda^{-0.1}$, and the limit itself is large because $\Gamma(2-d/2)$ has a pole at $d=4$. That pole is the logarithm of $d=4$ seen from a nearby dimension, and it is the starting point of <a href="#regularization">dimensional regularization</a>. Then set $d=1$: the tadpole is $1/(2m)$, the ground-state $\vev{x^2}$ of a harmonic oscillator of unit mass and frequency $m$. Quantum mechanics has no ultraviolet divergences.</p>
+</section>
+
+<section>
+<h2>The same divergence at one point</h2>
+<p>Momentum space hides the physics. Go back to position space. The free propagator $G(x-y)=\vev{\varphi(x)\varphi(y)}_0=\int\frac{d^dk}{(2\pi)^d}\frac{\ee^{\ii k\cdot(x-y)}}{k^2+m^2}$ is finite whenever $x\neq y$ and singular as the points meet:
+$$G(x)\approx\frac{\Gamma(d/2-1)}{4\pi^{d/2}}\,\frac{1}{|x|^{d-2}}\quad(|x|\ll 1/m),\qquad G(x)\approx\frac{1}{4\pi^2x^2}\ \text{ in } d=4 .$$
+The interaction $\frac{\lambda}{4!}\varphi(x)^4$ multiplies four fields at the same point. Contract two of them with each other and you get $G(x,x)=G(0)$, the propagator evaluated on its own singularity, which is the tadpole. Large $k$ and small $|x-y|$ are the same limit, and $\int^{\Lambda}k\,dk\sim\Lambda^2$ is the momentum-space version of $1/x^2$ evaluated at $x=0$.</p>
+<p>The bubble is $B(p)=\int d^4y\,\ee^{-\ii p\cdot y}\,G(y)^2$, the product of two propagators between the same pair of points. Near $y=0$, $G(y)^2\approx 1/(16\pi^4y^4)$, and in four dimensions $d^4y=2\pi^2r^3dr$, so
+$$\int_{|y|\gt a}d^4y\,\frac{1}{16\pi^4y^4}=\frac{2\pi^2}{16\pi^4}\int_a^{1/m}\frac{dr}{r}=\frac{1}{8\pi^2}\ln\frac{1}{ma}.$$
+A short-distance cutoff $a$ plays the role of $1/\Lambda$, and the coefficient $\frac{1}{8\pi^2}$ matches the momentum-space $\frac{1}{8\pi^2}\ln\frac{\Lambda}{m}$. The power $|y|^{-4}$ is exactly the borderline power that fails to be integrable in four dimensions. In $d$ dimensions $G^2\sim|y|^{-2(d-2)}$ is integrable at the origin when $2(d-2)\lt d$, that is when $d\lt 4$.</p>
+</section>
+
+<section>
+<h2>Rough fields and products of distributions</h2>
+<p>Here is the deeper reason. Under the free Gaussian measure, $\vev{\varphi(x)^2}_0=G(0)$, which is infinite in every $d\ge 2$. A typical configuration in the path integral is not a function at all. In $d=1$ it is a Brownian path, continuous but nowhere differentiable, and $G(0)=1/(2m)$ is finite. In $d\ge 2$ it is a distribution, something that only makes sense smeared against a test function. The action asks for $\varphi(x)^4$, the fourth power of a distribution, and there is no such thing in general.</p>
+<p>The propagator itself is harmless as a distribution, since $|x|^{2-d}$ is locally integrable. The trouble starts with products. $G(x)^2$ is a perfectly good function away from $x=0$, and the question is whether it extends across the origin as a distribution. In $d\lt 4$ it is locally integrable and extends uniquely. In $d=4$ it extends, but not uniquely: two extensions with the same short-distance scaling differ by a multiple of $\delta^4(x)$. That ambiguity is a local term, and it will become a <a href="#counterterms">counterterm</a>.</p>
+<details class="derivation"><summary>Derivation: extending $1/x^4$ across the origin</summary>
+<p>For a radial function in four dimensions $\Box f=f''+\frac{3}{r}f'$. A short calculation with $f=\ln(\mu^2r^2)/r^2$ gives, for $x\neq0$,
+$$\frac{1}{x^4}=-\frac14\,\Box\,\frac{\ln(\mu^2x^2)}{x^2}.$$
+The right-hand side is a derivative of a locally integrable function, so it defines a distribution on all of $\R^4$ that agrees with $1/x^4$ away from the origin. The scale $\mu$ is arbitrary, and changing it moves the distribution only at the origin. Using $\Box\frac{1}{x^2}=-4\pi^2\delta^4(x)$ (the statement that $\frac{1}{4\pi^2x^2}$ is the Green's function of $-\Box$),
+$$\mu\frac{\partial}{\partial \mu}\Big[-\frac14\Box\frac{\ln(\mu^2x^2)}{x^2}\Big]=-\frac12\,\Box\frac{1}{x^2}=2\pi^2\,\delta^4(x).$$
+The coefficient is $\Omega_4=2\pi^2$, the same area that multiplied $\int dr/r$ above. Apply it to the four-point function: each of the three channels contributes $-\frac{\lambda^2}{2}\int G^2$ with $G^2=\frac{1}{16\pi^4x^4}$, so $\mu\partial_\mu\Gamma^{(4)}=-\frac{3\lambda^2}{2}\cdot\frac{2\pi^2}{16\pi^4}=-\frac{3\lambda^2}{16\pi^2}$ at fixed $\lambda$. Keeping the physics fixed while $\mu$ changes requires $\mu\,d\lambda/d\mu=+\frac{3\lambda^2}{16\pi^2}$, the one-loop β-function of <a href="#running">running couplings</a>. This way of removing the divergence is called differential renormalization, and $\mu$ is the renormalization scale.</p>
+</details>
+</section>
+
+<section>
+<h2>Ultraviolet and infrared</h2>
+<p>Everything so far is an ultraviolet divergence: large momentum, short distance, fields at coincident points. A loop integral can also diverge at small momentum, which is long distance. The massless bubble at zero external momentum, $\int d^4k/k^4$, diverges at both ends: logarithmically in the ultraviolet and logarithmically in the infrared. In the simulation, take $d\lt 2a$ and lower $m$: the exact value grows like $m^{d-2a}$, because the mass is what was cutting off the small-$k$ region.</p>
+<p>The two kinds of divergence mean different things. Ultraviolet divergences come from the diagonal, so their divergent parts are local: polynomials in the external momenta, or derivatives of $\delta$-functions in position space. That is why finitely many local counterterms can absorb them. Infrared divergences come from long distances and are physical. They signal that a question was badly posed, such as asking for the probability of scattering an electron without emitting any soft photons (the divergences cancel in inclusive rates, the Bloch–Nordsieck mechanism), or that the vacuum was chosen wrongly. In $d=2$ the massless scalar propagator itself is infrared divergent, the field-theory face of the Coleman–Mermin–Wagner theorem. The rest of this region is about the ultraviolet.</p>
+</section>
+
+<aside class="lens">
+<p>The propagator is the integral kernel of $(\Delta+m^2)^{-1}$, a function on $M\times M$ that is smooth off the diagonal $\{(x,x)\}$ and blows up on it like $d(x,y)^{2-d}$. The heat kernel makes the blow-up precise. If $K_t(x,y)$ is the kernel of $\ee^{-t\Delta}$, then
+$$G(x,x)=\int_0^\infty dt\,\ee^{-tm^2}K_t(x,x),\qquad K_t(x,x)\sim\frac{1}{(4\pi t)^{d/2}}\big(a_0+a_1t+a_2t^2+\cdots\big)\quad(t\to0).$$
+Small $t$ is short distance, so the ultraviolet lives in the small-$t$ end of the integral. On a Riemannian manifold the Seeley–DeWitt coefficients $a_k(x)$ are local curvature invariants: $a_0=1$, $a_1=R/6$ for the scalar Laplacian, and $a_2$ is built from $R^2$, $R_{\mu\nu}R^{\mu\nu}$, $R_{\mu\nu\rho\sigma}R^{\mu\nu\rho\sigma}$ and $\nabla^2R$. In $d=4$, cutting the $t$-integral off at $t=1/\Lambda^2$ gives
+$$G(x,x)=\frac{1}{16\pi^2}\Big[\Lambda^2-\big(m^2-\tfrac{R}{6}\big)\ln\frac{\Lambda^2}{m^2}\Big]+\text{finite},$$
+which reduces to the flat-space tadpole when $R=0$. The divergences only know the geometry at $x$, through curvature invariants. The same asymptotic series proves the <a href="#anomalies">index theorem</a>. For a Dirac operator, $\operatorname{ind}D=\operatorname{Str}\ee^{-tD^2}$ for every $t\gt0$; letting $t\to0$ keeps only the $t^0$ term, the supertrace of $a_{d/2}$, which integrates to the $\hat A$-genus times the Chern character. The coefficient $a_{d/2}$, computed for $\Delta+m^2$, is also what multiplies the logarithmic divergence of the one-loop effective action $\frac12\ln\det(\Delta+m^2)$ in $d$ dimensions. Ultraviolet divergences and index theorems are read off the same heat-kernel expansion (Nakahara, chapter 12).</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>This page diagnosed two one-loop divergences. It did not say which diagrams diverge at higher orders; <a href="#power-counting">power counting</a> answers that with one number per diagram. It did not make anything finite; <a href="#regularization">regularization</a> does that on purpose, in several ways that each break something. And it did not explain why the divergences are harmless. The short answer, developed in <a href="#renormalization-idea">the idea of renormalization</a>, is that $m$ and $\lambda$ in the action were never the measured mass and coupling. Once predictions are written in terms of measured quantities, $\Lambda$ drops out.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="0.02916" data-tol="0.03">
+    <p class="stem">Predict, then check in the simulation: set $d=4$, $a=2$ (the bubble) and $m=1$. By how much does $I(\Lambda)$ grow when $\Lambda$ goes from 100 to 1000? Give a decimal.</p>
+    <div class="why"><p>For $\Lambda\gg m$, $I(\Lambda)\approx\frac{1}{16\pi^2}\big[\ln\frac{\Lambda^2}{m^2}-1\big]$, so a factor of 10 in $\Lambda$ adds $\frac{2\ln10}{16\pi^2}=\frac{\ln 10}{8\pi^2}\approx0.0292$. The same amount is added between 1000 and 10 000: each decade contributes equally, which is the plateau in the left panel.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">In which spacetime dimension is the tadpole $\int\frac{d^dk}{(2\pi)^d}\frac{1}{k^2+m^2}$ logarithmically divergent?</p>
+    <ul>
+      <li>$d=1$ <span class="why">In $d=1$ it is finite and equals $1/(2m)$, the oscillator's $\vev{x^2}$.</span></li>
+      <li data-correct>$d=2$ <span class="why">$\omega=d-2a=2-2=0$. The integrand $k\,dk/k^2$ gives $\ln\Lambda$, which is why normal ordering is needed for $\varphi^4$ in two dimensions.</span></li>
+      <li>$d=3$ <span class="why">$\omega=1$: the divergence is linear in $\Lambda$.</span></li>
+      <li>$d=4$ <span class="why">$\omega=2$: quadratic, with a subleading $m^2\ln\Lambda$.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">In position space, why is the four-dimensional bubble only logarithmically divergent?</p>
+    <ul>
+      <li>$G(y)$ itself is not integrable near $y=0$. <span class="why">$G\sim|y|^{-2}$ is integrable in four dimensions; the single propagator is a fine distribution.</span></li>
+      <li>The mass $m$ is too small to cut off the integral. <span class="why">The mass controls large $|y|$, the infrared end. The divergence is at small $|y|$.</span></li>
+      <li data-correct>$G(y)^2\sim|y|^{-4}$, and $|y|^{-4}$ just fails to be integrable at the origin of $\R^4$. <span class="why">With $d^4y=2\pi^2r^3dr$ the integral near the origin is $\int dr/r$. One power less singular and it would converge; one more and it would diverge like $1/a$.</span></li>
+      <li>The external momentum $p$ makes the integrand oscillate. <span class="why">The phase $\ee^{-\ii p\cdot y}$ is 1 near $y=0$ and does nothing to the short-distance behaviour.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">Show that a lattice-like short-distance cutoff $a$ in position space and a momentum cutoff $\Lambda$ give the same logarithm for the bubble, with $\Lambda\leftrightarrow 1/a$.</p>
+    <div class="hint"><p>For $|y|\ll1/m$, $G(y)\approx\frac{1}{4\pi^2y^2}$, so $G^2\approx\frac{1}{16\pi^4y^4}$. Integrate over the shell $a\lt|y|\lt 1/m$ with $d^4y=2\pi^2r^3\,dr$.</p></div>
+    <div class="hint"><p>In momentum space, $B(0)=\frac{1}{16\pi^2}\big[\ln(1+\Lambda^2/m^2)-\frac{\Lambda^2}{\Lambda^2+m^2}\big]$. Expand for $\Lambda\gg m$.</p></div>
+    <div class="answer"><p>Position space gives $\frac{2\pi^2}{16\pi^4}\ln\frac{1}{ma}=\frac{1}{8\pi^2}\ln\frac{1}{ma}$. Momentum space gives $\frac{1}{16\pi^2}\big[2\ln\frac{\Lambda}{m}-1\big]=\frac{1}{8\pi^2}\ln\frac{\Lambda}{m}-\frac{1}{16\pi^2}$. The coefficients of the logarithm agree, and the constants differ. The coefficient of the logarithm is universal; the constant depends on how you cut off, and it is exactly the kind of number renormalization will absorb.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Explain why ultraviolet divergences can be cancelled by local terms in the action, such as $\varphi^2$ and $\varphi^4$ at a single point, while infrared divergences cannot.</p>
+    <div class="answer"><p>Ultraviolet divergences come from regions where some vertices of a diagram approach each other, the diagonal of $M\times M$ in position space. The divergent part is concentrated at coincident points, so it is a $\delta$-function or a finite number of its derivatives. In momentum space the same statement is that differentiating a diagram with respect to an external momentum lowers its degree of divergence, so the divergent part is a polynomial in external momenta. Polynomials in momenta are local terms. Infrared divergences come from large separations, where the dependence on external momenta is non-polynomial (logarithms of $p^2$, for example), so no local term can cancel them. They are physical, and are cured by asking better questions (inclusive rates) or by finding the right vacuum.</p></div>
+  </div>
+</div>

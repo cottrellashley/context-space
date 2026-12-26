@@ -1,0 +1,21 @@
+{
+  "name": "Infection and immunity",
+  "field": "life",
+  "under": "cell",
+  "at": "cells",
+  "modules": [
+    { "name": "microbiology", "holds": "bacteria, viruses, parasites" },
+    { "name": "immunology", "holds": "inflammation, antibodies, T cells" },
+    { "name": "memory", "holds": "vaccines, allergy, autoimmunity" },
+    { "name": "epidemiology", "holds": "spread, immunity in a crowd" }
+  ],
+  "needs": {
+    "cells": "recognition at a cell’s surface"
+  },
+  "deeper": {
+    "mathbio": "how an epidemic grows and stops",
+    "evolution": "why resistance appears"
+  },
+  "books": "Murphy and Weaver (Janeway)",
+  "shelf": [{ "source": "janeway" }, { "source": "hst176" }, { "source": "snowden" }]
+}

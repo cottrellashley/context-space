@@ -1,0 +1,38 @@
+{
+  "name": "Chemistry",
+  "world": "matter",
+  "say": "How atoms join, and what follows.",
+  "scale": "from an atom to a crystal",
+  "complexity": "atoms holding on to one another",
+  "time": "for 13.6 billion years",
+  "since": 7,
+  "hero": "molecule",
+  "figures": [
+    {
+      "draw": "molecule",
+      "mark": "molecule",
+      "height": [104, 150],
+      "column": 0,
+      "row": 0,
+      "up": 0.7,
+      "order": ["organic", "physchem", "analytical"]
+    },
+    {
+      "draw": "snowflake",
+      "mark": "crystal",
+      "height": [78, 116],
+      "column": 1,
+      "row": 1,
+      "up": 0.2,
+      "order": ["inorganic"]
+    }
+  ],
+  "order": ["physchem", "inorganic", "organic", "analytical"],
+  "cut": "by branch",
+  "why": "The physics behind every reaction, the chemistry of all the elements, the chemistry of carbon, and the tools that show what you have. American degrees count biochemistry as the fifth branch. Here it opens the next field.",
+  "link": {
+    "name": "Chemistry at UMass Amherst",
+    "url": "https://www.umass.edu/chemistry/acs-certified-bs-degree"
+  },
+  "start": ["mcmurry", "mcbride"]
+}

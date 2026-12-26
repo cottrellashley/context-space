@@ -1,0 +1,35 @@
+{
+  "name": "Gaussian integrals & Wick",
+  "say": "A free theory is a Gaussian integral; its value is a determinant, its moments are sums over pairings, its propagator an inverse matrix.",
+  "part": "hist",
+  "needs": ["paths"],
+  "keywords": "Gaussian integral, determinant, generating function, source, Wick's theorem, pairings, double factorial, Fresnel integral, i epsilon prescription, Feynman propagator, inverse kernel, Green's function, Gaussian measure, Cameron-Martin, zeta function regularisation, functional determinant",
+  "place": { "at": [176, 304], "lines": ["Gaussian", "integrals", "& Wick"], "nudge": [0, 5] },
+  "books": [{ "book": "nakahara", "chapter": 1 }],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§2.2 Free field theory (ch. QFT in zero dimensions)",
+      "page": 24,
+      "why": "Gaussian integrals over R^n with M⁻¹ as the propagator, leading to Wick's theorem as a sum over pairings."
+    },
+    {
+      "text": "polyak",
+      "where": "§2.1–2.3 Gauss integrals, correlation functions, Wick's theorem",
+      "page": 3,
+      "why": "Crisp finite-dimensional statements: correlators are sums over pairings weighted by A⁻¹."
+    },
+    {
+      "text": "osborn",
+      "where": "§1.3 Gaussian Integrals and Extensions Over Multi-Dimensional Coordinates",
+      "page": 17,
+      "why": "The multi-dimensional Gaussian with sources, reading off the inverse kernel as the propagator."
+    },
+    {
+      "text": "etingof",
+      "where": "§3.1 Wick's theorem",
+      "page": 50,
+      "why": "Rigorous statement and proof of Wick's theorem, the base of the Feynman calculus."
+    }
+  ]
+}

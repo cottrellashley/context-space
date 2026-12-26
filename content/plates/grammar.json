@@ -1,0 +1,19 @@
+{
+  "name": "Grammar and meaning",
+  "field": "language",
+  "under": "book",
+  "at": "language",
+  "modules": [
+    { "name": "morphology", "holds": "roots, endings, compounds" },
+    { "name": "syntax", "holds": "phrases, movement" },
+    { "name": "semantics", "holds": "truth, scope, reference" },
+    { "name": "pragmatics", "holds": "what is said and what is meant" }
+  ],
+  "needs": {},
+  "deeper": {
+    "logic": "all, some and not, made exact",
+    "computability": "grammars that are machines"
+  },
+  "books": "Fromkin, Rodman and Hyams; Heim and Kratzer",
+  "shelf": [{ "source": "iatridou" }, { "source": "heim" }, { "source": "m24251" }]
+}

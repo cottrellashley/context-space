@@ -1,0 +1,58 @@
+{
+  "name": "Computing",
+  "world": "matter",
+  "say": "How to make matter calculate.",
+  "scale": "from a transistor to a world of wires",
+  "complexity": "machines that follow instructions",
+  "time": "for eighty years",
+  "since": 0,
+  "hero": "phone",
+  "figures": [
+    {
+      "draw": "chip",
+      "mark": "chip",
+      "height": [66, 108],
+      "column": 0,
+      "row": 1,
+      "up": 0.1,
+      "order": ["electronics", "devices", "chips"]
+    },
+    {
+      "draw": "phone",
+      "mark": "machine",
+      "height": [82, 140],
+      "column": 1,
+      "row": 0,
+      "up": 0.8,
+      "order": ["learning", "robots", "systems", "machines", "qcomputing"]
+    },
+    {
+      "draw": "searchTree",
+      "height": [68, 112],
+      "column": 0,
+      "row": 0,
+      "up": 0.6,
+      "order": ["algorithms", "languages", "cryptography"]
+    }
+  ],
+  "order": [
+    "electronics",
+    "devices",
+    "chips",
+    "machines",
+    "algorithms",
+    "languages",
+    "systems",
+    "cryptography",
+    "learning",
+    "robots",
+    "qcomputing"
+  ],
+  "cut": "by layer",
+  "why": "Matter at the bottom, learning at the top. The hardware half climbs out of materials science, and it meets the software half at computer architecture. At Illinois it is the materials department that teaches the road from energy bands to lithography.",
+  "link": {
+    "name": "Electronic materials at Illinois",
+    "url": "https://mse460.matse.illinois.edu/syllabus/"
+  },
+  "start": ["hu", "erickson", "goodfellow"]
+}

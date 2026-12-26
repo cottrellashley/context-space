@@ -1,0 +1,21 @@
+{
+  "name": "Relativity",
+  "field": "physics",
+  "under": "galaxy",
+  "at": "gr",
+  "modules": [
+    { "name": "special relativity", "holds": "light cones, slow clocks, mass as energy" },
+    { "name": "curved spacetime", "holds": "metrics, geodesics, Einstein’s equations" },
+    { "name": "black holes", "holds": "horizons, spin, singularities" },
+    { "name": "gravitational waves", "holds": "ripples, mergers, detectors" }
+  ],
+  "needs": {
+    "em": "a speed of light that no one can catch",
+    "geometry": "metrics, connections and curvature"
+  },
+  "deeper": {
+    "instruments": "catching a ripple smaller than a proton"
+  },
+  "books": "Carroll; Misner, Thorne and Wheeler",
+  "shelf": [{ "source": "tong_gr" }, { "source": "carroll" }]
+}

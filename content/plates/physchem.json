@@ -1,0 +1,21 @@
+{
+  "name": "Physical chemistry",
+  "field": "chemistry",
+  "under": "molecule",
+  "at": "molecules",
+  "modules": [
+    { "name": "quantum chemistry", "holds": "orbitals, bonds, spectra" },
+    { "name": "energy and equilibrium", "holds": "free energy, solutions, electrochemistry" },
+    { "name": "rates", "holds": "transition states, catalysis" },
+    { "name": "surfaces", "holds": "adsorption, colloids" }
+  ],
+  "needs": {
+    "quantum": "orbitals, which shape the bond",
+    "statmech": "free energy, which picks the direction"
+  },
+  "deeper": {
+    "algebra": "the symmetry of a molecule"
+  },
+  "books": "Atkins and de Paula",
+  "shelf": [{ "source": "m560" }]
+}

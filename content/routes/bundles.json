@@ -1,0 +1,20 @@
+{
+  "name": "The road to fibre bundles",
+  "say": "From open sets to curvature by the shortest honest road, ending where a gauge field turns out to be a connection.",
+  "ideas": [
+    "topological-spaces",
+    "manifolds",
+    "tangent-vectors",
+    "tensor-fields",
+    "forms",
+    "lie-groups",
+    "group-actions",
+    "fibre-bundles",
+    "principal-bundles",
+    "bundle-connections",
+    "parallel-transport",
+    "curvature",
+    "covariant-derivative",
+    "connections"
+  ]
+}

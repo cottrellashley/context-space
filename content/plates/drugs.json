@@ -1,0 +1,22 @@
+{
+  "name": "Disease and drugs",
+  "field": "life",
+  "under": "person",
+  "at": "life",
+  "modules": [
+    { "name": "pathology", "holds": "inflammation, tumours, decay" },
+    { "name": "pharmacology", "holds": "receptors, dose and response" },
+    { "name": "what the body does to a drug", "holds": "uptake, breakdown" },
+    { "name": "trials", "holds": "placebos, randomization, safety" }
+  ],
+  "needs": {
+    "physiology": "the body when it works",
+    "statistics": "whether a treatment does anything"
+  },
+  "deeper": {
+    "immunity": "cures that rouse the body’s defences",
+    "organic": "building the molecule"
+  },
+  "books": "Rang and Dale",
+  "shelf": [{ "source": "hst151" }, { "source": "hst035" }]
+}

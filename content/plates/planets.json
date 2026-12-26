@@ -1,0 +1,21 @@
+{
+  "name": "Planets",
+  "field": "earth",
+  "under": "saturn",
+  "at": "earth",
+  "modules": [
+    { "name": "the solar system", "holds": "birth, orbits, debris" },
+    { "name": "surfaces", "holds": "craters, volcanoes, ice" },
+    { "name": "air", "holds": "atmospheres won and lost" },
+    { "name": "other suns", "holds": "exoplanets, signs of life" }
+  ],
+  "needs": {
+    "rocks": "the one planet we can dig"
+  },
+  "deeper": {
+    "stars": "the discs they form in",
+    "biochem": "what life would need"
+  },
+  "books": "de Pater and Lissauer",
+  "shelf": [{ "source": "m12400" }, { "source": "m12425" }]
+}

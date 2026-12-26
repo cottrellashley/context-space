@@ -1,0 +1,18 @@
+{
+  "name": "The early modern world",
+  "field": "history",
+  "under": "ship",
+  "at": "history",
+  "modules": [
+    { "name": "oceans crossed", "holds": "conquest, silver, slavery" },
+    { "name": "print and reform", "holds": "Luther, wars of religion" },
+    { "name": "land empires", "holds": "Ottomans, Mughals, Ming and Qing" },
+    { "name": "new certainties", "holds": "science, the Enlightenment" }
+  ],
+  "needs": {},
+  "deeper": {
+    "medieval": "the world it broke up",
+    "histsci": "Copernicus to Newton"
+  },
+  "shelf": [{ "source": "wrightson" }, { "source": "merriman" }]
+}

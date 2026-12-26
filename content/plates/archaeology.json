@@ -1,0 +1,19 @@
+{
+  "name": "Archaeology",
+  "field": "history",
+  "under": "dolmen",
+  "at": "history",
+  "modules": [
+    { "name": "finding and digging", "holds": "surveys, layers, context" },
+    { "name": "dating", "holds": "radiocarbon, tree rings" },
+    { "name": "remains", "holds": "bones, seeds, ancient DNA" },
+    { "name": "things", "holds": "tools, pots, graves" }
+  ],
+  "needs": {},
+  "deeper": {
+    "atoms": "carbon that keeps time",
+    "genetics": "DNA from old bone"
+  },
+  "books": "Renfrew and Bahn",
+  "shelf": [{ "source": "m3986" }]
+}

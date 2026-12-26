@@ -1,0 +1,70 @@
+{
+  "name": "The path integral",
+  "short": "Path integral",
+  "say": "Quantum mechanics as a sum over histories, and the calculus that grows out of it: Gaussian integrals, diagrams and the effective action.",
+  "where": "Quantum mechanics, from the size of an atom downward: wherever an amplitude is a sum over histories.",
+  "was": ["fields"],
+  "size": [664, 664],
+  "leans": [],
+  "parts": [
+    {
+      "id": "hist",
+      "name": "Sum over histories",
+      "say": "one particle, every path",
+      "at": [36, 58],
+      "order": [
+        "paths",
+        "oscillator",
+        "classical-limit",
+        "gaussian",
+        "fermions",
+        "fields",
+        "euclid",
+        "instantons"
+      ]
+    },
+    {
+      "id": "pert",
+      "name": "Diagrams",
+      "say": "perturbation theory",
+      "at": [342, 190],
+      "order": ["zerod", "diagrams", "effective-action", "loops"]
+    }
+  ],
+  "coming": [
+    {
+      "name": "Correlation functions and sources",
+      "from": { "skinner": "3.1.3", "mackenzie": "7", "srednicki": "6–7", "etingof": "6.3–6.5" }
+    },
+    {
+      "name": "Ordering, roughness and the measure",
+      "from": { "skinner": "3.2", "grosche": "II.2–II.3", "etingof": "1.3, 7.6–7.8" }
+    },
+    { "name": "Changing variables in a path integral", "from": { "grosche": "II.4–II.5, III.3–III.5" } },
+    { "name": "Paths that cannot be deformed", "from": { "mackenzie": "4.1–4.2", "etingof": "6.10–6.14" } },
+    { "name": "The operator side", "from": { "etingof": "7.1–7.5, 7.9–7.11", "osborn": "1.1" } },
+    { "name": "Effective quantum mechanics", "from": { "skinner": "3.3" } },
+    { "name": "The worldline", "from": { "skinner": "3.4" } },
+    { "name": "Trees and classical solutions", "from": { "etingof": "3.7–3.12" } },
+    { "name": "Quantum mechanics for fermions", "from": { "etingof": "9" } },
+    { "name": "Supersymmetry and localization", "from": { "skinner": "2.5", "etingof": "14.1–14.7" } },
+    { "name": "Matrix integrals", "from": { "etingof": "4–5", "marino": "4.1–4.2" } },
+    {
+      "name": "Asymptotic series and Borel summation",
+      "from": { "etingof": "2.5", "marino": "2", "abs": "2", "skinner": "2.3" }
+    },
+    { "name": "Trans-series and resurgence", "from": { "abs": "2–6", "marino": "2–4" } },
+    { "name": "Functional determinants", "from": { "dunne": "1–8", "srednicki": "53", "etingof": "12.3" } },
+    {
+      "name": "The generating functional with interactions",
+      "from": {
+        "srednicki": "9",
+        "osborn": "2.2",
+        "mackenzie": "8.2",
+        "polyak": "4.3–4.5",
+        "etingof": "13.1–13.2"
+      }
+    },
+    { "name": "Symmetries of the integral", "from": { "skinner": "6.2–6.3", "osborn": "3.2" } }
+  ]
+}

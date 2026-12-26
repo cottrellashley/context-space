@@ -1,0 +1,53 @@
+{
+  "name": "The arts",
+  "world": "mind",
+  "say": "Things made to be seen and heard.",
+  "scale": "from a poem to a cathedral",
+  "complexity": "things made to be felt",
+  "time": "for 50,000 years",
+  "since": 1.54,
+  "hero": "violin",
+  "figures": [
+    {
+      "draw": "book",
+      "mark": "book",
+      "height": [52, 84],
+      "column": 0,
+      "row": 0,
+      "up": 0.8,
+      "order": ["poetry", "drama", "novel"]
+    },
+    {
+      "draw": "violin",
+      "mark": "violin",
+      "height": [76, 128],
+      "column": 0,
+      "row": 1,
+      "up": 0.4,
+      "order": ["harmony", "musichistory"]
+    },
+    {
+      "draw": "painting",
+      "mark": "wall",
+      "height": [62, 104],
+      "column": 1,
+      "row": 1,
+      "up": 0.75,
+      "order": ["painting", "film"]
+    },
+    {
+      "draw": "temple",
+      "mark": "building",
+      "height": [58, 96],
+      "column": 1,
+      "row": 0,
+      "up": 0.25,
+      "order": ["buildings"]
+    }
+  ],
+  "order": ["poetry", "drama", "novel", "harmony", "musichistory", "painting", "buildings", "film"],
+  "cut": "by form",
+  "why": "Each form has its own craft. Only harmony stacks the way physics does: Cambridge teaches it in three steps, one for each year of the degree. The dotted lines lead to the physics and the psychology under each craft.",
+  "link": { "name": "Music at Cambridge", "url": "https://www.mus.cam.ac.uk/cambridge-music-course" },
+  "start": ["hammer", "omt", "met"]
+}

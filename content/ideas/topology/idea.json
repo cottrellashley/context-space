@@ -1,0 +1,41 @@
+{
+  "name": "Winding and θ-vacua",
+  "say": "Gauge fields fall into sectors labelled by an integer winding number, and tunnelling between them turns the vacuum into a θ-vacuum.",
+  "part": "geo",
+  "needs": ["instantons", "connections"],
+  "keywords": "homotopy groups, fundamental group, winding number, degree, pi_3(SU(2)), BPST instanton, instanton number, second Chern number, Chern–Simons number, Bogomolny bound, large gauge transformation, theta vacuum, theta term, strong CP problem, axion, particle on a ring",
+  "place": { "at": [262, 318], "lines": ["Winding and", "θ-vacua"] },
+  "books": [
+    { "book": "nakahara", "chapter": 4 },
+    { "book": "nakahara", "chapter": 9 },
+    { "book": "nakahara", "chapter": 10 },
+    { "book": "nakahara", "chapter": 11 },
+    { "book": "schuller", "chapter": 5 }
+  ],
+  "reading": [
+    {
+      "text": "vandoren",
+      "where": "§2 Winding number and embeddings",
+      "page": 7,
+      "why": "Instanton winding number as a map S³ → SU(2) and how SU(2) embeds in SU(N)."
+    },
+    {
+      "text": "tong-gauge",
+      "where": "§2.3 Instantons",
+      "page": 62,
+      "why": "Finite-action configurations, self-dual Yang–Mills equations and their topological charge."
+    },
+    {
+      "text": "tong-gauge",
+      "where": "§2.2 The Theta Term",
+      "page": 49,
+      "why": "The θ-term, the Chern–Simons functional and θ-vacua (§2.2.2)."
+    },
+    {
+      "text": "skinner",
+      "where": "§8.5 Topological terms and the vacuum angle (ch. Perturbative Non-Abelian Gauge Theory)",
+      "page": 197,
+      "why": "The θ-term as a metric-independent topological invariant of the bundle."
+    }
+  ]
+}

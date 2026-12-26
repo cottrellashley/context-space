@@ -1,0 +1,22 @@
+{
+  "name": "Cosmology",
+  "field": "physics",
+  "under": "galaxy",
+  "at": "galaxy",
+  "modules": [
+    { "name": "expansion", "holds": "redshift, Friedmann’s equations, dark energy" },
+    { "name": "the first minutes", "holds": "light elements, relics" },
+    { "name": "the oldest light", "holds": "the microwave background" },
+    { "name": "structure", "holds": "dark matter, inflation, the first galaxies" }
+  ],
+  "needs": {
+    "relativity": "space that stretches",
+    "statmech": "a hot gas that cools"
+  },
+  "deeper": {
+    "fieldtheory": "inflation, and why matter won",
+    "stars": "the candles that mark distance"
+  },
+  "books": "Dodelson; Ryden",
+  "shelf": [{ "source": "tong_cos" }, { "source": "bailyn" }, { "source": "guth" }]
+}

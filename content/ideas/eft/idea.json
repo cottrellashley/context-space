@@ -1,0 +1,35 @@
+{
+  "name": "Effective field theory",
+  "say": "Below the mass of a heavy particle its effects collapse into local interactions suppressed by powers of E/M, and a few couplings describe everything.",
+  "part": "flow",
+  "needs": ["fixed-points"],
+  "keywords": "effective field theory, matching, Fermi theory, Wilson coefficients, power counting, decoupling, Appelquist–Carazzone, non-renormalizable, naturalness, hierarchy problem, unitarity, Weinberg operator",
+  "place": { "at": [486, 152], "lines": ["Effective", "field theory"] },
+  "books": [{ "book": "nakahara", "chapter": 5 }],
+  "reading": [
+    {
+      "text": "polchinski-eft",
+      "where": "Lecture 1: Effective Field Theory",
+      "page": 2,
+      "why": "The Wilsonian EFT philosophy: choose a cutoff, integrate out, and keep only what matters at low energy."
+    },
+    {
+      "text": "kaplan",
+      "where": "§1.4.1 Fermi's effective theory of the weak interactions",
+      "page": 9,
+      "why": "Integrating out the W gives Fermi theory: the archetype of matching."
+    },
+    {
+      "text": "manohar",
+      "where": "§5.5 Matching",
+      "page": 42,
+      "why": "Matching computed properly: full theory minus EFT, with the infrared physics cancelling."
+    },
+    {
+      "text": "kaplan",
+      "where": "§2.1.1 Relevant operators and naturalness",
+      "page": 16,
+      "why": "Naturalness from relevant operators: why light scalars and a small vacuum energy are puzzles."
+    }
+  ]
+}

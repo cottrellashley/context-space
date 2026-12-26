@@ -1,0 +1,21 @@
+{
+  "name": "Ecology",
+  "field": "life",
+  "under": "tree",
+  "at": "life",
+  "modules": [
+    { "name": "populations", "holds": "growth, predators and prey" },
+    { "name": "communities", "holds": "food webs, competition, succession" },
+    { "name": "ecosystems", "holds": "energy, nutrient cycles" },
+    { "name": "conservation", "holds": "extinction, habitats" }
+  ],
+  "needs": {
+    "evolution": "why each species is where it is"
+  },
+  "deeper": {
+    "diffeq": "predators and prey, as equations",
+    "climate": "the weather a species can bear"
+  },
+  "books": "Begon and Townsend",
+  "shelf": [{ "source": "stearns" }, { "source": "m1018" }]
+}

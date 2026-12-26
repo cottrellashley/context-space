@@ -1,0 +1,21 @@
+{
+  "name": "Cryptography",
+  "field": "computing",
+  "under": "searchTree",
+  "at": "algorithms",
+  "modules": [
+    { "name": "shared secrets", "holds": "ciphers, hashes" },
+    { "name": "public keys", "holds": "RSA, Diffie and Hellman, elliptic curves" },
+    { "name": "protocols", "holds": "signatures, zero knowledge" },
+    { "name": "attacks", "holds": "side channels, quantum computers" }
+  ],
+  "needs": {
+    "numbers": "primes, remainders and curves",
+    "algorithms": "what is believed hard to compute"
+  },
+  "deeper": {
+    "information": "secrecy no computer can break"
+  },
+  "books": "Katz and Lindell",
+  "shelf": [{ "source": "boneh" }]
+}

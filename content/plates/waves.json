@@ -1,0 +1,20 @@
+{
+  "name": "Waves and optics",
+  "field": "physics",
+  "under": "pendulum",
+  "at": "cm",
+  "modules": [
+    { "name": "vibration", "holds": "oscillators, resonance, normal modes" },
+    { "name": "sound", "holds": "strings, pipes, Fourier’s sums" },
+    { "name": "interference", "holds": "diffraction, gratings, polarization" },
+    { "name": "lenses", "holds": "rays, microscopes, telescopes" }
+  ],
+  "needs": {
+    "mechanics": "a mass on a spring, many times over"
+  },
+  "deeper": {
+    "em": "what light turns out to be"
+  },
+  "books": "French; Hecht",
+  "shelf": [{ "source": "feynman", "part": "volume I" }, { "source": "m803" }]
+}

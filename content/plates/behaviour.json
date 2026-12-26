@@ -1,0 +1,21 @@
+{
+  "name": "Animal behaviour",
+  "field": "life",
+  "under": "tree",
+  "at": "life",
+  "modules": [
+    { "name": "instinct and learning", "holds": "imprinting, song" },
+    { "name": "signals", "holds": "courtship, warning, deceit" },
+    { "name": "kin", "holds": "altruism, parents and offspring" },
+    { "name": "societies", "holds": "ants, bees, primates" }
+  ],
+  "needs": {
+    "evolution": "why a behaviour pays"
+  },
+  "deeper": {
+    "games": "hawks, doves and honest signals",
+    "cognition": "what an animal knows"
+  },
+  "books": "Davies, Krebs and West",
+  "shelf": [{ "source": "stearns" }]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Lie groups and Lie algebras",
+  "say": "A Lie group is a group that is also a manifold. Its left-invariant vector fields form a Lie algebra, the tangent space at the identity with the bracket it inherits.",
+  "part": "sym",
+  "needs": ["flows"],
+  "usedIn": ["connections"],
+  "keywords": "Lie group, Lie algebra, left translation, left-invariant vector field, structure constants, exponential map, one-parameter subgroup, matrix group, GL(n), SO(3), SU(2), U(1), adjoint, Maurer-Cartan form, Baker-Campbell-Hausdorff",
+  "place": { "at": [478, 544], "lines": ["Lie groups &", "Lie algebras"], "nudge": [-26, 0] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 5,
+      "why": "§5.6 introduces Lie groups, left-invariant fields, the Lie algebra, one-parameter subgroups and the Maurer–Cartan form."
+    },
+    {
+      "book": "schuller",
+      "chapter": 13,
+      "why": "Lie groups, left translation, left-invariant vector fields and the Lie algebra of a Lie group."
+    },
+    { "book": "schuller", "chapter": 18, "why": "The exponential map from the algebra back to the group." }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 13 Lie groups and their Lie algebras",
+      "page": 117,
+      "why": "The written notes of Lecture 13."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 18 Reconstruction of a Lie group from its algebra",
+      "page": 164,
+      "why": "The written notes of Lecture 18."
+    }
+  ]
+}

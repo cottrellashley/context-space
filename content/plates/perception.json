@@ -1,0 +1,26 @@
+{
+  "name": "Perception",
+  "field": "psychology",
+  "under": "brain",
+  "at": "cognition",
+  "modules": [
+    { "name": "sight", "holds": "colour, depth, motion" },
+    { "name": "hearing", "holds": "pitch, loudness, place" },
+    { "name": "touch, taste and smell" },
+    { "name": "illusions", "holds": "filling in, guessing" }
+  ],
+  "needs": {
+    "statistics": "a threshold, told from a guess"
+  },
+  "deeper": {
+    "waves": "light and sound on their way in",
+    "neuro": "the path from eye to cortex"
+  },
+  "books": "Wolfe and others",
+  "shelf": [
+    { "source": "heeger" },
+    { "source": "feynman", "part": "volume I, on colour vision and seeing" },
+    { "source": "hst725" },
+    { "source": "kanwisher" }
+  ]
+}

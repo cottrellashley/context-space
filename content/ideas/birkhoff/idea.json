@@ -1,0 +1,41 @@
+{
+  "name": "The Connes–Kreimer picture",
+  "say": "Dimensional regularization makes the Feynman rules a loop in a group; factorizing the loop into two holomorphic halves is renormalization.",
+  "part": "ren",
+  "needs": ["counterterms"],
+  "keywords": "Connes-Kreimer, Hopf algebra of Feynman graphs, coproduct, antipode, characters, Birkhoff decomposition, Birkhoff factorization, Riemann-Hilbert problem, minimal subtraction, BPHZ, Rota-Baxter, renormalization group, loop group",
+  "place": { "at": [680, 578], "lines": ["The Connes–Kreimer", "picture"] },
+  "books": [
+    { "book": "nakahara", "chapter": 8 },
+    { "book": "nakahara", "chapter": 9 },
+    { "book": "nakahara", "chapter": 11 },
+    { "book": "schuller", "chapter": 13 },
+    { "book": "schuller", "chapter": 18 }
+  ],
+  "reading": [
+    {
+      "text": "connes-kreimer",
+      "where": "§2 The Hopf algebra of Feynman graphs",
+      "page": 8,
+      "why": "Feynman graphs and their divergent subgraphs form a Hopf algebra; the coproduct encodes BPHZ subtraction."
+    },
+    {
+      "text": "connes-kreimer",
+      "where": "§3 Renormalization and the Birkhoff decomposition",
+      "page": 23,
+      "why": "Dimensionally regularized Feynman rules are a loop in a group; Birkhoff factorization gives counterterms and renormalized values."
+    },
+    {
+      "text": "manchon",
+      "where": "§II.5 Birkhoff decomposition",
+      "page": 35,
+      "why": "The Birkhoff decomposition for characters of connected graded Hopf algebras, built from scratch."
+    },
+    {
+      "text": "manchon",
+      "where": "§IV An approach to the renormalization group",
+      "page": 50,
+      "why": "The renormalization map and how Birkhoff decomposition yields the RG."
+    }
+  ]
+}

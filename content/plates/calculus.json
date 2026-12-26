@@ -1,0 +1,23 @@
+{
+  "name": "Calculus and linear algebra",
+  "field": "mathematics",
+  "under": "attractor",
+  "at": "change",
+  "modules": [
+    { "name": "one variable", "holds": "limits, derivatives, integrals, power series" },
+    { "name": "many variables", "holds": "gradients, multiple integrals, Gauss and Stokes" },
+    { "name": "vectors and matrices", "holds": "linear maps, determinants, eigenvalues" }
+  ],
+  "needs": {},
+  "deeper": {
+    "analysis": "what a limit is, made exact"
+  },
+  "books": "Spivak; Strang",
+  "shelf": [
+    { "source": "m1801" },
+    { "source": "clp" },
+    { "source": "tong_vc" },
+    { "source": "axler" },
+    { "source": "strang" }
+  ]
+}

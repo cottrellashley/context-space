@@ -1,0 +1,39 @@
+{
+  "name": "Manifolds",
+  "say": "A manifold is a space covered by charts, each a patch of ℝⁿ. Smoothness is a property of how the charts overlap, and anything defined on a manifold must agree on the overlaps.",
+  "part": "man",
+  "needs": ["topological-spaces"],
+  "keywords": "manifold, chart, atlas, coordinate, transition function, smooth, C-infinity, diffeomorphism, stereographic projection, sphere, torus, projective space, maximal atlas, exotic sphere, dimension",
+  "place": { "at": [176, 356], "lines": ["Manifolds"] },
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 5,
+      "why": "§5.1 defines manifolds by charts and atlases and works the standard examples: spheres, projective spaces, tori."
+    },
+    {
+      "book": "schuller",
+      "chapter": 6,
+      "why": "Topological manifolds: locally Euclidean spaces, charts and atlases, chart transition maps."
+    },
+    {
+      "book": "schuller",
+      "chapter": 7,
+      "why": "Differentiable structures: compatible atlases, smooth maps, and how many smooth structures a manifold can carry."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 6 Topological manifolds and manifold bundles",
+      "page": 46,
+      "why": "The written notes of Lecture 6."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 7 Differentiable structures: definition and classification",
+      "page": 54,
+      "why": "The written notes of Lecture 7."
+    }
+  ]
+}

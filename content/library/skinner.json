@@ -1,0 +1,102 @@
+{
+  "title": "Quantum Field Theory II (Cambridge Part III Advanced Quantum Field Theory)",
+  "by": ["David Skinner"],
+  "short": "Skinner",
+  "year": 2018,
+  "pages": 199,
+  "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT.html",
+  "files": [
+    {
+      "title": "Introduction",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap1.pdf",
+      "from": 1,
+      "pages": 22
+    },
+    {
+      "title": "QFT in Zero Dimensions",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap2.pdf",
+      "from": 23,
+      "pages": 29
+    },
+    {
+      "title": "QFT in One Dimension",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap3.pdf",
+      "from": 52,
+      "pages": 22
+    },
+    {
+      "title": "The Renormalization Group",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/Wilsonchap.pdf",
+      "from": 74,
+      "pages": 24
+    },
+    {
+      "title": "Perturbative Renormalization",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap5.pdf",
+      "from": 98,
+      "pages": 34
+    },
+    {
+      "title": "Symmetries in Quantum Field Theory",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap6.pdf",
+      "from": 132,
+      "pages": 22
+    },
+    {
+      "title": "Classical Yang–Mills Theory",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap7.pdf",
+      "from": 154,
+      "pages": 15
+    },
+    {
+      "title": "Perturbative Non-Abelian Gauge Theory",
+      "url": "https://www.damtp.cam.ac.uk/user/dbs26/AQFT/chap8.pdf",
+      "from": 169,
+      "pages": 31
+    }
+  ],
+  "level": "core",
+  "approach": "path integral + Wilsonian",
+  "best": "The spine for this site: QFT in 0 and 1 dimensions first, then Wilsonian RG, perturbative renormalization, bundles and Yang–Mills, all from the path integral.",
+  "note": "Distributed as eight chapter PDFs; the local file merges them in website order, so 'page' refers to the merged file. 'parts' maps merged pages to each chapter PDF (online page = page − first_page + 1). Chapter files carry their own numbering, so the RG chapter and the perturbative-renormalization chapter are both numbered 5.",
+  "contents": [
+    { "number": "1", "title": "Introduction", "page": 11 },
+    { "number": "1.1", "title": "Choosing a QFT", "page": 11 },
+    { "number": "1.2", "title": "What do we want to compute?", "page": 14 },
+    { "number": "2", "title": "QFT in zero dimensions", "page": 23 },
+    { "number": "2.1", "title": "Partition functions and correlation functions in d = 0", "page": 23 },
+    { "number": "2.2", "title": "Free field theory", "page": 24 },
+    { "number": "2.3", "title": "Perturbation theory", "page": 27 },
+    { "number": "2.4", "title": "Effective actions", "page": 34 },
+    { "number": "2.5", "title": "Fermions and Grassmann variables", "page": 44 },
+    { "number": "3", "title": "QFT in one dimension (= QM)", "page": 52 },
+    { "number": "3.1", "title": "Worldline quantum mechanics", "page": 52 },
+    { "number": "3.2", "title": "The continuum limit", "page": 60 },
+    { "number": "3.3", "title": "Effective quantum mechanics and locality", "page": 65 },
+    { "number": "3.4", "title": "Quantum gravity in one dimension", "page": 69 },
+    { "number": "5", "title": "The Renormalization Group", "page": 74 },
+    { "number": "5.1", "title": "Integrating out degrees of freedom", "page": 74 },
+    { "number": "5.2", "title": "Renormalization group flow", "page": 80 },
+    { "number": "5.3", "title": "Calculating RG evolution", "page": 86 },
+    { "number": "5", "title": "Perturbative Renormalization", "page": 98 },
+    { "number": "5.1", "title": "One-loop renormalization of φ⁴ theory", "page": 98 },
+    { "number": "5.2", "title": "One-loop renormalization of QED", "page": 115 },
+    { "number": "6", "title": "Symmetries in Quantum Field Theory", "page": 132 },
+    { "number": "6.1", "title": "Symmetries and conserved charges in the classical theory", "page": 132 },
+    { "number": "6.2", "title": "Symmetries of the effective action", "page": 134 },
+    { "number": "6.3", "title": "Ward–Takahashi identities", "page": 139 },
+    { "number": "6.4", "title": "Emergent symmetries", "page": 145 },
+    { "number": "6.5", "title": "Low energy effective field theory", "page": 146 },
+    { "number": "6.6", "title": "Charges, quantum states and representations", "page": 153 },
+    { "number": "7", "title": "Non-Abelian Gauge Theory: Classical Aspects", "page": 154 },
+    { "number": "7.1", "title": "Principal bundles and vector bundles", "page": 154 },
+    { "number": "7.2", "title": "Classical Yang–Mills theory", "page": 163 },
+    { "number": "7.3", "title": "Gauge transformations are not symmetries", "page": 168 },
+    { "number": "8", "title": "Non-Abelian Gauge Theory: Perturbative Quantization", "page": 169 },
+    { "number": "8.1", "title": "A ghost story", "page": 170 },
+    { "number": "8.2", "title": "BRST transformations", "page": 178 },
+    { "number": "8.3", "title": "Perturbative renormalization of Yang–Mills theory", "page": 185 },
+    { "number": "8.4", "title": "Background field method", "page": 193 },
+    { "number": "8.5", "title": "Topological terms and the vacuum angle", "page": 197 }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "name": "The index theorem",
+  "say": "The number of zero modes of an elliptic operator, minus that of its adjoint, cannot change under deformations. The Atiyah–Singer theorem computes it from characteristic classes.",
+  "part": "inv",
+  "needs": ["characteristic-classes"],
+  "usedIn": ["anomalies"],
+  "keywords": "index, Fredholm operator, elliptic operator, kernel, cokernel, zero mode, Atiyah-Singer, Dirac operator, A-roof genus, Chern character, Gauss-Bonnet, Hirzebruch signature, Riemann-Roch, heat kernel, supersymmetric quantum mechanics, chiral anomaly",
+  "place": { "at": [1352, 190], "lines": ["The index", "theorem"] },
+  "plan": [
+    "The index of a Fredholm operator, dim ker D − dim ker D†, and why the non-zero spectrum cancels from it.",
+    "The Atiyah–Singer formula for the Dirac operator twisted by a bundle, and the Gauss–Bonnet and signature theorems as other instances.",
+    "The heat-kernel argument, which is Fujikawa's calculation of the chiral anomaly read backwards."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 12,
+      "why": "Elliptic and Fredholm operators (§12.1), the Atiyah–Singer theorem (§12.2), the de Rham, Dolbeault, signature and spin complexes (§12.3 to §12.6), heat kernels and the supersymmetric proof."
+    }
+  ],
+  "reading": [
+    {
+      "text": "bilal",
+      "where": "§3.7 Relation of the abelian anomaly with the index of the Dirac operator",
+      "page": 18,
+      "why": "The abelian anomaly as the index of the Dirac operator."
+    },
+    {
+      "text": "vandoren",
+      "where": "§4.2 Fermionic moduli and the index theorem",
+      "page": 28,
+      "why": "Fermionic zero modes in an instanton background counted by the index theorem."
+    }
+  ]
+}

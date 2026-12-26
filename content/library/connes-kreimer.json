@@ -1,0 +1,20 @@
+{
+  "title": "Renormalization in quantum field theory and the Riemann-Hilbert problem I: the Hopf algebra structure of graphs and the main theorem",
+  "by": ["Alain Connes", "Dirk Kreimer"],
+  "short": "Connes & Kreimer",
+  "year": 1999,
+  "pages": 35,
+  "url": "https://arxiv.org/abs/hep-th/9912092",
+  "pdf": "https://arxiv.org/pdf/hep-th/9912092",
+  "arxiv": "hep-th/9912092",
+  "level": "deep",
+  "approach": "algebraic (Hopf algebra)",
+  "best": "The geometric view of renormalization: Feynman graphs form a Hopf algebra and BPHZ subtraction is a Birkhoff factorization.",
+  "note": "Research paper rather than lecture notes; kept because it is the source of the 'birkhoff' node.",
+  "contents": [
+    { "number": "1", "title": "Introduction", "page": 2 },
+    { "number": "2", "title": "The Hopf algebra of Feynman graphs", "page": 8 },
+    { "number": "3", "title": "Renormalization and the Birkhoff decomposition", "page": 23 },
+    { "title": "References", "page": 34 }
+  ]
+}

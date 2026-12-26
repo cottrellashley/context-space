@@ -1,0 +1,35 @@
+{
+  "name": "Callan–Symanzik equation",
+  "say": "Bare correlators cannot depend on μ, so renormalized ones obey a first-order PDE whose characteristics are the running couplings.",
+  "part": "ren",
+  "needs": ["running"],
+  "keywords": "Callan-Symanzik equation, renormalization group equation, anomalous dimension, method of characteristics, scaling, RG improvement, fixed point, critical exponent eta, Wilson-Fisher, field renormalization",
+  "place": { "at": [680, 414], "lines": ["Callan–Symanzik", "equation"] },
+  "books": [
+    { "book": "nakahara", "chapter": 5 },
+    { "book": "nakahara", "chapter": 10 },
+    { "book": "schuller", "chapter": 18 },
+    { "book": "schuller", "chapter": 21 },
+    { "book": "schuller", "chapter": 23 }
+  ],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§5.1.2 Anomalous dimensions (ch. The Renormalization Group)",
+      "page": 78,
+      "why": "Wavefunction renormalization, anomalous dimensions and the generalized Callan–Symanzik equation."
+    },
+    {
+      "text": "osborn",
+      "where": "§4.3.2 The Callan-Symanzik Equation",
+      "page": 71,
+      "why": "Derives the Callan–Symanzik equation from bare-coupling independence in dimensional regularisation."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 28 The Renormalization Group",
+      "page": 183,
+      "why": "The Callan–Symanzik equation for the propagator, with the field's anomalous dimension."
+    }
+  ]
+}

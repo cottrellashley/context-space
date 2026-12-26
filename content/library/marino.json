@@ -1,0 +1,57 @@
+{
+  "title": "Lectures on non-perturbative effects in large N gauge theories, matrix models and strings",
+  "by": ["Marcos Mariño"],
+  "short": "Mariño",
+  "year": 2012,
+  "pages": 96,
+  "url": "https://arxiv.org/abs/1206.6272",
+  "pdf": "https://arxiv.org/pdf/1206.6272",
+  "arxiv": "1206.6272",
+  "level": "deep",
+  "approach": "semiclassical / resurgence",
+  "best": "Asymptotic series, Borel resummation and trans-series, then instantons in quantum mechanics and large-N theories.",
+  "contents": [
+    { "number": "1", "title": "Introduction", "page": 3 },
+    {
+      "number": "2",
+      "title": "Asymptotics, non-perturbative effects, and differential equations",
+      "page": 5
+    },
+    { "number": "2.1", "title": "Asymptotic series and exponentially small corrections", "page": 5 },
+    { "number": "2.2", "title": "Formal power series and trans-series in ODEs", "page": 7 },
+    { "number": "2.3", "title": "Classical asymptotics and the Stokes phenomenon", "page": 12 },
+    { "number": "2.4", "title": "Beyond classical asymptotics: Borel resummation", "page": 16 },
+    { "number": "2.5", "title": "Non-perturbative effects and large order behavior", "page": 25 },
+    { "number": "2.6", "title": "Lessons", "page": 28 },
+    {
+      "number": "3",
+      "title": "Non-perturbative effects in Quantum Mechanics and Quantum Field Theory",
+      "page": 29
+    },
+    { "number": "3.1", "title": "Trans-series in Quantum Mechanics", "page": 29 },
+    { "number": "3.2", "title": "Non-perturbative effects in Chern–Simons theory", "page": 38 },
+    { "number": "3.3", "title": "The 1/N expansion", "page": 43 },
+    { "number": "3.4", "title": "Large N instantons", "page": 47 },
+    { "number": "3.5", "title": "Large N instantons in Matrix Quantum Mechanics", "page": 50 },
+    { "number": "4", "title": "Non-perturbative effects in matrix models", "page": 57 },
+    { "number": "4.1", "title": "Matrix models at large N: General aspects", "page": 57 },
+    { "number": "4.2", "title": "The one-cut solution", "page": 60 },
+    { "number": "4.3", "title": "The multi-cut solution", "page": 62 },
+    { "number": "4.4", "title": "Large N instantons and eigenvalue tunneling", "page": 63 },
+    { "number": "4.5", "title": "Large N instantons in the one-cut matrix model", "page": 64 },
+    {
+      "number": "4.6",
+      "title": "Large N instantons, large order behavior and the spectral curve",
+      "page": 77
+    },
+    {
+      "number": "4.7",
+      "title": "Classical asymptotics and the Stokes phenomenon in matrix models",
+      "page": 80
+    },
+    { "number": "5", "title": "Two applications in String Theory", "page": 83 },
+    { "number": "5.1", "title": "A toy model: Trans-series and Hurwitz theory", "page": 85 },
+    { "number": "5.2", "title": "Stringy instantons in ABJM theory", "page": 86 },
+    { "number": "6", "title": "Concluding remarks", "page": 90 }
+  ]
+}

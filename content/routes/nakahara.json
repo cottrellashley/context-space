@@ -1,0 +1,31 @@
+{
+  "name": "Nakahara, chapter by chapter",
+  "say": "Geometry, Topology and Physics in the book's own order, from its first chapter on path integrals to anomalies in its thirteenth.",
+  "ideas": [
+    "paths",
+    "topological-spaces",
+    "invariants",
+    "homology",
+    "homotopy",
+    "manifolds",
+    "tangent-vectors",
+    "tensor-fields",
+    "flows",
+    "forms",
+    "stokes",
+    "lie-groups",
+    "group-actions",
+    "de-rham",
+    "riemannian",
+    "fibre-bundles",
+    "principal-bundles",
+    "bundle-connections",
+    "parallel-transport",
+    "curvature",
+    "covariant-derivative",
+    "connections",
+    "characteristic-classes",
+    "index-theorem",
+    "anomalies"
+  ]
+}

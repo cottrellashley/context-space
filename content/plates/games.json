@@ -1,0 +1,21 @@
+{
+  "name": "Game theory",
+  "field": "mathematics",
+  "under": "dice",
+  "at": "chance",
+  "modules": [
+    { "name": "choice under risk", "holds": "utility, expected value, paradoxes" },
+    { "name": "games", "holds": "Nash equilibrium, repeated games, bargaining" },
+    { "name": "designing a game", "holds": "auctions, voting, matching" },
+    { "name": "evolving games", "holds": "hawks and doves, stable strategies" }
+  ],
+  "needs": {
+    "probability": "risk, and strategies that mix"
+  },
+  "deeper": {
+    "geometry": "fixed points, which prove an equilibrium",
+    "behavioural": "how real players depart from it"
+  },
+  "books": "Osborne and Rubinstein",
+  "shelf": [{ "source": "polak" }, { "source": "rubin" }]
+}

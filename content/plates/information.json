@@ -1,0 +1,21 @@
+{
+  "name": "Information theory",
+  "field": "mathematics",
+  "under": "dice",
+  "at": "chance",
+  "modules": [
+    { "name": "entropy", "holds": "bits, mutual information, divergence" },
+    { "name": "compression", "holds": "source coding, Huffman codes" },
+    { "name": "noisy channels", "holds": "capacity, error-correcting codes" },
+    { "name": "complexity", "holds": "Kolmogorov’s measure, randomness" }
+  ],
+  "needs": {
+    "probability": "surprise, which is what it measures"
+  },
+  "deeper": {
+    "statmech": "the same entropy, found in heat",
+    "algebra": "finite fields, for codes that mend errors"
+  },
+  "books": "Cover and Thomas; MacKay",
+  "shelf": [{ "source": "mackay" }, { "source": "shannon" }]
+}

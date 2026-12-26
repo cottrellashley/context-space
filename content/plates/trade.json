@@ -1,0 +1,21 @@
+{
+  "name": "Trade and development",
+  "field": "economics",
+  "under": "ship",
+  "at": "economics",
+  "modules": [
+    { "name": "trade", "holds": "advantage, tariffs, who gains" },
+    { "name": "rich and poor", "holds": "institutions, poverty traps" },
+    { "name": "testing what works", "holds": "field trials" },
+    { "name": "money across borders", "holds": "exchange rates, debt" }
+  ],
+  "needs": {
+    "macro": "what makes a whole economy grow"
+  },
+  "deeper": {
+    "econometrics": "evidence on what works",
+    "modern": "how the gap opened"
+  },
+  "books": "Krugman, Obstfeld and Melitz; Ray",
+  "shelf": [{ "source": "duflo" }, { "source": "m1454" }]
+}

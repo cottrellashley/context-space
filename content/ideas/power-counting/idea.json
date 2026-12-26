@@ -1,0 +1,39 @@
+{
+  "name": "Power counting",
+  "say": "The mass dimension of a coupling decides which diagrams can diverge, and whether finitely many measurements fix the theory.",
+  "part": "inf",
+  "needs": ["divergences"],
+  "keywords": "superficial degree of divergence, scaling dimension, mass dimension, relevant, marginal, irrelevant, renormalizable, super-renormalizable, non-renormalizable, Weinberg's theorem, subdivergence, overlapping divergence, quantum gravity, Euler vector field, dilation",
+  "place": { "at": [224, 124], "lines": ["Power counting"], "side": "above" },
+  "books": [
+    { "book": "nakahara", "chapter": 5 },
+    { "book": "schuller", "chapter": 13 },
+    { "book": "schuller", "chapter": 17 }
+  ],
+  "reading": [
+    {
+      "text": "osborn",
+      "where": "§4.1.2 Appearance of Divergences in Feynman Integrals",
+      "page": 56,
+      "why": "Rewrites the degree of divergence in terms of external lines: only graphs with E ≤ 4 diverge in φ⁴."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 18 Higher-Order Corrections and Renormalizability",
+      "page": 129,
+      "why": "When counterterms suffice to all orders, tied to the mass dimension of the coupling."
+    },
+    {
+      "text": "etingof",
+      "where": "§13.3 Super-renormalizable, renormalizable, and nonrenormalizable theories",
+      "page": 320,
+      "why": "Superficial degree of divergence D(Γ) and the classification of theories, stated precisely."
+    },
+    {
+      "text": "manohar",
+      "where": "§4.2 Power Counting and Renormalizability",
+      "page": 24,
+      "why": "The EFT power-counting formula: operator dimensions decide which terms contribute at a given order, and in what sense an EFT is renormalizable."
+    }
+  ]
+}

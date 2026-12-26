@@ -1,0 +1,25 @@
+{
+  "name": "Schuller’s lectures",
+  "say": "The Geometric Anatomy lectures in their own order, from open sets to spin structures.",
+  "ideas": [
+    "topological-spaces",
+    "invariants",
+    "manifolds",
+    "fibre-bundles",
+    "tangent-vectors",
+    "tensor-fields",
+    "forms",
+    "de-rham",
+    "lie-groups",
+    "root-systems",
+    "covering-groups",
+    "representations",
+    "group-actions",
+    "principal-bundles",
+    "bundle-connections",
+    "parallel-transport",
+    "curvature",
+    "covariant-derivative",
+    "spin-structures"
+  ]
+}

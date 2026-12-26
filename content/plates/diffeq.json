@@ -1,0 +1,19 @@
+{
+  "name": "Differential equations",
+  "field": "mathematics",
+  "under": "attractor",
+  "at": "change",
+  "modules": [
+    { "name": "ordinary", "holds": "linear systems, phase portraits, stability" },
+    { "name": "partial", "holds": "heat, waves, Laplace’s equation, Green’s functions" },
+    { "name": "chaos", "holds": "bifurcations, the Lorenz attractor, fractals" }
+  ],
+  "needs": {
+    "calculus": "rates of change, the raw material"
+  },
+  "deeper": {
+    "analysis": "when there is one solution and only one"
+  },
+  "books": "Strogatz; Evans",
+  "shelf": [{ "source": "diffy" }, { "source": "m1803" }, { "source": "teschl" }]
+}

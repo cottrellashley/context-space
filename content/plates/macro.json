@@ -1,0 +1,21 @@
+{
+  "name": "Macroeconomics",
+  "field": "economics",
+  "under": "ship",
+  "at": "economics",
+  "modules": [
+    { "name": "growth", "holds": "capital, ideas" },
+    { "name": "money", "holds": "inflation, interest, central banks" },
+    { "name": "booms and slumps", "holds": "jobs, spending, policy" },
+    { "name": "debt", "holds": "governments, crises" }
+  ],
+  "needs": {
+    "micro": "the choices it adds up"
+  },
+  "deeper": {
+    "optimization": "choices spread over a lifetime",
+    "modern": "the crashes it has to explain"
+  },
+  "books": "Blanchard; Romer",
+  "shelf": [{ "source": "core" }]
+}

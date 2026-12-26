@@ -1,0 +1,22 @@
+{
+  "name": "Earth history",
+  "field": "earth",
+  "under": "stone",
+  "at": "earth",
+  "modules": [
+    { "name": "layers", "holds": "strata, fossils" },
+    { "name": "clocks in rock", "holds": "isotopes, half-lives" },
+    { "name": "great changes", "holds": "oxygen, snowball Earth, extinctions" },
+    { "name": "ice ages", "holds": "orbits, ice cores, sea level" }
+  ],
+  "needs": {
+    "rocks": "layers to read",
+    "atoms": "isotopes that keep time"
+  },
+  "deeper": {
+    "evolution": "whose bones they are",
+    "climate": "why the ice came and went"
+  },
+  "books": "Stanley and Luczaj",
+  "shelf": [{ "source": "m12007" }]
+}

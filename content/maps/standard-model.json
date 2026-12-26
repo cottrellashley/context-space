@@ -1,0 +1,20 @@
+{
+  "name": "The Standard Model",
+  "short": "Standard Model",
+  "say": "The particular gauge fields and matter that nature uses, and how the other maps fit together into it.",
+  "where": "The fields nature uses, at the smallest sizes yet reached: 10^-18 metres and a little below.",
+  "leans": ["gauge", "particles"],
+  "parts": [],
+  "coming": [
+    { "name": "The electroweak theory", "from": { "srednicki": "87" } },
+    { "name": "Leptons", "from": { "srednicki": "88" } },
+    { "name": "Quarks", "from": { "srednicki": "89" } },
+    { "name": "Weak interactions of hadrons", "from": { "srednicki": "90" } },
+    { "name": "Neutrino masses", "from": { "srednicki": "91" } },
+    { "name": "Scattering in QCD", "from": { "srednicki": "81" } },
+    { "name": "Anomaly cancellation", "from": { "bilal": "7.3" } },
+    { "name": "The Standard Model as an effective theory", "from": { "manohar": "10" } },
+    { "name": "Grand unification", "from": { "srednicki": "97" } },
+    { "name": "The supersymmetric Standard Model", "from": { "srednicki": "96" } }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "name": "Machine learning",
+  "field": "computing",
+  "under": "phone",
+  "at": "computers",
+  "modules": [
+    { "name": "learning from data", "holds": "regression, kernels, overfitting" },
+    { "name": "neural networks", "holds": "backpropagation, convolution, attention" },
+    { "name": "generative models", "holds": "language, images, diffusion" },
+    { "name": "learning by trial", "holds": "bandits, reinforcement learning" }
+  ],
+  "needs": {
+    "statistics": "fitting, and when to trust a fit",
+    "optimization": "walking down a gradient"
+  },
+  "deeper": {
+    "neuro": "where the idea of a neuron came from",
+    "statmech": "energy landscapes, and diffusion",
+    "information": "a loss, measured in bits"
+  },
+  "books": "Bishop; Goodfellow and others; Sutton and Barto",
+  "shelf": [{ "source": "goodfellow" }, { "source": "mml" }, { "source": "slp" }, { "source": "sutton" }]
+}

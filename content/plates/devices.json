@@ -1,0 +1,21 @@
+{
+  "name": "Semiconductor devices",
+  "field": "computing",
+  "under": "chip",
+  "at": "computers",
+  "modules": [
+    { "name": "doped silicon", "holds": "carriers, drift, diffusion" },
+    { "name": "junctions", "holds": "diodes, solar cells, LEDs" },
+    { "name": "transistors", "holds": "the MOSFET, leakage, short channels" },
+    { "name": "memory", "holds": "DRAM, flash" }
+  ],
+  "needs": {
+    "materials": "pure silicon, and flaws put in on purpose",
+    "condensed": "bands and gaps"
+  },
+  "deeper": {
+    "quantum": "tunnelling, once the parts are small"
+  },
+  "books": "Sze; Pierret",
+  "shelf": [{ "source": "hu" }, { "source": "m6012" }, { "source": "mse460" }]
+}

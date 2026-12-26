@@ -1,0 +1,61 @@
+{
+  "name": "The tangent bundle and tensors",
+  "say": "The tangent spaces of a manifold fit together into a bundle. Vector fields, covector fields and tensors are its sections, and what makes them tensors is linearity over functions.",
+  "part": "man",
+  "needs": ["tangent-vectors"],
+  "keywords": "tangent bundle, section, vector field, covector field, one-form, tensor, tensor field, multilinear, module over a ring, C-infinity linearity, transformation law, contraction, tensor product, hairy ball theorem, parallelizable",
+  "place": {
+    "at": [380, 318],
+    "lines": ["The tangent bundle", "& tensors"],
+    "side": "left",
+    "nudge": [0, -17]
+  },
+  "plan": [
+    "The tangent bundle TM as a manifold of dimension 2n, with the projection that forgets the vector and charts induced from M.",
+    "Vector fields as sections, and why they form a module over the ring of smooth functions and not a vector space with a basis: the hairy ball.",
+    "Tensor fields as maps that are linear over functions, which is the test that separates a tensor from an object such as the Christoffel symbols."
+  ],
+  "books": [
+    { "book": "nakahara", "chapter": 5, "why": "§5.2 introduces tensors and tensor fields on a manifold." },
+    {
+      "book": "nakahara",
+      "chapter": 9,
+      "why": "§9.1 presents the tangent bundle as the first example of a fibre bundle."
+    },
+    {
+      "book": "schuller",
+      "chapter": 8,
+      "why": "Tensors over a vector space as multilinear maps; change of basis."
+    },
+    {
+      "book": "schuller",
+      "chapter": 10,
+      "why": "The tangent bundle as a smooth manifold of twice the dimension."
+    },
+    {
+      "book": "schuller",
+      "chapter": 11,
+      "why": "Vector fields as sections, as a module over the ring of smooth functions; tensor fields as multilinear maps over that ring."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 8 Tensor space theory I: over a field",
+      "page": 60,
+      "why": "The written notes of Lecture 8."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 10 Construction of the tangent bundle",
+      "page": 85,
+      "why": "The written notes of Lecture 10."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 11 Tensor space theory II: over a ring",
+      "page": 93,
+      "why": "The written notes of Lecture 11."
+    }
+  ]
+}

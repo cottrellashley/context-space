@@ -1,0 +1,20 @@
+{
+  "name": "Cells",
+  "field": "life",
+  "under": "cell",
+  "at": "cells",
+  "modules": [
+    { "name": "inside", "holds": "organelles, traffic, the skeleton" },
+    { "name": "signals", "holds": "receptors, pathways" },
+    { "name": "division", "holds": "the cycle, its checks, cancer" },
+    { "name": "cells together", "holds": "tissues, junctions" }
+  ],
+  "needs": {
+    "genetics": "which genes are switched on"
+  },
+  "deeper": {
+    "diffeq": "gene circuits that switch and beat"
+  },
+  "books": "Alberts and others",
+  "shelf": [{ "source": "alberts" }]
+}

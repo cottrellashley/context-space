@@ -1,0 +1,21 @@
+{
+  "name": "Algorithms",
+  "field": "computing",
+  "under": "searchTree",
+  "at": "algorithms",
+  "modules": [
+    { "name": "data structures", "holds": "lists, trees, hash tables, heaps" },
+    { "name": "methods", "holds": "divide and conquer, greedy choices, dynamic programming" },
+    { "name": "hardness", "holds": "P and NP, reductions, approximation" },
+    { "name": "luck", "holds": "random algorithms, streaming" }
+  ],
+  "needs": {
+    "combinatorics": "graphs, and how to count steps",
+    "computability": "what can be done at all"
+  },
+  "deeper": {
+    "probability": "programs that toss a coin"
+  },
+  "books": "Cormen and others; Kleinberg and Tardos",
+  "shelf": [{ "source": "erickson" }, { "source": "arora" }]
+}

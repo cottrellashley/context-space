@@ -1,0 +1,27 @@
+{
+  "title": "Elements of the Continuous Renormalization Group",
+  "by": ["Tim R. Morris"],
+  "short": "Morris",
+  "year": 1998,
+  "pages": 20,
+  "url": "https://arxiv.org/abs/hep-th/9802039",
+  "pdf": "https://arxiv.org/pdf/hep-th/9802039",
+  "arxiv": "hep-th/9802039",
+  "level": "deep",
+  "approach": "exact RG (Wilsonian)",
+  "best": "Two compact lectures on the continuous (exact) RG: flow equations, continuum limits, derivative expansion, fixed points and eigenoperators.",
+  "contents": [
+    { "number": "1", "title": "Introduction", "page": 1 },
+    { "number": "2", "title": "The RG flow equations", "page": 2 },
+    { "number": "3", "title": "Continuum limits", "page": 6 },
+    { "number": "3.1", "title": "Renormalisability", "page": 6 },
+    { "number": "3.2", "title": "Perturbation Theory", "page": 8 },
+    { "number": "3.3", "title": "Triviality and renormalons", "page": 9 },
+    { "number": "4", "title": "Approximations", "page": 11 },
+    { "number": "4.1", "title": "Truncations", "page": 11 },
+    { "number": "4.2", "title": "Derivative expansion", "page": 12 },
+    { "number": "5", "title": "Fixed points", "page": 13 },
+    { "number": "6", "title": "Eigenoperators", "page": 14 },
+    { "number": "7", "title": "Anomalous dimension and reparametrization invariance", "page": 16 }
+  ]
+}

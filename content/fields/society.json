@@ -1,0 +1,35 @@
+{
+  "name": "Society",
+  "world": "mind",
+  "say": "How people live together.",
+  "scale": "from a family to the whole world",
+  "complexity": "people under shared rules",
+  "time": "for 10,000 years",
+  "since": 1.13,
+  "hero": "city",
+  "figures": [
+    {
+      "draw": "crowd",
+      "mark": "people",
+      "height": [84, 136],
+      "column": 0,
+      "row": 1,
+      "up": 0.3,
+      "order": ["sociology", "anthropology", "religion"]
+    },
+    {
+      "draw": "city",
+      "mark": "city",
+      "height": [78, 130],
+      "column": 1,
+      "row": 0,
+      "up": 0.8,
+      "order": ["politics", "ir", "publiclaw", "privatelaw", "cities"]
+    }
+  ],
+  "order": ["politics", "ir", "publiclaw", "privatelaw", "sociology", "anthropology", "religion", "cities"],
+  "cut": "by viewpoint",
+  "why": "The same people, seen through power, law, institutions, custom, belief and place.",
+  "link": { "name": "Social sciences at Cambridge", "url": "https://www.hsps.cam.ac.uk/part-i" },
+  "start": ["ssmith", "szelenyi", "perspectives"]
+}

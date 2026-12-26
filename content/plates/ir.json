@@ -1,0 +1,20 @@
+{
+  "name": "International relations",
+  "field": "society",
+  "under": "city",
+  "at": "society",
+  "modules": [
+    { "name": "why wars start", "holds": "fear, resources, miscalculation" },
+    { "name": "keeping the peace", "holds": "deterrence, alliances" },
+    { "name": "world order", "holds": "treaties, the United Nations" }
+  ],
+  "needs": {
+    "politics": "what a state is"
+  },
+  "deeper": {
+    "games": "threats and promises",
+    "modern": "two world wars and a cold one"
+  },
+  "books": "Baylis, Smith and Owens",
+  "shelf": [{ "source": "vanevera" }]
+}

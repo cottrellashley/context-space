@@ -1,0 +1,170 @@
+<section>
+<h2>Renormalized perturbation theory</h2>
+<p>The <a href="#renormalization-idea">previous page</a> traded the bare coupling for a measured one after computing. It is cleaner to make the trade in the action, before computing anything. Work in $d=4-\epsilon$ dimensions and rescale the bare field, $\varphi_0=Z^{1/2}\varphi$. Then write each bare parameter as a finite renormalized parameter plus a correction:
+$$Z=1+\delta_Z,\qquad Z\,m_0^2=m^2+\delta_m,\qquad Z^2\lambda_0=\mu^{\epsilon}\,(\lambda+\delta_\lambda).$$
+The factor $\mu^\epsilon$ keeps $\lambda$ dimensionless, since $[\lambda_0]=4-d=\epsilon$; the arbitrary mass $\mu$ is the renormalization scale. The bare Euclidean action becomes
+$$S_E=\int d^dx\Big[\tfrac12(\del\varphi)^2+\tfrac12m^2\varphi^2+\tfrac{\mu^\epsilon\lambda}{4!}\varphi^4\Big]+\int d^dx\Big[\tfrac12\delta_Z(\del\varphi)^2+\tfrac12\delta_m\varphi^2+\tfrac{\mu^\epsilon\delta_\lambda}{4!}\varphi^4\Big].$$
+The first bracket gives the usual Feynman rules in terms of the physical $m$ and $\lambda$. The second gives new vertices, the counterterms: a two-point vertex $-(\delta_Z p^2+\delta_m)$ and a four-point vertex $-\mu^\epsilon\delta_\lambda$. The $\delta$'s are series in $\lambda$, fixed order by order by demanding that every correlation function of $\varphi$ is finite as $\epsilon\to0$ and obeys the chosen renormalization conditions.</p>
+<figure>
+<svg class="diagram" width="440" viewBox="0 0 440 220" role="img" aria-label="Top row: the tadpole graph plus the two-point counterterm vertex is finite. Bottom row: the bubble graph in three channels plus the four-point counterterm vertex is finite.">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M20 72 H130"/><circle cx="75" cy="50" r="22"/>
+    <path d="M180 72 H231 M249 72 H300"/><circle cx="240" cy="72" r="9"/><path d="M234 66 L246 78 M246 66 L234 78"/>
+    <path d="M20 138 L48 163 M20 188 L48 163 M98 163 L126 138 M98 163 L126 188"/><path d="M48 163 Q73 136 98 163"/><path d="M48 163 Q73 190 98 163"/>
+    <path d="M212 140 L234 159 M212 186 L234 167 M246 159 L268 140 M246 167 L268 186"/><circle cx="240" cy="163" r="9"/><path d="M234 157 L246 169 M246 157 L234 169"/>
+  </g>
+  <g fill="currentColor"><circle cx="75" cy="72" r="4"/><circle cx="48" cy="163" r="4"/><circle cx="98" cy="163" r="4"/></g>
+  <g fill="currentColor" font-size="22" text-anchor="middle" style="font-family: var(--f-ui)">
+    <text x="155" y="80">+</text><text x="325" y="80">=</text><text x="182" y="171">+</text><text x="325" y="171">=</text>
+  </g>
+  <g fill="currentColor" font-size="15" style="font-family: var(--f-ui)">
+    <text x="345" y="78">finite</text><text x="345" y="169">finite</text>
+    <text x="132" y="152" font-size="13">+ t, u</text>
+  </g>
+  <g fill="currentColor" font-size="14" text-anchor="middle" style="font-family: var(--f-ui)">
+    <text x="240" y="104">−(δ<tspan dy="4" font-size="10">Z</tspan><tspan dy="-4">p² + δ</tspan><tspan dy="4" font-size="10">m</tspan><tspan dy="-4">)</tspan></text>
+    <text x="240" y="210">−μ<tspan dy="-5" font-size="10">ε</tspan><tspan dy="5">δ</tspan><tspan dy="4" font-size="10">λ</tspan></text>
+  </g>
+</svg>
+<figcaption>One loop in minimal subtraction. The crossed circles are the counterterm vertices $-(\delta_Zp^2+\delta_m)$ and $-\mu^\epsilon\delta_\lambda$. The sums are finite when $\delta_m=\lambda m^2/16\pi^2\epsilon$ and $\delta_\lambda=3\lambda^2/16\pi^2\epsilon$. The tadpole does not depend on the external momentum, so at one loop there is nothing for $\delta_Z$ to cancel.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>One loop in dimensional regularization</h2>
+<p>Everything follows from the master integral
+$$\int\frac{d^dk}{(2\pi)^d}\frac{1}{(k^2+\Delta)^a}=\frac{\Gamma(a-d/2)}{(4\pi)^{d/2}\Gamma(a)}\,\Delta^{d/2-a}.$$
+The divergences are poles in $\epsilon$: $\Gamma(\epsilon/2)=2/\epsilon-\gamma_E+\order(\epsilon)$ for the bubble ($a=2$) and $\Gamma(-1+\epsilon/2)=-2/\epsilon+\gamma_E-1+\order(\epsilon)$ for the tadpole ($a=1$), where $\gamma_E\approx0.5772$ is the Euler–Mascheroni constant. The one-particle-irreducible functions are</p>
+$$\begin{aligned}
+\Gamma^{(2)}(p)&=p^2+m^2+\delta_Zp^2+\delta_m+\frac{\lambda m^2}{32\pi^2}\Big[-\frac{2}{\epsilon}+\gamma_E-1+\ln\frac{m^2}{4\pi\mu^2}\Big]+\order(\lambda^2),\\
+\Gamma^{(4)}&=\mu^\epsilon\Big\{\lambda+\delta_\lambda-\frac{\lambda^2}{32\pi^2}\sum_{q^2=s,t,u}\Big[\frac{2}{\epsilon}-\gamma_E+\ln4\pi-\int_0^1\!dx\,\ln\frac{m^2+x(1-x)q^2}{\mu^2}\Big]\Big\}+\order(\lambda^3).
+\end{aligned}$$
+<details class="derivation"><summary>Derivation: the two one-loop integrals</summary>
+<p>The tadpole is $\tfrac{\lambda\mu^\epsilon}{2}\int\frac{d^dk}{(2\pi)^d}\frac{1}{k^2+m^2}$; the $\tfrac12$ is its symmetry factor. The master formula with $a=1$ gives $\frac{\Gamma(-1+\epsilon/2)}{(4\pi)^{2-\epsilon/2}}(m^2)^{1-\epsilon/2}$, and $\mu^\epsilon(4\pi)^{\epsilon/2}(m^2)^{-\epsilon/2}=1-\tfrac{\epsilon}{2}\ln\frac{m^2}{4\pi\mu^2}+\order(\epsilon^2)$. Multiplying the expansions, the $-\tfrac{\epsilon}{2}\ln$ term times $-2/\epsilon$ leaves $+\ln\frac{m^2}{4\pi\mu^2}$.</p>
+<p>For the bubble, combine denominators with a Feynman parameter, $\frac{1}{AB}=\int_0^1\frac{dx}{[xA+(1-x)B]^2}$, and shift $k$. The denominator becomes $(\ell^2+\Delta)^2$ with $\Delta=m^2+x(1-x)q^2$, and the master formula with $a=2$ gives $\frac{\Gamma(\epsilon/2)}{(4\pi)^{2-\epsilon/2}}\Delta^{-\epsilon/2}$. Expanding, $\mu^\epsilon\times$ this is $\frac{1}{16\pi^2}\big[\frac{2}{\epsilon}-\gamma_E+\ln4\pi-\ln\frac{\Delta}{\mu^2}\big]$. Each channel comes with $-\lambda^2/2$ (two vertices, symmetry factor $\tfrac12$).</p>
+</details>
+<p>The combination $\frac{2}{\epsilon}-\gamma_E+\ln4\pi$ always appears together. Minimal subtraction (MS) puts only the pole into the counterterms; the $\overline{\rm MS}$ scheme puts the whole combination in, which is MS with $\mu^2$ rescaled by $4\pi\ee^{-\gamma_E}$. In $\overline{\rm MS}$,
+$$\delta_m=\frac{\lambda m^2}{32\pi^2}\Big(\frac{2}{\epsilon}-\gamma_E+\ln4\pi\Big),\qquad \delta_\lambda=\frac{3\lambda^2}{32\pi^2}\Big(\frac{2}{\epsilon}-\gamma_E+\ln4\pi\Big),\qquad\delta_Z=0+\order(\lambda^2),$$
+and the renormalized four-point function is finite and explicit:
+$$\Gamma^{(4)}=\lambda+\frac{\lambda^2}{32\pi^2}\sum_{q^2=s,t,u}\int_0^1\!dx\,\ln\frac{m^2+x(1-x)q^2}{\mu^2}+\order(\lambda^3).$$
+For $q^2\gg m^2$ the integral is $\ln(q^2/\mu^2)-2$, and at the symmetric point $\Gamma^{(4)}=\lambda+\frac{3\lambda^2}{32\pi^2}\big[\ln(p^2/\mu^2)-2\big]$: the same logarithm, with the same coefficient $b=3/32\pi^2$, that the cutoff calculation produced.</p>
+<p>Field renormalization first appears at two loops. The sunset graph (two vertices joined by three propagators) depends on $p^2$, and its pole is cancelled by $\delta_Z=-\frac{\lambda^2}{12(16\pi^2)^2\epsilon}+\order(\lambda^3)$ in MS.</p>
+</section>
+
+<section>
+<h2>The counterterms know the β-function</h2>
+<p>The bare coupling knows nothing about $\mu$, which is a bookkeeping device of the renormalized expansion. In MS, at one loop,
+$$\lambda_0=\mu^\epsilon\Big(\lambda+\frac{3\lambda^2}{16\pi^2\epsilon}+\order(\lambda^3)\Big).$$
+Demand $\mu\,d\lambda_0/d\mu=0$ with $\beta\equiv\mu\,d\lambda/d\mu$: $\;\epsilon\big(\lambda+\frac{3\lambda^2}{16\pi^2\epsilon}\big)+\beta\big(1+\frac{6\lambda}{16\pi^2\epsilon}\big)=\order(\lambda^3)$. The solution that is finite as $\epsilon\to0$ is
+$$\beta(\lambda)=-\epsilon\lambda+\frac{3\lambda^2}{16\pi^2}+\order(\lambda^3),$$
+the same $3\lambda^2/16\pi^2$ in four dimensions. The general rule ('t Hooft's) is that if $\mu^{-\epsilon}\lambda_0=\lambda+\sum_{k\ge1}a_k(\lambda)/\epsilon^k$, then $\beta=-\epsilon\lambda+(\lambda\del_\lambda-1)a_1(\lambda)$: the running is read off from the residue of the simple pole, and consistency fixes all the higher poles in terms of it. The same argument applied to $m_0$ and $Z$ gives the mass anomalous dimension $\mu\,d\ln m^2/d\mu=\lambda/16\pi^2$ and, from $\delta_Z$, the field's anomalous dimension $\gamma_\varphi=\lambda^2/12(16\pi^2)^2$. All three reappear in the <a href="#callan-symanzik">Callan–Symanzik equation</a>.</p>
+</section>
+
+<section>
+<h2>Why a counterterm is a local term</h2>
+<p>Differentiate a one-loop integral with respect to an external momentum. Each derivative lowers the superficial degree of divergence by one, so after $\omega+1$ derivatives the integral converges. The divergent part is therefore a polynomial of degree $\omega$ in the external momenta and masses. In position space a polynomial in momenta is a finite number of derivatives of a δ-function, which is a local term $\int d^dx\,\varphi^k\del^j\varphi$ in an action. Dimensional regularization shows this directly: the residues above are $\lambda m^2$ and $3\lambda^2$, with no $\ln p^2$ anywhere.</p>
+<p>Beyond one loop this argument fails as stated. A graph with a divergent subgraph has poles whose residues contain logarithms of momenta, and no local counterterm can cancel $\ln p^2/\epsilon$. The cure is to subtract the subdivergences first.</p>
+</section>
+
+<section>
+<h2>Subdivergences: Bogoliubov's recursion and Zimmermann's forests</h2>
+<p>The simplest case is the two-loop eye graph $\Gamma$ of the four-point function: a bubble $\gamma$ sits inside a bigger loop, and contracting $\gamma$ to a point leaves the one-loop bubble $\Gamma/\gamma$. With massless propagators and one leg at zero momentum, every integral is a product of Γ-functions. Strip couplings and a factor $16\pi^2$ per loop, and write $\ell=\ln(p^2/\bar\mu^2)$ with $\bar\mu^2=4\pi\ee^{-\gamma_E}\mu^2$. The quotient (a bubble at momentum $p$) and the whole graph are then
+$$\varphi(\Gamma/\gamma)=\frac{2}{\epsilon}+2-\ell+\order(\epsilon),\qquad \varphi(\Gamma)=\frac{2}{\epsilon^2}+\frac{5-2\ell}{\epsilon}+\order(1).$$
+The overall pole of $\varphi(\Gamma)$ contains $\ell$: it is not local. Bogoliubov's prescription first replaces each divergent subgraph by its own counterterm, here the one-loop $C(\gamma)=-2/\epsilon$, multiplied by the value of what is left:
+$$\bar R(\Gamma)=\varphi(\Gamma)+C(\gamma)\,\varphi(\Gamma/\gamma)=-\frac{2}{\epsilon^2}+\frac{1}{\epsilon}+\order(1),\qquad C(\Gamma)=-T\bar R(\Gamma)=\frac{2}{\epsilon^2}-\frac{1}{\epsilon}.$$
+The logarithms cancel between the two terms and the new counterterm is a pure number. Subtracting the pole of $\varphi(\Gamma)$ directly would give a counterterm containing $\ell/\epsilon$, which no term in any Lagrangian can produce.</p>
+<details class="derivation"><summary>Derivation: the eye graph as a product of two one-loop integrals</summary>
+<p>Everything follows from the massless one-loop integral. Combine $1/(k^2)^a\big((p-k)^2\big)^b$ with a Feynman parameter, shift $k$ and use the master formula; the parameter integral is a Beta function, and
+$$\begin{aligned}&\int\frac{d^dk}{(2\pi)^d}\frac{1}{(k^2)^a\big((p-k)^2\big)^b}\\&\qquad=\frac{(p^2)^{d/2-a-b}}{(4\pi)^{d/2}}\,G(a,b),\\[4pt] &G(a,b)=\frac{\Gamma(a+b-\frac d2)\Gamma(\frac d2-a)\Gamma(\frac d2-b)}{\Gamma(a)\Gamma(b)\Gamma(d-a-b)} .\end{aligned}$$
+Write $d=4-2z$, so $z=\epsilon/2$ as in the simulation below. Put the zero-momentum leg on one of the two vertices of $\gamma$. Then the momentum flowing through $\gamma$ is the loop momentum $k$ of the outer loop, and $\gamma$ is a bubble at momentum $k$, equal to $(k^2)^{-z}G(1,1)/(4\pi)^{d/2}$. The outer loop is left with one ordinary propagator and one raised to the power $1+z$, which is $G(1+z,1)$ at momentum $p$. Each loop also brings a $\mu^\epsilon$ and the stripped $16\pi^2$, and $16\pi^2\mu^{2z}/(4\pi)^{d/2}=(4\pi\mu^2)^z$. With $u=p^2/4\pi\mu^2$,
+$$\begin{aligned}\varphi(\Gamma/\gamma)&=G(1,1)\,u^{-z},\\ \varphi(\Gamma)&=G(1,1)\,G(1+z,1)\,u^{-2z}.\end{aligned}$$
+To expand, write $\Gamma(nz)=\Gamma(1+nz)/nz$ and $\Gamma(2-nz)=(1-nz)\,\Gamma(1-nz)$, and use $\ln\Gamma(1+x)=-\gamma_Ex+\tfrac12\zeta_2x^2+\order(x^3)$ with $\zeta_2=\pi^2/6$. Up to $\order(z^3)$ in the exponents,
+$$\begin{aligned}G(1,1)&=\frac{\Gamma(z)\Gamma(1-z)^2}{\Gamma(2-2z)}\\&=\frac{\ee^{-\gamma_Ez-\zeta_2z^2/2}}{z(1-2z)},\\[4pt] G(1+z,1)&=\frac{\Gamma(2z)\Gamma(1-2z)\Gamma(1-z)}{\Gamma(1+z)\Gamma(2-3z)}\\&=\frac{\ee^{-\gamma_Ez-\zeta_2z^2/2}}{2z(1-3z)}.\end{aligned}$$
+Since $\ln u=\ell-\gamma_E$, every $\gamma_E$ cancels against the powers of $u$:
+$$\begin{aligned}\varphi(\Gamma/\gamma)&=\frac{\ee^{-\ell z-\zeta_2z^2/2}}{z(1-2z)}\\&=\frac1z+(2-\ell)\\&+\big(4-2\ell+\tfrac12\ell^2-\tfrac12\zeta_2\big)z+\order(z^2),\\[4pt] \varphi(\Gamma)&=\frac{\ee^{-2\ell z-\zeta_2z^2}}{2z^2(1-2z)(1-3z)}\\&=\frac{1}{2z^2}+\frac{5-2\ell}{2z}\\&+\frac{19-10\ell+2\ell^2-\zeta_2}{2}+\order(z).\end{aligned}$$
+With $z=\epsilon/2$ the poles are the values quoted above. The subgraph $\gamma$ is a one-loop bubble, so $C(\gamma)=-1/z$, and
+$$\begin{aligned}\bar R(\Gamma)&=\varphi(\Gamma)-\frac1z\,\varphi(\Gamma/\gamma)\\&=-\frac{1}{2z^2}+\frac{1}{2z}\\&+\frac{11}{2}-3\ell+\frac{\ell^2}{2}+\order(z).\end{aligned}$$
+The $\ell/z$ terms cancel, so $C(\Gamma)=-T\bar R(\Gamma)=\frac{1}{2z^2}-\frac{1}{2z}=\frac{2}{\epsilon^2}-\frac{1}{\epsilon}$, a pure number. The $\zeta_2$ terms cancel too, and the renormalized value is
+$$R(\Gamma)\big|_{z=0}=\frac{11}{2}-3\ell+\frac{\ell^2}{2}.$$
+Subtracting only the poles of $\varphi(\Gamma)$ would instead leave its own finite part, $\tfrac12(19-10\ell+2\ell^2-\zeta_2)$, whose leading logarithm is $\ell^2$ instead of $\tfrac12\ell^2$.</p>
+</details>
+<figure>
+<svg class="diagram" width="520" viewBox="0 0 520 200" role="img" aria-label="Left: the eye graph, with the bubble subgraph gamma marked by a dashed box, nested inside the whole graph. Right: the sunset graph with two dashed outlines marking one-loop subgraphs that share the middle line.">
+  <g fill="none" stroke="currentColor" stroke-width="2">
+    <path d="M25 62 L70 95 M25 128 L70 95 M70 95 L170 52 M70 95 L170 138 M170 52 L215 30 M170 138 L215 160"/>
+    <path d="M170 52 Q148 95 170 138"/><path d="M170 52 Q192 95 170 138"/>
+    <path d="M290 95 H330 M450 95 H490"/><path d="M330 95 Q390 40 450 95"/><path d="M330 95 H450"/><path d="M330 95 Q390 150 450 95"/>
+  </g>
+  <g fill="currentColor"><circle cx="70" cy="95" r="4"/><circle cx="170" cy="52" r="4"/><circle cx="170" cy="138" r="4"/><circle cx="330" cy="95" r="4"/><circle cx="450" cy="95" r="4"/></g>
+  <g fill="none" stroke-width="1.8" stroke-dasharray="5 4">
+    <rect x="137" y="38" width="66" height="114" rx="12" style="stroke: var(--s3)"/>
+    <ellipse cx="390" cy="80" rx="74" ry="33" style="stroke: var(--s1)"/>
+    <ellipse cx="390" cy="110" rx="74" ry="33" style="stroke: var(--s2)"/>
+  </g>
+  <g fill="currentColor" font-size="15" style="font-family: var(--f-ui)">
+    <text x="210" y="100">γ</text><text x="115" y="190" text-anchor="middle">nested: γ inside Γ</text>
+    <text x="468" y="60">γ₁</text><text x="468" y="142">γ₂</text><text x="392" y="190" text-anchor="middle">overlapping: γ₁, γ₂ share a line</text>
+  </g>
+</svg>
+<figcaption>Nested and overlapping subdivergences. In the eye graph the forests are $\varnothing$, $\{\gamma\}$, $\{\Gamma\}$ and $\{\gamma,\Gamma\}$. In the sunset, any two of the three lines form a log-divergent four-point subgraph; the three subgraphs overlap pairwise, so no forest contains two of them.</figcaption>
+</figure>
+<p>In general, Bogoliubov's $\bar R$ operation subtracts all ways of shrinking disjoint divergent subgraphs,
+$$\begin{aligned}\bar R(\Gamma)&=\varphi(\Gamma)+\sum_{\gamma_1\cdots\gamma_k\subsetneq\Gamma}C(\gamma_1)\cdots C(\gamma_k)\,\varphi\big(\Gamma/\gamma_1\cdots\gamma_k\big),\\ C(\Gamma)&=-T\,\bar R(\Gamma),\qquad R(\Gamma)=\bar R(\Gamma)+C(\Gamma),\end{aligned}$$
+where $T$ extracts the divergent part (the pole part in dimensional regularization, a Taylor expansion to order $\omega$ with a cutoff). The recursion runs from small subgraphs to large ones. Zimmermann solved it in closed form: $R(\Gamma)=\sum_F\prod_{\gamma\in F}(-T_\gamma)\,\varphi(\Gamma)$, summed over <em>forests</em>, the sets of divergent subgraphs in which any two are nested or disjoint, with each subtraction $T_\gamma$ applied from the innermost subgraph outward. Overlapping subgraphs never share a forest, which is how the formula handles the sunset. The theorem of Bogoliubov, Parasiuk, Hepp and Zimmermann (BPHZ) states that after this subtraction the overall divergence is local, and $R(\Gamma)$ is finite.</p>
+<figure class="sim" data-sim="birkhoff" data-opts='{"graph":"nested","naive":true}'>
+<figcaption>The eye graph computed exactly in dimensional regularization, as a function of $z=\epsilon/2$ on a circle around $d=4$. Middle: the bare value, the BPHZ counterterm (solid) and the naive one, minus the pole part of the whole graph (dashed). Right: what each subtraction leaves. Drag the scale $\bar\mu/p$: the BPHZ counterterm stays fixed because it is local, while the naive one changes shape. Both remainders are finite, but the naive one has the wrong leading logarithm ($\ell^2$ instead of $\tfrac12\ell^2$). The <a href="#birkhoff">Connes–Kreimer page</a> explains the three panels.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Why the counterterms copy the Lagrangian</h2>
+<p>Locality says each counterterm is a local operator. Power counting says which ones: in $\varphi^4_4$ only functions with $E=2$ ($\omega=2$) and $E=4$ ($\omega=0$) diverge, so the operators have dimension at most four. Symmetry removes the rest. The action is invariant under $\varphi\to-\varphi$ and Euclidean rotations, and dimensional regularization respects both, so odd powers of $\varphi$ and Lorentz-violating terms never appear. What remains is exactly $\varphi^2$, $(\del\varphi)^2$ and $\varphi^4$, the terms already in the action, so the counterterms only rescale its three coefficients. That is what <em>renormalizable</em> means: the space of allowed counterterms closes on the original Lagrangian. Dimensional regularization adds one more simplification: it has no power divergences, so $\delta_m$ is proportional to $m^2$ and a massless theory stays massless.</p>
+<p>The argument fails when the regulator breaks a symmetry the action has. Then counterterms that break it are allowed, and if no regulator preserves the symmetry the breaking can survive renormalization as an <a href="#anomalies">anomaly</a>. In gauge theories the counterterms respect gauge invariance only because of the Ward and Slavnov–Taylor identities, which take real work to prove.</p>
+<aside class="history">
+<p>Bogoliubov and Parasiuk gave the recursion in 1957, Hepp completed the proof in 1966 and Zimmermann found the forest formula in 1969. Dimensional regularization came from 't Hooft and Veltman in 1972, minimal subtraction from 't Hooft in 1973, and $\overline{\rm MS}$ from Bardeen, Buras, Duke and Muta in 1978.</p>
+</aside>
+</section>
+
+<aside class="lens">
+<p>Why are counterterms local? In position space the bubble is $G(x-y)^2$, with $G(x)=1/(4\pi^2x^2)$, so $G^2\propto 1/(x-y)^4$. Away from the diagonal $x=y$ this is a smooth function; at the diagonal it is too singular to be a distribution in four dimensions. Renormalization is the problem of extending a distribution from configuration space with the diagonals removed to the whole space. Extensions exist, and two of them differ by a distribution supported on the diagonal. By a theorem of Laurent Schwartz such a distribution is a finite sum $\sum_\alpha c_\alpha\,\del^\alpha\delta(x-y)$, with the number of derivatives bounded by power counting. That finite-dimensional ambiguity is the counterterm, and its support on the diagonal is its locality. A concrete extension is $[1/u^4]_M=-\tfrac14\Box\big(\ln(u^2M^2)/u^2\big)$, which equals $1/u^4$ for $u\ne0$; changing its scale gives $M\del_M[1/u^4]_M=2\pi^2\delta^4(u)$, a pure δ-function, which is a shift of $\lambda$. This is the Epstein–Glaser view of renormalization, which Brunetti and Fredenhagen carried over to curved spacetime with microlocal analysis.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>We treated one theory to two loops; the all-orders proof is the BPHZ theorem with Weinberg's power-counting theorem behind it. Gauge theories need the identities above and a gauge-invariant regulator. The structure of the forest formula, a recursion over subgraphs whose closed form is a sum over nested sets, is the coproduct and antipode of a Hopf algebra; the <a href="#birkhoff">Connes–Kreimer picture</a> turns it into a factorization problem for loops in a group. The physics of the scale $\mu$ is the subject of <a href="#running">running couplings</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="3" data-tol="0" data-tol-mode="abs">
+    <p class="stem">In MS, $\delta_\lambda=c\,\lambda^2/(16\pi^2\epsilon)$ at one loop. What is $c$?</p>
+    <div class="why"><p>Each of the three channels contributes $-\frac{\lambda^2}{2}\cdot\frac{1}{16\pi^2}\cdot\frac{2}{\epsilon}$, total $-\frac{3\lambda^2}{16\pi^2\epsilon}$, which $\delta_\lambda=+\frac{3\lambda^2}{16\pi^2\epsilon}$ cancels. The 3 counts the channels $s$, $t$, $u$.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Why is $\delta_Z$ zero at one loop in $\varphi^4$ theory?</p>
+    <ul>
+      <li data-correct>The only one-loop two-point graph, the tadpole, does not depend on the external momentum. <span class="why">Its loop momentum never sees $p$, so it contributes to $\delta_m$ only. The first $p^2$-dependent graph is the two-loop sunset.</span></li>
+      <li>Field renormalization is forbidden by the $\varphi\to-\varphi$ symmetry. <span class="why">That symmetry forbids odd powers of $\varphi$; a rescaling of $(\del\varphi)^2$ is even.</span></li>
+      <li>Dimensional regularization has no power divergences. <span class="why">True, but the $p^2$ term is a logarithmic divergence in a two-point function, which dimensional regularization does produce, from two loops on.</span></li>
+      <li>$\delta_Z$ is fixed to zero by the renormalization condition. <span class="why">A condition fixes the finite part; it cannot remove a pole that a graph produces.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Predict before you drag: in the embedded simulation, you change the scale $\bar\mu/p$. Which counterterm loop in the middle panel moves?</p>
+    <ul>
+      <li data-correct>Only the naive one, $-T\varphi(\Gamma)$. <span class="why">Its $1/\epsilon$ coefficient is $-(5-2\ell)$, which contains $\ell=\ln(p^2/\bar\mu^2)$. The BPHZ counterterm $2/\epsilon^2-1/\epsilon$ (that is, $\tfrac{1}{2z^2}-\tfrac{1}{2z}$) has no $\ell$ in it.</span></li>
+      <li>Only the BPHZ one. <span class="why">The BPHZ counterterm is local: it cannot know about the external momentum.</span></li>
+      <li>Both, by the same amount. <span class="why">Only the naive counterterm has $\ell$ in its residue.</span></li>
+      <li>Neither: counterterms never depend on scales. <span class="why">The naive subtraction is exactly a counterterm that does depend on the external scale, which is why it is not allowed.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">From $\lambda_0=\mu^\epsilon\big(\lambda+\frac{3\lambda^2}{16\pi^2\epsilon}\big)$, derive $\beta(\lambda)$ in $d=4-\epsilon$ to order $\lambda^2$.</p>
+    <div class="hint"><p>Take $\mu\frac{d}{d\mu}$ of both sides at fixed $\lambda_0$: $0=\epsilon\big(\lambda+\frac{3\lambda^2}{16\pi^2\epsilon}\big)+\beta\big(1+\frac{6\lambda}{16\pi^2\epsilon}\big)$.</p></div>
+    <div class="hint"><p>Try $\beta=-\epsilon\lambda+b_1\lambda^2$ and collect the terms of order $\lambda^2$ with no $1/\epsilon$.</p></div>
+    <div class="answer"><p>At order $\lambda^2$: $\frac{3\lambda^2}{16\pi^2}+b_1\lambda^2-\epsilon\lambda\cdot\frac{6\lambda}{16\pi^2\epsilon}=0$, so $b_1=\frac{3}{16\pi^2}$ and $\beta=-\epsilon\lambda+\frac{3\lambda^2}{16\pi^2}$. The leftover terms of order $\lambda^3/\epsilon$ are cancelled by two-loop counterterms, which is 't Hooft's consistency condition at work.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Explain why you must subtract the subdivergences of a graph before you subtract its overall divergence, and what would go wrong otherwise.</p>
+    <div class="answer"><p>A divergent subgraph makes the overall pole of the graph depend on the external momenta through logarithms, like the $\ell/\epsilon$ in the eye graph. A counterterm has to come from a local term in the Lagrangian, which means a polynomial in momenta, so it cannot cancel $\ln p^2/\epsilon$. Those non-local poles are exactly cancelled by graphs in which the subgraph is replaced by its own (already determined) counterterm. Only after adding them is the remaining overall divergence a polynomial, and only then can it be absorbed into the Lagrangian. Subtracting the overall pole directly gives a finite answer, but one that no local action produces, and its logarithms violate the renormalization group.</p></div>
+  </div>
+</div>

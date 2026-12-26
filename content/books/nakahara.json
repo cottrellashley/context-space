@@ -1,0 +1,24 @@
+{
+  "title": "Geometry, Topology and Physics",
+  "by": "M. Nakahara",
+  "edition": "2nd",
+  "publisher": "Institute of Physics Publishing, Bristol and Philadelphia (Graduate Student Series in Physics); now published by CRC Press / Taylor & Francis",
+  "year": 2003,
+  "found": "Chapter titles: https://www.routledge.com/Geometry-Topology-and-Physics/Nakahara/p/book/9780750306065 ; printed start pages: https://books.google.com/books?id=cH-XQB0Ex5wC . Section lists left empty: no publisher page, library catalogue or syllabus found that gives the numbered sections.",
+  "chapters": [
+    { "number": 1, "title": "Quantum Physics", "page": 1, "ideas": ["connections", "topology"] },
+    { "number": 2, "title": "Mathematical Preliminaries", "page": 67 },
+    { "number": 3, "title": "Homology Groups", "page": 93 },
+    { "number": 4, "title": "Homotopy Groups", "page": 121 },
+    { "number": 5, "title": "Manifolds", "page": 169 },
+    { "number": 6, "title": "de Rham Cohomology Groups", "page": 226, "ideas": ["topology"] },
+    { "number": 7, "title": "Riemannian Geometry", "page": 244, "ideas": ["connections"] },
+    { "number": 8, "title": "Complex Manifolds", "page": 308 },
+    { "number": 9, "title": "Fibre Bundles", "page": 348 },
+    { "number": 10, "title": "Connections on Fibre Bundles", "page": 374 },
+    { "number": 11, "title": "Characteristic Classes", "page": 419 },
+    { "number": 12, "title": "Index Theorems", "page": 453, "ideas": ["topology"] },
+    { "number": 13, "title": "Anomalies in Gauge Field Theories", "page": 501 },
+    { "number": 14, "title": "Bosonic String Theory", "page": 528, "ideas": ["gauge-fixing"] }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "The flow",
+  "short": "The flow",
+  "say": "Wilson’s renormalization group: theories as points that move as the scale changes, and the fixed points they move toward.",
+  "where": "The passage from one scale to the next. It was first understood in matter near a critical point, at about a thousandth of a millimetre.",
+  "size": [610, 452],
+  "leans": ["renormalization"],
+  "parts": [
+    {
+      "id": "flow",
+      "name": "Wilson’s picture",
+      "say": "theories that move with scale",
+      "at": [36, 58],
+      "order": ["wilson", "block-spins", "fixed-points", "eft", "theory-space"]
+    }
+  ],
+  "coming": [
+    { "name": "The Ising model", "from": { "tong-sft": "1.1" } },
+    { "name": "Landau’s theory of phase transitions", "from": { "tong-sft": "1.2" } },
+    { "name": "Landau–Ginzburg theory", "from": { "tong-sft": "1.3" } },
+    { "name": "Correlations in a statistical field", "from": { "tong-sft": "2.1–2.2" } },
+    { "name": "Scaling", "from": { "tong-sft": "3.2" } },
+    { "name": "The Gaussian fixed point", "from": { "tong-sft": "3.3", "skinner": "5.3" } },
+    {
+      "name": "The Wilson–Fisher fixed point",
+      "from": { "tong-sft": "3.4–3.5", "skinner": "5.3", "rosten": "VI.C" }
+    },
+    {
+      "name": "The continuum limit",
+      "from": { "hollowood": "1", "morris": "3", "rosten": "II.B", "delamotte-nprg": "2.6" }
+    },
+    { "name": "O(N) models and Goldstone modes", "from": { "tong-sft": "4.1–4.2" } },
+    { "name": "Sigma models", "from": { "tong-sft": "4.3" } },
+    { "name": "The Kosterlitz–Thouless transition", "from": { "tong-sft": "4.4" } },
+    {
+      "name": "Exact flow equations",
+      "from": { "morris": "2", "rosten": "III–IV", "delamotte-nprg": "2.2", "gies": "2.2", "huang": "12" }
+    },
+    {
+      "name": "Truncations",
+      "from": { "morris": "4", "delamotte-nprg": "2.3–2.7", "rosten": "VII", "gies": "2.3" }
+    },
+    { "name": "Eigenoperators", "from": { "morris": "5–7", "rosten": "V" } },
+    { "name": "Matching effective theories", "from": { "manohar": "4–5", "kaplan": "2" } },
+    { "name": "Decoupling", "from": { "manohar": "7", "hollowood": "2" } },
+    { "name": "Field redefinitions", "from": { "manohar": "6" } },
+    { "name": "Chiral perturbation theory", "from": { "kaplan": "3", "tong-gauge": "5.2" } },
+    { "name": "The Fermi surface", "from": { "polchinski-eft": "2", "kaplan": "5.1" } },
+    { "name": "Effective theory of nucleons", "from": { "kaplan": "4" } },
+    { "name": "Naturalness", "from": { "manohar": "8, 10, A" } },
+    { "name": "Conformal field theory in two dimensions", "from": { "tong-sft": "3.6", "etingof": "12" } }
+  ]
+}

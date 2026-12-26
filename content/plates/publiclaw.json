@@ -1,0 +1,18 @@
+{
+  "name": "Public law",
+  "field": "society",
+  "under": "city",
+  "at": "society",
+  "modules": [
+    { "name": "constitutions", "holds": "courts, parliaments" },
+    { "name": "crime", "holds": "intent, proof, punishment" },
+    { "name": "rights", "holds": "speech, privacy" },
+    { "name": "between nations", "holds": "treaties, war crimes" }
+  ],
+  "needs": {},
+  "deeper": {
+    "politics": "who makes the law",
+    "polphil": "what gives it its force"
+  },
+  "shelf": [{ "source": "martinez" }, { "source": "unavl" }, { "source": "h2o" }, { "source": "wargo" }]
+}

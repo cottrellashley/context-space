@@ -1,0 +1,36 @@
+{
+  "name": "Philosophy",
+  "world": "mind",
+  "say": "The questions under the others.",
+  "scale": "ideas have no size",
+  "complexity": "thoughts about all the others",
+  "time": "for 2,600 years",
+  "since": 0.91,
+  "hero": "eye",
+  "figures": [
+    {
+      "draw": "eye",
+      "height": [72, 116],
+      "column": 0,
+      "row": 0,
+      "up": 0.75,
+      "order": ["metaphysics", "philmind", "philsci"]
+    },
+    {
+      "draw": "temple",
+      "height": [70, 114],
+      "column": 1,
+      "row": 1,
+      "up": 0.25,
+      "order": ["thinkers", "ethics", "polphil", "aesthetics"]
+    }
+  ],
+  "order": ["metaphysics", "philsci", "philmind", "ethics", "polphil", "aesthetics", "thinkers"],
+  "cut": "by question",
+  "why": "What is so, what is right, and how the questions began. Logic has moved to the top of the list, because the rest of it leans on argument.",
+  "link": {
+    "name": "Philosophy at Cambridge",
+    "url": "https://www.phil.cam.ac.uk/files/gtc_2025-26_-_final_2025_07.pdf"
+  },
+  "start": ["gendler", "ssmith"]
+}

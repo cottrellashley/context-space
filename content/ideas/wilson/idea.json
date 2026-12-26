@@ -1,0 +1,39 @@
+{
+  "name": "Wilson's idea",
+  "say": "Integrate out the shortest wavelengths and rescale. Repeat, and the action flows through the space of all couplings.",
+  "part": "flow",
+  "needs": ["renormalization-idea"],
+  "keywords": "Wilsonian renormalization group, momentum shell, coarse-graining, decimation, semigroup, Polchinski equation, theory space, Migdal–Kadanoff, relevant, irrelevant, correlation length",
+  "place": { "at": [112, 196], "lines": ["Wilson’s idea"] },
+  "books": [
+    { "book": "nakahara", "chapter": 5 },
+    { "book": "schuller", "chapter": 10 },
+    { "book": "schuller", "chapter": 18 }
+  ],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§5.1 Integrating out degrees of freedom (ch. The Renormalization Group)",
+      "page": 74,
+      "why": "Wilson's idea stated cleanly: lower the cutoff, integrate out the shell, absorb the result into new couplings."
+    },
+    {
+      "text": "tong-sft",
+      "where": "§3.1 What's the Big Idea?",
+      "page": 57,
+      "why": "Coarse-grain, rescale, renormalize: the three RG steps for Landau–Ginzburg theory, with flows in the space of couplings."
+    },
+    {
+      "text": "agvm",
+      "where": "§8.3 The renormalization group",
+      "page": 89,
+      "why": "Kadanoff's spin blocks and decimation on the 2D Ising lattice as the template for Wilsonian RG in field theory."
+    },
+    {
+      "text": "kadanoff-rsrg",
+      "where": "§II.E Lower bound variational renormalization",
+      "page": 13,
+      "why": "Kadanoff's 1975 potential-moving lower-bound scheme, the bond-moving idea also behind Migdal–Kadanoff recursion."
+    }
+  ]
+}

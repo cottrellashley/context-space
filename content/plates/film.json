@@ -1,0 +1,20 @@
+{
+  "name": "Photography and film",
+  "field": "arts",
+  "under": "painting",
+  "at": "poetry",
+  "modules": [
+    { "name": "the photograph", "holds": "light, framing" },
+    { "name": "editing", "holds": "the cut, montage, sound" },
+    { "name": "story", "holds": "script, acting, genre" },
+    { "name": "cinema of the world", "holds": "Kurosawa, Ray, Kiarostami" }
+  ],
+  "needs": {},
+  "deeper": {
+    "waves": "lenses, light and colour",
+    "perception": "why still pictures move",
+    "drama": "how a scene is built"
+  },
+  "books": "Bordwell and Thompson",
+  "shelf": [{ "source": "thorburn" }]
+}

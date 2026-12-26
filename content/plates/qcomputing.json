@@ -1,0 +1,22 @@
+{
+  "name": "Quantum computing",
+  "field": "computing",
+  "under": "phone",
+  "at": "computers",
+  "modules": [
+    { "name": "qubits", "holds": "superposition, gates, entanglement" },
+    { "name": "algorithms", "holds": "Shor, Grover, simulation" },
+    { "name": "mending errors", "holds": "stabilizer codes, thresholds" },
+    { "name": "building one", "holds": "ions, superconducting circuits, photons" }
+  ],
+  "needs": {
+    "quantum": "superposition and entanglement",
+    "algorithms": "what counts as fast"
+  },
+  "deeper": {
+    "condensed": "circuits that superconduct",
+    "information": "codes, made quantum"
+  },
+  "books": "Nielsen and Chuang",
+  "shelf": [{ "source": "preskill" }, { "source": "shor" }]
+}

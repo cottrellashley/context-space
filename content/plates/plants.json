@@ -1,0 +1,20 @@
+{
+  "name": "Plants",
+  "field": "life",
+  "under": "tree",
+  "at": "life",
+  "modules": [
+    { "name": "catching light", "holds": "photosynthesis, leaves, water" },
+    { "name": "growing", "holds": "hormones, roots, seasons" },
+    { "name": "flowers", "holds": "pollen, seeds, partners" },
+    { "name": "crops", "holds": "breeding, disease, yield" }
+  ],
+  "needs": {
+    "cells": "chloroplasts and cell walls"
+  },
+  "deeper": {
+    "climate": "the air they made and depend on"
+  },
+  "books": "Taiz and others",
+  "shelf": [{ "source": "plants" }]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Sum over histories",
+  "say": "A quantum amplitude adds one phase for every path between two events; as ħ shrinks, only paths near the classical one survive.",
+  "part": "hist",
+  "needs": [],
+  "keywords": "path integral, propagator, kernel, time slicing, Trotter formula, stationary phase, classical limit, Fresnel integral, Cornu spiral, caustic, focal point, Maslov index, Morse index, Van Vleck, Wiener measure, Feynman-Kac",
+  "place": { "at": [70, 318], "lines": ["Sum over", "histories"], "nudge": [-26, 0] },
+  "books": [{ "book": "nakahara", "chapter": 1 }],
+  "reading": [
+    {
+      "text": "mackenzie",
+      "where": "§2.1 General discussion",
+      "page": 5,
+      "why": "Builds the propagator by slicing T into N steps and integrating over every intermediate position."
+    },
+    {
+      "text": "mackenzie",
+      "where": "§3 The Classical Limit: “Derivation” of the Principle of Least Action",
+      "page": 12,
+      "why": "Stationary phase in action: only paths near the classical one survive as ħ → 0."
+    },
+    {
+      "text": "skinner",
+      "where": "§3.1.1 The quantum transition amplitude (ch. QFT in one dimension)",
+      "page": 53,
+      "why": "Chops [0,T] and glues heat kernels into a path integral, with honest remarks on the continuum measure."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 6 Path Integrals in Quantum Mechanics",
+      "page": 57,
+      "why": "Compact textbook derivation by inserting complete sets of position and momentum states."
+    },
+    {
+      "text": "osborn",
+      "where": "§1.2 Path Integral in One-Particle Quantum Mechanics",
+      "page": 9,
+      "why": "The free kernel by a momentum integral, the Trotter formula, and the measure defined as a limit."
+    },
+    {
+      "text": "grosche",
+      "where": "II.1 The Feynman Path Integral",
+      "page": 7,
+      "why": "The lattice definition in any number of dimensions, and what changes on a curved configuration space."
+    },
+    {
+      "text": "etingof",
+      "where": "§1.4 Quantum mechanics",
+      "page": 27,
+      "why": "The path integral as the starting postulate, obtained from Brownian motion by making the noise imaginary."
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "name": "History",
+  "world": "mind",
+  "say": "The past, from what is left of it.",
+  "scale": "from a person to the whole Earth",
+  "complexity": "whole ways of life",
+  "time": "for 15,000 years",
+  "since": 1.23,
+  "hero": "temple",
+  "figures": [
+    {
+      "draw": "dolmen",
+      "mark": "stones",
+      "height": [58, 94],
+      "column": 0,
+      "row": 1,
+      "up": 0.1,
+      "order": ["prehistory", "archaeology"]
+    },
+    {
+      "draw": "temple",
+      "mark": "temple",
+      "height": [62, 104],
+      "column": 0,
+      "row": 0,
+      "up": 0.4,
+      "order": ["medieval", "ancient"]
+    },
+    {
+      "draw": "ship",
+      "mark": "ship",
+      "height": [66, 110],
+      "column": 1,
+      "row": 1,
+      "up": 0.62,
+      "order": ["earlymodern"]
+    },
+    {
+      "draw": "city",
+      "mark": "city",
+      "height": [64, 106],
+      "column": 1,
+      "row": 0,
+      "up": 0.9,
+      "order": ["modern", "histsci"]
+    }
+  ],
+  "order": ["archaeology", "prehistory", "ancient", "medieval", "earlymodern", "modern", "histsci"],
+  "cut": "by time",
+  "why": "Modules do not stack here. Instead of a sequence, Oxford asks for a spread: something from each of three broad periods. So the cut is time, and a dotted line runs from each age to the one before.",
+  "link": { "name": "History at Oxford", "url": "https://ohh.web.ox.ac.uk/node/2473516" },
+  "start": ["dkagan", "freedman", "merriman"]
+}

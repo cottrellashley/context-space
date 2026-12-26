@@ -1,0 +1,22 @@
+{
+  "name": "Language in the mind",
+  "field": "language",
+  "under": "book",
+  "at": "language",
+  "modules": [
+    { "name": "learning to speak", "holds": "babbling, first grammar" },
+    { "name": "understanding", "holds": "words in time, sentences that mislead" },
+    { "name": "reading", "holds": "letters, sounds, dyslexia" },
+    { "name": "the brain", "holds": "aphasia, scans" }
+  ],
+  "needs": {
+    "grammar": "what has to be learned",
+    "cognition": "memory and attention at work"
+  },
+  "deeper": {
+    "learning": "machines that learn it too",
+    "neuro": "where speech is lost"
+  },
+  "books": "Sedivy",
+  "shelf": [{ "source": "m959" }, { "source": "slp" }, { "source": "richards" }]
+}

@@ -1,0 +1,51 @@
+{
+  "title": "An Introduction to the Nonperturbative Renormalization Group",
+  "by": ["Bertrand Delamotte"],
+  "short": "Delamotte, NPRG",
+  "year": 2007,
+  "pages": 66,
+  "url": "https://arxiv.org/abs/cond-mat/0702365",
+  "pdf": "https://arxiv.org/pdf/cond-mat/0702365",
+  "arxiv": "cond-mat/0702365",
+  "level": "core",
+  "approach": "Wilsonian / functional RG (statistical mechanics)",
+  "best": "Block spins on the triangular-lattice Ising model, flows, fixed points and exponents, then the exact (Wetterich) RG and the LPA.",
+  "contents": [
+    { "number": "1", "title": "Wilson’s renormalization group", "page": 5 },
+    { "number": "1.1", "title": "Introduction", "page": 5 },
+    { "number": "1.2", "title": "The perturbative method in field theory", "page": 5 },
+    { "number": "1.3", "title": "Coarse-graining and effective theories", "page": 7 },
+    { "number": "1.4", "title": "Renormalization group transformations", "page": 9 },
+    {
+      "number": "1.5",
+      "title": "Properties of the RG flow: fixed points, critical surface, relevant directions",
+      "page": 15
+    },
+    { "number": "2", "title": "The non-perturbative renormalization group", "page": 23 },
+    { "number": "2.1", "title": "Introduction", "page": 23 },
+    { "number": "2.2", "title": "The exact RG equation and its properties", "page": 28 },
+    { "number": "2.3", "title": "Approximation procedures", "page": 31 },
+    { "number": "2.4", "title": "The local potential approximation for the Ising model", "page": 33 },
+    {
+      "number": "2.5",
+      "title": "The critical and non-critical behavior of the Ising model within the LPA",
+      "page": 34
+    },
+    {
+      "number": "2.6",
+      "title": "Perturbative renormalizability, RG flows, continuum limit, asymptotic freedom and all that",
+      "page": 39
+    },
+    { "number": "2.7", "title": "The O(N) models at O(∂ 2) of the derivative expansion", "page": 47 },
+    {
+      "number": "2.8",
+      "title": "Other fields of application of the NPRG in statistical mechanics",
+      "page": 51
+    },
+    { "number": "2.9", "title": "Conclusion", "page": 52 },
+    { "number": "3", "title": "Appendix", "page": 54 },
+    { "number": "3.1", "title": "Definitions, conventions", "page": 54 },
+    { "number": "3.2", "title": "Proof of Eq.(2.11)", "page": 55 },
+    { "number": "3.3", "title": "The exact RG equations", "page": 56 }
+  ]
+}

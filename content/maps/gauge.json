@@ -1,0 +1,75 @@
+{
+  "name": "Gauge fields",
+  "short": "Gauge fields",
+  "say": "Fields that are connections: gauge orbits, winding numbers, and the symmetries that do not survive quantization.",
+  "where": "The fields that carry the forces, from the size of a proton, 10^-15 metres, down to the reach of the weak force at 10^-18.",
+  "size": [566, 430],
+  "leans": ["renormalization", "geometry"],
+  "parts": [
+    {
+      "id": "geo",
+      "name": "Connections",
+      "say": "gauge orbits, winding and anomalies",
+      "at": [36, 58],
+      "order": ["connections", "gauge-fixing", "topology", "anomalies"]
+    }
+  ],
+  "coming": [
+    {
+      "name": "Symmetries and currents",
+      "from": {
+        "skinner": "6.1–6.4",
+        "osborn": "3.1–3.3",
+        "srednicki": "22, 24",
+        "agvm": "6",
+        "etingof": "11.3–11.5"
+      }
+    },
+    {
+      "name": "Yang–Mills theory",
+      "from": { "skinner": "7.2–7.3", "tong-gauge": "2.1", "srednicki": "69–70", "etingof": "10.7" }
+    },
+    {
+      "name": "BRST symmetry",
+      "from": { "skinner": "8.2", "osborn": "5.7", "srednicki": "74", "mnev": "4.3", "etingof": "13.7" }
+    },
+    { "name": "Feynman rules for gauge fields", "from": { "osborn": "5.5", "srednicki": "72" } },
+    {
+      "name": "The Yang–Mills beta function",
+      "from": { "skinner": "8.3", "osborn": "5.8", "srednicki": "73", "hollowood": "4" }
+    },
+    { "name": "The background field method", "from": { "skinner": "8.4", "srednicki": "78", "gies": "4" } },
+    {
+      "name": "Yang–Mills instantons",
+      "from": { "tong-gauge": "2.3", "vandoren": "2–7", "srednicki": "93" }
+    },
+    {
+      "name": "Gauge anomalies",
+      "from": { "bilal": "6–7", "tong-gauge": "3.4", "harvey": "2.2", "srednicki": "75" }
+    },
+    { "name": "The descent equations", "from": { "bilal": "8–10", "harvey": "3", "nakahara": "13" } },
+    { "name": "’t Hooft anomalies", "from": { "tong-gauge": "3.5–3.6, 5.6", "harvey": "2.3" } },
+    { "name": "Anomaly inflow", "from": { "bilal": "11–12", "harvey": "4–5" } },
+    { "name": "Magnetic monopoles", "from": { "tong-gauge": "1", "mackenzie": "4.3", "srednicki": "92" } },
+    { "name": "Confinement", "from": { "tong-gauge": "2.4–2.7", "srednicki": "82" } },
+    {
+      "name": "The Higgs mechanism",
+      "from": { "srednicki": "84–86", "etingof": "11.8", "tong-gauge": "2.8" }
+    },
+    { "name": "Gauge fields on a lattice", "from": { "tong-gauge": "4", "etingof": "13.12" } },
+    { "name": "Chiral symmetry breaking", "from": { "tong-gauge": "5", "srednicki": "83", "agvm": "7.2" } },
+    { "name": "Large N", "from": { "tong-gauge": "6", "srednicki": "80", "marino": "3.3" } },
+    { "name": "Gauge theory in two dimensions", "from": { "tong-gauge": "7", "etingof": "11.10" } },
+    {
+      "name": "Gauge theory in three dimensions",
+      "from": { "tong-gauge": "8", "etingof": "11.12", "polyak": "5", "mnev": "2, 5.2" }
+    },
+    { "name": "The Batalin–Vilkovisky formalism", "from": { "mnev": "4" } },
+    { "name": "The strong CP problem", "from": { "vandoren": "12–13", "srednicki": "94" } },
+    { "name": "The flow equation for gauge fields", "from": { "gies": "3–5" } },
+    {
+      "name": "Supersymmetric gauge theories",
+      "from": { "hollowood": "5–6", "vandoren": "7.1–8", "srednicki": "95" }
+    }
+  ]
+}

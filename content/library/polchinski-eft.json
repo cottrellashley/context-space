@@ -1,0 +1,19 @@
+{
+  "title": "Effective Field Theory and the Fermi Surface",
+  "by": ["Joseph Polchinski"],
+  "short": "Polchinski",
+  "year": 1992,
+  "pages": 37,
+  "url": "https://arxiv.org/abs/hep-th/9210046",
+  "pdf": "https://arxiv.org/pdf/hep-th/9210046",
+  "arxiv": "hep-th/9210046",
+  "level": "core",
+  "approach": "Wilsonian EFT",
+  "best": "The classic statement of the Wilsonian EFT philosophy, then Fermi-liquid theory as an EFT with a non-trivial RG.",
+  "contents": [
+    { "number": "1", "title": "Lecture 1: Effective Field Theory", "page": 2 },
+    { "number": "2", "title": "Lecture 2: The Landau Theory of Fermi Liquids", "page": 12 },
+    { "title": "Acknowledgements", "page": 32 },
+    { "title": "Bibliography", "page": 33 }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "name": "Programming languages",
+  "field": "computing",
+  "under": "searchTree",
+  "at": "algorithms",
+  "modules": [
+    { "name": "grammar", "holds": "parsing, syntax trees" },
+    { "name": "types", "holds": "checking, inference, polymorphism" },
+    { "name": "meaning", "holds": "the lambda calculus, semantics, proofs about programs" },
+    { "name": "compilers", "holds": "optimization, machine code" }
+  ],
+  "needs": {
+    "computability": "the lambda calculus, the first of them"
+  },
+  "deeper": {
+    "categories": "types, as a theory of their own",
+    "machines": "what the code has to run on"
+  },
+  "books": "Pierce; Aho and others",
+  "shelf": [{ "source": "sicp" }, { "source": "softf" }, { "source": "m6035" }]
+}

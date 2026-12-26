@@ -1,0 +1,42 @@
+{
+  "name": "Integrating over gauge orbits",
+  "say": "The path integral runs over gauge orbits. Faddeev and Popov pick one point per orbit and pay a Jacobian, which ghosts compute.",
+  "part": "geo",
+  "needs": ["connections"],
+  "keywords": "Faddeev–Popov, gauge slice, gauge fixing, ghosts, BRST symmetry, nilpotent, cohomology, Gribov copies, Gribov horizon, Singer's theorem, Neuberger problem, Lorenz gauge, Landau gauge, Kugo–Ojima",
+  "place": { "at": [262, 158], "lines": ["Integrating over", "gauge orbits"] },
+  "books": [
+    { "book": "nakahara", "chapter": 6 },
+    { "book": "nakahara", "chapter": 9 },
+    { "book": "nakahara", "chapter": 10 },
+    { "book": "schuller", "chapter": 12 },
+    { "book": "schuller", "chapter": 19 },
+    { "book": "schuller", "chapter": 22 }
+  ],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§8.1 A ghost story (ch. Perturbative Non-Abelian Gauge Theory)",
+      "page": 170,
+      "why": "Faddeev–Popov from a finite-dimensional toy, then ghosts for Yang–Mills."
+    },
+    {
+      "text": "skinner",
+      "where": "§8.1.1 Can we fix a gauge?",
+      "page": 176,
+      "why": "Gribov copies and Singer's theorem: no global gauge slice exists, a statement about bundles."
+    },
+    {
+      "text": "mnev",
+      "where": "§4.3 BRST formalism",
+      "page": 83,
+      "why": "BRST as a cohomological vector field Q with Q² = 0, built from Faddeev–Popov data in supergeometric language."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 74 BRST Symmetry",
+      "page": 435,
+      "why": "BRST symmetry of the gauge-fixed Yang–Mills action and what it buys you."
+    }
+  ]
+}

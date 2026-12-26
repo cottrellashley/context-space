@@ -1,0 +1,40 @@
+{
+  "name": "Covering groups and spin",
+  "say": "A Lie algebra fixes its group only up to a covering. SU(2) covers the rotations twice and SL(2,ℂ) covers the Lorentz group twice, which is where spinors come from.",
+  "part": "sym",
+  "needs": ["lie-groups"],
+  "usedIn": ["fermions"],
+  "keywords": "covering group, universal cover, simply connected, SU(2), SO(3), double cover, spinor, rotation by 2 pi, belt trick, SL(2,C), Lorentz group, Pauli matrices, quaternions, fundamental group of SO(3), projective representation",
+  "place": { "at": [676, 562], "lines": ["Covering groups", "& spin"], "nudge": [26, 0] },
+  "plan": [
+    "The same Lie algebra for SU(2) and SO(3), and the two-to-one homomorphism between the groups written with Pauli matrices.",
+    "The fundamental group of SO(3) is ℤ₂: a rotation by 2π is a loop that cannot be undone, by 4π one that can.",
+    "SL(2,ℂ) as the double cover of the Lorentz group, and why quantum mechanics admits the representations of the cover."
+  ],
+  "books": [
+    {
+      "book": "schuller",
+      "chapter": 15,
+      "why": "SL(2,ℂ) as a manifold and as a group, and its Lie algebra."
+    },
+    {
+      "book": "schuller",
+      "chapter": 18,
+      "why": "How far the exponential map and the algebra determine the group."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 15 The Lie group SL(2,C) and its Lie algebra sl(2,C)",
+      "page": 136,
+      "why": "The written notes of Lecture 15."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 18 Reconstruction of a Lie group from its algebra",
+      "page": 164,
+      "why": "The written notes of Lecture 18."
+    }
+  ]
+}

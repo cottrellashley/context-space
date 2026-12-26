@@ -1,0 +1,37 @@
+{
+  "name": "Characteristic classes",
+  "say": "Invariant polynomials in the curvature are closed forms whose cohomology classes do not depend on the connection. Their integrals are integers that measure how a bundle is twisted.",
+  "part": "inv",
+  "needs": ["curvature", "de-rham"],
+  "usedIn": ["topology", "anomalies"],
+  "keywords": "characteristic class, invariant polynomial, Chern-Weil homomorphism, Chern class, Chern character, Chern number, first Chern class, second Chern class, instanton number, monopole charge, Pontrjagin class, Euler class, Chern-Simons form, transgression",
+  "place": { "at": [1236, 190], "lines": ["Characteristic", "classes"] },
+  "plan": [
+    "Invariant polynomials on a Lie algebra, and the Chern–Weil theorem: the polynomial of the curvature is closed, and its class does not depend on the connection.",
+    "Chern classes and the Chern character; the first Chern number of the monopole bundle and the second of the instanton bundle, computed.",
+    "Pontryagin and Euler classes for real bundles, with Gauss–Bonnet as the first case.",
+    "Chern–Simons forms: the local potentials of characteristic forms, and their change under gauge transformations.",
+    "Integrality: why these integrals are whole numbers, and what that means for charge and the θ-angle."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 11,
+      "why": "Invariant polynomials and the Chern–Weil homomorphism (§11.1), Chern classes and characters (§11.2, §11.3), Pontrjagin and Euler classes (§11.4), Chern–Simons forms (§11.5)."
+    }
+  ],
+  "reading": [
+    {
+      "text": "marsh",
+      "where": "§6.2 Characteristic classes",
+      "page": 39,
+      "why": "Characteristic classes in a few pages, after universal bundles."
+    },
+    {
+      "text": "harvey",
+      "where": "§3.1 Characteristic classes",
+      "page": 22,
+      "why": "Characteristic classes as they enter the theory of anomalies."
+    }
+  ]
+}

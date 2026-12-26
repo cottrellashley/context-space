@@ -1,0 +1,120 @@
+<section>
+<h2>Velocity without subtraction</h2>
+<p>In $\R^n$ the velocity of a moving point is the limit of $\big(\gamma(t+h)-\gamma(t)\big)/h$. On a manifold that formula has no meaning: two points of a sphere cannot be subtracted, and a chart that makes the subtraction possible gives an answer that depends on the chart. Something survives, though. A real function $f$ on the manifold can be evaluated along the curve, and $t\mapsto f(\gamma(t))$ is an ordinary function of one variable with an ordinary derivative. A tangent vector is defined by what the curve does to functions.</p>
+<figure class="sim" data-sim="tangent" data-opts='{"f":"r2","bend":0.6}'>
+<figcaption>Left, a curve through $p$ in the plane, with its velocity in blue. Right, the same curve and the same velocity read in the polar chart $(r,\theta)$. The two arrows have different components, listed below the figure, and neither pair is the vector. What the charts agree on is the number $v(f)$, the rate of change of a function along the curve. Change the bend: the curve changes, its velocity at $p$ does not, and no readout moves.</figcaption>
+</figure>
+<p>This page follows Schuller's Lecture 9, which he calls the pivotal one, and Nakahara's §5.2. It needs <a href="#manifolds">Manifolds</a>: charts, transition maps and smooth functions.</p>
+</section>
+
+<section>
+<h2>The velocity of a curve</h2>
+<p>Let $M$ be a smooth manifold, $C^\infty(M)$ its smooth real functions, and $\gamma:\R\to M$ a smooth curve with $\gamma(0)=p$.</p>
+<p><strong>Definition</strong> (Schuller, Lecture 9). The <em>velocity</em> of $\gamma$ at $p$ is the linear map
+$$v_{\gamma,p}:C^\infty(M)\to\R,\qquad v_{\gamma,p}(f)=(f\circ\gamma)'(0).$$
+The <em>tangent space</em> $T_pM$ is the set of velocities at $p$ of all smooth curves through $p$.</p>
+<p>No chart appears, so the definition is geometric from the start. Two different curves can have the same velocity, as the bend slider shows, and a tangent vector is exactly what such curves share. The number $v(f)$ is the directional derivative of $f$ along $v$, and from the product rule in one variable it obeys
+$$v(fg)=v(f)\,g(p)+f(p)\,v(g).$$
+In physics the picture is the familiar one. A particle with worldline $\gamma$ carries a clock reading $f$, a temperature, a potential, and $v(f)$ is how fast that reading changes for the particle.</p>
+</section>
+
+<section>
+<h2>The tangent space is a vector space</h2>
+<p>Velocities can be added and scaled, as maps: $(v+w)(f)=v(f)+w(f)$ and $(\lambda v)(f)=\lambda\,v(f)$. Scaling is harmless, since $\lambda v_{\gamma,p}$ is the velocity of the reparametrised curve $t\mapsto\gamma(\lambda t)$. Addition needs an argument, because curves themselves cannot be added. Take a chart $(U,x)$ around $p$ and curves $\gamma,\delta$ through $p$, and define
+$$\sigma(t)=x^{-1}\big(x(\gamma(t))+x(\delta(t))-x(p)\big).$$
+The sum is taken in $\R^n$, where sums exist. Then $\sigma(0)=p$, and the chain rule gives $v_{\sigma,p}=v_{\gamma,p}+v_{\delta,p}$. The curve $\sigma$ depends on the chart; its velocity does not, because the right-hand side never mentioned a chart. So $T_pM$ is closed under addition and is a real vector space.</p>
+<p>The same chart produces a basis. Insert $x^{-1}\circ x$ and use the multivariable chain rule:
+$$v_{\gamma,p}(f)=\big((f\circ x^{-1})\circ(x\circ\gamma)\big)'(0)=\dot\gamma^i(0)\;\partial_i\big(f\circ x^{-1}\big)\big(x(p)\big),\qquad \dot\gamma^i=(x^i\circ\gamma)'.$$
+The second factor defines $n$ tangent vectors that depend on the chart and not on the curve,
+$$\Big(\frac{\partial}{\partial x^i}\Big)_{\!p}f:=\partial_i\big(f\circ x^{-1}\big)\big(x(p)\big),$$
+the velocities of the coordinate lines. They span $T_pM$ by the formula above, and they are linearly independent because $\big(\partial/\partial x^i\big)_p x^j=\delta^j_i$.</p>
+<p><strong>Theorem.</strong> $\dim T_pM=\dim M$, and every tangent vector is $v=v^i\,(\partial/\partial x^i)_p$ with components $v^i=v(x^i)$.</p>
+<p>The notation $\partial/\partial x^i$ is a symbol for a vector, built from a partial derivative of a coordinate representative. It is a different vector if any <em>other</em> coordinate of the chart is changed, even when $x^i$ itself is kept, since "holding the others fixed" then means something else.</p>
+</section>
+
+<section>
+<h2>Changing the chart</h2>
+<p>Let $(V,y)$ be a second chart around $p$. Applying the chain rule to $f\circ x^{-1}=(f\circ y^{-1})\circ(y\circ x^{-1})$ gives
+$$\Big(\frac{\partial}{\partial x^i}\Big)_{\!p}=\frac{\partial y^j}{\partial x^i}\Big|_p\Big(\frac{\partial}{\partial y^j}\Big)_{\!p},\qquad\text{so}\qquad v^j_{(y)}=\frac{\partial y^j}{\partial x^i}\Big|_p\,v^i_{(x)},$$
+where $\partial y^j/\partial x^i$ is the Jacobian matrix of the transition map $y\circ x^{-1}$. This is the rule that older texts use as the definition of a contravariant vector. Here it is a consequence. The vector $v$ is one object, and the Jacobian relates its two lists of components.</p>
+<p>For the two charts of the figure, with $x=r\cos\theta$ and $y=r\sin\theta$,
+$$v^r=\frac{x\,v^x+y\,v^y}{r},\qquad v^\theta=\frac{x\,v^y-y\,v^x}{r^2}.$$
+Read the other way, $\partial/\partial\theta=-y\,\partial/\partial x+x\,\partial/\partial y$ is the velocity of rotation about the origin, and $\partial/\partial r$ is the unit radial velocity. The basis vector $\partial/\partial\theta$ has Euclidean length $r$, so it is not a unit vector, and nothing in the manifold structure says it should be. Lengths need a metric.</p>
+<details class="derivation"><summary>Derivation: tangent vectors as derivations</summary>
+<p>A <em>derivation at $p$</em> is a linear map $D:C^\infty(M)\to\R$ with $D(fg)=D(f)g(p)+f(p)D(g)$. Every velocity is one. Conversely, every derivation is a velocity, which gives a second, purely algebraic definition of $T_pM$ that many texts start from.</p>
+<p>First, $D$ kills constants: $D(1)=D(1\cdot1)=2D(1)$, so $D(1)=0$. Second, $D$ is local: if $f$ vanishes near $p$, multiply by a smooth $b$ with $b(p)=0$ and $b=1$ wherever $f\ne0$, so that $f=bf$ and $D(f)=D(b)f(p)+b(p)D(f)=0$. So work in a chart with $x(p)=0$. For $F=f\circ x^{-1}$,
+$$F(u)=F(0)+\int_0^1\frac{\dd}{\dd s}F(su)\,\dd s=F(0)+u^i\,G_i(u),\qquad G_i(u)=\int_0^1\partial_iF(su)\,\dd s,$$
+with $G_i$ smooth and $G_i(0)=\partial_iF(0)$. Apply $D$ and the Leibniz rule; the terms with $x^i(p)=0$ drop out:
+$$D(f)=D(x^i)\,G_i(0)=D(x^i)\Big(\frac{\partial}{\partial x^i}\Big)_{\!p}f.$$
+So $D=D(x^i)\,\partial/\partial x^i$ lies in the span of the chart basis, and is the velocity of the curve $t\mapsto x^{-1}\big(t\,D(x^1),\dots,t\,D(x^n)\big)$. The step that writes $F$ as $F(0)+u^iG_i$ with smooth $G_i$ uses infinite differentiability. For $C^k$ manifolds the space of derivations is infinite-dimensional and the two definitions part company.</p>
+</details>
+</section>
+
+<section>
+<h2>Pushing vectors forward, pulling covectors back</h2>
+<p>A smooth map $\phi:M\to N$ carries curves to curves, hence velocities to velocities. Its <em>push-forward</em>, or differential, at $p$ is the linear map
+$$\phi_*:T_pM\to T_{\phi(p)}N,\qquad(\phi_*v)(g)=v(g\circ\phi)\quad\text{for }g\in C^\infty(N),$$
+and $\phi_*v_{\gamma,p}=v_{\phi\circ\gamma,\phi(p)}$. In charts its matrix is the Jacobian of the coordinate representative of $\phi$, and the chain rule reads $(\psi\circ\phi)_*=\psi_*\circ\phi_*$. Vectors always move forward along a map. In general they cannot be brought back.</p>
+<p>The dual space $T^*_pM$ of linear maps $T_pM\to\R$ is the <em>cotangent space</em>, and its elements are covectors. Every function has one at each point, its <em>gradient</em>
+$$(\dd f)_p(v):=v(f).$$
+The gradients of the coordinate functions satisfy $\dd x^i\big(\partial/\partial x^j\big)=\delta^i_j$, so they form the dual basis, and $\dd f=\partial_i\big(f\circ x^{-1}\big)\,\dd x^i$. The components of a covector change with the <em>inverse</em> Jacobian,
+$$\omega_{(y)j}=\frac{\partial x^i}{\partial y^j}\,\omega_{(x)i},$$
+which is what keeps the pairing $\omega(v)=\omega_iv^i$ chart-independent. Covectors move against a map: $(\phi^*\omega)(v)=\omega(\phi_*v)$ defines the <em>pull-back</em> $\phi^*:T^*_{\phi(p)}N\to T^*_pM$.</p>
+<table>
+<thead><tr><th></th><th>Tangent vector $v\in T_pM$</th><th>Covector $\omega\in T^*_pM$</th></tr></thead>
+<tbody>
+<tr><td>Prototype</td><td>velocity of a curve</td><td>gradient of a function</td></tr>
+<tr><td>Chart basis</td><td>$\partial/\partial x^i$</td><td>$\dd x^i$</td></tr>
+<tr><td>Components change with</td><td>$\partial y^j/\partial x^i$</td><td>$\partial x^i/\partial y^j$</td></tr>
+<tr><td>Under a map $\phi$</td><td>pushed forward, $\phi_*$</td><td>pulled back, $\phi^*$</td></tr>
+</tbody>
+</table>
+<p>The gradient is a covector. Turning it into a vector, the arrow of steepest ascent, takes a metric, and a different metric gives a different arrow.</p>
+</section>
+
+<aside class="lens">
+<p>Mechanics already uses both spaces. A configuration is a point $q$ of a manifold $Q$, a velocity is a tangent vector, and the Lagrangian is a function on the collection of all tangent spaces. The momentum $p_i=\partial L/\partial\dot q^i$ takes a velocity and returns a number, so it is a covector, and Hamiltonian mechanics lives on the collection of cotangent spaces. In gauge theory the same split of roles reappears one level up. Tangent vectors to a bundle will be sorted into those that point along the fibre and those that do not, and the rule that does the sorting is the gauge field.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Everything here happens at one point. Choosing a vector at every point, smoothly, gives a vector field, and the tangent spaces together form a manifold of twice the dimension, the tangent bundle. Both are in <a href="#tensor-fields">Tensor fields</a>, with multilinear maps built from vectors and covectors. Following a vector field gives a <a href="#flows">flow</a>. Nothing yet compares $T_pM$ with $T_qM$ at another point: the chart bases do, but differently in every chart. A chart-independent way of comparing them is a <a href="#bundle-connections">connection</a>, and it is extra structure.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="-0.5" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">At the point $p=(1,1)$ of the plane, take the vector $v=\partial/\partial x$, with Cartesian components $(1,0)$. What is its polar component $v^\theta$?</p>
+    <div class="why"><p>$v^\theta=(x\,v^y-y\,v^x)/r^2=(0-1)/2=-0.5$. Moving in the $+x$ direction from $(1,1)$ decreases the polar angle. You can set this up in the figure.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Which of these maps $C^\infty(\R^2)\to\R$ is a tangent vector at the point $p$?</p>
+    <ul>
+      <li data-correct>$f\mapsto\partial_xf(p)+3\,\partial_yf(p)$ <span class="why">It is linear and obeys the Leibniz rule; it is the velocity of the line $t\mapsto p+t(1,3)$.</span></li>
+      <li>$f\mapsto f(p)$ <span class="why">Linear, but $f(p)g(p)\ne f(p)g(p)+f(p)g(p)$ in general. It also fails to kill constants.</span></li>
+      <li>$f\mapsto\partial_x^2f(p)$ <span class="why">Linear, but a second derivative of a product has a cross term $2\,\partial_xf\,\partial_xg$, so the Leibniz rule fails.</span></li>
+      <li>$f\mapsto\big(\partial_xf(p)\big)^2$ <span class="why">Not linear in $f$.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="1" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">Let $f(x,y)=xy$ and let $v$ be the velocity at $p=(2,3)$ of a curve with Cartesian components $(1,-1)$. Compute $v(f)$.</p>
+    <div class="why"><p>$v(f)=v^x\,\partial_xf+v^y\,\partial_yf=1\cdot y+(-1)\cdot x=3-2=1$. Any curve through $p$ with this velocity gives the same number.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">The curve $\gamma(t)=(R\cos t,R\sin t)$ runs round a circle of radius $R$. Find the components of its velocity at time $t$ in the Cartesian chart and in the polar chart, and deduce an expression for $\partial/\partial\theta$ in terms of $\partial/\partial x$ and $\partial/\partial y$.</p>
+    <div class="hint"><p>Components are $v^i=(x^i\circ\gamma)'$: differentiate the coordinates of the curve in each chart.</p></div>
+    <div class="answer"><p>Cartesian: $(x\circ\gamma)'=-R\sin t=-y$ and $(y\circ\gamma)'=R\cos t=x$. Polar: $r\circ\gamma=R$ and $\theta\circ\gamma=t$, so the components are $(0,1)$. The velocity is therefore $1\cdot\partial/\partial\theta$ in the polar basis and $-y\,\partial/\partial x+x\,\partial/\partial y$ in the Cartesian one. The two are the same vector, so $\partial/\partial\theta=-y\,\partial/\partial x+x\,\partial/\partial y$. Its Euclidean length is $R$: the polar basis is not orthonormal.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Curves through $p$ cannot be added, yet their velocities can. Explain how the sum of two velocities is shown to be a velocity, and why the chart used in the argument does no harm.</p>
+    <div class="answer"><p>The sum $v_{\gamma,p}+v_{\delta,p}$ is defined as a map on functions, so it certainly exists as a linear map; the question is whether some curve has it as velocity. In a chart $x$ the curve $\sigma(t)=x^{-1}\big(x(\gamma(t))+x(\delta(t))-x(p)\big)$ does, by the chain rule. A different chart would give a different curve $\sigma'$, but $\sigma$ and $\sigma'$ have the same velocity at $p$, because both velocities equal the chart-free map $v_{\gamma,p}+v_{\delta,p}$. The chart is used to exhibit a representative, and the object represented does not depend on it.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">In polar coordinates the gradient of $f$ is written $\dd f=\partial_rf\,\dd r+\partial_\theta f\,\dd\theta$. Why is the pair $(\partial_rf,\partial_\theta f)$ not the pair of polar components of a tangent vector?</p>
+    <ul>
+      <li data-correct>Under a change of chart these numbers change with the inverse Jacobian, as covector components do. <span class="why">$\partial f/\partial y^j=(\partial x^i/\partial y^j)\,\partial f/\partial x^i$. Vector components change with $\partial y^j/\partial x^i$ instead, so reading the pair as a vector would give a different arrow in every chart.</span></li>
+      <li>Because polar coordinates are singular at the origin. <span class="why">The statement holds at every point where the chart is defined, and for any pair of charts.</span></li>
+      <li>Because $f$ might not be smooth. <span class="why">Smoothness of $f$ is assumed throughout.</span></li>
+      <li>It is; the gradient is a vector. <span class="why">Only after a metric is chosen. In the Euclidean metric the gradient vector has polar components $(\partial_rf,\ \partial_\theta f/r^2)$, which is not this pair.</span></li>
+    </ul>
+  </div>
+</div>

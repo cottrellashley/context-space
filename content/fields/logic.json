@@ -1,0 +1,34 @@
+{
+  "name": "Logic and reason",
+  "short": "Logic",
+  "world": "mind",
+  "say": "What follows from what.",
+  "scale": "ideas have no size",
+  "complexity": "the ground the rest stands on",
+  "time": "for 2,400 years",
+  "since": 0.9,
+  "hero": "quantifiers",
+  "figures": [
+    {
+      "draw": "quantifiers",
+      "height": [84, 140],
+      "column": 0,
+      "row": 0,
+      "up": 0.7,
+      "order": ["reason", "logic", "computability"]
+    },
+    {
+      "draw": "braces",
+      "height": [78, 128],
+      "column": 1,
+      "row": 1,
+      "up": 0.3,
+      "order": ["sets", "categories", "philmath"]
+    }
+  ],
+  "order": ["reason", "logic", "sets", "computability", "categories", "philmath"],
+  "cut": "the base",
+  "why": "What people study to understand the ground under mathematics. Most mathematics can be written in the axioms of ZFC. Type theory and category theory offer other ground to stand on.",
+  "link": { "name": "The foundations of mathematics", "url": "https://iep.utm.edu/fomath/" },
+  "start": ["button", "openlogic", "riehl"]
+}

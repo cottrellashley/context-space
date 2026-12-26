@@ -1,0 +1,41 @@
+{
+  "name": "Asymptotic freedom",
+  "say": "The QCD coupling weakens at short distances because gluons carry colour and antiscreen it; at long distances it grows until quarks are confined.",
+  "part": "ren",
+  "needs": ["running"],
+  "keywords": "asymptotic freedom, QCD beta function, b0, antiscreening, gluon self-interaction, running alpha_s, Lambda QCD, dimensional transmutation, deep inelastic scattering, Bjorken scaling, jets, confinement, non-abelian gauge theory",
+  "place": { "at": [680, 270], "lines": ["Asymptotic", "freedom"] },
+  "books": [
+    { "book": "nakahara", "chapter": 10 },
+    { "book": "schuller", "chapter": 13 },
+    { "book": "schuller", "chapter": 20 },
+    { "book": "schuller", "chapter": 22 },
+    { "book": "schuller", "chapter": 24 }
+  ],
+  "reading": [
+    {
+      "text": "tong-gauge",
+      "where": "§2.4 The Flow to Strong Coupling",
+      "page": 72,
+      "why": "One-loop Yang–Mills running and how a classically scale-free theory generates Λ_QCD, with anti-screening explained (§2.4.1)."
+    },
+    {
+      "text": "skinner",
+      "where": "§8.4.1 The β-function and asymptotic freedom (ch. Perturbative Non-Abelian Gauge Theory)",
+      "page": 196,
+      "why": "The Yang–Mills β-function from the background field method, and asymptotic freedom."
+    },
+    {
+      "text": "srednicki",
+      "where": "Ch. 73 The Beta Function in Nonabelian Gauge Theory",
+      "page": 427,
+      "why": "The full one-loop computation of the Yang–Mills β-function."
+    },
+    {
+      "text": "hollowood",
+      "where": "§4 Non-abelian gauge theories",
+      "page": 32,
+      "why": "Asymptotic freedom and dimensional transmutation in the Wilsonian language of the earlier lectures."
+    }
+  ]
+}

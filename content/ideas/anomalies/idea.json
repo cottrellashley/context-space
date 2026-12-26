@@ -1,0 +1,39 @@
+{
+  "name": "Anomalies",
+  "say": "A classical symmetry can fail in the quantum theory because the path-integral measure is not invariant, and the failure is an index.",
+  "part": "geo",
+  "needs": ["gauge-fixing", "regularization"],
+  "keywords": "chiral anomaly, ABJ anomaly, axial current, Fujikawa, Jacobian, heat kernel, Atiyah–Singer index theorem, zero modes, spectral flow, pi0 to two photons, gauge anomaly cancellation, Standard Model hypercharge, Witten SU(2) anomaly",
+  "place": { "at": [428, 214], "lines": ["Anomalies"] },
+  "books": [
+    { "book": "nakahara", "chapter": 11 },
+    { "book": "nakahara", "chapter": 12 },
+    { "book": "nakahara", "chapter": 13 }
+  ],
+  "reading": [
+    {
+      "text": "tong-gauge",
+      "where": "§3.1 The Chiral Anomaly: Building Some Intuition",
+      "page": 132,
+      "why": "The chiral anomaly as spectral flow of the Dirac sea in 2D, then Landau levels in 4D."
+    },
+    {
+      "text": "bilal",
+      "where": "§3 Transformation of the fermion measure and the example of the abelian anomaly",
+      "page": 10,
+      "why": "Fujikawa's method: the anomaly lives in the Jacobian of the fermion measure."
+    },
+    {
+      "text": "bilal",
+      "where": "§3.7 Relation of the abelian anomaly with the index of the Dirac operator",
+      "page": 18,
+      "why": "The integrated anomaly equals the index of the Euclidean Dirac operator."
+    },
+    {
+      "text": "agvm",
+      "where": "§7.1 Axial anomaly",
+      "page": 67,
+      "why": "The ABJ anomaly and π⁰ → γγ, physically motivated."
+    }
+  ]
+}

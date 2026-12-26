@@ -1,0 +1,21 @@
+{
+  "name": "Developmental psychology",
+  "field": "psychology",
+  "under": "crowd",
+  "at": "psychology",
+  "modules": [
+    { "name": "infancy", "holds": "attachment, objects, first words" },
+    { "name": "childhood", "holds": "counting, other minds, play" },
+    { "name": "adolescence", "holds": "identity, risk, friends" },
+    { "name": "ageing", "holds": "memory, loss, adapting" }
+  ],
+  "needs": {
+    "cognition": "the grown mind it leads to"
+  },
+  "deeper": {
+    "neuro": "a brain being wired",
+    "langmind": "how words arrive"
+  },
+  "books": "Siegler and others",
+  "shelf": [{ "source": "m985" }, { "source": "bloom" }]
+}

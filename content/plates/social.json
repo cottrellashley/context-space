@@ -1,0 +1,21 @@
+{
+  "name": "Social psychology",
+  "field": "psychology",
+  "under": "crowd",
+  "at": "psychology",
+  "modules": [
+    { "name": "attitudes", "holds": "persuasion, dissonance" },
+    { "name": "influence", "holds": "conformity, obedience" },
+    { "name": "groups", "holds": "prejudice, identity" },
+    { "name": "bonds", "holds": "attraction, helping, trust" }
+  ],
+  "needs": {
+    "statistics": "fair experiments on people"
+  },
+  "deeper": {
+    "games": "trust and cheating, set out as a game",
+    "sociology": "the society around the group"
+  },
+  "books": "Aronson and others; Hogg and Vaughan",
+  "shelf": [{ "source": "m970" }, { "source": "bloom" }]
+}

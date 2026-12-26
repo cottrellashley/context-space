@@ -1,0 +1,24 @@
+{
+  "name": "Mathematical psychology",
+  "field": "psychology",
+  "under": "brain",
+  "at": "cognition",
+  "modules": [
+    { "name": "measuring sensation", "holds": "Weber, Fechner, power laws" },
+    { "name": "signal detection", "holds": "hits, false alarms, bias" },
+    { "name": "tests", "holds": "reliability, hidden factors, item response" },
+    { "name": "models of choice", "holds": "random walks to a decision, learning rules, the Bayesian brain" }
+  ],
+  "needs": {
+    "cognition": "the behaviour to be modelled",
+    "probability": "random walks towards a choice",
+    "calculus": "matrices, which find hidden factors"
+  },
+  "deeper": {
+    "games": "the rational choice to compare with",
+    "learning": "models that learn from reward",
+    "algebra": "what it takes to measure a feeling"
+  },
+  "books": "Lewandowsky and Farrell; Lord and Novick",
+  "shelf": [{ "source": "landy" }, { "source": "heeger" }, { "source": "revelle" }, { "source": "m966" }]
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Poetry",
+  "field": "arts",
+  "under": "book",
+  "at": "poetry",
+  "modules": [
+    { "name": "sound", "holds": "metre, rhyme, free verse" },
+    { "name": "epic", "holds": "Gilgamesh, Homer, the Ramayana" },
+    { "name": "lyric", "holds": "Sappho, Du Fu, the sonnet" },
+    { "name": "modern verse", "holds": "Dickinson, Rilke, Walcott" }
+  ],
+  "needs": {},
+  "deeper": {
+    "speech": "metre, made of stress and length"
+  },
+  "shelf": [{ "source": "hammer" }, { "source": "rogers" }, { "source": "dante" }]
+}

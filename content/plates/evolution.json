@@ -1,0 +1,22 @@
+{
+  "name": "Evolution",
+  "field": "life",
+  "under": "tree",
+  "at": "life",
+  "modules": [
+    { "name": "natural selection", "holds": "variation, fitness, adaptation" },
+    { "name": "genes in populations", "holds": "drift, mutation, migration" },
+    { "name": "the tree of life", "holds": "species, trees from DNA" },
+    { "name": "human origins", "holds": "apes, hominins, ancient DNA" }
+  ],
+  "needs": {
+    "genetics": "what is inherited, and how it varies",
+    "probability": "luck, in a small population"
+  },
+  "deeper": {
+    "games": "strategies selection cannot beat",
+    "deeptime": "the record in the rocks"
+  },
+  "books": "Futuyma and Kirkpatrick",
+  "shelf": [{ "source": "stearns" }, { "source": "m3987" }]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Field theory",
+  "field": "physics",
+  "under": "particle",
+  "at": "fieldtheory",
+  "modules": [
+    { "name": "particles and scattering", "holds": "fields, spin, Feynman’s diagrams", "map": "particles" },
+    {
+      "name": "the path integral",
+      "holds": "sums over histories, generating functionals",
+      "map": "integral"
+    },
+    { "name": "renormalization", "holds": "loops, cutoffs, running couplings", "map": "renormalization" },
+    {
+      "name": "the flow",
+      "holds": "the renormalization group, fixed points, critical exponents",
+      "map": "flow"
+    },
+    { "name": "gauge fields", "holds": "Yang and Mills, ghosts, instantons", "map": "gauge" },
+    { "name": "the Standard Model", "holds": "quarks, leptons, the Higgs field", "map": "standard-model" }
+  ],
+  "needs": {
+    "quantum": "states, operators and amplitudes",
+    "relativity": "the symmetry every field obeys"
+  },
+  "deeper": {
+    "geometry": "gauge fields as connections on bundles",
+    "algebra": "representations, which name the particles",
+    "statmech": "the flow near a critical point"
+  },
+  "books": "from the sources in the Library",
+  "shelf": [
+    { "source": "skinner" },
+    { "source": "tong_qft" },
+    { "source": "srednicki" },
+    { "source": "coleman" }
+  ]
+}

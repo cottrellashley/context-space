@@ -1,0 +1,21 @@
+{
+  "name": "Oceans",
+  "field": "earth",
+  "under": "earth",
+  "at": "earth",
+  "modules": [
+    { "name": "currents", "holds": "gyres, the deep circulation" },
+    { "name": "waves and tides", "holds": "swell, tsunamis" },
+    { "name": "seawater", "holds": "salt, acid, gases" },
+    { "name": "life in the sea", "holds": "plankton, reefs, vents" }
+  ],
+  "needs": {
+    "fluids": "water, salt and spin"
+  },
+  "deeper": {
+    "ecology": "who eats whom out there",
+    "climate": "the heat it stores and moves"
+  },
+  "books": "Talley and others",
+  "shelf": [{ "source": "m12808" }, { "source": "ronsmith" }]
+}

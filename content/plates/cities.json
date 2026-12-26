@@ -1,0 +1,19 @@
+{
+  "name": "Human geography",
+  "field": "society",
+  "under": "city",
+  "at": "society",
+  "modules": [
+    { "name": "populations", "holds": "births, deaths, migration" },
+    { "name": "cities", "holds": "growth, housing, transport" },
+    { "name": "regions", "holds": "borders, resources, trade routes" },
+    { "name": "maps", "holds": "projections, satellites, data" }
+  ],
+  "needs": {},
+  "deeper": {
+    "climate": "where people can live",
+    "geometry": "why no flat map is true"
+  },
+  "books": "Knox and Marston",
+  "shelf": [{ "source": "m11001" }, { "source": "wyman" }]
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Statistical mechanics",
+  "field": "physics",
+  "under": "pendulum",
+  "at": "cm",
+  "modules": [
+    { "name": "thermodynamics", "holds": "heat, entropy, engines, free energy" },
+    { "name": "ensembles", "holds": "Boltzmann’s law, partition functions, quantum gases" },
+    { "name": "phase transitions", "holds": "Ising’s model, critical points" },
+    { "name": "out of equilibrium", "holds": "Brownian motion, fluctuations, transport" }
+  ],
+  "needs": {
+    "mechanics": "what one particle does",
+    "probability": "what a crowd of them does"
+  },
+  "deeper": {
+    "information": "entropy as what you do not know",
+    "quantum": "Fermi and Bose gases"
+  },
+  "books": "Kardar; Pathria",
+  "shelf": [{ "source": "kardar" }, { "source": "tong_stat" }]
+}

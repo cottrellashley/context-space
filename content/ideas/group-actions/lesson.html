@@ -1,0 +1,115 @@
+<section>
+<h2>A group is known by what it moves</h2>
+<p>Lie groups earn their place in physics by acting on other spaces: rotations move the points of space, the Lorentz group moves events, a gauge group moves field configurations. Once a group acts, the space it acts on falls apart into <em>orbits</em>, the sets of points that can be reached from one another, and two questions organise everything. How much of the group is wasted at a point, by leaving it fixed? And what is left when points on the same orbit are declared equal? When nothing is wasted anywhere, the answer to the second question is a manifold and the original space is a bundle over it. That is the route from groups to principal bundles.</p>
+<figure class="sim" data-sim="hairy" data-opts='{"field":"spin"}'>
+<figcaption>The circle group acting on the sphere by rotation about an axis. The arrows are the velocity of each point under the action, the <em>fundamental vector field</em>. Orbits are the circles of latitude. At the two poles the arrows vanish: those points are fixed by every group element, so the action is not free, and the space of orbits, a closed interval from pole to pole, has end points where the fixed points sit.</figcaption>
+</figure>
+<p>This page follows the first half of Schuller's Lecture 19 and Nakahara's §5.7. It needs <a href="#lie-groups">Lie groups</a>: the Lie algebra, the exponential map and the adjoint action.</p>
+</section>
+
+<section>
+<h2>Actions</h2>
+<p><strong>Definition</strong> (Schuller, Lecture 19). A <em>left action</em> of a Lie group $G$ on a manifold $M$ is a smooth map $G\times M\to M$, written $(g,p)\mapsto g\triangleright p$, with
+$$e\triangleright p=p,\qquad g\triangleright(h\triangleright p)=(gh)\triangleright p.$$
+A <em>right action</em> is a smooth map $(p,g)\mapsto p\triangleleft g$ with $p\triangleleft e=p$ and $(p\triangleleft g)\triangleleft h=p\triangleleft(gh)$.</p>
+<p>The two differ in the order in which a product acts, and each converts to the other through $p\triangleleft g:=g^{-1}\triangleright p$. Bundles use right actions by convention, so that the group action and the gluing maps, which multiply from the left, do not interfere.</p>
+<p>Examples. $GL(n,\R)$ acts on $\R^n$ by matrix multiplication, and on the set of bases of $\R^n$ from the right, by change of basis. $SO(3)$ acts on the sphere $S^2$. Every group acts on itself in three ways: by left multiplication, by right multiplication, and by conjugation $h\mapsto ghg^{-1}$. The circle $U(1)$ acts on the three-sphere $S^3\subset\C^2$ by $(z_1,z_2)\triangleleft\ee^{\ii\varphi}=(z_1\ee^{\ii\varphi},z_2\ee^{\ii\varphi})$. And the group of gauge transformations acts on the space of gauge potentials by $A\triangleleft g=g^{-1}Ag+g^{-1}\dd g$.</p>
+</section>
+
+<section>
+<h2>Orbits and stabilisers</h2>
+<p>For a point $p\in M$ define its <em>orbit</em> and its <em>stabiliser</em>,
+$$\mathcal O_p=\{g\triangleright p:\ g\in G\}\subseteq M,\qquad G_p=\{g\in G:\ g\triangleright p=p\}\subseteq G.$$
+The stabiliser is a closed subgroup. Three words classify actions:</p>
+<ul>
+<li><em>free</em>: every stabiliser is trivial, so no element except $e$ fixes any point;</li>
+<li><em>transitive</em>: there is a single orbit, so any point can be moved to any other;</li>
+<li><em>effective</em>: only $e$ fixes every point at once.</li>
+</ul>
+<p><strong>Theorem</strong> (orbit and stabiliser). The map $g\,G_p\mapsto g\triangleright p$ is a bijection from the coset space $G/G_p$ onto the orbit $\mathcal O_p$, and for a smooth action it is a diffeomorphism onto its image. In particular $\dim\mathcal O_p=\dim G-\dim G_p$.</p>
+<p>So an orbit is a copy of the group with the wasted part divided out. If the action is free, each orbit is a copy of $G$ itself. If it is transitive, the whole space is $M\cong G/H$ with $H$ the stabiliser of any one point, and $M$ is called a <em>homogeneous space</em>.</p>
+<table>
+<thead><tr><th>Group acting</th><th>On</th><th>Stabiliser of a point</th><th>Conclusion</th></tr></thead>
+<tbody>
+<tr><td>$SO(3)$</td><td>$S^2$</td><td>$SO(2)$, rotations about that point</td><td>$S^2=SO(3)/SO(2)$</td></tr>
+<tr><td>$SO(n+1)$</td><td>$S^n$</td><td>$SO(n)$</td><td>$S^n=SO(n+1)/SO(n)$</td></tr>
+<tr><td>$SU(n+1)$</td><td>$S^{2n+1}\subset\C^{n+1}$</td><td>$SU(n)$</td><td>$S^{2n+1}=SU(n+1)/SU(n)$</td></tr>
+<tr><td>$SU(2)$</td><td>$S^3$</td><td>trivial</td><td>free and transitive: $S^3=SU(2)$</td></tr>
+<tr><td>$U(1)$</td><td>$S^{2n+1}$, by a common phase</td><td>trivial</td><td>free: orbits are circles, quotient $\CP^n$</td></tr>
+</tbody>
+</table>
+<p>Dimensions check: $\dim S^2=3-1$, and $\dim S^5=\dim SU(3)-\dim SU(2)=8-3$.</p>
+</section>
+
+<section>
+<h2>The space of orbits</h2>
+<p>The <em>quotient</em> $M/G$ is the set of orbits, with the quotient topology: a set of orbits is open when the union of its orbits is open in $M$. It can be badly behaved. For the rotation of the figure, $S^2/U(1)$ is a closed interval, a manifold with boundary at best, and the trouble comes from the two fixed points, whose orbits are smaller than their neighbours'. The plane under rotations about the origin gives the half-line $[0,\infty)$ for the same reason. Non-compact groups can do worse and produce quotients that are not even Hausdorff.</p>
+<p><strong>Theorem</strong> (quotient manifold theorem). Let a Lie group $G$ act smoothly on $M$, freely and properly. Then $M/G$ is a smooth manifold of dimension $\dim M-\dim G$, the projection $\pi:M\to M/G$ is smooth, and every point of $M/G$ has a neighbourhood $U$ with $\pi^{-1}(U)\cong U\times G$.</p>
+<p>Properness is a technical condition that holds automatically when $G$ is compact. The last clause says $M$ is locally a product of the quotient with the group, with $G$ acting on the second factor. That is the definition of a <a href="#principal-bundles">principal bundle</a>, and the theorem is the main source of examples: $S^{2n+1}\to\CP^n$ with group $U(1)$, and $G\to G/H$ with group $H$ for any closed subgroup $H$.</p>
+<p>The same picture, in infinitely many dimensions, is the configuration space of a gauge theory. Physical configurations are orbits of the gauge group on the space $\mathcal A$ of potentials, the quotient $\mathcal A/\mathcal G$. Fixing a gauge means choosing one representative on each orbit. The action is not free everywhere, and even where it is, the bundle $\mathcal A\to\mathcal A/\mathcal G$ is not a product, so no gauge condition picks exactly one representative on every orbit. This is the Gribov problem of <a href="#gauge-fixing">Gauge fixing and ghosts</a>.</p>
+</section>
+
+<section>
+<h2>The infinitesimal action</h2>
+<p>Each element $A$ of the Lie algebra generates a one-parameter subgroup, and following a point under it gives a curve. Its velocity defines a vector field on $M$.</p>
+<p><strong>Definition.</strong> For a right action, the <em>fundamental vector field</em> of $A\in\g$ is
+$$X^A_p=\frac{\dd}{\dd t}\Big|_{t=0}\,p\triangleleft\exp(tA).$$</p>
+<p>The map $A\mapsto X^A$ is linear, and it respects brackets: for a right action $[X^A,X^B]=X^{[A,B]}$, so the Lie algebra of the group is represented by vector fields on the space. (For a left action the sign flips.) The field $X^A$ is tangent to the orbits, and it vanishes at $p$ exactly when $A$ lies in the Lie algebra of the stabiliser $G_p$. In the figure, the generator of rotations about the axis gives $X=-y\,\partial_x+x\,\partial_y$, with zeros at the poles.</p>
+<p>If the action is free, $A\mapsto X^A_p$ is injective at every point, so it identifies $\g$ with the tangent space of the orbit through $p$:
+$$\g\ \xrightarrow{\ \cong\ }\ T_p\mathcal O_p,\qquad A\mapsto X^A_p.$$
+On a principal bundle the orbits are the fibres, and this is the statement that the directions along the fibre, the <em>vertical</em> directions, are canonically a copy of the Lie algebra at every point. A connection will be a one-form $\omega$ that inverts the identification, $\omega(X^A)=A$, and in doing so singles out the complementary, horizontal directions.</p>
+<details class="derivation"><summary>Derivation: stabilisers along an orbit are conjugate</summary>
+<p>Let $q=g\triangleright p$. If $h$ fixes $p$, then $(ghg^{-1})\triangleright q=(gh)\triangleright p=g\triangleright p=q$, so $gG_pg^{-1}\subseteq G_q$. Applying the same argument to $p=g^{-1}\triangleright q$ gives $g^{-1}G_qg\subseteq G_p$, hence
+$$G_{g\triangleright p}=g\,G_p\,g^{-1}.$$
+All points of one orbit therefore have isomorphic stabilisers, and the orbit is $G/G_p$ whichever point is used. For the bijection of the theorem: $g\triangleright p=g'\triangleright p$ holds exactly when $g^{-1}g'\in G_p$, that is, when $g$ and $g'$ lie in the same coset $gG_p$.</p>
+</details>
+</section>
+
+<section>
+<h2>Equivariant maps</h2>
+<p>A map between two spaces on which $G$ acts is <em>equivariant</em> if it commutes with the actions, $f(g\triangleright p)=g\triangleright f(p)$. These are the structure-preserving maps of the subject. A linear action on a vector space is a <a href="#representations">representation</a>, and an equivariant linear map between representations is an intertwiner. An equivariant function from a principal bundle $P$ to a representation space $V$,
+$$\phi(p\triangleleft g)=\rho(g^{-1})\,\phi(p),$$
+is how a matter field is described globally: it is the same thing as a section of the vector bundle associated to $P$ by $\rho$, and its transformation law is the familiar statement that the field's components rotate when the gauge is changed.</p>
+</section>
+
+<aside class="lens">
+<p>Spontaneous symmetry breaking is orbit and stabiliser applied to a vacuum. If the symmetry group $G$ of a theory acts on the space of field values and the potential is minimised at $\phi_0$, then every point of the orbit of $\phi_0$ is an equally good vacuum. The stabiliser $H=G_{\phi_0}$ is the unbroken symmetry and the vacuum manifold is $G/H$, with $\dim G-\dim H$ flat directions, one Goldstone mode for each. In the electroweak theory $G=SU(2)\times U(1)$ has dimension 4 and $H=U(1)$ of electromagnetism has dimension 1, so three directions are broken; because the symmetry is gauged they become the longitudinal modes of $W^+$, $W^-$ and $Z$. The topology of $G/H$ decides which defects, strings or monopoles, the broken phase can carry.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>Linear actions get their own page, <a href="#representations">Representations</a>. A free action with its quotient, taken as a structure in its own right, is a <a href="#principal-bundles">principal bundle</a>. The classification of coset spaces $G/H$ by <a href="#homotopy">homotopy groups</a> is what predicts topological defects.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="mc">
+    <p class="stem">Which of these actions is free?</p>
+    <ul>
+      <li data-correct>$U(1)$ on $S^3\subset\C^2$ by multiplying both coordinates by a common phase. <span class="why">$(z_1\ee^{\ii\varphi},z_2\ee^{\ii\varphi})=(z_1,z_2)$ with $(z_1,z_2)\ne0$ forces $\ee^{\ii\varphi}=1$. The orbits are the circles of the Hopf fibration.</span></li>
+      <li>$SO(3)$ on $S^2$ by rotation. <span class="why">Each point is fixed by the rotations about the axis through it, a copy of $SO(2)$.</span></li>
+      <li>$SO(2)$ on the plane by rotation about the origin. <span class="why">The origin is fixed by the whole group.</span></li>
+      <li>A group on itself by conjugation. <span class="why">The identity is fixed by every element, and each element is fixed by everything commuting with it.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="5" data-tol="0" data-tol-mode="abs">
+    <p class="stem">$U(3)$ acts transitively on the unit sphere of $\C^3$, and the stabiliser of a point is a copy of $U(2)$. Use the orbit and stabiliser theorem to find the dimension of that sphere.</p>
+    <div class="why"><p>$\dim U(3)-\dim U(2)=9-4=5$: the sphere is $S^5$, as it should be for the unit sphere of $\C^3=\R^6$.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="3" data-tol="0" data-tol-mode="abs">
+    <p class="stem">A theory has symmetry group $SU(2)\times U(1)$, and its vacuum is left invariant by a subgroup $U(1)$. What is the dimension of the vacuum manifold?</p>
+    <div class="why"><p>$\dim G-\dim H=(3+1)-1=3$. In the electroweak theory the vacuum manifold is a three-sphere, and its three directions become the longitudinal polarisations of $W^\pm$ and $Z$.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">The group $SU(2)$ acts on $\C^2$ by matrix multiplication. Describe the orbits, find the stabiliser of a non-zero vector, and say where the action fails to be free.</p>
+    <div class="hint"><p>Unitary matrices preserve the norm. Can a matrix in $SU(2)$ other than the identity have eigenvalue 1?</p></div>
+    <div class="answer"><p>Unitary matrices preserve $|z_1|^2+|z_2|^2$, and $SU(2)$ is transitive on each sphere of fixed norm, so the orbits are the origin and the three-spheres $|z|=r$ for $r&gt;0$. If $g\in SU(2)$ fixes a non-zero vector it has eigenvalue 1, and since $\det g=1$ the other eigenvalue is also 1; a unitary matrix with both eigenvalues 1 is the identity. So stabilisers of non-zero vectors are trivial and each sphere is a copy of $SU(2)=S^3$. The origin is fixed by the whole group. The action is free on $\C^2\setminus\{0\}$ only, and the quotient of that part is the half-line $r&gt;0$.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Why is the space of orbits of a free and proper action a manifold, while the space of orbits of the rotation action on the sphere is not a manifold without boundary?</p>
+    <div class="answer"><p>For a free action every orbit is a full copy of the group, so near any point the space looks like (a small transversal slice) times $G$, and the slice provides a chart on the quotient: its dimension is $\dim M-\dim G$ everywhere. For the rotations of $S^2$ the generic orbit is a circle and a slice across the circles is an arc, giving the interior of an interval. At a pole the orbit is a single point with stabiliser the whole group; the nearby orbits are small circles around it, and the quotient near the pole looks like $[0,\epsilon)$, the radius of the circle, which is a boundary point. Orbits of different size are exactly what freeness rules out.</p></div>
+  </div>
+  <div class="q" data-type="num" data-answer="4" data-tol="0" data-tol-mode="abs">
+    <p class="stem">The complex projective plane is the quotient $\CP^2=S^5/U(1)$ by a free action. What is its dimension as a real manifold?</p>
+    <div class="why"><p>$\dim M-\dim G=5-1=4$. In general $\dim_\R\CP^n=2n$.</p></div>
+  </div>
+</div>

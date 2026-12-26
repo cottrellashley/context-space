@@ -1,0 +1,21 @@
+{
+  "name": "How languages change",
+  "field": "language",
+  "under": "book",
+  "at": "language",
+  "modules": [
+    { "name": "sound change", "holds": "Grimm’s law, shifting vowels" },
+    { "name": "families", "holds": "trees, lost languages rebuilt" },
+    { "name": "contact", "holds": "loans, creoles, dying tongues" },
+    { "name": "who says what", "holds": "class, region, gender" }
+  ],
+  "needs": {
+    "speech": "sounds that shift together"
+  },
+  "deeper": {
+    "evolution": "family trees, drawn the same way",
+    "prehistory": "who carried the words"
+  },
+  "books": "Campbell; Holmes and Wilson",
+  "shelf": [{ "source": "richards" }]
+}

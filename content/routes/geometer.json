@@ -1,0 +1,20 @@
+{
+  "name": "The geometer's way",
+  "say": "For readers of Nakahara and Schuller: bundles, gauge orbits, anomalies and topology, with renormalization as geometry.",
+  "ideas": [
+    "paths",
+    "oscillator",
+    "gaussian",
+    "fields",
+    "connections",
+    "gauge-fixing",
+    "fermions",
+    "anomalies",
+    "euclid",
+    "instantons",
+    "topology",
+    "regularization",
+    "birkhoff",
+    "theory-space"
+  ]
+}

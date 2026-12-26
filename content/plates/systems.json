@@ -1,0 +1,21 @@
+{
+  "name": "Systems and networks",
+  "field": "computing",
+  "under": "phone",
+  "at": "computers",
+  "modules": [
+    { "name": "operating systems", "holds": "processes, scheduling, files" },
+    { "name": "networks", "holds": "packets, routing, the internet’s protocols" },
+    { "name": "databases", "holds": "relations, queries, transactions" },
+    { "name": "many machines", "holds": "clocks, consensus, failure" }
+  ],
+  "needs": {
+    "machines": "the machine it shares out",
+    "algorithms": "queues, trees and hash tables"
+  },
+  "deeper": {
+    "probability": "how long a queue gets"
+  },
+  "books": "Tanenbaum; Kurose and Ross",
+  "shelf": [{ "source": "ostep" }, { "source": "m61810" }]
+}

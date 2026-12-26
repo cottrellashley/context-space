@@ -1,0 +1,45 @@
+{
+  "name": "Gauge fields are connections",
+  "say": "A gauge potential is a connection, a rule for comparing internal frames at nearby points, and its curvature is the field strength.",
+  "part": "geo",
+  "needs": ["fields"],
+  "keywords": "principal bundle, connection one-form, horizontal subspace, local section, gauge transformation, curvature, Bianchi identity, Yang–Mills action, parallel transport, holonomy, Wilson loop, Aharonov–Bohm effect, Berry phase, Wu–Yang dictionary",
+  "place": { "at": [104, 214], "lines": ["Gauge fields are", "connections"], "nudge": [0, 5] },
+  "books": [
+    { "book": "nakahara", "chapter": 9 },
+    { "book": "nakahara", "chapter": 10 },
+    { "book": "schuller", "chapter": 19 },
+    { "book": "schuller", "chapter": 20 },
+    { "book": "schuller", "chapter": 21 },
+    { "book": "schuller", "chapter": 22 },
+    { "book": "schuller", "chapter": 23 },
+    { "book": "schuller", "chapter": 24 },
+    { "book": "schuller", "chapter": 25 }
+  ],
+  "reading": [
+    {
+      "text": "skinner",
+      "where": "§7.1 Principal bundles and vector bundles (ch. Classical Yang–Mills Theory)",
+      "page": 154,
+      "why": "Bundles, connections and curvature (§7.1.2) and holonomy (§7.1.3) as the language of Yang–Mills."
+    },
+    {
+      "text": "marsh",
+      "where": "§5 Generalizing connections",
+      "page": 28,
+      "why": "Ehresmann connection 1-forms, parallel transport and curvature on principal bundles, with pictures."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 21 Connections and connection 1-forms",
+      "page": 186,
+      "why": "Schuller's precise definition of a connection as a horizontal distribution and its connection 1-form (lecture 21)."
+    },
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 22 Local representations of a connection on the base manifold: Yang–Mills fields",
+      "page": 190,
+      "why": "The gauge potential as the pulled-back connection 1-form and the gauge map between local sections (lecture 22)."
+    }
+  ]
+}

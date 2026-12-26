@@ -1,0 +1,113 @@
+<section>
+<h2>Differentiating a field that has no fixed frame</h2>
+<p>The derivative of a matter field looks harmless: subtract $\psi(x)$ from $\psi(x+\dd x)$ and divide. But the two values are components in two different fibres, each referred to its own frame, and a gauge transformation may rotate those frames independently. The difference of the components then has no meaning, and indeed $\partial_\mu\psi$ transforms with an unwanted extra term. The repair is to compare $\psi(x+\dd x)$ with what $\psi(x)$ becomes when it is parallel transported to $x+\dd x$. Both now sit in the same fibre and can be subtracted. This is the covariant derivative. It needs a connection, and it is the only way a connection ever acts on matter.</p>
+<figure class="sim" data-sim="horizontal" data-opts='{"mode":"section","flux":0.3,"gauge":0.4,"winding":0}'>
+<figcaption>The $U(1)$ bundle over a circle again. The green curve is a section, the phase $\varphi=s(x)$ of a charged field. The grey strokes are the horizontal directions of the connection, and the thin blue curve is the horizontal lift through the marked point: what the field would do if it were parallel transported. The covariant derivative at that point is the slope of the section measured against the horizontal direction, $s'+a$. It vanishes where the two thick strokes line up. Change the gauge function: both slopes change and their difference does not.</figcaption>
+</figure>
+<p>This page follows Schuller's Lecture 25 and Nakahara's §10.4. It needs <a href="#curvature">Curvature</a>, <a href="#parallel-transport">parallel transport</a>, and associated bundles from <a href="#principal-bundles">Principal bundles</a>.</p>
+</section>
+
+<section>
+<h2>The definition, from parallel transport</h2>
+<p>Let $E=P\times_\rho V$ be the vector bundle associated to a principal bundle $P$ by a representation $\rho$, let $s$ be a section of $E$, and let $X$ be a tangent vector at $x$, the velocity of a curve $\gamma$. Parallel transport along $\gamma$ identifies the fibres $E_{\gamma(t)}$ with $E_x$.</p>
+<p><strong>Definition.</strong> The <em>covariant derivative</em> of $s$ along $X$ is
+$$\nabla_Xs=\lim_{t\to0}\frac1t\Big(T_{\gamma,t}^{-1}\,s\big(\gamma(t)\big)-s(x)\Big)\in E_x,$$
+where $T_{\gamma,t}$ is parallel transport from $x$ to $\gamma(t)$.</p>
+<p>The difference is taken inside the single vector space $E_x$, so it is meaningful. In a gauge, where the section is a $V$-valued function $\psi$ and transport obeys $\dot\psi=-\rho_*(A(\dot\gamma))\,\psi$, the limit gives
+$$\nabla_X\psi=\dd\psi(X)+\rho_*\big(A(X)\big)\,\psi,\qquad D_\mu\psi=\partial_\mu\psi+\rho_*(A_\mu)\,\psi.$$
+The second term corrects for the turning of the frame. A section is <em>covariantly constant</em> along a curve when $\nabla_{\dot\gamma}s=0$, which says exactly that it is parallel transported.</p>
+<p>Schuller's Lecture 25 reaches the same operator from above. A section of $E$ is an equivariant function $\phi:P\to V$, and its exterior covariant derivative $D\phi=\dd\phi\circ\mathrm{hor}=\dd\phi+\rho_*(\omega)\,\phi$ is again equivariant and vanishes on vertical vectors, so it descends to a one-form on $M$ with values in $E$. Pulled back by a section $\sigma$ it is the formula above.</p>
+</section>
+
+<section>
+<h2>Properties, and the standard cases</h2>
+<p><strong>Theorem.</strong> The covariant derivative is a map $\nabla:\Gamma(TM)\times\Gamma(E)\to\Gamma(E)$ with</p>
+<ol>
+<li>$\nabla_{fX+Y}s=f\,\nabla_Xs+\nabla_Ys$, linear over functions in the direction;</li>
+<li>$\nabla_X(s+s')=\nabla_Xs+\nabla_Xs'$;</li>
+<li>$\nabla_X(fs)=X(f)\,s+f\,\nabla_Xs$, the Leibniz rule.</li>
+</ol>
+<p>Under a change of gauge $\psi'=\rho(g^{-1})\psi$ the derivative transforms the same way, $(D_\mu\psi)'=\rho(g^{-1})\,D_\mu\psi$, which is the meaning of the word covariant.</p>
+<p>By the tensoriality test of <a href="#tensor-fields">Tensor fields</a>, $\nabla s$ is tensorial in the direction $X$ and is not in the section $s$; the failure is the Leibniz term, and it is what a derivative should do. Conversely, any operator on a vector bundle with these three properties comes from exactly one connection on its frame bundle, so on vector bundles the two notions are equivalent.</p>
+<table>
+<thead><tr><th>Field</th><th>Representation</th><th>Covariant derivative</th></tr></thead>
+<tbody>
+<tr><td>neutral scalar</td><td>trivial</td><td>$D_\mu\phi=\partial_\mu\phi$</td></tr>
+<tr><td>charged field, charge $q$, $G=U(1)$</td><td>$\ee^{\ii\lambda}\mapsto\ee^{\ii q\lambda}$</td><td>$D_\mu\psi=(\partial_\mu+\ii q\,a_\mu)\psi$</td></tr>
+<tr><td>quark-like field</td><td>fundamental</td><td>$D_\mu\psi=\partial_\mu\psi+A_\mu\psi$</td></tr>
+<tr><td>field in the Lie algebra</td><td>adjoint</td><td>$D_\mu\Phi=\partial_\mu\Phi+[A_\mu,\Phi]$</td></tr>
+<tr><td>vector field on spacetime</td><td>defining, of $GL(n)$</td><td>$\nabla_\mu V^\nu=\partial_\mu V^\nu+\Gamma^\nu{}_{\mu\lambda}V^\lambda$</td></tr>
+<tr><td>covector field</td><td>dual</td><td>$\nabla_\mu\omega_\nu=\partial_\mu\omega_\nu-\Gamma^\lambda{}_{\mu\nu}\omega_\lambda$</td></tr>
+</tbody>
+</table>
+<p>The last two rows are the covariant derivative of general relativity. The Christoffel symbols $\Gamma^\nu{}_{\mu\lambda}$ are the components of a gauge potential: for each $\mu$ the matrix $(\Gamma_\mu)^\nu{}_\lambda$ is an element of $\mathfrak{gl}(n)$, and their non-tensorial transformation law under a change of coordinates is the inhomogeneous law $A'=g^{-1}Ag+g^{-1}\dd g$ with $g$ the Jacobian. On tensor products the derivative acts by the Leibniz rule, one term for each index.</p>
+</section>
+
+<section>
+<h2>Curvature is the commutator</h2>
+<p><strong>Theorem.</strong> For vector fields $X,Y$ and a section $s$,
+$$\nabla_X\nabla_Ys-\nabla_Y\nabla_Xs-\nabla_{[X,Y]}s=\rho_*\big(F(X,Y)\big)\,s,\qquad\text{in components}\qquad[D_\mu,D_\nu]\,\psi=\rho_*(F_{\mu\nu})\,\psi.$$</p>
+<p>The left side is assembled from derivatives of $\psi$, and the right side contains none. All derivatives of the section cancel, so the combination is linear over functions in $s$, and what is left is an algebraic operator, the field strength acting in the representation. For the tangent bundle the same identity defines the Riemann tensor, $[\nabla_\mu,\nabla_\nu]V^\rho=R^\rho{}_{\sigma\mu\nu}V^\sigma$ (for a torsion-free connection).</p>
+<p>A practical reading: covariant derivatives in different directions commute exactly when the curvature vanishes. Hence a frame of covariantly constant sections exists near every point if and only if $F=0$. On the circle of the figure the base is one-dimensional and $F=0$ automatically, yet a covariantly constant section must also close up after one circuit, which requires the holonomy to be trivial. The last readout, $\oint(s'+a)\,\dd x$, cannot be zero for a section of winding $m$ unless $\oint a=-2\pi m$.</p>
+<details class="derivation"><summary>Derivation: $[D_\mu,D_\nu]\psi=F_{\mu\nu}\psi$</summary>
+<p>Write the representation matrices simply as $A_\mu$. Then
+$$D_\mu D_\nu\psi=\partial_\mu\big(\partial_\nu\psi+A_\nu\psi\big)+A_\mu\big(\partial_\nu\psi+A_\nu\psi\big)=\partial_\mu\partial_\nu\psi+(\partial_\mu A_\nu)\psi+A_\nu\partial_\mu\psi+A_\mu\partial_\nu\psi+A_\mu A_\nu\psi.$$
+Antisymmetrise in $\mu\nu$. The second derivative is symmetric and drops out. The two terms with one derivative of $\psi$, $A_\nu\partial_\mu\psi+A_\mu\partial_\nu\psi$, are symmetric as a pair and drop out. What remains is
+$$[D_\mu,D_\nu]\psi=\big(\partial_\mu A_\nu-\partial_\nu A_\mu+[A_\mu,A_\nu]\big)\psi=F_{\mu\nu}\psi.$$
+Covariance of $F$ follows at once: since $D\psi$ transforms like $\psi$, so does $[D_\mu,D_\nu]\psi$, and therefore $F'_{\mu\nu}=g^{-1}F_{\mu\nu}g$. This is the quickest proof of that law.</p>
+</details>
+</section>
+
+<section>
+<h2>Forms with values in a bundle</h2>
+<p>The covariant derivative extends to differential forms with values in $E$, as the <em>exterior covariant derivative</em> on the base,
+$$\dd_A\eta=\dd\eta+\rho_*(A)\wedge\eta,$$
+which sends $E$-valued $k$-forms to $E$-valued $(k+1)$-forms and reduces to $\nabla$ on sections. Unlike $\dd$ it does not square to zero: $\dd_A^{\,2}\eta=\rho_*(F)\wedge\eta$. In this notation the content of a gauge theory is brief. The Bianchi identity is $\dd_AF=0$, where $F$ is a two-form with values in the adjoint bundle. The Yang–Mills equation is $\dd_A{\star F}={\star J}$, with the current $J$ built from the matter fields. Applied to spinors, the combination $\gamma^\mu D_\mu$ is the Dirac operator, whose zero modes are counted by the <a href="#index-theorem">index theorem</a>.</p>
+</section>
+
+<aside class="lens">
+<p>Quantum mechanics in a magnetic field is the first place most physicists meet a covariant derivative, usually without the name. The wave function of a particle of charge $q$ is a section of a complex line bundle, the momentum operator is $-\ii\hbar\nabla$ with $\nabla=\partial-\tfrac{\ii q}{\hbar}\mathbf A$, and the rule $\mathbf p\to\mathbf p-q\mathbf A$ is minimal coupling. The non-commuting components of the kinetic momentum, $[\pi_x,\pi_y]=\ii\hbar qB$, are the curvature formula, and they are what produces Landau levels. Around a monopole the line bundle is twisted, the wave function has no global expression as a function, and the angular momentum eigenfunctions are sections, the monopole harmonics. Schuller's Lecture 26 develops quantum mechanics on a curved space from this starting point.</p>
+</aside>
+
+<section>
+<h2>What this leaves out</h2>
+<p>This is the end of the road to fibre bundles. The physics that uses it, Wilson loops, the Yang–Mills action and Berry's phase, continues on the Gauge fields map at <a href="#connections">Gauge fields as connections</a>. On this map the road goes on to the global questions: which bundles exist and how curvature detects them, in <a href="#characteristic-classes">Characteristic classes</a>, and how many solutions the Dirac equation has, in <a href="#index-theorem">The index theorem</a>. Connections compatible with a metric are in <a href="#riemannian">Riemannian geometry</a>, and spinors in <a href="#spin-structures">Spin structures</a>.</p>
+</section>
+
+<div class="quiz">
+  <div class="q" data-type="num" data-answer="-2" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">On a line, a field of charge $q=1$ is $\psi(x)=\ee^{2\ii x}$ and the potential is constant, $a=a_0\,\dd x$, with $D_x=\partial_x+\ii q\,a_0$. For which value of $a_0$ is $\psi$ covariantly constant?</p>
+    <div class="why"><p>$D_x\psi=\ii(2+a_0)\psi$, which vanishes for $a_0=-2$. In the figure's terms the section has slope $s'=2$ and the horizontal direction has slope $-a=2$: the two strokes line up.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">Under a gauge transformation $\psi'=g^{-1}\psi$, with $\psi$ in the fundamental representation, the covariant derivative $D_\mu\psi=\partial_\mu\psi+A_\mu\psi$ becomes</p>
+    <ul>
+      <li data-correct>$g^{-1}D_\mu\psi$ <span class="why">The term $(\partial_\mu g^{-1})\psi$ from differentiating $\psi'$ is cancelled by the inhomogeneous term $g^{-1}\partial_\mu g$ of $A'_\mu$, since $(\partial_\mu g^{-1})g=-g^{-1}\partial_\mu g$.</span></li>
+      <li>$g^{-1}D_\mu\psi+(\partial_\mu g^{-1})\psi$ <span class="why">That is how $\partial_\mu\psi$ alone behaves. The connection term exists to remove the second piece.</span></li>
+      <li>$D_\mu\psi$ <span class="why">The derivative is covariant, not invariant: it rotates like $\psi$.</span></li>
+      <li>$g^{-1}(D_\mu\psi)\,g$ <span class="why">That is the adjoint action, appropriate for a field in the Lie algebra, not for a column vector.</span></li>
+    </ul>
+  </div>
+  <div class="q" data-type="num" data-answer="1" data-tol="0.01" data-tol-mode="abs">
+    <p class="stem">In the figure, give the section winding $-1$. For which value of $\oint a\,\dd x/2\pi$ between 0 and 1 could a section of that winding be covariantly constant all the way round?</p>
+    <div class="why"><p>Covariantly constant means $s'=-a$ everywhere, so $\oint s'\,\dd x=-\oint a\,\dd x$. The left side is $2\pi\times(-1)$, so $\oint a=2\pi$, a fraction of $1$. Then the holonomy $\ee^{-\ii\oint a}$ is trivial, which is the real condition: a horizontal lift must close up.</p></div>
+  </div>
+  <div class="q" data-type="reveal">
+    <p class="stem">In polar coordinates on the plane the non-zero Christoffel symbols of the flat metric are $\Gamma^r{}_{\theta\theta}=-r$ and $\Gamma^\theta{}_{r\theta}=\Gamma^\theta{}_{\theta r}=1/r$. Compute $\nabla_\theta V$ for the coordinate vector field $V=\partial_r$, and interpret the result.</p>
+    <div class="hint"><p>$V$ has constant components $(V^r,V^\theta)=(1,0)$, so only the connection term contributes: $\nabla_\theta V^\nu=\Gamma^\nu{}_{\theta\lambda}V^\lambda$.</p></div>
+    <div class="answer"><p>$\nabla_\theta V^r=\Gamma^r{}_{\theta r}=0$ and $\nabla_\theta V^\theta=\Gamma^\theta{}_{\theta r}=1/r$, so $\nabla_\theta\partial_r=\tfrac1r\,\partial_\theta$. The field $\partial_r$ has constant components and is nevertheless not constant: the unit radial vector turns as one moves round the origin, and its rate of turning is $\partial_\theta/r$, a unit vector in the angular direction. The partial derivative of the components sees nothing; the connection term carries the whole answer. In Cartesian coordinates the roles are reversed: the components of $\partial_r$ vary and the Christoffel symbols vanish.</p></div>
+  </div>
+  <div class="q" data-type="explain">
+    <p class="stem">Explain, without formulas, why $\partial_\mu\psi$ cannot be gauge covariant and what the connection term in $D_\mu\psi$ corrects for.</p>
+    <div class="answer"><p>The components $\psi(x)$ and $\psi(x+\dd x)$ are taken in frames of two different fibres. A gauge transformation that varies from point to point rotates those two frames by different amounts, so the difference of the components mixes a real change of the field with the change of frame, and the second part is whatever the gauge transformation makes it. The connection says how a frame at $x$ is carried to $x+\dd x$ without turning. Subtracting the parallel-transported value from the actual one removes the frame's contribution and leaves a quantity that lives in one fibre and rotates with it.</p></div>
+  </div>
+  <div class="q" data-type="mc">
+    <p class="stem">The identity $[D_\mu,D_\nu]\psi=F_{\mu\nu}\psi$ shows that</p>
+    <ul>
+      <li data-correct>the commutator of covariant derivatives contains no derivative of $\psi$: it is multiplication by a matrix. <span class="why">Second derivatives cancel by symmetry and first derivatives cancel in pairs. The commutator is tensorial in $\psi$, and the matrix is the curvature in the representation of $\psi$.</span></li>
+      <li>covariant derivatives always commute. <span class="why">Only when the curvature vanishes.</span></li>
+      <li>$F_{\mu\nu}$ is gauge invariant. <span class="why">It is covariant: $F\mapsto g^{-1}Fg$, as the identity itself implies.</span></li>
+      <li>the commutator is a second-order differential operator. <span class="why">Each product $D_\mu D_\nu$ is second order, but the difference is of order zero.</span></li>
+    </ul>
+  </div>
+</div>

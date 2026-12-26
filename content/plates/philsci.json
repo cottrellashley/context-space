@@ -1,0 +1,22 @@
+{
+  "name": "Philosophy of science",
+  "field": "philosophy",
+  "under": "eye",
+  "at": "proof",
+  "modules": [
+    { "name": "what science is", "holds": "testing, proving wrong" },
+    { "name": "how theories change", "holds": "paradigms, progress" },
+    { "name": "laws and causes", "holds": "explanation" },
+    { "name": "what physics says is real", "holds": "measurement, spacetime" }
+  ],
+  "needs": {
+    "reason": "how evidence bears on a theory"
+  },
+  "deeper": {
+    "quantum": "the hardest case",
+    "histsci": "how it really went",
+    "statistics": "evidence, with numbers"
+  },
+  "books": "Godfrey-Smith",
+  "shelf": [{ "source": "sep_method" }, { "source": "m24111" }]
+}

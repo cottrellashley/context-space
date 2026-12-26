@@ -1,0 +1,42 @@
+{
+  "name": "The geometry of theory space",
+  "say": "Couplings are coordinates on a space of theories, the β function is a vector field on it, and the renormalization group is its flow.",
+  "part": "flow",
+  "needs": ["fixed-points", "callan-symanzik"],
+  "keywords": "theory space, beta function, vector field, integral curve, flow, fixed point, linearisation, critical exponents, scheme independence, diffeomorphism, universal coefficients, conformal manifold, exactly marginal, Zamolodchikov metric, c-theorem, a-theorem, gradient flow",
+  "place": { "at": [486, 338], "lines": ["The geometry of", "theory space"] },
+  "books": [
+    { "book": "nakahara", "chapter": 5 },
+    { "book": "nakahara", "chapter": 7 },
+    { "book": "schuller", "chapter": 9 },
+    { "book": "schuller", "chapter": 10 },
+    { "book": "schuller", "chapter": 11 },
+    { "book": "schuller", "chapter": 18 }
+  ],
+  "reading": [
+    {
+      "text": "hollowood",
+      "where": "§1 The Concept of the Renormalization Group",
+      "page": 4,
+      "why": "Couplings as coordinates on theory space and β-functions as the flow on it."
+    },
+    {
+      "text": "skinner",
+      "where": "§5.3.5 Zamolodchikov's C–theorem (ch. The Renormalization Group)",
+      "page": 95,
+      "why": "Is RG flow a gradient flow? Zamolodchikov's monotonic C-function in 2D."
+    },
+    {
+      "text": "rosten",
+      "where": "§VII.B.2 c-Functions and the Like",
+      "page": 135,
+      "why": "A monotonically decreasing c-function for exact-RG flows in the LPA, and its gradient-flow form."
+    },
+    {
+      "text": "delamotte-nprg",
+      "where": "§1.5 Properties of the RG flow: fixed points, critical surface, relevant directions",
+      "page": 15,
+      "why": "Fixed points, the critical surface and relevant/irrelevant directions in the space of couplings."
+    }
+  ]
+}

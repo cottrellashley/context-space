@@ -1,0 +1,19 @@
+{
+  "name": "Optimization and control",
+  "field": "mathematics",
+  "under": "attractor",
+  "at": "change",
+  "modules": [
+    { "name": "linear and convex", "holds": "duality, the simplex method, gradient descent" },
+    { "name": "planning ahead", "holds": "dynamic programming, Bellman’s equation" },
+    { "name": "control", "holds": "feedback, stability, the Kalman filter" }
+  ],
+  "needs": {
+    "diffeq": "systems that move, to be steered"
+  },
+  "deeper": {
+    "probability": "steering through noise"
+  },
+  "books": "Boyd and Vandenberghe; Åström and Murray",
+  "shelf": [{ "source": "boyd" }, { "source": "astrom" }]
+}

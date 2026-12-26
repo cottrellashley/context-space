@@ -1,0 +1,38 @@
+{
+  "name": "Economics",
+  "world": "mind",
+  "say": "Who makes what, and who gets it.",
+  "scale": "from one buyer to the whole world",
+  "complexity": "many people, each with reasons",
+  "time": "for 10,000 years",
+  "since": 1.13,
+  "hero": "ship",
+  "figures": [
+    {
+      "draw": "coins",
+      "mark": "purse",
+      "height": [76, 124],
+      "column": 0,
+      "row": 1,
+      "up": 0.25,
+      "order": ["micro", "behavioural", "finance", "econometrics"]
+    },
+    {
+      "draw": "ship",
+      "mark": "world",
+      "height": [84, 140],
+      "column": 1,
+      "row": 0,
+      "up": 0.8,
+      "order": ["trade", "macro", "publicecon"]
+    }
+  ],
+  "order": ["micro", "macro", "econometrics", "behavioural", "finance", "publicecon", "trade"],
+  "cut": "by size",
+  "why": "One person’s choices first, then whole economies, then the places where a market fails. The American Economic Association files its research under much the same heads.",
+  "link": {
+    "name": "How economists file their papers",
+    "url": "https://www.aeaweb.org/econlit/jelCodes.php?view=jel"
+  },
+  "start": ["core", "models", "duflo"]
+}

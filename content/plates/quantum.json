@@ -1,0 +1,23 @@
+{
+  "name": "Quantum mechanics",
+  "field": "physics",
+  "under": "atom",
+  "at": "qm",
+  "modules": [
+    { "name": "wave mechanics", "holds": "Schrödinger’s equation, wells, barriers, hydrogen" },
+    { "name": "spin and symmetry", "holds": "angular momentum, identical particles" },
+    { "name": "approximation", "holds": "perturbation theory, scattering" },
+    { "name": "entanglement", "holds": "Bell’s theorem, measurement, decoherence" }
+  ],
+  "needs": {
+    "mechanics": "the Hamiltonian, made into an operator",
+    "waves": "things that spread and interfere"
+  },
+  "deeper": {
+    "algebra": "representations, which sort the spectra",
+    "analysis": "operators on Hilbert space",
+    "philsci": "what a measurement is"
+  },
+  "books": "Sakurai; Griffiths",
+  "shelf": [{ "source": "zwiebach" }, { "source": "tong_qm" }, { "source": "feynman", "part": "volume III" }]
+}

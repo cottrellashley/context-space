@@ -1,0 +1,28 @@
+{
+  "title": "Functional Determinants in Quantum Field Theory",
+  "by": ["Gerald V. Dunne"],
+  "short": "Dunne",
+  "year": 2007,
+  "pages": 16,
+  "url": "https://arxiv.org/abs/0711.1178",
+  "pdf": "https://arxiv.org/pdf/0711.1178",
+  "arxiv": "0711.1178",
+  "level": "core",
+  "approach": "functional determinants",
+  "best": "How to actually compute one-loop determinants (Gel'fand–Yaglom), with zero modes and instanton/bounce applications.",
+  "contents": [
+    { "number": "1", "title": "Introduction: why are determinants important in QFT?", "page": 1 },
+    { "number": "2", "title": "What we know", "page": 2 },
+    { "number": "3", "title": "Gel'fand-Yaglom theorem: ordinary differential operators", "page": 4 },
+    { "number": "4", "title": "Gel'fand-Yaglom theorem: partial differential operators?", "page": 6 },
+    { "number": "5", "title": "Comparison With Feynman Diagram Approach", "page": 8 },
+    { "number": "6", "title": "Removing Zero Modes", "page": 9 },
+    { "number": "7", "title": "Application 1: fluctuation determinant for false vacuum decay", "page": 10 },
+    {
+      "number": "8",
+      "title": "Application 2: determinant for massive quarks in instanton background",
+      "page": 12
+    },
+    { "number": "9", "title": "Concluding remarks", "page": 13 }
+  ]
+}

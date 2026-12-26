@@ -1,0 +1,18 @@
+{
+  "name": "Speech sounds",
+  "field": "language",
+  "under": "book",
+  "at": "language",
+  "modules": [
+    { "name": "phonetics", "holds": "tongue, lips, voice" },
+    { "name": "the sound wave", "holds": "vowels, formants, spectrograms" },
+    { "name": "phonology", "holds": "phonemes, syllables, stress, tone" }
+  ],
+  "needs": {},
+  "deeper": {
+    "waves": "a vowel, as a resonance",
+    "physiology": "the throat that makes it"
+  },
+  "books": "Ladefoged and Johnson",
+  "shelf": [{ "source": "richards" }]
+}

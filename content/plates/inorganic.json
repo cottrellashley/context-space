@@ -1,0 +1,20 @@
+{
+  "name": "Inorganic chemistry",
+  "field": "chemistry",
+  "under": "snowflake",
+  "at": "molecules",
+  "modules": [
+    { "name": "the periodic table", "holds": "trends, blocks, bonding" },
+    { "name": "metal complexes", "holds": "ligand fields, colour, magnetism" },
+    { "name": "metals with carbon", "holds": "organometallics, catalysts" },
+    { "name": "solids", "holds": "lattices, oxides, conductors" }
+  ],
+  "needs": {
+    "physchem": "bonds, energies and spectra"
+  },
+  "deeper": {
+    "stars": "where the elements were made"
+  },
+  "books": "Weller and others",
+  "shelf": [{ "source": "libre" }, { "source": "m3091" }]
+}

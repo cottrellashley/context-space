@@ -1,0 +1,35 @@
+{
+  "name": "Imaginary time",
+  "say": "Setting t = −iτ turns quantum amplitudes into Boltzmann weights, and quantum mechanics into the statistical mechanics of a fluctuating path.",
+  "part": "hist",
+  "needs": ["oscillator"],
+  "keywords": "Wick rotation, Euclidean time, imaginary time, partition function, finite temperature, thermal circle, transfer matrix, ground state projection, spectral decomposition, correlation function, energy gap, lattice path integral, Metropolis algorithm, Monte Carlo, virial theorem, autocorrelation, critical slowing down, reflection positivity, Osterwalder-Schrader, KMS condition",
+  "place": { "at": [176, 462], "lines": ["Imaginary time"], "nudge": [-26, 0] },
+  "books": [{ "book": "nakahara", "chapter": 1 }],
+  "reading": [
+    {
+      "text": "mackenzie",
+      "where": "§5 Statistical Mechanics via Path Integrals",
+      "page": 25,
+      "why": "Tr e^{−βH} as a path integral over periodic imaginary-time paths; the ground state dominates as β → ∞."
+    },
+    {
+      "text": "tong-sft",
+      "where": "§2.3 The Analogy with Quantum Field Theory",
+      "page": 54,
+      "why": "Statistical and Euclidean quantum partition functions side by side, and where the analogy breaks."
+    },
+    {
+      "text": "etingof",
+      "where": "§6.2 Wick rotation",
+      "page": 107,
+      "why": "Euclidean correlators and the Wick rotation defined carefully, leading to the Feynman–Kac formula in §7.6."
+    },
+    {
+      "text": "tong-gauge",
+      "where": "§4.1 Scalar Fields on the Lattice",
+      "page": 215,
+      "why": "The lattice path integral: the measure becomes one ordinary integral per lattice site."
+    }
+  ]
+}

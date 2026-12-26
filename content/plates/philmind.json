@@ -1,0 +1,21 @@
+{
+  "name": "Philosophy of mind",
+  "field": "philosophy",
+  "under": "eye",
+  "at": "consciousness",
+  "modules": [
+    { "name": "mind and body", "holds": "dualism, physicalism, functionalism" },
+    { "name": "what it is like", "holds": "experience, the hard problem" },
+    { "name": "thoughts about things", "holds": "belief, meaning" },
+    { "name": "can a machine think", "holds": "Turing, the Chinese room" }
+  ],
+  "needs": {
+    "metaphysics": "what there is, and what causes what"
+  },
+  "deeper": {
+    "neuro": "what a brain does",
+    "computability": "what a machine is"
+  },
+  "books": "Kim; Chalmers",
+  "shelf": [{ "source": "byrne" }]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "History of science",
+  "field": "history",
+  "under": "city",
+  "at": "history",
+  "modules": [
+    { "name": "before Newton", "holds": "Babylon, Greece, Baghdad, China" },
+    { "name": "the scientific revolution", "holds": "Copernicus, Galileo, Newton" },
+    { "name": "steam and species", "holds": "energy, evolution, fields" },
+    { "name": "the last century", "holds": "quanta, relativity, DNA" }
+  ],
+  "needs": {},
+  "deeper": {
+    "mechanics": "what Newton had to invent",
+    "philsci": "how one theory replaces another"
+  },
+  "books": "Lindberg; Kuhn; Bowler and Morus",
+  "shelf": [{ "source": "sts002" }, { "source": "sts003" }, { "source": "sts042" }, { "source": "snowden" }]
+}

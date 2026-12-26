@@ -1,0 +1,29 @@
+{
+  "title": "An Introduction into the Feynman Path Integral",
+  "by": ["Christian Grosche"],
+  "short": "Grosche",
+  "year": 1993,
+  "pages": 94,
+  "url": "https://arxiv.org/abs/hep-th/9302097",
+  "pdf": "https://arxiv.org/pdf/hep-th/9302097",
+  "arxiv": "hep-th/9302097",
+  "level": "deep",
+  "approach": "path integral (mathematical, curved spaces)",
+  "best": "When time slicing gets subtle: operator-ordering prescriptions, space-time transformations and exactly solvable path integrals.",
+  "contents": [
+    { "number": "I", "title": "Introduction", "page": 4 },
+    { "number": "II", "title": "General Theory", "page": 7 },
+    { "number": "II.1", "title": "The Feynman Path Integral", "page": 7 },
+    { "number": "II.2", "title": "Weyl-Ordering", "page": 12 },
+    { "number": "II.3", "title": "Product-Ordering", "page": 19 },
+    { "number": "II.4", "title": "Space-Time Transformation", "page": 24 },
+    { "number": "II.5", "title": "Separation of Variables", "page": 32 },
+    { "number": "III", "title": "Important Examples", "page": 35 },
+    { "number": "III.1", "title": "The Free Particle", "page": 35 },
+    { "number": "III.2", "title": "The Harmonic Oscillator", "page": 36 },
+    { "number": "III.3", "title": "The Radial Path Integral", "page": 42 },
+    { "number": "III.4", "title": "Other Elementary Path Integrals", "page": 59 },
+    { "number": "III.5", "title": "The Coulomb Potential", "page": 61 },
+    { "title": "Bibliography", "page": 91 }
+  ]
+}

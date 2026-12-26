@@ -1,0 +1,290 @@
+[
+  {
+    "draw": "particle",
+    "field": "physics",
+    "size": -15,
+    "ages": ["bang", "today"],
+    "tall": [26, 357, 35],
+    "wide": [66, 418, 58]
+  },
+  {
+    "draw": "atom",
+    "field": "physics",
+    "size": -10,
+    "ages": ["atoms", "today"],
+    "tall": [74, 355, 43],
+    "wide": [178, 414, 64]
+  },
+  {
+    "draw": "snowflake",
+    "field": "physics",
+    "size": -2.6,
+    "ages": ["stars", "today"],
+    "tall": [136, 363, 31],
+    "wide": [352, 420, 44]
+  },
+  {
+    "draw": "stone",
+    "field": "physics",
+    "size": -1,
+    "ages": ["earth", "today"],
+    "tall": [181, 367, 34],
+    "wide": [470, 424, 50]
+  },
+  {
+    "draw": "sun",
+    "field": "physics",
+    "size": 9.1,
+    "ages": ["stars", "today"],
+    "tall": [287, 366, 41],
+    "wide": [758, 412, 62]
+  },
+  {
+    "draw": "galaxy",
+    "field": "physics",
+    "size": 21,
+    "ages": ["stars", "today"],
+    "tall": [291, 322, 41],
+    "wide": [784, 346, 60]
+  },
+  {
+    "draw": "molecule",
+    "field": "chemistry",
+    "size": -9,
+    "ages": ["stars", "today"],
+    "tall": [82, 272, 44],
+    "wide": [205, 308, 68]
+  },
+  {
+    "draw": "earth",
+    "field": "earth",
+    "size": 7.1,
+    "ages": ["people", "today"],
+    "tall": [284, 263, 46],
+    "wide": [732, 268, 74]
+  },
+  {
+    "draw": "earlierEarth",
+    "field": "earth",
+    "size": 7.1,
+    "ages": ["dinosaurs", "dinosaurs"],
+    "tall": [284, 263, 46],
+    "wide": [732, 268, 74]
+  },
+  {
+    "draw": "oceanEarth",
+    "field": "earth",
+    "size": 7.1,
+    "ages": ["cells", "animals"],
+    "tall": [284, 263, 46],
+    "wide": [732, 268, 74]
+  },
+  {
+    "draw": "youngEarth",
+    "field": "earth",
+    "size": 7.1,
+    "ages": ["earth", "earth"],
+    "tall": [284, 263, 46],
+    "wide": [732, 268, 74]
+  },
+  {
+    "draw": "cell",
+    "field": "life",
+    "size": -5,
+    "ages": ["cells", "today"],
+    "tall": [133, 283, 40],
+    "wide": [330, 312, 62]
+  },
+  {
+    "draw": "jellyfish",
+    "field": "life",
+    "size": -0.8,
+    "ages": ["animals", "animals"],
+    "tall": [184, 268, 54],
+    "wide": [470, 300, 84]
+  },
+  {
+    "draw": "ant",
+    "field": "life",
+    "size": -2.2,
+    "ages": ["dinosaurs", "today"],
+    "tall": [141, 231, 30],
+    "wide": [388, 238, 44]
+  },
+  {
+    "draw": "leaf",
+    "field": "life",
+    "size": -1,
+    "ages": ["dinosaurs", "today"],
+    "tall": [182, 280, 42],
+    "wide": [474, 318, 64]
+  },
+  {
+    "draw": "tree",
+    "field": "life",
+    "size": 1.1,
+    "ages": ["dinosaurs", "today"],
+    "tall": [227, 274, 49],
+    "wide": [590, 318, 86]
+  },
+  {
+    "draw": "dinosaur",
+    "field": "life",
+    "size": 1.2,
+    "ages": ["dinosaurs", "dinosaurs"],
+    "tall": [232, 194, 60],
+    "wide": [596, 186, 104]
+  },
+  {
+    "draw": "brain",
+    "field": "psychology",
+    "size": -0.8,
+    "ages": ["people", "today"],
+    "tall": [179, 171, 45],
+    "wide": [470, 200, 66]
+  },
+  {
+    "draw": "person",
+    "field": "psychology",
+    "size": 0.2,
+    "ages": ["people", "today"],
+    "tall": [222, 172, 45],
+    "wide": [562, 200, 70]
+  },
+  {
+    "draw": "handAxe",
+    "field": "history",
+    "size": -0.9,
+    "ages": ["people", "people"],
+    "tall": [181, 121, 35],
+    "wide": [470, 134, 46]
+  },
+  {
+    "draw": "handprint",
+    "field": "arts",
+    "size": -0.7,
+    "ages": ["people", "people"],
+    "tall": [183, 62, 46],
+    "wide": [472, 58, 64]
+  },
+  {
+    "draw": "tablet",
+    "field": "language",
+    "size": -1,
+    "ages": ["cities", "cities"],
+    "tall": [178, 98, 34],
+    "wide": [470, 120, 50]
+  },
+  {
+    "draw": "lyre",
+    "field": "arts",
+    "size": -0.2,
+    "ages": ["cities", "cities"],
+    "tall": [215, 82, 38],
+    "wide": [540, 100, 56]
+  },
+  {
+    "draw": "boat",
+    "field": "economics",
+    "size": 1,
+    "ages": ["cities", "cities"],
+    "tall": [272, 97, 38],
+    "wide": [640, 110, 58]
+  },
+  {
+    "draw": "town",
+    "field": "society",
+    "size": 3,
+    "ages": ["cities", "cities"],
+    "tall": [280, 151, 37],
+    "wide": [722, 170, 58]
+  },
+  {
+    "draw": "dolmen",
+    "field": "history",
+    "size": 0.8,
+    "ages": ["cities", "cities"],
+    "tall": [256, 204, 34],
+    "wide": [650, 216, 50]
+  },
+  {
+    "draw": "phone",
+    "field": "computing",
+    "size": -0.8,
+    "ages": ["today", "today"],
+    "tall": [179, 30, 41],
+    "wide": [470, 42, 62]
+  },
+  {
+    "draw": "book",
+    "field": "language",
+    "size": -0.6,
+    "ages": ["today", "today"],
+    "tall": [178, 100, 30],
+    "wide": [470, 124, 45]
+  },
+  {
+    "draw": "violin",
+    "field": "arts",
+    "size": -0.2,
+    "ages": ["today", "today"],
+    "tall": [218, 82, 41],
+    "wide": [540, 98, 64]
+  },
+  {
+    "draw": "ship",
+    "field": "economics",
+    "size": 1.7,
+    "ages": ["today", "today"],
+    "tall": [272, 97, 37],
+    "wide": [640, 112, 58]
+  },
+  {
+    "draw": "temple",
+    "field": "history",
+    "size": 1.8,
+    "ages": ["today", "today"],
+    "tall": [256, 203, 32],
+    "wide": [650, 214, 48]
+  },
+  {
+    "draw": "city",
+    "field": "society",
+    "size": 4.2,
+    "ages": ["today", "today"],
+    "tall": [280, 152, 36],
+    "wide": [722, 170, 60]
+  },
+  {
+    "draw": "icosahedron",
+    "field": "mathematics",
+    "size": null,
+    "ages": ["today", "today"],
+    "tall": [72, 53, 42],
+    "wide": [90, 78, 66]
+  },
+  {
+    "draw": "tokens",
+    "field": "mathematics",
+    "size": null,
+    "ages": ["cities", "cities"],
+    "tall": [72, 53, 38],
+    "wide": [90, 78, 58]
+  },
+  {
+    "draw": "quantifiers",
+    "field": "logic",
+    "size": null,
+    "ages": ["today", "today"],
+    "tall": [32, 113, 26],
+    "wide": [194, 78, 44]
+  },
+  {
+    "draw": "eye",
+    "field": "philosophy",
+    "size": null,
+    "ages": ["people", "today"],
+    "tall": [96, 111, 28],
+    "wide": [290, 78, 46]
+  }
+]

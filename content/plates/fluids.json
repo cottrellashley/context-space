@@ -1,0 +1,20 @@
+{
+  "name": "Fluids and plasmas",
+  "field": "physics",
+  "under": "pendulum",
+  "at": "cm",
+  "modules": [
+    { "name": "ideal flow", "holds": "Euler’s equations, vortices, lift" },
+    { "name": "viscous flow", "holds": "Navier and Stokes, boundary layers" },
+    { "name": "turbulence", "holds": "instability, eddies, cascades" },
+    { "name": "plasmas", "holds": "hot gas in magnetic fields, fusion, the solar wind" }
+  ],
+  "needs": {
+    "mechanics": "Newton’s laws, spread through a liquid"
+  },
+  "deeper": {
+    "em": "plasmas, which carry currents"
+  },
+  "books": "Acheson; Landau and Lifshitz",
+  "shelf": [{ "source": "tong_fluid" }, { "source": "fitz" }]
+}

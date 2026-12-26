@@ -1,0 +1,42 @@
+{
+  "name": "Homotopy groups",
+  "say": "Loops that cannot be shrunk form a group, and so do the ways of wrapping higher spheres into a space; maps between spheres are counted by an integer degree.",
+  "part": "top",
+  "needs": ["invariants"],
+  "usedIn": ["instantons", "topology"],
+  "keywords": "homotopy, fundamental group, pi_1, simply connected, winding number, covering space, higher homotopy groups, pi_n, degree of a map, sphere, exact sequence of a fibration, Hopf map, pi_3 of S^2, pi_3 of SU(2), defects, textures",
+  "place": { "at": [280, 92], "lines": ["Homotopy", "groups"], "nudge": [0, 5] },
+  "plan": [
+    "Loops, homotopy of loops, and the fundamental group; why it is a group and why the base point hardly matters.",
+    "Computed examples: the circle (winding number), spheres, the torus, real projective spaces, and the rotation group with its loop of order two.",
+    "Higher homotopy groups, their commutativity, and the table physics uses: maps from spheres into spheres and into Lie groups.",
+    "Covering spaces and the lifting of paths, as the tool for computing fundamental groups.",
+    "Defects in ordered media: which strings, monopoles and textures a broken symmetry G/H allows."
+  ],
+  "books": [
+    {
+      "book": "nakahara",
+      "chapter": 4,
+      "why": "Fundamental groups (§4.1 to §4.4), higher homotopy groups (§4.5 to §4.7) and defects in ordered media (§4.8 to §4.10)."
+    },
+    {
+      "book": "schuller",
+      "chapter": 5,
+      "why": "Homotopic curves and the fundamental group as an invariant."
+    }
+  ],
+  "reading": [
+    {
+      "text": "rea-schuller",
+      "where": "Ch. 5 Topological spaces – some heavily used invariants",
+      "page": 38,
+      "why": "The written notes of Lecture 5."
+    },
+    {
+      "text": "vandoren",
+      "where": "§2 Winding number and embeddings",
+      "page": 7,
+      "why": "The instanton number as the winding of a map from the three-sphere at infinity to SU(2)."
+    }
+  ]
+}

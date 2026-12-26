@@ -1,0 +1,20 @@
+{
+  "name": "Knowledge and reality",
+  "field": "philosophy",
+  "under": "eye",
+  "at": "proof",
+  "modules": [
+    { "name": "knowing", "holds": "scepticism, belief, evidence" },
+    { "name": "what there is", "holds": "things, properties, possibility" },
+    { "name": "cause and time" },
+    { "name": "the self", "holds": "identity, free will" }
+  ],
+  "needs": {
+    "reason": "what makes an argument good"
+  },
+  "deeper": {
+    "relativity": "whether time passes"
+  },
+  "books": "Audi; Loux and Crisp",
+  "shelf": [{ "source": "skagan" }]
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Harmony and counterpoint",
+  "field": "arts",
+  "under": "violin",
+  "at": "poetry",
+  "modules": [
+    { "name": "harmony", "holds": "scales, chords, cadences" },
+    { "name": "counterpoint", "holds": "canon, fugue" },
+    { "name": "form", "holds": "song, sonata, variation" },
+    { "name": "orchestration", "holds": "colour, balance" }
+  ],
+  "needs": {},
+  "deeper": {
+    "waves": "why an octave blends",
+    "perception": "how an ear groups notes",
+    "algebra": "the scale as a group of twelve"
+  },
+  "books": "Aldwell and Schachter",
+  "shelf": [{ "source": "omt" }, { "source": "hst725" }]
+}

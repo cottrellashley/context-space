@@ -1,0 +1,21 @@
+{
+  "name": "Materials science",
+  "field": "physics",
+  "under": "stone",
+  "at": "solids",
+  "modules": [
+    { "name": "structure", "holds": "crystals, grains, dislocations, microscopes" },
+    { "name": "strength", "holds": "elasticity, plastic flow, fracture, fatigue" },
+    { "name": "phases", "holds": "phase diagrams, diffusion, heat treatment" },
+    { "name": "materials that do things", "holds": "semiconductors, polymers, batteries" }
+  ],
+  "needs": {
+    "condensed": "why some solids conduct"
+  },
+  "deeper": {
+    "inorganic": "the chemistry of a solid",
+    "analytical": "seeing where the atoms sit"
+  },
+  "books": "Callister; Ashby and Jones",
+  "shelf": [{ "source": "doit" }, { "source": "m3091" }]
+}

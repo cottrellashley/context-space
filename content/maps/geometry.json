@@ -1,0 +1,71 @@
+{
+  "name": "Geometry & topology",
+  "short": "Geometry",
+  "say": "The mathematics the fields are written in: manifolds, Lie groups, fibre bundles and their invariants.",
+  "where": "Mathematics. It has no size, level or date of its own, and the other maps are written in it.",
+  "size": [1476, 770],
+  "leans": [],
+  "parts": [
+    {
+      "id": "top",
+      "name": "Topology",
+      "say": "open sets, holes and invariants",
+      "at": [36, 64],
+      "order": ["topological-spaces", "invariants", "homotopy", "homology"]
+    },
+    {
+      "id": "man",
+      "name": "Manifolds",
+      "say": "calculus without coordinates",
+      "at": [60, 456],
+      "order": [
+        "manifolds",
+        "tangent-vectors",
+        "tensor-fields",
+        "flows",
+        "forms",
+        "stokes",
+        "de-rham",
+        "riemannian"
+      ]
+    },
+    {
+      "id": "sym",
+      "name": "Symmetry",
+      "say": "Lie groups and their representations",
+      "at": [300, 700],
+      "order": ["lie-groups", "group-actions", "representations", "covering-groups", "root-systems"]
+    },
+    {
+      "id": "bun",
+      "name": "Bundles",
+      "say": "fibres, connections and curvature",
+      "at": [770, 292],
+      "order": [
+        "fibre-bundles",
+        "principal-bundles",
+        "bundle-connections",
+        "parallel-transport",
+        "curvature",
+        "covariant-derivative"
+      ]
+    },
+    {
+      "id": "inv",
+      "name": "Global invariants",
+      "say": "what no deformation can change",
+      "at": [1150, 96],
+      "order": ["characteristic-classes", "index-theorem", "spin-structures"]
+    }
+  ],
+  "coming": [
+    { "name": "Sets and logic", "from": { "schuller": "1–3" } },
+    { "name": "Complex manifolds", "from": { "nakahara": "8" } },
+    { "name": "Associated bundles", "from": { "schuller": "20", "marsh": "4.1–4.2" } },
+    { "name": "Frames and torsion", "from": { "marsh": "4.3–4.4, 5.5–5.6", "schuller": "24" } },
+    { "name": "Classifying bundles", "from": { "marsh": "6.1" } },
+    { "name": "Anomalies as an index", "from": { "nakahara": "13", "bilal": "10" } },
+    { "name": "Quantum mechanics on a curved space", "from": { "schuller": "26" } },
+    { "name": "Strings", "from": { "nakahara": "14" } }
+  ]
+}
