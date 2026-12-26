@@ -4,4 +4,5 @@ export * from './change.ts';
 export * from './cut.ts';
 export * from './find.ts';
 export * from './mark.ts';
+export * from './rule.ts';
 export * from './sheet.ts';

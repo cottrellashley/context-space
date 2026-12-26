@@ -3,6 +3,7 @@ import { between, chord, x, y, z } from './ball.ts';
 import { away } from './box.ts';
 import { Change } from './change.ts';
 import { type LonLat, most, type Sort, type Table } from './mark.ts';
+import { AFTER, BEFORE, byPlace, byTime, EDGE, ease, upTo } from './rule.ts';
 
 /** Where somebody looks, when, and how closely. */
 export interface View {
@@ -13,13 +14,14 @@ export interface View {
   /** How far from the middle anything can be seen, in metres along the ground. */
   readonly reach: number;
   readonly year: number;
-  /** For how many years before its date a moment is already seen, and for how many after it. */
-  readonly before: number;
-  readonly after: number;
+  /** How long a time the view is about, in years on either side of the date. `Change.stretch` says how long that should be. */
+  readonly stretch: number;
   /** The date that will have been reached in a moment, so that what is needed there can be fetched. */
   readonly soon?: number;
   /** Only these types. Left out, all of them. */
   readonly types?: readonly string[];
+  /** Records that are to be shown whatever their type and importance, if they are here now. */
+  readonly held?: ReadonlySet<string>;
   /** How many can be shown at once. */
   readonly room: number;
 }
@@ -33,8 +35,9 @@ export interface Found {
   readonly atlas: Atlas;
   readonly from: number;
   readonly to: number;
-  /** The widest view, in metres, in which it matters. */
+  /** The widest view, in metres, and the longest stretch of time, in years, in which it matters. */
   readonly across: number;
+  readonly over: number;
   /** Where it is, and how large in what its sort is counted in. That is 0 if nobody knows. */
   at: LonLat;
   size: number;
@@ -42,11 +45,16 @@ export interface Found {
   strength: number;
 }
 
-const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
-/** Something is hidden when the view is twice as wide as it is worth showing in. */
-const OPEN = 1;
+/** One mark that a view could show: how much it matters, as a power of 2, and how strongly it is there. */
+interface Seen {
+  readonly leaf: Leaf;
+  readonly i: number;
+  readonly much: number;
+  readonly part: number;
+}
 /** How much more something has to matter than the least that has room, to be shown in full. As a power of 2. */
 const SOFT = 0.5;
+const HELD = 99;
 /** How many sheets may be on their way at a time, and how many are kept. */
 const AT_ONCE = 6;
 const KEEP = 160;
@@ -64,6 +72,8 @@ const luck = (leaf: Leaf, i: number): number =>
 export class Finder {
   readonly atlases: Atlas[] = [];
   readonly #shown = new WeakMap<Table, (Found | undefined)[]>();
+  /** Where the marks of each record are, for the sheets that are here. */
+  readonly #ids = new Map<string, { leaf: Leaf; i: number }[]>();
   readonly #now: () => number;
   #coming = 0;
   #kept: Leaf[] = [];
@@ -76,7 +86,27 @@ export class Finder {
 
   add(atlas: Atlas): void {
     this.atlases.push(atlas);
+    for (const leaf of atlas.leaves) if (leaf.marks) this.#learn(leaf);
     this.version++;
+  }
+
+  #learn(leaf: Leaf): void {
+    const t = leaf.marks!;
+    for (let i = 0; i < t.count; i++) {
+      const list = this.#ids.get(t.id(i));
+      if (list) list.push({ leaf, i });
+      else this.#ids.set(t.id(i), [{ leaf, i }]);
+    }
+  }
+  #forget(leaf: Leaf): void {
+    const t = leaf.marks!;
+    for (let i = 0; i < t.count; i++) {
+      const rest = this.#ids.get(t.id(i))?.filter((x) => x.leaf !== leaf);
+      if (rest?.length) this.#ids.set(t.id(i), rest);
+      else this.#ids.delete(t.id(i));
+    }
+    delete leaf.marks;
+    leaf.asked = false;
   }
 
   /** How many sheets are on their way, and how many are here. */
@@ -88,9 +118,9 @@ export class Finder {
   look(view: View): Found[] {
     const now = this.#now();
     const eye = eyeOf(view);
-    const least = Math.log2(view.across) - OPEN;
+    const least = Math.log2(view.across) - 1;
     const row: Leaf[] = [];
-    const seen: { leaf: Leaf; i: number; much: number; part: number }[] = [];
+    const seen: Seen[] = [];
     // the sheet with the most important marks comes first, so it can stop as soon as there is no more room
     for (const a of this.atlases) push(row, a.leaves[0], eye, least);
     const wanted: Leaf[] = [];
@@ -104,6 +134,13 @@ export class Finder {
       }
       for (const l of leaf.under) push(row, l, eye, least);
     }
+    for (const id of view.held ?? []) {
+      for (const { leaf, i } of this.#ids.get(id) ?? []) {
+        const here = then(leaf.marks!, i, view) * near(leaf.marks!, i, view.year, eye);
+        // more than anything else can matter, so it always has room
+        if (here > 0) seen.push({ leaf, i, much: HELD, part: here });
+      }
+    }
     const floor = floorOf(seen, view.room, least);
     this.#ask(wanted.filter((l) => l.most > floor));
     const out: Found[] = [];
@@ -116,28 +153,7 @@ export class Finder {
 
   #show(leaf: Leaf, i: number, year: number, strength: number): Found {
     const t = leaf.marks!;
-    let list = this.#shown.get(t);
-    if (!list) {
-      list = [];
-      this.#shown.set(t, list);
-    }
-    let f = list[i];
-    if (!f) {
-      f = {
-        id: t.id(i),
-        name: t.name(i),
-        sort: t.sorts[t.sort[i]!]!,
-        more: t.more(i),
-        atlas: leaf.atlas,
-        from: t.from[i]!,
-        to: t.to[i]!,
-        across: 2 ** most(t, i),
-        at: [t.at[i * 4]!, t.at[i * 4 + 1]!],
-        size: t.size[i * 2]!,
-        strength,
-      };
-      list[i] = f;
-    }
+    const f = this.#known(leaf, i);
     f.strength = strength;
     const [a, b] = [t.size[i * 2]!, t.size[i * 2 + 1]!];
     const u = part(t, i, year);
@@ -146,6 +162,37 @@ export class Finder {
       f.at = between([t.at[i * 4]!, t.at[i * 4 + 1]!], [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!], u);
     }
     return f;
+  }
+
+  #known(leaf: Leaf, i: number): Found {
+    const t = leaf.marks!;
+    let list = this.#shown.get(t);
+    if (!list) {
+      list = [];
+      this.#shown.set(t, list);
+    }
+    list[i] ??= {
+      id: t.id(i),
+      name: t.name(i),
+      sort: t.sorts[t.sort[i]!]!,
+      more: t.more(i),
+      atlas: leaf.atlas,
+      from: t.from[i]!,
+      to: t.to[i]!,
+      across: 2 ** most(t, i),
+      over: 2 ** t.over[i]!,
+      at: [t.at[i * 4]!, t.at[i * 4 + 1]!],
+      size: t.size[i * 2]!,
+      strength: 0,
+    };
+    return list[i]!;
+  }
+
+  /** The marks of one record that are here, wherever the view is. */
+  marks(id: string, of?: Atlas): Found[] {
+    return (this.#ids.get(id) ?? [])
+      .filter(({ leaf }) => !of || leaf.atlas === of)
+      .map(({ leaf, i }) => this.#known(leaf, i));
   }
 
   /** Fetches the first few sheets of a list. The rest are asked for when these have come, if they are still needed. */
@@ -158,6 +205,7 @@ export class Finder {
         this.#coming--;
         if (!came) return;
         this.version++;
+        this.#learn(leaf);
         this.#kept.push(leaf);
         if (this.#kept.length > KEEP) this.#drop();
       });
@@ -166,10 +214,7 @@ export class Finder {
 
   #drop(): void {
     this.#kept.sort((a, b) => b.used - a.used);
-    for (const leaf of this.#kept.splice(KEEP * 0.75)) {
-      delete leaf.marks;
-      leaf.asked = false;
-    }
+    for (const leaf of this.#kept.splice(KEEP * 0.75)) this.#forget(leaf);
   }
 
   /**
@@ -177,13 +222,13 @@ export class Finder {
    * it is enough to know how many marks they have and between which dates, so nothing is fetched for this.
    */
   change(view: Pick<View, 'at' | 'across' | 'reach' | 'types'>): Change {
-    const eye = eyeOf({ ...view, year: 0, before: 1e12, after: 1e12 });
+    const eye = eyeOf({ ...view, year: 0, stretch: 1e13 });
     const wide = Math.log2(view.across);
     const parts: number[] = [];
     const row: Leaf[] = this.atlases.flatMap((a) => a.leaves[0] ?? []);
     while (row.length) {
       const leaf = row.pop()!;
-      if (leaf.most <= wide - OPEN || away(leaf.all, eye.x, eye.y, eye.z) >= eye.far) continue;
+      if (leaf.most <= wide - 1 || away(leaf.all, eye.x, eye.y, eye.z) >= eye.far) continue;
       const bits = eye.bits(leaf.atlas);
       if (!(leaf.holdsAll & bits)) continue;
       for (const l of leaf.under) row.push(l);
@@ -200,21 +245,23 @@ interface Eye {
   readonly x: number;
   readonly y: number;
   readonly z: number;
-  /** The square of how far it sees, and a little further, where things have faded out. */
+  /** How far it sees, and the square of a little more than that, where everything has faded out. */
+  readonly reach: number;
   readonly far: number;
   readonly from: number;
   readonly to: number;
   bits(a: Atlas): number;
 }
 
-function eyeOf(v: Omit<View, 'room'>): Eye {
+function eyeOf(v: Omit<View, 'room' | 'held'>): Eye {
   const known = new Map<Atlas, number>();
-  const [from, to] = [v.year - v.after, v.year + v.before];
+  const [from, to] = [v.year - v.stretch * AFTER, v.year + v.stretch * BEFORE];
   return {
     x: x(...v.at),
     y: y(...v.at),
     z: z(v.at[1]),
-    far: chord(v.reach * EDGE) ** 2,
+    reach: chord(v.reach),
+    far: (chord(v.reach) * EDGE) ** 2,
     from: Math.min(from, v.soon ?? from),
     to: Math.max(to, v.soon ?? to),
     bits(a) {
@@ -229,8 +276,6 @@ function eyeOf(v: Omit<View, 'room'>): Eye {
     },
   };
 }
-/** Things fade out over the last part of what can be seen, and are gone at this many times as far. */
-const EDGE = 1.15;
 
 const meets = (b: Float64Array, from: number, to: number): boolean => b[6]! <= to && b[7]! >= from;
 const moves = (t: Table, i: number): boolean =>
@@ -279,31 +324,28 @@ function near(t: Table, i: number, year: number, eye: Eye): number {
   }
   const [dx, dy, dz] = [x(lon, lat) - eye.x, y(lon, lat) - eye.y, z(lat) - eye.z];
   const d = dx * dx + dy * dy + dz * dz;
-  return d >= eye.far ? 0 : ease((1 - Math.sqrt(d / eye.far)) / (1 - 1 / EDGE));
+  return byPlace(Math.sqrt(d), eye.reach);
 }
 
-function gather(
-  leaf: Leaf,
-  v: View,
-  eye: Eye,
-  come: number,
-  seen: { leaf: Leaf; i: number; much: number; part: number }[],
-): void {
+function gather(leaf: Leaf, v: View, eye: Eye, come: number, seen: Seen[]): void {
   const t = leaf.marks!;
-  const [bits, wide] = [eye.bits(leaf.atlas), Math.log2(v.across)];
+  const [bits, wide, long] = [eye.bits(leaf.atlas), Math.log2(v.across), Math.log2(v.stretch)];
   for (let i = 0; i < t.count; i++) {
-    const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
-    if (v.year < from - v.before || v.year > to + v.after) continue;
-    if (!((1 << t.sort[i]!) & bits) || most(t, i) <= wide - OPEN) continue;
+    if (v.year < t.from[i]! - v.stretch * BEFORE || v.year > t.to[i]! + v.stretch * AFTER) continue;
+    if (!((1 << t.sort[i]!) & bits) || most(t, i) <= wide - 1 || v.held?.has(t.id(i))) continue;
     const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
     const much = a === b ? a : a + (b - a) * part(t, i, v.year);
-    let here = come * ease((much - wide + OPEN) / OPEN);
-    // where another mark of the same record takes over, one of the two is always there
-    if (v.year < from) here *= joins & 1 ? 0 : ease(1 - (from - v.year) / v.before);
-    if (v.year > to) here *= joins & 2 ? 0 : ease(1 - (v.year - to) / v.after);
-    if (here > 0) here *= near(t, i, v.year, eye);
+    const scale = upTo(much, wide) * upTo(t.over[i]!, long) * (t.close[i]! ? upTo(wide, t.close[i]!) : 1);
+    const here = scale && come * scale * then(t, i, v) * near(t, i, v.year, eye);
     if (here > 0) seen.push({ leaf, i, much: much + luck(leaf, i), part: here });
   }
+}
+
+/** Where another mark of the same record takes over, one of the two is always there, so neither fades. */
+function then(t: Table, i: number, v: Pick<View, 'year' | 'stretch'>): number {
+  const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];
+  if ((v.year < from && joins & 1) || (v.year > to && joins & 2)) return 0;
+  return byTime(v.year, from, to, v.stretch);
 }
 
 /**
@@ -327,7 +369,7 @@ function floorOf(seen: readonly { much: number; part: number }[], room: number, 
 }
 
 /** How much of a change something is: a small part of one if it only just matters in this view, and a whole one if it is great. */
-const weigh = (over: number): number => ease((over + OPEN) / OPEN) * Math.min(1, 2 ** over / SMALL);
+const weigh = (over: number): number => upTo(over, 0) * Math.min(1, 2 ** over / SMALL);
 
 function count(
   t: Table,

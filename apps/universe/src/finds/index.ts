@@ -79,8 +79,7 @@ function show(view: View): Shown {
   const found = finder.look({
     ...look(view),
     year: view.year,
-    before: slow * 0.15,
-    after: slow * 1.5,
+    stretch: slow,
     ...(view.running && { soon: view.year + slow * 2.5 }),
     room: view.phone ? 26 : 60,
   });

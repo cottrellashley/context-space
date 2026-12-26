@@ -31,6 +31,8 @@ export interface Mark {
   readonly across: number | readonly [number, number];
   /** The longest stretch of time, in years, in which it is still worth showing. */
   readonly over: number;
+  /** The narrowest view, in metres, in which it still means something. Left out, there is none. */
+  readonly close?: number;
   /** How large it is at the beginning and at the end, in what its sort is counted in. */
   readonly size?: readonly [number, number];
   /** The same record goes on in another mark, before this one or after it. So it does not appear or go away there. */
@@ -55,6 +57,8 @@ export interface Table {
   /** Two to a mark, at the beginning and at the end. */
   readonly across: Float32Array;
   readonly over: Float32Array;
+  /** 0 where there is none. */
+  readonly close: Float32Array;
   /** Two to a mark. Nothing is known of its size where this is 0. */
   readonly size: Float32Array;
   readonly sort: Uint8Array;
@@ -83,6 +87,7 @@ export const blank = (
   at: new Float64Array(count * 4),
   across: new Float32Array(count * 2),
   over: new Float32Array(count),
+  close: new Float32Array(count),
   size: new Float32Array(count * 2),
   sort: new Uint8Array(count),
   joins: new Uint8Array(count),
@@ -109,6 +114,7 @@ export function tableOf(marks: readonly Mark[]): Table {
     const [a, b] = typeof m.across === 'number' ? [m.across, m.across] : m.across;
     t.across.set([Math.log2(a), Math.log2(b)], i * 2);
     t.over[i] = Math.log2(m.over);
+    if (m.close) t.close[i] = Math.log2(m.close);
     if (m.size) t.size.set(m.size, i * 2);
     t.sort[i] = places.get(word(m.sort))!;
     t.joins[i] = (m.after ? 1 : 0) + (m.before ? 2 : 0) + (m.quiet ? 4 : 0);

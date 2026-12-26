@@ -45,6 +45,7 @@ export interface Sheet {
   /** How much it matters at the end, if that is not the same as at the beginning. */
   readonly then?: readonly number[];
   readonly over: readonly number[];
+  readonly close?: readonly number[];
   readonly sort: readonly number[];
   readonly joins?: readonly number[];
   readonly size?: readonly number[];
@@ -63,6 +64,7 @@ export function sheetOf(t: Table, ids: Int32Array): Sheet {
   const then = each(ids, (i) => Math.round(t.across[i * 2 + 1]! * FINE));
   const more = each(ids, (i) => t.more(i));
   const words = [...new Set(more)];
+  const close = each(ids, (i) => Math.round(t.close[i]! * FINE));
   const joins = each(ids, (i) => t.joins[i]!);
   const size = each(ids, (i) => [Math.round(t.size[i * 2]!), Math.round(t.size[i * 2 + 1]!)]).flat();
   return {
@@ -75,6 +77,7 @@ export function sheetOf(t: Table, ids: Int32Array): Sheet {
     across,
     ...(then.some((v, k) => v !== across[k]) ? { then } : {}),
     over: each(ids, (i) => Math.round(t.over[i]! * FINE)),
+    ...(close.some(Boolean) ? { close } : {}),
     sort: each(ids, (i) => t.sort[i]!),
     ...(joins.some(Boolean) ? { joins } : {}),
     ...(size.some(Boolean) ? { size } : {}),
@@ -99,6 +102,7 @@ export function readSheet(s: Sheet, sorts: readonly Sort[]): Table {
     t.across[i * 2] = s.across[i]! / FINE;
     t.across[i * 2 + 1] = (s.then ?? s.across)[i]! / FINE;
     t.over[i] = s.over[i]! / FINE;
+    if (s.close) t.close[i] = s.close[i]! / FINE;
     t.sort[i] = s.sort[i]!;
     if (s.joins) t.joins[i] = s.joins[i]!;
   }
