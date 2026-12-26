@@ -1,6 +1,3 @@
-# built by `npm run build`
-public/
-
 # tooling
 node_modules/
 __pycache__/

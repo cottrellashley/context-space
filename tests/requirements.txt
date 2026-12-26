@@ -1,6 +1,0 @@
-# For the browser checks (tests/) and the data builder (tools/make_data.py).
-# These are the versions everything was checked with; newer ones should do.
-playwright>=1.63
-fonttools>=4.67
-# Only for tools/build_fonts.py, which writes WOFF2:
-# brotli

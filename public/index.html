@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theory Space</title>
+<meta name="claude:search" content="An atlas for self-study. The front page is a chart with three axes, drawn like a plate from an old book of natural history: scale across, from a particle to a galaxy; complexity up, from matter to culture; and time back into the page, as a stack of sheets from today down to the Big Bang that can be drawn off one by one or played. Every thing on it opens its field and the plates in it: a hundred and sixteen subjects from set theory to film, each with its modules, the road of subjects that leads to it, and free books and university courses to study it from. Two can be read here already, quantum field theory and the geometry it is written in, as maps of ideas where each idea is a lesson with an interactive simulation, the mathematics, exercises and notes. Set like a physics monograph in Latin Modern on white paper, or as chalk on a dark blackboard. Also called a map of knowledge, an explorable textbook or a concept map.">
+<meta name="description" content="An atlas for self-study: everything there is to study on one chart of scale, complexity and time, a hundred and sixteen subjects in the order they lean on each other, and quantum field theory and geometry to read already.">
+<style>
+/* Theory Space. Two surfaces: paper (a typeset monograph) and blackboard (slate and chalk).
+   Type: Latin Modern throughout, the face of the equations; display, text and small optical cuts.
+   Layout: a left-aligned book page; figures break out to the full width; no cards. */
+:root {
+  color-scheme: light;
+  --surface: paper;
+  --paper: #fdfdfb;
+  --panel: #fdfdfb;
+  --panel-2: #f0f0ea;
+  --ink: #0e0e10;
+  --ink-2: #36383d;
+  --muted: #62656b;
+  --rule: #d7d7d1;
+  --rule-2: #a3a39d;
+  --hi: #ffe45c;
+  --hl-size: 46%;
+  --hl-ink: inherit;
+  --sel: #ffe45c;
+  --sel-ink: #0e0e10;
+  --accent: #2150d0;
+  --accent-ink: #ffffff;
+  --accent-wash: rgba(33, 80, 208, 0.09);
+  --flow: #b45f06;
+  --flow-wash: rgba(180, 95, 6, 0.11);
+  --mark: #b3214a;
+  --good: #177a4c;
+  --bad: #c0302b;
+  --lens: #5b3fc4;
+  --s1: #2a5fd6;
+  --s2: #dd4b1a;
+  --s3: #17875a;
+  --s4: #c18a00;
+  --s5: #c2418f;
+  --s6: #0c8791;
+  --s7: #6a4bd1;
+  --s8: #b5263b;
+  --seq-0: #f5f8fd;
+  --seq-1: #a9c7f6;
+  --seq-2: #4b87e4;
+  --seq-3: #1c4fa6;
+  --seq-4: #0c2a5c;
+  --div-neg: #c43a31;
+  --div-mid: #eeeee8;
+  --div-pos: #2a66c9;
+  --stream: #c6c6bf;
+  --route-ink: #0e0e10;
+  --hl-num: #0e0e10;
+  --ready-op: 0.9;
+  --here-op: 1;
+  --here-ring: #0e0e10;
+  --terr-op: 0.06;
+  --scrim: rgba(253, 253, 251, 0.84);
+  --shadow: 0 14px 44px rgba(14, 14, 16, 0.2);
+  --sx-mat-line: #0e0e10;
+  --sx-mind-line: #3d2796;
+  --sx-math-line: #07565e;
+  --th-matter: #dfe4e8;
+  --th-sea: #d3e3ee;
+  --th-warm: #fbd98f;
+  --th-life: #d2e5bf;
+  --th-mind: #e2dcfa;
+  --th-maths: #c9e7e4;
+  --th-maths-flat: #e3f3f1;
+  --th-ochre: #efc9a4;
+  --th-ochre-line: #8c3b17;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]):not([data-surface="paper"]) {
+    color-scheme: dark;
+    --surface: board;
+    --paper: #1e2725;
+    --panel: #1e2725;
+    --panel-2: #29342f;
+    --ink: #eceade;
+    --ink-2: #cfcfc2;
+    --muted: #9ba39b;
+    --rule: #38443f;
+    --rule-2: #5f6e67;
+    --hi: #f2d864;
+    --hl-size: 2px;
+    --hl-ink: #f2d864;
+    --sel: rgba(242, 216, 100, 0.34);
+    --sel-ink: #ffffff;
+    --accent: #8fc5f2;
+    --accent-ink: #1e2725;
+    --accent-wash: rgba(143, 197, 242, 0.13);
+    --flow: #f0b660;
+    --flow-wash: rgba(240, 182, 96, 0.15);
+    --mark: #f58aa5;
+    --good: #94d6a3;
+    --bad: #f29088;
+    --lens: #bda9f5;
+    --s1: #8fc5f2;
+    --s2: #f2a07a;
+    --s3: #94d6a3;
+    --s4: #f0d264;
+    --s5: #f0a2c8;
+    --s6: #7ed3cf;
+    --s7: #bda9f5;
+    --s8: #f28a8a;
+    --seq-0: #1e2725;
+    --seq-1: #27456b;
+    --seq-2: #3f77c4;
+    --seq-3: #8fc0f2;
+    --seq-4: #e7f1fd;
+    --div-neg: #e87a72;
+    --div-mid: #2b3531;
+    --div-pos: #6aa7ee;
+    --stream: #3d4a45;
+    --route-ink: #f2d864;
+    --hl-num: #f2d864;
+    --ready-op: 0.3;
+    --here-op: 0.34;
+    --here-ring: #f2d864;
+    --terr-op: 0.085;
+    --scrim: rgba(30, 39, 37, 0.86);
+    --shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+    --sx-mat-line: #eceade;
+    --sx-mind-line: #d9cffb;
+    --sx-math-line: #b5ebe7;
+    --th-matter: #33423f;
+    --th-sea: #2a4452;
+    --th-warm: #6b5a2a;
+    --th-life: #35523a;
+    --th-mind: #3f3869;
+    --th-maths: #1f5152;
+    --th-maths-flat: #1b3b3b;
+    --th-ochre: #5a3a26;
+    --th-ochre-line: #e9a878;
+  }
+}
+:root[data-theme="dark"]:not([data-surface="paper"]) {
+  color-scheme: dark;
+  --surface: board;
+  --paper: #1e2725;
+  --panel: #1e2725;
+  --panel-2: #29342f;
+  --ink: #eceade;
+  --ink-2: #cfcfc2;
+  --muted: #9ba39b;
+  --rule: #38443f;
+  --rule-2: #5f6e67;
+  --hi: #f2d864;
+  --hl-size: 2px;
+  --hl-ink: #f2d864;
+  --sel: rgba(242, 216, 100, 0.34);
+  --sel-ink: #ffffff;
+  --accent: #8fc5f2;
+  --accent-ink: #1e2725;
+  --accent-wash: rgba(143, 197, 242, 0.13);
+  --flow: #f0b660;
+  --flow-wash: rgba(240, 182, 96, 0.15);
+  --mark: #f58aa5;
+  --good: #94d6a3;
+  --bad: #f29088;
+  --lens: #bda9f5;
+  --s1: #8fc5f2;
+  --s2: #f2a07a;
+  --s3: #94d6a3;
+  --s4: #f0d264;
+  --s5: #f0a2c8;
+  --s6: #7ed3cf;
+  --s7: #bda9f5;
+  --s8: #f28a8a;
+  --seq-0: #1e2725;
+  --seq-1: #27456b;
+  --seq-2: #3f77c4;
+  --seq-3: #8fc0f2;
+  --seq-4: #e7f1fd;
+  --div-neg: #e87a72;
+  --div-mid: #2b3531;
+  --div-pos: #6aa7ee;
+  --stream: #3d4a45;
+  --route-ink: #f2d864;
+  --hl-num: #f2d864;
+  --ready-op: 0.3;
+  --here-op: 0.34;
+  --here-ring: #f2d864;
+  --terr-op: 0.085;
+  --scrim: rgba(30, 39, 37, 0.86);
+  --shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+  --sx-mat-line: #eceade;
+  --sx-mind-line: #d9cffb;
+  --sx-math-line: #b5ebe7;
+  --th-matter: #33423f;
+  --th-sea: #2a4452;
+  --th-warm: #6b5a2a;
+  --th-life: #35523a;
+  --th-mind: #3f3869;
+  --th-maths: #1f5152;
+  --th-maths-flat: #1b3b3b;
+  --th-ochre: #5a3a26;
+  --th-ochre-line: #e9a878;
+}
+:root[data-surface="board"] {
+  color-scheme: dark;
+  --surface: board;
+  --paper: #1e2725;
+  --panel: #1e2725;
+  --panel-2: #29342f;
+  --ink: #eceade;
+  --ink-2: #cfcfc2;
+  --muted: #9ba39b;
+  --rule: #38443f;
+  --rule-2: #5f6e67;
+  --hi: #f2d864;
+  --hl-size: 2px;
+  --hl-ink: #f2d864;
+  --sel: rgba(242, 216, 100, 0.34);
+  --sel-ink: #ffffff;
+  --accent: #8fc5f2;
+  --accent-ink: #1e2725;
+  --accent-wash: rgba(143, 197, 242, 0.13);
+  --flow: #f0b660;
+  --flow-wash: rgba(240, 182, 96, 0.15);
+  --mark: #f58aa5;
+  --good: #94d6a3;
+  --bad: #f29088;
+  --lens: #bda9f5;
+  --s1: #8fc5f2;
+  --s2: #f2a07a;
+  --s3: #94d6a3;
+  --s4: #f0d264;
+  --s5: #f0a2c8;
+  --s6: #7ed3cf;
+  --s7: #bda9f5;
+  --s8: #f28a8a;
+  --seq-0: #1e2725;
+  --seq-1: #27456b;
+  --seq-2: #3f77c4;
+  --seq-3: #8fc0f2;
+  --seq-4: #e7f1fd;
+  --div-neg: #e87a72;
+  --div-mid: #2b3531;
+  --div-pos: #6aa7ee;
+  --stream: #3d4a45;
+  --route-ink: #f2d864;
+  --hl-num: #f2d864;
+  --ready-op: 0.3;
+  --here-op: 0.34;
+  --here-ring: #f2d864;
+  --terr-op: 0.085;
+  --scrim: rgba(30, 39, 37, 0.86);
+  --shadow: 0 14px 44px rgba(0, 0, 0, 0.5);
+  --sx-mat-line: #eceade;
+  --sx-mind-line: #d9cffb;
+  --sx-math-line: #b5ebe7;
+  --th-matter: #33423f;
+  --th-sea: #2a4452;
+  --th-warm: #6b5a2a;
+  --th-life: #35523a;
+  --th-mind: #3f3869;
+  --th-maths: #1f5152;
+  --th-maths-flat: #1b3b3b;
+  --th-ochre: #5a3a26;
+  --th-ochre-line: #e9a878;
+}
+
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); }
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>try{var s=localStorage.getItem("ts.surface.v1");if(s==="paper"||s==="board")document.documentElement.setAttribute("data-surface",s)}catch(e){}</script>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header class="bar" id="bar">
+  <div class="bar-in">
+    <a class="brand" href="#map" aria-label="Theory Space: the front page"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"></svg><span class="brand-name">Theory Space</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#map" data-nav="map"><span class="nav-map" id="nav-map" aria-hidden="true"></span><span class="nav-t">Map</span></a>
+      <a href="#plates" data-nav="plates">Plates</a>
+      <a href="#library" data-nav="library">Library</a>
+      <a href="#books" data-nav="books">Books</a>
+    </nav>
+    <button class="bar-here" id="here" type="button" title="Show this page on the map"><span class="here-t" id="here-t"></span><span class="here-s" id="here-s"></span></button>
+    <button class="bar-btn" id="find-open" type="button" aria-label="Find an idea" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><span class="bar-btn-t">Find</span><kbd>/</kbd></button>
+    <button class="bar-btn" id="surface" type="button" aria-label="Switch between paper and blackboard"><svg viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+  </div>
+  <div class="bar-progress" aria-hidden="true"><i id="reading"></i></div>
+</header>
+<main id="main" class="page" tabindex="-1"><p class="boot">Opening the atlas…</p></main>
+<footer class="colophon">
+  <p>Theory Space is set in Latin Modern, the typeface of its own equations, on paper or on a blackboard as you prefer.</p>
+  <p>Built from the lecture notes in the Library, Nakahara’s <i>Geometry, Topology and Physics</i> and Schuller’s <i>Geometric Anatomy of Theoretical Physics</i>.</p>
+  <p>Keys: <kbd>/</kbd> find, <kbd>m</kbd> the map, <kbd>[</kbd> <kbd>]</kbd> previous and next idea on your route, <kbd>b</kbd> paper or blackboard.</p>
+  <details class="notices" id="notices"><summary>Type and software notices</summary><pre id="notices-text" tabindex="0"></pre></details>
+</footer>
+<div class="find" id="find" hidden>
+  <div class="find-box" role="dialog" aria-modal="true" aria-label="Find">
+    <div class="find-in"><svg viewBox="0 0 24 24" aria-hidden="true"></svg><input id="q" type="search" placeholder="Find a plate, an idea or a set of notes" aria-label="Find a plate, an idea or a set of notes" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><button class="link-btn" id="find-close" type="button">Close</button></div>
+    <div class="find-res" id="qres" role="listbox" aria-label="Results"></div>
+    <div class="find-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>Esc</kbd> close</span></div>
+  </div>
+</div>
+<script src="katex.min.js"></script>
+<script src="auto-render.min.js"></script>
+<script src="sims.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
