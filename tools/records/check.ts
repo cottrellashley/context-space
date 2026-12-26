@@ -6,6 +6,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { createServer } from 'vite';
 import type { Recipe } from '../../packages/records/src/index.ts';
+import { readPages, siteHas } from './pages.ts';
 
 const ADDED = resolve('packages/records/src/data/added');
 const vite = await createServer({ configFile: false, logLevel: 'error', server: { middlewareMode: true } });
@@ -13,6 +14,10 @@ const { check, shelf } = (await vite.ssrLoadModule(
   '/packages/records/src/index.ts',
 )) as typeof import('../../packages/records/src/index.ts');
 const all = shelf();
+const site = siteHas(
+  new URL('../../', import.meta.url),
+  all.assets.map((e) => e.id),
+);
 
 function read(folder: string): { recipe: Recipe; files: Record<string, string> } {
   const files: Record<string, string> = {};
@@ -35,7 +40,7 @@ function look(name: string, recipe: Recipe, files: Record<string, string>, insid
     assets: all.assets.filter((e) => !own.has(e.id)),
     tags: Object.fromEntries(tags),
   };
-  for (const f of check(recipe, here, { files })) {
+  for (const f of [...check(recipe, here, { files }), ...readPages(files, recipe, site)]) {
     console.log(`${f.is === 'no' ? 'No ' : 'Ask'}  ${name}  ${f.id}  ${f.say}`);
     if (f.is === 'no') wrong++;
   }

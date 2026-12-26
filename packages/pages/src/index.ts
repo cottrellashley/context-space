@@ -1,21 +1,14 @@
 import { clamp } from '@hkp/engine';
 import { el } from './el.ts';
 import { figures } from './figures/index.ts';
-import { read } from './markdown.ts';
 import type { Shown } from './site.ts';
 import { type Asks, link, written } from './text.ts';
 import type { Block, Figure, Page } from './types.ts';
+import { pages } from './written.ts';
 
 export { addressesIn, linksIn, read } from './markdown.ts';
 export type { Block, Figure, Page, Part, Placed, Source, Stage } from './types.ts';
 
-const files = import.meta.glob<string>('./written/*.md', { query: '?raw', import: 'default' });
-const pages = new Map(
-  Object.entries(files).map(([path, get]) => {
-    const id = path.slice(10, -3);
-    return [id, async () => read(id, await get())] as const;
-  }),
-);
 /** The lessons are a large part of the page, so they come when one is asked for. */
 const site = () => import('./site.ts');
 

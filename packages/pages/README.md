@@ -13,7 +13,7 @@ const side = new SidePage(root, {
   go: (id, ago) => {}, // take the reader to a thing, and to a date if there is one
   stand: () => token, // where the reader is
   back: (token) => {}, // and the way back to it
-  read: (id) => page, // a page that is kept elsewhere, such as in a recipe
+  read: (id) => page, // a page that is kept elsewhere
   cross: (idea) => {}, // into the mind
 });
 ```
@@ -31,7 +31,8 @@ lesson or a simulation is opened.
 
 ## Writing one
 
-A page is one Markdown file, here in `src/written` or in a recipe. The form is at the top of `src/markdown.ts`.
+A page is one Markdown file, here in `src/written` or in the `pages` folder of a recipe, which is found by itself. A page
+in a recipe also shows the sources of the assets that point to it. The form is at the top of `src/markdown.ts`.
 
 | Address | What it does |
 | --- | --- |

@@ -69,15 +69,6 @@ describe('checking a new asset', () => {
       'not a tag',
     );
   });
-  it('follows every link in a page', () => {
-    const page = (text: string): string[] =>
-      check({ assets: [{ ...good, page: 'hill' }], sources }, here, {
-        files: { 'recipe.json': '', 'pages/hill.md': text },
-      }).map((f) => f.say);
-    expect(page('---\nname: The hill\n---\nA hill, near [Boston](go:boston@250).')).toEqual([]);
-    expect(page('---\nname: The hill\n---\n[Away](go:nowhere@long)')).toHaveLength(2);
-    expect(page('---\nname: The hill\n---\n<b>A hill</b>')).toHaveLength(1);
-  });
   it('looks at what else is in the folder', () => {
     const files = {
       'recipe.json': '',
@@ -89,7 +80,6 @@ describe('checking a new asset', () => {
     };
     const found = check({ assets: [good], sources }, here, { files }).map((f) => `${f.is} ${f.id}`);
     expect(found).toEqual([
-      'no pages/lost.md',
       'no pages/lost.md',
       'ask sims/spin.ts',
       'no sims/swing.json',
