@@ -65,6 +65,8 @@ export class SidePage<Token = unknown> {
   #marks: { at: number; el: HTMLElement }[] = [];
   #reached = -2;
   #asked = 0;
+  #coming = false;
+  #wish: SideSize | undefined;
   /** How many things are still on their way to the page, and where to be on it when they have come. */
   #waits = 0;
   #seek = 0;
@@ -124,6 +126,9 @@ export class SidePage<Token = unknown> {
     if (this.has(id) || this.#asks.read) void this.#turnTo(id, 'new');
   }
   close(): void {
+    // what is still on its way does not open after this
+    this.#asked++;
+    this.#coming = false;
     if (this.#size === 'shut') return;
     this.#past = [];
     this.#set('shut');
@@ -135,6 +140,8 @@ export class SidePage<Token = unknown> {
     if (this.#past.length > 1) history.back();
   }
   size(size: SideSize): void {
+    // a page that is still on its way opens at the size that was asked for
+    if (this.#coming) this.#wish = size === 'shut' ? undefined : size;
     if (size === 'shut') this.close();
     else if (this.#size !== 'shut') this.#set(size);
   }
@@ -194,9 +201,13 @@ export class SidePage<Token = unknown> {
     const asked = ++this.#asked;
     const same = this.#here === id && this.#size !== 'shut';
     // everything that the page needs is fetched before the old one goes
+    this.#coming = !same;
+    this.#wish = undefined;
     const make = same ? undefined : await this.#make(id).catch(() => undefined);
     // another was asked for while this one was on its way
-    if ((!same && !make) || asked !== this.#asked) return;
+    if (asked !== this.#asked) return;
+    this.#coming = false;
+    if (!same && !make) return;
     const large = LARGE.test(id);
     if (how !== 'back') {
       this.#leave();
@@ -204,6 +215,7 @@ export class SidePage<Token = unknown> {
       this.#address(id, how === 'new' ? 'new' : 'same');
     }
     const now = this.#past.at(-1)!;
+    now.size = this.#wish ?? now.size;
     this.#back.hidden = this.#past.length < 2;
     if (make) {
       this.#clear();

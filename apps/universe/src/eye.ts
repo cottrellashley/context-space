@@ -101,7 +101,8 @@ export class Eye {
     return this.trip ? 0 : Math.abs(Math.log(this.want / this.high));
   }
 
-  static readonly FAR = 1.3e27;
+  /** Far enough out for the whole universe to be one thing on the page, with room round it. */
+  static readonly FAR = 4e27;
 
   /** How far round a turn of the hand by one pixel goes, so that the ground stays under the finger. */
   #grip(focal: number): number {

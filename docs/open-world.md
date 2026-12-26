@@ -94,10 +94,9 @@ Moon, the drifting lands and the nations, in about eight and a half minutes, wit
 meeting itself, and how the clouds of burst stars are drawn. What the reader chose is kept in proportion to it, and **time
 waits while the eye is still catching up**, so that nothing is over before it can be seen.
 
-**A star is a row of data** (`stars.ts`): when it was born, its width and heat at the corners of its life, its stages with the
-seconds they deserve, and how it ends. The four are real stars on the same clock as everything else, so the future is a date
-like any other. The date of Betelgeuse's end is a guess and says so. The ways between published corners are smooth lines, not a
-simulation. The Sun follows Schröder and Smith (2008), Betelgeuse Joyce and others (2020).
+**A star is a row of data.** Its birth, widths, heats, cloud and stages, with their sources, come from `packages/chosen`.
+`stars.ts` adds only how it is shown: how it ends, and where time has to slow so that a change can be seen. The four are real
+stars on the same clock as everything else, so the future is a date like any other. The date of Betelgeuse's end is a guess and says so.
 
 **An explosion** can not be approached by the same rule as an age: it lasts a moment, so its stretch says how quickly time may
 come in to it.

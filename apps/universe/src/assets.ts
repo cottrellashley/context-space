@@ -63,7 +63,8 @@ const scenery = (name: string, rank: number): Label => ({ id: name, name, rank, 
 
 /** Everything in space that has a name, and where in the universe it is found. */
 export const labels: readonly Label[] = [
-  chosen('galaxy', 9, { high: [8e22, FAR] }),
+  // not from outside everything, where it would be one grain among them all
+  chosen('galaxy', 9, { high: [8e22, 7e26] }),
   chosen('black-hole', 9, { high: [3e19, 1e23] }, { with: ['black-hole'], high: [6e13, 1e23] }),
   chosen('sun', 9, { with: HOME, high: [0, 3e22] }, { high: [3e19, 3e22], when: [4.568e9, -FAR] }),
   chosen('supergiant', 7, {
