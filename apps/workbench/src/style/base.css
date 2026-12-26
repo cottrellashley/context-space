@@ -1,0 +1,120 @@
+/* What holds for the whole workbench: the type, the ground, and what can be touched. The colours are in packages/look. */
+:root {
+  --f-body: "TS Roman", "Latin Modern Roman", "CMU Serif", Georgia, serif;
+  --f-ui: "TS Small", "TS Roman", "Latin Modern Roman", Georgia, serif;
+  --f-display: "TS Display", "TS Roman", "Latin Modern Roman", Georgia, serif;
+  --f-caps: "TS Caps", "TS Small", Georgia, serif;
+  --f-mono: "TS Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --t-xs: 0.8125rem; /* 13px: names under small drawings, and dates on the line of time */
+  --t-sm: 0.9375rem; /* 15px: whatever is meant to be read and is not the text itself */
+  --t-body: 1.0625rem; /* 17px */
+  --t-lede: 1.1875rem;
+  --t-h1: 3rem;
+
+  --gut: max(20px, env(safe-area-inset-left, 0px));
+  --gut-r: max(20px, env(safe-area-inset-right, 0px));
+  --foot: calc(80px + max(6px, env(safe-area-inset-bottom, 0px)));
+}
+@media (min-width: 720px) {
+  :root {
+    --t-lede: 1.3125rem;
+    --t-h1: 3.75rem;
+    --gut: max(32px, env(safe-area-inset-left, 0px));
+    --gut-r: max(32px, env(safe-area-inset-right, 0px));
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scrollbar-gutter: stable;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 var(--t-body) / 1.45 var(--f-body);
+  font-kerning: normal;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+  font-weight: 400;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+}
+button {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+[hidden] {
+  display: none !important;
+}
+::selection {
+  background: var(--sel);
+  color: var(--sel-ink);
+}
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* The reader's mark: a pass of highlighter on paper, a line of yellow chalk on slate. */
+.mark,
+[aria-pressed="true"] {
+  background: linear-gradient(to top, var(--hi) 0, var(--hi) var(--hl-size), transparent var(--hl-size)) no-repeat;
+  color: var(--hl-ink);
+}
+
+/* A small drawing that does something. It has 44 pixels round it, however small it looks. */
+.glyph {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: none;
+  touch-action: manipulation;
+}
+.glyph svg {
+  width: 24px;
+  height: 24px;
+  overflow: visible;
+}
+svg .line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+svg .solid {
+  fill: var(--ink);
+}
+
+/* Read out and not shown. */
+.voice {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

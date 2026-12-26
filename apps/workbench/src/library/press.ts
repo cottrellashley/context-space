@@ -1,0 +1,166 @@
+import { type Clock, type Inks, type Now, onArrival, readInks } from '@hkp/engine';
+import type { Figure } from './figure.ts';
+
+/** How long the drawing of figures may take in one picture, in milliseconds. What is left over comes in the next. */
+const BUDGET = 7;
+
+/**
+ * Many small living drawings on one page, with one clock. Only those near the screen are drawn, and of those only the ones
+ * that would look different, so a page of sixty costs about as much as the handful that are moving.
+ */
+export class Press {
+  readonly clock: Clock;
+  readonly #near = new Set<Figure>();
+  readonly #waited = new Map<Figure, number>();
+  readonly #onTurn: (now: Now) => void;
+  readonly #quiet = matchMedia('(prefers-reduced-motion: reduce)');
+  readonly #sight: IntersectionObserver;
+  readonly #of = new Map<Element, Figure>();
+  readonly #ends: (() => void)[] = [];
+  #inks: Inks;
+  #seconds = 0;
+  #frame = 0;
+  #last = 0;
+  #running = false;
+  #touched = false;
+  /** How long the drawing took in each of the last pictures, in milliseconds. */
+  readonly spent: number[] = [];
+
+  constructor(clock: Clock, figures: readonly Figure[], onTurn: (now: Now) => void) {
+    this.clock = clock;
+    this.#onTurn = onTurn;
+    this.#inks = readInks(document.documentElement);
+    this.#sight = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const figure = this.#of.get(target)!;
+          if (isIntersecting) this.#near.add(figure);
+          else {
+            this.#near.delete(figure);
+            figure.rest();
+          }
+        }
+        this.wake();
+      },
+      // a little more than the screen, so that nothing is seen to be drawn as the page is scrolled
+      { rootMargin: '40% 0px' },
+    );
+    const spoil = (): void => {
+      for (const figure of figures) figure.spoil();
+      this.wake();
+    };
+    const recolour = (): void => {
+      this.#inks = readInks(document.documentElement);
+      spoil();
+    };
+    const root = new MutationObserver(recolour);
+    root.observe(document.documentElement, { attributes: true, attributeFilter: ['data-surface'] });
+    const scheme = matchMedia('(prefers-color-scheme: dark)');
+    scheme.addEventListener('change', recolour);
+    this.#quiet.addEventListener('change', spoil);
+    document.fonts.addEventListener('loadingdone', spoil);
+    this.#ends.push(
+      () => root.disconnect(),
+      () => scheme.removeEventListener('change', recolour),
+      () => this.#quiet.removeEventListener('change', spoil),
+      () => document.fonts.removeEventListener('loadingdone', spoil),
+      onArrival(() => {
+        for (const figure of figures) figure.heed();
+        this.wake();
+      }),
+    );
+  }
+
+  /** The reader has asked for less motion. */
+  get still(): boolean {
+    return this.#quiet.matches;
+  }
+
+  get now(): Now {
+    const { ago, span, pace } = this.clock;
+    return { ago, span, pace, seconds: this.#seconds };
+  }
+
+  /** Begin to watch for a figure coming near the screen. */
+  watch(element: Element, figure: Figure): void {
+    this.#of.set(element, figure);
+    this.#sight.observe(element);
+  }
+
+  /** The reader has a hand on time, so there is another picture coming. */
+  set touched(is: boolean) {
+    this.#touched = is;
+    this.wake();
+  }
+
+  run(): void {
+    this.#running = true;
+    this.wake();
+  }
+
+  /** Nothing is drawn while another page is in front. */
+  halt(): void {
+    this.#running = false;
+    cancelAnimationFrame(this.#frame);
+    this.#frame = 0;
+    this.#last = 0;
+  }
+
+  wake(): void {
+    if (this.#running && !this.#frame) this.#frame = requestAnimationFrame((time) => this.#turn(time));
+  }
+
+  /** Bring everything that is near the screen up to date at once, however long it takes. */
+  proof(): void {
+    this.#print(Number.POSITIVE_INFINITY);
+    this.#onTurn(this.now);
+  }
+
+  end(): void {
+    this.halt();
+    this.#sight.disconnect();
+    for (const end of this.#ends) end();
+  }
+
+  #turn(time: number): void {
+    this.#frame = 0;
+    // after a wait the seconds go on from where they were, and do not catch up
+    const dt = this.#last ? Math.min((time - this.#last) / 1000, 0.1) : 0;
+    this.#last = time;
+    this.clock.tick(dt);
+    if (!this.still) this.#seconds += dt;
+    const { now, still } = this;
+    for (const figure of this.#near) figure.tick(dt, now, still);
+    const behind = this.#print(BUDGET);
+    this.#onTurn(now);
+    const alive = !still && [...this.#near].some((figure) => figure.moves());
+    if (behind || alive || this.#touched || this.clock.moving) this.wake();
+    else this.#last = 0;
+  }
+
+  /** Draw what has to be drawn, those that have waited longest first. Says whether any had to be left for later. */
+  #print(budget: number): boolean {
+    const { now, still } = this;
+    const began = performance.now();
+    const due = [];
+    for (const figure of this.#near) {
+      const bodies = figure.look(now, still);
+      if (bodies) due.push({ figure, bodies, waited: this.#waited.get(figure) ?? 0 });
+    }
+    due.sort((a, b) => b.waited - a.waited);
+    const dpr = Math.min(devicePixelRatio || 1, 3);
+    let left = 0;
+    for (const { figure, bodies, waited } of due) {
+      if (performance.now() - began > budget) {
+        this.#waited.set(figure, waited + 1);
+        left++;
+        continue;
+      }
+      figure.print(bodies, now, this.#inks, dpr, still);
+      this.#waited.delete(figure);
+    }
+    this.spent.push(performance.now() - began);
+    if (this.spent.length > 240) this.spent.shift();
+    return left > 0;
+  }
+}
