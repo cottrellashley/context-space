@@ -1,0 +1,236 @@
+import { clamp } from '../math/scalar.ts';
+import type { Frame, Placement } from '../space/placement.ts';
+import type { Inks, Line, Tone } from './inks.ts';
+import type { Hatching, Lettering, Pen, Stroke, Trace } from './pen.ts';
+
+type Context = CanvasRenderingContext2D | OffscreenCanvasRenderingContext2D;
+
+/** The weight of a contour, in pixels, on a thing this tall: finer when it is small, and never so fine it goes grey. */
+export const contour = (px: number): number => clamp(0.42 + px / 72, 0.8, 1.6);
+
+/** Lines of tone closer than this run together into grey. In pixels. */
+const CLOSEST = 1.7;
+
+/** A pen for a canvas. One is made for each canvas, and it is moved from drawing to drawing with `begin`. */
+export class CanvasPen implements Pen {
+  readonly #to: Context;
+  readonly #dpr: number;
+  inks: Inks;
+  px = 1;
+  #line = 1;
+
+  constructor(context: Context, inks: Inks, dpr = 1) {
+    this.#to = context;
+    this.inks = inks;
+    this.#dpr = dpr;
+  }
+
+  /** The canvas underneath, for a drawing that needs what the pen does not have. Such a drawing cannot change pens. */
+  get canvas(): Context {
+    return this.#to;
+  }
+
+  /** Put the pen where a thing is, with the thing's own units, and draw it. */
+  begin(frame: Frame, draw: () => void, strength = 1): void {
+    const c = this.#to;
+    const cos = Math.cos(frame.turn) * frame.px * this.#dpr;
+    const sin = Math.sin(frame.turn) * frame.px * this.#dpr;
+    c.save();
+    c.setTransform(cos, sin, -sin, cos, frame.x * this.#dpr, frame.y * this.#dpr);
+    c.globalAlpha = strength;
+    c.lineCap = 'round';
+    c.lineJoin = 'round';
+    this.px = frame.px;
+    this.#line = contour(frame.px);
+    draw();
+    c.restore();
+  }
+
+  ink(trace: Trace, stroke: Stroke = {}): void {
+    const c = this.#to;
+    const strength = stroke.strength ?? 1;
+    if (strength <= 0) return;
+    const width = ((stroke.weight ?? 1) * this.#line) / this.px;
+    c.beginPath();
+    trace(c);
+    c.lineWidth = width;
+    c.strokeStyle = this.#colour(stroke.ink ?? 'ink');
+    const plain = strength === 1 && !stroke.dash && stroke.ends !== 'flat';
+    if (plain) {
+      c.stroke();
+      return;
+    }
+    c.save();
+    c.globalAlpha *= strength;
+    if (stroke.ends === 'flat') c.lineCap = 'butt';
+    if (stroke.dash) {
+      c.setLineDash(stroke.dash.map((d) => d * width));
+      c.lineDashOffset = (stroke.dashFrom ?? 0) * width;
+    }
+    c.stroke();
+    c.restore();
+  }
+
+  wash(
+    trace: Trace,
+    tone: Tone | (string & {}),
+    how: { readonly shift?: number; readonly strength?: number } = {},
+  ): void {
+    const c = this.#to;
+    const strength = how.strength ?? 1;
+    if (strength <= 0) return;
+    const shift = how.shift ?? 0.035;
+    c.save();
+    c.globalAlpha *= strength;
+    c.fillStyle = this.inks.tone[tone as Tone] ?? tone;
+    if (shift !== 0) {
+      c.beginPath();
+      trace(c);
+      c.clip();
+      c.translate(shift, shift * 0.85);
+    }
+    c.beginPath();
+    trace(c);
+    c.fill();
+    c.restore();
+  }
+
+  fill(trace: Trace, ink: Line | (string & {}) = 'ink', strength = 1): void {
+    const c = this.#to;
+    if (strength <= 0) return;
+    const before = c.globalAlpha;
+    c.globalAlpha = before * strength;
+    c.fillStyle = this.#colour(ink);
+    c.beginPath();
+    trace(c);
+    c.fill();
+    c.globalAlpha = before;
+  }
+
+  clear(trace: Trace): void {
+    const c = this.#to;
+    c.fillStyle = this.inks.paper;
+    c.beginPath();
+    trace(c);
+    c.fill();
+  }
+
+  hatch(within: Trace, lines: Hatching): void {
+    const c = this.#to;
+    const strength = lines.strength ?? 1;
+    if (strength <= 0) return;
+    const gap = Math.max(lines.gap, CLOSEST / this.px);
+    c.save();
+    c.beginPath();
+    within(c);
+    c.clip();
+    c.rotate(lines.angle);
+    c.beginPath();
+    // far enough to cover anything a drawing can reach, and always through 0 so that the lines stay where they are
+    const reach = 1.5;
+    const n = Math.ceil(reach / gap);
+    for (let i = -n; i <= n; i++) {
+      c.moveTo(-reach, i * gap);
+      c.lineTo(reach, i * gap);
+    }
+    c.lineWidth = ((lines.weight ?? 0.5) * this.#line) / this.px;
+    c.strokeStyle = this.#colour(lines.ink ?? 'ink');
+    c.globalAlpha *= strength;
+    c.stroke();
+    c.restore();
+  }
+
+  dots(points: ArrayLike<number>, radius: number, ink: Line | (string & {}) = 'ink', strength = 1): void {
+    const c = this.#to;
+    if (strength <= 0) return;
+    const before = c.globalAlpha;
+    c.globalAlpha = before * strength;
+    c.fillStyle = this.#colour(ink);
+    if (radius * this.px < 0.75) {
+      // a dot this small is a square to the eye, and a square is much quicker
+      const side = radius * 1.8;
+      for (let i = 0; i + 1 < points.length; i += 2) {
+        c.fillRect(points[i]! - side / 2, points[i + 1]! - side / 2, side, side);
+      }
+    } else {
+      c.beginPath();
+      for (let i = 0; i + 1 < points.length; i += 2) {
+        c.moveTo(points[i]! + radius, points[i + 1]!);
+        c.arc(points[i]!, points[i + 1]!, radius, 0, Math.PI * 2);
+      }
+      c.fill();
+    }
+    c.globalAlpha = before;
+  }
+
+  letters(text: string, x: number, y: number, how: Lettering): void {
+    const c = this.#to;
+    const strength = how.strength ?? 1;
+    if (strength <= 0) return;
+    const face = how.face ?? 'ui';
+    // type is set at its size on the screen, because browsers round very small sizes
+    const size = how.size * this.px;
+    c.save();
+    c.translate(x, y);
+    c.scale(1 / this.px, 1 / this.px);
+    c.globalAlpha *= strength;
+    c.font = `${face === 'italic' ? 'italic ' : ''}${size}px ${this.inks.face[face === 'italic' ? 'ui' : face]}`;
+    c.textAlign = how.align ?? 'center';
+    c.textBaseline = 'middle';
+    c.fillStyle = this.#colour(how.ink ?? 'ink');
+    c.fillText(text, 0, 0);
+    c.restore();
+  }
+
+  within(trace: Trace, draw: () => void, side: 'inside' | 'outside' = 'inside'): void {
+    const c = this.#to;
+    c.save();
+    c.beginPath();
+    trace(c);
+    if (side === 'outside') {
+      const far = 8;
+      c.rect(-far, -far, 2 * far, 2 * far);
+      c.clip('evenodd');
+    } else c.clip();
+    draw();
+    c.restore();
+  }
+
+  at(place: Placement, draw: () => void): void {
+    const c = this.#to;
+    const px = this.px;
+    const line = this.#line;
+    c.save();
+    c.translate(place.x, place.y);
+    if (place.turn) c.rotate(place.turn);
+    c.scale(place.size, place.size);
+    this.px = px * place.size;
+    // a detail keeps the weight of the drawing it belongs to
+    draw();
+    this.px = px;
+    this.#line = line;
+    c.restore();
+  }
+
+  stretch(x: number, y: number, draw: () => void): void {
+    const c = this.#to;
+    c.save();
+    // nothing can be drawn on a plane seen exactly from its edge
+    c.scale(Math.abs(x) < 1e-4 ? 1e-4 : x, Math.abs(y) < 1e-4 ? 1e-4 : y);
+    draw();
+    c.restore();
+  }
+
+  faint(strength: number, draw: () => void): void {
+    if (strength <= 0) return;
+    const c = this.#to;
+    const before = c.globalAlpha;
+    c.globalAlpha = before * strength;
+    draw();
+    c.globalAlpha = before;
+  }
+
+  #colour(ink: string): string {
+    return this.inks.line[ink as Line] ?? ink;
+  }
+}
