@@ -434,7 +434,7 @@ export class Universe {
       if (asset) put(asset, f.strength, { at: f.at, ...(f.size && { size: f.size }) });
     }
     for (const l of this.#loose) {
-      const k = this.#worthy(l.asset, view);
+      const k = this.#away(l) ? 0 : this.#worthy(l.asset, view);
       if (k <= 0) continue;
       if (l.holders) {
         // whoever holds it is asked whatever the lens, or a lens for ideas would show none
@@ -470,6 +470,10 @@ export class Universe {
     if (a.id !== object && !this.#within(object).includes(a.on ?? '')) return 0;
     return byTime(v.year, a.from, a.to, v.stretch);
   }
+  /** What is on the ground of something else is not seen from here, even if that holds this, as the Earth holds the Moon. */
+  #away(l: Loose): boolean {
+    return !!l.where && l.asset.on !== this.#state.object;
+  }
   #near(place: LonLat): number {
     const { at, object } = this.#state;
     const far = Math.hypot(x(...place) - x(...at), y(...place) - y(...at), z(place[1]) - z(at[1]));
@@ -492,7 +496,7 @@ export class Universe {
     const onGround = this.finder(this.#state.object).strength(id, v);
     if (onGround) return onGround;
     const l = this.#loose.find((o) => o.asset.id === id);
-    if (!l || l.holders) return 0;
+    if (!l || l.holders || this.#away(l)) return 0;
     const place = l.where?.(v.year);
     return (
       this.#worthy(l.asset, v, false) * this.#here(l.asset, v) * (place ? this.#near(place) : l.where ? 0 : 1)

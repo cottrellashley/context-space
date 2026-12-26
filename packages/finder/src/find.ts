@@ -64,8 +64,11 @@ const SMALL = 8;
 const WAITS = 20;
 /** The years in a second at which there is time to see something, as a part of the longest stretch that it is worth showing in. */
 const SLOWLY = 0.013;
-/** Whoever goes further than across the view is out of it again, so no way counts for more changes than this. */
-const FURTHEST = 6;
+/**
+ * What it counts for that somebody goes a quarter of the way across the view. It is little, because the clock should not go
+ * by hours for one man on a horse. A reader who goes along with somebody has a clock of their own.
+ */
+const WAY = 0.15;
 
 /** A little of its own for each mark, so that of many that matter the same there is always a first. */
 const luck = (leaf: Leaf, i: number): number =>
@@ -423,7 +426,7 @@ function floorOf(seen: readonly { much: number; part: number }[], room: number, 
 /** How much of a change something is: a small part of one if it only just matters in this view, and a whole one if it is great. */
 const weigh = (over: number): number => upTo(over, 0) * Math.min(1, 2 ** over / SMALL);
 
-/** Going as far as `far` is a change of its own. */
+/** Going as far as `far` is a small change of its own. */
 function count(
   t: Table,
   far: number,
@@ -453,7 +456,8 @@ function count(
     }
     if (moves(t, i)) {
       const [ax, ay, az, bx, by, bz] = ends(t, i);
-      const way = Math.min(FURTHEST, Math.hypot(ax - bx, ay - by, az - bz) / far);
+      // whoever goes further than across the view is out of it again
+      const way = WAY * Math.min(6, Math.hypot(ax - bx, ay - by, az - bz) / far);
       parts.push(from, Math.max(to, from + 1e-4), much * way);
     }
   }

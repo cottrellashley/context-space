@@ -57,7 +57,7 @@ function mark(asset: Asset, at: LonLat, view: View, dark: number, size = 0): Str
 }
 
 function show(view: View): Shown {
-  const { object, picked, track } = universe.state;
+  const { picked, track } = universe.state;
   const names: Name[] = [];
   const strokes: Stroke[] = [];
   const taken = new Map<string, number>();
@@ -103,9 +103,7 @@ function show(view: View): Shown {
   let here: Seen | undefined;
   for (const s of universe.seen) {
     if (s.id === picked) here = s;
-    // what lives on the Earth is not drawn on the Moon, though the Moon is part of the Earth's surroundings
-    const ours = s.asset.on === undefined || s.asset.on === object;
-    if (s.at && ours && !met.has(s.id) && !looks[s.asset.type]?.drawn) put(s.asset, s.at, s, false);
+    if (s.at && !met.has(s.id) && !looks[s.asset.type]?.drawn) put(s.asset, s.at, s, false);
   }
   return { names, strokes, ...(here && { heading: { name: here.asset.name, say: say(here) } }) };
 }

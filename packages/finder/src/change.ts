@@ -12,7 +12,7 @@ function last(dates: Float64Array, at: number): number {
 /** So many seconds of watching are enough for all that is known of a view, however much that is. */
 const WATCH = 200;
 /** What goes by in so many seconds is what a picture is about. An event is in sight for a good part of it. */
-const BREATH = 2.5;
+export const BREATH = 2.5;
 /**
  * How sharply time comes in to a change and leaves it again: the part of the way that is left, or that has been gone, which
  * goes by in a second. In to what it waits for it comes faster, and away from that more slowly, because it is what has just
@@ -28,6 +28,11 @@ const LEAVE = 1.5;
  *
  * 1 is as much change as a person can take in within a second. That is one great event, or several small ones.
  */
+/** How fast time goes by at each date of a view, and the dates between which that is known to be even. */
+export interface Clock {
+  readonly speed: (year: number) => number;
+  readonly dates: readonly number[];
+}
 export class Change {
   /** The dates at which something begins or is over, in order. */
   readonly #dates: Float64Array;
@@ -116,7 +121,12 @@ export class Change {
    * closer together where more happens, and read off between them. That is right to within a tenth, and it cannot jump
    * either.
    */
-  clock(): { readonly speed: (year: number) => number; readonly dates: readonly number[] } {
+  clock(): Clock {
+    this.#clock ??= this.#wind();
+    return this.#clock;
+  }
+  #clock: Clock | undefined;
+  #wind(): Clock {
     if (!this.total) return { speed: (year) => this.#wait(year), dates: [...this.#waits] };
     const [first, end] = [this.#dates[0]!, this.#dates.at(-1)!];
     const years = [first];
