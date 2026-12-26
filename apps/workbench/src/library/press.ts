@@ -3,6 +3,8 @@ import type { Figure } from './figure.ts';
 
 /** How long the drawing of figures may take in one picture, in milliseconds. What is left over comes in the next. */
 const BUDGET = 7;
+/** While nothing changes but the drawings themselves there is a picture every so many seconds, and no oftener. */
+const REST = 1 / 30;
 
 /**
  * Many small living drawings on one page, with one clock. Only those near the screen are drawn, and of those only the ones
@@ -23,6 +25,9 @@ export class Press {
   #last = 0;
   #running = false;
   #touched = false;
+  /** Something has changed besides the seconds. */
+  #called = true;
+  #ago = -1;
   /** How long the drawing took in each of the last pictures, in milliseconds. */
   readonly spent: number[] = [];
 
@@ -106,13 +111,15 @@ export class Press {
     this.#last = 0;
   }
 
+  /** Something has changed. */
   wake(): void {
-    if (this.#running && !this.#frame) this.#frame = requestAnimationFrame((time) => this.#turn(time));
+    this.#called = true;
+    this.#ask();
   }
 
   /** Bring everything that is near the screen up to date at once, however long it takes. */
   proof(): void {
-    this.#print(Number.POSITIVE_INFINITY);
+    this.#print(Number.POSITIVE_INFINITY, new Set());
     this.#onTurn(this.now);
   }
 
@@ -122,30 +129,46 @@ export class Press {
     for (const end of this.#ends) end();
   }
 
+  #ask(): void {
+    if (this.#running && !this.#frame) this.#frame = requestAnimationFrame((time) => this.#turn(time));
+  }
+
   #turn(time: number): void {
     this.#frame = 0;
     // after a wait the seconds go on from where they were, and do not catch up
     const dt = this.#last ? Math.min((time - this.#last) / 1000, 0.1) : 0;
+    if (!this.#called && !this.#touched && !this.clock.moving && this.#last && dt < REST - 0.004) {
+      this.#ask();
+      return;
+    }
     this.#last = time;
+    this.#called = false;
     this.clock.tick(dt);
     if (!this.still) this.#seconds += dt;
     const { now, still } = this;
-    for (const figure of this.#near) figure.tick(dt, now, still);
-    const behind = this.#print(BUDGET);
+    const carried = new Set([...this.#near].filter((figure) => figure.tick(dt, now, still)));
+    const behind = this.#print(BUDGET, carried);
     this.#onTurn(now);
-    const alive = !still && [...this.#near].some((figure) => figure.moves());
-    if (behind || alive || this.#touched || this.clock.moving) this.wake();
+    const alive = carried.size > 0 || (!still && [...this.#near].some((figure) => figure.moves));
+    if (behind) this.wake();
+    else if (alive || this.#touched || this.clock.moving) this.#ask();
     else this.#last = 0;
   }
 
-  /** Draw what has to be drawn, those that have waited longest first. Says whether any had to be left for later. */
-  #print(budget: number): boolean {
+  /**
+   * Draw what has to be drawn, those that have waited longest first. Says whether any had to be left for later. `carried` are
+   * those in which something has moved by itself.
+   */
+  #print(budget: number, carried: ReadonlySet<Figure>): boolean {
     const { now, still } = this;
     const began = performance.now();
+    const moved = now.ago !== this.#ago;
+    this.#ago = now.ago;
     const due = [];
     for (const figure of this.#near) {
-      const bodies = figure.look(now, still);
-      if (bodies) due.push({ figure, bodies, waited: this.#waited.get(figure) ?? 0 });
+      const waited = this.#waited.get(figure) ?? 0;
+      const bodies = figure.look(now, still, moved || waited > 0 || carried.has(figure));
+      if (bodies) due.push({ figure, bodies, waited });
     }
     due.sort((a, b) => b.waited - a.waited);
     const dpr = Math.min(devicePixelRatio || 1, 3);
@@ -156,7 +179,7 @@ export class Press {
         left++;
         continue;
       }
-      figure.print(bodies, now, this.#inks, dpr, still);
+      figure.print(bodies, now, this.#inks, dpr);
       this.#waited.delete(figure);
     }
     this.spent.push(performance.now() - began);

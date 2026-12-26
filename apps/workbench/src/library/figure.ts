@@ -5,15 +5,25 @@ import {
   type Inks,
   type Library,
   type Now,
+  presenceOf,
   rateOf,
   type Value,
   World,
 } from '@hkp/engine';
 
-/** Room round a drawing, in its own units, because a thing that is coming about may fall in or sail in from outside. */
+/** Room round a drawing while it comes or goes, in its own units, because it may fall in or sail in from outside. */
 const ROOM = { side: 0.34, top: 0.5, foot: 0.1 };
-/** And for the width of a line, in pixels. */
+const NONE = { side: 0, top: 0, foot: 0 };
+/** And always for the width of a line, in pixels. */
 const EDGE = 4;
+
+/** How large a canvas is, and where the middle of the drawing is on it. In CSS pixels. */
+interface Sheet {
+  readonly x: number;
+  readonly y: number;
+  readonly width: number;
+  readonly height: number;
+}
 
 /** What a drawing looked at while it was made. If only something else has changed since, it would be the same again. */
 interface Looked {
@@ -32,7 +42,11 @@ export class Figure {
   readonly #looked: Looked = { time: false, data: false };
   #pen: CanvasPen | undefined;
   #px = 0;
+  /** Where the middle of the drawing goes, within the element that the canvas is in. */
+  #at = { x: 0, y: 0 };
   #made: readonly Body[] = [];
+  /** How many pictures a second it asks for by itself, and which of them was made last. */
+  #rate = 0;
   #beat = -1;
   #stale = true;
   /** Its drawing has been sent for and is not here yet. */
@@ -55,27 +69,26 @@ export class Figure {
     return this.#px;
   }
 
-  set px(px: number) {
-    if (px === this.#px) return;
+  /** Put it on the page: how tall it is to be, and where its middle goes within the element that it is in. */
+  put(px: number, x: number, y: number): void {
+    if (px === this.#px && x === this.#at.x && y === this.#at.y) return;
     this.#px = px;
+    this.#at = { x, y };
     this.#stale = true;
   }
 
-  /** Where the middle of the drawing is on its canvas, in CSS pixels, and how large the canvas is. */
-  get sheet(): { x: number; y: number; width: number; height: number } {
-    const [left, right, top, bottom] = this.world.root.facts.bounds ?? [-0.5, 0.5, -0.5, 0.5];
+  /** What it is to be drawn on. While all of the thing is there its bounds are enough, and less has to be shown. */
+  #sheet({ ago, pace }: Now): Sheet {
+    const { bounds, place } = this.world.root.facts;
+    const [left, right, top, bottom] = bounds ?? [-0.5, 0.5, -0.5, 0.5];
     const px = this.#px;
+    const room = presenceOf(place.life, ago, pace) < 1 ? ROOM : NONE;
     return {
-      x: Math.ceil((ROOM.side - left) * px) + EDGE,
-      y: Math.ceil((ROOM.top - top) * px) + EDGE,
-      width: Math.ceil((right - left + 2 * ROOM.side) * px) + 2 * EDGE,
-      height: Math.ceil((bottom - top + ROOM.top + ROOM.foot) * px) + 2 * EDGE,
+      x: Math.ceil((room.side - left) * px) + EDGE,
+      y: Math.ceil((room.top - top) * px) + EDGE,
+      width: Math.ceil((right - left + 2 * room.side) * px) + 2 * EDGE,
+      height: Math.ceil((bottom - top + room.top + room.foot) * px) + 2 * EDGE,
     };
-  }
-
-  /** How much of it there was when it was last drawn. */
-  get presence(): number {
-    return this.#made[0]?.view.presence ?? 0;
   }
 
   /** The surface is another one, or the type has come. */
@@ -91,39 +104,49 @@ export class Figure {
   /** Its canvas is given back while it is far off the screen, because a phone has only so much room for them. */
   rest(): void {
     if (this.canvas.width === 0) return;
-    this.canvas.width = 0;
-    this.canvas.height = 0;
-    this.#pen = undefined;
+    this.#empty();
     this.#stale = true;
   }
 
-  /** Whether it moves by itself at this moment. */
-  moves(): boolean {
-    return this.#made.some((body) => rateOf(body.form, body.frame.px) > 0);
+  /** Whether it moves by itself, as it was last drawn. */
+  get moves(): boolean {
+    return this.#rate > 0;
   }
 
-  /** Let what it does by itself go on, as a pendulum does. */
-  tick(seconds: number, now: Now, still: boolean): void {
-    this.world.tick(seconds, now, still);
+  /** Let what it does by itself go on, as a pendulum does. Says whether anything has moved. */
+  tick(seconds: number, now: Now, still: boolean): boolean {
+    return this.world.tick(seconds, now, still);
   }
 
-  /** What is to be seen of it now, or nothing if it would look as it does already. */
-  look(now: Now, still: boolean): readonly Body[] | undefined {
+  /**
+   * What is to be seen of it now, or nothing if it would look as it does already. `moved` says that more has changed since
+   * it was last asked than the seconds. Without that there is nothing to work out until its next beat.
+   */
+  look(now: Now, still: boolean, moved: boolean): readonly Body[] | undefined {
     // until the page has been set it has no size
     if (this.#px === 0) return undefined;
-    const { x, y, width, height } = this.sheet;
-    const frame = { x, y, px: this.#px, turn: 0 };
-    const bodies = this.world.survey(this.world.root, frame, { width, height }, now);
-    if (this.#stale) return bodies;
-    const rate = still ? 0 : Math.max(0, ...bodies.map((body) => rateOf(body.form, body.frame.px)));
-    if (Math.floor(now.seconds * rate + this.#offset) !== this.#beat && rate > 0) return bodies;
+    const beaten = !still && this.#rate > 0 && this.#beatAt(now) !== this.#beat;
+    if (!this.#stale && !moved && !beaten) return undefined;
+    const sheet = this.#sheet(now);
+    const frame = { x: sheet.x, y: sheet.y, px: this.#px, turn: 0 };
+    const bodies = this.world.survey(this.world.root, frame, sheet, now);
+    if (this.#stale || beaten) return bodies;
     const same =
       bodies.length === this.#made.length && bodies.every((body, i) => this.#same(body, this.#made[i]!));
     return same ? undefined : bodies;
   }
 
-  print(bodies: readonly Body[], now: Now, inks: Inks, dpr: number, still: boolean): void {
-    const { width, height } = this.sheet;
+  print(bodies: readonly Body[], now: Now, inks: Inks, dpr: number): void {
+    this.#made = bodies;
+    this.#stale = false;
+    this.#waiting = bodies.some((body) => !body.form);
+    this.#rate = Math.max(0, ...bodies.map((body) => rateOf(body.form, body.frame.px)));
+    this.#beat = this.#beatAt(now);
+    if (bodies.length === 0) {
+      this.#empty();
+      return;
+    }
+    const { x, y, width, height } = this.#sheet(now);
     const wide = Math.ceil(width * dpr);
     const high = Math.ceil(height * dpr);
     const { canvas } = this;
@@ -137,15 +160,22 @@ export class Figure {
       this.#pen.canvas.setTransform(1, 0, 0, 1, 0, 0);
       this.#pen.canvas.clearRect(0, 0, wide, high);
     }
+    // on whole pixels, so that its lines stay as sharp as they are drawn
+    canvas.style.transform = `translate(${Math.round(this.#at.x - x)}px, ${Math.round(this.#at.y - y)}px)`;
     this.#pen.inks = inks;
     this.#looked.time = false;
     this.#looked.data = false;
     for (const body of bodies) drawBody(this.#pen, { ...body, view: watched(body.view, this.#looked) });
-    const rate = still ? 0 : Math.max(0, ...bodies.map((body) => rateOf(body.form, body.frame.px)));
-    this.#beat = Math.floor(now.seconds * rate + this.#offset);
-    this.#made = bodies;
-    this.#stale = false;
-    this.#waiting = bodies.some((body) => !body.form);
+  }
+
+  #beatAt(now: Now): number {
+    return Math.floor(now.seconds * this.#rate + this.#offset);
+  }
+
+  #empty(): void {
+    this.canvas.width = 0;
+    this.canvas.height = 0;
+    this.#pen = undefined;
   }
 
   #same(a: Body, b: Body): boolean {

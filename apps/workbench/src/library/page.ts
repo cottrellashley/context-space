@@ -147,7 +147,7 @@ export class LibraryPage {
     const item = this.#items.get(id);
     if (!item || item.figure.px === 0) return undefined;
     const box = item.element.getBoundingClientRect();
-    const { x, y } = middleOf(item);
+    const { x, y } = middleOf(item, item.figure.px);
     return { x: box.left + x, y: box.top + y, px: item.figure.px };
   }
 
@@ -242,16 +242,13 @@ export class LibraryPage {
     const { element, figure, name } = item;
     const [, , top, bottom] = reach(item.facts);
     const height = Math.round((bottom - top) * px);
-    figure.px = px;
     item.room = width;
     element.style.width = `${width}px`;
     element.style.height = `${height}px`;
     element.style.transform = `translate(${x}px, ${foot - height}px)`;
     name.style.left = `${Math.round((width - item.wide) / 2)}px`;
-    const { sheet } = figure;
-    const middle = middleOf(item);
-    const at = [Math.round(middle.x - sheet.x), Math.round(middle.y - sheet.y)] as const;
-    figure.canvas.style.transform = `translate(${at[0]}px, ${at[1]}px)`;
+    const middle = middleOf(item, px);
+    figure.put(px, middle.x, middle.y);
   }
 
   #itemOf(element: Element): Item {
@@ -284,7 +281,7 @@ const reach = (facts: AnyFacts): readonly [number, number, number, number] =>
   facts.bounds ?? [-0.5, 0.5, -0.5, 0.5];
 
 /** Where the middle of a drawing is within its room, in pixels. */
-function middleOf({ facts, figure: { px }, room }: Item): { x: number; y: number } {
+function middleOf({ facts, room }: Item, px: number): { x: number; y: number } {
   const [left, right, top] = reach(facts);
   return { x: room / 2 - ((left + right) / 2) * px, y: -top * px };
 }
