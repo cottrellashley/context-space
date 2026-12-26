@@ -1,12 +1,13 @@
-import type { AnyFacts } from '../asset/types.ts';
+import { rateOf } from '../asset/evaluate.ts';
 import { onArrival } from '../data/supply.ts';
 import { type Inks, readInks } from '../draw/inks.ts';
 import { Camera } from '../space/camera.ts';
+import type { Ago } from '../time/ago.ts';
 import type { Clock } from '../time/clock.ts';
-import { type Tempo, tempo } from '../time/tempo.ts';
-import { type Body, bodyAt, type Extent, type Now, nearness, type World } from '../world/world.ts';
+import { leanings } from '../world/near.ts';
+import { type Body, bodyAt, type Extent, type Now, type World } from '../world/world.ts';
 import { Governor } from './governor.ts';
-import type { AnyLayer, Picture } from './layer.ts';
+import type { AnyLayer, Picture, Point, Scene, Tie } from './layer.ts';
 
 interface Sheet {
   readonly layer: AnyLayer;
@@ -24,6 +25,8 @@ export interface StageOptions {
   readonly fill?: number;
   /** The most pixels to a CSS pixel. More than 3 cannot be seen and costs a good deal. */
   readonly sharpness?: number;
+  /** What the chosen thing has to do with the others on the screen. The engine does not know. The page does. */
+  readonly ties?: (chosen: Body, bodies: readonly Body[]) => readonly Tie[];
 }
 
 /**
@@ -43,11 +46,15 @@ export class Stage {
   readonly #ends: (() => void)[] = [];
   readonly #quiet: MediaQueryList;
   readonly #sharpness: number;
+  readonly #ties: StageOptions['ties'];
   #inks: Inks;
   #dpr = 1;
   #bodies: readonly Body[] = [];
   #chosen: string | undefined;
   #pointed: string | undefined;
+  /** Where the pointer is. It wakes nothing: whatever follows the pointer moves by itself, and will see. */
+  pointer: Point | undefined;
+  #before: Ago;
   #seconds = 0;
   #frame = 0;
   #last = 0;
@@ -62,6 +69,8 @@ export class Stage {
     this.world = options.world;
     this.clock = options.clock;
     this.#sharpness = options.sharpness ?? 3;
+    this.#ties = options.ties;
+    this.#before = options.clock.ago;
     this.#inks = readInks(host);
     this.#quiet = matchMedia('(prefers-reduced-motion: reduce)');
     this.camera = new Camera(
@@ -188,7 +197,7 @@ export class Stage {
       return;
     }
     this.#last = time;
-    const carried = world.tick(dt, this.now);
+    const carried = world.tick(dt, this.now, this.still);
     const on = [clock.tick(dt), camera.tick(dt), carried].some(Boolean);
     if (!this.still) this.#seconds += dt;
     this.#stale = false;
@@ -204,31 +213,43 @@ export class Stage {
   #rate(): number {
     let rate = 0;
     for (const { layer } of this.#sheets) rate = Math.max(rate, layer.rate ?? 0);
-    for (const body of this.#bodies) if (body.frame.px > 6) rate = Math.max(rate, body.form?.rate ?? 0);
+    for (const { form, frame } of this.#bodies)
+      if (frame.px > 6) rate = Math.max(rate, rateOf(form, frame.px));
     return Math.min(rate, 60);
   }
 
   #draw(dt: number, hurried: boolean): Picture {
     const { camera, world, clock } = this;
-    const survey = (): readonly Body[] => world.survey(camera.held, camera.frame, camera.screen, this.now);
-    let bodies = survey();
-    camera.follow(bodies, this.now);
-    if (camera.hold(bodies)) bodies = survey();
+    const look = (): { now: Now; bodies: readonly Body[] } => {
+      clock.lean(leanings(world, camera.held, camera.frame, camera.screen, clock.ago, clock.outer));
+      const { now } = this;
+      return { now, bodies: world.survey(camera.held, camera.frame, camera.screen, now) };
+    };
+    let { now, bodies } = look();
+    camera.follow(bodies, now);
+    if (camera.hold(bodies)) ({ now, bodies } = look());
     this.#bodies = bodies;
-    clock.lean(leanings(bodies, camera.screen));
-    const picture: Picture = {
+    const { pace } = now;
+    const chosen = this.#ties && bodies.find((b) => b.path === this.#chosen);
+    const scene: Scene = {
       bodies,
       screen: camera.screen,
       dpr: this.#dpr,
-      now: this.now,
+      now,
       camera,
+      travel: { ...camera.takeMoved(), steps: pace.stepAt(now.ago) - pace.stepAt(this.#before) },
       inks: this.#inks,
       chosen: this.#chosen,
       pointed: this.#pointed,
+      pointer: this.pointer,
+      ties: chosen ? this.#ties(chosen, bodies) : [],
       dt,
       still: this.still,
       hurried,
     };
+    this.#before = now.ago;
+    const boxes = this.#sheets.flatMap(({ layer }) => layer.place?.(scene) ?? []);
+    const picture: Picture = { ...scene, boxes };
     let more = false;
     for (const { layer, context } of this.#sheets) {
       if (layer.kind !== 'none' && !context) continue;
@@ -332,29 +353,4 @@ export class Stage {
       onArrival(wake),
     );
   }
-}
-
-const tempos = new WeakMap<AnyFacts, Tempo>();
-
-/** The tempo of an asset's own life, made from its stops. */
-export function tempoOf(facts: AnyFacts): Tempo | undefined {
-  if (!facts.stops) return undefined;
-  let made = tempos.get(facts);
-  if (!made) {
-    made = tempo(facts.stops);
-    tempos.set(facts, made);
-  }
-  return made;
-}
-
-/** The tempos of the things the reader is close to, and how close they are to each, from the largest to the smallest. */
-export function leanings(bodies: readonly Body[], screen: Extent): (readonly [Tempo, number])[] {
-  return bodies
-    .flatMap((body) => {
-      const own = tempoOf(body.facts);
-      const near = own ? nearness(body, screen) : 0;
-      return own && near > 0 ? [{ own, near, depth: body.depth }] : [];
-    })
-    .sort((a, b) => a.depth - b.depth)
-    .map(({ own, near }) => [own, near] as const);
 }

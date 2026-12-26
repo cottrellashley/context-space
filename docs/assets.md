@@ -16,6 +16,8 @@ packages/assets/src/earth/
   data/          larger data, fetched when it is needed
 ```
 
+Shapes and ways of coming about that many drawings use are in `packages/assets/src/_shared/`: `marks.ts` and `coming.ts`.
+
 `facts.ts` is loaded for every asset at once, so that the whole library is known before anything is drawn. It holds no
 drawing and imports nothing but the engine. The rest is fetched the first time the asset is on a screen.
 
@@ -98,10 +100,10 @@ It is told everything in its `view`, and may use nothing else: no clock, no chan
 | In the view | What to do with it |
 | --- | --- |
 | `now` | Every value at this moment. |
-| `presence` | How much of it there is yet, from 0 to 1. Let it come about in a way of its own: a tree branches, a city goes up house by house. Do not fade it. |
+| `presence` | How much of it there is yet, from 0 to 1. Let it come about in a way of its own: a tree branches, a city goes up house by house. Do not fade it. The engine lays the colour on after the ink. |
 | `px` | Its height on the screen. Leave out what would be a smudge when it is small, and say more when it is large. |
 | `open` | How far it has opened to show its parts. Make room for them. |
-| `seconds` | For what moves by itself. Set `rate` to the pictures a second that it needs, and no more. |
+| `seconds` | For what moves by itself. Set `rate` to the pictures a second that it needs, and no more. It can be a function of `px`. |
 | `hand` | What the reader has done to it. |
 | `data` | Larger data. Each is `undefined` until it has arrived, and the drawing manages without. |
 
@@ -123,7 +125,8 @@ parts: [
 ```
 
 `made-of` is for what the whole could not be there without. `inside` is for what is only found there. `loose` says that the
-drawing does not keep to true sizes, as when the Moon is brought close enough to be seen beside the Earth.
+drawing does not keep to true sizes, as when the Moon is brought close enough to be seen beside the Earth. `behind` puts it
+behind the whole, always or at some moments.
 
 ## The hand
 
@@ -139,10 +142,17 @@ export const hand: Hand<Values, { angle: number; speed: number }> = {
 };
 ```
 
+With `runs: true` it goes on by itself from the start, as a pendulum does that has been left swinging. It waits while it is
+off the screen, and it does not run for a reader who has asked for less motion.
+
 ## Sources
 
-Every place and every state names a source from `packages/assets/src/sources.ts`, or says `guess('why it is drawn this way')`. A
-page can print the credits of whatever is on it, and it can say which parts are guesses. Nothing is made up without saying so.
+Every place and every state names a source from `packages/assets/src/sources.ts`, or says `guess('why it is drawn this way')`.
+When a source has only part of it, give a list of both:
+`['wilde-2001', guess('The size is that of a stone you could pick up.')]`. A page can print the credits of whatever is on it,
+and it can say which parts are guesses. Nothing is made up without saying so.
+
+Look a source up before you name it. A source that does not say what it is said to say is worse than an honest guess.
 
 ## Larger data
 

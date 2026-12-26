@@ -2,18 +2,21 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import {
   bodyAt,
   Camera,
+  entry,
   type Frame,
   faultsOf,
   flight,
   into,
-  type Library,
+  Library,
+  leanings,
+  type Moved,
   type Now,
   outOf,
   presenceOf,
   tempo,
   World,
 } from '../src/index.ts';
-import { ball, grain, shelf, stone } from './fixtures.ts';
+import { ball, grain, shelf, stone, top } from './fixtures.ts';
 
 const AGES = tempo([0, 6e3, 3e5, 1.5e8, 6e8, 3.8e9, 4.6e9, 13.6e9, 13.79962e9, 13.8e9]);
 const screen = { width: 390, height: 844 };
@@ -109,6 +112,51 @@ describe('a world', () => {
   });
 });
 
+describe('a hand', () => {
+  const here = { x: 195, y: 422, px: 100, turn: 0 };
+  const away = { ...here, x: -5000 };
+  const setUp = async (runs: boolean) => {
+    const own = new Library([entry(top(runs))]);
+    await own.load('top');
+    const world = new World({ library: own, root: 'top' });
+    const look = (frame: Frame) => world.survey(world.root, frame, screen, at(0));
+    const state = () => world.handOf(world.root) as { turned: number; speed: number };
+    return { world, look, state };
+  };
+
+  it('goes on after it is let go, in the same steps however the pictures fall, and comes to rest', async () => {
+    const turned: number[] = [];
+    for (const rate of [60, 23]) {
+      const { world, look, state } = await setUp(false);
+      look(here);
+      expect(world.tick(0.5, at(0))).toBe(false);
+      world.setHand(world.root, { turned: 0, speed: 1 });
+      let pictures = 0;
+      while (world.tick(1 / rate, at(0)) && pictures++ < 1e4) look(here);
+      expect(pictures).toBeLessThan(1e4);
+      turned.push(state().turned);
+    }
+    expect(turned[0]).toBeGreaterThan(0);
+    expect(turned[1]).toBe(turned[0]);
+  });
+
+  it('runs by itself if it is made to, but not out of sight, and not for a reader who wants it still', async () => {
+    const { world, look, state } = await setUp(true);
+    look(here);
+    expect(world.tick(0.05, at(0), true)).toBe(false);
+    expect(state().turned).toBe(0);
+    expect(world.tick(0.05, at(0))).toBe(true);
+    const { turned } = state();
+    expect(turned).toBeGreaterThan(0);
+    look(away);
+    expect(world.tick(0.05, at(0))).toBe(false);
+    expect(state().turned).toBe(turned);
+    look(here);
+    expect(world.tick(0.05, at(0))).toBe(true);
+    expect(state().turned).toBeGreaterThan(turned);
+  });
+});
+
 describe('the camera', () => {
   it('takes hold of what the reader comes to, and nothing moves by it', () => {
     const world = new World({ library, root: 'ball' });
@@ -159,6 +207,63 @@ describe('the camera', () => {
     expect(most).toBeLessThan(0.3);
   });
 
+  it('says how far it has gone, unbroken when it takes hold of something else', () => {
+    const world = new World({ library, root: 'ball' });
+    const camera = new Camera(world, screen, { fill: 0.8 });
+    const now = at(0);
+    const [mx, my] = [screen.width / 2, screen.height / 2];
+    // a mark on the page itself, carried only by what the camera says of itself
+    let mark = { x: 260, y: 300, px: 50, turn: 0 };
+    const carry = (m: Moved) => {
+      const by = Math.exp(m.zoom);
+      const [cos, sin] = [Math.cos(m.turn) * by, Math.sin(m.turn) * by];
+      const [x, y] = [mark.x - mx, mark.y - my];
+      mark = {
+        x: mx + m.x + x * cos - y * sin,
+        y: my + m.y + x * sin + y * cos,
+        px: mark.px * by,
+        turn: mark.turn + m.turn,
+      };
+    };
+    const place = outOf(world.frameOf(world.root, camera.held, camera.frame, now), {
+      x: (camera.frame.x - mark.x) / mark.px,
+      y: (camera.frame.y - mark.y) / mark.px,
+      size: camera.frame.px / mark.px,
+    });
+    near(place, mark);
+    const check = () => {
+      const root = world.frameOf(world.root, camera.held, camera.frame, now);
+      const true_ = outOf(root, {
+        x: (195 - 260) / 50,
+        y: (422 - 300) / 50,
+        size: 312 / 50,
+      });
+      expect(mark.px / true_.px).toBeCloseTo(1, 6);
+      expect(mark.turn).toBeCloseTo(true_.turn, 9);
+      expect(Math.hypot(mark.x - true_.x, mark.y - true_.y) / mark.px).toBeLessThan(1e-6);
+    };
+    const follow = () => {
+      const bodies = world.survey(camera.held, camera.frame, camera.screen, now);
+      camera.follow(bodies, now);
+      camera.hold(bodies);
+      carry(camera.takeMoved());
+    };
+    camera.zoom(3, 40, 600);
+    camera.pan(-20, 33);
+    follow();
+    check();
+    camera.fly(world.find('moon/grain')!, now);
+    while (camera.tick(1 / 30)) carry(camera.takeMoved());
+    carry(camera.takeMoved());
+    expect(camera.held.path).toBe('moon/grain');
+    check();
+    camera.fly(world.root, now);
+    while (camera.tick(1 / 30)) follow();
+    follow();
+    check();
+    expect(camera.takeMoved()).toEqual({ x: 0, y: 0, zoom: 0, turn: 0 });
+  });
+
   it('keeps a place that can be come back to', () => {
     const world = new World({ library, root: 'ball' });
     const camera = new Camera(world, screen);
@@ -169,6 +274,24 @@ describe('the camera', () => {
     expect(other.standpoint.x).toBeCloseTo(kept.x, 9);
     expect(other.standpoint.size).toBeCloseTo(kept.size, 9);
     expect(other.stand({ in: 'nowhere', x: 0, y: 0, size: 1 })).toBe(false);
+  });
+});
+
+describe('the tempo of what the reader is close to', () => {
+  it('is the same whichever thing the camera holds, and grows on the way in', () => {
+    const world = new World({ library, root: 'ball' });
+    const frame = { x: 195, y: 422, px: 100, turn: 0 };
+    const share = (px: number) =>
+      leanings(world, world.root, { ...frame, px }, screen, 0, AGES).map(([, much]) => much);
+    expect(share(100)).toEqual([]);
+    expect(share(300)[0]).toBeGreaterThan(0);
+    expect(share(300)[0]).toBeLessThan(share(420)[0]!);
+    expect(share(800)).toEqual([1]);
+    const moon = world.find('moon')!;
+    const held = world.frameOf(moon, world.root, { ...frame, px: 420 }, at(0));
+    expect(leanings(world, moon, held, screen, 0, AGES)[0]![1]).toBeCloseTo(share(420)[0]!, 9);
+    // before it was there, there is nothing to slow down for
+    expect(leanings(world, world.root, { ...frame, px: 800 }, screen, 13e9, AGES)).toEqual([]);
   });
 });
 

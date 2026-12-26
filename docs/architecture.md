@@ -14,6 +14,7 @@ expensive to change.
 | `packages/engine` | The clock, the camera, the asset format, the pen and the stage. No picture of its own. | Nothing else here |
 | `packages/assets` | The library. One folder for each asset, and one list of sources. | The engine |
 | `packages/field` | The living background that runs through every blank space. | The engine |
+| `packages/look` | The two surfaces and the type: colours as tokens, and the fonts. `npm run look` makes the stylesheets. | Nothing else here |
 | `packages/knowledge` | What there is to learn and what leans on what: fields, plates, ideas, paths. Data and checks. | Nothing else here |
 | `content` | The words and facts themselves, one folder for each idea and one file for each field. No code. | |
 | `apps/site` | The site people visit: the Space, the plates and the lessons. | All of the above |
@@ -53,6 +54,10 @@ The world is asked once for each picture what is on the screen, and answers with
 its middle is, how tall it is, how much of it there is. Every layer is given the same list. The ink layer draws the
 bodies, the field parts round them, a finger is on one of them or is not, and names are set beside them. A layer needs
 nothing more than the list, so a new asset bends the field without any code of its own.
+
+A layer is also told how far the reader has come since the last picture, so that what runs on under everything can be
+carried along without knowing what the camera holds. Before anything is drawn each layer says where its words will be, so
+that what lies behind can make room for them.
 
 ## The engine, folder by folder
 

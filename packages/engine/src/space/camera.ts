@@ -1,6 +1,7 @@
 import { clamp, ease, mix } from '../math/scalar.ts';
+import { nearness } from '../world/near.ts';
 import type { Node } from '../world/node.ts';
-import { type Body, type Extent, type Now, nearness, type World } from '../world/world.ts';
+import type { Body, Extent, Now, World } from '../world/world.ts';
 import type { Frame } from './placement.ts';
 
 /** How strongly a long way is taken by going out first and in again. From van Wijk and Nuij, 2003. */
@@ -25,6 +26,21 @@ export interface Standpoint {
 }
 
 /**
+ * How far the camera has gone. Everything on the screen first grew and turned about the middle of it, and was then
+ * moved across and down.
+ */
+export interface Moved {
+  /** In pixels. */
+  readonly x: number;
+  readonly y: number;
+  /** How many times larger, as a power of e. */
+  readonly zoom: number;
+  readonly turn: number;
+}
+
+const NOWHERE: Moved = { x: 0, y: 0, zoom: 0, turn: 0 };
+
+/**
  * The one camera, from a particle to the universe.
  *
  * It does not keep a place in some great system of numbers, because no number reaches that far. It keeps hold of one
@@ -36,6 +52,7 @@ export class Camera {
   #frame: Frame;
   #screen: Extent;
   #motion: Motion = { kind: 'none' };
+  #moved = NOWHERE;
   readonly #world: World;
   /** The least and the most the thing in hand may be, against the shorter side of the screen. */
   limits: { readonly out: number; readonly in: number };
@@ -99,16 +116,25 @@ export class Camera {
     return true;
   }
 
+  /**
+   * How far it has gone since this was last asked, unbroken by its taking hold of something else. What lies under
+   * everything, and is not a thing the camera could hold, is moved by this. Going straight to a place does not count.
+   */
+  takeMoved(): Moved {
+    const moved = this.#moved;
+    this.#moved = NOWHERE;
+    return moved;
+  }
+
   /** The screen has another size. What was in the middle stays there, and as large against the screen as it was. */
   resize(screen: Extent): void {
-    const { width, height } = this.#screen;
     const by = Math.min(screen.width, screen.height) / this.#side;
-    const { x, y, px, turn } = this.#frame;
+    this.#scale(by, this.#screen.width / 2, this.#screen.height / 2);
+    const { x, y } = this.#frame;
     this.#frame = {
-      x: screen.width / 2 + (x - width / 2) * by,
-      y: screen.height / 2 + (y - height / 2) * by,
-      px: px * by,
-      turn,
+      ...this.#frame,
+      x: x + (screen.width - this.#screen.width) / 2,
+      y: y + (screen.height - this.#screen.height) / 2,
     };
     this.#screen = screen;
     if (this.#motion.kind === 'fly') this.#motion = { kind: 'none' };
@@ -122,7 +148,7 @@ export class Camera {
 
   pan(dx: number, dy: number): void {
     this.#motion = { kind: 'none' };
-    this.#frame = { ...this.#frame, x: this.#frame.x + dx, y: this.#frame.y + dy };
+    this.#move({ ...this.#frame, x: this.#frame.x + dx, y: this.#frame.y + dy });
   }
 
   /** Let go while moving: pixels a second across and down, and how many times larger a second, as a power of e. */
@@ -152,11 +178,11 @@ export class Camera {
     if (motion.kind === 'glide') {
       const left = Math.exp(-seconds / GLIDE);
       const much = GLIDE * (1 - left);
-      this.#frame = {
+      this.#move({
         ...this.#frame,
         x: this.#frame.x + motion.vx * much,
         y: this.#frame.y + motion.vy * much,
-      };
+      });
       if (motion.vz !== 0) this.#scale(Math.exp(motion.vz * much), motion.x, motion.y);
       motion.vx *= left;
       motion.vy *= left;
@@ -165,7 +191,7 @@ export class Camera {
     } else if (motion.kind === 'fly') {
       motion.spent += seconds;
       const u = clamp(motion.spent / motion.seconds);
-      this.#frame = motion.path.at(ease(u));
+      this.#move(motion.path.at(ease(u)));
       if (u >= 1) this.stop();
     }
     return this.moving;
@@ -186,10 +212,12 @@ export class Camera {
 
   #inwards(bodies: readonly Body[]): boolean {
     let best: Body | undefined;
+    let most = 0;
     for (const body of bodies) {
       if (body.node.whole !== this.#held) continue;
       if (body.frame.px < this.#side * 0.7 || this.#off(body.frame) > 0.5) continue;
-      if (!best || nearness(body, this.#screen) > nearness(best, this.#screen)) best = body;
+      const near = nearness(body.frame, this.#screen) * body.view.presence;
+      if (near > most) [best, most] = [body, near];
     }
     if (!best) return false;
     this.#frame = best.frame;
@@ -230,7 +258,7 @@ export class Camera {
       const middle = [this.#screen.width / 2, this.#screen.height / 2] as const;
       const x = middle[0] + clamp(this.#frame.x - middle[0], -reach, reach);
       const y = middle[1] + clamp(this.#frame.y - middle[1], -reach, reach);
-      if (x !== this.#frame.x || y !== this.#frame.y) this.#frame = { ...this.#frame, x, y };
+      if (x !== this.#frame.x || y !== this.#frame.y) this.#move({ ...this.#frame, x, y });
     }
     return this.#frame !== before;
   }
@@ -245,7 +273,26 @@ export class Camera {
 
   #scale(by: number, x: number, y: number): void {
     const f = this.#frame;
-    this.#frame = { x: x + (f.x - x) * by, y: y + (f.y - y) * by, px: f.px * by, turn: f.turn };
+    this.#move({ x: x + (f.x - x) * by, y: y + (f.y - y) * by, px: f.px * by, turn: f.turn });
+  }
+
+  /** Put the thing in hand somewhere else on the screen, and remember how far everything went with it. */
+  #move(to: Frame): void {
+    const from = this.#frame;
+    const { x, y, zoom, turn } = this.#moved;
+    const by = to.px / from.px;
+    const round = to.turn - from.turn;
+    const cos = Math.cos(round) * by;
+    const sin = Math.sin(round) * by;
+    // where the middle of the screen has gone to, and then what was already on the account
+    const [mx, my] = [this.#screen.width / 2 - from.x + x, this.#screen.height / 2 - from.y + y];
+    this.#moved = {
+      x: to.x + mx * cos - my * sin - this.#screen.width / 2,
+      y: to.y + mx * sin + my * cos - this.#screen.height / 2,
+      zoom: zoom + Math.log(by),
+      turn: turn + round,
+    };
+    this.#frame = to;
   }
 }
 

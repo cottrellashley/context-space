@@ -1,6 +1,6 @@
 import { AXES, type Axis, metresOf } from './evaluate.ts';
 import type { Library } from './library.ts';
-import type { AnyFacts, From, Life, Part, State } from './types.ts';
+import type { AnyFacts, From, Guess, Life, Part, SourceId, State } from './types.ts';
 
 /** Something about an asset that breaks a rule of the space. */
 export interface Fault {
@@ -8,6 +8,10 @@ export interface Fault {
   readonly rule: 'size' | 'age' | 'source' | 'change' | 'part' | 'name';
   readonly what: string;
 }
+
+/** Everything a fact was taken from, one by one. */
+export const sourcesOf = (from: From): readonly (SourceId | Guess)[] =>
+  typeof from === 'string' || !Array.isArray(from) ? [from as SourceId | Guess] : from;
 
 /** The rules of the space that can be told from the facts. The one about pictures is in `testing/picture.ts`. */
 export function faultsOf(facts: AnyFacts, library: Library, sources: ReadonlySet<string>): Fault[] {
@@ -24,15 +28,15 @@ export function faultsOf(facts: AnyFacts, library: Library, sources: ReadonlySet
 
   // --- every fact has a source, or says that it is a guess
   const sourced = (from: From, of: string): void => {
-    if (typeof from === 'object' && 'guess' in from) {
-      if (from.guess.trim().length < 8)
+    const all = sourcesOf(from);
+    if (all.length === 0) fault('source', `${of} has no source.`);
+    for (const one of all) {
+      if (typeof one === 'string') {
+        if (!sources.has(one)) fault('source', `${of} names "${one}", which is not in the list.`);
+      } else if (one.guess.trim().length < 8) {
         fault('source', `${of} is a guess, and does not say why it is drawn so.`);
-      return;
+      }
     }
-    const keys = typeof from === 'string' ? [from] : from;
-    if (keys.length === 0) fault('source', `${of} has no source.`);
-    for (const key of keys)
-      if (!sources.has(key)) fault('source', `${of} names "${key}", which is not in the list.`);
   };
   sourced(facts.place.source, 'Its place');
 

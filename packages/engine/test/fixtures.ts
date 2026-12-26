@@ -1,4 +1,4 @@
-import { asset, entry, facts, guess, Library, TAU } from '../src/index.ts';
+import { asset, entry, facts, guess, Library, STEP, TAU } from '../src/index.ts';
 
 const made_up = guess('It was made up for a test.');
 
@@ -62,5 +62,34 @@ export const grain = asset(
   }),
   { draw: (pen) => pen.fill((to) => to.arc(0, 0, 0.5, 0, TAU)) },
 );
+
+/** A top that slows down once it has been spun. */
+export const top = (runs: boolean) =>
+  asset(
+    facts({
+      id: 'top',
+      name: 'a top',
+      say: 'A top.',
+      realm: 'matter',
+      place: { size: 0.05, complexity: 0, life: 'always', source: made_up },
+      values: {},
+    }),
+    {
+      draw: (pen, { hand }: { hand: { turned: number; speed: number } }) =>
+        pen.at({ x: 0, y: 0, size: 1, turn: hand.turned }, () =>
+          pen.ink((to) => to.rect(-0.3, -0.3, 0.6, 0.6)),
+        ),
+      hand: {
+        hint: 'Spin it.',
+        start: { turned: 0, speed: runs ? 1 : 0 },
+        on: (state) => ({ ...state, speed: 1 }),
+        step: (state) =>
+          state.speed < 0.01
+            ? state
+            : { turned: state.turned + state.speed * STEP, speed: state.speed * 0.99 },
+        ...(runs && { runs }),
+      },
+    },
+  );
 
 export const shelf = (): Library => new Library([entry(ball), entry(stone), entry(grain)]);

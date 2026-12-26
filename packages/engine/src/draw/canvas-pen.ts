@@ -17,6 +17,8 @@ export class CanvasPen implements Pen {
   readonly dpr: number;
   inks: Inks;
   px = 1;
+  /** How far the colour has been laid on, from 0 to 1. A plate was printed in ink first and coloured afterwards. */
+  colour = 1;
   #line = 1;
 
   constructor(context: Context, inks: Inks, dpr = 1) {
@@ -77,7 +79,7 @@ export class CanvasPen implements Pen {
     how: { readonly shift?: number; readonly strength?: number } = {},
   ): void {
     const c = this.#to;
-    const strength = how.strength ?? 1;
+    const strength = (how.strength ?? 1) * this.colour;
     if (strength <= 0) return;
     const shift = how.shift ?? 0.035;
     c.save();

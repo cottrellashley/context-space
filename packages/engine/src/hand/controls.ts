@@ -104,6 +104,7 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     if (e.button !== 0 || (e.target as Element).closest('a, button, input, [data-own]')) return;
     const at = place(e);
     fingers.set(e.pointerId, at);
+    stage.pointer = at;
     try {
       host.setPointerCapture(e.pointerId);
     } catch {
@@ -146,6 +147,7 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
   const move = (e: PointerEvent): void => {
     const before = fingers.get(e.pointerId);
     const at = place(e);
+    stage.pointer = at;
     if (!before) {
       if (e.pointerType !== 'touch') point(at);
       return;
@@ -205,6 +207,8 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     if (!at) return;
     fingers.delete(e.pointerId);
     const was = doing;
+    // a mouse is still there when its button is let go, and a finger is not
+    if (e.pointerType === 'touch') stage.pointer = [...fingers.values()][0];
     if (fingers.size > 0) {
       // one finger of two has left: the other does nothing until it is lifted too
       if (was?.kind === 'pinch') {
@@ -253,7 +257,9 @@ export function controls(stage: Stage, options: ControlOptions = {}): () => void
     host.style.cursor = canHold(body, at) ? 'grab' : body && body.depth > 0 ? 'pointer' : '';
   };
   const leave = (): void => {
-    if (fingers.size === 0) stage.pointed = undefined;
+    if (fingers.size > 0) return;
+    stage.pointed = undefined;
+    stage.pointer = undefined;
   };
 
   // ------------------------------------------------------------------------------------------ the wheel and the keys

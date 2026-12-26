@@ -1,0 +1,11 @@
+{
+  "name": "@hkp/workbench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One asset at a time, with a hand on every dial. For making assets and checking them.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  }
+}

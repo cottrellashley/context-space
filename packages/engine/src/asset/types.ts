@@ -24,8 +24,11 @@ export interface Guess {
 
 export const guess = (why: string): Guess => ({ guess: why });
 
-/** Where a fact comes from. Every fact has one. */
-export type From = SourceId | readonly SourceId[] | Guess;
+/**
+ * Where a fact comes from. Every fact has one. When a source gives one part of it and another part is a guess, it is a
+ * list of both: `['wilde-2001', guess('The size is that of a stone you could hold.')]`.
+ */
+export type From = SourceId | Guess | readonly (SourceId | Guess)[];
 
 // ---------------------------------------------------------------------------------------------------- the three axes
 
@@ -94,8 +97,8 @@ export interface Part<V extends Values = Values> {
   readonly at: Placement | ((moment: Moment<V>) => Placement);
   /** Left out, it comes into view as the whole opens. Given, at heights of its own. See `Facts.opens`. */
   readonly opens?: readonly [from: number, to: number];
-  /** Drawn before the whole and so behind it. */
-  readonly behind?: boolean;
+  /** Drawn before the whole and so behind it. What goes round the whole is behind it only some of the time. */
+  readonly behind?: boolean | ((moment: Moment<V>) => boolean);
   /** Its size within the drawing is not its true size within the whole. */
   readonly loose?: boolean;
 }
@@ -197,6 +200,8 @@ export interface Hand<V extends Values = Values, H = unknown> {
   on(state: H, gesture: Gesture, moment: Moment<V>): H;
   /** What goes on by itself after a gesture, `STEP` seconds at a time. Gives back the same state when it is at rest. */
   step?(state: H, moment: Moment<V>): H;
+  /** It goes on by itself from the start, before anybody has touched it. */
+  readonly runs?: boolean;
   /** Whether a point is on something that can be taken hold of. Left out, all of it can. */
   over?(state: H, x: number, y: number, moment: Moment<V>): boolean;
 }
@@ -209,8 +214,11 @@ export interface Form<V extends Values = Values, H = undefined, D extends Data =
   draw(pen: Pen, view: View<V, H, D>): void;
   readonly hand?: Hand<V, H>;
   readonly data?: D;
-  /** How many drawings a second its own movement needs, while nothing else changes. 0 if it is at rest. */
-  readonly rate?: number;
+  /**
+   * How many drawings a second its own movement needs, while nothing else changes. 0 if it is at rest. It can depend
+   * on its height on the screen, because a small thing that turns slowly needs fewer.
+   */
+  readonly rate?: number | ((px: number) => number);
 }
 
 export interface Asset<V extends Values = Values, H = any, D extends Data = Data> {

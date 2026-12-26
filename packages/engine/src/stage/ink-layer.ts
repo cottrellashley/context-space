@@ -1,3 +1,4 @@
+import { rateOf } from '../asset/evaluate.ts';
 import { onArrival } from '../data/supply.ts';
 import { CanvasPen } from '../draw/canvas-pen.ts';
 import { drawBody } from '../draw/draw-body.ts';
@@ -45,7 +46,7 @@ export function inkLayer(
   let forget: (() => void) | undefined;
 
   const beatOf = (body: Body, picture: Picture): number =>
-    picture.still ? 0 : Math.floor(body.view.seconds * (body.form?.rate ?? 0));
+    picture.still ? 0 : Math.floor(body.view.seconds * rateOf(body.form, body.frame.px));
 
   /** The print for a body, if it is one that is kept. It may still have to be inked. */
   const keep = (body: Body, picture: Picture): Print | undefined => {

@@ -1,5 +1,6 @@
 import { type AnyAsset, type AnyFacts, type Entry, Library } from '@hkp/engine';
 import { pendulum } from './pendulum/facts.ts';
+import { stone } from './stone/facts.ts';
 
 /** What an asset is comes with the library. How it looks is fetched the first time it is on a screen. */
 const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry => ({
@@ -8,6 +9,9 @@ const on = (facts: AnyFacts, load: () => Promise<{ default: AnyAsset }>): Entry 
 });
 
 /** Every asset there is, one line each, in the order of their names. */
-const shelf: readonly Entry[] = [on(pendulum, () => import('./pendulum/index.ts'))];
+const shelf: readonly Entry[] = [
+  on(pendulum, () => import('./pendulum/index.ts')),
+  on(stone, () => import('./stone/index.ts')),
+];
 
 export const library = (): Library => new Library(shelf);

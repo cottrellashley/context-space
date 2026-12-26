@@ -2,7 +2,7 @@ import { ease } from '../math/scalar.ts';
 import type { Ago } from '../time/ago.ts';
 import { type Curve, curve, steady, type Value } from '../time/curve.ts';
 import type { Tempo } from '../time/tempo.ts';
-import type { AnyFacts, Life, State, Values } from './types.ts';
+import type { AnyFacts, Form, Life, State, Values } from './types.ts';
 
 /** The three ways a thing can change, in the order they are looked through. */
 export const AXES = ['time', 'scale', 'complexity'] as const;
@@ -102,6 +102,10 @@ export function presenceOf(life: Life | 'always', ago: Ago, pace: Tempo): number
   }
   return much;
 }
+
+/** How many drawings a second a thing needs at a height on the screen, when nothing changes but the seconds. */
+export const rateOf = (form: Form<any, any, any> | undefined, px: number): number =>
+  Math.min(typeof form?.rate === 'function' ? form.rate(px) : (form?.rate ?? 0), 60);
 
 /** How tall a thing is at a moment, in metres. */
 export function metresOf(facts: AnyFacts, ago: Ago): number | null {

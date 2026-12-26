@@ -27,6 +27,7 @@ npm run build        # what Vercel does, into dist/
 ```
 packages/engine      the clock, the camera, the asset format, the pen and the stage
 packages/assets      the library, one folder for each asset
+packages/look        the colours and the type
 packages/knowledge   what there is to learn and what leans on what
 content              the words themselves
 apps/site            the site

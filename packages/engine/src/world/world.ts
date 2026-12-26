@@ -49,6 +49,16 @@ export interface Body {
   readonly depth: number;
 }
 
+/** What a reader has done to a thing, or what it does by itself. */
+interface Held {
+  state: unknown;
+  /** Seconds that have passed and were too few for another step. */
+  spare: number;
+  moving: boolean;
+  /** Whether the reader has had a hand in it. */
+  readonly touched: boolean;
+}
+
 const OPENS: readonly [number, number] = [240, 480];
 /** Nothing is drawn that is smaller than this, in pixels. */
 const SPECK = 0.6;
@@ -60,8 +70,10 @@ const FAR = 1e14;
 export class World {
   readonly library: Library;
   readonly root: Node;
-  readonly #hands = new Map<string, { state: unknown; spare: number; moving: boolean }>();
+  readonly #hands = new Map<string, Held>();
   readonly #dials = new Map<string, number>();
+  /** The paths of what was on the screen when it was last surveyed. */
+  #seen: ReadonlySet<string> = new Set();
   #moments = new Map<Node, Moment>();
   #at: { ago: Ago; span: Span; seconds: number } | undefined;
 
@@ -82,7 +94,7 @@ export class World {
   }
 
   setHand(node: Node, state: unknown): void {
-    this.#hands.set(node.path, { state, spare: 0, moving: true });
+    this.#hands.set(node.path, { state, spare: 0, moving: true, touched: true });
   }
 
   /** How far along complexity the reader has put a thing, from 0 to 1. */
@@ -95,11 +107,14 @@ export class World {
     this.#moments.clear();
   }
 
-  /** Let what has been set going go on for some seconds, in equal small steps. Says whether anything still moves. */
-  tick(seconds: number, now: Now): boolean {
+  /**
+   * Let what has been set going go on for some seconds, in equal small steps. Says whether anything still moves. What
+   * is not on the screen waits, and `still` keeps back what nobody has touched.
+   */
+  tick(seconds: number, now: Now, still = false): boolean {
     let moving = false;
     for (const [path, hand] of this.#hands) {
-      if (!hand.moving) continue;
+      if (!hand.moving || !this.#seen.has(path) || (still && !hand.touched)) continue;
       const node = this.find(path);
       const rule = node && this.library.get(node.facts.id)?.form.hand;
       if (!node || !rule?.step) {
@@ -157,6 +172,7 @@ export class World {
     }
     const bodies: Body[] = [];
     this.#visit(top, at, screen, now, 1, 0, bodies);
+    this.#seen = new Set(bodies.map((body) => body.path));
     return bodies;
   }
 
@@ -183,7 +199,8 @@ export class World {
       const open = ease(frame.px, a, b);
       if (open <= 0) continue;
       const place = into(frame, this.placeOf(part, now)!);
-      if (how.behind) this.#visit(part, place, screen, now, open * presence, depth + 1, bodies);
+      const behind = typeof how.behind === 'function' ? how.behind(this.#momentOf(node, now)) : how.behind;
+      if (behind) this.#visit(part, place, screen, now, open * presence, depth + 1, bodies);
       else inside.push([part, place, open]);
     }
 
@@ -191,6 +208,9 @@ export class World {
     if (strength > 0 && reaches(facts, frame, screen)) {
       const form = this.library.get(facts.id)?.form as Form<any, any, any> | undefined;
       const dial = this.dialOf(node);
+      if (form?.hand?.runs && !this.#hands.has(node.path)) {
+        this.#hands.set(node.path, { state: form.hand.start, spare: 0, moving: true, touched: false });
+      }
       const view: View<any, any> = {
         now: valuesOf(facts, now.span, frame.px, dial),
         ago: now.ago,
@@ -271,11 +291,4 @@ export function bodyAt(bodies: readonly Body[], x: number, y: number): Body | un
     if (inX && inY) return body;
   }
   return undefined;
-}
-
-/** How much of the reader's view a thing takes up, from 0 to 1: how tall it is, and whether it is in the middle. */
-export function nearness(body: Body, screen: Extent): number {
-  const side = Math.min(screen.width, screen.height);
-  const off = Math.hypot(body.frame.x - screen.width / 2, body.frame.y - screen.height / 2) / body.frame.px;
-  return easeLog(body.frame.px / side, 0.45, 1.5) * (1 - ease(off, 0.5, 0.9)) * body.view.presence;
 }

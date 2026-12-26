@@ -19,5 +19,6 @@ export * from './time/ago.ts';
 export * from './time/clock.ts';
 export * from './time/curve.ts';
 export * from './time/tempo.ts';
+export * from './world/near.ts';
 export * from './world/node.ts';
 export * from './world/world.ts';

@@ -17,4 +17,11 @@ export const sources: Readonly<Record<string, Source>> = {
     by: 'Steven H. Strogatz',
     year: 2015,
   },
+  'wilde-2001': {
+    title:
+      'Evidence from detrital zircons for the existence of continental crust and oceans on the Earth 4.4 Gyr ago',
+    by: 'Simon A. Wilde, John W. Valley, William H. Peck and Colin M. Graham, in Nature 409',
+    year: 2001,
+    url: 'https://doi.org/10.1038/35051550',
+  },
 };

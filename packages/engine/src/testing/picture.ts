@@ -205,8 +205,10 @@ export async function sheet(
 ): Promise<Canvas> {
   const made = await Promise.all(shots.map((shot) => shoot(asset, shot, options.library)));
   const columns = Math.min(options.columns ?? 6, made.length);
-  const w = Math.max(...made.map((m) => m.width));
-  const h = Math.max(...made.map((m) => m.height)) + 22;
+  const dpr = shots[0]?.dpr ?? 1;
+  const w = Math.max(96 * dpr, ...made.map((m) => m.width));
+  const tall = Math.max(...made.map((m) => m.height));
+  const h = tall + 26 * dpr;
   const canvas = createCanvas(w * columns, h * Math.ceil(made.length / columns));
   const c = canvas.getContext('2d');
   c.fillStyle = shots[0]?.inks?.paper ?? PAPER.paper;
@@ -214,11 +216,11 @@ export async function sheet(
   made.forEach((shot, i) => {
     const x = (i % columns) * w;
     const y = Math.floor(i / columns) * h;
-    c.drawImage(shot, x + (w - shot.width) / 2, y);
+    c.drawImage(shot, x + (w - shot.width) / 2, y + (tall - shot.height) / 2);
     c.fillStyle = shots[i]?.inks?.line.muted ?? PAPER.line.muted;
-    c.font = '12px serif';
+    c.font = `${12 * dpr}px serif`;
     c.textAlign = 'center';
-    c.fillText(shots[i]!.label ?? sayAgo(shots[i]!.ago ?? 0), x + w / 2, y + h - 8);
+    c.fillText(shots[i]!.label ?? sayAgo(shots[i]!.ago ?? 0), x + w / 2, y + tall + 14 * dpr);
   });
   return canvas;
 }

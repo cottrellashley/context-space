@@ -20,10 +20,11 @@ export class Clock {
   #ago: Ago;
   #pace: Tempo;
   #motion: Motion = { kind: 'none' };
-  readonly #outer: Tempo;
+  /** The tempo of the whole, in force where the reader is close to nothing in particular. */
+  readonly outer: Tempo;
 
   constructor(options: { tempo: Tempo; ago?: Ago }) {
-    this.#outer = options.tempo;
+    this.outer = options.tempo;
     this.#pace = options.tempo;
     this.#ago = this.#within(options.ago ?? options.tempo.first);
   }
@@ -47,7 +48,7 @@ export class Clock {
 
   /** Take on the tempo of the things the reader is close to, each as far as they have gone in to it. */
   lean(towards: readonly (readonly [inner: Tempo, share: number])[]): void {
-    this.#pace = towards.reduce((pace, [inner, share]) => blend(pace, inner, share), this.#outer);
+    this.#pace = towards.reduce((pace, [inner, share]) => blend(pace, inner, share), this.outer);
   }
 
   /** The stretch of time a picture at this moment stands for: a tenth of a step, and less where time comes to an end. */
@@ -83,7 +84,7 @@ export class Clock {
   }
 
   /** Let time run, towards today if the speed is less than nothing. */
-  play(speed = -0.35, until: Ago = speed < 0 ? this.#outer.first : this.#outer.last): void {
+  play(speed = -0.35, until: Ago = speed < 0 ? this.outer.first : this.outer.last): void {
     this.#motion = { kind: 'play', speed, until: this.#within(until) };
   }
 
@@ -137,6 +138,6 @@ export class Clock {
   }
 
   #within(ago: Ago): Ago {
-    return clamp(ago, this.#outer.first, this.#outer.last);
+    return clamp(ago, this.outer.first, this.outer.last);
   }
 }

@@ -1,3 +1,4 @@
+import { ease } from '../math/scalar.ts';
 import type { Frame } from '../space/placement.ts';
 import type { Body } from '../world/world.ts';
 import type { CanvasPen } from './canvas-pen.ts';
@@ -16,5 +17,9 @@ export function drawBody(pen: CanvasPen, body: Body, frame: Frame = body.frame):
     );
     return;
   }
-  if (form) pen.begin(frame, () => form.draw(pen, view), strength);
+  if (!form) return;
+  // what comes about is there in ink first, and its colour follows
+  pen.colour = ease(view.presence, 0.5, 1);
+  pen.begin(frame, () => form.draw(pen, view), strength);
+  pen.colour = 1;
 }
