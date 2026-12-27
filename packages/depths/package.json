@@ -1,0 +1,9 @@
+{
+  "name": "@hkp/depths",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What is inside a leaf, from its skin down to an atom and below, as one place that a reader can go into without a cut.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@hkp/engine": "*", "@hkp/solid": "*" }
+}
