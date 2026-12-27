@@ -11,6 +11,8 @@
     "./steps.json": "./src/data/steps.json",
     "./livings.json": "./src/data/livings.json",
     "./ages.json": "./src/data/ages.json",
+    "./coasts.json": "./src/data/coasts.json",
+    "./coasts/*": "./src/data/coasts/*",
     "./heights.json": "./src/data/heights.json",
     "./heights.png": "./src/data/heights.png",
     "./lines.json": "./src/data/lines.json",

@@ -83,6 +83,11 @@
   "url": "https://en.wikipedia.org/wiki/Mammoth_steppe",
   "read": "part"
  },
+ "gshhg": {
+  "cite": "Wessel and Smith, GSHHG 2.3.6, a global shoreline database, 1996 and later, as packed in basemap-data-hires 2.0.0, LGPL 3.0 or later",
+  "url": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+  "read": "part"
+ },
  "cao-2024": {
   "cite": "Cao and others, Earth's tectonic and plate boundary evolution over 1.8 billion years, Geoscience Frontiers 2024, and its plate model, CC BY 4.0",
   "url": "https://zenodo.org/records/13628813",
