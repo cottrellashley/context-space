@@ -49,8 +49,8 @@ fn patchy(p: vec3f, far: f32) -> f32 { let l = log2(max(far * 0.11, 1e-3)); let 
 
 /// Lines that lie along the shore, as on an old chart, and run in with the water. `deep` is the depth in metres.
 fn shore_lines(p: vec3f, far: f32, ax: vec3f, ay: vec3f) -> f32 {
-  let step = max(length(ax), length(ay)); let deep = -ground_height(unlay(p), step * 2.0); if (deep > 40.0) { return 0.0; }
-  let dx = -ground_height(unlay(p + ax * 2.0), step * 2.0) - deep; let dy = -ground_height(unlay(p + ay * 2.0), step * 2.0) - deep;
+  let step = max(length(ax), length(ay)); let soft = step * 2.0 + 2.5; let deep = -ground_height(unlay(p), soft); if (deep > 40.0) { return 0.0; }
+  let dx = -ground_height(unlay(p + ax * 2.0), soft) - deep; let dy = -ground_height(unlay(p + ay * 2.0), soft) - deep;
   let s = log2(max(deep, 0.02) + 0.35); let grade = length(vec2f(dx, dy)) * 0.5 * 1.4427 / (max(deep, 0.02) + 0.35);
   let u = s * 1.5 + 0.5 * noise(p / 14.0) + F.beat * 0.125; let g = max(grade * 1.5, 1e-7); let away = 0.5 - abs(fract(u) - 0.5);
   let wide = fine() * mix(1.5, 0.5, eased(0.0, 14.0, deep)); let gap = eased(-0.42, -0.10, noise(p / 5.0 + 3.0) + 0.25 * noise(p / 1.7));
@@ -80,7 +80,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   var step_ = mix(tone, washes(clamp(tone + 0.045 * blot, 0.0, 1.0), 5.0), select(0.65, 0.30, is_sky));
   var hue = max(mix(vec3f(1.0), c / max(tone, 0.02), select(select(1.30, 0.92, sea), 1.05, is_sky)), vec3f(0.0)) * select(vec3f(1.0), mix(vec3f(0.90, 1.06, 0.96), vec3f(1.0), cloud), sea);
 
-  var line_ = 0.0; var light_line = 0.0; var fill = 1.0; var laid = 1.0; var air = 1.0; let dark = 0.80 * eased(0.70, 0.06, tone); let bright = eased(0.02, 0.75, tone); let much = mix(dark, bright, page);
+  var line_ = 0.0; var light_line = 0.0; var fill = 1.0; var laid = 1.0; var leafy = false; var air = 1.0; let dark = 0.80 * eased(0.70, 0.06, tone); let bright = eased(0.02, 0.75, tone); let much = mix(dark, bright, page);
   if (is_sky) {
     let e = asin(clamp(toward.z, -1.0, 1.0)); line_ = 0.6 * ruled(e + 0.012 * noise(toward * 5.0), F.pixel, eased(0.05, 0.75, e) * 0.20 * (1.0 - page), toward, 7.0);
   } else {
@@ -102,6 +102,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
       let stretch = max(far * 0.004, 0.2); let broken = eased(-0.30, 0.10, noise(vec3f(dot(p.xy, vec2f(1.0, -0.25)) * 0.02 / stretch, dot(p.xy, vec2f(0.25, 1.0)) * 0.2 / stretch, F.beat * 0.0625)) + much - 0.35);
       line_ = max(rows * broken * (1.0 - wide), turns); if (far < 6000.0) { light_line = shore_lines(p, far, ax, ay) * eased(6000.0, 2500.0, far); }
     } else if (plant) {
+      leafy = true;
       // a bush is one flat colour with a few leaves picked out: ink where a leaf is darker than its neighbours, light where it is brighter
       var round_about = 0.0; for (var i = 0; i < 8; i++) { let a = f32(i) * 2.39996; round_about += dot(agx(min(textureSampleLevel(seen, smooth_stop, v.uv + vec2f(cos(a), sin(a)) * sqrt(f32(i) + 0.5) * 4.6 * k / F.size, 0.0).rgb, vec3f(4.0)) * lens_), vec3f(0.2126, 0.7152, 0.0722)) / 8.0; }
       let beside = (tone - round_about) / (round_about + 0.04); let blow = gust(p.xy, F.beat) * eased(900.0, 200.0, far);
@@ -144,7 +145,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   let strength = fill * (0.92 + 0.16 * blot) * mix(1.0, 0.55, lit);
   var day = PAPER * mix(vec3f(1.0), hue, clamp(strength, 0.0, 1.1)) * mix(1.0, depth_, mix(0.75, 1.0, fill)) * cool + 0.016 * tooth;
   let pen = mix(mix(INK, INK * 0.6 + 0.16 * hue * vec3f(0.9, 0.55, 0.45), 0.55), vec3f(0.36, 0.42, 0.58), 1.0 - air); day = mix(day, pen, clamp(line_, 0.0, 1.0) * mix(0.45, 0.94, air));
-  day = mix(day, PAPER, clamp(light_line, 0.0, 1.0) * 0.85 * air);
+  day = mix(day, PAPER * select(vec3f(1.0), mix(vec3f(1.0), hue, 0.45) * (0.45 + 0.6 * tone), leafy), clamp(light_line, 0.0, 1.0) * 0.85 * air);
   // on the dark page
   let shine = clamp(hue, vec3f(0.0), vec3f(2.2)); var night = NIGHT + shine * step_ * vec3f(0.58, 0.58, 0.62) * mix(1.0, 0.8, fill) + 0.006 * tooth;
   // by moonlight the chalk is cooler

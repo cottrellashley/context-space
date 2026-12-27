@@ -42,8 +42,14 @@ export function clock(device: GPUDevice): Clock | undefined {
         void to.mapAsync(1).then(() => {
           const t = new BigUint64Array(to.getMappedRange());
           const sum: Record<string, number> = {};
-          for (const [i, n] of mine.entries())
-            sum[n] = (sum[n] ?? 0) + Number(t[i * 2 + 1]! - t[i * 2]!) / 1e6;
+          // passes overlap on some chips, so each is only charged from where the one before it ended
+          let done = 0n;
+          for (const [i, n] of mine.entries()) {
+            const [a, b] = [t[i * 2]!, t[i * 2 + 1]!];
+            const from = a > done ? a : done;
+            sum[n] = (sum[n] ?? 0) + (b > from ? Number(b - from) / 1e6 : 0);
+            if (b > done) done = b;
+          }
           for (const n in sum) told[n] = (told[n] ?? sum[n]!) * 0.95 + sum[n]! * 0.05;
           to.unmap();
           free.push(to);
