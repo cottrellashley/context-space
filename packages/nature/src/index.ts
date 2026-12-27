@@ -1,4 +1,5 @@
 export { type Ages, landThen } from './ages.ts';
+export { type CoastMap, type CoastSquare, coastAt } from './coasts.ts';
 export {
   drawnKinds,
   type Found,
