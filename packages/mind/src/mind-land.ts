@@ -308,7 +308,8 @@ export class MindLand {
     const spot = this.#picked ? this.spots.get(this.#picked) : undefined;
     const came = spot && this.#came;
     const places = spot?.depth ? heldAt(spot.idea, this.#year).filter((h) => h.place !== came?.place) : [];
-    const held = came ? [came, ...places.slice(0, 8)] : places.slice(0, 9);
+    const most = this.#width < 560 ? 5 : 9;
+    const held = came ? [came, ...places.slice(0, most - 1)] : places.slice(0, most);
     const key = spot ? `${spot.idea.id}|${held.map((h) => h.place + h.from).join()}` : '';
     if (key !== this.#posted) {
       this.#posted = key;
