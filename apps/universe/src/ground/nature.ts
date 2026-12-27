@@ -1,7 +1,8 @@
 import type { Step } from '@hkp/depths';
-import { type Hand, handOf, type Nature } from '@hkp/grow';
+import { type Hand, handOf, type Nature, townFinder } from '@hkp/grow';
 import {
   type Ages,
+  cityIn,
   drawnKinds,
   dropOf,
   type Kind,
@@ -10,12 +11,14 @@ import {
   peopled,
   type Setting,
   settingAt,
+  townsOf,
   wholeEarth,
   zoneAt,
 } from '@hkp/nature';
 import stepsFile from '@hkp/nature/steps.json?url';
 import { EXAMPLE, type Leaf, type Scene } from './setting.ts';
 import {
+  cityList,
   drawn,
   fromFile,
   type Look,
@@ -73,6 +76,17 @@ function leafOf(s: Setting, kinds: ReadonlyMap<string, Kind>): { leaf: Leaf; tre
   return undefined;
 }
 
+/** A city, with how many lived in it as far as anybody has been able to count. */
+export function told(
+  { name, people }: { readonly name: string; readonly people: number },
+  year: number,
+): Pick<Scene, 'name' | 'say'> {
+  const to = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(people, 1))) - 1);
+  const many = (Math.round(people / to) * to).toLocaleString('en-GB');
+  const count = people < 100 ? '' : `Perhaps ${many} people ${year < 2000 ? 'lived' : 'live'} here. `;
+  return { name, say: `${count}${EXAMPLE}` };
+}
+
 export interface Found {
   /** The kinds, and those settings that are round one spot. Only the workers know all of them. */
   readonly nature: Nature;
@@ -99,12 +113,14 @@ export async function gather(): Promise<Found> {
       : [0, 1].map(() =>
           handOf(undefined, new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })),
         );
-  const [all, steps, map, named] = await Promise.all([
+  const [all, steps, map, named, cities] = await Promise.all([
     read(),
     fromFile<readonly Step[]>(stepsFile),
     shoreMap(),
     lakeNames(),
+    cityList(),
   ]);
+  const townAt = townFinder(townsOf(cities));
   const waters = new Waters(map, named, shoreIn);
   const shore = (lon: number, lat: number, year: number): Shore | undefined =>
     year > OLDER ? waters.at(lon, lat, year, true) : undefined;
@@ -149,9 +165,14 @@ export async function gather(): Promise<Found> {
       if (today?.is === 'lake')
         return { id: 'lake', ...toldOf(today), ...round, trees: false, water: dropOf(today.lake) };
       const leaf = leafOf(s, byName);
+      // a setting that was written for one spot has its own words for its town
+      const town =
+        today?.is === 'land' && 'zone' in s.where ? townAt([lon, lat], Math.min(year, 2025)) : undefined;
       return {
-        ...{ id: s.id, name: s.name },
-        say: `${s.say} ${EXAMPLE}`,
+        ...(town === undefined
+          ? { name: s.name, say: `${s.say} ${EXAMPLE}` }
+          : told(cityIn(cities, town, year), year)),
+        id: s.id,
         ...round,
         trees: !!leaf?.tree,
         water: /(^|-)sea(-|$)/.test(s.id) ? 'sea-water' : 'water',

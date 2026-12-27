@@ -1423,6 +1423,7 @@ function inView(): Asset | undefined {
   const about = seenOf(universe.state.picked);
   return universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
 }
+let titled = '';
 function heading(): { readonly name: string; readonly say: string } {
   const a = inView();
   const low = onGround();
@@ -1878,6 +1879,13 @@ function tell(dt = 0): void {
   if (makeRoom()) resize();
   const w = heading();
   write('#here h2', w.name);
+  if (titled !== `${w.name} ${W}`) {
+    titled = `${w.name} ${W}`;
+    // a word that is too long to end before the eye begins below it
+    const h2 = $('#here h2');
+    h2.classList.remove('long');
+    h2.classList.toggle('long', phone && h2.scrollWidth > h2.clientWidth + 1);
+  }
   write('#here .say', eye.trip ? '' : w.say);
   const id_ = withNow();
   $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
