@@ -5,6 +5,6 @@ fn agx(v0: vec3f) -> vec3f {
   var v = m * max(v0, vec3f(0.0)); v = clamp(log2(max(v, vec3f(1e-10))), vec3f(-12.47393), vec3f(4.026069)); v = (v + 12.47393) / 16.5;
   let x2 = v * v; let x4 = x2 * x2;
   v = 15.5 * x4 * x2 - 40.14 * x4 * v + 31.96 * x4 - 6.868 * x2 * v + 0.4298 * x2 + 0.1191 * v - 0.00232;
-  v = pow(max(v, vec3f(0.0)), vec3f(S.tone.x)); let l = dot(v, vec3f(0.2126, 0.7152, 0.0722)); v = l + S.tone.y * (v - l);
+  v = pow(max(v, vec3f(0.0)), vec3f(contrast().x)); let l = dot(v, vec3f(0.2126, 0.7152, 0.0722)); v = l + contrast().y * (v - l);
   return i * v;
 }

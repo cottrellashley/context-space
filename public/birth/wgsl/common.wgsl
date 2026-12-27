@@ -49,6 +49,7 @@ fn room(uv: vec2f) -> f32 {
   var k = 1.0; for (var i = 0; i < 2; i++) { let q = S.quiet[i]; if (q.z <= 0.0) { continue; } let d = max(abs(uv - q.xy) - q.zw, vec2f(0.0)) * vec2f(S.size.x * S.size.w, 1.0); k = min(k, smoothstep(0.0, 0.11, length(d))); }
   return k;
 }
+fn contrast() -> vec2f { return S.tone.xy; }
 fn sat(x: f32) -> f32 { return clamp(x, 0.0, 1.0); }
 fn hash1(p: vec3u) -> f32 {
   var v = p * vec3u(1664525u, 1013904223u, 1103515245u) + vec3u(1013904223u);

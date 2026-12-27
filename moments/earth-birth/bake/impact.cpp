@@ -202,9 +202,11 @@ static World settle(double mass, double iron, double Tface) {
 static void place(const World &w, double iron, int n, double mp, double X, double Y, double VX, double VY, int first, P3 &q) {
   double mass = w.m.back() + w.m[0], done = 0; int k = 0; unsigned s = 1234 + first; auto rnd = [&] { s = s * 1664525u + 1013904223u; return s / 4294967296.0; };
   auto find = [&](double m) { return std::min<int>(w.m.size() - 1, std::lower_bound(w.m.begin(), w.m.end(), m) - w.m.begin()); };
+  auto radius = [&](double m) { int i = find(m); double m0 = i ? w.m[i - 1] : 0, v0 = i ? std::pow(w.r[i - 1], 3) : 0; return std::cbrt(v0 + (std::pow(w.r[i], 3) - v0) * std::clamp((m - m0) / (w.m[i] - m0), 0.0, 1.0)); };
+  auto within = [&](double r) { int i = std::min<int>(w.r.size() - 1, std::lower_bound(w.r.begin(), w.r.end(), r) - w.r.begin()); double m0 = i ? w.m[i - 1] : 0, v0 = i ? std::pow(w.r[i - 1], 3) : 0; return m0 + (w.m[i] - m0) * std::clamp((r * r * r - v0) / (std::pow(w.r[i], 3) - v0), 0.0, 1.0); };
   while (k < n) {                                                    // shells as thick as the particles are apart
-    int i = find(done * mp); double sp = std::cbrt(mp / w.rho[i]); double r0 = done == 0 ? 0 : std::cbrt(std::max(0.0, std::pow(w.r[i], 3))); double rm = r0 + 0.5 * sp; int j = i; while (j + 1 < (int)w.r.size() && w.r[j] < r0 + sp) j++;
-    int c = std::max(1, (int)std::lround((w.m[j] - done * mp) / mp)); c = std::min(c, n - k); int h = find((done + 0.5 * c) * mp); rm = w.r[h]; double a = rnd() * 2 * PI, b = std::acos(2 * rnd() - 1), t0 = rnd() * 2 * PI;
+    int i = find(done * mp); double sp = std::cbrt(mp / w.rho[i]); double r0 = done == 0 ? 0 : radius(done * mp), rm = r0;
+    int c = std::max(1, (int)std::lround((within(r0 + sp) - done * mp) / mp)); c = std::min(c, n - k); if (n - k - c < 0.6 * c) c = n - k; int h = find((done + 0.5 * c) * mp); rm = c == 1 && k == 0 ? 0 : radius((done + 0.5 * c) * mp); double a = rnd() * 2 * PI, b = std::acos(2 * rnd() - 1), t0 = rnd() * 2 * PI;
     for (int e = 0; e < c; e++, k++) { double z = 1 - (2 * e + 1.0) / c, f = e * PI * (3 - std::sqrt(5.0)) + t0, ro = std::sqrt(1 - z * z); if (c == 1) ro = z = 0; double x = ro * std::cos(f), y = ro * std::sin(f), y2 = y * std::cos(b) - z * std::sin(b), z2 = y * std::sin(b) + z * std::cos(b), x2 = x * std::cos(a) - y2 * std::sin(a), y3 = x * std::sin(a) + y2 * std::cos(a); int d = first + k; q.x[d] = X + rm * x2; q.y[d] = Y + rm * y3; q.z[d] = rm * z2; q.vx[d] = VX; q.vy[d] = VY; q.m[d] = mp; q.u[d] = w.u[h]; q.rho[d] = w.rho[h]; q.h[d] = NEAR * std::cbrt(mp / w.rho[h]); q.kind[d] = (done + 0.5 * c) * mp < iron * mass ? 0 : 1; q.id[d] = d; }
     done += c;
   }

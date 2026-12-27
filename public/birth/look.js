@@ -18,7 +18,7 @@ export async function makeLook(canvas, opts = {}) {
   const ctx = canvas.getContext('webgpu'); const fmt = opts.grab ? 'rgba8unorm' : navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({ device: dev, format: fmt, alphaMode: 'opaque', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
 
-  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'veil', 'sky', 'stars', 'agx', 'post', 'skin', 'smooth', 'strokes', 'pick', 'lines', 'page']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
+  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'veil', 'sky', 'stars', 'agx', 'post', 'skin', 'smooth', 'strokes', 'pick', 'lines', 'ink', 'page']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
   const mod = (label, ...parts) => dev.createShaderModule({ label, code: parts.map((p) => src[p]).join('\n') });
 
   // ---- what every pass can read ----
@@ -52,8 +52,8 @@ export async function makeLook(canvas, opts = {}) {
     skin: compute('skin', ['t3', 's2'], ['common', 'skin']),
     smooth: compute('smooth', ['t2', 's2'], ['common', 'smooth']),
     pick: compute('pick', ['buf', 'buf', 't2', 't2', 't2', 'out', 'out'], ['common', 'strokes', 'pick']),
-    tone: draw('tone', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'page'], 'tone', [{ format: F16 }]),
-    lay: draw('lay', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'page'], 'lay', [{ format: fmt }]),
+    tone: draw('tone', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'ink', 'page'], 'tone', [{ format: F16 }]),
+    lay: draw('lay', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'ink', 'page'], 'lay', [{ format: fmt }]),
     lines: draw('lines', ['buf', 't2', 't2', 't2'], ['common', 'strokes', 'lines'], 'fs', [{ format: fmt, blend: { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } } }], { vis: Ve | Fr, top: 'triangle-strip' }),
     show: draw('show', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'agx', 'post'], 'show', [{ format: fmt }]),
   };
@@ -161,7 +161,7 @@ export function blackbody(T) { return [0.610, 0.546, 0.460].map((l) => { const a
 const wrap = (a) => a - Math.round(a / (2 * Math.PI)) * 2 * Math.PI;
 const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
 const norm = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-function camera(v, aspect) {
+export function camera(v, aspect) {
   const f = norm(v.target.map((x, i) => x - v.eye[i])), r = norm(cross(f, v.up ?? [0, 0, 1])), u = cross(r, f), ty = Math.tan((v.fov ?? 40) * Math.PI / 360), tx = ty * aspect, e = v.eye;
   // clip x and y with w the distance ahead; depth is not used here
   const vp = [r[0] / tx, u[0] / ty, 0, f[0], r[1] / tx, u[1] / ty, 0, f[1], r[2] / tx, u[2] / ty, 0, f[2], -dot(r, e) / tx, -dot(u, e) / ty, 0, -dot(f, e)];
