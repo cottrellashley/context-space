@@ -9,6 +9,7 @@ import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
 import airPass from '../wgsl/air.wgsl?raw';
 import bloomCode from '../wgsl/bloom.wgsl?raw';
 import cornerCode from '../wgsl/corner.wgsl?raw';
+import drawnCode from '../wgsl/drawn.wgsl?raw';
 import frameCode from '../wgsl/frame.wgsl?raw';
 import groundCode from '../wgsl/ground.wgsl?raw';
 import lightCode from '../wgsl/light.wgsl?raw';
@@ -19,6 +20,7 @@ import screenCode from '../wgsl/screen.wgsl?raw';
 import settleCode from '../wgsl/settle.wgsl?raw';
 import shadowCode from '../wgsl/shadow.wgsl?raw';
 import stonePass from '../wgsl/stone.wgsl?raw';
+import toneCode from '../wgsl/tone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
 import { air, airNumbers } from './air.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
@@ -133,7 +135,7 @@ async function main() {
   ) as [GPUBindGroup, GPUBindGroup];
   const common = [sharedCode, noiseCode, frameCode, airNumbers(13), airCode, squaresCode, seaCode].join('\n');
   const make = (name: string, ...more: string[]) => shader(device, name, [common, ...more].join('\n'));
-  const [groundM, stoneM, waterM, airM, openM, lightM, settleM, realM, bloomM] = await Promise.all([
+  const [groundM, stoneM, waterM, airM, openM, lightM, settleM, realM, drawnM, bloomM] = await Promise.all([
     make(
       'ground',
       `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
@@ -155,7 +157,8 @@ async function main() {
     make('open', screenCode, openCode),
     make('light', screenCode, shadowCode, lightCode),
     make('settle', screenCode, settleCode),
-    make('real', screenCode, realCode),
+    make('real', screenCode, toneCode, realCode),
+    make('drawn', screenCode, toneCode, drawnCode),
     shader(device, 'bloom', bloomCode),
   ]);
 
@@ -298,6 +301,8 @@ async function main() {
     vertex: { module: airM, entryPoint: 'whole' },
     fragment: { module: airM, entryPoint: 'sky_round', targets: [{ format: HDR }] },
   });
+  const drawnL = own({ binding: 0, texture: {} }, plain(1), plain(2), deep(3), deep(4));
+  const drawnLine = pass(drawnM, 'drawn', HDR, drawnL);
   const settleLine = pass(settleM, 'settle', HDR, settleL);
   const realLine = pass(realM, 'real', format, lookL);
   const bloomLine = (entryPoint: string) =>
@@ -345,6 +350,7 @@ async function main() {
     const above = s('depth with the sea', 'depth32float');
     const wet = s('lit with the sea', HDR);
     const fresh = s('through air', HDR);
+    const page = s('page', HDR);
     const [hidden, lit, a, b] = [
       s('open', 'r8unorm'),
       s('lit', HDR),
@@ -360,6 +366,7 @@ async function main() {
       return {
         now,
         settle: group(settleL, fresh.view, before.view, paint[3]!.view, above.view),
+        settlePage: group(settleL, page.view, before.view, paint[3]!.view, above.view),
         look: group(lookL, now.view, glow[0]!.view),
         down: glow.map((_, k) =>
           group(downLine.getBindGroupLayout(0), k === 0 ? now.view : glow[k - 1]!.view, smooth),
@@ -398,6 +405,8 @@ async function main() {
           { binding: 5, resource: shadeNear },
         ],
       }),
+      page,
+      drawn: group(drawnL, fresh.view, paint[1]!.view, paint[2]!.view, above.view, depth.view),
       air: group(airL, wet.view, above.view),
       up: glow.map((g) => group(upLine.getBindGroupLayout(0), g.view, smooth)),
     };
@@ -580,7 +589,9 @@ async function main() {
       r.end();
     }
     full(airLine, s.fresh.view, s.air, 'air');
-    full(settleLine, u.now.view, u.settle, 'settle');
+    const drawing = now.look !== 'real';
+    if (drawing) full(drawnLine, s.page.view, s.drawn, 'drawn');
+    full(settleLine, u.now.view, drawing ? u.settlePage : u.settle, 'settle');
     if (!still || count + 1 >= still) {
       const soft = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup, keep: boolean) => {
         const r = encoder.beginRenderPass({

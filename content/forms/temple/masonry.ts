@@ -168,7 +168,7 @@ export class Yard {
     const kind = (i: number) => (typeof kinds === 'number' ? kinds : (kinds[i] ?? MARBLE));
     for (let i = 0; i < n; i++) {
       const [p, q] = [outline[i]!, outline[(i + 1) % n]!];
-      this.sheet(put(from, q), put(from, p), put(to, p), put(to, q), kind(i), 1, steps);
+      this.sheet(put(from, p), put(from, q), put(to, q), put(to, p), kind(i), 1, steps);
     }
     if (!ends) return;
     const middle: [number, number] = [0, 0];

@@ -172,7 +172,12 @@ def build(only=None):
             ok = zz > -1e8; x, y = grid(k); r = np.hypot(x, y)
             # the hole under the temple is level, and the temple covers it
             a = np.radians(AXIS); t = x * np.sin(a) + y * np.cos(a); s_ = -x * np.cos(a) + y * np.sin(a); inside = (np.abs(t) < 22) & (np.abs(s_) < 12.5)
-            zf = np.where(ok, zz + 46.77, np.nan); fill = np.nanmedian(zf[(np.abs(t) < 26) & (np.abs(s_) < 15) & ok]) if ok.any() else 0
+            # the older part of the scan shows what lies round the temple. Inside its walls the ground is guessed from outside
+            m = int(32 / px); f = scan['zt'].shape[0] // (2 * m); box = np.s_[SIDE // 2 - m:SIDE // 2 + m, SIDE // 2 - m:SIDE // 2 + m]
+            zt = np.where(scan['zt'] > -1e8, scan['zt'], np.nan).reshape(2 * m, f, 2 * m, f).mean((1, 3)); ct = cv2.resize(scan['ct'], (2 * m, 2 * m), interpolation=cv2.INTER_AREA)
+            take = np.isfinite(zt) & ~ok[box] & inside[box]; zz[box] = np.where(take, zt, zz[box]); cc[box] = np.where(take[..., None], ct, cc[box]); ok[box] |= take
+            under = (np.abs(t) < 16.7) & (np.abs(s_) < 7.8); ok &= ~under; zf = np.where(ok, zz + 46.77, 0); fill = np.full_like(h, 67.8)
+            for w_ in (9, 4, 1.8, .8): near_ = gaussian_filter((ok & inside | ok).astype(np.float32), w_ / px); part = smooth(.01, .12, near_); fill = fill * (1 - part) + part * gaussian_filter(np.where(ok, zf, 0), w_ / px) / np.maximum(near_, 1e-4)
             zf = np.where(ok, zf, np.where(inside, fill, h)); bl = lambda q: gaussian_filter(q, 22 / px)
             wide_diff = bl(np.where(land, h, 0) - np.where(land, zf, 0)) if px < 0.3 else bl(h - zf)
             keep = smooth(35, 95, r); zf = zf + wide_diff * keep

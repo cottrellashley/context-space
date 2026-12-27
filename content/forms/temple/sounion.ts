@@ -318,14 +318,14 @@ function above(yard: Yard, s: Side): void {
     const cap = 0.112;
     const cutIn = 0.045;
     const w = GLYPH / 2;
-    const line: [number, number][] = [[-w, HALF - cutIn]];
+    const line: [number, number][] = [[t - w, HALF - cutIn]];
     const bar = GLYPH / 9;
-    line.push([-w + bar * 0.75, HALF]);
+    line.push([t - w + bar * 0.75, HALF]);
     for (const k of [-1, 1]) {
-      const c = k * bar * 1.55;
+      const c = t + k * bar * 1.55;
       line.push([c - bar * 0.78, HALF], [c, HALF - cutIn], [c + bar * 0.78, HALF]);
     }
-    line.push([w - bar * 0.75, HALF], [w, HALF - cutIn]);
+    line.push([t + w - bar * 0.75, HALF], [t + w, HALF - cutIn]);
     for (let k = 0; k + 1 < line.length; k++) {
       const [p, q] = [line[k]!, line[k + 1]!];
       yard.sheet(
@@ -340,7 +340,7 @@ function above(yard: Yard, s: Side): void {
     }
     for (const k of [-1, 1]) {
       const [a, b] = [HALF - cutIn, 0.1];
-      const e = k * w;
+      const e = t + k * w;
       if (k > 0)
         yard.sheet(
           s.put(e, b, z[1]),
@@ -455,19 +455,10 @@ function gables(yard: Yard): void {
       const back = face - f * 0.45;
       // the outline turns left as seen from its far end
       if (f > 0) yard.drawn(shape, [back, 0, 0], [face, 0, 0], [0, 1, 0], [0, 0, 1], RED);
-      else
-        yard.drawn(
-          shape
-            .map(([y, z]) => [-y, z] as const)
-            .reverse()
-            .map(([y, z]) => [y, z] as const)
-            .reverse(),
-          [back, 0, 0],
-          [face, 0, 0],
-          [0, -1, 0],
-          [0, 0, 1],
-          RED,
-        );
+      else {
+        const turned = shape.map(([y, z]) => [-y, z] as [number, number]).reverse();
+        yard.drawn(turned, [back, 0, 0], [face, 0, 0], [0, -1, 0], [0, 0, 1], RED);
+      }
     }
     // the sloping cornice, with the gutter on it
     const edge = X + HALF + REACH;
@@ -734,16 +725,22 @@ function house(yard: Yard): void {
   for (const [c, tall] of courses.entries()) {
     const high = Math.min(z + tall, topOf);
     const piece = 1.26;
-    const n = Math.round((front - back) / piece);
-    for (const f of [1, -1])
+    // each long wall ends in a pier
+    const pier = 0.92;
+    const [from, to] = [back + pier, front - pier];
+    const n = Math.round((to - from) / piece);
+    for (const f of [1, -1]) {
+      const y = [f > 0 ? y0 : -y1, f > 0 ? y1 : -y0] as const;
+      // at the front the northern pier still stands, and most of the southern one
+      wall([to + 0.001, y[0] - 0.02, z + 0.001], [front, y[1] + 0.02, high], c, f > 0 || c < 14);
+      wall([back, y[0] - 0.02, z + 0.001], [from - 0.001, y[1] + 0.02, high], c, false);
       for (let i = 0; i < n + (c % 2); i++) {
         const shift = c % 2 ? 0.5 : 0;
-        const a = Math.max(back, back + ((i - shift) * (front - back)) / n);
-        const b = Math.min(front, back + ((i + 1 - shift) * (front - back)) / n);
-        // the end of the northern wall still stands, and the lowest course of the southern one
-        const keep = b > front - 0.2 && (f > 0 || c < 14) ? f > 0 || c < 14 : f < 0 && c === 0 && a > -3;
-        wall([a + 0.001, f > 0 ? y0 : -y1, z + 0.001], [b - 0.001, f > 0 ? y1 : -y0, high], c, keep);
+        const a = Math.max(from, from + ((i - shift) * (to - from)) / n);
+        const b = Math.min(to, from + ((i + 1 - shift) * (to - from)) / n);
+        wall([a + 0.001, y[0], z + 0.001], [b - 0.001, y[1], high], c, f < 0 && c === 0 && a > -3);
       }
+    }
     for (const [x, door] of [
       [5.9, true],
       [-6.3, false],
