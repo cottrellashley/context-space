@@ -121,8 +121,17 @@ export interface FineSquare {
    * before. A line ends on the edge of the square, or where it began.
    */
   readonly lines: readonly (readonly [of: number, points: readonly number[]])[];
-  /** For each lake, the first of which is number 1, how large it is, and some points of all of its shore, in degrees. */
-  readonly lakes: readonly (readonly [size: number, shore: readonly number[]])[];
+  /**
+   * For each lake, the first of which is number 1, how large it is, some points of all of its shore, in degrees, and those
+   * parts of it that were not always there.
+   */
+  readonly lakes: readonly (readonly [size: number, shore: readonly number[], parts?: readonly LakePart[]])[];
+}
+/** A lake, or what of it lies in a box, with the years from which on and until which it was there. Without it there is land. */
+export interface LakePart {
+  readonly box?: readonly [west: number, south: number, east: number, north: number];
+  readonly from?: number;
+  readonly to?: number;
 }
 /**
  * A map of the whole Earth that has a number for each cell of so many degrees, such as one for each kind of country. Each row

@@ -1,5 +1,5 @@
 import { EARTH, toLonLat, type Vec } from './cells.ts';
-import type { Fine, FineSquare } from './rules.ts';
+import type { Fine, FineSquare, LakePart } from './rules.ts';
 import { crossed, EACH, farFrom, onBall, put, winding, wound } from './shore.ts';
 
 /** One degree is cut into so many cells, each way. Each of them has a list of the pieces of shore that run through it. */
@@ -16,6 +16,12 @@ const LARGE = 3e5;
 /** So many squares are kept, and one that could not be read is asked for again after so many thousandths of a second. */
 const [KEEP, AGAIN] = [30, 20_000];
 
+/** Whether a part of a lake was not there in a year. */
+const missing = ({ from, to }: LakePart, year: number): boolean =>
+  year < (from ?? Number.NEGATIVE_INFINITY) || year >= (to ?? Number.POSITIVE_INFINITY);
+const within = ({ box }: LakePart, lon: number, lat: number): boolean =>
+  !box || (lon >= box[0] && lat >= box[1] && lon <= box[2] && lat <= box[3]);
+
 /** The shores in one square, as pieces, and a list of them for each of its cells, row by row from the south-west corner. */
 class Block {
   readonly pieces: Float64Array;
@@ -28,6 +34,12 @@ class Block {
   /** The spot of each cell, and what there is. */
   readonly spots: Float64Array;
   readonly is: Int32Array;
+  /** The parts of lakes that were not always there, each with the number of its lake. */
+  readonly #parts: readonly (readonly [lake: number, part: LakePart])[];
+  /** Those of them that are not there now, and which pieces of shore are not there because of that. */
+  #gone: readonly (readonly [lake: number, part: LakePart])[] = [];
+  #key = '';
+  hidden: Uint8Array | undefined;
   used = 0;
 
   constructor(
@@ -42,6 +54,7 @@ class Block {
     this.pieces = new Float64Array(most * EACH);
     this.of = new Int32Array(most);
     this.levels = Float64Array.from([0, ...lakes.map(([, shore]) => level(shore))]);
+    this.#parts = lakes.flatMap(([, , parts], i) => (parts ?? []).map((part) => [i + 1, part] as const));
     const cells: number[] = [];
     const whose: number[] = [];
     let many = 0;
@@ -83,6 +96,26 @@ class Block {
         c * 3,
       );
     this.is = this.#known(n, many, corner, onBall(west + INSIDE, south + INSIDE));
+  }
+  /** From now on it is as it was in that year. Where a lake was not there yet there is land, and no shore. */
+  at(year: number): void {
+    if (!this.#parts.length) return;
+    const key = this.#parts.map(([, part]) => +missing(part, year)).join('');
+    if (key === this.#key) return;
+    this.#key = key;
+    this.#gone = this.#parts.filter(([, part]) => missing(part, year));
+    this.hidden = this.#gone.length ? new Uint8Array(this.of.length) : undefined;
+    this.hidden?.forEach((_, i, all) => {
+      const of = this.of[i]!;
+      const k = i * EACH;
+      if (of > 1 && this.dry(of >> 1, this.pieces.subarray(k, k + 3) as unknown as Vec)) all[i] = 1;
+    });
+  }
+  /** Whether a spot of a lake is on land now, because that part of the lake is not there. */
+  dry(lake: number, p: Vec): boolean {
+    if (!this.#gone.some(([n]) => n === lake)) return false;
+    const [lon, lat] = toLonLat(p);
+    return this.#gone.some(([n, part]) => n === lake && within(part, lon, lat));
   }
   spot(c: number): Vec {
     return [this.spots[c * 3]!, this.spots[c * 3 + 1]!, this.spots[c * 3 + 2]!];
@@ -185,14 +218,9 @@ export class FineShores {
   #read(n: number): Promise<void> {
     let own = this.#coming.get(n);
     if (!own) {
-      const { cell } = this.#how;
-      const [row, column] = [Math.floor(n / this.#across), n % this.#across];
-      own = this.#how.read(row, column).then(
+      own = this.#how.read(Math.floor(n / this.#across), n % this.#across).then(
         (square) => {
-          const [west, south] = [column * cell - 180, 90 - (row + 1) * cell];
-          const block = new Block(square, this.#how, west, south, this.#level);
-          block.used = ++this.#uses;
-          this.#blocks.set(n, block);
+          this.#cut(n, square);
           this.#coming.delete(n);
           this.#forget();
         },
@@ -206,18 +234,32 @@ export class FineShores {
     }
     return own;
   }
+  #cut(n: number, square: FineSquare): void {
+    const { cell } = this.#how;
+    const [west, south] = [(n % this.#across) * cell - 180, 90 - (Math.floor(n / this.#across) + 1) * cell];
+    const block = new Block(square, this.#how, west, south, this.#level);
+    block.used = ++this.#uses;
+    this.#blocks.set(n, block);
+  }
   /** Lets go of the squares that nobody has needed for the longest time. */
   #forget(): void {
     if (this.#blocks.size <= KEEP) return;
     const [[oldest] = [undefined]] = [...this.#blocks].sort((a, b) => a[1].used - b[1].used);
     if (oldest !== undefined) this.#blocks.delete(oldest);
   }
-  /** The shore near a round piece of ground, or nothing if it is too large for that, or not all has been read. */
-  near(middle: Vec, round: number): FineShore | undefined {
+  /**
+   * The shore near a round piece of ground in a year, or nothing if it is too large for that, or not all has been read. The one
+   * before it does not hold any more after that.
+   */
+  near(middle: Vec, round: number, year: number): FineShore | undefined {
     if (round > LARGE) return undefined;
     const some = this.#squares(middle, round);
     if (some.some((n) => !this.#blocks.has(n))) return undefined;
-    for (const n of some) this.#blocks.get(n)!.used = ++this.#uses;
+    for (const n of some) {
+      const block = this.#blocks.get(n)!;
+      block.at(year);
+      block.used = ++this.#uses;
+    }
     return new FineShore(this, middle, round);
   }
 
@@ -272,12 +314,14 @@ export class FineShores {
       const last = Math.min(to, x + n - 1 - (at % n));
       const block = this.#blocks.get(row * this.#across + Math.floor(at / n));
       if (block) {
-        const { pieces, first, list } = block;
+        const { pieces, first, list, hidden } = block;
         const c = (j % n) * n + (at % n);
         const end = first[c + last - x + 1]!;
         for (let i = first[c]!; i < end; i++) {
-          const far = farFrom(pieces, list[i]!, p);
-          if (far < this.#least) [this.#least, this.#piece, this.#whose] = [far, list[i]!, block];
+          const own = list[i]!;
+          if (hidden?.[own]) continue;
+          const far = farFrom(pieces, own, p);
+          if (far < this.#least) [this.#least, this.#piece, this.#whose] = [far, own, block];
         }
       }
       x = last + 1;
@@ -301,6 +345,10 @@ export class FineShores {
       from === to
         ? block.is[c]!
         : crossed(block.pieces, block.of, block.spot(c), p, block.list, from, to, block.is[c]!);
+    if (is > 1 && block.dry(is >> 1, p)) {
+      this.height = 0;
+      return 1;
+    }
     this.height = block.levels[is >> 1] ?? 0;
     return is;
   }

@@ -1,0 +1,58 @@
+import { readdirSync, readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { type CoastMap, type CoastSquare, coastAt, dated, type Lake, waterIn } from '../src/index.ts';
+
+const at = (name: string) => new URL(`../src/data/${name}`, import.meta.url);
+const read = (name: string) => JSON.parse(readFileSync(at(`${name}.json`), 'utf8'));
+const map: CoastMap = read('coasts');
+const lakes: Lake[] = read('lakes');
+const all = new Map<string, CoastSquare>(
+  readdirSync(at('coasts'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => [f.slice(0, -5), read(`coasts/${f.slice(0, -5)}`)]),
+);
+const squareAt = (lon: number, lat: number): CoastSquare =>
+  all.get(`${Math.floor((90 - lat) / map.cell)}-${Math.floor((lon + 180) / map.cell)}`)!;
+const water = (lon: number, lat: number, year = 2000) => {
+  const square = squareAt(lon, lat);
+  return waterIn(square, coastAt(map, square, lon, lat), lakes, [lon, lat], year);
+};
+
+describe('a lake with a name', () => {
+  it('is known by its outline in every square that it is in, and no other lake is taken for it', () => {
+    for (const lake of lakes) {
+      const own = squareAt(...lake.at);
+      const [size, shore] = own.lakes[(coastAt(map, own, ...lake.at) >> 1) - 1]!;
+      for (const [name, square] of all)
+        for (const one of square.lakes) {
+          const same = one[0] === size && one[1].join() === shore.join();
+          const [found] = dated({ ...square, lakes: [one] }, [{ ...lake, made: 1000 }]).lakes;
+          expect(!!found![2], `${lake.name} in ${name}`).toBe(same);
+        }
+    }
+  });
+  it('is found at a spot in it', () => {
+    for (const lake of lakes) expect(water(...lake.at, lake.made ?? 1900)?.lake?.name).toBe(lake.name);
+    expect(water(-87.5, 42)?.lake?.name).toBe('Lake Michigan');
+    expect(water(-87.5, 42)?.size).toBeUndefined();
+    expect(water(50, 42)).toMatchObject({ size: 397052, lake: { water: 'salt' } });
+  });
+  it('is only there from the year in which people made it until it was gone', () => {
+    const [nasser, dnieper] = [
+      [32.77, 23.14],
+      [35.18, 47.56],
+    ] as const;
+    expect(water(...nasser, 1752)).toBeUndefined();
+    expect(water(...nasser, 1980)?.lake?.name).toBe('Lake Nasser');
+    expect([1950, 1990, 2024].map((year) => !!water(...dnieper, year))).toEqual([false, true, false]);
+    // the next one up the river has the same outline
+    expect([1950, 1990, 2024].map((year) => !!water(35.2, 48.55, year))).toEqual([true, true, true]);
+  });
+});
+
+it('a lake without a name still has a size', () => {
+  const [name, square] = [...all].find(([, s]) => s.lakes.length > 40)!;
+  const own = square.lakes.findIndex(([size]) => !lakes.some((l) => l.size === size));
+  const found = waterIn(square, (own + 1) * 2 + 1, lakes, [0, 0], 1900);
+  expect(found, name).toEqual({ size: square.lakes[own]![0] });
+});

@@ -367,7 +367,7 @@ export class Seeds {
     const [now, then] = [this.#shores, this.#older];
     this.#here.held = !!now && !!then && year < then.before;
     if (now && then && this.#here.held) this.#shore = then.near(p, wide, year, this.#standing(year), now);
-    else this.#shore = this.#fine?.near(p, wide) ?? (now && new Shore(now, p, wide));
+    else this.#shore = this.#fine?.near(p, wide, year) ?? (now && new Shore(now, p, wide));
     [this.#dry, this.#asked] = [undefined, undefined];
     this.#calm.clear();
     [this.#middle, this.#reach] = [p, wide];

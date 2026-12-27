@@ -8,6 +8,7 @@ import {
   greyOf,
   heightsOf,
   type Kind,
+  type Lake,
   type Lines,
   OLDER,
   type People,
@@ -21,6 +22,7 @@ import coastMap from '@hkp/nature/coasts.json?url';
 import scale from '@hkp/nature/heights.json?url';
 import picture from '@hkp/nature/heights.png?url';
 import kinds from '@hkp/nature/kinds.json?url';
+import lakes from '@hkp/nature/lakes.json?url';
 import lines from '@hkp/nature/lines.json?url';
 import livings from '@hkp/nature/livings.json?url';
 import rivers from '@hkp/nature/rivers.json?url';
@@ -186,21 +188,24 @@ export async function shoreIn(row: number, column: number): Promise<CoastSquare>
   const url = `${import.meta.env.BASE_URL}coasts/${row}-${column}.json?${made}`;
   return (await fetch(url, { cache: 'force-cache' })).json();
 }
+/** The lakes that have a name, how salt they are, and since when those are there that people have made. */
+export const lakeNames = (): Promise<readonly Lake[]> => fromFile<readonly Lake[]>(lakes);
 
 /** Where the land lay before the ice ages. It is large, and only read when somebody goes so far back. */
 export const older = (): Promise<Ages> => fromFile<Ages>(ages);
 
 /** The rules that the whole Earth is grown from. */
 export async function rules(): Promise<Nature> {
-  const [t, shores, map, heights, streams] = await Promise.all([
+  const [t, shores, map, named, heights, streams] = await Promise.all([
     read(),
     fromFile<Coasts>(coasts),
     shoreMap(),
+    lakeNames(),
     highland(),
     fromFile<GreatRivers>(rivers),
   ]);
   const own = {
-    ...{ coasts: shores, fine: { ...map, read: shoreIn } },
+    ...{ coasts: shores, fine: { ...map, read: shoreIn }, lakes: named },
     ...{ people: t.people, heights, rivers: riversOf(streams) },
   };
   const all = (more?: Ages): Nature => {

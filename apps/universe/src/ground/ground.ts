@@ -233,13 +233,14 @@ export class Ground {
   /** What the place is like at a date. */
   scene(ago: number): Scene | undefined {
     const [year, old, known] = [2026 - ago, ago > 1e5, this.#known];
+    const [lon, lat] = this.#around(this.#spot);
     // where an old sea was is known best from what has been grown there
-    const at = old ? this.#around(this.#spot) : this.#at;
-    const id = old ? known?.land.rules(at, this.#year)?.setting.id : undefined;
+    const id = old ? known?.land.rules([lon, lat], this.#year)?.setting.id : undefined;
+    const shore = known?.shore(lon, lat, year);
     const when = old ? ago.toPrecision(5) : Math.round(ago / 5);
-    const key = [...at.map((x) => x!.toFixed(2)), when, id, known?.has(year)].join();
-    if (key !== this.#seen.key)
-      this.#seen = { key, scene: known?.scene(...(at as [number, number]), year, id) };
+    const water = shore?.is === 'lake' ? (shore.lake?.name ?? shore.size) : shore?.is;
+    const key = [lon.toFixed(2), lat.toFixed(2), when, id, known?.has(year), water].join();
+    if (key !== this.#seen.key) this.#seen = { key, scene: known?.scene(lon, lat, year, id) };
     return this.#seen.scene;
   }
   /** Whether anything with a leaf to go into grows at a spot at a date. */

@@ -14,7 +14,18 @@ import {
 } from '@hkp/nature';
 import stepsFile from '@hkp/nature/steps.json?url';
 import type { Leaf, Scene } from './setting.ts';
-import { drawn, fromFile, type Look, type Looks, older, read } from './tables.ts';
+import {
+  drawn,
+  fromFile,
+  type Look,
+  type Looks,
+  lakeNames,
+  older,
+  read,
+  shoreIn,
+  shoreMap,
+} from './tables.ts';
+import { type Shore, toldOf, Waters } from './waters.ts';
 
 export type { Look };
 
@@ -69,6 +80,8 @@ export interface Found {
   readonly hands: readonly Hand[];
   /** What a place was like in a year. If it has been grown there, `id` says as what. */
   scene(lon: number, lat: number, year: number, id?: string): Scene | undefined;
+  /** Whether a place that somebody is at is land, sea or a lake, once that has been read. Before the ice ages it is not known. */
+  shore(lon: number, lat: number, year: number): Shore | undefined;
   /** What everything is made of, one size after another. */
   readonly steps: readonly Step[];
   /** Whether there was land in a year, and for older times also all round it, as far as that is known yet. */
@@ -85,7 +98,15 @@ export async function gather(): Promise<Found> {
       : [0, 1].map(() =>
           handOf(undefined, new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })),
         );
-  const [all, steps] = await Promise.all([read(), fromFile<readonly Step[]>(stepsFile)]);
+  const [all, steps, map, named] = await Promise.all([
+    read(),
+    fromFile<readonly Step[]>(stepsFile),
+    shoreMap(),
+    lakeNames(),
+  ]);
+  const waters = new Waters(map, named, shoreIn);
+  const shore = (lon: number, lat: number, year: number): Shore | undefined =>
+    year > OLDER ? waters.at(lon, lat, year, true) : undefined;
   const round = drawn(all).settings.filter((s) => 'at' in s.where || 'box' in s.where);
   const byName = new Map(all.kinds.map((k) => [k.id, k]));
   let ages: Ages | undefined;
@@ -110,30 +131,43 @@ export async function gather(): Promise<Found> {
     kinds: byName,
     hands,
     scene: (lon, lat, year, id) => {
-      const map = then(lon, lat, year);
+      const [map, today] = [then(lon, lat, year), shore(lon, lat, year)];
       const spot = {
         ...{ lon, lat, year: Math.min(year, 2025), as: id?.split('/')[0] },
+        ...(today && { land: today.is !== 'sea' }),
         ...(map && { land: map.kind === 'land', laid: (map.north[0] + map.north[1]) / 2 }),
       };
       const wild = settingAt(all, spot);
       if (!wild) return undefined;
       const { setting: s } = peopled(all.people, wild, spot);
+      const round = {
+        worked: s.patches.some((p) => p.cover === 'field'),
+        snow: SNOW[wild.setting.id] ?? 0,
+      };
+      // the land round a lake is as it would be without it
+      if (today?.is === 'lake')
+        return { id: 'lake', ...toldOf(today), ...round, trees: false, salt: today.lake?.water === 'salt' };
       const leaf = leafOf(s, byName);
       return {
         ...{ id: s.id, name: s.name },
         say: `${s.say} What stands here is an example.`,
-        worked: s.patches.some((p) => p.cover === 'field'),
+        ...round,
         trees: !!leaf?.tree,
-        snow: SNOW[wild.setting.id] ?? 0,
+        salt: /(^|-)sea(-|$)/.test(s.id),
         ...(leaf && { leaf: leaf.leaf }),
         ...(leaf?.tree && { tree: leaf.tree }),
       };
     },
+    shore,
     steps,
     has: (year) => year > OLDER || !!ages,
     dry: (lon, lat, year) => {
       const dry = (x: number, y: number): boolean => (then(x, y, year)?.kind ?? 'land') === 'land';
-      if (year > OLDER) return zoneAt(all.zones, lon, lat) !== undefined;
+      if (year > OLDER) {
+        // whoever looks for land asks all round, so nothing is sent for here
+        const today = waters.at(lon, lat, year);
+        return today ? today.is === 'land' : zoneAt(all.zones, lon, lat) !== undefined;
+      }
       // the coast winds by up to a third of a cell of that map
       return dry(lon, lat) && [-1, 1].every((d) => dry(lon + d, lat) && dry(lon, lat + d));
     },

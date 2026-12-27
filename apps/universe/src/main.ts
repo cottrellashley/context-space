@@ -641,7 +641,7 @@ const GROUNDS: Readonly<Record<string, string>> = {
 };
 /** The ground that one can go into at the spot. */
 function groundHere(): string | undefined {
-  if (land.wet) return /(^|-)sea(-|$)/.test(land.scene(is.ago)?.id ?? '') ? 'sea-water' : 'water';
+  if (land.wet) return land.scene(is.ago)?.salt ? 'sea-water' : 'water';
   return land.under && GROUNDS[land.under] ? land.under : undefined;
 }
 /** Whether the way down leads into the ground: because the reader chose it, or because nothing there has a leaf. */

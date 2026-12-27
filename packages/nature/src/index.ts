@@ -12,6 +12,7 @@ export {
   zoneAt,
 } from './find.ts';
 export { greyOf, heightsOf, type Lines, type Scale } from './heights.ts';
+export { dated, type Lake, type Water, waterIn } from './lakes.ts';
 export { type People, partAt, peopled, peopledAround, regionAt, type Totals, type Ways } from './people.ts';
 export { type GreatRivers, riversOf } from './rivers.ts';
 export type * from './types.ts';
