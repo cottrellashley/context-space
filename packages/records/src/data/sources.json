@@ -61,6 +61,8 @@
  "wp-hume": {"title":"David Hume, Wikipedia","url":"https://en.wikipedia.org/wiki/David_Hume"},
  "wp-priestley": {"title":"Joseph Priestley, Wikipedia","url":"https://en.wikipedia.org/wiki/Joseph_Priestley"},
  "wp-jefferson": {"title":"Thomas Jefferson, Wikipedia","url":"https://en.wikipedia.org/wiki/Thomas_Jefferson"},
+ "aps-coulomb": {"title":"Coulomb measures the electric force, American Physical Society","url":"https://www.aps.org/apsnews/2016/06/coulomb-measures-electric-force"},
+ "mt-coulomb": {"title":"Charles Augustin de Coulomb, MacTutor","url":"https://mathshistory.st-andrews.ac.uk/Biographies/Coulomb/"},
  "wp-dalibard": {"title":"Thomas-François Dalibard, Wikipedia","url":"https://en.wikipedia.org/wiki/Thomas-Fran%C3%A7ois_Dalibard"},
  "wp-alliance": {"title":"Treaty of Alliance (1778), Wikipedia","url":"https://en.wikipedia.org/wiki/Treaty_of_Alliance_(1778)"},
  "wp-cook-1": {"title":"First voyage of James Cook, Wikipedia","url":"https://en.wikipedia.org/wiki/First_voyage_of_James_Cook"},
