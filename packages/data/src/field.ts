@@ -399,11 +399,8 @@ export class Fields {
     this.#all.set(id, one);
     return one;
   }
-  /**
-   * What something was like on a globe at a date, such as the `height` of the ground on the `moon`. It answers at once. There
-   * is no answer for a date before the first field or after the last.
-   */
-  at(globe: string, of: string, when: Moment): Stage | undefined {
+  /** All fields of a kind on a globe, in the order of their dates. */
+  #row(globe: string, of: string): readonly ReturnType<typeof stepOf>[] {
     if (this.#rows?.of !== this.file) this.#rows = { of: this.file, by: new Map() };
     const name = `${globe} ${of}`;
     let row = this.#rows.by.get(name);
@@ -412,7 +409,18 @@ export class Fields {
       row = all.map(([id, f]) => stepOf(this.get(id)!, f)).sort((a, b) => order(a.from, b.from));
       this.#rows.by.set(name, row);
     }
-    return stageAt(row, when);
+    return row;
+  }
+  /**
+   * What something was like on a globe at a date, such as the `height` of the ground on the `moon`. It answers at once. There
+   * is no answer for a date before the first field or after the last.
+   */
+  at(globe: string, of: string, when: Moment): Stage | undefined {
+    return stageAt(this.#row(globe, of), when);
+  }
+  /** The first field after a date. What it says can have been so for some time before. */
+  next(globe: string, of: string, when: Moment): Field | undefined {
+    return this.#row(globe, of).find((s) => order(s.from, when) > 0)?.field;
   }
   open(part: Part, stop?: AbortSignal): Promise<Uint8Array> {
     return open(this.#get, part, stop);

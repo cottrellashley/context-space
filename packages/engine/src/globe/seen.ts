@@ -1,4 +1,4 @@
-import { sideOf, type Vec3 } from '@hkp/contract';
+import { sideOf, TILE_STEPS, type Vec3 } from '@hkp/contract';
 import { dot, long, type Pose } from '../maths.ts';
 import type { Room } from '../where/room.ts';
 import { EACH, MIDDLE, type Patch } from './patch.ts';
@@ -73,26 +73,42 @@ export class Lay {
   }
 }
 
+/** How many metres apart the numbers of a tile are, on a globe with this radius. */
+export const grainOf = (level: number, radius: number): number => (sideOf(level) * radius) / TILE_STEPS;
+
+/** A cell that is seen, and what is seen of it. */
+export interface Found {
+  readonly patch: Patch;
+  /** How many metres of ground lie under a pixel where it is seen from closest by. */
+  readonly step: number;
+  /** How far its middle is from that of the picture. */
+  readonly off: number;
+}
+
+/** No cell is ever finer than this. On the Earth its numbers are 2 mm apart. */
+const LAST = 24;
 const [P, Q] = [new Float64Array(3), new Float64Array(3)];
 
 /**
- * The cells of a globe that somebody sees, down to a level. What lies behind the horizon or beside the picture is left out.
- * It never leaves out what is seen, and may give a few cells that are not.
+ * The cells of a globe that somebody sees, each as fine as it takes for its numbers to lie about as close together as the
+ * pixels there, from the middle of the picture out. What lies behind the horizon or beside the picture is left out. It never
+ * leaves out what is seen, and may give a few cells that are not.
  *
- * `between` says how low and how high the ground of a cell can be. If it does not know, what is known of the cell that holds
- * it counts.
+ * `pixel` is how wide a pixel is at the middle of the room, in the room. `between` says how low and how high the ground of a
+ * cell can be. If it does not know, what is known of the cell that holds it counts.
  */
 export const cellsIn = (
   lay: Lay,
   sight: Sight,
-  level: number,
+  pixel: number,
   tops: readonly Patch[],
   all: Range,
   between: (patch: Patch) => Range | undefined = () => undefined,
-): Patch[] => {
+): Found[] => {
   const { room, globe, flat, radius } = lay.lies;
   const { x, y, toward, near } = sight;
   const [from, to] = [Math.min(all[0], 0), Math.max(all[1], 0)];
+  const metres = room.pose.by;
 
   // which way the middle of what is seen lies from the middle of the globe, and how far round from there anything is seen
   let way: Vec3;
@@ -101,7 +117,7 @@ export const cellsIn = (
     const { at } = room.globe!;
     const [lon, lat] = [(at[0] * Math.PI) / 180, (at[1] * Math.PI) / 180];
     way = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
-    reach = (4 * room.pose.by + 8 * (to - from)) / radius;
+    reach = (4 * metres + 8 * (to - from)) / radius;
   } else {
     const far = near > 0 ? 1 / near : 1e6;
     const off: Vec3 = [0, 1, 2].map((k) => -toward[k]! * far - globe.at[k]!) as unknown as Vec3;
@@ -111,20 +127,30 @@ export const cellsIn = (
       Math.acos(Math.min(1, (radius * globe.by) / Math.max(away, 1e-30))) + Math.acos(radius / (radius + to));
   }
   /** The least cosine of what may be seen, for a cell of each level: its corners can lie farther off than its spots. */
-  const least = Array.from({ length: level + 1 }, (_, l) =>
+  const least = Array.from({ length: LAST + 1 }, (_, l) =>
     Math.cos(Math.min(Math.PI, reach + sideOf(l) * 0.45)),
   );
 
+  let step = 0;
+  let off = 0;
+  /** Whether a cell is seen. If it is, `step` and `off` are those of the cell after that. */
   const shows = (patch: Patch, [low, high]: Range): boolean => {
-    const { spots, cell } = patch;
+    const {
+      spots,
+      cell: { level },
+    } = patch;
     let most = -1;
     for (let k = 0; k < 9; k++) {
       const s = k * EACH;
       most = Math.max(most, spots[s]! * way[0] + spots[s + 1]! * way[1] + spots[s + 2]! * way[2]);
     }
-    if (most < least[cell.level]!) return false;
-    if (cell.level < 2) return true;
+    if (most < least[level]!) return false;
+    const side = sideOf(level);
+    // the closest spot of a cell can lie closer than any of the nine that are looked at
+    const closer = near * side * radius * globe.by * 0.35;
     let [left, right, foot, top, behind] = [Infinity, -Infinity, Infinity, -Infinity, 0];
+    step = Infinity;
+    off = 0;
     for (let k = 0; k < 9; k++) {
       const s = k * EACH;
       // where it is at a height of 0, and how far a metre up moves it
@@ -140,14 +166,20 @@ export const cellsIn = (
       }
       if (flat > 0) {
         lay.page(patch, k, Q);
-        const up = lay.true_ / Math.max(Math.hypot(ux, uy), 0.03) / room.pose.by;
+        const up = lay.true_ / Math.max(Math.hypot(ux, uy), 0.03) / metres;
         px += (Q[0]! - px) * flat;
         py += (Q[1]! - py) * flat;
-        pz += (-room.globe!.at[2] / room.pose.by - pz) * flat;
+        pz += (-room.globe!.at[2] / metres - pz) * flat;
         dx -= dx * flat;
         dy -= dy * flat;
         dz += (up - dz) * flat;
       }
+      // how much ground lies under a pixel there, if its face is turned to the eye
+      const [vx, vy, vz] = [px * near + toward[0], py * near + toward[1], pz * near + toward[2]];
+      const facing = -(dx * vx + dy * vy + dz * vz) / (Math.hypot(dx, dy, dz) * Math.hypot(vx, vy, vz));
+      const own = 1 + near * (px * toward[0] + py * toward[1] + pz * toward[2]) - closer;
+      if (own < 1e-4) step = 0;
+      else if (facing > 0) step = Math.min(step, pixel * metres * own * Math.max(facing, 0.05) ** -0.75);
       for (let e = 0; e < 2; e++) {
         const h = e ? high : low;
         const [ax, ay, az] = [px + dx * h, py + dy * h, pz + dz * h];
@@ -162,21 +194,27 @@ export const cellsIn = (
         if (cx > right) right = cx;
         if (cy < foot) foot = cy;
         if (cy > top) top = cy;
+        if (k === MIDDLE) off += Math.hypot(cx, cy) / 2;
       }
     }
+    // all of it is turned away, and only its hills look over the horizon
+    if (step === Infinity) step = pixel * metres * 0.05 ** -0.75;
+    if (level < 2) return true;
     if (behind) return behind < 18;
     // between two spots the ground bends out a little
-    const [a, b] = [(right - left) * sideOf(cell.level) * 0.15, (top - foot) * sideOf(cell.level) * 0.15];
+    const [a, b] = [(right - left) * side * 0.15, (top - foot) * side * 0.15];
     return right + a >= -1 && left - a <= 1 && top + b >= -1 && foot - b <= 1;
   };
 
-  const out: Patch[] = [];
+  const out: Found[] = [];
   const down = (patch: Patch, range: Range): void => {
     const own = between(patch) ?? range;
     if (!shows(patch, own)) return;
-    if (patch.cell.level >= level) out.push(patch);
+    const { level } = patch.cell;
+    // `grain_of` in the shader rounds in the same way
+    if (level >= LAST || grainOf(level, radius) <= step * Math.SQRT2) out.push({ patch, step, off });
     else for (const kid of patch.kids) down(kid, own);
   };
   for (const patch of tops) down(patch, all);
-  return out;
+  return out.sort((a, b) => a.off - b.off);
 };

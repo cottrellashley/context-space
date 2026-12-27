@@ -1,7 +1,7 @@
-// The ground of a globe. In front of this stand the words of the contract, the form, `room`, `thing`, `cells`, `maps`, `layers`
-// and `pen`.
+// The ground of a globe. In front of this stand the words of the contract, the form, `room`, `thing`, `cells`, `maps`, `layers`,
+// `pen` and `surface`.
 //
-// The globe is drawn in cells of one size, each a net of small squares. The net is laid on the ball, or on the page, or
+// The globe is drawn in cells, each a net of small squares. The net is laid on the ball, or on the page, or
 // somewhere between the two, and then lifted to the height that the form gives. What is finer than the net is still seen,
 // because every pixel asks for its own slope.
 
@@ -67,7 +67,7 @@ fn ground_in_room(l: Lies, high: f32) -> vec3f {
   var at = vec3f(0.0);
   if (flat_ < 1.0) {
     let m = its.thing.out_;
-    let v = l.ball + l.up * high;
+    let v = (l.ball + l.up * high) / its.thing.metres;
     at = patches[cell_].at + vec3f(dot(m[0].xyz, v), dot(m[1].xyz, v), dot(m[2].xyz, v));
   }
   if (flat_ > 0.0) {
@@ -136,8 +136,8 @@ struct OnGround {
   @location(4) @interpolate(flat) cell: u32,
 }
 
-/// A corner of the net, lifted to its height.
-fn corner_at(i: u32, cell: u32) -> OnGround {
+/// A corner of the net, lifted to its height, or to so many metres below it.
+fn corner_at(i: u32, cell: u32, below: f32) -> OnGround {
   begin();
   cell_ = cell;
   let ij = vec2i(vec2u(i % ROW, i / ROW)) - 1;
@@ -147,7 +147,7 @@ fn corner_at(i: u32, cell: u32) -> OnGround {
   let l = lies_at(o.spot);
   by_ = l.by;
   let step = step_at(ground_in_room(l, 0.0), l.up) * 256.0 / f32(NET);
-  var high = height(spot_of(o.spot, l.ball, l.up, step));
+  var high = height(spot_of(o.spot, l.ball, l.up, step)) - below;
   if (any(ij != on)) { high -= patches[cell_].fold; }
   o.ball = l.ball;
   o.at = ground_in_room(l, high);
@@ -157,13 +157,15 @@ fn corner_at(i: u32, cell: u32) -> OnGround {
 }
 
 @vertex fn ground_corner(@builtin(vertex_index) i: u32, @builtin(instance_index) cell: u32) -> OnGround {
-  var o = corner_at(i, cell);
+  var o = corner_at(i, cell, 0.0);
   o.screen = room.clip * vec4f(o.at, 1.0);
   return o;
 }
-/// The same ground, as the lamp sees it.
+/// The same ground, as the lamp sees it. Its net has other corners there, so between them it can lie a little higher than on
+/// the picture. It is put a pixel lower, so that no ground is ever in the shade of itself.
 @vertex fn ground_shade(@builtin(vertex_index) i: u32, @builtin(instance_index) cell: u32) -> @builtin(position) vec4f {
-  let at = room.shade[SHADE] * vec4f(corner_at(i, cell).at, 1.0);
+  let below = 2.0 / (room.high * room.size.y) * room.metres;
+  let at = room.shade[SHADE] * vec4f(corner_at(i, cell, below).at, 1.0);
   return vec4f(at.xy, clamp(at.z, 0.0, 1.0), 1.0);
 }
 
@@ -184,36 +186,14 @@ fn asked_at(v: OnGround) -> Ground {
 @fragment fn ground_seen(v: OnGround) -> Layers {
   let at = asked_at(v);
   let s = ground(at);
-  let loose = drift(v.screen.xy);
-  let slanted = dot(patches[cell_].middle + v.ball, SLANTED);
-  let level = level_lines(
-    vec2f(at.height, change(at.height)), vec2f(slanted, change(slanted)),
-    level_of(vec3f(0.0, 0.0, dot(at.normal, at.up))), loose,
-  );
-  let own = own_lines(vec2f(s.rule.x, change(s.rule.x)), vec2f(s.rule.y, change(s.rule.y)), loose);
-  let line = select(select(level, own, s.rule.x < 1e29), NO_LINE, s.hand == BARE);
-  var o: Layers;
-  o.colour = vec4f(s.colour, s.open);
-  o.face = folded(faced_in_room(s.normal, at.up));
-  o.ink = vec4f(line, 0.0, s.made);
-  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), 1.0, false);
-  return o;
+  let level = level_of(vec3f(0.0, 0.0, dot(at.normal, at.up)));
+  let line = lines_of(s, at.height, dot(patches[cell_].middle + v.ball, SLANTED), level, v.screen.xy);
+  return for_screen(s, faced_in_room(s.normal, at.up), line, v.screen.xy);
 }
 
 /// To a plate.
 @fragment fn ground_kept(v: OnGround) -> Raw {
   let at = asked_at(v);
   let s = ground(at);
-  var o: Raw;
-  o.colour = vec4f(s.colour, s.open);
-  o.face = folded(faced_in_room(s.normal, at.up));
-  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), 1.0, true);
-  o.high = v.at.z * room.metres + room.base;
-  o.made = vec2f(s.made, its.thing.turn);
-  o.rule = ruling(s.rule, dpdx(s.rule), dpdy(s.rule));
-  return o;
-}
-
-fn change(x: f32) -> f32 {
-  return length(vec2f(dpdx(x), dpdy(x)));
+  return for_plate(s, faced_in_room(s.normal, at.up), v.at.z * room.metres + room.base);
 }

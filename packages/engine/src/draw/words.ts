@@ -18,6 +18,7 @@ import room from '../../wgsl/room.wgsl?raw';
 import solid from '../../wgsl/solid.wgsl?raw';
 import sparks from '../../wgsl/sparks.wgsl?raw';
 import strokes from '../../wgsl/strokes.wgsl?raw';
+import surface from '../../wgsl/surface.wgsl?raw';
 import thing from '../../wgsl/thing.wgsl?raw';
 import tone from '../../wgsl/tone.wgsl?raw';
 import { Structs } from './struct.ts';
@@ -105,7 +106,7 @@ export const mapsOf = (form: Form): string => {
     const age = streams.findIndex((s) => s.of === since);
     const all = typeof usual === 'number' ? [usual] : usual;
     // the later of the two dates says when each place went over to it
-    const [ages, from] = since ? [age, `i32(${first(age)} + GRAINS)`] : [i, '-16'];
+    const [ages, from] = since ? [age, `ages_of(${i}u, ${age}u)`] : [i, '-16'];
     const read = all.map(
       (u, b) =>
         `read_map(tiles_${i}, tiles_${ages}, ${first(i)}, ${from}, ${b}, ${u.toPrecision(9)}, at, ${date(i)})`,
@@ -165,6 +166,7 @@ export const solidOf = (
     ],
     ['the engine: layers', layers],
     ['the engine: pen', pen],
+    ['the engine: surface', surface],
     ['the engine: solid', solid],
   ]);
 
@@ -190,6 +192,7 @@ export const groundOf = (form: Form, shader: string, shade: number): Shader =>
     ],
     ['the engine: layers', layers],
     ['the engine: pen', pen],
+    ['the engine: surface', surface],
     ['the engine: ground', ground],
   ]);
 

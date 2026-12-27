@@ -12,9 +12,8 @@ import {
   type Vec3,
   type View,
 } from '@hkp/contract';
-import type { Fields } from '@hkp/data';
+import { type Fields, mapsFrom } from '@hkp/data';
 import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT, unit } from '@hkp/engine';
-import { mapsOf, onBall } from '../pens/globe.ts';
 
 const MOON = metres('1737.4 km');
 const FRAME = { id: 'moon', kind: 'space' } as unknown as Frame;
@@ -43,9 +42,8 @@ export const makeRun = async (
   fields: Fields,
   format: GPUTextureFormat,
 ) => {
-  const painter = await Painter.make(device, format);
-  const whole = onBall(form, await mapsOf(fields, 'moon'), 360);
-  const brush = await Brush.make(painter.tray, whole, file, record.files);
+  const painter = await Painter.make(device, format, { maps: mapsFrom(fields) });
+  const brush = await Brush.make(painter.tray, form, file, record.files);
   const numbers = Object.fromEntries(
     Object.entries(form.asks ?? {}).map(([name, ask]) => [name, ask.usual ?? 0]),
   );
@@ -73,9 +71,14 @@ export const makeRun = async (
         exposure: 2.4,
         night: 1,
       },
-      things: [{ brush, pose: () => ({ at: from, axes: STRAIGHT, by: 1 / across }), state }],
+      things: [
+        {
+          ...{ brush, pose: () => ({ at: from, axes: STRAIGHT, by: 1 / across }), state },
+          globe: { id: 'moon', radii: [MOON, MOON], when },
+        },
+      ],
       ...{ shaded: { half: [1.05 / across, 1.05 / across], low: -1.05 / across, high: 1.05 / across } },
-      hollow: 0.004,
+      hollow: 0,
     };
   };
 

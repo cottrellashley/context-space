@@ -42,6 +42,10 @@ export default form({
     const heat = Math.min(1, Math.max(0, (age - numbers.hard!) / 100));
     return { age, relief: numbers.relief!, heat: heat * heat * (3 - 2 * heat) };
   },
+  maps: {
+    rise: { of: 'height', usual: 0, since: 'since' },
+    lava: { of: 'lava', usual: 0, since: 'since' },
+  },
   lists: {
     blows: { from: 'blows', of: 'vec4u', count: BLOWS },
     rims: { from: 'rims', of: 'vec2u', count: RIMS },

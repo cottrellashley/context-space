@@ -42,7 +42,12 @@ export const drawer = async (w: number, h: number, block: string) => {
   const page = device.createTexture({ size: [w, h], format: 'rgba8unorm', usage });
   const row = Math.ceil((w * 4) / 256) * 256;
   return async (look: Look) => {
-    run.draw(page.createView(), w, h, look);
+    // the first time round it asks for the tiles of the maps, and it is drawn again until all of them are there
+    do {
+      run.draw(page.createView(), w, h, look);
+      await device.queue.onSubmittedWorkDone();
+      await new Promise((go) => setTimeout(go, 50));
+    } while (run.painter.tray.atlas.coming);
     const back = device.createBuffer({
       size: row * h,
       usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ,

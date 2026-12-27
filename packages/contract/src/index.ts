@@ -6,6 +6,7 @@ export * from './form.ts';
 export * from './frame.ts';
 export * from './ktx2.ts';
 export * from './length.ts';
+export * from './maps.ts';
 export * from './mesh-file.ts';
 export * from './moment.ts';
 export * from './page.ts';

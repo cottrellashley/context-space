@@ -1,10 +1,12 @@
 // The face of the Moon. How high it is, when each place last changed and where lava lies was worked out beforehand.
 
-fn height(at: Ground) -> f32 { return rise(at.up) * state.relief; }
+fn height(at: Ground) -> f32 { return rise(at) * state.relief; }
+fn slope(at: Ground) -> vec2f { return rise_slope(at) * state.relief; }
 
 fn ground(at: Ground) -> Surface {
-  let dark = lava(at.up);
-  let ago = rise_ago(at.up);
+  let dark = lava(at);
+  // in million years
+  let ago = rise_ago(at) * 1e-6;
   // broken rock is bright at first, and darkens in some hundred million years
   let fresh = exp(-max(ago, 0.0) / 90.0) * (1.0 - dark);
   var s = plain(mix(vec3f(0.135, 0.128, 0.118) * (1.0 + 0.75 * fresh), vec3f(0.052, 0.054, 0.060), dark), at.normal);
