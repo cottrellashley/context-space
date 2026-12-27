@@ -29,10 +29,12 @@ fn path(bit: Bit, after: f32) -> Way {
   let melted = blackbody(outside(t.heat));
   let spray = blackbody(mix(900.0, 2300.0, fresh)) + 0.15 * shine() / (away * away) + 0.12 * lamp.light;
   let here = t.here * mix(smoothstep(2400.0, 2900.0, t.heat) * (1.0 - beside), 1.0, t.loose);
-  return Way(at, here, mix(melted, spray, t.loose));
+  // some strokes are bold, and most are fine
+  let bold = 0.3 + 0.7 * pow(bit.chance.x, 3.0);
+  return Way(at, here * here * bold, mix(melted, spray, t.loose));
 }
 
-/// How many years long a stroke is.
+/// How many years long a stroke is. While time runs so fast that a bit goes farther in one picture, it is as long as that.
 fn stay(bit: Bit) -> f32 {
-  return (0.14 + 0.16 * smoothstep(2.0, 7.0, state.hour)) / HOURS;
+  return max((0.14 + 0.16 * smoothstep(2.0, 7.0, state.hour)) / HOURS, now.shutter);
 }

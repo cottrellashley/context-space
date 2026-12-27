@@ -84,5 +84,20 @@
     "title": "History of the solar nebula from meteorite paleomagnetism, Science Advances 7",
     "by": "B. P. Weiss, X.-N. Bai and R. R. Fu",
     "url": "https://doi.org/10.1126/sciadv.aba5967"
+  },
+  "wisdom-holman-1991": {
+    "title": "Symplectic maps for the n-body problem, Astronomical Journal 102",
+    "by": "J. Wisdom and M. Holman",
+    "url": "https://doi.org/10.1086/115978"
+  },
+  "duncan-1998": {
+    "title": "A Multiple Time Step Symplectic Algorithm for Integrating Close Encounters, Astronomical Journal 116",
+    "by": "M. J. Duncan, H. F. Levison and M. H. Lee",
+    "url": "https://doi.org/10.1086/300541"
+  },
+  "chambers-1999": {
+    "title": "A hybrid symplectic integrator that permits close encounters between massive bodies, Monthly Notices of the Royal Astronomical Society 304",
+    "by": "J. E. Chambers",
+    "url": "https://doi.org/10.1046/j.1365-8711.1999.02379.x"
   }
 }

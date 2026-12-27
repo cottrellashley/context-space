@@ -151,7 +151,7 @@
       }
     ],
     "computed": [
-      "The paths of 24 small worlds from 5 million years on, with Jupiter and Saturn on their paths, and which ran into which (bake/growth.cpp).",
+      "The paths of 24 small worlds from 5 million years on, with Jupiter and Saturn on their paths, and which ran into which (content/assets/small-worlds/bake/growth.cpp).",
       "The great impact: two worlds of rock and iron, as many bits of matter that press on and pull at one another (content/assets/great-impact/bake/impact.cpp).",
       "How the two fell towards each other before that, as two bodies."
     ],
