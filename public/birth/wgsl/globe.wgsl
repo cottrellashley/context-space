@@ -3,7 +3,9 @@ struct Globe {
   right: vec4f, up: vec4f, fwd: vec4f, eye: vec4f,      // the eye against the middle of the world, in radii of it
   size: vec4f, sun: vec4f, axis: vec4f,                 // axis: what the lines are ruled round; and how far the ground lifts them
   show: vec4f,                                          // how strongly the relief is drawn, seconds, lines apart, strength
-  other: vec4f,                                         // another world in the sky: where, and how large
+  other: vec4f,                                         // the young Earth: where it is, and how large
+  young: vec4f,                                         // how molten its surface is, how much steam and cloud lies over it, how much sea; and how the Moon itself still glows
+  otherUp: vec4f,
   viewProj: mat4x4f, many: vec4f,                       // how many craters there are now; -
   quiet: array<vec4f, 2>,
 };
