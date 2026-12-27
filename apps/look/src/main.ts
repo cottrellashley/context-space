@@ -41,6 +41,7 @@ import { steer } from './steer.ts';
 import {
   add,
   along,
+  brightest,
   dot,
   EARTH,
   flipped,
@@ -116,7 +117,7 @@ async function main() {
       { binding: 15, visibility: V | F, texture: { viewDimension: '3d' } },
     ],
   });
-  const frame = buffer(device, 'frame', 592, GPUBufferUsage.UNIFORM);
+  const frame = buffer(device, 'frame', 608, GPUBufferUsage.UNIFORM);
   const stop = { minFilter: 'linear', magFilter: 'linear', mipmapFilter: 'linear' } as const;
   const round = { ...stop, addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 8 } as const;
   const skyMap = sheet(device, 'sky', [256, 144], 'rgba16float');
@@ -555,7 +556,8 @@ async function main() {
     );
     count = 0;
   };
-  const raw = new Float32Array(148);
+  const raw = new Float32Array(152);
+  const thrown: { m: M4; middle: V3; year: number; light: V3; again: boolean }[] = [];
   let last: { m: M4; eye: V3 } | undefined;
   let count = 0;
   stand(want.view, {
@@ -577,6 +579,13 @@ async function main() {
     const s = all;
     const { tall } = now;
     const light = sun(now.when, land.lon, land.lat);
+    const lamp = brightest(
+      now.when,
+      land.lon,
+      land.lat,
+      unit(add([0, 0, EARTH], eye.at)),
+      Math.hypot(eye.at[0], eye.at[1], eye.at[2] + EARTH) - EARTH,
+    );
     const toward: V3 = [
       Math.sin(eye.turn) * Math.cos(eye.lean),
       Math.cos(eye.turn) * Math.cos(eye.lean),
@@ -608,11 +617,34 @@ async function main() {
     raw.set([w, h, ...shake], 76);
     raw.set([now.exposure + opened(eye.at, light), count + 1, now.look === 'real' ? 0 : 1, EARTH], 80);
     raw.set([...toward, 6], 84);
-    const shades = REACH.map((r) => along(light, add(eye.at, toward, r * 0.75), r, DEEP, SHADE));
-    for (const [k, m] of shades.entries()) raw.set(m, 88 + k * 16);
+    // the shadows of far things stand still, so they are drawn again only when the eye, the light or the year has moved
+    const turn_ = [0, 1 + (count % 2)];
+    REACH.forEach((r, k) => {
+      const middle = add(eye.at, toward, r * 0.75);
+      const old = thrown[k];
+      const moved = old
+        ? Math.max(
+            Math.hypot(...add(middle, old.middle, -1)) / (r * 0.05),
+            Math.abs(now.year - old.year) * 1e5,
+            (1 - dot([lamp[0], lamp[1], lamp[2]], old.light)) * 1e6,
+          )
+        : 1e9;
+      const again = k === 0 || !old || moved > 6 || (moved > 1 && turn_.includes(k)) || still > 0;
+      if (again)
+        thrown[k] = {
+          m: along([lamp[0], lamp[1], lamp[2]], middle, r, DEEP, SHADE),
+          middle,
+          year: now.year,
+          light: [lamp[0], lamp[1], lamp[2]],
+          again: true,
+        };
+      else old!.again = false;
+    });
+    for (const [k, one] of thrown.entries()) raw.set(one.m, 88 + k * 16);
     raw.set([...REACH, 0], 136);
     raw.set([still > 0 ? count + 1 : 0, now.fair, 0, 0], 140);
-    raw.set(water.steep, 144);
+    raw.set(lamp, 144);
+    raw.set(water.steep, 148);
     device.queue.writeBuffer(frame, 0, raw);
     last = { m: stillM, eye: [...eye.at] };
 
@@ -634,6 +666,7 @@ async function main() {
     const nearTemple = Math.hypot(...eye.at) < 30_000;
     const lowEnough = unlay(eye.at).h - over < 2000;
     REACH.forEach((reach, k) => {
+      if (!thrown[k]!.again) return;
       const r = encoder.beginRenderPass({
         colorAttachments: [],
         depthStencilAttachment: {

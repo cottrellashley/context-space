@@ -12,6 +12,7 @@ struct Frame {
   shade: array<mat4x4f, 3>,
   reach: vec4f,         // half the width of each shadow picture, in metres
   tune: vec4f,
+  lamp: vec4f,          // the way to the Sun, or at night to the Moon, and how bright it is beside the Sun
   steep: vec4f,         // how steep the waves of each patch are, and those finer than all
 }
 @group(0) @binding(0) var<uniform> F: Frame;

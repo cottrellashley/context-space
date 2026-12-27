@@ -53,7 +53,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   let px = vec2i(v.at.xy); let z = depth_at(px); let toward = way(v.uv); let sea = is_sea(px); let k = fine(); let q_ = v.at.xy / k;
   let up_here = normalize(vec3f(F.eye.xy, F.eye.z + F.globe)); let lofty = above_sea(F.eye);
   // how dark the page is
-  let page = max(eased(0.03, -0.13, dot(up_here, F.sun)), eased(12000.0, 160000.0, lofty));
+  let night_ = eased(-0.045, -0.135, dot(up_here, F.sun)); let space = eased(12000.0, 160000.0, lofty);
 
   let rel = select(toward * 1e7, spot_at(v.uv, max(z, 1e-12)), z > 0.0); let far = length(rel); let p = rel + F.eye; let is_sky = z <= 0.0;
   let drift = textureSampleLevel(cloud_far, smooth_stop, v.uv, 0.0); let cloud_way = exp2(textureLoad(cloud_far, vec2i(min(v.uv, vec2f(0.9999)) * vec2f(textureDimensions(cloud_far))), 0).r); let cloud = select(1.0 - drift.g, 0.0, cloud_way > far);
@@ -61,9 +61,11 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   // colour as nature has it, a little blurred
   var sum = vec3f(0.0); for (var i = 0; i < 9; i++) { let d = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) / F.size * k; sum += min(textureSampleLevel(seen, smooth_stop, v.uv + d * 1.3, 0.0).rgb, vec3f(4.0)) / 9.0; }
   let lens_ = exp2(F.exposure + 0.8); let c = agx(sum * lens_); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722));
+  // night does not fall everywhere at once: it takes the dark places first and the bright sky last
+  let page = clamp(max(night_, space) * 1.9 - 0.9 * eased(0.05, 0.7, tone) * step(0.001, 1.0 - max(night_, space)), 0.0, 1.0);
   let tooth = noise(vec3f(q_ * 0.42, 1.0)); let blot = select(patchy(p, far), noise(toward * 9.0), is_sky);
   let step_ = mix(tone, washes(clamp(tone + 0.045 * blot, 0.0, 1.0), 5.0), select(0.65, 0.30, is_sky));
-  let hue = max(mix(vec3f(1.0), c / max(tone, 0.02), select(select(1.30, 0.92, sea), 1.05, is_sky)), vec3f(0.0)) * select(vec3f(1.0), vec3f(0.90, 1.06, 0.96), sea);
+  let hue = max(mix(vec3f(1.0), c / max(tone, 0.02), select(select(1.30, 0.92, sea), 1.05, is_sky)), vec3f(0.0)) * select(vec3f(1.0), mix(vec3f(0.90, 1.06, 0.96), vec3f(1.0), cloud), sea);
 
   var line_ = 0.0; var fill = 1.0; var air = 1.0; let dark = 0.80 * eased(0.70, 0.06, tone); let bright = eased(0.02, 0.75, tone); let much = mix(dark, bright, page);
   if (is_sky) {

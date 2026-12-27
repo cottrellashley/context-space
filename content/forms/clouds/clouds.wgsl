@@ -56,7 +56,7 @@ fn clouds_look(eye: vec3f, d: vec3f, far: f32, pixel: f32, dice: f32, steps: i32
   else if (h < MID) { low = vec2f(0.0, select(b.y, a.x, a.x > 0.0)); if (a.x <= 0.0) { top = vec2f(b.y, c.y); } }
   else { let start = select(0.0, max(c.x, 0.0), h > HIGH); if (h > HIGH && c.y <= 0.0) { return Cloud(vec3f(0.0), 1.0, 1e9); } top = vec2f(start, select(c.y, b.x, b.x > 0.0)); if (b.x > 0.0) { low = vec2f(b.x, select(b.y, a.x, a.x > 0.0)); } }
   var end = far; if (floor_.x > 0.0) { end = min(end, floor_.x); } if (h < HIGH) { end = min(end, 110000.0); }
-  let glance = dot(d, F.sun); let phase = array<f32, 3>(cloud_phase(glance, 0.80), cloud_phase(glance, 0.45), cloud_phase(glance, 0.15));
+  let glance = dot(d, F.lamp.xyz); let phase = array<f32, 3>(cloud_phase(glance, 0.80), cloud_phase(glance, 0.45), cloud_phase(glance, 0.15));
   var light = vec3f(0.0); var through = 1.0; var sum = 0.0; var weight = 0.0;
   for (var part = 0; part < 2; part++) {
     let is_low = (part == 0) == (h < MID); var s = select(top, low, is_low); s.y = min(s.y, end); if (s.y <= s.x || through < 0.01) { continue; }
@@ -67,12 +67,12 @@ fn clouds_look(eye: vec3f, d: vec3f, far: f32, pixel: f32, dice: f32, steps: i32
       let thick = much * cloud_thick(high); let up = v / length(v);
       // how much cloud lies between here and the Sun
       var tau = 0.0; var reach = 50.0; var gone = 0.0;
-      for (var k = 0; k < 5; k++) { let w = v + F.sun * (gone + reach * 0.5); let hw = length(w) - F.globe; if (hw > LOW && hw < HIGH) { tau += cloud_at(w, hw, over, max(wide, reach), fair, k < 2) * cloud_thick(hw) * reach; } gone += reach; reach *= 2.3; }
-      let sun = air_sun(v / F.globe, F.sun); let sky = air_sky(v / F.globe, up, F.sun);
+      for (var k = 0; k < 5; k++) { let w = v + F.lamp.xyz * (gone + reach * 0.5); let hw = length(w) - F.globe; if (hw > LOW && hw < HIGH) { tau += cloud_at(w, hw, over, max(wide, reach), fair, k < 2) * cloud_thick(hw) * reach; } gone += reach; reach *= 2.3; }
+      let sun = air_sun(v / F.globe, F.lamp.xyz) * F.lamp.w; let sky = air_sky(v / F.globe, up, F.sun);
       // light that has been sent on many times goes deeper and forgets where it came from
       var back = vec3f(0.0); var a_ = 1.0; var b_ = 1.0;
       for (var o = 0; o < 3; o++) { back += sun * a_ * phase[o] * exp(-tau * b_); a_ *= 0.62; b_ *= 0.24; }
-      let x = clamp((high - LOW) / 2200.0, 0.0, 1.0); back = back * 1.55 + sky * (0.30 + 0.45 * x) + sun * max(dot(up, F.sun), 0.0) * 0.05 * (1.0 - x);
+      let x = clamp((high - LOW) / 2200.0, 0.0, 1.0); back = back * 1.55 + sky * (0.30 + 0.45 * x) + sun * max(dot(up, F.lamp.xyz), 0.0) * 0.05 * (1.0 - x);
       let pass_ = exp(-thick * long); let share = through * (1.0 - pass_); light += back * share; sum += t * share; weight += share; through *= pass_;
       if (through < 0.01) { break; }
     }
@@ -88,7 +88,7 @@ fn cloud_phase(c: f32, g: f32) -> f32 {
 
 /// How much sunlight the clouds let down to a place, 0 to 1.
 fn cloud_shade(v: vec3f, fair: f32, wide: f32) -> f32 {
-  let l = length(v); if (l - F.globe > MID || dot(v, F.sun) < 0.0) { return 1.0; } var tau = 0.0; let at = array<f32, 4>(1300.0, 1900.0, 2700.0, 7600.0); let deep = array<f32, 4>(500.0, 700.0, 900.0, 3500.0);
-  for (var i = 0; i < 4; i++) { let t = cloud_ball(v, F.sun, F.globe + at[i]).y; if (t <= 0.0) { continue; } let w = v + F.sun * t; tau += cloud_at(w, at[i], clouds_over(w, wide), max(wide, 120.0), fair, false) * cloud_thick(at[i]) * deep[i]; }
+  let l = length(v); if (l - F.globe > MID || dot(v, F.lamp.xyz) < 0.0) { return 1.0; } var tau = 0.0; let at = array<f32, 4>(1300.0, 1900.0, 2700.0, 7600.0); let deep = array<f32, 4>(500.0, 700.0, 900.0, 3500.0);
+  for (var i = 0; i < 4; i++) { let t = cloud_ball(v, F.lamp.xyz, F.globe + at[i]).y; if (t <= 0.0) { continue; } let w = v + F.lamp.xyz * t; tau += cloud_at(w, at[i], clouds_over(w, wide), max(wide * 4.0, 120.0), fair, false) * cloud_thick(at[i]) * deep[i]; }
   return 0.06 + 0.94 * exp(-tau * 0.55);
 }

@@ -111,15 +111,13 @@ export function along(light: V3, middle: V3, reach: number, deep: number, points
   return times(o, t);
 }
 
-/** Where the Sun stands, for a moment in universal time. Good to a hundredth of a degree in our own centuries. */
-export function sun(when: Date, lon: number, lat: number): V3 {
-  const d = when.getTime() / 86_400_000 - 10957.5;
+/** From a place among the stars, by longitude and latitude along the path of the Sun, to where it stands in the sky. */
+function overhead(d: number, along: number, off: number, lon: number, lat: number): V3 {
   const rad = Math.PI / 180;
-  const g = (357.529 + 0.98560028 * d) * rad;
-  const l = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
   const e = (23.439 - 0.00000036 * d) * rad;
-  const ra = Math.atan2(Math.cos(e) * Math.sin(l), Math.cos(l));
-  const dec = Math.asin(Math.sin(e) * Math.sin(l));
+  const [cl, sl, cb, sb] = [Math.cos(along), Math.sin(along), Math.cos(off), Math.sin(off)];
+  const ra = Math.atan2(Math.cos(e) * sl * cb - Math.sin(e) * sb, cl * cb);
+  const dec = Math.asin(Math.sin(e) * sl * cb + Math.cos(e) * sb);
   const hour = (280.46061837 + 360.98564736629 * d + lon) * rad - ra;
   const p = lat * rad;
   return [
@@ -127,4 +125,45 @@ export function sun(when: Date, lon: number, lat: number): V3 {
     Math.sin(dec) * Math.cos(p) - Math.cos(dec) * Math.sin(p) * Math.cos(hour),
     Math.sin(dec) * Math.sin(p) + Math.cos(dec) * Math.cos(p) * Math.cos(hour),
   ];
+}
+
+const days = (when: Date) => when.getTime() / 86_400_000 - 10957.5;
+
+/** Where the Sun stands, for a moment in universal time. Good to a hundredth of a degree in our own centuries. */
+export function sun(when: Date, lon: number, lat: number): V3 {
+  const d = days(when);
+  const rad = Math.PI / 180;
+  const g = (357.529 + 0.98560028 * d) * rad;
+  const l = (280.459 + 0.98564736 * d + 1.915 * Math.sin(g) + 0.02 * Math.sin(2 * g)) * rad;
+  return overhead(d, l, 0, lon, lat);
+}
+
+/** Where the Moon stands, good to about a degree. */
+export function moon(when: Date, lon: number, lat: number): V3 {
+  const d = days(when);
+  const rad = Math.PI / 180;
+  const m = (134.963 + 13.064993 * d) * rad;
+  const turn = (297.85 + 12.190749 * d) * rad;
+  const l =
+    (218.316 +
+      13.176396 * d +
+      6.289 * Math.sin(m) +
+      1.274 * Math.sin(2 * turn - m) +
+      0.658 * Math.sin(2 * turn)) *
+    rad;
+  return overhead(d, l, 5.128 * Math.sin((93.272 + 13.22935 * d) * rad) * rad, lon, lat);
+}
+
+/**
+ * What throws the shadows: the Sun, or the Moon once the Sun is well down. The last number is how bright it is beside the
+ * Sun. A full Moon is about 400,000 times fainter, and a half Moon ten times fainter than that.
+ */
+export function brightest(when: Date, lon: number, lat: number, up: V3, high: number): [...V3, number] {
+  const s = sun(when, lon, lat);
+  const low = dot(s, up);
+  if (low > -0.07 || high > 60_000) return [...s, 1];
+  const m = moon(when, lon, lat);
+  const lit = (1 - dot(s, m)) / 2;
+  const dusk = Math.min(1, Math.max(0, (-0.07 - low) / 0.09));
+  return [...m, 2.5e-6 * lit ** 3.3 * dusk];
 }

@@ -23,10 +23,10 @@ fn past_things(p: vec3f, n: vec3f, spin: f32) -> f32 {
 
 /// How much of the Sun is seen past hills, by walking over the land towards it.
 fn past_hills(p: vec3f, start: f32, jitter: f32) -> f32 {
-  let q = unlay(p); let h = above_sea(p); let d = F.sun.xy; let level = length(d); if (F.sun.z > 0.75) { return 1.0; }
+  let q = unlay(p); let h = above_sea(p); let d = F.lamp.xy; let level = length(d); if (F.lamp.z > 0.75) { return 1.0; }
   // only right near the place, where the flat map and the globe agree. Farther off, the slope of the land says enough
   let far = length(q); if (far > 6e5) { return 1.0; }
-  let up = normalize(vec3f(p.xy, p.z + F.globe)); let rise = dot(F.sun, up); let along = normalize(F.sun - up * rise); let to = normalize(vec2f(along.xy));
+  let up = normalize(vec3f(p.xy, p.z + F.globe)); let rise = dot(F.lamp.xyz, up); let along = normalize(F.lamp.xyz - up * rise); let to = normalize(vec2f(along.xy));
   let slope = rise / sqrt(max(1e-4, 1.0 - rise * rise)); var seen = 1.0; var t = start * (1.0 + jitter);
   for (var i = 0; i < 22; i++) {
     let g = ground_height(q + to * t, t * 0.12) ; let ray = h + t * slope + t * t / (2.0 * F.globe);

@@ -23,12 +23,12 @@ struct Water { @location(0) light: vec4f, @location(1) moved: vec2f }
   // a wave never shows its back
   let back = dot(n, -toward); if (back < 0.02) { n = normalize(n - toward * (0.02 - back)); }
   let facing = max(dot(n, -toward), 0.02); let dice = chance(v.clip.xy);
-  let sun = air_sun(g, F.sun); var seen = 1.0; if (sun.r > 1e-4) { seen = past_hills(p + up * 0.5, max(6.0, far * 0.01), dice); if (far < 1200.0) { seen *= past_things(p, up, dice * 6.283); } }
-  let above = air_sky(g, up, F.sun); let falls = sun * seen * max(dot(up, F.sun), 0.0) + above;
+  let sun = air_sun(g, F.lamp.xyz) * F.lamp.w; var seen = 1.0; if (sun.r > 1e-10) { seen = past_hills(p + up * 0.5, max(6.0, far * 0.01), dice); if (far < 1200.0) { seen *= past_things(p, up, dice * 6.283); } }
+  let above = air_sky(g, up, F.sun); let falls = sun * seen * max(dot(up, F.lamp.xyz), 0.0) + above;
 
   // what lies under it, bent towards the eye
   let bent = refract(toward, n, 0.75); let steep = max(-dot(bent, up), 0.2); let long = deep / steep;
-  let sun_long = deep / sqrt(1.0 - (1.0 - pow(max(dot(up, F.sun), 0.0), 2.0)) * 0.5625);
+  let sun_long = deep / sqrt(1.0 - (1.0 - pow(max(dot(up, F.lamp.xyz), 0.0), 2.0)) * 0.5625);
   var under = vec3f(0.0);
   if (deep < 70.0) {
     let to = F.still * vec4f(v.p + bent * min(long, 30.0), 1.0); var look = to.xy / to.w * vec2f(0.5, -0.5) + 0.5;
@@ -43,7 +43,7 @@ struct Water { @location(0) light: vec4f, @location(1) moved: vec2f }
   if (wide < 1.0) { sky = textureSampleLevel(sky_map, smooth_round, sky_uv(r), 0.0).rgb; }
   if (wide > 0.0) { sky = mix(sky, air_look(g + up * 1e-6, r, 1e9, F.sun, 6, 0.5).light, wide); }
   // the glitter of the Sun: how many small faces are tilted just so
-  let h = normalize(F.sun - toward); let hz = max(dot(h, up), 0.01); let east = turn(q, vec3f(1.0, 0.0, 0.0)); let north = turn(q, vec3f(0.0, 1.0, 0.0));
+  let h = normalize(F.lamp.xyz - toward); let hz = max(dot(h, up), 0.01); let east = turn(q, vec3f(1.0, 0.0, 0.0)); let north = turn(q, vec3f(0.0, 1.0, 0.0));
   let tilt = -vec2f(dot(h, east), dot(h, north)) / hz - face.slope; let s2 = face.rough + 2.2e-5;
   let glint = sun * seen * exp(-dot(tilt, tilt) / s2) / s2 * (0.02 + 0.98 * pow(1.0 - max(dot(h, -toward), 0.0), 5.0)) / (4.0 * max(facing, sqrt(face.rough) * 0.5) * hz * hz * hz * hz);
 
