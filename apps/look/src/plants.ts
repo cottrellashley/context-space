@@ -5,10 +5,10 @@ import { dot, type V3 } from './view.ts';
 
 /** How many sprays, how wide each is, and up to how far away in metres. */
 const GRADES = [
-  [520, 0.36, 22],
-  [150, 0.62, 70],
-  [40, 0.95, 230],
-  [12, 1.45, 900],
+  [560, 0.4, 16],
+  [150, 0.68, 60],
+  [46, 0.95, 220],
+  [14, 1.4, 900],
 ] as const;
 
 interface Patch {
@@ -58,19 +58,19 @@ export async function plants(
     patches.at(-1)!.count++;
   }
   const stands = filled(device, 'shrubs', f, GPUBufferUsage.VERTEX);
-  const grades = GRADES.map(([sprays, wide]) => {
-    const g = shrub(sprays, wide);
+  const grades = GRADES.map(([sprays, wide], i) => {
+    const g = shrub(sprays, wide, i < 1);
     return {
       corners: filled(device, 'shrub', g.corners, GPUBufferUsage.VERTEX),
       threes: filled(device, 'shrub threes', g.threes, GPUBufferUsage.INDEX),
       count: g.threes.length,
     };
   });
-  const map = sheet(device, 'leaves', [512, 512], 'rgba8unorm', { mips: 6 });
+  const map = sheet(device, 'leaves', [1024, 512], 'rgba8unorm', { mips: 6 });
   device.queue.copyExternalImageToTexture(
     { source: leaves() },
     { texture: map.texture, premultipliedAlpha: true },
-    [512, 512],
+    [1024, 512],
   );
   const encoder = device.createCommandEncoder();
   shrink(map.texture, encoder);

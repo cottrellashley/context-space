@@ -1,9 +1,10 @@
 import { shader as airCode } from '../../../content/forms/air/form.ts';
 import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
 import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
+import grassCode from '../../../content/forms/grass/grass.wgsl?raw';
 import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
 import shrubCode from '../../../content/forms/shrub/shrub.wgsl?raw';
-import { temple } from '../../../content/forms/temple/sounion.ts';
+import { STANDS, temple } from '../../../content/forms/temple/sounion.ts';
 import stoneCode from '../../../content/forms/temple/stone.wgsl?raw';
 import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
@@ -12,6 +13,7 @@ import bloomCode from '../wgsl/bloom.wgsl?raw';
 import cornerCode from '../wgsl/corner.wgsl?raw';
 import drawnCode from '../wgsl/drawn.wgsl?raw';
 import frameCode from '../wgsl/frame.wgsl?raw';
+import grassPass from '../wgsl/grass.wgsl?raw';
 import groundCode from '../wgsl/ground.wgsl?raw';
 import lightCode from '../wgsl/light.wgsl?raw';
 import openCode from '../wgsl/open.wgsl?raw';
@@ -26,6 +28,7 @@ import toneCode from '../wgsl/tone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
 import { air, airNumbers } from './air.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
+import { grass } from './grass.ts';
 import { load } from './land.ts';
 import { CELLS, piece, pieces } from './net.ts';
 import { panel } from './panel.ts';
@@ -138,7 +141,7 @@ async function main() {
   ) as [GPUBindGroup, GPUBindGroup];
   const common = [sharedCode, noiseCode, frameCode, airNumbers(13), airCode, squaresCode, seaCode].join('\n');
   const make = (name: string, ...more: string[]) => shader(device, name, [common, ...more].join('\n'));
-  const [groundM, stoneM, shrubM, waterM, airM, openM, lightM, settleM, realM, drawnM, bloomM] =
+  const [groundM, stoneM, shrubM, grassM, waterM, airM, openM, lightM, settleM, realM, drawnM, bloomM] =
     await Promise.all([
       make(
         'ground',
@@ -163,6 +166,7 @@ async function main() {
         paintedCode,
         shrubPass.replace('SHADE *', 'F.shade[CASCADE] *'),
       ),
+      make('grass', grassCode, paintedCode, grassPass),
       make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
       make('air', screenCode, airPass),
       make('open', screenCode, openCode),
@@ -295,6 +299,35 @@ async function main() {
       fragment: { module: shrubM, entryPoint: 'shrub_dark', targets: [] },
     }),
   );
+  const meadow = grass(device, land);
+  const grassLayout = device.createPipelineLayout({ bindGroupLayouts: [layout] });
+  // no grass grows on the terrace of the temple
+  const clear = {
+    CLEAR_LONG: STANDS.long,
+    CLEAR_WIDE: STANDS.wide,
+    CLEAR_TURN: (STANDS.turn * Math.PI) / 180,
+  };
+  const grassLine = device.createRenderPipeline({
+    label: 'grass',
+    layout: grassLayout,
+    vertex: { module: grassM, entryPoint: 'grass_net', buffers: meadow.buffers, constants: clear },
+    primitive: { topology: 'triangle-list', cullMode: 'none' },
+    depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+    fragment: { module: grassM, entryPoint: 'grass_paint', targets: PAINT.map((f) => ({ format: f })) },
+  });
+  const grassShade = device.createRenderPipeline({
+    label: 'grass shade',
+    layout: grassLayout,
+    vertex: { module: grassM, entryPoint: 'grass_shade', buffers: meadow.buffers, constants: clear },
+    primitive: { topology: 'triangle-list', cullMode: 'none' },
+    depthStencil: {
+      format: 'depth32float',
+      depthCompare: 'greater',
+      depthWriteEnabled: true,
+      depthBias: -2,
+      depthBiasSlopeScale: -2,
+    },
+  });
   const pass = (module: GPUShaderModule, entryPoint: string, to: GPUTextureFormat, l: GPUBindGroupLayout) =>
     device.createRenderPipeline({
       label: entryPoint,
@@ -579,6 +612,10 @@ async function main() {
         r.setPipeline(shrubShade[k]!);
         r.setBindGroup(1, grown.group);
         grown.draw(r, eye.at, [], 1, { at: c, reach });
+        if (k === 0) {
+          r.setPipeline(grassShade);
+          meadow.draw(r, eye.at, [], 40, 1);
+        }
       }
       r.end();
     });
@@ -604,6 +641,8 @@ async function main() {
         r.setPipeline(shrubLine);
         r.setBindGroup(1, grown.group);
         grown.draw(r, eye.at, planes);
+        r.setPipeline(grassLine);
+        meadow.draw(r, eye.at, planes);
       }
       r.end();
     }

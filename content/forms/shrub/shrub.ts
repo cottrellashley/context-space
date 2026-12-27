@@ -17,8 +17,11 @@ export interface Shrub {
   threes: Uint32Array<ArrayBuffer>;
 }
 
-/** `sprays` is how many there are, and `wide` how wide each is. Fewer and wider ones do for a shrub that is far away. */
-export function shrub(sprays: number, wide: number, seed = 7): Shrub {
+/**
+ * `sprays` is how many there are, and `wide` how wide each is. Fewer and wider
+ * ones do for a shrub that is far away.
+ */
+export function shrub(sprays: number, wide: number, near: boolean, seed = 7): Shrub {
   const random = chance(seed);
   const corners: number[] = [];
   const threes: number[] = [];
@@ -57,71 +60,95 @@ export function shrub(sprays: number, wide: number, seed = 7): Shrub {
       for (let k = 0; k < 3; k++)
         corners.push(at[k]! + ((other[k]! / o) * u + grow[k]! * (v - 0.7)) * size * 0.5);
       corners.push(...out);
-      corners.push(((which % 2) + (u + 1) / 2) / 2, (Math.floor(which / 2) + 1 - v / 2) / 2);
+      corners.push(((which % 2) + (near ? 0 : 2) + (u + 1) / 2) / 4, (Math.floor(which / 2) + 1 - v / 2) / 2);
     }
     threes.push(first, first + 1, first + 2, first, first + 2, first + 3);
   }
   return { corners: new Float32Array(corners), threes: new Uint32Array(threes) };
 }
 
-/** Four sprays of small leathery leaves. Red is how light a leaf is, green how near its middle, and alpha its shape. */
+/**
+ * Sprays of small leathery leaves. The left half holds four single sprays, for shrubs that are near. The right half holds
+ * four clusters of many sprays, for far ones. Red is how light a leaf is, green which way it leans, blue is wood, and
+ * alpha is the shape.
+ */
 export function leaves(size = 512): OffscreenCanvas {
-  const canvas = new OffscreenCanvas(size, size);
+  const canvas = new OffscreenCanvas(size * 2, size);
   const c = canvas.getContext('2d')!;
   const random = chance(21);
   const half = size / 2;
   const leaf = (x: number, y: number, turn: number, long: number, light: number) => {
+    const lean = Math.round(255 * random());
     c.save();
     c.translate(x, y);
     c.rotate(turn);
-    c.fillStyle = `rgb(${light} 128 0)`;
+    c.fillStyle = `rgb(${light} ${lean} 0)`;
     c.beginPath();
-    c.moveTo(0, 0);
-    c.bezierCurveTo(long * 0.28, -long * 0.3, long * 0.75, -long * 0.26, long, 0);
-    c.bezierCurveTo(long * 0.75, long * 0.26, long * 0.28, long * 0.3, 0, 0);
+    c.ellipse(long * 0.5, 0, long * 0.5, long * 0.19, 0, 0, 7);
     c.fill();
-    c.strokeStyle = `rgb(${Math.min(255, light + 46)} 128 0)`;
-    c.lineWidth = Math.max(1, long * 0.05);
+    c.fillStyle = `rgb(${Math.min(255, light + 40)} ${lean} 0)`;
     c.beginPath();
-    c.moveTo(0, 0);
-    c.lineTo(long * 0.92, 0);
-    c.stroke();
+    c.ellipse(long * 0.5, -long * 0.08, long * 0.42, long * 0.09, 0, 0, 7);
+    c.fill();
     c.restore();
   };
-  for (let q = 0; q < 4; q++) {
-    c.save();
-    c.beginPath();
-    c.rect((q % 2) * half, Math.floor(q / 2) * half, half, half);
-    c.clip();
-    const [x0, y0] = [((q % 2) + 0.5) * half, (Math.floor(q / 2) + 0.98) * half];
-    for (let t = 0; t < 5; t++) {
-      const lean = (t - 2) * 0.36 + (random() - 0.5) * 0.25;
-      const long = half * (0.82 - Math.abs(t - 2) * 0.13);
-      const bend = (random() - 0.5) * 0.5;
+  /** One spray that grows from a point. The leaves drawn last lie on top, and are the lightest. */
+  const spray = (x0: number, y0: number, turn: number, tall: number, stems: number, dark: number) => {
+    for (let t = 0; t < stems; t++) {
+      const order = [...Array(stems).keys()].sort(
+        (a, b) => Math.abs(b - (stems - 1) / 2) - Math.abs(a - (stems - 1) / 2),
+      );
+      const from = (order[t]! / Math.max(stems - 1, 1) - 0.5) * 2;
+      const lean = turn + from * 0.72 + (random() - 0.5) * 0.2;
+      const long = tall * (0.9 - Math.abs(from) * 0.3) * (0.85 + 0.3 * random());
+      const bend = (random() - 0.5) * 0.7;
       const point = (s: number): [number, number, number] => {
         const a = lean + bend * s;
         return [x0 + Math.sin(a) * long * s, y0 - Math.cos(a) * long * s, a - Math.PI / 2];
       };
-      c.strokeStyle = 'rgb(70 40 255)';
-      c.lineWidth = size / 190;
+      c.strokeStyle = 'rgb(60 128 255)';
+      c.lineWidth = Math.max(0.7, tall / 90);
       c.beginPath();
       c.moveTo(x0, y0);
       for (let s = 0.1; s <= 0.95; s += 0.1) c.lineTo(...(point(s).slice(0, 2) as [number, number]));
       c.stroke();
-      for (let s = 0.2; s <= 1; s += 0.085) {
+      for (let s = 0.16; s <= 1; s += 0.052) {
         const [x, y, a] = point(s);
+        const light = dark + (30 + 95 * s) * (0.55 + 0.45 * (t / stems)) + 60 * random();
         for (const side of [-1, 1])
           leaf(
             x,
             y,
-            a + side * (0.95 - 0.45 * s) + (random() - 0.5) * 0.4,
-            half * (0.17 - 0.05 * s) * (0.8 + 0.4 * random()),
-            90 + random() * 90,
+            a + side * (1.0 - 0.45 * s) + (random() - 0.5) * 0.5,
+            tall * (0.125 - 0.04 * s) * (0.75 + 0.5 * random()),
+            light,
           );
       }
       const [x, y, a] = point(0.98);
-      leaf(x, y, a, half * 0.13, 170);
+      leaf(x, y, a, tall * 0.1, dark + 170);
     }
+  };
+  for (let q = 0; q < 8; q++) {
+    const [x, y] = [(q % 4) * half, Math.floor(q / 4) * half];
+    c.save();
+    c.beginPath();
+    c.rect(x + 1, y + 1, half - 2, half - 2);
+    c.clip();
+    if (q % 4 < 2) spray(x + half / 2, y + half * 0.98, 0, half * 0.9, 9, 0);
+    else
+      for (let i = 0; i < 46; i++) {
+        // a mound of sprays. The ones at the back and the edge come first
+        const a = (random() - 0.5) * 2.3;
+        const r = (1 - i / 46) * 0.62 + 0.04;
+        spray(
+          x + half * (0.5 + Math.sin(a) * r * 0.62),
+          y + half * (0.99 - Math.cos(a) * r * 0.95),
+          a * 0.8,
+          half * 0.3,
+          4,
+          -10 + i * 0.7,
+        );
+      }
     c.restore();
   }
   return canvas;

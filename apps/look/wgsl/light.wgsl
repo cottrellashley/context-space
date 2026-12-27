@@ -17,17 +17,20 @@ fn gloss(n: vec3f, v: vec3f, l: vec3f, rough: f32, f0: vec3f) -> vec3f {
   if (z <= 0.0) { return vec4f(0.0); }
   let rel = spot_at(v.uv, z); let p = rel + F.eye; let c = textureLoad(g_colour, px, 0); let ng = textureLoad(g_normal, px, 0); let more = textureLoad(g_more, px, 0);
   let n = normalize(ng.xyz); let g = on_globe(p); let far = length(rel);
-  let hidden = textureLoad(g_open, px, 0).r; let open = min(c.a, 1.0) * hidden;
+  let hidden = textureLoad(g_open, px, 0).r; let open = min(c.a, hidden) * mix(1.0, max(c.a, hidden), 0.5);
   let sun = air_sun(g, F.sun); var seen = 1.0; let nl = dot(n, F.sun);
   if (max(sun.r, sun.g) > 1e-4) {
     if (far < 2500.0) { seen = past_things(p, n, dice * 6.283); }
     if (seen > 0.0) { seen *= past_hills(p + n * 0.3, select(max(40.0, far * 0.01), 25.0, more.a > 0.5), dice); }
   }
   if (more.a < 0.5) { seen *= caustic(unlay(p), -above_sea(p)); }
-  let sky = air_sky(g, n, F.sun);
-  // light that has bounced once more before it leaves a hollow takes on the colour of the hollow
-  let bounce = open / max(vec3f(1.0) - c.rgb * (1.0 - open), vec3f(0.2));
-  var out = c.rgb * (sun * seen * max(nl, 0.0) + sky * bounce);
+  // the ground about, by its own colour, sends light up to whatever leans over it. What hides the sky is lit as well
+  let q = unlay(p); let k = i32(max(ceil(log2(max(max(abs(q.x), abs(q.y)), 1.0) / INNER)), 0.0));
+  let about = select(vec3f(0.07), textureSampleLevel(colours, smooth_stop, square_uv(q, min(k, SQUARES - 1)), min(k, SQUARES - 1), 5.0).rgb, far < 30000.0 && above_sea(p) > 1.0);
+  let up = normalize(g); let level = sun * max(dot(up, F.sun), 0.0) + air_sky(g, up, F.sun);
+  let sky = air_sky(g, n, F.sun) + max(about - 0.07, vec3f(0.0)) * level * 0.5 * (1.0 - dot(n, up)) * 0.8;
+  let hollow = mix(c.rgb, about, 0.35) * level * (1.0 - open) * 0.42;
+  var out = c.rgb * (sun * seen * max(nl, 0.0) + sky * open + hollow);
   out += more.rgb * sun * seen * max(-nl, 0.0) + more.rgb * sky * open * 0.4;
   if (ng.a < 0.9) { out += sun * seen * gloss(n, -toward, F.sun, ng.a, vec3f(0.04)); let f = 0.04 + 0.96 * pow(1.0 - max(dot(n, -toward), 0.0), 5.0); out += air_sky(g, reflect(toward, n), F.sun) * f * open * (1.0 - ng.a) * 0.6; }
   return vec4f(out, 1.0);

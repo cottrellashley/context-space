@@ -41,7 +41,7 @@ fn stone_surface(local: vec3f, seed: f32, kind: f32, normal: vec3f, age: f32, up
   let tilt = normalize(vec3f(r.x - 0.5, r.y - 0.5, 1.4)); let warp = bumps(p * 1.4, FAR_ROUND);
   let band = bumps(vec3f(dot(p, tilt) * 7.0 + warp.w * 1.6, p.xy * 0.35), FAR_ROUND).w * seen_at(0.14, step) + 0.5 * bumps(vec3f(dot(p, tilt) * 23.0 + warp.w * 4.0, p.xy * 0.8), FAR_ROUND).w * seen_at(0.04, step);
   let face = grain(p, 0.42, 0.62, step, 9); let fine = grain(p, 0.03, 0.7, step, 4);
-  var s = plain(vec3f(0.80, 0.79, 0.765), normal); s.rough = 0.55;
+  var s = plain(vec3f(0.71, 0.69, 0.655), normal); s.rough = 0.55;
   if (kind > 2.5) {
     // grey and yellow limestone of the older temple, and the fill between the walls
     let c = cells(p * 9.0); let pit = eased(0.35, 0.1, c.near) * seen_at(0.11, step);

@@ -20,6 +20,7 @@ struct Dark { @builtin(position) clip: vec4f, @location(0) uv: vec2f }
   // far leaves are smaller than a pixel. Their share of it is met by chance, which the many pictures even out
   if (leaf.a < mix(0.42, 0.12 + 0.6 * chance(v.clip.xy + v.more.x * 91.0), clamp(size_ - 1.0, 0.0, 1.0))) { discard; }
   leaf = vec4f(leaf.rgb / max(leaf.a, 0.05), leaf.a);
-  let face = normalize(cross(dpdx(v.p), dpdy(v.p))) * -1.0; let n = normalize(normalize(v.normal) + 0.45 * select(-face, face, dot(face, v.normal) > 0.0));
+  let face = normalize(cross(dpdx(v.p), dpdy(v.p))) * -1.0; let along = normalize(cross(face, vec3f(0.31, 0.2, 0.93)));
+  let n = normalize(normalize(v.normal) + 0.4 * select(-face, face, dot(face, v.normal) > 0.0) + (leaf.g - 0.5) * 1.1 * along);
   let s = shrub_surface(leaf, n, v.more.x, v.more.y, v.more.z); return paint(s, 0.3, v.now, v.before);
 }

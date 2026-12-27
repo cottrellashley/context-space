@@ -14,6 +14,6 @@ fn shrub_place(at: vec3f, out: vec3f, radius: f32, own: f32, beat: f32) -> Grown
 fn shrub_surface(leaf: vec4f, n: vec3f, own: f32, inner: f32, high: f32) -> Surface {
   // mastic is deep green, burnet is greyish and brown at the end of a dry summer
   let sort_ = fract(own * 7.77); let green = mix(vec3f(0.040, 0.062, 0.020), vec3f(0.066, 0.088, 0.030), fract(own * 31.7)); let dry = mix(vec3f(0.115, 0.100, 0.058), vec3f(0.095, 0.105, 0.062), fract(own * 13.1));
-  var colour = mix(green, dry, step(0.62, sort_)) * (0.62 + 1.0 * leaf.r); colour = mix(colour, vec3f(0.10, 0.075, 0.05), leaf.b);
+  var colour = mix(green, dry, step(0.62, sort_)) * (0.35 + 1.7 * leaf.r); colour = mix(colour, vec3f(0.10, 0.075, 0.05), leaf.b);
   var s = plain(colour, n); s.rough = 0.62; s.through = colour * vec3f(1.1, 1.25, 0.5) * (1.0 - leaf.b) * 0.9; s.open = clamp(0.22 + 0.80 * inner * inner * (0.45 + 0.55 * clamp(high * 1.4, 0.0, 1.0)), 0.1, 1.0); s.cover = leaf.a; return s;
 }
