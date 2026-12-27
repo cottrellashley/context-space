@@ -1895,7 +1895,8 @@ function tell(dt = 0): void {
     !land.ready ||
     // face to face with somebody there is only the way on and the way back
     (!!low_ && !!land.chosen && eye.high < 5) ||
-    (!!low_ && !!inView()) ||
+    // and from inside of a thing there is no way across to another age
+    (!!low_ && (!!inView() || eye.high < 2e-3)) ||
     (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
   write(
     '#here .down',
