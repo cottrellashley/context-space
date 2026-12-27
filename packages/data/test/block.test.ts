@@ -167,20 +167,27 @@ describe('a block', async () => {
   });
 
   it('keeps places and dates as they were, near and in deep time', async () => {
+    // hundreds of thousands of them, so what is wrong is gathered first and looked at once
+    const wrong: string[] = [];
+    let many = 0;
     for (const v of views.slice(0, 20)) {
       for (const { pack, head, columns: c } of await block().reach(v)) {
         const p = lots[pack]!;
         c.key.forEach((i, k) => {
-          const near = [0, 1, 2].map((d) => c.place[k * 3 + d]! + head.middle[d]! - p.place[i * 3 + d]!);
-          expect(Math.hypot(...near)).toBeLessThan(2);
+          many++;
+          const off = (d: number): number => c.place[k * 3 + d]! + head.middle[d]! - p.place[i * 3 + d]!;
+          if (!(Math.hypot(off(0), off(1), off(2)) < 2)) wrong.push(`the place of ${i}`);
           // the dates may be off by no more than a hundredth of the time that goes by while it is on the screen
           const long = Math.max(p.over[i]!, p.to[i] === Infinity ? 0 : p.to[i]! - p.from[i]!);
-          expect(Math.abs(c.since[k]! + head.epoch - p.from[i]!)).toBeLessThan(long * 0.01);
-          expect(c.value![k]).toBe(i);
-          expect(c.until[k]! > c.since[k]!).toBe(true);
+          if (!(Math.abs(c.since[k]! + head.epoch - p.from[i]!) < long * 0.01))
+            wrong.push(`the date of ${i}`);
+          if (c.value![k] !== i) wrong.push(`the value of ${i}`);
+          if (!(c.until[k]! > c.since[k]!)) wrong.push(`the end of ${i}`);
         });
       }
     }
+    expect(wrong.slice(0, 10)).toEqual([]);
+    expect(many).toBeGreaterThan(10_000);
   });
 
   it('finds a record by its name, and by its place in a tile', async () => {
