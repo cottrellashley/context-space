@@ -121,7 +121,7 @@ export const STAND = [
   `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
   layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w; layout(location=9) in vec2 g;
-  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat; uniform vec3 sun; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
+  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat; uniform vec3 sun; out vec3 N, Q, E, M, tint; out vec2 C; out float far, seed;
   const float LOOK = ${LOOK.toFixed(3)}, NECK = ${NECK.toFixed(3)};
   void main() {
     vec3 A = a; float yaw = y.x, leg = 0., step_ = 0.;
@@ -132,13 +132,13 @@ export const STAND = [
     // whoever is gone up to looks up at the eye
     vec3 n_ = n, o_ = o; if (stay > 0. && s.x < s.y * .5) { float t = stay * LOOK * smoothstep(.855, .885, p.y), c_ = cos(t), s_ = sin(t), r = s.y / s.x; vec2 h = vec2(p.x, (p.y - NECK) * r), m = vec2(n.x, n.y / r); p_.x += c_ * h.x - s_ * h.y - p.x; p_.y = NECK + (s_ * h.x + c_ * h.y) / r; n_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, n.z); m = vec2(o.x, o.y / r); o_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, o.z); }
     vec3 q = own * p_ * s * big * up * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
-    vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
+    M = q; vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
     vec3 v = view * (h + A + off); N = view * t * normalize(own * n_ / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
     gl_Position = (grown < .02 && y.z > .5) || up < .02 ? vec4(2., 2., 2., 1.) : seen(v);
     if (hull > 0.) { vec2 u = (view * t * own * o_).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }
   }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
+  in vec3 N, Q, E, M, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
   ${FLESH}
   const vec3 BARK_ = vec3(.52, .45, .38);
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
@@ -204,6 +204,7 @@ export const STAND = [
       float lum = dot(n, lamp), t = mix(clamp(.52 - .60 * lum, 0., .85), clamp(.04 + .34 * lum, 0., .7), dark); hatch = cut(over, t, dark > .5 ? 5. : 4.6) * smoothstep(.0045, .002, px);
       bump = smoothstep(.00025, .002, px) * (fbm(vec3(C * 40., 2.)) - .5) * .3; line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .5 * (1. - a) * smoothstep(.006, .001, px)); }
     if (kind == 3) { c = dark > .5 ? min(c * 1.45, vec3(1.)) : mix(c, ink, .1); line = max(line, smoothstep(2.2, .8, E.x / max(fwidth(E.x), 1e-6)) * .9); }
-    vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), kind == 3 ? .25 * smoothstep(.002, .0045, length(fwidth(C))) : .85); t = mix(t, ink, max(line * (dark > .5 ? .5 : .8), hatch * (dark > .5 ? .4 : .72))); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
+    // a wall or a roof is flat, and as dark at one end as at the other, so it is ruled straight across
+    bool flat_ = kind == 2 || kind == 4; float down = M.y + .6 * (M.x + M.z); vec3 t = flat_ ? ruled(c, n, 0., .62, down, fwidth(down) * .7) : toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), kind == 3 ? .25 * smoothstep(.002, .0045, length(fwidth(C))) : .85); t = mix(t, ink, max(line * (dark > .5 ? .5 : .8), hatch * (dark > .5 ? .4 : .72))); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
   }`,
 ] as const;

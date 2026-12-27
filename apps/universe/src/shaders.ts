@@ -21,14 +21,17 @@ export const INK = `
     return mix(mix(mix(hash(i), hash(i + vec3(1,0,0)), f.x), mix(hash(i + vec3(0,1,0)), hash(i + vec3(1,1,0)), f.x), f.y),
       mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fbm(vec3 p) { return noise(p) * .54 + noise(p * 2.03 + 7.) * .27 + noise(p * 4.1 + 3.) * .13 + noise(p * 8.3) * .06; }
-  // ink where the light does not reach, and on the blackboard chalk where it does. The lines go round with the light
+  // ink where the light does not reach, and on the blackboard chalk where it does, in lines along which some number stays the same
+  vec3 ruled(vec3 c, vec3 n, float bump, float much, float l, float w) {
+    float lum = dot(n, lamp), t = mix(clamp(.34 - .66 * lum + bump + .10 * smoothstep(.45, .1, n.z), 0., .9), clamp(.05 + .42 * lum - bump * .8, 0., .8), dark) * much, k = cutw(l, t, dark > .5 ? 5. : 4.6, w);
+    c = mix(c, mix(c, dark > .5 ? paper : ink, dark > .5 ? .55 : .20), smoothstep(.15, -.75, lum));
+    return mix(c, ink, k * (dark > .5 ? .42 : .8));
+  }
+  // On what is round the lines go round with the light
   vec3 across_() { return normalize(cross(lamp, vec3(.12, .2, 1.))); }
   // The last number is how close to each other the lines are at most, for land that is nearly even
   vec3 toned(vec3 c, vec3 n, float bump, float much, float least) {
-    float lum = dot(n, lamp), t = mix(clamp(.34 - .66 * lum + bump + .10 * smoothstep(.45, .1, n.z), 0., .9), clamp(.05 + .42 * lum - bump * .8, 0., .8), dark) * much;
-    float l = asin(clamp(dot(n, across_()), -.9995, .9995)) * 60. + bump * 2., k = cutw(l, t, dark > .5 ? 5. : 4.6, max(fwidth(l), least));
-    c = mix(c, mix(c, dark > .5 ? paper : ink, dark > .5 ? .55 : .20), smoothstep(.15, -.75, lum));
-    return mix(c, ink, k * (dark > .5 ? .42 : .8));
+    float l = asin(clamp(dot(n, across_()), -.9995, .9995)) * 60. + bump * 2.; return ruled(c, n, bump, much, l, max(fwidth(l), least));
   }
   vec3 toned(vec3 c, vec3 n, float bump, float much) { return toned(c, n, bump, much, 0.); }`;
 
