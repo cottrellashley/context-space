@@ -152,7 +152,7 @@ export function drawSheets(
     c.fillText(more, w + 10, 0);
   };
   c.textAlign = 'center';
-  c.font = `italic ${tall ? 13 : 15}px "TS Small"`;
+  c.font = `italic ${f.w < 350 ? 11.5 : tall ? 13 : 15}px "TS Small"`;
   c.fillStyle = inks.muted;
   for (const [t, u] of TICKS) c.fillText(t, x + u * sw, y + sh + 16);
   const up = (v: number): number => y + sh - v * (sh - head);
@@ -166,7 +166,8 @@ export function drawSheets(
   c.translate(x, y + sh + (tall ? 38 : 46));
   words('Scale', 'how large a thing is', tall ? 20 : 27);
   c.restore();
-  if (tall) {
+  // further down the stack the way back to today stands here
+  if (tall && deep < 0.02) {
     c.save();
     c.translate(x + 62, y + sh + 38);
     c.fillStyle = inks.muted;
