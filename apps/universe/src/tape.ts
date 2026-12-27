@@ -97,7 +97,10 @@ export class Tape {
     const mid = W / 2;
     const s0 = o.line.seconds(o.ago);
     const x = (ago: number): number => mid - (o.line.seconds(ago) - s0) * SECOND;
-    const [left, right] = [Math.max(0, x(o.last)), Math.min(W, x(o.first))];
+    // what the page has room for, and a little more, so that a dot is not cut off at the edge
+    const youngest = o.line.ago(s0 - (W - mid + 6) / SECOND);
+    const oldest = o.line.ago(s0 + (mid + 6) / SECOND);
+    const [left, right] = [Math.max(0, x(oldest)), Math.min(W, x(youngest))];
     const Y = 16.5;
     c.strokeStyle = o.ink;
     c.lineWidth = 1;
@@ -108,8 +111,7 @@ export class Tape {
     c.textAlign = 'center';
     c.font = 'italic 400 14px "TS Small", serif';
     // ticks: from the right, at whole numbers of whatever suits the speed there
-    let ago = Math.max(o.first, o.line.ago(s0 - (W - mid) / SECOND));
-    const oldest = Math.min(o.last, o.line.ago(s0 + mid / SECOND));
+    let ago = youngest;
     let free = W + 40;
     for (let i = 0; i < 60 && ago <= oldest; i++) {
       const gap = nice(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
@@ -139,8 +141,8 @@ export class Tape {
     }
     c.fillStyle = o.ink;
     for (const m of o.marks) {
+      if (m.at < youngest || m.at > oldest) continue;
       const px = x(m.at);
-      if (px < -5 || px > W + 5) continue;
       c.beginPath();
       c.arc(px, Y, 2.6, 0, 7);
       c.fill();
