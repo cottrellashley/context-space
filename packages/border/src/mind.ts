@@ -1,10 +1,12 @@
 import { clamp } from '@hkp/engine';
 import file from './data/mind.json' with { type: 'json' };
 
+export type Point = readonly [number, number];
 export interface Subject {
   readonly id: string;
   readonly name: string;
-  readonly maths: boolean;
+  /** What it is a study of. */
+  readonly world: 'mind' | 'maths' | 'matter';
   /** What is in it, each with a few words about it. */
   readonly parts: readonly (readonly [name: string, gloss: string])[];
   /** What it leans on, and for what. */
@@ -26,15 +28,20 @@ export const fieldOf = (id: string): Field | undefined =>
 
 /** Where each field stands, from -1 to 1 across and down. What leans on a thing stands near it. Set by hand. */
 const AT: Readonly<Record<string, readonly [number, number]>> = {
-  mathematics: [-0.5, -0.36],
-  logic: [-0.62, 0.38],
-  philosophy: [-0.12, 0.62],
-  psychology: [0.12, 0.08],
-  economics: [0.05, -0.62],
-  language: [0.42, 0.55],
-  arts: [0.74, 0.16],
-  society: [0.52, -0.3],
-  history: [0.55, -0.76],
+  logic: [-0.7, -0.84],
+  mathematics: [-0.12, -0.6],
+  computing: [0.62, -0.86],
+  physics: [-0.66, -0.26],
+  chemistry: [-0.8, 0.14],
+  earth: [-0.66, 0.56],
+  life: [-0.2, 0.26],
+  philosophy: [0.2, -0.16],
+  psychology: [0.34, 0.24],
+  economics: [0.74, -0.4],
+  society: [0.8, 0.02],
+  history: [0.78, 0.44],
+  language: [0.1, 0.66],
+  arts: [0.58, 0.84],
 };
 export interface Spot {
   readonly id: string;
@@ -53,7 +60,7 @@ export function layMind(ax: number, ay: number): Laid {
   for (const f of fields) {
     const [u, v] = AT[f.id] ?? [0, 0];
     const [x, y] = [u * ax, v * ay];
-    const gap = unit * 0.056;
+    const gap = unit * 0.05;
     const n = f.subjects.length;
     out.fields.set(f.id, { id: f.id, x, y, r: gap * Math.sqrt(n) });
     f.subjects.forEach((s, i) => {
@@ -76,7 +83,7 @@ export interface Look {
   y: number;
   m: number;
 }
-export const CLOSEST = 14;
+export const CLOSEST = 16;
 /** Keeps the look inside the world, so that nobody is lost in an empty part of it. */
 export function kept(l: Look, ax: number, ay: number): Look {
   const m = clamp(l.m, 1, CLOSEST);
