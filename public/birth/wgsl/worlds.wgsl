@@ -12,7 +12,7 @@ struct L { @builtin(position) pos: vec4f, @location(0) @interpolate(linear) acro
   let w = worlds[n]; let k = f32(i >> 1u) / f32(PIECES); let e = select(-1.0, 1.0, (i & 1u) == 1u); let E = w.head - k * w.tail * TAU; let none = L(vec4f(2.0, 2.0, 2.0, 1.0), 0.0, 0.0, vec4f(0.0));
   let p = S.viewProj * vec4f(place(w, E), 1.0); let q = S.viewProj * vec4f(place(w, E + 0.01), 1.0); if (w.ink <= 0.0 || p.w <= 1e-5 || q.w <= 1e-5) { return none; }
   let half = S.size.xy * 0.5; let a = p.xy / p.w; let way = (q.xy / q.w - a) * half; let dir = way / max(length(way), 1e-6); let whole = step(0.999, w.tail); let free = room(a * vec2f(0.5, -0.5) + 0.5);
-  let wide = w.wide * S.size.y / 900.0 * mix(pow(1.0 - k, 0.8), 1.0, whole); let r = wide * 0.5 + 0.8;
+  let wide = w.wide * S.size.y / 900.0 * select(pow(max(1.0 - k, 1e-4), 0.8), 1.0, whole > 0.5); let r = wide * 0.5 + 0.8;
   return L(vec4f(a + vec2f(-dir.y, dir.x) * e * r / half, 0.0, 1.0), e * r, wide * 0.5, vec4f(w.col, w.ink * mix(1.0 - 0.75 * k, 1.0, whole) * mix(0.25, 1.0, free)));
 }
 @fragment fn pen(v: L) -> @location(0) vec4f { let a = clamp(v.half + 0.5 - abs(v.across), 0.0, 1.0) * min(v.half * 2.0, 1.0) * v.col.a; return vec4f(v.col.rgb * a, a); }

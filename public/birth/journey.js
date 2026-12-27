@@ -69,7 +69,7 @@ const SAY = [
 ].map(([m, ...t]) => [(m * 1e6 - SPAN[0]) / (FIRST - SPAN[0]) * A, ...t]);
 const inPart = (f) => A + f * (C - A);
 SAY[0][0] = 0; SAY.push([inPart(0.03), 'Small worlds are left round the Sun. Their paths cross, and they run into one another.', 'This is one way it may have gone. The true paths are not known.'],
-  [inPart(0.24), (n) => `Each blow leaves fewer worlds, and heavier ones. Now there are ${n}. The yellow line is the world that becomes the Earth.`, 'This is one way it may have gone. The true paths are not known.'],
+  [inPart(0.24), (n) => `Each blow leaves fewer worlds, and heavier ones. ${n.replace(/^./, (x) => x.toUpperCase())} are left. The yellow line becomes the Earth.`, 'This is one way it may have gone. The true paths are not known.'],
   [inPart(NEAR), 'Two of the young worlds are falling towards each other. One is almost the Earth. The other is about as heavy as Mars.', 'When this happened is disputed. It may have been more than a hundred million years later.'],
   [atHour(TOUCH), 'They meet at nine kilometres a second, and the rock between them melts.', 'How it happened is disputed. This is the blow that has been worked out most often.'],
   [atHour(TOUCH + 0.7), 'The smaller world is torn open. Its rock flies on past the Earth as a glowing arm.'],
@@ -78,11 +78,11 @@ SAY[0][0] = 0; SAY.push([inPart(0.03), 'Small worlds are left round the Sun. The
 const plain = (x) => x.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ','), hm = (h) => { const m = Math.round(Math.abs(h) * 12) * 5, a = Math.floor(m / 60), b = m % 60; return [a && `${a} hour${a > 1 ? 's' : ''}`, b && `${b} minutes`].filter(Boolean).join(' '); };
 const across = (au) => { const km = au * 149597870.7, th = (x) => x.toLocaleString('en-GB'); if (au > 0.3) return `${au < 10 ? au.toFixed(1) : Math.round(au)} times as far across as the Earth is from the Sun`; if (km > 1.5e6) return `${th(+(km / 1e6).toPrecision(2))} million kilometres from top to bottom`; return `${th(+km.toPrecision(2))} kilometres from top to bottom`; };
 let said = '';
-const SMALL = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+const SMALL = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 function words() {
   const h = B.hour - TOUCH, left = B.before, cap = (t) => t.replace(/^./, (x) => x.toUpperCase()), my = B.years / 1e6;
   const date = B.at >= C || left < 2 * 24 * HOUR ? (B.at >= C && Math.abs(h) < 0.04 ? 'The two worlds touch' : B.at >= C ? cap(`${hm(h)} ${h < 0 ? 'before' : 'after'} they touch`) : `${hm(left / HOUR)} before they touch`) : left < 1.5 ? `${Math.round(left * 365.25)} days before they touch` : `${plain((FIRST_SOLIDS.best - B.years) / 1e6)} million years ago`;
-  const s = SAY.findLast(([a]) => B.at >= a - 1e-6) ?? SAY[0], count = grown.ends.filter((e) => e > my).length, what = typeof s[1] === 'function' ? s[1](SMALL[count] ?? count) : s[1]; if (date + what !== said) { said = date + what; $('date').textContent = date; $('what').textContent = what; $('or').textContent = s[2] ?? ''; }
+  const s = SAY.findLast(([a]) => B.at >= a - 1e-6) ?? SAY[0], count = grown.ends.filter((e) => e > my).length, what = typeof s[1] === 'function' ? s[1](SMALL[count] ?? String(count)) : s[1]; if (date + what !== said) { said = date + what; $('date').textContent = date; $('what').textContent = what; $('or').textContent = s[2] ?? ''; }
   $('dot').style.left = B.at * 100 + '%'; $('scale').textContent = across(B.scale);
   B.quiet = ['say', 'scale'].map((i) => { const r = $(i).getBoundingClientRect(); return [(r.left + r.right) / 2 / innerWidth, (r.top + r.bottom) / 2 / innerHeight, (r.width / 2 + 10) / innerWidth, (r.height / 2 + 6) / innerHeight]; });
 }
