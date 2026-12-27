@@ -53,6 +53,12 @@ function one(text: string): Window {
     const wide = far[3] ? 10 ** (Math.floor(Math.log10(Math.abs(y))) + 1 - Number(far[3])) : 1;
     return { from: y - wide / 2, to: y + wide / 2, doubt };
   }
+  // a year of which only the century or the ten years are known, such as 09XX or 173X
+  const some = /^(?=.{4}$)(\d{2,3})X{1,2}$/.exec(t);
+  if (some) {
+    const wide = 10 ** (4 - some[1]!.length);
+    return { from: Number(some[1]) * wide, to: (Number(some[1]) + 1) * wide, doubt };
+  }
   const p = /^(-?\d{4})(?:-(\d\d))?(?:-(\d\d))?(?:T(\d\d):(\d\d))?$/.exec(t);
   if (!p) throw new Error(`Not a date: ${text}`);
   const y = Number(p[1]);
@@ -110,6 +116,7 @@ export function sayWhen(text: string): string {
     const w = one(t);
     if (w.to < -10000) return `${w.doubt ? 'about ' : ''}${long(2000 - (w.from + w.to) / 2)} ago`;
     const wide = w.to - w.from;
+    if (/X/.test(t)) return `${w.doubt ? 'about ' : ''}the ${w.from}s`;
     const s = sayYear(
       w.from + Math.min(wide / 4, DAY / 4),
       wide > 0.5 ? 'year' : wide > 0.05 ? 'month' : 'day',

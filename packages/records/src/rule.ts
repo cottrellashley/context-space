@@ -58,18 +58,28 @@ function there(from: number, to: number, s: State): number {
 export function strength(records: Records, e: Entry, s: State): number {
   let k = worthy(records, e, s);
   if (k <= 0) return 0;
-  // what has no place of its own, such as an idea or an electron, is as strongly there as the strongest of its holders
+  // what has no place of its own, such as an idea or an electron, is as strongly there as the strongest of its holders.
+  // The lens asks about the idea, and not about who has it
   if (!e.where) {
-    return k * Math.max(0, ...records.holders(e, s.year).map((h) => (h.where ? strength(records, h, s) : 0)));
+    const { lens: _, ...bare } = s;
+    return (
+      k * Math.max(0, ...records.holders(e, s.year).map((h) => (h.where ? strength(records, h, bare) : 0)))
+    );
   }
   const { from, to } = records.span(e);
   const where = records.where(e, Math.min(to, Math.max(from, s.year)));
+  // while nobody knows where somebody was, there is no place to show them in. What is over is where it was last
+  if (!where && s.year >= from && s.year <= to) return 0;
   // somebody who has gone to the Moon belongs to it while they are there
   const object = (!e.within && where?.on) || records.objectOf(e) || '';
-  if (!records.within(s.object).includes(object) && e.id !== s.object) return 0;
+  // what is on the ground of a world is seen only there, and what is in space from everything that is inside it too
+  const seen = where?.ground
+    ? object === s.object
+    : records.within(s.object).includes(object) || e.id === s.object;
+  if (!seen) return 0;
   k *= there(from, to, s);
   if (k <= 0 || !s.at || !s.reach) return k;
-  if (!where?.ground || where.on !== s.object) return k;
+  if (!where?.ground) return k;
   const reach = (s.reach * EARTH) / records.radius(s.object);
   return k * ease((1 - chord(apart(s.at, where.ground)) / chord(reach * EDGE)) / (1 - 1 / EDGE));
 }

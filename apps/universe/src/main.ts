@@ -2,7 +2,7 @@ import { thing } from '@hkp/chosen';
 import { Around } from './around.ts';
 import { COATS, Ground, LEAN } from './ground/ground.ts';
 import { lightAt, morning, paceAt, turnedBy } from './ground/light.ts';
-import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
+import { EXAMPLE, PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
@@ -1362,6 +1362,12 @@ function draw(dt: number): void {
   }
   shown = list;
   const boxes = taken();
+  // on a phone the page shows through behind the words at the top, for as far down as they go
+  if (phone) {
+    const words_ = [...document.querySelectorAll('#here > :not([hidden]):not(:empty)')];
+    const foot = Math.max(...words_.map((x) => x.getBoundingClientRect().bottom)) - corner[1];
+    $('#labels').style.setProperty('--said', `${Math.round(foot)}px`);
+  }
   names.draw(shown, boxes, { w: W, h: H, dpr: sharp, ink: words.ink, paper: words.paper, dt });
   tape.draw({
     line,
@@ -1403,7 +1409,11 @@ function onGround(): { readonly name: string; readonly say: string } | undefined
   if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
   if (s && land.chosen && eye.high < 30) return land.chosen;
   // a drop is only one from close by
-  if (eye.high > (land.wet ? 0.04 : 0.9) || !s) return s;
+  // on a phone the words about the country make room for it once somebody goes on down, or if it has half of the page
+  if (eye.high > (land.wet ? 0.04 : 0.9) || !s)
+    return s && phone && (H < 480 || eye.high < AROUND * 0.7) && s.say.endsWith(EXAMPLE)
+      ? { ...s, say: EXAMPLE }
+      : s;
   const own = intoGround(s) ? chain(land.steps, groundHere()!)[0] : undefined;
   return own ?? s.leaf ?? s;
 }
@@ -1898,6 +1908,8 @@ function tell(dt = 0): void {
     (!!low_ && !!land.chosen && eye.high < 5) ||
     // and from inside of a thing there is no way across to another age
     (!!low_ && (!!inView() || eye.high < 2e-3)) ||
+    // half of a phone has no room for it
+    (!!low_ && phone && H < 480) ||
     (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
   write(
     '#here .down',

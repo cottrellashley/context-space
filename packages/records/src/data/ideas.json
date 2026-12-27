@@ -6,7 +6,7 @@
   "when": "1749~/..",
   "matters": {"across":9000000,"over":400},
   "map": {"region":"mind","complexity":0.6},
-  "arrive": {"when":"1747-05-25","across":11000000},
+  "arrive": {"when":"1750","across":11000000},
   "source": "bf-letters",
   "links": [
    {"as":"held by","to":"benjamin-franklin","when":"1749~/1790-04-17","source":"bf-letters"},
