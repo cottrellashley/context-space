@@ -36,5 +36,11 @@ struct Lamp { col: vec4f, at: vec4f };
     var ink = clamp((R - far) * u + 0.5, 0.0, 1.0); for (var j = 1; j < 4; j++) { let f = f32(j); ink = max(ink, clamp((0.75 - 0.15 * f) * u * 0.5 + 0.5 - abs(far - R * (1.2 + 1.5 * f)) * u, 0.0, 1.0) * (0.62 - 0.17 * f)); }
     o2 = mix(o2, mix(vec3f(1.0, 0.62, 0.30), vec3f(1.0, 0.93, 0.80), smoothstep(1.2, 0.0, k)), ink * seen);
   }
+  if (S.ring.z > 0.0 || S.ring.w > 0.0) {      // a world's path round the Sun, ruled as one fine line, and the world on it
+    let rd = rayDir(in.uv, vec2f(0.0)); let t = -S.eye.z / rd.z; let at = S.eye.xyz + rd * t; let r = length(at.xy); let foot = max(fwidth(r), 1e-7);
+    if (t > 0.0 && r > 0.1) { let hide = smoothstep(0.35, 0.0, ts); o2 = mix(o2, vec3f(1.0, 0.930, 0.780), clamp(0.45 * u + 0.5 - abs(r - S.ring.x) / foot, 0.0, 1.0) * S.ring.z * hide * mix(0.3, 1.0, room(in.uv))); }
+    let p = S.viewProj * vec4f(S.ring.x * cos(S.ring.y), S.ring.x * sin(S.ring.y), 0.0, 1.0);
+    if (p.w > 0.0) { let far = length((p.xy / p.w * vec2f(0.5, -0.5) + 0.5 - in.uv) * S.size.xy) / u; o2 = mix(o2, vec3f(1.0, 0.94, 0.82), max(clamp((2.2 - far) * u + 0.5, 0.0, 1.0), 0.5 * clamp(0.4 * u + 0.5 - abs(far - 7.0) * u, 0.0, 1.0)) * S.ring.w); }
+  }
   return vec4f(max(o2 + fibre, vec3f(0.0)), 1.0);
 }

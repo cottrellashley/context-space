@@ -1,9 +1,10 @@
 // A page to judge the great impact on, until it is joined to the disc.
 import { makeImpact } from './impact.js';
+import { showFault } from './trouble.js';
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) ? +q.get(k) : d), canvas = $('c');
 const B = window.bench = { hour: num('h', 0.2), az: num('az', -70), el: num('el', 30), dist: num('d', 9), fov: 38, sharp: 1, run: true, play: true, t: 0, knobs: {} }, want = B.want = { ...B };
 const TOUCH = 1.12, clamp = (x, a, b) => Math.max(a, Math.min(b, x));
-B.look = await makeImpact(canvas).catch((e) => { $('no').querySelector('h1').textContent = 'This page could not draw'; $('no-what').textContent = 'It needs WebGPU. Open it in Chrome or Edge.'; $('no-why').textContent = e.message; $('no').hidden = false; document.body.classList.add('failed'); throw e; });
+try { B.look = await makeImpact(canvas); } catch (e) { showFault(e, canvas); throw e; }
 const END = B.look.data.hours.at(-1) - 0.3, fit = () => B.look.resize(Math.round(innerWidth * devicePixelRatio * B.sharp), Math.round(innerHeight * devicePixelRatio * B.sharp)); fit(); addEventListener('resize', fit);
 const SAY = [
   [0, 'Two young worlds are falling towards each other. One is almost the Earth. The other is about as heavy as Mars.', 'When this happened is disputed. So is whether one blow was enough.'],

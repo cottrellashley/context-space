@@ -34,6 +34,7 @@ struct State {
   weight: array<vec4f, 12>,                     // how much of each set, and how fast they seem to go round against the date
   pen: vec4f,                                   // the drawn look: how far lines lie apart, least and greatest width, and 1 while the ages run past
   pen2: vec4f,                                  // how far lines draw together on crests; tones in the wash, how sharply they part, how strong it is
+  ring: vec4f,                                  // the path of one world round the Sun: how far out, where it stands, how strongly path and world are drawn
   quiet: array<vec4f, 2>,                       // where there is writing on the picture: the middle and the half-size, from 0 to 1
 };
 

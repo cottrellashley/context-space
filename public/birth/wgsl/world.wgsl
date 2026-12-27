@@ -10,6 +10,7 @@ struct World {
   here: vec4f,                                  // the middle of the Earth, and 1 once it glows all the way round
   bit: vec4f,                                   // the weight of one particle in Earths, ln-scale of the places, -, -
   many: vec4u,                                  // particles, moments
+  far: vec4f,                                   // the way the Earth goes round the Sun, and how strongly its path and its mark are drawn
   quiet: array<vec4f, 2>,
   base: array<vec4i, 3>,                        // for each of nine points along a path: the first of the four moments it lies between
   mix_: array<vec4f, 9>,                        // and how much each of the four counts

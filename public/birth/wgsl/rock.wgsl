@@ -33,5 +33,18 @@ fn lat(uv: vec2f) -> vec2f { let k = textureSampleLevel(face, lin, uv, 0.0).w; l
   let f = 1.0 / vec2f(textureDimensions(face)); let kx = textureSampleLevel(face, lin, in.uv + vec2f(f.x, 0.0), 0.0).w - textureSampleLevel(face, lin, in.uv - vec2f(f.x, 0.0), 0.0).w; let ky = textureSampleLevel(face, lin, in.uv + vec2f(0.0, f.y), 0.0).w - textureSampleLevel(face, lin, in.uv - vec2f(0.0, f.y), 0.0).w;
   let slope = length(vec2f(kx, ky)) / (2.0 * f.x * W.size.x); let brink = clamp(0.55 * u + 0.5 - abs(k - 0.20) / max(slope, 1e-6), 0.0, 1.0) * smoothstep(0.0, 0.01, slope);
   o = mix(o, ink, max(rim * 0.6 * smoothstep(0.3, 1.0, k), brink) * (0.40 + 0.5 * t.a) * free);
+  { // the Sun, a star with ruled rays; and, from afar, the Earth's path and the Earth as a mark on it
+    let s = W.viewProj * vec4f(W.sun.xyz, 0.0); let cam = W.eye.xyz - W.here.xyz; let open_ = 1.0 - smoothstep(0.02, 0.2, k);
+    if (s.w > 0.0 && open_ > 0.0) {
+      let d = (in.uv - (s.xy / s.w * vec2f(0.5, -0.5) + 0.5)) * W.size.xy / u; let far = length(d); let R = 4.2; var ray = 0.0;
+      for (var j = 0; j < 2; j++) { let n = select(36.0, 96.0, j == 1); let a = (atan2(d.y, d.x) / TAU + 0.5) * n; let h = hash(u32(a) % u32(n) + u32(j) * 991u + 7u); let start = R * (1.7 + 0.9 * h * f32(j)); let q2 = (far - start) / (R * select(3.0 + 9.0 * h * h, 1.5 + 3.0 * h, j == 1));
+        if (q2 >= 0.0 && q2 < 1.0) { let half = (1.0 - q2) * select(0.75, 0.45, j == 1) * min(1.0, q2 * 12.0); ray = max(ray, clamp(half * u + 0.5 - abs(fract(a) - 0.5) / n * TAU * far * u, 0.0, 1.0) * min(half * u * 2.0, 1.0)); } }
+      o += (vec3f(1.0, 0.55, 0.22) * 0.5 * exp(-far / (R * 3.0)) + vec3f(0.5, 0.18, 0.10) * 0.3 * exp(-far / (R * 11.0))) * open_; o = mix(o, vec3f(1.0, 0.95, 0.84), max(ray * 0.85, clamp((R - far) * u + 0.5, 0.0, 1.0)) * open_ * free);
+    }
+    if (W.far.w > 0.0) {
+      let p = W.viewProj * vec4f(W.here.xyz, 1.0); let g = W.viewProj * vec4f(W.here.xyz + W.far.xyz * p.w * 0.05, 1.0); let half = W.size.xy * 0.5; let c0 = p.xy / p.w * half; let dir = normalize(g.xy / g.w * half - c0 + vec2f(1e-6)); let q3 = (in.uv * 2.0 - 1.0) * vec2f(1.0, -1.0) * half - c0; let far = length(q3) / u;
+      let path = clamp(0.45 * u + 0.5 - abs(dir.x * q3.y - dir.y * q3.x), 0.0, 1.0) * smoothstep(7.0, 9.0, far); o = mix(o, LINE, max(path, max(clamp((2.2 - far) * u + 0.5, 0.0, 1.0), 0.5 * clamp(0.4 * u + 0.5 - abs(far - 7.0) * u, 0.0, 1.0))) * W.far.w * mix(0.3, 1.0, free));
+    }
+  }
   let dirt = (hash(u32(in.pos.x) + u32(in.pos.y) * 8192u) - 0.5) * 0.010; return vec4f(max(o + dirt, vec3f(0.0)), 1.0);
 }

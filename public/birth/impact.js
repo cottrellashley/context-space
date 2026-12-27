@@ -1,5 +1,5 @@
 // Draws the great impact from the moments kept of its simulation. Any hour can be asked for, forwards or backwards.
-import { camera } from './look.js';
+import { camera, openChip } from './look.js';
 const F16 = 'rgba16float', B = GPUBufferUsage, X = GPUTextureUsage;
 
 export async function loadImpact(at = 'data/impact') {
@@ -23,8 +23,8 @@ const EYES = [[-0.02, 1], [0.12, 0.7], [0.6, 0.4], [1.5, 0.2], [3, 0.07], [6, 0.
 const eyes = (h) => { let i = EYES.findIndex(([a]) => h < a); if (i === 0) return EYES[0][1]; if (i < 0) return EYES.at(-1)[1]; const [a, x] = EYES[i - 1], [b, y] = EYES[i], f = (h - a) / (b - a); return x * (y / x) ** (f * f * (3 - 2 * f)); };
 
 export async function makeImpact(canvas, opts = {}) {
+  const dev = opts.dev ?? await openChip();
   const data = opts.data ?? await loadImpact(), src = {}; for (const n of ['agx', 'ink', 'world', 'splat', 'draw', 'rock', 'spray']) src[n] = opts.source?.[n] ?? await fetch(`wgsl/${n}.wgsl`).then((r) => r.text());
-  const adapter = opts.dev ? null : await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }) ?? await navigator.gpu.requestAdapter(); const dev = opts.dev ?? await adapter.requestDevice();
   const errors = []; dev.addEventListener('uncapturederror', (e) => { errors.push(e.error.message); console.error(e.error.message); });
   const ctx = canvas.getContext('webgpu'), fmt = opts.grab ? 'rgba8unorm' : navigator.gpu.getPreferredCanvasFormat(); ctx.configure({ device: dev, format: fmt, alphaMode: 'opaque', usage: X.RENDER_ATTACHMENT | X.COPY_SRC });
   const mod = (...p) => dev.createShaderModule({ label: p.at(-1), code: p.map((x) => src[x]).join('\n') });
@@ -50,7 +50,7 @@ export async function makeImpact(canvas, opts = {}) {
   function frame(hour, view, seconds, knobs = {}) {
     const k = { exposure: 1, open: (view.pace ? Math.min(0.3, Math.abs(view.pace) * 0.06) : 0) + 0.04 + 0.08 * Math.max(0, Math.min(1, (hour - 2) / 5)), apart: 6, thin: 0.5, thick: 2.4, many: 0.8, tones: 9, steps: 0.6, wash: 0.85, glow: 0.3, sun: 3.2, touch: data.touch ?? 1.12, ...knobs }; k.exposure *= eyes(hour - k.touch); const cam = camera(view, W / H), here = middle(hour); let o = 0; const put = (...v) => { for (const x of v) F[o++] = x; };
     put(...cam.vp, ...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0, W, H, 1 / W, 1 / H, ...(view.sun ?? [-0.62, -0.70, 0.36]), k.sun, k.exposure, seconds, Math.exp(-Math.max(0, hour - k.touch) / 1.3), 1, k.apart, k.thin, k.thick, k.many, k.tones, k.steps, k.wash, k.glow, ...here, Math.max(0, Math.min(1, (hour - k.touch) / 3)), data.mass, Math.asinh(data.span), 0, 0);
-    I[o++] = data.count; I[o++] = data.hours.length; o += 2; for (let i = 0; i < 2; i++) put(...(view.quiet?.[i] ?? [0, 0, 0, 0]));
+    I[o++] = data.count; I[o++] = data.hours.length; o += 2; put(...(view.far ?? [0, 0, 0, 0])); for (let i = 0; i < 2; i++) put(...(view.quiet?.[i] ?? [0, 0, 0, 0]));
     const paths = Array.from({ length: 9 }, (_, j) => { const t = Math.max(data.hours[0], Math.min(data.hours.at(-1), hour + (j / 4 - 1) * k.open)); return { t, ...between(data.hours, t) }; });
     for (let j = 0; j < 12; j++) I[o++] = paths[Math.min(j, 8)].base; for (const p of paths) put(...p.w); for (const p of paths) { const m = middle(p.t); put(m[0] - here[0], m[1] - here[1], m[2] - here[2], 0); } dev.queue.writeBuffer(ub, 0, UB);
     const e = dev.createCommandEncoder(), pass = (views, z, ...draws) => { const p = e.beginRenderPass({ colorAttachments: views.map((v) => ({ view: v.createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 0] })), ...(z ? { depthStencilAttachment: { view: z.createView(), depthLoadOp: 'clear', depthStoreOp: 'store', depthClearValue: 0 } } : {}) }); p.setBindGroup(0, g0); for (const [q, g, v = 3, n = 1] of draws) { p.setPipeline(q.p); p.setBindGroup(1, g); p.draw(v, n); } p.end(); };
