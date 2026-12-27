@@ -5,6 +5,7 @@ import {
   open,
   opens,
   Records,
+  readWhen,
   type State,
   strength,
   touchable,
@@ -166,5 +167,17 @@ describe('one rule for everything', () => {
     ]);
     const titles = world.all.flatMap((e) => world.steps(e)).map((s) => s.title);
     expect(titles).not.toContain('Jakarta');
+  });
+  it('says since when there have been things of a sort', () => {
+    const from = (id: string): number => readWhen(world.tags[id]!.when!).from;
+    for (const [id, t] of Object.entries(world.tags)) {
+      if (!t.when) continue;
+      expect(world.sources[t.source!], id).toBeDefined();
+      // what is of a narrower sort is of the wider one too, so the wider one can't be younger
+      for (const up of t.in ?? [])
+        if (world.tags[up]?.when) expect(from(up), id).toBeLessThanOrEqual(from(id));
+    }
+    expect(from('star')).toBeLessThan(-1.3e10);
+    expect(readWhen(world.tags.ship!.when!).to).toBeGreaterThan(2026);
   });
 });

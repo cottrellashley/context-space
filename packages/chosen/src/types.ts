@@ -72,6 +72,15 @@ export interface Before {
   readonly say: string;
 }
 
+/** When there were first such things, for one that stands for its kind. */
+export interface Since {
+  readonly at: Ago;
+  readonly sure: Sure;
+  readonly sources: readonly string[];
+  /** How the date was come by. */
+  readonly note: string;
+}
+
 export interface Thing {
   readonly id: string;
   readonly name: string;
@@ -85,6 +94,8 @@ export interface Thing {
   readonly began: Ago;
   /** The earliest and the latest that sources allow. */
   readonly between: readonly [Ago, Ago];
+  /** What is one of a kind, such as the Earth, has none: its own dates say it. */
+  readonly since?: Since;
   readonly ends?: Ago;
   readonly before: readonly Before[];
   readonly amounts: Readonly<Partial<Record<AmountName, Amount>>> & { readonly across: Amount };

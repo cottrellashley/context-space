@@ -90,6 +90,7 @@ Tags are the words that say what a thing is and what it is about. They are in on
 - **The rest say what it is about.** These are all under `subject`: physics, chemistry, computer science, warfare. Franklin is `human`, and about `electricity` and `politics`.
 - **A tag never repeats a coordinate.** There is no tag for the 1770s or for France, because the dates and the place say so.
 - **A wider tag is never written beside a narrower one.** It follows by itself.
+- **A tag can say since when there have been such things.** That is `when`, with its `source`. There were stars long before the oldest star that is here.
 
 They take the place of the fixed types and kinds, which are gone from the data. A lens is now a short list of tags with a name, and only the ones worth offering are in `lenses.json`. Any other tag works as a lens too. Search looks at names and at tags, so "human electricity" finds Franklin.
 

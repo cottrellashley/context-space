@@ -1,6 +1,7 @@
 {
  "about": "Histories of four stars and holes, our galaxy and the universe, for the list of things that a reader can choose. Times are years before 2026, and the future is negative. Numbers marked guess are ours, and each says how it was arrived at. Pages were read through a text extractor, so check a figure against the original before quoting it.",
  "sources": {
+  "cambridge-2024": {"cite": "University of Cambridge, 2024, Astronomers detect oldest black hole ever observed (reports Maiolino R. et al., 2024, A small and vigorous black hole in the early Universe, Nature)", "url": "https://www.cam.ac.uk/research/news/astronomers-detect-oldest-black-hole-ever-observed", "licence": null, "read": "full"},
   "adams-1997": {
    "cite": "Adams F.C. & Laughlin G., 1997, A dying universe: the long term fate and evolution of astrophysical objects, Reviews of Modern Physics 69, 337",
    "url": "https://arxiv.org/pdf/astro-ph/9701131",
@@ -298,6 +299,7 @@
     8400000000,
     4350000000
    ],
+   "since": {"at": 13609000000, "sure": "modelled", "source": ["klessen-2023"], "note": "Stars made of enriched gas take over at redshift 15 to 20, and small ones come with them. A few may have formed among the very first."},
    "ends": null,
    "before": [
     {
@@ -997,6 +999,7 @@
     63000000,
     16000000
    ],
+   "since": {"at": 13678000000, "sure": "modelled", "source": ["klessen-2023", "hurley-2000"], "note": "Stars of about twenty Suns burst after some ten million years. The step from the first stars to this date is ours."},
    "ends": null,
    "before": [
     {
@@ -2768,6 +2771,7 @@
     260000000,
     207000000
    ],
+   "since": {"at": 13569000000, "sure": "modelled", "source": ["klessen-2023", "hurley-2000"], "note": "Stars of about eight Suns need some forty million years to burn down. This counts from the first stars made of enriched gas, and is our reckoning."},
    "ends": null,
    "before": [
     {
@@ -4514,6 +4518,7 @@
     13600000000,
     10000000000
    ],
+   "since": {"at": 13400000000, "sure": "modelled", "source": ["klessen-2023", "cambridge-2024"], "note": "One of a few million Suns has been seen 400 million years after the Big Bang. How such giants began is not known."},
    "ends": null,
    "before": [
     {
