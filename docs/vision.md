@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
+Omnia is an encyclopaedia of human knowledge with a game engine and a whole website in it. The name is Latin for "all things". You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The eight things it must be are in [requirements.md](requirements.md), the testable detail is in [laws.md](laws.md), and the build order is in [plan.md](plan.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 
@@ -13,6 +13,8 @@ The deeper aim is to work human curiosity so hard that people break out of the b
 Every place and every asset gets the clearest and most striking moving picture that can be made of it, at every date of its life. New York is a small Dutch town in 1660 and a vast city today. You should be able to stay over it, move through time, and watch the one become the other.
 
 No small group can make all of that. So the engine and the core have to be so well made, and so general, that any contributor can add to the world without thinking about them. They bring an asset and its data, and it takes its place in the universe. This will take time, and the world is meant to keep growing for years.
+
+The data is the lasting value. Knowledge usually sits in separate books and tables that never meet. Here, everything says where and when it belongs, so figures on emigration from one source and on elections from another appear side by side in the same country and the same years. The world does not claim that one caused the other. It lets a person notice, and ask.
 
 ### What the goal asks for
 
@@ -54,9 +56,11 @@ A new thing is described once: what it is, when and where it was, what it is lin
 
 The universe is a **block**: all of space and all of time, there at once. Think of a finished film, where every frame already exists and you choose which one to look at. At any date the whole universe has one complete state, from the galaxies down to a single town. You never change it. You move your view: where you look, how close you are, and when.
 
+Where your view is at any moment is called an **event**: a time and a region, and a region is a point and a scale. A visit is a path from event to event. It should always be smooth, whether you cross a street or go from the Big Bang to a town. The world loads ahead of you as you act, with the most detail close to where you are.
+
 Physicists call this idea the block universe. It is how this world is built, and not a claim that the future is really fixed.
 
-There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
+There is one universe, and it runs from the Big Bang to today. It should feel as vast and as alive as [Universe Simulator](https://universesimulator.org), in an inked and animated look of its own that never tries to pass for reality. But it is about stories, and not about every object that exists.
 
 What you see depends on four things: how close you are, the date, the object you have chosen, and the lens you look through. Everything in the universe is an asset with coordinates on those four. When your view meets its coordinates, it comes into sight and can be opened. That is also how anything new is added: it is given its coordinates, and the world does the rest.
 
@@ -64,7 +68,7 @@ Six ideas follow from this.
 
 ### 1. You always look at something chosen
 
-The view is always centred on the thing you chose. You zoom in and out on it, turn it, and move through its history. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map is where you find the next thing. It holds types, and pointing at one opens a disc of its kinds: bodies in space opens onto the Earth, a supergiant or a black hole.
+The view is always centred on the thing you chose. You zoom in and out on it and move through its history. In space you can turn it too. Close to the ground, you look down on the Earth as a bird does, always from the same angle, and watch a place change below you. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map is where you find the next thing. It holds types, and pointing at one opens a disc of its kinds: bodies in space opens onto the Earth, a supergiant or a black hole.
 
 The Earth is the main thing to zoom in on, and most of the detail is there. If you go back to before it formed, the view opens out to the young Solar System, where there is a change to watch.
 
@@ -78,9 +82,11 @@ Because of this the world simply accepts new knowledge. Take the life of Benjami
 
 The same step through time means something different at each depth. From 3 billion years ago to today, the whole Earth moves fast enough for you to see its continents drift. From 12,000 years ago to today, you see nations rise and fall. Inside one life, a step is a year or a day. The scale is logarithmic, and it adjusts as you go in and out.
 
+The measure is **comprehensible change**. The world aims to hold every event, at every scale, where something happens that a person can see and understand. A step from one event to the next should always show such a change. Quiet stretches pass quickly.
+
 ### 4. Coming closer brings out what matters there
 
-From far away the Earth is a planet. Closer in there are continents, then states, cities, people and single events. Each thing appears when it becomes relevant, and gains detail as you approach.
+From far away the Earth is a planet. Closer in there are continents, then states, cities, people and single historical events. Each thing appears when it becomes relevant, and gains detail as you approach.
 
 ### 5. Lenses choose what you look at
 
@@ -207,7 +213,7 @@ The mini-map is the way to find things in the open universe described [above](#t
 - **Choosing a kind** moves the main view there. The person travels smoothly through time and scale until they arrive at the real place and moment.
 - **The Earth is the dense centre.** Most of the universe is simple and nearly empty. On the Earth, chemistry, life, climate and history are all happening together, so that is where the most detail goes.
 
-What happened comes from the records. Simulation adds the movement in between, such as water flowing or a planet turning, and gives the same result at the same date however you got there. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
+What happened comes from the records. The movement in between, such as water flowing or a planet turning, is worked out beforehand, so it is the same at the same date however you got there. Nothing is simulated live. The work goes into showing it beautifully. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
 
 ## The world of the mind
 
@@ -218,6 +224,8 @@ The universe and the mind can both be open at once, and you move freely in each.
 The border between them may take the shape of a cone narrowing to an eye, after a drawing of John Wheeler's participatory universe. That is still being explored. It would be a picture of how the two join, and not a tunnel to travel through.
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
+
+**Portals lead from the Earth into the mind.** Art, philosophy, economics, politics and law are not physical, and still they shape the world. So the Earth can be seen through each of them: by who ruled, by kind of law, or by how people traded. Move through time, and you see each one spread, meet others and change. The map only shows where and when. Click on what you see, and you are taken to that concept in the mind, where it is explained and stands among the ideas it is related to.
 
 **Mathematics is a map inside the mind.** One part of it is circled, and a line runs from there to the physical world. That part is mathematical physics, the mathematics that explains reality. The rest of mathematics has no such line. Whatever you look at can have three sides, the thing, its rule and what people have made of it, and you can turn from any one to any other. From the kite you can see the rule for how charges push and pull, change it and run it, or see the storm as Franklin did. [three-worlds.md](three-worlds.md) describes how this works.
 
