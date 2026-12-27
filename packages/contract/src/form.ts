@@ -33,6 +33,13 @@ export interface Form {
    * same event, always.
    */
   readonly state?: (now: Now, the: The) => State;
+  /**
+   * From when to when it looks as it does at an event, in years as `yearOf` tells them. The ground from close by is drawn
+   * once and then kept, and this says for how long. Give the longest time in which nobody would see a change: from the last
+   * stone that fell to the next one. While something changes all the time, give short steps. It must give the same answer for
+   * every date between the two. Left out, the thing is drawn anew when any number of `state` has changed.
+   */
+  readonly holds?: (now: Now, the: The) => readonly [from: number, until: number];
 
   /**
    * What 1 means in the space the shaders work in. `radius`: the radius of the thing, for anything from an atom to a

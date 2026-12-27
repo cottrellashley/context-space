@@ -6,13 +6,17 @@ import shared from '@hkp/contract/wgsl/shared.wgsl?raw';
 import time from '@hkp/contract/wgsl/time.wgsl?raw';
 import ink from '../../wgsl/ink.wgsl?raw';
 import layers from '../../wgsl/layers.wgsl?raw';
+import page from '../../wgsl/page.wgsl?raw';
 import pen from '../../wgsl/pen.wgsl?raw';
+import plate from '../../wgsl/plate.wgsl?raw';
 import room from '../../wgsl/room.wgsl?raw';
 import solid from '../../wgsl/solid.wgsl?raw';
 import thing from '../../wgsl/thing.wgsl?raw';
 import { Structs } from './struct.ts';
 
-const CONTRACT = [shared, light, noise, time].join('\n');
+/** How far apart lines are, in 900ths of the height of the picture. */
+const APART = 'const APART = 5.0;';
+const CONTRACT = [shared, light, noise, time, APART].join('\n');
 
 /** A shader, and where each part of it starts, so that a fault can be told in the lines of the file it is in. */
 export interface Shader {
@@ -68,9 +72,9 @@ export const solidOf = (
 ): Shader =>
   together([
     ['the contract', CONTRACT],
-    ['the engine', room],
+    ['the engine: room', room],
     ['its state', stateOf(form)],
-    ['the engine', thing],
+    ['the engine: thing', thing],
     ['its lists', listsOf(form)],
     [`the form ${form.id}`, shader],
     [
@@ -82,20 +86,40 @@ export const solidOf = (
         `const SHADE = ${more.shade};`,
       ].join('\n'),
     ],
-    ['the engine', layers],
-    ['the engine', pen],
-    ['the engine', solid],
+    ['the engine: layers', layers],
+    ['the engine: pen', pen],
+    ['the engine: solid', solid],
   ]);
 
 export const inkShader = (): Shader =>
   together([
     ['the contract', CONTRACT],
-    ['the engine', room],
-    ['the engine', layers],
-    ['the engine', 'const APART = 5.0;'],
-    ['the engine', ink],
+    ['the engine: room', room],
+    ['the engine: layers', layers],
+    ['the engine: pen', pen],
+    ['the engine: ink', ink],
+  ]);
+
+/** Numbers that never change while a shader is in use. */
+export type Fixed = Readonly<{ [name: string]: number }>;
+const fixed = (all: Fixed, whole: readonly string[]): string =>
+  Object.entries(all)
+    .map(([name, v]) => `const ${name} = ${whole.includes(name) ? Math.round(v) : v.toPrecision(12)};`)
+    .join('\n');
+
+/** The shaders that make a plate, and those that lay the page down from plates. */
+export const plateShader = (all: Fixed): Shader => ofPage(all, 'plate', plate);
+export const pageShader = (all: Fixed): Shader => ofPage(all, 'page', page);
+const ofPage = (all: Fixed, name: string, text: string): Shader =>
+  together([
+    ['the contract', CONTRACT],
+    ['the engine: room', room],
+    ['the engine: layers', layers],
+    ['the engine: pen', pen],
+    ['its size', fixed(all, ['RIM', 'SPARE', 'RULED'])],
+    [`the engine: ${name}`, text],
   ]);
 
 /** The structs that the engine writes. `State` belongs to a form, and so does what holds it. */
 export const structsOf = (form?: Form): Structs =>
-  new Structs(shared, room, form ? stateOf(form) : 'struct State { nothing_: f32, }', thing);
+  new Structs(shared, room, form ? stateOf(form) : 'struct State { nothing_: f32, }', thing, page);
