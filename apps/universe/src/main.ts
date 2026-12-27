@@ -53,6 +53,7 @@ import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { Guide } from './guide/page.ts';
 import { UniverseStage } from './guide/stage.ts';
+import { type Inside, isInside } from './inside.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
 import { kindsAt, leans, mathematics, minds, nearestTo, onMap, thereAt } from './kinds.ts';
 import { LensList } from './lens.ts';
@@ -157,6 +158,8 @@ function makeRoom(): boolean {
   stage.style.setProperty('--covered', `${right.toFixed(1)}px`);
   return true;
 }
+/** How much of the picture something of the page that holds it lies over, from the right. */
+let beside = 0;
 const resize = (): void => {
   const box = stage.getBoundingClientRect();
   [W, H] = [Math.max(1, box.width), Math.max(1, box.height)];
@@ -167,7 +170,7 @@ const resize = (): void => {
   // on a narrow desk the thing that is held makes room for the map
   const aside = clamp((1400 - W + right * 0.6) * 0.3, 0, 110) * (1 - right / W);
   mid = [
-    (W - right) / 2 + (phone ? 0 : aside),
+    isInside ? (W - beside) / 2 : (W - right) / 2 + (phone ? 0 : aside),
     (H - bottom) * (phone ? mix(0.43, 0.6, clamp(bottom / (H * 0.5))) : 0.485),
   ];
 };
@@ -1989,6 +1992,7 @@ function worldOf(id: string | undefined): Realm | undefined {
 }
 /** The map lies over both worlds, and it makes room for the page beside them. */
 function layMap(): void {
+  if (isInside) return;
   const { width, height } = $('#open').getBoundingClientRect();
   const slot = site.slot;
   if (slot) {
@@ -2074,34 +2078,35 @@ function tell(dt = 0): void {
   const reads = site.view;
   if ($('#open').dataset.opens) return;
   const across = (eye.high * shorter()) / focal;
-  map.show({
-    // what is held stays chosen, even while the view opens wide because it has not been made yet
-    at: (reads
-      ? [inMind(reads.subject ?? ''), inMind(fieldOf(reads.subject ?? '')?.id ?? '')]
-      : [
-          universe.state.picked ?? '',
-          universe.state.track ?? '',
-          eye.trip ? eye.trip.to : held,
-          ...(divide.want > 0 && mind.view.on
-            ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
-            : []),
-        ]
-    ).map(onChart),
-    across,
-    on: reads ? undefined : nearType(across),
-    world: reads
-      ? (worldOf(reads.subject && inMind(reads.subject)) ?? 'mind')
-      : (worldOf(universe.state.picked) ?? 'matter'),
-    ...(divide.want > 0 &&
-      !reads && {
-        thought: { at: onMap(mind.view.look.x, mind.view.look.y), wide: 1 / mind.view.look.m },
-      }),
-    // what is known on a page is known today
-    ago: reads ? 0 : is.ago,
-    say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
-    dark,
-    dt,
-  });
+  if (!isInside)
+    map.show({
+      // what is held stays chosen, even while the view opens wide because it has not been made yet
+      at: (reads
+        ? [inMind(reads.subject ?? ''), inMind(fieldOf(reads.subject ?? '')?.id ?? '')]
+        : [
+            universe.state.picked ?? '',
+            universe.state.track ?? '',
+            eye.trip ? eye.trip.to : held,
+            ...(divide.want > 0 && mind.view.on
+              ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
+              : []),
+          ]
+      ).map(onChart),
+      across,
+      on: reads ? undefined : nearType(across),
+      world: reads
+        ? (worldOf(reads.subject && inMind(reads.subject)) ?? 'mind')
+        : (worldOf(universe.state.picked) ?? 'matter'),
+      ...(divide.want > 0 &&
+        !reads && {
+          thought: { at: onMap(mind.view.look.x, mind.view.look.y), wide: 1 / mind.view.look.m },
+        }),
+      // what is known on a page is known today
+      ago: reads ? 0 : is.ago,
+      say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
+      dark,
+      dt,
+    });
   side.show({ ago: is.ago, dark, dt });
   share();
   if (makeRoom()) resize();
@@ -2482,6 +2487,62 @@ $('#run').addEventListener('click', () => {
   }
   is.running = !is.running;
 });
+if (isInside) {
+  root.dataset.inside = '';
+  const inside: Inside = {
+    ...{ universe, line, youngest, nearest: nearestTo, kinds: kindsAt, thereAt, plain: plainPage },
+    now: () => {
+      const { name, say } = heading();
+      const across = (eye.high * shorter()) / focal;
+      return {
+        ago: is.ago,
+        say: sayWhen(is.ago, sweep ? Math.max(speedAt(is.ago), is.ago / 50) : speedAt(is.ago)),
+        speed: saySpeed(speedAt(Math.max(is.ago, youngest()))),
+        ...{ running: is.running, going: !!eye.trip, across, object: eye.trip?.to ?? eye.place.id },
+        ...{ with: withNow(), name, told: say, type: nearType(across) },
+      };
+    },
+    speedAt: (ago) => speedAt(ago),
+    goTo: (id, year) => goTo(id, year === undefined ? {} : { year }),
+    date: (ago, atOnce) => {
+      is.running = false;
+      glide = 0;
+      acted++;
+      if (atOnce) {
+        if (!eye.trip) is.ago = clamp(ago, youngest(), BANG);
+      } else universe.go({ year: NOW - ago, running: false });
+    },
+    nudge: (seconds) => {
+      if (eye.trip) return;
+      acted++;
+      toTime(seconds);
+    },
+    run: (on) => {
+      if (on === undefined) $('#run').click();
+      else is.running = on;
+    },
+    scale: (across) => {
+      if (eye.trip) return;
+      acted++;
+      moved = sec;
+      eye.zoom((across * focal) / shorter() / eye.want);
+    },
+    cover: (right) => {
+      if (Math.abs(right - beside) < 0.5) return;
+      beside = right;
+      resize();
+    },
+    asset: (id) => universe.asset(id),
+    seen: () => universe.seen,
+    surface: (on) => {
+      root.dataset.surface = on ? 'board' : 'paper';
+    },
+    ontouch: undefined,
+  };
+  for (const its of ['pointerdown', 'wheel'])
+    addEventListener(its, () => inside.ontouch?.(), { capture: true, passive: true });
+  window.inside = inside;
+}
 addEventListener('keydown', (e) => {
   if (!eye.trip && !site.view) {
     const by = { ArrowLeft: [0.09, 0], ArrowRight: [-0.09, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[

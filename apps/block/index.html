@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>The Human Knowledge Project</title>
+<script type="module" src="./src/main.ts"></script>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="/block/" aria-label="The Human Knowledge Project: the universe"><svg data-icon="brand" viewBox="0 0 24 24" aria-hidden="true"></svg><span>The Human Knowledge Project</span></a>
+  <nav aria-label="Sections">
+    <a href="/block/" data-nav="map">Map</a>
+    <a href="/#plates" data-nav="plates">Plates</a>
+    <a href="/#library" data-nav="library">Library</a>
+    <a href="/#books" data-nav="books">Books</a>
+  </nav>
+  <button id="find" type="button" aria-label="Find something"><svg data-icon="find" viewBox="0 0 24 24" aria-hidden="true"></svg><span>Find</span><kbd>/</kbd></button>
+  <button id="surface" type="button" aria-label="Paper or blackboard"><svg data-icon="surface" viewBox="0 0 24 24" aria-hidden="true"></svg></button>
+</header>
+<main id="stage">
+  <section id="matter" aria-label="The physical universe"></section>
+  <section id="mind" aria-label="The mind" hidden></section>
+  <button id="cross" type="button"></button>
+  <aside id="page" aria-label="About what is in view"></aside>
+  <button id="fold" type="button"></button>
+  <canvas id="floor"></canvas>
+  <nav id="mini" aria-label="The map"></nav>
+  <nav id="nest" aria-label="Where this is"></nav>
+  <footer id="foot">
+    <div id="when"><b></b><span></span></div>
+    <button id="run" type="button">Let time run</button>
+    <canvas id="tape" role="slider" tabindex="0" aria-label="Time"></canvas>
+  </footer>
+</main>
+</body>
+</html>
