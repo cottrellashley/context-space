@@ -637,6 +637,8 @@ const groundDepths = new Map<string, Depths>();
 /** The kinds of ground that are drawn all the way down, and what they are called in a link. */
 const GROUNDS: Readonly<Record<string, string>> = {
   ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
+  ...{ schist: 'rock', basalt: 'rock', limestone: 'rock', lava: 'lava' },
+  ...{ ice: 'ice', 'sea-ice': 'ice', snow: 'snow' },
 };
 /** The ground that one can go into at the spot. */
 const groundHere = (): string | undefined =>

@@ -744,7 +744,7 @@ export class Ground {
     const sees = (p: Vec, wide: number): boolean => {
       // the ground at the spot is always wanted, because how high the eye goes is measured from it
       if (Math.hypot(p[0] - this.#spot[0], p[1] + this.#spot[1]) < wide) return true;
-      // squares are told of as if they lay at the level of the sea
+      // squares are told of as if they lay as high as the spot
       const d: Vec = [p[0] - eye[0], p[2] + (this.#base ?? 0) - eye[1], -p[1] - eye[2]];
       const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
       return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
@@ -755,7 +755,8 @@ export class Ground {
     const air = 1100 + 26 * over + Math.sqrt(over) * 260;
     const look = (): readonly Tile[] =>
       known.land.look({
-        ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
+        // how high the eye is over the ground, and not over the sea
+        ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1] - (this.#base ?? 0)], fine: 1 / o.focal },
         ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees },
       });
     this.#ask = look;
