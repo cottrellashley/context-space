@@ -7,7 +7,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #open { position: fixed; inset: 0; }
 /* the universe has a part of the page or all of it, and everything about it goes by the size of that part */
 #universe { position: absolute; inset: 0; overflow: clip; contain: layout; container: universe / size; }
-#sky, #labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+#sky, #small, #labels { position: absolute; inset: 0; width: 100%; height: 100%; }
+#small { pointer-events: none; }
 #sky { touch-action: none; cursor: grab; outline: none; }
 #sky:active { cursor: grabbing; }
 #labels { pointer-events: none; }
@@ -15,6 +16,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #here { left: 28px; width: min(300px, 32cqw); }
 #here h2 { margin: 0 0 2px; font: 400 30px/1.15 "TS Display", serif; }
 #here p { margin: 0; }
+/* a long name ends before the eye between the worlds, and the words begin below it */
+@container universe (max-width: 720px) { #here h2 { max-width: calc(50cqw - 52px); min-height: 40px; } }
 #here .touch { font-style: italic; margin-top: 3px; }
 #lens button { font-size: 18px; line-height: 1.25; padding: 4px 3px; text-shadow: inherit; }
 #lens [aria-expanded="true"], #date b { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
@@ -85,8 +88,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 720px) { #side { right: 8px; top: 2px; bottom: auto; } }
 @media (min-width: 721px) { [data-page="whole"] #side { display: none; } }
 @media (min-width: 721px) and (max-width: 1000px) { [data-page="open"] #side { top: 16px; bottom: auto; } }
-#here .read { display: block; margin-top: 5px; padding: 4px 0 1px; border-bottom: 1px solid var(--rule-2); line-height: 1.3; pointer-events: auto; text-shadow: inherit; }
-@container universe (max-width: 720px) { #here .read { position: relative; margin-left: 16px; font-size: 16px; } }
+#here .read, #here .into, #here .down { display: block; width: fit-content; margin-top: 5px; padding: 4px 0 1px; border-bottom: 1px solid var(--rule-2); line-height: 1.3; pointer-events: auto; text-shadow: inherit; }
+@container universe (max-width: 720px) { #here .read, #here .into, #here .down { position: relative; margin-left: 16px; font-size: 16px; } }
 /* over land the words at the top would be lost on a desk too */
 @container universe (min-width: 721px) {
   #here { isolation: isolate; }
@@ -106,3 +109,5 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* a short phone with both worlds: the small map is on the right, beside the words and out of the way of the lenses */
 .low #here p { margin-right: 84px; }
 .low:has(#lens [aria-expanded="true"]) #mini:not([data-size="large"]) { visibility: hidden; }
+
+#here [hidden] { display: none; }

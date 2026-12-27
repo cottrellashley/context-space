@@ -1,4 +1,6 @@
 import { thing } from '@hkp/chosen';
+import { Ground, LEAN } from './ground/ground.ts';
+import { meant, SPOT, settingAt } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
@@ -7,12 +9,26 @@ import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { Divide, fieldOf, MindPanel } from '@hkp/border';
 import { MIND, read } from '@hkp/core';
+import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
 import { MiniMap } from '@hkp/minimap';
+import { surfaceOf } from '@hkp/minimap/surface';
 import { SidePage } from '@hkp/pages';
-import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
+import {
+  aboutY,
+  add,
+  after,
+  dot,
+  Engraver,
+  type Mat,
+  STILL,
+  times,
+  turned,
+  unit,
+  type Vec,
+} from '@hkp/solid';
 import { fits, HOME, type Label, labels, type Moment } from './assets.ts';
 import {
   awake,
@@ -42,6 +58,7 @@ import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
 import {
   AU,
   anomaly,
+  EARTH,
   HEAVY,
   HOLE,
   local,
@@ -188,6 +205,11 @@ const present = (): number => {
   return 2026 - y - (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
 };
 const eye = new Eye();
+/** Close to the ground the eye tips up to look over the land, and then down again at a leaf. */
+eye.tip = (high) => {
+  if (eye.place.id !== 'earth' || high > 6e5) return 0;
+  return mix(1.24 * smooth(1.6e5, 5e3, high), LEAN, smooth(14, 1.1, high));
+};
 /**
  * What changes within a frame. The universe is told of it once in each, and it keeps everything else: what is held, the
  * lens, what was picked and which page is open.
@@ -323,10 +345,35 @@ const thereIs = (id: PlaceId, t: number): boolean =>
             : id === 'exoplanet'
               ? own(id, t) <= 7.6e9
               : !isStar(id) || t <= lives[id].born;
+/** As far down as there is anything to see. It goes on by itself when a deeper level is added. */
+const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
+/** Whether the eye is over the one spot whose ground is known at that date. */
+function overSpot(t: number): boolean {
+  if (!meant(settingAt(t), t)) return false;
+  const [x, z] = fromSpot(t);
+  return Math.hypot(x, z) < 6e4;
+}
+/** Where the middle of the view is, in metres east and south of the spot. */
+function fromSpot(t: number): [number, number] {
+  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, t);
+  const b = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
+  const p = local(lon, lat);
+  const [e, s] = waysAt(lon, lat);
+  if (dot(b, p) < 0.9) return [1e9, 1e9];
+  return [dot(b, e) * EARTH, dot(b, s) * EARTH];
+}
+/** East and south at a place, in the frame of the Earth. */
+function waysAt(lon: number, lat: number): [Vec, Vec] {
+  const [a, b] = [lon * RAD, lat * RAD];
+  return [
+    [-Math.sin(a), 0, -Math.cos(a)],
+    [Math.sin(b) * Math.cos(a), -Math.cos(b), -Math.sin(b) * Math.sin(a)],
+  ];
+}
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
   // the coasts of deep time are only known roughly
-  if (id === 'earth') return t > 1.2e5 ? 2.2e6 : 0;
+  if (id === 'earth') return overSpot(t) ? DEEPEST : t > 1.2e5 ? 2.2e6 : 4e4;
   if (id === 'comet') return cometLong(t) * 2;
   return isStar(id) ? wide(id, t) * 1.35 : 0;
 }
@@ -537,6 +584,12 @@ const skySheet = chip.program(SKY);
 const ball = chip.program(BALL);
 const sky = new Sky(chip, phone);
 const earth = new Earth(chip);
+const land = new Ground(chip);
+/** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
+const small = $<HTMLCanvasElement>('#small');
+const engraver = Engraver.on(small, surfaceOf(false));
+const depths = engraver && new Depths(engraver, 1752);
+let deep = false;
 const names = new Names($<HTMLCanvasElement>('#labels'));
 const tape = new Tape($<HTMLCanvasElement>('#tape'));
 canvas.addEventListener('webglcontextlost', () => location.reload());
@@ -957,7 +1010,7 @@ function draw(dt: number): void {
     bodies.sort((a, b) => a.at[2] - b.at[2]);
     const sunAt = bodies.find((b) => b.id === 'sun')!.at;
     for (const b of bodies) {
-      if (b.there < 0.02) continue;
+      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overSpot(is.ago))) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
       const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
@@ -1064,6 +1117,23 @@ function draw(dt: number): void {
       });
   }
 
+  if (at === 'earth' && h < 4e5 && overSpot(is.ago)) {
+    const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, is.ago);
+    const [e, s] = waysAt(lon, lat);
+    const p = local(lon, lat);
+    const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
+    chip.same = { ...chip.same, lamp: unit([-0.52, 0.55, 0.72]) };
+    land.draw(settingAt(is.ago), {
+      ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
+      at: fromSpot(is.ago),
+      ago: is.ago,
+      // the leaf makes room for what is inside it
+      fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
+    });
+    chip.same = { ...chip.same, lamp: [0, 0, 1] };
+    if (h < 8e4) list.length = 0;
+  }
+
   // ---- the other stars that can be gone to
   for (const id of OTHERS) {
     const [low, high] = SIGHT[id];
@@ -1127,7 +1197,7 @@ function draw(dt: number): void {
   // ---- and everything on the ground of what is held
   said = undefined;
   const { frame: lies, radius } = eye.place;
-  if (radius && h < 47 * radius) {
+  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overSpot(is.ago))) {
     const seen = view(dt);
     const e = turned(back(lies), from(at));
     const lines: number[] = [];
@@ -1147,6 +1217,18 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
+  const low = !!depths && at === 'earth' && h < 1 && overSpot(is.ago) && depths.shows(h, focal, H);
+  if (low || deep) {
+    engraver!.begin(W, H, sharp, sec);
+    small.style.visibility = low ? '' : 'hidden';
+    deep = low;
+  }
+  if (low) {
+    engraver!.surface = surfaceOf(dark);
+    depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
+    for (const w of depths.said)
+      if (w.ink > 0.4) list.push({ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y, size: 17, rank: 3 });
+  }
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
@@ -1178,7 +1260,24 @@ const write = (q: string, text: string): void => {
   if (el.textContent !== text) el.textContent = text;
 };
 let acted = 0;
+/** How well it is known what is on the page. */
+const SURE = {
+  measured: '',
+  drawn: 'This one is an example.',
+  unknown: 'Nobody has been able to measure this.',
+} as const;
+/** What the ground is called from where the eye is. */
+function onGround(): { readonly name: string; readonly say: string } | undefined {
+  if (eye.place.id !== 'earth' || eye.high > 9e4 || !overSpot(is.ago)) return undefined;
+  const s = settingAt(is.ago);
+  const level = deep ? depths?.here : undefined;
+  if (level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
+  if (eye.high < 0.9) return s.leaf;
+  return { name: eye.high < 40 ? s.ground : s.name, say: s.say };
+}
 function heading(): { readonly name: string; readonly say: string } {
+  const low = onGround();
+  if (low) return low;
   const { object, picked } = universe.state;
   // on the way to something it is already named, unless the way there leads past other things
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
@@ -1235,6 +1334,13 @@ const withNow = (): string =>
   (ofMind(universe.state.picked) === undefined ? universe.state.picked : undefined) ??
   universe.state.track ??
   recorded(eye.place.id);
+/** The way down to the ground, and from there to the same spot at the other date. */
+const DATES = [274, 6.62e7] as const;
+$('#here .down').addEventListener('click', () => {
+  const now = settingAt(is.ago);
+  fall(onGround() ? DATES.find((d) => settingAt(d) !== now)! : is.ago > 1.2e5 ? DATES[1] : DATES[0]);
+});
+$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1350,9 +1456,9 @@ const map = new MiniMap($('#mini'), {
 map.onchange = () => {
   $('#open').dataset.map = map.large ? 'large' : 'small';
 };
-// whoever comes by an address goes there, and everybody else begins with the map
-map.large = !read(location.hash);
-if (map.large) is.ago = 0;
+// the page begins with the universe itself, and the map is small beside it
+map.large = false;
+if (!read(location.hash)) is.ago = 0;
 map.onchange();
 /** The map lies over both worlds, and it makes room for the page beside them. */
 function layMap(): void {
@@ -1362,13 +1468,19 @@ function layMap(): void {
   const wide = Math.min(1180, w - (narrow ? 12 : 56));
   const low = narrow && H < 400 && height < 720;
   $('#open').classList.toggle('low', low);
+  // at the bottom right, and between the two worlds when both are there
+  const here = $('#universe').getBoundingClientRect();
+  const all = $('#open').getBoundingClientRect();
+  const tall = phone ? clamp(height * 0.17, 84, 140) : clamp(height * 0.27, 130, 230);
+  const across = (tall * wide) / (height - (narrow ? 112 : 92));
+  const beside = here.width < w - 40;
+  const above = here.height < height - 40;
+  const right = beside ? here.right - all.left - across / 2 : w - across - (phone ? (above ? 46 : 10) : 30);
+  const foot = above ? here.top - all.top + tall / 2 : height - (phone ? 104 : 92);
   map.room = {
     large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
     // beside a narrow universe the date stands at the foot, and the map stands on it
-    small: phone
-      ? // on a short phone with both worlds the words need the left side
-        [low ? width - 74 : 8, height - 168, low ? 90 : clamp(height * 0.19, 90, 150)]
-      : [22, height - 84, clamp(height * 0.27, 130, 230)],
+    small: [right, foot, tall],
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
@@ -1424,6 +1536,18 @@ function tell(dt = 0): void {
   const v = speedAt(Math.max(is.ago, youngest()));
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
+  const way = $('#here .down');
+  way.hidden = eye.place.id !== 'earth' || !!eye.trip || is.ago > 4.2e8;
+  write(
+    '#here .down',
+    onGround()
+      ? settingAt(is.ago) === settingAt(DATES[0])
+        ? 'The same spot 66 million years ago'
+        : 'The same spot in 1752'
+      : 'Go down to the ground',
+  );
+  $('#here .into').hidden = !onGround() || !!eye.trip || eye.high > 0.9;
+  write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
@@ -1436,6 +1560,17 @@ interface Going {
   readonly high?: number | undefined;
   readonly view?: Mat | undefined;
   readonly run?: boolean | undefined;
+  readonly seconds?: number | undefined;
+}
+/** All the way from here to the leaf over the spot, at a date. */
+function fall(ago: number, high = 4e-3): void {
+  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, ago);
+  universe.visit('earth', { year: NOW - ago });
+  go_('earth', {
+    ...{ ago, high, run: false },
+    view: facing(places.earth, lon * RAD, lat * RAD),
+    seconds: 3 + 2.4 * Math.abs(Math.log10((eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high) / high)),
+  });
 }
 let runNext = false;
 /** The universe says where it should be, and this carries the eye there. What it leaves open is as suits what is gone to. */
@@ -1466,7 +1601,12 @@ function go_(id: PlaceId, how: Going = {}): void {
   place();
   eye.stand = standing(id, to);
   const look = how.view ?? pastIt(id, to);
-  eye.go(id, where, { high: how.high ?? eye.stand, ...(look && { view: look }) });
+  eye.round = eye.nod = 0;
+  eye.go(id, where, {
+    high: how.high ?? eye.stand,
+    ...(look && { view: look }),
+    ...(how.seconds && { seconds: how.seconds }),
+  });
   sweep = Math.abs(to - is.ago) > 1e-6 ? { from: is.ago, to } : undefined;
   is.running = false;
   runNext = how.run ?? true;
@@ -1694,7 +1834,8 @@ function step(dt: number): void {
     place();
     const u = eye.step(dt, where);
     if (sweep) {
-      const k = smooth(0.12, 0.9, u);
+      // on the way down to the ground the date comes first
+      const k = eye.trip?.soon ? smooth(0, 0.3, u) : smooth(0.12, 0.9, u);
       is.ago = u >= 1 ? sweep.to : unbend(mix(bend(sweep.from), bend(sweep.to), k));
     }
     if (u >= 1) {
@@ -1781,7 +1922,8 @@ void Promise.all(
   // a link that says nothing of a view is only a name, and both worlds show what it is for
   const whole = !!read(location.hash)?.year;
   const led = universe.follow(location.hash, true);
-  if (!whole) universe.moved({ shown: 'both' }, undefined, !!eye.trip);
+  // the page begins with the universe alone, and the mind is opened from the eye
+  if (!whole) universe.moved({ shown: 'universe' }, undefined, !!eye.trip);
   if (!led) {
     go_('earth', { ago: 0 });
     acted = 0;
@@ -1811,7 +1953,12 @@ Object.assign(window, {
     go: go_,
     stand: standIn,
     stop: () => {
-      stopped = true;
+      stopped = land.whole = true;
+    },
+    /** One picture of how it is now. */
+    look: () => {
+      draw(1);
+      tell(1);
     },
     async at(
       id: PlaceId,
@@ -1819,7 +1966,7 @@ Object.assign(window, {
       when: number,
       o: { along?: number; above?: number; lens?: string; lon?: number; lat?: number; run?: number } = {},
     ) {
-      stopped = true;
+      stopped = land.whole = true;
       universe.go({ lens: o.lens ?? 'everything' });
       eye.trip = undefined;
       sweep = undefined;
