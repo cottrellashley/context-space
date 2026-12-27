@@ -87,7 +87,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* over land the words at the top would be lost on a desk too */
 @media (min-width: 721px) {
   #here { isolation: isolate; }
-  #here::before { content: ""; position: absolute; z-index: -1; inset: -40px -50px auto -50px; height: 190px; background: radial-gradient(closest-side, var(--paper) 45%, transparent); opacity: 0.86; }
+  /* as tall as what is said and the map under it, however long that is */
+  #here::before { content: ""; position: absolute; z-index: -1; inset: -40px -46px -14px -50px; background: var(--paper); opacity: 0.86; mask: linear-gradient(90deg, #000 calc(100% - 60px), #0000), linear-gradient(#000 calc(100% - 26px), #0000); mask-composite: intersect; }
+  #mini::before { content: none; }
 }
 /* the names in the mind are over the whole page, so the words that stay are kept clear of them */
 [data-world="mind"] #tape, [data-world="mind"] #run, [data-world="mind"] #date, [data-world="eye"] #tape, [data-world="eye"] #run, [data-world="eye"] #date { visibility: hidden; }
