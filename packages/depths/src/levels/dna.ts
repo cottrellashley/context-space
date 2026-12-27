@@ -1,7 +1,8 @@
 import { seeded } from '@hkp/engine';
-import { add, ball, bead, Maker, type Piece, type Tint, times, type Vec } from '@hkp/solid';
+import { add, ball, bead, Maker, type Piece, type Tint, times, unit, type Vec } from '@hkp/solid';
 import type { Level } from '../level.ts';
 import { type Copy, frame, many, pip, tubeOf } from './build.ts';
+import { grows } from './chance.ts';
 
 /**
  * The atoms of the four bases where they lie flat in a pair, in ångströms, as agreed by Olson and others in 2001. The
@@ -99,7 +100,7 @@ export const dna: Level = {
   sure: 'measured',
   unit: 1e-9,
   from: 140,
-  to: 0.05,
+  to: 0.95,
   named: 9,
   words: [
     { name: 'Strand', at: [1.7, 0.95, 0.1], from: 9, to: 3.6 },
@@ -146,6 +147,26 @@ export const dna: Level = {
   },
 };
 
+/** The ways from that carbon to the three atoms that it is bound to. */
+export const BONDS: readonly Vec[] = BASES.G.map(([, x, y]) => add(placed(0, 0, [x, y, 0]), FOCUS, -1))
+  .filter((v) => Math.hypot(...v) > 0.1 && Math.hypot(...v) < 1.6)
+  .map(unit);
+
+/** All the other atoms, as they lie round that carbon, in ångströms. */
+export function atomsRound(seed: number): { readonly kind: Atom[0]; readonly at: Vec }[] {
+  const order = orderOf(seed);
+  const all: { kind: Atom[0]; at: Vec }[] = [];
+  for (let pair = -9; pair <= 9; pair++)
+    for (const s of [0, 1] as const) {
+      const base = order[pair + PAIRS]!;
+      for (const [kind, x, y, z = 0] of [...BASES[s ? MATE[base] : base], ...EDGE]) {
+        const at = add(placed(pair, s, [x, y, z]), FOCUS, -1);
+        if (Math.hypot(...at) > 0.01) all.push({ kind, at });
+      }
+    }
+  return all;
+}
+
 const SIZE = { C: 0.77, N: 0.72, O: 0.7, P: 1.0 } as const;
 const LOOK: Readonly<Record<Atom[0], Tint>> = { C: ['paper', 'ink', 0.32], N: 'sea', O: 'hot', P: 'warm' };
 
@@ -155,21 +176,13 @@ export const atoms: Level = {
   say: 'Carbon, nitrogen, oxygen and phosphorus, held by the electrons they share. The hydrogen is left out.',
   sure: 'measured',
   unit: 1e-10,
-  from: 46,
-  to: 0.03,
+  from: 60,
+  to: 3.2,
   named: 17,
-  words: [{ name: 'Carbon', at: [0, 0, 0.6], from: 9, to: 2 }],
+  words: [{ name: 'Carbon', at: [0, 0, 0.6], from: 11, to: 5 }],
   begin(seed) {
-    const order = orderOf(seed);
     const all: Record<Atom[0], Copy[]> = { C: [], N: [], O: [], P: [] };
-    for (let pair = -9; pair <= 9; pair++)
-      for (const s of [0, 1] as const) {
-        const base = order[pair + PAIRS]!;
-        for (const [kind, x, y, z = 0] of [...BASES[s ? MATE[base] : base], ...EDGE]) {
-          const at = add(placed(pair, s, [x, y, z]), FOCUS, -1);
-          if (Math.hypot(...at) > 0.01) all[kind].push({ at, size: SIZE[kind] });
-        }
-      }
+    for (const { kind, at } of atomsRound(seed)) all[kind].push({ at, size: SIZE[kind] });
     const near = (c: Copy): number => Math.hypot(...c.at);
     const sets = (Object.keys(all) as Atom[0][]).map((kind) => {
       all[kind].sort((a, b) => near(a) - near(b));
@@ -177,24 +190,19 @@ export const atoms: Level = {
     });
     return ({ tall }) => {
       const reach = Math.max(6, tall * 1.6);
+      // from close by they open like shells, until only the clouds of their electrons are left
+      const how = [grows(13, 4.6, tall) * 2, 1, 0, 0] as const;
+      if (how[0] > 1.99) return [];
+      const skin = how[0] ? 'glass' : 'plain';
       return [
         ...sets.map((s): Piece => {
           const beyond = s.far.findIndex((r) => r > reach);
           return {
-            shape: tall < 14 ? bead : pip,
+            ...{ shape: tall < 14 ? bead : pip, wash: LOOK[s.kind], fine: 0.75, skin, how },
             many: { ...s.many, count: beyond < 0 ? s.many.count : beyond },
-            wash: LOOK[s.kind],
-            fine: 0.75,
           };
         }),
-        // the one that the reader goes into opens
-        {
-          shape: ball,
-          size: SIZE.C,
-          wash: LOOK.C,
-          skin: 'glass',
-          how: [Math.min(1, Math.max(0, (7 - tall) / 5)) * 0.62, 1, 0, 0],
-        },
+        { shape: ball, size: SIZE.C, wash: LOOK.C, skin, how },
       ];
     };
   },
