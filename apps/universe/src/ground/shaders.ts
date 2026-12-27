@@ -78,11 +78,14 @@ export const LAND = [
     c = mix(c, leafy, cover.x * mix(mix(.3, .92, smoothstep(.02, .6, px)), .12, smoothstep(30., 110., px))); line = max(line, show * grain * smoothstep(.5, .74, d) * .6); bump += show * (noise(vec3(w / 41., 9.)) - .5) * .35 * smoothstep(40., 12., px);
     // close by, the ground itself
     float close = smoothstep(.12, .015, px); bump += close * (fbm(vec3(w * 2.2, 1.)) - .5) * .7 * (1. - cover.w); 
-    float fine = smoothstep(.02, .003, px); bump += fine * (fbm(vec3(w * 17., 3.)) - .5) * .5; c = mix(c, mix(ochre, ink, .25), close * .4 * smoothstep(.5, .68, noise(vec3(w * 1.3, 8.))));
+    float fine = smoothstep(.02, .003, px); bump += fine * (fbm(vec3(w * 17., 3.)) - .5) * .5; c = mix(c, mix(ochre, ink, .25), (1. - open.z) * (1. - lies) * close * .4 * smoothstep(.5, .68, noise(vec3(w * 1.3, 8.))));
     // and closer still, clods and stones and what lies between them, down to the crumbs that the way in begins with
     float loose = (1. - open.z) * (1. - cover.w) * (1. - lies); if (px < .02 && loose > .01) for (int k = 0; k < 6; k++) { float s = .5 * pow(.33, float(k)), big = s / px, there = smoothstep(14., 50., big) * smoothstep(1400., 420., big) * loose; if (there < .01) continue;
       vec2 q = mat2(.8, .6, -.6, .8) * w / s + float(k) * 7.3, near; float gap = clods(q + .22 * vec2(noise(vec3(q * 2.1, 1.)), noise(vec3(q * 2.1, 2.))), near), own = hash(vec3(floor(q + near + .5), 7.));
       vec2 tilt = transpose(mat2(.8, .6, -.6, .8)) * near; m = normalize(m + vec3(-tilt.x, 0., -tilt.y) * there * 1.5); c = mix(c, mix(mix(matter, ochre, .5), own > .5 ? paper : ink, own > .5 ? .5 * own : .3 * (.5 - own)), there * .4); line = max(line, there * smoothstep(2.4 / big, .7 / big, gap) * .85); }
+    // snow and ice lie in drifts, and in smaller ones on those
+    float drift = max(open.z, lies) * (1. - cover.w); if (px < .03 && drift > .01) for (int k = 0; k < 7; k++) { float s = 1.6 * pow(.36, float(k)), big = s / px, there = smoothstep(30., 90., big) * smoothstep(1500., 450., big) * drift; if (there < .01) continue;
+      vec2 q = mat2(.9, .43, -.43, .9) * w / s + float(k) * 5.1; float h = noise(vec3(q * vec2(.8, 1.7), 3.)) + .35 * noise(vec3(q * 2.9, 4.)); bump += there * (h - .67) * .9; line = max(line, there * cut(h * 7. + q.y * .6, .1, 9.) * .5); }
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
     // water is ruled, and moves a little
     float shore = min(bank(real, edge.x), edge.z), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));

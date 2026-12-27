@@ -752,7 +752,8 @@ export class Ground {
     const air = 1100 + 26 * over + Math.sqrt(over) * 260;
     const look = (): readonly Tile[] =>
       known.land.look({
-        ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
+        // squares are thought of as lying at the level of the sea, so the eye is as high over that as it is over the ground
+        ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1] - (this.#base ?? 0)], fine: 1 / o.focal },
         ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees, whole: this.whole },
       });
     let tiles = look();
