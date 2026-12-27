@@ -4,6 +4,7 @@ import { type Earth, FIRST_STATE, polities, REGIONS } from './earth.ts';
 import { EDGE_ON, type Guest } from './guest.ts';
 import type { Name } from './names.ts';
 import { EARTH } from './places.ts';
+import type { Portals } from './portals/index.ts';
 import { sayWhen } from './tape.ts';
 import { NOW, records, universe } from './universe.ts';
 
@@ -50,14 +51,16 @@ function shelfOf(earth: Earth): Shelf {
 }
 
 /** The states of history. Each brings its own name, its years and its land, and is named when there is room on it. */
-export const nations = (earth: Earth): Guest => {
+export const nations = (earth: Earth, portals: Portals): Guest => {
   const choose = (i: number): void => {
+    // through the lens of a subject a state leads to the idea that it is coloured for
+    if (portals.enter(i)) return;
     const id = i < 0 ? null : idOf(i);
     universe.pick(id === universe.state.picked ? null : id);
   };
   earth.onwho = choose;
   const shown = (v: { place: string; high: number; ago: number }): boolean =>
-    v.place === 'earth' && v.high < 6e7 && v.ago < FIRST_STATE && universe.shows('state');
+    v.place === 'earth' && v.high < 6e7 && v.ago < FIRST_STATE && (universe.shows('state') || portals.land);
   return {
     wake: () => universe.add(shelfOf(earth)),
     show(v) {
@@ -91,6 +94,14 @@ export const nations = (earth: Earth): Guest => {
           to: () => choose(l.id),
           spread: size > 17 ? 0.12 : 0,
         });
+        const ruler = portals.ruler(l.id, v.year);
+        if (ruler)
+          names.push({
+            ...{ key: `r${l.id}`, text: ruler, face: 'italic', size: v.phone ? 13 : 15, x: p.x },
+            y: p.y + Math.max(13.5, size) * 0.5 + 11,
+            rank: Math.sqrt(l.area) * 0.8,
+            to: () => choose(l.id),
+          });
       }
       const c = picked === undefined ? undefined : universe.asset(picked);
       if (c?.type !== 'state') return { names };

@@ -1,5 +1,6 @@
 import { CIRCLE, fields, type Note, rules, spots } from '@hkp/border';
-import type { Asset, Shelf, Spot, Universe } from '@hkp/core';
+import type { Asset, Shelf, Spot, State, Universe } from '@hkp/core';
+import { firsts, ideaOf, under } from '@hkp/portals';
 import { type Records, readWhen } from '@hkp/records';
 import type { PlaceId } from './places.ts';
 
@@ -126,7 +127,7 @@ export function spotIn(universe: Universe): (id: string) => Spot | undefined {
   return (id) => {
     const own = ofMind(id);
     const asset = own === undefined ? universe.asset(id) : undefined;
-    const on = own ?? subjectOf(id, asset?.tags);
+    const on = own ?? ideaOf(id)?.on ?? subjectOf(id, asset?.tags);
     const spot = on === undefined ? undefined : spots.get(on);
     if (on === undefined || !spot) return undefined;
     const { x, y, across } = spot;
@@ -150,16 +151,35 @@ function holdersOf(records: Records, idea: string): readonly { id: string; name:
     })
     .sort((a, b) => a.year - b.year);
 }
+/** Where an idea that has a portal was held first. Each of them leads back to the Earth, to that place and that year. */
+function placesOf(universe: Universe, id: string): { id: string; name: string; year: number; to(): void }[] {
+  const lens = under(id)!.id;
+  const go = (at: State['at'], year: number, across: number): void =>
+    universe.go({
+      ...{ object: 'earth', at, across, year, lens, running: false },
+      ...(universe.state.shown === 'mind' && { shown: 'both' }),
+    });
+  const places = ideaOf(id)!.marks.map((m) => ({
+    ...{ id: `${id} ${m.place}`, name: m.place, year: m.from },
+    to: () => go(m.at, m.from, 5e6),
+  }));
+  // the places tell how it travelled, and where there are hardly any the first states do
+  const states = (places.length > 2 ? [] : firsts(id)).flatMap(({ state, year }) => {
+    const name = universe.asset(`state-${state}`)?.name;
+    const at = universe.where(`state-${state}`, year);
+    return name && at ? [{ id: `state-${state}`, name, year, to: () => go(at, year, 7e6) }] : [];
+  });
+  return [...places, ...states].sort((a, b) => a.year - b.year);
+}
 /** The ideas from the records that can be seen in the mind now. */
 export const notesIn = (universe: Universe, records: Records): Note[] =>
   universe.mind.seen.flatMap(({ asset, id, at, strength }) => {
-    const by = asset.type === 'idea' && at ? subjectOf(id, asset.tags) : undefined;
+    const by = asset.type === 'idea' && at ? (ideaOf(id)?.on ?? subjectOf(id, asset.tags)) : undefined;
     if (!by) return [];
     const { picked } = universe.state;
-    const held = holdersOf(records, id).map((h) => ({
-      ...h,
-      to: () => universe.visit(h.id, { year: h.year }),
-    }));
+    const held = ideaOf(id)
+      ? placesOf(universe, id)
+      : holdersOf(records, id).map((h) => ({ ...h, to: () => universe.visit(h.id, { year: h.year }) }));
     // it stays open while the reader goes from one who held it to the next
     const chosen = picked === id || held.some((h) => h.id === picked);
     return { id, name: asset.name, at: at!, by, strength, chosen, held };

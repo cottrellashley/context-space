@@ -148,7 +148,7 @@ export const LAND = [
     gl_Position = life_ > .002 ? laid(n) : vec4(2., 2., 2., 1.);
   }`,
   `${HEAD}${INK}${COAST}${COASTS}${FOLDED}${LEFT}
-  in vec3 n, home; in vec4 seam; in float well; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind, mode; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, wide, relief, risen, seas, size; uniform sampler2D high;${FRONT}
+  in vec3 n, home; in vec4 seam; in float well; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind, mode; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, wide, relief, risen, seas, size, tinted; uniform sampler2D high, tints;${FRONT}
   // The land as high as it is today. It is found by where it lies today, and leans with the plate that carries it.
   float even(vec3 v) { return fwidth(asin(clamp(dot(v, across_()), -.9995, .9995))) * 60. * 1.9 * risen; }
   float high_; // on the blackboard plains are quiet, so that the lit side of a mountain stands out
@@ -199,6 +199,12 @@ export const LAND = [
         float k = smoothstep(w, -w, d) * step(h, max(farm, herd) * .95) * .8 * smoothstep(.5, .25, w) * part;
         if (k > a) { a = k; c = plough ? (dark > .5 ? mix(ochre, hot, .6) : mix(ochre, deep, .75)) : mix(ink, life, .3); }
       }
+    } else if (tinted > .5) {
+      // the land is coloured for what is known of the state, and where two things hold side by side, in stripes of both
+      int k = int(own.x + .5); vec4 one = texelFetch(tints, ivec2(k, 0), 0), two = texelFetch(tints, ivec2(k, 1), 0);
+      float s = dot(normalize(home), vec3(.62, .54, .57)) * exp2(floor(log2(size / 6.))), w = fwidth(s) * 1.2, f = abs(fract(s) - .5);
+      c = mix(one.rgb, two.rgb, smoothstep(.25 - w, .25 + w, f)); if (own.x == chosen) c = mix(hi, paper, dark > .5 ? .45 : .1);
+      vec3 t; float white, b = peaks(u, v, t, white); c = toned(c, t, b, chalk(.5), even(v)); a = .93 * life_;
     } else { c = own.x == chosen ? mix(hi, paper, dark > .5 ? .45 : .1) : mix(wash(own.x), paper, dark > .5 ? .0 : .08); if (dark > .5 && own.x != chosen) c *= 1.25; vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .8); c = toned(c, t, (fbm(u * 26.) - .5) * mix(.4, .05, dark * risen) * relief + b, chalk(.6), even(v)); a = .93 * life_; }
     o = vec4(mix(c * a, ink, shore), max(a, shore)) * fade;
   }`,

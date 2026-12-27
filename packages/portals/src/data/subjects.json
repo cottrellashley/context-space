@@ -414,6 +414,7 @@
   "id": "politics",
   "name": "Politics",
   "say": "Each colour is a way to be ruled.",
+  "note": "From 1789 it goes by the V-Dem study, and others would draw some of it differently.",
   "kinds": [
    {
     "id": "monarchy",
@@ -611,8 +612,8 @@
  {
   "id": "economics",
   "name": "Economics",
-  "say": "The darker the land, the more a person there has in a year.",
-  "note": "In dollars of 2011, a head.",
+  "say": "The stronger the green, the more a person there makes in a year.",
+  "note": "Counted in dollars of 2011.",
   "kinds": [
    {
     "id": "least",
