@@ -54,6 +54,8 @@ A new thing is described once: what it is, when and where it was, what it is lin
 
 The universe is a **block**: all of space and all of time, there at once. Think of a finished film, where every frame already exists and you choose which one to look at. At any date the whole universe has one complete state, from the galaxies down to a single town. You never change it. You move your view: where you look, how close you are, and when.
 
+Where your view is at any moment is called an **event**: a time and a region, and a region is a point and a scale. A visit is a path from event to event. It should always be smooth, whether you cross a street or go from the Big Bang to a town. The world loads ahead of you as you act, with the most detail close to where you are.
+
 Physicists call this idea the block universe. It is how this world is built, and not a claim that the future is really fixed.
 
 There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
@@ -80,7 +82,7 @@ The same step through time means something different at each depth. From 3 billi
 
 ### 4. Coming closer brings out what matters there
 
-From far away the Earth is a planet. Closer in there are continents, then states, cities, people and single events. Each thing appears when it becomes relevant, and gains detail as you approach.
+From far away the Earth is a planet. Closer in there are continents, then states, cities, people and single historical events. Each thing appears when it becomes relevant, and gains detail as you approach.
 
 ### 5. Lenses choose what you look at
 

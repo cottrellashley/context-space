@@ -10,7 +10,9 @@ This is a living document. [vision.md](vision.md) says what the platform is for 
 
 **A person moves only their view.** They choose where to look, how close to be, and when. Going back a billion years is a move, like going to another star. When something seems to change, it is because the view is passing through time.
 
-Everything below follows from these two statements.
+**Where the view is, is called an event.** An event is a time and a region, and a region is a point and a scale. So every visit is a path from event to event, and the first thing the engine must get right is that the path is always smooth.
+
+Everything below follows from these statements.
 
 **The ultimate goal** is that every place and every asset has the clearest and most striking moving picture that can be made of it, at every date of its life. New York is a small Dutch town in 1660 and a vast city today, and a person can watch the one become the other. That takes many hands and a long time. So the core has to be good enough, and general enough, that a contributor adds only assets and data and never has to think about the engine.
 
@@ -36,7 +38,7 @@ An asset also carries **tags**, which say what it is. Benjamin Franklin is a hum
 
 So there is only one way to add anything. It is like filling in a recipe and handing it in: what it is, when and where it was, what it is linked to, how it looks and moves, and the pages that explain it.
 
-For example, the Albany Congress of 1754 appears when the view is on the Earth, close enough to see the American colonies, in the summer of 1754, through a lens that looks for the tag "event". Zoom out to the Solar System, or move ten years on, and it is out of view.
+For example, the Albany Congress of 1754 appears when the view is on the Earth, close enough to see the American colonies, in the summer of 1754, through a lens that looks for the tag "historical event". Zoom out to the Solar System, or move ten years on, and it is out of view.
 
 An **agent** lives inside the universe too. It is an AI that can see what a person sees, act in the world as they can, explain what is there, and build stories out of the assets. It is a main part of the project and not a chat box beside it.
 
@@ -50,6 +52,8 @@ There are two boundaries, and they are different in kind.
 | U1 | There is one universe, from the Big Bang to today, and one view of it: scale, time, the chosen object and the lens. The picture, the mini-map, the side page and the sound all read that view. | Change any one of the four. Everything on the screen that shows the universe answers in the same frame. | Settled, C28, C37 |
 | U7 | At any date, the whole universe has one complete state. It comes from the date alone, and not from what was played or visited before. | Go to one date by three routes: forward, backward and straight there. Compare the galaxy, the Earth and one town. All three visits match. | Settled, C5, C46, C48 |
 | U8 | A person changes only where, how closely and when they look, and through which lens. Nothing they do changes the universe itself. | Visit a hundred places and dates and touch everything. The universe is the same afterwards as before. | Settled, C47, C49 |
+| U9 | The view is always at one event: a time and a region, where a region is a point and a scale. | Stop anywhere. The time, the point and the scale can be read out, and giving the same three again brings back the same view. | Settled |
+| U10 | The way from any event to any other is always smooth. This comes before everything else the engine does. | Pick a hundred pairs of events at random, near and far apart in time, place and scale. Film each journey. No frame is empty, frozen, or cut off from the one before. | Settled, C55 |
 | U2 | Everything in the universe is an asset with a region of its own: a stretch of places, a range of scales and a span of time. It also says which object it belongs around, through which lenses it is seen, and what it is linked to. Assets come at every size, and each belongs to larger ones and holds smaller ones. | Choose any asset or piece of data. The world can list its region in place, scale and time. From one person, move out to their city, their nation and their age. | Settled, C19 |
 | U3 | The view decides what can be seen and what can be chosen, and nothing else does. An asset or a piece of data appears when the view is inside its region of place, scale and time, and the lens lets it through. Coming closer brings out more of what matters there. | For any view, a script can list what should be visible. The screen shows exactly that, and every asset it shows opens with a click. | Settled, C24 |
 | U4 | Any new data can be put into the system by giving it coordinates. A new asset, story or lens needs no change to the engine. | Add a person nobody prepared for, using only a data file. They are there at the right dates, places and scales. | Settled, C23 |
@@ -108,6 +112,7 @@ Every law has a number that never changes and is never used again. A law that is
 ## Words used here
 
 - An **asset** is anything in the universe. It has a **record**, which is what we know about it, and a **form**, which is how it looks and behaves. One form can serve many records of the same kind. It can have pages too.
+- An **event** is a time and a region, and a region is a point and a scale. It is where a view is. Something that happened in history, such as a battle, is always called a **historical event** here, and is an asset like any other.
 - The **chosen** thing, or the **subject**, is the one the view is centred on.
 - A **story** is a route through the assets.
 - The **mini-map**, or **map**, is a small chart at the edge of the main view. Things are placed on it by scale and complexity, over the **field**, a flow of fine lines. The laws of the field are about the map.
@@ -159,8 +164,8 @@ N15 and N16 come from two of the owner's earlier drawings, a chart with a sky an
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
 | K3 | A record can move and change. A life is a path through space and time, and an empire is a shape that grows and shrinks. | Choose a date in the life. The world shows where the person was, or between which two known places. | Settled |
-| K4 | An event is a record too, and links everyone and everything that took part. | Go to a congress or a battle. Those who were there are there, and each leads to their own life. | Settled |
-| K5 | A person can travel along anything that has a path, and step across to whatever it met. | Follow one life from birth to death through its real places. At an event, leave with somebody else. | Settled |
+| K4 | A historical event is a record too, and links everyone and everything that took part. | Go to a congress or a battle. Those who were there are there, and each leads to their own life. | Settled |
+| K5 | A person can travel along anything that has a path, and step across to whatever it met. | Follow one life from birth to death through its real places. At a historical event, leave with somebody else. | Settled |
 | K6 | It is a world to explore and not a sandbox. Nobody generates things in it or changes what happened. | Nothing a visitor does changes a record. | Settled, C51 |
 | K8 | Every record says how sure it is. A date can be a day, a year or a range, and a place can be a house, a city or a guess. Where sources disagree, more than one answer is kept. | Compare a date known to the day with one known to the century. They look different. | Exploring |
 | K9 | Where nothing is known, the world says so and does not fill the gap. The way between two known places is ours, and is drawn differently from them. | Go somewhere with no evidence. It can be told apart from a place where nothing happened. | Exploring, C25 |
@@ -176,7 +181,7 @@ K12 to K14, and much of the evidence for U2, U4 and K3 to K5, come from the firs
 
 - Some dates are known to the day and others only to the year, inside one life (K8).
 - The way between two places is mostly unknown (K9).
-- An event is a crossroads. At the [Albany Congress](https://founders.archives.gov/documents/Franklin/01-05-02-0096) of 1754, a visitor can arrive with Franklin and leave with Thomas Hutchinson (K4, K5).
+- A historical event is a crossroads. At the [Albany Congress](https://founders.archives.gov/documents/Franklin/01-05-02-0096) of 1754, a visitor can arrive with Franklin and leave with Thomas Hutchinson (K4, K5).
 - Links bring in people whom history often leaves out. Franklin arrived in London in 1757 with [two enslaved men](https://benjaminfranklinhouse.org/?p=4838). They are records too.
 
 ## Lenses
@@ -225,7 +230,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | T7 | The world shows how fast time is running, and a speed is never changed by a jump. | Zoom in from the Earth to a city. Someone watching can say how much time one step covers, and sees it shrink smoothly. | Exploring |
 | T8 | What changes too fast for the present speed is averaged. What changes too slowly stands still. | At the speed of moving continents, days and seasons do not flicker. | Exploring, C21 |
 | T9 | Time waits while the view is still catching up. | Go to the birth of the Sun. It is not over before the view arrives. | Exploring |
-| T10 | A moment can be approached as closely as an age. | Go to an event that lasts a day. It is reached without a long wait, and is not passed in one step. | Exploring |
+| T10 | A moment can be approached as closely as an age. | Go to a historical event that lasted a day. It is reached without a long wait, and is not passed in one step. | Exploring |
 
 ## Assets
 
@@ -238,7 +243,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | A5 | An asset keeps its own motion while it is being carried. | Open a spinning planet. It never stops, restarts or changes speed because of the move. | Exploring, C5 |
 | A7 | Every asset knows what matters most about it, and keeps that when it is small. | Shrink it until it is tiny. It can still be recognised, and still shows what it is doing. | Settled |
 | A9 | Every kind of asset gets the same level of care. Cells, animals, brains, cities and mathematical objects match the planets. | Put one asset from each region side by side. None looks like it had less attention. | Settled |
-| A10 | Every fact has a source, or is marked as a guess. That includes what lessons teach and the order of events in a story. | A script lists the source of every date, size and phase, and every statement in a lesson. | Settled |
+| A10 | Every fact has a source, or is marked as a guess. That includes what lessons teach and the order of things in a story. | A script lists the source of every date, size and phase, and every statement in a lesson. | Settled |
 | A11 | A place or a thing is shown changing through its whole life, and not as one picture that stands for all dates. | Stay over New York and move from 1600 to today. The settlement appears, and the town grows into the city, street by street where that is known. At no date does it look like another age. | Settled, C11 |
 | A12 | Each place and asset gets the clearest and most striking moving picture we can make of it. It can be replaced by a better one at any time, without touching anything else. | Swap one asset's form for a better one. Every record, page and link that uses it still works. | Settled, C11, C23 |
 
@@ -247,7 +252,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
 | S1 | The reader can choose between several stories in the same world. | At least two can be followed from beginning to end. | Settled |
-| S2 | Changing the story changes what is large and central, live and in one movement. All the other stories keep playing, smaller, in their own regions. | Switch story in the middle of an event. There is no cut or fade, and the old subject shrinks to its place and carries on. | Settled |
+| S2 | Changing the story changes what is large and central, live and in one movement. All the other stories keep playing, smaller, in their own regions. | Switch story while something is happening. There is no cut or fade, and the old subject shrinks to its place and carries on. | Settled |
 | S5 | Each new thing grows out of something already on the page, and then settles at its own scale and complexity. | Pause at any birth. You can point to what it is coming from. | Settled |
 | S6 | A birth is a moment of drama. It arrives with force, and it still belongs to what was there. | People watching for the first time notice it without being told, and nobody describes it as a pop-up. | Settled |
 | S7 | Where two stories meet, both show it. When life puts oxygen in the air, the Earth changes. | For each listed meeting, both assets visibly respond at the same date. | Exploring |
@@ -281,6 +286,8 @@ The design is being worked out separately, and these laws hold only the principl
 | O13 | The hand-over between the map and the open world has no cut and no loading screen, and a thing looks the same on both sides of it. | Film the hand-over. No single frame shows a different thing or an empty screen. | Exploring |
 | O17 | The world is generated as a person arrives, and always as if it had been there all along. It fills in what belongs at that place, scale and date, wherever there is no record or measurement. | Zoom into a drop of the sea at two dates. Each holds what could have lived then. Come back, or arrive from a later date, and it is the same drop. It is marked as an example. | Settled |
 | O18 | The zoom goes on down to the Planck length. Below what has been measured it shows the mathematics that people have proposed, marked as untested, and does not invent a picture. | Zoom in without stopping. The pictures end at the finest scale that has been measured. | Settled |
+| O19 | It is an open world, and is always loading ahead as a person acts. What they are likely to reach next is fetched before they get there. | Travel, turn and zoom without stopping. No loading screen or sign of waiting ever appears. | Settled, C55 |
+| O20 | Every event has a boundary of compute and detail around it. Inside, things are worked out in full. Outside, they are simpler, or are left until they are needed. | At any event, the engine can say where its boundary is and what the event costs. The cost stays within the limit, at the Big Bang and over a crowded city alike. | Settled, C55 |
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
@@ -377,7 +384,7 @@ Each of these needs a decision or a working model before the rebuild.
 | C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
 | C18 | Everything that exists is alive whether or not anyone is looking (W2). But in the mind, what is not held fades (M9). | Keep both, as the difference a person can feel between the worlds. The physical world carries on without them, and the mind needs them. |
 | C19 | Every record has a time and a place. But a theorem or a style of music has no place of its own. | Keep the idea in the world of the mind, and link it to what does have a place: who found it, where, when, and where it was used. The first records follow this: an idea is wherever somebody holds it, and travels when they do or when it is written down. |
-| C20 | Speed is to follow the zoom. But the whole Earth is in view both for moving continents and for 12,000 years of nations, and those need very different speeds. | Let three things set the speed together: how close the view is, which date it has reached, and which lens is on. Try it in a model early. Events need a say too: an ocean crossing takes six weeks out of a life of 84 years, so the clock has to slow for it and hurry through quiet years. The second model has a rule that never jumped in its tests: everything in view asks for a speed at which its own change can be seen, and the slowest gently wins. Only what can be seen may slow time. The owner has not reacted yet. |
+| C20 | Speed is to follow the zoom. But the whole Earth is in view both for moving continents and for 12,000 years of nations, and those need very different speeds. | Let three things set the speed together: how close the view is, which date it has reached, and which lens is on. Try it in a model early. What happens needs a say too: an ocean crossing takes six weeks out of a life of 84 years, so the clock has to slow for it and hurry through quiet years. The second model has a rule that never jumped in its tests: everything in view asks for a speed at which its own change can be seen, and the slowest gently wins. Only what can be seen may slow time. The owner has not reacted yet. |
 | C21 | Things are to be seen changing as they really do. But at a speed that moves continents, a day lasts far less than one frame. | Average what is too fast to see. Let an object under close view keep its own motion, and say that it is not to the same clock. The first flight supports this: the date, the sky and falling things could not share one hurried clock. |
 | C23 | Anything can be added as data. But every asset must have the same care, and nobody can make millions of them by hand. | Put the care into each kind: one excellent ship, city, battle and person, each shaped by its data. Give the most important ones a form of their own. |
 | C24 | The world could hold millions of records. But the page must be readable at a glance. | In space, the short list settles this (N1). On the Earth, show only what matters most at this depth, date and lens, and bring in more on the way closer. K13 is the first attempt at a measure. |
@@ -408,6 +415,7 @@ Each of these needs a decision or a working model before the rebuild.
 | C52 | Every fact has a source (A10). But a language model can say false things with confidence. | Let the agent work from the records and point to the one it is using. Show anything else as its own words and not as a fact. |
 | C53 | A portal takes the person to the mind (B13). But the two worlds can be open together, and neither has to be left (B8, B10). | Let the mind open beside the Earth, already at that concept, with the Earth still where it was. From there a person can give the mind the whole view, or follow the concept back to another place that held it. |
 | C54 | Subjects of the mind are to be shown by region. But ideas seldom have borders. A country never had one philosophy, and a map in flat colours would say that it did. | Give borders only to what has them, such as states and their laws. Show the rest by how strong it was, by the places where it was made or taught, and by the paths it travelled. Let two overlap, and mark what is disputed or unknown (K8, K9). |
+| C55 | The way between events is always smooth (U10). But each event has a limit on detail (O20), and a leap from the Big Bang to a street in 1752 needs a whole new world at once. | When both cannot be had, let detail give way and never smoothness. Keep a simple form of everything ready, so there is always something true to show, and let it sharpen on arrival. Let a long journey take as long as the loading needs. The boundary changes how finely a thing is worked out, and never whether it is there or what state it is in (U3, U7). |
 
 ## Open questions
 
@@ -560,3 +568,4 @@ Seven conflicts were settled. Time follows what is in view (T6), which answers C
 | 27 December 2026 | Wrote down the ultimate goal: the best moving picture of every place and asset through its whole life, and a core that contributors never have to think about (U6, A11, A12). Added C50 |
 | 27 December 2026 | Added the agent that acts, explains and tells stories inside the universe (H1 to H6), with C51, C52 and questions 51 and 52 |
 | 27 December 2026 | Added portals from the Earth into the mind, starting with art, philosophy, economics, politics and law (B12 to B14), with C53 and C54 |
+| 27 December 2026 | Defined an event as a time and a region, and made the smooth way between events the first duty of the engine (U9, U10). Added loading ahead and the boundary of compute and detail (O19, O20), with C55. What happened in history is now called a historical event |
