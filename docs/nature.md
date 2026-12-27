@@ -38,7 +38,8 @@ after it. Give all three to `rulesFor`, since a wood turns to field a bit at a t
   spot is in. `tools/nature/hyde.py` adds up the maps and `tools/nature/totals.ts` makes the shares.
 - `livings.json` says how it looked.
 
-`wholeEarth(tables, { coasts, people, heights, rivers })` puts them on the map that the whole Earth is grown from. There are about 7,000 settings with people, too many
+`wholeEarth(tables, { coasts, fine, lakes, people, heights, rivers, towns, ages })` puts them on the map that the whole Earth is grown from. All but
+the tables can be left out: without `fine` the shores are coarse, and without `ages` the old Earth has today's. There are about 7,000 settings with people, too many
 to make at once, so what it gives has a `late.made(number)`, which makes those of one number of the map when somebody comes near.
 
 Every result is a `guess`. A page has to call it plausible.
@@ -54,7 +55,10 @@ Every result is a `guess`. A page has to call it plausible.
 | `lines.json` | How high the last trees stand and where the snow begins that stays all year, at some fifty places | by hand, from two tables |
 | `rivers.json` | The great rivers of today as lines with how many metres wide they are, in squares of 5 degrees. A line is `[kind, wide, name, points, river]`. Points are steps from the one before. All lines with one `river` are parts of the same one, and of two that meet, one number is even and one is odd | `tools/nature/rivers.py`, then `tools/nature/join.py` |
 
-They are large, so load them when they are needed.
+| `towns.json` | 1,649 cities as `{ name, at, people }`. `people` is a year and how many lived there, again and again. Between two years a city grew or shrank by equal shares. `townsOf` makes from it how wide each was | `tools/atlas/towns.ts`, together with the marks on the globe |
+
+They are large, so load them when they are needed. Which of them goes before which is in
+[the sixth decision](decisions/0006-what-is-known-comes-before-chance.md).
 
 ## The way down
 
@@ -92,7 +96,8 @@ Each says at its top what to download.
 - **Numbers of people are as good as HYDE**, which is itself a model, and before 1700 mostly a guess. For the Americas before 1492 it is lower
   than many historians now think. Which land in a region was the best for fields is judged once, over the last 2,000 years.
 - **A region has one way to build for all of it.** So the few farmers of Mongolia have Chinese houses in the north as in the south.
-- **Real towns are not on the map.** A town is grown where chance puts it. Records of real cities have to go before it.
+- **Of the real towns only the large ones are known.** The books count cities, mostly from about 10,000 people on. All smaller towns and
+  villages are where chance puts them. A known town has its true place and its size by a rule, and its streets are made up.
 - **Wells and good soil do not draw people yet** within a cell of half a degree, but villages lie near water.
 - **Fields hold fewer stems than real ones**, about a quarter, as the wheat of Philadelphia does.
 - **The height of the sea in the age of dinosaurs is not settled.** World curves give about 220 metres above today, and the rocks of New Jersey about 70. The
