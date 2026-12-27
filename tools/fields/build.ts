@@ -19,7 +19,7 @@ import { Builder, type Done, JOBS, type Job } from './builder.ts';
 import { Before, put, readFields } from './disk.ts';
 import { fileOf } from './fetch.ts';
 import { Sheets } from './net.ts';
-import { type FieldFolder, type FieldRecipe, spanOf } from './recipe.ts';
+import { type FieldFolder, type FieldRecipe, MADE, spanOf } from './recipe.ts';
 import type { Rules } from './tiles.ts';
 
 /** It is part of what a tile follows from. When tiles come out differently, it has to go up, and all are made anew. */
@@ -43,7 +43,12 @@ export interface Places {
 export const rulesOf = (r: FieldRecipe, radius: number): Rules => ({
   ...{ radius, bands: r.bands?.length ?? 1, height: r.of === 'height' && !r.step, light: r.mean === 'light' },
   ...{ off: r.off, step: r.step ?? 0, blend: r.blend ? metres(r.blend) : 0 },
+  // only where it is so, because what a tile is made from decides whether it has to be made again
+  ...(r.mean === 'nearest' && { nearest: true }),
 });
+
+/** So many steps fit into the 16 bits of a graphics chip. Heights may take larger ones there, but names may not. */
+const CHIP = 65_532;
 
 /** What was done for one layer. */
 export interface Outcome {
@@ -77,8 +82,9 @@ export async function buildField(
     for (const k of ['of', 'unit', 'bands', 'step', 'mean', 'in'] as const) {
       if (`${recipe[k]}` !== `${base.recipe[k]}`) throw new Error(`${id} has another "${k}" than ${base.id}`);
     }
-    const { file, sha256 } = await fileOf(recipe.net, path, join(cache, 'files'));
-    const { file: _, fetch: __, sha256: ___, ...net } = recipe.net;
+    const folder = recipe.net.made ? join(cache, MADE) : path;
+    const { file, sha256 } = await fileOf(recipe.net, folder, join(cache, 'files'));
+    const { file: _, fetch: __, sha256: ___, made: ____, ...net } = recipe.net;
     const of = createHash('sha256')
       // what lies over another goes over into it at its edge, so it follows from that one as well
       .update(JSON.stringify([WAY, sha256, net, rules, layers.map((l) => [l.of, l.finest])]))
@@ -88,7 +94,7 @@ export async function buildField(
     const kept = old?.id === id && old.of === of ? old : undefined;
     // whatever lay over something that is made anew has to be made anew as well
     if (!kept) lines = lines.filter((l) => l.layer < n);
-    const sheets = new Sheets(recipe.net, file, join(cache, sha256.slice(0, 16)), radius, rules.light);
+    const sheets = new Sheets(recipe.net, file, join(cache, sha256.slice(0, 16)), rules);
     const finest = levelFor(Math.max(recipe.grain ? metres(recipe.grain) : 0, sheets.grain * NEAR), radius);
     const about = {
       id,
@@ -123,6 +129,10 @@ export async function buildField(
     const fresh = done.length - lines.length;
     lines = done;
     const own = lines.filter((l) => l.layer === n);
+    if (rules.nearest && own.some((l) => (l.most - l.least) / rules.step > CHIP))
+      throw new Error(
+        `${id}: its numbers are too far apart for a graphics chip. Count them from 0, one by one.`,
+      );
     layers.push({ ...about, finest, tiles: own.length, bytes: own.reduce((s, l) => s + l.part[2], 0) });
     outcomes.push({ id, layer: layers.at(-1)!, fresh });
   }
@@ -139,6 +149,7 @@ export async function buildField(
     ...{ name: r.name, about: r.about, subjects: r.subjects, in: r.in, radius, of: r.of },
     ...(r.unit && { unit: r.unit }),
     ...{ bands: r.bands ?? [r.of], from, to, layers, root },
+    ...(r.mean && { mean: r.mean }),
     ...(r.changes && { changes: r.changes }),
   };
   if (JSON.stringify(had) !== JSON.stringify(about)) {

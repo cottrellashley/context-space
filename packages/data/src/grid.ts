@@ -115,6 +115,18 @@ export function valueIn(list: Int32Array, step: number, i: number, j: number): n
   return ((a * (1 - s) + b * s) * (1 - t) + (c * (1 - s) + d * s) * t) * step;
 }
 
+/**
+ * The number of a tile that lies closest to a spot. It is for numbers that have no mean, such as those that stand for the
+ * names of owners. Between two of them there is an edge and nothing else.
+ */
+export function nearestIn(list: Int32Array, step: number, i: number, j: number): number {
+  const v = list[(Math.round(j) + MARGIN) * WIDE + Math.round(i) + MARGIN]!;
+  return v === HOLE ? Number.NaN : v * step;
+}
+/** How the numbers of a map are read between the crossings of its net. */
+export const readerOf = (mean: string | undefined): typeof valueIn =>
+  mean === 'nearest' ? nearestIn : valueIn;
+
 /** Where a direction meets the plane of a face, also if it lies a little outside of that face. */
 export function onPlane(face: number, [x, y, z]: Vec3): readonly [u: number, v: number] {
   if (face === 0) return [y / x, z / x];

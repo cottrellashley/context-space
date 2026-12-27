@@ -1,6 +1,6 @@
 import { crc32, deflateSync } from 'node:zlib';
 import { cellAt, type Vec3 } from '@hkp/contract';
-import { type FieldAbout, levelFor, spotIn, valueIn } from '@hkp/data';
+import { type FieldAbout, levelFor, readerOf, spotIn } from '@hkp/data';
 import { Before } from './disk.ts';
 
 export interface Sight {
@@ -25,7 +25,7 @@ export function look(out: string, id: string, about: FieldAbout, sight: Sight): 
   const east: Vec3 = [-Math.sin(a), Math.cos(a), 0];
   const north: Vec3 = [-Math.sin(b) * Math.cos(a), -Math.sin(b) * Math.sin(a), Math.cos(b)];
   const up: Vec3 = [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
-  const bands = about.bands.length;
+  const [bands, read] = [about.bands.length, readerOf(about.mean)];
   const [is, on] = [new Float64Array(n * n * bands).fill(Number.NaN), new Uint8Array(n * n)];
   for (let y = 0; y < n; y++) {
     for (let x = 0; x < n; x++) {
@@ -40,7 +40,7 @@ export function look(out: string, id: string, about: FieldAbout, sight: Sight): 
       if (!line) continue;
       const { step, bands: lists } = disk.grid(line);
       const [i, j] = spotIn(line.cell, d);
-      for (let k = 0; k < bands; k++) is[(y * n + x) * bands + k] = valueIn(lists[k]!, step, i, j);
+      for (let k = 0; k < bands; k++) is[(y * n + x) * bands + k] = read(lists[k]!, step, i, j);
     }
   }
   const pixel = across / n;
