@@ -23,6 +23,8 @@ The data is `packages/chosen/src/data/things.json`, and `packages/chosen` reads 
 | `stageAt(thing, ago)` | The stage it is in: its words, how it looks and how long it deserves |
 | `beforeAt(thing, ago)` | What to hold the view on before it exists, and how wide |
 
+A thing that stands for its kind has `since`: when there were first such things. Betelgeuse is 8.5 million years old, but there have been supergiants for more than 13 billion years.
+
 Dates are years before 2026, and the future is negative. Everything after today is a prediction, and none of it is marked as measured.
 
 ## Changing them

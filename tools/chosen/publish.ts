@@ -13,10 +13,13 @@ const things = files.flatMap(([, file]) => {
     for (const k of keys) sources[k] = { cite: file.sources[k]!.cite, url: file.sources[k]!.url };
     return keys;
   };
-  return file.things.map(({ real, within, ends, amounts, colours, stages, ...t }) => ({
+  return file.things.map(({ real, within, since, ends, amounts, colours, stages, ...t }) => ({
     ...t,
     ...(real && { real }),
     ...(within && { within }),
+    ...(since && {
+      since: { at: since.at, sure: since.sure, sources: cite(since.source), note: since.note },
+    }),
     ...(ends !== null && { ends }),
     amounts: Object.fromEntries(
       Object.entries(amounts).map(([name, a]) => [

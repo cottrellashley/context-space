@@ -40,7 +40,7 @@ export function check(recipe: Recipe, shelf: Shelf, folder: Folder = { files: {}
   const sources = { ...shelf.sources, ...recipe.sources };
   const tags: Tags = { ...shelf.tags, ...recipe.tags };
   const known = new Map([...shelf.assets, ...recipe.assets].map((e) => [e.id, e]));
-  out.push(...vocabulary(recipe.tags ?? {}, shelf.tags));
+  out.push(...vocabulary(recipe.tags ?? {}, shelf.tags, sources));
   const sound: Written[] = [];
   for (const e of recipe.assets) {
     const before = out.length;
@@ -69,7 +69,7 @@ export function check(recipe: Recipe, shelf: Shelf, folder: Folder = { files: {}
 }
 
 /** New tags. A tag that is nearly one that is here would part things that belong together. */
-function vocabulary(fresh: Tags, here: Tags): Finding[] {
+function vocabulary(fresh: Tags, here: Tags, sources: Readonly<Record<string, Source>>): Finding[] {
   const out: Finding[] = [];
   const all = { ...here, ...fresh };
   const stem = (s: string): string => plain(s).replace(/s\b/g, '');
@@ -81,6 +81,14 @@ function vocabulary(fresh: Tags, here: Tags): Finding[] {
     if (!t.in?.length) no('It has to be under a tag that is here.');
     for (const up of t.in ?? []) if (!all[up]) no(`There is no tag "${up}" for it to be under.`);
     if (upward(all, t.in ?? []).includes(id)) no('It is under itself.');
+    if (t.when) {
+      if (!t.source || !sources[t.source]) no('The source of its date is not in the list of sources.');
+      try {
+        readWhen(t.when);
+      } catch (err) {
+        no((err as Error).message);
+      }
+    }
     const twin = Object.entries(here).find(([k, o]) => k === id || stem(o.name) === stem(t.name ?? ''));
     if (twin) no(`It is here already, as "${twin[0]}".`);
     else out.push({ id: `tag ${id}`, is: 'ask', say: `A new tag, under "${t.in?.[0]}": ${t.means}` });

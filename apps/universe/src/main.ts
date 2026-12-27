@@ -767,6 +767,7 @@ function far_(off: Vec): void {
   chip.same = { ...chip.same, lamp: [0, 0, 1] };
 }
 
+/** The universe where it stands in the whole shape. In the mind, only what is there is drawn. */
 /** What each planet is drawn as, from the Sun outwards. */
 const GLOBE = [8, 6, 4, 5, 9, 10, 11, 12] as const;
 /** The rings of a planet, seen from here and in the light that the planet stands in. Those of Saturn may be only a hundred million years old. */
@@ -1196,8 +1197,9 @@ function share(): void {
   const { width: w, height: h } = $('#open').getBoundingClientRect();
   const { right, bottom } = side.room;
   const stacked = w < 721;
-  // there is no room for three on a phone, so the page leaves only the one that the reader is busy with
-  const alone = stacked && bottom > h * 0.3 ? divide.busy : undefined;
+  // there is no room for three on a phone or a tablet, so the page leaves only the one that the reader is busy with
+  const tight = stacked ? bottom > h * 0.3 : right > 0 && w - right < 640;
+  const alone = tight ? divide.busy : undefined;
   const key = [w, h, right, bottom, divide.share, alone].join();
   if (key === shared) return;
   shared = key;
@@ -1212,6 +1214,7 @@ function share(): void {
   if (!stage.style.visibility)
     // the page may lie over the universe, which makes room for it by itself
     standIn({ left: 0, top: u.y, right: w - u.x - u.w - (m.w && !stacked ? 0 : right), bottom: 0 });
+  $('#open').style.setProperty('--page-right', `${right}px`);
   $('#open').style.setProperty('--mind-right', `${stacked ? 0 : m.w}px`);
   $('#open').style.setProperty('--mind-top', `${stacked ? m.h : 0}px`);
 }

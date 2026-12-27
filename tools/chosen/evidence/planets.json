@@ -1,6 +1,9 @@
 {
  "about": "The planets, the Moon, a comet and an asteroid: what each was made from, how it changed and what becomes of it. A source marked full was opened and questioned; for the longest pages and papers the last part was not seen. A few sources known only from a search result are marked so.",
  "sources": {
+  "hot-jupiter-ages-2023": {"cite": "2023 study of hot Jupiters and the ages of their stars, arXiv:2311.00305", "url": "https://ar5iv.labs.arxiv.org/html/2311.00305", "licence": null, "read": "full"},
+  "nasa-oldest-planet": {"cite": "NASA, Hubble helps confirm oldest known planet", "url": "https://science.nasa.gov/missions/hubble/hubble-helps-confirm-oldest-known-planet/", "licence": null, "read": "full"},
+  "ras-3i-atlas": {"cite": "Royal Astronomical Society, 2025, Newly discovered interstellar object may be oldest comet ever seen", "url": "https://ras.ac.uk/news-and-press/research-highlights/newly-discovered-interstellar-object-may-be-oldest-comet-ever", "licence": null, "read": "full"},
   "alibert-2018": {
    "cite": "Alibert Y. et al., 2018, The formation of Jupiter by hybrid pebble-planetesimal accretion, Nature Astronomy 2, 873",
    "url": "https://arxiv.org/pdf/1809.05383",
@@ -1310,6 +1313,7 @@
     9800000000,
     5400000000
    ],
+   "since": {"at": 12800000000, "sure": "modelled", "source": ["nasa-oldest-planet"], "note": "The oldest planet known is put at almost 13 billion years, so planets formed within a billion years of the Big Bang."},
    "ends": null,
    "before": [
     {
@@ -3142,6 +3146,7 @@
     5500000000,
     4400000000
    ],
+   "since": {"at": 9000000000, "sure": "guess", "source": ["hot-jupiter-ages-2023"], "note": "They are found mostly round younger stars of the thin disc, so we begin them with that disc. No source dates the first."},
    "ends": -4900000000,
    "before": [
     {
@@ -4770,6 +4775,7 @@
     4567300000,
     4500000000
    ],
+   "since": {"at": 12800000000, "sure": "guess", "source": ["nasa-oldest-planet", "ras-3i-atlas"], "note": "We begin them with the first planets. A comet from another star, 3I/ATLAS, is put at 7.6 to 14 billion years."},
    "ends": -50000,
    "before": [
     {
@@ -5199,6 +5205,7 @@
     4567300000,
     4562000000
    ],
+   "since": {"at": 12800000000, "sure": "guess", "source": ["nasa-oldest-planet"], "note": "Planets are built from bodies of this size, so we begin them with the first planets. No source dates the first."},
    "ends": null,
    "before": [
     {

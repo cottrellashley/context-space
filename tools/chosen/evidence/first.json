@@ -1,6 +1,7 @@
 {
  "about": "The first five things that a reader can choose: the Solar System, the Earth, the Sun, a massive star and the black hole that one can leave.",
  "sources": {
+  "klessen-2023": {"cite": "Klessen R.S. & Glover S.C.O., 2023, The first stars: formation, properties, and impact, Annual Review of Astronomy and Astrophysics", "url": "https://ar5iv.labs.arxiv.org/html/2303.12500", "licence": null, "read": "full"},
   "alibert-2018": {
    "cite": "Alibert Y. et al., 2018, The formation of Jupiter by hybrid pebble-planetesimal accretion, Nature Astronomy 2, 873",
    "url": "https://arxiv.org/pdf/1809.05383",
@@ -3796,6 +3797,7 @@
     10000000,
     8000000
    ],
+   "since": {"at": 13685000000, "sure": "modelled", "source": ["klessen-2023", "hurley-2000"], "note": "The first stars lit about 13,688 million years ago, and the heaviest swell up within a few million years."},
    "ends": null,
    "before": [
     {
@@ -4948,6 +4950,7 @@
     6500000,
     3500000
    ],
+   "since": {"at": 13684000000, "sure": "modelled", "source": ["klessen-2023", "hurley-2000"], "note": "The heaviest of the first stars had burned out a few million years after they lit. Black holes from the first moments are only an idea."},
    "ends": null,
    "before": [
     {
