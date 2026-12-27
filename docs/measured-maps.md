@@ -75,7 +75,7 @@ From this follows what a map of the Moon of 8.5 GB would come to, with 92,160 by
 
 ## What is not there yet
 
-- **Pictures packed for the graphics chip.** Colours are kept like heights, without loss. That is good for measured colours, and larger than it needs to be for photographs.
+- **Pictures packed for the graphics chip.** Colours are kept like heights, without loss. That is good for measured colours, and larger than it needs to be for photographs. [The tools for pictures](../tools/cook/README.md) pack single ones already, and tiles could go the same way.
 - **Other forms of file.** Only plain lists of numbers along longitude and latitude are read. GDAL turns others into that.
 - **A place to keep them.** The tiles of a whole globe at full grain are gigabytes. They need a store for large files, and nobody has chosen one yet. It has to send parts of files, as [Vercel Blob](https://vercel.com/docs/vercel-blob/examples) does.
 - **Maps that change.** Each map has one stretch of time. A globe through the ice ages would be a map for each date.
