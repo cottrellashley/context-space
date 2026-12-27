@@ -17,9 +17,12 @@ export interface Daylight {
   readonly night: number;
 }
 
+/** What lays a thing down. `shade` says for which of the two pictures of the shade it is asked. */
+export type Lays = Pick<Brush, 'draw' | 'size' | 'structs'>;
+
 /** One thing that is there. */
 export interface Drawn {
-  readonly brush: Brush;
+  readonly brush: Lays;
   /** How it lies in the room. */
   readonly pose: Pose;
   readonly state: State;
@@ -102,7 +105,7 @@ export class Painter {
     });
   }
 
-  static async make(device: GPUDevice, format: GPUTextureFormat): Promise<Painter> {
+  static async make(device: GPUDevice, format: GPUTextureFormat, finest = 0): Promise<Painter> {
     const { VERTEX, FRAGMENT } = GPUShaderStage;
     const room = device.createBindGroupLayout({
       entries: [
@@ -133,14 +136,15 @@ export class Painter {
       vertex: { module, entryPoint: 'whole' },
       fragment: { module, entryPoint: 'ink', targets: [{ format }] },
     });
-    return new Painter({ device, room, thing }, ink, layout);
+    return new Painter({ device, finest, room, thing }, ink, layout);
   }
 
   #resize(width: number, height: number): void {
     if (this.#size[0] === width && this.#size[1] === height) return;
     for (const t of [...this.#layers, this.#depth]) t?.destroy();
     this.#size = [width, height];
-    const usage = GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING;
+    const usage =
+      GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.COPY_SRC;
     const make = (format: GPUTextureFormat) =>
       this.#device.createTexture({ size: [width, height], format, usage });
     this.#layers = LAYERS.map(make);
@@ -154,6 +158,11 @@ export class Painter {
         { binding: 6, resource: this.#compare },
       ],
     });
+  }
+
+  /** What the last picture was laid down in: the layers, and how far away everything is. */
+  get laid(): readonly GPUTexture[] {
+    return this.#depth ? [...this.#layers, this.#depth] : [];
   }
 
   /** Draws a picture so many pixels wide and high. */

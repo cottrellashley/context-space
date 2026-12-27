@@ -2,6 +2,9 @@
  * Draws the bench without a browser, to look at a change:
  *
  *     node apps/bench/look.ts out.png [--when=-438-06-21] [--hour 9] [--across 70] [--size 1200x750]
+ *       [--near whole|sides]
+ *
+ * With `--near` it draws what `make.ts` has built. Without it, it draws the source.
  */
 import '../../tools/chip/raw.ts';
 import { readdirSync, readFileSync } from 'node:fs';
@@ -18,6 +21,7 @@ const { values, positionals } = parseArgs({
     across: { type: 'string', default: '70' },
     size: { type: 'string', default: '1200x750' },
     lift: { type: 'string' },
+    near: { type: 'string' },
   },
 });
 const root = new URL('../../', import.meta.url);
@@ -34,11 +38,17 @@ device.addEventListener('uncapturederror', (e) => {
 });
 const painter = await Painter.make(device, 'rgba8unorm');
 const t = performance.now();
-const scene = await sounion(painter.tray, frames, build.angle);
+const files = values.near
+  ? async (name: string) => {
+      const bytes = readFileSync(new URL(`.cache/bench/${values.near}/temple/${name}`, root));
+      return bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength) as ArrayBuffer;
+    }
+  : undefined;
+const scene = await sounion(painter.tray, frames, build.angle, files);
 console.log(`${name}: made ready in ${Math.round(performance.now() - t)} ms`);
 const size = values.size.split('x').map(Number) as [number, number];
 const lift = values.lift === undefined ? {} : { lift: Number(values.lift) };
-const picture = scene(
+const picture = scene.picture(
   { when: values.when, hour: Number(values.hour), across: Number(values.across), ...lift },
   size,
 );

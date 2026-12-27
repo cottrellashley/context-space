@@ -1,5 +1,5 @@
 import type { Form, List, Now, Solid, State, Record as Thing } from '@hkp/contract';
-import { indexFormat, meshOf, type ShapeOnChip, shapeOnChip } from './shape.ts';
+import { type Files, type ShapeOnChip, shapeOnChip } from './shape.ts';
 import type { Structs } from './struct.ts';
 import { faultsOf, type Shader, solidOf, structsOf } from './words.ts';
 
@@ -10,6 +10,8 @@ export const DEPTH: GPUTextureFormat = 'depth32float';
 /** What all brushes of a painter share. */
 export interface Tray {
   readonly device: GPUDevice;
+  /** How many metres the finest dot is wide. */
+  readonly finest: number;
   /** For the picture as a whole. */
   readonly room: GPUBindGroupLayout;
   /** For one thing in it. */
@@ -55,7 +57,7 @@ export class Brush {
       bytes + solids.reduce((sum, s) => sum + s.shape.bytes + (s.casts === s.shape ? 0 : s.casts.bytes), 0);
   }
 
-  static async make(tray: Tray, form: Form): Promise<Brush> {
+  static async make(tray: Tray, form: Form, files: Files = noFiles): Promise<Brush> {
     const { device } = tray;
     const names = Object.keys(form.lists ?? {});
     const layout = device.createBindGroupLayout({
@@ -65,10 +67,10 @@ export class Brush {
       })),
     });
     let bytes = 0;
+    const rows = await Promise.all(names.map((name) => rowOf(name, form.lists![name]!, files)));
     const lists = device.createBindGroup({
       layout,
-      entries: names.map((name, binding) => {
-        const row = rowOf(name, form.lists![name]!);
+      entries: rows.map((row, binding) => {
         const buffer = device.createBuffer({
           ...{ size: row.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST },
         });
@@ -80,7 +82,7 @@ export class Brush {
     const parts = form.parts.filter((p) => p.draw === 'solid');
     if (parts.length < form.parts.length) throw new Error(`${form.id} has parts that cannot be drawn yet.`);
     const pipes = device.createPipelineLayout({ bindGroupLayouts: [tray.room, tray.thing, layout] });
-    const solids = await Promise.all(parts.map((p) => solidOnChip(tray, form, p, pipes)));
+    const solids = await Promise.all(parts.map((p) => solidOnChip(tray, form, p, pipes, files)));
     return new Brush(form, solids, lists, bytes);
   }
 
@@ -100,17 +102,20 @@ export class Brush {
       const { at = zeros, normal = zeros, uv = zeros, colour = zeros } = shape;
       for (const [i, b] of [at, normal, uv, colour].entries()) pass.setVertexBuffer(i, b);
       if (shape.index) {
-        pass.setIndexBuffer(shape.index, indexFormat(shape));
+        pass.setIndexBuffer(shape.index, shape.wide ? 'uint32' : 'uint16');
         pass.drawIndexed(shape.count);
       } else pass.draw(shape.count);
     }
   }
 }
 
-const rowOf = (name: string, list: List): Float32Array | Uint32Array => {
+const rowOf = async (name: string, list: List, files: Files): Promise<Float32Array | Uint32Array> => {
   if ('make' in list) return list.make();
+  if ('file' in list) return new Uint32Array(await files(list.file));
   throw new Error(`The engine cannot fill the list ${name} yet.`);
 };
+
+const noFiles: Files = (name) => Promise.reject(new Error(`Nobody said where ${name} is.`));
 
 interface SolidOnChip {
   readonly device: GPUDevice;
@@ -122,28 +127,18 @@ interface SolidOnChip {
   readonly shades: readonly [GPURenderPipeline, GPURenderPipeline] | undefined;
 }
 
-/** How the corners of a shape lie in its buffers. What it does not have is the same zeros for every corner. */
-const buffersOf = (of: ShapeOnChip): GPUVertexBufferLayout[] =>
-  (
-    [
-      ['float32x3', 12, of.at],
-      ['snorm16x4', 8, of.normal],
-      ['float32x2', 8, of.uv],
-      ['unorm8x4', 4, of.colour],
-    ] as const
-  ).map(([format, arrayStride, there], shaderLocation) => ({
-    arrayStride: there ? arrayStride : 0,
-    attributes: [{ format, offset: 0, shaderLocation }],
-  }));
-
 const solidOnChip = async (
-  { device }: Tray,
+  { device, finest }: Tray,
   form: Form,
   part: Solid,
   layout: GPUPipelineLayout,
+  files: Files,
 ): Promise<SolidOnChip> => {
-  const shape = shapeOnChip(device, meshOf(part.shape));
-  const casts = typeof part.shadow === 'object' ? shapeOnChip(device, meshOf(part.shadow)) : shape;
+  const [shape, other] = await Promise.all([
+    shapeOnChip(device, part.shape, finest, files),
+    typeof part.shadow === 'object' ? shapeOnChip(device, part.shadow, finest, files) : undefined,
+  ]);
+  const casts = other ?? shape;
   const primitive: GPUPrimitiveState = { topology: 'triangle-list', cullMode: part.cut ? 'none' : 'back' };
   const depthStencil: GPUDepthStencilState = {
     ...{ format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater' },
@@ -155,7 +150,7 @@ const solidOnChip = async (
       layout,
       primitive,
       depthStencil,
-      vertex: { module, entryPoint: 'solid_corner', buffers: buffersOf(shape) },
+      vertex: { module, entryPoint: 'solid_corner', buffers: shape.layout },
     },
     fragment: { module, entryPoint: 'solid_seen', targets: LAYERS.map((format) => ({ format })) },
   });
@@ -166,7 +161,7 @@ const solidOnChip = async (
       ...{
         layout,
         depthStencil,
-        vertex: { module: by, entryPoint: 'solid_shade', buffers: buffersOf(casts) },
+        vertex: { module: by, entryPoint: 'solid_shade', buffers: casts.layout },
       },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
     });

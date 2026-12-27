@@ -1,7 +1,7 @@
-import { type Form, form, type Mesh, yearOf } from '@hkp/contract';
+import { type Form, form, type Mesh, type Stay, yearOf } from '@hkp/contract';
 import grain from '../earth/grain.wgsl?raw';
 import builtCode from './built.wgsl?raw';
-import type { Built, Grade } from './yard.ts';
+import { type Built, type Grade, ROW } from './yard.ts';
 
 /** What a thing made of parts brings with it. */
 export interface Of {
@@ -29,7 +29,8 @@ export const built = ({ id, about, make, surface }: Of): Form => {
     parts: [
       {
         draw: 'solid',
-        shape: { make: () => meshOf(at(0)) },
+        // the edges that a chisel takes off are some 7 mm wide
+        shape: { make: (finest) => meshOf(at(finest < 0.01 ? 0 : 1)) },
         // a shadow needs no fine edges
         shadow: { make: () => meshOf(at(2)) },
         shader: [grain, builtCode, surface ?? '', surface ? OWN : PLAIN, PLACED].join('\n'),
@@ -38,20 +39,56 @@ export const built = ({ id, about, make, surface }: Of): Form => {
   });
 };
 
-/** The corners of all parts, each beside the middle of its own part. `uv` has what the face shows and the number of the part. */
-const meshOf = ({ corners, threes }: Built): Mesh => {
+/** The corners of all parts, in their places. `uv` has what the face shows and the number of the part. */
+const meshOf = ({ corners, threes, rows, parts }: Built): Mesh => {
   const count = corners.length / 8;
-  const [at, normal, uv] = [3, 3, 2].map((n) => new Float32Array(count * n)) as [
-    Float32Array,
-    Float32Array,
-    Float32Array,
-  ];
+  const at = new Float32Array(count * 3);
+  const normal = new Float32Array(count * 3);
+  const uv = new Float32Array(count * 2);
+  const part = new Uint32Array(count);
   for (let i = 0; i < count; i++) {
-    at.set(corners.subarray(i * 8, i * 8 + 3), i * 3);
+    const own = corners[i * 8 + 7]!;
+    for (let k = 0; k < 3; k++) at[i * 3 + k] = corners[i * 8 + k]! + rows[own * ROW + k]!;
     normal.set(corners.subarray(i * 8 + 3, i * 8 + 6), i * 3);
     uv.set(corners.subarray(i * 8 + 6, i * 8 + 8), i * 2);
+    part[i] = own;
   }
-  return { at, normal, uv, faces: threes };
+  const stays = Array.from({ length: parts }, (_, i) => staysOf(rows.subarray(i * ROW, (i + 1) * ROW)));
+  return { at, normal, uv, faces: threes, part, stays };
+};
+
+/** When a part stood in its place, and when it lay on the ground. This says in numbers what `stone_place` does. */
+const staysOf = (row: Float32Array): Stay[] => {
+  const [x, y, z, , set, gone, back, until] = row as unknown as readonly [
+    ...[x: number, y: number, z: number, seed: number],
+    ...[set: number, gone: number, back: number, until: number],
+  ];
+  const stays: Stay[] = [{ from: set - SLOW, until: Math.min(gone, back) }];
+  const lies = Math.min(until, back);
+  if (lies > gone) {
+    const m = rolled(row[12]!, row[13]!, row[14]!);
+    const moved = [0, 1, 2].flatMap((r) => {
+      const [a, b, c] = [m[r * 3]!, m[r * 3 + 1]!, m[r * 3 + 2]!];
+      return [a, b, c, row[8 + r]! - a * x - b * y - c * z];
+    });
+    stays.push({ from: gone, until: lies, moved });
+  }
+  if (back < NEVER) stays.push({ from: back - SLOW, until: Number.POSITIVE_INFINITY });
+  return stays;
+};
+/** How long a stone is drawn for before it is there. `DRAWING` in `built.wgsl`. */
+const SLOW = 0.09;
+const NEVER = 1e8;
+
+/** Turned about x, then y, then z, row by row. `rolled` in `built.wgsl`. */
+const rolled = (a: number, b: number, c: number): number[] => {
+  const [ca, cb, cc] = [Math.cos(a), Math.cos(b), Math.cos(c)];
+  const [sa, sb, sc] = [Math.sin(a), Math.sin(b), Math.sin(c)];
+  return [
+    ...[cc * cb, cc * sb * sa - sc * ca, cc * sb * ca + sc * sa],
+    ...[sc * cb, sc * sb * sa + cc * ca, sc * sb * ca - cc * sa],
+    ...[-sb, cb * sa, cb * ca],
+  ];
 };
 
 const PLACED = `
@@ -60,7 +97,10 @@ fn stone_of(uv: vec2f) -> Stone {
   let a = stones(i); let b = stones(i + 1u); let c = stones(i + 2u); let d = stones(i + 3u);
   return Stone(a.xyz, a.w, b.x, b.y, b.z, b.w, c.xyz, c.w, d.xyz, d.w);
 }
-fn placed(v: Vertex) -> Placed { return stone_place(stone_of(v.uv), v.at, v.normal, state.year, true); }
+fn placed(v: Vertex) -> Placed {
+  let s = stone_of(v.uv);
+  return stone_place(s, v.at - s.middle, v.normal, state.year, true);
+}
 fn place(v: Vertex) -> vec3f {
   let o = placed(v);
   return select(GONE, o.at, o.here);
@@ -70,15 +110,15 @@ fn surface(at: Point) -> Surface {
   let s = stone_of(at.uv);
   let age = max(state.year - s.set_, 0.0);
   var o = looks(s, at, age);
-  o.made = stone_place(s, at.rest, at.normal, state.year, true).made;
+  o.made = stone_place(s, at.rest - s.middle, at.normal, state.year, true).made;
   o.part = u32(at.uv.y + 0.5) + 1u;
   return o;
 }`;
 const OWN = `
 fn looks(s: Stone, at: Point, age: f32) -> Surface {
-  return stone_surface(at.rest, s.seed, at.uv.x, at.normal, age, vec3f(0.0, 0.0, 1.0), at.pixel, 0.0);
+  return stone_surface(at.rest - s.middle, s.seed, at.uv.x, at.normal, age, vec3f(0.0, 0.0, 1.0), at.pixel, 0.0);
 }`;
 const PLAIN = `
 fn looks(s: Stone, at: Point, age: f32) -> Surface {
-  return built_surface(s.colour, s.made_of, at.rest, s.seed, at.normal, age, at.pixel);
+  return built_surface(s.colour, s.made_of, at.rest - s.middle, s.seed, at.normal, age, at.pixel);
 }`;
