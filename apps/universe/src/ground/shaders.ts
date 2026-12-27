@@ -104,29 +104,37 @@ export const LAND = [
 ] as const;
 
 /** Many of one shape: each has its place, its size, which way it is turned, and its colour. */
+/** By how much somebody who is gone up to lifts the head, and around which height, as a part of the whole. */
+export const [LOOK, NECK] = [0.5, 0.875];
 export const STAND = [
   `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
   layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w; layout(location=9) in vec2 g;
   uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay; uniform vec3 sun; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
+  const float LOOK = ${LOOK.toFixed(3)}, NECK = ${NECK.toFixed(3)};
   void main() {
     vec3 A = a; float yaw = y.x, leg = 0., step_ = 0.;
     // what walks goes about on a crooked round of its own, and stands still now and then
     if (roam > 0.) { float u = gone + y.y * 50., k = u - sin(u), f = y.y * 9.; vec2 q = vec2(cos(k) + .45 * cos(2.3 * k + f), sin(k) + .45 * sin(1.7 * k + f)) * roam, r = vec2(-sin(k) - 1.035 * sin(2.3 * k + f), cos(k) + .765 * cos(1.7 * k + f)); q *= 1. - stay; A += vec3(q.x, dot(g, q), q.y); yaw += (mod(atan(-r.y, r.x) - yaw + 3.14159, 6.28318) - 3.14159) * (1. - stay); leg = k * roam * 7. / s.y; step_ = (.5 - .5 * cos(u)) * (1. - stay); }
     float d = length(A + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), big = y.z > 1.5 ? drawn(s.y, d, fine, 7.) / s.y : 1.; mat3 t = mat3(cos(yaw), 0., -sin(yaw), 0., 1., 0., sin(yaw), 0., cos(yaw));
-    vec3 p_ = p; if (roam > 0.) p_.x += sin(leg + (p.z > 0. ? 3.1416 : 0.) + (p.x > .1 ? 3.1416 : 0.)) * max(.5 - p.y, 0.) * .42 * step_;
+    vec3 p_ = p; if (roam > 0.) p_.x += sin(leg) * (s.x > s.y * .5 ? (p.z > 0. ? -1. : 1.) * (p.x > .1 ? -1. : 1.) : clamp(-p.z * 9., -1., 1.)) * max(.5 - p.y, 0.) * .42 * step_;
+    // whoever is gone up to looks up at the eye
+    vec3 n_ = n, o_ = o; if (stay > 0. && s.x < s.y * .5) { float t = stay * LOOK * smoothstep(.855, .885, p.y), c_ = cos(t), s_ = sin(t), r = s.y / s.x; vec2 h = vec2(p.x, (p.y - NECK) * r), m = vec2(n.x, n.y / r); p_.x += c_ * h.x - s_ * h.y - p.x; p_.y = NECK + (s_ * h.x + c_ * h.y) / r; n_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, n.z); m = vec2(o.x, o.y / r); o_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, o.z); }
     vec3 q = own * p_ * s * big * up * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
     vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
-    vec3 v = view * (h + A + off); N = view * t * normalize(own * n / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
+    vec3 v = view * (h + A + off); N = view * t * normalize(own * n_ / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
     gl_Position = (grown < .02 && y.z > .5) || up < .02 ? vec4(2., 2., 2., 1.) : seen(v);
-    if (hull > 0.) { vec2 u = (view * t * own * o).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }
+    if (hull > 0.) { vec2 u = (view * t * own * o_).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }
   }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, leaves, turned, snow, shade;
+  in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
+  const vec3 SHADES_[8] = vec3[8](vec3(.231, .141, .094), vec3(.353, .220, .145), vec3(.478, .306, .200), vec3(.588, .388, .255), vec3(.690, .490, .341), vec3(.788, .604, .455), vec3(.863, .710, .584), vec3(.925, .816, .722));
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   void main() {
     // what would stand right before the eye on its way down opens, so that nothing hides the ground
-    if (kind < 3 && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
+    if ((kind < 3 || kind > 4) && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
+    // and so does a bush that stands beside somebody who is gone up to
+    if (kind != 3 && kind != 4 && bush > 0. && far < bush * (hull > 0. ? 1.2 : .7 + .5 * noise(Q * 14. + seed * 5.))) discard;
     // a tree without its leaves is a cloud of twigs
     if (kind == 1 && leaves < .98 && noise(Q * 23. + seed * 11.) * .6 + noise(Q * 61.) * .4 > .34 + .7 * leaves) discard;
     // shadows: the darker one stays, so that two of them are no darker than one
@@ -138,6 +146,17 @@ export const STAND = [
       c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(matter, ochre, .35), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * .8 * smoothstep(.1, .6, Q.y + .3 * g)); }
     else if (kind == 2) { // boards, bricks and slates
       vec3 w = E / max(fwidth(E), vec3(1e-6)); line = (1. - smoothstep(.4, 1.3, min(w.x, min(w.y, w.z)))) * step(E.x + E.y + E.z, 26.); }
+    else if (kind > 4) { // an animal, or a person and their clothes: a number that comes with each part says which it is
+      float m = C.x; int shade_ = int(clamp(seed, 0., .999) * 8.); float own = fract(seed * 8.);
+      if (abs(m) < 1. || abs(m - 50.) < 2. || abs(m - 30.) < 1.) bump = kind == 5 ? (fbm(Q * vec3(26., 60., 60.)) - .5) * .5 : (fbm(vec3(Q.x * 9. + Q.z * 9., Q.y * 2.6, Q.z * 7. + seed * 9.)) - .5) * .8;
+      if (abs(m - 50.) < 2. && sin((m - 50.) * 62. + Q.y * 5. + 2. * noise(Q * 7.)) > .05) c = mix(ink, paper, dark > .5 ? .75 : .12);
+      if (abs(m - 30.) < 1.) c = mix(mix(c, ink, dark > .5 ? -.0 : .4), matter, .3);
+      if (abs(m - 99.) < 1.) c = dark > .5 ? mix(paper, ink, .06) : mix(ink, paper, .06);
+      if (abs(m + 99.) < 1.) c = vec3(.80, .70, .50);
+      if (abs(m - 110.) < 1.) c = dark > .5 ? vec3(.86, .84, .78) : vec3(.95, .93, .87);
+      vec3 flesh = SHADES_[shade_]; if (abs(m - 70.) < 1.) { c = flesh; bump = (fbm(Q * 30.) - .5) * .12; }
+      if (abs(m - 80.) < 1.) c = mix(flesh, vec3(.55, .2, .18), .42);
+      if (abs(m - 60.) < 1.) { c = shade_ < 5 || own < .3 ? vec3(.11, .08, .07) : own < .7 ? vec3(.29, .18, .11) : own < .9 ? vec3(.55, .38, .2) : vec3(.6, .58, .55); bump = (fbm(vec3(Q.x * 60., Q.y * 12., Q.z * 60.)) - .5) * .7; } }
     else if (kind == 4) c = mix(c, mix(core, hi, .5), step(.35, fract(seed * 13.)) * night);
     else if (kind == 3) { // a leaf and its veins, the large ones and then finer and finer nets of them
       vec2 u = vec2(C.x + .55, abs(C.y)); float px = max(length(fwidth(C)), 1e-9), rib = u.y - .0055 * (1.15 - u.x);

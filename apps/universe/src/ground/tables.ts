@@ -70,7 +70,7 @@ function shapeOf(k: Kind): Drawn | undefined {
   if (k.high[1] < 0.4) return undefined;
   return k.shape === 'two-legs'
     ? 'strider'
-    : k.made[0] === 'fur' || k.made[0] === 'wool'
+    : k.made[0] === 'fur' || k.made[0] === 'wool' || k.made[0] === 'skin-mammal'
       ? 'beast'
       : 'saurian';
 }

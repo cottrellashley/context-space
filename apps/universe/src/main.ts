@@ -1,5 +1,5 @@
 import { thing } from '@hkp/chosen';
-import { Ground, LEAN } from './ground/ground.ts';
+import { COATS, Ground, insideOf, LEAN } from './ground/ground.ts';
 import { lightAt, morning, paceAt } from './ground/light.ts';
 import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
@@ -650,7 +650,7 @@ function depthsHere(): Depths | undefined {
   const { chosen } = land;
   const made = chosen ? chosen.made : groundHere();
   if (!engraver || !made || !(chosen || intoGround(land.scene(is.ago)))) return leafDepths;
-  const [key, seed] = chosen ? [`${made} ${chosen.seed}`, chosen.seed] : [made, 1752];
+  const [key, seed] = chosen ? [`${made} ${chosen.seed}`, insideOf(chosen)] : [made, 1752];
   let own = otherDepths.get(key);
   if (!own) {
     own = new Depths(engraver, seed, wayDown(land.steps, made));
@@ -1222,17 +1222,20 @@ function draw(dt: number): void {
     if (h > 2.5 && h < 60 && !eye.trip) {
       const told = new Set<string>();
       const words_ = taken();
-      for (const { other, at: v } of land.others(M)) {
+      for (const { other, at: v, tall } of land.others(M)) {
         if (!other.made || other.key === land.chosen?.key || told.has(other.name) || v[2] >= -0.5) continue;
         const [x, y] = page(v);
+        // over the head, or at the feet where there are words already
         const half = other.name.length * 5.2 + 8;
-        const over = words_.some(
-          (b) => x + half > b.x && x - half < b.x + b.w && y > b.y && y - 18 < b.y + b.h,
-        );
-        if (over || x < half || x > W - half || y < 0 || y > H) continue;
+        const free = (mid_: number): boolean =>
+          !words_.some(
+            (b) => x + half > b.x && x - half < b.x + b.w && mid_ + 9 > b.y && mid_ - 9 < b.y + b.h,
+          );
+        const place_ = [y - 8, y + (tall * focal) / -v[2] + 12].find(free);
+        if (place_ === undefined || x < half || x > W - half || y < 0 || y > H) continue;
         told.add(other.name);
         const to = (): void => meetIt(other.key);
-        list.push({ key: `other:${other.name}`, text: other.name, x, y: y - 8, size: 15, rank: 4, to });
+        list.push({ key: `other:${other.name}`, text: other.name, x, y: place_, size: 15, rank: 4, to });
       }
     }
   }
@@ -1853,6 +1856,8 @@ function tell(dt = 0): void {
     !!eye.trip ||
     is.ago > FIRST_LAND ||
     !land.ready ||
+    // face to face with somebody there is only the way on and the way back
+    (!!low_ && !!land.chosen && eye.high < 5) ||
     (!!low_ && !!inView()) ||
     (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
   write(
@@ -1863,7 +1868,8 @@ function tell(dt = 0): void {
         : 'The same spot 66 million years ago'
       : 'Go down to the ground',
   );
-  $('#here .into').hidden = !low_ || !!eye.trip || eye.high > 90 || !land.scene(is.ago)?.leaf;
+  $('#here .into').hidden =
+    !low_ || !!eye.trip || eye.high > 90 || !!(land.chosen && eye.high < 5) || !land.scene(is.ago)?.leaf;
   // whoever has gone up again chooses anew
   if (eye.high > 120 && !eye.trip) land.below = false;
   const under = groundHere();
@@ -1872,8 +1878,8 @@ function tell(dt = 0): void {
   const { chosen } = land;
   if (inside && (dug || chosen)) $('#here .into').hidden = true;
   $('#here .skin').hidden = !low_ || !!eye.trip || !chosen || eye.high > 30;
-  if (chosen) write('#here .skin', inside ? 'Come back up' : 'Go into the skin');
-  $('#here .dig').hidden = !low_ || !!eye.trip || eye.high > 90 || !under || (inside && (!dug || !!chosen));
+  if (chosen) write('#here .skin', inside ? 'Come back up' : `Go into the ${COATS[chosen.made]}`);
+  $('#here .dig').hidden = !low_ || !!eye.trip || eye.high > 90 || !under || !!chosen || (inside && !dug);
   write('#here .into', inside ? 'Come back up to the leaf' : 'Go into the leaf');
   if (under) write('#here .dig', `${inside ? 'Come back up to' : 'Go into'} the ${GROUNDS[under]}`);
   write('#run', is.running ? 'Hold time' : 'Let time run');
