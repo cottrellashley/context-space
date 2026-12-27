@@ -65,6 +65,17 @@ export interface Room {
 export const flatness = (across: number, radius: number): number =>
   eased(Math.log(TURNS_INTO_PAGE[0]), Math.log(TURNS_INTO_PAGE[1]), Math.log(across / radius));
 
+/** What lies to the right, what is up on the screen, and the way the eye looks, for an angle on level ground. */
+export const looking = (angle: Angle): Pick<Room, 'right' | 'up' | 'toward'> => {
+  const [turn, lift] = [(angle.turn * Math.PI) / 180, (angle.lift * Math.PI) / 180];
+  const [x, y] = [Math.sin(turn), Math.cos(turn)];
+  return {
+    right: [y, -x, 0],
+    up: [x * Math.sin(lift), y * Math.sin(lift), Math.cos(lift)],
+    toward: [x * Math.cos(lift), y * Math.cos(lift), -Math.sin(lift)],
+  };
+};
+
 export const roomOf = (
   view: View,
   frame: Pick<Frame, 'id' | 'kind' | 'radii'>,
@@ -78,12 +89,9 @@ export const roomOf = (
 
   // the way that the eye turns back to the one angle is the shorter one
   const off = ((((view.turn - angle.turn) % 360) + 540) % 360) - 180;
-  const turn = ((angle.turn + off * (1 - flat)) * Math.PI) / 180;
-  const lift = (mix(view.lift, angle.lift, flat) * Math.PI) / 180;
-  const ahead: Vec3 = globe ? [Math.sin(turn), Math.cos(turn), 0] : [Math.cos(turn), Math.sin(turn), 0];
-  const right: Vec3 = [ahead[1], -ahead[0], 0];
-  const toward: Vec3 = [ahead[0] * Math.cos(lift), ahead[1] * Math.cos(lift), -Math.sin(lift)];
-  const up: Vec3 = [ahead[0] * Math.sin(lift), ahead[1] * Math.sin(lift), Math.cos(lift)];
+  const turn = angle.turn + off * (1 - flat);
+  // a turn is counted from north, clockwise, on a globe, and from x, anticlockwise, everywhere else
+  const way = looking({ turn: globe ? turn : 90 - turn, lift: mix(view.lift, angle.lift, flat) });
 
   const half = (SIGHT * (1 - flat)) / 2;
   const near = 2 * Math.sin(half);
@@ -92,8 +100,8 @@ export const roomOf = (
   const [w, h] = size;
   const [wide, high] = w > h ? [(fit * h) / w, fit] : [fit, (fit * w) / h];
   return {
-    ...{ in: frame.id, pose: { at, axes, by: view.across }, flat, right, up, toward, near, wide, high },
-    deep: deepOf(near),
+    ...{ in: frame.id, pose: { at, axes, by: view.across }, flat, ...way, near, wide, high },
+    deep: deepOf(near, REACH),
     ...(globe && {
       globe: {
         ...{ radii: globe, at: view.at, plan: onPlan(view.at[0], view.at[1]) },
@@ -110,11 +118,11 @@ const REACH = 12;
  * How the depth of a pixel follows from how far away it is: 1 is as near as anything can be, and 0 is endlessly far. A
  * pebble before the eye and a star behind it are then told apart equally well.
  */
-const deepOf = (near: number): readonly [number, number] => {
-  const first = near > 0 ? Math.max(-REACH, -0.9995 / near) : -REACH;
+export const deepOf = (near: number, reach: number): readonly [number, number] => {
+  const first = near > 0 ? Math.max(-reach, -0.9995 / near) : -reach;
   const one = 1 + near * first;
   // with an eye that is close by, the last thing is endlessly far away. As it moves off, that comes nearer
-  const last = near > 1e-3 ? Number.POSITIVE_INFINITY : REACH;
+  const last = near > 1e-3 ? Number.POSITIVE_INFINITY : reach;
   if (last === Number.POSITIVE_INFINITY) return [one, 0];
   const b = one / (first - last);
   return [-b * last, b];
