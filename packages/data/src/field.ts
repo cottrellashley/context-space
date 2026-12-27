@@ -15,7 +15,8 @@ import { Outdated } from './block.ts';
 import { type Columns, readColumns } from './columns.ts';
 import type { Source } from './files.ts';
 import { above, type Grid, grainOf, HOLE, holds, levelFor, readGrid, spotIn, valueIn, WIDE } from './grid.ts';
-import { unwritten, type Written } from './times.ts';
+import { type Stage, stageAt, stepOf } from './stage.ts';
+import type { Written } from './times.ts';
 import { Patch, type Reach } from './under.ts';
 import { type Get, Gone, getFrom, open, type Part, Recent } from './wire.ts';
 
@@ -66,6 +67,8 @@ export interface FieldAbout {
   readonly bands: readonly string[];
   readonly from: Written;
   readonly to: Written;
+  /** What comes between this one and the next of its kind. If it says nothing, the one goes over into the other. */
+  readonly changes?: 'in steps';
   readonly layers: readonly Layer[];
   readonly root: Part;
 }
@@ -111,20 +114,12 @@ export interface Asked {
   /** How many dots it has along a side, and how many more there are round it. */
   readonly dots?: number;
   readonly edge?: number;
-  /** The heights of the ground, for a map of something else, such as its colours. */
-  readonly heights?: Field;
-  readonly stop?: AbortSignal;
-}
-/** What a square of the page is made from. */
-export interface Under {
   /**
-   * The tiles that have ground in it. They are as fine as a dot of the square, or as fine as there is. Where one lies inside
-   * another, the finer one is the one to read.
+   * The heights of the ground, if they are not in the field itself. Between two dates there are two of them, and the ground
+   * lies somewhere between the two.
    */
-  readonly lines: readonly FieldLine[];
-  /** From when to when that is so. */
-  readonly from: Moment;
-  readonly to: Moment;
+  readonly heights?: readonly Field[];
+  readonly stop?: AbortSignal;
 }
 
 /** Looks up the tile of a cell, among those that are known. */
@@ -175,17 +170,23 @@ function bestFor(cell: Cell, find: Find): FieldLine | undefined {
     if (line || !c.level) return line;
   }
 }
-/** How high the ground of a cell is, as far as it is known. Ground that nobody measured is drawn as if it were flat. */
-const reach = (cell: Cell, ground: Find): Reach => bestFor(cell, ground) ?? { least: 0, most: 0 };
+type Ground = (cell: Cell) => Reach;
+/** How high the ground of a cell can be, as far as it is known. Ground that nobody measured is drawn as if it were flat. */
+const groundOf =
+  (heights: readonly Find[]): Ground =>
+  (cell) => {
+    const all = heights.map((find) => bestFor(cell, find) ?? { least: 0, most: 0 });
+    return { least: Math.min(...all.map((l) => l.least)), most: Math.max(...all.map((l) => l.most)) };
+  };
 
 /** The tiles that a square shows, down to a level. Each part of the ground is followed only as far as it can be seen. */
-function seenIn(patch: Patch, level: number, find: Find, ground: Find): readonly FieldLine[] {
+function seenIn(patch: Patch, level: number, find: Find, ground: Ground): readonly FieldLine[] {
   const out: FieldLine[] = [];
   const down = (line: FieldLine): void => {
     let whole = line.cell.level < level;
     if (whole) {
       for (const cell of childrenOf(line.cell)) {
-        if (!patch.shows(cell, reach(cell, ground))) continue;
+        if (!patch.shows(cell, ground(cell))) continue;
         const next = find(cell);
         if (next) down(next);
         else whole = false;
@@ -244,43 +245,44 @@ export class Field {
   }
 
   /**
-   * What to fetch for a square of the page. Its dots are ground from under it, and high ground from this side of it that
-   * leans into it, so mountains are not cut off where two squares meet.
+   * The tiles that have ground in a square of the page. They are as fine as a dot of the square, or as fine as there is.
+   * Where one lies inside another, the finer one is the one to read.
+   *
+   * The dots of a square are ground from under it, and high ground from this side of it that leans into it, so mountains are
+   * not cut off where two squares meet.
    *
    * It takes no more trips than a single tile, because all pages of the directory that can have to do with the square are
-   * fetched at once. If the heights are another field, those of the heights come first.
+   * fetched at once.
    */
   under(
     square: Square,
     angle: Angle,
-    { dots = 512, edge = 2, heights = this, stop }: Asked = {},
-  ): Promise<Under | undefined> {
+    { dots = 512, edge = 2, heights = [this], stop }: Asked = {},
+  ): Promise<readonly FieldLine[] | undefined> {
     return this.#fields.fresh(async () => {
-      if (!this.about || !heights.about) return undefined;
-      if (heights.about.of !== 'height')
-        throw new Error(`"${heights.id}" does not say how high the ground is. Name the field that does.`);
+      const all = heights.includes(this) ? heights : [...heights, this];
+      if (all.some((f) => !f.about)) return undefined;
+      const other = heights.find((h) => h.about.of !== 'height');
+      if (other || !heights.length)
+        throw new Error(
+          `"${(other ?? this).id}" does not say how high the ground is. Name the field that does.`,
+        );
       const patch = new Patch(square, angle, this.about.radius, dots, edge);
       const level = this.levelFor(patch.dot);
-      const ground = await heights.#near(patch, level, undefined, stop);
-      const own = heights === this ? ground : await this.#near(patch, level, ground, stop);
-      const [a, b] = [this.about, heights.about];
-      const [from, until] = [unwritten(a.from, -1), unwritten(b.from, -1)];
-      const [to, end] = [unwritten(a.to, 1), unwritten(b.to, 1)];
-      return {
-        lines: seenIn(patch, level, own, ground),
-        ...{ from: order(from, until) > 0 ? from : until, to: order(to, end) < 0 ? to : end },
-      };
+      const roots = await Promise.all(all.map((f) => f.#page(f.about.root, stop)));
+      const high = (finds: readonly Find[]): Ground => groundOf(finds.slice(0, heights.length));
+      const rough = high(roots.map((r) => r.find));
+      const finds = await Promise.all(all.map((f, i) => f.#near(patch, level, roots[i]!, rough, stop)));
+      return seenIn(patch, level, finds[all.indexOf(this)]!, high(finds));
     });
   }
   /** All that the directory knows of the tiles that can be seen in a square, down to a level. */
-  async #near(patch: Patch, level: number, ground: Find | undefined, stop?: AbortSignal): Promise<Find> {
-    const root = await this.#page(this.about.root, stop);
+  async #near(patch: Patch, level: number, root: Index, ground: Ground, stop?: AbortSignal): Promise<Find> {
     if (level <= TOP || !root.pages.length) return root.find;
-    const high = ground ?? root.find;
-    const tops = seenIn(patch, TOP, root.find, high);
+    const tops = seenIn(patch, TOP, root.find, ground);
     const pages = root.pages.filter((p) =>
       tops.some(
-        (t) => holds(p.cell, t.cell) || (holds(t.cell, p.cell) && patch.shows(p.cell, reach(p.cell, high))),
+        (t) => holds(p.cell, t.cell) || (holds(t.cell, p.cell) && patch.shows(p.cell, ground(p.cell))),
       ),
     );
     const all = [root, ...(await Promise.all(pages.map((p) => this.#page(p.part, stop))))];
@@ -355,6 +357,10 @@ export class Fields {
   renewed: () => void = () => undefined;
   readonly #get: Get;
   readonly #all = new Map<string, Field>();
+  /** All fields of a kind on a globe in the order of their dates, for the directory that is here now. */
+  #rows:
+    | { readonly of: FieldsFile; readonly by: Map<string, readonly ReturnType<typeof stepOf>[]> }
+    | undefined;
   constructor(file: FieldsFile, get: Get) {
     if (file.format !== FIELDS) throw new Error(`Not fields that this can read: ${file.format}`);
     this.file = file;
@@ -372,6 +378,21 @@ export class Fields {
     const one = this.#all.get(id) ?? new Field(id, this);
     this.#all.set(id, one);
     return one;
+  }
+  /**
+   * What something was like on a globe at a date, such as the `height` of the ground on the `moon`. It answers at once. There
+   * is no answer for a date before the first field or after the last.
+   */
+  at(globe: string, of: string, when: Moment): Stage | undefined {
+    if (this.#rows?.of !== this.file) this.#rows = { of: this.file, by: new Map() };
+    const name = `${globe} ${of}`;
+    let row = this.#rows.by.get(name);
+    if (!row) {
+      const all = Object.entries(this.file.fields).filter(([, f]) => f.in === globe && f.of === of);
+      row = all.map(([id, f]) => stepOf(this.get(id)!, f)).sort((a, b) => order(a.from, b.from));
+      this.#rows.by.set(name, row);
+    }
+    return stageAt(row, when);
   }
   open(part: Part, stop?: AbortSignal): Promise<Uint8Array> {
     return open(this.#get, part, stop);
