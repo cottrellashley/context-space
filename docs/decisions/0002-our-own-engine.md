@@ -1,6 +1,6 @@
 # 2. An engine of our own, drawn with a pen
 
-26 December 2026. In force.
+26 December 2026. In force for the map and its drawings. For the open world, [note 11](0011-a-block-core-of-our-own-and-three-js-to-draw-it.md) proposes something else.
 
 **The choice.** The engine is written here. Drawings ask a pen for marks, and the first pen draws on a 2D canvas. Layers that
 need the graphics card, such as the field, use WebGL2 beside it.
