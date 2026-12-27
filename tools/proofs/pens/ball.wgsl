@@ -1,5 +1,5 @@
 fn ground_of(up: vec3f, step_: f32) -> Ground {
-  return Ground(up, degrees(atan2(up.y, up.x)), degrees(asin(clamp(up.z, -1.0, 1.0))), up * eye.unit, step_, 0.0, up);
+  return Ground(up, degrees(atan2(up.y, up.x)), degrees(asin(clamp(up.z, -1.0, 1.0))), up * eye.unit, step_, 0.0, up, vec2f(0.0));
 }
 fn place(v: Vertex) -> vec3f { return v.at * (1.0 + height(ground_of(v.at, 5000.0)) / eye.unit); }
 fn surface(at: Point) -> Surface {

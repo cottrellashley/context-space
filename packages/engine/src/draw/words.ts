@@ -1,11 +1,14 @@
 /** Puts the shaders together: the words of the contract, those of the engine, and what a form says. */
-import type { Form, Kind } from '@hkp/contract';
+import type { Form, Kind, Measured } from '@hkp/contract';
 import light from '@hkp/contract/wgsl/light.wgsl?raw';
 import noise from '@hkp/contract/wgsl/noise.wgsl?raw';
 import shared from '@hkp/contract/wgsl/shared.wgsl?raw';
 import time from '@hkp/contract/wgsl/time.wgsl?raw';
+import cells from '../../wgsl/cells.wgsl?raw';
+import ground from '../../wgsl/ground.wgsl?raw';
 import ink from '../../wgsl/ink.wgsl?raw';
 import layers from '../../wgsl/layers.wgsl?raw';
+import maps from '../../wgsl/maps.wgsl?raw';
 import page from '../../wgsl/page.wgsl?raw';
 import pen from '../../wgsl/pen.wgsl?raw';
 import plate from '../../wgsl/plate.wgsl?raw';
@@ -53,14 +56,83 @@ export const stateOf = (form: Form): string => {
   return `struct State {\n${fields.length ? fields.join('\n') : '  nothing_: f32,'}\n}`;
 };
 
-/** The rows of numbers that a form brings, and a function to read each. */
-export const listsOf = (form: Form): string =>
+/** The rows of numbers that a form brings, and a function to read each. `from` is the first binding that is free. */
+export const listsOf = (form: Form, from = 0): string =>
   Object.entries(form.lists ?? {})
     .map(
-      ([name, { of }], i) => `@group(2) @binding(${i}) var<storage, read> ${name}_list: array<${of}>;
+      ([name, { of }], i) => `@group(2) @binding(${from + i}) var<storage, read> ${name}_list: array<${of}>;
 fn ${name}(i: u32) -> ${of} { return ${name}_list[i]; }`,
     )
     .join('\n');
+
+/** What is measured, for a form that asks for maps: each kind once, and how many numbers it has for each place. */
+export interface Stream {
+  readonly of: string;
+  readonly bands: number;
+}
+export const streamsOf = ({ maps: all = {} }: Form): readonly Stream[] => {
+  const out: Stream[] = [];
+  const add = (of: string, bands: number): void => {
+    const known = out.find((s) => s.of === of);
+    if (!known) out.push({ of, bands });
+    else if (known.bands !== bands) throw new Error(`Two maps of "${of}" do not have as many numbers.`);
+  };
+  for (const { of, usual, since } of Object.values(all)) {
+    add(of, typeof usual === 'number' ? 1 : usual.length);
+    if (since) add(since, 1);
+  }
+  if (out.length > 8) throw new Error('A form can ask for no more than eight maps.');
+  return out;
+};
+/** The first binding for the tiles of a map. Before it come the cells, the looks and a sampler. */
+export const TILES_FROM = 3;
+
+/** The functions for each map that a form asks for. What a map says at a spot is worked out only once. */
+export const mapsOf = (form: Form): string => {
+  const streams = streamsOf(form);
+  const tiles = streams.map(
+    (_, i) => `@group(2) @binding(${TILES_FROM + i}) var tiles_${i}: texture_2d_array<i32>;`,
+  );
+  const date = (i: number): string => `patches[cell_].dates[${i}]`;
+  const first = (i: number): string => `patches[cell_].looks + ${i * 8}u`;
+  const each = ([name, { of, usual, since }]: [string, Measured]): string => {
+    const i = streams.findIndex((s) => s.of === of);
+    const age = streams.findIndex((s) => s.of === since);
+    const all = typeof usual === 'number' ? [usual] : usual;
+    // the later of the two dates says when each place went over to it
+    const [ages, from] = since ? [age, `i32(${first(age)} + GRAINS)`] : [i, '-16'];
+    const read = all.map(
+      (u, b) =>
+        `read_map(tiles_${i}, tiles_${ages}, ${first(i)}, ${from}, ${b}, ${u.toPrecision(9)}, at, ${date(i)})`,
+    );
+    const many = all.length > 1;
+    const kind = many ? `vec${all.length}f` : 'vec3f';
+    return [
+      `var<private> ${name}_told: ${kind};`,
+      `var<private> ${name}_spot = vec3f(-1e9);`,
+      `fn ${name}_read(at: Ground) -> ${kind} {`,
+      '  let spot = vec3f(at.spot, at.step);',
+      `  if (any(spot != ${name}_spot)) {`,
+      `    ${name}_spot = spot;`,
+      `    ${name}_told = ${many ? `${kind}(${read.map((r) => `${r}.x`).join(', ')})` : read[0]};`,
+      '  }',
+      `  return ${name}_told;`,
+      '}',
+      ...(many
+        ? [`fn ${name}(at: Ground) -> ${kind} { return ${name}_read(at); }`]
+        : [
+            `fn ${name}(at: Ground) -> f32 { return ${name}_read(at).x; }`,
+            `fn ${name}_slope(at: Ground) -> vec2f { return ${name}_read(at).yz; }`,
+          ]),
+      ...(since
+        ? [
+            `fn ${name}_ago(at: Ground) -> f32 { return read_ago(tiles_${age}, ${first(age)}, at, ${date(age)}); }`,
+          ]
+        : []),
+    ].join('\n');
+  };
+  return [...tiles, ...Object.entries(form.maps ?? {}).map(each)].join('\n');
+};
 
 const says = (text: string, name: string): boolean => new RegExp(`\\bfn\\s+${name}\\s*\\(`).test(text);
 
@@ -89,6 +161,31 @@ export const solidOf = (
     ['the engine: layers', layers],
     ['the engine: pen', pen],
     ['the engine: solid', solid],
+  ]);
+
+/** The shader of the ground of a globe. */
+export const groundOf = (form: Form, shader: string, shade: number): Shader =>
+  together([
+    ['the contract', CONTRACT],
+    ['the engine: room', room],
+    ['its state', stateOf(form)],
+    ['the engine: thing', thing],
+    ['the engine: cells', cells],
+    ['the engine: maps', maps],
+    ['its maps', mapsOf(form)],
+    ['its lists', listsOf(form, TILES_FROM + streamsOf(form).length)],
+    [`the form ${form.id}`, shader],
+    [
+      'the engine',
+      [
+        says(shader, 'height') ? '' : 'fn height(at: Ground) -> f32 { return 0.0; }',
+        says(shader, 'slope') ? '' : 'fn slope(at: Ground) -> vec2f { return slope_near(at); }',
+        `const SHADE = ${shade};`,
+      ].join('\n'),
+    ],
+    ['the engine: layers', layers],
+    ['the engine: pen', pen],
+    ['the engine: ground', ground],
   ]);
 
 export const inkShader = (): Shader =>
@@ -122,4 +219,12 @@ const ofPage = (all: Fixed, name: string, text: string): Shader =>
 
 /** The structs that the engine writes. `State` belongs to a form, and so does what holds it. */
 export const structsOf = (form?: Form): Structs =>
-  new Structs(shared, room, form ? stateOf(form) : 'struct State { nothing_: f32, }', thing, page);
+  new Structs(
+    shared,
+    room,
+    form ? stateOf(form) : 'struct State { nothing_: f32, }',
+    thing,
+    page,
+    cells,
+    maps,
+  );

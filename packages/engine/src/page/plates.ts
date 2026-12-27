@@ -1,5 +1,5 @@
-import { compiled, DEPTH, LAYERS, type Tray } from '../draw/brush.ts';
 import type { Pace } from '../draw/budget.ts';
+import { compiled, DEPTH, LAYERS, type Tray } from '../draw/part.ts';
 import type { Structs } from '../draw/struct.ts';
 import { pageShader } from '../draw/words.ts';
 import { clamp } from '../maths.ts';

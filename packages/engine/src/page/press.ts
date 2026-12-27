@@ -1,5 +1,5 @@
 import { leanOf } from '@hkp/contract';
-import { compiled, DEPTH, RAW, type Tray } from '../draw/brush.ts';
+import { compiled, DEPTH, RAW, type Tray } from '../draw/part.ts';
 import { type Fixed, plateShader } from '../draw/words.ts';
 import type { Ground } from './ground.ts';
 import { DOTS, type Page, type Place, RIM, SPARE } from './page.ts';

@@ -3,10 +3,10 @@ import { into, long, unit } from '../maths.ts';
 import { DOTS, SPARE } from '../page/page.ts';
 import { type Keeps, type Left, NOTHING_LEFT, Plates, type Shown } from '../page/plates.ts';
 import { clipOf, type Room } from '../where/room.ts';
-import { compiled, DEPTH, type For, LAYERS, type Tray } from './brush.ts';
 import type { Pace } from './budget.ts';
 import { chanceOnChip, paperAt } from './chance.ts';
 import type { Drawn } from './drawn.ts';
+import { compiled, DEPTH, type For, LAYERS, SHADES, type Tray } from './part.ts';
 import { Row } from './row.ts';
 import { Timer } from './timer.ts';
 import { inkShader, structsOf } from './words.ts';
@@ -44,7 +44,6 @@ export interface Picture {
 const PACE: Pace = { most: 4, next: 1 };
 /** How many dots the pictures of the shade are wide. */
 const SHADE = 2048;
-const SHADES: GPUTextureFormat = 'depth16unorm';
 
 /**
  * Draws pictures. A picture follows from what it is given, and from nothing else. Near the ground it may keep what it has
