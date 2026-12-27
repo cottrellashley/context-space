@@ -13,7 +13,7 @@ B.eye = () => { const a = B.az * Math.PI / 180, e = B.el * Math.PI / 180, t = B.
 B.look_at = (n, dist) => { if (n === B.focus) return; from = B.target(); B.focus = n; blend = 0; want.dist = dist ?? (n === 'Sun' ? 15 : 2.2); };
 B.go = (o) => { Object.assign(B, o); Object.assign(want, { az: B.az, el: B.el, dist: B.dist, years: B.years }); if (o.focus) blend = 1; };
 const fit = () => { const s = devicePixelRatio * B.sharp; B.look.resize(Math.round(innerWidth * s), Math.round(innerHeight * s)); };
-B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), time: q.has('time'), rays: num('rays', 0.5), source }); fit(); };
+B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), time: q.has('time'), rays: num('rays', 0.5), source, trouble: fail }); fit(); };
 
 // At rest the date creeps on by an amount that suits the scale, and the disc turns as it truly did. Turns too quick to be seen
 // are slowed to one that can be. When the date is dragged the disc turns a little quicker, and never so fast that it smears.
@@ -52,7 +52,25 @@ function words() {
 const names = bare ? [] : ['Sun', 'Jupiter', 'Saturn'].map((n) => { const b = document.createElement('button'); b.id = n; b.textContent = n === 'Sun' ? 'The Sun' : n; b.addEventListener('click', () => B.look_at(n)); $('names').append(b); return b; });
 if (bare) for (const i of ['say', 'scale', 'time']) $(i).hidden = true; if (bare) document.head.append(Object.assign(document.createElement('style'), { textContent: '#say,#scale,#time{display:none}' }));
 
-try { await B.reload(); } catch (e) { $('no').hidden = false; $('no').textContent = 'This page needs a browser with WebGPU, such as a current Chrome, Edge or Safari on a computer.'; throw e; }
+// Says what went wrong and what to do about it, in place of the picture.
+function fail(e) {
+  if (e.kind === 'picture' && canvas.classList.contains('on')) return;      // a slip in a picture that is already there is only noted in the console
+  const ua = navigator.userAgent, chrome = /Chrome\//.test(ua), mac = /Mac/.test(ua), safari = !chrome && /Safari\//.test(ua), firefox = /Firefox\//.test(ua);
+  const settings = chrome ? 'Turn on graphics acceleration under System in the settings of the browser, and start it again.' : 'Open this page in Chrome or Edge.';
+  const [title, what] = {
+    browser: ['This browser cannot draw this page', (safari && mac ? 'Safari can do it from macOS 26 on. On an older Mac, open this page in Chrome or Edge.' : firefox ? 'Bring Firefox up to date, or open this page in Chrome or Edge.' : 'Open this page in a current Chrome or Edge on a computer.') + ' It draws with WebGPU, which this browser does not have.'],
+    address: ['This address is not secure', 'Browsers only let a page use the graphics chip over https. Open the same address with https in front.'],
+    chip: ['The browser found no graphics chip to draw with', settings],
+    refused: ['The graphics chip was refused to this page', `Close other tabs that draw a lot, and load this page again. If that does not help, ${settings[0].toLowerCase()}${settings.slice(1)}`],
+    file: ['A part of this page did not arrive', 'Check the connection, and load the page again.'],
+    lost: ['The graphics chip stopped answering', 'Load the page again. If it happens again, close other tabs that draw a lot.'],
+    picture: ['The graphics chip could not make this picture', 'This is a fault in the page and not in your computer. The line below says what it was.'],
+  }[e.kind] ?? ['Something in this page went wrong', 'This is a fault in the page and not in your computer. The line below says what it was.'];
+  $('no').querySelector('h1').textContent = title; $('no-what').textContent = what;
+  $('no-why').textContent = e.kind && e.message === e.kind ? '' : String(e.message).split('\n')[0].slice(0, 220);
+  $('no').hidden = false; document.body.classList.add('failed'); B.run = false; B.fault = e.kind ?? 'other';
+}
+try { await B.reload(); } catch (e) { fail(e); throw e; }
 for (const [m] of SAY.slice(1)) { const u = document.createElement('u'); u.style.left = (m * 1e6 - SPAN[0]) / (SPAN[1] - SPAN[0]) * 100 + '%'; $('time').append(u); }
 addEventListener('resize', fit);
 canvas.addEventListener('pointerdown', (e) => { canvas.setPointerCapture(e.pointerId); B.drift = false; });

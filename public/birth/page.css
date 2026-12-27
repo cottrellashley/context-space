@@ -14,4 +14,9 @@ canvas.on { opacity: 1; } canvas:active { cursor: grabbing; }
 #names { opacity: 0; transition: opacity 1.6s ease; } .on ~ #names { opacity: 1; }
 #names button { position: fixed; left: 0; top: 0; background: none; border: 0; padding: 4px 6px; color: #ece7dc; font: 400 16px "TS Caps", serif; letter-spacing: .045em; cursor: pointer; text-shadow: 0 0 8px #000, 0 0 2px #000; opacity: .82; }
 #names button:hover, #names button:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: #f7dc4a; text-decoration-thickness: 2px; text-underline-offset: 4px; outline: none; }
-#no { position: fixed; inset: 40vh 0 auto; text-align: center; font-size: 20px; }
+#no { position: fixed; inset: 0; box-sizing: border-box; padding: 34vh 48px 0; }
+#no > * { max-width: 660px; margin-left: auto; margin-right: auto; text-wrap: pretty; }
+#no h1 { font: 400 34px/1.15 "TS Display", "TS Roman", serif; margin-top: 0; margin-bottom: 12px; }
+#no-what { font-size: 20px; line-height: 1.45; margin-top: 0; margin-bottom: 14px; }
+#no-why { font-size: 15px; line-height: 1.45; opacity: .7; overflow-wrap: anywhere; }
+#no[hidden], .failed > :not(#no) { display: none; }

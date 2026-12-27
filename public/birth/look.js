@@ -2,13 +2,18 @@
 import { state } from './state.js';
 
 const F16 = 'rgba16float';
-const text = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error(u); return r.text(); });
+const fault = (kind, detail = '') => Object.assign(new Error(detail || kind), { kind });
+const get = (u) => fetch(u).then((r) => { if (!r.ok) throw fault('file', `${u} (${r.status})`); return r; }, (e) => { throw fault('file', `${u} (${e.message})`); });
+const text = (u) => get(u).then((r) => r.text());
 
 export async function makeLook(canvas, opts = {}) {
-  const adapter = await navigator.gpu?.requestAdapter({ powerPreference: 'high-performance' });
-  if (!adapter) throw new Error('This browser has no WebGPU.');
-  const dev = await adapter.requestDevice({ requiredFeatures: ['timestamp-query'].filter((f) => adapter.features.has(f)) });
-  const errors = []; dev.addEventListener('uncapturederror', (e) => { errors.push(e.error.message); console.error(e.error.message); });
+  // What can go wrong is told apart here, so that the page can say what to do about it.
+  if (!navigator.gpu) throw fault(isSecureContext ? 'browser' : 'address');
+  const adapter = await navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }) ?? await navigator.gpu.requestAdapter();
+  if (!adapter) throw fault('chip');
+  const dev = await adapter.requestDevice({ requiredFeatures: ['timestamp-query'].filter((f) => adapter.features.has(f)) }).catch((e) => { throw fault('refused', e.message); });
+  const errors = []; dev.addEventListener('uncapturederror', (e) => { errors.push(e.error.message); console.error(e.error.message); if (errors.length === 1) opts.trouble?.(fault('picture', e.error.message)); });
+  dev.lost.then((l) => { if (l.reason !== 'destroyed') opts.trouble?.(fault('lost', l.message)); });
   const ctx = canvas.getContext('webgpu'); const fmt = opts.grab ? 'rgba8unorm' : navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({ device: dev, format: fmt, alphaMode: 'opaque', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
 
@@ -56,9 +61,9 @@ export async function makeLook(canvas, opts = {}) {
   const TB = GPUTextureUsage.TEXTURE_BINDING, SB = GPUTextureUsage.STORAGE_BINDING, RA = GPUTextureUsage.RENDER_ATTACHMENT, CD = GPUTextureUsage.COPY_DST;
   const noise = tex([G.noise, G.noise, G.noise], 'rgba8snorm', TB | SB, { dimension: '3d' });
   const map = tex([G.mapP, G.mapR], F16, TB | SB), vol = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' }), lit = tex([G.nr, G.np, G.na], F16, TB | SB, { dimension: '3d' });
-  const man = await fetch('data/wakes.json').then((r) => r.json());
+  const man = await get('data/wakes.json').then((r) => r.json());
   const wakes = tex([man.angles, man.rings, man.layers], 'rg16float', TB | CD); wakes.asArray = true;
-  dev.queue.writeTexture({ texture: wakes }, await fetch('data/wakes.bin').then((r) => r.arrayBuffer()), { bytesPerRow: man.angles * 4, rowsPerImage: man.rings }, [man.angles, man.rings, man.layers]);
+  dev.queue.writeTexture({ texture: wakes }, await get('data/wakes.bin').then((r) => r.arrayBuffer()), { bytesPerRow: man.angles * 4, rowsPerImage: man.rings }, [man.angles, man.rings, man.layers]);
   // the clouds behind, a tile at a time so that no picture has to wait for them
   const sky = tex([G.sky, G.sky, 6], F16, TB | SB); sky.asCube = true; const TS = 128, tiles = [];
   for (let f = 0; f < 6; f++) for (let y = 0; y < G.sky; y += TS) for (let x = 0; x < G.sky; x += TS) tiles.push([f, x, y, G.sky]);
