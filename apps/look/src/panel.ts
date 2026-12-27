@@ -2,8 +2,8 @@ import { VIEWS } from './views.ts';
 
 /** The first third of the line is the years of building. The rest runs evenly to our own time. */
 const PARTS = [
-  [0, -444.6],
-  [330, -439.6],
+  [0, -443.8],
+  [330, -438.6],
   [1000, 2026.9],
 ] as const;
 
@@ -38,12 +38,12 @@ const MONTHS = [
 export function told(year: number): string {
   const whole = Math.floor(year);
   const name = whole <= 0 ? `${1 - whole} BC` : `${whole}`;
-  return year < -438 ? `${MONTHS[Math.floor((year - whole) * 12)]} ${name}` : name;
+  return year < -437 ? `${MONTHS[Math.floor((year - whole) * 12)]} ${name}` : name;
 }
 
 function state(year: number): string {
-  if (year < -443.95) return 'The headland before the marble temple';
-  if (year < -439.9) return 'The temple being built';
+  if (year < -443.3) return 'The headland before the marble temple';
+  if (year < -439.1) return 'The temple being built';
   if (year < 480) return 'The temple of Poseidon at Sounion';
   if (year < 1676) return 'The temple falling to ruin';
   return 'What is left of the temple';

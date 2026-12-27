@@ -1,4 +1,8 @@
+import { STANDS, make as temple } from '../../../content/assets/temple-of-poseidon/make.ts';
+import marbleCode from '../../../content/assets/temple-of-poseidon/marble.wgsl?raw';
 import { shader as airCode } from '../../../content/forms/air/form.ts';
+import builtCode from '../../../content/forms/built/built.wgsl?raw';
+import type { Built } from '../../../content/forms/built/yard.ts';
 import cloudCode from '../../../content/forms/clouds/clouds.wgsl?raw';
 import rollCode from '../../../content/forms/clouds/roll.wgsl?raw';
 import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
@@ -7,8 +11,6 @@ import grassCode from '../../../content/forms/grass/grass.wgsl?raw';
 import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
 import shrubCode from '../../../content/forms/shrub/shrub.wgsl?raw';
 import starCode from '../../../content/forms/stars/stars.wgsl?raw';
-import { STANDS, temple } from '../../../content/forms/temple/sounion.ts';
-import stoneCode from '../../../content/forms/temple/stone.wgsl?raw';
 import windCode from '../../../content/forms/wind/wind.wgsl?raw';
 import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
@@ -38,6 +40,7 @@ import { clock } from './clock.ts';
 import { rolled } from './clouds.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
 import { grass } from './grass.ts';
+import { guests } from './guests.ts';
 import { load } from './land.ts';
 import { CELLS, piece, pieces } from './net.ts';
 import { panel } from './panel.ts';
@@ -192,7 +195,8 @@ async function main() {
       'stone',
       'override CASCADE = 0; ',
       earthCode,
-      stoneCode,
+      builtCode,
+      marbleCode,
       paintedCode,
       stonePass.replace('SHADE *', 'F.shade[CASCADE] *'),
     ),
@@ -255,23 +259,25 @@ async function main() {
       },
     }),
   );
-  const built = ([0, 1, 2] as const).map((grade) => {
-    const t = temple(grade);
-    return {
-      rows: t.rows,
-      corners: filled(device, 'stone corners', t.corners, GPUBufferUsage.VERTEX),
-      threes: filled(device, 'stone threes', t.threes, GPUBufferUsage.INDEX),
-      count: t.threes.length,
-    };
-  });
-  const stoneRows = filled(device, 'stones', built[0]!.rows, GPUBufferUsage.STORAGE);
   const stoneL = device.createBindGroupLayout({
     entries: [{ binding: 0, visibility: V, buffer: { type: 'read-only-storage' } }],
   });
-  const stoneGroup = device.createBindGroup({
-    layout: stoneL,
-    entries: [{ binding: 0, resource: { buffer: stoneRows } }],
+  /** A thing made of parts, in three grades of fineness. */
+  const settle = (made: readonly Built[], middle: V3) => ({
+    middle,
+    group: device.createBindGroup({
+      layout: stoneL,
+      entries: [
+        { binding: 0, resource: { buffer: filled(device, 'parts', made[0]!.rows, GPUBufferUsage.STORAGE) } },
+      ],
+    }),
+    grades: made.map((t) => ({
+      corners: filled(device, 'part corners', t.corners, GPUBufferUsage.VERTEX),
+      threes: filled(device, 'part threes', t.threes, GPUBufferUsage.INDEX),
+      count: t.threes.length,
+    })),
   });
+  const houses = [settle([temple(0), temple(1), temple(2)], [0, 0, 70])];
   const stoneLayout = device.createPipelineLayout({ bindGroupLayouts: [layout, stoneL] });
   const hewn: GPUVertexBufferLayout[] = [
     {
@@ -306,14 +312,17 @@ async function main() {
       },
     }),
   );
-  const stones = (r: GPURenderPassEncoder, line: GPURenderPipeline, grade: number) => {
-    const b = built[grade]!;
+  const stones = (r: GPURenderPassEncoder, line: GPURenderPipeline, grade?: number) => {
     r.setPipeline(line);
     r.setBindGroup(0, shared);
-    r.setBindGroup(1, stoneGroup);
-    r.setVertexBuffer(0, b.corners);
-    r.setIndexBuffer(b.threes, 'uint32');
-    r.drawIndexed(b.count);
+    for (const h of houses) {
+      const away = Math.hypot(...add(eye.at, h.middle, -1)) - (h === houses[0] ? 20 : 5);
+      const b = h.grades[grade ?? (away < 50 ? 0 : away < 400 ? 1 : 2)]!;
+      r.setBindGroup(1, h.group);
+      r.setVertexBuffer(0, b.corners);
+      r.setIndexBuffer(b.threes, 'uint32');
+      r.drawIndexed(b.count);
+    }
   };
   const grown = await plants(device, land, shrink);
   const shrubLayout = device.createPipelineLayout({ bindGroupLayouts: [layout, grown.layout] });
@@ -752,8 +761,7 @@ async function main() {
       r.drawIndexed(net.count, many);
     };
     const over = land.height(unlay(eye.at).x, unlay(eye.at).y);
-    const away = Math.hypot(...eye.at) - 90;
-    const nearTemple = away < 30_000;
+    const nearTemple = Math.hypot(...eye.at) < 30_000;
     const lowEnough = unlay(eye.at).h - over < 2000;
     REACH.forEach((reach, k) => {
       if (!thrown[k]!.again) return;
@@ -812,7 +820,7 @@ async function main() {
       r.setPipeline(groundLine);
       net_(r, nodes, n);
       if (nearTemple) {
-        stones(r, stoneLine, away < 50 ? 0 : away < 400 ? 1 : 2);
+        stones(r, stoneLine);
         r.setPipeline(shrubLine);
         r.setBindGroup(1, grown.group);
         grown.draw(r, eye.at, planes);
@@ -926,6 +934,33 @@ async function main() {
   }
   const move = steer(canvas, eye, land);
   const tell = panel(now, stand);
+  guests((made, told) => {
+    document.querySelector('#how')!.textContent = told;
+    if (made.length === 0) return;
+    // it stands on the ground, as far before the eye as it is large
+    const c = made[0]!;
+    let wide = 2;
+    let low = 1e9;
+    for (let i = 0; i < c.corners.length; i += 8) {
+      const row = c.corners[i + 7]! * 16;
+      const p = [0, 1, 2].map((k) => c.corners[i + k]! + c.rows[row + k]!) as unknown as V3;
+      wide = Math.max(wide, Math.hypot(p[0], p[1]));
+      low = Math.min(low, p[2]);
+    }
+    const [x, y] = [eye.at[0] + Math.sin(eye.turn) * wide * 2.6, eye.at[1] + Math.cos(eye.turn) * wide * 2.6];
+    const high = land.height(x, y);
+    // the places of parts are told along the temple, whose front looks a little south of east
+    const [fx, fy] = [0.96726, -0.25376];
+    const [ox, oy, oz] = [x * fx + y * fy, -x * fy + y * fx, high - 71.28 - low];
+    for (const g of made)
+      for (let i = 0; i < g.rows.length; i += 16) {
+        g.rows[i] = g.rows[i]! + ox;
+        g.rows[i + 1] = g.rows[i + 1]! + oy;
+        g.rows[i + 2] = g.rows[i + 2]! + oz;
+      }
+    houses.push(settle(made, [x, y, high]));
+    thrown.length = 0;
+  });
   let then = performance.now();
   let slow = 0;
   let fewer = 1;
@@ -942,7 +977,16 @@ async function main() {
     }
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5) * fewer;
     draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
-    (globalThis as any).look = { eye, now, stand, ink, frames: count, seconds: slow, cost: timer?.told };
+    (globalThis as any).look = {
+      eye,
+      houses,
+      now,
+      stand,
+      ink,
+      frames: count,
+      seconds: slow,
+      cost: timer?.told,
+    };
     const low = sun(now.when, land.lon, land.lat)[2] < -0.09;
     tell(
       want.speed ? `, ${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second` : '',

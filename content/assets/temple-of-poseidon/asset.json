@@ -1,0 +1,39 @@
+{
+  "id": "temple-of-poseidon",
+  "kind": "temple",
+  "name": "The temple of Poseidon at Sounion",
+  "about": "A marble temple above the sea at the southern end of Attica. It was built in some four years from 444 BC, stood whole for perhaps two thousand, and fell column by column.",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "earth",
+        "place": { "at": [24.02459, 37.650212], "radius": "20 m" },
+        "scale": ["10 cm", "20 km"],
+        "time": ["445 BC", null]
+      }
+    }
+  ],
+  "facing": 104.7,
+  "files": { "model": "make.ts", "surface": "marble.wgsl" },
+  "sources": [
+    { "source": "dinsmoor-1940", "where": "The table that gives this temple beside that of Ares" },
+    { "source": "paga-miles-2016", "where": "The terrace and the older temple" },
+    { "source": "wheler-1682", "where": "What stood in 1676" },
+    { "source": "chandler-1776", "where": "What stood in 1765" }
+  ],
+  "sure": "worked out",
+  "body": {
+    "size": [40.8, 21.2, 15.4],
+    "known": [
+      "The size of its steps, columns, beams and cornice.",
+      "Which columns stood in 1676, in 1765, in 1825 and today."
+    ],
+    "guessed": [
+      "In which month each course of stones was laid.",
+      "When the columns came down that were gone before 1676.",
+      "Where the fallen stones lay.",
+      "The shades of blue and red."
+    ]
+  }
+}

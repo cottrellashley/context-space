@@ -1,4 +1,4 @@
-import { BLUE, type Life, MARBLE, type P3, POROS, RED, RUBBLE, Yard } from './masonry.ts';
+import { type Built, finished, type Grade, type Life, type P3, Yard } from '../../forms/built/yard.ts';
 
 /**
  * The temple of Poseidon at Sounion, stone by stone. x runs along it to its front, a little south of east. y runs to
@@ -9,6 +9,13 @@ import { BLUE, type Life, MARBLE, type P3, POROS, RED, RUBBLE, Yard } from './ma
  * open scan of 2017. When they fell: G. Wheler in 1676, R. Chandler in 1765 and travellers of 1825 and 1826. Years
  * between those are guesses, and are marked so below.
  */
+
+/** What each face shows. `marble.wgsl` gives each its look. */
+const MARBLE = 0;
+const BLUE = 1;
+const RED = 2;
+const POROS = 3;
+const RUBBLE = 4;
 
 const FLOOR = [31.15, 13.48] as const; //         the top step
 const IN = 0.56; //                               from its edge to the middle of a column
@@ -78,19 +85,19 @@ const chance = (...n: number[]) => {
 };
 
 /**
- * When each part was set. The work is dated to 444 to 440 BC. The order is the one that every such building needs. The
+ * When each part was set. The work is dated to 444 to 440 BC, and year -443 is the start of 444 BC. The order is the one that every such building needs. The
  * months are a guess.
  */
 const WORK = {
-  base: -443.9,
-  floor: -443.55,
-  column: -443.3,
-  wall: -443.1,
-  beam: -442.2,
-  frieze: -441.9,
-  eaves: -441.6,
-  gable: -441.35,
-  tile: -441.0,
+  base: -442.95,
+  floor: -442.6,
+  column: -442.35,
+  wall: -442.15,
+  beam: -441.25,
+  frieze: -440.95,
+  eaves: -440.65,
+  gable: -440.4,
+  tile: -440.05,
 };
 
 /** What is known of single columns. They are counted from the front, on each long side. */
@@ -827,14 +834,7 @@ function house(yard: Yard): void {
     }
 }
 
-export interface Temple {
-  corners: Float32Array<ArrayBuffer>;
-  threes: Uint32Array<ArrayBuffer>;
-  rows: Float32Array<ArrayBuffer>;
-  stones: number;
-}
-
-export function temple(grade: 0 | 1 | 2 = 0): Temple {
+export function make(grade: Grade = 0): Built {
   const yard = new Yard(grade);
   base(yard);
   for (const s of SIDES) {
@@ -859,10 +859,5 @@ export function temple(grade: 0 | 1 | 2 = 0): Temple {
   house(yard);
   gables(yard);
   roof(yard);
-  return {
-    corners: new Float32Array(yard.corners),
-    threes: new Uint32Array(yard.threes),
-    rows: new Float32Array(yard.rows),
-    stones: yard.stones,
-  };
+  return finished(yard);
 }

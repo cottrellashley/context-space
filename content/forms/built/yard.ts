@@ -1,16 +1,20 @@
 /**
- * Tools for making a building out of its own stones. A stone is a piece of geometry with a life: when it was set, when
- * it came down, and where it lay afterwards. Metres; x and y are level and z is up.
+ * Tools for making a thing out of its own parts, such as a building out of its stones. A part is a piece of geometry with
+ * a life: when it was set, when it came down, and where it lay afterwards. Metres; x and y are level and z is up.
  */
 
 export type P3 = readonly [number, number, number];
 
-/** What a stone is. The shader gives each its own look. */
-export const MARBLE = 0;
-export const BLUE = 1;
-export const RED = 2;
-export const POROS = 3;
-export const RUBBLE = 4;
+/** What a part can be made of. The place in this list is the number that the shader reads. */
+export const OF = ['stone', 'mudbrick', 'wood', 'plaster', 'tile', 'metal', 'earth', 'cloth'] as const;
+export type Of = (typeof OF)[number];
+
+/** What a part looks like when its asset has no surface of its own. */
+export interface Plain {
+  /** Red, green and blue from 0 to 255, as on a screen. */
+  colour: readonly [number, number, number];
+  of: Of;
+}
 
 export interface Life {
   /** The year in which it was set. Years before our era are counted down through 0, so 444 BC is -443. */
@@ -34,30 +38,34 @@ export class Yard {
   readonly rows: number[] = [];
   private stone = -1;
   private middle: P3 = [0, 0, 0];
+  readonly grade: Grade;
 
   /**
    * How finely the stones are cut. The same building is made more than once, so that far away it takes less work: 0 has
    * every edge, 1 leaves out the taken-off edges, and 2 is only the bare shape, for shadows and for far away.
    */
-  constructor(readonly grade: 0 | 1 | 2 = 0) {}
+  constructor(grade: Grade = 0) {
+    this.grade = grade;
+  }
 
   get stones(): number {
     return this.stone + 1;
   }
 
   /** Begin a stone. What is drawn after this belongs to it. `middle` is what it turns about when it falls. */
-  begin(middle: P3, life: Life): void {
+  begin(middle: P3, life: Life, plain?: Plain): void {
     this.stone++;
     this.middle = middle;
     const seed = Math.abs(Math.sin(this.stone * 91.345 + 47.853) * 43758.5453) % 1;
     const l = life.lay;
     this.rows.push(...middle, seed);
     this.rows.push(life.set, life.gone ?? NEVER, life.back ?? NEVER, l ? l.until : -NEVER);
-    this.rows.push(...(l ? l.at : [0, 0, 0]), 0);
-    this.rows.push(...(l ? l.roll : [0, 0, 0]), 0);
+    const c = plain?.colour.map((v) => Math.max(0, Math.min(255, Math.round(v))));
+    this.rows.push(...(l ? l.at : [0, 0, 0]), c ? c[0]! * 65536 + c[1]! * 256 + c[2]! : -1);
+    this.rows.push(...(l ? l.roll : [0, 0, 0]), plain ? OF.indexOf(plain.of) : 0);
   }
 
-  corner(at: P3, normal: P3, kind = MARBLE): number {
+  corner(at: P3, normal: P3, kind = 0): number {
     const n = Math.hypot(...normal) || 1;
     const m = this.middle;
     this.corners.push(
@@ -79,7 +87,7 @@ export class Yard {
   }
 
   /** A flat sheet with four corners, turning left as seen from outside, cut into `u` by `v`. */
-  sheet(a: P3, b: P3, c: P3, d: P3, kind = MARBLE, u = 1, v = 1): void {
+  sheet(a: P3, b: P3, c: P3, d: P3, kind = 0, u = 1, v = 1): void {
     const n = cross(sub(b, a), sub(d, a));
     if (Math.hypot(...n) < 1e-9) return;
     const first = this.corners.length / 8;
@@ -100,7 +108,7 @@ export class Yard {
    * A block with its edges taken off a little, as a chisel leaves them. Long blocks get more corners, so that the shader
    * can wear them down.
    */
-  block(low: P3, high: P3, kind = MARBLE, edge = 0.008, cut = 0.45): void {
+  block(low: P3, high: P3, kind = 0, edge = 0.008, cut = 0.45): void {
     const [a, b] = [low, high];
     if (this.grade > 0) cut = this.grade > 1 ? 1e9 : cut * 2;
     const e = this.grade > 0 ? 0 : Math.min(edge, (b[0] - a[0]) / 3, (b[1] - a[1]) / 3, (b[2] - a[2]) / 3);
@@ -161,7 +169,7 @@ export class Yard {
     to: P3,
     right: P3,
     up: P3,
-    kinds: number | readonly number[] = MARBLE,
+    kinds: number | readonly number[] = 0,
     ends = true,
     cut = 0.6,
   ): void {
@@ -173,7 +181,7 @@ export class Yard {
       o[2] + right[2] * p[0] + up[2] * p[1],
     ];
     const n = outline.length;
-    const kind = (i: number) => (typeof kinds === 'number' ? kinds : (kinds[i] ?? MARBLE));
+    const kind = (i: number) => (typeof kinds === 'number' ? kinds : (kinds[i] ?? 0));
     for (let i = 0; i < n; i++) {
       const [p, q] = [outline[i]!, outline[(i + 1) % n]!];
       this.sheet(put(from, p), put(from, q), put(to, q), put(to, p), kind(i), 1, steps);
@@ -197,7 +205,7 @@ export class Yard {
   }
 
   /** A shape turned on a wheel: `profile` is radius and height, from below to above. */
-  turned(at: P3, profile: readonly (readonly [number, number])[], around = 48, kind = MARBLE): void {
+  turned(at: P3, profile: readonly (readonly [number, number])[], around = 48, kind = 0): void {
     if (this.grade > 1 && profile.every(([r]) => r < 0.08)) return; // pegs and other small things
     if (this.grade > 0) around = Math.min(around, this.grade > 1 ? 12 : 24);
     for (let k = 0; k + 1 < profile.length; k++) {
@@ -293,3 +301,20 @@ export const cross = (a: P3, b: P3): P3 => [
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
+
+/** A whole thing in one grade of fineness, ready for the graphics chip. */
+export interface Built {
+  corners: Float32Array<ArrayBuffer>;
+  threes: Uint32Array<ArrayBuffer>;
+  rows: Float32Array<ArrayBuffer>;
+  parts: number;
+}
+
+export type Grade = 0 | 1 | 2;
+
+export const finished = (yard: Yard): Built => ({
+  corners: new Float32Array(yard.corners),
+  threes: new Uint32Array(yard.threes),
+  rows: new Float32Array(yard.rows),
+  parts: yard.stones,
+});
