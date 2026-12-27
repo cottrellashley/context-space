@@ -5,7 +5,7 @@ struct Stone {
   middle: vec3f, seed: f32,
   set_: f32, gone: f32, back: f32, until: f32,
   lay: vec3f, colour: f32,       // three times eight bits, or below 0 when the asset has a surface of its own
-  roll: vec3f, of: f32,          // what it is made of, as counted in OF in yard.ts
+  roll: vec3f, made_of: f32,     // what it is made of, as counted in OF in yard.ts
 }
 
 fn rolled(p: vec3f, r: vec3f) -> vec3f {

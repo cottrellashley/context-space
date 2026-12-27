@@ -15,7 +15,7 @@ fn from_world(p: vec3f) -> vec3f { return vec3f(dot(p.xy, FRONT), dot(p.xy, vec2
 @vertex fn stone_net(v: Hewn) -> Shown {
   let s = stones[u32(v.own.y)]; let k = stone_place(s, v.at, v.normal, F.year, F.look > 0.5); var o: Shown; if (!k.here) { o.clip = vec4f(2.0, 2.0, 2.0, 1.0); return o; }
   let p = to_world(k.at) + vec3f(0.0, 0.0, FLOOR_HIGH); let e = p - F.eye; o.p = e; o.clip = F.clip * vec4f(e, 1.0); o.normal = to_world(k.normal); o.local = v.at; o.own = vec4f(s.seed, v.own.x, F.year - s.set_, k.down);
-  o.made = k.made; o.look = vec2f(s.colour, s.of); o.now = (F.still * vec4f(e, 1.0)).xyw; o.before = (F.last * vec4f(p - F.eye_last, 1.0)).xyw; return o;
+  o.made = k.made; o.look = vec2f(s.colour, s.made_of); o.now = (F.still * vec4f(e, 1.0)).xyw; o.before = (F.last * vec4f(p - F.eye_last, 1.0)).xyw; return o;
 }
 @vertex fn stone_shade(v: Hewn) -> @builtin(position) vec4f {
   let s = stones[u32(v.own.y)]; let k = stone_place(s, v.at, v.normal, F.year, F.look > 0.5); if (!k.here || k.made < 0.55) { return vec4f(2.0, 2.0, 2.0, 1.0); }
