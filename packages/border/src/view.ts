@@ -97,15 +97,30 @@ export class MindView {
     // the words are at the top, so what is looked at stands a little below the middle
     const y = this.#half[1] * (this.#size.phone ? 1.14 : 1.03);
     // a rule stands between the words and what can be changed about it, with room for its name
-    return [this.#half[0], mix(y, this.#clear - (this.#size.phone ? 10 : 22), this.#inside)];
+    const { w, phone } = this.#size;
+    const wide = this.#unit * this.look.m;
+    // on a phone it is beside the words, because there is no room under them
+    const x = phone
+      ? w - wide - 22
+      : Math.max(this.#half[0], Math.min((this.#left + w - 64) / 2, w - wide - 44));
+    // the whole circle stands higher, for its names to clear the map
+    const at = phone ? 54 + wide : this.#clear - (ruleOf(this.on) ? 22 : 72);
+    const one = this.#inside * (ruleOf(this.on) ? 1 : 0);
+    return [
+      mix(this.#half[0], x, one),
+      mix(y, phone && !ruleOf(this.on) ? this.#clear - 10 : at, this.#inside),
+    ];
   }
   /** The middle of what the words at the head and at the foot leave free. */
   #clear = 0;
   #top = 0;
+  /** Where what can be changed about a rule begins. The map stands to the left of it. */
+  #left = 0;
   /** From 0 to 1 as the reader goes in among the rules. */
   #inside = 0;
-  room(top: number, foot: number): void {
+  room(top: number, foot: number, left: number): void {
     this.#top = top;
+    this.#left = left;
     this.#clear = (top + this.#size.h - foot) / 2;
   }
   /** Half the width of the picture of a rule, when the whole mind is on the page. */
@@ -121,7 +136,9 @@ export class MindView {
   get edge(): Point | undefined {
     const [x, y] = this.rules.edge(this.#put, this.#unit * this.look.m, this.on);
     const { w, h } = this.#size;
-    return x > -2 && y > 0 && x < w && y < h ? [x, y] : undefined;
+    // when the circle is wider than the panel, the line leaves from where the two meet
+    const [right] = ruleOf(this.on) ? [x] : this.#put({ x: CIRCLE.at[0] + CIRCLE.wide[0], y: CIRCLE.at[1] });
+    return right > 0 && y > 0 && x < w && y < h ? [Math.max(0, x), y] : undefined;
   }
   /** Whether it is on its way to somewhere. */
   get going(): boolean {

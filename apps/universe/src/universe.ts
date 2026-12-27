@@ -44,7 +44,7 @@ export const universe = new Universe({
   start: {
     ...{ object: 'earth', across: 1.3e7, at: [20, 20], lens: 'everything', running: false },
     year: NOW - START,
-    shown: 'both',
+    shown: 'universe',
   },
   objects,
   lenses: records.lenses,

@@ -18,7 +18,8 @@ export type Tint = Wash | readonly [from: Wash, to: Wash, share: number];
  * - `bands`: how strong.
  * - `folds`: how deep, and how far a wave of thought has gone over it.
  * - `void`: no light comes from it at all, on paper and on the blackboard alike.
- * - `glass`: how far it is open at the front, so that what is inside is seen.
+ * - `glass`: how far it is open at the front, so that what is inside is seen. If the second is 1, the opening always faces the
+ *   reader, however the thing is turned.
  */
 export type Skin = 'plain' | 'earth' | 'star' | 'moon' | 'bands' | 'folds' | 'glass' | 'void';
 
@@ -39,8 +40,20 @@ export interface Solid {
   /** The size of one of its pieces against the whole, when it is made of many. */
   readonly fine?: number;
   /** A map of the whole surface, from pole to pole. */
+  /** The same surface at many places at once, such as every blade of a meadow. */
+  readonly many?: Many;
   readonly map?: { readonly key: string; readonly version: number; readonly image: TexImageSource };
 }
+
+/** Eight numbers for each copy: its place, its size, and its turning as x, y, z, w. */
+export interface Many {
+  readonly key: string;
+  /** Copies that have moved say so with another number. */
+  readonly version: number;
+  readonly data: Float32Array;
+  readonly count: number;
+}
+export const COPY = 8;
 
 /** Many small strokes. Eight numbers for each: its place, which way it goes, how long it is, how dark. */
 export interface Grains {

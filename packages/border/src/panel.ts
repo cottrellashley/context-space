@@ -96,6 +96,7 @@ export class MindPanel {
       height: `${b.h}px`,
     });
     this.root.classList.toggle('mind-small', b.w < 480);
+    this.root.classList.toggle('mind-over', phone);
     this.view.set({ w: b.w, h: b.h, phone });
   }
   step(dt: number): void {
@@ -131,7 +132,12 @@ export class MindPanel {
     this.#foot.show(rule);
     const here = this.root.getBoundingClientRect();
     const last = [...this.#head.children].findLast((e) => !(e as HTMLElement).hidden)!;
-    this.view.room(last.getBoundingClientRect().bottom - here.y + 10, this.#foot.root.offsetHeight + 10);
+    this.view.room(
+      last.getBoundingClientRect().bottom - here.y + 10,
+      this.#foot.root.offsetHeight + 10,
+      this.#foot.root.offsetLeft,
+    );
+    this.root.classList.toggle('mind-rule', !!rule);
     const boxes = [...this.#head.children, this.#foot.root, ...this.#asks.over()].map((e) => {
       const b = e.getBoundingClientRect();
       return { x: b.x - here.x - 6, y: b.y - here.y - 3, w: b.width + 12, h: b.height + 6 };

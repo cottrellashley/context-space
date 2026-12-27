@@ -19,8 +19,8 @@ export class RuleFoot {
   readonly root = el('div', 'rule-foot');
   readonly #left = el('p');
   readonly #reset = el('button');
-  readonly #power = line('How fast it fades with distance', 1, 3, 0.1);
-  readonly #charge = line('Charge on the string', 0, 1, 0.01);
+  readonly #power = line('Fading with distance', 1, 3, 0.1);
+  readonly #charge = line('Charge', 0, 1, 0.01);
 
   constructor(knobs: () => Knobs, turn: (to: Knobs) => void) {
     this.#reset.type = 'button';
@@ -48,7 +48,7 @@ export class RuleFoot {
   #show({ power, charge }: Knobs): void {
     this.#power.input.value = String(power);
     this.#charge.input.value = String(charge);
-    this.#power.out.textContent = `r to the power ${said(power)}`;
+    this.#power.out.textContent = `power ${said(power)}`;
     this.#charge.out.textContent = charge < 0.03 ? 'none' : charge < 0.45 ? 'a little' : 'a lot';
     const share = Math.round(left(2, power) * 100);
     const changed = power !== TRUE.power;

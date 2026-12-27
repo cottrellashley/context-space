@@ -39,7 +39,8 @@ export class Tether {
       c.lineTo(x1, y1);
     } else {
       const bend = Math.max(40, (x0 - x1) * 0.45);
-      c.bezierCurveTo(x0 - bend, y0, x1 + bend, y1, x1, y1);
+      // it comes down on the thing, because the name of it is on the right
+      c.bezierCurveTo(x0 - bend, y0, x1 + 14, y1 - 130, x1, y1);
     }
     c.lineCap = c.lineJoin = 'round';
     for (const [style, wide] of [

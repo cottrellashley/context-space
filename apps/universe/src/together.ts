@@ -78,7 +78,8 @@ export function subjectOf(id: string, tags: readonly string[] = []): string | un
   return BY_PLACE[id as PlaceId] ?? BY_TAG.find(([tag]) => tags.includes(tag))?.[1];
 }
 export const placeFor = (subject: string): string | undefined =>
-  PLACES[subject] ?? rules.find((r) => r.id === subject)?.seen;
+  PLACES[subject] ?? // a rule with nothing of its own is seen in what the case under it is seen in
+  rules.find((r) => r.seen && (r.id === subject || r.of === subject))?.seen;
 
 /**
  * The fields and subjects of the mind as assets, so that they can be chosen, linked to and come back to like everything
