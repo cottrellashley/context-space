@@ -18,6 +18,8 @@ It answers three questions.
 
 **Point.** On a globe, longitude, latitude and metres above the ground. In space, x, y and z in metres.
 
+**Page.** How the ground is seen from close by. In space a thing can be turned. Near the ground there is one angle for the whole Earth, with north up, looking down halfway between level and straight down. So only the side that can be seen is ever made. The plan of the page is the usual map of the web, and what is high stands further up on it. The angle is said in [page.ts](src/page.ts) and nowhere else.
+
 **Across.** The scale of a view, in metres. A ball that many metres across fits the shorter side of the picture. It goes from the Planck length to the whole universe.
 
 **Record.** Anything in the block: what it is, its regions, its sources, and how sure it is. It says nothing about how it looks.
@@ -35,10 +37,36 @@ It answers three questions.
 | [light.wgsl](wgsl/light.wgsl) | The light of hot things, of dust and of smooth faces, and rays through balls and boxes |
 | [time.wgsl](wgsl/time.wgsl) | Swirl and waves that can be watched at any pace |
 
+## What a form can draw
+
+A form has one or more parts. Each asks for a function or two.
+
+| Part | It answers | For |
+| --- | --- | --- |
+| `solid`, `crowd` | `place`: where a corner goes. `surface`: what a spot is made of | A rock, a temple, ten thousand houses |
+| `ground` | `height`: how high it is here. `ground`: what it is made of | The face of a globe |
+| `layer` | `layer`: what lies on the ground here | A border, a field of numbers |
+| `air` | `air_sun`, `air_sky`, `air_between`: what the air does to light | The air round a globe |
+| `volume` | `medium`: what a short stretch takes from the light, and what it adds. `stride`: how far to go in one step | Gas, dust, cloud, fire |
+| `strokes` | `path`: where a bit of stuff is, so many years from now. `stay`: how long to follow it | Gas that goes round a star, smoke, currents |
+| `lines` | `line`: a spot along a fine line | Orbits, ways |
+| `sparks` | `spark`: a point of light | Stars, embers |
+| `sky` | `sky`: what lies behind everything | The night sky |
+
+**Gas and dust.** `medium` is asked for a stretch of a line of sight, and answers with two colours: how much is taken from the light for each 1 of space, and how much is sent to the eye. The engine adds up everything that lies in one place before it goes on to the next. So gas may lie inside dust, and a star inside both, and each hides what is behind it by as much as it should.
+
+**Ink.** The picture is drawn with a pen. A form says only what a pen needs to know, and all of it can be left out.
+
+- `made`: how far a thing has come to be. It is lines first, and its colour comes after.
+- `rule`: along what the lines run. It is a number in metres, and a line runs along all spots where that number is the same. If nothing is said it is the height, as on a map. The beds of a rock, the grain of wood or the way the wind blows can say it better.
+- `hand`: which way of drawing suits it: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
+
+How thick a line is, how far apart they lie, and what colour the paper has, is the same for all of Omnia. No form sets it.
+
 ## The rules
 
 1. **What is drawn follows from the event alone.** Nothing is kept from the picture before. Any date can be opened at once, and it looks the same whichever way a person came.
-2. **What is too quick to be seen is shown as it is on average.** `now.shutter` says how many years one picture covers. What was there for a tenth of that time is a tenth as strong, so nothing is too short to be met.
+2. **What is too quick to be seen is shown as it is on average.** `now.covers` says from when to when one picture shows, and `now.shutter` how many years that is. What was there for a tenth of that time is a tenth as strong, so nothing is too short to be met.
 3. **What has a true place is shown there, at any pace.** `swept` gives the angle of whatever goes round, and how much of a round this picture covers. A planet that goes round many times in one picture is a ring. It never seems to go at a speed that it did not have.
 4. **Only texture has a time of its own.** Waves, flames and swirl go by `now.beat`. It comes from the date and not from a clock on the wall. When years go by in a second, one beat stands for many seconds.
 5. **A form works in its own space.** Its middle is the place of the thing, and 1 is its radius or a metre. The engine keeps the true places in 64-bit and gives the form an eye in that space.

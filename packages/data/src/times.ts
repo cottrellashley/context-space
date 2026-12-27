@@ -51,7 +51,7 @@ export function dayAfter2000(years: number, end: boolean): Moment {
 
 /**
  * Whether something that is there from `since` to `until` is met at a date, or within so many years of it. All are counted
- * in seconds from the same day. This is `isMet` of the contract, for numbers that lie in columns.
+ * in seconds from the same day. This follows `isMet` of the contract, for numbers that lie in columns.
  */
 export function isNear(since: number, until: number, date: number, years = 0): boolean {
   const [a, b, half] = [since - date, until - date, years * SECONDS];

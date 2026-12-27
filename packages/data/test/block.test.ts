@@ -324,7 +324,9 @@ it('marks everything in a view that it does not show, also what lies in a tile t
     const event: Event = { in: 'earth', at, across: 10 ** (4.5 + r() * 3), when: moment(1500 + r() * 500) };
     const pace = r() < 0.5 ? 0 : 10 ** (r() * 4 - 2);
     const ahead: Ahead = { event, pace, shutter: r() < 0.5 ? 0 : pace / 30, in: 0 };
-    const view = lookAt(event, EARTH, { pace, stretch: ahead.shutter / 2 });
+    const half = ahead.shutter / 2;
+    const covers = [later(event.when, -half), later(event.when, half)] as const;
+    const view = lookAt(event, EARTH, { pace, stretch: half });
     const tiles = await b.reach(view);
     const marks = b.gathered(view);
     // what the engine is told from the tiles that it keeps is the same
@@ -342,7 +344,7 @@ it('marks everything in a view that it does not show, also what lies in a tile t
     let missing = 0;
     for (let i = 0; i < p.key.length; i++) {
       const [from, to] = [momentIn(p.from, i), momentIn(p.to, i)];
-      if (seen.has(i) || !isMet(from, to, { when: event.when, shutter: ahead.shutter })) continue;
+      if (seen.has(i) || !isMet(from, to, covers)) continue;
       const far = (from: Float64Array, to: ArrayLike<number>): number =>
         Math.hypot(...[0, 1, 2].map((d) => from[i * 3 + d]! - to[d]!));
       if (Math.min(far(p.place, view.at), far(p.by!, view.at)) > p.radius[i]! + view.across / 2) continue;

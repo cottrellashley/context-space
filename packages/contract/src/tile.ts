@@ -72,6 +72,8 @@ export interface Wanted {
   /** How many bytes come over the line for it, and how many it takes once it is unpacked. */
   readonly bytes: number;
   readonly room: number;
+  /** Milliseconds of work to unpack it, about, if it takes more than its size says. */
+  readonly work?: number;
   /**
    * What it cannot be used without, by id. Two tiles that need the same thing are worth more together than one by one,
    * and the engine chooses by that.

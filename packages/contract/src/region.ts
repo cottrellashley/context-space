@@ -1,6 +1,15 @@
-import type { Event, Now } from './event.ts';
+import type { Covers, Event, Now } from './event.ts';
 import { type LengthText, metres } from './length.ts';
-import { between, type Moment, type MomentText, moment, order, span, years } from './moment.ts';
+import {
+  between,
+  type Moment,
+  type MomentText,
+  moment,
+  order,
+  secondsBetween,
+  span,
+  years,
+} from './moment.ts';
 import { onGlobe, type Place, type Point, upAt, type Vec3 } from './place.ts';
 
 /** The part of the block that a thing takes up: all the events at which it is there to be seen. */
@@ -143,35 +152,33 @@ export const alongPath = (
 };
 
 /** What has to be known of time to say what is there. */
-export type Passing = Pick<Now, 'when' | 'pace' | 'shutter'>;
+export type Passing = Pick<Now, 'pace' | 'covers'>;
+
+/** A moment at which time is held still. */
+export const held = (when: Moment): Pick<Now, 'when' | 'pace' | 'covers' | 'shutter'> => ({
+  ...{ when, pace: 0, covers: [when, when], shutter: 0 },
+});
 
 /**
- * How much of a picture's time something was there, 0 to 1. A picture covers the `shutter`, half of it before `when` and
- * half after, and the next picture goes on where it ends. So nothing is too short to be met, however fast time runs: it
- * is shown as faintly as it was brief. While time is held still, a thing is there or it is not.
+ * How much of a picture's time something was there, 0 to 1. So nothing is too short to be met, however fast time runs:
+ * it is shown as faintly as it was brief, and all pictures together show it for as long as it was there. While time is
+ * held still, a thing is there or it is not.
  */
-export const shareOf = (
-  from: Moment,
-  to: Moment,
-  { when, shutter }: Pick<Now, 'when' | 'shutter'>,
-): number => {
-  // counted from `when`, so that it is as exact long ago as it is today
-  const [a, b] = [between(when, from), between(when, to)];
-  if (!(shutter > 0)) return a <= 0 && b > 0 ? 1 : 0;
-  const half = shutter / 2;
-  return Math.min(1, Math.max(0, Math.min(b, half) - Math.max(a, -half)) / shutter);
+export const shareOf = (from: Moment, to: Moment, [start, end]: Covers): number => {
+  const all = secondsBetween(start, end);
+  if (!(all > 0)) return order(from, start) <= 0 && order(start, to) < 0 ? 1 : 0;
+  const first = Math.max(0, secondsBetween(start, from));
+  const last = Math.min(all, secondsBetween(start, to));
+  return Math.max(0, last - first) / all;
 };
 
 /** Whether a picture meets something at all. What is over in no time, such as a signature, is met by one picture. */
-export const isMet = (
-  from: Moment,
-  to: Moment,
-  { when, shutter }: Pick<Now, 'when' | 'shutter'>,
-): boolean => {
-  const half = Math.max(0, shutter) / 2;
-  const [a, b] = [between(when, from), between(when, to)];
-  if (a === b) return a >= -half && (a < half || a === 0);
-  return half > 0 ? a < half && b > -half : a <= 0 && b > 0;
+export const isMet = (from: Moment, to: Moment, [start, end]: Covers): boolean => {
+  if (order(from, to) === 0) {
+    return order(start, end) < 0 ? order(start, from) <= 0 && order(from, end) < 0 : order(from, start) === 0;
+  }
+  if (order(start, end) < 0) return order(from, end) < 0 && order(start, to) < 0;
+  return order(from, start) <= 0 && order(start, to) < 0;
 };
 
 /**
@@ -182,11 +189,14 @@ export const isMet = (
  * What is met but fails here, because the view is too wide or time runs too fast for it, is counted in a gathered mark.
  */
 export const isThere = (b: Bounds, now: Passing, across: number): boolean =>
-  across >= b.closest && across <= b.widest && Math.abs(now.pace) <= b.over && isMet(b.from, b.to, now);
+  across >= b.closest &&
+  across <= b.widest &&
+  Math.abs(now.pace) <= b.over &&
+  isMet(b.from, b.to, now.covers);
 
 /** Whether an event lies inside the region of a thing, in place as well. For lists and tests. */
 export const holds = (b: Bounds, e: Event & Partial<Passing>, frame: Globe): boolean => {
-  if (e.in !== b.in || !isThere(b, { pace: 0, shutter: 0, ...e }, e.across)) return false;
+  if (e.in !== b.in || !isThere(b, { ...held(e.when), ...e }, e.across)) return false;
   const p = pointIn(frame, e.at);
   const d = Math.hypot(p[0] - b.middle[0], p[1] - b.middle[1], p[2] - b.middle[2]);
   return d <= b.radius + e.across / 2;
