@@ -4,6 +4,7 @@ export * from './event.ts';
 export * from './form.ts';
 export * from './frame.ts';
 export * from './length.ts';
+export * from './mesh-file.ts';
 export * from './moment.ts';
 export * from './place.ts';
 export * from './record.ts';
