@@ -1,5 +1,5 @@
 import './style.css';
-import { type Label, MindView } from './view.ts';
+import { type Label, MindView, type Note } from './view.ts';
 
 /** Whoever draws the names of the universe draws these as well, so that all names look alike. */
 export interface Writer {
@@ -14,6 +14,8 @@ export interface PanelAsks {
   readonly writer: (canvas: HTMLCanvasElement) => Writer;
   /** Opens the page about a field or a subject. */
   read(id: string): void;
+  /** What else of the page may lie over it, for the names to leave free. */
+  over(): Iterable<Element>;
   /** The reader touched it, so it is the one of the two that they are busy with. */
   touched(): void;
 }
@@ -55,8 +57,8 @@ export class MindPanel {
     this.root.append(this.#canvas, names, this.#head);
     this.view = new MindView(this.#canvas);
     this.#names = asks.writer(names);
-    this.#read.addEventListener('click', () => this.view.picked && asks.read(this.view.picked));
-    this.#far.addEventListener('click', () => this.view.choose(undefined, true));
+    this.#read.addEventListener('click', () => this.view.on && asks.read(this.view.on));
+    this.#far.addEventListener('click', () => this.view.onchoose?.(undefined, true));
     this.root.addEventListener('pointerdown', () => asks.touched(), true);
     this.#hands();
   }
@@ -88,17 +90,18 @@ export class MindPanel {
     ink: string;
     paper: string;
     opened: string | undefined;
+    notes: readonly Note[];
   }): void {
     if (this.root.hidden) return;
     const labels = this.view.draw(o);
     const { name, say } = this.view.words;
     if (this.#title.textContent !== name) this.#title.textContent = name;
     if (this.#say.textContent !== say) this.#say.textContent = say;
-    const { picked, look } = this.view;
-    this.#read.hidden = !picked || picked === o.opened;
+    const { on, look } = this.view;
+    this.#read.hidden = !on || on === o.opened;
     this.#far.hidden = look.m < 1.2;
     const here = this.root.getBoundingClientRect();
-    const boxes = [...this.#head.children].map((e) => {
+    const boxes = [...this.#head.children, ...this.#asks.over()].map((e) => {
       const b = e.getBoundingClientRect();
       return { x: b.x - here.x - 6, y: b.y - here.y - 3, w: b.width + 12, h: b.height + 6 };
     });

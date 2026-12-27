@@ -85,7 +85,7 @@ export function runsOf({ points, order }: Mesh): Runs {
   return out;
 }
 /** Fewer corners than this are drawn along, because beginning anew costs more. */
-const NEAR = 900;
+const NEAR = 300;
 /** What has to be drawn from `from` until `to`, in as few pieces as is worth it. */
 export function during(runs: Runs, from: number, to: number): [first: number, count: number][] {
   const out: [number, number][] = [];
