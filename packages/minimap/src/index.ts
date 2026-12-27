@@ -382,7 +382,10 @@ export class MiniMap {
       // the disc is moved in from the edge of the sheet, and the space goes with it
       const fit = (v: number, a: number, long: number): number =>
         long < 2 * R + 8 ? a + long / 2 : clamp(v, a + R + 4, a + long - R - 4);
-      const goal: Point = [fit(focus[0], box[0], box[2]), fit(focus[1], box[1], box[3])];
+      const goal: Point = [
+        fit(focus[0], box[0], box[2]),
+        fit(focus[1], box[1], box[3] - (this.#most < MOST ? 27 : 0)),
+      ];
       this.#centre = [mix(focus[0], goal[0], o), mix(focus[1], goal[1], o)];
       const rest = { box: space, focus, centre: this.#centre };
       lay = { ...rest, depth: depthFor(rest, 1) * (1 - o) + depthFor(rest, 3.6) * o };
@@ -527,7 +530,7 @@ export class MiniMap {
         turn = 'Go to the nearest';
         this.#turn.dataset.to = String(to);
       }
-    } else if (more > 0) turn = `Show others, ${all.length} in all`;
+    } else if (more > 0) turn = 'Show others';
     write(this.#note, note);
     write(this.#turn, turn);
     this.#turn.hidden = !turn;

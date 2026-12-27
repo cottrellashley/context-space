@@ -6,6 +6,8 @@ import {
   type Lines,
   type Mesh,
   plainer,
+  type Runs,
+  runsOf,
   seat,
   steps,
   strokes,
@@ -50,6 +52,8 @@ export interface Answer {
   readonly want: Ask['want'];
   readonly url: string;
   readonly mesh?: Mesh;
+  /** For borders, the parts of the mesh by their dates. */
+  readonly runs?: Runs;
   readonly over?: Mesh;
   readonly lines?: Lines;
   readonly labels?: readonly Label[];
@@ -207,7 +211,9 @@ async function answer(q: Ask): Promise<Answer> {
       }
     }
   }
-  return { want: q.want, url: q.url, mesh: land.mesh(), lines: { ends: new Float32Array(edges) }, labels };
+  const mesh = land.mesh();
+  const lines_ = { ends: new Float32Array(edges) };
+  return { want: q.want, url: q.url, mesh, runs: runsOf(mesh), lines: lines_, labels };
 }
 
 if (typeof document === 'undefined' && typeof addEventListener === 'function')

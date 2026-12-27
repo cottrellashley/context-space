@@ -16,7 +16,7 @@ import {
   planetAt,
   type Whereabouts,
 } from '../src/places.ts';
-import { area, Cutter, closed, inside, plainer, steps } from '../src/shapes.ts';
+import { area, Cutter, closed, during, inside, plainer, runsOf, steps } from '../src/shapes.ts';
 import { lives, type StarId, SUN, sayOf, spansOf, stand, wide } from '../src/stars.ts';
 import { sayWhen } from '../src/tape.ts';
 import { rings, storySpans, WORLDS } from '../src/worlds.ts';
@@ -192,6 +192,20 @@ describe('shapes', () => {
     const want = area(biggest) * (Math.PI / 180) ** 2;
     expect(sum / want).toBeGreaterThan(0.99);
     expect(sum / want).toBeLessThan(1.01);
+  });
+  it('draws only the borders of a date', () => {
+    const land = new Cutter();
+    const square = (x: number): number[] => [x, 0, x + 40, 0, x + 40, 40, x, 40];
+    for (let k = 0; k < 30; k++) land.add([square(k)], [k, k * 100, k * 100 + 100]);
+    const mesh = land.mesh();
+    const runs = runsOf(mesh);
+    expect(runs.length).toBe(30);
+    const parts = during(runs, 1449, 1451);
+    expect(parts.length).toBe(1);
+    const [first, count] = parts[0]!;
+    expect(count).toBeLessThan(mesh.order.length / 20);
+    expect(mesh.points[mesh.order[first]! * 6 + 4]).toBe(1400);
+    expect(during(runs, -1e4, 1e4)).toEqual([[0, mesh.order.length]]);
   });
   it('knows inside from outside, and keeps the ends of a line', () => {
     expect(inside([0, 0, 10, 0, 10, 10, 0, 10], 5, 5)).toBe(true);

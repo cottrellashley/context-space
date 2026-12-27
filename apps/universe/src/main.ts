@@ -1278,7 +1278,7 @@ function tell(dt = 0): void {
       `mind:${(divide.want > 0 && mind.view.picked && fieldOf(mind.view.picked)?.id) || ''}`,
     ],
     ago: is.ago,
-    say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(now.speed(is.ago), is.ago / 200)),
+    say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
     dark,
     dt,
   });

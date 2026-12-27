@@ -166,9 +166,11 @@ export class Chip {
     this.gl.bindVertexArray(null);
     this.gl.drawArrays(this.gl.TRIANGLE_STRIP, 0, 4);
   }
-  triangles(h: Held): void {
-    this.gl.bindVertexArray(h.vao);
-    this.gl.drawElements(this.gl.TRIANGLES, h.count, this.gl.UNSIGNED_INT, 0);
+  /** All of a mesh, or only some parts of it. */
+  triangles(h: Held, parts: readonly (readonly [first: number, count: number])[] = [[0, h.count]]): void {
+    const { gl } = this;
+    gl.bindVertexArray(h.vao);
+    for (const [first, count] of parts) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * 4);
   }
   each(h: Held): void {
     if (!h.count) return;
