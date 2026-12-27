@@ -1,0 +1,119 @@
+import type { Globe, Role, Vec3 } from '@hkp/contract';
+import type { Block, Look, Loaded } from './block.ts';
+import { type Kept, ROLES, type SetAbout, type Sort } from './files.ts';
+import { sayFar, sayYears } from './say.ts';
+
+/**
+ * What lies near an event, whoever wrote it down. Nearness is a place, a size and a date, and nothing else. That two
+ * things are near each other says nothing about whether the one had to do with the other, and no word here says so.
+ */
+export interface Near {
+  readonly pack: number;
+  readonly key: number;
+  readonly sort: Sort;
+  readonly about: SetAbout;
+  readonly role: Role;
+  /** Metres from the middle of the view to the nearest part of it, and 0 inside it. */
+  readonly far: number;
+  /** Years from the date. Below 0 it is before it, and 0 if the date lies in it. */
+  readonly gap: number;
+  /** How far it reaches, in metres from its middle. */
+  readonly radius: number;
+  readonly from: number;
+  readonly to: number;
+  readonly value?: number;
+  /** From 0 to 1. */
+  readonly near: number;
+}
+
+/** Where a piece is at a date, along the axes of its frame. */
+export function whereAt({ head, columns: c }: Loaded, i: number, year: number): Vec3 {
+  const at = (d: number): number => {
+    const a = c.place[i * 3 + d]!;
+    if (!c.by) return a + head.middle[d]!;
+    const [from, to] = [c.since[i]! + head.epoch, c.until[i]! + head.epoch];
+    const part = to > from ? Math.min(1, Math.max(0, (year - from) / (to - from))) : 0;
+    return a + (c.by[i * 3 + d]! - a) * part + head.middle[d]!;
+  };
+  return [at(0), at(1), at(2)];
+}
+
+/**
+ * How near one piece is to a view. It is 1 for what is at the same place, of the same size and at the same time, and
+ * goes down smoothly with each of the three.
+ */
+export function nearness(view: Look, far: number, gap: number, radius: number): number {
+  const place = far / (view.across / 2);
+  const time = gap / (view.stretch || 1);
+  // what fills a country says less about one town in it than what fills the town
+  const size = Math.max(0, Math.log2(Math.max(1, (2 * radius) / view.across))) / 4;
+  return 1 / (1 + place * place + time * time + size * size);
+}
+
+export interface Group {
+  readonly about: SetAbout;
+  readonly kind: string;
+  readonly best: readonly Near[];
+  /** How many there are within the view and the stretch. */
+  readonly count: number;
+}
+
+/**
+ * The nearest things from each set, with the set that comes closest first. Many things of one set are always near each
+ * other. It is things of different sets that are worth seeing side by side.
+ */
+const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+/** How far it is over the ground of a globe, when the straight way through it is known. */
+const overGround = ({ radii }: Globe, straight: number): number =>
+  radii ? 2 * radii[0] * Math.asin(Math.min(1, straight / (2 * radii[0]))) : straight;
+
+export async function near(block: Block, frame: Globe, view: Look, { each = 3 } = {}): Promise<readonly Group[]> {
+  const tiles = await block.reach(view);
+  const groups = new Map<string, { about: SetAbout; kind: string; all: Map<string, Near> }>();
+  for (const t of tiles) {
+    const { sorts, sets } = await block.head(t.pack);
+    const { columns: c, head } = t;
+    for (let i = 0; i < head.count; i++) {
+      const [from, to] = [c.since[i]! + head.epoch, c.until[i]! + head.epoch];
+      const gap = view.year < from ? from - view.year : view.year > to ? to - view.year : 0;
+      if (Math.abs(gap) > view.stretch) continue;
+      const radius = c.radius?.[i] ?? 0;
+      const far = Math.max(0, overGround(frame, apart(whereAt(t, i, view.year), view.at)) - radius);
+      if (far > view.across / 2) continue;
+      const sort = sorts[c.sort![i]!]!;
+      const id = `${sort.set}|${sort.kind}`;
+      let g = groups.get(id);
+      if (!g) {
+        g = { about: sets.find((s) => s.id === sort.set)!, kind: sort.kind, all: new Map() };
+        groups.set(id, g);
+      }
+      const found: Near = {
+        ...{ pack: t.pack, key: c.key[i]!, sort, about: g.about, role: ROLES[c.role?.[i] ?? 0]! },
+        ...{ far, gap, radius, from, to, near: nearness(view, far, gap, radius) },
+        ...(c.value && !Number.isNaN(c.value[i]!) && { value: c.value[i]! }),
+      };
+      const name = `${t.pack}/${found.key}`;
+      if (found.near > (g.all.get(name)?.near ?? 0)) g.all.set(name, found);
+    }
+  }
+  return [...groups.values()]
+    .map(({ about, kind, all }): Group => {
+      const best = [...all.values()].sort((a, b) => b.near - a.near || (b.value ?? 0) - (a.value ?? 0));
+      return { about, kind, best: best.slice(0, each), count: best.length };
+    })
+    .sort((a, b) => b.best[0]!.near - a.best[0]!.near);
+}
+
+/** How near something is, in words. They speak of place and time, and of nothing else. */
+export function sayNear({ far, gap, radius }: Near, view: Look): string {
+  const place = far > 0 ? `${sayFar(far)} away` : radius * 2 > view.across * 3 ? 'all around here' : 'here';
+  if (gap === 0) return `${place}, at this date`;
+  return `${place}, ${sayYears(Math.abs(gap))} ${gap < 0 ? 'before' : 'after'}`;
+}
+
+/** What a record counted at a date, or at the last count before it. */
+export function valueAt({ values }: Kept, year: number): readonly [from: number, to: number, value: number] | undefined {
+  let last: readonly (number | null)[] | undefined;
+  for (const s of values?.steps ?? []) if ((s[0] ?? -Infinity) <= year) last = s;
+  return last && [last[0] ?? -Infinity, last[1] ?? Infinity, last[2]!];
+}
