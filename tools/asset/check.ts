@@ -5,6 +5,7 @@ import { metres, moment, type Record as Thing, yearOf } from '@hkp/contract';
 import { type Line, lifeFrom, lineFor, lives } from '../../content/forms/built/life.ts';
 import { build, model } from '../../content/forms/built/model.ts';
 import { type Built, type Grade, ROW } from '../../content/forms/built/yard.ts';
+import { holes, SIDES } from './whole.ts';
 
 /** Something that is missing or wrong, and the rule in docs/standard.md that it goes against. */
 export interface Wrong {
@@ -21,7 +22,15 @@ interface Body {
   size?: readonly [number, number, number];
   known?: readonly string[];
   guessed?: readonly string[];
+  /** How sure each side is, and the inside. A side that nobody knows is still modelled, and said to be a guess. */
+  sides?: Readonly<Record<string, string>>;
 }
+
+/** What has to be said of each side. The sides are told as somebody sees them who stands in its front and looks out. */
+const TOLD = [...SIDES, 'inside'] as const;
+const SURE = ['measured', 'worked out', 'disputed', 'guess'];
+/** How much of a side may be holes. A little is always seen through the joints of a rough model. */
+const HOLES = 0.02;
 
 const said = (n: number): string => n.toLocaleString('en-GB');
 const long = (n: number): string => `${n.toFixed(n < 10 ? 2 : 1)} m`;
@@ -77,6 +86,14 @@ export async function check(folder: string): Promise<Wrong[]> {
   if (!body.guessed?.length)
     no(4, 'It does not say what is guessed. If nothing is, say so in one sentence under "guessed".');
 
+  // 9. it is whole, and says what is known of each side
+  const untold = TOLD.filter((side) => !SURE.includes(body.sides?.[side] ?? ''));
+  if (untold.length)
+    no(
+      9,
+      `It does not say how sure its ${listed(untold)} ${untold.length > 1 ? 'are' : 'is'}. Put "measured", "worked out", "disputed" or "guess" for each under "sides".`,
+    );
+
   // the model, in its three grades
   const file = a.files?.model;
   if (!file || !existsSync(join(folder, file))) {
@@ -105,8 +122,7 @@ export async function check(folder: string): Promise<Wrong[]> {
       for (const l of lines) {
         const fits = names.some((n) => lineFor([l], n));
         if (!fits) no(6, `life.csv speaks of "${l.part}", but no part of the model is called that.`);
-        if (!['measured', 'worked out', 'disputed', 'guess'].includes(l.sure))
-          no(4, `life.csv does not say how sure the years of "${l.part}" are.`);
+        if (!SURE.includes(l.sure)) no(4, `life.csv does not say how sure the years of "${l.part}" are.`);
       }
       const life = (n: string) => {
         const l = lineFor(lines, n);
@@ -151,6 +167,14 @@ export async function check(folder: string): Promise<Wrong[]> {
     if (grades[g]!.parts !== grades[0]!.parts)
       no(8, 'It does not have the same parts from far away as from close by.');
   }
+
+  const open = holes(grades[2]!, ROW);
+  for (const side of SIDES)
+    if (open[side] > HOLES)
+      no(
+        9,
+        `Its ${side} is not closed: one looks into it. Model all sides, also those that this universe does not show yet.`,
+      );
 
   // 6. how it changes
   const rows = grades[0]!.rows;
@@ -198,6 +222,19 @@ export async function check(folder: string): Promise<Wrong[]> {
   }
   return wrong;
 }
+
+/** What a person should know of an asset that meets the standard: which of its sides are not certain. */
+export function unsure(folder: string): string[] {
+  const a = JSON.parse(readFileSync(join(folder, 'asset.json'), 'utf8')) as Thing;
+  const sides = (a.body as Body | undefined)?.sides ?? {};
+  const of = (sure: string) => TOLD.filter((side) => sides[side] === sure);
+  const say = (sure: string, one: string, more: string) =>
+    of(sure).length ? [`Its ${listed(of(sure))} ${of(sure).length > 1 ? more : one}.`] : [];
+  return [...say('guess', 'is a guess', 'are guesses'), ...say('disputed', 'is disputed', 'are disputed')];
+}
+
+const listed = (names: readonly string[]) =>
+  names.length < 2 ? names.join('') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
 
 interface Box {
   low: number[];

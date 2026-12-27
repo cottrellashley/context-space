@@ -120,7 +120,20 @@ export const RECORD = {
   files: { model: 'hut.glb', life: 'life.csv' },
   sources: ['wgs84'],
   sure: 'guess',
-  body: { size: [5, 4, 2.7], known: ['Nothing. It is made up.'], guessed: ['All of it.'] },
+  body: {
+    size: [5, 4, 2.7],
+    sides: {
+      front: 'guess',
+      back: 'guess',
+      left: 'guess',
+      right: 'guess',
+      top: 'worked out',
+      inside: 'guess',
+    },
+    known: ['Nothing. It is made up.'],
+    guessed: ['All of it.'],
+  },
+  sides: { front: 'guess', back: 'guess', left: 'guess', right: 'guess', top: 'worked out', inside: 'guess' },
 };
 
 export const LIFE = `part,from,until,again,sure,note
