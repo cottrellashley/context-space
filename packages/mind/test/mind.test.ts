@@ -56,3 +56,13 @@ it('counts states as the Earth does', () => {
       expect(shareAt(idea, year)).toBeCloseTo(shareOf(id, year)!.share, 6);
     }
 });
+
+it('shows an idea that one city had before any state did', () => {
+  const democracy = ideas.find((i) => i.id === 'democracy')!;
+  expect(shareAt(democracy, -400)).toBe(0);
+  expect(heightAt(democracy, -400)).toBeGreaterThan(0.2);
+  for (const idea of ideas)
+    for (let y = -2500; y < 2026; y += 1)
+      if (Math.abs(heightAt(idea, y + 1) - heightAt(idea, y)) > 0.4)
+        throw new Error(`${idea.id} jumps in ${y}`);
+});

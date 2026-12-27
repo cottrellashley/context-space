@@ -55,6 +55,14 @@ export function shareAt(idea: Idea, year: number): number | undefined {
 /** How long a new idea takes to come out of the sea, in years. It is longer ago, so it is less exactly known. */
 const dawn = (since: number): number => Math.max(6, (2030 - since) * 0.04);
 
+/** Whether some place had an idea before any whole state is counted for it, from 0 to 1. It fades once states are. */
+function early(idea: Idea, year: number): number {
+  const place = idea.holds?.length ? Math.min(...idea.holds.map((h) => h.from)) : undefined;
+  if (place === undefined || year < place) return 0;
+  const states = idea.share?.find(([, v]) => v > 0)?.[0];
+  return states === undefined ? 1 : 1 - smooth((year - states) / 100);
+}
+
 /**
  * How high an idea stands at a date, from 0 (under the sea) to 1. The root lets a rare idea still be seen. An idea that
  * nobody has measured stands at one middle height, once there is a record of it.
@@ -64,7 +72,10 @@ export function heightAt(idea: Idea, year: number): number {
   const born = smooth((year - idea.since) / dawn(idea.since) + 0.35);
   if (!born) return 0;
   const share = shareAt(idea, year);
-  if (share !== undefined) return born * (0.28 * Math.min(1, share * 12) + 0.72 * Math.sqrt(share));
+  if (share !== undefined) {
+    const counted = 0.28 * Math.min(1, share * 12) + 0.72 * Math.sqrt(share);
+    return born * Math.max(counted, 0.3 * early(idea, year));
+  }
   const { holds } = idea;
   const over = holds?.length && holds.every((h) => h.to !== undefined);
   const end = over ? Math.max(...holds.map((h) => h.to!)) : undefined;

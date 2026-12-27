@@ -61,6 +61,8 @@ export class MindLand {
   #height = 0;
   #hills: Hill[] = [];
   #posted = '';
+  /** Where the names on the posts stand on the page. */
+  #stood: [number, number, number, number][] = [];
   /** Where the words under the circle stand on the page. */
   #said: [number, number, number, number] | undefined;
   #came: Hold | undefined;
@@ -232,8 +234,8 @@ export class MindLand {
     this.#was = now;
     this.#paths(heights);
     this.#circle(heights);
-    this.#write(heights, step);
     this.#posts();
+    this.#write(heights, step);
     this.#tell();
   }
 
@@ -250,6 +252,7 @@ export class MindLand {
     // the corner at the top right belongs to whoever closes this world, and the words of the circle to the circle
     const taken: [number, number, number, number][] = [[this.#width - 160, 0, this.#width, 48]];
     if (this.#said) taken.push(this.#said);
+    taken.push(...this.#stood);
     const picked = this.#picked ? this.spots.get(this.#picked) : undefined;
     const rank = (n: Name) => {
       const { idea, r, depth } = n.spot;
@@ -269,7 +272,7 @@ export class MindLand {
       let want = high > 0.05 && far < 1.7 && far > 0.5 && (on || (depth ? size > 0.035 : size < 0.75));
       const box = [x - n.wide / 2 - 6, y - n.tall - 2, x + n.wide / 2 + 6, y + 6] as const;
       if (box[0] < 4 || box[2] > this.#width - 4 || box[1] < 4 || box[3] > this.#height - 60) want = false;
-      if (want && taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]))
+      if (want && !on && taken.some((t) => box[0] < t[2] && box[2] > t[0] && box[1] < t[3] && box[3] > t[1]))
         want = false;
       if (want) taken.push([...box]);
       const seen = clamp(n.seen + (want ? step : -step) * 5, 0, 1);
@@ -331,6 +334,7 @@ export class MindLand {
         }),
       );
     }
+    this.#stood = [];
     const lines: string[] = [];
     const near = spot ? clamp((spot.r / this.#eye.across - 0.1) * 12, 0, 1) : 0;
     this.#doors.style.opacity = String(near);
@@ -341,6 +345,7 @@ export class MindLand {
       const [x, y] = this.#on(spot!.x + Math.cos(a) * far, spot!.y + Math.sin(a) * far);
       const el = b as HTMLElement;
       el.style.transform = `translate(${x.toFixed(1)}px, ${(y - 40).toFixed(1)}px)`;
+      if (near) this.#stood.push([x, y - 40, x + el.offsetWidth, y - 18]);
       lines.push(
         `<path class="mind-post" style="opacity:${near}" d="M${x.toFixed(1)} ${y.toFixed(1)}v-38"/>`,
       );
@@ -402,6 +407,9 @@ export class MindLand {
       return `There is no record of it yet. The first is from ${yearWords(since)}.`;
     if (part !== undefined) {
       const n = part * 100;
+      const [there] = heldAt(idea, year);
+      if (!n && there)
+        return `No whole state is counted for it in ${yearWords(year)}, but it was known in ${there.place}.`;
       if (!n) return `None of the ${idea.of} had it in ${yearWords(year)}.`;
       return `${n < 1 ? 'Less than 1' : Math.round(n)}% of the ${idea.of} had it in ${yearWords(year)}.`;
     }
