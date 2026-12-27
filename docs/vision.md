@@ -157,9 +157,13 @@ The map of geometry and topology is the model: ideas joined by what they lean on
 
 ### The mini-map
 
-The mini-map stays in view on every page below home. It is one small chart at the bottom right, and it never gets larger. When the mind is open, it sits between the two worlds. Scale runs across it and complexity runs up, both clearly marked, with the field behind. The physical world is a mountain that rises from particles to brains, and the mind is the sky above it. A window at the summit lets you go in: from the physical world to the mind, on into mathematics, and back to the physical world.
+There is one mini-map, the same everywhere, and it never gets larger. In the simulation it sits at the bottom right. When the mind is open, it sits between the two worlds. On a page it sits at the top right and shows where that idea belongs. Scale runs across it and complexity runs up, both clearly marked, with the field behind. The physical world is a mountain that rises from particles to brains, and the mind is the sky above it. A window at the summit lets you go in: from the physical world to the mind, on into mathematics, and back to the physical world.
 
 It works one level above the main view. It holds types, such as bodies in space, and not every star or town. Pointing at a type opens a disc of its kinds. Everything is true to the date, so before the Earth formed there is no Earth in the disc. Choosing a kind takes the main view there, whether it belongs to the universe or the mind. The exact layout is still being explored.
+
+### One place, with one top bar
+
+The top bar runs over the simulation and the pages alike, with the main places, the search and the switch between light and dark. A lesson keeps the layout of the original site, from its title and what it builds on down to its numbered sections. Going from the universe to a lesson changes what is in the middle, and the bar and the mini-map stay with you. It should feel like one place.
 
 ### Committing to something
 

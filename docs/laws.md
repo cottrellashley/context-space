@@ -52,13 +52,16 @@ There are two boundaries, and they are different in kind.
 | P2 | Any subject can have a place, whether or not there is anything to see in the universe. | Add computer science. Its plates and lessons work before it has a single object in the universe. | Settled, C35 |
 | P3 | Choosing an asset can lead to the plates that explain it, and a plate can lead back to its assets. | Choose an electron and reach quantum mechanics. From there, find the electron again. | Settled |
 | P4 | Whole simulations and interactive objects can be put inside a page, in the same theme as everything else. | Put an asset from the universe into a lesson. It works there, and looks as if it was made for it. | Settled |
-| P5 | The website is far more intuitive than the first one. A person sees what is there, where they are and what to do next without being taught. | Give someone new three things to find, with no help. They find each one, and can say where they are at any moment. | Settled, question 48 |
+| P5 | The website is far more intuitive than the first one. A person sees what is there, where they are and what to do next without being taught. | Give someone new three things to find, with no help. They find each one, and can say where they are at any moment. | Settled, C45 |
+| P6 | One top bar runs over everything, the simulation and the pages alike. It holds the name, the main places, the search and the switch between light and dark. | Go from the simulation to a lesson and back. The bar does not move, change or load again. | Settled |
+| P7 | A lesson has the layout of the original site: where the idea belongs, its title and its point in a sentence or two, what it builds on and leads to, its place in the order of the subject, and then the numbered sections with a list of them at the side. | Put a new lesson beside an original one. A reader finds each of these in the same place. | Settled, C44 |
+| P8 | Going between the simulation and a page feels like staying in one place. | Film the change. The bar stays, the mini-map moves to its new corner, and the chosen thing is in view throughout. There is no blank screen. | Settled |
 
 ## The boundaries
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| B1 | The side separates the world from a website that has its own navigation. Choosing something can open its page there, and the world stays in view. | Choose something, and its page opens beside the world. Then move through the site without touching the world. | Settled, C31 |
+| B1 | The side separates the world from a website that has its own navigation, under the shared top bar (P6). Choosing something can open its page there, and the world stays in view. | Choose something, and its page opens beside the world. Then move through the site without touching the world. | Settled, C31 |
 | B2 | A side page can lead on to further pages, such as a plate, a lesson or a related concept. | Go three pages deep and come back. The universe is where it was left. | Settled |
 | B6 | The border to the world of the mind is inside the main view. It lies between the physical universe as a whole and the mind as a whole, and not between single things. | With both open, a person can point to the universe, the border and the mind. | Settled, C32 |
 | B7 | The border has one shape, in which the universe narrows like a cone to an eye and the mind lies beyond it. It is a way to picture how the two join. Nobody has to travel out to it or through it to reach either world. | Open the mind from close to the Earth. No zooming out is needed. | Exploring, C36 |
@@ -103,8 +106,8 @@ The universe should feel like Universe Simulator, with time and a mini-map added
 | N3 | Time shows the chosen thing's own history, from how it formed to what became of it. | Choose a kind of star and move through time. It forms, changes and ends as that kind does. | Settled, C27, C28 |
 | N9 | The mini-map is a chart with scale along the bottom and complexity up the side, clearly marked, with the field behind. | Someone new says, without help, which of two things is larger and which is more complex. | Settled, C2 |
 | N13 | It is only ever a mini-map. There is no larger version for now. | Try every way of opening it. It never fills the screen. | Settled, C41 |
-| N14 | It sits at the bottom right. When the mind is open, it sits between the physical view and the mind. | Open and close the mind. The mini-map moves between the two places, and is never lost or covered. | Settled, C38 |
-| N15 | The physical world is a mountain on the chart. It rises from fields and particles, through matter, molecules and life, to brains. The mind is the sky above its summit, and culture ties the two together. | Someone new points to where matter, life and the mind are. | Exploring |
+| N14 | There is one mini-map, the same everywhere. In the simulation it sits at the bottom right. When the mind is open, it sits between the physical view and the mind. On a page it sits at the top right and shows where that idea belongs. | Go through all three. It is the same map each time, with the same place marked, and is never lost or covered. | Settled, C38, C44 |
+| N15 | The physical world is a mountain on the chart. It rises from fields and particles, through matter, molecules and life, to brains. The mind is the sky above its summit, and culture ties the two together. Before there were minds, the sky is only dotted. | Someone new points to where matter, life and the mind are. | Exploring |
 | N16 | A person can go in. A window at the summit leads from the physical world into the mind's own chart, on into mathematics, and from there back to the physical world. | Go in three times. Each step is one smooth movement, and the third brings you back to where you began. | Exploring, C41 |
 | N10 | The mini-map holds types, one level more general than the main view. Fine detail belongs to the main view only. | Count what is on the chart. It can be taken in at a glance, and no single person, town or battle is on it. | Settled |
 | N4 | Pointing at a type opens a disc of its kinds around it. Pointing at bodies in space shows the Earth, a supergiant, a black hole and others. | Point at each type. Its kinds appear around it, and each can be chosen. | Settled, C39 |
@@ -358,6 +361,8 @@ Each of these needs a decision or a working model before the rebuild.
 | C41 | The mini-map is never larger (N13). But the drawings it follows are full-size, with names, scales and charts inside charts. | Always show the shapes, the two directions and where the person is. Bring in a name when it is pointed at. Going in fills the mini-map's own frame and not the screen. |
 | C42 | Mathematics is inside the mind (M1). But a rule has no date (M16), and it held before there was anyone to think of it. | Showing it there says that the mind is where people meet mathematics. It does not say that people made it (M8). The circle and its line show the other half: the world follows those rules anyway. |
 | C43 | Only one part of mathematics is joined to the physical world (M18). But pi belongs to pure mathematics, and it is in many of the rules of physics. | Let pi stand outside the circle, with ordinary links to the rules inside that use it. It then reaches the world through them, and shows why people wonder that mathematics works at all. |
+| C44 | There is one mini-map everywhere (N14). But a lesson used to show a second map as well, of the ideas inside its own subject, and that is what tells a reader what comes before and after. A phone also has little room at the top right. | Keep the one mini-map at the top right. Leave the map of the subject with the list of sections, as a part of the page and not another mini-map. On a phone, show the mini-map small beside the title and let it scroll away. |
+| C45 | Lessons return to the original layout (P7). But the website is to be imagined again, and be far more intuitive (P5). | Bring the lesson page back as it was, because it is the part that works. Put the new design into what surrounds it: the first page, finding a subject, and moving between pages and the simulation. |
 
 ## Open questions
 
@@ -398,7 +403,7 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 33. **Which sense is crossed next?** A plucked string through the ear would test whether each sense leads somewhere different (M3).
 46. **How do the universe and the mind share the screen?** They could be side by side, one above the other, or one large with the other small. It has to work for a phone too (C38).
 47. **Does the cone with the eye stay?** It could be the shape of the border between the two worlds, a sign for it, or go altogether.
-48. **What does the re-imagined website look like?** What a person sees first, and how plates and lessons are found, both need drawing before anything is built.
+48. **What does the website look like around the lessons?** The lesson page returns to its original layout (P7). What a person sees first, how subjects are found, and what the top bar offers now that the universe is there still need drawing.
 
 ### About the records
 
@@ -485,3 +490,4 @@ Four conflicts were settled. Time follows what is in view (T6), which answers C3
 | 27 December 2026 | Corrected the mini-map and the mind after a reaction to the models. The mini-map is a pile of slides holding types, each with a disc of kinds that is true to the date (N4, N9 to N12). The universe and the mind can be open together with no limits on either, joined by the concept in view (B8, B10, B11). The shape in B7 went back to being explored. B9 is dropped, O2 is folded in and C29 is settled. Added P5, C37 to C40 and questions 47 and 48 |
 | 27 December 2026 | Mathematics became a third world. The owner chose one thing with three sides from the options in [three-worlds.md](three-worlds.md) (M1, M14 to M17). Added the generated world and the zoom to the Planck length (O17, O18), and rewrote C6 and C13 |
 | 27 December 2026 | Corrected both again. The mini-map is one small chart at the bottom right, or between the two worlds, after two of the owner's earlier drawings (N9, N13 to N16). Mathematics is a map inside the mind, with mathematical physics circled and joined to the physical world (M1, M18). Rewrote C2, C6 and C13, and added C41 to C43 |
+| 27 December 2026 | Brought back the top bar and the original lesson pages, with the one mini-map at the top right of a page (P6 to P8, N14). Added C44 and C45 |
