@@ -9,16 +9,19 @@ import {
   type Event,
   fromGlobe,
   holds,
+  isMet,
   isThere,
-  lonLatOf,
+  later,
   metres,
+  moment,
   onGlobe,
   parentOf,
   type Region,
   reader,
+  SECONDS,
+  shareOf,
   upAt,
   upIn,
-  type Vec3,
   valueAt,
 } from '../src/index.ts';
 
@@ -111,12 +114,13 @@ describe('a region', () => {
     over: '300 years',
   };
   const b = boundsOf(colosseum, EARTH);
-  const at = (across: number, when: number, lon = 12.4922): Event => ({
+  const at = (across: number, year: number, lon = 12.4922): Event => ({
     in: 'earth',
     at: [lon, 41.8902, 0],
     across,
-    when,
+    when: moment(year),
   });
+  const passing = (year: number, pace = 0, shutter = pace / 60) => ({ when: moment(year), pace, shutter });
 
   it('holds the events inside it and no others', () => {
     expect(holds(b, at(1000, 100), EARTH)).toBe(true);
@@ -126,9 +130,40 @@ describe('a region', () => {
     expect(holds(b, { ...at(1000, 100), in: 'mars' }, EARTH)).toBe(false);
   });
 
-  it('does not show while time runs past it', () => {
-    expect(isThere(b, 100, 1000, 20)).toBe(true);
-    expect(isThere(b, 100, 1000, 5000)).toBe(false);
+  it('is not shown by itself while time runs past it', () => {
+    expect(isThere(b, passing(100, 20), 1000)).toBe(true);
+    expect(isThere(b, passing(100, 5000), 1000)).toBe(false);
+  });
+
+  it('is met on every pass, however short it is', () => {
+    // half a year, while a hundred years go by in a second, sixty pictures a second
+    const [from, to] = [moment(1900), moment(1900.5)];
+    const shutter = 100 / 60;
+    for (let k = 0; k < 500; k++) {
+      let all = 0;
+      let met = false;
+      const first = later(moment(1890), (k / 500) * shutter);
+      for (let i = 0; i < 14; i++) {
+        const now = { when: later(first, i * shutter), shutter };
+        all += shareOf(from, to, now) * shutter;
+        met ||= isMet(from, to, now);
+      }
+      expect(met).toBe(true);
+      // and all the pictures together show it for as long as it was there
+      expect(all).toBeCloseTo((182.5 * 86_400) / SECONDS, 9);
+    }
+  });
+
+  it('is there or not while time is held still', () => {
+    const [from, to] = [moment(1900), moment(1901)];
+    const held = (year: number) => ({ when: moment(year), shutter: 0 });
+    expect(shareOf(from, to, held(1900))).toBe(1);
+    expect(shareOf(from, to, held(1901))).toBe(0);
+    expect(isMet(from, to, held(1899.999))).toBe(false);
+    // what is over in no time is met on its date, and by one picture of those that go past it
+    expect(isMet(from, from, held(1900))).toBe(true);
+    expect(isMet(from, from, { when: later(from, 0.5), shutter: 1 })).toBe(true);
+    expect(isMet(from, from, { when: later(from, -0.5), shutter: 1 })).toBe(false);
   });
 
   it('says what is wrong in plain words', () => {
@@ -137,22 +172,36 @@ describe('a region', () => {
     );
     expect(() => boundsOf({ ...colosseum, time: ['1900', '1800'] }, EARTH)).toThrow(/forwards/);
     expect(() => boundsOf({ ...colosseum, scale: ['near', 'far'] }, EARTH)).toThrow(/not a length/);
+    expect(() => boundsOf({ ...colosseum, surely: ['AD 70', null] }, EARTH)).toThrow(/for certain/);
   });
 
-  it('follows a path between its dates', () => {
-    const way = {
-      along: [
-        ['1757-06-20', [-74, 40.5]],
-        ['1757-07-17', [-5.1, 50.1]],
-      ] as const,
-    };
-    const start = alongPath(way, EARTH, 1757);
+  const way = {
+    along: [
+      ['1757-06-20', [-74, 40.5]],
+      ['1757-07-17', [-5.1, 50.1]],
+    ] as const,
+  };
+
+  it('follows a path between its dates, over the ground', () => {
+    const start = alongPath(way, EARTH, moment(1757));
     expect(start.known).toBe(true);
-    const mid = alongPath(way, EARTH, 1757.5);
+    const mid = alongPath(way, EARTH, moment(1757.5));
     expect(mid.known).toBe(false);
-    const [lon] = lonLatOf(mid.at as Vec3);
+    const [lon, lat, high] = fromGlobe(mid.at, EARTH.radii);
     expect(lon).toBeGreaterThan(-74);
     expect(lon).toBeLessThan(-5);
+    // the shortest way across the Atlantic goes farther north than either end
+    expect(lat).toBeGreaterThan(50.1);
+    expect(high).toBeCloseTo(0, 4);
+  });
+
+  it('holds all of a path', () => {
+    const all = boundsOf({ in: 'earth', place: way, scale: ['1 km', '1e7 m'], time: [1757, 1757] }, EARTH);
+    for (let k = 0; k <= 200; k++) {
+      const { at: p } = alongPath(way, EARTH, later(moment('1757-06-20'), (k / 200) * 0.0739));
+      const far = Math.hypot(p[0] - all.middle[0], p[1] - all.middle[1], p[2] - all.middle[2]);
+      expect(far).toBeLessThanOrEqual(all.radius);
+    }
   });
 });
 
@@ -174,14 +223,25 @@ describe('lengths and tracks', () => {
       ] as const,
     };
     const f = reader(t);
-    expect(f(2000 - 4568e6)).toBe(1);
-    expect(f(2000 - 4560e6)).toBeCloseTo(5, 9);
-    expect(f(-1e11)).toBe(1);
-    expect(f(5000)).toBe(2);
+    expect(f(moment('4568 Ma'))).toBe(1);
+    expect(f(moment('4560 Ma'))).toBeCloseTo(5, 9);
+    expect(f(moment('Bang + 1 s'))).toBe(1);
+    expect(f(moment(5000))).toBe(2);
     for (let y = -4.6e9; y < 1e8; y += 1e7) {
-      expect(f(y)).toBeGreaterThanOrEqual(1);
-      expect(f(y)).toBeLessThanOrEqual(5);
+      expect(f(moment(y))).toBeGreaterThanOrEqual(1);
+      expect(f(moment(y))).toBeLessThanOrEqual(5);
     }
+  });
+
+  it('goes evenly from second to second long ago', () => {
+    const f = reader({
+      keys: [
+        [{ day: moment('3900 Ma').day, second: 0 }, 0],
+        [{ day: moment('3900 Ma').day, second: 60 }, 60],
+      ],
+      between: 'straight',
+    });
+    for (let s = 0; s <= 60; s += 0.1) expect(f({ day: moment('3900 Ma').day, second: s })).toBeCloseTo(s, 9);
   });
 
   it('counts the first moments in powers of ten', () => {
@@ -193,7 +253,7 @@ describe('lengths and tracks', () => {
       between: 'ratio' as const,
       powers: true,
     };
-    expect(valueAt(heat, { bang: 1e-3 / 31_556_952 }) / 10 ** 11.5).toBeCloseTo(1, 3);
+    expect(valueAt(heat, moment('Bang + 1e-3 s')) / 10 ** 11.5).toBeCloseTo(1, 3);
   });
 
   it('refuses keys that are out of order', () => {

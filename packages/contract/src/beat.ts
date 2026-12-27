@@ -1,23 +1,21 @@
 /**
- * Movement that a person can watch, whatever the pace.
+ * Time for what moves all the time and has no angle of its own that anybody knows: waves, flames, swirling gas.
  *
- * Waves take seconds and the planets take years. When a thousand years go by in a second, both are far too quick to
- * see. So what is shown is slowed: one beat, or one round, then stands for 2, 4, 8 or more of the real ones. How many
- * is worked out from the date and the pace alone. So the same date at the same pace always looks the same, going back
- * shows it all backwards, and holding time still holds everything.
+ * Waves take seconds. When a thousand years go by in a second they are far too quick to see. So one beat then stands for
+ * 2, 4, 8 or more of the real ones. How many is worked out from the date and the pace alone, so the same date at the
+ * same pace always looks the same, going back shows it all backwards, and holding time still holds everything.
+ *
+ * It is only for texture. Whatever has a true place on a date is shown there, at any pace: see `swept`.
  */
-import type { Now } from './event.ts';
-import { BANG, DAYS, daysOf, type Moment, SECONDS } from './moment.ts';
+import { DAY, type Moment, SECONDS } from './moment.ts';
 
 /** After so many beats they start again, because a graphics chip cannot tell seconds apart in larger numbers. */
 export const BEATS = 4096;
 
-/** A round is shown no quicker than about this many seconds, unless something else is asked for. */
-const WATCHABLE = 8;
-
-/** One showing, and the next slower one that it blends into. The angle leaps from one to the other, so blend pictures and not angles. */
+/** One showing, and the next slower one that it blends into. The two are far apart, so blend what they show and not the beats. */
 export interface Beating {
   readonly beat: number;
+  /** How many seconds of the date one beat stands for. */
   readonly stands: number;
   readonly next: number;
   /** How much of the next one to show, 0 to 1. Mostly 0. */
@@ -25,61 +23,35 @@ export interface Beating {
 }
 
 /**
- * The beat of a date. `fine` is how many seconds to add to it, because a decimal year from long ago cannot tell seconds
- * apart. The engine works this out for every picture and blends the two, so a form reads `now.beat` and is done.
+ * The beat of a date. `tempo` is how many seconds of the date one beat stands for while time is held still, or runs
+ * slower than that: 1 for waves, a year for a disc of gas. It belongs to the thing. So a held picture never depends on
+ * how fast time ran before. The engine works this out for every picture and blends the two showings.
  */
-export const beatOf = (when: Moment, pace: number, fine = 0): Beating => {
-  const { step, mix } = slowed(Math.abs(pace) * SECONDS);
+export const beatOf = (when: Moment, pace: number, tempo = 1): Beating => {
+  const { step, mix } = slowed((Math.abs(pace) * SECONDS) / tempo);
   const at = (k: number): number => {
-    const stands = 2 ** k;
+    const stands = tempo * 2 ** k;
     const all = BEATS * stands;
-    // each part is put inside the round first, so that nothing is lost by adding small to large
-    const [whole, rest] =
-      typeof when === 'number' ? [daysOf(when) * 86_400, 0] : [daysOf(BANG) * 86_400, when.bang * SECONDS];
-    return within(within(whole, all) + within(rest, all) + within(fine, all), all) / stands;
+    // the days are put inside the round first, so that nothing is lost by adding small to large
+    return within(within(when.day * DAY, all) + when.second, all) / stands;
   };
-  return { beat: at(step), stands: 2 ** step, next: at(step + 1), mix };
-};
-
-export interface Turning {
-  /** How far round it is, 0 to 1. */
-  readonly round: number;
-  /** How many real rounds one round on the screen stands for. 1 is the thing itself. */
-  readonly stands: number;
-  /** How far round the next slower showing is, and how much of that one to show, 0 to 1. Mostly 0. */
-  readonly next: number;
-  readonly mix: number;
-}
-
-/**
- * How far round something is that turns once in `period` years, counted from noon on 1 January 2000. While a round
- * takes long enough to be seen, this is the true angle. Things that belong together, such as the planets of one star,
- * have to be slowed together, or the slow ones would seem as quick as the quick ones: give the period of the quickest
- * as `with`.
- */
-export const turning = (now: Pick<Now, 'when' | 'pace'>, period: number, quickest = period): Turning => {
-  const { step, mix } = slowed((Math.abs(now.pace) / Math.abs(quickest)) * WATCHABLE, 0);
-  const at = (k: number): number => {
-    const days = period * DAYS * 2 ** k;
-    const [whole, rest] =
-      typeof now.when === 'number' ? [daysOf(now.when), 0] : [daysOf(BANG), now.when.bang * DAYS];
-    return within(within(whole, Math.abs(days)) / days + within(rest, Math.abs(days)) / days, 1);
-  };
-  return { round: at(step), stands: 2 ** step, next: at(step + 1), mix };
+  return { beat: at(step), stands: tempo * 2 ** step, next: at(step + 1), mix };
 };
 
 /** By how many doublings to slow what is so many times too quick, and how far the next one has come in. */
-const slowed = (times: number, least = -1000): { step: number; mix: number } => {
-  const x = times > 0 ? Math.log2(times) + 0.5 : least === 0 ? 0 : 0.5;
+const slowed = (times: number): { step: number; mix: number } => {
+  const x = times > 0 ? Math.log2(times) + 0.5 : 0;
+  if (!(x > 0)) return { step: 0, mix: 0 };
   const step = Math.floor(x);
-  if (step < least) return { step: least, mix: 0 };
   // late and soon over, so that nearly always one of them is seen by itself
   const t = Math.max(0, (x - step - 0.75) * 4);
   return { step, mix: t * t * (3 - 2 * t) };
 };
 
-/** What is left of a number after whole rounds, never less than 0. */
-const within = (x: number, round: number): number => {
+/** What is left of a number after whole rounds, from 0 up to one round. */
+export const within = (x: number, round: number): number => {
   const rest = x % round;
-  return rest < 0 ? rest + round : rest;
+  if (rest >= 0) return rest + 0;
+  // a hair less than nothing can round up to a whole round
+  return rest + round < round ? rest + round : 0;
 };

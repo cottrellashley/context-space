@@ -2,7 +2,7 @@
  * Numbers that change through time. A track is one number, or keys: moments and the value at each. It is the plainest
  * way to say how a thing changes, and needs no code.
  */
-import { type Moment, type MomentText, moment, sinceBang, yearOf } from './moment.ts';
+import { BANG, between, type Moment, type MomentText, moment, order } from './moment.ts';
 
 export type Track = number | Keys;
 
@@ -20,35 +20,40 @@ export interface Keys {
 
 export type Reader = (m: Moment) => number;
 
+/** Time since the Bang in powers of ten. */
+const power = (m: Moment): number => Math.log10(Math.max(1e-60, between(BANG, m)));
+
 /** Makes a track ready to be asked. Asking is quick, and it can be asked for any moment in any order. */
 export const reader = (track: Track): Reader => {
   if (typeof track === 'number') return () => track;
   const way = track.between ?? 'smooth';
-  const clock = track.powers ? (m: Moment) => Math.log10(Math.max(1e-60, sinceBang(m))) : yearOf;
-  const xs = track.keys.map(([m]) => clock(moment(m)));
+  const at = track.keys.map(([m]) => moment(m));
   const ys = track.keys.map(([, v]) => (way === 'ratio' ? Math.log(v) : v));
-  const n = xs.length;
+  const n = at.length;
   if (!n) throw new Error('A track needs at least one key.');
-  for (let i = 1; i < n; i++) {
-    if (!(xs[i]! > xs[i - 1]!))
-      throw new Error(`The keys of a track have to be in order of time: key ${i + 1}.`);
-  }
-  const slopes = way === 'smooth' ? gentle(xs, ys) : [];
+  // time is always counted from the key before, so it is as exact long ago as it is today
+  const from = track.powers
+    ? (a: Moment, b: Moment) => power(b) - power(a)
+    : (a: Moment, b: Moment) => between(a, b);
+  const wide = Array.from({ length: n - 1 }, (_, i) => from(at[i]!, at[i + 1]!));
+  const late = wide.findIndex((w) => !(w > 0));
+  if (late >= 0) throw new Error(`The keys of a track have to be in order of time: key ${late + 2}.`);
+  const slopes = way === 'smooth' ? gentle(wide, ys) : [];
+  const out = way === 'ratio' ? Math.exp : (y: number) => y;
   return (m) => {
-    const x = clock(m);
-    if (x <= xs[0]!) return out(ys[0]!);
-    if (x >= xs[n - 1]!) return out(ys[n - 1]!);
+    if (order(m, at[0]!) <= 0) return out(ys[0]!);
+    if (order(m, at[n - 1]!) >= 0) return out(ys[n - 1]!);
     let lo = 0;
     let hi = n - 1;
     while (hi - lo > 1) {
       const mid = (lo + hi) >> 1;
-      if (xs[mid]! <= x) lo = mid;
+      if (order(at[mid]!, m) <= 0) lo = mid;
       else hi = mid;
     }
     const [y0, y1] = [ys[lo]!, ys[hi]!];
-    if (way === 'step') return out(y0);
-    const h = xs[hi]! - xs[lo]!;
-    const t = (x - xs[lo]!) / h;
+    if (way === 'step') return y0;
+    const h = wide[lo]!;
+    const t = from(at[lo]!, m) / h;
     if (way !== 'smooth') return out(y0 + (y1 - y0) * t);
     const [u, tt] = [1 - t, t * t];
     return (
@@ -58,22 +63,17 @@ export const reader = (track: Track): Reader => {
       tt * u * h * slopes[hi]!
     );
   };
-
-  function out(y: number): number {
-    return way === 'ratio' ? Math.exp(y) : y;
-  }
 };
 
 /** Slopes at the keys that keep the curve between them (Fritsch and Carlson, 1980). */
-const gentle = (xs: readonly number[], ys: readonly number[]): number[] => {
-  const n = xs.length;
-  const d = Array.from({ length: n - 1 }, (_, i) => (ys[i + 1]! - ys[i]!) / (xs[i + 1]! - xs[i]!));
-  return xs.map((_, i) => {
+const gentle = (wide: readonly number[], ys: readonly number[]): number[] => {
+  const d = wide.map((w, i) => (ys[i + 1]! - ys[i]!) / w);
+  return ys.map((_, i) => {
     // level at both ends, because beyond them the value stays
-    if (i === 0 || i === n - 1) return 0;
+    if (i === 0 || i === ys.length - 1) return 0;
     const [a, b] = [d[i - 1]!, d[i]!];
     if (a * b <= 0) return 0;
-    const [ha, hb] = [xs[i]! - xs[i - 1]!, xs[i + 1]! - xs[i]!];
+    const [ha, hb] = [wide[i - 1]!, wide[i]!];
     const [w1, w2] = [2 * hb + ha, hb + 2 * ha];
     return (w1 + w2) / (w1 / a + w2 / b);
   });

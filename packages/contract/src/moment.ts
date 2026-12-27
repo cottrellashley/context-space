@@ -1,61 +1,80 @@
 /**
  * When.
  *
- * A moment is a decimal year. 1754.52 lies in July 1754, 0 is the start of 1 BC, and -43 the start of 44 BC. As a
- * 64-bit number it tells a thousandth of a second apart today, and half a minute at the birth of the Earth.
+ * A moment is a day and the seconds into it. Days are whole, and counted from 1 January 2000 in the calendar of today,
+ * carried back without end. So a tenth of a second counts as much at the birth of the Earth as it does now, and what
+ * was written as the same date is the same moment to the last digit.
  *
- * Seen from today the first moments all look the same: 10^-36 seconds after the Bang and three minutes after it are
- * the same decimal year. So a moment can also be told from the other end, in years after the Bang.
+ * The Bang is the start of its day. So the first moments are simply that many seconds, and can be told apart however
+ * close to it they are.
+ *
+ * A single number cannot do this. A decimal year steps 15 seconds at 3.9 billion years ago, so an hour there would
+ * go by in jumps.
  */
-export type Moment = number | { readonly bang: number };
+export interface Moment {
+  /** Whole days since the start of 1 January 2000, and less than 0 before it. Infinite for an end that is open. */
+  readonly day: number;
+  /** Seconds into that day, from 0 up to 86,400. */
+  readonly second: number;
+}
 
-/** What a person may write in a file: a year, `{ bang: years }`, or words such as "4568 Ma" or "1754-07-10". */
-export type MomentText = Moment | string;
+/**
+ * What a person may write in a file: a year (1754), words such as "4568 Ma" or "1754-07-10", or years after the Bang.
+ * A year with a fraction, such as 1754.5, is a point in it.
+ */
+export type MomentText = number | string | Moment | { readonly bang: number };
 
-/** The Bang as a decimal year. The age of the universe is 13.787 billion years (Planck 2018, arXiv 1807.06209). */
-export const BANG = 2000 - 13_787_000_000;
-
-/** Days in a year of the calendar we use, over its whole round of 400 years. */
+/** Seconds in a day. */
+export const DAY = 86_400;
+/** Days in a year of our calendar, over its whole round of 400 years. A stretch of time in years is told in these. */
 export const DAYS = 365.2425;
-export const SECONDS = DAYS * 86_400;
+/** Seconds in such a year. */
+export const SECONDS = DAYS * DAY;
 
-const fromBang = (m: Moment): m is { readonly bang: number } => typeof m !== 'number';
-
-/** The decimal year of a moment. Near the Bang it says no more than that. */
-export const yearOf = (m: Moment): number => (fromBang(m) ? BANG + m.bang : m);
-
-/** Years since the Bang. Near today it is good to half a minute. */
-export const sinceBang = (m: Moment): number => (fromBang(m) ? m.bang : m - BANG);
-
-/** How many years b comes after a, on whichever end of the line tells it best. */
-export const between = (a: Moment, b: Moment): number =>
-  fromBang(a) || fromBang(b) ? sinceBang(b) - sinceBang(a) : b - a;
-
-/** A moment so many years later. It keeps to its end of the line until the other one tells it better. */
-export const later = (m: Moment, years: number): Moment => {
-  if (!fromBang(m)) return m + years;
-  const bang = m.bang + years;
-  return bang > HANDOVER ? BANG + bang : { bang };
+/** A moment from any number of days and seconds, whole or not. */
+export const momentAt = (day: number, second = 0): Moment => {
+  if (!Number.isFinite(day)) return { day, second: 0 };
+  const whole = Math.floor(day);
+  const all = second + (day - whole) * DAY;
+  const over = Math.floor(all / DAY);
+  const rest = all - over * DAY;
+  // a hair before midnight can round up to midnight
+  return rest >= DAY ? { day: whole + over + 1, second: 0 } : { day: whole + over + 0, second: rest + 0 };
 };
 
-/** The same moment, told from the end of the line that tells it best. */
-export const told = (m: Moment): Moment => {
-  const bang = sinceBang(m);
-  return bang > HANDOVER ? yearOf(m) : { bang: Math.max(0, bang) };
-};
-
-/** Up to a million years after the Bang, a moment is told from there. */
-const HANDOVER = 1e6;
+// ----------------------------------------------------------------------------------------------------- the calendar
 
 const leap = (y: number): boolean => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
+const daysIn = (y: number): number => (leap(y) ? 366 : 365);
 const BEFORE = [0, 31, 59, 90, 120, 151, 181, 212, 243, 273, 304, 334] as const;
 const dayOfYear = (y: number, month: number, day: number): number =>
   BEFORE[month - 1]! + (leap(y) && month > 2 ? 1 : 0) + day - 1;
-const daysIn = (y: number): number => (leap(y) ? 366 : 365);
+const daysInMonth = (y: number, month: number): number =>
+  month === 12 ? 31 : dayOfYear(y, month + 1, 1) - dayOfYear(y, month, 1);
 
-/** The decimal year of a date. Dates follow today's calendar, carried back. Year 0 is 1 BC. */
-export const yearFrom = (year: number, month = 1, day = 1, hours = 0): number =>
-  year + (dayOfYear(year, month, day) + hours / 24) / daysIn(year);
+/** The day on which a year begins. It is a whole number at any age. */
+const newYear = (y: number): number => {
+  const p = y - 1;
+  return 365 * p + Math.floor(p / 4) - Math.floor(p / 100) + Math.floor(p / 400) - 730_119;
+};
+/** The year that a day lies in. */
+const yearWith = (day: number): number => {
+  let y = 2000 + Math.floor(day / DAYS);
+  while (newYear(y) > day) y--;
+  while (newYear(y + 1) <= day) y++;
+  return y;
+};
+
+/** The moment of a date in the calendar of today, carried back. Year 0 is 1 BC. */
+export const onDate = (year: number, month = 1, day = 1, hours = 0): Moment =>
+  momentAt(newYear(year) + dayOfYear(year, month, day), hours * 3600);
+
+/** The day of a date in the calendar of Julius Caesar, which sources use before 1582, and in some countries until 1923. */
+const julianDay = (year: number, month: number, day: number): number => {
+  const late = month < 3 ? 1 : 0;
+  const [y, m] = [year + 4800 - late, month + 12 * late - 3];
+  return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32_083 - 2_451_545;
+};
 
 export interface CalendarDate {
   readonly year: number;
@@ -64,28 +83,67 @@ export interface CalendarDate {
   readonly hours: number;
 }
 
-/** The date of a decimal year. */
-export const dateOf = (year: number): CalendarDate => {
-  const y = Math.floor(year);
-  // a hundredth of a second, so that a date that was put in comes out again
-  const days = (year - y) * daysIn(y) + 1e-7;
-  const whole = Math.min(daysIn(y) - 1, Math.floor(days));
+/** The date of a moment, in the calendar of today. */
+export const dateOf = (m: Moment): CalendarDate => {
+  const year = yearWith(m.day);
+  const whole = m.day - newYear(year);
   let month = 12;
-  while (month > 1 && dayOfYear(y, month, 1) > whole) month--;
-  return { year: y, month, day: whole - dayOfYear(y, month, 1) + 1, hours: Math.max(0, (days - whole) * 24) };
+  while (month > 1 && dayOfYear(year, month, 1) > whole) month--;
+  return { year, month, day: whole - dayOfYear(year, month, 1) + 1, hours: m.second / 3600 };
 };
 
-/**
- * Days since noon on 1 January 2000, evenly counted. Everything that turns or goes round is worked out from this,
- * because the years of a calendar are not all of the same length.
- */
-export const daysOf = (year: number): number => {
-  if (Math.abs(year) > 1e5) return (year - 2000) * DAYS;
-  const y = Math.floor(year);
-  const p = y - 1;
-  const before = 365 * p + Math.floor(p / 4) - Math.floor(p / 100) + Math.floor(p / 400);
-  return before + (year - y) * daysIn(y) - 730_119.5;
+/** The decimal year of a moment, to show and to sort by. Long ago it cannot tell the hours apart, so never go on from it. */
+export const yearOf = (m: Moment): number => {
+  if (!Number.isFinite(m.day)) return m.day;
+  const y = yearWith(m.day);
+  return y + (m.day - newYear(y) + m.second / DAY) / daysIn(y);
 };
+
+const inYear = (year: number): Moment => {
+  if (!Number.isFinite(year)) return { day: year, second: 0 };
+  const y = Math.floor(year);
+  // to a thousandth of a second, so that a date that was made into a year comes back as it was
+  return momentAt(newYear(y), Math.round((year - y) * daysIn(y) * DAY * 1000) / 1000);
+};
+
+// ------------------------------------------------------------------------------------------------- going from one to another
+
+/** The Bang. The age of the universe is 13.787 billion years (Planck 2018, arXiv 1807.06209). */
+export const BANG: Moment = onDate(2000 - 13_787_000_000);
+/** The end of what is not over. */
+export const OPEN: Moment = { day: Number.POSITIVE_INFINITY, second: 0 };
+
+/** Less than 0 when a is before b, 0 when they are the same, and more than 0 when it is after. For sorting as well. */
+export const order = (a: Moment, b: Moment): number =>
+  a.day === b.day ? a.second - b.second : a.day < b.day ? -1 : 1;
+
+/** How many seconds b comes after a. */
+export const secondsBetween = (a: Moment, b: Moment): number =>
+  a.day === b.day ? b.second - a.second : (b.day - a.day) * DAY + (b.second - a.second);
+
+/** How many years b comes after a. */
+export const between = (a: Moment, b: Moment): number => secondsBetween(a, b) / SECONDS;
+
+/** A moment so many seconds later. */
+export const secondsLater = (m: Moment, seconds: number): Moment => {
+  const whole = Math.trunc(seconds / DAY);
+  return momentAt(m.day + whole, m.second + (seconds - whole * DAY));
+};
+
+/** A moment so many years later. */
+export const later = (m: Moment, years: number): Moment => {
+  const days = years * DAYS;
+  const whole = Math.trunc(days);
+  return momentAt(m.day + whole, m.second + (days - whole) * DAY);
+};
+
+/** Years since the Bang. */
+export const sinceBang = (m: Moment): number => between(BANG, m);
+
+/** Days since noon on 1 January 2000, evenly counted, as astronomers do. */
+export const daysOf = (m: Moment): number => m.day - 0.5 + m.second / DAY;
+
+// ------------------------------------------------------------------------------------------------------ what people write
 
 const AGO: Record<string, number> = { ka: 1e3, kyr: 1e3, ma: 1e6, myr: 1e6, ga: 1e9, gyr: 1e9 };
 const STRETCH: Record<string, number> = {
@@ -121,44 +179,47 @@ export const years = (text: number | string): number => {
   return Number(m[1]!.replaceAll(',', '')) * size;
 };
 
+const number = (text: string): number => Number(text.replaceAll(',', ''));
+const point = (at: Moment): readonly [Moment, Moment] => [at, at];
+const wholeYear = (y: number): readonly [Moment, Moment] => [onDate(y), onDate(y + 1)];
+
+const DATE =
+  /^(-?\d{1,6})-(\d{2})(?:-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}(?:\.\d+)?))?)?)?(\s*\(?julian\)?)?$/i;
+
 /**
- * What a person wrote, as the stretch it stands for. "1754" is a whole year, "1754-07" a month and "1754-07-10" a day.
+ * What a person wrote, as the stretch it stands for. 1754 is a whole year, "1754-07" a month and "1754-07-10" a day.
  * Anything told as so long ago is a point.
+ *
+ * Dates are taken as those of today's calendar, carried back. A source from before 1582 mostly has the older one, so
+ * write "-0043-03-15 Julian" for the Ides of March.
  */
 export const stretchOf = (text: MomentText): readonly [Moment, Moment] => {
-  if (typeof text !== 'string') return [text, text];
+  if (typeof text === 'number') return Number.isInteger(text) ? wholeYear(text) : point(inYear(text));
+  if (typeof text !== 'string') return point('bang' in text ? later(BANG, text.bang) : text);
   const t = text.trim();
-  if (/^the bang$|^bang$/i.test(t)) return [{ bang: 0 }, { bang: 0 }];
+  if (/^the bang$|^bang$/i.test(t)) return point(BANG);
   let m = /^bang\s*\+\s*(.+)$/i.exec(t);
-  if (m) {
-    const at = told({ bang: years(m[1]!) });
-    return [at, at];
-  }
+  if (m) return point(later(BANG, years(m[1]!)));
   m = /^([\d.,]+(?:e[+-]?\d+)?)\s*(ka|ma|ga)$/i.exec(t);
-  if (m) {
-    const at = told(2000 - Number(m[1]!.replaceAll(',', '')) * AGO[m[2]!.toLowerCase()]!);
-    return [at, at];
-  }
+  // to a whole year, because nobody who counts in thousands means more than that
+  if (m) return point(onDate(Math.round(2000 - number(m[1]!) * AGO[m[2]!.toLowerCase()]!)));
   m = /^([\d,]+)\s*(?:bc|bce)$/i.exec(t);
-  if (m) {
-    const y = 1 - Number(m[1]!.replaceAll(',', ''));
-    return [y, y + 1];
-  }
+  if (m) return wholeYear(1 - number(m[1]!));
   m = /^(?:ad\s*)?(-?\d{1,6})(?:\s*(?:ad|ce))?$/i.exec(t);
-  if (m) {
-    const y = Number(m[1]);
-    return [y, y + 1];
-  }
-  m = /^(-?\d{1,6})-(\d{2})(?:-(\d{2})(?:[T ](\d{2}):(\d{2}))?)?$/.exec(t);
+  if (m) return wholeYear(Number(m[1]));
+  m = DATE.exec(t);
   if (!m) return bad(text);
   const [y, month, day] = [Number(m[1]), Number(m[2]), m[3] ? Number(m[3]) : 0];
-  if (month < 1 || month > 12 || day > 31) return bad(text);
-  if (m[4]) {
-    const at = yearFrom(y, month, day, Number(m[4]) + Number(m[5]) / 60);
-    return [at, at];
-  }
-  if (day) return [yearFrom(y, month, day), yearFrom(y, month, day, 24)];
-  return [yearFrom(y, month), month === 12 ? y + 1 : yearFrom(y, month + 1)];
+  if (month < 1 || month > 12) return bad(text);
+  if (m[7]) {
+    // the old calendar has a 29 February every four years
+    const last = month === 2 ? (y % 4 === 0 ? 29 : 28) : daysInMonth(y, month);
+    if (!day || day > last) return bad(text);
+  } else if (day > daysInMonth(y, month)) return bad(text);
+  if (!day) return [onDate(y, month), month === 12 ? onDate(y + 1) : onDate(y, month + 1)];
+  const from = m[7] ? momentAt(julianDay(y, month, day)) : onDate(y, month, day);
+  if (m[4]) return point(momentAt(from.day, Number(m[4]) * 3600 + Number(m[5]) * 60 + Number(m[6] ?? 0)));
+  return [from, momentAt(from.day + 1)];
 };
 
 /** The moment that a person wrote. Of a year, a month or a day it is the start. */
@@ -169,6 +230,6 @@ export const span = (
   from: MomentText | null | undefined,
   to: MomentText | null | undefined,
 ): readonly [Moment, Moment] => [
-  from == null ? { bang: 0 } : stretchOf(from)[0],
-  to == null ? Number.POSITIVE_INFINITY : stretchOf(to)[1],
+  from == null ? BANG : stretchOf(from)[0],
+  to == null ? OPEN : stretchOf(to)[1],
 ];

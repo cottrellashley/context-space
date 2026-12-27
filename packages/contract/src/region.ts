@@ -1,6 +1,6 @@
-import type { Event } from './event.ts';
+import type { Event, Now } from './event.ts';
 import { type LengthText, metres } from './length.ts';
-import { between, type Moment, type MomentText, moment, span, years } from './moment.ts';
+import { between, type Moment, type MomentText, moment, order, span, years } from './moment.ts';
 import { onGlobe, type Place, type Point, upAt, type Vec3 } from './place.ts';
 
 /** The part of the block that a thing takes up: all the events at which it is there to be seen. */
@@ -16,8 +16,13 @@ export interface Region {
   /** From when to when. `null` leaves an end open. The last year, month or day is counted in full. */
   readonly time: readonly [from: MomentText | null, to: MomentText | null];
   /**
-   * The longest stretch of time that may go by in a second while it is still worth showing. An afternoon does not show
-   * while the ice ages run past.
+   * From when to when it was there for certain, if the ends of `time` are known only roughly. Outside this and inside
+   * `time` it was perhaps there, and it is shown as such.
+   */
+  readonly surely?: readonly [from: MomentText | null, to: MomentText | null];
+  /**
+   * The longest stretch of time that may go by in a second while it is still worth showing by itself. An afternoon does
+   * not show while the ice ages run past. It then counts in a gathered mark, so it is never missing without a word.
    */
   readonly over?: number | string;
 }
@@ -33,6 +38,7 @@ export interface Bounds {
   readonly widest: number;
   readonly from: Moment;
   readonly to: Moment;
+  readonly surely?: readonly [from: Moment, to: Moment];
   /** Years. */
   readonly over: number;
 }
@@ -56,23 +62,66 @@ export const boundsOf = (region: Region, frame: Globe): Bounds => {
   if (!(between(from, to) > 0)) {
     throw new Error(`The time has to go forwards: ${JSON.stringify(region.time)}.`);
   }
+  const surely = region.surely && span(region.surely[0], region.surely[1]);
+  if (surely && !(order(from, surely[0]) <= 0 && order(surely[1], to) <= 0)) {
+    throw new Error(
+      `It cannot be there for certain outside the time it is there at all: ${JSON.stringify(region.surely)}.`,
+    );
+  }
   const over = region.over === undefined ? Number.POSITIVE_INFINITY : years(region.over);
-  return { in: region.in, ...ballOf(region.place, frame), closest, widest, from, to, over };
+  return {
+    ...{ in: region.in, ...ballOf(region.place, frame), closest, widest, from, to, over },
+    ...(surely && { surely }),
+  };
 };
 
 const ballOf = (place: Place, frame: Globe): { middle: Vec3; radius: number } => {
   if ('all' in place) return { middle: [0, 0, 0], radius: Number.POSITIVE_INFINITY };
   const own = 'radius' in place && place.radius !== undefined ? metres(place.radius) : 0;
   if ('at' in place) return { middle: pointIn(frame, place.at), radius: own };
-  const points = place.along.map(([, at]) => pointIn(frame, at));
-  if (!points.length) throw new Error('A path needs at least one point.');
+  const ends = place.along.map(([, at]) => at);
+  if (!ends.length) throw new Error('A path needs at least one point.');
+  // over the ground a way bends, so it is followed in small steps, and what bends out between two of them is added
+  const points = [pointIn(frame, ends[0]!)];
+  let bent = 0;
+  for (let i = 1; i < ends.length; i++) {
+    for (let k = 1; k <= LEGS; k++) points.push(onWay(frame, ends[i - 1]!, ends[i]!, k / LEGS));
+    if (frame.radii) {
+      const half = angleOf(upAt(ends[i - 1]![0], ends[i - 1]![1]), upAt(ends[i]![0], ends[i]![1])) / LEGS / 2;
+      const high = Math.max(0, ends[i - 1]![2] ?? 0, ends[i]![2] ?? 0);
+      bent = Math.max(bent, (frame.radii[0] + high) * (1 - Math.cos(half)));
+    }
+  }
   const low = [0, 1, 2].map((k) => Math.min(...points.map((p) => p[k]!)));
   const high = [0, 1, 2].map((k) => Math.max(...points.map((p) => p[k]!)));
   const middle: Vec3 = [(low[0]! + high[0]!) / 2, (low[1]! + high[1]!) / 2, (low[2]! + high[2]!) / 2];
   const radius = Math.max(
     ...points.map((p) => Math.hypot(p[0] - middle[0], p[1] - middle[1], p[2] - middle[2])),
   );
-  return { middle, radius: radius + own };
+  return { middle, radius: radius + bent + own };
+};
+const LEGS = 16;
+
+const angleOf = (a: Vec3, b: Vec3): number =>
+  Math.atan2(
+    Math.hypot(a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]),
+    a[0] * b[0] + a[1] * b[1] + a[2] * b[2],
+  );
+
+/** The point so far along the way from a to b, 0 to 1. In space that is a straight line. On a globe it is the shortest way over the ground. */
+const onWay = (frame: Globe, a: Point, b: Point, t: number): Vec3 => {
+  if (!frame.radii) {
+    const [p, q] = [pointIn(frame, a), pointIn(frame, b)];
+    return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t, p[2] + (q[2] - p[2]) * t];
+  }
+  const [u, v] = [upAt(a[0], a[1]), upAt(b[0], b[1])];
+  const all = angleOf(u, v);
+  const s = Math.sin(all);
+  // two ends in one place, or right across the globe from each other, where no way is the shortest
+  if (s < 1e-12) return pointIn(frame, t < 0.5 ? a : b);
+  const [p, q] = [Math.sin((1 - t) * all) / s, Math.sin(t * all) / s];
+  const up: Vec3 = [p * u[0] + q * v[0], p * u[1] + q * v[1], p * u[2] + q * v[2]];
+  return onGlobe(up, frame.radii, (a[2] ?? 0) + ((b[2] ?? 0) - (a[2] ?? 0)) * t);
 };
 
 /** Where a thing with a path is at a moment, in metres in the axes of its frame. `known` says if that is a dated point. */
@@ -81,34 +130,63 @@ export const alongPath = (
   frame: Globe,
   when: Moment,
 ): { at: Vec3; known: boolean } => {
-  const keys = place.along.map(([m, p]) => [moment(m), pointIn(frame, p)] as const);
+  const keys = place.along.map(([m, p]) => [moment(m), p] as const);
   const first = keys[0]!;
   const last = keys[keys.length - 1]!;
-  if (between(when, first[0]) >= 0) return { at: first[1], known: true };
-  if (between(last[0], when) >= 0) return { at: last[1], known: true };
+  if (order(when, first[0]) <= 0) return { at: pointIn(frame, first[1]), known: true };
+  if (order(last[0], when) <= 0) return { at: pointIn(frame, last[1]), known: true };
   let i = 0;
-  while (between(keys[i + 1]![0], when) > 0) i++;
+  while (order(keys[i + 1]![0], when) < 0) i++;
   const [a, b] = [keys[i]!, keys[i + 1]!];
   const t = between(a[0], when) / between(a[0], b[0]);
-  const mix = (k: 0 | 1 | 2) => a[1][k] + (b[1][k] - a[1][k]) * t;
-  return { at: [mix(0), mix(1), mix(2)], known: t === 0 || t === 1 };
+  return { at: onWay(frame, a[1], b[1], t), known: t === 0 || t === 1 };
+};
+
+/** What has to be known of time to say what is there. */
+export type Passing = Pick<Now, 'when' | 'pace' | 'shutter'>;
+
+/**
+ * How much of a picture's time something was there, 0 to 1. A picture covers the `shutter`, half of it before `when` and
+ * half after, and the next picture goes on where it ends. So nothing is too short to be met, however fast time runs: it
+ * is shown as faintly as it was brief. While time is held still, a thing is there or it is not.
+ */
+export const shareOf = (
+  from: Moment,
+  to: Moment,
+  { when, shutter }: Pick<Now, 'when' | 'shutter'>,
+): number => {
+  // counted from `when`, so that it is as exact long ago as it is today
+  const [a, b] = [between(when, from), between(when, to)];
+  if (!(shutter > 0)) return a <= 0 && b > 0 ? 1 : 0;
+  const half = shutter / 2;
+  return Math.min(1, Math.max(0, Math.min(b, half) - Math.max(a, -half)) / shutter);
+};
+
+/** Whether a picture meets something at all. What is over in no time, such as a signature, is met by one picture. */
+export const isMet = (
+  from: Moment,
+  to: Moment,
+  { when, shutter }: Pick<Now, 'when' | 'shutter'>,
+): boolean => {
+  const half = Math.max(0, shutter) / 2;
+  const [a, b] = [between(when, from), between(when, to)];
+  if (a === b) return a >= -half && (a < half || a === 0);
+  return half > 0 ? a < half && b > -half : a <= 0 && b > 0;
 };
 
 /**
- * Whether a thing is there at an event. This is the law that decides what can be seen and what can be chosen, and
- * nothing else does. `across` is the width of the view at the distance of the thing, and `pace` the years that go by
- * in a second. Whether it is in front of the eye is left to whoever draws.
+ * Whether a thing is shown by itself at an event. This is the law that decides what can be seen and what can be chosen,
+ * and nothing else does. `across` is the width of the view at the distance of the thing. Whether it is in front of the
+ * eye is left to whoever draws.
+ *
+ * What is met but fails here, because the view is too wide or time runs too fast for it, is counted in a gathered mark.
  */
-export const isThere = (b: Bounds, when: Moment, across: number, pace = 0): boolean =>
-  across >= b.closest &&
-  across <= b.widest &&
-  between(b.from, when) >= 0 &&
-  between(when, b.to) > 0 &&
-  Math.abs(pace) <= b.over;
+export const isThere = (b: Bounds, now: Passing, across: number): boolean =>
+  across >= b.closest && across <= b.widest && Math.abs(now.pace) <= b.over && isMet(b.from, b.to, now);
 
-/** Whether an event at the middle of a thing's frame lies inside its region, in place as well. For lists and tests. */
-export const holds = (b: Bounds, e: Event, frame: Globe, pace = 0): boolean => {
-  if (e.in !== b.in || !isThere(b, e.when, e.across, pace)) return false;
+/** Whether an event lies inside the region of a thing, in place as well. For lists and tests. */
+export const holds = (b: Bounds, e: Event & Partial<Passing>, frame: Globe): boolean => {
+  if (e.in !== b.in || !isThere(b, { pace: 0, shutter: 0, ...e }, e.across)) return false;
   const p = pointIn(frame, e.at);
   const d = Math.hypot(p[0] - b.middle[0], p[1] - b.middle[1], p[2] - b.middle[2]);
   return d <= b.radius + e.across / 2;

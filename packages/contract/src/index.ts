@@ -10,5 +10,6 @@ export * from './moment.ts';
 export * from './place.ts';
 export * from './record.ts';
 export * from './region.ts';
+export * from './swept.ts';
 export * from './tile.ts';
 export * from './track.ts';
