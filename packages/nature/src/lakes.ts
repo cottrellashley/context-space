@@ -20,6 +20,16 @@ export interface Lake {
   readonly note?: string;
   readonly source: string;
 }
+/** From so many grams of salt in a litre on, the water of a lake is brine. */
+const BRINE = 50;
+/** What a drop of its water is, by the name of the step that says what is in it. */
+export function dropOf(
+  lake: Pick<Lake, 'water' | 'grams'> | undefined,
+): 'water' | 'salt-lake-water' | 'brine' {
+  if (lake?.water !== 'salt') return 'water';
+  const [least, most] = lake.grams ?? [0, 0];
+  return (least + most) / 2 < BRINE ? 'salt-lake-water' : 'brine';
+}
 type Own = CoastSquare['lakes'][number];
 
 /** Everything that is known about the lake with such an outline. It is more than one lake if they have one outline. */

@@ -39,7 +39,7 @@ const turned = (q: Turn, [x, y, z]: Vec): Vec => {
 const FREE: Turn = [0, 0, 0, 1];
 
 /** Water with its molecules on the move. Everything is seen from one of them, and goes with it. */
-export function water(which: 'fresh' | 'sea'): Matter {
+export function water(which: keyof typeof start): Matter {
   const lying = long(LYING);
   const bonds = [1, -1].map((side) => unit(turned(lying, [side * HYDROGEN[0], 0, HYDROGEN[2] - OXYGEN[2]])));
   let around: Placed[] = [];

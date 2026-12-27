@@ -3,6 +3,7 @@ import { type Hand, handOf, type Nature } from '@hkp/grow';
 import {
   type Ages,
   drawnKinds,
+  dropOf,
   type Kind,
   landThen,
   OLDER,
@@ -146,14 +147,14 @@ export async function gather(): Promise<Found> {
       };
       // the land round a lake is as it would be without it
       if (today?.is === 'lake')
-        return { id: 'lake', ...toldOf(today), ...round, trees: false, salt: today.lake?.water === 'salt' };
+        return { id: 'lake', ...toldOf(today), ...round, trees: false, water: dropOf(today.lake) };
       const leaf = leafOf(s, byName);
       return {
         ...{ id: s.id, name: s.name },
         say: `${s.say} ${EXAMPLE}`,
         ...round,
         trees: !!leaf?.tree,
-        salt: /(^|-)sea(-|$)/.test(s.id),
+        water: /(^|-)sea(-|$)/.test(s.id) ? 'sea-water' : 'water',
         ...(leaf && { leaf: leaf.leaf }),
         ...(leaf?.tree && { tree: leaf.tree }),
       };

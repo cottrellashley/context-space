@@ -1,7 +1,7 @@
 import type { LonLat, Mark } from '../../packages/finder/src/index.ts';
 import { readCsv } from './csv.ts';
 import { get } from './get.ts';
-import { APART, MOVED, NAMES, namesOf, TWICE } from './names.ts';
+import { APART, MOVED, NAMES, namesOf, PARTS, TWICE } from './names.ts';
 
 /** The largest cities at each time, with how many people lived in them. */
 export const about = {
@@ -156,7 +156,7 @@ export function citiesOf(): City[] {
   for (const c of later) if (c.source.startsWith('UN') && Number(c.year) <= NOW) add(c, 'UN');
   return places.flatMap((p): City[] => {
     const books = all.get(p.place_id);
-    if (!books || !p.lat) return [];
+    if (!books || !p.lat || PARTS.has(p.name)) return [];
     const full = `${p.name}, ${p.country}`;
     const city = {
       id: `city-${p.place_id}`,

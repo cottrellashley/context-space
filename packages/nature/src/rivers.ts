@@ -1,4 +1,12 @@
-type Part = readonly [kind: number, wide: number, name: number, points: readonly number[], river: number];
+type Part = readonly [
+  kind: number,
+  wide: number,
+  name: number,
+  points: readonly number[],
+  river: number,
+  made?: number,
+  was?: number,
+];
 /** The great rivers of today, in squares. See tools/nature/rivers.py. */
 export interface GreatRivers {
   readonly step: number;
@@ -6,14 +14,15 @@ export interface GreatRivers {
   readonly names: readonly string[];
   /**
    * Each part of a river: which of the kinds it is, how many metres wide, which of the names, its points as steps, and which
-   * river it is a part of. Of two that meet, one has an even number and one an odd one. See tools/nature/join.py.
+   * river it is a part of. Of two that meet, one has an even number and one an odd one. See tools/nature/join.py. A part behind
+   * a dam can also have the year in which there first was a lake, and how wide the river was before, each with 0 if nobody knows.
    */
   readonly squares: Readonly<Record<string, readonly Part[]>>;
 }
 
 /** Today's courses count for as long as today's kinds of country do. */
 const SINCE = -9700;
-/** Most of the wide water along a river lies behind a dam. Few of those were there before this year. */
+/** Most of the wide water along a river lies behind a dam. Few of those were there before this year, if it does not say more. */
 const DAMS = 1930;
 /** Where nobody can tell how wide it was before, in metres. */
 const NARROW = 300;
@@ -53,10 +62,13 @@ export function riversOf({ step, kinds, squares }: GreatRivers) {
   const usual = new Map([...whole].map(([n, { long, widths }]) => [n, { long, wide: middle(widths) }]));
   return {
     from: SINCE,
-    lines: all.map(([kind, wide, , , river], n) => {
+    lines: all.map(([kind, wide, , , river, made, was], n) => {
       const { long, wide: narrow = Math.min(wide, NARROW) } = usual.get(river)!;
       // before the dam there was a river all the way through the lake, and none in its arms
-      const before = { until: DAMS, wide: kinds[kind] === 'arm' ? 0 : Math.min(wide, narrow) };
+      const before = {
+        until: made || DAMS,
+        wide: kinds[kind] === 'arm' ? 0 : Math.min(wide, was || narrow),
+      };
       return {
         ...{ line: lines[n]!, wide, side: (river % 2) as 0 | 1, of: { long, wide: narrow } },
         ...(behind(kind) && { before }),

@@ -74,8 +74,10 @@ export function writeTowns(): string {
     const begins = own?.when === undefined ? undefined : Math.floor(readWhen(own.when).from);
     // the record has its mark in its own place, and the town belongs under that
     const [lon, lat] = own?.where[0]?.at.point ?? city.at;
+    const old = city.names.slice(1).map(({ from }, i) => [city.names[i]!.name, from] as const);
     return {
       name: city.names.at(-1)!.name,
+      ...(old.length && { old }),
       at: [Number(lon.toFixed(4)), Number(lat.toFixed(4))],
       people: lifeOf(city, begins).flatMap(([year, many]) => [year, round(many)]),
     };

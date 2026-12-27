@@ -7,7 +7,7 @@ import { TILE } from '../src/sown.ts';
 import { nature } from '../src/testing/nature.ts';
 import { apart, named, RADIUS, thingsOn } from '../src/testing/things.ts';
 import type { Tile } from '../src/tile.ts';
-import { wideIn } from '../src/towns.ts';
+import { townFinder, wideIn } from '../src/towns.ts';
 
 /** A city in the woods. It is founded in the year 1000, is 4 km wide in 1500, and is gone in 1650. */
 const CITY: Town = {
@@ -181,5 +181,32 @@ describe('a town that is known', () => {
     const houses = [...early!].filter(([, t]) => t.kind === 'house' && t.to > 1480.05);
     expect(houses.length).toBeGreaterThan(10);
     for (const [name, house] of houses) expect(late!.get(name)?.at, name).toEqual(house.at);
+  });
+});
+
+describe('which town a spot lies in', () => {
+  /** Another one so near that the land between the two goes by both. */
+  const NEXT: Town = { at: from(CITY.at, 5000, 0), wide: [[1000, 2500]] };
+  const which = townFinder({ cover: 'town', all: [NEXT, CITY] });
+  const seeds = new Seeds(withTowns([NEXT, CITY]));
+
+  it('is told by the edge that the ground is drawn with', () => {
+    for (const year of [1200, 1500]) {
+      const found = new Set<number | undefined>();
+      for (let i = 0; i < 900; i++) {
+        const at = from(CITY.at, ((i % 30) - 10) * 330, (Math.floor(i / 30) - 15) * 250);
+        const own = which(at, year);
+        expect(own !== undefined, `${at} in ${year}`).toBe(coverOf(seeds, at, year) === 'town');
+        found.add(own);
+      }
+      expect(found).toEqual(new Set([undefined, 0, 1]));
+    }
+    expect(which(NEXT.at, 1500)).toBe(0);
+    expect(which(CITY.at, 1500)).toBe(1);
+  });
+  it('is none where there is none yet, or none any more', () => {
+    expect(which(CITY.at, 999)).toBeUndefined();
+    expect(which(CITY.at, 1651)).toBeUndefined();
+    expect(which(from(CITY.at, 0, 3500), 1500)).toBeUndefined();
   });
 });

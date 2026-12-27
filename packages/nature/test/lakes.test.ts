@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { type CoastMap, type CoastSquare, coastAt, dated, type Lake, waterIn } from '../src/index.ts';
+import { type CoastMap, type CoastSquare, coastAt, dated, dropOf, type Lake, waterIn } from '../src/index.ts';
 
 const at = (name: string) => new URL(`../src/data/${name}`, import.meta.url);
 const read = (name: string) => JSON.parse(readFileSync(at(`${name}.json`), 'utf8'));
@@ -36,6 +36,16 @@ describe('a lake with a name', () => {
     expect(water(-87.5, 42)?.lake?.name).toBe('Lake Michigan');
     expect(water(-87.5, 42)?.size).toBeUndefined();
     expect(water(50, 42)).toMatchObject({ size: 397052, lake: { water: 'salt' } });
+  });
+  it('has a drop of its own water, by how much salt was measured in it', () => {
+    const drop = (name: string) => dropOf(lakes.find((l) => l.name === name));
+    expect(drop('Dead Sea')).toBe('brine');
+    expect(drop('Great Salt Lake')).toBe('brine');
+    expect(drop('Caspian Sea')).toBe('salt-lake-water');
+    // somebody says that it is salt, but not how much
+    expect(drop('Lake Chany')).toBe('salt-lake-water');
+    expect(drop('Lake Superior')).toBe('water');
+    expect(dropOf(undefined)).toBe('water');
   });
   it('is only there from the year in which people made it until it was gone', () => {
     const [nasser, dnieper] = [

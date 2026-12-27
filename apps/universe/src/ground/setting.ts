@@ -20,8 +20,8 @@ export interface Scene {
   readonly tree?: string;
   /** How much snow lies in the middle of winter, from 0 to 1. */
   readonly snow: number;
-  /** Whether water there is as salt as the sea, or nearly. */
-  readonly salt: boolean;
+  /** What a drop of the water there is: fresh, of the sea, of a salt lake or brine, by the names of the steps. */
+  readonly water: string;
   /** The leaf that the way down leads into, where anything has leaves. */
   readonly leaf?: Leaf;
 }

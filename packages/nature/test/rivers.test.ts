@@ -33,6 +33,20 @@ describe('the known rivers', () => {
     expect(held.length).toBeGreaterThan(500);
     for (const { before, wide } of held) expect((before as { wide: number }).wide).toBeLessThanOrEqual(wide);
   });
+  it('get wide in the year of their dam, if that is known', () => {
+    const part = (more: readonly number[]) => [1, 9000, 0, [30_000, 20_000, 200, 0, 200, 0], 2, ...more];
+    const lines = [[], [0, 0], [1964, 700]].map((more) => {
+      const free = [0, 500, 0, [30_400, 20_000, 200, 0, 200, 0], 2];
+      const all = { step: 0.001, kinds: ['river', 'lake'], names: ['Nile'] };
+      return riversOf({ ...all, squares: { '1-1': [part(more), free] } } as never).lines[0]!;
+    });
+    const before = lines.map((l) => 'before' in l && l.before);
+    expect(before).toEqual([
+      { until: 1930, wide: 500 },
+      { until: 1930, wide: 500 },
+      { until: 1964, wide: 700 },
+    ]);
+  });
   it('run through a lake as they did before its dam, without its arms', () => {
     const arms = rivers.lines.filter((l) => 'before' in l && l.before!.wide === 0);
     const there = rivers.lines.filter((l) => !arms.includes(l));

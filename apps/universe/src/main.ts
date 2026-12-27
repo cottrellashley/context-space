@@ -638,10 +638,11 @@ const GROUNDS: Readonly<Record<string, string>> = {
   ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
   ...{ schist: 'rock', basalt: 'rock', limestone: 'rock', lava: 'lava' },
   ...{ ice: 'ice', 'sea-ice': 'ice', snow: 'snow', water: 'water', 'sea-water': 'water' },
+  ...{ 'salt-lake-water': 'water', brine: 'water' },
 };
 /** The ground that one can go into at the spot. */
 function groundHere(): string | undefined {
-  if (land.wet) return land.scene(is.ago)?.salt ? 'sea-water' : 'water';
+  if (land.wet) return land.scene(is.ago)?.water ?? 'water';
   return land.under && GROUNDS[land.under] ? land.under : undefined;
 }
 /** Whether the way down leads into the ground: because the reader chose it, or because nothing there has a leaf. */

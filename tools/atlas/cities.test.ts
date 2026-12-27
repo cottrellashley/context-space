@@ -103,6 +103,13 @@ describe('the marks on the globe and the towns on the ground', () => {
     ['Mönchengladbach', 6.44, 51.19],
     ['Djenné', -4.55, 13.91],
     ['Hippo Regius', 7.75, 36.88],
+    ['Chittorgarh', 74.65, 24.89],
+    ['Garhgaon', 94.75, 26.94],
+    ['Huining', 126.97, 45.5],
+    ['Kalyani', 76.95, 17.87],
+    ['Bolghar', 49.06, 54.98],
+    ['Mrauk U', 93.19, 20.59],
+    ['Rochefort', -0.97, 45.94],
   ] as const)('have %s where it is', (name, lon, lat) => {
     const near = (at: readonly [number, number]) => metres(at, [lon, lat]) < 5000;
     expect(marks.some((m) => m.name === name && near(m.at))).toBe(true);

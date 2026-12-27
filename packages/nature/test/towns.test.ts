@@ -7,7 +7,15 @@ import totals from '../src/data/totals.json' with { type: 'json' };
 import cities from '../src/data/towns.json' with { type: 'json' };
 import ways from '../src/data/ways.json' with { type: 'json' };
 import zones from '../src/data/zones.json' with { type: 'json' };
-import { type Cities, cityWide, type People, type Tables, townsOf, wholeEarth } from '../src/index.ts';
+import {
+  type Cities,
+  cityIn,
+  cityWide,
+  type People,
+  type Tables,
+  townsOf,
+  wholeEarth,
+} from '../src/index.ts';
 
 const t = { settings, kinds, zones } as unknown as Tables;
 const people = { livings, ways, totals, kinds } as unknown as People;
@@ -43,6 +51,33 @@ describe('the table of the towns', () => {
       expect(years, name).toEqual([...new Set(years)].sort((a, b) => a - b));
       expect(Math.max(...list.filter((_, i) => i % 2)), name).toBeGreaterThan(500);
       expect(Math.abs(at[0]) <= 180 && Math.abs(at[1]) <= 75, name).toBe(true);
+    }
+  });
+});
+
+describe('what one says of a city', () => {
+  const [byzantium] = [all.findIndex((c) => c.name === 'Istanbul')];
+  it('is the name that it had then', () => {
+    const names = [-50, 1000, 1929, 1930, 2020].map((year) => cityIn(known, byzantium, year).name);
+    expect(names).toEqual(['Byzantium', 'Constantinople', 'Constantinople', 'Istanbul', 'Istanbul']);
+  });
+  it('is how many lived there, also between two years that somebody counted in', () => {
+    const at = [0, 0] as const;
+    const towns = [{ name: 'One', at, people: [1000, 0, 1100, 10_000, 1200, 40_000, 1300, 0] }];
+    const many = (year: number): number => Math.round(cityIn({ towns }, 0, year).people);
+    expect([900, 1050, 1100, 1150, 1200, 1250, 1300, 1900].map(many)).toEqual([
+      ...[0, 5000, 10_000, 20_000],
+      ...[40_000, 20_000, 0, 0],
+    ]);
+    expect(cityIn(known, byzantium, 550).people).toBeGreaterThan(200_000);
+  });
+  it('has its old names in the order of their years', () => {
+    const before = all.filter((c) => c.old);
+    expect(before.length).toBeGreaterThan(200);
+    for (const { name, old = [] } of before) {
+      const years = old.map(([, until]) => until);
+      expect(years, name).toEqual([...new Set(years)].sort((a, b) => a - b));
+      expect(old.at(-1)![0], name).not.toBe(name);
     }
   });
 });

@@ -1,4 +1,4 @@
-import { fromLonLat, toLonLat, type Vec } from './cells.ts';
+import { EARTH, fromLonLat, type LonLat, toLonLat, type Vec } from './cells.ts';
 import { land, mix } from './chance.ts';
 import type { Town, Towns } from './rules.ts';
 
@@ -14,6 +14,8 @@ const FAINT = 1.4;
 
 /** A town as it stood at one date. */
 export interface Stood {
+  /** Its number in the list of all. */
+  readonly of: number;
   readonly at: Vec;
   /** From its middle to its edge, in metres. */
   readonly round: number;
@@ -62,13 +64,14 @@ export class Towned {
     const out: Stood[] = [];
     // nothing is further than this, however large it is
     const most = 1 - ((wide + 4e5) / this.#radius) ** 2 / 2;
-    for (const { town, at, seed } of this.#all) {
+    for (let of = 0; of < this.#all.length; of++) {
+      const { town, at, seed } = this.#all[of]!;
       const cos = p[0] * at[0] + p[1] * at[1] + p[2] * at[2];
       if (cos < most) continue;
       const round = wideIn(town, year) / 2;
       if (!round || cell > round * FAINT) continue;
       const far = this.#radius * Math.sqrt(Math.max(0, 2 - 2 * cos));
-      if (far < wide + reachOf(round) && !this.#drawn(at, round, year)) out.push({ at, round, seed });
+      if (far < wide + reachOf(round) && !this.#drawn(at, round, year)) out.push({ of, at, round, seed });
     }
     return out;
   }
@@ -116,6 +119,19 @@ export class Nearest {
     }
     return this;
   }
+}
+
+/**
+ * Tells on the ground of which known town a spot lies at a date, by its number in the list. It goes by the same winding edge that
+ * the ground is drawn with.
+ */
+export function townFinder(towns: Towns, radius = EARTH): (at: LonLat, year: number) => number | undefined {
+  const [all, nearest] = [new Towned(towns, radius), new Nearest(radius)];
+  return (at, year) => {
+    const p = fromLonLat(at);
+    const { town, deep } = nearest.look(p, all.near(p, 0, year, 0));
+    return deep > 0 ? town!.of : undefined;
+  };
 }
 
 /** Which way it is from one spot to the middle of a town, in degrees from east to north. */

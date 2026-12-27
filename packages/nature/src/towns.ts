@@ -1,7 +1,10 @@
 /** The cities that are known, with how many lived in each. See tools/atlas/towns.ts. */
 export interface Cities {
   readonly towns: readonly {
+    /** What it is called today, or was at the last. */
     readonly name: string;
+    /** What it was called before, from the oldest, each with the year in which the next name took over. */
+    readonly old?: readonly (readonly [name: string, until: number])[];
     readonly at: readonly [lon: number, lat: number];
     /**
      * A year and how many lived there, and so on. Between two years it grew or shrank by equal shares. Before the first there
@@ -28,6 +31,25 @@ export function cityWide(people: number, year: number): number {
   return 2000 * Math.sqrt(people / crowd / Math.PI);
 }
 
+/** What a city was called in some year and how many lived in it, by its number in the list. */
+export function cityIn(
+  { towns }: Cities,
+  n: number,
+  year: number,
+): { readonly name: string; readonly people: number } {
+  const { name, old = [], people } = towns[n]!;
+  const own = old.find(([, until]) => year < until)?.[0] ?? name;
+  let i = people.length - 2;
+  while (i >= 0 && people[i]! > year) i -= 2;
+  if (i < 0) return { name: own, people: 0 };
+  const [from, a, to, b] = people.slice(i, i + 4) as [number, number, number | undefined, number];
+  if (to === undefined) return { name: own, people: a };
+  return { name: own, people: shared(a, b, (year - from) / (to - from)) };
+}
+/** What lies between two numbers after such a part of the time. Nothing cannot grow by shares. */
+const shared = (a: number, b: number, part: number): number =>
+  a && b ? a * (b / a) ** part : a + (b - a) * part;
+
 type Year = readonly [year: number, metres: number];
 function widthsOf(people: readonly number[]): Year[] {
   const all: Year[] = [];
@@ -38,9 +60,7 @@ function widthsOf(people: readonly number[]): Year[] {
     // where the crowd begins or ends to change, the width does not go on growing by the same shares
     for (const t of turns)
       if (i && t > last && t < year) {
-        const part = (t - last) / (year - last);
-        const then = before && many ? before * (many / before) ** part : before + (many - before) * part;
-        all.push([t, cityWide(then, t)]);
+        all.push([t, cityWide(shared(before, many, (t - last) / (year - last)), t)]);
       }
     all.push([year, cityWide(many, year)]);
   }

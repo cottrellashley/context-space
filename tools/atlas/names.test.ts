@@ -4,7 +4,6 @@ import { named } from './cities.ts';
 import { namesOf } from './names.ts';
 
 interface Sheet {
-  readonly of: readonly string[];
   readonly name: readonly string[];
   readonly from: readonly number[];
   readonly to: readonly number[];
@@ -61,6 +60,12 @@ describe('what cities were called', () => {
       ['Leningrad', 1950, 'Saint Petersburg'],
       ['Saint Petersburg', 1850, 'Leningrad'],
       ['Buda', 1500, 'Budapest'],
+      ['Constantinople', 1000, 'Istanbul'],
+      ['Edo', 1750, 'Tokyo'],
+      ['Pataliputra', -400, 'Patna'],
+      ['Tenochtitlan', 1510, 'Mexico City'],
+      ['Chang’an', 700, 'Xi’an'],
+      ['Bombay', 1900, 'Mumbai'],
     ] as const) {
       expect(there(name, year), `${name} in ${year}`).toBe(true);
       expect(there(not, year), `${not} in ${year}`).toBe(false);
