@@ -3,8 +3,10 @@
 // Craters are laid down one after another, oldest first, each over what was there. Lava comes up in its turn and fills what lies
 // lower. The shape of a crater is the same as in the shaders: depth and height after Pike 1977.
 //
-// Between two dates each place turns from the old ground to the new at its own moment: that of the last blow which changed it, or of
-// the lava which covered it. So every crater appears on its own day, and nothing fades in.
+// For each place it also says when it was made anew, by a blow or by lava. So between two dates each place can turn from the old
+// ground to the new at its own moment: every crater appears on its own day, and nothing fades in. Where two blows fell between the
+// same two dates, the wider one counts. A small crater that came later is then there a little early, inside the wide one. If the last one
+// counted, the old ground would show through the wide one until then.
 //
 // The rims are for the pen. Each is cut into strokes, and at nine places along each stroke it is known how high the rim stands and
 // which later blow or lava broke it.
@@ -12,11 +14,11 @@
 // g++ -std=c++20 -O3 -march=native -ffast-math -fopenmp -o ground ground.cpp
 // ./ground <list> <columns> <output folder> <date> <date> ...      dates in billions of years ago, the oldest first
 //
-// It writes three nets for each date, along longitude and latitude, from the north and from 180 degrees west:
-//   height-N.raw  16 bits, half metres above a ball of 1737.4 km
-//   lava-N.raw    8 bits, how much of the ground lava covers, 0 to 250
-//   turn-N.raw    8 bits, how far along between the last date and this one the place turned, 0 to 250. Where nothing changed it
-//                 says the same as the closest place that did, so that it packs well
+// It writes three nets for each date, along longitude and latitude, from the north and from 180 degrees west. D is the date in
+// millions of years ago:
+//   height-D.raw  16 bits, half metres above a ball of 1737.4 km
+//   lava-D.raw    8 bits, how much of the ground lava covers, 0 to 250
+//   since-D.raw   16 bits, how many years before that date the ground here was made anew, in steps of 100,000
 //
 // And once:
 //   blows.bin     for each blow, four numbers of 32 bits: two parts of the way to it in 16 bits each; the third part, then its own
@@ -32,7 +34,7 @@
 #include <string>
 #include <vector>
 using std::vector;
-const float MOON = 1737.4f, PI = 3.14159265f;
+const float MOON = 1737.4f, PI = 3.14159265f, CRUST = 4.40f;      // CRUST: when all of the ground had become hard
 struct Blow { float x, y, z, wide, seed, kind, ring, age; };
 struct Shape { float height, takes; };
 static float clamp(float v, float a, float b) { return std::min(b, std::max(a, v)); }
@@ -56,17 +58,6 @@ static Shape crater(float r, float a, float D, float seed, bool basin, float inn
   if (basin) { float p = (r - 1.45f) / 0.07f; h += 0.22f * high * expf(-p * p); }
   return {h, smooth(1.9f, 1, r) * 0.93f * mix(1, rays, smooth(1, 1.5f, r))};
 }
-// Gives each place that did not change the number of the closest one that did. It goes over the globe four times.
-static void fill(vector<uint8_t>& v, int W, int H) {
-  vector<uint16_t> far(v.size()); bool any = false; for (size_t p = 0; p < v.size(); p++) { far[p] = v[p] ? 0 : 60000; any = any || v[p]; } if (!any) return;
-  for (int round = 0; round < 4; round++) for (int jj = 0; jj < H; jj++) {
-    const int s = round & 1 ? -1 : 1, j = s > 0 ? jj : H - 1 - jj, up = j - s;
-    for (int turn = 0; turn < 2; turn++) for (int ii = 0; ii < W; ii++) {      // twice, because a row goes all the way round
-      const int i = s > 0 ? ii : W - 1 - ii, back = (i - s + W) % W, on = (i + s + W) % W; const size_t p = size_t(j) * W + i; auto from = [&](size_t q, int step) { if (far[q] + step < far[p]) { far[p] = far[q] + step; v[p] = v[q]; } };
-      from(size_t(j) * W + back, 5); if (up >= 0 && up < H) { from(size_t(up) * W + i, 5); from(size_t(up) * W + back, 7); from(size_t(up) * W + on, 7); }
-    }
-  }
-}
 // The strokes of the rims.
 const int PLACES = 9; const float LONG = 112;      // places on a stroke, and how many km long it is at most
 struct Stroke { uint32_t who, where; float wide; };
@@ -74,17 +65,16 @@ int main(int n, char** a) {
   if (n < 6) { fprintf(stderr, "ground <list> <columns> <output folder> <date> <date> ...\n"); return 1; }
   vector<Blow> all; { FILE* f = fopen(a[1], "rb"); if (!f) { perror(a[1]); return 1; } Blow b; while (fread(&b, sizeof b, 1, f) == 1) all.push_back(b); fclose(f); }
   const int W = atoi(a[2]), H = W / 2; const std::string out = a[3]; vector<float> dates; for (int i = 4; i < n; i++) dates.push_back(atof(a[i]));
-  vector<float> rock(size_t(W) * H), lava(size_t(W) * H, -6), up(H * 2), round_(W * 2); vector<uint8_t> turn(size_t(W) * H), cover(size_t(W) * H); vector<int16_t> told(size_t(W) * H);
+  vector<float> rock(size_t(W) * H), lava(size_t(W) * H, -6), up(H * 2), round_(W * 2); vector<float> born(size_t(W) * H, CRUST), by(size_t(W) * H); vector<uint8_t> cover(size_t(W) * H); vector<int16_t> told(size_t(W) * H); vector<uint16_t> since(size_t(W) * H);
   for (int j = 0; j < H; j++) { float b = PI * (0.5f - (j + 0.5f) / H); up[j * 2] = cosf(b); up[j * 2 + 1] = sinf(b); }
   for (int i = 0; i < W; i++) { float l = 2 * PI * ((i + 0.5f) / W - 0.5f); round_[i * 2] = cosf(l); round_[i * 2 + 1] = sinf(l); }
   auto write = [&](const char* name, size_t k, const void* p, size_t size) { FILE* f = fopen((out + "/" + name + "-" + std::to_string(k) + ".raw").c_str(), "wb"); fwrite(p, size, size_t(W) * H, f); fclose(f); };
   vector<Stroke> strokes; vector<uint32_t> places; vector<int> waits(size_t(W) * H, -1), next;
   size_t at = 0;
   for (size_t k = 0; k < dates.size(); k++) {
-    std::fill(turn.begin(), turn.end(), 0); const float from = k ? dates[k - 1] : 5, to = dates[k]; size_t first = at;
+    const float from = k ? dates[k - 1] : CRUST, to = dates[k]; size_t first = at;
     for (; at < all.size() && all[at].age >= to; at++) {
       const Blow b = all[at]; const bool plain = b.kind == 2, basin = b.kind == 1; const float D = b.wide, reach = std::min(D * 0.5f / MOON * (plain ? 1.5f : 1.9f) * 1.12f, 1.4f), big = uneven(D), near = cosf(reach);
-      const uint8_t moment = uint8_t(clamp(1 + 249 * (from - b.age) / (from - to), 1, 250));
       // the ways east and north from the middle, as the shaders have them
       float tx, ty, tz; if (fabsf(b.z) > 0.9f) { tx = 0; ty = -b.z; tz = b.y; } else { tx = -b.y; ty = b.x; tz = 0; } float tl = sqrtf(tx * tx + ty * ty + tz * tz); tx /= tl; ty /= tl; tz /= tl;
       const float sx = b.y * tz - b.z * ty, sy = b.z * tx - b.x * tz, sz = b.x * ty - b.y * tx, lat = asinf(clamp(b.z, -1, 1)), lon = atan2f(b.y, b.x);
@@ -94,12 +84,13 @@ int main(int n, char** a) {
       for (int j = j0; j <= j1; j++) {
         // how far to go east and west on this row
         const float c = up[j * 2] * cosf(lat), q = c > 1e-6f ? (near - up[j * 2 + 1] * sinf(lat)) / c : -1; if (q > 1) continue; const float half = q < -1 ? PI : acosf(q); const int m = std::min(W / 2, int(half / (2 * PI) * W) + 2), mid = int((lon / (2 * PI) + 0.5f) * W);
+        const auto anew = [&](size_t p) { if (born[p] >= from || D >= by[p]) { born[p] = b.age; by[p] = D; } };
         for (int d = -m; d < m; d++) {
           const int i = ((mid + d) % W + W) % W; const float x = up[j * 2] * round_[i * 2], y = up[j * 2] * round_[i * 2 + 1], z = up[j * 2 + 1], along = x * b.x + y * b.y + z * b.z; if (along < near) continue;
           const float e = x * tx + y * ty + z * tz, g = x * sx + y * sy + z * sz, far = atan2f(sqrtf(e * e + g * g), along) * MOON, angle = atan2f(g, e); const size_t p = size_t(j) * W + i;
-          if (plain) { const float r = far / (D * 0.5f * edge(angle, b.seed, 0.07f)), level = (6.6f + 1.4f * b.ring) * (1 - smooth(0.70f, 1.45f, r)) - 6; if (level > lava[p]) { if (level > rock[p] + 0.02f) { turn[p] = moment; broken(p); } lava[p] = level; } continue; }
+          if (plain) { const float r = far / (D * 0.5f * edge(angle, b.seed, 0.07f)), level = (6.6f + 1.4f * b.ring) * (1 - smooth(0.70f, 1.45f, r)) - 6; if (level > lava[p]) { if (level > rock[p] + 0.02f) { anew(p); broken(p); } lava[p] = level; } continue; }
           const float r = far / (D * 0.5f * edge(angle, b.seed, big)); if (r > 1.9f) continue; const Shape s = crater(r, angle, D, b.seed, basin, b.ring); const float was = std::max(rock[p], lava[p]);
-          rock[p] = mix(rock[p], s.height, s.takes) ; lava[p] = mix(lava[p], -6, s.takes); const float is = std::max(rock[p], lava[p]); if (r < 1.03f || fabsf(is - was) > 0.12f) turn[p] = moment; if (s.takes > 0.55f) broken(p);
+          rock[p] = mix(rock[p], s.height, s.takes) ; lava[p] = mix(lava[p], -6, s.takes); const float is = std::max(rock[p], lava[p]); if (r < 1.03f || fabsf(is - was) > 0.12f) anew(p); if (s.takes > 0.55f) broken(p);
         }
       }
       // its own rings
@@ -117,10 +108,10 @@ int main(int n, char** a) {
       }
     }
 #pragma omp parallel for
-    for (size_t p = 0; p < rock.size(); p++) { told[p] = int16_t(lrintf(clamp(std::max(rock[p], lava[p]) * 2000, -32000, 32000))); cover[p] = uint8_t(250 * smooth(-0.02f, 0.06f, lava[p] - rock[p])); }
-    size_t changed = 0; for (uint8_t t : turn) changed += t > 0; fill(turn, W, H);
-    write("height", k, told.data(), 2); write("lava", k, cover.data(), 1); write("turn", k, turn.data(), 1);
-    printf("%.3f billion years ago: %zu more, %.0f%% of the ground is new\n", to, at - first, 100.0 * changed / turn.size()); fflush(stdout);
+    for (size_t p = 0; p < rock.size(); p++) { told[p] = int16_t(lrintf(clamp(std::max(rock[p], lava[p]) * 2000, -32000, 32000))); since[p] = uint16_t(lrintf((born[p] - to) * 1e4f)); cover[p] = uint8_t(250 * smooth(-0.02f, 0.06f, lava[p] - rock[p])); }
+    size_t changed = 0; for (float t : born) changed += k && t < dates[k - 1];
+    const size_t when = size_t(lrintf(to * 1000)); write("height", when, told.data(), 2); write("lava", when, cover.data(), 1); write("since", when, since.data(), 2);
+    printf("%.3f billion years ago: %zu more, %.0f%% of the ground is new\n", to, at - first, 100.0 * changed / born.size()); fflush(stdout);
   }
   auto save = [&](const char* name, const auto& v) { FILE* f = fopen((out + "/" + name).c_str(), "wb"); fwrite(v.data(), sizeof v[0], v.size(), f); fclose(f); };
   vector<uint32_t> blows, rims; auto part = [](float v) { return uint32_t(uint16_t(int16_t(lrintf(v * 32767)))); };

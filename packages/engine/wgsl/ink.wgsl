@@ -129,7 +129,8 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
   var lit = lit_of(what);
   if (turned_ > 0.0 && grey(room.sunlight) > 1e-6) { lit *= past_things(p, n); }
   let open = colour.a * under_sky(p, n, at.xy);
-  let level = room.sunlight * max(room.sun.z, 0.0) + room.sky;
+  // the ground about lies in the sun by day. On the dark page it is night, or there is no ground
+  let level = room.sunlight * max(room.sun.z, 0.0) * (1.0 - room.night) + room.sky;
   let from_sky = room.sky * (0.62 + 0.38 * n.z) * open;
   // the ground about sends some of it back up
   let from_ground = level * vec3f(0.30, 0.27, 0.22) * (0.5 - 0.5 * n.z) * (0.35 + 0.65 * open);

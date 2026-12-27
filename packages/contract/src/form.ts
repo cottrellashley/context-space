@@ -149,7 +149,8 @@ export type Picture = Keyed & {
  * from a file, from a step, or from code that makes them once.
  */
 export type List = Keyed & {
-  readonly of: Kind;
+  /** The last two are for numbers that are packed closer, such as two of 16 bits in one of 32. */
+  readonly of: Kind | 'vec2u' | 'vec4u';
   readonly count: number;
 } & (FileRef | { readonly step: true } | { readonly make: () => Float32Array | Uint32Array });
 

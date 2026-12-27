@@ -99,5 +99,45 @@
     "title": "A hybrid symplectic integrator that permits close encounters between massive bodies, Monthly Notices of the Royal Astronomical Society 304",
     "by": "J. E. Chambers",
     "url": "https://doi.org/10.1046/j.1365-8711.1999.02379.x"
+  },
+  "neumann-2015": {
+    "title": "Lunar impact basins revealed by Gravity Recovery and Interior Laboratory measurements, Science Advances 1",
+    "by": "G. A. Neumann and others",
+    "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4646831/"
+  },
+  "fassett-2012": {
+    "title": "Lunar impact basins: Stratigraphy, sequence and ages from superposed impact crater populations measured from Lunar Orbiter Laser Altimeter data, Journal of Geophysical Research 117",
+    "by": "C. I. Fassett and others",
+    "url": "https://dspace.mit.edu/handle/1721.1/85892"
+  },
+  "nesvorny-2023": {
+    "title": "Early bombardment of the Moon: Connecting the lunar crater record to the terrestrial planet formation, Icarus",
+    "by": "D. Nesvorný and others",
+    "url": "https://arxiv.org/abs/2303.17736"
+  },
+  "morbidelli-2018": {
+    "title": "The timeline of the lunar bombardment: Revisited, Icarus 305",
+    "by": "A. Morbidelli and others",
+    "url": "https://arxiv.org/abs/1801.03756"
+  },
+  "su-2025": {
+    "title": "South Pole–Aitken massive impact 4.25 billion years ago revealed by Chang’e-6 samples, National Science Review 12",
+    "by": "B. Su and others",
+    "url": "https://doi.org/10.1093/nsr/nwaf103"
+  },
+  "hiesinger-2011": {
+    "title": "Ages and stratigraphy of lunar mare basalts: A synthesis, Geological Society of America Special Paper 477",
+    "by": "H. Hiesinger and others",
+    "url": "https://elib.dlr.de/73840/"
+  },
+  "pike-1977": {
+    "title": "Size-dependence in the shape of fresh impact craters on the Moon, in Impact and Explosion Cratering",
+    "by": "R. J. Pike",
+    "url": "https://ui.adsabs.harvard.edu/abs/1977iecp.symp..489P/abstract"
+  },
+  "orgel-2018": {
+    "title": "Ancient Bombardment of the Inner Solar System: Reinvestigation of the “Fingerprints” of Different Impactor Populations on the Lunar Surface, Journal of Geophysical Research: Planets 123",
+    "by": "C. Orgel and others",
+    "url": "https://doi.org/10.1002/2017JE005451"
   }
 }

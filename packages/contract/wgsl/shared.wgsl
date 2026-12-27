@@ -110,7 +110,7 @@ struct Surface {
   /// Where the lines of the pen run: along all spots at which this number is the same. It is told in metres, and lines that
   /// follow one another are always as far apart on the screen. Height above the ground gives level lines, as on a map.
   /// The second number is for the lines that cross the first ones in deep shade. It may come from data, and it may change
-  /// with the date. Leave it at `BY_HEIGHT` for level lines.
+  /// with the date. Leave it at `BY_HEIGHT` for level lines, and only the second number at 1e30 for lines that nothing crosses.
   rule: vec2f,
   /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
   hand: u32,

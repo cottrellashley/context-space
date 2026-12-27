@@ -14,6 +14,7 @@ import thing from '../../../packages/engine/wgsl/thing.wgsl?raw';
 import dots from './dots.wgsl?raw';
 import haloed from './halo.wgsl?raw';
 import kept from './kept.wgsl?raw';
+import lines from './lines.wgsl?raw';
 import tone from './tone.wgsl?raw';
 
 /** The page while strokes are laid on it. With 8 bits, the order of the strokes would show as a shimmer. */
@@ -29,7 +30,7 @@ export const withFiles = (
   return { ...form, lists: Object.fromEntries(named), parts } as Form;
 };
 
-/** Makes a pen for each part of a form that is drawn with strokes or points. `pieces` is how finely a stroke bends. `star` is
+/** Makes a pen for each part of a form that is drawn with strokes, lines or points. `pieces` is how finely a stroke bends. `star` is
  * one more point that belongs to no form: the star that lights them. */
 export const pensOf = async (
   device: GPUDevice,
@@ -43,6 +44,10 @@ export const pensOf = async (
     if (part.draw === 'strokes' && 'kept' in part.on) {
       const own = `const PIECES = ${pieces}u;\n${kept}`;
       return [{ shader: part.shader, own, count: part.on.kept, corners: 2 * pieces + 2, hides: false }];
+    }
+    if (part.draw === 'lines') {
+      const own = `const PIECES = ${part.pieces}u;\n${lines}`;
+      return [{ shader: part.shader, own, count: part.count, corners: 2 * part.pieces + 2, hides: false }];
     }
     if (part.draw === 'sparks')
       return [
