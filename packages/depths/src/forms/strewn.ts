@@ -1,4 +1,4 @@
-import { add, bead, GRAIN, type Piece, type Tint, times, unit, type Vec } from '@hkp/solid';
+import { add, ball, bead, GRAIN, type Piece, type Tint, times, unit, type Vec } from '@hkp/solid';
 import { many } from '../levels/build.ts';
 import { anywhere, grows, roll } from '../levels/chance.ts';
 import type { Form } from './form.ts';
@@ -22,10 +22,13 @@ export interface Strewn {
   readonly ball?: Tint;
   /** How tall the page is when they come, against the thing that they are in: not before one looks into it. */
   readonly from?: number;
+  /** What it looks like behind them all, where nothing else is. */
+  readonly behind?: Tint;
 }
 
 /** The largest and the smallest of them, against the height of the page. */
 const [MOST, LEAST] = [2.4, 0.09];
+const BEHIND = 9;
 const SIZES = Math.ceil(Math.log2(MOST / LEAST)) + 1;
 
 /**
@@ -37,7 +40,7 @@ export const strewn =
   ({ id, seed }) => {
     const grains = new Float32Array(how.many * SIZES * GRAIN);
     let version = 0;
-    return ({ tall, sec }) => {
+    return ({ tall, sec, turn, dark }) => {
       let count = 0;
       const balls: { at: Vec; size: number }[] = [];
       const from = how.from ?? 1.1;
@@ -88,6 +91,14 @@ export const strewn =
         }
       }
       const pieces: Piece[] = [{ grains, count, wash: how.wash ?? 'ink', width: 1.15 }];
+      if (how.behind) {
+        // so large a ball that its near side looks flat, behind everything from wherever it is looked at
+        const far = -(BEHIND + 1.6) * tall;
+        const at: Vec = [turn[6] * far, turn[7] * far, turn[8] * far];
+        // ink falls where it is dark and chalk where it is light, and neither is wanted here
+        const lamp = times(at, dark ? 9 : -9);
+        pieces.push({ shape: ball, size: BEHIND * tall, at, lamp, wash: how.behind, outline: 0 });
+      }
       if (balls.length)
         pieces.push({
           shape: bead,

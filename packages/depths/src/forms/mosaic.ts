@@ -15,6 +15,8 @@ export interface Mosaic {
   readonly breaks: number;
   /** How much the grains differ in size, from 0 to 1. */
   readonly uneven?: number;
+  /** Their three sides against one another, when they all lie one way. */
+  readonly sides?: Vec;
 }
 
 /** The face repeats after so many grains. */
@@ -69,16 +71,17 @@ export const mosaic =
     });
     const shapes = makers.map((m, k) => m.shape(`${id}/${k}`));
     const [one, others] = [own.shape(`${id}/own`), rest.shape(`${id}/rest`)];
-    const places = tiles(id, SIDE, 5);
+    const size = how.sides ?? 1;
+    const places = tiles(id, SIDE, 5, how.sides);
     return (seen) => {
       const { all, others: far } = places(seen);
       const open = grows(2.4, 0.8, seen.tall);
       const pieces: Piece[] = shapes.flatMap((shape, k): Piece[] =>
-        shape.data.length ? [{ shape, many: all, wash: how.tints[k]![0], outline: 0.7 }] : [],
+        shape.data.length ? [{ shape, size, many: all, wash: how.tints[k]![0], outline: 0.7 }] : [],
       );
-      if (far.count) pieces.push({ shape: others, many: far, wash: how.tints[0]![0], outline: 0.7 });
+      if (far.count) pieces.push({ shape: others, size, many: far, wash: how.tints[0]![0], outline: 0.7 });
       pieces.push({
-        ...{ shape: one, wash: how.tints[0]![0], skin: open ? 'glass' : 'plain' },
+        ...{ shape: one, size, wash: how.tints[0]![0], skin: open ? 'glass' : 'plain' },
         ...{ how: [open * 1.5, 1, 0, 0], outline: Math.max(0, 0.7 - open * 3) },
       });
       return pieces;

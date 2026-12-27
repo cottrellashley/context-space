@@ -88,7 +88,7 @@ const SOLID_F = `#version 300 es
   uniform mat3 turn, own; in float close_;
   void main() {
     if (close_ > .6) { float k = smoothstep(.6, .84, close_); vec2 g = floor(gl_FragCoord.xy / max(1., dpr)); if (k > .98 || h(vec3(g, 3.)) < k) discard; }
-    float rim = 0., pixel = 1., opened = skin == 6 ? dot(normalize(Q), how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6) { rim = acos(clamp(opened, -1., 1.)) - acos(clamp(1. - how.x, -1., 1.)); pixel = max(fwidth(rim), 1e-6); if (rim < 0.) discard; }
+    float rim = 0., pixel = 1., opened = skin == 6 ? dot(normalize(Q), how.y > 1.5 ? vec3(0., 0., 1.) : how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6) { rim = acos(clamp(opened, -1., 1.)) - acos(clamp(1. - how.x, -1., 1.)); pixel = max(fwidth(rim), 1e-6); if (rim < 0.) discard; }
     if (hull > 0.) { if (how.y > .5 && skin == 6 && close_ > .3) discard; o_ = vec4(ink, 1.) * solid; return; }
     if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
     vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;

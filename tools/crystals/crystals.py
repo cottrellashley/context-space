@@ -9,6 +9,7 @@ Structure Database, as it comes with the Python package `larixite` (MIT). Downlo
 import base64
 import json
 import math
+import random
 import sqlite3
 import struct
 import sys
@@ -106,6 +107,46 @@ def whole(sites, symmetries, m):
     return all_
 
 
+def settled(cell, atoms, many=(3, 3, 2)):
+    """Ice with every hydrogen in one place. In a cell as it was measured each of them is half in two.
+
+    On every way from one oxygen to the next lies one hydrogen, and each oxygen holds two. That is the same as to walk once
+    along every way there is and to come back: one leaves each place as often as one comes to it.
+    """
+    pick = random.Random(4)
+    big = [cell[0] * many[0], cell[1] * many[1], cell[2] * many[2], *cell[3:]]
+    m = axes(big)
+    cells = [(i, j, k) for i in range(many[0]) for j in range(many[1]) for k in range(many[2])]
+    at = {
+        w: [[(a[1][n] + c[n]) / many[n] for n in range(3)] for c in cells for a in atoms if a[0] == w] for w in 'OH'
+    }
+    ways = {i: [] for i in range(len(at['O']))}
+    for i, p in enumerate(at['O']):
+        for j, q in enumerate(at['O'][:i]):
+            if distance(p, q, m) < 3:
+                ways[i].append(j)
+                ways[j].append(i)
+    assert all(len(w) == 4 for w in ways.values())
+    for w in ways.values():
+        pick.shuffle(w)
+    walk, trail = [0], []
+    while walk:
+        i = walk[-1]
+        if ways[i]:
+            j = ways[i].pop()
+            ways[j].remove(i)
+            walk.append(j)
+        else:
+            trail.append(walk.pop())
+    out = [['O', p, [], 1.0] for p in at['O']]
+    for i, j in zip(trail, trail[1:]):
+        p, q = at['O'][i], at['O'][j]
+        # the half place that is nearer to the first
+        h = min(at['H'], key=lambda v: distance(v, p, m) + distance(v, q, m) + (distance(v, p, m) > 1.3) * 9)
+        out.append(['H', h, [], 1.0])
+    return {'cell': big, 'atoms': out}
+
+
 def main(path, out):
     c = sqlite3.connect(path)
     crystals = {}
@@ -127,6 +168,7 @@ def main(path, out):
             'by': f"{', '.join(a.split(' ')[0] for a in who)}, {r[12]} {r[13]}, {r[14]} ({r[15]})",
             'atoms': whole(sites, json.loads(r[0]), m),
         }
+    crystals['ice'].update(settled(crystals['ice']['cell'], crystals['ice']['atoms']))
     k = KAOLINITE
     crystals['kaolinite'] = {
         'cell': k['cell'], 'by': k['by'],

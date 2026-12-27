@@ -55,12 +55,16 @@ export function wayDown(
   made: string,
   looks: Readonly<Record<string, Drawn>> = LOOKS,
 ): readonly Level[] {
+  const whole = looks[made];
+  if (whole && 'whole' in whole) return whole.whole;
   const levels: Level[] = [];
   let matter: Matter | undefined;
   /** What is drawn at each size, so that the one before stays until the next is there. */
   const draw = (level: Omit<Level, 'name' | 'say' | 'sure' | 'named'>): void => {
     levels.push({ ...level, name: '', say: '', sure: 'drawn', named: 0 });
   };
+  /** Those that go as soon as the next one is there. */
+  const soon = new Set<string>();
   const way = chain(steps, made);
   way.forEach((step, i) => {
     const { id, name, say } = step;
@@ -73,7 +77,13 @@ export function wayDown(
       const its = matter?.kind === kind ? matter : undefined;
       levels.push(
         {
-          ...cloudOf({ kind, name, say, bonds: its?.bonds ?? [], others: its ? othersOf(its) : () => [] }),
+          ...cloudOf({
+            kind,
+            name,
+            say,
+            bonds: its?.bonds ?? [],
+            others: its ? othersOf(its) : () => () => [],
+          }),
           sure,
         },
         pull,
@@ -96,33 +106,37 @@ export function wayDown(
       begin: () => () => [],
     });
     for (const [n, look] of ((own ?? []) as Extract<Drawn, readonly unknown[]>).entries()) {
+      const last = look.to === 'next' ? 0 : look.to;
+      if (look.to === 'next') soon.add(`${key}/${n}`);
       if ('atoms' in look) {
         const its = look.atoms();
         matter = its;
-        const form = atomsOf(its);
+        const form = its.form ?? atomsOf(its);
         draw({
-          ...{ id: `${key}/atoms`, unit: ATOMS.unit, from: look.from ?? ATOMS.from, to: look.to ?? ATOMS.to },
+          ...{ id: `${key}/atoms`, unit: ATOMS.unit, from: look.from ?? ATOMS.from, to: last ?? ATOMS.to },
           begin: (seed) => form({ id: `${key}/atoms/${seed}`, seed, next: 1 }),
         });
         continue;
       }
-      const next = middle((way[i + 1] ?? step).across) / size;
+      const unit = look.across ?? size;
+      const next = middle((way[i + 1] ?? step).across) / unit;
       draw({
-        ...{ id: `${key}/${n}`, unit: size, from: look.from ?? FROM, to: look.to ?? 0 },
+        ...{ id: `${key}/${n}`, unit, from: look.from ?? FROM, to: last ?? 0 },
         begin: (seed) => look.form({ id: `${key}/${n}/${seed}`, seed, next }),
       });
     }
   });
-  return lasting(levels);
+  return lasting(levels, soon);
 }
 
 /** Lets each level that does not say how long it is there stay until the next one is there in full. */
-function lasting(levels: readonly Level[]): Level[] {
+function lasting(levels: readonly Level[], soon: ReadonlySet<string>): Level[] {
   return levels.map((level, i) => {
     if (level.to || !level.from) return level;
     const next = levels.slice(i + 1).find((l) => l.from > l.to);
     if (!next) return level;
     const there = (next.unit * next.from) / 2.2;
-    return { ...level, to: Math.min(0.3, (0.9 * there) / (3 * level.unit)) };
+    const to = (0.95 * there) / (3 * level.unit);
+    return { ...level, to: soon.has(level.id) ? to : Math.min(0.3, to) };
   });
 }

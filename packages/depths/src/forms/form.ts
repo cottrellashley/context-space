@@ -27,6 +27,7 @@ export function chosen(tints: Tints, share: number): number {
 export const together =
   (...forms: readonly Form[]): Form =>
   (its) => {
-    const all = forms.map((f) => f(its));
+    // shapes are kept by their name, so each form has names of its own
+    const all = forms.map((f, k) => f({ ...its, id: `${its.id}/${k}` }));
     return (seen) => all.flatMap((f) => f(seen));
   };

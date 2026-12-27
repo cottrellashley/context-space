@@ -21,7 +21,7 @@ const [STROKES, POOL] = [4200, 9000];
 /** The cloud is made in balls, each half as wide as the one before, so that there is enough of it at every size. */
 const [WIDEST, BALLS] = [5.6, 10];
 /** The atoms round this one have a cloud as well, with fewer strokes. They are drawn as far as so many ångströms. */
-const [OTHERS, AROUND] = [240, 5.2];
+const [OTHERS, AROUND, MOST] = [240, 5.2, 90];
 /** Many strokes of one colour, written one after the other. */
 class Strokes {
   readonly #wash: Grains['wash'];
@@ -69,8 +69,8 @@ export interface Atom {
   readonly say: string;
   /** The ways to the atoms that it holds. Without any its electrons are the same all round. */
   readonly bonds: readonly Vec[];
-  /** Where the other atoms are. */
-  others(seed: number): readonly Vec[];
+  /** Where the other atoms are now. */
+  others(seed: number): () => readonly Vec[];
 }
 
 export const cloudOf = (atom: Atom): Level => ({
@@ -86,10 +86,7 @@ export const cloudOf = (atom: Atom): Level => ({
     const random = seeded(seed + 61);
     const electrons = electronsOf(atom.kind, atom.bonds);
     const balls: Places[] = [];
-    const others = atom
-      .others(seed)
-      .filter((at) => Math.hypot(...at) > 0.1 && Math.hypot(...at) < AROUND)
-      .sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    const round = atom.others(seed);
     const [a, b, c] = atom.bonds;
     const up = b && a ? unit(cross(add(b, a, -1), c ? add(c, a, -1) : a)) : ([0, 1, 0] as const);
     const sorts: Strokes[] = [];
@@ -97,7 +94,7 @@ export const cloudOf = (atom: Atom): Level => ({
     sorts[BOUND] = new Strokes('ink', STROKES * 2, up);
     sorts[UPRIGHT] = new Strokes('mind', STROKES * 2, up);
     sorts[BETWEEN] = new Strokes(['warm', 'hot', 0.35], STROKES * 2, up);
-    const pale = new Strokes('ink', others.length * OTHERS, up);
+    const pale = new Strokes('ink', MOST * OTHERS, up);
     const ball = (n: number): Places => {
       balls[n] ??= electrons.places(WIDEST / 2 ** n / BOHR, POOL, random);
       return balls[n];
@@ -131,7 +128,8 @@ export const cloudOf = (atom: Atom): Level => ({
       const seen = grows(0.9, 2.4, tall);
       if (seen > 0.02) {
         const { at: all, sort } = ball(0);
-        others.forEach((o, j) => {
+        const others = round().filter((at) => Math.hypot(...at) > 0.1 && Math.hypot(...at) < AROUND);
+        others.slice(0, MOST).forEach((o, j) => {
           for (let i = 0; i < OTHERS; i++) {
             const [k, there] = now(i + (j + 90) * OTHERS, sec);
             if (sort[k] === UPRIGHT) continue;
@@ -154,7 +152,10 @@ export const cloud: Level = {
     name: 'The electrons of a carbon atom',
     say: 'Six electrons are all round the nucleus at once: two close in, three that hold the neighbours, and one above and below. It is darkest where they are most likely to be found.',
     bonds: BONDS,
-    others: (seed) => atomsRound(seed).map(({ at }) => at),
+    others: (seed) => {
+      const all = atomsRound(seed).map(({ at }) => at);
+      return () => all;
+    },
   }),
   id: 'cloud',
 };
