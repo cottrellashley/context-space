@@ -110,14 +110,14 @@ export const STAND = [
   `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
   layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w; layout(location=9) in vec2 g;
-  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay; uniform vec3 sun; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
+  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat; uniform vec3 sun; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
   const float LOOK = ${LOOK.toFixed(3)}, NECK = ${NECK.toFixed(3)};
   void main() {
     vec3 A = a; float yaw = y.x, leg = 0., step_ = 0.;
     // what walks goes about on a crooked round of its own, and stands still now and then
-    if (roam > 0.) { float u = gone + y.y * 50., k = u - sin(u), f = y.y * 9.; vec2 q = vec2(cos(k) + .45 * cos(2.3 * k + f), sin(k) + .45 * sin(1.7 * k + f)) * roam, r = vec2(-sin(k) - 1.035 * sin(2.3 * k + f), cos(k) + .765 * cos(1.7 * k + f)); q *= 1. - stay; A += vec3(q.x, dot(g, q), q.y); yaw += (mod(atan(-r.y, r.x) - yaw + 3.14159, 6.28318) - 3.14159) * (1. - stay); leg = k * roam * 7. / s.y; step_ = (.5 - .5 * cos(u)) * (1. - stay); }
+    if (roam > 0.) { float u = gone + y.y * 50., k = u - (beats > 0. ? 0. : sin(u)), f = y.y * 9.; vec2 q = vec2(cos(k) + .45 * cos(2.3 * k + f), sin(k) + .45 * sin(1.7 * k + f)) * roam, r = vec2(-sin(k) - 1.035 * sin(2.3 * k + f), cos(k) + .765 * cos(1.7 * k + f)); q *= 1. - stay; A += vec3(q.x, dot(g, q), q.y); yaw += (mod(atan(-r.y, r.x) - yaw + 3.14159, 6.28318) - 3.14159) * (1. - stay); leg = k * roam * 7. / s.y; step_ = (.5 - .5 * cos(u)) * (1. - stay); }
     float d = length(A + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), big = y.z > 1.5 ? drawn(s.y, d, fine, 7.) / s.y : 1.; mat3 t = mat3(cos(yaw), 0., -sin(yaw), 0., 1., 0., sin(yaw), 0., cos(yaw));
-    vec3 p_ = p; if (roam > 0.) p_.x += sin(leg) * (s.x > s.y * .5 ? (p.z > 0. ? -1. : 1.) * (p.x > .1 ? -1. : 1.) : clamp(-p.z * 9., -1., 1.)) * max(.5 - p.y, 0.) * .42 * step_;
+    vec3 p_ = p; if (roam > 0.) { if (beats > 0.) p_.y += c.y * mix(.18, sin(beat + y.y * 40.), beats > .7 ? beats : smoothstep(.9 - beats * 1.6, 1.1 - beats * 1.6, sin(gone * 2.3 + y.y * 60.) * .5 + .5)); else p_.x += sin(leg) * c.y * step_; }
     // whoever is gone up to looks up at the eye
     vec3 n_ = n, o_ = o; if (stay > 0. && s.x < s.y * .5) { float t = stay * LOOK * smoothstep(.855, .885, p.y), c_ = cos(t), s_ = sin(t), r = s.y / s.x; vec2 h = vec2(p.x, (p.y - NECK) * r), m = vec2(n.x, n.y / r); p_.x += c_ * h.x - s_ * h.y - p.x; p_.y = NECK + (s_ * h.x + c_ * h.y) / r; n_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, n.z); m = vec2(o.x, o.y / r); o_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, o.z); }
     vec3 q = own * p_ * s * big * up * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
@@ -148,8 +148,9 @@ export const STAND = [
       vec3 w = E / max(fwidth(E), vec3(1e-6)); line = (1. - smoothstep(.4, 1.3, min(w.x, min(w.y, w.z)))) * step(E.x + E.y + E.z, 26.); }
     else if (kind > 4) { // an animal, or a person and their clothes: a number that comes with each part says which it is
       float m = C.x; int shade_ = int(clamp(seed, 0., .999) * 8.); float own = fract(seed * 8.);
-      if (abs(m) < 1. || abs(m - 50.) < 2. || abs(m - 30.) < 1.) bump = kind == 5 ? (fbm(Q * vec3(26., 60., 60.)) - .5) * .5 : (fbm(vec3(Q.x * 9. + Q.z * 9., Q.y * 2.6, Q.z * 7. + seed * 9.)) - .5) * .8;
+      if (abs(m) < 1. || abs(m - 50.) < 2. || abs(m - 30.) < 1. || abs(m - 40.) < 1.) bump = kind == 5 ? (fbm(Q * vec3(26., 60., 60.)) - .5) * .5 : (fbm(vec3(Q.x * 9. + Q.z * 9., Q.y * 2.6, Q.z * 7. + seed * 9.)) - .5) * .8;
       if (abs(m - 50.) < 2. && sin((m - 50.) * 62. + Q.y * 5. + 2. * noise(Q * 7.)) > .05) c = mix(ink, paper, dark > .5 ? .75 : .12);
+      if (abs(m - 40.) < 1.) { float px = length(fwidth(Q)); vec2 u = vec2(Q.x * 1.3 + Q.y * .4, Q.y + Q.z); c = mix(c, mix(c, ink, dark > .5 ? -.35 : .55), smoothstep(.1, .45, sin(Q.x * 44. + 5. * noise(Q * 9. + seed * 7.)) + noise(Q * 31.) - .7) * smoothstep(-.4, .4, n.y + .3) * .7); bump -= .5 * smoothstep(.12, .02, worley(u * 90.)) * smoothstep(.006, .002, px); }
       if (abs(m - 30.) < 1.) c = mix(mix(c, ink, dark > .5 ? -.0 : .4), matter, .3);
       if (abs(m - 99.) < 1.) c = dark > .5 ? mix(paper, ink, .06) : mix(ink, paper, .06);
       if (abs(m + 99.) < 1.) c = vec3(.80, .70, .50);

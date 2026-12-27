@@ -46,15 +46,19 @@ const [ABOVE, BELOW]: readonly (readonly LonLat[])[] = [
   ],
 ];
 
-export type Drawn = keyof typeof models | 'house';
+export type Drawn = keyof typeof models | 'house' | 'person' | Going;
+/** What goes about: like a sheep or a horse, like a lizard or a bird on its feet, and what is in the air. */
+export type Going = 'beast' | 'creature' | 'flier';
 /** How each kind is drawn. What there is no shape for yet is left out, and so is what is too small to be made out. */
 export interface Look {
   readonly shape: Drawn;
   readonly colour: string;
-  /** The other colours of a house. */
+  /** The other colours of a house, or the coats that one of a kind can have. */
   readonly colours: readonly string[];
   /** Metres in a second for what walks, and when it does. */
   readonly pace?: number;
+  /** How high it is for its breadth. */
+  readonly ratio: number;
   readonly awake?: Kind['awake'];
   /** How many keep together. */
   readonly together?: Kind['together'];
@@ -66,16 +70,26 @@ const SHAPES: Partial<Record<Kind['shape'], Drawn>> = {
   ...{ broadleaf: 'broadleaf', conifer: 'conifer', palm: 'palm', 'tree-fern': 'fern', fern: 'fern' },
   ...{ grass: 'grass', reed: 'grass', herb: 'herb', house: 'house', tent: 'house', person: 'person' },
 };
+/**
+ * Which of its colours a whole animal can have. A list also names the colour of a belly or a beak, and those are far from
+ * the first one: a penguin is black with a white front, and none is all white.
+ */
+export function coats(colours: readonly string[]): readonly string[] {
+  const parts = (c: string): number[] => [1, 3, 5].map((i) => Number.parseInt(c.slice(i, i + 2), 16) / 255);
+  const first = parts(colours[0]!);
+  return colours.filter((c) => Math.hypot(...parts(c).map((v, i) => v - first[i]!)) < 0.37);
+}
 function shapeOf(k: Kind): Drawn | undefined {
   if (k.shape === 'shrub') return k.high[1] > 0.7 ? 'broadleaf' : 'herb';
-  const beast = k.shape === 'four-legs' || k.shape === 'two-legs';
-  if (!beast) return SHAPES[k.shape];
+  if (k.id === 'australopithecus') return 'person';
+  if (k.shape === 'bird' && (k.moves ?? 0) > 5) return k.wide[1] < 0.35 ? undefined : 'flier';
+  if (k.shape === 'crocodile') return k.wide[1] < 1.4 ? undefined : 'creature';
+  if (k.shape !== 'four-legs' && k.shape !== 'two-legs' && k.shape !== 'bird') return SHAPES[k.shape];
   if (k.high[1] < 0.4) return undefined;
-  return k.shape === 'two-legs'
-    ? 'strider'
-    : k.made[0] === 'fur' || k.made[0] === 'wool' || k.made[0] === 'skin-mammal'
-      ? 'beast'
-      : 'saurian';
+  return k.shape === 'four-legs' &&
+    (k.made[0] === 'fur' || k.made[0] === 'wool' || k.made[0] === 'skin-mammal')
+    ? 'beast'
+    : 'creature';
 }
 function looksOf(kinds: readonly Kind[]): Looks {
   const looks: Record<string, Look> = {};
@@ -83,8 +97,13 @@ function looksOf(kinds: readonly Kind[]): Looks {
     const shape = shapeOf(k);
     if (!shape) continue;
     looks[k.id] = {
-      ...{ shape, colour: k.colours[0]!, colours: k.colours },
-      ...(k.moves && { pace: k.moves, awake: k.awake, together: k.together }),
+      ...{
+        shape,
+        colour: k.colours[0]!,
+        colours: shape === 'creature' || shape === 'flier' ? coats(k.colours) : k.colours,
+      },
+      ...{ ratio: (k.high[0] + k.high[1]) / (k.wide[0] + k.wide[1]) },
+      ...(k.moves && { pace: Math.min(k.moves, 9), awake: k.awake, together: k.together }),
       ...(k.months && (shape === 'broadleaf' || k.id === 'siberian-larch') && { months: k.months }),
     };
   }
