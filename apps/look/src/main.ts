@@ -2,6 +2,7 @@ import { shader as airCode } from '../../../content/forms/air/form.ts';
 import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
 import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
 import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
+import shrubCode from '../../../content/forms/shrub/shrub.wgsl?raw';
 import { temple } from '../../../content/forms/temple/sounion.ts';
 import stoneCode from '../../../content/forms/temple/stone.wgsl?raw';
 import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
@@ -19,6 +20,7 @@ import realCode from '../wgsl/real.wgsl?raw';
 import screenCode from '../wgsl/screen.wgsl?raw';
 import settleCode from '../wgsl/settle.wgsl?raw';
 import shadowCode from '../wgsl/shadow.wgsl?raw';
+import shrubPass from '../wgsl/shrub.wgsl?raw';
 import stonePass from '../wgsl/stone.wgsl?raw';
 import toneCode from '../wgsl/tone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
@@ -27,6 +29,7 @@ import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu
 import { load } from './land.ts';
 import { CELLS, piece, pieces } from './net.ts';
 import { panel } from './panel.ts';
+import { plants } from './plants.ts';
 import { steer } from './steer.ts';
 import {
   add,
@@ -135,32 +138,40 @@ async function main() {
   ) as [GPUBindGroup, GPUBindGroup];
   const common = [sharedCode, noiseCode, frameCode, airNumbers(13), airCode, squaresCode, seaCode].join('\n');
   const make = (name: string, ...more: string[]) => shader(device, name, [common, ...more].join('\n'));
-  const [groundM, stoneM, waterM, airM, openM, lightM, settleM, realM, drawnM, bloomM] = await Promise.all([
-    make(
-      'ground',
-      `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
-      earthCode,
-      cornerCode,
-      paintedCode,
-      groundCode.replace('SHADE *', 'F.shade[CASCADE] *'),
-    ),
-    make(
-      'stone',
-      'override CASCADE = 0; ',
-      earthCode,
-      stoneCode,
-      paintedCode,
-      stonePass.replace('SHADE *', 'F.shade[CASCADE] *'),
-    ),
-    make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
-    make('air', screenCode, airPass),
-    make('open', screenCode, openCode),
-    make('light', screenCode, shadowCode, lightCode),
-    make('settle', screenCode, settleCode),
-    make('real', screenCode, toneCode, realCode),
-    make('drawn', screenCode, toneCode, drawnCode),
-    shader(device, 'bloom', bloomCode),
-  ]);
+  const [groundM, stoneM, shrubM, waterM, airM, openM, lightM, settleM, realM, drawnM, bloomM] =
+    await Promise.all([
+      make(
+        'ground',
+        `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
+        earthCode,
+        cornerCode,
+        paintedCode,
+        groundCode.replace('SHADE *', 'F.shade[CASCADE] *'),
+      ),
+      make(
+        'stone',
+        'override CASCADE = 0; ',
+        earthCode,
+        stoneCode,
+        paintedCode,
+        stonePass.replace('SHADE *', 'F.shade[CASCADE] *'),
+      ),
+      make(
+        'shrub',
+        'override CASCADE = 0; ',
+        shrubCode,
+        paintedCode,
+        shrubPass.replace('SHADE *', 'F.shade[CASCADE] *'),
+      ),
+      make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
+      make('air', screenCode, airPass),
+      make('open', screenCode, openCode),
+      make('light', screenCode, shadowCode, lightCode),
+      make('settle', screenCode, settleCode),
+      make('real', screenCode, toneCode, realCode),
+      make('drawn', screenCode, toneCode, drawnCode),
+      shader(device, 'bloom', bloomCode),
+    ]);
 
   const PAINT: GPUTextureFormat[] = ['rgba8unorm-srgb', 'rgba16float', 'rgba8unorm', 'rg16float'];
   const own = (...entries: Omit<GPUBindGroupLayoutEntry, 'visibility'>[]) =>
@@ -253,6 +264,37 @@ async function main() {
     r.setIndexBuffer(stoneThrees, 'uint32');
     r.drawIndexed(built.threes.length);
   };
+  const grown = await plants(device, land, shrink);
+  const shrubLayout = device.createPipelineLayout({ bindGroupLayouts: [layout, grown.layout] });
+  const shrubLine = device.createRenderPipeline({
+    label: 'shrub',
+    layout: shrubLayout,
+    vertex: { module: shrubM, entryPoint: 'shrub_net', buffers: grown.buffers },
+    primitive: { topology: 'triangle-list', cullMode: 'none' },
+    depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+    fragment: { module: shrubM, entryPoint: 'shrub_paint', targets: PAINT.map((f) => ({ format: f })) },
+  });
+  const shrubShade = REACH.map((_, i) =>
+    device.createRenderPipeline({
+      label: `shrub shade ${i}`,
+      layout: shrubLayout,
+      vertex: {
+        module: shrubM,
+        entryPoint: 'shrub_shade',
+        buffers: grown.buffers,
+        constants: { CASCADE: i },
+      },
+      primitive: { topology: 'triangle-list', cullMode: 'none' },
+      depthStencil: {
+        format: 'depth32float',
+        depthCompare: 'greater',
+        depthWriteEnabled: true,
+        depthBias: -2,
+        depthBiasSlopeScale: -2,
+      },
+      fragment: { module: shrubM, entryPoint: 'shrub_dark', targets: [] },
+    }),
+  );
   const pass = (module: GPUShaderModule, entryPoint: string, to: GPUTextureFormat, l: GPUBindGroupLayout) =>
     device.createRenderPipeline({
       label: entryPoint,
@@ -534,6 +576,9 @@ async function main() {
         r.setPipeline(groundShade[k]!);
         net_(r, near[k]!, kept);
         stones(r, stoneShade[k]!);
+        r.setPipeline(shrubShade[k]!);
+        r.setBindGroup(1, grown.group);
+        grown.draw(r, eye.at, [], 1, { at: c, reach });
       }
       r.end();
     });
@@ -554,7 +599,12 @@ async function main() {
       });
       r.setPipeline(groundLine);
       net_(r, nodes, n);
-      if (nearTemple) stones(r, stoneLine);
+      if (nearTemple) {
+        stones(r, stoneLine);
+        r.setPipeline(shrubLine);
+        r.setBindGroup(1, grown.group);
+        grown.draw(r, eye.at, planes);
+      }
       r.end();
     }
     const full = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup | undefined, name: string) => {
