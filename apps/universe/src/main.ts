@@ -1,7 +1,7 @@
 import { thing } from '@hkp/chosen';
 import { Around } from './around.ts';
 import { COATS, Ground, LEAN } from './ground/ground.ts';
-import { lightAt, morning, paceAt, turnedBy } from './ground/light.ts';
+import { forenoon, HURRIED, lightAt, morning, paceAt, turnedBy, waking } from './ground/light.ts';
 import { EXAMPLE, PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
@@ -371,10 +371,10 @@ function below(base = eye.base): [lon: number, lat: number] {
   const [x, y, z] = turned(back(places.earth.frame), [base[6], base[7], base[8]]);
   return [Math.atan2(-z, x) / RAD, Math.asin(clamp(y, -1, 1)) / RAD];
 }
-/** Where the middle of the view is, in metres east and south of a piece of land. */
-function from(spot: Spot, t: number): [number, number] {
+/** Where the middle of the view is, or another place on the Earth, in metres east and south of a piece of land. */
+function from(spot: Spot, t: number, at?: readonly [lon: number, lat: number]): [number, number] {
   const [lon, lat] = earth.carried(spot, t);
-  const b = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
+  const b = at ? local(...at) : turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const p = local(lon, lat);
   const [e, s] = earth.ways(spot, t);
   if (dot(b, p) < 0.9) return [1e9, 1e9];
@@ -383,11 +383,12 @@ function from(spot: Spot, t: number): [number, number] {
 /** How high the eye is at most when it can be said to be at the ground, in metres. */
 const LOW = 5000;
 /** The way down to the ground, if the eye is on it and comes from far up. */
-function coming(): Trip | undefined {
+function descent(): Trip | undefined {
   const T = eye.trip;
   const [low, start, , end] = [Math.log(LOW), ...(T?.high ?? [0, 0, 0])];
-  return T?.to === 'earth' && land.ready && start! > low && end! < low ? T : undefined;
+  return T?.to === 'earth' && start! > low && end! < low ? T : undefined;
 }
+const coming = (): Trip | undefined => (land.ready ? descent() : undefined);
 /** Makes a piece of land the one that the ground is measured from. */
 function hold(one: Spot): void {
   if (plot !== one) land.settle(one.lon, one.lat);
@@ -412,11 +413,19 @@ function overLand(t: number): [number, number] | undefined {
   land.settle(plot.lon, plot.lat);
   return from(plot, t);
 }
+/** What a hand is over while it brings the eye nearer, in degrees, and when it last did so. */
+let led: { readonly at: readonly [lon: number, lat: number]; readonly sec: number } | undefined;
+/** From so high up it is clear enough where a hand is going, in metres, and so soon after it has stopped it is not going anywhere. */
+const [LEADS, STOPS] = [1e5, 2];
 /** Has the ground grown that the eye is on the way to, while it is still far up. */
 function ahead(): void {
   const T = coming();
   if (!T) {
-    land.expect(undefined, eye.high);
+    const leads = led && sec - led.sec < STOPS && !eye.trip && eye.high < LEADS && plot;
+    const to = leads && from(plot!, is.ago, led!.at);
+    const goal = { ago: is.ago, high: AROUND, tip: eye.tip, focal, lens: lens(), speed: speedAt(is.ago) };
+    if (to && Math.hypot(...to) < LEADS) land.lead(goal, to, eye.high);
+    else land.expect(undefined, eye.high);
     return;
   }
   const ago = sweep?.to ?? is.ago;
@@ -432,8 +441,12 @@ let [stride, waited] = [1, 0];
 const [SLOW, PATIENT] = [0.05, 8];
 /** So much of a moment goes by on the way of the eye. It does not come down to a spot before that is grown. */
 function going(dt: number): number {
-  const early = !!coming() && eye.high < land.floor && waited < PATIENT;
+  const early =
+    waited < PATIENT &&
+    (still.matches ? !!descent() && (!land.ready || land.floor > 0) : !!coming() && eye.high < land.floor);
   if (early) waited += dt;
+  // whoever wants nothing to move sees nothing of the way, and is there as soon as the ground is
+  if (still.matches) return early ? 0 : Number.POSITIVE_INFINITY;
   stride += ((early ? SLOW : 1) - stride) * (1 - Math.exp(-dt * 5));
   return dt * stride;
 }
@@ -2036,9 +2049,12 @@ let runNext = false;
 universe.carry(({ object, across, year, at, running }) => {
   const id = (object ?? eye.trip?.to ?? eye.place.id) as PlaceId;
   const stays = object === undefined;
+  const high = across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined;
+  const ago = year === undefined ? undefined : NOW - year;
+  const lands = id === 'earth' && at && high !== undefined && high < SEASONS;
   go_(id, {
-    ago: year === undefined ? undefined : NOW - year,
-    high: across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined,
+    ago: lands && ago !== undefined ? waking(ago, at[1]) : ago,
+    high,
     view:
       at && places[id].radius ? facing(places[id], at[0] * RAD, at[1] * RAD) : stays ? eye.view : undefined,
     run: running,
@@ -2066,12 +2082,28 @@ function go_(id: PlaceId, how: Going = {}): void {
     high: how.high ?? eye.stand,
     ...(look && { view: look }),
     ...(how.seconds && { seconds: how.seconds }),
+    soon:
+      !!how.seconds ||
+      (id === 'earth' && eye.place.id === id && (how.high ?? eye.stand) < LOW && eye.high > LOW),
   });
   sweep = Math.abs(to - is.ago) > 1e-6 ? { from: is.ago, to } : undefined;
   is.running = false;
   runNext = how.run ?? true;
   acted++;
-  if (still.matches) step(20);
+  if (!still.matches) return;
+  [is.ago, sweep] = [to, undefined];
+  ahead();
+  step(0);
+}
+/** Nobody can tell from higher than this what season it is, in metres. */
+const SEASONS = 4e4;
+/** Whoever comes down by hand while time runs comes out of heights where days fly past, so they have not chosen an hour either. */
+function arise(h0: number): void {
+  if (eye.place.id !== 'earth' || !plot || is.ago < 1e-6) return;
+  if (is.running) {
+    if (paceAt(h0) > HURRIED && paceAt(eye.high) <= HURRIED) is.ago = forenoon(is.ago);
+  } else if (h0 > SEASONS && eye.high <= SEASONS && !universe.state.track)
+    is.ago = waking(is.ago, below()[1]);
 }
 /** The moment to arrive at, when none was asked for: the same one, unless there would be nothing there to see. */
 function fitting(id: PlaceId, t: number): number {
@@ -2123,6 +2155,8 @@ function toward(by: number, x: number, y: number): void {
     pull[0] += (x - mid[0]) * (1 - 1 / k) * k;
     pull[1] += (y - mid[1]) * (1 - 1 / k) * k;
   }
+  const at = k < 1 && eye.high < LEADS ? ground(x, y) : undefined;
+  if (at) led = { at, sec };
 }
 /** How much further the ground has to come so that the place under the hand stays there, while the eye catches up. */
 const pull: [number, number] = [0, 0];
@@ -2303,6 +2337,7 @@ function step(dt: number): void {
   } else {
     const h0 = eye.high;
     eye.step(dt, where);
+    arise(h0);
     // the ground moves as the eye comes nearer, so that what was under the hand stays under it
     if (Math.abs(pull[0]) + Math.abs(pull[1]) > 0.01) {
       const left =

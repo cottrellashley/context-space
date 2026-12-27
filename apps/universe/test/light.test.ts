@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { leafed, lightAt, morning, paceAt, turnedBy } from '../src/ground/light.ts';
+import { forenoon, leafed, lightAt, morning, paceAt, turnedBy, waking } from '../src/ground/light.ts';
 
 const HOUR = 1 / 8766;
 /** A moment of 2001, from the days of the year that have gone by. */
@@ -48,6 +48,20 @@ it('comes down on a morning of the same year', () => {
   expect(Math.floor(2026 - morning(274, 40))).toBe(1752);
   expect(Math.floor(2026 - morning(0, 40))).toBe(2025);
   expect(lightAt(morning(274, 40), 40, HOUR / 60).day).toBe(1);
+});
+it('makes a morning of a date that does not say an hour, and leaves one that does as it is', () => {
+  // the first of March at midnight, and at six in the evening
+  expect(waking(at(59), 40)).toBeCloseTo(at(59 + 10 / 24), 6);
+  expect(waking(at(59.75), 40)).toBe(at(59.75));
+  // a year on its own is a morning in summer, on both halves of the Earth
+  expect(waking(274, 40)).toBe(morning(274, 40));
+  expect(waking(274, -40)).toBe(morning(274, -40));
+  expect(waking(66e6, 40)).toBe(morning(66e6, 40));
+  // and today stays today
+  expect(waking(0, 40)).toBe(0);
+});
+it('finds the morning of the same day', () => {
+  for (const hour of [0, 0.3, 0.99]) expect(forenoon(at(59 + hour))).toBeCloseTo(at(59 + 10 / 24), 6);
 });
 it('knows when an oak has leaves', () => {
   const months = [4, 5, 6, 7, 8, 9, 10];
