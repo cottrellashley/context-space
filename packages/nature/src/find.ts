@@ -137,18 +137,6 @@ const BARE: Readonly<Record<string, Looks>> = {
 };
 const looksOf = (cover: Cover, ground: string): Looks | undefined =>
   cover === 'sea' && (ground === 'ice' || ground === 'sea-ice') ? 'ice' : (LIKE[cover] ?? BARE[ground]);
-/** What one goes into where nothing stands. */
-const MADE: Readonly<Record<string, string>> = {
-  mud: 'soil',
-  basalt: 'rock',
-  lava: 'rock',
-  'stone-cobble': 'rock',
-  snow: 'ice',
-  'sea-ice': 'ice',
-  granite: 'rock',
-  schist: 'rock',
-  'sea-water': 'water',
-};
 const TREES = new Set(['broadleaf', 'conifer', 'palm', 'tree-fern']);
 const BUILT = new Set(['house', 'fence', 'tent']);
 export type Pair = readonly [number, number];
@@ -191,7 +179,7 @@ function grown(s: Setting) {
       return {
         cover: p.cover,
         ...(like ? { like } : {}),
-        made: MADE[p.ground] ?? p.ground,
+        made: p.ground,
         share: placed.has(p.cover) ? 0 : p.share,
         wide: middle(p.across),
         // with no water drawn, the low ground is where the wet places are

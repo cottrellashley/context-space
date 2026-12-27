@@ -5,6 +5,8 @@ import type { Holds, Realm, Setting, Zone } from './types.ts';
 /** From here on today's map of the kinds of country holds. Before that a spot goes by how far north it lies. */
 const NOW = -9700;
 const LAST = 2026;
+/** So many years it took until the country after the ice age was as it is now. */
+const THAW = 1200;
 const PEOPLED = 10_000;
 const OCEANS = ['atlantic', 'indian-ocean', 'pacific-ocean'] as const;
 /** The numbers on the older map are for steps of so many degrees. */
@@ -132,8 +134,8 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
  * those lines run, and without them wherever the cells of the map do.
  *
  * With `people` the last 11,700 years have fields, villages and towns, as they plausibly were in each region. That is about 7,000
- * settings, which is too many to make at once. So `settings` then has only the others, and `lived(number)` makes the dozen that
- * the map `country` has under one number, in about two thousandths of a second. `peopled` lists those numbers.
+ * settings, which is too many to make at once. So `settings` then has only the others, and `late` makes the dozen that the map
+ * `country` has under one number when somebody comes near, in about two thousandths of a second.
  */
 export function wholeEarth(t: Tables, coasts?: Coasts, people?: People) {
   const { codes, maps } = mapsOf(t.zones, people);
@@ -191,11 +193,17 @@ export function wholeEarth(t: Tables, coasts?: Coasts, people?: People) {
     settings,
     kinds: people ? drawnKinds(t) : kinds,
     ...(people && {
-      lived,
-      peopled: [...codes.country.values()].filter((c) => c.region).map((c) => c.code),
+      late: {
+        chart: 'country',
+        on: [...codes.country.values()].filter((c) => c.region).map((c) => c.code),
+        made: lived,
+      },
     }),
     charts: [
-      { name: 'country', cell: t.zones.cell, rows: maps.country, from: NOW, sea: sea('country') },
+      {
+        ...{ name: 'country', cell: t.zones.cell, rows: maps.country, sea: sea('country') },
+        ...{ from: NOW, comes: THAW },
+      },
       { name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW, sea: sea('belts') },
     ],
     ...(coasts && { shores: shoresOf(coasts) }),

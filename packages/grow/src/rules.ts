@@ -11,6 +11,17 @@ export interface Nature {
   readonly kinds: Readonly<Record<string, Kind>>;
   readonly charts?: readonly Chart[];
   readonly shores?: Shores;
+  readonly late?: Late;
+}
+/**
+ * Settings that are only made once somebody looks at a place of theirs, because there are too many to make them all at once. No
+ * other setting may be at the same numbers of the same map.
+ */
+export interface Late {
+  readonly chart: string;
+  readonly on: readonly number[];
+  /** All of those that are at one number, with no gap in time between them. It has to be the same each time. */
+  made(number: number): readonly Setting[];
 }
 /**
  * Where the land ends. Each ring goes once round a piece of land, or round a lake, and is a flat list of longitude and latitude
@@ -33,6 +44,8 @@ export interface Chart {
   readonly rows: readonly (readonly number[])[];
   readonly from?: number;
   readonly to?: number;
+  /** How many years it took until the land was as this map has it and no longer as the one before. */
+  readonly comes?: number;
   /** Which of the numbers are for the sea. */
   readonly sea?: readonly number[];
 }
@@ -96,7 +109,7 @@ export interface Patch {
   readonly lies?: 'high' | 'low' | 'water' | 'any';
   readonly holds: readonly Holding[];
   readonly plan?: Streets;
-  /** What one goes into where nothing stands: soil, rock, sand, ice or water. */
+  /** What one goes into where nothing stands, such as soil, granite or snow. */
   readonly made?: string;
 }
 /** So many of one kind on a square kilometre. */

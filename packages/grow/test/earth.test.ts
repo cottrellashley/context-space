@@ -195,7 +195,7 @@ describe('hands beside the page', () => {
     expect(near.missing).toBe(0);
     expect(here.length).toBeGreaterThan(3);
     expect(plain(far.look(look))).toEqual(plain(here));
-    expect(far.look(look)[0]!.setting).toBe(nature.settings[0]);
+    expect(far.look(look)[0]!.setting).toEqual(nature.settings[0]);
     expect(far.rules(look.at, 1500)?.setting.id).toBe('north');
   });
   it('are not asked for more than they can do, nor for the same twice', () => {

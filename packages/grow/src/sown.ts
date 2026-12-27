@@ -44,23 +44,42 @@ const middle = (r: readonly [number, number]): number => (r[0] + r[1]) / 2;
 /** Without a word about it, something is seen from as far as it is a 200th of the view. */
 const acrossOf = (k: Kind): number => k.across ?? Math.max(middle(k.high), middle(k.wide)) * 200;
 
-/** Everything that the settings have rows for. `kinds` are the names, in the order of their numbers. */
-export function sownIn(nature: Nature, kinds: readonly string[], radius = EARTH): Map<Setting, Sown[]> {
-  const all = new Map(nature.settings.map((s) => [s, rowsOf(nature, s, kinds, radius)]));
-  // where the same trees go on standing from one setting to the next, their squares have to be as large in both
-  const most = new Map<number, number>();
-  for (const { salt, level } of [...all.values()].flat())
-    most.set(salt, Math.max(most.get(salt) ?? 0, level));
-  for (const [setting, rows] of all) {
-    const even = rows.map((r): Sown => {
-      const finest = most.get(r.salt)!;
-      const level = finest - r.level <= 2 ? finest : r.level;
-      const part = r.part / 4 ** (level - r.level);
-      return { ...r, level, part, deep: part > 0.2 ? 0 : part > 0.05 ? 1 : 2 };
-    });
-    all.set(setting, even);
+/** Everything that the settings have rows for. */
+export class Sowing {
+  readonly #nature: Nature;
+  readonly #names: readonly string[];
+  readonly #radius: number;
+  readonly #rows = new Map<Setting, readonly Sown[]>();
+  readonly #finest = new Map<number, number>();
+
+  /** `names` are those of the kinds, in the order of their numbers. */
+  constructor(nature: Nature, names: readonly string[], radius = EARTH) {
+    [this.#nature, this.#names, this.#radius] = [nature, names, radius];
+    const all = nature.settings.map((s) => [s, rowsOf(nature, s, names, radius)] as const);
+    for (const { salt, level } of all.flatMap(([, rows]) => rows))
+      this.#finest.set(salt, Math.max(this.#finest.get(salt) ?? 0, level));
+    for (const [s, rows] of all) this.#rows.set(s, rows.map(this.#even));
   }
-  return all;
+  /** The rows of a setting. One that is made late gets the very same rows, whichever came before it. */
+  of(setting: Setting): readonly Sown[] {
+    let own = this.#rows.get(setting);
+    if (!own) {
+      own = rowsOf(this.#nature, setting, this.#names, this.#radius).map(this.#even);
+      this.#rows.set(setting, own);
+    }
+    return own;
+  }
+  /**
+   * Where the same trees go on standing from one setting to the next, their squares have to be as large in both. So they are as
+   * large as the smallest ones that any setting has for them. For what is only in late settings nobody knows those, and there
+   * the squares go in steps of two levels, so that much the same number comes out as the same.
+   */
+  readonly #even = (r: Sown): Sown => {
+    const finest = this.#finest.get(r.salt) ?? 2 * Math.ceil(r.level / 2);
+    const level = finest >= r.level && finest - r.level <= 2 ? finest : r.level;
+    const part = r.part / 4 ** (level - r.level);
+    return { ...r, level, part, deep: part > 0.2 ? 0 : part > 0.05 ? 1 : 2 };
+  };
 }
 
 function rowsOf(nature: Nature, setting: Setting, kinds: readonly string[], radius: number): Sown[] {

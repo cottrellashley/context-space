@@ -13,8 +13,9 @@ import {
   type Vec,
   wideOf,
 } from './cells.ts';
+import { type Ruled, ruled } from './ground.ts';
 import type { Hand } from './hands.ts';
-import type { Nature, Setting } from './rules.ts';
+import type { Nature } from './rules.ts';
 import { Seeds } from './seeds.ts';
 import { shown } from './show.ts';
 import { levelOf } from './sown.ts';
@@ -24,7 +25,7 @@ import type { Kept, Tile } from './tile.ts';
 export interface Look {
   /** The spot in the middle of the view. */
   readonly at: LonLat;
-  /** Where the eye is, in metres east, north and up from there. */
+  /** Where the eye is, in metres east, north and up from the ground there, however high that lies over the sea. */
   readonly eye: Vec;
   /** How large one pixel looks from the eye: how wide it is at a distance of one metre, in metres. */
   readonly fine: number;
@@ -34,7 +35,10 @@ export interface Look {
   readonly year: number;
   /** How many years go by in a second, less than nothing when time runs back. Nobody sees a tree while centuries go by. */
   readonly speed?: number;
-  /** Whether a ball can be in the picture, by its middle in metres from the spot, and by its size. Left out, all are. */
+  /**
+   * Whether a ball can be in the picture, by its middle in metres from the spot, and by its size. Left out, all are. How high
+   * the ground is comes to light only when it is grown, so the balls are told of as if all of it lay as high as the spot.
+   */
   sees?(at: Vec, wide: number): boolean;
   /** For a picture of one moment: all of it is grown before `look` comes back, however long that takes. */
   readonly whole?: boolean;
@@ -174,10 +178,7 @@ export class Land {
    * What is written about one spot at one date, for whoever wants to read the rules that it is grown from. If hands do the
    * growing, it is only known for what is in view.
    */
-  rules(
-    at: LonLat,
-    year: number,
-  ): { readonly setting: Setting; readonly patch: Setting['patches'][number] | undefined } | undefined {
+  rules(at: LonLat, year: number): Ruled | undefined {
     if (!this.#hands.length) return this.#seeds.rules(at, year);
     const p = fromLonLat(at);
     let best: Tile | undefined;
@@ -194,7 +195,7 @@ export class Land {
       if (far < near) [near, k] = [far, i];
     }
     const setting = best.settings[whose[k]!];
-    return setting && { setting, patch: setting.patches[patch[k]!] };
+    return setting && ruled(setting, patch[k]!);
   }
 
   /**
@@ -416,10 +417,10 @@ export class Land {
   }
   /** Where nothing stands, the reader goes into the ground. */
   #under({ at, year }: Look): Aim | undefined {
-    const patch = this.rules(at, year)?.patch;
-    if (!patch?.made) return undefined;
+    const { made, patch } = this.rules(at, year) ?? {};
+    if (!made) return undefined;
     const none = { ground: 0, high: 0, wide: 0, turn: 0, from: -Infinity, to: Infinity };
-    return { kind: patch.cover, made: patch.made, seed: 1, at, ...none };
+    return { kind: patch?.cover ?? made, made, seed: 1, at, ...none };
   }
 }
 

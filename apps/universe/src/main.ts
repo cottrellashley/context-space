@@ -2324,8 +2324,11 @@ Object.assign(window, {
       const v = speedAt(is.ago);
       is.ago = o.run ? is.ago : when;
       settle(1);
-      draw(1);
-      draw(1);
+      // how high the eye goes follows from the ground, so what can be seen is only known once that is there
+      for (let i = 0; i < 3; i++) {
+        await land.grown();
+        draw(1);
+      }
       for (let i = 0; i < 90; i++) tell(1 / 30);
       is.running = false;
       return { ago: is.ago, speed: v, high: eye.high };

@@ -7,12 +7,28 @@ const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * 
 const [HILLS, VALLEY, BANK] = [9000, 1800, 200];
 /** The hills are the same in every setting, so that they stay where they are when the woods on them go. */
 const RELIEF = seedOf('hills');
-/** So many spots are looked at to find out where each patch has to end, so that it takes up its share. */
-const SPOTS = 2400;
+/**
+ * So many spots are looked at to find out where each patch has to end, so that it takes up its share. For one that takes up less
+ * than `FEW` of them, such as the towns of a country, it goes by many more.
+ */
+const [SPOTS, FEW, MORE] = [2400, 60, 32_768];
 /** What a spot can be if it is none of the patches: known water that no patch is made of, or the beach. */
 export const [WATER, BEACH] = [-2, -3];
 /** The pieces are too small there to say which one it is. */
 export const MIXED = -4;
+/** What is written about one spot: the setting, the patch of it if it is one, and what one goes into there if nothing stands on it. */
+export interface Ruled {
+  readonly setting: Setting;
+  readonly patch: Patch | undefined;
+  readonly made: string | undefined;
+}
+export function ruled(setting: Setting, part: number): Ruled {
+  const patch = setting.patches[part];
+  if (part === WATER || part === BEACH) return { setting, patch, made: part === WATER ? 'water' : 'sand' };
+  // where the pieces are too small to be told apart, the largest part stands for all of them
+  const { made } = patch ?? setting.patches.reduce((a, b) => (b.share > a.share ? b : a));
+  return { setting, patch, made };
+}
 const [WET, SAND, ICE, MANY] = [
   LOOKS.indexOf('water'),
   LOOKS.indexOf('sand'),
@@ -24,6 +40,8 @@ const [STRAND, REACHES] = [130, 2600];
 const STRANDS = seedOf('beach');
 /** A sort of river is left out of a net if from one to the next there are fewer cells than this. */
 const PLAIN = 1.6;
+/** A river is part of what covers the ground if the cells of the net are no wider than this part of it. */
+const BROAD = 0.4;
 
 /**
  * Rivers that nobody wrote down run along where smooth chance is 0. So each of them winds on and never ends, and they are
@@ -163,8 +181,12 @@ export class Ground {
         const likes = left.map(({ i, p }) =>
           usual ? this.#likes(patch, usual.by(i, k), usual.high(i), p) : this.#fits(patch, k, p),
         );
-        const want = Math.min(left.length, Math.round((patch.share / (1 - gone)) * many));
-        const least = want ? Float64Array.from(likes).sort()[likes.length - want]! : Number.POSITIVE_INFINITY;
+        const part = patch.share / (1 - gone);
+        const want = Math.min(left.length, Math.round(part * many));
+        const end = (): number =>
+          want ? Float64Array.from(likes).sort()[likes.length - want]! : Number.POSITIVE_INFINITY;
+        const rare = usual && part > 0 && part * SPOTS < FEW && patch.lies !== 'water';
+        const least = rare ? usual.least(patch.lies ?? 'any', part) : end();
         this.#least.push(least);
         left = left.filter((_, i) => likes[i]! < least);
       }
@@ -195,7 +217,7 @@ export class Ground {
       this.#look(p);
       return by * 0.35 - Math.min(this.#off, 6000) / 3000;
     }
-    return by * 0.6 + (patch.lies === 'high' ? 1 : -1) * (high - 0.5);
+    return liking(patch.lies, by, high);
   }
   /** Works out the hill and the water of a spot, once. What is too small for a net with such cells is left out. */
   #look(p: Vec, cell = 0): void {
@@ -315,9 +337,12 @@ export class Ground {
     }
     if (this.#stream >= 0) {
       this.#look(p, cell);
-      sure[WET] = Math.max(sure[WET]!, -this.#off);
       if (this.#off <= 0 && found === -1) found = this.#stream;
-      out = Math.min(out, this.#off);
+      // on a net that is wider than the river it is only told by how far its middle is, or it would blur over all of the land
+      if (cell < RIVERS[0].wide * this.wet[0] * BROAD) {
+        sure[WET] = Math.max(sure[WET]!, -this.#off);
+        out = Math.min(out, this.#off);
+      }
     }
     const blurred = this.blurred(cell);
     let free = Number.POSITIVE_INFINITY;
@@ -355,6 +380,9 @@ export class Ground {
   }
 }
 
+/** How much a spot is the sort of place where a patch is, by chance and by how high the spot lies. */
+const liking = (lies: 'high' | 'low' | 'any', by: number, high: number): number =>
+  lies === 'any' ? by : by * 0.6 + (lies === 'high' ? 1 : -1) * (high - 0.5);
 /** How much of a hill is left so far from the bank of a river, from 0 to 1. */
 const worn = (off: number, valley: number, bank: number): number =>
   0.08 * ease(off / bank) + 0.92 * ease(off / valley);
@@ -384,10 +412,17 @@ function anywhere(a: number, b: number): Vec {
 /** What chance comes to at many spots, worked out once. Each patch goes through them in an order of its own. */
 let once: { readonly by: Float64Array; readonly high: Float64Array } | undefined;
 const STRIDES = [7, 11, 13, 17, 19, 23, 29, 31, 37, 41];
-function chances(): { by(i: number, patch: number): number; high(i: number): number } {
+/** The same for how much a spot is like a patch that lies high, low or anywhere, from the least to the most. */
+const most = new Map<string, Float64Array>();
+function chances(): {
+  by(i: number, patch: number): number;
+  high(i: number): number;
+  /** How much a spot has to be like a patch, if so small a part of all spots are to be in it. */
+  least(lies: 'high' | 'low' | 'any', part: number): number;
+} {
   if (!once) {
-    once = { by: new Float64Array(SPOTS), high: new Float64Array(SPOTS) };
-    for (let i = 0; i < SPOTS; i++) {
+    once = { by: new Float64Array(MORE), high: new Float64Array(MORE) };
+    for (let i = 0; i < MORE; i++) {
       const p = anywhere(share(RELIEF, i * 2), share(RELIEF, i * 2 + 1));
       once.by[i] = land(p[0] * 900, p[1] * 900, p[2] * 900, 1, 3);
       once.high[i] = hill(p, EARTH);
@@ -397,6 +432,15 @@ function chances(): { by(i: number, patch: number): number; high(i: number): num
   return {
     by: (i, patch) => by[(i * STRIDES[patch % STRIDES.length]! + patch * 997 + 1) % SPOTS]!,
     high: (i) => high[i]!,
+    least: (lies, part) => {
+      let all = most.get(lies);
+      if (!all) {
+        // the hill of a spot has nothing to do with the chance of another one
+        all = by.map((b, i) => liking(lies, b, high[(i * 7 + 1) % MORE]!)).sort();
+        most.set(lies, all);
+      }
+      return all[MORE - Math.max(1, Math.round(part * MORE))]!;
+    },
   };
 }
 

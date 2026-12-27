@@ -1,7 +1,15 @@
+import { readFile } from 'node:fs/promises';
 import { levels } from '@hkp/depths';
 import { Land } from '@hkp/grow';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { gather } from '../src/ground/nature.ts';
+import { rules } from '../src/ground/tables.ts';
+
+const root = new URL('../../..', import.meta.url).pathname;
+vi.stubGlobal('fetch', async (url: string) => {
+  const file = await readFile(url.startsWith(root) ? url : root + url, 'utf8');
+  return { json: () => JSON.parse(file) };
+});
 
 describe('the ground', async () => {
   const known = await gather();
@@ -22,9 +30,10 @@ describe('the ground', async () => {
     expect(known.scene(-40, 75, 1500)?.leaf).toBeUndefined();
     expect(known.scene(25, 0, -2e9)?.leaf).toBeUndefined();
   });
-  it('is the same whenever it is come back to', () => {
+  it('is the same whenever it is come back to', async () => {
+    const nature = await rules();
     const grown = () => {
-      const land = new Land(known.nature, {});
+      const land = new Land(nature, {});
       const look = {
         at: [25, 0] as const,
         eye: [0, -300, 300] as const,

@@ -17,7 +17,7 @@ import {
 import { between, mix, share } from './chance.ts';
 import { asideOf, RIVERS } from './ground.ts';
 import { LOOKS, type Streets } from './rules.ts';
-import type { Place, Seeds } from './seeds.ts';
+import type { Around, Place, Seeds } from './seeds.ts';
 import { has, type Lived, livedIn, pick, ROOM, type Sown } from './sown.ts';
 import { Plan } from './streets.ts';
 import type { Kept, Things, Tile } from './tile.ts';
@@ -57,6 +57,7 @@ export class Growing {
   readonly #parts: number;
   readonly #wide: number;
   readonly #radius: number;
+  readonly #around: Around;
   readonly #all: readonly Place[];
   readonly #span: readonly [number, number];
   readonly #kept: readonly { readonly p: Vec; readonly wide: number }[];
@@ -67,15 +68,15 @@ export class Growing {
     seeds: Seeds,
     cell: Cell,
     middle: Vec,
-    all: readonly Place[],
+    around: Around,
     radius: number,
     from: number,
     to: number,
     kept: readonly Kept[],
   ) {
     [this.#seeds, this.#cell, this.#frame] = [seeds, cell, frameAt(middle)];
-    [this.#all, this.#radius, this.#span] = [all, radius, [from, to]];
-    this.#met = new Uint8Array(all.length);
+    [this.#around, this.#all, this.#radius, this.#span] = [around, around.all, radius, [from, to]];
+    this.#met = new Uint8Array(around.all.length);
     this.#kept = kept.map((k) => ({ p: fromLonLat(k.at), wide: k.wide }));
     this.#parts = 2 ** cell.level;
     this.#wide = wideOf(cell.level, radius);
@@ -100,7 +101,7 @@ export class Growing {
     const look = (a: number, b: number): void => {
       const k = b * NET + a;
       const p = this.#point(a / (NET - 1), b / (NET - 1));
-      const n = this.#seeds.at(all, p, year);
+      const n = this.#seeds.at(this.#around, p, year);
       const inland = this.#seeds.inland(p);
       const lake = this.#seeds.inLake;
       const place = all[n];
@@ -116,7 +117,7 @@ export class Growing {
         aside[k * 4 + i] = Math.min(FAR, Math.max(-FAR, far));
         half[k * 4 + i] = mouth && i < 3 ? RIVERS[i]!.wide / 2 : place.ground.half(i);
       }
-      this.#seeds.parts(all, p, year, parts);
+      this.#seeds.parts(this.#around, p, year, parts);
       let [high, blurred] = [0, 0];
       for (let i = 0; i < parts.length; i++) {
         if (!parts[i]) continue;
@@ -265,7 +266,16 @@ export class Growing {
           const p = pointOf(side, s, t);
           if (this.#all.length > 1 && !this.#seeds.has(this.#all[n]!, p)) continue;
           if (this.#patch(n, p, s, t) !== sown.patch) continue;
-          const stood = this.#seeds.stay(this.#all, n, sown, base, partAt(sown, u, v), p, lived, this.#span);
+          const stood = this.#seeds.stay(
+            this.#around,
+            n,
+            sown,
+            base,
+            partAt(sown, u, v),
+            p,
+            lived,
+            this.#span,
+          );
           if (!stood) continue;
           if (rank < 0) rank = this.#rank(x, y, top, sown);
           this.#put(n, sown, p, stood, rank - ROOM);
@@ -374,7 +384,7 @@ export class Growing {
           const p = plan.off(house.x, house.y);
           const [on, s, t] = sideOf(p);
           if (on !== side || !this.#holds(s, t) || this.#patch(n, p, s, t) !== sown.patch) continue;
-          const stood = this.#seeds.stay(this.#all, n, sown, base, part, p, lived, this.#span);
+          const stood = this.#seeds.stay(this.#around, n, sown, base, part, p, lived, this.#span);
           if (!stood) continue;
           let [a, b, l] = [x, y, up];
           while (l < own && pick(a >> 1, b >> 1, 7, l + 1, sown.salt) === (a & 1) + (b & 1) * 2) {

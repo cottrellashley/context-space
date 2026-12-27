@@ -1,5 +1,5 @@
 import type { Cell } from './cells.ts';
-import type { Nature } from './rules.ts';
+import type { Nature, Setting } from './rules.ts';
 import { Seeds } from './seeds.ts';
 import type { Kept, Tile } from './tile.ts';
 
@@ -19,39 +19,57 @@ export interface Hand {
   stop(): void;
 }
 
-/** What goes between the page and a worker. Settings go by their numbers, as both sides have all of them. */
+/** What goes between the page and a worker. A setting is sent once, with the first square that is in it, and is a number from then on. */
 type Sent = Omit<Tile, 'setting' | 'settings'> & { readonly settings: readonly number[] };
 export type ToHand =
-  { readonly nature: Nature; readonly radius: number | undefined } | (Ask & { readonly id: number });
+  { readonly start: unknown; readonly radius: number | undefined } | (Ask & { readonly id: number });
 export interface FromHand {
   readonly id: number;
   readonly tile: Sent | undefined;
-  /** The place of its own setting in the list. */
+  /** The number of its own setting, and the settings that have no number yet on the other side. */
   readonly own: number;
+  readonly fresh: readonly Setting[];
 }
 
-/** What a worker does. It keeps nothing but the rules. */
-export function working(send: (answer: FromHand, move: ArrayBuffer[]) => void): (asked: ToHand) => void {
+/**
+ * What a worker does. It keeps nothing but the rules. `rules` makes those from what the page sends first, for a worker that reads
+ * them for itself. Without it, the page sends all of them.
+ */
+export function working(
+  send: (answer: FromHand, move: ArrayBuffer[]) => void,
+  rules: (start: never) => Nature | Promise<Nature> = (start) => start,
+): (asked: ToHand) => void {
   let seeds: Seeds | undefined;
-  let numbers = new Map<unknown, number>();
-  return (asked) => {
-    if ('nature' in asked) {
-      seeds = new Seeds(asked.nature, asked.radius);
-      numbers = new Map(asked.nature.settings.map((s, i) => [s, i]));
-      return;
-    }
-    const { id, cell, from, to, brief, kept } = asked;
-    const tile = seeds?.grow(cell, from, to, brief, kept);
+  const waiting: (Ask & { readonly id: number })[] = [];
+  const numbers = new Map<Setting, number>();
+  const grow = ({ id, cell, from, to, brief, kept }: Ask & { readonly id: number }): void => {
+    const tile = seeds!.grow(cell, from, to, brief, kept);
     if (!tile) {
-      send({ id, tile: undefined, own: 0 }, []);
+      send({ id, tile: undefined, own: 0, fresh: [] }, []);
       return;
     }
     const { setting, settings, ...rest } = tile;
+    const fresh = settings.filter((s) => !numbers.has(s));
+    for (const s of fresh) numbers.set(s, numbers.size);
     const move = [...Object.values(tile.ground), ...Object.values(tile.things)]
       .filter((a) => ArrayBuffer.isView(a))
       .map((a) => a.buffer as ArrayBuffer);
     const numbered = settings.map((s) => numbers.get(s)!);
-    send({ id, tile: { ...rest, settings: numbered }, own: numbers.get(setting)! }, move);
+    send({ id, tile: { ...rest, settings: numbered }, own: numbers.get(setting)!, fresh }, move);
+  };
+  const begin = (nature: Nature, radius: number | undefined): void => {
+    seeds = new Seeds(nature, radius);
+    waiting.splice(0).forEach(grow);
+  };
+  return (asked) => {
+    if ('id' in asked) {
+      if (seeds) grow(asked);
+      else waiting.push(asked);
+      return;
+    }
+    const nature = rules(asked.start as never);
+    if (nature instanceof Promise) void nature.then((n) => begin(n, asked.radius));
+    else begin(nature, asked.radius);
   };
 }
 
@@ -61,14 +79,16 @@ export interface Post {
   addEventListener(name: 'message', heard: (e: MessageEvent<FromHand>) => void): void;
   terminate(): void;
 }
-export function handOf(nature: Nature, worker: Post, radius?: number): Hand {
+/** `start` is what the worker makes its rules from, which are the rules themselves unless it is one that reads them. */
+export function handOf(start: unknown, worker: Post, radius?: number): Hand {
   const open = new Map<number, (tile: Tile | undefined) => void>();
+  const settings: Setting[] = [];
   let count = 0;
-  worker.postMessage({ nature, radius });
-  worker.addEventListener('message', ({ data: { id, tile, own } }) => {
+  worker.postMessage({ start, radius });
+  worker.addEventListener('message', ({ data: { id, tile, own, fresh } }) => {
     const done = open.get(id);
     open.delete(id);
-    const settings = nature.settings;
+    settings.push(...fresh);
     done?.(
       tile && {
         ...tile,

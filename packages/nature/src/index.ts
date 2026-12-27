@@ -1,5 +1,6 @@
 export { type Ages, landThen } from './ages.ts';
 export {
+  drawnKinds,
   type Found,
   oceanAt,
   rulesFor,

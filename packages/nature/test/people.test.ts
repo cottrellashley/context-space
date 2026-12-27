@@ -101,9 +101,10 @@ describe('how people lived, laid over the land', () => {
   });
   it('makes the settings of one number of the map when asked, with no gap in time', () => {
     const whole = wholeEarth(t, undefined, p);
-    expect(whole.peopled!.length).toBeGreaterThan(400);
-    for (const code of whole.peopled!.filter((_, i) => i % 25 === 0)) {
-      const list = whole.lived!(code).sort((a, b) => a.from - b.from);
+    const { on, made } = whole.late!;
+    expect(on.length).toBeGreaterThan(400);
+    for (const code of on.filter((_, i) => i % 25 === 0)) {
+      const list = made(code).sort((a, b) => a.from - b.from);
       expect(list[0]!.from).toBe(-9700);
       expect(list.at(-1)!.to).toBe(Number.POSITIVE_INFINITY);
       list.slice(1).forEach((s, i) => void expect(s.from, s.id).toBe(list[i]!.to));
@@ -112,9 +113,7 @@ describe('how people lived, laid over the land', () => {
     }
   });
   it('can be grown with its people', () => {
-    const { lived, peopled: codes, settings: rest, ...whole } = wholeEarth(t, undefined, p);
-    const near = codes!.filter((c) => lived!(c)[0]!.id.includes('/France/'));
-    const land = new Land({ ...whole, settings: [...rest, ...near.flatMap(lived!)] } as Nature);
+    const land = new Land(wholeEarth(t, undefined, p) as Nature);
     const seen = new Set<string>();
     for (let i = 0; i < 30; i++)
       for (let j = 0; j < 30; j++)

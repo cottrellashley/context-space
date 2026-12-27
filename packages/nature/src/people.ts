@@ -263,6 +263,7 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
     ...setting,
     id: `${setting.id}/${region.name}/${from}`,
     name: region.name,
+    say: living.get(WAYS.reduce((a, b) => (folk[b] > folk[a] ? b : a)))?.say ?? setting.say,
     sure: 'guess',
     sources: [...sources],
     note: `How people plausibly lived, from what archaeologists said of the region. ${said.join(' ')}`,

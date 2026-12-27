@@ -1,15 +1,14 @@
 import type { Step } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import {
-  BEACH,
   frameAt,
   fromLonLat,
   grown,
-  hands,
   inFrame,
   Land,
   type LonLat,
   type Nature,
+  ruled,
   type Tile,
   toLonLat,
   WATER,
@@ -142,7 +141,7 @@ export class Ground {
     this.#known = {
       ...found,
       land: new Land(found.nature, {
-        hands: hands(found.nature),
+        hands: found.hands,
         known: () => [{ at: this.#around(this.#spot), wide: FREE }],
       }),
     };
@@ -224,8 +223,17 @@ export class Ground {
     gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g), gl.STATIC_DRAW);
     this.#order = { buffer, count: g.length };
   }
-  /** For looking at a moment: everything is grown before it is drawn, however long that takes. */
+  /** For looking at a moment: the eye is at once where it should be. */
   whole = false;
+  #ask: (() => void) | undefined;
+  /** Comes back when everything in the last view has been grown. After that it can be drawn with nothing missing. */
+  async grown(): Promise<void> {
+    for (let i = 0; this.#ask && i < 1000; i++) {
+      this.#ask();
+      if (!this.#known?.land.behind) return;
+      await new Promise((r) => setTimeout(r, 16));
+    }
+  }
 
   /** The place that is looked at: the ground below the middle of the view, and from close by the leaf over the spot. */
   #aim(at: readonly [number, number], high: number, up: number): Vec {
@@ -411,17 +419,12 @@ export class Ground {
     }
     return best;
   }
-  #madeOf(known: Known, { tile, k }: { tile: Tile; k: number }): string | undefined {
+  /** What one goes into at a point of a tile. Out on open water that is not known yet. */
+  #madeOf({ tile, k }: { tile: Tile; k: number }): string | undefined {
     const { settings, ground } = tile;
     const own = settings[ground.whose[k]!];
     const part = ground.patch[k]!;
-    if (!own || part === WATER) return undefined;
-    if (part === BEACH) return 'sand';
-    // where the parts are too small to be told apart, the largest one stands for all of them
-    const all = own.patches;
-    const n = part >= 0 ? part : all.reduce((best, p, i) => (p.share > all[best]!.share ? i : best), 0);
-    // a road or a river that somebody wrote down can come before those in the tables
-    return known.under(own.id, all.length - 1 - n);
+    return own && part !== WATER ? ruled(own, part).made : undefined;
   }
   /**
    * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
@@ -753,8 +756,9 @@ export class Ground {
     const look = (): readonly Tile[] =>
       known.land.look({
         ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
-        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees, whole: this.whole },
+        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees },
       });
+    this.#ask = look;
     let tiles = look();
     this.#level(tiles, o.at, high);
     // for one picture everything has to be in its place at once
@@ -764,7 +768,7 @@ export class Ground {
       this.#level(tiles, o.at, high);
     }
     const here = high < HOLD ? this.#under(tiles, ...this.#spot) : undefined;
-    if (here) this.under = this.#madeOf(known, here);
+    if (here) this.under = this.#madeOf(here);
     this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
     const { gl } = this.#chip;
