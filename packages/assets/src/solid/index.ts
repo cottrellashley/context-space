@@ -6,6 +6,7 @@ import type { Thing } from './thing.ts';
 
 export { type Plates, platesFrom } from './land.ts';
 export { earth, galaxy, system } from './sky.ts';
+export { between } from './small.ts';
 export * from './thing.ts';
 /** Everything that is solid so far. */
 export const things: readonly Thing[] = [

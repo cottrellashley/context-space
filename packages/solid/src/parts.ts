@@ -5,6 +5,8 @@ import type { Mat, Vec } from './space.ts';
 export type Wash =
   'paper' | 'matter' | 'sea' | 'warm' | 'life' | 'mind' | 'maths' | 'ochre' | 'hot' | 'ice' | 'ink';
 export type Line = 'ink' | 'mind' | 'maths' | 'ochre';
+/** One colour, or some way from one to another: 0 is all of the first. */
+export type Tint = Wash | readonly [from: Wash, to: Wash, share: number];
 
 /**
  * What is on the surface of a thing. `how` is four numbers whose sense depends on the skin.
@@ -26,7 +28,7 @@ export interface Solid {
   readonly at?: Vec;
   readonly size?: number | Vec;
   readonly turn?: Mat;
-  readonly wash: Wash;
+  readonly wash: Tint;
   readonly line?: Line;
   readonly skin?: Skin;
   readonly how?: readonly [number, number, number, number];
