@@ -36,11 +36,15 @@ type Own = CoastSquare['lakes'][number];
 function those([size, shore]: Own, lakes: readonly Lake[]): readonly Lake[] {
   // another lake can be equally large, so it also has to be near for its size, in degrees
   const room = 1.5 + (3 * Math.sqrt(size)) / 111;
-  const [x, y] = [shore[0]!, shore[1]!];
-  return lakes.filter((l) => {
-    if (l.size !== size) return false;
-    const off = Math.abs(l.at[0] - x);
-    return Math.hypot(Math.min(off, 360 - off) * Math.cos((y * Math.PI) / 180), l.at[1] - y) < room;
+  return lakes.filter(({ size: its, at: [lon, lat] }) => {
+    if (its !== size) return false;
+    // near any part of its shore, as a reservoir is long
+    for (let i = 0; i < shore.length; i += 2) {
+      const [x, y] = [shore[i]!, shore[i + 1]!];
+      const off = Math.abs(lon - x);
+      if (Math.hypot(Math.min(off, 360 - off) * Math.cos((y * Math.PI) / 180), lat - y) < room) return true;
+    }
+    return false;
   });
 }
 
