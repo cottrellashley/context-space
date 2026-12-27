@@ -194,7 +194,7 @@ def frames():
         "in": "milky-way",
         "kind": "space",
         "across": "2 ly",
-        "time": ["4568 Ma", None],
+        "time": ["4568.6 Ma", None],
         # it goes round clockwise when seen from the north of the galaxy, once in about 230 million years
         "move": {
             "kind": "orbit",
@@ -209,11 +209,29 @@ def frames():
         "turn": {"kind": "still", "turn": quaternion(galaxy @ rx(TILT))},
         "lamp": {
             "light": {
-                "keys": [["4568 Ma", 0.7], ["3000 Ma", 0.79], ["2000 Ma", 0.86], ["1000 Ma", 0.93], ["0 Ma", 1]],
+                "keys": [
+                    # before it burned hydrogen it shone by shrinking. These six are round numbers for a star of one Sun,
+                    # and no paper has been checked for them yet
+                    *[["4568.6 Ma", 3.4], ["4568.12 Ma", 3.4], ["4567.42 Ma", 2.2], ["4566.42 Ma", 1.5]],
+                    *[["4563.42 Ma", 0.95], ["4530 Ma", 0.7]],
+                    *[["3000 Ma", 0.79], ["2000 Ma", 0.86], ["1000 Ma", 0.93], ["0 Ma", 1]],
+                ],
                 "between": "straight",
             },
-            "warmth": {"keys": [["4568 Ma", 5600], ["0 Ma", 5772]], "between": "straight"},
-            "radius": {"keys": [["4568 Ma", 6.1e8], ["0 Ma", 6.957e8]], "between": "straight"},
+            "warmth": {
+                "keys": [
+                    *[["4568.12 Ma", 4050], ["4567.42 Ma", 4150], ["4566.42 Ma", 4250], ["4563.42 Ma", 4350]],
+                    *[["4530 Ma", 5600], ["0 Ma", 5772]],
+                ],
+                "between": "straight",
+            },
+            "radius": {
+                "keys": [
+                    *[["4568.12 Ma", 2.468e9], ["4567.42 Ma", 1.87e9], ["4566.42 Ma", 1.541e9]],
+                    *[["4563.42 Ma", 1.167e9], ["4530 Ma", 6.1e8], ["0 Ma", 6.957e8]],
+                ],
+                "between": "straight",
+            },
         },
         "sources": ["gravity-2019", {"source": "gough-1981", "where": "the light of the young Sun"}],
     }
