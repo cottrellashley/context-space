@@ -1,3 +1,4 @@
+import { SHOWN } from '@hkp/grow';
 import { HEAD, INK } from '../shaders.ts';
 
 /** From a place near the reader to the page. Nearness is kept as a power of ten, so that a leaf and a far hill share one. */
@@ -11,25 +12,17 @@ const AIR = `
 
 export const LAND = [
   `${HEAD}${LENS}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec2 g; out vec3 N, P; out vec4 share; out vec2 at; out float far;
-  void main() { vec3 v = view * (p + off); N = n; P = p; share = c; at = g; far = length(p + off); gl_Position = seen(v); }`,
+  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec4 share; out float far;
+  void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; far = length(q + off); gl_Position = seen(v); }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, P; in vec4 share; in vec2 at; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth, streets; uniform vec2 field, corner; uniform vec3 mid_; uniform vec4 banks[24]; uniform float wides[24]; uniform int many; uniform vec2 wooded; uniform float spread;
+  in vec3 N, P; in vec4 share; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth, streets; uniform vec2 field, corner; uniform vec4 banks[24]; uniform float wides[24]; uniform int many; uniform float spread;
   // the same chance and the same winding of the banks as in setting.ts, so that the water ends where the land does
   float chance(int x, int y, int k) { int h = x * 374761393 + y * 668265263 + k * 2147483589; h = (h ^ int(uint(h) >> 13)) * 1274126177; h ^= int(uint(h) >> 16); h *= -2048144777; uint u = uint(h); return float(u ^ (u >> 13)) / 4294967296.; }
   float wave(vec2 p, int k) { vec2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6. - 15.) + 10.); int x = int(i.x), y = int(i.y); return mix(mix(chance(x, y, k), chance(x + 1, y, k), f.x), mix(chance(x, y + 1, k), chance(x + 1, y + 1, k), f.x), f.y) * 2. - 1.; }
   float bank(vec2 w) { float k = min(length(w) / 900., 1.), d = 1e9; w += 130. * k * vec2(wave(w / 700., 5), wave(w / 700., 6)); for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - wides[i]); } return d; }
   float worley(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float e = dot(q, q); if (e < d) { d = e; to = q; } } return sqrt(d); }
-  // the woods and the fields are worked out here as well as in coverAt, or the mesh would draw them out along its rings
-  vec4 grown(vec2 w, vec4 c) {
-    float near = length(w + vec2(0., 10.)), px = length(fwidth(w)), open = smoothstep(170., 70., length(vec2(w.x * .8, w.y - 40.))) * 1.4;
-    float u = .5 + .5 * wave(w / 620., 11) * smoothstep(190., 60., px) + .22 * wave(w / 170., 12) * smoothstep(60., 18., px) - open, soft = .05 + px / 320.;
-    float wood = smoothstep(1. - wooded.x - soft, 1. - wooded.x + soft, u * .8 + .1) * (1. - c.z) * smoothstep(2., 9., near);
-    ivec2 i = ivec2(floor((w - corner) / field)); float f = step(chance(i.x, i.y, 21), wooded.y); f = mix(f, wooded.y, smoothstep(18., 55., px));
-    return vec4(wood, f * (1. - wood) * (1. - c.z) * smoothstep(60., 120., near), c.zw);
-  }
   void main() {
-    vec3 n = normalize(N); vec2 w = at, real = P.xz + mid_.xy; float px = max(length(fwidth(w)), 1e-6), bump = 0., line = 0.; vec4 cover = grown(real, share);
+    vec3 n = normalize(N); vec2 w = P.xz, real = w; float px = max(length(fwidth(w)), 1e-6), bump = 0., line = 0.; vec4 cover = mix(smoothstep(.35, .65, share), share, smoothstep(20., 80., px));
     vec3 grass = mix(mix(ochre, paper, .35), life, mix(.62, .9, warmth)), c = grass;
     c = mix(c, mix(ochre, paper, .3), .35 * smoothstep(.45, .7, noise(vec3(w / 60., 2.))));
     // fields that are ploughed, and those that are left for hay
@@ -47,7 +40,7 @@ export const LAND = [
     vec2 to; float d = worley(w / 10., to), show = cover.x * crowns; float grain = smoothstep(4.5, 1.2, px);
     vec3 dome = normalize(vec3(-to.x * 1.5, .75, -to.y * 1.5)); vec3 m = normalize(mix(n, dome, show * grain * .95)); 
     vec3 leafy = mix(life, mix(life, ink, dark > .5 ? -.12 : .22), hash(vec3(floor(w / 23.), 5.)) * .6); leafy = mix(leafy, mix(life, ochre, .55), .45 * step(.86, hash(vec3(floor(w / 10.), 6.))));
-    c = mix(c, leafy, cover.x * mix(.92, .12, smoothstep(30., 110., px))); line = max(line, show * grain * smoothstep(.5, .74, d) * .6); bump += show * (noise(vec3(w / 41., 9.)) - .5) * .35;
+    c = mix(c, leafy, cover.x * mix(.92, .12, smoothstep(30., 110., px))); line = max(line, show * grain * smoothstep(.5, .74, d) * .6); bump += show * (noise(vec3(w / 41., 9.)) - .5) * .35 * smoothstep(40., 12., px);
     // close by, the ground itself
     float close = smoothstep(.12, .015, px); bump += close * (fbm(vec3(w * 2.2, 1.)) - .5) * .7 * (1. - cover.w); 
     float fine = smoothstep(.02, .003, px); bump += fine * (fbm(vec3(w * 17., 3.)) - .5) * .5; c = mix(c, mix(ochre, ink, .25), close * .4 * smoothstep(.5, .68, noise(vec3(w * 1.3, 8.))));
@@ -61,13 +54,13 @@ export const LAND = [
 
 /** Many of one shape: each has its place, its size, which way it is turned, and its colour. */
 export const STAND = [
-  `${HEAD}${LENS}
+  `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
   layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w;
-  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
+  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
   void main() {
-    float d = length(a + off), grown = smoothstep(reach, reach * .72, d); mat3 t = mat3(cos(y.x), 0., -sin(y.x), 0., 1., 0., sin(y.x), 0., cos(y.x));
-    vec3 q = own * p * s * mix(1., grown, y.z); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
+    float d = length(a + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), big = y.z > 1.5 ? drawn(s.y, d, fine, 7.) / s.y : 1.; mat3 t = mat3(cos(y.x), 0., -sin(y.x), 0., 1., 0., sin(y.x), 0., cos(y.x));
+    vec3 q = own * p * s * big * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
     vec3 v = view * (t * q + a + off); N = view * t * normalize(own * n / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
     gl_Position = grown < .02 && y.z > .5 ? vec4(2., 2., 2., 1.) : seen(v);
     if (hull > 0.) { vec2 u = (view * t * own * o).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }

@@ -1126,6 +1126,7 @@ function draw(dt: number): void {
     land.draw(settingAt(is.ago), {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: fromSpot(is.ago),
+      ago: is.ago,
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1952,7 +1953,7 @@ Object.assign(window, {
     go: go_,
     stand: standIn,
     stop: () => {
-      stopped = true;
+      stopped = land.whole = true;
     },
     /** One picture of how it is now. */
     look: () => {
@@ -1965,7 +1966,7 @@ Object.assign(window, {
       when: number,
       o: { along?: number; above?: number; lens?: string; lon?: number; lat?: number; run?: number } = {},
     ) {
-      stopped = true;
+      stopped = land.whole = true;
       universe.go({ lens: o.lens ?? 'everything' });
       eye.trip = undefined;
       sweep = undefined;
