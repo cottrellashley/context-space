@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { extname, join } from 'node:path';
+import { threadId } from 'node:worker_threads';
 import { gunzipSync, inflateRawSync } from 'node:zlib';
 import type { Row, Value } from './sums.ts';
 
@@ -61,8 +62,10 @@ async function fetched(rows: Fetched, { cache, copies }: Stores): Promise<Uint8A
     try {
       const bytes = await got(from, sha256);
       mkdirSync(cache, { recursive: true });
-      writeFileSync(`${at}.part`, bytes);
-      renameSync(`${at}.part`, at);
+      // two sets that are made side by side can need the same file
+      const part = `${at}.${threadId}.part`;
+      writeFileSync(part, bytes);
+      renameSync(part, at);
       return bytes;
     } catch (e) {
       const { message, cause } = e as Error;
