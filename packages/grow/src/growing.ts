@@ -16,11 +16,12 @@ import {
 } from './cells.ts';
 import { between, mix, share } from './chance.ts';
 import { ABOVE, asideOf, KNOWN, RIVERS } from './ground.ts';
-import { LOOKS, type Streets } from './rules.ts';
+import { LOOKS } from './rules.ts';
 import type { Around, Place, Seeds } from './seeds.ts';
 import { has, type Lived, livedIn, pick, ROOM, type Sown } from './sown.ts';
 import { Plan } from './streets.ts';
 import type { Kept, Things, Tile } from './tile.ts';
+import { type Stood, towards } from './towns.ts';
 
 /** So many points along each side of a tile are looked at for the ground. */
 export const NET = 33;
@@ -28,12 +29,23 @@ export const NET = 33;
 const SMOOTH = 600;
 /** A town without a middle has its streets one way in a square of about this level, which is some 9 km wide. */
 const TOWN = 10;
+/** One that is known and has grown by itself has quarters, each with its streets one way, in squares that are some 1 km wide. */
+const QUARTER = 13;
 /** Nothing that was built without a plan reaches further than this, in metres. */
 const REACH = 40;
 /** Bare rock and snow change to what is beside them in pieces of about so many metres. */
 const ZONED = 150;
 /** What is further than this is just far, in metres. */
 const FAR = 1e6;
+/** Where the streets run one way: round some spot, or in one square of the ground. */
+interface Quarter {
+  readonly plan: Plan;
+  readonly cell: Cell | undefined;
+  /** The known town that it is a part of. */
+  readonly town: Stood | undefined;
+  /** What tells its plots from those with the same numbers in another one. */
+  readonly seed: number;
+}
 const COLUMNS = ['kind', 'x', 'y', 'z', 'high', 'wide', 'turn', 'rank', 'from', 'to', 'seed'] as const;
 
 /** A tile while it is being grown. */
@@ -64,7 +76,7 @@ export class Growing {
   readonly #span: readonly [number, number];
   readonly #kept: readonly { readonly p: Vec; readonly wide: number }[];
   readonly #rows: number[][] = COLUMNS.map(() => []);
-  readonly #plans = new Map<string, Plan>();
+  readonly #quarters = new Map<string, Quarter>();
 
   constructor(
     seeds: Seeds,
@@ -130,15 +142,16 @@ export class Growing {
         half[k * 4 + i] = by;
       }
       this.#seeds.parts(this.#around, p, year, parts);
-      let [high, blurred] = [0, 0];
+      let [high, blurred, turns] = [0, 0, false];
       for (let i = 0; i < parts.length; i++) {
         if (!parts[i]) continue;
         this.#met[i] = 1;
+        turns ||= turning[i]!;
         high += parts[i]! * all[i]!.ground.height(p, inland, cell, this.#seeds.level);
         blurred += parts[i]! * all[i]!.ground.blurred(cell);
       }
       // from far off the border between two settings is not ragged but soft
-      if ((blurred > 0.5 || turning) && place && parts[n]! < 0.999)
+      if ((blurred > 0.5 || turns) && place && parts[n]! < 0.999)
         this.#mix(p, cell, parts, looks, inland, lake);
       cover.set(looks.subarray(0, 4), k * 4);
       bare.set(looks.subarray(4), k * 4);
@@ -222,7 +235,8 @@ export class Growing {
       const cell = this.#wide / (NET - 1);
       const same = patch[k + 1] === is && patch[k + NET] === is && patch[k + NET + 1] === is;
       const wide = is >= 0 ? setting.patches[is]!.wide : is <= ABOVE ? ZONED : 0;
-      const plain = cell * 3 < wide;
+      // a small town can lie between the points of the net
+      const plain = cell * 3 < wide && !ground.towns.some((t) => t.round < cell * 2);
       if (same && plain && (!ground.wet[0] || this.#dry(k, a - x, b - y))) {
         // near a shore it has to be asked exactly
         const least = Math.min(shore[k]!, shore[k + 1]!, shore[k + NET]!, shore[k + NET + 1]!);
@@ -335,60 +349,156 @@ export class Growing {
     return l;
   }
 
-  /** The plan of the streets round one spot. A setting has one, and where there is none each town has its own. */
-  #plan(n: number, streets: Streets, p: Vec): Plan {
-    const { ground } = this.#all[n]!;
-    const own = streets.at ? fromLonLat(streets.at) : ground.middle;
-    const town = own ? undefined : cellAt(p, TOWN);
-    const name = `${n} ${town ? nameOf(town) : ''}`;
-    let plan = this.#plans.get(name);
-    if (!plan) {
-      const turn = town ? share(mix(town.i, town.j, town.side), 3) * 90 : streets.turn;
-      plan = new Plan(streets, frameAt(own ?? middleOf(town!)), this.#radius, turn);
-      this.#plans.set(name, plan);
+  /** The streets at one spot. Each town has its own, but a setting that is for one spot has one plan for all that it makes up. */
+  #quarterAt(n: number, patch: number, p: Vec): Quarter {
+    const { ground, setting } = this.#all[n]!;
+    const town = patch === ground.built ? ground.near(p).town : undefined;
+    if (!town) return this.#ownOf(n, patch) ?? this.#quarter(n, patch, cellAt(p, TOWN), undefined);
+    if (setting.patches[patch]!.plan!.streets !== 'grown') return this.#laid(n, patch, town.at, town);
+    return this.#quarter(n, patch, cellAt(p, QUARTER), town);
+  }
+  /** The plan of a setting that is for one spot. */
+  #ownOf(n: number, patch: number): Quarter | undefined {
+    const { ground, setting } = this.#all[n]!;
+    const { at } = setting.patches[patch]!.plan!;
+    const middle = at ? fromLonLat(at) : ground.middle;
+    return middle && this.#laid(n, patch, middle, undefined);
+  }
+  /** The streets of a town that was laid out all at once, from its middle. */
+  #laid(n: number, patch: number, middle: Vec, town: Stood | undefined): Quarter {
+    const name = `${n} ${patch} ${town?.seed}`;
+    let q = this.#quarters.get(name);
+    if (!q) {
+      const plan = new Plan(this.#all[n]!.setting.patches[patch]!.plan!, frameAt(middle), this.#radius);
+      q = { plan, cell: undefined, town, seed: town?.seed ?? 7 };
+      this.#quarters.set(name, q);
     }
-    return plan;
+    return q;
+  }
+  /** The streets in one square of the ground. In a town that is known they run to its middle, and across that. */
+  #quarter(n: number, patch: number, cell: Cell, town: Stood | undefined): Quarter {
+    const name = `${n} ${patch} ${nameOf(cell)}`;
+    let q = this.#quarters.get(name);
+    if (!q) {
+      const middle = middleOf(cell);
+      const seed = mix(cell.i, cell.j, cell.side);
+      const turn = town ? towards(middle, town) : share(seed, 3) * 90;
+      const { plan } = this.#all[n]!.setting.patches[patch]!;
+      q = {
+        plan: new Plan(plan!, frameAt(middle), this.#radius, turn),
+        ...{ cell, town, seed: town ? seed : 7 },
+      };
+      this.#quarters.set(name, q);
+    }
+    return q;
   }
   /** The streets as they cross the middle of the tile, if any of it is in a town. */
   streets(): Tile['streets'] {
-    const k = this.ground.patch.findIndex((patch, i) => {
-      return !!this.#all[this.ground.whose[i]!]?.setting.patches[patch]?.plan;
-    });
+    const { patch: patches, whose } = this.ground;
+    const planned = (patch: number, i: number): boolean =>
+      !!this.#all[whose[i]!]?.setting.patches[patch]?.plan;
+    // a town that is known comes before a village beside it
+    const known = patches.findIndex(
+      (patch, i) =>
+        planned(patch, i) &&
+        !!this.#all[whose[i]!]!.ground.towns.length &&
+        patch === this.#all[whose[i]!]!.ground.built,
+    );
+    const k = known < 0 ? patches.findIndex(planned) : known;
     if (k < 0) return undefined;
-    const n = this.ground.whose[k]!;
-    const streets = this.#all[n]!.setting.patches[this.ground.patch[k]!]!.plan!;
-    const plan = this.#plan(n, streets, this.#frame.at);
+    const [n, patch] = [whose[k]!, patches[k]!];
+    const streets = this.#all[n]!.setting.patches[patch]!.plan!;
+    const { plan } = this.#quarterAt(n, patch, this.#frame.at);
     const [x, y] = plan.on(this.#frame.at);
     const [over, up] = [streets.block[0] + streets.street, streets.block[1] + streets.street];
     const from = (a: number, b: number): number => a - Math.floor(a / b) * b;
     return { turn: plan.turn, wide: streets.street, over, up, x: from(x, over), y: from(y, up) };
   }
-  /** Puts houses along the streets. */
-  along(n: number, sown: Sown, streets: Streets): void {
-    const { side, level } = this.#cell;
-    const plan = this.#plan(n, streets, this.#frame.at);
+  /** Puts houses along the streets of every quarter that is on the tile. */
+  along(n: number, sown: Sown): void {
+    const { side, level, i, j } = this.#cell;
+    const first = this.#quarterAt(n, sown.patch, this.#frame.at);
+    const known = this.#townsOf(n, sown.patch);
+    if (!known.length && (!first.cell || level >= TOWN)) {
+      this.#along(n, sown, first);
+      return;
+    }
+    const done = new Set<Quarter>();
+    const add = (q: Quarter): void => {
+      if (!done.has(q)) this.#along(n, sown, q);
+      done.add(q);
+    };
+    /** Goes through the squares of a level that are on the tile, or that the tile is on. */
+    const squares = (own: number, look: (cell: Cell) => void): void => {
+      const many = 2 ** Math.max(0, own - level);
+      const down = 2 ** Math.max(0, level - own);
+      for (let b = 0; b < many; b++)
+        for (let a = 0; a < many; a++)
+          look({
+            ...{ side, level: own },
+            ...{ i: Math.floor((i * many + a) / down), j: Math.floor((j * many + b) / down) },
+          });
+    };
+    // no made-up town is near a known one, but both can be on one large tile
+    const one = this.#ownOf(n, sown.patch);
+    if (one) add(one);
+    else squares(TOWN, (cell) => add(this.#quarter(n, sown.patch, cell, undefined)));
+    const grown = this.#all[n]!.setting.patches[sown.patch]!.plan!.streets === 'grown';
+    const wide = wideOf(QUARTER, this.#radius);
+    for (const town of known) {
+      if (!grown) add(this.#quarterAt(n, sown.patch, town.at));
+      else
+        squares(QUARTER, (cell) => {
+          const p = middleOf(cell);
+          const far = Math.hypot(p[0] - town.at[0], p[1] - town.at[1], p[2] - town.at[2]) * this.#radius;
+          if (far < town.round * 1.7 + wide) add(this.#quarter(n, sown.patch, cell, town));
+        });
+    }
+  }
+  /** The known towns near the tile, if this is the patch that they are made of. */
+  #townsOf(n: number, patch: number): readonly Stood[] {
+    const { ground } = this.#all[n]!;
+    return patch === ground.built ? ground.towns : [];
+  }
+  #along(n: number, sown: Sown, quarter: Quarter): void {
+    const { side, level, i, j } = this.#cell;
+    const { plan, cell: square, town, seed: own } = quarter;
+    const { ground } = this.#all[n]!;
+    const others = this.#townsOf(n, sown.patch).length > 0;
+    // of a square that is smaller than the tile only that is gone through
+    const small = square && square.level > level ? square : undefined;
+    const many = small ? 2 ** small.level : this.#parts;
+    const [i0, j0] = small ? [small.i, small.j] : [i, j];
     const corners = [
       [0, 0],
       [1, 0],
       [0, 1],
       [1, 1],
-    ].map(([a, b]) => plan.number(...plan.on(this.#point(a!, b!))));
-    // so many plots, each way, are told by one of them
-    const own = Math.log2((SIDE * this.#radius) / plan.wide);
-    const up = Math.max(0, Math.floor(own - level - ROOM));
-    const [x0, x1, y0, y1] = [0, 1].flatMap((k) => {
+    ].map(([a, b]) => plan.on(pointOf(side, (i0 + a!) / many, (j0 + b!) / many)));
+    // and of a town that was laid out all at once no more than there is of it
+    const room = town && !square ? town.round * 1.7 : Number.POSITIVE_INFINITY;
+    const ends = [0, 1].map((k) => {
       const all = corners.map((c) => c[k]!);
-      return [Math.floor(Math.min(...all) / 2 ** up - 0.1), Math.floor(Math.max(...all) / 2 ** up + 0.1)];
-    }) as [number, number, number, number];
+      return [Math.max(-room, Math.min(...all)), Math.min(room, Math.max(...all))] as const;
+    });
+    if (ends.some(([a, b]) => a > b)) return;
+    const [low, high] = [plan.number(ends[0]![0], ends[1]![0]), plan.number(ends[0]![1], ends[1]![1])];
+    // so many plots, each way, are told by one of them
+    const finest = Math.log2((SIDE * this.#radius) / plan.wide);
+    const up = Math.max(0, Math.floor(finest - level - ROOM));
+    const [x0, x1, y0, y1] = [0, 1].flatMap((k) => [
+      Math.floor(low[k]! / 2 ** up - 0.1),
+      Math.floor(high[k]! / 2 ** up + 0.1),
+    ]) as [number, number, number, number];
     const part = (sown.part * 4 ** sown.level * plan.wide ** 2) / (SIDE * this.#radius) ** 2;
     for (let y = y0; y <= y1; y++) {
       for (let x = x0; x <= x1; x++) {
         let [u, v] = [x, y];
         for (let l = up; l > 0; l--) {
-          const c = pick(u, v, 7, l, sown.salt);
+          const c = pick(u, v, own, l, sown.salt);
           [u, v] = [u * 2 + (c & 1), v * 2 + (c >> 1)];
         }
-        const base = mix(u, v, 7, sown.salt);
+        const base = mix(u, v, own, sown.salt);
         if (!has(base, part)) continue;
         for (const lived of livedIn(base, sown.life, ...this.#span)) {
           const { seed } = lived;
@@ -396,14 +506,20 @@ export class Growing {
           const house = plan.house(u, v, between(kind.wide, seed, 8));
           const p = plan.off(house.x, house.y);
           const [on, s, t] = sideOf(p);
-          if (on !== side || !this.#holds(s, t) || this.#patch(n, p, s, t) !== sown.patch) continue;
+          if (on !== side || !this.#holds(s, t)) continue;
+          if (small && (Math.floor(s * many) !== small.i || Math.floor(t * many) !== small.j)) continue;
+          if (this.#patch(n, p, s, t) !== sown.patch) continue;
+          if (others) {
+            const { town: whose, deep } = ground.near(p);
+            if ((deep > 0 ? whose : undefined) !== town) continue;
+          }
           const stood = this.#seeds.stay(this.#around, n, sown, base, part, p, lived, this.#span);
           if (!stood) continue;
           let [a, b, l] = [x, y, up];
-          while (l < own && pick(a >> 1, b >> 1, 7, l + 1, sown.salt) === (a & 1) + (b & 1) * 2) {
+          while (l < finest && pick(a >> 1, b >> 1, own, l + 1, sown.salt) === (a & 1) + (b & 1) * 2) {
             [a, b, l] = [a >> 1, b >> 1, l + 1];
           }
-          this.#put(n, sown, p, stood, own - l - ROOM, plan.turn + (house.back ? 0.5 : -0.5) * Math.PI);
+          this.#put(n, sown, p, stood, finest - l - ROOM, plan.turn + (house.back ? 0.5 : -0.5) * Math.PI);
         }
       }
     }
@@ -446,9 +562,8 @@ export class Growing {
     const wide = kind.wide[0] + (kind.wide[1] - kind.wide[0]) * (0.7 * large + 0.3 * share(seed, 10));
     let p = spot;
     let turn = looks ?? share(seed, 11) * 2 * Math.PI;
-    const streets = looks === undefined && this.#all[n]!.setting.patches[sown.patch]!.plan;
-    if (streets) {
-      const plan = this.#plan(n, streets, spot);
+    if (looks === undefined && this.#all[n]!.setting.patches[sown.patch]!.plan) {
+      const { plan } = this.#quarterAt(n, sown.patch, spot);
       const [x, y] = plan.on(spot);
       const at = plan.spot(x, y);
       if (sown.moves) {

@@ -19,7 +19,7 @@ const files = 'https://zenodo.org/api/records/24134676/files';
 /** The largest city of its time can be seen from anywhere, the tenth from as far as the whole Earth, and so on down. */
 const across = (rank: number): number => 6e7 / Math.sqrt(rank);
 
-interface City {
+export interface City {
   readonly id: string;
   /** What it was called, from the oldest. */
   readonly names: ReturnType<typeof namesOf>;
@@ -31,7 +31,7 @@ interface City {
  * Between two counts a city grew by equal shares, unless they are too many years apart. Then each of them holds for a while,
  * and nobody knows how many there were in between. After a thousand years it may not have been there either.
  */
-const [NEAR, GONE, HOLDS] = [300, 1000, 150];
+export const [NEAR, GONE, HOLDS] = [300, 1000, 150];
 /** What nobody counted is only shown from this much closer by. */
 const FAINT = 1 / 4;
 
@@ -43,6 +43,33 @@ function peopleIn({ years, people }: City, year: number): number {
   if (to - from <= NEAR) return people[i]! * (people[i + 1]! / people[i]!) ** ((year - from) / (to - from));
   if (year === from || (to < Infinity && year - from <= HOLDS)) return people[i]!;
   return to - from <= GONE && to - year <= HOLDS ? people[i + 1]! : 0;
+}
+
+/** What one book has for a city: the counts of each year. Two cities that are one have two. */
+type Counts = Map<number, number[]>;
+/** Numbers that differ by shares are met half way by shares, and not by heads. */
+const between = (all: readonly number[]): number =>
+  Math.exp(all.reduce((s, n) => s + Math.log(n), 0) / all.length);
+/** What a book says of a year: its count, or what lies between two counts of it that are near enough to each other. */
+function told(counts: Counts, year: number): number | undefined {
+  const own = counts.get(year);
+  if (own) return between(own);
+  const years = [...counts.keys()].sort((a, b) => a - b);
+  const i = years.findIndex((y) => y > year);
+  if (i < 1 || years[i]! - years[i - 1]! > NEAR) return undefined;
+  const [from, to] = [years[i - 1]!, years[i]!];
+  const [a, b] = [between(counts.get(from)!), between(counts.get(to)!)];
+  return a * (b / a) ** ((year - from) / (to - from));
+}
+/**
+ * How many people there were in each year that any of the books has a count for. Two books that do not agree are met half way
+ * all along, or a city would seem to shrink and grow whenever it is the turn of the other one.
+ */
+export function agreed(books: Iterable<Counts>): { readonly years: number[]; readonly people: number[] } {
+  const all = [...books];
+  const years = [...new Set(all.flatMap((b) => [...b.keys()]))].sort((a, b) => a - b);
+  const people = years.map((y) => between(all.map((b) => told(b, y)).filter((n) => n !== undefined)));
+  return { years, people };
 }
 
 type Piece = Pick<Mark, 'from' | 'to' | 'across' | 'size'>;
@@ -88,47 +115,46 @@ function timesOf({ years, people }: City, wide: readonly number[]): Piece[][] {
   return times.filter((t) => t.length);
 }
 
-export function marks(): Mark[] {
+/** Every city that the books have counts for. */
+export function citiesOf(): City[] {
   const places = readCsv<'place_id' | 'name' | 'country' | 'lat' | 'lon'>(
     get(`${files}/places.csv/content`, 'afaba7d7cdfe21130b2c2ee023b3071d'),
   );
-  const counts = readCsv<'place_id' | 'year' | 'population'>(
+  const counts = readCsv<'place_id' | 'year' | 'population' | 'source'>(
     get(`${files}/estimates.csv/content`, '0ca24e943fb327d0ecc2fa6a6c0a76f9'),
   );
   const later = readCsv<'year' | 'place_id' | 'population' | 'source'>(
     get(`${files}/snapshots.csv/content`, '364f7c087b9807feaef73ea6c23abd29'),
   );
-  const all = new Map<string, Map<number, number[]>>();
+  const all = new Map<string, Map<string, Counts>>();
   const twice = new Map(
     places.map((p) => [p.place_id, places.find((q) => q.name === TWICE[p.name])?.place_id ?? p.place_id]),
   );
-  const add = (place: string, year: number, people: number): void => {
-    const id = twice.get(place) ?? place;
-    const city = all.get(id) ?? new Map<number, number[]>();
-    city.set(year, [...(city.get(year) ?? []), people]);
-    all.set(id, city);
+  const add = (c: (typeof counts)[number], book: string): void => {
+    const id = twice.get(c.place_id) ?? c.place_id;
+    const books = all.get(id) ?? new Map<string, Counts>();
+    const own = books.get(book) ?? new Map<number, number[]>();
+    const year = Number(c.year);
+    own.set(year, [...(own.get(year) ?? []), Number(c.population)]);
+    all.set(id, books.set(book, own));
   };
-  for (const c of counts) add(c.place_id, Number(c.year), Number(c.population));
-  for (const c of later) {
-    // the United Nations count from 1975, and the years to come are only expected
-    if (c.source.startsWith('UN') && Number(c.year) <= NOW)
-      add(c.place_id, Number(c.year), Number(c.population));
-  }
-  const cities: City[] = places.flatMap((p) => {
-    const found = all.get(p.place_id);
-    if (!found || !p.lat) return [];
-    const years = [...found.keys()].sort((a, b) => a - b);
+  for (const c of counts) add(c, c.source);
+  // the United Nations count from 1975, and the years to come are only expected
+  for (const c of later) if (c.source.startsWith('UN') && Number(c.year) <= NOW) add(c, 'UN');
+  return places.flatMap((p) => {
+    const books = all.get(p.place_id);
+    if (!books || !p.lat) return [];
     return {
       id: `city-${p.place_id}`,
       names: namesOf(NAMES[`${p.name}, ${p.country}`] ?? NAMES[p.name] ?? p.name),
       at: MOVED[p.name] ?? ([Number(p.lon), Number(p.lat)] as const),
-      years,
-      // two books that do not agree are met half way, by shares and not by heads
-      people: years.map((y) =>
-        Math.exp(found.get(y)!.reduce((s, n) => s + Math.log(n), 0) / found.get(y)!.length),
-      ),
+      ...agreed(books.values()),
     };
   });
+}
+
+export function marks(): Mark[] {
+  const cities = citiesOf();
   const ranks = new Map<number, number[]>();
   const rankIn = (year: number, people: number): number => {
     let sizes = ranks.get(year);

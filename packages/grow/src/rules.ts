@@ -14,6 +14,7 @@ export interface Nature {
   readonly late?: Late;
   readonly heights?: Heights;
   readonly rivers?: Rivers;
+  readonly towns?: Towns;
   readonly older?: Older;
 }
 /** There is more to be known about the time before some year, but it is only read once somebody goes there. */
@@ -40,6 +41,23 @@ export interface Rivers {
     /** Two that meet need different sides, or nobody could say on which side of which one a spot between them lies. */
     readonly side?: 0 | 1;
   }[];
+}
+/**
+ * Towns that are known. Each is there before anything is left to chance, though never on water, and has fields round it. Those
+ * that are made up keep away from it. If a setting for one spot is about a town and nothing else, the town is as that has it.
+ */
+export interface Towns {
+  /** The patch that they are made of. In a setting without such a patch there are none. */
+  readonly cover: string;
+  readonly all: readonly Town[];
+}
+export interface Town {
+  readonly at: LonLat;
+  /**
+   * How wide it was in some years, in metres, as if it were round. Between two of them it grew or shrank by equal shares. Before
+   * the first there was nothing of it, and after the last it stayed as it was. With 0 it was not there.
+   */
+  readonly wide: readonly (readonly [year: number, metres: number])[];
 }
 /**
  * How high the land really lies, for cells of so many degrees, row by row from the north pole and from 180 degrees west, all in

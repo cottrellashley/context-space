@@ -4,6 +4,7 @@ import type { Lay } from './lay.ts';
 import { REACH, type River } from './rivers.ts';
 import { LOOKS, type Patch, type Setting, type Shape } from './rules.ts';
 import type { Tile } from './tile.ts';
+import { Nearest, type Stood } from './towns.ts';
 
 const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 /** From one hill to the next, in metres, how far a river has worn down the land beside it, and how wide its banks are. */
@@ -39,7 +40,9 @@ export function ruled(setting: Setting, part: number, above: Tile['above'] = [])
   const { made } = patch ?? setting.patches.reduce((a, b) => (b.share > a.share ? b : a));
   return { setting, patch, made };
 }
-const [WET, SAND, ICE, MANY] = [
+const [WOOD, FIELD, WET, SAND, ICE, MANY] = [
+  LOOKS.indexOf('wood'),
+  LOOKS.indexOf('field'),
   LOOKS.indexOf('water'),
   LOOKS.indexOf('sand'),
   LOOKS.indexOf('ice'),
@@ -81,10 +84,17 @@ const [STEEP, LONG] = [0.847, 1.527];
 const SOAKED = 0.045;
 const OWN = RIVERS.slice(0, 3).reduce((s, r) => s + (r.wide / r.apart) * LONG, 0);
 
-/** What is known about the land round the piece that is being grown: how high it lies, and which rivers run there. */
+/** How much more a spot at the edge of a known town is like a field, and less like a wood, than chance makes it. */
+const WORKED = 0.55;
+const NO_TOWNS: readonly Stood[] = [];
+
+/** What is known about the land round the piece that is being grown: how high it lies, and which rivers and towns are there. */
 export interface Here {
   readonly lay: Lay | undefined;
   readonly river: River | undefined;
+  readonly towns: readonly Stood[];
+  /** The patch that those towns are made of. */
+  readonly town: string | undefined;
   /** The shore runs where the known places have it, so that nothing of the sea has to be drawn on the land. */
   readonly held: boolean;
 }
@@ -131,6 +141,7 @@ export class Ground {
   /** Ice goes down to the water, and has no beach. */
   readonly #cold: boolean;
   #here: Here | undefined;
+  readonly #nearest: Nearest;
   /** It has water that is known, and needs no other. */
   readonly #watered: boolean;
   /** The spot that was asked about last, because its hill and its water are asked for more than once. */
@@ -150,6 +161,7 @@ export class Ground {
   constructor(setting: Setting, radius = EARTH, here?: Here) {
     this.setting = setting;
     this.#radius = radius;
+    this.#nearest = new Nearest(radius);
     const { where, patches } = setting;
     this.middle = where && 'at' in where ? fromLonLat(where.at) : undefined;
     this.#like = patches.map((p) => (p.like ? LOOKS.indexOf(p.like) : -1));
@@ -192,6 +204,22 @@ export class Ground {
   /** The rivers that are known to run here. */
   get #river(): River | undefined {
     return this.#watered ? undefined : this.#here?.river;
+  }
+
+  /** The patch that the known towns are made of, or -1. */
+  get built(): number {
+    if (!this.#here?.town) return -1;
+    this.#town ??= this.setting.patches.findIndex((p) => p.cover === this.#here!.town);
+    return this.#town;
+  }
+  #town: number | undefined;
+  /** The known towns near the piece of ground that is being grown. */
+  get towns(): readonly Stood[] {
+    return this.built < 0 ? NO_TOWNS : this.#here!.towns;
+  }
+  /** Which of them a spot has to do with, and how far it is inside that. */
+  near(p: Vec): Nearest {
+    return this.#nearest.look(p, this.towns);
   }
 
   #knownOf({ cover, line, wide = 0, area }: Shape): Known {
@@ -260,6 +288,14 @@ export class Ground {
 
   /** How much a spot is the sort of place where there is such a patch. */
   #fits(patch: Patch, k: number, p: Vec): number {
+    const { close } = this.near(p);
+    const by = this.#byChance(patch, k, p);
+    if (!close) return by;
+    if (k === this.built) return Number.NEGATIVE_INFINITY;
+    const like = this.#like[k];
+    return by + WORKED * close * close * (like === FIELD ? 1 : like === WOOD ? -1 : 0);
+  }
+  #byChance(patch: Patch, k: number, p: Vec): number {
     const s = this.#radius / (patch.wide * 1.7);
     const by = land(p[0] * s, p[1] * s, p[2] * s, this.#seeds[k]!, 3);
     if (!patch.lies || patch.lies === 'any') return by;
@@ -418,6 +454,7 @@ export class Ground {
       this.#look(p);
       if (this.#off <= 0) return this.#stream < 0 ? WATER : this.#stream;
     }
+    if (this.near(p).deep > 0) return this.built;
     const { patches } = this.setting;
     for (let k = 0; k < patches.length - 1; k++) {
       if (this.#fits(patches[k]!, k, p) >= this.#least[k]!) return k;
@@ -466,6 +503,13 @@ export class Ground {
         sure[WET] = Math.max(sure[WET]!, -this.#off);
         out = Math.min(out, this.#off);
       }
+    }
+    const { deep: town } = this.near(p);
+    if (town > Number.NEGATIVE_INFINITY) {
+      const like = this.#like[this.built]!;
+      if (like >= 0) sure[like] = Math.max(sure[like]!, Math.min(town, out));
+      if (town > 0 && found === -1) found = this.built;
+      out = Math.min(out, -town);
     }
     const blurred = this.blurred(cell);
     let free = Number.POSITIVE_INFINITY;

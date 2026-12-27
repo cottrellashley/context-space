@@ -224,8 +224,11 @@ export const ROOM: Readonly<Record<'person' | 'beast' | 'creature' | 'flier', Re
   creature: { middle: 1.05, up: 1.07, side: 1 },
   flier: { middle: 0, up: 0.35, side: 0.88 },
 };
-/** Nothing is drawn lower than this, in pixels: it is as in the shader. */
-const LEAST = 7;
+/**
+ * Nothing is drawn smaller than this, in pixels. That is how high it is, or this part of how wide it is if that is more, or a
+ * long low house would be as large as a village from far off. It is all as in the shader.
+ */
+const [LEAST, BROAD] = [7, 0.4];
 /** What has grown up by less than this is not to be seen yet. */
 const SEEN = 0.03;
 
@@ -569,7 +572,7 @@ export class Things {
         const across = wide[i]! * part;
         const large = (Math.max(tall, across) * focal) / Math.max(d, 0.1);
         if (large < smallest) continue;
-        // what is small is drawn larger than it is
+        // what is small is drawn larger than it is, by no more than this
         const big = Math.sqrt(1 + ((least * d) / tall) ** 2);
         const up = reach.up * tall * big;
         const side = (reach.side * across + more) * big;
@@ -611,9 +614,9 @@ export class Things {
         const { pieces } = ways[n]!;
         const k = i * EACH;
         const { own: rows, other } = row;
-        const unit =
-          (Math.max(rows[k + 3]!, rows[k + 4]!, rows[k + 5]!) * part * big * focal * dpr) /
-          Math.max(d - r, 0.02 * d);
+        const [x_, y_, z_] = [rows[k + 3]! * part, rows[k + 4]! * part, rows[k + 5]! * part];
+        const drawn = Math.sqrt(1 + ((least * d) / Math.max(y_, BROAD * x_)) ** 2);
+        const unit = (Math.max(x_, y_, z_) * drawn * focal * dpr) / Math.max(d - r, 0.02 * d);
         for (let p = 0; p < pieces.length; p++) {
           const { crowd, colour, near: close } = pieces[p]!;
           if ((far && close) || !(crowd.begun || this.#crowds.open(crowd))) continue;

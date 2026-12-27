@@ -21,6 +21,7 @@ import type { Chart, Kind, Nature, Setting } from './rules.ts';
 import { Shore, Shored } from './shore.ts';
 import { has, type Lived, Sowing, type Sown } from './sown.ts';
 import type { Kept, Tile } from './tile.ts';
+import { Towned } from './towns.ts';
 
 /** The year in which something begins or ends, over how many years that happens, and a number that is only its own. */
 interface Turn {
@@ -139,6 +140,7 @@ export class Seeds {
   readonly #known: readonly Stead[];
   readonly #lay: Lay | undefined;
   readonly #rivers: Rivered | undefined;
+  readonly #towns: Towned | undefined;
   /** What is known about the piece of ground that is being grown. */
   readonly #here: { -readonly [K in keyof Here]: Here[K] };
   readonly #above: Tile['above'];
@@ -148,7 +150,7 @@ export class Seeds {
     const lay = nature.heights && new Lay(nature.heights, radius);
     this.#lay = lay;
     this.#rivers = nature.rivers && new Rivered(nature.rivers, radius);
-    this.#here = { lay, river: undefined, held: false };
+    this.#here = { lay, river: undefined, towns: [], town: nature.towns?.cover, held: false };
     this.#above = (lay?.above ?? []).map(({ name, made }) => ({ name, made }));
     // a lake lies as high as the valleys that its shore runs through, but for some of them
     const level = (ring: readonly number[]): number => {
@@ -197,6 +199,13 @@ export class Seeds {
     for (const { from = -Infinity, to = Infinity } of nature.settings)
       this.#shortest.set(to, Math.min(to - from, this.#shortest.get(to) ?? Infinity));
     this.#steads = nature.settings.flatMap(steadsOf);
+    const { towns } = nature;
+    const own = this.#steads.flatMap(({ setting: { where, patches }, from, to }) =>
+      where && 'at' in where && patches.some((p) => p.cover === towns?.cover)
+        ? [{ at: fromLonLat(where.at), within: where.within, from, to }]
+        : [],
+    );
+    this.#towns = towns && new Towned(towns, radius, own);
     const since = this.#older?.before ?? Number.NEGATIVE_INFINITY;
     this.#known = this.#steads.filter((s) => s.from < since && s.setting.where && 'at' in s.setting.where);
     const { late } = nature;
@@ -364,6 +373,7 @@ export class Seeds {
     tidy();
     this.#lay?.at(year);
     this.#here.river = this.#rivers?.near(p, wide, cell, year);
+    this.#here.towns = this.#towns?.near(p, wide, year, cell) ?? [];
     const [now, then] = [this.#shores, this.#older];
     this.#here.held = !!now && !!then && year < then.before;
     if (now && then && this.#here.held) this.#shore = then.near(p, wide, year, this.#standing(year), now);
@@ -521,11 +531,11 @@ export class Seeds {
   at(round: Around, p: Vec, year: number): number {
     return this.#first(round, p, (k) => this.#now(k, p, year));
   }
-  /** Whether the land is turning from one thing into another at a date, in pieces that a net with such cells is too wide for. */
-  turning({ all }: Around, year: number, cell: number): boolean {
-    if (cell < PIECE / 2) return false;
-    return all.some(
-      ({ first, last, whole: [a, b] }) => year > first && year < last && (year < a || year > b),
+  /** Which of the settings turn into another at a date, in pieces that a net with such cells is too wide for. */
+  turning({ all }: Around, year: number, cell: number): readonly boolean[] {
+    return all.map(
+      ({ first, last, whole: [a, b] }) =>
+        cell >= PIECE / 2 && year > first && year < last && (year < a || year > b),
     );
   }
   /** How much of each setting there is at a spot, where one goes over into the next, in space as in time. */
@@ -679,7 +689,7 @@ export class Seeds {
       for (const s of place.sown) {
         // it begins to show one level before it is all there
         if (s.first >= cell.level + 1 || s.life < brief || s.since > to || s.until < from) continue;
-        if (s.plan) g.along(n, s, s.plan);
+        if (s.plan) g.along(n, s);
         else g.over(n, s);
       }
       // what lies under one that covers all of the land for all of the time is never seen

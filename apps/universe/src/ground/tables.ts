@@ -1,6 +1,7 @@
 import type { LonLat, Nature } from '@hkp/grow';
 import {
   type Ages,
+  type Cities,
   type CoastMap,
   type CoastSquare,
   type Coasts,
@@ -15,6 +16,7 @@ import {
   riversOf,
   type Scale,
   type Tables,
+  townsOf,
   wholeEarth,
 } from '@hkp/nature';
 import ages from '@hkp/nature/ages.json?url';
@@ -28,6 +30,7 @@ import livings from '@hkp/nature/livings.json?url';
 import rivers from '@hkp/nature/rivers.json?url';
 import settings from '@hkp/nature/settings.json?url';
 import totals from '@hkp/nature/totals.json?url';
+import cities from '@hkp/nature/towns.json?url';
 import ways from '@hkp/nature/ways.json?url';
 import zones from '@hkp/nature/zones.json?url';
 // the same coasts as on the globe from far off
@@ -197,17 +200,18 @@ export const older = (): Promise<Ages> => fromFile<Ages>(ages);
 
 /** The rules that the whole Earth is grown from. */
 export async function rules(): Promise<Nature> {
-  const [t, shores, map, named, heights, streams] = await Promise.all([
+  const [t, shores, map, named, heights, streams, built] = await Promise.all([
     read(),
     fromFile<Coasts>(coasts),
     shoreMap(),
     lakeNames(),
     highland(),
     fromFile<GreatRivers>(rivers),
+    fromFile<Cities>(cities),
   ]);
   const own = {
     ...{ coasts: shores, fine: { ...map, read: shoreIn }, lakes: named },
-    ...{ people: t.people, heights, rivers: riversOf(streams) },
+    ...{ people: t.people, heights, rivers: riversOf(streams), towns: townsOf(built) },
   };
   const all = (more?: Ages): Nature => {
     const nature = wholeEarth(drawn(t), { ...own, ...(more && { ages: more }) });

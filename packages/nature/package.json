@@ -19,6 +19,7 @@
     "./lines.json": "./src/data/lines.json",
     "./rivers.json": "./src/data/rivers.json",
     "./totals.json": "./src/data/totals.json",
+    "./towns.json": "./src/data/towns.json",
     "./ways.json": "./src/data/ways.json",
     "./zones.json": "./src/data/zones.json",
     "./philadelphia-heights.json": "./src/data/philadelphia-heights.json",
