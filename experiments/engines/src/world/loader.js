@@ -1,6 +1,7 @@
 // Fetches and unpacks, in a thread of its own, so that the picture never waits for it. Everything leaves here in the very form in
 // which the chip holds it.
-const opened = async (url) => { const r = await fetch(url); if (!r.ok) throw new Error(`${r.status} ${url}`); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
+let net = null; const slow = (bytes) => (net?.rate ? new Promise((f) => setTimeout(f, net.latency + (1000 * bytes) / net.rate)) : null); // for trying a slower line than the one we have
+const opened = async (url) => { const r = await fetch(url); await slow(+r.headers.get('content-length')); if (!r.ok) throw new Error(`${r.status} ${url}`); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
 /** An array of the world's own form: planes of bytes, each number as the change from the one to its left. */
 const numbers = (raw, { w, h, c, bits }) => {
   const n = w * h, out = bits === 16 ? new Uint16Array(n * c) : new Uint8Array(n * c), mask = bits === 16 ? 65535 : 255; let at = 0;
@@ -39,5 +40,6 @@ const jobs = {
   async raw({ url }) { return { raw: await opened(url) }; },
 };
 self.onmessage = async ({ data: { id, kind, ...job } }) => {
+  if (job.net) { net = job.net; return; }
   try { const out = await jobs[kind](job), give = new Set(); for (const v of Object.values(out)) for (const q of Array.isArray(v) ? v : [v]) give.add((q.data ?? q).buffer); self.postMessage({ id, out }, [...give]); } catch (e) { self.postMessage({ id, error: String(e) }); }
 };
