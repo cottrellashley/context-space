@@ -38,7 +38,7 @@ fetches what it needs:
 
 | Folder | What | Made by | From |
 | --- | --- | --- | --- |
-| `cities/` | 1,649 cities, with how many people lived in them at each date | `tools/atlas/cities.ts` | Hotham (2026), CC BY 4.0. What they were called, and where the source has a city in the wrong place or twice: `tools/atlas/names.ts`, from Wikipedia and general knowledge |
+| `cities/` | 1,652 cities, with how many people lived in them at each date | `tools/atlas/cities.ts` | Hotham (2026), CC BY 4.0. What they were called, and where the source has a city in the wrong place or twice: `tools/atlas/names.ts`, from Wikipedia and general knowledge |
 | `battles/` | 13,593 battles with a date and a place | `tools/atlas/battles.ts` | Hotham (2026), from Wikidata, CC BY 4.0 |
 
 The same run writes `packages/nature/src/data/towns.json`, from which the ground has its towns. `tools/atlas/cities.test.ts` makes sure that a

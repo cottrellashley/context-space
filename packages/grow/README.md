@@ -53,6 +53,10 @@ side of the mathematics can show the same rows.
   keep the spot where they stand to themselves. `towns` is a list of places with how wide a town was there in some years. It has
   the streets and houses of the setting that is there, and more fields round it. No town is made up close to it.
 
+Towns, dams and lakes change in a year that is known. Every tile says in `quiet` since when and until when all of them stay as
+they are on it. Woods can follow the date in steps, so `year` in `look` may be some years off, but with the exact `date` beside it
+the tiles whose time is over are grown anew, and only those. A town gets larger by a tenth at a time.
+
 When one setting follows another, the land turns piece by piece over `comes` years. A patch that is called the same in both
 stays in the same spots, and the same trees go on standing there. So use the same names for the same sort of land.
 
