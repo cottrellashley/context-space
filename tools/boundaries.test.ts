@@ -10,11 +10,13 @@ const MAY: Record<string, readonly string[]> = {
   'packages/records/src': [],
   'packages/chosen/src': [],
   'packages/finder/src': [],
+  'packages/grow/src': [],
   'packages/core/src': ['@hkp/finder', '@hkp/records', '@hkp/chosen'],
   'packages/engine/src': [],
   'packages/eye/src': [],
   'packages/assets/src': ['@hkp/engine', '@hkp/solid'],
   'packages/solid/src': [],
+  'packages/depths/src': ['@hkp/engine', '@hkp/solid'],
   'packages/pages/src': ['@hkp/engine', '@hkp/solid', '@hkp/minimap', '@hkp/view', '@hkp/view/style.css'],
   'packages/minimap/src': ['@hkp/engine', '@hkp/solid', '@hkp/assets/solid', '@hkp/look/tokens.json'],
   'packages/view/src': [

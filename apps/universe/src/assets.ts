@@ -43,8 +43,15 @@ export interface Label {
 }
 
 /** What was one cloud once, with the Sun. */
-export const HOME: readonly PlaceId[] = ['solar-system', 'sun', ...PLANET_IDS, 'moon'];
-const STARS: readonly PlaceId[] = ['sun', 'supergiant', 'red-dwarf', 'neutron-star', 'black-hole'];
+export const HOME: readonly PlaceId[] = ['solar-system', 'sun', ...PLANET_IDS, 'moon', 'comet'];
+const STARS: readonly PlaceId[] = [
+  'sun',
+  'supergiant',
+  'red-dwarf',
+  'neutron-star',
+  'white-dwarf',
+  'black-hole',
+];
 const FAR = Number.POSITIVE_INFINITY;
 /** A planet has its name from beside another one to well outside the Solar System, but not when it fills the page. */
 const planet = (id: PlaceId): Fit[] => [
@@ -77,6 +84,7 @@ export const labels: readonly Label[] = [
     with: [...HOME, ...STARS, 'exoplanet'],
     high: [5e18, 8e20],
   }),
+  chosen('white-dwarf', 7, { with: [...HOME, 'white-dwarf'], high: [6e15, 1e19] }),
   chosen('black-hole', 7, {
     with: [...HOME, ...STARS, 'exoplanet'],
     high: [5e18, 8e20],
@@ -86,6 +94,7 @@ export const labels: readonly Label[] = [
   chosen('venus', 6, ...planet('venus')),
   chosen('mars', 6, ...planet('mars')),
   chosen('moon', 5, { with: ['earth', 'moon'], high: [1.7e8, 1.3e10] }),
+  chosen('comet', 5, { with: HOME, high: [2e11, 1.3e15] }),
   chosen('mercury', 4, ...planet('mercury')),
   chosen('jupiter', 6, ...planet('jupiter')),
   chosen('saturn', 6, ...planet('saturn')),

@@ -66,6 +66,17 @@ export function saySpeed(v: number): string {
   return `${many(Math.max(1, v * 525960), 'minute')} each second`;
 }
 
+/** Whether a date is told as a year of the calendar, and not as so many years ago. */
+const isYear = (ago: number, gap: number): boolean => Math.abs(ago) < 12500 && gap <= 1000;
+/** The next round date from a moment on into the past, at so many years from one to the next. */
+function whole(ago: number, gap: number): number {
+  if (!isYear(ago, gap)) return Math.ceil(ago / gap - 1e-9) * gap;
+  const year = NOW - ago;
+  // there was no year 0, so before Christ the round numbers lie one year over
+  const over = year < 0.5 && gap > 1.5 ? 1 : 0;
+  return NOW - Math.floor((year - over) / gap + 1e-9) * gap - over;
+}
+
 /** The line of time at the foot of the page. The needle stands still and time runs under it. */
 export class Tape {
   readonly #canvas: HTMLCanvasElement;
@@ -112,18 +123,18 @@ export class Tape {
     c.font = 'italic 400 14px "TS Small", serif';
     // ticks: from the right, at whole numbers of whatever suits the speed there
     let ago = youngest;
+    let last = youngest;
     let free = W + 40;
     for (let i = 0; i < 60 && ago <= oldest; i++) {
-      const gap = nice(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
-      const calendar = Math.abs(ago) < 12500 && gap <= 1000;
-      // whole years of the calendar, or whole numbers of years ago
-      const year = NOW - ago;
-      // there was no year 0, so before Christ the round numbers lie one year over
-      const over = year < 0.5 && gap > 1.5 ? 1 : 0;
-      const at = calendar
-        ? NOW - Math.floor((year - over) / gap + 1e-9) * gap - over
-        : Math.ceil(ago / gap - 1e-9) * gap;
+      let gap = nice(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
+      let at = whole(ago, gap);
+      // where time slows down on the way there, the years lie further apart and more of them have room
+      while (x(last) - x(Math.min(at, oldest)) > 190 && gap > 2e-6) {
+        gap = nice(gap * 0.4);
+        at = whole(last + gap * 0.01, gap);
+      }
       if (at > oldest) break;
+      last = at;
       const px = x(at);
       const text = short(at, gap);
       const half = c.measureText(text).width / 2;
@@ -136,8 +147,7 @@ export class Tape {
         c.fillText(text, px, Y + 21);
         free = px - half;
       }
-      ago = at + gap * 0.51;
-      if (calendar) ago = at + gap * 0.999;
+      ago = at + gap * (isYear(ago, gap) ? 0.999 : 0.51);
     }
     c.fillStyle = o.ink;
     for (const m of o.marks) {

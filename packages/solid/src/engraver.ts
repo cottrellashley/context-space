@@ -1,6 +1,6 @@
 import { BENDS, type Bend, type Lay, MAPPING } from './mapping.ts';
-import type { Grains, Line, Piece, Skin, Solid, Tint, Wash } from './parts.ts';
-import { GRAIN } from './parts.ts';
+import type { Grains, Line, Many, Piece, Skin, Solid, Tint, Wash } from './parts.ts';
+import { COPY, GRAIN } from './parts.ts';
 import { type Shape, STRIDE } from './shapes.ts';
 import { type Mat, STILL, type Vec } from './space.ts';
 
@@ -20,6 +20,11 @@ export interface Stand {
   readonly turn: Mat;
   /** How much of it there is, from 0 to 1. What is less than all there is drawn paler, as paper shows through. */
   readonly ink: number;
+  /**
+   * How many pixels the eye is from the middle, if the reader can go into the thing. Then what comes too close dissolves,
+   * and what is behind the eye is not drawn. Without it the thing is looked at from outside.
+   */
+  readonly far?: number;
 }
 
 export interface Flow {
@@ -47,18 +52,20 @@ const HEAD = `#version 300 es
   uniform vec2 page; uniform float dpr;
   vec4 onPage(vec2 p, float z) { return vec4(p.x * dpr / page.x * 2. - 1., 1. - p.y * dpr / page.y * 2., clamp(-z / 3000., -1., 1.), 1.); }`;
 const STAND = `
-  uniform vec3 at; uniform float px; uniform mat3 turn;
-  vec4 stood(vec3 v) { v = turn * v * px; float f = ${FAR}. * px / max(.6 * px, ${FAR}. * px - v.z); return vec4(at.x + v.x * f, at.y - v.y * f, at.z + v.z, f); }`;
+  uniform vec3 at; uniform float px, far; uniform mat3 turn; out float close_;
+  vec4 stood(vec3 v) { close_ = 0.; if (far > 0.) { v = turn * v * px; close_ = v.z / far; float f = far / max(.04 * far, far - v.z); return vec4(at.x + v.x * f, at.y - v.y * f, at.z + 2900. * (v.z < 0. ? v.z / (far - v.z) : min(close_, 1.)), f); }
+    v = turn * v * px; float f = ${FAR}. * px / max(.6 * px, ${FAR}. * px - v.z); return vec4(at.x + v.x * f, at.y - v.y * f, at.z + v.z, f); }`;
 
 const SOLID_V = `${HEAD}${STAND}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
+  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e; layout(location=5) in vec4 copy; layout(location=6) in vec4 spin;
   uniform vec3 where, size; uniform mat3 own; uniform float hull; uniform vec4 lamp;
   out vec3 N, Q, L, E; out vec2 C;
+  vec3 spun(vec3 v) { return v + 2. * cross(spin.xyz, cross(spin.xyz, v) + spin.w * v); }
   void main() {
-    vec3 v = where + own * (p * size); vec4 s = stood(v);
-    N = turn * normalize(own * (n / max(size, vec3(1e-5)))); Q = p; C = c * max(size.x, max(size.y, size.z)); E = e;
+    vec3 v = where + own * (copy.xyz + copy.w * spun(p * size)); vec4 s = stood(v);
+    N = turn * normalize(own * spun(n / max(size, vec3(1e-5)))); Q = p; C = c * copy.w * max(size.x, max(size.y, size.z)); E = e;
     L = lamp.w > .5 ? turn * normalize(lamp.xyz - v) : vec3(${LIGHT.join(', ')});
-    if (hull > 0.) { vec2 d = (turn * (own * (o / max(size, vec3(1e-5))))).xy; s.xy += vec2(d.x, -d.y) / max(length(d), 1e-4) * hull * min(1., length(d) * 9.); s.z -= 1.5; }
+    if (hull > 0.) { vec2 d = (turn * (own * spun(o / max(size, vec3(1e-5))))).xy; s.xy += vec2(d.x, -d.y) / max(length(d), 1e-4) * hull * min(1., length(d) * 9.); s.z -= 1.5; }
     gl_Position = onPage(s.xy, s.z);
   }`;
 
@@ -76,8 +83,11 @@ const SOLID_F = `#version 300 es
     float u = t * mix(1., .5, more), w2 = t * .5 * more, one = smoothstep(u + f, u - f, a), two = smoothstep(w2 + f, w2 - f, b) * smoothstep(0., .25, more);
     return max(one, two) * smoothstep(1.4, .7, f) * smoothstep(.0, .07, t);
   }
+  uniform mat3 turn, own; in float close_;
   void main() {
-    if (hull > 0.) { o_ = vec4(ink, 1.) * solid; return; }
+    if (close_ > .6) { float k = smoothstep(.6, .84, close_); vec2 g = floor(gl_FragCoord.xy / max(1., dpr)); if (k > .98 || h(vec3(g, 3.)) < k) discard; }
+    float opened = skin == 6 ? dot(normalize(Q), how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6 && opened > 1. - how.x) discard;
+    if (hull > 0.) { if (how.y > .5 && skin == 6 && close_ > .3) discard; o_ = vec4(ink, 1.) * solid; return; }
     if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
     vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;
     if (skin == 1) {
@@ -93,7 +103,7 @@ const SOLID_F = `#version 300 es
     else if (skin == 5) {
       vec3 u = q * 3.7; vec3 w = vec3(n3(u + 9.), n3(u + 21.), n3(u + 33.)) - .5; float f = n3(u * 1.15 + w * 2.4) , g = abs(sin(f * 15.)); float groove = smoothstep(.42, .0, g) * how.x; ring = smoothstep(.20, .02, g / (1. + .2 * fwidth(g))) * how.x; bump = groove * .45; d.x += f * .5 * how.x;
       float wave = smoothstep(.16, .0, abs(distance(q, vec3(.7, .3, .2)) - how.y)); c = mix(c, mix(wash, ink, .4), wave * .8);
-    } else if (skin == 6) { float open = dot(normalize(q), normalize(vec3(.28, .22, 1.))); if (open > 1. - how.x) discard; ring = smoothstep(1. - how.x - .035, 1. - how.x - .02, open); if (face < 0.) { lum = lum * .4 + .25; c = mix(wash, paper, .55); } }
+    } else if (skin == 6) { ring = smoothstep(1. - how.x - .035, 1. - how.x - .02, opened); if (face < 0.) { lum = lum * .4 + .25; c = mix(wash, paper, .55); } }
     // ink where the light does not reach, and on the blackboard chalk where it does
     float shade = clamp(.40 - .62 * lum + bump + .12 * smoothstep(.45, .1, n.z), 0., 1.), lit = clamp(.10 + .52 * lum - bump * .8, 0., 1.), t = mix(shade, lit, dark); t *= 1. - .85 * glow; t = clamp(t * mix(.72, 1.05, smoothstep(20., 160., big)), 0., .93);
     float k = cut(d.x, t); k = max(k, cut(d.y, clamp((t - .56) * 1.5, 0., .8)));
@@ -106,12 +116,12 @@ const SOLID_F = `#version 300 es
 const GRAIN_V = `${HEAD}${STAND}
   layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec2 k; uniform float width; out float a; out vec2 on; out float half_;
   void main() {
-    vec4 A = stood(p - d * k.x), B = stood(p + d * k.x); vec2 u = B.xy - A.xy; float l = length(u); u = l > .01 ? u / l : vec2(1., 0.); float e = float(gl_VertexID / 2), s = float(gl_VertexID % 2) * 2. - 1.; half_ = width * .5 * clamp(px / 190., .55, 1.5) * mix(.8, 1.2, A.w - .5);
+    vec4 A = stood(p - d * k.x); float was = close_; vec4 B = stood(p + d * k.x); if (max(was, close_) > .9) { gl_Position = vec4(2., 2., 2., 1.); return; } vec2 u = B.xy - A.xy; float l = length(u); u = l > .01 ? u / l : vec2(1., 0.); float e = float(gl_VertexID / 2), s = float(gl_VertexID % 2) * 2. - 1.; half_ = width * .5 * (far > 0. ? 1. : clamp(px / 190., .55, 1.5)) * mix(.8, 1.2, A.w - .5);
     vec2 P = mix(A.xy - u * half_, B.xy + u * half_, e) + vec2(-u.y, u.x) * s * (half_ + .8); on = vec2(s * (half_ + .8), 0.); a = k.y; gl_Position = onPage(P, mix(A.z, B.z, e));
   }`;
 const GRAIN_F = `#version 300 es
-  precision highp float; in float a, half_; in vec2 on; out vec4 o; uniform vec3 wash; uniform float solid, dpr;
-  void main() { float k = smoothstep(half_ + .6 / dpr, half_ - .6 / dpr, abs(on.x)) * a * solid; if (k < .02) discard; o = vec4(wash * k, k); }`;
+  precision highp float; in float a, half_, close_; in vec2 on; out vec4 o; uniform vec3 wash; uniform float solid, dpr;
+  void main() { float k = smoothstep(half_ + .6 / dpr, half_ - .6 / dpr, abs(on.x)) * a * solid * smoothstep(.85, .5, close_); if (k < .02) discard; o = vec4(wash * k, k); }`;
 
 const FIELD_V = `${HEAD}
   layout(location=0) in vec4 ab; layout(location=1) in vec4 q; layout(location=2) in vec4 z; layout(location=3) in vec4 phase; ${MAPPING}
@@ -213,6 +223,9 @@ export class Engraver {
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.depthFunc(gl.LEQUAL);
+    // a thing that has no copies is the one copy of itself
+    gl.vertexAttrib4f(5, 0, 0, 0, 1);
+    gl.vertexAttrib4f(6, 0, 0, 0, 1);
   }
 
   #program(vertex: string, fragment: string): Program {
@@ -334,6 +347,39 @@ export class Engraver {
     );
   }
 
+  /** A shape with the places of all its copies. */
+  #copies(shape: Shape, many: Many): Held {
+    const gl = this.#gl;
+    const key = `${many.key}/of/${shape.key}`;
+    const its = this.#shape(shape);
+    let held = this.#held.get(key);
+    if (!held) {
+      held = { vao: gl.createVertexArray()!, buffer: gl.createBuffer()!, version: Number.NaN, count: 0 };
+      this.#held.set(key, held);
+      gl.bindVertexArray(held.vao);
+      gl.bindBuffer(gl.ARRAY_BUFFER, its.buffer);
+      let from = 0;
+      [3, 3, 3, 2, 3].forEach((n, i) => {
+        gl.enableVertexAttribArray(i);
+        gl.vertexAttribPointer(i, n, gl.FLOAT, false, STRIDE * 4, from);
+        from += n * 4;
+      });
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.buffer);
+      for (const i of [0, 1]) {
+        gl.enableVertexAttribArray(5 + i);
+        gl.vertexAttribPointer(5 + i, 4, gl.FLOAT, false, COPY * 4, i * 16);
+        gl.vertexAttribDivisor(5 + i, 1);
+      }
+    }
+    if (held.version !== many.version) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, held.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, many.data.subarray(0, many.count * COPY), gl.DYNAMIC_DRAW);
+      held.version = many.version;
+    }
+    held.count = its.count;
+    return held;
+  }
+
   /** The field. `flows` are the ages that are seen now and how much of each. */
   field(
     flows: readonly (readonly [Flow, number])[],
@@ -396,7 +442,14 @@ export class Engraver {
     const gl = this.#gl;
     if (gl.isContextLost() || stand.ink < 0.01 || stand.px < 1) return;
     gl.enable(gl.DEPTH_TEST);
-    const place = { ...this.#page, at: stand.at, px: stand.px, turn: stand.turn, solid: stand.ink };
+    const place = {
+      ...this.#page,
+      at: stand.at,
+      px: stand.px,
+      turn: stand.turn,
+      solid: stand.ink,
+      far: stand.far ?? 0,
+    };
     const solids = pieces.filter((p): p is Solid => 'shape' in p);
     if (solids.length) this.#solids(solids, stand, place);
     pieces.forEach((p, i) => {
@@ -423,7 +476,12 @@ export class Engraver {
     });
     gl.depthMask(true);
     for (const s of solids) {
-      const v = this.#shape(s.shape);
+      if (s.many && !s.many.count) continue;
+      const v = s.many ? this.#copies(s.shape, s.many) : this.#shape(s.shape);
+      const draw = (): void => {
+        if (s.many) gl.drawArraysInstanced(gl.TRIANGLES, 0, v.count, s.many.count);
+        else gl.drawArrays(gl.TRIANGLES, 0, v.count);
+      };
       const size: Vec = typeof s.size === 'number' ? [s.size, s.size, s.size] : (s.size ?? [1, 1, 1]);
       const big = Math.max(...size) * stand.px * (s.fine ?? 1);
       if (big < 0.25) continue;
@@ -446,7 +504,7 @@ export class Engraver {
         gl.enable(gl.CULL_FACE);
         gl.cullFace(gl.FRONT);
         this.#set(S, { hull: line });
-        gl.drawArrays(gl.TRIANGLES, 0, v.count);
+        draw();
         gl.disable(gl.CULL_FACE);
       }
       this.#set(S, { hull: 0 });
@@ -454,7 +512,7 @@ export class Engraver {
         gl.enable(gl.CULL_FACE);
         gl.cullFace(gl.BACK);
       }
-      gl.drawArrays(gl.TRIANGLES, 0, v.count);
+      draw();
       gl.disable(gl.CULL_FACE);
     }
   }

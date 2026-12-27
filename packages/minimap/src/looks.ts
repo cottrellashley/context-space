@@ -183,6 +183,46 @@ const looks: Readonly<Record<string, Look>> = {
       return star(mix(0.2, 0.44, red) + 0.012 * red * Math.sin(sec * 0.9), red > 0.4 ? 'hot' : 'ice', sec);
     },
   },
+  'white-dwarf': {
+    // a small hot point beside a large white star, which it goes round
+    pieces: ({ sec }) => {
+      const a = sec * 0.35;
+      const at: Vec = [Math.cos(a) * 0.4, Math.sin(a) * 0.13, Math.sin(a) * 0.38];
+      const pen = new Pen(80);
+      for (let i = 0; i < 80; i++) {
+        const b = (i / 80) * TAU;
+        const [c, s] = [Math.cos(b), Math.sin(b)];
+        const way: Vec = [-s * 0.4, c * 0.13, c * 0.38];
+        const l = Math.hypot(...way);
+        pen.put([c * 0.4, s * 0.13, s * 0.38], [way[0] / l, way[1] / l, way[2] / l], 0.009, 0.5);
+      }
+      return [
+        pen.piece('ink', 1),
+        { shape: ball, size: 0.2, wash: 'ice', skin: 'star', outline: 1.1 },
+        { shape: ball, size: 0.055, at, wash: 'sea', skin: 'star', outline: 1.1 },
+      ];
+    },
+  },
+  comet: {
+    pieces: ({ sec }) => {
+      const [gas, dust] = [new Pen(150), new Pen(330)];
+      for (let i = 0; i < 480; i++) {
+        const f = (((i * 0.61803) % 1) + sec * 0.04) % 1;
+        const w = (((i * 0.7548) % 1) - 0.5) * 2;
+        const thin = i % 16 < 5;
+        const y = thin ? w * (0.02 + 0.03 * f) : w * (0.05 + 0.11 * f) - 0.3 * f * f;
+        const slope = thin ? 0 : -0.6 * f;
+        const l = Math.hypot(1, slope);
+        const pen = thin ? gas : dust;
+        pen.put([-0.3 + 0.78 * f, y + 0.12, 0], [1 / l, slope / l, 0], 0.018, (1 - f) * 0.9);
+      }
+      return [
+        dust.piece('ochre', 1.4),
+        gas.piece('ink', 1.1),
+        { shape: ball, size: 0.075, at: [-0.33, 0.12, 0], wash: 'ice', skin: 'star', outline: 1.1 },
+      ];
+    },
+  },
   'neutron-star': {
     pieces: ({ sec }) => {
       const pen = new Pen(700);

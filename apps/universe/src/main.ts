@@ -1,4 +1,6 @@
 import { thing } from '@hkp/chosen';
+import { Ground, LEAN } from './ground/ground.ts';
+import { meant, SPOT, settingAt } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
@@ -7,13 +9,40 @@ import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { Divide, fieldOf, MindPanel } from '@hkp/border';
 import { MIND, read } from '@hkp/core';
+import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
 import { MiniMap } from '@hkp/minimap';
+import { surfaceOf } from '@hkp/minimap/surface';
 import { SidePage } from '@hkp/pages';
-import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
+import {
+  aboutY,
+  add,
+  after,
+  dot,
+  Engraver,
+  type Mat,
+  STILL,
+  times,
+  turned,
+  unit,
+  type Vec,
+} from '@hkp/solid';
 import { fits, HOME, type Label, labels, type Moment } from './assets.ts';
+import {
+  awake,
+  cometAt,
+  cometLong,
+  cometPath,
+  cometSpans,
+  cometStand,
+  GONE,
+  jets,
+  MADE,
+  rounds,
+  tails,
+} from './comet.ts';
 import { moments, moonFar, spans } from './data.ts';
 import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
 import { back, Eye, facing, smooth } from './eye.ts';
@@ -28,6 +57,8 @@ import { nations } from './nations.ts';
 import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
 import {
   AU,
+  anomaly,
+  EARTH,
   HEAVY,
   HOLE,
   local,
@@ -39,6 +70,7 @@ import {
   type PlaceId,
   places,
   planetAt,
+  SIRIUS,
   type Whereabouts,
 } from './places.ts';
 import { plainPage, recorded } from './plain.ts';
@@ -46,6 +78,7 @@ import { BALL, SKY } from './shaders.ts';
 import { Sky } from './sky.ts';
 import {
   apart,
+  bright,
   cast,
   cloud,
   colour,
@@ -63,6 +96,7 @@ import {
   spansOf,
   stand,
   torn,
+  twins,
   weight,
   wide,
 } from './stars.ts';
@@ -171,6 +205,11 @@ const present = (): number => {
   return 2026 - y - (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
 };
 const eye = new Eye();
+/** Close to the ground the eye tips up to look over the land, and then down again at a leaf. */
+eye.tip = (high) => {
+  if (eye.place.id !== 'earth' || high > 6e5) return 0;
+  return mix(1.24 * smooth(1.6e5, 5e3, high), LEAN, smooth(14, 1.1, high));
+};
 /**
  * What changes within a frame. The universe is told of it once in each, and it keeps everything else: what is held, the
  * lens, what was picked and which page is open.
@@ -203,12 +242,14 @@ let sweep: { from: number; to: number } | undefined;
 /** Something that goes round. When its years fly past too fast to be seen it goes as fast as can still be watched. */
 class Turning {
   shown: number;
+  readonly years: (ago: number) => number;
   #last: number;
-  constructor(readonly years: number) {
+  constructor(years: number | ((ago: number) => number)) {
+    this.years = typeof years === 'number' ? (ago) => (26 - ago) / years : years;
     this.shown = this.#last = this.#true();
   }
   #true(): number {
-    return (26 - is.ago) / this.years;
+    return this.years(is.ago);
   }
   step(dt: number, most: number): void {
     const now = this.#true();
@@ -226,6 +267,8 @@ const galaxyTurn = new Turning(2.25e8);
 const planetTurn = PLANETS.map((p) => new Turning(p[5]));
 const moonTurn = new Turning(27.3217 / 365.25);
 const pairTurn = new Turning(PAIR.years);
+const siriusTurn = new Turning(SIRIUS.years);
+const cometTurn = new Turning(rounds);
 let gasTime = 0;
 let where: Whereabouts;
 function place(): void {
@@ -242,6 +285,7 @@ function place(): void {
     ...(Object.fromEntries(
       PLANET_IDS.map((id, i) => [id, turned(E, planetAt(i, planetTurn[i]!.shown, 1 / weight(is.ago)))]),
     ) as Record<(typeof PLANET_IDS)[number], Vec>),
+    comet: turned(E, cometAt(is.ago, cometTurn.shown)),
     moon: turned(E, [Math.cos(m) * moonAway(), 0.09 * Math.sin(m) * moonAway(), -Math.sin(m) * moonAway()]),
   };
 }
@@ -273,6 +317,7 @@ function standing(id: PlaceId, t: number): number {
     else if (id === 'earth')
       steps.push([2.8e7, 4.545e9, 4.505e9], [places.earth.arrive, MEET - 6e5, MEET - 6e6]);
     else if (id === 'moon') steps.push([places.moon.arrive, 4.499e9, 4.49e9]);
+    else if (id === 'comet') steps.push([cometStand(t), MADE + 1e6, MADE - 1e6]);
     else steps.push([places[id].arrive, 4.558e9, 4.546e9]);
   } else if (isStar(id)) {
     const { born } = lives[id];
@@ -293,15 +338,43 @@ const thereIs = (id: PlaceId, t: number): boolean =>
       ? t < 4.49e9
       : id === 'sun'
         ? t < 4.5655e9
-        : isPlanet(id)
-          ? t < PLANETS[PLANET_IDS.indexOf(id)]![8]
-          : id === 'exoplanet'
-            ? own(id, t) <= 7.6e9
-            : !isStar(id) || t <= lives[id].born;
+        : id === 'comet'
+          ? t < MADE && t > GONE
+          : isPlanet(id)
+            ? t < PLANETS[PLANET_IDS.indexOf(id)]![8]
+            : id === 'exoplanet'
+              ? own(id, t) <= 7.6e9
+              : !isStar(id) || t <= lives[id].born;
+/** As far down as there is anything to see. It goes on by itself when a deeper level is added. */
+const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
+/** Whether the eye is over the one spot whose ground is known at that date. */
+function overSpot(t: number): boolean {
+  if (!meant(settingAt(t), t)) return false;
+  const [x, z] = fromSpot(t);
+  return Math.hypot(x, z) < 6e4;
+}
+/** Where the middle of the view is, in metres east and south of the spot. */
+function fromSpot(t: number): [number, number] {
+  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, t);
+  const b = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
+  const p = local(lon, lat);
+  const [e, s] = waysAt(lon, lat);
+  if (dot(b, p) < 0.9) return [1e9, 1e9];
+  return [dot(b, e) * EARTH, dot(b, s) * EARTH];
+}
+/** East and south at a place, in the frame of the Earth. */
+function waysAt(lon: number, lat: number): [Vec, Vec] {
+  const [a, b] = [lon * RAD, lat * RAD];
+  return [
+    [-Math.sin(a), 0, -Math.cos(a)],
+    [Math.sin(b) * Math.cos(a), -Math.cos(b), -Math.sin(b) * Math.sin(a)],
+  ];
+}
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
   // the coasts of deep time are only known roughly
-  if (id === 'earth') return t > 1.2e5 ? 2.2e6 : 0;
+  if (id === 'earth') return overSpot(t) ? DEEPEST : t > 1.2e5 ? 2.2e6 : 4e4;
+  if (id === 'comet') return cometLong(t) * 2;
   return isStar(id) ? wide(id, t) * 1.35 : 0;
 }
 
@@ -380,6 +453,8 @@ function pace(): (ago: number) => number {
       idle: (lives[at].born - lives[at].last) / 12,
       spans: spansOf(at),
     });
+  if (at === 'comet')
+    parts.push({ share: smooth(14.6, 13.6, Math.log10(h)), idle: 1.5e8, spans: cometSpans });
   if (at === 'sagittarius-a')
     parts.push({
       share: smooth(18.6, 16.8, Math.log10(h)),
@@ -489,6 +564,7 @@ const youngest = (): number => {
   if (id === 'sagittarius-a') return eye.high < 1e18 ? -3000 : 0;
   if (eye.high > 1e18) return 0;
   if (id === 'solar-system') return lives.sun.last;
+  if (id === 'comet') return GONE;
   return isStar(id) ? lives[id].last : 0;
 };
 function rule(): void {
@@ -508,6 +584,12 @@ const skySheet = chip.program(SKY);
 const ball = chip.program(BALL);
 const sky = new Sky(chip, phone);
 const earth = new Earth(chip);
+const land = new Ground(chip);
+/** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
+const small = $<HTMLCanvasElement>('#small');
+const engraver = Engraver.on(small, surfaceOf(false));
+const depths = engraver && new Depths(engraver, 1752);
+let deep = false;
 const names = new Names($<HTMLCanvasElement>('#labels'));
 const tape = new Tape($<HTMLCanvasElement>('#tape'));
 canvas.addEventListener('webglcontextlost', () => location.reload());
@@ -530,13 +612,14 @@ const DOT = {
   ...{ kind: 1, near: 0, c0: [0, 0, 1], body: STILL, fade: 1, young: 0, blue: 0, red: 0, coarse: 0 },
   ...{ heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 },
 };
-const OTHERS = ['supergiant', 'red-dwarf', 'neutron-star', 'black-hole'] as const;
+const OTHERS = ['supergiant', 'red-dwarf', 'neutron-star', 'white-dwarf', 'black-hole'] as const;
 /** From how near and how far each of them can be told from the rest. */
 const SIGHT = {
   'black-hole': [5e18, 8e20],
   supergiant: [4e17, 4e20],
   'red-dwarf': [3e15, 6e18],
   'neutron-star': [5e18, 8e20],
+  'white-dwarf': [6e15, 1e19],
 } as const;
 const face = (id: StarId): Record<'young' | 'blue' | 'red' | 'coarse', number> => ({
   ...colour(kelvin(id, is.ago)),
@@ -611,6 +694,12 @@ function pair(look: Parameters<Sky['shine']>[0], off: Vec, there: number): void 
     chip.same = { ...chip.same, lamp: lamp0! };
   }
 }
+/** Where the bright star is from the white dwarf that it goes round with, in the frame of the place. */
+function mateOf(ago = is.ago, turns = siriusTurn.shown): Vec {
+  const [apart_, stretch] = twins(ago);
+  const E = anomaly((turns + (2000 - SIRIUS.near) / SIRIUS.years) * Math.PI * 2, stretch);
+  return times([Math.cos(E) - stretch, 0, -Math.sqrt(1 - stretch * stretch) * Math.sin(E)], apart_);
+}
 /** One star, whatever it is at this moment, and everything that belongs to it. */
 function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
   const V = eye.view;
@@ -684,16 +773,41 @@ function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
     if (before) sky.strokes(before, frame, f, r, near, { most: 400 });
     return;
   }
-  sky.shine(look, V, off, r, sec, there * smooth(3e15, 3e14, look.high));
-  if (id !== 'sun' && v[2] < 0)
+  const it = (): void => {
+    sky.shine(look, V, off, r, sec, there * smooth(3e15, 3e14, look.high));
+    if (id !== 'sun' && v[2] < 0)
+      chip.square(ball, {
+        ...DOT,
+        ...face(id),
+        mid: [...page(v), Math.max(2.6, px(r))],
+        body: after(frame, aboutY(sec * 0.05)),
+        wash: inks.warm!,
+        fade: there,
+      });
+  };
+  if (id !== 'white-dwarf') {
+    it();
+    return;
+  }
+  // the bright star that it goes round with
+  const at = mateOf();
+  const mate = add(v, turned(frame, at));
+  const [big, warm] = bright(is.ago);
+  const other = (): void => {
+    if (mate[2] >= -big || look.high > 3e15) return;
+    const away = Math.hypot(...mate);
+    sky.shine(look, V, add(off, turned(places[id].frame, at), -1), big, sec, there);
     chip.square(ball, {
       ...DOT,
-      ...face(id),
-      mid: [...page(v), Math.max(2.6, px(r))],
-      body: after(frame, aboutY(sec * 0.05)),
+      ...colour(warm),
+      coarse: smooth(15, 120, big / SUN),
+      mid: [...page(mate), Math.max(3.4, (focal * big) / Math.sqrt(away * away - big * big))],
+      body: after(frame, aboutY(sec * 0.04)),
       wash: inks.warm!,
       fade: there,
     });
+  };
+  for (const draw_ of mate[2] < v[2] ? [other, it] : [it, other]) draw_();
 }
 
 /** Whether what is held stands in front of a point, as Mars does when the Sun is behind it. */
@@ -764,6 +878,22 @@ function ringsOf(id: WorldId, at: Vec, lit: Vec) {
   const lines = rings(id, eye_, turned(back(view), lit));
   if (!lines) return undefined;
   return { lines, view, eye: eye_, fade: id === 'saturn' ? smooth(1.1e8, 9e7, is.ago) : 1 };
+}
+/** What belongs to the comet beside the lump itself: its path, its two tails and its jets. */
+function comet(look: Parameters<Sky['shine']>[0], v: Vec, ev: Mat, fromSun: Vec): void {
+  const h = look.high;
+  const p = cometAt(is.ago, cometTurn.shown);
+  const next = cometAt(is.ago, cometTurn.shown + 1e-5);
+  const [sun, ahead] = [unit(times(p, -1)), unit(add(next, p, -1))];
+  if (eye.place.id === 'comet')
+    sky.strokes(cometPath(is.ago), ev, fromSun, AU, smooth(1e11, 1e12, h) * smooth(3e15, 4e14, h));
+  const awake_ = awake(Math.hypot(...p));
+  if (awake_ < 0.01) return;
+  const from = add(fromSun, p, -1);
+  // from as far as its whole path the tail would be too short to see, so it is drawn no shorter than this
+  const long_ = Math.max(9e10 * awake_, (-v[2] / focal) * 46 * awake_);
+  sky.strokes(tails(sun, ahead, sec), ev, from, long_, awake_ * smooth(2e7, 2e9, h), { least: 0.9 });
+  sky.strokes(jets(sun, sec), ev, from, cometLong(is.ago), awake_ * smooth(3e6, 6e5, h), { most: 60 });
 }
 function draw(dt: number): void {
   const V = eye.view;
@@ -864,14 +994,27 @@ function draw(dt: number): void {
       wash: inks.matter!,
       there: smooth(4.5e9, 4.4995e9, is.ago) * swallowed(2),
     });
+    if (thereIs('comet', is.ago)) {
+      const c = inView('comet');
+      bodies.push({
+        id: 'comet',
+        name: 'Halley’s Comet',
+        at: c,
+        r: cometLong(is.ago),
+        kind: 3,
+        wash: inks.matter!,
+        there: 1,
+      });
+      comet(look, c, ev, f);
+    }
     bodies.sort((a, b) => a.at[2] - b.at[2]);
     const sunAt = bodies.find((b) => b.id === 'sun')!.at;
     for (const b of bodies) {
-      if (b.there < 0.02) continue;
+      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overSpot(is.ago))) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
       const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
-      const close = far < b.r * 60;
+      const close = far < b.r * 60 && b.kind !== 3;
       if (!close && b.at[2] >= 0) continue;
       if (b.id === 'moon' && h > 6e10) continue;
       const [x, y] = b.at[2] < 0 ? page(b.at) : [mid[0], mid[1]];
@@ -879,13 +1022,14 @@ function draw(dt: number): void {
       // round the Earth the reader brings a lamp, because its night and day are far too quick to look at
       const lamp: Vec = unit([-0.52, 0.55, 0.72]);
       const real = unit(add(sunAt, b.at, -1));
-      const own = b.id === at ? smooth(9.4, 8.6, Math.log10(h)) : 0;
+      const own = b.id === at && b.kind !== 3 ? smooth(9.4, 8.6, Math.log10(h)) : 0;
       light = b.kind === 1 ? [0, 0, 1] : unit(add(times(real, 1 - own), lamp, own));
       const r = inFront ? Math.max(size, least) : 9000;
       if (x < -r * 1.3 - 20 || x > W + r * 1.3 + 20 || y < -r * 1.3 - 20 || y > H + r * 1.3 + 20) {
         if (!close) continue;
       }
-      const bodyFrame = b.id === 'sun' ? after(E, aboutY(sec * 0.05)) : places[b.id as PlaceId].frame;
+      const bodyFrame =
+        b.id === 'sun' || b.kind === 3 ? after(E, aboutY(sec * 0.05)) : places[b.id as PlaceId].frame;
       chip.same = { ...chip.same, lamp: light };
       const angular = close ? (focal * b.r) / Math.sqrt(Math.max(1, far * far - b.r * b.r)) : r;
       const round = isWorld(b.id) && size > 5 && inFront ? ringsOf(b.id, b.at, light) : undefined;
@@ -973,6 +1117,22 @@ function draw(dt: number): void {
       });
   }
 
+  if (at === 'earth' && h < 4e5 && overSpot(is.ago)) {
+    const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, is.ago);
+    const [e, s] = waysAt(lon, lat);
+    const p = local(lon, lat);
+    const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
+    chip.same = { ...chip.same, lamp: unit([-0.52, 0.55, 0.72]) };
+    land.draw(settingAt(is.ago), {
+      ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
+      at: fromSpot(is.ago),
+      // the leaf makes room for what is inside it
+      fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
+    });
+    chip.same = { ...chip.same, lamp: [0, 0, 1] };
+    if (h < 8e4) list.length = 0;
+  }
+
   // ---- the other stars that can be gone to
   for (const id of OTHERS) {
     const [low, high] = SIGHT[id];
@@ -1015,6 +1175,15 @@ function draw(dt: number): void {
     if (v[2] < 0) chip.square(ball, { ...DOT, mid: [...page(v), 1.9], wash: inks.warm!, red: 1 });
   }
 
+  if (at === 'white-dwarf' && !earlier(at) && h < 1e15) {
+    const v = turned(V, add(turned(places[at].frame, mateOf()), from(at), -1));
+    // not while it is behind the one that is held
+    const [middle, rim] = [inView(at), wide(at, is.ago) / h];
+    const clear = dot(unit(v), unit(middle)) < Math.sqrt(Math.max(0, 1 - rim * rim)) || v[2] > middle[2];
+    const n = clear && is.ago < lives[at].born && nameAt('sirius', 'Sirius', v, bright(is.ago)[0], 5);
+    if (n) list.push(n);
+  }
+
   // ---- everything in space that has a name and is found here
   for (const l of here_) {
     const id = l.holds;
@@ -1027,7 +1196,7 @@ function draw(dt: number): void {
   // ---- and everything on the ground of what is held
   said = undefined;
   const { frame: lies, radius } = eye.place;
-  if (radius && h < 47 * radius) {
+  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overSpot(is.ago))) {
     const seen = view(dt);
     const e = turned(back(lies), from(at));
     const lines: number[] = [];
@@ -1047,6 +1216,18 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
+  const low = !!depths && at === 'earth' && h < 1 && overSpot(is.ago) && depths.shows(h, focal, H);
+  if (low || deep) {
+    engraver!.begin(W, H, sharp, sec);
+    small.style.visibility = low ? '' : 'hidden';
+    deep = low;
+  }
+  if (low) {
+    engraver!.surface = surfaceOf(dark);
+    depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
+    for (const w of depths.said)
+      if (w.ink > 0.4) list.push({ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y, size: 17, rank: 3 });
+  }
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
@@ -1078,7 +1259,24 @@ const write = (q: string, text: string): void => {
   if (el.textContent !== text) el.textContent = text;
 };
 let acted = 0;
+/** How well it is known what is on the page. */
+const SURE = {
+  measured: '',
+  drawn: 'This one is an example.',
+  unknown: 'Nobody has been able to measure this.',
+} as const;
+/** What the ground is called from where the eye is. */
+function onGround(): { readonly name: string; readonly say: string } | undefined {
+  if (eye.place.id !== 'earth' || eye.high > 9e4 || !overSpot(is.ago)) return undefined;
+  const s = settingAt(is.ago);
+  const level = deep ? depths?.here : undefined;
+  if (level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
+  if (eye.high < 0.9) return s.leaf;
+  return { name: eye.high < 40 ? s.ground : s.name, say: s.say };
+}
 function heading(): { readonly name: string; readonly say: string } {
+  const low = onGround();
+  if (low) return low;
   const { object, picked } = universe.state;
   // on the way to something it is already named, unless the way there leads past other things
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
@@ -1099,6 +1297,10 @@ const side = new SidePage($('#open'), {
   },
   page: (page) => universe.go({ page }),
   read: plainPage,
+  here: () => {
+    const open = withNow();
+    return readable(open) ? { name: heading().name, gloss: '', open } : undefined;
+  },
   find: (words) =>
     records
       .search(words)
@@ -1131,6 +1333,13 @@ const withNow = (): string =>
   (ofMind(universe.state.picked) === undefined ? universe.state.picked : undefined) ??
   universe.state.track ??
   recorded(eye.place.id);
+/** The way down to the ground, and from there to the same spot at the other date. */
+const DATES = [274, 6.62e7] as const;
+$('#here .down').addEventListener('click', () => {
+  const now = settingAt(is.ago);
+  fall(onGround() ? DATES.find((d) => settingAt(d) !== now)! : is.ago > 1.2e5 ? DATES[1] : DATES[0]);
+});
+$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1246,9 +1455,9 @@ const map = new MiniMap($('#mini'), {
 map.onchange = () => {
   $('#open').dataset.map = map.large ? 'large' : 'small';
 };
-// whoever comes by an address goes there, and everybody else begins with the map
-map.large = !read(location.hash);
-if (map.large) is.ago = 0;
+// the page begins with the universe itself, and the map is small beside it
+map.large = false;
+if (!read(location.hash)) is.ago = 0;
 map.onchange();
 /** The map lies over both worlds, and it makes room for the page beside them. */
 function layMap(): void {
@@ -1258,13 +1467,19 @@ function layMap(): void {
   const wide = Math.min(1180, w - (narrow ? 12 : 56));
   const low = narrow && H < 400 && height < 720;
   $('#open').classList.toggle('low', low);
+  // at the bottom right, and between the two worlds when both are there
+  const here = $('#universe').getBoundingClientRect();
+  const all = $('#open').getBoundingClientRect();
+  const tall = phone ? clamp(height * 0.17, 84, 140) : clamp(height * 0.27, 130, 230);
+  const across = (tall * wide) / (height - (narrow ? 112 : 92));
+  const beside = here.width < w - 40;
+  const above = here.height < height - 40;
+  const right = beside ? here.right - all.left - across / 2 : w - across - (phone ? (above ? 46 : 10) : 30);
+  const foot = above ? here.top - all.top + tall / 2 : height - (phone ? 104 : 92);
   map.room = {
     large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
     // beside a narrow universe the date stands at the foot, and the map stands on it
-    small: phone
-      ? // on a short phone with both worlds the words need the left side
-        [low ? width - 74 : 8, height - 168, low ? 90 : clamp(height * 0.19, 90, 150)]
-      : [22, height - 84, clamp(height * 0.27, 130, 230)],
+    small: [right, foot, tall],
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
@@ -1320,6 +1535,18 @@ function tell(dt = 0): void {
   const v = speedAt(Math.max(is.ago, youngest()));
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
+  const way = $('#here .down');
+  way.hidden = eye.place.id !== 'earth' || !!eye.trip || is.ago > 4.2e8;
+  write(
+    '#here .down',
+    onGround()
+      ? settingAt(is.ago) === settingAt(DATES[0])
+        ? 'The same spot 66 million years ago'
+        : 'The same spot in 1752'
+      : 'Go down to the ground',
+  );
+  $('#here .into').hidden = !onGround() || !!eye.trip || eye.high > 0.9;
+  write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
@@ -1332,6 +1559,17 @@ interface Going {
   readonly high?: number | undefined;
   readonly view?: Mat | undefined;
   readonly run?: boolean | undefined;
+  readonly seconds?: number | undefined;
+}
+/** All the way from here to the leaf over the spot, at a date. */
+function fall(ago: number, high = 4e-3): void {
+  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, ago);
+  universe.visit('earth', { year: NOW - ago });
+  go_('earth', {
+    ...{ ago, high, run: false },
+    view: facing(places.earth, lon * RAD, lat * RAD),
+    seconds: 3 + 2.4 * Math.abs(Math.log10((eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high) / high)),
+  });
 }
 let runNext = false;
 /** The universe says where it should be, and this carries the eye there. What it leaves open is as suits what is gone to. */
@@ -1348,12 +1586,26 @@ universe.carry(({ object, across, year, at, running }) => {
     run: running,
   });
 });
+/** Looking past what is held at the star that it belongs with, as they will be at that date, so that both are on the page. */
+function pastIt(id: PlaceId, ago: number): Mat | undefined {
+  const look = ([x, , z]: Vec, aside: number, above: number): Mat =>
+    facing(places[id], Math.atan2(-z, x) + Math.PI + aside, above);
+  if (id === 'white-dwarf') return look(mateOf(ago, siriusTurn.years(ago)), 0.29, 0.1);
+  if (id === 'comet') return look(times(cometAt(ago, rounds(ago)), -1), 0.3, 0.42);
+  return undefined;
+}
 function go_(id: PlaceId, how: Going = {}): void {
   const to = how.ago ?? fitting(id, is.ago);
   meet(id, to);
   place();
   eye.stand = standing(id, to);
-  eye.go(id, where, { high: how.high ?? eye.stand, ...(how.view && { view: how.view }) });
+  const look = how.view ?? pastIt(id, to);
+  eye.round = eye.nod = 0;
+  eye.go(id, where, {
+    high: how.high ?? eye.stand,
+    ...(look && { view: look }),
+    ...(how.seconds && { seconds: how.seconds }),
+  });
   sweep = Math.abs(to - is.ago) > 1e-6 ? { from: is.ago, to } : undefined;
   is.running = false;
   runNext = how.run ?? true;
@@ -1367,6 +1619,9 @@ function fitting(id: PlaceId, t: number): number {
   if (id === 'supergiant') return 1.12e5;
   if (id === 'red-dwarf') return 1e8;
   if (id === 'neutron-star') return 1700;
+  // the last swelling, just before its outer layers come off
+  if (id === 'white-dwarf') return 1.262e8;
+  if (id === 'comet') return t > 2300 || t < -1e3 ? 45 : t;
   if (id === 'black-hole') return 6.8e4;
   if (id === 'earth') return t > 4.49e9 ? START : t < 1 ? 526 : t;
   if (id === 'sagittarius-a') return t > 6e6 || t < 1 ? present() : t;
@@ -1535,11 +1790,13 @@ $('#run').addEventListener('click', () => {
             ? universe.state.lens === 'everything'
               ? BANG
               : FIRST_STATE
-            : isHome(id) || isStar(id)
-              ? isStar(id)
-                ? lives[id].born + thing(id)!.began * 0.02
-                : 4.6e9 * 1.02
-              : 60;
+            : id === 'comet'
+              ? 2300
+              : isHome(id) || isStar(id)
+                ? isStar(id)
+                  ? lives[id].born + thing(id)!.began * 0.02
+                  : 4.6e9 * 1.02
+                : 60;
   }
   is.running = !is.running;
 });
@@ -1576,7 +1833,8 @@ function step(dt: number): void {
     place();
     const u = eye.step(dt, where);
     if (sweep) {
-      const k = smooth(0.12, 0.9, u);
+      // on the way down to the ground the date comes first
+      const k = eye.trip?.soon ? smooth(0, 0.3, u) : smooth(0.12, 0.9, u);
       is.ago = u >= 1 ? sweep.to : unbend(mix(bend(sweep.from), bend(sweep.to), k));
     }
     if (u >= 1) {
@@ -1618,6 +1876,8 @@ function step(dt: number): void {
   for (const [i, p] of planetTurn.entries()) p.step(dt, 0.5 / (1 + i * 0.32));
   moonTurn.step(dt, 0.12);
   pairTurn.step(dt, 0.05);
+  siriusTurn.step(dt, 0.1);
+  cometTurn.step(dt, 1.2);
   // the gas round the hole keeps going at least slowly, and never too fast to follow
   const crossing = HOLE / 2 / 2.998e8 / 3.15576e7;
   gasTime += clamp(is.running ? (speedAt(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);
@@ -1661,7 +1921,8 @@ void Promise.all(
   // a link that says nothing of a view is only a name, and both worlds show what it is for
   const whole = !!read(location.hash)?.year;
   const led = universe.follow(location.hash, true);
-  if (!whole) universe.moved({ shown: 'both' }, undefined, !!eye.trip);
+  // the page begins with the universe alone, and the mind is opened from the eye
+  if (!whole) universe.moved({ shown: 'universe' }, undefined, !!eye.trip);
   if (!led) {
     go_('earth', { ago: 0 });
     acted = 0;
@@ -1692,6 +1953,11 @@ Object.assign(window, {
     stand: standIn,
     stop: () => {
       stopped = true;
+    },
+    /** One picture of how it is now. */
+    look: () => {
+      draw(1);
+      tell(1);
     },
     async at(
       id: PlaceId,

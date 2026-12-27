@@ -28,6 +28,7 @@ export type PlaceId =
   | 'supergiant'
   | 'red-dwarf'
   | 'neutron-star'
+  | 'white-dwarf'
   | 'earth'
   | 'venus'
   | 'mars'
@@ -37,7 +38,8 @@ export type PlaceId =
   | 'uranus'
   | 'neptune'
   | 'exoplanet'
-  | 'moon';
+  | 'moon'
+  | 'comet';
 /** Somewhere to be. Everything that can be gone to is one of these, and nothing else is known about it by the eye. */
 export interface Place {
   readonly id: PlaceId;
@@ -66,6 +68,18 @@ export const HOLE = 2 * HEAVY * 1476.625;
  * how far apart they are, half the width of the star, in metres, and the years they take to go round each other.
  */
 export const PAIR = { heavy: 21.2, apart: 3.65e10, wide: 1.55e10, years: 5.6 / 365.25 };
+/**
+ * Sirius, as Bond and others (2017) measured it: how far apart the two stars are in the mean, in metres, how stretched
+ * their path is, the years of one round and when they were closest, and half the width and the heat of the bright one.
+ */
+export const SIRIUS = {
+  apart: 19.8 * AU,
+  stretch: 0.59,
+  years: 50.13,
+  near: 1994.6,
+  wide: 1.193e9,
+  kelvin: 9845,
+};
 export const SMALL_HOLE = 2 * PAIR.heavy * 1476.625;
 
 const star = (id: PlaceId, name: string, near: number): Place => ({
@@ -84,9 +98,10 @@ const SKY: readonly (readonly [PlaceId, number, number, number])[] = [
   ['red-dwarf', 313.94, -1.93, 1.301],
   ['neutron-star', 184.56, -5.78, 2000],
   ['exoplanet', 69.71, -56.64, 12.47],
+  ['white-dwarf', 227.23, -8.89, 2.64],
   ['black-hole', 71.33, 3.07, 2220],
 ];
-type Neighbour = 'black-hole' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'exoplanet';
+type Neighbour = 'black-hole' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'white-dwarf' | 'exoplanet';
 export function neighbours(sun: Vec): Record<Neighbour, Vec> {
   const inward = unit(times(sun, -1));
   // the way that the Sun is going round
@@ -169,13 +184,14 @@ export const places: Readonly<Record<PlaceId, Place>> = {
   supergiant: star('supergiant', 'Betelgeuse', 3e4),
   'red-dwarf': star('red-dwarf', 'Proxima Centauri', 2e7),
   'neutron-star': star('neutron-star', 'The Crab pulsar', 3e4),
+  'white-dwarf': star('white-dwarf', 'Sirius B', 7e6),
   'black-hole': { ...star('black-hole', 'Cygnus X-1', SMALL_HOLE * 5), arrive: SMALL_HOLE * 26 },
   earth: {
     id: 'earth',
     name: 'The Earth',
     within: 'sun',
     radius: EARTH,
-    near: 4e4,
+    near: 1e-35,
     arrive: 1.3e7,
     from: [0.35, 0.36],
     frame: equator,
@@ -222,6 +238,16 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     // from the side that the Earth sees
     from: [0.05, 0.12],
     frame: equator,
+  },
+  comet: {
+    id: 'comet',
+    name: 'Halley’s Comet',
+    within: 'sun',
+    radius: 0,
+    near: 1.6e4,
+    arrive: 5e4,
+    from: [0.9, 0.5],
+    frame: ecliptic,
   },
 };
 

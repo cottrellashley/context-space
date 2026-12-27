@@ -1,14 +1,14 @@
 import { type Thing, thing } from '@hkp/chosen';
-import { clamp } from '@hkp/engine';
+import { clamp, mix } from '@hkp/engine';
 import { add, long, times, unit, type Vec } from '@hkp/solid';
 import { smooth } from './eye.ts';
 import { called, earlier, own, stagesOf } from './kin.ts';
 import type { Span } from './pace.ts';
-import { PAIR, SMALL_HOLE } from './places.ts';
+import { PAIR, SIRIUS, SMALL_HOLE } from './places.ts';
 
 /** Metres. */
 export const SUN = 6.957e8;
-export type StarId = 'sun' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'black-hole';
+export type StarId = 'sun' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'white-dwarf' | 'black-hole';
 
 interface Stage {
   /** Years before today, so what is still to come is below nothing. */
@@ -73,6 +73,16 @@ const told: Readonly<Record<StarId, Told>> = {
     end: { at: 972, calm: [600, 930], left: 'neutron star', first: 0.3 },
     // it swells in a few hundred thousand years, after nearly thirty million of calm
     slow: [[3.55e6, 3.1e6, 4]],
+  },
+  'white-dwarf': {
+    name: 'Sirius B',
+    last: -1.3e10,
+    end: { at: 126077316, calm: [4e4, 1.1e5], left: 'white dwarf', first: 1e4 },
+    // it swells in half a million years, after nearly ninety of calm
+    slow: [
+      [1.4028e8, 1.3965e8, 4],
+      [126067316, 1.26e8, 6],
+    ],
   },
   // nothing is thrown off: the core falls in, and the rest goes with it
   'black-hole': {
@@ -208,10 +218,36 @@ export function flow(ago: number): number {
   );
 }
 
+// ---- the bright star beside the white dwarf
+const SWELLS = -1.064e9;
+/**
+ * How far the two are from each other in the mean, and how stretched their path is. When one of them loses weight they
+ * drift apart. How they kept out of each other's way before that is not understood, so the path is drawn round.
+ */
+export function twins(ago: number): readonly [apart: number, stretch: number] {
+  const t = own('white-dwarf', ago);
+  const first = smooth(1.265e8, 1.26077e8, t);
+  const second = smooth(SWELLS + 1e6, SWELLS - 2e6, t);
+  return [SIRIUS.apart * mix(0.44, 1, first) * (1 + 0.9 * second), SIRIUS.stretch * first];
+}
+/** Half the width of the bright one, and its heat. It is measured for today, and in the end it goes the same way. */
+export function bright(ago: number): readonly [wide: number, kelvin: number] {
+  const t = own('white-dwarf', ago);
+  const swell = smooth(SWELLS + 6e7, SWELLS, t);
+  const bare = smooth(SWELLS - 1e6, SWELLS - 4e6, t);
+  const wide_ = mix(mix(Math.log(SIRIUS.wide), Math.log(1.2e11), swell ** 2), Math.log(8e6), bare);
+  const cool = mix(26000, 6500, smooth(SWELLS - 4e6, -5e9, t)) * (1 - 0.55 * smooth(-5e9, -1.2e10, t));
+  return [Math.exp(wide_), mix(mix(SIRIUS.kelvin, 3600, smooth(0, 0.5, swell)), cool, bare)];
+}
+
 /** How far off the eye should stand to see what matters about it at that moment. */
 export function stand(id: StarId, ago: number): number {
   const L = lives[id];
-  const r0 = wide(id, id === 'sun' ? 0 : earlier(id) + storyOf(id).began * 0.5);
+  // while it was an ordinary star
+  const r0 = wide(
+    id,
+    id === 'sun' ? 0 : earlier(id) + storyOf(id).began * (id === 'white-dwarf' ? 0.85 : 0.5),
+  );
   const body = (r: number): number => 4.3 * r0 * (r / r0) ** 0.9;
   const { at, calm, left } = L.end;
   if (left === 'black hole') {
@@ -249,7 +285,7 @@ export const sayOf = (id: StarId, ago: number): string =>
 
 /** The colours of its face: how far it is towards blue, and how far towards deep red. */
 export const colour = (T: number): { blue: number; red: number } => ({
-  blue: smooth(6500, 24000, T),
+  blue: smooth(6500, 15000, T),
   red: smooth(5300, 2700, T),
 });
 
