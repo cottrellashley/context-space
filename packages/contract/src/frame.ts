@@ -70,6 +70,12 @@ export type Turn =
       readonly days: Track;
       /** Where longitude 0 stood at noon on 1 January 2000: degrees from where its equator rises through that of the frame. */
       readonly start: number;
+      /**
+       * In how many years its north goes once round that of the frame, like the tip of a spinning top. Less than 0 goes
+       * round clockwise, seen from the north. The day is then counted from where its equator rises now. For the Earth this
+       * keeps the seasons with the calendar: without it, the longest day of 440 BC would come a month too late.
+       */
+      readonly sway?: number;
     }
   | { readonly kind: 'keys'; readonly keys: readonly (readonly [MomentText, Quat])[] };
 
