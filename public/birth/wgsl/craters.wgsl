@@ -1,5 +1,5 @@
 // Lays craters down on the six sides of a cube round the Moon, oldest first, each over what was there. x is the height of the ground
-// in kilometres, y how high dark lava has come up, from 0 to 1. It fills only what lies lower. The second pass keeps the number of the last crater that has touched each spot.
+// in kilometres, y how high dark lava has come up, where 0 is 6 km below and 1 is 2 km above. It fills only what lies lower. The second pass keeps the number of the last crater that has touched each spot.
 struct Side { fwd: vec4f, right: vec4f, up: vec4f };
 @group(0) @binding(0) var<uniform> side: Side;
 @group(0) @binding(1) var<storage, read> list: array<array<u32, 4>>;
@@ -31,7 +31,7 @@ fn edge(a: f32, seed: f32, much: f32) -> f32 { return 1.0 + much * (0.5 * sin(a 
   }
   return vec4f(h * w, 0.0, 0.0, w);
 }
-@fragment fn lava(v: V) -> @location(0) vec4f { let r = atan(length(v.at)) * MOON / (v.c.x * 0.5 * edge(atan2(v.at.y, v.at.x), v.c.y, 0.07)); return vec4f(0.0, 1.0 - smoothstep(0.70, 1.45, r), 0.0, 0.0); }
+@fragment fn lava(v: V) -> @location(0) vec4f { let r = atan(length(v.at)) * MOON / (v.c.x * 0.5 * edge(atan2(v.at.y, v.at.x), v.c.y, 0.07)); return vec4f(0.0, (6.6 + 1.4 * v.c.w) / 8.0 * (1.0 - smoothstep(0.70, 1.45, r)), 0.0, 0.0); }
 @fragment fn last(v: V) -> @location(0) u32 {
   let far = atan(length(v.at)) * MOON; let a = atan2(v.at.y, v.at.x); let r = far / (v.c.x * 0.5 * edge(a, v.c.y, select(0.035, 0.05, v.c.x > 250.0))); if (r > 1.03) { discard; } return u32(v.k.x) + 1u;
 }

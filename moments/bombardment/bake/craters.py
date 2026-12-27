@@ -27,6 +27,7 @@ B = ages([('South Pole-Aitken', 4.25), ('Serenitatis', 3.98), ('Nectaris', 3.95)
 MARE = [('Tranquillitatis', 8.5, 31.4, 760, 3.65), ('Fecunditatis', -7.8, 51.3, 640, 3.60), ('Australe', -38.9, 93.0, 420, 3.60), ('Serenitatis', 28.0, 17.5, 640, 3.45), ('Crisium', 17.0, 59.1, 430, 3.50), ('Nectaris', -15.2, 35.5, 320, 3.65), ('Humorum', -24.4, 321.4, 380, 3.45), ('Nubium', -21.3, 343.4, 600, 3.50), ('Cognitum', -10.0, 336.9, 370, 3.40), ('Imbrium', 32.8, 344.4, 1080, 3.40), ('Insularum', 7.5, 329.1, 480, 3.40), ('Vaporum', 13.3, 3.6, 230, 3.50), ('Humboldtianum', 56.8, 81.5, 230, 3.60), ('Marginis', 13.3, 86.1, 300, 3.60), ('Smythii', 1.3, 87.5, 330, 3.30), ('Moscoviense', 27.3, 147.9, 250, 3.60), ('Ingenii', -33.7, 163.5, 240, 3.60), ('Orientale', -19.4, 267.2, 300, 3.55),
         ('Frigoris', 56, 335, 330, 3.50), ('Frigoris', 57, 355, 300, 3.50), ('Frigoris', 56, 14, 300, 3.50), ('Frigoris', 53, 30, 260, 3.50), ('Procellarum', 45, 305, 560, 3.35), ('Procellarum', 30, 302, 760, 3.30), ('Procellarum', 14, 304, 820, 3.25), ('Procellarum', 1, 314, 700, 3.30), ('Procellarum', -7, 316, 520, 3.35)]
 
+FULL = {'Tranquillitatis': 0.75, 'Fecunditatis': 0.55, 'Procellarum': 0.75, 'Insularum': 0.6, 'Cognitum': 0.6, 'Frigoris': 0.6, 'Nubium': 0.4}      # how high the lava stands, where no one deep basin holds it: 0 is 0.6 km, 1 is 2 km
 def way(lat, lon): a, b = np.radians(lat), np.radians(lon); return np.stack([np.cos(a) * np.cos(b), np.cos(a) * np.sin(b), np.sin(a)], -1)
 rows = [(way(b[1], b[2]), b[3], x, y, 1, b[4] / b[3], b[0]) for b, x, y in zip(ORDER, A, B)]
 for b in UNPLACED: u = rng.uniform(); rows.append((way(b[1], b[2]), b[3], 4.18 + 0.065 * u, 3.99 + 0.25 * u, 1, b[4] / b[3], b[0]))
@@ -36,7 +37,7 @@ ka = np.array([YOUNG, 3.4, *[a for a, _ in line], OLD]); kb = np.array([YOUNG, 3
 grid = np.linspace(OLD, YOUNG, 20001); count = (n20(OLD) - n20(grid)) * AREA; total = rng.poisson(count[-1]); T = np.interp(rng.uniform(0, count[-1], total), count, grid)
 slope = np.log(n20(OLD) / 1.1) / np.log(300 / LEAST); D = LEAST * rng.uniform((280 / LEAST) ** -slope, 1, total) ** (-1 / slope)
 z = rng.uniform(-1, 1, total); p = rng.uniform(0, 2 * np.pi, total); q = np.sqrt(1 - z * z); X = np.stack([q * np.cos(p), q * np.sin(p), z], -1)
-rows += [(X[i], D[i], T[i], float(np.interp(T[i], ka, kb)), 0, 0, '') for i in range(total)] + [(way(m[1], m[2]), m[3], m[4], m[4], 2, 0, m[0]) for m in MARE]
+rows += [(X[i], D[i], T[i], float(np.interp(T[i], ka, kb)), 0, 0, '') for i in range(total)] + [(way(m[1], m[2]), m[3], m[4], m[4], 2, FULL.get(m[0], 0), m[0]) for m in MARE]
 rows.sort(key=lambda r: -r[2]); n = len(rows); out = np.zeros((n, 7), np.uint16)
 out[:, 0:3] = np.round(np.array([r[0] for r in rows]) * 32767).astype(np.int16).view(np.uint16); W = np.array([r[1] for r in rows]); out[:, 3] = np.round(np.log(W / 10) / np.log(300) * 65535)
 age = lambda a: np.round((np.array(a) - 2.9) / 1.6 * 65535).clip(0, 65535); out[:, 4] = age([r[2] for r in rows]); out[:, 5] = age(np.minimum.accumulate([r[3] for r in rows]))
