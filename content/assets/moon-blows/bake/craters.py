@@ -1,15 +1,13 @@
 """Every crater on the Moon wider than 20 km, from 4.35 to 3.0 billion years ago, in the order in which they formed.
 
-python3 craters.py <output name>
+python3 craters.py <output name>      writes <name>.f32, the list, and <name>.json, the basins and the lava plains with their names
 
 The great basins are real: where they lie and how wide they are is from Neumann et al. 2015, their order from Fassett et al. 2012. All
 other craters are placed by chance. How many there are at each date follows the counts of Nesvorny et al. 2023, and how large they are
 follows the slope between those counts and the number of basins. So no single small crater here is a real one. Measured craters can take
-their place without any other change: the page only needs a place, a width, an age and a kind.
-
-For each: place (three signed 16-bit numbers), width (16 bits, ln), two ages (16 bits, one for each view of how it went), seed, kind.
+their place without any other change: only a place, a width, an age and a kind are needed.
 """
-import sys, json, zlib
+import sys, json
 import numpy as np
 rng = np.random.default_rng(41); R = 1737.4; AREA = 4 * np.pi * R * R / 1e6      # million square km
 OLD, YOUNG, LEAST = 4.35, 3.00, 20.0
@@ -38,10 +36,10 @@ grid = np.linspace(OLD, YOUNG, 20001); count = (n20(OLD) - n20(grid)) * AREA; to
 slope = np.log(n20(OLD) / 1.1) / np.log(300 / LEAST); D = LEAST * rng.uniform((280 / LEAST) ** -slope, 1, total) ** (-1 / slope)
 z = rng.uniform(-1, 1, total); p = rng.uniform(0, 2 * np.pi, total); q = np.sqrt(1 - z * z); X = np.stack([q * np.cos(p), q * np.sin(p), z], -1)
 rows += [(X[i], D[i], T[i], float(np.interp(T[i], ka, kb)), 0, 0, '') for i in range(total)] + [(way(m[1], m[2]), m[3], m[4], m[4], 2, FULL.get(m[0], 0), m[0]) for m in MARE]
-rows.sort(key=lambda r: -r[2]); n = len(rows); out = np.zeros((n, 7), np.uint16)
-out[:, 0:3] = np.round(np.array([r[0] for r in rows]) * 32767).astype(np.int16).view(np.uint16); W = np.array([r[1] for r in rows]); out[:, 3] = np.round(np.log(W / 10) / np.log(300) * 65535)
-age = lambda a: np.round((np.array(a) - 2.9) / 1.6 * 65535).clip(0, 65535); out[:, 4] = age([r[2] for r in rows]); out[:, 5] = age(np.minimum.accumulate([r[3] for r in rows]))
-seed = rng.integers(0, 256, n); ring = np.array([int(r[5] * 31) for r in rows]); out[:, 6] = seed | (np.array([r[4] for r in rows]) << 8) | (ring << 10)
-z = zlib.compress(out.astype('<u2').view(np.uint8).reshape(n, 14).T.tobytes(), 9); open(sys.argv[1] + '.bin', 'wb').write(z)
-json.dump({'count': n, 'radius': R, 'span': [OLD, YOUNG], 'widest': 3000, 'basins': [[r[6], i, round(r[1]), round(float(r[2]), 3), round(float(r[3]), 3)] for i, r in enumerate(rows) if r[4] == 1], 'plains': [[r[6], i, round(r[1]), r[2]] for i, r in enumerate(rows) if r[4] == 2]}, open(sys.argv[1] + '.json', 'w'), separators=(',', ':'))
-print(n, 'in all;', total, 'by chance; slope', round(float(slope), 2), ';', len(z) // 1000, 'kB;', [f'{t}: {int((n20(OLD) - n20(t)) * AREA)}' for t in (4.3, 4.2, 4.1, 4.0, 3.9, 3.8, 3.5, 3.0)])
+rows.sort(key=lambda r: -r[2]); n = len(rows)
+# eight numbers for each: the way to it from the middle of the Moon, its width, a number of its own from 0 to 255, its kind, how wide its inner ring is, and its age
+seed = rng.integers(0, 256, n); out = np.array([(*r[0], r[1], seed[i], r[4], r[5], r[2]) for i, r in enumerate(rows)], '<f4'); out.tofile(sys.argv[1] + '.f32')
+later = np.minimum.accumulate([r[3] for r in rows])
+named = [{'name': r[6], 'blow': i, 'wide': round(r[1]), 'age': round(float(r[2]), 3), 'storm': round(float(later[i]), 3)} for i, r in enumerate(rows) if r[4] == 1]
+json.dump({'basins': named, 'plains': [{'name': r[6], 'blow': i, 'wide': round(r[1]), 'age': r[2]} for i, r in enumerate(rows) if r[4] == 2]}, open(sys.argv[1] + '.json', 'w'), separators=(',', ':'))
+print(n, 'in all;', total, 'by chance; slope', round(float(slope), 2), ';', [f'{t}: {int((n20(OLD) - n20(t)) * AREA)}' for t in (4.3, 4.2, 4.1, 4.0, 3.9, 3.8, 3.5, 3.0)])
