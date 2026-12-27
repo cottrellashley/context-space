@@ -685,7 +685,16 @@ function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
     });
 }
 
-/** A name beside a thing, unless the thing is behind the reader or so large that it needs none. */
+/** Whether what is held stands in front of a point, as Mars does when the Sun is behind it. */
+function covered(v: Vec): boolean {
+  const { id, radius } = eye.place;
+  if (!radius) return false;
+  const c = turned(eye.view, times(eye.from(id, where), -1));
+  const [away, far] = [Math.hypot(...c), Math.hypot(...v)];
+  if (far <= away || away <= radius) return false;
+  return dot(v, c) / (far * away) > Math.sqrt(1 - (radius / away) ** 2);
+}
+/** A name beside a thing, unless the thing is out of sight or so large that it needs none. */
 function nameAt(
   key: string,
   text: string,
@@ -694,7 +703,7 @@ function nameAt(
   rank: number,
   to?: (() => void) | '',
 ): Name | undefined {
-  if (v[2] >= 0) return undefined;
+  if (v[2] >= 0 || covered(v)) return undefined;
   const [x, y] = page(v);
   const px = (r * focal) / -v[2];
   if (px > 70) return undefined;

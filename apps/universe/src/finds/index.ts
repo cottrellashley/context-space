@@ -44,7 +44,7 @@ function line(
   };
 }
 /** What stands on the ground itself: a cross for a battle, a dot for a city that is as large as it is, and a dot. */
-function mark(asset: Asset, at: LonLat, view: View, dark: number, size = 0): Stroke[] {
+function mark(asset: Asset, at: LonLat, view: View, dark: number, face: number, size = 0): Stroke[] {
   if (asset.kind === 'battle') {
     return [
       line(at, view, [-3.5, -3.5], [3.5, 3.5], 1.5, dark),
@@ -52,7 +52,12 @@ function mark(asset: Asset, at: LonLat, view: View, dark: number, size = 0): Str
     ];
   }
   const real = size ? wideOf(size, view.year) / (view.across / view.width) : 0;
-  const wide = asset.type !== 'place' ? 5 : size ? Math.max(3 + 2.2 * Math.sqrt(size / 2e5), real) : 3.5;
+  const wide =
+    asset.type !== 'place'
+      ? 5
+      : size
+        ? Math.max(2.6 + (view.phone ? 0.62 : 0.8) * Math.sqrt(size / 2e5) * Math.min(1, face * 1.4), real)
+        : 3.5;
   return [line(at, view, [0, 0], [0.01, 0], Math.min(wide, 40), dark)];
 }
 
@@ -70,7 +75,7 @@ function show(view: View): Shown {
     const look = looks[asset.type] ?? {};
     const mine = id === track;
     if (id === picked && !mine) strokes.push(spot(at, 17, 'hi'));
-    if (!mine) strokes.push(...mark(asset, at, view, s.strength, s.size));
+    if (!mine) strokes.push(...mark(asset, at, view, s.strength, p.face, s.size));
     if (s.strength < 0.35 || (p.face < EDGE_ON && !mine && id !== picked)) return;
     // those at the same place stand under each other, and a crowd is not a list
     const key = `${Math.round(p.x / 24)} ${Math.round(p.y / 24)}`;
