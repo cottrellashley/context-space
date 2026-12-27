@@ -15,7 +15,7 @@ export type At =
       /** The states in `history/data/borders` whose land this is. */
       readonly borders?: readonly string[];
     }
-  | { readonly round: 'sun'; readonly orbit: Orbit }
+  | { readonly round: 'sun' | 'earth'; readonly orbit: Orbit }
   | { readonly from: 'sun'; readonly toward: LonLat; readonly away: readonly [number, Unit] }
   | { readonly everywhere: true };
 
