@@ -31,6 +31,10 @@ fn circle(turns: f32) -> vec2f {
   return select(one, -one, k >= 2);
 }
 
+/// What is left of a number when all whole ones are taken off. It goes through a whole number of steps, so that a chip that adds
+/// in another order cannot mix the large part in again.
+fn left_over(x: f32) -> f32 { return f32(u32(fract(x) * 16777216.0)) / 16777216.0; }
+
 /// From one angle to another by the shorter way, in turns.
 fn shorter(a: f32, b: f32) -> f32 { return fract(b - a + 0.5) - 0.5; }
 
@@ -92,8 +96,9 @@ fn meet_of(m: u32) -> Meet {
   let a = meets(m * 3u);
   let b = meets(m * 3u + 1u);
   let c = meets(m * 3u + 2u);
-  // to the day beside a meeting, and to a few years when it is long ago or far off
-  let ago = select((c.z - state.until) + state.gone, -state.left, c.z == state.next);
+  // to the day beside a meeting, and to a few years when it is long ago or far off. The long times are taken from one another
+  // as whole numbers, because a chip may add in another order than it is told to, and the days would be lost
+  let ago = select(f32(i32(c.z) - i32(state.until)) + state.gone, -state.left, c.z == state.next);
   return Meet(a.xyz, a.w, b.xyz, u32(c.x), ago);
 }
 
@@ -167,7 +172,7 @@ fn rubble(bit: Bit, after: f32) -> Way {
   if (left < 0.03 || f.half <= 0.0) { return Way(GONE, 0.0, vec3f(0.0)); }
   let year = year_of(f.half);
   // the rounds since it set out are taken off first, or a long time would eat up a short one
-  let e = circle(round_middle(f.start + fract(m.ago / year) + max(after, -m.ago) / year, f.out));
+  let e = circle(round_middle(f.start + left_over(m.ago / year) + max(after, -m.ago) / year, f.out));
   let at = f.half * ((e.x - f.out) * f.near + sqrt(max(1.0 - f.out * f.out, 0.0)) * e.y * f.side);
   let glow = molten(m.ago);
   let here = (0.08 + 0.28 * bit.chance.z) * left * (0.5 + sqrt(m.heavy));

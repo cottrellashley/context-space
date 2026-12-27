@@ -31,6 +31,10 @@ fn circle(turns: f32) -> vec2f {
   return select(one, -one, k >= 2);
 }
 
+/// What is left of a number when all whole ones are taken off. It goes through a whole number of steps, so that a chip that adds
+/// in another order cannot mix the large part in again.
+fn left_over(x: f32) -> f32 { return f32(u32(fract(x) * 16777216.0)) / 16777216.0; }
+
 /// From one angle to another by the shorter way, in turns.
 fn shorter(a: f32, b: f32) -> f32 { return fract(b - a + 0.5) - 0.5; }
 
@@ -92,8 +96,9 @@ fn meet_of(m: u32) -> Meet {
   let a = meets(m * 3u);
   let b = meets(m * 3u + 1u);
   let c = meets(m * 3u + 2u);
-  // to the day beside a meeting, and to a few years when it is long ago or far off
-  let ago = select((c.z - state.until) + state.gone, -state.left, c.z == state.next);
+  // to the day beside a meeting, and to a few years when it is long ago or far off. The long times are taken from one another
+  // as whole numbers, because a chip may add in another order than it is told to, and the days would be lost
+  let ago = select(f32(i32(c.z) - i32(state.until)) + state.gone, -state.left, c.z == state.next);
   return Meet(a.xyz, a.w, b.xyz, u32(c.x), ago);
 }
 

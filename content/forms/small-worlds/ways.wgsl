@@ -57,7 +57,7 @@ fn rubble(bit: Bit, after: f32) -> Way {
   if (left < 0.03 || f.half <= 0.0) { return Way(GONE, 0.0, vec3f(0.0)); }
   let year = year_of(f.half);
   // the rounds since it set out are taken off first, or a long time would eat up a short one
-  let e = circle(round_middle(f.start + fract(m.ago / year) + max(after, -m.ago) / year, f.out));
+  let e = circle(round_middle(f.start + left_over(m.ago / year) + max(after, -m.ago) / year, f.out));
   let at = f.half * ((e.x - f.out) * f.near + sqrt(max(1.0 - f.out * f.out, 0.0)) * e.y * f.side);
   let glow = molten(m.ago);
   let here = (0.08 + 0.28 * bit.chance.z) * left * (0.5 + sqrt(m.heavy));
