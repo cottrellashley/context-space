@@ -52,10 +52,10 @@ interface Trip {
 }
 
 /**
- * Below what anybody has measured there is little to tell one size from the next, so the eye goes through it in about a
- * third of the time. These two turn the power of a height into how far that is to go, and back.
+ * Below what anybody has measured there is little to tell one size from the next, so the eye goes through it in half
+ * of the time, on a trip and by hand. These two turn the power of a height into how far that is to go, and back.
  */
-const [UNSEEN, HURRY] = [Math.log(3e-19), 0.35];
+const [UNSEEN, HURRY] = [Math.log(3e-19), 0.5];
 export const tight = (h: number): number => (h < UNSEEN ? UNSEEN + (h - UNSEEN) * HURRY : h);
 export const wide = (h: number): number => (h < UNSEEN ? UNSEEN + (h - UNSEEN) / HURRY : h);
 
@@ -208,7 +208,11 @@ export class Eye {
   }
   zoom(by: number): void {
     if (this.trip) return;
-    this.want = clamp(this.want * by, Math.max(this.least, this.place.near), this.far);
+    this.want = clamp(
+      Math.exp(wide(tight(Math.log(this.want)) + Math.log(by))),
+      Math.max(this.least, this.place.near),
+      this.far,
+    );
     this.#choose();
   }
   go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat; seconds?: number } = {}): number {

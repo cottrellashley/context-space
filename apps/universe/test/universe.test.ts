@@ -267,6 +267,17 @@ describe('the stars', () => {
 });
 
 describe('the furthest that the eye can go', () => {
+  it('goes through the sizes nobody has measured faster by hand, and comes back the same way', () => {
+    const eye = new Eye();
+    eye.high = eye.want = 1;
+    eye.zoom(0.1);
+    expect(eye.want).toBeCloseTo(0.1, 9);
+    eye.high = eye.want = 1e-24;
+    eye.zoom(0.1);
+    expect(Math.log10(eye.want)).toBeCloseTo(-26, 6);
+    eye.zoom(10);
+    expect(Math.log10(eye.want)).toBeCloseTo(-24, 6);
+  });
   it('takes along whoever stands there, and nobody else', () => {
     const eye = new Eye();
     eye.want = eye.high = eye.far;
