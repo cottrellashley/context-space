@@ -54,6 +54,7 @@ export interface Found {
   /** The kinds, and those settings that are round one spot. Only the workers know all of them. */
   readonly nature: Nature;
   readonly looks: Looks;
+  readonly kinds: ReadonlyMap<string, Kind>;
   readonly hands: readonly Hand[];
   /** What a place was like in a year. */
   scene(lon: number, lat: number, year: number): (Scene & { readonly best: number }) | undefined;
@@ -77,6 +78,7 @@ export async function gather(): Promise<Found> {
   return {
     nature: { settings: wholeEarth({ ...all, settings: round }).settings, kinds: drawnKinds(all) },
     looks: all.looks,
+    kinds: byName,
     hands,
     scene: (lon, lat, year) => {
       const spot = { lon, lat, year: Math.min(year, 2025) };

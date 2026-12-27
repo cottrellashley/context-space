@@ -400,7 +400,7 @@ const sceneAt = (t: number): Scene | undefined => (overLand(t) ? land.scene(t) :
 function lowest(t: number): number {
   const s = sceneAt(t);
   if (!s) return t > 1.2e5 ? 2.2e6 : 4e4;
-  return land.wet ? 40 : s.leaf || groundHere() ? DEEPEST : STANDING;
+  return land.wet ? 40 : s.leaf || groundHere() || land.chosen ? DEEPEST : STANDING;
 }
 /** East and south at a place, in the frame of the Earth. */
 function waysAt(lon: number, lat: number): [Vec, Vec] {
@@ -633,7 +633,7 @@ const land = new Ground(chip);
 const small = $<HTMLCanvasElement>('#small');
 const engraver = Engraver.on(small, surfaceOf(false));
 const leafDepths = engraver && new Depths(engraver, 1752);
-const groundDepths = new Map<string, Depths>();
+const otherDepths = new Map<string, Depths>();
 /** The kinds of ground that are drawn all the way down, and what they are called in a link. */
 const GROUNDS: Readonly<Record<string, string>> = {
   ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
@@ -647,12 +647,14 @@ const groundHere = (): string | undefined =>
 const intoGround = (s: Scene | undefined): boolean => !!groundHere() && (land.below || !s?.leaf);
 /** What is inside the thing that the way down leads into. */
 function depthsHere(): Depths | undefined {
-  const made = groundHere();
-  if (!engraver || !made || !intoGround(land.scene(is.ago))) return leafDepths;
-  let own = groundDepths.get(made);
+  const { chosen } = land;
+  const made = chosen ? chosen.made : groundHere();
+  if (!engraver || !made || !(chosen || intoGround(land.scene(is.ago)))) return leafDepths;
+  const [key, seed] = chosen ? [`${made} ${chosen.seed}`, chosen.seed] : [made, 1752];
+  let own = otherDepths.get(key);
   if (!own) {
-    own = new Depths(engraver, 1752, wayDown(land.steps, made));
-    groundDepths.set(made, own);
+    own = new Depths(engraver, seed, wayDown(land.steps, made));
+    otherDepths.set(key, own);
   }
   return own;
 }
@@ -695,6 +697,16 @@ const face = (id: StarId): Record<'young' | 'blue' | 'red' | 'coarse', number> =
 });
 /** How wide the Sun has been so far: what it has taken in does not come back. */
 const widest = (t: number): number => (t < -7.59e9 ? 256 * SUN : wide('sun', t));
+/** Where the page already has words, so that no name is written over them. */
+const taken = (): { x: number; y: number; w: number; h: number }[] =>
+  [
+    ...document.querySelectorAll(
+      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot',
+    ),
+  ].map((x) => {
+    const b = x.getBoundingClientRect();
+    return { x: b.x - corner[0] - 6, y: b.y - corner[1] - 3, w: b.width + 12, h: b.height + 6 };
+  });
 /** Two stars that go round each other, one of which has become a black hole. The hole is the middle of the place. */
 function pair(look: Parameters<Sky['shine']>[0], off: Vec, there: number): void {
   if (there < 0.02) return;
@@ -1206,6 +1218,23 @@ function draw(dt: number): void {
     });
     chip.same = { ...chip.same, lamp: [0, 0, 1] };
     if (h < 8e4) list.length = 0;
+    // one of each kind that can be gone up to has its name over it
+    if (h > 2.5 && h < 60 && !eye.trip) {
+      const told = new Set<string>();
+      const words_ = taken();
+      for (const { other, at: v } of land.others(M)) {
+        if (!other.made || other.key === land.chosen?.key || told.has(other.name) || v[2] >= -0.5) continue;
+        const [x, y] = page(v);
+        const half = other.name.length * 5.2 + 8;
+        const over = words_.some(
+          (b) => x + half > b.x && x - half < b.x + b.w && y > b.y && y - 18 < b.y + b.h,
+        );
+        if (over || x < half || x > W - half || y < 0 || y > H) continue;
+        told.add(other.name);
+        const to = (): void => meetIt(other.key);
+        list.push({ key: `other:${other.name}`, text: other.name, x, y: y - 8, size: 15, rank: 4, to });
+      }
+    }
   }
 
   // ---- the other stars that can be gone to
@@ -1307,14 +1336,7 @@ function draw(dt: number): void {
       if (w.ink > 0.4) list.push({ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y, size: 17, rank: 3 });
   }
   shown = list;
-  const boxes = [
-    ...document.querySelectorAll(
-      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot',
-    ),
-  ].map((x) => {
-    const b = x.getBoundingClientRect();
-    return { x: b.x - corner[0] - 6, y: b.y - corner[1] - 3, w: b.width + 12, h: b.height + 6 };
-  });
+  const boxes = taken();
   names.draw(shown, boxes, { w: W, h: H, dpr: sharp, ink: words.ink, paper: words.paper, dt });
   tape.draw({
     line,
@@ -1354,6 +1376,7 @@ function onGround(): { readonly name: string; readonly say: string } | undefined
   const s = sceneAt(is.ago);
   const level = deep ? depthsHere()?.here : undefined;
   if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
+  if (s && land.chosen && eye.high < 30) return land.chosen;
   if (eye.high > 0.9 || !s) return s;
   const own = intoGround(s) ? chain(land.steps, groundHere()!)[0] : undefined;
   return own ?? s.leaf ?? s;
@@ -1472,12 +1495,22 @@ function landing(t: number): Spot | undefined {
     }
   return earth.crust(PHILADELPHIA.lon, PHILADELPHIA.lat, 0);
 }
+/** Goes up to somebody near the spot, who then stands still, to where all of them is on the page. */
+function meetIt(key: string): void {
+  land.choose(key);
+  const { chosen } = land;
+  if (chosen) fall(is.ago, chosen.person ? 1.5 : 3, plot);
+}
+$('#here .skin').addEventListener('click', () => {
+  fall(is.ago, eye.high > 2e-3 ? DEEPEST : 1.5, plot);
+});
 for (const [q, below] of [
   ['#here .into', false],
   ['#here .dig', true],
 ] as const)
   $(q).addEventListener('click', () => {
     land.below = below;
+    land.choose(undefined);
     fall(is.ago, eye.high > 2e-3 ? DEEPEST : below ? 0.6 : 4e-3, plot);
   });
 $('#here .read').addEventListener('click', () => {
@@ -1836,8 +1869,11 @@ function tell(dt = 0): void {
   const under = groundHere();
   const [inside, dug] = [eye.high < 2e-3, intoGround(land.scene(is.ago))];
   // from inside of one there is no way across to the other
-  if (inside && dug) $('#here .into').hidden = true;
-  $('#here .dig').hidden = !low_ || !!eye.trip || eye.high > 90 || !under || (inside && !dug);
+  const { chosen } = land;
+  if (inside && (dug || chosen)) $('#here .into').hidden = true;
+  $('#here .skin').hidden = !low_ || !!eye.trip || !chosen || eye.high > 30;
+  if (chosen) write('#here .skin', inside ? 'Come back up' : 'Go into the skin');
+  $('#here .dig').hidden = !low_ || !!eye.trip || eye.high > 90 || !under || (inside && (!dug || !!chosen));
   write('#here .into', inside ? 'Come back up to the leaf' : 'Go into the leaf');
   if (under) write('#here .dig', `${inside ? 'Come back up to' : 'Go into'} the ${GROUNDS[under]}`);
   write('#run', is.running ? 'Hold time' : 'Let time run');
@@ -1860,7 +1896,8 @@ function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void
   // whoever comes down finds a morning in summer, and whoever is there already keeps the hour
   const stays = when === is.ago && !!onGround() && eye.high < 2e3 && when > 1e-6;
   const ago = stays ? when : morning(when, earth.carried(to, when)[1]);
-  const high = land.leafy(to, ago) || (stays && groundHere()) ? close : Math.max(close, STANDING);
+  const high =
+    land.leafy(to, ago) || (stays && (groundHere() || land.chosen)) ? close : Math.max(close, STANDING);
   // what is a sea today has no plate, and a plate may not have been there yet
   if (ago > 1.2e5 && to.plate < 0) return;
   bound = to;

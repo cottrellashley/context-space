@@ -14,7 +14,7 @@ import {
   toLonLat,
   WATER,
 } from '@hkp/grow';
-import { type Mat, type Shape, STILL, type Vec } from '@hkp/solid';
+import { add, cross, dot, type Mat, type Shape, STILL, turned, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
 import { built, type Form, forms } from './houses.ts';
@@ -52,6 +52,29 @@ export interface Look {
   readonly south: boolean;
   readonly dark: boolean;
 }
+/** Somebody who can be gone up to: a person or an animal near the spot. */
+export interface Other {
+  readonly key: string;
+  readonly name: string;
+  readonly say: string;
+  readonly person: boolean;
+  /** What one meets first who goes into it, by its step in the tables of nature. */
+  readonly made: string;
+  /** The number that is only its own, so that everything inside it is always the same. */
+  readonly seed: number;
+}
+interface Near extends Other {
+  readonly look: Kin;
+  readonly at: Vec;
+  readonly tall: number;
+  readonly wide: number;
+  readonly lean: readonly [number, number];
+  readonly turn: Vec;
+}
+/** The skins that are drawn all the way down. Fur and clothes are not yet, so the way leads past them. */
+const SKINS = ['skin-human', 'skin-mammal', 'skin-frog', 'skin-soft'];
+/** How long it takes to turn from the leaf to somebody else, in seconds. */
+const TURNING = 1.5;
 interface Crowd {
   readonly shape: Shape;
   readonly kind: number;
@@ -65,6 +88,8 @@ interface Crowd {
   readonly pace?: number;
   readonly awake?: Kin['awake'];
   readonly person?: boolean;
+  /** Whether it is the one that was gone up to, which stands still. */
+  readonly held?: true;
   readonly months?: readonly number[];
 }
 const EACH = 14;
@@ -128,6 +153,33 @@ const HOME = 12_000;
 const tint = (hex: string): Vec =>
   [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255) as unknown as Vec;
 
+/** Where the eye meets somebody, when it comes down on them as it does on a leaf: on the face of a person, on the side of an animal. */
+function skinOf({ look, seed, at, tall, wide, turn, person }: Near): Vec {
+  const list = models[look.shape as keyof typeof models];
+  const { data } = list[Math.floor(chance(seed, 3, 9) * list.length)]!.green;
+  const [c, s] = [Math.cos(turn[0]), Math.sin(turn[0])];
+  const P = (k: number): Vec => {
+    const [x, y, z] = [data[k]! * wide, data[k + 1]! * tall, data[k + 2]! * wide];
+    return [c * x + s * z, y, c * z - s * x];
+  };
+  const way: Vec = [0, Math.cos(LEAN), Math.sin(LEAN)];
+  const from: Vec = [0, (person ? 0.9 : 0.78) * tall, 0];
+  let far = 0;
+  for (let k = 0; k < data.length; k += 42) {
+    const [a, b, d] = [P(k), P(k + 14), P(k + 28)];
+    const [u, v, w] = [add(b, a, -1), add(d, a, -1), add(from, a, -1)];
+    const n = cross(way, v);
+    const det = dot(u, n);
+    if (Math.abs(det) < 1e-12) continue;
+    const p = dot(w, n) / det;
+    const q = cross(w, u);
+    const r = dot(way, q) / det;
+    if (p < 0 || r < 0 || p + r > 1) continue;
+    far = Math.max(far, dot(v, q) / det);
+  }
+  return add(add(at, from), way, far);
+}
+
 /** The ground and all that stands on it, grown from the place and the date alone. */
 export class Ground {
   readonly #chip: Chip;
@@ -165,6 +217,52 @@ export class Ground {
   below = false;
   /** What the ground at the spot is made of, by its step in the tables of nature. */
   under: string | undefined;
+  /** Who is near the spot, and the one of them that the eye goes to. */
+  #near: readonly Near[] = [];
+  #chosen: Near | undefined;
+  /** How far the view has turned to that one, from 0 to 1, and where on it the eye goes to. */
+  #turned = 0;
+  #skin: Vec = [0, 0, 0];
+  #eye: Vec = [0, 0, 0];
+  get chosen(): Other | undefined {
+    return this.#chosen;
+  }
+  /** Goes up to one of those who are near, or lets everybody walk on. */
+  choose(key: string | undefined): void {
+    const one = this.#near.find((n) => n.key === key);
+    if (one) {
+      this.#skin = skinOf(one);
+      if (one.key !== this.#chosen?.key) this.#turned = 0;
+      this.#chosen = one;
+    } else this.#leaving = true;
+    if (one) this.#leaving = false;
+  }
+  #leaving = false;
+  /** Those who are near, and where their names stand, as the eye sees it. */
+  others(view: Mat): readonly { other: Other; at: Vec }[] {
+    return this.#near.map((n) => {
+      const { awake = 'any' } = n.look;
+      const [x, z] = this.#strolls(n, awake);
+      const still = n.key === this.#chosen?.key ? 1 - smooth(0, 1, this.#turned) : 1;
+      const p = [x * still, n.tall * 1.12, z * still].map(
+        (v, i) => v + n.at[i]! - this.#eye[i]!,
+      ) as unknown as Vec;
+      return { other: n, at: turned(view, p) };
+    });
+  }
+  /** How far from its place one of them has walked. It is worked out here as the chip does it, in shaders.ts. */
+  #strolls({ look, turn }: Near, awake: NonNullable<Kin['awake']>): readonly [number, number] {
+    const pace = Math.max(1, Math.round((look.pace ?? 1) * 2)) / 2;
+    const roam = 3 + pace * 2;
+    const u =
+      (this.#walked[awake === 'any' ? 'any' : awake === 'day' ? 'day' : 'night'] * pace) / (roam * 2.2) +
+      turn[1] * 50;
+    const [k, f] = [u - Math.sin(u), turn[1] * 9];
+    return [
+      (Math.cos(k) + 0.45 * Math.cos(2.3 * k + f)) * roam,
+      (Math.sin(k) + 0.45 * Math.sin(1.7 * k + f)) * roam,
+    ];
+  }
   /** How high over the ground the point is that the eye goes down to. */
   #up = 0;
   get steps(): readonly Step[] {
@@ -177,6 +275,9 @@ export class Ground {
     this.#waters.clear();
     this.#spot = [0, 0];
     this.#homely = false;
+    this.#chosen = undefined;
+    this.#near = [];
+    this.#turned = 0;
     this.#stood = '';
     this.wet = false;
     for (const [tile, l] of this.#laid) Object.assign(l, this.#place(tile));
@@ -245,7 +346,9 @@ export class Ground {
     // a village can be some way off, so the eye sets out for it from higher up
     const u = this.#homely ? smooth(2e4, 900, high) : smooth(HOLD, 60, high);
     const [x, z] = this.#spot;
-    return [at[0] + (x - at[0]) * u, (this.#base ?? 0) + up * u, at[1] + (z - at[1]) * u];
+    const leaf: Vec = [at[0] + (x - at[0]) * u, (this.#base ?? 0) + up * u, at[1] + (z - at[1]) * u];
+    const t = smooth(0, 1, this.#turned);
+    return t ? (leaf.map((v, i) => v + (this.#skin[i]! - v) * t) as unknown as Vec) : leaf;
   }
 
   /** From the flat plane of a tile to the ways at the spot: east, up and south. */
@@ -520,7 +623,7 @@ export class Ground {
    * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
    * could look for a day and not meet any. These are as likely as the rest, and the same whenever one comes back.
    */
-  #company(known: Known, tiles: readonly Tile[]) {
+  #company(known: Known, tiles: readonly Tile[]): readonly Near[] {
     const [sx, sz] = this.#spot;
     const here = this.#under(tiles, sx, sz);
     if (!here) return [];
@@ -534,17 +637,28 @@ export class Ground {
             const [a, b] = typeof h.many === 'number' ? [h.many, h.many] : h.many;
             many.set(h.kind, Math.max(many.get(h.kind) ?? 0, a + b));
           }
-    const two = [...many]
+    const all = [...many]
       .map(([kind, n], i) => ({ kind, by: n ** 0.4 * (0.3 + chance(seed, i, 21)) }))
-      .sort((a, b) => b.by - a.by)
-      .slice(0, 2);
+      .sort((a, b) => b.by - a.by);
+    // where there are people, some of them are here too
+    const people = (settings[ground.whose[here.k]!]?.patches ?? [])
+      .flatMap((p) => p.holds.map((h) => h.kind))
+      .find((kind) => known.looks[kind]?.shape === 'person');
+    // and of the animals one that can be gone into comes first
+    const beasts = all.filter(({ kind }) => known.looks[kind]!.shape !== 'person');
+    const open = beasts.find(({ kind }) => known.kinds.get(kind)!.made.some((m) => SKINS.includes(m)));
+    const rest = beasts.filter((b) => b !== open);
+    const two = [...(people ? [{ kind: people }] : []), ...(open ? [open] : []), ...rest].slice(0, 2);
     return two.flatMap(({ kind }, g) => {
       const look = known.looks[kind]!;
       const { high, wide } = known.nature.kinds[kind]!;
+      const { name, say, made } = known.kinds.get(kind)!;
+      const skin = SKINS.find((s) => made.includes(s));
+      const person = look.shape === 'person';
       const [least, most] = look.together ?? [1, 2];
       const n = clamp(Math.round(mix(least, Math.min(most, 6), chance(seed, g, 22))), 1, 6);
       const large = high[1];
-      const way = (g ? 0.75 : -0.5) + 0.5 * (chance(seed, g, 23) - 0.5);
+      const way = (g ? -0.6 : 0.28) + 0.4 * (chance(seed, g, 23) - 0.5);
       const far = 7 + 3.2 * large + 6 * chance(seed, g, 24);
       return Array.from({ length: n }, (_, j) => {
         const i = seed + g * 100 + j;
@@ -555,7 +669,10 @@ export class Ground {
         const u = chance(i, 2, 25);
         const { at } = on.tile.ground;
         return {
-          ...{ look, i, at: [x, on.high - 0.03, z] as Vec },
+          ...{ key: `${kind} ${j}`, name, say, person, made: skin ?? '', seed: i },
+          ...{ look, at: [x, on.high - 0.03, z] as Vec },
+          // whoever is gone up to turns to the eye, and an animal shows its side
+          turn: [(person ? -Math.PI / 2 : 0) + 0.5 * (chance(i, 6, 25) - 0.5), chance(i, 1, 5), 0] as Vec,
           ...{ tall: mix(high[0], high[1], u), wide: mix(wide[0], wide[1], u) },
           lean: this.#slope(on.tile, at[on.k * 3]!, at[on.k * 3 + 1]!),
         };
@@ -588,7 +705,8 @@ export class Ground {
     focal: number,
   ): void {
     // the leaf, and the tree that it hangs from
-    const near = !s.leaf || this.wet ? 0 : high < 90 && !this.below ? 2 : high < HOLD ? 1 : 0;
+    const near =
+      !s.leaf || this.wet ? 0 : high < 90 && !this.below && !this.#chosen ? 2 : high < HOLD ? 1 : 0;
     const [mx, mz] = near ? this.#spot : [0, 0];
     const far = high > 1300 ? 2 : high > 420 ? 1 : 0;
     // how fine each thing is drawn goes by how large it looks, which is worked out anew once the eye has moved by a part of its height
@@ -600,9 +718,17 @@ export class Ground {
       Math.round(eye[2] / pace),
       Math.round(focal / 50),
     ];
-    const key = `${s.id} ${near} ${mx} ${mz} ${far} ${stood.join()} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => this.#number(t)).join()}`;
+    const key = `${s.id} ${near} ${mx} ${mz} ${far} ${this.#chosen?.key} ${stood.join()} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => this.#number(t)).join()}`;
     if (key === this.#stood) return;
     this.#stood = key;
+    this.#near = high < HOLD && !this.wet ? this.#company(known, tiles) : [];
+    // from close by nothing may move any more, however much finer the ground gets
+    const held = this.#chosen;
+    if (held) {
+      const again = this.#near.find((n) => n.key === held.key);
+      if (again && high > 3) [this.#chosen, this.#skin] = [again, skinOf(again)];
+      else this.#near = [...this.#near.filter((n) => n !== again), held];
+    }
     const crowds = new Map<string, Crowd>();
     const put = (
       shape: Shape,
@@ -624,24 +750,34 @@ export class Ground {
     const { life, ochre, matter, warm, hot, paper, ink } = inks as Record<string, Vec>;
     const bark = blend(matter!, ochre!, 0.4);
     // what is alive keeps its own colour, only a little nearer to the page
-    const goer = (look: Kin, i: number, at: Vec, tall: number, wide: number, turn: Vec, by: number): void => {
+    const goer = (
+      look: Kin,
+      i: number,
+      at: Vec,
+      tall: number,
+      wide: number,
+      turn: Vec,
+      by: number,
+      held?: true,
+    ): void => {
       if (look.shape === 'house') return;
       const list = models[look.shape];
       const m = list[Math.floor(chance(i, 3, 9) * list.length)]!;
       const { pace = 1, awake = 'any' } = look;
       const steps = Math.max(1, Math.round(pace * 2));
       put(
-        { ...m.green, key: `${m.green.key}/${awake}${steps}` },
+        { ...m.green, key: `${m.green.key}/${awake}${steps}${held ? '/held' : ''}` },
         0,
         1e6,
         [...at, wide, tall, wide, ...turn, ...blend(tint(look.colour), by < 0.3 ? warm! : paper!, 0.22)],
-        { pace: steps / 2, awake, person: look.shape === 'person' },
+        { pace: steps / 2, awake, person: look.shape === 'person', ...(held && { held }) },
       );
     };
     if (high < HOLD && !this.wet)
-      for (const one of this.#company(known, tiles)) {
+      for (const one of this.#near) {
         lean = one.lean;
-        goer(one.look, one.i, one.at, one.tall, one.wide, [0, chance(one.i, 1, 5), 0], chance(one.i, 4, 5));
+        const held = one.key === this.#chosen?.key || undefined;
+        goer(one.look, one.seed, one.at, one.tall, one.wide, one.turn, chance(one.seed, 4, 5), held);
       }
     for (const tile of tiles) {
       const { own, off } = this.#lay(tile);
@@ -850,6 +986,11 @@ export class Ground {
     };
     const up = this.wet || this.below ? 0 : upOf(s);
     this.#up = this.whole || high > 90 ? up : this.#up + (up - this.#up) * (1 - Math.exp(-o.dt * 5));
+    if (this.#chosen) {
+      if (high > 120) this.#leaving = true;
+      this.#turned = this.whole ? 1 : clamp(this.#turned + ((this.#leaving ? -1 : 1) * o.dt) / TURNING);
+      if (this.#leaving && !this.#turned) [this.#chosen, this.#leaving] = [undefined, false];
+    }
     let eye = eyeAt();
     // whether a ball can be in the picture
     // the point that is looked at is not always in the middle of the page, so it goes by the corner furthest from it
@@ -893,6 +1034,7 @@ export class Ground {
     if (here) this.under = this.#madeOf(here);
     this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
+    this.#eye = eye;
     const { gl } = this.#chip;
     const from = (p: Vec): Vec => [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]];
     this.#walk(o);
@@ -980,6 +1122,7 @@ export class Ground {
           kind: c.kind,
           lobes: s.leaf?.lobes ?? 0,
           clear: 17 * smooth(9, 26, high),
+          stay: c.held ? smooth(0, 1, this.#turned) : 0,
           ...{ roam, leaves, turned, gone: roam ? (this.#walked[at] * c.pace!) / (roam * 2.2) : 0 },
           // people go in at night, and what hunts by night hides by day
           up: c.person ? smooth(0.25, 0.7, light.day) : c.awake === 'night' ? smooth(0.7, 0.3, light.day) : 1,
