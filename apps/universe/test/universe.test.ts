@@ -147,6 +147,36 @@ describe('the eye', () => {
     expect(eye.place.id).toBe('sagittarius-a');
     expect(eye.high / places['sagittarius-a'].arrive).toBeCloseTo(1, 6);
   });
+  it('comes to rest without a jerk when somebody stays on the way', () => {
+    const eye = new Eye();
+    eye.high = eye.want = 22;
+    eye.go('earth', where, { high: 1e-30, seconds: 60 });
+    const [dt, sizes] = [1 / 60, [Math.log(eye.high)]];
+    const step = (): void => {
+      eye.step(dt, where);
+      sizes.push(Math.log(eye.high));
+    };
+    while (eye.high > 1e-9) step();
+    eye.stay();
+    expect(eye.trip).toBeUndefined();
+    const from = eye.high;
+    for (let i = 0; i < 120; i++) step();
+    const pace = sizes.slice(1).map((h, i) => (sizes[i]! - h) / dt);
+    const fastest = Math.max(...pace);
+    // it goes on by less than a third of what it was off, and never turns back
+    expect(eye.high / from).toBeGreaterThan(0.67);
+    expect(Math.min(...pace)).toBeGreaterThanOrEqual(0);
+    expect(pace.at(-1)).toBeLessThan(fastest / 1000);
+    for (const [i, now] of pace.entries())
+      if (i) expect(Math.abs(now - pace[i - 1]!)).toBeLessThan(fastest * 0.16);
+  });
+  it('goes on to another place when somebody wants to stay on the way there', () => {
+    const eye = new Eye();
+    eye.go('sun', where);
+    eye.step(1, where);
+    eye.stay();
+    expect(eye.trip?.to).toBe('sun');
+  });
   it('keeps the ground under the finger', () => {
     const eye = new Eye();
     eye.high = eye.want = 1e6;

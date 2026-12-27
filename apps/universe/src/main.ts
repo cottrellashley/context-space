@@ -1689,7 +1689,7 @@ function meetIt(key: string): void {
   if (chosen) fall(is.ago, chosen.person ? 1.5 : 3, plot);
 }
 $('#here .skin').addEventListener('click', () => {
-  fall(is.ago, eye.high > 2e-3 ? DEEPEST : 1.5, plot);
+  fall(is.ago, eye.high > INSIDE ? DEEPEST : 1.5, plot);
 });
 for (const [q, below] of [
   ['#here .into', false],
@@ -1698,8 +1698,23 @@ for (const [q, below] of [
   $(q).addEventListener('click', () => {
     land.below = below;
     land.choose(undefined);
-    fall(is.ago, eye.high > 2e-3 ? DEEPEST : below ? 0.6 : 4e-3, plot);
+    fall(is.ago, eye.high > INSIDE ? DEEPEST : below ? 0.6 : 4e-3, plot);
   });
+/** From so close on the eye is inside of a thing, in metres. */
+const INSIDE = 2e-3;
+/** Inside of a thing the way is long, with much to see on it, so there one can stay where one is. Near its end that is no use. */
+const canStay = (): boolean => {
+  const T = eye.trip;
+  const goes = !!T && T.from === T.to && !ages && !sweep && eye.high < INSIDE;
+  return goes && Math.abs(Math.log(eye.high) - T.high[2]) > 1.5;
+};
+function stay(): void {
+  if (!canStay()) return;
+  eye.stay();
+  is.running = runNext && is.ago > youngest();
+}
+$('#stay').addEventListener('click', stay);
+$('#here .on').addEventListener('click', () => fall(is.ago, DEEPEST, plot));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -2051,7 +2066,7 @@ function tell(dt = 0): void {
     // face to face with somebody there is only the way on and the way back
     (!!low_ && !!land.chosen && eye.high < 5) ||
     // and from inside of a thing there is no way across to another age
-    (!!low_ && (!!inView() || eye.high < 2e-3)) ||
+    (!!low_ && (!!inView() || eye.high < INSIDE)) ||
     // half of a phone has no room for it
     (!!low_ && phone && H < 480) ||
     (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
@@ -2076,7 +2091,9 @@ function tell(dt = 0): void {
   // whoever has gone up again chooses anew
   if (eye.high > 120 && !eye.trip) land.below = false;
   const under = groundHere();
-  const [inside, dug] = [eye.high < 2e-3, intoGround(land.scene(is.ago))];
+  const [inside, dug] = [eye.high < INSIDE, intoGround(land.scene(is.ago))];
+  $('#stay').hidden = !canStay();
+  $('#here .on').hidden = !low_ || !!eye.trip || !inside || eye.high < DEEPEST * 3;
   // from inside of one there is no way across to the other
   const { chosen } = land;
   if (inside && (dug || chosen)) $('#here .into').hidden = true;
@@ -2086,7 +2103,8 @@ function tell(dt = 0): void {
   write('#here .into', inside ? 'Come back up to the leaf' : 'Go into the leaf');
   if (under) write('#here .dig', `${inside ? 'Come back up to' : 'Go into'} the ${GROUNDS[under]}`);
   write('#run', is.running ? 'Hold time' : 'Let time run');
-  const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
+  // inside of a leaf or a stone there is nothing to choose between
+  const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip && !inside;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
   $('#tape').setAttribute('aria-valuetext', $('#date b').textContent ?? '');
 }
@@ -2237,6 +2255,7 @@ canvas.addEventListener('pointerdown', (e) => {
 });
 /** Comes closer to what is under the hand, and not only to the middle. */
 function toward(by: number, x: number, y: number): void {
+  stay();
   const before = eye.want;
   eye.zoom(by);
   const k = eye.want / before;
@@ -2257,6 +2276,7 @@ canvas.addEventListener('pointermove', (e) => {
   if (Math.hypot(x - p.sx, y - p.sy) > 5) p.moved = true;
   if (p.moved) moved = sec;
   if (points.size === 1 && p.moved) {
+    stay();
     eye.drag(dx, dy, focal);
     const dt = Math.max(8, performance.now() - p.t);
     flick = [mix(flick[0], (dx / dt) * 1000, 0.4), mix(flick[1], (dy / dt) * 1000, 0.4)];

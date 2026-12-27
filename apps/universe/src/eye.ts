@@ -58,6 +58,8 @@ export interface Trip {
 const [UNSEEN, HURRY] = [Math.log(3e-19), 0.5];
 export const tight = (h: number): number => (h < UNSEEN ? UNSEEN + (h - UNSEEN) * HURRY : h);
 export const wide = (h: number): number => (h < UNSEEN ? UNSEEN + (h - UNSEEN) / HURRY : h);
+/** How quickly the eye follows the hand: so many times in a second it would make up for all that is left. */
+const SOFT = 9;
 
 /**
  * The reader's eye. It looks at one place, from some way off, and that is all there is to it: the same three numbers
@@ -240,11 +242,21 @@ export class Eye {
     this.spin = [0, 0];
     return seconds;
   }
+  /** How fast the last step of a trip went closer or further off, in the measure of `tight`, in a second. */
+  #pace = 0;
+  /** Ends a trip that goes straight closer or further off. The eye comes to rest a little further on, without a jerk. */
+  stay(): void {
+    const T = this.trip;
+    if (!T || T.from !== T.to) return;
+    this.trip = undefined;
+    this.want = Math.exp(wide(tight(Math.log(this.high)) + this.#pace / SOFT));
+    this.#choose();
+  }
   /** Moves on. `at` is where everything is at this moment. Says how far a trip has got, from 0 to 1. */
   step(dt: number, at: Whereabouts): number {
     const T = this.trip;
     if (!T) {
-      const k = 1 - Math.exp(-dt * 9);
+      const k = 1 - Math.exp(-dt * SOFT);
       const now = tight(Math.log(this.high));
       const more = (tight(Math.log(this.want)) - now) * k;
       this.high = Math.exp(wide(now + clamp(more, -5.5 * dt, 5.5 * dt)));
@@ -260,6 +272,7 @@ export class Eye {
       u < T.turnAt
         ? wide(tight(h0) + (tight(top) - tight(h0)) * softer(u / T.turnAt))
         : wide(tight(top) + (tight(h1) - tight(top)) * softer((u - T.turnAt) / (1 - T.turnAt)));
+    this.#pace = dt > 0 ? (tight(h) - tight(Math.log(this.high))) / dt : 0;
     this.high = this.want = Math.exp(h);
     this.base = slerp(T.view[0], T.view[1], softer(T.soon ? Math.min(1, u * 3.4) : u));
     if (T.from !== T.to) {
