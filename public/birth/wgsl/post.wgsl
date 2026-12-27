@@ -1,0 +1,52 @@
+@group(1) @binding(0) var a: texture_2d<f32>;
+@group(1) @binding(1) var b: texture_2d<f32>;
+@group(1) @binding(2) var c: texture_2d<f32>;
+@group(1) @binding(3) var d: texture_2d<f32>;
+
+// Pictures add up over time. The past is looked up where the dust was, and held to what its neighbours show now.
+@fragment fn gather(in: Full) -> Out2 {
+  let n = vec2f(textureDimensions(a)); let now = textureSampleLevel(a, lin, in.uv, 0.0); let dep = textureSampleLevel(b, lin, in.uv, 0.0);
+  let q = in.uv * 2.0 - 1.0; let rd = normalize(S.fwd.xyz + S.right.xyz * S.right.w * q.x - S.up.xyz * S.up.w * q.y);
+  let w = S.prevViewProj * vec4f(S.eye.xyz + rd * min(dep.x, 1e4), 1.0); let was = w.xy / w.w * vec2f(0.5, -0.5) + 0.5;
+  var m1 = vec4f(0.0); var m2 = vec4f(0.0);
+  for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) { let s = textureSampleLevel(a, lin, in.uv + vec2f(f32(x), f32(y)) / n, 0.0); m1 += s; m2 += s * s; } }
+  m1 /= 9.0; let sd = sqrt(max(m2 / 9.0 - m1 * m1, vec4f(0.0)));
+  var keep = S.jitter.w; if (any(was < vec2f(0.0)) || any(was > vec2f(1.0)) || w.w <= 0.0) { keep = 0.0; }
+  var old = textureSampleLevel(c, lin, was, 0.0); if (S.clock.w < 0.5) { old = clamp(old, m1 - sd * 1.6 - 1e-4, m1 + sd * 1.6 + 1e-4); }
+  let oldT = textureSampleLevel(d, lin, was, 0.0);
+  return Out2(mix(now, old, keep), mix(dep, oldT, keep));
+}
+struct Out2 { @location(0) col: vec4f, @location(1) dep: vec4f };
+
+@fragment fn join(in: Full) -> @location(0) vec4f {
+  let back = textureSampleLevel(a, lin, in.uv, 0.0).rgb; let disc = textureSampleLevel(b, lin, in.uv, 0.0); let T = textureSampleLevel(c, lin, in.uv, 0.0).yzw;
+  return vec4f(back * T + disc.rgb, 1.0) * vec4f(vec3f(S.look.x), 1.0);
+}
+@fragment fn down(in: Full) -> @location(0) vec4f {
+  let p = 1.0 / vec2f(textureDimensions(a)); var s = vec3f(0.0); var ws = 0.0;
+  for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) {
+    let k = textureSampleLevel(a, lin, in.uv + vec2f(f32(x), f32(y)) * p * 1.5, 0.0).rgb; let w = (2.0 - abs(f32(x))) * (2.0 - abs(f32(y))) / (1.0 + max(k.r, max(k.g, k.b)) * S.clock.z); s += k * w; ws += w; } }
+  return vec4f(s / ws, 1.0);
+}
+@fragment fn up(in: Full) -> @location(0) vec4f {      // a is the smaller, wider glow and b the sharper one
+  let p = 1.0 / vec2f(textureDimensions(a)); var s = vec3f(0.0);
+  for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) { s += textureSampleLevel(a, lin, in.uv + vec2f(f32(x), f32(y)) * p, 0.0).rgb * (2.0 - abs(f32(x))) * (2.0 - abs(f32(y))) / 16.0; } }
+  return vec4f(mix(textureSampleLevel(b, lin, in.uv, 0.0).rgb, s, 0.62), 1.0);
+}
+// AgX, after Troy Sobotka, in Benjamin Wrensch's short form, with a little more contrast.
+fn agx(v0: vec3f) -> vec3f {
+  let m = mat3x3f(0.842479062253094, 0.0423282422610123, 0.0423756549057051, 0.0784335999999992, 0.878468636469772, 0.0784336, 0.0792237451477643, 0.0791661274605434, 0.879142973793104);
+  let i = mat3x3f(1.19687900512017, -0.0528968517574562, -0.0529716355144438, -0.0980208811401368, 1.15190312990417, -0.0980434501171241, -0.0990297440797205, -0.0989611768448433, 1.15107367264116);
+  var v = m * max(v0, vec3f(0.0)); v = clamp(log2(max(v, vec3f(1e-10))), vec3f(-12.47393), vec3f(4.026069)); v = (v + 12.47393) / 16.5;
+  let x2 = v * v; let x4 = x2 * x2;
+  v = 15.5 * x4 * x2 - 40.14 * x4 * v + 31.96 * x4 - 6.868 * x2 * v + 0.4298 * x2 + 0.1191 * v - 0.00232;
+  v = pow(max(v, vec3f(0.0)), vec3f(1.28)); let l = dot(v, vec3f(0.2126, 0.7152, 0.0722)); v = l + 1.22 * (v - l);
+  return i * v;
+}
+@fragment fn show(in: Full) -> @location(0) vec4f {
+  let sharp = textureSampleLevel(a, lin, in.uv, 0.0).rgb; let soft = textureSampleLevel(b, lin, in.uv, 0.0).rgb;
+  var v = mix(sharp, soft, S.look.z); let q = (in.uv - 0.5) * vec2f(1.0, 0.8); v *= 1.0 - 0.55 * dot(q, q);
+  var o = clamp(agx(v), vec3f(0.0), vec3f(1.0));
+  o += (hash1(vec3u(vec2u(in.pos.xy), u32(S.jitter.z))) - 0.5) * (S.look.w + 1.0 / 255.0);
+  return vec4f(o, 1.0);
+}

@@ -1,0 +1,16 @@
+{
+ "what": "log10 of surface density over the undisturbed disc; first gas, then pebbles",
+ "format": "rg16float",
+ "angles": 1024,
+ "rings": 456,
+ "layers": 3,
+ "masses": [
+  6e-05,
+  0.0003,
+  0.001
+ ],
+ "inner": 0.28,
+ "outer": 4.6,
+ "radius": "even in ln r, in units of the planet's distance",
+ "angle": "from the planet, the way it moves"
+}

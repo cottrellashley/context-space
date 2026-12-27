@@ -1,0 +1,30 @@
+// The disc from above at this date: how much dust stands over each spot, how thick the disc is, and how the eddies lie.
+// Each planet's mark on the disc was worked out beforehand by the hydrodynamics in moments/solar-birth/bake/disc.cpp.
+@group(1) @binding(0) var wakes: texture_2d_array<f32>;      // gas and pebbles against the undisturbed disc, as log10; one layer per mass
+@group(1) @binding(1) var noise: texture_3d<f32>;
+@group(1) @binding(2) var outMap: texture_storage_2d<rgba16float, write>;
+
+const WAKE_IN = -1.2729657;                                  // ln 0.28
+const WAKE_LEN = 2.7990218;                                  // ln (4.6 / 0.28)
+
+fn wake(p: Planet, r: f32, phi: f32) -> vec2f {
+  let x = (log(r / p.r) - WAKE_IN) / WAKE_LEN; if (x <= 0.0 || x >= 1.0 || p.stage <= 0.0) { return vec2f(0.0); }
+  let uv = vec2f((phi - p.phase) / TAU, x); let s = clamp(p.stage, 0.0, 3.0); let k = i32(floor(s)); let f = fract(s);
+  var a = vec2f(0.0); if (k > 0) { a = textureSampleLevel(wakes, pol, uv, k - 1, 0.0).rg; }
+  var b = a; if (k < 3) { b = textureSampleLevel(wakes, pol, uv, k, 0.0).rg; }
+  return mix(a, b, f) * smoothstep(0.0, 0.12, x) * smoothstep(1.0, 0.85, x);
+}
+@compute @workgroup_size(8, 8) fn main(@builtin(global_invocation_id) id: vec3u) {
+  let n = vec2f(textureDimensions(outMap)); let uv = (vec2f(id.xy) + 0.5) / n;
+  let phi = uv.x * TAU; let lr = mix(S.volume.x, S.volume.y, uv.y); let r = exp(lr);
+  var w = vec2f(0.0);
+  for (var i = 0; i < 5; i++) { w += wake(S.planets[i], r, phi); }
+  let inner = smoothstep(S.edge.x * (1.0 - S.edge.z), S.edge.x * (1.0 + S.edge.z), r);
+  let outer = exp(-pow(r / S.edge.y, 2.2));
+  let base = inner * outer / r;                              // surface density falls as 1/r
+  // fine dust goes with the gas, and thins where pebbles have swept it up; pebbles gather in the rings
+  let fine = S.disc.x * base * pow(10.0, clamp(w.x * 1.15 + 0.25 * min(w.y, 0.0), -3.0, 1.2));
+  let peb = S.disc.y * base * pow(10.0, clamp(w.y, -3.0, 1.6));
+  let h = S.disc.z * pow(r, S.disc.w) * pow(10.0, clamp(w.x, -1.0, 1.0) * 0.06);
+  textureStore(outMap, id.xy, vec4f(fine, peb, h, w.x));
+}
