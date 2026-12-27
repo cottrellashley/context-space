@@ -1,0 +1,3826 @@
+[
+ {
+  "id": "american-chestnut",
+  "name": "American chestnut",
+  "latin": "Castanea dentata",
+  "shape": "broadleaf",
+  "high": [
+   20,
+   32
+  ],
+  "wide": [
+   10,
+   20
+  ],
+  "life": [
+   100,
+   400
+  ],
+  "grows": 60,
+  "colours": [
+   "#5f7a3a",
+   "#6b5a48",
+   "#e8e0b8"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar a broad rounded crown, creamy with catkins in early summer. Near by, long leaves with hooked teeth, bark in flat twisting ridges and spiny burs in autumn.",
+  "say": "Kalm ranked it only twenty-fourth among the trees and shrubs near Philadelphia. A fungus brought in about 1900 later killed nearly all the great ones.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "abrams-2006",
+   "general-knowledge"
+  ],
+  "note": "One survey gives 15 percent of witness trees, another does not list it among the leading trees. Size is general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "white-oak",
+  "name": "White oak",
+  "latin": "Quercus alba",
+  "shape": "broadleaf",
+  "high": [
+   20,
+   30
+  ],
+  "wide": [
+   15,
+   25
+  ],
+  "life": [
+   150,
+   400
+  ],
+  "grows": 80,
+  "colours": [
+   "#5e7d42",
+   "#a8a498",
+   "#7a4a3a"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "A wide crown on heavy level limbs. Pale ash-grey flaking bark and leaves with rounded lobes; wine-red in late autumn.",
+  "say": "Kalm put white oak first among the trees near Philadelphia. Its wood went into ships, barrels and barns.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "abrams-2006",
+   "general-knowledge"
+  ],
+  "note": "17 and 30 percent of witness trees in two surveys. Size is general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "black-oak",
+  "name": "Black oak",
+  "latin": "Quercus velutina",
+  "shape": "broadleaf",
+  "high": [
+   18,
+   27
+  ],
+  "wide": [
+   12,
+   20
+  ],
+  "life": [
+   80,
+   180
+  ],
+  "grows": 60,
+  "colours": [
+   "#4a6a34",
+   "#3f3a34",
+   "#9a5a30"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "Darker and less regular than white oak. Nearly black blocky bark and shiny leaves with pointed lobes.",
+  "say": "One in three of the trees that surveyors marked in southeastern Pennsylvania was a black oak. The inner bark gives a yellow dye.",
+  "sure": "modelled",
+  "sources": [
+   "abrams-2006",
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "33 percent of witness trees in both surveys. Size is general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "shagbark-hickory",
+  "name": "Hickory",
+  "latin": "Carya ovata",
+  "shape": "broadleaf",
+  "high": [
+   20,
+   30
+  ],
+  "wide": [
+   8,
+   15
+  ],
+  "life": [
+   120,
+   250
+  ],
+  "grows": 70,
+  "colours": [
+   "#66803c",
+   "#8a8378",
+   "#c99a35"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "A tall narrow crown, clear yellow in autumn. Grey bark hangs in long loose plates; leaves have five leaflets.",
+  "say": "Hickory burns hot and slowly, so it was a favoured firewood. Its sweet nuts fed squirrels, pigs and people.",
+  "sure": "modelled",
+  "sources": [
+   "abrams-2006",
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Surveyors wrote only hickory. Several kinds grew here, and this one stands for all of them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "tulip-tree",
+  "name": "Tulip tree",
+  "latin": "Liriodendron tulipifera",
+  "shape": "broadleaf",
+  "high": [
+   25,
+   45
+  ],
+  "wide": [
+   10,
+   18
+  ],
+  "life": [
+   120,
+   300
+  ],
+  "grows": 60,
+  "colours": [
+   "#7a9a4a",
+   "#8c857a",
+   "#d8b83c"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "The tallest, on a straight bare column like a pillar. Leaves look cut off at the tip; green and orange cup flowers in May.",
+  "say": "It often stands above every other tree in the wood. Large trunks were hollowed into canoes.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Sixteenth in Kalm's list of trees and shrubs by plenty. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "american-sycamore",
+  "name": "American sycamore",
+  "latin": "Platanus occidentalis",
+  "shape": "broadleaf",
+  "high": [
+   25,
+   38
+  ],
+  "wide": [
+   15,
+   28
+  ],
+  "life": [
+   150,
+   350
+  ],
+  "grows": 60,
+  "colours": [
+   "#7a9150",
+   "#e4dfd0",
+   "#8a8468"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "White upper limbs that show from far off in winter. Bark peels in brown and olive scales; leaves are as wide as a hand is long.",
+  "say": "People called it buttonwood for its round hanging fruit. It grows best on wet ground beside creeks.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Fiftieth of 58 in Kalm's list, as buttonwood. Its use along town streets by 1752 is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "red-maple",
+  "name": "Red maple",
+  "latin": "Acer rubrum",
+  "shape": "broadleaf",
+  "high": [
+   15,
+   25
+  ],
+  "wide": [
+   8,
+   14
+  ],
+  "life": [
+   70,
+   130
+  ],
+  "grows": 40,
+  "colours": [
+   "#6a8a4a",
+   "#9a958c",
+   "#b23a2c"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "A red haze of flowers before the leaves in March, and scarlet again in October. Smooth grey bark when young.",
+  "say": "It is among the first trees to flower and the first to turn. Kalm found it one of the commonest near Philadelphia.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Sixth in Kalm's list, yet not a leading witness tree. Surveyors may have passed over it. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "pitch-pine",
+  "name": "Pitch pine",
+  "latin": "Pinus rigida",
+  "shape": "conifer",
+  "high": [
+   10,
+   22
+  ],
+  "wide": [
+   5,
+   10
+  ],
+  "life": [
+   80,
+   200
+  ],
+  "grows": 50,
+  "colours": [
+   "#4f6238",
+   "#6a4a38"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11,
+   12
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "needle-leaf",
+   "bark",
+   "wood"
+  ],
+  "look": "A ragged, crooked dark crown. Thick plated bark, needles in threes and tufts growing straight from the trunk.",
+  "say": "It lives on poor dry sand and sprouts again after fire. People burned it for tar.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Most of it is on the New Jersey side. The number is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "apple-tree-colonial",
+  "name": "Apple tree",
+  "latin": "Malus domestica",
+  "shape": "broadleaf",
+  "high": [
+   5,
+   9
+  ],
+  "wide": [
+   5,
+   9
+  ],
+  "life": [
+   40,
+   90
+  ],
+  "grows": 15,
+  "colours": [
+   "#6f8a4a",
+   "#7c7268",
+   "#f3e6e4",
+   "#b8452f"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "Low round crowns in rows, white and pink in late April. Many grown from seed, so no two alike.",
+  "say": "Most apples were pressed for cider, a common daily drink. Kalm wrote that nearly every countryman had an orchard.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "peach-tree-colonial",
+  "name": "Peach tree",
+  "latin": "Prunus persica",
+  "shape": "broadleaf",
+  "high": [
+   3,
+   6
+  ],
+  "wide": [
+   3,
+   6
+  ],
+  "life": [
+   12,
+   25
+  ],
+  "grows": 6,
+  "colours": [
+   "#76934c",
+   "#6e4e42",
+   "#e8a0b0",
+   "#e2a552"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "Small and open, pink before the leaves in April. Long narrow drooping leaves.",
+  "say": "Peaches were so many that fallen fruit lay underfoot and went to the pigs. Kalm could step over the low fences and pick them.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "spicebush",
+  "name": "Spicebush",
+  "latin": "Lindera benzoin",
+  "shape": "shrub",
+  "high": [
+   1.5,
+   3.5
+  ],
+  "wide": [
+   1.5,
+   3.5
+  ],
+  "life": [
+   15,
+   40
+  ],
+  "grows": 8,
+  "colours": [
+   "#7d9a4c",
+   "#7a6f5f",
+   "#e0c848"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark"
+  ],
+  "look": "Loose many-stemmed bushes under tall trees. Yellow dots of flowers on bare twigs in early spring, red berries in autumn.",
+  "say": "A crushed leaf or twig smells of spice. People made tea from it.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Kalm lists spicewood forty-third. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "lowbush-blueberry",
+  "name": "Whortleberry",
+  "latin": "Vaccinium pallidum",
+  "shape": "shrub",
+  "high": [
+   0.2,
+   0.6
+  ],
+  "wide": [
+   0.3,
+   1
+  ],
+  "life": [
+   10,
+   40
+  ],
+  "grows": 5,
+  "colours": [
+   "#6b8a50",
+   "#46588a",
+   "#a04032"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark"
+  ],
+  "look": "A knee-high carpet on dry ground below oaks. Small oval leaves, blue berries in July, red in autumn.",
+  "say": "Lenape families gathered and dried the berries long before the town was here. Old fires helped the bushes to spread.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Kalm's whortleberries, thirteenth and eighteenth in his list, are taken for this and its relatives. Its number is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "smooth-sumac",
+  "name": "Smooth sumac",
+  "latin": "Rhus glabra",
+  "shape": "shrub",
+  "high": [
+   1.5,
+   4
+  ],
+  "wide": [
+   1.5,
+   3.5
+  ],
+  "life": [
+   10,
+   25
+  ],
+  "grows": 8,
+  "colours": [
+   "#5f8440",
+   "#a8322c",
+   "#7a6a5c"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad",
+   "bark"
+  ],
+  "look": "Flat-topped thickets on open edges. Long leaves of many leaflets, and upright dark red fruit heads into winter.",
+  "say": "It moves quickly into fields that are left alone. Kalm put it seventh by plenty near the town.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "mayapple",
+  "name": "Mayapple",
+  "latin": "Podophyllum peltatum",
+  "shape": "herb",
+  "high": [
+   0.3,
+   0.45
+  ],
+  "wide": [
+   0.25,
+   0.4
+  ],
+  "life": [
+   5,
+   50
+  ],
+  "grows": 4,
+  "colours": [
+   "#6f9a4a",
+   "#f4f1e4",
+   "#d8c860"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "leaf-broad"
+  ],
+  "look": "Patches of level green umbrellas on the forest floor. One white flower hangs in the fork of a two-leaved stem.",
+  "say": "It comes up before the trees shut out the light and is gone by late summer. Only the ripe fruit is safe to eat.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "wild-rice",
+  "name": "Wild rice",
+  "latin": "Zizania aquatica",
+  "shape": "reed",
+  "high": [
+   2,
+   3.5
+  ],
+  "wide": [
+   0.3,
+   0.8
+  ],
+  "life": [
+   0.4,
+   0.5
+  ],
+  "grows": 0.4,
+  "colours": [
+   "#8aa050",
+   "#c8b468"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "grass-blade"
+  ],
+  "look": "The tallest grass of the tidal flats, pale and airy at the top. Leaves lie on the water in May and stand above a person by August.",
+  "say": "It grows from seed each year in fresh tidal mud. In early autumn its grain feeds great flocks of birds.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "broadleaf-cattail",
+  "name": "Cattail",
+  "latin": "Typha latifolia",
+  "shape": "reed",
+  "high": [
+   1.5,
+   2.7
+  ],
+  "wide": [
+   0.2,
+   0.5
+  ],
+  "life": [
+   2,
+   10
+  ],
+  "grows": 1,
+  "colours": [
+   "#6f8f5a",
+   "#6a4228",
+   "#c8b088"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "grass-blade"
+  ],
+  "look": "Stiff upright blades in dense stands, with brown velvet heads. Straw-coloured all winter.",
+  "say": "Its leaves were used to seat chairs and make mats. The down from the heads could fill bedding.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "bread-wheat-colonial",
+  "name": "Winter wheat",
+  "latin": "Triticum aestivum",
+  "shape": "grass",
+  "high": [
+   1.1,
+   1.5
+  ],
+  "wide": [
+   0.03,
+   0.08
+  ],
+  "life": [
+   0.75,
+   0.85
+  ],
+  "grows": 0.8,
+  "colours": [
+   "#c9ab5c",
+   "#7f9a4c"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7,
+   10,
+   11,
+   12
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "grass-blade"
+  ],
+  "look": "Taller than modern wheat, chest high and moving in wind. Green in spring, gold by early July.",
+  "say": "Wheat and flour were the chief goods sold from this country overseas. Farmers sowed it in autumn and cut it in July.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "A stem is the thing that is counted. That old kinds were taller is general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "maize-colonial",
+  "name": "Maize",
+  "latin": "Zea mays",
+  "shape": "grass",
+  "high": [
+   1.8,
+   2.8
+  ],
+  "wide": [
+   0.5,
+   0.9
+  ],
+  "life": [
+   0.35,
+   0.45
+  ],
+  "grows": 0.35,
+  "colours": [
+   "#5f8a3c",
+   "#d8b850",
+   "#b89a60"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "grass-blade"
+  ],
+  "look": "Hills of two to four plants in a square grid, often with pumpkins or beans between.",
+  "say": "The Lenape grew maize here for centuries before farmers from Europe took it up. It fed both households and animals.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "kentucky-bluegrass",
+  "name": "Meadow grass",
+  "latin": "Poa pratensis",
+  "shape": "grass",
+  "high": [
+   0.2,
+   0.6
+  ],
+  "wide": [
+   0.05,
+   0.2
+  ],
+  "life": [
+   2,
+   10
+  ],
+  "grows": 0.5,
+  "colours": [
+   "#6f9448",
+   "#a8a468"
+  ],
+  "coloursSure": "modelled",
+  "months": [
+   3,
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10,
+   11
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "grass-blade"
+  ],
+  "look": "Fine even turf, close where animals graze, with loose purple-green heads in May.",
+  "say": "This grass came from Europe with the settlers, in hay and seed. It is now thought of as native, but it is not.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "A tuft is the thing that is counted. Number is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "passenger-pigeon",
+  "name": "Passenger pigeon",
+  "latin": "Ectopistes migratorius",
+  "shape": "bird",
+  "high": [
+   0.15,
+   0.22
+  ],
+  "wide": [
+   0.36,
+   0.42
+  ],
+  "life": [
+   3,
+   10
+  ],
+  "grows": 0.5,
+  "moves": 25,
+  "colours": [
+   "#7a8ca0",
+   "#c4785a",
+   "#e8e2da"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   50,
+   5000
+  ],
+  "awake": "day",
+  "doing": [
+   "flies"
+  ],
+  "months": [
+   3,
+   4,
+   5,
+   9,
+   10,
+   11
+  ],
+  "made": [
+   "feather"
+  ],
+  "look": "A fast dense stream of slim birds with long pointed tails. Slate-blue back, russet breast, red eye.",
+  "say": "Flocks could take hours to pass, then none came for years. The last one died in a zoo in 1914.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "How many there were in one place swung wildly from year to year. The numbers are guesses. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "white-tailed-deer",
+  "name": "White-tailed deer",
+  "latin": "Odocoileus virginianus",
+  "shape": "four-legs",
+  "high": [
+   0.8,
+   1.05
+  ],
+  "wide": [
+   1.5,
+   2
+  ],
+  "life": [
+   2,
+   8
+  ],
+  "grows": 2,
+  "moves": 0.8,
+  "colours": [
+   "#9a6a42",
+   "#7d7060",
+   "#f0ece2"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   5
+  ],
+  "awake": "dusk",
+  "doing": [
+   "grazes",
+   "runs",
+   "hides"
+  ],
+  "made": [
+   "fur",
+   "skin-mammal"
+  ],
+  "look": "Slender and long-legged, red-brown in summer and grey in winter. The raised white tail shows as it runs.",
+  "say": "Hunting for meat and hides had made deer scarce near the town. They were easier to find in the hills farther off.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Density is a guess, set at or below the usual estimate of 3 to 4 on a square kilometre before settlement, because of hunting. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "wild-turkey",
+  "name": "Wild turkey",
+  "latin": "Meleagris gallopavo",
+  "shape": "bird",
+  "high": [
+   0.8,
+   1.1
+  ],
+  "wide": [
+   0.9,
+   1.2
+  ],
+  "life": [
+   2,
+   5
+  ],
+  "grows": 1,
+  "moves": 0.7,
+  "colours": [
+   "#4a3a2c",
+   "#8a5a34",
+   "#b8a890"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   4,
+   20
+  ],
+  "awake": "day",
+  "doing": [
+   "walks",
+   "hides"
+  ],
+  "made": [
+   "feather"
+  ],
+  "look": "Large, dark and upright on the forest floor. Bronze sheen, bare blue and red head.",
+  "say": "It walks by day and roosts high in trees at night. Clearing and hunting were already thinning the flocks.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "eastern-grey-squirrel",
+  "name": "Grey squirrel",
+  "latin": "Sciurus carolinensis",
+  "shape": "four-legs",
+  "high": [
+   0.1,
+   0.15
+  ],
+  "wide": [
+   0.42,
+   0.52
+  ],
+  "life": [
+   1,
+   6
+  ],
+  "grows": 0.8,
+  "moves": 1,
+  "colours": [
+   "#8c8880",
+   "#a88a66",
+   "#e8e4dc"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   3
+  ],
+  "awake": "day",
+  "doing": [
+   "runs",
+   "hides"
+  ],
+  "made": [
+   "fur",
+   "skin-mammal"
+  ],
+  "look": "A grey body and a full tail edged with white. Leaf nests show in bare crowns.",
+  "say": "It buries nuts one by one, and those it forgets may grow. Farmers hated it because it ate their maize.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "american-shad",
+  "name": "American shad",
+  "latin": "Alosa sapidissima",
+  "shape": "fish",
+  "high": [
+   0.12,
+   0.18
+  ],
+  "wide": [
+   0.45,
+   0.6
+  ],
+  "life": [
+   4,
+   8
+  ],
+  "grows": 4,
+  "moves": 0.8,
+  "colours": [
+   "#b8c4c4",
+   "#4a6a70",
+   "#e8e8e0"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   50,
+   2000
+  ],
+  "awake": "any",
+  "doing": [
+   "swims"
+  ],
+  "months": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "made": [
+   "scale-fish"
+  ],
+  "look": "Deep silver fish in schools below the surface, with a dark spot behind the gill. Nets and boats show where they are.",
+  "say": "Each spring shad came in from the sea to spawn. Households salted them in barrels to eat through the year.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "No count for the 1700s was found. The number is for the run in April and May. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "atlantic-sturgeon",
+  "name": "Atlantic sturgeon",
+  "latin": "Acipenser oxyrinchus",
+  "shape": "fish",
+  "high": [
+   0.25,
+   0.45
+  ],
+  "wide": [
+   1.6,
+   3
+  ],
+  "life": [
+   30,
+   60
+  ],
+  "grows": 15,
+  "moves": 0.5,
+  "colours": [
+   "#5a584c",
+   "#8a8470",
+   "#e0d8c4"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   10
+  ],
+  "awake": "any",
+  "doing": [
+   "swims"
+  ],
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "made": [
+   "scale-fish"
+  ],
+  "look": "A long dark back with rows of bony plates and a shark-like tail. Whole fish leap clear and fall back with a crash.",
+  "say": "It can grow longer than a rowing boat and live for sixty years. The Delaware once had more of them than almost any other river.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "bald-eagle",
+  "name": "Bald eagle",
+  "latin": "Haliaeetus leucocephalus",
+  "shape": "bird",
+  "high": [
+   0.75,
+   1
+  ],
+  "wide": [
+   1.8,
+   2.3
+  ],
+  "life": [
+   10,
+   25
+  ],
+  "grows": 5,
+  "moves": 13,
+  "colours": [
+   "#3d3026",
+   "#f2efe6",
+   "#e0b030"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "day",
+  "doing": [
+   "flies",
+   "hunts"
+  ],
+  "made": [
+   "feather"
+  ],
+  "look": "A dark plank-winged bird over water. White head and tail in birds of five years and more; younger ones are brown.",
+  "say": "It takes fish and also robs ospreys of theirs. A pair adds to the same nest of sticks year after year.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Width is from wing tip to wing tip. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "horse-colonial",
+  "name": "Horse",
+  "latin": "Equus caballus",
+  "shape": "four-legs",
+  "high": [
+   1.35,
+   1.6
+  ],
+  "wide": [
+   2.1,
+   2.5
+  ],
+  "life": [
+   12,
+   25
+  ],
+  "grows": 4,
+  "moves": 1.6,
+  "colours": [
+   "#6a4228",
+   "#3a2a20",
+   "#a08a70"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   4
+  ],
+  "awake": "day",
+  "doing": [
+   "stands",
+   "grazes",
+   "works"
+  ],
+  "made": [
+   "fur",
+   "skin-mammal"
+  ],
+  "look": "Smaller and plainer than a modern draught horse. In harness by twos and fours, or saddled at a post.",
+  "say": "In 1767 most farms in one township west of the town kept horses, two or three each. They ploughed, hauled and carried.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "cow-colonial",
+  "name": "Cow",
+  "latin": "Bos taurus",
+  "shape": "four-legs",
+  "high": [
+   1.15,
+   1.35
+  ],
+  "wide": [
+   1.9,
+   2.3
+  ],
+  "life": [
+   5,
+   15
+  ],
+  "grows": 4,
+  "moves": 0.9,
+  "colours": [
+   "#8a4a2c",
+   "#e8e0d0",
+   "#2e2622"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   2,
+   10
+  ],
+  "awake": "day",
+  "doing": [
+   "grazes",
+   "stands"
+  ],
+  "made": [
+   "fur",
+   "skin-mammal"
+  ],
+  "look": "Small, horned and of mixed colours: red, brindled, black and white. No two in a herd match.",
+  "say": "Town families kept cows and sent them out to the commons to graze. Farm women made butter for the city market.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "pig-colonial",
+  "name": "Pig",
+  "latin": "Sus domesticus",
+  "shape": "four-legs",
+  "high": [
+   0.6,
+   0.85
+  ],
+  "wide": [
+   1.1,
+   1.5
+  ],
+  "life": [
+   1,
+   3
+  ],
+  "grows": 1.5,
+  "moves": 0.7,
+  "colours": [
+   "#6a5a4c",
+   "#c8a090",
+   "#2c2622"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   2,
+   12
+  ],
+  "awake": "day",
+  "doing": [
+   "walks",
+   "grazes"
+  ],
+  "made": [
+   "skin-mammal",
+   "fur"
+  ],
+  "look": "Lean, long-legged and bristly, with a long snout. Often loose at the edge of woods or nosing in the street.",
+  "say": "Pigs found their own acorns and chestnuts in the woods. At about 200 pounds they were killed and salted for winter.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "sheep-colonial",
+  "name": "Sheep",
+  "latin": "Ovis aries",
+  "shape": "four-legs",
+  "high": [
+   0.55,
+   0.75
+  ],
+  "wide": [
+   1,
+   1.3
+  ],
+  "life": [
+   3,
+   9
+  ],
+  "grows": 2,
+  "moves": 0.8,
+  "colours": [
+   "#d8cfb8",
+   "#4a4038"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   5,
+   20
+  ],
+  "awake": "day",
+  "doing": [
+   "grazes"
+  ],
+  "made": [
+   "fur",
+   "skin-mammal"
+  ],
+  "look": "Small, long-legged and off-white, in a tight group. Thin after shearing in late spring.",
+  "say": "About half of the farms in one township kept sheep, some seven each. The wool was spun at home.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "american-bullfrog",
+  "name": "Bullfrog",
+  "latin": "Lithobates catesbeianus",
+  "shape": "frog",
+  "high": [
+   0.06,
+   0.1
+  ],
+  "wide": [
+   0.1,
+   0.17
+  ],
+  "life": [
+   3,
+   8
+  ],
+  "grows": 3,
+  "moves": 0.3,
+  "colours": [
+   "#6a7a3c",
+   "#4a4a30",
+   "#d8cc88"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   10
+  ],
+  "awake": "night",
+  "doing": [
+   "hides",
+   "swims"
+  ],
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9
+  ],
+  "made": [
+   "skin-frog"
+  ],
+  "look": "Only eyes and a green snout above the water. A deep call carries across the marsh on summer nights.",
+  "say": "Travellers from Europe were amazed by the noise of the frogs at night. This one has the deepest voice.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "general-knowledge"
+  ],
+  "note": "Kalm writes of thousands of frogs calling at night, without naming this kind in the part that was read. Its size is general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "eastern-box-turtle",
+  "name": "Box turtle",
+  "latin": "Terrapene carolina",
+  "shape": "turtle",
+  "high": [
+   0.07,
+   0.09
+  ],
+  "wide": [
+   0.12,
+   0.16
+  ],
+  "life": [
+   25,
+   60
+  ],
+  "grows": 12,
+  "moves": 0.05,
+  "colours": [
+   "#4a3a28",
+   "#d09a3c"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   1
+  ],
+  "awake": "day",
+  "doing": [
+   "walks",
+   "hides"
+  ],
+  "months": [
+   4,
+   5,
+   6,
+   7,
+   8,
+   9,
+   10
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "A high domed shell the size of a fist, dark with yellow or orange rays. Hard to see among leaves.",
+  "say": "It can shut its shell completely. Many spend their whole lives, fifty years or more, within a few hundred metres.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "common-eastern-firefly",
+  "name": "Firefly",
+  "latin": "Photinus pyralis",
+  "shape": "insect",
+  "high": [
+   0.003,
+   0.005
+  ],
+  "wide": [
+   0.01,
+   0.015
+  ],
+  "life": [
+   1,
+   2
+  ],
+  "grows": 1.8,
+  "moves": 0.5,
+  "colours": [
+   "#3a3028",
+   "#d8b860",
+   "#d8e860"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   5,
+   200
+  ],
+  "awake": "dusk",
+  "doing": [
+   "flies"
+  ],
+  "months": [
+   6,
+   7
+  ],
+  "made": [
+   "shell-insect"
+  ],
+  "look": "Yellow-green sparks rising over grass at dusk, each drawing a short upward hook. By day a small dark beetle.",
+  "say": "The males flash as they fly, and females answer from the grass. The light gives off almost no heat.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "philadelphia-townsperson",
+  "name": "Townspeople",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.5,
+   1.78
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   70
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#6a5a48",
+   "#3c4a5a",
+   "#d8d0bc",
+   "#8a3c30"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   6
+  ],
+  "awake": "day",
+  "doing": [
+   "walks",
+   "works",
+   "stands"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Knee breeches, waistcoats and cocked hats; long gowns, aprons and white caps. Quakers in plain grey and brown. Baskets, barrels and tools in hand.",
+  "say": "Quakers had founded the town, but by 1752 many others lived here too, from England, Ireland, Scotland and Germany. Most worked with their hands.",
+  "sure": "modelled",
+  "sources": [
+   "smith-1977-philadelphia",
+   "philadelphia-descriptions",
+   "general-knowledge"
+  ],
+  "note": "Total from an estimate of 14,563 in 1753. Dress and height are general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "pennsylvania-farmer",
+  "name": "Farm people",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.5,
+   1.78
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   70
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#8a7a5c",
+   "#d8cdb4",
+   "#4a5a6a"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   8
+  ],
+  "awake": "day",
+  "doing": [
+   "works",
+   "walks"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Loose linen shirts, broad straw or felt hats, and aprons. Women and children in the field at harvest, sickles and rakes in hand.",
+  "say": "English, Welsh and German families worked these farms, with hired hands and bound servants. At harvest everyone was needed.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "Size and colour are general knowledge of the living kind; no source was opened for them. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "enslaved-pennsylvanian",
+  "name": "Enslaved people",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.5,
+   1.78
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   60
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#6a6050",
+   "#a89a80",
+   "#3f4650"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   4
+  ],
+  "awake": "day",
+  "doing": [
+   "works",
+   "walks"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Coarse linen and wool working clothes, no different in cut from those of hired workers. At a forge, a wharf, a kitchen, a ship or a team of horses.",
+  "say": "African people and their children, held as property by law. They worked as smiths, sailors, cooks and farm hands, kept families, and sought freedom by flight and purchase.",
+  "sure": "modelled",
+  "sources": [
+   "african-americans-philadelphia",
+   "general-knowledge"
+  ],
+  "note": "About 1,500 Black people lived in the city in 1765, about 100 of them free. The figure for 1752 is scaled from that, and the count on farms is a guess. The trades are general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "free-black-philadelphian",
+  "name": "Free Black Philadelphians",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.5,
+   1.78
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   65
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#4a4a52",
+   "#d8d0bc",
+   "#7a4a34"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   4
+  ],
+  "awake": "day",
+  "doing": [
+   "works",
+   "walks"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Dressed as other working townspeople, in clean plain coats, gowns and caps. At a trade or a market stall, or walking with family.",
+  "say": "A small free community lived in the town by 1752. The law still limited them, yet they built the ground on which larger free churches and schools later stood.",
+  "sure": "modelled",
+  "sources": [
+   "african-americans-philadelphia",
+   "general-knowledge"
+  ],
+  "note": "About 100 in 1765; fewer are supposed in 1752. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "lenape-person-1750s",
+  "name": "Lenape people",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.55,
+   1.8
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   70
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#7a4a34",
+   "#3a4668",
+   "#c8b890",
+   "#a83c30"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   8
+  ],
+  "awake": "day",
+  "doing": [
+   "walks",
+   "works"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Trade-cloth shirts, wool blankets and leggings beside deerskin moccasins, with silver and shell ornaments. On foot with packs, at talks or at market.",
+  "say": "This is their homeland. The Walking Purchase of 1737 and other dealings took much of it. Most had been driven north and west, but some families stayed.",
+  "sure": "modelled",
+  "sources": [
+   "penn-museum-lenape",
+   "general-knowledge"
+  ],
+  "note": "The number is a guess: some tens of people in the whole country, and visitors in the town. Dress is general knowledge. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "brick-row-house",
+  "name": "Brick town house",
+  "shape": "house",
+  "high": [
+   7,
+   12
+  ],
+  "wide": [
+   4.5,
+   7
+  ],
+  "life": [
+   60,
+   250
+  ],
+  "grows": 0,
+  "colours": [
+   "#9a4a38",
+   "#8a8478",
+   "#ece6d8"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "brick",
+   "wood"
+  ],
+  "look": "Two or three storeys with a steep grey shingle roof and dormers. Red brick with darker glazed ends, white window frames, shutters and a pent roof above the ground floor.",
+  "say": "A count in 1749 found 2,076 houses in the town. Roofs were of light white cedar shingles, which Kalm says last 40 to 50 years.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "philadelphia-descriptions",
+   "row-houses-philadelphia",
+   "general-knowledge"
+  ],
+  "note": "Materials from Kalm. The widths and heights are guesses; the smallest later kind was no more than 16 feet on a side. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "stone-farmhouse-pennsylvania",
+  "name": "Stone farmhouse",
+  "shape": "house",
+  "high": [
+   6.5,
+   9
+  ],
+  "wide": [
+   8,
+   13
+  ],
+  "life": [
+   80,
+   300
+  ],
+  "grows": 0,
+  "colours": [
+   "#8f8878",
+   "#6e6a62",
+   "#e8e2d2"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "schist",
+   "wood"
+  ],
+  "look": "Thick walls of brown-grey fieldstone, two storeys, a chimney at each end and a shingle roof. Often one half is newer than the other.",
+  "say": "The stone came from the fields and hills close by. Many of these houses replaced a first one of logs, and some are lived in today.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "log-house-pennsylvania",
+  "name": "Log house",
+  "shape": "house",
+  "high": [
+   4,
+   6.5
+  ],
+  "wide": [
+   5,
+   9
+  ],
+  "life": [
+   20,
+   100
+  ],
+  "grows": 0,
+  "colours": [
+   "#7d6a54",
+   "#cfc4ac",
+   "#5a4a3c"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "wood"
+  ],
+  "look": "Squared logs with pale stripes of clay or lime between, notched at the corners. One chimney, few small windows.",
+  "say": "Swedes and Finns built with logs here from the 1630s, and Germans did so later. A family could raise the walls in days with help from neighbours.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "pennsylvania-barn",
+  "name": "Pennsylvania barn",
+  "shape": "house",
+  "high": [
+   7,
+   11
+  ],
+  "wide": [
+   10,
+   18
+  ],
+  "life": [
+   40,
+   200
+  ],
+  "grows": 0,
+  "colours": [
+   "#8a8070",
+   "#7a5f48",
+   "#5a4c40"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "schist",
+   "wood"
+  ],
+  "look": "Larger than the house and built into a slope. Stone ends, boards between, and an upper floor that juts out over the stable doors.",
+  "say": "Wagons drove in at the upper level and animals lived below. In 1798 about two farms in three in one township had a barn, nearly half of them stone.",
+  "sure": "modelled",
+  "sources": [
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "The full form with a jutting floor was still new in 1752, and many barns were smaller and of logs. Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "worm-fence",
+  "name": "Worm fence",
+  "shape": "fence",
+  "high": [
+   1.3,
+   1.7
+  ],
+  "wide": [
+   2.8,
+   3.4
+  ],
+  "life": [
+   12,
+   30
+  ],
+  "grows": 0,
+  "colours": [
+   "#8f8a80",
+   "#6a5f50"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "wood"
+  ],
+  "look": "Split rails stacked in a zigzag with no posts, weathered silver-grey. Weeds and briars fill the corners.",
+  "say": "It needs no nails and no holes, only rails and work. Fences kept animals out of the crops, not in.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "One panel is counted, and its length is that of a rail. Number is worked out from fields of about 2 to 6 hectares, and is a guess. Kalm saw hurdles about orchards. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "merchant-ship-1750s",
+  "name": "Merchant ship",
+  "shape": "boat",
+  "high": [
+   22,
+   35
+  ],
+  "wide": [
+   18,
+   32
+  ],
+  "life": [
+   8,
+   25
+  ],
+  "grows": 0,
+  "moves": 2.5,
+  "colours": [
+   "#5a4632",
+   "#d8cfb4",
+   "#2c2824",
+   "#b8954a"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "wood",
+   "wool-cloth"
+  ],
+  "look": "Two or three masts with a web of ropes, sails furled at the wharf. Tarred black below, ochre and brown above.",
+  "say": "Ships took flour, bread and timber to the West Indies and Europe. Some that came back carried enslaved people, others German and Irish families.",
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "philadelphia-descriptions",
+   "general-knowledge"
+  ],
+  "note": "Size is general knowledge for vessels of about 60 to 200 tons; many were smaller. Sails were of linen or hemp, for which the list of steps has only wool cloth. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "farm-cart-colonial",
+  "name": "Farm cart",
+  "shape": "cart",
+  "high": [
+   1.4,
+   2.2
+  ],
+  "wide": [
+   3,
+   5
+  ],
+  "life": [
+   6,
+   15
+  ],
+  "grows": 0,
+  "moves": 1.2,
+  "colours": [
+   "#7a6248",
+   "#5a4a3a",
+   "#3f4e60"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "wood"
+  ],
+  "look": "Two high spoked wheels and an open plank body, behind one or two horses. Larger wagons have four wheels and a white cloth cover.",
+  "say": "Farmers drove in to sell on Wednesdays and Saturdays, the market days. In wet weather the unpaved streets turned to deep mud.",
+  "sure": "modelled",
+  "sources": [
+   "philadelphia-descriptions",
+   "general-knowledge"
+  ],
+  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+ },
+ {
+  "id": "dryptosaurus",
+  "name": "Dryptosaurus",
+  "latin": "Dryptosaurus aquilunguis",
+  "shape": "two-legs",
+  "high": [
+   2,
+   2.8
+  ],
+  "wide": [
+   6,
+   8
+  ],
+  "life": [
+   10,
+   28
+  ],
+  "grows": 15,
+  "moves": 1.5,
+  "colours": [
+   "#5b4a3a",
+   "#8a7558",
+   "#2f2a26"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "any",
+  "doing": [
+   "walks",
+   "hunts",
+   "stands"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a long level body on two legs with the tail held out. Near by, long arms with great hooked claws, unlike the tiny arms of Tyrannosaurus.",
+  "say": "The big hunter of eastern North America, a cousin of Tyrannosaurus with longer arms and huge claws. Its bones were found in New Jersey in 1866.",
+  "sure": "modelled",
+  "sources": [
+   "brownstein-2019-nj",
+   "wiki-new-egypt",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. Known from one partial skeleton, so size and outline lean on relatives. Skin or feathers are not known. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "hadrosaur-new-jersey",
+  "name": "duck-billed dinosaur",
+  "latin": "Hadrosauridae",
+  "shape": "four-legs",
+  "high": [
+   2.3,
+   3.2
+  ],
+  "wide": [
+   6.5,
+   9
+  ],
+  "life": [
+   8,
+   20
+  ],
+  "grows": 9,
+  "moves": 1.2,
+  "colours": [
+   "#6d6a4c",
+   "#a29a72",
+   "#3e3b2e"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   12
+  ],
+  "awake": "day",
+  "doing": [
+   "grazes",
+   "walks",
+   "stands"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a deep body with a stiff tail and high hips. Near by, a broad flat beak, no crest, pebbled skin and mitten-like front feet.",
+  "say": "A plant eater as heavy as a small elephant, with hundreds of small teeth packed for grinding. Carcasses washed out to sea are why its bones lie in marine sand.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-new-egypt",
+   "brownstein-2019-nj",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. Called Hadrosaurus minor, a doubtful name. The outline is that of better known relatives. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "lambeosaur-new-jersey",
+  "name": "crested duck-billed dinosaur",
+  "latin": "Lambeosaurinae",
+  "shape": "four-legs",
+  "high": [
+   2.3,
+   3.2
+  ],
+  "wide": [
+   6.5,
+   9
+  ],
+  "life": [
+   8,
+   20
+  ],
+  "grows": 9,
+  "moves": 1.2,
+  "colours": [
+   "#6a5a45",
+   "#a78a5e",
+   "#8c4a36"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   6
+  ],
+  "awake": "day",
+  "doing": [
+   "grazes",
+   "walks"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "Like the plain duck-bill but with a hollow crest on the head and longer front legs. The form of the crest here is unknown: keep it low and rounded.",
+  "say": "One long forearm from New Jersey hints that crested duck-bills had reached the east. They may have walked over once the inland sea drew back.",
+  "sure": "guess",
+  "sources": [
+   "brownstein-2019-nj",
+   "wiki-new-egypt"
+  ],
+  "note": "The New Jersey bone is only called a possible lambeosaurine. Everything about the head is carried over from western relatives. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "nodosaur-appalachia",
+  "name": "armoured dinosaur",
+  "latin": "Nodosauridae",
+  "shape": "four-legs",
+  "high": [
+   1.2,
+   1.8
+  ],
+  "wide": [
+   4,
+   6
+  ],
+  "life": [
+   10,
+   30
+  ],
+  "grows": 10,
+  "moves": 0.8,
+  "colours": [
+   "#6e614e",
+   "#94866c",
+   "#413a30"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "day",
+  "doing": [
+   "grazes",
+   "stands"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a low wide barrel on short legs. Near by, rows of bony plates, spikes at the shoulder and no club on the tail.",
+  "say": "A low, wide plant eater under a coat of bone. Armoured dinosaurs of this kind lived in the east, though none is certain here so late.",
+  "sure": "guess",
+  "sources": [
+   "brownstein-2019-nj",
+   "known"
+  ],
+  "note": "Nodosaurids are named as part of the eastern fauna in general. No find of this age in New Jersey was confirmed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "ornithomimosaur-appalachia",
+  "name": "ostrich-like dinosaur",
+  "latin": "Ornithomimosauria",
+  "shape": "two-legs",
+  "high": [
+   1.7,
+   2.5
+  ],
+  "wide": [
+   3,
+   4.5
+  ],
+  "life": [
+   6,
+   18
+  ],
+  "grows": 6,
+  "moves": 1.6,
+  "colours": [
+   "#7a6650",
+   "#b39f80",
+   "#ddd2bd"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   8
+  ],
+  "awake": "day",
+  "doing": [
+   "runs",
+   "walks",
+   "stands"
+  ],
+  "made": [
+   "feather"
+  ],
+  "look": "From afar like an ostrich with a long tail. Near by, a small toothless beak, large eyes and long arms with straight claws.",
+  "say": "A fast runner with a toothless beak, built much like an ostrich with a tail. Foot bones of its kind were found in New Jersey.",
+  "sure": "modelled",
+  "sources": [
+   "brownstein-2019-nj",
+   "known"
+  ],
+  "note": "From the Mount Laurel Formation of New Jersey, some 4 to 6 million years earlier. Feathers are known in relatives. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "dromaeosaur-new-jersey",
+  "name": "sickle-clawed dinosaur",
+  "latin": "cf. Saurornitholestinae",
+  "shape": "two-legs",
+  "high": [
+   0.9,
+   1.3
+  ],
+  "wide": [
+   3,
+   4
+  ],
+  "life": [
+   6,
+   16
+  ],
+  "grows": 5,
+  "moves": 1.4,
+  "colours": [
+   "#4d4238",
+   "#8b7a63",
+   "#c8b898"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "dusk",
+  "doing": [
+   "hunts",
+   "walks",
+   "hides"
+  ],
+  "made": [
+   "feather"
+  ],
+  "look": "From afar a long low bird with a stiff tail. Near by, folded feathered arms, teeth, and one raised claw on each foot.",
+  "say": "A feathered hunter the length of a small car, with a raised claw on each foot. A single tooth from New Jersey is the proof.",
+  "sure": "modelled",
+  "sources": [
+   "brownstein-2019-nj",
+   "known"
+  ],
+  "note": "The Mount Laurel tooth is some 4 to 6 million years older than this setting. Plumage from relatives elsewhere. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "shorebird-late-cretaceous",
+  "name": "early shorebird",
+  "latin": "Telmatornis or a near relative",
+  "shape": "bird",
+  "high": [
+   0.15,
+   0.4
+  ],
+  "wide": [
+   0.3,
+   0.8
+  ],
+  "life": [
+   2,
+   10
+  ],
+  "grows": 0.7,
+  "moves": 8,
+  "colours": [
+   "#8a7d6c",
+   "#e2dbcd",
+   "#3c352e"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   3,
+   40
+  ],
+  "awake": "day",
+  "doing": [
+   "walks",
+   "flies"
+  ],
+  "made": [
+   "feather"
+  ],
+  "look": "From afar small pale birds working along the edge of the water. Near by, long thin legs and a plain narrow bill.",
+  "say": "Birds much like today's waders already picked over these beaches. A few broken bones of them come from the green sands of New Jersey.",
+  "sure": "guess",
+  "sources": [
+   "known"
+  ],
+  "note": "Bird bones from the New Jersey greensand are old finds. Whether they are Cretaceous or just after, and what they are related to, is disputed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "borealosuchus-appalachia",
+  "name": "river crocodile",
+  "latin": "Borealosuchus threensis",
+  "shape": "crocodile",
+  "high": [
+   0.3,
+   0.5
+  ],
+  "wide": [
+   2,
+   4
+  ],
+  "life": [
+   20,
+   50
+  ],
+  "grows": 10,
+  "moves": 0.5,
+  "colours": [
+   "#4b4a38",
+   "#7d7655",
+   "#2c2b22"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   4
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hides",
+   "stands"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a log at the bank. Near by, a broad snout of middle length and rows of keeled plates down the back.",
+  "say": "A crocodile of rivers and pools, a little smaller than an American alligator. Its kin lived through the impact.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The genus is known on both sides of the extinction in the west. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "thoracosaurus",
+  "name": "slender-snouted crocodile",
+  "latin": "Thoracosaurus neocesariensis",
+  "shape": "crocodile",
+  "high": [
+   0.4,
+   0.6
+  ],
+  "wide": [
+   4,
+   7
+  ],
+  "life": [
+   20,
+   60
+  ],
+  "grows": 15,
+  "moves": 0.8,
+  "colours": [
+   "#5d6250",
+   "#98987a",
+   "#33372e"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts",
+   "stands"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a long low back in the water. Near by, a very narrow snout like a gharial, full of even teeth.",
+  "say": "A long, narrow-jawed fish catcher that swam in the sea as well as in river mouths. It was named from New Jersey.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "New Jersey fossils lie close to the boundary, and some may be from just after it. No source for it was opened. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "hyposaurus",
+  "name": "sea crocodile",
+  "latin": "Hyposaurus rogersii",
+  "shape": "crocodile",
+  "high": [
+   0.3,
+   0.45
+  ],
+  "wide": [
+   2.5,
+   3.5
+  ],
+  "life": [
+   15,
+   40
+  ],
+  "grows": 10,
+  "moves": 0.8,
+  "colours": [
+   "#55605c",
+   "#a3a58c",
+   "#2f3735"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a slim swimmer with a deep tail. Near by, a long tube of a snout and small smooth armour.",
+  "say": "A distant cousin of crocodiles that hunted fish along the coast. Its family is one of the few reptile lines of the sea to outlive the impact.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-new-egypt",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. Survival of the family is general knowledge. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "softshell-turtle-cretaceous",
+  "name": "soft-shelled turtle",
+  "latin": "Apalone or a near relative",
+  "shape": "turtle",
+  "high": [
+   0.1,
+   0.18
+  ],
+  "wide": [
+   0.3,
+   0.6
+  ],
+  "life": [
+   15,
+   40
+  ],
+  "grows": 8,
+  "moves": 0.3,
+  "colours": [
+   "#6b6a4a",
+   "#94906a",
+   "#d8d0ae"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   6
+  ],
+  "awake": "day",
+  "doing": [
+   "swims",
+   "stands",
+   "hides"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a flat disc on a sandbar. Near by, a leathery shell with no plates and a nose like a snorkel.",
+  "say": "Flat, leathery turtles sunned themselves on river bars then as they do now. They came through the extinction almost unchanged.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "taphrosphys",
+  "name": "side-necked turtle",
+  "latin": "Taphrosphys sulcatus",
+  "shape": "turtle",
+  "high": [
+   0.2,
+   0.35
+  ],
+  "wide": [
+   0.5,
+   0.9
+  ],
+  "life": [
+   15,
+   40
+  ],
+  "grows": 8,
+  "moves": 0.2,
+  "colours": [
+   "#4e5140",
+   "#83805f",
+   "#b7ac84"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   3
+  ],
+  "awake": "day",
+  "doing": [
+   "swims",
+   "stands"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From afar a low dark dome in still water. Near by, a wrinkled, pitted shell, and a head folded sideways under its rim.",
+  "say": "This turtle tucked its head in sideways instead of pulling it straight back. Its kin now live only in the south of the world.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-new-egypt",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. The size is a general figure for the genus. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "multituberculate-appalachia",
+  "name": "rodent-like early mammal",
+  "latin": "cf. Cimolodon",
+  "shape": "four-legs",
+  "high": [
+   0.06,
+   0.12
+  ],
+  "wide": [
+   0.15,
+   0.35
+  ],
+  "life": [
+   1,
+   4
+  ],
+  "grows": 0.5,
+  "moves": 0.7,
+  "colours": [
+   "#6b5644",
+   "#9b8468",
+   "#d2c3a6"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   3
+  ],
+  "awake": "night",
+  "doing": [
+   "hides",
+   "walks"
+  ],
+  "made": [
+   "fur"
+  ],
+  "look": "Seen only near by: like a squirrel or a rat, with one long blade of a tooth on each side of the lower jaw.",
+  "say": "It looked like a squirrel but was no relation. Its many-knobbed teeth made its line one of the longest-lived among mammals.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The coat is guessed from living mammals. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "stagodontid-appalachia",
+  "name": "strong-jawed early mammal",
+  "latin": "Stagodontidae",
+  "shape": "four-legs",
+  "high": [
+   0.12,
+   0.22
+  ],
+  "wide": [
+   0.4,
+   0.8
+  ],
+  "life": [
+   2,
+   5
+  ],
+  "grows": 1,
+  "moves": 0.6,
+  "colours": [
+   "#4f4035",
+   "#7c6652",
+   "#bda98c"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   1
+  ],
+  "awake": "night",
+  "doing": [
+   "hunts",
+   "hides"
+  ],
+  "made": [
+   "fur"
+  ],
+  "look": "Seen only near by: the size of a small otter or badger, with a heavy head, small ears and short legs.",
+  "say": "A distant relative of opossums with teeth that could crack shells and bone. At the size of a cat it was a large mammal for its day.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. Build is from western Didelphodon. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "frog-appalachia",
+  "name": "frog",
+  "latin": "Hylidae or like them",
+  "shape": "frog",
+  "high": [
+   0.02,
+   0.05
+  ],
+  "wide": [
+   0.03,
+   0.08
+  ],
+  "life": [
+   2,
+   7
+  ],
+  "grows": 2,
+  "moves": 0.2,
+  "colours": [
+   "#5f7a3c",
+   "#93a85f",
+   "#d9d6ac"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   30
+  ],
+  "awake": "night",
+  "doing": [
+   "hides",
+   "stands"
+  ],
+  "made": [
+   "skin-frog"
+  ],
+  "look": "Seen only near by: a small smooth frog with long hind legs, green or brown on wet leaves.",
+  "say": "Frogs called from these swamps at night, as they do now. Bones of several kinds were sieved from New Jersey clay.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. Whether they are true tree frogs is doubted. Density guessed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "lizard-appalachia",
+  "name": "ground lizard",
+  "latin": "Prototeius stageri",
+  "shape": "four-legs",
+  "high": [
+   0.03,
+   0.06
+  ],
+  "wide": [
+   0.2,
+   0.5
+  ],
+  "life": [
+   2,
+   6
+  ],
+  "grows": 1.5,
+  "moves": 0.5,
+  "colours": [
+   "#6f6446",
+   "#a4966a",
+   "#3a3527"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   1
+  ],
+  "awake": "day",
+  "doing": [
+   "runs",
+   "hides"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "Seen only near by: a slim long-tailed lizard with a pointed head, like a whiptail.",
+  "say": "A quick lizard named from New Jersey. Its wider group was hit hard in North America at the end of the Cretaceous.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. Its place among lizards is disputed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "gar-appalachia",
+  "name": "gar",
+  "latin": "Atractosteus occidentalis",
+  "shape": "fish",
+  "high": [
+   0.12,
+   0.25
+  ],
+  "wide": [
+   0.8,
+   1.8
+  ],
+  "life": [
+   10,
+   30
+  ],
+  "grows": 6,
+  "moves": 0.5,
+  "colours": [
+   "#5e6446",
+   "#9c9a70",
+   "#dcd6b8"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   5
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts"
+  ],
+  "made": [
+   "scale-fish"
+  ],
+  "look": "From above a still dark rod near the surface. Near by, a long toothed snout and shining scales set like tiles.",
+  "say": "Gars wear hard, enamelled scales that fit like tiles. Their shape has hardly changed since the time of the dinosaurs.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "dragonfly-cretaceous",
+  "name": "dragonfly",
+  "latin": "Odonata",
+  "shape": "insect",
+  "high": [
+   0.01,
+   0.03
+  ],
+  "wide": [
+   0.06,
+   0.12
+  ],
+  "life": [
+   1,
+   3
+  ],
+  "grows": 2,
+  "moves": 5,
+  "colours": [
+   "#3f6b6a",
+   "#274240",
+   "#b9c7bd"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   10
+  ],
+  "awake": "day",
+  "doing": [
+   "flies",
+   "hunts"
+  ],
+  "made": [
+   "shell-insect"
+  ],
+  "look": "A glint over water. Near by, four clear wings held flat and a long thin body.",
+  "say": "Dragonflies were already very old when this forest grew. They hunted over the same kind of still water that they like today.",
+  "sure": "guess",
+  "sources": [
+   "known"
+  ],
+  "note": "No fossil of this place and age was looked up. The order was worldwide. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "beetle-cretaceous",
+  "name": "leaf-litter beetle",
+  "latin": "Coleoptera",
+  "shape": "insect",
+  "high": [
+   0.003,
+   0.015
+  ],
+  "wide": [
+   0.005,
+   0.03
+  ],
+  "life": [
+   0.3,
+   2
+  ],
+  "grows": 0.5,
+  "moves": 0.05,
+  "colours": [
+   "#2f2620",
+   "#5a4028",
+   "#7b6a3d"
+  ],
+  "coloursSure": "guess",
+  "awake": "any",
+  "doing": [
+   "walks",
+   "hides"
+  ],
+  "made": [
+   "shell-insect"
+  ],
+  "look": "Seen only near by: a dark shining oval with a line down the back where the wing cases meet.",
+  "say": "Beetles were as common under dead leaves as they are now. After the impact, eaters of dead wood still had plenty to live on.",
+  "sure": "guess",
+  "sources": [
+   "known"
+  ],
+  "note": "No fossil of this place and age was looked up. The number is a low guess for the larger ones. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "bald-cypress-cretaceous",
+  "name": "bald-cypress relative",
+  "latin": "Taxodium-like Cupressaceae",
+  "shape": "conifer",
+  "high": [
+   20,
+   35
+  ],
+  "wide": [
+   6,
+   12
+  ],
+  "life": [
+   200,
+   800
+  ],
+  "grows": 100,
+  "colours": [
+   "#5c7442",
+   "#8a7053",
+   "#a3b071"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "needle-leaf",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar tall straight poles in dark water with thin feathery crowns. Near by, a flared foot and stringy red-brown bark.",
+  "say": "Conifers with flared feet stood in the wet ground behind the coast. Their living relatives fill the swamps of the American South.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "This group is common in wetlands of the time across North America. No local count was found. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "dawn-redwood-cretaceous",
+  "name": "dawn redwood",
+  "latin": "Metasequoia",
+  "shape": "conifer",
+  "high": [
+   20,
+   40
+  ],
+  "wide": [
+   6,
+   10
+  ],
+  "life": [
+   100,
+   400
+  ],
+  "grows": 60,
+  "colours": [
+   "#6a8a48",
+   "#8d5f42",
+   "#b0bf7c"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "needle-leaf",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar a neat narrow cone. Near by, soft flat needles in opposite pairs and a fluted red trunk.",
+  "say": "This tree was known only as a fossil until living ones were found in China in the 1940s. Its remains lie in New Jersey clay.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The line certainly lived on to today. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "araucaria-cretaceous",
+  "name": "araucaria",
+  "latin": "Araucariaceae",
+  "shape": "conifer",
+  "high": [
+   20,
+   40
+  ],
+  "wide": [
+   7,
+   14
+  ],
+  "life": [
+   150,
+   600
+  ],
+  "grows": 80,
+  "colours": [
+   "#3d5a38",
+   "#5d5648",
+   "#7d9160"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "needle-leaf",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar a dark crown of level tiers standing over the rest. Near by, stiff overlapping leaves like scales.",
+  "say": "Relatives of the monkey puzzle rose above the other trees. The family now grows wild only in the south of the world.",
+  "sure": "guess",
+  "sources": [
+   "known"
+  ],
+  "note": "The family was widespread earlier in the Cretaceous on this coast. Whether it was still here at the very end is not established. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "plane-tree-cretaceous",
+  "name": "plane tree relative",
+  "latin": "Platanaceae",
+  "shape": "broadleaf",
+  "high": [
+   15,
+   28
+  ],
+  "wide": [
+   8,
+   16
+  ],
+  "life": [
+   100,
+   300
+  ],
+  "grows": 50,
+  "colours": [
+   "#6f8b45",
+   "#b9b19a",
+   "#8f8468"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar broad pale crowns along the water. Near by, large lobed leaves and bark that peels in patches.",
+  "say": "Plane trees were among the first flowering trees to grow large, often beside rivers. Those in city streets are their cousins.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "Platanoid leaves are common in Late Cretaceous floras of North America. Carried over to this place. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "laurel-cretaceous",
+  "name": "laurel relative",
+  "latin": "Lauraceae",
+  "shape": "broadleaf",
+  "high": [
+   8,
+   20
+  ],
+  "wide": [
+   5,
+   10
+  ],
+  "life": [
+   60,
+   200
+  ],
+  "grows": 40,
+  "colours": [
+   "#3f6137",
+   "#64804a",
+   "#6a5c4a"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar an even dark green mass. Near by, smooth pointed leathery leaves with long side veins.",
+  "say": "Evergreen trees of the laurel family like warmth and hate hard frost. Crushed leaves of living ones smell of spice.",
+  "sure": "modelled",
+  "sources": [
+   "known",
+   "fna-history"
+  ],
+  "note": "The source speaks of evergreen warm woodland in the southeast but does not name this family. The choice is from general knowledge. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "tulip-tree-cretaceous",
+  "name": "tulip tree relative",
+  "latin": "Liriodendron or a near relative",
+  "shape": "broadleaf",
+  "high": [
+   15,
+   30
+  ],
+  "wide": [
+   7,
+   14
+  ],
+  "life": [
+   100,
+   300
+  ],
+  "grows": 60,
+  "colours": [
+   "#6b8c48",
+   "#97a765",
+   "#7a7060"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar a straight trunk with a high crown. Near by, leaves cut off square or notched at the tip.",
+  "say": "Leaves with the odd square tip of the tulip tree lie in New Jersey clay. The living tree still grows wild around Philadelphia.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "walnut-kin-cretaceous",
+  "name": "early walnut relative",
+  "latin": "Normapolles group",
+  "shape": "broadleaf",
+  "high": [
+   6,
+   18
+  ],
+  "wide": [
+   4,
+   10
+  ],
+  "life": [
+   40,
+   120
+  ],
+  "grows": 30,
+  "colours": [
+   "#59763b",
+   "#82965a",
+   "#75695a"
+  ],
+  "coloursSure": "guess",
+  "made": [
+   "leaf-broad",
+   "bark",
+   "wood"
+  ],
+  "look": "From afar small to middling light green crowns. Near by, narrow toothed leaves and tiny hanging flowers.",
+  "say": "We know these trees by their three-cornered pollen, which marks the east of North America and Europe. They were near kin of walnuts.",
+  "sure": "modelled",
+  "sources": [
+   "fna-history",
+   "christopher-carolina"
+  ],
+  "note": "Pollen gives the group, not the tree. Height, crown and leaf are guessed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "palm-cretaceous",
+  "name": "fan palm",
+  "latin": "Arecaceae",
+  "shape": "palm",
+  "high": [
+   4,
+   15
+  ],
+  "wide": [
+   2.5,
+   5
+  ],
+  "life": [
+   40,
+   120
+  ],
+  "grows": 30,
+  "colours": [
+   "#63803f",
+   "#93925e",
+   "#7d6c55"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "leaf-broad",
+   "wood"
+  ],
+  "look": "From afar a round tuft on a bare pole. Near by, stiff fans split into rays and a skirt of dead leaves.",
+  "say": "Palms say that winters here were mild. Today wild ones stop about 650 kilometres farther south on this coast.",
+  "sure": "modelled",
+  "sources": [
+   "fna-history",
+   "known"
+  ],
+  "note": "Palms are common in warm North American floras of the time. That they reached this latitude in the east is inferred from the heat. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "tree-fern-cretaceous",
+  "name": "tree fern",
+  "latin": "Cyatheales",
+  "shape": "tree-fern",
+  "high": [
+   2,
+   7
+  ],
+  "wide": [
+   2,
+   4.5
+  ],
+  "life": [
+   30,
+   100
+  ],
+  "grows": 25,
+  "colours": [
+   "#5b7f3b",
+   "#86a157",
+   "#4a3a2c"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "fern-leaf"
+  ],
+  "look": "From afar a green umbrella under the taller trees. Near by, a shaggy dark stem and coiled young fronds.",
+  "say": "A fern can make a trunk out of roots and old leaf bases, without true wood. It needs damp air and little frost.",
+  "sure": "guess",
+  "sources": [
+   "known"
+  ],
+  "note": "Spores of this kind of fern are widespread in the Late Cretaceous. No trunk from here was found in the search. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "ground-fern-cretaceous",
+  "name": "forest floor fern",
+  "latin": "Osmundaceae and others",
+  "shape": "fern",
+  "high": [
+   0.4,
+   1.2
+  ],
+  "wide": [
+   0.5,
+   1.5
+  ],
+  "life": [
+   5,
+   40
+  ],
+  "grows": 3,
+  "colours": [
+   "#5f8a3e",
+   "#8fae5c",
+   "#7a5b37"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "fern-leaf"
+  ],
+  "look": "From afar a soft green floor between the trunks. Near by, upright crowns of divided fronds.",
+  "say": "There was no lawn or meadow here. Ferns and low herbs did the work that grasses do today.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "Grasses had appeared somewhere in the world, but there is no sign of grassland. Numbers are guessed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "pioneer-fern-kpg",
+  "name": "ground-covering fern",
+  "latin": "aff. Stenochlaena",
+  "shape": "fern",
+  "high": [
+   0.3,
+   1
+  ],
+  "wide": [
+   0.4,
+   1.5
+  ],
+  "life": [
+   5,
+   40
+  ],
+  "grows": 2,
+  "colours": [
+   "#6c9440",
+   "#a0b765",
+   "#87613c"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "fern-leaf"
+  ],
+  "look": "From afar one unbroken low green sheet. Near by, long creeping stems with simple feathered fronds, the young ones reddish.",
+  "say": "Ferns grow from dust-fine spores and creep over burnt ground. In western North America they were first back after the impact.",
+  "sure": "modelled",
+  "sources": [
+   "milligan-2019",
+   "known"
+  ],
+  "note": "Leaves of this fern lie just above the boundary in the west. For the Atlantic coast it is carried over. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "horsetail-cretaceous",
+  "name": "horsetail",
+  "latin": "Equisetum",
+  "shape": "reed",
+  "high": [
+   0.4,
+   1.5
+  ],
+  "wide": [
+   0.03,
+   0.2
+  ],
+  "life": [
+   2,
+   15
+  ],
+  "grows": 1,
+  "colours": [
+   "#66854a",
+   "#94a56b",
+   "#3a3a2c"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "fern-leaf"
+  ],
+  "look": "From afar a stiff green haze at the edge of the water. Near by, jointed hollow stems with dark rings.",
+  "say": "Horsetails fill their stems with silica, the stuff of sand. They lined the water where reeds and sedges stand now.",
+  "sure": "guess",
+  "sources": [
+   "known"
+  ],
+  "note": "The genus is old and widespread. No local find was looked up. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "gunnera-cretaceous",
+  "name": "giant-leaved herb",
+  "latin": "Gunnera",
+  "shape": "herb",
+  "high": [
+   0.5,
+   2
+  ],
+  "wide": [
+   1,
+   3
+  ],
+  "life": [
+   10,
+   40
+  ],
+  "grows": 5,
+  "colours": [
+   "#4f7538",
+   "#7e9854",
+   "#8a5a44"
+  ],
+  "coloursSure": "modelled",
+  "made": [
+   "leaf-broad"
+  ],
+  "look": "From afar a clump of huge round leaves by a stream. Near by, rough, puckered blades on prickly stalks.",
+  "say": "Pollen like that of Gunnera is known from this coast. Today the plants grow wild mainly in the wet south of the world.",
+  "sure": "modelled",
+  "sources": [
+   "christopher-carolina",
+   "known"
+  ],
+  "note": "From pollen in South Carolina called Tricolpites microreticulatus, moved to Gunnera by a later author. The size is from living ones. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "mosasaurus-hoffmanni",
+  "name": "Mosasaurus",
+  "latin": "Mosasaurus hoffmanni",
+  "shape": "paddles",
+  "high": [
+   0.9,
+   1.5
+  ],
+  "wide": [
+   8,
+   13
+  ],
+  "life": [
+   20,
+   50
+  ],
+  "grows": 15,
+  "moves": 1.5,
+  "colours": [
+   "#39464c",
+   "#69787a",
+   "#cfd0c2"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From above a dark back as long as a bus. Near by, four paddles instead of legs, a tail fin like a shark's and no neck to speak of.",
+  "say": "A lizard as long as a bus, gone to sea, with paddles and a tail fin. It breathed air and had to come up for it.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-new-egypt",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. Dark back and pale belly are inferred from pigment in relatives. Drawn from the crocodile shape, but it needs paddles. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "euclastes",
+  "name": "sea turtle",
+  "latin": "Euclastes wielandi",
+  "shape": "turtle",
+  "high": [
+   0.25,
+   0.4
+  ],
+  "wide": [
+   0.7,
+   1.1
+  ],
+  "life": [
+   25,
+   60
+  ],
+  "grows": 20,
+  "moves": 0.6,
+  "colours": [
+   "#55603f",
+   "#8c8a63",
+   "#d5cda6"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   2
+  ],
+  "awake": "day",
+  "doing": [
+   "swims"
+  ],
+  "made": [
+   "scale-reptile"
+  ],
+  "look": "From above a broad heart-shaped shell with long front flippers. Near by, a wide head with flat crushing jaws.",
+  "say": "A sea turtle with flat jaws for crushing shellfish. It is found on both sides of the extinction.",
+  "sure": "modelled",
+  "sources": [
+   "edelman-2021",
+   "wiki-new-egypt",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "crow-shark",
+  "name": "crow shark",
+  "latin": "Squalicorax pristodontus",
+  "shape": "fish",
+  "high": [
+   0.4,
+   0.8
+  ],
+  "wide": [
+   2.5,
+   4.5
+  ],
+  "life": [
+   12,
+   30
+  ],
+  "grows": 8,
+  "moves": 1.2,
+  "colours": [
+   "#5c666b",
+   "#8d979a",
+   "#dcdcd2"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   3
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts"
+  ],
+  "made": [
+   "scale-fish"
+  ],
+  "look": "From above a grey spindle with wide side fins. Near by, a blunt snout and broad, saw-edged teeth.",
+  "say": "It ate the living and the dead. Its bite marks are found on bones of dinosaurs and mosasaurs, and it vanished at the end of the Cretaceous.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-new-egypt",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. The body is known from relatives in Kansas. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "sand-tiger-shark-cretaceous",
+  "name": "sand tiger shark",
+  "latin": "Odontaspididae",
+  "shape": "fish",
+  "high": [
+   0.3,
+   0.6
+  ],
+  "wide": [
+   1.5,
+   3
+  ],
+  "life": [
+   15,
+   35
+  ],
+  "grows": 10,
+  "moves": 0.9,
+  "colours": [
+   "#75705c",
+   "#a19b82",
+   "#dedac8"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   6
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts"
+  ],
+  "made": [
+   "scale-fish"
+  ],
+  "look": "From above a slow brown-grey shark near the bottom. Near by, a mouth full of thin, curved, showing teeth.",
+  "say": "Its thin teeth were for holding slippery fish. They are still among the most common finds in New Jersey streams.",
+  "sure": "modelled",
+  "sources": [
+   "edelman-2021",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. Known almost only from teeth, so the body is that of living kin. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "sabre-fish-enchodus",
+  "name": "Enchodus, a fanged fish",
+  "latin": "Enchodus",
+  "shape": "fish",
+  "high": [
+   0.12,
+   0.3
+  ],
+  "wide": [
+   0.5,
+   1.2
+  ],
+  "life": [
+   4,
+   12
+  ],
+  "grows": 3,
+  "moves": 1.2,
+  "colours": [
+   "#5b7380",
+   "#a8b5b5",
+   "#e3e3d8"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   5,
+   60
+  ],
+  "awake": "any",
+  "doing": [
+   "swims",
+   "hunts"
+  ],
+  "made": [
+   "scale-fish"
+  ],
+  "look": "From above a silver flicker in a shoal. Near by, two long fangs at the front of the mouth.",
+  "say": "A slim fish with fangs like a small sabre-tooth. Larger hunters ate it in great numbers.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-ellisdale",
+   "known"
+  ],
+  "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The genus is known worldwide to the end of the Cretaceous. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "sphenodiscus",
+  "name": "Sphenodiscus, an ammonite",
+  "latin": "Sphenodiscus lobatus",
+  "shape": "coiled-shell",
+  "high": [
+   0.1,
+   0.3
+  ],
+  "wide": [
+   0.12,
+   0.35
+  ],
+  "life": [
+   2,
+   6
+  ],
+  "grows": 3,
+  "moves": 0.3,
+  "colours": [
+   "#c9b791",
+   "#8f7450",
+   "#e6dcc6"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   10
+  ],
+  "awake": "any",
+  "doing": [
+   "swims"
+  ],
+  "made": [
+   "shell-sea"
+  ],
+  "look": "A thin disc with a knife edge, coiled so tight that the middle nearly closes. Eyes and short arms at the opening. Not fish-shaped: draw a coil.",
+  "say": "A relative of squid in a coiled shell, thin as a discus. Ammonites had lived for over 300 million years and were gone soon after the impact.",
+  "sure": "modelled",
+  "sources": [
+   "edelman-2021",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. Shell form is measured. Colours and soft parts are guesses. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "pycnodonte-oyster",
+  "name": "oyster",
+  "latin": "Pycnodonte dissimilaris",
+  "shape": "shell",
+  "high": [
+   0.03,
+   0.07
+  ],
+  "wide": [
+   0.05,
+   0.12
+  ],
+  "life": [
+   5,
+   20
+  ],
+  "grows": 4,
+  "colours": [
+   "#a9a596",
+   "#7f7a6c",
+   "#d3cdbd"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   5,
+   200
+  ],
+  "doing": [
+   "stands"
+  ],
+  "made": [
+   "shell-sea"
+  ],
+  "look": "A grey curved cup lying in green-black sand, with a flat lid, in patches. Not a plant: draw a low heaped shell that does not move.",
+  "say": "The most common shell on this sea floor. Oysters lay in beds on dark green sand and filtered their food from the water.",
+  "sure": "modelled",
+  "sources": [
+   "edelman-2021",
+   "known"
+  ],
+  "note": "Found in New Jersey rocks of the right age. The most common animal in a careful one square metre dig. The shape list has none for shellfish. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ },
+ {
+  "id": "hoploparia-lobster",
+  "name": "burrowing lobster",
+  "latin": "Hoploparia",
+  "shape": "lobster",
+  "high": [
+   0.03,
+   0.06
+  ],
+  "wide": [
+   0.1,
+   0.25
+  ],
+  "life": [
+   5,
+   25
+  ],
+  "grows": 6,
+  "moves": 0.1,
+  "colours": [
+   "#7c4b36",
+   "#a87556",
+   "#3f2f28"
+  ],
+  "coloursSure": "guess",
+  "together": [
+   1,
+   3
+  ],
+  "awake": "night",
+  "doing": [
+   "hides",
+   "walks"
+  ],
+  "made": [
+   "shell-insect"
+  ],
+  "look": "Seen only near by: a small lobster at the mouth of a hole in the sand, with claws of nearly equal size.",
+  "say": "Branching tunnels in the old sea floor were probably dug by lobsters like this. The tunnels are far more common than their makers.",
+  "sure": "modelled",
+  "sources": [
+   "edelman-2021",
+   "known"
+  ],
+  "note": "The burrows are found; the source presumes this animal as the digger. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+ }
+]

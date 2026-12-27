@@ -1,0 +1,3180 @@
+{
+ "settings": [
+  {
+   "id": "appalachia-coast-late-cretaceous",
+   "name": "The coast of Appalachia, at Philadelphia",
+   "where": {
+    "at": [
+     -75.15,
+     39.95
+    ],
+    "within": 25000
+   },
+   "from": -68000000,
+   "to": -66050000,
+   "best": -66100000,
+   "climate": {
+    "heat": [
+     12.5,
+     13.5,
+     16.3,
+     20,
+     23.8,
+     26.5,
+     27.5,
+     26.5,
+     23.8,
+     20,
+     16.3,
+     13.5
+    ],
+    "rain": [
+     100,
+     95,
+     105,
+     100,
+     105,
+     115,
+     130,
+     130,
+     115,
+     100,
+     100,
+     105
+    ],
+    "co2": 624,
+    "day": 23.5,
+    "sure": "modelled",
+    "sources": [
+     "ohora-2022",
+     "fna-history",
+     "milligan-2019",
+     "agu-day-2020",
+     "known"
+    ],
+    "note": "Yearly mean set at 20 degrees: shells and models give about 20 to 21 at 40 degrees north, while plants of the southeast suggest over 20 and perhaps over 25. Months are a cosine about that mean with 15 degrees between coldest and warmest, a guess for a mild coast; growth rings are weak, so the range may have been less. No rain figure for this coast was found: 1,300 mm, a little wetter in summer, is a guess. Carbon dioxide is 624 parts in a million from Ginkgo leaves (454 to 882); others say about 1,000. The day comes from 372 days in a year."
+   },
+   "sea": 70,
+   "lay": {
+    "at": [
+     -50,
+     40
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "Latitude about 40 north, worked out from a remembered magnetic pole for North America near 75 north, 160 west; good to about 4 degrees. The longitude is a rough guess from the narrower Atlantic, good to about 8 degrees."
+   },
+   "relief": {
+    "height": [
+     2,
+     25
+    ],
+    "over": 5000,
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "A flat coastal plain against the worn-down hard rock of the Piedmont. No measurement."
+   },
+   "patches": [
+    {
+     "cover": "river",
+     "rank": 1,
+     "share": 0.04,
+     "across": [
+      50,
+      600
+     ],
+     "lies": "low",
+     "ground": "water",
+     "holds": [
+      {
+       "kind": "gar-appalachia",
+       "many": [
+        200,
+        2000
+       ]
+      },
+      {
+       "kind": "softshell-turtle-cretaceous",
+       "many": [
+        30,
+        200
+       ]
+      },
+      {
+       "kind": "borealosuchus-appalachia",
+       "many": [
+        3,
+        15
+       ]
+      },
+      {
+       "kind": "thoracosaurus",
+       "many": [
+        0.3,
+        3
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "wiki-ellisdale",
+      "known"
+     ],
+     "note": "Rivers must have crossed the plain, for they brought clay and sand to the shelf. None is traced here."
+    },
+    {
+     "cover": "sea",
+     "rank": 2,
+     "share": 0.22,
+     "across": [
+      3000,
+      20000
+     ],
+     "lies": "low",
+     "ground": "sea-water",
+     "holds": [
+      {
+       "kind": "sand-tiger-shark-cretaceous",
+       "many": [
+        5,
+        50
+       ]
+      },
+      {
+       "kind": "sabre-fish-enchodus",
+       "many": [
+        200,
+        3000
+       ]
+      },
+      {
+       "kind": "euclastes",
+       "many": [
+        0.3,
+        3
+       ]
+      },
+      {
+       "kind": "thoracosaurus",
+       "many": [
+        0.2,
+        2
+       ]
+      },
+      {
+       "kind": "hyposaurus",
+       "many": [
+        0.2,
+        2
+       ]
+      },
+      {
+       "kind": "mosasaurus-hoffmanni",
+       "many": [
+        0.01,
+        0.1
+       ]
+      },
+      {
+       "kind": "pycnodonte-oyster",
+       "many": [
+        50000,
+        2000000
+       ]
+      },
+      {
+       "kind": "sphenodiscus",
+       "many": [
+        50,
+        1000
+       ]
+      },
+      {
+       "kind": "hoploparia-lobster",
+       "many": [
+        1000,
+        20000
+       ]
+      }
+     ],
+     "sure": "modelled",
+     "sources": [
+      "rutgers-navesink",
+      "edelman-2021",
+      "known"
+     ],
+     "note": "Lies on the southeast side. Kinds are found in the beds next to it; numbers are guessed."
+    },
+    {
+     "cover": "beach",
+     "rank": 3,
+     "share": 0.02,
+     "across": [
+      30,
+      200
+     ],
+     "lies": "water",
+     "ground": "sand",
+     "holds": [
+      {
+       "kind": "shorebird-late-cretaceous",
+       "many": [
+        100,
+        1000
+       ]
+      },
+      {
+       "kind": "thoracosaurus",
+       "many": [
+        0.5,
+        5
+       ]
+      },
+      {
+       "kind": "ornithomimosaur-appalachia",
+       "many": [
+        0.1,
+        1
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "known"
+     ],
+     "note": "No beach of the time survives here."
+    },
+    {
+     "cover": "marsh",
+     "rank": 4,
+     "share": 0.1,
+     "across": [
+      100,
+      2000
+     ],
+     "lies": "water",
+     "ground": "mud",
+     "holds": [
+      {
+       "kind": "horsetail-cretaceous",
+       "many": [
+        1000000,
+        8000000
+       ]
+      },
+      {
+       "kind": "pioneer-fern-kpg",
+       "many": [
+        50000,
+        300000
+       ]
+      },
+      {
+       "kind": "gunnera-cretaceous",
+       "many": [
+        200,
+        3000
+       ]
+      },
+      {
+       "kind": "hadrosaur-new-jersey",
+       "many": [
+        0.3,
+        2.5
+       ]
+      },
+      {
+       "kind": "shorebird-late-cretaceous",
+       "many": [
+        20,
+        200
+       ]
+      },
+      {
+       "kind": "borealosuchus-appalachia",
+       "many": [
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "taphrosphys",
+       "many": [
+        10,
+        60
+       ]
+      },
+      {
+       "kind": "frog-appalachia",
+       "many": [
+        3000,
+        30000
+       ]
+      },
+      {
+       "kind": "dragonfly-cretaceous",
+       "many": [
+        1000,
+        10000
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "known"
+     ],
+     "note": "There were no salt-marsh grasses. What held the tidal edge is not known; horsetails and ferns are a filling."
+    },
+    {
+     "cover": "swamp",
+     "rank": 5,
+     "share": 0.17,
+     "across": [
+      300,
+      4000
+     ],
+     "lies": "low",
+     "ground": "mud",
+     "holds": [
+      {
+       "kind": "bald-cypress-cretaceous",
+       "many": [
+        15000,
+        35000
+       ]
+      },
+      {
+       "kind": "dawn-redwood-cretaceous",
+       "many": [
+        2000,
+        6000
+       ]
+      },
+      {
+       "kind": "plane-tree-cretaceous",
+       "many": [
+        500,
+        2000
+       ]
+      },
+      {
+       "kind": "palm-cretaceous",
+       "many": [
+        1000,
+        4000
+       ]
+      },
+      {
+       "kind": "tree-fern-cretaceous",
+       "many": [
+        1000,
+        4000
+       ]
+      },
+      {
+       "kind": "ground-fern-cretaceous",
+       "many": [
+        100000,
+        500000
+       ]
+      },
+      {
+       "kind": "gunnera-cretaceous",
+       "many": [
+        500,
+        5000
+       ]
+      },
+      {
+       "kind": "borealosuchus-appalachia",
+       "many": [
+        2,
+        10
+       ]
+      },
+      {
+       "kind": "softshell-turtle-cretaceous",
+       "many": [
+        20,
+        150
+       ]
+      },
+      {
+       "kind": "taphrosphys",
+       "many": [
+        5,
+        50
+       ]
+      },
+      {
+       "kind": "frog-appalachia",
+       "many": [
+        5000,
+        50000
+       ]
+      },
+      {
+       "kind": "dragonfly-cretaceous",
+       "many": [
+        1000,
+        10000
+       ]
+      },
+      {
+       "kind": "hadrosaur-new-jersey",
+       "many": [
+        0.2,
+        2
+       ]
+      },
+      {
+       "kind": "dryptosaurus",
+       "many": [
+        0.01,
+        0.06
+       ]
+      },
+      {
+       "kind": "stagodontid-appalachia",
+       "many": [
+        5,
+        30
+       ]
+      }
+     ],
+     "sure": "modelled",
+     "sources": [
+      "wiki-ellisdale",
+      "known"
+     ],
+     "note": "Coastal wetland is known from Ellisdale, some 9 million years earlier. Its share and the numbers are guessed."
+    },
+    {
+     "cover": "forest",
+     "rank": 6,
+     "share": 0.45,
+     "across": [
+      1000,
+      8000
+     ],
+     "lies": "high",
+     "ground": "soil",
+     "holds": [
+      {
+       "kind": "laurel-cretaceous",
+       "many": [
+        5000,
+        12000
+       ]
+      },
+      {
+       "kind": "walnut-kin-cretaceous",
+       "many": [
+        4500,
+        10000
+       ]
+      },
+      {
+       "kind": "plane-tree-cretaceous",
+       "many": [
+        2500,
+        6000
+       ]
+      },
+      {
+       "kind": "tulip-tree-cretaceous",
+       "many": [
+        2000,
+        5000
+       ]
+      },
+      {
+       "kind": "dawn-redwood-cretaceous",
+       "many": [
+        2000,
+        6000
+       ]
+      },
+      {
+       "kind": "araucaria-cretaceous",
+       "many": [
+        500,
+        2500
+       ]
+      },
+      {
+       "kind": "bald-cypress-cretaceous",
+       "many": [
+        300,
+        1000
+       ]
+      },
+      {
+       "kind": "palm-cretaceous",
+       "many": [
+        2200,
+        6000
+       ]
+      },
+      {
+       "kind": "tree-fern-cretaceous",
+       "many": [
+        1500,
+        5000
+       ]
+      },
+      {
+       "kind": "ground-fern-cretaceous",
+       "many": [
+        100000,
+        600000
+       ]
+      },
+      {
+       "kind": "dryptosaurus",
+       "many": [
+        0.01,
+        0.08
+       ]
+      },
+      {
+       "kind": "hadrosaur-new-jersey",
+       "many": [
+        0.2,
+        1.5
+       ]
+      },
+      {
+       "kind": "lambeosaur-new-jersey",
+       "many": [
+        0.02,
+        0.3
+       ]
+      },
+      {
+       "kind": "nodosaur-appalachia",
+       "many": [
+        0.05,
+        0.4
+       ]
+      },
+      {
+       "kind": "ornithomimosaur-appalachia",
+       "many": [
+        0.3,
+        2
+       ]
+      },
+      {
+       "kind": "dromaeosaur-new-jersey",
+       "many": [
+        0.1,
+        0.6
+       ]
+      },
+      {
+       "kind": "multituberculate-appalachia",
+       "many": [
+        200,
+        1500
+       ]
+      },
+      {
+       "kind": "stagodontid-appalachia",
+       "many": [
+        2,
+        15
+       ]
+      },
+      {
+       "kind": "lizard-appalachia",
+       "many": [
+        300,
+        3000
+       ]
+      },
+      {
+       "kind": "frog-appalachia",
+       "many": [
+        500,
+        5000
+       ]
+      },
+      {
+       "kind": "beetle-cretaceous",
+       "many": [
+        500000,
+        5000000
+       ]
+      }
+     ],
+     "sure": "modelled",
+     "sources": [
+      "fna-history",
+      "wiki-ellisdale",
+      "meiri-density",
+      "known"
+     ],
+     "note": "Trees over 10 cm come to about 20,000 to 53,000, tree ferns included, as in warm forests today. The mixture is guessed from pollen, older leaves and general knowledge. The canopy may have been more open than drawn. Large animals follow Damuth's rule: about 17,000 times the weight in grams to the power of minus 0.75, some 0.2 to 0.4 on a square kilometre at 2 to 3 tonnes, widened upwards for slower bodies, and ten to twenty times fewer for hunters. A published range for Tyrannosaurus is 0.00058 to 0.14. "
+    }
+   ],
+   "say": "Philadelphia lay on or beside the shore of a warm sea. Behind it stood evergreen forest and cypress-like swamp with no grass, home to duck-billed dinosaurs and the hunter Dryptosaurus.",
+   "sure": "modelled",
+   "sources": [
+    "rutgers-navesink",
+    "wiki-new-egypt",
+    "brownstein-2019-nj",
+    "usgs-nj-sequences",
+    "kpg-date"
+   ],
+   "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
+   "areas": [
+    {
+     "id": "warm-sea",
+     "name": "The warm sea",
+     "cover": "sea",
+     "rings": [
+      [
+       [
+        -75.75,
+        39.42
+       ],
+       [
+        -75.58,
+        39.6
+       ],
+       [
+        -75.36,
+        39.72
+       ],
+       [
+        -75.2,
+        39.8
+       ],
+       [
+        -75.06,
+        39.9
+       ],
+       [
+        -74.93,
+        39.98
+       ],
+       [
+        -74.82,
+        40.1
+       ],
+       [
+        -74.66,
+        40.2
+       ],
+       [
+        -74.5,
+        40.36
+       ],
+       [
+        -74.0,
+        40.36
+       ],
+       [
+        -74.0,
+        39.2
+       ],
+       [
+        -75.75,
+        39.2
+       ],
+       [
+        -75.75,
+        39.42
+       ]
+      ]
+     ],
+     "sure": "guess",
+     "sources": [],
+     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland."
+    }
+   ]
+  },
+  {
+   "id": "atlantic-shelf-late-cretaceous",
+   "name": "The shallow sea over New Jersey",
+   "where": {
+    "box": [
+     -74.85,
+     39.0,
+     -73.9,
+     40.45
+    ]
+   },
+   "from": -68000000,
+   "to": -66050000,
+   "best": -66100000,
+   "climate": {
+    "heat": [
+     12.5,
+     13.5,
+     16.3,
+     20,
+     23.8,
+     26.5,
+     27.5,
+     26.5,
+     23.8,
+     20,
+     16.3,
+     13.5
+    ],
+    "rain": [
+     100,
+     95,
+     105,
+     100,
+     105,
+     115,
+     130,
+     130,
+     115,
+     100,
+     100,
+     105
+    ],
+    "co2": 624,
+    "day": 23.5,
+    "sure": "modelled",
+    "sources": [
+     "ohora-2022",
+     "fna-history",
+     "milligan-2019",
+     "agu-day-2020",
+     "known"
+    ],
+    "note": "Yearly mean set at 20 degrees: shells and models give about 20 to 21 at 40 degrees north, while plants of the southeast suggest over 20 and perhaps over 25. Months are a cosine about that mean with 15 degrees between coldest and warmest, a guess for a mild coast; growth rings are weak, so the range may have been less. No rain figure for this coast was found: 1,300 mm, a little wetter in summer, is a guess. Carbon dioxide is 624 parts in a million from Ginkgo leaves (454 to 882); others say about 1,000. The day comes from 372 days in a year. This is the air over the water, taken to be the same as at the coast."
+   },
+   "sea": 70,
+   "lay": {
+    "at": [
+     -49.5,
+     39.8
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "Latitude about 40 north, worked out from a remembered magnetic pole for North America near 75 north, 160 west; good to about 4 degrees. The longitude is a rough guess from the narrower Atlantic, good to about 8 degrees."
+   },
+   "relief": {
+    "height": [
+     0.2,
+     3
+    ],
+    "over": 5000,
+    "sure": "modelled",
+    "sources": [
+     "edelman-2021",
+     "rutgers-navesink"
+    ],
+    "note": "The shelf was a smooth ramp without a sharp edge. A dig shows unevenness of centimetres to decimetres; the wider figure is a guess."
+   },
+   "patches": [
+    {
+     "cover": "sea",
+     "rank": 1,
+     "share": 0.55,
+     "across": [
+      5000,
+      40000
+     ],
+     "lies": "low",
+     "ground": "sand",
+     "holds": [
+      {
+       "kind": "mosasaurus-hoffmanni",
+       "many": [
+        0.01,
+        0.12
+       ]
+      },
+      {
+       "kind": "euclastes",
+       "many": [
+        0.3,
+        3
+       ]
+      },
+      {
+       "kind": "crow-shark",
+       "many": [
+        0.3,
+        4
+       ]
+      },
+      {
+       "kind": "sand-tiger-shark-cretaceous",
+       "many": [
+        5,
+        50
+       ]
+      },
+      {
+       "kind": "sabre-fish-enchodus",
+       "many": [
+        300,
+        5000
+       ]
+      },
+      {
+       "kind": "sphenodiscus",
+       "many": [
+        100,
+        2000
+       ]
+      },
+      {
+       "kind": "pycnodonte-oyster",
+       "many": [
+        100000,
+        5000000
+       ]
+      },
+      {
+       "kind": "hoploparia-lobster",
+       "many": [
+        2000,
+        50000
+       ]
+      },
+      {
+       "kind": "hyposaurus",
+       "many": [
+        0.1,
+        1.5
+       ]
+      },
+      {
+       "kind": "thoracosaurus",
+       "many": [
+        0.05,
+        0.8
+       ]
+      }
+     ],
+     "sure": "modelled",
+     "sources": [
+      "edelman-2021",
+      "wiki-new-egypt",
+      "known"
+     ],
+     "note": "The inner side, on dark green glauconite sand, perhaps 20 to 60 m deep (a guess). The kinds are found; the numbers are guessed from body size and living shelves."
+    },
+    {
+     "cover": "sea",
+     "rank": 2,
+     "share": 0.45,
+     "across": [
+      5000,
+      40000
+     ],
+     "lies": "low",
+     "ground": "mud",
+     "holds": [
+      {
+       "kind": "mosasaurus-hoffmanni",
+       "many": [
+        0.01,
+        0.1
+       ]
+      },
+      {
+       "kind": "euclastes",
+       "many": [
+        0.1,
+        1.5
+       ]
+      },
+      {
+       "kind": "crow-shark",
+       "many": [
+        0.3,
+        3
+       ]
+      },
+      {
+       "kind": "sand-tiger-shark-cretaceous",
+       "many": [
+        1,
+        15
+       ]
+      },
+      {
+       "kind": "sabre-fish-enchodus",
+       "many": [
+        300,
+        5000
+       ]
+      },
+      {
+       "kind": "sphenodiscus",
+       "many": [
+        30,
+        600
+       ]
+      },
+      {
+       "kind": "pycnodonte-oyster",
+       "many": [
+        20000,
+        1000000
+       ]
+      },
+      {
+       "kind": "hoploparia-lobster",
+       "many": [
+        1000,
+        20000
+       ]
+      }
+     ],
+     "sure": "modelled",
+     "sources": [
+      "miller-2010-kpg",
+      "rutgers-navesink",
+      "known"
+     ],
+     "note": "The outer side, with limy clay. At Bass River the water was about 60 to 100 m deep. Fewer fossils of large animals are known from cores, so the kinds are carried over from the inner side."
+    }
+   ],
+   "say": "A warm sea covered southern New Jersey, with oysters on dark green sand and mosasaurs above them. Its floor is now the marl that farmers once dug as fertiliser.",
+   "sure": "measured",
+   "sources": [
+    "rutgers-navesink",
+    "wiki-new-egypt",
+    "edelman-2021",
+    "miller-2010-kpg"
+   ],
+   "note": "That this was open shelf is certain from the Navesink, New Egypt and Tinton beds and from cores. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. "
+  },
+  {
+   "id": "after-the-impact",
+   "name": "The same coast after the impact",
+   "where": {
+    "at": [
+     -75.15,
+     39.95
+    ],
+    "within": 25000
+   },
+   "from": -66050000,
+   "to": -66020000,
+   "best": -66049000,
+   "climate": {
+    "heat": [
+     13.5,
+     14.5,
+     17.3,
+     21,
+     24.8,
+     27.5,
+     28.5,
+     27.5,
+     24.8,
+     21,
+     17.3,
+     14.5
+    ],
+    "rain": [
+     100,
+     95,
+     105,
+     100,
+     105,
+     115,
+     130,
+     130,
+     115,
+     100,
+     100,
+     105
+    ],
+    "co2": 873,
+    "day": 23.5,
+    "sure": "guess",
+    "sources": [
+     "ohora-2022",
+     "fna-history",
+     "milligan-2019",
+     "agu-day-2020",
+     "known"
+    ],
+    "note": "Months as before the impact, plus 1 degree, a guess for the warmer greenhouse that followed. Carbon dioxide is 873 parts in a million, from fern leaves just after the boundary (550 to 1,414). The first years were dark and very cold, which twelve plain months cannot show. Rain is a guess."
+   },
+   "sea": 70,
+   "lay": {
+    "at": [
+     -50,
+     40
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "Latitude about 40 north, worked out from a remembered magnetic pole for North America near 75 north, 160 west; good to about 4 degrees. The longitude is a rough guess from the narrower Atlantic, good to about 8 degrees."
+   },
+   "relief": {
+    "height": [
+     2,
+     25
+    ],
+    "over": 5000,
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "As before the impact."
+   },
+   "patches": [
+    {
+     "cover": "river",
+     "rank": 1,
+     "share": 0.04,
+     "across": [
+      50,
+      600
+     ],
+     "lies": "low",
+     "ground": "water",
+     "holds": [
+      {
+       "kind": "gar-appalachia",
+       "many": [
+        50,
+        1000
+       ]
+      },
+      {
+       "kind": "softshell-turtle-cretaceous",
+       "many": [
+        20,
+        150
+       ]
+      },
+      {
+       "kind": "borealosuchus-appalachia",
+       "many": [
+        2,
+        12
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "known"
+     ],
+     "note": "The same groups that lived on in western rivers."
+    },
+    {
+     "cover": "sea",
+     "rank": 2,
+     "share": 0.24,
+     "across": [
+      3000,
+      20000
+     ],
+     "lies": "low",
+     "ground": "sea-water",
+     "holds": [
+      {
+       "kind": "euclastes",
+       "many": [
+        0.05,
+        1
+       ]
+      },
+      {
+       "kind": "hyposaurus",
+       "many": [
+        0.05,
+        1
+       ]
+      },
+      {
+       "kind": "thoracosaurus",
+       "many": [
+        0.05,
+        1
+       ]
+      },
+      {
+       "kind": "sand-tiger-shark-cretaceous",
+       "many": [
+        1,
+        20
+       ]
+      },
+      {
+       "kind": "pycnodonte-oyster",
+       "many": [
+        10000,
+        500000
+       ]
+      },
+      {
+       "kind": "hoploparia-lobster",
+       "many": [
+        500,
+        10000
+       ]
+      }
+     ],
+     "sure": "modelled",
+     "sources": [
+      "wiki-new-egypt",
+      "edelman-2021",
+      "known"
+     ],
+     "note": "Mosasaurs are gone. Ammonites may have lingered for a short time in New Jersey, which is disputed, so they are left out. These survivors are known from beds about the boundary; numbers are guessed."
+    },
+    {
+     "cover": "beach",
+     "rank": 3,
+     "share": 0.02,
+     "across": [
+      30,
+      200
+     ],
+     "lies": "water",
+     "ground": "sand",
+     "holds": [
+      {
+       "kind": "shorebird-late-cretaceous",
+       "many": [
+        5,
+        200
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "known"
+     ],
+     "note": "Some lines of birds lived through. Whether these waders did is not known."
+    },
+    {
+     "cover": "swamp",
+     "rank": 4,
+     "share": 0.2,
+     "across": [
+      300,
+      4000
+     ],
+     "lies": "low",
+     "ground": "mud",
+     "holds": [
+      {
+       "kind": "bald-cypress-cretaceous",
+       "many": [
+        1000,
+        15000
+       ]
+      },
+      {
+       "kind": "dawn-redwood-cretaceous",
+       "many": [
+        500,
+        4000
+       ]
+      },
+      {
+       "kind": "pioneer-fern-kpg",
+       "many": [
+        200000,
+        1500000
+       ]
+      },
+      {
+       "kind": "horsetail-cretaceous",
+       "many": [
+        100000,
+        1000000
+       ]
+      },
+      {
+       "kind": "softshell-turtle-cretaceous",
+       "many": [
+        10,
+        100
+       ]
+      },
+      {
+       "kind": "borealosuchus-appalachia",
+       "many": [
+        1,
+        8
+       ]
+      },
+      {
+       "kind": "frog-appalachia",
+       "many": [
+        1000,
+        30000
+       ]
+      },
+      {
+       "kind": "dragonfly-cretaceous",
+       "many": [
+        500,
+        5000
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "known"
+     ],
+     "note": "Animals of fresh water came through better than those of dry land, as known from the west. Swamp conifers returned early there too."
+    },
+    {
+     "cover": "scrub",
+     "rank": 5,
+     "share": 0.5,
+     "across": [
+      1000,
+      10000
+     ],
+     "lies": "high",
+     "ground": "soil",
+     "holds": [
+      {
+       "kind": "pioneer-fern-kpg",
+       "many": [
+        1000000,
+        5000000
+       ]
+      },
+      {
+       "kind": "ground-fern-cretaceous",
+       "many": [
+        100000,
+        800000
+       ]
+      },
+      {
+       "kind": "tree-fern-cretaceous",
+       "many": [
+        100,
+        1500
+       ]
+      },
+      {
+       "kind": "walnut-kin-cretaceous",
+       "many": [
+        50,
+        1500
+       ]
+      },
+      {
+       "kind": "plane-tree-cretaceous",
+       "many": [
+        50,
+        1000
+       ]
+      },
+      {
+       "kind": "multituberculate-appalachia",
+       "many": [
+        50,
+        1000
+       ]
+      },
+      {
+       "kind": "beetle-cretaceous",
+       "many": [
+        500000,
+        5000000
+       ]
+      }
+     ],
+     "sure": "guess",
+     "sources": [
+      "milligan-2019",
+      "known"
+     ],
+     "note": "A cover of ferns with young trees. The fern layer is known from western North America. No local count was found for this coast, and how long it lasted here is unknown."
+    }
+   ],
+   "say": "An asteroid struck Mexico, and the large animals were gone. Ferns spread over the dead forest, while small mammals, turtles, crocodiles and frogs lived on.",
+   "sure": "guess",
+   "sources": [
+    "kpg-date",
+    "milligan-2019",
+    "fna-history",
+    "known"
+   ],
+   "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
+   "areas": [
+    {
+     "id": "warm-sea",
+     "name": "The warm sea",
+     "cover": "sea",
+     "rings": [
+      [
+       [
+        -75.75,
+        39.42
+       ],
+       [
+        -75.58,
+        39.6
+       ],
+       [
+        -75.36,
+        39.72
+       ],
+       [
+        -75.2,
+        39.8
+       ],
+       [
+        -75.06,
+        39.9
+       ],
+       [
+        -74.93,
+        39.98
+       ],
+       [
+        -74.82,
+        40.1
+       ],
+       [
+        -74.66,
+        40.2
+       ],
+       [
+        -74.5,
+        40.36
+       ],
+       [
+        -74.0,
+        40.36
+       ],
+       [
+        -74.0,
+        39.2
+       ],
+       [
+        -75.75,
+        39.2
+       ],
+       [
+        -75.75,
+        39.42
+       ]
+      ]
+     ],
+     "sure": "guess",
+     "sources": [],
+     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland."
+    }
+   ]
+  }
+ ],
+ "kinds": [
+  {
+   "id": "dryptosaurus",
+   "name": "Dryptosaurus",
+   "latin": "Dryptosaurus aquilunguis",
+   "shape": "two-legs",
+   "high": [
+    2,
+    2.8
+   ],
+   "wide": [
+    6,
+    8
+   ],
+   "life": [
+    10,
+    28
+   ],
+   "grows": 15,
+   "moves": 1.5,
+   "colours": [
+    "#5b4a3a",
+    "#8a7558",
+    "#2f2a26"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "any",
+   "doing": [
+    "walks",
+    "hunts",
+    "stands"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a long level body on two legs with the tail held out. Near by, long arms with great hooked claws, unlike the tiny arms of Tyrannosaurus.",
+   "say": "The big hunter of eastern North America, a cousin of Tyrannosaurus with longer arms and huge claws. Its bones were found in New Jersey in 1866.",
+   "sure": "modelled",
+   "sources": [
+    "brownstein-2019-nj",
+    "wiki-new-egypt",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. Known from one partial skeleton, so size and outline lean on relatives. Skin or feathers are not known. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "hadrosaur-new-jersey",
+   "name": "duck-billed dinosaur",
+   "latin": "Hadrosauridae",
+   "shape": "four-legs",
+   "high": [
+    2.3,
+    3.2
+   ],
+   "wide": [
+    6.5,
+    9
+   ],
+   "life": [
+    8,
+    20
+   ],
+   "grows": 9,
+   "moves": 1.2,
+   "colours": [
+    "#6d6a4c",
+    "#a29a72",
+    "#3e3b2e"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    12
+   ],
+   "awake": "day",
+   "doing": [
+    "grazes",
+    "walks",
+    "stands"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a deep body with a stiff tail and high hips. Near by, a broad flat beak, no crest, pebbled skin and mitten-like front feet.",
+   "say": "A plant eater as heavy as a small elephant, with hundreds of small teeth packed for grinding. Carcasses washed out to sea are why its bones lie in marine sand.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-new-egypt",
+    "brownstein-2019-nj",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. Called Hadrosaurus minor, a doubtful name. The outline is that of better known relatives. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "lambeosaur-new-jersey",
+   "name": "crested duck-billed dinosaur",
+   "latin": "Lambeosaurinae",
+   "shape": "four-legs",
+   "high": [
+    2.3,
+    3.2
+   ],
+   "wide": [
+    6.5,
+    9
+   ],
+   "life": [
+    8,
+    20
+   ],
+   "grows": 9,
+   "moves": 1.2,
+   "colours": [
+    "#6a5a45",
+    "#a78a5e",
+    "#8c4a36"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    6
+   ],
+   "awake": "day",
+   "doing": [
+    "grazes",
+    "walks"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "Like the plain duck-bill but with a hollow crest on the head and longer front legs. The form of the crest here is unknown: keep it low and rounded.",
+   "say": "One long forearm from New Jersey hints that crested duck-bills had reached the east. They may have walked over once the inland sea drew back.",
+   "sure": "guess",
+   "sources": [
+    "brownstein-2019-nj",
+    "wiki-new-egypt"
+   ],
+   "note": "The New Jersey bone is only called a possible lambeosaurine. Everything about the head is carried over from western relatives. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "nodosaur-appalachia",
+   "name": "armoured dinosaur",
+   "latin": "Nodosauridae",
+   "shape": "four-legs",
+   "high": [
+    1.2,
+    1.8
+   ],
+   "wide": [
+    4,
+    6
+   ],
+   "life": [
+    10,
+    30
+   ],
+   "grows": 10,
+   "moves": 0.8,
+   "colours": [
+    "#6e614e",
+    "#94866c",
+    "#413a30"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "day",
+   "doing": [
+    "grazes",
+    "stands"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a low wide barrel on short legs. Near by, rows of bony plates, spikes at the shoulder and no club on the tail.",
+   "say": "A low, wide plant eater under a coat of bone. Armoured dinosaurs of this kind lived in the east, though none is certain here so late.",
+   "sure": "guess",
+   "sources": [
+    "brownstein-2019-nj",
+    "known"
+   ],
+   "note": "Nodosaurids are named as part of the eastern fauna in general. No find of this age in New Jersey was confirmed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "ornithomimosaur-appalachia",
+   "name": "ostrich-like dinosaur",
+   "latin": "Ornithomimosauria",
+   "shape": "two-legs",
+   "high": [
+    1.7,
+    2.5
+   ],
+   "wide": [
+    3,
+    4.5
+   ],
+   "life": [
+    6,
+    18
+   ],
+   "grows": 6,
+   "moves": 1.6,
+   "colours": [
+    "#7a6650",
+    "#b39f80",
+    "#ddd2bd"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    8
+   ],
+   "awake": "day",
+   "doing": [
+    "runs",
+    "walks",
+    "stands"
+   ],
+   "made": [
+    "feather"
+   ],
+   "look": "From afar like an ostrich with a long tail. Near by, a small toothless beak, large eyes and long arms with straight claws.",
+   "say": "A fast runner with a toothless beak, built much like an ostrich with a tail. Foot bones of its kind were found in New Jersey.",
+   "sure": "modelled",
+   "sources": [
+    "brownstein-2019-nj",
+    "known"
+   ],
+   "note": "From the Mount Laurel Formation of New Jersey, some 4 to 6 million years earlier. Feathers are known in relatives. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "dromaeosaur-new-jersey",
+   "name": "sickle-clawed dinosaur",
+   "latin": "cf. Saurornitholestinae",
+   "shape": "two-legs",
+   "high": [
+    0.9,
+    1.3
+   ],
+   "wide": [
+    3,
+    4
+   ],
+   "life": [
+    6,
+    16
+   ],
+   "grows": 5,
+   "moves": 1.4,
+   "colours": [
+    "#4d4238",
+    "#8b7a63",
+    "#c8b898"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "dusk",
+   "doing": [
+    "hunts",
+    "walks",
+    "hides"
+   ],
+   "made": [
+    "feather"
+   ],
+   "look": "From afar a long low bird with a stiff tail. Near by, folded feathered arms, teeth, and one raised claw on each foot.",
+   "say": "A feathered hunter the length of a small car, with a raised claw on each foot. A single tooth from New Jersey is the proof.",
+   "sure": "modelled",
+   "sources": [
+    "brownstein-2019-nj",
+    "known"
+   ],
+   "note": "The Mount Laurel tooth is some 4 to 6 million years older than this setting. Plumage from relatives elsewhere. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "shorebird-late-cretaceous",
+   "name": "early shorebird",
+   "latin": "Telmatornis or a near relative",
+   "shape": "bird",
+   "high": [
+    0.15,
+    0.4
+   ],
+   "wide": [
+    0.3,
+    0.8
+   ],
+   "life": [
+    2,
+    10
+   ],
+   "grows": 0.7,
+   "moves": 8,
+   "colours": [
+    "#8a7d6c",
+    "#e2dbcd",
+    "#3c352e"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    3,
+    40
+   ],
+   "awake": "day",
+   "doing": [
+    "walks",
+    "flies"
+   ],
+   "made": [
+    "feather"
+   ],
+   "look": "From afar small pale birds working along the edge of the water. Near by, long thin legs and a plain narrow bill.",
+   "say": "Birds much like today's waders already picked over these beaches. A few broken bones of them come from the green sands of New Jersey.",
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "Bird bones from the New Jersey greensand are old finds. Whether they are Cretaceous or just after, and what they are related to, is disputed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "borealosuchus-appalachia",
+   "name": "river crocodile",
+   "latin": "Borealosuchus threensis",
+   "shape": "crocodile",
+   "high": [
+    0.3,
+    0.5
+   ],
+   "wide": [
+    2,
+    4
+   ],
+   "life": [
+    20,
+    50
+   ],
+   "grows": 10,
+   "moves": 0.5,
+   "colours": [
+    "#4b4a38",
+    "#7d7655",
+    "#2c2b22"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    4
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hides",
+    "stands"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a log at the bank. Near by, a broad snout of middle length and rows of keeled plates down the back.",
+   "say": "A crocodile of rivers and pools, a little smaller than an American alligator. Its kin lived through the impact.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The genus is known on both sides of the extinction in the west. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "thoracosaurus",
+   "name": "slender-snouted crocodile",
+   "latin": "Thoracosaurus neocesariensis",
+   "shape": "crocodile",
+   "high": [
+    0.4,
+    0.6
+   ],
+   "wide": [
+    4,
+    7
+   ],
+   "life": [
+    20,
+    60
+   ],
+   "grows": 15,
+   "moves": 0.8,
+   "colours": [
+    "#5d6250",
+    "#98987a",
+    "#33372e"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts",
+    "stands"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a long low back in the water. Near by, a very narrow snout like a gharial, full of even teeth.",
+   "say": "A long, narrow-jawed fish catcher that swam in the sea as well as in river mouths. It was named from New Jersey.",
+   "sure": "modelled",
+   "sources": [
+    "known"
+   ],
+   "note": "New Jersey fossils lie close to the boundary, and some may be from just after it. No source for it was opened. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "hyposaurus",
+   "name": "sea crocodile",
+   "latin": "Hyposaurus rogersii",
+   "shape": "crocodile",
+   "high": [
+    0.3,
+    0.45
+   ],
+   "wide": [
+    2.5,
+    3.5
+   ],
+   "life": [
+    15,
+    40
+   ],
+   "grows": 10,
+   "moves": 0.8,
+   "colours": [
+    "#55605c",
+    "#a3a58c",
+    "#2f3735"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a slim swimmer with a deep tail. Near by, a long tube of a snout and small smooth armour.",
+   "say": "A distant cousin of crocodiles that hunted fish along the coast. Its family is one of the few reptile lines of the sea to outlive the impact.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-new-egypt",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. Survival of the family is general knowledge. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "softshell-turtle-cretaceous",
+   "name": "soft-shelled turtle",
+   "latin": "Apalone or a near relative",
+   "shape": "turtle",
+   "high": [
+    0.1,
+    0.18
+   ],
+   "wide": [
+    0.3,
+    0.6
+   ],
+   "life": [
+    15,
+    40
+   ],
+   "grows": 8,
+   "moves": 0.3,
+   "colours": [
+    "#6b6a4a",
+    "#94906a",
+    "#d8d0ae"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    6
+   ],
+   "awake": "day",
+   "doing": [
+    "swims",
+    "stands",
+    "hides"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a flat disc on a sandbar. Near by, a leathery shell with no plates and a nose like a snorkel.",
+   "say": "Flat, leathery turtles sunned themselves on river bars then as they do now. They came through the extinction almost unchanged.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "taphrosphys",
+   "name": "side-necked turtle",
+   "latin": "Taphrosphys sulcatus",
+   "shape": "turtle",
+   "high": [
+    0.2,
+    0.35
+   ],
+   "wide": [
+    0.5,
+    0.9
+   ],
+   "life": [
+    15,
+    40
+   ],
+   "grows": 8,
+   "moves": 0.2,
+   "colours": [
+    "#4e5140",
+    "#83805f",
+    "#b7ac84"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    3
+   ],
+   "awake": "day",
+   "doing": [
+    "swims",
+    "stands"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From afar a low dark dome in still water. Near by, a wrinkled, pitted shell, and a head folded sideways under its rim.",
+   "say": "This turtle tucked its head in sideways instead of pulling it straight back. Its kin now live only in the south of the world.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-new-egypt",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. The size is a general figure for the genus. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "multituberculate-appalachia",
+   "name": "rodent-like early mammal",
+   "latin": "cf. Cimolodon",
+   "shape": "four-legs",
+   "high": [
+    0.06,
+    0.12
+   ],
+   "wide": [
+    0.15,
+    0.35
+   ],
+   "life": [
+    1,
+    4
+   ],
+   "grows": 0.5,
+   "moves": 0.7,
+   "colours": [
+    "#6b5644",
+    "#9b8468",
+    "#d2c3a6"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    3
+   ],
+   "awake": "night",
+   "doing": [
+    "hides",
+    "walks"
+   ],
+   "made": [
+    "fur"
+   ],
+   "look": "Seen only near by: like a squirrel or a rat, with one long blade of a tooth on each side of the lower jaw.",
+   "say": "It looked like a squirrel but was no relation. Its many-knobbed teeth made its line one of the longest-lived among mammals.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The coat is guessed from living mammals. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "stagodontid-appalachia",
+   "name": "strong-jawed early mammal",
+   "latin": "Stagodontidae",
+   "shape": "four-legs",
+   "high": [
+    0.12,
+    0.22
+   ],
+   "wide": [
+    0.4,
+    0.8
+   ],
+   "life": [
+    2,
+    5
+   ],
+   "grows": 1,
+   "moves": 0.6,
+   "colours": [
+    "#4f4035",
+    "#7c6652",
+    "#bda98c"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    1
+   ],
+   "awake": "night",
+   "doing": [
+    "hunts",
+    "hides"
+   ],
+   "made": [
+    "fur"
+   ],
+   "look": "Seen only near by: the size of a small otter or badger, with a heavy head, small ears and short legs.",
+   "say": "A distant relative of opossums with teeth that could crack shells and bone. At the size of a cat it was a large mammal for its day.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. Build is from western Didelphodon. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "frog-appalachia",
+   "name": "frog",
+   "latin": "Hylidae or like them",
+   "shape": "frog",
+   "high": [
+    0.02,
+    0.05
+   ],
+   "wide": [
+    0.03,
+    0.08
+   ],
+   "life": [
+    2,
+    7
+   ],
+   "grows": 2,
+   "moves": 0.2,
+   "colours": [
+    "#5f7a3c",
+    "#93a85f",
+    "#d9d6ac"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    30
+   ],
+   "awake": "night",
+   "doing": [
+    "hides",
+    "stands"
+   ],
+   "made": [
+    "skin-frog"
+   ],
+   "look": "Seen only near by: a small smooth frog with long hind legs, green or brown on wet leaves.",
+   "say": "Frogs called from these swamps at night, as they do now. Bones of several kinds were sieved from New Jersey clay.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. Whether they are true tree frogs is doubted. Density guessed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "lizard-appalachia",
+   "name": "ground lizard",
+   "latin": "Prototeius stageri",
+   "shape": "four-legs",
+   "high": [
+    0.03,
+    0.06
+   ],
+   "wide": [
+    0.2,
+    0.5
+   ],
+   "life": [
+    2,
+    6
+   ],
+   "grows": 1.5,
+   "moves": 0.5,
+   "colours": [
+    "#6f6446",
+    "#a4966a",
+    "#3a3527"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    1
+   ],
+   "awake": "day",
+   "doing": [
+    "runs",
+    "hides"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "Seen only near by: a slim long-tailed lizard with a pointed head, like a whiptail.",
+   "say": "A quick lizard named from New Jersey. Its wider group was hit hard in North America at the end of the Cretaceous.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. Its place among lizards is disputed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "gar-appalachia",
+   "name": "gar",
+   "latin": "Atractosteus occidentalis",
+   "shape": "fish",
+   "high": [
+    0.12,
+    0.25
+   ],
+   "wide": [
+    0.8,
+    1.8
+   ],
+   "life": [
+    10,
+    30
+   ],
+   "grows": 6,
+   "moves": 0.5,
+   "colours": [
+    "#5e6446",
+    "#9c9a70",
+    "#dcd6b8"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    5
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts"
+   ],
+   "made": [
+    "scale-fish"
+   ],
+   "look": "From above a still dark rod near the surface. Near by, a long toothed snout and shining scales set like tiles.",
+   "say": "Gars wear hard, enamelled scales that fit like tiles. Their shape has hardly changed since the time of the dinosaurs.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "dragonfly-cretaceous",
+   "name": "dragonfly",
+   "latin": "Odonata",
+   "shape": "insect",
+   "high": [
+    0.01,
+    0.03
+   ],
+   "wide": [
+    0.06,
+    0.12
+   ],
+   "life": [
+    1,
+    3
+   ],
+   "grows": 2,
+   "moves": 5,
+   "colours": [
+    "#3f6b6a",
+    "#274240",
+    "#b9c7bd"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    10
+   ],
+   "awake": "day",
+   "doing": [
+    "flies",
+    "hunts"
+   ],
+   "made": [
+    "shell-insect"
+   ],
+   "look": "A glint over water. Near by, four clear wings held flat and a long thin body.",
+   "say": "Dragonflies were already very old when this forest grew. They hunted over the same kind of still water that they like today.",
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "No fossil of this place and age was looked up. The order was worldwide. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "beetle-cretaceous",
+   "name": "leaf-litter beetle",
+   "latin": "Coleoptera",
+   "shape": "insect",
+   "high": [
+    0.003,
+    0.015
+   ],
+   "wide": [
+    0.005,
+    0.03
+   ],
+   "life": [
+    0.3,
+    2
+   ],
+   "grows": 0.5,
+   "moves": 0.05,
+   "colours": [
+    "#2f2620",
+    "#5a4028",
+    "#7b6a3d"
+   ],
+   "coloursSure": "guess",
+   "awake": "any",
+   "doing": [
+    "walks",
+    "hides"
+   ],
+   "made": [
+    "shell-insect"
+   ],
+   "look": "Seen only near by: a dark shining oval with a line down the back where the wing cases meet.",
+   "say": "Beetles were as common under dead leaves as they are now. After the impact, eaters of dead wood still had plenty to live on.",
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "No fossil of this place and age was looked up. The number is a low guess for the larger ones. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "bald-cypress-cretaceous",
+   "name": "bald-cypress relative",
+   "latin": "Taxodium-like Cupressaceae",
+   "shape": "conifer",
+   "high": [
+    20,
+    35
+   ],
+   "wide": [
+    6,
+    12
+   ],
+   "life": [
+    200,
+    800
+   ],
+   "grows": 100,
+   "colours": [
+    "#5c7442",
+    "#8a7053",
+    "#a3b071"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "needle-leaf",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar tall straight poles in dark water with thin feathery crowns. Near by, a flared foot and stringy red-brown bark.",
+   "say": "Conifers with flared feet stood in the wet ground behind the coast. Their living relatives fill the swamps of the American South.",
+   "sure": "modelled",
+   "sources": [
+    "known"
+   ],
+   "note": "This group is common in wetlands of the time across North America. No local count was found. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "dawn-redwood-cretaceous",
+   "name": "dawn redwood",
+   "latin": "Metasequoia",
+   "shape": "conifer",
+   "high": [
+    20,
+    40
+   ],
+   "wide": [
+    6,
+    10
+   ],
+   "life": [
+    100,
+    400
+   ],
+   "grows": 60,
+   "colours": [
+    "#6a8a48",
+    "#8d5f42",
+    "#b0bf7c"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "needle-leaf",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar a neat narrow cone. Near by, soft flat needles in opposite pairs and a fluted red trunk.",
+   "say": "This tree was known only as a fossil until living ones were found in China in the 1940s. Its remains lie in New Jersey clay.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The line certainly lived on to today. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "araucaria-cretaceous",
+   "name": "araucaria",
+   "latin": "Araucariaceae",
+   "shape": "conifer",
+   "high": [
+    20,
+    40
+   ],
+   "wide": [
+    7,
+    14
+   ],
+   "life": [
+    150,
+    600
+   ],
+   "grows": 80,
+   "colours": [
+    "#3d5a38",
+    "#5d5648",
+    "#7d9160"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "needle-leaf",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar a dark crown of level tiers standing over the rest. Near by, stiff overlapping leaves like scales.",
+   "say": "Relatives of the monkey puzzle rose above the other trees. The family now grows wild only in the south of the world.",
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "The family was widespread earlier in the Cretaceous on this coast. Whether it was still here at the very end is not established. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "plane-tree-cretaceous",
+   "name": "plane tree relative",
+   "latin": "Platanaceae",
+   "shape": "broadleaf",
+   "high": [
+    15,
+    28
+   ],
+   "wide": [
+    8,
+    16
+   ],
+   "life": [
+    100,
+    300
+   ],
+   "grows": 50,
+   "colours": [
+    "#6f8b45",
+    "#b9b19a",
+    "#8f8468"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "leaf-broad",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar broad pale crowns along the water. Near by, large lobed leaves and bark that peels in patches.",
+   "say": "Plane trees were among the first flowering trees to grow large, often beside rivers. Those in city streets are their cousins.",
+   "sure": "modelled",
+   "sources": [
+    "known"
+   ],
+   "note": "Platanoid leaves are common in Late Cretaceous floras of North America. Carried over to this place. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "laurel-cretaceous",
+   "name": "laurel relative",
+   "latin": "Lauraceae",
+   "shape": "broadleaf",
+   "high": [
+    8,
+    20
+   ],
+   "wide": [
+    5,
+    10
+   ],
+   "life": [
+    60,
+    200
+   ],
+   "grows": 40,
+   "colours": [
+    "#3f6137",
+    "#64804a",
+    "#6a5c4a"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "leaf-broad",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar an even dark green mass. Near by, smooth pointed leathery leaves with long side veins.",
+   "say": "Evergreen trees of the laurel family like warmth and hate hard frost. Crushed leaves of living ones smell of spice.",
+   "sure": "modelled",
+   "sources": [
+    "known",
+    "fna-history"
+   ],
+   "note": "The source speaks of evergreen warm woodland in the southeast but does not name this family. The choice is from general knowledge. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "tulip-tree-cretaceous",
+   "name": "tulip tree relative",
+   "latin": "Liriodendron or a near relative",
+   "shape": "broadleaf",
+   "high": [
+    15,
+    30
+   ],
+   "wide": [
+    7,
+    14
+   ],
+   "life": [
+    100,
+    300
+   ],
+   "grows": 60,
+   "colours": [
+    "#6b8c48",
+    "#97a765",
+    "#7a7060"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "leaf-broad",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar a straight trunk with a high crown. Near by, leaves cut off square or notched at the tip.",
+   "say": "Leaves with the odd square tip of the tulip tree lie in New Jersey clay. The living tree still grows wild around Philadelphia.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "walnut-kin-cretaceous",
+   "name": "early walnut relative",
+   "latin": "Normapolles group",
+   "shape": "broadleaf",
+   "high": [
+    6,
+    18
+   ],
+   "wide": [
+    4,
+    10
+   ],
+   "life": [
+    40,
+    120
+   ],
+   "grows": 30,
+   "colours": [
+    "#59763b",
+    "#82965a",
+    "#75695a"
+   ],
+   "coloursSure": "guess",
+   "made": [
+    "leaf-broad",
+    "bark",
+    "wood"
+   ],
+   "look": "From afar small to middling light green crowns. Near by, narrow toothed leaves and tiny hanging flowers.",
+   "say": "We know these trees by their three-cornered pollen, which marks the east of North America and Europe. They were near kin of walnuts.",
+   "sure": "modelled",
+   "sources": [
+    "fna-history",
+    "christopher-carolina"
+   ],
+   "note": "Pollen gives the group, not the tree. Height, crown and leaf are guessed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "palm-cretaceous",
+   "name": "fan palm",
+   "latin": "Arecaceae",
+   "shape": "palm",
+   "high": [
+    4,
+    15
+   ],
+   "wide": [
+    2.5,
+    5
+   ],
+   "life": [
+    40,
+    120
+   ],
+   "grows": 30,
+   "colours": [
+    "#63803f",
+    "#93925e",
+    "#7d6c55"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "leaf-broad",
+    "wood"
+   ],
+   "look": "From afar a round tuft on a bare pole. Near by, stiff fans split into rays and a skirt of dead leaves.",
+   "say": "Palms say that winters here were mild. Today wild ones stop about 650 kilometres farther south on this coast.",
+   "sure": "modelled",
+   "sources": [
+    "fna-history",
+    "known"
+   ],
+   "note": "Palms are common in warm North American floras of the time. That they reached this latitude in the east is inferred from the heat. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "tree-fern-cretaceous",
+   "name": "tree fern",
+   "latin": "Cyatheales",
+   "shape": "tree-fern",
+   "high": [
+    2,
+    7
+   ],
+   "wide": [
+    2,
+    4.5
+   ],
+   "life": [
+    30,
+    100
+   ],
+   "grows": 25,
+   "colours": [
+    "#5b7f3b",
+    "#86a157",
+    "#4a3a2c"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "fern-leaf"
+   ],
+   "look": "From afar a green umbrella under the taller trees. Near by, a shaggy dark stem and coiled young fronds.",
+   "say": "A fern can make a trunk out of roots and old leaf bases, without true wood. It needs damp air and little frost.",
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "Spores of this kind of fern are widespread in the Late Cretaceous. No trunk from here was found in the search. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "ground-fern-cretaceous",
+   "name": "forest floor fern",
+   "latin": "Osmundaceae and others",
+   "shape": "fern",
+   "high": [
+    0.4,
+    1.2
+   ],
+   "wide": [
+    0.5,
+    1.5
+   ],
+   "life": [
+    5,
+    40
+   ],
+   "grows": 3,
+   "colours": [
+    "#5f8a3e",
+    "#8fae5c",
+    "#7a5b37"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "fern-leaf"
+   ],
+   "look": "From afar a soft green floor between the trunks. Near by, upright crowns of divided fronds.",
+   "say": "There was no lawn or meadow here. Ferns and low herbs did the work that grasses do today.",
+   "sure": "modelled",
+   "sources": [
+    "known"
+   ],
+   "note": "Grasses had appeared somewhere in the world, but there is no sign of grassland. Numbers are guessed. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "pioneer-fern-kpg",
+   "name": "ground-covering fern",
+   "latin": "aff. Stenochlaena",
+   "shape": "fern",
+   "high": [
+    0.3,
+    1
+   ],
+   "wide": [
+    0.4,
+    1.5
+   ],
+   "life": [
+    5,
+    40
+   ],
+   "grows": 2,
+   "colours": [
+    "#6c9440",
+    "#a0b765",
+    "#87613c"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "fern-leaf"
+   ],
+   "look": "From afar one unbroken low green sheet. Near by, long creeping stems with simple feathered fronds, the young ones reddish.",
+   "say": "Ferns grow from dust-fine spores and creep over burnt ground. In western North America they were first back after the impact.",
+   "sure": "modelled",
+   "sources": [
+    "milligan-2019",
+    "known"
+   ],
+   "note": "Leaves of this fern lie just above the boundary in the west. For the Atlantic coast it is carried over. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "horsetail-cretaceous",
+   "name": "horsetail",
+   "latin": "Equisetum",
+   "shape": "reed",
+   "high": [
+    0.4,
+    1.5
+   ],
+   "wide": [
+    0.03,
+    0.2
+   ],
+   "life": [
+    2,
+    15
+   ],
+   "grows": 1,
+   "colours": [
+    "#66854a",
+    "#94a56b",
+    "#3a3a2c"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "fern-leaf"
+   ],
+   "look": "From afar a stiff green haze at the edge of the water. Near by, jointed hollow stems with dark rings.",
+   "say": "Horsetails fill their stems with silica, the stuff of sand. They lined the water where reeds and sedges stand now.",
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "The genus is old and widespread. No local find was looked up. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "gunnera-cretaceous",
+   "name": "giant-leaved herb",
+   "latin": "Gunnera",
+   "shape": "herb",
+   "high": [
+    0.5,
+    2
+   ],
+   "wide": [
+    1,
+    3
+   ],
+   "life": [
+    10,
+    40
+   ],
+   "grows": 5,
+   "colours": [
+    "#4f7538",
+    "#7e9854",
+    "#8a5a44"
+   ],
+   "coloursSure": "modelled",
+   "made": [
+    "leaf-broad"
+   ],
+   "look": "From afar a clump of huge round leaves by a stream. Near by, rough, puckered blades on prickly stalks.",
+   "say": "Pollen like that of Gunnera is known from this coast. Today the plants grow wild mainly in the wet south of the world.",
+   "sure": "modelled",
+   "sources": [
+    "christopher-carolina",
+    "known"
+   ],
+   "note": "From pollen in South Carolina called Tricolpites microreticulatus, moved to Gunnera by a later author. The size is from living ones. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "mosasaurus-hoffmanni",
+   "name": "Mosasaurus",
+   "latin": "Mosasaurus hoffmanni",
+   "shape": "paddles",
+   "high": [
+    0.9,
+    1.5
+   ],
+   "wide": [
+    8,
+    13
+   ],
+   "life": [
+    20,
+    50
+   ],
+   "grows": 15,
+   "moves": 1.5,
+   "colours": [
+    "#39464c",
+    "#69787a",
+    "#cfd0c2"
+   ],
+   "coloursSure": "modelled",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From above a dark back as long as a bus. Near by, four paddles instead of legs, a tail fin like a shark's and no neck to speak of.",
+   "say": "A lizard as long as a bus, gone to sea, with paddles and a tail fin. It breathed air and had to come up for it.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-new-egypt",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. Dark back and pale belly are inferred from pigment in relatives. Drawn from the crocodile shape, but it needs paddles. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "euclastes",
+   "name": "sea turtle",
+   "latin": "Euclastes wielandi",
+   "shape": "turtle",
+   "high": [
+    0.25,
+    0.4
+   ],
+   "wide": [
+    0.7,
+    1.1
+   ],
+   "life": [
+    25,
+    60
+   ],
+   "grows": 20,
+   "moves": 0.6,
+   "colours": [
+    "#55603f",
+    "#8c8a63",
+    "#d5cda6"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    2
+   ],
+   "awake": "day",
+   "doing": [
+    "swims"
+   ],
+   "made": [
+    "scale-reptile"
+   ],
+   "look": "From above a broad heart-shaped shell with long front flippers. Near by, a wide head with flat crushing jaws.",
+   "say": "A sea turtle with flat jaws for crushing shellfish. It is found on both sides of the extinction.",
+   "sure": "modelled",
+   "sources": [
+    "edelman-2021",
+    "wiki-new-egypt",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age.  How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "crow-shark",
+   "name": "crow shark",
+   "latin": "Squalicorax pristodontus",
+   "shape": "fish",
+   "high": [
+    0.4,
+    0.8
+   ],
+   "wide": [
+    2.5,
+    4.5
+   ],
+   "life": [
+    12,
+    30
+   ],
+   "grows": 8,
+   "moves": 1.2,
+   "colours": [
+    "#5c666b",
+    "#8d979a",
+    "#dcdcd2"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    3
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts"
+   ],
+   "made": [
+    "scale-fish"
+   ],
+   "look": "From above a grey spindle with wide side fins. Near by, a blunt snout and broad, saw-edged teeth.",
+   "say": "It ate the living and the dead. Its bite marks are found on bones of dinosaurs and mosasaurs, and it vanished at the end of the Cretaceous.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-new-egypt",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. The body is known from relatives in Kansas. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "sand-tiger-shark-cretaceous",
+   "name": "sand tiger shark",
+   "latin": "Odontaspididae",
+   "shape": "fish",
+   "high": [
+    0.3,
+    0.6
+   ],
+   "wide": [
+    1.5,
+    3
+   ],
+   "life": [
+    15,
+    35
+   ],
+   "grows": 10,
+   "moves": 0.9,
+   "colours": [
+    "#75705c",
+    "#a19b82",
+    "#dedac8"
+   ],
+   "coloursSure": "modelled",
+   "together": [
+    1,
+    6
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts"
+   ],
+   "made": [
+    "scale-fish"
+   ],
+   "look": "From above a slow brown-grey shark near the bottom. Near by, a mouth full of thin, curved, showing teeth.",
+   "say": "Its thin teeth were for holding slippery fish. They are still among the most common finds in New Jersey streams.",
+   "sure": "modelled",
+   "sources": [
+    "edelman-2021",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. Known almost only from teeth, so the body is that of living kin. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "sabre-fish-enchodus",
+   "name": "Enchodus, a fanged fish",
+   "latin": "Enchodus",
+   "shape": "fish",
+   "high": [
+    0.12,
+    0.3
+   ],
+   "wide": [
+    0.5,
+    1.2
+   ],
+   "life": [
+    4,
+    12
+   ],
+   "grows": 3,
+   "moves": 1.2,
+   "colours": [
+    "#5b7380",
+    "#a8b5b5",
+    "#e3e3d8"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    5,
+    60
+   ],
+   "awake": "any",
+   "doing": [
+    "swims",
+    "hunts"
+   ],
+   "made": [
+    "scale-fish"
+   ],
+   "look": "From above a silver flicker in a shoal. Near by, two long fangs at the front of the mouth.",
+   "say": "A slim fish with fangs like a small sabre-tooth. Larger hunters ate it in great numbers.",
+   "sure": "modelled",
+   "sources": [
+    "wiki-ellisdale",
+    "known"
+   ],
+   "note": "From Ellisdale, New Jersey, which is about 75 million years old, so some 9 million years too early; its line is assumed to have gone on. The genus is known worldwide to the end of the Cretaceous. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "sphenodiscus",
+   "name": "Sphenodiscus, an ammonite",
+   "latin": "Sphenodiscus lobatus",
+   "shape": "coiled-shell",
+   "high": [
+    0.1,
+    0.3
+   ],
+   "wide": [
+    0.12,
+    0.35
+   ],
+   "life": [
+    2,
+    6
+   ],
+   "grows": 3,
+   "moves": 0.3,
+   "colours": [
+    "#c9b791",
+    "#8f7450",
+    "#e6dcc6"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    10
+   ],
+   "awake": "any",
+   "doing": [
+    "swims"
+   ],
+   "made": [
+    "shell-sea"
+   ],
+   "look": "A thin disc with a knife edge, coiled so tight that the middle nearly closes. Eyes and short arms at the opening. Not fish-shaped: draw a coil.",
+   "say": "A relative of squid in a coiled shell, thin as a discus. Ammonites had lived for over 300 million years and were gone soon after the impact.",
+   "sure": "modelled",
+   "sources": [
+    "edelman-2021",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. Shell form is measured. Colours and soft parts are guesses. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "pycnodonte-oyster",
+   "name": "oyster",
+   "latin": "Pycnodonte dissimilaris",
+   "shape": "shell",
+   "high": [
+    0.03,
+    0.07
+   ],
+   "wide": [
+    0.05,
+    0.12
+   ],
+   "life": [
+    5,
+    20
+   ],
+   "grows": 4,
+   "colours": [
+    "#a9a596",
+    "#7f7a6c",
+    "#d3cdbd"
+   ],
+   "coloursSure": "modelled",
+   "together": [
+    5,
+    200
+   ],
+   "doing": [
+    "stands"
+   ],
+   "made": [
+    "shell-sea"
+   ],
+   "look": "A grey curved cup lying in green-black sand, with a flat lid, in patches. Not a plant: draw a low heaped shell that does not move.",
+   "say": "The most common shell on this sea floor. Oysters lay in beds on dark green sand and filtered their food from the water.",
+   "sure": "modelled",
+   "sources": [
+    "edelman-2021",
+    "known"
+   ],
+   "note": "Found in New Jersey rocks of the right age. The most common animal in a careful one square metre dig. The shape list has none for shellfish. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  },
+  {
+   "id": "hoploparia-lobster",
+   "name": "burrowing lobster",
+   "latin": "Hoploparia",
+   "shape": "lobster",
+   "high": [
+    0.03,
+    0.06
+   ],
+   "wide": [
+    0.1,
+    0.25
+   ],
+   "life": [
+    5,
+    25
+   ],
+   "grows": 6,
+   "moves": 0.1,
+   "colours": [
+    "#7c4b36",
+    "#a87556",
+    "#3f2f28"
+   ],
+   "coloursSure": "guess",
+   "together": [
+    1,
+    3
+   ],
+   "awake": "night",
+   "doing": [
+    "hides",
+    "walks"
+   ],
+   "made": [
+    "shell-insect"
+   ],
+   "look": "Seen only near by: a small lobster at the mouth of a hole in the sand, with claws of nearly equal size.",
+   "say": "Branching tunnels in the old sea floor were probably dug by lobsters like this. The tunnels are far more common than their makers.",
+   "sure": "modelled",
+   "sources": [
+    "edelman-2021",
+    "known"
+   ],
+   "note": "The burrows are found; the source presumes this animal as the digger. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  }
+ ],
+ "steps": [],
+ "sources": {
+  "known": {
+   "cite": "General knowledge",
+   "read": "known"
+  },
+  "brownstein-2019-nj": {
+   "cite": "Brownstein, New records of theropods from the latest Cretaceous of New Jersey and the Maastrichtian Appalachian fauna, Royal Society Open Science 2019",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6894593/",
+   "read": "part"
+  },
+  "rutgers-navesink": {
+   "cite": "Rutgers Core Repository, Navesink Formation, NJ Coastal Plain",
+   "url": "https://eps.rutgers.edu/rutgers-core-repository/nj-coastal-plain/navesink-formation",
+   "read": "part"
+  },
+  "wiki-new-egypt": {
+   "cite": "Wikipedia, New Egypt Formation",
+   "url": "https://en.wikipedia.org/wiki/New_Egypt_Formation",
+   "read": "part"
+  },
+  "wiki-ellisdale": {
+   "cite": "Wikipedia, Ellisdale Fossil Site",
+   "url": "https://en.wikipedia.org/wiki/Ellisdale_Fossil_Site",
+   "read": "part"
+  },
+  "edelman-2021": {
+   "cite": "Frontiers in Earth Science 2021, article 756655, on a one square metre excavation at the Edelman Fossil Park, New Jersey",
+   "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.756655/pdf",
+   "read": "part"
+  },
+  "miller-2010-kpg": {
+   "cite": "Miller and others, paper on iridium and the end-Cretaceous extinction in New Jersey, Geology 2010",
+   "url": "https://www.slideshare.net/slideshow/10milleretalgeologyfullkpg-nj-pdf-50355393/50355393",
+   "read": "part"
+  },
+  "usgs-nj-sequences": {
+   "cite": "Upper Cretaceous sequences and sea-level history, New Jersey Coastal Plain, USGS Publications Warehouse 70027515",
+   "url": "https://pubs.usgs.gov/publication/70027515",
+   "read": "summary"
+  },
+  "ohora-2022": {
+   "cite": "O'Hora and others, Clumped-isotope-derived climate trends leading up to the end-Cretaceous mass extinction in northwestern Europe, Climate of the Past 2022",
+   "url": "https://cp.copernicus.org/articles/18/1963/2022/",
+   "read": "part"
+  },
+  "fna-history": {
+   "cite": "Flora of North America, volume 1, chapter 3 (history of the vegetation)",
+   "url": "http://flora.huh.harvard.edu/FNA/Volume/V01/OldV01/Chapter03_bak.html",
+   "read": "part"
+  },
+  "milligan-2019": {
+   "cite": "Milligan and others, carbon dioxide across the Cretaceous-Paleogene boundary from fossil leaves, Geophysical Research Letters 2019",
+   "url": "https://www.droyer.wescreates.wesleyan.edu/Milligan_et_al-2019-Geophysical_Research_Letters.pdf",
+   "read": "part"
+  },
+  "kpg-date": {
+   "cite": "Paper giving the argon date of the Cretaceous-Paleogene boundary as 66.052 million years, NSF Public Access Repository 10111636",
+   "url": "https://par.nsf.gov/servlets/purl/10111636",
+   "read": "part"
+  },
+  "agu-day-2020": {
+   "cite": "American Geophysical Union, Ancient shell shows days were half-hour shorter 70 million years ago, 2020",
+   "url": "https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/",
+   "read": "part"
+  },
+  "christopher-carolina": {
+   "cite": "Christopher, pollen zones of the Maastrichtian of the Carolina Coastal Plain",
+   "url": "https://corpora.tika.apache.org/base/docs/govdocs1/208/208891.html",
+   "read": "part"
+  },
+  "meiri-density": {
+   "cite": "Meiri, comment on Marshall and others 2021 on how many Tyrannosaurus there were",
+   "url": "https://escholarship.org/content/qt8mj4015f/qt8mj4015f.pdf",
+   "read": "part"
+  }
+ }
+}

@@ -1,0 +1,2972 @@
+[
+ {
+  "id": "philadelphia-town",
+  "name": "The town of Philadelphia",
+  "where": {
+   "at": [
+    -75.15,
+    39.95
+   ],
+   "within": 1500
+  },
+  "from": 1720,
+  "to": 1776,
+  "best": 1752,
+  "sure": "modelled",
+  "sources": [
+   "kalm-travels-1",
+   "philadelphia-descriptions",
+   "smith-1977-philadelphia",
+   "general-knowledge"
+  ],
+  "note": "The circle holds 7.07 square kilometres. The river share is worked out from the circle and a shore about 700 metres east of its middle. The other shares are guesses that fit the counts: 2,076 houses in 1749, and an estimate of 14,563 people in 1753. The sea is set 0.4 metres lower, a guess from the rise at the tide gauge since 1900 and the sinking of this coast.",
+  "climate": {
+   "sure": "guess",
+   "sources": [
+    "nws-philadelphia-normals",
+    "law-dome-co2-2006",
+    "general-knowledge"
+   ],
+   "note": "Heat is the mean of the modern normal high and low at the airport, made colder by 2.5 degrees in December to February, falling to 1.5 in June to August. That step stands for the Little Ice Age, later warming and the heat of the modern city; its size is a guess, for no table from the 1700s was opened. Rain is the modern normal, not moved. Carbon dioxide is measured: ice of 1749 to 1752 gives 276.4 to 277.2.",
+   "heat": [
+    -1.5,
+    -0.3,
+    4.2,
+    10.5,
+    16.1,
+    21.6,
+    24.4,
+    23.4,
+    19.3,
+    12.6,
+    6.4,
+    1.2
+   ],
+   "rain": [
+    80,
+    70,
+    101,
+    88,
+    85,
+    103,
+    111,
+    109,
+    112,
+    88,
+    74,
+    101
+   ],
+   "co2": 277,
+   "day": 24
+  },
+  "sea": -0.4,
+  "relief": {
+   "sure": "guess",
+   "sources": [
+    "general-knowledge"
+   ],
+   "height": [
+    3,
+    12
+   ],
+   "over": 1500,
+   "note": "A low terrace above the tidal river, cut by Dock Creek."
+  },
+  "say": "In 1752 a brick town of about 14,500 people stood beside the Delaware. Behind the last houses came gardens, orchards and commons. It stood on land of the Lenape.",
+  "patches": [
+   {
+    "cover": "river",
+    "rank": 1,
+    "share": 0.21,
+    "across": [
+     1100,
+     1300
+    ],
+    "lies": "low",
+    "ground": "mud",
+    "sure": "modelled",
+    "sources": [
+     "kalm-travels-1",
+     "general-knowledge"
+    ],
+    "note": "Kalm gives the river as three quarters of an English mile wide here. In 1735, 199 vessels came in; later trade was larger, and a stay of some weeks each gives a few dozen in port. Fish counts are guesses for the spring run.",
+    "holds": [
+     {
+      "kind": "american-shad",
+      "many": [
+       3000,
+       20000
+      ]
+     },
+     {
+      "kind": "atlantic-sturgeon",
+      "many": [
+       20,
+       150
+      ]
+     },
+     {
+      "kind": "merchant-ship-1750s",
+      "many": [
+       12,
+       35
+      ]
+     },
+     {
+      "kind": "bald-eagle",
+      "many": [
+       0.05,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "road",
+    "rank": 2,
+    "share": 0.07,
+    "across": [
+     15,
+     30
+    ],
+    "lies": "any",
+    "ground": "mud",
+    "sure": "modelled",
+    "sources": [
+     "kalm-travels-1",
+     "philadelphia-descriptions",
+     "general-knowledge"
+    ],
+    "note": "Kalm: most streets about 50 feet wide, Arch Street 66 and Market Street near 100. Hamilton found them unpaved in 1744; footways had flagstones. The people here are those out of doors at one moment, already counted in the houses. The numbers are guesses.",
+    "holds": [
+     {
+      "kind": "philadelphia-townsperson",
+      "many": [
+       1000,
+       3000
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       80,
+       250
+      ]
+     },
+     {
+      "kind": "free-black-philadelphian",
+      "many": [
+       5,
+       20
+      ]
+     },
+     {
+      "kind": "lenape-person-1750s",
+      "many": [
+       0,
+       5
+      ]
+     },
+     {
+      "kind": "pennsylvania-farmer",
+      "many": [
+       20,
+       200
+      ]
+     },
+     {
+      "kind": "farm-cart-colonial",
+      "many": [
+       60,
+       200
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       100,
+       300
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       20,
+       100
+      ]
+     },
+     {
+      "kind": "american-sycamore",
+      "many": [
+       20,
+       100
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "marsh",
+    "rank": 3,
+    "share": 0.04,
+    "across": [
+     50,
+     200
+    ],
+    "lies": "water",
+    "ground": "mud",
+    "sure": "guess",
+    "sources": [
+     "general-knowledge"
+    ],
+    "note": "Wet edges of the creeks and the river. No count was found.",
+    "holds": [
+     {
+      "kind": "wild-rice",
+      "many": [
+       2000000,
+       8000000
+      ]
+     },
+     {
+      "kind": "broadleaf-cattail",
+      "many": [
+       1000000,
+       5000000
+      ]
+     },
+     {
+      "kind": "american-bullfrog",
+      "many": [
+       500,
+       3000
+      ]
+     },
+     {
+      "kind": "bald-eagle",
+      "many": [
+       0.05,
+       0.2
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       1000,
+       20000
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "town",
+    "rank": 4,
+    "share": 0.17,
+    "across": [
+     90,
+     130
+    ],
+    "lies": "water",
+    "ground": "soil",
+    "sure": "modelled",
+    "sources": [
+     "kalm-travels-1",
+     "smith-1977-philadelphia",
+     "african-americans-philadelphia",
+     "general-knowledge"
+    ],
+    "note": "1.2 square kilometres of house plots. About 2,300 houses in 1752, carried on from 2,076 in 1749, gives near 1,900 on a square kilometre. The count of people is of all who live there; most are indoors at any one time. Black people are set from about 1,500 in 1765, of whom about 100 were free, scaled to 1752. Animals are guesses.",
+    "holds": [
+     {
+      "kind": "brick-row-house",
+      "many": [
+       1600,
+       2200
+      ]
+     },
+     {
+      "kind": "philadelphia-townsperson",
+      "many": [
+       10000,
+       12000
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       700,
+       1000
+      ]
+     },
+     {
+      "kind": "free-black-philadelphian",
+      "many": [
+       30,
+       80
+      ]
+     },
+     {
+      "kind": "lenape-person-1750s",
+      "many": [
+       0,
+       5
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       150,
+       350
+      ]
+     },
+     {
+      "kind": "cow-colonial",
+      "many": [
+       80,
+       250
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       150,
+       500
+      ]
+     },
+     {
+      "kind": "apple-tree-colonial",
+      "many": [
+       100,
+       400
+      ]
+     },
+     {
+      "kind": "peach-tree-colonial",
+      "many": [
+       100,
+       400
+      ]
+     },
+     {
+      "kind": "american-sycamore",
+      "many": [
+       30,
+       120
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       20,
+       100
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "orchard",
+    "rank": 5,
+    "share": 0.1,
+    "across": [
+     60,
+     200
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "kalm-travels-1",
+     "philadelphia-descriptions",
+     "general-knowledge"
+    ],
+    "note": "Kalm and Breintnall both tell of orchards about the town. The spacing of 10 to 14 metres is a guess.",
+    "holds": [
+     {
+      "kind": "apple-tree-colonial",
+      "many": [
+       3500,
+       6500
+      ]
+     },
+     {
+      "kind": "peach-tree-colonial",
+      "many": [
+       2500,
+       5500
+      ]
+     },
+     {
+      "kind": "kentucky-bluegrass",
+      "many": [
+       20000000,
+       50000000
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       1500,
+       3500
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       5000,
+       50000
+      ]
+     },
+     {
+      "kind": "philadelphia-townsperson",
+      "many": [
+       10,
+       50
+      ]
+     },
+     {
+      "kind": "eastern-grey-squirrel",
+      "many": [
+       20,
+       100
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "pasture",
+    "rank": 6,
+    "share": 0.2,
+    "across": [
+     150,
+     500
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "general-knowledge"
+    ],
+    "note": "The commons west of the houses, where town animals were turned out. Extent and numbers are guesses.",
+    "holds": [
+     {
+      "kind": "kentucky-bluegrass",
+      "many": [
+       20000000,
+       60000000
+      ]
+     },
+     {
+      "kind": "cow-colonial",
+      "many": [
+       60,
+       150
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       20,
+       70
+      ]
+     },
+     {
+      "kind": "sheep-colonial",
+      "many": [
+       20,
+       80
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       10,
+       50
+      ]
+     },
+     {
+      "kind": "smooth-sumac",
+      "many": [
+       200,
+       2000
+      ]
+     },
+     {
+      "kind": "white-oak",
+      "many": [
+       50,
+       200
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       10000,
+       80000
+      ]
+     },
+     {
+      "kind": "philadelphia-townsperson",
+      "many": [
+       5,
+       30
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "field",
+    "rank": 7,
+    "share": 0.08,
+    "across": [
+     80,
+     250
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "tredyffrin-farms",
+     "general-knowledge"
+    ],
+    "note": "Carried over from farms of Chester County.",
+    "holds": [
+     {
+      "kind": "bread-wheat-colonial",
+      "many": [
+       30000000,
+       70000000
+      ]
+     },
+     {
+      "kind": "maize-colonial",
+      "many": [
+       300000,
+       700000
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       2000,
+       4500
+      ]
+     },
+     {
+      "kind": "pennsylvania-farmer",
+      "many": [
+       20,
+       60
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       2,
+       8
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       5,
+       20
+      ]
+     },
+     {
+      "kind": "log-house-pennsylvania",
+      "many": [
+       2,
+       8
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "scrub",
+    "rank": 8,
+    "share": 0.07,
+    "across": [
+     80,
+     300
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "kalm-travels-1",
+     "general-knowledge"
+    ],
+    "note": "Cut woods and old brick pits growing over. Kalm puts blackberry and smooth sumac among the seven commonest woody plants near the town.",
+    "holds": [
+     {
+      "kind": "smooth-sumac",
+      "many": [
+       20000,
+       80000
+      ]
+     },
+     {
+      "kind": "lowbush-blueberry",
+      "many": [
+       20000,
+       100000
+      ]
+     },
+     {
+      "kind": "red-maple",
+      "many": [
+       1000,
+       4000
+      ]
+     },
+     {
+      "kind": "black-oak",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "white-oak",
+      "many": [
+       300,
+       1500
+      ]
+     },
+     {
+      "kind": "eastern-box-turtle",
+      "many": [
+       100,
+       500
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       5000,
+       40000
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "forest",
+    "rank": 9,
+    "share": 0.06,
+    "across": [
+     200,
+     700
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "abrams-2006",
+     "kalm-travels-1",
+     "general-knowledge"
+    ],
+    "note": "Woods left west of the town. The mixture is that of the wider country, with fewer animals.",
+    "holds": [
+     {
+      "kind": "black-oak",
+      "many": [
+       8000,
+       11500
+      ]
+     },
+     {
+      "kind": "white-oak",
+      "many": [
+       6500,
+       10500
+      ]
+     },
+     {
+      "kind": "shagbark-hickory",
+      "many": [
+       5000,
+       9000
+      ]
+     },
+     {
+      "kind": "american-chestnut",
+      "many": [
+       1000,
+       5000
+      ]
+     },
+     {
+      "kind": "red-maple",
+      "many": [
+       1200,
+       3000
+      ]
+     },
+     {
+      "kind": "tulip-tree",
+      "many": [
+       900,
+       2000
+      ]
+     },
+     {
+      "kind": "pitch-pine",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "american-sycamore",
+      "many": [
+       20,
+       150
+      ]
+     },
+     {
+      "kind": "spicebush",
+      "many": [
+       20000,
+       80000
+      ]
+     },
+     {
+      "kind": "lowbush-blueberry",
+      "many": [
+       100000,
+       400000
+      ]
+     },
+     {
+      "kind": "mayapple",
+      "many": [
+       100000,
+       400000
+      ]
+     },
+     {
+      "kind": "eastern-grey-squirrel",
+      "many": [
+       50,
+       300
+      ]
+     },
+     {
+      "kind": "passenger-pigeon",
+      "many": [
+       0,
+       2000
+      ]
+     },
+     {
+      "kind": "eastern-box-turtle",
+      "many": [
+       200,
+       1000
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "delaware-valley-colonial",
+  "name": "The farm country of the lower Delaware",
+  "where": {
+   "at": [
+    -75.15,
+    39.95
+   ],
+   "within": 40000
+  },
+  "from": 1700,
+  "to": 1780,
+  "best": 1752,
+  "sure": "modelled",
+  "sources": [
+   "abrams-2006",
+   "kalm-travels-1",
+   "tredyffrin-farms",
+   "general-knowledge"
+  ],
+  "note": "The circle holds 5,027 square kilometres in Pennsylvania, New Jersey and Delaware. A farm near Philadelphia in 1760 had 125 to 145 acres, a little over half of it in crops, grass and garden. New Jersey was more wooded, so woods and swamp are set at just over half of all. All shares are worked out or guessed; none was measured. The sea is set 0.4 metres lower, as for the town.",
+  "climate": {
+   "sure": "guess",
+   "sources": [
+    "nws-philadelphia-normals",
+    "law-dome-co2-2006",
+    "general-knowledge"
+   ],
+   "note": "Heat is the mean of the modern normal high and low at the airport, made colder by 2.5 degrees in December to February, falling to 1.5 in June to August. That step stands for the Little Ice Age, later warming and the heat of the modern city; its size is a guess, for no table from the 1700s was opened. Rain is the modern normal, not moved. Carbon dioxide is measured: ice of 1749 to 1752 gives 276.4 to 277.2.",
+   "heat": [
+    -1.5,
+    -0.3,
+    4.2,
+    10.5,
+    16.1,
+    21.6,
+    24.4,
+    23.4,
+    19.3,
+    12.6,
+    6.4,
+    1.2
+   ],
+   "rain": [
+    80,
+    70,
+    101,
+    88,
+    85,
+    103,
+    111,
+    109,
+    112,
+    88,
+    74,
+    101
+   ],
+   "co2": 277,
+   "day": 24
+  },
+  "sea": -0.4,
+  "relief": {
+   "sure": "guess",
+   "sources": [
+    "general-knowledge"
+   ],
+   "height": [
+    10,
+    70
+   ],
+   "over": 2000,
+   "note": "Flat sands and clays south and east of the river, rolling hills of schist to the north and west."
+  },
+  "say": "Farms had opened about half of this country by 1752. Oak, hickory and chestnut woods stood between the fields. The Lenape had lost most of it by sale, pressure and fraud.",
+  "patches": [
+   {
+    "cover": "river",
+    "rank": 1,
+    "share": 0.03,
+    "across": [
+     500,
+     3000
+    ],
+    "lies": "low",
+    "ground": "mud",
+    "sure": "guess",
+    "sources": [
+     "kalm-travels-1",
+     "general-knowledge"
+    ],
+    "note": "Kalm gives the Delaware as about two miles wide at Wilmington and three quarters at Philadelphia. Fish are guesses for spring; the runs before the mills and later fisheries were not counted.",
+    "holds": [
+     {
+      "kind": "american-shad",
+      "many": [
+       3000,
+       20000
+      ]
+     },
+     {
+      "kind": "atlantic-sturgeon",
+      "many": [
+       50,
+       400
+      ]
+     },
+     {
+      "kind": "merchant-ship-1750s",
+      "many": [
+       0.2,
+       0.8
+      ]
+     },
+     {
+      "kind": "bald-eagle",
+      "many": [
+       0.05,
+       0.3
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "road",
+    "rank": 2,
+    "share": 0.015,
+    "across": [
+     6,
+     15
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "general-knowledge"
+    ],
+    "note": "Earth roads. The numbers are guesses.",
+    "holds": [
+     {
+      "kind": "farm-cart-colonial",
+      "many": [
+       3,
+       15
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       6,
+       30
+      ]
+     },
+     {
+      "kind": "pennsylvania-farmer",
+      "many": [
+       10,
+       40
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       0.3,
+       2
+      ]
+     },
+     {
+      "kind": "lenape-person-1750s",
+      "many": [
+       0.02,
+       0.2
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       5000,
+       15000
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "marsh",
+    "rank": 3,
+    "share": 0.04,
+    "across": [
+     200,
+     2000
+    ],
+    "lies": "water",
+    "ground": "mud",
+    "sure": "guess",
+    "sources": [
+     "general-knowledge"
+    ],
+    "note": "Freshwater and slightly salt marsh along the tidal river. Some was already banked and drained for hay.",
+    "holds": [
+     {
+      "kind": "wild-rice",
+      "many": [
+       2000000,
+       8000000
+      ]
+     },
+     {
+      "kind": "broadleaf-cattail",
+      "many": [
+       1000000,
+       5000000
+      ]
+     },
+     {
+      "kind": "american-bullfrog",
+      "many": [
+       500,
+       3000
+      ]
+     },
+     {
+      "kind": "bald-eagle",
+      "many": [
+       0.05,
+       0.2
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       1000,
+       20000
+      ]
+     },
+     {
+      "kind": "passenger-pigeon",
+      "many": [
+       0,
+       20
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "town",
+    "rank": 4,
+    "share": 0.005,
+    "across": [
+     200,
+     1000
+    ],
+    "lies": "water",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "general-knowledge"
+    ],
+    "note": "Villages and small towns such as Germantown, Chester and Burlington. Philadelphia itself has its own setting.",
+    "holds": [
+     {
+      "kind": "brick-row-house",
+      "many": [
+       10,
+       50
+      ]
+     },
+     {
+      "kind": "stone-farmhouse-pennsylvania",
+      "many": [
+       40,
+       100
+      ]
+     },
+     {
+      "kind": "log-house-pennsylvania",
+      "many": [
+       30,
+       80
+      ]
+     },
+     {
+      "kind": "philadelphia-townsperson",
+      "many": [
+       400,
+       1000
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       15,
+       50
+      ]
+     },
+     {
+      "kind": "free-black-philadelphian",
+      "many": [
+       1,
+       5
+      ]
+     },
+     {
+      "kind": "apple-tree-colonial",
+      "many": [
+       300,
+       1000
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       50,
+       120
+      ]
+     },
+     {
+      "kind": "cow-colonial",
+      "many": [
+       50,
+       120
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       60,
+       200
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "swamp",
+    "rank": 5,
+    "share": 0.04,
+    "across": [
+     100,
+     1000
+    ],
+    "lies": "low",
+    "ground": "mud",
+    "sure": "guess",
+    "sources": [
+     "kalm-travels-1",
+     "general-knowledge"
+    ],
+    "note": "Wet woods along the creeks and in New Jersey. White cedar grew there too but is not drawn. Kalm lists swamp oak, red maple, tupelo and sweet gum as common.",
+    "holds": [
+     {
+      "kind": "red-maple",
+      "many": [
+       12000,
+       25000
+      ]
+     },
+     {
+      "kind": "american-sycamore",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "tulip-tree",
+      "many": [
+       300,
+       1200
+      ]
+     },
+     {
+      "kind": "pitch-pine",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "spicebush",
+      "many": [
+       50000,
+       150000
+      ]
+     },
+     {
+      "kind": "american-bullfrog",
+      "many": [
+       200,
+       1500
+      ]
+     },
+     {
+      "kind": "eastern-grey-squirrel",
+      "many": [
+       30,
+       150
+      ]
+     },
+     {
+      "kind": "white-tailed-deer",
+      "many": [
+       1,
+       4
+      ]
+     },
+     {
+      "kind": "wild-turkey",
+      "many": [
+       1,
+       3
+      ]
+     },
+     {
+      "kind": "eastern-box-turtle",
+      "many": [
+       50,
+       400
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "pasture",
+    "rank": 6,
+    "share": 0.16,
+    "across": [
+     80,
+     400
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "modelled",
+    "sources": [
+     "tredyffrin-farms",
+     "general-knowledge"
+    ],
+    "note": "A tax list of 81 farms in 1767 gives means of 2.2 horses, 2.4 taxed cattle and 3.5 sheep over all farms, and true cattle perhaps twice that. At about 1.2 farms on each square kilometre of the whole country, their animals are set mostly on this cover. Pigs were not taxed and are a guess.",
+    "holds": [
+     {
+      "kind": "kentucky-bluegrass",
+      "many": [
+       20000000,
+       60000000
+      ]
+     },
+     {
+      "kind": "cow-colonial",
+      "many": [
+       25,
+       50
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       8,
+       16
+      ]
+     },
+     {
+      "kind": "sheep-colonial",
+      "many": [
+       15,
+       35
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       5,
+       15
+      ]
+     },
+     {
+      "kind": "white-oak",
+      "many": [
+       50,
+       250
+      ]
+     },
+     {
+      "kind": "shagbark-hickory",
+      "many": [
+       20,
+       100
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       1500,
+       3500
+      ]
+     },
+     {
+      "kind": "stone-farmhouse-pennsylvania",
+      "many": [
+       1,
+       2.5
+      ]
+     },
+     {
+      "kind": "pennsylvania-barn",
+      "many": [
+       1.5,
+       3
+      ]
+     },
+     {
+      "kind": "log-house-pennsylvania",
+      "many": [
+       1,
+       3
+      ]
+     },
+     {
+      "kind": "pennsylvania-farmer",
+      "many": [
+       4,
+       12
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       0.1,
+       0.5
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       10000,
+       100000
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "field",
+    "rank": 7,
+    "share": 0.14,
+    "across": [
+     60,
+     250
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "modelled",
+    "sources": [
+     "tredyffrin-farms",
+     "general-knowledge"
+    ],
+    "note": "Wheat took a third to a half of the grain land and maize about 8 of 26 to 28 acres. Plants on a square metre are a guess: 100 to 150 for wheat, one to two for maize. The number of enslaved people on farms is a guess.",
+    "holds": [
+     {
+      "kind": "bread-wheat-colonial",
+      "many": [
+       35000000,
+       70000000
+      ]
+     },
+     {
+      "kind": "maize-colonial",
+      "many": [
+       300000,
+       700000
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       2500,
+       4500
+      ]
+     },
+     {
+      "kind": "pennsylvania-farmer",
+      "many": [
+       20,
+       40
+      ]
+     },
+     {
+      "kind": "enslaved-pennsylvanian",
+      "many": [
+       0.5,
+       2
+      ]
+     },
+     {
+      "kind": "horse-colonial",
+      "many": [
+       2,
+       6
+      ]
+     },
+     {
+      "kind": "farm-cart-colonial",
+      "many": [
+       1,
+       4
+      ]
+     },
+     {
+      "kind": "stone-farmhouse-pennsylvania",
+      "many": [
+       1,
+       2
+      ]
+     },
+     {
+      "kind": "log-house-pennsylvania",
+      "many": [
+       1.5,
+       4
+      ]
+     },
+     {
+      "kind": "pennsylvania-barn",
+      "many": [
+       1.5,
+       3
+      ]
+     },
+     {
+      "kind": "passenger-pigeon",
+      "many": [
+       0,
+       300
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "scrub",
+    "rank": 8,
+    "share": 0.07,
+    "across": [
+     60,
+     300
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "guess",
+    "sources": [
+     "tredyffrin-farms",
+     "kalm-travels-1",
+     "general-knowledge"
+    ],
+    "note": "Worn fields left to rest and cut woods coming back.",
+    "holds": [
+     {
+      "kind": "smooth-sumac",
+      "many": [
+       10000,
+       60000
+      ]
+     },
+     {
+      "kind": "lowbush-blueberry",
+      "many": [
+       20000,
+       150000
+      ]
+     },
+     {
+      "kind": "red-maple",
+      "many": [
+       1000,
+       4000
+      ]
+     },
+     {
+      "kind": "black-oak",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "american-chestnut",
+      "many": [
+       200,
+       1500
+      ]
+     },
+     {
+      "kind": "pitch-pine",
+      "many": [
+       200,
+       1500
+      ]
+     },
+     {
+      "kind": "white-tailed-deer",
+      "many": [
+       1,
+       5
+      ]
+     },
+     {
+      "kind": "wild-turkey",
+      "many": [
+       1,
+       4
+      ]
+     },
+     {
+      "kind": "eastern-box-turtle",
+      "many": [
+       200,
+       1000
+      ]
+     },
+     {
+      "kind": "cow-colonial",
+      "many": [
+       3,
+       10
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       5000,
+       40000
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "orchard",
+    "rank": 9,
+    "share": 0.02,
+    "across": [
+     50,
+     150
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "modelled",
+    "sources": [
+     "kalm-travels-1",
+     "tredyffrin-farms",
+     "general-knowledge"
+    ],
+    "note": "An acre or more on a farm of about 130. Kalm says that nearly every countryman had one. Spacing is a guess.",
+    "holds": [
+     {
+      "kind": "apple-tree-colonial",
+      "many": [
+       3500,
+       6500
+      ]
+     },
+     {
+      "kind": "peach-tree-colonial",
+      "many": [
+       2500,
+       5500
+      ]
+     },
+     {
+      "kind": "kentucky-bluegrass",
+      "many": [
+       20000000,
+       50000000
+      ]
+     },
+     {
+      "kind": "worm-fence",
+      "many": [
+       2000,
+       4500
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       10,
+       50
+      ]
+     },
+     {
+      "kind": "pennsylvania-farmer",
+      "many": [
+       5,
+       20
+      ]
+     },
+     {
+      "kind": "stone-farmhouse-pennsylvania",
+      "many": [
+       1,
+       3
+      ]
+     },
+     {
+      "kind": "common-eastern-firefly",
+      "many": [
+       10000,
+       80000
+      ]
+     }
+    ]
+   },
+   {
+    "cover": "forest",
+    "rank": 10,
+    "share": 0.48,
+    "across": [
+     300,
+     3000
+    ],
+    "lies": "any",
+    "ground": "soil",
+    "sure": "modelled",
+    "sources": [
+     "abrams-2006",
+     "general-knowledge"
+    ],
+    "note": "Two surveys of witness trees in southeastern Pennsylvania give black oak 33 percent in both; white oak 17 and 30, hickory 15 and 28, chestnut 15 in one and not among the leading trees in the other. The shares here lie between them, of about 23,000 to 43,000 trees over 10 centimetres. Lesser trees, shrubs, herbs and all animals are guesses. Surveyors may have passed over small or short-lived trees.",
+    "holds": [
+     {
+      "kind": "black-oak",
+      "many": [
+       8000,
+       11500
+      ]
+     },
+     {
+      "kind": "white-oak",
+      "many": [
+       6500,
+       10500
+      ]
+     },
+     {
+      "kind": "shagbark-hickory",
+      "many": [
+       5000,
+       9000
+      ]
+     },
+     {
+      "kind": "american-chestnut",
+      "many": [
+       1000,
+       5000
+      ]
+     },
+     {
+      "kind": "red-maple",
+      "many": [
+       1200,
+       3000
+      ]
+     },
+     {
+      "kind": "tulip-tree",
+      "many": [
+       900,
+       2000
+      ]
+     },
+     {
+      "kind": "pitch-pine",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "american-sycamore",
+      "many": [
+       20,
+       150
+      ]
+     },
+     {
+      "kind": "spicebush",
+      "many": [
+       20000,
+       80000
+      ]
+     },
+     {
+      "kind": "lowbush-blueberry",
+      "many": [
+       100000,
+       400000
+      ]
+     },
+     {
+      "kind": "mayapple",
+      "many": [
+       100000,
+       400000
+      ]
+     },
+     {
+      "kind": "eastern-grey-squirrel",
+      "many": [
+       50,
+       300
+      ]
+     },
+     {
+      "kind": "passenger-pigeon",
+      "many": [
+       0,
+       2000
+      ]
+     },
+     {
+      "kind": "white-tailed-deer",
+      "many": [
+       1,
+       4
+      ]
+     },
+     {
+      "kind": "wild-turkey",
+      "many": [
+       1,
+       5
+      ]
+     },
+     {
+      "kind": "eastern-box-turtle",
+      "many": [
+       200,
+       1000
+      ]
+     },
+     {
+      "kind": "pig-colonial",
+      "many": [
+       8,
+       18
+      ]
+     },
+     {
+      "kind": "lenape-person-1750s",
+      "many": [
+       0.005,
+       0.04
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "appalachia-coast-late-cretaceous",
+  "name": "The coast of Appalachia, at Philadelphia",
+  "where": {
+   "at": [
+    -75.15,
+    39.95
+   ],
+   "within": 25000
+  },
+  "from": -68000000,
+  "to": -66050000,
+  "best": -66100000,
+  "climate": {
+   "heat": [
+    12.5,
+    13.5,
+    16.3,
+    20,
+    23.8,
+    26.5,
+    27.5,
+    26.5,
+    23.8,
+    20,
+    16.3,
+    13.5
+   ],
+   "rain": [
+    100,
+    95,
+    105,
+    100,
+    105,
+    115,
+    130,
+    130,
+    115,
+    100,
+    100,
+    105
+   ],
+   "co2": 624,
+   "day": 23.5,
+   "sure": "modelled",
+   "sources": [
+    "ohora-2022",
+    "fna-history",
+    "milligan-2019",
+    "agu-day-2020",
+    "known"
+   ],
+   "note": "Yearly mean set at 20 degrees: shells and models give about 20 to 21 at 40 degrees north, while plants of the southeast suggest over 20 and perhaps over 25. Months are a cosine about that mean with 15 degrees between coldest and warmest, a guess for a mild coast; growth rings are weak, so the range may have been less. No rain figure for this coast was found: 1,300 mm, a little wetter in summer, is a guess. Carbon dioxide is 624 parts in a million from Ginkgo leaves (454 to 882); others say about 1,000. The day comes from 372 days in a year."
+  },
+  "sea": 70,
+  "lay": {
+   "at": [
+    -50,
+    40
+   ],
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "Latitude about 40 north, worked out from a remembered magnetic pole for North America near 75 north, 160 west; good to about 4 degrees. The longitude is a rough guess from the narrower Atlantic, good to about 8 degrees."
+  },
+  "relief": {
+   "height": [
+    2,
+    25
+   ],
+   "over": 5000,
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "A flat coastal plain against the worn-down hard rock of the Piedmont. No measurement."
+  },
+  "patches": [
+   {
+    "cover": "river",
+    "rank": 1,
+    "share": 0.04,
+    "across": [
+     50,
+     600
+    ],
+    "lies": "low",
+    "ground": "water",
+    "holds": [
+     {
+      "kind": "gar-appalachia",
+      "many": [
+       200,
+       2000
+      ]
+     },
+     {
+      "kind": "softshell-turtle-cretaceous",
+      "many": [
+       30,
+       200
+      ]
+     },
+     {
+      "kind": "borealosuchus-appalachia",
+      "many": [
+       3,
+       15
+      ]
+     },
+     {
+      "kind": "thoracosaurus",
+      "many": [
+       0.3,
+       3
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "wiki-ellisdale",
+     "known"
+    ],
+    "note": "Rivers must have crossed the plain, for they brought clay and sand to the shelf. None is traced here."
+   },
+   {
+    "cover": "sea",
+    "rank": 2,
+    "share": 0.22,
+    "across": [
+     3000,
+     20000
+    ],
+    "lies": "low",
+    "ground": "sea-water",
+    "holds": [
+     {
+      "kind": "sand-tiger-shark-cretaceous",
+      "many": [
+       5,
+       50
+      ]
+     },
+     {
+      "kind": "sabre-fish-enchodus",
+      "many": [
+       200,
+       3000
+      ]
+     },
+     {
+      "kind": "euclastes",
+      "many": [
+       0.3,
+       3
+      ]
+     },
+     {
+      "kind": "thoracosaurus",
+      "many": [
+       0.2,
+       2
+      ]
+     },
+     {
+      "kind": "hyposaurus",
+      "many": [
+       0.2,
+       2
+      ]
+     },
+     {
+      "kind": "mosasaurus-hoffmanni",
+      "many": [
+       0.01,
+       0.1
+      ]
+     },
+     {
+      "kind": "pycnodonte-oyster",
+      "many": [
+       50000,
+       2000000
+      ]
+     },
+     {
+      "kind": "sphenodiscus",
+      "many": [
+       50,
+       1000
+      ]
+     },
+     {
+      "kind": "hoploparia-lobster",
+      "many": [
+       1000,
+       20000
+      ]
+     }
+    ],
+    "sure": "modelled",
+    "sources": [
+     "rutgers-navesink",
+     "edelman-2021",
+     "known"
+    ],
+    "note": "Lies on the southeast side. Kinds are found in the beds next to it; numbers are guessed."
+   },
+   {
+    "cover": "beach",
+    "rank": 3,
+    "share": 0.02,
+    "across": [
+     30,
+     200
+    ],
+    "lies": "water",
+    "ground": "sand",
+    "holds": [
+     {
+      "kind": "shorebird-late-cretaceous",
+      "many": [
+       100,
+       1000
+      ]
+     },
+     {
+      "kind": "thoracosaurus",
+      "many": [
+       0.5,
+       5
+      ]
+     },
+     {
+      "kind": "ornithomimosaur-appalachia",
+      "many": [
+       0.1,
+       1
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "No beach of the time survives here."
+   },
+   {
+    "cover": "marsh",
+    "rank": 4,
+    "share": 0.1,
+    "across": [
+     100,
+     2000
+    ],
+    "lies": "water",
+    "ground": "mud",
+    "holds": [
+     {
+      "kind": "horsetail-cretaceous",
+      "many": [
+       1000000,
+       8000000
+      ]
+     },
+     {
+      "kind": "pioneer-fern-kpg",
+      "many": [
+       50000,
+       300000
+      ]
+     },
+     {
+      "kind": "gunnera-cretaceous",
+      "many": [
+       200,
+       3000
+      ]
+     },
+     {
+      "kind": "hadrosaur-new-jersey",
+      "many": [
+       0.3,
+       2.5
+      ]
+     },
+     {
+      "kind": "shorebird-late-cretaceous",
+      "many": [
+       20,
+       200
+      ]
+     },
+     {
+      "kind": "borealosuchus-appalachia",
+      "many": [
+       2,
+       10
+      ]
+     },
+     {
+      "kind": "taphrosphys",
+      "many": [
+       10,
+       60
+      ]
+     },
+     {
+      "kind": "frog-appalachia",
+      "many": [
+       3000,
+       30000
+      ]
+     },
+     {
+      "kind": "dragonfly-cretaceous",
+      "many": [
+       1000,
+       10000
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "There were no salt-marsh grasses. What held the tidal edge is not known; horsetails and ferns are a filling."
+   },
+   {
+    "cover": "swamp",
+    "rank": 5,
+    "share": 0.17,
+    "across": [
+     300,
+     4000
+    ],
+    "lies": "low",
+    "ground": "mud",
+    "holds": [
+     {
+      "kind": "bald-cypress-cretaceous",
+      "many": [
+       15000,
+       35000
+      ]
+     },
+     {
+      "kind": "dawn-redwood-cretaceous",
+      "many": [
+       2000,
+       6000
+      ]
+     },
+     {
+      "kind": "plane-tree-cretaceous",
+      "many": [
+       500,
+       2000
+      ]
+     },
+     {
+      "kind": "palm-cretaceous",
+      "many": [
+       1000,
+       4000
+      ]
+     },
+     {
+      "kind": "tree-fern-cretaceous",
+      "many": [
+       1000,
+       4000
+      ]
+     },
+     {
+      "kind": "ground-fern-cretaceous",
+      "many": [
+       100000,
+       500000
+      ]
+     },
+     {
+      "kind": "gunnera-cretaceous",
+      "many": [
+       500,
+       5000
+      ]
+     },
+     {
+      "kind": "borealosuchus-appalachia",
+      "many": [
+       2,
+       10
+      ]
+     },
+     {
+      "kind": "softshell-turtle-cretaceous",
+      "many": [
+       20,
+       150
+      ]
+     },
+     {
+      "kind": "taphrosphys",
+      "many": [
+       5,
+       50
+      ]
+     },
+     {
+      "kind": "frog-appalachia",
+      "many": [
+       5000,
+       50000
+      ]
+     },
+     {
+      "kind": "dragonfly-cretaceous",
+      "many": [
+       1000,
+       10000
+      ]
+     },
+     {
+      "kind": "hadrosaur-new-jersey",
+      "many": [
+       0.2,
+       2
+      ]
+     },
+     {
+      "kind": "dryptosaurus",
+      "many": [
+       0.01,
+       0.06
+      ]
+     },
+     {
+      "kind": "stagodontid-appalachia",
+      "many": [
+       5,
+       30
+      ]
+     }
+    ],
+    "sure": "modelled",
+    "sources": [
+     "wiki-ellisdale",
+     "known"
+    ],
+    "note": "Coastal wetland is known from Ellisdale, some 9 million years earlier. Its share and the numbers are guessed."
+   },
+   {
+    "cover": "forest",
+    "rank": 6,
+    "share": 0.45,
+    "across": [
+     1000,
+     8000
+    ],
+    "lies": "high",
+    "ground": "soil",
+    "holds": [
+     {
+      "kind": "laurel-cretaceous",
+      "many": [
+       5000,
+       12000
+      ]
+     },
+     {
+      "kind": "walnut-kin-cretaceous",
+      "many": [
+       4500,
+       10000
+      ]
+     },
+     {
+      "kind": "plane-tree-cretaceous",
+      "many": [
+       2500,
+       6000
+      ]
+     },
+     {
+      "kind": "tulip-tree-cretaceous",
+      "many": [
+       2000,
+       5000
+      ]
+     },
+     {
+      "kind": "dawn-redwood-cretaceous",
+      "many": [
+       2000,
+       6000
+      ]
+     },
+     {
+      "kind": "araucaria-cretaceous",
+      "many": [
+       500,
+       2500
+      ]
+     },
+     {
+      "kind": "bald-cypress-cretaceous",
+      "many": [
+       300,
+       1000
+      ]
+     },
+     {
+      "kind": "palm-cretaceous",
+      "many": [
+       2200,
+       6000
+      ]
+     },
+     {
+      "kind": "tree-fern-cretaceous",
+      "many": [
+       1500,
+       5000
+      ]
+     },
+     {
+      "kind": "ground-fern-cretaceous",
+      "many": [
+       100000,
+       600000
+      ]
+     },
+     {
+      "kind": "dryptosaurus",
+      "many": [
+       0.01,
+       0.08
+      ]
+     },
+     {
+      "kind": "hadrosaur-new-jersey",
+      "many": [
+       0.2,
+       1.5
+      ]
+     },
+     {
+      "kind": "lambeosaur-new-jersey",
+      "many": [
+       0.02,
+       0.3
+      ]
+     },
+     {
+      "kind": "nodosaur-appalachia",
+      "many": [
+       0.05,
+       0.4
+      ]
+     },
+     {
+      "kind": "ornithomimosaur-appalachia",
+      "many": [
+       0.3,
+       2
+      ]
+     },
+     {
+      "kind": "dromaeosaur-new-jersey",
+      "many": [
+       0.1,
+       0.6
+      ]
+     },
+     {
+      "kind": "multituberculate-appalachia",
+      "many": [
+       200,
+       1500
+      ]
+     },
+     {
+      "kind": "stagodontid-appalachia",
+      "many": [
+       2,
+       15
+      ]
+     },
+     {
+      "kind": "lizard-appalachia",
+      "many": [
+       300,
+       3000
+      ]
+     },
+     {
+      "kind": "frog-appalachia",
+      "many": [
+       500,
+       5000
+      ]
+     },
+     {
+      "kind": "beetle-cretaceous",
+      "many": [
+       500000,
+       5000000
+      ]
+     }
+    ],
+    "sure": "modelled",
+    "sources": [
+     "fna-history",
+     "wiki-ellisdale",
+     "meiri-density",
+     "known"
+    ],
+    "note": "Trees over 10 cm come to about 20,000 to 53,000, tree ferns included, as in warm forests today. The mixture is guessed from pollen, older leaves and general knowledge. The canopy may have been more open than drawn. Large animals follow Damuth's rule: about 17,000 times the weight in grams to the power of minus 0.75, some 0.2 to 0.4 on a square kilometre at 2 to 3 tonnes, widened upwards for slower bodies, and ten to twenty times fewer for hunters. A published range for Tyrannosaurus is 0.00058 to 0.14. "
+   }
+  ],
+  "say": "Philadelphia lay on or beside the shore of a warm sea. Behind it stood evergreen forest and cypress-like swamp with no grass, home to duck-billed dinosaurs and the hunter Dryptosaurus.",
+  "sure": "modelled",
+  "sources": [
+   "rutgers-navesink",
+   "wiki-new-egypt",
+   "brownstein-2019-nj",
+   "usgs-nj-sequences",
+   "kpg-date"
+  ],
+  "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. "
+ },
+ {
+  "id": "atlantic-shelf-late-cretaceous",
+  "name": "The shallow sea over New Jersey",
+  "where": {
+   "box": [
+    -74.85,
+    39,
+    -73.9,
+    40.45
+   ]
+  },
+  "from": -68000000,
+  "to": -66050000,
+  "best": -66100000,
+  "climate": {
+   "heat": [
+    12.5,
+    13.5,
+    16.3,
+    20,
+    23.8,
+    26.5,
+    27.5,
+    26.5,
+    23.8,
+    20,
+    16.3,
+    13.5
+   ],
+   "rain": [
+    100,
+    95,
+    105,
+    100,
+    105,
+    115,
+    130,
+    130,
+    115,
+    100,
+    100,
+    105
+   ],
+   "co2": 624,
+   "day": 23.5,
+   "sure": "modelled",
+   "sources": [
+    "ohora-2022",
+    "fna-history",
+    "milligan-2019",
+    "agu-day-2020",
+    "known"
+   ],
+   "note": "Yearly mean set at 20 degrees: shells and models give about 20 to 21 at 40 degrees north, while plants of the southeast suggest over 20 and perhaps over 25. Months are a cosine about that mean with 15 degrees between coldest and warmest, a guess for a mild coast; growth rings are weak, so the range may have been less. No rain figure for this coast was found: 1,300 mm, a little wetter in summer, is a guess. Carbon dioxide is 624 parts in a million from Ginkgo leaves (454 to 882); others say about 1,000. The day comes from 372 days in a year. This is the air over the water, taken to be the same as at the coast."
+  },
+  "sea": 70,
+  "lay": {
+   "at": [
+    -49.5,
+    39.8
+   ],
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "Latitude about 40 north, worked out from a remembered magnetic pole for North America near 75 north, 160 west; good to about 4 degrees. The longitude is a rough guess from the narrower Atlantic, good to about 8 degrees."
+  },
+  "relief": {
+   "height": [
+    0.2,
+    3
+   ],
+   "over": 5000,
+   "sure": "modelled",
+   "sources": [
+    "edelman-2021",
+    "rutgers-navesink"
+   ],
+   "note": "The shelf was a smooth ramp without a sharp edge. A dig shows unevenness of centimetres to decimetres; the wider figure is a guess."
+  },
+  "patches": [
+   {
+    "cover": "sea",
+    "rank": 1,
+    "share": 0.55,
+    "across": [
+     5000,
+     40000
+    ],
+    "lies": "low",
+    "ground": "sand",
+    "holds": [
+     {
+      "kind": "mosasaurus-hoffmanni",
+      "many": [
+       0.01,
+       0.12
+      ]
+     },
+     {
+      "kind": "euclastes",
+      "many": [
+       0.3,
+       3
+      ]
+     },
+     {
+      "kind": "crow-shark",
+      "many": [
+       0.3,
+       4
+      ]
+     },
+     {
+      "kind": "sand-tiger-shark-cretaceous",
+      "many": [
+       5,
+       50
+      ]
+     },
+     {
+      "kind": "sabre-fish-enchodus",
+      "many": [
+       300,
+       5000
+      ]
+     },
+     {
+      "kind": "sphenodiscus",
+      "many": [
+       100,
+       2000
+      ]
+     },
+     {
+      "kind": "pycnodonte-oyster",
+      "many": [
+       100000,
+       5000000
+      ]
+     },
+     {
+      "kind": "hoploparia-lobster",
+      "many": [
+       2000,
+       50000
+      ]
+     },
+     {
+      "kind": "hyposaurus",
+      "many": [
+       0.1,
+       1.5
+      ]
+     },
+     {
+      "kind": "thoracosaurus",
+      "many": [
+       0.05,
+       0.8
+      ]
+     }
+    ],
+    "sure": "modelled",
+    "sources": [
+     "edelman-2021",
+     "wiki-new-egypt",
+     "known"
+    ],
+    "note": "The inner side, on dark green glauconite sand, perhaps 20 to 60 m deep (a guess). The kinds are found; the numbers are guessed from body size and living shelves."
+   },
+   {
+    "cover": "sea",
+    "rank": 2,
+    "share": 0.45,
+    "across": [
+     5000,
+     40000
+    ],
+    "lies": "low",
+    "ground": "mud",
+    "holds": [
+     {
+      "kind": "mosasaurus-hoffmanni",
+      "many": [
+       0.01,
+       0.1
+      ]
+     },
+     {
+      "kind": "euclastes",
+      "many": [
+       0.1,
+       1.5
+      ]
+     },
+     {
+      "kind": "crow-shark",
+      "many": [
+       0.3,
+       3
+      ]
+     },
+     {
+      "kind": "sand-tiger-shark-cretaceous",
+      "many": [
+       1,
+       15
+      ]
+     },
+     {
+      "kind": "sabre-fish-enchodus",
+      "many": [
+       300,
+       5000
+      ]
+     },
+     {
+      "kind": "sphenodiscus",
+      "many": [
+       30,
+       600
+      ]
+     },
+     {
+      "kind": "pycnodonte-oyster",
+      "many": [
+       20000,
+       1000000
+      ]
+     },
+     {
+      "kind": "hoploparia-lobster",
+      "many": [
+       1000,
+       20000
+      ]
+     }
+    ],
+    "sure": "modelled",
+    "sources": [
+     "miller-2010-kpg",
+     "rutgers-navesink",
+     "known"
+    ],
+    "note": "The outer side, with limy clay. At Bass River the water was about 60 to 100 m deep. Fewer fossils of large animals are known from cores, so the kinds are carried over from the inner side."
+   }
+  ],
+  "say": "A warm sea covered southern New Jersey, with oysters on dark green sand and mosasaurs above them. Its floor is now the marl that farmers once dug as fertiliser.",
+  "sure": "measured",
+  "sources": [
+   "rutgers-navesink",
+   "wiki-new-egypt",
+   "edelman-2021",
+   "miller-2010-kpg"
+  ],
+  "note": "That this was open shelf is certain from the Navesink, New Egypt and Tinton beds and from cores. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. "
+ },
+ {
+  "id": "after-the-impact",
+  "name": "The same coast after the impact",
+  "where": {
+   "at": [
+    -75.15,
+    39.95
+   ],
+   "within": 25000
+  },
+  "from": -66050000,
+  "to": -66020000,
+  "best": -66049000,
+  "climate": {
+   "heat": [
+    13.5,
+    14.5,
+    17.3,
+    21,
+    24.8,
+    27.5,
+    28.5,
+    27.5,
+    24.8,
+    21,
+    17.3,
+    14.5
+   ],
+   "rain": [
+    100,
+    95,
+    105,
+    100,
+    105,
+    115,
+    130,
+    130,
+    115,
+    100,
+    100,
+    105
+   ],
+   "co2": 873,
+   "day": 23.5,
+   "sure": "guess",
+   "sources": [
+    "ohora-2022",
+    "fna-history",
+    "milligan-2019",
+    "agu-day-2020",
+    "known"
+   ],
+   "note": "Months as before the impact, plus 1 degree, a guess for the warmer greenhouse that followed. Carbon dioxide is 873 parts in a million, from fern leaves just after the boundary (550 to 1,414). The first years were dark and very cold, which twelve plain months cannot show. Rain is a guess."
+  },
+  "sea": 70,
+  "lay": {
+   "at": [
+    -50,
+    40
+   ],
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "Latitude about 40 north, worked out from a remembered magnetic pole for North America near 75 north, 160 west; good to about 4 degrees. The longitude is a rough guess from the narrower Atlantic, good to about 8 degrees."
+  },
+  "relief": {
+   "height": [
+    2,
+    25
+   ],
+   "over": 5000,
+   "sure": "guess",
+   "sources": [
+    "known"
+   ],
+   "note": "As before the impact."
+  },
+  "patches": [
+   {
+    "cover": "river",
+    "rank": 1,
+    "share": 0.04,
+    "across": [
+     50,
+     600
+    ],
+    "lies": "low",
+    "ground": "water",
+    "holds": [
+     {
+      "kind": "gar-appalachia",
+      "many": [
+       50,
+       1000
+      ]
+     },
+     {
+      "kind": "softshell-turtle-cretaceous",
+      "many": [
+       20,
+       150
+      ]
+     },
+     {
+      "kind": "borealosuchus-appalachia",
+      "many": [
+       2,
+       12
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "The same groups that lived on in western rivers."
+   },
+   {
+    "cover": "sea",
+    "rank": 2,
+    "share": 0.24,
+    "across": [
+     3000,
+     20000
+    ],
+    "lies": "low",
+    "ground": "sea-water",
+    "holds": [
+     {
+      "kind": "euclastes",
+      "many": [
+       0.05,
+       1
+      ]
+     },
+     {
+      "kind": "hyposaurus",
+      "many": [
+       0.05,
+       1
+      ]
+     },
+     {
+      "kind": "thoracosaurus",
+      "many": [
+       0.05,
+       1
+      ]
+     },
+     {
+      "kind": "sand-tiger-shark-cretaceous",
+      "many": [
+       1,
+       20
+      ]
+     },
+     {
+      "kind": "pycnodonte-oyster",
+      "many": [
+       10000,
+       500000
+      ]
+     },
+     {
+      "kind": "hoploparia-lobster",
+      "many": [
+       500,
+       10000
+      ]
+     }
+    ],
+    "sure": "modelled",
+    "sources": [
+     "wiki-new-egypt",
+     "edelman-2021",
+     "known"
+    ],
+    "note": "Mosasaurs are gone. Ammonites may have lingered for a short time in New Jersey, which is disputed, so they are left out. These survivors are known from beds about the boundary; numbers are guessed."
+   },
+   {
+    "cover": "beach",
+    "rank": 3,
+    "share": 0.02,
+    "across": [
+     30,
+     200
+    ],
+    "lies": "water",
+    "ground": "sand",
+    "holds": [
+     {
+      "kind": "shorebird-late-cretaceous",
+      "many": [
+       5,
+       200
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "Some lines of birds lived through. Whether these waders did is not known."
+   },
+   {
+    "cover": "swamp",
+    "rank": 4,
+    "share": 0.2,
+    "across": [
+     300,
+     4000
+    ],
+    "lies": "low",
+    "ground": "mud",
+    "holds": [
+     {
+      "kind": "bald-cypress-cretaceous",
+      "many": [
+       1000,
+       15000
+      ]
+     },
+     {
+      "kind": "dawn-redwood-cretaceous",
+      "many": [
+       500,
+       4000
+      ]
+     },
+     {
+      "kind": "pioneer-fern-kpg",
+      "many": [
+       200000,
+       1500000
+      ]
+     },
+     {
+      "kind": "horsetail-cretaceous",
+      "many": [
+       100000,
+       1000000
+      ]
+     },
+     {
+      "kind": "softshell-turtle-cretaceous",
+      "many": [
+       10,
+       100
+      ]
+     },
+     {
+      "kind": "borealosuchus-appalachia",
+      "many": [
+       1,
+       8
+      ]
+     },
+     {
+      "kind": "frog-appalachia",
+      "many": [
+       1000,
+       30000
+      ]
+     },
+     {
+      "kind": "dragonfly-cretaceous",
+      "many": [
+       500,
+       5000
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "known"
+    ],
+    "note": "Animals of fresh water came through better than those of dry land, as known from the west. Swamp conifers returned early there too."
+   },
+   {
+    "cover": "scrub",
+    "rank": 5,
+    "share": 0.5,
+    "across": [
+     1000,
+     10000
+    ],
+    "lies": "high",
+    "ground": "soil",
+    "holds": [
+     {
+      "kind": "pioneer-fern-kpg",
+      "many": [
+       1000000,
+       5000000
+      ]
+     },
+     {
+      "kind": "ground-fern-cretaceous",
+      "many": [
+       100000,
+       800000
+      ]
+     },
+     {
+      "kind": "tree-fern-cretaceous",
+      "many": [
+       100,
+       1500
+      ]
+     },
+     {
+      "kind": "walnut-kin-cretaceous",
+      "many": [
+       50,
+       1500
+      ]
+     },
+     {
+      "kind": "plane-tree-cretaceous",
+      "many": [
+       50,
+       1000
+      ]
+     },
+     {
+      "kind": "multituberculate-appalachia",
+      "many": [
+       50,
+       1000
+      ]
+     },
+     {
+      "kind": "beetle-cretaceous",
+      "many": [
+       500000,
+       5000000
+      ]
+     }
+    ],
+    "sure": "guess",
+    "sources": [
+     "milligan-2019",
+     "known"
+    ],
+    "note": "A cover of ferns with young trees. The fern layer is known from western North America. No local count was found for this coast, and how long it lasted here is unknown."
+   }
+  ],
+  "say": "An asteroid struck Mexico, and the large animals were gone. Ferns spread over the dead forest, while small mammals, turtles, crocodiles and frogs lived on.",
+  "sure": "guess",
+  "sources": [
+   "kpg-date",
+   "milligan-2019",
+   "fna-history",
+   "known"
+  ],
+  "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. "
+ }
+]

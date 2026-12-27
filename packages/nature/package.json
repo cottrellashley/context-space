@@ -1,0 +1,14 @@
+{
+  "name": "@hkp/nature",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What would be at a place at a date, and what things are made of all the way down, as data for a generator.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./settings.json": "./src/data/settings.json",
+    "./kinds.json": "./src/data/kinds.json",
+    "./steps.json": "./src/data/steps.json",
+    "./sources.json": "./src/data/sources.json"
+  }
+}
