@@ -32,14 +32,32 @@ struct Room {
   dot_: vec2f,
   /// How far around itself a spot is shaded by what stands there, in the room. The second number is for the sky.
   reach: vec2f,
+  /// The paper that the picture is drawn on lies still on the ground. This says where on it a pixel is: x and y of the top
+  /// left corner, and how much of it a pixel is wide.
+  paper: vec3f,
+  /// How much is shown of the next finer grain of the paper.
+  finer: f32,
+  /// The same corner for that finer grain.
+  paper_finer: vec2f,
   beat: f32,
   /// Metres in 1 of the room.
   metres: f32,
+  /// How high the middle of the room is above the sea, in metres.
+  base: f32,
 }
 
 @group(0) @binding(0) var<uniform> room: Room;
 @group(0) @binding(1) var smooth_: sampler;
 @group(0) @binding(2) var round_: sampler;
+@group(0) @binding(3) var chance_: texture_2d<f32>;
+
+/// Four numbers from -1 to 1 that change slowly from place to place, for all that no hand does evenly. They belong to the
+/// paper, so they move with the ground. `px` counts from the top left.
+fn drift(px: vec2f) -> vec4f {
+  let first = textureSampleLevel(chance_, round_, room.paper.xy + px * room.paper.z, 0.0);
+  if (room.finer <= 0.0) { return first; }
+  return mix(first, textureSampleLevel(chance_, round_, room.paper_finer + px * room.paper.z * 2.0, 0.0), room.finer);
+}
 
 /// How far along the line of sight something lies, from the depth of its pixel. 0 is as far as the middle.
 fn far_of(depth: f32) -> f32 {

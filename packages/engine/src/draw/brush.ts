@@ -1,4 +1,12 @@
-import type { Form, List, Now, Solid, State, Record as Thing } from '@hkp/contract';
+import {
+  type Form,
+  type List,
+  moment,
+  type Now,
+  type Solid,
+  type State,
+  type Record as Thing,
+} from '@hkp/contract';
 import { type Files, type ShapeOnChip, shapeOnChip } from './shape.ts';
 import type { Structs } from './struct.ts';
 import { faultsOf, type Shader, solidOf, structsOf } from './words.ts';
@@ -6,6 +14,13 @@ import { faultsOf, type Shader, solidOf, structsOf } from './words.ts';
 /** The pictures that a solid is laid down in. See `layers.wgsl`. */
 export const LAYERS: readonly GPUTextureFormat[] = ['rgba8unorm-srgb', 'rg16float', 'rgba8unorm', 'r32uint'];
 export const DEPTH: GPUTextureFormat = 'depth32float';
+/** What is laid down for a plate, before its outlines are found. See `Raw` in the same file. */
+export const RAW: readonly GPUTextureFormat[] = [
+  ...(['rgba8unorm-srgb', 'rg16float', 'r32uint', 'r32float', 'r8unorm', 'rgba16uint'] as const),
+];
+
+/** What something is laid down for: the screen, a plate, or what the lamp sees and what is seen from straight above. */
+export type For = 'screen' | 'plate' | 'lamp' | 'above';
 
 /** What all brushes of a painter share. */
 export interface Tray {
@@ -91,13 +106,37 @@ export class Brush {
     return this.form.state?.(now, { numbers, radius, record }) ?? numbers;
   }
 
-  /** Lays the thing down, or its shade if `shade` says for which of the two pictures. */
-  draw(pass: GPURenderPassEncoder, shade?: number): void {
+  /**
+   * The same for something that is drawn once and kept. It is told for the middle of the time in which nobody sees a change,
+   * so it does not matter on which date it was drawn. `key` is the same for all of that time.
+   */
+  kept(
+    now: Now,
+    record: Thing,
+    radius: number,
+    numbers: Readonly<{ [name: string]: number }>,
+  ): { readonly state: State; readonly key: string } {
+    const span = this.form.holds?.(now, { numbers, radius, record });
+    if (!span) {
+      const state = this.state(now, record, radius, numbers);
+      return { state, key: JSON.stringify(state) };
+    }
+    const when = moment((span[0] + span[1]) / 2);
+    return { state: this.state({ ...now, when }, record, radius, numbers), key: span.join() };
+  }
+
+  /** Whether the lines of its pen follow a rule of its own. */
+  get ruled(): boolean {
+    return this.form.parts.some((p) => /\.rule\b/.test(p.shader));
+  }
+
+  draw(pass: GPURenderPassEncoder, to: For): void {
     pass.setBindGroup(2, this.#lists);
     for (const s of this.#solids) {
-      if (shade !== undefined && !s.shades) continue;
-      pass.setPipeline(shade === undefined ? s.seen : s.shades![shade]!);
-      const shape = shade === undefined ? s.shape : s.casts;
+      const pipe = s.pipes[to];
+      if (!pipe) continue;
+      pass.setPipeline(pipe);
+      const shape = to === 'screen' || to === 'plate' ? s.shape : s.casts;
       const zeros = noneOf(s.device);
       const { at = zeros, normal = zeros, uv = zeros, colour = zeros } = shape;
       for (const [i, b] of [at, normal, uv, colour].entries()) pass.setVertexBuffer(i, b);
@@ -122,9 +161,7 @@ interface SolidOnChip {
   readonly shape: ShapeOnChip;
   /** What throws its shadow. It may be a simpler shape. */
   readonly casts: ShapeOnChip;
-  readonly seen: GPURenderPipeline;
-  /** For what the lamp sees, and for what is seen from above. */
-  readonly shades: readonly [GPURenderPipeline, GPURenderPipeline] | undefined;
+  readonly pipes: Readonly<Partial<Record<For, GPURenderPipeline>>>;
 }
 
 const solidOnChip = async (
@@ -145,27 +182,24 @@ const solidOnChip = async (
   };
   const cut = part.cut ?? false;
   const module = await compiled(device, solidOf(form, part.shader, { cut, shade: 0 }));
-  const seen = device.createRenderPipelineAsync({
-    ...{
-      layout,
-      primitive,
-      depthStencil,
+  const to = (entryPoint: string, formats: readonly GPUTextureFormat[]) =>
+    device.createRenderPipelineAsync({
+      ...{ layout, primitive, depthStencil },
       vertex: { module, entryPoint: 'solid_corner', buffers: shape.layout },
-    },
-    fragment: { module, entryPoint: 'solid_seen', targets: LAYERS.map((format) => ({ format })) },
-  });
-  if (part.shadow === false) return { device, shape, casts, seen: await seen, shades: undefined };
-  const shades = [0, 1].map(async (shade) => {
-    const by = await compiled(device, solidOf(form, part.shader, { cut, shade }));
+      fragment: { module, entryPoint, targets: formats.map((format) => ({ format })) },
+    });
+  const shade = async (which: number): Promise<GPURenderPipeline | undefined> => {
+    if (part.shadow === false) return undefined;
+    const by = await compiled(device, solidOf(form, part.shader, { cut, shade: which }));
     return device.createRenderPipelineAsync({
-      ...{
-        layout,
-        depthStencil,
-        vertex: { module: by, entryPoint: 'solid_shade', buffers: casts.layout },
-      },
+      ...{ layout, depthStencil },
+      vertex: { module: by, entryPoint: 'solid_shade', buffers: casts.layout },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
     });
-  });
-  const [a, b] = await Promise.all(shades);
-  return { device, shape, casts, seen: await seen, shades: [a!, b!] };
+  };
+  const [screen, plate, lamp, above] = await Promise.all([
+    ...[to('solid_seen', LAYERS), to('solid_kept', RAW)],
+    ...[shade(0), shade(1)],
+  ]);
+  return { device, shape, casts, pipes: { screen, plate, lamp, above } as SolidOnChip['pipes'] };
 };

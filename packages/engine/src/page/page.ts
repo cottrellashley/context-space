@@ -4,8 +4,10 @@ import { deepOf, looking, type Room } from '../where/room.ts';
 
 /** How many dots a plate is wide. */
 export const DOTS = 512;
-/** So many more lie round each plate, so that a picture can be smooth across its edge. */
-export const RIM = 2;
+/** So many more are kept round each plate, so that a picture can be smooth across its edge. */
+export const RIM = 1;
+/** So many more are laid down round it, because the outline at its edge follows from what lies just outside. */
+export const SPARE = 6;
 
 /** One plate of the page: its level, and how many plates of that level lie to its left and before it. */
 export interface Place {
@@ -25,13 +27,10 @@ export interface Seen {
   readonly pixel: number;
 }
 
-/** A block of plates of one level. */
-export interface Plates {
-  readonly level: number;
-  readonly i: number;
-  readonly j: number;
-  readonly wide: number;
-  readonly high: number;
+/** A block of plates of one level: the one nearest to the left and to the eye, and how many there are each way. */
+export interface Block extends Place {
+  readonly across: number;
+  readonly along: number;
 }
 
 /**
@@ -91,13 +90,13 @@ export class Page {
   }
 
   /** The plates of a level that lie under a view. */
-  under({ right, ahead, half: [w, d] }: Seen, level: number): Plates {
+  under({ right, ahead, half: [w, d] }: Pick<Seen, 'right' | 'ahead' | 'half'>, level: number): Block {
     const n = 2 ** level;
     const [i, j] = [Math.floor((right - w) * n), Math.floor((ahead - d) * n)];
     return {
       ...{ level, i, j },
-      wide: Math.floor((right + w) * n) - i + 1,
-      high: Math.floor((ahead + d) * n) - j + 1,
+      across: Math.floor((right + w) * n) - i + 1,
+      along: Math.floor((ahead + d) * n) - j + 1,
     };
   }
 
@@ -108,7 +107,7 @@ export class Page {
     const n = 2 ** level;
     const [right, ahead] = this.on(at);
     const r = (reach / wideAt(at[1], this.radii[0])) * n;
-    const rim = RIM / DOTS;
+    const rim = SPARE / DOTS;
     const [x, y] = [right * n - i, ahead * n - j];
     const d = r / this.slant;
     return x + r > -rim && x - r < 1 + rim && y + d > -rim && y - d < 1 + rim;
@@ -129,8 +128,8 @@ export class Page {
     return {
       ...{ in: frame, pose: { at: [0, 0, 0], axes: STRAIGHT, by: wide / n }, flat: 1, near: 0 },
       ...looking(this.angle),
-      wide: (2 * DOTS) / (DOTS + 2 * RIM),
-      high: (2 * this.rows) / (this.slant * (this.rows + 2 * RIM)),
+      wide: (2 * DOTS) / (DOTS + 2 * SPARE),
+      high: (2 * this.rows) / (this.slant * (this.rows + 2 * SPARE)),
       deep: deepOf(0, FAR),
       globe: { radii: this.radii, at, plan: onPlan(lon, lat), wide },
     };

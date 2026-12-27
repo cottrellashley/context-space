@@ -28,6 +28,8 @@ export interface Stands {
   /** Longitude, latitude and height. */
   readonly at: readonly [number, number, number];
   readonly turn: number;
+  /** How far it reaches, in metres. */
+  readonly reach: number;
   readonly numbers?: Readonly<{ [name: string]: number }>;
 }
 
@@ -53,11 +55,10 @@ export const sceneOf = (frames: readonly Frame[], angle: Angle, stands: readonly
     const room = roomOf(view, earth, angle, size);
     const sun = into(room.pose.axes, unit(all.pose(lamp.in, 'earth', when).at));
     const now = heldNow(when, look.across, look.at, 'earth');
-    const things = stands.map(
-      ({ brush, record, at, turn, numbers }): Drawn => ({
-        ...{ brush, pose: standing(room, at, turn), state: brush.state(now, record, 1, numbers ?? {}) },
-      }),
-    );
+    const things = stands.map(({ brush, record, at, turn, reach, numbers }): Drawn => {
+      const { state, key } = brush.kept(now, record, 1, numbers ?? {});
+      return { brush, state, pose: (r) => standing(r, at, turn), still: { at, reach, key } };
+    });
     const [w, d] = groundSeen(room, angle);
     const low = -8 / look.across;
     const high = 20 / look.across;
