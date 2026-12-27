@@ -214,6 +214,20 @@ describe('a region', () => {
   });
 });
 
+describe('time that runs back', () => {
+  it('meets the same things, whichever end of a picture is told first', () => {
+    const [half, a, b] = [moment(1850.25), moment(1845), moment(1855)];
+    const thing = [half, later(half, 0.5)] as const;
+    expect(isMet(...thing, [a, b])).toBe(true);
+    expect(isMet(...thing, [b, a])).toBe(true);
+    expect(shareOf(...thing, [b, a])).toBeCloseTo(0.05, 4);
+    expect(shareOf(...thing, [b, a])).toBe(shareOf(...thing, [a, b]));
+    // an instant on the shared edge belongs to one of two neighbours, going either way
+    const c = moment(1865);
+    expect([isMet(b, b, [b, a]), isMet(b, b, [c, b])]).toEqual([false, true]);
+  });
+});
+
 describe('lengths and tracks', () => {
   it('reads units', () => {
     expect(metres('1.5 au')).toBeCloseTo(1.5 * AU, 0);
