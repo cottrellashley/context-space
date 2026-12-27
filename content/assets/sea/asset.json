@@ -1,0 +1,101 @@
+{
+  "id": "assets/sea",
+  "kind": "sea",
+  "name": "The sea",
+  "about": "All seas of the Earth, as high as they stood. In the last ice age so much water lay on land as ice that they stood 134 metres lower.",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "earth",
+        "place": {
+          "at": [
+            0,
+            0
+          ],
+          "radius": "20040 km"
+        },
+        "scale": [
+          "1 m",
+          "30000 km"
+        ],
+        "time": [
+          "35 ka",
+          null
+        ]
+      }
+    }
+  ],
+  "numbers": {
+    "level": {
+      "keys": [
+        [
+          "29 ka",
+          -131
+        ],
+        [
+          "21 ka",
+          -134
+        ],
+        [
+          "16.5 ka",
+          -122
+        ],
+        [
+          "15 ka",
+          -99
+        ],
+        [
+          "14.5 ka",
+          -97
+        ],
+        [
+          "14 ka",
+          -78
+        ],
+        [
+          "12.5 ka",
+          -61
+        ],
+        [
+          "11.4 ka",
+          -57
+        ],
+        [
+          "8.2 ka",
+          -12
+        ],
+        [
+          "6.7 ka",
+          -4
+        ],
+        [
+          "4.2 ka",
+          -1
+        ],
+        [
+          1850,
+          -0.15
+        ],
+        [
+          2020,
+          0
+        ]
+      ]
+    }
+  },
+  "sources": [
+    "lambeck-2014"
+  ],
+  "sure": "worked out",
+  "form": "sea",
+  "body": {
+    "known": [
+      "How much water the oceans held since the last ice age."
+    ],
+    "guessed": [
+      "How the ground of each coast rose or sank by itself. Here all coasts are taken to have stayed as they are.",
+      "Where meadows of sea grass lie on the floor."
+    ]
+  }
+}

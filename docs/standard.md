@@ -73,6 +73,8 @@ An asset is a folder in `content/assets`. It has a record, a model and the years
 8. **It is no heavier than it has to be.** A thing the size of a house has at most a million triangles close by, 400,000 from some way off and 150,000 from far away. The coarser ones are made for you, and the outline has to stay the same.
 9. **It is whole.** It is closed on all sides, so that one never looks into it from outside. Only what it stands on may be open. For its front, back, left, right, top and inside it says how sure we are: `measured`, `worked out`, `disputed` or `guess`. Left and right are those of somebody who stands in its front and looks out.
 
+10. **Land, water and air bring numbers instead of a model.** They name a form in `content/forms`, and give the numbers that it asks for, each as it changed through time. Rules 1 to 4 hold for them too. The rest are for models.
+
 One rule no program can check: **look at it.** Near and far, early and late, by day and by night. If you would not stop to look at it, it is not finished.
 
 ## From your computer into the block
@@ -104,7 +106,13 @@ roof*,440 BC,600,,guess,
 | `again` | The year it was put back |
 | `sure` | `measured`, `worked out`, `disputed` or `guess` |
 
-Something that changes its shape and not only its parts, such as a coast or a growing tree, needs a form of its own. That is in [the contract](../packages/contract/README.md).
+Something that changes its shape and not only its parts, such as a coast or a wood, needs a form of its own. That is in [the contract](../packages/contract/README.md).
+
+## Land and sea
+
+[The land of Attica](../content/assets/land-of-attica/asset.json) is a list of numbers: how much of the ground was wood, scrub, olives and fields, from 6000 BC until today. Everything else follows. Each spot has a luck of its own that never changes, so when the woods grow, their edge creeps over the hill and nothing jumps. The corn is green in March and cut in June. To do the same for another land, copy the file and change the numbers. No code is needed.
+
+[The sea](../content/assets/sea/asset.json) has one number, which is how high it stood. In the last ice age that was 134 metres lower, so the coast lay far out.
 
 ## The first one
 

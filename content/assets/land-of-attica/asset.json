@@ -1,5 +1,5 @@
 {
-  "id": "land-cover/attica",
+  "id": "assets/land-of-attica",
   "kind": "land",
   "name": "The land of Attica",
   "about": "What covered the dry ground of Attica: how much of it was wood, scrub, olives, fields and open land. The numbers of 1950 follow the first photographs from the air, at Marathon. For older times pollen tells when woods, olives and corn had more or less, and the numbers are our guess.",
@@ -21,7 +21,7 @@
         ],
         "time": [
           "6000 BC",
-          "*"
+          null
         ]
       }
     }
@@ -253,5 +253,17 @@
     "vignola-2022",
     "gaitanis-2015"
   ],
-  "sure": "guess"
+  "sure": "guess",
+  "form": "land",
+  "body": {
+    "known": [
+      "How much of the land round Marathon was wood, scrub and fields in 1945, 1991 and 2007.",
+      "When pine woods, olives and corn had more and when they had less, from pollen in the marsh of Vravron and in the bay of Eleusis."
+    ],
+    "guessed": [
+      "How much of all Attica each of them covered before 1945. The numbers follow the rise and fall of the pollen.",
+      "Where exactly each wood, plot and grove lay.",
+      "Which half of the plots rested in which year."
+    ]
+  }
 }

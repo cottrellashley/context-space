@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { metres, moment, type Record as Thing, yearOf } from '@hkp/contract';
+import { type Form, metres, moment, type Record as Thing, yearOf } from '@hkp/contract';
 import { type Line, lifeFrom, lineFor, lives } from '../../content/forms/built/life.ts';
 import { build, model } from '../../content/forms/built/model.ts';
 import { type Built, type Grade, ROW } from '../../content/forms/built/yard.ts';
@@ -69,7 +69,7 @@ export async function check(folder: string): Promise<Wrong[]> {
     } catch (e) {
       no(2, (e as Error).message);
     }
-    if (region.in === 'earth' && a.facing === undefined)
+    if (region.in === 'earth' && a.facing === undefined && !a.form)
       no(2, 'It does not say which way it faces. Give "facing" in degrees from north through east.');
   }
 
@@ -85,6 +85,12 @@ export async function check(folder: string): Promise<Wrong[]> {
   if (!body.known?.length) no(4, 'It does not say what is known. Put sentences under "known" in its body.');
   if (!body.guessed?.length)
     no(4, 'It does not say what is guessed. If nothing is, say so in one sentence under "guessed".');
+
+  // land, water and air have no model. A form draws them, from numbers that change through time
+  if (a.form) {
+    for (const says of await byForm(a)) no(10, says);
+    return wrong;
+  }
 
   // 9. it is whole, and says what is known of each side
   const untold = TOLD.filter((side) => !SURE.includes(body.sides?.[side] ?? ''));
@@ -221,6 +227,31 @@ export async function check(folder: string): Promise<Wrong[]> {
       no(8, `Seen from ${where} it has ${said(has)} triangles. ${said(Math.round(most))} is the most.`);
   }
   return wrong;
+}
+
+/** What is wrong with a thing that a form draws: whether there is such a form, and whether it gets the numbers it asks for. */
+async function byForm(a: Thing): Promise<string[]> {
+  const file = join(import.meta.dirname, `../../content/forms/${a.form}/form.ts`);
+  if (!existsSync(file)) return [`There is no form "${a.form}" in content/forms.`];
+  const { default: form } = (await import(pathToFileURL(file).href)) as { default?: Form };
+  const asks = Object.entries(form?.asks ?? {});
+  const has = a.numbers ?? {};
+  return [
+    ...asks
+      .filter(([k, q]) => !(k in has) && q.usual === undefined)
+      .map(([k, q]) => `It has no number "${k}". ${q.about}.`),
+    ...Object.keys(has)
+      .filter((k) => !asks.some(([n]) => n === k))
+      .map((k) => `The form "${a.form}" does not know the number "${k}".`),
+    ...asks.flatMap(([k, { least = Number.NEGATIVE_INFINITY, most = Number.POSITIVE_INFINITY }]) => {
+      const track = has[k];
+      if (track === undefined) return [];
+      const values = typeof track === 'number' ? [track] : track.keys.map(([, v]) => v);
+      return values.some((v) => v < least || v > most)
+        ? [`Its number "${k}" has to be from ${least} to ${most}.`]
+        : [];
+    }),
+  ];
 }
 
 /** What a person should know of an asset that meets the standard: which of its sides are not certain. */

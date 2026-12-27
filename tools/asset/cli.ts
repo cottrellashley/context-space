@@ -1,6 +1,7 @@
 /** Checks assets against docs/standard.md: `npm run asset` for all of them, `npm run asset <id>` for one. */
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
+import '../chip/raw.ts';
 import { check, unsure } from './check.ts';
 
 const root = join(import.meta.dirname, '../../content/assets');
