@@ -12,6 +12,8 @@ import {
   spots,
   subjects,
 } from './mind.ts';
+import { RuleMap } from './rule-map.ts';
+import { CIRCLE, isRule, ruleOf, ruleSpots } from './rules.ts';
 
 /** A name on the page. The universe draws them, so that all names look alike and none covers another. */
 export interface Label {
@@ -41,6 +43,8 @@ export interface Note {
   /** How clearly it is there, from 0 to 1. */
   readonly strength: number;
   readonly chosen: boolean;
+  /** Who and what held it, and since when. They are shown while it is chosen. */
+  readonly held: readonly { readonly name: string; readonly year: number; to(): void }[];
 }
 /** A way through the mind. What is left out stays as it is. */
 export interface Way {
@@ -53,6 +57,7 @@ const smooth = (a: number, b: number, x: number): number => {
   const u = clamp((x - a) / (b - a));
   return u * u * (3 - 2 * u);
 };
+const minus = (a: Point, b: Point): Point => [a[0] - b[0], a[1] - b[1]];
 const on = (c: Point, r: number, a: number): Point => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
 
 /**
@@ -61,6 +66,7 @@ const on = (c: Point, r: number, a: number): Point => [c[0] + r * Math.cos(a), c
  */
 export class MindView {
   look: Look = { x: 0, y: 0, m: 1 };
+  readonly rules: RuleMap;
   /** The field or subject that the view is held on. */
   on: string | undefined;
   /** Told what the reader has chosen, or that they let go. They may also want to stand back and see the whole. */
@@ -79,6 +85,7 @@ export class MindView {
   constructor(canvas: HTMLCanvasElement) {
     this.#canvas = canvas;
     this.#c = canvas.getContext('2d')!;
+    this.rules = new RuleMap(this.#c);
   }
   set(size: Size): void {
     const { w, h } = size;
@@ -88,7 +95,50 @@ export class MindView {
   }
   get #middle(): Point {
     // the words are at the top, so what is looked at stands a little below the middle
-    return [this.#half[0], this.#half[1] * (this.#size.phone ? 1.14 : 1.03)];
+    const y = this.#half[1] * (this.#size.phone ? 1.14 : 1.03);
+    // a rule stands between the words and what can be changed about it, with room for its name
+    const { w, phone } = this.#size;
+    const wide = this.#unit * this.look.m;
+    // on a phone it is beside the words, because there is no room under them
+    const x = phone
+      ? w - wide - 22
+      : Math.max(this.#half[0], Math.min((this.#left + w - 64) / 2, w - wide - 44));
+    // the whole circle stands higher, for its names to clear the map
+    const at = phone ? 54 + wide : this.#clear - (ruleOf(this.on) ? 22 : 72);
+    const one = this.#inside * (ruleOf(this.on) ? 1 : 0);
+    return [
+      mix(this.#half[0], x, one),
+      mix(y, phone && !ruleOf(this.on) ? this.#clear - 10 : at, this.#inside),
+    ];
+  }
+  /** The middle of what the words at the head and at the foot leave free. */
+  #clear = 0;
+  #top = 0;
+  /** Where what can be changed about a rule begins. The map stands to the left of it. */
+  #left = 0;
+  /** From 0 to 1 as the reader goes in among the rules. */
+  #inside = 0;
+  room(top: number, foot: number, left: number): void {
+    this.#top = top;
+    this.#left = left;
+    this.#clear = (top + this.#size.h - foot) / 2;
+  }
+  /** Half the width of the picture of a rule, when the whole mind is on the page. */
+  get #unit(): number {
+    return Math.min(...this.#scale) * (this.#size.phone ? 0.0112 : 0.0155);
+  }
+  readonly #put = (p: { readonly x: number; readonly y: number }): Point => {
+    const [x, y] = this.#middle;
+    const { look } = this;
+    return [x + (p.x - look.x) * this.#scale[0] * look.m, y + (p.y - look.y) * this.#scale[1] * look.m];
+  };
+  /** Where the line to the universe leaves, if that is on the panel. */
+  get edge(): Point | undefined {
+    const [x, y] = this.rules.edge(this.#put, this.#unit * this.look.m, this.on);
+    const { w, h } = this.#size;
+    // when the circle is wider than the panel, the line leaves from where the two meet
+    const [right] = ruleOf(this.on) ? [x] : this.#put({ x: CIRCLE.at[0] + CIRCLE.wide[0], y: CIRCLE.at[1] });
+    return right > 0 && y > 0 && x < w && y < h ? [Math.max(0, x), y] : undefined;
   }
   /** Whether it is on its way to somewhere. */
   get going(): boolean {
@@ -119,7 +169,8 @@ export class MindView {
   /** One step back: from a subject to its field, and then to the whole mind. */
   back(): void {
     const at = this.on;
-    this.onchoose?.(at && subjects.has(at) ? fieldOf(at)!.id : undefined, true);
+    const up = isRule(at) && at !== CIRCLE.id ? (ruleOf(at)!.of ?? CIRCLE.id) : undefined;
+    this.onchoose?.(up ?? (at && (subjects.has(at) || isRule(at)) ? fieldOf(at)!.id : undefined), true);
   }
   /** Goes to a part of the map. It is there at once if nobody can see it. */
   go({ on, at, across }: Way, hidden = false): void {
@@ -135,12 +186,14 @@ export class MindView {
     }
     const from = this.look;
     const far = Math.hypot(to.x - from.x, to.y - from.y);
-    const seconds = clamp(0.9 + 0.35 * Math.abs(Math.log(to.m / from.m)) + far * 0.5, 0.9, 2.4);
+    const seconds = clamp(0.9 + 0.35 * Math.abs(Math.log(to.m / from.m)) + far * 0.5, 0.9, 2.8);
     this.#flight = { from, to, t: 0, seconds };
   }
 
   // --------------------------------------------------------------------------------------------------------- the beat
   step(dt: number): void {
+    this.rules.step(dt);
+    this.#inside += ((isRule(this.on) ? 1 : 0) - this.#inside) * (1 - Math.exp(-dt * 4));
     const F = this.#flight;
     if (F) {
       F.t = Math.min(1, F.t + dt / F.seconds);
@@ -173,6 +226,8 @@ export class MindView {
   }
   /** What to say at the head of the panel. */
   get words(): { readonly name: string; readonly say: string } {
+    const rule = this.on === CIRCLE.id ? CIRCLE : ruleOf(this.on);
+    if (rule) return rule;
     const s = this.on && subjects.get(this.on);
     if (s) {
       const [first] = s.needs;
@@ -208,6 +263,8 @@ export class MindView {
         line: t['sx-mind-line'],
         mind: t['th-mind'],
         maths: t['th-maths'],
+        flat: t['th-maths-flat'],
+        paper: t.paper,
         matter: t['th-ochre'],
         hi: t.hi,
         dark: o.dark,
@@ -302,10 +359,7 @@ export class MindView {
     const there = 1;
     const c = this.#c;
     const { m } = look;
-    const put = (p: { readonly x: number; readonly y: number }): Point => [
-      mid[0] + (p.x - look.x) * this.#scale[0] * m,
-      mid[1] + (p.y - look.y) * this.#scale[1] * m,
-    ];
+    const put = this.#put;
     // the lines are drawn in pixels of the whole map, and not in its own measure
     const [ox, oy] = [look.x * this.#scale[0], look.y * this.#scale[1]];
     const at_ = (p: Point): Point => [mid[0] + (p[0] - ox) * m, mid[1] + (p[1] - oy) * m];
@@ -332,6 +386,7 @@ export class MindView {
     c.strokeStyle = pens.line;
     c.lineWidth = 1;
     c.stroke(flow);
+    this.#squared(pens, put, m);
     this.#links(pens, put, 1, there * smooth(0.8, 2.4, m) * 0.5 + there * 0.3);
 
     const at = this.on;
@@ -366,8 +421,60 @@ export class MindView {
         if (at === s.id && m > 5) this.#parts(pens, s, [px, py], pr, smooth(5, 8, m) * there, labels);
       }
     }
+    const { ink, paper, maths: back, hi } = pens;
+    labels.push(
+      ...this.rules.draw(
+        { ink, paper, back, hi },
+        put,
+        this.#unit * m,
+        this.on,
+        { ...this.#size, top: this.#top },
+        (id) => this.onchoose?.(id, false),
+      ),
+    );
     this.#beside(pens, put, m, labels);
     c.globalAlpha = 1;
+  }
+  /** Mathematics is a map of its own inside the mind, on squared paper. */
+  #squared(pens: Pens, put: (p: { readonly x: number; readonly y: number }) => Point, m: number): void {
+    const c = this.#c;
+    const { w, h } = this.#size;
+    const [x, y] = put({ x: -0.2, y: -0.6 });
+    const [ex, ey] = put({ x: 0.17, y: -0.375 });
+    c.save();
+    c.beginPath();
+    c.ellipse(x, y, ex - x, ey - y, 0, 0, 7);
+    c.globalAlpha = 1;
+    c.fillStyle = pens.flat;
+    c.fill();
+    c.strokeStyle = pens.ink;
+    c.lineWidth = 1;
+    c.globalAlpha = 0.5;
+    c.stroke();
+    // the circle of the rules is in it, and reaches a little out of it towards the universe
+    const [px, py] = put({ x: CIRCLE.at[0], y: CIRCLE.at[1] });
+    const [qx, qy] = put({ x: CIRCLE.at[0] + CIRCLE.wide[0], y: CIRCLE.at[1] + CIRCLE.wide[1] });
+    const circle = new Path2D();
+    circle.ellipse(px, py, qx - px, qy - py, 0, 0, 7);
+    c.globalAlpha = 1;
+    c.fillStyle = pens.maths;
+    c.fill(circle);
+    circle.ellipse(x, y, ex - x, ey - y, 0, 0, 7);
+    c.clip(circle);
+    const gap = 11 * 2 ** (Math.log2(m) % 1);
+    c.beginPath();
+    for (let a = ((x % gap) + gap) % gap; a < w; a += gap) {
+      c.moveTo(a, 0);
+      c.lineTo(a, h);
+    }
+    for (let b = ((y % gap) + gap) % gap; b < h; b += gap) {
+      c.moveTo(0, b);
+      c.lineTo(w, b);
+    }
+    c.lineWidth = 0.7;
+    c.globalAlpha = 0.12;
+    c.stroke();
+    c.restore();
   }
   /** How large a subject is when the whole mind is on the page. */
   get #bulk(): number {
@@ -417,7 +524,41 @@ export class MindView {
           face: 'italic',
           to: () => this.onchoose?.(n.id, false),
         });
+      if (n.chosen && m > 5) this.#holders(pens, n, x, y + r + 28, labels);
     }
+  }
+
+  /** Who held an idea, one below the other in the order of time, on a line down from it. */
+  #holders(pens: Pens, n: Note, x: number, y: number, labels: Label[]): void {
+    const c = this.#c;
+    const small = this.#size.w < 480;
+    const gap = small ? 23 : 31;
+    const list = n.held.slice(0, small ? 4 : 7);
+    c.beginPath();
+    list.forEach((h, i) => {
+      const at = y + gap * (i + 0.6);
+      if (i === 0) c.moveTo(x - 70, y);
+      c.lineTo(x - 70, at);
+      labels.push({
+        key: `held ${n.id} ${i}`,
+        text: `${Math.floor(h.year)}  ${h.name}`,
+        x: x - 56,
+        y: at,
+        size: small ? 15 : 17,
+        rank: 98 - i,
+        align: 'left',
+        to: h.to,
+      });
+    });
+    c.strokeStyle = pens.ink;
+    c.lineWidth = 1.1;
+    c.stroke();
+    list.forEach((_, i) => {
+      c.beginPath();
+      c.arc(x - 70, y + gap * (i + 0.6), 3.5, 0, 7);
+      c.fillStyle = pens.ink;
+      c.fill();
+    });
   }
 
   /** What is in the chosen subject, round it. */
@@ -459,6 +600,13 @@ export class MindView {
     const [cx, cy] = this.#middle;
     const [sx, sy] = this.#scale;
     const close = look.m > 1.7;
+    const [ux, uy] = [look.x + (x - cx) / sx / look.m, look.y + (y - cy) / sy / look.m];
+    if (Math.hypot((ux - CIRCLE.at[0]) / CIRCLE.wide[0], (uy - CIRCLE.at[1]) / CIRCLE.wide[1]) < 1) {
+      const unit = this.#unit * look.m;
+      if (unit < 8) return CIRCLE.id;
+      return ruleSpots.find((r) => ruleOf(r.id) && Math.hypot(...minus(this.#put(r), [x, y])) < unit + 12)
+        ?.id;
+    }
     let best: string | undefined;
     let least = Number.POSITIVE_INFINITY;
     const near = (id: string, px: number, py: number, r: number): void => {
@@ -477,6 +625,8 @@ interface Pens {
   readonly line: string;
   readonly mind: string;
   readonly maths: string;
+  readonly flat: string;
+  readonly paper: string;
   readonly matter: string;
   readonly hi: string;
   readonly dark: boolean;

@@ -269,7 +269,7 @@ html { background: var(--paper); }
 body { margin: 0; background: var(--paper); color: var(--ink); }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
-<script>try{var s=localStorage.getItem("ts.surface.v1");if(s==="paper"||s==="board")document.documentElement.setAttribute("data-surface",s)}catch(e){}</script>
+<script>try{var s=localStorage.getItem("ts.surface.v1");if(s==="paper"||s==="board")document.documentElement.setAttribute("data-surface",s)}catch(e){}if(window!==parent&&/[?&]framed\b/.test(location.search))document.documentElement.classList.add("framed")</script>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="app.css">
 </head>

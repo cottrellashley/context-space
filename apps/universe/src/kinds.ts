@@ -1,6 +1,6 @@
-import { fields } from '@hkp/border';
+import { fields, spots } from '@hkp/border';
 import type { Asset } from '@hkp/core';
-import type { Kind, Type } from '@hkp/minimap';
+import { type Kind, type Named, TYPES, type Type } from '@hkp/minimap';
 import { NOW, universe } from './universe.ts';
 
 /**
@@ -34,10 +34,60 @@ const rank = (a: Asset): number => {
 };
 /** Before writing, the first of them were counting and measuring. Logic begins with Aristotle. Set by hand. */
 const FIELD: Readonly<Record<string, number>> = { logic: 2375, computing: 90 };
-const ideas = fields.map((f) => ({
-  kind: { id: `mind:${f.id}`, name: f.name },
-  since: FIELD[f.id] ?? 5200,
+const since = (field: string): number => FIELD[field] ?? 5200;
+/** A place on the map of the mind, which goes from -1 to 1, as a part of the small one across and down. */
+export const onMap = (x: number, y: number): readonly [number, number] => [0.5 + x * 0.42, 0.5 + y * 0.44];
+/** Some stand a little further apart here than on the large one, because the words are larger beside it. */
+const MOVED: Readonly<Record<string, readonly [number, number]>> = {
+  philosophy: [0.55, 0.545],
+  psychology: [0.7, 0.62],
+  economics: [0.875, 0.31],
+  society: [0.88, 0.49],
+  physics: [0.15, 0.4],
+};
+/** The fields of the mind on the small map, where they are on the large one. */
+export const minds: readonly Named[] = fields.map((f) => {
+  const { x, y } = spots.get(f.id)!;
+  return {
+    id: f.id,
+    name: f.id === 'logic' ? 'Logic' : f.name,
+    at: MOVED[f.id] ?? onMap(x, y),
+    from: since(f.id),
+  };
+});
+/** Which field leans on which others, by what their subjects need. */
+export const leans: readonly (readonly [string, string])[] = [
+  ...new Set(
+    fields.flatMap((f) =>
+      f.subjects.flatMap((s) =>
+        s.needs.flatMap(([id]) => {
+          const other = fields.find((g) => g.subjects.some((x) => x.id === id));
+          return other && other !== f ? [`${f.id} ${other.id}`] : [];
+        }),
+      ),
+    ),
+  ),
+].map((l) => l.split(' ') as [string, string]);
+/** The subjects of mathematics on the small map. The circle of what matter obeys is at their left. Set by hand. */
+const MATHS: Readonly<Record<string, readonly [name: string, x: number, y: number]>> = {
+  numbers: ['Number theory', 0.2, 0.09],
+  algebra: ['Algebra', 0.52, 0.09],
+  geometry: ['Geometry and\ntopology', 0.82, 0.13],
+  combinatorics: ['Combinatorics\nand graphs', 0.2, 0.25],
+  analysis: ['Analysis', 0.52, 0.26],
+  diffeq: ['Differential\nequations', 0.82, 0.34],
+  calculus: ['Calculus and\nlinear algebra', 0.52, 0.44],
+  probability: ['Probability', 0.82, 0.53],
+  optimization: ['Optimization\nand control', 0.52, 0.65],
+  statistics: ['Statistics', 0.82, 0.69],
+  games: ['Game theory', 0.52, 0.85],
+  information: ['Information\ntheory', 0.82, 0.87],
+};
+export const mathematics: readonly Named[] = Object.entries(MATHS).map(([id, [name, x, y]]) => ({
+  ...{ id, name, at: [x, y], from: since('mathematics') },
 }));
+/** The mathematics that matter obeys. */
+const RULES = ['quantum', 'relativity', 'em', 'mechanics', 'statmech', 'fieldtheory'];
 
 const year = (y: number): string => {
   const n = Math.floor(y);
@@ -58,8 +108,15 @@ const told = (a: Asset, ago: number): Kind => {
 };
 
 /** Everything of a type that exists at a date. */
-export function kindsAt(type: Type, ago: number): readonly Kind[] {
-  if (type.id === 'ideas') return ideas.filter((i) => ago <= i.since).map((i) => i.kind);
+export function kindsAt(id: string, ago: number): readonly Kind[] {
+  if (id === 'rules')
+    return RULES.map((x) => ({
+      id: `mind:${x}`,
+      name: fields.flatMap((f) => f.subjects).find((s) => s.id === x)!.name,
+    }));
+  const field = fields.find((f) => f.id === id);
+  if (field) return ago <= since(id) ? field.subjects.map((s) => ({ id: `mind:${s.id}`, name: s.name })) : [];
+  const type: Type = TYPES.find((t) => t.id === id)!;
   const within = type.within ? Math.max(type.within[0], ago * type.within[1]) : 0;
   const list = universe
     .kinds(type.tags, NOW - ago, { within })
@@ -72,8 +129,9 @@ export function kindsAt(type: Type, ago: number): readonly Kind[] {
   return type.id === 'galaxies' ? [...all, { id: 'universe', name: 'The universe' }] : all;
 }
 /** The nearest date, in years before today, at which there is anything of a type. */
-export function nearestTo(type: Type, ago: number): number | undefined {
-  if (type.id === 'ideas') return 5000;
+export function nearestTo(id: string, ago: number): number | undefined {
+  const type = TYPES.find((t) => t.id === id);
+  if (!type) return 5000;
   const y = universe.nearest(type.tags, NOW - ago);
   return y === undefined ? undefined : Math.max(0, NOW - y);
 }

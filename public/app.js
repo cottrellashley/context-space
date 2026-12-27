@@ -397,8 +397,18 @@
   let lessonRefresh = null;   // redraws the route parts of the open lesson when the reader changes route
   const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
   const scrollMemo = new Map();
+  /* The universe can hold these pages in a frame of its own (see apps/universe/src/site.ts). It then brings the bar and the
+     small map of everything, which stands in the place that is kept free for it here. */
+  const FRAMED = document.documentElement.classList.contains("framed");
+  const tellFrame = (name, detail) => window.dispatchEvent(new CustomEvent("pages:" + name, { detail }));
+  const slot = FRAMED ? h("div", { class: "map-slot", "aria-hidden": "true" }) : null;
+  const seatMap = () => { const top = matchMedia("(min-width: 1280px)").matches ? null : document.querySelector(".l-top"); if (top) top.append(slot); else $main.prepend(slot); slot.classList.toggle("in", !!top); slot.classList.toggle("wide", !top && NODES.has(current)); slot.classList.toggle("edge", current === "plates"); };
+  const viewNow = () => { const n = NODES.get(current), pl = n ? n.plate : plateOfView(current), sub = pl ? pl.subject : current === "plates" && subjects && SUBJECTS.get(subjects.chosen);
+    return { view: current, title: n ? n.title : pl ? pl.name : current[0].toUpperCase() + current.slice(1), subject: sub ? sub.id : undefined }; };
+  if (FRAMED) window.addEventListener("resize", () => { if (current) seatMap(); });
   const onDispose = (fn) => { const prev = disposeView; disposeView = () => { try { fn(); } finally { if (prev) prev(); } }; };
   // the plate whose page a view is, if it is one
+  if (FRAMED) window.pages = {};
   const plateOfView = (v) => (typeof v === "string" && v.startsWith("plate-") ? PLATES.find((pl) => "plate-" + pl.id === v) || null : null);
   function parseHash() {
     const raw = decodeURIComponent((location.hash || "").slice(1)) || "map";
@@ -454,7 +464,10 @@
 
   function route() {
     const { id, sub, moved } = parseHash();
+    // beside the universe the front page is the universe itself, and a page opens when it is asked for
+    if (FRAMED && id === "none") return;
     const view = id === "library" || id === "books" || id === "plates" || id.startsWith("lab-") || NODES.has(id) || plateOfView(id) ? id : "map";
+    if (FRAMED && view === "map") { tellFrame("view", null); return; }
     // an old address is rewritten as the new one, without adding a step to the history
     if (moved) { try { history.replaceState(history.state, "", "#" + (sub == null ? id : id + "--" + sub)); } catch (e) { /* not allowed here */ } }
     if (view === current) {
@@ -522,6 +535,7 @@
       $main.append(h("div", { class: "fail" }, h("h1", { text: "This page did not open" }), h("p", { text: "Something went wrong while drawing it: " + (e && e.message) + "." }), h("a", { class: "btn", href: "#map", text: "Back to the front page" })));
     }
     setBearing();
+    if (FRAMED) { seatMap(); tellFrame("view", viewNow()); }
   }
   /* The bearing, beside "Map" in the bar at the size of a word: what that link opens, with the reader's place marked. In a lesson it is
      the map the lesson is on. Elsewhere it is the front page, marked where the open plate lives, or else the page last read. */
@@ -3770,7 +3784,8 @@ function initPlates(root, D, o) {
         for (const t of terms) { if (e.a.startsWith(t)) s += 6; else if (e.a.includes(" " + t)) s += 4; else if (e.a.includes(t)) s += 3; else if (e.b.includes(t)) s += 1; else return 0; }
         return s + (e.kind === "idea" || e.kind === "map" ? 2 : e.kind === "plate" ? 2.5 : 0);
       };
-      return index.map((e) => [score(e), e]).filter((x) => x[0]).sort((x, y) => y[0] - x[0]).slice(0, 14).map((x) => x[1]);
+      const more = FRAMED && window.pages.more ? window.pages.more(q).map((e) => Object.assign({ kind: "universe", href: "#" }, e)) : [];
+      return more.concat(index.map((e) => [score(e), e]).filter((x) => x[0]).sort((x, y) => y[0] - x[0]).slice(0, 14).map((x) => x[1]));
     }
     function show() {
       res.textContent = "";
@@ -3780,10 +3795,10 @@ function initPlates(root, D, o) {
         hits = (nextUp().slice(0, 5).length ? nextUp().slice(0, 5) : [START]).map((id) => index.find((e) => e.kind === "idea" && e.id === id));
       } else if (!hits.length) { res.append(h("p", { class: "empty", text: "Nothing by that name. Try a neighbouring word: the ideas are also filed under their keywords." })); return; }
       let lastKind = q ? null : "idea";
-      const label = { idea: "Ideas", plate: "Plates", map: "Maps", section: "Sections", notes: "Library" };
+      const label = { idea: "Ideas", plate: "Plates", map: "Maps", section: "Sections", notes: "Library", universe: "In the universe" };
       hits.forEach((e, i) => {
         if (e.kind !== lastKind) { res.append(h("div", { class: "find-k", text: label[e.kind] })); lastKind = e.kind; }
-        const a = h("a", { href: e.href, class: i === sel ? "on" : "", role: "option", "aria-selected": String(i === sel), onclick: () => close(false) },
+        const a = h("a", { href: e.href, class: i === sel ? "on" : "", role: "option", "aria-selected": String(i === sel), onclick: (ev) => { close(false); if (e.go) { ev.preventDefault(); e.go(); } } },
           e.kind === "idea" ? mark(e.id) : h("span"), h("b", null, h("span", { text: e.title })), h("small", null, typeset(e.sub)));
         res.append(a);
       });
@@ -3801,12 +3816,13 @@ function initPlates(root, D, o) {
       box.hidden = true;
       document.documentElement.style.overflow = "";
       if (back && opener && opener.focus) opener.focus();
+      if (FRAMED) { document.documentElement.classList.remove("finding"); tellFrame("find", false); }
     }
     input.addEventListener("input", () => { hits = search(input.value); sel = 0; show(); });
     input.addEventListener("keydown", (e) => {
       if (e.key === "ArrowDown") { sel = Math.min(hits.length - 1, sel + 1); show(); e.preventDefault(); }
       else if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); show(); e.preventDefault(); }
-      else if (e.key === "Enter" && hits[sel]) { e.preventDefault(); const hr = hits[sel].href; close(false); go(hr.slice(1)); }
+      else if (e.key === "Enter" && hits[sel]) { e.preventDefault(); const hit = hits[sel]; close(false); if (hit.go) hit.go(); else go(hit.href.slice(1)); }
       else if (e.key === "Escape") { e.preventDefault(); close(); }
     });
     box.addEventListener("pointerdown", (e) => { if (e.target === box) close(); });
@@ -3821,6 +3837,7 @@ function initPlates(root, D, o) {
     const now = () => getComputedStyle(root).getPropertyValue("--surface").trim() || "paper";
     function host() { root.removeAttribute("data-surface"); return now(); }
     function toggle() {
+      if (FRAMED) { tellFrame("surface", null); return; }
       const want = now() === "board" ? "paper" : "board";
       const base = host();
       // keep an override only when it differs from what the viewer's own theme would give
@@ -3894,6 +3911,14 @@ function initPlates(root, D, o) {
       return;
     }
     window.addEventListener("hashchange", route);
+    if (FRAMED) {
+      Object.assign(window.pages, {
+        open: (view) => { fresh = true; const at = "#" + view; if (location.hash === at) { if (current) { tellFrame("view", viewNow()); fresh = false; } } else location.replace(location.pathname + location.search + at); },
+        find: () => { document.documentElement.classList.add("finding"); Find.open(); },
+        slot: () => { const b = slot.getBoundingClientRect(); return { right: b.right, top: b.top, rest: b.width }; },
+      });
+      tellFrame("ready", null);
+    }
     route();
     restore(saved);
     // the notices are fetched the first time they are opened

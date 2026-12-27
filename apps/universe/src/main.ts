@@ -7,13 +7,13 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, MindPanel } from '@hkp/border';
+import { Divide, fieldOf, isRule, MindPanel, ruleOf, subjects, Tether } from '@hkp/border';
 import { MIND, read } from '@hkp/core';
 import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
-import { MiniMap } from '@hkp/minimap';
+import { MiniMap, type World as Realm } from '@hkp/minimap';
 import { surfaceOf } from '@hkp/minimap/surface';
 import { SidePage } from '@hkp/pages';
 import {
@@ -45,13 +45,13 @@ import {
 } from './comet.ts';
 import { moments, moonFar, spans } from './data.ts';
 import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
-import { back, Eye, facing, smooth } from './eye.ts';
+import { back, Eye, facing, smooth, tight } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
-import { kindsAt, nearestTo, thereAt } from './kinds.ts';
+import { kindsAt, leans, mathematics, minds, nearestTo, onMap, thereAt } from './kinds.ts';
 import { LensList } from './lens.ts';
-import { mindOf, pageOf } from './mind.ts';
+import { mindOf, pageAt, pageOf } from './mind.ts';
 import { type Name, Names } from './names.ts';
 import { nations } from './nations.ts';
 import { Line, round, type Span, together, type Wish, wanted } from './pace.ts';
@@ -75,6 +75,8 @@ import {
 } from './places.ts';
 import { plainPage, recorded } from './plain.ts';
 import { BALL, SKY } from './shaders.ts';
+import { ideaFor, ruleFor } from './sides.ts';
+import { Site } from './site.ts';
 import { Sky } from './sky.ts';
 import {
   apart,
@@ -192,10 +194,12 @@ const kept = localStorage.getItem('ts.surface.v1');
 root.dataset.surface = kept ? kept : matchMedia('(prefers-color-scheme: dark)').matches ? 'board' : 'paper';
 new MutationObserver(wear).observe(root, { attributeFilter: ['data-surface'] });
 wear();
-$('#side').addEventListener('click', () => {
+function turnSurface(): void {
   root.dataset.surface = dark ? 'paper' : 'board';
   localStorage.setItem('ts.surface.v1', root.dataset.surface);
-});
+  site.wear();
+}
+$('#side').addEventListener('click', turnSurface);
 
 // ------------------------------------------------------------------------------------------------ the state of the world
 /** This very moment, for what can be worked out to the minute. */
@@ -349,7 +353,7 @@ const thereIs = (id: PlaceId, t: number): boolean =>
 const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
 /** Whether the eye is over the one spot whose ground is known at that date. */
 function overSpot(t: number): boolean {
-  if (!meant(settingAt(t), t)) return false;
+  if (!land.ready || !meant(settingAt(t), t)) return false;
   const [x, z] = fromSpot(t);
   return Math.hypot(x, z) < 6e4;
 }
@@ -1126,6 +1130,7 @@ function draw(dt: number): void {
     land.draw(settingAt(is.ago), {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: fromSpot(is.ago),
+      ago: is.ago,
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1231,7 +1236,7 @@ function draw(dt: number): void {
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
-      '#here h2, #here p, #here a, #here button, #mini:not([data-size="large"]), #date b, #date span, #lens:not([hidden]), #foot, #side, .side-tab:not([hidden])',
+      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -1259,6 +1264,11 @@ const write = (q: string, text: string): void => {
   if (el.textContent !== text) el.textContent = text;
 };
 let acted = 0;
+/** What stands in the universe for what was picked: a subject and a rule are seen in something that they are about. */
+const seenOf = (picked: string | undefined): string | undefined => {
+  const own = ofMind(picked);
+  return own === undefined ? picked : placeFor(own);
+};
 /** How well it is known what is on the page. */
 const SURE = {
   measured: '',
@@ -1283,7 +1293,7 @@ function heading(): { readonly name: string; readonly say: string } {
     return telling(moment());
   if (said && !eye.trip) return said;
   // a subject of the mind is seen here in something that it studies, and only while that is in view
-  const about = ofMind(picked) === undefined ? picked : placeFor(ofMind(picked)!);
+  const about = seenOf(picked);
   const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
@@ -1326,13 +1336,42 @@ side.onchange = () => {
 };
 universe.watch(
   (s) => s.page,
-  (page) => side.turn(page),
+  (page) => {
+    // a plate, a lesson and the lists of them are pages of the site, and the rest stands beside the universe
+    const own = page && pageAt(page);
+    if (!own) {
+      side.turn(page);
+      return;
+    }
+    universe.moved({ page: null }, undefined, !!eye.trip);
+    site.open(own);
+  },
 );
+/** The pages, and the bar at the top that leads to them from anywhere. */
+const site = new Site($('#open'), {
+  surface: turnSurface,
+  turned: (view) => {
+    delete $('#open').dataset.opens;
+    if (!view) keepAddress();
+  },
+  more: (words) =>
+    records
+      .search(words)
+      .slice(0, 6)
+      .map((e) => ({
+        title: e.name,
+        sub: records.tags[e.tags?.[0] ?? '']?.name ?? '',
+        go: () => {
+          site.close();
+          goTo(e.id);
+        },
+      })),
+});
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
-const withNow = (): string =>
-  (ofMind(universe.state.picked) === undefined ? universe.state.picked : undefined) ??
-  universe.state.track ??
-  recorded(eye.place.id);
+const withNow = (): string => seenOf(universe.state.picked) ?? universe.state.track ?? recorded(eye.place.id);
+/** The two other sides of what the reader is with. Only the one that is not on the page is offered. */
+$('#here .to-rule').addEventListener('click', () => turnTo('rule'));
+$('#here .to-mind').addEventListener('click', () => turnTo('idea'));
 /** The way down to the ground, and from there to the same spot at the other date. */
 const DATES = [274, 6.62e7] as const;
 $('#here .down').addEventListener('click', () => {
@@ -1351,7 +1390,7 @@ const mindPage = (id: string): string | undefined => pageOf(id, (page) => side.h
 /** The mind, with its own drawing and its own hands. What is done there by hand never moves the universe. */
 const mind = new MindPanel({
   writer: (canvas) => new Names(canvas),
-  over: () => document.querySelectorAll('#side, .side-tab:not([hidden]), .divide canvas'),
+  over: () => document.querySelectorAll('#mini, .divide canvas'),
   read: (id) => {
     const page = mindPage(id);
     if (page) side.open(page);
@@ -1359,10 +1398,32 @@ const mind = new MindPanel({
   touched: () => {
     divide.busy = 'mind';
   },
+  turn: (on) => {
+    const { picked } = universe.state;
+    if (ruleOf(on)) {
+      const idea = ideaFor(universe, inMind(on!));
+      return idea ? () => universe.visit(idea) : undefined;
+    }
+    const idea = universe.asset(picked ?? '')?.type === 'idea' ? picked : undefined;
+    const rule = ruleFor(idea ?? inMind(on ?? ''));
+    return rule ? () => goTo(inMind(rule.id)) : undefined;
+  },
 });
+function turnTo(side_: 'rule' | 'idea'): void {
+  const id = withNow();
+  if (side_ === 'rule') {
+    const rule = ruleFor(id);
+    if (rule) goTo(inMind(rule.id));
+    return;
+  }
+  const idea = ideaFor(universe, id);
+  if (idea) universe.visit(idea, { ...(universe.state.shown === 'universe' && { shown: 'both' }) });
+}
+/** The line from the rules to what follows them. */
+const tether = new Tether();
 /** The line between them. */
 const divide = new Divide();
-$('#open').append(mind.root, divide.root);
+$('#open').append(mind.root, tether.root, divide.root);
 stage.addEventListener('pointerdown', () => (divide.busy = 'universe'), true);
 stage.addEventListener('wheel', () => (divide.busy = 'universe'), { capture: true, passive: true });
 /** Goes to a concept, and both worlds show it, each in its own way. A field or a subject of the mind is `mind:sets`. */
@@ -1409,6 +1470,37 @@ universe.watch(
   (s) => s.shown,
   (shown) => divide.show(shown),
 );
+/** The line begins at the rules, and ends at the thing in the universe that follows them, or at the edge of the universe. */
+function drawTether(): void {
+  const page = $('#open').getBoundingClientRect();
+  const { edge } = mind.view;
+  const box = mind.root.getBoundingClientRect();
+  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip;
+  const id = withNow();
+  const follows = ruleFor(id);
+  const flat = box.y + box.height < page.height - 2 && box.width > page.width - 2;
+  const [left, top] = [corner[0] - page.x, corner[1] - page.y];
+  // whatever is in the middle of the universe is under the same rules
+  let to: [number, number] = [left + (W - is.room.right) / 2, top + (H - is.room.bottom) / 2];
+  if (follows) {
+    const place = universe.asset(id)?.on === eye.place.id && universe.where(id, NOW - is.ago);
+    const mark = place && view().put(...place);
+    const { radius } = eye.place;
+    const [x, y] = [left, top];
+    if (mark) to = [mark.x + x, mark.y + y];
+    else if (id === eye.place.id && radius) {
+      const [w, h] = [W - is.room.right, H - is.room.bottom];
+      const wide = Math.min((radius * focal) / Math.max(1, eye.high), Math.min(w, h) / 2);
+      to = flat ? [x + w / 2 - wide, y + h / 2] : [x + w / 2 + wide, y + h / 2];
+    }
+  }
+  tether.draw({
+    ...{ w: page.width, h: page.height, dpr: sharp, ink: words.ink, paper: words.paper, hi: words.hi },
+    from: both ? [edge[0] + box.x - page.x, edge[1] + box.y - page.y] : undefined,
+    to,
+    phone: flat,
+  });
+}
 /** Shares the page between the two, beside a page that is open. */
 let shared = '';
 function share(): void {
@@ -1434,58 +1526,88 @@ function share(): void {
     standIn({ left: 0, top: u.y, right: w - u.x - u.w - (m.w && !stacked ? 0 : right), bottom: 0 });
   $('#open').style.setProperty('--page-right', `${right}px`);
   $('#open').style.setProperty('--mind-right', `${stacked ? 0 : m.w}px`);
+  $('#open').style.setProperty('--divide-x', `${stacked ? w - right : u.w}px`);
+  $('#open').style.setProperty('--divide-y', `${stacked ? m.h : h}px`);
   $('#open').style.setProperty('--mind-top', `${stacked ? m.h : 0}px`);
 }
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
 const map = new MiniMap($('#mini'), {
+  ...{ fields: minds, subjects: mathematics, links: leans },
   kinds: kindsAt,
   nearest: nearestTo,
   pick: (id) => {
+    // on a page a subject leads to its own page, and everything else is in the universe
+    const own = ofMind(id);
+    if (site.view && own && subjects.has(own)) {
+      site.open(`plates--${own}`);
+      return;
+    }
+    site.close();
     // it goes there at the date that the map shows
     goTo(id, id in places || thereAt(id, is.ago) ? { year: NOW - is.ago } : {});
   },
   date: (ago, atOnce) => {
+    site.close();
     is.running = false;
     acted++;
     if (atOnce) {
       if (!eye.trip) is.ago = clamp(ago, youngest(), BANG);
     } else universe.go({ year: NOW - ago, running: false });
   },
+  size: (across) => {
+    site.close();
+    if (eye.trip) return;
+    acted++;
+    moved = sec;
+    eye.zoom((across * focal) / shorter() / eye.want);
+  },
 });
-map.onchange = () => {
-  $('#open').dataset.map = map.large ? 'large' : 'small';
-};
-// the page begins with the universe itself, and the map is small beside it
-map.large = false;
-if (!read(location.hash)) is.ago = 0;
-map.onchange();
+if (!read(location.hash) || Site.read(location.hash)) is.ago = 0;
+/** Which world the thing is in that was chosen last. */
+function worldOf(id: string | undefined): Realm | undefined {
+  const own = ofMind(id);
+  if (own === undefined) return id ? 'matter' : undefined;
+  if (isRule(own)) return 'maths';
+  return fieldOf(own)?.id === 'mathematics' && own !== 'mathematics' ? 'maths' : 'mind';
+}
 /** The map lies over both worlds, and it makes room for the page beside them. */
 function layMap(): void {
   const { width, height } = $('#open').getBoundingClientRect();
+  const slot = site.slot;
+  if (slot) {
+    // a page keeps a place for it at its top right
+    const full = Math.min(330, width - 16);
+    map.room = {
+      ...{ where: 'page', full, top: slot.top, foot: 0 },
+      right: slot.right,
+      rest: Math.min(slot.rest, full),
+    };
+    return;
+  }
   const w = width - side.room.right;
   const narrow = width < 721;
-  const wide = Math.min(1180, w - (narrow ? 12 : 56));
   const low = narrow && H < 400 && height < 720;
   $('#open').classList.toggle('low', low);
   // at the bottom right, and between the two worlds when both are there
   const here = $('#universe').getBoundingClientRect();
   const all = $('#open').getBoundingClientRect();
-  const tall = phone ? clamp(height * 0.17, 84, 140) : clamp(height * 0.27, 130, 230);
-  const across = (tall * wide) / (height - (narrow ? 112 : 92));
-  const beside = here.width < w - 40;
-  const above = here.height < height - 40;
-  const right = beside ? here.right - all.left - across / 2 : w - across - (phone ? (above ? 46 : 10) : 30);
-  const foot = above ? here.top - all.top + tall / 2 : height - (phone ? 104 : 92);
+  const beside = here.width > 2 && here.width < w - 40;
+  const above = here.height > 2 && here.height < height - 40;
+  const full = Math.min(beside ? 292 : 330, w - 16);
+  const rest = phone ? clamp(height * 0.17, 104, 150) : full;
+  // how far the map reaches into the mind
+  $('#open').style.setProperty('--map-over', `${beside ? rest / 2 + 10 : 0}px`);
   map.room = {
-    large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
-    // beside a narrow universe the date stands at the foot, and the map stands on it
-    small: [right, foot, tall],
+    ...{ where: 'universe', rest, full },
+    right: beside ? Math.min(here.right - all.left + rest / 2, w - 14) : w - (phone ? 10 : 22),
+    foot: above && phone ? here.top - all.top + rest * 0.43 : height - (phone ? 130 : 106),
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
 
 /** This view has an address, and the browser keeps those of the ones before it. So its Back is the only one there is. */
 function keepAddress(link = universe.address): void {
+  if (site.view) return;
   if (link !== location.hash) history.replaceState(history.state, '', link);
 }
 universe.onstep((left, came) => {
@@ -1494,6 +1616,12 @@ universe.onstep((left, came) => {
   history.pushState(next, '', came);
 });
 addEventListener('popstate', () => {
+  const page = Site.read(location.hash);
+  if (page) {
+    site.open(page, true);
+    return;
+  }
+  site.close(true);
   universe.follow(location.hash || '#earth', true);
   side.came();
 });
@@ -1503,15 +1631,30 @@ function tell(dt = 0): void {
   const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
   layMap();
   const held = thereIs(id, is.ago) ? out : id;
+  const reads = site.view;
+  if ($('#open').dataset.opens) return;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
-    at: [
-      universe.state.picked ?? '',
-      universe.state.track ?? '',
-      eye.trip ? eye.trip.to : held,
-      `mind:${(divide.want > 0 && mind.view.on && fieldOf(mind.view.on)?.id) || ''}`,
-    ],
-    ago: is.ago,
+    at: reads
+      ? [inMind(reads.subject ?? ''), inMind(fieldOf(reads.subject ?? '')?.id ?? '')]
+      : [
+          universe.state.picked ?? '',
+          universe.state.track ?? '',
+          eye.trip ? eye.trip.to : held,
+          ...(divide.want > 0 && mind.view.on
+            ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
+            : []),
+        ],
+    across: (eye.high * shorter()) / focal,
+    world: reads
+      ? (worldOf(reads.subject && inMind(reads.subject)) ?? 'mind')
+      : (worldOf(universe.state.picked) ?? 'matter'),
+    ...(divide.want > 0 &&
+      !reads && {
+        thought: { at: onMap(mind.view.look.x, mind.view.look.y), wide: 1 / mind.view.look.m },
+      }),
+    // what is known on a page is known today
+    ago: reads ? 0 : is.ago,
     say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
     dark,
     dt,
@@ -1524,6 +1667,10 @@ function tell(dt = 0): void {
   write('#here .say', eye.trip ? '' : w.say);
   const id_ = withNow();
   $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
+  const idea = ideaFor(universe, id_);
+  $('#here .to-rule').hidden =
+    !!eye.trip || !!onGround() || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
+  $('#here .to-mind').hidden = !!eye.trip || !!onGround() || !idea || idea === universe.state.picked;
   write(
     '#here .touch',
     acted > 2 || eye.trip
@@ -1568,7 +1715,12 @@ function fall(ago: number, high = 4e-3): void {
   go_('earth', {
     ...{ ago, high, run: false },
     view: facing(places.earth, lon * RAD, lat * RAD),
-    seconds: 3 + 2.4 * Math.abs(Math.log10((eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high) / high)),
+    seconds:
+      3 +
+      1.04 *
+        Math.abs(
+          tight(Math.log(eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high)) - tight(Math.log(high)),
+        ),
   });
 }
 let runNext = false;
@@ -1576,8 +1728,6 @@ let runNext = false;
 universe.carry(({ object, across, year, at, running }) => {
   const id = (object ?? eye.trip?.to ?? eye.place.id) as PlaceId;
   const stays = object === undefined;
-  // whoever is taken to something wants to see it, whichever way they asked for it
-  if (!stays) map.large = false;
   go_(id, {
     ago: year === undefined ? undefined : NOW - year,
     high: across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined,
@@ -1801,11 +1951,7 @@ $('#run').addEventListener('click', () => {
   is.running = !is.running;
 });
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && map.large) {
-    map.large = false;
-    return;
-  }
-  if (!eye.trip) {
+  if (!eye.trip && !site.view) {
     const by = { ArrowLeft: [0.09, 0], ArrowRight: [-0.09, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[
       e.key
     ];
@@ -1824,10 +1970,12 @@ addEventListener('keydown', (e) => {
 // --------------------------------------------------------------------------------------------------------------- the beat
 let before = 0;
 let beats = 0;
+let resting = 0;
 let stopped = false;
 const took: number[] = [];
 function step(dt: number): void {
   sec += dt;
+  if (resting > 0.5) return;
   if (!eye.trip) eye.follow(standing(eye.place.id, is.ago), closest(eye.place.id, is.ago));
   if (eye.trip) {
     place();
@@ -1890,9 +2038,25 @@ function frame(t: number): void {
   before = t;
   step(dt);
   settle(dt);
+  // under a page that covers it the universe rests
+  resting = site.view ? resting + dt : 0;
+  if (resting > 0.5) {
+    tell(dt);
+    requestAnimationFrame(frame);
+    return;
+  }
   if (!stage.style.visibility) draw(dt);
   const opened = side.opened && mindOf(side.opened);
-  mind.draw({ dark, dpr: sharp, dt, ink: words.ink, paper: words.paper, opened, notes: notesIn(universe) });
+  mind.draw({
+    dark,
+    dpr: sharp,
+    dt,
+    ink: words.ink,
+    paper: words.paper,
+    opened,
+    notes: notesIn(universe, records),
+  });
+  drawTether();
   divide.draw(dark);
   tell(dt);
   // at rest the address says where this is, so that it can be sent to somebody or come back to
@@ -1920,7 +2084,13 @@ void Promise.all(
   // a link can lead anywhere, and without one it begins today, with the map
   // a link that says nothing of a view is only a name, and both worlds show what it is for
   const whole = !!read(location.hash)?.year;
-  const led = universe.follow(location.hash, true);
+  const first = Site.read(location.hash);
+  const led = !first && universe.follow(location.hash, true);
+  if (first) {
+    // the page is what was asked for, so the universe waits behind it
+    $('#open').dataset.opens = 'true';
+    site.open(first, true);
+  }
   // the page begins with the universe alone, and the mind is opened from the eye
   if (!whole) universe.moved({ shown: 'universe' }, undefined, !!eye.trip);
   if (!led) {
@@ -1948,11 +2118,12 @@ Object.assign(window, {
     earth,
     mind,
     divide,
+    site,
     goTo,
     go: go_,
     stand: standIn,
     stop: () => {
-      stopped = true;
+      stopped = land.whole = true;
     },
     /** One picture of how it is now. */
     look: () => {
@@ -1965,7 +2136,8 @@ Object.assign(window, {
       when: number,
       o: { along?: number; above?: number; lens?: string; lon?: number; lat?: number; run?: number } = {},
     ) {
-      stopped = true;
+      await land.came;
+      stopped = land.whole = true;
       universe.go({ lens: o.lens ?? 'everything' });
       eye.trip = undefined;
       sweep = undefined;
