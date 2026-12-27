@@ -59,7 +59,8 @@ side of the mathematics can show the same rows.
   decide what is land, and the map only says what sort of it. A shore winds by as much as its line may be wrong.
 - **What is known** comes before what is made up. A setting can have rivers and towns as lines and areas (`known`), and records
   keep the spot where they stand to themselves. `towns` is a list of places with how wide a town was there in some years. It has
-  the streets and houses of the setting that is there, and more fields round it. No town is made up close to it.
+  the streets and houses of the setting that is there, and more fields round it. No town is made up close to it. It stands on
+  the floor of its valley at any date, on nearly level land, and the hills begin outside.
 
 Towns, dams and lakes change in a year that is known. Every tile says in `quiet` since when and until when all of them stay as
 they are on it. Woods can follow the date in steps, so `year` in `look` may be some years off, but with the exact `date` beside it

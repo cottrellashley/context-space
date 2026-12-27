@@ -60,6 +60,11 @@ function open(m: Maker, z: number, list: readonly (readonly number[])[], back = 
     for (const [x, y, w, h] of list) m.block([x!, y!, z * side], [w!, h!, 0.012]);
   return m;
 }
+/** The same in the walls at its two ends, which stand at these x. Whoever is on a square often sees a house from there. */
+function ends(m: Maker, at: readonly number[], list: readonly (readonly number[])[], thick = 0.012): Maker {
+  for (const x of at) for (const [z, y, w, h] of list) m.block([x, y!, z!], [thick, h!, w!]);
+  return m;
+}
 /** Even rows of windows. */
 const rows = (cols: number, floors: number, top: number, w: number, h: number): number[][] =>
   Array.from({ length: cols * floors }, (_, i) => [
@@ -72,15 +77,22 @@ const rows = (cols: number, floors: number, top: number, w: number, h: number): 
 /** Walls under a roof with a ridge. `eaves` is how high the walls are. */
 function gable(name: string, eaves: number, over: number, hip: number, deep: number, most: number): Form {
   const h = eaves;
+  const holes = open(new Maker(), 0.5, [
+    [0.04, h * 0.42, 0.055, h * 0.42],
+    [-0.28, h * 0.58, 0.04, h * 0.14],
+    [0.31, h * 0.58, 0.04, h * 0.14],
+  ]);
+  // walls as high as these have a room at each end with a window of its own
+  if (eaves > 0.5)
+    ends(
+      holes,
+      [-0.5, 0.5],
+      [-0.22, 0.22].map((z) => [z, h * 0.58, 0.055, h * 0.14]),
+    );
   return {
     walls: new Maker().block([0, h / 2, 0], [0.5, h / 2, 0.5]).shape(`${name}-walls`),
     roof: ridge(new Maker(), h - 0.04, 1, 0.5 + over, 0.5 + over * 1.6, hip).shape(`${name}-roof`),
-    holes: open(new Maker(), 0.5, [
-      [0.04, h * 0.42, 0.055, h * 0.42],
-      [-0.28, h * 0.58, 0.04, h * 0.14],
-      [0.31, h * 0.58, 0.04, h * 0.14],
-    ]).shape(`${name}-holes`),
-    ...{ deep, most },
+    ...{ holes: holes.shape(`${name}-holes`), deep, most },
   };
 }
 /** Walls with a flat roof and a low rim round it. */
@@ -98,11 +110,9 @@ function box(name: string, floors: number, cols: number, extra: (m: Maker) => vo
         [-0.25, 0.62, 0.035, 0.05],
         [0.34, 0.62, 0.035, 0.05],
       ];
-  return {
-    walls: walls.shape(`${name}-walls`),
-    holes: open(new Maker(), 0.5, holes, floors > 0).shape(`${name}-holes`),
-    deep,
-  };
+  const all = open(new Maker(), 0.5, holes, floors > 0);
+  if (floors) ends(all, [-0.5, 0.5], rows(3, floors, 0.86, 0.07, 0.24 / floors));
+  return { walls: walls.shape(`${name}-walls`), holes: all.shape(`${name}-holes`), deep };
 }
 /** Walls in steps, each smaller than the one below, with stairs in front and a house of the god on top. */
 function steps(): Form {
@@ -332,12 +342,30 @@ export const forms = {
     const roof = new Maker();
     moved(roof, ridge(new Maker(), 0.41, 0.66, 0.42, 0.55), [0.1, 0, 0]);
     roof.block([-0.38, 0.86, 0], [0.125, 0.14, 0.35], 0.03);
+    const holes = open(new Maker(), 0.5, [...[-0.14, 0.02, 0.18, 0.34].map((x) => [x, 0.23, 0.025, 0.11])]);
+    // three high windows behind the altar, and the door and a window in the tower
+    ends(
+      holes,
+      [0.5],
+      [
+        [-0.2, 0.22, 0.05, 0.1],
+        [0, 0.24, 0.05, 0.13],
+        [0.2, 0.22, 0.05, 0.1],
+      ],
+      0.004,
+    );
+    ends(
+      holes,
+      [-0.5],
+      [
+        [0, 0.09, 0.08, 0.09],
+        [0, 0.5, 0.05, 0.09],
+      ],
+      0.004,
+    );
     return {
       ...{ walls: walls.shape('church-walls'), roof: roof.shape('church-roof') },
-      holes: open(new Maker(), 0.5, [...[-0.14, 0.02, 0.18, 0.34].map((x) => [x, 0.23, 0.025, 0.11])]).shape(
-        'church-holes',
-      ),
-      ...{ deep: 0.42, most: 26 },
+      ...{ holes: holes.shape('church-holes'), deep: 0.42, most: 26 },
     };
   })(),
   /** Columns all round under a low gable. */
@@ -467,10 +495,8 @@ export const forms = {
       0.5,
       rows(9, 3, 0.38, 0.018, 0.035).map(([x, y, w, h]) => [x! * 0.86 - 0.05, y!, w!, h!]),
     );
-    // whoever stands on a square before it often sees one of its ends
-    for (const x of [-0.5, 0.4])
-      for (const [z, y, w, h] of rows(3, 3, 0.38, 0.055, 0.035))
-        holes.block([x, y!, z! * 0.86], [0.004, h!, w!]);
+    const side = rows(3, 3, 0.38, 0.055, 0.035).map(([z, ...rest]) => [z! * 0.86, ...rest]);
+    ends(holes, [-0.5, 0.4], side, 0.004);
     return {
       walls: walls.shape('works-walls'),
       holes: holes.shape('works-holes'),

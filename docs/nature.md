@@ -100,6 +100,8 @@ Each says at its top what to download.
 - **Of the real towns only the large ones are known.** The books count cities, mostly from about 10,000 people on. All smaller towns and
   villages are where chance puts them. A known town has its true place and its size by a rule, and its streets are made up. So are its
   squares, and what stands on them: a temple in Rome is one as Rome had them, and not a certain one.
+- **The land in a known town is made level.** The map of heights has one number for a quarter of a degree, and the hills in it are made up.
+  A town would hang on them by chance, so in a town the land rises and falls by some 28 metres only. The seven hills of Rome are not there.
 - **Wells and good soil do not draw people yet** within a cell of half a degree, but villages lie near water.
 - **Fields hold fewer stems than real ones**, about a quarter, as the wheat of Philadelphia does.
 - **The height of the sea in the age of dinosaurs is not settled.** World curves give about 220 metres above today, and the rocks of New Jersey about 70. The
