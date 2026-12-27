@@ -432,7 +432,7 @@ export class Records {
       const place = typeof stay.at === 'string' ? this.#by.get(stay.at) : undefined;
       out.push({
         year: Math.min(from + DAY / 2, (from + to) / 2),
-        title: stay.title ?? place?.name ?? e.name,
+        title: stay.title ?? (place ? this.nameAt(place, from) : e.name),
         say: stay.say,
         when: stay.when ?? e.when ?? '',
         source: stay.source ?? e.source,
