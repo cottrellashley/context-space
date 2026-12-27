@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The build order is in [plan.md](plan.md), and the testable requirements are in [laws.md](laws.md). Where this page and the laws differ, the laws are newer.
+The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The five things it must be are in [requirements.md](requirements.md), the testable detail is in [laws.md](laws.md), and the build order is in [plan.md](plan.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 
@@ -79,6 +79,8 @@ Because of this the world simply accepts new knowledge. Take the life of Benjami
 ### 3. The speed of time follows what you are looking at
 
 The same step through time means something different at each depth. From 3 billion years ago to today, the whole Earth moves fast enough for you to see its continents drift. From 12,000 years ago to today, you see nations rise and fall. Inside one life, a step is a year or a day. The scale is logarithmic, and it adjusts as you go in and out.
+
+The measure is **comprehensible change**. The world aims to hold every event, at every scale, where something happens that a person can see and understand. A step from one event to the next should always show such a change. Quiet stretches pass quickly.
 
 ### 4. Coming closer brings out what matters there
 

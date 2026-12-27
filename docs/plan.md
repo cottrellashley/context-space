@@ -1,6 +1,6 @@
 # Plan
 
-This is the build order for the vision in [vision.md](vision.md), with the decisions behind it. The requirements it has to meet are in [laws.md](laws.md).
+This is the build order for the vision in [vision.md](vision.md), with the decisions behind it. The five things it must be are in [requirements.md](requirements.md), and the laws it has to meet are in [laws.md](laws.md).
 
 ## Build order
 

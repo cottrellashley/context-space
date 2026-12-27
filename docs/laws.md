@@ -2,6 +2,8 @@
 
 These are the requirements for The Human Knowledge Project: an encyclopaedia of human knowledge with a game engine and a whole website in it. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
 
+The five things that everything here must serve are on one short page, [requirements.md](requirements.md).
+
 This is a living document. [vision.md](vision.md) says what the platform is for and [plan.md](plan.md) says what is built when. Where either differs from this page, this page is newer.
 
 ## The system
@@ -54,6 +56,7 @@ There are two boundaries, and they are different in kind.
 | U8 | A person changes only where, how closely and when they look, and through which lens. Nothing they do changes the universe itself. | Visit a hundred places and dates and touch everything. The universe is the same afterwards as before. | Settled, C47, C49 |
 | U9 | The view is always at one event: a time and a region, where a region is a point and a scale. | Stop anywhere. The time, the point and the scale can be read out, and giving the same three again brings back the same view. | Settled |
 | U10 | The way from any event to any other is always smooth. This comes before everything else the engine does. | Pick a hundred pairs of events at random, near and far apart in time, place and scale. Film each journey. No frame is empty, frozen, or cut off from the one before. | Settled, C55 |
+| U11 | The universe captures comprehensible change, at every scale. Between one event and the next there is a change that a person can see and understand, and that is worth seeing. | Take any two neighbouring events on a journey, among cells, nations or galaxies. Someone new can say what changed between them. | Settled, C56 |
 | U2 | Everything in the universe is an asset with a region of its own: a stretch of places, a range of scales and a span of time. It also says which object it belongs around, through which lenses it is seen, and what it is linked to. Assets come at every size, and each belongs to larger ones and holds smaller ones. | Choose any asset or piece of data. The world can list its region in place, scale and time. From one person, move out to their city, their nation and their age. | Settled, C19 |
 | U3 | The view decides what can be seen and what can be chosen, and nothing else does. An asset or a piece of data appears when the view is inside its region of place, scale and time, and the lens lets it through. Coming closer brings out more of what matters there. | For any view, a script can list what should be visible. The screen shows exactly that, and every asset it shows opens with a click. | Settled, C24 |
 | U4 | Any new data can be put into the system by giving it coordinates. A new asset, story or lens needs no change to the engine. | Add a person nobody prepared for, using only a data file. They are there at the right dates, places and scales. | Settled, C23 |
@@ -72,6 +75,7 @@ There are two boundaries, and they are different in kind.
 | P6 | One top bar runs over everything, the simulation and the pages alike. It holds the name, the main places, the search and the switch between light and dark. | Go from the simulation to a lesson and back. The bar does not move, change or load again. | Settled |
 | P7 | A lesson has the layout of the original site: where the idea belongs, its title and its point in a sentence or two, what it builds on and leads to, its place in the order of the subject, and then the numbered sections with a list of them at the side. | Put a new lesson beside an original one. A reader finds each of these in the same place. | Settled, C44 |
 | P8 | Going between the simulation and a page feels like staying in one place. | Film the change. The bar stays, the mini-map moves to its new corner, and the chosen thing is in view throughout. There is no blank screen. | Settled |
+| P9 | There is always an interactive page to read about whatever a person is interacting with, and they can read it without leaving. | Choose twenty things at random in the universe and the mind. Each opens a page about itself, with something to do on it, and the thing stays in view. | Settled, C57 |
 
 ## The boundaries
 
@@ -231,6 +235,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | T8 | What changes too fast for the present speed is averaged. What changes too slowly stands still. | At the speed of moving continents, days and seasons do not flicker. | Exploring, C21 |
 | T9 | Time waits while the view is still catching up. | Go to the birth of the Sun. It is not over before the view arrives. | Exploring |
 | T10 | A moment can be approached as closely as an age. | Go to a historical event that lasted a day. It is reached without a long wait, and is not passed in one step. | Exploring |
+| T11 | One step through time is as long as it takes for something comprehensible to change at that scale. | Take ten steps at each of five scales. Each step shows a change that can be put into words, and none shows so much that it is lost. | Exploring, C20, C56 |
 
 ## Assets
 
@@ -416,6 +421,8 @@ Each of these needs a decision or a working model before the rebuild.
 | C53 | A portal takes the person to the mind (B13). But the two worlds can be open together, and neither has to be left (B8, B10). | Let the mind open beside the Earth, already at that concept, with the Earth still where it was. From there a person can give the mind the whole view, or follow the concept back to another place that held it. |
 | C54 | Subjects of the mind are to be shown by region. But ideas seldom have borders. A country never had one philosophy, and a map in flat colours would say that it did. | Give borders only to what has them, such as states and their laws. Show the rest by how strong it was, by the places where it was made or taught, and by the paths it travelled. Let two overlap, and mark what is disputed or unknown (K8, K9). |
 | C55 | The way between events is always smooth (U10). But each event has a limit on detail (O20), and a leap from the Big Bang to a street in 1752 needs a whole new world at once. | When both cannot be had, let detail give way and never smoothness. Keep a simple form of everything ready, so there is always something true to show, and let it sharpen on arrival. Let a long journey take as long as the loading needs. The boundary changes how finely a thing is worked out, and never whether it is there or what state it is in (U3, U7). |
+| C56 | The aim is to hold every event at every scale. But only change that a person can understand is worth showing (U11), and most of the universe is quiet or far too busy for that. | Let the change decide what is recorded and how fast time runs. Pass over quiet stretches quickly, and gather a crowd of small changes into one that can be grasped, such as a forest growing and not every leaf. Say what was gathered. This also gives K13 its meaning: a thing matters as much as the change it makes. |
+| C57 | Everything is to have an interactive page (P9). But there will be far more records than anyone can write pages for. | Let every recipe make a short page by itself, from the facts, the links and the asset, which can be turned and moved through its history there. People write the full pages for what matters most. |
 
 ## Open questions
 
@@ -461,6 +468,7 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 33. **Which sense is crossed next?** A plucked string through the ear would test whether each sense leads somewhere different (M3).
 46. **How do the universe and the mind share the screen?** They could be side by side, one above the other, or one large with the other small. See C38.
 47. **Does the cone with the eye stay?** It could be the shape of the border between the two worlds, a sign for it, or go altogether.
+53. **How does the mini-map look?** Where it sits and what it holds are settled. Its drawing is not, and the owner has not seen a design that works yet (N15, N16).
 48. **What does the website look like around the lessons?** The lesson page returns to its original layout (P7). What a person sees first, how subjects are found, and what the top bar offers now that the universe is there still need drawing.
 
 ### About the records
@@ -569,3 +577,4 @@ Seven conflicts were settled. Time follows what is in view (T6), which answers C
 | 27 December 2026 | Added the agent that acts, explains and tells stories inside the universe (H1 to H6), with C51, C52 and questions 51 and 52 |
 | 27 December 2026 | Added portals from the Earth into the mind, starting with art, philosophy, economics, politics and law (B12 to B14), with C53 and C54 |
 | 27 December 2026 | Defined an event as a time and a region, and made the smooth way between events the first duty of the engine (U9, U10). Added loading ahead and the boundary of compute and detail (O19, O20), with C55. What happened in history is now called a historical event |
+| 27 December 2026 | The owner named the five necessary requirements, now in [requirements.md](requirements.md), and three details that are still open. Added comprehensible change (U11, T11) and a page for everything (P9), with C56, C57 and question 53 |
