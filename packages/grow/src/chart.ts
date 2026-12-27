@@ -10,50 +10,73 @@ export interface Near {
 /** Which numbers are wanted: all as they are, or only those of the land or of the sea, as far as those go on. */
 export type Side = 'all' | 'land' | 'sea';
 
+/** What a map looks like once it has been unfolded: a number for each cell, and the same for each side of the shores. */
+interface Unfolded {
+  readonly all: Uint16Array;
+  land?: Uint16Array;
+  sea?: Uint16Array;
+}
+/** There can be a map for each age of the Earth, and only so many are kept unfolded. */
+const OPEN = 8;
+const open = new Set<Charted>();
+/** Folds up the maps that have been open for the longest time. No piece of ground may be growing from them. */
+export function tidy(): void {
+  for (const old of open) {
+    if (open.size <= OPEN) return;
+    open.delete(old);
+    old.fold();
+  }
+}
+
 /** A map of the whole Earth, ready to be asked. */
 export class Charted {
   readonly chart: Chart;
-  /** Every number that there is on it. */
-  readonly codes: ReadonlySet<number>;
-  readonly #at: Uint16Array;
-  readonly #sides: { land?: Uint16Array; sea?: Uint16Array } = {};
+  #open: Unfolded | undefined;
+  #codes: ReadonlySet<number> | undefined;
   readonly #wide: number;
   readonly #tall: number;
 
   constructor(chart: Chart) {
     this.chart = chart;
     [this.#wide, this.#tall] = [Math.round(360 / chart.cell), Math.round(180 / chart.cell)];
-    this.#at = new Uint16Array(this.#wide * this.#tall);
-    const codes = new Set<number>();
-    chart.rows.forEach((row, y) => {
+  }
+  /** Every number that there is on it. */
+  get codes(): ReadonlySet<number> {
+    this.#codes ??= new Set(this.#unfold().all);
+    return this.#codes;
+  }
+  fold(): void {
+    this.#open = undefined;
+  }
+  #unfold(): Unfolded {
+    if (this.#open) return this.#open;
+    const { name, rows } = this.chart;
+    const all = new Uint16Array(this.#wide * this.#tall);
+    if (rows.length !== this.#tall) throw new Error(`The map ${name} has ${rows.length} rows`);
+    rows.forEach((row, y) => {
       let x = 0;
       for (let i = 0; i < row.length; i += 2) {
-        const [code, many] = [row[i]!, row[i + 1]!];
-        this.#at.fill(code, y * this.#wide + x, y * this.#wide + x + many);
-        codes.add(code);
-        x += many;
+        all.fill(row[i]!, y * this.#wide + x, y * this.#wide + x + row[i + 1]!);
+        x += row[i + 1]!;
       }
-      if (x !== this.#wide) throw new Error(`Row ${y} of the map ${chart.name} has ${x} cells`);
+      if (x !== this.#wide) throw new Error(`Row ${y} of the map ${name} has ${x} cells`);
     });
-    if (chart.rows.length !== this.#tall)
-      throw new Error(`The map ${chart.name} has ${chart.rows.length} rows`);
-    this.codes = codes;
+    this.#open = { all };
+    open.add(this);
+    return this.#open;
   }
 
   /** The numbers of one side only. Where there are none, those of the nearest cell stand, so that a shore can run anywhere. */
   #of(side: Side): Uint16Array {
-    if (side === 'all' || !this.chart.sea) return this.#at;
-    let own = this.#sides[side];
-    if (!own) {
-      own = this.#filled(side);
-      this.#sides[side] = own;
-    }
-    return own;
+    const own = this.#open ?? this.#unfold();
+    if (side === 'all' || !this.chart.sea) return own.all;
+    own[side] ??= this.#filled(own.all, side);
+    return own[side];
   }
-  #filled(side: Side): Uint16Array {
+  #filled(all: Uint16Array, side: Side): Uint16Array {
     const [wide, tall] = [this.#wide, this.#tall];
     const sea = new Set(this.chart.sea);
-    const out = this.#at.slice();
+    const out = all.slice();
     const done = new Uint8Array(out.length);
     const line = new Int32Array(out.length);
     let end = 0;

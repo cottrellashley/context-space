@@ -14,7 +14,16 @@ export interface Nature {
   readonly late?: Late;
   readonly heights?: Heights;
   readonly rivers?: Rivers;
+  readonly older?: Older;
 }
+/** There is more to be known about the time before some year, but it is only read once somebody goes there. */
+export interface Older {
+  readonly before: number;
+  /** All rules once more, with everything about those times as well. */
+  read(): Promise<Nature>;
+}
+/** The same rules with nothing left to be read. */
+export const known = ({ older: _, ...all }: Nature): Nature => all;
 /** Rivers that are known, each as a line with how wide its water is. They come in place of the large ones that are made up. */
 export interface Rivers {
   /** The year from which on they have run like that. */
@@ -76,6 +85,20 @@ export interface Shores {
   readonly lakes?: readonly (readonly number[])[];
   /** How far the real shore may have been from its line, in metres. It winds by about so much, and the finer the nearer one is. */
   readonly loose: number;
+  /**
+   * Maps of the land in older times, from the youngest to the oldest, for cells of so many degrees, row by row from the north
+   * pole and from 180 degrees west. When one goes back, the lines hold until the year of the first one, which is of the same
+   * land as they are. From there on the coast moves from where one map has it to where the next one does.
+   */
+  readonly older?: {
+    readonly cell: number;
+    readonly loose: number;
+    readonly maps: readonly {
+      readonly year: number;
+      /** 1 where there was land, and 0 where there was sea. It is only asked for once somebody comes near that year. */
+      readonly land: ArrayLike<number>;
+    }[];
+  };
 }
 /**
  * A map of the whole Earth that has a number for each cell of so many degrees, such as one for each kind of country. Each row

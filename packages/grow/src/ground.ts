@@ -85,14 +85,19 @@ const OWN = RIVERS.slice(0, 3).reduce((s, r) => s + (r.wide / r.apart) * LONG, 0
 export interface Here {
   readonly lay: Lay | undefined;
   readonly river: River | undefined;
+  /** The shore runs where the known places have it, so that nothing of the sea has to be drawn on the land. */
+  readonly held: boolean;
 }
 
+/** Water that is known and wider than this is the sea and not a river, in metres. */
+const SEA_WIDE = 8000;
 /** Something that is known to have been there: a line so many metres wide, or an area. */
 interface Known {
   readonly patch: number;
   /** Which of the looks it has, or -1. */
   readonly like: number;
   readonly half: number;
+  readonly sea: boolean;
   readonly points: readonly Vec[];
   readonly border: readonly LonLat[] | undefined;
   /** A ball that all of it is in. */
@@ -108,7 +113,8 @@ export class Ground {
   readonly setting: Setting;
   readonly middle: Vec | undefined;
   readonly #radius: number;
-  readonly #known: readonly Known[];
+  readonly #all: readonly Known[];
+  readonly #inland: readonly Known[];
   /** How much a spot has to be like each patch before it is one. */
   readonly #least: number[] = [];
   /** For each patch, which of the looks it has, and a number that comes from what it is called. */
@@ -148,12 +154,13 @@ export class Ground {
     this.middle = where && 'at' in where ? fromLonLat(where.at) : undefined;
     this.#like = patches.map((p) => (p.like ? LOOKS.indexOf(p.like) : -1));
     this.#seeds = patches.map((p) => seedOf(p.cover));
-    this.#known = (setting.known ?? []).map((k) => this.#knownOf(k));
+    this.#all = (setting.known ?? []).map((k) => this.#knownOf(k));
+    this.#inland = this.#all.filter((k) => !k.sea);
     this.sea = isSea(setting);
     this.#cold = this.#like.at(-1) === ICE;
     // water that is only a small part of the land runs in rivers
     const some = patches.findIndex((p, n) => this.#like[n] === WET && p.share > 0 && p.share < 0.45);
-    this.#watered = this.sea || this.#known.some((k) => k.like === WET);
+    this.#watered = this.sea || this.#inland.some((k) => k.like === WET);
     this.#stream = this.#watered ? -1 : some;
     const much = this.#stream < 0 ? 0 : patches[this.#stream]!.share;
     const last = Math.max(0, much - SOAKED);
@@ -174,6 +181,10 @@ export class Ground {
     [this.#here, this.#spot] = [here, undefined];
   }
 
+  /** What is known about where something was, as far as it is to be drawn. */
+  get #known(): readonly Known[] {
+    return this.#here?.held ? this.#inland : this.#all;
+  }
   /** How the land really lies, where that is known. */
   get #lay(): Lay | undefined {
     return this.#here?.lay;
@@ -193,7 +204,8 @@ export class Ground {
     const long = Math.hypot(...sum);
     const middle: Vec = [sum[0] / long, sum[1] / long, sum[2] / long];
     const round = Math.max(...points.map((p) => this.#far(p, middle))) + wide / 2;
-    return { patch, like, half: wide / 2, points, border: line ? undefined : area, middle, round };
+    const sea = like === WET && wide > SEA_WIDE;
+    return { patch, like, half: wide / 2, sea, points, border: line ? undefined : area, middle, round };
   }
   #far(a: Vec, b: Vec): number {
     return Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]) * this.#radius;
@@ -385,6 +397,12 @@ export class Ground {
     return inside(k.border, toLonLat(p)) ? far : -far;
   }
 
+  /** The sea that is known to begin in this setting, as balls that it is in, and how far a spot is inside it, in metres. */
+  get seas(): readonly { middle: Vec; round: number; half: number; deep(p: Vec): number }[] {
+    return this.#all
+      .filter((k) => k.sea)
+      .map((k) => ({ middle: k.middle, round: k.round, half: k.half, deep: (p) => this.#deep(k, p) }));
+  }
   /** Which patch a spot belongs to, or that it is water, a beach, or so high that something else lies there. */
   patch(p: Vec, inland = Number.POSITIVE_INFINITY, lake = false, level = 0): number {
     const own = this.#patch(p, inland, lake);

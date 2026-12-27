@@ -10,21 +10,26 @@ import {
   wideOf,
 } from './cells.ts';
 import { land, mix, seedOf } from './chance.ts';
-import { Charted, type Near, type Side } from './chart.ts';
+import { Charted, type Near, type Side, tidy } from './chart.ts';
 import { Ground, type Here, isSea, type Ruled, ruled } from './ground.ts';
 import { Growing, NET } from './growing.ts';
 import { Lay } from './lay.ts';
+import { type Held, type OlderShore, OlderShores } from './older.ts';
 import { type River, Rivered } from './rivers.ts';
-import type { Kind, Nature, Setting } from './rules.ts';
+import type { Chart, Kind, Nature, Setting } from './rules.ts';
 import { Shore, Shored } from './shore.ts';
 import { has, type Lived, Sowing, type Sown } from './sown.ts';
 import type { Kept, Tile } from './tile.ts';
 
-/** The year in which a setting begins or ends, over how many years that happens, and a number that is only its own. */
+/** The year in which something begins or ends, over how many years that happens, and a number that is only its own. */
 interface Turn {
   readonly year: number;
   readonly over: number;
   readonly seed: number;
+}
+interface Span {
+  readonly begins: Turn;
+  readonly ends: Turn;
 }
 /** A setting with everything that follows from it, worked out once. */
 export interface Place {
@@ -38,8 +43,12 @@ export interface Place {
   readonly sown: readonly Sown[];
   /** For each patch, what was built there without a plan, so that nothing else grows in it. */
   readonly built: readonly (readonly Sown[])[];
-  readonly begins: Turn;
-  readonly ends: Turn;
+  /** How long the setting lasts, and how long the map holds that says where it is. It is only there while both do. */
+  readonly spans: readonly Span[];
+  /** The first and the last year in which there is any of it, and those between which all of it is there. */
+  readonly first: number;
+  readonly last: number;
+  readonly whole: readonly [from: number, to: number];
   /** The next one at the very same place takes over from it. */
   readonly followed: boolean;
   /** The map that says where it is, and by which numbers. */
@@ -49,7 +58,7 @@ interface On {
   readonly chart: Charted;
   readonly codes: ReadonlySet<number>;
 }
-/** A setting for as long as it is at one place. If the map changes while it lasts, there is one for each map. */
+/** A setting for as long as it is at one place. If the map changes while it lasts, there is one for each map, and they overlap. */
 interface Stead {
   readonly setting: Setting;
   readonly from: number;
@@ -90,6 +99,8 @@ const BORDER = seedOf('border');
 const [WINDS, BENDS] = [0.55, 40_000];
 /** How much two such borders can move against each other in one metre, at the very most. */
 const TURNS = (2 * WINDS * 2.2 * 3.4) / BENDS;
+/** The edge of a known place winds by up to such a part of how far it goes, where only a coarse map says what lies round it. */
+const LOOSE = 0.35;
 /** The strip along a river is wider in one place than in the next, by up to so much of it, in bends of so many metres. */
 const [UNEVEN, SWELLS, STRIP] = [0.35, 5000, seedOf('strip along a river')];
 /** The pieces in which a land turns from one thing into another are about so wide, in metres. */
@@ -110,11 +121,18 @@ export class Seeds {
   readonly #lateOf: (number: number) => readonly Stead[];
   /** The maps whose numbers those are. */
   readonly #lateOn: readonly Charted[];
+  /** How long each map holds. */
+  readonly #held: ReadonlyMap<Charted, Span>;
+  /** For each year in which settings end, how long the shortest of those was. */
+  readonly #shortest = new Map<number, number>();
   readonly #places = new Map<Stead, Place>();
   readonly #grounds = new Map<Setting, Ground>();
   readonly #sown: Sowing;
   readonly #radius: number;
   readonly #shores: Shored | undefined;
+  readonly #older: OlderShores | undefined;
+  /** The places round one spot that are known from times for which there are only coarse maps. */
+  readonly #known: readonly Stead[];
   readonly #lay: Lay | undefined;
   readonly #rivers: Rivered | undefined;
   /** What is known about the piece of ground that is being grown. */
@@ -126,7 +144,7 @@ export class Seeds {
     const lay = nature.heights && new Lay(nature.heights, radius);
     this.#lay = lay;
     this.#rivers = nature.rivers && new Rivered(nature.rivers, radius);
-    this.#here = { lay, river: undefined };
+    this.#here = { lay, river: undefined, held: false };
     this.#above = (lay?.above ?? []).map(({ name, made }) => ({ name, made }));
     // a lake lies as high as the valleys that its shore runs through, but for some of them
     const level = (ring: readonly number[]): number => {
@@ -138,10 +156,20 @@ export class Seeds {
       return all.sort((a, b) => a - b)[all.length >> 1]!;
     };
     this.#shores = nature.shores && new Shored(nature.shores, radius, lay && level);
+    this.#older = nature.shores?.older && new OlderShores(nature.shores.older, radius);
     this.names = Object.keys(nature.kinds);
     this.kinds = Object.values(nature.kinds);
     this.#sown = new Sowing(nature, this.names, radius);
     const charts = (nature.charts ?? []).map((c) => new Charted(c));
+    const after = ({ to }: Chart): Chart | undefined =>
+      to === undefined ? undefined : charts.find((n) => n.chart.from === to)?.chart;
+    this.#held = new Map(
+      charts.map((c) => {
+        const next = after(c.chart);
+        const [begins, ends] = [turnAt(c.chart.from ?? -Infinity, comes(c.chart)), c.chart.to ?? Infinity];
+        return [c, { begins, ends: turnAt(ends, next ? comes(next) : 0) }];
+      }),
+    );
     const steadsOf = (setting: Setting): Stead[] => {
       const { from = -Infinity, to = Infinity, where } = setting;
       if (!where || 'at' in where) return [{ setting, from, to, on: undefined }];
@@ -149,13 +177,23 @@ export class Seeds {
       if (!own.length) throw new Error(`${setting.id}: there is no map called ${where.chart}`);
       const codes = new Set(where.on);
       return own
-        .map((c) => ({
-          ...{ setting, on: { chart: c, codes } },
-          ...{ from: Math.max(from, c.chart.from ?? from), to: Math.min(to, c.chart.to ?? to) },
-        }))
+        .map((chart) => {
+          const { begins: a, ends: b } = this.#held.get(chart)!;
+          const [first, last] = [a.year - a.over / 2, b.year + b.over / 2];
+          return {
+            ...{ setting, on: { chart, codes } },
+            // what begins or ends with the map does so just as fast
+            from: from === a.year ? first : Math.max(from, first),
+            to: to === b.year ? last : Math.min(to, last),
+          };
+        })
         .filter((s) => s.from < s.to);
     };
+    for (const { from = -Infinity, to = Infinity } of nature.settings)
+      this.#shortest.set(to, Math.min(to - from, this.#shortest.get(to) ?? Infinity));
     this.#steads = nature.settings.flatMap(steadsOf);
+    const since = this.#older?.before ?? Number.NEGATIVE_INFINITY;
+    this.#known = this.#steads.filter((s) => s.from < since && s.setting.where && 'at' in s.setting.where);
     const { late } = nature;
     this.#lateOn = charts.filter((c) => c.chart.name === late?.chart);
     for (const number of late?.on ?? []) this.#late.set(number, undefined);
@@ -169,24 +207,37 @@ export class Seeds {
     };
   }
 
+  /** How many years it took until a setting was as it is. The land does not turn from something that is not there yet itself. */
+  #comes(setting: Setting): number {
+    return (
+      setting.comes ?? Math.min(comes(setting), this.#shortest.get(setting.from ?? -Infinity) ?? Infinity)
+    );
+  }
   #place(stead: Stead): Place {
     let place = this.#places.get(stead);
     if (!place) {
-      const { setting, from, to, on } = stead;
+      const { setting, on } = stead;
+      const { from = -Infinity, to = Infinity, where } = setting;
       const sown = this.#sown.of(setting);
       const built = setting.patches.map((_, n) => sown.filter((s) => s.patch === n && s.built && !s.plan));
-      // where one map gives way to another of a different sort, what comes next is for all of its places at once
-      const own = on && this.#lateOn.includes(on.chart) ? [...on.codes].flatMap(this.#lateOf) : [];
-      const next =
-        [...own, ...this.#steads].find((s) => s.from === to && sameSpot(stead, s)) ??
-        (on && this.#steads.find((s) => s.from === to && s.on));
-      const turn = (year: number, over: number): Turn => ({ year, over, seed: seedOf(`turn ${year}`) });
-      const { where } = setting;
+      const held = on && this.#held.get(on.chart)!;
+      const late = on && this.#lateOn.includes(on.chart) ? [...on.codes].flatMap(this.#lateOf) : [];
+      const next = [...late, ...this.#steads].find((s) => s.setting.from === to && sameSpot(stead, s));
+      // where the map changes in the same year, the land turns with it, and not once more by itself
+      const own = {
+        begins: from === held?.begins.year ? turnAt(-Infinity, 0) : turnAt(from, this.#comes(setting)),
+        ends:
+          to === held?.ends.year ? turnAt(Infinity, 0) : turnAt(to, this.#comes(next?.setting ?? setting)),
+      };
+      const spans = held ? [own, held] : [own];
+      const years = (which: 'begins' | 'ends', part: number): number[] =>
+        spans.map(({ [which]: { year, over } }) => year + over * part);
       const middle = where && 'at' in where ? fromLonLat(where.at) : undefined;
-      const [begins, ends] = [turn(from, comes(stead)), turn(to, comes(next ?? stead))];
       const groundOf = (): Ground => this.#groundOf(setting);
       place = {
-        ...{ setting, middle, sea: isSea(setting), sown, built, on, followed: !!next, begins, ends },
+        ...{ setting, middle, sea: isSea(setting), sown, built, on, followed: !!next, spans },
+        ...{ first: Math.max(...years('begins', -0.5)), last: Math.min(...years('ends', 0.5)) },
+        whole: [Math.max(...years('begins', 0.5)), Math.min(...years('ends', -0.5))],
         get ground() {
           return groundOf();
         },
@@ -243,18 +294,22 @@ export class Seeds {
       return codes;
     };
     // a tree can stand on from one setting to the next, so those just before and after count as well
-    const lasts = (own: Pick<Stead, 'from' | 'to'>, over: number): boolean =>
-      own.from - Math.max(OLDEST, over) <= to && own.to + Math.max(OLDEST, over) >= from;
+    const lasts = (a: number, b: number, begins = 0, ends = 0): boolean =>
+      a - Math.max(OLDEST, begins) <= to && b + Math.max(OLDEST, ends) >= from;
     const late = this.#lateOn
-      .filter(({ chart: { from: a = -Infinity, to: b = Infinity } }) => lasts({ from: a, to: b }, 0))
+      .filter((c) => {
+        const { begins, ends } = this.#held.get(c)!;
+        return lasts(begins.year - begins.over / 2, ends.year + ends.over / 2);
+      })
       .flatMap((chart) => [...around(chart)].flatMap(this.#lateOf).filter((s) => s.on!.chart === chart));
     const all = [...this.#steads, ...late]
       .filter((stead) => {
-        if (!lasts(stead, comes(stead))) return false;
-        const {
-          setting: { where },
-          on,
-        } = stead;
+        const { setting, on } = stead;
+        const { where } = setting;
+        const over = this.#comes(setting);
+        // the end of a map is no end of a setting
+        const [a, b] = [stead.from === setting.from ? over : 0, stead.to === setting.to ? over : 0];
+        if (!lasts(stead.from, stead.to, a, b)) return false;
         if (on) return meets(on.codes, around(on.chart));
         if (!where || !('at' in where)) return true;
         return this.#far(p, fromLonLat(where.at)) < where.within * (1 + EDGE) + wide;
@@ -273,7 +328,7 @@ export class Seeds {
   }
 
   /** The shores near the piece of ground that is being grown. */
-  #shore: Shore | undefined;
+  #shore: Shore | OlderShore | undefined;
   #dry: Vec | undefined;
   #inland = Number.POSITIVE_INFINITY;
   /** How far inland a spot is, in metres. It is less than nothing in the sea and in a lake, which `inLake` tells apart. */
@@ -301,12 +356,36 @@ export class Seeds {
   }
   #goTo(p: Vec, wide: number, year: number, cell = 0): void {
     this.#cell = cell;
+    tidy();
     this.#lay?.at(year);
     this.#here.river = this.#rivers?.near(p, wide, cell, year);
-    this.#shore = this.#shores && new Shore(this.#shores, p, wide);
+    const [now, then] = [this.#shores, this.#older];
+    this.#here.held = !!now && !!then && year < then.before;
+    if (now && then && this.#here.held) this.#shore = then.near(p, wide, year, this.#standing(year), now);
+    else this.#shore = now && new Shore(now, p, wide);
     [this.#dry, this.#asked] = [undefined, undefined];
     this.#calm.clear();
     [this.#middle, this.#reach] = [p, wide];
+  }
+
+  /** The places that are known at a date and have land or sea of their own, whatever a coarse map says. */
+  #standing(year: number): Held[] {
+    return this.#known.flatMap((stead) => {
+      const place = this.#place(stead);
+      const { middle, sea, setting, ground } = place;
+      const part = this.#part(place, year, place.followed);
+      if (!part) return [];
+      const { within } = setting.where as { within: number };
+      const deep = (p: Vec): number => within * part - this.#far(p, middle!);
+      return [
+        { middle: middle!, round: within, sea, loose: within * LOOSE, deep },
+        // the sea can begin in the middle of a place, and is better known there than how far the place goes
+        ...ground.seas.map((s) => ({
+          ...{ middle: s.middle, round: s.round, sea: true, loose: s.half * LOOSE * 0.3 },
+          deep: (p: Vec): number => s.deep(p) - s.half * (1 - part) + Math.min(0, deep(p)),
+        })),
+      ];
+    });
   }
 
   /** How wide the cells of the net are that is being laid, in metres. */
@@ -405,6 +484,25 @@ export class Seeds {
   #turned(turn: Turn, p: Vec, year: number): boolean {
     return Math.abs(year - turn.year) > turn.over / 2 ? year >= turn.year : year >= this.#turns(turn, p);
   }
+  /** Whether a spot has turned into a setting at a date, and not yet out of it. */
+  #now({ spans, first, last, whole }: Place, p: Vec, year: number): boolean {
+    if (year < first || year >= last) return false;
+    if (year > whole[0] && year < whole[1]) return true;
+    return spans.every((s) => this.#turned(s.begins, p, year) && !this.#turned(s.ends, p, year));
+  }
+  /** From when to when a spot is in a setting, if nothing else covers it. */
+  #time({ spans }: Place, p: Vec): readonly [number, number] {
+    let [from, to] = [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
+    for (const { begins, ends } of spans)
+      [from, to] = [Math.max(from, this.#turns(begins, p)), Math.min(to, this.#turns(ends, p))];
+    return [from, to];
+  }
+  /** How much of a setting there is at a date, from 0 to 1. With `stays` it does not go again. */
+  #part({ spans, first, last, whole }: Place, year: number, stays = false): number {
+    if (year < first || year >= last) return 0;
+    if (year > whole[0] && year < whole[1]) return 1;
+    return spans.reduce((all, s) => all * gone(s.begins, year) * (stays ? 1 : 1 - gone(s.ends, year)), 1);
+  }
   /** The first of the settings round a spot that it is in, and that something is true of, or -1. */
   #first({ all, spots, maps, rest }: Around, p: Vec, is: (place: Place, n: number) => boolean): number {
     for (const n of spots) if (this.has(all[n]!, p) && is(all[n]!, n)) return n;
@@ -416,20 +514,25 @@ export class Seeds {
   }
   /** Which of the settings round a spot it is in at a date, or -1. */
   at(round: Around, p: Vec, year: number): number {
-    return this.#first(round, p, (k) => this.#turned(k.begins, p, year) && !this.#turned(k.ends, p, year));
+    return this.#first(round, p, (k) => this.#now(k, p, year));
+  }
+  /** Whether the land is turning from one thing into another at a date, in pieces that a net with such cells is too wide for. */
+  turning({ all }: Around, year: number, cell: number): boolean {
+    if (cell < PIECE / 2) return false;
+    return all.some(
+      ({ first, last, whole: [a, b] }) => year > first && year < last && (year < a || year > b),
+    );
   }
   /** How much of each setting there is at a spot, where one goes over into the next, in space as in time. */
   parts({ all, spots, maps, rest }: Around, p: Vec, year: number, out: Float64Array): void {
     out.fill(0);
     const side = this.#side(p);
-    const now = ({ begins, ends }: Place): boolean =>
-      year > begins.year - begins.over && year < ends.year + ends.over;
+    const now = ({ first, last }: Place): boolean => year >= first && year < last;
     let left = 1;
     const over = (n: number, part: number): void => {
-      const { begins, ends, followed } = all[n]!;
-      const all_ = part && part * gone(begins, year) * (followed ? 1 : 1 - gone(ends, year));
-      out[n] = left * all_;
-      left *= 1 - all_;
+      const own = part && part * this.#part(all[n]!, year, all[n]!.followed);
+      out[n] = left * own;
+      left *= 1 - own;
     };
     for (const n of spots) {
       const { setting, middle, sea } = all[n]!;
@@ -443,9 +546,8 @@ export class Seeds {
     const { codes, parts } = this.#near;
     const some = (own: readonly number[] | undefined, much: number): void => {
       for (const n of own ?? NONE) {
-        const { begins, ends } = all[n]!;
         if (!now(all[n]!)) continue;
-        const part = shared * much * gone(begins, year) * (1 - gone(ends, year));
+        const part = shared * much * this.#part(all[n]!, year);
         out[n] = out[n]! + part;
         left -= part;
       }
@@ -472,11 +574,11 @@ export class Seeds {
   #years(round: Around, n: number, p: Vec, from: number, to: number): [number, number] | undefined {
     const own = round.all[n]!;
     if (!this.has(own, p)) return undefined;
-    let begins = this.#turns(own.begins, p);
-    let ends = this.#turns(own.ends, p);
+    let [begins, ends] = this.#time(own, p);
     const covered = this.#first(round, p, (over, k) => {
       if (k >= n) return false;
-      const [a, b] = [this.#turns(over.begins, p), this.#turns(over.ends, p)];
+      const [a, b] = this.#time(over, p);
+      if (a >= b) return false;
       if (a > from) ends = Math.min(ends, a);
       else if (b <= to) begins = Math.max(begins, b);
       else return true;
@@ -508,12 +610,8 @@ export class Seeds {
     [from, to]: readonly [number, number],
   ): Lived | undefined {
     const { all } = round;
-    const { begins, ends } = all[n]!;
-    const calm =
-      all.length === 1 &&
-      begins.year + begins.over / 2 <= lived.from &&
-      ends.year - ends.over / 2 >= lived.to;
-    if (calm) return lived;
+    const { whole } = all[n]!;
+    if (all.length === 1 && whole[0] <= lived.from && whole[1] >= lived.to) return lived;
     const years = this.#years(round, n, p, Math.max(from, lived.from), Math.min(to, lived.to));
     if (!years) return undefined;
     let [first, last] = years;
@@ -565,8 +663,8 @@ export class Seeds {
     if (!setting) return undefined;
     const g = new Growing(this, cell, middle, round, this.#radius, from, to, kept);
     for (const [n, place] of all.entries()) {
-      const { begins, ends, on } = place;
-      if (begins.year - begins.over / 2 > to || ends.year + ends.over / 2 <= from) continue;
+      const { on, whole } = place;
+      if (place.first > to || place.last <= from) continue;
       if (!g.meets(n)) continue;
       for (const s of place.sown) {
         // it begins to show one level before it is all there
@@ -577,8 +675,8 @@ export class Seeds {
       // what lies under one that covers all of the land for all of the time is never seen
       const { where } = place.setting;
       const covers =
-        begins.year + begins.over / 2 <= from &&
-        ends.year - ends.over / 2 > to &&
+        whole[0] <= from &&
+        whole[1] > to &&
         (where && 'at' in where
           ? this.#far(middle, place.middle!) + reach < where.within * (1 - EDGE)
           : !on || holds(on.codes, this.#codesOf(on.chart, middle, reach / this.#radius)));
@@ -595,15 +693,12 @@ export class Seeds {
 /** How far a change has come at a date, from 0 to 1. */
 const gone = ({ year, over }: Turn, at: number): number =>
   over > 0 ? ease(0.5 + (at - year) / over) : +(at >= year);
-/** How many years it took until a setting was as it is. */
-function comes({ from, to, setting, on }: Stead): number {
-  const map = on?.chart.chart;
-  // one map gives way to the next everywhere at once
-  if (map?.comes !== undefined && map.from === from) return map.comes;
+/** How many years it took until a setting or a map was as it is. */
+function comes({ from = -Infinity, to = Infinity, comes: own }: Setting | Chart): number {
   const long = Math.min(to, 2100) - from;
-  const own = from === (setting.from ?? -Infinity) ? setting.comes : undefined;
   return own ?? (Number.isFinite(long) ? Math.max(0, long) / 10 : 0);
 }
+const turnAt = (year: number, over: number): Turn => ({ year, over, seed: seedOf(`turn ${year}`) });
 const meets = (a: ReadonlySet<number>, b: ReadonlySet<number>): boolean => {
   for (const x of a) if (b.has(x)) return true;
   return false;
@@ -612,12 +707,9 @@ const holds = (all: ReadonlySet<number>, some: ReadonlySet<number>): boolean => 
   for (const x of some) if (!all.has(x)) return false;
   return true;
 };
-/** Whether two of them are at the same place, one after the other. */
+/** Whether two of them are at the same place. */
 function sameSpot(a: Stead, b: Stead): boolean {
-  if (a.on || b.on)
-    return (
-      !!a.on && !!b.on && a.on.chart.chart.name === b.on.chart.chart.name && meets(a.on.codes, b.on.codes)
-    );
+  if (a.on || b.on) return !!a.on && !!b.on && a.on.chart === b.on.chart && meets(a.on.codes, b.on.codes);
   const at = ({ setting: { where } }: Stead): string => (where && 'at' in where ? where.at.join() : '');
   return at(a) === at(b);
 }

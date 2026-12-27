@@ -1,17 +1,20 @@
 import type { LonLat, Nature } from '@hkp/grow';
 import {
+  type Ages,
   type Coasts,
   type GreatRivers,
   greyOf,
   heightsOf,
   type Kind,
   type Lines,
+  OLDER,
   type People,
   riversOf,
   type Scale,
   type Tables,
   wholeEarth,
 } from '@hkp/nature';
+import ages from '@hkp/nature/ages.json?url';
 import scale from '@hkp/nature/heights.json?url';
 import picture from '@hkp/nature/heights.png?url';
 import kinds from '@hkp/nature/kinds.json?url';
@@ -164,6 +167,9 @@ async function highland(): Promise<ReturnType<typeof heightsOf>> {
   return heightsOf(how, (await greyOf(new Uint8Array(greys))).grey, some);
 }
 
+/** Where the land lay before the ice ages. It is large, and only read when somebody goes so far back. */
+export const older = (): Promise<Ages> => fromFile<Ages>(ages);
+
 /** The rules that the whole Earth is grown from. */
 export async function rules(): Promise<Nature> {
   const [t, shores, heights, streams] = await Promise.all([
@@ -173,8 +179,11 @@ export async function rules(): Promise<Nature> {
     fromFile<GreatRivers>(rivers),
   ]);
   const own = { coasts: shores, people: t.people, heights, rivers: riversOf(streams) };
-  const nature = wholeEarth(drawn(t), own);
-  const late = nature.late!;
-  // how many houses there were follows from the people in them, so nothing may be left out before those are counted
-  return { ...nature, late: { ...late, made: (n) => late.made(n).map((s) => drawnOnly(s, t.looks)) } };
+  const all = (more?: Ages): Nature => {
+    const nature = wholeEarth(drawn(t), { ...own, ...(more && { ages: more }) });
+    const late = nature.late!;
+    // how many houses there were follows from the people in them, so nothing may be left out before those are counted
+    return { ...nature, late: { ...late, made: (n) => late.made(n).map((s) => drawnOnly(s, t.looks)) } };
+  };
+  return { ...all(), older: { before: OLDER, read: async () => all(await older()) } };
 }

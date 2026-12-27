@@ -101,6 +101,7 @@ export class Growing {
     const parts = new Float64Array(all.length);
     const looks = new Uint8Array(LOOKS.length);
     const step = this.#wide < SMOOTH ? 8 : 1;
+    const turning = this.#seeds.turning(this.#around, year, cell);
     const look = (a: number, b: number): void => {
       const k = b * NET + a;
       const p = this.#point(a / (NET - 1), b / (NET - 1));
@@ -137,7 +138,8 @@ export class Growing {
         blurred += parts[i]! * all[i]!.ground.blurred(cell);
       }
       // from far off the border between two settings is not ragged but soft
-      if (blurred > 0.5 && place && parts[n]! < 0.999) this.#mix(p, cell, parts, looks, inland, lake);
+      if ((blurred > 0.5 || turning) && place && parts[n]! < 0.999)
+        this.#mix(p, cell, parts, looks, inland, lake);
       cover.set(looks.subarray(0, 4), k * 4);
       bare.set(looks.subarray(4), k * 4);
       soft[k] = 255 * blurred;

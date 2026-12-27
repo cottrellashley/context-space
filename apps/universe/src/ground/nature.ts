@@ -1,9 +1,20 @@
 import type { Step } from '@hkp/depths';
 import { type Hand, handOf, type Nature } from '@hkp/grow';
-import { drawnKinds, type Kind, peopled, type Setting, settingAt, wholeEarth, zoneAt } from '@hkp/nature';
+import {
+  type Ages,
+  drawnKinds,
+  type Kind,
+  landThen,
+  OLDER,
+  peopled,
+  type Setting,
+  settingAt,
+  wholeEarth,
+  zoneAt,
+} from '@hkp/nature';
 import stepsFile from '@hkp/nature/steps.json?url';
 import type { Leaf, Scene } from './setting.ts';
-import { drawn, fromFile, type Look, type Looks, read } from './tables.ts';
+import { drawn, fromFile, type Look, type Looks, older, read } from './tables.ts';
 
 export type { Look };
 
@@ -55,12 +66,14 @@ export interface Found {
   readonly nature: Nature;
   readonly looks: Looks;
   readonly hands: readonly Hand[];
-  /** What a place was like in a year. */
-  scene(lon: number, lat: number, year: number): (Scene & { readonly best: number }) | undefined;
+  /** What a place was like in a year. If it has been grown there, `id` says as what. */
+  scene(lon: number, lat: number, year: number, id?: string): Scene | undefined;
   /** What everything is made of, one size after another. */
   readonly steps: readonly Step[];
-  /** Whether there is land today. */
-  dry(lon: number, lat: number): boolean;
+  /** Whether there was land in a year, and for older times also all round it, as far as that is known yet. */
+  dry(lon: number, lat: number, year: number): boolean;
+  /** Whether it has been read yet where the land lay in a year. */
+  has(year: number): boolean;
 }
 /** Places are told by where they are today, however long ago the date is. */
 export async function gather(): Promise<Found> {
@@ -74,18 +87,38 @@ export async function gather(): Promise<Found> {
   const [all, steps] = await Promise.all([read(), fromFile<readonly Step[]>(stepsFile)]);
   const round = drawn(all).settings.filter((s) => 'at' in s.where || 'box' in s.where);
   const byName = new Map(all.kinds.map((k) => [k.id, k]));
+  let ages: Ages | undefined;
+  let asked = false;
+  /** What a spot was before the ice ages. The maps are asked for the first time that somebody wants to know. */
+  const then = (lon: number, lat: number, year: number): ReturnType<typeof landThen> => {
+    if (year > OLDER) return undefined;
+    if (!asked) {
+      asked = true;
+      older().then(
+        (read) => {
+          ages = read;
+        },
+        () => {},
+      );
+    }
+    return ages && landThen(ages, lon, lat, -year);
+  };
   return {
     nature: { settings: wholeEarth({ ...all, settings: round }).settings, kinds: drawnKinds(all) },
     looks: all.looks,
     hands,
-    scene: (lon, lat, year) => {
-      const spot = { lon, lat, year: Math.min(year, 2025) };
+    scene: (lon, lat, year, id) => {
+      const map = then(lon, lat, year);
+      const spot = {
+        ...{ lon, lat, year: Math.min(year, 2025), as: id?.split('/')[0] },
+        ...(map && { land: map.kind === 'land', laid: (map.north[0] + map.north[1]) / 2 }),
+      };
       const wild = settingAt(all, spot);
       if (!wild) return undefined;
       const { setting: s } = peopled(all.people, wild, spot);
       const leaf = leafOf(s, byName);
       return {
-        ...{ id: s.id, name: s.name, best: s.best },
+        ...{ id: s.id, name: s.name },
         say: `${s.say} What stands here is an example.`,
         worked: s.patches.some((p) => p.cover === 'field'),
         trees: !!leaf?.tree,
@@ -94,6 +127,12 @@ export async function gather(): Promise<Found> {
       };
     },
     steps,
-    dry: (lon, lat) => zoneAt(all.zones, lon, lat) !== undefined,
+    has: (year) => year > OLDER || !!ages,
+    dry: (lon, lat, year) => {
+      const dry = (x: number, y: number): boolean => (then(x, y, year)?.kind ?? 'land') === 'land';
+      if (year > OLDER) return zoneAt(all.zones, lon, lat) !== undefined;
+      // the coast winds by up to a third of a cell of that map
+      return dry(lon, lat) && [-1, 1].every((d) => dry(lon + d, lat) && dry(lon, lat + d));
+    },
   };
 }

@@ -45,8 +45,9 @@ export interface Look {
   /** Where the middle of the view is, in metres east and south of the spot. */
   readonly at: readonly [number, number];
   readonly fade: number;
-  /** The date, in years before 2026. */
+  /** The date, in years before 2026, and how many years go by in a second. */
   readonly ago: number;
+  readonly speed: number;
   readonly light: Light;
   /** Whether it is the southern half of the Earth. */
   readonly south: boolean;
@@ -191,17 +192,22 @@ export class Ground {
   #seen: { key: string; scene: Scene | undefined } = { key: '', scene: undefined };
   /** What the place is like at a date. */
   scene(ago: number): Scene | undefined {
-    const key = `${this.#at.join()} ${ago < 1e5 ? Math.round(ago / 5) : ago.toPrecision(5)}`;
+    const [year, old, known] = [2026 - ago, ago > 1e5, this.#known];
+    // where an old sea was is known best from what has been grown there
+    const at = old ? this.#around(this.#spot) : this.#at;
+    const id = old ? known?.land.rules(at, this.#year)?.setting.id : undefined;
+    const when = old ? ago.toPrecision(5) : Math.round(ago / 5);
+    const key = [...at.map((x) => x!.toFixed(2)), when, id, known?.has(year)].join();
     if (key !== this.#seen.key)
-      this.#seen = { key, scene: this.#known?.scene(...(this.#at as [number, number]), 2026 - ago) };
+      this.#seen = { key, scene: known?.scene(...(at as [number, number]), year, id) };
     return this.#seen.scene;
   }
   /** Whether anything with a leaf to go into grows at a spot at a date. */
   leafy(spot: Spot, ago: number): boolean {
     return !!this.#known?.scene(spot.lon, spot.lat, 2026 - ago)?.leaf;
   }
-  dry(lon: number, lat: number): boolean {
-    return !!this.#known?.dry(lon, lat);
+  dry(lon: number, lat: number, ago: number): boolean {
+    return !!this.#known?.dry(lon, lat, 2026 - ago);
   }
   readonly #laid = new Map<Tile, Laid>();
   #frames = 0;
@@ -332,12 +338,12 @@ export class Ground {
   #anew = false;
   /**
    * The year that the ground is grown for. It follows the date in steps, so that a wood is not grown anew in every
-   * picture while time runs. In deep time the date that the setting was written for stands for all of it.
+   * picture while time runs. In deep time those are longer, so that the ground is there before its date has gone by.
    */
-  #dated(year: number, known: Known): number {
+  #dated(year: number, speed: number): number {
     const old = this.#year;
-    if (year < -1e5) this.#year = known.scene(...(this.#at as [number, number]), year)?.best ?? year;
-    else if (!(Math.abs(year - this.#year) < 40)) this.#year = year;
+    const step = Math.max(40, year < -1e5 ? Math.max(-year * 1e-4, speed / 2) : 0);
+    if (!(Math.abs(year - this.#year) < step)) this.#year = year;
     if (Math.abs(this.#year - old) > 100) this.#anew = true;
     return this.#year;
   }
@@ -865,7 +871,7 @@ export class Ground {
         const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
         return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
       };
-    const year = this.#dated(2026 - o.ago, known);
+    const year = this.#dated(2026 - o.ago, o.speed);
     // the air hides what is further off than this, so nothing is grown there
     const over = Math.max(high * 0.02, V[7] * high);
     const air = 1100 + 26 * over + Math.sqrt(over) * 260;

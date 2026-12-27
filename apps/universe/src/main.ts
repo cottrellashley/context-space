@@ -1199,8 +1199,7 @@ function draw(dt: number): void {
     land.draw(scene, {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, dt, inks },
       at: ground_,
-      ago: is.ago,
-      ...{ light, dark, south: lat < 0 },
+      ...{ ago: is.ago, speed: speedAt(is.ago), light, dark, south: lat < 0 },
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1466,9 +1465,9 @@ function landing(t: number): Spot | undefined {
       const y = lat + r * Math.sin(a);
       if (Math.abs(y) > 88) continue;
       const x = lon + (r * Math.cos(a)) / Math.max(Math.cos(y * RAD), 0.1);
-      if (t < 1.2e5 && !land.dry(x, y)) continue;
+      if (t < 1.2e5 && !land.dry(x, y, t)) continue;
       const spot = earth.crust(((x + 540) % 360) - 180, y, t);
-      if (spot) return spot;
+      if (spot && (t < 1.2e5 || land.dry(spot.lon, spot.lat, t))) return spot;
     }
   return earth.crust(PHILADELPHIA.lon, PHILADELPHIA.lat, 0);
 }
@@ -2270,6 +2269,7 @@ Object.assign(window, {
     side,
     eye,
     earth,
+    land,
     mind,
     divide,
     site,

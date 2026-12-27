@@ -20,6 +20,8 @@ export interface Spot {
   readonly laid?: number;
   /** Whether it was land. Without it, today's map says so. */
   readonly land?: boolean;
+  /** The setting that it is known to belong to, where that has been settled already. */
+  readonly as?: string | undefined;
 }
 export interface Found {
   /** With only what lived in this part of the world at this date, and the months of this half of the Earth. */
@@ -80,15 +82,16 @@ function room(w: Where, s: Spot, land: boolean, zone: Zone | undefined): number 
 export function settingAt(t: Tables, s: Spot): Found | undefined {
   const here = zoneAt(t.zones, s.lon, s.lat);
   const land = s.land ?? here !== undefined;
-  let best: Setting | undefined;
-  let least = Number.POSITIVE_INFINITY;
+  let best = s.as ? t.settings.find((one) => one.id === s.as) : undefined;
+  let least = best ? 0 : Number.POSITIVE_INFINITY;
   for (const one of t.settings) {
+    if (!least) break;
     if (s.year < one.from || s.year >= one.to) continue;
     const r = room(one.where, s, land, here?.zone);
     if (r !== undefined && r < least) [best, least] = [one, r];
   }
   if (!best) return undefined;
-  const wide = least >= 1e14;
+  const wide = !('at' in best.where || 'box' in best.where);
   const realm: Realm = here?.realm ?? oceanAt(s.lon, s.lat);
   const half = (s.laid ?? s.lat) < 0 ? 'south' : 'north';
   // the oceans of an older age were not those of today, so nothing is said about them

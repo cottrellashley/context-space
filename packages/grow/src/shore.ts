@@ -227,12 +227,13 @@ export class Shore {
   lake = false;
   level = 0;
 
-  constructor(all: Shored, middle: Vec, round: number) {
+  /** `most` is how far off a shore still matters, if that is not left to how large the piece is. */
+  constructor(all: Shored, middle: Vec, round: number, most?: number) {
     [this.#all, this.#middle] = [all, middle];
     this.#is = all.is(middle);
     const small = round < 9e4;
     // on a wide net it matters further off whether there is a shore
-    this.#most = small ? Math.min(INLAND, 5000 + round * 0.4 + all.loose * 3) : INLAND;
+    this.#most = most ?? (small ? Math.min(INLAND, 5000 + round * 0.4 + all.loose * 3) : INLAND);
     this.#some = small ? all.near(middle, round + this.#most) : undefined;
   }
   /** There is no shore anywhere near, so that every spot is like the middle. */

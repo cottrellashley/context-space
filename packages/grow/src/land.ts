@@ -14,7 +14,7 @@ import {
 } from './cells.ts';
 import { type Ruled, ruled } from './ground.ts';
 import type { Hand } from './hands.ts';
-import type { Nature } from './rules.ts';
+import { known, type Nature } from './rules.ts';
 import { Seeds } from './seeds.ts';
 import { shown } from './show.ts';
 import { levelOf } from './sown.ts';
@@ -113,7 +113,8 @@ export class Land {
   /** Only made if something has to be grown here, and not by a hand. */
   #own: Seeds | undefined;
   readonly #hands: readonly Hand[];
-  readonly #nature: Nature;
+  #nature: Nature;
+  #reading: Promise<void> | undefined;
   readonly #radius: number;
   readonly #now: () => number;
   /** How long it may take in one frame, in thousandths of a second. */
@@ -190,24 +191,48 @@ export class Land {
   }
 
   /**
+   * Whether everything is there that is known about a year. If there is more about older times, it is read when somebody first
+   * goes there, and until then nothing grows. Who needs all of it at once can wait for `ready`.
+   */
+  #knows(year: number): boolean {
+    const { older } = this.#nature;
+    if (!older || year >= older.before) return true;
+    const done = (nature: Nature): void => {
+      [this.#nature, this.#own] = [known(nature), undefined];
+    };
+    // if it does not come, the land is as it would be without it
+    this.#reading ??= older.read().then(done, () => done(this.#nature));
+    return false;
+  }
+  async ready(year: number): Promise<void> {
+    if (!this.#knows(year)) await this.#reading;
+  }
+
+  /**
    * What is written about one spot at one date, for whoever wants to read the rules that it is grown from. If hands do the
    * growing, it is only known for what is in view.
    */
   rules(at: LonLat, year: number): Ruled | undefined {
-    if (!this.#hands.length) return this.#seeds.rules(at, year);
-    const { tile, k } = this.#spot(at) ?? {};
+    if (!this.#hands.length) return this.#knows(year) ? this.#seeds.rules(at, year) : undefined;
+    const { tile, k } = this.#spot(at, year) ?? {};
     if (!tile) return undefined;
     const { whose, patch } = tile.ground;
     const setting = tile.settings[whose[k!]!];
     return setting && ruled(setting, patch[k!]!, tile.above);
   }
-  /** The finest square over a spot that has been grown, and the point of its net that is nearest. */
-  #spot(at: LonLat): { tile: Tile; k: number } | undefined {
+  /**
+   * The finest square over a spot that has been grown, and the point of its net that is nearest. One that was grown for
+   * another year only counts if there is none for this one.
+   */
+  #spot(at: LonLat, year: number): { tile: Tile; k: number } | undefined {
     const p = fromLonLat(at);
     let best: Tile | undefined;
+    let right = false;
     let square: Square | undefined = this.#sides[cellAt(p, 0).side];
     while (square) {
-      best = square.have?.tile ?? best;
+      const { have } = square;
+      const holds = !!have && year >= have.from && year < have.to;
+      if (have?.tile && (holds || !right)) [best, right] = [have.tile, holds];
       const { i, j } = cellAt(p, square.cell.level + 1);
       square = square.four?.[(i & 1) + 2 * (j & 1)];
     }
@@ -223,7 +248,7 @@ export class Land {
   }
   /** How high the ground lies over the sea at a spot, in metres, as finely as it has been grown there. */
   high(at: LonLat): number {
-    const { tile, k } = this.#spot(at) ?? {};
+    const { tile, k } = this.#spot(at, this.#look.year) ?? {};
     return tile ? tile.ground.at[k! * 3 + 2]! : 0;
   }
 
@@ -350,7 +375,7 @@ export class Land {
       const { cell, middle } = square;
       const hand = here ? undefined : this.#free();
       if (!here && !hand) break;
-      if (hand && square.sent) continue;
+      if (hand ? square.sent : !this.#knows(from)) continue;
       const kept = this.#known?.(toLonLat(middle), wideOf(cell.level, this.#radius), from) ?? [];
       const to = from + span;
       if (hand) {

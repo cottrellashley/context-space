@@ -1,3 +1,4 @@
+import type { Ages } from './ages.ts';
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
 import type { heightsOf } from './heights.ts';
 import { laidThrough, type People, partAt, regionAt } from './people.ts';
@@ -15,8 +16,12 @@ const DRY = 0.008;
 /** Along a river a desert is green, on each side so many times as far as the water is wide, and no further than so many metres. */
 const GREEN = { from: 'desert', to: 'wet-grass', times: 60, most: 8000 } as const;
 const OCEANS = ['atlantic', 'indian-ocean', 'pacific-ocean'] as const;
-/** The numbers on the older map are for steps of so many degrees. */
+/** The numbers on the older maps are for steps of so many degrees. */
 const STEP = 5;
+/** Before the ice ages the coasts were elsewhere, and only coarse maps say where. Those are `ages`, and are not needed after that. */
+export const OLDER = -2.58e6;
+/** The cells of those are about 110 km wide, so a real shore can lie this far from their edge, in metres. */
+const OLD_LOOSE = 32_000;
 
 /** Lines on a map, each as a list of steps from the point before, and what they are the edge of. */
 export interface Coasts {
@@ -45,6 +50,8 @@ export interface More {
   readonly people?: People;
   readonly heights?: ReturnType<typeof heightsOf>;
   readonly rivers?: ReturnType<typeof riversOf>;
+  /** Without them the land has always lain where it lies today. */
+  readonly ages?: Ages;
 }
 
 /** A number on one of the two maps, and what it stands for. */
@@ -141,6 +148,122 @@ function mapsOf(z: Zones, people?: People) {
   return { codes, maps, beside };
 }
 
+/** A number of the older maps: which half of the Earth and how far from the equator, and which part of the world, or the sea. */
+const beltOf = (step: number, half: 'north' | 'south', realm: number | undefined): number =>
+  (half === 'south' ? 5000 : 0) + (realm === undefined ? 2000 : 1000 + realm) + step * 10;
+/** Every number that there can be on one of the older maps. */
+function beltsOf(z: Zones): Map<number, Code> {
+  const all = new Map<number, Code>();
+  for (const half of ['north', 'south'] as const) {
+    for (let step = 0; step < 90 / STEP; step++) {
+      const belt = [step * STEP, (step + 1) * STEP] as const;
+      const sea = beltOf(step, half, undefined);
+      // the oceans of an older age were not those of today, so nothing is said about them
+      all.set(sea, { code: sea, land: false, half, belt });
+      z.realms.forEach((realm, r) => {
+        const code = beltOf(step, half, r);
+        all.set(code, { code, land: true, half, belt, realm: realm as Realm });
+      });
+    }
+  }
+  return all;
+}
+/** For each cell of so many degrees whether there is land today, and which part of the world that is, or the nearest one. */
+function realmsOf(z: Zones, cell: number): { readonly land: Uint8Array; readonly realms: Uint8Array } {
+  const [wide, tall, fine] = [360 / cell, 180 / cell, cell / z.cell];
+  const land = new Uint8Array(wide * tall);
+  const realms = new Uint8Array(wide * tall);
+  const line: number[] = [];
+  const own = z.rows.map((row) => unrolled(row, 360 / z.cell));
+  for (let k = 0; k < land.length; k++) {
+    const [x, y] = [k % wide, Math.floor(k / wide)];
+    const many = new Map<number, number>();
+    for (let b = 0; b < fine; b++)
+      for (let a = 0; a < fine; a++) {
+        const code = own[y * fine + b]![x * fine + a]!;
+        if (code) many.set(code % 10, (many.get(code % 10) ?? 0) + 1);
+      }
+    const [most] = [...many].sort((a, b) => b[1] - a[1]);
+    if (!most) continue;
+    realms[k] = most[0];
+    line.push(k);
+    if ([...many.values()].reduce((a, b) => a + b) * 2 >= fine * fine) land[k] = 1;
+  }
+  const done = new Uint8Array(land.length);
+  for (const k of line) done[k] = 1;
+  for (let i = 0; i < line.length; i++) {
+    const k = line[i]!;
+    const [x, y] = [k % wide, Math.floor(k / wide)];
+    const four = [y * wide + ((x + 1) % wide), y * wide + ((x + wide - 1) % wide)];
+    if (y) four.push(k - wide);
+    if (y < tall - 1) four.push(k + wide);
+    for (const n of four) {
+      if (done[n]) continue;
+      [done[n], realms[n]] = [1, realms[k]!];
+      line.push(n);
+    }
+  }
+  return { land, realms };
+}
+function unrolled(row: readonly number[], wide: number): Uint16Array {
+  const out = new Uint16Array(wide);
+  let x = 0;
+  for (let i = 0; i < row.length; i += 2) {
+    out.fill(row[i]!, x, x + row[i + 1]!);
+    x += row[i + 1]!;
+  }
+  return out;
+}
+/**
+ * For each older age a map of how far north every spot lay then, and one of where there was land. They are only worked out once
+ * somebody asks for one, as there are eighty of them.
+ */
+function agesOf({ cell, band, ages }: Ages, z: Zones) {
+  if (band !== STEP) throw new Error(`The older ages are in steps of ${band} degrees and not of ${STEP}`);
+  const { land, realms } = realmsOf(z, cell);
+  const wide = 360 / cell;
+  const codes = beltsOf(z);
+  const sea = [...codes.values()].filter((c) => !c.land).map((c) => c.code);
+  const charts = ages.map(({ ago, rows }, n) => {
+    const [younger, older] = [ages[n - 1]?.ago ?? 0, ages[n + 1]?.ago];
+    return {
+      ...{ name: 'belts' as const, cell, sea, to: -(ago + younger) / 2 },
+      ...(older && { from: -(ago + older) / 2, comes: older - ago }),
+      get rows(): Row[] {
+        return rows.map((runs, y) => {
+          const row: Row = [];
+          let x = 0;
+          for (let i = 0; i < runs.length; i += 2) {
+            const own = runs[i]!;
+            // steps are counted from the north pole, and there are as many on each side of the equator
+            const north = 90 / STEP - 1 - Math.floor(own / 3);
+            const [half, step] = north < 0 ? (['south', -1 - north] as const) : (['north', north] as const);
+            for (let k = 0; k < runs[i + 1]!; k++, x++) {
+              const code = beltOf(step, half, own % 3 ? undefined : realms[y * wide + x]!);
+              if (row.at(-2) === code) row[row.length - 1]!++;
+              else row.push(code, 1);
+            }
+          }
+          return row;
+        });
+      },
+    };
+  });
+  const maps = [
+    { year: OLDER, land },
+    ...ages.map(({ ago, rows }) => ({
+      year: -ago,
+      get land(): Uint8Array {
+        const all = rows.map((row) => unrolled(row, wide));
+        return Uint8Array.from({ length: wide * all.length }, (_, k) => {
+          return +(all[Math.floor(k / wide)]![k % wide]! % 3 === 0);
+        });
+      },
+    })),
+  ];
+  return { codes, charts, older: { cell, loose: OLD_LOOSE, maps } };
+}
+
 /** Whether a setting is for the places that a number stands for. */
 function fits({ where: w }: Setting, c: Code): boolean {
   if ('zone' in w) return w.zone === c.zone;
@@ -162,14 +285,16 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
  * Every setting of the whole Earth at once, in the form that @hkp/grow grows land from. A setting that is for a kind of
  * country is there once for each part of the world that has other animals and plants in it. With `coasts` the land ends where
  * those lines run, and without them wherever the cells of the map do. With `heights` it lies as high as it really does, and with
- * `rivers` the great ones run where they are.
+ * `rivers` the great ones run where they are. With `ages` the old seas come and go, and every spot lies as far north as it did.
  *
  * With `people` the last 11,700 years have fields, villages and towns, as they plausibly were in each region. That is about 7,000
  * settings, which is too many to make at once. So `settings` then has only the others, and `late` makes the dozen that the map
  * `country` has under one number when somebody comes near, in about two thousandths of a second.
  */
-export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More = {}) {
+export function wholeEarth(t: Tables, { coasts, people, heights, rivers, ages }: More = {}) {
   const { codes, maps, beside } = mapsOf(t.zones, people);
+  const then = ages && agesOf(ages, t.zones);
+  if (then) codes.belts = then.codes;
   const kinds: Rules['kinds'] = {};
   const made = (s: Setting) => {
     // a river that crosses a desert comes from elsewhere, and is known. No others are made up beside it
@@ -241,9 +366,14 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More 
         ...{ from: NOW, comes: THAW },
         ...(people && rivers && { beside: { as: beside, times: GREEN.times, most: GREEN.most } }),
       },
-      { name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW, sea: sea('belts') },
+      {
+        ...{ name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW, sea: sea('belts') },
+        // it holds wholly once the ice ages begin
+        ...(ages && { from: -ages.ages[0]!.ago / 2, comes: 2 * (OLDER + ages.ages[0]!.ago / 2) }),
+      },
+      ...(then?.charts ?? []),
     ],
-    ...(coasts && { shores: shoresOf(coasts) }),
+    ...(coasts && { shores: { ...shoresOf(coasts), ...(then && { older: then.older }) } }),
     ...(heights && { heights }),
     ...(rivers && { rivers }),
   };

@@ -1,5 +1,5 @@
 import type { Cell } from './cells.ts';
-import type { Nature, Setting } from './rules.ts';
+import { known, type Nature, type Older, type Setting } from './rules.ts';
 import { Seeds } from './seeds.ts';
 import type { Kept, Tile } from './tile.ts';
 
@@ -40,16 +40,24 @@ export function working(
   rules: (start: never) => Nature | Promise<Nature> = (start) => start,
 ): (asked: ToHand) => void {
   let seeds: Seeds | undefined;
+  let older: Older | undefined;
+  let reading = false;
   const waiting: (Ask & { readonly id: number })[] = [];
   const numbers = new Map<Setting, number>();
   const grow = ({ id, cell, from, to, brief, kept }: Ask & { readonly id: number }): void => {
-    const tile = seeds!.grow(cell, from, to, brief, kept);
+    if (!seeds || (older && from < older.before)) {
+      waiting.push({ id, cell, from, to, brief, kept });
+      if (seeds) more();
+      return;
+    }
+    const tile = seeds.grow(cell, from, to, brief, kept);
     if (!tile) {
       send({ id, tile: undefined, own: 0, fresh: [] }, []);
       return;
     }
     const { setting, settings, ...rest } = tile;
-    const fresh = settings.filter((s) => !numbers.has(s));
+    // while one map gives way to the next, a setting can be there twice
+    const fresh = [...new Set(settings)].filter((s) => !numbers.has(s));
     for (const s of fresh) numbers.set(s, numbers.size);
     const move = [...Object.values(tile.ground), ...Object.values(tile.things)]
       .filter((a) => ArrayBuffer.isView(a))
@@ -57,14 +65,26 @@ export function working(
     const numbered = settings.map((s) => numbers.get(s)!);
     send({ id, tile: { ...rest, settings: numbered }, own: numbers.get(setting)!, fresh }, move);
   };
+  let round: number | undefined;
   const begin = (nature: Nature, radius: number | undefined): void => {
-    seeds = new Seeds(nature, radius);
+    [seeds, older, round] = [new Seeds(nature, radius), nature.older, radius];
     waiting.splice(0).forEach(grow);
+  };
+  /** Reads what there is about older times, the first time that somebody goes there. */
+  const more = (): void => {
+    if (reading) return;
+    reading = true;
+    const done = (nature?: Nature): void => {
+      // if it does not come, the land is as it would be without it
+      older = undefined;
+      if (nature) begin(known(nature), round);
+      else waiting.splice(0).forEach(grow);
+    };
+    older!.read().then(done, () => done());
   };
   return (asked) => {
     if ('id' in asked) {
-      if (seeds) grow(asked);
-      else waiting.push(asked);
+      grow(asked);
       return;
     }
     const nature = rules(asked.start as never);
