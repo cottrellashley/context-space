@@ -4,5 +4,8 @@
   "private": true,
   "type": "module",
   "description": "Ideas that can be seen on the Earth: which land was ruled, judged and paid in which way at a date, where a thought was thought and how it travelled.",
-  "exports": { ".": "./src/index.ts" }
+  "exports": {
+    ".": "./src/index.ts",
+    "./land.json": "./src/data/land.json"
+  }
 }

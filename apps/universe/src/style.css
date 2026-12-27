@@ -138,3 +138,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #key i { display: inline-block; width: 24px; height: 12px; margin-right: 10px; border: 1px solid var(--ink); }
 @container universe (max-width: 420px) { #key { display: none; } }
 #here [hidden] { display: none; }
+
+/* in a frame the bar, the small map, the line of time and the page belong to whoever holds it */
+[data-inside] { --bar-h: 0px; }
+[data-inside] :is(.bar, .divide, #mini, #foot, .side, .side-tab, #date b, #date span, #here .read, #here .turn) { display: none !important; }
+[data-inside] #here .say { display: none; }
+[data-inside] #date { top: 48px; }
+@container universe (max-width: 720px) {
+  [data-inside] :is(#lens, #here .touch) { display: none; }
+}
