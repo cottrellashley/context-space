@@ -12,6 +12,21 @@ export type RowsAt =
 
 export const hashOf = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
+/** Asks a server. One that is busy is asked again, and one that refuses is heard out, so that somebody can act on it. */
+async function answerOf(url: string, { tries = 4, wait = 5000 } = {}): Promise<Response> {
+  for (let i = 1; ; i++) {
+    const answer = await fetch(url);
+    if (answer.ok) return answer;
+    const words = (await answer.text())
+      .replace(/<(style|script)[\s\S]*?<\/\1>|<[^>]*>/g, ' ')
+      .replace(/\s+/g, ' ');
+    if ((answer.status !== 429 && answer.status < 500) || i >= tries)
+      throw new Error(`${url} answers ${answer.status}: ${words.trim().slice(0, 300)}`);
+    const later = Number(answer.headers.get('retry-after')) * 1000;
+    await new Promise((ok) => setTimeout(ok, Math.min(60_000, later || wait * i)));
+  }
+}
+
 /**
  * The bytes of a file that is too large for the repository. They are fetched once, and refused if the hash is not the
  * one in the recipe, because then the numbers may have changed since somebody looked at them.
@@ -19,8 +34,7 @@ export const hashOf = (bytes: Uint8Array): string => createHash('sha256').update
 async function fetched(url: string, sha256: string, cache: string): Promise<Uint8Array> {
   const at = join(cache, sha256);
   if (existsSync(at)) return readFileSync(at);
-  const answer = await fetch(url);
-  if (!answer.ok) throw new Error(`${url} answers ${answer.status}`);
+  const answer = await answerOf(url);
   const bytes = new Uint8Array(await answer.arrayBuffer());
   const hash = hashOf(bytes);
   if (hash !== sha256) throw new Error(`${url} is not the file that the recipe names. Its hash is ${hash}.`);
