@@ -40,6 +40,13 @@ export function readPages(files: Readonly<Record<string, string>>, recipe: Recip
     sim: own('sims/'),
     plate: own('plates/'),
   };
+  for (const path of Object.keys(files))
+    if (/^(sims|plates)\//.test(path))
+      out.push({
+        id: path,
+        is: 'ask',
+        say: 'The site can not show this yet. A reader sees only its caption.',
+      });
   for (const [path, text] of Object.entries(files)) {
     if (!/^pages\/.*\.md$/.test(path)) continue;
     const id = path.slice(6, -3);

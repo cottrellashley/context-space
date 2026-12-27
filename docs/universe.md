@@ -31,7 +31,7 @@ An asset has coordinates, words and ties. A file of assets is data, and nothing 
 
 | Words and ties | Field | Meaning |
 | --- | --- | --- |
-| Name | `id`, `name` | |
+| Name | `id`, `name`, `names` | What it is called, and what it was called at other times. A city that changes its name stays one city |
 | Words | `say`, `note` | One or two plain sentences, and what is disputed |
 | Trust | `source`, `sure` | Where it comes from, and `likely` or `guess` where the source does not say it plainly |
 | Page | `page` | The name of the page that explains it. Several assets may share one |
@@ -187,8 +187,7 @@ This is our reading of the licences and not a lawyer's.
 ## What is not settled
 
 - Areas can't be added as data: the range of an animal, or the lands where a language is spoken. The borders of states are read from files of their own.
-- Pages, plates and simulations in a folder are checked, but nothing shows them in the universe yet.
-- The universe does not use `arrival(id)` yet. So `#electron` opens nothing, though the day it was found opens as it should.
+- A page in a folder is found and shown by itself. A simulation or a plate in a folder is checked, but only its caption is shown yet. The ones that the site has already do work in a page.
 - Between two bodies there is no way to draw yet. Somebody on the way to the Moon is shown where they set out from.
 - `matters` is set by hand. An import needs a first value that is worked out, for example from how many languages have an article on the thing.
 - The checks hold one version of each fact. Two sources that disagree are told in `note`, and cannot be compared by a program.

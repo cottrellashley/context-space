@@ -51,6 +51,7 @@ function assetOf(records: Records, e: Entry): Asset {
   return {
     id: e.id,
     name: e.name,
+    ...(e.names && { names: e.names.map((n) => ({ name: n.name, ...readWhen(n.when) })) }),
     type: e.type,
     kind: e.kind ?? e.type,
     tags: records.tagsOf(e),
