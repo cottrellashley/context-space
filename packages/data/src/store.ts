@@ -38,7 +38,7 @@ export class Shelves implements Store {
   }
 
   #look({ event, pace, shutter }: Ahead): Look {
-    return lookAt(event, this.#frames.get(event.in) ?? {}, { pace, stretch: shutter / 2 });
+    return lookAt(event, this.#frames.get(event.in) ?? {}, { pace, stretch: Math.abs(shutter) / 2 });
   }
 
   /**
