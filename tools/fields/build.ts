@@ -17,6 +17,12 @@ import type { Rules } from './tiles.ts';
 /** It is part of what a tile follows from. When tiles come out differently, it has to go up, and all are made anew. */
 const WAY = 1;
 
+/**
+ * The finest level can be this much coarser than the source. One more level would take four times the room, and would say
+ * hardly anything that is new.
+ */
+const NEAR = 1.2;
+
 export interface Places {
   readonly frames: string;
   readonly out: string;
@@ -74,7 +80,7 @@ export async function buildField(
     // whatever lay over something that is made anew has to be made anew as well
     if (!kept) lines = lines.filter((l) => l.layer < n);
     const sheets = new Sheets(recipe.net, file, join(cache, sha256.slice(0, 16)), radius, rules.light);
-    const finest = levelFor(Math.max(recipe.grain ? metres(recipe.grain) : 0, sheets.grain), radius);
+    const finest = levelFor(Math.max(recipe.grain ? metres(recipe.grain) : 0, sheets.grain * NEAR), radius);
     const about = {
       id,
       name: recipe.name,

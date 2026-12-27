@@ -53,7 +53,21 @@ Each map has a list of the sources that it is made of, with their licence, their
 
 ## How large it gets
 
-SIZES
+Measured on a made-up globe of the size of the Moon, with ground that is rough everywhere, on a computer with four cores:
+
+| The source | The tiles, all levels | Time | Memory |
+| --- | --- | --- | --- |
+| 32,768 by 16,384 numbers, 1.07 GB | 8,190 tiles, 181 MB | 167 seconds | 1.5 GB |
+
+A tile has about 22 kB, so the whole globe from far off is 130 kB.
+
+From this follows what a map of the Moon of 8.5 GB would come to, with 92,160 by 46,080 numbers. This has not been tried.
+
+| `grain` | Level | Tiles | Size |
+| --- | --- | --- | --- |
+| `5 km` | 2 | 126 | About 3 MB |
+| `170 m` | 6 | 32,766 | About 0.8 GB |
+| As fine as the source | 7 | 131,070 | About 3 GB, and three quarters of an hour |
 
 `node tools/fields/measure.ts 32768` does this again.
 
@@ -61,5 +75,5 @@ SIZES
 
 - **Pictures packed for the graphics chip.** Colours are kept like heights, without loss. That is good for measured colours, and larger than it needs to be for photographs.
 - **Other forms of file.** Only plain lists of numbers along longitude and latitude are read. GDAL turns others into that.
-- **A place to keep them.** The tiles of a whole globe at full grain are gigabytes. They need a store for large files, and nobody has chosen one yet.
+- **A place to keep them.** The tiles of a whole globe at full grain are gigabytes. They need a store for large files, and nobody has chosen one yet. It has to send parts of files, as [Vercel Blob](https://vercel.com/docs/vercel-blob/examples) does.
 - **Maps that change.** Each map has one stretch of time. A globe through the ice ages would be a map for each date.
