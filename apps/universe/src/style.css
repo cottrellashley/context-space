@@ -74,8 +74,9 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   /* the words go round the map, where that lies on the line between the two worlds */
   #here::before { content: ""; position: static; float: right; width: var(--map-corner-w, 0); height: var(--map-corner-h, 0); background: none; }
   #date { left: 16px; right: 16px; top: auto; bottom: 106px; text-align: left; }
-  #date b { font-size: 25px; margin-left: -4px; }
-  #date span { padding: 0; margin: 0; }
+  #date b { font-size: clamp(20px, 6.4cqw, 25px); display: inline; -webkit-box-decoration-break: clone; box-decoration-break: clone; margin-left: -4px; white-space: normal; }
+  #date { max-width: calc(100cqw - 140px); }
+  #date span { padding: 0; margin: 0; white-space: nowrap; }
   #lens { position: fixed; right: 14px; bottom: max(8px, calc(4px + env(safe-area-inset-bottom))); margin: 0; z-index: 2; }
   #lens button { padding: 5px 3px; font-size: 17px; }
   #lens .now { padding: 8px 0 3px; margin: 0; }
