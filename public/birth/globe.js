@@ -54,7 +54,7 @@ export async function makeGlobe(canvas, opts = {}) {
     p.end();
     if (blow?.on) {
       deep ??= dev.createTexture({ size: [W, H], format: 'depth32float', usage: X.RENDER_ATTACHMENT }); const p = e.beginRenderPass({ colorAttachments: [{ view: at, loadOp: 'load', storeOp: 'store' }], depthStencilAttachment: { view: deep.createView(), depthLoadOp: 'clear', depthStoreOp: 'discard', depthClearValue: 0 } });
-      p.setBindGroup(0, g0); p.setPipeline(land); p.draw(2050, 520); if (blow.show > 0) { p.setPipeline(curtain); p.draw(18, 37001); } p.end();
+      p.setBindGroup(0, g0); p.setPipeline(land); p.draw(2050, 520); if (blow.show > 0) { p.setPipeline(curtain); p.draw(18, 38001); } p.end();
     }
     dev.queue.submit([e.finish()]); api.many = many; api.shown = shown;
   }
