@@ -13,8 +13,9 @@ GM, YEAR = 2.9591220828559e-4, 365.25
 pre, out = sys.argv[1], sys.argv[2]; last = float(sys.argv[3]) if len(sys.argv) > 3 else 0
 raw = np.fromfile(pre + '.paths', np.float32); i, T, rows = 0, [], []
 while i < len(raw):
-    n = int(raw[i + 1]); block = raw[i + 2:i + 2 + 8 * n].reshape(-1, 8)
-    if len(block) < n: break
+    n = int(raw[i + 1])
+    if i + 2 + 8 * n > len(raw): break
+    block = raw[i + 2:i + 2 + 8 * n].reshape(-1, 8)
     T.append(float(raw[i])); rows.append(block.astype(float)); i += 2 + 8 * n
 T = np.array(T); ids = sorted({int(q[0]) for q in rows[0]} - {1000, 1001})
 hits = [list(map(float, l.split())) for l in open(pre + '.hits')]; merges = [h for h in hits if h[1] >= 0]
