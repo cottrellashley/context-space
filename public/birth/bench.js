@@ -16,10 +16,11 @@ const fit = () => { const s = devicePixelRatio * B.sharp; B.look.resize(Math.rou
 B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), time: q.has('time'), rays: num('rays', 0.5), source }); fit(); };
 
 // At rest the date creeps on by an amount that suits the scale, and the disc turns as it truly did. Turns too quick to be seen
-// are slowed to one that can be.
+// are slowed to one that can be. When the date is dragged the disc turns a little quicker, and never so fast that it smears.
+const whirl = 3.5e-6;
 function paint(dt) {
   B.t += dt; const R = Math.hypot(...B.eye()), pace = 0.28 * Math.pow(Math.min(R, 40) / 15, 1.5), slid = want.years - B.years; const step = slid * (1 - Math.exp(-dt * 5));
-  B.years += step; clock.turned += dt * pace + step * 2e-5; LIFE.forEach((l, k) => { clock.eddies[k] += (dt * pace + Math.abs(step) * 2e-5) / Math.max(l, pace * 7); });
+  B.years += step; clock.turned += dt * pace + step * whirl; LIFE.forEach((l, k) => { clock.eddies[k] += (dt * pace + Math.abs(step) * whirl) / Math.max(l, pace * 7); });
   B.shown = { exposure: 140 * Math.pow(R / 15, 0.8) * (R > 15 ? Math.pow(R / 15, -0.25) : 1), ...B.knobs };
   S = B.look.frame(B.years, { eye: B.eye(), target: B.target(), fov: B.fov }, B.t, B.shown, clock);
 }
