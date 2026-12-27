@@ -69,11 +69,11 @@ export async function makeLook(canvas, opts = {}) {
   const B = { map: bind(P.map, wakes, noise, map), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky, noise), stars: bind(P.stars, { buffer: starBuf }) };
 
   // ---- things that follow the size of the window ----
-  let R = null, W = 0, H = 0, n = 0, fresh = true, prevVP = null;
+  let R = null, W = 0, H = 0, n = 0, fresh = true, prevVP = null, prevYears = null;
   function resize(w, h, share = opts.share ?? 0.5) {
-    W = w; H = h; canvas.width = w; canvas.height = h; const vw = Math.ceil(w * share), vh = Math.ceil(h * share);
+    W = w; H = h; canvas.width = w; canvas.height = h; const vw = Math.ceil(w * share), vh = Math.ceil(h * share), rw = Math.ceil(vw * (opts.rays ?? 0.5)), rh = Math.ceil(vh * (opts.rays ?? 0.5));
     const rt = (x, y) => tex([Math.max(1, x), Math.max(1, y)], F16, TB | RA);
-    R = { m: [rt(vw, vh), rt(vw, vh)], a: [[rt(vw, vh), rt(vw, vh)], [rt(vw, vh), rt(vw, vh)]], back: rt(w, h), full: rt(w, h), dn: [], up: [] };
+    R = { rays: [rw, rh], m: [rt(rw, rh), rt(rw, rh)], a: [[rt(vw, vh), rt(vw, vh)], [rt(vw, vh), rt(vw, vh)]], back: rt(w, h), full: rt(w, h), dn: [], up: [] };
     let x = w, y = h; for (let i = 0; i < 7; i++) { x = x >> 1; y = y >> 1; R.dn.push(rt(x, y)); R.up.push(rt(x, y)); }
     R.g = [0, 1].map((i) => bind(P.gather, R.m[0], R.m[1], R.a[1 - i][0], R.a[1 - i][1]));
     R.j = [0, 1].map((i) => bind(P.join, R.back, R.a[i][0], R.a[i][1], R.a[i][0]));
@@ -89,15 +89,15 @@ export async function makeLook(canvas, opts = {}) {
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}) {
-    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 110, even: 0.36, bloom: 0.08, grain: 0.012, opacity: 8, keep: 0.9, sky: 0.10, ext: 0.4, ragged: 2.4, haze: 0.0008, streaks: 1.6, red: 0.9, contrast: 1.4, colour: 1.3, relief: 1.6, still: false, ...knobs };
+    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 120, even: 0.36, bloom: 0.08, grain: 0.012, opacity: 1.6, keep: 0.9, sky: 0.10, ext: 0.5, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.3, relief: 0.6, stride: 0.45, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
-    put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0);
+    put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, Math.max(-5, Math.min(5, years - (prevYears ?? years)))); prevYears = years;
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
-    put(W, H, 1 / W, 1 / H); put(jx, jy, n, fresh ? 0 : k.still ? n / (n + 1) : k.keep); put(s.m, seconds, 0.02, k.still ? 1 : 0);
+    put(W, H, 1 / W, 1 / H); put(jx, jy, n % 4096, fresh ? 0 : k.still ? n / (n + 1) : k.keep); put(s.m, seconds, 0.02, k.still ? 1 : 0);
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
     put(s.fine, s.pebbles, s.thick, s.flare); put(s.inner, s.outer, s.innerEdge, s.snow); put(Math.log(0.07), Math.log(110), 0.34, k.opacity);
     put(k.exposure, k.even, k.bloom, k.grain);
-    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, 0);
+    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, k.stride);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius); else put(0, 0, 0, 0, 0, 0, 0, 0); }
     for (const r of s.rings) put(...r);
     dev.queue.writeBuffer(ubuf, 0, UB);

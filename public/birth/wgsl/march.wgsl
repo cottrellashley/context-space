@@ -17,9 +17,9 @@ fn fine(p: vec3f, r: f32, phi: f32, h: f32, pick: f32, w: f32) -> vec2f {
   let o = octave(r); let k = i32(o.x) + select(0, 1, pick < o.y); let e0 = eddy(r, phi, k, 0); var e = e0; if (fract(pick * 7.13) > e0.w) { e = eddy(r, phi, k, 1); }
   let qa = vec3f(log(r) * 11.0 + e.seed, e.turn / TAU * 15.0, p.z / h * 0.5 + e.seed); let qb = vec3f(log(r) * 41.0 + e.seed, e.turn / TAU * 43.0, p.z / h * 1.6 + e.seed);
   let fa = vec4f(1.0, 0.8, 0.6, 0.4) * smoothstep(vec4f(0.024, 0.012, 0.006, 0.003), vec4f(0.010, 0.005, 0.0025, 0.0012), vec4f(w)); let fb = vec4f(0.7, 0.6, 0.5, 0.4) * smoothstep(vec4f(0.006, 0.003, 0.0015, 0.0008), vec4f(0.0025, 0.0012, 0.0006, 0.0003), vec4f(w));
-  let warp = textureSampleLevel(noise, rep, qa * 0.31, 0.0).xyz * 0.12;
-  var n = dot(textureSampleLevel(noise, rep, qa + warp, 0.0), fa); var m = dot(textureSampleLevel(noise, rep, qa + warp - vec3f(0.055, 0.0, 0.035 * sign(p.z)), 0.0), fa);
-  if (fb.x > 0.0) { n += dot(textureSampleLevel(noise, rep, qb + warp, 0.0), fb); m += dot(textureSampleLevel(noise, rep, qb + warp - vec3f(0.06, 0.0, 0.04 * sign(p.z)), 0.0), fb); }
+  if (fa.x <= 0.0) { return vec2f(0.0); }
+  var n = dot(textureSampleLevel(noise, rep, qa, 0.0), fa); var m = dot(textureSampleLevel(noise, rep, qa - vec3f(0.055, 0.0, 0.035 * sign(p.z)), 0.0), fa);
+  if (fb.x > 0.0) { let c = textureSampleLevel(noise, rep, qb, 0.0); n += dot(c, fb); m += dot(textureSampleLevel(noise, rep, qb - vec3f(0.06, 0.0, 0.04 * sign(p.z)), 0.0), fb); }
   return vec2f(n, m);
 }
 // Pebbles have sunk to a thin sheet in the middle, drawn out into ringlets by the turning of the disc.
@@ -38,7 +38,7 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
   let s = sqrt(d); return vec2f(max(-b - s, 0.0), -b + s);
 }
 @fragment fn fs(in: Full) -> Out {
-  let ro = S.eye.xyz; let rd = rayDir(in.uv); let span = cover(ro, rd); let E = ext();
+  let ro = S.eye.xyz; let rd = rayDir(in.uv, abs(vec2f(dpdx(in.uv.x), dpdy(in.uv.y)))); let span = cover(ro, rd); let E = ext();
   var L = vec3f(0.0); var T = vec3f(1.0); var dsum = 0.0; var wsum = 0.0;
   if (span.x >= span.y) { return Out(vec4f(0.0, 0.0, 0.0, 1.0), vec4f(1e4, 1.0, 1.0, 1.0)); }
   let j = dither(in.pos.xy, S.jitter.z); let sunR = S.sun.w;
@@ -50,8 +50,8 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
     if (t >= end || max(T.x, T.y) < 0.004) { break; }
     var p = ro + rd * t; let r0 = max(length(p.xy), 0.02); let H0 = S.disc.z * pow(r0, S.disc.w) * r0;
     // stride: short in the dust, long above it, and never finer than the picture can show
-    let above = abs(p.z) - 4.6 * H0; var dt = max(max(0.34 * H0, 0.8 * above / max(abs(rd.z), 0.15)), t * px * 1.5);
-    dt = min(dt, max(0.20 * r0 + 0.35 * max(above, 0.0), 0.004)); dt = min(dt, end - t);
+    let above = abs(p.z) - 4.6 * H0; var dt = max(max(S.tone.w * H0, 0.8 * above / max(abs(rd.z), 0.15)), t * px * 1.5);
+    dt = min(dt, max(0.24 * r0 + 0.45 * max(above, 0.0), 0.004)); dt = min(dt, end - t);
     let cross = t < sheet && t + dt >= sheet; if (cross) { dt = max(sheet - t, 1e-6); }
     seed = fract(seed + 0.61803399); p = ro + rd * (t + dt * seed);
     let r = length(p.xy); let u = along(r); let a = atan2(p.y, p.x) / TAU; let zr = abs(p.z) / max(r, 1e-4); let zh = zr / (S.disc.z * pow(max(r, 1e-3), S.disc.w));
@@ -70,7 +70,7 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
         let mu = S.ext.z * sign(p.z + 1e-6); let hot = select(0.0, 1.0, mu > 0.0);
         src += S.extCol.rgb * alb * (hot * exp(-l.y / max(abs(mu), 0.15) * E) * hg(dot(rd, S.ext.xyz), 0.5) * 1.6 + exp(-l.y * E * 0.3) * 0.03);
         src += blackbody(clamp(290.0 * pow(r, -0.5), 10.0, 1500.0)) * 14700.0 * 0.6;                                // its own heat, seen only close to the Sun
-        for (var i = 0; i < 4; i++) { let pl = S.planets[i]; if (pl.glow > 0.0) { let q = p - pl.pos; let d2 = dot(q, q); src += vec3f(1.0, 0.42, 0.16) * pl.glow / (d2 + 1e-4) * exp(-d2 / (0.005 * pl.r * pl.r)) * 0.08; } }
+        for (var i = 0; i < 2; i++) { let pl = S.planets[i]; if (pl.glow > 0.0) { let q = p - pl.pos; let d2 = dot(q, q); src += vec3f(1.0, 0.42, 0.16) * pl.glow / (d2 + 1e-4) * exp(-d2 / (0.005 * pl.r * pl.r)) * 0.08; } }
         src *= even(R * R); let tr = exp(-d * E * dt); let add = T * src * (1.0 - tr);
         L += add; let w = add.g + 1e-6; dsum += w * (t + dt * 0.5); wsum += w; T *= tr;
       }

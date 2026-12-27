@@ -5,7 +5,7 @@
 fn ball(ro: vec3f, rd: vec3f, c: vec3f, R: f32) -> vec2f { let q = ro - c; let b = dot(q, rd); let k = length(q + rd * -b); return vec2f(k / R, -b); }
 fn surface(n: vec3f, t: f32) -> f32 { let a = textureSampleLevel(noise, rep, n * 0.9 + vec3f(t * 0.004), 0.0); let b = textureSampleLevel(noise, rep, n * 3.1 + a.xyz * 0.12 - vec3f(t * 0.011), 0.0); return a.y * 0.5 + b.x * 0.35 + b.z * 0.35 + b.w * 0.2; }
 @fragment fn fs(in: Full) -> @location(0) vec4f {
-  let ro = S.eye.xyz; let rd = rayDir(in.uv);
+  let ro = S.eye.xyz; let rd = rayDir(in.uv, vec2f(0.0));
   var c = textureSampleLevel(sky, lin, rd, 0.0).rgb * S.jet.w;
   let px = S.up.w * 2.0 * S.size.w;
   // the Sun: larger, cooler and more spotted than today

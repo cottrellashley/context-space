@@ -3,17 +3,22 @@
 @group(1) @binding(2) var c: texture_2d<f32>;
 @group(1) @binding(3) var d: texture_2d<f32>;
 
-// Pictures add up over time. The past is looked up where the dust was, and held to what its neighbours show now.
+// Few rays are cast for each picture, each through a different spot of its patch, and pictures add up over time into a finer one.
+// The past is looked up where the dust was: it is carried round by the disc, and the eye may have moved. It is held to what
+// its neighbours show now, so that nothing lingers.
 @fragment fn gather(in: Full) -> Out2 {
-  let n = vec2f(textureDimensions(a)); let now = textureSampleLevel(a, lin, in.uv, 0.0); let dep = textureSampleLevel(b, lin, in.uv, 0.0);
+  let n = vec2f(textureDimensions(a)); let at = in.uv * n - 0.5 - S.jitter.xy; let base = floor(at + 0.5);       // the nearest ray of this picture
+  var now = vec4f(0.0); var dep = vec4f(0.0); var ws = 0.0; var m1 = vec4f(0.0); var m2 = vec4f(0.0); var near = 1e9; var wt = 0.0;
+  for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) {
+    let q = clamp(vec2i(base) + vec2i(x, y), vec2i(0), vec2i(n) - 1); let s = textureLoad(a, q, 0); let e = textureLoad(b, q, 0); let o = vec2f(q) - at; let w = exp(-2.3 * dot(o, o));
+    now += s * w; dep += e * w; ws += w; m1 += s; m2 += s * s; near = min(near, e.x); wt = max(wt, exp(-3.2 * dot(o, o) * 1.6)); } }
+  now /= ws; dep /= ws; m1 /= 9.0; let sd = sqrt(max(m2 / 9.0 - m1 * m1, vec4f(0.0)));
   let q = in.uv * 2.0 - 1.0; let rd = normalize(S.fwd.xyz + S.right.xyz * S.right.w * q.x - S.up.xyz * S.up.w * q.y);
-  let w = S.prevViewProj * vec4f(S.eye.xyz + rd * min(dep.x, 1e4), 1.0); let was = w.xy / w.w * vec2f(0.5, -0.5) + 0.5;
-  var m1 = vec4f(0.0); var m2 = vec4f(0.0);
-  for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) { let s = textureSampleLevel(a, lin, in.uv + vec2f(f32(x), f32(y)) / n, 0.0); m1 += s; m2 += s * s; } }
-  m1 /= 9.0; let sd = sqrt(max(m2 / 9.0 - m1 * m1, vec4f(0.0)));
+  var p = S.eye.xyz + rd * min(dep.x, 1e4); if (dep.x < 500.0) { let r = max(length(p.xy), 0.05); let an = -TAU * pow(r, -1.5) * S.eye.w; let c = cos(an); let k = sin(an); p = vec3f(p.x * c - p.y * k, p.x * k + p.y * c, p.z); }
+  let w = S.prevViewProj * vec4f(p, 1.0); let was = w.xy / w.w * vec2f(0.5, -0.5) + 0.5;
   var keep = S.jitter.w; if (any(was < vec2f(0.0)) || any(was > vec2f(1.0)) || w.w <= 0.0) { keep = 0.0; }
-  var old = textureSampleLevel(c, lin, was, 0.0); if (S.clock.w < 0.5) { old = clamp(old, m1 - sd * 1.6 - 1e-4, m1 + sd * 1.6 + 1e-4); }
-  let oldT = textureSampleLevel(d, lin, was, 0.0);
+  var old = textureSampleLevel(c, lin, was, 0.0); var oldT = textureSampleLevel(d, lin, was, 0.0);
+  if (S.clock.w < 0.5) { old = clamp(old, m1 - sd * 1.7 - 1e-4, m1 + sd * 1.7 + 1e-4); if (keep > 0.0) { keep = 1.0 - (1.0 - keep) * mix(0.25, 1.6, wt); } }
   return Out2(mix(now, old, keep), mix(dep, oldT, keep));
 }
 struct Out2 { @location(0) col: vec4f, @location(1) dep: vec4f };
