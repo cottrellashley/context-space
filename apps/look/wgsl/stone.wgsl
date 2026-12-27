@@ -6,22 +6,22 @@ const FLOOR_HIGH = 71.28;
 struct Hewn { @location(0) at: vec3f, @location(1) normal: vec3f, @location(2) own: vec2f }
 struct Shown {
   @builtin(position) clip: vec4f, @location(0) p: vec3f, @location(1) normal: vec3f, @location(2) local: vec3f,
-  @location(3) @interpolate(flat) own: vec4f, @location(4) now: vec3f, @location(5) before: vec3f,
+  @location(3) @interpolate(flat) own: vec4f, @location(4) now: vec3f, @location(5) before: vec3f, @location(6) @interpolate(flat) made: f32,
 }
 
 fn to_world(p: vec3f) -> vec3f { return vec3f(FRONT * p.x + vec2f(-FRONT.y, FRONT.x) * p.y, p.z); }
 fn from_world(p: vec3f) -> vec3f { return vec3f(dot(p.xy, FRONT), dot(p.xy, vec2f(-FRONT.y, FRONT.x)), p.z); }
 
 @vertex fn stone_net(v: Hewn) -> Shown {
-  let s = stones[u32(v.own.y)]; let k = stone_place(s, v.at, v.normal, F.year); var o: Shown; if (!k.here) { o.clip = vec4f(2.0, 2.0, 2.0, 1.0); return o; }
+  let s = stones[u32(v.own.y)]; let k = stone_place(s, v.at, v.normal, F.year, F.look > 0.5); var o: Shown; if (!k.here) { o.clip = vec4f(2.0, 2.0, 2.0, 1.0); return o; }
   let p = to_world(k.at) + vec3f(0.0, 0.0, FLOOR_HIGH); let e = p - F.eye; o.p = e; o.clip = F.clip * vec4f(e, 1.0); o.normal = to_world(k.normal); o.local = v.at; o.own = vec4f(s.seed, v.own.x, F.year - s.set_, k.down);
-  o.now = (F.still * vec4f(e, 1.0)).xyw; o.before = (F.last * vec4f(p - F.eye_last, 1.0)).xyw; return o;
+  o.made = k.made; o.now = (F.still * vec4f(e, 1.0)).xyw; o.before = (F.last * vec4f(p - F.eye_last, 1.0)).xyw; return o;
 }
 @vertex fn stone_shade(v: Hewn) -> @builtin(position) vec4f {
-  let s = stones[u32(v.own.y)]; let k = stone_place(s, v.at, v.normal, F.year); if (!k.here) { return vec4f(2.0, 2.0, 2.0, 1.0); }
+  let s = stones[u32(v.own.y)]; let k = stone_place(s, v.at, v.normal, F.year, F.look > 0.5); if (!k.here || k.made < 0.55) { return vec4f(2.0, 2.0, 2.0, 1.0); }
   return SHADE * vec4f(to_world(k.at) + vec3f(0.0, 0.0, FLOOR_HIGH), 1.0);
 }
 @fragment fn stone_paint(v: Shown) -> Painted {
   let n = from_world(normalize(v.normal)); var s = stone_surface(v.local, v.own.x, v.own.y, n, v.own.z, vec3f(0.0, 0.0, 1.0), max(length(v.p) * F.pixel, 0.0008), 0.0);
-  s.normal = to_world(s.normal); return paint(s, 1.0, v.now, v.before);
+  s.normal = to_world(s.normal); return paint(s, 0.55 + 0.45 * v.made, v.now, v.before);
 }

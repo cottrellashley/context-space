@@ -14,15 +14,18 @@ fn rolled(p: vec3f, r: vec3f) -> vec3f {
   return vec3f(c.z * y.x - s.z * y.y, s.z * y.x + c.z * y.y, y.z);
 }
 
-struct Placed { at: vec3f, normal: vec3f, here: bool, down: f32 }
+struct Placed { at: vec3f, normal: vec3f, here: bool, down: f32, made: f32 }
 
 /// How long, in years, a stone takes to be let down into its place, or to fall. Long enough to be seen when time runs.
 const LOWER = 0.012;
+/// In the drawn world a stone is not let down. It is drawn in its place: first as lines, then with its colour.
+const DRAWING = 0.09;
 
-fn stone_place(s: Stone, corner_: vec3f, normal: vec3f, year: f32) -> Placed {
-  let again = year >= s.back - LOWER; let since = select(s.set_, s.back, again);
-  let standing = year >= since - LOWER && (again || year < s.gone); let lying = !again && year >= s.gone && year < s.until;
-  var o = Placed(vec3f(0.0), normal, standing || lying, 0.0); if (!o.here) { return o; }
+fn stone_place(s: Stone, corner_: vec3f, normal: vec3f, year: f32, drawn: bool) -> Placed {
+  let slow = select(LOWER, DRAWING, drawn);
+  let again = year >= s.back - slow; let since = select(s.set_, s.back, again);
+  let standing = year >= since - slow && (again || year < s.gone); let lying = !again && year >= s.gone && year < s.until;
+  var o = Placed(vec3f(0.0), normal, standing || lying, 0.0, 1.0); if (!o.here) { return o; }
   // the sea wind wears the edges away
   let age = clamp((year - s.set_) / 2465.0, 0.0, 1.0); var p = corner_;
   let place = (s.middle + corner_) * 2.6 + s.seed * 40.0; let bite = bumps(place, FAR_ROUND); let inward = normalize(corner_ * vec3f(1.0, 1.0, 0.7) + 1e-4);
@@ -31,7 +34,7 @@ fn stone_place(s: Stone, corner_: vec3f, normal: vec3f, year: f32) -> Placed {
     let t = eased(0.0, LOWER, year - s.gone); let r = s.roll * t;
     o.at = mix(s.middle, s.lay, vec3f(t, t, t * t)) + rolled(p, r); o.normal = rolled(normal, r); o.down = t; return o;
   }
-  let t = clamp((since - year) / LOWER, 0.0, 1.0); o.at = s.middle + p + vec3f(0.0, 0.0, 5.0 * t * t); return o;
+  let t = clamp((since - year) / slow, 0.0, 1.0); o.at = s.middle + p; if (drawn) { o.made = 1.0 - t; } else { o.at.z += 5.0 * t * t; } return o;
 }
 
 /// The marble comes from Agrileza, four kilometres away. It is white with faint grey bands, and holds no iron, so it does

@@ -15,7 +15,10 @@ export async function open(canvas: HTMLCanvasElement, still: boolean): Promise<G
   if (!adapter.features.has('float32-filterable'))
     throw new Error('This graphics chip cannot smooth fine heights.');
   const device = await adapter.requestDevice({
-    requiredFeatures: ['float32-filterable'],
+    requiredFeatures: [
+      'float32-filterable',
+      ...(adapter.features.has('timestamp-query') ? (['timestamp-query'] as const) : []),
+    ],
     requiredLimits: {
       maxColorAttachmentBytesPerSample: Math.min(adapter.limits.maxColorAttachmentBytesPerSample, 64),
     },

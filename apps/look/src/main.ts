@@ -9,6 +9,7 @@ import shrubCode from '../../../content/forms/shrub/shrub.wgsl?raw';
 import starCode from '../../../content/forms/stars/stars.wgsl?raw';
 import { STANDS, temple } from '../../../content/forms/temple/sounion.ts';
 import stoneCode from '../../../content/forms/temple/stone.wgsl?raw';
+import windCode from '../../../content/forms/wind/wind.wgsl?raw';
 import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
 import airPass from '../wgsl/air.wgsl?raw';
@@ -31,7 +32,9 @@ import starPass from '../wgsl/stars.wgsl?raw';
 import stonePass from '../wgsl/stone.wgsl?raw';
 import toneCode from '../wgsl/tone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
+import windPass from '../wgsl/wind.wgsl?raw';
 import { air, airNumbers } from './air.ts';
+import { clock } from './clock.ts';
 import { rolled } from './clouds.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
 import { grass } from './grass.ts';
@@ -174,6 +177,7 @@ async function main() {
     settleM,
     realM,
     drawnM,
+    windM,
     bloomM,
   ] = await Promise.all([
     make(
@@ -208,7 +212,8 @@ async function main() {
     make('light', screenCode, shadowCode, lightCode),
     make('settle', screenCode, settleCode),
     make('real', screenCode, toneCode, realCode),
-    make('drawn', screenCode, toneCode, drawnCode),
+    make('drawn', screenCode, toneCode, windCode, drawnCode),
+    make('wind', windCode, windPass),
     shader(device, 'bloom', bloomCode),
   ]);
 
@@ -452,9 +457,29 @@ async function main() {
       ],
     },
   });
+  const windL = own(deep(0));
+  const windLine = device.createRenderPipeline({
+    label: 'wind',
+    layout: device.createPipelineLayout({ bindGroupLayouts: [layout, windL] }),
+    vertex: { module: windM, entryPoint: 'wind' },
+    primitive: { topology: 'triangle-strip' },
+    fragment: {
+      module: windM,
+      entryPoint: 'wind_paint',
+      targets: [
+        {
+          format: HDR,
+          blend: {
+            color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' },
+            alpha: { srcFactor: 'zero', dstFactor: 'one' },
+          },
+        },
+      ],
+    },
+  });
   /** Try another way of drawing while the page runs. */
   const ink = async (code: string) => {
-    drawnLine = pass(await make('drawn', screenCode, toneCode, code), 'drawn', HDR, drawnL);
+    drawnLine = pass(await make('drawn', screenCode, toneCode, windCode, code), 'drawn', HDR, drawnL);
     return 'ok';
   };
   const settleLine = pass(settleM, 'settle', HDR, settleL);
@@ -573,12 +598,14 @@ async function main() {
           { binding: 3, resource: { buffer: skyTurn } },
         ],
       }),
+      wind: group(windL, above.view),
       clouds: [cloudLight, cloudFar],
       drift: group(cloudL, above.view),
       air: group(airL, wet.view, above.view, cloudLight.view, cloudFar.view),
       up: glow.map((g) => group(upLine.getBindGroupLayout(0), g.view, smooth)),
     };
   };
+  const timer = want.speed ? clock(device) : undefined;
   let all: ReturnType<typeof sized> | undefined;
 
   const eye = { at: [0, 0, 100] as V3, turn: 0, lean: 0 };
@@ -697,6 +724,7 @@ async function main() {
     const n = pieces(eye.at, planes, nodeRows);
     device.queue.writeBuffer(nodes, 0, nodeRows, 0, n * 4);
     const encoder = device.createCommandEncoder();
+    timer?.wrap(encoder);
     if (!still || count === 0) water.stir(encoder, beat);
     const net_ = (r: GPURenderPassEncoder, b: GPUBuffer, many: number) => {
       r.setBindGroup(0, shared);
@@ -711,6 +739,7 @@ async function main() {
     REACH.forEach((reach, k) => {
       if (!thrown[k]!.again) return;
       const r = encoder.beginRenderPass({
+        label: `shade ${k}`,
         colorAttachments: [],
         depthStencilAttachment: {
           view: shadeMap.createView({ dimension: '2d', baseArrayLayer: k, arrayLayerCount: 1 }),
@@ -747,6 +776,7 @@ async function main() {
     });
     {
       const r = encoder.beginRenderPass({
+        label: 'things',
         colorAttachments: s.paint.map((q) => ({
           view: q.view,
           loadOp: 'clear',
@@ -791,6 +821,7 @@ async function main() {
     full(skyLine, skyMap.view, undefined, 'sky');
     {
       const r = encoder.beginRenderPass({
+        label: 'water',
         colorAttachments: [s.wet, s.paint[3]!].map((q) => ({
           view: q.view,
           loadOp: 'load',
@@ -828,12 +859,18 @@ async function main() {
       r.setBindGroup(1, s.stars);
       r.setVertexBuffer(0, shining.rows);
       r.draw(4, shining.count);
+      if (lowEnough) {
+        r.setPipeline(windLine);
+        r.setBindGroup(1, s.wind);
+        r.draw(128, 49);
+      }
       r.end();
     }
     full(settleLine, u.now.view, drawing ? u.settlePage : u.settle, 'settle');
     if (!still || count + 1 >= still) {
       const soft = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup, keep: boolean) => {
         const r = encoder.beginRenderPass({
+          label: 'glow',
           colorAttachments: [{ view: to, loadOp: keep ? 'load' : 'clear', storeOp: 'store' }],
         });
         r.setPipeline(line);
@@ -846,7 +883,9 @@ async function main() {
       for (let k = s.glow.length - 1; k > 0; k--) soft(upLine, s.glow[k - 1]!.view, s.up[k]!, true);
       full(realLine, target(w, h).createView(), u.look, 'look');
     }
+    const timed = timer?.end(encoder);
     device.queue.submit([encoder.finish()]);
+    timed?.();
     count++;
     return n;
   };
@@ -875,7 +914,7 @@ async function main() {
     move(dt);
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
     draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
-    (globalThis as any).look = { eye, now, stand, ink, frames: count, seconds: slow };
+    (globalThis as any).look = { eye, now, stand, ink, frames: count, seconds: slow, cost: timer?.told };
     const low = sun(now.when, land.lon, land.lat)[2] < -0.09;
     tell(
       want.speed ? `, ${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second` : '',
