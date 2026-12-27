@@ -1,4 +1,5 @@
 import { type Ages, type CoastMap, type CoastSquare, dated, greyOf, heightsOf, riversOf } from '@hkp/nature';
+import islandsUrl from '../../../packages/assets/src/history/data/islands.json?url';
 import { coastOf, markOf } from './coasts.ts';
 import { lakeNames, shoreIn, shoreMap } from './ground/tables.ts';
 import {
@@ -14,6 +15,7 @@ import {
   Water,
   wetSide,
 } from './hems.ts';
+import { type Held, has, type Isles, islesOf, isletsOf } from './isles.ts';
 import { type Relief, reliefOf, streamsOf } from './relief.ts';
 import { type Coast, loose, type Piece, seams } from './seams.ts';
 import { FINE, landOf, type Shore, shoreOf } from './seas.ts';
@@ -140,7 +142,15 @@ export interface Answer {
   readonly shore?: Shore;
 }
 
-const kept = new Map<string, { id: number; from: number; to: number; rings: number[][] }[]>();
+const kept = new Map<string, Held[]>();
+let islands: Promise<Isles[]> | undefined;
+/** Whose the islands are that the maps of the nations leave out. Without that they are painted as nobody's. */
+const isles = (): Promise<Isles[]> => {
+  islands ??= fetch(islandsUrl)
+    .then((r) => r.json())
+    .then(islesOf, () => []);
+  return islands;
+};
 let ages: Ages;
 /** The squares of the fine coasts that were read last, for they are asked for again in other grades. */
 const read = new Map<string, Promise<CoastSquare>>();
@@ -154,8 +164,9 @@ async function coast({ row, column, grade }: Square): Promise<Pick<Answer, 'mesh
   read.set(name, own);
   if (read.size > READ) read.delete(read.keys().next().value!);
   try {
-    const [[map, lakes], square] = await Promise.all([coasts, own]);
-    return coastOf(dated(square, lakes), map, row, column, grade);
+    const [[map, lakes], square, some] = await Promise.all([coasts, own, isles()]);
+    const apart = some.flatMap((s) => s.seats);
+    return coastOf(dated(square, lakes), map, row, column, grade, apart);
   } catch {
     // the coarser map does until it is asked for again
     read.delete(name);
@@ -186,9 +197,13 @@ async function answer(q: Ask): Promise<Answer> {
     let [who, least] = [-1, Number.POSITIVE_INFINITY];
     for (const s of all) {
       const size = s.rings.reduce((a, r) => a + area(r), 0);
-      if (size < least && s.rings.reduce((o, r) => o !== inside(r, q.lon, q.lat), false))
-        [who, least] = [s.id, size];
+      if (size < least && has(s, q.lon, q.lat)) [who, least] = [s.id, size];
     }
+    if (who < 0)
+      who =
+        isletsOf(all, await isles()).find(
+          (s) => s.from <= q.year && s.rings.some((r) => inside(r, q.lon, q.lat)),
+        )?.id ?? -1;
     if (who < 0 && waters) {
       const near = ashore(
         all.map((s) => s.rings),
@@ -340,19 +355,24 @@ async function answer(q: Ask): Promise<Answer> {
     .map((s) => (s.to >= 2025 ? { ...s, to: 9999 } : s))
     .filter((s) => number.has(s.polity));
   const labels: Label[] = [];
-  const held = [];
+  const held: Held[] = [];
   const starts = new Set(spans.map((s) => `${number.get(s.polity)} ${s.from}`));
   const ends = new Set(spans.map((s) => `${number.get(s.polity)} ${s.to}`));
   const uses = new Map<number, Use[]>();
-  for (const s of spans) {
-    const id = number.get(s.polity)!;
-    const rings = s.rings.map(ring).filter((r) => r.length >= 6);
-    held.push({ id, from: s.from, to: s.to, rings });
+  /** A state that only changes its shape does so at once, and one that begins or ends comes and goes. */
+  const during = ({ id, from, to }: Omit<Held, 'rings'>): Tag => [
+    id,
+    from + (ends.has(`${id} ${from}`) ? 0 : 0.25),
+    to + (starts.has(`${id} ${to}`) || to === 9999 ? 0 : 0.25),
+  ];
+  for (const { polity, from, to, rings } of spans)
+    held.push({ id: number.get(polity)!, from, to, rings: rings.map(ring).filter((r) => r.length >= 6) });
+  // what comes later is painted over what comes first, so that no island takes any ground of those round it
+  for (const s of isletsOf(held, await isles())) for (const r of s.rings) land.add([r], during(s));
+  for (const [i, s] of spans.entries()) {
+    const { id, rings } = held[i]!;
     const groups = grouped(rings);
-    // a state that only changes its shape does so at once, and one that begins or ends comes and goes
-    const begins = !ends.has(`${id} ${s.from}`);
-    const stops = !starts.has(`${id} ${s.to}`) && s.to < 9999;
-    const [from, to] = [s.from + (begins ? 0.25 : 0), s.to + (stops ? 0.25 : 0)];
+    const [, from, to] = during(held[i]!);
     const [reach, ours] = [reachOf(s.to), shared(s.from, s.to)];
     for (const [outer, ...holes] of groups) {
       // a lake is no hole in a nation, for what is water is known better than from its map

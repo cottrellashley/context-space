@@ -186,26 +186,6 @@ export const packed = (a: number, b: number): number =>
 /** The widest room in radii of the Earth, for the shader that reads them. */
 export const WIDEST = OPEN * (Math.PI / 180);
 
-/** Islands that lie close to one nation and belong to another, though the maps of the nations leave them out. */
-const APART: Readonly<Record<string, readonly [lon: number, lat: number]>> = {
-  samothrace: [25.58, 40.45],
-  symi: [27.83, 36.59],
-  nimos: [27.85, 36.66],
-  kastellorizo: [29.59, 36.15],
-  farmakonisi: [27.1, 37.29],
-  jersey: [-2.15, 49.21],
-  guernsey: [-2.58, 49.45],
-  sark: [-2.36, 49.43],
-  alderney: [-2.19, 49.72],
-  karimun: [103.4, 1.15],
-  'little karimun': [103.3, 1.13],
-  kinmen: [118.38, 24.46],
-  'little kinmen': [118.24, 24.43],
-  matsu: [119.94, 26.16],
-  baengnyeong: [124.69, 37.95],
-  daecheong: [124.7, 37.82],
-  yeonpyeong: [125.69, 37.67],
-};
 /**
  * What land is marked with, for the nations. They go on from their own shore over whatever has a lower mark than theirs, which
  * grows less with the distance: over an island farther than over the main land, and over those that lie apart not at all.
@@ -229,6 +209,8 @@ export function coastOf(
   row: number,
   column: number,
   grade: number,
+  /** Spots on islands that do not belong to the nation they lie next to. */
+  others: readonly (readonly [lon: number, lat: number])[] = [],
 ): Coast {
   const f: Frame = {
     west: Math.round((column * cell - 180) / step),
@@ -259,9 +241,7 @@ export function coastOf(
   const degrees = (ring: Flat): Flat => ring.map((v) => v * step);
   const cutter = new Cutter();
   const [west, north] = [column * cell - 180, 90 - row * cell];
-  const apart = Object.values(APART).filter(
-    ([x, y]) => x > west && x < west + cell && y < north && y > north - cell,
-  );
+  const apart = others.filter(([x, y]) => x > west && x < west + cell && y < north && y > north - cell);
   // what comes to the border goes on in the next square, and nobody here knows how far
   const rim = (v: number, k: number): boolean => {
     const from = k % 2 ? v - north + cell : v - west;
