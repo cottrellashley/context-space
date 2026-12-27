@@ -86,7 +86,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   } else {
     let up = normalize(vec3f(p.xy, p.z + F.globe)); let wide = eased(20000.0, 90000.0, lofty);
     var n = normalize(textureLoad(g_normal, px, 0).xyz); if (sea) { n = up; }
-    air = mix(exp(-far / 52000.0), 1.0, wide); let kind = textureLoad(g_more, px, 0).a; let stone = kind > 0.5 && !sea; let plant = kind > 0.2 && kind < 0.4 && !sea; let made = select(1.0, clamp((kind - 0.55) / 0.445, 0.0, 1.0), stone); let round_ = normalize(mix(n, up, wide));
+    air = mix(exp(-far / (52000.0 + 9.0 * max(lofty - 1000.0, 0.0))), 1.0, wide); let kind = textureLoad(g_more, px, 0).a; let stone = kind > 0.5 && !sea; let plant = kind > 0.2 && kind < 0.4 && !sea; let made = select(1.0, clamp((kind - 0.55) / 0.445, 0.0, 1.0), stone); let round_ = normalize(mix(n, up, wide));
     // how far apart two neighbouring pixels lie on this face
     let wx = way(v.uv + vec2f(1.0 / F.size.x, 0.0)); let wy = way(v.uv + vec2f(0.0, 1.0 / F.size.y));
     let ax = wx * (dot(rel, round_) / min(dot(wx, round_), -0.02)) - rel; let ay = wy * (dot(rel, round_) / min(dot(wy, round_), -0.02)) - rel;

@@ -1540,7 +1540,8 @@ fn sun_disc(toward: vec3f) -> vec3f {
 @fragment fn through_air(v: Full) -> @location(0) vec4f {
   let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); let toward = way(v.uv); let dice = chance(v.at.xy); let eye = on_globe(F.eye);
   if (z <= 0.0) { let sky = air_look(eye, toward, 1e9, F.sun, 28, dice); return vec4f(clouded(sky.light + sun_disc(toward) * sky.through, 1e12, v, toward, dice), 1.0); }
-  let far = length(spot_at(v.uv, z)); let air = air_look(eye, toward, far / F.globe, F.sun, 14, dice);
+  // from a height the drawn world sees farther through the haze, or the land would lose its colours
+  let far = length(spot_at(v.uv, z)); let clear_ = select(1.0, mix(1.0, 0.38, eased(1200.0, 7000.0, above_sea(F.eye)) * eased(900000.0, 200000.0, above_sea(F.eye))), F.look > 0.5); let air = air_look(eye, toward, far * clear_ / F.globe, F.sun, 14, dice);
   return vec4f(clouded(textureLoad(lit, px, 0).rgb * air.through + air.light, far, v, toward, dice), 1.0);
 }
 
@@ -1783,7 +1784,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   } else {
     let up = normalize(vec3f(p.xy, p.z + F.globe)); let wide = eased(20000.0, 90000.0, lofty);
     var n = normalize(textureLoad(g_normal, px, 0).xyz); if (sea) { n = up; }
-    air = mix(exp(-far / 52000.0), 1.0, wide); let kind = textureLoad(g_more, px, 0).a; let stone = kind > 0.5 && !sea; let plant = kind > 0.2 && kind < 0.4 && !sea; let made = select(1.0, clamp((kind - 0.55) / 0.445, 0.0, 1.0), stone); let round_ = normalize(mix(n, up, wide));
+    air = mix(exp(-far / (52000.0 + 9.0 * max(lofty - 1000.0, 0.0))), 1.0, wide); let kind = textureLoad(g_more, px, 0).a; let stone = kind > 0.5 && !sea; let plant = kind > 0.2 && kind < 0.4 && !sea; let made = select(1.0, clamp((kind - 0.55) / 0.445, 0.0, 1.0), stone); let round_ = normalize(mix(n, up, wide));
     // how far apart two neighbouring pixels lie on this face
     let wx = way(v.uv + vec2f(1.0 / F.size.x, 0.0)); let wy = way(v.uv + vec2f(0.0, 1.0 / F.size.y));
     let ax = wx * (dot(rel, round_) / min(dot(wx, round_), -0.02)) - rel; let ay = wy * (dot(rel, round_) / min(dot(wy, round_), -0.02)) - rel;

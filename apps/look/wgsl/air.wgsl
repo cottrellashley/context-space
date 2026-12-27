@@ -21,7 +21,8 @@ fn sun_disc(toward: vec3f) -> vec3f {
 @fragment fn through_air(v: Full) -> @location(0) vec4f {
   let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); let toward = way(v.uv); let dice = chance(v.at.xy); let eye = on_globe(F.eye);
   if (z <= 0.0) { let sky = air_look(eye, toward, 1e9, F.sun, 28, dice); return vec4f(clouded(sky.light + sun_disc(toward) * sky.through, 1e12, v, toward, dice), 1.0); }
-  let far = length(spot_at(v.uv, z)); let air = air_look(eye, toward, far / F.globe, F.sun, 14, dice);
+  // from a height the drawn world sees farther through the haze, or the land would lose its colours
+  let far = length(spot_at(v.uv, z)); let clear_ = select(1.0, mix(1.0, 0.38, eased(1200.0, 7000.0, above_sea(F.eye)) * eased(900000.0, 200000.0, above_sea(F.eye))), F.look > 0.5); let air = air_look(eye, toward, far * clear_ / F.globe, F.sun, 14, dice);
   return vec4f(clouded(textureLoad(lit, px, 0).rgb * air.through + air.light, far, v, toward, dice), 1.0);
 }
 
