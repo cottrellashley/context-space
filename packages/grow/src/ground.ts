@@ -1,6 +1,7 @@
 import { EARTH, frameAt, fromLonLat, type LonLat, toLonLat, type Vec } from './cells.ts';
 import { land, seedOf, share } from './chance.ts';
 import type { Lay } from './lay.ts';
+import type { River } from './rivers.ts';
 import { LOOKS, type Patch, type Setting, type Shape } from './rules.ts';
 import type { Tile } from './tile.ts';
 
@@ -68,6 +69,12 @@ const [STEEP, LONG] = [0.847, 1.527];
 const SOAKED = 0.045;
 const OWN = RIVERS.slice(0, 3).reduce((s, r) => s + (r.wide / r.apart) * LONG, 0);
 
+/** What is known about the land round the piece that is being grown: how high it lies, and which rivers run there. */
+export interface Here {
+  readonly lay: Lay | undefined;
+  readonly river: River | undefined;
+}
+
 /** Something that is known to have been there: a line so many metres wide, or an area. */
 interface Known {
   readonly patch: number;
@@ -105,22 +112,24 @@ export class Ground {
   readonly sea: boolean;
   /** Ice goes down to the water, and has no beach. */
   readonly #cold: boolean;
-  /** How the land really lies, where that is known. */
-  #lay: Lay | undefined;
+  #here: Here | undefined;
+  /** It has water that is known, and needs no other. */
+  readonly #watered: boolean;
   /** The spot that was asked about last, because its hill and its water are asked for more than once. */
   #spot: Vec | undefined;
   #high = 0;
   #off = 0;
   #worn = 1;
-  /** How much of the smaller rivers there is at the last spot. */
+  /** How much of the smaller rivers there is at the last spot, and half the width of the known one that is nearest. */
   #thin = 1;
+  #great = 0;
   /** How far the last spot is from the middle of each sort of river, in metres. The sign says on which side it is. */
   readonly aside = new Float64Array(RIVERS.length);
   /** How far a spot is inside each of the looks, in metres: by what is known, and by what was made up. */
   readonly #sure = new Float64Array(MANY);
   readonly #made = new Float64Array(MANY);
 
-  constructor(setting: Setting, radius = EARTH, lay?: Lay) {
+  constructor(setting: Setting, radius = EARTH, here?: Here) {
     this.setting = setting;
     this.#radius = radius;
     const { where, patches } = setting;
@@ -132,8 +141,8 @@ export class Ground {
     this.#cold = this.#like.at(-1) === ICE;
     // water that is only a small part of the land runs in rivers
     const some = patches.findIndex((p, n) => this.#like[n] === WET && p.share > 0 && p.share < 0.45);
-    const free = !this.sea && !this.#known.some((k) => k.like === WET);
-    this.#stream = free ? some : -1;
+    this.#watered = this.sea || this.#known.some((k) => k.like === WET);
+    this.#stream = this.#watered ? -1 : some;
     const much = this.#stream < 0 ? 0 : patches[this.#stream]!.share;
     const last = Math.max(0, much - SOAKED);
     const { wide, apart } = RIVERS[3];
@@ -150,7 +159,16 @@ export class Ground {
     this.#piece = piece;
     this.#share();
     // how much of it each patch takes up has nothing to do with where on the Earth somebody looks first
-    [this.#lay, this.#spot] = [lay, undefined];
+    [this.#here, this.#spot] = [here, undefined];
+  }
+
+  /** How the land really lies, where that is known. */
+  get #lay(): Lay | undefined {
+    return this.#here?.lay;
+  }
+  /** The rivers that are known to run here. */
+  get #river(): River | undefined {
+    return this.#watered ? undefined : this.#here?.river;
   }
 
   #knownOf({ cover, line, wide = 0, area }: Shape): Known {
@@ -247,12 +265,19 @@ export class Ground {
     this.#thin = lay ? 1 - ease((lay.rough - 60) / 140) * lay.part : 1;
     this.#worn = worn(off, Math.max(VALLEY, deep), BANK, deep);
     this.aside.fill(Number.POSITIVE_INFINITY);
-    if (this.#stream >= 0) {
+    const river = this.#river;
+    if (river) {
+      river.look(p);
+      this.#great = river.half;
+    }
+    if (this.#stream >= 0 || river) {
       for (let i = 0; i < RIVERS.length; i++) {
+        const known = i === 0 && river;
+        if (!known && this.#stream < 0) break;
         const { apart, valley } = RIVERS[i]!;
         const half = this.half(i);
-        if (!half || cell * PLAIN > apart) continue;
-        const aside = asideOf(i, p, this.#radius);
+        if (!half || (!known && cell * PLAIN > apart)) continue;
+        const aside = known ? known.aside : asideOf(i, p, this.#radius);
         this.aside[i] = aside;
         const bank = Math.abs(aside) - half;
         off = Math.min(off, bank);
@@ -264,6 +289,8 @@ export class Ground {
   }
   /** Half the width of one sort of river here, in metres. */
   half(i: number): number {
+    if (i === 0 && this.#river) return this.#great;
+    if (this.#stream < 0) return 0;
     return (RIVERS[i]!.wide / 2) * this.wet[i < 3 ? 0 : 1] * (i ? this.#thin : 1);
   }
   /**
@@ -346,9 +373,9 @@ export class Ground {
     if (!this.sea && inland <= 0) return WATER;
     for (const k of this.#known) if (this.#deep(k, p) > 0) return k.patch;
     if (!this.sea && inland < this.#beach(p, inland, lake)) return BEACH;
-    if (this.#stream >= 0) {
+    if (this.#stream >= 0 || this.#river) {
       this.#look(p);
-      if (this.#off <= 0) return this.#stream;
+      if (this.#off <= 0) return this.#stream < 0 ? WATER : this.#stream;
     }
     const { patches } = this.setting;
     for (let k = 0; k < patches.length - 1; k++) {
@@ -390,11 +417,11 @@ export class Ground {
       if (deep > 0 && found === -1) found = one.patch;
       out = Math.min(out, -deep);
     }
-    if (this.#stream >= 0) {
+    if (this.#stream >= 0 || this.#river) {
       this.#look(p, cell);
-      if (this.#off <= 0 && found === -1) found = this.#stream;
+      if (this.#off <= 0 && found === -1) found = this.#stream < 0 ? WATER : this.#stream;
       // on a net that is wider than the river it is only told by how far its middle is, or it would blur over all of the land
-      if (cell < RIVERS[0].wide * this.wet[0] * BROAD) {
+      if (cell < 2 * this.half(0) * BROAD) {
         sure[WET] = Math.max(sure[WET]!, -this.#off);
         out = Math.min(out, this.#off);
       }

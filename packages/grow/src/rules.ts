@@ -13,6 +13,20 @@ export interface Nature {
   readonly shores?: Shores;
   readonly late?: Late;
   readonly heights?: Heights;
+  readonly rivers?: Rivers;
+}
+/** Rivers that are known, each as a line with how wide its water is. They come in place of the large ones that are made up. */
+export interface Rivers {
+  /** The year from which on they have run like that. */
+  readonly from?: number;
+  readonly lines: readonly {
+    /** A flat list of longitude and latitude in degrees. */
+    readonly line: ArrayLike<number>;
+    /** In metres. */
+    readonly wide: number;
+    /** Until some year it was not so wide, such as before there was a dam. */
+    readonly before?: { readonly until: number; readonly wide: number };
+  }[];
 }
 /**
  * How high the land really lies, for cells of so many degrees, row by row from the north pole and from 180 degrees west, all in

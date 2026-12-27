@@ -35,9 +35,7 @@ describe('the heights of the land', async () => {
 
   const nature: Nature = wholeEarth(
     { settings: read('settings.json'), kinds: read('kinds.json'), zones: read('zones.json') },
-    coasts,
-    undefined,
-    heights,
+    { coasts, heights },
   );
   const land = new Land(nature);
   const grown = (lon: number, lat: number, across: number, year: number) => {

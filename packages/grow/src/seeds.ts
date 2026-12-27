@@ -11,9 +11,10 @@ import {
 } from './cells.ts';
 import { land, mix, seedOf } from './chance.ts';
 import { Charted, type Near, type Side } from './chart.ts';
-import { Ground, isSea, type Ruled, ruled } from './ground.ts';
-import { Growing } from './growing.ts';
+import { Ground, type Here, isSea, type Ruled, ruled } from './ground.ts';
+import { Growing, NET } from './growing.ts';
 import { Lay } from './lay.ts';
+import { type River, Rivered } from './rivers.ts';
 import type { Kind, Nature, Setting } from './rules.ts';
 import { Shore, Shored } from './shore.ts';
 import { has, type Lived, Sowing, type Sown } from './sown.ts';
@@ -111,12 +112,17 @@ export class Seeds {
   readonly #radius: number;
   readonly #shores: Shored | undefined;
   readonly #lay: Lay | undefined;
+  readonly #rivers: Rivered | undefined;
+  /** What is known about the piece of ground that is being grown. */
+  readonly #here: { -readonly [K in keyof Here]: Here[K] };
   readonly #above: Tile['above'];
 
   constructor(nature: Nature, radius = EARTH) {
     this.#radius = radius;
     const lay = nature.heights && new Lay(nature.heights, radius);
     this.#lay = lay;
+    this.#rivers = nature.rivers && new Rivered(nature.rivers, radius);
+    this.#here = { lay, river: undefined };
     this.#above = (lay?.above ?? []).map(({ name, made }) => ({ name, made }));
     // a lake lies as high as the valleys that its shore runs through, but for some of them
     const level = (ring: readonly number[]): number => {
@@ -188,7 +194,7 @@ export class Seeds {
   #groundOf(setting: Setting): Ground {
     let ground = this.#grounds.get(setting);
     if (!ground) {
-      ground = new Ground(setting, this.#radius, this.#lay);
+      ground = new Ground(setting, this.#radius, this.#here);
       this.#grounds.set(setting, ground);
     }
     return ground;
@@ -262,8 +268,13 @@ export class Seeds {
   get level(): number {
     return this.#lay?.part && this.#shore ? this.#shore.level * this.#lay.part : 0;
   }
-  #goTo(p: Vec, wide: number, year: number): void {
+  /** The rivers that are known to run there. */
+  get river(): River | undefined {
+    return this.#here.river;
+  }
+  #goTo(p: Vec, wide: number, year: number, cell = 0): void {
     this.#lay?.at(year);
+    this.#here.river = this.#rivers?.near(p, wide, cell, year);
     this.#shore = this.#shores && new Shore(this.#shores, p, wide);
     [this.#dry, this.#asked] = [undefined, undefined];
   }
@@ -451,7 +462,7 @@ export class Seeds {
     const middle = middleOf(cell);
     const wide = wideOf(cell.level, this.#radius);
     const reach = wide * 0.9;
-    this.#goTo(middle, reach, (from + to) / 2);
+    this.#goTo(middle, reach, (from + to) / 2, wide / (NET - 1));
     const round = this.#around(middle, reach, from, to);
     const { all } = round;
     const year = (from + to) / 2;

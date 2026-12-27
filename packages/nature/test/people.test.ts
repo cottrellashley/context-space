@@ -100,7 +100,7 @@ describe('how people lived, laid over the land', () => {
     expect(rulesFor(t, all).settings).toHaveLength(3);
   });
   it('makes the settings of one number of the map when asked, with no gap in time', () => {
-    const whole = wholeEarth(t, undefined, p);
+    const whole = wholeEarth(t, { people: p });
     const { on, made } = whole.late!;
     expect(on.length).toBeGreaterThan(400);
     for (const code of on.filter((_, i) => i % 25 === 0)) {
@@ -113,7 +113,7 @@ describe('how people lived, laid over the land', () => {
     }
   });
   it('can be grown with its people', () => {
-    const land = new Land(wholeEarth(t, undefined, p) as Nature);
+    const land = new Land(wholeEarth(t, { people: p }) as Nature);
     const seen = new Set<string>();
     for (let i = 0; i < 30; i++)
       for (let j = 0; j < 30; j++)

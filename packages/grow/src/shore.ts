@@ -26,6 +26,28 @@ const squareAt = (lon: number, lat: number): number =>
   Math.min(TALL - 1, Math.max(0, Math.floor(90 - lat))) * WIDE +
   ((((Math.floor(lon) + 180) % WIDE) + WIDE) % WIDE);
 
+/** The number of each lake. An island in it, or one that runs over into it, has the same, so that both together are land. */
+function numbered(lakes: Shores['lakes'] & object): number[] {
+  const out: number[] = [];
+  lakes.forEach((ring, n) => {
+    const over = lakes.findIndex((other, k) => {
+      if (k >= n) return false;
+      for (let i = 0; i < ring.length; i += 2) if (inside(other, ring[i]!, ring[i + 1]!)) return true;
+      return false;
+    });
+    out.push(over < 0 ? n : out[over]!);
+  });
+  return out;
+}
+function inside(ring: readonly number[], x: number, y: number): boolean {
+  let is = false;
+  for (let i = 0, k = ring.length - 2; i < ring.length; k = i, i += 2) {
+    const [a, b, c, d] = [ring[i]!, ring[i + 1]!, ring[k]!, ring[k + 1]!];
+    if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) is = !is;
+  }
+  return is;
+}
+
 /** All shores of the Earth, ready to be asked. Their lines are cut into pieces, and each square knows those that cross it. */
 export class Shored {
   readonly radius: number;
@@ -56,6 +78,7 @@ export class Shored {
     this.pieces = new Float64Array(most * EACH);
     this.of = new Int32Array(most);
     this.seam = new Uint8Array(most);
+    const numbers = numbered(lakes);
     const squares: number[] = [];
     const whose: number[] = [];
     let n = 0;
@@ -69,7 +92,7 @@ export class Shored {
         const long = way[0] ** 2 + way[1] ** 2 + way[2] ** 2;
         if (long < 1e-20) continue;
         this.pieces.set([...a, ...way, ...cross(a, b), 1 / long], n * EACH);
-        this.of[n] = r < land.length ? 1 : (r - land.length + 1) * 2;
+        this.of[n] = r < land.length ? 1 : (numbers[r - land.length]! + 1) * 2;
         this.seam[n] = Math.abs(x) > 179.9 && Math.abs(Math.abs(x) - Math.abs(u)) < 0.01 ? 1 : 0;
         // a ring that goes over the edge of the map goes on beyond it
         const w = u + Math.round((x - u) / 360) * 360;

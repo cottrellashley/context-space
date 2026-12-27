@@ -1,6 +1,7 @@
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
 import type { heightsOf } from './heights.ts';
 import { laidThrough, type People, regionAt } from './people.ts';
+import type { riversOf } from './rivers.ts';
 import type { Holds, Realm, Setting, Zone } from './types.ts';
 
 /** From here on today's map of the kinds of country holds. Before that a spot goes by how far north it lies. */
@@ -9,6 +10,8 @@ const LAST = 2026;
 /** So many years it took until the country after the ice age was as it is now. */
 const THAW = 1200;
 const PEOPLED = 10_000;
+/** A land with less water than this has none of its own. */
+const DRY = 0.008;
 const OCEANS = ['atlantic', 'indian-ocean', 'pacific-ocean'] as const;
 /** The numbers on the older map are for steps of so many degrees. */
 const STEP = 5;
@@ -32,6 +35,14 @@ function shoresOf({ step, shapes }: Coasts) {
         });
       });
   return { land: of('coast'), lakes: of('lake'), loose: LOOSE };
+}
+
+/** What makes the whole Earth more like the real one. */
+export interface More {
+  readonly coasts?: Coasts;
+  readonly people?: People;
+  readonly heights?: ReturnType<typeof heightsOf>;
+  readonly rivers?: ReturnType<typeof riversOf>;
 }
 
 /** A number on one of the two maps, and what it stands for. */
@@ -132,24 +143,22 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
 /**
  * Every setting of the whole Earth at once, in the form that @hkp/grow grows land from. A setting that is for a kind of
  * country is there once for each part of the world that has other animals and plants in it. With `coasts` the land ends where
- * those lines run, and without them wherever the cells of the map do.
+ * those lines run, and without them wherever the cells of the map do. With `heights` it lies as high as it really does, and with
+ * `rivers` the great ones run where they are.
  *
  * With `people` the last 11,700 years have fields, villages and towns, as they plausibly were in each region. That is about 7,000
  * settings, which is too many to make at once. So `settings` then has only the others, and `late` makes the dozen that the map
  * `country` has under one number when somebody comes near, in about two thousandths of a second.
- *
- * With `heights`, which `heightsOf` makes, the land of the last millions of years lies as high as it really does.
  */
-export function wholeEarth(
-  t: Tables,
-  coasts?: Coasts,
-  people?: People,
-  heights?: ReturnType<typeof heightsOf>,
-) {
+export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More = {}) {
   const { codes, maps } = mapsOf(t.zones, people);
   const kinds: Rules['kinds'] = {};
-  const made = (setting: Setting) => {
-    const rules = rulesFor(t, { setting } as Found);
+  const made = (s: Setting) => {
+    // a river that crosses a desert comes from elsewhere, and is known. No others are made up beside it
+    const dry = (p: Setting['patches'][number]): boolean => p.cover === 'river' && p.share < DRY;
+    const only =
+      rivers && 'zone' in s.where ? s.patches.map((p) => (dry(p) ? { ...p, share: 0 } : p)) : s.patches;
+    const rules = rulesFor(t, { setting: { ...s, patches: only } } as Found);
     Object.assign(kinds, rules.kinds);
     const own = rules.settings[0]!;
     return own.to === LAST ? { ...own, to: Number.POSITIVE_INFINITY } : own;
@@ -216,6 +225,7 @@ export function wholeEarth(
     ],
     ...(coasts && { shores: shoresOf(coasts) }),
     ...(heights && { heights }),
+    ...(rivers && { rivers }),
   };
 }
 function numberAt(row: Row, column: number): number {

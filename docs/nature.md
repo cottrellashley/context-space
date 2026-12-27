@@ -37,7 +37,7 @@ after it. Give all three to `rulesFor`, since a wood turns to field a bit at a t
   and `tools/nature/totals.ts` shares it out by how common each way was.
 - `livings.json` says how it looked.
 
-`wholeEarth(tables, coasts, people, heights)` puts them on the map that the whole Earth is grown from. There are about 7,000 settings with people, too many
+`wholeEarth(tables, { coasts, people, heights, rivers })` puts them on the map that the whole Earth is grown from. There are about 7,000 settings with people, too many
 to make at once, so what it gives has a `late.made(number)`, which makes those of one number of the map when somebody comes near.
 
 Every result is a `guess`. A page has to call it plausible.

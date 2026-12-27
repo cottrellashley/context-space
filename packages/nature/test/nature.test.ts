@@ -87,7 +87,7 @@ describe('what things are made of', () => {
 });
 
 describe('the whole Earth at once', () => {
-  const whole = wholeEarth(t, today);
+  const whole = wholeEarth(t, { coasts: today });
   const land = new Land(whole);
   it('has a setting for every spot of the Earth at every date', () => {
     const years = [-4.4e9, -3e9, -7e8, -3e8, -1e8, -66_049_000, -1e7, -1e5, -15_000, -9000, 1000, 1752, 2026];

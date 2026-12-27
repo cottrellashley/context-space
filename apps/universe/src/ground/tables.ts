@@ -1,20 +1,23 @@
 import type { LonLat, Nature } from '@hkp/grow';
 import {
   type Coasts,
+  type GreatRivers,
   greyOf,
   heightsOf,
   type Kind,
   type Lines,
   type People,
+  riversOf,
   type Scale,
   type Tables,
   wholeEarth,
 } from '@hkp/nature';
 import scale from '@hkp/nature/heights.json?url';
-import heights from '@hkp/nature/heights.png?url';
+import picture from '@hkp/nature/heights.png?url';
 import kinds from '@hkp/nature/kinds.json?url';
 import lines from '@hkp/nature/lines.json?url';
 import livings from '@hkp/nature/livings.json?url';
+import rivers from '@hkp/nature/rivers.json?url';
 import settings from '@hkp/nature/settings.json?url';
 import totals from '@hkp/nature/totals.json?url';
 import ways from '@hkp/nature/ways.json?url';
@@ -151,18 +154,24 @@ export const drawn = (t: Read): Tables => ({
 
 /** How high the land really lies. */
 async function highland(): Promise<ReturnType<typeof heightsOf>> {
-  const [how, picture, some] = await Promise.all([
+  const [how, greys, some] = await Promise.all([
     fromFile<Scale>(scale),
-    fetch(heights).then((r) => r.arrayBuffer()),
+    fetch(picture).then((r) => r.arrayBuffer()),
     fromFile<Lines>(lines),
   ]);
-  return heightsOf(how, (await greyOf(new Uint8Array(picture))).grey, some);
+  return heightsOf(how, (await greyOf(new Uint8Array(greys))).grey, some);
 }
 
 /** The rules that the whole Earth is grown from. */
 export async function rules(): Promise<Nature> {
-  const [t, shores, high] = await Promise.all([read(), fromFile<Coasts>(coasts), highland()]);
-  const nature = wholeEarth(drawn(t), shores, t.people, high);
+  const [t, shores, heights, streams] = await Promise.all([
+    read(),
+    fromFile<Coasts>(coasts),
+    highland(),
+    fromFile<GreatRivers>(rivers),
+  ]);
+  const own = { coasts: shores, people: t.people, heights, rivers: riversOf(streams) };
+  const nature = wholeEarth(drawn(t), own);
   const late = nature.late!;
   // how many houses there were follows from the people in them, so nothing may be left out before those are counted
   return { ...nature, late: { ...late, made: (n) => late.made(n).map((s) => drawnOnly(s, t.looks)) } };

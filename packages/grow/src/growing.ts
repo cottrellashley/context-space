@@ -23,7 +23,7 @@ import { Plan } from './streets.ts';
 import type { Kept, Things, Tile } from './tile.ts';
 
 /** So many points along each side of a tile are looked at for the ground. */
-const NET = 33;
+export const NET = 33;
 /** On a tile that is no wider than this the ground is smooth, in metres. */
 const SMOOTH = 600;
 /** A town without a middle has its streets one way in a square of about this level, which is some 9 km wide. */
@@ -98,6 +98,7 @@ export class Growing {
     const all = this.#all;
     const parts = new Float64Array(all.length);
     const looks = new Uint8Array(LOOKS.length);
+    const step = this.#wide < SMOOTH ? 8 : 1;
     const look = (a: number, b: number): void => {
       const k = b * NET + a;
       const p = this.#point(a / (NET - 1), b / (NET - 1));
@@ -112,10 +113,18 @@ export class Growing {
       bank[k] = place?.ground.bank(p, inland, cell) ?? Number.POSITIVE_INFINITY;
       // a river goes on a little way into the sea, or it would end before it gets there
       const mouth = place?.sea && inland > -3 * cell;
+      const { river } = this.#seeds;
       for (let i = 0; place && i < 4; i++) {
-        const far = mouth && i < 3 ? asideOf(i, p, this.#radius) : place.ground.aside[i]!;
+        let [far, by] = [place.ground.aside[i]!, place.ground.half(i)];
+        if (mouth && i < 3) [far, by] = [asideOf(i, p, this.#radius), RIVERS[i]!.wide / 2];
+        if (mouth && i === 0 && river) {
+          river.look(p);
+          [far, by] = [river.aside, river.half];
+        }
+        // halfway between two known rivers the side changes, and there must be none between those two points of the net
+        if (i === 0 && river && Math.abs(far) - by > cell * step * 1.5) by = 0;
         aside[k * 4 + i] = Math.min(FAR, Math.max(-FAR, far));
-        half[k * 4 + i] = mouth && i < 3 ? RIVERS[i]!.wide / 2 : place.ground.half(i);
+        half[k * 4 + i] = by;
       }
       this.#seeds.parts(this.#around, p, year, parts);
       let [high, blurred] = [0, 0];
@@ -134,7 +143,6 @@ export class Growing {
       at[k * 3 + 1] = y;
       at[k * 3 + 2] = high;
     };
-    const step = this.#wide < SMOOTH ? 8 : 1;
     for (let b = 0; b < NET; b += step) for (let a = 0; a < NET; a += step) look(a, b);
     if (step === 1) return;
     let same = true;

@@ -12,5 +12,6 @@ export {
 } from './find.ts';
 export { greyOf, heightsOf, type Lines, type Scale } from './heights.ts';
 export { type People, peopled, peopledAround, regionAt, type Totals, type Ways } from './people.ts';
+export { type GreatRivers, riversOf } from './rivers.ts';
 export type * from './types.ts';
-export { type Coasts, wholeEarth } from './whole.ts';
+export { type Coasts, type More, wholeEarth } from './whole.ts';
