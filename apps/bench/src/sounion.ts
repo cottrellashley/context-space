@@ -1,6 +1,7 @@
 /** The bench: the temple at Sounion, on a plot of ground. */
 import {
   type Angle,
+  dateOf,
   type Form,
   type Frame,
   type Moment,
@@ -47,7 +48,7 @@ export const sounion = async (tray: Tray, frames: readonly Frame[], angle: Angle
     },
   ]);
   /** The moment that a look is at. Noon by the Sun is earlier in the east. */
-  const momentOf = ({ when, hour }: Look): Moment =>
+  const momentOf = ({ when, hour }: Pick<Look, 'when' | 'hour'>): Moment =>
     moment({ day: moment(when).day, second: (hour - AT[0] / 15) * 3600 });
   return {
     ...{ page, ground, momentOf },
@@ -59,7 +60,9 @@ export const sounion = async (tray: Tray, frames: readonly Frame[], angle: Angle
         AT[2] + 4,
       ] as const;
       const way = { ...(turn !== undefined && { turn }), ...(lift !== undefined && { lift }) };
-      return picture({ at, across, when: momentOf(look), ...way }, size, shown);
+      // years go by, but the Sun always stands as on the longest day
+      const light = momentOf({ hour: look.hour, when: `${dateOf(moment(look.when)).year}-06-21` });
+      return picture({ at, across, when: momentOf(look), light, ...way }, size, shown);
     },
     bytes: stones.bytes + earth.bytes,
   };

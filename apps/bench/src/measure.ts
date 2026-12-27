@@ -38,7 +38,7 @@ export const dayOf = (year: number): MomentText => {
 };
 
 /** What happens in each run, 60 pictures to a second. */
-const RUNS: Readonly<{
+export const RUNS: Readonly<{
   [name: string]: {
     readonly pictures: number;
     readonly pace?: number;
@@ -119,4 +119,36 @@ export const measured = async (
   }
   target.destroy();
   return out;
+};
+
+/**
+ * Draws a run as a sheet of small pictures, four in a row, to see how each of them becomes the next. It starts at the
+ * picture `from` and takes every `by`th one.
+ */
+export const filmed = async (
+  device: GPUDevice,
+  to: GPUTexture,
+  way: Way,
+  look: Look,
+  { run, from = 0, by = 1 }: { readonly run: string; readonly from?: number; readonly by?: number },
+): Promise<void> => {
+  const { pace = 0, at } = RUNS[run]!;
+  const size = [Math.floor(to.width / 4), Math.floor((to.width / 4) * 0.64)] as const;
+  const { RENDER_ATTACHMENT, COPY_SRC } = GPUTextureUsage;
+  const small = device.createTexture({
+    ...{ size: [...size], format: to.format, usage: RENDER_ATTACHMENT | COPY_SRC },
+  });
+  const count = 4 * Math.floor(to.height / size[1]);
+  // time runs for a while beforehand, so that the first picture is one from the middle
+  for (let i = from - 60; i < from + count * by; i++) {
+    way.paint(at(i, look), size, small.createView(), pace, i / 60);
+    const k = (i - from) / by;
+    if (k < 0 || !Number.isInteger(k)) continue;
+    const encoder = device.createCommandEncoder();
+    const origin = [(k % 4) * size[0], Math.floor(k / 4) * size[1]];
+    encoder.copyTextureToTexture({ texture: small }, { texture: to, origin }, [...size]);
+    device.queue.submit([encoder.finish()]);
+  }
+  await device.queue.onSubmittedWorkDone();
+  small.destroy();
 };
