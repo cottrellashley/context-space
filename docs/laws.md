@@ -385,6 +385,7 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 46. **How do the universe and the mind share the screen?** They could be side by side, one above the other, or one large with the other small. It has to work for a phone too (C38).
 47. **Does the cone with the eye stay?** It could be the shape of the border between the two worlds, a sign for it, or go altogether.
 48. **What does the re-imagined website look like?** What a person sees first, and how plates and lessons are found, both need drawing before anything is built.
+49. **How do the universe, the mind and mathematics fit together?** Three options are in [three-worlds.md](three-worlds.md). The choice may change M1, C6, C13 and question 7.
 
 ### About the records
 
@@ -467,3 +468,4 @@ Four conflicts were settled. Time follows what is in view (T6), which answers C3
 | 26 December 2026 | Named the two halves, the universe and the pages (P1 to P4). Added tags and the recipe (U5, U6) and C33 to C35. The details of a recipe are being worked out separately |
 | 26 December 2026 | Corrected the two boundaries. The side separates the world from the website (B1). The border to the mind lies between the whole physical universe and the mind (B6), in one shape (B7), which the owner then chose from two drawings. B3 is dropped |
 | 27 December 2026 | Corrected the mini-map and the mind after a reaction to the models. The mini-map is a pile of slides holding types, each with a disc of kinds that is true to the date (N4, N9 to N12). The universe and the mind can be open together with no limits on either, joined by the concept in view (B8, B10, B11). The shape in B7 went back to being explored. B9 is dropped, O2 is folded in and C29 is settled. Added P5, C37 to C40 and questions 47 and 48 |
+| 27 December 2026 | Added question 49. How the universe, the mind and mathematics fit together is worked out in `three-worlds.md`, with three options |
