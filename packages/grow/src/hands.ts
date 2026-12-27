@@ -50,6 +50,11 @@ export function working(
       if (seeds) more();
       return;
     }
+    const first = seeds.reads(cell, from);
+    if (first) {
+      void first.then(() => grow({ id, cell, from, to, brief, kept }));
+      return;
+    }
     const tile = seeds.grow(cell, from, to, brief, kept);
     if (!tile) {
       send({ id, tile: undefined, own: 0, fresh: [] }, []);

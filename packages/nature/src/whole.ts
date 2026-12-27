@@ -1,4 +1,5 @@
 import { type Ages, landIn } from './ages.ts';
+import type { CoastMap, CoastSquare } from './coasts.ts';
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
 import type { heightsOf } from './heights.ts';
 import { laidThrough, type People, partAt, regionAt } from './people.ts';
@@ -47,6 +48,8 @@ function shoresOf({ step, shapes }: Coasts) {
 /** What makes the whole Earth more like the real one. */
 export interface More {
   readonly coasts?: Coasts;
+  /** The same coasts more closely. A square of them is read when somebody comes near, by its row and column on the map. */
+  readonly fine?: CoastMap & { read(row: number, column: number): Promise<CoastSquare> };
   readonly people?: People;
   readonly heights?: ReturnType<typeof heightsOf>;
   readonly rivers?: ReturnType<typeof riversOf>;
@@ -282,14 +285,15 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
 /**
  * Every setting of the whole Earth at once, in the form that @hkp/grow grows land from. A setting that is for a kind of
  * country is there once for each part of the world that has other animals and plants in it. With `coasts` the land ends where
- * those lines run, and without them wherever the cells of the map do. With `heights` it lies as high as it really does, and with
- * `rivers` the great ones run where they are. With `ages` the old seas come and go, and every spot lies as far north as it did.
+ * those lines run, and from close by where those of `fine` do. Without them it ends wherever the cells of the map do. With
+ * `heights` it lies as high as it really does, and with `rivers` the great ones run where they are. With `ages` the old seas
+ * come and go, and every spot lies as far north as it did.
  *
  * With `people` the last 11,700 years have fields, villages and towns, as they plausibly were in each region. That is about 7,000
  * settings, which is too many to make at once. So `settings` then has only the others, and `late` makes the dozen that the map
  * `country` has under one number when somebody comes near, in about two thousandths of a second.
  */
-export function wholeEarth(t: Tables, { coasts, people, heights, rivers, ages }: More = {}) {
+export function wholeEarth(t: Tables, { coasts, fine, people, heights, rivers, ages }: More = {}) {
   const { codes, maps, beside } = mapsOf(t.zones, people);
   const then = ages && agesOf(ages, t.zones);
   if (then) codes.belts = then.codes;
@@ -371,7 +375,9 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers, ages }:
       },
       ...(then?.charts ?? []),
     ],
-    ...(coasts && { shores: { ...shoresOf(coasts), ...(then && { older: then.older }) } }),
+    ...(coasts && {
+      shores: { ...shoresOf(coasts), ...(fine && { fine }), ...(then && { older: then.older }) },
+    }),
     ...(heights && { heights }),
     ...(rivers && { rivers }),
   };

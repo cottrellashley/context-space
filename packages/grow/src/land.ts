@@ -69,6 +69,9 @@ const HANDFUL = 2;
 /** A thing is chosen when the view is so many metres wide, if it is no further from the middle than this part of it. */
 const [CHOOSE, WITHIN, GROUND] = [600, 0.35, 3];
 
+/** The level of the squares that are about 300 km wide. */
+const NEAR = 5;
+
 /** What is in hand for one square: what holds now, and what will hold in the next few seconds while time goes by. */
 interface Have {
   tile: Tile | undefined;
@@ -192,7 +195,8 @@ export class Land {
 
   /**
    * Whether everything is there that is known about a year. If there is more about older times, it is read when somebody first
-   * goes there, and until then nothing grows. Who needs all of it at once can wait for `ready`.
+   * goes there, and until then nothing grows. So it is with the shores near a place, but a picture of one moment does with
+   * coarser ones. Who needs everything to be there can wait for `ready`.
    */
   #knows(year: number): boolean {
     const { older } = this.#nature;
@@ -204,8 +208,10 @@ export class Land {
     this.#reading ??= older.read().then(done, () => done(this.#nature));
     return false;
   }
-  async ready(year: number): Promise<void> {
+  /** `at` is the spot that somebody is about to look at. What is within about 150 km of it is read as well. */
+  async ready(year: number, at?: LonLat): Promise<void> {
     if (!this.#knows(year)) await this.#reading;
+    if (at) await this.#seeds.reads(cellAt(fromLonLat(at), NEAR), year);
   }
 
   /**
@@ -376,6 +382,7 @@ export class Land {
       const hand = here ? undefined : this.#free();
       if (!here && !hand) break;
       if (hand ? square.sent : !this.#knows(from)) continue;
+      if (!hand && !this.#look.whole && this.#seeds.reads(cell, from)) continue;
       const kept = this.#known?.(toLonLat(middle), wideOf(cell.level, this.#radius), from) ?? [];
       const to = from + span;
       if (hand) {

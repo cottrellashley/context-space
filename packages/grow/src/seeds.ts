@@ -11,6 +11,7 @@ import {
 } from './cells.ts';
 import { land, mix, seedOf } from './chance.ts';
 import { Charted, type Near, type Side, tidy } from './chart.ts';
+import { type FineShore, FineShores } from './fine.ts';
 import { Ground, type Here, isSea, type Ruled, ruled } from './ground.ts';
 import { Growing, NET } from './growing.ts';
 import { Lay } from './lay.ts';
@@ -92,6 +93,8 @@ function byNumber(all: readonly Place[]): Around {
   return { all, spots, rest, maps: [...maps].map(([chart, by]) => ({ chart, by })) };
 }
 
+/** From its middle a square reaches so far at most, against how wide it is. */
+const REACH = 0.9;
 /** The border between two settings is ragged over this part of the way to the middle, and so many pieces fit into that. */
 const [EDGE, RAGS] = [0.12, 6];
 const BORDER = seedOf('border');
@@ -130,6 +133,7 @@ export class Seeds {
   readonly #sown: Sowing;
   readonly #radius: number;
   readonly #shores: Shored | undefined;
+  readonly #fine: FineShores | undefined;
   readonly #older: OlderShores | undefined;
   /** The places round one spot that are known from times for which there are only coarse maps. */
   readonly #known: readonly Stead[];
@@ -156,6 +160,7 @@ export class Seeds {
       return all.sort((a, b) => a - b)[all.length >> 1]!;
     };
     this.#shores = nature.shores && new Shored(nature.shores, radius, lay && level);
+    this.#fine = nature.shores?.fine && new FineShores(nature.shores.fine, radius, lay && level);
     this.#older = nature.shores?.older && new OlderShores(nature.shores.older, radius);
     this.names = Object.keys(nature.kinds);
     this.kinds = Object.values(nature.kinds);
@@ -328,7 +333,7 @@ export class Seeds {
   }
 
   /** The shores near the piece of ground that is being grown. */
-  #shore: Shore | OlderShore | undefined;
+  #shore: Shore | FineShore | OlderShore | undefined;
   #dry: Vec | undefined;
   #inland = Number.POSITIVE_INFINITY;
   /** How far inland a spot is, in metres. It is less than nothing in the sea and in a lake, which `inLake` tells apart. */
@@ -362,7 +367,7 @@ export class Seeds {
     const [now, then] = [this.#shores, this.#older];
     this.#here.held = !!now && !!then && year < then.before;
     if (now && then && this.#here.held) this.#shore = then.near(p, wide, year, this.#standing(year), now);
-    else this.#shore = now && new Shore(now, p, wide);
+    else this.#shore = this.#fine?.near(p, wide) ?? (now && new Shore(now, p, wide));
     [this.#dry, this.#asked] = [undefined, undefined];
     this.#calm.clear();
     [this.#middle, this.#reach] = [p, wide];
@@ -634,6 +639,11 @@ export class Seeds {
     return a < b && a <= to && b >= from ? { seed: lived.seed, from: a, to: b } : undefined;
   }
 
+  /** What has to be read first if a square is to be grown as true as it is known, or nothing if all of that is there. */
+  reads(cell: Cell, year: number): Promise<unknown> | undefined {
+    if (this.#older && year < this.#older.before) return undefined;
+    return this.#fine?.reads(middleOf(cell), wideOf(cell.level, this.#radius) * REACH);
+  }
   /** What is written about one spot at one date: the setting, and the patch of it. */
   rules(at: LonLat, year: number): Ruled | undefined {
     const p = fromLonLat(at);
@@ -654,7 +664,7 @@ export class Seeds {
   grow(cell: Cell, from: number, to: number, brief = 0, kept: readonly Kept[] = []): Tile | undefined {
     const middle = middleOf(cell);
     const wide = wideOf(cell.level, this.#radius);
-    const reach = wide * 0.9;
+    const reach = wide * REACH;
     this.#goTo(middle, reach, (from + to) / 2, wide / (NET - 1));
     const round = this.#around(middle, reach, from, to);
     const { all } = round;

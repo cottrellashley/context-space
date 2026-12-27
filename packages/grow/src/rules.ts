@@ -85,6 +85,8 @@ export interface Shores {
   readonly lakes?: readonly (readonly number[])[];
   /** How far the real shore may have been from its line, in metres. It winds by about so much, and the finer the nearer one is. */
   readonly loose: number;
+  /** The same shores followed much more closely. They come in place of the lines once somebody is near. */
+  readonly fine?: Fine;
   /**
    * Maps of the land in older times, from the youngest to the oldest, for cells of so many degrees, row by row from the north
    * pole and from 180 degrees west. When one goes back, the lines hold until the year of the first one, which is of the same
@@ -99,6 +101,28 @@ export interface Shores {
       readonly land: ArrayLike<number>;
     }[];
   };
+}
+/** Shores that are too long to be read all at once. The map is cut into squares, and one is read when somebody comes near. */
+export interface Fine {
+  /** How many degrees a square is wide, and how many one step of a line is. */
+  readonly cell: number;
+  readonly step: number;
+  readonly loose: number;
+  /** For each square a letter, in rows from the north pole and from 180 degrees west: `~` for sea, `#` for land, `x` for both. */
+  readonly rows: readonly string[];
+  /** The shores in one of those with both. If they do not come, the coarser lines do. */
+  read(row: number, column: number): Promise<FineSquare>;
+}
+export interface FineSquare {
+  /** What there is just inside its south-west corner: 0 for sea, 1 for land, and 2 more for each number of the lake it is in. */
+  readonly corner: number;
+  /**
+   * What each line is the edge of, 1 for land and twice the number of a lake, and then its points, each as steps from the one
+   * before. A line ends on the edge of the square, or where it began.
+   */
+  readonly lines: readonly (readonly [of: number, points: readonly number[]])[];
+  /** For each lake, the first of which is number 1, how large it is, and some points of all of its shore, in degrees. */
+  readonly lakes: readonly (readonly [size: number, shore: readonly number[]])[];
 }
 /**
  * A map of the whole Earth that has a number for each cell of so many degrees, such as one for each kind of country. Each row

@@ -1,6 +1,8 @@
 import type { LonLat, Nature } from '@hkp/grow';
 import {
   type Ages,
+  type CoastMap,
+  type CoastSquare,
   type Coasts,
   type GreatRivers,
   greyOf,
@@ -15,6 +17,7 @@ import {
   wholeEarth,
 } from '@hkp/nature';
 import ages from '@hkp/nature/ages.json?url';
+import coastMap from '@hkp/nature/coasts.json?url';
 import scale from '@hkp/nature/heights.json?url';
 import picture from '@hkp/nature/heights.png?url';
 import kinds from '@hkp/nature/kinds.json?url';
@@ -25,7 +28,7 @@ import settings from '@hkp/nature/settings.json?url';
 import totals from '@hkp/nature/totals.json?url';
 import ways from '@hkp/nature/ways.json?url';
 import zones from '@hkp/nature/zones.json?url';
-// the same coasts as on the globe
+// the same coasts as on the globe from far off
 import coasts from '../../../../packages/assets/src/earth/data/today.json?url';
 import type { models } from './models.ts';
 
@@ -34,16 +37,10 @@ import type { models } from './models.ts';
  * once the page is there. The page and the workers that grow the ground both read them here.
  */
 const HERE: LonLat = [-75.15, 39.95];
-/** The Delaware is known as far as the tables go. Beyond that it runs on roughly, so that it does not end in a field. */
-const [ABOVE, BELOW]: readonly (readonly LonLat[])[] = [
-  [
-    [-74.73, 40.24],
-    [-74.8, 40.13],
-  ],
-  [
-    [-75.55, 39.66],
-    [-75.5, 39.4],
-  ],
+/** The Delaware is known down to its bay. Above that it runs on roughly, so that it does not begin in a field. */
+const ABOVE: readonly LonLat[] = [
+  [-74.73, 40.24],
+  [-74.8, 40.13],
 ];
 
 export type Drawn = keyof typeof models | 'house' | 'person' | Going;
@@ -129,11 +126,7 @@ function plainer(line: readonly LonLat[], off: number): readonly LonLat[] {
 const near = (line: readonly LonLat[]): number =>
   111_320 * Math.min(...line.map((p) => Math.hypot((p[0] - HERE[0]) * 0.77, p[1] - HERE[1])));
 const lengthened = (id: string, along: readonly LonLat[]): readonly LonLat[] =>
-  id === 'delaware-river-1'
-    ? [...ABOVE!, ...along]
-    : id === 'delaware-river-4'
-      ? [...along, ...BELOW!]
-      : along;
+  id === 'delaware-river-1' ? [...ABOVE, ...along] : along;
 
 /** Leaves out what nobody can draw yet. */
 type Holder = { readonly patches: readonly { readonly holds: readonly { readonly kind: string }[] }[] };
@@ -186,18 +179,30 @@ async function highland(): Promise<ReturnType<typeof heightsOf>> {
   return heightsOf(how, (await greyOf(new Uint8Array(greys))).grey, some);
 }
 
+/** Which parts of the Earth have a fine shore, and one square of it. A shore stays as it is, so none is ever asked for twice. */
+export const shoreMap = (): Promise<CoastMap> => fromFile<CoastMap>(coastMap);
+export async function shoreIn(row: number, column: number): Promise<CoastSquare> {
+  const made = coastMap.split('/').at(-1);
+  const url = `${import.meta.env.BASE_URL}coasts/${row}-${column}.json?${made}`;
+  return (await fetch(url, { cache: 'force-cache' })).json();
+}
+
 /** Where the land lay before the ice ages. It is large, and only read when somebody goes so far back. */
 export const older = (): Promise<Ages> => fromFile<Ages>(ages);
 
 /** The rules that the whole Earth is grown from. */
 export async function rules(): Promise<Nature> {
-  const [t, shores, heights, streams] = await Promise.all([
+  const [t, shores, map, heights, streams] = await Promise.all([
     read(),
     fromFile<Coasts>(coasts),
+    shoreMap(),
     highland(),
     fromFile<GreatRivers>(rivers),
   ]);
-  const own = { coasts: shores, people: t.people, heights, rivers: riversOf(streams) };
+  const own = {
+    ...{ coasts: shores, fine: { ...map, read: shoreIn } },
+    ...{ people: t.people, heights, rivers: riversOf(streams) },
+  };
   const all = (more?: Ages): Nature => {
     const nature = wholeEarth(drawn(t), { ...own, ...(more && { ages: more }) });
     const late = nature.late!;
