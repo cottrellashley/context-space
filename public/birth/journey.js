@@ -52,8 +52,8 @@ const SAY = [
   [3.9, 'The gas has gone. Young planets, dust and rubble are left, and the Sun shines through.'],
 ].map(([m, ...t]) => [(m * 1e6 - SPAN[0]) / (SPAN[1] - SPAN[0]) * A, ...t]);
 SAY[0][0] = 0; SAY.push([A + 0.004, 'For tens of millions of years small worlds run into one another and grow, until a few are left.'],
-  [C - 0.012, 'Two young worlds are falling towards each other. One is almost the Earth. The other is about as heavy as Mars.', 'When this happened is disputed. It may have been up to a hundred million years later.'],
-  [atHour(TOUCH), 'They touch at nine kilometres a second.', 'How it happened is disputed. This is the blow that has been worked out most often.'],
+  [C - 0.012, 'Two young worlds are falling towards each other. One is almost the Earth. The other is about as heavy as Mars.', 'When this happened is disputed. It may have been more than a hundred million years later.'],
+  [atHour(TOUCH), 'They meet at nine kilometres a second, and the rock between them melts.', 'How it happened is disputed. This is the blow that has been worked out most often.'],
   [atHour(TOUCH + 0.7), 'The smaller world is torn open. Its rock flies on past the Earth as a glowing arm.'],
   [atHour(TOUCH + 2.6), 'Much of the arm falls back. The blow has set the Earth spinning fast.'],
   [atHour(TOUCH + 6), 'The Earth is molten all the way round. The Moon will come from what is left in orbit.', 'How soon it did so is disputed. It may have taken hours, or many years.']);
@@ -64,7 +64,7 @@ function words() {
   const h = B.hour - TOUCH, date = B.at < C ? `${plain(agoAt(B.at) / 1e6)} million years ago` : Math.abs(h) < 0.04 ? 'The two worlds touch' : `${hm(h)} ${h < 0 ? 'before' : 'after'} they touch`.replace(/^./, (x) => x.toUpperCase());
   const s = SAY.findLast(([a]) => B.at >= a - 1e-6) ?? SAY[0]; if (date + s[1] !== said) { said = date + s[1]; $('date').textContent = date; $('what').textContent = s[1]; $('or').textContent = s[2] ?? ''; }
   $('dot').style.left = B.at * 100 + '%'; $('scale').textContent = across(B.scale);
-  B.quiet = ['say', 'scale'].map((i) => { const r = $(i).getBoundingClientRect(); return [(r.left + r.right) / 2 / innerWidth, (r.top + r.bottom) / 2 / innerHeight, r.width / 2 / innerWidth, r.height / 2 / innerHeight]; });
+  B.quiet = ['say', 'scale'].map((i) => { const r = $(i).getBoundingClientRect(); return [(r.left + r.right) / 2 / innerWidth, (r.top + r.bottom) / 2 / innerHeight, (r.width / 2 + 10) / innerWidth, (r.height / 2 + 6) / innerHeight]; });
 }
 B.go = (o) => { Object.assign(B, o); Object.assign(want, { at: B.at, az: B.az, el: B.el, dist: B.dist }); };
 B.step = async (n = 20, dt = 1 / 60) => { B.run = false; const a = performance.now(); for (let i = 0; i < n; i++) { paint(dt); if (i % 3 === 2) await chip.queue.onSubmittedWorkDone(); } await chip.queue.onSubmittedWorkDone(); shown(); words(); return (performance.now() - a) / n; };
