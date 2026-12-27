@@ -1,426 +1,575 @@
 import { clamp, mix } from '@hkp/engine';
 import tokens from '@hkp/look/tokens.json';
-import {
-  aboutX,
-  depthFor,
-  Engraver,
-  type Flow,
-  flowOf,
-  type Lay,
-  laid,
-  type Spring,
-  type Surface,
-} from '@hkp/solid';
-import { GROUPS, type GroupId, KINDS, type Kind } from './kinds.ts';
+import { depthFor, Engraver, type Flow, flowOf, type Lay, laid, type Spring, stretch } from '@hkp/solid';
+import { drawSheets, type Frame, frameOf, type Inks, ideaBox } from './chart.ts';
+import { FIGURES, tipOf } from './figures.ts';
 import { LOOKS } from './looks.ts';
+import { surfaceOf } from './surface.ts';
+import { ageOf, agoAt, deepOf, type Point, SHEETS, TYPES, type Type } from './types.ts';
 
-export { GROUPS, KINDS, type Kind } from './kinds.ts';
 export { LOOKS } from './looks.ts';
+export { surfaceOf } from './surface.ts';
+export { agoAt, deepOf, SHEETS, TYPES, type Type } from './types.ts';
 
+/** Something that can be gone to, as the map needs it. */
+export interface Kind {
+  readonly id: string;
+  readonly name: string;
+  /** A few words under the name, such as its dates. */
+  readonly gloss?: string;
+}
 /** What the universe tells the map on each frame. The map keeps no state of the world for itself. */
 export interface MapState {
-  /** What the reader is centred on. */
-  readonly selected: string;
-  /** What they are on the way to, if anything. */
-  readonly going?: string | undefined;
-  /** Years before today. Less than nothing is the future. */
+  /** What the reader is with, in either world: everything that is held or picked. */
+  readonly at: readonly string[];
+  /** Years before today. */
   readonly ago: number;
-  /** The age of what is selected, when it is told by its own clock and not by the date. */
-  readonly age?: number | undefined;
+  /** The date in words. */
+  readonly say: string;
   readonly dark: boolean;
   /** Seconds since the last time. */
   readonly dt: number;
 }
 export interface MapAsks {
+  /** Everything of a type that exists at a date, the most worth choosing first. */
+  kinds(type: Type, ago: number): readonly Kind[];
+  /** The nearest date at which there is any, for a type that has none now. */
+  nearest(type: Type, ago: number): number | undefined;
   /** The reader wants to go there. */
   pick(id: string): void;
-  /** Leaves out what the universe cannot go to. */
-  has?(id: string): boolean;
+  /** The reader wants another date. While they drag it is at once, and otherwise time may run there. */
+  date(ago: number, atOnce: boolean): void;
+}
+/** Where the map is on the page, large and small: left, top, width, height. */
+export interface Room {
+  readonly large: readonly [number, number, number, number];
+  /** Left, foot and height. Its width follows from the large one. */
+  readonly small: readonly [left: number, foot: number, height: number];
 }
 
-type Colour = readonly [number, number, number];
-const hex = (s: string): Colour =>
-  [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16) / 255) as unknown as Colour;
-/** The colours of the two surfaces, for anything else that is drawn in this way. */
-export function surfaceOf(dark: boolean): Surface {
-  const t = tokens[dark ? 'board' : 'paper'];
-  const c = (k: keyof typeof t): Colour => hex(t[k]);
-  return {
-    dark,
-    washes: {
-      paper: c('paper'),
-      matter: c('th-matter'),
-      sea: c('th-sea'),
-      // a star gives light, so on the blackboard its yellow is brighter than a wash would be
-      warm: dark ? hex('#d6a546') : c('th-warm'),
-      life: c('th-life'),
-      mind: c('th-mind'),
-      maths: c('th-maths'),
-      ochre: c('th-ochre'),
-      hot: hex(dark ? '#d9713a' : '#e07b3a'),
-      ice: hex(dark ? '#dfe7e6' : '#ffffff'),
-      ink: c('ink'),
-    },
-    lines: { ink: c('ink'), mind: c('sx-mind-line'), maths: c('sx-math-line'), ochre: c('th-ochre-line') },
-    phases: dark
-      ? [hex('#86a9c4'), hex('#a9c592'), hex('#b9a5dc'), hex('#7cc4c0')]
-      : [hex('#4f7ea6'), hex('#5f8340'), hex('#7b62ab'), hex('#2b7f7c')],
-  };
-}
-
-type Point = readonly [number, number];
-/** Where each type stands, from the whole to the small. In a low, wide map they stand in a row. */
-const TALL: Readonly<Record<GroupId, Point>> = {
-  universe: [0.17, 0.27],
-  galaxy: [0.5, 0.2],
-  stars: [0.84, 0.3],
-  'solar-system': [0.29, 0.74],
-  planets: [0.7, 0.78],
+const button = (cls: string, text = ''): HTMLButtonElement => {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = cls;
+  b.textContent = text;
+  return b;
 };
-const WIDE: Readonly<Record<GroupId, Point>> = {
-  universe: [0.1, 0.36],
-  galaxy: [0.3, 0.56],
-  stars: [0.5, 0.36],
-  'solar-system': [0.7, 0.56],
-  planets: [0.9, 0.36],
+const write = (e: HTMLElement, t: string): void => {
+  if (e.textContent !== t) e.textContent = t;
 };
-/** Where the kinds of one type stand when the map is open at it. */
-const SPREAD: Readonly<Record<'tall' | 'wide', readonly (readonly Point[])[]>> = {
-  tall: [
-    [],
-    [[0.5, 0.5]],
-    [
-      [0.3, 0.45],
-      [0.7, 0.55],
-    ],
-    [
-      [0.2, 0.35],
-      [0.52, 0.7],
-      [0.8, 0.35],
-    ],
-    [
-      [0.2, 0.28],
-      [0.68, 0.27],
-      [0.31, 0.74],
-      [0.8, 0.74],
-    ],
-    [
-      [0.16, 0.27],
-      [0.5, 0.22],
-      [0.83, 0.3],
-      [0.31, 0.74],
-      [0.69, 0.75],
-    ],
-    [
-      [0.16, 0.27],
-      [0.5, 0.22],
-      [0.84, 0.27],
-      [0.17, 0.74],
-      [0.5, 0.77],
-      [0.81, 0.73],
-    ],
-  ],
-  wide: [
-    [],
-    [[0.5, 0.45]],
-    [
-      [0.3, 0.45],
-      [0.7, 0.45],
-    ],
-    [
-      [0.18, 0.42],
-      [0.5, 0.42],
-      [0.82, 0.42],
-    ],
-    [
-      [0.13, 0.36],
-      [0.38, 0.55],
-      [0.62, 0.36],
-      [0.87, 0.55],
-    ],
-    [
-      [0.1, 0.36],
-      [0.3, 0.56],
-      [0.5, 0.36],
-      [0.7, 0.56],
-      [0.9, 0.36],
-    ],
-    [
-      [0.09, 0.36],
-      [0.25, 0.57],
-      [0.41, 0.36],
-      [0.58, 0.57],
-      [0.74, 0.36],
-      [0.9, 0.57],
-    ],
-  ],
+const put = (e: HTMLElement, x: number, y: number): void => {
+  e.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
 };
+const soft = (t: number): number => t * t * (3 - 2 * t);
 
 interface Spot {
-  readonly kind: Kind;
+  readonly type: Type;
   readonly button: HTMLButtonElement;
   readonly label: HTMLSpanElement;
-  readonly lead: boolean;
-  /** Where it stands when the map is open at its type. */
-  spread: Point;
-  /** Its place in the space, and where that is on the map now. */
-  home: Point;
   x: number;
   y: number;
   px: number;
+  /** How much of it there is at this date. */
   ink: number;
-  /** How far it has gone from its place in the space to its place among its kind, from 0 to 1. */
-  apart: number;
-  /** How much larger it is for being the one that is selected, from 0 to 1. */
-  held: number;
 }
+/** How many kinds a disc holds at once. */
+const MOST = 8;
 
 export class MiniMap {
   readonly #root: HTMLElement;
   readonly #asks: MapAsks;
-  readonly #engraver: Engraver | undefined;
+  readonly #sheets = document.createElement('canvas');
   readonly #canvas = document.createElement('canvas');
-  readonly #way = document.createElement('nav');
-  readonly #all = document.createElement('button');
-  readonly #type = document.createElement('button');
-  readonly #spots: Spot[];
+  readonly #disc = document.createElement('div');
+  readonly #note = document.createElement('p');
+  readonly #turn = button('minimap-more');
+  readonly #open = button('minimap-open');
+  readonly #shut = button('minimap-shut', 'Close the map');
+  readonly #age = document.createElement('em');
+  readonly #date = document.createElement('b');
+  readonly #way = document.createElement('span');
+  readonly #tabs: readonly HTMLButtonElement[];
+  readonly #spots: readonly Spot[];
+  readonly #kinds: { readonly button: HTMLButtonElement; readonly name: HTMLSpanElement; readonly gloss: HTMLElement; id: string }[];
+  readonly #engraver: Engraver | undefined;
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
-  #w = 0;
-  #h = 0;
-  #box: Lay['box'] = [0, 0, 1, 1];
+  #room: Room = { large: [0, 0, 1, 1], small: [0, 0, 1] };
+  #frame: Frame = frameOf(900, 600);
   #flow: Flow | undefined;
-  #at: Readonly<Record<GroupId, Point>> = TALL;
-  /** The type that the map is open at, or none when it shows every type. */
-  #open: GroupId | undefined;
-  #was: GroupId = 'universe';
-  #deep = 0;
-  #focus: Point = [0, 0];
+  #laid = '';
+  #inks: Inks | undefined;
   #dark: boolean | undefined;
   #sec = 20;
-  #chosen = '';
+  /** 1 is large, 0 is small. */
+  #grown = 1;
+  #large = true;
+  /** The type whose disc is open, how far, and which of its kinds are on it. */
+  #held: Type | undefined;
+  #want: Type | undefined;
+  #since = 0;
+  #out = 0;
+  #from = 0;
+  #centre: Point = [0, 0];
+  #pinned = false;
+  #pointer: Point | undefined;
+  #ago = 0;
+  #high = 1;
+  #drawn = '';
+  #at: readonly string[] = [];
+  onchange: (() => void) | undefined;
 
   constructor(root: HTMLElement, asks: MapAsks) {
     this.#root = root;
     this.#asks = asks;
     root.classList.add('minimap');
+    this.#sheets.setAttribute('aria-hidden', 'true');
     this.#canvas.setAttribute('aria-hidden', 'true');
-    this.#way.className = 'minimap-way';
-    this.#way.setAttribute('aria-label', 'What the map shows');
-    for (const b of [this.#all, this.#type]) {
-      b.type = 'button';
-      this.#way.append(b);
-    }
-    this.#all.textContent = 'All types';
-    this.#all.addEventListener('click', () => this.#look(undefined));
-    this.#type.addEventListener('click', () => this.#look(this.#was));
-    root.append(this.#canvas, this.#way);
     this.#engraver = Engraver.on(this.#canvas, surfaceOf(false));
-    if (this.#engraver) this.#engraver.onrestored = () => this.#lay();
-    this.#spots = KINDS.filter((k) => asks.has?.(k.id) ?? true).map((kind) => {
-      const button = document.createElement('button');
+    if (this.#engraver) this.#engraver.onrestored = () => this.#layField();
+    const head = document.createElement('div');
+    head.className = 'minimap-head';
+    head.append(this.#age, this.#date);
+    this.#way.className = 'minimap-time';
+    this.#way.innerHTML = 'Time <i>how long ago</i>';
+    this.#tabs = SHEETS.map((s) => {
+      const b = button('minimap-tab');
+      const [n, w] = [document.createElement('span'), document.createElement('span')];
+      n.textContent = s.name === SHEETS[0]!.name ? 'now' : s.name;
+      w.textContent = s.when;
+      b.append(n, w);
+      b.addEventListener('click', () => this.#asks.date(s.ago, false));
+      return b;
+    });
+    this.#spots = TYPES.map((type) => {
+      const b = button('minimap-type');
       const label = document.createElement('span');
-      button.type = 'button';
-      button.className = 'minimap-kind';
-      button.append(label);
-      button.addEventListener('click', () => this.#touch(kind));
-      root.append(button);
-      return {
-        kind,
-        button,
-        label,
-        lead: false,
-        spread: [0, 0],
-        home: [0, 0],
-        x: 0,
-        y: 0,
-        px: 0,
-        ink: 0,
-        apart: 0,
-        held: 0,
-      };
-    });
-    // the one that stands for its type is the first that can be gone to, if the usual one cannot
-    this.#spots = this.#spots.map((s) => {
-      const own = this.#in(s.kind.group);
-      const lead = own.find((o) => o.kind.id === GROUPS.find((g) => g.id === s.kind.group)!.lead) ?? own[0];
-      return { ...s, lead: lead?.kind.id === s.kind.id };
-    });
-    new ResizeObserver(() => this.#lay()).observe(root);
-    this.#lay();
-  }
-
-  #in(group: GroupId): readonly Spot[] {
-    return this.#spots.filter((s) => s.kind.group === group);
-  }
-  /** Opens at a type, or at all of them. This is only looking: the reader goes nowhere. */
-  #look(group: GroupId | undefined): void {
-    this.#open = group && this.#in(group).length > 1 ? group : undefined;
-  }
-  #touch(kind: Kind): void {
-    // from outside, a type that has several kinds is opened first
-    if (this.#open !== kind.group && this.#in(kind.group).length > 1) this.#look(kind.group);
-    else this.#asks.pick(kind.id);
-  }
-
-  #lay(): void {
-    const [w, h] = [this.#root.clientWidth, this.#root.clientHeight];
-    if (w < 20 || h < 20) return;
-    [this.#w, this.#h] = [w, h];
-    this.#box = [-w * 0.16, -h * 0.2, w * 1.32, h * 1.4];
-    const wide = this.#wide;
-    this.#root.toggleAttribute('data-wide', wide);
-    this.#at = wide ? WIDE : TALL;
-    const top = this.#top;
-    const place = ([x, y]: Point): Point => [x * w, top + y * (h - top)];
-    for (const g of GROUPS) {
-      const own = this.#in(g.id);
-      const c = place(this.#at[g.id]);
-      own.forEach((s, i) => {
-        const [u, v] = SPREAD[wide ? 'wide' : 'tall'][Math.min(6, own.length)]![i] ?? [0.5, 0.5];
-        s.spread = place([u, v]);
-        // they are close together until the map opens there
-        s.home = [c[0] + (u - 0.5) * w * 0.24, c[1] + (v - 0.5) * (h - top) * 0.26];
+      label.textContent = type.name;
+      b.append(label);
+      b.addEventListener('click', () => {
+        this.#pinned = true;
+        this.#show(this.#held === type && this.#out > 0.6 ? undefined : type);
       });
+      b.addEventListener('focus', () => {
+        if (b.matches(':focus-visible')) this.#show(type);
+      });
+      b.addEventListener('pointerenter', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        [this.#want, this.#since] = [type, this.#sec];
+      });
+      b.addEventListener('pointerleave', () => {
+        this.#want = undefined;
+      });
+      return { type, button: b, label, x: 0, y: 0, px: 0, ink: 0 };
+    });
+    this.#disc.className = 'minimap-disc';
+    this.#kinds = Array.from({ length: MOST }, () => {
+      const b = button('minimap-kind');
+      const [name, gloss] = [document.createElement('span'), document.createElement('i')];
+      b.append(name, gloss);
+      this.#disc.append(b);
+      const k = { button: b, name, gloss, id: '' };
+      b.addEventListener('click', () => {
+        this.#asks.pick(k.id);
+        this.large = false;
+      });
+      return k;
+    });
+    this.#turn.addEventListener('click', () => {
+      if (this.#turn.dataset.to) this.#asks.date(Number(this.#turn.dataset.to), false);
+      else this.#from += MOST;
+    });
+    this.#disc.append(this.#note, this.#turn);
+    this.#open.setAttribute('aria-label', 'Open the map');
+    this.#open.addEventListener('click', () => {
+      this.large = true;
+    });
+    this.#shut.addEventListener('click', () => {
+      this.large = false;
+    });
+    root.append(this.#sheets, this.#canvas, this.#way, ...[...this.#tabs].reverse(), head);
+    root.append(...this.#spots.map((s) => s.button), this.#disc, this.#shut, this.#open);
+    root.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') this.#pointer = this.#inside(e);
+    });
+    root.addEventListener('pointerleave', () => {
+      this.#pointer = undefined;
+      if (!this.#pinned) this.#show(undefined);
+    });
+    root.addEventListener('pointerdown', (e) => {
+      if (!(e.target as Element).closest('button')) this.#show(undefined);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      e.stopPropagation();
+      if (this.#held) this.#show(undefined);
+      else this.large = false;
+    });
+    // turning the wheel goes down through the sheets
+    root.addEventListener(
+      'wheel',
+      (e) => {
+        if (!this.#large) return;
+        e.preventDefault();
+        const by = e.deltaMode ? e.deltaY * 18 : e.deltaY;
+        this.#asks.date(agoAt(deepOf(this.#ago) + clamp(by, -120, 120) * 0.0022), true);
+      },
+      { passive: false },
+    );
+    document.fonts?.addEventListener('loadingdone', () => {
+      this.#drawn = '';
+    });
+    for (const f of ['TS Display', 'TS Small', 'TS Caps']) void document.fonts?.load(`16px "${f}"`);
+    void document.fonts?.load('italic 16px "TS Small"');
+  }
+
+  get large(): boolean {
+    return this.#large;
+  }
+  set large(on: boolean) {
+    if (on === this.#large) return;
+    this.#large = on;
+    if (!on) this.#show(undefined);
+    this.onchange?.();
+  }
+  set room(room: Room) {
+    this.#room = room;
+    const key = room.large.slice(2).map(Math.round).join();
+    if (key === this.#laid || room.large[2] < 200 || room.large[3] < 200) return;
+    this.#laid = key;
+    this.#frame = frameOf(room.large[2], room.large[3]);
+    this.#layField();
+  }
+
+  #inside(e: PointerEvent): Point {
+    const b = this.#root.getBoundingClientRect();
+    const k = this.#frame.w / b.width;
+    return [(e.clientX - b.left) * k, (e.clientY - b.top) * k];
+  }
+  #show(type: Type | undefined): void {
+    if (type) {
+      if (type !== this.#held) [this.#from, this.#out] = [0, 0];
+      this.#held = type;
+    } else this.#pinned = false;
+    this.#shown = type;
+  }
+  #shown: Type | undefined;
+
+  /** Where a type stands on the front sheet. */
+  #home(t: Type): Point {
+    const { x, y, sw, sh, head, tall } = this.#frame;
+    const [u, v] = tall ? t.tall : t.wide;
+    if (t.id === 'ideas') {
+      const [bx, by, bw, bh] = ideaBox(this.#frame);
+      return [bx + bw / 2, by + bh * 0.5];
     }
-    if (this.#flow) this.#engraver?.forget(this.#flow.key);
-    const homes = GROUPS.map((g) => place(this.#at[g.id]));
-    const links = homes.slice(1).map((b, i) => [...homes[i]!, ...b] as const);
-    const springs: Spring[] = GROUPS.map((g, i) => ({
-      at: homes[i]!,
-      r: h * 0.1,
-      phase: g.id === 'planets' ? 1 : 0,
-      pull: g.id === 'stars' ? 0.7 : 0.3,
-      turn: g.id === 'galaxy' || g.id === 'solar-system' ? 1.1 : 0,
+    return [x + u * sw, y + sh - v * (sh - head)];
+  }
+  get #unit(): number {
+    const { sw, sh, tall } = this.#frame;
+    return tall ? Math.min(sw * 0.2, sh * 0.13) : Math.min(sw * 0.1, sh * 0.17);
+  }
+  get #box(): Lay['box'] {
+    const { x, y, sw, sh, head } = this.#frame;
+    return [x, y + head, sw, sh - head];
+  }
+  #layField(): void {
+    const box = this.#box;
+    const homes = new Map(TYPES.map((t) => [t.id, this.#home(t)]));
+    const springs: Spring[] = TYPES.map((t) => ({
+      at: homes.get(t.id)!,
+      r: this.#unit * 0.5,
+      phase: t.phase,
+      pull: t.pull ?? 0.15,
+      turn: t.turn ?? 0,
     }));
-    this.#flow = flowOf({ key: `${w}x${h}`, box: this.#box, links, springs, near: 7, far: 13 });
-    this.#focus = [w / 2, top + (h - top) / 2];
+    const links = TYPES.flatMap((t) => t.out.map((o) => [...homes.get(o)!, ...homes.get(t.id)!] as const));
+    if (this.#flow) this.#engraver?.forget(this.#flow.key);
+    const near = this.#frame.tall ? 7 : 8;
+    this.#flow = flowOf({ key: this.#laid, box, links, springs, near, far: near * 1.9 });
+    this.#drawn = '';
   }
-  /** A low, wide map has room for one row only, and for shorter names. */
-  get #wide(): boolean {
-    return this.#w > this.#h * 2.1;
-  }
-  get #top(): number {
-    return this.#h > 170 ? 30 : 22;
+  /** How wide a disc is, from its middle to its edge. */
+  get #reach(): number {
+    const [, , w, h] = this.#box;
+    return this.#frame.tall ? Math.min(w * 0.49, h * 0.4) : Math.min(h * 0.44, 212);
   }
 
   show(state: MapState): void {
     const { dt, dark, ago } = state;
-    if (!this.#w || !this.#root.getClientRects().length) return;
+    if (!this.#flow) return;
     this.#sec += this.#still.matches ? 0 : dt;
+    this.#ago = ago;
+    this.#at = state.at;
     if (this.#dark !== dark) {
       this.#dark = dark;
+      this.#drawn = '';
+      const t = tokens[dark ? 'board' : 'paper'];
+      this.#inks = {
+        ...{ ink: t.ink, muted: t['ink-2'], rule: t['rule-2'], paper: t.paper, mind: t['sx-mind-line'] },
+        under: `color-mix(in srgb, ${t.ink} 5%, ${t.paper})`,
+        mindWash: `color-mix(in srgb, ${t['th-mind']} ${dark ? 22 : 26}%, ${t.paper})`,
+      };
       if (this.#engraver) this.#engraver.surface = surfaceOf(dark);
     }
-    const chosen = state.going ?? state.selected;
-    if (chosen !== this.#chosen) {
-      this.#chosen = chosen;
-      const kind = this.#spots.find((s) => s.kind.id === chosen)?.kind;
-      if (kind) {
-        this.#was = kind.group;
-        this.#look(kind.group);
+    const k = (rate: number): number => (this.#still.matches ? 1 : 1 - Math.exp(-dt * rate));
+    this.#grown += ((this.#large ? 1 : 0) - this.#grown) * k(9);
+    if (Math.abs(this.#grown - (this.#large ? 1 : 0)) < 0.002) this.#grown = this.#large ? 1 : 0;
+    // a pointer that only goes by opens nothing, and one on an open disc keeps it
+    if (this.#want && this.#large && this.#sec - this.#since > 0.13 && !this.#over()) this.#show(this.#want);
+    else if (this.#shown && !this.#pinned && this.#pointer && !this.#over() && this.#want !== this.#shown)
+      this.#show(undefined);
+    this.#out += ((this.#shown ? 1 : 0) - this.#out) * k(this.#shown ? 7 : 11);
+    if (!this.#shown && this.#out < 0.01) [this.#held, this.#out] = [undefined, 0];
+    this.#place();
+    const lay = this.#move(k(6));
+    this.#write(state);
+    this.#draw(lay);
+  }
+  #over(): boolean {
+    const p = this.#pointer;
+    if (!p || !this.#held || !this.#shown) return false;
+    return Math.hypot(p[0] - this.#centre[0], p[1] - this.#centre[1]) < this.#reach + 14;
+  }
+  /** The whole map is one page that is made smaller, so everything on it stays where it was. */
+  #scale = 1;
+  #place(): void {
+    const { large, small } = this.#room;
+    const g = soft(this.#grown);
+    const s = small[2] / large[3];
+    this.#scale = Math.exp(mix(Math.log(s), 0, g));
+    const [x, y] = [mix(small[0], large[0], g), mix(small[1] - small[2], large[1], g)];
+    const r = this.#root;
+    r.style.width = `${large[2]}px`;
+    r.style.height = `${large[3]}px`;
+    r.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${this.#scale.toFixed(4)})`;
+    r.dataset.size = this.#grown > 0.97 ? 'large' : 'small';
+    this.#open.style.display = this.#large ? 'none' : '';
+  }
+
+  #move(k: number): Lay {
+    const box = this.#box;
+    const held = this.#held;
+    const o = this.#out;
+    let lay: Lay = { box, focus: [0, 0], centre: [0, 0], depth: 0 };
+    const R = this.#reach;
+    if (held) {
+      const focus = this.#home(held);
+      // the disc is moved in from the edge of the sheet, and the space goes with it
+      const fit = (v: number, a: number, long: number): number =>
+        long < 2 * R + 8 ? a + long / 2 : clamp(v, a + R + 4, a + long - R - 4);
+      const goal: Point = [fit(focus[0], box[0], box[2]), fit(focus[1], box[1], box[3])];
+      this.#centre = [mix(focus[0], goal[0], o), mix(focus[1], goal[1], o)];
+      const rest = { box, focus, centre: this.#centre };
+      lay = { ...rest, depth: depthFor(rest, 1) * (1 - o) + depthFor(rest, 3.6) * o };
+      if (o < 0.02) lay = { ...lay, depth: 0, centre: focus };
+    }
+    let high = 0.2;
+    for (const s of this.#spots) {
+      const there = this.#ago <= s.type.from;
+      s.ink += ((there ? 1 : 0) - s.ink) * k;
+      if (s.ink < 0.01 && !there) s.ink = 0;
+      if (there) high = Math.max(high, (this.#frame.tall ? s.type.tall : s.type.wide)[1] + 0.12);
+      const home = this.#home(s.type);
+      let [x, y] = held ? laid(lay, ...home) : home;
+      const grow = held ? Math.min(1, stretch(lay, ...home)) : 1;
+      let px = this.#unit * s.type.size * soft(s.ink) * mix(1, clamp(grow, 0.45, 1), o);
+      if (s.type === held) px = mix(px, R * 0.52 * Math.min(1.1, s.type.size) * soft(s.ink), o);
+      else if (held) {
+        // nothing else stands on the disc
+        const [dx, dy] = [x - this.#centre[0], y - this.#centre[1]];
+        const d = Math.hypot(dx, dy) || 1;
+        const clear = (R + px * 0.45) * o;
+        if (d < clear) [x, y] = [this.#centre[0] + (dx / d) * clear, this.#centre[1] + (dy / d) * clear];
+        x = clamp(x, box[0] + px * 0.4, box[0] + box[2] - px * 0.4);
+        y = clamp(y, box[1] + px * 0.4, box[1] + box[3] - px * 0.4);
+      }
+      [s.x, s.y, s.px] = [x, y, px];
+    }
+    this.#high += (Math.min(1, high) - this.#high) * k;
+    return lay;
+  }
+
+  #write({ say }: MapState): void {
+    const f = this.#frame;
+    const { x, y, sw, back, tall } = f;
+    const deep = deepOf(this.#ago);
+    write(this.#age, ageOf(this.#ago));
+    write(this.#date, this.#ago < 0.5 ? 'Today' : say);
+    const head = this.#date.parentElement!;
+    put(head, x, y);
+    head.style.width = `${sw}px`;
+    head.style.height = `${f.head}px`;
+    this.#tabs.forEach((b, i) => {
+      const d = i - deep;
+      const there = d > 0.35 && back[2] > 9;
+      b.style.visibility = there ? 'visible' : 'hidden';
+      if (!there) return;
+      b.style.opacity = String(clamp((d - 0.35) * 2));
+      b.style.width = `${sw - back[0] * d + back[1] * d}px`;
+      b.style.height = `${back[2]}px`;
+      put(b, x + back[0] * d, y - back[2] * d);
+    });
+    // now is the front of the stack, so it needs a way back when the reader is further down
+    const now = this.#tabs[0]!;
+    if (deep > 0.35) {
+      now.style.visibility = 'visible';
+      now.style.opacity = '1';
+      now.style.width = tall ? '110px' : '130px';
+      now.style.height = '24px';
+      put(now, f.w - (tall ? 110 : 130) - 4, y + f.sh + (tall ? 20 : 26));
+    }
+    const left = SHEETS.length - 1 - deep;
+    this.#way.style.visibility = left > 4 && !tall && back[2] > 9 ? 'visible' : 'hidden';
+    this.#way.style.transform = `translate(${x - 2}px, ${y - 40}px) rotate(${-Math.atan2(back[2], back[0])}rad)`;
+    put(this.#shut, 0, 0);
+    const o = this.#out;
+    for (const s of this.#spots) {
+      const own = s.type === this.#held;
+      const b = s.button;
+      b.style.visibility = s.ink > 0.4 ? 'visible' : 'hidden';
+      const covered = this.#held && !own ? o : 0;
+      b.style.opacity = String((s.ink * 2 - 1) * (1 - covered * 0.75));
+      const wide = Math.max(s.px * 0.9, 46);
+      b.style.width = `${wide}px`;
+      b.style.height = `${s.px * 0.9 + 20}px`;
+      put(b, s.x - wide / 2, s.y - s.px * 0.45);
+      const here = this.#ofType(s.type);
+      b.setAttribute('aria-current', String(here));
+      b.setAttribute('aria-expanded', String(own && !!this.#shown));
+    }
+    this.#disc.style.visibility = o > 0.3 && this.#held ? 'visible' : 'hidden';
+    if (this.#held && o > 0.3) this.#fill(this.#held);
+  }
+  #kept = new Map<string, readonly Kind[]>();
+  #keptAt = Number.NaN;
+  #of(type: Type): readonly Kind[] {
+    if (this.#keptAt !== this.#ago) {
+      this.#kept.clear();
+      this.#keptAt = this.#ago;
+    }
+    let list = this.#kept.get(type.id);
+    if (!list) {
+      list = this.#asks.kinds(type, this.#ago);
+      this.#kept.set(type.id, list);
+    }
+    return list;
+  }
+  #ofType(type: Type): boolean {
+    return this.#of(type).some((k) => this.#at.includes(k.id));
+  }
+  #slots: { id: string; x: number; y: number }[] = [];
+  #fill(type: Type): void {
+    const all = this.#of(type);
+    if (this.#from >= all.length) this.#from = 0;
+    const list = all.slice(this.#from, this.#from + MOST);
+    const [cx, cy] = this.#centre;
+    const R = this.#reach;
+    const o = soft(clamp((this.#out - 0.3) / 0.7));
+    this.#disc.style.opacity = String(o);
+    this.#slots = [];
+    this.#kinds.forEach((k, i) => {
+      const kind = list[i];
+      k.button.hidden = !kind;
+      if (!kind) return;
+      k.id = kind.id;
+      write(k.name, kind.name);
+      write(k.gloss, kind.gloss ?? '');
+      const a = -Math.PI / 2 + ((i + (list.length % 2 ? 0 : 0.5)) / list.length) * Math.PI * 2;
+      const r = R * 0.7 * mix(0.5, 1, o);
+      const [x, y] = [cx + Math.cos(a) * r * 1.02, cy + Math.sin(a) * r];
+      this.#slots.push({ id: kind.id, x, y });
+      k.button.setAttribute('aria-current', String(this.#at.includes(kind.id)));
+      const drawn = kind.id in LOOKS;
+      k.button.dataset.drawn = String(drawn);
+      const w = Math.min(124, R * 0.56);
+      k.button.style.width = `${w}px`;
+      put(k.button, x - w / 2, drawn ? y - R * 0.17 : y - k.button.offsetHeight / 2);
+      k.button.style.paddingTop = drawn ? `${R * 0.29}px` : '0';
+    });
+    const more = all.length - MOST;
+    let note = '';
+    let turn = '';
+    delete this.#turn.dataset.to;
+    if (!all.length) {
+      const to = this.#asks.nearest(type, this.#ago);
+      note = to === undefined ? 'There are none to visit yet.' : 'There are none to visit at this date.';
+      if (to !== undefined) {
+        turn = 'Go to the nearest';
+        this.#turn.dataset.to = String(to);
+      }
+    } else if (more > 0) turn = `Show others, ${all.length} in all`;
+    write(this.#note, note);
+    write(this.#turn, turn);
+    this.#turn.hidden = !turn;
+    this.#note.style.width = this.#turn.style.width = `${R}px`;
+    put(this.#note, cx - R / 2, cy + R * 0.36);
+    put(this.#turn, cx - R / 2, all.length ? cy + R * 1.0 - 26 : cy + R * 0.52);
+  }
+
+  #draw(lay: Lay): void {
+    const f = this.#frame;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    // while it grows it is drawn as fine as it will be
+    const fine = dpr * (this.#grown === 0 ? this.#scale : 1);
+    const deep = deepOf(this.#ago);
+    const idea = this.#spots.find((s) => s.type.id === 'ideas')!.ink * (1 - 0.8 * this.#out);
+    const scale = this.#grown === 0 ? this.#scale : 1;
+    const key = `${deep.toFixed(4)} ${fine} ${this.#high.toFixed(3)} ${idea.toFixed(3)} ${this.#laid} ${this.#dark} ${this.#out.toFixed(3)} ${this.#centre.map(Math.round)}`;
+    if (key !== this.#drawn) {
+      this.#drawn = key;
+      const c = this.#sheets;
+      const [w, h] = [Math.round(f.w * fine), Math.round(f.h * fine)];
+      if (c.width !== w || c.height !== h) [c.width, c.height] = [w, h];
+      const g = c.getContext('2d')!;
+      g.setTransform(fine, 0, 0, fine, 0, 0);
+      drawSheets(g, f, deep, this.#inks!, scale, this.#high, idea);
+      if (this.#held && this.#out > 0.02) {
+        g.beginPath();
+        g.arc(...this.#centre, this.#reach * soft(this.#out), 0, Math.PI * 2);
+        g.fillStyle = this.#inks!.paper;
+        g.fill();
+        g.globalAlpha = this.#out;
+        g.strokeStyle = this.#inks!.ink;
+        g.lineWidth = 1.2;
+        g.stroke();
+        g.beginPath();
+        g.arc(...this.#centre, this.#reach * soft(this.#out) - 4, 0, Math.PI * 2);
+        g.lineWidth = 0.5;
+        g.stroke();
+        g.globalAlpha = 1;
       }
     }
-    this.#move(dt);
-    this.#write(ago);
-    this.#draw(state);
-  }
-
-  #move(dt: number): void {
-    const [w, h] = [this.#w, this.#h];
-    const top = this.#top;
-    const middle: Point = [w / 2, top + (h - top) / 2];
-    const open = this.#open;
-    const k = this.#still.matches ? 1 : 1 - Math.exp(-dt * 5.5);
-    // it goes to another type by way of the whole, so that the reader sees where that type is
-    const goal = open ? ([this.#at[open][0] * w, top + this.#at[open][1] * (h - top)] as const) : middle;
-    const off = Math.hypot(goal[0] - this.#focus[0], goal[1] - this.#focus[1]) / w;
-    this.#deep += ((open ? clamp(1 - off * 2.2) : 0) - this.#deep) * k;
-    this.#focus = [mix(this.#focus[0], goal[0], k), mix(this.#focus[1], goal[1], k)];
-    const lay = this.#layNow();
-    const unit = Math.min(w * (this.#wide ? 0.17 : 0.25), (h - top) * (this.#wide ? 0.56 : 0.4));
-    for (const s of this.#spots) {
-      const mine = s.kind.id === this.#chosen;
-      s.held += ((mine ? 1 : 0) - s.held) * k;
-      const inside = s.kind.group === open;
-      const want = open ? (inside ? 1 : 0) : s.lead ? 1 : 0;
-      s.ink += (want - s.ink) * k;
-      const from = s.lead
-        ? ([this.#at[s.kind.group][0] * w, top + this.#at[s.kind.group][1] * (h - top)] as const)
-        : s.home;
-      const at: Point = [mix(from[0], s.home[0], this.#deep), mix(from[1], s.home[1], this.#deep)];
-      const px =
-        unit *
-        mix(1, this.#wide ? Math.min(s.kind.size, 1.05) : s.kind.size, this.#deep) *
-        mix(1, 1.22, s.held);
-      const [x, y] = laid(lay, ...at);
-      const apart = s.kind.group === open ? this.#deep : 0;
-      s.apart += (apart - s.apart) * k;
-      [s.x, s.y] = [mix(x, s.spread[0], s.apart), mix(y, s.spread[1], s.apart)];
-      s.px += (px - (s.px || px)) * k + (s.px ? 0 : px);
-      // whatever is shown stays on the map, with its name
-      const half = Math.max(s.px * 0.5, s.label.offsetWidth / 2) + 1;
-      if (want) {
-        s.x = mix(s.x, clamp(s.x, half, w - half), s.ink);
-        s.y = mix(s.y, clamp(s.y, top + s.px * 0.42, h - s.px * 0.5 - 15), s.ink);
-      }
-    }
-  }
-  #layNow(): Lay {
-    const [w, h] = [this.#w, this.#h];
-    const top = this.#top;
-    const rest = { box: this.#box, focus: this.#focus, centre: [w / 2, top + (h - top) / 2] as const };
-    return { ...rest, depth: depthFor(rest, 1 + 3.4 * this.#deep) };
-  }
-
-  #write(ago: number): void {
-    const several = this.#in(this.#was).length > 1;
-    const name = GROUPS.find((g) => g.id === this.#was)!.name;
-    if (this.#type.textContent !== name) this.#type.textContent = name;
-    this.#type.hidden = !several;
-    this.#all.setAttribute('aria-current', String(!this.#open));
-    this.#type.setAttribute('aria-current', String(!!this.#open));
-    if (this.#open && this.#open !== this.#was) {
-      this.#was = this.#open;
-    }
-    for (const s of this.#spots) {
-      const full = !this.#open && s.lead ? GROUPS.find((g) => g.id === s.kind.group)!.name : s.kind.name;
-      const type = this.#wide ? full.replace(/^The (.)/, (_, c: string) => c.toUpperCase()) : full;
-      if (s.label.textContent !== type) s.label.textContent = type;
-      const there = s.ink > 0.5;
-      s.button.style.visibility = there ? 'visible' : 'hidden';
-      s.button.style.opacity = String(clamp(s.ink * 2 - 1) * (ago > s.kind.from ? 0.62 : 1));
-      const [bw, bh] = [Math.max(s.px * 0.9, 44), Math.max(s.px * 0.9, 44) + 17];
-      s.button.style.width = `${bw.toFixed(1)}px`;
-      s.button.style.height = `${bh.toFixed(1)}px`;
-      const low = s.kind.id === 'solar-system' ? 0.32 : s.kind.id === 'black-hole' ? 0.3 : 0.44;
-      const foot = s.y + s.px * low + 18;
-      s.button.style.transform = `translate(${(s.x - bw / 2).toFixed(1)}px, ${(foot - bh).toFixed(1)}px)`;
-      const on = this.#open
-        ? s.kind.id === this.#chosen
-        : this.#spots.find((o) => o.kind.id === this.#chosen)?.kind.group === s.kind.group;
-      s.button.setAttribute('aria-current', String(on));
-    }
-  }
-
-  #draw({ ago, age, selected, dark }: MapState): void {
     const e = this.#engraver;
     if (!e || !this.#flow) return;
-    e.begin(this.#w, this.#h, Math.min(devicePixelRatio || 1, 2), this.#sec);
-    e.field([[this.#flow, 1]], this.#layNow(), [], { strong: dark ? 0.42 : 0.5, tint: dark ? 0.03 : 0.025 });
+    e.begin(f.w, f.h, fine, this.#sec);
+    // no line of the field runs over the edge of the sheet
+    e.within(this.#box);
+    const strong = (this.#dark ? 0.36 : 0.42) * (scale < 0.6 ? 0.7 : 1);
+    e.field([[this.#flow, 1]], lay, [], { strong, tint: this.#dark ? 0.09 : 0.075 });
+    e.within(undefined);
+    const ago = Math.max(0, this.#ago);
     for (const s of this.#spots) {
       if (s.ink < 0.02) continue;
-      const own = s.kind.id === selected && age !== undefined ? age : s.kind.from - ago;
-      const look = LOOKS[s.kind.id];
-      if (!look) continue;
-      // what is not there yet is drawn as it will be, and pale
-      const early = own < 0;
-      const told = { ago: early ? 0 : ago, age: early ? s.kind.from : own, sec: this.#sec, px: s.px };
-      e.thing(s.kind.id, look.pieces(told), {
-        at: [s.x, s.y, 0],
+      const own = s.type === this.#held;
+      const fig = FIGURES[s.type.id]!;
+      const empty = this.#of(s.type).length === 0;
+      e.thing(s.type.id, fig.pieces({ ago, sec: this.#sec, px: s.px }), {
+        at: [s.x, s.y, own ? 200 : 0],
         px: s.px,
-        turn: aboutX(look.tip ?? 0.1),
-        ink: s.ink * (early ? 0.34 : 1),
+        turn: tipOf(fig),
+        ink: s.ink * (empty ? 0.42 : 1) * (this.#held && !own ? 1 - 0.55 * this.#out : 1),
+      });
+    }
+    const o = clamp((this.#out - 0.3) / 0.7);
+    for (const { id, x, y } of o > 0.02 ? this.#slots : []) {
+      const l = LOOKS[id];
+      if (!l) continue;
+      const px = this.#reach * 0.3;
+      e.thing(`kind-${id}`, l.pieces({ ago, age: AGE[id] ?? 4e9, sec: this.#sec, px }), {
+        ...{ at: [x, y - this.#reach * 0.05, 400], px, turn: tipOf(l), ink: o },
       });
     }
   }
 }
+/** A star on the disc is drawn as the kind that it stands for, in the middle of its life. */
+const AGE: Readonly<Record<string, number>> = { sun: 4.5e9, supergiant: 9e6 };

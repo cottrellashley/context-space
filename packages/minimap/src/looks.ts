@@ -116,6 +116,16 @@ const GAS = Array.from({ length: 1500 }, () => ({
   id: random(),
 }));
 
+/** A ball of gas, with its clouds in bands. */
+const giant = (size: number, wash: Wash, tilt: number, bands: number): Look => ({
+  pieces: ({ sec }) => [
+    {
+      ...{ shape: ball, size, wash, skin: 'bands', how: [bands, 0, 0, 0], outline: 1.2 },
+      turn: after(aboutZ(tilt), aboutY(sec * 0.2)),
+    },
+  ],
+});
+
 export const LOOKS: Readonly<Record<string, Look>> = {
   universe: {
     pieces({ ago, sec }) {
@@ -279,6 +289,36 @@ export const LOOKS: Readonly<Record<string, Look>> = {
       ];
     },
   },
+  mercury: {
+    pieces: ({ sec }) => [
+      {
+        ...{ shape: ball, size: 0.3, turn: aboutY(sec * 0.05), wash: 'matter', skin: 'moon', outline: 1.2 },
+        how: [0, 1, 0.2, 0],
+      },
+    ],
+  },
+  jupiter: giant(0.44, 'ochre', 0.05, 0.9),
+  saturn: {
+    pieces: ({ sec, ...told }) => {
+      const pen = new Pen(520);
+      const tip = after(aboutZ(0.3), aboutX(0.42));
+      for (let i = 0; i < 520; i++) {
+        const s = (i * 0.61803) % 1;
+        if (s > 0.6 && s < 0.68) continue;
+        const r = 0.33 + 0.19 * s;
+        const a = i * 2.39996 + (sec * 0.03) / r;
+        pen.put(
+          turned(tip, [Math.cos(a) * r, 0, Math.sin(a) * r]),
+          turned(tip, [-Math.sin(a), 0, Math.cos(a)]),
+          0.013,
+          0.8,
+        );
+      }
+      return [...giant(0.27, 'warm', 0.3, 0.5).pieces({ sec, ...told }), pen.piece('ink', 1.2)];
+    },
+  },
+  uranus: giant(0.36, 'sea', 1.5, 0.15),
+  neptune: giant(0.36, 'maths', 0.45, 0.4),
   // nobody has seen it, so it is left as an unfinished drawing: rings about the point that is always under its star
   exoplanet: {
     pieces: () => {
