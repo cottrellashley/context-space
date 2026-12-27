@@ -48,7 +48,7 @@ const start = async () => {
   );
 
   const view = {
-    ...{ hour: number('hour', FIRST), turn: number('turn', 20), lift: number('lift', 32) },
+    ...{ hour: number('hour', FIRST), turn: number('turn', 0), lift: number('lift', 32) },
     ...{ zoom: number('zoom', 1), pace: number('pace', 0.35) },
   };
   const draw = (seconds: number) => {
@@ -58,7 +58,9 @@ const start = async () => {
     if (view.hour > LAST) view.hour = FIRST;
     // the view widens as the rock flies apart
     const across = (3.6 + 8.4 * eased(view.hour / 6)) * view.zoom;
-    run.draw(context.getCurrentTexture().createView(), w, h, { ...view, across });
+    // and the eye goes a little way round, so that the arm lies across it
+    const turn = view.turn + 20 + 58 * eased((view.hour - 0.3) / 1.4);
+    run.draw(context.getCurrentTexture().createView(), w, h, { ...view, turn, across });
   };
 
   const quantile = (a: number[], q: number) => a.toSorted((x, y) => x - y)[Math.floor((a.length - 1) * q)]!;
