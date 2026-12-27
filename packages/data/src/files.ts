@@ -122,6 +122,13 @@ export interface TileColumns extends Columns {
   readonly key: Uint32Array;
 }
 
+/** The words of a tile. They come straight after it, and are fetched only when somebody wants to read them. */
+export interface TileWords {
+  readonly names: readonly string[];
+  /** Places with an outline. The column `area` counts them from 1. */
+  readonly areas: readonly string[];
+}
+
 /** One record, as a page of a pack keeps it. */
 export interface Kept {
   readonly id: string;

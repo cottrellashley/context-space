@@ -35,6 +35,8 @@ export interface Pieces {
   readonly sort: Uint16Array;
   readonly role: Uint8Array;
   readonly name: Uint32Array;
+  /** The place with an outline that it lies in, counted from 1, or 0. */
+  readonly area?: Uint32Array;
   readonly value?: Float32Array;
   readonly numbers: Readonly<Record<string, Float32Array>>;
 }
@@ -101,6 +103,7 @@ export interface Contents {
   readonly sets: readonly SetAbout[];
   readonly sorts: readonly Sort[];
   readonly names: readonly string[];
+  readonly areas?: readonly string[];
   readonly pieces: readonly Pieces[];
   /** The records in the order of their keys. */
   readonly records:
@@ -110,7 +113,15 @@ export interface Contents {
   readonly moved?: Readonly<Record<string, string>>;
 }
 
-export async function makePack({ sets, sorts, names, pieces, records, moved }: Contents): Promise<Pack> {
+export async function makePack({
+  sets,
+  sorts,
+  names,
+  areas = [],
+  pieces,
+  records,
+  moved,
+}: Contents): Promise<Pack> {
   const roll = new Roll();
   roll.add(new TextEncoder().encode(`${FORMAT} pack\n`));
   const tiles: TileLine[] = [];
@@ -120,34 +131,73 @@ export async function makePack({ sets, sorts, names, pieces, records, moved }: C
     const tree = cut({ boxes: boxesOf(p), rank: p.rank, over: p.over }, ENTRIES);
     // the tiles that a view asks for together lie near each other in the file, so they can come in one go
     const line: Cut[] = [tree];
-    for (let c = line.shift(); c; c = line.shift()) {
-      if (c.own.length) tiles.push(await tile(roll, p, c, names));
-      line.push(...c.under);
-    }
+    for (let i = 0; i < line.length; i++) line.push(...line[i]!.under);
+    const full = line.filter((c) => c.own.length);
+    await inTurn(
+      full.length,
+      1,
+      async (i) => tile(p, full[i]!, names, areas),
+      ({ data, words, line }) => {
+        const [at, size] = roll.add(data);
+        tiles.push({ ...line, at, size, names: roll.add(words)[1] });
+      },
+    );
   }
+  const some = (from: number, to: number): readonly Kept[] =>
+    'page' in records ? records.page(from, to) : records.slice(from, to);
   const pages: Spot[] = [];
-  for (let i = 0; i < records.length; i += PAGE) {
-    const end = Math.min(records.length, i + PAGE);
-    pages.push(roll.add(await json('page' in records ? records.page(i, end) : records.slice(i, end))));
-  }
-  const ids: { first: string; spot: Spot }[] = [];
   const all: [string, number][] = [];
-  for (let i = 0; i < records.length; i += PAGE) {
-    const end = Math.min(records.length, i + PAGE);
-    const some = 'page' in records ? records.page(i, end) : records.slice(i, end);
-    some.forEach((r, k) => void all.push([r.id, i + k]));
-  }
+  await inTurn(
+    records.length,
+    PAGE,
+    (from, to) => {
+      const page = some(from, to);
+      page.forEach((r, k) => void all.push([r.id, from + k]));
+      return json(page);
+    },
+    (bytes) => void pages.push(roll.add(bytes)),
+  );
   all.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  for (let i = 0; i < all.length; i += 2048) {
-    const some = all.slice(i, i + 2048);
-    ids.push({ first: some[0]![0], spot: roll.add(await json(some)) });
-  }
+  const ids: { first: string; spot: Spot }[] = [];
+  await inTurn(
+    all.length,
+    2048,
+    async (from, to) => ({ first: all[from]![0], bytes: await json(all.slice(from, to)) }),
+    ({ first, bytes }) => void ids.push({ first, spot: roll.add(bytes) }),
+  );
   const head: PackHead = { sets, sorts, pages, ids, ...(moved && { moved }) };
   const spot = roll.add(await json(head));
   return { bytes: roll.join(), head: spot, tiles, records: records.length, pieces: count };
 }
 
-async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly string[]): Promise<TileLine> {
+/** Does the work on many parts at once, and puts them down in their order. */
+async function inTurn<T>(
+  length: number,
+  step: number,
+  work: (from: number, to: number) => Promise<T>,
+  put: (done: T) => void,
+): Promise<void> {
+  const AT_ONCE = 32;
+  for (let i = 0; i < length; i += step * AT_ONCE) {
+    const some: Promise<T>[] = [];
+    for (let k = i; k < Math.min(length, i + step * AT_ONCE); k += step) {
+      some.push(work(k, Math.min(length, k + step)));
+    }
+    for (const done of await Promise.all(some)) put(done);
+  }
+}
+
+type Ready = {
+  readonly data: Uint8Array;
+  readonly words: Uint8Array;
+  readonly line: Omit<TileLine, 'at' | 'size' | 'names'>;
+};
+async function tile(
+  p: Pieces,
+  { own, box }: Cut,
+  names: readonly string[],
+  areas: readonly string[],
+): Promise<Ready> {
   const n = own.length;
   const middle = [0, 1, 2].map((d) => (box[d]! + box[d + 4]!) / 2) as unknown as Vec3;
   const ends = [...own].flatMap((i) => [p.from[i]!, p.to[i]!]).filter(Number.isFinite);
@@ -160,8 +210,13 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
   const place = new Float32Array(n * 3);
   const by = p.by && new Float32Array(n * 3);
   const [since, until] = [new Float32Array(n), new Float32Array(n)];
-  const said = new Map<number, number>();
-  const name = new Uint16Array(n);
+  // words are written once for each tile, and pieces name them by number
+  const [said, lies] = [new Map<number, number>(), new Map<number, number>()];
+  const numbered = (seen: Map<number, number>, w: number): number => {
+    if (!seen.has(w)) seen.set(w, seen.size);
+    return seen.get(w)!;
+  };
+  const [name, area] = [new Uint16Array(n), new Uint16Array(n)];
   own.forEach((i, k) => {
     for (let d = 0; d < 3; d++) {
       place[k * 3 + d] = p.place[i * 3 + d]! - middle[d]!;
@@ -171,9 +226,8 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
     until[k] = p.to[i]! - epoch;
     // what is over in a moment must not be over before it began, once its dates are rounded
     if (until[k]! <= since[k]! && p.to[i]! > p.from[i]!) until[k] = after(since[k]!);
-    const w = p.name[i]!;
-    if (!said.has(w)) said.set(w, said.size);
-    name[k] = said.get(w)!;
+    name[k] = numbered(said, p.name[i]!);
+    if (p.area?.[i]) area[k] = numbered(lies, p.area[i]!) + 1;
   });
   const [reach, role, sort] = [pick(p.radius), pick(p.role), pick(p.sort)];
   const more: Columns = {};
@@ -190,6 +244,7 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
     ...(closestOf?.some(Boolean) && { closestOf }),
     ...(reach.some(Boolean) && { radius: reach }),
     ...(role.some(Boolean) && { role }),
+    ...(area.some(Boolean) && { area }),
     ...(moves && { by: by! }),
     ...more,
   };
@@ -202,12 +257,14 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
     ...{ closest: closestOf ? least(closestOf) : 0, widest: rank },
     ...{ from: ended(box[3]!), to: ended(box[7]!) },
   };
-  const [at, size] = roll.add(await shrink(writeColumns(head, columns)));
-  const [, long] = roll.add(await json([...said.keys()].map((w) => names[w]!)));
-  return {
-    ...{ frame: p.frame, box, count: n, at, size, names: long },
-    ...{ rank, over: slow },
-  };
+  const [data, words] = await Promise.all([
+    shrink(writeColumns(head, columns)),
+    json({
+      names: [...said.keys()].map((w) => names[w]!),
+      areas: [...lies.keys()].map((a) => areas[a - 1]!),
+    }),
+  ]);
+  return { data, words, line: { frame: p.frame, box, count: n, rank, over: slow } };
 }
 
 const bits = new DataView(new ArrayBuffer(4));

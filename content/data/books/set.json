@@ -29,7 +29,7 @@
   "thing": {
     "id": "{pg_id}",
     "kind": "book",
-    "name": "{title}",
+    "name": "{title|clean}",
     "say": "By {authors}.",
     "where": {
       "made": "countries/{citizenship_modern|before:;|as?|name}"

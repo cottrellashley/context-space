@@ -1,6 +1,7 @@
 import type { Rings } from './rows.ts';
 
 const RAD = Math.PI / 180;
+const EQUATOR = 6378137;
 /** Square metres on a round Earth inside a ring of longitudes and latitudes, less than 0 if it runs the other way. */
 function ringArea(ring: readonly number[]): number {
   let sum = 0;
@@ -11,7 +12,7 @@ function ringArea(ring: readonly number[]): number {
   return (sum * 6371008.8 ** 2) / 2;
 }
 
-/** The middle of the largest ring, and the radius of a circle that is as large as all of the land inside. */
+/** The middle of the largest ring, and how far it is from there to the furthest point of any of them. */
 export function middleOf(rings: Rings): {
   readonly lon: number;
   readonly lat: number;
@@ -29,9 +30,20 @@ export function middleOf(rings: Rings): {
     sum += cross;
   }
   const [lon, lat] = sum ? [x / (3 * sum), y / (3 * sum)] : [ring[0]!, ring[1]!];
-  // holes run the other way round, so they take themselves off
-  const land = Math.abs(areas.reduce((a, b) => a + b * Math.sign(areas[largest]!), 0));
-  return { lon, lat, radius: Math.sqrt(land / Math.PI) };
+  const up = (x: number, y: number): readonly [number, number, number] => {
+    const [a, b] = [x * RAD, y * RAD];
+    return [Math.cos(b) * Math.cos(a), Math.cos(b) * Math.sin(a), Math.sin(b)];
+  };
+  const m = up(lon, lat);
+  let far = 0;
+  for (const r of rings) {
+    for (let i = 0; i < r.length; i += 2) {
+      const p = up(r[i]!, r[i + 1]!);
+      far = Math.max(far, Math.hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2]));
+    }
+  }
+  // the Earth is a little wider than it is high, and this must not be too small
+  return { lon, lat, radius: far * EQUATOR * 1.001 };
 }
 
 /** Leaves out points that lie closer than `fine` degrees to the line without them. */
@@ -65,10 +77,12 @@ export function simpler(ring: readonly number[], fine: number): number[] {
 }
 const round = (v: number): number => Math.round(v * 1e4) / 1e4;
 
-/** An outline for keeping: no finer than a five-hundredth of its width, and without specks. */
-export function outlineOf(rings: Rings, radius: number): number[][] {
-  const fine = (radius / 111000) * 0.004;
+/** An outline for keeping: each ring no finer than a thousandth of its width, and without specks beside large ones. */
+export function outlineOf(rings: Rings): number[][] {
+  const wide = rings.map((r) => Math.sqrt(Math.abs(ringArea(r))));
+  const speck = Math.max(...wide) * 0.005;
   return rings
-    .map((r) => simpler(r, fine))
-    .filter((r) => r.length >= 8 && Math.abs(ringArea(r)) > (radius * 0.02) ** 2);
+    .filter((_, i) => wide[i]! >= speck)
+    .map((r) => simpler(r, (Math.sqrt(Math.abs(ringArea(r))) / 111_000) * 0.001))
+    .filter((r) => r.length >= 8);
 }

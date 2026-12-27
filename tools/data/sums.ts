@@ -32,6 +32,8 @@ const WAYS: Record<string, (v: string | number) => Value> = {
   count: (v) => Math.round(Number(v)).toLocaleString('en-GB'),
   percent: (v) => `${(Number(v) * 100).toFixed(1).replace(/\.0$/, '')}%`,
   one: (v) => Number(v).toFixed(1),
+  // some tables have been saved so often that each quotation mark has become eight
+  clean: (v) => String(v).replace(/"{2,}/g, '"').replace(/\s+/g, ' ').trim(),
 };
 
 /** Ways that need to be told something: `first:2`, `last:3`, and `before:;` for the first of a list. */

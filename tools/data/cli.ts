@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { metres, moment, years } from '@hkp/contract';
-import { Block, lookAt, near, sayNear, sayNumber, saySpan, valueAt } from '@hkp/data';
+import { Block, lookAt, near, sayNear, sayNumber, saySpan } from '@hkp/data';
 import { readFrames } from './frames.ts';
 import { drafted } from './new.ts';
 import { finishAll, type Outcome } from './shop.ts';
@@ -96,11 +96,11 @@ async function around(place = '', date = ''): Promise<void> {
   for (const { about, kind, best, count: n } of await near(block, earth, view, {
     each: Number(options.each),
   })) {
-    say(`\n${about.name} (${count(n, kind)})`);
+    say(`\n${about.name} (${n.toLocaleString('en-GB')} of the kind ${kind})`);
     for (const b of best) {
       const r = await block.record(b.pack, b.key);
-      const v = valueAt(r, view.year);
-      const value = v && b.sort.of ? `, ${sayNumber(v[2])}${b.sort.of.unit ?? ''} ${b.sort.of.name}` : '';
+      const { of } = b.sort;
+      const value = of && b.value !== undefined ? `, ${sayNumber(b.value)}${of.unit ?? ''} ${of.name}` : '';
       say(`  ${r.name}${value}, ${saySpan(b.from, b.to)}. ${sayNear(b, view)}`);
     }
   }

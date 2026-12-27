@@ -18,6 +18,8 @@ export interface Spot {
   readonly radius: number;
   /** The record that is this place. */
   readonly place?: string;
+  /** Whether that record has an outline. Without one, the place is a circle. */
+  readonly outlined?: boolean;
 }
 
 /** The records of other sets that this one can name as a place, at one date or another. */
@@ -47,6 +49,8 @@ export interface Made {
   readonly about: SetAbout;
   readonly sorts: readonly Sort[];
   readonly names: readonly string[];
+  /** The places with an outline that pieces lie in. */
+  readonly areas: readonly string[];
   readonly pieces: readonly Pieces[];
   readonly records: readonly Kept[];
   readonly report: Report;
@@ -136,6 +140,10 @@ export async function compile({ id: set, path, recipe: told }: Folder, tools: To
   if (!built.records.length)
     throw new Error(`None of the ${read()} rows could be used. ${JSON.stringify(left)}`);
   tools.called[set] = Object.fromEntries(built.records.map((r) => [r.id.slice(set.length + 1), r.name]));
+  for (const p of built.pieces) {
+    const at = p.from.findIndex((v, i) => Number.isNaN(v) || !(p.to[i]! >= v));
+    if (at >= 0) throw new Error(`${built.records[p.key[at]!]!.id} ends before it begins`);
+  }
   const about: SetAbout = {
     ...{ id: set, name: recipe.name, about: recipe.about, subjects: recipe.subjects, source: recipe.source },
     ...(recipe.mind && { mind: recipe.mind }),
@@ -297,7 +305,7 @@ function readThing(
       },
       shape: shape?.length ? shape : undefined,
       steps: Array.from({ length: points }, (_, k): Step => {
-        const from = time[0] + each * k;
+        const from = k ? time[0] + each * k : time[0];
         const to = k === points - 1 ? time[1] : from + each;
         return { ...step, from, to, spots: k ? spotsAt(k, from) : spots };
       }),
@@ -407,6 +415,7 @@ class Growing {
   readonly sort: number[] = [];
   readonly role: number[] = [];
   readonly name: number[] = [];
+  readonly area: number[] = [];
   readonly value: number[] = [];
   readonly numbers: readonly number[][];
   moves = false;
@@ -422,7 +431,7 @@ function build(
   drafts: Draft[],
   { shared, places, frames }: Tools,
   leave: Leave,
-): Pick<Made, 'sorts' | 'names' | 'pieces' | 'records'> {
+): Pick<Made, 'sorts' | 'names' | 'areas' | 'pieces' | 'records'> {
   const of = thing.counts && shared.measures[thing.counts.of];
   if (thing.counts && !of)
     throw new Error(missing('measures', thing.counts.of, Object.keys(shared.measures)));
@@ -442,6 +451,12 @@ function build(
   drafts.sort((a, b) => (a.id < b.id ? -1 : 1));
 
   const [names, nameAt] = [[] as string[], new Map<string, number>()];
+  const [areas, areaAt] = [[] as string[], new Map<string, number>()];
+  // the first area is number 1, because 0 says that there is none
+  const areaOf = (place: string): number => {
+    if (!areaAt.has(place)) areaAt.set(place, areas.push(place));
+    return areaAt.get(place)!;
+  };
   const byFrame = new Map<string, Growing>();
   const records: Kept[] = [];
   const seen = seenFrom(thing, drafts, way);
@@ -460,6 +475,8 @@ function build(
     if (!nameAt.has(d.name)) nameAt.set(d.name, names.push(d.name) - 1);
     const sort = sortOf(d.kind);
     const id = `${set}/${d.id}`;
+    const outline = d.shape && outlineOf(d.shape);
+    const outlined = !!outline?.length;
     ROLES.forEach((_, role) => {
       steps.forEach((s, i) => {
         const spot = s.spots[role];
@@ -485,12 +502,12 @@ function build(
           g.sort.push(sort);
           g.role.push(role);
           g.name.push(nameAt.get(d.name)!);
+          g.area.push(outlined && !role ? areaOf(id) : spot.outlined ? areaOf(spot.place!) : 0);
           g.value.push(s.value);
           s.numbers.forEach((v, w) => void g.numbers[w]!.push(v));
         }
       });
     });
-    const outline = d.shape && outlineOf(d.shape, steps[0]!.spots[0]?.radius ?? 0);
     records.push({
       ...{ id, kind: d.kind, name: d.name, ...d.more, sure: d.sure },
       where: ROLES.flatMap((role, r) =>
@@ -510,12 +527,14 @@ function build(
       ...(words.length && {
         numbers: Object.fromEntries(words.map((w, k) => [w, steps.map((s) => tidy(s.numbers[k]!))])),
       }),
-      ...(outline?.length && { shape: outline }),
+      ...(outlined && { shape: outline }),
       line: Math.min(...steps.map((s) => s.line)),
     });
     const at = steps.flatMap((s, i) => {
       const spot = s.spots[0];
-      return spot ? [{ from: s.from, to: ends[i]!, spot: { ...spot, place: id } }] : [];
+      return spot
+        ? [{ from: s.from, to: ends[i]!, spot: { ...spot, place: id, ...(outlined && { outlined }) } }]
+        : [];
     });
     if (at.length) places.set(id, at);
   });
@@ -541,11 +560,12 @@ function build(
       ...(close?.some((v) => v > 0) && { close }),
       ...{ key: Uint32Array.from(g.key), sort: Uint16Array.from(g.sort), role: Uint8Array.from(g.role) },
       name: Uint32Array.from(g.name),
+      ...(areas.length && { area: Uint32Array.from(g.area) }),
       ...(measure && { value: Float32Array.from(g.value) }),
       numbers: Object.fromEntries(words.map((w, i) => [w, Float32Array.from(g.numbers[i]!)])),
     };
   });
-  return { sorts, names, pieces, records };
+  return { sorts, names, areas, pieces, records };
 }
 
 /** A point on the way from one place to the next. On a globe it follows the ground. */

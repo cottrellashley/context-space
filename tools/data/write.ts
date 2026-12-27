@@ -63,10 +63,11 @@ export const writeLock = ({ sets }: Where, lock: Lock): void => {
 
 /** Puts several sets into one, to go into the same pack. */
 export function bind(all: readonly Made[]): Contents {
-  const [sorts, names, records] = [[] as Sort[], [] as string[], [] as Made['records'][number][]];
+  const [sorts, names, areas] = [[] as Sort[], [] as string[], [] as string[]];
+  const records: Made['records'][number][] = [];
   const byFrame = new Map<string, Pieces[]>();
   for (const m of all) {
-    const [sort, name, key] = [sorts.length, names.length, records.length];
+    const [sort, name, area, key] = [sorts.length, names.length, areas.length, records.length];
     for (const p of m.pieces) {
       const list = byFrame.get(p.frame) ?? [];
       byFrame.set(p.frame, list);
@@ -75,15 +76,17 @@ export function bind(all: readonly Made[]): Contents {
         key: p.key.map((k) => k + key),
         sort: p.sort.map((s) => s + sort),
         name: p.name.map((n) => n + name),
+        ...(p.area && { area: p.area.map((a) => (a ? a + area : 0)) }),
       });
     }
     sorts.push(...m.sorts);
     for (const n of m.names) names.push(n);
+    for (const a of m.areas) areas.push(a);
     for (const r of m.records) records.push(r);
   }
   const moved = Object.assign({}, ...all.map((m) => m.moved));
   return {
-    ...{ sets: all.map((m) => m.about), sorts, names, records },
+    ...{ sets: all.map((m) => m.about), sorts, names, areas, records },
     ...(Object.keys(moved).length && { moved }),
     pieces: [...byFrame.values()].map(joined),
   };
@@ -110,6 +113,7 @@ function joined(all: readonly Pieces[]): Pieces {
     ...{ radius: of((p) => p.radius), rank: of((p) => p.rank), over: of((p) => p.over) },
     ...(all.some((p) => p.close) && { close: of((p) => p.close ?? new Float32Array(p.from.length)) }),
     ...{ key: of((p) => p.key), sort: of((p) => p.sort), role: of((p) => p.role), name: of((p) => p.name) },
+    ...(all.some((p) => p.area) && { area: of((p) => p.area ?? new Uint32Array(p.from.length)) }),
     ...(all.some((p) => p.value) && { value: of((p) => p.value ?? gap(p)) }),
     numbers: Object.fromEntries(words.map((w) => [w, of((p) => p.numbers[w] ?? gap(p))])),
   };

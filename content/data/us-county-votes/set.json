@@ -12,7 +12,7 @@
     "licence": "CC-BY-4.0",
     "read": "2026-12-27"
   },
-  "mind": "The votes were first gathered by ICPSR. Counties are drawn where they lie today, and some that are gone could not be placed. Three counties have two different counts for the same year, and in twelve rows the two parties together have more votes than were cast. Those are left out.",
+  "mind": "The votes were first gathered by ICPSR. Counties are drawn where they lie today, and some that are gone could not be placed. Three counties have two different counts for the same year, and in twelve rows the two parties together have more votes than were cast. Those are left out. A vote holds from its November until the next one.",
   "rows": {
     "file": "votes.csv",
     "made": "tools/data/make/seeds_of_ideology.py"
@@ -34,7 +34,7 @@
     "kind": "vote",
     "name": "The vote for president in {county|now?|us-counties}",
     "where": "us-counties/{county|now?}",
-    "when": "{year}",
+    "when": "{year}-11",
     "counts": {
       "of": "vote-democratic",
       "is": "round(democratic / votes * 1000) / 10"

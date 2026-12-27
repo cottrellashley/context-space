@@ -13,6 +13,7 @@ import {
   type Spot,
   type TileColumns,
   type TileHead,
+  type TileWords,
 } from './files.ts';
 
 /** An event in plain numbers, and how far round it to look. */
@@ -92,6 +93,8 @@ export class Block {
   readonly #tiles = new Map<string, Loaded>();
   readonly #heads = new Map<number, Promise<PackHead>>();
   readonly #coming = new Map<string, Promise<void>>();
+  readonly #words = new Map<string, Promise<TileWords>>();
+  readonly #lists = new Map<string, Promise<readonly (readonly [string, number])[]>>();
   readonly #leaves = new Map<string, Promise<readonly Kept[]>>();
   /** What has come over the line so far, in bytes and in requests. */
   readonly spent = { bytes: 0, requests: 0 };
@@ -210,6 +213,7 @@ export class Block {
   /** Lets go of a tile, to make room. It is wanted again when a view needs it. */
   drop(id: string): void {
     this.#tiles.delete(id);
+    this.#words.delete(id);
   }
   get held(): Iterable<Loaded> {
     return this.#tiles.values();
@@ -233,12 +237,18 @@ export class Block {
     const sort = head.sorts[tile.columns.sort![i]!]!;
     return { ...sort, about: head.sets.find((s) => s.id === sort.set)! };
   }
-  /** What the pieces of a tile are called, in their order. */
-  async names(tile: Loaded): Promise<readonly string[]> {
-    const { spot, names } = tile.line;
-    const file = this.file.packs[tile.pack]!.file;
-    const list = parse<string[]>(await grow(await this.#fetch(file, [spot[0] + spot[1], names])));
-    return Array.from(tile.columns.name!, (n) => list[n]!);
+  /** What the pieces of a tile are called, and which places they lie in. */
+  words(tile: Loaded): Promise<TileWords> {
+    let words = this.#words.get(tile.id);
+    if (!words) {
+      const { spot, names } = tile.line;
+      const file = this.file.packs[tile.pack]!.file;
+      words = this.#fetch(file, [spot[0] + spot[1], names])
+        .then(grow)
+        .then(parse<TileWords>);
+      this.#words.set(tile.id, words);
+    }
+    return words;
   }
   async record(pack: number, key: number): Promise<Kept> {
     const page = Math.floor(key / PAGE);
@@ -268,10 +278,15 @@ export class Block {
     }
     const spot = ids[low]?.spot;
     if (!spot) return undefined;
-    const list = parse<readonly [string, number][]>(
-      await grow(await this.#fetch(this.file.packs[pack]!.file, spot)),
-    );
-    const key = list.find(([name]) => name === id)?.[1];
+    const at = `${pack}/${low}`;
+    let list = this.#lists.get(at);
+    if (!list) {
+      list = this.#fetch(this.file.packs[pack]!.file, spot)
+        .then(grow)
+        .then(parse<readonly (readonly [string, number])[]>);
+      this.#lists.set(at, list);
+    }
+    const key = (await list).find(([name]) => name === id)?.[1];
     return key === undefined ? undefined : this.record(pack, key);
   }
 }
