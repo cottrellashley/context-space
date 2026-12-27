@@ -45,6 +45,11 @@ export async function makeLook(canvas, opts = {}) {
     show: draw('show', ['t2', 't2', 't2', 't2'], ['common', 'full', 'post'], 'show', [{ format: fmt }]),
   };
 
+  // ---- how long each pass takes on the chip ----
+  const timed = opts.time && dev.features.has('timestamp-query'); const TQ = timed ? dev.createQuerySet({ type: 'timestamp', count: 64 }) : null;
+  const tq = timed ? { r: dev.createBuffer({ size: 512, usage: GPUBufferUsage.QUERY_RESOLVE | GPUBufferUsage.COPY_SRC }), m: dev.createBuffer({ size: 512, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ }), names: [], busy: false, ms: {} } : null;
+  const stamp = (name) => { if (!timed || tq.busy) return {}; const i = tq.names.length * 2; tq.names.push(name); return { timestampWrites: { querySet: TQ, beginningOfPassWriteIndex: i, endOfPassWriteIndex: i + 1 } }; };
+
   // ---- things made once ----
   const G = { nr: 384, np: 640, nz: 64, na: 72, noise: 128, mapP: 2048, mapR: 1024, sky: 1024, ...opts.grid };
   const tex = (size, format, usage, more = {}) => dev.createTexture({ size, format, usage, ...more });
@@ -77,14 +82,14 @@ export async function makeLook(canvas, opts = {}) {
     R.s = bind(P.show, R.full, R.up[0], R.full, R.full); fresh = true;
   }
 
-  const pass = (e, pipe, group, views, count = 3, inst = 1, load = 'clear') => {
-    const p = e.beginRenderPass({ colorAttachments: views.map((v) => ({ view: v.createView(), loadOp: load, storeOp: 'store', clearValue: [0, 0, 0, 0] })) });
+  const pass = (e, pipe, group, views, count = 3, inst = 1, load = 'clear', name = '') => {
+    const p = e.beginRenderPass({ ...(name ? stamp(name) : {}), colorAttachments: views.map((v) => ({ view: v.createView(), loadOp: load, storeOp: 'store', clearValue: [0, 0, 0, 0] })) });
     p.setPipeline(pipe.p); p.setBindGroup(0, g0); p.setBindGroup(1, group); p.draw(count, inst); p.end();
   };
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}) {
-    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 110, even: 0.36, bloom: 0.08, grain: 0.012, opacity: 8, keep: 0.9, sky: 0.10, ext: 0.4, ragged: 2.4, haze: 0.0008, streaks: 1.6, red: 0.9, contrast: 1.4, colour: 1.3, still: false, ...knobs };
+    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 110, even: 0.36, bloom: 0.08, grain: 0.012, opacity: 8, keep: 0.9, sky: 0.10, ext: 0.4, ragged: 2.4, haze: 0.0008, streaks: 1.6, red: 0.9, contrast: 1.4, colour: 1.3, relief: 1.6, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
     put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0);
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
@@ -92,29 +97,31 @@ export async function makeLook(canvas, opts = {}) {
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
     put(s.fine, s.pebbles, s.thick, s.flare); put(s.inner, s.outer, s.innerEdge, s.snow); put(Math.log(0.07), Math.log(110), 0.34, k.opacity);
     put(k.exposure, k.even, k.bloom, k.grain);
-    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, 0, 0);
+    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, 0);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius); else put(0, 0, 0, 0, 0, 0, 0, 0); }
     for (const r of s.rings) put(...r);
     dev.queue.writeBuffer(ubuf, 0, UB);
     const i = n & 1, en = dev.createCommandEncoder();
-    { const p = en.beginComputePass(); p.setBindGroup(0, g0);
-      if (tilesDone < tiles.length && k.sky > 0) { p.setPipeline(P.nebula.p); for (let q = 0; q < (opts.skyRate ?? 6) && tilesDone < tiles.length; q++) { p.setBindGroup(1, NB, [tilesDone++ * 256]); p.dispatchWorkgroups(TS / 8, TS / 8); } }
-      const go = (q, b, ...x) => { p.setPipeline(q.p); p.setBindGroup(1, b); p.dispatchWorkgroups(...x); };
-      if (!k.hold || fresh) { go(P.map, B.map, G.mapP / 8, G.mapR / 8); go(P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go(P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); } p.end(); }
-    pass(en, P.march, B.march, R.m); pass(en, P.gather, R.g[i], R.a[i]);
+    const go = (name, q, b, ...x) => { const p = en.beginComputePass(stamp(name)); p.setBindGroup(0, g0); p.setPipeline(q.p); p.setBindGroup(1, b); p.dispatchWorkgroups(...x); p.end(); };
+    if (timed && !tq.busy) tq.names = [];
+    if (tilesDone < tiles.length && k.sky > 0) { const p = en.beginComputePass(); p.setBindGroup(0, g0); p.setPipeline(P.nebula.p); for (let q = 0; q < (opts.skyRate ?? 6) && tilesDone < tiles.length; q++) { p.setBindGroup(1, NB, [tilesDone++ * 256]); p.dispatchWorkgroups(TS / 8, TS / 8); } p.end(); }
+    if (!k.hold || fresh) { go('map', P.map, B.map, G.mapP / 8, G.mapR / 8); go('volume', P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go('light', P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); }
+    pass(en, P.march, B.march, R.m, 3, 1, 'clear', 'march'); pass(en, P.gather, R.g[i], R.a[i], 3, 1, 'clear', 'gather');
     pass(en, P.sky, B.sky, [R.back]); if (starCount) pass(en, P.stars, B.stars, [R.back], 4, starCount, 'load');
     pass(en, P.join, R.j[i], [R.full]);
     for (let q = 0; q < 7; q++) pass(en, P.down, R.db[q], [R.dn[q]]);
     for (let q = 5; q >= 0; q--) pass(en, P.up, R.ub[q], [R.up[q]]);
-    const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); pass(en, P.show, R.s, [out]);
-    dev.queue.submit([en.finish()]); prevVP = cam.vp; n++; fresh = false; return s;
+    const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); pass(en, P.show, R.s, [out], 3, 1, 'clear', 'show');
+    if (timed && !tq.busy) { en.resolveQuerySet(TQ, 0, tq.names.length * 2, tq.r, 0); en.copyBufferToBuffer(tq.r, 0, tq.m, 0, 512); }
+    dev.queue.submit([en.finish()]);
+    if (timed && !tq.busy) { tq.busy = true; tq.m.mapAsync(GPUMapMode.READ).then(() => { const a = new BigInt64Array(tq.m.getMappedRange()); tq.names.forEach((x, q) => { const v = Number(a[q * 2 + 1] - a[q * 2]) / 1e6; tq.ms[x] = +((tq.ms[x] ?? v) * 0.8 + v * 0.2).toFixed(2); }); tq.m.unmap(); tq.busy = false; }); } prevVP = cam.vp; n++; fresh = false; return s;
   }
   async function grab() {                                        // the last picture, as rows of RGBA
     const bpr = Math.ceil(W * 4 / 256) * 256, b = dev.createBuffer({ size: bpr * H, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ }); const e = dev.createCommandEncoder();
     e.copyTextureToBuffer({ texture: R.out }, { buffer: b, bytesPerRow: bpr }, [W, H]); dev.queue.submit([e.finish()]); await b.mapAsync(GPUMapMode.READ);
     const a = new Uint8Array(b.getMappedRange()), o = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) o.set(a.subarray(y * bpr, y * bpr + W * 4), y * W * 4); b.unmap(); return new ImageData(o, W, H);
   }
-  return { dev, frame, resize, grab, errors, restart() { fresh = true; n = 0; }, get size() { return [W, H]; } };
+  return { dev, times: tq?.ms, frame, resize, grab, errors, restart() { fresh = true; n = 0; }, get size() { return [W, H]; } };
 }
 
 function makeStars() {

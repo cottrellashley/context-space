@@ -7,7 +7,7 @@ const B = window.bench = { years: num('m', 2.2) * 1e6, pace: num('pace', 0.25), 
 const want = { az: B.az, el: B.el, dist: B.dist };
 B.eye = () => { const a = B.az * Math.PI / 180, e = B.el * Math.PI / 180, t = B.target; return [t[0] + B.dist * Math.cos(e) * Math.cos(a), t[1] + B.dist * Math.cos(e) * Math.sin(a), t[2] + B.dist * Math.sin(e)]; };
 B.go = (o) => { Object.assign(B, o); Object.assign(want, { az: B.az, el: B.el, dist: B.dist }); };
-B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), source }); fit(); };
+B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), time: q.has('time'), grid: { nr: num('nr', 384), np: num('np', 640), nz: num('nz', 64) }, source }); fit(); };
 const fit = () => { const s = devicePixelRatio * B.dpr; B.look.resize(Math.round(innerWidth * s), Math.round(innerHeight * s)); };
 await B.reload(); addEventListener('resize', fit);
 canvas.addEventListener('pointerdown', (e) => canvas.setPointerCapture(e.pointerId));

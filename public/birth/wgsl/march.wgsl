@@ -13,11 +13,14 @@ fn lightAt(u: f32, a: f32, zr: f32) -> vec4f { return textureSampleLevel(lit, po
 fn even(R2: f32) -> f32 { return pow(R2 + 0.02, S.look.y); }
 
 // Fine streaks below what the volume can hold. They ride on the same eddies, one octave picked at a time.
-fn fine(p: vec3f, r: f32, phi: f32, h: f32, pick: f32, w: f32) -> f32 {
+fn fine(p: vec3f, r: f32, phi: f32, h: f32, pick: f32, w: f32) -> vec2f {
   let o = octave(r); let k = i32(o.x) + select(0, 1, pick < o.y); let e0 = eddy(r, phi, k, 0); var e = e0; if (fract(pick * 7.13) > e0.w) { e = eddy(r, phi, k, 1); }
-  let a = textureSampleLevel(noise, rep, vec3f(log(r) * 13.0 + e.seed, e.turn / TAU * 19.0, p.z / h * 0.6 + e.seed), 0.0);
-  let b = textureSampleLevel(noise, rep, vec3f(log(r) * 41.0 + e.seed, e.turn / TAU * 47.0 + a.x * 0.1, p.z / h * 1.7 + e.seed), 0.0);
-  return (a.x + 0.7 * a.y) * smoothstep(0.02, 0.008, w) + (0.8 * b.x + 0.6 * b.y) * smoothstep(0.006, 0.002, w) ;
+  let qa = vec3f(log(r) * 11.0 + e.seed, e.turn / TAU * 15.0, p.z / h * 0.5 + e.seed); let qb = vec3f(log(r) * 41.0 + e.seed, e.turn / TAU * 43.0, p.z / h * 1.6 + e.seed);
+  let fa = vec4f(1.0, 0.8, 0.6, 0.4) * smoothstep(vec4f(0.024, 0.012, 0.006, 0.003), vec4f(0.010, 0.005, 0.0025, 0.0012), vec4f(w)); let fb = vec4f(0.7, 0.6, 0.5, 0.4) * smoothstep(vec4f(0.006, 0.003, 0.0015, 0.0008), vec4f(0.0025, 0.0012, 0.0006, 0.0003), vec4f(w));
+  let warp = textureSampleLevel(noise, rep, qa * 0.31, 0.0).xyz * 0.12;
+  var n = dot(textureSampleLevel(noise, rep, qa + warp, 0.0), fa); var m = dot(textureSampleLevel(noise, rep, qa + warp - vec3f(0.055, 0.0, 0.035 * sign(p.z)), 0.0), fa);
+  if (fb.x > 0.0) { n += dot(textureSampleLevel(noise, rep, qb + warp, 0.0), fb); m += dot(textureSampleLevel(noise, rep, qb + warp - vec3f(0.06, 0.0, 0.04 * sign(p.z)), 0.0), fb); }
+  return vec2f(n, m);
 }
 // Pebbles have sunk to a thin sheet in the middle, drawn out into ringlets by the turning of the disc.
 fn ringlets(r: f32, phi: f32, fr: f32) -> f32 {
@@ -57,12 +60,12 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
       let rho = exp2(v.x);
       if (rho * dt > 2e-5) {
         let l = lightAt(u, a, zr); let R = length(p);
-        let d = rho * exp(1.7 * fine(p, r, a * TAU, v.y * r, fract(seed * 3.77 + j), max(t * px * 2.0, dt * 0.2) / r) - 0.25);
+        let g = fine(p, r, a * TAU, v.y * r, fract(seed * 3.77 + j), max(t * px * 1.4, dt * 0.05) / r); let d = rho * exp(2.2 * g.x - 0.35); let shade = exp(-S.tone.z * (g.y - 0.6 * g.x));
         let c = dot(rd, p / R); let col = S.sun.rgb / (R * R); let alb = albedo(r);
         // the Sun, through what dust lies on the way, and bounced a few times
         var s = vec3f(0.0); var am = 1.0; var e = 1.0; var gg = 1.0;
         for (var o = 0; o < 3; o++) { s += am * exp(-l.x * E * e) * (0.72 * hg(c, 0.62 * gg) + 0.28 * hg(c, -0.22 * gg)); am *= 0.5; e *= 0.25; gg *= 0.45; }
-        var src = col * (s + exp(-l.y * E * 0.5) * 0.006) * alb;
+        var src = col * (s * shade + exp(-l.y * E * 0.5) * 0.006) * alb;
         // the hot neighbour, from its own side of the disc
         let mu = S.ext.z * sign(p.z + 1e-6); let hot = select(0.0, 1.0, mu > 0.0);
         src += S.extCol.rgb * alb * (hot * exp(-l.y / max(abs(mu), 0.15) * E) * hg(dot(rd, S.ext.xyz), 0.5) * 1.6 + exp(-l.y * E * 0.3) * 0.03);
