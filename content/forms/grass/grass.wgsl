@@ -7,7 +7,7 @@ fn grass_tall(q: vec2f, land: Land, high: f32, r: vec3f) -> f32 {
   let clump = bumps(vec3f(q * 0.32, 3.0), FAR_ROUND).w + 0.6 * bumps(vec3f(q * 0.9, 8.0), FAR_ROUND).w;
   let steep = eased(0.80, 0.93, land.slope.z); let shore = eased(5.0, 12.0, high);
   let much = steep * shore * (1.0 - land.built) * eased(-0.42, 0.30, clump + 0.25 * land.green) ;
-  return select(0.0, (0.10 + 0.26 * r.y * r.y + 0.14 * clump) * mix(0.55, 1.0, much), r.x < 0.08 + 0.92 * much);
+  return select(0.0, (0.15 + 0.30 * r.y * r.y + 0.20 * clump) * mix(0.5, 1.0, much), r.x < 0.08 + 0.92 * much);
 }
 
 fn grass_place(root: vec2f, turn_: f32, lean: f32, along: f32, across: f32, tall: f32, r: vec3f, place: vec2f, beat: f32) -> Blade {
@@ -16,7 +16,7 @@ fn grass_place(root: vec2f, turn_: f32, lean: f32, along: f32, across: f32, tall
   let t = beat * 6.2831853 / 16.0; let gust = sin(t * 4.0 + dot(place, vec2f(0.11, 0.35))) + 0.5 * sin(t * 9.0 + dot(place, vec2f(0.5, 0.9)) + r.x * 5.0) + 0.25 * sin(t * 31.0 + r.y * 60.0);
   let bend = lean * along * along; let push = vec2f(-0.05, -0.16) * (1.0 + 0.7 * gust) * along * along;
   let spin = vec2f(root.x * cos(r.z * 9.0) - root.y * sin(r.z * 9.0), root.x * sin(r.z * 9.0) + root.y * cos(r.z * 9.0));
-  let flat_ = spin * 0.9 + d * bend + push + side * across; let z = along * (1.0 - 0.35 * lean * along);
+  let flat_ = spin * 1.25 + d * bend + push + side * across; let z = along * (1.0 - 0.35 * lean * along);
   return Blade(vec3f(flat_ * tall, z * tall), normalize(vec3f(d * -0.5 + side * across * 6.0, 0.9)), along);
 }
 

@@ -29,7 +29,7 @@ fn gloss(n: vec3f, v: vec3f, l: vec3f, rough: f32, f0: vec3f) -> vec3f {
   let about = select(vec3f(0.07), textureSampleLevel(colours, smooth_stop, square_uv(q, min(k, SQUARES - 1)), min(k, SQUARES - 1), 5.0).rgb, far < 30000.0 && above_sea(p) > 1.0);
   let up = normalize(g); let level = sun * max(dot(up, F.sun), 0.0) + air_sky(g, up, F.sun);
   let sky = air_sky(g, n, F.sun) + max(about - 0.07, vec3f(0.0)) * level * 0.5 * (1.0 - dot(n, up)) * 0.8;
-  let hollow = mix(c.rgb, about, 0.35) * level * (1.0 - open) * 0.42;
+  let hollow = mix(c.rgb, about, 0.35) * level * (1.0 - open) * 0.30;
   var out = c.rgb * (sun * seen * max(nl, 0.0) + sky * open + hollow);
   out += more.rgb * sun * seen * max(-nl, 0.0) + more.rgb * sky * open * 0.4;
   if (ng.a < 0.9) { out += sun * seen * gloss(n, -toward, F.sun, ng.a, vec3f(0.04)); let f = 0.04 + 0.96 * pow(1.0 - max(dot(n, -toward), 0.0), 5.0); out += air_sky(g, reflect(toward, n), F.sun) * f * open * (1.0 - ng.a) * 0.6; }

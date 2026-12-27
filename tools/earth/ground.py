@@ -183,6 +183,8 @@ def build(only=None):
             keep = smooth(35, 95, r); zf = zf + wide_diff * keep
             edge = smooth(126, 108, r) * (ok | inside); edge = np.minimum(edge, gaussian_filter(edge, 1.5 / px)); h2 = h * (1 - edge) + zf * edge
             h = np.where(land, np.maximum(h2, 0.3), h)
+            # earth has washed over the terrace since it was laid. Its stones are drawn, so the ground stays under them
+            past = np.maximum(np.maximum(np.abs(t) - 20.6, np.abs(s_) - 10.8), 0); h = np.minimum(h, 69.85 + past * 0.8)
             lin = (cc.astype(np.float32) / 255) ** 2.2; lin = np.stack([lin[..., i] for i in range(3)])
             # the film was made late in the day: take the broad light and shade out of it, and keep the hue and the fine marks
             lum = lin.mean(0); wide = bl_n(lum, ok, 9 / px); lin = lin / np.maximum(wide, 0.02) * np.clip(gaussian_filter(col.mean(0), 9 / px), 0.05, 0.4)

@@ -702,6 +702,7 @@ async function main() {
   };
 
   if (want.stills) {
+    document.querySelector('form')!.hidden = true;
     // for pictures: draw it so many times over, then say so
     const [w, h] = [Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio)];
     for (let i = 0; i < want.stills; i++) {

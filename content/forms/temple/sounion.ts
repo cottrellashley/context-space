@@ -709,7 +709,7 @@ function base(yard: Yard): void {
 }
 
 /** How the temple stands: the way its front faces, from north through east, and half the length and width of its terrace. */
-export const STANDS = { turn: 104.7, long: 24, wide: 14.5 };
+export const STANDS = { turn: 104.7, long: 20.9, wide: 11.1 };
 
 /** The house of the god inside the columns. */
 function house(yard: Yard): void {

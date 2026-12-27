@@ -32,7 +32,7 @@ fn ruled(s: f32, grade: f32, dark: f32) -> f32 {
   let px = vec2i(v.at.xy); let z = depth_at(px); let toward = way(v.uv); let sea = is_sea(px);
   // the tone and the colour, as the near-real look has them, but broader
   var sum = vec3f(0.0); let o = 1.6; for (var i = 0; i < 9; i++) { let d = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) * o; sum += min(textureSampleLevel(seen, smooth_stop, v.uv + d / F.size, 0.0).rgb, vec3f(4.0)) / 9.0; }
-  let c = agx(sum * exp2(F.exposure + 1.0)); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722));
+  let c = agx(sum * exp2(F.exposure + 0.8)); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722));
   let fibre = 0.012 * noise(vec3f(v.at.xy * 0.35, 1.0)) + 0.010 * noise(vec3f(v.at.xy * 0.045, 2.0));
   let hue = c / max(max(c.r, max(c.g, c.b)), 0.02); let blot = 0.5 + 0.5 * noise(vec3f(v.at.xy * 0.012, 5.0));
   var ink = 0.0; var wash = 0.0; var air = 1.0;
