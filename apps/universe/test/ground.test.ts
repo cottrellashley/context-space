@@ -1,30 +1,44 @@
 import { levels } from '@hkp/depths';
+import { Land } from '@hkp/grow';
 import { describe, expect, it } from 'vitest';
-import { coverAt, heightAt, meant, settingAt, settings } from '../src/ground/setting.ts';
+import { gather } from '../src/ground/nature.ts';
 
-describe('the ground', () => {
+describe('the ground', async () => {
+  const known = await gather();
+  it('has a scene for every spot at every date since the first land', () => {
+    for (const year of [2025, 1752, -3000, -21_000, -3e6, -5e7, -66_049_000, -1.5e8, -5.6e8, -2e9, -3.8e9])
+      for (const [lon, lat] of [
+        [-75.156, 39.951],
+        [25, 0],
+        [15, 25],
+        [100, 62],
+        [-40, 75],
+      ] as const)
+        expect(known.scene(lon, lat, year)?.say, `${lon} ${lat} ${year}`).toBeTruthy();
+  });
+  it('has a leaf to go into where anything has leaves, and none on ice or before there were plants', () => {
+    expect(known.scene(-75.156, 39.951, 1752)?.leaf).toBeDefined();
+    expect(known.scene(25, 0, 1500)?.leaf).toBeDefined();
+    expect(known.scene(-40, 75, 1500)?.leaf).toBeUndefined();
+    expect(known.scene(25, 0, -2e9)?.leaf).toBeUndefined();
+  });
   it('is the same whenever it is come back to', () => {
-    for (const s of settings)
-      for (const [x, z] of [
-        [0, 0],
-        [812.5, -340],
-        [-20000, 9000],
-      ] as const) {
-        expect(coverAt(s, x, z)).toEqual(coverAt(s, x, z));
-        expect(heightAt(s, x, z)).toBe(heightAt(s, x, z));
-      }
-  });
-  it('is another at each of the two dates', () => {
-    const [then, long] = [settingAt(274), settingAt(6.62e7)];
-    expect(then.id).not.toBe(long.id);
-    expect(meant(then, 274) && meant(long, 6.62e7)).toBe(true);
-    // no fields, no houses and no grass before there were any
-    expect(long.town).toBeUndefined();
-    expect(long.fields).toBe(0);
-    expect(long.under.some((g) => g.shape === 'grass')).toBe(false);
-  });
-  it('is dry where the tree with the leaf stands', () => {
-    for (const s of settings) expect(coverAt(s, 0, 0).water).toBe(0);
+    const grown = () => {
+      const land = new Land(known.nature, {});
+      const look = {
+        at: [25, 0] as const,
+        eye: [0, -300, 300] as const,
+        fine: 1 / 700,
+        reach: 1500,
+        year: 1752,
+      };
+      let tiles = land.look(look);
+      for (let i = 0; land.missing && i < 400; i++) tiles = land.look(look);
+      return tiles.map((t) => [t.id, t.things.runs, [...t.things.at.slice(0, 60)]]);
+    };
+    const first = grown();
+    expect(first.length).toBeGreaterThan(3);
+    expect(grown()).toEqual(first);
   });
 });
 

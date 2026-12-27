@@ -1,15 +1,16 @@
 import { thing } from '@hkp/chosen';
 import { Ground, LEAN } from './ground/ground.ts';
-import { meant, SPOT, settingAt } from './ground/setting.ts';
+import { lightAt, morning, paceAt } from './ground/light.ts';
+import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, isRule, MindPanel, ruleOf, subjects, Tether } from '@hkp/border';
-import { MIND, read } from '@hkp/core';
-import { Depths, levels } from '@hkp/depths';
+import { Divide, fieldOf, inCircle, isRule, MindPanel, ruleOf, subjects, Tether } from '@hkp/border';
+import { type Asset, MIND, read } from '@hkp/core';
+import { chain, Depths, levels, wayDown } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
@@ -351,20 +352,55 @@ const thereIs = (id: PlaceId, t: number): boolean =>
               : !isStar(id) || t <= lives[id].born;
 /** As far down as there is anything to see. It goes on by itself when a deeper level is added. */
 const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
-/** Whether the eye is over the one spot whose ground is known at that date. */
-function overSpot(t: number): boolean {
-  if (!land.ready || !meant(settingAt(t), t)) return false;
-  const [x, z] = fromSpot(t);
-  return Math.hypot(x, z) < 6e4;
+/** The piece of land that the ground is measured from. Another one takes its place when the eye has gone far from it. */
+let plot: Spot | undefined;
+/** Where somebody is being taken, so that it is that very piece of land that they come down to. */
+let bound: Spot | undefined;
+/** How high the eye is when it stands on the ground, in metres. */
+const STANDING = 2.5;
+/** From here one sees what goes on round the spot. */
+const AROUND = 22;
+/** Before this no land is known well enough to go down to. */
+const FIRST_LAND = 1.8e9;
+/** Where the middle of the view is, in degrees. */
+function below(): [lon: number, lat: number] {
+  const [x, y, z] = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
+  return [Math.atan2(-z, x) / RAD, Math.asin(clamp(y, -1, 1)) / RAD];
 }
-/** Where the middle of the view is, in metres east and south of the spot. */
-function fromSpot(t: number): [number, number] {
-  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, t);
+/** Where the middle of the view is, in metres east and south of a piece of land. */
+function from(spot: Spot, t: number): [number, number] {
+  const [lon, lat] = earth.carried(spot, t);
   const b = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const p = local(lon, lat);
   const [e, s] = waysAt(lon, lat);
   if (dot(b, p) < 0.9) return [1e9, 1e9];
   return [dot(b, e) * EARTH, dot(b, s) * EARTH];
+}
+/** Where the eye is over the ground that is drawn, if there is ground to go down to at that date. */
+function overLand(t: number): [number, number] | undefined {
+  if (!land.ready || t > FIRST_LAND) return undefined;
+  for (const one of [bound, plot]) {
+    if (!one) continue;
+    const at = from(one, t);
+    if (Math.hypot(...at) > (eye.high > 2e4 ? 3e4 : 2e5)) continue;
+    if (plot !== one) {
+      plot = one;
+      land.settle(one.lon, one.lat);
+    }
+    return at;
+  }
+  plot = earth.crust(...below(), t);
+  if (!plot) return undefined;
+  land.settle(plot.lon, plot.lat);
+  return from(plot, t);
+}
+/** What the ground is like below the eye. */
+const sceneAt = (t: number): Scene | undefined => (overLand(t) ? land.scene(t) : undefined);
+/** How close one can come to the ground. Where there is no leaf to go into, one stands on it. */
+function lowest(t: number): number {
+  const s = sceneAt(t);
+  if (!s) return t > 1.2e5 ? 2.2e6 : 4e4;
+  return land.wet ? 40 : s.leaf || groundHere() ? DEEPEST : STANDING;
 }
 /** East and south at a place, in the frame of the Earth. */
 function waysAt(lon: number, lat: number): [Vec, Vec] {
@@ -376,8 +412,7 @@ function waysAt(lon: number, lat: number): [Vec, Vec] {
 }
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
-  // the coasts of deep time are only known roughly
-  if (id === 'earth') return overSpot(t) ? DEEPEST : t > 1.2e5 ? 2.2e6 : 4e4;
+  if (id === 'earth') return lowest(t);
   if (id === 'comet') return cometLong(t) * 2;
   return isStar(id) ? wide(id, t) * 1.35 : 0;
 }
@@ -401,7 +436,8 @@ const people: readonly Span[] = [
 function under(): { lon: number; lat: number; wide: number } {
   const { frame, radius } = eye.place;
   if (!radius) return { lon: 0, lat: 0, wide: 180 };
-  const b = turned(back(frame), [eye.view[6], eye.view[7], eye.view[8]]);
+  // close to the ground the eye is tipped, and what is under it is still what it was
+  const b = turned(back(frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const reach = Math.acos(clamp(radius / (radius + eye.high), 0, 1));
   const seen = Math.min(reach, (eye.high / radius) * (Math.min(W, H) / focal) * 0.6);
   return {
@@ -486,6 +522,9 @@ function pace(): (ago: number) => number {
       spans: [...earthSpans, ...states, ...own],
     });
   }
+  // whoever stands on the ground wants to see the shadows go round, and not the woods come and go
+  if (at === 'earth' && h < 8e4 && plot)
+    parts.push({ share: smooth(8e4, 2.4e4, h), idle: paceAt(h), spans: [] });
   if (isWorld(at))
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
@@ -500,7 +539,8 @@ function pace(): (ago: number) => number {
           share: p.share,
           speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
         });
-    return together(wishes);
+    // a moment long ago can only be told to about a second
+    return Math.max(together(wishes), Math.abs(t) * 3e-14);
   };
 }
 /** What the guests are told. */
@@ -575,7 +615,7 @@ function rule(): void {
   if (!eye.trip) part(eye.place.id);
   const u = under();
   const change = eye.place.radius ? universe.change : undefined;
-  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()}`;
+  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()} ${!!plot}`;
   if (key === ruled && change === counted) return;
   [ruled, counted] = [key, change];
   speedAt = pace();
@@ -592,7 +632,28 @@ const land = new Ground(chip);
 /** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
 const small = $<HTMLCanvasElement>('#small');
 const engraver = Engraver.on(small, surfaceOf(false));
-const depths = engraver && new Depths(engraver, 1752);
+const leafDepths = engraver && new Depths(engraver, 1752);
+const groundDepths = new Map<string, Depths>();
+/** The kinds of ground that are drawn all the way down, and what they are called in a link. */
+const GROUNDS: Readonly<Record<string, string>> = {
+  ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
+};
+/** The ground that one can go into at the spot. */
+const groundHere = (): string | undefined =>
+  !land.wet && land.under && GROUNDS[land.under] ? land.under : undefined;
+/** Whether the way down leads into the ground: because the reader chose it, or because nothing there has a leaf. */
+const intoGround = (s: Scene | undefined): boolean => !!groundHere() && (land.below || !s?.leaf);
+/** What is inside the thing that the way down leads into. */
+function depthsHere(): Depths | undefined {
+  const made = groundHere();
+  if (!engraver || !made || !intoGround(land.scene(is.ago))) return leafDepths;
+  let own = groundDepths.get(made);
+  if (!own) {
+    own = new Depths(engraver, 1752, wayDown(land.steps, made));
+    groundDepths.set(made, own);
+  }
+  return own;
+}
 let deep = false;
 const names = new Names($<HTMLCanvasElement>('#labels'));
 const tape = new Tape($<HTMLCanvasElement>('#tape'));
@@ -1014,7 +1075,7 @@ function draw(dt: number): void {
     bodies.sort((a, b) => a.at[2] - b.at[2]);
     const sunAt = bodies.find((b) => b.id === 'sun')!.at;
     for (const b of bodies) {
-      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overSpot(is.ago))) continue;
+      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overLand(is.ago))) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
       const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
@@ -1121,16 +1182,23 @@ function draw(dt: number): void {
       });
   }
 
-  if (at === 'earth' && h < 4e5 && overSpot(is.ago)) {
-    const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, is.ago);
+  const ground_ = at === 'earth' && h < 4e5 ? overLand(is.ago) : undefined;
+  const scene = ground_ && land.scene(is.ago);
+  if (ground_ && scene && plot) {
+    const [lon, lat] = earth.carried(plot, is.ago);
     const [e, s] = waysAt(lon, lat);
     const p = local(lon, lat);
     const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
-    chip.same = { ...chip.same, lamp: unit([-0.52, 0.55, 0.72]) };
-    land.draw(settingAt(is.ago), {
-      ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
-      at: fromSpot(is.ago),
+    const light = lightAt(is.ago, lat, speedAt(is.ago));
+    // the Sun lights the ground, and by night and in the rush of years there is one even light
+    const plain = unit([-0.52, 0.55, 0.72]);
+    const lit = light.hours * smooth(-0.05, 0.12, light.sun[1]) * smooth(9e4, 1.2e4, h);
+    chip.same = { ...chip.same, lamp: unit(add(times(plain, 1 - lit), turned(M, light.sun), lit)) };
+    land.draw(scene, {
+      ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, dt, inks },
+      at: ground_,
       ago: is.ago,
+      ...{ light, dark, south: lat < 0 },
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1201,7 +1269,7 @@ function draw(dt: number): void {
   // ---- and everything on the ground of what is held
   said = undefined;
   const { frame: lies, radius } = eye.place;
-  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overSpot(is.ago))) {
+  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overLand(is.ago))) {
     const seen = view(dt);
     const e = turned(back(lies), from(at));
     const lines: number[] = [];
@@ -1221,13 +1289,16 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
-  const low = !!depths && at === 'earth' && h < 1 && overSpot(is.ago) && depths.shows(h, focal, H);
+  const depths = depthsHere();
+  const low = !!depths && at === 'earth' && h < 1 && !!overLand(is.ago) && depths.shows(h, focal, H);
   if (low || deep) {
     engraver!.begin(W, H, sharp, sec);
     small.style.visibility = low ? '' : 'hidden';
     deep = low;
   }
   if (low) {
+    // inside a leaf nothing in the sky has a name
+    list.length = 0;
     engraver!.surface = surfaceOf(dark);
     depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
     for (const w of depths.said)
@@ -1277,24 +1348,28 @@ const SURE = {
 } as const;
 /** What the ground is called from where the eye is. */
 function onGround(): { readonly name: string; readonly say: string } | undefined {
-  if (eye.place.id !== 'earth' || eye.high > 9e4 || !overSpot(is.ago)) return undefined;
-  const s = settingAt(is.ago);
-  const level = deep ? depths?.here : undefined;
-  if (level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
-  if (eye.high < 0.9) return s.leaf;
-  return { name: eye.high < 40 ? s.ground : s.name, say: s.say };
+  if (eye.place.id !== 'earth' || eye.high > 9e4) return undefined;
+  const s = sceneAt(is.ago);
+  const level = deep ? depthsHere()?.here : undefined;
+  if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
+  if (eye.high > 0.9 || !s) return s;
+  const own = intoGround(s) ? chain(land.steps, groundHere()!)[0] : undefined;
+  return own ?? s.leaf ?? s;
+}
+/** What was picked, while that is in view. A subject of the mind is seen here in something that it studies. */
+function inView(): Asset | undefined {
+  const about = seenOf(universe.state.picked);
+  return universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
 }
 function heading(): { readonly name: string; readonly say: string } {
+  const a = inView();
   const low = onGround();
-  if (low) return low;
+  if (low) return a && !eye.trip ? { name: a.name, say: a.say ?? '' } : low;
   const { object, picked } = universe.state;
   // on the way to something it is already named, unless the way there leads past other things
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
     return telling(moment());
   if (said && !eye.trip) return said;
-  // a subject of the mind is seen here in something that it studies, and only while that is in view
-  const about = seenOf(picked);
-  const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
 platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
@@ -1372,13 +1447,37 @@ const withNow = (): string => seenOf(universe.state.picked) ?? universe.state.tr
 /** The two other sides of what the reader is with. Only the one that is not on the page is offered. */
 $('#here .to-rule').addEventListener('click', () => turnTo('rule'));
 $('#here .to-mind').addEventListener('click', () => turnTo('idea'));
-/** The way down to the ground, and from there to the same spot at the other date. */
+/** The way down to the ground, and from there to the same piece of land at another date: long ago, or in 1752. */
 const DATES = [274, 6.62e7] as const;
 $('#here .down').addEventListener('click', () => {
-  const now = settingAt(is.ago);
-  fall(onGround() ? DATES.find((d) => settingAt(d) !== now)! : is.ago > 1.2e5 ? DATES[1] : DATES[0]);
+  if (onGround()) {
+    const now = is.ago;
+    fall(now > 1.2e5 ? DATES[0] : DATES[1], undefined, plot);
+  } else fall(is.ago, undefined, landing(is.ago));
 });
-$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3));
+/** The land that is nearest to the middle of the view, or Philadelphia. */
+function landing(t: number): Spot | undefined {
+  const [lon, lat] = below();
+  for (let r = 0; r < 60; r += 1.5)
+    for (let k = 0; k < (r ? 12 : 1); k++) {
+      const a = (k / 12) * 2 * Math.PI;
+      const y = lat + r * Math.sin(a);
+      if (Math.abs(y) > 88) continue;
+      const x = lon + (r * Math.cos(a)) / Math.max(Math.cos(y * RAD), 0.1);
+      if (t < 1.2e5 && !land.dry(x, y)) continue;
+      const spot = earth.crust(((x + 540) % 360) - 180, y, t);
+      if (spot) return spot;
+    }
+  return earth.crust(PHILADELPHIA.lon, PHILADELPHIA.lat, 0);
+}
+for (const [q, below] of [
+  ['#here .into', false],
+  ['#here .dig', true],
+] as const)
+  $(q).addEventListener('click', () => {
+    land.below = below;
+    fall(is.ago, eye.high > 2e-3 ? DEEPEST : below ? 0.6 : 4e-3, plot);
+  });
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1475,9 +1574,12 @@ function drawTether(): void {
   const page = $('#open').getBoundingClientRect();
   const { edge } = mind.view;
   const box = mind.root.getBoundingClientRect();
-  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip;
   const id = withNow();
-  const follows = ruleFor(id);
+  const rule = ruleFor(id);
+  const follows = rule && inCircle(rule);
+  // a subject has no line, unless what is with the reader follows a rule
+  const own = isRule(mind.view.on) || mind.view.on === 'mathematics' || mind.view.on === undefined;
+  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip && (own || follows);
   const flat = box.y + box.height < page.height - 2 && box.width > page.width - 2;
   const [left, top] = [corner[0] - page.x, corner[1] - page.y];
   // whatever is in the middle of the universe is under the same rules
@@ -1595,12 +1697,17 @@ function layMap(): void {
   const above = here.height > 2 && here.height < height - 40;
   const full = Math.min(beside ? 292 : 330, w - 16);
   const rest = phone ? clamp(height * 0.17, 104, 150) : full;
-  // how far the map reaches into the mind
-  $('#open').style.setProperty('--map-over', `${beside ? rest / 2 + 10 : 0}px`);
+  // how far the map reaches into the mind. Most of it is on the side of the universe, where there is more room
+  const over = beside ? rest * 0.1 : 0;
+  $('#open').style.setProperty('--map-over', `${over && over + 10}px`);
+  // and how much of the corner of each world it takes when one is below the other, for the words to go round it
+  const taken = above && phone ? [rest + 18, rest * 0.465 + 8] : [0, 0];
+  $('#open').style.setProperty('--map-corner-w', `${taken[0]}px`);
+  $('#open').style.setProperty('--map-corner-h', `${taken[1]}px`);
   map.room = {
     ...{ where: 'universe', rest, full },
-    right: beside ? Math.min(here.right - all.left + rest / 2, w - 14) : w - (phone ? 10 : 22),
-    foot: above && phone ? here.top - all.top + rest * 0.43 : height - (phone ? 130 : 106),
+    right: beside ? Math.min(here.right - all.left + over, w - 14) : w - (phone ? 10 : 22),
+    foot: above && phone ? here.top - all.top + rest * 0.465 : height - (phone ? 130 : 106),
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
@@ -1626,6 +1733,23 @@ addEventListener('popstate', () => {
   side.came();
 });
 
+/** A rule that is not about the universe lies outside the circle on the small map, and is mathematics like any other. */
+const onChart = (id: string): string => {
+  const rule = isRule(id.slice(5)) ? ruleOf(id.slice(5)) : undefined;
+  return rule && !inCircle(rule) ? inMind('mathematics') : id;
+};
+/** What is on the page when the Earth is so near that it is the ground, or something that lives there, or what that is made of. */
+function nearType(across: number): string | undefined {
+  if (
+    (eye.trip && eye.trip.to !== 'earth') ||
+    eye.place.id !== 'earth' ||
+    (universe.state.picked ?? 'earth') !== 'earth'
+  )
+    return undefined;
+  if (across > 2e5) return undefined;
+  if (across > 3e-3) return 'lands';
+  return across > 1e-7 ? 'cells' : 'particles';
+}
 function tell(dt = 0): void {
   const { id } = eye.place;
   const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
@@ -1633,9 +1757,10 @@ function tell(dt = 0): void {
   const held = thereIs(id, is.ago) ? out : id;
   const reads = site.view;
   if ($('#open').dataset.opens) return;
+  const across = (eye.high * shorter()) / focal;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
-    at: reads
+    at: (reads
       ? [inMind(reads.subject ?? ''), inMind(fieldOf(reads.subject ?? '')?.id ?? '')]
       : [
           universe.state.picked ?? '',
@@ -1644,8 +1769,10 @@ function tell(dt = 0): void {
           ...(divide.want > 0 && mind.view.on
             ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
             : []),
-        ],
-    across: (eye.high * shorter()) / focal,
+        ]
+    ).map(onChart),
+    across,
+    on: reads ? undefined : nearType(across),
     world: reads
       ? (worldOf(reads.subject && inMind(reads.subject)) ?? 'mind')
       : (worldOf(universe.state.picked) ?? 'matter'),
@@ -1668,9 +1795,10 @@ function tell(dt = 0): void {
   const id_ = withNow();
   $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
   const idea = ideaFor(universe, id_);
-  $('#here .to-rule').hidden =
-    !!eye.trip || !!onGround() || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
-  $('#here .to-mind').hidden = !!eye.trip || !!onGround() || !idea || idea === universe.state.picked;
+  // the ground has no other sides of its own
+  const ground = !!onGround() && !inView();
+  $('#here .to-rule').hidden = !!eye.trip || ground || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
+  $('#here .to-mind').hidden = !!eye.trip || ground || !idea || idea === universe.state.picked;
   write(
     '#here .touch',
     acted > 2 || eye.trip
@@ -1683,17 +1811,33 @@ function tell(dt = 0): void {
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
   const way = $('#here .down');
-  way.hidden = eye.place.id !== 'earth' || !!eye.trip || is.ago > 4.2e8;
+  // whoever looks at one thing down there has other ways to turn
+  const low_ = onGround();
+  way.hidden =
+    eye.place.id !== 'earth' ||
+    !!eye.trip ||
+    is.ago > FIRST_LAND ||
+    !land.ready ||
+    (!!low_ && !!inView()) ||
+    (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
   write(
     '#here .down',
-    onGround()
-      ? settingAt(is.ago) === settingAt(DATES[0])
-        ? 'The same spot 66 million years ago'
-        : 'The same spot in 1752'
+    low_
+      ? is.ago > 1.2e5
+        ? 'The same spot in 1752'
+        : 'The same spot 66 million years ago'
       : 'Go down to the ground',
   );
-  $('#here .into').hidden = !onGround() || !!eye.trip || eye.high > 0.9;
-  write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
+  $('#here .into').hidden = !low_ || !!eye.trip || eye.high > 90 || !land.scene(is.ago)?.leaf;
+  // whoever has gone up again chooses anew
+  if (eye.high > 120 && !eye.trip) land.below = false;
+  const under = groundHere();
+  const [inside, dug] = [eye.high < 2e-3, intoGround(land.scene(is.ago))];
+  // from inside of one there is no way across to the other
+  if (inside && dug) $('#here .into').hidden = true;
+  $('#here .dig').hidden = !low_ || !!eye.trip || eye.high > 90 || !under || (inside && !dug);
+  write('#here .into', inside ? 'Come back up to the leaf' : 'Go into the leaf');
+  if (under) write('#here .dig', `${inside ? 'Come back up to' : 'Go into'} the ${GROUNDS[under]}`);
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
@@ -1708,12 +1852,20 @@ interface Going {
   readonly run?: boolean | undefined;
   readonly seconds?: number | undefined;
 }
-/** All the way from here to the leaf over the spot, at a date. */
-function fall(ago: number, high = 4e-3): void {
-  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, ago);
+/** All the way from here to the leaf over a spot, at a date, or as close as one can come to it. */
+function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void {
+  if (!to || !land.ready) return;
+  // whoever comes down finds a morning in summer, and whoever is there already keeps the hour
+  const stays = when === is.ago && !!onGround() && eye.high < 2e3 && when > 1e-6;
+  const ago = stays ? when : morning(when, earth.carried(to, when)[1]);
+  const high = land.leafy(to, ago) || (stays && groundHere()) ? close : Math.max(close, STANDING);
+  // what is a sea today has no plate, and a plate may not have been there yet
+  if (ago > 1.2e5 && to.plate < 0) return;
+  bound = to;
+  const [lon, lat] = earth.carried(to, ago);
   universe.visit('earth', { year: NOW - ago });
   go_('earth', {
-    ...{ ago, high, run: false },
+    ...{ ago, high, run: true },
     view: facing(places.earth, lon * RAD, lat * RAD),
     seconds:
       3 +

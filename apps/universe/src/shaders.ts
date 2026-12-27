@@ -29,10 +29,10 @@ export const INK = `
     return mix(c, ink, k * (dark > .5 ? .42 : .8));
   }`;
 
-const SHEET_V = `${HEAD}
+export const SHEET_V = `${HEAD}
   out vec2 at; void main() { vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); at = p; gl_Position = vec4(p, 0., 1.); }`;
 
-const STARS = `
+export const STARS = `
   // a star for each small piece of the sky, at the same place whichever way it is reached
   float stars(vec3 d, float px) {
     float k = 0.; 

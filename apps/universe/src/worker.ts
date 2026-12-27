@@ -12,6 +12,13 @@ import {
   steps,
   strokes,
 } from './shapes.ts';
+/** A piece of land, from when until when it was above the sea, in years before 2026. */
+export interface Crust {
+  readonly plate: number;
+  readonly from: number;
+  readonly to: number;
+  readonly ring: number[];
+}
 
 interface Shape {
   readonly kind: string;
@@ -59,6 +66,8 @@ export interface Answer {
   readonly labels?: readonly Label[];
   /** For plates: the moments and the turns of each. For ways: a value for each region at each date. */
   readonly plates?: readonly { at: readonly number[]; turn: readonly (readonly number[])[] }[];
+  /** The lands that the plates carry, as they lie today. */
+  readonly crust?: readonly Crust[];
   readonly values?: { readonly wide: number; readonly tall: number; readonly data: Uint8Array };
   readonly who?: number;
 }
@@ -92,11 +101,13 @@ async function answer(q: Ask): Promise<Answer> {
   const land = new Cutter();
   const edges: number[] = [];
   if (q.want === 'plates') {
+    const crust: Crust[] = [];
     const seat_ = new Map((data.plates as { id: number }[]).map((p, i) => [p.id, i]));
     for (const s of data.shapes as Shape[]) {
       if (s.kind !== 'coast' || !seat_.has(s.plate) || s.hole) continue;
       const ring = steps(s.ring, data.step);
       const tag = [seat_.get(s.plate)!, s.from / 1e6, s.to / 1e6] as const;
+      crust.push({ plate: tag[0], from: s.from, to: s.to, ring: closed(ring) });
       land.add([closed(ring)], tag);
       strokes(ring, tag, edges, true);
     }
@@ -106,6 +117,7 @@ async function answer(q: Ask): Promise<Answer> {
       mesh: land.mesh(),
       lines: { ends: new Float32Array(edges) },
       plates: data.plates,
+      crust,
     };
   }
   if (q.want === 'today') {

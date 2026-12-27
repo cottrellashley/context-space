@@ -38,6 +38,8 @@ export interface Kind {
 export interface MapState {
   /** What the reader is with, in either world: everything that is held or picked. */
   readonly at: readonly string[];
+  /** The type of what fills the page, where that is something smaller than what is held. */
+  readonly on?: string | undefined;
   /** Years before today. */
   readonly ago: number;
   /** The date in words. */
@@ -101,7 +103,7 @@ const RULES = 'mind:rule-physical';
 const MOST = 6;
 /** The open disc fills the frame. */
 const DISC = 113;
-const MIDDLE: Point = [W / 2, 137];
+const MIDDLE: Point = [W / 2, 149];
 const WORLDS: readonly World[] = ['matter', 'mind', 'maths'];
 const NAMES = ['The physical world', 'Mind', 'Mathematics'] as const;
 /** Each place that can be touched is a button, so it can be reached by a keyboard and be read out. */
@@ -384,7 +386,8 @@ export class MiniMap {
 
     const own = new Set<string>();
     const there = new Set(state.at.filter(Boolean));
-    for (const t of TYPES) if (this.#of(t.id).some((x) => there.has(x.id))) own.add(t.id);
+    if (state.on) own.add(state.on);
+    else for (const t of TYPES) if (this.#of(t.id).some((x) => there.has(x.id))) own.add(t.id);
     for (const id of there) {
       if (!id.startsWith('mind:')) continue;
       own.add(id.startsWith('mind:rule-') ? 'rules' : id.slice(5));

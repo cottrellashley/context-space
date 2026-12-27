@@ -7,13 +7,19 @@ export interface Rule {
   readonly id: string;
   readonly name: string;
   readonly say: string;
-  /** Where it is in the circle, from -1 to 1 across and down. */
+  /** Where it is in the circle, from -1 to 1 across and down. What is not about the universe is further out than that. */
   readonly at: readonly [number, number];
   /** The wider rule that this is a case of. */
   readonly of?: string;
   /** What is before the distance in the formula. */
   readonly formula?: string;
-  readonly picture: 'waves' | 'push' | 'pull' | 'curve' | 'threads' | 'orbit' | 'light';
+  readonly picture: 'waves' | 'push' | 'pull' | 'curve' | 'threads' | 'orbit' | 'light' | 'cloud' | 'polygon';
+  /** What a reader can change about it. */
+  readonly change: readonly (keyof Knobs)[];
+  /** Mathematics that it is written with. */
+  readonly uses?: string;
+  /** What else in either world leads to it, by name. A thing that it is `seen` in need not be here. */
+  readonly about?: readonly string[];
   /** Something in the universe that follows it. */
   readonly seen?: string;
   /** The idea in the mind of whoever found it. */
@@ -36,11 +42,19 @@ const FRANKLIN = {
   title: 'The Franklin Institute, Benjamin Franklin and the kite experiment',
   url: 'https://fi.edu/benjamin-franklin/kite-key-experiment',
 };
+const HYDROGEN = {
+  title: 'HyperPhysics, The most probable radius',
+  url: 'https://hyperphysics.gsu.edu/hbase/quantum/hydr.html',
+};
+const POLYGONS = {
+  title: 'Joel Feldman, Archimedes’ computation of pi',
+  url: 'https://personal.math.ubc.ca/~feldman/m120/archimedesPi.pdf',
+};
 export const rules: readonly Rule[] = [
   {
     ...{ id: 'rule-spreading', name: 'Weaker with distance', at: [0, -0.7], picture: 'waves', source: HYPER },
     say: 'What spreads evenly from a point has more room to fill the further it goes.',
-    formula: '1',
+    ...{ formula: '1', change: ['power'], uses: 'rule-pi' },
   },
   {
     ...{
@@ -51,7 +65,8 @@ export const rules: readonly Rule[] = [
       picture: 'push',
     },
     say: 'Two charges of the same kind push each other away, and less so when they are further apart.',
-    ...{ formula: 'F = k q Q', found: 'electric-force-law', source: APS },
+    ...{ formula: 'F = k q Q', found: 'electric-force-law', source: APS, change: ['power'] },
+    about: ['mind:em', 'electric-force-law', 'lightning-is-electricity'],
   },
   {
     ...{
@@ -63,7 +78,7 @@ export const rules: readonly Rule[] = [
       source: HYPER,
     },
     say: 'Any two things pull each other together, and less so when they are further apart.',
-    formula: 'F = G m M',
+    ...{ formula: 'F = G m M', change: ['power'] },
   },
   {
     ...{
@@ -74,40 +89,59 @@ export const rules: readonly Rule[] = [
       picture: 'curve',
     },
     say: 'A light looks fainter the further away it is.',
-    ...{ formula: 'B = k L', source: HYPER },
+    ...{ formula: 'B = k L', source: HYPER, change: ['power'] },
   },
   {
     ...{
       id: 'rule-threads',
       name: 'Threads on the string',
-      at: [-0.64, 0.74],
+      at: [-0.66, 0.74],
       of: 'rule-electric',
       picture: 'threads',
     },
     say: 'Every thread has the same kind of charge, so they push each other away and stand up.',
     ...{ seen: 'kite-experiment', found: 'electric-force-law', source: FRANKLIN },
+    change: ['charge', 'power'],
   },
   {
     ...{
       id: 'rule-orbit',
       name: 'A moon on its way round',
-      at: [0, 0.74],
+      at: [0.22, 0.74],
       of: 'rule-gravity',
       picture: 'orbit',
     },
     say: 'With this rule the path closes, and the moon comes round to where it was.',
-    ...{ seen: 'moon', source: BERTRAND },
+    ...{ seen: 'moon', source: BERTRAND, change: ['power'] },
+  },
+  {
+    ...{
+      id: 'rule-cloud',
+      name: 'The cloud of an electron',
+      at: [-0.22, 0.74],
+      of: 'rule-electric',
+      picture: 'cloud',
+    },
+    say: 'The nucleus pulls the electron in. The rule tells where it is likely to be found, and not where it is.',
+    ...{ seen: 'atom-in-a-leaf', found: 'electron-wave-rule', source: HYDROGEN, change: ['pull'] },
+    about: ['mind:quantum', 'electron', 'electron-wave-rule', 'atoms-have-parts'],
   },
   {
     ...{
       id: 'rule-starlight',
       name: 'The light of a star',
-      at: [0.64, 0.74],
+      at: [0.66, 0.74],
       of: 'rule-brightness',
       picture: 'light',
     },
     say: 'Twice as far away, the same light has four times the area to cover.',
-    ...{ seen: 'sun', source: HYPER },
+    ...{ seen: 'sun', source: HYPER, change: ['power'] },
+  },
+  {
+    // it is not a rule about the universe, so it is outside the circle
+    ...{ id: 'rule-pi', name: 'Pi', at: [1.36, -0.7], picture: 'polygon', source: POLYGONS },
+    say: 'How many times the width of a circle goes round it. Nothing in the universe is quite round, and much comes close.',
+    ...{ found: 'pi-between-two-numbers', change: ['sides'], about: ['pi-between-two-numbers'] },
   },
 ];
 /** The circle itself, which has a name of its own on the map. */
@@ -130,6 +164,8 @@ export const ruleSpots = [
   })),
 ];
 export const isRule = (id: string | undefined): boolean => id === CIRCLE.id || !!ruleOf(id);
+/** Whether it is one of those that the universe follows. */
+export const inCircle = (r: Rule): boolean => Math.hypot(...r.at) < 1.1;
 export const ruleOf = (id: string | undefined): Rule | undefined => rules.find((r) => r.id === id);
 
 /** What a reader can change. In the universe the power is 2. */
@@ -137,8 +173,17 @@ export interface Knobs {
   readonly power: number;
   /** How much charge there is on the string, from 0 to 1. */
   readonly charge: number;
+  /** How hard the nucleus pulls, as so many times that of hydrogen. */
+  readonly pull: number;
+  /** How many sides there are to the shapes on both sides of the circle. */
+  readonly sides: number;
 }
-export const TRUE: Knobs = { power: 2, charge: 0.7 };
+export const TRUE: Knobs = { power: 2, charge: 0.7, pull: 1, sides: 6 };
+/** Once round a shape of so many sides, for a circle 1 wide: from inside the circle, and from outside it. */
+export const round = (sides: number): readonly [number, number] => [
+  sides * Math.sin(Math.PI / sides),
+  sides * Math.tan(Math.PI / sides),
+];
 /** How much is left at so many times the distance. */
 export const left = (times: number, power: number): number => times ** -power;
 
@@ -198,6 +243,34 @@ export class Threads {
     for (const [i, t] of turn.entries()) {
       const next = this.#up[i]! + Math.min(0.05, dt) * 5 * (t * 6 - this.#up[i]!);
       this.#up[i] = Math.min(1.5, Math.max(0.02, next));
+    }
+  }
+}
+
+/** How far from the nucleus the electron of hydrogen is found most often, in the picture. */
+const NEAREST = 0.26;
+/**
+ * Where an electron would be found, if somebody looked again and again. How often it is found at some distance follows the
+ * rule for the lowest state of one electron. The nearest and the likeliest distance is as many times less as the pull is more.
+ */
+export class Cloud {
+  readonly dots: { readonly way: readonly [number, number, number]; readonly far: number; age: number }[] =
+    [];
+  #due = 0;
+  /** A distance from the nucleus, as chance has it. It is NEAREST that comes up most. */
+  static far(chance: () => number = Math.random): number {
+    // the sum of three such waits has just the shape of the rule: r² times a fall by the same share at each step
+    return (-Math.log((1 - chance()) * (1 - chance()) * (1 - chance())) / 2) * NEAREST;
+  }
+  step(dt: number): void {
+    for (const d of this.dots) d.age += dt;
+    while (this.dots[0] && this.dots[0].age > 9) this.dots.shift();
+    this.#due += Math.min(0.1, dt) * 70;
+    for (; this.#due > 1; this.#due--) {
+      const z = 2 * Math.random() - 1;
+      const a = Math.random() * 2 * Math.PI;
+      const w = Math.sqrt(1 - z * z);
+      this.dots.push({ way: [w * Math.cos(a), w * Math.sin(a), z], far: Cloud.far(), age: 0 });
     }
   }
 }

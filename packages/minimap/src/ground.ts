@@ -7,11 +7,11 @@ export type Point = readonly [number, number];
 
 /** The map at its own size, in pixels. */
 export const W = 330;
-export const H = 282;
+export const H = 306;
 /** The part of it that a world fills when the reader goes into it. */
-export const FRAME: Rect = [8, 24, 314, 211];
+export const FRAME: Rect = [8, 24, 314, 235];
 /** The foot of the mountain, which is also the axis of scale. */
-export const FOOT = 235;
+export const FOOT = 259;
 export const LEFT = 15;
 const RIGHT = 319;
 /** The axis of scale goes from the Planck length to the edge of what can be seen, in powers of ten of a metre. */
@@ -22,7 +22,7 @@ export const along = (size: number): number =>
 export const sizeAt = (x: number): number => mix(SMALLEST, LARGEST, clamp((x - LEFT) / (RIGHT - LEFT)));
 /** The lowest band holds a name of its own, so it is higher than the others. */
 const LOW = 33;
-const STEP = 19;
+const STEP = 20;
 export const up = (level: number): number => FOOT - (level < 1 ? level * LOW : LOW + (level - 1) * STEP);
 export const SUMMIT: Point = [along(-1.9), along(1.4)];
 
@@ -134,7 +134,7 @@ export const carried = (from: Rect, to: Rect, [x, y]: Point): Point => [
 export const inside = ([x, y, w, h]: Rect, [u, v]: Point): Point => [x + u * w, y + v * h];
 
 /** The sky over the summit is the mind, and mathematics is a map inside it. */
-export const SKY: Rect = [27, 25, 292, 60];
+export const SKY: Rect = [27, 24, 292, 57];
 /** Where the map of mathematics lies in the mind, as parts of it: when it is the sky, and when it fills the frame. */
 const FAR: Rect = [0.034, 0.36, 0.41, 0.52];
 export const NEAR: Rect = [0.32, 0.17, 0.42, 0.31];

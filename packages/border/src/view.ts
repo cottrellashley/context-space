@@ -13,7 +13,7 @@ import {
   subjects,
 } from './mind.ts';
 import { RuleMap } from './rule-map.ts';
-import { CIRCLE, isRule, ruleOf, ruleSpots } from './rules.ts';
+import { CIRCLE, inCircle, isRule, ruleOf, ruleSpots } from './rules.ts';
 
 /** A name on the page. The universe draws them, so that all names look alike and none covers another. */
 export interface Label {
@@ -104,11 +104,12 @@ export class MindView {
       ? w - wide - 22
       : Math.max(this.#half[0], Math.min((this.#left + w - 64) / 2, w - wide - 44));
     // the whole circle stands higher, for its names to clear the map
-    const at = phone ? 54 + wide : this.#clear - (ruleOf(this.on) ? 22 : 72);
+    const at = phone ? 54 + wide : this.#clear - (ruleOf(this.on) ? 22 : 62);
     const one = this.#inside * (ruleOf(this.on) ? 1 : 0);
     return [
-      mix(this.#half[0], x, one),
-      mix(y, phone && !ruleOf(this.on) ? this.#clear - 10 : at, this.#inside),
+      // the circle makes some room for the map as well
+      mix(this.#half[0] + (phone ? 0 : (this.#left - 28) * 0.6 * this.#inside), x, one),
+      mix(y, phone && !ruleOf(this.on) ? this.#clear - 50 : at, this.#inside),
     ];
   }
   /** The middle of what the words at the head and at the foot leave free. */
@@ -134,6 +135,8 @@ export class MindView {
   };
   /** Where the line to the universe leaves, if that is on the panel. */
   get edge(): Point | undefined {
+    const own = ruleOf(this.on);
+    if (own && !inCircle(own)) return undefined;
     const [x, y] = this.rules.edge(this.#put, this.#unit * this.look.m, this.on);
     const { w, h } = this.#size;
     // when the circle is wider than the panel, the line leaves from where the two meet
@@ -169,7 +172,10 @@ export class MindView {
   /** One step back: from a subject to its field, and then to the whole mind. */
   back(): void {
     const at = this.on;
-    const up = isRule(at) && at !== CIRCLE.id ? (ruleOf(at)!.of ?? CIRCLE.id) : undefined;
+    const up =
+      isRule(at) && at !== CIRCLE.id
+        ? (ruleOf(at)!.of ?? (inCircle(ruleOf(at)!) ? CIRCLE.id : undefined))
+        : undefined;
     this.onchoose?.(up ?? (at && (subjects.has(at) || isRule(at)) ? fieldOf(at)!.id : undefined), true);
   }
   /** Goes to a part of the map. It is there at once if nobody can see it. */
@@ -541,7 +547,7 @@ export class MindView {
       c.lineTo(x - 70, at);
       labels.push({
         key: `held ${n.id} ${i}`,
-        text: `${Math.floor(h.year)}  ${h.name}`,
+        text: `${h.year < 1 ? `${1 - Math.floor(h.year)} BC` : Math.floor(h.year)}  ${h.name}`,
         x: x - 56,
         y: at,
         size: small ? 15 : 17,

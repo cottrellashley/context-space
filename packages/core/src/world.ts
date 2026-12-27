@@ -224,7 +224,8 @@ export class World {
   get reach(): number {
     const { across } = this.view;
     if (this.#mind) return across * this.#sight.corner;
-    return reachOf(across, this.#sight, this.#radius);
+    // no place is known that well, and the ground has moved by metres since, so what is there stays there from close by
+    return Math.max(100, reachOf(across, this.#sight, this.#radius));
   }
   get #radius(): number | undefined {
     return this.#things.objects[this.#ground]?.radius;

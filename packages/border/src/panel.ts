@@ -2,7 +2,7 @@ import './style.css';
 import { el } from './el.ts';
 import { hands } from './hands.ts';
 import { RuleFoot } from './rule-foot.ts';
-import { isRule, ruleOf } from './rules.ts';
+import { inCircle, isRule, ruleOf, rules } from './rules.ts';
 import { type Label, MindView, type Note } from './view.ts';
 
 /** Whoever draws the names of the universe draws these as well, so that all names look alike. */
@@ -37,6 +37,8 @@ export class MindPanel {
   readonly #read = el('button');
   readonly #rule = el('button');
   readonly #wider = el('button');
+  /** From a rule to the mathematics that it is written with, and back. */
+  readonly #uses = el('button');
   readonly #far = el('button');
   readonly #foot: RuleFoot;
   readonly #head = el('div', 'mind-head');
@@ -53,21 +55,22 @@ export class MindPanel {
       'aria-label',
       'The mind. Drag to move over it, and pinch or scroll to come closer or go further away.',
     );
-    this.#read.type = this.#rule.type = this.#wider.type = this.#far.type = 'button';
+    this.#read.type = this.#rule.type = this.#wider.type = this.#uses.type = this.#far.type = 'button';
     this.#read.textContent = 'Read about it';
     this.#far.textContent = 'The whole mind';
-    this.#head.append(this.#title, this.#say, this.#read, this.#rule, this.#wider, this.#far);
+    this.#head.append(this.#title, this.#say, this.#read, this.#rule, this.#wider, this.#uses, this.#far);
     this.root.setAttribute('aria-label', 'The mind');
     this.view = new MindView(this.#canvas);
-    const { rules } = this.view;
+    const run = this.view.rules;
     this.#foot = new RuleFoot(
-      () => rules.knobs,
+      () => run.knobs,
       (to) => {
-        rules.knobs = to;
+        run.knobs = to;
       },
     );
     this.root.append(this.#canvas, names, this.#head, this.#foot.root);
     this.#wider.addEventListener('click', () => this.view.back());
+    this.#uses.addEventListener('click', () => this.view.onchoose?.(this.#tied()?.id, false));
     this.#names = asks.writer(names);
     this.#read.addEventListener('click', () => this.view.on && asks.read(this.view.on));
     this.#rule.addEventListener('click', () => asks.turn(this.view.on)?.());
@@ -80,6 +83,10 @@ export class MindPanel {
       view: this.view,
       touched: () => asks.touched(),
     });
+  }
+  #tied() {
+    const rule = ruleOf(this.view.on);
+    return rule && (ruleOf(rule.uses) ?? rules.find((r) => r.uses === rule.id));
   }
   /** Where it lies on the page, in pixels. */
   place(
@@ -126,8 +133,16 @@ export class MindPanel {
     if (this.#rule.textContent !== turn) this.#rule.textContent = turn;
     this.#wider.hidden = !inside;
     const up = ruleOf(rule?.of);
-    const wider = up ? `The rule it follows: ${up.name}` : rule ? 'All of these rules' : 'All of mathematics';
+    const wider = up
+      ? `The rule it follows: ${up.name}`
+      : rule && inCircle(rule)
+        ? 'All of these rules'
+        : 'All of mathematics';
     if (this.#wider.textContent !== wider) this.#wider.textContent = wider;
+    const tied = this.#tied();
+    this.#uses.hidden = !tied;
+    const uses = tied ? `${rule?.uses ? 'It uses' : 'What uses it'}: ${tied.name}` : '';
+    if (this.#uses.textContent !== uses) this.#uses.textContent = uses;
     this.#far.hidden = inside || look.m < 1.2;
     this.#foot.show(rule);
     const here = this.root.getBoundingClientRect();
@@ -135,7 +150,7 @@ export class MindPanel {
     this.view.room(
       last.getBoundingClientRect().bottom - here.y + 10,
       this.#foot.root.offsetHeight + 10,
-      this.#foot.root.offsetLeft,
+      28 + (Number.parseFloat(getComputedStyle(this.root).getPropertyValue('--map-over')) || 0),
     );
     this.root.classList.toggle('mind-rule', !!rule);
     const boxes = [...this.#head.children, this.#foot.root, ...this.#asks.over()].map((e) => {
