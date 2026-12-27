@@ -36,7 +36,7 @@ fn north_at(at: Ground) -> vec3f {
 }
 
 /// How steeply the bumps are taken for chance. Tried out until as much lies under 0.1 as should.
-const LUCK = 5.0;
+const LUCK = 7.75;
 
 /// The spot that lies so far away on the ground, in metres.
 fn moved(at: Ground, d: vec3f) -> Ground {
@@ -58,32 +58,39 @@ fn lie_of(at: Ground) -> Lie {
   return Lie(slope, -climbs / max(slope, 1e-4));
 }
 
-/// Chance that is the same for spots close by, and evenly spread from 0 to 1 over the land. `size` is in metres.
+/// Chance that is the same for spots close by, and spread round 0 over the land as chance is: a tenth lies below -2.2, and a tenth above 2.2. `size` is in metres.
 fn luck(at: Ground, size: f32, seed: f32) -> f32 {
   let s = exp2(round(log2(size)));
   // bent, so that nobody sees the net under it
   let p = at.metres + bumps(at.metres / 512.0 + seed, vec3i(16)).xyz * s * 0.45 + vec3f(517.0, 1291.0, 211.0) * seed;
   let every = vec3i(i32(8192.0 / s));
   let b = bumps(p / s, every).w + 0.55 * bumps(p * 2.0 / s, every * 2).w + 0.3 * bumps(p * 4.0 / s, every * 4).w;
-  // the bumps lie round 0 as chance does, so this is how many lie below
-  return clamp(1.0 / (1.0 + exp(-b * LUCK)), 0.002, 0.998);
+  return b * LUCK;
 }
 
-/// Turns even chance into the kind with which the largest wins as often as it has a share.
-fn bid(share: f32, chance: f32) -> f32 {
-  return log(max(share, 1e-6)) - log(-log(chance));
+/// The largest bid wins, and wins as often as its share says.
+fn bid(share: f32, luck_: f32) -> f32 {
+  let below = clamp(1.0 / (1.0 + exp(-luck_)), 0.0005, 0.9995);
+  return log(max(share, 1e-6)) - log(-log(below));
 }
 
-/// How well the land suits each: woods and scrub on slopes, olives lower down, fields where it is level.
+/// The luck of a whole plot: some from the land around it, and some of its own.
+fn luck_of_plot(at: Ground, own: f32, seed: f32) -> f32 {
+  let mine = log(clamp(own, 0.001, 0.999) / clamp(1.0 - own, 0.001, 0.999));
+  return 0.8 * luck(at, 512.0, seed) + 0.6 * mine;
+}
+
+/// How well the land suits each: woods and scrub on slopes, olives lower down, fields where it is level. In hilly country each
+/// of them is about 1 on average, so that the shares come out as they should.
 fn suits(at: Ground, slope: f32) -> vec4f {
   let level = eased(0.22, 0.03, slope);
   let high = eased(250.0, 700.0, at.height);
   let bare = eased(0.75, 1.3, slope);
   return vec4f(
-    (0.45 + 1.1 * (1.0 - level) + 0.8 * high) * (1.0 - bare),
-    (0.60 + 0.8 * (1.0 - level)) * (1.0 - 0.7 * bare),
-    (0.35 + 1.6 * eased(0.40, 0.08, slope) * (0.4 + 0.6 * (1.0 - level))) * (1.0 - high) * (1.0 - bare),
-    (0.06 + 1.9 * level) * (1.0 - high),
+    (0.50 + 1.2 * (1.0 - level) + 0.9 * high) * (1.0 - bare),
+    (0.65 + 0.9 * (1.0 - level)) * (1.0 - 0.7 * bare),
+    (0.30 + 1.25 * eased(0.40, 0.08, slope) * (0.4 + 0.6 * (1.0 - level))) * (1.0 - high) * (1.0 - bare),
+    (0.05 + 1.60 * level) * (1.0 - high),
   );
 }
 
@@ -102,8 +109,8 @@ fn cover_at(at: Ground, slope: f32) -> Cover {
   let farm = suits(middle, lie.slope);
   let wide = 512.0;
   let farmed = vec2f(
-    bid(state.olives * farm.z, mix(luck(middle, wide, 3.0), plot.own.x, 0.35)),
-    bid(state.fields * farm.w, mix(luck(middle, wide, 4.0), plot.own.y, 0.35)),
+    bid(state.olives * farm.z, luck_of_plot(middle, plot.own.x, 3.0)),
+    bid(state.fields * farm.w, luck_of_plot(middle, plot.own.y, 4.0)),
   );
   let wild = vec3f(
     bid(max(1.0 - state.woods - state.scrub - state.olives - state.fields, 0.0), luck(at, wide * 0.5, 5.0)),

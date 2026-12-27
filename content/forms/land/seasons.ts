@@ -35,8 +35,8 @@ const DAYS = 365;
 export const inSeason = (year: Year, time: number): Shade => {
   const day = (time - Math.floor(time)) * DAYS;
   const next = year.findIndex(([d]) => d > day);
-  const [to, b] = year[next < 0 ? 0 : next]!;
-  const [from, a] = year.at((next < 0 ? 0 : next) - 1)!;
+  const [to, b] = year[Math.max(next, 0)]!;
+  const [from, a] = year.at(Math.max(next, 0) - 1)!;
   const wide = (to - from + DAYS) % DAYS;
   const t = ((day - from + DAYS) % DAYS) / wide;
   const ease = t * t * (3 - 2 * t);
