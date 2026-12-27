@@ -9,6 +9,7 @@ import {
   type LonLat,
   type Nature,
   ruled,
+  type Setting,
   type Tile,
   toLonLat,
   WATER,
@@ -16,6 +17,7 @@ import {
 import { type Mat, type Shape, STILL, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
+import { built, type Form, forms } from './houses.ts';
 import { type Light, leafed } from './light.ts';
 import { house, leaf, leaves, models, twig } from './models.ts';
 import { type Found, gather, type Look as Kin } from './nature.ts';
@@ -121,6 +123,8 @@ interface Known extends Found {
 }
 /** From so high the spot that the leaf is over goes along with the view, and below that it stays. */
 const HOLD = 900;
+/** From how many metres off a village draws whoever comes down. */
+const HOME = 12_000;
 const tint = (hex: string): Vec =>
   [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255) as unknown as Vec;
 
@@ -172,6 +176,7 @@ export class Ground {
     this.#home = frameAt(fromLonLat(this.#at));
     this.#waters.clear();
     this.#spot = [0, 0];
+    this.#homely = false;
     this.#stood = '';
     this.wet = false;
     for (const [tile, l] of this.#laid) Object.assign(l, this.#place(tile));
@@ -237,7 +242,8 @@ export class Ground {
 
   /** The place that is looked at: the ground below the middle of the view, and from close by the leaf over the spot. */
   #aim(at: readonly [number, number], high: number, up: number): Vec {
-    const u = smooth(HOLD, 60, high);
+    // a village can be some way off, so the eye sets out for it from higher up
+    const u = this.#homely ? smooth(2e4, 900, high) : smooth(HOLD, 60, high);
     const [x, z] = this.#spot;
     return [at[0] + (x - at[0]) * u, (this.#base ?? 0) + up * u, at[1] + (z - at[1]) * u];
   }
@@ -341,18 +347,27 @@ export class Ground {
    * nearest dry one is taken, as long as the eye is still high enough for that not to be a jump.
    */
   #level(tiles: readonly Tile[], at: readonly [number, number], high: number): void {
-    if (high > HOLD && !this.wet) this.#spot = [at[0], at[1]];
+    // someone's village stays the one that is gone to, as long as nobody looks elsewhere
+    const [ox, oz] = this.#from;
+    const held = this.#homely && !this.#anew && high < 3e4;
+    const due = this.whole || this.#frames % 12 === 0;
+    const same = held && (!due || Math.hypot(at[0] - ox, at[1] - oz) < 300 + high * 0.15);
+    if (high > HOLD && !this.wet && !same) this.#spot = [at[0], at[1]];
     let best: { level: number; high: number; wet: boolean } | undefined;
     let dry: { off: number; x: number; z: number } | undefined;
+    // villages are looked for now and then, and not in every picture
+    const homes: Vec[] = [];
     const free = high > HOLD * 0.4 || this.#anew;
-    const wants = free && high < 6e4;
-    const [sx, sz] = high > HOLD ? at : this.#spot;
+    const wants = free && high < 6e4 && !same;
+    const seeks = wants && high > HOLD && due;
+    const [sx, sz] = high > HOLD && !same ? at : this.#spot;
     for (const tile of tiles) {
       const { off } = this.#lay(tile);
       const away = Math.hypot(off[0] - sx, off[2] - sz);
       const over = away < tile.wide && !(best && tile.level <= best.level);
-      if (!over && !(wants && away < 6000 + tile.wide)) continue;
-      const { n, at: p, cover, bank, aside, half } = tile.ground;
+      if (!over && !(wants && away < HOME + tile.wide)) continue;
+      const { n, at: p, cover, bank, aside, half, whose, patch } = tile.ground;
+      const lived = tile.settings.map((o) => o && this.#homes(o));
       let [near, k0] = [Number.POSITIVE_INFINITY, 0];
       const wet = (k: number, room = 6): boolean => {
         if (cover[k * 4 + 3]! > 110 || bank[k]! < room) return true;
@@ -365,21 +380,96 @@ export class Ground {
         const d = Math.hypot(x - sx, z - sz);
         if (d < near) [near, k0] = [d, k];
         if (wants && d < (dry?.off ?? 6000) && !wet(k, 32)) dry = { off: d, x, z };
+        // where people live, and not in the midst of it, so that the houses are in front of whoever comes down
+        if (seeks && d < HOME && lived[whose[k]!]?.[patch[k]!] && !wet(k, 12))
+          homes.push(d < tile.wide / n ? [sx, sz, d] : [x, z, d]);
       }
       if (over && near < (tile.wide / n) * 1.5)
         best = { level: tile.level, high: p[k0 * 3 + 2]!, wet: wet(k0) };
     }
     if (!best) return;
-    if (free) {
+    // one with much around it is worth going further for than a hut on its own
+    let [home, least] = [undefined as Vec | undefined, Number.POSITIVE_INFINITY];
+    for (const p of homes.slice(0, 600)) {
+      const round = homes.filter((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 260).length;
+      const cost = p[2] / 1000 - Math.min(round, 10) * 0.6;
+      if (cost < least) [home, least] = [p, cost];
+    }
+    if (free && !same) {
+      this.#from = [at[0], at[1]];
       this.wet = best.wet && !dry;
-      if (best.wet && dry) this.#spot = [dry.x, dry.z];
+      if (home && high > HOLD) this.#spot = [home[0], home[1]];
+      else if (best.wet && dry) this.#spot = [dry.x, dry.z];
       else if (high > HOLD) this.#spot = [at[0], at[1]];
+      if (high > HOLD) this.#homely = !!home;
+      this.#housed = false;
     }
     const jumps = this.whole || this.#anew;
     if (this.#anew && !this.#known?.land.missing && !this.#known?.land.behind) this.#anew = false;
     const now = this.#base ?? best.high;
     this.#base = jumps || Math.abs(now - best.high) < 1e-3 ? best.high : now + (best.high - now) * 0.2;
   }
+
+  /**
+   * The house of the village that one comes down to: one near by with few trees before it, so that it can be seen. The spot is
+   * a little in front of it. From higher up the houses are not there yet, and from lower down it would be a jump.
+   */
+  #housed = false;
+  #before(tiles: readonly Tile[], year: number, high: number): void {
+    const { land, looks } = this.#known!;
+    if (!this.#homely || this.#housed || high > 2600 || high < HOLD || land.behind || land.missing) return;
+    this.#housed = true;
+    const [sx, sz] = this.#spot;
+    const homes: Vec[] = [];
+    const trees: (readonly [number, number])[] = [];
+    for (const tile of tiles) {
+      const { own, off } = this.#lay(tile);
+      if (Math.hypot(off[0] - sx, off[2] - sz) > tile.wide + 700) continue;
+      const { runs, at, wide, high: tall, from, to } = tile.things;
+      for (const { kind, first, count } of runs) {
+        const shape = looks[kind]?.shape;
+        const home = shape === 'house';
+        if (!home && shape !== 'broadleaf' && shape !== 'conifer' && shape !== 'palm') continue;
+        for (let i = first; i < first + count; i++) {
+          if (year < from[i]! || year > to[i]!) continue;
+          const [a, b] = [at[i * 3]!, at[i * 3 + 1]!];
+          const x = own[0] * a - own[2] * b + off[0];
+          const z = own[6] * a - own[8] * b + off[2];
+          if (Math.hypot(x - sx, z - sz) > 700) continue;
+          if (home) homes.push([x, z, wide[i]!]);
+          else if (tall[i]! > 3) trees.push([x, z]);
+        }
+      }
+    }
+    let least = Number.POSITIVE_INFINITY;
+    for (const [x, z, wide] of homes) {
+      const spot = [x - 3, z + wide / 2 + 9] as const;
+      // the eye comes from the south, so what stands there would hide the house
+      const before = ([a, b]: readonly number[]): boolean =>
+        Math.abs(a! - x) < 18 && b! > z + 4 && b! < z + 80;
+      const hidden = trees.filter(before).length + 2 * homes.filter(before).length;
+      const round = homes.filter(([a, b]) => b < z + 4 && Math.hypot(a - x, b - z + 25) < 45).length;
+      const cost = hidden * 2.5 - Math.min(round, 6) + Math.hypot(x - sx, z - sz) / 150;
+      if (cost < least) [least, this.#spot] = [cost, spot];
+    }
+  }
+  /** Which patches of a country people have their houses or tents on. */
+  readonly #lived = new WeakMap<Setting, readonly boolean[]>();
+  #homes(o: Setting): readonly boolean[] {
+    const known = this.#lived.get(o);
+    if (known) return known;
+    const found = o.patches.map(({ holds }) =>
+      holds.some(({ kind, many }) => {
+        if (this.#known?.looks[kind]?.shape !== 'house') return false;
+        return (typeof many === 'number' ? many : many[1]) > 100;
+      }),
+    );
+    this.#lived.set(o, found);
+    return found;
+  }
+  /** Whether the spot is a village that was near, and what was looked at when that was found. */
+  #homely = false;
+  #from: readonly [number, number] = [0, 0];
 
   readonly #numbers = new WeakMap<Tile, number>();
   #count = 0;
@@ -578,6 +668,30 @@ export class Ground {
           const turn = [things.turn[i]!, by(1), 2 + things.rank[i]!];
           if (!list) {
             if (large < 1.2) continue;
+            const way = built[kind];
+            if (way) {
+              const f: Form = forms[way[0]];
+              const deep = Math.min(wide * f.deep, f.most ?? 1e6);
+              const age = by(2);
+              const n = (k: number): number[] => {
+                const c = tint(look.colours[k] ?? look.colour);
+                return [
+                  ...at,
+                  wide,
+                  tall,
+                  deep,
+                  ...turn,
+                  ...blend(c, age < 0.5 ? warm! : paper!, 0.08 + 0.16 * age),
+                ];
+              };
+              const more = { outline: far > 1 ? 0 : f.round ? 0.8 : 1 };
+              const kind_ = f.round ? 0 : 2;
+              if (f.walls) put(f.walls, kind_, 1e6, n(way[1]), more);
+              if (f.roof) put(f.roof, kind_, 1e6, n(way[2]), more);
+              if (f.holes && !far)
+                put(f.holes, 4, 1e6, [...n(0).slice(0, 9), ...blend(ink!, paper!, 0.2)], { outline: 0 });
+              continue;
+            }
             const n = (tint: Vec): number[] => [...at, wide, tall / 1.62, 10, ...turn, ...tint];
             const brick = blend(blend(hot!, matter!, 0.42), by(2) < 0.2 ? paper! : warm!, 0.3);
             const outline = far > 1 ? 0 : 1;
@@ -762,6 +876,7 @@ export class Ground {
     this.#ask = look;
     let tiles = look();
     this.#level(tiles, o.at, high);
+    this.#before(tiles, year, high);
     // for one picture everything has to be in its place at once
     for (let i = 0; this.whole && i < 2; i++) {
       eye = eyeAt();

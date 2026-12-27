@@ -18,7 +18,7 @@ import {
 } from '../src/places.ts';
 import { area, Cutter, closed, during, inside, plainer, runsOf, steps } from '../src/shapes.ts';
 import { lives, type StarId, SUN, sayOf, spansOf, stand, wide } from '../src/stars.ts';
-import { sayWhen } from '../src/tape.ts';
+import { finer, sayWhen } from '../src/tape.ts';
 import { rings, storySpans, WORLDS } from '../src/worlds.ts';
 
 const where: Whereabouts = {
@@ -302,4 +302,14 @@ describe('the planets', () => {
     for (let i = 0; i < behind.length; i += 10) expect(behind[i]).toBeLessThanOrEqual(0);
     for (let i = 0; i < before.length; i += 10) expect(before[i]).toBeGreaterThan(0);
   });
+});
+
+it('always finds a finer gap for the line of time, from ages down to a minute', () => {
+  for (const from of [1e9, 7, 1, 0.5, 30.4 / 365, 10 / 365, 1 / 365, 1 / 8 / 365, 1 / 24 / 365])
+    for (let [gap, i] = [from, 0]; gap > 2e-6; i++) {
+      const next = finer(gap);
+      expect(next, `${gap}`).toBeLessThan(gap);
+      expect(i).toBeLessThan(80);
+      gap = next;
+    }
 });
