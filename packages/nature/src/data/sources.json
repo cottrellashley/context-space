@@ -198,6 +198,11 @@
   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9633776",
   "read": "part"
  },
+ "dnieper-widths": {
+  "cite": "Encyclopedia of Ukraine, Dnipro River, with the Small Brockhaus and Efron, Днепр, for the river below the rapids, and Sokolova, on shipping near Kremenchuk",
+  "url": "https://encyclopediaofukraine.com/pages%5CD%5CN%5CDniproRiver.htm",
+  "read": "part"
+ },
  "general-knowledge": {
   "cite": "General knowledge",
   "read": "known"
@@ -555,6 +560,16 @@
  "hossenfelder-2013": {
   "cite": "Hossenfelder, Minimal Length Scale Scenarios for Quantum Gravity, Living Reviews in Relativity 2013",
   "url": "https://link.springer.com/article/10.12942/lrr-2013-2",
+  "read": "part"
+ },
+ "dead-sea-bloom": {
+  "cite": "Rhodes, Oren and House, Dynamics and Persistence of Dead Sea Microbial Populations, Applied and Environmental Microbiology 2012",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302590",
+  "read": "part"
+ },
+ "urmia-brine": {
+  "cite": "Thermodynamic quantities and Urmia Sea water evaporation, Saline Systems, table 1",
+  "url": "https://aquaticbiosystems.biomedcentral.com/articles/10.1186/1746-1448-6-3/tables/1",
   "read": "part"
  },
  "crowther-2015-trees": {

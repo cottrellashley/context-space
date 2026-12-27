@@ -1,6 +1,7 @@
 import type { LonLat, Mark } from '../../packages/finder/src/index.ts';
 import { readCsv } from './csv.ts';
 import { get } from './get.ts';
+import { MOVED, NAMES, namesOf, TWICE } from './names.ts';
 
 /** The largest cities at each time, with how many people lived in them. */
 export const about = {
@@ -20,7 +21,8 @@ const across = (rank: number): number => 6e7 / Math.sqrt(rank);
 
 interface City {
   readonly id: string;
-  readonly name: string;
+  /** What it was called, from the oldest. */
+  readonly names: ReturnType<typeof namesOf>;
   readonly at: LonLat;
   readonly years: number[];
   readonly people: number[];
@@ -44,6 +46,23 @@ function peopleIn({ years, people }: City, year: number): number {
 }
 
 type Piece = Pick<Mark, 'from' | 'to' | 'across' | 'size'>;
+/** Cuts a piece in the years in which the city got another name. What it grew by goes on through the cut. */
+export function named(piece: Piece, names: City['names']): (Piece & Pick<Mark, 'name'>)[] {
+  const { from, to, across, size } = piece;
+  const at = [from, ...names.map((n) => n.from).filter((y) => y > from && y < to), to];
+  const then = ([a, b]: readonly [number, number], year: number): number =>
+    a * (b / a) ** (to === Infinity ? 0 : (year - from) / (to - from));
+  return at.slice(1).map((end, i) => {
+    const start = at[i]!;
+    const both = (ends: readonly [number, number]) => [then(ends, start), then(ends, end)] as const;
+    return {
+      name: names.findLast((n) => n.from <= start)!.name,
+      ...{ from: start, to: end },
+      across: typeof across === 'number' ? across : both(across),
+      ...(size && { size: both(size) }),
+    };
+  });
+}
 /** The times of a city in which it was there all along, each cut up where it is known in another way. */
 function timesOf({ years, people }: City, wide: readonly number[]): Piece[][] {
   const times: Piece[][] = [[]];
@@ -70,7 +89,7 @@ function timesOf({ years, people }: City, wide: readonly number[]): Piece[][] {
 }
 
 export function marks(): Mark[] {
-  const places = readCsv<'place_id' | 'name' | 'lat' | 'lon'>(
+  const places = readCsv<'place_id' | 'name' | 'country' | 'lat' | 'lon'>(
     get(`${files}/places.csv/content`, 'afaba7d7cdfe21130b2c2ee023b3071d'),
   );
   const counts = readCsv<'place_id' | 'year' | 'population'>(
@@ -80,7 +99,11 @@ export function marks(): Mark[] {
     get(`${files}/snapshots.csv/content`, '364f7c087b9807feaef73ea6c23abd29'),
   );
   const all = new Map<string, Map<number, number[]>>();
-  const add = (id: string, year: number, people: number): void => {
+  const twice = new Map(
+    places.map((p) => [p.place_id, places.find((q) => q.name === TWICE[p.name])?.place_id ?? p.place_id]),
+  );
+  const add = (place: string, year: number, people: number): void => {
+    const id = twice.get(place) ?? place;
     const city = all.get(id) ?? new Map<number, number[]>();
     city.set(year, [...(city.get(year) ?? []), people]);
     all.set(id, city);
@@ -97,8 +120,8 @@ export function marks(): Mark[] {
     const years = [...found.keys()].sort((a, b) => a - b);
     return {
       id: `city-${p.place_id}`,
-      name: p.name,
-      at: [Number(p.lon), Number(p.lat)] as const,
+      names: namesOf(NAMES[`${p.name}, ${p.country}`] ?? NAMES[p.name] ?? p.name),
+      at: MOVED[p.name] ?? ([Number(p.lon), Number(p.lat)] as const),
       years,
       // two books that do not agree are met half way, by shares and not by heads
       people: years.map((y) =>
@@ -120,14 +143,16 @@ export function marks(): Mark[] {
     return (i < 0 ? sizes.length : i) + 1;
   };
   return cities.flatMap((city) => {
-    const { id, name, at, years, people } = city;
+    const { id, names, at, years, people } = city;
     const wide = years.map((y, i) => across(rankIn(y, people[i]!)));
-    return timesOf(city, wide).flatMap((time) =>
-      time.map((piece, i) => ({
-        ...{ of: id, name, sort: SORT, at, over: 5000, quiet: true },
-        ...piece,
-        ...{ after: i > 0, before: i < time.length - 1, whole: time.at(-1)!.to - time[0]!.from },
-      })),
-    );
+    return timesOf(city, wide)
+      .map((time) => time.flatMap((piece) => named(piece, names)))
+      .flatMap((time) =>
+        time.map((piece, i) => ({
+          ...{ of: id, sort: SORT, at, over: 5000, quiet: true },
+          ...piece,
+          ...{ after: i > 0, before: i < time.length - 1, whole: time.at(-1)!.to - time[0]!.from },
+        })),
+      );
   });
 }

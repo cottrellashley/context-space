@@ -15,6 +15,8 @@ export interface Lake {
   /** The year in which people made it, and that in which it was gone. */
   readonly made?: number;
   readonly gone?: number;
+  /** How many metres wide the river was that ran there before: at the least, mostly and at the most. */
+  readonly river?: { readonly wide: readonly [number, number, number]; readonly source: string };
   readonly note?: string;
   readonly source: string;
 }

@@ -152,7 +152,14 @@ export function chosenShelf(
   return { offers: assets, asset: (id) => byName.get(id), where: () => undefined };
 }
 
-/** An atlas from outside. What is known of one of its assets is what is on its mark. */
+/** Its newest name, and if its marks do not all have the same one, what it was called in which years. */
+function called(marks: readonly Pick<Mark, 'name' | 'from' | 'to'>[]): Pick<Asset, 'name' | 'names'> {
+  const { name } = marks.reduce((a, b) => (b.to > a.to ? b : a));
+  if (marks.every((m) => m.name === name)) return { name };
+  return { name, names: marks.map((m) => ({ name: m.name, from: m.from, to: m.to })) };
+}
+
+/** An atlas from outside. What is known of one of its assets is what is on its marks. */
 export function atlasShelf(on: string, atlas: Atlas, finder: Finder): Shelf {
   const { page, source } = atlas.contents;
   const known = new Map<string, Asset>();
@@ -166,7 +173,7 @@ export function atlasShelf(on: string, atlas: Atlas, finder: Finder): Shelf {
       f.sort.type === 'event' && `${sayYear(f.from + 0.5, 'year')}.${f.more ? ` Part of: ${f.more}.` : ''}`;
     const is: Asset = {
       id,
-      name: f.name,
+      ...called(marks),
       type: f.sort.type,
       kind: f.sort.kind,
       tags: f.sort.tags ?? [],

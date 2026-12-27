@@ -33,6 +33,14 @@ In `packages/assets/src/history/data/`:
 | `islands.json` | Small islands that the borders leave out, by the country that has them today, and a spot on its main land | `tools/history/islands.ts` | Whose they are: Natural Earth, public domain. Their outlines: GSHHG, LGPL, see `LICENSE.md` beside it |
 | `ways.json` | How common foraging, herding and farming were in 146 regions at eleven dates, and where there were cities | `tools/history/ways.ts` | ArchaeoGLOBE (Stephens and others, 2019), CC0 |
 
+In `public/atlas/`, cut into sheets that are read as the view needs them. `node tools/atlas/build.ts` makes both, and
+fetches what it needs:
+
+| Folder | What | Made by | From |
+| --- | --- | --- | --- |
+| `cities/` | 1,647 cities, with how many people lived in them at each date | `tools/atlas/cities.ts` | Hotham (2026), CC BY 4.0. What they were called, and where the source has a city in the wrong place or twice: `tools/atlas/names.ts`, from Wikipedia and general knowledge |
+| `battles/` | 13,593 battles with a date and a place | `tools/atlas/battles.ts` | Hotham (2026), from Wikidata, CC BY 4.0 |
+
 Each script says at its top what to download and how to run it. `node tools/earth/globes.ts out.png` and
 `node tools/history/maps.ts out.png` and `node tools/history/lives.ts out.png` draw plain pictures of the data, to look for what is wrong with it.
 
