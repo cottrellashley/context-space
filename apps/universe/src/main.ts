@@ -1,3 +1,4 @@
+import { thing } from '@hkp/chosen';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
@@ -18,6 +19,7 @@ import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
 import { back, Eye, facing, smooth } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
+import { called, earlier, meet, own, part } from './kin.ts';
 import { LensList } from './lens.ts';
 import { mindOf, pageOf } from './mind.ts';
 import { type Name, Names } from './names.ts';
@@ -273,8 +275,10 @@ function standing(id: PlaceId, t: number): number {
     else steps.push([places[id].arrive, 4.558e9, 4.546e9]);
   } else if (isStar(id)) {
     const { born } = lives[id];
-    steps.push([stand(id, t), born * 1.02, born * 1.001]);
-  } else if (id === 'exoplanet') steps.push([places.exoplanet.arrive, 7.75e9, 7.62e9]);
+    const long = thing(id)!.began;
+    steps.push([stand(id, t), born + long * 0.02, born + long * 0.001]);
+  } else if (id === 'exoplanet')
+    steps.push([places.exoplanet.arrive, earlier(id) + 7.75e9, earlier(id) + 7.62e9]);
   let far = Math.log(first);
   for (const [to, a, b] of steps) far = mix(far, Math.log(to), smooth(a, b, t));
   return Math.exp(far);
@@ -291,8 +295,8 @@ const thereIs = (id: PlaceId, t: number): boolean =>
         : isPlanet(id)
           ? t < PLANETS[PLANET_IDS.indexOf(id)]![8]
           : id === 'exoplanet'
-            ? t < 7.6e9
-            : !isStar(id) || t < lives[id].born;
+            ? own(id, t) <= 7.6e9
+            : !isStar(id) || t <= lives[id].born;
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
   // the coasts of deep time are only known roughly
@@ -329,12 +333,6 @@ function under(): { lon: number; lat: number; wide: number } {
   };
 }
 const sunLife = spansOf('sun');
-const starSpans = {
-  supergiant: spansOf('supergiant'),
-  'red-dwarf': spansOf('red-dwarf'),
-  'neutron-star': spansOf('neutron-star'),
-  'black-hole': spansOf('black-hole'),
-};
 /** Round today, where it is known where everything is, time goes slowly enough to see it go round a few times. */
 const goingRound = (suns: number, high: number): Span => {
   const speed = round(suns, high);
@@ -347,7 +345,8 @@ const worldSpans = Object.fromEntries(WORLDS.map((id) => [id, storySpans(id)])) 
 /** From as far as the whole galaxy one star is nothing, so its beginning has to be waited for by name. */
 const birth = (id: StarId): Span => {
   const { born } = lives[id];
-  return { from: born * 1.02, to: born, speed: born * 0.008 };
+  const long = thing(id)!.began;
+  return { from: born + long * 0.02, to: born, speed: long * 0.008 };
 };
 interface Pace {
   readonly speed: (ago: number) => number;
@@ -395,7 +394,7 @@ function pace(): Pace {
     parts.push({
       share: smooth(20, 18.5, Math.log10(h)),
       idle: (lives[at].born - lives[at].last) / 12,
-      spans: starSpans[at],
+      spans: spansOf(at),
     });
   if (at === 'sagittarius-a')
     parts.push({
@@ -428,7 +427,7 @@ function pace(): Pace {
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
       idle: till(() => 2.4e8),
-      spans: worldSpans[at],
+      spans: earlier(at) ? storySpans(at) : worldSpans[at],
     });
   return {
     speed: (t) => {
@@ -513,9 +512,10 @@ const youngest = (): number => {
   return isStar(id) ? lives[id].last : 0;
 };
 function rule(): void {
+  if (!eye.trip) part(eye.place.id);
   const u = under();
   const change = eye.place.radius ? universe.change : undefined;
-  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${guests.map((g) => g.mood ?? '').join()}`;
+  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()}`;
   if (key === ruled && change === counted) return;
   [ruled, counted] = [key, change];
   now = pace();
@@ -619,7 +619,7 @@ function pair(look: Parameters<Sky['shine']>[0], off: Vec, there: number): void 
       look,
       { mid: page(hole), off, back: back(V) },
       gasTime,
-      smooth(5e4, 4.99e4, is.ago),
+      smooth(5e4, 4.99e4, own('black-hole', is.ago)),
       dark ? 0.8 : 0.5,
       {
         id: 'black-hole',
@@ -635,17 +635,19 @@ function pair(look: Parameters<Sky['shine']>[0], off: Vec, there: number): void 
 function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
   const V = eye.view;
   const L = lives[id];
+  const long = thing(id)!.began;
   const v = turned(V, times(off, -1));
   const far = Math.hypot(...v);
   const r = wide(id, is.ago);
-  const there = id === 'sun' ? smooth(4.5679e9, 4.5673e9, is.ago) : smooth(L.born * 1.002, L.born, is.ago);
+  const there =
+    id === 'sun' ? smooth(4.5679e9, 4.5673e9, is.ago) : smooth(L.born + long * 0.002, L.born, is.ago);
   const out = cast(id, is.ago);
   const since = L.end.at - is.ago;
   const frame = after(V, places[id].frame);
   const f = turned(back(places[id].frame), off);
   if (id !== 'sun') {
     // the gas that it is made from falls together
-    const u = smooth(L.born * 1.02, L.born, is.ago);
+    const u = smooth(L.born + long * 0.02, L.born, is.ago);
     if (u > 0 && u < 1)
       sky.strokes(
         cloud(u, 0.9),
@@ -686,7 +688,7 @@ function round_(id: StarId, look: Parameters<Sky['shine']>[0], off: Vec): void {
         });
     }
     // after ten million years it turns too slowly to send out anything
-    const near = smooth(3e10, 2e8, look.high) * (1 - blaze) * smooth(-1.1e7, -9e6, is.ago);
+    const near = smooth(3e10, 2e8, look.high) * (1 - blaze) * smooth(-1.1e7, -9e6, own(id, is.ago));
     const turn = sec * 1.5;
     const [behind, before] = near > 0.01 ? magnet(turn, f, sec) : [undefined, undefined];
     if (behind) sky.strokes(behind, frame, f, r, near * 0.9, { most: 400 });
@@ -747,7 +749,7 @@ function nameAt(
 function far_(off: Vec): void {
   const V = eye.view;
   const F = places.exoplanet.frame;
-  const born = smooth(7.62e9, 7.55e9, is.ago);
+  const born = smooth(7.62e9, 7.55e9, own('exoplanet', is.ago));
   if (born < 0.02) return;
   const v = turned(V, times(off, -1));
   const s = add(v, turned(V, turned(F, [4.376e9, 0, 0])));
@@ -1029,7 +1031,7 @@ function draw(dt: number): void {
 
   // ---- a planet of another star, with its star on the side that it always shows to it
   if (at === 'exoplanet' && h < 1e17) far_(from('exoplanet'));
-  else if (h > 6e16 && h < 4e19 && (home || at === 'exoplanet') && is.ago < 7.6e9) {
+  else if (h > 6e16 && h < 4e19 && (home || at === 'exoplanet') && thereIs('exoplanet', is.ago)) {
     const v = inView('exoplanet');
     if (v[2] < 0) chip.square(ball, { ...DOT, mid: [...page(v), 1.9], wash: inks.warm!, red: 1 });
   }
@@ -1039,7 +1041,7 @@ function draw(dt: number): void {
     const id = l.holds;
     const inside = near && (!id || isHome(id)) && id !== 'solar-system';
     const s = inside ? spots.get(l.id) : id && thereIs(id, is.ago) ? { v: inView(id), r: 0 } : undefined;
-    const n = s && nameAt(l.id, l.name, s.v, s.r, l.rank, id && (() => universe.visit(id)));
+    const n = s && nameAt(l.id, id ? called(id) : l.name, s.v, s.r, l.rank, id && (() => universe.visit(id)));
     if (n) list.push(n);
   }
 
@@ -1328,6 +1330,7 @@ universe.carry(({ object, across, year, at, running }) => {
 });
 function go_(id: PlaceId, how: Going = {}): void {
   const to = how.ago ?? fitting(id, is.ago);
+  meet(id, to);
   place();
   eye.stand = standing(id, to);
   eye.go(id, where, { high: how.high ?? eye.stand, ...(how.view && { view: how.view }) });
@@ -1513,7 +1516,9 @@ $('#run').addEventListener('click', () => {
               ? BANG
               : FIRST_STATE
             : isHome(id) || isStar(id)
-              ? (isStar(id) ? lives[id].born : 4.6e9) * 1.02
+              ? isStar(id)
+                ? lives[id].born + thing(id)!.began * 0.02
+                : 4.6e9 * 1.02
               : 60;
   }
   is.running = !is.running;
