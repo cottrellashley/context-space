@@ -39,7 +39,8 @@ function paint(dt) {
   const a = B.az * Math.PI / 180, e = B.el * Math.PI / 180, off = [Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)].map((x) => x * dist), fov = lerp(48, 38, g); B.scale = 2 * dist * Math.tan(fov * Math.PI / 360);
   const mix = 1 - smooth(Math.log(0.004), Math.log(0.05), Math.log(dist)); B.mix = mix; nearCanvas.style.opacity = mix; const mark = smooth(0.05, 0.3, g);
   const worn = SPAN[1] / Math.max(SPAN[1], FIRST_SOLIDS.best - agoAt(B.at));      // the last dust and rubble grind themselves away, about as fast as the time gone by grows
-  if (mix < 1) { const going = { pace: (B.years - wasYears) / dt, rest, shutter: dt }; B.S = state(B.years, going); disc.frame(B.years, { eye: off.map((x, i) => x + target[i]), target, fov, quiet: B.quiet, ring: [1, EARTH, 0.55 * mark, mark] }, B.t, { ink: true, exposure: 140 * worn * Math.pow(Math.max(dist, 0.5) / 15, 0.8) * (dist > 15 ? Math.pow(dist / 15, -0.25) : 1), ...B.knobs }, going); }
+  if (mix < 1) { B.pace = Math.max(Math.abs(B.years - wasYears) / dt, (B.pace ?? 0) * Math.exp(-12 * dt)); const going = { pace: B.pace, rest, shutter: dt };      // a date that stops short lets the strokes settle, and does not snap them
+    B.S = state(B.years, going); disc.frame(B.years, { eye: off.map((x, i) => x + target[i]), target, fov, quiet: B.quiet, ring: [1, EARTH, 0.55 * mark, mark] }, B.t, { ink: true, exposure: 140 * worn * Math.pow(Math.max(dist, 0.5) / 15, 0.8) * (dist > 15 ? Math.pow(dist / 15, -0.25) : 1), ...B.knobs }, going); }
   if (mix > 0) { const m = near.middle(B.hour), d = into(off).map((x) => x / RE), away = smooth(Math.log(40), Math.log(400), Math.log(dist / RE)); near.frame(B.hour, { eye: d.map((x, i) => x + m[i]), target: m, up, sun, fov, quiet: B.quiet, pace: (B.hour - wasHour) / dt, far: [...into(east.map((x) => -x)), away] }, B.t, B.knobs); }
 }
 
