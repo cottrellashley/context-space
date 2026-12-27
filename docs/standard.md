@@ -114,4 +114,4 @@ Measured on a Mac laptop, in a window of 2,400 by 1,500 pixels.
 | Attica from 9.5 km | 58 to 60 |
 | The Earth from space | 95 |
 
-Where it would fall below 50, it is drawn with fewer pixels until it does not. Smoothness comes first.
+Where the pictures come too slowly, they are drawn with fewer pixels until they do not. That way it held about 60 in every view we tried, with 1,536 to 2,112 pixels across. Smoothness comes first.
