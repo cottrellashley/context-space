@@ -349,7 +349,7 @@ const thereIs = (id: PlaceId, t: number): boolean =>
 const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
 /** Whether the eye is over the one spot whose ground is known at that date. */
 function overSpot(t: number): boolean {
-  if (!meant(settingAt(t), t)) return false;
+  if (!land.ready || !meant(settingAt(t), t)) return false;
   const [x, z] = fromSpot(t);
   return Math.hypot(x, z) < 6e4;
 }
@@ -1966,6 +1966,7 @@ Object.assign(window, {
       when: number,
       o: { along?: number; above?: number; lens?: string; lon?: number; lat?: number; run?: number } = {},
     ) {
+      await land.came;
       stopped = land.whole = true;
       universe.go({ lens: o.lens ?? 'everything' });
       eye.trip = undefined;

@@ -1,10 +1,10 @@
 import { clamp } from '@hkp/engine';
-import { frameAt, fromLonLat, grown, inFrame, Land, type Tile } from '@hkp/grow';
+import { frameAt, fromLonLat, grown, inFrame, Land, type Nature, type Tile } from '@hkp/grow';
 import { type Mat, type Shape, STILL, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
 import { house, leaf, leaves, models, twig } from './models.ts';
-import { looks, nature } from './nature.ts';
+import { type Found, gather } from './nature.ts';
 import { CORNER, chance, FIELD, type Setting, SPOT } from './setting.ts';
 import { BANKS, LAND, STAND } from './shaders.ts';
 
@@ -64,27 +64,40 @@ const blend = (a: Vec, b: Vec, u: number): Vec => [
   a[2] + (b[2] - a[2]) * u,
 ];
 
-/** The known waters of each setting, as pieces of line in metres east and south of the spot. */
-const waters = nature.settings.map((s) => {
+/** The known waters of a setting, as pieces of line in metres east and south of the spot, each with half its width. */
+interface Waters {
+  readonly at: Float32Array;
+  readonly wides: Float32Array;
+  readonly many: number;
+}
+function watersOf(s: Nature['settings'][number]): Waters {
   const home = frameAt(fromLonLat([SPOT.lon, SPOT.lat]));
-  const known = (s.known ?? []).filter((k) => k.cover === 'water' && k.line);
-  const lines = known.map((k) =>
-    k.line!.map((p) => {
+  const parts = (s.known ?? []).flatMap((k) => {
+    if (!k.line || (k.cover !== 'river' && k.cover !== 'sea')) return [];
+    const flat = k.line.map((p) => {
       const [east, north] = inFrame(home, fromLonLat(p), EARTH);
       return [east, -north] as const;
-    }),
-  );
-  const parts = lines.flatMap((l) => l.slice(1).map((b, i) => [...l[i]!, ...b]));
-  if (parts.length > BANKS || known.length > 2)
-    throw new Error(`The waters of ${s.id} are more than the ground can draw`);
-  const half = (i: number): number => (known[i]?.wide ?? 0) / 2;
-  return {
-    ...{ from: s.from, to: s.to },
-    at: new Float32Array(parts.flat()),
-    many: parts.length,
-    half: [half(0), half(1), (lines[0]?.length ?? 1) - 1] as Vec,
-  };
-});
+    });
+    return flat.slice(1).map((b, i) => ({ at: [...flat[i]!, ...b], half: (k.wide ?? 0) / 2 }));
+  });
+  if (parts.length > BANKS)
+    throw new Error(`The waters of ${s.id} have ${parts.length} pieces, more than the ground can draw`);
+  const wides = new Float32Array(BANKS);
+  parts.forEach((p, i) => {
+    wides[i] = p.half;
+  });
+  return { at: new Float32Array(parts.flatMap((p) => p.at)), wides, many: parts.length };
+}
+/** What has been read from the tables of nature. */
+interface Known {
+  readonly land: Land;
+  readonly nature: Nature;
+  readonly looks: Found['looks'];
+  readonly best: Found['best'];
+  readonly waters: ReadonlyMap<string, Waters>;
+}
+const tint = (hex: string): Vec =>
+  [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255) as unknown as Vec;
 
 /** The ground and all that stands on it, grown from the place and the date alone. */
 export class Ground {
@@ -96,7 +109,18 @@ export class Ground {
     string,
     { buffer: WebGLBuffer; count: number; vao: WebGLVertexArrayObject; each: WebGLBuffer }
   >();
-  readonly #grown = new Land(nature, { known: () => [{ at: [SPOT.lon, SPOT.lat], wide: FREE }] });
+  #known: Known | undefined;
+  /** Until the tables of nature are there, nothing can be grown. */
+  readonly came: Promise<void> = gather().then(({ nature, looks, best }) => {
+    this.#known = {
+      ...{ nature, looks, best },
+      land: new Land(nature, { known: () => [{ at: [SPOT.lon, SPOT.lat], wide: FREE }] }),
+      waters: new Map(nature.settings.map((s) => [s.id, watersOf(s)])),
+    };
+  });
+  get ready(): boolean {
+    return !!this.#known;
+  }
   readonly #home = frameAt(fromLonLat([SPOT.lon, SPOT.lat]));
   readonly #laid = new Map<Tile, Laid>();
   #frames = 0;
@@ -209,12 +233,13 @@ export class Ground {
   #year = Number.NaN;
   /**
    * The year that the ground is grown for. It follows the date in steps, so that a wood is not grown anew in every
-   * picture while time runs. In deep time one example stands for a million years.
+   * picture while time runs. In deep time the date that the setting was written for stands for all of it.
    */
-  #dated(year: number): number {
-    const step = year < -1e5 ? 1e6 : 40;
-    if (!(Math.abs(year - this.#year) < step))
-      this.#year = year < -1e5 ? Math.floor(year / step) * step : year;
+  #dated(year: number, known: Known): number {
+    if (year < -1e5) {
+      const s = known.nature.settings.find((s) => year >= (s.from ?? -1e99) && year < (s.to ?? 1e99));
+      this.#year = s ? known.best.get(s.id)! : year;
+    } else if (!(Math.abs(year - this.#year) < 40)) this.#year = year;
     return this.#year;
   }
 
@@ -247,6 +272,7 @@ export class Ground {
 
   /** Everything that stands on the tiles, one crowd for each shape, and the tree over the spot with its leaf. */
   #grow(
+    known: Known,
     s: Setting,
     tiles: readonly Tile[],
     high: number,
@@ -291,9 +317,10 @@ export class Ground {
       const { own, off } = this.#lay(tile);
       const { things } = tile;
       for (const { kind, first, count } of things.runs) {
-        const look = looks[kind];
+        const look = known.looks[kind];
         if (!look) continue;
-        const { grows } = nature.kinds[kind]!;
+        const { grows } = known.nature.kinds[kind]!;
+        const coat = tint(look.colour);
         const list = look.shape === 'house' ? undefined : models[look.shape];
         for (let i = first; i < first + count; i++) {
           const part = grown(year, things.from[i]!, things.to[i]!, grows);
@@ -310,6 +337,7 @@ export class Ground {
           // the last of the three says from how near it is there: 2 and its rank
           const turn = [things.turn[i]!, by(1), 2 + things.rank[i]!];
           if (!list) {
+            if (large < 1.2) continue;
             const n = (tint: Vec): number[] => [...at, wide, tall / 1.62, 10, ...turn, ...tint];
             const brick = blend(blend(hot!, matter!, 0.42), by(2) < 0.2 ? paper! : warm!, 0.3);
             const outline = far > 1 ? 0 : 1;
@@ -322,10 +350,23 @@ export class Ground {
           const cone = look.shape === 'conifer';
           const leafy = cone || look.shape === 'broadleaf';
           const green = blend(
-            blend(life!, ochre!, 0.5 * (1 - look.green) + 0.22 * by(4)),
+            blend(life!, ochre!, 0.06 + 0.22 * by(4)),
             cone ? ink! : paper!,
             cone ? 0.14 : 0.14 * by(5),
           );
+          const goes = look.shape === 'person' || look.shape === 'beast' || look.shape === 'saurian';
+          if (goes || look.shape === 'strider' || look.shape === 'fence') {
+            // what is alive or made by hand keeps its own colour, only a little nearer to the page
+            put(m.green, 0, 1e6, [
+              ...at,
+              wide,
+              tall,
+              wide,
+              ...turn,
+              ...blend(coat, by(4) < 0.3 ? warm! : paper!, 0.22),
+            ]);
+            continue;
+          }
           const across = wide * (look.shape === 'broadleaf' ? 1.2 : 1);
           const row = [...at, across, tall, across, ...turn];
           if (m.plain && large < FINE) {
@@ -425,7 +466,8 @@ export class Ground {
   }
 
   draw(s: Setting, o: Look): void {
-    if (o.fade < 0.01) return;
+    const known = this.#known;
+    if (o.fade < 0.01 || !known) return;
     this.#frames++;
     const { high, view: V } = o;
     const eyeAt = (): Vec => {
@@ -440,19 +482,19 @@ export class Ground {
       const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
       return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
     };
-    const year = this.#dated(2026 - o.ago);
+    const year = this.#dated(2026 - o.ago, known);
     // the air hides what is further off than this, so nothing is grown there
     const over = Math.max(high * 0.02, V[7] * high);
     const air = 1100 + 26 * over + Math.sqrt(over) * 260;
     const look = (): readonly Tile[] =>
-      this.#grown.look({
+      known.land.look({
         ...{ at: [SPOT.lon, SPOT.lat], eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
         ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees },
       });
     let tiles = look();
-    for (let i = 0; this.whole && this.#grown.missing && i < 900; i++) tiles = look();
+    for (let i = 0; this.whole && known.land.missing && i < 900; i++) tiles = look();
     this.#level(tiles);
-    this.#grow(s, tiles, high, year, o.inks, eye, o.focal);
+    this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
     const { gl } = this.#chip;
     const from = (p: Vec): Vec => [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]];
@@ -482,10 +524,16 @@ export class Ground {
         WebGLUniformLocation | null,
         WebGLUniformLocation | null,
       ];
-      const water = waters.find((w) => year >= (w.from ?? -1e99) && year <= (w.to ?? 1e99)) ?? waters[0]!;
-      gl.uniform4fv(where('banks'), water.at);
-      gl.uniform3fv(where('waters'), new Float32Array(water.half));
-      gl.uniform1i(where('many'), water.many);
+      // the widest setting of this date knows the whole of the rivers
+      const water = known.nature.settings
+        .filter((w) => year >= (w.from ?? -1e99) && year < (w.to ?? 1e99))
+        .map((w) => known.waters.get(w.id)!)
+        .sort((a, b) => b.many - a.many)[0];
+      gl.uniform1i(where('many'), water?.many ?? 0);
+      if (water?.many) {
+        gl.uniform4fv(where('banks'), water.at);
+        gl.uniform4fv(where('wides'), water.wides);
+      }
       const cell = where('cell');
       for (const tile of tiles) {
         const l = this.#lay(tile);
