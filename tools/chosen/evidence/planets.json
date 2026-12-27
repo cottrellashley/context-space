@@ -1,0 +1,5546 @@
+{
+ "about": "The planets, the Moon, a comet and an asteroid: what each was made from, how it changed and what becomes of it. A source marked full was opened and questioned; for the longest pages and papers the last part was not seen. A few sources known only from a search result are marked so.",
+ "sources": {
+  "hot-jupiter-ages-2023": {"cite": "2023 study of hot Jupiters and the ages of their stars, arXiv:2311.00305", "url": "https://ar5iv.labs.arxiv.org/html/2311.00305", "licence": null, "read": "full"},
+  "nasa-oldest-planet": {"cite": "NASA, Hubble helps confirm oldest known planet", "url": "https://science.nasa.gov/missions/hubble/hubble-helps-confirm-oldest-known-planet/", "licence": null, "read": "full"},
+  "ras-3i-atlas": {"cite": "Royal Astronomical Society, 2025, Newly discovered interstellar object may be oldest comet ever seen", "url": "https://ras.ac.uk/news-and-press/research-highlights/newly-discovered-interstellar-object-may-be-oldest-comet-ever", "licence": null, "read": "full"},
+  "alibert-2018": {
+   "cite": "Alibert Y. et al., 2018, The formation of Jupiter by hybrid pebble-planetesimal accretion, Nature Astronomy 2, 873",
+   "url": "https://arxiv.org/pdf/1809.05383",
+   "licence": null,
+   "read": "full"
+  },
+  "allen-2025": {
+   "cite": "Allen N.H. et al., 2025, JWST TRAPPIST-1 e/b program: motivation and first observations, arXiv:2512.07695",
+   "url": "https://arxiv.org/abs/2512.07695",
+   "licence": null,
+   "read": "abstract"
+  },
+  "barr-2016": {
+   "cite": "Barr A.C., 2016, On the origin of Earth's Moon, Journal of Geophysical Research: Planets (arXiv:1608.08959)",
+   "url": "https://arxiv.org/pdf/1608.08959",
+   "licence": null,
+   "read": "full"
+  },
+  "batygin-2025": {
+   "cite": "Batygin K. & Adams F.C., 2025, Determination of Jupiter's primordial physical state, Nature Astronomy",
+   "url": "https://arxiv.org/abs/2505.12652v1",
+   "licence": null,
+   "read": "abstract"
+  },
+  "berkeley-2025": {
+   "cite": "University of California, Berkeley, 2025, Ancient beaches testify to long-ago ocean on Mars",
+   "url": "https://news.berkeley.edu/2025/02/24/ancient-beaches-testify-to-long-ago-ocean-on-mars/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "bourrier-2017": {
+   "cite": "Bourrier V. et al., 2017, Temporal evolution of the high-energy irradiation and water content of TRAPPIST-1 exoplanets, Astronomical Journal",
+   "url": "https://ar5iv.labs.arxiv.org/html/1708.09484",
+   "licence": null,
+   "read": "full"
+  },
+  "burgasser-2017": {
+   "cite": "Burgasser A.J. & Mamajek E.E., 2017, On the age of the TRAPPIST-1 system, Astrophysical Journal 845, 110",
+   "url": "https://arxiv.org/pdf/1706.02018",
+   "licence": null,
+   "read": "full"
+  },
+  "byrne-2016": {
+   "cite": "North Carolina State University, 2016, Most volcanic activity on Mercury stopped about 3.5 billion years ago (on Byrne P.K. et al., 2016)",
+   "url": "https://news.ncsu.edu/2016/08/byrne-mercury",
+   "licence": null,
+   "read": "full"
+  },
+  "chau-2018": {
+   "cite": "Chau A. et al., 2018, Forming Mercury by giant impacts, arXiv:1808.02448",
+   "url": "https://arxiv.org/pdf/1808.02448",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "dauphas-2025": {
+   "cite": "Dauphas N. et al., 2025, Completion of lunar magma ocean solidification at 4.43 Ga, PNAS 122",
+   "url": "https://par.nsf.gov/servlets/purl/10631666",
+   "licence": null,
+   "read": "full"
+  },
+  "dawson-2018": {
+   "cite": "Dawson R.I. & Johnson J.A., 2018, Origins of hot Jupiters, Annual Review of Astronomy and Astrophysics 56, 175",
+   "url": "https://ar5iv.labs.arxiv.org/html/1801.06117",
+   "licence": null,
+   "read": "full"
+  },
+  "farhat-2022": {
+   "cite": "Farhat M. et al., 2022, The resonant tidal evolution of the Earth-Moon distance, Astronomy & Astrophysics",
+   "url": "https://arxiv.org/pdf/2207.00438",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "ghail-2024": {
+   "cite": "Ghail R.C. et al., 2024, Volcanic and tectonic constraints on the evolution of Venus, Space Science Reviews 220, 36",
+   "url": "https://link.springer.com/article/10.1007/s11214-024-01065-2",
+   "licence": null,
+   "read": "full"
+  },
+  "glidden-2025": {
+   "cite": "JWST-TST DREAMS team, 2025, Secondary atmosphere constraints for the habitable zone planet TRAPPIST-1 e, arXiv:2509.05407",
+   "url": "https://arxiv.org/pdf/2509.05407",
+   "licence": null,
+   "read": "full"
+  },
+  "irwin-2024": {
+   "cite": "University of Oxford, 2024, New images reveal what Neptune and Uranus really look like",
+   "url": "https://www.ox.ac.uk/news/2024-01-05-new-images-reveal-what-neptune-and-uranus-really-look-0",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "jpl-apollo": {
+   "cite": "NASA JPL, Apollo 11 experiment still going strong after 35 years",
+   "url": "https://www.jpl.nasa.gov/news/apollo-11-experiment-still-going-strong-after-35-years/",
+   "licence": "NASA text, free to use",
+   "read": "search-snippet"
+  },
+  "kegerreis-2018": {
+   "cite": "Kegerreis J.A. et al., 2018, Consequences of giant impacts on early Uranus for rotation, internal structure, debris, and atmospheric erosion, arXiv:1803.07083",
+   "url": "https://www.arxiv.org/abs/1803.07083",
+   "licence": null,
+   "read": "abstract"
+  },
+  "kegerreis-2022": {
+   "cite": "Kegerreis J.A. et al., 2022, Immediate origin of the Moon as a post-impact satellite, Astrophysical Journal Letters 937, L40 (arXiv:2210.01814)",
+   "url": "https://arxiv.org/pdf/2210.01814",
+   "licence": null,
+   "read": "full"
+  },
+  "kruijer-2017": {
+   "cite": "Kruijer T.S. et al., 2017, Age of Jupiter inferred from the distinct genetics and formation times of meteorites, PNAS 114, 6712",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263",
+   "licence": null,
+   "read": "full"
+  },
+  "lammer-2021": {
+   "cite": "Lammer H. et al., 2021, Formation of Venus, Earth and Mars: constrained by isotopes, Space Science Reviews (arXiv:2102.06173)",
+   "url": "https://arxiv.org/pdf/2102.06173",
+   "licence": null,
+   "read": "full"
+  },
+  "linder-2019": {
+   "cite": "Linder E.F. et al., 2019, Evolutionary models of cold and low-mass planets: cooling curves, magnitudes, and detectability, Astronomy & Astrophysics (arXiv:1812.02027)",
+   "url": "https://arxiv.org/pdf/1812.02027",
+   "licence": null,
+   "read": "full"
+  },
+  "lunine-2009": {
+   "cite": "Lunine J.I. et al., 2009, Dynamical models of terrestrial planet formation, arXiv:0906.4369",
+   "url": "https://ar5iv.labs.arxiv.org/html/0906.4369",
+   "licence": null,
+   "read": "full"
+  },
+  "maurice-2020": {
+   "cite": "Maurice M. et al., 2020, A long-lived magma ocean on a young Moon, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7351470",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "maven-2017": {
+   "cite": "University of Colorado, 2017, MAVEN reveals most of Mars' atmosphere was lost to space",
+   "url": "https://lasp.colorado.edu/maven/2017/03/30/maven-reveals-most-of-mars-atmosphere-was-lost-to-space/",
+   "licence": null,
+   "read": "full"
+  },
+  "mercury-2021": {
+   "cite": "2021 study of how far Mercury has shrunk, Communications Earth & Environment, doi 10.1038/s43247-020-00076-5",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7808997",
+   "licence": null,
+   "read": "full"
+  },
+  "morbidelli-2018": {
+   "cite": "Morbidelli A. et al., 2018, The timeline of the lunar bombardment: revisited, Icarus 305, 262-276 (arXiv:1801.03756)",
+   "url": "https://arxiv.org/pdf/1801.03756",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-planets": {
+   "cite": "NASA Space Science Data Coordinated Archive, Planetary fact sheet (metric)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "licence": null,
+   "read": "dataset"
+  },
+  "nasa-red-giant": {
+   "cite": "NASA, Life and death of planetary systems, chapter 6: Aging into gianthood",
+   "url": "https://science.nasa.gov/exoplanets/resources/life-and-death/chapter-6/",
+   "licence": "NASA text, free to use",
+   "read": "full"
+  },
+  "nasa-ring-rain": {
+   "cite": "NASA, 2018, NASA research reveals Saturn is losing its rings at worst-case-scenario rate",
+   "url": "https://science.nasa.gov/solar-system/planets/saturn/nasa-research-reveals-saturn-is-losing-its-rings-at-worst-case-scenario-rate/",
+   "licence": "NASA text, free to use",
+   "read": "full"
+  },
+  "nasa-vesta": {
+   "cite": "NASA, Dawn: Vesta",
+   "url": "https://science.nasa.gov/mission/dawn/science/vesta/",
+   "licence": "NASA text, free to use",
+   "read": "full"
+  },
+  "needham-2017": {
+   "cite": "Needham D.H. & Kring D.A., 2017, Lunar volcanism produced a transient atmosphere around the ancient Moon, Earth and Planetary Science Letters 478",
+   "url": "https://core.ac.uk/download/304594013.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2018": {
+   "cite": "Nesvorny D., 2018, Dynamical evolution of the early Solar System, Annual Review of Astronomy and Astrophysics 56, 137",
+   "url": "https://ar5iv.labs.arxiv.org/html/1807.06647",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2023": {
+   "cite": "Nesvorny D. et al., 2023, Early bombardment of the Moon: connecting the lunar crater record to the terrestrial planet formation, Icarus (arXiv:2303.17736)",
+   "url": "https://arxiv.org/pdf/2303.17736",
+   "licence": null,
+   "read": "full"
+  },
+  "nimmo-2024": {
+   "cite": "Nimmo F. et al., 2024, Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "licence": null,
+   "read": "full"
+  },
+  "obrien-2014": {
+   "cite": "Constraining the cratering chronology of Vesta, 2014, arXiv:1407.3303",
+   "url": "https://arxiv.org/pdf/1407.3303",
+   "licence": null,
+   "read": "full"
+  },
+  "orourke-2023": {
+   "cite": "O'Rourke J.G. et al., 2023, Venus, the planet: introduction to the evolution of Earth's sister planet, Space Science Reviews 219",
+   "url": "https://link.springer.com/article/10.1007/s11214-023-00956-0",
+   "licence": null,
+   "read": "full"
+  },
+  "raymond-2020": {
+   "cite": "Raymond S.N. & Nesvorny D., 2020, Origin and dynamical evolution of the asteroid belt, arXiv:2012.07932",
+   "url": "https://ar5iv.arxiv.org/html/2012.07932",
+   "licence": null,
+   "read": "full"
+  },
+  "rings-2025": {
+   "cite": "Rings around giant planets and smaller bodies, 2025, arXiv:2508.11963",
+   "url": "https://arxiv.org/pdf/2508.11963",
+   "licence": null,
+   "read": "full"
+  },
+  "salmon-2012": {
+   "cite": "Salmon J. & Canup R.M., 2012, Lunar accretion from a Roche-interior fluid disk, Astrophysical Journal (arXiv:1210.0932)",
+   "url": "https://arxiv.org/pdf/1210.0932",
+   "licence": null,
+   "read": "full"
+  },
+  "schroder-2008": {
+   "cite": "Schroder K.-P. & Smith R.C., 2008, Distant future of the Sun and Earth revisited, MNRAS 386, 155",
+   "url": "https://ar5iv.arxiv.org/html/0801.4031",
+   "licence": null,
+   "read": "full"
+  },
+  "sciam-moon": {
+   "cite": "Scientific American, What will happen to the Moon in the far future?",
+   "url": "https://www.scientificamerican.com/article/what-will-happen-to-the-moon-in-the-far-future/",
+   "licence": null,
+   "read": "full"
+  },
+  "space-moon": {
+   "cite": "Space.com, Earth's Moon destined to disintegrate",
+   "url": "https://www.space.com/3373-earth-moon-destined-disintegrate.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "su-2025": {
+   "cite": "Su B. et al., 2025, South Pole-Aitken massive impact 4.25 billion years ago revealed by Chang'e-6 samples, National Science Review",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12086667/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "ubc-2020": {
+   "cite": "University of British Columbia, 2020, on a new timeline for the ancient magnetic field of Mars",
+   "url": "https://science.ubc.ca/node/17714",
+   "licence": null,
+   "read": "full"
+  },
+  "upc-2024": {
+   "cite": "Universitat Politecnica de Catalunya, 2024, on the age and origin of the Great Red Spot of Jupiter",
+   "url": "https://www.upc.edu/en/press-room/news/researchers-establish-age-origin-jupiter-great-red-spot",
+   "licence": null,
+   "read": "full"
+  },
+  "weiss-2021": {
+   "cite": "Weiss B.P., Bai X.-N. & Fu R.R., 2021, History of the solar nebula from meteorite paleomagnetism, Science Advances 7",
+   "url": "https://arxiv.org/abs/2103.02011v1",
+   "licence": null,
+   "read": "abstract"
+  },
+  "wikipedia-51-peg": {
+   "cite": "Wikipedia, 51 Pegasi",
+   "url": "https://en.wikipedia.org/wiki/51_Pegasi",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-51-peg-b": {
+   "cite": "Wikipedia, 51 Pegasi b",
+   "url": "https://en.wikipedia.org/wiki/51_Pegasi_b",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-halley": {
+   "cite": "Wikipedia, Halley's Comet",
+   "url": "https://en.wikipedia.org/wiki/1P/Halley",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-lunar-mare": {
+   "cite": "Wikipedia, Lunar mare",
+   "url": "https://en.wikipedia.org/wiki/Lunar_mare",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-mars-history": {
+   "cite": "Wikipedia, Geological history of Mars",
+   "url": "https://en.wikipedia.org/wiki/Amazonian_Age",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-trappist-1": {
+   "cite": "Wikipedia, TRAPPIST-1",
+   "url": "https://en.wikipedia.org/wiki/TRAPPIST-1",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-triton": {
+   "cite": "Wikipedia, Capture of Triton",
+   "url": "https://en.wikipedia.org/wiki/Capture_of_Triton",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "zink-2020": {
+   "cite": "Zink J.K., Batygin K. & Adams F.C., 2020, The great inequality and the dynamical disintegration of the outer Solar System, Astronomical Journal 160, 232",
+   "url": "https://export.arxiv.org/abs/2009.07296",
+   "licence": null,
+   "read": "abstract"
+  }
+ },
+ "things": [
+  {
+   "id": "mars",
+   "name": "Mars",
+   "type": "planet",
+   "kind": "a small, cold, rocky planet",
+   "real": "Mars",
+   "say": "A cold desert world that once had rivers.",
+   "within": "solar-system",
+   "began": 4567000000,
+   "between": [
+    4567300000,
+    4557000000
+   ],
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Mars is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 3300000.0,
+       "sure": "guess",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass, if it grew as in the source."
+      },
+      {
+       "at": 4564900000,
+       "value": 5820000.0,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass. About 63 percent was there 2.4 million years after the start."
+      },
+      {
+       "at": 4557000000,
+       "value": 6760000.0,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass. All but finished within ten million years."
+      },
+      {
+       "at": 4500000000,
+       "value": 6760000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4100000000,
+       "value": 6763000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4000000000,
+       "value": 6764000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3600000000,
+       "value": 6767000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3000000000,
+       "value": 6771000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 14,
+       "value": 6792000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 6792000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -6870000000,
+       "value": 6792000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7730000000,
+       "value": 6792000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 7.5e+22,
+       "sure": "guess",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From the growth in the source."
+      },
+      {
+       "at": 4564900000,
+       "value": 4.04e+23,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 4557000000,
+       "value": 6.33e+23,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 6.42e+23,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 1300,
+       "sure": "guess",
+       "source": null,
+       "note": "Hot from the hits."
+      },
+      {
+       "at": 4564900000,
+       "value": 1800,
+       "sure": "guess",
+       "source": null,
+       "note": "Molten rock."
+      },
+      {
+       "at": 4530000000,
+       "value": 600,
+       "sure": "guess",
+       "source": null,
+       "note": "A crust under thick air. The date is ours."
+      },
+      {
+       "at": 4500000000,
+       "value": 270,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4000000000,
+       "value": 275,
+       "sure": "guess",
+       "source": null,
+       "note": "Just warm enough for water at times. How warm it was is argued about."
+      },
+      {
+       "at": 3600000000,
+       "value": 250,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 3000000000,
+       "value": 215,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 0,
+       "value": 208,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "The mean over the whole planet."
+      },
+      {
+       "at": -2550000000,
+       "value": 220.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -5420000000,
+       "value": 242.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -6870000000,
+       "value": 272.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7420000000,
+       "value": 407.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7590000000,
+       "value": 1230.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7591000000,
+       "value": 460.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7727150000,
+       "value": 1230.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7730000000,
+       "value": 129.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -9838451880,
+       "value": 15.8,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4567000000,
+     "hex": "#3a2620",
+     "note": "Dark rock with glowing scars"
+    },
+    {
+     "at": 4564900000,
+     "hex": "#c8431c",
+     "note": "Lava"
+    },
+    {
+     "at": 4530000000,
+     "hex": "#4a3b35",
+     "note": "Dark new rock. Inferred"
+    },
+    {
+     "at": 4100000000,
+     "hex": "#5a4740",
+     "note": "Grey brown rock, before it rusted. Inferred"
+    },
+    {
+     "at": 4000000000,
+     "hex": "#5f6660",
+     "note": "Damp ground, water and pale cloud. Inferred"
+    },
+    {
+     "at": 3700000000,
+     "hex": "#5a6a70",
+     "note": "The most open water that is argued for. Inferred"
+    },
+    {
+     "at": 3600000000,
+     "hex": "#75604f",
+     "note": "Drying. Inferred"
+    },
+    {
+     "at": 3000000000,
+     "hex": "#a5673f",
+     "note": "Rust spreads. Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#b5703f",
+     "note": "Butterscotch and rust, with white poles"
+    },
+    {
+     "at": -6870000000,
+     "hex": "#b0714a",
+     "note": "The poles have gone. Inferred"
+    },
+    {
+     "at": -7500000000,
+     "hex": "#6b4030",
+     "note": "Baked. Inferred"
+    },
+    {
+     "at": -7590000000,
+     "hex": "#b5401c",
+     "note": "Glowing. Inferred"
+    },
+    {
+     "at": -7600000000,
+     "hex": "#4a332c",
+     "note": "Dark, baked rock. Inferred"
+    },
+    {
+     "at": -7730000000,
+     "hex": "#3d3330",
+     "note": "Hardly any light falls on it. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "growing",
+     "name": "Built in a hurry",
+     "at": 4567000000,
+     "looks": "molten",
+     "say": "Mars comes together from dust, pebbles and small worlds in a few million years.",
+     "look": "A small dark ball swells fast in a dusty disc. It turns red and molten as it nears full size, then dark plates close over it.",
+     "read": "Mars was nearly done while the Earth had a long way to go. Its small share of certain metals, measured in meteorites from Mars, gives the date. The heat of so quick a start melted the rock deep down.",
+     "watch": 6,
+     "source": [
+      "lammer-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "Some studies let it finish as late as ten million years after the start."
+    },
+    {
+     "id": "magnet",
+     "name": "A crust and a magnet",
+     "at": 4500000000,
+     "looks": "rock",
+     "say": "A crust sets, and liquid iron inside makes a magnetic field.",
+     "look": "A dark grey brown world, low and smooth in the north, high and scarred in the south. Large rocks strike often.",
+     "read": "The north of Mars is a vast low plain, perhaps the scar of one great hit. Moving iron in the core made the planet a magnet, which can help to shield air from the wind of the Sun. Rocks that cooled then still hold a trace of it.",
+     "watch": 5,
+     "source": [
+      "ubc-2020"
+     ],
+     "sure": "measured",
+     "dispute": "Whether the low north was made by one great hit is not settled."
+    },
+    {
+     "id": "tharsis",
+     "name": "The great bulge",
+     "at": 4100000000,
+     "looks": "rock",
+     "say": "Lava piles up on one side until the whole planet bulges.",
+     "look": "On one side a wide swelling rises, with lava spreading from it in dark sheets. The Hellas basin opens far to the south as a huge hit.",
+     "read": "The bulge is called Tharsis, and it is the largest pile of volcanic rock on Mars. The biggest volcanoes that we know anywhere were built on it later. The gas that came out may have helped to thicken the air.",
+     "watch": 6,
+     "source": [
+      "wikipedia-mars-history"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "rivers",
+     "name": "Rivers, lakes, perhaps a sea",
+     "at": 4000000000,
+     "looks": "ocean",
+     "say": "Water cuts valleys, fills craters and may gather into a northern sea.",
+     "look": "Thin branching rivers run off the southern highlands. Craters fill as round lakes. Near 3,700 million years ago a shallow sea may lie across the low north, then it shrinks.",
+     "read": "Branching valleys and old lake beds show that water ran here for a long time. Rovers have driven over the mud that settled in two of those lakes. Beaches seem to lie buried in the north, which would mean a sea.",
+     "watch": 9,
+     "source": [
+      "wikipedia-mars-history",
+      "berkeley-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "The rivers are certain. The sea is not, and it is also argued whether the land was mild or mostly frozen with short thaws."
+    },
+    {
+     "id": "air-lost",
+     "name": "The air leaks away",
+     "at": 3600000000,
+     "looks": "rock",
+     "say": "The magnet has died, and the wind from the Sun strips the air.",
+     "look": "The haze thins and the sky darkens. Lakes shrink to white and pale rims. Now and then a flood bursts out of the ground and is gone.",
+     "read": "A lava flow just under 3,700 million years old is the last sure sign of the magnetic field. Particles from the Sun then knocked the air into space, bit by bit. Weighing two kinds of argon shows that about two thirds of that gas has gone.",
+     "watch": 7,
+     "source": [
+      "ubc-2020",
+      "maven-2017",
+      "wikipedia-mars-history"
+     ],
+     "sure": "modelled",
+     "dispute": "Many had put the end of the magnetic field at about 4,100 million years ago. It may have stopped and started again."
+    },
+    {
+     "id": "desert",
+     "name": "The cold desert",
+     "at": 3000000000,
+     "looks": "rock",
+     "say": "Mars dries, freezes and rusts.",
+     "look": "Red dust covers nearly everything. White caps come and go at the poles, and dust storms pass. Rarely, a volcano spreads fresh dark lava.",
+     "read": "Little has happened here for three billion years, so very old ground is still in plain view. The water left is mostly ice, at the poles and under the soil. Lava still flowed now and then.",
+     "watch": 5,
+     "source": [
+      "wikipedia-mars-history"
+     ],
+     "sure": "modelled",
+     "dispute": "The start of this age may be anywhere from 3,000 to 1,500 million years ago."
+    },
+    {
+     "id": "rovers",
+     "name": "Wheels on Mars",
+     "at": 14,
+     "looks": "rock",
+     "say": "Rovers from the Earth drive over the beds of old lakes.",
+     "look": "A still red desert under a pale sky. For scale, one tiny track of wheels runs up a hill of layered rock.",
+     "read": "Curiosity landed in 2012 in a crater that was once a lake. Rovers read the layers of rock like pages and test the air. No sign of life that all accept has been found.",
+     "watch": 5,
+     "source": [
+      "maven-2017"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "late-warmth",
+     "name": "Warmth comes too late",
+     "at": -6870000000,
+     "looks": "rock",
+     "say": "The swelling Sun warms Mars at last, and then burns it.",
+     "look": "The poles shrink and vanish under a larger Sun. The ground bakes darker, then glows dull red while the Sun fills much of the sky.",
+     "read": "By our own sum, sunlight alone could melt ice here in nearly seven billion years. With so little air the ice would mostly turn straight to vapour. When the Sun is largest the ground may glow, but Mars is far enough out not to be swallowed.",
+     "watch": 7,
+     "source": [
+      "schroder-2008",
+      "nasa-red-giant"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "frozen",
+     "name": "In the dark",
+     "at": -7730000000,
+     "looks": "rock",
+     "say": "Mars circles the small white rest of the Sun, and freezes.",
+     "look": "A dark ball on a wider path, lit by one very bright white point.",
+     "read": "The Sun has thrown off nearly half of itself, so its hold is weaker and Mars circles further out. In time the light fades to almost nothing. We know of nothing that would change it after that, unless a passing star does.",
+     "watch": 4,
+     "source": [
+      "schroder-2008",
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "venus",
+   "name": "Venus",
+   "type": "planet",
+   "kind": "a rocky planet under hot, thick cloud",
+   "real": "Venus",
+   "say": "Nearly the size of the Earth, and hotter than an oven.",
+   "within": "solar-system",
+   "began": 4567000000,
+   "between": [
+    4567300000,
+    4540000000
+   ],
+   "ends": -7589000000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Venus is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 3670000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as the same start as the Earth."
+      },
+      {
+       "at": 4563000000,
+       "value": 11800000.0,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass, 0.68 to 0.81 times that of the Earth."
+      },
+      {
+       "at": 4537000000,
+       "value": 12100000.0,
+       "sure": "guess",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "Taken as full size."
+      },
+      {
+       "at": 4467000000,
+       "value": 12100000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 750000000,
+       "value": 12100000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 300000000,
+       "value": 12100000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 56,
+       "value": 12100000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 12104000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -7420000000,
+       "value": 12100000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7589000000,
+       "value": 12104000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 6e+22,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as the same start as the Earth."
+      },
+      {
+       "at": 4563000000,
+       "value": 4.48e+24,
+       "low": 4.06e+24,
+       "high": 4.84e+24,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 4537000000,
+       "value": 4.87e+24,
+       "sure": "guess",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 4.87e+24,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 1300,
+       "sure": "guess",
+       "source": null,
+       "note": "Hot from the hits."
+      },
+      {
+       "at": 4563000000,
+       "value": 2500,
+       "sure": "guess",
+       "source": null,
+       "note": "Molten rock."
+      },
+      {
+       "at": 4467000000,
+       "value": 1000,
+       "sure": "guess",
+       "source": [
+        "orourke-2023"
+       ],
+       "note": "Its sea of lava froze after ten to a hundred million years."
+      },
+      {
+       "at": 4400000000,
+       "value": 500,
+       "low": 300,
+       "high": 750,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the two histories: about 300 with seas, over 700 without."
+      },
+      {
+       "at": 1000000000,
+       "value": 650,
+       "low": 300,
+       "high": 740,
+       "sure": "guess",
+       "source": null,
+       "note": "Not known. It could have been mild until about now, or never."
+      },
+      {
+       "at": 750000000,
+       "value": 737,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as today."
+      },
+      {
+       "at": 56,
+       "value": 737,
+       "low": 730,
+       "high": 747,
+       "sure": "measured",
+       "source": [
+        "orourke-2023"
+       ],
+       "note": "Venera 7 found 457 to 474 degrees Celsius."
+      },
+      {
+       "at": 0,
+       "value": 737,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -5420000000,
+       "value": 860,
+       "sure": "guess",
+       "source": null,
+       "note": "More sunlight, same air. Ours."
+      },
+      {
+       "at": -7420000000,
+       "value": 1200,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": -7500000000,
+       "value": 1500,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours. Rock melts."
+      },
+      {
+       "at": -7589000000,
+       "value": 2600,
+       "sure": "guess",
+       "source": null,
+       "note": "At the edge of the Sun. Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4567000000,
+     "hex": "#3a2620",
+     "note": "Dark rock with glowing scars"
+    },
+    {
+     "at": 4563000000,
+     "hex": "#d2521f",
+     "note": "Lava"
+    },
+    {
+     "at": 4530000000,
+     "hex": "#d9b99a",
+     "note": "Steam and haze lit from below. Inferred"
+    },
+    {
+     "at": 4467000000,
+     "hex": "#e6e0d2",
+     "note": "White cloud all over. Inferred"
+    },
+    {
+     "at": 1000000000,
+     "hex": "#e4d9bd",
+     "note": "Not known. Inferred"
+    },
+    {
+     "at": 750000000,
+     "hex": "#dccba0",
+     "note": "Yellow cloud, thicker with sulphur. Inferred"
+    },
+    {
+     "at": 300000000,
+     "hex": "#e6d9b4",
+     "note": "Pale yellow cloud"
+    },
+    {
+     "at": 0,
+     "hex": "#e8dcb8",
+     "note": "Pale cream cloud, almost without marks"
+    },
+    {
+     "at": -5420000000,
+     "hex": "#e3cfa2",
+     "note": "Inferred"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#a06a45",
+     "note": "The cloud has gone. Inferred"
+    },
+    {
+     "at": -7500000000,
+     "hex": "#b8401c",
+     "note": "Molten. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "growing",
+     "name": "A twin for the Earth",
+     "at": 4567000000,
+     "looks": "molten",
+     "say": "Venus grows from the same rubble as the Earth, and nearly as large.",
+     "look": "A dark world with glowing scars swells close to a young Sun, faster than the Earth does.",
+     "read": "Venus is only a little smaller and lighter than the Earth. It may have grown to nearly full size while there was still gas in the disc. We have no rock from Venus, so none of this can be checked in a laboratory.",
+     "watch": 6,
+     "source": [
+      "lammer-2021"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "lava-sea",
+     "name": "A sea of lava",
+     "at": 4563000000,
+     "looks": "molten",
+     "say": "Molten rock covers Venus under a heavy sky of steam.",
+     "look": "Orange lava under thick pale haze. Dark skins form and tear. The haze slowly hides the glow.",
+     "read": "Heat from the hits melted the rock deep down. As it set, water and gas came out and made a heavy air. That took ten million years if the heat got out well, or a hundred million if steam held it in.",
+     "watch": 5,
+     "source": [
+      "orourke-2023"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "seas-or-steam",
+     "name": "Seas, or only steam",
+     "at": 4467000000,
+     "looks": "cloud",
+     "say": "Venus either has seas for a time, or is dry almost from the start.",
+     "look": "A white world, wrapped in cloud. Let one or two gaps show something dark below and leave it unclear whether it is water or rock.",
+     "read": "Nobody knows whether Venus ever had a sea. If it cooled quickly, rain could have fallen, and cloud could have kept it mild for a long time. If not, the water stayed as steam and was lost to space. The gas left behind shows that water was lost, but not when.",
+     "watch": 9,
+     "source": [
+      "orourke-2023"
+     ],
+     "sure": "guess",
+     "dispute": "This is the largest open question about Venus. One group of studies finds seas that last for billions of years. Another finds that it never rained at all."
+    },
+    {
+     "id": "resurfaced",
+     "name": "New ground",
+     "at": 750000000,
+     "looks": "cloud",
+     "say": "Lava buries almost all of the older ground.",
+     "look": "Orange glows show dimly through the cloud from many places. If the cloud is lifted, dark lava plains spread and old scars vanish under them.",
+     "read": "Venus has only about a thousand craters, so its face must be young. Counts often give 300 to 750 million years. Either the whole planet was covered in one short time, or lava has covered it piece by piece.",
+     "watch": 8,
+     "source": [
+      "ghail-2024",
+      "orourke-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "The age could be anything from 150 to 1,000 million years, and one flood or slow renewal both fit the craters."
+    },
+    {
+     "id": "veiled",
+     "name": "Under the cloud",
+     "at": 300000000,
+     "looks": "cloud",
+     "say": "Thick air traps the heat of the Sun and hides the ground.",
+     "look": "A smooth cream ball. Seen in violet light the cloud streams round it in a sideways Y. No ground is ever in view.",
+     "read": "The air is nearly all carbon dioxide, and it keeps heat in like a lid. The cloud is made of acid, not water. The ground below is hot enough to melt lead, by day and by night.",
+     "watch": 4,
+     "source": [
+      "orourke-2023",
+      "nasa-planets"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "visited",
+     "name": "A probe gets through",
+     "at": 56,
+     "looks": "cloud",
+     "say": "Machines land, and radar finds volcanoes that may still be alive.",
+     "look": "The view drops through yellow cloud to dim orange daylight on flat, broken rock. Then the radar map: a vent near the top of Maat Mons changes shape.",
+     "read": "In 1970 Venera 7 landed and sent back the heat of the ground. In 1991 the Magellan craft mapped one vent twice, some months apart, and it had changed. That is the best sign yet that Venus still erupts.",
+     "watch": 7,
+     "source": [
+      "ghail-2024",
+      "orourke-2023"
+     ],
+     "sure": "measured",
+     "dispute": "Several signs point to fresh lava, but one careful review calls none of them final."
+    },
+    {
+     "id": "stripped",
+     "name": "The Sun grows",
+     "at": -7420000000,
+     "looks": "molten",
+     "say": "The swelling Sun drives off the cloud and melts the ground.",
+     "look": "The Sun is huge in the sky. The cream cloud tears away, the bare ground darkens, then begins to glow.",
+     "read": "Long before this Venus will have slowly become hotter as the Sun brightens. When the Sun becomes a giant the rock itself melts. How and when the air goes is our own guess.",
+     "watch": 5,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "swallowed",
+     "name": "Into the Sun",
+     "at": -7589000000,
+     "looks": "molten",
+     "say": "The Sun swallows Venus, soon after Mercury.",
+     "look": "A glowing ball skims the soft red edge of the Sun, slows, and spirals in.",
+     "read": "The Sun swells far past the path of Venus. Drag from its thin outer gas pulls the planet in. The Earth is likely to follow about half a million years later.",
+     "watch": 8,
+     "source": [
+      "schroder-2008",
+      "nasa-red-giant"
+     ],
+     "sure": "modelled",
+     "dispute": "That it is swallowed is agreed. The date is ours, from when the edge of the Sun gets there."
+    }
+   ]
+  },
+  {
+   "id": "exoplanet",
+   "name": "TRAPPIST-1 e",
+   "type": "planet",
+   "kind": "a rocky planet of another star",
+   "real": "TRAPPIST-1 e",
+   "say": "A world like ours in size, round a small red star.",
+   "within": "galaxy",
+   "began": 7600000000,
+   "between": [
+    9800000000,
+    5400000000
+   ],
+   "since": {"at": 12800000000, "sure": "modelled", "source": ["nasa-oldest-planet"], "note": "The oldest planet known is put at almost 13 billion years, so planets formed within a billion years of the Big Bang."},
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 7600000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "Its star and its six sister planets have not formed. We can date them only to within two billion years."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 7600000000,
+       "value": 3000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. The size is ours."
+      },
+      {
+       "at": 7595000000,
+       "value": 11700000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-trappist-1"
+       ],
+       "note": "Taken as full size within a few million years, while there was gas to carry it inward."
+      },
+      {
+       "at": 7389000000,
+       "value": 11700000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 9,
+       "value": 11700000.0,
+       "sure": "measured",
+       "source": [
+        "wikipedia-trappist-1"
+       ],
+       "note": "0.92 times as wide as the Earth."
+      },
+      {
+       "at": 1,
+       "value": 11700000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 11700000.0,
+       "sure": "measured",
+       "source": [
+        "wikipedia-trappist-1"
+       ]
+      },
+      {
+       "at": -1000000000000,
+       "value": 11700000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      },
+      {
+       "at": -10000000000000,
+       "value": 11700000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 7600000000,
+       "value": 7e+22,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 7595000000,
+       "value": 4.13e+24,
+       "sure": "guess",
+       "source": [
+        "wikipedia-trappist-1"
+       ],
+       "note": "Taken as today."
+      },
+      {
+       "at": 0,
+       "value": 4.13e+24,
+       "high": 4.61e+24,
+       "sure": "measured",
+       "source": [
+        "wikipedia-trappist-1"
+       ],
+       "note": "0.692 times the Earth. Another analysis uses 0.772."
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 7600000000,
+       "value": 1300,
+       "sure": "guess",
+       "source": null,
+       "note": "Hot from the hits."
+      },
+      {
+       "at": 7595000000,
+       "value": 1600,
+       "sure": "guess",
+       "source": null,
+       "note": "Its young star kept it too hot for seas. The figure is ours."
+      },
+      {
+       "at": 7389000000,
+       "value": 400,
+       "sure": "guess",
+       "source": [
+        "bourrier-2017"
+       ],
+       "note": "It cools enough for water to settle. The figure is ours."
+      },
+      {
+       "at": 5000000000,
+       "value": 250,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as today."
+      },
+      {
+       "at": 0,
+       "value": 250,
+       "sure": "modelled",
+       "source": [
+        "glidden-2025",
+        "wikipedia-trappist-1"
+       ],
+       "note": "What the light of its star would give with no air. The real surface has not been measured."
+      },
+      {
+       "at": -1000000000000,
+       "value": 250,
+       "sure": "guess",
+       "source": null,
+       "note": "Kept as today. Such stars slowly brighten, so it may well be warmer."
+      },
+      {
+       "at": -10000000000000,
+       "value": 250,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -10100000000000,
+       "value": 40,
+       "sure": "guess",
+       "source": null,
+       "note": "After its star goes out. Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 7600000000,
+     "hex": "#3a2620",
+     "note": "Dark rock with glowing scars. Inferred"
+    },
+    {
+     "at": 7595000000,
+     "hex": "#e2d3c4",
+     "note": "Steam. Inferred"
+    },
+    {
+     "at": 7389000000,
+     "hex": "#8f8378",
+     "note": "The steam thins. Inferred"
+    },
+    {
+     "at": 5000000000,
+     "hex": "#7d6257",
+     "note": "Nobody has seen its face. This is bare rock in red light. Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#7d6257",
+     "note": "Not known. Bare rock in red light. Inferred"
+    },
+    {
+     "at": -10000000000000,
+     "hex": "#2a2422",
+     "note": "Its star has gone out. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "gathers",
+     "name": "Made round a tiny star",
+     "at": 7600000000,
+     "looks": "molten",
+     "say": "Seven rocky worlds gather round a star not much wider than Jupiter.",
+     "look": "A small red star in a dusty disc. Seven dark balls grow and slide inward in step, until they are packed closer than Mercury is to our Sun.",
+     "read": "The planets most likely began further out, where there was ice, and moved in together. They still keep time with each other as they go round. The age of the star comes from how it moves and what it is made of, and could be out by two billion years.",
+     "watch": 6,
+     "source": [
+      "burgasser-2017",
+      "wikipedia-trappist-1"
+     ],
+     "sure": "modelled",
+     "dispute": "They may instead have formed where they are now."
+    },
+    {
+     "id": "bright-youth",
+     "name": "A long, bright youth",
+     "at": 7595000000,
+     "looks": "cloud",
+     "say": "The young star shines far too brightly, and boils the water.",
+     "look": "A white, steaming world under a large red orange star. A faint veil of gas streams off the day side.",
+     "read": "Small stars take a very long time to settle, and shine far more brightly until they do. Any water here would have been steam for about two hundred million years. Light from the star splits it, and the hydrogen drifts away to space.",
+     "watch": 8,
+     "source": [
+      "bourrier-2017",
+      "wikipedia-trappist-1"
+     ],
+     "sure": "modelled",
+     "dispute": "It may have lost up to three oceans like ours after all, or kept several. It is the one of the seven most likely to have held on to some."
+    },
+    {
+     "id": "in-the-zone",
+     "name": "The heat eases",
+     "at": 7389000000,
+     "looks": "rock",
+     "say": "The star dims until water could lie on the ground, if any is left.",
+     "look": "The star shrinks and reddens. The steam clears, and what lies under it is left in shadow.",
+     "read": "From here on the planet gets about two thirds of the sunlight that the Earth does. With the right air it could have a sea, or one open patch of water under the star. With no air it would be bare and frozen.",
+     "watch": 5,
+     "source": [
+      "bourrier-2017",
+      "glidden-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "It is likely that one side always faces the star. Some work lets it wobble or turn."
+    },
+    {
+     "id": "found",
+     "name": "Seen from the Earth",
+     "at": 9,
+     "looks": "rock",
+     "say": "A small dip in the light of a dim star gives it away.",
+     "look": "A small red star with a black dot crossing it. The star dims by less than a hundredth, again and again, every six days.",
+     "read": "It was announced in 2017 with four of its sisters. Each time it crosses its star it blocks a little of the light, and that gives its size. It is about 40 light years away, so we see it as it was 40 years before.",
+     "watch": 7,
+     "source": [
+      "wikipedia-trappist-1"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "webb",
+     "name": "The Webb telescope looks",
+     "at": 1,
+     "looks": "rock",
+     "say": "Light from its edge is searched for air. The answer is not in yet.",
+     "look": "The same crossing, close up. A thin ring round the black dot flickers between there and not there, while the star behind it flares.",
+     "read": "The first four looks were published in 2025. They rule out thick, light air of hydrogen, and speak weakly against heavy air like that of Venus or Mars. Air mostly of nitrogen, or no air at all, both still fit. Spots and flares on the star spoil the view, so many more crossings are being watched.",
+     "watch": 8,
+     "source": [
+      "glidden-2025",
+      "allen-2025"
+     ],
+     "sure": "measured",
+     "dispute": "A faint hint of methane was seen, but it may come from the star. The first three looks of the next programme, reported in December 2025, showed no clear sign of air."
+    },
+    {
+     "id": "long-day",
+     "name": "A trillion years on",
+     "at": -1000000000000,
+     "looks": "rock",
+     "say": "The star is hardly older, though our Sun went out long ago.",
+     "look": "The same small red star, a little brighter. All the other stars like the Sun have gone from the sky.",
+     "read": "A star this small uses its fuel so slowly that it is thought to shine for about ten trillion years. That is some 700 times the age of the universe now. Whatever the planet has become by today, it has nearly all of its time ahead of it.",
+     "watch": 5,
+     "source": [
+      "wikipedia-trappist-1"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "star-out",
+     "name": "The light goes out",
+     "at": -10000000000000,
+     "looks": "ice",
+     "say": "The star runs out of fuel, and the planet freezes.",
+     "look": "The red star shrinks to a hot point, fades, and is gone. The planet can be seen only as a gap in the few lights behind it.",
+     "read": "The star is too small to swell into a giant and swallow its planets. It is expected to shrink and cool instead. No star so small has ever died, because the universe is not old enough.",
+     "watch": 5,
+     "source": [
+      "wikipedia-trappist-1"
+     ],
+     "sure": "guess",
+     "dispute": "The date is a round figure from theory. Passing stars may have pulled the planets away long before."
+    }
+   ]
+  },
+  {
+   "id": "jupiter",
+   "name": "Jupiter",
+   "type": "planet",
+   "kind": "a giant planet of gas",
+   "real": "Jupiter",
+   "say": "The largest planet, heavier than all the others together.",
+   "within": "solar-system",
+   "began": 4567100000,
+   "between": [
+    4567300000,
+    4566300000
+   ],
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567100000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Jupiter is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567100000,
+       "value": 5000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4566300000,
+       "value": 40000000.0,
+       "sure": "guess",
+       "source": [
+        "kruijer-2017"
+       ],
+       "note": "Its mass is about 20 times the Earth. The width is ours."
+      },
+      {
+       "at": 4564300000,
+       "value": 120000000.0,
+       "sure": "guess",
+       "source": [
+        "alibert-2018"
+       ],
+       "note": "About 50 times the Earth, with a deep, puffed up air. The width is ours."
+      },
+      {
+       "at": 4563500000,
+       "value": 320000000.0,
+       "low": 286000000.0,
+       "high": 357000000.0,
+       "sure": "modelled",
+       "source": [
+        "batygin-2025"
+       ],
+       "note": "Two to two and a half times as wide as today."
+      },
+      {
+       "at": 4553000000,
+       "value": 220000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Shrinking as it cools. Ours."
+      },
+      {
+       "at": 4507300000,
+       "value": 196100000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4467000000,
+       "value": 175000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4400000000,
+       "value": 173300000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3500000000,
+       "value": 150000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 195,
+       "value": 143000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 142980000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "Across the middle. It is a little narrower from pole to pole."
+      },
+      {
+       "at": -5420000000,
+       "value": 140000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Still shrinking slightly. Ours."
+      },
+      {
+       "at": -7420000000,
+       "value": 144600000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7590000000,
+       "value": 145000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Heat may puff it up. Ours."
+      },
+      {
+       "at": -7730000000,
+       "value": 140000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -40000000000,
+       "value": 136000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567100000,
+       "value": 2.7e+23,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4566300000,
+       "value": 1.194e+26,
+       "low": 2.986e+25,
+       "sure": "modelled",
+       "source": [
+        "kruijer-2017"
+       ]
+      },
+      {
+       "at": 4564300000,
+       "value": 2.986e+26,
+       "sure": "modelled",
+       "source": [
+        "alibert-2018"
+       ]
+      },
+      {
+       "at": 4563500000,
+       "value": 1.898e+27,
+       "sure": "guess",
+       "source": [
+        "batygin-2025"
+       ],
+       "note": "Nearly full mass."
+      },
+      {
+       "at": 0,
+       "value": 1.898e+27,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567100000,
+       "value": 150,
+       "sure": "guess",
+       "source": null,
+       "note": "As cold as the disc there."
+      },
+      {
+       "at": 4566300000,
+       "value": 500,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4563500000,
+       "value": 780,
+       "low": 536,
+       "high": 1014,
+       "sure": "modelled",
+       "source": [
+        "linder-2019"
+       ],
+       "note": "A planet of this mass at one million years old."
+      },
+      {
+       "at": 4467000000,
+       "value": 350,
+       "sure": "guess",
+       "source": null,
+       "note": "Cooling. Ours."
+      },
+      {
+       "at": 3500000000,
+       "value": 190,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 0,
+       "value": 163,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "Where its air is as thick as ours at sea level."
+      },
+      {
+       "at": -5420000000,
+       "value": 170.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7420000000,
+       "value": 228.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7590000000,
+       "value": 650.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7591000000,
+       "value": 252.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7727150000,
+       "value": 651.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7730000000,
+       "value": 110.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "A little heat from inside, and hardly any light. Our own figure."
+      },
+      {
+       "at": -40000000000,
+       "value": 40,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4567100000,
+     "hex": "#5b5048",
+     "note": "Rock and dirty ice"
+    },
+    {
+     "at": 4566300000,
+     "hex": "#7a5a48",
+     "note": "A rocky heart under hazy gas. Inferred"
+    },
+    {
+     "at": 4563500000,
+     "hex": "#a8482c",
+     "note": "Glows dull red with its own heat. Inferred"
+    },
+    {
+     "at": 4467000000,
+     "hex": "#b5835f",
+     "note": "The glow fades and cloud forms. Inferred"
+    },
+    {
+     "at": 3500000000,
+     "hex": "#c9ab88",
+     "note": "Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#cbb094",
+     "note": "Cream, tan and rust bands"
+    },
+    {
+     "at": -5420000000,
+     "hex": "#d6cdbd",
+     "note": "Whiter cloud as it warms. Inferred"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#e4e6e4",
+     "note": "White water cloud. Inferred"
+    },
+    {
+     "at": -7560000000,
+     "hex": "#5f7f9a",
+     "note": "Too hot for cloud, so clear and blue. Inferred"
+    },
+    {
+     "at": -7590000000,
+     "hex": "#6a6f80",
+     "note": "Inferred"
+    },
+    {
+     "at": -7600000000,
+     "hex": "#dfe2e2",
+     "note": "Cloud again. Inferred"
+    },
+    {
+     "at": -7730000000,
+     "hex": "#9d8f80",
+     "note": "Dim. Inferred"
+    },
+    {
+     "at": -40000000000,
+     "hex": "#4b4744",
+     "note": "Hardly lit. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "heart",
+     "name": "A heavy heart",
+     "at": 4567100000,
+     "looks": "ice",
+     "say": "Rock and ice gather into a core many times as heavy as the Earth.",
+     "look": "A dirty white ball grows quickly in a cold, dusty lane, sweeping it dark. A bright ring of dust piles up just outside.",
+     "read": "Jupiter began first and grew fastest. Within about a million years it was some twenty times as heavy as the Earth. Meteorites come in two families that never mixed, and a growing Jupiter standing between them would explain that.",
+     "watch": 6,
+     "source": [
+      "kruijer-2017"
+     ],
+     "sure": "modelled",
+     "dispute": "Growth models give a core of 5 to 20 times the Earth."
+    },
+    {
+     "id": "gas-rush",
+     "name": "The gas rushes in",
+     "at": 4564300000,
+     "looks": "gas-bands",
+     "say": "Gas pours on to it, faster and faster.",
+     "look": "Two spiral streams feed a swelling, glowing ball. It opens a wide dark gap in the disc.",
+     "read": "Once a planet is heavy enough, the more gas it has the more it pulls in. Jupiter took most of its gas in well under a million years. It had to be quick, because the disc was about to blow away.",
+     "watch": 6,
+     "source": [
+      "alibert-2018",
+      "batygin-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "glow",
+     "name": "Swollen and glowing",
+     "at": 4563500000,
+     "looks": "gas-bands",
+     "say": "Young Jupiter is twice as wide as now and glows with its own heat.",
+     "look": "A dull red ball twice its later width, with dark bands turning on it. It shrinks, and the glow sinks away.",
+     "read": "It was hot from all the gas that had fallen in. It has been cooling and shrinking ever since. Even now it gives out heat of its own that is left from this time.",
+     "watch": 6,
+     "source": [
+      "batygin-2025",
+      "linder-2019"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "jump",
+     "name": "The giants jump",
+     "at": 4507300000,
+     "looks": "gas-bands",
+     "say": "Jupiter steps inward a little, and throws small worlds about.",
+     "look": "The path of Jupiter jerks inward. Icy bodies swing past it and are flung out of sight.",
+     "read": "The giant planets began closer together, and pulled each other off their paths. Jupiter is the heaviest, so it moved least. It threw rocks and ice in all directions, some of them at the Earth.",
+     "watch": 5,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "It is now mostly put in the first 100 million years. The exact date here is a choice."
+    },
+    {
+     "id": "bands",
+     "name": "Bands and storms",
+     "at": 4400000000,
+     "looks": "gas-bands",
+     "say": "Jupiter settles into stripes of cloud that race round it.",
+     "look": "Cream and rust stripes slide past each other in opposite directions. White ovals drift, meet and join. It turns once in ten hours.",
+     "read": "It spins so fast that its cloud is drawn out into stripes. There is no ground under them, only gas that gets thicker and hotter. Four large moons go round it, small worlds of their own.",
+     "watch": 5,
+     "source": [
+      "nasa-planets"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "red-spot",
+     "name": "The Great Red Spot",
+     "at": 195,
+     "looks": "gas-bands",
+     "say": "A red storm wider than the Earth is seen, and has lasted since.",
+     "look": "A brick red oval turns in the southern bands. It starts long and thin, then slowly gets shorter and rounder.",
+     "read": "It was drawn in 1831 and has been watched ever since. In 1879 it was about 39,000 kilometres long. It is now about 14,000, just wider than the Earth, and nobody knows how long it has left.",
+     "watch": 6,
+     "source": [
+      "upc-2024"
+     ],
+     "sure": "measured",
+     "dispute": "An astronomer saw a spot here in 1665. A study in 2024 finds that it was probably another one that died out."
+    },
+    {
+     "id": "warm-giant",
+     "name": "Under a giant Sun",
+     "at": -7420000000,
+     "looks": "gas-bands",
+     "say": "The swelling Sun heats Jupiter, and its cloud changes and may clear.",
+     "look": "White cloud spreads over the stripes. As the Sun swells further the cloud burns off and leaves deep, hazy blue. The icy moons lose their white shells.",
+     "read": "The Sun will give thousands of times more light for a short while. By our own sum Jupiter gets hot enough to clear its cloud. It is far too distant to be swallowed, and moves further out as the Sun gets lighter.",
+     "watch": 6,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": "What it would look like is our own reading of how cloud behaves when it is heated."
+    },
+    {
+     "id": "dark",
+     "name": "Round a white ember",
+     "at": -7730000000,
+     "looks": "gas-bands",
+     "say": "The Sun is now a small white star, and Jupiter cools for good.",
+     "look": "A dim, banded ball on a path nearly twice as wide, lit from one bright point.",
+     "read": "The Sun has thrown off about half of itself. Little light is left to warm the planet. It keeps the last of its own heat for a very long time.",
+     "watch": 4,
+     "source": [
+      "schroder-2008",
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "alone",
+     "name": "Shaken loose",
+     "at": -40000000000,
+     "looks": "gas-bands",
+     "say": "Passing stars upset the planets that are left.",
+     "look": "A dim ball, seen only where it hides the stars. A faint star drifts by, and the wide path begins to stretch and wander.",
+     "read": "The Sun is a cold ember, and holds its planets weakly. Each star that passes tugs at them. In computer runs all but one of the giant planets are flung away by about now, and the last goes later. Nobody can say which one that is.",
+     "watch": 4,
+     "source": [
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "saturn",
+   "name": "Saturn",
+   "type": "planet",
+   "kind": "a giant planet of gas, with rings",
+   "real": "Saturn",
+   "say": "A pale giant with wide, bright, very thin rings of ice.",
+   "within": "solar-system",
+   "began": 4566500000,
+   "between": [
+    4567300000,
+    4563800000
+   ],
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4566500000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Saturn is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4566500000,
+       "value": 5000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4563800000,
+       "value": 60000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A heavy core with some gas. Ours."
+      },
+      {
+       "at": 4562800000,
+       "value": 240000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as twice today, as is found for Jupiter."
+      },
+      {
+       "at": 4507300000,
+       "value": 187900000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4467000000,
+       "value": 150000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Shrinking as it cools. Ours."
+      },
+      {
+       "at": 4400000000,
+       "value": 148500000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3500000000,
+       "value": 128000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 100000000,
+       "value": 120800000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 120540000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "The ball across its middle. The main rings are about 270,000 kilometres across."
+      },
+      {
+       "at": -100000000,
+       "value": 120600000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7420000000,
+       "value": 124900000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7590000000,
+       "value": 125000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Heat may puff it up. Ours."
+      },
+      {
+       "at": -7730000000,
+       "value": 119000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -40000000000,
+       "value": 115000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4566500000,
+       "value": 2.7e+23,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4563800000,
+       "value": 1.493e+26,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4562800000,
+       "value": 5.68e+26,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as full mass."
+      },
+      {
+       "at": 0,
+       "value": 5.68e+26,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4566500000,
+       "value": 110,
+       "sure": "guess",
+       "source": null,
+       "note": "As cold as the disc there."
+      },
+      {
+       "at": 4562800000,
+       "value": 590,
+       "low": 565,
+       "high": 605,
+       "sure": "modelled",
+       "source": [
+        "linder-2019"
+       ],
+       "note": "A planet of about this mass when very young."
+      },
+      {
+       "at": 4467000000,
+       "value": 260,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 3500000000,
+       "value": 145,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 0,
+       "value": 133,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "Where its air is as thick as ours at sea level."
+      },
+      {
+       "at": -5420000000,
+       "value": 137.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7420000000,
+       "value": 173.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7590000000,
+       "value": 479.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7591000000,
+       "value": 190.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7727150000,
+       "value": 480.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7730000000,
+       "value": 85.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "A little heat from inside, and hardly any light. Our own figure."
+      },
+      {
+       "at": -40000000000,
+       "value": 35,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4566500000,
+     "hex": "#6a625a",
+     "note": "Rock and dirty ice"
+    },
+    {
+     "at": 4562800000,
+     "hex": "#a04a30",
+     "note": "A dull red glow. Inferred"
+    },
+    {
+     "at": 4467000000,
+     "hex": "#b98f68",
+     "note": "Cloud forms. Inferred"
+    },
+    {
+     "at": 3500000000,
+     "hex": "#d2b98c",
+     "note": "Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#d9c493",
+     "note": "Pale butter yellow, with faint bands"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#e6e4d8",
+     "note": "Whiter cloud. Inferred"
+    },
+    {
+     "at": -7590000000,
+     "hex": "#7a93a6",
+     "note": "Cloud thins to hazy blue. Inferred"
+    },
+    {
+     "at": -7600000000,
+     "hex": "#e2e0d6",
+     "note": "Inferred"
+    },
+    {
+     "at": -7730000000,
+     "hex": "#a39a86",
+     "note": "Dim. Inferred"
+    },
+    {
+     "at": -40000000000,
+     "hex": "#4c4a45",
+     "note": "Hardly lit. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "heart",
+     "name": "A core of ice and rock",
+     "at": 4566500000,
+     "looks": "ice",
+     "say": "A heavy core gathers outside the path of Jupiter.",
+     "look": "A dirty white ball grows in the next lane out, while Jupiter already clears a gap closer in.",
+     "read": "Saturn formed much as Jupiter did, a little later and further out. There was ice here as well as rock, so there was plenty to build with. The start date is our own.",
+     "watch": 5,
+     "source": [
+      "alibert-2018"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "gas-rush",
+     "name": "Filling with gas",
+     "at": 4563800000,
+     "looks": "gas-bands",
+     "say": "Saturn pulls in its gas while there is still some to be had.",
+     "look": "Thin streams wind on to a swelling, dull red ball. The disc round it is already fading.",
+     "read": "It ran the same race as Jupiter and came second. By the time it was heavy enough the gas was nearly gone. It ended with less than a third of the mass of Jupiter.",
+     "watch": 6,
+     "source": [
+      "nesvorny-2018",
+      "weiss-2021",
+      "nasa-planets"
+     ],
+     "sure": "modelled",
+     "dispute": "The order is generally agreed. The dates are ours to within a million years."
+    },
+    {
+     "id": "jump",
+     "name": "The giants jump",
+     "at": 4507300000,
+     "looks": "gas-bands",
+     "say": "Saturn is pushed outward, and the outer planets scatter.",
+     "look": "Its path stretches and jumps outward. Small icy worlds fly off, and a few are caught as moons.",
+     "read": "Saturn and Jupiter pulled on each other until their neat paths broke. Saturn ended nearly ten times as far from the Sun as the Earth is.",
+     "watch": 4,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "The exact date here is a choice within the first 100 million years."
+    },
+    {
+     "id": "pale-giant",
+     "name": "The pale giant",
+     "at": 4400000000,
+     "looks": "gas-bands",
+     "say": "Saturn cools to pale yellow bands, with a family of moons.",
+     "look": "A soft yellow ball, flattened by its spin, turning in under eleven hours. Do not show bright rings yet, or show them faint with a question mark in the words.",
+     "read": "Saturn is so light for its size that it would float in water. A haze high up softens its stripes. Whether it already had its rings is one of the open questions about it.",
+     "watch": 5,
+     "source": [
+      "nasa-planets",
+      "rings-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "Some studies give it rings from the start."
+    },
+    {
+     "id": "rings",
+     "name": "The rings",
+     "at": 100000000,
+     "looks": "gas-bands",
+     "say": "An icy moon may have come too close and been pulled apart.",
+     "look": "A moon sinks close, stretches, and comes apart into a white arc. The arc winds round until it is a flat, bright sheet with dark gaps. Edge on it all but vanishes.",
+     "read": "The rings are nearly pure ice, in lumps from the size of a pebble to a house. They are 270,000 kilometres across and about ten metres thick. Dust should have made them dark long ago, so they look young. Together they weigh less than half as much as one small moon, Mimas.",
+     "watch": 12,
+     "source": [
+      "rings-2025",
+      "nasa-ring-rain"
+     ],
+     "sure": "modelled",
+     "dispute": "The age is hotly argued. Some work says that they can clean themselves of dust and could be as old as Saturn, over 4,000 million years."
+    },
+    {
+     "id": "rings-gone",
+     "name": "The rings rain away",
+     "at": -100000000,
+     "looks": "gas-bands",
+     "say": "The rings have fallen into Saturn, and it is a plain ball.",
+     "look": "The sheet gets thinner from the inside out and lets the stars through, until a few faint threads are left.",
+     "read": "Ice from the rings falls on Saturn all the time, pulled down along its magnetic field. The flow was measured from the Earth and by the Cassini craft. At that rate the rings have less than 100 million years left.",
+     "watch": 7,
+     "source": [
+      "nasa-ring-rain"
+     ],
+     "sure": "modelled",
+     "dispute": "Counting only one of the two kinds of fall, they would last about 300 million years."
+    },
+    {
+     "id": "warm-giant",
+     "name": "Under a giant Sun",
+     "at": -7420000000,
+     "looks": "gas-bands",
+     "say": "The Sun swells, and even Saturn grows warm.",
+     "look": "The yellow whitens, then clears to a hazy blue for a short time. Its icy moons thaw and shed their ice as vapour.",
+     "read": "When the Sun is largest it gives thousands of times more light than now. By our own sum Saturn is then as hot as an oven. It is in no danger of being swallowed.",
+     "watch": 5,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "dark",
+     "name": "Round a white ember",
+     "at": -7730000000,
+     "looks": "gas-bands",
+     "say": "The Sun is a small white star, and Saturn grows cold.",
+     "look": "A dim ball on a path nearly twice as wide, with one bright point for a Sun.",
+     "read": "The Sun has lost about half its mass, so its planets have drifted outward. There is little light here now, and less each age.",
+     "watch": 4,
+     "source": [
+      "schroder-2008",
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "alone",
+     "name": "Shaken loose",
+     "at": -40000000000,
+     "looks": "gas-bands",
+     "say": "Passing stars upset the planets that are left.",
+     "look": "A dim ball, seen only where it hides the stars. A faint star drifts by, and the wide path begins to stretch and wander.",
+     "read": "The Sun is a cold ember, and holds its planets weakly. Each star that passes tugs at them. In computer runs all but one of the giant planets are flung away by about now, and the last goes later. Nobody can say which one that is.",
+     "watch": 4,
+     "source": [
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "moon",
+   "name": "The Moon",
+   "type": "moon",
+   "kind": "a rocky moon",
+   "real": "The Moon",
+   "say": "Our own Moon, made from a great collision.",
+   "within": "earth",
+   "began": 4500000000,
+   "between": [
+    4530000000,
+    4430000000
+   ],
+   "ends": -7589500000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make the Earth is turning round the young Sun."
+    },
+    {
+     "from": 4567000000,
+     "to": 4500000000,
+     "show": "earth",
+     "across": 100000000.0,
+     "say": "The young Earth has no moon yet, and another world is coming."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4500000000,
+       "value": 3475000.0,
+       "sure": "modelled",
+       "source": [
+        "kegerreis-2022"
+       ],
+       "note": "In the finest runs a body as heavy as the Moon is there within hours."
+      },
+      {
+       "at": 4499999800,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as today."
+      },
+      {
+       "at": 4499000000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4360000000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4247000000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3900000000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 1200000000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 57,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 3475000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -1000000000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7589500000,
+       "value": 3475000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4500000000,
+       "value": 7.3e+22,
+       "sure": "modelled",
+       "source": [
+        "kegerreis-2022"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 7.3e+22,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4500000000,
+       "value": 4000,
+       "sure": "modelled",
+       "source": [
+        "kegerreis-2022"
+       ]
+      },
+      {
+       "at": 4499999800,
+       "value": 1500,
+       "sure": "guess",
+       "source": [
+        "salmon-2012"
+       ],
+       "note": "Large bodies stay very hot for about a hundred years."
+      },
+      {
+       "at": 4499000000,
+       "value": 800,
+       "sure": "guess",
+       "source": null,
+       "note": "A thin lid over lava. Ours."
+      },
+      {
+       "at": 4429000000,
+       "value": 260,
+       "sure": "guess",
+       "source": null,
+       "note": "The crust has set. Ours."
+      },
+      {
+       "at": 4350000000,
+       "value": 500,
+       "sure": "guess",
+       "source": [
+        "nimmo-2024"
+       ],
+       "note": "Partly covered by new lava. Ours."
+      },
+      {
+       "at": 4320000000,
+       "value": 250,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 0,
+       "value": 253,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "The mean. It is far hotter by day and colder by night."
+      },
+      {
+       "at": -1000000000,
+       "value": 259,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -5420000000,
+       "value": 295.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7420000000,
+       "value": 495.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7564858860,
+       "value": 701.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7589500000,
+       "value": 1410.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4500000000,
+     "hex": "#ffc98a",
+     "note": "White hot"
+    },
+    {
+     "at": 4499999800,
+     "hex": "#d5481d",
+     "note": "Lava with a dark skin"
+    },
+    {
+     "at": 4499000000,
+     "hex": "#8a5a48",
+     "note": "Pale rafts over red"
+    },
+    {
+     "at": 4429000000,
+     "hex": "#b9b5ad",
+     "note": "Pale grey crust"
+    },
+    {
+     "at": 4350000000,
+     "hex": "#8c5a48",
+     "note": "New lava breaks through. Inferred"
+    },
+    {
+     "at": 4320000000,
+     "hex": "#aeaaa3",
+     "note": "Pale grey"
+    },
+    {
+     "at": 3900000000,
+     "hex": "#a5a19a",
+     "note": "Lava begins to fill the basins"
+    },
+    {
+     "at": 3100000000,
+     "hex": "#8f8c86",
+     "note": "Grey, with dark plains"
+    },
+    {
+     "at": 0,
+     "hex": "#8d8a84",
+     "note": "Grey, with dark plains"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#8a7f76",
+     "note": "Inferred"
+    },
+    {
+     "at": -7575000000,
+     "hex": "#7a4a38",
+     "note": "Baked. Inferred"
+    },
+    {
+     "at": -7589500000,
+     "hex": "#c8431c",
+     "note": "Molten. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "gathers",
+     "name": "Out of the collision",
+     "at": 4500000000,
+     "looks": "molten",
+     "say": "Molten rock thrown out by a great hit pulls together as the Moon.",
+     "look": "A long glowing arm swings off the Earth. A clump in it rounds itself off within a day, while the rest rains back.",
+     "read": "A world about the size of Mars struck the young Earth. The newest computer runs make the Moon in hours, others in a century or so. Its rocks are almost the same as those of the Earth, which is why we think they share a start.",
+     "watch": 10,
+     "source": [
+      "kegerreis-2022",
+      "salmon-2012",
+      "nimmo-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is put between 4,530 and 4,430 million years ago. The Moon took hours in one study and up to 200 years in another."
+    },
+    {
+     "id": "molten",
+     "name": "A ball of lava",
+     "at": 4499999800,
+     "looks": "molten",
+     "say": "The young Moon is molten, and hangs huge in the sky of the Earth.",
+     "look": "An orange red ball with a thin dark skin that keeps splitting. Seen from the Earth it is about ten times as wide as our Moon.",
+     "read": "It began much nearer than it is now. The outer few hundred kilometres were liquid, and perhaps all of it. It has been moving away ever since.",
+     "watch": 5,
+     "source": [
+      "salmon-2012",
+      "barr-2016"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "crust",
+     "name": "A pale crust floats up",
+     "at": 4499000000,
+     "looks": "molten",
+     "say": "Light crystals float to the top and make the bright ground of the Moon.",
+     "look": "Pale grey rafts gather and join over the red, until only cracks glow.",
+     "read": "As the lava cooled, heavy crystals sank and light ones rose. The bright parts of the Moon that we see today are that crust. It had nearly all set by about 4,430 million years ago.",
+     "watch": 6,
+     "source": [
+      "dauphas-2025",
+      "maurice-2020"
+     ],
+     "sure": "modelled",
+     "dispute": "It may have taken up to 200 million years."
+    },
+    {
+     "id": "remelts",
+     "name": "It melts again",
+     "at": 4360000000,
+     "looks": "molten",
+     "say": "The pull of the Earth may knead the Moon until it melts a second time.",
+     "look": "The grey face breaks out in wide lava, old scars vanish, and then it dulls again.",
+     "read": "Many rocks from the Moon give the same age, about 4,350 million years. That is odd if it formed earlier. One new idea is that tides heated it and reset the clocks in its rocks.",
+     "watch": 5,
+     "source": [
+      "nimmo-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "A new idea, not yet settled."
+    },
+    {
+     "id": "basins",
+     "name": "The Moon is scarred",
+     "at": 4247000000,
+     "looks": "rock",
+     "say": "Huge rocks punch great round basins into it.",
+     "look": "A flash on the far side opens a hollow 2,400 kilometres wide. Many more follow, well apart: flash, spreading curtain of rubble, rings frozen in place. Imbrium, on the near side, comes late.",
+     "read": "The largest basin was dated from grains that a Chinese craft brought back from the far side. Forty or more others were made over the next 500 million years. The Earth was hit as well, but its scars have been worn away.",
+     "watch": 7,
+     "source": [
+      "su-2025",
+      "nesvorny-2023",
+      "morbidelli-2018"
+     ],
+     "sure": "measured",
+     "dispute": "Imbrium is dated between 3,720 and 3,930 million years ago."
+    },
+    {
+     "id": "dark-plains",
+     "name": "The dark plains fill",
+     "at": 3900000000,
+     "looks": "rock",
+     "say": "Lava wells up into the basins and paints the face that we know.",
+     "look": "Low red cracks open inside the basins. Smooth dark sheets spread to the rims and stop.",
+     "read": "These are the dark patches that people have seen as a face or a hare. Most of the lava came before 3,100 million years ago. Nearly all of it is on the side that faces us.",
+     "watch": 7,
+     "source": [
+      "needham-2017",
+      "wikipedia-lunar-mare"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "quiet",
+     "name": "The quiet Moon",
+     "at": 1200000000,
+     "looks": "rock",
+     "say": "The volcanoes stop, and little changes but small new craters.",
+     "look": "A still grey face. A rare strike leaves bright white rays.",
+     "read": "The Moon has no wind and no rain, so nothing is wiped away. It drifts slowly outward, and that makes our days longer. The last small flows of lava may have been about now.",
+     "watch": 4,
+     "source": [
+      "wikipedia-lunar-mare",
+      "farhat-2022"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "visited",
+     "name": "People walk on it",
+     "at": 57,
+     "looks": "rock",
+     "say": "Twelve people walk on the Moon and bring back pieces of it.",
+     "look": "A small craft with thin legs on a grey plain, long shadows, and two sets of footprints. The Earth hangs blue above.",
+     "read": "The first two landed in July 1969. Much of what is told here was learned from the rocks they brought home. Mirrors that they left show that the Moon is moving away by about four centimetres a year.",
+     "watch": 7,
+     "source": [
+      "jpl-apollo",
+      "sciam-moon"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "drifts",
+     "name": "Further and further",
+     "at": -1000000000,
+     "looks": "rock",
+     "say": "The Moon is further off, and never quite covers the Sun.",
+     "look": "A slightly smaller Moon crosses the Sun and leaves a bright ring all round it.",
+     "read": "The tides that push the Moon away need seas. The brighter Sun may boil our seas away about now, and then the Moon will move out more slowly. It would take many billions of years more to stop.",
+     "watch": 4,
+     "source": [
+      "sciam-moon"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "lost",
+     "name": "Lost with the Earth",
+     "at": -7589500000,
+     "looks": "molten",
+     "say": "The swollen Sun takes in the Earth, and very likely the Moon too.",
+     "look": "A glowing red Moon beside a glowing Earth, both skimming the edge of a vast Sun. The Moon comes apart, or falls in whole.",
+     "read": "Thin gas at the edge of the Sun would slow the Moon, so that it sinks toward the Earth. It may be torn into a ring first. Then both are swallowed.",
+     "watch": 7,
+     "source": [
+      "schroder-2008",
+      "sciam-moon",
+      "space-moon"
+     ],
+     "sure": "modelled",
+     "dispute": "If the Earth escapes, the Moon might stay with it, break loose or strike it."
+    }
+   ]
+  },
+  {
+   "id": "hot-jupiter",
+   "name": "51 Pegasi b",
+   "type": "planet",
+   "kind": "a gas giant scorched by its star",
+   "real": "51 Pegasi b",
+   "say": "A giant that goes round its star in four days.",
+   "within": "galaxy",
+   "began": 4800000000,
+   "between": [
+    5500000000,
+    4400000000
+   ],
+   "since": {"at": 9000000000, "sure": "guess", "source": ["hot-jupiter-ages-2023"], "note": "They are found mostly round younger stars of the thin disc, so we begin them with that disc. No source dates the first."},
+   "ends": -4900000000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4800000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "Its star, 51 Pegasi, has not formed. It is a little older than our Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4800000000,
+       "value": 5000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4797000000,
+       "value": 260000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Swollen with new gas, as is thought of young Jupiter. Ours."
+      },
+      {
+       "at": 4796000000,
+       "value": 240000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4700000000,
+       "value": 180000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "It has shrunk, but the heat of its star keeps it puffed up. Ours."
+      },
+      {
+       "at": 31,
+       "value": 170000000.0,
+       "low": 153000000.0,
+       "high": 272000000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-51-peg-b"
+       ],
+       "note": "About 1.2 times Jupiter in a study of 2022. It does not cross its star, so its width has not been measured."
+      },
+      {
+       "at": 0,
+       "value": 170000000.0,
+       "low": 153000000.0,
+       "high": 272000000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-51-peg-b"
+       ],
+       "note": "As above."
+      },
+      {
+       "at": -4900000000,
+       "value": 180000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "More heat may puff it up. Ours."
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4800000000,
+       "value": 2.7e+23,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4797000000,
+       "value": 1.16e+27,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as today."
+      },
+      {
+       "at": 0,
+       "value": 1.16e+27,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-51-peg-b"
+       ],
+       "note": "About 0.61 times Jupiter."
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4800000000,
+       "value": 150,
+       "sure": "guess",
+       "source": null,
+       "note": "As cold as the disc out there."
+      },
+      {
+       "at": 4797000000,
+       "value": 700,
+       "sure": "guess",
+       "source": null,
+       "note": "Warm from its own fall inward."
+      },
+      {
+       "at": 4796000000,
+       "value": 1300,
+       "sure": "guess",
+       "source": null,
+       "note": "Close to its star."
+      },
+      {
+       "at": 0,
+       "value": 1250,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-51-peg-b"
+       ],
+       "note": "Worked out from the light it gets."
+      },
+      {
+       "at": -4500000000,
+       "value": 1700,
+       "sure": "guess",
+       "source": null,
+       "note": "Its star brightens. Ours."
+      },
+      {
+       "at": -4900000000,
+       "value": 3000,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4800000000,
+     "hex": "#5b5048",
+     "note": "Rock and dirty ice. Inferred"
+    },
+    {
+     "at": 4797000000,
+     "hex": "#a5513a",
+     "note": "A dull red glow under cloud. Inferred"
+    },
+    {
+     "at": 4796000000,
+     "hex": "#4a3a44",
+     "note": "Dark, with a red glow on the night side. Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#43353f",
+     "note": "It throws back little light, so it would look dark, glowing dull red at the night edge. Inferred"
+    },
+    {
+     "at": -4500000000,
+     "hex": "#8a3b28",
+     "note": "Hotter, and glowing. Inferred"
+    },
+    {
+     "at": -4900000000,
+     "hex": "#e08a4a",
+     "note": "Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "far-out",
+     "name": "Begun in the cold",
+     "at": 4800000000,
+     "looks": "ice",
+     "say": "It probably starts far from its star, where there is ice to build with.",
+     "look": "A dirty white ball in the outer part of a disc, sweeping a dark lane. The star is only a bright point.",
+     "read": "Giant planets are hard to make close to a star, where it is hot and there is little to build with. So this one most likely began well outside, as Jupiter did. We cannot see its past, only work back from others like it.",
+     "watch": 5,
+     "source": [
+      "dawson-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "Some studies let such planets form where they are."
+    },
+    {
+     "id": "giant",
+     "name": "A giant fills up",
+     "at": 4797000000,
+     "looks": "gas-bands",
+     "say": "It pulls in gas until it is over half as heavy as Jupiter.",
+     "look": "Streams of gas wind on to a swelling, dull red ball.",
+     "read": "It must have filled up before the gas in the disc blew away, a few million years after the star was born. The steps are taken from what is worked out for Jupiter. The dates are ours.",
+     "watch": 4,
+     "source": [
+      "dawson-2018"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "inward",
+     "name": "The long way in",
+     "at": 4796000000,
+     "looks": "gas-bands",
+     "say": "The giant moves inward until it almost touches its star.",
+     "look": "The path winds tighter and tighter through the disc, and the star grows from a point to a great white wall of light.",
+     "read": "The gas in the disc may have dragged it in. Or another planet may have thrown it on to a long, thin path that later shrank and grew round. Something then stopped it just short of the star.",
+     "watch": 8,
+     "source": [
+      "dawson-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "No single idea explains every hot giant. If it was thrown, the move came later and could have taken hundreds of millions of years."
+    },
+    {
+     "id": "roasting",
+     "name": "Four days to a year",
+     "at": 4700000000,
+     "looks": "gas-bands",
+     "say": "One side always faces the star, and winds carry the heat round.",
+     "look": "A dark, swollen ball beside a huge star. The day side is bright with heat, and the night side glows dull red. Fast bands of cloud stream from one to the other.",
+     "read": "It is about twenty times nearer to its star than we are to the Sun. The air is over 900 degrees, hot enough for cloud made of tiny grains of rock. Traces of water vapour have been found in it.",
+     "watch": 5,
+     "source": [
+      "wikipedia-51-peg-b"
+     ],
+     "sure": "modelled",
+     "dispute": "That one side always faces the star is expected so close in, but has not been seen."
+    },
+    {
+     "id": "found",
+     "name": "The first one found",
+     "at": 31,
+     "looks": "gas-bands",
+     "say": "In 1995 it becomes the first planet known round a star like the Sun.",
+     "look": "Look at the star, not the planet: it sways very slightly, to and fro, every four days. Then the dark planet fades into view beside it.",
+     "read": "Michel Mayor and Didier Queloz saw the star wobble as something pulled it round. Nobody had expected a giant so close in. Thousands of planets have been found since. The star is 50 light years away and can just be seen with the naked eye.",
+     "watch": 7,
+     "source": [
+      "wikipedia-51-peg-b",
+      "wikipedia-51-peg"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "swallowed",
+     "name": "Into its star",
+     "at": -4900000000,
+     "looks": "gas-bands",
+     "say": "Its star swells, and the planet goes in.",
+     "look": "The star reddens and fills the sky. The planet trails a tail of gas, touches the edge, and sinks with a slow bright ripple.",
+     "read": "The star is a little heavier than the Sun, so it will run out of fuel sooner. It will swell as the Sun will. A planet this close cannot escape.",
+     "watch": 7,
+     "source": [
+      "wikipedia-51-peg"
+     ],
+     "sure": "guess",
+     "dispute": "The date is our own sum from the mass of the star. The planet might spiral in much earlier."
+    }
+   ]
+  },
+  {
+   "id": "mercury",
+   "name": "Mercury",
+   "type": "planet",
+   "kind": "a small rocky planet with a huge iron heart",
+   "real": "Mercury",
+   "say": "The smallest planet, and the nearest to the Sun.",
+   "within": "solar-system",
+   "began": 4567000000,
+   "between": [
+    4567300000,
+    4530000000
+   ],
+   "ends": -7586700000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Mercury is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 2000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4555000000,
+       "value": 6200000.0,
+       "low": 4880000.0,
+       "sure": "guess",
+       "source": [
+        "chau-2018"
+       ],
+       "note": "If it once had a much thicker shell of rock. The width is ours."
+      },
+      {
+       "at": 4550001000,
+       "value": 6200000.0,
+       "low": 4880000.0,
+       "sure": "guess",
+       "source": [
+        "chau-2018"
+       ],
+       "note": "Just before the hit, if there was one."
+      },
+      {
+       "at": 4550000000,
+       "value": 4900000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Just after. Ours."
+      },
+      {
+       "at": 3900000000,
+       "value": 4882000.0,
+       "low": 4880000.0,
+       "high": 4893000.0,
+       "sure": "modelled",
+       "source": [
+        "mercury-2021"
+       ],
+       "note": "It has shrunk by one or two kilometres in radius since. Others find up to seven."
+      },
+      {
+       "at": 3500000000,
+       "value": 4881000.0,
+       "sure": "guess",
+       "source": [
+        "mercury-2021"
+       ],
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 4879000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -7420000000,
+       "value": 4879000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7586700000,
+       "value": 4879000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 3e+22,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4555000000,
+       "value": 7e+23,
+       "low": 3.3e+23,
+       "sure": "guess",
+       "source": [
+        "chau-2018"
+       ],
+       "note": "About twice today, if it lost its outer rock."
+      },
+      {
+       "at": 4550001000,
+       "value": 7e+23,
+       "low": 3.3e+23,
+       "sure": "guess",
+       "source": [
+        "chau-2018"
+       ]
+      },
+      {
+       "at": 4550000000,
+       "value": 3.3e+23,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as today."
+      },
+      {
+       "at": 0,
+       "value": 3.3e+23,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 1300,
+       "sure": "guess",
+       "source": null,
+       "note": "Hot from the hits."
+      },
+      {
+       "at": 4555000000,
+       "value": 900,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4550001000,
+       "value": 900,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4550000000,
+       "value": 3000,
+       "sure": "guess",
+       "source": null,
+       "note": "Melted by the hit."
+      },
+      {
+       "at": 4500000000,
+       "value": 450,
+       "sure": "guess",
+       "source": null,
+       "note": "A crust has set. Ours."
+      },
+      {
+       "at": 0,
+       "value": 440,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "The mean. Its days are far hotter and its nights far colder."
+      },
+      {
+       "at": -5420000000,
+       "value": 512.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7420000000,
+       "value": 861.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7564858860,
+       "value": 1220.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7586700000,
+       "value": 1980.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4567000000,
+     "hex": "#3a2620",
+     "note": "Dark rock with glowing scars"
+    },
+    {
+     "at": 4555000000,
+     "hex": "#5a4a42",
+     "note": "Dark rock. Inferred"
+    },
+    {
+     "at": 4550000000,
+     "hex": "#ff9a4a",
+     "note": "Molten. Inferred"
+    },
+    {
+     "at": 4500000000,
+     "hex": "#55504c",
+     "note": "Dark new crust. Inferred"
+    },
+    {
+     "at": 3900000000,
+     "hex": "#6b6560",
+     "note": "Grey, with lava plains"
+    },
+    {
+     "at": 0,
+     "hex": "#7b756f",
+     "note": "Dark brownish grey"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#7a5546",
+     "note": "Baked. Inferred"
+    },
+    {
+     "at": -7500000000,
+     "hex": "#c8431c",
+     "note": "Molten. Inferred"
+    },
+    {
+     "at": -7586700000,
+     "hex": "#ffb060",
+     "note": "Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "growing",
+     "name": "Close to the fire",
+     "at": 4567000000,
+     "looks": "molten",
+     "say": "Small worlds near the young Sun fall together to make Mercury.",
+     "look": "A small dark ball with glowing scars, close to a large bright Sun. Hits come often and fast.",
+     "read": "So near to the Sun everything moves quickly, so hits were hard. Mercury may have started out quite a lot larger than it is now. It left no rock that we have been able to test.",
+     "watch": 5,
+     "source": [
+      "lunine-2009"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "hit",
+     "name": "It loses its shell",
+     "at": 4550000000,
+     "looks": "molten",
+     "say": "A great hit may have torn away most of its rock.",
+     "look": "Another world strikes hard at an angle. The outer rock sprays off in a bright fan, and a small, glowing, iron rich ball is left.",
+     "read": "Mercury is mostly iron inside, with only a thin shell of rock. One idea is that a crash threw the rest of the rock away. Another is that this part of the disc simply had more iron in it.",
+     "watch": 8,
+     "source": [
+      "chau-2018"
+     ],
+     "sure": "guess",
+     "dispute": "That there was a hit is not certain. Its date here is ours."
+    },
+    {
+     "id": "lava",
+     "name": "Floods of lava",
+     "at": 3900000000,
+     "looks": "rock",
+     "say": "Lava fills old craters and spreads over the north.",
+     "look": "Smooth grey plains creep over scarred ground and drown the craters, leaving only faint rings.",
+     "read": "Smooth plains cover over a quarter of Mercury. Nearly all of them are lava. Some of that rock still holds a trace of a magnetic field, and Mercury has a weak one even now.",
+     "watch": 5,
+     "source": [
+      "mercury-2021",
+      "byrne-2016"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "shrinking",
+     "name": "It shrinks and wrinkles",
+     "at": 3500000000,
+     "looks": "rock",
+     "say": "As the iron inside cools, the whole planet gets smaller.",
+     "look": "Long, curved cliffs push up across the plains and cut through craters. Then hardly anything changes but new small craters.",
+     "read": "Things shrink as they cool, and most of Mercury is one great ball of iron. The crust had to buckle to fit, and it squeezed shut the cracks that lava came through. The Messenger craft mapped the cliffs from orbit.",
+     "watch": 6,
+     "source": [
+      "byrne-2016",
+      "mercury-2021"
+     ],
+     "sure": "measured",
+     "dispute": "It shrank by one or two kilometres in radius in one study, and as much as seven in others."
+    },
+    {
+     "id": "roasted",
+     "name": "The Sun closes in",
+     "at": -7420000000,
+     "looks": "molten",
+     "say": "The Sun swells until the ground of Mercury melts.",
+     "look": "The Sun fills half the sky. Grey ground reddens, cracks and runs together into one sea of lava.",
+     "read": "The Sun has used up the fuel in its middle and is becoming a giant. Mercury is the nearest, so it suffers first. By our own sum the rock melts well before the end.",
+     "watch": 5,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "swallowed",
+     "name": "The first to go",
+     "at": -7586700000,
+     "looks": "molten",
+     "say": "The Sun swallows Mercury, before Venus and the Earth.",
+     "look": "A small glowing bead slides into the soft red edge of the Sun and is gone.",
+     "read": "The Sun will grow over two hundred times as wide as now. Mercury has no chance. It is too small to change the Sun in any way that could be seen.",
+     "watch": 6,
+     "source": [
+      "schroder-2008",
+      "nasa-red-giant"
+     ],
+     "sure": "modelled",
+     "dispute": "That it goes in is agreed. The date is ours, from when the edge of the Sun gets there."
+    }
+   ]
+  },
+  {
+   "id": "neptune",
+   "name": "Neptune",
+   "type": "planet",
+   "kind": "a giant of ice and gas",
+   "real": "Neptune",
+   "say": "The furthest planet, blue, cold and very windy.",
+   "within": "solar-system",
+   "began": 4566000000,
+   "between": [
+    4567300000,
+    4563800000
+   ],
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4566000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Neptune is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4566000000,
+       "value": 4000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4563800000,
+       "value": 70000000.0,
+       "sure": "guess",
+       "source": [
+        "nesvorny-2018"
+       ],
+       "note": "At full mass and still puffed up with heat. The width is ours."
+      },
+      {
+       "at": 4520000000,
+       "value": 63670000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4507300000,
+       "value": 61830000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4467000000,
+       "value": 56000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4400000000,
+       "value": 55650000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3500000000,
+       "value": 51000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 37,
+       "value": 49530000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 49528000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -3600000000,
+       "value": 50700000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7590000000,
+       "value": 52000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": -7730000000,
+       "value": 49000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -40000000000,
+       "value": 48000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4566000000,
+       "value": 1.2e+23,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4563800000,
+       "value": 1.02e+26,
+       "sure": "guess",
+       "source": [
+        "nesvorny-2018"
+       ],
+       "note": "Taken as today once the gas has gone."
+      },
+      {
+       "at": 0,
+       "value": 1.02e+26,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4566000000,
+       "value": 60,
+       "sure": "guess",
+       "source": null,
+       "note": "As cold as the disc there."
+      },
+      {
+       "at": 4563800000,
+       "value": 450,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4467000000,
+       "value": 170,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 3500000000,
+       "value": 90,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 0,
+       "value": 73,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "Where its air is as thick as ours at sea level."
+      },
+      {
+       "at": -5420000000,
+       "value": 75.4,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7420000000,
+       "value": 98.2,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7590000000,
+       "value": 275.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7591000000,
+       "value": 108.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7727150000,
+       "value": 275.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7730000000,
+       "value": 50.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "A little heat from inside, and hardly any light. Our own figure."
+      },
+      {
+       "at": -40000000000,
+       "value": 25,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4566000000,
+     "hex": "#8d9296",
+     "note": "Dirty ice"
+    },
+    {
+     "at": 4563800000,
+     "hex": "#7a5a55",
+     "note": "A dull glow through haze. Inferred"
+    },
+    {
+     "at": 4467000000,
+     "hex": "#7f9fb0",
+     "note": "Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#a6c8dc",
+     "note": "Pale greenish blue. The deep blue of old pictures was strengthened"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#bcd0d8",
+     "note": "Inferred"
+    },
+    {
+     "at": -7590000000,
+     "hex": "#d8e0e2",
+     "note": "White cloud of water. Inferred"
+    },
+    {
+     "at": -7730000000,
+     "hex": "#7d929e",
+     "note": "Dim. Inferred"
+    },
+    {
+     "at": -40000000000,
+     "hex": "#3c4448",
+     "note": "Hardly lit. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "icy-start",
+     "name": "Made of ice",
+     "at": 4566000000,
+     "looks": "ice",
+     "say": "Ice and rock gather into a world in the outer disc.",
+     "look": "A grey white ball grows slowly in the dim outer part of the disc, among many small icy bodies.",
+     "read": "It is called an ice giant because most of it is water and other ices, squeezed hot and thick inside. It formed closer in than it is now. Then the gas ran out before it could become another Saturn.",
+     "watch": 5,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "outward",
+     "name": "Ploughing outward",
+     "at": 4563800000,
+     "looks": "gas-bands",
+     "say": "Neptune drifts outward through a belt of icy bodies.",
+     "look": "A hazy blue ball moves slowly out through a sea of small white specks. It flings them inward, and each one nudges it on.",
+     "read": "Every time it threw a small body inward it moved out by a hair. There were enough of them to carry it a long way. Some were swept along with it, and Pluto is one of those.",
+     "watch": 5,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "triton",
+     "name": "It catches a moon",
+     "at": 4520000000,
+     "looks": "gas-bands",
+     "say": "Neptune catches Triton, a world like Pluto, which goes round backwards.",
+     "look": "Two icy worlds pass close, circling each other. One is flung away. The other swings into a long loop and smashes through the older moons.",
+     "read": "Triton goes round the wrong way, so it cannot have been born here. It may have been half of a pair that came too near. The moons that Neptune had before were broken up, and Triton was kneaded until it may have melted.",
+     "watch": 9,
+     "source": [
+      "wikipedia-triton"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is not known. It probably came before the planets jumped, so it is put here."
+    },
+    {
+     "id": "jump",
+     "name": "The last jump",
+     "at": 4507300000,
+     "looks": "gas-bands",
+     "say": "The giant planets jolt each other, and Neptune ends up furthest out.",
+     "look": "The path of Neptune jerks outward and widens. The belt of icy bodies scatters, and what is left becomes the Kuiper belt.",
+     "read": "It started at about twenty times the distance of the Earth from the Sun. It ended at thirty. The scattered bodies became the far comets and the belt where Pluto is.",
+     "watch": 6,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "The exact date is a choice within the first 100 million years."
+    },
+    {
+     "id": "blue",
+     "name": "Blue and windy",
+     "at": 4400000000,
+     "looks": "gas-bands",
+     "say": "Neptune settles into a cold, pale blue world of fierce winds.",
+     "look": "A pale greenish blue ball. White streaks of cloud race along it, and now and then a dark oval storm forms and fades.",
+     "read": "A little methane in the air takes out red light, so it looks blue. One of its years is 165 of ours. It gives out more heat than it gets, and that may be what drives its winds.",
+     "watch": 4,
+     "source": [
+      "nasa-planets"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "visited",
+     "name": "One short visit",
+     "at": 37,
+     "looks": "gas-bands",
+     "say": "Voyager 2 flies past in 1989, the only craft ever to do so.",
+     "look": "A small craft skims the north of the planet, then passes Triton: pink ice, with dark plumes rising from it. Five thin, faint rings show as it looks back.",
+     "read": "It was found in 1846 by working out where an unseen planet must be. Voyager saw its rings, its storms and the ice of Triton. New work on its pictures shows that Neptune is a paler blue than people had thought.",
+     "watch": 6,
+     "source": [
+      "rings-2025",
+      "irwin-2024"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "triton-torn",
+     "name": "Triton is torn apart",
+     "at": -3600000000,
+     "looks": "gas-bands",
+     "say": "Triton sinks too close and may break up into great rings.",
+     "look": "The moon stretches into an egg, cracks, and unwinds into a bright white ring far larger than those of Saturn now.",
+     "read": "Because it goes round backwards, tides pull Triton slowly inward. Once it is close enough, Neptune pulls harder on the near side than the moon can bear. It is far heavier than the rings of Saturn are today.",
+     "watch": 9,
+     "source": [
+      "wikipedia-triton",
+      "rings-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "A newer study finds that it will last for about 28,000 million years. Then this would come long after the Sun has faded."
+    },
+    {
+     "id": "mild",
+     "name": "A short summer",
+     "at": -7590000000,
+     "looks": "gas-bands",
+     "say": "The giant Sun warms even Neptune for a while.",
+     "look": "White cloud covers the blue. The Sun, once a bright star here, is a small red disc.",
+     "read": "By our own sum it is then about as warm as a cold day on the Earth, at the height where its air is as thick as ours. This lasts only a few million years.",
+     "watch": 4,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "dark",
+     "name": "Round a white ember",
+     "at": -7730000000,
+     "looks": "gas-bands",
+     "say": "The Sun is a small white star, and Neptune is twice as far from it.",
+     "look": "A faint blue ball with one bright point far off.",
+     "read": "The Sun has lost about half its mass. The path of Neptune widens from thirty to about sixty times the distance that the Earth is from the Sun now.",
+     "watch": 4,
+     "source": [
+      "nasa-red-giant",
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "alone",
+     "name": "Shaken loose",
+     "at": -40000000000,
+     "looks": "gas-bands",
+     "say": "Passing stars upset the planets that are left.",
+     "look": "A dim ball, seen only where it hides the stars. A faint star drifts by, and the wide path begins to stretch and wander.",
+     "read": "The Sun is a cold ember, and holds its planets weakly. Each star that passes tugs at them. In computer runs all but one of the giant planets are flung away by about now, and the last goes later. Nobody can say which one that is.",
+     "watch": 4,
+     "source": [
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "uranus",
+   "name": "Uranus",
+   "type": "planet",
+   "kind": "a giant of ice and gas",
+   "real": "Uranus",
+   "say": "A pale planet that lies on its side.",
+   "within": "solar-system",
+   "began": 4566000000,
+   "between": [
+    4567300000,
+    4563800000
+   ],
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4566000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Uranus is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4566000000,
+       "value": 4000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4563800000,
+       "value": 70000000.0,
+       "sure": "guess",
+       "source": [
+        "nesvorny-2018"
+       ],
+       "note": "Near full mass and still puffed up with heat. The width is ours."
+      },
+      {
+       "at": 4540001000,
+       "value": 60000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4540000000,
+       "value": 75000000.0,
+       "sure": "guess",
+       "source": [
+        "kegerreis-2018"
+       ],
+       "note": "Puffed up by the hit. The width is ours."
+      },
+      {
+       "at": 4507300000,
+       "value": 66940000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4467000000,
+       "value": 57000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4400000000,
+       "value": 56650000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 3500000000,
+       "value": 52000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 40,
+       "value": 51120000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 51118000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -7590000000,
+       "value": 54000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": -7730000000,
+       "value": 50500000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -40000000000,
+       "value": 50000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4566000000,
+       "value": 1.2e+23,
+       "sure": "guess",
+       "source": null,
+       "note": "A seed. Ours."
+      },
+      {
+       "at": 4563800000,
+       "value": 7.5e+25,
+       "sure": "guess",
+       "source": [
+        "kegerreis-2018"
+       ],
+       "note": "Today less about two Earths, which the hit brought."
+      },
+      {
+       "at": 4540001000,
+       "value": 7.5e+25,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4540000000,
+       "value": 8.68e+25,
+       "sure": "guess",
+       "source": null,
+       "note": "Taken as today."
+      },
+      {
+       "at": 0,
+       "value": 8.68e+25,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4566000000,
+       "value": 75,
+       "sure": "guess",
+       "source": null,
+       "note": "As cold as the disc there."
+      },
+      {
+       "at": 4563800000,
+       "value": 450,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4540001000,
+       "value": 250,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4540000000,
+       "value": 1500,
+       "sure": "guess",
+       "source": null,
+       "note": "Heated by the hit. Ours."
+      },
+      {
+       "at": 4467000000,
+       "value": 140,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 3500000000,
+       "value": 85,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 0,
+       "value": 78,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "Where its air is as thick as ours at sea level."
+      },
+      {
+       "at": -5420000000,
+       "value": 82.6,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7420000000,
+       "value": 117.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7590000000,
+       "value": 342.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7591000000,
+       "value": 131.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7727150000,
+       "value": 343.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time, added to what it has today."
+      },
+      {
+       "at": -7730000000,
+       "value": 30.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "A little heat from inside, and hardly any light. Our own figure."
+      },
+      {
+       "at": -40000000000,
+       "value": 20,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4566000000,
+     "hex": "#8d9296",
+     "note": "Dirty ice"
+    },
+    {
+     "at": 4563800000,
+     "hex": "#7a5f58",
+     "note": "A dull glow through haze. Inferred"
+    },
+    {
+     "at": 4540001000,
+     "hex": "#8aa9ae",
+     "note": "Inferred"
+    },
+    {
+     "at": 4540000000,
+     "hex": "#e08a55",
+     "note": "Lit by the hit. Inferred"
+    },
+    {
+     "at": 4467000000,
+     "hex": "#9dbdc0",
+     "note": "Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#b4d3d6",
+     "note": "Very pale greenish blue, almost without marks"
+    },
+    {
+     "at": -7590000000,
+     "hex": "#dfe5e4",
+     "note": "White cloud of water. Inferred"
+    },
+    {
+     "at": -7730000000,
+     "hex": "#86989a",
+     "note": "Dim. Inferred"
+    },
+    {
+     "at": -40000000000,
+     "hex": "#3f4646",
+     "note": "Hardly lit. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "icy-start",
+     "name": "Made of ice",
+     "at": 4566000000,
+     "looks": "ice",
+     "say": "Ice and rock gather into a world beyond Saturn.",
+     "look": "A grey white ball grows in the dim outer disc, upright on its path like the other planets.",
+     "read": "Uranus is nearly a twin of Neptune in size and make. Most of it is water and other ices, with a cover of gas. It ran out of gas to take before it could become a true giant.",
+     "watch": 5,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "knocked-over",
+     "name": "Knocked on its side",
+     "at": 4540000000,
+     "looks": "gas-bands",
+     "say": "A world heavier than the Earth strikes it and tips it over.",
+     "look": "A large icy body hits off centre. A hot glow runs through the haze, a disc of rubble spins out, and the whole planet is left rolling on its side.",
+     "read": "Uranus is tipped by 98 degrees, so it rolls round the Sun like a ball. In computer runs a body of at least two Earths can do this. The heat may have been trapped in a layer inside, which would explain why so little comes out now.",
+     "watch": 10,
+     "source": [
+      "kegerreis-2018",
+      "nasa-planets"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is not known, only that it was early. More than one hit, or a slow push by a large moon, have also been suggested."
+    },
+    {
+     "id": "jump",
+     "name": "The giants jump",
+     "at": 4507300000,
+     "looks": "gas-bands",
+     "say": "The giant planets jolt each other, and Uranus moves outward.",
+     "look": "Its path wobbles, widens and settles. Small icy bodies scatter past.",
+     "read": "It began about fifteen times as far from the Sun as the Earth is, and ended at nineteen. Its moons had to come through without being shaken loose. That tells us how gentle the jolt was.",
+     "watch": 4,
+     "source": [
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "The exact date is a choice within the first 100 million years."
+    },
+    {
+     "id": "sideways",
+     "name": "Long, slow seasons",
+     "at": 4400000000,
+     "looks": "gas-bands",
+     "say": "Each pole gets forty years of light, then forty of dark.",
+     "look": "A smooth, pale ball lying on its side, with thin dark rings standing upright round it like a target. One pole faces the Sun, then the other.",
+     "read": "One year here is 84 of ours. The planet is so tipped that each pole takes its turn to face the Sun. It is the calmest looking of the giants, under a layer of haze.",
+     "watch": 5,
+     "source": [
+      "nasa-planets",
+      "rings-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "visited",
+     "name": "One short visit",
+     "at": 40,
+     "looks": "gas-bands",
+     "say": "Voyager 2 flies past in 1986, the only craft ever to do so.",
+     "look": "A small craft passes a pale, blank ball. Thin, coal dark rings and a few cracked, icy moons slide by.",
+     "read": "The planet looked almost plain, but more storms have been seen since as its seasons turned. Its rings had been found in 1977, when they blinked out the light of a star. They are narrow and very dark.",
+     "watch": 5,
+     "source": [
+      "rings-2025",
+      "irwin-2024"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "mild",
+     "name": "A short summer",
+     "at": -7590000000,
+     "looks": "gas-bands",
+     "say": "The giant Sun warms Uranus for a while.",
+     "look": "White cloud covers the pale blue. The Sun is a small red disc.",
+     "read": "By our own sum it is then warmer than the Earth is now, at the height where its air is as thick as ours. It lasts a few million years at most, and the cold comes back.",
+     "watch": 4,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "dark",
+     "name": "Round a white ember",
+     "at": -7730000000,
+     "looks": "gas-bands",
+     "say": "The Sun is a small white star, and Uranus is twice as far from it.",
+     "look": "A faint pale ball with one bright point far off.",
+     "read": "The Sun has lost about half its mass, so the planet circles on a much wider path. There is almost nothing left to warm it.",
+     "watch": 4,
+     "source": [
+      "schroder-2008",
+      "nasa-red-giant"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "alone",
+     "name": "Shaken loose",
+     "at": -40000000000,
+     "looks": "gas-bands",
+     "say": "Passing stars upset the planets that are left.",
+     "look": "A dim ball, seen only where it hides the stars. A faint star drifts by, and the wide path begins to stretch and wander.",
+     "read": "The Sun is a cold ember, and holds its planets weakly. Each star that passes tugs at them. In computer runs all but one of the giant planets are flung away by about now, and the last goes later. Nobody can say which one that is.",
+     "watch": 4,
+     "source": [
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "comet",
+   "name": "Halley's Comet",
+   "type": "small",
+   "kind": "a comet",
+   "real": "Halley's Comet",
+   "say": "A lump of dark ice that visits us every 76 years.",
+   "within": "solar-system",
+   "began": 4564000000,
+   "between": [
+    4567300000,
+    4500000000
+   ],
+   "since": {"at": 12800000000, "sure": "guess", "source": ["nasa-oldest-planet", "ras-3i-atlas"], "note": "We begin them with the first planets. A comet from another star, 3I/ATLAS, is put at 7.6 to 14 billion years."},
+   "ends": -50000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4564000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make the comet is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4564000000,
+       "value": 20700.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Taken as its width when it was first brought in."
+      },
+      {
+       "at": 4507300000,
+       "value": 20700.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 100000,
+       "value": 20700.0,
+       "low": 18800.0,
+       "high": 23700.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Worked out from one estimate that it has since lost 80 to 90 percent of its mass."
+      },
+      {
+       "at": 2265,
+       "value": 11200.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 344,
+       "value": 11030.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 40,
+       "value": 11000.0,
+       "low": 8000.0,
+       "high": 15000.0,
+       "sure": "measured",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "About 15 by 8 by 8 kilometres. This is a ball of the same bulk."
+      },
+      {
+       "at": 0,
+       "value": 11000.0,
+       "low": 8000.0,
+       "high": 15000.0,
+       "sure": "measured",
+       "source": [
+        "wikipedia-halley"
+       ]
+      },
+      {
+       "at": -20000,
+       "value": 7000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "If it goes on wearing down. Ours."
+      },
+      {
+       "at": -50000,
+       "value": 1000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "The last crumbs. Ours."
+      }
+     ]
+    },
+    "cloud": {
+     "between": "log",
+     "points": [
+      {
+       "at": 2265,
+       "value": 460000000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": 2264,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": 960,
+       "value": 460000000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": 959,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": 344,
+       "value": 460000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": 343,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": 267,
+       "value": 460000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": 266,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": 116,
+       "value": 460000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": 115,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": 40,
+       "value": 460000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side."
+      },
+      {
+       "at": 39,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": -35,
+       "value": 460000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": -36,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      },
+      {
+       "at": -108,
+       "value": 460000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Up to about 230,000 kilometres from the heart on each side, as in 1986."
+      },
+      {
+       "at": -109,
+       "value": null,
+       "sure": "guess",
+       "source": null,
+       "note": "Too far from the Sun again."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 100000,
+       "value": 1500000000000000.0,
+       "low": 1100000000000000.0,
+       "high": 2200000000000000.0,
+       "sure": "guess",
+       "source": [
+        "wikipedia-halley"
+       ],
+       "note": "Before it lost 80 to 90 percent."
+      },
+      {
+       "at": 40,
+       "value": 220000000000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 220000000000000.0,
+       "sure": "modelled",
+       "source": [
+        "wikipedia-halley"
+       ]
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4564000000,
+     "hex": "#8b8f92",
+     "note": "Fresh dirty ice. Inferred"
+    },
+    {
+     "at": 4507300000,
+     "hex": "#5a4a45",
+     "note": "Reddened by long cold. Inferred"
+    },
+    {
+     "at": 100000,
+     "hex": "#2a2624",
+     "note": "A dark crust as the ice goes. Inferred"
+    },
+    {
+     "at": 40,
+     "hex": "#1f1c1b",
+     "note": "As dark as coal"
+    },
+    {
+     "at": 0,
+     "hex": "#1f1c1b",
+     "note": "As dark as coal"
+    },
+    {
+     "at": -50000,
+     "hex": "#26211f",
+     "note": "Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "made",
+     "name": "A lump of ice and dust",
+     "at": 4564000000,
+     "looks": "ice",
+     "say": "Ice and dust stick together in the cold outer part of the disc.",
+     "look": "Pale, fluffy lumps drift together in the dark, touch gently, and stay. The result is a lumpy thing like a peanut.",
+     "read": "Comets are pieces left over from building the planets. This one is so light for its size that it must be loosely packed, with gaps inside. Ice from that time has been kept in it, as in a freezer.",
+     "watch": 5,
+     "source": [
+      "wikipedia-halley",
+      "nesvorny-2018"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "thrown-out",
+     "name": "Thrown to the edge",
+     "at": 4507300000,
+     "looks": "ice",
+     "say": "The giant planets fling it far out into the dark.",
+     "look": "A giant planet swings past, and the lump shoots away until the Sun is one star among the others. Then nothing happens for a very long time.",
+     "read": "As the giants shifted, they threw small icy bodies in every direction. Many now drift in a vast, thin cloud thousands of times as far off as the Earth is from the Sun. The comet probably spent most of its life there.",
+     "watch": 5,
+     "source": [
+      "nesvorny-2018",
+      "wikipedia-halley"
+     ],
+     "sure": "modelled",
+     "dispute": "It may instead have come from a nearer, flatter band of icy bodies beyond Neptune."
+    },
+    {
+     "id": "brought-in",
+     "name": "Pulled back in",
+     "at": 100000,
+     "looks": "ice",
+     "say": "A nudge sends it inward, and a giant planet catches it on a shorter path.",
+     "look": "It falls in for ages, the Sun growing. It brushes past Jupiter and its path snaps tight. The ice begins to smoke.",
+     "read": "A passing star or the pull of the Galaxy may have set it falling. From then on it has come round every 74 to 80 years. Each time it passes the Sun, some of it boils away.",
+     "watch": 7,
+     "source": [
+      "wikipedia-halley"
+     ],
+     "sure": "modelled",
+     "dispute": "It has been on this path for somewhere between 16,000 and 200,000 years. The date here is a round one between them."
+    },
+    {
+     "id": "first-record",
+     "name": "Written down",
+     "at": 2265,
+     "looks": "ice",
+     "say": "In 240 BC people in China write down that they saw it.",
+     "look": "A bright head with a long, pale tail stands in the night sky over a dark land for some weeks.",
+     "read": "It is the first sure record of this comet. Nearly every return since then has been found in old writings. In 1066 it was seen before the Normans took England, and it is sewn into the Bayeux Tapestry.",
+     "watch": 6,
+     "source": [
+      "wikipedia-halley"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "halley",
+     "name": "One comet, many visits",
+     "at": 344,
+     "looks": "ice",
+     "say": "Edmond Halley works out that it is the same one coming back.",
+     "look": "The comet passes in 1682. Its long, thin path is drawn out to beyond Neptune and back, and it returns on Christmas night in 1758.",
+     "read": "Halley saw it in 1682 and later noticed that comets of 1531 and 1607 had taken the same path. He said that it would return about 1758. It did, after he had died, and it has had his name ever since.",
+     "watch": 7,
+     "source": [
+      "wikipedia-halley"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "heart-seen",
+     "name": "Its heart is seen",
+     "at": 40,
+     "looks": "ice",
+     "say": "In 1986 small craft fly past and see the dark lump inside.",
+     "look": "Through glowing haze, a black lump shaped like a peanut turns once in about two days. Bright jets burst from the side that is lit.",
+     "read": "In 1910 it had swept close by, and was photographed for the first time. In 1986 the Giotto craft flew within about 600 kilometres. The heart is 15 kilometres long and as black as coal. It is now on its way back, and will be here in July 2061.",
+     "watch": 9,
+     "source": [
+      "wikipedia-halley"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "wears-away",
+     "name": "It wears away",
+     "at": -20000,
+     "looks": "ice",
+     "say": "Each visit takes a layer, until little ice is left.",
+     "look": "The head is smaller and fainter at each pass. Pieces break off and follow behind.",
+     "read": "It cannot do this for ever. It may dry up, or split, or Jupiter may throw it out of the Solar System. The dust that it leaves behind still burns in our sky as shooting stars, every May and October.",
+     "watch": 5,
+     "source": [
+      "wikipedia-halley"
+     ],
+     "sure": "modelled",
+     "dispute": "Studies give it anything from tens of thousands of years to millions."
+    }
+   ]
+  },
+  {
+   "id": "asteroid",
+   "name": "Vesta",
+   "type": "small",
+   "kind": "a large asteroid",
+   "real": "Vesta",
+   "say": "A small world that never finished becoming a planet.",
+   "within": "solar-system",
+   "began": 4565000000,
+   "between": [
+    4567300000,
+    4562000000
+   ],
+   "since": {"at": 12800000000, "sure": "guess", "source": ["nasa-oldest-planet"], "note": "Planets are built from bodies of this size, so we begin them with the first planets. No source dates the first."},
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4565000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make Vesta is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4565000000,
+       "value": 300000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4564000000,
+       "value": 540000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A little larger than today, before the great hits. Ours."
+      },
+      {
+       "at": 4562000000,
+       "value": 540000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4300000000,
+       "value": 539600.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 1000001000,
+       "value": 535000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Just before the last great hit. Ours."
+      },
+      {
+       "at": 1000000000,
+       "value": 525000.0,
+       "sure": "guess",
+       "source": [
+        "nasa-vesta"
+       ],
+       "note": "Taken as today."
+      },
+      {
+       "at": 15,
+       "value": 525000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-vesta"
+       ],
+       "note": "The mean width. The great basin is 500 kilometres across, about 95 percent of it."
+      },
+      {
+       "at": 0,
+       "value": 525000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-vesta"
+       ]
+      },
+      {
+       "at": -7420000000,
+       "value": 525000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7730000000,
+       "value": 525000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "As it was."
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4565000000,
+       "value": 900,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 4564000000,
+       "value": 1700,
+       "sure": "guess",
+       "source": [
+        "obrien-2014"
+       ],
+       "note": "Largely molten."
+      },
+      {
+       "at": 4562000000,
+       "value": 800,
+       "sure": "guess",
+       "source": null,
+       "note": "A crust sets. Ours."
+      },
+      {
+       "at": 4500000000,
+       "value": 170,
+       "sure": "guess",
+       "source": null,
+       "note": "Ours."
+      },
+      {
+       "at": 0,
+       "value": 170,
+       "sure": "guess",
+       "source": null,
+       "note": "Worked out from its distance from the Sun."
+      },
+      {
+       "at": -5420000000,
+       "value": 198.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7420000000,
+       "value": 333.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7590000000,
+       "value": 1000.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7591000000,
+       "value": 376.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7727150000,
+       "value": 1000.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      },
+      {
+       "at": -7730000000,
+       "value": 106.0,
+       "sure": "guess",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "Worked out from the light of the Sun and the distance at that time."
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4565000000,
+     "hex": "#4a3a32",
+     "note": "Dusty rock"
+    },
+    {
+     "at": 4564000000,
+     "hex": "#c04a20",
+     "note": "Molten"
+    },
+    {
+     "at": 4562000000,
+     "hex": "#4f4a47",
+     "note": "Dark new lava rock. Inferred"
+    },
+    {
+     "at": 0,
+     "hex": "#8f8b84",
+     "note": "Light grey, brighter than most asteroids"
+    },
+    {
+     "at": -7420000000,
+     "hex": "#8a7868",
+     "note": "Inferred"
+    },
+    {
+     "at": -7590000000,
+     "hex": "#7a4030",
+     "note": "Baked, with a dull glow. Inferred"
+    },
+    {
+     "at": -7730000000,
+     "hex": "#4a4643",
+     "note": "Hardly lit. Inferred"
+    }
+   ],
+   "stages": [
+    {
+     "id": "melts",
+     "name": "Small, but it melts",
+     "at": 4565000000,
+     "looks": "molten",
+     "say": "Vesta gathers so early that it is hot enough to melt.",
+     "look": "A lumpy grey ball grows, then sags and rounds as it turns red from the inside. Heavy drops of iron sink out of sight.",
+     "read": "The first solid bodies held a kind of metal that gave out heat as it broke down. In Vesta there was enough to melt the rock. Iron sank to make a core about 225 kilometres across, as in a real planet.",
+     "watch": 7,
+     "source": [
+      "nasa-vesta",
+      "obrien-2014"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "crust",
+     "name": "A crust of lava",
+     "at": 4562000000,
+     "looks": "rock",
+     "say": "It cools quickly and gets a crust of dark lava rock.",
+     "look": "Dark plates join over the red. A last few cracks glow, then go out.",
+     "read": "A small world loses its heat fast, so all this was over within several million years. Jupiter was close by and stirred up its neighbours. So the bodies here never came together as a planet, and Vesta stayed as it was.",
+     "watch": 5,
+     "source": [
+      "obrien-2014",
+      "raymond-2020"
+     ],
+     "sure": "modelled",
+     "dispute": "How many million years it took is not agreed."
+    },
+    {
+     "id": "battered",
+     "name": "Hit again and again",
+     "at": 4300000000,
+     "looks": "rock",
+     "say": "For hundreds of millions of years rocks rain down on it.",
+     "look": "A grey, lumpy world turning in five hours. Strikes flash all over it, and craters overlap until there is no smooth ground left.",
+     "read": "Its northern half still shows ground that is over four billion years old. Pieces of Vesta that fell on the Earth had their clocks reset by hits between 4,200 and 3,000 million years ago. Later a hit made a basin 400 kilometres wide in the south.",
+     "watch": 5,
+     "source": [
+      "obrien-2014",
+      "nasa-vesta"
+     ],
+     "sure": "modelled",
+     "dispute": "The older basin is at least 2,000 million years old by some counts. Another way of counting gives other ages."
+    },
+    {
+     "id": "great-basin",
+     "name": "The great southern basin",
+     "at": 1000000000,
+     "looks": "rock",
+     "say": "One huge hit takes a great bite out of the south pole.",
+     "look": "A flash at the south pole. Rock splashes up in a high ring and flies off into space, a peak rises in the middle, and deep grooves run round the waist of Vesta.",
+     "read": "The basin is about 500 kilometres across, nearly as wide as Vesta itself. Pieces were thrown clear, and some of them have reached us. About six in every hundred meteorites that fall on the Earth come from here.",
+     "watch": 10,
+     "source": [
+      "nasa-vesta",
+      "obrien-2014"
+     ],
+     "sure": "modelled",
+     "dispute": "The date of about 1,000 million years comes from counting craters. It rests on how often things are thought to hit, and other counts make it much older."
+    },
+    {
+     "id": "visited",
+     "name": "Dawn arrives",
+     "at": 15,
+     "looks": "rock",
+     "say": "A craft goes into orbit round it and maps it for over a year.",
+     "look": "A small craft with long blue wings circles a grey, battered ball that is flat at the bottom. Dark and bright streaks run down the crater walls.",
+     "read": "The Dawn craft came in July 2011. It showed that Vesta has a core, and that the pieces in our museums really are from here. It then went on to Ceres, the largest body in the belt.",
+     "watch": 6,
+     "source": [
+      "nasa-vesta"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "baked",
+     "name": "Under a giant Sun",
+     "at": -7420000000,
+     "looks": "rock",
+     "say": "The swelling Sun bakes Vesta, but does not reach it.",
+     "look": "The grey ground darkens and reddens under a vast Sun. It glows dully for a short while, then turns grey again.",
+     "read": "Vesta is well outside the edge of the Sun even at its largest. By our own sum it is then about as hot as a wood fire. After that it goes on round the white ember of the Sun, cold and unchanged.",
+     "watch": 5,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "guess",
+     "dispute": "Strong light can spin small asteroids until they burst. Whether Vesta is large enough to be safe is our guess."
+    }
+   ]
+  }
+ ]
+}

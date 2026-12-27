@@ -1,0 +1,3649 @@
+[
+ {
+  "id": "logic",
+  "name": "Logic and reason",
+  "subjects": [
+   {
+    "id": "reason",
+    "name": "Philosophy of logic",
+    "world": "mind",
+    "parts": [
+     [
+      "arguments",
+      "validity, soundness, fallacies, hidden premises"
+     ],
+     [
+      "truth",
+      "what follows from what, vagueness, the liar"
+     ],
+     [
+      "induction",
+      "Hume’s problem, confirmation, the best explanation"
+     ],
+     [
+      "other logics",
+      "modal, intuitionistic, many-valued, relevant"
+     ]
+    ],
+    "needs": [],
+    "books": "Quine; Haack; Priest",
+    "maps": []
+   },
+   {
+    "id": "logic",
+    "name": "Mathematical logic",
+    "world": "maths",
+    "parts": [
+     [
+      "statements",
+      "connectives, quantifiers, formal languages"
+     ],
+     [
+      "proof",
+      "natural deduction, soundness, completeness"
+     ],
+     [
+      "models",
+      "compactness, Löwenheim and Skolem, nonstandard numbers"
+     ],
+     [
+      "incompleteness",
+      "arithmetic in code, Gödel’s theorems, Tarski on truth"
+     ]
+    ],
+    "needs": [],
+    "books": "Enderton; Boolos, Burgess and Jeffrey",
+    "maps": []
+   },
+   {
+    "id": "sets",
+    "name": "Set theory",
+    "world": "maths",
+    "parts": [
+     [
+      "sets and functions",
+      "relations, equivalence, the countable and the uncountable"
+     ],
+     [
+      "the axioms, ZFC",
+      "extensionality, pairing, union, power set, infinity, separation, replacement, foundation, choice"
+     ],
+     [
+      "infinities",
+      "ordinals, cardinals, Cantor’s diagonal"
+     ],
+     [
+      "independence",
+      "the continuum hypothesis, Gödel’s constructible sets, Cohen’s forcing"
+     ]
+    ],
+    "needs": [
+     [
+      "logic",
+      "the language the axioms are written in"
+     ]
+    ],
+    "books": "Halmos; Enderton; Jech",
+    "maps": []
+   },
+   {
+    "id": "computability",
+    "name": "Computability",
+    "world": "maths",
+    "parts": [
+     [
+      "machines",
+      "Turing machines, recursive functions, the lambda calculus"
+     ],
+     [
+      "limits",
+      "the halting problem, undecidable problems, reductions"
+     ],
+     [
+      "languages",
+      "finite automata, grammars, the Chomsky hierarchy"
+     ]
+    ],
+    "needs": [
+     [
+      "logic",
+      "rules so exact a machine can follow"
+     ]
+    ],
+    "books": "Sipser; Boolos, Burgess and Jeffrey",
+    "maps": []
+   },
+   {
+    "id": "categories",
+    "name": "Categories and types",
+    "world": "maths",
+    "parts": [
+     [
+      "categories",
+      "objects and arrows, functors, natural transformations"
+     ],
+     [
+      "universal properties",
+      "products, limits, adjoints, Yoneda’s lemma"
+     ],
+     [
+      "types",
+      "typed lambda calculus, dependent types, proofs as programs"
+     ],
+     [
+      "other foundations",
+      "toposes, homotopy type theory, univalence"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "sets and functions, the first category"
+     ]
+    ],
+    "books": "Lawvere and Schanuel; Awodey; Mac Lane",
+    "maps": []
+   },
+   {
+    "id": "philmath",
+    "name": "Philosophy of mathematics",
+    "world": "mind",
+    "parts": [
+     [
+      "what numbers are",
+      "Platonism, nominalism, structuralism"
+     ],
+     [
+      "the search for foundations",
+      "logicism, formalism, intuitionism"
+     ],
+     [
+      "certainty",
+      "why axioms are believed, proofs by computer"
+     ],
+     [
+      "why it fits the world",
+      "applied mathematics, Wigner’s puzzle"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "what makes an argument good"
+     ],
+     [
+      "sets",
+      "the paradoxes that forced the axioms"
+     ]
+    ],
+    "books": "Shapiro; Benacerraf and Putnam",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "mathematics",
+  "name": "Mathematics",
+  "subjects": [
+   {
+    "id": "calculus",
+    "name": "Calculus and linear algebra",
+    "world": "maths",
+    "parts": [
+     [
+      "one variable",
+      "limits, derivatives, integrals, power series"
+     ],
+     [
+      "many variables",
+      "gradients, multiple integrals, Gauss and Stokes"
+     ],
+     [
+      "vectors and matrices",
+      "linear maps, determinants, eigenvalues"
+     ]
+    ],
+    "needs": [],
+    "books": "Spivak; Strang",
+    "maps": []
+   },
+   {
+    "id": "algebra",
+    "name": "Algebra",
+    "world": "maths",
+    "parts": [
+     [
+      "groups",
+      "symmetry, quotients, actions"
+     ],
+     [
+      "rings and fields",
+      "polynomials, ideals, Galois theory"
+     ],
+     [
+      "modules",
+      "vector spaces over rings, tensor products"
+     ],
+     [
+      "representations",
+      "groups as matrices, characters"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "its language of sets, maps and proof"
+     ],
+     [
+      "calculus",
+      "matrices, the first examples"
+     ]
+    ],
+    "books": "Dummit and Foote; Artin",
+    "maps": []
+   },
+   {
+    "id": "analysis",
+    "name": "Analysis",
+    "world": "maths",
+    "parts": [
+     [
+      "real analysis",
+      "sequences, continuity, compactness"
+     ],
+     [
+      "complex analysis",
+      "residues, conformal maps, analytic continuation"
+     ],
+     [
+      "measure",
+      "Lebesgue’s integral, null sets, convergence theorems"
+     ],
+     [
+      "spaces of functions",
+      "Hilbert and Banach spaces, Fourier series, operators"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "what a real number is, from the axioms"
+     ],
+     [
+      "calculus",
+      "the limits it makes exact"
+     ]
+    ],
+    "books": "Rudin; Stein and Shakarchi",
+    "maps": []
+   },
+   {
+    "id": "numbers",
+    "name": "Number theory",
+    "world": "maths",
+    "parts": [
+     [
+      "primes and remainders",
+      "congruences, Euler’s theorem, quadratic reciprocity"
+     ],
+     [
+      "algebraic numbers",
+      "number fields, ideals, unique factorization"
+     ],
+     [
+      "primes in the large",
+      "the zeta function, the prime number theorem"
+     ],
+     [
+      "elliptic curves",
+      "rational points, modular forms, Fermat’s last theorem"
+     ]
+    ],
+    "needs": [
+     [
+      "algebra",
+      "rings, fields and remainders"
+     ]
+    ],
+    "books": "Hardy and Wright; Ireland and Rosen",
+    "maps": []
+   },
+   {
+    "id": "combinatorics",
+    "name": "Combinatorics and graphs",
+    "world": "maths",
+    "parts": [
+     [
+      "counting",
+      "permutations, recurrences, generating functions"
+     ],
+     [
+      "graphs",
+      "trees, matchings, colourings, flows"
+     ],
+     [
+      "random graphs",
+      "thresholds, small worlds, the probabilistic method"
+     ],
+     [
+      "unavoidable order",
+      "pigeonholes, Ramsey theory"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "finite sets, and proof by induction"
+     ]
+    ],
+    "books": "Diestel; van Lint and Wilson",
+    "maps": []
+   },
+   {
+    "id": "diffeq",
+    "name": "Differential equations",
+    "world": "maths",
+    "parts": [
+     [
+      "ordinary",
+      "linear systems, phase portraits, stability"
+     ],
+     [
+      "partial",
+      "heat, waves, Laplace’s equation, Green’s functions"
+     ],
+     [
+      "chaos",
+      "bifurcations, the Lorenz attractor, fractals"
+     ]
+    ],
+    "needs": [
+     [
+      "calculus",
+      "rates of change, the raw material"
+     ]
+    ],
+    "books": "Strogatz; Evans",
+    "maps": []
+   },
+   {
+    "id": "geometry",
+    "name": "Geometry and topology",
+    "world": "maths",
+    "parts": [
+     [
+      "topology",
+      "continuity, homotopy, homology"
+     ],
+     [
+      "manifolds",
+      "charts, tangent spaces, differential forms"
+     ],
+     [
+      "Lie groups",
+      "Lie algebras, the exponential map"
+     ],
+     [
+      "fibre bundles",
+      "connections, curvature, characteristic classes"
+     ]
+    ],
+    "needs": [
+     [
+      "algebra",
+      "groups, for symmetries and for holes"
+     ],
+     [
+      "analysis",
+      "limits and derivatives on a curved space"
+     ]
+    ],
+    "books": "following Nakahara and Schuller",
+    "maps": [
+     "geometry"
+    ]
+   },
+   {
+    "id": "probability",
+    "name": "Probability",
+    "world": "maths",
+    "parts": [
+     [
+      "chance",
+      "events, conditional probability, expectation, Bayes’ rule"
+     ],
+     [
+      "the long run",
+      "laws of large numbers, the central limit theorem"
+     ],
+     [
+      "processes",
+      "Markov chains, random walks, martingales"
+     ],
+     [
+      "continuous noise",
+      "Brownian motion, Itô’s calculus"
+     ]
+    ],
+    "needs": [
+     [
+      "calculus",
+      "areas under a curve"
+     ]
+    ],
+    "books": "Grimmett and Stirzaker; Durrett",
+    "maps": []
+   },
+   {
+    "id": "statistics",
+    "name": "Statistics",
+    "world": "maths",
+    "parts": [
+     [
+      "estimation",
+      "samples, likelihood, confidence intervals"
+     ],
+     [
+      "testing",
+      "null hypotheses, p-values, power"
+     ],
+     [
+      "models",
+      "regression, analysis of variance"
+     ],
+     [
+      "Bayes",
+      "priors, posteriors, hierarchical models"
+     ],
+     [
+      "cause and effect",
+      "experiments, confounding, causal graphs"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "how far chance alone can go"
+     ]
+    ],
+    "books": "Wasserman; Gelman and others",
+    "maps": []
+   },
+   {
+    "id": "optimization",
+    "name": "Optimization and control",
+    "world": "maths",
+    "parts": [
+     [
+      "linear and convex",
+      "duality, the simplex method, gradient descent"
+     ],
+     [
+      "planning ahead",
+      "dynamic programming, Bellman’s equation"
+     ],
+     [
+      "control",
+      "feedback, stability, the Kalman filter"
+     ]
+    ],
+    "needs": [
+     [
+      "diffeq",
+      "systems that move, to be steered"
+     ]
+    ],
+    "books": "Boyd and Vandenberghe; Åström and Murray",
+    "maps": []
+   },
+   {
+    "id": "games",
+    "name": "Game theory",
+    "world": "maths",
+    "parts": [
+     [
+      "choice under risk",
+      "utility, expected value, paradoxes"
+     ],
+     [
+      "games",
+      "Nash equilibrium, repeated games, bargaining"
+     ],
+     [
+      "designing a game",
+      "auctions, voting, matching"
+     ],
+     [
+      "evolving games",
+      "hawks and doves, stable strategies"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "risk, and strategies that mix"
+     ]
+    ],
+    "books": "Osborne and Rubinstein",
+    "maps": []
+   },
+   {
+    "id": "information",
+    "name": "Information theory",
+    "world": "maths",
+    "parts": [
+     [
+      "entropy",
+      "bits, mutual information, divergence"
+     ],
+     [
+      "compression",
+      "source coding, Huffman codes"
+     ],
+     [
+      "noisy channels",
+      "capacity, error-correcting codes"
+     ],
+     [
+      "complexity",
+      "Kolmogorov’s measure, randomness"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "surprise, which is what it measures"
+     ]
+    ],
+    "books": "Cover and Thomas; MacKay",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "physics",
+  "name": "Physics",
+  "subjects": [
+   {
+    "id": "mechanics",
+    "name": "Classical mechanics",
+    "world": "matter",
+    "parts": [
+     [
+      "Newton’s laws",
+      "force, energy, momentum, orbits"
+     ],
+     [
+      "least action",
+      "Lagrangians, constraints, Noether’s theorem"
+     ],
+     [
+      "phase space",
+      "Hamiltonians, Poisson brackets, chaos"
+     ],
+     [
+      "spinning bodies",
+      "moments of inertia, tops, gyroscopes"
+     ]
+    ],
+    "needs": [
+     [
+      "diffeq",
+      "every law of motion is one"
+     ]
+    ],
+    "books": "Goldstein; Arnold",
+    "maps": []
+   },
+   {
+    "id": "waves",
+    "name": "Waves and optics",
+    "world": "matter",
+    "parts": [
+     [
+      "vibration",
+      "oscillators, resonance, normal modes"
+     ],
+     [
+      "sound",
+      "strings, pipes, Fourier’s sums"
+     ],
+     [
+      "interference",
+      "diffraction, gratings, polarization"
+     ],
+     [
+      "lenses",
+      "rays, microscopes, telescopes"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "a mass on a spring, many times over"
+     ]
+    ],
+    "books": "French; Hecht",
+    "maps": []
+   },
+   {
+    "id": "em",
+    "name": "Electromagnetism",
+    "world": "matter",
+    "parts": [
+     [
+      "charges and currents",
+      "fields, potentials, magnets"
+     ],
+     [
+      "Maxwell’s equations",
+      "induction, waves"
+     ],
+     [
+      "fields in matter",
+      "conductors, dielectrics"
+     ],
+     [
+      "radiation",
+      "antennas, moving charges, gauge freedom"
+     ]
+    ],
+    "needs": [
+     [
+      "waves",
+      "light, as a wave in the field"
+     ]
+    ],
+    "books": "Griffiths; Jackson",
+    "maps": []
+   },
+   {
+    "id": "relativity",
+    "name": "Relativity",
+    "world": "matter",
+    "parts": [
+     [
+      "special relativity",
+      "light cones, slow clocks, mass as energy"
+     ],
+     [
+      "curved spacetime",
+      "metrics, geodesics, Einstein’s equations"
+     ],
+     [
+      "black holes",
+      "horizons, spin, singularities"
+     ],
+     [
+      "gravitational waves",
+      "ripples, mergers, detectors"
+     ]
+    ],
+    "needs": [
+     [
+      "em",
+      "a speed of light that no one can catch"
+     ],
+     [
+      "geometry",
+      "metrics, connections and curvature"
+     ]
+    ],
+    "books": "Carroll; Misner, Thorne and Wheeler",
+    "maps": []
+   },
+   {
+    "id": "quantum",
+    "name": "Quantum mechanics",
+    "world": "matter",
+    "parts": [
+     [
+      "wave mechanics",
+      "Schrödinger’s equation, wells, barriers, hydrogen"
+     ],
+     [
+      "spin and symmetry",
+      "angular momentum, identical particles"
+     ],
+     [
+      "approximation",
+      "perturbation theory, scattering"
+     ],
+     [
+      "entanglement",
+      "Bell’s theorem, measurement, decoherence"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "the Hamiltonian, made into an operator"
+     ],
+     [
+      "waves",
+      "things that spread and interfere"
+     ]
+    ],
+    "books": "Sakurai; Griffiths",
+    "maps": []
+   },
+   {
+    "id": "statmech",
+    "name": "Statistical mechanics",
+    "world": "matter",
+    "parts": [
+     [
+      "thermodynamics",
+      "heat, entropy, engines, free energy"
+     ],
+     [
+      "ensembles",
+      "Boltzmann’s law, partition functions, quantum gases"
+     ],
+     [
+      "phase transitions",
+      "Ising’s model, critical points"
+     ],
+     [
+      "out of equilibrium",
+      "Brownian motion, fluctuations, transport"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "what one particle does"
+     ],
+     [
+      "probability",
+      "what a crowd of them does"
+     ]
+    ],
+    "books": "Kardar; Pathria",
+    "maps": []
+   },
+   {
+    "id": "fluids",
+    "name": "Fluids and plasmas",
+    "world": "matter",
+    "parts": [
+     [
+      "ideal flow",
+      "Euler’s equations, vortices, lift"
+     ],
+     [
+      "viscous flow",
+      "Navier and Stokes, boundary layers"
+     ],
+     [
+      "turbulence",
+      "instability, eddies, cascades"
+     ],
+     [
+      "plasmas",
+      "hot gas in magnetic fields, fusion, the solar wind"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "Newton’s laws, spread through a liquid"
+     ]
+    ],
+    "books": "Acheson; Landau and Lifshitz",
+    "maps": []
+   },
+   {
+    "id": "atoms",
+    "name": "Atoms and nuclei",
+    "world": "matter",
+    "parts": [
+     [
+      "atoms",
+      "shells, spectra, cold atoms"
+     ],
+     [
+      "molecules",
+      "bonds, rotation, vibration"
+     ],
+     [
+      "nuclei",
+      "binding, the shell model, radioactivity"
+     ],
+     [
+      "reactions",
+      "fission, fusion, cross sections"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "shells, spin and tunnelling"
+     ]
+    ],
+    "books": "Foot; Krane",
+    "maps": []
+   },
+   {
+    "id": "condensed",
+    "name": "Condensed matter",
+    "world": "matter",
+    "parts": [
+     [
+      "crystals and bands",
+      "lattices, phonons, metals, insulators"
+     ],
+     [
+      "magnets",
+      "exchange, spin waves, domains"
+     ],
+     [
+      "superconductors",
+      "Cooper pairs, the Josephson effect"
+     ],
+     [
+      "topological matter",
+      "the quantum Hall effect"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "one electron in a lattice"
+     ],
+     [
+      "statmech",
+      "the other billion trillion"
+     ]
+    ],
+    "books": "Ashcroft and Mermin; Simon",
+    "maps": []
+   },
+   {
+    "id": "materials",
+    "name": "Materials science",
+    "world": "matter",
+    "parts": [
+     [
+      "structure",
+      "crystals, grains, dislocations, microscopes"
+     ],
+     [
+      "strength",
+      "elasticity, plastic flow, fracture, fatigue"
+     ],
+     [
+      "phases",
+      "phase diagrams, diffusion, heat treatment"
+     ],
+     [
+      "materials that do things",
+      "semiconductors, polymers, batteries"
+     ]
+    ],
+    "needs": [
+     [
+      "condensed",
+      "why some solids conduct"
+     ]
+    ],
+    "books": "Callister; Ashby and Jones",
+    "maps": []
+   },
+   {
+    "id": "instruments",
+    "name": "Lasers, clocks, detectors",
+    "world": "matter",
+    "parts": [
+     [
+      "lasers",
+      "stimulated emission, cavities, pulses"
+     ],
+     [
+      "clocks",
+      "quartz, caesium, optical lattices"
+     ],
+     [
+      "detectors",
+      "photons, particles, cameras"
+     ],
+     [
+      "precision",
+      "noise, interferometers, squeezed light"
+     ]
+    ],
+    "needs": [
+     [
+      "atoms",
+      "the transition a clock counts"
+     ]
+    ],
+    "books": "Saleh and Teich; Riehle",
+    "maps": []
+   },
+   {
+    "id": "stars",
+    "name": "Stars and galaxies",
+    "world": "matter",
+    "parts": [
+     [
+      "light from the sky",
+      "spectra, brightness, distance"
+     ],
+     [
+      "stars",
+      "structure, fusion, collapse"
+     ],
+     [
+      "what stars leave",
+      "white dwarfs, neutron stars, black holes"
+     ],
+     [
+      "galaxies",
+      "the Milky Way, quasars, clusters"
+     ]
+    ],
+    "needs": [
+     [
+      "atoms",
+      "fusion, and the lines in a spectrum"
+     ],
+     [
+      "statmech",
+      "the pressure that holds a star up"
+     ]
+    ],
+    "books": "Carroll and Ostlie",
+    "maps": []
+   },
+   {
+    "id": "cosmology",
+    "name": "Cosmology",
+    "world": "matter",
+    "parts": [
+     [
+      "expansion",
+      "redshift, Friedmann’s equations, dark energy"
+     ],
+     [
+      "the first minutes",
+      "light elements, relics"
+     ],
+     [
+      "the oldest light",
+      "the microwave background"
+     ],
+     [
+      "structure",
+      "dark matter, inflation, the first galaxies"
+     ]
+    ],
+    "needs": [
+     [
+      "relativity",
+      "space that stretches"
+     ],
+     [
+      "statmech",
+      "a hot gas that cools"
+     ]
+    ],
+    "books": "Dodelson; Ryden",
+    "maps": []
+   },
+   {
+    "id": "fieldtheory",
+    "name": "Field theory",
+    "world": "matter",
+    "parts": [
+     [
+      "particles and scattering",
+      "fields, spin, Feynman’s diagrams"
+     ],
+     [
+      "the path integral",
+      "sums over histories, generating functionals"
+     ],
+     [
+      "renormalization",
+      "loops, cutoffs, running couplings"
+     ],
+     [
+      "the flow",
+      "the renormalization group, fixed points, critical exponents"
+     ],
+     [
+      "gauge fields",
+      "Yang and Mills, ghosts, instantons"
+     ],
+     [
+      "the Standard Model",
+      "quarks, leptons, the Higgs field"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "states, operators and amplitudes"
+     ],
+     [
+      "relativity",
+      "the symmetry every field obeys"
+     ]
+    ],
+    "books": "from the sources in the Library",
+    "maps": [
+     "particles",
+     "integral",
+     "renormalization",
+     "flow",
+     "gauge",
+     "standard-model"
+    ]
+   },
+   {
+    "id": "gravity",
+    "name": "Quantum gravity",
+    "world": "matter",
+    "parts": [
+     [
+      "hot black holes",
+      "Hawking’s radiation, entropy, lost information"
+     ],
+     [
+      "strings",
+      "the worldsheet, extra dimensions, branes"
+     ],
+     [
+      "holography",
+      "gravity from its own boundary"
+     ],
+     [
+      "other roads",
+      "loops, spin networks, causal sets"
+     ]
+    ],
+    "needs": [
+     [
+      "fieldtheory",
+      "what works for every other force"
+     ]
+    ],
+    "books": "Zwiebach; Polchinski; Rovelli",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "computing",
+  "name": "Computing",
+  "subjects": [
+   {
+    "id": "electronics",
+    "name": "Electronics",
+    "world": "matter",
+    "parts": [
+     [
+      "circuits",
+      "resistors, capacitors, filters"
+     ],
+     [
+      "amplifiers",
+      "transistors at work, feedback"
+     ],
+     [
+      "signals",
+      "sampling, Fourier, noise"
+     ],
+     [
+      "digital logic",
+      "gates, flip-flops, counters"
+     ]
+    ],
+    "needs": [
+     [
+      "em",
+      "currents, voltages and fields"
+     ]
+    ],
+    "books": "Horowitz and Hill",
+    "maps": []
+   },
+   {
+    "id": "devices",
+    "name": "Semiconductor devices",
+    "world": "matter",
+    "parts": [
+     [
+      "doped silicon",
+      "carriers, drift, diffusion"
+     ],
+     [
+      "junctions",
+      "diodes, solar cells, LEDs"
+     ],
+     [
+      "transistors",
+      "the MOSFET, leakage, short channels"
+     ],
+     [
+      "memory",
+      "DRAM, flash"
+     ]
+    ],
+    "needs": [
+     [
+      "materials",
+      "pure silicon, and flaws put in on purpose"
+     ],
+     [
+      "condensed",
+      "bands and gaps"
+     ]
+    ],
+    "books": "Sze; Pierret",
+    "maps": []
+   },
+   {
+    "id": "chips",
+    "name": "Chips",
+    "world": "matter",
+    "parts": [
+     [
+      "gates in silicon",
+      "CMOS, memory arrays"
+     ],
+     [
+      "drawing one",
+      "layout, timing, verification"
+     ],
+     [
+      "making one",
+      "lithography, etching, deposition, yield"
+     ],
+     [
+      "the end of shrinking",
+      "heat, leakage, stacking"
+     ]
+    ],
+    "needs": [
+     [
+      "devices",
+      "the transistor, billions of times"
+     ],
+     [
+      "electronics",
+      "the gates it is drawn from"
+     ]
+    ],
+    "books": "Weste and Harris; Campbell",
+    "maps": []
+   },
+   {
+    "id": "machines",
+    "name": "Computer architecture",
+    "world": "matter",
+    "parts": [
+     [
+      "instructions",
+      "instruction sets, arithmetic, the datapath"
+     ],
+     [
+      "pipelines",
+      "hazards, branch prediction"
+     ],
+     [
+      "memory",
+      "caches, virtual memory"
+     ],
+     [
+      "many at once",
+      "multicore, graphics processors, accelerators"
+     ]
+    ],
+    "needs": [
+     [
+      "electronics",
+      "gates, clocks and registers"
+     ]
+    ],
+    "books": "Patterson and Hennessy",
+    "maps": []
+   },
+   {
+    "id": "algorithms",
+    "name": "Algorithms",
+    "world": "matter",
+    "parts": [
+     [
+      "data structures",
+      "lists, trees, hash tables, heaps"
+     ],
+     [
+      "methods",
+      "divide and conquer, greedy choices, dynamic programming"
+     ],
+     [
+      "hardness",
+      "P and NP, reductions, approximation"
+     ],
+     [
+      "luck",
+      "random algorithms, streaming"
+     ]
+    ],
+    "needs": [
+     [
+      "combinatorics",
+      "graphs, and how to count steps"
+     ],
+     [
+      "computability",
+      "what can be done at all"
+     ]
+    ],
+    "books": "Cormen and others; Kleinberg and Tardos",
+    "maps": []
+   },
+   {
+    "id": "languages",
+    "name": "Programming languages",
+    "world": "matter",
+    "parts": [
+     [
+      "grammar",
+      "parsing, syntax trees"
+     ],
+     [
+      "types",
+      "checking, inference, polymorphism"
+     ],
+     [
+      "meaning",
+      "the lambda calculus, semantics, proofs about programs"
+     ],
+     [
+      "compilers",
+      "optimization, machine code"
+     ]
+    ],
+    "needs": [
+     [
+      "computability",
+      "the lambda calculus, the first of them"
+     ]
+    ],
+    "books": "Pierce; Aho and others",
+    "maps": []
+   },
+   {
+    "id": "systems",
+    "name": "Systems and networks",
+    "world": "matter",
+    "parts": [
+     [
+      "operating systems",
+      "processes, scheduling, files"
+     ],
+     [
+      "networks",
+      "packets, routing, the internet’s protocols"
+     ],
+     [
+      "databases",
+      "relations, queries, transactions"
+     ],
+     [
+      "many machines",
+      "clocks, consensus, failure"
+     ]
+    ],
+    "needs": [
+     [
+      "machines",
+      "the machine it shares out"
+     ],
+     [
+      "algorithms",
+      "queues, trees and hash tables"
+     ]
+    ],
+    "books": "Tanenbaum; Kurose and Ross",
+    "maps": []
+   },
+   {
+    "id": "cryptography",
+    "name": "Cryptography",
+    "world": "matter",
+    "parts": [
+     [
+      "shared secrets",
+      "ciphers, hashes"
+     ],
+     [
+      "public keys",
+      "RSA, Diffie and Hellman, elliptic curves"
+     ],
+     [
+      "protocols",
+      "signatures, zero knowledge"
+     ],
+     [
+      "attacks",
+      "side channels, quantum computers"
+     ]
+    ],
+    "needs": [
+     [
+      "numbers",
+      "primes, remainders and curves"
+     ],
+     [
+      "algorithms",
+      "what is believed hard to compute"
+     ]
+    ],
+    "books": "Katz and Lindell",
+    "maps": []
+   },
+   {
+    "id": "learning",
+    "name": "Machine learning",
+    "world": "matter",
+    "parts": [
+     [
+      "learning from data",
+      "regression, kernels, overfitting"
+     ],
+     [
+      "neural networks",
+      "backpropagation, convolution, attention"
+     ],
+     [
+      "generative models",
+      "language, images, diffusion"
+     ],
+     [
+      "learning by trial",
+      "bandits, reinforcement learning"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "fitting, and when to trust a fit"
+     ],
+     [
+      "optimization",
+      "walking down a gradient"
+     ]
+    ],
+    "books": "Bishop; Goodfellow and others; Sutton and Barto",
+    "maps": []
+   },
+   {
+    "id": "robots",
+    "name": "Robotics",
+    "world": "matter",
+    "parts": [
+     [
+      "bodies",
+      "joints, grasping, walking"
+     ],
+     [
+      "seeing",
+      "cameras, mapping, finding itself on the map"
+     ],
+     [
+      "acting",
+      "feedback, planning a path"
+     ],
+     [
+      "learning to move",
+      "imitation, trial and error"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "how a jointed body moves"
+     ],
+     [
+      "optimization",
+      "feedback, and a planned path"
+     ]
+    ],
+    "books": "Lynch and Park; Thrun and others",
+    "maps": []
+   },
+   {
+    "id": "qcomputing",
+    "name": "Quantum computing",
+    "world": "matter",
+    "parts": [
+     [
+      "qubits",
+      "superposition, gates, entanglement"
+     ],
+     [
+      "algorithms",
+      "Shor, Grover, simulation"
+     ],
+     [
+      "mending errors",
+      "stabilizer codes, thresholds"
+     ],
+     [
+      "building one",
+      "ions, superconducting circuits, photons"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "superposition and entanglement"
+     ],
+     [
+      "algorithms",
+      "what counts as fast"
+     ]
+    ],
+    "books": "Nielsen and Chuang",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "chemistry",
+  "name": "Chemistry",
+  "subjects": [
+   {
+    "id": "physchem",
+    "name": "Physical chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "quantum chemistry",
+      "orbitals, bonds, spectra"
+     ],
+     [
+      "energy and equilibrium",
+      "free energy, solutions, electrochemistry"
+     ],
+     [
+      "rates",
+      "transition states, catalysis"
+     ],
+     [
+      "surfaces",
+      "adsorption, colloids"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "orbitals, which shape the bond"
+     ],
+     [
+      "statmech",
+      "free energy, which picks the direction"
+     ]
+    ],
+    "books": "Atkins and de Paula",
+    "maps": []
+   },
+   {
+    "id": "inorganic",
+    "name": "Inorganic chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "the periodic table",
+      "trends, blocks, bonding"
+     ],
+     [
+      "metal complexes",
+      "ligand fields, colour, magnetism"
+     ],
+     [
+      "metals with carbon",
+      "organometallics, catalysts"
+     ],
+     [
+      "solids",
+      "lattices, oxides, conductors"
+     ]
+    ],
+    "needs": [
+     [
+      "physchem",
+      "bonds, energies and spectra"
+     ]
+    ],
+    "books": "Weller and others",
+    "maps": []
+   },
+   {
+    "id": "organic",
+    "name": "Organic chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "shape",
+      "chirality, conformation"
+     ],
+     [
+      "mechanisms",
+      "substitution, addition, carbonyls"
+     ],
+     [
+      "synthesis",
+      "planning backwards, protecting groups"
+     ],
+     [
+      "big molecules",
+      "sugars, peptides, polymers"
+     ]
+    ],
+    "needs": [
+     [
+      "physchem",
+      "the orbitals and rates behind each step"
+     ]
+    ],
+    "books": "Clayden, Greeves and Warren",
+    "maps": []
+   },
+   {
+    "id": "analytical",
+    "name": "Analytical chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "separating",
+      "chromatography, electrophoresis"
+     ],
+     [
+      "weighing",
+      "mass spectrometry"
+     ],
+     [
+      "spectra",
+      "infrared, nuclear magnetic resonance"
+     ],
+     [
+      "crystals",
+      "X-ray and electron diffraction"
+     ]
+    ],
+    "needs": [
+     [
+      "physchem",
+      "how a molecule takes in light"
+     ]
+    ],
+    "books": "Harris; Williams and Fleming",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "life",
+  "name": "Life",
+  "subjects": [
+   {
+    "id": "biochem",
+    "name": "Biochemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "proteins",
+      "folding, structure, binding"
+     ],
+     [
+      "enzymes",
+      "catalysis, kinetics, inhibition"
+     ],
+     [
+      "metabolism",
+      "sugar into energy, respiration"
+     ],
+     [
+      "membranes",
+      "lipids, pumps"
+     ]
+    ],
+    "needs": [
+     [
+      "organic",
+      "sugars, amino acids and how they react"
+     ]
+    ],
+    "books": "Nelson and Cox (Lehninger)",
+    "maps": []
+   },
+   {
+    "id": "genetics",
+    "name": "Genes and genomes",
+    "world": "matter",
+    "parts": [
+     [
+      "inheritance",
+      "Mendel, linkage, maps"
+     ],
+     [
+      "genes to proteins",
+      "transcription, translation, switches"
+     ],
+     [
+      "genomes",
+      "sequencing, comparison"
+     ],
+     [
+      "rewriting",
+      "cloning, gene editing"
+     ]
+    ],
+    "needs": [
+     [
+      "biochem",
+      "DNA, and the enzymes that copy it"
+     ]
+    ],
+    "books": "Alberts and others; Griffiths and others",
+    "maps": []
+   },
+   {
+    "id": "cells",
+    "name": "Cells",
+    "world": "matter",
+    "parts": [
+     [
+      "inside",
+      "organelles, traffic, the skeleton"
+     ],
+     [
+      "signals",
+      "receptors, pathways"
+     ],
+     [
+      "division",
+      "the cycle, its checks, cancer"
+     ],
+     [
+      "cells together",
+      "tissues, junctions"
+     ]
+    ],
+    "needs": [
+     [
+      "genetics",
+      "which genes are switched on"
+     ]
+    ],
+    "books": "Alberts and others",
+    "maps": []
+   },
+   {
+    "id": "biophysics",
+    "name": "Biophysics",
+    "world": "matter",
+    "parts": [
+     [
+      "molecular machines",
+      "motors, pumps, channels"
+     ],
+     [
+      "soft matter",
+      "membranes, polymers, crowding"
+     ],
+     [
+      "tools",
+      "optical tweezers, electron microscopes"
+     ],
+     [
+      "noise",
+      "diffusion, chance in small numbers"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "the machinery to be explained"
+     ],
+     [
+      "statmech",
+      "life where heat shakes everything"
+     ]
+    ],
+    "books": "Phillips and others; Nelson",
+    "maps": []
+   },
+   {
+    "id": "embryo",
+    "name": "Development",
+    "world": "matter",
+    "parts": [
+     [
+      "first days",
+      "cleavage, layers, folding"
+     ],
+     [
+      "patterns",
+      "gradients, segments, Hox genes"
+     ],
+     [
+      "organs",
+      "limbs, hearts, when to stop growing"
+     ],
+     [
+      "regrowth",
+      "stem cells, regeneration"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "division, signals and genes, in order"
+     ]
+    ],
+    "books": "Wolpert and others",
+    "maps": []
+   },
+   {
+    "id": "immunity",
+    "name": "Infection and immunity",
+    "world": "matter",
+    "parts": [
+     [
+      "microbiology",
+      "bacteria, viruses, parasites"
+     ],
+     [
+      "immunology",
+      "inflammation, antibodies, T cells"
+     ],
+     [
+      "memory",
+      "vaccines, allergy, autoimmunity"
+     ],
+     [
+      "epidemiology",
+      "spread, immunity in a crowd"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "recognition at a cell’s surface"
+     ]
+    ],
+    "books": "Murphy and Weaver (Janeway)",
+    "maps": []
+   },
+   {
+    "id": "physiology",
+    "name": "Physiology",
+    "world": "matter",
+    "parts": [
+     [
+      "heart and lungs",
+      "pressure, flow, breathing"
+     ],
+     [
+      "balance",
+      "kidneys, hormones, temperature"
+     ],
+     [
+      "movement",
+      "muscle, bone, exercise"
+     ],
+     [
+      "food",
+      "digestion, appetite"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "what each tissue is made of"
+     ]
+    ],
+    "books": "Boron and Boulpaep",
+    "maps": []
+   },
+   {
+    "id": "drugs",
+    "name": "Disease and drugs",
+    "world": "matter",
+    "parts": [
+     [
+      "pathology",
+      "inflammation, tumours, decay"
+     ],
+     [
+      "pharmacology",
+      "receptors, dose and response"
+     ],
+     [
+      "what the body does to a drug",
+      "uptake, breakdown"
+     ],
+     [
+      "trials",
+      "placebos, randomization, safety"
+     ]
+    ],
+    "needs": [
+     [
+      "physiology",
+      "the body when it works"
+     ],
+     [
+      "statistics",
+      "whether a treatment does anything"
+     ]
+    ],
+    "books": "Rang and Dale",
+    "maps": []
+   },
+   {
+    "id": "neuro",
+    "name": "Neurobiology",
+    "world": "matter",
+    "parts": [
+     [
+      "neurons",
+      "channels, the action potential, synapses"
+     ],
+     [
+      "sensing and moving",
+      "retina, reflexes, cortex"
+     ],
+     [
+      "learning",
+      "plasticity, the hippocampus"
+     ],
+     [
+      "circuits",
+      "rhythms, sleep, reward"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "channels, signals and synapses"
+     ],
+     [
+      "em",
+      "voltage across a membrane"
+     ]
+    ],
+    "books": "Kandel and others; Dayan and Abbott",
+    "maps": []
+   },
+   {
+    "id": "plants",
+    "name": "Plants",
+    "world": "matter",
+    "parts": [
+     [
+      "catching light",
+      "photosynthesis, leaves, water"
+     ],
+     [
+      "growing",
+      "hormones, roots, seasons"
+     ],
+     [
+      "flowers",
+      "pollen, seeds, partners"
+     ],
+     [
+      "crops",
+      "breeding, disease, yield"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "chloroplasts and cell walls"
+     ]
+    ],
+    "books": "Taiz and others",
+    "maps": []
+   },
+   {
+    "id": "evolution",
+    "name": "Evolution",
+    "world": "matter",
+    "parts": [
+     [
+      "natural selection",
+      "variation, fitness, adaptation"
+     ],
+     [
+      "genes in populations",
+      "drift, mutation, migration"
+     ],
+     [
+      "the tree of life",
+      "species, trees from DNA"
+     ],
+     [
+      "human origins",
+      "apes, hominins, ancient DNA"
+     ]
+    ],
+    "needs": [
+     [
+      "genetics",
+      "what is inherited, and how it varies"
+     ],
+     [
+      "probability",
+      "luck, in a small population"
+     ]
+    ],
+    "books": "Futuyma and Kirkpatrick",
+    "maps": []
+   },
+   {
+    "id": "behaviour",
+    "name": "Animal behaviour",
+    "world": "matter",
+    "parts": [
+     [
+      "instinct and learning",
+      "imprinting, song"
+     ],
+     [
+      "signals",
+      "courtship, warning, deceit"
+     ],
+     [
+      "kin",
+      "altruism, parents and offspring"
+     ],
+     [
+      "societies",
+      "ants, bees, primates"
+     ]
+    ],
+    "needs": [
+     [
+      "evolution",
+      "why a behaviour pays"
+     ]
+    ],
+    "books": "Davies, Krebs and West",
+    "maps": []
+   },
+   {
+    "id": "ecology",
+    "name": "Ecology",
+    "world": "matter",
+    "parts": [
+     [
+      "populations",
+      "growth, predators and prey"
+     ],
+     [
+      "communities",
+      "food webs, competition, succession"
+     ],
+     [
+      "ecosystems",
+      "energy, nutrient cycles"
+     ],
+     [
+      "conservation",
+      "extinction, habitats"
+     ]
+    ],
+    "needs": [
+     [
+      "evolution",
+      "why each species is where it is"
+     ]
+    ],
+    "books": "Begon and Townsend",
+    "maps": []
+   },
+   {
+    "id": "mathbio",
+    "name": "Mathematical biology",
+    "world": "matter",
+    "parts": [
+     [
+      "populations",
+      "growth, cycles, chaos"
+     ],
+     [
+      "epidemics",
+      "thresholds, waves of infection"
+     ],
+     [
+      "patterns",
+      "diffusion, Turing’s stripes, travelling waves"
+     ],
+     [
+      "networks",
+      "genes, metabolism, nerves"
+     ]
+    ],
+    "needs": [
+     [
+      "diffeq",
+      "growth, spread and pattern"
+     ],
+     [
+      "ecology",
+      "populations to count"
+     ]
+    ],
+    "books": "Murray",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "earth",
+  "name": "Earth",
+  "subjects": [
+   {
+    "id": "rocks",
+    "name": "The solid Earth",
+    "world": "matter",
+    "parts": [
+     [
+      "minerals and rocks",
+      "crystals, magma, rock remade by heat"
+     ],
+     [
+      "moving plates",
+      "drift, ridges, volcanoes"
+     ],
+     [
+      "earthquakes",
+      "faults, waves, hazard"
+     ],
+     [
+      "the deep",
+      "mantle, core, the magnetic field"
+     ]
+    ],
+    "needs": [
+     [
+      "inorganic",
+      "what a mineral is"
+     ],
+     [
+      "fluids",
+      "a mantle that flows"
+     ]
+    ],
+    "books": "Fowler; Grotzinger and Jordan",
+    "maps": []
+   },
+   {
+    "id": "deeptime",
+    "name": "Earth history",
+    "world": "matter",
+    "parts": [
+     [
+      "layers",
+      "strata, fossils"
+     ],
+     [
+      "clocks in rock",
+      "isotopes, half-lives"
+     ],
+     [
+      "great changes",
+      "oxygen, snowball Earth, extinctions"
+     ],
+     [
+      "ice ages",
+      "orbits, ice cores, sea level"
+     ]
+    ],
+    "needs": [
+     [
+      "rocks",
+      "layers to read"
+     ],
+     [
+      "atoms",
+      "isotopes that keep time"
+     ]
+    ],
+    "books": "Stanley and Luczaj",
+    "maps": []
+   },
+   {
+    "id": "climate",
+    "name": "Weather and climate",
+    "world": "matter",
+    "parts": [
+     [
+      "the atmosphere",
+      "winds, storms, clouds"
+     ],
+     [
+      "the balance of heat",
+      "sunlight, greenhouse gases, feedbacks"
+     ],
+     [
+      "the carbon cycle",
+      "oceans, forests, fuel"
+     ],
+     [
+      "forecasting",
+      "models, chaos, uncertainty"
+     ]
+    ],
+    "needs": [
+     [
+      "fluids",
+      "air on a spinning planet"
+     ],
+     [
+      "physchem",
+      "how a gas traps heat"
+     ]
+    ],
+    "books": "Marshall and Plumb; Ruddiman",
+    "maps": []
+   },
+   {
+    "id": "oceans",
+    "name": "Oceans",
+    "world": "matter",
+    "parts": [
+     [
+      "currents",
+      "gyres, the deep circulation"
+     ],
+     [
+      "waves and tides",
+      "swell, tsunamis"
+     ],
+     [
+      "seawater",
+      "salt, acid, gases"
+     ],
+     [
+      "life in the sea",
+      "plankton, reefs, vents"
+     ]
+    ],
+    "needs": [
+     [
+      "fluids",
+      "water, salt and spin"
+     ]
+    ],
+    "books": "Talley and others",
+    "maps": []
+   },
+   {
+    "id": "planets",
+    "name": "Planets",
+    "world": "matter",
+    "parts": [
+     [
+      "the solar system",
+      "birth, orbits, debris"
+     ],
+     [
+      "surfaces",
+      "craters, volcanoes, ice"
+     ],
+     [
+      "air",
+      "atmospheres won and lost"
+     ],
+     [
+      "other suns",
+      "exoplanets, signs of life"
+     ]
+    ],
+    "needs": [
+     [
+      "rocks",
+      "the one planet we can dig"
+     ]
+    ],
+    "books": "de Pater and Lissauer",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "psychology",
+  "name": "Psychology",
+  "subjects": [
+   {
+    "id": "perception",
+    "name": "Perception",
+    "world": "mind",
+    "parts": [
+     [
+      "sight",
+      "colour, depth, motion"
+     ],
+     [
+      "hearing",
+      "pitch, loudness, place"
+     ],
+     [
+      "touch, taste and smell",
+      ""
+     ],
+     [
+      "illusions",
+      "filling in, guessing"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "a threshold, told from a guess"
+     ]
+    ],
+    "books": "Wolfe and others",
+    "maps": []
+   },
+   {
+    "id": "cognition",
+    "name": "Cognitive psychology",
+    "world": "mind",
+    "parts": [
+     [
+      "attention",
+      "filters, limits, search"
+     ],
+     [
+      "memory",
+      "working, lasting, forgetting"
+     ],
+     [
+      "thinking",
+      "reasoning, problems, expertise"
+     ],
+     [
+      "judgement",
+      "heuristics and biases"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "an effect, told from chance"
+     ]
+    ],
+    "books": "Eysenck and Keane",
+    "maps": []
+   },
+   {
+    "id": "mathpsych",
+    "name": "Mathematical psychology",
+    "world": "mind",
+    "parts": [
+     [
+      "measuring sensation",
+      "Weber, Fechner, power laws"
+     ],
+     [
+      "signal detection",
+      "hits, false alarms, bias"
+     ],
+     [
+      "tests",
+      "reliability, hidden factors, item response"
+     ],
+     [
+      "models of choice",
+      "random walks to a decision, learning rules, the Bayesian brain"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "the behaviour to be modelled"
+     ],
+     [
+      "probability",
+      "random walks towards a choice"
+     ],
+     [
+      "calculus",
+      "matrices, which find hidden factors"
+     ]
+    ],
+    "books": "Lewandowsky and Farrell; Lord and Novick",
+    "maps": []
+   },
+   {
+    "id": "traits",
+    "name": "Personality and intelligence",
+    "world": "mind",
+    "parts": [
+     [
+      "personality",
+      "the big five, how stable it is"
+     ],
+     [
+      "intelligence",
+      "general ability, testing, fairness"
+     ],
+     [
+      "genes and upbringing",
+      "twins, heritability"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "correlation, and the factors behind it"
+     ]
+    ],
+    "books": "Maltby and others",
+    "maps": []
+   },
+   {
+    "id": "childhood",
+    "name": "Developmental psychology",
+    "world": "mind",
+    "parts": [
+     [
+      "infancy",
+      "attachment, objects, first words"
+     ],
+     [
+      "childhood",
+      "counting, other minds, play"
+     ],
+     [
+      "adolescence",
+      "identity, risk, friends"
+     ],
+     [
+      "ageing",
+      "memory, loss, adapting"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "the grown mind it leads to"
+     ]
+    ],
+    "books": "Siegler and others",
+    "maps": []
+   },
+   {
+    "id": "social",
+    "name": "Social psychology",
+    "world": "mind",
+    "parts": [
+     [
+      "attitudes",
+      "persuasion, dissonance"
+     ],
+     [
+      "influence",
+      "conformity, obedience"
+     ],
+     [
+      "groups",
+      "prejudice, identity"
+     ],
+     [
+      "bonds",
+      "attraction, helping, trust"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "fair experiments on people"
+     ]
+    ],
+    "books": "Aronson and others; Hogg and Vaughan",
+    "maps": []
+   },
+   {
+    "id": "clinical",
+    "name": "Mental health",
+    "world": "mind",
+    "parts": [
+     [
+      "disorders",
+      "anxiety, depression, psychosis"
+     ],
+     [
+      "therapies",
+      "talking, changing habits, what works"
+     ],
+     [
+      "drugs and the brain",
+      "transmitters, side effects"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "how thoughts feed a mood"
+     ],
+     [
+      "neuro",
+      "what a drug changes"
+     ]
+    ],
+    "books": "Kring and Johnson; Davey",
+    "maps": []
+   },
+   {
+    "id": "consciousness",
+    "name": "Consciousness",
+    "world": "mind",
+    "parts": [
+     [
+      "watching a brain",
+      "scans, electrodes, timing"
+     ],
+     [
+      "awareness",
+      "blindsight, masking, rivalry"
+     ],
+     [
+      "states",
+      "sleep, dreams, anaesthesia"
+     ],
+     [
+      "theories",
+      "workspace, integration, prediction"
+     ]
+    ],
+    "needs": [
+     [
+      "neuro",
+      "the activity that goes with it"
+     ],
+     [
+      "cognition",
+      "attention, and what can be reported"
+     ]
+    ],
+    "books": "Blackmore; Gazzaniga, Ivry and Mangun",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "language",
+  "name": "Language",
+  "subjects": [
+   {
+    "id": "speech",
+    "name": "Speech sounds",
+    "world": "mind",
+    "parts": [
+     [
+      "phonetics",
+      "tongue, lips, voice"
+     ],
+     [
+      "the sound wave",
+      "vowels, formants, spectrograms"
+     ],
+     [
+      "phonology",
+      "phonemes, syllables, stress, tone"
+     ]
+    ],
+    "needs": [],
+    "books": "Ladefoged and Johnson",
+    "maps": []
+   },
+   {
+    "id": "grammar",
+    "name": "Grammar and meaning",
+    "world": "mind",
+    "parts": [
+     [
+      "morphology",
+      "roots, endings, compounds"
+     ],
+     [
+      "syntax",
+      "phrases, movement"
+     ],
+     [
+      "semantics",
+      "truth, scope, reference"
+     ],
+     [
+      "pragmatics",
+      "what is said and what is meant"
+     ]
+    ],
+    "needs": [],
+    "books": "Fromkin, Rodman and Hyams; Heim and Kratzer",
+    "maps": []
+   },
+   {
+    "id": "langmind",
+    "name": "Language in the mind",
+    "world": "mind",
+    "parts": [
+     [
+      "learning to speak",
+      "babbling, first grammar"
+     ],
+     [
+      "understanding",
+      "words in time, sentences that mislead"
+     ],
+     [
+      "reading",
+      "letters, sounds, dyslexia"
+     ],
+     [
+      "the brain",
+      "aphasia, scans"
+     ]
+    ],
+    "needs": [
+     [
+      "grammar",
+      "what has to be learned"
+     ],
+     [
+      "cognition",
+      "memory and attention at work"
+     ]
+    ],
+    "books": "Sedivy",
+    "maps": []
+   },
+   {
+    "id": "langchange",
+    "name": "How languages change",
+    "world": "mind",
+    "parts": [
+     [
+      "sound change",
+      "Grimm’s law, shifting vowels"
+     ],
+     [
+      "families",
+      "trees, lost languages rebuilt"
+     ],
+     [
+      "contact",
+      "loans, creoles, dying tongues"
+     ],
+     [
+      "who says what",
+      "class, region, gender"
+     ]
+    ],
+    "needs": [
+     [
+      "speech",
+      "sounds that shift together"
+     ]
+    ],
+    "books": "Campbell; Holmes and Wilson",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "economics",
+  "name": "Economics",
+  "subjects": [
+   {
+    "id": "micro",
+    "name": "Microeconomics",
+    "world": "mind",
+    "parts": [
+     [
+      "people and firms",
+      "demand, cost, choice"
+     ],
+     [
+      "markets",
+      "equilibrium, monopoly, welfare"
+     ],
+     [
+      "strategy",
+      "rivals, entry, bargaining"
+     ],
+     [
+      "who knows what",
+      "signals, contracts, insurance"
+     ]
+    ],
+    "needs": [
+     [
+      "calculus",
+      "the best choice, where a slope is zero"
+     ]
+    ],
+    "books": "Varian; Mas-Colell, Whinston and Green",
+    "maps": []
+   },
+   {
+    "id": "macro",
+    "name": "Macroeconomics",
+    "world": "mind",
+    "parts": [
+     [
+      "growth",
+      "capital, ideas"
+     ],
+     [
+      "money",
+      "inflation, interest, central banks"
+     ],
+     [
+      "booms and slumps",
+      "jobs, spending, policy"
+     ],
+     [
+      "debt",
+      "governments, crises"
+     ]
+    ],
+    "needs": [
+     [
+      "micro",
+      "the choices it adds up"
+     ]
+    ],
+    "books": "Blanchard; Romer",
+    "maps": []
+   },
+   {
+    "id": "econometrics",
+    "name": "Econometrics",
+    "world": "mind",
+    "parts": [
+     [
+      "regression",
+      "fit, bias, errors"
+     ],
+     [
+      "cause and effect",
+      "natural experiments, instruments"
+     ],
+     [
+      "time series",
+      "trends, forecasts"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "regression, and its errors"
+     ],
+     [
+      "micro",
+      "something to test"
+     ]
+    ],
+    "books": "Wooldridge; Angrist and Pischke",
+    "maps": []
+   },
+   {
+    "id": "behavioural",
+    "name": "Behavioural economics",
+    "world": "mind",
+    "parts": [
+     [
+      "risk and loss",
+      "prospect theory, framing"
+     ],
+     [
+      "now and later",
+      "self-control, saving"
+     ],
+     [
+      "fairness",
+      "trust, punishment"
+     ],
+     [
+      "nudges",
+      "defaults, field trials"
+     ]
+    ],
+    "needs": [
+     [
+      "micro",
+      "the rational choice it corrects"
+     ],
+     [
+      "cognition",
+      "heuristics and biases"
+     ]
+    ],
+    "books": "Cartwright; Dhami",
+    "maps": []
+   },
+   {
+    "id": "finance",
+    "name": "Finance",
+    "world": "mind",
+    "parts": [
+     [
+      "assets and risk",
+      "bonds, portfolios"
+     ],
+     [
+      "options",
+      "hedging, Black and Scholes"
+     ],
+     [
+      "banks",
+      "runs, crises, regulation"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "prices that walk at random"
+     ],
+     [
+      "micro",
+      "what sets a price"
+     ]
+    ],
+    "books": "Hull; Brealey, Myers and Allen",
+    "maps": []
+   },
+   {
+    "id": "publicecon",
+    "name": "Public economics",
+    "world": "mind",
+    "parts": [
+     [
+      "when markets fail",
+      "public goods, spillovers"
+     ],
+     [
+      "taxes and benefits",
+      "who pays, who gains"
+     ],
+     [
+      "work, health and school",
+      ""
+     ],
+     [
+      "the environment",
+      "carbon prices, commons"
+     ]
+    ],
+    "needs": [
+     [
+      "micro",
+      "what a market gets right"
+     ]
+    ],
+    "books": "Gruber",
+    "maps": []
+   },
+   {
+    "id": "trade",
+    "name": "Trade and development",
+    "world": "mind",
+    "parts": [
+     [
+      "trade",
+      "advantage, tariffs, who gains"
+     ],
+     [
+      "rich and poor",
+      "institutions, poverty traps"
+     ],
+     [
+      "testing what works",
+      "field trials"
+     ],
+     [
+      "money across borders",
+      "exchange rates, debt"
+     ]
+    ],
+    "needs": [
+     [
+      "macro",
+      "what makes a whole economy grow"
+     ]
+    ],
+    "books": "Krugman, Obstfeld and Melitz; Ray",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "society",
+  "name": "Society",
+  "subjects": [
+   {
+    "id": "politics",
+    "name": "Politics",
+    "world": "mind",
+    "parts": [
+     [
+      "the state",
+      "power, legitimacy"
+     ],
+     [
+      "choosing rulers",
+      "elections, parties"
+     ],
+     [
+      "comparing countries",
+      "democracies, autocracies"
+     ],
+     [
+      "policy",
+      "how a law gets made"
+     ]
+    ],
+    "needs": [],
+    "books": "Heywood; Caramani",
+    "maps": []
+   },
+   {
+    "id": "ir",
+    "name": "International relations",
+    "world": "mind",
+    "parts": [
+     [
+      "why wars start",
+      "fear, resources, miscalculation"
+     ],
+     [
+      "keeping the peace",
+      "deterrence, alliances"
+     ],
+     [
+      "world order",
+      "treaties, the United Nations"
+     ]
+    ],
+    "needs": [
+     [
+      "politics",
+      "what a state is"
+     ]
+    ],
+    "books": "Baylis, Smith and Owens",
+    "maps": []
+   },
+   {
+    "id": "publiclaw",
+    "name": "Public law",
+    "world": "mind",
+    "parts": [
+     [
+      "constitutions",
+      "courts, parliaments"
+     ],
+     [
+      "crime",
+      "intent, proof, punishment"
+     ],
+     [
+      "rights",
+      "speech, privacy"
+     ],
+     [
+      "between nations",
+      "treaties, war crimes"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "privatelaw",
+    "name": "Private law",
+    "world": "mind",
+    "parts": [
+     [
+      "contracts",
+      "promises, breach"
+     ],
+     [
+      "wrongs",
+      "negligence, harm"
+     ],
+     [
+      "property",
+      "ownership, land"
+     ],
+     [
+      "trusts and companies",
+      ""
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "sociology",
+    "name": "Sociology",
+    "world": "mind",
+    "parts": [
+     [
+      "class and power",
+      "inequality, mobility"
+     ],
+     [
+      "institutions",
+      "family, work, school"
+     ],
+     [
+      "networks",
+      "ties, trust, how ideas spread"
+     ],
+     [
+      "modern life",
+      "cities, media, risk"
+     ]
+    ],
+    "needs": [],
+    "books": "Giddens and Sutton",
+    "maps": []
+   },
+   {
+    "id": "anthropology",
+    "name": "Anthropology",
+    "world": "mind",
+    "parts": [
+     [
+      "fieldwork",
+      "living among others, writing it down"
+     ],
+     [
+      "kinship",
+      "families, marriage"
+     ],
+     [
+      "exchange",
+      "gifts, debt, markets"
+     ],
+     [
+      "ritual",
+      "myth, magic, taboo"
+     ]
+    ],
+    "needs": [],
+    "books": "Eriksen",
+    "maps": []
+   },
+   {
+    "id": "religion",
+    "name": "Religion",
+    "world": "mind",
+    "parts": [
+     [
+      "texts",
+      "scripture, commentary, translation"
+     ],
+     [
+      "practice",
+      "prayer, pilgrimage, law"
+     ],
+     [
+      "traditions",
+      "Hindu, Buddhist, Jewish, Christian, Muslim, and others"
+     ],
+     [
+      "religion and the state",
+      "tolerance, conflict"
+     ]
+    ],
+    "needs": [],
+    "books": "Smart",
+    "maps": []
+   },
+   {
+    "id": "cities",
+    "name": "Human geography",
+    "world": "mind",
+    "parts": [
+     [
+      "populations",
+      "births, deaths, migration"
+     ],
+     [
+      "cities",
+      "growth, housing, transport"
+     ],
+     [
+      "regions",
+      "borders, resources, trade routes"
+     ],
+     [
+      "maps",
+      "projections, satellites, data"
+     ]
+    ],
+    "needs": [],
+    "books": "Knox and Marston",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "name": "History",
+  "subjects": [
+   {
+    "id": "archaeology",
+    "name": "Archaeology",
+    "world": "mind",
+    "parts": [
+     [
+      "finding and digging",
+      "surveys, layers, context"
+     ],
+     [
+      "dating",
+      "radiocarbon, tree rings"
+     ],
+     [
+      "remains",
+      "bones, seeds, ancient DNA"
+     ],
+     [
+      "things",
+      "tools, pots, graves"
+     ]
+    ],
+    "needs": [],
+    "books": "Renfrew and Bahn",
+    "maps": []
+   },
+   {
+    "id": "prehistory",
+    "name": "Prehistory",
+    "world": "mind",
+    "parts": [
+     [
+      "out of Africa",
+      "how people spread"
+     ],
+     [
+      "ice-age life",
+      "hunting, cave art"
+     ],
+     [
+      "farming",
+      "wheat, rice, maize, herds"
+     ],
+     [
+      "the first cities",
+      "Uruk, the Indus, writing"
+     ]
+    ],
+    "needs": [
+     [
+      "archaeology",
+      "there is nothing written to read"
+     ]
+    ],
+    "books": "Scarre",
+    "maps": []
+   },
+   {
+    "id": "ancient",
+    "name": "The ancient world",
+    "world": "mind",
+    "parts": [
+     [
+      "Egypt and Mesopotamia",
+      "kings, temples, law codes"
+     ],
+     [
+      "Greece",
+      "city states, Athens, Alexander"
+     ],
+     [
+      "Rome",
+      "republic, empire, fall"
+     ],
+     [
+      "India and China",
+      "Ashoka, the Qin and the Han"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "medieval",
+    "name": "The medieval world",
+    "world": "mind",
+    "parts": [
+     [
+      "after Rome",
+      "Byzantium, the Franks"
+     ],
+     [
+      "Islam",
+      "the caliphates, Baghdad, al-Andalus"
+     ],
+     [
+      "the steppe and the Silk Roads",
+      "Turks, Mongols, trade"
+     ],
+     [
+      "Europe",
+      "lords, towns, plague"
+     ]
+    ],
+    "needs": [],
+    "books": "Wickham",
+    "maps": []
+   },
+   {
+    "id": "earlymodern",
+    "name": "The early modern world",
+    "world": "mind",
+    "parts": [
+     [
+      "oceans crossed",
+      "conquest, silver, slavery"
+     ],
+     [
+      "print and reform",
+      "Luther, wars of religion"
+     ],
+     [
+      "land empires",
+      "Ottomans, Mughals, Ming and Qing"
+     ],
+     [
+      "new certainties",
+      "science, the Enlightenment"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "modern",
+    "name": "The modern world",
+    "world": "mind",
+    "parts": [
+     [
+      "revolutions",
+      "America, France, Haiti"
+     ],
+     [
+      "industry",
+      "coal, railways, factories"
+     ],
+     [
+      "the world wars",
+      "1914, 1939, genocide"
+     ],
+     [
+      "after empire",
+      "independence, cold war"
+     ]
+    ],
+    "needs": [],
+    "books": "Bayly; Hobsbawm",
+    "maps": []
+   },
+   {
+    "id": "histsci",
+    "name": "History of science",
+    "world": "mind",
+    "parts": [
+     [
+      "before Newton",
+      "Babylon, Greece, Baghdad, China"
+     ],
+     [
+      "the scientific revolution",
+      "Copernicus, Galileo, Newton"
+     ],
+     [
+      "steam and species",
+      "energy, evolution, fields"
+     ],
+     [
+      "the last century",
+      "quanta, relativity, DNA"
+     ]
+    ],
+    "needs": [],
+    "books": "Lindberg; Kuhn; Bowler and Morus",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "philosophy",
+  "name": "Philosophy",
+  "subjects": [
+   {
+    "id": "metaphysics",
+    "name": "Knowledge and reality",
+    "world": "mind",
+    "parts": [
+     [
+      "knowing",
+      "scepticism, belief, evidence"
+     ],
+     [
+      "what there is",
+      "things, properties, possibility"
+     ],
+     [
+      "cause and time",
+      ""
+     ],
+     [
+      "the self",
+      "identity, free will"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "what makes an argument good"
+     ]
+    ],
+    "books": "Audi; Loux and Crisp",
+    "maps": []
+   },
+   {
+    "id": "philsci",
+    "name": "Philosophy of science",
+    "world": "mind",
+    "parts": [
+     [
+      "what science is",
+      "testing, proving wrong"
+     ],
+     [
+      "how theories change",
+      "paradigms, progress"
+     ],
+     [
+      "laws and causes",
+      "explanation"
+     ],
+     [
+      "what physics says is real",
+      "measurement, spacetime"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "how evidence bears on a theory"
+     ]
+    ],
+    "books": "Godfrey-Smith",
+    "maps": []
+   },
+   {
+    "id": "philmind",
+    "name": "Philosophy of mind",
+    "world": "mind",
+    "parts": [
+     [
+      "mind and body",
+      "dualism, physicalism, functionalism"
+     ],
+     [
+      "what it is like",
+      "experience, the hard problem"
+     ],
+     [
+      "thoughts about things",
+      "belief, meaning"
+     ],
+     [
+      "can a machine think",
+      "Turing, the Chinese room"
+     ]
+    ],
+    "needs": [
+     [
+      "metaphysics",
+      "what there is, and what causes what"
+     ]
+    ],
+    "books": "Kim; Chalmers",
+    "maps": []
+   },
+   {
+    "id": "ethics",
+    "name": "Ethics",
+    "world": "mind",
+    "parts": [
+     [
+      "right and wrong",
+      "results, duties, character"
+     ],
+     [
+      "where values come from",
+      "realism, relativism"
+     ],
+     [
+      "hard cases",
+      "life, death, animals, the future"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "arguments that have to be weighed"
+     ]
+    ],
+    "books": "Shafer-Landau; Singer",
+    "maps": []
+   },
+   {
+    "id": "polphil",
+    "name": "Political philosophy",
+    "world": "mind",
+    "parts": [
+     [
+      "authority",
+      "consent, the social contract"
+     ],
+     [
+      "justice",
+      "Rawls, Nozick, equality"
+     ],
+     [
+      "liberty",
+      "rights, toleration"
+     ]
+    ],
+    "needs": [
+     [
+      "ethics",
+      "what people owe one another"
+     ]
+    ],
+    "books": "Kymlicka; Rawls",
+    "maps": []
+   },
+   {
+    "id": "aesthetics",
+    "name": "Aesthetics",
+    "world": "mind",
+    "parts": [
+     [
+      "beauty",
+      "taste, the sublime, nature"
+     ],
+     [
+      "what art is",
+      "imitation, expression"
+     ],
+     [
+      "meaning",
+      "interpretation, fiction, feeling"
+     ]
+    ],
+    "needs": [],
+    "books": "Stecker",
+    "maps": []
+   },
+   {
+    "id": "thinkers",
+    "name": "History of philosophy",
+    "world": "mind",
+    "parts": [
+     [
+      "Greece",
+      "Plato, Aristotle, the Stoics"
+     ],
+     [
+      "India and China",
+      "Nagarjuna, Confucius, Zhuangzi"
+     ],
+     [
+      "Descartes to Kant",
+      "reason, experience"
+     ],
+     [
+      "since Kant",
+      "Nietzsche, Wittgenstein"
+     ]
+    ],
+    "needs": [],
+    "books": "Kenny",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "arts",
+  "name": "The arts",
+  "subjects": [
+   {
+    "id": "poetry",
+    "name": "Poetry",
+    "world": "mind",
+    "parts": [
+     [
+      "sound",
+      "metre, rhyme, free verse"
+     ],
+     [
+      "epic",
+      "Gilgamesh, Homer, the Ramayana"
+     ],
+     [
+      "lyric",
+      "Sappho, Du Fu, the sonnet"
+     ],
+     [
+      "modern verse",
+      "Dickinson, Rilke, Walcott"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "drama",
+    "name": "Drama",
+    "world": "mind",
+    "parts": [
+     [
+      "tragedy",
+      "Sophocles, Aristotle on plot"
+     ],
+     [
+      "Shakespeare",
+      "histories, comedies, tragedies"
+     ],
+     [
+      "the modern stage",
+      "Ibsen, Chekhov, Beckett"
+     ],
+     [
+      "other stages",
+      "Noh, kathakali, opera"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "novel",
+    "name": "The novel",
+    "world": "mind",
+    "parts": [
+     [
+      "beginnings",
+      "Genji, Don Quixote"
+     ],
+     [
+      "realism",
+      "Austen, George Eliot, Tolstoy"
+     ],
+     [
+      "modernism",
+      "Proust, Joyce, Woolf"
+     ],
+     [
+      "the wider world",
+      "Achebe, Rushdie, Morrison"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "harmony",
+    "name": "Harmony and counterpoint",
+    "world": "mind",
+    "parts": [
+     [
+      "harmony",
+      "scales, chords, cadences"
+     ],
+     [
+      "counterpoint",
+      "canon, fugue"
+     ],
+     [
+      "form",
+      "song, sonata, variation"
+     ],
+     [
+      "orchestration",
+      "colour, balance"
+     ]
+    ],
+    "needs": [],
+    "books": "Aldwell and Schachter",
+    "maps": []
+   },
+   {
+    "id": "musichistory",
+    "name": "History of music",
+    "world": "mind",
+    "parts": [
+     [
+      "chant to Bach",
+      "polyphony, opera"
+     ],
+     [
+      "Haydn to Mahler",
+      "symphony, song"
+     ],
+     [
+      "the twentieth century",
+      "Stravinsky, jazz, tape"
+     ],
+     [
+      "music of the world",
+      "raga, gamelan, drumming"
+     ]
+    ],
+    "needs": [
+     [
+      "harmony",
+      "the rules each age rewrote"
+     ]
+    ],
+    "books": "Burkholder, Grout and Palisca; Taruskin",
+    "maps": []
+   },
+   {
+    "id": "painting",
+    "name": "Painting and sculpture",
+    "world": "mind",
+    "parts": [
+     [
+      "the ancient world",
+      "Egypt, Greece"
+     ],
+     [
+      "China and Japan",
+      "ink, landscape, prints"
+     ],
+     [
+      "the Renaissance",
+      "perspective, oil"
+     ],
+     [
+      "the moderns",
+      "Cézanne, Picasso, abstraction"
+     ]
+    ],
+    "needs": [],
+    "books": "Gombrich",
+    "maps": []
+   },
+   {
+    "id": "buildings",
+    "name": "Architecture",
+    "world": "mind",
+    "parts": [
+     [
+      "standing up",
+      "arches, domes, frames"
+     ],
+     [
+      "temples and cathedrals",
+      ""
+     ],
+     [
+      "the modern city",
+      "steel, glass, concrete"
+     ]
+    ],
+    "needs": [],
+    "books": "Kostof",
+    "maps": []
+   },
+   {
+    "id": "film",
+    "name": "Photography and film",
+    "world": "mind",
+    "parts": [
+     [
+      "the photograph",
+      "light, framing"
+     ],
+     [
+      "editing",
+      "the cut, montage, sound"
+     ],
+     [
+      "story",
+      "script, acting, genre"
+     ],
+     [
+      "cinema of the world",
+      "Kurosawa, Ray, Kiarostami"
+     ]
+    ],
+    "needs": [],
+    "books": "Bordwell and Thompson",
+    "maps": []
+   }
+  ]
+ }
+]

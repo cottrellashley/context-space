@@ -1,0 +1,13 @@
+{
+  "name": "@hkp/look",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The two surfaces and the type: colours as tokens, and Latin Modern cut for the screen.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./tokens.json": "./tokens.json",
+    "./faces.css": "./faces.css",
+    "./fonts/*": "./fonts/*"
+  }
+}

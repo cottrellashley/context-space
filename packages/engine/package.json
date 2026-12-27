@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/engine",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "One clock, one camera and one format for everything drawn. Knows nothing about any asset or any page.",
+  "exports": { ".": "./src/index.ts", "./testing": "./src/testing/index.ts" }
+}

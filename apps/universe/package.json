@@ -1,0 +1,24 @@
+{
+  "name": "@hkp/universe",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A second model to react to: turn, zoom and move through time anywhere, from the galaxy to a nation.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@hkp/border": "*",
+    "@hkp/chosen": "*",
+    "@hkp/core": "*",
+    "@hkp/depths": "*",
+    "@hkp/finder": "*",
+    "@hkp/grow": "*",
+    "@hkp/minimap": "*",
+    "@hkp/pages": "*",
+    "@hkp/portals": "*",
+    "@hkp/records": "*",
+    "earcut": "3.3.0"
+  }
+}

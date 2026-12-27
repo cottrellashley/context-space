@@ -1,0 +1,65 @@
+[
+ {
+  "family": "TS Roman",
+  "weight": 400,
+  "style": "normal",
+  "file": "TSRoman-Regular.woff2",
+  "size": 41704
+ },
+ {
+  "family": "TS Roman",
+  "weight": 400,
+  "style": "italic",
+  "file": "TSRoman-Italic.woff2",
+  "size": 44164
+ },
+ {
+  "family": "TS Roman",
+  "weight": 700,
+  "style": "normal",
+  "file": "TSRoman-Bold.woff2",
+  "size": 41020
+ },
+ {
+  "family": "TS Small",
+  "weight": 400,
+  "style": "normal",
+  "file": "TSSmall-Regular.woff2",
+  "size": 41392
+ },
+ {
+  "family": "TS Small",
+  "weight": 400,
+  "style": "italic",
+  "file": "TSSmall-Italic.woff2",
+  "size": 43876
+ },
+ {
+  "family": "TS Small",
+  "weight": 700,
+  "style": "normal",
+  "file": "TSSmall-Bold.woff2",
+  "size": 41160
+ },
+ {
+  "family": "TS Display",
+  "weight": 400,
+  "style": "normal",
+  "file": "TSDisplay-Regular.woff2",
+  "size": 36380
+ },
+ {
+  "family": "TS Caps",
+  "weight": 400,
+  "style": "normal",
+  "file": "TSCaps-Regular.woff2",
+  "size": 17428
+ },
+ {
+  "family": "TS Mono",
+  "weight": 400,
+  "style": "normal",
+  "file": "TSMono-Regular.woff2",
+  "size": 9012
+ }
+]

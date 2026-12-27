@@ -1,0 +1,9 @@
+{
+  "name": "@hkp/minimap",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The small map of everything, beside the universe and on every page. It asks, and the universe or the page goes.",
+  "exports": { ".": "./src/index.ts", "./surface": "./src/surface.ts", "./style.css": "./src/style.css" },
+  "dependencies": { "@hkp/assets": "*", "@hkp/engine": "*", "@hkp/look": "*", "@hkp/solid": "*" }
+}

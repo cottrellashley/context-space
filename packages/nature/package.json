@@ -1,0 +1,28 @@
+{
+  "name": "@hkp/nature",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What would be at a place at a date, and what things are made of all the way down, as data for a generator.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./settings.json": "./src/data/settings.json",
+    "./kinds.json": "./src/data/kinds.json",
+    "./steps.json": "./src/data/steps.json",
+    "./livings.json": "./src/data/livings.json",
+    "./ages.json": "./src/data/ages.json",
+    "./coasts.json": "./src/data/coasts.json",
+    "./coasts/*": "./src/data/coasts/*",
+    "./heights.json": "./src/data/heights.json",
+    "./heights.png": "./src/data/heights.png",
+    "./lakes.json": "./src/data/lakes.json",
+    "./lines.json": "./src/data/lines.json",
+    "./rivers.json": "./src/data/rivers.json",
+    "./totals.json": "./src/data/totals.json",
+    "./towns.json": "./src/data/towns.json",
+    "./ways.json": "./src/data/ways.json",
+    "./zones.json": "./src/data/zones.json",
+    "./philadelphia-heights.json": "./src/data/philadelphia-heights.json",
+    "./sources.json": "./src/data/sources.json"
+  }
+}

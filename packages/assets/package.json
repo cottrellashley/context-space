@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/assets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The library: every asset, in a folder of its own.",
+  "exports": { ".": "./src/index.ts", "./solid": "./src/solid/index.ts", "./plates": "./src/earth/data/plates.json" }
+}

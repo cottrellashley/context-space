@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/knowledge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "What there is to learn, and what leans on what, as data.",
+  "exports": { ".": "./src/index.ts" }
+}

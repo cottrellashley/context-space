@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/view",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Small views to set in a page: one thing of the engine, with its own clock and its own numbers.",
+  "exports": { ".": "./src/index.ts", "./forms": "./src/forms/index.ts", "./style.css": "./src/style.css" }
+}

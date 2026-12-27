@@ -1,0 +1,5443 @@
+{
+ "about": "The first five things that a reader can choose: the Solar System, the Earth, the Sun, a massive star and the black hole that one can leave.",
+ "sources": {
+  "klessen-2023": {"cite": "Klessen R.S. & Glover S.C.O., 2023, The first stars: formation, properties, and impact, Annual Review of Astronomy and Astrophysics", "url": "https://ar5iv.labs.arxiv.org/html/2303.12500", "licence": null, "read": "full"},
+  "alibert-2018": {
+   "cite": "Alibert Y. et al., 2018, The formation of Jupiter by hybrid pebble-planetesimal accretion, Nature Astronomy 2, 873",
+   "url": "https://arxiv.org/pdf/1809.05383",
+   "licence": null,
+   "read": "full"
+  },
+  "avdellidou-2024": {
+   "cite": "Avdellidou C. et al., 2024, Dating the Solar System's giant planet orbital instability using enstatite meteorites, Science",
+   "url": "https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/science.adg8092.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "bahcall-2001": {
+   "cite": "Bahcall J.N., Pinsonneault M.H. & Basu S., 2001, Solar models: current epoch and time dependences, neutrinos, and helioseismological properties, Astrophysical Journal",
+   "url": "https://ar5iv.labs.arxiv.org/html/astro-ph/0010346",
+   "licence": null,
+   "read": "full"
+  },
+  "baraffe-1998": {
+   "cite": "Baraffe I. et al., 1998, Evolutionary models for solar metallicity low-mass stars, Astronomy & Astrophysics (Tables I and III, 1 solar mass)",
+   "url": "https://arxiv.org/pdf/astro-ph/9805009",
+   "licence": null,
+   "read": "full"
+  },
+  "batchelor-2019": {
+   "cite": "Batchelor C.L. et al., 2019, The configuration of Northern Hemisphere ice sheets through the Quaternary, Nature Communications",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6697730",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "catling-2020": {
+   "cite": "Catling D.C. & Zahnle K.J., 2020, The Archean atmosphere, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7043912",
+   "licence": null,
+   "read": "full"
+  },
+  "desch-2024": {
+   "cite": "Desch S. et al., 2024, The Sun's birth environment: context for meteoritics, Space Science Reviews",
+   "url": "https://link.springer.com/article/10.1007/s11214-024-01113-x",
+   "licence": null,
+   "read": "full"
+  },
+  "dhuime-2018": {
+   "cite": "Dhuime B., Hawkesworth C.J., Delavault H. & Cawood P.A., 2018, Rates of generation and destruction of the continental crust: implications for continental growth, Philosophical Transactions of the Royal Society A 376, 20170403",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6189557",
+   "licence": null,
+   "read": "full"
+  },
+  "dolan-2016": {
+   "cite": "Dolan M.M. et al., 2016, Evolutionary tracks for Betelgeuse, Astrophysical Journal 819, 7",
+   "url": "https://arxiv.org/pdf/1406.3143",
+   "licence": null,
+   "read": "full"
+  },
+  "gumsley-2017": {
+   "cite": "Gumsley A.P. et al., 2017, Timing and tempo of the Great Oxidation Event, PNAS",
+   "url": "https://portal.research.lu.se/en/publications/timing-and-tempo-of-the-great-oxidation-event/",
+   "licence": null,
+   "read": "abstract"
+  },
+  "hoffman-2017": {
+   "cite": "Hoffman P.F. et al., 2017, Snowball Earth climate dynamics and Cryogenian geology-geobiology, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351",
+   "licence": null,
+   "read": "full"
+  },
+  "huang-2018": {
+   "cite": "Huang J. et al., 2018, The Disk Substructures at High Angular Resolution Project (DSHARP): II. Characteristics of annular substructures",
+   "url": "https://ar5iv.labs.arxiv.org/html/1812.04041",
+   "licence": null,
+   "read": "full"
+  },
+  "hubble-crab": {
+   "cite": "NASA, The Crab Nebula (Hubble)",
+   "url": "https://science.nasa.gov/missions/hubble/the-crab-nebula/",
+   "licence": "NASA text, free to use",
+   "read": "full"
+  },
+  "hurley-2000": {
+   "cite": "Hurley J.R., Pols O.R. & Tout C.A., 2000, Comprehensive analytic formulae for stellar evolution as a function of mass and metallicity, MNRAS 315, 543, run with COSMIC 4.3.6 (Breivik K. et al., 2020)",
+   "url": "https://github.com/COSMIC-PopSynth/COSMIC",
+   "licence": "MIT (the program)",
+   "read": "dataset"
+  },
+  "joyce-2020": {
+   "cite": "Joyce M. et al., 2020, Standing on the shoulders of giants: new mass and distance estimates for Betelgeuse, Astrophysical Journal 902, 63",
+   "url": "https://arxiv.org/abs/2006.09837v5",
+   "licence": null,
+   "read": "abstract"
+  },
+  "judd-2024": {
+   "cite": "Judd E.J. et al., 2024, A 485-million-year history of Earth's surface temperature, Science (PhanDA_GMSTandCO2_percentiles.csv)",
+   "url": "https://github.com/EJJudd/PhanDA",
+   "licence": "No licence stated in the repository",
+   "read": "dataset"
+  },
+  "kegerreis-2022": {
+   "cite": "Kegerreis J.A. et al., 2022, Immediate origin of the Moon as a post-impact satellite, Astrophysical Journal Letters 937, L40 (arXiv:2210.01814)",
+   "url": "https://arxiv.org/pdf/2210.01814",
+   "licence": null,
+   "read": "full"
+  },
+  "krissansen-totton-2018": {
+   "cite": "Krissansen-Totton J., Arney G. & Catling D.C., 2018, Constraining the climate and ocean pH of the early Earth with a geological carbon cycle model, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910859",
+   "licence": null,
+   "read": "full"
+  },
+  "kruijer-2017": {
+   "cite": "Kruijer T.S. et al., 2017, Age of Jupiter inferred from the distinct genetics and formation times of meteorites, PNAS 114, 6712",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263",
+   "licence": null,
+   "read": "full"
+  },
+  "lambeck-2014": {
+   "cite": "Lambeck K. et al., 2014, Sea level and global ice volumes from the Last Glacial Maximum to the Holocene, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4217469",
+   "licence": null,
+   "read": "full"
+  },
+  "lammer-2021": {
+   "cite": "Lammer H. et al., 2021, Formation of Venus, Earth and Mars: constrained by isotopes, Space Science Reviews (arXiv:2102.06173)",
+   "url": "https://arxiv.org/pdf/2102.06173",
+   "licence": null,
+   "read": "full"
+  },
+  "lunine-2009": {
+   "cite": "Lunine J.I. et al., 2009, Dynamical models of terrestrial planet formation, arXiv:0906.4369",
+   "url": "https://ar5iv.labs.arxiv.org/html/0906.4369",
+   "licence": null,
+   "read": "full"
+  },
+  "miller-jones-2021": {
+   "cite": "Miller-Jones J.C.A. et al., 2021, Cygnus X-1 contains a 21-solar mass black hole: implications for massive star winds, Science 371, 1046",
+   "url": "https://arxiv.org/pdf/2102.09091",
+   "licence": null,
+   "read": "full"
+  },
+  "mirabel-2003": {
+   "cite": "Mirabel I.F. & Rodrigues I., 2003, Formation of a black hole in the dark, Science 300, 1119",
+   "url": "https://arxiv.org/pdf/astro-ph/0305205",
+   "licence": null,
+   "read": "full"
+  },
+  "mojzsis-2019": {
+   "cite": "Mojzsis S.J. et al., 2019, Onset of giant planet migration before 4480 million years ago, Astrophysical Journal 881, 44",
+   "url": "https://arxiv.org/pdf/1903.08825",
+   "licence": null,
+   "read": "full"
+  },
+  "morbidelli-2018": {
+   "cite": "Morbidelli A. et al., 2018, The timeline of the lunar bombardment: revisited, Icarus 305, 262-276 (arXiv:1801.03756)",
+   "url": "https://arxiv.org/pdf/1801.03756",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-planets": {
+   "cite": "NASA Space Science Data Coordinated Archive, Planetary fact sheet (metric)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "licence": null,
+   "read": "dataset"
+  },
+  "neijssel-2021": {
+   "cite": "Neijssel C.J. et al., 2021, Wind mass-loss rates of stripped stars inferred from Cygnus X-1, Astrophysical Journal 908, 118",
+   "url": "https://arxiv.org/pdf/2102.09092",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2018": {
+   "cite": "Nesvorny D., 2018, Dynamical evolution of the early Solar System, Annual Review of Astronomy and Astrophysics 56, 137",
+   "url": "https://ar5iv.labs.arxiv.org/html/1807.06647",
+   "licence": null,
+   "read": "full"
+  },
+  "nimmo-2024": {
+   "cite": "Nimmo F. et al., 2024, Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-history-1": {
+   "cite": "OpenStax, World History Volume 1, section 2.3, The Neolithic Revolution",
+   "url": "https://openstax.org/books/world-history-volume-1/pages/2-3-the-neolithic-revolution",
+   "licence": null,
+   "read": "full"
+  },
+  "ozaki-2021": {
+   "cite": "Ozaki K. & Reinhard C.T., 2021, The future lifespan of Earth's oxygenated atmosphere, Nature Geoscience 14, 138",
+   "url": "https://arxiv.org/pdf/2103.02694",
+   "licence": null,
+   "read": "full"
+  },
+  "pearce-2018": {
+   "cite": "Pearce B.K.D. et al., 2018, Constraining the time interval for the origin of life on Earth, Astrobiology (arXiv:1808.09460)",
+   "url": "https://arxiv.org/pdf/1808.09460",
+   "licence": null,
+   "read": "full"
+  },
+  "schonbachler-2025": {
+   "cite": "Schonbachler M. et al., 2025, Initial conditions of planet formation: time constraints from small bodies and the lifetime of reservoirs in the solar protoplanetary disk, Space Science Reviews",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12534327/",
+   "licence": null,
+   "read": "full"
+  },
+  "schroder-2008": {
+   "cite": "Schroder K.-P. & Smith R.C., 2008, Distant future of the Sun and Earth revisited, MNRAS 386, 155",
+   "url": "https://ar5iv.arxiv.org/html/0801.4031",
+   "licence": null,
+   "read": "full"
+  },
+  "scotese-2021": {
+   "cite": "Scotese C.R. et al., 2021 global average temperature curve, read as the file Scotese_GAT_2021.mat inside the SCION repository; the paper itself was not opened",
+   "url": "https://github.com/bjwmills/SCION/tree/main/data",
+   "licence": "Apache-2.0 (repository)",
+   "read": "dataset"
+  },
+  "segura-2026": {
+   "cite": "Segura A. et al., 2026, Setting the stage: the early history of the Solar System, arXiv:2607.27543",
+   "url": "https://arxiv.org/pdf/2607.27543",
+   "licence": null,
+   "read": "full"
+  },
+  "sprain-2019": {
+   "cite": "Sprain C.J. et al., 2019, The eruptive tempo of Deccan volcanism in relation to the Cretaceous-Paleogene boundary, Science",
+   "url": "https://par.nsf.gov/servlets/purl/10111636",
+   "licence": null,
+   "read": "full"
+  },
+  "stein-2020": {
+   "cite": "Stein W.E. et al., 2020, Mid-Devonian Archaeopteris roots signal revolutionary change in earliest fossil forests, Current Biology",
+   "url": "https://eprints.whiterose.ac.uk/id/eprint/157363",
+   "licence": null,
+   "read": "abstract"
+  },
+  "tierney-2020": {
+   "cite": "Tierney J.E. et al., 2020, Glacial cooling and climate sensitivity revisited, Nature 584",
+   "url": "https://doi.org/10.1038/s41586-020-2617-x",
+   "licence": null,
+   "read": "abstract"
+  },
+  "ucsb-2020": {
+   "cite": "University of California, Santa Barbara, 2020, A massive star's dying breaths",
+   "url": "https://news.ucsb.edu/2020/019809/massive-stars-dying-breaths",
+   "licence": null,
+   "read": "full"
+  },
+  "weiss-2021": {
+   "cite": "Weiss B.P., Bai X.-N. & Fu R.R., 2021, History of the solar nebula from meteorite paleomagnetism, Science Advances 7",
+   "url": "https://arxiv.org/abs/2103.02011v1",
+   "licence": null,
+   "read": "abstract"
+  },
+  "wikipedia-craton": {
+   "cite": "Wikipedia, Craton",
+   "url": "https://en.wikipedia.org/wiki/Craton",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-pangaea": {
+   "cite": "Wikipedia, Pangaea",
+   "url": "https://en.wikipedia.org/wiki/Pangaea",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "williams-2011": {
+   "cite": "Williams J.P. & Cieza L.A., 2011, Protoplanetary disks and their evolution, Annual Review of Astronomy and Astrophysics 49, 67",
+   "url": "https://arxiv.org/pdf/1103.0556",
+   "licence": null,
+   "read": "full"
+  },
+  "wuchterl-2001": {
+   "cite": "Wuchterl G. & Klessen R.S., 2001, The first million years of the Sun: a calculation of formation and early evolution of a solar-mass star, Astrophysical Journal Letters",
+   "url": "https://arxiv.org/pdf/astro-ph/0109051",
+   "licence": null,
+   "read": "full"
+  },
+  "zahnle-2007": {
+   "cite": "Zahnle K. et al., 2007, Emergence of a habitable planet, Space Science Reviews",
+   "url": "https://sseh.uchicago.edu/doc/Zahnle2007.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "zink-2020": {
+   "cite": "Zink J.K., Batygin K. & Adams F.C., 2020, The great inequality and the dynamical disintegration of the outer Solar System, Astronomical Journal 160, 232",
+   "url": "https://export.arxiv.org/abs/2009.07296",
+   "licence": null,
+   "read": "abstract"
+  }
+ },
+ "things": [
+  {
+   "id": "solar-system",
+   "name": "The Solar System",
+   "type": "system",
+   "kind": "a star and its planets",
+   "real": null,
+   "say": "One star and everything that goes round it.",
+   "within": "galaxy",
+   "began": 4590000000,
+   "between": [
+    4600000000,
+    4567900000
+   ],
+   "ends": -100000000000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4590000000,
+       "value": 2e+17,
+       "sure": "guess",
+       "source": null,
+       "note": "About twenty light years, a small star-making cloud. The size of the Sun's own cloud is not known."
+      },
+      {
+       "at": 4567900000,
+       "value": 6000000000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A fifth of a parsec, usual for a knot that makes one star."
+      },
+      {
+       "at": 4567300000,
+       "value": 29920000000000.0,
+       "sure": "modelled",
+       "source": [
+        "williams-2011"
+       ],
+       "low": 4189000000000.0,
+       "high": 68820000000000.0,
+       "note": "Discs round other young stars."
+      },
+      {
+       "at": 4564300000,
+       "value": 10050000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4563800000,
+       "value": 8377000000000.0,
+       "sure": "modelled",
+       "source": [
+        "nesvorny-2018"
+       ],
+       "note": "The planets are packed inside 20 times the distance of the Earth, with icy bodies beyond."
+      },
+      {
+       "at": 4562300000,
+       "value": 8352000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4507300000,
+       "value": 7480000000000.0,
+       "sure": "modelled",
+       "source": [
+        "nesvorny-2018"
+       ]
+      },
+      {
+       "at": 4400000000,
+       "value": 8976000000000.0,
+       "sure": "modelled",
+       "source": [
+        "nesvorny-2018"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 9006000000000.0,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ],
+       "note": "To the path of Neptune on both sides."
+      },
+      {
+       "at": -7590000000,
+       "value": 13480000000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008",
+        "zink-2020"
+       ],
+       "note": "Orbits widen as the Sun gets lighter."
+      },
+      {
+       "at": -7730000000,
+       "value": 16550000000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008",
+        "zink-2020"
+       ],
+       "note": "Orbits widen as the Sun gets lighter."
+      },
+      {
+       "at": -40000000000,
+       "value": 16550000000000.0,
+       "sure": "modelled",
+       "source": [
+        "zink-2020"
+       ],
+       "note": "One planet is left. Its distance is not known."
+      },
+      {
+       "at": -100000000000,
+       "value": 16550000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Kept as it was."
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "cloud",
+     "name": "A cold cloud",
+     "at": 4590000000,
+     "looks": "gas-cloud",
+     "say": "A cold cloud of gas and dust gathers.",
+     "look": "A dark, slow cloud with a few bright young stars in it. Knots thicken inside.",
+     "read": "Everything here was once spread through a cloud many light years wide. Older stars had already seeded it with carbon, oxygen and iron. The start date is our own round figure, because only the end of this stage can be dated.",
+     "watch": 4,
+     "source": [
+      "desch-2024"
+     ],
+     "sure": "guess",
+     "dispute": "How long the cloud lasted before the Sun is not measured."
+    },
+    {
+     "id": "collapse",
+     "name": "The fall inward",
+     "at": 4567900000,
+     "looks": "gas-cloud",
+     "say": "One knot of the cloud falls in on itself.",
+     "look": "A knot shrinks, spins faster and flattens. A dull red light starts in the middle.",
+     "read": "The knot was heavy enough for its own pull to win. As it fell in it spun faster, as a skater does with arms drawn in. In well under a million years there was a young star with a disc around it.",
+     "watch": 5,
+     "source": [
+      "segura-2026"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "disc",
+     "name": "The disc",
+     "at": 4567300000,
+     "looks": "disc",
+     "say": "A wide disc of gas and dust circles the young Sun.",
+     "look": "A flat, glowing disc, bright in the middle and dark at the edge. Rings and gaps open in it.",
+     "read": "The oldest solid grains we can hold date from this moment, so all other ages are counted from it. They are found inside meteorites. We see discs like this around other young stars, many with rings.",
+     "watch": 6,
+     "source": [
+      "huang-2018",
+      "schonbachler-2025"
+     ],
+     "sure": "measured",
+     "dispute": "The usual age is 4,567.3 million years. Another reading gives 4,568.4."
+    },
+    {
+     "id": "giants",
+     "name": "The giants fill up",
+     "at": 4564300000,
+     "looks": "disc",
+     "say": "Jupiter, then Saturn, pull in most of their gas.",
+     "look": "Two bright knots sweep dark lanes through the disc and swell quickly.",
+     "read": "A planet that gets heavy enough pulls in gas faster and faster. Jupiter had to finish before the gas was gone, so it is older than the Earth. The gas had almost cleared after about four million years.",
+     "watch": 5,
+     "source": [
+      "alibert-2018",
+      "kruijer-2017"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "gas-gone",
+     "name": "The air clears",
+     "at": 4563800000,
+     "looks": "disc",
+     "say": "The last of the gas blows away.",
+     "look": "The disc thins until the planets stand clear, with a belt of icy bodies beyond.",
+     "read": "Magnetic traces in meteorites fade at about this time, which shows that the gas had gone. The giant planets could grow no more. The rocky ones had a long way to go.",
+     "watch": 3,
+     "source": [
+      "weiss-2021"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "impacts",
+     "name": "Worlds collide",
+     "at": 4562300000,
+     "looks": "rock",
+     "say": "Small worlds near the Sun crash together until few are left.",
+     "look": "Dozens of small dark worlds cross paths. Flashes mark the hits, and each leaves one glowing world where two were.",
+     "read": "About a hundred bodies between the size of the Moon and Mars circled near the Sun. Over tens of millions of years they merged into four planets. One late hit on the Earth made the Moon.",
+     "watch": 7,
+     "source": [
+      "lunine-2009",
+      "nimmo-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "The collision that made the Moon is dated from 40 to 150 million years after the first solids."
+    },
+    {
+     "id": "jump",
+     "name": "The giants jump",
+     "at": 4507300000,
+     "looks": "gas-bands",
+     "say": "The giant planets pull each other onto new paths.",
+     "look": "The four outer paths wobble, stretch and jump outward. Icy bodies scatter in all directions.",
+     "read": "The giant planets formed closer together than they are now. Their pull on one another made the paths unstable. Neptune moved out and threw icy bodies everywhere, and the Kuiper belt is what is left.",
+     "watch": 6,
+     "source": [
+      "nesvorny-2018",
+      "avdellidou-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "It was once dated to about 3,900 million years ago. Most now put it in the first 100 million years."
+    },
+    {
+     "id": "settled",
+     "name": "The long calm",
+     "at": 4400000000,
+     "looks": "gas-bands",
+     "say": "The planets keep the paths that they still have.",
+     "look": "Eight planets go round at their own pace. Comets come and go.",
+     "read": "Since then the paths have hardly changed. Fewer and fewer rocks have been left to fall. That calm is one reason why life on the Earth has had so long.",
+     "watch": 4,
+     "source": [
+      "mojzsis-2019"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "red-sun",
+     "name": "The Sun swells",
+     "at": -7590000000,
+     "looks": "giant-star",
+     "say": "The Sun swallows the nearest planets.",
+     "look": "A vast orange Sun fills the middle. Mercury and Venus go into it, and the Earth very likely follows.",
+     "read": "The Sun runs out of fuel in its middle and swells until it is over two hundred times as wide. It also loses a third of its mass, so the outer planets drift away from it. One study finds that the Earth cannot quite escape.",
+     "watch": 7,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": "Whether the Earth is lost depends on how much mass the Sun loses first."
+    },
+    {
+     "id": "white-sun",
+     "name": "A small white Sun",
+     "at": -7730000000,
+     "looks": "white-dwarf",
+     "say": "The outer planets circle the small, hot rest of the Sun.",
+     "look": "A bright white point in the middle, and four cold giants on much wider paths.",
+     "read": "The Sun has thrown off almost half of itself. What is left holds the planets more weakly, and their paths are nearly twice as wide. They will circle it in the dark for billions of years.",
+     "watch": 5,
+     "source": [
+      "schroder-2008",
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "scattered",
+     "name": "The planets leave",
+     "at": -40000000000,
+     "looks": "white-dwarf",
+     "say": "Passing stars shake the planets loose, one by one.",
+     "look": "One after another, the giant planets are flung away until one is left.",
+     "read": "Every so often another star passes near. Each pass changes the wide paths a little. In computer runs the planets lose their balance after about 30 billion years, and all but one are gone 10 billion years later. The last goes by about 100 billion.",
+     "watch": 5,
+     "source": [
+      "zink-2020"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "earth",
+   "name": "The Earth",
+   "type": "planet",
+   "kind": "a rocky planet with seas and life",
+   "real": "The Earth",
+   "say": "Our own world, and the only one known to hold life.",
+   "within": "solar-system",
+   "began": 4567000000,
+   "between": [
+    4567300000,
+    4540000000
+   ],
+   "ends": -7589500000,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567000000,
+     "show": "solar-system",
+     "across": 60000000000000.0,
+     "say": "The disc that will make the Earth is turning round the young Sun."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 3670000.0,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass."
+      },
+      {
+       "at": 4563000000,
+       "value": 10840000.0,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass."
+      },
+      {
+       "at": 4537000000,
+       "value": 12000000.0,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ],
+       "note": "From its mass."
+      },
+      {
+       "at": 4501000000,
+       "value": 12340000.0,
+       "sure": "modelled",
+       "source": [
+        "kegerreis-2022"
+       ],
+       "note": "From its mass."
+      },
+      {
+       "at": 4500001000,
+       "value": 12340000.0,
+       "sure": "modelled",
+       "source": [
+        "kegerreis-2022"
+       ],
+       "note": "From its mass, just before the collision."
+      },
+      {
+       "at": 4500000000,
+       "value": 12720000.0,
+       "sure": "modelled",
+       "source": [
+        "morbidelli-2018"
+       ],
+       "note": "From its mass."
+      },
+      {
+       "at": 4499999000,
+       "value": 12720000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4498000000,
+       "value": 12720000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4000000000,
+       "value": 12740000.0,
+       "sure": "modelled",
+       "source": [
+        "morbidelli-2018"
+       ],
+       "note": "From its mass."
+      },
+      {
+       "at": 3000000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 2460000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 717500000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 634000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 393000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 335000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 66052000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 2700000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 12000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 0,
+       "value": 12740000.0,
+       "sure": "measured",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": -1080000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -2000000000,
+       "value": 12740000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7589500000,
+       "value": 12740000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567000000.0,
+       "value": 1273.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4501000000.0,
+       "value": 1273.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4500000000.0,
+       "value": 8000.0,
+       "sure": "modelled",
+       "source": [
+        "zahnle-2007"
+       ]
+      },
+      {
+       "at": 4499999000.0,
+       "value": 2500.0,
+       "sure": "modelled",
+       "source": [
+        "zahnle-2007"
+       ]
+      },
+      {
+       "at": 4498000000.0,
+       "value": 1800.0,
+       "sure": "modelled",
+       "source": [
+        "zahnle-2007"
+       ]
+      },
+      {
+       "at": 4497900000.0,
+       "value": 500.1,
+       "sure": "modelled",
+       "source": [
+        "zahnle-2007"
+       ]
+      },
+      {
+       "at": 4400000000.0,
+       "value": 323.1,
+       "sure": "guess",
+       "source": [
+        "zahnle-2007"
+       ]
+      },
+      {
+       "at": 4000000000.0,
+       "value": 293.1,
+       "sure": "guess",
+       "source": [
+        "krissansen-totton-2018"
+       ]
+      },
+      {
+       "at": 3000000000.0,
+       "value": 293.1,
+       "sure": "guess",
+       "source": [
+        "krissansen-totton-2018"
+       ]
+      },
+      {
+       "at": 2470000000.0,
+       "value": 291.1,
+       "sure": "guess",
+       "source": [
+        "catling-2020"
+       ]
+      },
+      {
+       "at": 2450000000.0,
+       "value": 233.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 2426000000.0,
+       "value": 233.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 2420000000.0,
+       "value": 298.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 720000000.0,
+       "value": 288.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 717000000.0,
+       "value": 233.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 660000000.0,
+       "value": 243.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 658000000.0,
+       "value": 308.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 652000000.0,
+       "value": 291.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 640000000.0,
+       "value": 233.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 636000000.0,
+       "value": 243.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 634000000.0,
+       "value": 308.1,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 540000000.0,
+       "value": 295.2,
+       "sure": "modelled",
+       "source": [
+        "scotese-2021"
+       ]
+      },
+      {
+       "at": 481965000.0,
+       "value": 305.2,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 444140000.0,
+       "value": 293.9,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 423870000.0,
+       "value": 307.1,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 326870000.0,
+       "value": 285.1,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 271790000.0,
+       "value": 286.6,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 250890000.0,
+       "value": 301.6,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 203550000.0,
+       "value": 295.4,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 123950000.0,
+       "value": 303.6,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 91645000.0,
+       "value": 308.8,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 69085000.0,
+       "value": 297.6,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 55850000.0,
+       "value": 306.8,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 30595000.0,
+       "value": 296.5,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 14905000.0,
+       "value": 296.9,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 3090000.0,
+       "value": 288.8,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 451500.0,
+       "value": 284.9,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": 21000.0,
+       "value": 281.0,
+       "sure": "modelled",
+       "source": [
+        "tierney-2020"
+       ]
+      },
+      {
+       "at": 0.0,
+       "value": 287.1,
+       "sure": "modelled",
+       "source": [
+        "judd-2024"
+       ]
+      },
+      {
+       "at": -1080000000,
+       "value": 320.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Warmer than today. The date is from a study of its air."
+      },
+      {
+       "at": -2000000000,
+       "value": 370.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Hot enough to lose its water to space."
+      },
+      {
+       "at": -2500000000,
+       "value": 700.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Dry, under thick air."
+      },
+      {
+       "at": -7000000000,
+       "value": 1000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -7589500000,
+       "value": 2500.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Inside the outer layers of the Sun."
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567000000,
+       "value": 5.972e+22,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 4563000000,
+       "value": 3.285e+24,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 4537000000,
+       "value": 4.778e+24,
+       "sure": "modelled",
+       "source": [
+        "lammer-2021"
+       ]
+      },
+      {
+       "at": 4501000000,
+       "value": 5.297e+24,
+       "sure": "modelled",
+       "source": [
+        "kegerreis-2022"
+       ]
+      },
+      {
+       "at": 4500000000,
+       "value": 5.942e+24,
+       "sure": "modelled",
+       "source": [
+        "morbidelli-2018"
+       ]
+      },
+      {
+       "at": 4000000000,
+       "value": 5.971e+24,
+       "sure": "modelled",
+       "source": [
+        "morbidelli-2018"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 5.972e+24,
+       "sure": "measured",
+       "source": [
+        "lammer-2021"
+       ]
+      }
+     ]
+    }
+   },
+   "colours": [
+    {
+     "at": 4567000000,
+     "hex": "#3a2620",
+     "note": "Dark rock with glowing scars"
+    },
+    {
+     "at": 4500000000,
+     "hex": "#ffd9a0",
+     "note": "White hot"
+    },
+    {
+     "at": 4499999000,
+     "hex": "#c8431c",
+     "note": "Red lava under haze"
+    },
+    {
+     "at": 4498500000,
+     "hex": "#e9e4da",
+     "note": "Steam"
+    },
+    {
+     "at": 4498000000,
+     "hex": "#4d5a50",
+     "note": "A dark green-grey sea"
+    },
+    {
+     "at": 4000000000,
+     "hex": "#52695c",
+     "note": "Green-grey sea under orange haze. The colour is inferred"
+    },
+    {
+     "at": 2460000000,
+     "hex": "#3f6f86",
+     "note": "The haze clears"
+    },
+    {
+     "at": 2300000000,
+     "hex": "#2f6690",
+     "note": "Blue"
+    },
+    {
+     "at": 717500000,
+     "hex": "#f1f5f7",
+     "note": "Ice"
+    },
+    {
+     "at": 635000000,
+     "hex": "#eef2f4",
+     "note": "Ice"
+    },
+    {
+     "at": 634000000,
+     "hex": "#2c6a9c",
+     "note": "Blue, with bare brown land"
+    },
+    {
+     "at": 393000000,
+     "hex": "#2b6a94",
+     "note": "Blue and green"
+    },
+    {
+     "at": 0,
+     "hex": "#2a6496",
+     "note": "As seen from space"
+    },
+    {
+     "at": -1080000000,
+     "hex": "#6b7f86",
+     "note": "Pale, with bare land"
+    },
+    {
+     "at": -2000000000,
+     "hex": "#d8cdb8",
+     "note": "Thick cloud"
+    },
+    {
+     "at": -2500000000,
+     "hex": "#c2a273",
+     "note": "Dry rock"
+    },
+    {
+     "at": -7500000000,
+     "hex": "#b8401c",
+     "note": "Molten"
+    }
+   ],
+   "stages": [
+    {
+     "id": "growing",
+     "name": "Built from rubble",
+     "at": 4567000000,
+     "looks": "molten",
+     "say": "Dust, pebbles and small worlds fall together to build the Earth.",
+     "look": "A small dark world with glowing scars, getting larger. Each hit leaves a molten patch that skins over.",
+     "read": "It grew from the same disc as the other planets. Most of it may have come together in a few million years, or it may have taken tens of millions. It was hot from the hits and from the weight of its own rock.",
+     "watch": 6,
+     "source": [
+      "lammer-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "Fast growth from pebbles, or slow growth by collisions."
+    },
+    {
+     "id": "collision",
+     "name": "The great collision",
+     "at": 4500000000,
+     "looks": "molten",
+     "say": "A world the size of Mars strikes, and the Moon forms from what flies off.",
+     "look": "A glancing blow. A long arm of molten rock swings out, part falls back, and a glowing ball is left going round.",
+     "read": "Both worlds melted where they touched. In the finest computer runs a body as heavy as the Moon is in orbit within hours. Rocks from the Moon are almost the same as the Earth's, which is the best clue that they share a start.",
+     "watch": 12,
+     "source": [
+      "kegerreis-2022",
+      "nimmo-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "The date is put between 4,530 and 4,430 million years ago."
+    },
+    {
+     "id": "magma-ocean",
+     "name": "A sea of lava",
+     "at": 4499999000,
+     "looks": "molten",
+     "say": "A deep ocean of molten rock covers everything.",
+     "look": "Dull red under haze. Dark plates of crust form, crack, tip and sink, and bright seams open between them.",
+     "read": "For about a thousand years after the collision the air itself was rock vapour. When it cleared, molten rock went down hundreds of kilometres. Steam in the air kept the heat in, so it took about two million years to freeze.",
+     "watch": 6,
+     "source": [
+      "zahnle-2007"
+     ],
+     "sure": "modelled",
+     "dispute": "Another study has it freeze in 100,000 years."
+    },
+    {
+     "id": "first-ocean",
+     "name": "It rains",
+     "at": 4498000000,
+     "looks": "ocean",
+     "say": "The rock freezes, the steam turns to rain, and the first ocean fills.",
+     "look": "White cloud breaks up. Rain falls for thousands of years on dark, hissing rock, and pools join into one sea.",
+     "read": "As the ground cooled, all the water that had been steam came down. The young sea was hot and covered nearly everything. A few tiny crystals over 4 billion years old show that there was cool, wet rock early on.",
+     "watch": 7,
+     "source": [
+      "zahnle-2007",
+      "pearce-2018"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "first-land",
+     "name": "The first land",
+     "at": 4000000000,
+     "looks": "ocean",
+     "say": "The first lasting pieces of continent rise from the sea.",
+     "look": "Small brown and grey islands in a green-grey ocean, under an orange haze. Now and then a large rock strikes.",
+     "read": "Light rock floats on heavy rock, so once it formed it stayed. The oldest pieces are still in Canada, Greenland and Australia. Life may have been in the water already.",
+     "watch": 5,
+     "source": [
+      "wikipedia-craton"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "plates",
+     "name": "The plates move",
+     "at": 3000000000,
+     "looks": "ocean",
+     "say": "The outer shell breaks into plates that carry the land about.",
+     "look": "Land gathers and splits. Mountains rise where pieces meet, and seas open where they part.",
+     "read": "Heat from inside keeps the plates moving, about as fast as a fingernail grows. When it began is one of the big open questions. It has recycled the sea floor and built every mountain range since.",
+     "watch": 6,
+     "source": [
+      "dhuime-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "Dates from over 4,000 to under 1,000 million years ago have been argued."
+    },
+    {
+     "id": "oxygen",
+     "name": "The air changes",
+     "at": 2460000000,
+     "looks": "ocean",
+     "say": "Oxygen made by tiny living things fills the air for the first time.",
+     "look": "The orange haze clears to blue. Rust stains the land and shallow seas red, and ice spreads for a time.",
+     "read": "Microbes had learned to live on sunlight and gave off oxygen as waste. For a long time rock and iron in the sea used it up. When it began to build up, it changed the air, the rocks and the way that life could live.",
+     "watch": 6,
+     "source": [
+      "gumsley-2017"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "snowball",
+     "name": "The frozen Earth",
+     "at": 717500000,
+     "looks": "ice",
+     "say": "Ice covers the Earth almost from pole to pole.",
+     "look": "White spreads from the poles and meets at the middle. Only a few volcanoes stay dark.",
+     "read": "Twice in this time ice reached the sea near the equator. White ice throws sunlight back, so once it had spread it kept the world cold. The first one lasted over 50 million years.",
+     "watch": 6,
+     "source": [
+      "hoffman-2017"
+     ],
+     "sure": "measured",
+     "dispute": "How much open water was left is argued about."
+    },
+    {
+     "id": "thaw",
+     "name": "The thaw",
+     "at": 634000000,
+     "looks": "ocean",
+     "say": "The ice melts, and larger living things appear.",
+     "look": "White gives way to blue in a very short time. Clouds return and bare brown land shows.",
+     "read": "Volcanoes had filled the air with carbon dioxide until the heat won. The ice went quickly, and the world was hot for a while. Animals large enough to see are found not long after.",
+     "watch": 4,
+     "source": [
+      "hoffman-2017"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "green-land",
+     "name": "The land turns green",
+     "at": 393000000,
+     "looks": "ocean",
+     "say": "Forests spread over land that had been bare rock.",
+     "look": "Green creeps in from the coasts and along the rivers.",
+     "read": "For nine tenths of its history the land had no trees on it. Roots broke up rock and made soil. The forests drew carbon dioxide from the air, and some of them are now coal.",
+     "watch": 5,
+     "source": [
+      "stein-2020"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "pangaea",
+     "name": "One great land",
+     "at": 335000000,
+     "looks": "ocean",
+     "say": "All the continents come together as Pangaea.",
+     "look": "The pieces close up into one land from pole to pole, with a desert in the middle and ice in the south.",
+     "read": "You could have walked from what is now Australia to what is now Canada. Most of the middle was far from any sea and very dry. It began to break up about 230 million years ago, and the Atlantic opened in the gap.",
+     "watch": 6,
+     "source": [
+      "wikipedia-pangaea"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "impact",
+     "name": "The day the sky fell",
+     "at": 66052000,
+     "looks": "ocean",
+     "say": "A rock about ten kilometres wide strikes, and the great dinosaurs die.",
+     "look": "A streak, a white flash in the shallow sea by Mexico, a ring of fire, then grey cloud over everything.",
+     "read": "The crater is under the coast of Mexico, about 180 kilometres wide. Dust and soot hid the Sun for months or years. Birds are the dinosaurs that lived, and mammals filled much of the space that was left.",
+     "watch": 9,
+     "source": [
+      "sprain-2019"
+     ],
+     "sure": "measured",
+     "dispute": "Great eruptions in India at the same time may have played a part."
+    },
+    {
+     "id": "ice-ages",
+     "name": "The ice ages",
+     "at": 2700000,
+     "looks": "ocean",
+     "say": "Ice sheets grow over the north and melt back, again and again.",
+     "look": "White sheets breathe in and out over Canada and northern Europe. The coasts move with them.",
+     "read": "Small, regular changes in the path of the Earth around the Sun set the beat. At the height of the last one the sea was about 120 metres lower. People could walk where there is now water.",
+     "watch": 6,
+     "source": [
+      "batchelor-2019",
+      "lambeck-2014"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "people",
+     "name": "People change it",
+     "at": 12000,
+     "looks": "ocean",
+     "say": "People begin to farm, and in time to build cities.",
+     "look": "Green turns to a patchwork. Late on, lights come up on the night side.",
+     "read": "The last ice age was over, and in several places people began to grow food. Nearly everything called history fits into this stage. It is less than three millionths of the life of the Earth.",
+     "watch": 8,
+     "source": [
+      "openstax-history-1"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "no-oxygen",
+     "name": "The oxygen goes",
+     "at": -1080000000,
+     "looks": "ocean",
+     "say": "A brighter Sun starves the plants, and the oxygen goes from the air.",
+     "look": "The green fades to brown and the haze comes back.",
+     "read": "As the Sun brightens, the air loses the carbon dioxide that plants need. With few plants left, the oxygen goes quite suddenly. One study gives about 1.1 billion years, and microbes would carry on.",
+     "watch": 5,
+     "source": [
+      "ozaki-2021"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "dry",
+     "name": "The seas are lost",
+     "at": -2000000000,
+     "looks": "rock",
+     "say": "The Earth gets too hot to keep its water.",
+     "look": "White cloud thickens over a shrinking sea. Then it clears from a dry, tan world.",
+     "read": "With enough heat, water vapour climbs high and is broken up by sunlight. The hydrogen leaks away into space, and the seas go with it. It would then look more like Venus.",
+     "watch": 5,
+     "source": [
+      "ozaki-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "Estimates run from under one to over two billion years."
+    },
+    {
+     "id": "swallowed",
+     "name": "Into the Sun",
+     "at": -7589500000,
+     "looks": "molten",
+     "say": "The swollen Sun takes in the Earth.",
+     "look": "A molten world skims the edge of a huge red star, slows, and spirals in.",
+     "read": "The Sun gets lighter as it swells, so the Earth moves outward. In the best known study that is not quite enough. It drags through the outer layers of the Sun half a million years before the Sun is at its largest.",
+     "watch": 8,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": "With a little more mass lost, the Earth would survive as a burned rock."
+    }
+   ]
+  },
+  {
+   "id": "sun",
+   "name": "The Sun",
+   "type": "star",
+   "kind": "a star like the Sun",
+   "real": "The Sun",
+   "say": "The star we know best, halfway through a steady life.",
+   "within": "solar-system",
+   "began": 4567900000,
+   "between": [
+    4568400000,
+    4567200000
+   ],
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4590000000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is making other stars first."
+    },
+    {
+     "from": 4590000000,
+     "to": 4567900000,
+     "show": "solar-system",
+     "across": 2e+17,
+     "say": "The cloud that will make the Sun is gathering."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567900000,
+       "value": 6957000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "The first million years are not well known."
+      },
+      {
+       "at": 4567300000,
+       "value": 6957000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4566800000,
+       "value": 5112000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 4566300000,
+       "value": 3757000000.0,
+       "sure": "modelled",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4565300000,
+       "value": 2783000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4557300000,
+       "value": 1670000000.0,
+       "sure": "modelled",
+       "source": [
+        "baraffe-1998"
+       ]
+      },
+      {
+       "at": 4527000000,
+       "value": 1211000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 4367300000,
+       "value": 1227000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 3967300000,
+       "value": 1241000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 3567300000,
+       "value": 1254000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 2967300000,
+       "value": 1273000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 2367300000,
+       "value": 1293000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 1767300000,
+       "value": 1315000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 1167300000,
+       "value": 1339000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 567300000,
+       "value": 1365000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 167300000,
+       "value": 1383000000.0,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 1391000000.0,
+       "sure": "measured",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": -2550000000,
+       "value": 1544000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -5420000000,
+       "value": 1906000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -6267410458,
+       "value": 2260000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -6699711151,
+       "value": 2939000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7029384289,
+       "value": 3844000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7219451525,
+       "value": 5026000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7342836173,
+       "value": 6575000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7420000000,
+       "value": 8494000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7423692109,
+       "value": 8599000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7477178772,
+       "value": 11240000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7512893443,
+       "value": 14670000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7536964708,
+       "value": 19130000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7553339823,
+       "value": 24870000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7564858860,
+       "value": 32510000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7572767747,
+       "value": 42360000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7578387432,
+       "value": 55450000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7582281503,
+       "value": 72340000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7585004612,
+       "value": 94050000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7586978813,
+       "value": 122900000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7588371959,
+       "value": 160200000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7588838733,
+       "value": 179400000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7590000000,
+       "value": 356200000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7591000000,
+       "value": 15580000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ],
+       "note": "It shrinks back once helium starts to burn. The million years are ours."
+      },
+      {
+       "at": -7593972097,
+       "value": 15170000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7682754494,
+       "value": 19810000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7706606481,
+       "value": 26240000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7722507805,
+       "value": 34730000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7723945079,
+       "value": 45300000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7724150000,
+       "value": 47820000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7724964568,
+       "value": 59310000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7725687714,
+       "value": 77950000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726200657,
+       "value": 102800000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726546379,
+       "value": 133900000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726755639,
+       "value": 166200000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727120000,
+       "value": 207300000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727150000,
+       "value": 249100000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727202071,
+       "value": 197700000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727210000,
+       "value": 150300000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": -7727217071,
+       "value": 117700000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727227071,
+       "value": 65620000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727237071,
+       "value": 33570000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727247071,
+       "value": 16960000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727252071,
+       "value": 10110000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727257071,
+       "value": 4997000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727262071,
+       "value": 1819000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727267071,
+       "value": 1043000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727272071,
+       "value": 595600000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727277071,
+       "value": 369100000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727287071,
+       "value": 162900000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727297071,
+       "value": 79540000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727307071,
+       "value": 44320000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727322071,
+       "value": 25120000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727342071,
+       "value": 19580000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727347071,
+       "value": 19410000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727351880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7728451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7738451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7838451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -8338451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -9838451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -13338451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -17838451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -19838451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -22338451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -25338451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -28838451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -33338451880,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -35263700440,
+       "value": 20690000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567900000,
+       "value": 2000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Hidden in its own dust, and red."
+      },
+      {
+       "at": 4567300000,
+       "value": 2000.0,
+       "sure": "modelled",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4566300000,
+       "value": 4950.0,
+       "sure": "modelled",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4557300000,
+       "value": 4325.0,
+       "sure": "modelled",
+       "source": [
+        "baraffe-1998"
+       ]
+      },
+      {
+       "at": 4527000000,
+       "value": 5596.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 5774.0,
+       "sure": "measured",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -2550000000,
+       "value": 5820.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -5420000000,
+       "value": 5751.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -6267410458,
+       "value": 5489.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -6699711151,
+       "value": 4969.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7029384289,
+       "value": 4779.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7219451525,
+       "value": 4729.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7342836173,
+       "value": 4665.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7423692109,
+       "value": 4588.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7477178772,
+       "value": 4500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7512893443,
+       "value": 4403.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7536964708,
+       "value": 4299.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7553339823,
+       "value": 4189.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7564858860,
+       "value": 4072.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7572767747,
+       "value": 3953.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7578387432,
+       "value": 3828.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7582281503,
+       "value": 3702.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7585004612,
+       "value": 3575.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7586978813,
+       "value": 3445.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7588371959,
+       "value": 3313.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7588838733,
+       "value": 3255.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7590000000,
+       "value": 2602.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7591000000,
+       "value": 4667.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7593972097,
+       "value": 4679.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7682754494,
+       "value": 4680.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7706606481,
+       "value": 4380.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7722507805,
+       "value": 4048.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7723945079,
+       "value": 3930.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7724964568,
+       "value": 3807.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7725687714,
+       "value": 3681.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726200657,
+       "value": 3553.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726546379,
+       "value": 3431.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726755639,
+       "value": 3332.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727120000,
+       "value": 3200.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727150000,
+       "value": 3467.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727202071,
+       "value": 3882.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727217071,
+       "value": 5022.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727227071,
+       "value": 6705.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727237071,
+       "value": 9331.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727247071,
+       "value": 13060.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727252071,
+       "value": 16820.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727257071,
+       "value": 23710.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727262071,
+       "value": 38610.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727267071,
+       "value": 50320.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727272071,
+       "value": 65450.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727277071,
+       "value": 81530.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727287071,
+       "value": 116700.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727297071,
+       "value": 153500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727307071,
+       "value": 178100.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727322071,
+       "value": 158500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727342071,
+       "value": 101800.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727347071,
+       "value": 98940.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727351880,
+       "value": 92560.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7728451880,
+       "value": 44470.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7738451880,
+       "value": 23010.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7838451880,
+       "value": 11690.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -8338451880,
+       "value": 7072.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -9838451880,
+       "value": 4906.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -13338451880,
+       "value": 3677.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -17838451880,
+       "value": 2649.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -19838451880,
+       "value": 1977.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -22338451880,
+       "value": 1459.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -25338451880,
+       "value": 1078.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -28838451880,
+       "value": 803.7,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -33338451880,
+       "value": 587.7,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -35263700440,
+       "value": 522.6,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      }
+     ]
+    },
+    "light": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4567900000,
+       "value": 0.01,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4567500000,
+       "value": 20.0,
+       "sure": "guess",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4567300000,
+       "value": 100.0,
+       "sure": "guess",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4567000000,
+       "value": 20.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": 4566300000,
+       "value": 4.0,
+       "sure": "modelled",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4565300000,
+       "value": 2.0,
+       "sure": "modelled",
+       "source": [
+        "wuchterl-2001"
+       ]
+      },
+      {
+       "at": 4557300000,
+       "value": 0.44,
+       "sure": "modelled",
+       "source": [
+        "baraffe-1998"
+       ]
+      },
+      {
+       "at": 4527000000,
+       "value": 0.68,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 4467300000,
+       "value": 0.69,
+       "sure": "modelled",
+       "source": [
+        "baraffe-1998"
+       ]
+      },
+      {
+       "at": 4367300000,
+       "value": 0.721,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 3967300000,
+       "value": 0.744,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 3567300000,
+       "value": 0.764,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 2967300000,
+       "value": 0.797,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 2367300000,
+       "value": 0.831,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 1767300000,
+       "value": 0.869,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 1167300000,
+       "value": 0.91,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 567300000,
+       "value": 0.954,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 167300000,
+       "value": 0.986,
+       "sure": "modelled",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 1.0,
+       "sure": "measured",
+       "source": [
+        "bahcall-2001"
+       ]
+      },
+      {
+       "at": -2550000000,
+       "value": 1.26,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -5420000000,
+       "value": 1.84,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -6267410458,
+       "value": 2.12,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -6699711151,
+       "value": 2.407,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7029384289,
+       "value": 3.522,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7219451525,
+       "value": 5.775,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7342836173,
+       "value": 9.356,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7423692109,
+       "value": 14.97,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7477178772,
+       "value": 23.68,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7512893443,
+       "value": 37.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7536964708,
+       "value": 57.11,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7553339823,
+       "value": 87.11,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7564858860,
+       "value": 132.9,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7572767747,
+       "value": 200.2,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7578387432,
+       "value": 301.7,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7582281503,
+       "value": 449.2,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7585004612,
+       "value": 660.7,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7586978813,
+       "value": 971.9,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7588371959,
+       "value": 1412.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7588838733,
+       "value": 1652.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7590000000,
+       "value": 2730.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7591000000,
+       "value": 53.7,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7593972097,
+       "value": 50.42,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7682754494,
+       "value": 86.01,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7706606481,
+       "value": 115.9,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7722507805,
+       "value": 148.1,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7723945079,
+       "value": 223.6,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7724964568,
+       "value": 337.7,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7725687714,
+       "value": 510.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726200657,
+       "value": 770.1,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726546379,
+       "value": 1135.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7726755639,
+       "value": 1555.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727120000,
+       "value": 2090.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727150000,
+       "value": 4170.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727202071,
+       "value": 4056.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727217071,
+       "value": 4027.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727227071,
+       "value": 3977.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727237071,
+       "value": 3907.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727247071,
+       "value": 3821.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727252071,
+       "value": 3740.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727257071,
+       "value": 3609.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727262071,
+       "value": 3362.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727267071,
+       "value": 3189.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727272071,
+       "value": 2976.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727277071,
+       "value": 2753.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727287071,
+       "value": 2245.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727297071,
+       "value": 1606.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727307071,
+       "value": 904.1,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727322071,
+       "value": 182.2,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727342071,
+       "value": 18.8,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727347071,
+       "value": 16.5,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7727351880,
+       "value": 14.37,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7728451880,
+       "value": 0.7657,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7738451880,
+       "value": 0.05488,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7838451880,
+       "value": 0.003656,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -8338451880,
+       "value": 0.0004895,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -9838451880,
+       "value": 0.0001134,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -13338451880,
+       "value": 3.578e-05,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -17838451880,
+       "value": 9.635e-06,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -19838451880,
+       "value": 2.992e-06,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -22338451880,
+       "value": 8.868e-07,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -25338451880,
+       "value": 2.644e-07,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -28838451880,
+       "value": 8.168e-08,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -33338451880,
+       "value": 2.335e-08,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -35263700440,
+       "value": 1.46e-08,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      }
+     ]
+    },
+    "mass": {
+     "between": "linear",
+     "points": [
+      {
+       "at": 4567900000,
+       "value": 1.989e+29,
+       "sure": "guess",
+       "source": null,
+       "note": "Still growing."
+      },
+      {
+       "at": 4566800000,
+       "value": 1.989e+30,
+       "sure": "modelled",
+       "source": [
+        "segura-2026"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 1.989e+30,
+       "sure": "measured",
+       "source": [
+        "nasa-planets"
+       ]
+      },
+      {
+       "at": -5420000000,
+       "value": 1.989e+30,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7540000000,
+       "value": 1.929e+30,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -7590000000,
+       "value": 1.329e+30,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727120000,
+       "value": 1.086e+30,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727150000,
+       "value": 1.082e+30,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      }
+     ]
+    },
+    "cloud": {
+     "between": "log",
+     "points": [
+      {
+       "at": -7727150000,
+       "value": 249100000000.0,
+       "sure": "modelled",
+       "source": [
+        "schroder-2008"
+       ]
+      },
+      {
+       "at": -7727151000,
+       "value": 600000000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Gas leaving at about 10 kilometres a second."
+      },
+      {
+       "at": -7727160000,
+       "value": 6000000000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "About half a light year, as many such clouds are."
+      },
+      {
+       "at": -7727180000,
+       "value": 1.9e+16,
+       "sure": "guess",
+       "source": null,
+       "note": "It is too thin to see after this."
+      },
+      {
+       "at": -7727180001,
+       "value": null,
+       "sure": "guess",
+       "source": null
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "protostar",
+     "name": "A hidden star",
+     "at": 4567900000,
+     "looks": "gas-cloud",
+     "say": "The Sun grows as gas falls on to it.",
+     "look": "A red glow inside a dark cocoon, with thin jets above and below.",
+     "read": "A star starts as the middle of a falling cloud. It is warm from the fall and does not burn yet. Dust hides it, so we learn about this stage from other young stars seen in infrared light.",
+     "watch": 5,
+     "source": [
+      "segura-2026"
+     ],
+     "sure": "modelled",
+     "dispute": "No clock ties the first stages of the Sun to the first solid grains."
+    },
+    {
+     "id": "young",
+     "name": "Large and restless",
+     "at": 4566800000,
+     "looks": "star",
+     "say": "The young Sun is large and orange, and shines by shrinking.",
+     "look": "A big orange star with dark spots and sudden flares. A disc turns around it.",
+     "read": "It gave more light than it does today, though it was cooler, because it was so much larger. The light came from its slow fall inward. The planets were forming around it at the same time.",
+     "watch": 5,
+     "source": [
+      "wuchterl-2001"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "steady",
+     "name": "The steady Sun",
+     "at": 4527000000,
+     "looks": "star",
+     "say": "Hydrogen begins to burn in the middle, and the Sun holds steady.",
+     "look": "A calm yellow-white star. Over billions of years it gets a little larger and brighter.",
+     "read": "The middle got hot enough to turn hydrogen into helium. That heat holds the star up against its own weight. At first it gave seven tenths of the light it gives now, and it is still getting brighter.",
+     "watch": 6,
+     "source": [
+      "bahcall-2001"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "today",
+     "name": "The Sun today",
+     "at": 0,
+     "looks": "star",
+     "say": "The Sun is about halfway through its steady life.",
+     "look": "White from space, with a fine moving grain and a few dark spots.",
+     "read": "It is 109 times as wide as the Earth. The surface is close to 5,770 kelvin. It has burned for about 4.6 billion years, and has some 5 billion left of the same.",
+     "watch": 4,
+     "source": [
+      "bahcall-2001",
+      "schroder-2008"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "leaving",
+     "name": "Fuel runs low",
+     "at": -5420000000,
+     "looks": "star",
+     "say": "The hydrogen in the middle is used up, and the Sun starts to swell.",
+     "look": "It is almost twice as bright as today and slowly turns yellow, then orange.",
+     "read": "Burning moves out to a shell around the core. The outer layers swell and cool, so the star gets larger, redder and brighter. This takes about two billion years, slowly at first and very fast at the end.",
+     "watch": 5,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "red-giant",
+     "name": "A red giant",
+     "at": -7420000000,
+     "looks": "giant-star",
+     "say": "The Sun grows into a red giant over two hundred times as wide.",
+     "look": "A huge orange-red star that swells faster and faster. Its edge is soft and its face boils in a few great patches.",
+     "read": "At its largest it gives 2,700 times the light of today. It reaches past where the Earth is now. A third of the Sun blows away into space as a slow wind.",
+     "watch": 10,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": "How large it gets depends on how fast it loses mass."
+    },
+    {
+     "id": "helium",
+     "name": "A second calm",
+     "at": -7591000000,
+     "looks": "star",
+     "say": "Helium starts to burn, and the Sun shrinks again.",
+     "look": "A yellow-orange star about eleven times as wide as today, steady for a while.",
+     "read": "The core has become so hot that helium turns into carbon and oxygen. This gives the Sun a second steady life. It lasts only about 130 million years.",
+     "watch": 4,
+     "source": [
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "last-giant",
+     "name": "The last swelling",
+     "at": -7724150000,
+     "looks": "giant-star",
+     "say": "With its helium gone, the Sun swells for the last time.",
+     "look": "It swells again, pulses, and puffs off shells of gas.",
+     "read": "The core will never be hot enough to burn carbon. The outer layers come away in pulses. In the end only the core is left.",
+     "watch": 6,
+     "source": [
+      "schroder-2008",
+      "hurley-2000"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "nebula",
+     "name": "The shell comes off",
+     "at": -7727210000,
+     "looks": "burst",
+     "say": "The bare core lights up the gas that the Sun has thrown off.",
+     "look": "A tiny, fierce white point inside a wide glowing shell, green and red, that spreads and fades.",
+     "read": "The core is over a hundred thousand kelvin when it is laid bare. Its light makes the lost gas glow for some tens of thousands of years. A star as light as the Sun may only make a faint one.",
+     "watch": 7,
+     "source": [
+      "hurley-2000",
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": "Some work finds that the Sun is too light to make a bright one."
+    },
+    {
+     "id": "white-dwarf",
+     "name": "A white dwarf",
+     "at": -7727351880,
+     "looks": "white-dwarf",
+     "say": "What is left is the size of the Earth and only cools.",
+     "look": "A small white point that turns yellow, then orange, then dull red, over billions of years.",
+     "read": "About half of the Sun is packed into a ball somewhat wider than the Earth. Nothing burns in it. It has only its old heat, and gives that away more and more slowly.",
+     "watch": 8,
+     "source": [
+      "hurley-2000"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "supergiant",
+   "name": "A red supergiant",
+   "type": "star",
+   "kind": "a massive star near its end",
+   "real": "Betelgeuse",
+   "say": "A star so wide that it would swallow our inner planets.",
+   "within": "galaxy",
+   "began": 8500000,
+   "between": [
+    10000000,
+    8000000
+   ],
+   "since": {"at": 13685000000, "sure": "modelled", "source": ["klessen-2023", "hurley-2000"], "note": "The first stars lit about 13,688 million years ago, and the heaviest swell up within a few million years."},
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 8500000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is here, and the gas for this star is still in it."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "log",
+     "points": [
+      {
+       "at": 8500000,
+       "value": 8347000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 5789774,
+       "value": 10020000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3749204,
+       "value": 12030000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2327387,
+       "value": 14450000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1397294,
+       "value": 17360000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 786406,
+       "value": 20880000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 343581,
+       "value": 25090000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 110000,
+       "value": 30140000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 108048,
+       "value": 30190000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 107009,
+       "value": 36270000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 105970,
+       "value": 43590000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 104931,
+       "value": 52380000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 103892,
+       "value": 62950000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 102854,
+       "value": 75640000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 101815,
+       "value": 90900000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 100776,
+       "value": 109200000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 99737,
+       "value": 131300000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 98698,
+       "value": 157700000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 97659,
+       "value": 189600000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 96620,
+       "value": 227800000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 95581,
+       "value": 273700000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 94542,
+       "value": 328900000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 64559,
+       "value": 522600000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 54659,
+       "value": 921500000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 40000,
+       "value": 1063000000000.0,
+       "sure": "modelled",
+       "source": [
+        "dolan-2016"
+       ],
+       "note": "It reached the foot of the red giants about 40,000 years ago. The width is that of today."
+      },
+      {
+       "at": 0,
+       "value": 1063000000000.0,
+       "sure": "measured",
+       "source": [
+        "joyce-2020"
+       ],
+       "low": 976800000000.0,
+       "high": 1224000000000.0
+      },
+      {
+       "at": -100000,
+       "value": 1531000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "It is expected to swell a little before the end."
+      },
+      {
+       "at": -100000.001,
+       "value": 24000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "A neutron star is about 24 kilometres wide."
+      },
+      {
+       "at": -100001,
+       "value": 24000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Kept as it was."
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 8500000,
+       "value": 34060.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 5789774,
+       "value": 32690.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3749204,
+       "value": 31390.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2327387,
+       "value": 29860.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1397294,
+       "value": 28070.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 786406,
+       "value": 26140.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 343581,
+       "value": 24120.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 108048,
+       "value": 22820.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 107009,
+       "value": 20850.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 105970,
+       "value": 19050.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 104931,
+       "value": 17400.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 103892,
+       "value": 15900.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 102854,
+       "value": 14520.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 101815,
+       "value": 13270.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 100776,
+       "value": 12120.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 99737,
+       "value": 11070.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 98698,
+       "value": 10120.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 97659,
+       "value": 9243.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 96620,
+       "value": 8444.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 95581,
+       "value": 7714.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 94542,
+       "value": 7047.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 64559,
+       "value": 5602.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 54659,
+       "value": 4221.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 40000,
+       "value": 3600.0,
+       "sure": "modelled",
+       "source": [
+        "dolan-2016"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 3600.0,
+       "sure": "modelled",
+       "source": [
+        "dolan-2016"
+       ],
+       "low": 3550.0,
+       "high": 3630.0
+      },
+      {
+       "at": -100000,
+       "value": 3300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -100000.001,
+       "value": 2200000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -377045,
+       "value": 1316000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -775444,
+       "value": 842900.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -1701314,
+       "value": 547400.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -4741607,
+       "value": 321500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -13491783,
+       "value": 189300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -38843117,
+       "value": 111300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -113743615,
+       "value": 64980.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -276928577,
+       "value": 41630.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -290297802,
+       "value": 40660.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      }
+     ]
+    },
+    "light": {
+     "between": "log",
+     "points": [
+      {
+       "at": 8500000,
+       "value": 42850.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 5789774,
+       "value": 52380.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3749204,
+       "value": 64190.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2327387,
+       "value": 75830.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1397294,
+       "value": 85520.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 786406,
+       "value": 93070.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 343581,
+       "value": 97430.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 108048,
+       "value": 113000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 107009,
+       "value": 113700.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 105970,
+       "value": 114400.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 104931,
+       "value": 115000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 103892,
+       "value": 115700.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 102854,
+       "value": 116400.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 101815,
+       "value": 117100.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 100776,
+       "value": 117800.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 99737,
+       "value": 118500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 98698,
+       "value": 119200.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 97659,
+       "value": 119900.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 96620,
+       "value": 120600.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 95581,
+       "value": 121300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 94542,
+       "value": 122000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 64559,
+       "value": 122900.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 54659,
+       "value": 123200.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 88330.0,
+       "sure": "modelled",
+       "source": [
+        "joyce-2020",
+        "dolan-2016"
+       ],
+       "note": "From its width and heat."
+      },
+      {
+       "at": -100000,
+       "value": 130000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": -100000.02,
+       "value": 1000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "About as bright as a small galaxy, for some hundred days."
+      },
+      {
+       "at": -100000.3,
+       "value": 600000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -100000.5,
+       "value": 30000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -100003,
+       "value": 100000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -100100,
+       "value": 4.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 8500000,
+       "value": 3.978e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 5789774,
+       "value": 3.959e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3749204,
+       "value": 3.938e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2327387,
+       "value": 3.919e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1397294,
+       "value": 3.905e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 786406,
+       "value": 3.896e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 343581,
+       "value": 3.863e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 108048,
+       "value": 3.822e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 107009,
+       "value": 3.822e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 105970,
+       "value": 3.822e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 104931,
+       "value": 3.822e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 103892,
+       "value": 3.821e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 102854,
+       "value": 3.821e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 101815,
+       "value": 3.821e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 100776,
+       "value": 3.821e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 99737,
+       "value": 3.821e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 98698,
+       "value": 3.82e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 97659,
+       "value": 3.82e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 96620,
+       "value": 3.82e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 95581,
+       "value": 3.819e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 94542,
+       "value": 3.819e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 64559,
+       "value": 3.802e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 54659,
+       "value": 3.794e+31,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 3.53e+31,
+       "sure": "modelled",
+       "source": [
+        "joyce-2020"
+       ],
+       "low": 3.282e+31,
+       "high": 3.779e+31
+      },
+      {
+       "at": -100000,
+       "value": 2.387e+31,
+       "sure": "guess",
+       "source": null,
+       "note": "Winds take away an amount that is not well known."
+      },
+      {
+       "at": -100000.001,
+       "value": 2.983e+30,
+       "sure": "modelled",
+       "source": [
+        "dolan-2016"
+       ]
+      }
+     ]
+    },
+    "cloud": {
+     "between": "log",
+     "points": [
+      {
+       "at": -100000,
+       "value": 1531000000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -100000.02,
+       "value": 6312000000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Gas flying out at about 5,000 kilometres a second."
+      },
+      {
+       "at": -100001,
+       "value": 315600000000000.0,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -100100,
+       "value": 3.156e+16,
+       "sure": "guess",
+       "source": null
+      },
+      {
+       "at": -101000,
+       "value": 8.515e+16,
+       "sure": "modelled",
+       "source": [
+        "hubble-crab"
+       ],
+       "note": "The Crab Nebula is about 10 light years wide after a thousand years."
+      },
+      {
+       "at": -130000,
+       "value": 9.461e+17,
+       "sure": "guess",
+       "source": null,
+       "note": "It thins out and mixes with the gas around it."
+      },
+      {
+       "at": -130001,
+       "value": null,
+       "sure": "guess",
+       "source": null
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "blue",
+     "name": "Blue and fast",
+     "at": 8500000,
+     "looks": "star",
+     "say": "A star twenty times as heavy as the Sun begins, blue and very bright.",
+     "look": "A small, fierce, blue-white star among other new ones, lighting the gas round it.",
+     "read": "More weight makes the middle hotter, and the fuel goes much faster. It shines forty thousand times as brightly as the Sun. The Sun has lasted 500 times as long as this star will.",
+     "watch": 6,
+     "source": [
+      "dolan-2016",
+      "hurley-2000"
+     ],
+     "sure": "modelled",
+     "dispute": "Its birth mass is put at 17 to 25 Suns."
+    },
+    {
+     "id": "turning",
+     "name": "Turning red",
+     "at": 110000,
+     "looks": "giant-star",
+     "say": "Its hydrogen runs out, and it swells from blue to red.",
+     "look": "In a few tens of thousands of years it goes from blue to white, yellow and red, and grows fifty times as wide.",
+     "read": "The burning moves from the middle to a shell. The outside swells and cools. This takes less than a hundredth of its life, so few stars are ever caught in the act.",
+     "watch": 7,
+     "source": [
+      "hurley-2000",
+      "dolan-2016"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "today",
+     "name": "Betelgeuse today",
+     "at": 40000,
+     "looks": "giant-star",
+     "say": "It is a red supergiant, over seven hundred times as wide as the Sun.",
+     "look": "A vast red-orange star with no sharp edge. A few huge bright patches rise and sink, and it pulses over about a year.",
+     "read": "In place of the Sun it would reach past Mars. It burns helium in its middle. Late in 2019 it grew dim for some months, and people wondered if it was about to explode.",
+     "watch": 7,
+     "source": [
+      "joyce-2020",
+      "ucsb-2020"
+     ],
+     "sure": "measured",
+     "dispute": "Its distance is uncertain, and its width with it. Older work makes it larger."
+    },
+    {
+     "id": "explosion",
+     "name": "The explosion",
+     "at": -100000,
+     "looks": "burst",
+     "say": "Its iron core falls in, and the rest is blown apart.",
+     "look": "The star is still for a moment, then white light bursts from it. A shell races outward and stays bright for about a hundred days.",
+     "read": "Iron gives no heat when it burns, so nothing holds the core up. It falls in within a second and the outside is thrown off. We do not know the date. It may be any time in the next million years, and we draw it 100,000 years from now.",
+     "watch": 12,
+     "source": [
+      "dolan-2016",
+      "ucsb-2020"
+     ],
+     "sure": "modelled",
+     "dispute": "One study gives a little under 100,000 years, and others up to a million."
+    },
+    {
+     "id": "neutron-star",
+     "name": "What is left",
+     "at": -100001,
+     "looks": "neutron-star",
+     "say": "A neutron star is left inside a spreading cloud.",
+     "look": "A tiny blue-white point that flashes as it turns, in a torn, glowing cloud that grows and fades.",
+     "read": "More than the weight of the Sun is packed into a ball as wide as a city. The cloud carries oxygen, iron and other atoms out to where new stars will form. A heavier star would leave a black hole here.",
+     "watch": 8,
+     "source": [
+      "dolan-2016",
+      "hubble-crab"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  {
+   "id": "black-hole",
+   "name": "A black hole",
+   "type": "black-hole",
+   "kind": "what the heaviest stars leave",
+   "real": "Cygnus X-1",
+   "say": "A star heavier than sixty Suns fell in and vanished.",
+   "within": "galaxy",
+   "began": 4690000,
+   "between": [
+    6500000,
+    3500000
+   ],
+   "since": {"at": 13684000000, "sure": "modelled", "source": ["klessen-2023", "hurley-2000"], "note": "The heaviest of the first stars had burned out a few million years after they lit. Black holes from the first moments are only an idea."},
+   "ends": null,
+   "before": [
+    {
+     "from": 13787000000,
+     "to": 13600000000,
+     "show": "universe",
+     "across": 4e+26,
+     "say": "There are no stars yet, only the young universe."
+    },
+    {
+     "from": 13600000000,
+     "to": 4690000,
+     "show": "galaxy",
+     "across": 1e+21,
+     "say": "The Milky Way is here, and the gas for this star is still in it."
+    }
+   ],
+   "amounts": {
+    "across": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4690000,
+       "value": 16940000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3273528,
+       "value": 21170000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2258228,
+       "value": 26470000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1620322,
+       "value": 33100000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1240619,
+       "value": 41410000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 994157,
+       "value": 51830000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 811318,
+       "value": 64840000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 646492,
+       "value": 56660000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 645911,
+       "value": 38540000000.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Between the points on either side."
+      },
+      {
+       "at": 641290,
+       "value": 1799000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 183230,
+       "value": 1439000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50075,
+       "value": 1461000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50000.001,
+       "value": 1439000000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50000,
+       "value": 125200.0,
+       "sure": "modelled",
+       "source": [
+        "miller-jones-2021"
+       ],
+       "low": 62620.0,
+       "high": 137800.0,
+       "note": "Worked out from its mass, for a hole that does not spin. This one spins almost as fast as it can, which makes it about half as wide."
+      },
+      {
+       "at": 0,
+       "value": 125200.0,
+       "sure": "modelled",
+       "source": [
+        "miller-jones-2021"
+       ],
+       "low": 62620.0,
+       "high": 137800.0
+      },
+      {
+       "at": -1300000,
+       "value": 125200.0,
+       "sure": "guess",
+       "source": null,
+       "note": "Kept as it was."
+      }
+     ]
+    },
+    "kelvin": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4690000,
+       "value": 44420.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3273528,
+       "value": 40830.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2258228,
+       "value": 37300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1620322,
+       "value": 33820.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1240619,
+       "value": 30540.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 994157,
+       "value": 27530.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 811318,
+       "value": 24720.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 646492,
+       "value": 26350.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 641290,
+       "value": 125400.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 183230,
+       "value": 121100.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50075,
+       "value": 129800.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50000,
+       "value": null,
+       "sure": "modelled",
+       "source": [
+        "miller-jones-2021"
+       ],
+       "note": "A black hole has no surface."
+      }
+     ]
+    },
+    "light": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4690000,
+       "value": 510500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 3273528,
+       "value": 569700.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 2258228,
+       "value": 619700.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1620322,
+       "value": 655000.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 1240619,
+       "value": 681900.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 994157,
+       "value": 705500.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 811318,
+       "value": 717800.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 646492,
+       "value": 707300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 641290,
+       "value": 366300.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 183230,
+       "value": 203400.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50075,
+       "value": 276800.0,
+       "sure": "modelled",
+       "source": [
+        "hurley-2000"
+       ]
+      },
+      {
+       "at": 50000,
+       "value": null,
+       "sure": "modelled",
+       "source": [
+        "miller-jones-2021"
+       ],
+       "note": "It gives no light of its own. The gas round it does."
+      }
+     ]
+    },
+    "mass": {
+     "between": "log",
+     "points": [
+      {
+       "at": 4690000,
+       "value": 1.293e+32,
+       "sure": "modelled",
+       "source": [
+        "neijssel-2021"
+       ],
+       "low": 1.094e+32,
+       "high": 1.492e+32
+      },
+      {
+       "at": 645911,
+       "value": 8.951e+31,
+       "sure": "guess",
+       "source": null,
+       "note": "Wind and its neighbour have taken about a third."
+      },
+      {
+       "at": 640911,
+       "value": 4.774e+31,
+       "sure": "guess",
+       "source": null,
+       "note": "Only the core is left."
+      },
+      {
+       "at": 50000,
+       "value": 4.217e+31,
+       "sure": "modelled",
+       "source": [
+        "neijssel-2021"
+       ]
+      },
+      {
+       "at": 0,
+       "value": 4.217e+31,
+       "sure": "measured",
+       "source": [
+        "miller-jones-2021"
+       ],
+       "low": 3.779e+31,
+       "high": 4.654e+31
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "blue",
+     "name": "Two giant stars",
+     "at": 4690000,
+     "looks": "star",
+     "say": "Two very heavy stars are born side by side.",
+     "look": "Two blue-white stars turn about each other, close together, and hot wind streams off both.",
+     "read": "The heavier one began with 55 to 75 times the weight of the Sun. It shone half a million times as brightly. A star like that lasts less than five million years.",
+     "watch": 6,
+     "source": [
+      "neijssel-2021",
+      "hurley-2000"
+     ],
+     "sure": "modelled",
+     "dispute": "Its age is put at 5 million years, give or take 1.5."
+    },
+    {
+     "id": "stripped",
+     "name": "Stripped bare",
+     "at": 645911,
+     "looks": "star",
+     "say": "Its neighbour and its own wind take away the outside of the star.",
+     "look": "Gas streams from the larger star to the smaller. A small, white-hot core is laid bare.",
+     "read": "So close to another star, it could not swell without losing its outer layers. The bare core was over a hundred thousand kelvin. Its strong wind kept carrying weight away.",
+     "watch": 7,
+     "source": [
+      "neijssel-2021",
+      "hurley-2000"
+     ],
+     "sure": "modelled",
+     "dispute": "The date and the amounts are from a model of a single star, set to fit."
+    },
+    {
+     "id": "falls-in",
+     "name": "It falls in",
+     "at": 50000,
+     "looks": "black-hole",
+     "say": "The core falls in on itself, and the star goes dark.",
+     "look": "The white star dims and is gone, with hardly a flash. Where it was, the stars behind are bent into a ring.",
+     "read": "No force could hold it up. There was probably no great explosion, because the pair was barely pushed and still travels with its sister stars. Nobody knows the date. We draw it 50,000 years ago, because the jet has been blowing for some tens of thousands of years.",
+     "watch": 10,
+     "source": [
+      "mirabel-2003",
+      "miller-jones-2021",
+      "neijssel-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "It could be much older. Marks on the other star would last about 100,000 years."
+    },
+    {
+     "id": "feeding",
+     "name": "Feeding today",
+     "at": 0,
+     "looks": "black-hole",
+     "say": "It pulls gas from the star beside it and glows in X-rays.",
+     "look": "A black disc smaller than a city region, ringed by a bright, fast-turning disc of gas. A blue star looms close by, and thin jets shoot out.",
+     "read": "It weighs 21 Suns, and the two go round each other every 5.6 days. The gas gets so hot as it falls that it shines in X-rays, which is how it was found. It spins almost as fast as anything can.",
+     "watch": 8,
+     "source": [
+      "miller-jones-2021"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "alone",
+     "name": "The second star falls",
+     "at": -1300000,
+     "looks": "black-hole",
+     "say": "The other star runs out of fuel and falls in too.",
+     "look": "The blue star swells, is stripped, and is gone. Two dark things circle each other.",
+     "read": "The companion has used about three quarters of its hydrogen. It will be stripped in its turn, and later collapse. What it leaves will probably be a second black hole, too far off for the two to join soon.",
+     "watch": 6,
+     "source": [
+      "neijssel-2021"
+     ],
+     "sure": "modelled",
+     "dispute": "Earlier work expected a neutron star."
+    }
+   ]
+  }
+ ]
+}

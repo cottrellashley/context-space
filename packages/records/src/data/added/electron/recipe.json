@@ -1,0 +1,107 @@
+{"assets": [
+ {"id": "electron",
+  "tags": ["particle", "electricity", "quantum-mechanics"],
+  "name": "The electron",
+  "say": "A particle with an electric charge. Every atom has at least one.",
+  "page": "electron",
+  "when": "Y-13787E6S5/..",
+  "matters": {"across": 9e+26, "over": 14000000000.0},
+  "map": {"region": "matter", "complexity": 0.1},
+  "arrive": {"when": "1897-04-30", "across": 1500000.0, "at": "electron-is-found"},
+  "source": "wp-electron",
+  "note": "Nobody has found any size to it. It was left over in the first seconds, when nearly all of its kind vanished.",
+  "links": [
+   {"as": "found in", "to": "first-atoms"},
+   {"as": "found in", "to": "electron-is-found"},
+   {"as": "found in", "to": "atom-in-a-leaf"},
+   {"as": "about", "to": "atoms-have-parts"}
+  ]},
+ {"id": "atom-in-a-leaf",
+  "tags": ["matter"],
+  "name": "An atom in a leaf",
+  "say": "One carbon atom in a leaf in Philadelphia. Its electrons hold it to the atoms beside it.",
+  "when": "1752-04/1752-10",
+  "matters": {"across": 4e-9, "over": 1000},
+  "map": {"region": "matter", "complexity": 0.15},
+  "arrive": {"when": "1752-06", "across": 1.8e-9},
+  "source": "wp-electron",
+  "note": "It is an example. No one leaf is meant, and the months are those in which there are leaves.",
+  "where": [
+   {"at": {"on": "earth", "point": [-75.156, 39.951]}, "sure": "guess"}
+  ],
+  "links": [
+   {"as": "about", "to": "atoms-have-parts"}
+  ]},
+ {"id": "atoms-have-parts",
+  "tags": ["idea", "quantum-mechanics"],
+  "name": "Atoms have parts",
+  "say": "An atom was thought to be the smallest piece there is. Thomson says that it has smaller ones in it.",
+  "when": "1897-04-30/..",
+  "matters": {"across": 9000000.0, "over": 400},
+  "map": {"region": "mind", "complexity": 0.6},
+  "arrive": {"when": "1897-04-30", "across": 1200000.0},
+  "source": "wp-thomson",
+  "links": [
+   {"as": "held by", "to": "j-j-thomson", "when": "1897-04-30/1940-08-30", "source": "wp-thomson"}
+  ]},
+ {"id": "electron-wave-rule",
+  "tags": ["idea", "quantum-mechanics"],
+  "name": "A rule for the wave",
+  "say": "Schrödinger finds a rule for electrons as waves, and publishes it in six papers in one year.",
+  "when": "1926/..",
+  "matters": {"across": 9000000.0, "over": 400},
+  "map": {"region": "mind", "complexity": 0.6},
+  "arrive": {"when": "1926-06", "across": 1200000.0},
+  "source": "mt-schrodinger",
+  "links": [
+   {"as": "held by", "to": "erwin-schrodinger", "when": "1926/1961-01-04", "source": "mt-schrodinger"}
+  ]},
+ {"id": "erwin-schrodinger",
+  "tags": ["human", "quantum-mechanics"],
+  "name": "Erwin Schrödinger",
+  "say": "A physicist from Vienna. He found the rule for the waves of an electron while he worked in Zürich.",
+  "when": "1887-08-12/1961-01-04",
+  "matters": {"across": 9000000.0, "over": 300},
+  "map": {"region": "history", "complexity": 0.8},
+  "arrive": {"when": "1926-06", "across": 1200000.0},
+  "source": "mt-schrodinger",
+  "where": [
+   {"at": {"on": "earth", "point": [16.37, 48.21]}, "when": "1887-08-12", "title": "Vienna", "say": "He is born in Vienna."},
+   {"at": {"on": "earth", "point": [8.54, 47.37]}, "when": "1921~/1927-09", "title": "Zürich", "say": "He teaches physics in Zürich, and finds his rule."},
+   {"at": {"on": "earth", "point": [13.39, 52.52]}, "when": "1927-10-01", "title": "Berlin", "say": "He takes up a post in Berlin."},
+   {"at": {"on": "earth", "point": [16.37, 48.21]}, "when": "1961-01-04", "title": "Vienna", "say": "He dies in Vienna."}
+  ]},
+ {"id": "electron-is-found",
+  "tags": ["discovery", "physics"],
+  "name": "The electron is found",
+  "say": "Thomson says that the rays in an empty glass tube are streams of particles, far lighter than any atom.",
+  "when": "1897-04-30",
+  "matters": {"across": 15000000.0, "over": 1000},
+  "map": {"region": "history", "complexity": 0.7},
+  "source": "wp-thomson",
+  "note": "The source gives the date, and lists a talk at the Royal Institution on that day. That it was held in London follows from this.",
+  "where": [
+   {"at": {"on": "earth", "point": [-0.1425, 51.5097]}, "sure": "likely"}
+  ],
+  "links": [
+   {"as": "there", "to": "j-j-thomson"}
+  ]},
+ {"id": "j-j-thomson",
+  "tags": ["human", "physics"],
+  "name": "J. J. Thomson",
+  "say": "A physicist in Cambridge who found the first particle smaller than an atom.",
+  "when": "1856-12-18/1940-08-30",
+  "matters": {"across": 12000000.0, "over": 300},
+  "map": {"region": "history", "complexity": 0.8},
+  "arrive": {"when": "1897-04-30", "across": 1200000.0},
+  "source": "wp-thomson",
+  "where": [
+   {"at": {"on": "earth", "point": [-2.24, 53.51]}, "when": "1856-12-18", "title": "Manchester", "say": "He is born near Manchester."},
+   {"at": {"on": "earth", "point": [0.119, 52.203]}, "when": "1884-12-22/1940-08-30", "title": "Cambridge", "say": "He is put in charge of physics at Cambridge."}
+  ]}
+],
+"sources": {
+ "mt-schrodinger": {"title": "Erwin Schrödinger, MacTutor", "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Schrodinger", "read": "2026-12-27"},
+ "wp-electron": {"title": "Electron, Wikipedia", "url": "https://en.wikipedia.org/wiki/Electron", "read": "2026-12-26"},
+ "wp-thomson": {"title": "J. J. Thomson, Wikipedia", "url": "https://en.wikipedia.org/wiki/J._J._Thomson", "read": "2026-12-26"}
+}}

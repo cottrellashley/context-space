@@ -1,0 +1,678 @@
+[
+ {"id": "boston",
+  "tags": ["city"],
+  "name": "Boston",
+  "say": "An English settler lived here from 1625, and Puritans founded the town in 1630. It led the protests that grew into the American Revolution.",
+  "when": "1625/..",
+  "same": {"atlas": "city-201"},
+  "matters": {"across":4000000,"over":20000},
+  "arrive": {"when": "1773", "across": 4000000},
+  "source": "wp-oldest-cities",
+  "note": "The start is that of the first settler, in Wikipedia’s list of cities. That he was alone is from general knowledge.",
+  "where": [
+   {"at":{"on":"earth","point":[-71.057,42.36]},"source":"natural-earth"}
+  ]},
+ {"id": "philadelphia",
+  "tags": ["city"],
+  "name": "Philadelphia",
+  "say": "William Penn was given Pennsylvania in 1681, and laid out this city for Quakers and others. Its port grew fast, and its merchants took part in the slave trade. In 1800 it held perhaps 68,000 people.",
+  "when": "1682/..",
+  "same": {"atlas": "city-1105"},
+  "matters": {"across":6000000,"over":20000},
+  "arrive": {"when": "1776", "across": 4000000},
+  "source": "os-us-penn",
+  "note": "The source dates the colony. The year of the city, 1682, is from general knowledge.",
+  "where": [
+   {"at":{"on":"earth","point":[-75.145,39.952]},"source":"natural-earth"}
+  ]},
+ {"id": "new-york",
+  "tags": ["city"],
+  "name": "New York",
+  "names": [{"name": "New Amsterdam", "when": "1624/1664"}],
+  "say": "The Dutch founded New Amsterdam here in 1624, and England took it in 1664. Enslaved Africans built the wall that Wall Street is named after. By 1925 it was perhaps the largest city on Earth.",
+  "when": "1624/..",
+  "same": {"atlas": "city-993"},
+  "matters": {"across":4000000,"over":20000},
+  "arrive": {"when": "1925", "across": 4000000},
+  "source": "os-colonies-america",
+  "where": [
+   {"at":{"on":"earth","point":[-74.012,40.705]},"source":"natural-earth"}
+  ]},
+ {"id": "london",
+  "tags": ["city"],
+  "name": "London",
+  "say": "It held perhaps 60,000 people in 1450 and more than 6 million in 1900, when it was the largest city in the world. Its underground railway of 1863 was the first.",
+  "when": "0047~/..",
+  "same": {"atlas": "city-814"},
+  "matters": {"across":8000000,"over":20000},
+  "arrive": {"when": "1863", "across": 4000000},
+  "source": "os-industrial-city",
+  "note": "The start is that of the Roman town, from general knowledge.",
+  "where": [
+   {"at":{"on":"earth","point":[-0.125,51.508]},"source":"natural-earth"}
+  ]},
+ {"id": "paris",
+  "tags": ["city"],
+  "name": "Paris",
+  "say": "Its people took the Bastille in 1789 and set off the French Revolution. It held perhaps 300,000 people in 1382 and over 2 million in 1875, after its centre had been rebuilt.",
+  "when": "-0051~/..",
+  "same": {"atlas": "city-1078"},
+  "matters": {"across":8000000,"over":20000},
+  "arrive": {"when": "1789", "across": 4000000},
+  "source": "os-city-reform",
+  "note": "The start is about when the Romans took it, from general knowledge. From 1853 the rebuilding tore down many homes of workers.",
+  "where": [
+   {"at":{"on":"earth","point":[2.341,48.857]},"source":"natural-earth"}
+  ]},
+ {"id": "passy",
+  "tags": ["place"],
+  "name": "Passy",
+  "when": "1250~/..",
+  "matters": {"across":60000,"over":20000},
+  "source": "wp-place-passy",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[2.279,48.857]},"source":"natural-earth"}
+  ]},
+ {"id": "edinburgh",
+  "tags": ["place"],
+  "name": "Edinburgh",
+  "same": {"atlas": "city-415"},
+  "when": "1124~/..",
+  "matters": {"across":3000000,"over":20000},
+  "source": "wp-place-edinburgh",
+  "note": "It is dated from its first charter. There was a fort on the rock long before.",
+  "where": [
+   {"at":{"on":"earth","point":[-3.19,55.951]},"source":"natural-earth"}
+  ]},
+ {"id": "albany",
+  "tags": ["place"],
+  "name": "Albany",
+  "same": {"atlas": "city-28"},
+  "when": "1614/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-albany",
+  "note": "It is dated from the first Dutch fort. It became a city in 1686.",
+  "where": [
+   {"at":{"on":"earth","point":[-73.755,42.65]},"source":"natural-earth"}
+  ]},
+ {"id": "montreal",
+  "tags": ["place"],
+  "name": "Montreal",
+  "same": {"atlas": "city-944"},
+  "when": "1642-05-17/..",
+  "matters": {"across":3000000,"over":20000},
+  "source": "wp-place-montreal",
+  "where": [
+   {"at":{"on":"earth","point":[-73.554,45.505]},"source":"natural-earth"}
+  ]},
+ {"id": "cambridge",
+  "tags": ["place"],
+  "name": "Cambridge",
+  "when": "1630-12/..",
+  "matters": {"across":100000,"over":20000},
+  "source": "wp-place-cambridge",
+  "where": [
+   {"at":{"on":"earth","point":[-71.12,42.375]},"source":"natural-earth"}
+  ]},
+ {"id": "falmouth",
+  "tags": ["place"],
+  "name": "Falmouth",
+  "when": "1613~/..",
+  "matters": {"across":800000,"over":20000},
+  "source": "wp-place-falmouth",
+  "where": [
+   {"at":{"on":"earth","point":[-5.07,50.155]},"source":"natural-earth"}
+  ]},
+ {"id": "portsmouth",
+  "tags": ["place"],
+  "name": "Portsmouth",
+  "same": {"atlas": "city-1132"},
+  "when": "1180~/..",
+  "matters": {"across":800000,"over":20000},
+  "source": "wp-place-portsmouth",
+  "where": [
+   {"at":{"on":"earth","point":[-1.1,50.795]},"source":"natural-earth"}
+  ]},
+ {"id": "southampton",
+  "tags": ["place"],
+  "name": "Southampton",
+  "same": {"atlas": "city-1319"},
+  "when": "09XX/..",
+  "matters": {"across":600000,"over":20000},
+  "source": "wp-place-southampton",
+  "note": "It is dated from the walled town of the tenth century. Romans and Saxons had lived near by.",
+  "where": [
+   {"at":{"on":"earth","point":[-1.404,50.9]},"source":"natural-earth"}
+  ]},
+ {"id": "plymouth",
+  "tags": ["place"],
+  "name": "Plymouth",
+  "same": {"atlas": "city-1117"},
+  "when": "1086/..",
+  "matters": {"across":1000000,"over":20000},
+  "source": "wp-place-plymouth",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[-4.14,50.37]},"source":"natural-earth"}
+  ]},
+ {"id": "le-havre",
+  "tags": ["place"],
+  "name": "Le Havre",
+  "same": {"atlas": "city-779"},
+  "when": "1517/..",
+  "matters": {"across":800000,"over":20000},
+  "source": "wp-place-le-havre",
+  "where": [
+   {"at":{"on":"earth","point":[0.107,49.494]},"source":"natural-earth"}
+  ]},
+ {"id": "auray",
+  "tags": ["place"],
+  "name": "Auray",
+  "when": "12XX/..",
+  "matters": {"across":600000,"over":20000},
+  "source": "wp-place-auray",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[-2.98,47.667]},"source":"natural-earth"}
+  ]},
+ {"id": "nantes",
+  "tags": ["place"],
+  "name": "Nantes",
+  "same": {"atlas": "city-983"},
+  "when": "-0099~/..",
+  "matters": {"across":1200000,"over":20000},
+  "source": "wp-place-nantes",
+  "note": "A tribe settled here about 100 BC. A town is certain only from the first century AD.",
+  "where": [
+   {"at":{"on":"earth","point":[-1.553,47.218]},"source":"natural-earth"}
+  ]},
+ {"id": "bordeaux",
+  "tags": ["place"],
+  "name": "Bordeaux",
+  "same": {"atlas": "city-198"},
+  "when": "-0299~/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-bordeaux",
+  "where": [
+   {"at":{"on":"earth","point":[-0.58,44.84]},"source":"natural-earth"}
+  ]},
+ {"id": "marly",
+  "tags": ["place"],
+  "name": "Marly-la-Ville",
+  "matters": {"across":150000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[2.5,49.083]}}
+  ]},
+ {"id": "dublin",
+  "tags": ["place"],
+  "name": "Dublin",
+  "same": {"atlas": "city-395"},
+  "when": "0841/..",
+  "matters": {"across":2000000,"over":20000},
+  "source": "wp-place-dublin",
+  "note": "It is dated from the first camp of the Vikings. Ireland itself counts from 988.",
+  "where": [
+   {"at":{"on":"earth","point":[-6.26,53.345]},"source":"natural-earth"}
+  ]},
+ {"id": "amsterdam",
+  "tags": ["city"],
+  "name": "Amsterdam",
+  "say": "In the 1600s no city was richer. Its companies traded in Asia and the Americas. It grew from about 48,000 people in 1600 to perhaps 200,000 in 1662.",
+  "when": "1275~/..",
+  "same": {"atlas": "city-56"},
+  "matters": {"across":2000000,"over":20000},
+  "arrive": {"when": "1662", "across": 4000000},
+  "source": "os-us-dutch",
+  "note": "The start is the year in which it is first named, from general knowledge.",
+  "where": [
+   {"at":{"on":"earth","point":[4.9,52.372]},"source":"natural-earth"}
+  ]},
+ {"id": "leiden",
+  "tags": ["place"],
+  "name": "Leiden",
+  "same": {"atlas": "city-786"},
+  "when": "10XX/..",
+  "matters": {"across":200000,"over":20000},
+  "source": "wp-place-leiden",
+  "note": "It is dated from the small fort on its mound. Nobody knows when the town began.",
+  "where": [
+   {"at":{"on":"earth","point":[4.494,52.158]},"source":"natural-earth"}
+  ]},
+ {"id": "brussels",
+  "tags": ["place"],
+  "name": "Brussels",
+  "same": {"atlas": "city-225"},
+  "when": "0979/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-brussels",
+  "note": "This is the official date. A legend puts the first village about 580.",
+  "where": [
+   {"at":{"on":"earth","point":[4.35,50.847]},"source":"natural-earth"}
+  ]},
+ {"id": "pyrmont",
+  "tags": ["place"],
+  "name": "Bad Pyrmont",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[9.252,51.987]}}
+  ]},
+ {"id": "hanover",
+  "tags": ["place"],
+  "name": "Hanover",
+  "same": {"atlas": "city-546"},
+  "when": "1241/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-hanover",
+  "note": "It is dated from its rights as a town. The village is older.",
+  "where": [
+   {"at":{"on":"earth","point":[9.735,52.372]},"source":"natural-earth"}
+  ]},
+ {"id": "cologne",
+  "tags": ["place"],
+  "name": "Cologne",
+  "same": {"atlas": "city-320"},
+  "when": "-0037/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-cologne",
+  "where": [
+   {"at":{"on":"earth","point":[6.957,50.938]},"source":"natural-earth"}
+  ]},
+ {"id": "ferney",
+  "tags": ["place"],
+  "name": "Ferney",
+  "when": "13XX/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-ferney",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[6.108,46.256]},"source":"natural-earth"}
+  ]},
+ {"id": "geneva",
+  "tags": ["place"],
+  "name": "Geneva",
+  "same": {"atlas": "city-477"},
+  "when": "-0120/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-geneva",
+  "note": "It is dated from when Rome took it. The town was there already.",
+  "where": [
+   {"at":{"on":"earth","point":[6.143,46.204]},"source":"natural-earth"}
+  ]},
+ {"id": "potsdam",
+  "tags": ["place"],
+  "name": "Potsdam",
+  "same": {"atlas": "city-1134"},
+  "when": "0993/..",
+  "matters": {"across":1500000,"over":20000},
+  "source": "wp-place-potsdam",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[13.04,52.4]},"source":"natural-earth"}
+  ]},
+ {"id": "cirey",
+  "tags": ["place"],
+  "name": "Cirey",
+  "when": "10XX/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-cirey",
+  "note": "It is dated from the first castle. The house of today was begun in 1642.",
+  "where": [
+   {"at":{"on":"earth","point":[4.946,48.403]},"source":"natural-earth"}
+  ]},
+ {"id": "braintree",
+  "tags": ["place"],
+  "name": "Braintree",
+  "when": "1625/..",
+  "matters": {"across":120000,"over":20000},
+  "source": "wp-place-braintree",
+  "where": [
+   {"at":{"on":"earth","point":[-71,42.24]},"source":"natural-earth"}
+  ]},
+ {"id": "mount-vernon",
+  "tags": ["place"],
+  "name": "Mount Vernon",
+  "when": "1734~/..",
+  "matters": {"across":1000000,"over":20000},
+  "source": "wp-place-mount-vernon",
+  "note": "It is dated from the first house. The family had the land from 1674.",
+  "where": [
+   {"at":{"on":"earth","point":[-77.086,38.708]},"source":"natural-earth"}
+  ]},
+ {"id": "monticello",
+  "tags": ["place"],
+  "name": "Monticello",
+  "when": "1768/..",
+  "matters": {"across":1000000,"over":20000},
+  "source": "wp-place-monticello",
+  "where": [
+   {"at":{"on":"earth","point":[-78.452,38.008]},"source":"natural-earth"}
+  ]},
+ {"id": "williamsburg",
+  "tags": ["place"],
+  "name": "Williamsburg",
+  "names": [{"name": "Middle Plantation", "when": "1632/1699"}],
+  "when": "1632/..",
+  "matters": {"across":800000,"over":20000},
+  "source": "wp-place-williamsburg",
+  "where": [
+   {"at":{"on":"earth","point":[-76.7,37.271]},"source":"natural-earth"}
+  ]},
+ {"id": "richmond",
+  "tags": ["place"],
+  "name": "Richmond",
+  "when": "1737/..",
+  "matters": {"across":1000000,"over":20000},
+  "source": "wp-place-richmond",
+  "where": [
+   {"at":{"on":"earth","point":[-77.436,37.54]},"source":"natural-earth"}
+  ]},
+ {"id": "trenton",
+  "tags": ["place"],
+  "name": "Trenton",
+  "same": {"atlas": "city-1445"},
+  "when": "1679/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-trenton",
+  "where": [
+   {"at":{"on":"earth","point":[-74.763,40.22]},"source":"natural-earth"}
+  ]},
+ {"id": "morristown",
+  "tags": ["place"],
+  "name": "Morristown",
+  "when": "1715/..",
+  "matters": {"across":400000,"over":20000},
+  "source": "wp-place-morristown",
+  "where": [
+   {"at":{"on":"earth","point":[-74.481,40.797]},"source":"natural-earth"}
+  ]},
+ {"id": "valley-forge",
+  "tags": ["place"],
+  "name": "Valley Forge",
+  "when": "1742/..",
+  "matters": {"across":300000,"over":20000},
+  "source": "wp-place-valley-forge",
+  "where": [
+   {"at":{"on":"earth","point":[-75.45,40.1]},"source":"natural-earth"}
+  ]},
+ {"id": "newburgh",
+  "tags": ["place"],
+  "name": "Newburgh",
+  "same": {"atlas": "city-994"},
+  "when": "1709/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-newburgh",
+  "where": [
+   {"at":{"on":"earth","point":[-74.01,41.503]},"source":"natural-earth"}
+  ]},
+ {"id": "yorktown",
+  "tags": ["place"],
+  "name": "Yorktown",
+  "when": "1691/..",
+  "matters": {"across":600000,"over":20000},
+  "source": "wp-place-yorktown",
+  "where": [
+   {"at":{"on":"earth","point":[-76.507,37.234]},"source":"natural-earth"}
+  ]},
+ {"id": "annapolis",
+  "tags": ["place"],
+  "name": "Annapolis",
+  "names": [{"name": "Providence", "when": "1649/1694"}],
+  "when": "1649/..",
+  "matters": {"across":700000,"over":20000},
+  "source": "wp-place-annapolis",
+  "where": [
+   {"at":{"on":"earth","point":[-76.492,38.978]},"source":"natural-earth"}
+  ]},
+ {"id": "bethlehem",
+  "tags": ["place"],
+  "name": "Bethlehem",
+  "when": "1741-12-24/..",
+  "matters": {"across":400000,"over":20000},
+  "source": "wp-place-bethlehem",
+  "where": [
+   {"at":{"on":"earth","point":[-75.381,40.618]},"source":"natural-earth"}
+  ]},
+ {"id": "gnadenhutten",
+  "tags": ["place"],
+  "name": "Gnadenhütten",
+  "when": "1745/..",
+  "matters": {"across":400000,"over":20000},
+  "source": "wp-place-gnadenhutten",
+  "note": "The mission was destroyed on 24 November 1755.",
+  "where": [
+   {"at":{"on":"earth","point":[-75.72,40.826]},"source":"natural-earth"}
+  ]},
+ {"id": "lancaster",
+  "tags": ["place"],
+  "name": "Lancaster",
+  "same": {"atlas": "city-772"},
+  "when": "1729/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-lancaster",
+  "note": "People had settled near by from the 1720s.",
+  "where": [
+   {"at":{"on":"earth","point":[-76.306,40.038]},"source":"natural-earth"}
+  ]},
+ {"id": "frederick",
+  "tags": ["place"],
+  "name": "Frederick",
+  "when": "1745/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-frederick",
+  "where": [
+   {"at":{"on":"earth","point":[-77.411,39.414]},"source":"natural-earth"}
+  ]},
+ {"id": "canajoharie",
+  "tags": ["place"],
+  "name": "Canajoharie",
+  "matters": {"across":600000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-74.572,42.905]}}
+  ]},
+ {"id": "lake-george",
+  "tags": ["place"],
+  "name": "Lake George",
+  "matters": {"across":500000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-73.713,43.42]}}
+  ]},
+ {"id": "bridgetown",
+  "tags": ["place"],
+  "name": "Bridgetown",
+  "when": "1628/..",
+  "matters": {"across":3000000,"over":20000},
+  "source": "wp-place-bridgetown",
+  "where": [
+   {"at":{"on":"earth","point":[-59.615,13.1]},"source":"natural-earth"}
+  ]},
+ {"id": "leeds",
+  "tags": ["place"],
+  "name": "Leeds",
+  "same": {"atlas": "city-782"},
+  "when": "0731~/..",
+  "matters": {"across":1000000,"over":20000},
+  "source": "wp-place-leeds",
+  "note": "It is dated from Bede, who wrote of the district. That he wrote about 731 is general knowledge.",
+  "where": [
+   {"at":{"on":"earth","point":[-1.549,53.8]},"source":"natural-earth"}
+  ]},
+ {"id": "warrington",
+  "tags": ["place"],
+  "name": "Warrington",
+  "same": {"atlas": "city-1523"},
+  "when": "1086/..",
+  "matters": {"across":600000,"over":20000},
+  "source": "wp-place-warrington",
+  "note": "It is dated from the Domesday Book. The Romans had a settlement near by.",
+  "where": [
+   {"at":{"on":"earth","point":[-2.597,53.39]},"source":"natural-earth"}
+  ]},
+ {"id": "calne",
+  "tags": ["place"],
+  "name": "Calne",
+  "when": "0978/..",
+  "matters": {"across":500000,"over":20000},
+  "source": "wp-place-calne",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[-2.005,51.437]},"source":"natural-earth"}
+  ]},
+ {"id": "birmingham",
+  "tags": ["place"],
+  "name": "Birmingham",
+  "same": {"atlas": "city-185"},
+  "when": "0600~/..",
+  "matters": {"across":1200000,"over":20000},
+  "source": "wp-place-birmingham",
+  "where": [
+   {"at":{"on":"earth","point":[-1.9,52.48]},"source":"natural-earth"}
+  ]},
+ {"id": "cape-town",
+  "tags": ["city"],
+  "name": "Cape Town",
+  "say": "The Dutch East India Company founded it in 1652, on the way round Africa. Britain took the colony over in 1806. In 1900 it held perhaps 150,000 people.",
+  "when": "1652/..",
+  "same": {"atlas": "city-255"},
+  "matters": {"across":8000000,"over":20000},
+  "arrive": {"when": "1806", "across": 4000000},
+  "source": "wp-oldest-cities",
+  "where": [
+   {"at":{"on":"earth","point":[18.424,-33.92]},"source":"natural-earth"}
+  ]},
+ {"id": "tahiti",
+  "tags": ["place"],
+  "name": "Tahiti",
+  "matters": {"across":10000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-149.5,-17.5]}}
+  ]},
+ {"id": "batavia",
+  "tags": ["city"],
+  "name": "Jakarta",
+  "names": [{"name": "Batavia", "when": "1619/1942"}],
+  "say": "The Dutch founded it as Batavia in 1619, had enslaved people from the Banda islands work on it, and ran their Asian trade from it. In 1793 it held perhaps 55,000 people.",
+  "when": "1619/..",
+  "same": {"atlas": "city-633"},
+  "matters": {"across":8000000,"over":20000},
+  "arrive": {"when": "1700~", "across": 4000000},
+  "source": "os-malacca",
+  "note": "A port stood here long before the Dutch. The year of the new name is from Wikipedia’s page on Jakarta.",
+  "where": [
+   {"at":{"on":"earth","point":[106.83,-6.13]},"source":"natural-earth"}
+  ]},
+ {"id": "madeira",
+  "tags": ["place"],
+  "name": "Madeira",
+  "matters": {"across":5000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-16.91,32.65]}}
+  ]},
+ {"id": "rio",
+  "tags": ["city"],
+  "name": "Rio de Janeiro",
+  "say": "The Portuguese court fled here in 1808, and for the first time a European empire was ruled from America. It grew from perhaps 44,000 people in 1800 to over a million in 1914.",
+  "when": "1565/..",
+  "same": {"atlas": "city-1191"},
+  "matters": {"across":8000000,"over":20000},
+  "arrive": {"when": "1808", "across": 4000000},
+  "source": "os-brazil-free",
+  "note": "The founding year is from general knowledge.",
+  "where": [
+   {"at":{"on":"earth","point":[-43.17,-22.9]},"source":"natural-earth"}
+  ]},
+ {"id": "botany-bay",
+  "tags": ["place"],
+  "name": "Botany Bay",
+  "matters": {"across":6000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[151.2,-34]}}
+  ]},
+ {"id": "kealakekua",
+  "tags": ["place"],
+  "name": "Kealakekua Bay",
+  "matters": {"across":6000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[-155.93,19.48]}}
+  ]},
+ {"id": "queen-charlotte",
+  "tags": ["place"],
+  "name": "Queen Charlotte Sound",
+  "matters": {"across":5000000,"over":20000},
+  "source": "natural-earth",
+  "where": [
+   {"at":{"on":"earth","point":[174.25,-41.1]}}
+  ]},
+ {"id": "kaifeng",
+  "tags": ["city"],
+  "name": "Kaifeng",
+  "names": [{"name": "Bianjing", "when": "0960/1127"}],
+  "say": "As Bianjing it was the capital of the Northern Song from 960 to 1127. About 1100 it held perhaps 440,000 people, more than nearly any other city.",
+  "when": "-0499~/..",
+  "same": {"atlas": "city-659"},
+  "matters": {"across": 3000000.0, "over": 20000},
+  "arrive": {"when": "1100~", "across": 4000000},
+  "source": "wp-capitals-china",
+  "note": "The start is the first year for which the city data has a size.",
+  "where": [
+   {"at":{"on":"earth","point":[114.35,34.79]},"source":"natural-earth"}
+  ]},
+ {"id": "bath",
+  "tags": ["place"],
+  "name": "Bath",
+  "same": {"atlas": "city-139"},
+  "when": "0060~/..",
+  "matters": {"across": 600000.0, "over": 20000},
+  "source": "wp-place-bath",
+  "where": [
+   {"at":{"on":"earth","point":[-2.36,51.38]},"source":"natural-earth"}
+  ]},
+ {"id": "sunderland",
+  "tags": ["place"],
+  "name": "Sunderland",
+  "same": {"atlas": "city-1346"},
+  "when": "0674~/..",
+  "matters": {"across": 600000.0, "over": 20000},
+  "source": "wp-place-sunderland",
+  "where": [
+   {"at":{"on":"earth","point":[-1.38,54.91]},"source":"natural-earth"}
+  ]},
+ {"id": "datchet",
+  "tags": ["place"],
+  "name": "Datchet",
+  "when": "0990~/..",
+  "matters": {"across": 200000.0, "over": 20000},
+  "source": "wp-place-datchet",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[-0.579,51.484]},"source":"natural-earth"}
+  ]},
+ {"id": "old-windsor",
+  "tags": ["place"],
+  "name": "Old Windsor",
+  "when": "08XX/..",
+  "matters": {"across": 200000.0, "over": 20000},
+  "source": "wp-place-old-windsor",
+  "note": "It is dated from what has been dug up.",
+  "where": [
+   {"at":{"on":"earth","point":[-0.58,51.46]},"source":"natural-earth"}
+  ]},
+ {"id": "slough",
+  "tags": ["place"],
+  "name": "Slough",
+  "when": "1195/..",
+  "matters": {"across": 200000.0, "over": 20000},
+  "source": "wp-place-slough",
+  "note": "It is dated from when it is first written of, and may be older.",
+  "where": [
+   {"at":{"on":"earth","point":[-0.595,51.51]},"source":"natural-earth"}
+  ]}
+]

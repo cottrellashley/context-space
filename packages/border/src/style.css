@@ -1,0 +1,51 @@
+.mind { position: absolute; z-index: 1; overflow: hidden; background: var(--paper); color: var(--ink); }
+.mind canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+.mind-draw { touch-action: none; cursor: grab; outline: none; }
+.mind-draw:active { cursor: grabbing; }
+.mind-draw:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.mind-names { pointer-events: none; }
+.mind-head { position: absolute; left: 28px; top: 15px; right: 28px; display: grid; justify-items: start; pointer-events: none; text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper), 0 0 7px var(--paper); }
+.mind-head h2 { margin: 0 0 2px; font: 400 30px/1.15 "TS Display", serif; }
+.mind-head p { margin: 0; max-width: 300px; }
+.mind-head button { text-align: left; margin-top: 5px; padding: 4px 0 1px; border-bottom: 1px solid var(--rule-2); line-height: 1.3; pointer-events: auto; text-shadow: inherit; }
+.mind-small .mind-head { left: 16px; top: 10px; right: 56px; }
+.mind-small .mind-head h2 { font-size: 24px; }
+.mind-small .mind-head p, .mind-small .mind-head button { font-size: 16px; }
+.divide { position: absolute; z-index: 2; outline: none; touch-action: none; }
+.divide::before { content: ""; position: absolute; background: var(--ink); left: -0.65px; width: 1.3px; top: 0; bottom: 0; }
+.divide::after { content: ""; position: absolute; left: -9px; width: 18px; top: 0; bottom: 0; cursor: col-resize; }
+.divide-flat::before { left: 0; right: 0; width: auto; top: -0.65px; height: 1.3px; bottom: auto; }
+.divide-flat::after { left: 0; right: 0; width: auto; top: -10px; height: 20px; bottom: auto; cursor: row-resize; }
+.divide-edge::before { visibility: hidden; }
+.divide canvas { position: absolute; z-index: 1; cursor: col-resize; }
+.divide-flat canvas { cursor: row-resize; }
+.divide:focus-visible canvas { outline: 2px solid var(--accent); border-radius: 50%; }
+/* what is behind the words is kept faint, so that they can be read */
+.mind-head::before { content: ""; position: absolute; z-index: -1; inset: -30px auto -34px -60px; width: 440px; max-width: calc(100% + 100px); background: radial-gradient(closest-side, var(--paper) 40%, transparent); opacity: 0.86; }
+.mind-head { isolation: isolate; }
+/* the rules have lines to drag at the foot, like the line of time */
+.rule-foot { position: absolute; left: calc(var(--map-over, 0px) + 28px); right: 64px; bottom: 14px; display: grid; gap: 4px; max-width: 460px; text-shadow: 0 0 4px var(--th-maths-flat), 0 0 4px var(--th-maths-flat); }
+.rule-knob { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: baseline; }
+.rule-knob[hidden], .rule-foot[hidden] { display: none; }
+.rule-knob output { white-space: nowrap; font-style: italic; }
+.rule-line { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat; cursor: pointer; }
+.rule-line::-webkit-slider-runnable-track { height: 30px; background: none; }
+.rule-line::-moz-range-track { height: 30px; background: none; }
+.rule-line::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 17px; height: 17px; margin-top: 6.5px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--hi); box-shadow: none; }
+.rule-line::-moz-range-thumb { box-sizing: border-box; width: 17px; height: 17px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--hi); }
+.rule-line:focus-visible { outline: none; }
+.rule-line:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rule-said { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.rule-said p { margin: 0; font-style: italic; }
+.rule-said button { flex: none; padding: 2px 0 1px; border-bottom: 1px solid var(--rule-2); line-height: 1.3; }
+.mind-over.mind-rule .mind-head p { display: none; }
+.mind-over.mind-rule .mind-head button { margin-top: 2px; padding-top: 3px; max-width: 200px; text-align: left; }
+.mind-small .rule-foot { left: calc(var(--map-over, 0px) + 16px); right: 66px; bottom: 18px; gap: 0; font-size: 15px; }
+/* on a phone the map is at the right, on the line between the two worlds */
+.mind-small.mind-over .rule-foot { right: calc(var(--map-corner-w, 100px) + 8px); }
+.mind-small .rule-line { height: 26px; }
+.mind-small .rule-line::-webkit-slider-runnable-track { height: 26px; }
+.mind-small .rule-line::-webkit-slider-thumb { margin-top: 4.5px; }
+.mind-small .rule-said { display: none; }
+.mind-small .rule-told .rule-said { display: flex; }
+.tether { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }

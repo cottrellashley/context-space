@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/eye",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "An eye drawn with a pen, from any side and at any size.",
+  "exports": "./src/index.ts"
+}

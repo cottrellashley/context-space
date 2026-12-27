@@ -1,0 +1,34 @@
+{"assets": [
+ {"id": "ford-model-t",
+  "tags": ["car", "engineering"],
+  "name": "The Ford Model T",
+  "say": "A car made so quickly, and so much alike, that ordinary people could buy one. About fifteen million were built.",
+  "when": "1908-10-01/1927-05-26",
+  "size": 3.4,
+  "matters": {"across": 8000000.0, "over": 300},
+  "map": {"region": "history", "complexity": 0.8},
+  "arrive": {"when": "1913-10-07", "across": 2000000.0},
+  "source": "wp-model-t",
+  "note": "The page gives two dates for the end, in May and in August 1927, and two different totals. A last few were built in Ireland that December.",
+  "where": [
+   {"at": {"on": "earth", "point": [-83.066, 42.368]}, "when": "1908-10-01/1910~", "title": "Piquette Avenue, Detroit", "say": "The first ones are built by hand, eleven in the first month."},
+   {"at": {"on": "earth", "point": [-83.099, 42.41]}, "when": "1910~/1927-05-26", "title": "Highland Park", "say": "Ford moves to a larger factory at Highland Park."}
+  ]},
+ {"id": "moving-assembly-line",
+  "tags": ["event", "engineering"],
+  "name": "The moving assembly line",
+  "say": "The cars now come to the workers, and not the workers to the cars.",
+  "when": "1913-10-07",
+  "matters": {"across": 6000000.0, "over": 200},
+  "map": {"region": "history", "complexity": 0.8},
+  "source": "wp-model-t",
+  "where": [
+   {"at": {"on": "earth", "point": [-83.099, 42.41]}}
+  ],
+  "links": [
+   {"as": "about", "to": "ford-model-t"}
+  ]}
+],
+"sources": {
+ "wp-model-t": {"title": "Ford Model T, Wikipedia", "url": "https://en.wikipedia.org/wiki/Ford_Model_T", "read": "2026-12-26"}
+}}

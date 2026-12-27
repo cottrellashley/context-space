@@ -1,0 +1,3439 @@
+{
+ "about": "Facts for one continuous drawing from the Big Bang to a settled Solar System. confidence: measured = observed, or read from rock, starlight or star ages; modelled = from a published model, fit or simple arithmetic on one; guess = our own figure. A guess that names a source sits near a range, date or trend in that source, but the figure is ours. low and high are published limits or rival estimates where found, else null. Times after the Big Bang are turned into Ma with the Planck 2018 model and an age of 13787. Times after the first solids are counted from 4567.3 Ma. Pages were read through a text extractor that often cut off the last part of long papers, so full means the body of the paper and not the abstract alone; check figures against the original before quoting them. The giant planet instability is drawn at 4507.3 Ma, a choice within 4560 to 4467.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "planck-2020": {
+   "cite": "Planck Collaboration, 2020, Planck 2018 results. VI. Cosmological parameters, Astronomy & Astrophysics 641, A6 (Table 2, last column)",
+   "url": "https://arxiv.org/pdf/1807.06209",
+   "licence": null,
+   "read": "full"
+  },
+  "fixsen-2009": {
+   "cite": "Fixsen D.J., 2009, The temperature of the cosmic microwave background, Astrophysical Journal",
+   "url": "https://pdf.arxiv.org/pdf/0911.1955",
+   "licence": null,
+   "read": "full"
+  },
+  "madau-2014": {
+   "cite": "Madau P. & Dickinson M., 2014, Cosmic star-formation history, Annual Review of Astronomy and Astrophysics 52, 415",
+   "url": "https://ned.ipac.caltech.edu/level5/March14/Madau/Madau5.html",
+   "licence": null,
+   "read": "full"
+  },
+  "madau-2017": {
+   "cite": "Madau P. & Fragos T., 2017, Radiation backgrounds at cosmic dawn: X-rays from compact binaries, Astrophysical Journal (equation 1, an update of Madau & Dickinson 2014)",
+   "url": "https://arxiv.org/pdf/1606.07887",
+   "licence": null,
+   "read": "full"
+  },
+  "donnan-2024": {
+   "cite": "Donnan C.T. et al., 2024, JWST PRIMER: a new multi-field determination of the evolving galaxy UV luminosity function at redshifts 9-15",
+   "url": "https://arxiv.org/html/2403.03171v3",
+   "licence": null,
+   "read": "full"
+  },
+  "klessen-2023": {
+   "cite": "Klessen R.S. & Glover S.C.O., 2023, The first stars: formation, properties, and impact, Annual Review of Astronomy and Astrophysics",
+   "url": "https://ar5iv.labs.arxiv.org/html/2303.12500",
+   "licence": null,
+   "read": "full"
+  },
+  "naidu-2025": {
+   "cite": "Naidu R.P. et al., 2025, A cosmic miracle: a remarkably luminous galaxy at z = 14.44",
+   "url": "https://arxiv.org/abs/2505.11263v2",
+   "licence": null,
+   "read": "abstract"
+  },
+  "umeda-2025": {
+   "cite": "Umeda H. et al., 2025, Probing the cosmic reionization history with JWST: Gunn-Peterson and Lyman-alpha damping wing absorption at 4.5 < z < 13",
+   "url": "https://arxiv.org/pdf/2504.04683",
+   "licence": null,
+   "read": "full"
+  },
+  "bosman-2022": {
+   "cite": "Bosman S.E.I. et al., 2022, Hydrogen reionisation ends by z = 5.3, MNRAS",
+   "url": "https://arxiv.org/pdf/2108.03699",
+   "licence": null,
+   "read": "full"
+  },
+  "xiang-2022": {
+   "cite": "Xiang M. & Rix H.-W., 2022, A time-resolved picture of our Milky Way's early formation history, Nature 603, 599",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8942851/",
+   "licence": null,
+   "read": "full"
+  },
+  "donlon-2023": {
+   "cite": "Donlon T. et al., 2023, The debris of the \"last major merger\" is dynamically young, arXiv:2310.09376",
+   "url": "https://arxiv.org/pdf/2310.09376",
+   "licence": null,
+   "read": "abstract"
+  },
+  "xiang-2025": {
+   "cite": "Xiang M. et al., 2025, The formation and survival of the Milky Way's oldest stellar disk, Nature Astronomy (arXiv version read)",
+   "url": "https://arxiv.org/html/2410.09705v1",
+   "licence": null,
+   "read": "full"
+  },
+  "rusta-2024": {
+   "cite": "Rusta E. et al., 2024, Linking high-z and low-z: are we observing the progenitors of the Milky Way with JWST?",
+   "url": "https://arxiv.org/pdf/2407.06255",
+   "licence": null,
+   "read": "full"
+  },
+  "van-dokkum-2013": {
+   "cite": "van Dokkum P.G. et al., 2013, The assembly of Milky Way-like galaxies since z ~ 2.5, Astrophysical Journal Letters",
+   "url": "https://ar5iv.arxiv.org/html/1304.2391",
+   "licence": null,
+   "read": "full"
+  },
+  "tan-2024": {
+   "cite": "Tan V.Y.Y. et al., 2024, Resolved mass assembly and star formation in Milky Way progenitors since z = 5 from JWST/CANUCS",
+   "url": "https://arxiv.org/html/2412.07829v2",
+   "licence": null,
+   "read": "full"
+  },
+  "bland-hawthorn-2016": {
+   "cite": "Bland-Hawthorn J. & Gerhard O., 2016, The Galaxy in context: structural, kinematic, and integrated properties, Annual Review of Astronomy and Astrophysics",
+   "url": "https://ar5iv.arxiv.org/html/1602.07702",
+   "licence": null,
+   "read": "full"
+  },
+  "snaith-2015": {
+   "cite": "Snaith O. et al., 2015, Reconstructing the star formation history of the Milky Way disc(s) from chemical abundances, Astronomy & Astrophysics",
+   "url": "https://arxiv.org/pdf/1410.3829",
+   "licence": null,
+   "read": "full"
+  },
+  "frankel-2019": {
+   "cite": "Frankel N. et al., 2019, The inside-out growth of the Galactic disk, Astrophysical Journal",
+   "url": "https://ar5iv.labs.arxiv.org/html/1909.07118",
+   "licence": null,
+   "read": "full"
+  },
+  "mirabal-2026": {
+   "cite": "Mirabal D. et al., 2026, A two-stage settling of the Milky Way disk revealed by precise ChronoGal ages, arXiv:2610.03164",
+   "url": "https://arxiv.org/pdf/2610.03164",
+   "licence": null,
+   "read": "full"
+  },
+  "belokurov-2022": {
+   "cite": "Belokurov V. & Kravtsov A., 2022, From dawn till disk: Milky Way's turbulent youth revealed by the APOGEE+Gaia data, MNRAS",
+   "url": "https://ar5iv.labs.arxiv.org/html/2203.04980",
+   "licence": null,
+   "read": "full"
+  },
+  "nepal-2024": {
+   "cite": "Nepal S. et al., 2024, Discovery of the local counterpart of disc galaxies at z > 4: the oldest thin disc of the Milky Way using Gaia-RVS, Astronomy & Astrophysics 688, A167",
+   "url": "https://web3.arxiv.org/abs/2402.00561",
+   "licence": null,
+   "read": "abstract"
+  },
+  "nepal-2024b": {
+   "cite": "Nepal S. et al., 2024, Insights from super-metal-rich stars: is the Milky Way bar young?, Astronomy & Astrophysics",
+   "url": "https://web3.arxiv.org/abs/2311.16993",
+   "licence": null,
+   "read": "abstract"
+  },
+  "sanders-2024": {
+   "cite": "Sanders J.L. et al., 2024, The epoch of the Milky Way's bar formation: dynamical modelling of Mira variables in the nuclear stellar disc, MNRAS 530, 2972",
+   "url": "https://ar5iv.labs.arxiv.org/html/2311.00035",
+   "licence": null,
+   "read": "full"
+  },
+  "deason-2024": {
+   "cite": "Deason A.J. & Belokurov V., 2024, Galactic archaeology with Gaia, New Astronomy Reviews",
+   "url": "https://arxiv.org/html/2402.12443v2",
+   "licence": null,
+   "read": "full"
+  },
+  "tsukui-2025": {
+   "cite": "Tsukui T. et al., 2025, The emergence of galactic thin and thick discs across cosmic history, MNRAS",
+   "url": "https://arxiv.org/html/2409.15909v2",
+   "licence": null,
+   "read": "full"
+  },
+  "kuhn-2024": {
+   "cite": "Kuhn V. et al., 2024, JWST reveals a surprisingly high fraction of galaxies being spiral-like at 0.5 <= z <= 4, Astrophysical Journal Letters 968, L15",
+   "url": "https://ar5iv.labs.arxiv.org/html/2312.12389",
+   "licence": null,
+   "read": "full"
+  },
+  "esa-2020": {
+   "cite": "European Space Agency, 25 May 2020, Galactic crash may have triggered Solar System formation (on Ruiz-Lara et al. 2020, Nature Astronomy)",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_crash_may_have_triggered_Solar_System_formation",
+   "licence": null,
+   "read": "full"
+  },
+  "tsujimoto-2026": {
+   "cite": "Tsujimoto T. et al., 2026, Solar twins in Gaia DR3 GSP-Spec II. Age distribution and its implications for the Sun's migration, Astronomy & Astrophysics",
+   "url": "https://arxiv.org/html/2603.11155v1",
+   "licence": null,
+   "read": "full"
+  },
+  "desch-2023": {
+   "cite": "Desch S.J. et al., 2023, Statistical chronometry of meteorites (paper giving the Pb-Pb age of t = 0), arXiv:2212.00390",
+   "url": "https://ar5iv.labs.arxiv.org/html/2212.00390",
+   "licence": null,
+   "read": "full"
+  },
+  "desch-2024": {
+   "cite": "Desch S. et al., 2024, The Sun's birth environment: context for meteoritics, Space Science Reviews",
+   "url": "https://link.springer.com/article/10.1007/s11214-024-01113-x",
+   "licence": null,
+   "read": "full"
+  },
+  "schonbachler-2025": {
+   "cite": "Schonbachler M. et al., 2025, Initial conditions of planet formation: time constraints from small bodies and the lifetime of reservoirs in the solar protoplanetary disk, Space Science Reviews",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12534327/",
+   "licence": null,
+   "read": "full"
+  },
+  "segura-2026": {
+   "cite": "Segura A. et al., 2026, Setting the stage: the early history of the Solar System, arXiv:2607.27543",
+   "url": "https://arxiv.org/pdf/2607.27543",
+   "licence": null,
+   "read": "full"
+  },
+  "raymond-2024": {
+   "cite": "Raymond S.N., 2024, The Solar System: structural overview, origins and evolution, arXiv:2404.14982",
+   "url": "https://arxiv.org/pdf/2404.14982",
+   "licence": null,
+   "read": "full"
+  },
+  "kruijer-2017": {
+   "cite": "Kruijer T.S. et al., 2017, Age of Jupiter inferred from the distinct genetics and formation times of meteorites, PNAS 114, 6712",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263",
+   "licence": null,
+   "read": "full"
+  },
+  "alibert-2018": {
+   "cite": "Alibert Y. et al., 2018, The formation of Jupiter by hybrid pebble-planetesimal accretion, Nature Astronomy 2, 873",
+   "url": "https://arxiv.org/pdf/1809.05383",
+   "licence": null,
+   "read": "full"
+  },
+  "batygin-2025": {
+   "cite": "Batygin K. & Adams F.C., 2025, Determination of Jupiter's primordial physical state, Nature Astronomy",
+   "url": "https://arxiv.org/abs/2505.12652v1",
+   "licence": null,
+   "read": "abstract"
+  },
+  "lund-2019": {
+   "cite": "Lund University, 2019, Jupiter's unknown journey revealed (on Pirani et al. 2019, Astronomy & Astrophysics 623, A169)",
+   "url": "https://www.lunduniversity.lu.se/article/jupiters-unknown-journey-revealed",
+   "licence": null,
+   "read": "full"
+  },
+  "weiss-2021": {
+   "cite": "Weiss B.P., Bai X.-N. & Fu R.R., 2021, History of the solar nebula from meteorite paleomagnetism, Science Advances 7",
+   "url": "https://arxiv.org/abs/2103.02011v1",
+   "licence": null,
+   "read": "abstract"
+  },
+  "walsh-2019": {
+   "cite": "Walsh K.J. & Levison H.F., 2019, Planetesimals to terrestrial planets: collisional evolution amidst a dissipating gas disk, Icarus",
+   "url": "https://ar5iv.arxiv.org/html/1908.00897",
+   "licence": null,
+   "read": "full"
+  },
+  "lunine-2009": {
+   "cite": "Lunine J.I. et al., 2009, Dynamical models of terrestrial planet formation, arXiv:0906.4369",
+   "url": "https://ar5iv.labs.arxiv.org/html/0906.4369",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2018": {
+   "cite": "Nesvorny D., 2018, Dynamical evolution of the early Solar System, Annual Review of Astronomy and Astrophysics 56, 137",
+   "url": "https://ar5iv.labs.arxiv.org/html/1807.06647",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2018b": {
+   "cite": "Nesvorny D. et al., 2018, Evidence for very early migration of the Solar System planets from the Patroclus-Menoetius binary Jupiter Trojan, Nature Astronomy 2, 878",
+   "url": "https://ar5iv.labs.arxiv.org/html/1809.04007",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2011": {
+   "cite": "Nesvorny D., 2011, Young Solar System's fifth giant planet?, Astrophysical Journal Letters",
+   "url": "https://arxiv.org/pdf/1109.2949",
+   "licence": null,
+   "read": "full"
+  },
+  "liu-2022": {
+   "cite": "Liu B., Raymond S.N. & Jacobson S.A., 2022, Early Solar System instability triggered by dispersal of the gaseous disk, Nature 604",
+   "url": "https://web3.arxiv.org/pdf/2205.02026",
+   "licence": null,
+   "read": "full"
+  },
+  "avdellidou-2024": {
+   "cite": "Avdellidou C. et al., 2024, Dating the Solar System's giant planet orbital instability using enstatite meteorites, Science",
+   "url": "https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/science.adg8092.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "mojzsis-2019": {
+   "cite": "Mojzsis S.J. et al., 2019, Onset of giant planet migration before 4480 million years ago, Astrophysical Journal 881, 44",
+   "url": "https://arxiv.org/pdf/1903.08825",
+   "licence": null,
+   "read": "full"
+  },
+  "raymond-2020": {
+   "cite": "Raymond S.N. & Nesvorny D., 2020, Origin and dynamical evolution of the asteroid belt, arXiv:2012.07932",
+   "url": "https://ar5iv.arxiv.org/html/2012.07932",
+   "licence": null,
+   "read": "full"
+  },
+  "booth-2009": {
+   "cite": "Booth M. et al., 2009, The history of the Solar System's debris disc: observable properties of the Kuiper belt, MNRAS",
+   "url": "https://ar5iv.arxiv.org/html/0906.3755",
+   "licence": null,
+   "read": "full"
+  },
+  "kenyon-2016": {
+   "cite": "Kenyon S.J. et al., 2016, Rocky planet formation: quick and neat, Astrophysical Journal",
+   "url": "https://ar5iv.arxiv.org/html/1608.05410",
+   "licence": null,
+   "read": "full"
+  },
+  "huang-2018": {
+   "cite": "Huang J. et al., 2018, The Disk Substructures at High Angular Resolution Project (DSHARP): II. Characteristics of annular substructures",
+   "url": "https://ar5iv.labs.arxiv.org/html/1812.04041",
+   "licence": null,
+   "read": "full"
+  },
+  "eso-2014": {
+   "cite": "European Southern Observatory, 2014, Revolutionary ALMA image reveals planetary genesis, eso1436",
+   "url": "https://www.eso.org/public/news/eso1436/",
+   "licence": null,
+   "read": "full"
+  },
+  "nimmo-2024": {
+   "cite": "Nimmo F. et al., 2024, Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-planets": {
+   "cite": "NASA Space Science Data Coordinated Archive, Planetary fact sheet (metric)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "licence": null,
+   "read": "dataset"
+  },
+  "wuchterl-2001": {
+   "cite": "Wuchterl G. & Klessen R.S., 2001, The first million years of the Sun: a calculation of formation and early evolution of a solar-mass star, Astrophysical Journal Letters",
+   "url": "https://arxiv.org/pdf/astro-ph/0109051",
+   "licence": null,
+   "read": "full"
+  },
+  "baraffe-1998": {
+   "cite": "Baraffe I. et al., 1998, Evolutionary models for solar metallicity low-mass stars, Astronomy & Astrophysics (Tables I and III, 1 solar mass)",
+   "url": "https://arxiv.org/pdf/astro-ph/9805009",
+   "licence": null,
+   "read": "full"
+  },
+  "bahcall-2001": {
+   "cite": "Bahcall J.N., Pinsonneault M.H. & Basu S., 2001, Solar models: current epoch and time dependences, neutrinos, and helioseismological properties, Astrophysical Journal",
+   "url": "https://ar5iv.labs.arxiv.org/html/astro-ph/0010346",
+   "licence": null,
+   "read": "full"
+  },
+  "schroder-2008": {
+   "cite": "Schroder K.-P. & Smith R.C., 2008, Distant future of the Sun and Earth revisited, MNRAS 386, 155",
+   "url": "https://ar5iv.arxiv.org/html/0801.4031",
+   "licence": null,
+   "read": "full"
+  },
+  "gudel-2007": {
+   "cite": "Gudel M., 2007, The Sun in time: activity and environment, Living Reviews in Solar Physics",
+   "url": "https://ar5iv.arxiv.org/html/0712.1763",
+   "licence": null,
+   "read": "full"
+  }
+ },
+ "assets": {
+  "universe": {
+   "curves": {
+    "size": {
+     "label": "Size of the universe",
+     "unit": "share of today's size (0 to 1)",
+     "meaning": "How far apart two distant points were compared with now. It says nothing about the total size, which is unknown. Starts 0.05 million years after the Big Bang because the size heads to zero there.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 13786.95,
+       "value": 0.000291,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 3440; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13786.9,
+       "value": 0.0004285,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 2330; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13786.8,
+       "value": 0.0006373,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 1570; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13786.63,
+       "value": 0.0009168,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "The background light is released, 0.37 million years after the Big Bang; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13786.3,
+       "value": 0.001341,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 745; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13785.7,
+       "value": 0.001961,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 509; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13784.5,
+       "value": 0.002952,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 338; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13782,
+       "value": 0.004587,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 217; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13777,
+       "value": 0.007172,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 138; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13767,
+       "value": 0.01126,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 87.8; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13747,
+       "value": 0.01775,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 55.3; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13717,
+       "value": 0.02567,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 38; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13687,
+       "value": 0.0325,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 29.8; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13637,
+       "value": 0.04251,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 22.5; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13587,
+       "value": 0.05145,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 18.4; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13507,
+       "value": 0.06432,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 14.5; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13387,
+       "value": 0.08152,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 11.3; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 13187,
+       "value": 0.1068,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 8.37; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 12987,
+       "value": 0.1293,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 6.73; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 12787,
+       "value": 0.15,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 5.66; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 12617,
+       "value": 0.1666,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 5; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 12287,
+       "value": 0.1967,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 4.08; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 11787,
+       "value": 0.2386,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 3.19; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 11087,
+       "value": 0.2922,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 2.42; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 10287,
+       "value": 0.3487,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 1.87; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 9287,
+       "value": 0.415,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 1.41; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 7787,
+       "value": 0.5092,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 0.964; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 6287,
+       "value": 0.6005,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 0.665; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 4787,
+       "value": 0.6916,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 0.446; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 4567.3,
+       "value": 0.7051,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 0.418; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 3287,
+       "value": 0.7843,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 0.275; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 1787,
+       "value": 0.8801,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Redshift 0.136; our integration of the Planck 2018 model"
+      },
+      {
+       "ma": 0,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "planck-2020",
+       "note": "Today, by definition"
+      }
+     ]
+    },
+    "background_temperature": {
+     "label": "Temperature of the background light",
+     "unit": "kelvin",
+     "meaning": "Temperature of the light left over from the hot beginning; about 3,000 K glows orange-white, below about 700 K it is invisible to the eye",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 13786.95,
+       "value": 9367.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 3440; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13786.9,
+       "value": 6360.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 2330; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13786.8,
+       "value": 4276.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 1570; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13786.63,
+       "value": 2973.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "The background light is released, 0.37 million years after the Big Bang; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13786.3,
+       "value": 2032.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 745; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13785.7,
+       "value": 1390.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 509; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13784.5,
+       "value": 923.3,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 338; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13782,
+       "value": 594.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 217; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13777,
+       "value": 380.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 138; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13767,
+       "value": 242.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 87.8; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13747,
+       "value": 153.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 55.3; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13717,
+       "value": 106.2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 38; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13687,
+       "value": 83.86,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 29.8; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13637,
+       "value": 64.11,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 22.5; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13587,
+       "value": 52.98,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 18.4; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13507,
+       "value": 42.37,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 14.5; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13387,
+       "value": 33.43,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 11.3; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 13187,
+       "value": 25.53,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 8.37; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 12987,
+       "value": 21.08,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 6.73; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 12787,
+       "value": 18.16,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 5.66; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 12617,
+       "value": 16.36,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 5; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 12287,
+       "value": 13.85,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 4.08; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 11787,
+       "value": 11.42,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 3.19; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 11087,
+       "value": 9.328,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 2.42; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 10287,
+       "value": 7.815,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 1.87; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 9287,
+       "value": 6.567,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 1.41; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 7787,
+       "value": 5.353,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 0.964; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 6287,
+       "value": 4.538,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 0.665; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 4787,
+       "value": 3.941,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 0.446; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 4567.3,
+       "value": 3.866,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 0.418; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 3287,
+       "value": 3.475,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 0.275; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 1787,
+       "value": 3.097,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "fixsen-2009",
+       "note": "Redshift 0.136; today's temperature times one plus redshift"
+      },
+      {
+       "ma": 0,
+       "value": 2.72548,
+       "low": 2.72491,
+       "high": 2.72605,
+       "confidence": "measured",
+       "source": "fixsen-2009",
+       "note": "Measured today, plus or minus 0.00057"
+      }
+     ]
+    },
+    "star_formation_density": {
+     "label": "Stars forming across the universe",
+     "unit": "solar masses per year per cubic megaparsec (comoving)",
+     "meaning": "How much gas turns into stars each year in a standard volume that stretches with the universe; Kroupa mix of star masses",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 13767.0,
+       "value": 1e-07,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "No stars yet; a small number so that a log scale works"
+      },
+      {
+       "ma": 13688.1,
+       "value": 1e-06,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "The very first stars; no measured rate, the figure is ours"
+      },
+      {
+       "ma": 13505.7,
+       "value": 6.31e-05,
+       "low": 9.78e-06,
+       "high": 0.000118,
+       "confidence": "measured",
+       "source": "donnan-2024",
+       "note": "Redshift 14.5, James Webb telescope counts; our conversion from ultraviolet light, with the 0.66 factor to a Kroupa mix of stars; tentative"
+      },
+      {
+       "ma": 13440.7,
+       "value": 0.000331,
+       "low": 0.000159,
+       "high": 0.000501,
+       "confidence": "measured",
+       "source": "donnan-2024",
+       "note": "Redshift 12.5, James Webb telescope counts; our conversion from ultraviolet light, with the 0.66 factor to a Kroupa mix of stars"
+      },
+      {
+       "ma": 13373.6,
+       "value": 0.001,
+       "low": 0.000631,
+       "high": 0.00138,
+       "confidence": "measured",
+       "source": "donnan-2024",
+       "note": "Redshift 11, James Webb telescope counts; our conversion from ultraviolet light, with the 0.66 factor to a Kroupa mix of stars"
+      },
+      {
+       "ma": 13315.8,
+       "value": 0.001,
+       "low": 0.000832,
+       "high": 0.00118,
+       "confidence": "measured",
+       "source": "donnan-2024",
+       "note": "Redshift 10, James Webb telescope counts; our conversion from ultraviolet light, with the 0.66 factor to a Kroupa mix of stars"
+      },
+      {
+       "ma": 13243.2,
+       "value": 0.00148,
+       "low": 0.00132,
+       "high": 0.00166,
+       "confidence": "measured",
+       "source": "donnan-2024",
+       "note": "Redshift 9, James Webb telescope counts; our conversion from ultraviolet light, with the 0.66 factor to a Kroupa mix of stars"
+      },
+      {
+       "ma": 13026.6,
+       "value": 0.00757,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 7, fitted curve through many surveys; the fit runs about twice as high as the Webb counts where they meet"
+      },
+      {
+       "ma": 12858.0,
+       "value": 0.0122,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 6, fitted curve through many surveys"
+      },
+      {
+       "ma": 12616.6,
+       "value": 0.021,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 5, fitted curve through many surveys"
+      },
+      {
+       "ma": 12249.7,
+       "value": 0.0388,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 4, fitted curve through many surveys"
+      },
+      {
+       "ma": 11988.0,
+       "value": 0.0538,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 3.5, fitted curve through many surveys"
+      },
+      {
+       "ma": 11643.6,
+       "value": 0.0737,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 3, fitted curve through many surveys"
+      },
+      {
+       "ma": 11174.9,
+       "value": 0.0947,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 2.5, fitted curve through many surveys"
+      },
+      {
+       "ma": 10510.5,
+       "value": 0.104,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 2, fitted curve through many surveys"
+      },
+      {
+       "ma": 10163.6,
+       "value": 0.101,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 1.8, fitted curve through many surveys"
+      },
+      {
+       "ma": 9518.5,
+       "value": 0.089,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 1.5, fitted curve through many surveys"
+      },
+      {
+       "ma": 8826.1,
+       "value": 0.074,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 1.25, fitted curve through many surveys"
+      },
+      {
+       "ma": 7936.0,
+       "value": 0.0575,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 1, fitted curve through many surveys"
+      },
+      {
+       "ma": 6767.0,
+       "value": 0.0419,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 0.75, fitted curve through many surveys"
+      },
+      {
+       "ma": 5196.6,
+       "value": 0.0284,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 0.5, fitted curve through many surveys"
+      },
+      {
+       "ma": 3528.6,
+       "value": 0.0197,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 0.3, fitted curve through many surveys"
+      },
+      {
+       "ma": 1949.2,
+       "value": 0.0144,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 0.15, fitted curve through many surveys"
+      },
+      {
+       "ma": 0,
+       "value": 0.00999,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "madau-2017",
+       "note": "Redshift 0, fitted curve through many surveys"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "first-atoms",
+     "name": "First atoms",
+     "begin_ma": 13787.0,
+     "end_ma": 13786.63,
+     "what": "The universe cools until atoms can form, and light travels freely for the first time.",
+     "look": "A featureless, evenly glowing fog fills everything, going from white to orange as it thins. At the end the fog turns clear all at once and the glow is left spreading away in every direction.",
+     "confidence": "measured",
+     "source": "planck-2020",
+     "dispute": null
+    },
+    {
+     "id": "dark-ages",
+     "name": "Dark ages",
+     "begin_ma": 13786.63,
+     "end_ma": 13688.1,
+     "what": "There are no stars yet, only cooling gas falling slowly into invisible knots of dark matter.",
+     "look": "The glow reddens and fades to black. Very faint threads and knots of gas gather, with nothing in them alight.",
+     "confidence": "modelled",
+     "source": "klessen-2023",
+     "dispute": "The end date is set by theory: nobody has seen the first stars, and models put the start of star formation near redshift 30."
+    },
+    {
+     "id": "first-stars",
+     "name": "First stars",
+     "begin_ma": 13688.1,
+     "end_ma": 13518.9,
+     "what": "Small clouds of pure hydrogen and helium collapse into the first stars.",
+     "look": "Single points and tiny clusters of hard blue-white light switch on far apart, each inside its own dark knot of gas. Many go out again after a few million years while others appear.",
+     "confidence": "modelled",
+     "source": "klessen-2023",
+     "dispute": "Older books say each first star was a lone giant of hundreds of suns; the 2023 review has them forming in small clusters with a wide range of masses. Sources: klessen-2023."
+    },
+    {
+     "id": "first-galaxies",
+     "name": "First galaxies",
+     "begin_ma": 13504.1,
+     "end_ma": 13180.5,
+     "what": "Tiny, bright galaxies light up within 300 million years of the Big Bang.",
+     "look": "Small intense clumps, a few hundred light years wide, brighten in bursts at the crossings of the gas threads. They are ragged knots, not spirals.",
+     "confidence": "measured",
+     "source": "naidu-2025",
+     "dispute": "Webb finds more bright early galaxies than models expected; whether they form stars faster, in bursts, or with brighter stars is open."
+    },
+    {
+     "id": "reionisation",
+     "name": "The fog clears",
+     "begin_ma": 13340.4,
+     "end_ma": 12699.0,
+     "what": "Starlight splits the hydrogen between galaxies back into bare particles.",
+     "look": "Bubbles of clear space swell around groups of galaxies in a dim neutral haze. They touch, merge and leave only a few last islands of haze before those vanish too.",
+     "confidence": "measured",
+     "source": "bosman-2022",
+     "dispute": "The middle is near redshift 7 to 8. The end was long given as redshift 6, but absorption in quasar light shows patches lasting to about 5.3, or 1,100 million years after the Big Bang. How much was cleared before redshift 10 is unsettled. Sources: umeda-2025, planck-2020, bosman-2022."
+    },
+    {
+     "id": "cosmic-noon",
+     "name": "Peak of star making",
+     "begin_ma": 11643.6,
+     "end_ma": 7936.0,
+     "what": "Galaxies everywhere make stars about ten times faster than they do today.",
+     "look": "The web is at its brightest: galaxies glow blue with young stars, feed on inflowing gas and often collide. Then the lights slowly redden and calm down.",
+     "confidence": "measured",
+     "source": "madau-2014",
+     "dispute": null
+    },
+    {
+     "id": "dark-energy",
+     "name": "Expansion speeds up",
+     "begin_ma": 6148.2,
+     "end_ma": 0.0,
+     "what": "The expansion of the universe stops slowing down and begins to speed up.",
+     "look": "Clusters and threads stop drawing together on the largest scales and the empty spaces between them widen faster. Inside a galaxy nothing changes.",
+     "confidence": "modelled",
+     "source": "planck-2020",
+     "dispute": null
+    }
+   ]
+  },
+  "galaxy": {
+   "curves": {
+    "stellar_mass": {
+     "label": "Mass in stars",
+     "unit": "solar masses",
+     "meaning": "Stars in the Milky Way or, before about 11,000 Ma, in its largest forerunner",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 13600.0,
+       "value": 100000.0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "First small clumps; the figure is ours"
+      },
+      {
+       "ma": 13373.6,
+       "value": 10000000.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "rusta-2024",
+       "note": "Typical main branch of the Milky Way at redshift 11, in a model"
+      },
+      {
+       "ma": 13000.0,
+       "value": 2200000000.0,
+       "low": null,
+       "high": 3700000000.0,
+       "confidence": "modelled",
+       "source": "xiang-2025",
+       "note": "Oldest disc: about 3.7 billion solar masses formed by now, 2.2 billion still shining"
+      },
+      {
+       "ma": 12500.0,
+       "value": 3200000000.0,
+       "low": 2000000000.0,
+       "high": 4000000000.0,
+       "confidence": "guess",
+       "source": "xiang-2025",
+       "note": "Between neighbouring points; the source's star formation rates allow a little more"
+      },
+      {
+       "ma": 11174.9,
+       "value": 5960000000.0,
+       "low": 3760000000.0,
+       "high": 10300000000.0,
+       "confidence": "modelled",
+       "source": "van-dokkum-2013",
+       "note": "Redshift 2.5, average forerunner of Milky Way-like galaxies. The upper limit is our sum of the star formation rates in xiang-2025: our own galaxy may have been early"
+      },
+      {
+       "ma": 10510.5,
+       "value": 12300000000.0,
+       "low": 7760000000.0,
+       "high": 19500000000.0,
+       "confidence": "modelled",
+       "source": "van-dokkum-2013",
+       "note": "Redshift 2, average forerunner of galaxies like ours, plus or minus 0.2 dex"
+      },
+      {
+       "ma": 9518.5,
+       "value": 21900000000.0,
+       "low": 13800000000.0,
+       "high": 34700000000.0,
+       "confidence": "modelled",
+       "source": "van-dokkum-2013",
+       "note": "Redshift 1.5, average forerunner of galaxies like ours, plus or minus 0.2 dex"
+      },
+      {
+       "ma": 7936.0,
+       "value": 33500000000.0,
+       "low": 21100000000.0,
+       "high": 53100000000.0,
+       "confidence": "modelled",
+       "source": "van-dokkum-2013",
+       "note": "Redshift 1, average forerunner of galaxies like ours, plus or minus 0.2 dex"
+      },
+      {
+       "ma": 5883.1,
+       "value": 42300000000.0,
+       "low": 26700000000.0,
+       "high": 67000000000.0,
+       "confidence": "modelled",
+       "source": "van-dokkum-2013",
+       "note": "Redshift 0.6, average forerunner of galaxies like ours, plus or minus 0.2 dex"
+      },
+      {
+       "ma": 3528.6,
+       "value": 47300000000.0,
+       "low": 29800000000.0,
+       "high": 75000000000.0,
+       "confidence": "modelled",
+       "source": "van-dokkum-2013",
+       "note": "Redshift 0.3, average forerunner of galaxies like ours, plus or minus 0.2 dex"
+      },
+      {
+       "ma": 0,
+       "value": 50000000000.0,
+       "low": 40000000000.0,
+       "high": 60000000000.0,
+       "confidence": "measured",
+       "source": "bland-hawthorn-2016",
+       "note": "Today"
+      }
+     ]
+    },
+    "star_formation_rate": {
+     "label": "Stars formed each year",
+     "unit": "solar masses per year",
+     "meaning": "Pieced together from old Milky Way stars early on and the thin disc average later. Added up it makes about the right mass for today once dead stars are taken away",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 13600.0,
+       "value": 0.01,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "First clumps; the figure is ours"
+      },
+      {
+       "ma": 13373.6,
+       "value": 0.1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Ours, set so that the mass curve is roughly met"
+      },
+      {
+       "ma": 13200.0,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "xiang-2025",
+       "note": "First few hundred million years of the disc, about 2"
+      },
+      {
+       "ma": 12500.0,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "xiang-2025",
+       "note": "Stars of the old disc"
+      },
+      {
+       "ma": 11000.0,
+       "value": 11,
+       "low": 10,
+       "high": 15,
+       "confidence": "modelled",
+       "source": "xiang-2025",
+       "note": "Peak; Xiang & Rix 2022 put it at 11,200 Ma. Comparable galaxies ran at 10 to 15"
+      },
+      {
+       "ma": 10000.0,
+       "value": 8,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "xiang-2025",
+       "note": "The source says it fell quickly about now but gives no figure"
+      },
+      {
+       "ma": 9000.0,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "snaith-2015",
+       "note": "Falling towards the dip; the figure is ours"
+      },
+      {
+       "ma": 8000.0,
+       "value": 3,
+       "low": null,
+       "high": 8.2,
+       "confidence": "guess",
+       "source": "snaith-2015",
+       "note": "A dip of about 1,000 million years near 8,000 Ma; its depth here is ours. Comparable galaxies average about 8"
+      },
+      {
+       "ma": 7000.0,
+       "value": 4.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "snaith-2015",
+       "note": "Average of the thin disc phase, treated as steady"
+      },
+      {
+       "ma": 5700.0,
+       "value": 5.2,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "esa-2020",
+       "note": "A burst seen near the Sun at 5,700 Ma; the size here is ours"
+      },
+      {
+       "ma": 4600.0,
+       "value": 4.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "snaith-2015",
+       "note": "Average of the thin disc phase; the Sun forms about now"
+      },
+      {
+       "ma": 2000.0,
+       "value": 3,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Between neighbours; bursts were seen near the Sun at 1,900 and 1,000 Ma"
+      },
+      {
+       "ma": 0,
+       "value": 1.65,
+       "low": 1.46,
+       "high": 1.9,
+       "confidence": "measured",
+       "source": "bland-hawthorn-2016",
+       "note": "Today, plus or minus 0.19; another estimate is 1.9"
+      }
+     ]
+    },
+    "half_mass_radius": {
+     "label": "Size of the disc",
+     "unit": "kiloparsecs",
+     "meaning": "Radius holding half the stars. The visible disc reaches several times further. One kiloparsec is 3,262 light years",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 13400.0,
+       "value": 0.3,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Small clumps; Webb's brightest early galaxy measures 0.07 kpc"
+      },
+      {
+       "ma": 12453.8,
+       "value": 1.0,
+       "low": 0.8,
+       "high": 1.2,
+       "confidence": "measured",
+       "source": "tan-2024",
+       "note": "Forerunners of Milky Way-like galaxies at redshift 4 to 5"
+      },
+      {
+       "ma": 10067.5,
+       "value": 1.8,
+       "low": 1.5,
+       "high": 2.0,
+       "confidence": "measured",
+       "source": "tan-2024",
+       "note": "Redshift 1.5 to 2; the paper quotes both 1.7 and 1.84"
+      },
+      {
+       "ma": 7000.0,
+       "value": 3.0,
+       "low": 2.8,
+       "high": 3.15,
+       "confidence": "modelled",
+       "source": "frankel-2019",
+       "note": "Our sum: today's radius divided by the 43 per cent growth found over 7,000 million years"
+      },
+      {
+       "ma": 4417.0,
+       "value": 4.1,
+       "low": 3.5,
+       "high": 4.7,
+       "confidence": "guess",
+       "source": "tan-2024",
+       "note": "The paper gives 4.4 plus or minus 0.3 for similar galaxies; we take its lower edge because the Milky Way itself seems to have been smaller"
+      },
+      {
+       "ma": 0,
+       "value": 4.25,
+       "low": 4.0,
+       "high": 4.5,
+       "confidence": "measured",
+       "source": "tan-2024",
+       "note": "Range quoted for the Milky Way, middle value ours"
+      }
+     ]
+    },
+    "disc_thickness": {
+     "label": "Thickness of the newest disc",
+     "unit": "kiloparsecs (scale height)",
+     "meaning": "Scale height today of stars born at that time. Stars are stirred up after birth, so the disc may have been thinner when they formed",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 13500.0,
+       "value": 2.0,
+       "low": 1.26,
+       "high": 2.1,
+       "confidence": "modelled",
+       "source": "xiang-2025",
+       "note": "About 2 kpc for the most metal-poor disc stars"
+      },
+      {
+       "ma": 12850.0,
+       "value": 1.26,
+       "low": 1.26,
+       "high": null,
+       "confidence": "modelled",
+       "source": "mirabal-2026",
+       "note": "Top of the steep settling; lower limit"
+      },
+      {
+       "ma": 10850.0,
+       "value": 0.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "mirabal-2026",
+       "note": "The settling changes from fast to slow here, plus or minus 130 million years"
+      },
+      {
+       "ma": 8000.0,
+       "value": 0.42,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "mirabal-2026",
+       "note": "Our sum from the slope of 0.038 kpc per 1,000 million years"
+      },
+      {
+       "ma": 4567.0,
+       "value": 0.29,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "mirabal-2026",
+       "note": "Our sum from the same slope; stars as old as the Sun"
+      },
+      {
+       "ma": 0,
+       "value": 0.12,
+       "low": 0.1,
+       "high": 0.14,
+       "confidence": "modelled",
+       "source": "mirabal-2026",
+       "note": "Stars being born now"
+      }
+     ]
+    },
+    "disc_order": {
+     "label": "How orderly the disc is",
+     "unit": "0 (a swarm) to 1 (today's disc)",
+     "meaning": "A dial for the artist: share of stars going round together rather than every which way. No source gives such a number",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 13700.0,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "No disc"
+      },
+      {
+       "ma": 13000.0,
+       "value": 0.25,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "belokurov-2022",
+       "note": "Before the spin-up: stars move in all directions with only slight net rotation"
+      },
+      {
+       "ma": 12100.0,
+       "value": 0.5,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "mirabal-2026",
+       "note": "Spin-up dated to 12,100 Ma, plus or minus 2,900"
+      },
+      {
+       "ma": 11000.0,
+       "value": 0.6,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "belokurov-2022",
+       "note": "Rotation set within 1,000 to 2,000 million years, then shaken by the big merger"
+      },
+      {
+       "ma": 10000.0,
+       "value": 0.7,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "mirabal-2026",
+       "note": "The quiet phase begins about now"
+      },
+      {
+       "ma": 8000.0,
+       "value": 0.85,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "xiang-2022",
+       "note": "Thin disc phase under way"
+      },
+      {
+       "ma": 4600.0,
+       "value": 0.95,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Settled thin disc"
+      },
+      {
+       "ma": 0,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Today, by definition"
+      }
+     ]
+    },
+    "spirals_seen": {
+     "label": "Share of galaxies showing spiral arms",
+     "unit": "share of disc galaxies sampled (0 to 1)",
+     "meaning": "From pictures of other galaxies, not the Milky Way; the age of our own arms is not known",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 11828.2,
+       "value": 0.2,
+       "low": 0.2,
+       "high": null,
+       "confidence": "measured",
+       "source": "kuhn-2024",
+       "note": "Lower limit after correcting for blur and faintness"
+      },
+      {
+       "ma": 11428.3,
+       "value": 0.25,
+       "low": 0.25,
+       "high": null,
+       "confidence": "measured",
+       "source": "kuhn-2024",
+       "note": "Lower limit"
+      },
+      {
+       "ma": 10873.4,
+       "value": 0.25,
+       "low": 0.25,
+       "high": null,
+       "confidence": "measured",
+       "source": "kuhn-2024",
+       "note": "Lower limit"
+      },
+      {
+       "ma": 10067.5,
+       "value": 0.33,
+       "low": 0.33,
+       "high": null,
+       "confidence": "measured",
+       "source": "kuhn-2024",
+       "note": "Lower limit"
+      },
+      {
+       "ma": 6767.0,
+       "value": 0.48,
+       "low": 0.45,
+       "high": null,
+       "confidence": "measured",
+       "source": "kuhn-2024",
+       "note": "As observed, redshift 0.5 to 1"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "clumps",
+     "name": "Small galaxies merging",
+     "begin_ma": 13600.0,
+     "end_ma": 13000.0,
+     "what": "Many small galaxies fall together to make the beginnings of the Milky Way.",
+     "look": "A loose swarm of small blue clumps tugged along gas threads, passing through each other and joining. Stars buzz in all directions around a bright middle with no flat shape yet.",
+     "confidence": "modelled",
+     "source": "belokurov-2022",
+     "dispute": null
+    },
+    {
+     "id": "oldest-disc",
+     "name": "First disc",
+     "begin_ma": 13500.0,
+     "end_ma": 12500.0,
+     "what": "A small, puffy disc starts turning less than a billion years after the Big Bang.",
+     "look": "The swarm begins to turn one way and flattens into a stubby spinning pancake, nearly as thick as it is wide. Gas rains in from outside and bright clumps ride round in it.",
+     "confidence": "modelled",
+     "source": "xiang-2025",
+     "dispute": "Xiang and colleagues find a disc over 13,000 million years old, and Nepal and colleagues find thin-disc orbits of that age. Others date the spin-up to 12,100 plus or minus 2,900 Ma or to less than 11,000 to 12,000 Ma. The disagreement rests on star ages that are uncertain by about a tenth. Sources: xiang-2025, nepal-2024, mirabal-2026."
+    },
+    {
+     "id": "thick-disc",
+     "name": "Thick disc",
+     "begin_ma": 13000.0,
+     "end_ma": 8000.0,
+     "what": "The thick disc of old stars builds up quickly from turbulent gas.",
+     "look": "A fat, bright, blue-white disc with glowing knots of new stars and gas puffing above and below. It brightens to its peak near 11,000 Ma and settles thinner with each new layer of stars.",
+     "confidence": "measured",
+     "source": "xiang-2022",
+     "dispute": "Xiang and Rix run it from 13,000 to about 8,000 Ma with a peak at 11,200. Snaith and colleagues put the end at a dip near 8,000 Ma and give the thick disc about half of all the stars. Sources: xiang-2022, snaith-2015."
+    },
+    {
+     "id": "big-merger",
+     "name": "The great merger",
+     "begin_ma": 11000.0,
+     "end_ma": 8000.0,
+     "what": "A smaller galaxy, now called Gaia-Sausage-Enceladus, dives into the Milky Way and is torn apart.",
+     "look": "A dwarf galaxy plunges in almost head-on, swings out and falls back, shedding fans and shells of stars each time. The young disc shudders, some of its stars splash up into a halo, and new stars flare in the middle.",
+     "confidence": "measured",
+     "source": "deason-2024",
+     "dispute": "Reviews give 8,000 to 11,000 Ma. Xiang and Rix say it was mostly over by 11,000 Ma, others prefer about 10,000 Ma. A 2023 paper argues that the debris fell in within the last 3,000 million years. The mass of the dwarf is known only to within a factor of about ten or more. Sources: deason-2024, xiang-2022, mirabal-2026, donlon-2023."
+    },
+    {
+     "id": "thin-disc",
+     "name": "Thin disc takes over",
+     "begin_ma": 9000.0,
+     "end_ma": 0.0,
+     "what": "Calmer gas settles into the wide, thin disc where the Sun will later be born.",
+     "look": "A broad flat sheet grows outward from the middle, thinner and bluer than the old thick disc around it. The outer edge creeps out while star making carries on at a gentle pace.",
+     "confidence": "measured",
+     "source": "xiang-2022",
+     "dispute": "The usual date is 8,000 to 9,000 Ma, matching other galaxies seen by Webb. Nepal and colleagues find some thin-disc stars older than 13,000 Ma, so this may be when the thin disc came to dominate, not when it began. Sources: xiang-2022, tsukui-2025, nepal-2024."
+    },
+    {
+     "id": "spiral-arms",
+     "name": "Spiral arms",
+     "begin_ma": 9000.0,
+     "end_ma": 0.0,
+     "what": "Patterns of crowded stars and gas wind through the thin disc.",
+     "look": "Curved bright ridges with blue stars and pink gas on them, dark dust along the inner edges. The arms are waves that fade and re-form, so stars pass in and out of them.",
+     "confidence": "guess",
+     "source": "kuhn-2024",
+     "dispute": "The age of the Milky Way's own arms is unknown; this start is tied to the thin disc. At least a fifth to a quarter of galaxies already show arms by about 11,000 to 12,000 Ma, so ours could be older. Sources: kuhn-2024."
+    },
+    {
+     "id": "bar",
+     "name": "Central bar",
+     "begin_ma": 8000.0,
+     "end_ma": 0.0,
+     "what": "The stars in the middle line up into a long rotating bar.",
+     "look": "The round centre stretches into an elongated bar that turns as one piece. Gas streams down its edges and lights a small bright ring of new stars at the core.",
+     "confidence": "modelled",
+     "source": "sanders-2024",
+     "dispute": "Sanders and colleagues date a burst in the centre to 8,000 plus or minus 1,000 Ma, taken as the bar's birth, or earlier. Nepal and colleagues argue that the bar only finished forming about 3,000 Ma. A 2026 study of stars like the Sun sees a possible link with a crowd of ages at 4,000 to 6,000 Ma. Sources: sanders-2024, nepal-2024b, tsujimoto-2026."
+    },
+    {
+     "id": "sagittarius",
+     "name": "Sagittarius passes through",
+     "begin_ma": 5700.0,
+     "end_ma": 0.0,
+     "what": "A small galaxy, Sagittarius, crosses the disc several times and may set off bursts of new stars.",
+     "look": "A small smudge of stars drops through the disc, trailing long streamers that loop around the galaxy. Ripples run outward and patches of the disc brighten after each pass.",
+     "confidence": "measured",
+     "source": "esa-2020",
+     "dispute": "Bursts are seen near the Sun at 5,700, 1,900 and 1,000 Ma. That Sagittarius caused them, or caused the Sun to form, is only a suggestion. Sources: esa-2020."
+    }
+   ]
+  },
+  "solar-system": {
+   "curves": {
+    "gas": {
+     "label": "Gas left in the disc",
+     "unit": "share of the starting gas (0 to 1)",
+     "meaning": "Hydrogen and helium circling the young Sun. It feeds the giant planets and then goes",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567.9,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Cloud not yet collapsed"
+      },
+      {
+       "ma": 4567.3,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "segura-2026",
+       "note": "Largest at about the time of the first solids. Discs around such stars hold 0.01 to 0.1 solar masses"
+      },
+      {
+       "ma": 4566.8,
+       "value": 0.78,
+       "low": 0.61,
+       "high": 0.85,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "0.5 million years on, using the model's nominal decay time of 2 million years"
+      },
+      {
+       "ma": 4566.3,
+       "value": 0.61,
+       "low": 0.37,
+       "high": 0.72,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "1 million years on, using the model's nominal decay time of 2 million years"
+      },
+      {
+       "ma": 4565.3,
+       "value": 0.37,
+       "low": 0.14,
+       "high": 0.51,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "2 million years on, using the model's nominal decay time of 2 million years"
+      },
+      {
+       "ma": 4564.3,
+       "value": 0.22,
+       "low": 0.05,
+       "high": 0.37,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "3 million years on, using the model's nominal decay time of 2 million years"
+      },
+      {
+       "ma": 4563.8,
+       "value": 0.17,
+       "low": 0.03,
+       "high": 0.31,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "3.5 million years on, using the model's nominal decay time of 2 million years"
+      },
+      {
+       "ma": 4563.36,
+       "value": 0.05,
+       "low": 0,
+       "high": null,
+       "confidence": "guess",
+       "source": "weiss-2021",
+       "note": "Magnetism in meteorites says the inner gas is gone by now; the figure is ours"
+      },
+      {
+       "ma": 4562.41,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "weiss-2021",
+       "note": "Outer gas gone too"
+      },
+      {
+       "ma": 0,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "weiss-2021",
+       "note": "None left"
+      }
+     ]
+    },
+    "solids_in_embryos": {
+     "label": "Rock gathered into large bodies",
+     "unit": "share of rocky solids (0 to 1)",
+     "meaning": "Near Earth's distance from the Sun; the rest is in small bodies",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567.3,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Only dust and pebbles"
+      },
+      {
+       "ma": 4566.6,
+       "value": 0.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "At Earth's distance, half the solids are in embryos"
+      },
+      {
+       "ma": 4565.3,
+       "value": 0.9,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "walsh-2019",
+       "note": "At Earth's distance; at twice that distance none yet"
+      },
+      {
+       "ma": 4549.3,
+       "value": 0.95,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "walsh-2019",
+       "note": "Embryos and leftovers coexist"
+      },
+      {
+       "ma": 4517.3,
+       "value": 0.97,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "walsh-2019",
+       "note": "Even at twice Earth's distance about 0.9 by now"
+      },
+      {
+       "ma": 4467.3,
+       "value": 0.99,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Rocky planets nearly complete"
+      },
+      {
+       "ma": 0,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Tiny remainder left in asteroids"
+      }
+     ]
+    },
+    "embryo_count": {
+     "label": "Number of rocky bodies the size of the Moon or more",
+     "unit": "count",
+     "meaning": "Planet embryos inside the asteroid belt, ending with the four rocky planets. Only the 100 and the 4 have sources",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567.3,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "None"
+      },
+      {
+       "ma": 4566.6,
+       "value": 40,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "walsh-2019",
+       "note": "First near the Sun, then outward; the count is ours"
+      },
+      {
+       "ma": 4564.3,
+       "value": 100,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "lunine-2009",
+       "note": "Roughly 100 bodies from the Moon's mass to Mars's mass"
+      },
+      {
+       "ma": 4557.3,
+       "value": 60,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Collisions begin as the gas goes"
+      },
+      {
+       "ma": 4547.3,
+       "value": 35,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "walsh-2019",
+       "note": "Giant impacts under way inside Earth's distance; the count is ours"
+      },
+      {
+       "ma": 4527.3,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Between neighbours"
+      },
+      {
+       "ma": 4508.0,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Four planets and the Moon-forming body"
+      },
+      {
+       "ma": 4500.0,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nimmo-2024",
+       "note": "After the Moon-forming impact, placed at 4500 Ma to match the Earth data; the paper favours 4530 to 4430"
+      },
+      {
+       "ma": 0,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "nasa-planets",
+       "note": "Mercury, Venus, Earth, Mars"
+      }
+     ]
+    },
+    "jupiter_mass": {
+     "label": "Mass of Jupiter",
+     "unit": "Earth masses",
+     "meaning": "A core first, then a sudden flood of gas",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4567.3,
+       "value": 0.01,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "A seed"
+      },
+      {
+       "ma": 4566.3,
+       "value": 20,
+       "low": 5,
+       "high": 20,
+       "confidence": "modelled",
+       "source": "kruijer-2017",
+       "note": "Large enough to block pebbles and split the meteorites into two families. Growth models give 5 to 20"
+      },
+      {
+       "ma": 4564.3,
+       "value": 50,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "alibert-2018",
+       "note": "Slow growth; the meteorite record puts this mass at 3 to 4 million years"
+      },
+      {
+       "ma": 4563.5,
+       "value": 318,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "batygin-2025",
+       "note": "Nearly full size assumed; the paper finds Jupiter 2 to 2.5 times today's radius now"
+      },
+      {
+       "ma": 0,
+       "value": 318,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "nasa-planets",
+       "note": "Today"
+      }
+     ]
+    },
+    "jupiter_distance": {
+     "label": "Jupiter's distance from the Sun",
+     "unit": "astronomical units",
+     "meaning": "Shown with a moderate inward drift. In the Grand Tack model it also swings in to 1.5 to 2 au and back out",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567.1,
+       "value": 10,
+       "low": 5.4,
+       "high": 20.8,
+       "confidence": "modelled",
+       "source": "raymond-2024",
+       "note": "The core starts at 10 or 20 au in migration models; other models keep it near 5"
+      },
+      {
+       "ma": 4564.8,
+       "value": 10,
+       "low": 5.4,
+       "high": 20.8,
+       "confidence": "modelled",
+       "source": "lund-2019",
+       "note": "Inward drift starts 2 to 3 million years after the seed. That study starts it four times further out than today"
+      },
+      {
+       "ma": 4564.1,
+       "value": 5.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "lund-2019",
+       "note": "Drift takes about 0.7 million years; the end point is ours"
+      },
+      {
+       "ma": 4562.4,
+       "value": 5.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Start of a typical instability model"
+      },
+      {
+       "ma": 4507.3,
+       "value": 5.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Just before the instability; its date is a choice within 60 to 100 million years"
+      },
+      {
+       "ma": 4507.2,
+       "value": 5.2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Jumps inward by a fraction of an au in under 0.1 million years"
+      },
+      {
+       "ma": 0,
+       "value": 5.2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "nasa-planets",
+       "note": "Today"
+      }
+     ]
+    },
+    "saturn_distance": {
+     "label": "Saturn's distance from the Sun",
+     "unit": "astronomical units",
+     "meaning": "Instability placed at 4507.3 Ma, a choice",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4563.8,
+       "value": 8.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Saturn in a compact starting layout of the Nice model; one example among many"
+      },
+      {
+       "ma": 4507.3,
+       "value": 8.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Just before the instability. Saturn then jumps so that its year goes from about 1.7 to 2.4 Jupiter years"
+      },
+      {
+       "ma": 4507.2,
+       "value": 9.3,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Just after the instability; the figure is ours"
+      },
+      {
+       "ma": 4407.3,
+       "value": 9.57,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Close to its final orbit about 100 million years later"
+      },
+      {
+       "ma": 0,
+       "value": 9.57,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "nasa-planets",
+       "note": "Today"
+      }
+     ]
+    },
+    "uranus_distance": {
+     "label": "Uranus's distance from the Sun",
+     "unit": "astronomical units",
+     "meaning": "Instability placed at 4507.3 Ma, a choice.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4563.8,
+       "value": 15.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Uranus in a compact starting layout of the Nice model; one example among many"
+      },
+      {
+       "ma": 4507.3,
+       "value": 15.8,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Slow outward drift; the figure is ours"
+      },
+      {
+       "ma": 4507.2,
+       "value": 17.5,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Just after the instability; the figure is ours"
+      },
+      {
+       "ma": 4407.3,
+       "value": 19.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Close to its final orbit about 100 million years later"
+      },
+      {
+       "ma": 0,
+       "value": 19.16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "nasa-planets",
+       "note": "Today"
+      }
+     ]
+    },
+    "neptune_distance": {
+     "label": "Neptune's distance from the Sun",
+     "unit": "astronomical units",
+     "meaning": "Instability placed at 4507.3 Ma, a choice",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4563.8,
+       "value": 20.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Neptune in a compact starting layout of the Nice model; one example among many"
+      },
+      {
+       "ma": 4507.3,
+       "value": 25.0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Neptune ploughs outward through the icy disc before the instability; the figure is ours"
+      },
+      {
+       "ma": 4507.2,
+       "value": 27.5,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Just after the instability; the figure is ours"
+      },
+      {
+       "ma": 4407.3,
+       "value": 30.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Close to its final orbit about 100 million years later"
+      },
+      {
+       "ma": 0,
+       "value": 30.1,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "nesvorny-2018",
+       "note": "Today"
+      }
+     ]
+    },
+    "outer_icy_disc_mass": {
+     "label": "Icy bodies beyond the planets",
+     "unit": "Earth masses",
+     "meaning": "The disc whose remains are the Kuiper belt",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4562.4,
+       "value": 20,
+       "low": 15,
+       "high": 35,
+       "confidence": "modelled",
+       "source": "nesvorny-2018",
+       "note": "Icy bodies between about 20 and 30 au when the gas has gone; other models use up to 35"
+      },
+      {
+       "ma": 4507.3,
+       "value": 17,
+       "low": 15,
+       "high": 24,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Slightly worn down; the figure is ours"
+      },
+      {
+       "ma": 4497.3,
+       "value": 8,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Being scattered by Neptune"
+      },
+      {
+       "ma": 4477.3,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Scattering slows"
+      },
+      {
+       "ma": 4407.3,
+       "value": 0.4,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "nesvorny-2018",
+       "note": "Mostly gone"
+      },
+      {
+       "ma": 3500.0,
+       "value": 0.12,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Settled"
+      },
+      {
+       "ma": 0,
+       "value": 0.1,
+       "low": 0.03,
+       "high": 0.1,
+       "confidence": "modelled",
+       "source": "raymond-2024",
+       "note": "Kuiper belt today; Booth and colleagues use 0.03"
+      }
+     ]
+    },
+    "dust_brightness": {
+     "label": "Brightness of the dust",
+     "unit": "share of the Sun's light",
+     "meaning": "How much sunlight the dust catches and gives off again as heat. Only the last value comes straight from a paper",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4567.3,
+       "value": 0.1,
+       "low": 0.1,
+       "high": 1,
+       "confidence": "guess",
+       "source": "kenyon-2016",
+       "note": "A gas-rich disc is 100 to 1,000 times brighter than the brightest debris"
+      },
+      {
+       "ma": 4563.8,
+       "value": 0.1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "kenyon-2016",
+       "note": "Just before the disc clears"
+      },
+      {
+       "ma": 4562.3,
+       "value": 0.001,
+       "low": null,
+       "high": 0.001,
+       "confidence": "guess",
+       "source": "kenyon-2016",
+       "note": "Upper limit for discs of leftovers"
+      },
+      {
+       "ma": 4507.400000000001,
+       "value": 0.0005,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "booth-2009",
+       "note": "Nearly steady before the instability; the paper gives no figure"
+      },
+      {
+       "ma": 4506.8,
+       "value": 0.001,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "booth-2009",
+       "note": "A short brightening as comets pour in, moved here from the paper's late date"
+      },
+      {
+       "ma": 4477.3,
+       "value": 0.0001,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "booth-2009",
+       "note": "Warm dust fades within 30 million years"
+      },
+      {
+       "ma": 4147.3,
+       "value": 1e-05,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "booth-2009",
+       "note": "Cold dust drops below what we could detect round another star in about 360 million years"
+      },
+      {
+       "ma": 2000.0,
+       "value": 6e-07,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Slow fading"
+      },
+      {
+       "ma": 0,
+       "value": 2e-07,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "booth-2009",
+       "note": "Today, extrapolated; probably too high"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "cloud",
+     "name": "Birth cloud",
+     "begin_ma": 4590.0,
+     "end_ma": 4567.9,
+     "what": "A cold cloud of gas and dust gathers and makes stars, one of them the Sun.",
+     "look": "A dark ragged cloud, lit from inside by clusters of blue massive stars that blow bubbles in it. Threads of gas break into dense beads, each a future star.",
+     "confidence": "guess",
+     "source": "desch-2024",
+     "dispute": "How long the cloud lived before the Sun is not measured. The start date is ours, from the tens of millions of years of earlier massive stars that enriched it."
+    },
+    {
+     "id": "collapse",
+     "name": "Collapse",
+     "begin_ma": 4567.9,
+     "end_ma": 4567.3,
+     "what": "One dense knot of the cloud falls in on itself and starts to spin faster.",
+     "look": "A dark round knot shrinks inside a wide falling envelope. A flattened disc appears at its heart, a hidden warm glow grows, and two thin jets shoot out from the poles.",
+     "confidence": "modelled",
+     "source": "segura-2026",
+     "dispute": "The length of 0.6 million years is the sum of the typical first two stages of young stars, set to end at the first solids; how the two clocks line up is uncertain."
+    },
+    {
+     "id": "birth-cluster",
+     "name": "Sun's birth cluster",
+     "begin_ma": 4567.9,
+     "end_ma": 4467.0,
+     "what": "The Sun is born among about a thousand to ten thousand sister stars.",
+     "look": "Hundreds of young stars glitter in the haze close to the Sun, a few of them fierce and blue. The haze blows away and the sisters drift apart until the sky is thin and dark.",
+     "confidence": "modelled",
+     "source": "desch-2024",
+     "dispute": "Raymond gives a few hundred to a few thousand stars lasting under about ten million years; Desch and colleagues argue for 1,000 to 10,000 stars staying bound for about 100 million years. A nearby supernova is no longer thought to be needed to explain the short-lived aluminium-26. Sources: raymond-2024, desch-2024."
+    },
+    {
+     "id": "first-solids",
+     "name": "First solids",
+     "begin_ma": 4567.3,
+     "end_ma": 4567.0,
+     "what": "The oldest solids we can hold, white grains rich in calcium and aluminium, form near the Sun.",
+     "look": "Pale grains condense from glowing gas close to the Sun, no bigger than a fingernail. Many are swept outward across the disc.",
+     "confidence": "measured",
+     "source": "schonbachler-2025",
+     "dispute": "The usual age is 4567.30 plus or minus 0.16 Ma. Desch and colleagues argue for 4568.4 plus or minus 0.2, saying the older dates were partly reset. Sources: schonbachler-2025, desch-2023."
+    },
+    {
+     "id": "disc-rings",
+     "name": "Disc with rings",
+     "begin_ma": 4567.3,
+     "end_ma": 4563.36,
+     "what": "A wide disc of gas and dust circles the young Sun, soon marked with rings and gaps.",
+     "look": "A broad flat disc, bright and hot in the middle and dim and cold outside, with narrow bright rings and dark gaps between them. Dust drifts inward and piles up in the rings.",
+     "confidence": "measured",
+     "source": "huang-2018",
+     "dispute": "The rings are seen around other young stars, some no more than a million years old. That our own disc had them is inferred from meteorites. Sources: eso-2014, huang-2018, weiss-2021."
+    },
+    {
+     "id": "planetesimals",
+     "name": "First planetesimals",
+     "begin_ma": 4567.2,
+     "end_ma": 4564.3,
+     "what": "Pebbles clump into the first bodies tens to hundreds of kilometres across.",
+     "look": "Clouds of pebbles in the rings suddenly collapse into lumpy worlds. The earliest melt inside and sink iron cores, while later ones stay cold and rubbly.",
+     "confidence": "measured",
+     "source": "kruijer-2017",
+     "dispute": null
+    },
+    {
+     "id": "jupiter-core",
+     "name": "Jupiter's core",
+     "begin_ma": 4567.1,
+     "end_ma": 4566.3,
+     "what": "A solid core about twenty times as heavy as the Earth grows within a million years.",
+     "look": "A dark body in the outer disc sweeps up pebbles and grows quickly. It clears a gap and a bright ring of dust piles up outside it.",
+     "confidence": "modelled",
+     "source": "kruijer-2017",
+     "dispute": "The date rests on reading the split between two families of meteorites as Jupiter's doing, which is an inference and not a direct date. Growth models give 5 to 20 Earth masses by then. Sources: kruijer-2017, alibert-2018."
+    },
+    {
+     "id": "embryos",
+     "name": "Planet embryos",
+     "begin_ma": 4566.6,
+     "end_ma": 4547.3,
+     "what": "About a hundred bodies between the size of the Moon and Mars circle near the Sun.",
+     "look": "Many small dark worlds on neat, nearly round orbits, evenly spaced, with rubble between them. Once the gas is gone their paths tilt, stretch and begin to cross.",
+     "confidence": "modelled",
+     "source": "lunine-2009",
+     "dispute": "The number depends on the model. One hundred is a round figure from a review."
+    },
+    {
+     "id": "chondrules",
+     "name": "Chondrules",
+     "begin_ma": 4566.5,
+     "end_ma": 4563.3,
+     "what": "Flashes of heat melt dust into tiny glassy beads that end up in most meteorites.",
+     "look": "Sparks run through the dusty disc and leave showers of glowing droplets that cool to beads about the size of sand grains. The beads settle and are swept into growing bodies.",
+     "confidence": "measured",
+     "source": "schonbachler-2025",
+     "dispute": "Most aluminium dates fall 1.8 to 3 million years after the first solids; one mineral hints at a start near 0.8. The cause of the heat is not settled. Sources: schonbachler-2025."
+    },
+    {
+     "id": "gas-giants",
+     "name": "Gas giants fill up",
+     "begin_ma": 4564.3,
+     "end_ma": 4562.8,
+     "what": "Jupiter, then Saturn, pull in most of their gas in a rush before the disc is gone.",
+     "look": "Gas pours in along two spiral streams to a swelling, glowing ball. Jupiter ends up more than twice as wide as it is today, and Saturn follows, smaller, in the next lane out.",
+     "confidence": "modelled",
+     "source": "alibert-2018",
+     "dispute": "Timing comes from models and the end of the gas. In the Grand Tack model Jupiter also swings inward to 1.5 to 2 au and back. Sources: raymond-2024."
+    },
+    {
+     "id": "asteroid-belt",
+     "name": "Asteroid belt thins",
+     "begin_ma": 4564.3,
+     "end_ma": 4400.0,
+     "what": "Growing planets throw rocks into the belt between Mars and Jupiter and then throw most of them out.",
+     "look": "A mix of pale and dark rocks is scattered into the zone from both sides. After the planets jump, empty lanes open and only a sparse sprinkle remains, too thin to see as a ring.",
+     "confidence": "modelled",
+     "source": "raymond-2020",
+     "dispute": "The belt may have begun with several Earth masses and lost nearly all of it, or begun almost empty and been filled from both sides. Sources: raymond-2020."
+    },
+    {
+     "id": "gas-gone",
+     "name": "The gas disappears",
+     "begin_ma": 4563.8,
+     "end_ma": 4562.41,
+     "what": "Sunlight and winds clear the last gas away about four to five million years after the first solids.",
+     "look": "A hole opens in the middle of the disc and spreads outward. The haze lifts to show planets, bare rocks and a faint sheet of dust.",
+     "confidence": "measured",
+     "source": "weiss-2021",
+     "dispute": null
+    },
+    {
+     "id": "giant-impacts",
+     "name": "Giant impacts",
+     "begin_ma": 4562.3,
+     "end_ma": 4467.0,
+     "what": "The embryos crash together until only a few rocky planets are left.",
+     "look": "Pairs of worlds meet in flashes that leave glowing, molten globes and rings of debris. Each crash brightens the dust for a while, then the count drops by one.",
+     "confidence": "modelled",
+     "source": "raymond-2024",
+     "dispute": null
+    },
+    {
+     "id": "moon-forming",
+     "name": "Moon-forming impact",
+     "begin_ma": 4530.0,
+     "end_ma": 4430.0,
+     "what": "A body about the size of Mars hits the young Earth and the Moon forms from the debris.",
+     "look": "A slanting blow melts the Earth's surface and throws out a glowing spray. The spray settles into a ring and gathers into one small molten moon close by.",
+     "confidence": "modelled",
+     "source": "nimmo-2024",
+     "dispute": "Estimates run from about 40 to 150 million years after the first solids. Many Moon rocks give 4350 Ma, which Nimmo and colleagues read as a later remelting. Drawn at 4500 to match the Earth data. Sources: raymond-2024, nimmo-2024."
+    },
+    {
+     "id": "instability",
+     "name": "Giant planets break step",
+     "begin_ma": 4507.3,
+     "end_ma": 4506.3,
+     "what": "The giant planets pull each other out of line and jump to new orbits.",
+     "look": "Evenly spaced giants on tight round orbits begin to wobble, then swing across each other in a short tangle. Jupiter steps in slightly, Saturn, Uranus and Neptune are flung out, and one more icy giant may be thrown away.",
+     "confidence": "modelled",
+     "source": "avdellidou-2024",
+     "dispute": "The late date of about 3,900 Ma from the first Nice model has been largely given up. The upper limit is about 100 million years after the first solids. Within that, Liu and colleagues put it within a few million years of the gas going, near 4560 Ma, and Avdellidou and colleagues at 60 to 100 million years, 4507 to 4467 Ma. Mojzsis and colleagues require it before 4480 Ma. We draw it at 4507. Sources: nesvorny-2018b, liu-2022, avdellidou-2024, mojzsis-2019, nesvorny-2011."
+    },
+    {
+     "id": "kuiper-belt",
+     "name": "Kuiper belt set",
+     "begin_ma": 4507.3,
+     "end_ma": 4400.0,
+     "what": "Neptune ploughs outward and scatters the icy disc, leaving the Kuiper belt.",
+     "look": "A thick bright ring of icy bodies is eaten from the inside as Neptune pushes out. Comets stream in all directions, and a thin puffed-up belt is left beyond the last planet.",
+     "confidence": "modelled",
+     "source": "nesvorny-2018",
+     "dispute": null
+    },
+    {
+     "id": "settled",
+     "name": "Planets settled",
+     "begin_ma": 4400.0,
+     "end_ma": 0.0,
+     "what": "The planets keep to the orbits they have today and the impacts slowly die away.",
+     "look": "Eight planets on calm, nearly round paths with a faint belt of rocks and a faint belt of ice. Strikes become rarer with no late burst.",
+     "confidence": "modelled",
+     "source": "mojzsis-2019",
+     "dispute": "A late heavy bombardment about 3,900 Ma used to be standard. Mojzsis and colleagues find no such spike and a steady decline since at least 4400 Ma. Sources: mojzsis-2019."
+    }
+   ]
+  },
+  "sun": {
+   "curves": {
+    "luminosity": {
+     "label": "Brightness of the Sun",
+     "unit": "times today's",
+     "meaning": "Total light given off. In the first half million years dust hides it from outside",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 4567.9,
+       "value": 0.01,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Hidden cloud core; the figure is ours"
+      },
+      {
+       "ma": 4567.5,
+       "value": 20,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "wuchterl-2001",
+       "note": "Early rise, all buried in dust; the source gives the brightness but no age"
+      },
+      {
+       "ma": 4567.3,
+       "value": 100,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "wuchterl-2001",
+       "note": "Peak while gas falls in fastest; the source gives the brightness but no age"
+      },
+      {
+       "ma": 4567.0,
+       "value": 20,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Fading as the infall ends; the figure is ours"
+      },
+      {
+       "ma": 4566.3,
+       "value": 4,
+       "low": 2,
+       "high": 4.4,
+       "confidence": "modelled",
+       "source": "wuchterl-2001",
+       "note": "One million years old; older models give 2"
+      },
+      {
+       "ma": 4565.3,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wuchterl-2001",
+       "note": "Two million years old"
+      },
+      {
+       "ma": 4557.3,
+       "value": 0.44,
+       "low": 0.41,
+       "high": null,
+       "confidence": "modelled",
+       "source": "baraffe-1998",
+       "note": "Dimmest point in our table; our sum from the model's magnitude"
+      },
+      {
+       "ma": 4527.0,
+       "value": 0.68,
+       "low": 0.677,
+       "high": 0.7,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "Hydrogen burning takes over, about 40 million years old; another model gives 0.70"
+      },
+      {
+       "ma": 4467.3,
+       "value": 0.69,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "baraffe-1998",
+       "note": "Our sum from the model's magnitude"
+      },
+      {
+       "ma": 4367.3,
+       "value": 0.721,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "0.2 thousand million years old"
+      },
+      {
+       "ma": 3967.3,
+       "value": 0.744,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "0.6 thousand million years old"
+      },
+      {
+       "ma": 3567.3,
+       "value": 0.764,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "1 thousand million years old"
+      },
+      {
+       "ma": 2967.3,
+       "value": 0.797,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "1.6 thousand million years old"
+      },
+      {
+       "ma": 2367.3,
+       "value": 0.831,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "2.2 thousand million years old"
+      },
+      {
+       "ma": 1767.3,
+       "value": 0.869,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "2.8 thousand million years old"
+      },
+      {
+       "ma": 1167.3,
+       "value": 0.91,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "3.4 thousand million years old"
+      },
+      {
+       "ma": 567.3,
+       "value": 0.954,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "4 thousand million years old"
+      },
+      {
+       "ma": 167.3,
+       "value": 0.986,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "4.4 thousand million years old"
+      },
+      {
+       "ma": 0,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bahcall-2001",
+       "note": "Today, by definition"
+      }
+     ]
+    },
+    "radius": {
+     "label": "Radius of the Sun",
+     "unit": "times today's",
+     "meaning": "Shrinks for its first 40 million years, then swells slowly",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567.3,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Swollen protostar; no figure found"
+      },
+      {
+       "ma": 4566.3,
+       "value": 2.7,
+       "low": 2.4,
+       "high": 2.8,
+       "confidence": "modelled",
+       "source": "wuchterl-2001",
+       "note": "Our sum from brightness and temperature; older models give about 2.4"
+      },
+      {
+       "ma": 4565.3,
+       "value": 2.0,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Between neighbours"
+      },
+      {
+       "ma": 4557.3,
+       "value": 1.2,
+       "low": null,
+       "high": 1.33,
+       "confidence": "modelled",
+       "source": "baraffe-1998",
+       "note": "Our sum from the model's surface gravity"
+      },
+      {
+       "ma": 4527.0,
+       "value": 0.87,
+       "low": 0.869,
+       "high": 0.89,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "Smallest size, at the start of hydrogen burning; another model gives 0.89"
+      },
+      {
+       "ma": 4367.3,
+       "value": 0.882,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "0.2 thousand million years old"
+      },
+      {
+       "ma": 3967.3,
+       "value": 0.892,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "0.6 thousand million years old"
+      },
+      {
+       "ma": 3567.3,
+       "value": 0.901,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "1 thousand million years old"
+      },
+      {
+       "ma": 2967.3,
+       "value": 0.915,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "1.6 thousand million years old"
+      },
+      {
+       "ma": 2367.3,
+       "value": 0.929,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "2.2 thousand million years old"
+      },
+      {
+       "ma": 1767.3,
+       "value": 0.945,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "2.8 thousand million years old"
+      },
+      {
+       "ma": 1167.3,
+       "value": 0.962,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "3.4 thousand million years old"
+      },
+      {
+       "ma": 567.3,
+       "value": 0.981,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "4 thousand million years old"
+      },
+      {
+       "ma": 167.3,
+       "value": 0.994,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bahcall-2001",
+       "note": "4.4 thousand million years old"
+      },
+      {
+       "ma": 0,
+       "value": 1.0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "bahcall-2001",
+       "note": "Today, by definition"
+      }
+     ]
+    },
+    "surface_temperature": {
+     "label": "Surface temperature of the Sun",
+     "unit": "kelvin",
+     "meaning": "Sets the colour: about 4,300 K is orange, 5,800 K is white",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 4567.3,
+       "value": 2000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "wuchterl-2001",
+       "note": "During the main infall; the age is ours"
+      },
+      {
+       "ma": 4566.3,
+       "value": 4950,
+       "low": 4440,
+       "high": 4970,
+       "confidence": "modelled",
+       "source": "wuchterl-2001",
+       "note": "One million years old; older models give 4440"
+      },
+      {
+       "ma": 4557.3,
+       "value": 4325,
+       "low": 4011,
+       "high": null,
+       "confidence": "modelled",
+       "source": "baraffe-1998",
+       "note": "Ten million years old"
+      },
+      {
+       "ma": 4527.0,
+       "value": 5596,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "schroder-2008",
+       "note": "Start of hydrogen burning"
+      },
+      {
+       "ma": 0,
+       "value": 5774,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "schroder-2008",
+       "note": "Today"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "protostar",
+     "name": "Protostar",
+     "begin_ma": 4567.9,
+     "end_ma": 4566.8,
+     "what": "The Sun grows as gas falls on to it, hidden inside its own cocoon.",
+     "look": "A deep orange glow inside a dark cocoon, flickering as gas lands on it. Jets punch out of both poles and slowly open the cocoon.",
+     "confidence": "modelled",
+     "source": "segura-2026",
+     "dispute": "No clock ties the Sun's own first stages to the first solids; we count both from 4567.3 Ma."
+    },
+    {
+     "id": "t-tauri",
+     "name": "T Tauri Sun",
+     "begin_ma": 4566.8,
+     "end_ma": 4557.3,
+     "what": "The young Sun is large, orange and restless, and shines by shrinking.",
+     "look": "A ball two to three times today's width, orange and covered with big dark spots and flares. It shrinks and dims while the disc around it clears.",
+     "confidence": "modelled",
+     "source": "wuchterl-2001",
+     "dispute": null
+    },
+    {
+     "id": "contraction",
+     "name": "Shrinking to size",
+     "begin_ma": 4557.3,
+     "end_ma": 4527.0,
+     "what": "The Sun shrinks, heats up inside and turns from orange towards white.",
+     "look": "The orange ball gets smaller, steadier and whiter, and its light recovers from its lowest point. Its X-ray glow stays up to a thousand times stronger than now.",
+     "confidence": "modelled",
+     "source": "segura-2026",
+     "dispute": "The time to settle is given as 30 to 50 million years. Sources: segura-2026, gudel-2007."
+    },
+    {
+     "id": "main-sequence",
+     "name": "Steady Sun",
+     "begin_ma": 4527.0,
+     "end_ma": 0.0,
+     "what": "Hydrogen burning holds the Sun steady, at first with about seven tenths of today's light.",
+     "look": "A calm yellow-white disc that hardly changes to the eye. Over four and a half billion years it grows about a seventh wider and nearly half as bright again.",
+     "confidence": "modelled",
+     "source": "bahcall-2001",
+     "dispute": null
+    }
+   ],
+   "future_note": [
+    {
+     "ma": -2550,
+     "text": "Hottest surface; 1.26 times today's light",
+     "source": "schroder-2008"
+    },
+    {
+     "ma": -5420,
+     "text": "End of the calm phase; 1.84 times today's light and 1.37 times today's radius",
+     "source": "schroder-2008"
+    },
+    {
+     "ma": -7590,
+     "text": "Tip of the red giant phase; about 2,730 times today's light and 256 times today's radius, wider than the Earth's present orbit",
+     "source": "schroder-2008"
+    },
+    {
+     "ma": -7720,
+     "text": "Second giant phase ends and a white dwarf is left, with a little over half the mass",
+     "source": "schroder-2008"
+    }
+   ]
+  }
+ },
+ "at_scale": [
+  {
+   "ma": 13786.63,
+   "universe": {
+    "text": "Atoms form and light goes free",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "No galaxy yet",
+    "source": null
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "One even glow at every scale."
+  },
+  {
+   "ma": 13688.1,
+   "universe": {
+    "text": "The first stars light up",
+    "source": "klessen-2023"
+   },
+   "galaxy": {
+    "text": "Dark knots of gas, no stars of ours known",
+    "source": "klessen-2023"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "About 100 million years after the Big Bang; from models."
+  },
+  {
+   "ma": 13504.1,
+   "universe": {
+    "text": "The most distant galaxy confirmed so far is shining",
+    "source": "naidu-2025"
+   },
+   "galaxy": {
+    "text": "Small clumps that will become the Milky Way",
+    "source": null
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "280 million years after the Big Bang."
+  },
+  {
+   "ma": 13000.0,
+   "universe": {
+    "text": "Clear bubbles spread through the hydrogen haze",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "A small, thick disc is already turning",
+    "source": "xiang-2025"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "About 800 million years after the Big Bang."
+  },
+  {
+   "ma": 12699.0,
+   "universe": {
+    "text": "The last hydrogen haze clears",
+    "source": "bosman-2022"
+   },
+   "galaxy": {
+    "text": "Gas pours in and star making speeds up",
+    "source": "xiang-2025"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "1,100 million years after the Big Bang."
+  },
+  {
+   "ma": 11000.0,
+   "universe": {
+    "text": "Star making nears its peak",
+    "source": "madau-2014"
+   },
+   "galaxy": {
+    "text": "Most stars per year ever, and a dwarf galaxy is merging",
+    "source": "xiang-2022"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "The merger may be up to 3,000 million years later."
+  },
+  {
+   "ma": 8000.0,
+   "universe": {
+    "text": "Star making is falling",
+    "source": "madau-2017"
+   },
+   "galaxy": {
+    "text": "The thin disc takes over and a bar may form",
+    "source": "sanders-2024"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "The bar could be much younger."
+  },
+  {
+   "ma": 6148.2,
+   "universe": {
+    "text": "The expansion starts to speed up",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "Quiet thin disc, about 4 to 5 solar masses of new stars a year",
+    "source": "snaith-2015"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "Nothing in a galaxy shows it."
+  },
+  {
+   "ma": 5700.0,
+   "universe": {
+    "text": "The expansion keeps speeding up",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "Sagittarius crosses the disc and stars burst out",
+    "source": "esa-2020"
+   },
+   "solar_system": {
+    "text": "No Solar System yet",
+    "source": null
+   },
+   "note": "A link to the Sun's birth is only a suggestion."
+  },
+  {
+   "ma": 4567.9,
+   "universe": {
+    "text": "Two thirds as old as today",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "A cloud in the disc is making a star cluster",
+    "source": "desch-2024"
+   },
+   "solar_system": {
+    "text": "A dense knot starts to collapse",
+    "source": "segura-2026"
+   },
+   "note": "The Sun probably formed nearer the centre than it is now, at under 6 kpc (tsujimoto-2026)."
+  },
+  {
+   "ma": 4567.3,
+   "universe": {
+    "text": "No visible change",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "The Sun's sister stars are switching on",
+    "source": "desch-2024"
+   },
+   "solar_system": {
+    "text": "The first solid grains form in the disc",
+    "source": "schonbachler-2025"
+   },
+   "note": "Time slows here: the next 5 million years hold most of the story."
+  },
+  {
+   "ma": 4566.3,
+   "universe": {
+    "text": "No visible change",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "Young cluster still wrapped in haze",
+    "source": "desch-2024"
+   },
+   "solar_system": {
+    "text": "Jupiter's core reaches about 20 Earth masses",
+    "source": "kruijer-2017"
+   },
+   "note": "The Sun is about four times as bright as now."
+  },
+  {
+   "ma": 4562.4,
+   "universe": {
+    "text": "No visible change",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "Massive stars clear the cluster's haze",
+    "source": null
+   },
+   "solar_system": {
+    "text": "The gas is gone and the planets lie bare",
+    "source": "weiss-2021"
+   },
+   "note": "About 5 million years after the first solids."
+  },
+  {
+   "ma": 4507.3,
+   "universe": {
+    "text": "No visible change",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "The Sun's cluster still holds loosely together",
+    "source": "desch-2024"
+   },
+   "solar_system": {
+    "text": "The giant planets jump to new orbits",
+    "source": "avdellidou-2024"
+   },
+   "note": "The date is a choice; it could be as early as 4560."
+  },
+  {
+   "ma": 4500.0,
+   "universe": {
+    "text": "No visible change",
+    "source": "planck-2020"
+   },
+   "galaxy": {
+    "text": "The Sun's sister stars are drifting apart",
+    "source": "desch-2024"
+   },
+   "solar_system": {
+    "text": "The Moon forms from a giant impact",
+    "source": "nimmo-2024"
+   },
+   "note": "Drawn at 4500 to match the Earth data; the range is about 4530 to 4430."
+  }
+ ]
+}

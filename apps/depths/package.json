@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/depths-page",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A page with nothing on it but the depths, to look at them while they are drawn.",
+  "dependencies": { "@hkp/depths": "*", "@hkp/look": "*", "@hkp/minimap": "*", "@hkp/nature": "*", "@hkp/solid": "*" }
+}

@@ -1,0 +1,36 @@
+/* The map is drawn at one size and made smaller where there is less room. Its paper fades out at the edges. */
+.minimap { position: absolute; left: 0; top: 0; z-index: 3; transform-origin: 0 0; color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; }
+.minimap::before { content: ""; position: absolute; inset: -9px -8px -7px -10px; background: var(--paper); opacity: 0.94; filter: blur(7px); pointer-events: none; }
+.minimap canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }
+.minimap button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.minimap :focus-visible { outline: 1.5px solid var(--accent); outline-offset: 1px; }
+.minimap-head { position: absolute; left: 8px; right: 6px; top: 1px; height: 19px; display: flex; align-items: baseline; gap: 11px; white-space: nowrap; }
+.minimap .minimap-world { font: italic 400 11.5px/19px "TS Small", serif; color: var(--ink-2); text-decoration: underline; text-decoration-thickness: 0.7px; text-underline-offset: 2.5px; }
+.minimap .minimap-world[aria-current="true"] { font: 400 13px/19px "TS Caps", serif; letter-spacing: 0.03em; text-decoration: none; color: var(--ink); cursor: default; }
+.minimap .minimap-world[aria-current="true"][data-world="mind"] { color: var(--sx-mind-line); }
+.minimap .minimap-world[aria-current="true"][data-world="maths"] { color: var(--sx-math-line); }
+.minimap .minimap-world:hover:not([aria-current="true"]) { color: var(--ink); }
+.minimap-head output { margin-left: auto; font: italic 400 11.5px/19px "TS Small", serif; color: var(--ink); }
+.minimap-hits, .minimap-disc { position: absolute; left: 0; top: 0; }
+.minimap .minimap-spot { position: absolute; left: 0; top: 0; }
+.minimap-time, .minimap-scale { position: absolute; left: 0; right: 0; cursor: ew-resize; touch-action: none; }
+.minimap-time { top: 278px; height: 28px; }
+.minimap-scale { top: 254px; height: 20px; }
+.minimap-disc { pointer-events: none; }
+.minimap-disc > * { position: absolute; left: 0; top: 0; }
+.minimap-disc button { pointer-events: auto; }
+.minimap .minimap-kind { width: 70px; text-align: center; font-size: 11px; line-height: 12px; hyphens: manual; }
+.minimap-kind[data-drawn="true"] { padding-top: 29px !important; }
+.minimap-kind span { font: 400 11px/12px "TS Caps", serif; letter-spacing: 0.02em; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.minimap-kind i { display: block; font: italic 400 10px/1.15 "TS Small", serif; color: var(--ink-2); }
+.minimap-kind[data-drawn="true"] i { display: none; }
+.minimap-kind:is(:hover, [aria-current="true"]) span, .minimap .minimap-title:hover:enabled { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
+.minimap .minimap-title { width: 72px; text-align: center; white-space: pre-line; font: 400 12.5px/13px "TS Caps", serif; letter-spacing: 0.03em; }
+.minimap .minimap-title:disabled { cursor: default; color: var(--ink); }
+.minimap-disc[data-world="mind"] :is(.minimap-title, .minimap-kind) { color: var(--sx-mind-line); }
+.minimap-disc[data-world="maths"] :is(.minimap-title, .minimap-kind) { color: var(--sx-math-line); }
+.minimap-disc p { margin: 0; width: 110px; text-align: center; font: italic 400 11.5px/1.2 "TS Small", serif; }
+.minimap .minimap-more { width: 110px; text-align: center; font: italic 400 11px/1.3 "TS Small", serif; text-decoration: underline; text-decoration-thickness: 0.7px; text-underline-offset: 2.5px; }
+.minimap .minimap-open { position: absolute; inset: -6px; }
+.minimap[data-size="full"] .minimap-open, .minimap [hidden] { display: none; }
+.minimap[data-size="small"] > :not(canvas, .minimap-open) { display: none; }

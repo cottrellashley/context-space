@@ -1,0 +1,1865 @@
+[
+ {
+  "id": "law",
+  "name": "Law",
+  "say": "Each colour is a kind of law.",
+  "kinds": [
+   {
+    "id": "civil",
+    "name": "Civil law",
+    "idea": "civil-law"
+   },
+   {
+    "id": "common",
+    "name": "Common law",
+    "idea": "common-law"
+   },
+   {
+    "id": "islamic",
+    "name": "Islamic law",
+    "idea": "islamic-law"
+   },
+   {
+    "id": "chinese",
+    "name": "Chinese codes",
+    "idea": "chinese-codes"
+   },
+   {
+    "id": "hindu",
+    "name": "Hindu law",
+    "idea": "hindu-law"
+   },
+   {
+    "id": "socialist",
+    "name": "Socialist law",
+    "idea": "socialist-law"
+   }
+  ],
+  "ideas": [
+   {
+    "id": "written-law",
+    "name": "Written law",
+    "on": "publiclaw",
+    "say": "A law that is written down can be read out to anybody, and is the same for the next case.",
+    "source": {
+     "title": "Code of Hammurabi, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+    },
+    "marks": [
+     {
+      "place": "Babylon",
+      "at": [
+       44.42,
+       32.54
+      ],
+      "from": -1752,
+      "sure": "likely",
+      "say": "The laws of Hammurabi are cut into stone."
+     },
+     {
+      "place": "Rome",
+      "at": [
+       12.48,
+       41.89
+      ],
+      "from": -448,
+      "sure": "likely",
+      "say": "The Twelve Tables are the first written law of Rome."
+     }
+    ]
+   },
+   {
+    "id": "civil-law",
+    "name": "Civil law",
+    "on": "privatelaw",
+    "say": "The law is a book of rules, and a judge applies them to the case. It goes back to Rome.",
+    "source": {
+     "title": "Civil law (legal system), Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Civil_law_(legal_system)"
+    },
+    "marks": [
+     {
+      "place": "Constantinople",
+      "at": [
+       28.98,
+       41.01
+      ],
+      "from": 529,
+      "say": "Justinian has the laws of Rome put together, from 529 to 534."
+     },
+     {
+      "place": "Bologna",
+      "at": [
+       11.34,
+       44.49
+      ],
+      "from": 1070,
+      "by": "Constantinople",
+      "sure": "likely",
+      "say": "The Digest is found again, and scholars begin to teach it."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1804,
+      "by": "Bologna",
+      "say": "France gets one code for everybody."
+     },
+     {
+      "place": "Amsterdam",
+      "at": [
+       4.9,
+       52.37
+      ],
+      "from": 1838,
+      "by": "Paris",
+      "say": "The Netherlands write a code of their own."
+     },
+     {
+      "place": "New Orleans",
+      "at": [
+       -90.07,
+       29.95
+      ],
+      "from": 1807,
+      "by": "Paris",
+      "say": "Louisiana writes a code."
+     },
+     {
+      "place": "Vienna",
+      "at": [
+       16.37,
+       48.21
+      ],
+      "from": 1811,
+      "by": "Bologna",
+      "say": "Austria gets its code."
+     },
+     {
+      "place": "Berlin",
+      "at": [
+       13.4,
+       52.52
+      ],
+      "from": 1900,
+      "by": "Bologna",
+      "say": "The German code comes into force."
+     },
+     {
+      "place": "Rio de Janeiro",
+      "at": [
+       -43.2,
+       -22.9
+      ],
+      "from": 1916,
+      "by": "Berlin",
+      "sure": "likely",
+      "say": "Brazil writes its code."
+     },
+     {
+      "place": "Ankara",
+      "at": [
+       32.86,
+       39.93
+      ],
+      "from": 1926,
+      "by": "Berlin",
+      "sure": "likely",
+      "say": "Turkey takes over a code of this kind."
+     },
+     {
+      "place": "Cairo",
+      "at": [
+       31.24,
+       30.04
+      ],
+      "from": 1949,
+      "by": "Paris",
+      "sure": "likely",
+      "say": "Egypt brings in a new code."
+     }
+    ]
+   },
+   {
+    "id": "common-law",
+    "name": "Common law",
+    "on": "privatelaw",
+    "say": "What judges have decided before is itself the law, and the next judge follows it.",
+    "source": {
+     "title": "Common law, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Common_law"
+    },
+    "marks": [
+     {
+      "place": "Westminster",
+      "at": [
+       -0.13,
+       51.5
+      ],
+      "from": 1154,
+      "say": "Under Henry II the same law begins to hold in all of England."
+     },
+     {
+      "place": "Dublin",
+      "at": [
+       -6.26,
+       53.35
+      ],
+      "from": 1210,
+      "by": "Westminster",
+      "sure": "likely",
+      "say": "English law is carried to Ireland."
+     },
+     {
+      "place": "Virginia",
+      "at": [
+       -76.7,
+       37.27
+      ],
+      "from": 1607,
+      "by": "Westminster",
+      "sure": "likely",
+      "say": "English settlers bring their law with them."
+     },
+     {
+      "place": "Calcutta",
+      "at": [
+       88.36,
+       22.57
+      ],
+      "from": 1772,
+      "by": "Westminster",
+      "sure": "likely",
+      "say": "British courts in India begin to follow it as well."
+     },
+     {
+      "place": "Sydney",
+      "at": [
+       151.21,
+       -33.87
+      ],
+      "from": 1788,
+      "by": "Westminster",
+      "sure": "likely",
+      "say": "It comes to Australia with the first colony."
+     }
+    ]
+   },
+   {
+    "id": "islamic-law",
+    "name": "Islamic law",
+    "on": "privatelaw",
+    "say": "Scholars work out from the Quran and the sayings of the Prophet what is right to do.",
+    "source": {
+     "title": "Sharia, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Sharia"
+    },
+    "marks": [
+     {
+      "place": "Medina",
+      "at": [
+       39.61,
+       24.47
+      ],
+      "from": 760,
+      "sure": "likely",
+      "say": "Between the 8th and the 10th century scholars form schools of law."
+     },
+     {
+      "place": "Baghdad",
+      "at": [
+       44.37,
+       33.31
+      ],
+      "from": 800,
+      "by": "Medina",
+      "sure": "likely",
+      "say": "Another of the schools grows up here."
+     },
+     {
+      "place": "Istanbul",
+      "at": [
+       28.98,
+       41.01
+      ],
+      "from": 1470,
+      "by": "Baghdad",
+      "sure": "likely",
+      "say": "The Ottoman sultans add laws of their own to it."
+     }
+    ]
+   },
+   {
+    "id": "chinese-codes",
+    "name": "Chinese codes",
+    "on": "publiclaw",
+    "say": "A code names each wrong and its punishment, and an official of the state applies it.",
+    "source": {
+     "title": "Tang Code, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Tang_Code"
+    },
+    "marks": [
+     {
+      "place": "Chang'an",
+      "at": [
+       108.94,
+       34.34
+      ],
+      "from": 652,
+      "say": "The Tang Code is promulgated, and a commentary follows in 653."
+     },
+     {
+      "place": "Nara",
+      "at": [
+       135.8,
+       34.68
+      ],
+      "from": 710,
+      "by": "Chang'an",
+      "sure": "likely",
+      "say": "Japan models its own codes on that of the Tang."
+     },
+     {
+      "place": "Hanoi",
+      "at": [
+       105.85,
+       21.03
+      ],
+      "from": 1050,
+      "by": "Chang'an",
+      "sure": "likely",
+      "say": "Vietnam draws on it for its codes."
+     }
+    ]
+   },
+   {
+    "id": "hindu-law",
+    "name": "Hindu law",
+    "on": "privatelaw",
+    "say": "Old texts say what each person owes to others, by who they are and how old they are.",
+    "source": {
+     "title": "Hindu law, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Hindu_law"
+    },
+    "marks": [
+     {
+      "place": "Calcutta",
+      "at": [
+       88.36,
+       22.57
+      ],
+      "from": 1772,
+      "say": "British courts begin to use the old texts as if they were a code."
+     },
+     {
+      "place": "Angkor",
+      "at": [
+       103.87,
+       13.41
+      ],
+      "from": 900,
+      "sure": "likely",
+      "say": "Texts about dharma are known in Cambodia, Java and Bali."
+     },
+     {
+      "place": "New Delhi",
+      "at": [
+       77.21,
+       28.61
+      ],
+      "from": 1955,
+      "by": "Calcutta",
+      "say": "India writes a new law of marriage for Hindus."
+     }
+    ]
+   },
+   {
+    "id": "socialist-law",
+    "name": "Socialist law",
+    "on": "publiclaw",
+    "say": "The law is a tool with which the state builds a socialist society.",
+    "source": {
+     "title": "Socialist law, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Socialist_law"
+    },
+    "marks": [
+     {
+      "place": "Moscow",
+      "at": [
+       37.62,
+       55.75
+      ],
+      "from": 1922,
+      "sure": "likely",
+      "say": "The Soviet Union makes law of this kind."
+     },
+     {
+      "place": "Beijing",
+      "at": [
+       116.4,
+       39.9
+      ],
+      "from": 1949,
+      "by": "Moscow",
+      "say": "China follows, and later calls it a socialist rule of law."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "politics",
+  "name": "Politics",
+  "say": "Each colour is a way to be ruled.",
+  "note": "From 1789 it goes by the V-Dem study, and others would draw some of it differently.",
+  "kinds": [
+   {
+    "id": "monarchy",
+    "name": "Monarchy",
+    "idea": "monarchy"
+   },
+   {
+    "id": "republic",
+    "name": "Republic",
+    "idea": "republic"
+   },
+   {
+    "id": "democracy",
+    "name": "Democracy",
+    "idea": "democracy"
+   },
+   {
+    "id": "one-party-rule",
+    "name": "One party",
+    "idea": "one-party-rule"
+   },
+   {
+    "id": "military-rule",
+    "name": "The army",
+    "idea": "military-rule"
+   },
+   {
+    "id": "autocracy",
+    "name": "Autocracy",
+    "idea": "autocracy"
+   },
+   {
+    "id": "colonial-rule",
+    "name": "Ruled from abroad",
+    "idea": "colonial-rule"
+   }
+  ],
+  "ideas": [
+   {
+    "id": "democracy",
+    "name": "Democracy",
+    "on": "politics",
+    "say": "The people choose who rules them, and can choose somebody else the next time.",
+    "source": {
+     "title": "History of democracy, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History_of_democracy"
+    },
+    "marks": [
+     {
+      "place": "Athens",
+      "at": [
+       23.73,
+       37.98
+      ],
+      "from": -507,
+      "say": "Cleisthenes lets the citizens decide. Women and slaves have no say."
+     },
+     {
+      "place": "Wellington",
+      "at": [
+       174.78,
+       -41.29
+      ],
+      "from": 1893,
+      "say": "New Zealand is the first country where all women can vote."
+     }
+    ]
+   },
+   {
+    "id": "republic",
+    "name": "Republic",
+    "on": "politics",
+    "say": "The state belongs to its citizens and not to a king. Not all of them have a say.",
+    "source": {
+     "title": "Republic, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Republic"
+    },
+    "marks": [
+     {
+      "place": "Vaishali",
+      "at": [
+       85.13,
+       25.99
+      ],
+      "from": -499,
+      "sure": "likely",
+      "say": "The Vajji are ruled by an assembly and not by one king."
+     },
+     {
+      "place": "Rome",
+      "at": [
+       12.48,
+       41.89
+      ],
+      "from": -508,
+      "sure": "likely",
+      "say": "The Romans drive out their king and elect two consuls each year."
+     },
+     {
+      "place": "Thingvellir",
+      "at": [
+       -21.12,
+       64.26
+      ],
+      "from": 930,
+      "say": "Free men of Iceland meet at the Althing. They have no king."
+     },
+     {
+      "place": "Philadelphia",
+      "at": [
+       -75.15,
+       39.95
+      ],
+      "from": 1788,
+      "say": "The constitution of the United States is ratified."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1789,
+      "say": "The Declaration says that power comes from the nation."
+     }
+    ]
+   },
+   {
+    "id": "monarchy",
+    "name": "Monarchy",
+    "on": "politics",
+    "say": "One person rules for life, and mostly leaves it to a child.",
+    "source": {
+     "title": "Monarchy, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Monarchy"
+    },
+    "marks": [
+     {
+      "place": "Runnymede",
+      "at": [
+       -0.56,
+       51.44
+      ],
+      "from": 1215,
+      "say": "King John puts his seal to limits on his own power."
+     }
+    ]
+   },
+   {
+    "id": "one-party-rule",
+    "name": "One-party rule",
+    "on": "politics",
+    "say": "Only one party may govern, and it does not leave when people want another.",
+    "source": {
+     "title": "One-party state, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/One-party_state"
+    },
+    "marks": []
+   },
+   {
+    "id": "military-rule",
+    "name": "Military rule",
+    "on": "politics",
+    "say": "Those who command the army command the state.",
+    "source": {
+     "title": "Military dictatorship, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Military_dictatorship"
+    },
+    "marks": []
+   },
+   {
+    "id": "autocracy",
+    "name": "Autocracy",
+    "on": "politics",
+    "say": "One person or a small group rules, and nobody can vote them out.",
+    "source": {
+     "title": "Autocracy, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Autocracy"
+    },
+    "marks": []
+   },
+   {
+    "id": "colonial-rule",
+    "name": "Colonial rule",
+    "on": "ir",
+    "say": "A country is governed from another one, for the good of that other one.",
+    "source": {
+     "title": "Colonialism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Colonialism"
+    },
+    "marks": []
+   }
+  ]
+ },
+ {
+  "id": "economics",
+  "name": "Economics",
+  "say": "The stronger the green, the more a person there makes in a year.",
+  "note": "Counted in dollars of 2011.",
+  "kinds": [
+   {
+    "id": "least",
+    "name": "Less than 1,500 dollars",
+    "idea": "economic-growth",
+    "most": 1500
+   },
+   {
+    "id": "little",
+    "name": "1,500 to 3,000",
+    "idea": "economic-growth",
+    "most": 3000
+   },
+   {
+    "id": "some",
+    "name": "3,000 to 8,000",
+    "idea": "economic-growth",
+    "most": 8000
+   },
+   {
+    "id": "much",
+    "name": "8,000 to 20,000",
+    "idea": "economic-growth",
+    "most": 20000
+   },
+   {
+    "id": "most",
+    "name": "More than 20,000",
+    "idea": "economic-growth"
+   }
+  ],
+  "ideas": [
+   {
+    "id": "economic-growth",
+    "name": "Economic growth",
+    "on": "macro",
+    "say": "People make more in a year than the year before. For most of history they hardly did.",
+    "source": {
+     "title": "Economic growth, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Economic_growth"
+    },
+    "marks": []
+   },
+   {
+    "id": "money",
+    "name": "Money",
+    "on": "macro",
+    "say": "Everybody takes it because everybody else does.",
+    "source": {
+     "title": "History of money, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/History_of_money"
+    },
+    "marks": [
+     {
+      "place": "Sardis",
+      "at": [
+       28.04,
+       38.49
+      ],
+      "from": -639,
+      "sure": "likely",
+      "say": "The first coins are struck in Lydia, in the 7th century BC."
+     },
+     {
+      "place": "Chengdu",
+      "at": [
+       104.07,
+       30.67
+      ],
+      "from": 1024,
+      "sure": "likely",
+      "say": "In Song China paper goes from hand to hand as money, in the 11th century."
+     },
+     {
+      "place": "Stockholm",
+      "at": [
+       18.07,
+       59.33
+      ],
+      "from": 1661,
+      "say": "A bank in Stockholm prints the first banknotes of Europe."
+     },
+     {
+      "place": "London",
+      "at": [
+       -0.09,
+       51.51
+      ],
+      "from": 1694,
+      "by": "Stockholm",
+      "sure": "likely",
+      "say": "The Bank of England is founded."
+     },
+     {
+      "place": "Washington",
+      "at": [
+       -77.04,
+       38.9
+      ],
+      "from": 1971,
+      "say": "The dollar can no longer be changed for gold."
+     }
+    ]
+   },
+   {
+    "id": "double-entry",
+    "name": "Double entry",
+    "on": "finance",
+    "say": "What is owed to one is owed by another, so each sum is written down twice.",
+    "source": {
+     "title": "Double-entry bookkeeping, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Double-entry_bookkeeping"
+    },
+    "marks": [
+     {
+      "place": "Florence",
+      "at": [
+       11.26,
+       43.77
+      ],
+      "from": 1299,
+      "sure": "likely",
+      "say": "Merchants of Florence keep their books in this way."
+     },
+     {
+      "place": "Venice",
+      "at": [
+       12.34,
+       45.44
+      ],
+      "from": 1494,
+      "by": "Florence",
+      "say": "Luca Pacioli prints how it is done."
+     }
+    ]
+   },
+   {
+    "id": "stock-market",
+    "name": "Stock market",
+    "on": "finance",
+    "say": "A share in a company can be sold to somebody else, at a price that changes all the time.",
+    "source": {
+     "title": "Stock exchange, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Stock_exchange"
+    },
+    "marks": [
+     {
+      "place": "Amsterdam",
+      "at": [
+       4.9,
+       52.37
+      ],
+      "from": 1602,
+      "say": "Shares of the East India Company are traded here."
+     },
+     {
+      "place": "London",
+      "at": [
+       -0.09,
+       51.51
+      ],
+      "from": 1698,
+      "by": "Amsterdam",
+      "say": "Prices of shares are printed and sold in a coffee house."
+     },
+     {
+      "place": "New York",
+      "at": [
+       -74.01,
+       40.71
+      ],
+      "from": 1792,
+      "by": "London",
+      "say": "Traders agree on their rules on 17 May."
+     },
+     {
+      "place": "Bombay",
+      "at": [
+       72.83,
+       18.93
+      ],
+      "from": 1875,
+      "by": "London",
+      "say": "The first exchange of Asia opens."
+     }
+    ]
+   },
+   {
+    "id": "free-trade",
+    "name": "Free trade",
+    "on": "trade",
+    "say": "Two countries can both gain if each makes what it is better at.",
+    "source": {
+     "title": "Free trade, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Free_trade"
+    },
+    "marks": [
+     {
+      "place": "Kirkcaldy",
+      "at": [
+       -3.16,
+       56.11
+      ],
+      "from": 1776,
+      "sure": "likely",
+      "say": "Adam Smith writes that a country gains when it buys what others make more cheaply."
+     },
+     {
+      "place": "London",
+      "at": [
+       -0.09,
+       51.51
+      ],
+      "from": 1817,
+      "by": "Kirkcaldy",
+      "say": "David Ricardo works out why. In 1846 the duties on corn are given up."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1860,
+      "by": "London",
+      "say": "France and Britain agree to lower their duties."
+     },
+     {
+      "place": "Geneva",
+      "at": [
+       6.14,
+       46.2
+      ],
+      "from": 1947,
+      "by": "London",
+      "sure": "likely",
+      "say": "23 countries sign one agreement on trade."
+     }
+    ]
+   },
+   {
+    "id": "central-planning",
+    "name": "Central planning",
+    "on": "macro",
+    "say": "The state decides what is made and how much of it, and not the market.",
+    "source": {
+     "title": "Planned economy, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Planned_economy"
+    },
+    "marks": [
+     {
+      "place": "Moscow",
+      "at": [
+       37.62,
+       55.75
+      ],
+      "from": 1921,
+      "say": "An office for the plan is set up, and in 1928 the first five years are planned."
+     },
+     {
+      "place": "Santiago",
+      "at": [
+       -70.65,
+       -33.45
+      ],
+      "from": 1971,
+      "to": 1973,
+      "say": "Chile tries to steer its factories by computer, until 1973."
+     }
+    ]
+   },
+   {
+    "id": "managing-slumps",
+    "name": "Managing slumps",
+    "on": "macro",
+    "say": "When nobody else spends, the state can, so that people keep their work.",
+    "source": {
+     "title": "Keynesian economics, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Keynesian_economics"
+    },
+    "marks": [
+     {
+      "place": "Cambridge",
+      "at": [
+       0.12,
+       52.2
+      ],
+      "from": 1936,
+      "say": "John Maynard Keynes publishes his General Theory."
+     },
+     {
+      "place": "Bretton Woods",
+      "at": [
+       -71.44,
+       44.26
+      ],
+      "from": 1944,
+      "to": 1973,
+      "by": "Cambridge",
+      "say": "44 countries agree on how to keep their money steady. It holds until 1973."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "philosophy",
+  "name": "Philosophy",
+  "say": "Where people thought it, and the ways by which it reached others.",
+  "kinds": [],
+  "ideas": [
+   {
+    "id": "aristotelianism",
+    "name": "Aristotelianism",
+    "on": "thinkers",
+    "say": "To know a thing is to know what it is made of, how it came to be and what it is for.",
+    "source": {
+     "title": "Aristotelianism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Aristotelianism"
+    },
+    "marks": [
+     {
+      "place": "Athens",
+      "at": [
+       23.73,
+       37.98
+      ],
+      "from": -334,
+      "sure": "likely",
+      "say": "Aristotle teaches here."
+     },
+     {
+      "place": "Baghdad",
+      "at": [
+       44.37,
+       33.31
+      ],
+      "from": 850,
+      "by": "Athens",
+      "sure": "likely",
+      "say": "Hunayn ibn Ishaq and others translate him into Arabic."
+     },
+     {
+      "place": "Córdoba",
+      "at": [
+       -4.78,
+       37.89
+      ],
+      "from": 1170,
+      "by": "Baghdad",
+      "sure": "likely",
+      "say": "Averroes writes on nearly every book of his."
+     },
+     {
+      "place": "Toledo",
+      "at": [
+       -4.02,
+       39.86
+      ],
+      "from": 1175,
+      "by": "Baghdad",
+      "sure": "likely",
+      "say": "Gerard of Cremona turns the Arabic into Latin."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1210,
+      "by": "Toledo",
+      "say": "Teaching him is forbidden here. By 1270 nobody keeps to that."
+     }
+    ]
+   },
+   {
+    "id": "stoicism",
+    "name": "Stoicism",
+    "on": "ethics",
+    "say": "What happens is not up to us. How we take it is.",
+    "source": {
+     "title": "Stoicism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Stoicism"
+    },
+    "marks": [
+     {
+      "place": "Athens",
+      "at": [
+       23.73,
+       37.98
+      ],
+      "from": -299,
+      "say": "Zeno teaches in a painted porch, the Stoa."
+     },
+     {
+      "place": "Rome",
+      "at": [
+       12.48,
+       41.89
+      ],
+      "from": 50,
+      "by": "Athens",
+      "sure": "likely",
+      "say": "Seneca, Epictetus and then the emperor Marcus Aurelius live by it."
+     }
+    ]
+   },
+   {
+    "id": "confucianism",
+    "name": "Confucianism",
+    "on": "ethics",
+    "say": "A good order begins with how a child treats its parents and a ruler his people.",
+    "source": {
+     "title": "Confucianism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Confucianism"
+    },
+    "marks": [
+     {
+      "place": "Lu",
+      "at": [
+       116.99,
+       35.6
+      ],
+      "from": -499,
+      "sure": "likely",
+      "say": "Confucius teaches in the state of Lu."
+     },
+     {
+      "place": "Chang'an",
+      "at": [
+       108.94,
+       34.34
+      ],
+      "from": -129,
+      "by": "Lu",
+      "sure": "likely",
+      "say": "The Han make it the teaching of their state."
+     },
+     {
+      "place": "Seoul",
+      "at": [
+       126.98,
+       37.57
+      ],
+      "from": 1392,
+      "by": "Chang'an",
+      "sure": "likely",
+      "say": "Officials of Korea are examined in it until 1894."
+     },
+     {
+      "place": "Hanoi",
+      "at": [
+       105.85,
+       21.03
+      ],
+      "from": 1075,
+      "by": "Chang'an",
+      "sure": "likely",
+      "say": "Officials of Vietnam are examined in it until 1919."
+     }
+    ]
+   },
+   {
+    "id": "buddhist-philosophy",
+    "name": "Buddhist philosophy",
+    "on": "metaphysics",
+    "say": "Nothing lasts and nothing stands alone, and not even a self does.",
+    "source": {
+     "title": "Nalanda mahavihara, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Nalanda_mahavihara"
+    },
+    "marks": [
+     {
+      "place": "Nalanda",
+      "at": [
+       85.44,
+       25.14
+      ],
+      "from": 427,
+      "to": 1200,
+      "sure": "likely",
+      "say": "Monks study here for more than seven centuries."
+     },
+     {
+      "place": "Chang'an",
+      "at": [
+       108.94,
+       34.34
+      ],
+      "from": 645,
+      "by": "Nalanda",
+      "say": "Xuanzang comes back from Nalanda with 657 texts."
+     },
+     {
+      "place": "Tibet",
+      "at": [
+       91.5,
+       29.33
+      ],
+      "from": 747,
+      "by": "Nalanda",
+      "say": "Padmasambhava brings it over the mountains."
+     }
+    ]
+   },
+   {
+    "id": "advaita",
+    "name": "Advaita",
+    "on": "metaphysics",
+    "say": "The self and all that there is are not two.",
+    "source": {
+     "title": "Advaita Vedanta, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Advaita_Vedanta"
+    },
+    "marks": [
+     {
+      "place": "Kaladi",
+      "at": [
+       76.44,
+       10.17
+      ],
+      "from": 780,
+      "sure": "likely",
+      "say": "Shankara gives it its form in the 8th century."
+     },
+     {
+      "place": "Sringeri",
+      "at": [
+       75.25,
+       13.42
+      ],
+      "from": 1350,
+      "by": "Kaladi",
+      "sure": "likely",
+      "say": "In the 14th century the monastery here becomes its centre."
+     }
+    ]
+   },
+   {
+    "id": "empiricism",
+    "name": "Empiricism",
+    "on": "philsci",
+    "say": "All that we know comes to us through the senses.",
+    "source": {
+     "title": "Empiricism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Empiricism"
+    },
+    "marks": [
+     {
+      "place": "Andalusia",
+      "at": [
+       -3.6,
+       37.18
+      ],
+      "from": 1160,
+      "sure": "likely",
+      "say": "Ibn Tufail tells of a child alone on an island who learns by looking."
+     },
+     {
+      "place": "London",
+      "at": [
+       -0.09,
+       51.51
+      ],
+      "from": 1620,
+      "say": "Francis Bacon asks for trials instead of old books. Locke follows in 1689."
+     },
+     {
+      "place": "Dublin",
+      "at": [
+       -6.26,
+       53.35
+      ],
+      "from": 1710,
+      "by": "London",
+      "say": "George Berkeley writes that to be is to be perceived."
+     },
+     {
+      "place": "Vienna",
+      "at": [
+       16.37,
+       48.21
+      ],
+      "from": 1924,
+      "by": "London",
+      "sure": "likely",
+      "say": "A circle of thinkers wants to keep only what can be tested."
+     }
+    ]
+   },
+   {
+    "id": "social-contract",
+    "name": "Social contract",
+    "on": "polphil",
+    "say": "A state is right only if those who live in it could have agreed to it.",
+    "source": {
+     "title": "Social contract, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Social_contract"
+    },
+    "marks": [
+     {
+      "place": "London",
+      "at": [
+       -0.09,
+       51.51
+      ],
+      "from": 1651,
+      "sure": "likely",
+      "say": "Thomas Hobbes publishes Leviathan. John Locke answers in 1689."
+     },
+     {
+      "place": "Geneva",
+      "at": [
+       6.14,
+       46.2
+      ],
+      "from": 1762,
+      "by": "London",
+      "sure": "likely",
+      "say": "Jean-Jacques Rousseau, a citizen of Geneva, publishes his Social Contract."
+     },
+     {
+      "place": "Philadelphia",
+      "at": [
+       -75.15,
+       39.95
+      ],
+      "from": 1776,
+      "by": "London",
+      "say": "The Declaration of Independence says that a government needs consent."
+     },
+     {
+      "place": "Harvard",
+      "at": [
+       -71.12,
+       42.38
+      ],
+      "from": 1971,
+      "by": "London",
+      "sure": "likely",
+      "say": "John Rawls asks what people would agree to if they did not know who they were."
+     }
+    ]
+   },
+   {
+    "id": "existentialism",
+    "name": "Existentialism",
+    "on": "ethics",
+    "say": "Nobody is made for anything. Each of us has to choose.",
+    "source": {
+     "title": "Existentialism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Existentialism"
+    },
+    "marks": [
+     {
+      "place": "Copenhagen",
+      "at": [
+       12.57,
+       55.68
+      ],
+      "from": 1843,
+      "sure": "likely",
+      "say": "Søren Kierkegaard writes about dread and choice."
+     },
+     {
+      "place": "Freiburg",
+      "at": [
+       7.85,
+       47.99
+      ],
+      "from": 1927,
+      "by": "Copenhagen",
+      "sure": "likely",
+      "say": "Martin Heidegger publishes Being and Time."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1945,
+      "by": "Freiburg",
+      "say": "Jean-Paul Sartre gives a lecture on it on 29 October."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "art",
+  "name": "Art",
+  "say": "Where it was made, and the ways by which it reached others.",
+  "kinds": [],
+  "ideas": [
+   {
+    "id": "cave-painting",
+    "name": "Cave painting",
+    "on": "painting",
+    "say": "People drew animals and their own hands on rock, long before they wrote.",
+    "source": {
+     "title": "Cave painting, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cave_painting"
+    },
+    "marks": [
+     {
+      "place": "Muna",
+      "at": [
+       122.6,
+       -4.9
+      ],
+      "from": -65800,
+      "say": "A hand in a cave on Muna is at least 67,800 years old."
+     },
+     {
+      "place": "Chauvet",
+      "at": [
+       4.42,
+       44.39
+      ],
+      "from": -33000,
+      "sure": "likely",
+      "say": "Lions and rhinoceroses are drawn in a cave in France."
+     },
+     {
+      "place": "Apollo 11",
+      "at": [
+       17.1,
+       -27.75
+      ],
+      "from": -24500,
+      "sure": "likely",
+      "say": "Animals are painted on slabs of stone in Namibia."
+     },
+     {
+      "place": "Lascaux",
+      "at": [
+       1.17,
+       45.05
+      ],
+      "from": -15000,
+      "sure": "likely",
+      "say": "Bulls and horses cover the walls of a cave."
+     },
+     {
+      "place": "Kimberley",
+      "at": [
+       126.5,
+       -16.5
+      ],
+      "from": -15300,
+      "sure": "likely",
+      "say": "A kangaroo is painted in Australia."
+     },
+     {
+      "place": "Altamira",
+      "at": [
+       -4.12,
+       43.38
+      ],
+      "from": -13500,
+      "sure": "likely",
+      "say": "Bison are painted on the roof of a cave."
+     },
+     {
+      "place": "Bhimbetka",
+      "at": [
+       77.61,
+       22.94
+      ],
+      "from": -8000,
+      "sure": "likely",
+      "say": "People paint their dances and their hunts in India."
+     },
+     {
+      "place": "Cueva de las Manos",
+      "at": [
+       -70.66,
+       -47.16
+      ],
+      "from": -8000,
+      "sure": "likely",
+      "say": "Many hands are drawn on a rock in Patagonia."
+     }
+    ]
+   },
+   {
+    "id": "buddha-image",
+    "name": "The Buddha as a figure",
+    "on": "aesthetics",
+    "say": "For centuries he was shown only by signs, such as a wheel. Then he was given a body.",
+    "source": {
+     "title": "Buddharupa, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Buddharupa"
+    },
+    "marks": [
+     {
+      "place": "Gandhara",
+      "at": [
+       71.8,
+       34.2
+      ],
+      "from": 50,
+      "sure": "likely",
+      "say": "He is carved like a Greek god, in the 1st century."
+     },
+     {
+      "place": "Mathura",
+      "at": [
+       77.67,
+       27.49
+      ],
+      "from": 80,
+      "sure": "likely",
+      "say": "He is carved in the way of India, at about the same time."
+     },
+     {
+      "place": "Nara",
+      "at": [
+       135.8,
+       34.68
+      ],
+      "from": 711,
+      "by": "Gandhara",
+      "say": "Figures of clay are made in a temple in Japan."
+     },
+     {
+      "place": "Borobudur",
+      "at": [
+       110.2,
+       -7.61
+      ],
+      "from": 800,
+      "by": "Mathura",
+      "sure": "likely",
+      "say": "Hundreds of figures sit on a hill of stone in Java."
+     },
+     {
+      "place": "Seokguram",
+      "at": [
+       129.35,
+       35.79
+      ],
+      "from": 751,
+      "by": "Gandhara",
+      "sure": "likely",
+      "say": "He looks out over the sea from a cave in Korea."
+     }
+    ]
+   },
+   {
+    "id": "islamic-architecture",
+    "name": "Islamic architecture",
+    "on": "buildings",
+    "say": "Arches, domes and patterns without end, and seldom a figure.",
+    "source": {
+     "title": "Islamic architecture, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Islamic_architecture"
+    },
+    "marks": [
+     {
+      "place": "Córdoba",
+      "at": [
+       -4.78,
+       37.89
+      ],
+      "from": 786,
+      "say": "The Great Mosque is begun, with its rows of arches."
+     },
+     {
+      "place": "Cairo",
+      "at": [
+       31.25,
+       30.03
+      ],
+      "from": 879,
+      "say": "The mosque of Ibn Tulun is finished."
+     },
+     {
+      "place": "Granada",
+      "at": [
+       -3.59,
+       37.18
+      ],
+      "from": 1350,
+      "by": "Córdoba",
+      "sure": "likely",
+      "say": "The palaces of the Alhambra are built."
+     },
+     {
+      "place": "Samarkand",
+      "at": [
+       66.97,
+       39.65
+      ],
+      "from": 1404,
+      "sure": "likely",
+      "say": "The tomb of Timur gets its blue dome."
+     },
+     {
+      "place": "Istanbul",
+      "at": [
+       28.96,
+       41.02
+      ],
+      "from": 1557,
+      "say": "The Süleymaniye Mosque is finished."
+     },
+     {
+      "place": "Isfahan",
+      "at": [
+       51.68,
+       32.65
+      ],
+      "from": 1629,
+      "by": "Samarkand",
+      "sure": "likely",
+      "say": "The dome of the Shah Mosque is finished."
+     }
+    ]
+   },
+   {
+    "id": "gothic",
+    "name": "Gothic",
+    "on": "buildings",
+    "say": "Pointed arches carry the weight, so that walls can be made of glass.",
+    "source": {
+     "title": "Gothic architecture, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Gothic_architecture"
+    },
+    "marks": [
+     {
+      "place": "Saint-Denis",
+      "at": [
+       2.36,
+       48.94
+      ],
+      "from": 1144,
+      "say": "The choir of the abbey is finished."
+     },
+     {
+      "place": "Canterbury",
+      "at": [
+       1.08,
+       51.28
+      ],
+      "from": 1174,
+      "by": "Saint-Denis",
+      "say": "The cathedral is built anew after a fire."
+     },
+     {
+      "place": "Chartres",
+      "at": [
+       1.49,
+       48.45
+      ],
+      "from": 1210,
+      "by": "Saint-Denis",
+      "say": "The choir of Chartres is built."
+     },
+     {
+      "place": "Burgos",
+      "at": [
+       -3.7,
+       42.34
+      ],
+      "from": 1221,
+      "by": "Saint-Denis",
+      "say": "It reaches Spain."
+     },
+     {
+      "place": "Cologne",
+      "at": [
+       6.96,
+       50.94
+      ],
+      "from": 1248,
+      "by": "Saint-Denis",
+      "say": "A cathedral is begun that takes six centuries."
+     },
+     {
+      "place": "Prague",
+      "at": [
+       14.4,
+       50.09
+      ],
+      "from": 1344,
+      "by": "Saint-Denis",
+      "say": "The cathedral on the castle hill is begun."
+     },
+     {
+      "place": "Milan",
+      "at": [
+       9.19,
+       45.46
+      ],
+      "from": 1387,
+      "by": "Cologne",
+      "say": "It crosses the Alps, and Milan begins its cathedral."
+     }
+    ]
+   },
+   {
+    "id": "perspective",
+    "name": "Perspective",
+    "on": "painting",
+    "say": "Lines that run away from us meet in one point, and a flat wall becomes a room.",
+    "source": {
+     "title": "Perspective (graphical), Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Perspective_(graphical)"
+    },
+    "marks": [
+     {
+      "place": "Florence",
+      "at": [
+       11.26,
+       43.77
+      ],
+      "from": 1420,
+      "sure": "likely",
+      "say": "Filippo Brunelleschi shows how it works."
+     },
+     {
+      "place": "Urbino",
+      "at": [
+       12.64,
+       43.73
+      ],
+      "from": 1475,
+      "by": "Florence",
+      "sure": "likely",
+      "say": "Piero della Francesca writes down how to do it."
+     },
+     {
+      "place": "Nuremberg",
+      "at": [
+       11.08,
+       49.45
+      ],
+      "from": 1525,
+      "by": "Florence",
+      "say": "Albrecht Dürer prints it for everybody."
+     }
+    ]
+   },
+   {
+    "id": "japonisme",
+    "name": "Japonisme",
+    "on": "painting",
+    "say": "Flat colours and bold cuts from Japan change how painters in Europe see.",
+    "source": {
+     "title": "Japonisme, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Japonisme"
+    },
+    "marks": [
+     {
+      "place": "Tokyo",
+      "at": [
+       139.75,
+       35.69
+      ],
+      "from": 1853,
+      "sure": "likely",
+      "say": "Prints of everyday life are cheap here, and begin to leave the country."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1867,
+      "by": "Tokyo",
+      "say": "Japan shows its art at the great exhibition."
+     },
+     {
+      "place": "Arles",
+      "at": [
+       4.63,
+       43.68
+      ],
+      "from": 1888,
+      "by": "Paris",
+      "sure": "likely",
+      "say": "Vincent van Gogh paints as he thinks that a Japanese would."
+     }
+    ]
+   },
+   {
+    "id": "cubism",
+    "name": "Cubism",
+    "on": "painting",
+    "say": "A thing is shown from several sides at once.",
+    "source": {
+     "title": "Cubism, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Cubism"
+    },
+    "marks": [
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1907,
+      "say": "Pablo Picasso paints the Demoiselles d’Avignon."
+     },
+     {
+      "place": "Barcelona",
+      "at": [
+       2.17,
+       41.39
+      ],
+      "from": 1912,
+      "by": "Paris",
+      "say": "The Dalmau gallery shows it."
+     },
+     {
+      "place": "Prague",
+      "at": [
+       14.42,
+       50.09
+      ],
+      "from": 1912,
+      "by": "Paris",
+      "say": "Czech artists take it up."
+     },
+     {
+      "place": "New York",
+      "at": [
+       -74.01,
+       40.71
+      ],
+      "from": 1913,
+      "by": "Paris",
+      "say": "Visitors of the Armory Show laugh at it, and look."
+     }
+    ]
+   },
+   {
+    "id": "jazz",
+    "name": "Jazz",
+    "on": "musichistory",
+    "say": "The players make up a part of the music while they play.",
+    "source": {
+     "title": "Jazz, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Jazz"
+    },
+    "marks": [
+     {
+      "place": "New Orleans",
+      "at": [
+       -90.07,
+       29.95
+      ],
+      "from": 1910,
+      "sure": "likely",
+      "say": "It is played in the streets and in the bars."
+     },
+     {
+      "place": "Chicago",
+      "at": [
+       -87.63,
+       41.88
+      ],
+      "from": 1921,
+      "by": "New Orleans",
+      "sure": "likely",
+      "say": "Players move north, and it is heard here."
+     },
+     {
+      "place": "New York",
+      "at": [
+       -74.01,
+       40.71
+      ],
+      "from": 1927,
+      "by": "New Orleans",
+      "say": "Duke Ellington plays at the Cotton Club."
+     },
+     {
+      "place": "Kansas City",
+      "at": [
+       -94.58,
+       39.1
+      ],
+      "from": 1932,
+      "by": "New Orleans",
+      "sure": "likely",
+      "say": "Bands play here through the night."
+     },
+     {
+      "place": "Paris",
+      "at": [
+       2.35,
+       48.86
+      ],
+      "from": 1934,
+      "by": "New York",
+      "say": "The Hot Club de France has a band of its own."
+     }
+    ]
+   },
+   {
+    "id": "the-novel",
+    "name": "The novel",
+    "on": "novel",
+    "say": "A long story about somebody who could be real.",
+    "source": {
+     "title": "Novel, Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Novel"
+    },
+    "marks": [
+     {
+      "place": "Kyoto",
+      "at": [
+       135.77,
+       35.01
+      ],
+      "from": 1010,
+      "sure": "likely",
+      "say": "Murasaki Shikibu writes the Tale of Genji."
+     },
+     {
+      "place": "Madrid",
+      "at": [
+       -3.7,
+       40.42
+      ],
+      "from": 1605,
+      "say": "Miguel de Cervantes publishes Don Quixote."
+     },
+     {
+      "place": "London",
+      "at": [
+       -0.09,
+       51.51
+      ],
+      "from": 1719,
+      "by": "Madrid",
+      "sure": "likely",
+      "say": "Daniel Defoe publishes Robinson Crusoe. Pamela follows in 1740."
+     }
+    ]
+   }
+  ]
+ }
+]

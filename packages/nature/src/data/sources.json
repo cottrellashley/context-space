@@ -1,0 +1,715 @@
+{
+ "known": {
+  "cite": "General knowledge",
+  "read": "known"
+ },
+ "earth-curves": {
+  "cite": "Curves gathered in this repository, packages/assets/src/earth/data/curves.json, after Judd and others 2024, Farhat and others 2022, Tierney and others 2020 and more, named there",
+  "url": "https://github.com/EJJudd/PhanDA",
+  "read": "part"
+ },
+ "judd-2024": {
+  "cite": "Judd and others, A 485-million-year history of Earth's surface temperature, Science 2024",
+  "url": "https://par.nsf.gov/biblio/10587582-million-year-history-earths-surface-temperature",
+  "read": "summary"
+ },
+ "green-sea-2025": {
+  "cite": "Nagoya University, news release on green seas in the Archaean, EurekAlert 2025",
+  "url": "https://www.eurekalert.org/news-releases/1078185",
+  "read": "whole"
+ },
+ "herrmann-2021": {
+  "cite": "Herrmann and others, Diurnal Fe(II)/Fe(III) cycling and enhanced O2 production in a simulated Archean marine oxygen oasis, Nature Communications 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8024245",
+  "read": "part"
+ },
+ "hoffman-2017": {
+  "cite": "Hoffman and others, Snowball Earth climate dynamics and Cryogenian geology-geobiology, Science Advances 2017",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351",
+  "read": "part"
+ },
+ "wiki-ediacaran": {
+  "cite": "Wikipedia, Ediacaran biota",
+  "url": "https://en.wikipedia.org/wiki/Vendian_biota",
+  "read": "part"
+ },
+ "wiki-prototaxites": {
+  "cite": "Wikipedia, Prototaxites",
+  "url": "https://en.wikipedia.org/wiki/Prototaxites",
+  "read": "part"
+ },
+ "hamburg-forests": {
+  "cite": "University of Hamburg, A History of Palaeozoic Forests, part 2",
+  "url": "https://www-archiv.fdm.uni-hamburg.de/b-online/kerp/ewald1.html",
+  "read": "part"
+ },
+ "wiki-coal-forest": {
+  "cite": "Wikipedia, Coal forest",
+  "url": "https://en.wikipedia.org/wiki/Coal_forest",
+  "read": "part"
+ },
+ "viglietti-2021": {
+  "cite": "Viglietti and others, Evidence from South Africa for a protracted end-Permian extinction on land, PNAS 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8092562",
+  "read": "part"
+ },
+ "nps-morrison": {
+  "cite": "National Park Service, The Morrison Formation",
+  "url": "https://www.nps.gov/subjects/fossils/the-morrison-formation.htm",
+  "read": "part"
+ },
+ "horner-2011": {
+  "cite": "Horner, Goodwin and Myhrvold, Dinosaur census reveals abundant Tyrannosaurus and rare ontogenetic stages in the Upper Cretaceous Hell Creek Formation, PLoS ONE 2011",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3036655",
+  "read": "part"
+ },
+ "williams-2003": {
+  "cite": "Williams and others, Reconstruction of Tertiary Metasequoia forests II, Paleobiology 2003",
+  "url": "https://www.cambridge.org/core/journals/paleobiology/article/abs/reconstruction-of-tertiary-metasequoia-forests-ii-structure-biomass-and-productivity-of-eocene-floodplain-forests-in-the-canadian-arctic/5AC2663D5582EB67EEBFDA0DFEC0833B",
+  "read": "summary"
+ },
+ "eberle-2012": {
+  "cite": "Eberle and Greenwood, Life at the top of the greenhouse Eocene world, GSA Bulletin 2012",
+  "url": "https://www.lmd.ipsl.fr/~fcodron/COURS/papiers/Eberle%20-%20Geological%20Society%20Of%20America%20Bulletin%202012.pdf",
+  "read": "part"
+ },
+ "zimov-2012": {
+  "cite": "Zimov and others, Mammoth steppe: a high-productivity phenomenon, Quaternary Science Reviews 2012",
+  "url": "https://pleistocenepark.de/wp-content/uploads/2020/11/Mammoth-steppe-a-high-productivity-phenomenon.pdf",
+  "read": "part"
+ },
+ "wiki-mammoth-steppe": {
+  "cite": "Wikipedia, Mammoth steppe",
+  "url": "https://en.wikipedia.org/wiki/Mammoth_steppe",
+  "read": "part"
+ },
+ "gshhg": {
+  "cite": "Wessel and Smith, GSHHG 2.3.6, a global shoreline database, 1996 and later, as packed in basemap-data-hires 2.0.0, LGPL 3.0 or later",
+  "url": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+  "read": "part"
+ },
+ "cao-2024": {
+  "cite": "Cao and others, Earth's tectonic and plate boundary evolution over 1.8 billion years, Geoscience Frontiers 2024, and its plate model, CC BY 4.0",
+  "url": "https://zenodo.org/records/13628813",
+  "read": "part"
+ },
+ "scotese-wright-2018": {
+  "cite": "Scotese and Wright, PALEOMAP Paleodigital Elevation Models for the Phanerozoic, 2018, CC BY 4.0",
+  "url": "https://zenodo.org/records/5460860",
+  "read": "part"
+ },
+ "kocsis-scotese-2023": {
+  "cite": "Kocsis and Scotese, PaleoMAP PaleoCoastlines data, with the plate model of the PALEOMAP maps, 2023, CC BY 4.0",
+  "url": "https://zenodo.org/records/7994000",
+  "read": "part"
+ },
+ "terrain-tiles": {
+  "cite": "Mapzen Terrain Tiles on AWS, joined from SRTM, GMTED2010, ETOPO1 and other public elevation maps",
+  "url": "https://registry.opendata.aws/terrain-tiles/",
+  "read": "part"
+ },
+ "gdat-2023": {
+  "cite": "Zhang and Gu, Global Dam Tracker, a database of more than 35,000 dams with location, catchment and attributes, Scientific Data 2023, version 1, CC BY-SA 4.0 by its own readme",
+  "url": "https://zenodo.org/records/7616852",
+  "read": "part"
+ },
+ "natural-earth-lakes": {
+  "cite": "Natural Earth, lakes and reservoirs at 1:10 million, with the years of dams, public domain",
+  "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/",
+  "read": "part"
+ },
+ "grwl-2018": {
+  "cite": "Allen and Pavelsky, Global extent of rivers and streams, Science 2018, and its data GRWL, CC BY 4.0",
+  "url": "https://zenodo.org/records/1297434",
+  "read": "part"
+ },
+ "natural-earth": {
+  "cite": "Natural Earth, rivers and lake centrelines, public domain",
+  "url": "https://www.naturalearthdata.com/",
+  "read": "part"
+ },
+ "stephens-2019": {
+  "cite": "Stephens and others, Archaeological assessment reveals Earth's early transformation through land use, Science 2019, and its data ArchaeoGLOBE",
+  "url": "https://doi.org/10.7910/DVN/CNCANQ",
+  "read": "part"
+ },
+ "hyde-2023": {
+  "cite": "HYDE 3.3, Klein Goldewijk and others, Utrecht University 2023, the five-minute maps of cropland, grazing land and people, read from the copy at zenodo.org/records/23208896, CC BY 4.0",
+  "url": "https://doi.org/10.24416/UU01-94FNH0",
+  "read": "part"
+ },
+ "copernicus-dem": {
+  "cite": "Copernicus DEM GLO-90, European Space Agency and Airbus, 2021, free to use with this name",
+  "url": "https://registry.opendata.aws/copernicus-dem/",
+  "read": "part"
+ },
+ "snow-lines": {
+  "cite": "Snow line, HandWiki, table of approximate snow lines, copied on Encyclopedia.pub",
+  "url": "https://encyclopedia.pub/entry/38541",
+  "read": "part"
+ },
+ "tree-lines": {
+  "cite": "Tree line, Wikipedia, table of alpine tree lines",
+  "url": "https://en.wikipedia.org/wiki/Tree_line",
+  "read": "part"
+ },
+ "wiki-salinity": {
+  "cite": "Wikipedia, List of bodies of water by salinity, read December 2026",
+  "url": "https://en.wikipedia.org/wiki/List_of_bodies_of_water_by_salinity",
+  "read": "part"
+ },
+ "central-asia-salt-2021": {
+  "cite": "Large saline lakes of Central Asia, Zoological Institute of the Russian Academy of Sciences, 2021",
+  "url": "https://zin.ru/labs/brackish/pdfs/2021/Large_saline_lakes_of_Central_Asia.pdf",
+  "read": "part"
+ },
+ "williams-salt-lakes-2008": {
+  "cite": "Salt lakes: values, threats and future, chapter kept by the Zoological Institute of the Russian Academy of Sciences, 2008",
+  "url": "https://www.zin.ru/labs/brackish/pdfs/2008/Salt_lakes_values,_threats_and_future.pdf",
+  "read": "part"
+ },
+ "alonso-2019": {
+  "cite": "Alonso, on salt lakes of Mongolia, Aral 2019 conference",
+  "url": "https://zin.ru/conferences/Aral2019/PDFs/Alonso.pdf",
+  "read": "part"
+ },
+ "fao-african-lakes": {
+  "cite": "FAO, on the lakes and rivers of Africa, AC751E",
+  "url": "https://www.fao.org/4/ac751e/AC751E03.htm",
+  "read": "part"
+ },
+ "manych-2013": {
+  "cite": "Hydrological and hydrochemical characteristics of lake Manych-Gudilo water, measured in 2010 to 2013",
+  "url": "https://cyberleninka.ru/article/n/hydrological-and-hydrochemical-characteristics-of-lake-manych-gudilo-water",
+  "read": "part"
+ },
+ "limfjord-2007": {
+  "cite": "Poulsen, Holm and MacKenzie, on the fisheries of the Limfjord, Fisheries Research 2007",
+  "url": "https://vbn.aau.dk/ws/portalfiles/portal/62749374/Poulsen_Holm_MacKenzie_Fish.Res.2007.pdf",
+  "read": "part"
+ },
+ "iaglr-lakes": {
+  "cite": "International Association for Great Lakes Research, profiles of large lakes",
+  "url": "https://iaglr.org/lakes/",
+  "read": "part"
+ },
+ "wiki-salt-lakes": {
+  "cite": "Wikipedia, the articles on Khyargas Nuur, Siling Lake, Zhari Namco, Tangra Yumco, Ang Laren Lake, Lake Ayakkum, Lake Hala, Ebi Lake, Lake Kulunda, Lake Chany, Mar Chiquita Lake, Lake Poopó and Lake Milh, and the List of saltwater lakes of China, read December 2026",
+  "url": "https://en.wikipedia.org/wiki/Salt_lake",
+  "read": "part"
+ },
+ "dnieper-2022": {
+  "cite": "Khilchevskyi, on the reservoirs of Ukraine, Journal of Water and Land Development 2022, table 2",
+  "url": "https://journals.pan.pl//Content/122606/PDF/2022-01-JWLD-14-Khilchevskyi.pdf",
+  "read": "part"
+ },
+ "lop-nur-2022": {
+  "cite": "Scientific Reports 2022, article 23462, on Lop Nur, which has been dry since 1962. Its last return is from Wikipedia, Lop Nur",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9633776",
+  "read": "part"
+ },
+ "dnieper-widths": {
+  "cite": "Encyclopedia of Ukraine, Dnipro River, with the Small Brockhaus and Efron, Днепр, for the river below the rapids, and Sokolova, on shipping near Kremenchuk",
+  "url": "https://encyclopediaofukraine.com/pages%5CD%5CN%5CDniproRiver.htm",
+  "read": "part"
+ },
+ "hotham-2026": {
+  "cite": "T. Hotham, The Largest City on Earth: Six Thousand Years of the World's Biggest Cities, 2026, CC BY 4.0",
+  "url": "https://doi.org/10.5281/zenodo.24134676",
+  "read": "part"
+ },
+ "general-knowledge": {
+  "cite": "General knowledge",
+  "read": "known"
+ },
+ "wiki-banpo-east": {
+  "cite": "Wikipedia, Banpo",
+  "url": "https://en.wikipedia.org/wiki/Banpo",
+  "read": "summary"
+ },
+ "wiki-hemudu-east": {
+  "cite": "Wikipedia, Hemudu culture",
+  "url": "https://en.wikipedia.org/wiki/Hemudu",
+  "read": "summary"
+ },
+ "sannai-maruyama-dwellings-east": {
+  "cite": "Sannai Maruyama Site, Aomori Prefecture, Large pit dwellings",
+  "url": "https://sannaimaruyama.pref.aomori.jp/english/about/remains-dwellings/",
+  "read": "summary"
+ },
+ "carter-2021-angkor-east": {
+  "cite": "Carter and others, Diachronic modeling of the population within the medieval Greater Angkor Region settlement complex, Science Advances 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8104873",
+  "read": "summary"
+ },
+ "worldhistory-djenne-east": {
+  "cite": "World History Encyclopedia, Djenne-Djenno",
+  "url": "https://www.worldhistory.org/Djenne-Djenno/",
+  "read": "summary"
+ },
+ "stronach-yurt-antiquity-east": {
+  "cite": "Stronach, On the Antiquity of the Yurt: Evidence from Arjan and Elsewhere, The Silk Road",
+  "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2017/09/On-the-Antiquity-of-the-Yurt.pdf",
+  "read": "summary"
+ },
+ "golson-2017-kuk-east": {
+  "cite": "Ten Thousand Years of Cultivation at Kuk Swamp in the Highlands of Papua New Guinea, ANU Press, chapter 1",
+  "url": "https://press-files.anu.edu.au/downloads/press/n2540/html/ch01.xhtml?referer=2540&page=7",
+  "read": "summary"
+ },
+ "wiki-pa-east": {
+  "cite": "Wikipedia, Pā",
+  "url": "https://en.wikipedia.org/wiki/P%C4%81",
+  "read": "summary"
+ },
+ "wiki-changan-east": {
+  "cite": "Wikipedia, Chang'an",
+  "url": "https://en.wikipedia.org/wiki/Chang%27an",
+  "read": "summary"
+ },
+ "worksinprogress-edo-east": {
+  "cite": "Works in Progress, Samurai city",
+  "url": "https://worksinprogress.co/issue/samurai-city/",
+  "read": "summary"
+ },
+ "nma-budj-bim-east": {
+  "cite": "National Museum of Australia, Budj Bim Cultural Landscape",
+  "url": "https://nma.gov.au/defining-moments/resources/budj-bim-cultural-landscape",
+  "read": "summary"
+ },
+ "lander-russell-2018-africa": {
+  "cite": "Lander and Russell, The archaeological evidence for the appearance of pastoralism and farming in southern Africa, PLoS ONE 2018",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6002040",
+  "read": "summary"
+ },
+ "wiki-longhouse-neolithic": {
+  "cite": "Wikipedia, Neolithic long house",
+  "url": "https://en.wikipedia.org/wiki/Neolithic_long_house",
+  "read": "summary"
+ },
+ "wiki-mureybet": {
+  "cite": "Wikipedia, Mureybet",
+  "url": "https://en.wikipedia.org/wiki/Mureybet",
+  "read": "summary"
+ },
+ "yurt-2017": {
+  "cite": "On the Antiquity of the Yurt, Silk Road Journal",
+  "url": "https://edspace.american.edu/silkroadjournal/wp-content/uploads/sites/984/2017/09/On-the-Antiquity-of-the-Yurt.pdf",
+  "read": "summary"
+ },
+ "wiki-open-field": {
+  "cite": "Wikipedia, Open-field system",
+  "url": "https://en.wikipedia.org/wiki/Open-field_system",
+  "read": "summary"
+ },
+ "ce-longhouse": {
+  "cite": "The Canadian Encyclopedia, Longhouse",
+  "url": "https://thecanadianencyclopedia.ca/index.php/en/article/longhouse",
+  "read": "summary"
+ },
+ "roman-streets-2019": {
+  "cite": "Urban form, infrastructure and spatial organisation in the Roman Empire, Antiquity",
+  "url": "https://www.cambridge.org/core/product/0A1433E14B6469E08B2B027B7C54ED6B/core-reader",
+  "read": "summary"
+ },
+ "plains-horse": {
+  "cite": "Encyclopedia of the Great Plains, University of Nebraska-Lincoln, entry egp.na.038 on the horse",
+  "url": "https://plainshumanities.unl.edu/encyclopedia/doc/egp.na.038.html",
+  "read": "summary"
+ },
+ "wiki-trypillia": {
+  "cite": "Wikipedia, Settlements of the Cucuteni-Trypillia culture",
+  "url": "https://en.wikipedia.org/wiki/Settlements_of_the_Cucuteni%E2%80%93Trypillia_culture",
+  "read": "summary"
+ },
+ "maya-lidar-2018": {
+  "cite": "Canuto and others, lidar survey of northern Guatemala, Science 2018",
+  "url": "https://par.nsf.gov/servlets/purl/10097677",
+  "read": "summary"
+ },
+ "wiki-deir-el-medina": {
+  "cite": "Wikipedia, Deir el-Medina",
+  "url": "https://en.wikipedia.org/wiki/Deir_el-Medina",
+  "read": "summary"
+ },
+ "wiki-anden": {
+  "cite": "Wikipedia, Andén",
+  "url": "https://en.wikipedia.org/wiki/And%C3%A9n",
+  "read": "summary"
+ },
+ "wiki-maloca": {
+  "cite": "Wikipedia, Maloca",
+  "url": "https://en.wikipedia.org/wiki/Maloca",
+  "read": "summary"
+ },
+ "reindeer-2020": {
+  "cite": "Study of ancient and modern reindeer DNA and the start of reindeer herding in Siberia and Fennoscandia, PMC7487228",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7487228",
+  "read": "summary"
+ },
+ "penn-black-tent": {
+  "cite": "Penn Museum, Expedition Magazine, Portable Architecture",
+  "url": "https://www.penn.museum/sites/expedition/portable-architecture/",
+  "read": "summary"
+ },
+ "bristol-dairying": {
+  "cite": "University of Bristol, news of 2012 on the first dairying in Saharan Africa",
+  "url": "https://www.bristol.ac.uk/news/2012/8566.html",
+  "read": "summary"
+ },
+ "smarthistory-byzantine-towns": {
+  "cite": "Smarthistory, Middle Byzantine secular architecture and urban planning",
+  "url": "https://smarthistory.org/middle-byzantine-secular-architecture",
+  "read": "summary"
+ },
+ "wiki-turkification": {
+  "cite": "Wikipedia, Turkification, read on Wikiwand",
+  "url": "https://www.wikiwand.com/en/Turkification",
+  "read": "summary"
+ },
+ "wiki-mozarabs": {
+  "cite": "Wikipedia, Mozarabs",
+  "url": "https://en.wikipedia.org/wiki/Mozarabs",
+  "read": "summary"
+ },
+ "wiki-andalus-exchange": {
+  "cite": "Wikipedia, Social and cultural exchange in al-Andalus",
+  "url": "https://en.wikipedia.org/wiki/Social_and_cultural_exchange_in_al-Andalus",
+  "read": "summary"
+ },
+ "wiki-islamization-egypt": {
+  "cite": "Wikipedia, Islamization of Egypt",
+  "url": "https://en.wikipedia.org/wiki/Islamization_of_Egypt",
+  "read": "summary"
+ },
+ "shboul-1996": {
+  "cite": "Shboul, Christians and Muslims in Syria and Upper Mesopotamia in the Early Arab Islamic Period, Sydney Studies in Society and Culture 12, 1996",
+  "url": "https://openjournals.library.sydney.edu.au/SSSC/article/view/11744/11069",
+  "read": "summary"
+ },
+ "abrams-2006": {
+  "cite": "Abrams, Ecological and ecophysiological attributes and responses to fire in eastern oak forests, USDA Forest Service General Technical Report NRS-P-1, 2006, table 1",
+  "url": "https://www.nrs.fs.usda.gov/pubs/gtr/gtr_nrs-p1/abrams_p1_074.pdf",
+  "read": "part"
+ },
+ "kalm-travels-1": {
+  "cite": "Kalm, Travels into North America, volume 1, translated by Forster 1770, observations of 1748 and 1749",
+  "url": "https://www.gutenberg.org/files/71849/71849-0.txt",
+  "read": "part"
+ },
+ "philadelphia-descriptions": {
+  "cite": "National Humanities Center, Descriptions of Philadelphia 1704 to 1759, a selection of travellers' accounts",
+  "url": "https://nationalhumanitiescenter.org/pds/becomingamer/growth/text2/philadelphiadescriptions.pdf",
+  "read": "part"
+ },
+ "smith-1977-philadelphia": {
+  "cite": "Smith, Death and Life in a Colonial Immigrant City: A Demographic Analysis of Philadelphia, Journal of Economic History 1977",
+  "url": "https://www.cambridge.org/core/journals/journal-of-economic-history/article/death-and-life-in-a-colonial-immigrant-city-a-demographic-analysis-of-philadelphia/70745A62575A393D875A5B1A0B8ECEC3",
+  "read": "summary"
+ },
+ "tredyffrin-farms": {
+  "cite": "Tredyffrin Easttown Historical Society, History Quarterly volume 30 number 2, on farming in Tredyffrin, with the tax list of 1767 and figures from Lemon",
+  "url": "https://www.tehistory.org/hqda/html/v30/v30n2p053.html",
+  "read": "part"
+ },
+ "nws-philadelphia-normals": {
+  "cite": "National Weather Service, Climate normals for Philadelphia International Airport",
+  "url": "https://weather.gov/phi/clinormalsKPHL",
+  "read": "part"
+ },
+ "law-dome-co2-2006": {
+  "cite": "MacFarling Meure and others, Law Dome ice core carbon dioxide data, NOAA Paleoclimatology 2006",
+  "url": "https://www.ncei.noaa.gov/pub/data/paleo/icecore/antarctica/law/law2006-co2-noaa.txt",
+  "read": "part"
+ },
+ "row-houses-philadelphia": {
+  "cite": "Encyclopedia of Greater Philadelphia, Row Houses",
+  "url": "https://philadelphiaencyclopedia.org/?p=6842",
+  "read": "part"
+ },
+ "african-americans-philadelphia": {
+  "cite": "Wikipedia, History of African Americans in Philadelphia",
+  "url": "https://en.wikipedia.org/wiki/History_of_African_Americans_in_Philadelphia",
+  "read": "part"
+ },
+ "penn-museum-lenape": {
+  "cite": "Penn Museum, Expedition Magazine, Fulfilling a Prophecy: The Past and Present of the Lenape of Pennsylvania",
+  "url": "https://www.penn.museum/sites/expedition/fulfilling-a-prophecy-the-past-and-present-of-the-lenape-of-pennsylvania/",
+  "read": "part"
+ },
+ "nhd": {
+  "cite": "United States Geological Survey, National Hydrography Dataset, units 02040202 and 02040203, public domain",
+  "url": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Hydrography/NHD/HU8/Shape/NHD_H_02040202_HU8_Shape.zip",
+  "read": "part"
+ },
+ "brownstein-2019-nj": {
+  "cite": "Brownstein, New records of theropods from the latest Cretaceous of New Jersey and the Maastrichtian Appalachian fauna, Royal Society Open Science 2019",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6894593/",
+  "read": "part"
+ },
+ "rutgers-navesink": {
+  "cite": "Rutgers Core Repository, Navesink Formation, NJ Coastal Plain",
+  "url": "https://eps.rutgers.edu/rutgers-core-repository/nj-coastal-plain/navesink-formation",
+  "read": "part"
+ },
+ "wiki-new-egypt": {
+  "cite": "Wikipedia, New Egypt Formation",
+  "url": "https://en.wikipedia.org/wiki/New_Egypt_Formation",
+  "read": "part"
+ },
+ "wiki-ellisdale": {
+  "cite": "Wikipedia, Ellisdale Fossil Site",
+  "url": "https://en.wikipedia.org/wiki/Ellisdale_Fossil_Site",
+  "read": "part"
+ },
+ "edelman-2021": {
+  "cite": "Frontiers in Earth Science 2021, article 756655, on a one square metre excavation at the Edelman Fossil Park, New Jersey",
+  "url": "https://www.frontiersin.org/journals/earth-science/articles/10.3389/feart.2021.756655/pdf",
+  "read": "part"
+ },
+ "miller-2010-kpg": {
+  "cite": "Miller and others, paper on iridium and the end-Cretaceous extinction in New Jersey, Geology 2010",
+  "url": "https://www.slideshare.net/slideshow/10milleretalgeologyfullkpg-nj-pdf-50355393/50355393",
+  "read": "part"
+ },
+ "usgs-nj-sequences": {
+  "cite": "Upper Cretaceous sequences and sea-level history, New Jersey Coastal Plain, USGS Publications Warehouse 70027515",
+  "url": "https://pubs.usgs.gov/publication/70027515",
+  "read": "summary"
+ },
+ "ohora-2022": {
+  "cite": "O'Hora and others, Clumped-isotope-derived climate trends leading up to the end-Cretaceous mass extinction in northwestern Europe, Climate of the Past 2022",
+  "url": "https://cp.copernicus.org/articles/18/1963/2022/",
+  "read": "part"
+ },
+ "fna-history": {
+  "cite": "Flora of North America, volume 1, chapter 3 (history of the vegetation)",
+  "url": "http://flora.huh.harvard.edu/FNA/Volume/V01/OldV01/Chapter03_bak.html",
+  "read": "part"
+ },
+ "milligan-2019": {
+  "cite": "Milligan and others, carbon dioxide across the Cretaceous-Paleogene boundary from fossil leaves, Geophysical Research Letters 2019",
+  "url": "https://www.droyer.wescreates.wesleyan.edu/Milligan_et_al-2019-Geophysical_Research_Letters.pdf",
+  "read": "part"
+ },
+ "kpg-date": {
+  "cite": "Paper giving the argon date of the Cretaceous-Paleogene boundary as 66.052 million years, NSF Public Access Repository 10111636",
+  "url": "https://par.nsf.gov/servlets/purl/10111636",
+  "read": "part"
+ },
+ "agu-day-2020": {
+  "cite": "American Geophysical Union, Ancient shell shows days were half-hour shorter 70 million years ago, 2020",
+  "url": "https://news.agu.org/press-release/ancient-shell-shows-days-were-half-hour-shorter-70-million-years-ago/",
+  "read": "part"
+ },
+ "christopher-carolina": {
+  "cite": "Christopher, pollen zones of the Maastrichtian of the Carolina Coastal Plain",
+  "url": "https://corpora.tika.apache.org/base/docs/govdocs1/208/208891.html",
+  "read": "part"
+ },
+ "meiri-density": {
+  "cite": "Meiri, comment on Marshall and others 2021 on how many Tyrannosaurus there were",
+  "url": "https://escholarship.org/content/qt8mj4015f/qt8mj4015f.pdf",
+  "read": "part"
+ },
+ "geology-granite": {
+  "cite": "Geology.com, Granite",
+  "url": "https://geology.com/rocks/granite.shtml",
+  "read": "part"
+ },
+ "bnid-112667": {
+  "cite": "BioNumbers 112667, Typical microbial and viral abundance in ocean, after Wigington and others 2016",
+  "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=112667",
+  "read": "whole"
+ },
+ "bnid-107029": {
+  "cite": "BioNumbers 107029, Number of chloroplasts per mesophyll cell, after Königer and others 2008",
+  "url": "https://bionumbers.hms.harvard.edu/bionumber.aspx?id=107029",
+  "read": "whole"
+ },
+ "mazur-2021": {
+  "cite": "How to Measure Grana: Ultrastructural Features of Thylakoid Membranes of Plant Chloroplasts, Frontiers in Plant Science 2021",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8527009",
+  "read": "part"
+ },
+ "albanese-2017": {
+  "cite": "Paired photosystem II supercomplexes of pea, PMC5577252, 2017",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5577252",
+  "read": "part"
+ },
+ "scitable-chromatin": {
+  "cite": "DNA Packaging: Nucleosomes and Chromatin, Nature Education, Scitable",
+  "url": "https://www.nature.com/scitable/topicpage/dna-packaging-nucleosomes-and-chromatin-310",
+  "read": "part"
+ },
+ "wang-2016": {
+  "cite": "Review of keratin structure and materials, Meyers group, University of California San Diego",
+  "url": "https://meyersgroup.ucsd.edu/papers/journals/Meyers%20354.pdf",
+  "read": "part"
+ },
+ "wu-corneocytes": {
+  "cite": "Review of corneocytes, accepted version, University of Birmingham",
+  "url": "https://birmingham.elsevierpure.com/files/107333705/Review_Corneocytes_AE_Accepted_Version.pdf",
+  "read": "part"
+ },
+ "rongpipi-2019": {
+  "cite": "Review of cellulose in plant cell walls, PMC6405478",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6405478",
+  "read": "part"
+ },
+ "barak-quartz": {
+  "cite": "Barak, Virtual Museum of Minerals and Molecules, Alpha-Quartz Crystallography, University of Wisconsin",
+  "url": "https://soilsfacstaff.cals.wisc.edu/facstaff/barak/virtual_museum/alpha-quartz/alpha-quartz_data.html",
+  "read": "part"
+ },
+ "libretexts-minerals": {
+  "cite": "LibreTexts, BioGeoChemistry, 4.06 The Mineral Particles of the Earth's Surface Materials",
+  "url": "https://geo.libretexts.org/Bookshelves/Geography_(Physical)/BioGeoChemistry_(LibreTexts)/04%3A_The_Lithosphere/4.06%3A_The_Mineral_Particles_of_the_Earth's_Surface_Materials",
+  "read": "part"
+ },
+ "chaplin-water": {
+  "cite": "Water Structure and Science, Hydrogen Bonding in Water, London South Bank University",
+  "url": "https://water.lsbu.ac.uk/water/water_hydrogen_bonding.html",
+  "read": "part"
+ },
+ "cordero-2008": {
+  "cite": "Periodic table of covalent radii, after Cordero and others, Covalent radii revisited, Dalton Transactions 2008",
+  "url": "https://faculty.csbsju.edu/cschaller/Principles%20Chem/atoms/PTradii.pdf",
+  "read": "part"
+ },
+ "iaea-radii": {
+  "cite": "IAEA, Nuclear Charge Radii, after Angeli and Marinova, Atomic Data and Nuclear Data Tables 99, 2013",
+  "url": "https://www-nds.iaea.org/radii",
+  "read": "part"
+ },
+ "pdg-proton": {
+  "cite": "Particle Data Group, pdgLive, Proton charge radius, with the CODATA 2022 value",
+  "url": "https://pdglive.lbl.gov/view/S016CR",
+  "read": "part"
+ },
+ "zeus-2016": {
+  "cite": "ZEUS Collaboration, Limits on the effective quark radius from inclusive ep scattering and contact interactions at HERA, 2016",
+  "url": "https://arxiv.org/pdf/1611.03825",
+  "read": "part"
+ },
+ "kopp-1994": {
+  "cite": "Bounds on Radii and Magnetic Dipole Moments of Quarks and Leptons from LEP, SLC and HERA, 1994",
+  "url": "https://arxiv.org/pdf/hep-ph/9409457",
+  "read": "part"
+ },
+ "pdg-guts": {
+  "cite": "Particle Data Group, Review of Particle Physics 2026, Grand Unified Theories",
+  "url": "https://pdgweb.lbl.gov/2026/reviews/rpp2026-rev-guts.pdf",
+  "read": "part"
+ },
+ "hossenfelder-2013": {
+  "cite": "Hossenfelder, Minimal Length Scale Scenarios for Quantum Gravity, Living Reviews in Relativity 2013",
+  "url": "https://link.springer.com/article/10.12942/lrr-2013-2",
+  "read": "part"
+ },
+ "dead-sea-bloom": {
+  "cite": "Rhodes, Oren and House, Dynamics and Persistence of Dead Sea Microbial Populations, Applied and Environmental Microbiology 2012",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302590",
+  "read": "part"
+ },
+ "urmia-brine": {
+  "cite": "Thermodynamic quantities and Urmia Sea water evaporation, Saline Systems, table 1",
+  "url": "https://aquaticbiosystems.biomedcentral.com/articles/10.1186/1746-1448-6-3/tables/1",
+  "read": "part"
+ },
+ "crowther-2015-trees": {
+  "cite": "Crowther and others, Mapping tree density at a global scale, Nature 2015",
+  "url": "https://cdanfort.w3.uvm.edu/csc-reading-group/crowther-nature-2015.pdf",
+  "read": "part"
+ },
+ "dinerstein-2017": {
+  "cite": "Dinerstein and others, An ecoregion-based approach to protecting half the terrestrial realm, BioScience 2017",
+  "url": "https://test01.ku.dk/:obvius/pureproxy/3974268/en/publications/an-ecoregion-based-approach-to-protecting-half-the-terrestrial-re",
+  "read": "summary"
+ },
+ "climate-zone-kisangani": {
+  "cite": "Climate-Zone.com, Kisangani, normals 1991 to 2020",
+  "url": "https://www.climate-zone.com/climate/congo-democratic-republic/celsius/kisangani.htm",
+  "read": "part"
+ },
+ "luskin-2017-tiger": {
+  "cite": "Luskin, Albert and Tobler, Sumatran tiger survival threatened by deforestation despite increasing densities in parks, Nature Communications 2017",
+  "url": "https://www.nature.com/articles/s41467-017-01656-4",
+  "read": "part"
+ },
+ "serengeti-wikiwand": {
+  "cite": "Serengeti National Park, Wikipedia as shown by Wikiwand",
+  "url": "https://www.wikiwand.com/en/articles/Serengeti_National_Park",
+  "read": "part"
+ },
+ "capybara-density-table": {
+  "cite": "Average density and home ranges of the capybara at different locations, table 6 of article PMC7136804, PubMed Central",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7136804/table/tab6",
+  "read": "part"
+ },
+ "climates-nagpur": {
+  "cite": "Climates to Travel, Nagpur, climate tables",
+  "url": "https://climatestotravel.com/climate/india/nagpur",
+  "read": "part"
+ },
+ "climates-navrongo": {
+  "cite": "Climates to Travel, Ghana (Navrongo), climate tables",
+  "url": "https://climatestotravel.com/climate/ghana",
+  "read": "part"
+ },
+ "climates-frankfurt": {
+  "cite": "Climates to Travel, Frankfurt, climate tables",
+  "url": "https://climatestotravel.com/climate/germany/frankfurt",
+  "read": "part"
+ },
+ "climates-innsbruck": {
+  "cite": "Climates to Travel, Innsbruck, climate tables",
+  "url": "https://climatestotravel.com/climate/austria/innsbruck",
+  "read": "part"
+ },
+ "climates-yakutsk": {
+  "cite": "Climates to Travel, Yakutsk, climate tables",
+  "url": "https://climatestotravel.com/climate/siberia/yakutsk",
+  "read": "part"
+ },
+ "climates-astana": {
+  "cite": "Climates to Travel, Kazakhstan (Astana), climate tables",
+  "url": "https://climatestotravel.com/climate/kazakhstan",
+  "read": "part"
+ },
+ "climates-malakal": {
+  "cite": "Climates to Travel, South Sudan (Malakal), climate tables",
+  "url": "https://climatestotravel.com/climate/south-sudan",
+  "read": "part"
+ },
+ "climates-lhasa": {
+  "cite": "Climates to Travel, Lhasa, climate tables",
+  "url": "https://climatestotravel.com/climate/china/lhasa",
+  "read": "part"
+ },
+ "climates-utqiagvik": {
+  "cite": "Climates to Travel, Alaska (Utqiagvik), climate tables",
+  "url": "https://climatestotravel.com/climate/alaska",
+  "read": "part"
+ },
+ "climates-palermo": {
+  "cite": "Climates to Travel, Palermo, climate tables",
+  "url": "https://climatestotravel.com/climate/italy/palermo",
+  "read": "part"
+ },
+ "climates-tamanrasset": {
+  "cite": "Climates to Travel, Tamanrasset, climate tables",
+  "url": "https://climatestotravel.com/climate/algeria/tamanrasset",
+  "read": "part"
+ },
+ "climates-coxs-bazar": {
+  "cite": "Climates to Travel, Bangladesh (Cox's Bazar), climate tables",
+  "url": "https://climatestotravel.com/climate/bangladesh",
+  "read": "part"
+ },
+ "climates-summit": {
+  "cite": "Climates to Travel, Summit Camp, climate tables",
+  "url": "https://climatestotravel.com/climate/greenland/summit-camp",
+  "read": "part"
+ }
+}
