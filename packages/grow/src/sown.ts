@@ -2,10 +2,12 @@ import { EARTH, SIDE } from './cells.ts';
 import { mix, seedOf, share } from './chance.ts';
 import type { Kind, Nature, Patch, Setting, Streets } from './rules.ts';
 
-/** A tile has room for so many things along each side, and is drawn so many pixels wide at the most. */
-export const [ROOM, TILE] = [3, 192];
+/** A tile has 2 to the power of `ROOM` squares along each side, and is drawn at most so many pixels wide. */
+export const [ROOM, TILE] = [4, 384];
 /** A view that is told as so many metres across is as many pixels wide. */
 const PAGE = 1000;
+/** So much of the time there is something where there can be. Then it is gone, and the next one has not come yet. */
+const THERE = 0.88;
 
 /** The level of the squares that a view of so many metres to a pixel is made of. It goes up as one comes closer. */
 export const levelOf = (metres: number, radius = EARTH): number =>
@@ -17,10 +19,13 @@ export const levelOf = (metres: number, radius = EARTH): number =>
  */
 export interface Sown {
   readonly patch: number;
+  /** The same for the same kind on the same sort of ground, whatever setting it is in. */
   readonly salt: number;
   /** How large its squares are, as a level of the ground, and how many of them have one. */
   readonly level: number;
   readonly part: number;
+  /** Where few of the squares have one, a larger square looks through so many levels below it for one to stand for it. */
+  readonly deep: number;
   /** Which kind each one is: the first of these that a number from 0 to 1 is under. */
   readonly of: readonly { readonly kind: number; readonly upTo: number }[];
   /** The level at which it is first seen when one comes closer. */
@@ -36,35 +41,54 @@ const middle = (r: readonly [number, number]): number => (r[0] + r[1]) / 2;
 /** Without a word about it, something is seen from as far as it is a 200th of the view. */
 const acrossOf = (k: Kind): number => k.across ?? Math.max(middle(k.high), middle(k.wide)) * 200;
 
-/** Everything that a setting has rows for. `kinds` are the names, in the order of their numbers. */
-export function sownIn(nature: Nature, setting: Setting, kinds: readonly string[], radius = EARTH): Sown[] {
-  const all = (SIDE * radius) ** 2 / 1e6;
+/** Everything that the settings have rows for. `kinds` are the names, in the order of their numbers. */
+export function sownIn(nature: Nature, kinds: readonly string[], radius = EARTH): Map<Setting, Sown[]> {
+  const all = new Map(nature.settings.map((s) => [s, rowsOf(nature, s, kinds, radius)]));
+  // where the same trees go on standing from one setting to the next, their squares have to be as large in both
+  const most = new Map<number, number>();
+  for (const { salt, level } of [...all.values()].flat())
+    most.set(salt, Math.max(most.get(salt) ?? 0, level));
+  for (const [setting, rows] of all) {
+    const even = rows.map((r): Sown => {
+      const finest = most.get(r.salt)!;
+      const level = finest - r.level <= 2 ? finest : r.level;
+      const part = r.part / 4 ** (level - r.level);
+      return { ...r, level, part, deep: part > 0.2 ? 0 : part > 0.05 ? 1 : 2 };
+    });
+    all.set(setting, even);
+  }
+  return all;
+}
+
+function rowsOf(nature: Nature, setting: Setting, kinds: readonly string[], radius: number): Sown[] {
+  /** The whole ground, in square kilometres. */
+  const ground = (SIDE * radius) ** 2 / 1e6;
   return setting.patches.flatMap((patch: Patch, n): Sown[] => {
     const rows = patch.holds.map((h) => {
       const kind = nature.kinds[h.kind];
       if (!kind) throw new Error(`${setting.id}: nobody has said what a ${h.kind} is`);
       return { ...h, is: kind, number: kinds.indexOf(h.kind) };
     });
-    const housed = patch.plan ? rows.filter((r) => r.is.built) : [];
     const one = (of: typeof rows, plan?: Streets): Sown => {
-      const many = of.reduce((s, r) => s + r.many, 0);
+      const life = Math.min(...of.map((r) => (r.is.life ? middle(r.is.life) : Number.POSITIVE_INFINITY)));
+      const total = of.reduce((s, r) => s + r.many, 0);
+      const many = (total * ground) / (life === Number.POSITIVE_INFINITY ? 1 : THERE);
       // a square of the ground can be half as large again as another one of its level
-      const level = Math.min(30, Math.max(0, Math.ceil(Math.log2(many * all * 1.3) / 2)));
-      const lives = of.map((r) => (r.is.life ? middle(r.is.life) : Number.POSITIVE_INFINITY));
+      const level = Math.min(30, Math.max(0, Math.ceil(Math.log2(many * 1.3) / 2)));
+      const name = `${patch.cover} ${of.map((r) => r.kind)} ${plan ? JSON.stringify(plan) : ''}`;
       let sum = 0;
       return {
-        ...{ patch: n, plan, salt: seedOf(`${patch.cover} ${of.map((r) => r.kind).join()}`) },
-        ...{ level, part: (many * all) / 4 ** level },
+        ...{ patch: n, plan, salt: seedOf(name), level, part: many / 4 ** level, deep: 0, life },
         of: of.map((r) => {
-          sum += r.many / many;
+          sum += r.many / total;
           return { kind: r.number, upTo: sum };
         }),
         first: levelOf(Math.max(...of.map((r) => acrossOf(r.is))) / PAGE, radius),
-        life: Math.min(...lives),
         moves: of.some((r) => !!r.is.moves),
         built: of.some((r) => !!r.is.built),
       };
     };
+    const housed = patch.plan ? rows.filter((r) => r.is.built) : [];
     return [
       ...(housed.length ? [one(housed, patch.plan)] : []),
       ...rows.filter((r) => !housed.includes(r) && r.many > 0).map((r) => one([r])),
@@ -78,6 +102,8 @@ export interface Lived {
   readonly from: number;
   readonly to: number;
 }
+/** Whether there is ever something in a square, by its number, if so many of them have one. */
+export const has = (base: number, part: number): boolean => share(base, 4) < part;
 /**
  * Who and what has been in one square, one after another, from one year to another. A tree falls, and some time later there
  * is another one. So the years can run both ways, and whoever comes back finds the same tree.
@@ -89,8 +115,8 @@ export function livedIn(base: number, life: number, from: number, to: number): L
   const last = Math.floor(to / life + off);
   for (let k = Math.floor(from / life + off); k <= last && out.length < 8; k++) {
     const seed = mix(base, k, k / 2 ** 32);
-    const begins = (k - off + 0.12 * share(seed, 2)) * life;
-    const ends = (k + 1 - off - 0.12 * share(seed, 3)) * life;
+    const begins = (k - off + (1 - THERE) * share(seed, 2)) * life;
+    const ends = (k + 1 - off - (1 - THERE) * share(seed, 3)) * life;
     if (begins <= to && ends >= from) out.push({ seed, from: begins, to: ends });
   }
   return out;
