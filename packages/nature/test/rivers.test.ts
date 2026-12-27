@@ -44,8 +44,45 @@ describe('the known rivers', () => {
     expect(before).toEqual([
       { until: 1930, wide: 500 },
       { until: 1930, wide: 500 },
-      { until: 1964, wide: 700 },
+      // where it runs into the lake it is as wide as the river that comes from there
+      { until: 1964, wide: 700, ends: [700, 500] },
     ]);
+  });
+  it('widen evenly from the middle of one part to the middle of the next', () => {
+    const free = (wide: number, from: number, long: number) => [0, wide, 0, [from, 0, long, 0], 2];
+    const all = { step: 0.001, kinds: ['river'], names: ['Thames'] };
+    const parts = [free(100, 0, 300), free(200, 300, 100), free(80, 400, 200)];
+    const { lines } = riversOf({ ...all, squares: { '0-0': parts } } as never);
+    const near = (all: readonly number[] | undefined) => all?.map((v) => Math.round(v * 10) / 10);
+    // the first part is three times as long as the second, so most of the way to that one's middle lies in the first
+    expect(lines.map((l) => near(l.ends))).toEqual([
+      [100, 175],
+      [175, 160],
+      [160, 80],
+    ]);
+    expect(lines.every((l) => l.of.wide === 100 || l.of.wide === 80)).toBe(true);
+  });
+  it('are equally wide on both sides of every place where two parts meet', () => {
+    const { squares } = read('rivers.json') as {
+      squares: Record<string, [number, number, number, number[], number][]>;
+    };
+    const ends = new Map<string, number[]>();
+    Object.values(squares)
+      .flat()
+      .forEach(([, , , points, river], n) => {
+        const { wide, ends: own = [wide, wide], before } = rivers.lines[n]!;
+        if (before) return;
+        const at = [0, 0];
+        points.forEach((v, i) => {
+          at[i % 2]! += v;
+          if (i !== 1 && i !== points.length - 1) return;
+          const key = `${river} ${at}`;
+          ends.set(key, [...(ends.get(key) ?? []), own[i === 1 ? 0 : 1]]);
+        });
+      });
+    const pairs = [...ends.values()].filter((all) => all.length === 2) as [number, number][];
+    expect(pairs.length).toBeGreaterThan(20_000);
+    for (const [a, b] of pairs) expect(a).toBeCloseTo(b, 6);
   });
   it('run through a lake as they did before its dam, without its arms', () => {
     const arms = rivers.lines.filter((l) => 'before' in l && l.before!.wide === 0);

@@ -3,10 +3,10 @@ import { hills, seedOf } from './chance.ts';
 import type { Rivers } from './rules.ts';
 
 /**
- * Numbers for each piece of a river: one end, the way to the other, one over its length squared, half its width on this net,
- * how wide the whole river usually is, and its side.
+ * Numbers for each piece of a river: one end, the way to the other, one over its length squared, half its width on this net at
+ * the one end and how much more that is at the other, how wide the whole river usually is, and its side.
  */
-const EACH = 8;
+const EACH = 9;
 /** The lines are looked up by squares of so many degrees. */
 const SQUARE = 5;
 /** So far from a river it still matters how far it is, in metres, and on a wide net so many cells. */
@@ -28,11 +28,29 @@ const [ACROSS, ALONG] = [seedOf('river across'), seedOf('river along')];
 /** Where the net is wider than this, nobody can tell. */
 const TOLD = 400;
 
-/** One river as points on a ball of radius 1, and the same with fewer points for whoever looks from further off. */
-interface Course extends Pick<Rivers['lines'][number], 'line' | 'wide' | 'before' | 'of' | 'side'> {
-  readonly forms: Map<number, readonly Vec[]>;
+type Line = Rivers['lines'][number];
+/** A river as points on a ball of radius 1, each with the share of the whole way that lies behind it. */
+interface Form {
+  readonly points: readonly Vec[];
+  readonly along: readonly number[];
+}
+/** One river, and the same with fewer points for whoever looks from further off. */
+interface Course extends Line {
+  readonly forms: Map<number, Form>;
 }
 const middleOf = (a: number, b: number): number => (a + b) / 2;
+/** How wide it is at a share of its way. */
+function wideAt({ wide, ends }: Pick<Line, 'wide' | 'ends'>, along: number): number {
+  if (!ends) return wide;
+  const u = along * 2;
+  return u < 1 ? ends[0] + (wide - ends[0]) * u : wide + (ends[1] - wide) * (u - 1);
+}
+/** How far the banks half way are from where they would be if the river widened evenly from end to end, in metres. */
+const bendOf = ({ wide, ends, before }: Line): number =>
+  Math.max(
+    ends ? Math.abs(wide - middleOf(...ends)) / 2 : 0,
+    before?.ends ? Math.abs(before.wide - middleOf(...before.ends)) / 2 : 0,
+  );
 const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 
 /** Every river that is known, ready to be asked for those near a place. */
@@ -67,14 +85,10 @@ export class Rivered {
   }
 
   /** The points of a river, with none left out that is further than `off` metres from where the others would have it. */
-  #form(course: Course, off: number): readonly Vec[] {
+  #form(course: Course, off: number): Form {
     let form = course.forms.get(off);
     if (form) return form;
-    if (off) form = plainer(this.#form(course, 0), off / this.#radius);
-    else {
-      const { line } = course;
-      form = Array.from({ length: line.length / 2 }, (_, i) => fromLonLat([line[i * 2]!, line[i * 2 + 1]!]));
-    }
+    form = off ? plainer(this.#form(course, 0), off / this.#radius, bendOf(course) > off) : formOf(course);
     course.forms.set(off, form);
     return form;
   }
@@ -103,25 +117,26 @@ export class Rivered {
     for (const n of some) {
       const course = this.#courses[n]!;
       const { before, of, side = 0 } = course;
-      const wide = before && year < before.until ? before.wide : course.wide;
-      if (!wide) continue;
-      const strong = cell ? ease(((of?.wide ?? wide) / cell - FAINT) / (PLAIN - FAINT)) : 1;
+      const now = before && year < before.until ? before : course;
+      if (!now.wide) continue;
+      const usual = of?.wide ?? now.wide;
+      const strong = cell ? ease((usual / cell - FAINT) / (PLAIN - FAINT)) : 1;
       if (!strong || (of && of.long < cell * SHORT)) continue;
-      const half = Math.max(wide / 2, cell * LINE * strong);
-      const form = this.#form(course, plain);
-      let last: readonly number[] | undefined;
-      for (const p of form) {
+      const { points, along } = this.#form(course, plain);
+      let [last, half] = [undefined as readonly number[] | undefined, 0];
+      points.forEach((p, i) => {
         const next = inFrame(frame, p, this.#radius);
+        const then = Math.max(wideAt(now, along[i]!) / 2, cell * LINE * strong);
         if (last && next[2] > -this.#radius && last[2]! > -this.#radius) {
           const [ax, ay] = [last[0]!, last[1]!];
           const [dx, dy] = [next[0] - ax, next[1] - ay];
           const long = dx * dx + dy * dy;
           const far = Math.hypot(middleOf(ax, next[0]), middleOf(ay, next[1])) - Math.sqrt(long) / 2;
-          if (long > 0 && far < round + reach + half)
-            pieces.push(ax, ay, dx, dy, 1 / long, half, of?.wide ?? wide, side);
+          if (long > 0 && far < round + reach + Math.max(half, then))
+            pieces.push(ax, ay, dx, dy, 1 / long, half, then - half, usual, side);
         }
-        last = next;
-      }
+        [last, half] = [next, then];
+      });
     }
     return new River(Float64Array.from(pieces), frame, this.#radius, round, reach, cell);
   }
@@ -161,8 +176,8 @@ export class River {
     const boxes: number[][] = Array.from({ length: many * many }, () => []);
     const wide = Math.max(1, (round * 2) / many);
     for (let k = 0; k < pieces.length; k += EACH) {
-      const [ax, ay, dx, dy, , half] = pieces.subarray(k, k + EACH) as unknown as number[];
-      const room = reach + half! + WINDS;
+      const [ax, ay, dx, dy, , half, more] = pieces.subarray(k, k + EACH) as unknown as number[];
+      const room = reach + half! + Math.max(0, more!) + WINDS;
       const from = (a: number, d: number): number =>
         Math.max(0, Math.floor((Math.min(a, a + d) - room + round) / wide));
       const to = (a: number, d: number): number =>
@@ -204,14 +219,15 @@ export class River {
     this.half.fill(0);
     this.usual.fill(0);
     for (const k of this.#boxes[box(y) * many + box(x)]!) {
-      const i = o[k + 7]!;
+      const i = o[k + 8]!;
       const dx = o[k + 2]!;
       const dy = o[k + 3]!;
       const px = x - o[k]!;
       const py = y - o[k + 1]!;
       const u = Math.min(1, Math.max(0, (px * dx + py * dy) * o[k + 4]!));
       const far = Math.sqrt((px - dx * u) ** 2 + (py - dy * u) ** 2);
-      const bank = far - o[k + 5]!;
+      const half = o[k + 5]! + o[k + 6]! * u;
+      const bank = far - half;
       if (bank > best[i]! + 1e-3) continue;
       // at a bend two pieces are as near, and the one that the spot lies more to the side of says on which side that is
       const side = (dx * py - dy * px) * Math.sqrt(o[k + 4]!);
@@ -219,18 +235,39 @@ export class River {
       best[i] = Math.min(best[i]!, bank);
       most[i] = Math.abs(side);
       this.aside[i] = side < 0 ? -far : far;
-      this.half[i] = o[k + 5]!;
-      this.usual[i] = o[k + 6]!;
+      this.half[i] = half;
+      this.usual[i] = o[k + 7]!;
     }
   }
 }
 
-/** The same line with fewer points, none of them further from where it ran than `off`. */
-function plainer(line: readonly Vec[], off: number): readonly Vec[] {
+function formOf({ line, ends, before }: Line): Form {
+  const points = Array.from({ length: line.length / 2 }, (_, i) =>
+    fromLonLat([line[i * 2]!, line[i * 2 + 1]!]),
+  );
+  const far = [0];
+  for (let i = 1; i < points.length; i++) {
+    const [a, b] = [points[i - 1]!, points[i]!];
+    far.push(far[i - 1]! + Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]));
+  }
+  const along = far.map((d) => d / (far.at(-1)! || 1));
+  // its width has a bend half way, so there has to be a point
+  const k = along.findIndex((u) => u >= 0.5);
+  if ((ends || before?.ends) && k > 0 && along[k]! > 0.5) {
+    const [a, b] = [points[k - 1]!, points[k]!];
+    const u = (0.5 - along[k - 1]!) / (along[k]! - along[k - 1]!);
+    points.splice(k, 0, [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u]);
+    along.splice(k, 0, 0.5);
+  }
+  return { points, along };
+}
+/** The same line with fewer points, none of them further from where it ran than `off`, and with the point half way if it bends. */
+function plainer({ points: line, along }: Form, off: number, bends: boolean): Form {
   const keep = new Uint8Array(line.length);
-  keep[0] = 1;
-  keep[line.length - 1] = 1;
-  const open: [number, number][] = [[0, line.length - 1]];
+  const half = bends ? along.indexOf(0.5) : -1;
+  const fixed = [0, ...(half > 0 ? [half] : []), line.length - 1];
+  for (const n of fixed) keep[n] = 1;
+  const open = fixed.slice(1).map((k, i): [number, number] => [fixed[i]!, k]);
   for (let next = open.pop(); next; next = open.pop()) {
     const [i, k] = next;
     const [a, b] = [line[i]!, line[k]!];
@@ -248,5 +285,5 @@ function plainer(line: readonly Vec[], off: number): readonly Vec[] {
     keep[at] = 1;
     open.push([i, at], [at, k]);
   }
-  return line.filter((_, n) => keep[n]);
+  return { points: line.filter((_, n) => keep[n]), along: along.filter((_, n) => keep[n]) };
 }

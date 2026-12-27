@@ -32,10 +32,15 @@ export interface Rivers {
   readonly lines: readonly {
     /** A flat list of longitude and latitude in degrees. */
     readonly line: ArrayLike<number>;
-    /** In metres. */
+    /** In metres. If it is another at its two ends, it changes evenly from each of them to this one half way. */
     readonly wide: number;
+    readonly ends?: readonly [number, number];
     /** Until some year it was not so wide, such as before there was a dam, or with 0 not there at all. */
-    readonly before?: { readonly until: number; readonly wide: number };
+    readonly before?: {
+      readonly until: number;
+      readonly wide: number;
+      readonly ends?: readonly [number, number];
+    };
     /** How wide the whole river usually is, and how long, in metres. It is one part of that, and is seen from as far off. */
     readonly of?: { readonly wide: number; readonly long: number };
     /** Two that meet need different sides, or nobody could say on which side of which one a spot between them lies. */
