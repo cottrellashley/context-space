@@ -69,6 +69,12 @@ export function pointOf(side: number, s: number, t: number): [number, number, nu
   const long = Math.sqrt(x * x + y * y + z * z);
   return [x / long, y / long, z / long];
 }
+/** How large the ground is that a small square covers there, as a share of what it is on average. */
+export function areaAt(s: number, t: number): number {
+  const [u, v] = [bend(s), bend(t)];
+  const long = Math.sqrt(1 + u * u + v * v);
+  return ((Math.max(s, 1 - s) * Math.max(t, 1 - t) * 64) / 9 / (SIDE * SIDE)) * (1 / (long * long * long));
+}
 /** The side of the cube that a point is on, and how far along it. */
 export function sideOf(p: Vec): readonly [side: number, s: number, t: number] {
   const [x, y, z] = [Math.abs(p[0]), Math.abs(p[1]), Math.abs(p[2])];
@@ -113,10 +119,14 @@ export function inFrame({ at, east, north }: Frame, p: Vec, radius: number): [nu
   const d: Vec = [(p[0] - at[0]) * radius, (p[1] - at[1]) * radius, (p[2] - at[2]) * radius];
   return [dot(d, east), dot(d, north), dot(d, at)];
 }
-/** The point of the ball so many metres east and north of the middle of a frame. */
+/** The point of the ball that is so many metres east and north of the middle of a frame, as `inFrame` tells it. */
 export function outOf({ at, east, north }: Frame, x: number, y: number, radius: number): Vec {
-  const [a, b] = [x / radius, y / radius];
-  const p: Vec = [0, 1, 2].map((k) => at[k]! + east[k]! * a + north[k]! * b) as unknown as Vec;
-  const long = Math.hypot(...p);
-  return [p[0] / long, p[1] / long, p[2] / long];
+  const a = x / radius;
+  const b = y / radius;
+  const up = Math.sqrt(Math.max(0, 1 - a * a - b * b));
+  return [
+    at[0] * up + east[0] * a + north[0] * b,
+    at[1] * up + east[1] * a + north[1] * b,
+    at[2] * up + east[2] * a + north[2] * b,
+  ];
 }
