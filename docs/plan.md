@@ -45,7 +45,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 | How much of space to include | Everything, or a chosen few | A chosen few, each with a story. The rest is the setting. |
 | How the world is filled | By hand, or from data | Both. Data puts everything in its place. Hand-made detail goes into each kind of thing, and into a few chosen places. |
 | Where mathematics sits | At the bottom under Physics, or inside the mind | Both. Mathematical Physics sits at the bottom of Physics, and the whole of mathematics lies inside the mind. |
-| Which game engine | An existing engine, or one of our own | Open again. It was to be our own, with no libraries at run time. Existing engines are now being measured against it, on how rich the world can look and how well they serve one block universe. The owner decides after that comparison. |
+| Which game engine | An existing engine, or one of our own | Open again. It was to be our own, with no libraries at run time. Three existing engines have been measured. The proposal is a small core of our own that holds the block, with Three.js to draw it. The owner has not decided yet, and speed on a real graphics chip still has to be measured. |
 
 ## Settled decisions
 
