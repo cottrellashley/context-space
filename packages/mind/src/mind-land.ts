@@ -236,7 +236,7 @@ export class MindLand {
 
   /** The top of a hill, on the page. */
   #top(spot: Spot): [number, number, number] {
-    return this.#on(spot.x, spot.y, spot.depth ? 0.07 : 0);
+    return this.#on(spot.x, spot.y, spot.depth ? 0.1 : 0);
   }
   #on(x: number, y: number, over = 0): [number, number, number] {
     const level = Math.max(0, levelAt(this.#hills, x, y)) + over;
@@ -259,7 +259,7 @@ export class MindLand {
       const high = heights.get(idea.id) ?? 0;
       const size = r / this.#eye.across;
       const [x, top, far] = this.#top(n.spot);
-      const y = top - 5;
+      const y = top - (depth ? 12 : 5);
       const on = idea.id === this.#picked;
       let want = high > 0.05 && far < 1.7 && far > 0.5 && (on || (depth ? size > 0.035 : size < 0.75));
       const box = [x - n.wide / 2 - 6, y - n.tall - 2, x + n.wide / 2 + 6, y + 6] as const;

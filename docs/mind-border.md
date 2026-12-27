@@ -1,5 +1,7 @@
 # The universe and the mind, side by side
 
+**An earlier design.** [mind-land.md](mind-land.md) is newer.
+
 Both worlds are on the page at once, and both are live. A thin line lies between them, with an eye on it. The reader can move either world while the other is shown, at any scale, place and date. Neither one holds the other back.
 
 ![The kite of 1752 beside electromagnetism](images/two-worlds-kite.png)
