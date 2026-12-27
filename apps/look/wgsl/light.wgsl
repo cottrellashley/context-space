@@ -1,0 +1,34 @@
+@group(1) @binding(0) var g_colour: texture_2d<f32>;
+@group(1) @binding(1) var g_normal: texture_2d<f32>;
+@group(1) @binding(2) var g_more: texture_2d<f32>;
+@group(1) @binding(3) var g_depth: texture_depth_2d;
+@group(1) @binding(4) var shade_map: texture_depth_2d_array;
+@group(1) @binding(5) var shade_near: sampler_comparison;
+@group(1) @binding(6) var g_open: texture_2d<f32>;
+
+fn gloss(n: vec3f, v: vec3f, l: vec3f, rough: f32, f0: vec3f) -> vec3f {
+  let a = max(rough * rough, 0.002); let h = normalize(v + l); let nh = max(dot(n, h), 0.0); let nv = max(dot(n, v), 1e-3); let nl = max(dot(n, l), 0.0); let vh = max(dot(v, h), 0.0);
+  let d = nh * nh * (a * a - 1.0) + 1.0; let D = a * a / (PI_AIR * d * d); let k = a * 0.5; let G = 0.25 / mix(nl * nv * 2.0, nl + nv, a);
+  return D * G * 2.0 * nl * (f0 + (1.0 - f0) * pow(1.0 - vh, 5.0)) * PI_AIR;
+}
+
+@fragment fn light(v: Full) -> @location(0) vec4f {
+  let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); let toward = way(v.uv); let dice = chance(v.at.xy);
+  if (z <= 0.0) { return vec4f(0.0); }
+  let rel = spot_at(v.uv, z); let p = rel + F.eye; let c = textureLoad(g_colour, px, 0); let ng = textureLoad(g_normal, px, 0); let more = textureLoad(g_more, px, 0);
+  let n = normalize(ng.xyz); let g = on_globe(p); let far = length(rel);
+  let hidden = textureLoad(g_open, px, 0).r; let open = min(c.a, 1.0) * hidden;
+  let sun = air_sun(g, F.sun); var seen = 1.0; let nl = dot(n, F.sun);
+  if (max(sun.r, sun.g) > 1e-4) {
+    if (far < 2500.0) { seen = past_things(p, n, dice * 6.283); }
+    if (seen > 0.0) { seen *= past_hills(p + n * 0.3, select(max(40.0, far * 0.01), 25.0, more.a > 0.5), dice); }
+  }
+  if (more.a < 0.5) { seen *= caustic(unlay(p), -above_sea(p)); }
+  let sky = air_sky(g, n, F.sun);
+  // light that has bounced once more before it leaves a hollow takes on the colour of the hollow
+  let bounce = open / max(vec3f(1.0) - c.rgb * (1.0 - open), vec3f(0.2));
+  var out = c.rgb * (sun * seen * max(nl, 0.0) + sky * bounce);
+  out += more.rgb * sun * seen * max(-nl, 0.0) + more.rgb * sky * open * 0.4;
+  if (ng.a < 0.9) { out += sun * seen * gloss(n, -toward, F.sun, ng.a, vec3f(0.04)); let f = 0.04 + 0.96 * pow(1.0 - max(dot(n, -toward), 0.0), 5.0); out += air_sky(g, reflect(toward, n), F.sun) * f * open * (1.0 - ng.a) * 0.6; }
+  return vec4f(out, 1.0);
+}

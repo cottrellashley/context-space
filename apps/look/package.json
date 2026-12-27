@@ -1,0 +1,7 @@
+{
+  "name": "@hkp/look",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "One landscape and one building, drawn as well as we can, to set the standard for everything on the Earth."
+}

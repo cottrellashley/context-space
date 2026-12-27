@@ -1,0 +1,525 @@
+import { shader as airCode } from '../../../content/forms/air/form.ts';
+import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
+import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
+import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
+import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
+import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
+import airPass from '../wgsl/air.wgsl?raw';
+import bloomCode from '../wgsl/bloom.wgsl?raw';
+import cornerCode from '../wgsl/corner.wgsl?raw';
+import frameCode from '../wgsl/frame.wgsl?raw';
+import groundCode from '../wgsl/ground.wgsl?raw';
+import lightCode from '../wgsl/light.wgsl?raw';
+import openCode from '../wgsl/open.wgsl?raw';
+import realCode from '../wgsl/real.wgsl?raw';
+import screenCode from '../wgsl/screen.wgsl?raw';
+import settleCode from '../wgsl/settle.wgsl?raw';
+import shadowCode from '../wgsl/shadow.wgsl?raw';
+import waterCode from '../wgsl/water.wgsl?raw';
+import { air, airNumbers } from './air.ts';
+import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
+import { load } from './land.ts';
+import { CELLS, piece, pieces } from './net.ts';
+import {
+  add,
+  along,
+  EARTH,
+  flipped,
+  lay,
+  lens,
+  type M4,
+  sun,
+  times,
+  turned,
+  unit,
+  unlay,
+  unlens,
+  type V3,
+} from './view.ts';
+import { asked, VIEWS } from './views.ts';
+import { sea } from './waves.ts';
+
+const SHADE = 2048;
+const REACH = [24, 110, 520] as const;
+const DEEP = 3000;
+const MOST = 6000;
+
+async function main() {
+  const canvas = document.querySelector('canvas')!;
+  const words = document.querySelector('p')!;
+  const want = asked(new URLSearchParams(location.search));
+  const { device, target, show, format } = await open(canvas, Boolean(want.stills));
+  const shrink = await shrinker(device);
+  const [land, sky, water] = await Promise.all([
+    load(device, shrink),
+    air(device, EARTH),
+    // the wind of a summer morning, from a little east of north
+    sea(device, 6.5, (-105 * Math.PI) / 180, shrink),
+  ]);
+
+  const V = GPUShaderStage.VERTEX;
+  const F = GPUShaderStage.FRAGMENT;
+  const layout = device.createBindGroupLayout({
+    entries: [
+      { binding: 0, visibility: V | F, buffer: {} },
+      ...[1, 2, 3].map((binding) => ({ binding, visibility: V | F, sampler: {} })),
+      ...[4, 5, 6, 9, 10].map((binding) => ({
+        binding,
+        visibility: V | F,
+        texture: { viewDimension: '2d-array' as const },
+      })),
+      ...[7, 8, 11, 12, 14].map((binding) => ({ binding, visibility: V | F, texture: {} })),
+      { binding: 13, visibility: V | F, buffer: {} },
+    ],
+  });
+  const frame = buffer(device, 'frame', 592, GPUBufferUsage.UNIFORM);
+  const stop = { minFilter: 'linear', magFilter: 'linear', mipmapFilter: 'linear' } as const;
+  const round = { ...stop, addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 8 } as const;
+  const skyMap = sheet(device, 'sky', [256, 144], 'rgba16float');
+  const nothing = sheet(device, 'nothing', [1, 1], 'rgba16float');
+  // the picture of the sky cannot be read while it is being drawn
+  const [shared, before] = [skyMap, nothing].map((above) =>
+    device.createBindGroup({
+      layout,
+      entries: [
+        { binding: 0, resource: { buffer: frame } },
+        { binding: 1, resource: device.createSampler(stop) },
+        { binding: 2, resource: device.createSampler({ ...stop, maxAnisotropy: 16 }) },
+        { binding: 3, resource: device.createSampler(round) },
+        { binding: 4, resource: land.heights.view },
+        { binding: 5, resource: land.colours.view },
+        { binding: 6, resource: land.shapes.view },
+        { binding: 7, resource: sky.tables.thin.view },
+        { binding: 8, resource: sky.tables.many.view },
+        { binding: 9, resource: sky.tables.round_sky.view },
+        { binding: 11, resource: land.clouds.view },
+        { binding: 12, resource: land.globe.view },
+        { binding: 10, resource: water.waves.view },
+        { binding: 13, resource: { buffer: sky.numbers } },
+        { binding: 14, resource: above.view },
+      ],
+    }),
+  ) as [GPUBindGroup, GPUBindGroup];
+  const common = [sharedCode, noiseCode, frameCode, airNumbers(13), airCode, squaresCode, seaCode].join('\n');
+  const make = (name: string, ...more: string[]) => shader(device, name, [common, ...more].join('\n'));
+  const [groundM, waterM, airM, openM, lightM, settleM, realM, bloomM] = await Promise.all([
+    make(
+      'ground',
+      `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
+      earthCode,
+      cornerCode,
+      groundCode.replace('SHADE *', 'F.shade[CASCADE] *'),
+    ),
+    make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
+    make('air', screenCode, airPass),
+    make('open', screenCode, openCode),
+    make('light', screenCode, shadowCode, lightCode),
+    make('settle', screenCode, settleCode),
+    make('real', screenCode, realCode),
+    shader(device, 'bloom', bloomCode),
+  ]);
+
+  const PAINT: GPUTextureFormat[] = ['rgba8unorm-srgb', 'rgba16float', 'rgba8unorm', 'rg16float'];
+  const own = (...entries: Omit<GPUBindGroupLayoutEntry, 'visibility'>[]) =>
+    device.createBindGroupLayout({ entries: entries.map((e) => ({ ...e, visibility: F })) });
+  const plain = (binding: number) => ({ binding, texture: { sampleType: 'unfilterable-float' as const } });
+  const deep = (binding: number) => ({ binding, texture: { sampleType: 'depth' as const } });
+  const solid: GPUPrimitiveState = { topology: 'triangle-list', cullMode: 'back' };
+  const bare = device.createPipelineLayout({ bindGroupLayouts: [layout] });
+  const net: GPUVertexBufferLayout[] = [
+    { arrayStride: 8, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x2' }] },
+    {
+      arrayStride: 16,
+      stepMode: 'instance',
+      attributes: [{ shaderLocation: 1, offset: 0, format: 'float32x4' }],
+    },
+  ];
+  const groundLine = device.createRenderPipeline({
+    label: 'ground',
+    layout: bare,
+    vertex: { module: groundM, entryPoint: 'ground_net', buffers: net },
+    primitive: solid,
+    depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+    fragment: { module: groundM, entryPoint: 'ground_paint', targets: PAINT.map((f) => ({ format: f })) },
+  });
+  const groundShade = REACH.map((_, i) =>
+    device.createRenderPipeline({
+      label: `ground shade ${i}`,
+      layout: bare,
+      vertex: { module: groundM, entryPoint: 'ground_shade', buffers: net, constants: { CASCADE: i } },
+      primitive: { topology: 'triangle-list', cullMode: 'none' },
+      depthStencil: {
+        format: 'depth32float',
+        depthCompare: 'greater',
+        depthWriteEnabled: true,
+        depthBias: -2,
+        depthBiasSlopeScale: -2,
+      },
+    }),
+  );
+  const pass = (module: GPUShaderModule, entryPoint: string, to: GPUTextureFormat, l: GPUBindGroupLayout) =>
+    device.createRenderPipeline({
+      label: entryPoint,
+      layout: device.createPipelineLayout({ bindGroupLayouts: [layout, l] }),
+      vertex: { module, entryPoint: 'whole' },
+      fragment: { module, entryPoint, targets: [{ format: to }] },
+    });
+  const HDR = 'rgba16float' as const;
+  const waterL = own(
+    { binding: 0, texture: {} },
+    deep(1),
+    { binding: 4, texture: { sampleType: 'depth', viewDimension: '2d-array' } },
+    { binding: 5, sampler: { type: 'comparison' } },
+  );
+  const airL = own(plain(0), deep(1));
+  const waterLine = device.createRenderPipeline({
+    label: 'water',
+    layout: device.createPipelineLayout({ bindGroupLayouts: [layout, waterL] }),
+    vertex: { module: waterM, entryPoint: 'sea_net', buffers: net },
+    primitive: solid,
+    depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+    fragment: {
+      module: waterM,
+      entryPoint: 'sea_paint',
+      targets: [{ format: HDR }, { format: 'rg16float' }],
+    },
+  });
+  const openL = own(plain(0), deep(1));
+  const lightL = own(
+    plain(0),
+    plain(1),
+    plain(2),
+    deep(3),
+    { binding: 4, texture: { sampleType: 'depth', viewDimension: '2d-array' } },
+    { binding: 5, sampler: { type: 'comparison' } },
+    plain(6),
+  );
+  const settleL = own(plain(0), { binding: 1, texture: {} }, plain(2), deep(3));
+  const lookL = own(plain(0), { binding: 1, texture: {} });
+  const openLine = pass(openM, 'openness', 'r8unorm', openL);
+  const lightLine = pass(lightM, 'light', HDR, lightL);
+  const airLine = pass(airM, 'through_air', HDR, airL);
+  const skyLine = device.createRenderPipeline({
+    label: 'sky',
+    layout: bare,
+    vertex: { module: airM, entryPoint: 'whole' },
+    fragment: { module: airM, entryPoint: 'sky_round', targets: [{ format: HDR }] },
+  });
+  const settleLine = pass(settleM, 'settle', HDR, settleL);
+  const realLine = pass(realM, 'real', format, lookL);
+  const bloomLine = (entryPoint: string) =>
+    device.createRenderPipeline({
+      layout: 'auto',
+      vertex: { module: bloomM, entryPoint: 'whole' },
+      fragment: {
+        module: bloomM,
+        entryPoint,
+        targets: [
+          entryPoint === 'down'
+            ? { format: HDR }
+            : {
+                format: HDR,
+                blend: {
+                  color: { srcFactor: 'constant', dstFactor: 'one-minus-constant' },
+                  alpha: { srcFactor: 'one', dstFactor: 'zero' },
+                },
+              },
+        ],
+      },
+    });
+  const downLine = bloomLine('down');
+  const upLine = bloomLine('up');
+
+  const p = piece();
+  const corners = filled(device, 'corners', p.at, GPUBufferUsage.VERTEX);
+  const threes = filled(device, 'threes', p.three, GPUBufferUsage.INDEX);
+  const nodes = buffer(device, 'nodes', MOST * 16, GPUBufferUsage.VERTEX);
+  const nodeRows = new Float32Array(MOST * 4);
+  const near = REACH.map((_, i) => buffer(device, `near ${i}`, MOST * 16, GPUBufferUsage.VERTEX));
+  const shadeMap = device.createTexture({
+    size: [SHADE, SHADE, REACH.length],
+    format: 'depth32float',
+    usage: 0x14,
+  });
+  const shadeNear = device.createSampler({ compare: 'greater', minFilter: 'linear', magFilter: 'linear' });
+  const smooth = device.createSampler(stop);
+
+  /** Everything that is as large as the window. */
+  const sized = (w: number, h: number) => {
+    const s = (label: string, f: GPUTextureFormat): Sheet => sheet(device, label, [w, h], f);
+    const paint = PAINT.map((f, i) => s(`paint ${i}`, f));
+    const depth = s('depth', 'depth32float');
+    const above = s('depth with the sea', 'depth32float');
+    const wet = s('lit with the sea', HDR);
+    const fresh = s('through air', HDR);
+    const [hidden, lit, a, b] = [
+      s('open', 'r8unorm'),
+      s('lit', HDR),
+      s('settled a', HDR),
+      s('settled b', HDR),
+    ] as const;
+    const glow: Sheet[] = [];
+    for (let i = 1; i <= 7 && h >> i > 4; i++) glow.push(sheet(device, `glow ${i}`, [w >> i, h >> i], HDR));
+    const group = (l: GPUBindGroupLayout, ...r: GPUBindingResource[]) =>
+      device.createBindGroup({ layout: l, entries: r.map((resource, binding) => ({ binding, resource })) });
+    const turn = [a, b].map((now, i) => {
+      const before = i === 0 ? b : a;
+      return {
+        now,
+        settle: group(settleL, fresh.view, before.view, paint[3]!.view, above.view),
+        look: group(lookL, now.view, glow[0]!.view),
+        down: glow.map((_, k) =>
+          group(downLine.getBindGroupLayout(0), k === 0 ? now.view : glow[k - 1]!.view, smooth),
+        ),
+      };
+    });
+    return {
+      w,
+      h,
+      paint,
+      depth,
+      above,
+      wet,
+      fresh,
+      hidden,
+      lit,
+      glow,
+      turn,
+      open: group(openL, paint[1]!.view, depth.view),
+      light: group(
+        lightL,
+        paint[0]!.view,
+        paint[1]!.view,
+        paint[2]!.view,
+        depth.view,
+        shadeMap.createView({ dimension: '2d-array' }),
+        shadeNear,
+        hidden.view,
+      ),
+      water: device.createBindGroup({
+        layout: waterL,
+        entries: [
+          { binding: 0, resource: lit.view },
+          { binding: 1, resource: depth.view },
+          { binding: 4, resource: shadeMap.createView({ dimension: '2d-array' }) },
+          { binding: 5, resource: shadeNear },
+        ],
+      }),
+      air: group(airL, wet.view, above.view),
+      up: glow.map((g) => group(upLine.getBindGroupLayout(0), g.view, smooth)),
+    };
+  };
+  let all: ReturnType<typeof sized> | undefined;
+
+  const first = VIEWS[want.view]!;
+  const eye = { at: lay(...first.at), turn: 0, lean: 0 };
+  {
+    const t = lay(...first.to);
+    const d = unit([t[0] - eye.at[0], t[1] - eye.at[1], t[2] - eye.at[2]]);
+    eye.turn = Math.atan2(d[0], d[1]);
+    eye.lean = Math.asin(d[2]);
+  }
+  const tall = ((want.tall ?? first.tall) * Math.PI) / 180;
+  const when = want.when ?? new Date(first.when);
+  const raw = new Float32Array(148);
+  let last: { m: M4; eye: V3 } | undefined;
+  let count = 0;
+
+  const draw = (w: number, h: number, still: number) => {
+    if (!all || all.w !== w || all.h !== h) {
+      canvas.width = w;
+      canvas.height = h;
+      all = sized(w, h);
+      count = 0;
+    }
+    const s = all;
+    const light = sun(when, land.lon, land.lat);
+    const toward: V3 = [
+      Math.sin(eye.turn) * Math.cos(eye.lean),
+      Math.cos(eye.turn) * Math.cos(eye.lean),
+      Math.sin(eye.lean),
+    ];
+    const up: V3 = Math.abs(toward[2]) > 0.999 ? [Math.sin(eye.turn), Math.cos(eye.turn), 0] : [0, 0, 1];
+    const frac = (i: number, b: number) => {
+      let r = 0;
+      for (let f = 1 / b, n = i; n > 0; n = Math.floor(n / b), f /= b) r += f * (n % b);
+      return r - 0.5;
+    };
+    const i = (count % 32) + 1;
+    const shake: [number, number] = [(2 * frac(i, 2)) / w, (2 * frac(i, 3)) / h];
+    const t = turned(toward, up);
+    const near_ = 0.1;
+    const held = lens(tall, w / h, near_, [0, 0]);
+    const shaken = lens(tall, w / h, near_, shake);
+    const stillM = times(held, t);
+    if (!last) last = { m: stillM, eye: eye.at };
+    raw.set(times(shaken, t), 0);
+    raw.set(times(flipped(t), unlens(shaken)), 16);
+    raw.set(stillM, 32);
+    raw.set(last.m, 48);
+    const beat = want.beat ?? performance.now() / 1000;
+    const pixel = (2 * Math.tan(tall / 2)) / h;
+    raw.set([...eye.at, pixel], 64);
+    raw.set([...last.eye, beat], 68);
+    raw.set([...light, want.year ?? when.getUTCFullYear()], 72);
+    raw.set([w, h, ...shake], 76);
+    raw.set([want.exposure ?? first.exposure ?? 0, count + 1, 0, EARTH], 80);
+    raw.set([...toward, 6], 84);
+    const shades = REACH.map((r) => along(light, add(eye.at, toward, r * 0.75), r, DEEP, SHADE));
+    for (const [k, m] of shades.entries()) raw.set(m, 88 + k * 16);
+    raw.set([...REACH, 0], 136);
+    raw.set([still > 0 ? count + 1 : 0, 0, 0, 0], 140);
+    raw.set(water.steep, 144);
+    device.queue.writeBuffer(frame, 0, raw);
+    last = { m: stillM, eye: [...eye.at] };
+
+    const row = (r: number): V3 => [stillM[r]!, stillM[4 + r]!, stillM[8 + r]!];
+    const [x, y, z] = [row(0), row(1), row(3)];
+    const planes = [add(z, x), add(z, x, -1), add(z, y), add(z, y, -1)].map(unit);
+    const n = pieces(eye.at, planes, nodeRows);
+    device.queue.writeBuffer(nodes, 0, nodeRows, 0, n * 4);
+    const encoder = device.createCommandEncoder();
+    if (!still || count === 0) water.stir(encoder, beat);
+    const net_ = (r: GPURenderPassEncoder, b: GPUBuffer, many: number) => {
+      r.setBindGroup(0, shared);
+      r.setVertexBuffer(0, corners);
+      r.setVertexBuffer(1, b);
+      r.setIndexBuffer(threes, 'uint32');
+      r.drawIndexed(p.three.length, many);
+    };
+    const over = land.height(unlay(eye.at).x, unlay(eye.at).y);
+    const lowEnough = unlay(eye.at).h - over < 2000;
+    REACH.forEach((reach, k) => {
+      const r = encoder.beginRenderPass({
+        colorAttachments: [],
+        depthStencilAttachment: {
+          view: shadeMap.createView({ dimension: '2d', baseArrayLayer: k, arrayLayerCount: 1 }),
+          depthClearValue: 0,
+          depthLoadOp: 'clear',
+          depthStoreOp: 'store',
+        },
+      });
+      if (lowEnough) {
+        const c = add(eye.at, toward, reach * 0.75);
+        const rows = new Float32Array(MOST * 4);
+        const many = pieces(eye.at, [], rows);
+        let kept = 0;
+        for (let j = 0; j < many; j++) {
+          const [px, py, wide] = [rows[j * 4]!, rows[j * 4 + 1]!, rows[j * 4 + 2]!];
+          const far = Math.hypot(px + wide / 2 - c[0], py + wide / 2 - c[1]) - wide * 0.72;
+          if (far > reach * 1.5 + 150) continue;
+          rows.copyWithin(kept * 4, j * 4, j * 4 + 4);
+          kept++;
+        }
+        device.queue.writeBuffer(near[k]!, 0, rows, 0, kept * 4);
+        r.setPipeline(groundShade[k]!);
+        net_(r, near[k]!, kept);
+      }
+      r.end();
+    });
+    {
+      const r = encoder.beginRenderPass({
+        colorAttachments: s.paint.map((q) => ({
+          view: q.view,
+          loadOp: 'clear',
+          storeOp: 'store',
+          clearValue: [0, 0, 0, 0],
+        })),
+        depthStencilAttachment: {
+          view: s.depth.view,
+          depthClearValue: 0,
+          depthLoadOp: 'clear',
+          depthStoreOp: 'store',
+        },
+      });
+      r.setPipeline(groundLine);
+      net_(r, nodes, n);
+      r.end();
+    }
+    const full = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup | undefined, name: string) => {
+      const r = encoder.beginRenderPass({
+        label: name,
+        colorAttachments: [{ view: to, loadOp: 'clear', storeOp: 'store' }],
+      });
+      r.setPipeline(line);
+      r.setBindGroup(0, g ? shared : before);
+      if (g) r.setBindGroup(1, g);
+      r.draw(3);
+      r.end();
+    };
+    const u = s.turn[count % 2]!;
+    full(openLine, s.hidden.view, s.open, 'open');
+    full(lightLine, s.lit.view, s.light, 'light');
+    encoder.copyTextureToTexture({ texture: s.lit.texture }, { texture: s.wet.texture }, [w, h]);
+    encoder.copyTextureToTexture({ texture: s.depth.texture }, { texture: s.above.texture }, [w, h]);
+    full(skyLine, skyMap.view, undefined, 'sky');
+    {
+      const r = encoder.beginRenderPass({
+        colorAttachments: [s.wet, s.paint[3]!].map((q) => ({
+          view: q.view,
+          loadOp: 'load',
+          storeOp: 'store',
+        })),
+        depthStencilAttachment: { view: s.above.view, depthLoadOp: 'load', depthStoreOp: 'store' },
+      });
+      r.setPipeline(waterLine);
+      r.setBindGroup(1, s.water);
+      net_(r, nodes, n);
+      r.end();
+    }
+    full(airLine, s.fresh.view, s.air, 'air');
+    full(settleLine, u.now.view, u.settle, 'settle');
+    if (!still || count + 1 >= still) {
+      const soft = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup, keep: boolean) => {
+        const r = encoder.beginRenderPass({
+          colorAttachments: [{ view: to, loadOp: keep ? 'load' : 'clear', storeOp: 'store' }],
+        });
+        r.setPipeline(line);
+        r.setBindGroup(0, g);
+        if (keep) r.setBlendConstant([0.6, 0.6, 0.6, 1]);
+        r.draw(3);
+        r.end();
+      };
+      for (const [k, g] of s.glow.entries()) soft(downLine, g.view, u.down[k]!, false);
+      for (let k = s.glow.length - 1; k > 0; k--) soft(upLine, s.glow[k - 1]!.view, s.up[k]!, true);
+      full(realLine, target(w, h).createView(), u.look, 'look');
+    }
+    device.queue.submit([encoder.finish()]);
+    count++;
+    return n;
+  };
+
+  if (want.stills) {
+    // for pictures: draw it so many times over, then say so
+    const [w, h] = [Math.round(innerWidth * devicePixelRatio), Math.round(innerHeight * devicePixelRatio)];
+    for (let i = 0; i < want.stills; i++) {
+      draw(w, h, want.stills);
+      await device.queue.onSubmittedWorkDone();
+    }
+    await show();
+    document.title = 'ready';
+    return;
+  }
+  const { steer } = await import('./steer.ts');
+  const move = steer(canvas, eye, land);
+  let then = performance.now();
+  let slow = 0;
+  const go = () => {
+    const now = performance.now();
+    const dt = Math.min((now - then) / 1000, 0.1);
+    then = now;
+    slow += (dt - slow) * 0.05;
+    move(dt);
+    const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
+    const n = draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
+    const q = unlay(eye.at);
+    words.textContent = `${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second, ${n} pieces of ground, ${q.h < 3000 ? `${q.h.toFixed(0)} m` : `${(q.h / 1000).toFixed(0)} km`} up`;
+    requestAnimationFrame(go);
+  };
+  requestAnimationFrame(go);
+}
+
+main().catch((e) => {
+  document.querySelector('p')!.textContent = (e as Error).message;
+  console.error((e as Error).stack);
+});
