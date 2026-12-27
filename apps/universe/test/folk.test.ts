@@ -7,6 +7,7 @@ import { creatureOf, flierOf } from '../src/ground/creatures.ts';
 import { beastOf } from '../src/ground/fauna.ts';
 import { personOf } from '../src/ground/folk.ts';
 import { models } from '../src/ground/models.ts';
+import { told } from '../src/ground/nature.ts';
 import { mostOf } from '../src/ground/near.ts';
 import { coats, looksOf } from '../src/ground/tables.ts';
 import { gaitOf, hueOf } from '../src/ground/things.ts';
@@ -109,5 +110,17 @@ describe('who is met first', () => {
     expect(mostOf(known, [wood, town])).toBe('baker');
     expect(mostOf(known, [wood])).toBe('hunter');
     expect(mostOf(known, [patch(1, 'pig', 50)])).toBeUndefined();
+  });
+});
+
+describe('a city on the ground', () => {
+  it('has no more digits than anybody has counted, and none where nobody has', () => {
+    expect(told({ name: 'Rome', people: 687_431 }, 100).say).toBe(
+      'Perhaps 690,000 people lived here. What stands here is an example.',
+    );
+    expect(told({ name: 'Tokyo', people: 33_400_000 }, 2024).say).toMatch(
+      /^Perhaps 33,000,000 people live here/,
+    );
+    expect(told({ name: 'Nowhere', people: 0 }, 1200).say).toBe('What stands here is an example.');
   });
 });

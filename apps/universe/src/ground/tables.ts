@@ -198,6 +198,9 @@ export const lakeNames = (): Promise<readonly Lake[]> => fromFile<readonly Lake[
 /** Where the land lay before the ice ages. It is large, and only read when somebody goes so far back. */
 export const older = (): Promise<Ages> => fromFile<Ages>(ages);
 
+/** The cities that are known, by their numbers. The ground is grown from the same list. */
+export const cityList = (): Promise<Cities> => fromFile<Cities>(cities);
+
 /** The rules that the whole Earth is grown from. */
 export async function rules(): Promise<Nature> {
   const [t, shores, map, named, heights, streams, built] = await Promise.all([
@@ -207,7 +210,7 @@ export async function rules(): Promise<Nature> {
     lakeNames(),
     highland(),
     fromFile<GreatRivers>(rivers),
-    fromFile<Cities>(cities),
+    cityList(),
   ]);
   const own = {
     ...{ coasts: shores, fine: { ...map, read: shoreIn }, lakes: named },

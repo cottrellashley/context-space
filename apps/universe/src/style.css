@@ -45,7 +45,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #here h2 { margin: 0 0 2px; font: 400 30px/1.15 "TS Display", serif; }
 #here p { margin: 0; }
 /* a long name ends before the eye between the worlds, and the words begin below it */
-@container universe (max-width: 720px) { #here h2 { max-width: calc(50cqw - 52px); min-height: 48px; } }
+@container universe (max-width: 720px) { #here h2 { max-width: calc(50cqw - 52px); min-height: 48px; } #here h2.long { max-width: none; min-height: 0; padding-top: 54px; } }
 #here .touch { font-style: italic; margin-top: 3px; }
 #lens button { font-size: 18px; line-height: 1.25; padding: 4px 3px; text-shadow: inherit; }
 #lens [aria-expanded="true"], #date b { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
