@@ -442,6 +442,8 @@ export class Ground {
         off: from(this.#ref),
         field: FIELD,
         corner: CORNER,
+        // from far up the ground opens out from the spot, so that the coast on the globe is not lost before its time
+        spread: high < 8e4 ? 1e9 : 1.5e5 * (8e4 / high) ** 1.3,
         wooded: [s.wood, s.fields],
         mid_: [this.#ref[0], this.#ref[2], 0],
         crowns: smooth(0, 1, 1),

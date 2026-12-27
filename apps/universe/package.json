@@ -12,6 +12,7 @@
     "@hkp/border": "*",
     "@hkp/chosen": "*",
     "@hkp/core": "*",
+    "@hkp/depths": "*",
     "@hkp/finder": "*",
     "@hkp/minimap": "*",
     "@hkp/pages": "*",

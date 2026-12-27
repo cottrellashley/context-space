@@ -1,5 +1,5 @@
 import { clamp } from '@hkp/engine';
-import { add, cross, dot, long, type Mat, times, turned, unit, type Vec } from '@hkp/solid';
+import { add, after, cross, dot, long, type Mat, times, turned, unit, type Vec } from '@hkp/solid';
 import { between, type Place, type PlaceId, places, type Whereabouts } from './places.ts';
 
 export const smooth = (a: number, b: number, x: number): number => {
@@ -76,9 +76,20 @@ export class Eye {
     const k = Math.min(1, a / 0.5);
     r = about(r, b, this.round * k);
     u = about(u, b, this.round * k);
-    const t = clamp(a + this.nod * k, 0, 1.5);
+    // inside a leaf there is no ground to stay above
+    const free = smooth(1e-3, 1e-4, this.high) * 1.5;
+    const t = clamp(a + this.nod * k, -free, 1.5 + free);
     [u, b] = [add(times(u, Math.cos(t)), b, Math.sin(t)), add(times(b, Math.cos(t)), u, -Math.sin(t))];
     return rows(r, u, b);
+  }
+  /** How far it has been turned by hand from the way that it looks by itself. */
+  get turned(): Mat {
+    const now = this.view;
+    const [round, nod] = [this.round, this.nod];
+    this.round = this.nod = 0;
+    const plain = this.view;
+    [this.round, this.nod] = [round, nod];
+    return after(now, back(plain));
   }
   set view(m: Mat) {
     this.base = m;
@@ -153,7 +164,8 @@ export class Eye {
     if (this.tip(this.high) > 0.3) {
       // on the ground the hand goes round what is looked at, and not over the land
       this.round -= x * 0.0055;
-      this.nod = clamp(this.nod - y * 0.004, -0.6, 0.35);
+      const free = smooth(1e-3, 1e-4, this.high);
+      this.nod = clamp(this.nod - y * 0.004, -0.6 - free, 0.35 + free);
       return;
     }
     const k = this.#grip(focal);

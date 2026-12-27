@@ -9,12 +9,26 @@ import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { Divide, fieldOf, MindPanel } from '@hkp/border';
 import { MIND, read } from '@hkp/core';
+import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
 import { MiniMap } from '@hkp/minimap';
+import { surfaceOf } from '@hkp/minimap/surface';
 import { SidePage } from '@hkp/pages';
-import { aboutY, add, after, dot, type Mat, STILL, times, turned, unit, type Vec } from '@hkp/solid';
+import {
+  aboutY,
+  add,
+  after,
+  dot,
+  Engraver,
+  type Mat,
+  STILL,
+  times,
+  turned,
+  unit,
+  type Vec,
+} from '@hkp/solid';
 import { fits, HOME, type Label, labels, type Moment } from './assets.ts';
 import {
   awake,
@@ -194,7 +208,7 @@ const eye = new Eye();
 /** Close to the ground the eye tips up to look over the land, and then down again at a leaf. */
 eye.tip = (high) => {
   if (eye.place.id !== 'earth' || high > 6e5) return 0;
-  return mix(1.24 * smooth(6e5, 4e3, high), LEAN, smooth(14, 1.1, high));
+  return mix(1.24 * smooth(1.6e5, 5e3, high), LEAN, smooth(14, 1.1, high));
 };
 /**
  * What changes within a frame. The universe is told of it once in each, and it keeps everything else: what is held, the
@@ -331,6 +345,8 @@ const thereIs = (id: PlaceId, t: number): boolean =>
             : id === 'exoplanet'
               ? own(id, t) <= 7.6e9
               : !isStar(id) || t <= lives[id].born;
+/** As far down as there is anything to see. It goes on by itself when a deeper level is added. */
+const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
 /** Whether the eye is over the one spot whose ground is known at that date. */
 function overSpot(t: number): boolean {
   if (!meant(settingAt(t), t)) return false;
@@ -357,7 +373,7 @@ function waysAt(lon: number, lat: number): [Vec, Vec] {
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
   // the coasts of deep time are only known roughly
-  if (id === 'earth') return overSpot(t) ? 1.5e-3 : t > 1.2e5 ? 2.2e6 : 4e4;
+  if (id === 'earth') return overSpot(t) ? DEEPEST : t > 1.2e5 ? 2.2e6 : 4e4;
   if (id === 'comet') return cometLong(t) * 2;
   return isStar(id) ? wide(id, t) * 1.35 : 0;
 }
@@ -569,6 +585,11 @@ const ball = chip.program(BALL);
 const sky = new Sky(chip, phone);
 const earth = new Earth(chip);
 const land = new Ground(chip);
+/** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
+const small = $<HTMLCanvasElement>('#small');
+const engraver = Engraver.on(small, surfaceOf(false));
+const depths = engraver && new Depths(engraver, 1752);
+let deep = false;
 const names = new Names($<HTMLCanvasElement>('#labels'));
 const tape = new Tape($<HTMLCanvasElement>('#tape'));
 canvas.addEventListener('webglcontextlost', () => location.reload());
@@ -989,7 +1010,7 @@ function draw(dt: number): void {
     bodies.sort((a, b) => a.at[2] - b.at[2]);
     const sunAt = bodies.find((b) => b.id === 'sun')!.at;
     for (const b of bodies) {
-      if (b.there < 0.02 || (b.id === 'earth' && h < 2.3e4 && overSpot(is.ago))) continue;
+      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overSpot(is.ago))) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
       const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
@@ -1096,7 +1117,7 @@ function draw(dt: number): void {
       });
   }
 
-  if (at === 'earth' && h < 1e5 && overSpot(is.ago)) {
+  if (at === 'earth' && h < 4e5 && overSpot(is.ago)) {
     const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, is.ago);
     const [e, s] = waysAt(lon, lat);
     const p = local(lon, lat);
@@ -1105,10 +1126,11 @@ function draw(dt: number): void {
     land.draw(settingAt(is.ago), {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: fromSpot(is.ago),
-      fade: smooth(9e4, 2.4e4, h),
+      // the leaf makes room for what is inside it
+      fade: smooth(3.6e5, 9e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
     chip.same = { ...chip.same, lamp: [0, 0, 1] };
-    if (h < 2e4) list.length = 0;
+    if (h < 8e4) list.length = 0;
   }
 
   // ---- the other stars that can be gone to
@@ -1174,7 +1196,7 @@ function draw(dt: number): void {
   // ---- and everything on the ground of what is held
   said = undefined;
   const { frame: lies, radius } = eye.place;
-  if (radius && h < 47 * radius) {
+  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overSpot(is.ago))) {
     const seen = view(dt);
     const e = turned(back(lies), from(at));
     const lines: number[] = [];
@@ -1194,6 +1216,18 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
+  const low = !!depths && at === 'earth' && h < 1 && overSpot(is.ago) && depths.shows(h, focal, H);
+  if (low || deep) {
+    engraver!.begin(W, H, sharp, sec);
+    small.style.visibility = low ? '' : 'hidden';
+    deep = low;
+  }
+  if (low) {
+    engraver!.surface = surfaceOf(dark);
+    depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
+    for (const w of depths.said)
+      if (w.ink > 0.4) list.push({ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y, size: 17, rank: 3 });
+  }
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
@@ -1225,10 +1259,18 @@ const write = (q: string, text: string): void => {
   if (el.textContent !== text) el.textContent = text;
 };
 let acted = 0;
+/** How well it is known what is on the page. */
+const SURE = {
+  measured: '',
+  drawn: 'This one is an example.',
+  unknown: 'Nobody has been able to measure this.',
+} as const;
 /** What the ground is called from where the eye is. */
 function onGround(): { readonly name: string; readonly say: string } | undefined {
-  if (eye.place.id !== 'earth' || eye.high > 2.4e4 || !overSpot(is.ago)) return undefined;
+  if (eye.place.id !== 'earth' || eye.high > 9e4 || !overSpot(is.ago)) return undefined;
   const s = settingAt(is.ago);
+  const level = deep ? depths?.here : undefined;
+  if (level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
   if (eye.high < 0.9) return s.leaf;
   return { name: eye.high < 40 ? s.ground : s.name, say: s.say };
 }
@@ -1297,6 +1339,7 @@ $('#here .down').addEventListener('click', () => {
   const now = settingAt(is.ago);
   fall(onGround() ? DATES.find((d) => settingAt(d) !== now)! : is.ago > 1.2e5 ? DATES[1] : DATES[0]);
 });
+$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1502,6 +1545,8 @@ function tell(dt = 0): void {
         : 'The same spot in 1752'
       : 'Go down to the ground',
   );
+  $('#here .into').hidden = !onGround() || !!eye.trip || eye.high > 0.9;
+  write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
@@ -1517,14 +1562,13 @@ interface Going {
   readonly seconds?: number | undefined;
 }
 /** All the way from here to the leaf over the spot, at a date. */
-function fall(ago: number): void {
+function fall(ago: number, high = 4e-3): void {
   const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, ago);
-  const high = 4e-3;
   universe.visit('earth', { year: NOW - ago });
   go_('earth', {
     ...{ ago, high, run: false },
     view: facing(places.earth, lon * RAD, lat * RAD),
-    seconds: 3 + 2.6 * Math.log10(Math.max(eye.high, 1e7) / high),
+    seconds: 3 + 2.4 * Math.abs(Math.log10((eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high) / high)),
   });
 }
 let runNext = false;
@@ -1877,7 +1921,8 @@ void Promise.all(
   // a link that says nothing of a view is only a name, and both worlds show what it is for
   const whole = !!read(location.hash)?.year;
   const led = universe.follow(location.hash, true);
-  if (!whole) universe.moved({ shown: 'both' }, undefined, !!eye.trip);
+  // the page begins with the universe alone, and the mind is opened from the eye
+  if (!whole) universe.moved({ shown: 'universe' }, undefined, !!eye.trip);
   if (!led) {
     go_('earth', { ago: 0 });
     acted = 0;
@@ -1908,6 +1953,11 @@ Object.assign(window, {
     stand: standIn,
     stop: () => {
       stopped = true;
+    },
+    /** One picture of how it is now. */
+    look: () => {
+      draw(1);
+      tell(1);
     },
     async at(
       id: PlaceId,

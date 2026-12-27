@@ -222,6 +222,7 @@ export function coverAt(s: Setting, x: number, z: number, bank = toWater(s, x, z
   const t = s.town;
   const town = t
     ? step(t.west - 30, t.west + 10, x) *
+      step(t.east + 60, t.east, x) *
       step(t.north - 40, t.north, z) *
       step(t.south + 40, t.south, z) *
       step(8, 20, bank)

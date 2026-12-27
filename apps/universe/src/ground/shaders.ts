@@ -14,7 +14,7 @@ export const LAND = [
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec2 g; out vec3 N, P; out vec4 share; out vec2 at; out float far;
   void main() { vec3 v = view * (p + off); N = n; P = p; share = c; at = g; far = length(p + off); gl_Position = seen(v); }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, P; in vec4 share; in vec2 at; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth, streets; uniform vec2 field, corner; uniform vec3 mid_; uniform vec4 banks[24]; uniform float wides[24]; uniform int many; uniform vec2 wooded;
+  in vec3 N, P; in vec4 share; in vec2 at; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth, streets; uniform vec2 field, corner; uniform vec3 mid_; uniform vec4 banks[24]; uniform float wides[24]; uniform int many; uniform vec2 wooded; uniform float spread;
   // the same chance and the same winding of the banks as in setting.ts, so that the water ends where the land does
   float chance(int x, int y, int k) { int h = x * 374761393 + y * 668265263 + k * 2147483589; h = (h ^ int(uint(h) >> 13)) * 1274126177; h ^= int(uint(h) >> 16); h *= -2048144777; uint u = uint(h); return float(u ^ (u >> 13)) / 4294967296.; }
   float wave(vec2 p, int k) { vec2 i = floor(p), f = p - i; f = f * f * f * (f * (f * 6. - 15.) + 10.); int x = int(i.x), y = int(i.y); return mix(mix(chance(x, y, k), chance(x + 1, y, k), f.x), mix(chance(x, y + 1, k), chance(x + 1, y + 1, k), f.x), f.y) * 2. - 1.; }
@@ -54,7 +54,7 @@ export const LAND = [
     // water is ruled, and moves a little
     float shore = bank(real), wet = max(fwidth(shore), .02), e = smoothstep(wet, -wet, shore);
     if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5); t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
-    t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far); o = vec4(t, 1.) * fade;
+    t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .6, length(real));
   }`,
 ] as const;
 
@@ -88,7 +88,8 @@ export const STAND = [
       vec2 q = C + .004 * vec2(noise(vec3(C * 60., 1.)), noise(vec3(C * 60., 2.)));
       float v3 = worley(q * vec2(46., 60.)) / 50. - .0006, v4 = worley(q * 210.) / 210. - .00014, v5 = worley(q * 900.) / 900. - .00003;
       float a = smoothstep(px, -px, rib), b = smoothstep(px, -px, v2), e = smoothstep(px, -px, v3) * smoothstep(.004, .0012, px), f = smoothstep(px, -px, v4) * smoothstep(.0009, .0002, px), g = smoothstep(px, -px, v5) * smoothstep(.0002, .00005, px);
-      c = mix(c, mix(c, ochre, .3), .5 * noise(vec3(C * 14., 5.))); c = mix(c, mix(c, paper, .55), max(max(a, b * .9), max(e * .7, max(f * .55, g * .45)))); 
+      c = mix(c, mix(c, ochre, .3), .5 * noise(vec3(C * 14., 5.))); c = mix(c, mix(c, paper, .55), max(max(a, b * .9), max(e * .8, max(f * .75, g * .75)))); 
+      float skin = smoothstep(.00012, .00004, px); if (skin > 0.) { float w6 = worley(q * 2700.); c = mix(c, ink, skin * .22 * smoothstep(.22, .04, w6)); c = mix(c, mix(c, paper, .5), skin * .5 * hash(vec3(floor(q * 1300.), 3.))); }
       bump = smoothstep(.00025, .002, px) * (.1 * smoothstep(.02, 0., v2) - .3 * smoothstep(.006, .0, v3) * smoothstep(.004, .001, px) + (fbm(vec3(C * 40., 2.)) - .5) * .4); line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .4 * smoothstep(.006, .001, px)); }
     if (kind == 3) { c = dark > .5 ? min(c * 1.45, vec3(1.)) : mix(c, ink, .1); line = max(line, smoothstep(2.2, .8, E.x / max(fwidth(E.x), 1e-6)) * .9); }
     vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), dark > .5 && kind == 3 ? .25 : .85); t = mix(t, ink, line * (dark > .5 ? .5 : .8)); o = vec4(hazy(t, far), 1.) * fade;
