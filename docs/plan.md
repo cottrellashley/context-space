@@ -6,7 +6,7 @@ This is the build order for the vision in [vision.md](vision.md), with the decis
 
 The first two stages settle what is wanted, using previews that will be thrown away. Everything from stage 3 onward is built from the ground up. No dates are set.
 
-1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, drawn 3D on a phone, one journey from the map into the open world, one person added to the world as data alone, a speed of time that follows the view, and one crossing into the world of the mind.
+1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, drawn 3D on a phone, one journey from the mini-map into the open world, the slides and the disc of kinds, the universe and the mind open together, one person added to the world as data alone, a speed of time that follows the view, and one crossing into the world of the mind.
    - Done when every conflict in the laws has been tried in a working model.
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
@@ -16,13 +16,13 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when all three can be watched at a speed that suits them, his path can be followed from Boston to Philadelphia by way of London and Paris, and someone else can be followed away from Albany.
 5. **Finish one of each kind.** A planet, a star with its whole life, a cell, an animal, a brain, a city, a person, an event and a mathematical object, all to the same standard and each able to take its facts from a record.
    - Done when none looks like it had less attention, and ten new records of one kind look right on the day they are added.
-6. **Rebuild the map over the same records.** It has the field, the stories and "Take me there".
+6. **Build the mini-map over the same records.** It is a pile of slides, one for each age, with scale and complexity clearly shown and the field behind. It holds types, each opening a disc of kinds that is true to the date, and choosing one moves the main view there.
    - Done when two stories run at once with a live switch, and any asset with a place leads into the universe and back without a cut.
 7. **Fill the world with data.** In space, the short list of chosen things is finished, each with its history and something to read. On the Earth, records come in by kind, and each new lens brings its own. Chosen places get hand-made detail.
    - Done when a kind can be added without a change to the engine, and what is unknown is marked. After that it keeps growing.
-8. **Bring in the pages.** They are half of the project and work as a website of their own. They also open beside the universe as side pages. Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
+8. **Bring in the pages.** They are half of the project and work as a website of their own. The website is designed again first, so that it is far more intuitive, and the design is agreed before it is built. They also open beside the universe as side pages. Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
-9. **Open the world of the mind.** The whole physical universe is at one end of a single shape, and the mind is at the other, with an eye between them. Both ends are worlds that fill the screen once you are inside. The first crossing goes through one sense. Ideas are linked to the people and places they came from.
+9. **Open the world of the mind.** It can be open beside the universe, with no limits on either, and the concept in view joins them. The first thing shown passing between them goes through one sense. Ideas are linked to the people and places they came from.
    - Done when a person can cross and come back, always knows which world they are in, and can say what changed on the way.
 10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
     - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.

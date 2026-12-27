@@ -52,7 +52,7 @@ Five ideas follow from this.
 
 ### 1. You always look at something chosen
 
-The view is always centred on the thing you chose. You zoom in and out on it, turn it, and move through its history. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map shows what your choice is one of. With a planet chosen, you see Venus, Mars and the planets of other stars beside the Earth. With a star chosen, you see the kinds of star.
+The view is always centred on the thing you chose. You zoom in and out on it, turn it, and move through its history. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map is where you find the next thing. It holds types, and pointing at one opens a disc of its kinds: bodies in space opens onto the Earth, a supergiant or a black hole.
 
 The Earth is the main thing to zoom in on, and most of the detail is there. If you go back to before it formed, the view opens out to the young Solar System, where there is a change to watch.
 
@@ -84,11 +84,11 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | --- | --- |
 | The universe | One half. A chosen set of things, where and when they really were. |
 | The pages | The other half. Plates and lessons on every subject. |
-| The map | The front page, much as it works today. You quickly find any concept, click on it, and the universe goes there. Once something is chosen, it shows the others of its kind. |
+| The mini-map | A pile of slides, one for each age, with scale and complexity clearly shown. You find a type, open its kinds, click on one, and the main view goes there. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
 | Side pages | Where the two halves meet. The website stands beside the universe with its own navigation, and opens the page of whatever you chose. |
 | Lessons | Where an idea is explained, with something to experiment with. |
-| The world of the mind | The other end of the world. The whole physical universe is at one end, and an eye is the way between them. |
+| The world of the mind | The second world in the main view. It can be open beside the universe, and the concept you are looking at joins the two. |
 
 It is a platform because these parts share one body of knowledge and keep growing with it. What exists today is the beginning.
 
@@ -108,15 +108,15 @@ The platform already has a front page, courses and lessons. These counts were ta
 
 This example shows the finished experience, from everything to one idea and out again.
 
-1. You open the map and see all of knowledge in one picture. A faint field moves through the gaps between things.
-2. You choose the Earth and press "Take me there". The galaxy opens around you, then the Solar System, and the Earth grows until it fills the view.
+1. You open the mini-map and see a pile of slides, one for each age. On each slide, small things are to the left and large ones to the right, with simple things low and complex ones high. A faint field moves through the gaps.
+2. You point at bodies in space, and a disc of kinds opens around it. You choose the Earth. In the main view the galaxy opens around you, then the Solar System, and the Earth grows until it fills the view.
 3. You go back through time. Continents slide apart and together under your hand.
 4. You come forward again to the last 12,000 years, and time slows. The first cities appear, then empires spread and break up.
 5. You move closer to North America in 1754. Colonies come into view, then towns, then a meeting in Albany. You open it and see who was there.
 6. You follow Benjamin Franklin from there to London and Paris, and then to the end of his life in Philadelphia.
 7. On the way you open his work on electricity. A lesson lets you charge something and see what it does.
-8. The idea leads on into the world of the mind, where it stands beside the ideas it is related to.
-9. You keep zooming out, past the edge of everything, and reach the question of what it all stands on.
+8. You open the world of the mind beside the universe. There the idea stands among the ideas it is related to, while Philadelphia stays in view.
+9. You move on through the mind, take the universe back to the first stars, and neither one holds the other up.
 
 ## From high level to granular
 
@@ -142,7 +142,9 @@ The map of geometry and topology is the model: ideas joined by what they lean on
 
 ### The mini-map
 
-The mini-map stays in view on every page below home. It shows the Space at the size of a stamp with your place marked, opening into the map of the plate. Touching either picture takes you up to that level.
+The mini-map stays in view on every page below home. It is a pile of slides, like the original front page, with the field behind. Each slide is an age. Scale runs across it and complexity runs up, both clearly marked.
+
+It works one level above the main view. It holds types, such as bodies in space, and not every star or town. Pointing at a type opens a disc of its kinds. Everything is true to the date, so before the Earth formed there is no Earth in the disc. Choosing a kind takes the main view there, whether it belongs to the universe or the mind. The exact layout is still being explored.
 
 ### Committing to something
 
@@ -154,12 +156,12 @@ A person can choose something to reach, and the platform builds a visual path to
 - Where a path crosses a plate with no lessons, the stop is a chapter from that plate's shelf.
 - Later, the goal can be a thing as well as an idea, such as an atomic clock or a brain.
 
-## The map and the open world
+## From the mini-map into the open world
 
-The world on the front page is the map to the open universe described [above](#the-universe).
+The mini-map is the way to find things in the open universe described [above](#the-universe).
 
-- **On the map**, things are placed by scale and complexity, on the field. Stories play out there, and any asset can be opened.
-- **"Take me there"** leaves the map for the open world. The person travels smoothly through time and scale until they arrive at the real place and moment.
+- **On the mini-map**, types are placed by scale and complexity, on the field.
+- **Choosing a kind** moves the main view there. The person travels smoothly through time and scale until they arrive at the real place and moment.
 - **The Earth is the dense centre.** Most of the universe is simple and nearly empty. On the Earth, chemistry, life, climate and history are all happening together, so that is where the most detail goes.
 
 What happened comes from the records. Simulation adds the movement in between, such as water flowing or a planet turning. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
@@ -168,9 +170,9 @@ What happened comes from the records. Simulation adds the movement in between, s
 
 The mind has a world of its own, separate from the physical one and just as open to explore. It holds mathematics, philosophy, art and everything else that minds make.
 
-Go out past everything, and you see the entire physical universe held in one end of a single shape. It narrows like a cone to an eye. Behind the eye is the world of the mind.
+The universe and the mind can both be open at once, and you move freely in each. Neither limits the other: with the mind open, the universe can be at any scale, place or time. What joins them is the concept you are looking at. Choose gravity, and the universe can show things falling while the mind shows the idea and what it rests on.
 
-The idea starts from a drawing of John Wheeler's participatory universe, a great U full of stars that ends in an eye. **Proposed:** a person can be a small version of the same eye, so you can also cross by following what one of them saw.
+The border between them may take the shape of a cone narrowing to an eye, after a drawing of John Wheeler's participatory universe. That is still being explored. It would be a picture of how the two join, and not a tunnel to travel through.
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
 
@@ -283,7 +285,7 @@ Historians dispute many of these borders, and the page has to say so. The contin
 
 ## What it all stands on
 
-Nobody knows what the world ultimately is, and the platform shows that instead of hiding it. You find it by zooming out past the edge of everything, where the universe and the mind are seen as two ends of one shape.
+Nobody knows what the world ultimately is, and the platform shows that instead of hiding it. How a person reaches this question is still open.
 
 The physical world turns out to lie inside mathematics. The mathematics lies inside a mind. That mind lives in the physical world, which is where you started. The loop has no end.
 

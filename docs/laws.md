@@ -33,11 +33,11 @@ For example, the Albany Congress of 1754 appears when the view is on the Earth, 
 There are two boundaries, and they are different in kind.
 
 - **The side** separates the world from the website. The pages beside it have their own navigation.
-- **The border to the mind** is inside the world. The entire physical universe is at one end, and the world of the mind is at the other.
+- **The border to the mind** is inside the main view, where the universe and the mind can both be open. A person moves freely in each, and the concept they are looking at joins the two.
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| U1 | There is one universe, from the Big Bang to today, with one state: scale, time, the chosen object and the lens. The picture, the mini-map, the side page and the sound all read it. | Change any one of the four. Everything on the screen answers in the same frame. | Settled, C28 |
+| U1 | There is one universe, from the Big Bang to today, with one state: scale, time, the chosen object and the lens. The picture, the mini-map, the side page and the sound all read it. | Change any one of the four. Everything on the screen that shows the universe answers in the same frame. | Settled, C28, C37 |
 | U2 | Everything in the universe is an asset with coordinates: when, where, at which scales, around which object, through which lenses, and what it is linked to. Assets come at every size, and each belongs to larger ones and holds smaller ones. | Choose any asset. The world can list all of its coordinates. From one person, move out to their city, their nation and their age. | Settled, C19 |
 | U3 | The state decides what can be seen and what can be chosen, and nothing else does. Coming closer brings out more of what matters there. | For any state, a script can list what should be visible. The screen shows exactly that, and every asset it shows opens with a click or a tap. | Settled, C24 |
 | U4 | Any new data can be put into the system by giving it coordinates. A new asset, story or lens needs no change to the engine. | Add a person nobody prepared for, using only a data file. They are there at the right dates, places and scales. | Settled, C23 |
@@ -52,6 +52,7 @@ There are two boundaries, and they are different in kind.
 | P2 | Any subject can have a place, whether or not there is anything to see in the universe. | Add computer science. Its plates and lessons work before it has a single object in the universe. | Settled, C35 |
 | P3 | Choosing an asset can lead to the plates that explain it, and a plate can lead back to its assets. | Choose an electron and reach quantum mechanics. From there, find the electron again. | Settled |
 | P4 | Whole simulations and interactive objects can be put inside a page, in the same theme as everything else. | Put an asset from the universe into a lesson. It works there, and looks as if it was made for it. | Settled |
+| P5 | The website is far more intuitive than the first one. A person sees what is there, where they are and what to do next without being taught. | Give someone new three things to find, with no help. They find each one, and can say where they are at any moment. | Settled, question 48 |
 
 ## The boundaries
 
@@ -59,14 +60,15 @@ There are two boundaries, and they are different in kind.
 | --- | --- | --- | --- |
 | B1 | The side separates the world from a website that has its own navigation. Choosing something can open its page there, and the world stays in view. | Choose something, and its page opens beside the world. Then move through the site without touching the world. | Settled, C31 |
 | B2 | A side page can lead on to further pages, such as a plate, a lesson or a related concept. | Go three pages deep and come back. The universe is where it was left. | Settled |
-| B6 | The border to the world of the mind is inside the world. It lies between the entire physical universe and the world of the mind, and not between single things. | From the widest view, a person can point to the physical universe, the border and the world of the mind. | Settled, C32 |
-| B7 | The whole has one shape. The physical universe is held in one end, which narrows like a cone to an eye. Beyond the eye is the world of the mind. The universe is held whole at every date, so neither end stands for a time. | Go out past everything at two very different dates. The shape is the same, with the universe of that date inside it. | Settled, C36 |
-| B8 | The universe and the mind are both worlds to explore. In the shape they are large, and the part between them is short. Inside either one, that world fills the screen. | Measure the widest view on a phone and a desk. The two ends take nearly all of it. Go into the mind, and there are things to choose and zoom into. | Settled |
-| B9 | Time waits while a person is in the mind. | Go into the mind and come back. The date is the same. | Exploring |
-| B4 | An idea can also be reached through the place and date where somebody held it. That person is a small version of the same eye. | Choose a theorem on the map. The view goes to where it was found, and leads on through that person into the mind. | Exploring, C32 |
+| B6 | The border to the world of the mind is inside the main view. It lies between the physical universe as a whole and the mind as a whole, and not between single things. | With both open, a person can point to the universe, the border and the mind. | Settled, C32 |
+| B7 | The border has one shape, in which the universe narrows like a cone to an eye and the mind lies beyond it. It is a way to picture how the two join. Nobody has to travel out to it or through it to reach either world. | Open the mind from close to the Earth. No zooming out is needed. | Exploring, C36 |
+| B8 | The universe and the mind can be on the screen together, and both can be explored while both are there. | With both open, zoom and choose in one, then in the other. Neither closes, freezes or has to be left first. | Settled, C38 |
+| B10 | Neither world limits the other. Any scale, place or time can be reached in the universe while the mind is shown, and the same is true the other way round. | With the mind open, take the universe to the Big Bang, to a galaxy and to one town. Nothing in the mind prevents it, and nothing in the mind is lost. | Settled, C37 |
+| B11 | The concept a person is looking at is what joins the two worlds. | Choose a concept that has a side in each, such as gravity. Both worlds can show their side of it. Choose one with a side in only one world, and the other says so plainly. | Settled |
+| B4 | An idea can also be seen where somebody held it, at that place and date. | Choose a theorem. The universe can go to where it was found while the mind shows what it rests on. | Exploring, C32 |
 | B5 | The page and the universe act on each other. | A step in the page can move the universe, and choosing something else in the universe changes the page. | Exploring |
 
-The shape in B7 starts from a drawing of John Wheeler's participatory universe: a large U filled with stars, with an eye growing out of one end and looking across at the other. The U stands for the universe, and [the eye is made by it](https://arxiv.org/pdf/1304.2277). Here the idea is taken further, with the world of the mind behind the eye. It is drawn again in the project's own hand and not copied. The owner chose it from two drawings. The other made the thin end the Big Bang, with the eye looking back at it.
+The shape in B7 starts from a drawing of John Wheeler's participatory universe: a large U filled with stars, with an eye growing out of one end and looking across at the other. The U stands for the universe, and [the eye is made by it](https://arxiv.org/pdf/1304.2277). Here the idea is taken further, with the world of the mind behind the eye. It is drawn again in the project's own hand and not copied. The owner chose the cone from two drawings. Then a working model made it something to travel through, and the owner rejected that. How the shape should appear now, if it does, is open (question 47).
 
 ## How to read it
 
@@ -83,7 +85,9 @@ Every law has a number that never changes and is never used again. A law that is
 - An **asset** is anything in the universe. It has a **record**, which is what we know about it, and a **form**, which is how it looks and behaves. One form can serve many records of the same kind. It can have pages too.
 - The **chosen** thing, or the **subject**, is the one the view is centred on.
 - A **story** is a route through the assets.
-- The **map** is the front page as it is today, where things are placed by scale and complexity on the **field**, a flow of fine lines. Beside the universe it becomes the **mini-map**. The laws of the field are about the map.
+- The **mini-map**, or **map**, is a pile of slides, one for each age, as on the original front page. On each slide things are placed by scale and complexity, over the **field**, a flow of fine lines. The laws of the field are about the map.
+- The **main view** is the large picture, where the universe and the mind are explored.
+- A **type** is a group such as "bodies in space". Its **kinds** are what belongs to it, such as the Earth, a supergiant or a black hole.
 - A **plate** is a subject to study, made of ideas and lessons.
 - The **open world** is the universe seen from inside, where things are where and when they really were.
 - **Complexity** has two uses. In the universe it is the object that is chosen. On the map it is also the direction from simple things at the bottom to complex things at the top.
@@ -97,7 +101,11 @@ The universe should feel like Universe Simulator, with time and a mini-map added
 | N1 | Only a small, chosen set of things in space can be selected. Each is there because we know something about it that is worth discussing. | For anything that can be selected, there are sources, something to read and a change to watch. Background stars and galaxies cannot be selected. | Settled |
 | N2 | The view is always centred on the chosen thing. A person can zoom in and out on it, turn it and move it through time at any moment, or choose something else. They do not fly freely. | Go from a galaxy to a single object on the Earth in one unbroken zoom, and back. You never arrive in empty space. | Settled |
 | N3 | Time shows the chosen thing's own history, from how it formed to what became of it. | Choose a kind of star and move through time. It forms, changes and ends as that kind does. | Settled, C27, C28 |
-| N4 | The mini-map follows the choice, and shows the types related to it. With a planet chosen it shows Earth, Venus, Mars and planets of other stars. With a star chosen it shows the kinds of star. | Choose a planet and then a star. The mini-map changes each time, and everything on it can be chosen. | Settled, C29 |
+| N9 | The mini-map is a pile of slides, one for each age. Each slide shows scale across and complexity upwards, clearly marked, with the field behind. | Someone new says, without help, which of two things is larger, which is more complex, and which age they are looking at. | Settled, C2 |
+| N10 | The mini-map holds types, one level more general than the main view. Fine detail belongs to the main view only. | Count what is on a slide. It can be taken in at a glance, and no single person, town or battle is on it. | Settled |
+| N4 | Pointing at a type opens a disc of its kinds around it. Pointing at bodies in space shows the Earth, a supergiant, a black hole and others. | Point at each type. Its kinds appear around it, and each can be chosen. | Settled, C39 |
+| N11 | Everything on the mini-map is true to its date, in the disc as well as on the slide. | Go to a date before the Earth formed. The Earth is not in the disc. Move on past its birth, and it is. | Settled |
+| N12 | Choosing something on the mini-map takes the main view there, in the universe or in the mind. | Choose a kind of star, and then a branch of mathematics. Each time the main view travels to it. | Settled |
 | N5 | Before the chosen thing exists, the view shows the smallest scale at which a change can be seen. | Choose the Earth and go back past its birth. The view opens out to the young Solar System, and closes in again when the Earth forms. | Settled |
 | N7 | The rest of the universe is still there as a setting, so that it feels vast. | Someone new says that they are in a universe and not in a list. | Exploring |
 | N8 | How close a person chose to be is kept in proportion as things change. | Stand twice as close as usual to something that grows. The view stays twice as close as usual. | Exploring |
@@ -114,6 +122,8 @@ The universe should feel like Universe Simulator, with time and a mini-map added
 | On the Earth | Everything the records and lenses bring |
 
 Some of these are not separate kinds of star. A supergiant, a neutron star and some black holes are stages in the life of a heavy star. So choosing a neutron star can lead to the right moment in that life, and moving back through time shows the star it used to be.
+
+The slides, the disc and where the mini-map sits beside the main view are a layout still being explored. The laws above say what it has to do.
 
 ## Records
 
@@ -158,7 +168,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | W5 | Every asset has a place given by its scale and its complexity, and lives in a region. | Two assets with a known order in scale or complexity always appear in that order when nothing is open. | Settled, C6 |
 | W6 | The same state gives the same picture, apart from what the reader has set moving. | Leave a moment and come back to it from either side. The two pictures match. | Exploring, C5 |
 | W7 | Everything is drawn by one renderer, on one clock, through one mapping. No asset gets special treatment. | No asset has a renderer or clock of its own. Any asset can be swapped for another of its kind with no change to the engine. | Exploring, C26 |
-| W8 | Everything that exists stays on the map, clear of the words, at every size of screen. | At 320, 390, 768 and 1360 pixels wide, no asset is lost off the edge or runs under text, whichever story is chosen. | Exploring, C4 |
+| W8 | Every type that exists stays on the map, clear of the words, at every size of screen. | At 320, 390, 768 and 1360 pixels wide, nothing is lost off the edge or runs under text, whichever story is chosen. | Exploring, C4 |
 
 ## Space and the field
 
@@ -218,8 +228,7 @@ The first story runs from the galaxy to the Solar System, the Earth, the Moon, l
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| O2 | The map keeps working as it does now. It is a full experience of its own and not only a menu. | Someone who never leaves the map can still follow every story. | Settled |
-| O3 | Choosing something on the map can take the person there. The journey moves smoothly through both time and scale until it arrives. | Choose anything that has a time and a place, press "Take me there", and film the journey. The date and the scale both change smoothly all the way. | Settled |
+| O3 | The journey to what was chosen on the map moves smoothly through both time and scale until it arrives. | Choose anything that has a time and a place, and film the journey. The date and the scale both change smoothly all the way. | Settled |
 | O6 | The Earth is the dense centre. Chemistry, life, climate and history all happen there, in far more detail than anywhere else. | Pick ten random dates in the Earth's life. Each has something worth going to see. | Settled, C11 |
 | O10 | The records say what happened, at every date. Simulation adds the movement in between. Each place adds only the kinds of detail it needs, and full detail runs only near the person. | Leave a place and come back, or arrive from the past or the future. It is always in the state its records give. | Exploring, C5 |
 | O11 | Things have their true sizes and distances in the open world, once the picture has opened out from the map. | Compare any two with their sources. | Exploring, C10 |
@@ -232,8 +241,8 @@ Universe Simulator shows what is possible in a browser. It is inspiration for th
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| M1 | The mind has a simulated world of its own, separate from the physical one. Mathematics, philosophy, art and everything else that minds make are found there. | A person can be in one world or the other, and always knows which. | Settled |
-| M2 | The senses are the boundary between the two worlds: eyes, ears, touch and the rest, and the mind that joins them. | Every way across goes through a sense or a mind. | Settled, C13 |
+| M1 | The mind has a simulated world of its own, separate from the physical one. Mathematics, philosophy, art and everything else that minds make are found there. | With both on the screen, a person always knows which is which. | Settled |
+| M2 | The senses are the boundary between the two worlds: eyes, ears, touch and the rest, and the mind that joins them. | Wherever something is shown passing from one world to the other, it goes through a sense or a mind. | Settled, C13, C40 |
 | M3 | Each sense leads to its own part of the world of the mind. | Cross through the ear and you arrive somewhere different than through the eye. | Exploring |
 | M4 | The world of the mind has laws of its own. Nearness means that ideas are related, and things follow from each other by reason and not by force. | Put two ideas side by side. The world can say why they are near. | Exploring |
 | M5 | It runs on the same engine and is made by the same hand, and still feels like another place. | Someone new can tell from a still which world it shows, and says that both belong to one work. | Exploring |
@@ -300,7 +309,7 @@ Each of these needs a decision or a working model before the rebuild.
 | No. | What pulls apart | Recommendation |
 | --- | --- | --- |
 | C1 | The look is drawn, like an engraving, and that look was approved in the planets scene. But assets must also be real three-dimensional things, and stunning. An earlier rule also forbade shaded spheres. | Drop the old rule. Keep the drawn line and light it in true 3D, then judge it on a cell, a brain and a city, not only on planets. |
-| C2 | The front page's pile of ages was agreed as settled, and it was to take the S-curve of the expanding universe. A first version of that curve, as a slider, was rejected. The living world may leave no room for a pile. | Let the shape of time be the shape of the space itself. Show it in a preview before deciding whether the pile stays. |
+| C2 | The mini-map keeps the pile of ages (N9). But the pile was also to take the S-curve of the expanding universe, and a first version of that curve, as a slider, was rejected. | Keep the pile, as the owner has asked. Try the curve as the line that the slides stand along, and drop it if it makes the slides harder to read. |
 | C4 | Everything is alive at once. But the page must be readable at a glance, on a phone first. | Only the subject has full detail and words. The rest keep to their simplest true movement. Test how many a phone can hold. |
 | C5 | Simulated physics depends on what happened before. But the reader can scroll to any moment, from either side. | The records decide the state and the main motion at every date. Simulation adds life on top, and never decides what happened. |
 | C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs to the mind. | Give mathematics its home in the world of the mind, where place comes from how ideas are related. On the map, let Mathematical Physics be where that world shows through at the foot of physics. |
@@ -311,7 +320,7 @@ Each of these needs a decision or a working model before the rebuild.
 | C11 | An Earth that is alive at every date and scale is a vast amount to make. But it must be finished to a very high standard, and run on a phone. | Let data give breadth: every place shows what is recorded there. Let hand-made detail give depth in a few chosen places, and add more over time. |
 | C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. The first model suggests how: a mind asks how far away a star is, and measuring gives the real distance. |
 | C14 | Two separate worlds suggest that mind and matter are different things. But the platform was to leave that open: matter lies inside mathematics, mathematics inside a mind, and the mind inside matter again. | Keep both. The boundary is how the worlds are travelled. Going far enough into either world leads round to the other, so the loop stays true. |
-| C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only when travelling. |
+| C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only in the main view. |
 | C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
 | C18 | Everything that exists is alive whether or not anyone is looking (W2). But in the mind, what is not held fades (M9). | Keep both, as the difference a person can feel between the worlds. The physical world carries on without them, and the mind needs them. |
 | C19 | Every record has a time and a place. But a theorem or a style of music has no place of its own. | Keep the idea in the world of the mind, and link it to what does have a place: who found it, where, when, and where it was used. The first records follow this: an idea is wherever somebody holds it, and travels when they do or when it is written down. |
@@ -324,25 +333,28 @@ Each of these needs a decision or a working model before the rebuild.
 | C26 | Everything is to be drawn by one renderer (W7). But the map stretches space, while the open world needs a real camera. The first flight used one renderer for each. | Aim for one, by keeping how a surface is drawn apart from how it is seen. Try it before the rebuild. |
 | C27 | One date holds for the whole world (T2). But a kind of star has no date of its own: such stars have formed at many times. | Show each type through one example, real where there is one. Show its age as well as the date, and say when an example is typical and not real. The second model uses real ones on the shared date: Betelgeuse, Proxima Centauri and the Crab pulsar. |
 | C28 | The universe runs up to today (U1). But the story of some things is not over. The Sun will become a red giant, and red dwarfs outlive the present universe many times over. | Let the history of a chosen thing run on past today where science can say what comes, and mark it clearly as a prediction. This is the working choice for now. The owner has not confirmed it. In the second model the future runs on the same clock, with "in 7.59 billion years" written in the date. |
-| C29 | The map is to keep working as it does today, with everything on it (O2). But the mini-map is to show only what is related to the choice (N4). | Let it do both. With nothing chosen it shows everything. When something is chosen, it closes in on that family, and one touch opens it out again. |
 | C30 | Scrolling was agreed as the way through time. But time is now a line to drag, and in a world with a camera scrolling usually zooms. A side page also has to scroll. An earlier time slider was rejected as ugly and separate. | In the universe, let scrolling zoom and let the line move time. Let a side page scroll by itself. Make the line part of the world, showing the history of the chosen thing and not a plain control. Scrolling to zoom is the working choice for now, and the current model works that way. The owner has not confirmed it. |
 | C31 | A side page is to open beside the universe. But a phone has no room beside anything. | On a phone, let the page rise from the bottom and leave the picture in the upper part. |
-| C32 | The mind lies beyond the whole universe (B6). But minds are also inside it, in single people on the Earth, and before a certain date there were none. | Let there be two ways through one eye: go out past everything, or follow one person's senses in. Whether the eye is closed before there were minds is question 46. |
+| C32 | The mind lies beside the whole universe (B6). But minds are also inside it, in single people on the Earth, and before a certain date there were none. | Let the mind be open at every date (B10), because a person can think about the Big Bang although nobody was there. Say when each idea was first held as part of the idea, and not by shutting the mind. |
 | C33 | Anyone can invent a tag. But if one person writes "human" and another "person", half of them will be missed. | Keep one list of tags, where some belong under others: a human is an animal, and an animal is alive. A recipe with an unknown tag is stopped with a suggestion. |
 | C34 | An asset can bring its own pages and code. But everything must look made by one hand (Q1), run on a phone (Q5) and be safe to open. | Give recipes a shared set of page parts, forms and simulations to choose from. Let an asset bring its own only when none of those fits, and review it first. |
 | C35 | Everything in the universe has a time and a place. But an electron is everywhere, and an algorithm is nowhere. | Let an electron be found by scale: go close enough to matter and it is there. Let an algorithm have pages, and a place only where it was invented or is at work. |
-| C36 | The shape comes from Wheeler's idea that observers take part in making the universe real. Physicists have mostly been sceptical of it. But the site is not to say which view of reality is true (M8). | Use the shape as a picture of how the two worlds join. If the idea itself is explained, let that be on a page, with who holds it and who does not. |
+| C36 | The shape comes from Wheeler's idea that observers take part in making the universe real. Physicists have mostly been sceptical of it. But the site is not to say which view of reality is true (M8). | Use the shape, if it stays, as a picture of how the two worlds join. If the idea itself is explained, let that be on a page, with who holds it and who does not. |
+| C37 | One state holds for everything (U1). But the universe and the mind can each be anywhere, at any scale or time (B10). | Give each world its own scale, place and time, and let them share the concept in view and the lens. Moving in one never moves the other, unless a person chooses a concept. |
+| C38 | The universe, the mind, the mini-map and a side page can all be wanted at once. But a phone has room for one or two of them. | On a desk, let the person set how much room each world has. On a phone, let one world fill the screen with the other as a strip that can be pulled up, and open the mini-map and pages over them. |
+| C39 | The disc opens on pointing (N4). But a phone has no pointer. | Let the first tap open the disc and the second choose a kind. Let the keyboard do the same. |
+| C40 | The senses are the boundary (M2). But moving between the worlds has no restriction (B10). | Let the person move freely, and keep the senses for showing how a thing itself gets from one world to the other, such as light becoming a colour. |
 
 ## Open questions
 
-The missing numbers were answered. Plates and lessons open as side pages (B1, B2). Records say what happened, and simulation only adds movement (O10). Whatever existed or happened belongs to the physical world. Visitors do not change what happened (K6). The shape is seen by going out past the whole universe, and it does not stand for time (B7). A thing can be chosen on the mini-map or in the picture.
+The missing numbers were answered. Plates and lessons open as side pages (B1, B2). Records say what happened, and simulation only adds movement (O10). Whatever existed or happened belongs to the physical world. Visitors do not change what happened (K6). A thing can be chosen on the mini-map or in the picture.
 
 2. **Which stories come first?** Five are proposed above. The first release may need only two or three.
 3. **What happens to the date when the reader switches to a story that has not begun yet?** If all stories share one beginning, the reader could simply stay where they are until the stories part.
 4. **What does the reader see first?** It could be today with everything alive, or the beginning of time.
 5. **What colour is each region?** History is violet. The others are still being tried.
 6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
-7. **How does zooming out past everything work here?** It should reach the question of what it all stands on. The shape in B7 is the first half of the answer: go out far enough and the universe is seen in one end of it, with the mind at the other.
+7. **How is the question of what everything stands on reached?** It was to be found by zooming out past everything. The mind is no longer reached that way (B7), so this needs its own answer.
 8. **Is sound in the first release?**
 9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk. The first flight uses drag to look, hold to walk, tap to act, pinch for scale and a line at the foot for time. Nobody has tried it by hand on a phone yet. Free flight is ruled out by N2, so what is needed is turning, zooming, moving through time and choosing something else.
 10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell. The first flight is accurate to under a millimetre on the ground. Anything smaller than a grain of sand is untested.
@@ -369,9 +381,10 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 ### From the first crossing
 
 31. **Should the open world have no colour until somebody looks at it?** It is striking in the model of the crossing. It would also change much of what is already drawn.
-32. **What does the mind still hold when a person comes back?** Forgetting is true to M9, and could be frustrating.
 33. **Which sense is crossed next?** A plucked string through the ear would test whether each sense leads somewhere different (M3).
-46. **Is the eye shut at dates before anybody was there to see?** Choosing the moment when it opens is a claim about when minds began, and that is not known.
+46. **How do the universe and the mind share the screen?** They could be side by side, one above the other, or one large with the other small. It has to work for a phone too (C38).
+47. **Does the cone with the eye stay?** It could be the shape of the border between the two worlds, a sign for it, or go altogether.
+48. **What does the re-imagined website look like?** What a person sees first, and how plates and lessons are found, both need drawing before anything is built.
 
 ### About the records
 
@@ -410,6 +423,10 @@ These were assumed in earlier versions of this page, and the owner corrected the
 | A person flies and wanders freely through all of space | The view is always centred on something chosen (N2) |
 | Everything in the universe can be visited | A short list, each with something to read (N1) |
 | The border to the mind appears only on the Earth, at certain times and on certain things (B3) | It lies between the whole physical universe and the mind (B6) |
+| The mind is reached by going out past the whole universe and through an eye, and only one world is open at a time | Both can be open together, and each is explored freely (B8, B10) |
+| Time waits while a person is in the mind (B9) | Neither world limits the time of the other (B10) |
+| The mini-map is the living front page made small, with everything on it | It is a pile of slides that holds types, with scale and complexity clearly shown (N9, N10) |
+| The map is a full experience of its own, where fine detail can be found too | It is for finding things and going to them, and the main view has the detail (N10, N12) |
 
 ## Folded in
 
@@ -423,6 +440,7 @@ These numbers are retired, because another law now covers what they said.
 | U4 | K2, S4, V4 |
 | B4 | M7 |
 | N1 | N6 |
+| N10 | O2 |
 | N2 | O5, O8, O14 |
 | K5 | S9 |
 | W2 | A6, T3 |
@@ -431,7 +449,7 @@ These numbers are retired, because another law now covers what they said.
 | O3 | O1, O4 |
 | O10 | O7 |
 
-Three conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15.
+Four conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15. Later the mini-map was given types with a disc of kinds (N4, N10), which answers C29.
 
 ## Keeping it in step
 
@@ -447,4 +465,5 @@ Three conflicts were settled. Time follows what is in view (T6), which answers C
 | 26 December 2026 | Added what the working models taught. The first flight is behind C10, C21 and C26, and the second behind T9, T10, N8 and the notes on C20, C27 and C28. The reasons are in `open-world.md`, which has not reached the main branch yet. The owner has not reacted to the second one yet |
 | 26 December 2026 | Put the whole system at the head: scale, time, complexity and lens, with everything as an asset with coordinates (U1 to U4). Added the two boundaries (B1 to B5) and C30 to C32. Folded 27 laws into others and settled three conflicts |
 | 26 December 2026 | Named the two halves, the universe and the pages (P1 to P4). Added tags and the recipe (U5, U6) and C33 to C35. The details of a recipe are being worked out separately |
-| 26 December 2026 | Corrected the two boundaries. The side separates the world from the website (B1). The border to the mind lies between the whole physical universe and the mind (B6), in one shape (B7), which the owner then chose from two drawings (B8, B9). B3 is dropped. Rewrote B4 and C32, and added C36 and question 46 |
+| 26 December 2026 | Corrected the two boundaries. The side separates the world from the website (B1). The border to the mind lies between the whole physical universe and the mind (B6), in one shape (B7), which the owner then chose from two drawings. B3 is dropped |
+| 27 December 2026 | Corrected the mini-map and the mind after a reaction to the models. The mini-map is a pile of slides holding types, each with a disc of kinds that is true to the date (N4, N9 to N12). The universe and the mind can be open together with no limits on either, joined by the concept in view (B8, B10, B11). The shape in B7 went back to being explored. B9 is dropped, O2 is folded in and C29 is settled. Added P5, C37 to C40 and questions 47 and 48 |
