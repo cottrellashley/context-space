@@ -165,12 +165,28 @@ export function closed(ring: Flat): Flat {
   }
   return out;
 }
-/** An outline, and the same so many degrees further out on every side, so that two that lie next to each other overlap. */
-export function widened(ring: Flat, by: number): [own: Flat, wider: Flat] {
+/** Something between 0 and 1 that is always the same for the same spot. */
+const chance = ([x, y, z]: Vec): number => {
+  const s = Math.sin(x * 127.1 + y * 311.7 + z * 74.7) * 43758.5453;
+  return s - Math.floor(s);
+};
+/**
+ * An outline, and the same so many degrees further out on every side, so that two that lie next to each other overlap. A
+ * side is cut into steps no longer than `step`, and the wider outline goes in and out with them: where a neighbour is gone
+ * the land ends there, and a shore is never straight.
+ */
+export function widened(ring: Flat, by: number, step = Infinity): [own: Flat, wider: Flat] {
   const at: Vec[] = [];
-  for (let i = 0; i < ring.length; i += 2) {
-    const p = onBall(ring[i]!, ring[i + 1]!);
+  const put = (p: Vec): void => {
     if (!at.length || dot(p, at[at.length - 1]!) < 1 - 1e-12) at.push(p);
+  };
+  for (let i = 0; i < ring.length; i += 2) {
+    const [k, next] = [i, (i + 2) % ring.length];
+    const [p, q] = [onBall(ring[k]!, ring[k + 1]!), onBall(ring[next]!, ring[next + 1]!)];
+    // the line where a map is cut stays as it is
+    const cut = Math.abs(ring[k]!) > 179.9 && Math.abs(ring[k]! - ring[next]!) < 0.01;
+    const parts = cut ? 1 : Math.max(1, Math.ceil(Math.acos(Math.min(1, dot(p, q))) / D / step));
+    for (let j = 0; j < parts; j++) put(j ? unit(add(times(p, 1 - j / parts), q, j / parts)) : p);
   }
   if (dot(at[0]!, at[at.length - 1]!) > 1 - 1e-12) at.pop();
   // outside is to the right of whoever goes round it anticlockwise
@@ -179,7 +195,8 @@ export function widened(ring: Flat, by: number): [own: Flat, wider: Flat] {
   const out = at.map((p, i) => {
     const before = right(at[(i || at.length) - 1]!, p, p);
     const n = unit(add(before, right(p, at[(i + 1) % at.length]!, p)));
-    return unit(add(p, n, side / Math.max(0.5, dot(n, before))));
+    const much = step === Infinity ? 1 : 0.4 + 1.2 * chance(p);
+    return unit(add(p, n, (much * side) / Math.max(0.5, dot(n, before))));
   });
   const flat = (all: readonly Vec[]): Flat =>
     all.flatMap(([x, y, z]) => [Math.atan2(-z, x) / D, Math.asin(y) / D]);
