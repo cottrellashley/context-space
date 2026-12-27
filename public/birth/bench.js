@@ -29,10 +29,10 @@ function paint(dt) {
 B.step = async (n = 60, dt = 1 / 60) => { B.run = false; const a = performance.now(); for (let i = 0; i < n; i++) { paint(dt); if (i % 3 === 2) await B.look.dev.queue.onSubmittedWorkDone(); } await B.look.dev.queue.onSubmittedWorkDone(); if (B.look.ready()) canvas.classList.add('on'); words(); return (performance.now() - a) / n; };
 
 const SAY = [
-  [0.0, 'The cloud has fallen in. Most of it is in the Sun, and the rest turns round it as a disc of gas and dust.'],
+  [0.0, 'The cloud has fallen in. Most of it is in the Sun, and the rest turns round it as a disc of gas and dust.', 'The date is disputed. Some put all of this a million years later.'],
   [0.8, 'Out where it is cold, pebbles gather into a core twenty times as heavy as the Earth. It is the start of Jupiter.'],
   [1.6, 'Jupiter pulls in gas faster and faster, and begins to clear a lane in the disc.'],
-  [2.1, 'Jupiter has cleared its lane. Dust piles up at the edges, and new worlds begin there.'],
+  [2.1, 'Jupiter has cleared its lane. Dust piles up at the edges, and new worlds begin there.', 'When it did so is disputed. It may have been one or two million years later.'],
   [2.9, 'The gas near the Sun is running out. A hollow opens in the middle and grows.'],
   [3.9, 'The gas has gone. Young planets, dust and rubble are left, and the Sun shines through.'],
 ];
@@ -40,7 +40,7 @@ const plain = (x) => x.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 let said = '';
 function words() {
   if (bare) return; const m = B.years / 1e6, date = plain((FIRST_SOLIDS.best - B.years) / 1e6) + ' million years ago';
-  if (date !== said) { said = date; $('date').textContent = date; let s = SAY[0][1]; for (const [a, b] of SAY) if (m >= a) s = b; $('what').textContent = s; }
+  if (date !== said) { said = date; $('date').textContent = date; const s = SAY.findLast(([a]) => m >= a); $('what').textContent = s[1]; $('or').textContent = s[2] ?? ''; }
   $('dot').style.left = (B.years - SPAN[0]) / (SPAN[1] - SPAN[0]) * 100 + '%'; const w = 2 * B.dist * Math.tan(B.fov * Math.PI / 360);
   $('scale').textContent = `${w < 1 ? w.toFixed(2) : w < 10 ? w.toFixed(1) : Math.round(w)} times as far across as the Earth is from the Sun`;
   const v = B.look.vp; if (!v) return; for (const b of names) {
