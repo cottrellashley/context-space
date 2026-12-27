@@ -11,16 +11,16 @@ const AIR = `
   vec3 hazy(vec3 c, float d) { return mix(c, paper, (1. - exp(-d / air)) * .93); }`;
 
 /** So many pieces of line the known waters of one setting can have. */
-export const BANKS = 96;
+export const BANKS = 128;
 
 export const LAND = [
   `${HEAD}${LENS}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec2 b; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec2 here, edge; out vec4 share; out float far;
   void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; edge = b; here = vec2(p.x, -p.z); far = length(q + off); gl_Position = seen(v); }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, P; in vec4 share; in vec2 here, edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec3 waters; uniform int many; uniform float cell; uniform float spread;
+  in vec3 N, P; in vec4 share; in vec2 here, edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread;
   // the net knows how far a bank is only as well as its cells are wide, so close to one it is measured on the line itself
-  float bank(vec2 w, float near) { if (near > cell * 2.) return near; float d = 1e9; for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - (float(i) < waters.z ? waters.x : waters.y)); } return d; }
+  float bank(vec2 w, float near) { if (near > cell * 2.) return near; float d = 1e9; for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - wides[i / 4][i % 4]); } return d; }
   float worley(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float e = dot(q, q); if (e < d) { d = e; to = q; } } return sqrt(d); }
   void main() {
     vec3 n = normalize(N); vec2 w = P.xz, real = w; float px = max(length(fwidth(w)), 1e-6), bump = 0., line = 0.; vec4 e4 = clamp(max(fwidth(share), vec4(edge.y * .5)), .004, .5), cover = smoothstep(.5 - e4, .5 + e4, share);

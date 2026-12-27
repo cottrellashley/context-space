@@ -52,6 +52,14 @@ interface Trip {
 }
 
 /**
+ * Below what anybody has measured there is little to tell one size from the next, so the eye goes through it in about a
+ * third of the time. These two turn the power of a height into how far that is to go, and back.
+ */
+const [UNSEEN, HURRY] = [Math.log(3e-19), 0.35];
+export const tight = (h: number): number => (h < UNSEEN ? UNSEEN + (h - UNSEEN) * HURRY : h);
+export const wide = (h: number): number => (h < UNSEEN ? UNSEEN + (h - UNSEEN) / HURRY : h);
+
+/**
  * The reader's eye. It looks at one place, from some way off, and that is all there is to it: the same three numbers
  * and the same hands for a galaxy, a black hole and the Earth. A trip only changes the numbers for them.
  */
@@ -229,8 +237,9 @@ export class Eye {
     const T = this.trip;
     if (!T) {
       const k = 1 - Math.exp(-dt * 9);
-      const more = Math.log(this.want / this.high) * k;
-      this.high *= Math.exp(clamp(more, -5.5 * dt, 5.5 * dt));
+      const now = tight(Math.log(this.high));
+      const more = (tight(Math.log(this.want)) - now) * k;
+      this.high = Math.exp(wide(now + clamp(more, -5.5 * dt, 5.5 * dt)));
       if (Math.hypot(...this.spin) > 1e-5) this.turn(this.spin[0] * dt, this.spin[1] * dt);
       const slow = Math.exp(-dt * 2.6);
       this.spin = [this.spin[0] * slow, this.spin[1] * slow];
@@ -241,8 +250,8 @@ export class Eye {
     const [h0, top, h1] = T.high;
     const h =
       u < T.turnAt
-        ? h0 + (top - h0) * softer(u / T.turnAt)
-        : top + (h1 - top) * softer((u - T.turnAt) / (1 - T.turnAt));
+        ? wide(tight(h0) + (tight(top) - tight(h0)) * softer(u / T.turnAt))
+        : wide(tight(top) + (tight(h1) - tight(top)) * softer((u - T.turnAt) / (1 - T.turnAt)));
     this.high = this.want = Math.exp(h);
     this.base = slerp(T.view[0], T.view[1], softer(T.soon ? Math.min(1, u * 3.4) : u));
     if (T.from !== T.to) {
