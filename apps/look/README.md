@@ -11,6 +11,6 @@ A bench for one landscape and one building, drawn in the way the whole world wil
 
 What things look like is not here. It is in `content`: the ground, the sea, the air, the clouds, the stars, the wind, the grass and the shrubs are forms, and the temple is an asset.
 
-The packed ground, sky and plants lie in `public/look`. The scripts that made them are in `tools/earth` and `tools/sky`, and each names its sources at the top. The page in `public/look` is made with `npm run look:page`.
+The packed ground, sky and plants lie in `public/look`, with [a list of their sources](../../public/look/SOURCES.md). The scripts that made them are in `tools/earth` and `tools/sky`, and each names its sources at the top. The page in `public/look` is made with `npm run look:page`.
 
 This bench has a renderer of its own, because the engine was not ready when the look was found. When the engine can take the last pass, this folder goes.
