@@ -9,6 +9,7 @@ import tokens from '@hkp/look/tokens.json';
 import { ideas, MindLand } from '@hkp/mind';
 import { MiniMap, type World } from '@hkp/minimap';
 import { SidePage } from '@hkp/pages';
+import { subjectOf as subjectWith, under } from '@hkp/portals';
 import type { Inside, Now } from '../../universe/src/inside.ts';
 import { kindsAt, leans, mathematics, minds, nearestTo, thereAt } from '../../universe/src/kinds.ts';
 import { places } from '../../universe/src/places.ts';
@@ -76,7 +77,7 @@ const FIELDS: Readonly<Record<string, string>> = { arts: 'art', society: 'politi
 /** The subject of study that an idea lies beside, for its place on the small map. */
 const besideOf = (id: string): string => ideas.find((i) => i.id === id)?.beside ?? id;
 
-function think(id: string): void {
+function think(id: string, came?: { place: string; at: readonly [number, number] }): void {
   side.turn(undefined);
   last = 'mind';
   const asset = records.get(id);
@@ -85,10 +86,29 @@ function think(id: string): void {
   $('#mind').hidden = false;
   lay();
   if (hill) {
-    const from = shut && now?.object === 'earth' && now.across < 2e7 ? inside!.universe.state.at : undefined;
-    land.open(hill, NOW - (now?.ago ?? 0), from && { place: placeName(), at: [from[0], from[1]] });
+    const here = shut && now?.object === 'earth' && now.across < 2e7 ? inside!.universe.state.at : undefined;
+    const from = came ?? (here && { place: placeName(), at: [here[0], here[1]] as const });
+    land.open(hill, NOW - (now?.ago ?? 0), from);
   } else land.home();
   thought = id;
+  colour(hill);
+}
+/** What the Earth was coloured for before an idea did it. */
+let plainly: string | undefined;
+/** The Earth shows where an idea holds, for as long as the idea is open beside it. */
+function colour(idea: string | undefined): void {
+  const u = inside?.universe;
+  if (!u || now?.object !== 'earth' || now.ago > 1e4) return;
+  const lens = (under(idea ?? '') ?? subjectWith(idea))?.id;
+  if (lens === undefined) return;
+  plainly ??= u.state.lens;
+  const picked = under(idea ?? '') ? idea! : null;
+  if (u.state.lens !== lens || (u.state.picked ?? null) !== picked) u.go({ lens, picked });
+}
+function uncolour(): void {
+  const u = inside?.universe;
+  if (plainly !== undefined && u) u.go({ lens: plainly, picked: null });
+  plainly = undefined;
 }
 const placeName = (): string => (now ? nestOf(now).at(-1)!.name.replace('near ', '') : '');
 /** The mind opens at the idea nearest to what is in view, or on the whole land where no hill stands for it. */
@@ -110,6 +130,7 @@ function closeMind(): void {
   $('#mind').hidden = true;
   last = 'matter';
   lay();
+  uncolour();
 }
 
 // -------------------------------------------------------------------------------------------------------------- the mind
@@ -118,8 +139,9 @@ const land = new MindLand({
   onPick: (idea) => {
     thought = idea;
     touch('mind');
+    colour(idea);
   },
-  onGoTo: ({ at, date }) => {
+  onGoTo: ({ idea, at, date }) => {
     touch('matter');
     inside?.universe.go({
       object: 'earth',
@@ -127,7 +149,7 @@ const land = new MindLand({
       across: 3e6,
       year: date,
       running: false,
-      picked: null,
+      picked: under(idea) ? idea : null,
     });
   },
   onTouch: () => touch('mind'),
@@ -155,7 +177,8 @@ const page = new EventPage($('#page'), {
   goBack: (at, year) => {
     touch('matter');
     inside?.universe.go({
-      ...{ object: 'earth', at: [at[0], at[1]], across: 3e6, year, running: false, picked: null },
+      ...{ object: 'earth', at: [at[0], at[1]], across: 3e6, year, running: false },
+      picked: thought !== undefined && under(thought) ? thought : null,
     });
   },
   think,
@@ -302,9 +325,16 @@ function nestOf(n: Now): { name: string; go: () => void }[] {
   return out;
 }
 let nested = '';
+/** The idea or the subject that the Earth is coloured for. */
+function ideaIn(): string | undefined {
+  const { picked, lens } = inside!.universe.state;
+  return under(picked ?? '') ? picked : now?.object === 'earth' ? subjectWith(lens)?.id : undefined;
+}
 /** What the page is about: the thing that the reader is with, or the object, where that thing is not there at this date. */
 function aboutOf(n: Now): string {
   const life = lifeOf(atlas.asset(n.with), n.with);
+  // an idea lies in the land beside it, and here it is told of what it does to the Earth
+  if (under(n.with)) return n.object;
   // nobody has a story of their own long before they were born
   return life && (n.ago > life.from + 1 || n.ago < life.to - 1) ? n.object : n.with;
 }
@@ -397,6 +427,7 @@ function beat(t: number): void {
     inside = w.inside;
     inside.surface(isDark());
     inside.ontouch = () => touch('matter');
+    inside.onidea = think;
     stage.dataset.ready = 'true';
   }
   const n = inside.now();
@@ -428,7 +459,12 @@ function beat(t: number): void {
   map.show({
     at: site.view
       ? both
-      : [inside.universe.state.picked ?? '', inside.universe.state.track ?? '', n.object, ...both],
+      : [
+          under(inside.universe.state.picked ?? '') ? '' : (inside.universe.state.picked ?? ''),
+          inside.universe.state.track ?? '',
+          n.object,
+          ...both,
+        ],
     ...{ across: n.across, ago: Math.max(0, n.ago), say: n.say, dark, dt },
     on: site.view ? undefined : n.type,
     world: inThought
@@ -472,6 +508,7 @@ function beat(t: number): void {
         seen: inside.seen(),
         going: n.going,
         type: n.type,
+        idea: ideaIn(),
       },
     });
   }

@@ -41,6 +41,8 @@ export interface Event {
   readonly going: boolean;
   /** The type of what fills the page, where that is smaller than anything with a record. */
   readonly type: string | undefined;
+  /** The idea or the subject that the Earth is coloured for. */
+  readonly idea: string | undefined;
 }
 
 /** A length as one would say it. */
@@ -132,7 +134,7 @@ export class EventPage {
     const near = e.object === 'earth' ? `${e.ago < 700} ${e.across < 4e7}` : '';
     if (e.id !== this.#on) this.#event.parentElement!.scrollTop = 0;
     this.#on = e.id;
-    const key = `${e.id} ${e.object} ${near}`;
+    const key = `${e.id} ${e.object} ${near} ${e.idea ?? ''}`;
     if (this.#story?.key !== key) this.#story = { key, story: storyOf(e.id, e.object, e.ago, e.across) };
     // inside a leaf it is the size that changes what one sees, and not the date
     const small = e.type === 'cells' || e.type === 'particles';
@@ -164,9 +166,10 @@ export class EventPage {
     const { goTo, think, read, lesson } = this.#asks;
     const plain = this.#asks.plain(e.id);
     const rule = rules.find((r) => r.seen === e.id) ?? rules.find((r) => r.about?.includes(e.id));
-    const subject = DEEP[e.type ?? ''] ?? this.#asks.subjectOf(e.id);
+    const hill = ideas.find((i) => i.id === e.idea);
+    const subject = hill ? undefined : (DEEP[e.type ?? ''] ?? this.#asks.subjectOf(e.id));
     const its = subject === undefined ? undefined : subjects.get(subject);
-    const ideas = records.all.filter((x) => x.tags?.includes('idea') && tied(x.id, e.id));
+    const about = records.all.filter((x) => x.tags?.includes('idea') && tied(x.id, e.id));
     const further = [
       ...(this.#asks.written(e.id)
         ? [two(`Read about ${of(plain?.name ?? e.name)}`, 'a page written for it', () => read(e.id))]
@@ -179,7 +182,8 @@ export class EventPage {
         seen.map((s) => two(s.asset.name, kindOf(s), () => goTo(s.id))),
       ),
       ...rows('In the mind', [
-        ...ideas.map((x) => two(x.name, 'an idea about this', () => think(x.id))),
+        ...(hill ? [two(hill.name, 'in the land of ideas', () => think(hill.id))] : []),
+        ...about.map((x) => two(x.name, 'an idea about this', () => think(x.id))),
         ...(rule ? [two(rule.name, 'the rule that it follows', () => think(rule.id))] : []),
         ...(its ? [two(its.name, 'who studies this', () => think(its.id))] : []),
       ]),

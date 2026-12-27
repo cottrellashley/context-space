@@ -51,6 +51,8 @@ export interface Inside {
   cover(right: number): void;
   /** Told when the reader puts a hand on it. */
   ontouch: (() => void) | undefined;
+  /** Told when the reader touches a way into the mind, with the place that they come from. */
+  onidea: ((idea: string, from?: { place: string; at: readonly [number, number] }) => void) | undefined;
 }
 /** Whether it is a frame in a page. */
 export const isInside = new URLSearchParams(location.search).has('inside');

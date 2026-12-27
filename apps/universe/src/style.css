@@ -131,6 +131,12 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 /* a short phone with both worlds: the small map is on the right, beside the words and out of the way of the lenses */
 .low #here p { margin-right: 84px; }
 .low:has(#lens [aria-expanded="true"]) #mini { visibility: hidden; }
+/* what the colours of the land stand for, and each leads to its idea */
+#key { display: grid; justify-items: start; margin: 8px 0 6px; pointer-events: auto; }
+#key button { font-size: 17px; line-height: 1.25; padding: 3px 3px 3px 0; text-shadow: inherit; text-align: left; }
+#key [aria-pressed="true"] { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
+#key i { display: inline-block; width: 24px; height: 12px; margin-right: 10px; border: 1px solid var(--ink); }
+@container universe (max-width: 420px) { #key { display: none; } }
 #here [hidden] { display: none; }
 
 /* in a frame the bar, the small map, the line of time and the page belong to whoever holds it */
@@ -140,4 +146,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 [data-inside] #date { top: 48px; }
 @container universe (max-width: 720px) {
   [data-inside] :is(#lens, #here .touch) { display: none; }
+  [data-inside] #key { position: relative; margin-left: 16px; }
 }
+[data-inside] #key:not([hidden]) ~ .touch { display: none; }

@@ -7,7 +7,7 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { ringOf } from '../lines.ts';
-import { CODES, SOVIET, STATES, SURE, TODAY } from './law.ts';
+import { CODES, SOVIET, STATES, SURE, TODAY, TURNED } from './law.ts';
 
 const HISTORY = 'packages/assets/src/history/data/';
 const OUT = 'packages/portals/src/data/';
@@ -153,14 +153,17 @@ const lasts = (p: Polity): readonly [from: number, to: number] => [p.from, p.to 
 
 // ---------------------------------------------------------------------------------------------------------- how it was ruled
 const COLONIES =
-  /colon|^british-(africa|raj|gold|cape|east)|^french-(india|africa|indo)|^dutch-(gold|cape|ceylon|east-in)|^portuguese-(empire|africa|ceylon)|^spanish-empire|^danish-(india|gold)|^belgian-congo|^new-france|netherlands-antilles/;
+  /^(british|english|first-french|portuguese|dutch|french|german|italian|danish)-.*(colon|empire|africa|india|indies|ceylon|gold-coast|cape|algeria|indochina|mandate|company|raj)|^(portuguese|spanish)-empire|^british-raj|^dutch-(east|cape)|^belgian-congo|^new-france|^french-louisiana|^netherlands-antilles|^territory-of-papua/;
+/** Their names begin like those of colonies, and they were none. */
+const HOME = new Set(['german-empire', 'first-french-empire', 'second-french-empire']);
+const colony = (id: string): boolean => COLONIES.test(id) && !HOME.has(id);
 const REPUBLICS =
   /republic|commonwealth|greek-city|vajji|commune|swiss-confederation|(achaean|aetolian|boeotian|athenian)-(league|coalition)|athenian/;
 const CROWNS =
   /kingdom|empire|sultanate|caliphate|emirate|duchy|county|dynasty|khanate|shogunate|principality|crown-of|march|tsardom|electorate|beylik|despotate|monarchy|-song$|joseon|goryeo|^kediri|norman-england|nara-japan|heian-japan|unified-silla/;
 const politics = new Years();
 for (const p of polities) {
-  const kind = COLONIES.test(p.id)
+  const kind = colony(p.id)
     ? 'colonial-rule'
     : REPUBLICS.test(p.id)
       ? 'republic'
@@ -260,7 +263,10 @@ for (let year = FIRST; year < END; year++) {
     const large = all.sort((a, b) => peopleOf(b, year) - peopleOf(a, year));
     const free = large.filter((c) => (ruleOf(c, year)?.kind ?? 'colonial-rule') !== 'colonial-rule');
     const [first] = free;
-    if (first) {
+    if (colony(polity)) {
+      // some countries in it may have governed themselves by then, but the map does not draw them apart
+      politics.put(polity, year, 'colonial-rule');
+    } else if (first) {
       const r = ruleOf(first, year)!;
       if (r.kind) politics.put(polity, year, r.kind);
       else politics.clear(polity, year);
@@ -278,7 +284,7 @@ for (let year = FIRST; year < END; year++) {
     const soviet = SOVIET.some(([c, from, to]) => c === first && from <= year && year < to);
     const now = lawToday.get(first);
     if (soviet) law.put(polity, year, 'socialist');
-    else if (now) {
+    else if (now && year >= (TURNED[first] ?? FIRST)) {
       const since = CODES[first];
       // before its first code nobody has written down here what a country went by
       if (since === undefined || year >= since)

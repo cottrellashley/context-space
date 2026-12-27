@@ -18,6 +18,7 @@
     "@hkp/mind": "*",
     "@hkp/minimap": "*",
     "@hkp/pages": "*",
+    "@hkp/portals": "*",
     "@hkp/records": "*"
   }
 }

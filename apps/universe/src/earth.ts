@@ -151,6 +151,8 @@ export class Earth {
   readonly #closer: Closer;
   #clock = 0;
   chosen = -1;
+  #tints: WebGLTexture | undefined;
+  #tinted: Uint8Array | undefined;
   onwho: ((id: number) => void) | undefined;
 
   constructor(chip: Chip) {
@@ -325,6 +327,8 @@ export class Earth {
     soft: number;
     /** Whether the lens shows what people have made of the land: their fields and their borders. */
     states: boolean;
+    /** The colours of the states, by their numbers, if they are not simply to be told apart: two rows of them. */
+    tints?: Uint8Array | undefined;
     fade: number;
     /** How many seconds have gone by since the last picture. */
     dt: number;
@@ -345,6 +349,10 @@ export class Earth {
     if (soil < 0.01) return;
     this.#turn(ago);
     const seas = this.#seas.at(ago);
+    if (o.tints && o.tints !== this.#tinted) {
+      this.#tinted = o.tints;
+      this.#tints = chip.texture(polities.length, 2, o.tints, this.#tints);
+    }
     const same = {
       seas: 0,
       frame,
@@ -355,6 +363,8 @@ export class Earth {
       ...ground,
       green: plants(ago),
       chosen: this.chosen,
+      tinted: o.tints ? 1 : 0,
+      tints: this.#tints ?? this.#turns,
       relief: smooth(150, 900, size),
       high: this.#high ?? this.#turns,
       // today's mountains had begun to rise by then, and before that nobody can say how high the land was
@@ -430,7 +440,7 @@ export class Earth {
       }
       if (fine) lay(now.over, 2, 0, 1 - ground.frostly!, masked);
     });
-    const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
+    const people = !o.states || o.tints ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
     if (people > 0 && this.#ways) {
       const year = toYear(ago);
       let i = WAYS_AT.findIndex((y) => y > year);

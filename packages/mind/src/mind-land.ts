@@ -61,6 +61,8 @@ export class MindLand {
   #height = 0;
   #hills: Hill[] = [];
   #posted = '';
+  /** Where the words under the circle stand on the page. */
+  #said: [number, number, number, number] | undefined;
   #came: Hold | undefined;
 
   constructor(options: MindOptions) {
@@ -228,9 +230,9 @@ export class MindLand {
     this.#ground.draw(this.#eye, hills, paint, this.#dark);
     const step = this.#was ? Math.min(0.1, (now - this.#was) / 1000) : 1;
     this.#was = now;
-    this.#write(heights, step);
     this.#paths(heights);
     this.#circle(heights);
+    this.#write(heights, step);
     this.#posts();
     this.#tell();
   }
@@ -245,7 +247,9 @@ export class MindLand {
   }
 
   #write(heights: ReadonlyMap<string, number>, step: number): void {
-    const taken: [number, number, number, number][] = [];
+    // the corner at the top right belongs to whoever closes this world, and the words of the circle to the circle
+    const taken: [number, number, number, number][] = [[this.#width - 160, 0, this.#width, 48]];
+    if (this.#said) taken.push(this.#said);
     const picked = this.#picked ? this.spots.get(this.#picked) : undefined;
     const rank = (n: Name) => {
       const { idea, r, depth } = n.spot;
@@ -308,7 +312,7 @@ export class MindLand {
     const spot = this.#picked ? this.spots.get(this.#picked) : undefined;
     const came = spot && this.#came;
     const places = spot?.depth ? heldAt(spot.idea, this.#year).filter((h) => h.place !== came?.place) : [];
-    const most = this.#width < 560 ? 5 : 9;
+    const most = this.#width < 700 ? 5 : 9;
     const held = came ? [came, ...places.slice(0, most - 1)] : places.slice(0, most);
     const key = spot ? `${spot.idea.id}|${held.map((h) => h.place + h.from).join()}` : '';
     if (key !== this.#posted) {
@@ -332,7 +336,7 @@ export class MindLand {
     this.#doors.style.opacity = String(near);
     this.#doors.style.visibility = near ? 'visible' : 'hidden';
     [...this.#doors.children].forEach((b, i, all) => {
-      const a = Math.PI * (all.length === 1 ? 0.5 : -0.14 + (1.28 * i) / (all.length - 1));
+      const a = Math.PI * (all.length === 1 ? 0.5 : 0.02 + (0.96 * i) / (all.length - 1));
       const far = spot!.r * (i % 2 ? 0.86 : 0.62);
       const [x, y] = this.#on(spot!.x + Math.cos(a) * far, spot!.y + Math.sin(a) * far);
       const el = b as HTMLElement;
@@ -348,6 +352,7 @@ export class MindLand {
   #circle(heights: ReadonlyMap<string, number>): void {
     const rules = [...this.spots.values()].filter((s) => s.idea.rule && (heights.get(s.idea.id) ?? 0) > 0.05);
     this.#ring.style.visibility = rules.length ? 'visible' : 'hidden';
+    this.#said = undefined;
     if (!rules.length) return;
     const x = rules.reduce((n, s) => n + s.x, 0) / rules.length;
     const y = rules.reduce((n, s) => n + s.y, 0) / rules.length;
@@ -366,9 +371,13 @@ export class MindLand {
         'beforeend',
         `<path class="mind-circle" d="M${left![0].toFixed(1)} ${left![1].toFixed(1)}C${(left![0] * 0.6).toFixed(1)} ${left![1].toFixed(1)} ${(left![0] * 0.3).toFixed(1)} ${down.toFixed(1)} 0 ${down.toFixed(1)}"/>`,
       );
-    const [px, py] = this.#on(x, y + r);
+    const [px, top] = this.#on(x, y - r);
+    const py = top - 30;
     this.#ring.style.transform = `translate(${px.toFixed(1)}px, ${(py + 5).toFixed(1)}px) translateX(-50%)`;
-    this.#ring.style.opacity = String(clamp((r / this.#eye.across - 0.08) * 20, 0, 1));
+    const seen = clamp((r / this.#eye.across - 0.08) * 20, 0, 1);
+    this.#ring.style.opacity = String(seen);
+    const half = this.#ring.offsetWidth / 2;
+    if (seen) this.#said = [px - half - 4, py + 2, px + half + 4, py + 26];
   }
 
   #told = '';

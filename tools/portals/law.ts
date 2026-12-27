@@ -70,7 +70,9 @@ export const TODAY: Readonly<Record<Kinds, string>> = {
   islamic: 'AFG IRN SAU YEM',
   'civil socialist': 'CHN CUB VNM',
 };
-/** Since when a country has its code, where that is known. Before, and since it became a state, it is only likely. */
+/** Since when the law of a country is socialist as well, for those where it still is. */
+export const TURNED: Readonly<Record<string, number>> = { CHN: 1949, CUB: 1960, VNM: 1976 };
+/** Since when a country has its code, where that is known. For the others it is only likely. */
 export const CODES: Readonly<Record<string, number>> = {
   FRA: 1804, NLD: 1838, ITA: 1865, ROU: 1865, PRT: 1867, ESP: 1889, SRB: 1844, DEU: 1900, CHE: 1912, BRA: 1916, TUR: 1926,
   EGY: 1949, AUT: 1811, DNK: 1687, SWE: 1734,
