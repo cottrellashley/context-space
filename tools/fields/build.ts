@@ -3,8 +3,16 @@ import { readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
-import { type Cell, cellName, childrenOf, metres, stretchOf, yearOf } from '@hkp/contract';
-import { type FieldAbout, type FieldLine, type Layer, levelFor, type Source } from '@hkp/data';
+import { type Cell, cellName, childrenOf, metres, stretchOf } from '@hkp/contract';
+import {
+  type FieldAbout,
+  type FieldLine,
+  type Layer,
+  levelFor,
+  type Source,
+  type Written,
+  written,
+} from '@hkp/data';
 import { makeFieldDirectory } from '@hkp/data/make';
 import { readFrames } from '../data/frames.ts';
 import { Builder, type Done, JOBS, type Job } from './builder.ts';
@@ -126,8 +134,7 @@ export async function buildField(
   ) {
     const { recipe: r } = base;
     const span = typeof r.when === 'string' ? [r.when, r.when] : [r.when.from, r.when.to];
-    const year = (text: string, end: 0 | 1): number | null =>
-      text === '*' ? null : yearOf(stretchOf(text)[end]);
+    const date = (text: string, end: 0 | 1): Written => (text === '*' ? null : written(stretchOf(text)[end]));
     const root = await makeFieldDirectory(
       lines.filter((l) => l.layer < layers.length),
       (bytes) => put(out, `${base.id}/directory`, bytes, 'dir'),
@@ -135,7 +142,7 @@ export async function buildField(
     const about: FieldAbout = {
       ...{ name: r.name, about: r.about, subjects: r.subjects, in: r.in, radius, of: r.of },
       ...(r.unit && { unit: r.unit }),
-      ...{ bands: r.bands ?? [r.of], from: year(span[0]!, 0), to: year(span[1]!, 1), layers, root },
+      ...{ bands: r.bands ?? [r.of], from: date(span[0]!, 0), to: date(span[1]!, 1), layers, root },
     };
     const all = readFields(out);
     // it takes the place of the old one in one go, so that nobody reads half of it

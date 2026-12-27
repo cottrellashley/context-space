@@ -1,3 +1,5 @@
+import type { MomentText } from './moment.ts';
+
 /** Three numbers in metres, along the axes of a frame. */
 export type Vec3 = readonly [number, number, number];
 
@@ -10,8 +12,8 @@ export type Quat = readonly [number, number, number, number];
  */
 export type Point = Vec3 | readonly [number, number];
 
-/** A path with dates. Between two dates it goes the straight way, and is known to be ours. */
-export type Path = readonly (readonly [when: number | string | { readonly bang: number }, at: Point])[];
+/** A path with dates. Between two dates it goes the shortest way, over the ground on a globe, and is known to be ours. */
+export type Path = readonly (readonly [when: MomentText, at: Point])[];
 
 /**
  * Where a thing is.

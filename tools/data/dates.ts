@@ -1,82 +1,77 @@
-import { stretchOf, yearFrom, yearOf, years } from '@hkp/contract';
+import {
+  dateOf,
+  type Moment,
+  OPEN,
+  onDate,
+  order,
+  SECONDS,
+  secondsLater,
+  stretchOf,
+  years,
+} from '@hkp/contract';
+import { EVER } from '@hkp/data';
 
 /** A date as somebody wrote it: the stretch that it lies in, and whether it says more than that. */
 export interface Rough {
-  readonly from: number;
-  readonly to: number;
+  readonly from: Moment;
+  readonly to: Moment;
   /** `false` when it was at some moment of that stretch, and nobody knows at which. An end that nobody told is infinite. */
   readonly sure: boolean;
   /** What was written, where a plain date would say more than is known, or something else. */
   readonly words?: string;
 }
 
-const plain = (text: string | number): readonly [number, number] => {
-  const [a, b] = stretchOf(text);
-  return [yearOf(a), yearOf(b)];
-};
-
-/** The number of a day in the calendar of Julius Caesar, as astronomers count days. */
-function dayOfJulian(year: number, month: number, day: number): number {
-  const late = month < 3 ? 1 : 0;
-  const [y, m] = [year + 4800 - late, month + 12 * late - 3];
-  return day + Math.floor((153 * m + 2) / 5) + 365 * y + Math.floor(y / 4) - 32_083;
-}
-/** The date in our calendar of a day that astronomers have given a number. */
-function dateOfDay(n: number): readonly [year: number, month: number, day: number] {
-  const a = n + 32_044;
-  const b = Math.floor((4 * a + 3) / 146_097);
-  const c = a - Math.floor((146_097 * b) / 4);
-  const d = Math.floor((4 * c + 3) / 1461);
-  const e = c - Math.floor((1461 * d) / 4);
-  const m = Math.floor((5 * e + 2) / 153);
-  const month = m + 3 - 12 * Math.floor(m / 10);
-  return [100 * b + d - 4800 + Math.floor(m / 10), month, e - Math.floor((153 * m + 2) / 5) + 1];
+/**
+ * A date so many years later, as people count. A whole number of years ends on the same day of the calendar, and less
+ * than that is counted in whole seconds where it comes to them.
+ */
+export function onward(m: Moment, years: number): Moment {
+  if (!Number.isFinite(m.day)) return m;
+  if (Number.isInteger(years)) {
+    const { year, month, day } = dateOf(m);
+    return { day: onDate(year + years, month, day).day, second: m.second };
+  }
+  const [exact, whole] = [years * SECONDS, Math.round(years * SECONDS)];
+  return secondsLater(m, Math.abs(exact - whole) < 1e-3 ? whole : exact);
 }
 
 /**
  * Reads a date that may be known only roughly: `between 1810 and 1842`, `about 1660`, `1840s`, `17th century`,
- * `before 1842`, `by 1842`, `after 1842`. A date with `Julian` after it is one of the old calendar.
+ * `before 1842`, `by 1842`, `after 1842`. A date with `Julian` after it is one of the old calendar, and keeps its words.
  *
  * `before 1842` ends where 1842 begins, `by 1842` ends with 1842, and `after 1842` begins when 1842 is over. Their other
  * end is infinite here, because they do not tell it. How far off `about` can be is not told either, and it is not for a
  * program to guess, so the recipe has to say it.
  */
 export function roughly(text: string | number, within?: string): Rough {
-  if (typeof text === 'number') {
-    const whole = Number.isInteger(text);
-    return { from: text, to: whole ? text + 1 : text, sure: true };
-  }
-  const words = text.trim();
+  if (Number.isNaN(text)) throw new Error('This is not a date');
+  const words = String(text).trim();
+  const known = (from: Moment, to: Moment): Rough => ({ from, to, sure: true });
+  const between = (from: Moment, to: Moment): Rough => ({ from, to, sure: false, words });
+  if (typeof text === 'number') return known(...stretchOf(text));
   let m = /^between\s+(.+?)\s+and\s+(.+)$/i.exec(words);
-  if (m) return { from: plain(m[1]!)[0], to: plain(m[2]!)[1], sure: false, words };
+  if (m) return between(stretchOf(m[1]!)[0], stretchOf(m[2]!)[1]);
   m = /^(?:about|around|circa|ca\.?|c\.?)\s+(.+)$/i.exec(words) ?? /^(.+?)\s*[~?]$/.exec(words);
   if (m) {
     if (!within) throw new Untold(words);
-    const [[from, to], off] = [plain(m[1]!), years(within)];
-    return { from: from - off, to: to + off, sure: false, words };
+    const [[from, to], off] = [stretchOf(m[1]!), years(within)];
+    return between(onward(from, -off), onward(to, off));
   }
   m = /^(-?\d{1,3})0s$/.exec(words);
-  if (m) return { from: Number(m[1]) * 10, to: Number(m[1]) * 10 + 10, sure: false, words };
+  if (m) return between(onDate(Number(m[1]) * 10), onDate(Number(m[1]) * 10 + 10));
   m = /^(\d{1,2})(?:st|nd|rd|th)\s+century(\s+bce?)?$/i.exec(words);
   if (m) {
     const n = Number(m[1]);
     const from = m[2] ? 1 - n * 100 : (n - 1) * 100 + 1;
-    return { from, to: from + 100, sure: false, words };
+    return between(onDate(from), onDate(from + 100));
   }
   m = /^(by|before|after)\s+(.+)$/i.exec(words);
   if (m) {
-    const [way, [from, to]] = [m[1]!.toLowerCase(), plain(m[2]!)];
-    if (way === 'after') return { from: to, to: Infinity, sure: false, words };
-    return { from: -Infinity, to: way === 'by' ? to : from, sure: false, words };
+    const [way, [from, to]] = [m[1]!.toLowerCase(), stretchOf(m[2]!)];
+    return way === 'after' ? between(to, OPEN) : between(EVER, way === 'by' ? to : from);
   }
-  m = /^(-?\d{1,6})-(\d{2})-(\d{2})\s*\(?julian\)?$/i.exec(words);
-  if (m) {
-    const [year, month, day] = dateOfDay(dayOfJulian(Number(m[1]), Number(m[2]), Number(m[3])));
-    const from = yearFrom(year, month, day);
-    return { from, to: yearFrom(year, month, day, 24), sure: true, words };
-  }
-  const [from, to] = plain(words);
-  return { from, to, sure: true };
+  const plain = known(...stretchOf(words));
+  return /julian/i.test(words) ? { ...plain, words } : plain;
 }
 
 /** A date does not say how far off it can be, and nothing else does. The recipe has to. */
@@ -88,9 +83,9 @@ class Untold extends Error {
 
 /** A thing in time: from when to when it may have been there, and from when to when it was there for certain. */
 export interface Stay {
-  readonly from: number;
-  readonly to: number;
-  readonly surely: readonly [from: number, to: number];
+  readonly from: Moment;
+  readonly to: Moment;
+  readonly surely: readonly [from: Moment, to: Moment];
   readonly words?: string;
 }
 
@@ -100,14 +95,15 @@ const always = (text: string | number | undefined): boolean => text === '*';
  * Gives a rough date the end that it does not tell. That is where the thing itself begins or ends, if that is known.
  * Otherwise the recipe has to say how far to go.
  */
-function bounded(date: Rough, first: number, last: number, within?: string): Rough {
+function bounded(date: Rough, first: Moment, last: Moment, within?: string): Rough {
   if (date.sure) return date;
   const off = (): number => {
     if (!within) throw new Untold(date.words!);
     return years(within);
   };
-  const from = date.from > -Infinity ? date.from : first > -Infinity ? first : date.to - off();
-  const to = date.to < Infinity ? date.to : last < Infinity ? last : date.from + off();
+  const told = (m: Moment): boolean => Number.isFinite(m.day);
+  const from = told(date.from) ? date.from : told(first) ? first : onward(date.to, -off());
+  const to = told(date.to) ? date.to : told(last) ? last : onward(date.from, off());
   return { ...date, from, to };
 }
 
@@ -125,12 +121,13 @@ export function stay(
 ): Stay | undefined {
   if (from === undefined) return undefined;
   try {
-    const open = { from: -Infinity, to: Infinity, sure: true };
+    const open = { from: EVER, to: OPEN, sure: true };
     const end = to === undefined ? undefined : always(to) ? open : roughly(to, within);
-    const a = bounded(always(from) ? open : roughly(from, within), -Infinity, end?.to ?? Infinity, within);
-    const b = end ? bounded(end, a.from, Infinity, within) : a;
+    const a = bounded(always(from) ? open : roughly(from, within), EVER, end?.to ?? OPEN, within);
+    const b = end ? bounded(end, a.from, OPEN, within) : a;
     // only what is known exactly can be over in no time
-    if (!(b.to > a.from || (b.to === a.from && a.sure && b.sure))) return undefined;
+    const long = order(b.to, a.from);
+    if (!(long > 0 || (long === 0 && a.sure && b.sure))) return undefined;
     const words = to === undefined ? a.words : (a.words ?? b.words) && `${from} to ${to}`;
     return {
       ...{ from: a.from, to: b.to },

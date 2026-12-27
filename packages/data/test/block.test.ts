@@ -1,4 +1,19 @@
-import { type Event, type Globe, onGlobe, upAt } from '@hkp/contract';
+import {
+  type Ahead,
+  between,
+  DAY,
+  type Event,
+  type Globe,
+  isMet,
+  later,
+  type Moment,
+  moment,
+  onDate,
+  onGlobe,
+  order,
+  secondsLater,
+  upAt,
+} from '@hkp/contract';
 import { describe, expect, it } from 'vitest';
 import {
   Block,
@@ -9,6 +24,8 @@ import {
   type Loaded,
   type Look,
   lookAt,
+  momentIn,
+  momentsOf,
   Outdated,
   type PackEntry,
 } from '../src/index.ts';
@@ -54,8 +71,8 @@ function some(n: number, seed: number, sort = 0): Pieces {
     sort,
     place,
     by,
-    from,
-    to,
+    from: momentsOf(Array.from(from, moment)),
+    to: momentsOf(Array.from(to, moment)),
     radius,
     rank,
     over,
@@ -76,7 +93,7 @@ async function blockOf(
   const lines: (readonly TileLine[])[] = [];
   for (const [i, p] of lots.entries()) {
     const id = `set${i}`;
-    const n = p.from.length;
+    const n = p.key.length;
     const pack = await makePack({
       sets: [
         {
@@ -125,9 +142,9 @@ async function blockOf(
 /** Whether a piece is there in a view, worked out from the numbers that went in. */
 function thereIn(p: Pieces, i: number, v: Look): boolean {
   if (p.rank[i]! < v.across || p.over[i]! < v.pace) return false;
-  if (p.from[i]! - v.stretch > v.year || p.to[i]! + v.stretch < v.year) return false;
-  const t =
-    p.to[i] === Infinity ? 0 : Math.min(1, Math.max(0, (v.year - p.from[i]!) / (p.to[i]! - p.from[i]!)));
+  const [from, to] = [between(v.when, momentIn(p.from, i)), between(v.when, momentIn(p.to, i))];
+  if (from > v.stretch || to < -v.stretch) return false;
+  const t = to === Infinity ? 0 : Math.min(1, Math.max(0, -from / (to - from)));
   const d = [0, 1, 2].map(
     (k) => p.place[i * 3 + k]! + (p.by![i * 3 + k]! - p.place[i * 3 + k]!) * t - v.at[k]!,
   );
@@ -142,10 +159,10 @@ describe('a block', async () => {
   const r = chance(9);
   const views = Array.from({ length: 60 }, (_, k): Look => {
     const [lot, across] = [lots[k % 3]!, 10 ** (3.5 + r() * 4)];
-    const i = Math.floor(r() * lot.from.length);
-    const year = lot.from[i]! + r() * 5;
+    const i = Math.floor(r() * lot.key.length);
+    const when = later(momentIn(lot.from, i), r() * 5);
     return {
-      ...{ in: 'earth', at: [lot.place[i * 3]!, lot.place[i * 3 + 1]!, lot.place[i * 3 + 2]!], across, year },
+      ...{ in: 'earth', at: [lot.place[i * 3]!, lot.place[i * 3 + 1]!, lot.place[i * 3 + 2]!], across, when },
       ...{ stretch: k % 2 ? 0 : 10, pace: k % 5 ? 0 : 1 },
     };
   });
@@ -156,7 +173,7 @@ describe('a block', async () => {
       const tiles = await block().reach(v);
       lots.forEach((p, pack) => {
         const keys = keysOf(tiles, pack);
-        for (let i = 0; i < p.from.length; i++) {
+        for (let i = 0; i < p.key.length; i++) {
           if (!thereIn(p, i, v)) continue;
           found++;
           if (!keys.has(i)) expect.fail(`${i} of set ${pack} is missing at ${JSON.stringify(v)}`);
@@ -178,9 +195,10 @@ describe('a block', async () => {
           const off = (d: number): number => c.place[k * 3 + d]! + head.middle[d]! - p.place[i * 3 + d]!;
           if (!(Math.hypot(off(0), off(1), off(2)) < 2)) wrong.push(`the place of ${i}`);
           // the dates may be off by no more than a hundredth of the time that goes by while it is on the screen
-          const long = Math.max(p.over[i]!, p.to[i] === Infinity ? 0 : p.to[i]! - p.from[i]!);
-          if (!(Math.abs(c.since[k]! + head.epoch - p.from[i]!) < long * 0.01))
-            wrong.push(`the date of ${i}`);
+          const [from, to] = [momentIn(p.from, i), momentIn(p.to, i)];
+          const long = Math.max(p.over[i]!, to.day === Infinity ? 0 : between(from, to));
+          const since = secondsLater({ day: head.epoch, second: 0 }, c.since[k]!);
+          if (!(Math.abs(between(from, since)) < long * 0.01)) wrong.push(`the date of ${i}`);
           if (c.value![k] !== i) wrong.push(`the value of ${i}`);
           if (!(c.until[k]! > c.since[k]!)) wrong.push(`the end of ${i}`);
         });
@@ -214,51 +232,61 @@ describe('a block', async () => {
   });
 });
 
-/** The next number after `v` that 64 bits can hold, or the one before it. */
-function beside(v: number, by: 1 | -1): number {
-  const bits = new DataView(new ArrayBuffer(8));
-  bits.setFloat64(0, v);
-  bits.setBigInt64(0, bits.getBigInt64(0) + BigInt(v > 0 ? by : -by));
-  return bits.getFloat64(0);
-}
-
-it('knows who is there at any date, and to the last digit where one ends and the next begins', async () => {
-  // things that follow one another without a gap, all seen from everywhere, in our time and in deep time
+// Things that follow one another without a gap, all seen from everywhere. In deep time they begin and end with a day, and
+// in our time with a thousandth of a second. A tile that holds a billion years cannot tell so little apart.
+it.each([
+  ['a minute, when some of it is in deep time', 60, 0.2],
+  ['a thousandth of a second in our time', 0.001, 0],
+])('knows who is there at any date, to %s', async (_, close, deep) => {
   const MANY = 3000;
+  const r = chance(4);
+  const date = (): Moment => {
+    const year = r() < deep ? -(10 ** (4 + r() * 5)) : 1400 + r() * 700;
+    const { day, second } = moment(year);
+    return { day, second: deep ? 0 : second };
+  };
   const p = some(MANY, 11);
   p.rank.fill(1e9);
   p.over.fill(1e12);
   p.radius.fill(1e7);
-  for (let i = 1; i < MANY; i++) if (i % 5) p.from[i] = p.to[i - 1]! < Infinity ? p.to[i - 1]! : p.from[i]!;
-  for (let i = 0; i < MANY; i++) p.to[i] = Math.max(p.to[i]!, p.from[i]! + 1 / 365);
-  const { block } = await blockOf(p);
+  const [from, to] = [[] as Moment[], [] as Moment[]];
+  for (let i = 0; i < MANY; i++) {
+    from.push(i % 5 ? to[i - 1]! : date());
+    to.push(secondsLater(from[i]!, deep ? DAY * Math.ceil(r() * 40_000) : r() * 1e9));
+  }
+  const { block } = await blockOf({ ...p, from: momentsOf(from), to: momentsOf(to) });
   const b = block();
-  const all = { in: 'earth', at: [0, 0, 0], across: 4e7, year: 1800, stretch: Infinity, pace: 0 } as const;
+  const all: Look = {
+    in: 'earth',
+    at: [0, 0, 0],
+    across: 4e7,
+    when: onDate(1800),
+    stretch: Infinity,
+    pace: 0,
+  };
   const tiles = await b.reach(all);
   expect(tiles.reduce((n, t) => n + t.head.count, 0)).toBe(MANY);
 
-  const r = chance(4);
-  const dates = Array.from({ length: 10_000 }, () => (r() < 0.8 ? 1400 + r() * 700 : -(10 ** (4 + r() * 5))));
+  const dates = Array.from({ length: 10_000 }, date);
   for (let k = 0; k < 1500; k++) {
-    const at = p.from[Math.floor(r() * MANY)]!;
-    dates.push(at, beside(at, 1), beside(at, -1));
+    const at = from[Math.floor(r() * MANY)]!;
+    dates.push(at, secondsLater(at, close), secondsLater(at, -close));
   }
-  // both lists in the order of their dates, so that each date needs only a look at how many have begun and ended
-  const begins = p.from.slice().sort();
-  const ends = p.to.slice().sort();
-  const upTo = (list: Float64Array, year: number): number => {
+  // both lists in their order, so that each date needs only a look at how many have begun and ended
+  const [begins, ends] = [from.toSorted(order), to.toSorted(order)];
+  const upTo = (list: readonly Moment[], when: Moment): number => {
     let [low, high] = [0, list.length];
     while (low < high) {
       const mid = (low + high) >> 1;
-      if (list[mid]! <= year) low = mid + 1;
+      if (order(list[mid]!, when) <= 0) low = mid + 1;
       else high = mid;
     }
     return low;
   };
-  const wrong = dates.filter((year) => {
+  const wrong = dates.filter((when) => {
     let count = 0;
-    for (const t of tiles) for (let i = 0; i < t.head.count; i++) if (isAt(t, i, year)) count++;
-    return count !== upTo(begins, year) - upTo(ends, year);
+    for (const t of tiles) for (let i = 0; i < t.head.count; i++) if (isAt(t, i, when)) count++;
+    return count !== upTo(begins, when) - upTo(ends, when);
   });
   expect(wrong).toEqual([]);
 });
@@ -266,14 +294,23 @@ it('knows who is there at any date, and to the last digit where one ends and the
 it('says that there is more, where something is too small or over too soon to be shown', async () => {
   const p = some(6000, 21);
   const b = (await blockOf(p)).block();
-  const view: Look = { in: 'earth', at: [0, 0, 0], across: 3e7, year: 1700, stretch: 1000, pace: 1e5 };
+  const view: Look = {
+    in: 'earth',
+    at: [0, 0, 0],
+    across: 3e7,
+    when: onDate(1700),
+    stretch: 1000,
+    pace: 1e5,
+  };
   const shown = (await b.reach(view)).reduce((n, t) => n + t.head.count, 0);
   const more = b.gathered(view);
   expect(new Set(more.map((m) => m.why))).toEqual(new Set(['too small', 'over too soon']));
   // from the middle of the Earth, with a thousand years to each side, all but deep time is in view
-  const now = p.from.filter((from, i) => from <= 2700 && p.to[i]! >= 700).length;
+  const now = Array.from(p.key).filter(
+    (i) => p.from.day[i]! <= onDate(2700).day && p.to.day[i]! >= onDate(700).day,
+  ).length;
   expect(shown + more.reduce((n, m) => n + m.count, 0)).toBeGreaterThanOrEqual(now);
-  expect(more.every((m) => m.sort?.kind === 'thing' && m.radius > 0 && m.to >= m.from)).toBe(true);
+  expect(more.every((m) => m.kind === 'thing' && m.radius > 0 && order(m.from, m.to) <= 0)).toBe(true);
 });
 
 it('marks everything in a view that it does not show, also what lies in a tile that is here', async () => {
@@ -284,14 +321,15 @@ it('marks everything in a view that it does not show, also what lies in a tile t
   let [inTiles, apart] = [0, 0];
   for (let k = 0; k < 60; k++) {
     const at = [r() * 360 - 180, r() * 160 - 80, 0] as const;
-    const event: Event = { in: 'earth', at, across: 10 ** (4.5 + r() * 3), when: 1500 + r() * 500 };
+    const event: Event = { in: 'earth', at, across: 10 ** (4.5 + r() * 3), when: moment(1500 + r() * 500) };
     const pace = r() < 0.5 ? 0 : 10 ** (r() * 4 - 2);
-    const view = lookAt(event, EARTH, { pace });
+    const ahead: Ahead = { event, pace, shutter: r() < 0.5 ? 0 : pace / 30, in: 0 };
+    const view = lookAt(event, EARTH, { pace, stretch: ahead.shutter / 2 });
     const tiles = await b.reach(view);
     const marks = b.gathered(view);
     // what the engine is told from the tiles that it keeps is the same
     const held = new Map(tiles.map((t) => [t.id, forEngine(t, b.sortOf(t.line))]));
-    const told = shelves.gathered(event, pace, held);
+    const told = shelves.gathered(ahead, held);
     expect(told.map((m) => [m.why, m.count])).toEqual(marks.map((m) => [m.why, m.count]));
 
     const seen = new Set<number>();
@@ -302,8 +340,9 @@ it('marks everything in a view that it does not show, also what lies in a tile t
       }
     }
     let missing = 0;
-    for (let i = 0; i < p.from.length; i++) {
-      if (seen.has(i) || !(p.from[i]! <= view.year && view.year < p.to[i]!)) continue;
+    for (let i = 0; i < p.key.length; i++) {
+      const [from, to] = [momentIn(p.from, i), momentIn(p.to, i)];
+      if (seen.has(i) || !isMet(from, to, { when: event.when, shutter: ahead.shutter })) continue;
       const far = (from: Float64Array, to: ArrayLike<number>): number =>
         Math.hypot(...[0, 1, 2].map((d) => from[i * 3 + d]! - to[d]!));
       if (Math.min(far(p.place, view.at), far(p.by!, view.at)) > p.radius[i]! + view.across / 2) continue;
@@ -313,8 +352,8 @@ it('marks everything in a view that it does not show, also what lies in a tile t
         (m) =>
           (m.why === why || m.count > 1) &&
           far(p.place, m.middle) <= m.radius * 1.0001 + 1 &&
-          m.from <= view.year &&
-          m.to >= view.year,
+          order(m.from, from) <= 0 &&
+          order(m.to, to) >= 0,
       );
       expect(round, `${i} is ${why} and has no mark`).toBe(true);
     }
@@ -330,8 +369,10 @@ it('counts exactly what waits in a tile until the view is closer or time goes sl
   // so few that all of them lie in one tile, which the directory can only show as a whole
   const p = some(400, 31);
   p.by?.set(p.place);
-  for (let i = 0; i < 400; i++) p.from[i] = 1500 + (i % 300);
-  p.to.fill(2000);
+  for (let i = 0; i < 400; i++) p.from.day[i] = onDate(1500 + (i % 300)).day;
+  p.from.second.fill(0);
+  p.to.day.fill(0);
+  p.to.second.fill(0);
   p.rank[0] = 1e9;
   p.over[0] = 1e9;
   const b = (await blockOf(p)).block();
@@ -340,13 +381,13 @@ it('counts exactly what waits in a tile until the view is closer or time goes sl
     [2e6, 10],
     [3e5, 1000],
   ] as const) {
-    const view = lookAt({ in: 'earth', at: [20, 10, 0], across, when: 1700 }, EARTH, { pace });
+    const view = lookAt({ in: 'earth', at: [20, 10, 0], across, when: onDate(1700) }, EARTH, { pace });
     const tiles = await b.reach(view);
     expect(tiles.reduce((n, t) => n + t.head.count, 0)).toBe(400);
     const count = { 'over too soon': 0, 'too small': 0 };
     for (let i = 0; i < 400; i++) {
       const far = Math.hypot(...[0, 1, 2].map((d) => p.place[i * 3 + d]! - view.at[d]!)) - p.radius[i]!;
-      if (p.from[i]! > 1700 || far > across * 0.75) continue;
+      if (p.from.day[i]! > onDate(1700).day || far > across * 0.75) continue;
       if (p.over[i]! < pace) count['over too soon']++;
       else if (p.rank[i]! < across) count['too small']++;
     }
@@ -358,7 +399,14 @@ it('counts exactly what waits in a tile until the view is closer or time goes sl
 
 it('does not mix an old block with a new one', async () => {
   const { block, files } = await blockOf(some(3000, 1));
-  const view: Look = { in: 'earth', at: [6.3e6, 0, 0], across: 2e7, year: 1700, stretch: 50, pace: 0 };
+  const view: Look = {
+    in: 'earth',
+    at: [6.3e6, 0, 0],
+    across: 2e7,
+    when: onDate(1700),
+    stretch: 50,
+    pace: 0,
+  };
   let now = block().file;
   const left = new Map(files);
   const b = block(async (file, spot) => {
@@ -376,8 +424,8 @@ it('gives the engine what the contract asks for', async () => {
   const p = some(500, 5);
   const { block } = await blockOf(p);
   const shelves = new Shelves(block(), new Map([['earth', EARTH]]));
-  const event: Event = { in: 'earth', at: [10, 50, 0], across: 2e6, when: 1800 };
-  const ask = () => shelves.want([{ event, pace: 0, in: 0 }]);
+  const event: Event = { in: 'earth', at: [10, 50, 0], across: 2e6, when: onDate(1800) };
+  const ask = () => shelves.want([{ event, pace: 0, shutter: 0, in: 0 }]);
   // the directory comes first, on its own
   expect(ask()).toEqual([]);
   let wanted = ask();
@@ -387,10 +435,11 @@ it('gives the engine what the contract asks for', async () => {
   }
   expect(wanted.length).toBeGreaterThan(0);
   const tile = await shelves.fetch(wanted[0]!.id, new AbortController().signal);
-  expect(tile.set).toBe('set0');
+  expect(tile).toMatchObject({ set: 'set0', kind: 'thing', in: 'earth' });
+  expect(tile.epoch).toEqual({ day: Math.round(tile.epoch.day), second: 0 });
   expect(tile.place.length).toBe(tile.count * 3);
   // what it costs is known before it is fetched
-  expect(wanted[0]).toMatchObject({ needs: [] });
+  expect(wanted[0]).toMatchObject({ in: 0, needs: [] });
   expect(wanted[0]!.room).toBeGreaterThan(wanted[0]!.bytes);
   tile.since.forEach((v, i) => void expect(tile.until[i]).toBeGreaterThan(v));
   for (const list of Object.values(tile.columns)) expect(list.BYTES_PER_ELEMENT).toBe(4);

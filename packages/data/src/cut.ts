@@ -84,8 +84,8 @@ function split(lot: Lot, ids: Uint32Array, size: number, whole: boolean): Cut {
 }
 
 /**
- * Dates in a bundle are counted from its middle, in numbers of seven figures. So a battle cannot be in the same bundle as
- * the first cells: it would be off by centuries.
+ * Times in a bundle are counted in seconds from a day in its middle, in numbers of sixteen figures. Whole days are always
+ * exact in that, and hours are not when a bundle is long. So the first minutes of all cannot be in the same bundle as we.
  */
 function fine(lot: Lot, own: Uint32Array): boolean {
   let [first, last, over] = [Infinity, -Infinity, Infinity];
@@ -98,8 +98,8 @@ function fine(lot: Lot, own: Uint32Array): boolean {
     }
     over = Math.min(over, Math.max(lot.over[i]!, Number.isFinite(b - a) ? (b - a) / 100 : 0));
   }
-  // rounding moves a date by up to a 30 millionth of the whole, which is then less than a hundredth of what can be seen
-  return !(last - first > over * 50_000);
+  // rounding moves an hour by up to a part in 2 ** 53 of the whole, which is then less than a hundredth of what can be seen
+  return !(last - first > over * 2 ** 46);
 }
 
 const FAR = 1e30;

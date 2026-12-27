@@ -1,4 +1,4 @@
-import { yearFrom } from '@hkp/contract';
+import { onDate, yearOf } from '@hkp/contract';
 
 /**
  * The small language of a recipe. `{name}` puts a column into words, `{name|title}` changes it on the way, and sums such
@@ -53,9 +53,10 @@ const DOORS: Record<string, (...a: number[]) => number> = {
   min: Math.min,
   max: Math.max,
   sqrt: Math.sqrt,
-  // a hair after midnight, because a whole number would stand for a whole year
+  // A whole number would stand for a whole year. So a third of a thousandth of a second is added, and that is less than
+  // what is kept when it is read as a date
   date: (year = 0, month = 1, day = 1, hour = 0, minute = 0) =>
-    yearFrom(year, month, day, hour + minute / 60) + 1e-10,
+    yearOf(onDate(year, month, day, hour + minute / 60)) + 1e-11,
 };
 
 const TOKEN = /\s*(?:(\d+(?:\.\d+)?)|'([^']*)'|`([^`]+)`|([\p{L}_][\p{L}\d_]*)|(>=|<=|!=|[-+*/()<>=,]))/uy;

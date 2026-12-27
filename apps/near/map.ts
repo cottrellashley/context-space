@@ -1,6 +1,6 @@
 import type { Globe, Vec3 } from '@hkp/contract';
 import { onGlobe, upAt } from '@hkp/contract';
-import { type Loaded, type Look, type Outline, whereAt } from '@hkp/data';
+import { isAt, isNear, type Loaded, type Look, type Outline, secondsFrom, whereAt } from '@hkp/data';
 
 const PAPER = '#fbf8f1';
 
@@ -89,16 +89,9 @@ export class Plate {
     }
 
     const there = (t: Loaded, i: number): boolean => {
-      const [from, to] = [t.columns.since[i]! + t.head.epoch, t.columns.until[i]! + t.head.epoch];
-      return (
-        t.columns.widestOf[i]! >= view.across &&
-        from - view.stretch <= view.year &&
-        to + view.stretch > view.year
-      );
-    };
-    const held = (t: Loaded, i: number): boolean => {
-      const from = t.columns.since[i]! + t.head.epoch;
-      return from <= view.year && t.columns.until[i]! + t.head.epoch > view.year;
+      const { widestOf, since, until } = t.columns;
+      const date = secondsFrom(t.head.epoch, view.when);
+      return widestOf[i]! >= view.across && isNear(since[i]!, until[i]!, date, view.stretch);
     };
 
     // the areas of the chosen set, the darker the more they have
@@ -113,7 +106,13 @@ export class Plate {
         if (!area || !this.#outlines.has(area)) continue;
         if (t.columns.widestOf[i]! >= view.across) seen.add(area);
         const v = t.columns.value?.[i];
-        if (v === undefined || !chosen(t) || !held(t, i) || t.columns.radius![i]! > view.across * 3) continue;
+        if (
+          v === undefined ||
+          !chosen(t) ||
+          !isAt(t, i, view.when) ||
+          t.columns.radius![i]! > view.across * 3
+        )
+          continue;
         filled.set(area, (filled.get(area) ?? 0) + v);
       }
     }
@@ -155,7 +154,7 @@ export class Plate {
         const [m, at] = [head.middle, i * 3];
         const [x, y, here] = lay(k.place[at]! + m[0], k.place[at + 1]! + m[1], k.place[at + 2]! + m[2]);
         if (!here || Math.abs(x) > w || Math.abs(y) > h) continue;
-        const now = held(t, i);
+        const now = isAt(t, i, view.when);
         if (k.by) {
           const [x2, y2] = lay(k.by[at]! + m[0], k.by[at + 1]! + m[1], k.by[at + 2]! + m[2]);
           c.beginPath();
@@ -165,7 +164,7 @@ export class Plate {
           c.lineWidth = 0.7;
           c.stroke();
           if (!now) continue;
-          const [x3, y3] = lay(...whereAt(t, i, view.year));
+          const [x3, y3] = lay(...whereAt(t, i, view.when));
           this.#dot(x3, y3, 3, mine, true);
         } else this.#dot(x, y, 2.4, mine, now || mine);
       }

@@ -1,23 +1,9 @@
-import type { Column, Event, Globe, Store, Tile, Wanted } from '@hkp/contract';
-import type { Block, Gathered, Loaded, Want } from './block.ts';
+import type { Ahead, Column, Gathered, Globe, Store, Tile, Wanted } from '@hkp/contract';
+import type { Block, Loaded, Want } from './block.ts';
 import { type Look, lookAt } from './block.ts';
 import type { Kept, SetAbout, Sort } from './files.ts';
 import { thingsIn } from './hidden.ts';
-import { outward } from './round.ts';
-
-/** What it costs to have a tile, so that the engine can choose well when there is not time for all of them. */
-export interface Cost {
-  /** How many bytes have to come over the line, and how many it takes once it is unpacked. */
-  readonly bytes: number;
-  readonly room: number;
-  /** The tiles that it cannot be used without. A tile of records needs none. */
-  readonly needs: readonly string[];
-  /**
-   * The tile that is shown until it comes, if it takes the place of one. A tile of records adds to those with wider views and
-   * takes nobody's place.
-   */
-  readonly until?: string;
-}
+import { unwritten } from './times.ts';
 
 /**
  * The block as the engine asks for it. The engine keeps the tiles that it was given, and lets go of them when it needs
@@ -33,32 +19,34 @@ export class Shelves implements Store {
     this.#frames = frames;
   }
 
-  want(
-    ahead: readonly { readonly event: Event; readonly pace: number; readonly in: number }[],
-  ): readonly (Wanted & Cost)[] {
-    const views = ahead.map(({ event, pace }) => this.#look(event, pace));
-    const out: (Wanted & Cost)[] = [];
+  want(ahead: readonly Ahead[]): readonly Wanted[] {
+    const views = ahead.map((a) => this.#look(a));
+    const out: Wanted[] = [];
     for (const w of this.#block.want(views, { all: true })) {
       // pages of the directory are small, and what lies under them can only be wanted once they are here
       if (w.line.page) this.#block.bring(w).catch(() => undefined);
       else {
         this.#known.set(w.id, w);
-        out.push({ id: w.id, worth: w.worth * PIXELS, bytes: w.line.spot[2], room: w.line.room, needs: [] });
+        out.push({
+          ...{ id: w.id, worth: w.worth * PIXELS, in: ahead[w.first]!.in },
+          // a tile of records adds to those with wider views. It takes nobody's place, and can be used without any other
+          ...{ bytes: w.line.spot[2], room: w.line.room, needs: [] },
+        });
       }
     }
     return out;
   }
 
-  #look(event: Event, pace: number): Look {
-    return lookAt(event, this.#frames.get(event.in) ?? {}, { pace });
+  #look({ event, pace, shutter }: Ahead): Look {
+    return lookAt(event, this.#frames.get(event.in) ?? {}, { pace, stretch: shutter / 2 });
   }
 
   /**
    * What there is at an event besides what is shown one by one, because it is over too soon or too small. `held` are the
    * tiles that the engine has, by their ids. There can be things in them that are not shown yet.
    */
-  gathered(event: Event, pace: number, held: ReadonlyMap<string, Tile>): readonly Gathered[] {
-    return this.#block.gathered(this.#look(event, pace), (id) => {
+  gathered(at: Ahead, held: ReadonlyMap<string, Tile>): readonly Gathered[] {
+    return this.#block.gathered(this.#look(at), (id) => {
       const tile = held.get(id);
       return tile && thingsIn(tile);
     });
@@ -86,34 +74,21 @@ const PIXELS = 1000;
 /** The names that the engine has a place of its own for. Everything else that a set brings goes under `columns`. */
 const OWN = new Set(['place', 'since', 'until', 'widestOf', 'key', 'name']);
 
-/**
- * A tile in the words of the contract. The chip reads numbers of 32 bits only, so smaller ones are made wider, and dates
- * lose their last digits. What is there at a date is better asked of `since` and `until` before that.
- */
+/** A tile in the words of the contract. The chip reads numbers of 32 bits only, so smaller ones are made wider. */
 export function forEngine({ id, head, columns }: Loaded, sort: Sort): Tile {
-  // the chip counts from the middle of the tile, where its few digits go furthest
-  const epoch = Math.round(((head.from ?? head.to ?? 0) + (head.to ?? head.from ?? 0)) / 2);
-  const by = head.epoch - epoch;
   const more: Record<string, Column> = {};
   for (const [name, list] of Object.entries(columns)) {
     if (OWN.has(name)) continue;
     if (list instanceof Uint8Array || list instanceof Uint16Array) more[name] = Uint32Array.from(list);
-    else if (list instanceof Float64Array) more[name] = Float32Array.from(list, (v) => v + by);
+    else if (list instanceof Float64Array) more[name] = Float32Array.from(list);
     else more[name] = list as Column;
   }
   return {
     ...{ id, set: sort.set, kind: sort.kind, in: head.frame, count: head.count },
-    ...{
-      middle: head.middle,
-      radius: head.radius ?? Number.POSITIVE_INFINITY,
-      closest: head.closest,
-      widest: head.widest,
-    },
-    ...{ from: head.from ?? Number.NEGATIVE_INFINITY, to: head.to ?? Number.POSITIVE_INFINITY, epoch },
-    place: columns.place,
-    // rounded outwards, so that what is over in a moment is not over before it began
-    since: Float32Array.from(columns.since, (v) => outward(v + by, -1)),
-    until: Float32Array.from(columns.until, (v) => outward(v + by, 1)),
+    ...{ middle: head.middle, radius: head.radius ?? Number.POSITIVE_INFINITY },
+    ...{ closest: head.closest, widest: head.widest },
+    ...{ from: unwritten(head.from, -1), to: unwritten(head.to, 1), epoch: { day: head.epoch, second: 0 } },
+    ...{ place: columns.place, since: columns.since, until: columns.until },
     ...{ widestOf: columns.widestOf, key: columns.key, columns: more },
   };
 }

@@ -1,7 +1,7 @@
 {
   "battles": {
     "source": "12d7567a1a0dd1be15c65ae660437211e724ce8074eb616e64e2719e5817a20a",
-    "is": "288f8090150ffbec",
+    "is": "37a5f099f2a734c6",
     "rows": 20202,
     "records": 13311,
     "pieces": 13311,
@@ -18,7 +18,7 @@
   },
   "books": {
     "source": "b843c78c64136f347c7ac2f01c4cba6bcfaa8830049161f206aadc6552d5525d",
-    "is": "9afb0b702830bba0",
+    "is": "663d9df6e04287f1",
     "rows": 21296,
     "records": 18962,
     "pieces": 18962,
@@ -31,7 +31,7 @@
   },
   "countries": {
     "source": "3bc6f1d367a9bcec479841bae0e76092f512838411d0cef124e92eec4db45f79",
-    "is": "c0a02ef52078140a",
+    "is": "5a309aab9d420171",
     "rows": 256,
     "records": 255,
     "pieces": 255,
@@ -39,7 +39,7 @@
   },
   "earthquakes": {
     "source": "7888974fbf1248fa8ced0d5fd61985cb69a52982925b14d468b93b52f131d0bc",
-    "is": "be1a0724e0c65053",
+    "is": "d18eb8f1e27bff10",
     "rows": 495044,
     "records": 495044,
     "pieces": 495044,
@@ -47,7 +47,7 @@
   },
   "italian-emigration": {
     "source": "027552570eed4b957b92966d0fc7f90d8d9de8c9e7d1bda1f2db32bc6052b4b0",
-    "is": "a5e90f5c802a4d20",
+    "is": "dc21e3169270529b",
     "rows": 2622,
     "records": 1986,
     "pieces": 66999,
@@ -55,7 +55,7 @@
   },
   "italian-provinces": {
     "source": "b9dae7e08b6bee10413cc4c7a094a4802af2d366a13607ff8e81991b0f2af74e",
-    "is": "5feafe02836ac700",
+    "is": "71d6c6f29222d030",
     "rows": 69,
     "records": 69,
     "pieces": 69,
@@ -63,7 +63,7 @@
   },
   "musicians": {
     "source": "1d795300f906d84ae7c516cb92f9935904a6726f6c8e7b8e28a84a7af9317b5a",
-    "is": "3df893a8204d561b",
+    "is": "142473893858fc6a",
     "rows": 478552,
     "records": 56535,
     "pieces": 56535,
@@ -80,7 +80,7 @@
   },
   "plague": {
     "source": "e5ec0d20174113a47ee81219502082717bb900ca7c556467106b0763b4e591ea",
-    "is": "43c0668da47022bb",
+    "is": "8ef80906e0f5f496",
     "rows": 6848,
     "records": 1171,
     "pieces": 6848,
@@ -88,7 +88,7 @@
   },
   "ship-passages": {
     "source": "ebe9687feb4b47cce097b26fa1d16182d9c5e49002c361976679173bf6462ff7",
-    "is": "f51b8cc2283145b0",
+    "is": "7f1fff889032ea86",
     "rows": 6524,
     "records": 6524,
     "pieces": 369835,
@@ -96,7 +96,7 @@
   },
   "us-catholic-parishes": {
     "source": "610f128efa4bb21b661a6a651d5f4835e0ee352dae4190421bcfa4cbaab7dbf7",
-    "is": "72e15effd54cecb4",
+    "is": "606eec3e6656a756",
     "rows": 636,
     "records": 636,
     "pieces": 636,
@@ -104,7 +104,7 @@
   },
   "us-counties": {
     "source": "145aaf5d1433352a6a1d8e86b5f149c7c653f9171baf14aaf75ee66575def1b0",
-    "is": "e0150c062c8d9272",
+    "is": "25638c6152411241",
     "rows": 3288,
     "records": 3231,
     "pieces": 3231,
@@ -112,7 +112,7 @@
   },
   "us-county-italians": {
     "source": "38c7cbd2d02d519bb12074f9000f0c80313002b76d9e5024c5f3ae9cb552dd4a",
-    "is": "9ebfcabd63d8cde9",
+    "is": "0b87c851cf991006",
     "rows": 4326,
     "records": 1998,
     "pieces": 8626,
@@ -125,7 +125,7 @@
   },
   "us-county-votes": {
     "source": "4c4d3a9750b700ddcdb0005137bb37554f5f287dd2635fd4866591a112c22987",
-    "is": "23d7752f2f951811",
+    "is": "fea4b522061859ed",
     "rows": 32772,
     "records": 3080,
     "pieces": 32599,

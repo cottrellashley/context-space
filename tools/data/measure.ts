@@ -2,8 +2,8 @@
  * Makes up as many records as there may be one day, writes them with the same programs as the real ones, and says what a
  * view of them costs. `node tools/data/measure.ts 1000000`, and for ten million with `--max-old-space-size=11000`.
  */
-import type { Vec3 } from '@hkp/contract';
-import { Block, type Get, getWith, type Look, type PackEntry } from '@hkp/data';
+import { moment, type Vec3 } from '@hkp/contract';
+import { Block, type Get, getWith, type Look, manyMoments, type PackEntry } from '@hkp/data';
 import { makeBlock, makeDirectory, makePack } from '@hkp/data/make';
 import { thin } from './thin.ts';
 
@@ -17,11 +17,11 @@ const chance = (): number => {
   seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
   return seed / 2 ** 32;
 };
-let last = performance.now();
+let before = performance.now();
 const say = (text: string): void => {
   const now = performance.now();
-  process.stdout.write(`${text}  (${((now - last) / 1000).toFixed(1)} s)\n`);
-  last = now;
+  process.stdout.write(`${text}  (${((now - before) / 1000).toFixed(1)} s)\n`);
+  before = now;
 };
 
 // people write down more about some towns than others, and more about now than about long ago
@@ -41,6 +41,11 @@ for (let i = 0; i < MANY; i++) {
   weight[i] = 1 / chance();
 }
 const { rank, over } = thin(place, from, weight);
+const [first, last] = [manyMoments(MANY), manyMoments(MANY)];
+from.forEach((year, i) => {
+  const { day, second } = moment(year);
+  [first.day[i], first.second[i], last.day[i], last.second[i]] = [day, second, day + 365, second];
+});
 say(`${MANY.toLocaleString('en-GB')} records, and from how far off each is seen`);
 
 const about = { id: 'many', name: '', about: '', subjects: [], source: { title: '', url: '', licence: '' } };
@@ -50,7 +55,7 @@ const pack = await makePack({
   names: ['A thing'],
   pieces: [
     {
-      ...{ frame: 'earth', sort: 0, place, from, to: from.map((y) => y + 1), radius: new Float32Array(MANY) },
+      ...{ frame: 'earth', sort: 0, place, from: first, to: last, radius: new Float32Array(MANY) },
       ...{ rank, over, key: Uint32Array.from({ length: MANY }, (_, i) => i), role: new Uint8Array(MANY) },
       ...{ name: new Uint32Array(MANY), value: Float32Array.from(weight), numbers: {} },
     },
@@ -99,7 +104,7 @@ for (const across of [2e7, 2e6, 2e5, 2e4, 2e3]) {
     const reader = new Block(block, get);
     const i = Math.floor(chance() * MANY);
     const at: Vec3 = [place[i * 3]!, place[i * 3 + 1]!, place[i * 3 + 2]!];
-    const view: Look = { in: 'earth', at, across, year: from[i]! + 0.5, stretch: 0, pace: 0 };
+    const view: Look = { in: 'earth', at, across, when: moment(from[i]! + 0.5), stretch: 0, pace: 0 };
     // the first trip is for block.json
     trips = 1;
     await reader.reach(view);

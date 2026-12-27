@@ -1,6 +1,19 @@
 import '../../public/fonts.css';
 import './near.css';
-import { fromGlobe, type Globe, moment, onGlobe, stretchOf, upAt, yearOf } from '@hkp/contract';
+import {
+  dateOf,
+  fromGlobe,
+  type Globe,
+  type Moment,
+  moment,
+  onDate,
+  onGlobe,
+  order,
+  secondsBetween,
+  secondsLater,
+  stretchOf,
+  upAt,
+} from '@hkp/contract';
 import {
   Block,
   type Group,
@@ -15,6 +28,8 @@ import {
   sayNumber,
   saySpan,
   sayValue,
+  sayWhen,
+  unwritten,
 } from '@hkp/data';
 import earthFile from '../../content/frames/earth.json';
 import { Plate } from './map.ts';
@@ -46,15 +61,15 @@ plate.areasOf = (t) => words.get(t.id) ?? [];
 /** How many years round the date to look, less when the date is a day. */
 const stretch = (): number => (date.length > 6 ? 2 : 3);
 const view = (): Look => {
-  let year = 1912;
+  let when = moment('1912');
   try {
     // the end of what was written, so that 1912 knows all that happened in that year
     const [a, b] = stretchOf(date);
-    year = yearOf(b) - (yearOf(b) - yearOf(a)) * 0.01;
+    when = secondsLater(b, -0.01 * secondsBetween(a, b));
   } catch {
-    year = yearOf(moment('1912'));
+    // what is being typed is not a date yet
   }
-  return lookAt({ in: 'earth', at: [lon, lat, 0], across, when: year }, earth, { stretch: stretch() });
+  return lookAt({ in: 'earth', at: [lon, lat, 0], across, when }, earth, { stretch: stretch() });
 };
 
 /** Which set a tile belongs to. The pack knows it, and what is known is drawn. */
@@ -110,7 +125,7 @@ async function outlines(tiles: readonly Loaded[], v: Look): Promise<void> {
 const countries = block.only('countries');
 let ground: readonly string[] = [];
 async function lay(v: Look): Promise<void> {
-  const today = { ...v, year: 2025, across: v.across * 1.5 };
+  const today = { ...v, when: onDate(2025), across: v.across * 1.5 };
   const tiles = await block.reach(today, { only: countries });
   await Promise.all(tiles.map(async (t) => words.set(t.id, (await block.words(t)).areas)));
   await outlines(tiles, v);
@@ -193,7 +208,7 @@ function write(
         );
         const row = make('li', '', name, make('em', `${capital(sayNear(b, v))}.`));
         const line =
-          i === 0 && record.values && record.values.steps.length > 4 ? course(record, v.year) : undefined;
+          i === 0 && record.values && record.values.steps.length > 4 ? course(record, v.when) : undefined;
         if (line) row.append(line);
         return row;
       });
@@ -227,13 +242,13 @@ const licence = (id: string): string =>
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** How a count went through the years, with the date marked on it. */
-function course({ values }: Kept, year: number): SVGSVGElement {
+function course({ values }: Kept, when: Moment): SVGSVGElement {
   const NS = 'http://www.w3.org/2000/svg';
   const [w, h] = [300, 34];
-  const steps = values!.steps.map((s) => [s[0] ?? 0, s[1] ?? 0, s[2]] as const);
+  const steps = values!.steps.map((s) => [unwritten(s[0], -1), unwritten(s[1], 1), s[2]] as const);
   const [first, last] = [steps[0]![0], steps.at(-1)![1]];
   const most = Math.max(...steps.map((s) => s[2] ?? 0));
-  const x = (y: number): number => ((y - first) / (last - first)) * w;
+  const x = (m: Moment): number => (secondsBetween(first, m) / secondsBetween(first, last)) * w;
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${w} ${h + 16}`);
   const put = (name: string, set: Record<string, string | number>, text = ''): void => {
@@ -244,7 +259,7 @@ function course({ values }: Kept, year: number): SVGSVGElement {
   };
   put('line', { x1: 0, x2: w, y1: h, y2: h, stroke: '#1d1b18', 'stroke-width': 0.8 });
   for (const [a, b, v] of steps) {
-    const here = a <= year && year < b;
+    const here = order(a, when) <= 0 && order(when, b) < 0;
     if (v == null) {
       // no number is not a zero, so it is a gap in the line below as well
       put('line', { x1: x(a), x2: x(b), y1: h, y2: h, stroke: '#fbf8f1', 'stroke-width': 3 });
@@ -257,8 +272,8 @@ function course({ values }: Kept, year: number): SVGSVGElement {
     });
   }
   const small = { y: h + 13, 'font-size': 13, fill: '#6d675d' };
-  put('text', { x: 0, ...small }, saySpan(Math.floor(first), Math.floor(first) + 1));
-  put('text', { x: w, 'text-anchor': 'end', ...small }, saySpan(Math.ceil(last) - 1, Math.ceil(last)));
+  put('text', { x: 0, ...small }, sayWhen(first));
+  put('text', { x: w, 'text-anchor': 'end', ...small }, sayWhen(secondsLater(last, -1)));
   return svg;
 }
 
@@ -266,7 +281,7 @@ let waiting = 0;
 function moved(): void {
   writeAddress();
   if (document.activeElement !== when) when.value = told();
-  slide.value = String(Math.floor(view().year));
+  slide.value = String(dateOf(view().when).year);
   draw();
   clearTimeout(waiting);
   waiting = window.setTimeout(() => void look(), 120);
@@ -279,8 +294,7 @@ slide.oninput = () => {
 /** The date in words. It turns into what can be typed when somebody goes there. */
 function told(): string {
   try {
-    const [a, b] = stretchOf(date);
-    return saySpan(yearOf(a), yearOf(b));
+    return saySpan(...stretchOf(date));
   } catch {
     return date;
   }

@@ -1,4 +1,4 @@
-import { ENTRIES, type Vec3 } from '@hkp/contract';
+import { ENTRIES, order, type Vec3 } from '@hkp/contract';
 import { SIDES } from './box.ts';
 import { type Columns, shrink, writeColumns } from './columns.ts';
 import { type Cut, cut } from './cut.ts';
@@ -20,6 +20,7 @@ import {
 } from './files.ts';
 import type { Outline } from './outline.ts';
 import { outward } from './round.ts';
+import { type Moments, momentIn, secondsFrom, written, yearsFrom2000 } from './times.ts';
 import { endOf } from './wire.ts';
 
 export { makeFieldDirectory } from './make-field.ts';
@@ -36,8 +37,8 @@ export interface Pieces {
   readonly place: Float64Array;
   /** Where it is at the end of its time, if it moves. */
   readonly by?: Float64Array;
-  readonly from: Float64Array;
-  readonly to: Float64Array;
+  readonly from: Moments;
+  readonly to: Moments;
   /** How far it reaches from its middle, in metres. */
   readonly radius: Float32Array;
   /** The widest view in which it is there, and the closest if there is one. */
@@ -51,7 +52,7 @@ export interface Pieces {
   readonly area?: Uint32Array;
   readonly value?: Float32Array;
   /** Two for each piece: from when to when it was there for certain, if that is not all of its time. */
-  readonly surely?: Float64Array;
+  readonly surely?: Moments;
   /** Why it has no value, or 0. */
   readonly gap?: Uint8Array;
   readonly numbers: Readonly<Record<string, Float32Array>>;
@@ -131,7 +132,7 @@ const WIDE = 512;
 const json = (v: unknown): Promise<Uint8Array> => shrink(new TextEncoder().encode(JSON.stringify(v)));
 
 export function boxesOf(p: Pieces): Float64Array {
-  const n = p.from.length;
+  const n = p.key.length;
   const out = new Float64Array(n * SIDES);
   for (let i = 0; i < n; i++) {
     for (let d = 0; d < 3; d++) {
@@ -140,8 +141,8 @@ export function boxesOf(p: Pieces): Float64Array {
       out[i * SIDES + d] = Math.min(a, b) - p.radius[i]!;
       out[i * SIDES + 4 + d] = Math.max(a, b) + p.radius[i]!;
     }
-    out[i * SIDES + 3] = p.from[i]!;
-    out[i * SIDES + 7] = p.to[i]!;
+    out[i * SIDES + 3] = yearsFrom2000(momentIn(p.from, i));
+    out[i * SIDES + 7] = yearsFrom2000(momentIn(p.to, i));
   }
   return out;
 }
@@ -176,7 +177,7 @@ export async function makePack({
   const tiles: TileLine[] = [];
   let count = 0;
   for (const p of pieces) {
-    count += p.from.length;
+    count += p.key.length;
     const tree = cut({ boxes: boxesOf(p), rank: p.rank, over: p.over }, ENTRIES);
     // the tiles that a view asks for together lie near each other in the file, so they can come in one go
     const line: Cut[] = [tree];
@@ -272,12 +273,10 @@ async function tile(
     const at = (box[d]! + box[d + 4]!) / 2;
     return Number.isFinite(at) ? at : 0;
   }) as unknown as Vec3;
-  const ends = [...own]
-    .flatMap((i) => [p.from[i]!, p.to[i]!, ...(p.surely?.subarray(i * 2, i * 2 + 2) ?? [])])
-    .filter(Number.isFinite);
-  // a whole year near them, if taking it away and adding it again gives the same dates to the last digit
-  const mid = ends.length ? Math.round((Math.min(...ends) + Math.max(...ends)) / 2) : 0;
-  const epoch = ends.every((v) => v - mid + mid === v) ? mid : 0;
+  const [from, to] = [Array.from(own, (i) => momentIn(p.from, i)), Array.from(own, (i) => momentIn(p.to, i))];
+  const ends = [...from, ...to].filter((m) => Number.isFinite(m.day)).sort(order);
+  // things that have hours count from their own day if they all have the same one, such as the first of all
+  const epoch = ends.length ? Math.floor((ends[0]!.day + ends.at(-1)!.day) / 2) : 0;
   const pick = <T extends Float32Array | Uint32Array | Uint16Array | Uint8Array>(from: T): T => {
     const out = new (from.constructor as new (n: number) => T)(n);
     for (let k = 0; k < n; k++) out[k] = from[own[k]!]!;
@@ -300,11 +299,11 @@ async function tile(
       place[k * 3 + d] = p.place[i * 3 + d]! - middle[d]!;
       if (by) by[k * 3 + d] = p.by![i * 3 + d]! - middle[d]!;
     }
-    since[k] = p.from[i]! - epoch;
-    until[k] = p.to[i]! - epoch;
+    since[k] = secondsFrom(epoch, from[k]!);
+    until[k] = secondsFrom(epoch, to[k]!);
     if (surely) {
-      surely[k * 2] = p.surely![i * 2]! - epoch;
-      surely[k * 2 + 1] = p.surely![i * 2 + 1]! - epoch;
+      surely[k * 2] = secondsFrom(epoch, momentIn(p.surely!, i * 2));
+      surely[k * 2 + 1] = secondsFrom(epoch, momentIn(p.surely!, i * 2 + 1));
       doubt ||= surely[k * 2] !== since[k] || surely[k * 2 + 1] !== until[k];
     }
     gaps ||= !!p.gap?.[i];
@@ -337,9 +336,17 @@ async function tile(
   const most = (a: Float32Array): number => a.reduce((x, y) => Math.max(x, y));
   const [rank, slow] = [most(widestOf), most(over)];
   const head: TileHead = {
-    ...{ frame: p.frame, sort: p.sort, middle, radius: ended(radius), epoch, count: n },
+    ...{
+      frame: p.frame,
+      sort: p.sort,
+      middle,
+      radius: Number.isFinite(radius) ? radius : null,
+      epoch,
+      count: n,
+    },
     ...{ closest: closestOf ? least(closestOf) : 0, widest: rank },
-    ...{ from: ended(box[3]!), to: ended(box[7]!) },
+    from: written(from.reduce((a, b) => (order(b, a) < 0 ? b : a))),
+    to: written(to.reduce((a, b) => (order(b, a) > 0 ? b : a))),
   };
   const [data, words] = await Promise.all([
     shrink(writeColumns(head, columns)),
@@ -350,8 +357,6 @@ async function tile(
   ]);
   return { data, words, line: { frame: p.frame, sort: p.sort, box, count: n, rank, over: slow } };
 }
-
-const ended = (year: number): number | null => (Number.isFinite(year) ? year : null);
 
 /** One line of the directory: a tile, or a page with more lines. */
 interface DirectoryLine extends Omit<TileLine, 'frame'> {

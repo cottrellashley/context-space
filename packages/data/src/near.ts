@@ -1,8 +1,18 @@
-import { fromGlobe, type Globe, type Role, type Vec3 } from '@hkp/contract';
+import {
+  fromGlobe,
+  type Globe,
+  type Moment,
+  order,
+  type Role,
+  SECONDS,
+  secondsLater,
+  type Vec3,
+} from '@hkp/contract';
 import type { Block, Loaded, Look } from './block.ts';
 import { GAPS, type Gap, type Kept, ROLES, type SetAbout, type Sort } from './files.ts';
 import { outside } from './outline.ts';
 import { sayFar, sayNumber, sayYears } from './say.ts';
+import { secondsFrom, unwritten } from './times.ts';
 
 /**
  * What lies near an event, whoever wrote it down. Nearness is a place, a size and a date, and nothing else. That two
@@ -22,8 +32,8 @@ export interface Near {
   readonly radius: number;
   /** The place that it lies in, if that has an outline. */
   readonly area?: string;
-  readonly from: number;
-  readonly to: number;
+  readonly from: Moment;
+  readonly to: Moment;
   /** Whether it was there for certain at the date. Otherwise it may have been. */
   readonly sure: boolean;
   readonly value?: number;
@@ -36,12 +46,12 @@ export interface Near {
 }
 
 /** Where a piece is at a date, along the axes of its frame. */
-export function whereAt({ head, columns: c }: Loaded, i: number, year: number): Vec3 {
+export function whereAt({ head, columns: c }: Loaded, i: number, when: Moment): Vec3 {
   const at = (d: number): number => {
     const a = c.place[i * 3 + d]!;
     if (!c.by) return a + head.middle[d]!;
-    const [from, to] = [c.since[i]! + head.epoch, c.until[i]! + head.epoch];
-    const part = to > from ? Math.min(1, Math.max(0, (year - from) / (to - from))) : 0;
+    const [from, to, date] = [c.since[i]!, c.until[i]!, secondsFrom(head.epoch, when)];
+    const part = to > from ? Math.min(1, Math.max(0, (date - from) / (to - from))) : 0;
     return a + (c.by[i * 3 + d]! - a) * part + head.middle[d]!;
   };
   return [at(0), at(1), at(2)];
@@ -68,13 +78,18 @@ export interface Group {
 }
 
 /** Whether a piece is there at a date. It is there when it begins, and no longer when it ends. */
-export const isAt = ({ head, columns: c }: Loaded, i: number, year: number): boolean =>
-  c.since[i]! + head.epoch <= year && year < c.until[i]! + head.epoch;
+export function isAt({ head, columns: c }: Loaded, i: number, when: Moment): boolean {
+  const date = secondsFrom(head.epoch, when);
+  return c.since[i]! <= date && date < c.until[i]!;
+}
 
-/** Years from a date to a stretch. The last moment of a stretch is the first of the next, and belongs to that one. */
-export function gapOf(from: number, to: number, year: number): number {
-  if (year < from) return from - year;
-  return year >= to && to > from ? Math.min(to - year, -1e-6) : 0;
+/**
+ * Years from a date to a stretch, all of them told in seconds. The end of a stretch is the beginning of the next, and
+ * belongs to that one.
+ */
+function gapOf(from: number, to: number, date: number): number {
+  if (date < from) return (from - date) / SECONDS;
+  return date >= to && to > from ? Math.min((to - date) / SECONDS, -1e-9) : 0;
 }
 
 const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
@@ -99,10 +114,10 @@ export async function near(
     tiles.map(async (t) => {
       const { columns: c, head } = t;
       const areas = c.area && (await block.words(t)).areas;
+      const date = secondsFrom(head.epoch, view.when);
       for (let i = 0; i < head.count; i++) {
-        const [from, to] = [c.since[i]! + head.epoch, c.until[i]! + head.epoch];
-        const gap = gapOf(from, to, view.year);
-        const straight = apart(whereAt(t, i, view.year), view.at);
+        const gap = gapOf(c.since[i]!, c.until[i]!, date);
+        const straight = apart(whereAt(t, i, view.when), view.at);
         const far = Math.max(0, overGround(frame, straight) - (c.radius?.[i] ?? 0));
         if (Math.abs(gap) > view.stretch || far > view.across / 2) continue;
         if (c.widestOf[i]! < view.across || (c.closestOf?.[i] ?? 0) > view.across) continue;
@@ -133,13 +148,13 @@ export async function near(
       g = { about, kind: sort.kind, all: new Map() };
       groups.set(id, g);
     }
-    const [from, to] = [c.since[i]! + head.epoch, c.until[i]! + head.epoch];
-    const [first, last] = c.surely
-      ? [c.surely[i * 2]!, c.surely[i * 2 + 1]!].map((v) => v + head.epoch)
-      : [from, to];
+    const [since, until, date] = [c.since[i]!, c.until[i]!, secondsFrom(head.epoch, view.when)];
+    const [first, last] = c.surely ? [c.surely[i * 2]!, c.surely[i * 2 + 1]!] : [since, until];
+    const at = (seconds: number): Moment => secondsLater({ day: head.epoch, second: 0 }, seconds);
     const found: Near = {
       ...{ pack: t.pack, key: c.key[i]!, sort, about, role: ROLES[c.role?.[i] ?? 0]! },
-      ...{ far, gap, radius, from, to, sure: gap !== 0 || (first! <= view.year && view.year < last!) },
+      ...{ far, gap, radius, from: at(since), to: at(until) },
+      sure: gap !== 0 || (first <= date && date < last),
       ...{ rank: c.widestOf[i]!, near: nearness(view, far, gap, radius), ...(area && { area }) },
       ...(c.value && !Number.isNaN(c.value[i]!) && { value: c.value[i]! }),
       ...(c.gap?.[i] && { missing: GAPS[c.gap[i]! - 1]! }),
@@ -162,7 +177,8 @@ export function sayNear({ far, gap, radius, sure }: Near, view: Look): string {
   const at =
     radius > view.across * 2 ? 'all around here' : far > view.across / 1000 ? `${sayFar(far)} away` : 'here';
   const place = sure ? at : `perhaps ${at}`;
-  if (Math.abs(gap) < 1e-3) return place;
+  // less than half an hour is not worth a word
+  if (Math.abs(gap) * SECONDS < 1800) return place;
   return `${place}, ${sayYears(Math.abs(gap))} ${gap < 0 ? 'before' : 'after'}`;
 }
 
@@ -176,9 +192,8 @@ export function sayValue({ sort: { of }, value, missing }: Pick<Near, 'sort' | '
 /** What a record counted at a date, or at the last count before it. */
 export function valueAt(
   { values }: Kept,
-  year: number,
-): readonly [from: number, to: number, value: number] | undefined {
-  let last: readonly (number | null)[] | undefined;
-  for (const s of values?.steps ?? []) if ((s[0] ?? -Infinity) <= year) last = s;
-  return last && [last[0] ?? -Infinity, last[1] ?? Infinity, last[2]!];
+  when: Moment,
+): readonly [from: Moment, to: Moment, value: number | null] | undefined {
+  const last = values?.steps.findLast((s) => order(unwritten(s[0], -1), when) <= 0);
+  return last && [unwritten(last[0], -1), unwritten(last[1], 1), last[2]];
 }

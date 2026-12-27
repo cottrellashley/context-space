@@ -1,9 +1,9 @@
-import { type Cell, cellAt, cellName, parentOf, type Vec3 } from '@hkp/contract';
+import { type Cell, cellAt, cellName, parentOf, type Vec3, type Wanted } from '@hkp/contract';
 import { Outdated } from './block.ts';
 import { type Columns, readColumns } from './columns.ts';
 import type { Source } from './files.ts';
 import { above, type Grid, grainOf, HOLE, holds, levelFor, readGrid, spotIn, valueIn, WIDE } from './grid.ts';
-import type { Cost } from './store.ts';
+import type { Written } from './times.ts';
 import { type Get, Gone, getFrom, open, type Part, Recent } from './wire.ts';
 
 /**
@@ -51,9 +51,8 @@ export interface FieldAbout {
   readonly of: string;
   readonly unit?: string;
   readonly bands: readonly string[];
-  /** In decimal years, and `null` where it is open. */
-  readonly from: number | null;
-  readonly to: number | null;
+  readonly from: Written;
+  readonly to: Written;
   readonly layers: readonly Layer[];
   readonly root: Part;
 }
@@ -173,7 +172,7 @@ export class Field {
    * What it costs to have the tile of a line. Until it comes, the tile of the cell that holds it is shown, and `until` is
    * the `cellName` of that one. There is always one, but for the six that nothing holds.
    */
-  cost(line: FieldLine): Cost {
+  cost(line: FieldLine): Pick<Wanted, 'bytes' | 'room' | 'needs' | 'until'> {
     const room = this.about.bands.length * WIDE * WIDE * 4;
     return {
       ...{ bytes: line.part[2], room: line.room + room, needs: [] },

@@ -28,8 +28,9 @@ export interface Form {
   /** What the shaders read as `state`, with the type of each. Left out, it is the numbers asked for, as they are now. */
   readonly gives?: Readonly<{ [name: string]: Kind }>;
   /**
-   * Works out `state` for an event. It runs on the processor in 64-bit, so this is the place to turn a date into how
-   * far round an orbit is. It must give the same answer for the same event, always.
+   * Works out `state` for an event. It runs on the processor in 64-bit, so everything that follows from the date is
+   * worked out here: how far round something is, how old it is, which season it is. It must give the same answer for the
+   * same event, always.
    */
   readonly state?: (now: Now, the: The) => State;
 
@@ -44,6 +45,11 @@ export interface Form {
   readonly lists?: Readonly<{ [name: string]: List }>;
   /** Pictures and lists that are worked out on the graphics chip, in this order. */
   readonly steps?: readonly Step[];
+  /**
+   * How much of the date goes by in one beat while time is held still, or runs slower than that: `1 s` for waves, which
+   * it is if this is left out, or `1 year` for a disc of gas. Only for texture that nobody knows the true place of.
+   */
+  readonly tempo?: number | string;
   readonly parts: readonly Part[];
 }
 

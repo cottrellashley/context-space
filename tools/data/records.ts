@@ -1,17 +1,21 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
+  alongPath,
   boundsOf,
   type Globe,
+  type Moment,
+  metres,
   moment,
-  type Point,
-  pointIn,
+  order,
+  secondsBetween,
+  secondsLater,
   type Record as Thing,
-  yearOf,
+  type Vec3,
 } from '@hkp/contract';
-import { type Kept, ROLES, type SetAbout, type Sort, type Source } from '@hkp/data';
+import { type Kept, momentsOf, ROLES, type SetAbout, type Sort, type Source } from '@hkp/data';
 import type { Pieces } from '@hkp/data/make';
-import type { Made } from './compile.ts';
+import { apart, earliest, latest, type Made, PART } from './compile.ts';
 import { hashOf } from './rows.ts';
 import { missing, type Shared } from './words.ts';
 
@@ -66,28 +70,38 @@ export function fromRecords(
               closest: b.closest,
               widest: b.widest,
             };
-            const [from, to, over] = [yearOf(b.from), yearOf(b.to), Math.min(3e38, b.over)];
-            const own = { ...all, over, name: key };
+            const own = { ...all, over: Math.min(3e38, b.over), name: key };
+            const { from, to } = b;
+            const sure = b.surely ?? [from, to];
             if ('along' in region.place) {
               // each part of a path is a piece of its own, or the whole of it would count as being everywhere on it
-              const keys = region.place.along.map(
-                ([m, p]) => [yearOf(moment(m)), pointIn(frame, p as Point)] as const,
-              );
-              const radius = b.radius - far(b.middle, keys);
-              const ends = [[from, keys[0]![1]] as const, ...keys, [to, keys.at(-1)![1]] as const];
+              const { place } = region;
+              const at = (m: Moment): Vec3 => alongPath(place, frame, m).at;
+              const dates = place.along.map(([m]) => latest(from, earliest(to, moment(m))));
+              const ends = [from, ...dates, to];
               for (let i = 0; i + 1 < ends.length; i++) {
-                const [[t0, at], [t1, by]] = [ends[i]!, ends[i + 1]!];
-                if (t1 > t0)
+                const [a, b] = [ends[i]!, ends[i + 1]!];
+                if (order(a, b) >= 0) continue;
+                // on a globe a way bends over the ground, and a piece is straight, so it is cut into short ones
+                const parts = (frame.radii && Math.ceil(apart(at(a), at(b)) / PART)) || 1;
+                const cut = (k: number): Moment =>
+                  k === parts ? b : k ? secondsLater(a, (secondsBetween(a, b) * k) / parts) : a;
+                for (let k = 0; k < parts; k++) {
+                  const [t0, t1] = [cut(k), cut(k + 1)];
                   rows.push({
-                    ...own,
-                    at,
-                    by,
-                    radius: Math.max(0, radius),
-                    from: Math.max(from, t0),
-                    to: Math.min(to, t1),
+                    ...{
+                      ...own,
+                      at: at(t0),
+                      by: at(t1),
+                      radius: metres(place.radius ?? 0),
+                      from: t0,
+                      to: t1,
+                    },
+                    surely: [latest(t0, sure[0]), earliest(t1, sure[1])],
                   });
+                }
               }
-            } else rows.push({ ...own, at: b.middle, radius: b.radius, from, to });
+            } else rows.push({ ...own, at: b.middle, radius: b.radius, from, to, surely: sure });
           }
           records.push({
             ...{ id: t.id, kind: t.kind, name: t.name, sure: t.sure },
@@ -106,7 +120,7 @@ export function fromRecords(
         }
       });
       const pieces = [...Map.groupBy(rows, (r) => `${r.frame} ${r.sort}`).values()].map(toPieces);
-      const count = pieces.reduce((n, p) => n + p.from.length, 0);
+      const count = pieces.reduce((n, p) => n + p.key.length, 0);
       const about: SetAbout = {
         ...{ id: set, name: set, about: '', subjects: [], records: records.length, pieces: count },
       };
@@ -126,31 +140,30 @@ export function fromRecords(
       };
     });
 }
-type Vec = readonly [number, number, number];
-const far = (m: Vec, keys: readonly (readonly [number, Vec])[]): number =>
-  Math.max(...keys.map(([, p]) => Math.hypot(p[0] - m[0], p[1] - m[1], p[2] - m[2])));
-
 interface Row {
   readonly frame: string;
   readonly sort: number;
   readonly key: number;
   readonly role: number;
   readonly name: number;
-  readonly at: Vec;
-  readonly by?: Vec;
+  readonly at: Vec3;
+  readonly by?: Vec3;
   readonly radius: number;
-  readonly from: number;
-  readonly to: number;
+  readonly from: Moment;
+  readonly to: Moment;
+  readonly surely: readonly [from: Moment, to: Moment];
   readonly closest: number;
   readonly widest: number;
   readonly over: number;
 }
 function toPieces(rows: readonly Row[]): Pieces {
+  const rough = rows.some((r) => order(r.from, r.surely[0]) < 0 || order(r.surely[1], r.to) < 0);
   return {
     ...{ frame: rows[0]!.frame, sort: rows[0]!.sort, numbers: {} },
     place: Float64Array.from(rows.flatMap((r) => r.at)),
     ...(rows.some((r) => r.by) && { by: Float64Array.from(rows.flatMap((r) => r.by ?? r.at)) }),
-    ...{ from: Float64Array.from(rows, (r) => r.from), to: Float64Array.from(rows, (r) => r.to) },
+    ...{ from: momentsOf(rows.map((r) => r.from)), to: momentsOf(rows.map((r) => r.to)) },
+    ...(rough && { surely: momentsOf(rows.flatMap((r) => r.surely)) }),
     ...{ radius: Float32Array.from(rows, (r) => r.radius), rank: Float32Array.from(rows, (r) => r.widest) },
     ...{ close: Float32Array.from(rows, (r) => r.closest), over: Float32Array.from(rows, (r) => r.over) },
     ...{ key: Uint32Array.from(rows, (r) => r.key), role: Uint8Array.from(rows, (r) => r.role) },

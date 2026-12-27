@@ -8,4 +8,5 @@ export { type Group, isAt, type Near, near, nearness, sayNear, sayValue, valueAt
 export * from './outline.ts';
 export { sayFar, sayLeft, sayNumber, saySpan, sayWhen, sayYears } from './say.ts';
 export * from './store.ts';
+export * from './times.ts';
 export * from './wire.ts';

@@ -22,7 +22,7 @@ Three things keep this honest.
 
 ## What is not known is said
 
-**Dates.** A date is kept to its last digit, so where one thing ends and the next begins there is no gap and no overlap. Some dates are known only roughly, such as "between 1810 and 1842". Then the record keeps those words, and from when to when the thing was there for certain. Outside that time the page says "perhaps here". "Before 1842", "by 1842" and "after 1842" are three different things. None of them says how far it reaches, so where that does not follow from the thing itself, the set has to say it.
+**Dates.** A date is kept as a day and the seconds into it. Every day since the beginning is exact in that, and so is the hour of anything in our own time. So where one thing ends and the next begins there is no gap and no overlap. Some dates are known only roughly, such as "between 1810 and 1842". Then the record keeps those words, and from when to when the thing was there for certain. Outside that time the page says "perhaps here". "Before 1842", "by 1842" and "after 1842" are three different things. None of them says how far it reaches, so where that does not follow from the thing itself, the set has to say it.
 
 **Numbers.** A number can be unknown, or somebody can know it and not say it. Neither is a zero, and a set says which it is.
 
@@ -57,8 +57,8 @@ This is what a reader with nothing in memory needs for a view 20 km wide, on mad
 
 | Records | Trips at most | To fetch | To work out what to fetch |
 | --- | --- | --- | --- |
-| 1 million | 3 | 230 kB | 0.2 ms |
-| 10 million | 4 | 280 kB | 0.2 ms |
+| 1 million | 3 | 240 kB | 0.2 ms |
+| 10 million | 4 | 290 kB | 0.3 ms |
 
 Moving on from there needs only what is new. `node tools/data/measure.ts` does this again.
 
@@ -102,3 +102,4 @@ The compiler works on several sets at the same time and leaves alone those that 
 - **Borders that change.** Counties and countries have the borders of today. A place can have other outlines at other dates, but nobody has added them.
 - **When something came to be known.** A record can say it, but no set does so yet, and a view cannot ask what was known in a given year.
 - **How exact a place is.** A place in a tile is good to about a ten millionth of the width of the tile. For something seen from all over the Earth that is half a metre. The record has it exactly.
+- **"Perhaps" in the picture.** The page says when a thing was only perhaps there. The engine gets those dates with each tile, but only roughly, because the contract has no place for them yet.

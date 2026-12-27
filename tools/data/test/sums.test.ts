@@ -1,3 +1,4 @@
+import { moment, onDate, stretchOf } from '@hkp/contract';
 import { describe, expect, it } from 'vitest';
 import { fill, plainName, sum } from '../sums.ts';
 
@@ -24,7 +25,12 @@ describe('sums in a recipe', () => {
   it('make a moment out of the parts of a date', () => {
     expect(work('date(year, 7, 1)')).toBeCloseTo(1912 + 182 / 366, 9);
     // a whole number would stand for the whole year
-    expect(Number.isInteger(work('date(year)'))).toBe(false);
+    expect(stretchOf(work('date(year)') as number)).toEqual([onDate(1912), onDate(1912)]);
+    // and what is read back is the same to the second
+    expect(moment(work('date(year, 4, 15, 2, 20)') as number)).toEqual({
+      ...onDate(1912, 4, 15),
+      second: 8400,
+    });
   });
   it('say what is wrong', () => {
     expect(() => work('reps + 1')).toThrow('There is no column "reps"');

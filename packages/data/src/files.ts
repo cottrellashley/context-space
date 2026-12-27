@@ -1,5 +1,6 @@
 import type { Role, Sure, Vec3 } from '@hkp/contract';
 import type { Columns } from './columns.ts';
+import type { Written } from './times.ts';
 
 /**
  * What the compiler writes and the reader reads.
@@ -11,7 +12,7 @@ import type { Columns } from './columns.ts';
  * directory knows where every tile of every pack is in place, scale and time. Both lie in files of no more than `FILE`
  * bytes, and no part goes over the end of one.
  */
-export const FORMAT = 'block@1';
+export const FORMAT = 'block@2';
 /** The most records in a page, and lines in a page of the directory. */
 export const PAGE = 128;
 export const LEAF = 256;
@@ -128,10 +129,9 @@ export interface TileHead {
   readonly radius: number | null;
   readonly closest: number;
   readonly widest: number;
-  /** In decimal years, and `null` where it is open. */
-  readonly from: number | null;
-  readonly to: number | null;
-  /** The whole year that the dates in the tile are counted from. */
+  readonly from: Written;
+  readonly to: Written;
+  /** The day that the dates in the tile are counted from. */
   readonly epoch: number;
   readonly count: number;
 }
@@ -144,8 +144,8 @@ export interface TileColumns extends Columns {
   /** Three for each piece, in metres from the middle of the tile. */
   readonly place: Float32Array;
   /**
-   * In years from the epoch, and infinite where it is open. Adding the epoch gives back the very number that was written,
-   * to the last digit. So where one thing ends and the next begins, both have the same date in every tile.
+   * In seconds from the start of the epoch, and infinite where it is open. Any day that there has ever been is exact in
+   * that. So where one thing ends and the next begins there is no gap, and nothing is there twice.
    */
   readonly since: Float64Array;
   readonly until: Float64Array;
@@ -188,17 +188,17 @@ export interface Kept {
   readonly sure: Sure;
   readonly page?: string;
   readonly links?: readonly { readonly as: string; readonly to: string }[];
-  /** Its regions by what they are to it. Each step is `[from, to, lon, lat, radius]`, or with x, y, z in space. */
+  /** Its regions by what they are to it. Each step is `[from, to, lon, lat, up, radius]`, or with x, y, z in space. */
   readonly where: readonly {
     readonly role: Role;
     readonly in: string;
     readonly place?: string;
-    readonly steps: readonly (readonly (number | null)[])[];
+    readonly steps: readonly (readonly [from: Written, to: Written, ...place: (number | null)[]])[];
   }[];
   /** What was counted, and `[from, to, value]` for each count. */
   readonly values?: {
     readonly of: string;
-    readonly steps: readonly (readonly (number | null)[])[];
+    readonly steps: readonly (readonly [from: Written, to: Written, value: number | null])[];
     /** For each step, why it has no number. */
     readonly gaps?: readonly (Gap | null)[];
   };

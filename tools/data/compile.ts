@@ -1,8 +1,34 @@
 import { createHash } from 'node:crypto';
-import { type Globe, metres, type Role, type Sure, type Vec3, years } from '@hkp/contract';
-import { GAPS, type Gap, type Kept, type Outline, ROLES, type SetAbout, type Sort } from '@hkp/data';
+import {
+  alongPath,
+  between,
+  type Globe,
+  type Moment,
+  metres,
+  order,
+  type Role,
+  type Sure,
+  secondsBetween,
+  secondsLater,
+  type Vec3,
+  years,
+} from '@hkp/contract';
+import {
+  GAPS,
+  type Gap,
+  type Kept,
+  momentIn,
+  momentsOf,
+  type Outline,
+  ROLES,
+  type SetAbout,
+  type Sort,
+  type Written,
+  written,
+  yearsFrom2000,
+} from '@hkp/data';
 import type { Pieces } from '@hkp/data/make';
-import { type Stay, stay } from './dates.ts';
+import { onward, type Stay, stay } from './dates.ts';
 import { middleOf, outlineOf } from './outline.ts';
 import { type Folder, type Recipe, rolesOf, type Thing, type Where, wrongIn } from './recipe.ts';
 import { bytesOf, hashOf, type Lined, type Rings, type Table, tableOf } from './rows.ts';
@@ -26,7 +52,7 @@ export interface Spot {
 /** The records of other sets that this one can name as a place, at one date or another. */
 export type Places = Map<
   string,
-  readonly { readonly from: number; readonly to: number; readonly spot: Spot }[]
+  readonly { readonly from: Moment; readonly to: Moment; readonly spot: Spot }[]
 >;
 
 /** Why a row was left out. */
@@ -71,8 +97,8 @@ export interface Tools {
 }
 
 interface Step {
-  readonly from: number;
-  readonly to: number;
+  readonly from: Moment;
+  readonly to: Moment;
   readonly spots: readonly (Spot | undefined)[];
   readonly surely: Stay['surely'];
   readonly words: string | undefined;
@@ -98,7 +124,7 @@ interface Draft {
 /** Views from which a place is still told apart: forty times as wide as it is. */
 const AS_WIDE = 40;
 /** What moves on a globe is cut into parts no longer than this, so that it does not go through the ground. */
-const PART = 200_000;
+export const PART = 200_000;
 
 const isNumber = (v: number): boolean => !Number.isNaN(v);
 const toNumber = (v: Value): number => (v === undefined || v === '' ? Number.NaN : Number(v));
@@ -155,14 +181,14 @@ export async function compile({ id: set, path, recipe: told }: Folder, tools: To
     throw new Error(`None of the ${read()} rows could be used. ${JSON.stringify(left)}`);
   tools.called[set] = Object.fromEntries(built.records.map((r) => [r.id.slice(set.length + 1), r.name]));
   for (const p of built.pieces) {
-    const at = p.from.findIndex((v, i) => Number.isNaN(v) || !(p.to[i]! >= v));
+    const at = p.key.findIndex((_, i) => !(secondsBetween(momentIn(p.from, i), momentIn(p.to, i)) >= 0));
     if (at >= 0) throw new Error(`${built.records[p.key[at]!]!.id} ends before it begins`);
   }
   const about: SetAbout = {
     ...{ id: set, name: recipe.name, about: recipe.about, subjects: recipe.subjects, source: recipe.source },
     ...(recipe.mind && { mind: recipe.mind }),
     records: built.records.length,
-    pieces: built.pieces.reduce((n, p) => n + p.from.length, 0),
+    pieces: built.pieces.reduce((n, p) => n + p.key.length, 0),
     ...(unplaced && { left: { rows: unplaced, ...(lost && { part: tidy(lost / (lost + kept))! }) } }),
   };
   return {
@@ -289,10 +315,10 @@ function readThing(
     if (!time) return drop('no date');
     const drawn = { shape, path };
     let lost: string | undefined;
-    const spotsAt = (k: number, year: number): (Spot | undefined)[] => {
+    const spotsAt = (k: number, when: Moment): (Spot | undefined)[] => {
       const spots: (Spot | undefined)[] = [];
       for (const [role, where] of roles) {
-        const spot = where(row, year, drawn, k);
+        const spot = where(row, when, drawn, k);
         if (typeof spot === 'string') lost = spot;
         else spots[ROLES.indexOf(role)] = spot;
       }
@@ -319,7 +345,7 @@ function readThing(
     };
     // the points of a way are spread evenly over its time, so one for each day falls on its day
     const points = onWay && path ? path.length / 2 : 1;
-    const each = (time.to - time.from) / points;
+    const each = secondsBetween(time.from, time.to) / points;
     return {
       ...{ id: plainName(String(key)), kind: String(kind(row) ?? ''), name: String(called) },
       sure: (sure(row) ?? 'measured') as Sure,
@@ -332,8 +358,8 @@ function readThing(
       },
       shape: shape?.length ? shape : undefined,
       steps: Array.from({ length: points }, (_, k): Step => {
-        const from = k ? time.from + each * k : time.from;
-        const to = k === points - 1 ? time.to : from + each;
+        const from = k ? secondsLater(time.from, each * k) : time.from;
+        const to = k === points - 1 ? time.to : secondsLater(time.from, each * (k + 1));
         const surely = points > 1 ? ([from, to] as const) : time.surely;
         return { ...step, from, to, surely, words: time.words, spots: k ? spotsAt(k, from) : spots };
       }),
@@ -344,7 +370,7 @@ function readThing(
 /** Gives a place for a row, or the name of the one that it could not find, or nothing if the row has none. */
 type Find = (
   row: Row,
-  year: number,
+  when: Moment,
   drawn: { readonly shape: Lined['shape'] | undefined; readonly path: Lined['path'] | undefined },
   point: number,
 ) => Spot | string | undefined;
@@ -362,13 +388,14 @@ function readWhere(
   };
   if (typeof where === 'string') {
     const name = f(where);
-    return (row, year) => {
+    return (row, when) => {
       const id = name(row);
       if (id === undefined) return undefined;
       const all = places.get(String(id));
       if (!all) return String(id);
       // a place can have moved or grown, so the one that held at the date is taken, or the nearest
-      const gap = (p: (typeof all)[number]): number => Math.max(p.from - year, 0, year - p.to);
+      const gap = (p: (typeof all)[number]): number =>
+        Math.max(between(when, p.from), 0, between(p.to, when));
       return all.reduce((best, p) => (gap(p) < gap(best) ? p : best)).spot;
     };
   }
@@ -413,15 +440,15 @@ function onGround(lon: number, lat: number, up: number, [equator, pole]: readonl
   return [r * Math.cos(a), r * Math.sin(a), ((wide * pole ** 2) / equator ** 2 + up) * high];
 }
 
-const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+export const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** Lists that grow, for the pieces of one kind in one frame. */
 class Growing {
   readonly place: number[] = [];
   readonly by: number[] = [];
-  readonly from: number[] = [];
-  readonly to: number[] = [];
-  readonly surely: number[] = [];
+  readonly from: Moment[] = [];
+  readonly to: Moment[] = [];
+  readonly surely: Moment[] = [];
   readonly gap: number[] = [];
   rough = false;
   readonly radius: number[] = [];
@@ -479,25 +506,25 @@ function build(
   const outlines = new Map<string, { rough: Outline; fine: Outline }>();
   const seen = seenFrom(thing, drafts, way);
   drafts.forEach((d, key) => {
-    d.steps.sort((a, b) => a.from - b.from || a.to - b.to || a.line - b.line);
+    d.steps.sort((a, b) => order(a.from, b.from) || order(a.to, b.to) || a.line - b.line);
     const steps = d.steps.filter((s, i) => {
       const last = d.steps[i - 1];
-      if (!last || s.from > last.from || (way === 'still' && s.to > last.to)) return true;
+      if (!last || order(s.from, last.from) > 0 || (way === 'still' && order(s.to, last.to) > 0)) return true;
       leave('twice', s.line, d.name);
       return false;
     });
     const ends = steps.map((s, i) => {
-      if (way === 'still') return s.to > s.from ? s.to : s.from + (lasts ?? 0);
+      if (way === 'still') return order(s.to, s.from) > 0 ? s.to : onward(s.from, lasts ?? 0);
       const next = steps[i + 1];
-      if (!next) return lasts === undefined ? s.to : s.from + lasts;
+      if (!next) return lasts === undefined ? s.to : onward(s.from, lasts);
       // as long as nobody knows whether the next one has begun, this one may still hold
-      return way === 'holds' ? Math.max(next.from, next.surely[0]) : next.from;
+      return way === 'holds' ? latest(next.from, next.surely[0]) : next.from;
     });
     const surely = steps.map((s, i): Stay['surely'] => {
       const next = way === 'still' ? undefined : steps[i + 1];
       const last = next ? next.from : ends[i] === s.to ? s.surely[1] : ends[i]!;
       // it was there for certain no longer than it was there at all
-      return [s.surely[0], Math.min(last, ends[i]!)];
+      return [s.surely[0], earliest(last, ends[i]!)];
     });
     if (!nameAt.has(d.name)) nameAt.set(d.name, names.push(d.name) - 1);
     const sort = sortOf(d.kind);
@@ -513,21 +540,25 @@ function build(
         const g = groups.get(group) ?? new Growing(spot.in, sort, words.length);
         groups.set(group, g);
         const next = way === 'moves' ? steps[i + 1]?.spots[role] : undefined;
-        const round = !!frames.get(spot.in)?.radii;
-        const parts = next && round ? Math.ceil(apart(spot.at, next.at) / PART) || 1 : 1;
+        const frame = frames.get(spot.in);
+        const parts = next && frame?.radii ? Math.ceil(apart(spot.at, next.at) / PART) || 1 : 1;
+        const long = secondsBetween(s.from, ends[i]!);
+        const at = (k: number): { when: Moment; at: Vec3 } => {
+          if (!k) return { when: s.from, at: spot.at };
+          if (k === parts) return { when: ends[i]!, at: (next ?? spot).at };
+          const when = secondsLater(s.from, (long * k) / parts);
+          const along = [[s.from, spot.told] as const, [ends[i]!, next!.told] as const];
+          return { when, at: alongPath({ along }, frame!, when).at };
+        };
         for (let k = 0; k < parts; k++) {
-          const [a, b] = [
-            next ? partWay(spot.at, next.at, k / parts, round) : spot.at,
-            next && partWay(spot.at, next.at, (k + 1) / parts, round),
-          ];
-          g.place.push(...a);
-          g.by.push(...(b ?? a));
-          if (b) g.moves = true;
-          const long = ends[i]! - s.from;
-          g.from.push(parts > 1 ? s.from + (long * k) / parts : s.from);
-          g.to.push(parts > 1 ? s.from + (long * (k + 1)) / parts : ends[i]!);
-          const [first, last] = parts > 1 ? [g.from.at(-1)!, g.to.at(-1)!] : surely[i]!;
-          if (first > g.from.at(-1)! || last < g.to.at(-1)!) g.rough = true;
+          const [a, b] = [at(k), at(k + 1)];
+          g.place.push(...a.at);
+          g.by.push(...b.at);
+          if (next) g.moves = true;
+          g.from.push(a.when);
+          g.to.push(b.when);
+          const [first, last] = parts > 1 ? [a.when, b.when] : surely[i]!;
+          if (order(first, a.when) > 0 || order(last, b.when) < 0) g.rough = true;
           g.surely.push(first, last);
           g.gap.push(s.gap ? GAPS.indexOf(s.gap) + 1 : 0);
           g.radius.push(spot.radius);
@@ -553,7 +584,7 @@ function build(
       ...(measure && {
         values: {
           of: measure.id,
-          steps: steps.map((s, i) => [ended(s.from), ended(ends[i]!), tidy(s.value)]),
+          steps: steps.map((s, i) => [written(s.from), written(ends[i]!), tidy(s.value)]),
           ...(steps.some((s) => s.gap) && { gaps: steps.map((s) => s.gap ?? null) }),
         },
       }),
@@ -588,11 +619,11 @@ function build(
         frame,
         sort,
         place: Float64Array.from(g.place),
-        from: Float64Array.from(g.from),
-        to: Float64Array.from(g.to),
+        from: momentsOf(g.from),
+        to: momentsOf(g.to),
       },
       ...(g.moves && { by: Float64Array.from(g.by) }),
-      ...(g.rough && { surely: Float64Array.from(g.surely) }),
+      ...(g.rough && { surely: momentsOf(g.surely) }),
       ...(g.gap.some(Boolean) && { gap: Uint8Array.from(g.gap) }),
       ...{ radius: Float32Array.from(g.radius), rank, over: see(seen.over)! },
       ...(close?.some((v) => v > 0) && { close }),
@@ -604,15 +635,6 @@ function build(
     };
   });
   return { sorts, names, areas, outlines, pieces, records };
-}
-
-/** A point on the way from one place to the next. On a globe it follows the ground. */
-function partWay(a: Vec3, b: Vec3, t: number, round: boolean): Vec3 {
-  const mix = (k: 0 | 1 | 2): number => a[k] + (b[k] - a[k]) * t;
-  const at: Vec3 = [mix(0), mix(1), mix(2)];
-  if (t === 0 || t === 1 || !round) return at;
-  const by = (Math.hypot(...a) * (1 - t) + Math.hypot(...b) * t) / Math.hypot(...at);
-  return [at[0] * by, at[1] * by, at[2] * by];
 }
 
 /** From how far off, and while how much time goes by, each record is seen. Not a number where its size decides. */
@@ -630,11 +652,11 @@ function seenFrom(
   const [place, time, weight] = [new Float64Array(n * 3), new Float64Array(n), new Float64Array(n)];
   const picked: number[] = [];
   drafts.forEach(({ steps }, i) => {
-    let [from, to, w, area, far] = [Infinity, -Infinity, -Infinity, 0, 0];
+    let [from, to, w, area, far] = [steps[0]!.from, steps[0]!.to, -Infinity, 0, 0];
     const first = steps[0]!.spots.find(Boolean)!;
     for (const s of steps) {
-      from = Math.min(from, s.from);
-      to = Math.max(to, s.to);
+      from = earliest(from, s.from);
+      to = latest(to, s.to);
       if (isNumber(s.weight)) w = Math.max(w, s.weight);
       for (const spot of s.spots) if (spot) area = Math.max(area, spot.radius);
       if (way === 'moves') far = Math.max(far, apart(first.at, (s.spots.find(Boolean) ?? first).at));
@@ -643,18 +665,13 @@ function seenFrom(
       if (isNumber(s.over)) over[i] = s.over;
     }
     // what lasts is worth showing as long as it stays for a quarter of a second
-    if (!over[i]) over[i] = Math.min(3e38, 4 * (to - from));
+    if (!over[i]) over[i] = Math.min(3e38, 4 * between(from, to));
     place.set(
       first.at.map((v) => (Number.isFinite(v) ? v : 0)),
       i * 3,
     );
-    time[i] = !Number.isFinite(from)
-      ? Number.isFinite(to)
-        ? to
-        : 0
-      : Number.isFinite(to)
-        ? (from + to) / 2
-        : from;
+    const ends = [yearsFrom2000(from), yearsFrom2000(to)].filter(Number.isFinite);
+    time[i] = ends.length ? (ends[0]! + ends.at(-1)!) / 2 : 0;
     weight[i] = isNumber(w) && w > -Infinity ? w : far;
     if (!isNumber(rank[i]!) && (thing.weight || !area)) picked.push(i);
   });
@@ -672,7 +689,8 @@ function seenFrom(
   return { rank, over, close };
 }
 
-const ended = (year: number): number | null => (Number.isFinite(year) ? year : null);
+export const earliest = (a: Moment, b: Moment): Moment => (order(b, a) < 0 ? b : a);
+export const latest = (a: Moment, b: Moment): Moment => (order(b, a) > 0 ? b : a);
 const tidy = (v: number): number | null => (isNumber(v) ? Number(v.toPrecision(9)) : null);
 
 /** The places of a record in one role. Steps that stay where they were are told once. */
@@ -680,27 +698,26 @@ function whereOf(
   role: Role,
   spots: readonly (Spot | undefined)[],
   steps: readonly Step[],
-  ends: readonly number[],
+  ends: readonly Moment[],
 ): Kept['where'] {
   const first = spots.find(Boolean);
   if (!first) return [];
-  const out: (number | null)[][] = [];
-  let last: Spot | undefined;
+  const out: [from: Written, to: Written, ...place: (number | null)[]][] = [];
+  let [last, until] = [undefined as Spot | undefined, undefined as Moment | undefined];
   const place = spots.every((s) => !s || s.place === first.place) ? first.place : undefined;
   spots.forEach((s, i) => {
-    const [from, to] = [ended(steps[i]!.from), ended(ends[i]!)];
+    const [from, to] = [steps[i]!.from, ends[i]!];
     if (!s) {
       last = undefined;
       return;
     }
     const same = last?.radius === s.radius && last.told.every((v, k) => v === s.told[k]);
-    const before = out[out.length - 1];
-    if (same && before && before[1] === from) before[1] = to;
+    if (same && until && order(until, from) === 0) out.at(-1)![1] = written(to);
     else {
       const radius = Number.isFinite(s.radius) ? Math.round(s.radius) : null;
-      out.push([from, to, ...s.told.map((v) => Number(v.toFixed(5))), radius]);
+      out.push([written(from), written(to), ...s.told.map((v) => Number(v.toFixed(5))), radius]);
     }
-    last = s;
+    [last, until] = [s, to];
   });
   return [{ role, in: first.in, ...(place && { place }), steps: out }];
 }
@@ -718,9 +735,7 @@ export function hashOfMade({
     for (const list of [
       p.place,
       p.by,
-      p.from,
-      p.to,
-      p.surely,
+      ...[p.from, p.to, p.surely].flatMap((m) => (m ? [m.day, m.second] : [])),
       p.gap,
       p.radius,
       p.rank,

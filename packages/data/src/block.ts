@@ -1,4 +1,4 @@
-import { type Event, type Globe, pointIn, type Vec3, yearOf } from '@hkp/contract';
+import { type Event, type Gathered, type Globe, type Moment, pointIn, type Vec3 } from '@hkp/contract';
 import { away, awayInTime, SIDES } from './box.ts';
 import { type Columns, readColumns } from './columns.ts';
 import {
@@ -16,8 +16,9 @@ import {
   type TileWords,
   type Tree,
 } from './files.ts';
-import { ballOf, type Hidden, hiddenIn, type Things, thingsOf } from './hidden.ts';
+import { ballOf, hiddenIn, type Things, thingsOf } from './hidden.ts';
 import type { Outline } from './outline.ts';
+import { yearsFrom2000 } from './times.ts';
 import { type Get, Gone, getFrom, open, Recent } from './wire.ts';
 
 /** An event in plain numbers, and how far round it to look. */
@@ -26,15 +27,15 @@ export interface Look {
   /** In metres along the axes of the frame. */
   readonly at: Vec3;
   readonly across: number;
-  readonly year: number;
-  /** So many years before and after the date count as near it. */
+  readonly when: Moment;
+  /** So many years before and after the date count as near it. For a picture that is half of what it covers. */
   readonly stretch: number;
   /** Years that go by in a second. What is over in a moment is left out while time runs fast. */
   readonly pace: number;
 }
 export const lookAt = (e: Event, frame: Globe, { stretch = 0, pace = 0 } = {}): Look => ({
   ...{ in: e.in, at: pointIn(frame, e.at), across: e.across },
-  ...{ year: yearOf(e.when), stretch, pace: Math.abs(pace) },
+  ...{ when: e.when, stretch, pace: Math.abs(pace) },
 });
 
 /** One line of the directory: a tile, or a page with more lines. */
@@ -68,15 +69,8 @@ export interface Want {
   readonly id: string;
   readonly line: Line;
   readonly worth: number;
-}
-
-/**
- * Things that a view does not show one by one, because they are over too soon or too small. There is always a mark for
- * them, so that nothing is missing without a word.
- */
-export interface Gathered extends Hidden {
-  /** What they are, if they are all of one sort. */
-  readonly sort?: Sort;
+  /** Which of the views is the first that needs it. */
+  readonly first: number;
 }
 
 /** Which sorts of which packs to look at, from `Block.only`. */
@@ -150,7 +144,7 @@ export class Block {
 
   /**
    * What a view needs and does not have yet, with what it would miss most at the front. Give it the events that lie ahead
-   * as well, the nearest first. It only looks at what is in memory and can be asked in every picture. With `all`, it names
+   * as well, the nearest first. What only they need comes later. It only looks at what is in memory and can be asked in every picture. With `all`, it names
    * the tiles that are here as well.
    */
   want(
@@ -162,11 +156,11 @@ export class Block {
       this.#walk(view, (id, line, worth) => {
         if (!all && this.#tiles.has(id)) return;
         if (only && !line.page && !only.has(`${line.pack}/${line.sort}`)) return;
-        const w = worth / (1 + i);
-        if (w > (wants.get(id)?.worth ?? 0)) wants.set(id, { id, line, worth: w });
+        const had = wants.get(id);
+        if (!had || worth > had.worth) wants.set(id, { id, line, worth, first: had?.first ?? i });
       });
     });
-    return [...wants.values()].sort((a, b) => b.worth - a.worth);
+    return [...wants.values()].sort((a, b) => b.worth / (1 + b.first) - a.worth / (1 + a.first));
   }
 
   /** The tiles that a view reaches and that are here. */
@@ -203,11 +197,13 @@ export class Block {
       view,
       (id, line) => {
         const things = line.page ? undefined : here(id);
-        if (things) for (const h of hiddenIn(things, view)) out.push({ ...h, sort: this.sortOf(line) });
+        const { kind } = this.sortOf(line);
+        if (things) for (const h of hiddenIn(things, view)) out.push({ ...h, kind, in: view.in });
       },
       (l, box) => {
         const why = l.over < view.pace ? 'over too soon' : 'too small';
-        out.push({ why, count: l.pieces, ...ballOf(box), ...(!l.page && { sort: this.sortOf(l) }) });
+        const kind = l.page ? undefined : this.sortOf(l).kind;
+        out.push({ why, count: l.pieces, ...ballOf(box), ...(kind && { kind }), in: view.in });
       },
     );
     return out;
@@ -221,7 +217,7 @@ export class Block {
   ): void {
     const root = this.file.frames[view.in];
     if (!root) return;
-    const reach = view.across * 0.75;
+    const [reach, year] = [view.across * 0.75, yearsFrom2000(view.when)];
     const top: Line = {
       ...{ page: true, pack: 0, sort: 0, spot: root, room: 0, names: 0, count: 0, pieces: 0 },
       ...{ rank: Infinity, over: Infinity },
@@ -240,7 +236,7 @@ export class Block {
         const hidden = l.rank < view.across || l.over < view.pace;
         if (hidden && !gather) return;
         const far = away(page.box, i, ...view.at);
-        const off = awayInTime(page.box, i, view.year);
+        const off = awayInTime(page.box, i, year);
         if (far > reach || off > view.stretch) return;
         if (hidden) {
           gather!(l, page.box.subarray(i * SIDES, (i + 1) * SIDES));

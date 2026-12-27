@@ -1,6 +1,6 @@
 /**
  * A box round a part of the block: three numbers for the place and one for the time where it begins, and the same where
- * it ends. Many boxes lie one after the other in one array.
+ * it ends. Time is told in years after the start of 2000. Many boxes lie one after the other in one array.
  */
 export const SIDES = 8;
 

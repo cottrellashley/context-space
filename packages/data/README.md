@@ -12,10 +12,12 @@ This package finds what is at an event, and fetches it. It runs in a browser and
 | A measured map, such as heights | `(await Fields.open('/fields')).get('moon-heights')`. `tile(cell)` brings a tile, and `value(up)` a single number. When `fields.renewed` is called, `stands(tile)` says which tiles to let go |
 
 ```ts
+import { moment } from '@hkp/contract';
 import { Block, lookAt, near, sayNear } from '@hkp/data';
 
 const block = await Block.open('/block');
-const view = lookAt({ in: 'earth', at: [-73.97, 40.75, 0], across: 60_000, when: 1912 }, earth, { stretch: 5 });
+const when = moment('1912-11-05');
+const view = lookAt({ in: 'earth', at: [-73.97, 40.75, 0], across: 60_000, when }, earth, { stretch: 5 });
 for (const { about, best } of await near(block, earth, view)) {
   for (const one of best) {
     const { name } = await block.record(one.pack, one.key);
@@ -27,3 +29,5 @@ for (const { about, best } of await near(block, earth, view)) {
 `npm run data -- build` writes the files that it reads. What is in them is in [files.ts](src/files.ts), and why it is so is in [How data is kept and found](../../docs/data.md). For measured maps that is [field.ts](src/field.ts) and [How measured maps come in](../../docs/measured-maps.md).
 
 Before the engine fetches a tile, it knows what it costs: `bytes` over the line, `room` in memory, and what else it `needs`.
+
+A date is a `Moment` of the contract. In a tile it is a number of seconds from the start of a day, and that day is the `epoch` of the tile. In a record it is the number of its day, or `[day, second]`, and `unwritten` turns that into a `Moment`.
