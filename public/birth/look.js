@@ -89,7 +89,7 @@ export async function makeLook(canvas, opts = {}) {
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}, clock) {
-    const s = state(years, clock); const turned = clock?.turned ?? years; const k = { exposure: 140, even: 0.36, bloom: 0.07, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.32, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.45, relief: 0.6, stride: 0.8, glare: 1, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
+    const s = state(years, clock); const turned = clock?.turned ?? years; const k = { exposure: 140, even: 0.36, bloom: 0.05, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.32, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.45, relief: 0.6, stride: 0.8, glare: 1, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
     put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, Math.max(-5, Math.min(5, turned - (prevYears ?? turned)))); prevYears = turned;
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;

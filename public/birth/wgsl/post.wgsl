@@ -38,7 +38,7 @@ struct Out2 { @location(0) col: vec4f, @location(1) dep: vec4f };
 @fragment fn up(in: Full) -> @location(0) vec4f {      // a is the smaller, wider glow and b the sharper one
   let p = 1.0 / vec2f(textureDimensions(a)); var s = vec3f(0.0);
   for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) { s += textureSampleLevel(a, lin, in.uv + vec2f(f32(x), f32(y)) * p, 0.0).rgb * (2.0 - abs(f32(x))) * (2.0 - abs(f32(y))) / 16.0; } }
-  return vec4f(mix(textureSampleLevel(b, lin, in.uv, 0.0).rgb, s, 0.62), 1.0);
+  return vec4f(mix(textureSampleLevel(b, lin, in.uv, 0.0).rgb, s, 0.78), 1.0);
 }
 // AgX, after Troy Sobotka, in Benjamin Wrensch's short form, with a little more contrast.
 fn agx(v0: vec3f) -> vec3f {
