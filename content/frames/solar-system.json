@@ -1,0 +1,90 @@
+{
+  "id": "solar-system",
+  "name": "The Solar System",
+  "in": "milky-way",
+  "kind": "space",
+  "across": "2 ly",
+  "time": [
+    "4568 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "8178 pc",
+    "eccentricity": 0,
+    "inclination": 180,
+    "node": 180,
+    "nearest": 0,
+    "start": 0,
+    "days": 84000000000.0
+  },
+  "turn": {
+    "kind": "still",
+    "turn": [
+      -0.373820806502,
+      0.334192173402,
+      0.644789400841,
+      0.576905732704
+    ]
+  },
+  "lamp": {
+    "light": {
+      "keys": [
+        [
+          "4568 Ma",
+          0.7
+        ],
+        [
+          "3000 Ma",
+          0.79
+        ],
+        [
+          "2000 Ma",
+          0.86
+        ],
+        [
+          "1000 Ma",
+          0.93
+        ],
+        [
+          "0 Ma",
+          1
+        ]
+      ],
+      "between": "straight"
+    },
+    "warmth": {
+      "keys": [
+        [
+          "4568 Ma",
+          5600
+        ],
+        [
+          "0 Ma",
+          5772
+        ]
+      ],
+      "between": "straight"
+    },
+    "radius": {
+      "keys": [
+        [
+          "4568 Ma",
+          610000000.0
+        ],
+        [
+          "0 Ma",
+          695700000.0
+        ]
+      ],
+      "between": "straight"
+    }
+  },
+  "sources": [
+    "gravity-2019",
+    {
+      "source": "gough-1981",
+      "where": "the light of the young Sun"
+    }
+  ]
+}

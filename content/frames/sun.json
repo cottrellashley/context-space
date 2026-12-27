@@ -1,0 +1,31 @@
+{
+  "id": "sun",
+  "name": "The Sun",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    695700000,
+    695700000
+  ],
+  "across": "27828000 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "turn": {
+    "kind": "spin",
+    "north": [
+      0.122353493,
+      -0.03103787,
+      0.992001146
+    ],
+    "days": 25.379994924,
+    "start": 23.075408
+  },
+  "sources": [
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}

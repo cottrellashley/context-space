@@ -1,0 +1,31 @@
+{
+  "id": "earth-moon",
+  "name": "The Earth and the Moon",
+  "in": "solar-system",
+  "kind": "space",
+  "across": "3000000 km",
+  "time": [
+    "4540 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "1.00000261 au",
+    "eccentricity": 0.01671123,
+    "inclination": -1.531e-05,
+    "node": 0.0,
+    "nearest": 102.93768193,
+    "start": 357.52688973,
+    "days": 365.259647155,
+    "drift": {
+      "node": 0.0,
+      "nearest": 0.32327364
+    }
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    }
+  ]
+}

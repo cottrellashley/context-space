@@ -1,0 +1,11 @@
+{
+  "name": "@hkp/contract",
+  "version": "0.1.0",
+  "private": true,
+  "description": "The words that everything in the block universe shares: when, where, how closely, and how a thing draws itself there.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./wgsl/*": "./wgsl/*"
+  }
+}

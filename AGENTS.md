@@ -1,10 +1,29 @@
 # Brief for an agent working in this repository
 
-## What this is
+There are two things in here. The new codebase is being built from the ground up, and the old site stays live until it
+is ready.
+
+## The new codebase
+
+The Human Knowledge Project: all of space and all of time as one block that a person moves through, for browsers on a
+computer. Start with [docs/architecture.md](docs/architecture.md), then
+[the contract](packages/contract/README.md).
+
+- `packages/` and `apps/` are the engine. `content/` is what is in the block. Content imports `@hkp/contract` and
+  nothing else, and the engine never imports content. A test holds this line.
+- Everything drawn follows from the event alone. No form keeps anything from the picture before.
+- Smoothness comes first. When there is not time for everything, the detail gives way.
+- `npm run check` has to pass: style, types and tests.
+- Look at what you made on a real graphics chip, near and far, early and late, before you say it is done.
+- Everything a person reads, on the site and in these pages, is in short plain sentences.
+
+## The old site
+
+Everything below is about `public/`.
 
 Theory Space: a static, single-page site for self-study, with one owner who reads it mostly on an iPhone. It was
 built as a Claude artifact. `public/` holds the finished files of that artifact, and Vercel serves them as they are.
-There is no build step and there are no dependencies. Do not add a framework or a bundler without being asked.
+It has no build step and no dependencies of its own.
 
 The source of the version before this one is in the git history at commit `f6fbed2`. It does not build this version.
 
