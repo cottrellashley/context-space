@@ -65,6 +65,7 @@ export interface Found {
   /** The kinds, and those settings that are round one spot. Only the workers know all of them. */
   readonly nature: Nature;
   readonly looks: Looks;
+  readonly kinds: ReadonlyMap<string, Kind>;
   readonly hands: readonly Hand[];
   /** What a place was like in a year. If it has been grown there, `id` says as what. */
   scene(lon: number, lat: number, year: number, id?: string): Scene | undefined;
@@ -106,6 +107,7 @@ export async function gather(): Promise<Found> {
   return {
     nature: { settings: wholeEarth({ ...all, settings: round }).settings, kinds: drawnKinds(all) },
     looks: all.looks,
+    kinds: byName,
     hands,
     scene: (lon, lat, year, id) => {
       const map = then(lon, lat, year);

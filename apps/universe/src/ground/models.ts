@@ -187,7 +187,8 @@ function beast(k: number, saurian: boolean): Model {
   const leg = (x: number, z: number, to: number, thick: number): void => {
     green.tube(
       [0, 0.5, 1].map((u) => ({
-        at: [x + 0.02 * Math.sin(u * 3), u * to, z] as Vec,
+        // the thigh is inside of the body
+        at: [x * (1 - 0.12 * u) + 0.02 * Math.sin(u * 3), u * (to + 0.08), z * (1 - 0.4 * u)] as Vec,
         tall: thick * (0.7 + 0.6 * u),
         wide: thick * (0.7 + 0.6 * u),
       })),
