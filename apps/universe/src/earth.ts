@@ -10,6 +10,7 @@ import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
 import index from '../../../packages/assets/src/history/data/borders.json' with { type: 'json' };
 import waysUrl from '../../../packages/assets/src/history/data/ways.json?url';
 import { Closer } from './closer.ts';
+import { WIDEST } from './coasts.ts';
 import { iceNorth, iceSouth, molten, oceans, plants } from './data.ts';
 import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
@@ -226,7 +227,7 @@ export class Earth {
     const year = toYear(ago);
     // the one that comes next is asked for before it is reached
     const near = periods.filter((p) => p.from <= year + slack && (p.to > year - slack || p.to >= 2026));
-    for (const p of near) this.#ask({ want: 'borders', url: p.url, ids });
+    for (const p of near) this.#ask({ want: 'borders', url: p.url, today: todayUrl, ids });
     return near.filter((p) => p.from <= year && (p.to > year || p.to >= 2026)).map((p) => p.url);
   }
   loaded(ago: number): boolean {
@@ -372,7 +373,7 @@ export class Earth {
     const when = Math.min(ago / 1e6, 3999);
     const coast = {
       ...{ kind, when, fade: soil, mode: 0 },
-      ...{ wide: clamp(size * 0.028, 3, 17), line: clamp(size / 420, 0.45, 1.15) },
+      ...{ wide: clamp(size * 0.028, 3, 17), line: clamp(size / 420, 0.45, 1.15), widest: WIDEST },
     };
     const whole = seas && lands.whole;
     // from close by the coasts of today come more finely still, and the coarser ones are left out where those are
@@ -415,12 +416,16 @@ export class Earth {
       // an island that lies on none of them comes last
       lay(whole ? lands.loose : lands.mesh, kind, when, soil, { ...coast, ...masked, mode: 2 });
     });
-    if (closer.length) chip.use(this.#land, { ...same, ...coast, masked: 0, mode: 2 });
-    for (const { mesh, seen } of closer) {
-      if (!mesh) continue;
-      chip.tell(this.#land, { fade: soil * seen });
-      chip.triangles(mesh);
-    }
+    // from here on it is known what is land, and nothing but that is painted over
+    chip.marking(() => {
+      if (closer.length) chip.use(this.#land, { ...same, ...coast, masked: 0, mode: 2 });
+      for (const { mesh, seen } of closer) {
+        if (!mesh) continue;
+        chip.tell(this.#land, { fade: soil * seen });
+        chip.triangles(mesh);
+      }
+      if (fine) lay(now.over, 2, 0, 1 - ground.frostly!, masked);
+    });
     const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
     if (people > 0 && this.#ways) {
       const year = toYear(ago);
@@ -433,20 +438,20 @@ export class Earth {
           : clamp((year - WAYS_AT[i - 1]!) / (WAYS_AT[i]! - WAYS_AT[i - 1]!)),
       ];
       const big = 2 ** Math.round(Math.log2(clamp((size * D) / 7, 0.35, 3)) * 2) / 1;
-      lay(this.#have.get(waysUrl)?.mesh, 3, 0, people * smooth(60, 160, size), {
-        row,
-        big: Math.sqrt(big) * 0.9,
-      });
+      const seen = people * smooth(60, 160, size);
+      chip.over(
+        () => lay(this.#have.get(waysUrl)?.mesh, 3, 0, seen, { row, big: Math.sqrt(big) * 0.9 }),
+        false,
+      );
     }
-    if (fine) lay(now.over, 2, 0, 1 - ground.frostly!, masked);
     if (o.states && ago < 5600) {
       for (const url of this.#periods(ago, clamp(o.soft * 14, 4, 260))) {
         const p = this.#have.get(url);
         if (!p) continue;
         p.used = this.#clock;
         const year = toYear(ago);
-        lay(p.mesh, 4, year, o.fade, {}, p.runs);
-        chip.nearest(() => {
+        chip.over(() => {
+          lay(p.mesh, 4, year, o.fade, {}, p.runs);
           chip.use(this.#edge, {
             ...same,
             kind: 4,

@@ -1,6 +1,19 @@
 import { type Ages, type CoastMap, type CoastSquare, dated, greyOf, heightsOf, riversOf } from '@hkp/nature';
-import { coastOf } from './coasts.ts';
+import { coastOf, markOf } from './coasts.ts';
 import { lakeNames, shoreIn, shoreMap } from './ground/tables.ts';
+import {
+  ashore,
+  bordersOf,
+  hems,
+  ISLANDS,
+  outToSea,
+  REACH,
+  reachOf,
+  shared,
+  type Use,
+  Water,
+  wetSide,
+} from './hems.ts';
 import { type Relief, reliefOf, streamsOf } from './relief.ts';
 import { type Coast, loose, type Piece, seams } from './seams.ts';
 import { FINE, landOf, type Shore, shoreOf } from './seas.ts';
@@ -18,6 +31,7 @@ import {
   seat,
   steps,
   strokes,
+  type Tag,
   widened,
 } from './shapes.ts';
 import { type Plate, swung, type Turn, turnAt } from './turns.ts';
@@ -79,7 +93,12 @@ export type Ask =
       readonly more: readonly string[];
       readonly ids?: undefined;
     }
-  | { readonly want: 'borders'; readonly url: string; readonly ids: readonly string[] }
+  | {
+      readonly want: 'borders';
+      readonly url: string;
+      readonly today: string;
+      readonly ids: readonly string[];
+    }
   | {
       readonly want: 'who';
       readonly url: string;
@@ -145,6 +164,22 @@ async function coast({ row, column, grade }: Square): Promise<Pick<Answer, 'mesh
   }
 }
 
+let waters: Promise<Water> | undefined;
+/** What is water on the coarser map of today, which is read once. */
+const water = (url: string): Promise<Water> => {
+  waters ??= fetch(url)
+    .then((r) => r.json())
+    .then(
+      (today) =>
+        new Water(
+          (today.shapes as Shape[])
+            .filter((s) => s.kind === 'coast' || s.kind === 'lake')
+            .map((s) => closed(steps(s.ring, today.step))),
+        ),
+    );
+  return waters;
+};
+
 async function answer(q: Ask): Promise<Answer> {
   if (q.want === 'who') {
     const all = (kept.get(q.url) ?? []).filter((s) => s.from <= q.year && s.to > q.year);
@@ -153,6 +188,16 @@ async function answer(q: Ask): Promise<Answer> {
       const size = s.rings.reduce((a, r) => a + area(r), 0);
       if (size < least && s.rings.reduce((o, r) => o !== inside(r, q.lon, q.lat), false))
         [who, least] = [s.id, size];
+    }
+    if (who < 0 && waters) {
+      const near = ashore(
+        all.map((s) => s.rings),
+        await waters,
+        q.lon,
+        q.lat,
+        reachOf(q.year),
+      );
+      who = all[near]?.id ?? -1;
     }
     return { want: q.want, url: q.url, who };
   }
@@ -232,11 +277,13 @@ async function answer(q: Ask): Promise<Answer> {
     for (const kind of kinds) {
       const mine = all.filter((s) => s.kind === kind);
       const tag = [kinds.indexOf(kind), 0, 0] as const;
+      const marks = kind === 'coast' ? (ring: number[]) => [markOf(area(ring)), 0, 0] as const : () => tag;
       const holes = mine.filter((s) => s.hole);
       for (const s of mine) {
         if (s.hole) continue;
         const own = holes.filter((h) => inside(s.flat, h.flat[0]!, h.flat[1]!)).map((h) => h.flat);
-        (kind === 'coast' ? land : over).add([closed(s.flat), ...own], tag);
+        const ring = closed(s.flat);
+        (kind === 'coast' ? land : over).add([ring, ...own], marks(ring));
         if (kind === 'coast' || kind === 'lake') strokes(s.flat, tag, edges, true);
       }
     }
@@ -285,7 +332,9 @@ async function answer(q: Ask): Promise<Answer> {
       values: { wide: regions.length, tall, data: values },
     };
   }
-  const number = new Map((q.ids ?? []).map((id, i) => [id, i]));
+  if (q.want !== 'borders') throw new Error(q.want);
+  const wet = await water(q.today);
+  const number = new Map(q.ids.map((id, i) => [id, i]));
   // what is still there today has no end
   const spans = (data.spans as Span[])
     .map((s) => (s.to >= 2025 ? { ...s, to: 9999 } : s))
@@ -294,7 +343,7 @@ async function answer(q: Ask): Promise<Answer> {
   const held = [];
   const starts = new Set(spans.map((s) => `${number.get(s.polity)} ${s.from}`));
   const ends = new Set(spans.map((s) => `${number.get(s.polity)} ${s.to}`));
-  const uses = new Map<number, [number, number][]>();
+  const uses = new Map<number, Use[]>();
   for (const s of spans) {
     const id = number.get(s.polity)!;
     const rings = s.rings.map(ring).filter((r) => r.length >= 6);
@@ -303,31 +352,57 @@ async function answer(q: Ask): Promise<Answer> {
     // a state that only changes its shape does so at once, and one that begins or ends comes and goes
     const begins = !ends.has(`${id} ${s.from}`);
     const stops = !starts.has(`${id} ${s.to}`) && s.to < 9999;
-    for (const g of groups) land.add(g, [id, s.from + (begins ? 0.25 : 0), s.to + (stops ? 0.25 : 0)]);
-    for (const r of s.rings)
+    const [from, to] = [s.from + (begins ? 0.25 : 0), s.to + (stops ? 0.25 : 0)];
+    const [reach, ours] = [reachOf(s.to), shared(s.from, s.to)];
+    for (const [outer, ...holes] of groups) {
+      // a lake is no hole in a nation, for what is water is known better than from its map
+      const g = [outer!, ...holes.filter((h) => !wet.fills(h))];
+      land.add(g, [id, from, to]);
+      // the part of the first number behind the point is half of how far out it is from the edge, and in our time land that
+      // belongs to nobody on the map counts as near
+      const end: Tag = [id + (0.5 * (ours ? REACH : reach)) / ISLANDS, from, to];
+      for (const { inner, outer } of g.flatMap((r) => hems(r, wet, reach, ours)))
+        land.between(inner, outer, [id, from, to], end, true);
+    }
+    for (const r of s.rings) {
+      const own = ring(r);
+      if (area(own) < 0 && wet.fills(own)) continue;
       for (const l of r) {
-        const k = l < 0 ? ~l : l;
+        const [k, back] = [l < 0 ? ~l : l, l < 0];
         if (!uses.has(k)) uses.set(k, []);
-        uses.get(k)!.push([s.from, s.to]);
+        uses.get(k)!.push({ from: s.from, to: s.to, back });
       }
+    }
     const main = groups.map((g) => g[0]!).sort((a, b) => area(b) - area(a))[0];
     if (!main) continue;
     const [lon, lat, wide] = seat(main);
     labels.push({ id, from: s.from, to: s.to, lon, lat, wide, area: rings.reduce((a, r) => a + area(r), 0) });
   }
   kept.set(q.url, held);
-  // a line is there for as long as anybody has it, and is drawn once
-  for (const [k, list] of uses) {
-    list.sort((a, b) => a[0] - b[0]);
-    let [from, to] = list[0]!;
-    for (const [a, b] of [...list.slice(1), [Number.POSITIVE_INFINITY, 0] as [number, number]]) {
-      if (a <= to) to = Math.max(to, b);
-      else {
-        strokes(lines[k]!, [0, from, to], edges, false);
-        [from, to] = [a, b];
-      }
+  // a line is there for as long as anybody has it, and is drawn once. Where it comes to a shore it goes on out over that
+  const nameOf = (x: number, y: number): string => `${x.toFixed(3)} ${y.toFixed(3)}`;
+  const shores = new Map<string, Set<number>>();
+  const tips = new Set<string>();
+  lines.forEach((line, k) => {
+    const last = line.length - 2;
+    const sides = [wetSide(line, wet, 1), wetSide(line, wet, -1)];
+    for (const [at, piece] of [
+      [0, 0],
+      [last, last / 2 - 1],
+    ] as const) {
+      const name = nameOf(line[at]!, line[at + 1]!);
+      tips.add(name);
+      if (sides.some((s) => s[piece])) shores.set(name, (shores.get(name) ?? new Set()).add(k));
     }
-  }
+  });
+  for (const [k, list] of uses)
+    for (const { line, from, to } of bordersOf(lines[k]!, list, wet)) {
+      const open = (x: number, y: number): boolean => {
+        const name = nameOf(x, y);
+        return !tips.has(name) || [...(shores.get(name) ?? [])].some((m) => m !== k);
+      };
+      strokes(outToSea(line, wet, open), [0, from, to], edges, false);
+    }
   const mesh = land.mesh();
   const lines_ = { ends: new Float32Array(edges) };
   return { want: q.want, url: q.url, mesh, runs: runsOf(mesh), lines: lines_, labels };

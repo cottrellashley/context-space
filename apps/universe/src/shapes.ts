@@ -31,15 +31,22 @@ export class Cutter {
   #points: number[] = [];
   #order: number[] = [];
 
-  /** Rings are flat lists of longitude and latitude in degrees. The first is the edge and the others are holes in it. */
-  add(rings: readonly Flat[], tag: Tag): void {
+  /**
+   * Rings are flat lists of longitude and latitude in degrees. The first is the edge and the others are holes in it. Points in
+   * one line with those beside them are left out, unless `bent` tells of a place for each point where they are not.
+   */
+  add(
+    rings: readonly Flat[],
+    tag: Tag,
+    bent?: (lon: number, lat: number) => readonly [number, number],
+  ): void {
     const flat: number[] = [];
     const holes: number[] = [];
     rings.forEach((r, i) => {
       if (i) holes.push(flat.length / 2);
       for (const v of r) flat.push(v);
     });
-    const cut = earcut(flat, holes, 2);
+    const cut = earcut(bent ? flat.flatMap((v, i) => (i % 2 ? [] : bent(v, flat[i + 1]!))) : flat, holes, 2);
     const seat = new Map<string, number>();
     const start = this.#points.length / 6;
     const put = (lon: number, lat: number): number => {
@@ -72,11 +79,11 @@ export class Cutter {
       else work.push(c, middle(c, a), b, middle(c, a), a, b);
     }
   }
-  /** What lies between two outlines with as many points, each with numbers of its own. */
-  between(a: Flat, b: Flat, own: Tag, other: Tag): void {
+  /** What lies between two outlines with as many points, each with numbers of its own, or between two lines if they are open. */
+  between(a: Flat, b: Flat, own: Tag, other: Tag, open = false): void {
     const n = a.length / 2;
     let last: number | undefined;
-    for (let i = 0; i <= n; i++) {
+    for (let i = 0; i <= n - (open ? 1 : 0); i++) {
       const [k, before] = [(i % n) * 2, ((i || n) - 1) * 2];
       const far = i ? sideways(a, before, k) : 0;
       // a long side is cut, so that it lies on the ball

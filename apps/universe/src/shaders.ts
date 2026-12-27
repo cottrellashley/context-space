@@ -109,9 +109,9 @@ const TURN = `
 /** A coast as an engraver of charts draws it, `d` pixels from the shore: a line, and finer ones that follow it out to sea. */
 const COAST = `
   uniform float line;
-  float coast(float d, float w, float front) {
-    float g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5), k = smoothstep(line, line + .8, d) > .5 ? smoothstep(.22, .42, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.;
-    k = max(k, smoothstep(line + .7, line - .4, d)); return d < 2.2 && d > line + .7 ? 0. : k; }`;
+  float coast(float d, float w, float front, float l, float fine) {
+    float g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5), k = smoothstep(l, l + .8, d) > .5 ? smoothstep(.22 + fine, .42 + fine, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.;
+    k = max(k, smoothstep(l + .7, l - .4, d)); return d < 2.2 && d > l + .7 ? 0. : k; }`;
 /** How much of the ground between two plates each of them had, in kilometres. All of it was land if they were near each other,
  * and the further inland their edge was, the further apart they could be. Where a sea opens it opens at once and not in shreds. */
 const FOLDED = `
@@ -135,7 +135,7 @@ export const LAND = [
   layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n, home; out vec4 seam; out float well; flat out vec3 own; flat out float life_; flat out vec4 way;
   uniform sampler2D ways; uniform vec2 row; uniform float up;
   void main() {
-    n = carried(p, t.x); home = p; own = t; life_ = there(t); way = vec4(0.); well = fract(t.x) * 2.; seam = vec4(0.);
+    n = carried(p, t.x); home = p; own = kind == 4 ? vec3(floor(t.x), t.yz) : t; life_ = there(t); way = vec4(0.); well = fract(t.x) * 2.; seam = vec4(0.);
     if (kind == 0 && t.x > 1024.) {
       // between two plates that lie next to each other today there was more ground, and it has been folded up since
       float mine = mod(t.x, 1024.); vec3 a = carried(p, mine), b = carried(p, floor(t.x / 1024.) - 1.); float apart = max(length(a - b) * 6371., .001), far = plain(p), mid = folded(apart, far), go = fract(t.x) < .5 ? 0. : mid < apart * .5 ? min(apart, mid + 200.) : apart;
@@ -160,7 +160,9 @@ export const LAND = [
   }
   vec3 wash(float id) { float h = hash(vec3(id * 1.37, id * .73, 5.)); return h < .27 ? ochre : h < .52 ? warm : h < .76 ? mind : maths; }
   void main() {
-    gl_FragDepth = 0.; vec3 u = normalize(n); if (dot(u, eye) < 1.) discard;
+    // what is painted later finds here where there is land, and nations go on from their own edge to a shore near it
+    gl_FragDepth = kind == 1 ? own.x : kind == 2 ? step(own.x, 1.5) : kind == 3 ? .9 : kind == 4 ? well < .001 ? .9 : .46 - .45 * well : 0.;
+    vec3 u = normalize(n); if (dot(u, eye) < 1.) discard;
     vec3 v = frame * u; float a = 1., shore = 0.; vec3 c;
     if (seas > .5) {
       // what is land goes by the older maps, and so do the lines along its coast, which are drawn first
@@ -168,7 +170,7 @@ export const LAND = [
       vec3 h = normalize(home); float base = seam.z > 0. ? min(seam.x + (3. * seam.x + 60.) * smoothstep(0., 150., min(seam.y, seam.z - seam.y)), folded(seam.z, seam.x) - min(seam.y, seam.z - seam.y)) : plain(h), rest = seam.z > 0. ? seam.z - seam.y : mode == 2 ? 1e3 : well * 39., ends = seam.z > 0. ? min(seam.w, rest) : rest, km = length(vec2(dFdx(base), dFdy(base))) * dpr, least = min(length(dFdx(h)), length(dFdy(h))) * 6371. * dpr; ends -= least * line;
       if (mode == 1) {
         float d = -min(inland(h, base, least, 3.), ends) / max(km, least * .5), front = front_(u), w = wide * front; if (d > (seam.z > 0. ? line + 1. : w) || d < -4.) discard; d = max(d, 0.);
-        float k = coast(d, w, front) * smoothstep(0., .8, well); gl_FragDepth = d / (wide + 2.); o = vec4(ink * k, k) * fade; return;
+        float k = coast(d, w, front, line, 0.) * smoothstep(0., .8, well); gl_FragDepth = d / (wide + 2.); o = vec4(ink * k, k) * fade; return;
       }
       gl_FragDepth = mode == 2 ? .8 : (seam.z > 0. ? .1 : 0.) + .5 * max(1. - (seam.z > 0. ? min(seam.w, rest) : rest) / 38.9, 0.); float in_ = min(inland(h, base, least, 6.), ends), d = in_ / max(length(vec2(dFdx(in_), dFdy(in_))) * dpr, least * .15); a = smoothstep(-.5, .5, d * dpr); shore = smoothstep(line + .7, line - .4, abs(d)); if (a + shore < .01) discard;
     }
@@ -180,7 +182,7 @@ export const LAND = [
       float eN = frostN + (fbm(u * 6.) - .5) * 14. * smoothstep(0., 8., frostN), eS = frostS + (fbm(u * 6. + 9.) - .5) * 14. * smoothstep(0., 8., frostS);
       c = mix(c, ice, max(smoothstep(-.4, .4, lat - eN + 3.), smoothstep(-.4, .4, -lat - eS + 3.)) * frostly * .95);
       vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .9); c = toned(c, t, (hi_ - .5) * mix(.55, .05, dark * risen) * relief * (1. - white * .7) + b, chalk(.82), even(v));
-    } else if (kind == 2) { c = toned(own.x < 1.5 ? sea : ice, v, 0., .7); a = own.x < 1.5 ? left_(normalize(home)) : .94; }
+    } else if (kind == 2) { c = toned(own.x < 1.5 ? sea : ice, v, 0., .7); a = own.x < 1.5 ? left_(normalize(home)) : .94; if (a < .004) discard; }
     else if (kind == 3) {
       // small strokes, closer together where more of the land was used
       float s = asin(clamp(u.y, -1., 1.)) * 57.29578, lo = atan(-u.z, u.x) * 57.29578 * cos(floor(s * big) / big / 57.29578); vec2 g = vec2(lo, s) * big, id = floor(g), f = fract(g) - .5; float h = hash(vec3(id, 3.)), h2 = hash(vec3(id, 8.));
@@ -195,21 +197,26 @@ export const LAND = [
  * follow a coast at a distance come out whole, as an engraver of charts would draw them. */
 export const EDGE = [
   `${HEAD}${TURN}${COASTS}${FRONT}${LEFT}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 r; layout(location=2) in vec3 t; uniform vec2 page; uniform float wide, dpr, seas; out vec2 q; flat out float l_; out float alive; flat out float front;
+  layout(location=0) in vec3 p; layout(location=1) in vec3 r; layout(location=2) in vec3 t; uniform vec2 page; uniform float wide, dpr, seas, widest; out vec2 q; flat out vec2 room; flat out float l_, w_; out float alive; flat out float front;
   void main() {
     float mine = mod(t.x, 1024.); vec3 a = carried(p, mine), b = carried(r, mine); alive = there(t); q = vec2(0.); l_ = 0.; if (kind == 1) alive *= left_(normalize(p + r));
     // the edge of a plate is a coast only where the land of that age reaches it, and where no other plate is near that lies next to it today
     if (seas > .5 && alive > .002) alive *= step(0., min(plain(p), plain(r))) * (t.x > 1024. ? step(800., length(a - carried(p, floor(t.x / 1024.) - 1.)) * 6371.) : 1.);
     if (alive < .002 || dot(a, eye) < 1. || dot(b, eye) < 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
     vec4 A = laid(a), B = laid(b); vec2 u = A.xy / A.w * page * .5, v = B.xy / B.w * page * .5, d = v - u; float l = length(d); d = l > 1e-4 ? d / l : vec2(1., 0.);
-    front = front_(a); float w = max(wide * front, 1.6) + 1.5; vec2 s = vec2(gl_VertexID & 1, gl_VertexID >> 1); vec2 at = mix(u - d * w, v + d * w, s.x) + vec2(-d.y, d.x) * (s.y * 2. - 1.) * w; q = vec2(mix(-w, l + w, s.x), (s.y * 2. - 1.) * w); l_ = l;
+    // a fine coast says how much open water there is where a piece of it begins and where it ends
+    front = front_(a); room = kind == 1 && t.x > 0. ? vec2(floor(t.x) / 1023., fract(t.x)) * widest * lens.y * page.y * .5 / vec2(A.w, B.w) : vec2(1e4);
+    w_ = max(min(wide * front, max(room.x, room.y) * 1.3), 1.6); float w = w_ + 1.5; vec2 s = vec2(gl_VertexID & 1, gl_VertexID >> 1); vec2 at = mix(u - d * w, v + d * w, s.x) + vec2(-d.y, d.x) * (s.y * 2. - 1.) * w; q = vec2(mix(-w, l + w, s.x), (s.y * 2. - 1.) * w); l_ = l;
     gl_Position = vec4(at / page * 2., 0., 1.);
   }`,
   `${HEAD}${INK}${COAST}
-  in vec2 q; flat in float l_; in float alive; flat in float front; out vec4 o; uniform float wide, fade; uniform int mode;
+  in vec2 q; flat in vec2 room; flat in float l_, w_; in float alive; flat in float front; out vec4 o; uniform float wide, fade; uniform int mode;
   void main() {
-    float d = length(vec2(q.x - clamp(q.x, 0., l_), q.y)); if (d > max(wide * front, 1.6) + 1.) discard; gl_FragDepth = d / (wide + 2.);
-    float k = (mode == 0 ? coast(d, wide * front, front) : smoothstep(line + .6, line - .5, d)) * alive;
+    // the borders of nations are drawn over what is painted already, and only on land
+    float on = clamp(q.x, 0., l_), d = length(vec2(q.x - on, q.y)); if (d > w_ + 1.) discard; gl_FragDepth = mode == 1 ? .99 - .04 * d / (wide + 2.) : d / (wide + 2.);
+    // where there is little water the shore is drawn with a finer pen, or nothing of the water would be left
+    float free = mix(room.x, room.y, on / max(l_, 1e-3));
+    float k = (mode == 0 ? coast(d, min(wide * front, free * .85), front, line * mix(.3, 1., smoothstep(1.5, 11., free)), room.x < 9e3 ? .07 : 0.) : smoothstep(line + .6, line - .5, d)) * alive;
     if (k < .01) { if (mode == 0) { o = vec4(0.); return; } discard; }
     o = vec4((mode == 2 ? dark > .5 ? mix(sea * vec3(1.4, 2., 2.4), ink, .15) : sea * vec3(.22, .48, .74) : ink) * k, k) * fade;
   }`,

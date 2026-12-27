@@ -1,5 +1,5 @@
 import type { CoastMap, CoastSquare } from '@hkp/nature';
-import { Cutter, grouped, inside, type Lines, type Mesh, onBall, plainer, type Tag } from './shapes.ts';
+import { area, Cutter, grouped, inside, type Lines, type Mesh, onBall, plainer, type Tag } from './shapes.ts';
 
 /**
  * The fine coasts of today, made ready for the globe one square of the map after another. What is in a file are lines with land
@@ -11,6 +11,8 @@ export const GRADES = [0.018, 0.009, 0.0045] as const;
 const SMALL = 2.5;
 /** The sides of a square are cut into steps of so many degrees, or they would not lie on the ball as those next to them do. */
 const SIDE = 0.5;
+/** The lines round an island go out as far as so many times what it measures from its middle. */
+const RINGS = 1.8;
 /** Since always and for ever, in millions of years ago. */
 const [ALWAYS, EVER] = [1e5, -1];
 const NOW = 2026;
@@ -24,6 +26,8 @@ interface Line {
   readonly at: Flat;
   /** Whether it ends where it began, and that point is then there twice. */
   readonly shut: boolean;
+  /** Whether nothing of it is known to go on: it is shut, or comes in over one side of the square and goes out over it again. */
+  readonly own: boolean;
 }
 interface Frame {
   readonly west: number;
@@ -112,8 +116,107 @@ function boxed(ring: Flat, box: readonly [number, number, number, number]): Flat
   return own;
 }
 
+/** The widest water that is still told from the open sea, from its middle to the shore, in degrees. */
+const OPEN = 0.6;
+/** Points of a shore are looked for in cells of so many degrees, and a long piece of it has one at every so many. */
+const [NEAR, EVERY] = [0.1, 0.04];
+/** What of a round may lie on land for it still to count as water: bends of a shore are no straits. */
+const LOOSE = 1 - 0.75 ** 2;
+/**
+ * How much room there is on the water's side of each point of the shores, in degrees: how large a round of water fits between it
+ * and the next shore. The lines have land on their left, and are flat lists of degrees. `flat` is how long a degree to the east
+ * is against one to the north.
+ */
+export function roomOf(lines: readonly Flat[], flat: number): Float32Array[] {
+  const [xs, ys]: [number[], number[]] = [[], []];
+  const cells = new Map<number, number[]>();
+  const cellOf = (x: number, y: number): number => Math.floor(x / NEAR) * 8192 + Math.floor(y / NEAR);
+  for (const l of lines)
+    for (let i = 0; i < l.length; i += 2) {
+      const [x, y] = [l[i]! * flat, l[i + 1]!];
+      const [u, v] = i ? [l[i - 2]! * flat, l[i - 1]!] : [x, y];
+      const parts = Math.max(1, Math.ceil(Math.hypot(x - u, y - v) / EVERY));
+      for (let j = 1; j <= parts; j++) {
+        const [px, py] = [u + ((x - u) * j) / parts, v + ((y - v) * j) / parts];
+        const key = cellOf(px, py);
+        const cell = cells.get(key);
+        if (cell) cell.push(xs.length);
+        else cells.set(key, [xs.length]);
+        xs.push(px);
+        ys.push(py);
+      }
+    }
+  return lines.map((l) => {
+    const n = l.length / 2;
+    const shut = l[0] === l[l.length - 2] && l[1] === l[l.length - 1];
+    /** Which way the water lies from the piece that begins at a point. */
+    const side = (i: number): readonly [number, number] => {
+      const [dx, dy] = [(l[i * 2 + 2]! - l[i * 2]!) * flat, l[i * 2 + 3]! - l[i * 2 + 1]!];
+      const long = Math.hypot(dx, dy) || 1;
+      return [dy / long, -dx / long];
+    };
+    return Float32Array.from({ length: n }, (_, i) => {
+      const [before, after] = [i ? i - 1 : shut ? n - 2 : 0, i < n - 1 ? i : shut ? 0 : n - 2];
+      const [[a, b], [c, d]] = [side(before), side(after)];
+      const long = Math.hypot(a + c, b + d) || 1;
+      const [nx, ny] = [(a + c) / long, (b + d) / long];
+      const [x, y] = [l[i * 2]! * flat, l[i * 2 + 1]!];
+      const [cx, cy] = [Math.floor(x / NEAR), Math.floor(y / NEAR)];
+      let least = OPEN;
+      // nothing that is farther off than its other side can be in the round
+      for (let ring = 0; (ring - 1) * NEAR < least * 2; ring++)
+        for (let p = -ring; p <= ring; p++)
+          for (let q = -ring; q <= ring; q += Math.abs(p) === ring ? 1 : ring * 2) {
+            const cell = cells.get((cx + p) * 8192 + cy + q);
+            if (!cell) continue;
+            for (const k of cell) {
+              const [dx, dy] = [xs[k]! - x, ys[k]! - y];
+              const out = dx * nx + dy * ny;
+              const rest = out * out - LOOSE * (dx * dx + dy * dy);
+              if (out > 1e-5 && rest > 0) least = Math.min(least, (out - Math.sqrt(rest)) / LOOSE);
+            }
+          }
+      return least;
+    });
+  });
+}
+/** Two shares of the widest room as one number. It is never nothing, for that is what lines have that know of no room. */
+export const packed = (a: number, b: number): number =>
+  Math.round(Math.min(1, a / OPEN) * 1023) + Math.min(1, Math.max(1e-3, b / OPEN)) * 0.999;
+/** The widest room in radii of the Earth, for the shader that reads them. */
+export const WIDEST = OPEN * (Math.PI / 180);
+
+/** Islands that lie close to one nation and belong to another, though the maps of the nations leave them out. */
+const APART: Readonly<Record<string, readonly [lon: number, lat: number]>> = {
+  samothrace: [25.58, 40.45],
+  symi: [27.83, 36.59],
+  nimos: [27.85, 36.66],
+  kastellorizo: [29.59, 36.15],
+  farmakonisi: [27.1, 37.29],
+  jersey: [-2.15, 49.21],
+  guernsey: [-2.58, 49.45],
+  sark: [-2.36, 49.43],
+  alderney: [-2.19, 49.72],
+  karimun: [103.4, 1.15],
+  'little karimun': [103.3, 1.13],
+  kinmen: [118.38, 24.46],
+  'little kinmen': [118.24, 24.43],
+  matsu: [119.94, 26.16],
+  baengnyeong: [124.69, 37.95],
+  daecheong: [124.7, 37.82],
+  yeonpyeong: [125.69, 37.67],
+};
+/**
+ * What land is marked with, for the nations. They go on from their own shore over whatever has a lower mark than theirs, which
+ * grows less with the distance: over an island farther than over the main land, and over those that lie apart not at all.
+ */
+const [ISLAND, MAIN, ALONE] = [0, 0.247, 0.5];
+/** The mark of a piece of land by its size in square degrees at the equator. */
+export const markOf = (size: number): number => (size < 1 ? ISLAND : MAIN);
+
 export interface Coast {
   readonly mesh: Mesh;
+  /** The first number of each piece is how much room there is on its water's side where it begins and where it ends. */
   readonly lines: Lines;
 }
 /**
@@ -147,14 +250,37 @@ export function coastOf(
     }
     const n = at.length;
     const shut = at[0] === at[n - 2] && at[1] === at[n - 1];
-    if (shut && Math.hypot((x1 - x0) * flat, y1 - y0) < least * SMALL) continue;
+    const [from, to] = [round(f, at[0]!, at[1]!), round(f, at[n - 2]!, at[n - 1]!)];
+    const own = shut || Math.floor(from / f.wide) === Math.floor(to / f.wide);
+    if (own && Math.hypot((x1 - x0) * flat, y1 - y0) < least * SMALL) continue;
     const plain = plainer(at, least, flat);
-    if (!shut || plain.length >= 8) lines.push({ of, at: plain, shut });
+    if (!shut || plain.length >= 8) lines.push({ of, at: plain, shut, own });
   }
   const degrees = (ring: Flat): Flat => ring.map((v) => v * step);
   const cutter = new Cutter();
+  const [west, north] = [column * cell - 180, 90 - row * cell];
+  const apart = Object.values(APART).filter(
+    ([x, y]) => x > west && x < west + cell && y < north && y > north - cell,
+  );
+  // what comes to the border goes on in the next square, and nobody here knows how far
+  const rim = (v: number, k: number): boolean => {
+    const from = k % 2 ? v - north + cell : v - west;
+    return Math.min(Math.abs(from), Math.abs(from - cell)) < step / 2;
+  };
+  // the sides are a little round while they are cut, for every point along them is needed to meet the next square
+  const half = cell / 2;
+  const bent = (x: number, y: number): readonly [number, number] => {
+    const [u, v] = [(x - west) / half - 1, (y - north) / half + 1];
+    return [u * (1.02 - 0.02 * v * v), v * (1.02 - 0.02 * u * u)];
+  };
   const lay = (rings: readonly Flat[], from: number, to: number): void => {
-    for (const all of grouped(rings.map(degrees))) cutter.add(all, [0, from, to]);
+    for (const all of grouped(rings.map(degrees))) {
+      const ring = all[0]!;
+      const size = area(ring);
+      const alone = size < 0.1 && apart.some(([x, y]) => inside(ring, x, y));
+      const mark = alone ? ALONE : ring.some(rim) ? MAIN : markOf(size);
+      cutter.add(all, [mark, from, to], bent);
+    }
   };
   lay(joined(f, lines, square.corner === 1), ALWAYS, EVER);
 
@@ -187,19 +313,25 @@ export function coastOf(
   });
 
   const ends: number[] = [];
-  for (const { of, at } of lines) {
+  const drawn = lines.map((l) => degrees(l.at));
+  const rooms = roomOf(drawn, flat);
+  lines.forEach(({ of, shut, own }, k) => {
     const some = parts[(of >> 1) - 1] ?? [];
-    const line = degrees(at);
+    const [line, room] = [drawn[k]!, rooms[k]!];
+    // round a small island there are only as many lines as it is worth. Of one at the border half may lie on the other side
+    const size = Math.abs(area(line)) * (shut ? 1 : 2);
+    const most = own && of === 1 ? Math.sqrt(size / Math.PI) * RINGS : OPEN;
     let a = onBall(line[0]!, line[1]!);
     for (let i = 2; i < line.length; i += 2) {
       const b = onBall(line[i]!, line[i + 1]!);
       const [x, y] = [(line[i - 2]! + line[i]!) / 2, (line[i - 1]! + line[i + 1]!) / 2];
       const part = some.find(({ box }) => !box || (x >= box[0] && y >= box[1] && x <= box[2] && y <= box[3]));
-      const tag: Tag = [0, part?.from ?? ALWAYS, part?.to ?? EVER];
+      const wide = packed(Math.min(room[i / 2 - 1]!, most), Math.min(room[i / 2]!, most));
+      const tag: Tag = [wide, part?.from ?? ALWAYS, part?.to ?? EVER];
       ends.push(...a, ...b, ...tag);
       a = b;
     }
-  }
+  });
   return { mesh: cutter.mesh(), lines: { ends: new Float32Array(ends) } };
 }
 
