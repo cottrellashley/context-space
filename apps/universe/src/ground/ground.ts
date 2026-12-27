@@ -17,7 +17,8 @@ import {
 import { add, cross, dot, type Mat, type Shape, STILL, turned, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
-import { beastOf } from './fauna.ts';
+import { creatureOf, flierOf } from './creatures.ts';
+import { beastOf, type Drawing } from './fauna.ts';
 import { personOf, SHADES, seedOf, shadeOf } from './folk.ts';
 import { built, type Form, forms } from './houses.ts';
 import { type Light, leafed } from './light.ts';
@@ -101,6 +102,9 @@ interface Crowd {
   readonly pace?: number;
   readonly awake?: Kin['awake'];
   readonly person?: boolean;
+  /** For what flies: how much of the time it beats its wings, and how broad they are in metres. */
+  readonly beats?: number;
+  readonly span?: number;
   /** Whether it is the one that was gone up to, which stands still. */
   readonly held?: true;
   readonly months?: readonly number[];
@@ -172,6 +176,8 @@ const REACH = 60;
 function told({ kinds, looks }: Known, kind: string): Pick<Other, 'name' | 'say' | 'person' | 'made'> {
   const { name, say, made } = kinds.get(kind)!;
   const person = looks[kind]!.shape === 'person';
+  // nobody catches up with what is in the air
+  if (looks[kind]!.shape === 'flier') return { name, say, person, made: '' };
   return { name, say, person, made: person ? 'skin-human' : (made.find((s) => COATS[s]) ?? '') };
 }
 /** Whoever is gone up to turns to the eye, and an animal shows its side. */
@@ -185,19 +191,19 @@ const facing = (look: Kin, seed: number): number =>
 function gaitOf(look: Kin, kind: string, seed: number, by: number): number {
   return look.shape === 'person' ? (shadeFor(kind, seed) + by * 0.98 + 0.01) / SHADES : by;
 }
-/** What one of a kind looks like, from close by or from further off. */
-function shapeFor(look: Kin, kind: string, seed: number, plain?: boolean): Shape {
-  const by = chance(seed, 3, 9);
-  if (look.shape === 'person' || look.shape === 'beast') {
-    const { fine, plain: far } = look.shape === 'person' ? personOf(kind, by < 0.5 ? 0 : 1) : beastOf(kind);
-    return plain ? far : fine;
-  }
-  const list = models[look.shape as keyof typeof models];
-  return list[Math.floor(by * list.length)]!.green;
+/** What one of a kind looks like, from close by and from further off. */
+function drawingOf(look: Kin, kind: string, seed: number): Drawing {
+  if (look.shape === 'person') return personOf(kind, chance(seed, 3, 9) < 0.5 ? 0 : 1);
+  if (look.shape === 'beast') return beastOf(kind);
+  return look.shape === 'flier' ? flierOf(kind, look.ratio) : creatureOf(kind, look.ratio);
 }
+const GOES: ReadonlySet<string> = new Set(['person', 'beast', 'creature', 'flier']);
+/** So high over the ground one flies, in metres. */
+const aloft = (look: Kin, seed: number): number => (look.shape === 'flier' ? 4 + 9 * chance(seed, 12, 7) : 0);
 /** Where the eye meets somebody, when it comes down on them as it does on a leaf: on the face of a person, on the side of an animal. */
 function skinOf({ look, kind, seed, at, tall, wide, turn, person }: Near): Vec {
-  const { data } = shapeFor(look, kind, seed);
+  const { fine, core } = drawingOf(look, kind, seed);
+  const { data } = fine;
   const [c, s] = [Math.cos(turn[0]), Math.sin(turn[0])];
   const P = (k: number): Vec => {
     let [x, y, z] = [data[k]! * wide, data[k + 1]! * tall, data[k + 2]! * wide];
@@ -210,7 +216,7 @@ function skinOf({ look, kind, seed, at, tall, wide, turn, person }: Near): Vec {
     return [c * x + s * z, y, c * z - s * x];
   };
   const way: Vec = [0, Math.cos(LEAN), Math.sin(LEAN)];
-  const from: Vec = [0, (person ? 0.9 : 0.78) * tall, 0];
+  const from: Vec = [0, core * tall, 0];
   let far = 0;
   for (let k = 0; k < data.length; k += 42) {
     const [a, b, d] = [P(k), P(k + 14), P(k + 28)];
@@ -697,17 +703,18 @@ export class Ground {
       .flatMap((p) => p.holds.map((h) => h.kind))
       .find((kind) => known.looks[kind]?.shape === 'person');
     // and of the animals one that can be gone into comes first
-    const beasts = all.filter(({ kind }) => known.looks[kind]!.shape !== 'person');
+    const beasts = all.filter(({ kind }) => !/^(person|flier)$/.test(known.looks[kind]!.shape));
+    const birds = all.filter(({ kind }) => known.looks[kind]!.shape === 'flier').slice(0, 1);
     const open = beasts.find(({ kind }) => known.kinds.get(kind)!.made.some((m) => COATS[m]));
     const rest = beasts.filter((b) => b !== open);
     const two = [...(people ? [{ kind: people }] : []), ...(open ? [open] : []), ...rest].slice(0, 2);
-    return two.flatMap(({ kind }, g) => {
+    return [...two, ...birds].flatMap(({ kind }, g) => {
       const look = known.looks[kind]!;
       const { high, wide } = known.nature.kinds[kind]!;
       const [least, most] = look.together ?? [1, 2];
       const n = clamp(Math.round(mix(least, Math.min(most, 6), chance(seed, g, 22))), 1, 6);
       const large = high[1];
-      const way = (g ? -0.6 : 0.28) + 0.4 * (chance(seed, g, 23) - 0.5);
+      const way = (g > 1 ? 0 : g ? -0.6 : 0.28) + 0.4 * (chance(seed, g, 23) - 0.5);
       const far = 7 + 3.2 * large + 6 * chance(seed, g, 24);
       return Array.from({ length: n }, (_, j) => {
         const i = seed + g * 100 + j;
@@ -719,7 +726,7 @@ export class Ground {
         const { at } = on.tile.ground;
         return {
           ...{ kind, key: `${kind} ${j}`, ...told(known, kind), seed: i },
-          ...{ look, at: [x, on.high - 0.03, z] as Vec },
+          ...{ look, at: [x, on.high - 0.03 + aloft(look, i), z] as Vec },
           turn: [facing(look, i), gaitOf(look, kind, i, chance(i, 1, 5)), 0] as Vec,
           ...{ tall: mix(high[0], high[1], u), wide: mix(wide[0], wide[1], u) },
           lean: this.#slope(on.tile, at[on.k * 3]!, at[on.k * 3 + 1]!),
@@ -738,7 +745,7 @@ export class Ground {
       const { things } = tile;
       for (const { kind, first, count } of things.runs) {
         const look = known.looks[kind];
-        if (!look?.pace || look.shape === 'house') continue;
+        if (!look?.pace || look.shape === 'house' || look.shape === 'flier') continue;
         for (let i = first; i < first + count; i++) {
           const [a, b, h] = [0, 1, 2].map((c) => things.at[i * 3 + c]!) as Three;
           const at = [0, 1, 2].map(
@@ -841,9 +848,9 @@ export class Ground {
       by: number,
       held?: true,
     ): void => {
-      if (look.shape === 'house') return;
       const away = Math.hypot(at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]);
-      const m = shapeFor(look, kind, i, (Math.max(tall, wide) * focal) / Math.max(away, 0.1) < 60);
+      const { fine, plain } = drawingOf(look, kind, i);
+      const m = (Math.max(tall, wide) * focal) / Math.max(away, 0.1) < 60 ? plain : fine;
       const { colours } = look;
       const colour = colours[Math.floor(chance(i, 9, 7) * colours.length)] ?? look.colour;
       const { pace = 1, awake = 'any' } = look;
@@ -853,7 +860,10 @@ export class Ground {
         look.shape === 'person' ? 6 : 5,
         1e6,
         [...at, wide, tall, wide, ...turn, ...blend(tint(colour), by < 0.3 ? warm! : paper!, 0.22)],
-        { pace: steps / 2, awake, person: look.shape === 'person', ...(held && { held }) },
+        {
+          ...{ pace: steps / 2, awake, person: look.shape === 'person', ...(held && { held }) },
+          ...(look.shape === 'flier' && { beats: flierOf(kind, look.ratio).beats, span: wide }),
+        },
       );
     };
     if (high < HOLD && !this.wet)
@@ -880,7 +890,8 @@ export class Ground {
         const look = known.looks[kind];
         if (!look) continue;
         const { grows } = known.nature.kinds[kind]!;
-        const list = look.shape === 'house' ? undefined : models[look.shape];
+        const goes = GOES.has(look.shape);
+        const list = goes || look.shape === 'house' ? [] : models[look.shape as keyof typeof models];
         for (let i = first; i < first + count; i++) {
           const part = grown(year, things.from[i]!, things.to[i]!, grows);
           if (part < 0.03) continue;
@@ -896,7 +907,7 @@ export class Ground {
           const by = (k: number): number => chance(things.seed[i]!, k, 7);
           // the last of the three says from how near it is there: 2 and its rank
           const turn = [things.turn[i]!, by(1), 2 + things.rank[i]!];
-          if (!list) {
+          if (look.shape === 'house') {
             if (large < 1.2) continue;
             const way = built[kind];
             if (way) {
@@ -930,6 +941,13 @@ export class Ground {
             if (!far) put(house.holes, 4, 1e6, n(blend(ink!, paper!, 0.25)), { outline: 0 });
             continue;
           }
+          if (goes) {
+            const who = things.seed[i]!;
+            const turn_: Vec = [turn[0]!, gaitOf(look, kind, who, turn[1]!), turn[2]!];
+            const over: Vec = [at[0]!, at[1]! + aloft(look, who), at[2]!];
+            if (this.#chosen?.key !== `${kind} ${who}`) goer(look, kind, who, over, tall, wide, turn_, by(4));
+            continue;
+          }
           const m = list[Math.floor(by(3) * list.length)]!;
           const cone = look.shape === 'conifer';
           const leafy = cone || look.shape === 'broadleaf';
@@ -938,22 +956,6 @@ export class Ground {
             cone ? ink! : paper!,
             cone ? 0.14 : 0.14 * by(5),
           );
-          const goes = look.shape === 'person' || look.shape === 'beast' || look.shape === 'saurian';
-          if (goes || look.shape === 'strider') {
-            const who = things.seed[i]!;
-            if (this.#chosen?.key !== `${kind} ${who}`)
-              goer(
-                look,
-                kind,
-                who,
-                at as unknown as Vec,
-                tall,
-                wide,
-                [turn[0], gaitOf(look, kind, who, turn[1]!), turn[2]] as unknown as Vec,
-                by(4),
-              );
-            continue;
-          }
           const across = wide * (look.shape === 'broadleaf' ? 1.2 : 1);
           const row = [...at, across, tall, across, ...turn];
           // those that are in leaf in the same months change together
@@ -1218,6 +1220,7 @@ export class Ground {
         const roam = c.pace ? 3 + c.pace * 2 : 0;
         const [leaves, turned] = c.months ? leafed(c.months, light.season, o.south) : [1, 0];
         const at = c.awake === 'day' ? 'day' : c.awake === 'any' || !c.awake ? 'any' : 'night';
+        const gone = roam ? (this.#walked[at] * c.pace!) / (roam * 2.2) : 0;
         return {
           ...same,
           off: from([0, 0, 0]),
@@ -1233,7 +1236,10 @@ export class Ground {
               ? (c.kind > 4 ? 0.7 : 1.6) * clamp(high, 1.2, 6) * smooth(0, 0.3, this.#turned)
               : 0,
           stay: c.held ? smooth(0, 1, this.#turned) : 0,
-          ...{ roam, leaves, turned, gone: roam ? (this.#walked[at] * c.pace!) / (roam * 2.2) : 0 },
+          ...{ roam, leaves, turned, gone },
+          // what is small beats its wings faster
+          beats: c.beats ?? 0,
+          beat: c.beats ? (gone * roam * 1.1) / Math.sqrt(c.span ?? 1) : 0,
           // people go in at night, and what hunts by night hides by day
           up: c.held
             ? 1

@@ -165,12 +165,12 @@ const OTHERWISE = ['stout', STOUT] as const;
 type Ring = readonly [x: number, y: number, tall: number, wide: number, tilt?: number];
 /** What the points of a part are marked with, so that they are drawn in another colour. The shader has the same numbers. */
 export const MARK = {
-  ...{ coat: 0, stripes: 50, dark: 99, horn: -99 },
+  ...{ coat: 0, scales: 40, stripes: 50, dark: 99, horn: -99 },
   ...{ skin: 70, lips: 80, hair: 60, white: 110, under: 30 },
 } as const;
 
 /** A smooth way through all the rings, in so many steps between two of them. */
-function smoothed(rings: readonly Ring[], steps: number): Ring[] {
+export function smoothed(rings: readonly Ring[], steps: number): Ring[] {
   const out: Ring[] = [];
   const at = (i: number): Ring => rings[Math.min(rings.length - 1, Math.max(0, i))]!;
   for (let i = 0; i < rings.length - 1; i++)
@@ -189,12 +189,15 @@ function smoothed(rings: readonly Ring[], steps: number): Ring[] {
   return out;
 }
 /** A body along places in space, closed at both ends. */
+/** By how much each place of a part goes along with a step, or with a beat of the wings. */
+export type Sway = (p: Vec) => number;
 export function limb(
   m: Maker,
   line: readonly { readonly at: Vec; readonly tall: number; readonly wide: number }[],
   cols: number,
   mark: number,
   side: Vec = [0, 0, 1],
+  sway?: Sway,
 ): void {
   const n = line.length - 1;
   const frame = line.map((p, i) => {
@@ -203,7 +206,7 @@ export function limb(
     return { ...p, s, u: cross(s, t) };
   });
   const [a, b] = [frame[0]!, frame[n]!];
-  rounds(m, [{ ...a, tall: 1e-4, wide: 1e-4 }, ...frame, { ...b, tall: 1e-4, wide: 1e-4 }], cols, mark);
+  rounds(m, [{ ...a, tall: 1e-4, wide: 1e-4 }, ...frame, { ...b, tall: 1e-4, wide: 1e-4 }], cols, mark, sway);
 }
 /** The skin over rounds whose own directions are known. */
 function rounds(
@@ -217,20 +220,28 @@ function rounds(
   }[],
   cols: number,
   mark: number,
+  sway?: Sway,
 ): void {
-  m.skin(
-    (i, j) => {
-      const { at, tall, wide, s, u } = frame[i]!;
-      const a = (j / cols) * Math.PI * 2;
-      return add(add(at, u, Math.cos(a) * tall), s, Math.sin(a) * wide);
-    },
-    frame.length - 1,
-    cols,
-    (i) => (mark === MARK.stripes ? [mark + frame[i]!.at[0], 0] : [mark, 0]),
-  );
+  const at_ = (i: number, j: number): Vec => {
+    const { at, tall, wide, s, u } = frame[i]!;
+    const a = (j / cols) * Math.PI * 2;
+    return add(add(at, u, Math.cos(a) * tall), s, Math.sin(a) * wide);
+  };
+  m.skin(at_, frame.length - 1, cols, (i, j) => [
+    mark === MARK.stripes ? mark + frame[i]!.at[0] : mark,
+    sway ? sway(at_(i, j)) : 0,
+  ]);
 }
 /** A horn, an ear or a tail: thick at its root and thin at its end. */
-export function taper(m: Maker, way: readonly Vec[], thick: number, mark: number, flat = 1, cols = 6): void {
+export function taper(
+  m: Maker,
+  way: readonly Vec[],
+  thick: number,
+  mark: number,
+  flat = 1,
+  cols = 6,
+  sway?: Sway,
+): void {
   const n = way.length - 1;
   limb(
     m,
@@ -240,7 +251,23 @@ export function taper(m: Maker, way: readonly Vec[], thick: number, mark: number
     }),
     cols,
     mark,
+    [0, 0, 1],
+    sway,
   );
+}
+/** Brings a drawing to the size of one, and its facings with it. `by` is what the steps go by. */
+export function fitted(data: Float32Array, ux: number, uy: number, x0 = 0, by = ux): Float32Array {
+  for (let i = 0; i < data.length; i += 14) {
+    data[i] = (data[i]! - x0) * ux;
+    data[i + 1] = data[i + 1]! * uy;
+    data[i + 2] = data[i + 2]! * ux;
+    data[i + 10] = data[i + 10]! * by;
+    for (const o of [3, 6]) {
+      const n = unit([data[i + o]! / ux, data[i + o + 1]! / uy, data[i + o + 2]! / ux]);
+      for (let c = 0; c < 3; c++) data[i + o + c] = n[c]!;
+    }
+  }
+  return data;
 }
 
 function drawn(name: string, b: Beast, fine: boolean): Shape {
@@ -321,6 +348,8 @@ function drawn(name: string, b: Beast, fine: boolean): Shape {
       const stand = z > 0 ? 0.02 : -0.03;
       const L = b.leg;
       const pillar = b.foot === 'pillar';
+      // the legs that stand across from each other step together
+      const way: Sway = (p) => (((z > 0 === hind ? -1 : 1) * 0.3) / T) * Math.max(0, 0.75 - p[1]);
       const bend = pillar ? 0.012 : 0.05;
       const line: readonly (readonly [number, number, number, number])[] = hind
         ? [
@@ -351,6 +380,8 @@ function drawn(name: string, b: Beast, fine: boolean): Shape {
         }),
         shin,
         b.stripes ? MARK.stripes : MARK.coat,
+        [0, 0, 1],
+        way,
       );
       const paw = b.foot === 'paw';
       const at = (y: number, more = 0): Vec => [line[0]![0] + more, y, z * w * line[0]![3]];
@@ -364,6 +395,8 @@ function drawn(name: string, b: Beast, fine: boolean): Shape {
         ],
         shin,
         paw || pillar ? MARK.coat : MARK.dark,
+        [0, 0, 1],
+        way,
       );
     }
   // ---- the tail
@@ -539,6 +572,8 @@ function drawn(name: string, b: Beast, fine: boolean): Shape {
 export interface Drawing {
   readonly fine: Shape;
   readonly plain: Shape;
+  /** How high the middle of the body is, as a part of the whole. */
+  readonly core: number;
 }
 const made = new Map<string, Drawing>();
 /** What an animal on four legs looks like. */
@@ -546,7 +581,11 @@ export function beastOf(kind: string): Drawing {
   const [name, b] = LIKE.find(([like]) => like.test(kind))?.slice(1) ?? OTHERWISE;
   let own = made.get(name as string);
   if (!own) {
-    own = { fine: drawn(name as string, b as Beast, true), plain: drawn(name as string, b as Beast, false) };
+    own = {
+      fine: drawn(name as string, b as Beast, true),
+      plain: drawn(name as string, b as Beast, false),
+      core: 0.78,
+    };
     made.set(name as string, own);
   }
   return own;

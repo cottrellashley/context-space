@@ -2,8 +2,10 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { roll } from '../../../packages/depths/src/levels/chance.ts';
 import type { Kind } from '../../../packages/nature/src/index.ts';
+import { creatureOf, flierOf } from '../src/ground/creatures.ts';
 import { beastOf } from '../src/ground/fauna.ts';
 import { personOf, SHADES, seedOf, shadeOf } from '../src/ground/folk.ts';
+import { coats } from '../src/ground/tables.ts';
 
 const kinds: readonly Kind[] = JSON.parse(
   readFileSync(new URL('../../../packages/nature/src/data/kinds.json', import.meta.url), 'utf8'),
@@ -41,5 +43,31 @@ describe('the people and the animals', () => {
         const shade = shadeOf(id, roll(seed));
         expect(Math.floor(roll(seedOf(shade, seed), 77, 5) * SHADES)).toBe(shade);
       }
+  });
+  it('come as reptiles and birds too, each on its own feet', () => {
+    const all = kinds.filter(
+      (k) => /^(two-legs|crocodile|bird|four-legs)$/.test(k.shape) && !beasts.includes(k),
+    );
+    for (const k of all) {
+      const ratio = k.high[1] / k.wide[1];
+      const { fine, plain } = creatureOf(k.id, ratio);
+      for (const { data } of [fine, plain]) {
+        expect(data.every(Number.isFinite), k.id).toBe(true);
+        expect(Math.abs(height(data)[0]), k.id).toBeLessThan(0.05);
+      }
+      expect(plain.data.length, k.id).toBeLessThan(fine.data.length);
+    }
+    expect(all.length).toBeGreaterThan(30);
+  });
+  it('fly with a beat of their own', () => {
+    for (const k of kinds.filter((k) => k.shape === 'bird' && (k.moves ?? 0) > 5)) {
+      const { fine, beats } = flierOf(k.id, k.high[1] / k.wide[1]);
+      expect(fine.data.every(Number.isFinite), k.id).toBe(true);
+      expect(beats, k.id).toBeGreaterThan(0);
+    }
+  });
+  it('have a coat of the right colour, and not that of a belly or a beak', () => {
+    expect(coats(['#23272d', '#f6f2e8', '#e0a848'])).toEqual(['#23272d']);
+    expect(coats(['#6f6549', '#96885f', '#55503d'])).toHaveLength(3);
   });
 });

@@ -1,7 +1,7 @@
 import { Maker, type Shape, unit, type Vec } from '@hkp/solid';
 // the skins in `@hkp/depths` take their shade from this number
 import { roll } from '../../../../packages/depths/src/levels/chance.ts';
-import { limb, MARK, taper } from './fauna.ts';
+import { type Drawing, fitted, limb, MARK, type Sway, taper } from './fauna.ts';
 
 /**
  * People. One body is drawn for all of them, in metres, 1.65 m tall. What they wear is written down as a few words for each
@@ -27,6 +27,8 @@ interface Dress {
     | 'hood'
     | 'felt'
     | 'top';
+  /** Covered in hair, for those who lived before people did. */
+  readonly fur?: true;
   readonly apron?: true;
   readonly belt?: true;
   readonly cloak?: true;
@@ -34,6 +36,7 @@ interface Dress {
   readonly hair?: 'short' | 'long' | 'bun';
 }
 type Pair = readonly [Dress, Dress];
+const FURRED: Pair = [{ fur: true }, { fur: true }];
 const LITTLE: Pair = [
   { loin: 0.62, hair: 'short' },
   { loin: 0.55, hair: 'long' },
@@ -109,6 +112,7 @@ const NEW: Pair = [
   { hem: 0.84, sleeve: 'half', legs: 'trousers', feet: 'shoes', hair: 'long' },
 ];
 const DRESSES: readonly (readonly [RegExp, string, Pair])[] = [
+  [/australopithecus/, 'furred', FURRED],
   [/philadelphia-towns|free-black/, 'town', TOWN],
   [/pennsylvania-farmer|enslaved-penn|early-modern-europe/, 'farm', FARM],
   [
@@ -205,18 +209,20 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
   const m = new Maker();
   const cols = fine ? 20 : 8;
   /** A part that stands upright, by its rounds from below to above. */
-  const upright = (rounds: readonly Round[], mark: number, z = 0, n = cols): void => {
+  const upright = (rounds: readonly Round[], mark: number, z = 0, n = cols, sway?: Sway): void => {
     limb(
       m,
       rounds.map(([y, x, tall, wide]) => ({ at: [x, y, z], tall, wide })),
       n,
       mark,
+      [0, 0, 1],
+      sway,
     );
   };
   const between = (a: Round, b: Round, u: number): Round =>
     a.map((v, i) => v + (b[i]! - v) * u) as unknown as Round;
   const woman = k === 1;
-  const skin = MARK.skin;
+  const skin = d.fur ? MARK.coat : MARK.skin;
   // ---- the body
   const body: readonly Round[] = [
     [0.8, 0, 0.09, woman ? 0.15 : 0.14],
@@ -323,6 +329,8 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
   // ---- arms and hands
   const wide = woman ? 0.165 : 0.185;
   for (const s of [1, -1]) {
+    // the arms go against the legs
+    const swing: Sway = (p) => s * 0.22 * Math.max(0.001, 1.33 - p[1]);
     const arm: readonly (readonly [Vec, number])[] = [
       [[-0.008, 1.335, s * (wide - 0.075)], 0.03],
       [[-0.008, 1.325, s * (wide - 0.035)], 0.046],
@@ -340,6 +348,8 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
       arm.map(([at, r]) => ({ at, tall: r * less, wide: r * less })),
       n,
       skin,
+      [0, 0, 1],
+      swing,
     );
     limb(
       m,
@@ -359,6 +369,8 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
       })),
       n,
       skin,
+      [0, 0, 1],
+      swing,
     );
     if (fine)
       taper(
@@ -372,6 +384,7 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
         skin,
         1,
         7,
+        swing,
       );
     if (d.hem !== undefined && d.sleeve && d.sleeve !== 'none') {
       const upTo = d.sleeve === 'half' ? 6 : 8;
@@ -387,6 +400,8 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
         ],
         n,
         MARK.coat,
+        [0, 0, 1],
+        swing,
       );
       if (legs === 'breeches' || d.apron) {
         // the shirt comes out under the sleeve
@@ -400,6 +415,7 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
           MARK.white,
           at[2],
           n,
+          swing,
         );
       }
     }
@@ -533,7 +549,7 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
       () => [mark, 0],
     );
   };
-  shell(skull, skin);
+  shell(skull, MARK.skin);
   const ease = (a: number, b: number, x: number): number => {
     const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
     return t * t * (3 - 2 * t);
@@ -749,29 +765,24 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
     );
   }
 
-  // from metres into a body that is one tall and one wide
+  // whatever hangs below the hips goes along with the legs, and a skirt less in its middle
   const { data } = m.shape('');
-  const [ux, uy] = [1 / 0.5, 1 / TALL];
-  for (let i = 0; i < data.length; i += 14) {
-    data[i] = data[i]! * ux;
-    data[i + 1] = data[i + 1]! * uy;
-    data[i + 2] = data[i + 2]! * ux;
-    for (const o of [3, 6]) {
-      const n = unit([data[i + o]! / ux, data[i + o + 1]! / uy, data[i + o + 2]! / ux]);
-      for (let c = 0; c < 3; c++) data[i + o + c] = n[c]!;
-    }
-  }
+  for (let i = 0; i < data.length; i += 14)
+    if (!data[i + 10] && data[i + 1]! < 0.88)
+      data[i + 10] = Math.max(-1, Math.min(1, -data[i + 2]! * 14)) * 0.4 * (0.88 - data[i + 1]!);
+  // from metres into a body that is one tall and one wide
+  fitted(data, 1 / 0.5, 1 / TALL);
   return { key: `folk-${name}${k}${fine ? '' : '-far'}`, version: 0, data };
 }
 
-const made = new Map<string, { readonly fine: Shape; readonly plain: Shape }>();
+const made = new Map<string, Drawing>();
 /** What one of a people looks like, one of two. */
-export function personOf(kind: string, k: 0 | 1): { readonly fine: Shape; readonly plain: Shape } {
+export function personOf(kind: string, k: 0 | 1): Drawing {
   const [name, pair] = (DRESSES.find(([like]) => like.test(kind))?.slice(1) ?? OTHERWISE) as [string, Pair];
   const key = `${name}${k}`;
   let own = made.get(key);
   if (!own) {
-    own = { fine: drawn(name, k, pair[k], true), plain: drawn(name, k, pair[k], false) };
+    own = { fine: drawn(name, k, pair[k], true), plain: drawn(name, k, pair[k], false), core: 0.9 };
     made.set(key, own);
   }
   return own;
@@ -783,7 +794,7 @@ export const SHADES = 8;
 const SKINS: readonly (readonly [RegExp, readonly [number, number]])[] = [
   [/enslaved-roman/, [3, 6]],
   [
-    /enslaved|free-black|erectus|aboriginal|gunditjmara|guinea|bantu|west-africa|sahel|east-africa|forest-forager-africa|lake-forager|swahili/,
+    /enslaved|free-black|erectus|australopithecus|aboriginal|gunditjmara|guinea|bantu|west-africa|sahel|east-africa|forest-forager-africa|lake-forager|swahili/,
     [0, 2],
   ],
   [/ice-age|forager-forest-europe|ethiopia|malagasy|india$/, [1, 3]],
