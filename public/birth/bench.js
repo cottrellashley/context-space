@@ -25,7 +25,7 @@ function paint(dt) {
   const slid = want.years - B.years, step = Math.abs(slid) < 1e-3 ? slid : slid * (1 - Math.exp(-dt * (5 + 3 * Math.max(0, Math.min(4, 4 - Math.log10(Math.abs(slid)))))));
   const on = B.held || want.years >= SPAN[1] ? 0 : dt * rest; want.years += on; B.years += step + on; B.going = { pace: (step + on) / dt, rest, shutter: dt };
   B.shown = { ink: B.ink, exposure: 140 * Math.pow(B.dist / 15, 0.8) * (B.dist > 15 ? Math.pow(B.dist / 15, -0.25) : 1), ...B.knobs };
-  S = state(B.years, B.going); B.look.frame(B.years, { eye: B.eye(), target: B.target(), fov: B.fov, turn: B.turn() }, B.t, B.shown, B.going);
+  S = state(B.years, B.going); B.look.frame(B.years, { eye: B.eye(), target: B.target(), fov: B.fov, turn: B.turn(), quiet: B.quiet }, B.t, B.shown, B.going);
 }
 // Draws n pictures one after another, however slowly the browser is running the page, and says how long each took.
 B.step = async (n = 60, dt = 1 / 60) => { B.run = false; const a = performance.now(); for (let i = 0; i < n; i++) { paint(dt); if (i % 3 === 2) await B.look.dev.queue.onSubmittedWorkDone(); } await B.look.dev.queue.onSubmittedWorkDone(); if (B.look.ready()) canvas.classList.add('on'); words(); return (performance.now() - a) / n; };
@@ -44,6 +44,7 @@ function words() {
   if (bare) return; const m = B.years / 1e6, date = plain((FIRST_SOLIDS.best - B.years) / 1e6) + ' million years ago';
   if (date !== said) { said = date; $('date').textContent = date; const s = SAY.findLast(([a]) => m >= a); $('what').textContent = s[1]; $('or').textContent = s[2] ?? ''; }
   $('dot').style.left = (B.years - SPAN[0]) / (SPAN[1] - SPAN[0]) * 100 + '%'; const w = 2 * B.dist * Math.tan(B.fov * Math.PI / 360);
+  B.quiet = ['say', 'scale'].map((i) => { const r = $(i).getBoundingClientRect(); return [(r.left + r.right) / 2 / innerWidth, (r.top + r.bottom) / 2 / innerHeight, r.width / 2 / innerWidth, r.height / 2 / innerHeight]; });
   $('scale').textContent = `${w < 1 ? w.toFixed(2) : w < 10 ? w.toFixed(1) : Math.round(w)} times as far across as the Earth is from the Sun`;
   const v = B.look.vp; if (!v) return; for (const b of names) {
     const p = place(b.id), k = p[0] * v[3] + p[1] * v[7] + p[2] * v[11] + v[15], x = (p[0] * v[0] + p[1] * v[4] + p[2] * v[8] + v[12]) / k, y = (p[0] * v[1] + p[1] * v[5] + p[2] * v[9] + v[13]) / k;

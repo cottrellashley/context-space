@@ -9,11 +9,11 @@ struct V { @builtin(position) pos: vec4f, @location(0) @interpolate(linear) acro
   if (p.w <= 1e-6 || q.w <= 1e-6) { return V(vec4f(2.0, 2.0, 2.0, 1.0), 0.0, 0.0, vec3f(0.0)); }
   let half = S.size.xy * 0.5; let a = p.xy / p.w; let along = (q.xy / q.w - a) * half; let dir = along / max(length(along), 1e-6); let uv = a * vec2f(0.5, -0.5) + 0.5;
   // the light where the line runs decides how hard the pen is pressed
-  let c = textureSampleLevel(page, lin, uv, 0.0); let t = c.a; let press = smoothstep(0.03, 0.85, t);
-  let w = mix(S.pen.y, S.pen.z, pow(press, 1.15)) * unit() * pow(max(sin(PI * k), 0.0), 0.6) * s.wide * (0.7 + 0.6 * s.shade) * smoothstep(0.015, 0.06, t);
+  let c = textureSampleLevel(page, lin, uv, 0.0); let t = c.a; let free = mix(0.22, 1.0, room(uv)); let press = smoothstep(0.03, 0.85, t) * free;
+  let w = mix(S.pen.y, S.pen.z, pow(press, 1.15)) * unit() * pow(max(sin(PI * k), 0.0), 0.6) * s.wide * (0.7 + 0.6 * s.shade) * mix(0.5, 1.0, free) * smoothstep(0.015, 0.06, t);
   let r = w * 0.5 + 0.8; let at = a + vec2f(-dir.y, dir.x) * e * r / half;
   let warm = smoothstep(0.46, 0.68, c.r / max(c.r + c.b, 0.01)); let hue = mix(vec3f(0.62, 0.86, 1.0), vec3f(1.0, 0.66, 0.34), warm);
-  return V(vec4f(at, 0.0, 1.0), e * r, w * 0.5, mix(hue, vec3f(1.0, 0.97, 0.90), 0.10 + 0.65 * press) * (0.50 + 0.52 * press));
+  return V(vec4f(at, 0.0, 1.0), e * r, w * 0.5, mix(hue, vec3f(1.0, 0.97, 0.90), 0.10 + 0.65 * press) * (0.50 + 0.52 * press) * mix(0.45, 1.0, free));
 }
 @fragment fn fs(v: V) -> @location(0) vec4f {
   let a = clamp(v.half + 0.5 - abs(v.across), 0.0, 1.0) * min(v.half * 2.0, 1.0); return vec4f(v.col * a, a);

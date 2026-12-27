@@ -147,7 +147,9 @@ static void density() {
   for (int i : leaves) { float m = 0; for (int j = tree[i].a; j < tree[i].b; j++) m = std::max(m, p.h[j]); tree[i].hmax = m; }
   for (int i = (int)tree.size() - 1; i >= 0; i--) if (tree[i].l >= 0) tree[i].hmax = std::max(tree[tree[i].l].hmax, tree[tree[i].r].hmax);
 }
+static vector<float> deep;                              // how deep each particle lies in the pull of all the others, to check that energy is kept
 static double forces() {
+  deep.assign(N, 0);
   double fastest = 1e30;
 #pragma omp parallel reduction(min : fastest)
   { List L; vector<float> gx, gy, gz, gm, fx, fy, fz, fm, q0, q1, q2, q3, q4, q5; vector<int> st(4096);
@@ -159,11 +161,12 @@ static double forces() {
         if (n.r2 < THETA2 * d2) { fx.push_back(n.cx); fy.push_back(n.cy); fz.push_back(n.cz); fm.push_back(n.m); q0.push_back(n.q[0]); q1.push_back(n.q[1]); q2.push_back(n.q[2]); q3.push_back(n.q[3]); q4.push_back(n.q[4]); q5.push_back(n.q[5]); }
         else if (n.l >= 0) { st[s++] = n.l; st[s++] = n.r; } else for (int j = n.a; j < n.b; j++) { gx.push_back(p.x[j]); gy.push_back(p.y[j]); gz.push_back(p.z[j]); gm.push_back(p.m[j]); } }
       around(g, 2 * g.hmax, true, L, true); int n1 = gx.size(), n2 = fx.size();
-      for (int i = g.a; i < g.b; i++) { float X = p.x[i], Y = p.y[i], Z = p.z[i], ax = 0, ay = 0, az = 0, e2 = 0.25f * p.h[i] * p.h[i];
-#pragma omp simd reduction(+ : ax, ay, az)
-        for (int j = 0; j < n1; j++) { float dx = gx[j] - X, dy = gy[j] - Y, dz = gz[j] - Z, r2 = dx * dx + dy * dy + dz * dz + e2, k = gm[j] / (r2 * std::sqrt(r2)); ax += dx * k; ay += dy * k; az += dz * k; }
-#pragma omp simd reduction(+ : ax, ay, az)
-        for (int j = 0; j < n2; j++) { float dx = fx[j] - X, dy = fy[j] - Y, dz = fz[j] - Z, r2 = dx * dx + dy * dy + dz * dz + 1e-12f, i1 = 1 / std::sqrt(r2), i2 = i1 * i1, i5 = i2 * i2 * i1; float a = q0[j] * dx + q1[j] * dy + q2[j] * dz, b = q1[j] * dx + q3[j] * dy + q4[j] * dz, c = q2[j] * dx + q4[j] * dy + q5[j] * dz; float t = 2.5f * (a * dx + b * dy + c * dz) * i5 * i2 + fm[j] * i2 * i1; ax += dx * t - a * i5; ay += dy * t - b * i5; az += dz * t - c * i5; }
+      for (int i = g.a; i < g.b; i++) { float X = p.x[i], Y = p.y[i], Z = p.z[i], ax = 0, ay = 0, az = 0, e2 = 0.25f * p.h[i] * p.h[i], well = -p.m[i] / std::sqrt(e2);
+#pragma omp simd reduction(+ : ax, ay, az, well)
+        for (int j = 0; j < n1; j++) { float dx = gx[j] - X, dy = gy[j] - Y, dz = gz[j] - Z, r2 = dx * dx + dy * dy + dz * dz + e2, k = gm[j] / (r2 * std::sqrt(r2)); ax += dx * k; ay += dy * k; az += dz * k; well += k * r2; }
+#pragma omp simd reduction(+ : ax, ay, az, well)
+        for (int j = 0; j < n2; j++) { float dx = fx[j] - X, dy = fy[j] - Y, dz = fz[j] - Z, r2 = dx * dx + dy * dy + dz * dz + 1e-12f, i1 = 1 / std::sqrt(r2), i2 = i1 * i1, i5 = i2 * i2 * i1; float a = q0[j] * dx + q1[j] * dy + q2[j] * dz, b = q1[j] * dx + q3[j] * dy + q4[j] * dz, c = q2[j] * dx + q4[j] * dy + q5[j] * dz; float t = 2.5f * (a * dx + b * dy + c * dz) * i5 * i2 + fm[j] * i2 * i1; ax += dx * t - a * i5; ay += dy * t - b * i5; az += dz * t - c * i5; well += fm[j] * i1 + 0.5f * (a * dx + b * dy + c * dz) * i5; }
+        deep[i] = well;
         float hi = p.h[i], ih = 1 / hi, ri = p.rho[i], Pi = p.P[i] / (ri * ri), ci = p.c[i], bi = p.bal[i], A = p.vx[i], B = p.vy[i], C = p.vz[i], du = 0, sx = 0, sy = 0, sz = 0, vs = ci;
         float n5 = -5 * KN * ih * ih * ih * ih * ih;
 #pragma omp simd reduction(+ : sx, sy, sz, du) reduction(max : vs)
@@ -210,7 +213,7 @@ static void write(const char *pre, int k, double hours) {
   char f[400]; std::snprintf(f, 400, "%s-%03d.bin", pre, k); FILE *o = std::fopen(f, "wb"); int hd[2] = {N, 10}; float t = hours; fwrite(hd, 4, 2, o); fwrite(&t, 4, 1, o); vector<int> at(N); for (int i = 0; i < N; i++) at[p.id[i]] = i; vector<float> r(10 * N);
   for (int d = 0; d < N; d++) { int i = at[d]; float *w = &r[10 * d]; w[0] = p.x[i]; w[1] = p.y[i]; w[2] = p.z[i]; w[3] = p.vx[i]; w[4] = p.vy[i]; w[5] = p.vz[i]; w[6] = p.rho[i] * UD; w[7] = p.u[i] * UU; w[8] = T[p.kind[i]].temperature(p.rho[i], p.u[i]); w[9] = p.kind[i] + (d >= N ? 0 : 0); } fwrite(r.data(), 4, r.size(), o); std::fclose(o);
 }
-static void sums(double *E) { double k = 0, u = 0, L = 0, px = 0, py = 0; for (int i = 0; i < N; i++) { double m = p.m[i]; k += 0.5 * m * (p.vx[i] * p.vx[i] + p.vy[i] * p.vy[i] + p.vz[i] * p.vz[i]); u += m * p.u[i]; L += m * (p.x[i] * p.vy[i] - p.y[i] * p.vx[i]); px += m * p.vx[i]; py += m * p.vy[i]; } E[0] = k; E[1] = u; E[2] = L; E[3] = px; E[4] = py; }
+static void sums(double *E) { double k = 0, u = 0, L = 0, px = 0, py = 0, g = 0; for (int i = 0; i < N; i++) { double m = p.m[i]; k += 0.5 * m * (p.vx[i] * p.vx[i] + p.vy[i] * p.vy[i] + p.vz[i] * p.vz[i]); u += m * p.u[i]; g -= 0.5 * m * deep[i]; L += m * (p.x[i] * p.vy[i] - p.y[i] * p.vx[i]); px += m * p.vx[i]; py += m * p.vy[i]; } E[0] = k; E[1] = u; E[2] = L; E[3] = px; E[4] = py; E[5] = k + u + g; }
 
 int main(int argc, char **argv) {
   int n = atoi(argv[1]); double small = atof(argv[2]), angle = atof(argv[3]) * PI / 180, fast = atof(argv[4]), hours = atof(argv[5]); const char *pre = argv[6]; double total = argc > 7 ? atof(argv[7]) : 1.02;
@@ -230,7 +233,7 @@ int main(int argc, char **argv) {
   for (int i = 0; i < N; i++) { bool a = one(i); double *c = a ? c1 : c2, f = a ? -m2 / M : m1 / M; p.x[i] += f * x - c[0]; p.y[i] += f * y - c[1]; p.z[i] -= c[2]; p.vx[i] += f * vx - c[3]; p.vy[i] += f * vy - c[4]; p.vz[i] -= c[5]; }
   std::printf("they touch after %.2f h at %.2f km/s\n", back * UT / 3600, v * UV / 1000);
   vector<double> keep; for (double h = 0; h <= hours + 1e-9;) { keep.push_back(h); double s = h - back * UT / 3600; h += s < -0.25 ? 0.1 : s < 1 ? 0.04 : s < 4 ? 0.1 : s < 10 ? 0.25 : 0.5; }
-  t = 0; dt = evaluate(true); double E[5]; sums(E); double e0 = E[0], l0 = E[2]; size_t k = 0; step = 0; const double end = hours * 3600 / UT;
+  t = 0; dt = evaluate(true); double E[6]; sums(E); double e0 = E[5], l0 = E[2]; size_t k = 0; step = 0; const double end = hours * 3600 / UT;
   while (true) {
     if (k < keep.size() && t >= keep[k] * 3600 / UT - 1e-9) { write(pre, k, t * UT / 3600); k++; if (k == keep.size()) break; }
     double d = std::min(dt, keep[k] * 3600 / UT - t); d = std::max(d, 1e-6);
@@ -239,7 +242,6 @@ int main(int argc, char **argv) {
     dt = evaluate(true);
 #pragma omp parallel for
     for (int i = 0; i < N; i++) { float g = 0.5 * d; p.vx[i] += p.ax[i] * g; p.vy[i] += p.ay[i] * g; p.vz[i] += p.az[i] * g; p.u[i] = std::max(1e-4f, p.u[i] + p.du[i] * g); }
-    t += d; step++; if (step % 100 == 0) { sums(E); std::printf("%.2f h  step %d  dt %.1f s  moving %.4f  heat %.4f  spin %.4f (%.4f)  %.0f s\n", t * UT / 3600, step, dt * UT, E[0], E[1], E[2], l0, clock() - w0); std::fflush(stdout); } if (t > end * 1.01) break;
+    t += d; step++; if (step % 100 == 0) { sums(E); std::printf("%.2f h  step %d  dt %.1f s  moving %.4f  heat %.4f  spin %.4f (%.4f)  all energy %.4f (%.4f)  %.0f s\n", t * UT / 3600, step, dt * UT, E[0], E[1], E[2], l0, E[5], e0, clock() - w0); std::fflush(stdout); } if (t > end * 1.01) break;
   }
-  (void)e0;
 }

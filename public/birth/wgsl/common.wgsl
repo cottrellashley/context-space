@@ -34,6 +34,7 @@ struct State {
   weight: array<vec4f, 12>,                     // how much of each set, and how fast they seem to go round against the date
   pen: vec4f,                                   // the drawn look: how far lines lie apart, least and greatest width, and 1 while the ages run past
   pen2: vec4f,                                  // how far lines draw together on crests; tones in the wash, how sharply they part, how strong it is
+  quiet: array<vec4f, 2>,                       // where there is writing on the picture: the middle and the half-size, from 0 to 1
 };
 
 @group(0) @binding(0) var<uniform> S: State;
@@ -43,6 +44,11 @@ struct State {
 @group(0) @binding(4) var pol3: sampler;        // the same for volumes: ln r, angle, height
 const TOP = 5.0;                                // the volume reaches five thicknesses above the middle
 
+// Lines leave room for the writing, as they do round the title of an engraving. 1 where they run freely.
+fn room(uv: vec2f) -> f32 {
+  var k = 1.0; for (var i = 0; i < 2; i++) { let q = S.quiet[i]; if (q.z <= 0.0) { continue; } let d = max(abs(uv - q.xy) - q.zw, vec2f(0.0)) * vec2f(S.size.x * S.size.w, 1.0); k = min(k, smoothstep(0.0, 0.11, length(d))); }
+  return k;
+}
 fn sat(x: f32) -> f32 { return clamp(x, 0.0, 1.0); }
 fn hash1(p: vec3u) -> f32 {
   var v = p * vec3u(1664525u, 1013904223u, 1103515245u) + vec3u(1013904223u);

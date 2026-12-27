@@ -115,7 +115,7 @@ export async function makeLook(canvas, opts = {}) {
     const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky / (1 + (whirl * 400) ** 2)); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, k.stride, k.glare, 0, 0, 0, k.bounce, k.soak, k.soakHot, 0);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius, p.arc, 0, 0, 0); else put(...new Array(12).fill(0)); }
     put(turn, fresh ? 0 : wrap(turn - prevTurn) * s.ages, 0, 0); prevTurn = turn;
-    for (const r of s.rings) put(...r); for (const w of s.weight) put(...w); put(k.ink ? k.apart : 0, k.thin, k.thick, s.fast, k.bunch, k.tones, k.steps, k.wash);
+    for (const r of s.rings) put(...r); for (const w of s.weight) put(...w); put(k.ink ? k.apart : 0, k.thin, k.thick, s.fast, k.bunch, k.tones, k.steps, k.wash); for (let i = 0; i < 2; i++) put(...(view.quiet?.[i] ?? [0, 0, 0, 0]));
     if (o > 512) throw new Error('uniforms'); dev.queue.writeBuffer(ubuf, 0, UB);
     const i = n & 1, en = dev.createCommandEncoder();
     const go = (name, q, b, ...x) => { const p = en.beginComputePass(stamp(name)); p.setBindGroup(0, g0); p.setPipeline(q.p); p.setBindGroup(1, b); p.dispatchWorkgroups(...x); p.end(); };

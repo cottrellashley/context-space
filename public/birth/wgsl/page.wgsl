@@ -20,8 +20,9 @@ fn ramp(t: f32, warm: f32) -> vec3f {
 @fragment fn lay(in: Full) -> @location(0) vec4f {
   let v = mix(textureSampleLevel(a, lin, in.uv, 0.0).rgb, textureSampleLevel(b, lin, in.uv, 0.0).rgb, S.look.z); let o = clamp(agx(v), vec3f(0.0), vec3f(1.0)); let t = dot(o, vec3f(0.2126, 0.7152, 0.0722));
   let s = clamp(agx(textureSampleLevel(c, lin, in.uv, 0.0).rgb), vec3f(0.0), vec3f(1.0)); let ts = dot(s, vec3f(0.2126, 0.7152, 0.0722));      // the broad light, for shapes a brush could make
-  let tl = lifted(ts); let broad = mix(tl, steps(tl, S.pen2.y), S.pen2.z); let tone = max(broad * S.pen2.w, smoothstep(0.55, 0.95, t) * t);
+  let tl = lifted(ts); let broad = mix(tl, steps(tl, S.pen2.y), S.pen2.z); var tone = max(broad * S.pen2.w, smoothstep(0.55, 0.95, t) * t);
   let star = smoothstep(0.05, 0.16, t - ts) * (1.0 - smoothstep(0.35, 0.6, ts));
+  tone *= mix(0.55, 1.0, room(in.uv));
   let warm = smoothstep(0.46, 0.68, s.r / max(s.r + s.b, 0.01));
   let fibre = (hash1(vec3u(vec2u(in.pos.xy), 3u)) - 0.5) * 0.010;
   var o2 = mix(ramp(tone, warm), mix(vec3f(0.80, 0.90, 1.0), vec3f(1.0, 0.86, 0.68), warm), star * 0.9);
