@@ -137,7 +137,7 @@ export async function makeLook(canvas, opts = {}) {
     const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); 
     if (!k.ink) pass(en, P.show, R.s, [out], 3, 1, 'clear', 'show');
     else {
-      const { tiles: list, n: many } = tilesFor(cam, view.eye, H, k.apart); dev.queue.writeBuffer(tiles_, 0, list, 0, many * 4); dev.queue.writeBuffer(clocks, 0, clocksFor(years)); dev.queue.writeBuffer(args, 0, new Uint32Array([30, 0, 0, 0])); api.tiles = many;
+      const { tiles: list, n: many } = tilesFor(cam, view.eye, H, k.apart, s.inner * (1 - s.innerEdge), s.outer * 2.6); dev.queue.writeBuffer(tiles_, 0, list, 0, many * 4); dev.queue.writeBuffer(clocks, 0, clocksFor(years)); dev.queue.writeBuffer(args, 0, new Uint32Array([30, 0, 0, 0])); api.tiles = many;
       pass(en, P.tone, R.t, [R.tone]); if (many) go('pick', P.pick, R.p[i], many);
       const p = en.beginRenderPass({ ...stamp('draw'), colorAttachments: [{ view: out.createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 1] }] }); p.setBindGroup(0, g0);
       p.setPipeline(P.lay.p); p.setBindGroup(1, R.l); p.draw(3); p.setPipeline(P.lines.p); p.setBindGroup(1, R.n); p.drawIndirect(args, 0); p.end();

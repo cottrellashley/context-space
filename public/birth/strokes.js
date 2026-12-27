@@ -2,10 +2,11 @@
 const U0 = Math.log(0.07), U1 = Math.log(110), ROWS = 16, COLS = 4, SLIM = 12, TRAVEL = 3, DEEP = 13;
 export const MOST_TILES = 4096, LEVELS = DEEP + 1;
 
-export function tilesFor(cam, eye, height, apart, flare = 0.3) {
+// Nothing is opened where there is no dust: closer to the Sun than `from`, or farther out than `to`.
+export function tilesFor(cam, eye, height, apart, from = 0, to = 110, flare = 0.3) {
   const out = new Uint32Array(MOST_TILES * 4); let n = 0; const px = cam.ty * 2 / height * (height / 900) * apart, sx = Math.hypot(1, cam.tx), sy = Math.hypot(1, cam.ty);
   const visit = (level, iu, ip) => {
-    const long = Math.PI / 2 / 2 ** level, du = long / SLIM, u0 = U0 + iu * ROWS * du; if (u0 > U1) return; const u1 = Math.min(U1, u0 + ROWS * du), r0 = Math.exp(u0), r1 = Math.exp(u1);
+    const long = Math.PI / 2 / 2 ** level, du = long / SLIM, u0 = U0 + iu * ROWS * du; if (u0 > U1 || n >= MOST_TILES) return; const u1 = Math.min(U1, u0 + ROWS * du), r0 = Math.exp(u0), r1 = Math.exp(u1); if (r1 < from || r0 > to) return;
     // a ball round the tile and all that is carried out of it
     const half = (COLS / 2 + TRAVEL / 2 + 1) * long, mid = (ip + 0.5) * COLS * long; let c = [0, 0, 0], R = r1 * 1.05;
     if (half < 1.2) { const rm = (r0 + r1) / 2; c = [rm * Math.cos(mid), rm * Math.sin(mid), 0]; R = Math.hypot((r1 - r0) / 2 + rm * (1 - Math.cos(half)), r1 * Math.sin(half)) + flare * r1 * 0.35; }
