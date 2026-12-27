@@ -29,7 +29,13 @@ export const cookMesh = async (path: string, wishes: Partial<Wishes> = {}): Prom
   // glTF says that y is up. OBJ says nothing, and is taken as it is
   const whole = await wholeOf(pieces, { up: kind === '.obj' ? 'z' : 'y', scale: 1, crease: 60, ...wishes });
   const grades = await gradesOf(whole);
-  return { mesh: { ...ballOf(grades.map(({ at }) => at)), grades }, notes };
+  const beyond = whole.uv?.some((x) => x < -0.001 || x > 1.001);
+  return {
+    mesh: { ...ballOf(grades.map(({ at }) => at)), grades },
+    notes: beyond
+      ? [...notes, 'Its places in the picture go beyond 0 to 1, so the picture has to repeat.']
+      : notes,
+  };
 };
 
 const USAGE =
@@ -44,7 +50,8 @@ const run = async (): Promise<void> => {
   const { up } = values;
   const [scale, crease] = [Number(values.scale ?? 1), Number(values.crease ?? 60)];
   const wrong = (up && up !== 'y' && up !== 'z') || !(scale > 0) || !(crease >= 0 && crease <= 180);
-  if (!from || !to || positionals.length > 2 || wrong) throw new Error(`Use it like this: ${USAGE}`);
+  if (!from || !to || extname(to) !== '.mesh' || positionals.length > 2 || wrong)
+    throw new Error(`Use it like this: ${USAGE}`);
 
   const { mesh, notes } = await cookMesh(from, { scale, crease, ...(up && { up: up as 'y' | 'z' }) });
   writeFileSync(to, new Uint8Array(writeMesh(mesh)));

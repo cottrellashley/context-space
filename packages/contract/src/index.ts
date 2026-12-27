@@ -3,6 +3,7 @@ export * from './cell.ts';
 export * from './event.ts';
 export * from './form.ts';
 export * from './frame.ts';
+export * from './ktx2.ts';
 export * from './length.ts';
 export * from './mesh-file.ts';
 export * from './moment.ts';

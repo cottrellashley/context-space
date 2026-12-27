@@ -28,7 +28,10 @@ export interface MeshFile {
 
 /** The whole model, drawn with so many faces. */
 export interface Grade {
-  /** How far its faces may lie from the true ones, in the unit of the model. The finest is the true one, and has 0. */
+  /**
+   * How far its faces may lie from the true ones, in the unit of the model. Where a thin part is gone, its thickness
+   * counts. The finest is the true one, and has 0.
+   */
   readonly error: number;
   readonly corners: number;
   /** How many triangles. */

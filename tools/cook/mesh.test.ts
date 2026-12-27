@@ -1,4 +1,4 @@
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -104,8 +104,14 @@ const cooked = async (path: string, wishes = {}) => {
 };
 
 describe('the grades of a model', () => {
-  it('get coarser while their errors grow', async () => {
-    const { grades, middle, radius } = await cooked(file('ball.obj', ball(32)));
+  /** A ball that is made ready once for all that is asked of it here, because that takes a while. */
+  let round: Awaited<ReturnType<typeof cooked>>;
+  beforeAll(async () => {
+    round = await cooked(file('ball.obj', ball(32)));
+  }, 30_000);
+
+  it('get coarser while their errors grow', () => {
+    const { grades, middle, radius } = round;
     expect(grades.length).toBeGreaterThan(4);
     expect(grades[0]!.error).toBe(0);
     expect(grades[0]!.faces).toBe(32 * 64 * 2 - 64 * 2);
@@ -136,9 +142,8 @@ describe('the grades of a model', () => {
     expect(radius).toBeLessThan(1.05);
   });
 
-  it('open no gaps where the picture jumps', async () => {
-    const { grades } = await cooked(file('seam.obj', ball(24)));
-    for (const grade of grades) {
+  it('open no gaps where the picture jumps', () => {
+    for (const grade of round.grades) {
       const edges = new Set<string>();
       for (const face of faces(grade)) {
         for (let k = 0; k < 3; k++) {
@@ -147,7 +152,7 @@ describe('the grades of a model', () => {
         }
       }
       // whatever runs one way along one face runs the other way along its neighbour
-      for (const edge of edges) expect(edges).toContain(edge.split(' to ').reverse().join(' to '));
+      for (const edge of edges) expect(edges.has(edge.split(' to ').reverse().join(' to '))).toBe(true);
     }
   });
 
@@ -253,6 +258,12 @@ describe('a glTF', () => {
     await expect(cooked(file('packed.gltf', packed))).rejects.toThrow(/Draco/);
     await expect(cooked('model.fbx')).rejects.toThrow(/not a .glb, .gltf or .obj/);
   });
+
+  it('says so if its picture has to repeat', async () => {
+    const tiled = (far: number) => `v 0 0 0\nv 1 0 0\nv 0 1 0\nvt 0 0\nvt ${far} 0\nvt 0 1\nf 1/1 2/2 3/3`;
+    expect((await cooked(file('once.obj', tiled(1)))).notes).toEqual([]);
+    expect((await cooked(file('twice.obj', tiled(2)))).notes[0]).toMatch(/has to repeat/);
+  });
 });
 
 describe('an OBJ', () => {
@@ -349,5 +360,13 @@ describe('the command', () => {
     expect(radius).toBeGreaterThan(1.99);
     for (const { faces, corners } of grades) expect(said).toMatch(new RegExp(` ${faces} +${corners} `));
     expect(said).toContain('made.mesh');
+  });
+
+  it('writes over nothing but its own files', () => {
+    const from = file('dear.obj', ball(2));
+    const command = join(import.meta.dirname, 'mesh.ts');
+    const { status, stderr } = spawnSync(process.execPath, [command, from, from], { encoding: 'utf8' });
+    expect([status, stderr.split('<')[0]]).toEqual([1, 'Use it like this: node tools/cook/mesh.ts ']);
+    expect(readFileSync(from, 'utf8')).toBe(ball(2));
   });
 });
