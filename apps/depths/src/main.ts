@@ -1,15 +1,19 @@
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import './style.css';
-import { Depths } from '@hkp/depths';
+import { Depths, wayDown } from '@hkp/depths';
 import { surfaceOf } from '@hkp/minimap';
+import steps from '@hkp/nature/steps.json';
 import { aboutX, aboutY, after, Engraver, type Mat } from '@hkp/solid';
 
 const canvas = document.querySelector('canvas')!;
 const night = matchMedia('(prefers-color-scheme: dark)');
 const engraver = Engraver.on(canvas, surfaceOf(night.matches))!;
-const depths = new Depths(engraver);
 const asks = new URLSearchParams(location.hash.slice(1));
+const made = asks.get('made');
+const depths = made
+  ? new Depths(engraver, Number(asks.get('seed') ?? 1), wayDown(steps as never, made))
+  : new Depths(engraver);
 let want = Number(asks.get('high') ?? 1.4e-3);
 let high = want;
 let turn: Mat = after(aboutX(Number(asks.get('tip') ?? 0)), aboutY(Number(asks.get('turn') ?? 0)));

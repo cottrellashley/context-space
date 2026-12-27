@@ -5,8 +5,10 @@ import type { Mat, Vec } from './space.ts';
 export type Wash =
   'paper' | 'matter' | 'sea' | 'warm' | 'life' | 'mind' | 'maths' | 'ochre' | 'hot' | 'ice' | 'ink';
 export type Line = 'ink' | 'mind' | 'maths' | 'ochre';
+/** The colour that a thing has by daylight, such as `#cdb78e` for sand. On the blackboard it is drawn as dark as the rest. */
+export type Real = `#${string}`;
 /** One colour, or some way from one to another: 0 is all of the first. */
-export type Tint = Wash | readonly [from: Wash, to: Wash, share: number];
+export type Tint = Wash | Real | readonly [from: Wash | Real, to: Wash | Real, share: number];
 
 /**
  * What is on the surface of a thing. `how` is four numbers whose sense depends on the skin.
@@ -40,9 +42,9 @@ export interface Solid {
   readonly outline?: number;
   /** The size of one of its pieces against the whole, when it is made of many. */
   readonly fine?: number;
-  /** A map of the whole surface, from pole to pole. */
   /** The same surface at many places at once, such as every blade of a meadow. */
   readonly many?: Many;
+  /** A map of the whole surface, from pole to pole. */
   readonly map?: { readonly key: string; readonly version: number; readonly image: TexImageSource };
 }
 
@@ -60,7 +62,7 @@ export const COPY = 8;
 export interface Grains {
   readonly grains: Float32Array;
   readonly count: number;
-  readonly wash: Wash;
+  readonly wash: Tint;
   /** Its width in pixels when the thing is large. */
   readonly width?: number;
 }

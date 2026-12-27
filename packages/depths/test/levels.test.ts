@@ -2,8 +2,8 @@ import { seeded } from '@hkp/engine';
 import type { Mat } from '@hkp/solid';
 import { describe, expect, it } from 'vitest';
 import { levels } from '../src/index.ts';
-import { BOHR, inside, places } from '../src/levels/carbon.ts';
 import { BONDS } from '../src/levels/dna.ts';
+import { BOHR, electronsOf } from '../src/levels/electrons.ts';
 import { PLANCK } from '../src/levels/space.ts';
 
 const STILL: Mat = [1, 0, 0, 0, 1, 0, 0, 0, 1];
@@ -31,7 +31,15 @@ describe('the depths', () => {
       const at = level.begin(1);
       for (let i = 0; i <= 12; i++) {
         const tall = level.from * (level.to / level.from) ** (i / 12);
-        const seen = { px: 800 / tall, tall, turn: STILL, sec: i * 3.7, dt: 1 / 60, dark: i % 2 === 0 };
+        const seen = {
+          px: 800 / tall,
+          tall,
+          wide: tall * 1.6,
+          turn: STILL,
+          sec: i * 3.7,
+          dt: 1 / 60,
+          dark: i % 2 === 0,
+        };
         for (const piece of at(seen)) {
           const numbers =
             'grains' in piece
@@ -51,6 +59,8 @@ describe('the depths', () => {
 });
 
 describe('a carbon atom', () => {
+  const { inside, places } = electronsOf('C', BONDS);
+
   it('has six electrons, and two of them close in', () => {
     expect(inside(12)).toBeCloseTo(6, 4);
     expect(inside(0.6)).toBeGreaterThan(1.8);
@@ -58,7 +68,7 @@ describe('a carbon atom', () => {
   });
 
   it('has the places of its electrons where the waves say', () => {
-    const { at, sort } = places(BONDS, 5.6 / BOHR, 6000, seeded(5));
+    const { at, sort } = places(5.6 / BOHR, 6000, seeded(5));
     const near = Array.from(sort).filter(
       (_, i) => Math.hypot(at[i * 3]!, at[i * 3 + 1]!, at[i * 3 + 2]!) < 0.6,
     );

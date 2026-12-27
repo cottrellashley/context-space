@@ -5,7 +5,10 @@ data. Nothing is stored. The same place at the same date is always the same, bec
 place and of the thing.
 
 ```ts
-const land = new Land(nature, { known: (at, reach, year) => records.near(at, reach, year) });
+const land = new Land(nature, {
+  known: (at, reach, year) => records.near(at, reach, year),
+  hands: hands(nature), // two workers do the growing, so that no frame has to wait for it
+});
 
 // once in every frame
 const tiles = land.look({ at, eye: [east, north, up], fine, reach, year, speed, sees });
@@ -18,8 +21,10 @@ const aim = land.aim(look); // what the reader is coming to, from 600 m on
 
 A tile is a square of land, at most 384 pixels wide on the screen. None lies on another. Each has:
 
-- `ground`: a net of 33 by 33 points with their height, how much of the ground there is wood, field, town and water, how soft
-  the borders between them are, and how far it is to the bank of a known river.
+- `ground`: a net of 33 by 33 points with their height, how much of the ground there is wood, field, town and water (`cover`)
+  or else sand, rock, ice and marsh (`bare`), and how soft the borders between them are. `shore` is how many metres inland a
+  point is, and less than nothing in the sea and in lakes. `aside` and `half` are for rivers that nobody wrote down, and
+  `RIVERED` draws them in a shader. `bank` is the distance to the nearest water of any sort.
 - `things`: everything that stands or walks on it, as columns, one kind after another (`runs`), so that each kind can be drawn
   with one call for many copies.
 - `streets`: how the streets of a town cross it, for whoever draws the ground.
@@ -28,6 +33,9 @@ A few trees stand for the whole forest when it is seen from far off. `shown(rank
 there, `drawn(high, far, fine)` how large to draw it, and `grown(year, from, to, grows)` how much of its height it has at a
 date. `SHOWN` has the first two for a shader. The finer tiles have the same trees in the same spots, and what only they have is
 still at nothing when they take over. So there is no cut on the way in or out.
+
+For a picture of one moment pass `whole: true` to `look`: then everything is grown before it comes back. Without `hands` a few
+squares are grown in every frame, right there. That is what the tests do.
 
 ## Adding to the world
 
@@ -38,6 +46,9 @@ side of the mathematics can show the same rows.
   goes into it (`made`).
 - **A new place or time** is a setting: where, from which year to which, how high the hills are, and its patches. Each patch
   has a share of the land, the width of one piece, and how many of each kind stand on a square kilometre.
+- **The whole Earth** is a map (`charts`) with a number for each cell, such as one for each kind of country, and settings that
+  say which numbers they are for. Between two of them the border winds. `shores` are the lines where the land ends. They
+  decide what is land, and the map only says what sort of it. A shore winds by as much as its line may be wrong.
 - **What is known** comes before what is made up. A setting can have rivers and towns as lines and areas (`known`), and records
   keep the spot where they stand to themselves.
 
@@ -57,7 +68,10 @@ for by what is in one of the four in it. That is what makes the zoom whole.
 | `chance.ts` | numbers and hills by chance, always the same |
 | `cells.ts` | the squares of the ground |
 | `sown.ts` | turns a row into squares, and says who stood there |
-| `ground.ts` | the height and the cover of one setting |
+| `ground.ts` | the height and the cover of one setting, with its rivers |
+| `chart.ts` | a map of the whole Earth |
+| `shore.ts` | how far it is to the sea or to a lake |
+| `hands.ts`, `worker.ts` | the growing, beside the page |
 | `streets.ts` | the plan of a town |
 | `seeds.ts` | which setting a spot is in at a date, and how one follows another |
 | `growing.ts` | one tile while it is grown |

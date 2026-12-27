@@ -12,9 +12,9 @@ import {
   type Vec,
 } from '@hkp/solid';
 import type { Level } from '../level.ts';
-import { BOHR, BOUND, CORE, type Places, places, UPRIGHT } from './carbon.ts';
 import { grows, roll } from './chance.ts';
 import { atomsRound, BONDS } from './dna.ts';
+import { BETWEEN, BOHR, BOUND, CORE, electronsOf, type Kind, type Places, UPRIGHT } from './electrons.ts';
 
 /** So many strokes make up the cloud, and so many places are kept for them to come and go in. */
 const [STROKES, POOL] = [4200, 9000];
@@ -22,16 +22,16 @@ const [STROKES, POOL] = [4200, 9000];
 const [WIDEST, BALLS] = [5.6, 10];
 /** The atoms round this one have a cloud as well, with fewer strokes. They are drawn as far as so many ångströms. */
 const [OTHERS, AROUND] = [240, 5.2];
-/** The strokes go round the line that stands on the plane of the bonds. */
-const UP = unit(cross(add(BONDS[1]!, BONDS[0]!, -1), add(BONDS[2]!, BONDS[0]!, -1)));
-
 /** Many strokes of one colour, written one after the other. */
 class Strokes {
   readonly #wash: Grains['wash'];
   readonly #all: Float32Array;
+  /** The strokes go round this line. */
+  readonly #up: Vec;
   #count = 0;
-  constructor(wash: Grains['wash'], most: number) {
+  constructor(wash: Grains['wash'], most: number, up: Vec) {
     this.#wash = wash;
+    this.#up = up;
     this.#all = new Float32Array(most * GRAIN);
   }
   clear(): void {
@@ -44,7 +44,8 @@ class Strokes {
     this.#count++;
     const deep = (turn[6] * x + turn[7] * y + turn[8] * z) / tall;
     const [p, q, r] = [x - o[0], y - o[1], z - o[2]];
-    const [a, b, c] = [q * UP[2] - r * UP[1], r * UP[0] - p * UP[2], p * UP[1] - q * UP[0]];
+    const up = this.#up;
+    const [a, b, c] = [q * up[2] - r * up[1], r * up[0] - p * up[2], p * up[1] - q * up[0]];
     const long = Math.hypot(a, b, c) || 1;
     const all = this.#all;
     all[g] = x;
@@ -61,10 +62,21 @@ class Strokes {
   }
 }
 
-export const cloud: Level = {
-  id: 'cloud',
-  name: 'The electrons of a carbon atom',
-  say: 'Six electrons are all round the nucleus at once: two close in, three that hold the neighbours, and one above and below. It is darkest where they are most likely to be found.',
+/** An atom that a reader goes into, and what it is bound to. Lengths are in ångströms from its nucleus. */
+export interface Atom {
+  readonly kind: Kind;
+  readonly name: string;
+  readonly say: string;
+  /** The ways to the atoms that it holds. Without any its electrons are the same all round. */
+  readonly bonds: readonly Vec[];
+  /** Where the other atoms are. */
+  others(seed: number): readonly Vec[];
+}
+
+export const cloudOf = (atom: Atom): Level => ({
+  id: `cloud/${atom.kind}/${atom.bonds.length}`,
+  name: atom.name,
+  say: atom.say,
   sure: 'measured',
   unit: 1e-10,
   from: 26,
@@ -72,18 +84,22 @@ export const cloud: Level = {
   named: 6,
   begin(seed) {
     const random = seeded(seed + 61);
+    const electrons = electronsOf(atom.kind, atom.bonds);
     const balls: Places[] = [];
-    const others = atomsRound(seed)
-      .map(({ at }) => at)
-      .filter((at) => Math.hypot(...at) < AROUND)
+    const others = atom
+      .others(seed)
+      .filter((at) => Math.hypot(...at) > 0.1 && Math.hypot(...at) < AROUND)
       .sort((a, b) => Math.hypot(...a) - Math.hypot(...b));
+    const [a, b, c] = atom.bonds;
+    const up = b && a ? unit(cross(add(b, a, -1), c ? add(c, a, -1) : a)) : ([0, 1, 0] as const);
     const sorts: Strokes[] = [];
-    sorts[CORE] = new Strokes('hot', STROKES * 2);
-    sorts[BOUND] = new Strokes('ink', STROKES * 2);
-    sorts[UPRIGHT] = new Strokes('mind', STROKES * 2);
-    const pale = new Strokes('ink', others.length * OTHERS);
+    sorts[CORE] = new Strokes('hot', STROKES * 2, up);
+    sorts[BOUND] = new Strokes('ink', STROKES * 2, up);
+    sorts[UPRIGHT] = new Strokes('mind', STROKES * 2, up);
+    sorts[BETWEEN] = new Strokes(['warm', 'hot', 0.35], STROKES * 2, up);
+    const pale = new Strokes('ink', others.length * OTHERS, up);
     const ball = (n: number): Places => {
-      balls[n] ??= places(BONDS, WIDEST / 2 ** n / BOHR, POOL, random);
+      balls[n] ??= electrons.places(WIDEST / 2 ** n / BOHR, POOL, random);
       return balls[n];
     };
     /** Where a stroke is now: it is there for some seconds, and comes again in another place. */
@@ -128,8 +144,20 @@ export const cloud: Level = {
       return [pale.piece(width), ...sorts.map((s) => s.piece(width))];
     };
   },
-};
+});
 const HERE: Vec = [0, 0, 0];
+
+/** The carbon in the DNA of a leaf. */
+export const cloud: Level = {
+  ...cloudOf({
+    kind: 'C',
+    name: 'The electrons of a carbon atom',
+    say: 'Six electrons are all round the nucleus at once: two close in, three that hold the neighbours, and one above and below. It is darkest where they are most likely to be found.',
+    bonds: BONDS,
+    others: (seed) => atomsRound(seed).map(({ at }) => at),
+  }),
+  id: 'cloud',
+};
 
 /** The pull goes out from the nucleus along so many lines, with so many strokes on each while it grows ten times weaker. */
 const [LINES, EACH] = [170, 9];

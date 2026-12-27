@@ -28,23 +28,85 @@ const PROTONS = [0, 3, 5, 6, 8, 11];
 /** How large a proton is: its charge reaches out 0.84 femtometres on average. */
 export const PROTON = 0.84;
 
-export const nucleus: Level = {
-  id: 'nucleus',
-  name: 'The nucleus of a carbon atom',
-  say: 'Six protons and six neutrons, held together by the strong force. Nearly all the weight of the leaf is in such specks.',
+/** What is in a nucleus, and where each of them is from the proton that the reader goes into. */
+export interface Nucleus {
+  readonly name: string;
+  readonly say: string;
+  readonly protons: readonly Vec[];
+  readonly neutrons: readonly Vec[];
+}
+/** The nucleus of carbon has twelve of them, and those stand at the corners of a body with twenty faces. */
+const twelve: Pick<Nucleus, 'protons' | 'neutrons'> = {
+  protons: PROTONS.map((i) => add(corners[i]!, corners[0]!, -1)),
+  neutrons: corners.flatMap((c, i) => (PROTONS.includes(i) ? [] : [add(c, corners[0]!, -1)])),
+};
+/** How close two of them come: what holds them pushes when they are nearer. */
+const APART = 1.85;
+
+/** So many protons and neutrons as close together as they go, with a proton that lies in front as the first. */
+export function packed(protons: number, neutrons: number): Pick<Nucleus, 'protons' | 'neutrons'> {
+  const n = protons + neutrons;
+  if (protons === 6 && neutrons === 6) return twelve;
+  const at: [number, number, number][] = Array.from({ length: n }, (_, i) => {
+    const d = anywhere(roll(i, n, 1), roll(i, n, 2));
+    return [d[0], d[1], d[2]].map((x) => x * 1.1 * Math.cbrt(n) * Math.cbrt(roll(i, n, 3))) as [
+      number,
+      number,
+      number,
+    ];
+  });
+  for (let round = 0; round < 260; round++) {
+    // they are drawn to the middle, less and less, and no two may be in one place
+    const pull = 0.06 * (1 - round / 260);
+    for (const p of at) for (let k = 0; k < 3; k++) p[k]! -= p[k]! * pull;
+    for (let i = 0; i < n; i++)
+      for (let j = i + 1; j < n; j++) {
+        const [a, b] = [at[i]!, at[j]!];
+        const [x, y, z] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
+        const far = Math.hypot(x, y, z) || 1e-3;
+        if (far >= APART) continue;
+        const push = (0.5 * (APART - far)) / far;
+        for (const [k, d] of [x, y, z].entries()) {
+          a[k]! -= d * push;
+          b[k]! += d * push;
+        }
+      }
+  }
+  // every second one that is met from the front is a proton, as long as there are any
+  const front = [...at].sort(
+    (a, b) => b[2] - 0.3 * Math.hypot(b[0], b[1]) - a[2] + 0.3 * Math.hypot(a[0], a[1]),
+  );
+  const [first] = front;
+  const order = front.slice(1).sort((a, b) => a[1] + 0.3 * a[0] - b[1] - 0.3 * b[0]);
+  const kinds = order.map(
+    (_, i) => Math.floor(((i + 1) * (protons - 1)) / (n - 1)) > Math.floor((i * (protons - 1)) / (n - 1)),
+  );
+  const from = (which: boolean): Vec[] =>
+    order.flatMap((p, i) => (kinds[i] === which ? [add(p, first!, -1)] : []));
+  return { protons: [[0, 0, 0], ...from(true)], neutrons: from(false) };
+}
+
+export const nucleusOf = ({ name, say, protons: P, neutrons: N }: Nucleus): Level => ({
+  id: `nucleus/${P.length}`,
+  name,
+  say,
   sure: 'drawn',
   unit: 1e-15,
-  from: 170,
+  from: 170 * Math.cbrt((P.length + N.length) / 12),
   to: 0.16,
   named: 34,
   words: [
     { name: 'A proton', at: [0.15, 0.95, 0.4], from: 16, to: 5.4 },
-    { name: 'A neutron', at: [0.2, -3.1, 0.5], from: 16, to: 7 },
+    ...(N.length ? [{ name: 'A neutron', at: add(nearest(N), [0.1, 0.9, 0.5]), from: 16, to: 7 }] : []),
   ],
   begin(seed) {
-    const home = corners.map((c) => add(c, corners[0]!, -1));
+    const home = [...P, ...N];
     const size = 0.98;
-    const grains = new Float32Array(60 * 7 * GRAIN);
+    // what holds them only reaches from one to the next
+    const pairs = home.flatMap((a, i) =>
+      home.flatMap((b, j) => (j > i && Math.hypot(...add(a, b, -1)) < 2.75 ? [[i, j] as const] : [])),
+    );
+    const grains = new Float32Array(pairs.length * 7 * GRAIN);
     let version = 0;
     return ({ tall, sec }) => {
       // each trembles in its place, and the one that the reader goes to is where all the others are seen from
@@ -56,34 +118,29 @@ export const nucleus: Level = {
       const own = shake(0);
       const at = home.map((h, i): Vec => (i ? add(add(h, shake(i)), own, -1) : [0, 0, 0]));
       version++;
-      const of = (which: (i: number) => boolean): Copy[] =>
-        at.flatMap((p, i) => (i && which(i) ? [{ at: p, size }] : []));
-      const protons = of((i) => PROTONS.includes(i));
-      const neutrons = of((i) => !PROTONS.includes(i));
-      // what holds them only reaches from one to the next
+      const copies = at.map((p): Copy => ({ at: p, size }));
       let count = 0;
-      for (let i = 0; i < 12; i++) {
-        for (let j = i + 1; j < 12; j++) {
-          const way = add(at[j]!, at[i]!, -1);
-          const far = Math.hypot(...way);
-          if (far > 2.95) continue;
-          const beat = Math.floor(sec * 1.6 + roll(i, j) * 5);
-          if (roll(i, j, beat) > 0.55) continue;
-          const u = sec * 1.6 + roll(i, j) * 5 - beat;
-          for (let k = 0; k < 7; k++) {
-            if (count >= 60 * 7) break;
-            const s = (k + 0.5) / 7;
-            const p = add(at[i]!, way, s);
-            const strong = Math.sin(Math.PI * u) * Math.sin(Math.PI * s);
-            grains.set([...p, ...unit(way), 0.13, strong], count++ * GRAIN);
-          }
+      for (const [i, j] of pairs) {
+        const way = add(at[j]!, at[i]!, -1);
+        const age = sec * 1.6 + roll(i, j) * 5;
+        const beat = Math.floor(age);
+        if (roll(i, j, beat) > 0.55) continue;
+        for (let k = 0; k < 7; k++) {
+          const s = (k + 0.5) / 7;
+          const strong = Math.sin(Math.PI * (age - beat)) * Math.sin(Math.PI * s);
+          grains.set([...add(at[i]!, way, s), ...unit(way), 0.13, strong], count++ * GRAIN);
         }
       }
       const pieces: Piece[] = [
-        { shape: ball, many: many('depths/nucleus/protons', protons, version), wash: 'hot', fine: 0.98 },
         {
-          shape: ball,
-          many: many('depths/nucleus/neutrons', neutrons, version),
+          shape: P.length + N.length > 20 ? bead : ball,
+          many: many(`depths/nucleus/${P.length}/protons`, copies.slice(1, P.length), version),
+          wash: 'hot',
+          fine: 0.98,
+        },
+        {
+          shape: P.length + N.length > 20 ? bead : ball,
+          many: many(`depths/nucleus/${P.length}/neutrons`, copies.slice(P.length), version),
           wash: ['paper', 'matter', 0.45],
           fine: 0.98,
         },
@@ -99,6 +156,17 @@ export const nucleus: Level = {
       return pieces;
     };
   },
+});
+const nearest = (all: readonly Vec[]): Vec =>
+  [...all].sort((a, b) => Math.hypot(...a) - a[2] - Math.hypot(...b) + b[2])[0]!;
+
+export const nucleus: Level = {
+  ...nucleusOf({
+    name: 'The nucleus of a carbon atom',
+    say: 'Six protons and six neutrons, held together by the strong force. Nearly all the weight of the leaf is in such specks.',
+    ...twelve,
+  }),
+  id: 'nucleus',
 };
 
 /** The three colours that quarks can have. They have nothing to do with light: together they come to nothing. */
