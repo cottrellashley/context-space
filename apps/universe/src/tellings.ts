@@ -1,7 +1,7 @@
 import { type Fit, fits, HOME, type Moment } from './assets.ts';
 import { moments, say } from './data.ts';
 import { FIRST_STATE, PEOPLE } from './earth.ts';
-import type { PlaceId } from './places.ts';
+import { type PlaceId, places } from './places.ts';
 import { isStar, lives, sayOf } from './stars.ts';
 import { storySay, type WorldId } from './worlds.ts';
 
@@ -13,7 +13,7 @@ interface Telling extends Fit {
 const FAR = Number.POSITIVE_INFINITY;
 const NOT_YET = 'It has not been made yet.';
 const planet = (id: PlaceId, name: string, born: number, rows: readonly Telling[]): Telling[] => {
-  const here = { with: [id], high: [0, 3e8] as const };
+  const here = { with: [id], high: [0, Math.max(3e8, places[id].radius * 12)] as const };
   return [{ ...here, when: [FAR, born], name, say: NOT_YET }, ...rows.map((r) => ({ ...here, ...r }))];
 };
 const world = (id: WorldId, name: string, born: number): Telling[] =>
@@ -75,6 +75,11 @@ const tellings: readonly Telling[] = [
   ...world('moon', 'The Moon', 4.5e9),
   ...world('venus', 'Venus', 4.55e9),
   ...world('mars', 'Mars', 4.56e9),
+  ...world('mercury', 'Mercury', 4.55e9),
+  ...world('jupiter', 'Jupiter', 4.5671e9),
+  ...world('saturn', 'Saturn', 4.5665e9),
+  ...world('uranus', 'Uranus', 4.566e9),
+  ...world('neptune', 'Neptune', 4.566e9),
   ...planet('earth', 'The Earth', 4.567e9, [
     {
       when: [PEOPLE, FIRST_STATE],

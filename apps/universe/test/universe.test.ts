@@ -19,6 +19,7 @@ import {
 import { area, Cutter, closed, inside, plainer, steps } from '../src/shapes.ts';
 import { lives, type StarId, SUN, sayOf, spansOf, stand, wide } from '../src/stars.ts';
 import { sayWhen } from '../src/tape.ts';
+import { rings, storySpans, WORLDS } from '../src/worlds.ts';
 
 const where: Whereabouts = {
   universe: [0, 0, 0],
@@ -242,5 +243,22 @@ describe('the furthest that the eye can go', () => {
     eye.end(5e27);
     for (let i = 0; i < 40; i++) eye.step(0.5, where);
     expect(eye.high / 5e27).toBeCloseTo(1, 6);
+  });
+});
+
+describe('the planets', () => {
+  it('each have a history with a pace, and a place to be', () => {
+    for (const id of WORLDS) {
+      expect(places[id].radius).toBeGreaterThan(0);
+      const spans = storySpans(id);
+      expect(spans.length).toBeGreaterThan(1);
+      for (const s of spans) expect(s.speed).toBeGreaterThan(0);
+    }
+  });
+  it('have rings only where there are some, partly in front and partly behind', () => {
+    expect(rings('mars', [1, 1, 0], [1, 0, 0])).toBeUndefined();
+    const [behind, before] = rings('saturn', [1, 0.4, 0], [0, 1, 0])!;
+    for (let i = 0; i < behind.length; i += 10) expect(behind[i]).toBeLessThanOrEqual(0);
+    for (let i = 0; i < before.length; i += 10) expect(before[i]).toBeGreaterThan(0);
   });
 });

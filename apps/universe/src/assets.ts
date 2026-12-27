@@ -1,4 +1,4 @@
-import { type PlaceId, places } from './places.ts';
+import { PLANET_IDS, type PlaceId, places } from './places.ts';
 import { lives } from './stars.ts';
 
 /**
@@ -44,13 +44,13 @@ export interface Label {
 }
 
 /** What was one cloud once, with the Sun. */
-export const HOME: readonly PlaceId[] = ['solar-system', 'sun', 'venus', 'earth', 'moon', 'mars'];
+export const HOME: readonly PlaceId[] = ['solar-system', 'sun', ...PLANET_IDS, 'moon'];
 const STARS: readonly PlaceId[] = ['sun', 'supergiant', 'red-dwarf', 'neutron-star', 'black-hole'];
 const FAR = Number.POSITIVE_INFINITY;
 /** A planet has its name from beside another one to well outside the Solar System, but not when it fills the page. */
-const planet = (id: PlaceId | undefined): Fit[] => [
+const planet = (id: PlaceId): Fit[] => [
   { with: HOME.filter((h) => h !== id), high: [5.6e8, 1.3e15] },
-  ...(id ? [{ with: [id], high: [5.6e8, 1.3e15] as const }] : []),
+  { with: [id], high: [Math.max(5.6e8, places[id].radius * 9), 1.3e15] },
 ];
 const chosen = (id: PlaceId, rank: number, ...seen: Fit[]): Label => ({
   id,
@@ -59,7 +59,6 @@ const chosen = (id: PlaceId, rank: number, ...seen: Fit[]): Label => ({
   holds: id,
   seen,
 });
-const scenery = (name: string, rank: number): Label => ({ id: name, name, rank, seen: planet(undefined) });
 
 /** Everything in space that has a name, and where in the universe it is found. */
 export const labels: readonly Label[] = [
@@ -92,9 +91,9 @@ export const labels: readonly Label[] = [
   chosen('venus', 6, ...planet('venus')),
   chosen('mars', 6, ...planet('mars')),
   chosen('moon', 5, { with: ['earth', 'moon'], high: [1.7e8, 1.3e10] }),
-  scenery('Mercury', 4),
-  scenery('Jupiter', 6),
-  scenery('Saturn', 6),
-  scenery('Uranus', 4),
-  scenery('Neptune', 4),
+  chosen('mercury', 4, ...planet('mercury')),
+  chosen('jupiter', 6, ...planet('jupiter')),
+  chosen('saturn', 6, ...planet('saturn')),
+  chosen('uranus', 4, ...planet('uranus')),
+  chosen('neptune', 4, ...planet('neptune')),
 ];
