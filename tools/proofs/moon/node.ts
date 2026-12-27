@@ -24,15 +24,19 @@ const from =
     return bytes;
   };
 
-/** `block` is the folder that `npm run fields -- build` has written. */
+/** The maps in a folder that `npm run fields -- build` has written. */
+export const fieldsIn = async (block: string) => {
+  const get = from(block);
+  return new Fields(JSON.parse(new TextDecoder().decode(await get('fields.json'))), get);
+};
+
 export const drawer = async (w: number, h: number, block: string) => {
   const { device } = await chip();
   const faults: string[] = [];
   device.addEventListener('uncapturederror', (e) =>
     faults.push((e as GPUUncapturedErrorEvent).error.message),
   );
-  const get = from(block);
-  const fields = new Fields(JSON.parse(new TextDecoder().decode(await get('fields.json'))), get);
+  const fields = await fieldsIn(block);
   const run = await makeRun(device, form, record as never, file, fields, 'rgba8unorm');
   const usage = GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC;
   const page = device.createTexture({ size: [w, h], format: 'rgba8unorm', usage });

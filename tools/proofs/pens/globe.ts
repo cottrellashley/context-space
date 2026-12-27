@@ -3,16 +3,7 @@
  * them: rows of dates that `npm run fields -- build` has made. All dates are loaded at once, on a coarse level, and the ground
  * is laid on a ball.
  */
-import {
-  cellName,
-  type Form,
-  type Moment,
-  moment,
-  order,
-  SECONDS,
-  secondsBetween,
-  upIn,
-} from '@hkp/contract';
+import { cellName, type Form, type Moment, order, SECONDS, secondsBetween, upIn } from '@hkp/contract';
 import { type Fields, type Grid, HOLE, spotIn, unwritten, valueIn, WIDE } from '@hkp/data';
 import ball from './ball.wgsl?raw';
 import globe from './globe.wgsl?raw';

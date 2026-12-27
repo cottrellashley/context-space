@@ -90,7 +90,7 @@ int main(int n, char** a) {
           const float e = x * tx + y * ty + z * tz, g = x * sx + y * sy + z * sz, far = atan2f(sqrtf(e * e + g * g), along) * MOON, angle = atan2f(g, e); const size_t p = size_t(j) * W + i;
           if (plain) { const float r = far / (D * 0.5f * edge(angle, b.seed, 0.07f)), level = (6.6f + 1.4f * b.ring) * (1 - smooth(0.70f, 1.45f, r)) - 6; if (level > lava[p]) { if (level > rock[p] + 0.02f) { anew(p); broken(p); } lava[p] = level; } continue; }
           const float r = far / (D * 0.5f * edge(angle, b.seed, big)); if (r > 1.9f) continue; const Shape s = crater(r, angle, D, b.seed, basin, b.ring); const float was = std::max(rock[p], lava[p]);
-          rock[p] = mix(rock[p], s.height, s.takes) ; lava[p] = mix(lava[p], -6, s.takes); const float is = std::max(rock[p], lava[p]); if (r < 1.03f || fabsf(is - was) > 0.12f) anew(p); if (s.takes > 0.55f) broken(p);
+          rock[p] = mix(rock[p], s.height, s.takes) ; lava[p] = mix(lava[p], -6, s.takes); const float is = std::max(rock[p], lava[p]); if (r < 1.03f || fabsf(is - was) > 0.04f) anew(p); if (s.takes > 0.55f) broken(p);
         }
       }
       // its own rings
