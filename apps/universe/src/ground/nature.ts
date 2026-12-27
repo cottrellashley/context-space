@@ -120,7 +120,22 @@ export async function gather(): Promise<Found> {
     lakeNames(),
     cityList(),
   ]);
-  const townAt = townFinder(townsOf(cities));
+  const townHere = townFinder(townsOf(cities));
+  /** The town of a spot, or the one that begins within a kilometre of it, which still fills the view from there. */
+  const townAt = (lon: number, lat: number, year: number): number | undefined => {
+    const [north, east] = [1 / 111.32, 1 / 111.32 / Math.max(0.05, Math.cos((lat * Math.PI) / 180))];
+    for (const [e, n] of [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [-1, 0],
+      [0, -1],
+    ] as const) {
+      const town = townHere([lon + e * east, lat + n * north], year);
+      if (town !== undefined) return town;
+    }
+    return undefined;
+  };
   const waters = new Waters(map, named, shoreIn);
   const shore = (lon: number, lat: number, year: number): Shore | undefined =>
     year > OLDER ? waters.at(lon, lat, year, true) : undefined;
@@ -167,7 +182,7 @@ export async function gather(): Promise<Found> {
       const leaf = leafOf(s, byName);
       // a setting that was written for one spot has its own words for its town
       const town =
-        today?.is === 'land' && 'zone' in s.where ? townAt([lon, lat], Math.min(year, 2025)) : undefined;
+        today?.is === 'land' && 'zone' in s.where ? townAt(lon, lat, Math.min(year, 2025)) : undefined;
       return {
         ...(town === undefined
           ? { name: s.name, say: `${s.say} ${EXAMPLE}` }

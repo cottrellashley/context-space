@@ -28,6 +28,13 @@ describe('the ground', async () => {
       ] as const)
         expect(known.scene(lon, lat, year)?.say, `${lon} ${lat} ${year}`).toBeTruthy();
   });
+  it('goes by the name of a town that begins close by, and not by one that is far off', () => {
+    expect(known.scene(12.483, 41.893, 100)?.name).toBe('Rome');
+    expect(known.scene(12.483, 41.6, 100)?.name).not.toBe('Rome');
+    const edge = Array.from({ length: 200 }, (_, i) => 41.893 - i * 0.001);
+    const last = edge.filter((lat) => known.scene(12.483, lat, 100)?.name === 'Rome').at(-1)!;
+    expect(last).toBeLessThan(41.893 - 0.009);
+  });
   it('has a leaf to go into where anything has leaves, and none on ice or before there were plants', () => {
     expect(known.scene(-75.156, 39.951, 1752)?.leaf).toBeDefined();
     expect(known.scene(25, 0, 1500)?.leaf).toBeDefined();
