@@ -42,3 +42,8 @@ regions at ten dates. A living only says how it looked.
 - Say who was enslaved or driven off where that was so, in plain words.
 - `only` and `not` on something held name the regions where it is or is not found, for a living that covers several.
 - Where people live there has to be a house or tent in every region at every date. `check.ts` says where there is none.
+
+## What is built
+
+Every house, tent, boat and cart has a row in `tools/nature/evidence/forms.json`, which `Form` in types.ts explains. Read it from
+`look`, and keep the two saying the same.

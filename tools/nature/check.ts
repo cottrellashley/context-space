@@ -4,7 +4,7 @@
  *   node tools/nature/check.ts [--write] [file.json ...]
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import type { Kind, Living, Patch, Setting, Step } from '../../packages/nature/src/types.ts';
+import type { Form, Kind, Living, Patch, Setting, Step } from '../../packages/nature/src/types.ts';
 
 interface Source {
   cite: string;
@@ -16,6 +16,8 @@ interface Evidence {
   kinds?: Kind[];
   steps?: Step[];
   livings?: Living[];
+  /** The forms of what is built, by kind. */
+  forms?: Record<string, Form>;
   sources?: Record<string, Source>;
 }
 const root = new URL('../../', import.meta.url);
@@ -33,6 +35,7 @@ const livings: Living[] = [];
 const kinds = new Map<string, Kind>();
 const steps = new Map<string, Step>();
 const sources: Record<string, Source> = {};
+const forms = new Map<string, Form>();
 const home = new Map<object, string>();
 for (file of readdirSync(from)
   .filter((f) => f.endsWith('.json'))
@@ -46,6 +49,7 @@ for (file of readdirSync(from)
       no(id, 'no address');
     sources[id] = s;
   }
+  for (const [id, f] of Object.entries(e.forms ?? {})) forms.set(id, f);
   for (const s of e.settings ?? []) {
     if (settings.some((o) => o.id === s.id)) no(s.id, 'written twice');
     settings.push(s);
@@ -184,6 +188,28 @@ if (livings.length) {
         ).length;
         if (n !== 1) no(r.name, `has ${n} ways of ${way} in ${at}`);
       });
+}
+/** Everything that is built can be drawn. */
+file = 'forms.json';
+for (const id of forms.keys()) if (!kinds.has(id)) no(id, 'has a form but is not a kind');
+for (const [id, k] of kinds) {
+  const f = forms.get(id);
+  const [house, moved] = [['house', 'tent'].includes(k.shape), ['boat', 'cart'].includes(k.shape)];
+  if (!f) {
+    if (house || moved) no(id, 'is built and has no form');
+    continue;
+  }
+  if (!house && !moved) no(id, 'has a form but is not built');
+  if (moved && !f.like) no(id, 'needs a name in like');
+  if (house) {
+    if (!f.plan || !f.roof || !f.colours) no(id, 'its form needs plan, roof and colours');
+    if (!(f.walls! >= 0 && f.walls! <= 1)) no(id, 'walls is a share from 0 to 1');
+    if (!(f.floors! >= 1)) no(id, 'needs floors');
+    for (const n of [f.colours?.wall ?? 0, f.colours?.roof ?? 0])
+      if (!k.colours[n]) no(id, `has no colour ${n}`);
+  }
+  kinds.set(id, { ...k, form: f });
+  home.set(kinds.get(id)!, home.get(k)!);
 }
 const everyPatch = [...settings, ...livings].flatMap((s) => s.patches);
 const held = new Set([

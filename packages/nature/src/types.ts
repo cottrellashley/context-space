@@ -227,6 +227,26 @@ export type Shape =
   | 'boat'
   | 'cart';
 
+/**
+ * What something that was built looks like from outside, simply enough to be drawn. A house or tent has all but `on` and `like`.
+ * A boat or cart has only `like`. All of it is ours, read from `look`, and a guess where that says nothing.
+ */
+export interface Form {
+  /** `long` is clearly longer than it is deep, and `court` stands round a yard of its own. */
+  readonly plan?: 'round' | 'square' | 'long' | 'court';
+  /** `stepped` goes up in terraces, and a `barrel` is an arch all along. */
+  readonly roof?: 'gable' | 'hip' | 'flat' | 'cone' | 'dome' | 'barrel' | 'stepped' | 'none';
+  /** How far up the walls go, as a share of the whole height with what it stands on. 0 where the roof reaches the ground. */
+  readonly walls?: number;
+  readonly floors?: number;
+  /** What it stands on, or `sunk` where its floor is dug into the ground. */
+  readonly on?: 'stilts' | 'mound' | 'sunk';
+  /** Which of the colours of the kind the walls and the roof have, counted from 0. */
+  readonly colours?: { readonly wall: number; readonly roof: number };
+  /** A name for what no plan and roof can tell, such as a mosque or a ship. */
+  readonly like?: string;
+}
+
 export interface Kind extends Known {
   readonly id: string;
   readonly name: string;
@@ -265,6 +285,8 @@ export interface Kind extends Known {
   )[];
   /** What it is made of where the reader goes into it: the outside first. Each is a step. */
   readonly made: readonly string[];
+  /** For a house, tent, boat or cart. */
+  readonly form?: Form;
   /** What to look for, for whoever draws it. */
   readonly look: string;
   readonly say: string;
