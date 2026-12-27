@@ -38,6 +38,8 @@ So there is only one way to add anything. It is like filling in a recipe and han
 
 For example, the Albany Congress of 1754 appears when the view is on the Earth, close enough to see the American colonies, in the summer of 1754, through a lens that looks for the tag "event". Zoom out to the Solar System, or move ten years on, and it is out of view.
 
+An **agent** lives inside the universe too. It is an AI that can see what a person sees, act in the world as they can, explain what is there, and build stories out of the assets. It is a main part of the project and not a chat box beside it.
+
 There are two boundaries, and they are different in kind.
 
 - **The side** separates the world from the website. The pages beside it have their own navigation.
@@ -149,7 +151,7 @@ N15 and N16 come from two of the owner's earlier drawings, a chart with a sky an
 | K3 | A record can move and change. A life is a path through space and time, and an empire is a shape that grows and shrinks. | Choose a date in the life. The world shows where the person was, or between which two known places. | Settled |
 | K4 | An event is a record too, and links everyone and everything that took part. | Go to a congress or a battle. Those who were there are there, and each leads to their own life. | Settled |
 | K5 | A person can travel along anything that has a path, and step across to whatever it met. | Follow one life from birth to death through its real places. At an event, leave with somebody else. | Settled |
-| K6 | It is a world to explore and not a sandbox. Nobody generates things in it or changes what happened. | Nothing a visitor does changes a record. | Settled |
+| K6 | It is a world to explore and not a sandbox. Nobody generates things in it or changes what happened. | Nothing a visitor does changes a record. | Settled, C51 |
 | K8 | Every record says how sure it is. A date can be a day, a year or a range, and a place can be a house, a city or a guess. Where sources disagree, more than one answer is kept. | Compare a date known to the day with one known to the century. They look different. | Exploring |
 | K9 | Where nothing is known, the world says so and does not fill the gap. The way between two known places is ours, and is drawn differently from them. | Go somewhere with no evidence. It can be told apart from a place where nothing happened. | Exploring, C25 |
 | K10 | Each kind of record has a finished form of its own, so a new one looks right on the day it is added. Important ones can be given more. | Add ten people as data. All look like they belong, and none has the look of a placeholder. | Exploring, C23 |
@@ -241,6 +243,21 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | S7 | Where two stories meet, both show it. When life puts oxygen in the air, the Earth changes. | For each listed meeting, both assets visibly respond at the same date. | Exploring |
 
 The first story runs from the galaxy to the Solar System, the Earth, the Moon, life, the moving continents, the first farmers and then the map of history. The proposed set also has life, civilisation, mind and mathematics. All of them share one beginning, and part where the things themselves parted.
+
+## The agent
+
+An AI model on its own only produces words. The project gives it a place to act: it is a harness, in which the agent can look around, move, choose, react and show.
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| H1 | An agent can act inside the universe. It can see the state of the view, change the place, scale, time and lens, choose assets and open pages, and react to what the person does. | Ask it to show how the Moon formed. It takes the view to the right place and date by itself. Choose something else, and it responds to that. | Settled |
+| H2 | It explains things to the person on the assets themselves, where and when they are. | Ask about something in view. The answer points to it, moves around it or runs time through it, and is not only text. | Settled, C52 |
+| H3 | It can build a story and visuals of its own for one person, out of assets that already exist, such as people and cars. | Ask for a story nobody has prepared. It plays in the universe with existing assets, and no new code is written. | Settled, C51 |
+| H4 | What it says about the world comes from the records and their sources. Where they say nothing, it says so. | Ask it ten questions, two of which the records cannot answer. Every claim leads to a source, and it admits to the two. | Exploring, C52 |
+| H5 | The person stays in charge. They can stop it, take over the view or go somewhere else at any moment. | Move the view while it is explaining. It gives way at once, and can pick up again. | Exploring |
+| H6 | Everything works without it. | Turn the agent off. The universe, the stories and the pages are all still there. | Exploring |
+
+The design is being worked out separately, and these laws hold only the principle.
 
 ## The open world
 
@@ -377,6 +394,8 @@ Each of these needs a decision or a working model before the rebuild.
 | C48 | The whole universe has one state at each date (U7). But the block universe is an idea from relativity, which says that no single "now" is shared by everybody. | Use the age of the universe as the date, as cosmologists do. Show each thing as it was at that date, and not as its light reaches us later. Explain this on a page. The block is how this world is built. The site does not claim that the future is really fixed (M8). |
 | C49 | A person can change the place they are zooming in on (U8). But they choose from a short list and do not fly freely (N1, N2). | Keep the short list for space. On the Earth, let any place be chosen as well as any record, because every place has a state at every date. The owner has not been asked about this yet. |
 | C50 | Any contributor can add to the world (U6). But it must all look made by one hand (Q1), and be true (A10). | Give contributors finished parts to build with, and one clear example of each kind. Let a script check the facts, the sources and the speed, and show the asset in its place before anyone reviews it. Then a person looks at every one before it goes in. |
+| C51 | Nobody generates things in the universe or changes what happened (K6, U8). But an agent is to build stories and visuals of its own (H3). | Let its story be a layer over the block that is plainly marked as a story, and that can be closed. The records stay as they are. A real person in a story still does and says only what the evidence allows (K11), unless the story is clearly marked as invented. |
+| C52 | Every fact has a source (A10). But a language model can say false things with confidence. | Let the agent work from the records and point to the one it is using. Show anything else as its own words and not as a fact. |
 
 ## Open questions
 
@@ -400,6 +419,9 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 18. **Whose mind is it?** It could be one person's, everyone's together, or the mind of the person playing.
 
 50. **Can the whole block be seen from outside?** All of time could be one solid shape, with today as one slice through it. The pile of slides and the S-curve of the expanding universe were both early pictures of this (C2). It would show the idea at a glance, but it must not become a second mini-map (N13).
+
+51. **Who pays for the agent, and what does it see?** Every answer from a model costs something, and there are no accounts yet. What a person asks may also be private. It could be a limited free amount, the person's own key or an account.
+52. **Can a story made by the agent be kept or shared?** A good one could become a story for everybody, after the same check as anything a contributor adds (C50).
 
 ### About the game
 
@@ -524,3 +546,4 @@ Seven conflicts were settled. Time follows what is in view (T6), which answers C
 | 27 December 2026 | Made the block universe the central idea (U7, U8). Every asset has a region of place, scale and time, and appears when the view is inside it (U2, U3). Rewrote U1, A3, O10, O17, I3 and C5 to agree with it, folded in W6 and settled C22. Added C46 to C49 and question 50 |
 | 27 December 2026 | Made it for browsers on a computer only, for now (Q7). Moved the ideas for phones to [Set aside for mobile](#set-aside-for-mobile), settled C31 and C39, and rewrote Q5, W8, I6 and C38 |
 | 27 December 2026 | Wrote down the ultimate goal: the best moving picture of every place and asset through its whole life, and a core that contributors never have to think about (U6, A11, A12). Added C50 |
+| 27 December 2026 | Added the agent that acts, explains and tells stories inside the universe (H1 to H6), with C51, C52 and questions 51 and 52 |

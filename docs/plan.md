@@ -10,7 +10,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when every conflict in the laws has been tried in a working model.
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
-3. **Build the engine core from scratch.** It is a block universe: given any date, it returns the state of everything, without playing through what came before. On top of that is one view (scale, time, the chosen object and the lens), assets with coordinates, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Only code and data that proved themselves are carried over.
+3. **Build the engine core from scratch.** It is a block universe: given any date, it returns the state of everything, without playing through what came before. On top of that is one view (scale, time, the chosen object and the lens), assets with coordinates, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Everything a person can do in it can also be done by an agent, through one clear set of actions, so that the agent does not have to be added on later. Only code and data that proved themselves are carried over.
    - Done when any date gives the same universe from whichever side it is reached, when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, when someone who has never seen the engine's code can add one, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on an ordinary laptop.
 4. **Prove it on the Earth, from continents to one life.** The view is centred on the Earth, and opens out to the young Solar System before the Earth exists. One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
    - Done when all three can be watched at a speed that suits them, his path can be followed from Boston to Philadelphia by way of London and Paris, and someone else can be followed away from Albany.
@@ -27,6 +27,8 @@ The first two stages settle what is wanted, using previews that will be thrown a
    - Done when a person can cross and come back, always knows which world they are in, and can say what changed on the way.
 10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
     - Done when someone can go round the loop in either direction without seeing the join, and can say what the question is.
+
+**The agent grows alongside from stage 3.** First it moves the view and explains what is there. Then, once stage 5 has finished assets to use, it builds stories out of them. The details are being designed separately.
 
 **The rename** to The Human Knowledge Project can happen at any point before the rebuilt site goes live. The repository becomes `human-knowledge-project`, because repository names cannot contain spaces.
 

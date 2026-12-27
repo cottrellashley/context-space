@@ -112,6 +112,7 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | The pages | The other half. Plates and lessons on every subject. |
 | The mini-map | A small chart at the bottom right, with scale and complexity clearly shown and the mind as its sky. You find a type, open its kinds, click on one, and the main view goes there. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
+| The agent | A guide inside the universe that acts, explains and builds stories for you out of what is there. |
 | Side pages | Where the two halves meet. The website stands beside the universe with its own navigation, and opens the page of whatever you chose. |
 | Lessons | Where an idea is explained, with something to experiment with. |
 | The world of the mind | What people sense, think and make. It can be open beside the universe, and the concept you are looking at joins them. |
@@ -188,6 +189,15 @@ A person can choose something to reach, and the platform builds a visual path to
 - One path is active at a time. It can be put down and picked up again.
 - Where a path crosses a plate with no lessons, the stop is a chapter from that plate's shelf.
 - Later, the goal can be a thing as well as an idea, such as an atomic clock or a brain.
+
+## The agent: a guide who lives in the world
+
+An AI model by itself is a stream of words. Here it gets a world to act in. The agent can see what you see, move the view through place, scale and time, choose things, open pages and react to what you do.
+
+- **It explains things where they are.** Ask why the Moon has one face towards us, and it takes you there, runs the time and shows you on the Moon itself.
+- **It builds stories for you.** Ask how the car changed New York, and it puts together streets, cars and people that the world already has, and tells that story in the city as it was.
+
+**Proposed:** what it says comes from the records and leads to their sources. Its stories are marked as stories and never change the universe. You can stop it or take over at any moment, and everything works without it. The design is still being worked out.
 
 ## From the mini-map into the open world
 
