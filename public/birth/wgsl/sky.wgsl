@@ -17,7 +17,7 @@ fn surface(n: vec3f, t: f32) -> f32 { let a = textureSampleLevel(noise, rep, n *
     var n = vec3f(0.0, 0.0, 1.0); let h = ro + rd * (q.y - mu * S.sun.w); n = normalize(h + vec3f(0.0, 0.0, 1e-9));
     let f = surface(n, S.clock.y) * smoothstep(0.7, 0.05, w); let spot = smoothstep(0.42, 0.62, textureSampleLevel(noise, rep, n * 0.33 + 0.21, 0.0).y + 0.25);
     let bright = S.sun.rgb / (PI * S.sun.w * S.sun.w) * (0.42 + 0.58 * mu) * exp(0.8 * f) * mix(1.0, 0.18, spot * smoothstep(0.7, 0.05, w));
-    c = mix(c, bright * S.shape2.x * vec3f(1.12, 0.92, 0.62), cover);      // a little warmer than it was, or its glare would look grey
+    c = mix(c, bright * S.shape2.x, cover);
   }
   for (var i = 0; i < 5; i++) {
     let p = S.planets[i]; if (p.radius <= 0.0) { continue; }

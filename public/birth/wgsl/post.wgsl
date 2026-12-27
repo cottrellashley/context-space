@@ -27,7 +27,7 @@ struct Out2 { @location(0) col: vec4f, @location(1) dep: vec4f };
   let back = textureSampleLevel(a, lin, in.uv, 0.0).rgb; var disc = textureSampleLevel(b, lin, in.uv, 0.0);
   let p = 1.0 / vec2f(textureDimensions(b)); let near = (textureSampleLevel(b, lin, in.uv + vec2f(p.x, 0.0), 0.0) + textureSampleLevel(b, lin, in.uv - vec2f(p.x, 0.0), 0.0) + textureSampleLevel(b, lin, in.uv + vec2f(0.0, p.y), 0.0) + textureSampleLevel(b, lin, in.uv - vec2f(0.0, p.y), 0.0)) * 0.25;
   disc = max(clamp(disc + (disc - near) * 0.9, min(disc, near) * 0.75, max(disc, near) * 1.3), vec4f(0.0)); let T = textureSampleLevel(c, lin, in.uv, 0.0).yzw;
-  return vec4f(back * T + disc.rgb, 1.0) * vec4f(vec3f(S.look.x), 1.0);
+  let v = (back * T + disc.rgb) * S.look.x; return vec4f(v * min(1.0, 5e4 / max(max(v.r, v.g), max(v.b, 1.0))), 1.0);      // half floats end at 65,504; past that the Sun would lose its colour
 }
 @fragment fn down(in: Full) -> @location(0) vec4f {
   let p = 1.0 / vec2f(textureDimensions(a)); var s = vec3f(0.0); var ws = 0.0;
