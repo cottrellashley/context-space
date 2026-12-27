@@ -19,6 +19,6 @@ A square with the temple in it has a plate for each of a few years. Between two 
 
 ## Making the plates
 
-`npm run cape:bake` makes them from the models. It needs no graphics chip, and takes an hour without one. The angle is read from [build.json](../../build.json). The code is in [tools/plates](../../tools/plates).
+`npm run cape:bake` makes them from the models. It needs no graphics chip. Without one it takes a few hours. The angle is read from [build.json](../../build.json). The code is in [tools/plates](../../tools/plates).
 
 This page is a proof, made to be measured beside [the solid one](../look). The engine now lays its squares in the browser, from the same models and by the same rules.

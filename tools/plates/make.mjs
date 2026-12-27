@@ -153,6 +153,7 @@ async function pack_(l) {
           return;
         }
         const list = [];
+        const whole = [];
         for (const [k, until] of shown.entries()) {
           const at = years.indexOf(until);
           const from = shown[k - 1];
@@ -162,10 +163,19 @@ async function pack_(l) {
           if (k && p.changed < 0.0004) list.push(list.at(-1));
           else {
             keep(p.file, k);
+            whole.push(p.file.length);
             list.push(k);
           }
         }
-        tiles[name] = list;
+        if (list.some(Boolean)) {
+          tiles[name] = list;
+          return;
+        }
+        // the temple never reaches this square, so it is kept like all other land
+        rmSync(join(to, `${name}@0.plate`));
+        bytes -= whole[0];
+        tiles[name] = 'one';
+        keep((await pack(raws[0], x, y, 2)).file);
       }),
     );
   }

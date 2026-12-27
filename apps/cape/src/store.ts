@@ -148,7 +148,7 @@ export class Store {
       const other = p.rich ? this.place(this.freeRich, now, (o) => o.other, true) : 0;
       if (layer < 0 || other < 0) {
         if (layer >= 0) this.free.push(layer);
-        return;
+        continue;
       }
       Object.assign(p, { layer, other: p.rich ? other : -1, state: 'here', used: now });
       yield p;

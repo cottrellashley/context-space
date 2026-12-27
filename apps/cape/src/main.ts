@@ -413,15 +413,20 @@ async function main() {
 
     // what is wanted: first something coarse everywhere, then what is seen, then what may be seen next
     const wanted = new Set<string>();
+    let rich = 0;
     const ask = (l: number, more = 0, near = false) => {
       const known = index.levels[l];
       if (!known) return;
       for (const q of seen(l, more)) {
         const s = stateOf(l, known, `${q.x}-${q.y}`, now.year);
-        if (!s || wanted.size > LAYERS - 8) continue;
-        wanted.add(s.key);
-        if (s.before) wanted.add(s.before);
-        if (near) for (const k of s.near) wanted.add(k);
+        if (!s) continue;
+        for (const k of [s.key, ...(s.before ? [s.before] : []), ...(near ? s.near : [])]) {
+          // no more than there is room for, or what is seen would wait for what may be seen later
+          const isRich = k.includes('@');
+          if (wanted.has(k) || wanted.size > LAYERS - 8 || (isRich && rich > RICH - 6)) continue;
+          wanted.add(k);
+          if (isRich) rich++;
+        }
       }
     };
     ask(Math.max(coarsest, level - 3));

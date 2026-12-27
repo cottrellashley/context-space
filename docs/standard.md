@@ -72,7 +72,6 @@ An asset is a folder in `content/assets`. It has a record, a model and the years
 7. **Its shapes are clean.** Faces look outwards. No textures. The name of each material says what it is made of: stone, mudbrick, wood, plaster, tile, metal, earth or cloth.
 8. **It is no heavier than it has to be.** A thing the size of a house has at most a million triangles close by, 400,000 from some way off and 150,000 from far away. The coarser ones are made for you, and the outline has to stay the same.
 9. **It is whole.** It is closed on all sides, so that one never looks into it from outside. Only what it stands on may be open. For its front, back, left, right, top and inside it says how sure we are: `measured`, `worked out`, `disputed` or `guess`. Left and right are those of somebody who stands in its front and looks out.
-
 10. **Land, water and air bring numbers instead of a model.** They name a form in `content/forms`, and give the numbers that it asks for, each as it changed through time. Rules 1 to 4 hold for them too. The rest are for models.
 
 One rule no program can check: **look at it.** Near and far, early and late, by day and by night. If you would not stop to look at it, it is not finished.
@@ -122,13 +121,18 @@ Its weak places are known. Its ruins lie too neatly, the older temple under it i
 
 ## What it may cost
 
-Measured on a Mac laptop, in a window of 2,400 by 1,500 pixels.
+The same Mac laptop drew the same place in two ways, at the same year and hour. The first is the solid page in `apps/look`, which draws the whole temple and every bush anew for each picture. The second is the flat page in `apps/cape`, which has all of it drawn beforehand from the one angle.
 
-| View | Pictures a second |
-| --- | --- |
-| Beside the temple, among grass and bushes | 41 |
-| The cape from the air | 51 |
-| Attica from 9.5 km | 58 to 60 |
-| The Earth from space | 95 |
+| Beside the temple | Solid | Flat |
+| --- | --- | --- |
+| Pixels in the picture | 2,400 by 1,500 | 3,200 by 2,000 |
+| Time on the graphics chip for one picture | 24 ms | 1.5 ms, and never more than 2 |
+| Pictures a second | 40 | 120, which is all that the screen can show |
+| Memory on the graphics chip | 776 MB | 271 MB |
+| Download for the first view | 25 MB | 14 MB |
 
-Where the pictures come too slowly, they are drawn with fewer pixels until they do not. That way it held about 60 in every view we tried, with 1,536 to 2,112 pixels across. Smoothness comes first.
+The flat page kept its 120 pictures a second while it moved, while it zoomed, and while the temple went up and fell.
+
+This is the measure for everything near the ground. **A place may take 2 ms for one picture on such a laptop, and no more than 15 MB before it can be seen.**
+
+Smoothness comes first. When there is not time for everything, the detail gives way.
