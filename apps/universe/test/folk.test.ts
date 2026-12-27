@@ -7,6 +7,7 @@ import { creatureOf, flierOf } from '../src/ground/creatures.ts';
 import { beastOf } from '../src/ground/fauna.ts';
 import { personOf } from '../src/ground/folk.ts';
 import { models } from '../src/ground/models.ts';
+import { mostOf } from '../src/ground/near.ts';
 import { coats, looksOf } from '../src/ground/tables.ts';
 import { gaitOf, hueOf } from '../src/ground/things.ts';
 
@@ -94,5 +95,19 @@ describe('the trees', () => {
       expect(far(bole!.corners, 0, 0.02)).toBeGreaterThan(far(wood!.corners, 0, 0.02));
       expect(high).toBeGreaterThan(0.6);
     }
+  });
+});
+
+describe('who is met first', () => {
+  it('is of those there are most of on that land, and never an animal', () => {
+    const looks = { hunter: { shape: 'person' }, baker: { shape: 'person' }, pig: { shape: 'beast' } };
+    const known = { looks } as unknown as Parameters<typeof mostOf>[0];
+    const patch = (share: number, kind: string, many: number) => ({
+      ...{ cover: kind, share, wide: 100, holds: [{ kind, many }] },
+    });
+    const [wood, town] = [patch(0.6, 'hunter', 1), patch(0.01, 'baker', 9000)];
+    expect(mostOf(known, [wood, town])).toBe('baker');
+    expect(mostOf(known, [wood])).toBe('hunter');
+    expect(mostOf(known, [patch(1, 'pig', 50)])).toBeUndefined();
   });
 });
