@@ -25,6 +25,6 @@ fn wake(p: Planet, r: f32, phi: f32) -> vec2f {
   // fine dust goes with the gas, and thins where pebbles have swept it up; pebbles gather in the rings
   let fine = S.disc.x * base * pow(10.0, clamp(w.x * 1.15 + 0.25 * min(w.y, 0.0), -3.0, 1.2));
   let peb = S.disc.y * base * pow(10.0, clamp(w.y, -3.0, 1.6));
-  let h = S.disc.z * pow(r, S.disc.w) * pow(10.0, clamp(w.x, -1.0, 1.0) * 0.06);
+  let h = S.disc.z * pow(r, S.disc.w) * pow(10.0, clamp(w.x, -1.0, 1.0) * 0.08);
   textureStore(outMap, id.xy, vec4f(fine, peb, h, w.x));
 }

@@ -23,7 +23,8 @@ struct State {
   look: vec4f,                                  // exposure, how far the light's fall with distance is evened out, bloom, grain
   ext: vec4f,                                   // light of the hot neighbour: direction and strength
   extCol: vec4f,
-  jet: vec4f,                                   // strength, length, spread, phase
+  jet: vec4f,                                   // strength, length, spread; how bright the clouds behind are
+  shape: vec4f,                                 // how ragged the dust is, haze over it, the pebbles' streaks, how red the dust is
   planets: array<Planet, 5>,
   rings: array<vec4f, 12>,                      // for each octave of radius: two ages of the eddies, two seeds
 };
@@ -32,6 +33,8 @@ struct State {
 @group(0) @binding(1) var lin: sampler;         // clamps
 @group(0) @binding(2) var rep: sampler;         // repeats
 @group(0) @binding(3) var pol: sampler;         // repeats round the disc, clamps along it
+@group(0) @binding(4) var pol3: sampler;        // the same for volumes: ln r, angle, height
+const TOP = 5.0;                                // the volume reaches five thicknesses above the middle
 
 fn sat(x: f32) -> f32 { return clamp(x, 0.0, 1.0); }
 fn hash1(p: vec3u) -> f32 {

@@ -9,20 +9,20 @@ export async function makeLook(canvas, opts = {}) {
   if (!adapter) throw new Error('This browser has no WebGPU.');
   const dev = await adapter.requestDevice({ requiredFeatures: ['timestamp-query'].filter((f) => adapter.features.has(f)) });
   const errors = []; dev.addEventListener('uncapturederror', (e) => { errors.push(e.error.message); console.error(e.error.message); });
-  const ctx = canvas.getContext('webgpu'); const fmt = 'rgba8unorm';
+  const ctx = canvas.getContext('webgpu'); const fmt = opts.grab ? 'rgba8unorm' : navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({ device: dev, format: fmt, alphaMode: 'opaque', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
 
-  const src = {}; for (const n of ['common', 'full', 'noise', 'map', 'volume', 'light', 'march', 'sky', 'stars', 'post']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
+  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'sky', 'stars', 'post']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
   const mod = (label, ...parts) => dev.createShaderModule({ label, code: parts.map((p) => src[p]).join('\n') });
 
   // ---- what every pass can read ----
   const UB = new ArrayBuffer(1024), U = new Float32Array(UB);
   const ubuf = dev.createBuffer({ size: 1024, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST });
   const vis = GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT | GPUShaderStage.COMPUTE;
-  const g0l = dev.createBindGroupLayout({ entries: [{ binding: 0, visibility: vis, buffer: {} }, ...[1, 2, 3].map((binding) => ({ binding, visibility: vis, sampler: {} }))] });
+  const g0l = dev.createBindGroupLayout({ entries: [{ binding: 0, visibility: vis, buffer: {} }, ...[1, 2, 3, 4].map((binding) => ({ binding, visibility: vis, sampler: {} }))] });
   const samp = (u, v = u, w = u) => dev.createSampler({ magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear', addressModeU: u, addressModeV: v, addressModeW: w });
-  const g0 = dev.createBindGroup({ layout: g0l, entries: [{ binding: 0, resource: { buffer: ubuf } }, { binding: 1, resource: samp('clamp-to-edge') }, { binding: 2, resource: samp('repeat') }, { binding: 3, resource: samp('repeat', 'clamp-to-edge') }] });
-  const T = { t2: { texture: {} }, a2: { texture: { viewDimension: '2d-array' } }, t3: { texture: { viewDimension: '3d' } }, cube: { texture: { viewDimension: 'cube' } }, s2: { storageTexture: { format: F16 } }, s3: { storageTexture: { format: F16, viewDimension: '3d' } }, buf: { buffer: { type: 'read-only-storage' } } };
+  const g0 = dev.createBindGroup({ layout: g0l, entries: [{ binding: 0, resource: { buffer: ubuf } }, { binding: 1, resource: samp('clamp-to-edge') }, { binding: 2, resource: samp('repeat') }, { binding: 3, resource: samp('repeat', 'clamp-to-edge') }, { binding: 4, resource: samp('clamp-to-edge', 'repeat', 'clamp-to-edge') }] });
+  const T = { t2: { texture: {} }, a2: { texture: { viewDimension: '2d-array' } }, t3: { texture: { viewDimension: '3d' } }, cube: { texture: { viewDimension: 'cube' } }, s2: { storageTexture: { format: F16 } }, s3: { storageTexture: { format: F16, viewDimension: '3d' } }, sa: { storageTexture: { format: F16, viewDimension: '2d-array' } }, u: { buffer: { hasDynamicOffset: true } }, buf: { buffer: { type: 'read-only-storage' } } };
   const lay = (visibility, ...k) => dev.createBindGroupLayout({ entries: k.map((x, binding) => ({ binding, visibility, ...T[x] })) });
   const C = GPUShaderStage.COMPUTE, Fr = GPUShaderStage.FRAGMENT, Ve = GPUShaderStage.VERTEX;
   const compute = (name, k, parts) => { const l = lay(C, ...k); return { l, p: dev.createComputePipeline({ label: name, layout: dev.createPipelineLayout({ bindGroupLayouts: [g0l, l] }), compute: { module: mod(name, ...parts) } }) }; };
@@ -32,9 +32,10 @@ export async function makeLook(canvas, opts = {}) {
   const P = {
     noise: compute('noise', ['s3'], ['common', 'noise']),
     map: compute('map', ['a2', 't3', 's2'], ['common', 'map']),
-    volume: compute('volume', ['t2', 't3', 's3'], ['common', 'volume']),
+    volume: compute('volume', ['t2', 't3', 's3'], ['common', 'eddies', 'volume']),
     light: compute('light', ['t3', 's3'], ['common', 'light']),
-    march: draw('march', ['t3', 't3', 't3', 't2'], ['common', 'full', 'march'], 'fs', [{ format: F16 }, { format: F16 }]),
+    nebula: compute('nebula', ['t3', 'u', 'sa'], ['common', 'nebula']),
+    march: draw('march', ['t3', 't3', 't3', 't2'], ['common', 'full', 'eddies', 'march'], 'fs', [{ format: F16 }, { format: F16 }]),
     sky: draw('sky', ['cube', 't3'], ['common', 'full', 'sky'], 'fs', [{ format: F16 }]),
     stars: draw('stars', ['buf'], ['common', 'stars'], 'fs', [{ format: F16, blend: { color: { srcFactor: 'one', dstFactor: 'one' }, alpha: { srcFactor: 'zero', dstFactor: 'one' } } }], { vis: Ve, top: 'triangle-strip' }),
     gather: draw('gather', ['t2', 't2', 't2', 't2'], ['common', 'full', 'post'], 'gather', [{ format: F16 }, { format: F16 }]),
@@ -45,21 +46,19 @@ export async function makeLook(canvas, opts = {}) {
   };
 
   // ---- things made once ----
-  const G = { nr: 288, np: 512, nz: 56, noise: 128, mapP: 1536, mapR: 768, ...opts.grid };
+  const G = { nr: 384, np: 640, nz: 48, na: 64, noise: 128, mapP: 2048, mapR: 1024, sky: 1024, ...opts.grid };
   const tex = (size, format, usage, more = {}) => dev.createTexture({ size, format, usage, ...more });
   const TB = GPUTextureUsage.TEXTURE_BINDING, SB = GPUTextureUsage.STORAGE_BINDING, RA = GPUTextureUsage.RENDER_ATTACHMENT, CD = GPUTextureUsage.COPY_DST;
   const noise = tex([G.noise, G.noise, G.noise], F16, TB | SB, { dimension: '3d' });
-  const map = tex([G.mapP, G.mapR], F16, TB | SB), vol = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' }), lit = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' });
+  const map = tex([G.mapP, G.mapR], F16, TB | SB), vol = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' }), lit = tex([G.nr, G.np, G.na], F16, TB | SB, { dimension: '3d' });
   const man = await fetch('data/wakes.json').then((r) => r.json());
   const wakes = tex([man.angles, man.rings, man.layers], 'rg16float', TB | CD); wakes.asArray = true;
   dev.queue.writeTexture({ texture: wakes }, await fetch('data/wakes.bin').then((r) => r.arrayBuffer()), { bytesPerRow: man.angles * 4, rowsPerImage: man.rings }, [man.angles, man.rings, man.layers]);
-  let sky; try { sky = await loadSky(); } catch (e) { sky = tex([1, 1, 6], F16, TB | CD); }
-  sky.asCube = true;
-  async function loadSky() {
-    const m = await fetch('data/sky.json').then((r) => { if (!r.ok) throw 0; return r.json(); });
-    const t = tex([m.size, m.size, 6], 'rgb9e5ufloat', TB | CD); const b = await fetch('data/' + m.file).then((r) => r.arrayBuffer());
-    dev.queue.writeTexture({ texture: t }, b, { bytesPerRow: m.size * 4, rowsPerImage: m.size }, [m.size, m.size, 6]); return t;
-  }
+  // the clouds behind, a tile at a time so that no picture has to wait for them
+  const sky = tex([G.sky, G.sky, 6], F16, TB | SB); sky.asCube = true; const TS = 128, tiles = [];
+  for (let f = 0; f < 6; f++) for (let y = 0; y < G.sky; y += TS) for (let x = 0; x < G.sky; x += TS) tiles.push([f, x, y, G.sky]);
+  const tbuf = dev.createBuffer({ size: tiles.length * 256, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST }); tiles.forEach((t, i) => dev.queue.writeBuffer(tbuf, i * 256, new Uint32Array(t)));
+  let tilesDone = 0; const NB = dev.createBindGroup({ layout: P.nebula.l, entries: [{ binding: 0, resource: noise.createView() }, { binding: 1, resource: { buffer: tbuf, size: 16 } }, { binding: 2, resource: sky.createView({ dimension: '2d-array' }) }] });
   const { data: starData, count: starCount } = makeStars(); const starBuf = dev.createBuffer({ size: starData.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST }); dev.queue.writeBuffer(starBuf, 0, starData);
   { const e = dev.createCommandEncoder(), p = e.beginComputePass(); p.setPipeline(P.noise.p); p.setBindGroup(0, g0); p.setBindGroup(1, bind(P.noise, noise)); p.dispatchWorkgroups(G.noise / 4, G.noise / 4, G.noise / 4); p.end(); dev.queue.submit([e.finish()]); }
   const B = { map: bind(P.map, wakes, noise, map), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky, noise), stars: bind(P.stars, { buffer: starBuf }) };
@@ -85,22 +84,23 @@ export async function makeLook(canvas, opts = {}) {
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}) {
-    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 60, even: 0.5, bloom: 0.10, grain: 0.012, opacity: 1, keep: 0.92, sky: 1, ext: 1, still: false, ...knobs };
+    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 90, even: 0.45, bloom: 0.10, grain: 0.012, opacity: 1, keep: 0.92, sky: 0.02, ext: 1, ragged: 1.6, haze: 0.004, streaks: 2.2, red: 0.8, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
     put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0);
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
     put(W, H, 1 / W, 1 / H); put(jx, jy, n, fresh ? 0 : k.still ? n / (n + 1) : k.keep); put(s.m, seconds, 0.02, k.still ? 1 : 0);
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
-    put(s.fine, s.pebbles, s.thick, s.flare); put(s.inner, s.outer, s.innerEdge, s.snow); put(Math.log(0.07), Math.log(110), 0.42, 0.30 * k.opacity);
+    put(s.fine, s.pebbles, s.thick, s.flare); put(s.inner, s.outer, s.innerEdge, s.snow); put(Math.log(0.07), Math.log(110), 0.34, k.opacity);
     put(k.exposure, k.even, k.bloom, k.grain);
-    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky);
+    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius); else put(0, 0, 0, 0, 0, 0, 0, 0); }
     for (const r of s.rings) put(...r);
     dev.queue.writeBuffer(ubuf, 0, UB);
     const i = n & 1, en = dev.createCommandEncoder();
     { const p = en.beginComputePass(); p.setBindGroup(0, g0);
+      if (tilesDone < tiles.length && k.sky > 0) { p.setPipeline(P.nebula.p); for (let q = 0; q < (opts.skyRate ?? 6) && tilesDone < tiles.length; q++) { p.setBindGroup(1, NB, [tilesDone++ * 256]); p.dispatchWorkgroups(TS / 8, TS / 8); } }
       const go = (q, b, ...x) => { p.setPipeline(q.p); p.setBindGroup(1, b); p.dispatchWorkgroups(...x); };
-      if (!k.hold || fresh) { go(P.map, B.map, G.mapP / 8, G.mapR / 8); go(P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go(P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.nz / 4)); } p.end(); }
+      if (!k.hold || fresh) { go(P.map, B.map, G.mapP / 8, G.mapR / 8); go(P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go(P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); } p.end(); }
     pass(en, P.march, B.march, R.m); pass(en, P.gather, R.g[i], R.a[i]);
     pass(en, P.sky, B.sky, [R.back]); if (starCount) pass(en, P.stars, B.stars, [R.back], 4, starCount, 'load');
     pass(en, P.join, R.j[i], [R.full]);
