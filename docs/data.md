@@ -38,8 +38,11 @@ fetches what it needs:
 
 | Folder | What | Made by | From |
 | --- | --- | --- | --- |
-| `cities/` | 1,647 cities, with how many people lived in them at each date | `tools/atlas/cities.ts` | Hotham (2026), CC BY 4.0. What they were called, and where the source has a city in the wrong place or twice: `tools/atlas/names.ts`, from Wikipedia and general knowledge |
+| `cities/` | 1,649 cities, with how many people lived in them at each date | `tools/atlas/cities.ts` | Hotham (2026), CC BY 4.0. What they were called, and where the source has a city in the wrong place or twice: `tools/atlas/names.ts`, from Wikipedia and general knowledge |
 | `battles/` | 13,593 battles with a date and a place | `tools/atlas/battles.ts` | Hotham (2026), from Wikidata, CC BY 4.0 |
+
+The same run writes `packages/nature/src/data/towns.json`, from which the ground has its towns. `tools/atlas/cities.test.ts` makes sure that a
+city has as many people there as on the globe, in the same place.
 
 Each script says at its top what to download and how to run it. `node tools/earth/globes.ts out.png` and
 `node tools/history/maps.ts out.png` and `node tools/history/lives.ts out.png` draw plain pictures of the data, to look for what is wrong with it.

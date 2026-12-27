@@ -50,7 +50,8 @@ side of the mathematics can show the same rows.
   say which numbers they are for. Between two of them the border winds. `shores` are the lines where the land ends. They
   decide what is land, and the map only says what sort of it. A shore winds by as much as its line may be wrong.
 - **What is known** comes before what is made up. A setting can have rivers and towns as lines and areas (`known`), and records
-  keep the spot where they stand to themselves.
+  keep the spot where they stand to themselves. `towns` is a list of places with how wide a town was there in some years. It has
+  the streets and houses of the setting that is there, and more fields round it. No town is made up close to it.
 
 When one setting follows another, the land turns piece by piece over `comes` years. A patch that is called the same in both
 stays in the same spots, and the same trees go on standing there. So use the same names for the same sort of land.
@@ -73,6 +74,9 @@ for by what is in one of the four in it. That is what makes the zoom whole.
 | `shore.ts` | how far it is to the sea or to a lake |
 | `hands.ts`, `worker.ts` | the growing, beside the page |
 | `streets.ts` | the plan of a town |
+| `towns.ts` | the towns that are known: which are near, how wide they were and how far a spot is inside one |
+| `rivers.ts` | the rivers that are known |
+| `fine.ts`, `older.ts` | today's shores from close by, and the shores of older ages |
 | `seeds.ts` | which setting a spot is in at a date, and how one follows another |
 | `growing.ts` | one tile while it is grown |
 | `land.ts` | which tiles a view needs, a few in every frame, and what the reader is coming to |
