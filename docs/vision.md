@@ -44,9 +44,13 @@ A new thing is described once: what it is, when and where it was, what it is lin
 
 ## The universe
 
+The universe is a **block**: all of space and all of time, there at once. Think of a finished film, where every frame already exists and you choose which one to look at. At any date the whole universe has one complete state, from the galaxies down to a single town. You never change it. You move your view: where you look, how close you are, and when.
+
+Physicists call this idea the block universe. It is how this world is built, and not a claim that the future is really fixed.
+
 There is one universe, and it runs from the Big Bang to today. It should feel as vast and as real as [Universe Simulator](https://universesimulator.org). But it is about stories, and not about every object that exists.
 
-What you see depends on four things: how close you are, the date, the object you have chosen, and the lens you look through. Everything in the universe is an asset with coordinates on those four. When your view meets its coordinates, it appears and can be opened. That is also how anything new is added: it is given its coordinates, and the world does the rest.
+What you see depends on four things: how close you are, the date, the object you have chosen, and the lens you look through. Everything in the universe is an asset with coordinates on those four. When your view meets its coordinates, it comes into sight and can be opened. That is also how anything new is added: it is given its coordinates, and the world does the rest.
 
 Six ideas follow from this.
 
@@ -78,7 +82,7 @@ The world underneath is always the same. A lens looks for certain tags, and so d
 
 You can keep zooming from the whole universe down to the Planck length, the smallest scale that physics speaks of. Two works show what this could feel like. [Cosmoscope](https://www.cosmoscope.space) lets you travel continuously through real space. [Universe in a Nutshell](https://apps.apple.com/us/app/-/id1526364758), by Kurzgesagt and Tim Urban of Wait But Why, goes through every scale and explains more than 250 things on the way. The aim is both at once: every scale, in a real place, at a real date.
 
-Nobody can prepare all of that by hand, so the world is **generated as you arrive**. It fills in what belongs at that place and that date. A drop of the sea three billion years ago holds microbes and no fish. What you see comes from the best source there is:
+Nobody can prepare all of that by hand, so the world is **generated as you arrive**, as if it had been there all along. It fills in what belongs at that place and that date. A drop of the sea three billion years ago holds microbes and no fish. What you see comes from the best source there is:
 
 1. **What is recorded**, such as a known person, city or star.
 2. **What has been measured**, such as the shape of a coast.
@@ -183,7 +187,7 @@ The mini-map is the way to find things in the open universe described [above](#t
 - **Choosing a kind** moves the main view there. The person travels smoothly through time and scale until they arrive at the real place and moment.
 - **The Earth is the dense centre.** Most of the universe is simple and nearly empty. On the Earth, chemistry, life, climate and history are all happening together, so that is where the most detail goes.
 
-What happened comes from the records. Simulation adds the movement in between, such as water flowing or a planet turning. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
+What happened comes from the records. Simulation adds the movement in between, such as water flowing or a planet turning, and gives the same result at the same date however you got there. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
 
 ## The world of the mind
 
