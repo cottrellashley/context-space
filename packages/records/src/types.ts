@@ -66,6 +66,8 @@ export interface Entry {
   /** The name of its history in stages, for something that changes as it ages, such as a star. */
   readonly history?: string;
   readonly name: string;
+  /** What it was called at other times, in order. `name` is what it is called outside of those. */
+  readonly names?: readonly { readonly name: string; readonly when: string }[];
   readonly say?: string;
   readonly when?: string;
   readonly where?: readonly Stay[];

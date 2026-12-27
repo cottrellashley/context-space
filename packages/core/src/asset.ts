@@ -4,6 +4,8 @@ import type { Atlas, LonLat } from '@hkp/finder';
 export interface Asset {
   readonly id: string;
   readonly name: string;
+  /** What it was called at other times, and from when to when. */
+  readonly names?: readonly { readonly name: string; readonly from: number; readonly to: number }[];
   /** What it is: a person, an event, a planet. */
   readonly type: string;
   /** Which of those it is: a battle, a supergiant. */
@@ -34,6 +36,10 @@ export interface Asset {
   /** It came in with many others, and no person has read it. */
   readonly imported?: boolean;
 }
+
+/** What an asset was called at a date. */
+export const nameAt = (asset: Asset, year: number): string =>
+  asset.names?.findLast((n) => year >= n.from && year < n.to)?.name ?? asset.name;
 
 /** How two assets have to do with each other, read from one of them. */
 export interface Tie {

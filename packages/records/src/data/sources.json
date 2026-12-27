@@ -78,5 +78,15 @@
  "planck-2020": {"title": "Planck 2018 results VI, Planck Collaboration (2020)", "url": "https://doi.org/10.1051/0004-6361/201833910"},
  "egevang-2010": {"title": "Tracking of Arctic terns, Egevang and others (2010)", "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2836663/"},
  "chosen": {"title":"The histories of the chosen things, with their own sources","url":"https://github.com/cottrellashley/context-space/tree/claude/project-thread-moyns3/packages/chosen"},
- "wp-pangaea": {"title":"Pangaea, Wikipedia","url":"https://en.wikipedia.org/wiki/Pangaea"}
+ "wp-pangaea": {"title":"Pangaea, Wikipedia","url":"https://en.wikipedia.org/wiki/Pangaea"},
+ "city-sizes": {"title": "City places and sizes from Chandler, Modelski and the United Nations", "url": "https://doi.org/10.5281/zenodo.24134676", "read": "2026-12-26"},
+ "os-brazil-free": {"title": "World History, OpenStax: Portuguese South America", "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00015/index.cnxml", "read": "2026-12-26"},
+ "os-city-reform": {"title": "World History, OpenStax: Regulation, Reform, and Revolutionary Ideologies", "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00006/index.cnxml", "read": "2026-12-26"},
+ "os-colonies-america": {"title": "World History, OpenStax: European Colonization in the Americas", "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00076/index.cnxml", "read": "2026-12-26"},
+ "os-industrial-city": {"title": "World History, OpenStax: Life in the Industrial City", "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00003/index.cnxml", "read": "2026-12-26"},
+ "os-malacca": {"title": "World History, OpenStax: The Malacca Sultanate", "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00009/index.cnxml", "read": "2026-12-26"},
+ "os-us-dutch": {"title": "U.S. History, OpenStax: Challenges to Spain’s Supremacy", "url": "https://github.com/openstax/osbooks-us-history/blob/main/modules/m49990/index.cnxml", "read": "2026-12-26"},
+ "os-us-penn": {"title": "U.S. History, OpenStax: Charles II and the Restoration Colonies", "url": "https://github.com/openstax/osbooks-us-history/blob/main/modules/m50016/index.cnxml", "read": "2026-12-26"},
+ "wp-capitals-china": {"title": "Historical capitals of China, Wikipedia", "url": "https://en.wikipedia.org/wiki/Historical_capitals_of_China", "read": "2026-12-26"},
+ "wp-oldest-cities": {"title": "List of oldest continuously inhabited cities, Wikipedia", "url": "https://en.wikipedia.org/wiki/List_of_oldest_continuously_inhabited_cities", "read": "2026-12-26"}
 }

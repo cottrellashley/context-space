@@ -1,4 +1,4 @@
-import { type Asset, atlasShelf, type Seen } from '@hkp/core';
+import { type Asset, atlasShelf, nameAt, type Seen } from '@hkp/core';
 import { clamp } from '@hkp/engine';
 import { openAtlas } from '@hkp/finder';
 import { type LonLat, looks } from '@hkp/records';
@@ -91,7 +91,7 @@ function show(view: View): Shown {
       : (look.rank ?? 9) - n;
     names.push({
       key: `r ${id}`,
-      text: asset.name,
+      text: nameAt(asset, view.year),
       x: p.x + (asset.imported ? 9 : 12),
       y: p.y + (n ? 4 + n * (phone ? 23 : 20) : 0) - (n ? 0 : 1),
       size: mine ? size + 2 : size,
@@ -110,7 +110,11 @@ function show(view: View): Shown {
     if (s.id === picked) here = s;
     if (s.at && !met.has(s.id) && !looks[s.asset.type]?.drawn) put(s.asset, s.at, s, false);
   }
-  return { names, strokes, ...(here && { heading: { name: here.asset.name, say: say(here) } }) };
+  return {
+    names,
+    strokes,
+    ...(here && { heading: { name: nameAt(here.asset, view.year), say: say(here) } }),
+  };
 }
 /** Goes to what a touch leads to. A place is only told about, and a second touch lets go. */
 function touch(id: string, goes: boolean): void {

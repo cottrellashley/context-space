@@ -83,6 +83,12 @@ export interface Plain {
  * The world as records. It answers where a record is at a date, what happens along its way, and what is worth showing in
  * a view. No person, place or event has a line of its own in here.
  */
+/** All that it has been called. */
+export const namesOf = (e: Pick<Entry, 'name' | 'names'>): string[] => [
+  e.name,
+  ...(e.names ?? []).map((n) => n.name),
+];
+
 export class Records {
   readonly all: readonly Entry[];
   readonly lenses: readonly Lens[];
@@ -470,6 +476,14 @@ export class Records {
     }
     return all;
   }
+  /** What it was called at a date. In a year in which that changed, the newer name. */
+  nameAt(e: Entry, year: number): string {
+    const then = e.names?.findLast((n) => {
+      const w = readWhen(n.when);
+      return year >= w.from && year < w.to;
+    });
+    return then?.name ?? e.name;
+  }
   /** Whether a lens takes it in. Every tag is a lens, and those in `lenses.json` are the ones that are offered. */
   through(e: Entry, lens?: string): boolean {
     if (!lens) return true;
@@ -482,10 +496,11 @@ export class Records {
     const asked = plain(words).split(' ').filter(Boolean);
     if (!asked.length) return [];
     const hits = this.all.filter((e) => {
-      const text = plain([e.name, ...this.tagsOf(e).map((t) => this.tags[t]?.name ?? t)].join(' '));
+      const text = plain([...namesOf(e), ...this.tagsOf(e).map((t) => this.tags[t]?.name ?? t)].join(' '));
       return asked.every((w) => ` ${text}`.includes(` ${w}`));
     });
-    const named = (e: Entry): number => (` ${plain(e.name)}`.includes(` ${asked[0]}`) ? 1 : 0);
+    const named = (e: Entry): number =>
+      namesOf(e).some((n) => ` ${plain(n)}`.includes(` ${asked[0]}`)) ? 1 : 0;
     return hits.sort((a, b) => named(b) - named(a) || b.matters.across - a.matters.across);
   }
   /** Where a reader is taken to. What has no place of its own is met at something that has. */

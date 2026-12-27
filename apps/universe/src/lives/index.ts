@@ -81,8 +81,11 @@ function stepAt({ steps }: Followed, year: number): Step | undefined {
   const lasts = now.of ? Math.max(records.span(now.of).to, now.year + 20 * DAY) : now.year + 120 * DAY;
   return year <= lasts ? now : undefined;
 }
-const nameOf = (w: Where): string | undefined =>
-  typeof w.stay.at === 'string' ? records.get(w.stay.at)?.name : w.stay.title;
+const nameOf = (w: Where, year: number): string | undefined => {
+  if (typeof w.stay.at !== 'string') return w.stay.title;
+  const at = records.get(w.stay.at);
+  return at && records.nameAt(at, year);
+};
 const capital = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
 const list = (names: readonly string[]): string =>
   names.length < 2 ? (names[0] ?? '') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
@@ -98,7 +101,10 @@ function heading(year: number): Shown['heading'] {
   if (event) {
     const who = others(event);
     const say = `${event.when ? `${capital(sayWhen(event.when))}. ` : ''}${event.say ?? ''}`;
-    return { name: event.name, say: who.length ? `${say} Touch a name to go on with them.` : say };
+    return {
+      name: records.nameAt(event, year),
+      say: who.length ? `${say} Touch a name to go on with them.` : say,
+    };
   }
   if (!followed) return undefined;
   const { entry } = followed;
@@ -113,7 +119,7 @@ function heading(year: number): Shown['heading'] {
   const w = records.where(entry, year);
   if (!w) return { name: entry.name, say: followed.ended ? 'The record ends here.' : (entry.say ?? '') };
   if (entry.repeats) return { name: entry.name, say: entry.say ?? '' };
-  const place = nameOf(w);
+  const place = nameOf(w, year);
   if (!place && w.lost) return { name: entry.name, say: 'Nobody wrote down where.' };
   if (!place) return { name: entry.name, say: w.known ? '' : 'On the way.' };
   if (w.lost) return { name: entry.name, say: `Last known in ${place}.` };

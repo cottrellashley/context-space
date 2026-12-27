@@ -284,9 +284,9 @@ describe('the rule', () => {
 
   it('lets only what has something behind it be picked', () => {
     const u = make();
-    u.go({ year: 1754.5, across: 4e5, at: [-71, 42.3] });
+    u.go({ year: 1754.5, across: 6e4, at: [-71.1, 42.37] });
     const seen = new Map(u.seen.map((s) => [s.id, s]));
-    expect(seen.get('boston')).toMatchObject({ strength: 1, touch: false });
+    expect(seen.get('cambridge')).toMatchObject({ strength: 1, touch: false });
     expect(u.seen.some((s) => s.touch)).toBe(true);
   });
 });
