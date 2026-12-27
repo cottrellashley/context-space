@@ -36,10 +36,10 @@ export const BANKS = 128;
 
 export const LAND = [
   `${HEAD}${LENS}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec3 b; layout(location=4) in vec4 e; layout(location=5) in vec4 f; layout(location=6) in vec4 g; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec2 here; out vec3 edge; out vec4 share, bare, aside, half_; out float far;
-  void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; bare = e; aside = f; half_ = g; edge = b; here = vec2(p.x, -p.z); far = length(q + off); gl_Position = seen(v); }`,
+  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec3 b; layout(location=4) in vec4 e; layout(location=5) in vec4 f; layout(location=6) in vec4 g; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec2 here; out vec3 edge; out vec4 share, bare, aside, half_; out float far, deep_;
+  void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; bare = e; aside = f; half_ = g; edge = b; here = vec2(p.x, -p.z); far = length(q + off); deep_ = -v.z; gl_Position = vec4(v.x * lens.x - v.z * lens.z, v.y * lens.y - v.z * lens.w, 0., -v.z); }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, P; in vec4 share, bare, aside, half_; in vec2 here; in vec3 edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth, snow, autumn; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread;
+  in vec3 N, P; in vec4 share, bare, aside, half_; in vec2 here; in vec3 edge; in float far, deep_; out vec4 o; uniform mat3 view; uniform vec2 near; uniform float high, crowns, warmth, snow, autumn; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread, level;
   // the net knows how far a bank is only as well as its cells are wide, so close to one it is measured on the line itself
   float bank(vec2 w, float near) { if (near > cell * 2.) return near; float d = 1e9; for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - wides[i / 4][i % 4]); } return d; }
   ${RIVERED}
@@ -47,6 +47,8 @@ export const LAND = [
   float clods(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; to = q; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   float worley(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float e = dot(q, q); if (e < d) { d = e; to = q; } } return sqrt(d); }
   void main() {
+    // a square can be larger than the page, so how near it is has to be worked out at every point and not only at its corners
+    gl_FragDepth = clamp((log2(max(deep_, 1e-12)) - near.x) / (near.y - near.x), 0., 1.);
     vec3 n = normalize(N); vec2 w = P.xz, real = w; float px = max(length(fwidth(w)), 1e-6), bump = 0., line = 0.; vec4 e4 = clamp(max(fwidth(share), vec4(edge.y * .5)), .004, .5), cover = smoothstep(.5 - e4, .5 + e4, share);
     vec3 grass = mix(mix(ochre, paper, .35), life, mix(.62, .9, warmth)), c = grass;
     c = mix(c, mix(ochre, paper, .3), .35 * smoothstep(.45, .7, noise(vec3(w / 60., 2.))));
@@ -86,11 +88,18 @@ export const LAND = [
     // snow and ice lie in drifts, and in smaller ones on those
     float drift = max(open.z, lies) * (1. - cover.w); if (px < .03 && drift > .01) for (int k = 0; k < 7; k++) { float s = 1.6 * pow(.36, float(k)), big = s / px, there = smoothstep(30., 90., big) * smoothstep(1500., 450., big) * drift; if (there < .01) continue;
       vec2 q = mat2(.9, .43, -.43, .9) * w / s + float(k) * 5.1; float h = noise(vec3(q * vec2(.8, 1.7), 3.)) + .35 * noise(vec3(q * 2.9, 4.)); bump += there * (h - .67) * .9; line = max(line, there * cut(h * 7. + q.y * .6, .1, 9.) * .5); }
+    // mountains: the side away from the light is dark, and bare steep rock shows its layers. From far off they are drawn steeper than they are
+    vec3 n_ = normalize(n * vec3(1. + 1.8 * smoothstep(6., 60., px), 1., 1. + 1.8 * smoothstep(6., 60., px)));
+    float rough = smoothstep(.03, .22, 1. - n_.y) * (1. - cover.w), steep = smoothstep(.12, .32, 1. - n.y) * (1. - .7 * cover.x) * smoothstep(1.5, 5., px + length(P.y - level) / 400.);
+    m = normalize(mix(m, n_, rough));
+    float turn_ = dot(view * m, lamp), away = rough * smoothstep(.62, .05, turn_) * smoothstep(-1., 6., px), to_ = rough * smoothstep(.7, .98, turn_);
+    c = mix(c, mix(mix(matter, ink, .55), sea, .25), away * (dark > .5 ? .5 : .55)); c = mix(c, dark > .5 ? mix(c, ink, .5) : paper, to_ * (dark > .5 ? .35 : .5));
+    float layer = P.y + 60. * noise(vec3(w / 700., 3.)) + 14. * noise(vec3(w / 90., 4.)); line = max(line * (1. - steep * .5), steep * cut(layer / 34., .1 + .3 * away, 3.) * (.35 + .5 * away));
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
     // water is ruled, and moves a little
     float shore = min(bank(real, edge.x), edge.z), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
     if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5 * smoothstep(110., 45., px)); t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
-    t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .15, length(real));
+    t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far / (1. + max(P.y - level, 0.) / 500. + rough)); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .15, length(real));
   }`,
 ] as const;
 

@@ -6092,7 +6092,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "lean-to"
+  }
  },
  {
   "id": "stone-house-australia",
@@ -6133,7 +6144,17 @@
    "nma-budj-bim-east",
    "general-knowledge"
   ],
-  "note": "That the houses were round and stone-walled is from the source. Sizes and roofs are guesses. Their age is not well known. Size, colour and span of life are general knowledge."
+  "note": "That the houses were round and stone-walled is from the source. Sizes and roofs are guesses. Their age is not well known. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "grass-hut-san-africa",
@@ -6171,7 +6192,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "leaf-hut-forest-africa",
@@ -6210,7 +6241,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "branch-hut-lake-africa",
@@ -6248,7 +6289,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "leaf-shelter-asia-east",
@@ -6286,7 +6337,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   },
+   "like": "lean-to"
+  }
  },
  {
   "id": "hide-tent-east",
@@ -6324,7 +6386,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "tipi"
+  }
  },
  {
   "id": "pit-house-jomon-japan",
@@ -6364,7 +6437,18 @@
    "sannai-maruyama-dwellings-east",
    "general-knowledge"
   ],
-  "note": "Only the large houses, over 10 metres long, were read about. The usual size is general knowledge. Size, colour and span of life are general knowledge."
+  "note": "Only the large houses, over 10 metres long, were read about. The usual size is general knowledge. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.1,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "chise-ainu-japan",
@@ -6402,7 +6486,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "mat-hut-herder-africa",
@@ -6440,7 +6534,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "low-house-herder-africa",
@@ -6478,7 +6582,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "flat",
+   "walls": 0.9,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "mat-house-khoekhoe-africa",
@@ -6516,7 +6630,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "round-house-africa",
@@ -6557,7 +6681,17 @@
    "lander-russell-2018-africa",
    "general-knowledge"
   ],
-  "note": "Mud walls and floors are what farmers’ sites are known by. Size is general knowledge. Size, colour and span of life are general knowledge."
+  "note": "Mud walls and floors are what farmers’ sites are known by. Size is general knowledge. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "granary-africa",
@@ -6595,7 +6729,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.6,
+   "floors": 1,
+   "on": "stilts",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "street-house-forest-africa",
@@ -6634,7 +6779,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "flat-roof-house-africa",
@@ -6671,7 +6826,17 @@
    "worldhistory-djenne-east",
    "general-knowledge"
   ],
-  "note": "Round houses came first at Djenne-Djenno, on rings of stone. The square kind is general knowledge. Size, colour and span of life are general knowledge."
+  "note": "Round houses came first at Djenne-Djenno, on rings of stone. The square kind is general knowledge. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.92,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "stone-house-ethiopia-africa",
@@ -6707,7 +6872,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.92,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "coral-house-africa",
@@ -6742,7 +6917,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "timber-house-madagascar",
@@ -6778,7 +6963,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "herder-hut-india",
@@ -6817,7 +7012,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "brick-house-indus-india",
@@ -6851,7 +7056,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.93,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "mud-house-india",
@@ -6891,7 +7106,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "town-house-india",
@@ -6926,7 +7151,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.94,
+   "floors": 3,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "stone-house-himalaya-india",
@@ -6962,7 +7197,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.93,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "black-tent-tibet-east",
@@ -7000,7 +7245,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "How old this tent is remains unknown. Its use before written records is a guess. Size, colour and span of life are general knowledge."
+  "note": "How old this tent is remains unknown. Its use before written records is a guess. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "hip",
+   "walls": 0.3,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "black-tent"
+  }
  },
  {
   "id": "bender-tent-steppe-east",
@@ -7039,7 +7295,17 @@
    "stronach-yurt-antiquity-east",
    "general-knowledge"
   ],
-  "note": "The source puts bent-rod tents perhaps in the later second millennium BC. Earlier use is a guess. Size, colour and span of life are general knowledge."
+  "note": "The source puts bent-rod tents perhaps in the later second millennium BC. Earlier use is a guess. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "ger-mongol-east",
@@ -7079,7 +7345,17 @@
    "stronach-yurt-antiquity-east",
    "general-knowledge"
   ],
-  "note": "The source calls a grave of the 1200s the earliest sure lattice tent, and thinks it was almost surely there by about 560. Size, colour and span of life are general knowledge."
+  "note": "The source calls a grave of the 1200s the earliest sure lattice tent, and thinks it was almost surely there by about 560. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "pit-house-yangshao-china",
@@ -7119,7 +7395,18 @@
    "wiki-banpo-east",
    "general-knowledge"
   ],
-  "note": "Floor depth, ditch and people are from the source. Width is general knowledge. Size, colour and span of life are general knowledge."
+  "note": "Floor depth, ditch and people are from the source. Width is general knowledge. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "hip",
+   "walls": 0.3,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "stilt-house-hemudu-china",
@@ -7159,7 +7446,18 @@
    "wiki-hemudu-east",
    "general-knowledge"
   ],
-  "note": "Long houses on stilts are from the source. The length is general knowledge and disputed. Size, colour and span of life are general knowledge."
+  "note": "Long houses on stilts are from the source. The length is general knowledge and disputed. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "on": "stilts",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "courtyard-house-north-china",
@@ -7199,7 +7497,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "tiled-house-south-china",
@@ -7239,7 +7547,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "town-house-china",
@@ -7274,7 +7592,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 2,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "thatched-house-korea",
@@ -7313,7 +7641,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Early houses in Korea were pit houses. This form is for the last thousand years or so, and is carried back. Size, colour and span of life are general knowledge."
+  "note": "Early houses in Korea were pit houses. This form is for the last thousand years or so, and is carried back. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.55,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "pit-house-farmer-japan",
@@ -7352,7 +7690,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "hip",
+   "walls": 0.1,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "minka-japan",
@@ -7392,7 +7741,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.35,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "town-house-japan",
@@ -7428,7 +7787,17 @@
    "worksinprogress-edo-east",
    "general-knowledge"
   ],
-  "note": "The rented room is from the source. The front here is that of a house on the street or a short row. Size, colour and span of life are general knowledge."
+  "note": "The rented room is from the source. The front here is that of a house on the street or a short row. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.7,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "stilt-house-southeast-asia",
@@ -7469,7 +7838,18 @@
    "carter-2021-angkor-east",
    "general-knowledge"
   ],
-  "note": "Houses on piles at Angkor are from the source. Materials and size are general knowledge. Size, colour and span of life are general knowledge."
+  "note": "Houses on piles at Angkor are from the source. Materials and size are general knowledge. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "on": "stilts",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "longhouse-southeast-asia",
@@ -7505,7 +7885,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "on": "stilts",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "temple-angkor-asia-east",
@@ -7539,7 +7930,19 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "stepped",
+   "walls": 0.3,
+   "floors": 1,
+   "on": "mound",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "angkor"
+  }
  },
  {
   "id": "round-house-new-guinea-pacific",
@@ -7577,7 +7980,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "thatched-house-pacific",
@@ -7616,7 +8029,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.4,
+   "floors": 1,
+   "on": "mound",
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "whare-maori-pacific",
@@ -7655,7 +8079,18 @@
    "wiki-pa-east",
    "general-knowledge"
   ],
-  "note": "One of the largest at a swamp pa was 2.4 by 6 metres, and common houses were sunk 30 to 40 centimetres. Size, colour and span of life are general knowledge."
+  "note": "One of the largest at a swamp pa was 2.4 by 6 metres, and common houses were sunk 30 to 40 centimetres. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.5,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "store-maori-pacific",
@@ -7695,7 +8130,18 @@
    "wiki-pa-east",
    "general-knowledge"
   ],
-  "note": "The source gives 2.4 by 2 metres for one half-sunken store. Larger ones are general knowledge. Size, colour and span of life are general knowledge."
+  "note": "The source gives 2.4 by 2 metres for one half-sunken store. Larger ones are general knowledge. Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "homestead-australia",
@@ -7735,7 +8181,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "port-house-pacific",
@@ -7770,7 +8226,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "gable",
+   "walls": 0.7,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "thorn-fence-africa",
@@ -11306,7 +11772,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "like": "dugout"
+  }
  },
  {
   "id": "dhow-africa",
@@ -11340,7 +11809,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "like": "dhow"
+  }
  },
  {
   "id": "sampan-east",
@@ -11374,7 +11846,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "like": "sampan"
+  }
  },
  {
   "id": "canoe-outrigger-pacific",
@@ -11408,7 +11883,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and span of life are general knowledge."
+  "note": "Size, colour and span of life are general knowledge.",
+  "form": {
+   "like": "outrigger"
+  }
  },
  {
   "id": "hide-tent-ice-age",
@@ -11444,7 +11922,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "tipi"
+  }
  },
  {
   "id": "bark-hut-forager",
@@ -11479,7 +11968,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "taiga-pole-tent",
@@ -11515,7 +12014,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "tipi"
+  }
  },
  {
   "id": "pit-house-north",
@@ -11550,7 +12060,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "round-stone-house-natufian",
@@ -11587,7 +12108,18 @@
    "wiki-mureybet",
    "general-knowledge"
   ],
-  "note": "About 6 metres across in one early case; the range about it is a guess."
+  "note": "About 6 metres across in one early case; the range about it is a guess.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.5,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "brush-windbreak",
@@ -11622,7 +12154,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "lean-to"
+  }
  },
  {
   "id": "tule-house-west",
@@ -11657,7 +12200,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "plank-house-northwest-coast",
@@ -11691,7 +12244,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "snow-house-arctic",
@@ -11731,7 +12294,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "igloo"
+  }
  },
  {
   "id": "sod-house-arctic",
@@ -11766,7 +12340,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "skin-tent-arctic",
@@ -11807,7 +12392,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "tipi-plains",
@@ -11843,7 +12438,18 @@
    "plains-horse",
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "tipi"
+  }
  },
  {
   "id": "wigwam-woodland",
@@ -11878,7 +12484,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "toldo-southern",
@@ -11913,7 +12529,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "flat",
+   "walls": 0.9,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   },
+   "like": "lean-to"
+  }
  },
  {
   "id": "palm-lean-to",
@@ -11948,7 +12575,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "gable",
+   "walls": 0,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   },
+   "like": "lean-to"
+  }
  },
  {
   "id": "hunter-ice-age-north",
@@ -12535,7 +13173,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "dugout"
+  }
  },
  {
   "id": "bark-canoe-america",
@@ -12570,7 +13211,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "canoe"
+  }
  },
  {
   "id": "kayak-arctic",
@@ -12605,7 +13249,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "kayak"
+  }
  },
  {
   "id": "goat-herded",
@@ -13518,7 +14165,18 @@
    "penn-black-tent",
    "general-knowledge"
   ],
-  "note": "Largest length from one measured tent; smaller ones are a guess."
+  "note": "Largest length from one measured tent; smaller ones are a guess.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.3,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   },
+   "like": "black-tent"
+  }
  },
  {
   "id": "yurt-felt",
@@ -13554,7 +14212,17 @@
    "yurt-2017",
    "general-knowledge"
   ],
-  "note": "The source gives a wall up to about 5.5 metres across and a roof wheel about 3 metres above the floor."
+  "note": "The source gives a wall up to about 5.5 metres across and a roof wheel about 3 metres above the floor.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "steppe-wagon-home",
@@ -13590,7 +14258,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "covered-wagon"
+  }
  },
  {
   "id": "reindeer-sledge",
@@ -13624,7 +14295,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "sledge"
+  }
  },
  {
   "id": "stone-corral",
@@ -13759,7 +14433,17 @@
    "wiki-mureybet",
    "general-knowledge"
   ],
-  "note": "Rectangular houses with mud walls are given for about 8200 BC at one site. Sizes are a guess."
+  "note": "Rectangular houses with mud walls are given for about 8200 BC at one site. Sizes are a guess.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "longhouse-first-farmers-europe",
@@ -13796,7 +14480,17 @@
    "wiki-longhouse-neolithic",
    "general-knowledge"
   ],
-  "note": "Length is given as width here; the short side is 5.5 to 7 metres. Height is a guess."
+  "note": "Length is given as width here; the short side is 5.5 to 7 metres. Height is a guess.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.35,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "daub-house-europe-old",
@@ -13832,7 +14526,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "roundhouse-iron-age",
@@ -13868,7 +14572,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.25,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "byre-house-north",
@@ -13904,7 +14618,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.35,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "roman-villa",
@@ -13940,7 +14664,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "peasant-house-medieval",
@@ -13977,7 +14711,17 @@
    "wiki-open-field",
    "general-knowledge"
   ],
-  "note": "Ground plan from one English manor; height is a guess."
+  "note": "Ground plan from one English manor; height is a guess.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "stone-church-village",
@@ -14012,7 +14756,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "church"
+  }
  },
  {
   "id": "stone-farmhouse-europe",
@@ -14047,7 +14802,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "log-house-north-europe",
@@ -14081,7 +14846,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.55,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "turf-house-iceland",
@@ -14117,7 +14892,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.4,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "barn-thatch-europe",
@@ -14152,7 +14937,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.45,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "nile-mudbrick-house",
@@ -14188,7 +14983,17 @@
    "wiki-deir-el-medina",
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "oasis-house-mud",
@@ -14223,7 +15028,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "ard-ox-plough",
@@ -14257,7 +15072,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "ox-plough"
+  }
  },
  {
   "id": "ox-cart-old",
@@ -14291,7 +15109,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "ox-cart"
+  }
  },
  {
   "id": "nile-boat-sail",
@@ -14326,7 +15147,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "like": "square-sail"
+  }
  },
  {
   "id": "emmer-barley-old",
@@ -15022,7 +15846,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "hip",
+   "walls": 0.45,
+   "floors": 1,
+   "on": "mound",
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "pit-house-southwest",
@@ -15056,7 +15891,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.8,
+   "floors": 1,
+   "on": "sunk",
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "pueblo-stone-house",
@@ -15092,7 +15938,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "stepped",
+   "walls": 0.95,
+   "floors": 3,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "adobe-house-spanish",
@@ -15127,7 +15983,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "flat",
+   "walls": 0.92,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "longhouse-iroquoian",
@@ -15163,7 +16029,17 @@
    "ce-longhouse",
    "general-knowledge"
   ],
-  "note": "Width 6 to 9 metres and hearths 6 to 13 metres apart come from the source; one house was 93 metres long. The usual length is worked out from 4 to 12 hearths, and is a guess."
+  "note": "Width 6 to 9 metres and hearths 6 to 13 metres apart come from the source; one house was 93 metres long. The usual length is worked out from 4 to 12 hearths, and is a guess.",
+  "form": {
+   "plan": "long",
+   "roof": "barrel",
+   "walls": 0.55,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "mississippian-house",
@@ -15199,7 +16075,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "hip",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "platform-mound-america",
@@ -15234,7 +16120,19 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.85,
+   "floors": 1,
+   "on": "mound",
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "platform-mound"
+  }
  },
  {
   "id": "earth-lodge-plains",
@@ -15269,7 +16167,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "round",
+   "roof": "dome",
+   "walls": 0.3,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "andean-stone-house",
@@ -15305,7 +16213,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "terrace-wall-andes",
@@ -15375,7 +16293,17 @@
    "wiki-maloca",
    "general-knowledge"
   ],
-  "note": "The source says only that several families share one. Size and shape are a guess; many peoples of the region built long or smaller houses instead."
+  "note": "The source says only that several families share one. Size and shape are a guess; many peoples of the region built long or smaller houses instead.",
+  "form": {
+   "plan": "round",
+   "roof": "cone",
+   "walls": 0.15,
+   "floors": 1,
+   "colours": {
+    "wall": 1,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "plantation-great-house",
@@ -15410,7 +16338,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "hip",
+   "walls": 0.7,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "slave-cabin-plantation",
@@ -15444,7 +16382,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "sugar-mill-plantation",
@@ -15479,7 +16427,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.55,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "factory"
+  }
  },
  {
   "id": "sod-frame-house-prairie",
@@ -15514,7 +16473,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "barn-timber-america",
@@ -15548,7 +16517,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.5,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "maize-old-field",
@@ -16091,7 +17070,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No step for iron exists in the tables, so rust stands in for it."
+  "note": "No step for iron exists in the tables, so rust stands in for it.",
+  "form": {
+   "like": "steam-engine"
+  }
  },
  {
   "id": "town-house-mudbrick-old",
@@ -16126,7 +17108,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "temple-tower-mudbrick",
@@ -16161,7 +17153,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "stepped",
+   "walls": 0.95,
+   "floors": 3,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "ziggurat"
+  }
  },
  {
   "id": "egyptian-town-house",
@@ -16197,7 +17200,17 @@
    "wiki-deir-el-medina",
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "trypillia-house",
@@ -16234,7 +17247,17 @@
    "wiki-trypillia",
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "courtyard-house-classical",
@@ -16270,7 +17293,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "apartment-block-roman",
@@ -16305,7 +17338,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "gable",
+   "walls": 0.88,
+   "floors": 4,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "temple-columns-classical",
@@ -16340,7 +17383,19 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.75,
+   "floors": 1,
+   "on": "mound",
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "column-temple"
+  }
  },
  {
   "id": "islamic-courtyard-house",
@@ -16376,7 +17431,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "mosque-town",
@@ -16411,7 +17476,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "dome",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "mosque"
+  }
  },
  {
   "id": "half-timbered-town-house",
@@ -16446,7 +17522,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 3,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "cathedral-stone",
@@ -16481,7 +17567,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.4,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "cathedral"
+  }
  },
  {
   "id": "log-town-house-east",
@@ -16515,7 +17612,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "stronghold-timber-wall",
@@ -16584,7 +17691,19 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "stepped",
+   "walls": 0.9,
+   "floors": 1,
+   "on": "mound",
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "step-pyramid"
+  }
  },
  {
   "id": "stone-house-aztec",
@@ -16620,7 +17739,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "flat",
+   "walls": 0.94,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "andean-city-wall-house",
@@ -16656,7 +17785,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "colonial-town-house-latin",
@@ -16692,7 +17831,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "gable",
+   "walls": 0.75,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "church-baroque-latin",
@@ -16727,7 +17876,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "dome",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "domed-church"
+  }
  },
  {
   "id": "brick-terrace-industrial",
@@ -16762,7 +17922,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.7,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "tenement-stone-1800s",
@@ -16797,7 +17967,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "court",
+   "roof": "hip",
+   "walls": 0.88,
+   "floors": 5,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "factory-chimney-1800s",
@@ -16832,7 +18012,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.4,
+   "floors": 4,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "factory"
+  }
  },
  {
   "id": "townsperson-ancient-east",
@@ -17143,7 +18334,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "gable",
+   "walls": 0.6,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "modern-block-house-tin-roof",
@@ -17179,7 +18380,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No steps for cement or metal exist in the tables; stone, sand and rust stand in for them."
+  "note": "No steps for cement or metal exist in the tables; stone, sand and rust stand in for them.",
+  "form": {
+   "plan": "square",
+   "roof": "gable",
+   "walls": 0.8,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "modern-flats-block",
@@ -17214,7 +18425,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No step for concrete exists in the tables; stone and sand stand in for it."
+  "note": "No step for concrete exists in the tables; stone and sand stand in for it.",
+  "form": {
+   "plan": "long",
+   "roof": "flat",
+   "walls": 0.98,
+   "floors": 8,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "flats"
+  }
  },
  {
   "id": "modern-shop-office-block",
@@ -17249,7 +18471,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No steps for glass, steel or concrete exist in the tables; stone and sand stand in for them."
+  "note": "No steps for glass, steel or concrete exist in the tables; stone and sand stand in for them.",
+  "form": {
+   "plan": "square",
+   "roof": "flat",
+   "walls": 0.98,
+   "floors": 8,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "office"
+  }
  },
  {
   "id": "modern-farm-shed",
@@ -17284,7 +18517,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No step for metal exists in the tables; rust stands in for it."
+  "note": "No step for metal exists in the tables; rust stands in for it.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.7,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "modern-tractor",
@@ -17319,7 +18562,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No step for steel exists in the tables; rust stands in for it."
+  "note": "No step for steel exists in the tables; rust stands in for it.",
+  "form": {
+   "like": "tractor"
+  }
  },
  {
   "id": "modern-car",
@@ -17354,7 +18600,10 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "No step for steel exists in the tables; rust stands in for it. The share of time parked is a common estimate."
+  "note": "No step for steel exists in the tables; rust stands in for it. The share of time parked is a common estimate.",
+  "form": {
+   "like": "car"
+  }
  },
  {
   "id": "modern-camp-shelter",
@@ -17389,7 +18638,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.5,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 0
+   }
+  }
  },
  {
   "id": "modern-grain-crop",
@@ -17645,7 +18904,18 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, colour and life span are general knowledge."
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "flat",
+   "walls": 0.95,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   },
+   "like": "pylon-temple"
+  }
  },
  {
   "id": "american-chestnut",
@@ -19540,7 +20810,17 @@
    "row-houses-philadelphia",
    "general-knowledge"
   ],
-  "note": "Materials from Kalm. The widths and heights are guesses; the smallest later kind was no more than 16 feet on a side. How long it lives, grows and how fast it goes: general knowledge."
+  "note": "Materials from Kalm. The widths and heights are guesses; the smallest later kind was no more than 16 feet on a side. How long it lives, grows and how fast it goes: general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.7,
+   "floors": 3,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "stone-farmhouse-pennsylvania",
@@ -19575,7 +20855,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.65,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 1
+   }
+  }
  },
  {
   "id": "log-house-pennsylvania",
@@ -19609,7 +20899,17 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.55,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "pennsylvania-barn",
@@ -19645,7 +20945,17 @@
    "tredyffrin-farms",
    "general-knowledge"
   ],
-  "note": "The full form with a jutting floor was still new in 1752, and many barns were smaller and of logs. Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+  "note": "The full form with a jutting floor was still new in 1752, and many barns were smaller and of logs. Size is a guess. How long it lives, grows and how fast it goes: general knowledge.",
+  "form": {
+   "plan": "long",
+   "roof": "gable",
+   "walls": 0.55,
+   "floors": 2,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   }
+  }
  },
  {
   "id": "worm-fence",
@@ -19717,7 +21027,10 @@
    "philadelphia-descriptions",
    "general-knowledge"
   ],
-  "note": "Size is general knowledge for vessels of about 60 to 200 tons; many were smaller. Sails were of linen or hemp, for which the list of steps has only wool cloth. How long it lives, grows and how fast it goes: general knowledge."
+  "note": "Size is general knowledge for vessels of about 60 to 200 tons; many were smaller. Sails were of linen or hemp, for which the list of steps has only wool cloth. How long it lives, grows and how fast it goes: general knowledge.",
+  "form": {
+   "like": "ship"
+  }
  },
  {
   "id": "farm-cart-colonial",
@@ -19753,7 +21066,10 @@
    "philadelphia-descriptions",
    "general-knowledge"
   ],
-  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge."
+  "note": "Size is a guess. How long it lives, grows and how fast it goes: general knowledge.",
+  "form": {
+   "like": "horse-cart"
+  }
  },
  {
   "id": "dryptosaurus",
