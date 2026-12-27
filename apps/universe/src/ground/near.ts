@@ -10,6 +10,7 @@ import { chance, type Scene } from './setting.ts';
 import { LOOK, NECK } from './shaders.ts';
 import { aloft, drawingOf, gaitOf, hueOf, type Place, pointAt, slopeOf } from './things.ts';
 
+type Patch = Tile['settings'][number]['patches'][number];
 const EARTH = 6.371e6;
 /** How far the light falls in from the straight way down, which is how the leaf lies. */
 export const LEAN = 0.72;
@@ -145,6 +146,16 @@ const placed = ({ own, off }: Placed, a: number, b: number, y: number): Vec =>
     (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
   ) as unknown as Vec;
 
+/** The people there are most of on some patches of land. */
+export function mostOf(known: Pick<Found, 'looks'>, patches: readonly Patch[]): string | undefined {
+  const many = new Map<string, number>();
+  for (const p of patches)
+    for (const { kind, many: m } of p.holds)
+      if (known.looks[kind]?.shape === 'person')
+        many.set(kind, (many.get(kind) ?? 0) + p.share * (typeof m === 'number' ? m : (m[0] + m[1]) / 2));
+  return [...many].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
 /**
  * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
  * could look for a day and not meet any. These are as likely as the rest, and the same whenever one comes back.
@@ -159,7 +170,10 @@ export function company(
   const { settings, ground } = here.tile;
   const seed = Math.round(home[0] * 1e3) * 7 + Math.round(home[1] * 1e3) * 13;
   const many = new Map<string, number>();
-  const patches = settings[ground.whose[here.k]!]?.patches ?? [];
+  const land = settings[ground.whose[here.k]!]?.patches ?? [];
+  const foot = land[ground.patch[here.k]!];
+  // what lives in the woods round a town does not come into its streets
+  const patches = foot?.like === 'town' ? land.filter((p) => p.like === 'town' || p.like === 'field') : land;
   for (const p of patches)
     if (p.like !== 'water')
       for (const h of p.holds)
@@ -170,10 +184,8 @@ export function company(
   const all = [...many]
     .map(([kind, n], i) => ({ kind, by: n ** 0.4 * (0.3 + chance(seed, i, 21)) }))
     .sort((a, b) => b.by - a.by);
-  // where there are people, some of them are here too
-  const people = patches
-    .flatMap((p) => p.holds.map((h) => h.kind))
-    .find((kind) => known.looks[kind]?.shape === 'person');
+  // where there are people, some of them are here too: those of this very spot, or else those there are most of
+  const people = mostOf(known, foot ? [foot] : []) ?? mostOf(known, patches) ?? mostOf(known, land);
   // and of the animals one that can be gone into comes first
   const beasts = all.filter(({ kind }) => !/^(person|flier)$/.test(known.looks[kind]!.shape));
   const birds = all.filter(({ kind }) => known.looks[kind]!.shape === 'flier').slice(0, 1);
