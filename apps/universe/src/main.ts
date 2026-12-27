@@ -4,7 +4,7 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Border } from '@hkp/border';
+import { Border, fieldOf } from '@hkp/border';
 import { read } from '@hkp/core';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH, type Clock } from '@hkp/finder';
@@ -18,6 +18,7 @@ import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
 import { back, Eye, facing, smooth } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
+import { kindsAt, nearestTo, thereAt } from './kinds.ts';
 import { LensList } from './lens.ts';
 import { mindOf, pageOf } from './mind.ts';
 import { type Name, Names } from './names.ts';
@@ -1085,7 +1086,7 @@ function scene(dt: number): void {
 function letter(dt: number): void {
   const boxes = [
     ...document.querySelectorAll(
-      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot, #side, .side-tab:not([hidden])',
+      '#here h2, #here p, #here a, #here button, #mini:not([data-size="large"]), #date b, #date span, #lens:not([hidden]), #foot, #side, .side-tab:not([hidden])',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -1188,9 +1189,44 @@ function toMind(id = '', back = false): void {
 $('#out').addEventListener('click', () => border.leave());
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
 const map = new MiniMap($('#mini'), {
-  pick: (id: string, ago?: number) => universe.visit(id, ago === undefined ? {} : { year: NOW - ago }),
-  has: (id) => id in places,
+  kinds: kindsAt,
+  nearest: nearestTo,
+  pick: (id) => {
+    if (id.startsWith('mind:')) toMind(id.slice(5));
+    else {
+      if (border.where !== 'universe') border.leave();
+      // it goes there at the date that the map shows
+      universe.visit(id, thereAt(id, is.ago) ? { year: NOW - is.ago } : {});
+    }
+  },
+  date: (ago, atOnce) => {
+    is.running = false;
+    acted++;
+    if (atOnce) {
+      if (!eye.trip) is.ago = clamp(ago, youngest(), BANG);
+    } else universe.go({ year: NOW - ago });
+  },
 });
+map.onchange = () => {
+  $('#open').dataset.map = map.large ? 'large' : 'small';
+};
+// whoever comes by an address goes there, and everybody else begins with the map
+map.large = !read(location.hash);
+if (map.large) is.ago = 0;
+map.onchange();
+/** The map lies over both worlds, and it makes room for the page beside them. */
+function layMap(): void {
+  const { width, height } = $('#open').getBoundingClientRect();
+  const w = width - side.room.right;
+  const narrow = width < 721;
+  const wide = Math.min(1180, w - (narrow ? 12 : 56));
+  map.room = {
+    large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
+    small: narrow
+      ? [8, height - 168, clamp(height * 0.19, 90, 150)]
+      : [22, height - 84, clamp(height * 0.27, 130, 230)],
+  };
+}
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
 
 /** This view has an address, and the browser keeps those of the ones before it. So its Back is the only one there is. */
@@ -1220,17 +1256,19 @@ addEventListener('popstate', () => {
   side.came();
 });
 
-/** The map has one place for black holes, and both of them belong there. */
-const kindOf = (id: PlaceId): PlaceId => (id === 'sagittarius-a' ? 'black-hole' : id);
 function tell(dt = 0): void {
   const { id } = eye.place;
   const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
+  layMap();
+  const held = thereIs(id, is.ago) ? out : id;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
-    selected: kindOf(thereIs(id, is.ago) ? out : id),
-    going: eye.trip && kindOf(eye.trip.to),
+    at:
+      border.where === 'mind'
+        ? [`mind:${(border.picked && fieldOf(border.picked)?.id) ?? ''}`]
+        : [universe.state.picked ?? '', universe.state.track ?? '', eye.trip ? eye.trip.to : held],
     ago: is.ago,
-    ...(isStar(id) && { age: lives[id].born - is.ago }),
+    say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(now.speed(is.ago), is.ago / 200)),
     dark,
     dt,
   });
@@ -1245,7 +1283,6 @@ function tell(dt = 0): void {
   write('#here .say', eye.trip ? '' : w.say);
   const { where: world_ } = border;
   root.dataset.world = world_;
-  $('#mini').hidden = world_ !== 'universe';
   $('#out').hidden = world_ !== 'mind';
   const id_ = withNow();
   stood = world_ === 'mind' ? (border.picked ?? '') : undefined;
@@ -1500,6 +1537,10 @@ $('#run').addEventListener('click', () => {
   is.running = !is.running;
 });
 addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && map.large) {
+    map.large = false;
+    return;
+  }
   if (!eye.trip) {
     const by = { ArrowLeft: [0.09, 0], ArrowRight: [-0.09, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[
       e.key
@@ -1607,9 +1648,9 @@ void Promise.all(
   ),
 ).then(() => {
   place();
-  // a link can lead anywhere, and without one it begins with all the land in one piece
+  // a link can lead anywhere, and without one it begins today, with the map
   if (!universe.follow(location.hash, true)) {
-    go_('earth', { ago: START });
+    go_('earth', { ago: 0 });
     acted = 0;
   }
   // pages had an address of their own before the universe did
@@ -1627,6 +1668,7 @@ void Promise.all(
 Object.assign(window, {
   universe: {
     is: universe,
+    map,
     side,
     eye,
     earth,

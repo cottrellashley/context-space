@@ -1,6 +1,17 @@
 import { atom, cell, creature, dinosaur, earth, polyhedron, type Seen } from '@hkp/assets/solid';
 import { TAU } from '@hkp/engine';
-import { aboutX, aboutY, aboutZ, after, bead, GRAIN, Maker, type Piece, type Shape, type Vec } from '@hkp/solid';
+import {
+  aboutX,
+  aboutY,
+  aboutZ,
+  after,
+  bead,
+  GRAIN,
+  Maker,
+  type Piece,
+  type Shape,
+  type Vec,
+} from '@hkp/solid';
 import { LOOKS } from './looks.ts';
 
 /** What stands for a type on the map. It is what such a thing looked like at the date. */
@@ -94,7 +105,11 @@ const hull = new Maker()
       [0.12, 0.11, 0.13],
       [0.32, 0.08, 0.08],
       [0.46, 0.015, 0.01],
-    ].map(([x, tall, wide]) => ({ at: [x!, -0.27 + Math.abs(x!) * 0.12, 0] as Vec, tall: tall!, wide: wide! })),
+    ].map(([x, tall, wide]) => ({
+      at: [x!, -0.27 + Math.abs(x!) * 0.12, 0] as Vec,
+      tall: tall!,
+      wide: wide!,
+    })),
   )
   .shape('hull');
 const mast = new Maker().block([0, 0.12, 0], [0.012, 0.36, 0.012]).shape('mast');
@@ -105,7 +120,11 @@ function cloth(key: string, at: Vec, w: number, h: number, sec: number, belly: n
   const line = Array.from({ length: 15 }, (_, i) => {
     const u = i / 14;
     const z = belly ? belly * Math.sin(u * Math.PI) : 0.05 * u * Math.sin(u * 8 - sec * 3);
-    return { at: [at[0] + u * w, at[1] + (belly ? 0 : 0.015 * Math.sin(u * 7 - sec * 3)), at[2] + z] as Vec, tall: h, wide: 0.006 };
+    return {
+      at: [at[0] + u * w, at[1] + (belly ? 0 : 0.015 * Math.sin(u * 7 - sec * 3)), at[2] + z] as Vec,
+      tall: h,
+      wide: 0.006,
+    };
   });
   return { shape: new Maker().tube(line, [0, 0, 1], 12).shape(key, ++waves), wash: 'mind', line: 'mind' };
 }
@@ -162,7 +181,11 @@ export const FIGURES: Readonly<Record<string, Figure>> = {
     pieces({ sec }) {
       const swing = 0.34 * Math.sin(sec * 1.5);
       const m = after(aboutY(0.5), aboutZ(swing));
-      const about = (y: number): Vec => [Math.sin(swing) * (0.3 - y) * Math.cos(0.5), 0.3 - (0.3 - y) * Math.cos(swing), 0];
+      const about = (y: number): Vec => [
+        Math.sin(swing) * (0.3 - y) * Math.cos(0.5),
+        0.3 - (0.3 - y) * Math.cos(swing),
+        0,
+      ];
       return [
         { shape: beam, turn: aboutY(0.5), wash: 'mind', line: 'mind' },
         { shape: bell, at: about(0), turn: m, wash: 'mind', line: 'mind', outline: 1.1 },

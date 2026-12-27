@@ -85,12 +85,19 @@ export class MiniMap {
   readonly #turn = button('minimap-more');
   readonly #open = button('minimap-open');
   readonly #shut = button('minimap-shut', 'Close the map');
+  readonly #on = button('minimap-on');
+  readonly #now = button('minimap-on', 'Today');
   readonly #age = document.createElement('em');
   readonly #date = document.createElement('b');
   readonly #way = document.createElement('span');
   readonly #tabs: readonly HTMLButtonElement[];
   readonly #spots: readonly Spot[];
-  readonly #kinds: { readonly button: HTMLButtonElement; readonly name: HTMLSpanElement; readonly gloss: HTMLElement; id: string }[];
+  readonly #kinds: {
+    readonly button: HTMLButtonElement;
+    readonly name: HTMLSpanElement;
+    readonly gloss: HTMLElement;
+    id: string;
+  }[];
   readonly #engraver: Engraver | undefined;
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
   #room: Room = { large: [0, 0, 1, 1], small: [0, 0, 1] };
@@ -129,12 +136,17 @@ export class MiniMap {
     const head = document.createElement('div');
     head.className = 'minimap-head';
     head.append(this.#age, this.#date);
+    const later = document.createElement('div');
+    later.className = 'minimap-later';
+    later.append(this.#on, this.#now);
+    this.#on.addEventListener('click', () => this.#asks.date(SHEETS[Number(this.#on.dataset.to)]!.ago, false));
+    this.#now.addEventListener('click', () => this.#asks.date(0, false));
     this.#way.className = 'minimap-time';
     this.#way.innerHTML = 'Time <i>how long ago</i>';
     this.#tabs = SHEETS.map((s) => {
       const b = button('minimap-tab');
       const [n, w] = [document.createElement('span'), document.createElement('span')];
-      n.textContent = s.name === SHEETS[0]!.name ? 'now' : s.name;
+      n.textContent = s.name;
       w.textContent = s.when;
       b.append(n, w);
       b.addEventListener('click', () => this.#asks.date(s.ago, false));
@@ -186,7 +198,7 @@ export class MiniMap {
     this.#shut.addEventListener('click', () => {
       this.large = false;
     });
-    root.append(this.#sheets, this.#canvas, this.#way, ...[...this.#tabs].reverse(), head);
+    root.append(this.#sheets, this.#canvas, this.#way, ...[...this.#tabs].reverse(), head, later);
     root.append(...this.#spots.map((s) => s.button), this.#disc, this.#shut, this.#open);
     root.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'mouse') this.#pointer = this.#inside(e);
@@ -272,8 +284,13 @@ export class MiniMap {
     const { x, y, sw, sh, head } = this.#frame;
     return [x, y + head, sw, sh - head];
   }
+  /** The space goes on beyond the edge of the sheet, so that when it opens round a thing no edge of it comes in. */
+  get #space(): Lay['box'] {
+    const [x, y, w, h] = this.#box;
+    return [x - w * 0.12, y - h * 0.16, w * 1.24, h * 1.32];
+  }
   #layField(): void {
-    const box = this.#box;
+    const box = this.#space;
     const homes = new Map(TYPES.map((t) => [t.id, this.#home(t)]));
     const springs: Spring[] = TYPES.map((t) => ({
       at: homes.get(t.id)!,
@@ -350,7 +367,8 @@ export class MiniMap {
     const box = this.#box;
     const held = this.#held;
     const o = this.#out;
-    let lay: Lay = { box, focus: [0, 0], centre: [0, 0], depth: 0 };
+    const space = this.#space;
+    let lay: Lay = { box: space, focus: [0, 0], centre: [0, 0], depth: 0 };
     const R = this.#reach;
     if (held) {
       const focus = this.#home(held);
@@ -359,7 +377,7 @@ export class MiniMap {
         long < 2 * R + 8 ? a + long / 2 : clamp(v, a + R + 4, a + long - R - 4);
       const goal: Point = [fit(focus[0], box[0], box[2]), fit(focus[1], box[1], box[3])];
       this.#centre = [mix(focus[0], goal[0], o), mix(focus[1], goal[1], o)];
-      const rest = { box, focus, centre: this.#centre };
+      const rest = { box: space, focus, centre: this.#centre };
       lay = { ...rest, depth: depthFor(rest, 1) * (1 - o) + depthFor(rest, 3.6) * o };
       if (o < 0.02) lay = { ...lay, depth: 0, centre: focus };
     }
@@ -372,8 +390,8 @@ export class MiniMap {
       const home = this.#home(s.type);
       let [x, y] = held ? laid(lay, ...home) : home;
       const grow = held ? Math.min(1, stretch(lay, ...home)) : 1;
-      let px = this.#unit * s.type.size * soft(s.ink) * mix(1, clamp(grow, 0.45, 1), o);
-      if (s.type === held) px = mix(px, R * 0.52 * Math.min(1.1, s.type.size) * soft(s.ink), o);
+      let px = this.#unit * s.type.size * soft(s.ink) * mix(1, clamp(grow, 0.45, 0.75), o);
+      if (s.type === held) px = mix(px, R * 0.44 * Math.min(1.1, s.type.size) * soft(s.ink), o);
       else if (held) {
         // nothing else stands on the disc
         const [dx, dy] = [x - this.#centre[0], y - this.#centre[1]];
@@ -381,7 +399,7 @@ export class MiniMap {
         const clear = (R + px * 0.45) * o;
         if (d < clear) [x, y] = [this.#centre[0] + (dx / d) * clear, this.#centre[1] + (dy / d) * clear];
         x = clamp(x, box[0] + px * 0.4, box[0] + box[2] - px * 0.4);
-        y = clamp(y, box[1] + px * 0.4, box[1] + box[3] - px * 0.4);
+        y = clamp(y, box[1] + px * 0.4, box[1] + box[3] - px * 0.5 - 24);
       }
       [s.x, s.y, s.px] = [x, y, px];
     }
@@ -409,15 +427,14 @@ export class MiniMap {
       b.style.height = `${back[2]}px`;
       put(b, x + back[0] * d, y - back[2] * d);
     });
-    // now is the front of the stack, so it needs a way back when the reader is further down
-    const now = this.#tabs[0]!;
-    if (deep > 0.35) {
-      now.style.visibility = 'visible';
-      now.style.opacity = '1';
-      now.style.width = tall ? '110px' : '130px';
-      now.style.height = '24px';
-      put(now, f.w - (tall ? 110 : 130) - 4, y + f.sh + (tall ? 20 : 26));
-    }
+    // the sheets that lie in front have been laid aside, so there is a way back to the next of them and to today
+    const next = Math.ceil(deep - 0.02) - 1;
+    this.#on.hidden = next < 1;
+    this.#now.hidden = deep < 0.02;
+    if (next > 0) write(this.#on, `On to ${SHEETS[next]!.name}`);
+    this.#on.dataset.to = String(next);
+    put(this.#on.parentElement!, x, y + f.sh + (tall ? 20 : 27));
+    this.#on.parentElement!.style.width = `${sw}px`;
     const left = SHEETS.length - 1 - deep;
     this.#way.style.visibility = left > 4 && !tall && back[2] > 9 ? 'visible' : 'hidden';
     this.#way.style.transform = `translate(${x - 2}px, ${y - 40}px) rotate(${-Math.atan2(back[2], back[0])}rad)`;
@@ -431,7 +448,7 @@ export class MiniMap {
       b.style.opacity = String((s.ink * 2 - 1) * (1 - covered * 0.75));
       const wide = Math.max(s.px * 0.9, 46);
       b.style.width = `${wide}px`;
-      b.style.height = `${s.px * 0.9 + 20}px`;
+      b.style.height = `${s.px * 0.98 + 21}px`;
       put(b, s.x - wide / 2, s.y - s.px * 0.45);
       const here = this.#ofType(s.type);
       b.setAttribute('aria-current', String(here));
@@ -502,8 +519,8 @@ export class MiniMap {
     write(this.#turn, turn);
     this.#turn.hidden = !turn;
     this.#note.style.width = this.#turn.style.width = `${R}px`;
-    put(this.#note, cx - R / 2, cy + R * 0.36);
-    put(this.#turn, cx - R / 2, all.length ? cy + R * 1.0 - 26 : cy + R * 0.52);
+    put(this.#note, cx - R / 2, cy + R * 0.32);
+    put(this.#turn, cx - R / 2, all.length ? cy + R * 0.33 : cy + R * 0.54);
   }
 
   #draw(lay: Lay): void {
@@ -533,7 +550,7 @@ export class MiniMap {
         g.lineWidth = 1.2;
         g.stroke();
         g.beginPath();
-        g.arc(...this.#centre, this.#reach * soft(this.#out) - 4, 0, Math.PI * 2);
+        g.arc(...this.#centre, Math.max(0, this.#reach * soft(this.#out) - 4), 0, Math.PI * 2);
         g.lineWidth = 0.5;
         g.stroke();
         g.globalAlpha = 1;
@@ -544,7 +561,7 @@ export class MiniMap {
     e.begin(f.w, f.h, fine, this.#sec);
     // no line of the field runs over the edge of the sheet
     e.within(this.#box);
-    const strong = (this.#dark ? 0.36 : 0.42) * (scale < 0.6 ? 0.7 : 1);
+    const strong = (this.#dark ? 0.27 : 0.3) * (scale < 0.6 ? 0.7 : 1);
     e.field([[this.#flow, 1]], lay, [], { strong, tint: this.#dark ? 0.09 : 0.075 });
     e.within(undefined);
     const ago = Math.max(0, this.#ago);
@@ -557,7 +574,7 @@ export class MiniMap {
         at: [s.x, s.y, own ? 200 : 0],
         px: s.px,
         turn: tipOf(fig),
-        ink: s.ink * (empty ? 0.42 : 1) * (this.#held && !own ? 1 - 0.55 * this.#out : 1),
+        ink: s.ink * (empty ? 0.42 : 1) * (this.#held && !own ? 1 - 0.72 * this.#out : 1),
       });
     }
     const o = clamp((this.#out - 0.3) / 0.7);

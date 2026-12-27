@@ -126,7 +126,7 @@ const giant = (size: number, wash: Wash, tilt: number, bands: number): Look => (
   ],
 });
 
-export const LOOKS: Readonly<Record<string, Look>> = {
+const looks: Readonly<Record<string, Look>> = {
   universe: {
     pieces({ ago, sec }) {
       // matter was even at first, and gathered into threads
@@ -370,3 +370,5 @@ export const LOOKS: Readonly<Record<string, Look>> = {
     },
   },
 };
+/** The giant one looks the same, only larger. */
+export const LOOKS: Readonly<Record<string, Look>> = { ...looks, 'sagittarius-a': looks['black-hole']! };

@@ -12,7 +12,8 @@
 .minimap-tab span:first-child { font-style: italic; }
 .minimap-tab span:last-child { color: var(--ink-2); }
 .minimap-tab:hover span:first-child { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
-.minimap .minimap-tab:nth-last-of-type(1) { justify-content: flex-end; }
+.minimap-later { position: absolute; left: 0; top: 0; display: flex; justify-content: flex-end; gap: 22px; }
+.minimap .minimap-on { font: 400 16px/1.3 "TS Small", serif; padding: 3px 1px 1px; border-bottom: 1px solid var(--rule-2); }
 .minimap-time { transform-origin: 0 100%; font: 400 27px/1 "TS Display", serif; white-space: nowrap; pointer-events: none; }
 .minimap-time i { font: italic 400 16px/1 "TS Small", serif; color: var(--ink-2); margin-left: 6px; }
 .minimap .minimap-type { display: flex; align-items: flex-end; justify-content: center; white-space: nowrap; }
@@ -36,4 +37,7 @@
   .minimap-type span { font-size: 15px; }
   .minimap-kind span { font-size: 14.5px; }
   .minimap-kind i { font-size: 12.5px; }
+  .minimap .minimap-on { font-size: 14.5px; }
+  .minimap-later { gap: 14px; }
 }
+.minimap [hidden] { display: none; }

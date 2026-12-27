@@ -265,7 +265,10 @@ export class Engraver {
   /** Keeps what is drawn next inside a part of the page: left, top, width, height. Without one it is all of it again. */
   within(box: readonly [number, number, number, number] | undefined): void {
     const gl = this.#gl;
-    if (!box) return gl.disable(gl.SCISSOR_TEST);
+    if (!box) {
+      gl.disable(gl.SCISSOR_TEST);
+      return;
+    }
     const [x, y, w, h] = box.map((v) => Math.round(v * this.#dpr)) as [number, number, number, number];
     gl.enable(gl.SCISSOR_TEST);
     gl.scissor(x, this.#canvas.height - y - h, w, h);

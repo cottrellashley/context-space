@@ -54,7 +54,7 @@ export const TYPES: readonly Type[] = [
   },
   {
     ...{ id: 'lands', name: 'Lands', tags: ['landform'], from: 4.45e9, size: 1, phase: 0 },
-    ...{ wide: [0.6, 0.19], tall: [0.47, 0.13], out: ['bodies'] },
+    ...{ wide: [0.6, 0.17], tall: [0.47, 0.13], out: ['bodies'] },
   },
   {
     ...{ id: 'nations', name: 'Nations', tags: ['state'], from: 5100, size: 1, phase: 2 },
@@ -67,8 +67,15 @@ export const TYPES: readonly Type[] = [
     ...{ wide: [0.79, 0.33], tall: [0.78, 0.37], out: ['particles'], pull: 0.6, turn: 0.7 },
   },
   {
-    ...{ id: 'galaxies', name: 'Galaxies', tags: ['galaxy', 'system', 'universe'], from: 13.6e9, size: 1.2, phase: 0 },
-    ...{ wide: [0.92, 0.13], tall: [0.82, 0.12], out: ['bodies'], turn: 1.1 },
+    ...{
+      id: 'galaxies',
+      name: 'Galaxies',
+      tags: ['galaxy', 'system', 'universe'],
+      from: 13.6e9,
+      size: 1.2,
+      phase: 0,
+    },
+    ...{ wide: [0.92, 0.17], tall: [0.82, 0.14], out: ['bodies'], turn: 1.1 },
   },
   {
     ...{ id: 'ideas', name: 'Ideas', tags: ['field'], from: 5200, size: 1.1, phase: 3 },
@@ -94,10 +101,7 @@ const log = (ago: number): number => Math.log(ago + 30);
 /** How far down the stack a date lies: 0 is the sheet of today. */
 export function deepOf(ago: number): number {
   const t = Math.max(0, Math.min(SHEETS.at(-1)!.ago, ago));
-  const i = Math.max(
-    0,
-    SHEETS.findIndex((s, k) => k > 0 && t <= s.ago) - 1,
-  );
+  const i = Math.max(0, SHEETS.findIndex((s, k) => k > 0 && t <= s.ago) - 1);
   const [a, b] = [log(SHEETS[i]!.ago), log(SHEETS[i + 1]!.ago)];
   return i + (log(t) - a) / (b - a);
 }
