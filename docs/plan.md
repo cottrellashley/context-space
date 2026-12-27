@@ -45,7 +45,7 @@ Everything built before 27 December 2026 is a proof of concept. The repository i
 | How much of space to include | Everything, or a chosen few | A chosen few, each with a story. The rest is the setting. |
 | How the world is filled | By hand, or from data | Both. Data puts everything in its place. Hand-made detail goes into each kind of thing, and into a few chosen places. |
 | Where mathematics sits | At the bottom under Physics, or inside the mind | Both. Mathematical Physics sits at the bottom of Physics, and the whole of mathematics lies inside the mind. |
-| Which game engine | An existing engine, or one of our own | Open again. It was to be our own, with no libraries at run time. Three existing engines have been measured. The proposal is a small core of our own that holds the block, with Three.js to draw it. The owner has not decided yet, and speed on a real graphics chip still has to be measured. |
+| Which game engine | An existing engine, or one of our own | One of our own, with its own renderer on WebGPU, the web's own standard for graphics. The rebuild chose this after three existing engines were measured, because what people add has to last for years, and because no library holds a street and a galaxy at once. It costs more to write at first. The owner has not confirmed it, and speed on a real graphics chip still has to be measured. |
 
 ## Settled decisions
 
