@@ -1148,6 +1148,7 @@ const mindPage = (id: string): string | undefined => pageOf(id, (page) => side.h
 /** The mind, with its own drawing and its own hands. What is done there by hand never moves the universe. */
 const mind = new MindPanel({
   writer: (canvas) => new Names(canvas),
+  over: () => document.querySelectorAll('#side, .side-tab:not([hidden]), .divide canvas'),
   read: (id) => {
     const page = mindPage(id);
     if (page) side.open(page);

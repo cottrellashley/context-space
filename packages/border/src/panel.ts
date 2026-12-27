@@ -14,6 +14,8 @@ export interface PanelAsks {
   readonly writer: (canvas: HTMLCanvasElement) => Writer;
   /** Opens the page about a field or a subject. */
   read(id: string): void;
+  /** What else of the page may lie over it, for the names to leave free. */
+  over(): Iterable<Element>;
   /** The reader touched it, so it is the one of the two that they are busy with. */
   touched(): void;
 }
@@ -98,7 +100,7 @@ export class MindPanel {
     this.#read.hidden = !picked || picked === o.opened;
     this.#far.hidden = look.m < 1.2;
     const here = this.root.getBoundingClientRect();
-    const boxes = [...this.#head.children].map((e) => {
+    const boxes = [...this.#head.children, ...this.#asks.over()].map((e) => {
       const b = e.getBoundingClientRect();
       return { x: b.x - here.x - 6, y: b.y - here.y - 3, w: b.width + 12, h: b.height + 6 };
     });
