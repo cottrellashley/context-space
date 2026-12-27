@@ -1,4 +1,5 @@
-import { type Held, recordShelf, Universe } from '@hkp/core';
+import { sources, things } from '@hkp/chosen';
+import { chosenShelf, type Held, recordShelf, Universe } from '@hkp/core';
 import { open } from '@hkp/records';
 import { type PlaceId, places } from './places.ts';
 
@@ -41,3 +42,4 @@ export const universe = new Universe({
   lenses: records.lenses,
 });
 universe.add(recordShelf(records));
+universe.add(chosenShelf(things, sources, records));
