@@ -1,45 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { cellAt, frameAt, fromLonLat, inFrame, type LonLat, outOf, sideOf, toLonLat } from '../src/cells.ts';
+import { cellAt, frameAt, fromLonLat, inFrame, type LonLat, outOf, sideOf } from '../src/cells.ts';
 import { Land, type Look } from '../src/land.ts';
 import { Seeds } from '../src/seeds.ts';
 import { shown } from '../src/show.ts';
 import { TILE } from '../src/sown.ts';
 import { nature } from '../src/testing/nature.ts';
+import { apart, named, type One, RADIUS, thingsOn } from '../src/testing/things.ts';
 import type { Tile } from '../src/tile.ts';
 
-const RADIUS = 6.371e6;
 const FOREST: LonLat = [-75.3, 40.05];
 const TOWN: LonLat = [-75.147, 39.948];
 const seeds = new Seeds(nature);
 const grow = (at: LonLat, level: number, year = 1752, long = 0.05): Tile =>
   seeds.grow(cellAt(fromLonLat(at), level), year, year + long)!;
-
-interface One {
-  readonly kind: string;
-  readonly seed: number;
-  readonly at: LonLat;
-  readonly rank: number;
-  readonly wide: number;
-  readonly from: number;
-  readonly to: number;
-}
-function all(tile: Tile): One[] {
-  const frame = frameAt(fromLonLat(tile.at));
-  const { at, seed, rank, wide, from, to, runs } = tile.things;
-  return runs.flatMap(({ kind, first, count }) =>
-    Array.from({ length: count }, (_, n) => {
-      const i = first + n;
-      const spot = toLonLat(outOf(frame, at[i * 3]!, at[i * 3 + 1]!, RADIUS));
-      return { kind, seed: seed[i]!, at: spot, rank: rank[i]!, wide: wide[i]!, from: from[i]!, to: to[i]! };
-    }),
-  );
-}
-const apart = (a: LonLat, b: LonLat): number => {
-  const [x, y] = inFrame(frameAt(fromLonLat(a)), fromLonLat(b), RADIUS);
-  return Math.hypot(x, y);
-};
-const named = (list: readonly One[]): Map<string, One> =>
-  new Map(list.map((t) => [`${t.kind} ${t.seed}`, t]));
 
 describe('the land', () => {
   it('is always the same at the same place and date', () => {
@@ -65,8 +38,8 @@ describe('the land', () => {
         const cell = { side, level: level + 1, i: i * 2 + (k & 1), j: j * 2 + (k >> 1) };
         return seeds.grow(cell, far.from, far.to)!;
       });
-      const finer = named(near.flatMap(all));
-      const known = named(all(far));
+      const finer = named(near.flatMap(thingsOn));
+      const known = named(thingsOn(far));
       for (const [name, thing] of known) {
         expect(finer.get(name)?.rank, name).toBeCloseTo(thing.rank, 5);
         expect(apart(finer.get(name)!.at, thing.at)).toBeLessThan(far.wide * 1e-6 + 1e-3);
@@ -97,11 +70,11 @@ describe('the land', () => {
 
   it('puts nothing into a river or where something known has been', () => {
     const river: LonLat = [-75.135, 39.94];
-    expect(all(grow(river, 17))).toEqual([]);
-    const free = all(grow(FOREST, 15));
+    expect(thingsOn(grow(river, 17))).toEqual([]);
+    const free = thingsOn(grow(FOREST, 15));
     const middle = free.find((t) => t.kind === 'oak')!.at;
     const cell = cellAt(fromLonLat(FOREST), 15);
-    const left = all(seeds.grow(cell, 1752, 1752.05, 0, [{ at: middle, wide: 60 }])!);
+    const left = thingsOn(seeds.grow(cell, 1752, 1752.05, 0, [{ at: middle, wide: 60 }])!);
     expect(left.length).toBeLessThan(free.length);
     for (const t of left) expect(apart(t.at, middle)).toBeGreaterThan(30);
   });
@@ -118,7 +91,7 @@ describe('the land', () => {
       ];
       return ((a % over) + over) % over < wide || ((b % up) + up) % up < wide;
     };
-    const things = all(tile).concat(all(grow(TOWN, 17)));
+    const things = thingsOn(tile).concat(thingsOn(grow(TOWN, 17)));
     const houses = things.filter((t) => t.kind === 'house');
     const people = things.filter((t) => t.kind === 'person');
     expect(houses.length).toBeGreaterThan(20);
@@ -130,18 +103,18 @@ describe('the land', () => {
 
 describe('the years', () => {
   it('run both ways, and a tree stands in its spot for as long as it lives', () => {
-    const [early, late] = [named(all(grow(FOREST, 15, 1752))), named(all(grow(FOREST, 15, 1772)))];
+    const [early, late] = [named(thingsOn(grow(FOREST, 15, 1752))), named(thingsOn(grow(FOREST, 15, 1772)))];
     const both = [...early].filter(([name]) => late.has(name));
     expect(both.length).toBeGreaterThan(early.size * 0.4);
     for (const [name, tree] of both) expect(late.get(name)).toEqual(tree);
     for (const [name, tree] of early) if (!late.has(name)) expect(tree.to).toBeLessThan(1772);
-    expect(all(grow(FOREST, 15, 1752))).toEqual([...early.values()]);
+    expect(thingsOn(grow(FOREST, 15, 1752))).toEqual([...early.values()]);
   });
 
   it('turn one land into another, piece by piece, and what both have stays', () => {
     const spots: readonly LonLat[] = [[-75.33, 40.02], FOREST, [-75.2, 40.02], [-75.4, 39.9]];
     const tiles = [1690, 1700, 1712].map((year) => {
-      return named(spots.flatMap((at) => all(grow(at, 11, year, 1 / 16))));
+      return named(spots.flatMap((at) => thingsOn(grow(at, 11, year, 1 / 16))));
     });
     const [before, between, after] = tiles as [Map<string, One>, Map<string, One>, Map<string, One>];
     const farms = (m: Map<string, One>): number => [...m.values()].filter((t) => t.kind === 'farm').length;
