@@ -5,14 +5,15 @@ import { makeImpact } from './impact.js';
 import { state, SPAN, FIRST_SOLIDS } from './state.js';
 import { loadGrowth, worldsAt } from './growth.js';
 import { makeGlobe, countAt, place } from './globe.js';
+import { choose, acrossAt } from './minute.js';
 import { showFault } from './trouble.js';
 
 const $ = (id) => document.getElementById(id), q = new URLSearchParams(location.search), clamp = (x, a, b) => Math.max(a, Math.min(b, x)), smooth = (a, b, x) => { const f = clamp((x - a) / (b - a), 0, 1); return f * f * (3 - 2 * f); }, lerp = (a, b, f) => a + (b - a) * f;
 const RE = 6371 / 149597870.7, TOUCH = 1.12, HOUR = 1 / 8766;                      // the Earth's radius in astronomical units; the hour of the touch in the simulation; an hour in years
 const EARTH = 0.9;                                                                 // where on its path the Earth stands when it is reached: nobody knows, so it is chosen
 // The line of time has five parts: the disc, the small worlds that run together, the great impact, the Earth cooling, and the blows that
-// marked the Moon. The second one ends with the last year before the impact, and going along that is also going closer, down to the Earth.
-const A = 0.25, C = 0.50, D = 0.72, M = 0.80, RUN = 0.66, NEAR = 0.72;
+// marked the Moon. From P to Q the last one stops at a single small blow, and goes down to the ground to watch it by the second. The second one ends with the last year before the impact, and going along that is also going closer, down to the Earth.
+const A = 0.20, C = 0.40, D = 0.58, M = 0.65, P = 0.77, Q = 0.91, RUN = 0.66, NEAR = 0.72;
 
 const discCanvas = $('disc'), nearCanvas = $('c'), moonCanvas = $('moon'); let chip, disc, near, moon, grown;
 const trouble = (e) => { showFault(e, nearCanvas); B.run = false; B.fault = e.kind ?? 'other'; };
@@ -33,7 +34,7 @@ function yearsAt(x) { const f = part(x); return f <= 0 ? lerp(SPAN[0], FIRST, cl
 
 // After the impact: years since it, at first by powers of ten, and then as a date in billions of years ago.
 const STRUCK = (FIRST_SOLIDS.best - HIT) / 1e9, MARKS = 4.35, LAST = 3.05, SOON = END * HOUR, COOL = (STRUCK - MARKS) * 1e9;
-const afterAt = (x) => (x <= M ? SOON * (COOL / SOON) ** clamp((x - D) / (M - D), 0, 1) : (STRUCK - agoAt(x)) * 1e9), agoAt = (x) => (x <= M ? STRUCK - afterAt(x) / 1e9 : MARKS - (MARKS - LAST) * clamp((x - M) / (1 - M), 0, 1) ** 1.15), atAgo = (g) => M + ((MARKS - g) / (MARKS - LAST)) ** (1 / 1.15) * (1 - M);
+const afterAt = (x) => (x <= M ? SOON * (COOL / SOON) ** clamp((x - D) / (M - D), 0, 1) : (STRUCK - agoAt(x)) * 1e9), agoAt = (x) => (x <= M ? STRUCK - afterAt(x) / 1e9 : MARKS - (MARKS - LAST) * (x < P ? (x - M) / (P - M) * CUT : CUT + clamp((x - Q) / (1 - Q), 0, 1) * (1 - CUT)) ** 1.15), atAgo = (g) => { const u = ((MARKS - g) / (MARKS - LAST)) ** (1 / 1.15); return u < CUT ? M + u / CUT * (P - M) : Q + (u - CUT) / (1 - CUT) * (1 - Q); };
 const MOON = 1737.4 / 6371, moonFar = (years) => 19 * (Math.max(years, 300) / 130e6) ** (2 / 13);      // how far off the Moon is, in radii of the Earth: 19 at 4.35 billion years ago, and pushed out by the tides as they weaken
 
 // The impact was worked out in a frame of its own. This turns the Solar System's frame into it, with the Sun where its light comes from.
@@ -47,12 +48,24 @@ const outOf = (v, earth, east) => { const [a, b, c] = [sun, side, up].map((n) =>
 const add = (a, b, k = 1) => a.map((x, i) => x + b[i] * k), dotp = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], unit = (a) => { const l = Math.hypot(...a); return a.map((x) => x / l); }, across3 = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 const spin = (v, n, a) => { const c = Math.cos(a), s = Math.sin(a), d = dotp(v, n) * (1 - c), x = across3(n, v); return v.map((q, i) => q * c + x[i] * s + n[i] * d); };
 const HOME = (() => { const a = 118 * Math.PI / 180, e = [Math.cos(EARTH), Math.sin(EARTH), 0]; return unit(into([Math.cos(a), Math.sin(a), 0], e, east_(EARTH))); })(), TO_EARTH = (g) => spin(HOME, up, lerp(-0.56, -0.12, g));      // where the Moon stands on its path is chosen, so that both can be seen
+// The small blow that is watched from close by: which crater on the list it makes, and how many seconds it is since it fell.
+const moonFrame = (home) => { const X = home, Z = unit(add(up, X, -dotp(up, X))), Y = across3(Z, X); return (v) => [dotp(v, X), dotp(v, Y), dotp(v, Z)]; };
+const [BLOW, SPOT, TURN] = (() => { const inn = moonFrame(TO_EARTH(1)), a = 118 * Math.PI / 180, e = 17 * Math.PI / 180, light = inn(spin(sun, up, -0.95)), n = choose(moon.data, 3.86, light, inn(into([Math.cos(e) * Math.cos(a), Math.cos(e) * Math.sin(a), Math.sin(e)], [Math.cos(EARTH), Math.sin(EARTH), 0], east_(EARTH)))), c = place(moon.data, n), t = acrossAt(c); return [n, c, Math.atan2(dotp(light, across3(c, t)), dotp(light, t))]; })();
+const CUT = ((MARKS - moon.data.ages[0][BLOW]) / (MARKS - LAST)) ** (1 / 1.15), LONGAGO = Math.log(1e12), DOWN = 0.34, UPAGAIN = 0.84;
+const secondsAt = (x) => { const f = (x - P) / (Q - P); return f < DOWN ? -3 * Math.exp(LONGAGO * (1 - Math.max(f, 0) / DOWN)) : f < UPAGAIN ? lerp(-3, 63, (f - DOWN) / (UPAGAIN - DOWN)) : 63 * Math.exp(LONGAGO * (f - UPAGAIN) / (1 - UPAGAIN)); };
+const atSecond = (s) => P + (Q - P) * lerp(DOWN, UPAGAIN, (s + 3) / 66);
+function goDown(view, d, fov) {
+  const f = (B.at - P) / (Q - P); if (f <= 0 || f >= 1) return [view, d, {}];
+  const k = f < DOWN ? smooth(0, DOWN * 0.98, f) : 1 - smooth(UPAGAIN, 1, f), t = acrossAt(SPOT), s = across3(SPOT, t), a = TURN + 1.9 + (B.az - 118) * Math.PI / 180, e = clamp(B.el - 1, 9, 86) * Math.PI / 180, far = Math.hypot(...view.eye), way = unit(view.eye), own = SPOT.map((x, i) => (t[i] * Math.cos(a) + s[i] * Math.sin(a)) * Math.cos(e) + x * Math.sin(e));
+  const turn = smooth(0, 0.42, k), dist = Math.exp(lerp(Math.log(far), Math.log(100 / 1737.4 * B.dist / 15), k)), dir = unit(way.map((x, i) => lerp(x, own[i], turn))), target = SPOT.map((x) => x * smooth(0, 0.34, k)), eye = add(target, dir, dist), high = B.high = (Math.hypot(...eye) - 1) * 1737.4, stand = smooth(850, 300, high);
+  return [{ ...view, eye, target, up: unit(view.up.map((x, i) => lerp(x, SPOT[i], turn))), flashes: [], blow: { n: BLOW, t: secondsAt(B.at), wide: smooth(1500, 500, high), close: smooth(420, 150, high), stand, on: high < 880, show: smooth(700, 300, high) } }, dist * MOON, { relief: lerp(2.6, 1.3, stand), lift: 0.006 * 0.1 ** stand }];
+}
 function paintMoon(off, earth, east, fov, dt) {
   const o = into(off, earth, east), x = B.at, years = B.after = afterAt(x), ago = B.ago = agoAt(x), g = smooth(M - 0.012, M + 0.022, x), home = TO_EARTH(g), pos = home.map((q) => -q * moonFar(years)), far = Math.hypot(...o), d = Math.exp(lerp(Math.log(far), Math.log(far / 9 * 4.3 * MOON), g)), eyeWay = o.map((q) => q / far);
   const target = pos.map((q) => q * g), eye = add(target, eyeWay, d), light = spin(sun, up, -0.95 * smooth(M - 0.012, M + 0.022, x)), X = home, Z = unit(add(up, X, -dotp(up, X))), Y = across3(Z, X), inn = (v) => [dotp(v, X), dotp(v, Y), dotp(v, Z)], own = (v) => inn(add(v, pos, -1)).map((q) => q / MOON);
   const lg = Math.log10(years), young = [1 - 0.62 * smooth(3, 5.6, lg) - 0.38 * smooth(5.6, 6.5, lg), smooth(3.4, 6, lg) * 0.75 + 0.25 * smooth(5.8, 6.3, lg) - 0.45 * smooth(6.6, 8, lg), smooth(6.4, 7.4, lg), 0.9 * (1 - smooth(1.5, 5.5, lg))];
   const flashes = []; if (x > M) { const w = 0.006, b = countAt(moon.data, ago), a = countAt(moon.data, Math.min(4.36, agoAt(x - w))); for (let n = b - 1; n >= a && flashes.length < 64; n--) if (moon.data.wide[n] > (n > 14500 ? 45 : 110) && ((moon.data.list[n * 4 + 3] >> 8) & 3) !== 2) flashes.push({ n, left: 1 - (x - atAgo(moon.data.ages[0][n])) / w }); }
-  moon.frame(x > M ? ago : 5, { eye: own(eye), target: own(target), up: inn(up), sun: inn(light), fov, quiet: B.quiet, other: [...inn(pos.map((q) => -q)).map((q) => q / MOON), 1 / MOON], young, otherUp: inn(unit(add(up, sun, -0.35))), flashes }, B.t, B.knobs); B.scale = 2 * d * Math.tan(fov * Math.PI / 360) * RE;
+  const [view, dist, knobs] = goDown({ eye: own(eye), target: own(target), up: inn(up), sun: inn(light), fov, quiet: B.quiet, other: [...inn(pos.map((q) => -q)).map((q) => q / MOON), 1 / MOON], young, otherUp: inn(unit(add(up, sun, -0.35))), flashes }, d, fov); moon.frame(x > M ? ago : 5, view, B.t, { ...knobs, ...B.knobs }); B.scale = 2 * dist * Math.tan(fov * Math.PI / 360) * RE;
 }
 
 function paint(dt) {
@@ -61,6 +74,7 @@ function paint(dt) {
   if (!B.held) {      // left alone, the date goes on by itself, at a pace that suits what is seen
     if (want.at < C) { const g = part(want.at); if (g > NEAR) want.at = Math.min(C, want.at + dt * Math.min(rest / beforeAt(want.at), 0.05) / -Math.log(TOUCH * HOUR) * (1 - NEAR) * (C - A)); else { const y = yearsAt(want.at), s = (yearsAt(want.at + 1e-6) - y) * 1e6; want.at += dt * rest / Math.max(s, 1); } }
     else if (want.at < D) { const h = hourAt(want.at); want.at = Math.min(D - 1e-6, atHour(Math.min(END, h + dt * clamp(0.05 + 0.045 * Math.max(0, h - TOUCH), 0.05, 0.4)))); }
+    else if (want.at >= atSecond(-3.01) && want.at < atSecond(63)) want.at = Math.min(atSecond(63), want.at + dt * 6 / 66 * (UPAGAIN - DOWN) * (Q - P));      // a minute there passes in ten seconds
   }
   const slid = want.at - B.at; B.at = Math.abs(slid) < 2e-7 ? want.at : B.at + slid * (1 - Math.exp(-dt * 7)); for (const k of ['az', 'el']) B[k] += (want[k] - B[k]) * f; B.dist *= (want.dist / B.dist) ** f;
   const g = part(B.at), before = B.before = B.at >= C ? 0 : beforeAt(B.at); B.years = yearsAt(Math.min(B.at, C)); B.hour = B.at >= C ? hourAt(B.at) : TOUCH - before / HOUR;
@@ -101,6 +115,11 @@ SAY[0][0] = 0; SAY.push([inPart(0.03), 'Small worlds are left round the Sun. The
   [atAgo(4.252), 'A blow on the far side leaves the widest ring of all, a quarter of the way round the Moon.', 'The great rings are where they truly lie. The small craters are placed by chance.'],
   [atAgo(4.19), 'Great blows go on, but fewer and fewer of them.', 'This is disputed. Many have held that most of them came in one late storm, 3,900 million years ago.'],
   [atAgo(3.925), 'The blow that made the ring of Imbrium, on the side that faces the Earth.', 'This is disputed. Many have held that most of the great blows came in one late storm at about this time.'],
+  [P + 0.004, 'Smaller stones fall far more often. This one is a kilometre wide.', 'It stands for thousands like it. Nobody knows where each of them fell, or when.'],
+  [atSecond(0), 'It hits at seventeen kilometres a second. The stone and the rock under it are gone in a flash.', 'Left alone, the minute after it passes in ten seconds.'],
+  [atSecond(7), 'The ground is thrown up and out in a thin curtain. The hole opens behind it, down to two kilometres and more.', 'Left alone, the minute after the blow passes in ten seconds.'],
+  [atSecond(50), (n, w) => `The hole has stopped growing. It is ${w} kilometres wide, and all of it was made in less than a minute.`, 'The last of the curtain falls for many minutes more, some of it far away.'],
+  [P + (Q - P) * 0.94, 'From far off, the new mark is one among thousands.'],
   [atAgo(3.74), 'Dark lava comes up and fills the low ground. The Moon begins to look as it does now.', 'The outlines of the lava plains are only roughly drawn.']);
 const plain = (x) => x.toFixed(1).replace(/\B(?=(\d{3})+(?!\d))/g, ','), hm = (h) => { const m = Math.round(Math.abs(h) * 12) * 5, a = Math.floor(m / 60), b = m % 60; return [a && `${a} hour${a > 1 ? 's' : ''}`, b && `${b} minutes`].filter(Boolean).join(' '); };
 const across = (au) => { const km = au * 149597870.7, th = (x) => x.toLocaleString('en-GB'); if (au > 0.3) return `${au < 10 ? au.toFixed(1) : Math.round(au)} times as far across as the Earth is from the Sun`; if (km > 1.5e6) return `${th(+(km / 1e6).toPrecision(2))} million kilometres from top to bottom`; return `${th(+km.toPrecision(2))} kilometres from top to bottom`; };
@@ -109,8 +128,9 @@ const since = (y) => (y < 0.1 ? `${Math.round(y * 365.25)} days` : y < 1.8 ? `${
 const SMALL = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
 function words() {
   const h = B.hour - TOUCH, left = B.before, cap = (t) => t.replace(/^./, (x) => x.toUpperCase()), my = B.years / 1e6;
-  const date = B.at >= D + 0.004 ? (B.after < 1e6 ? `${cap(since(B.after))} after they touched` : `${plain(B.ago * 1000)} million years ago`) : B.at >= C || left < 2 * 24 * HOUR ? (B.at >= C && Math.abs(h) < 0.04 ? 'The two worlds touch' : B.at >= C ? cap(`${hm(h)} ${h < 0 ? 'before' : 'after'} they touch`) : `${hm(left / HOUR)} before they touch`) : left < 1.5 ? `${Math.round(left * 365.25)} days before they touch` : `${plain((FIRST_SOLIDS.best - B.years) / 1e6)} million years ago`;
-  const s = SAY.findLast(([a]) => B.at >= a - 1e-6) ?? SAY[0], count = grown.ends.filter((e) => e > my).length, what = typeof s[1] === 'function' ? s[1](SMALL[count] ?? String(count)) : s[1]; if (date + what !== said) { said = date + what; $('date').textContent = date; $('what').textContent = what; $('or').textContent = s[2] ?? ''; }
+  const fell = B.at > P && B.at < Q ? secondsAt(B.at) : 1e9, f = Math.abs(fell), clock = f < 90 ? [f, 'second'] : f < 5400 ? [f / 60, 'minute'] : [f / 3600, 'hour'], n = Math.round(clock[0]);
+  const date = f < 48 * 3600 ? (f < 0.5 ? 'It hits the ground' : `${n} ${clock[1]}${n === 1 ? '' : 's'} ${fell < 0 ? 'before it falls' : 'after it fell'}`) : B.at >= D + 0.004 ? (B.after < 1e6 ? `${cap(since(B.after))} after they touched` : `${plain(B.ago * 1000)} million years ago`) : B.at >= C || left < 2 * 24 * HOUR ? (B.at >= C && Math.abs(h) < 0.04 ? 'The two worlds touch' : B.at >= C ? cap(`${hm(h)} ${h < 0 ? 'before' : 'after'} they touch`) : `${hm(left / HOUR)} before they touch`) : left < 1.5 ? `${Math.round(left * 365.25)} days before they touch` : `${plain((FIRST_SOLIDS.best - B.years) / 1e6)} million years ago`;
+  const s = SAY.findLast(([a]) => B.at >= a - 1e-6) ?? SAY[0], count = grown.ends.filter((e) => e > my).length, what = typeof s[1] === 'function' ? s[1](SMALL[count] ?? String(count), Math.round(moon.data.wide[BLOW])) : s[1]; if (date + what !== said) { said = date + what; $('date').textContent = date; $('what').textContent = what; $('or').textContent = s[2] ?? ''; }
   $('dot').style.left = B.at * 100 + '%'; $('scale').textContent = across(B.scale);
   B.quiet = ['say', 'scale'].map((i) => { const r = $(i).getBoundingClientRect(); return [(r.left + r.right) / 2 / innerWidth, (r.top + r.bottom) / 2 / innerHeight, (r.width / 2 + 10) / innerWidth, (r.height / 2 + 6) / innerHeight]; });
 }

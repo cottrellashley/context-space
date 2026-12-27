@@ -1,7 +1,6 @@
 // The rim of each crater as one stroke of the pen, where no younger one has broken it.
 struct V { @builtin(position) pos: vec4f, @location(0) @interpolate(linear) across: f32, @location(1) @interpolate(linear) half: f32, @location(2) @interpolate(linear) col: vec4f };
-const ROUND = 48u; const MOON = 1737.4;
-fn edge(a: f32, seed: f32, much: f32) -> f32 { return 1.0 + much * (0.5 * sin(a * 2.0 + seed * 1.7) + 0.4 * sin(a * 3.0 + seed * 2.9) + 0.35 * sin(a * 5.0 + seed * 4.1) + 0.25 * sin(a * 8.0 + seed * 0.7) + 0.18 * sin(a * 13.0 + seed * 3.3)); }
+const ROUND = 48u;
 fn topmost(d: vec3f) -> u32 { let m = abs(d); var f = 0u; var uv = vec2f(0.0);      // which side of the cube, and where on it
   if (m.x >= m.y && m.x >= m.z) { f = select(1u, 0u, d.x > 0.0); uv = vec2f(select(d.z, -d.z, d.x > 0.0), -d.y) / m.x; } else if (m.y >= m.z) { f = select(3u, 2u, d.y > 0.0); uv = vec2f(d.x, select(-d.z, d.z, d.y > 0.0)) / m.y; } else { f = select(5u, 4u, d.z > 0.0); uv = vec2f(select(-d.x, d.x, d.z > 0.0), -d.y) / m.z; }
   let n = vec2f(textureDimensions(lasts)); return textureLoad(lasts, vec2u(clamp((uv * 0.5 + 0.5) * n, vec2f(0.0), n - 1.0)), f, 0).x; }

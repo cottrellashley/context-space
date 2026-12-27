@@ -1,20 +1,10 @@
 struct Full { @builtin(position) pos: vec4f, @location(0) uv: vec2f };
 @vertex fn vs(@builtin(vertex_index) i: u32) -> Full { let p = vec2f(f32((i << 1u) & 2u), f32(i & 2u)); return Full(vec4f(p * 2.0 - 1.0, 0.0, 1.0), vec2f(p.x, 1.0 - p.y)); }
-fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return (i + smoothstep(0.30, 0.70, f - i)) / many; }
-fn ruled(s: f32, grade: f32, much: f32, apart: f32) -> f32 {
-  let level = log2(max(grade * apart, 1e-9)); let whole = floor(level); let part = level - whole; let size = exp2(whole + 1.0); let u = s / size; let g = max(grade / size, 1e-9);
-  let away = 0.5 - abs(fract(u) - 0.5); let other = 0.5 - abs(fract(u + 0.5) - 0.5); let half = much * mix(1.0, 2.0, part) * apart * 0.25; let second = half * (1.0 - part);
-  return max(clamp(half + 0.5 - away / g, 0.0, 1.0) * min(half * 2.0, 1.0), clamp(second + 0.5 - other / g, 0.0, 1.0) * min(second * 2.0, 1.0));
-}
 fn stars(uv: vec2f) -> vec3f {
   let v = look(uv); let m = abs(v); let ax = select(select(2u, 1u, m.y > m.z), 0u, m.x > max(m.y, m.z)); let s = array<vec3f, 3>(v.yzx, v.zxy, v.xyz)[ax]; let g = s.xy / abs(s.z) * 34.0; let c = floor(g);
   let id = u32(i32(c.x) + 64) + u32(i32(c.y) + 64) * 128u + (ax * 2u + select(0u, 1u, s.z > 0.0)) * 16384u; if (hash1(id) > 0.42) { return vec3f(0.0); } let at = vec2f(hash1(id + 100003u), hash1(id + 200003u)) * 0.8 + 0.1; let px = W.up.w * 2.0 * W.size.w * 34.0 * unit(); let big = 0.45 + 1.1 * pow(hash1(id + 300007u), 6.0);
   let far = length(g - c - at) / px; return mix(vec3f(0.72, 0.84, 1.0), vec3f(1.0, 0.82, 0.62), hash1(id + 400009u)) * clamp((big - far) * unit() + 0.5, 0.0, 1.0) * (0.35 + 0.6 * hash1(id + 500009u));
 }
-// What a line is ruled along: how far round from the axis, lifted by the ground under it.
-fn along(p: vec3f, h: f32) -> f32 { return asin(clamp(dot(p, W.axis.xyz), -1.0, 1.0)) + W.axis.w * h; }
-fn noise(p: vec3f) -> f32 { let i = floor(p); let f = p - i; let w = f * f * (3.0 - 2.0 * f); var c: array<f32, 8>; for (var k = 0u; k < 8u; k++) { let q = vec3i(i) + vec3i(i32(k & 1u), i32((k >> 1u) & 1u), i32(k >> 2u)); c[k] = hash1(u32(q.x * 73856093) ^ u32(q.y * 19349663) ^ u32(q.z * 83492791)); }
-  return mix(mix(mix(c[0], c[1], w.x), mix(c[2], c[3], w.x), w.y), mix(mix(c[4], c[5], w.x), mix(c[6], c[7], w.x), w.y), w.z) * 2.0 - 1.0; }
 fn rough(p: vec3f) -> f32 { return (noise(p) + 0.5 * noise(p * 2.1 + 7.0) + 0.25 * noise(p * 4.3 + 3.0)) / 1.75; }
 // What the young Earth's lines follow: slow turning bands, bent by what moves in the rock and later in the cloud.
 fn bands(p: vec3f) -> f32 { let l = asin(clamp(dot(p, W.otherUp.xyz), -1.0, 1.0)); return l + 0.10 * rough(p * 2.2 + 11.0) + 0.03 * noise(p * 7.0); }
@@ -32,7 +22,7 @@ fn earthly(uv: vec2f, v: vec3f, under: vec3f, free: f32) -> vec3f {
   let rim = clamp(1.2 * u - abs(R - near) / (px * -b), 0.0, 1.0); a = mix(a, LINE, rim * (0.25 + 0.6 * t)); return mix(o, a, cover);
 }
 @fragment fn fs(in: Full) -> @location(0) vec4f {
-  let v = look(in.uv); let u = unit(); let free = room(in.uv); let e = W.eye.xyz; let b = dot(e, v); let near = length(e - v * b); let px = W.up.w * 2.0 * W.size.w; let cover = clamp((1.0 - near) / (px * max(-b, 0.05)) + 0.5, 0.0, 1.0) * step(b, 0.0);
+  let v = look(in.uv); let u = unit(); let free = room(in.uv); let e = W.eye.xyz; let b = dot(e, v); let near = length(e - v * b); let px = W.up.w * 2.0 * W.size.w; let cover = clamp((1.0 - near) / (px * max(-b, 0.05)) + 0.5, 0.0, 1.0) * step(b, 0.0) * step(W.near.w, 1.0);
   var o = PAPER; if (cover < 1.0) { o += stars(in.uv) * free; }
   let first = dot(W.eye.xyz - W.other.xyz, W.eye.xyz - W.other.xyz) / max(W.other.w * W.other.w, 1e-9) > 0.0 && dot(W.other.xyz - e, W.fwd.xyz) > dot(-e, W.fwd.xyz); if (first) { o = earthly(in.uv, v, o, free); }      // the farther world first
   if (cover > 0.0) {
