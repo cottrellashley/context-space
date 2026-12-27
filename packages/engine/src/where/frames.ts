@@ -1,0 +1,209 @@
+import {
+  DAYS,
+  daysOf,
+  type Frame,
+  type Moment,
+  metres,
+  moment,
+  type Orbit,
+  order,
+  type Reader,
+  reader,
+  sinceBang,
+  type Vec3,
+} from '@hkp/contract';
+import {
+  type Axes,
+  axesOf,
+  cross,
+  HERE,
+  joined,
+  mixed,
+  type Pose,
+  posed,
+  STRAIGHT,
+  spun,
+  tipped,
+  turnedBack,
+  unit,
+  within,
+} from '../maths.ts';
+
+/**
+ * Where every frame is at a moment. It is worked out in 64-bit, and from the date alone.
+ *
+ * Two frames are never compared through the middle of the universe. The way goes up from each to the first frame that
+ * holds both, so a street is as exact beside its town as if there were nothing else.
+ */
+export class Frames {
+  readonly #all: ReadonlyMap<string, Made>;
+
+  constructor(frames: readonly Frame[]) {
+    this.#all = new Map(frames.map((f) => [f.id, { frame: f, pose: poseOf(f) }]));
+    for (const f of frames) {
+      if (f.in !== null && !this.#all.has(f.in))
+        throw new Error(`${f.id} lies in ${f.in}, and there is none.`);
+    }
+  }
+
+  get(id: string): Frame {
+    const made = this.#all.get(id);
+    if (!made) throw new Error(`There is no frame ${id}.`);
+    return made.frame;
+  }
+
+  /** The frames round one, from itself outwards. */
+  round(id: string): readonly string[] {
+    const out: string[] = [];
+    for (let at: string | null = id; at !== null; at = this.get(at).in) out.push(at);
+    return out;
+  }
+
+  /** How one frame lies in another, at a moment. They may be any two. */
+  pose(inner: string, outer: string, when: Moment): Pose {
+    if (inner === outer) return HERE;
+    const [a, b] = [this.round(inner), this.round(outer)];
+    const both = a.find((f) => b.includes(f));
+    if (!both) throw new Error(`${inner} and ${outer} lie in no frame together.`);
+    return joined(turnedBack(this.#up(b, both, when)), this.#up(a, both, when));
+  }
+
+  /** The first of these frames, as it lies in one of those round it. */
+  #up(ids: readonly string[], to: string, when: Moment): Pose {
+    let pose = HERE;
+    for (const id of ids) {
+      if (id === to) break;
+      pose = joined(this.#all.get(id)!.pose(when), pose);
+    }
+    return pose;
+  }
+
+  /** The star that lights a frame, and the frame that it belongs to. */
+  lampOf(id: string): { readonly in: string; readonly lamp: NonNullable<Frame['lamp']> } | undefined {
+    for (const at of this.round(id)) {
+      const { lamp } = this.get(at);
+      if (lamp) return { in: at, lamp };
+    }
+    return undefined;
+  }
+}
+
+interface Made {
+  readonly frame: Frame;
+  readonly pose: (when: Moment) => Pose;
+}
+
+/** How a frame lies in the one round it. What does not change is worked out once. */
+const poseOf = (f: Frame): ((when: Moment) => Pose) => {
+  const at = placeOf(f);
+  const axes = turnOf(f);
+  const by = f.stretch === undefined ? () => 1 : reader(f.stretch);
+  return (when) => ({ at: at(when), axes: axes(when), by: by(when) });
+};
+
+const placeOf = ({ move }: Frame): ((when: Moment) => Vec3) => {
+  if (!move) return () => [0, 0, 0];
+  if (move.kind === 'still') {
+    const at: Vec3 = [move.at[0], move.at[1], move.at[2] ?? 0];
+    return () => at;
+  }
+  if (move.kind === 'keys') {
+    const each = [0, 1, 2].map((k) => reader({ keys: move.keys.map(([m, p]) => [m, p[k]!] as const) }));
+    return (when) => [each[0]!(when), each[1]!(when), each[2]!(when)];
+  }
+  return onOrbit(move);
+};
+
+const RAD = Math.PI / 180;
+
+/** Where something is on its way round, as Kepler has it. */
+const onOrbit = (o: Orbit): ((when: Moment) => Vec3) => {
+  const half = metres(o.half);
+  const e = o.eccentricity;
+  const small = half * Math.sqrt(1 - e * e);
+  return (when) => {
+    const days = daysOf(when);
+    const hundreds = days / 36_525;
+    // the whole rounds are left out, so that the angle is as exact long ago as it is today
+    const mean = 2 * Math.PI * (o.start / 360 + (days % o.days) / o.days);
+    const m = Math.atan2(Math.sin(mean), Math.cos(mean));
+    let a = m + e * Math.sin(m);
+    for (let i = 0; i < 12; i++) {
+      const step = (a - e * Math.sin(a) - m) / (1 - e * Math.cos(a));
+      a -= step;
+      if (Math.abs(step) < 1e-14) break;
+    }
+    const flat: Vec3 = [half * (Math.cos(a) - e), small * Math.sin(a), 0];
+    const node = o.node + (o.drift?.node ?? 0) * hundreds;
+    const nearest = o.nearest + (o.drift?.nearest ?? 0) * hundreds;
+    const plane = within(within(spun(node / 360), tipped(o.inclination * RAD)), spun(nearest / 360));
+    return posed({ at: [0, 0, 0], axes: plane, by: 1 }, flat);
+  };
+};
+
+const turnOf = ({ id, turn }: Frame): ((when: Moment) => Axes) => {
+  if (!turn) return () => STRAIGHT;
+  if (turn.kind === 'still') {
+    const axes = axesOf(turn.turn);
+    return () => axes;
+  }
+  if (turn.kind === 'keys') {
+    const keys = turn.keys.map(([m, q]) => [moment(m), axesOf(q)] as const);
+    const t = reader({ keys: turn.keys.map(([m], i) => [m, i] as const), between: 'straight' });
+    return (when) => {
+      const x = t(when);
+      const i = Math.min(Math.floor(x), keys.length - 2);
+      return keys.length < 2 ? keys[0]![1] : mixed(keys[i]![1], keys[i + 1]![1], x - i);
+    };
+  }
+  const north = unit(turn.north);
+  const rounds = roundsOf(id, turn.days);
+  // where its equator rises through that of the frame round it
+  const rising = unit(Math.hypot(north[0], north[1]) < 1e-12 ? [1, 0, 0] : cross([0, 0, 1], north));
+  const plane: Axes = [rising, cross(north, rising), north];
+  const sway = (turn.sway ?? 0) * DAYS;
+  const swayed = (when: Moment) => (sway ? within(spun((daysOf(when) % sway) / sway), plane) : plane);
+  return (when) => within(swayed(when), spun(turn.start / 360 + rounds(when)));
+};
+
+/** How many times something has turned since noon on 1 January 2000. Less than 0 before that. */
+const roundsOf = (id: string, days: Parameters<typeof reader>[0]): ((when: Moment) => number) => {
+  if (typeof days === 'number') {
+    return (when) => (daysOf(when) % days) / days;
+  }
+  // where the length of its day changes, the turns are added up from key to key
+  const once: Reader = reader(days);
+  const start = moment({ day: 0, second: 43_200 });
+  const marks = [...days.keys.map(([m]) => moment(m)), start].toSorted(order);
+  const fine: Moment[] = [];
+  for (let i = 0; i + 1 < marks.length; i++) {
+    const [a, b] = [marks[i]!, marks[i + 1]!];
+    for (let k = 0; k < STEPS; k++) {
+      fine.push({ day: a.day + Math.round(((b.day - a.day) * k) / STEPS), second: a.second });
+    }
+  }
+  fine.push(marks.at(-1)!);
+  const all = [0];
+  for (let i = 1; i < fine.length; i++) all.push(all[i - 1]! + turns(once, fine[i - 1]!, fine[i]!));
+  const zero = all[fine.findIndex((m) => order(m, start) === 0)];
+  if (zero === undefined) throw new Error(`The turning of ${id} has no start.`);
+  return (when) => {
+    let i = 0;
+    while (i + 1 < fine.length && order(fine[i + 1]!, when) <= 0) i++;
+    return all[i]! - zero + turns(once, fine[i]!, when);
+  };
+};
+const STEPS = 256;
+/** The turns between two moments that are close together, by the length of the day in the middle and at both ends. */
+const turns = (once: Reader, a: Moment, b: Moment): number => {
+  const days = daysOf(b) - daysOf(a);
+  const mid: Moment = { day: a.day + Math.round((b.day - a.day) / 2), second: a.second };
+  return (days / 6) * (1 / once(a) + 4 / once(mid) + 1 / once(b));
+};
+
+/** Whether there was such a place at a moment. */
+export const existed = (f: Frame, when: Moment): boolean => {
+  if (sinceBang(when) < 0) return false;
+  const [from, to] = f.time ?? [null, null];
+  return (from === null || order(moment(from), when) <= 0) && (to === null || order(when, moment(to)) < 0);
+};

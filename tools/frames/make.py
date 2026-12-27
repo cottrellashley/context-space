@@ -10,6 +10,8 @@ Sources:
   Group on Cartographic Coordinates and Rotational Elements: 2015, doi 10.1007/s10569-017-9805-5. Compared with the
   file pck00011.tpc of NAIF at JPL. For Mars and the Moon the terms that go up and down are put in as they were at 2000
 - the path of the Moon: J. Meeus, Astronomical Algorithms, 1998, chapter 47
+- the turning of the Earth and the way its axis sways: IAU 1982 sidereal time, and N. Capitaine and others, 2003,
+  doi 10.1051/0004-6361:20031539 (5,028.8 seconds of arc in a hundred years)
 - the size of the universe through time: Planck Collaboration, Planck 2018 results VI, table 2, last column,
   arXiv 1807.06209
 - the place of the Sun in the Milky Way: GRAVITY Collaboration, 2019, arXiv 1904.05721 (8.178 kpc); Bennett and Bovy,
@@ -47,7 +49,8 @@ TURNS = {
     "sun": (286.13, 63.87, 84.176, 14.1844, 695700, 695700),
     "mercury": (281.0103, 61.4155, 329.5988, 6.1385108, 2440.53, 2438.26),
     "venus": (272.76, 67.16, 160.20, -1.4813688, 6051.8, 6051.8),
-    "earth": (0.0, 90.0, 190.147, 360.9856235, 6378.137, 6356.752314245),
+    # counted from the equinox, which goes back by 50.29 seconds of arc a year
+    "earth": (0.0, 90.0, 190.147, 360.98564736629, 6378.137, 6356.752314245),
     "moon": (266.8577, 65.6411, 41.1953, 13.17635815, 1737.4, 1737.4),
     "mars": (317.68143, 52.88650, 176.630, 350.89198226, 3396.19, 3376.20),
     "jupiter": (268.056595, 64.495303, 284.95, 870.5360000, 71492, 66854),
@@ -93,8 +96,9 @@ def spin(name):
     return {
         "kind": "spin",
         "north": [round(float(v), 9) for v in north],
-        "days": round(360 / rate, 10),
+        "days": round(360 / rate, 12),
         "start": round(start, 6),
+        **({"sway": -25772} if name == "earth" else {}),
     }
 
 
