@@ -462,13 +462,18 @@ export const forms = {
     const walls = new Maker();
     walls.block([-0.05, 0.2, 0], [0.45, 0.2, 0.5]);
     walls.block([0.45, 0.5, 0], [0.03, 0.5, 0.1], 0.6);
+    const holes = open(
+      new Maker(),
+      0.5,
+      rows(9, 3, 0.38, 0.018, 0.035).map(([x, y, w, h]) => [x! * 0.86 - 0.05, y!, w!, h!]),
+    );
+    // whoever stands on a square before it often sees one of its ends
+    for (const x of [-0.5, 0.4])
+      for (const [z, y, w, h] of rows(3, 3, 0.38, 0.055, 0.035))
+        holes.block([x, y!, z! * 0.86], [0.004, h!, w!]);
     return {
       walls: walls.shape('works-walls'),
-      holes: open(
-        new Maker(),
-        0.5,
-        rows(9, 3, 0.38, 0.018, 0.035).map(([x, y, w, h]) => [x! * 0.86 - 0.05, y!, w!, h!]),
-      ).shape('works-holes'),
+      holes: holes.shape('works-holes'),
       ...{ deep: 0.35, most: 18 },
     };
   })(),

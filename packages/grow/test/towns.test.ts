@@ -66,6 +66,60 @@ function ringOf(seeds: Seeds, at: LonLat, far: number, year: number, cover: stri
 const grow = (seeds: Seeds, at: LonLat, level: number, year: number): Tile =>
   seeds.grow(cellAt(fromLonLat(at), level), year, year + 0.05)!;
 
+describe('a town in the mountains', () => {
+  const VILLAGE: Town = { ...CITY, at: [-89, 41.2], wide: [[1000, 600]] };
+  const CELL = 10;
+  const cells = (360 / CELL) * (180 / CELL);
+  /** The land lies 2500 m high and spreads by 600 m round that. Every map cell is a little higher than the one to the west. */
+  const range = (all: readonly Town[]): Seeds => {
+    const mean = Array.from({ length: cells }, (_, i) => 2500 + (i % (360 / CELL)) * 40);
+    return new Seeds({ ...withTowns(all), heights: { cell: CELL, mean, rough: mean.map(() => 600) } });
+  };
+  /** How steep the land is within so many metres of a spot on average, by the points of a net. */
+  function steep(seeds: Seeds, at: LonLat, within: number, year: number): number {
+    const p = frameAt(fromLonLat(at));
+    let [sum, many] = [0, 0];
+    for (const [x, y] of [
+      [-0.5, -0.5],
+      [-0.5, 0.5],
+      [0.5, -0.5],
+      [0.5, 0.5],
+    ] as const) {
+      const { ground, wide } = grow(seeds, toLonLat(outOf(p, x * within, y * within, RADIUS)), 13, year);
+      const cell = wide / (ground.n - 1);
+      for (let k = 0; k + ground.n < ground.n * ground.n; k++) {
+        if (k % ground.n === ground.n - 1) continue;
+        const [a, b, c] = [k, k + 1, k + ground.n].map((i) => ground.at[i * 3 + 2]!) as [
+          number,
+          number,
+          number,
+        ];
+        sum += Math.hypot(b - a, c - a) / cell;
+        many++;
+      }
+    }
+    return sum / many;
+  }
+  const [wild, tame] = [range([]), range([CITY, VILLAGE])];
+
+  it('stands on gentle land, and the mountains round it stay', () => {
+    expect(steep(wild, CITY.at, 1500, 1500)).toBeGreaterThan(0.25);
+    expect(steep(tame, CITY.at, 1500, 1500)).toBeLessThan(0.06);
+    const off = from(CITY.at, -14_000, 9000);
+    expect(steep(tame, off, 1500, 1500)).toBe(steep(wild, off, 1500, 1500));
+  });
+  it('finds that land there, and does not make it', () => {
+    const [before, after] = [500, 1500].map((year) => grow(tame, CITY.at, 13, year).ground);
+    for (let k = 0; k < before!.at.length; k += 3)
+      expect(after!.at[k + 2]).toBeCloseTo(before!.at[k + 2]!, 1);
+  });
+  it('has no step in the land between it and the next one', () => {
+    // nothing is said about which of the two is asked for first
+    const other = range([VILLAGE, CITY]);
+    const [mine, theirs] = [tame, other].map((s) => grow(s, from(CITY.at, 12_000, 9000), 10, 1500).ground);
+    for (let k = 0; k < mine!.at.length; k += 3) expect(mine!.at[k + 2]).toBeCloseTo(theirs!.at[k + 2]!, 1);
+  });
+});
 describe('a town that is known', () => {
   const seeds = new Seeds(withTowns([CITY]));
 

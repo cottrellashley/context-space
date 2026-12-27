@@ -378,6 +378,7 @@ export class Seeds {
     this.#lay?.at(year);
     this.#here.river = this.#rivers?.near(p, wide, cell, date);
     this.#here.towns = this.#towns?.near(p, wide, date, cell, year) ?? [];
+    this.#lay?.near(this.#towns?.flats(p, wide, cell) ?? []);
     const [now, then] = [this.#shores, this.#older];
     this.#here.held = !!now && !!then && year < then.before;
     if (now && then && this.#here.held) this.#shore = then.near(p, wide, year, this.#standing(year), now);

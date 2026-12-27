@@ -1,5 +1,6 @@
 import { EARTH, fromLonLat, type LonLat, toLonLat, type Vec } from './cells.ts';
 import { land, mix } from './chance.ts';
+import { type Flat, flatTo } from './lay.ts';
 import type { Town, Towns } from './rules.ts';
 import { ALWAYS, type Quiet, quietIn } from './tile.ts';
 
@@ -19,6 +20,10 @@ const FAINT = 1.4;
 const [STEP, SOON] = [1.1, 60];
 /** Where there is none yet, the ground takes notice of a new one from as far as if it were so wide, in metres. */
 const NEW = 800;
+/** The land is gentle where a town stands, but where it was not looked for it is as it is: that far out from the middle, in metres. */
+const [LEAST, MOST] = [400, 4000];
+/** On a net with wider cells than this nobody can tell, in metres. */
+const TELLS = 1200;
 
 /** A town as it stood at one date. */
 export interface Stood {
@@ -66,6 +71,8 @@ export class Towned {
     readonly town: Town;
     readonly at: Vec;
     readonly seed: number;
+    /** From its middle to its edge when it was largest, in metres. The land lies as it does whether the town is there yet or not. */
+    readonly most: number;
     /** How large it was when it was last asked about, and the years in which it was so large. */
     round: number;
     quiet: Quiet;
@@ -79,6 +86,7 @@ export class Towned {
       ...{ town, at: fromLonLat(town.at) },
       // by where it is, so that it stays as it is when others are added
       seed: mix(Math.round(town.at[0] * 1e4), Math.round(town.at[1] * 1e4), 0x70),
+      most: Math.max(...town.wide.map(([, wide]) => wide)) / 2,
       ...{ round: 0, quiet: [0, 0] },
     }));
   }
@@ -117,6 +125,19 @@ export class Towned {
       if (far >= wide + reachOf(round || NEW) || (round && this.#drawn(at, round, year))) continue;
       this.quiet = quietIn(this.quiet, date, this.#all[of]!.quiet);
       if (round) out.push({ of, at, round, seed });
+    }
+    return out;
+  }
+  /** Where the land is gentle because there is a town at some time, near a round piece of ground and for a net with such cells. */
+  flats(p: Vec, wide: number, cell: number): readonly Flat[] {
+    if (cell > TELLS) return [];
+    const out: Flat[] = [];
+    const most = 1 - ((wide + flatTo(MOST)) / this.#radius) ** 2 / 2;
+    for (const { at, most: large } of this.#all) {
+      const cos = p[0] * at[0] + p[1] * at[1] + p[2] * at[2];
+      if (cos < most) continue;
+      const round = Math.min(MOST, Math.max(LEAST, large));
+      if (this.#radius * Math.sqrt(Math.max(0, 2 - 2 * cos)) < wide + flatTo(round)) out.push({ at, round });
     }
     return out;
   }
