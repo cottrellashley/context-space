@@ -14,6 +14,8 @@ On the Moon, the numbers of the first level are 11 km apart, and those of the ei
 
 **Coarse tiles are means.** A coarse number is the mean of the ground round it, as wide as the grain of its level. Nothing flickers when a view moves away.
 
+**Unless a mean says nothing.** Numbers can stand for names, such as those of owners, or jump from one place to the next. A map says so with `"mean": "nearest"`. Each number of a tile is then one that stands in the source, at every level. `about.mean` tells the engine, which must then take the closest number and never mix two. `value` does so by itself.
+
 ## How much is kept
 
 **The grain follows the scale.** A view that is 2,000 km wide has no use for numbers that are 100 m apart. The engine takes the level on which one step is about as wide as one dot on the screen.
@@ -22,7 +24,7 @@ On the Moon, the numbers of the first level are 11 km apart, and those of the ei
 
 **Where nothing more is known, there is no finer tile.** If a coarse tile is as good as the finest one, to within the error of the source, the finer ones are left out. A calm sea or a flat plain costs almost nothing. Whoever asks for a finer tile there is given the coarse one.
 
-**Every tile says how far off it is.** `error` is the most that any number of the source differs from what the tile says at that place. It is worked out from all the numbers, and not guessed. The engine can go by it: when the error is smaller than a dot on the screen, the tile is good enough. `least` and `most` hold all that was measured in it, so a peak that is lost in a mean still counts.
+**Every tile says how far off it is.** `error` is the most that any number of the source differs from what the tile says at that place. It is worked out from all the numbers, and not guessed. For numbers that have no mean, an edge that lies a little beside is no error, but an island that is left out is one. The engine can go by it: when the error is smaller than a dot on the screen, the tile is good enough. `least` and `most` hold all that was measured in it, so a peak that is lost in a mean still counts.
 
 **What was not measured stays a hole.** It does not become a height of zero.
 

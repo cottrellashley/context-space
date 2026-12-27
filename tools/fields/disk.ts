@@ -9,6 +9,7 @@ import {
   type FieldsFile,
   type Grid,
   MARGIN,
+  nearestIn,
   type Part,
   readFieldPage,
   readGrid,
@@ -92,7 +93,8 @@ export class Before {
     return undefined;
   }
   /** Its numbers in any direction. The same direction always gives the same, whichever tile asks. */
-  under(finest: number): Under {
+  under(finest: number, nearest = false): Under {
+    const read = nearest ? nearestIn : valueIn;
     return (up: Vec3, out: Float64Array): void => {
       const line = this.best(cellAt(up, finest));
       if (!line) {
@@ -101,7 +103,7 @@ export class Before {
       }
       const { step, bands } = this.grid(line);
       const [i, j] = spotIn(line.cell, up);
-      for (let b = 0; b < out.length; b++) out[b] = valueIn(bands[b]!, step, i, j);
+      for (let b = 0; b < out.length; b++) out[b] = read(bands[b]!, step, i, j);
     };
   }
 

@@ -14,7 +14,18 @@ import {
 import { Outdated } from './block.ts';
 import { type Columns, readColumns } from './columns.ts';
 import type { Source } from './files.ts';
-import { above, type Grid, grainOf, HOLE, holds, levelFor, readGrid, spotIn, valueIn, WIDE } from './grid.ts';
+import {
+  above,
+  type Grid,
+  grainOf,
+  HOLE,
+  holds,
+  levelFor,
+  readerOf,
+  readGrid,
+  spotIn,
+  WIDE,
+} from './grid.ts';
 import { type Stage, stageAt, stepOf } from './stage.ts';
 import type { Written } from './times.ts';
 import { Patch, type Reach } from './under.ts';
@@ -67,6 +78,11 @@ export interface FieldAbout {
   readonly bands: readonly string[];
   readonly from: Written;
   readonly to: Written;
+  /**
+   * How numbers beside each other go together. `light` are colours, of which the light is mixed. `nearest` are numbers that
+   * cannot be mixed, so read the one that lies closest. Without it, a number goes in a straight line to the next.
+   */
+  readonly mean?: 'light' | 'nearest';
   /** What comes between this one and the next of its kind. If it says nothing, the one goes over into the other. */
   readonly changes?: 'in steps';
   readonly layers: readonly Layer[];
@@ -80,7 +96,10 @@ export interface FieldsFile {
 /** What the directory knows of a tile. */
 export interface FieldLine {
   readonly cell: Cell;
-  /** No number of its sources is further than this from what the tile says at that place. */
+  /**
+   * No number of its sources is further than this from what the tile says at that place. Where numbers have no mean, it
+   * is how far they are from the closest of the four numbers round the place, so an edge that lies a little beside is no error.
+   */
   readonly error: number;
   /** Nothing that was measured in it, and nothing that it says, is below or above these. */
   readonly least: number;
@@ -342,7 +361,8 @@ export class Field {
       if (!line) return undefined;
       const { step, bands } = await this.#grids.get(line.part.join(' '), () => this.grid(line));
       const [i, j] = spotIn(line.cell, up);
-      return { line, is: bands.map((list) => valueIn(list, step, i, j)) };
+      const read = readerOf(this.about.mean);
+      return { line, is: bands.map((list) => read(list, step, i, j)) };
     });
   }
 }
