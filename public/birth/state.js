@@ -21,18 +21,18 @@ const BODIES = [
 const fract = (x) => x - Math.floor(x);
 const seedOf = (n, k) => fract(Math.sin((n % 100003) * 12.9898 + k * 78.233) * 43758.5453);
 
-export function state(years) {
+// How long the eddies of each octave of radius live, in years: 0.62 of a turn round the Sun.
+export const LIFE = Array.from({ length: 12 }, (_, k) => 0.62 * Math.pow(2, 1.5 * (k - 4)));
+
+// clock is how far round things are. turned is in years and carries the planets. eddies counts lives for each octave of radius.
+// Without a clock both come from the date alone.
+export function state(years, clock = { turned: years, eddies: LIFE.map((l) => years / l) }) {
   const m = years / 1e6;
   const planets = BODIES.map((b) => {
-    const turns = fract(years / Math.pow(b.r, 1.5) + b.at / (2 * Math.PI)), a = turns * 2 * Math.PI;
-    const glow = track(b.glow, m);
+    const a = fract(clock.turned / Math.pow(b.r, 1.5) + b.at / (2 * Math.PI)) * 2 * Math.PI, glow = track(b.glow, m);
     return { name: b.name, r: b.r, phase: a, stage: track(b.stage, m), glow: glow * 4e-4, pos: [b.r * Math.cos(a), b.r * Math.sin(a), 0], radius: glow > 0 ? 0.0009 : 0 };
   });
-  const rings = [];
-  for (let k = 0; k < 12; k++) {
-    const life = 0.62 * Math.pow(2, 1.5 * (k - 4)), x = years / life + k * 0.37;
-    rings.push([fract(x), fract(x + 0.5), seedOf(Math.floor(x), k), seedOf(Math.floor(x + 0.5) + 0.5, k + 20)]);
-  }
+  const rings = LIFE.map((_, k) => { const x = clock.eddies[k] + k * 0.37; return [fract(x), fract(x + 0.5), seedOf(Math.floor(x), k), seedOf(Math.floor(x + 0.5) + 0.5, k + 20)]; });
   return {
     m, planets, rings,
     sun: { T: track([[0.3, 4050], [2, 4250], [5, 4350]], m), L: track([[0.3, 3.4], [1, 2.2], [2, 1.5], [5, 0.95]], m), R: track([[0.3, 0.0165], [1, 0.0125], [2, 0.0103], [5, 0.0078]], m) },

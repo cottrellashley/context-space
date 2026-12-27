@@ -88,10 +88,10 @@ export async function makeLook(canvas, opts = {}) {
   };
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
-  function frame(years, view, seconds, knobs = {}) {
-    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 140, even: 0.36, bloom: 0.07, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.5, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.3, relief: 0.6, stride: 0.45, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
+  function frame(years, view, seconds, knobs = {}, clock) {
+    const s = state(years, clock); const turned = clock?.turned ?? years; const k = { exposure: 140, even: 0.36, bloom: 0.07, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.5, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.3, relief: 0.6, stride: 0.45, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
-    put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, Math.max(-5, Math.min(5, years - (prevYears ?? years)))); prevYears = years;
+    put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, Math.max(-5, Math.min(5, turned - (prevYears ?? turned)))); prevYears = turned;
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
     put(W, H, 1 / W, 1 / H); put(jx, jy, n % 4096, fresh ? 0 : k.still ? n / (n + 1) : k.keep); put(s.m, seconds, k.calm, k.still ? 1 : 0);
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
@@ -114,14 +114,15 @@ export async function makeLook(canvas, opts = {}) {
     const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); pass(en, P.show, R.s, [out], 3, 1, 'clear', 'show');
     if (timed && !tq.busy) { en.resolveQuerySet(TQ, 0, tq.names.length * 2, tq.r, 0); en.copyBufferToBuffer(tq.r, 0, tq.m, 0, 512); }
     dev.queue.submit([en.finish()]);
-    if (timed && !tq.busy) { tq.busy = true; tq.m.mapAsync(GPUMapMode.READ).then(() => { const a = new BigInt64Array(tq.m.getMappedRange()); tq.names.forEach((x, q) => { const v = Number(a[q * 2 + 1] - a[q * 2]) / 1e6; tq.ms[x] = +((tq.ms[x] ?? v) * 0.8 + v * 0.2).toFixed(2); }); tq.m.unmap(); tq.busy = false; }); } prevVP = cam.vp; n++; fresh = false; return s;
+    if (timed && !tq.busy) { tq.busy = true; tq.m.mapAsync(GPUMapMode.READ).then(() => { const a = new BigInt64Array(tq.m.getMappedRange()); tq.names.forEach((x, q) => { const v = Number(a[q * 2 + 1] - a[q * 2]) / 1e6; tq.ms[x] = +((tq.ms[x] ?? v) * 0.8 + v * 0.2).toFixed(2); }); tq.m.unmap(); tq.busy = false; }); } api.vp = prevVP = cam.vp; n++; fresh = false; return s;
   }
   async function grab() {                                        // the last picture, as rows of RGBA
     const bpr = Math.ceil(W * 4 / 256) * 256, b = dev.createBuffer({ size: bpr * H, usage: GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ }); const e = dev.createCommandEncoder();
     e.copyTextureToBuffer({ texture: R.out }, { buffer: b, bytesPerRow: bpr }, [W, H]); dev.queue.submit([e.finish()]); await b.mapAsync(GPUMapMode.READ);
     const a = new Uint8Array(b.getMappedRange()), o = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) o.set(a.subarray(y * bpr, y * bpr + W * 4), y * W * 4); b.unmap(); return new ImageData(o, W, H);
   }
-  return { dev, times: tq?.ms, frame, resize, grab, errors, restart() { fresh = true; n = 0; }, get size() { return [W, H]; } };
+  const api = { dev, times: tq?.ms, ready: () => tilesDone >= tiles.length, frame, resize, grab, errors, restart() { fresh = true; n = 0; }, get size() { return [W, H]; } };
+  return api;
 }
 
 function makeStars() {
