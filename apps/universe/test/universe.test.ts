@@ -223,3 +223,24 @@ describe('the stars', () => {
     expect(wide('sun', -7.59e9) / SUN).toBeCloseTo(256, 0);
   });
 });
+
+describe('the furthest that the eye can go', () => {
+  it('takes along whoever stands there, and nobody else', () => {
+    const eye = new Eye();
+    eye.want = eye.high = eye.far;
+    eye.end(6e27);
+    expect(eye.want).toBe(6e27);
+    eye.want = eye.high = 1e27;
+    eye.end(4e27);
+    expect(eye.want).toBe(1e27);
+  });
+  it('is where a journey there ends, though the page gets less room on the way', () => {
+    const eye = new Eye();
+    eye.high = eye.want = 1e27;
+    eye.go('universe', where, { high: 1e30 });
+    eye.step(0.5, where);
+    eye.end(5e27);
+    for (let i = 0; i < 40; i++) eye.step(0.5, where);
+    expect(eye.high / 5e27).toBeCloseTo(1, 6);
+  });
+});

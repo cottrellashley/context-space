@@ -98,7 +98,7 @@ const resize = (): void => {
   ];
   middle = mid;
   border.set({ w: W, h: H, phone, focal, mid, right, bottom });
-  eye.far = border.far;
+  eye.end(border.far);
 };
 addEventListener('resize', resize);
 
@@ -1122,7 +1122,6 @@ $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
 });
-/** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
 /** Goes to the mind, or to something in it, from anywhere: out of the universe first, and then through the eye. */
 let toThere: string | undefined;
 function toMind(id = '', back = false): void {
@@ -1139,6 +1138,7 @@ function toMind(id = '', back = false): void {
   toThere = id;
 }
 $('#out').addEventListener('click', () => border.leave());
+/** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
 const map = new MiniMap($('#mini'), { pick: (id) => universe.visit(id), has: (id) => id in places });
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
 
@@ -1146,13 +1146,14 @@ const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
 function keepAddress(link = universe.address): void {
   if (link !== location.hash) history.replaceState(history.state, '', link);
 }
+/** Where the reader was in the mind when it was last drawn, or nothing outside it. A step may already have led out of it. */
+let stood: string | undefined;
 universe.onstep((left, came) => {
   const next = side.step();
   // the mind is no place in the universe, so where the reader is in it is kept beside the address
-  const mind = border.where === 'mind' ? { mind: border.picked ?? '' } : {};
-  history.replaceState({ ...(history.state as object | null), mind: undefined, ...mind }, '');
+  history.replaceState({ ...(history.state as object | null), mind: stood }, '');
   keepAddress(left);
-  history.pushState({ ...next, ...mind }, '', came);
+  history.pushState({ ...next, mind: border.want === 2 ? stood : undefined }, '', came);
 });
 addEventListener('popstate', () => {
   const { mind } = (history.state ?? {}) as { mind?: string };
@@ -1199,6 +1200,7 @@ function tell(dt = 0): void {
   $('#mini').hidden = world_ !== 'universe';
   $('#out').hidden = world_ !== 'mind';
   const id_ = withNow();
+  stood = world_ === 'mind' ? (border.picked ?? '') : undefined;
   if (turned_ !== border.picked) {
     turned_ = border.picked;
     // and a page about a subject turns to the one that is touched

@@ -101,9 +101,19 @@ export class Eye {
     return this.trip ? 0 : Math.abs(Math.log(this.want / this.high));
   }
 
-  /** Far enough out for the whole universe to be one thing on the page, with room round it. */
   /** The furthest that the eye can go. It is where both worlds are on the page. */
   far = 4e27;
+  /** Gives the end another place, when the page has more or less room. Whoever stood there or is on the way there goes along. */
+  end(far: number): void {
+    const { trip: T, far: was } = this;
+    this.far = far;
+    if (T) {
+      const [h0, top, h1] = T.high;
+      if (h1 < Math.log(was * 0.98)) return;
+      const more = Math.log(far) - h1;
+      this.trip = { ...T, high: [h0, Math.max(top, top + more), h1 + more] };
+    } else if (this.want > was * 0.98) this.want = far;
+  }
 
   /** How far round a turn of the hand by one pixel goes, so that the ground stays under the finger. */
   #grip(focal: number): number {
