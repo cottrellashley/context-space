@@ -25,8 +25,11 @@ export function sayWhen(ago: number, fine: number): string {
             ? [ago / 1e6, ' million']
             : [ago, ''];
     const step = fine / (ago >= 1e12 ? 1e12 : ago >= 1e9 ? 1e9 : ago >= 1e6 ? 1e6 : 1);
-    const places = clamp(Math.ceil(-Math.log10(step * 1.01)), 0, 3);
-    const s = word ? n.toFixed(ago >= 1e6 ? places : 0) : (Math.round(n / 100) * 100).toLocaleString('en-GB');
+    const wanted = Math.ceil(-Math.log10(step * 1.01));
+    const places = clamp(wanted, 0, 3);
+    // where even the last figure cannot be seen to change, it need not stand there as nothing
+    const said = wanted > 3 ? String(Number(n.toFixed(places))) : n.toFixed(places);
+    const s = word ? said : (Math.round(n / 100) * 100).toLocaleString('en-GB');
     return `${s}${word} years ago`;
   }
   const year = NOW - ago;

@@ -34,6 +34,9 @@ describe('what there is of a type', () => {
       'jupiter',
       'hot-jupiter',
       'uranus',
+      'neptune',
+      'saturn',
+      'mercury',
     ]);
     // no Earth before the Earth, though other stars had planets
     expect(planets(-5000 * AGO)).toEqual(['exoplanet', 'hot-jupiter']);

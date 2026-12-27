@@ -1,5 +1,4 @@
 import { PLANET_IDS, type PlaceId, places } from './places.ts';
-import { lives } from './stars.ts';
 
 /**
  * Where in the universe something is found: with what is held, from how far off, when, and whether the lens has to show
@@ -69,24 +68,20 @@ export const labels: readonly Label[] = [
   chosen('supergiant', 7, {
     with: [...HOME, ...STARS, 'exoplanet'],
     high: [4e17, 4e20],
-    when: [lives.supergiant.born, -FAR],
   }),
   chosen('red-dwarf', 7, {
     with: [...HOME, 'red-dwarf'],
     high: [3e15, 6e18],
-    when: [lives['red-dwarf'].born, -FAR],
   }),
   chosen('neutron-star', 7, {
     with: [...HOME, ...STARS, 'exoplanet'],
     high: [5e18, 8e20],
-    when: [lives['neutron-star'].born, -FAR],
   }),
   chosen('black-hole', 7, {
     with: [...HOME, ...STARS, 'exoplanet'],
     high: [5e18, 8e20],
-    when: [lives['black-hole'].born, -FAR],
   }),
-  chosen('exoplanet', 7, { with: [...HOME, 'exoplanet'], high: [6e16, 4e19], when: [7.6e9, -FAR] }),
+  chosen('exoplanet', 7, { with: [...HOME, 'exoplanet'], high: [6e16, 4e19] }),
   chosen('earth', 8, ...planet('earth')),
   chosen('venus', 6, ...planet('venus')),
   chosen('mars', 6, ...planet('mars')),

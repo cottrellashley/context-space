@@ -1,5 +1,5 @@
-import { stageAt, thing } from '@hkp/chosen';
 import type { Vec } from '@hkp/solid';
+import { earlier, stagesOf } from './kin.ts';
 import type { Span } from './pace.ts';
 import type { PlaceId } from './places.ts';
 
@@ -23,14 +23,16 @@ export const isWorld = (id: string): id is WorldId => (WORLDS as readonly string
  * nothing that is still to come to these places is drawn yet.
  */
 export function storySpans(id: WorldId): readonly Span[] {
-  const past = thing(id)!.stages.filter((s) => s.at > 0);
+  const by = earlier(id);
+  const past = stagesOf(id).filter((s) => s.at > by);
   return past.map((s, i) => {
-    const to = past[i + 1]?.at ?? 0;
+    const to = past[i + 1]?.at ?? by;
     // between deep time and the days of people nothing happens, so time comes across it quickly
     return { from: s.at, to, speed: (s.at - to) / s.watch, ...(s.at < 1e3 && { ease: 1.8 }) };
   });
 }
-export const storySay = (id: WorldId, ago: number): string => stageAt(thing(id)!, ago)?.say ?? '';
+export const storySay = (id: WorldId, ago: number): string =>
+  stagesOf(id).findLast((s) => s.at >= ago)?.say ?? '';
 
 const TAU = Math.PI * 2;
 /** The rings: from how near to how far out, in the radius of the planet, how many lines, and how dark. */
