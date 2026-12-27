@@ -43,6 +43,58 @@ describe('the great rivers', () => {
       }
     }
   });
+  /** How wide the river is that runs nearest to a spot, and how far away it is, in kilometres. */
+  const nearest = (lon: number, lat: number): { wide: number; far: number } => {
+    let best = { wide: 0, far: Infinity };
+    const flat = Math.cos((lat * Math.PI) / 180);
+    for (const parts of Object.values<[number, number, number, number[]][]>(rivers.squares))
+      for (const [, wide, , line] of parts) {
+        let [x, y] = [line[0]! * rivers.step - lon, line[1]! * rivers.step - lat];
+        if (Math.hypot(x, y) > 12) continue;
+        for (let i = 2; i < line.length; i += 2) {
+          const [dx, dy] = [line[i]! * rivers.step, line[i + 1]! * rivers.step];
+          const [ax, bx] = [x * flat, dx * flat];
+          const along = Math.min(1, Math.max(0, -(ax * bx + y * dy) / (bx * bx + dy * dy || 1)));
+          const far = Math.hypot(ax + bx * along, y + dy * along) * 111.2;
+          if (far < best.far) best = { wide, far };
+          [x, y] = [x + dx, y + dy];
+        }
+      }
+    return best;
+  };
+  it('run by the great cities that stand on them', () => {
+    for (const [name, lon, lat] of [
+      ['Rome', 12.47, 41.89],
+      ['Florence', 11.25, 43.77],
+      ['Seville', -6.0, 37.39],
+      ['Prague', 14.41, 50.08],
+      ['Moscow', 37.62, 55.75],
+      ['Frankfurt', 8.68, 50.11],
+      ['Babylon', 44.42, 32.54],
+      ['Luoyang', 112.45, 34.62],
+      ['Lahore', 74.31, 31.58],
+      ['Bangkok', 100.49, 13.75],
+      ['Ayutthaya', 100.57, 14.35],
+      ['Shanghai', 121.49, 31.23],
+    ] as const)
+      expect(nearest(lon, lat).far, name).toBeLessThan(6);
+  });
+  it('get wider on their way, as the Thames does', () => {
+    const [oxford, bridge, mouth] = [nearest(-1.26, 51.74), nearest(-0.088, 51.508), nearest(0.4, 51.46)];
+    expect(oxford.wide).toBeLessThan(80);
+    expect(bridge.wide).toBeGreaterThan(180);
+    expect(bridge.wide).toBeLessThan(320);
+    expect(mouth.wide).toBeGreaterThan(600);
+  });
+  it('know when a lake that they run through was made', () => {
+    const made = (square: string): Set<number> =>
+      new Set(rivers.squares[square].filter((p: number[]) => p.length === 7).map((p: number[]) => p[5]));
+    // Lake Nasser, and the reservoirs of the Dnieper
+    expect(made('30 20')).toContain(1970);
+    for (const year of [1932, 1956, 1964]) expect([...made('30 45'), ...made('35 45')]).toContain(year);
+    for (const [kind, , , , , ...more] of Object.values<number[][]>(rivers.squares).flat())
+      expect(more.length).toBe(['lake', 'arm'].includes(rivers.kinds[kind!]) ? 2 : 0);
+  });
   it('have the Nile at Cairo, about 400 metres wide', () => {
     const near = (rivers.squares['30 25'] as [number, number, number, number[]][]).filter(([, , , l]) => {
       let [x, y, close] = [0, 0, false];
