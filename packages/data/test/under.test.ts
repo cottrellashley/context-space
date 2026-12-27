@@ -5,6 +5,7 @@ import {
   cellName,
   childrenOf,
   fromPlan,
+  moment,
   onPlan,
   type Square,
   seenOnPlan,
@@ -14,7 +15,7 @@ import {
   type Vec3,
 } from '@hkp/contract';
 import { describe, expect, it } from 'vitest';
-import { type FieldAbout, type FieldLine, Fields, getWith } from '../src/index.ts';
+import { type FieldAbout, type FieldLine, Fields, getWith, written } from '../src/index.ts';
 import { makeFieldDirectory } from '../src/make-field.ts';
 import { Patch } from '../src/under.ts';
 
@@ -94,19 +95,19 @@ function sees(square: Square, cell: Cell, most: number, angle: Angle): boolean {
 
 describe('the tiles of a square', () => {
   /** Mountains that lie in one place, on ground that is flat elsewhere. */
-  const ground = (cell: Cell): number => {
+  const ground = (cell: Cell, most = 4000): number => {
     const [lon, lat] = lonLat(upIn(cell, 0.5, 0.5));
-    return 4000 * Math.exp(-((lon - 10) ** 2 + (lat - 46) ** 2) / 0.5);
+    return most * Math.exp(-((lon - 10) ** 2 + (lat - 46) ** 2) / 0.5);
   };
   const DEEP = 9;
   /** A directory with all tiles down to level 5 round there, and down to level 9 where it matters. */
-  async function made(of = 'height') {
+  async function made(id = 'a', high = 4000) {
     const lines: FieldLine[] = [];
     const add = (cell: Cell): { least: number; most: number } => {
       const [lon, lat] = lonLat(upIn(cell, 0.5, 0.5));
       const near = cell.level < 4 || (Math.abs(lon - 10) < 4 && Math.abs(lat - 46) < 4);
       const parts = cell.level < DEEP && near ? childrenOf(cell).map(add) : [];
-      const own = ground(cell);
+      const own = ground(cell, high);
       const least = Math.min(own, ...parts.map((p) => p.least));
       const most = Math.max(own, ...parts.map((p) => p.most));
       const part = [`t.0123456789abcdef.tiles`, lines.length, 1, lines.length] as const;
@@ -119,11 +120,11 @@ describe('the tiles of a square', () => {
     for (let face = 0; face < 6; face++) add({ face, level: 0, x: 0, y: 0 });
     const files = new Map<string, Uint8Array>();
     const root = await makeFieldDirectory(lines, (bytes) => {
-      files.set(`d${files.size}`, bytes);
-      return `d${files.size - 1}`;
+      files.set(`${id}${files.size}`, bytes);
+      return `${id}${files.size - 1}`;
     });
     const about = {
-      ...{ radius: EARTH, bands: ['one'], layers: [], in: 'earth', of, root },
+      ...{ radius: EARTH, bands: ['one'], layers: [], in: 'earth', of: 'height', root },
       ...{ from: [3653, 10], to: null },
     } as unknown as FieldAbout;
     return { about, files, lines };
@@ -146,8 +147,8 @@ describe('the tiles of a square', () => {
       const level = Math.floor(r(6, 11));
       const square = squareAt(...onPlan(lon, lat), level);
       const under = (await field.under(square, angle))!;
-      const has = new Set(under.lines.map((l) => cellName(l.cell)));
-      expect(has.size).toBe(under.lines.length);
+      const has = new Set(under.map((l) => cellName(l.cell)));
+      expect(has.size).toBe(under.length);
       many.push(has.size);
       // ground from all round it, at the height that it has there
       const n = 2 ** level;
@@ -170,23 +171,98 @@ describe('the tiles of a square', () => {
     // the first page, and then all others at once
     trips = [];
     const fresh = new Fields({ format: 'fields@1', fields: { a: about } } as never, get).get('a')!;
-    const under = await fresh.under(squareAt(...onPlan(10, 46), 10), angle);
-    expect(under).toMatchObject({ from: { day: 3653, second: 10 }, to: { day: Number.POSITIVE_INFINITY } });
+    await fresh.under(squareAt(...onPlan(10, 46), 10), angle);
     expect(new Set(trips).size).toBe(trips.length);
   });
 
   it('of a map of colours follow from the heights of the same ground', async () => {
     const { about, files } = await made();
-    const colours = { ...about, of: 'light', from: 5000, to: 6000 };
     const all = new Fields(
-      { format: 'fields@1', fields: { a: about, b: colours } } as never,
+      { format: 'fields@1', fields: { a: about, b: { ...about, of: 'light' } } } as never,
       getWith((f) => files.get(f)),
     );
     const [heights, light] = [all.get('a')!, all.get('b')!];
     const square = squareAt(...onPlan(10, 46.1), 10);
     await expect(light.under(square, angle)).rejects.toThrow('"b" does not say how high the ground is');
-    const under = await light.under(square, angle, { heights });
-    expect(under!.lines).toEqual((await heights.under(square, angle))!.lines);
-    expect([under!.from.day, under!.to.day]).toEqual([5000, 6000]);
+    expect(await light.under(square, angle, { heights: [heights] })).toEqual(
+      await heights.under(square, angle),
+    );
+  });
+
+  it('between two dates have all ground that is seen at any time between them', async () => {
+    const [low, high] = [await made('low', 0), await made('high', 4000)];
+    const all = new Fields(
+      { format: 'fields@1', fields: { low: low.about, high: high.about } } as never,
+      getWith((f) => low.files.get(f) ?? high.files.get(f)),
+    );
+    const [a, b] = [all.get('low')!, all.get('high')!];
+    let more = 0;
+    for (let k = 0; k < 300; k++) {
+      // the ground is flat at the first date, and has mountains at the second
+      const [lon, lat, share] = [10 + r(-0.5, 0.5), 46 + r(-0.5, 0.5), r()];
+      const cell = cellAt(upAt(lon, lat), DEEP);
+      const square = squareOf([lon, lat, share * ground(cell)], 13, angle);
+      const names = async (heights: (typeof a)[]) =>
+        (await a.under(square, angle, { heights }))!.map((l) => cellName(l.cell));
+      const [one, both] = [await names([a]), await names([a, b])];
+      expect(both).toEqual(expect.arrayContaining([...one, cellName(cell)]));
+      if (!one.includes(cellName(cell))) more++;
+    }
+    expect(more).toBeGreaterThan(3);
+  });
+});
+
+describe('a row of dates', () => {
+  const file = (changes?: 'in steps') => ({
+    format: 'fields@1',
+    fields: Object.fromEntries(
+      // out of order, as they are in a file to which one was added later
+      (
+        [
+          ['today', '4 Ga', null],
+          ['crust', '4.4 Ga', '4.4 Ga'],
+          ['sea', '4.2 Ga', '4.1 Ga'],
+          ['mars', '4.3 Ga', null],
+        ] as const
+      ).map(([id, from, to]) => [
+        id,
+        {
+          ...{ in: id === 'mars' ? 'mars' : 'moon', of: 'height', from: written(moment(from)) },
+          ...{ to: to && written(moment(to)), ...(changes && { changes }) },
+        },
+      ]),
+    ),
+  });
+  const at = (when: string, changes?: 'in steps') => {
+    const stage = new Fields(
+      file(changes) as never,
+      getWith(() => undefined),
+    ).at('moon', 'height', moment(when));
+    return stage && [stage.fields.map((f) => f.id).join(' '), Math.round(stage.share * 1000) / 1000];
+  };
+  it('gives the field that holds, or the two round the date and how far it is between them', () => {
+    expect(at('4.5 Ga')).toBeUndefined();
+    expect(at('4.4 Ga')).toEqual(['crust', 0]);
+    expect(at('4.35 Ga')).toEqual(['crust sea', 0.25]);
+    expect(at('4.2 Ga')).toEqual(['sea', 0]);
+    expect(at('4.15 Ga')).toEqual(['sea', 0]);
+    expect(at('4.02 Ga')).toEqual(['sea today', 0.8]);
+    expect(at('1969')).toEqual(['today', 0]);
+  });
+  it('stays as it is until the next one, if it changes in steps', () => {
+    expect(at('4.35 Ga', 'in steps')).toEqual(['crust', 0]);
+    expect(at('4.02 Ga', 'in steps')).toEqual(['sea', 0]);
+  });
+  it('says until when that is so, and knows nothing of what was never told', () => {
+    const fields = new Fields(
+      file() as never,
+      getWith(() => undefined),
+    );
+    const stage = fields.at('moon', 'height', moment('4.3 Ga'))!;
+    expect([stage.from, stage.to]).toEqual([moment('4.4 Ga'), moment('4.2 Ga')]);
+    expect(fields.at('moon', 'light', moment('1969'))).toBeUndefined();
+    // a newer directory is asked as soon as it is there
+    fields.file = { ...file(), fields: {} } as never;
+    expect(fields.at('moon', 'height', moment('1969'))).toBeUndefined();
   });
 });

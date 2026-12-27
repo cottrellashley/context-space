@@ -1,5 +1,6 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { type Moment, OPEN, order, stretchOf } from '@hkp/contract';
 import type { Source } from '@hkp/data';
 
 /** Kinds of numbers that a file can have in it. */
@@ -45,6 +46,11 @@ export interface FieldRecipe {
   readonly when: string | { readonly from: string; readonly to: string };
   /** What was measured. `height` is in metres above the globe, and its grain follows from the scale. */
   readonly of: string;
+  /**
+   * What comes between this map and the next one of the same thing. `in steps` if it stays as it is until then, as with who
+   * owned a province. Without it, the one goes over into the other.
+   */
+  readonly changes?: 'in steps';
   readonly unit?: string;
   /** The names of the bands, such as red, green and blue. */
   readonly bands?: readonly string[];
@@ -65,7 +71,7 @@ export interface FieldRecipe {
 
 const LICENCES = /^(CC0-1\.0|CC-BY-(3|4)\.0|CC-BY-SA-(3|4)\.0|PDM-1\.0|public domain|ODC-BY-1\.0|ODbL-1\.0)$/;
 const FIELDS = new Set(
-  'format name about subjects source mind in when of unit bands net off step mean grain over blend'.split(
+  'format name about subjects source mind in when of changes unit bands net off step mean grain over blend'.split(
     ' ',
   ),
 );
@@ -88,6 +94,7 @@ export function wrongIn(r: FieldRecipe): readonly string[] {
   must(r.off >= 0, 'It needs "off": how far off the source is by its own account');
   must(r.step! > 0 || r.of === 'height', 'It needs "step": the smallest difference that is worth keeping');
   must(!r.over || r.blend, 'What makes another field finer needs "blend", such as "5 km"');
+  must(!r.changes || r.changes === 'in steps', '"changes" can only be "in steps"');
   const n = r.net;
   must(n, 'It has no "net"');
   if (!n) return no;
@@ -111,6 +118,36 @@ export interface FieldFolder {
   readonly recipe: FieldRecipe;
 }
 
+/** From when to when a map holds. `*` leaves an end open. */
+export function spanOf({ when }: Pick<FieldRecipe, 'when'>): readonly [Moment, Moment] {
+  const { from, to } = typeof when === 'string' ? { from: when, to: when } : when;
+  const [ever, open] = [{ day: Number.NEGATIVE_INFINITY, second: 0 }, OPEN];
+  return [from === '*' ? ever : stretchOf(from)[0], to === '*' ? open : stretchOf(to)[1]];
+}
+
+/** Maps of the same thing on the same globe are a row of dates, so there can be only one at any date. */
+function holdRows(all: readonly FieldFolder[]): void {
+  const rows = Object.groupBy(
+    all.filter((f) => !f.recipe.over),
+    ({ recipe: r }) => `the ${r.of} of the ${r.in}`,
+  );
+  for (const [what, row = []] of Object.entries(rows)) {
+    const sorted = row.map((f) => ({ ...f, span: spanOf(f.recipe) }));
+    sorted.sort((a, b) => order(a.span[0], b.span[0]));
+    for (const [i, b] of sorted.entries()) {
+      const a = sorted[i - 1];
+      if (!a) continue;
+      if (order(a.span[1], b.span[0]) > 0 || order(a.span[0], b.span[0]) === 0)
+        throw new Error(
+          `${a.id} and ${b.id} both say what ${what} was at the same time. Let one lie "over" the other, or call what it says something else under "of".`,
+        );
+      for (const k of ['unit', 'bands', 'changes'] as const)
+        if (`${a.recipe[k]}` !== `${b.recipe[k]}`)
+          throw new Error(`${a.id} and ${b.id} are ${what} at two dates, and do not have the same "${k}"`);
+    }
+  }
+}
+
 const whenOf = ({ id, recipe }: FieldFolder): string => `${recipe.source.read} ${id}`;
 /**
  * Every field in a folder, in the order in which their sources were read, with those that others lie over first. So a new
@@ -128,6 +165,7 @@ export function readFieldFolders(root: string): readonly FieldFolder[] {
       return { id: d.name, path, recipe };
     })
     .sort((a, b) => (whenOf(a) < whenOf(b) ? -1 : 1));
+  holdRows(all);
   const out: FieldFolder[] = [];
   const visit = (f: FieldFolder, from: readonly string[]): void => {
     if (out.includes(f)) return;

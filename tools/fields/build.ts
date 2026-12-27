@@ -3,7 +3,7 @@ import { readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
 import { Worker } from 'node:worker_threads';
-import { type Cell, cellName, childrenOf, metres, stretchOf } from '@hkp/contract';
+import { type Cell, cellName, childrenOf, metres } from '@hkp/contract';
 import {
   type FieldAbout,
   type FieldLine,
@@ -19,7 +19,7 @@ import { Builder, type Done, JOBS, type Job } from './builder.ts';
 import { Before, put, readFields } from './disk.ts';
 import { fileOf } from './fetch.ts';
 import { Sheets } from './net.ts';
-import type { FieldFolder, FieldRecipe } from './recipe.ts';
+import { type FieldFolder, type FieldRecipe, spanOf } from './recipe.ts';
 import type { Rules } from './tiles.ts';
 
 /** It is part of what a tile follows from. When tiles come out differently, it has to go up, and all are made anew. */
@@ -126,24 +126,22 @@ export async function buildField(
     layers.push({ ...about, finest, tiles: own.length, bytes: own.reduce((s, l) => s + l.part[2], 0) });
     outcomes.push({ id, layer: layers.at(-1)!, fresh });
   }
-  if (
-    !had ||
-    !same ||
-    had.layers.length !== layers.length ||
-    JSON.stringify(had.layers) !== JSON.stringify(layers)
-  ) {
-    const { recipe: r } = base;
-    const span = typeof r.when === 'string' ? [r.when, r.when] : [r.when.from, r.when.to];
-    const date = (text: string, end: 0 | 1): Written => (text === '*' ? null : written(stretchOf(text)[end]));
-    const root = await makeFieldDirectory(
-      lines.filter((l) => l.layer < layers.length),
-      (bytes) => put(out, `${base.id}/directory`, bytes, 'dir'),
-    );
-    const about: FieldAbout = {
-      ...{ name: r.name, about: r.about, subjects: r.subjects, in: r.in, radius, of: r.of },
-      ...(r.unit && { unit: r.unit }),
-      ...{ bands: r.bands ?? [r.of], from: date(span[0]!, 0), to: date(span[1]!, 1), layers, root },
-    };
+  const { recipe: r } = base;
+  const [from, to] = spanOf(r).map(written) as [Written, Written];
+  const kept = had && same && JSON.stringify(had.layers) === JSON.stringify(layers);
+  const root = kept
+    ? had.root
+    : await makeFieldDirectory(
+        lines.filter((l) => l.layer < layers.length),
+        (bytes) => put(out, `${base.id}/directory`, bytes, 'dir'),
+      );
+  const about: FieldAbout = {
+    ...{ name: r.name, about: r.about, subjects: r.subjects, in: r.in, radius, of: r.of },
+    ...(r.unit && { unit: r.unit }),
+    ...{ bands: r.bands ?? [r.of], from, to, layers, root },
+    ...(r.changes && { changes: r.changes }),
+  };
+  if (JSON.stringify(had) !== JSON.stringify(about)) {
     const all = readFields(out);
     // it takes the place of the old one in one go, so that nobody reads half of it
     const next = join(out, `fields.json.${process.pid}.part`);

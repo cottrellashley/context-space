@@ -57,7 +57,8 @@ This is how a map of the heights of the Moon would look. The numbers in it are o
 | `source` | Where it is from, by whom, under which licence, and which version of it this is |
 | `mind` | What somebody has to know before they rely on it |
 | `in` | The globe that it lies on: a file in [frames](../frames) |
-| `when` | From when to when the ground was like this |
+| `when` | From when to when the ground was like this. `*` leaves an end open. A single date, such as `"4.4 Ga"`, is only that moment |
+| `changes` | `"in steps"` if it stays as it is until the next map of the same thing. Without it, the one goes over into the other |
 | `of` and `unit` | What was measured. `height` is in metres above the globe |
 | `off` | How far off the numbers are, as the source itself says |
 | `step` | The smallest difference that is worth keeping. Heights do not need it, because it follows from the scale |
@@ -69,6 +70,10 @@ This is how a map of the heights of the Moon would look. The numbers in it are o
 In `net`, `lon` goes from the first column to the last and `lat` from the first row to the last, both counted to the outer edges. If the first and the last number lie on the edges, write `"edges": true`. `skip` is the number of bytes before the first number, `order` is `"big"` if the large byte comes first, `times` and `plus` turn a number of the file into the unit, and `none` is the number that stands where nothing was measured.
 
 The file has to be a plain list of numbers. Many large maps are given out like that. For others, GDAL makes one: `gdal_translate -of ENVI map.tif numbers.raw`.
+
+## The same thing at several dates
+
+The Moon had other heights when it was young. Each date gets a folder of its own, with the same `in` and `of` and another `when`. They are then a row, and between two dates the one goes over into the other. No two of them can say something about the same date.
 
 ## A finer map of one part
 
