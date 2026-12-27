@@ -167,7 +167,7 @@ describe('what is written about older times', () => {
     const names = (lon: number, from: number): unknown[] => {
       const cell = cellAt(fromLonLat([lon, 0]), 5);
       const own = seeds.grow(cell, from, from + 1)?.settings.map((s) => s.id);
-      hand.grow({ cell, from, to: from + 1, brief: 0, kept: [] }, (t) => {
+      hand.grow({ cell, from, to: from + 1, brief: 0, kept: [], date: from }, (t) => {
         expect(t?.settings.map((s) => s.id)).toEqual(own);
       });
       return own!;
@@ -225,7 +225,7 @@ describe('older times that have to be read first', () => {
       () => later(() => waits),
     );
     const ask = (id: number, from: number): ToHand => ({
-      ...{ id, from, to: from + 1, brief: 0, kept: [], cell: cellAt(fromLonLat([5, 0]), 6) },
+      ...{ id, from, to: from + 1, brief: 0, kept: [], date: from, cell: cellAt(fromLonLat([5, 0]), 6) },
     });
     work({ start: undefined, radius: undefined });
     work(ask(1, -18e6));

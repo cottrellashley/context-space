@@ -151,4 +151,18 @@ describe('a lake that was not always there', () => {
     await near(shores, 5, 1.5, 1e5, 1970);
     expect([shores.is(left), shores.is(right)]).toEqual([3, 5]);
   });
+  it('says when it comes and goes to whoever is near, if it is not too small to be seen', async () => {
+    const shores = new FineShores(made([{ box: [3, 0, 5, 3], from: 1960, to: 2010 }]));
+    await near(shores, 4.2, 1.5);
+    expect([...new Set(shores.changes)]).toEqual([1960, 2010]);
+    // the part of it that was always there, and a spot far from both
+    for (const lon of [5.8, 1]) {
+      await near(shores, lon, 1.5);
+      expect(shores.changes).toEqual([]);
+    }
+    await near(shores, 5.2, 1.5, 5e4);
+    expect(shores.changes).toContain(1960);
+    shores.near(fromLonLat([4.2, 1.5]), 1e5, 2000, 150_000);
+    expect(shores.changes).toEqual([]);
+  });
 });

@@ -18,7 +18,7 @@ import { known, type Nature } from './rules.ts';
 import { Seeds } from './seeds.ts';
 import { shown } from './show.ts';
 import { levelOf } from './sown.ts';
-import type { Kept, Tile } from './tile.ts';
+import { ALWAYS, type Kept, type Tile } from './tile.ts';
 
 /** Where somebody looks at the ground, when, and how closely. */
 export interface Look {
@@ -32,6 +32,11 @@ export interface Look {
   readonly reach: number;
   /** The date, as a year of the calendar with its fraction. */
   readonly year: number;
+  /**
+   * The exact date, if `year` only follows it in steps, so that the woods are not grown anew all the time. What is known, such
+   * as towns and dams, goes by this one.
+   */
+  readonly date?: number;
   /** How many years go by in a second, less than nothing when time runs back. Nobody sees a tree while centuries go by. */
   readonly speed?: number;
   /**
@@ -320,7 +325,12 @@ export class Land {
       // on the way out, the finer ones stay until this one is there
       return !!square.four && square.four.filter((c) => !this.#stands(c, 2)).length === 0;
     } else if (due > -AHEAD && level < LAST) {
-      for (const c of this.#fourOf(square)) if (this.#see(c) && !c.have) this.#want(c, 2);
+      for (const c of this.#fourOf(square)) {
+        if (!this.#see(c)) continue;
+        // those that are there have to stay, or they would be forgotten and grown again all the time
+        if (c.have) c.have.used = this.#frames;
+        else this.#want(c, 2);
+      }
     }
     if (own.tile) this.#out.push(own.tile);
     return true;
@@ -339,7 +349,7 @@ export class Land {
   /** What there is for a square. If it is missing or has grown old, it is asked for. */
   #have(square: Square): Have | undefined {
     const own = square.have;
-    const { year, speed = 0 } = this.#look;
+    const { year, date, speed = 0 } = this.#look;
     if (!own) {
       this.#want(square, 0);
       return undefined;
@@ -348,7 +358,9 @@ export class Land {
     if (own.next && year >= own.next.from && year < own.next.to) {
       this.#take(own, own.next.tile, own.next.from, own.next.to);
     }
-    const holds = year >= own.from && year < own.to && own.brief <= this.#span / 3;
+    const [since, until] = own.tile?.quiet ?? ALWAYS;
+    const right = date === undefined || (date >= since && date < until);
+    const holds = year >= own.from && year < own.to && right && own.brief <= this.#span / 3;
     if (!holds) this.#want(square, 1);
     else if (speed && !own.next) this.#want(square, 2, speed > 0 ? own.to : own.from - this.#span);
     return own;
@@ -376,6 +388,7 @@ export class Land {
     );
     const start = this.#now();
     const [span, brief] = [this.#span, this.#span / 3];
+    const { date: exact } = this.#look;
     const here = this.#look.whole || !this.#hands.length;
     for (const { square, when, from } of wants) {
       const { cell, middle } = square;
@@ -385,15 +398,16 @@ export class Land {
       if (!hand && !this.#look.whole && this.#seeds.reads(cell, from)) continue;
       const kept = this.#known?.(toLonLat(middle), wideOf(cell.level, this.#radius), from) ?? [];
       const to = from + span;
+      const date = exact ?? (from + to) / 2;
       if (hand) {
         square.sent = true;
-        hand.grow({ cell, from, to, brief, kept }, (tile) => {
+        hand.grow({ cell, from, to, brief, kept, date }, (tile) => {
           square.sent = false;
           this.#put(square, when, tile, from, to, brief);
         });
         continue;
       }
-      this.#put(square, when, this.#seeds.grow(cell, from, to, brief, kept), from, to, brief);
+      this.#put(square, when, this.#seeds.grow(cell, from, to, brief, kept, date), from, to, brief);
       if (when === 0) this.missing--;
       if (when < 2) this.behind--;
       if (!this.#look.whole && this.#now() - start > this.#budget) break;

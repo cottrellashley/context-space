@@ -95,6 +95,7 @@ export class Rivered {
 
   /** The rivers near a round piece of ground at a date, for a net with such cells. Before they are known there is nothing. */
   near(middle: Vec, round: number, cell: number, year: number): River | undefined {
+    this.changes = [];
     if (year < this.#from) return undefined;
     const reach = Math.max(REACH, CELLS * cell);
     const [lon, lat] = toLonLat(middle);
@@ -114,11 +115,12 @@ export class Rivered {
     const frame = frameAt(middle);
     const plain = cell < 500 ? 0 : 4 ** Math.floor(Math.log2(cell / 4) / 2);
     const pieces: number[] = [];
+    const changes = new Set<number>();
     for (const n of some) {
       const course = this.#courses[n]!;
       const { before, of, side = 0 } = course;
       const now = before && year < before.until ? before : course;
-      if (!now.wide) continue;
+      if (!now.wide && !before) continue;
       const usual = of?.wide ?? now.wide;
       const strong = cell ? ease((usual / cell - FAINT) / (PLAIN - FAINT)) : 1;
       if (!strong || (of && of.long < cell * SHORT)) continue;
@@ -132,14 +134,18 @@ export class Rivered {
           const [dx, dy] = [next[0] - ax, next[1] - ay];
           const long = dx * dx + dy * dy;
           const far = Math.hypot(middleOf(ax, next[0]), middleOf(ay, next[1])) - Math.sqrt(long) / 2;
-          if (long > 0 && far < round + reach + Math.max(half, then))
+          if (before && far < round + reach + course.wide / 2) changes.add(before.until);
+          if (now.wide && long > 0 && far < round + reach + Math.max(half, then))
             pieces.push(ax, ay, dx, dy, 1 / long, half, then - half, usual, side);
         }
         [last, half] = [next, then];
       });
     }
+    this.changes = [...changes];
     return new River(Float64Array.from(pieces), frame, this.#radius, round, reach, cell);
   }
+  /** The years in which one of the rivers that `near` found last becomes wider or narrower. */
+  changes: readonly number[] = [];
 }
 
 /** The rivers near one piece of ground. It is asked for one spot after another. */

@@ -20,7 +20,7 @@ import { type River, Rivered } from './rivers.ts';
 import type { Chart, Kind, Nature, Setting } from './rules.ts';
 import { Shore, Shored } from './shore.ts';
 import { has, type Lived, Sowing, type Sown } from './sown.ts';
-import type { Kept, Tile } from './tile.ts';
+import { ALWAYS, type Kept, type Quiet, quietIn, type Tile } from './tile.ts';
 import { Towned } from './towns.ts';
 
 /** The year in which something begins or ends, over how many years that happens, and a number that is only its own. */
@@ -371,16 +371,17 @@ export class Seeds {
   get river(): River | undefined {
     return this.#here.river;
   }
-  #goTo(p: Vec, wide: number, year: number, cell = 0): void {
+  /** What is known is as it was at the `date`, and what is made up as it was in the `year`. */
+  #goTo(p: Vec, wide: number, year: number, cell = 0, date = year): void {
     this.#cell = cell;
     tidy();
     this.#lay?.at(year);
-    this.#here.river = this.#rivers?.near(p, wide, cell, year);
-    this.#here.towns = this.#towns?.near(p, wide, year, cell) ?? [];
+    this.#here.river = this.#rivers?.near(p, wide, cell, date);
+    this.#here.towns = this.#towns?.near(p, wide, date, cell, year) ?? [];
     const [now, then] = [this.#shores, this.#older];
     this.#here.held = !!now && !!then && year < then.before;
     if (now && then && this.#here.held) this.#shore = then.near(p, wide, year, this.#standing(year), now);
-    else this.#shore = this.#fine?.near(p, wide, year) ?? (now && new Shore(now, p, wide));
+    else this.#shore = this.#fine?.near(p, wide, date, cell) ?? (now && new Shore(now, p, wide));
     [this.#dry, this.#asked] = [undefined, undefined];
     this.#calm.clear();
     [this.#middle, this.#reach] = [p, wide];
@@ -670,15 +671,29 @@ export class Seeds {
     return ground.patch(p, this.inland(p), this.inLake, this.level);
   }
 
+  /** The years round a date in which everything that is known near the last piece of ground stays as it is. */
+  #quiet(date: number): Quiet {
+    const lakes = this.#here.held ? [] : (this.#fine?.changes ?? []);
+    return quietIn(this.#towns?.quiet ?? ALWAYS, date, [...lakes, ...(this.#rivers?.changes ?? [])]);
+  }
   /**
    * One tile, with everything that is on it at any time from one year to another. What does not last as long as `brief`
-   * years is left out, because nobody could see it while time goes by so fast.
+   * years is left out, because nobody could see it while time goes by so fast. Towns, dams and whatever else is known are as they
+   * were at the `date`.
    */
-  grow(cell: Cell, from: number, to: number, brief = 0, kept: readonly Kept[] = []): Tile | undefined {
+  grow(
+    cell: Cell,
+    from: number,
+    to: number,
+    brief = 0,
+    kept: readonly Kept[] = [],
+    date = (from + to) / 2,
+  ): Tile | undefined {
     const middle = middleOf(cell);
     const wide = wideOf(cell.level, this.#radius);
     const reach = wide * REACH;
-    this.#goTo(middle, reach, (from + to) / 2, wide / (NET - 1));
+    this.#goTo(middle, reach, (from + to) / 2, wide / (NET - 1), date);
+    const quiet = this.#quiet(date);
     const round = this.#around(middle, reach, from, to);
     const { all } = round;
     const year = (from + to) / 2;
@@ -708,7 +723,16 @@ export class Seeds {
     return {
       ...{ id: nameOf(cell), cell, level: cell.level, at: toLonLat(middle), wide },
       ...{ ground: g.ground, things: g.things(this.names), streets: g.streets() },
-      ...{ setting, settings: all.map((k) => k.setting), above: this.#above, from, to, brief, since: 0 },
+      ...{
+        setting,
+        settings: all.map((k) => k.setting),
+        above: this.#above,
+        from,
+        to,
+        brief,
+        quiet,
+        since: 0,
+      },
     };
   }
 }

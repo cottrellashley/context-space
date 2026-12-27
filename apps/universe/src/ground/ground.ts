@@ -689,7 +689,7 @@ export class Ground {
       return known.land.look({
         // how high the eye is over the ground there, and not over the sea
         ...{ at, eye: [eye[0] - sx, sz - eye[2], eye[1] - floor], fine: 1 / o.focal },
-        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees: sees([sx, sz], floor) },
+        ...{ reach: Math.min(3e5, air * 5 + 4000), year, date: 2026 - o.ago, sees: sees([sx, sz], floor) },
       });
     };
     this.#ask = look;
