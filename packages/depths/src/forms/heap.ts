@@ -28,6 +28,8 @@ export interface Heap {
 const SHAPES = 5;
 const LAYERS = 3;
 const ACROSS = 22;
+/** How far below the point a grain is cut. */
+const CUT = 0.05;
 
 /** How far a worn grain reaches in each direction. Flat sides are cut off a ball, and then its edges are rubbed away. */
 function worn(how: Pick<Heap, 'sharp' | 'rough'>, seed: number): (n: Vec) => number {
@@ -94,7 +96,7 @@ export const heap =
       ];
       // none of them reaches into the one that the reader goes into
       const far = Math.hypot(...at);
-      const least = how.sides ? 0 : (0.5 + size) * 0.97;
+      const least = how.sides ? 0 : (0.5 + size) * 1.08;
       return {
         at: far < least ? times(at, least / (far || 1)) : at,
         size,
@@ -119,17 +121,21 @@ export const heap =
       };
     });
     const own = shapes[0]!.near;
-    // the face of the cut goes to the edge of the grain all round
     const far = worn(how, seed * 7);
+    // the face of the cut goes to the edge of the grain all round
     const rim = Array.from({ length: 61 }, (_, i): Vec => {
       const a = (i / 60) * Math.PI * 2;
-      const way: Vec = [Math.cos(a) * 0.995, Math.sin(a) * 0.995, -0.1];
-      const r = 0.495 * far(way);
-      return [way[0] * r, way[1] * r, -0.05];
+      // where its skin is just as deep as the cut
+      let r = 0.45;
+      for (let k = 0; k < 6; k++) {
+        const long = Math.hypot(r, CUT);
+        r = (r / long) * 0.5 * far([(Math.cos(a) * r) / long, (Math.sin(a) * r) / long, -CUT / long]);
+      }
+      return [Math.cos(a) * r * 1.01, Math.sin(a) * r * 1.01, -CUT];
     });
     const face = new Maker();
     for (let i = 0; i < 60; i++)
-      for (const p of [[0, 0, -0.05] as Vec, rim[i]!, rim[i + 1]!])
+      for (const p of [[0, 0, -CUT] as Vec, rim[i]!, rim[i + 1]!])
         face.corner(p, UP, UP, [p[0] * 0.8 + p[1] * 0.6, p[1] * 0.8 - p[0] * 0.6]);
     const cut = face.shape(`${id}/cut`);
     const [w, low] = [ACROSS * 3, -LAYERS * 0.62 * step - 0.4];
@@ -154,7 +160,7 @@ export const heap =
     return (seen) => {
       const seenTo = sight(seen, 2);
       const close = seen.tall < 9;
-      const open = grows(1.9, 0.75, seen.tall);
+      const open = grows(2.1, 1.15, seen.tall);
       const pieces: Piece[] = lots.map(({ far, data, wash, shape }) => {
         const beyond = far.findIndex((r) => r > seenTo);
         return {
@@ -163,16 +169,16 @@ export const heap =
         };
       });
       pieces.push({
-        ...{ shape: own, size: [size].flat().map((s) => (s as number) * 0.5) as unknown as Vec },
+        ...{ shape: own, size: how.sides ? times(how.sides, 0.5) : 0.5 },
         ...{
           wash: how.tints[0]![0],
           skin: open ? 'glass' : 'plain',
-          how: [open * (how.inner ? 1.04 : 1.6), 1, 0, 0],
+          how: how.inner ? [open * 1.1, 2, 0, 0] : [open * 1.6, 1, 0, 0],
         },
         ...{ outline: Math.max(0, 0.8 - open * 3) },
       } as Piece);
       pieces.push({ shape: ground, wash: under, outline: 0 });
-      if (how.inner && open) pieces.push({ shape: cut, size, wash: how.inner, outline: 0 });
+      if (how.inner && open) pieces.push({ shape: cut, wash: how.inner, outline: 0 });
       return pieces;
     };
   };
