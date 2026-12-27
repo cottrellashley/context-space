@@ -27,8 +27,8 @@ const [TILT, SPRING] = [0.4091, 0.2205];
 /** A new moon in the year 2000, and the days from one to the next. */
 const [NEW_MOON, MONTH] = [10962.76, 29.530589];
 
-/** When so many years go by in a second or more, nobody can tell what hour it is. */
-export const HURRIED = 1.3e-3;
+/** When so many years go by in a second or more, nobody can tell what hour it is. From the first number on it gets hard. */
+export const [HURRIES, HURRIED] = [3e-4, 1.3e-3];
 
 const leap = (y: number): boolean => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const daysIn = (y: number): number => (leap(y) ? 366 : 365);
@@ -52,7 +52,7 @@ export function lightAt(ago: number, latitude: number, speed: number): Light {
   const lat = latitude * (Math.PI / 180);
   const { whole, part, day } = dayOf(ago);
   // today is no hour of any day, so nothing can be said about its light
-  const hours = ago < 1e-6 ? 0 : 1 - smooth(Math.log(3e-4), Math.log(HURRIED), Math.log(speed));
+  const hours = ago < 1e-6 ? 0 : 1 - smooth(Math.log(HURRIES), Math.log(HURRIED), Math.log(speed));
   const summer = latitude < 0 ? 0.97 : 0.47;
   const years = ago < 1e-6 ? 1 : smooth(Math.log(0.12), Math.log(0.5), Math.log(speed));
   const season = years > 0.5 ? summer : part;

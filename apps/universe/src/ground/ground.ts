@@ -50,6 +50,8 @@ export interface Look {
   /** Where the middle of the view is, in metres east and south of the spot. */
   readonly at: readonly [number, number];
   readonly fade: number;
+  /** How far all that stands about has come up out of the ground, from 0 to 1. Without this it is all there. */
+  readonly risen?: number;
   /** The date, in years before 2026, and how many years go by in a second. */
   readonly ago: number;
   readonly speed: number;
@@ -135,7 +137,8 @@ export class Ground {
   readonly #crowds: Crowds;
   #known: Known | undefined;
   /** Until the tables of nature are there, nothing can be grown. */
-  readonly came: Promise<void> = gather().then((found) => {
+  readonly came: Promise<void>;
+  #takes(found: Found): void {
     this.#known = {
       ...found,
       lived: homesBy(found.looks),
@@ -152,10 +155,14 @@ export class Ground {
       }),
     };
     this.#things = new Things(this.#crowds, found);
-  });
+  }
   #things: Things | undefined;
   get ready(): boolean {
     return !!this.#known;
+  }
+  /** How many squares of the last view are still to be grown. */
+  get behind(): number {
+    return this.#known?.land.behind ?? 0;
   }
   /** Where all distances are measured from. It stays while the eye is anywhere near. */
   #home = homeAt([0, 0]);
@@ -163,6 +170,9 @@ export class Ground {
   #waters = new Map<string, Waters | undefined>();
   /** Where the leaf is that one can go down to, in metres east and south of there. */
   #spot: readonly [east: number, south: number] = [0, 0];
+  get spot(): At {
+    return this.#spot;
+  }
   /** Whether there is water at that spot, and nothing dry near it. */
   wet = false;
   /** Whether the way down leads into the ground at the spot, and not into the leaf over it. */
@@ -240,8 +250,9 @@ export class Ground {
   scene(ago: number): Scene | undefined {
     const [year, old, known] = [2026 - ago, ago > 1e5, this.#known];
     const [lon, lat] = onMap(this.#home, this.#spot);
-    // where an old sea was is known best from what has been grown there
-    const id = old ? known?.land.rules([lon, lat], this.#year)?.setting.id : undefined;
+    // where an old sea was is known best from what has been grown there, if that is for about the same date
+    const here = old && Math.abs(year - this.#year) < ago * 0.01;
+    const id = here ? known?.land.rules([lon, lat], this.#year)?.setting.id : undefined;
     const shore = known?.shore(lon, lat, year);
     const when = old ? ago.toPrecision(5) : Math.round(ago / 5);
     const water = shore?.is === 'lake' ? (shore.lake?.name ?? shore.size) : shore?.is;
@@ -261,13 +272,26 @@ export class Ground {
   /** How high the ground is at the spot. It follows the tiles as they get finer. */
   #base: number | undefined;
 
-  constructor(chip: Chip) {
+  /** One that is made after another draws in the same way and grows from the same rules, for a date of its own. */
+  constructor(chip: Chip, first?: Ground) {
     this.#chip = chip;
-    this.#land = chip.program(LAND);
-    this.#stand = chip.program(STAND);
-    this.#sky = chip.program(OVER);
+    this.#land = first ? first.#land : chip.program(LAND);
+    this.#stand = first ? first.#stand : chip.program(STAND);
+    this.#sky = first ? first.#sky : chip.program(OVER);
     this.#nets = new Nets(chip);
     this.#crowds = new Crowds(chip);
+    this.came = (first ? first.came.then(() => first.#known!) : gather()).then((found) => this.#takes(found));
+  }
+  /** The ground of the same place at another date. It can be grown while this one is still on the page. */
+  beside(): Ground {
+    return new Ground(this.#chip, this);
+  }
+  /** Nobody looks at it, so nothing on it has to go smoothly. */
+  #away = true;
+  /** Nobody looks at it any more. It stays as it is, in case they come back. */
+  leave(): void {
+    this.#away = true;
+    [this.#chosen, this.#turned, this.#leaving, this.below] = [undefined, 0, false, false];
   }
   /** For looking at a moment: the eye is at once where it should be. */
   whole = false;
@@ -286,9 +310,13 @@ export class Ground {
   /** Chooses another spot, without a jump. */
   #move(to: At, high: number): void {
     const [x, z] = this.#spot;
+    this.#spot = to;
+    if (this.#away) {
+      [this.#lag, this.#base] = [[0, 0], undefined];
+      return;
+    }
     const u = this.whole ? 0 : smooth(2e4, 900, high);
     this.#lag = [this.#lag[0] + (x - to[0]) * u, this.#lag[1] + (z - to[1]) * u];
-    this.#spot = to;
   }
   /** The place that is looked at: the ground below the middle of the view, and from close by the leaf over the spot. */
   #aim(at: readonly [number, number], high: number, up: number): Vec {
@@ -401,15 +429,17 @@ export class Ground {
   }
   /**
    * Somebody is on the way down to the ground, and the eye is `high` by now. What they will see is grown before they are there.
-   * Without a goal nobody is on the way any more, but what is not there yet is still waited for.
+   * Without a goal nobody is on the way any more, but what is not there yet is still waited for. Whoever comes from another age
+   * comes from the same spot, or `back` to the one that they had left.
    */
-  expect(goal: Bound | undefined, high: number): void {
+  expect(goal: Bound | undefined, high: number, start?: At | 'back'): void {
     if (!this.#known) return;
     if (goal) {
-      const sent = [...this.#at, goal.ago, goal.high].join();
+      const sent = [...this.#at, goal.ago, goal.high, start].join();
       if (sent !== this.#sent) {
         const year = this.#dated(2026 - goal.ago, 0);
-        this.#send(goal, year, sent, this.#homely && this.#housed && !this.#anew ? this.#spot : undefined);
+        const stays = start === 'back' || (!start && this.#homely && this.#housed && !this.#anew);
+        this.#send(goal, year, sent, stays ? this.#spot : undefined, stays ? undefined : (start as At));
       }
     } else if (this.#scout?.there) {
       [this.#scout, this.#sent] = [undefined, ''];
@@ -450,11 +480,12 @@ export class Ground {
     const scout = this.#scout;
     if (!scout) return;
     const looked = scout.found;
-    // when there is something to be seen already, every other time is for that
-    if (!looked || high > 1e5 || this.#frames % 2) scout.step(high);
+    // when there is something of it to be seen already, every other time is for that
+    if (!looked || high > 1e5 || this.#away || this.#frames % 2) scout.step(high);
     if (looked || !scout.found) return;
     this.#move(scout.spot, high);
     [this.#homely, this.#housed, this.#from, this.wet] = [scout.moved, true, this.#start, scout.wet];
+    this.#anew = false;
   }
   /** Whether the spot is a village that was near, and what was looked at when that was found. */
   get homely(): boolean {
@@ -653,6 +684,7 @@ export class Ground {
     const known = this.#known;
     if (o.fade < 0.01 || !known) return;
     this.#frames++;
+    this.#away = false;
     const { high, view: V } = o;
     const left = this.whole ? 0 : Math.exp(-o.dt * 3);
     this.#lag = Math.hypot(...this.#lag) > 0.01 ? [this.#lag[0] * left, this.#lag[1] * left] : [0, 0];
@@ -779,7 +811,10 @@ export class Ground {
         shadow: falls > 0.01 ? [-sx / Math.max(sy, 0.1), -sz / Math.max(sy, 0.1)] : undefined,
       });
       const chip = this.#chip;
-      chip.use(this.#stand, { ...same, off: from([0, 0, 0]), clear, lobes: s.leaf?.lobes ?? 0, reach: 1e6 });
+      chip.use(this.#stand, {
+        ...{ ...same, off: from([0, 0, 0]), clear, lobes: s.leaf?.lobes ?? 0, reach: 1e6 },
+        rise: o.risen ?? 1,
+      });
       const turned_ = smooth(0, 1, this.#turned);
       const tell = ({ manner: c }: Crowd): void => {
         const roam = c.pace ? 3 + c.pace * 2 : 0;

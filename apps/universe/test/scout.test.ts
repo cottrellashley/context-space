@@ -102,6 +102,12 @@ describe('a scout', async () => {
     await until(scout, () => scout.found);
     expect([scout.moved, scout.wet, ...scout.spot]).toEqual([false, true, 0, 0]);
   });
+  it('stays where somebody stood in another age when that lies under a sea now', async () => {
+    // the place of Rome, 66 million years ago
+    const { scout } = send([12.4922, 41.8902], -66_200_000, [140, -60]);
+    await until(scout, () => scout.found);
+    expect([scout.wet, ...scout.spot]).toEqual([true, 140, -60]);
+  });
   it('has everything grown that is seen last, before anybody is there', async () => {
     const { scout } = send([102, 66], -30_000);
     await until(scout, () => scout.there);

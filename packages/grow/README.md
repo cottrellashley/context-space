@@ -45,6 +45,8 @@ for a view that is still to come. With `level` it gives all squares of that one 
 `land.keep` says how many squares are kept, so that those that were grown early are not forgotten again. The open world does
 this in `apps/universe/src/ground/scout.ts`.
 
+A `Land` holds each of its squares for one date only. To go from one age to another without an empty page, take two of them.
+
 ## Adding to the world
 
 All rules are data, in the shape of `src/rules.ts`. They are read by the generator, and can be read by people as well: the

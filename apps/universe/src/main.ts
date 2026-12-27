@@ -1,6 +1,7 @@
 import { thing } from '@hkp/chosen';
 import { Around } from './around.ts';
-import { COATS, Ground, LEAN } from './ground/ground.ts';
+import { TURNS, turnOf, WAITS } from './ground/ages.ts';
+import { COATS, Ground, LEAN, type Look } from './ground/ground.ts';
 import { forenoon, HURRIED, lightAt, morning, paceAt, turnedBy, waking } from './ground/light.ts';
 import { EXAMPLE, PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
@@ -394,9 +395,15 @@ function hold(one: Spot): void {
   if (plot !== one) land.settle(one.lon, one.lat);
   plot = one;
 }
+/** Whether the plates have come. Before that nobody can tell which of them carries a spot. */
+let plated = false;
 /** Where the eye is over the ground that is drawn, if there is ground to go down to at that date. */
 function overLand(t: number): [number, number] | undefined {
   if (!land.ready || t > FIRST_LAND) return undefined;
+  if (!plated && earth.ready) {
+    plated = true;
+    [bound, plot] = [bound, plot].map((one) => one && (earth.crust(one.lon, one.lat, 0) ?? one));
+  }
   const coming_ = coming();
   for (const one of [bound, plot]) {
     if (!one) continue;
@@ -417,8 +424,52 @@ function overLand(t: number): [number, number] | undefined {
 let led: { readonly at: readonly [lon: number, lat: number]; readonly sec: number } | undefined;
 /** From so high up it is clear enough where a hand is going, in metres, and so soon after it has stopped it is not going anywhere. */
 const [LEADS, STOPS] = [1e5, 2];
+/**
+ * Somebody stays at a spot and goes to another age. The ground that they leave stays on the page until the other one has been grown.
+ * `off` is how far the view is from the piece of land that both are on, in metres east and south.
+ */
+let ages:
+  | {
+      readonly from: number;
+      readonly to: number;
+      readonly off: readonly [number, number];
+      readonly start: readonly [number, number] | 'back';
+    }
+  | undefined;
+/** The age that was left last, on which piece of land, and the spot in the next one where they came out. */
+let left: { readonly ago: number; readonly of: Spot; readonly out: readonly [number, number] } | undefined;
+/** So far from where they came out they are still at the same spot, in metres. */
+const SAME = 300;
+/** Sets out for another age. */
+function setOut(to: number): void {
+  if (!plot) return;
+  const [x, z] = land.spot;
+  const stayed = left?.of === plot && Math.hypot(x - left.out[0], z - left.out[1]) < SAME;
+  other ??= land.beside();
+  other.settle(plot.lon, plot.lat);
+  const back = stayed && Math.abs(left!.ago - to) < 40;
+  ages = { ...{ from: is.ago, to }, off: from(plot, is.ago), start: back ? 'back' : [x, z] };
+}
+/** The other age is there, and its ground takes the place of the one that was left. */
+function arrived(): void {
+  if (!ages || !other || !plot) return;
+  left = { ago: ages.from, of: plot, out: other.spot };
+  land.leave();
+  [land, other, ages] = [other, land, undefined];
+}
+/** Lets the eye go along with the piece of land that it is over, for that has moved with its plate. */
+function ride(on: Spot, [x, z]: readonly [number, number]): void {
+  const [e, s] = earth.ways(on, is.ago);
+  const p = unit(add(add(local(...earth.carried(on, is.ago)), e, x / EARTH), s, z / EARTH));
+  eye.base = facing(places.earth, Math.atan2(-p[2], p[0]), Math.asin(clamp(p[1], -1, 1)));
+}
 /** Has the ground grown that the eye is on the way to, while it is still far up. */
 function ahead(): void {
+  if (ages && eye.trip) {
+    const goal = { ago: ages.to, high: Math.exp(eye.trip.high[2]), tip: eye.tip, focal, lens: lens() };
+    other?.expect(goal, eye.high, ages.start);
+    return;
+  }
   const T = coming();
   if (!T) {
     const leads = led && sec - led.sec < STOPS && !eye.trip && eye.high < LEADS && plot;
@@ -439,11 +490,19 @@ function ahead(): void {
 let [stride, waited] = [1, 0];
 /** If the ground is not there yet, the eye goes on so much slower, but not for longer than this, in seconds. */
 const [SLOW, PATIENT] = [0.05, 8];
+/** Whoever waits for another age still has the old one to look at. */
+const AGES_PATIENT = 20;
 /** So much of a moment goes by on the way of the eye. It does not come down to a spot before that is grown. */
 function going(dt: number): number {
+  // nobody knows how far the ground of the other age is before somebody has been sent there
+  if (ages) ahead();
   const early =
-    waited < PATIENT &&
-    (still.matches ? !!descent() && (!land.ready || land.floor > 0) : !!coming() && eye.high < land.floor);
+    waited < (ages ? AGES_PATIENT : PATIENT) &&
+    (ages
+      ? !other?.ready || (other.floor > 0 && (still.matches || (eye.trip?.t ?? 1) >= WAITS))
+      : still.matches
+        ? !!descent() && (!land.ready || land.floor > 0)
+        : !!coming() && eye.high < land.floor);
   if (early) waited += dt;
   // whoever wants nothing to move sees nothing of the way, and is there as soon as the ground is
   if (still.matches) return early ? 0 : Number.POSITIVE_INFINITY;
@@ -650,6 +709,9 @@ let speedAt: (ago: number) => number;
 const line = new Line();
 let ruled = '';
 let counted: typeof universe.change | undefined;
+/** The date that the line was last looked at from. If the next one is so many seconds of watching away, it is measured anew. */
+let lined = Number.NaN;
+const LEAP = 60;
 /** The future is only there for what can be worked out: things that go round. */
 const youngest = (): number => {
   const { id } = eye.place;
@@ -664,7 +726,10 @@ function rule(): void {
   const u = under();
   const change = eye.place.radius ? universe.change : undefined;
   const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()} ${!!plot}`;
-  if (key === ruled && change === counted) return;
+  // whoever goes to another date takes the line along, for the way there can be far too long to be measured on it
+  const leaps = !!ruled && !(Math.abs(is.ago - lined) < speedAt(is.ago) * LEAP);
+  lined = is.ago;
+  if (key === ruled && change === counted && !leaps) return;
   [ruled, counted] = [key, change];
   speedAt = pace();
   line.set(speedAt, youngest(), BANG);
@@ -678,7 +743,9 @@ const sky = new Sky(chip, phone);
 const around = new Around(chip);
 around.read().catch(() => {});
 const earth = new Earth(chip);
-const land = new Ground(chip);
+let land = new Ground(chip);
+/** The ground of the age that was left last, as it was then, or of the one that somebody is on the way to. */
+let other: Ground | undefined;
 /** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
 const small = $<HTMLCanvasElement>('#small');
 const engraver = Engraver.on(small, surfaceOf(false));
@@ -1064,7 +1131,7 @@ function draw(dt: number): void {
   const inside = smooth(20.2, 18.6, Math.log10(h)) * smooth(1.35e10, 1.25e10, is.ago);
   const inv = back(V);
   const ground_ = at === 'earth' && h < 4e5 ? overLand(is.ago) : undefined;
-  const scene = ground_ && land.scene(is.ago);
+  const scene = ground_ && land.scene(ages?.from ?? is.ago);
   // the ground has a sky of its own, and inside a thing there is none
   const open = !(scene && plot && h < 8e4);
   if (open) {
@@ -1275,18 +1342,29 @@ function draw(dt: number): void {
     const [east, south] = waysAt(lon, lat);
     const p = local(lon, lat);
     const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
-    const light = turnedBy(lightAt(is.ago, lat, speedAt(is.ago)), Math.atan2(dot(e, south), dot(e, east)));
+    const turn = ages && turnOf(eye.trip?.t ?? 1);
+    // on the way to another age it is the hour that was left, then none, and then the one that is there
+    const [hour, pace] = turn
+      ? [turn.over < 0.5 ? ages!.from : ages!.to, turn.speed]
+      : [is.ago, speedAt(is.ago)];
+    const light = turnedBy(lightAt(hour, lat, pace), Math.atan2(dot(e, south), dot(e, east)));
     // the Sun lights the ground, and by night and in the rush of years there is one even light
     const plain = unit([-0.52, 0.55, 0.72]);
     const lit = light.hours * smooth(-0.05, 0.12, light.sun[1]) * smooth(9e4, 1.2e4, h);
     chip.same = { ...chip.same, lamp: unit(add(times(plain, 1 - lit), turned(M, light.sun), lit)) };
-    land.draw(scene, {
+    const sight: Look = {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, dt, inks },
       at: ground_,
       ...{ ago: is.ago, speed: speedAt(is.ago), light, dark, south: lat < 0 },
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
-    });
+    };
+    if (turn && ages) {
+      const { stands, over, comes } = turn;
+      if (over < 1) land.draw(scene, { ...sight, ago: ages.from, risen: stands });
+      const next = over > 0 && other?.scene(ages.to);
+      if (next) other!.draw(next, { ...sight, ago: ages.to, fade: sight.fade * over, risen: comes });
+    } else land.draw(scene, sight);
     chip.same = { ...chip.same, lamp: [0, 0, 1] };
     if (h < 8e4) list.length = 0;
     // one of each kind that can be gone up to has its name over it
@@ -1566,12 +1644,12 @@ const withNow = (): string => seenOf(universe.state.picked) ?? universe.state.tr
 /** The two other sides of what the reader is with. Only the one that is not on the page is offered. */
 $('#here .to-rule').addEventListener('click', () => turnTo('rule'));
 $('#here .to-mind').addEventListener('click', () => turnTo('idea'));
-/** The way down to the ground, and from there to the same piece of land at another date: long ago, or in 1752. */
-const DATES = [274, 6.62e7] as const;
+/** The way down to the ground, and from there to the same piece of land long ago, and back to the year that one came from. */
+const LONG_AGO = 6.62e7;
+const cameFrom = (): number => (left && left.of === plot && left.ago < 1.2e5 ? left.ago : NOW - 1752);
 $('#here .down').addEventListener('click', () => {
   if (onGround()) {
-    const now = is.ago;
-    fall(now > 1.2e5 ? DATES[0] : DATES[1], undefined, plot);
+    fall(is.ago > 1.2e5 ? cameFrom() : LONG_AGO, undefined, plot);
     // where a village draws the eye already, that is the one to come down to
   } else fall(is.ago, undefined, eye.high < 3e4 && land.homely ? plot : landing(is.ago));
 });
@@ -1977,11 +2055,12 @@ function tell(dt = 0): void {
     // half of a phone has no room for it
     (!!low_ && phone && H < 480) ||
     (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
+  const then = sayWhen(cameFrom(), 1);
   write(
     '#here .down',
     low_
       ? is.ago > 1.2e5
-        ? 'The same spot in 1752'
+        ? `The same spot ${then.endsWith('ago') ? '' : 'in '}${then}`
         : 'The same spot 66 million years ago'
       : way.hidden || !toSea(is.ago)
         ? 'Go down to the ground'
@@ -2019,6 +2098,8 @@ interface Going {
   readonly view?: Mat | undefined;
   readonly run?: boolean | undefined;
   readonly seconds?: number | undefined;
+  /** The spot stays the same, and only the age is another one. */
+  readonly ages?: boolean | undefined;
 }
 /** All the way from here to the leaf over a spot, at a date, or as close as one can come to it. */
 function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void {
@@ -2030,14 +2111,17 @@ function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void
     land.leafy(to, ago) || (stays && (groundHere() || land.chosen)) ? close : Math.max(close, STANDING);
   // what is a sea today has no plate, and a plate may not have been there yet
   if (ago > 1.2e5 && to.plate < 0) return;
+  const ages_ = to === plot && !!onGround() && Math.abs(ago - is.ago) > 100;
   bound = to;
   const [lon, lat] = earth.carried(to, ago);
+  falls = true;
   universe.visit('earth', { year: NOW - ago });
+  falls = false;
   go_('earth', {
-    ...{ ago, high, run: true },
+    ...{ ago, high, run: true, ages: ages_ },
     view: facing(places.earth, lon * RAD, lat * RAD),
     seconds:
-      3 +
+      (ages_ ? TURNS : 3) +
       1.04 *
         Math.abs(
           tight(Math.log(eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high)) - tight(Math.log(high)),
@@ -2045,8 +2129,11 @@ function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void
   });
 }
 let runNext = false;
+/** Whoever falls to the ground has a way of their own, and is not carried there. */
+let falls = false;
 /** The universe says where it should be, and this carries the eye there. What it leaves open is as suits what is gone to. */
 universe.carry(({ object, across, year, at, running }) => {
+  if (falls) return;
   const id = (object ?? eye.trip?.to ?? eye.place.id) as PlaceId;
   const stays = object === undefined;
   const high = across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined;
@@ -2087,6 +2174,8 @@ function go_(id: PlaceId, how: Going = {}): void {
       (id === 'earth' && eye.place.id === id && (how.high ?? eye.stand) < LOW && eye.high > LOW),
   });
   sweep = Math.abs(to - is.ago) > 1e-6 ? { from: is.ago, to } : undefined;
+  ages = undefined;
+  if (how.ages) setOut(to);
   is.running = false;
   runNext = how.run ?? true;
   acted++;
@@ -2327,10 +2416,12 @@ function step(dt: number): void {
     const u = eye.step(going(dt), where);
     if (sweep) {
       // on the way down to the ground the date comes first
-      const k = eye.trip?.soon ? smooth(0, 0.3, u) : smooth(0.12, 0.9, u);
+      const k = ages ? turnOf(u).years : eye.trip?.soon ? smooth(0, 0.3, u) : smooth(0.12, 0.9, u);
       is.ago = u >= 1 ? sweep.to : unbend(mix(bend(sweep.from), bend(sweep.to), k));
     }
+    if (ages && plot && u < 1) ride(plot, [ages.off[0] * (1 - u), ages.off[1] * (1 - u)]);
     if (u >= 1) {
+      arrived();
       sweep = undefined;
       is.running = runNext && is.ago > youngest();
     }
@@ -2462,7 +2553,13 @@ Object.assign(window, {
     side,
     eye,
     earth,
-    land,
+    get land() {
+      return land;
+    },
+    /** The ground of the other age, for whoever goes from one to the next. */
+    get other() {
+      return other;
+    },
     mind,
     divide,
     site,

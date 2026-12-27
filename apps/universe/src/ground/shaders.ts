@@ -121,7 +121,7 @@ export const STAND = [
   `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
   layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w; layout(location=9) in vec2 g;
-  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat; uniform vec3 sun; out vec3 N, Q, E, M, tint; out vec2 C; out float far, seed;
+  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat, rise; uniform vec3 sun; out vec3 N, Q, E, M, tint; out vec2 C; out float far, seed;
   const float LOOK = ${LOOK.toFixed(3)}, NECK = ${NECK.toFixed(3)};
   void main() {
     vec3 A = a; float yaw = y.x, leg = 0., step_ = 0.;
@@ -131,10 +131,12 @@ export const STAND = [
     vec3 p_ = p; if (roam > 0.) { if (beats > 0.) p_.y += c.y * mix(.18, sin(beat + y.y * 40.), beats > .7 ? beats : smoothstep(.9 - beats * 1.6, 1.1 - beats * 1.6, sin(gone * 2.3 + y.y * 60.) * .5 + .5)); else p_.x += sin(leg) * c.y * step_; }
     // whoever is gone up to looks up at the eye
     vec3 n_ = n, o_ = o; if (stay > 0. && s.x < s.y * .5) { float t = stay * LOOK * smoothstep(.855, .885, p.y), c_ = cos(t), s_ = sin(t), r = s.y / s.x; vec2 h = vec2(p.x, (p.y - NECK) * r), m = vec2(n.x, n.y / r); p_.x += c_ * h.x - s_ * h.y - p.x; p_.y = NECK + (s_ * h.x + c_ * h.y) / r; n_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, n.z); m = vec2(o.x, o.y / r); o_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, o.z); }
-    vec3 q = own * p_ * s * big * up * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
+    // when one age gives way to another all of it goes down or comes up, each thing at a moment of its own
+    float up_ = up * smoothstep(0., 1., rise * 1.6 - .6 * fract(y.y * 31.7));
+    vec3 q = own * p_ * s * big * up_ * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
     M = q; vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
     vec3 v = view * (h + A + off); N = view * t * normalize(own * n_ / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
-    gl_Position = (grown < .02 && y.z > .5) || up < .02 ? vec4(2., 2., 2., 1.) : seen(v);
+    gl_Position = (grown < .02 && y.z > .5) || up_ < .02 ? vec4(2., 2., 2., 1.) : seen(v);
     if (hull > 0.) { vec2 u = (view * t * own * o_).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }
   }`,
   `${HEAD}${INK}${AIR}
