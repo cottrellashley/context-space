@@ -15,13 +15,13 @@ fn grain(p: vec3f, size: f32, keep: f32, step: f32, count: i32) -> Rough {
   return o;
 }
 
-fn ground(at: Ground, q: vec2f, dx: vec2f, dy: vec2f) -> Surface {
+/// `modern` is how much of what people have built in our own time is there, 0 to 1.
+fn ground(at: Ground, q: vec2f, dx: vec2f, dy: vec2f, modern: f32) -> Surface {
   let land = land_at(q, dx, dy);
   var n = turn(q, land.slope);
   let flat = dot(n, at.up);
   let p = at.metres;
   // built ground: pale dust and roofs, only once it is there
-  let modern = eased(1850.0, 2000.0, now.year);
   var colour = mix(land.colour, vec3f(0.36, 0.33, 0.29), land.built * 0.7 * modern);
   var open = land.open; var rough = 0.92;
   let near = eased(900.0, 60.0, at.step * 1800.0);
