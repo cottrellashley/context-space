@@ -8,15 +8,18 @@ fn seen_spot(px: vec2f) -> vec3f {
   let z = textureLoad(g_depth, vec2i(clamp(px, vec2f(0.0), F.size - 1.0)), 0); return spot_at((floor(px) + 0.5) / F.size, max(z, 1e-9));
 }
 
+/// The picture is half as large as the others.
+fn whole_px(v: Full) -> vec2i { return vec2i(v.at.xy) * 2; }
+
 /// Red is how open a spot is, and green how much sunlight the clouds let down to it.
 @fragment fn openness(v: Full) -> @location(0) vec4f {
-  let z = textureLoad(g_depth, vec2i(v.at.xy), 0); if (z <= 0.0) { return vec4f(1.0); }
-  let rel = spot_at(v.uv, z); return vec4f(open_at(v), cloud_shade(rel + F.eye + vec3f(0.0, 0.0, F.globe), F.tune.y, length(rel) * F.pixel), 0.0, 1.0);
+  let z = textureLoad(g_depth, whole_px(v), 0); if (z <= 0.0) { return vec4f(1.0); }
+  let rel = spot_at((vec2f(whole_px(v)) + 0.5) / F.size, z); return vec4f(open_at(v), cloud_shade(rel + F.eye + vec3f(0.0, 0.0, F.globe), F.tune.y, length(rel) * F.pixel), 0.0, 1.0);
 }
 
 fn open_at(v: Full) -> f32 {
-  let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); 
-  let p = spot_at(v.uv, z); let far = length(p); let to_eye = -p / far; let n = normalize(textureLoad(g_normal, px, 0).xyz);
+  let px = whole_px(v); let mid = vec2f(px) + 0.5; let z = textureLoad(g_depth, px, 0);
+  let p = spot_at(mid / F.size, z); let far = length(p); let to_eye = -p / far; let n = normalize(textureLoad(g_normal, px, 0).xyz);
   // a hollow is looked at within four metres of a near spot, and wider for far ones
   let round_ = max(4.0, far * 0.02); let wide = min(round_ / (far * F.pixel), F.size.y * 0.16); if (wide < 2.0) { return 1.0; }
   let spin = chance(v.at.xy) * PI_AIR; let start = fract(chance(v.at.yx + 17.0) * 7.31); var sum = 0.0;
@@ -31,7 +34,7 @@ fn open_at(v: Full) -> f32 {
     for (var i = 0; i < STEPS; i++) {
       let t = (f32(i) + start) / f32(STEPS); let off = d * (t * t * wide + 1.2);
       for (var k = 0; k < 2; k++) {
-        let q = seen_spot(v.at.xy + off * select(-1.0, 1.0, k == 0)) - p; let l = length(q); let c = dot(q / max(l, 1e-6), to_eye);
+        let q = seen_spot(mid + off * select(-1.0, 1.0, k == 0)) - p; let l = length(q); let c = dot(q / max(l, 1e-6), to_eye);
         let fade = clamp(1.0 - (l - round_ * 0.4) / (round_ * 0.6), 0.0, 1.0); let low = select(cos(g - PI_AIR * 0.5), cos(g + PI_AIR * 0.5), k == 0);
         if (k == 0) { least.x = max(least.x, mix(low, c, fade)); } else { least.y = max(least.y, mix(low, c, fade)); }
       }

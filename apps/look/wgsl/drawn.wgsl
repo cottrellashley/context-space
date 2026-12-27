@@ -72,7 +72,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   let drift = textureSampleLevel(cloud_far, smooth_stop, v.uv, 0.0); let cloud_way = exp2(textureLoad(cloud_far, vec2i(min(v.uv, vec2f(0.9999)) * vec2f(textureDimensions(cloud_far))), 0).r); let cloud = select(1.0 - drift.g, 0.0, cloud_way > far);
 
   // colour as nature has it, a little blurred
-  var sum = vec3f(0.0); for (var i = 0; i < 9; i++) { let d = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) / F.size * k; sum += min(textureSampleLevel(seen, smooth_stop, v.uv + d * 1.3, 0.0).rgb, vec3f(4.0)) / 9.0; }
+  var sum = vec3f(0.0); for (var i = 0; i < 4; i++) { let d = vec2f(f32(i & 1) - 0.5, f32(i >> 1) - 0.5) / F.size * k; sum += min(textureSampleLevel(seen, smooth_stop, v.uv + d * 1.9, 0.0).rgb, vec3f(4.0)) / 4.0; }
   let lens_ = exp2(F.exposure + 0.8); let c = agx(sum * lens_); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722));
   // night does not fall everywhere at once: it takes the dark places first and the bright sky last
   let page = clamp(max(night_, space) * 1.9 - 0.9 * eased(0.05, 0.7, tone) * step(0.001, 1.0 - max(night_, space)), 0.0, 1.0);

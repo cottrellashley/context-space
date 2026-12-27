@@ -24,7 +24,7 @@ struct Through {
 @fragment fn ground_paint(v: Through) -> Painted {
   now.year = F.year; let p = v.p + F.eye; var at: Ground;
   let dx = dpdx(v.q); let dy = dpdy(v.q);
-  at.up = normalize(vec3f(p.xy, p.z + F.globe)); at.metres = p; at.step = max(length(v.p) * F.pixel, 0.004);
+  at.up = normalize(vec3f(p.xy, p.z + F.globe)); at.metres = p; at.step = max(length(v.p) * F.pixel * select(1.0, 3.0, F.look > 0.5), 0.004);   // in the drawn world the finest grain does not show
   at.height = above_sea(p);
   return paint(ground(at, v.q, dx, dy), 0.0, v.now, v.before);
 }

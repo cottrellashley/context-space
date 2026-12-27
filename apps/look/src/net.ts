@@ -7,25 +7,26 @@ const REACH = 2.6;
 const ROOT = 128 * 2 ** 18;
 const LEAST = 6;
 
-/** The corners of one piece, and the triangles between them. */
-export function piece() {
+/** The corners of one piece, and the triangles between them. With a `skip` only every so many corners are used. */
+export function piece(skip = 1) {
   const n = CELLS + 1;
   const at = new Float32Array(n * n * 2);
-  const three = new Uint32Array(CELLS * CELLS * 6);
+  const three = new Uint32Array((CELLS / skip) ** 2 * 6);
   for (let y = 0; y < n; y++)
     for (let x = 0; x < n; x++) {
       at[(y * n + x) * 2] = x / CELLS;
       at[(y * n + x) * 2 + 1] = y / CELLS;
     }
   let i = 0;
-  for (let y = 0; y < CELLS; y++)
-    for (let x = 0; x < CELLS; x++) {
+  for (let y = 0; y < CELLS; y += skip)
+    for (let x = 0; x < CELLS; x += skip) {
       const a = y * n + x;
+      const [r, u] = [skip, skip * n];
       // the long side changes from cell to cell, so that a cell folds cleanly into the next coarser one
       const c =
-        (x + y) % 2 === 0
-          ? [a, a + 1, a + n + 1, a, a + n + 1, a + n]
-          : [a, a + 1, a + n, a + 1, a + n + 1, a + n];
+        ((x + y) / skip) % 2 === 0
+          ? [a, a + r, a + u + r, a, a + u + r, a + u]
+          : [a, a + r, a + u, a + r, a + u + r, a + u];
       for (const v of c) three[i++] = v;
     }
   return { at, three };

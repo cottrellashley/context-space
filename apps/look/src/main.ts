@@ -104,7 +104,7 @@ async function main() {
     load(device, shrink),
     air(device, EARTH),
     // the wind of a summer morning, from a little east of north
-    sea(device, 6.5, (-105 * Math.PI) / 180, shrink),
+    sea(device, 6.5, (-105 * Math.PI) / 180),
   ]);
 
   const V = GPUShaderStage.VERTEX;
@@ -255,10 +255,16 @@ async function main() {
       },
     }),
   );
-  const built = temple();
-  const stoneRows = filled(device, 'stones', built.rows, GPUBufferUsage.STORAGE);
-  const stoneCorners = filled(device, 'stone corners', built.corners, GPUBufferUsage.VERTEX);
-  const stoneThrees = filled(device, 'stone threes', built.threes, GPUBufferUsage.INDEX);
+  const built = ([0, 1, 2] as const).map((grade) => {
+    const t = temple(grade);
+    return {
+      rows: t.rows,
+      corners: filled(device, 'stone corners', t.corners, GPUBufferUsage.VERTEX),
+      threes: filled(device, 'stone threes', t.threes, GPUBufferUsage.INDEX),
+      count: t.threes.length,
+    };
+  });
+  const stoneRows = filled(device, 'stones', built[0]!.rows, GPUBufferUsage.STORAGE);
   const stoneL = device.createBindGroupLayout({
     entries: [{ binding: 0, visibility: V, buffer: { type: 'read-only-storage' } }],
   });
@@ -300,13 +306,14 @@ async function main() {
       },
     }),
   );
-  const stones = (r: GPURenderPassEncoder, line: GPURenderPipeline) => {
+  const stones = (r: GPURenderPassEncoder, line: GPURenderPipeline, grade: number) => {
+    const b = built[grade]!;
     r.setPipeline(line);
     r.setBindGroup(0, shared);
     r.setBindGroup(1, stoneGroup);
-    r.setVertexBuffer(0, stoneCorners);
-    r.setIndexBuffer(stoneThrees, 'uint32');
-    r.drawIndexed(built.threes.length);
+    r.setVertexBuffer(0, b.corners);
+    r.setIndexBuffer(b.threes, 'uint32');
+    r.drawIndexed(b.count);
   };
   const grown = await plants(device, land, shrink);
   const shrubLayout = device.createPipelineLayout({ bindGroupLayouts: [layout, grown.layout] });
@@ -510,6 +517,11 @@ async function main() {
   const p = piece();
   const corners = filled(device, 'corners', p.at, GPUBufferUsage.VERTEX);
   const threes = filled(device, 'threes', p.three, GPUBufferUsage.INDEX);
+  // shadows are cast by a coarser net
+  const shadeNet = [2, 4, 4].map((skip) => {
+    const { three } = piece(skip);
+    return { count: three.length, threes: filled(device, 'shade threes', three, GPUBufferUsage.INDEX) };
+  });
   const nodes = buffer(device, 'nodes', MOST * 16, GPUBufferUsage.VERTEX);
   const nodeRows = new Float32Array(MOST * 4);
   const near = REACH.map((_, i) => buffer(device, `near ${i}`, MOST * 16, GPUBufferUsage.VERTEX));
@@ -531,7 +543,7 @@ async function main() {
     const fresh = s('through air', HDR);
     const page = s('page', HDR);
     const [hidden, lit, a, b] = [
-      s('open', 'rg8unorm'),
+      sheet(device, 'open', [Math.ceil(w / 2), Math.ceil(h / 2)], 'rg8unorm'),
       s('lit', HDR),
       s('settled a', HDR),
       s('settled b', HDR),
@@ -725,16 +737,23 @@ async function main() {
     device.queue.writeBuffer(nodes, 0, nodeRows, 0, n * 4);
     const encoder = device.createCommandEncoder();
     timer?.wrap(encoder);
-    if (!still || count === 0) water.stir(encoder, beat);
-    const net_ = (r: GPURenderPassEncoder, b: GPUBuffer, many: number) => {
+    // from high above no wave can be seen
+    if ((!still && eye.at[2] < 40_000) || count === 0) water.stir(encoder, beat);
+    const net_ = (
+      r: GPURenderPassEncoder,
+      b: GPUBuffer,
+      many: number,
+      net = { threes, count: p.three.length },
+    ) => {
       r.setBindGroup(0, shared);
       r.setVertexBuffer(0, corners);
       r.setVertexBuffer(1, b);
-      r.setIndexBuffer(threes, 'uint32');
-      r.drawIndexed(p.three.length, many);
+      r.setIndexBuffer(net.threes, 'uint32');
+      r.drawIndexed(net.count, many);
     };
     const over = land.height(unlay(eye.at).x, unlay(eye.at).y);
-    const nearTemple = Math.hypot(...eye.at) < 30_000;
+    const away = Math.hypot(...eye.at) - 90;
+    const nearTemple = away < 30_000;
     const lowEnough = unlay(eye.at).h - over < 2000;
     REACH.forEach((reach, k) => {
       if (!thrown[k]!.again) return;
@@ -762,8 +781,8 @@ async function main() {
         }
         device.queue.writeBuffer(near[k]!, 0, rows, 0, kept * 4);
         r.setPipeline(groundShade[k]!);
-        net_(r, near[k]!, kept);
-        stones(r, stoneShade[k]!);
+        net_(r, near[k]!, kept, shadeNet[k]);
+        stones(r, stoneShade[k]!, k === 0 ? 1 : 2);
         r.setPipeline(shrubShade[k]!);
         r.setBindGroup(1, grown.group);
         grown.draw(r, eye.at, [], 1, { at: c, reach });
@@ -793,7 +812,7 @@ async function main() {
       r.setPipeline(groundLine);
       net_(r, nodes, n);
       if (nearTemple) {
-        stones(r, stoneLine);
+        stones(r, stoneLine, away < 50 ? 0 : away < 400 ? 1 : 2);
         r.setPipeline(shrubLine);
         r.setBindGroup(1, grown.group);
         grown.draw(r, eye.at, planes);
@@ -854,11 +873,14 @@ async function main() {
         label: 'stars',
         colorAttachments: [{ view: s.page.view, loadOp: 'load', storeOp: 'store' }],
       });
-      r.setPipeline(starLine);
       r.setBindGroup(0, shared);
-      r.setBindGroup(1, s.stars);
-      r.setVertexBuffer(0, shining.rows);
-      r.draw(4, shining.count);
+      // by day no star is seen from the ground
+      if (light[2] < 0.05 || !lowEnough) {
+        r.setPipeline(starLine);
+        r.setBindGroup(1, s.stars);
+        r.setVertexBuffer(0, shining.rows);
+        r.draw(4, shining.count);
+      }
       if (lowEnough) {
         r.setPipeline(windLine);
         r.setBindGroup(1, s.wind);
@@ -906,13 +928,19 @@ async function main() {
   const tell = panel(now, stand);
   let then = performance.now();
   let slow = 0;
+  let fewer = 1;
   const go = () => {
     const at = performance.now();
     const dt = Math.min((at - then) / 1000, 0.1);
     then = at;
     slow += (dt - slow) * 0.05;
     move(dt);
-    const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
+    // smoothness comes first. When the pictures come too slowly, they are made with fewer pixels
+    if (want.scale === undefined && count % 60 === 59) {
+      if (slow > 0.019 && fewer > 0.6) fewer -= 0.12;
+      else if (slow < 0.0125 && fewer < 1) fewer += 0.12;
+    }
+    const scale = want.scale ?? Math.min(devicePixelRatio, 1.5) * fewer;
     draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
     (globalThis as any).look = { eye, now, stand, ink, frames: count, seconds: slow, cost: timer?.told };
     const low = sun(now.when, land.lon, land.lat)[2] < -0.09;

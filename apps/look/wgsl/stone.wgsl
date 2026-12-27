@@ -22,6 +22,6 @@ fn from_world(p: vec3f) -> vec3f { return vec3f(dot(p.xy, FRONT), dot(p.xy, vec2
   return SHADE * vec4f(to_world(k.at) + vec3f(0.0, 0.0, FLOOR_HIGH), 1.0);
 }
 @fragment fn stone_paint(v: Shown) -> Painted {
-  let n = from_world(normalize(v.normal)); var s = stone_surface(v.local, v.own.x, v.own.y, n, v.own.z, vec3f(0.0, 0.0, 1.0), max(length(v.p) * F.pixel, 0.0008), 0.0);
+  let n = from_world(normalize(v.normal)); var s = stone_surface(v.local, v.own.x, v.own.y, n, v.own.z, vec3f(0.0, 0.0, 1.0), max(length(v.p) * F.pixel * select(1.0, 3.0, F.look > 0.5), 0.0008), 0.0);
   s.normal = to_world(s.normal); return paint(s, 0.55 + 0.45 * v.made, v.now, v.before);
 }

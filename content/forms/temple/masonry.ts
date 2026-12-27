@@ -35,6 +35,12 @@ export class Yard {
   private stone = -1;
   private middle: P3 = [0, 0, 0];
 
+  /**
+   * How finely the stones are cut. The same building is made more than once, so that far away it takes less work: 0 has
+   * every edge, 1 leaves out the taken-off edges, and 2 is only the bare shape, for shadows and for far away.
+   */
+  constructor(readonly grade: 0 | 1 | 2 = 0) {}
+
   get stones(): number {
     return this.stone + 1;
   }
@@ -96,7 +102,8 @@ export class Yard {
    */
   block(low: P3, high: P3, kind = MARBLE, edge = 0.008, cut = 0.45): void {
     const [a, b] = [low, high];
-    const e = Math.min(edge, (b[0] - a[0]) / 3, (b[1] - a[1]) / 3, (b[2] - a[2]) / 3);
+    if (this.grade > 0) cut = this.grade > 1 ? 1e9 : cut * 2;
+    const e = this.grade > 0 ? 0 : Math.min(edge, (b[0] - a[0]) / 3, (b[1] - a[1]) / 3, (b[2] - a[2]) / 3);
     const n = [0, 1, 2].map((i) => Math.max(1, Math.min(6, Math.round((b[i]! - a[i]!) / cut)))) as [
       number,
       number,
@@ -130,6 +137,7 @@ export class Yard {
         n[j],
         n[i],
       );
+      if (this.grade > 0) continue;
       // the taken-off edges that run along the third axis
       for (const fi of [0, 1])
         for (const fj of [0, 1]) {
@@ -158,7 +166,7 @@ export class Yard {
     cut = 0.6,
   ): void {
     const long = Math.hypot(...sub(to, from));
-    const steps = Math.max(1, Math.round(long / cut));
+    const steps = this.grade > 1 ? 1 : Math.max(1, Math.round(long / cut / (this.grade + 1)));
     const put = (o: P3, p: readonly [number, number]): P3 => [
       o[0] + right[0] * p[0] + up[0] * p[1],
       o[1] + right[1] * p[0] + up[1] * p[1],
@@ -190,6 +198,8 @@ export class Yard {
 
   /** A shape turned on a wheel: `profile` is radius and height, from below to above. */
   turned(at: P3, profile: readonly (readonly [number, number])[], around = 48, kind = MARBLE): void {
+    if (this.grade > 1 && profile.every(([r]) => r < 0.08)) return; // pegs and other small things
+    if (this.grade > 0) around = Math.min(around, this.grade > 1 ? 12 : 24);
     for (let k = 0; k + 1 < profile.length; k++) {
       const [r0, z0] = profile[k]!;
       const [r1, z1] = profile[k + 1]!;
@@ -219,6 +229,8 @@ export class Yard {
     caps = true,
     points = 6,
   ): void {
+    if (this.grade > 0) points = this.grade > 1 ? 1 : 2;
+    if (this.grade > 1) rings = [rings[0]!, rings.at(-1)!];
     const wide = (2 * Math.PI) / flutes;
     const spot = (r: number, a0: number, u: number): [number, number] => {
       const [p, q] = [a0, a0 + wide];

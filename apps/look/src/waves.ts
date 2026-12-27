@@ -10,12 +10,7 @@ export interface Sea {
   stir(encoder: GPUCommandEncoder, beat: number): void;
 }
 
-export async function sea(
-  device: GPUDevice,
-  wind: number,
-  towards: number,
-  shrink: (t: GPUTexture, e: GPUCommandEncoder) => void,
-): Promise<Sea> {
+export async function sea(device: GPUDevice, wind: number, towards: number): Promise<Sea> {
   const w = waves(wind, towards);
   const S = GPUBufferUsage.STORAGE;
   const first = filled(device, 'first', w.first, S);
@@ -64,6 +59,27 @@ export async function sea(
       { binding: 4, resource: whole },
     ],
   });
+  // each coarser picture of the waves is made of the one before, for all layers at once
+  const halves = await shader(
+    device,
+    'halves',
+    `@group(0) @binding(0) var from_: texture_2d_array<f32>; @group(0) @binding(1) var to_: texture_storage_2d_array<rgba16float, write>;
+    @compute @workgroup_size(8, 8) fn half(@builtin(global_invocation_id) at: vec3u) {
+      if (any(at.xy >= textureDimensions(to_))) { return; }
+      var sum = vec4f(0.0); for (var i = 0u; i < 4u; i++) { sum += textureLoad(from_, at.xy * 2u + vec2u(i & 1u, i >> 1u), at.z, 0); }
+      textureStore(to_, at.xy, at.z, sum * 0.25);
+    }`,
+  );
+  const halve = device.createComputePipeline({ layout: 'auto', compute: { module: halves } });
+  const mips = Array.from({ length: made.texture.mipLevelCount - 1 }, (_, i) =>
+    device.createBindGroup({
+      layout: halve.getBindGroupLayout(0),
+      entries: [i, i + 1].map((baseMipLevel, binding) => ({
+        binding,
+        resource: made.texture.createView({ dimension: '2d-array', baseMipLevel, mipLevelCount: 1 }),
+      })),
+    }),
+  );
   return {
     waves: made,
     steep: w.steep,
@@ -80,8 +96,13 @@ export async function sea(
       }
       pass.setPipeline(finish);
       pass.dispatchWorkgroups(SIDE / 8, SIDE / 8, PATCHES.length);
+      pass.setPipeline(halve);
+      for (const [i, m] of mips.entries()) {
+        pass.setBindGroup(0, m);
+        const n = Math.ceil((SIDE >> (i + 1)) / 8);
+        pass.dispatchWorkgroups(n, n, PATCHES.length * 2);
+      }
       pass.end();
-      shrink(made.texture, encoder);
     },
   };
 }

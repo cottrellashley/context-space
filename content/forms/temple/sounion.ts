@@ -834,8 +834,8 @@ export interface Temple {
   stones: number;
 }
 
-export function temple(): Temple {
-  const yard = new Yard();
+export function temple(grade: 0 | 1 | 2 = 0): Temple {
+  const yard = new Yard(grade);
   base(yard);
   for (const s of SIDES) {
     const flank = s.name === 'north' || s.name === 'south';

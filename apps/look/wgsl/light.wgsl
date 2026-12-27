@@ -12,12 +12,22 @@ fn gloss(n: vec3f, v: vec3f, l: vec3f, rough: f32, f0: vec3f) -> vec3f {
   return D * G * 2.0 * nl * (f0 + (1.0 - f0) * pow(1.0 - vh, 5.0)) * PI_AIR;
 }
 
+/// The openness is worked out at half size. Of the four values around a pixel, those on the same thing count.
+fn known_at(px: vec2i, z: f32) -> vec2f {
+  let h = (vec2f(px) - 0.5) * 0.5; let low = floor(h); let f = h - low; let most = vec2i(textureDimensions(g_open)) - 1; var sum = vec2f(0.0); var all = 0.0;
+  for (var i = 0; i < 4; i++) {
+    let o = vec2f(f32(i & 1), f32(i >> 1)); let q = clamp(vec2i(low + o), vec2i(0), most); let zq = textureLoad(g_depth, q * 2, 0); let w = mix(1.0 - f, f, o);
+    let much = (w.x * w.y + 0.01) / (0.004 + abs(z - zq) / max(z, zq)); sum += textureLoad(g_open, q, 0).rg * much; all += much;
+  }
+  return sum / all;
+}
+
 @fragment fn light(v: Full) -> @location(0) vec4f {
   let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); let toward = way(v.uv); let dice = chance(v.at.xy);
   if (z <= 0.0) { return vec4f(0.0); }
   let rel = spot_at(v.uv, z); let p = rel + F.eye; let c = textureLoad(g_colour, px, 0); let ng = textureLoad(g_normal, px, 0); let more = textureLoad(g_more, px, 0);
   let n = normalize(ng.xyz); let g = on_globe(p); let far = length(rel);
-  let known = textureLoad(g_open, px, 0).rg; let hidden = known.r; let open = min(c.a, hidden) * mix(1.0, max(c.a, hidden), 0.5);
+  let known = known_at(px, z); let hidden = known.r; let open = min(c.a, hidden) * mix(1.0, max(c.a, hidden), 0.5);
   let sun = air_sun(g, F.lamp.xyz) * F.lamp.w * known.g; var seen = 1.0; let nl = dot(n, F.lamp.xyz);
   if (max(sun.r, sun.g) > 1e-10) {
     if (far < 2500.0) { seen = past_things(p, n, dice * 6.283); }
