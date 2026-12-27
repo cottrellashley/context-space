@@ -9,13 +9,39 @@ export type Range = readonly [least: number, most: number];
 export interface Nature {
   readonly settings: readonly Setting[];
   readonly kinds: Readonly<Record<string, Kind>>;
+  readonly charts?: readonly Chart[];
+  readonly shores?: Shores;
+}
+/**
+ * Where the land ends. Each ring goes once round a piece of land, or round a lake, and is a flat list of longitude and latitude
+ * in degrees. Where there are such lines, they say what is land and what is not, and the maps only say what sort of it.
+ */
+export interface Shores {
+  readonly land: readonly (readonly number[])[];
+  readonly lakes?: readonly (readonly number[])[];
+  /** How far the real shore may have been from its line, in metres. It winds by about so much, and the finer the nearer one is. */
+  readonly loose: number;
+}
+/**
+ * A map of the whole Earth that has a number for each cell of so many degrees, such as one for each kind of country. Each row
+ * is written as runs: a number, and how many cells it goes on for. The first row is at the north pole, and all of them begin
+ * at 180 degrees west. There can be several of one name, each for its own years.
+ */
+export interface Chart {
+  readonly name: string;
+  readonly cell: number;
+  readonly rows: readonly (readonly number[])[];
+  readonly from?: number;
+  readonly to?: number;
+  /** Which of the numbers are for the sea. */
+  readonly sea?: readonly number[];
 }
 
 /** What a part of the Earth was like from one year to another. The smallest one that fits a place and a date is used. */
 export interface Setting {
   readonly id: string;
-  /** Without it, it is for everywhere. */
-  readonly where?: { readonly at: LonLat; readonly within: number };
+  /** Round one spot, or wherever a map has one of some numbers. Without it, it is for everywhere. */
+  readonly where?: Round | Charts;
   readonly from?: number;
   readonly to?: number;
   /** How many years it took until all of it was like this. Without a word about it, a tenth of the time that it lasted. */
@@ -28,6 +54,15 @@ export interface Setting {
   readonly known?: readonly Shape[];
 }
 
+export interface Round {
+  readonly at: LonLat;
+  readonly within: number;
+}
+export interface Charts {
+  readonly chart: string;
+  readonly on: readonly number[];
+}
+
 /** A line, so many metres wide, or an area with a border. It is made of the same as one of the patches, or of water. */
 export interface Shape {
   readonly cover: string;
@@ -36,9 +71,12 @@ export interface Shape {
   readonly area?: readonly LonLat[];
 }
 
-/** What the four colours of the ground are for: how much of it is under trees, is worked, is built on, or is water. */
-export const COVERS = ['wood', 'field', 'town', 'water'] as const;
-export type Look4 = (typeof COVERS)[number];
+/**
+ * What the ground looks like from far off. The first four are what covers it: it is under trees, is worked, is built on, or
+ * is water. The others are for where nothing does: then it is sand, rock, ice or wet. Without any of them it is green.
+ */
+export const LOOKS = ['wood', 'field', 'town', 'water', 'sand', 'rock', 'ice', 'marsh'] as const;
+export type Looks = (typeof LOOKS)[number];
 
 export interface Patch {
   /**
@@ -46,9 +84,12 @@ export interface Patch {
    * same trees go on standing there. If the next one has more of it, it spreads.
    */
   readonly cover: string;
-  /** What it looks like from far off, where nothing on it can be told apart. Open land is none of them. */
-  readonly like?: Look4;
-  /** How much of the setting it takes up, from 0 to 1. */
+  /** What it looks like from far off, where nothing on it can be told apart. */
+  readonly like?: Looks;
+  /**
+   * How much of the setting it takes up, from 0 to 1. Water that is only a small part of the land runs in rivers, unless it
+   * is known where it was.
+   */
   readonly share: number;
   /** How wide one piece of it is, in metres. */
   readonly wide: number;
@@ -62,6 +103,9 @@ export interface Patch {
 export interface Holding {
   readonly kind: string;
   readonly many: number;
+  /** The years in which there were any, if those are not the years of the setting. */
+  readonly from?: number;
+  readonly to?: number;
 }
 /** Houses do not stand anywhere: they stand along streets. All in metres. */
 export interface Streets {

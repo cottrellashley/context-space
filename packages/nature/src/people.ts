@@ -1,6 +1,6 @@
 import { type Found, middle, type Spot, settingAt, type Tables } from './find.ts';
 import { along, FULL, GRAZED, HERD, LAND, MOST, WILD, yearly } from './share.ts';
-import type { Holds, Kind, Living, Patch, Setting, Way } from './types.ts';
+import type { Holds, Kind, Living, Patch, Realm, Setting, Way, Zone } from './types.ts';
 
 /** How common each way of living was in each region, and where the regions are. See tools/nature/ways.ts. */
 export interface Ways {
@@ -38,6 +38,8 @@ const PLOUGHED = new Set(['field', 'orchard']);
 /** How many live in a house or tent, and how many of all are out of doors at once. Ours. */
 const HOUSEHOLD = 5;
 const OUTSIDE = 0.15;
+/** A patch that takes up less of the land than this would never be found. */
+const SMALLEST = 1e-6;
 /** No more of any country than this was ever built on. */
 const BUILT = 0.4;
 /** Ground that a field can take, so that water, rock and ice stay as they are. */
@@ -58,8 +60,8 @@ export function regionAt(w: Ways, lon: number, lat: number): number {
 function once(holds: readonly Holds[]): Holds[] {
   const all = new Map<string, Holds>();
   for (const h of holds) {
-    const had = all.get(h.kind)?.many ?? [0, 0];
-    all.set(h.kind, { kind: h.kind, many: [had[0] + h.many[0], had[1] + h.many[1]] });
+    const had = all.get(h.kind);
+    all.set(h.kind, had ? { kind: h.kind, many: [had.many[0] + h.many[0], had.many[1] + h.many[1]] } : h);
   }
   return [...all.values()];
 }
@@ -107,11 +109,28 @@ function era(p: People, region: string, setting: Setting, year: number): readonl
  * made once and kept by its `id`.
  */
 export function peopled(p: People, found: Found, s: Spot): Found {
-  const { setting, zone } = found;
+  const { setting, zone, realm } = found;
   if (!('zone' in setting.where) || !zone) return found;
   const region = p.ways.regions[regionAt(p.ways, s.lon, s.lat)];
   if (!region) return found;
-  const [from, to] = era(p, region.name, setting, s.year);
+  const span = era(p, region.name, setting, s.year);
+  return { ...found, setting: laid(p, setting, { zone, realm, region: region.name, span, year: s.year }) };
+}
+
+/** A kind of country in one region, for a stretch of time. `year` is the one whose crops, houses and people it has. */
+export interface Stretch {
+  readonly zone: Zone;
+  readonly realm?: Realm | undefined;
+  readonly region: string;
+  readonly span: readonly [from: number, to: number];
+  readonly year: number;
+}
+/** The same for a whole stretch of time at once. */
+export function laid(p: People, setting: Setting, on: Stretch): Setting {
+  const { zone, realm, year } = on;
+  const [from, to] = on.span;
+  const nth = p.ways.regions.findIndex((r) => r.name === on.region);
+  const region = p.ways.regions[nth]!;
   const best = (from + to) / 2;
   const own: Patch[] = [];
   const adds: { to: ReadonlySet<string>; holds: readonly Holds[] }[] = [];
@@ -119,12 +138,12 @@ export function peopled(p: People, found: Found, s: Spot): Found {
   const sources = new Set([...setting.sources, 'stephens-2019', 'hyde-2017']);
   let worked = 0;
   const here = (h: Holds): boolean =>
-    s.year >= (h.from ?? Number.NEGATIVE_INFINITY) &&
-    s.year < (h.to ?? Number.POSITIVE_INFINITY) &&
+    year >= (h.from ?? Number.NEGATIVE_INFINITY) &&
+    year < (h.to ?? Number.POSITIVE_INFINITY) &&
     (!h.only || h.only.includes(region.name)) &&
     !h.not?.includes(region.name) &&
-    (!h.in || !found.realm || h.in.includes(found.realm));
-  const total = p.totals.regions[p.ways.regions.indexOf(region)]!;
+    (!h.in || !realm || h.in.includes(realm));
+  const total = p.totals.regions[nth]!;
   const now = (of: readonly number[]): number => along(p.totals.at, of, best);
   const digits = (way: Way, of: readonly number[]): number => yearly(p.ways.at, region[way], best, of);
   const [fields, grazing, town] = [
@@ -137,7 +156,7 @@ export function peopled(p: People, found: Found, s: Spot): Found {
   const living = new Map(
     WAYS.flatMap((way) => {
       const l = p.livings.find(
-        (x) => x.way === way && x.regions.includes(region.name) && x.from <= s.year && s.year < x.to,
+        (x) => x.way === way && x.regions.includes(region.name) && x.from <= year && year < x.to,
       );
       return l && digits(way, [0, 1, 1, 1]) > 0 ? [[way, l] as const] : [];
     }),
@@ -200,7 +219,7 @@ export function peopled(p: People, found: Found, s: Spot): Found {
         return { ...h, many: [h.many[0] * by, h.many[1] * by] };
       });
     for (const q of mine) {
-      if (!q.share) continue;
+      if (q.share < SMALLEST) continue;
       own.push({ ...q, holds: thin(q.holds, 1) });
       worked += q.share;
     }
@@ -208,7 +227,15 @@ export function peopled(p: People, found: Found, s: Spot): Found {
     said.push(l.say);
     for (const x of l.sources) sources.add(x);
   }
-  if (!own.length) return found;
+  if (!own.length)
+    return {
+      ...setting,
+      id: `${setting.id}/${region.name}/${from}`,
+      from,
+      to,
+      comes: to - from,
+      patches: setting.patches.map((q) => ({ ...q, holds: once(q.holds) })),
+    };
   // the land that is worked comes out of the wild land that could be worked
   const could = setting.patches.reduce((a, q) => a + (WILD_TAKEN.has(q.cover) ? q.share : 0), 0);
   const taken = could ? Math.min(0.95, worked / could) : 0;
@@ -233,20 +260,17 @@ export function peopled(p: People, found: Found, s: Spot): Found {
   const rank = (q: Patch): number => (q.cover === 'river' || q.cover === 'sea' ? -1 : q.share);
   patches.sort((a, b) => rank(a) - rank(b));
   return {
-    ...found,
-    setting: {
-      ...setting,
-      id: `${setting.id}/${region.name}/${from}`,
-      name: region.name,
-      sure: 'guess',
-      sources: [...sources],
-      note: `How people plausibly lived, from what archaeologists said of the region. ${said.join(' ')}`,
-      from,
-      to,
-      best,
-      comes: to - from,
-      patches: patches.map((q, i) => ({ ...q, holds: once(q.holds), rank: i + 1 })),
-    },
+    ...setting,
+    id: `${setting.id}/${region.name}/${from}`,
+    name: region.name,
+    sure: 'guess',
+    sources: [...sources],
+    note: `How people plausibly lived, from what archaeologists said of the region. ${said.join(' ')}`,
+    from,
+    to,
+    best,
+    comes: to - from,
+    patches: patches.map((q, i) => ({ ...q, holds: once(q.holds), rank: i + 1 })),
   };
 }
 
@@ -264,4 +288,50 @@ export function peopledAround(t: Tables, p: People, s: Spot): Found[] {
   if (!now) return [];
   const [before, after] = [at(now.setting.from - 0.5), at(now.setting.to)];
   return [before, now, after].filter((f): f is Found => !!f);
+}
+
+/**
+ * Where the last 11,700 years are cut when the whole Earth is made at once. Each stretch has the crops and houses of its middle,
+ * and the years in which there were any still count, so that no horse is in America before 1493.
+ */
+const STRETCHES = [
+  -9700, -8000, -6500, -5000, -3500, -2000, -1000, 0, 500, 1000, 1493, 1700, 1800, 1850, 1900, 1950, 1985,
+  2026,
+];
+/** Fewer than this many on a square kilometre make no difference. */
+const LEAST = 0.01;
+/** Two stretches in which the land and the people were much the same are one. */
+const alike = (a: Setting, b: Setting): boolean => {
+  if (a.patches.length !== b.patches.length) return false;
+  return a.patches.every((q) => {
+    const other = b.patches.find((o) => o.cover === q.cover);
+    return (
+      !!other &&
+      (Math.abs(q.share - other.share) < 0.01 || Math.abs(Math.log(q.share / other.share)) < 0.4) &&
+      q.holds.length === other.holds.length &&
+      q.holds.every((h, i) => {
+        const o = other.holds[i]!;
+        return (
+          h.kind === o.kind && Math.abs(Math.log((middle(h.many) + LEAST) / (middle(o.many) + LEAST))) < 1.2
+        );
+      })
+    );
+  });
+};
+/** A kind of country in one region, once for each stretch of time. */
+export function laidThrough(
+  p: People,
+  setting: Setting,
+  on: Pick<Stretch, 'zone' | 'realm' | 'region'>,
+): Setting[] {
+  const out: Setting[] = [];
+  STRETCHES.slice(1).forEach((end, i) => {
+    const [from, to] = [Math.max(setting.from, STRETCHES[i]!), Math.min(setting.to, end)];
+    if (from >= to) return;
+    const next = laid(p, setting, { ...on, span: [from, to], year: (from + to) / 2 });
+    const last = out.at(-1);
+    if (last && alike(last, next)) out[out.length - 1] = { ...last, to, comes: to - last.from };
+    else out.push(next);
+  });
+  return out;
 }

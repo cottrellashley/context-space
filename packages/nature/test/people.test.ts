@@ -1,3 +1,4 @@
+import { Land, type Nature } from '@hkp/grow';
 import { describe, expect, it } from 'vitest';
 import kinds from '../src/data/kinds.json' with { type: 'json' };
 import livings from '../src/data/livings.json' with { type: 'json' };
@@ -12,6 +13,7 @@ import {
   rulesFor,
   settingAt,
   type Tables,
+  wholeEarth,
   zoneAt,
 } from '../src/index.ts';
 
@@ -96,5 +98,28 @@ describe('how people lived, laid over the land', () => {
     expect(all[0]!.setting.to).toBe(all[1]!.setting.from);
     expect(all[1]!.setting.to).toBe(all[2]!.setting.from);
     expect(rulesFor(t, all).settings).toHaveLength(3);
+  });
+  it('makes the settings of one number of the map when asked, with no gap in time', () => {
+    const whole = wholeEarth(t, undefined, p);
+    expect(whole.peopled!.length).toBeGreaterThan(400);
+    for (const code of whole.peopled!.filter((_, i) => i % 25 === 0)) {
+      const list = whole.lived!(code).sort((a, b) => a.from - b.from);
+      expect(list[0]!.from).toBe(-9700);
+      expect(list.at(-1)!.to).toBe(Number.POSITIVE_INFINITY);
+      list.slice(1).forEach((s, i) => void expect(s.from, s.id).toBe(list[i]!.to));
+      for (const h of list.flatMap((s) => s.patches.flatMap((q) => q.holds)))
+        expect(whole.kinds[h.kind], h.kind).toBeDefined();
+    }
+  });
+  it('can be grown with its people', () => {
+    const { lived, peopled: codes, settings: rest, ...whole } = wholeEarth(t, undefined, p);
+    const near = codes!.filter((c) => lived!(c)[0]!.id.includes('/France/'));
+    const land = new Land({ ...whole, settings: [...rest, ...near.flatMap(lived!)] } as Nature);
+    const seen = new Set<string>();
+    for (let i = 0; i < 30; i++)
+      for (let j = 0; j < 30; j++)
+        seen.add(land.rules([2.3 + i / 80, 47.8 + j / 80], 1300)?.patch?.cover ?? 'nothing');
+    expect([...seen]).toEqual(expect.arrayContaining(['field', 'pasture', 'forest']));
+    expect(seen.has('nothing')).toBe(false);
   });
 });

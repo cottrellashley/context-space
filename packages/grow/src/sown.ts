@@ -35,6 +35,9 @@ export interface Sown {
   readonly moves: boolean;
   readonly built: boolean;
   readonly plan: Streets | undefined;
+  /** The years in which there were any at all. */
+  readonly since: number;
+  readonly until: number;
 }
 
 const middle = (r: readonly [number, number]): number => (r[0] + r[1]) / 2;
@@ -84,6 +87,8 @@ function rowsOf(nature: Nature, setting: Setting, kinds: readonly string[], radi
           return { kind: r.number, upTo: sum };
         }),
         first: levelOf(Math.max(...of.map((r) => acrossOf(r.is))) / PAGE, radius),
+        since: Math.min(...of.map((r) => r.from ?? Number.NEGATIVE_INFINITY)),
+        until: Math.max(...of.map((r) => r.to ?? Number.POSITIVE_INFINITY)),
         moves: of.some((r) => !!r.is.moves),
         built: of.some((r) => !!r.is.built),
       };

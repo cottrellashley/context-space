@@ -1,10 +1,11 @@
 import { Land, type Nature } from '@hkp/grow';
 import { describe, expect, it } from 'vitest';
+import today from '../../assets/src/earth/data/today.json' with { type: 'json' };
 import kinds from '../src/data/kinds.json' with { type: 'json' };
 import settings from '../src/data/settings.json' with { type: 'json' };
 import steps from '../src/data/steps.json' with { type: 'json' };
 import zones from '../src/data/zones.json' with { type: 'json' };
-import { rulesFor, settingAt, type Tables, zoneAt } from '../src/index.ts';
+import { rulesFor, settingAt, type Tables, wholeEarth, zoneAt } from '../src/index.ts';
 import type { Step } from '../src/types.ts';
 
 const t = { settings, kinds, zones } as unknown as Tables;
@@ -82,5 +83,44 @@ describe('what things are made of', () => {
       }
       expect(here.id).toBe('planck-length');
     }
+  });
+});
+
+describe('the whole Earth at once', () => {
+  const whole = wholeEarth(t, today);
+  const land = new Land(whole);
+  it('has a setting for every spot of the Earth at every date', () => {
+    const years = [-4.4e9, -3e9, -7e8, -3e8, -1e8, -66_049_000, -1e7, -1e5, -15_000, -9000, 1000, 1752, 2026];
+    for (const [n, year] of years.entries())
+      for (let i = 0; i < 60; i++) {
+        const k = n * 60 + i;
+        const spot = [
+          ((k * 0.618034) % 1) * 360 - 180,
+          Math.asin(((k * 0.7548777) % 1) * 2 - 1) * 57.29,
+        ] as const;
+        expect(land.rules(spot, year), `${spot} ${year}`).toBeDefined();
+      }
+  });
+  it.each([
+    ['the Serengeti', 35, -2.5, 'savanna'],
+    ['the Sahara', 10, 24, 'desert'],
+    ['the Amazon', -62, -4, 'rainforest'],
+    ['Siberia', 100, 65, 'taiga'],
+    ['Greenland', -40, 72, 'ice'],
+    ['the Atlantic', -40, 30, 'sea'],
+    ['the island of Hawaii', -155.5, 19.6, 'zone'],
+    ['a small island that the map of countries does not have', -25.3, 37.77, 'zone'],
+  ])('knows %s', (_, lon, lat, id) => {
+    expect(land.rules([lon, lat], 1500)?.setting.id).toContain(id);
+  });
+  it('has the lakes of the globe', () => {
+    const { shore } = land.look({
+      ...{ at: [33, -1], eye: [0, 0, 20_000], fine: 1 / 900, reach: 9000, year: 1500, whole: true },
+    })[0]!.ground;
+    expect(Math.max(...shore)).toBeLessThan(0);
+  });
+  it('has the town of 1752 in the midst of its farms, and the wood of an older age before that', () => {
+    expect(land.rules([-75.15, 39.95], 1752)?.setting.id).toBe('philadelphia-town');
+    expect(land.rules([-75.15, 39.95], -66_051_000)?.setting.id).toBe('appalachia-coast-late-cretaceous');
   });
 });

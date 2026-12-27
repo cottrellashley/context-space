@@ -15,8 +15,8 @@ import {
   wideOf,
 } from './cells.ts';
 import { between, mix, share } from './chance.ts';
-import { WATER } from './ground.ts';
-import type { Streets } from './rules.ts';
+import { asideOf, RIVERS } from './ground.ts';
+import { LOOKS, type Streets } from './rules.ts';
 import type { Place, Seeds } from './seeds.ts';
 import { has, type Lived, livedIn, pick, ROOM, type Sown } from './sown.ts';
 import { Plan } from './streets.ts';
@@ -30,6 +30,8 @@ const SMOOTH = 600;
 const TOWN = 10;
 /** Nothing that was built without a plan reaches further than this, in metres. */
 const REACH = 40;
+/** What is further than this is just far, in metres. */
+const FAR = 1e6;
 const COLUMNS = ['kind', 'x', 'y', 'z', 'high', 'wide', 'turn', 'rank', 'from', 'to', 'seed'] as const;
 
 /** A tile while it is being grown. */
@@ -38,8 +40,14 @@ export class Growing {
     n: NET,
     at: new Float32Array(NET * NET * 3),
     cover: new Uint8Array(NET * NET * 4),
+    bare: new Uint8Array(NET * NET * 4),
     soft: new Uint8Array(NET * NET),
     bank: new Float32Array(NET * NET),
+    aside: new Float32Array(NET * NET * 4).fill(FAR),
+    half: new Float32Array(NET * NET * 4),
+    shore: new Float32Array(NET * NET).fill(FAR),
+    /** Which of the settings each point of the net is in. */
+    whose: new Int8Array(NET * NET),
     patch: new Int8Array(NET * NET),
   };
   readonly #seeds: Seeds;
@@ -52,8 +60,6 @@ export class Growing {
   readonly #all: readonly Place[];
   readonly #span: readonly [number, number];
   readonly #kept: readonly { readonly p: Vec; readonly wide: number }[];
-  /** Which of the settings each point of the net is in. */
-  readonly #whose = new Int8Array(NET * NET);
   readonly #rows: number[][] = COLUMNS.map(() => []);
   readonly #plans = new Map<string, Plan>();
 
@@ -69,6 +75,7 @@ export class Growing {
   ) {
     [this.#seeds, this.#cell, this.#frame] = [seeds, cell, frameAt(middle)];
     [this.#all, this.#radius, this.#span] = [all, radius, [from, to]];
+    this.#met = new Uint8Array(all.length);
     this.#kept = kept.map((k) => ({ p: fromLonLat(k.at), wide: k.wide }));
     this.#parts = 2 ** cell.level;
     this.#wide = wideOf(cell.level, radius);
@@ -85,28 +92,42 @@ export class Growing {
    * eighth point is looked at, and what lies between is taken from those.
    */
   #net(year: number): void {
-    const { at, patch, cover, soft, bank } = this.ground;
+    const { at, patch, cover, bare, soft, bank, aside, half, shore } = this.ground;
     const cell = this.#wide / (NET - 1);
     const all = this.#all;
     const parts = new Float64Array(all.length);
+    const looks = new Uint8Array(LOOKS.length);
     const look = (a: number, b: number): void => {
       const k = b * NET + a;
       const p = this.#point(a / (NET - 1), b / (NET - 1));
       const n = this.#seeds.at(all, p, year);
+      const inland = this.#seeds.inland(p);
+      const lake = this.#seeds.inLake;
       const place = all[n];
       const [x, y] = inFrame(this.#frame, p, this.#radius);
-      this.#whose[k] = n;
-      patch[k] = place ? place.ground.read(p, cell, cover, k * 4) : -1;
-      bank[k] = place?.ground.bank(p) ?? Number.POSITIVE_INFINITY;
+      this.ground.whose[k] = n;
+      shore[k] = Math.min(FAR, inland);
+      patch[k] = place ? place.ground.read(p, cell, looks, inland, lake) : -1;
+      bank[k] = place?.ground.bank(p, inland, cell) ?? Number.POSITIVE_INFINITY;
+      // a river goes on a little way into the sea, or it would end before it gets there
+      const mouth = place?.sea && inland > -3 * cell;
+      for (let i = 0; place && i < 4; i++) {
+        const far = mouth && i < 3 ? asideOf(i, p, this.#radius) : place.ground.aside[i]!;
+        aside[k * 4 + i] = Math.min(FAR, Math.max(-FAR, far));
+        half[k * 4 + i] = mouth && i < 3 ? RIVERS[i]!.wide / 2 : place.ground.half(i);
+      }
       this.#seeds.parts(all, p, year, parts);
       let [high, blurred] = [0, 0];
       for (let i = 0; i < parts.length; i++) {
         if (!parts[i]) continue;
-        high += parts[i]! * all[i]!.ground.height(p);
+        this.#met[i] = 1;
+        high += parts[i]! * all[i]!.ground.height(p, inland, cell);
         blurred += parts[i]! * all[i]!.ground.blurred(cell);
       }
       // from far off the border between two settings is not ragged but soft
-      if (blurred > 0.5 && place && parts[n]! < 0.999) this.#mix(p, cell, parts, k * 4);
+      if (blurred > 0.5 && place && parts[n]! < 0.999) this.#mix(p, cell, parts, looks, inland, lake);
+      cover.set(looks.subarray(0, 4), k * 4);
+      bare.set(looks.subarray(4), k * 4);
       soft[k] = 255 * blurred;
       at[k * 3] = x;
       at[k * 3 + 1] = y;
@@ -119,7 +140,8 @@ export class Growing {
     for (let b = 0; b < NET; b += step) {
       for (let a = 0; a < NET; a += step) {
         const k = b * NET + a;
-        if (patch[k] !== patch[0] || this.#whose[k] !== this.#whose[0]) same = false;
+        if (patch[k] !== patch[0] || this.ground.whose[k] !== this.ground.whose[0]) same = false;
+        if (Math.abs(shore[k]!) < cell * step) same = false;
       }
     }
     for (let b = 0; b < NET; b++) {
@@ -131,19 +153,24 @@ export class Growing {
     }
   }
   /** Gives a point of the net something of each of the settings that meet there. */
-  #mix(p: Vec, cell: number, parts: Float64Array, k: number): void {
-    const sum = [0, 0, 0, 0];
-    const one = new Uint8Array(4);
+  #mix(p: Vec, cell: number, parts: Float64Array, looks: Uint8Array, inland: number, lake: boolean): void {
+    const sum = new Float64Array(looks.length);
     parts.forEach((part, n) => {
       if (!part) return;
-      this.#all[n]!.ground.read(p, cell, one, 0);
-      for (let c = 0; c < 4; c++) sum[c]! += part * one[c]!;
+      this.#all[n]!.ground.read(p, cell, looks, inland, lake);
+      for (let c = 0; c < looks.length; c++) sum[c]! += part * looks[c]!;
     });
-    this.ground.cover.set(sum, k);
+    looks.set(sum);
+  }
+  /** Which of the settings round it the tile really meets. */
+  readonly #met: Uint8Array;
+  /** Whether any of the ground of a setting is on the tile, as far as it goes by the maps. */
+  meets(n: number): boolean {
+    return !this.#all[n]!.on || this.#met[n] === 1;
   }
   /** Takes a point of the net from the four round it that were looked at. */
   #fill(a: number, b: number, step: number): void {
-    const { at, cover, soft, patch, bank } = this.ground;
+    const { at, cover, bare, soft, patch, bank, aside, half, shore } = this.ground;
     const k = b * NET + a;
     const x = Math.min(NET - 1 - step, a - (a % step));
     const y = Math.min(NET - 1 - step, b - (b % step));
@@ -154,27 +181,53 @@ export class Growing {
       (from[p * many + c]! * (1 - u) + from[q * many + c]! * u) * (1 - v) +
       (from[r * many + c]! * (1 - u) + from[s * many + c]! * u) * v;
     for (let c = 0; c < 3; c++) at[k * 3 + c] = between4(at, 3, c);
-    for (let c = 0; c < 4; c++) cover[k * 4 + c] = between4(cover, 4, c);
+    for (let c = 0; c < 4; c++) {
+      cover[k * 4 + c] = between4(cover, 4, c);
+      bare[k * 4 + c] = between4(bare, 4, c);
+      aside[k * 4 + c] = between4(aside, 4, c);
+      half[k * 4 + c] = between4(half, 4, c);
+    }
     bank[k] = bank[p] === Number.POSITIVE_INFINITY ? bank[p] : between4(bank, 1, 0);
+    shore[k] = between4(shore, 1, 0);
     soft[k] = soft[p]!;
     patch[k] = patch[p]!;
-    this.#whose[k] = this.#whose[p]!;
+    this.ground.whose[k] = this.ground.whose[p]!;
   }
 
   /** Which patch of one setting a spot is in. If all the points of the net round it say the same, so does it. */
   #patch(n: number, p: Vec, s: number, t: number): number {
     const { ground, setting } = this.#all[n]!;
-    const x = Math.min(NET - 2, Math.max(0, Math.floor((s * this.#parts - this.#cell.i) * (NET - 1))));
-    const y = Math.min(NET - 2, Math.max(0, Math.floor((t * this.#parts - this.#cell.j) * (NET - 1))));
+    const a = (s * this.#parts - this.#cell.i) * (NET - 1);
+    const b = (t * this.#parts - this.#cell.j) * (NET - 1);
+    const x = Math.min(NET - 2, Math.max(0, Math.floor(a)));
+    const y = Math.min(NET - 2, Math.max(0, Math.floor(b)));
     const k = y * NET + x;
-    const { patch } = this.ground;
-    const whose = this.#whose;
+    const { patch, shore } = this.ground;
+    const whose = this.ground.whose;
     if (whose[k] === n && whose[k + 1] === n && whose[k + NET] === n && whose[k + NET + 1] === n) {
       const is = patch[k]!;
+      const cell = this.#wide / (NET - 1);
       const same = patch[k + 1] === is && patch[k + NET] === is && patch[k + NET + 1] === is;
-      if (same && (is === WATER || (this.#wide * 3) / (NET - 1) < setting.patches[is]!.wide)) return is;
+      const plain = is >= 0 && cell * 3 < setting.patches[is]!.wide;
+      if (same && plain && (!ground.wet[0] || this.#dry(k, a - x, b - y))) {
+        // near a shore it has to be asked exactly
+        const least = Math.min(shore[k]!, shore[k + 1]!, shore[k + NET]!, shore[k + NET + 1]!);
+        const most = Math.max(shore[k]!, shore[k + 1]!, shore[k + NET]!, shore[k + NET + 1]!);
+        if (least > cell * 2.5 + 200 || most < -cell * 2.5) return is;
+      }
     }
-    return ground.patch(p);
+    return ground.patch(p, this.#seeds.inland(p), this.#seeds.inLake);
+  }
+  /** Whether no river that nobody wrote down runs between the points of the net there. */
+  #dry(k: number, u: number, v: number): boolean {
+    const { aside, half } = this.ground;
+    for (let i = 0; i < 4; i++) {
+      const [p, q] = [k * 4 + i, (k + NET) * 4 + i];
+      const above = aside[p]! + (aside[p + 4]! - aside[p]!) * u;
+      const off = above + (aside[q]! + (aside[q + 4]! - aside[q]!) * u - above) * v;
+      if (Math.abs(off) < half[p]! + 2) return false;
+    }
+    return true;
   }
   /** How high the ground is as it is drawn, so that everything stands on it. */
   #high(s: number, t: number): number {
@@ -190,7 +243,7 @@ export class Growing {
   /** Sows one kind over the squares of the ground. */
   over(n: number, sown: Sown): void {
     const { side, level, i, j } = this.#cell;
-    const { level: own, salt } = sown;
+    const { level: own, salt, since, until } = sown;
     const top = Math.min(own, level + ROOM);
     // where one square holds the whole tile, it is only looked at once
     const many = 2 ** Math.max(0, top - level);
@@ -205,10 +258,12 @@ export class Growing {
         let rank = -1;
         for (const lived of livedIn(base, sown.life, ...this.#span)) {
           const { seed } = lived;
+          if (lived.from < since || lived.to > until) continue;
           const s = (u + 0.06 + 0.88 * share(seed, 5)) / 2 ** own;
           const t = (v + 0.06 + 0.88 * share(seed, 6)) / 2 ** own;
           if (down > 1 && !this.#holds(s, t)) continue;
           const p = pointOf(side, s, t);
+          if (this.#all.length > 1 && !this.#seeds.has(this.#all[n]!, p)) continue;
           if (this.#patch(n, p, s, t) !== sown.patch) continue;
           const stood = this.#seeds.stay(this.#all, n, sown, base, partAt(sown, u, v), p, lived, this.#span);
           if (!stood) continue;
@@ -259,8 +314,8 @@ export class Growing {
 
   /** The plan of the streets round one spot. A setting has one, and where there is none each town has its own. */
   #plan(n: number, streets: Streets, p: Vec): Plan {
-    const { setting, ground } = this.#all[n]!;
-    const own = streets.at ? fromLonLat(streets.at) : setting.where && ground.middle!;
+    const { ground } = this.#all[n]!;
+    const own = streets.at ? fromLonLat(streets.at) : ground.middle;
     const town = own ? undefined : cellAt(p, TOWN);
     const name = `${n} ${town ? nameOf(town) : ''}`;
     let plan = this.#plans.get(name);
@@ -274,10 +329,10 @@ export class Growing {
   /** The streets as they cross the middle of the tile, if any of it is in a town. */
   streets(): Tile['streets'] {
     const k = this.ground.patch.findIndex((patch, i) => {
-      return !!this.#all[this.#whose[i]!]?.setting.patches[patch]?.plan;
+      return !!this.#all[this.ground.whose[i]!]?.setting.patches[patch]?.plan;
     });
     if (k < 0) return undefined;
-    const n = this.#whose[k]!;
+    const n = this.ground.whose[k]!;
     const streets = this.#all[n]!.setting.patches[this.ground.patch[k]!]!.plan!;
     const plan = this.#plan(n, streets, this.#frame.at);
     const [x, y] = plan.on(this.#frame.at);
@@ -427,9 +482,18 @@ export class Growing {
   }
 }
 
+/** How large the squares are, one for each square of this level, which is the same on all sides of the cube. */
+const [PARTS, AREAS] = [6, new Float64Array(4 ** 6)];
+for (let k = 0; k < AREAS.length; k++) {
+  const many = 2 ** PARTS;
+  AREAS[k] = areaAt(((k % many) + 0.5) / many, (Math.floor(k / many) + 0.5) / many);
+}
 /** How many of the squares have one, for one square. They are not all as large. */
-const partAt = ({ part, level }: Sown, u: number, v: number): number =>
-  part * areaAt((u + 0.5) / 2 ** level, (v + 0.5) / 2 ** level);
+function partAt({ part, level }: Sown, u: number, v: number): number {
+  if (level < PARTS) return part * areaAt((u + 0.5) / 2 ** level, (v + 0.5) / 2 ** level);
+  const down = level - PARTS;
+  return part * AREAS[(v >> down) * 2 ** PARTS + (u >> down)]!;
+}
 /** Which of the kinds of a row something is. */
 function kindOf({ of }: Sown, seed: number): number {
   const x = share(seed, 7);

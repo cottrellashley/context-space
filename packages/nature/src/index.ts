@@ -10,3 +10,4 @@ export {
 } from './find.ts';
 export { type People, peopled, peopledAround, regionAt, type Totals, type Ways } from './people.ts';
 export type * from './types.ts';
+export { type Coasts, wholeEarth } from './whole.ts';
