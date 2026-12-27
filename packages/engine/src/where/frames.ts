@@ -1,4 +1,5 @@
 import {
+  DAY,
   DAYS,
   daysOf,
   type Frame,
@@ -116,6 +117,12 @@ const placeOf = ({ move }: Frame): ((when: Moment) => Vec3) => {
 
 const RAD = Math.PI / 180;
 
+/**
+ * Days since noon on 1 January 2000, less the whole rounds of so many days. The rounds are taken off before the seconds
+ * are added, so an angle is as exact four billion years ago as it is today.
+ */
+const left = (when: Moment, round: number): number => ((when.day % round) + when.second / DAY - 0.5) % round;
+
 /** Where something is on its way round, as Kepler has it. */
 const onOrbit = (o: Orbit): ((when: Moment) => Vec3) => {
   const half = metres(o.half);
@@ -124,8 +131,7 @@ const onOrbit = (o: Orbit): ((when: Moment) => Vec3) => {
   return (when) => {
     const days = daysOf(when);
     const hundreds = days / 36_525;
-    // the whole rounds are left out, so that the angle is as exact long ago as it is today
-    const mean = 2 * Math.PI * (o.start / 360 + (days % o.days) / o.days);
+    const mean = 2 * Math.PI * (o.start / 360 + left(when, o.days) / o.days);
     const m = Math.atan2(Math.sin(mean), Math.cos(mean));
     let a = m + e * Math.sin(m);
     for (let i = 0; i < 12; i++) {
@@ -162,14 +168,14 @@ const turnOf = ({ id, turn }: Frame): ((when: Moment) => Axes) => {
   const rising = unit(Math.hypot(north[0], north[1]) < 1e-12 ? [1, 0, 0] : cross([0, 0, 1], north));
   const plane: Axes = [rising, cross(north, rising), north];
   const sway = (turn.sway ?? 0) * DAYS;
-  const swayed = (when: Moment) => (sway ? within(spun((daysOf(when) % sway) / sway), plane) : plane);
+  const swayed = (when: Moment) => (sway ? within(spun(left(when, sway) / sway), plane) : plane);
   return (when) => within(swayed(when), spun(turn.start / 360 + rounds(when)));
 };
 
 /** How many times something has turned since noon on 1 January 2000. Less than 0 before that. */
 const roundsOf = (id: string, days: Parameters<typeof reader>[0]): ((when: Moment) => number) => {
   if (typeof days === 'number') {
-    return (when) => (daysOf(when) % days) / days;
+    return (when) => left(when, days) / days;
   }
   // where the length of its day changes, the turns are added up from key to key
   const once: Reader = reader(days);
