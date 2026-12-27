@@ -1,9 +1,10 @@
 import type { Ages } from '@hkp/nature';
 import { describe, expect, it } from 'vitest';
 import type { Chip } from '../src/gl.ts';
-import { type Piece, seams } from '../src/seams.ts';
+import { type Carry, loose, type Piece, seams } from '../src/seams.ts';
 import { landOf, Seas, shoreOf } from '../src/seas.ts';
-import { area, Cutter, closed, widened } from '../src/shapes.ts';
+import { area, Cutter, closed, onBall, widened } from '../src/shapes.ts';
+import { swung, turnAt } from '../src/turns.ts';
 import type { Ask } from '../src/worker.ts';
 
 const box = (w: number, s: number, e: number, n: number): number[] => [w, s, e, s, e, n, w, n];
@@ -99,9 +100,9 @@ describe('pieces of crust', () => {
     const [own, wider] = widened(ring, 0.35);
     return { plate, from, to: 0, own, wider };
   };
-  const laid = (pieces: Piece[], coasts: Parameters<typeof seams>[1] = []) => {
+  const laid = (pieces: Piece[], coasts: Parameters<typeof seams>[1] = [], carry?: Carry) => {
     const [into, edges] = [new Cutter(), [] as number[]];
-    seams(pieces, coasts, into, edges);
+    seams(pieces, coasts, into, edges, carry);
     const { points, order } = into.mesh();
     const tags = [...new Set(Array.from({ length: points.length / 6 }, (_, i) => points[i * 6 + 3]!))];
     const lines = Array.from({ length: edges.length / 9 }, (_, i) => edges.slice(i * 9, i * 9 + 9));
@@ -112,8 +113,9 @@ describe('pieces of crust', () => {
       piece(3, 9e7, box(0, 0, 10, 10)),
       piece(5, 4e7, box(10, 0, 20, 10)),
     ]);
-    // each tells its own plate, and the other one in thousands after that
-    expect(tags).toEqual([5.25, 5.75, 3.25, 3.75].map((v) => v + 1024 * (v < 5 ? 6 : 4)));
+    // each tells its own plate, and the other one in thousands after that, and an eighth more where the band ends
+    const sides = [5.25, 5.375, 5.75, 5.875, 3.25, 3.375, 3.75, 3.875];
+    expect(tags).toEqual(sides.map((v) => v + 1024 * (v < 5 ? 6 : 4)));
     for (let i = 0; i < points.length; i += 6) {
       // on the side they share, and only for as long as both are there
       expect(Math.atan2(-points[i + 2]!, points[i]!) * 57.29578).toBeCloseTo(10, 3);
@@ -123,6 +125,61 @@ describe('pieces of crust', () => {
     const seam = lines.filter((l) => l[6]! > 1024);
     expect(new Set(seam.map((l) => l[6]))).toEqual(new Set([3 + 6 * 1024, 5 + 4 * 1024]));
     expect(lines.length).toBeGreaterThan(seam.length * 3);
+  });
+  it('end their ground where the next neighbour is somewhere else, and only then', () => {
+    const three = [
+      piece(3, 9e7, box(0, 0, 10, 10)),
+      piece(5, 9e7, box(10, 0, 20, 5)),
+      piece(6, 9e7, box(10, 5, 20, 10)),
+    ];
+    // until 40 million years ago the last of them was far from the others
+    const away: Carry = (p, plate, ago) => (plate === 6 && ago > 4e7 ? [p[1], p[2], p[0]] : p);
+    const ends = (carry?: Carry) => {
+      const { points } = laid(three, [], carry);
+      return Array.from({ length: points.length / 6 }, (_, i) => points.subarray(i * 6, i * 6 + 6))
+        .filter((p) => p[3]! % 1024 < 4 && (p[3]! * 4) % 1 > 0.25)
+        .filter((p) => Math.abs(Math.asin(p[1]!) * 57.29578 - 5) < 0.8)
+        .map((p) => [p[4], p[5]]);
+    };
+    expect(ends()).toEqual([]);
+    expect(ends(away).length).toBeGreaterThan(0);
+    for (const dates of ends(away)) expect(dates).toEqual([90, 40]);
+  });
+  it('take the land that lies on them along, for as long as they are there', () => {
+    const land = new Cutter();
+    land.add([box(2, 2, 4, 4)], [3, 90, 0]);
+    land.add([box(12, 2, 14, 4)], [5, 90, 0]);
+    land.add([box(30, 2, 32, 4)], [7, 90, 0]);
+    const { points, order } = loose(land.mesh(), [
+      piece(3, 9e7, box(0, 0, 10, 10)),
+      piece(5, 4e7, box(10, 0, 20, 10)),
+    ]);
+    const left = [...order].map((i) => [...points.subarray(i * 6 + 3, i * 6 + 6)].join());
+    expect(new Set(left)).toEqual(new Set(['5,90,40', '7,90,0']));
+  });
+  it('bend their outline where a neighbour could be gone, and always in the same way', () => {
+    const [own, wider] = widened(box(0, 0, 10, 10), 0.35, 0.5);
+    expect(own.length).toBeGreaterThan(150);
+    expect(wider).toEqual(widened(box(0, 0, 10, 10), 0.35, 0.5)[1]);
+    const out = wider.filter((_, i) => i % 2 && own[i] === 0).map((v) => -v);
+    expect(Math.min(...out)).toBeGreaterThan(0.1);
+    expect(Math.max(...out) - Math.min(...out)).toBeGreaterThan(0.1);
+  });
+  it('turn with their plate, there and back', () => {
+    const plate = {
+      at: [0, 1e7, 2e7],
+      turn: [
+        [0, 0, 0, 1],
+        [0, 0, Math.SQRT1_2, Math.SQRT1_2],
+        [0, 0, 1, 0],
+      ],
+    };
+    // a quarter round the pole takes what lies at 0 east to 90 east
+    const there = swung(onBall(0, 0), turnAt(plate, 1e7));
+    expect(there.every((v, i) => Math.abs(v - onBall(90, 0)[i]!) < 1e-9)).toBe(true);
+    expect(Math.abs(swung(there, turnAt(plate, 1e7), true)[0] - 1)).toBeLessThan(1e-9);
+    expect(turnAt(plate, 9e9)).toEqual(turnAt(plate, 2e7));
+    expect(Math.hypot(...turnAt(plate, 1.3e7))).toBeCloseTo(1, 12);
   });
   it('have none if one plate carries both, or if they were never there together', () => {
     const one = laid([piece(3, 9e7, box(0, 0, 10, 10)), piece(3, 4e7, box(10, 0, 20, 10))]);

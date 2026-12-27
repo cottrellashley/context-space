@@ -1,6 +1,6 @@
 import { type Ages, greyOf, heightsOf, riversOf } from '@hkp/nature';
 import { type Relief, reliefOf, streamsOf } from './relief.ts';
-import { type Coast, type Piece, seams } from './seams.ts';
+import { type Coast, loose, type Piece, seams } from './seams.ts';
 import { FINE, landOf, type Shore, shoreOf } from './seas.ts';
 import {
   area,
@@ -17,6 +17,7 @@ import {
   strokes,
   widened,
 } from './shapes.ts';
+import { type Plate, swung, type Turn, turnAt } from './turns.ts';
 /** A piece of land, from when until when it was above the sea, in years before 2026. */
 export interface Crust {
   readonly plate: number;
@@ -35,6 +36,8 @@ interface Shape {
 }
 /** Their edges are followed to about 30 kilometres, so the pieces of crust go on so many degrees under those next to them. */
 const UNDER = 0.35;
+/** The sides of a piece are cut into steps no longer than this, in degrees, and its shore bends at each of them. */
+const BENDS = 0.9;
 interface Span {
   readonly polity: string;
   readonly from: number;
@@ -85,6 +88,7 @@ export interface Answer {
   readonly lines?: Lines;
   /** For plates, all that each of them carries, with what lay under a shallow sea, and the edges of that. */
   readonly whole?: Mesh;
+  readonly loose?: Mesh;
   readonly rims?: Lines;
   readonly labels?: readonly Label[];
   /** For plates: the moments and the turns of each. For ways: a value for each region at each date. */
@@ -170,19 +174,26 @@ async function answer(q: Ask): Promise<Answer> {
         coasts.push({ plate, from: s.from, to: s.to, own: ring });
         continue;
       }
-      const [own, wider] = widened(ring, UNDER);
+      const [own, wider] = widened(ring, UNDER, BENDS);
       // the part of the first number behind the point is half of how far a spot is from the edge of it
       whole.add([closed(own)], [plate + 0.5, from, to]);
       whole.between(own, wider, [plate + 0.5, from, to], [plate, from, to]);
       pieces.push({ plate, from: s.from, to: s.to, own, wider });
     }
-    seams(pieces, coasts, whole, rims);
+    const turned = new Map<number, Turn>();
+    seams(pieces, coasts, whole, rims, (p, plate, ago) => {
+      const key = ago * 1024 + plate;
+      const turn = turned.get(key) ?? turnAt((data.plates as Plate[])[plate]!, ago);
+      turned.set(key, turn);
+      return swung(p, turn);
+    });
     return {
       want: q.want,
       url: q.url,
       mesh: land.mesh(),
       lines: { ends: new Float32Array(edges) },
       whole: whole.mesh(),
+      loose: loose(land.mesh(), pieces),
       rims: { ends: new Float32Array(rims) },
       plates: data.plates,
       crust,
@@ -299,7 +310,7 @@ async function answer(q: Ask): Promise<Answer> {
 if (typeof document === 'undefined' && typeof addEventListener === 'function')
   addEventListener('message', async (e: MessageEvent<Ask>) => {
     const a = await answer(e.data);
-    const move = [a.mesh, a.over, a.whole]
+    const move = [a.mesh, a.over, a.whole, a.loose]
       .flatMap((m) => [m?.points, m?.order])
       .concat([a.lines?.ends, a.rims?.ends, a.shore?.far])
       .filter((x) => x !== undefined)

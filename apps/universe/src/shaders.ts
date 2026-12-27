@@ -112,28 +112,31 @@ const COAST = `
   float coast(float d, float w, float front) {
     float g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5), k = smoothstep(line, line + .8, d) > .5 ? smoothstep(.22, .42, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.;
     k = max(k, smoothstep(line + .7, line - .4, d)); return d < 2.2 && d > line + .7 ? 0. : k; }`;
+/** How much of the ground between two plates each of them had, in kilometres. All of it was land if they were near each other,
+ * and the further inland their edge was, the further apart they could be. Where a sea opens it opens at once and not in shreds. */
+const FOLDED = `
+  float folded(float apart, float far) { float most = 700. + 2. * clamp(far, 0., 900.); return mix(apart * .5 + 100., 330., smoothstep(most, most + 200., apart)) * (1. - smoothstep(most + 800., max(3000., most + 1200.), apart)); }`;
 /** How far apart two lines of sight meet the ball, against how far they would at its middle, so that lines come closer at its rim. */
 const FRONT = `
   float front_(vec3 a) { return mix(.22, 1., smoothstep(.0, .75, dot(a, normalize(eye - a)))); }`;
 
 /** Lands, lakes, ice, how people lived and nations: flat pieces that lie on the ball. */
 export const LAND = [
-  `${HEAD}${TURN}${COASTS}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n, home; out float well; out vec2 seam; flat out vec3 own; flat out float life_; flat out vec4 way;
+  `${HEAD}${TURN}${COASTS}${FOLDED}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n, home; out vec4 seam; out float well; flat out vec3 own; flat out float life_; flat out vec4 way;
   uniform sampler2D ways; uniform vec2 row; uniform float up;
   void main() {
-    n = carried(p, t.x); home = p; own = t; life_ = there(t); way = vec4(0.); well = fract(t.x) * 2.; seam = vec2(0.);
+    n = carried(p, t.x); home = p; own = t; life_ = there(t); way = vec4(0.); well = fract(t.x) * 2.; seam = vec4(0.);
     if (kind == 0 && t.x > 1024.) {
-      // Between two plates that lie next to each other today there was more ground, and it has been folded up since. Each
-      // of them had some of it, up to 400 kilometres, and none if they were far apart.
-      float mine = mod(t.x, 1024.); vec3 a = carried(p, mine), b = carried(p, floor(t.x / 1024.) - 1.); float apart = length(a - b) * 6371., most = 400. * (1. - smoothstep(1500., 3000., apart)), go = fract(t.x) < .5 ? 0. : min(apart * .5, most + 200.);
-      n = normalize(mix(a, b, go / max(apart, .001))); home = brought(n, mine); well = 1.; seam = vec2(min(plain(p), most - go), 1.);
+      // between two plates that lie next to each other today there was more ground, and it has been folded up since
+      float mine = mod(t.x, 1024.); vec3 a = carried(p, mine), b = carried(p, floor(t.x / 1024.) - 1.); float apart = max(length(a - b) * 6371., .001), far = plain(p), mid = folded(apart, far), go = fract(t.x) < .5 ? 0. : mid < apart * .5 ? min(apart, mid + 200.) : apart;
+      n = normalize(mix(a, b, go / apart)); home = brought(n, mine); well = 1.; seam = vec4(far, go, apart, fract(t.x * 4.) > .25 ? 0. : 50.);
     }
     if (kind == 3) way = mix(texelFetch(ways, ivec2(int(t.x), int(row.x)), 0), texelFetch(ways, ivec2(int(t.x), min(int(row.x) + 1, int(row.y >= 0. ? row.x + 1. : row.x))), 0), max(row.y, 0.));
     gl_Position = life_ > .002 ? laid(n) : vec4(2., 2., 2., 1.);
   }`,
-  `${HEAD}${INK}${COAST}${COASTS}
-  in vec3 n, home; in float well; in vec2 seam; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind, mode; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, wide, relief, risen, seas, size; uniform sampler2D high;${FRONT}
+  `${HEAD}${INK}${COAST}${COASTS}${FOLDED}
+  in vec3 n, home; in vec4 seam; in float well; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind, mode; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, wide, relief, risen, seas, size; uniform sampler2D high;${FRONT}
   // The land as high as it is today. It is found by where it lies today, and leans with the plate that carries it.
   float even(vec3 v) { return fwidth(asin(clamp(dot(v, across_()), -.9995, .9995))) * 60. * 1.9 * risen; }
   float high_; // on the blackboard plains are quiet, so that the lit side of a mountain stands out
@@ -152,12 +155,13 @@ export const LAND = [
     vec3 v = frame * u; float a = 1., shore = 0.; vec3 c;
     if (seas > .5) {
       // what is land goes by the older maps, and so do the lines along its coast, which are drawn first
-      vec3 h = normalize(home); float base = seam.y > .5 ? seam.x : plain(h), km = length(vec2(dFdx(base), dFdy(base))) * dpr, least = min(length(dFdx(h)), length(dFdy(h))) * 6371. * dpr;
+      // and by where the piece ends, if nothing lies next to it
+      vec3 h = normalize(home); float base = seam.z > 0. ? min(seam.x + (3. * seam.x + 60.) * smoothstep(0., 150., min(seam.y, seam.z - seam.y)), folded(seam.z, seam.x) - min(seam.y, seam.z - seam.y)) : plain(h), rest = seam.z > 0. ? seam.z - seam.y : mode == 2 ? 1e3 : well * 39., ends = seam.z > 0. ? min(seam.w, rest) : rest, km = length(vec2(dFdx(base), dFdy(base))) * dpr, least = min(length(dFdx(h)), length(dFdy(h))) * 6371. * dpr; ends -= least * line;
       if (mode == 1) {
-        float d = max(0., -inland(h, base, least, 3.) / max(km, least * .5)), front = front_(u), w = wide * front; if (d > w) discard;
+        float d = -min(inland(h, base, least, 3.), ends) / max(km, least * .5), front = front_(u), w = wide * front; if (d > (seam.z > 0. ? line + 1. : w) || d < -4.) discard; d = max(d, 0.);
         float k = coast(d, w, front) * smoothstep(0., .8, well); gl_FragDepth = d / (wide + 2.); o = vec4(ink * k, k) * fade; return;
       }
-      float in_ = inland(h, base, least, 6.), d = in_ / max(length(vec2(dFdx(in_), dFdy(in_))) * dpr, least * .15); a = smoothstep(-.5, .5, d * dpr); shore = smoothstep(line + .7, line - .4, abs(d)); if (a + shore < .01) discard;
+      gl_FragDepth = mode == 2 ? .8 : (seam.z > 0. ? .1 : 0.) + .5 * max(1. - (seam.z > 0. ? min(seam.w, rest) : rest) / 38.9, 0.); float in_ = min(inland(h, base, least, 6.), ends), d = in_ / max(length(vec2(dFdx(in_), dFdy(in_))) * dpr, least * .15); a = smoothstep(-.5, .5, d * dpr); shore = smoothstep(line + .7, line - .4, abs(d)); if (a + shore < .01) discard;
     }
     float lat = asin(clamp(u.y, -1., 1.)) * 57.29578;
     if (kind <= 1) {

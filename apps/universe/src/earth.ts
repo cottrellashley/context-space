@@ -4,7 +4,7 @@ import heightsHow from '@hkp/nature/heights.json?url';
 import heightsUrl from '@hkp/nature/heights.png?url';
 import heightsMore from '@hkp/nature/lines.json?url';
 import riversUrl from '@hkp/nature/rivers.json?url';
-import { add, after, cross, type Mat, times, type Vec } from '@hkp/solid';
+import { after, type Mat, times, type Vec } from '@hkp/solid';
 import platesUrl from '../../../packages/assets/src/earth/data/plates.json?url';
 import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
 import index from '../../../packages/assets/src/history/data/borders.json' with { type: 'json' };
@@ -18,6 +18,7 @@ import { local, waysAt } from './places.ts';
 import { Seas } from './seas.ts';
 import { EDGE, LAND } from './shaders.ts';
 import { during, inside, type Runs } from './shapes.ts';
+import { swung, type Turn, turnAt } from './turns.ts';
 import type { Answer, Ask, Label } from './worker.ts';
 
 const files = import.meta.glob<string>('../../../packages/assets/src/history/data/borders-*.json', {
@@ -128,6 +129,7 @@ export class Earth {
       readonly over?: Held;
       readonly lines?: Held;
       readonly whole?: Held;
+      readonly loose?: Held;
       readonly rims?: Held;
       readonly labels: readonly Label[];
       used: number;
@@ -198,6 +200,7 @@ export class Earth {
       ...(a.over && { over: this.#chip.mesh(a.over) }),
       ...(a.lines && { lines: this.#chip.lines(a.lines) }),
       ...(a.whole && { whole: this.#chip.mesh(a.whole) }),
+      ...(a.loose && { loose: this.#chip.mesh(a.loose) }),
       ...(a.rims && { rims: this.#chip.lines(a.rims) }),
       labels: a.labels ?? [],
       used: this.#clock,
@@ -244,17 +247,7 @@ export class Earth {
     if (Math.abs(known - this.#turned) < 1) return;
     this.#turned = known;
     this.#plates.forEach((p, i) => {
-      const k = p.at.findIndex((t) => t >= known);
-      let q: number[];
-      if (k <= 0) q = [...p.turn[k < 0 ? p.turn.length - 1 : 0]!];
-      else {
-        const [a, b] = [p.turn[k - 1]!, p.turn[k]!];
-        const u = (known - p.at[k - 1]!) / (p.at[k]! - p.at[k - 1]!);
-        q = a.map((v, j) => v * (1 - u) + b[j]! * u);
-      }
-      const l = Math.hypot(...q);
-      // their z is the pole, and ours is y
-      this.#data.set([q[0]! / l, q[2]! / l, -q[1]! / l, q[3]! / l], i * 4);
+      this.#data.set(turnAt(p, known), i * 4);
     });
     this.#chip.texture(1024, 1, this.#data, this.#turns);
   }
@@ -266,14 +259,8 @@ export class Earth {
     return [Math.atan2(-r[2], r[0]) / D, Math.asin(clamp(r[1], -1, 1)) / D];
   }
   #swung(p: Vec, plate: number, back: boolean): Vec {
-    const [x, y, z, w] = [0, 1, 2, 3].map((i) => this.#data[plate * 4 + i]!) as [
-      number,
-      number,
-      number,
-      number,
-    ];
-    const q: Vec = [x, y, z];
-    return add(p, cross(q, add(cross(q, p), p, back ? -w : w)), 2);
+    const [x, y, z, w] = this.#data.subarray(plate * 4, plate * 4 + 4) as unknown as Turn;
+    return swung(p, [x, y, z, w], back);
   }
   /** Where a spot was at a date. It is told by where it is today. */
   carried({ lon, lat, plate }: Spot, ago: number): [lon: number, lat: number] {
@@ -389,7 +376,8 @@ export class Earth {
     // the pieces lie over each other where they meet, and each spot is to be painted once
     chip.nearest(() => {
       lay(whole, kind, when, soil, coast);
-      lay(lands.mesh, kind, when, soil, coast);
+      // an island that lies on none of them comes last
+      lay(whole ? lands.loose : lands.mesh, kind, when, soil, { ...coast, mode: 2 });
     });
     const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
     if (people > 0 && this.#ways) {
