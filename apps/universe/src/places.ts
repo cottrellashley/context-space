@@ -4,6 +4,7 @@ import {
   aboutZ,
   add,
   after,
+  cross,
   type Mat,
   STILL,
   times,
@@ -56,8 +57,24 @@ export interface Place {
   readonly frame: Mat;
 }
 
-const ecliptic = after(aboutY(1.1), aboutX(60.2 * D));
-const equator = after(ecliptic, aboutZ(23.44 * D));
+/** How far round the Galaxy the Sun is today, from the axis that its middle is measured by. */
+export const SUN_AT = 0.5;
+/** The directions of the Galaxy from where the Sun is: towards its middle, the way that the Sun goes, and north. */
+export function galactic(sun: Vec): Mat {
+  const [x, , z] = unit(times(sun, -1));
+  return [x, z, 0, 0, 0, 1, z, -x, 0];
+}
+/** Where the Sun stands among the stars when spring begins, and where the Earth's north pole points (J2000). */
+const SPRING: Vec = [-0.0548755604, 0.4941094279, -0.867666149];
+const NORTH: Vec = [-0.4838350155, 0.7469822445, 0.4559837762];
+const LAST = cross(SPRING, NORTH);
+const equator = after(galactic(turned(aboutY(SUN_AT), [1, 0, 0])), [
+  ...[SPRING[0], NORTH[0], LAST[0]],
+  ...[SPRING[1], NORTH[1], LAST[1]],
+  ...[SPRING[2], NORTH[2], LAST[2]],
+] as unknown as Mat);
+/** The plane that the planets go round in. The Earth's pole leans to where the Sun stands in June. */
+const ecliptic = after(equator, aboutX(23.4392911 * D));
 /** The black hole's mass, in Suns, and how far from it we are: GRAVITY Collaboration (2020). */
 export const HEAVY = 4.261e6;
 export const AWAY = 8246.7 * PARSEC;
@@ -103,14 +120,11 @@ const SKY: readonly (readonly [PlaceId, number, number, number])[] = [
 ];
 type Neighbour = 'black-hole' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'white-dwarf' | 'exoplanet';
 export function neighbours(sun: Vec): Record<Neighbour, Vec> {
-  const inward = unit(times(sun, -1));
-  // the way that the Sun is going round
-  const ahead: Vec = [inward[2], 0, -inward[0]];
+  const frame = galactic(sun);
   return Object.fromEntries(
     SKY.map(([id, l, b, far]) => {
       const [cl, sl, cb, sb] = [Math.cos(l * D), Math.sin(l * D), Math.cos(b * D), Math.sin(b * D)];
-      const way = add(add(times(inward, cl * cb), ahead, sl * cb), [0, 1, 0], sb);
-      return [id, add(sun, way, far * PARSEC)];
+      return [id, add(sun, turned(frame, [cl * cb, sl * cb, sb]), far * PARSEC)];
     }),
   ) as Record<Neighbour, Vec>;
 }

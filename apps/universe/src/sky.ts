@@ -1,6 +1,6 @@
 import { clamp } from '@hkp/engine';
-import { add, long, type Mat, times, turned, unit, type Vec } from '@hkp/solid';
-import { gas, order, reach, size } from './data.ts';
+import { add, long, type Mat, times, turned, type Vec } from '@hkp/solid';
+import { gas, order, reach } from './data.ts';
 import { smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import { AU, AWAY, anomaly, HEAVY, PLANETS, places, planetAt } from './places.ts';
@@ -10,7 +10,7 @@ import table from './stars.json' with { type: 'json' };
 const TAU = Math.PI * 2;
 const D = Math.PI / 180;
 /** Always the same numbers, so that a star is where it was the last time. */
-function dice(seed: number): () => number {
+export function dice(seed: number): () => number {
   let a = seed;
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -68,7 +68,6 @@ export class Sky {
   readonly #chip: Chip;
   readonly #grain: Program;
   readonly #heart: Program;
-  readonly #web: Held;
   readonly #disc: Held;
   readonly #dust: Held;
   readonly #paths: Held;
@@ -85,35 +84,14 @@ export class Sky {
     this.#chip = chip;
     this.#grain = chip.program(GRAIN);
     this.#heart = chip.program(HEART);
-    [this.#web, this.#disc, this.#dust, this.#paths, this.#round] = [0, 0, 0, 0, 0].map(() =>
-      chip.grains(),
-    ) as [Held, Held, Held, Held, Held];
+    [this.#disc, this.#dust, this.#paths, this.#round] = [0, 0, 0, 0].map(() => chip.grains()) as [
+      Held,
+      Held,
+      Held,
+      Held,
+    ];
     const some = dice(7);
     const gauss = (): number => (some() + some() + some() + some() - 2) * 1.0;
-    /** How far off the furthest things that can be seen are now, in millions of parsecs. */
-    const EDGE = 14160;
-    // galaxies lie along threads that meet in knots. Where these lie is made up
-    const N = phone ? 5000 : 9000;
-    const web = new Float32Array(N * EACH);
-    const knots = Array.from({ length: 260 }, (_, i) => {
-      const v = unit([gauss(), gauss(), gauss()]);
-      // all that can be seen is a ball with us in the middle, and some lie at its edge so that it has the shape of one
-      return times(v, EDGE * (i < 110 ? 0.97 : Math.cbrt(some())));
-    });
-    for (let i = 0; i < N; i++) {
-      const a = knots[Math.floor(some() * knots.length)]!;
-      const near = knots.map((k) => ({ k, d: long(add(k, a, -1)) })).sort((p, q) => p.d - q.d)[
-        1 + Math.floor(some() * 3)
-      ]!;
-      const u = some() ** 1.6;
-      const w = 160 + 420 * u;
-      const q = add(add(times(a, 1 - u), near.k, u), [gauss() * w, gauss() * w, gauss() * w]);
-      const p = times(q, Math.min(1, EDGE / long(q)));
-      const d = unit([gauss(), gauss(), gauss()]);
-      web.set([...p, ...d, 9 + 14 * some(), 0.8 + 1.1 * some() ** 3, 0.35 + 0.6 * some(), -1], i * EACH);
-    }
-    chip.fill(this.#web, web, N, false);
-
     // the disc: four arms, two of them stronger, a bar, and stars between
     const M = phone ? 9000 : 16000;
     this.#stars = Array.from({ length: M }, (_, i) => {
@@ -164,7 +142,15 @@ export class Sky {
     this.#lines = new Float32Array(lines);
   }
 
-  #draw(h: Held, view: Mat, off: Vec, size: number, fade: number, more: Record<string, number> = {}): void {
+  #draw(
+    h: Held,
+    view: Mat,
+    off: Vec,
+    size: number,
+    fade: number,
+    more: Record<string, number> = {},
+    count = h.count,
+  ): void {
     if (fade < 0.01 || !h.count) return;
     this.#chip.use(this.#grain, {
       view,
@@ -175,23 +161,7 @@ export class Sky {
       fade,
       ...more,
     });
-    this.#chip.each(h);
-  }
-
-  /** The other galaxies. Space itself was smaller, so they were closer together. */
-  web(o: Look, fromGalaxy: Vec): void {
-    const s = size(o.ago);
-    const MPC = 3.0856776e22;
-    const k = smooth(13.45e9, 12.6e9, o.ago);
-    const dawn = smooth(13.75e9, 13.5e9, o.ago);
-    this.#draw(
-      this.#web,
-      o.view,
-      times(fromGalaxy, -1),
-      MPC * s,
-      smooth(2.5e21, 6e22, o.high) * (0.25 * dawn + 0.75 * k),
-      { least: 1.2 },
-    );
+    this.#chip.each(h, count);
   }
 
   /** The Milky Way. `turn` is how far round it has gone. */
@@ -231,11 +201,18 @@ export class Sky {
       }
       this.#chip.fill(this.#disc, this.#discData, n, false);
     }
-    this.#draw(this.#disc, view, times(fromGalaxy, -1), 3.0856776e19, fade, {
-      least: 1.3,
-      wide: clamp(this.#thick(o), 0.8, 1.25),
-      most: 26,
-    });
+    // from far off it is small, and a few of them say it
+    const px = (o.focal * 4.6e20) / o.high;
+    const more = { least: 1.3, wide: clamp(this.#thick(o), 0.8, 1.25), most: 26 };
+    this.#draw(
+      this.#disc,
+      view,
+      times(fromGalaxy, -1),
+      3.0856776e19,
+      fade,
+      px < 90 ? { ...more, least: 0.8, wide: 0.8 } : more,
+      60 + px * px * (1.1 - 0.93 * smooth(20, 90, px)),
+    );
   }
   #thick(o: Look): number {
     return 2.6e21 / o.high;

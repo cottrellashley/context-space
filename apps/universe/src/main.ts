@@ -1,4 +1,5 @@
 import { thing } from '@hkp/chosen';
+import { Around } from './around.ts';
 import { COATS, Ground, insideOf, LEAN } from './ground/ground.ts';
 import { lightAt, morning, paceAt, turnedBy } from './ground/light.ts';
 import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
@@ -72,6 +73,7 @@ import {
   places,
   planetAt,
   SIRIUS,
+  SUN_AT,
   type Whereabouts,
   waysAt,
 } from './places.ts';
@@ -278,7 +280,7 @@ const cometTurn = new Turning(rounds);
 let gasTime = 0;
 let where: Whereabouts;
 function place(): void {
-  const sun = ofSun(-galaxyTurn.shown * Math.PI * 2 + 0.5);
+  const sun = ofSun(-galaxyTurn.shown * Math.PI * 2 + SUN_AT);
   const E = places.sun.frame;
   const m = moonTurn.shown * Math.PI * 2;
   where = {
@@ -620,6 +622,8 @@ const chip = new Chip(canvas);
 const skySheet = chip.program(SKY);
 const ball = chip.program(BALL);
 const sky = new Sky(chip, phone);
+const around = new Around(chip);
+around.read().catch(() => {});
 const earth = new Earth(chip);
 const land = new Ground(chip);
 /** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
@@ -997,17 +1001,26 @@ function draw(dt: number): void {
   chip.begin(W, H, sharp);
   const inside = smooth(20.2, 18.6, Math.log10(h)) * smooth(1.35e10, 1.25e10, is.ago);
   const inv = back(V);
-  chip.sheet(skySheet, { back: inv, fade: inside * (dark ? 0.8 : 0.5) });
-  const fromGalaxy = from('galaxy');
-  sky.web(look, fromGalaxy);
-  const spun = after(V, aboutY(-galaxyTurn.shown * Math.PI * 2));
-  const local_ = turned(aboutY(galaxyTurn.shown * Math.PI * 2), fromGalaxy);
-  sky.disc(
-    look,
-    spun,
-    local_,
-    mix(1, at === 'sagittarius-a' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
-  );
+  const ground_ = at === 'earth' && h < 4e5 ? overLand(is.ago) : undefined;
+  const scene = ground_ && land.scene(is.ago);
+  // the ground has a sky of its own, and inside a thing there is none
+  const open = !(scene && plot && h < 8e4);
+  if (open) {
+    // near the Sun the stars are where they really are, and only the faint ones between them are not
+    const known = smooth(1e20, 3e19, Math.hypot(...fromSun));
+    chip.sheet(skySheet, { back: inv, fade: inside * (dark ? 0.8 : 0.5) * (1 - 0.7 * known) });
+    const fromGalaxy = from('galaxy');
+    around.galaxies(look, fromGalaxy);
+    around.stars(look, where.sun, fromSun);
+    const spun = after(V, aboutY(-galaxyTurn.shown * Math.PI * 2));
+    const local_ = turned(aboutY(galaxyTurn.shown * Math.PI * 2), fromGalaxy);
+    sky.disc(
+      look,
+      spun,
+      local_,
+      mix(1, at === 'sagittarius-a' ? 0 : dark ? 0.3 : 0.2, smooth(19.8, 17.5, Math.log10(h))),
+    );
+  }
 
   // ---- round the Sun
   const E = places.sun.frame;
@@ -1016,10 +1029,11 @@ function draw(dt: number): void {
   const list: Name[] = [];
   /** Where each thing is on the page, for the things that are not simply in the middle of their own place. */
   const spots = new Map<string, { v: Vec; r: number } | undefined>();
-  if (near) {
+  if (near && open) {
     const ev = after(V, E);
     const f = turned(back(E), fromSun);
     sky.dust(look, ev, f, sec);
+    around.comets(look, E, fromSun);
     const sunR = wide('sun', is.ago);
     const loose = 1 / weight(is.ago);
     sky.paths(look, ev, f, loose, (is.ago < -7.5e9 ? widest(is.ago) : 0) / AU);
@@ -1171,7 +1185,7 @@ function draw(dt: number): void {
         Math.hypot(x - page(sunAt)[0], y - page(sunAt)[1]) < (sunR * focal) / -sunAt[2] + 6;
       if (b.there > 0.5 && !behind) spots.set(b.id, { v: b.at, r: b.r });
     }
-  } else if (h < 3e22 && (home || h > 3e19)) {
+  } else if (!near && h < 3e22 && (home || h > 3e19)) {
     const v = inView('sun');
     if (v[2] < 0 && is.ago < 4.568e9)
       chip.square(ball, {
@@ -1191,8 +1205,6 @@ function draw(dt: number): void {
       });
   }
 
-  const ground_ = at === 'earth' && h < 4e5 ? overLand(is.ago) : undefined;
-  const scene = ground_ && land.scene(is.ago);
   if (ground_ && scene && plot) {
     const [lon, lat] = earth.carried(plot, is.ago);
     // the ground is told by today's east and south, and the Sun by those of that time

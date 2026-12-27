@@ -226,6 +226,73 @@ export const GRAIN = [
 ] as const;
 
 /**
+ * There are about as many stars and galaxies in the lists for each step of distance, so the further out they are the thinner
+ * they lie. Of each step only so many are drawn that they lie evenly in the view, and more come one by one as it closes in.
+ * Lengths are in heights of the eye, and `rank` is 1 for those that have been there longest and 0 for one that just comes.
+ */
+const ROUND_US = `
+  uniform mat3 view; uniform vec3 off; uniform vec4 lens; uniform vec2 page; uniform float size, grown, full, power, fade;
+  vec3 at_(vec3 p, float loose) { return p * size * mix(1., grown, loose * smoothstep(1.5, 6., length(p))); }
+  float near_(vec3 at, float order, out float rank) {
+    float r = min(length(at) * full, 999.); rank = 1. - order / pow(max(r, 1e-3), power); float k = clamp(rank * 5., 0., 1.) * smoothstep(12., 4., r); rank = clamp(rank, 0., 1.); return k; }
+  vec2 onPage(vec3 v) { return (v.xy / -v.z * lens.xy + lens.zw) * page * .5; }`;
+
+/** Stars and far galaxies: dots and short strokes. A star is also drawn when it is bright enough to be seen from where the eye is. */
+export const LIGHTS = [
+  `${HEAD}${ROUND_US}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec4 s; // how bright or how dark, which of its step, warm or blue, whether space carries it along
+  uniform float most, limit, close; out vec2 q; flat out float l_; flat out vec3 w;
+  void main() {
+    vec3 at = at_(p, s.w), v = view * (at + off); float far = length(v), rank, near = near_(at, s.y, rank);
+    q = vec2(0.); l_ = 0.; w = vec3(0.); gl_Position = vec4(2., 2., 2., 1.); if (v.z > -1e-4 * far) return;
+    float light = clamp((limit - s.x - 2.17147 * log(far)) / 7., 0., 1.);
+    float R = max(light > 0. ? .5 + 2.2 * pow(light, 1.3) : 0., near > 0. ? (.5 + 1.1 * pow(rank, 5.)) * clamp(inversesqrt(far), .8, 1.7) : 0.);
+    float k = max(light > 0. ? .35 + .65 * light : 0., near * (limit < -50. ? s.x * (.4 + .6 * rank) * clamp(1.45 - .5 * far, .3, 1.) : .3 + .6 * rank)) * smoothstep(close, close * 2., far) * smoothstep(.02, .06, far) * fade; if (k < .02) return;
+    vec2 c = onPage(v); vec3 e_ = view * (d * size); vec2 e = (e_.xy + v.xy / -v.z * e_.z) / -v.z * lens.xy * page * .5; float l = length(e); e = l > 1e-3 ? e / l : vec2(1., 0.); l = min(l, most); R = mix(R, min(R * .8, 1.1), smoothstep(1., 4., l));
+    vec2 u = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; q = u * vec2(l + R + 1., R + 1.); l_ = l; w = vec3(R, k, s.z); gl_Position = vec4((c + e * q.x + vec2(-e.y, e.x) * q.y) / page * 2., 0., 1.);
+  }`,
+  `${HEAD}${INK}
+  in vec2 q; flat in float l_; flat in vec3 w; out vec4 o;
+  void main() {
+    // a stroke is made with a nib: it swells and ends in a point
+    float t = q.x / (l_ + w.x), R = w.x * mix(1., sqrt(max(0., 1. - t * t)), clamp(l_ - 1., 0., 1.)), e = length(vec2(max(abs(q.x) - l_, 0.), q.y)), b = .3 + .4 / dpr, k = smoothstep(R + b, R - b, e) * w.y; if (k < .01) discard; o = vec4((w.z > 0. ? mix(ink, fire(.5), w.z) : mix(ink, sea, -w.z)) * k, k); }`,
+] as const;
+
+/**
+ * Galaxies from far off, each with its kind and from the side that it shows: balls, lenses, spirals, spirals with a bar and
+ * some without a form. They are drawn larger than they are, as planets are on a map of the Solar System.
+ */
+export const GALAXIES = [
+  `${HEAD}${ROUND_US}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 d; layout(location=2) in vec4 s; // how dark, which of its step, its kind, whether space carries it along
+  out vec2 q; flat out vec4 w; flat out float turn;
+  void main() {
+    vec3 at = at_(p, s.w), v = view * (at + off); float far = length(v), rank, near = near_(at, s.y, rank), wide = length(d);
+    q = vec2(0.); w = vec4(0.); turn = 0.; gl_Position = vec4(2., 2., 2., 1.); if (v.z > -1e-4 * far || near < .01) return;
+    float real = wide * size / -v.z * lens.y * page.y * .5, drawn = (.9 + (s.z > 4.5 ? .4 : 4.6) * pow(rank, 3.)) * mix(.55, 1., smoothstep(2e-4, 6e-3, wide)) * smoothstep(110., 30., length(p)) + .55, R = pow(pow(real, 4.) + pow(drawn, 4.), .25) * clamp(inversesqrt(far), .8, 1.6);
+    float k = near * s.x * (.45 + .55 * rank) * clamp(1.5 - .4 * far, .35, 1.) * smoothstep(.02, .06, far) * smoothstep(17., 11., real) * fade; if (k < .02) return;
+    // seen from the side it is not quite flat
+    vec3 n = view * (d / wide); vec2 e = length(n.xy) > 1e-3 ? normalize(n.xy) : vec2(0., 1.); float c = dot(n, v) / far, thin = s.z < .5 ? sqrt(c * c * .45 + .55) : sqrt(c * c * .97 + .03);
+    vec2 u = (vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.) * (R + 1.) / R; q = u * vec2(c < 0. ? 1. : -1., 1.); w = vec4(R, k, s.z, thin); turn = fract(dot(p, vec3(17., 31., 47.))) * 6.2832; gl_Position = vec4((onPage(v) + (vec2(e.y, -e.x) * u.x + e * u.y * mix(1., thin, step(3., R * 2.))) * R) / page * 2., 0., 1.);
+  }`,
+  `${HEAD}${INK}
+  in vec2 q; flat in vec4 w; flat in float turn; out vec4 o;
+  void main() {
+    float r = length(q), px = 1. / w.x, b = (.3 + .4 / dpr) * px, in_ = smoothstep(1. + b, 1. - b, r), k, core = 0.; if (in_ < .01) discard;
+    float shape = smoothstep(2., 3.4, w.x), a = atan(q.y, q.x);
+    // a ball is drawn by lines of the same brightness, which lie closer together towards its middle
+    if (w.z < .5) { float n = clamp(w.x * .42, 1.5, 5.), g = pow(r, .7) * n, f = 1.5 * px * n; k = mix(1., max(smoothstep(.42 + f, .42 - f, g), smoothstep(.30 + f, .30 - f, abs(fract(g + .1) - .5) * 1.6) * mix(.75, .3, r)), shape); }
+    else if (w.z > 3.5) { float g = noise(vec3(q * 2.6 + turn, turn)); k = mix(1., smoothstep(.75, .1, r + g * .75 - .3), shape); }
+    else {
+      float bar = w.z > 2.5 ? .38 : .14, s = 2. * (a - turn + (r > bar ? log(r / bar) / (w.z > 2.5 ? .36 : .29) : 0.)), arm = cos(s), f = min(2.6 * px / max(r, .15), 1.);
+      k = w.z < 1.5 ? .5 * (1. - r) + .15 : mix(.18, smoothstep(.25 - f, .25 + f, arm) * mix(1., .45, r), smoothstep(bar * .8, bar * 1.2, r)); core = smoothstep(.26, .12, r); if (w.z > 2.5) { vec2 m = vec2(cos(turn), sin(turn)); core = max(core, smoothstep(bar + .1, bar - .1, abs(dot(q, m))) * smoothstep(.13, .05, abs(dot(q, vec2(-m.y, m.x))))); }
+      k = mix(1., max(k, core), shape);
+    }
+    k *= in_ * w.y; if (k < .01) discard; o = vec4(mix(ink, fire(.55), core * shape * .55) * k, k);
+  }`,
+] as const;
+
+/**
  * The black hole. For every point of the page a ray of light is followed back through the bent space round it, as
  * Schwarzschild worked it out for a hole that does not turn, until it falls in, gets away, or crosses the ring of gas.
  * Lengths are in halves of the hole's radius.

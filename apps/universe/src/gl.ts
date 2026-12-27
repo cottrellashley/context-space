@@ -193,10 +193,11 @@ export class Chip {
     gl.bindVertexArray(h.vao);
     for (const [first, count] of parts) gl.drawElements(gl.TRIANGLES, count, gl.UNSIGNED_INT, first * 4);
   }
-  each(h: Held): void {
-    if (!h.count) return;
+  /** All of them, or only the first ones. */
+  each(h: Held, count = h.count): void {
+    if (count < 1) return;
     this.gl.bindVertexArray(h.vao);
-    this.gl.drawArraysInstanced(this.gl.TRIANGLE_STRIP, 0, 4, h.count);
+    this.gl.drawArraysInstanced(this.gl.TRIANGLE_STRIP, 0, 4, Math.min(count, h.count));
   }
   /** While this runs, the nearest wins, and nearness starts afresh. */
   nearest(run: () => void): void {
