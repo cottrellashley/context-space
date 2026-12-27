@@ -1,7 +1,8 @@
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import type { Cities } from '../../packages/nature/src/towns.ts';
-import { type City, citiesOf, GONE, HOLDS, NEAR } from './cities.ts';
+import { readWhen } from '../../packages/records/src/when.ts';
+import { type City, citiesOf, GONE, HOLDS, NEAR, turnOf } from './cities.ts';
 
 /**
  * The table that the ground has its known towns from. It says the same as the marks on the globe: a city is there in the
@@ -38,10 +39,14 @@ export function lifeOf({ years, people }: Pick<City, 'years' | 'people'>, begins
     all.push([year, many]);
     if (next - year <= NEAR || (next === Number.POSITIVE_INFINITY && year >= 1800)) return;
     all.push([year + HOLDS, many]);
-    if (next - year > GONE) all.push([year + HOLDS + FALLS, 0]);
-    if (next === Number.POSITIVE_INFINITY) return;
-    if (next - year > GONE) all.push([next - HOLDS - RISES, 0]);
-    all.push([next - HOLDS, people[i + 1]!]);
+    if (next - year > GONE) {
+      all.push([year + HOLDS + FALLS, 0]);
+      if (next < Number.POSITIVE_INFINITY) all.push([next - RISES, 0]);
+      return;
+    }
+    // it stays as it was until it begins to grow, or is as large already as it was when it was counted next
+    const turn = turnOf(year, next);
+    if (turn > year + HOLDS) all.push([turn, turn === next - HOLDS ? people[i + 1]! : many]);
   });
   return plainer(all);
 }
@@ -66,7 +71,7 @@ export function writeTowns(): string {
   const known = new Map(places.flatMap((p) => (p.same?.atlas ? [[p.same.atlas, p] as const] : [])));
   const towns = citiesOf().map((city): Cities['towns'][number] => {
     const own = known.get(city.id);
-    const begins = own?.when === undefined ? undefined : Number.parseInt(own.when, 10);
+    const begins = own?.when === undefined ? undefined : Math.floor(readWhen(own.when).from);
     // the record has its mark in its own place, and the town belongs under that
     const [lon, lat] = own?.where[0]?.at.point ?? city.at;
     return {

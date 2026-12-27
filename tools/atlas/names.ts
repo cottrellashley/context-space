@@ -2,8 +2,9 @@
  * What a city was called in its own time. Between two names stands the year in which the second took over. A name that
  * the source has for two cities has its country with it.
  *
- * Years after about 1700 are from Wikipedia's lists of renamed places and its pages on the cities. Those before are from
- * general knowledge, and so is the year 700, which stands for the slow change from the names of Rome to those of today.
+ * Wikipedia's lists of renamed places gave the years for Russia, Ukraine, the Caucasus, Kazakhstan and the Baltic, and most of
+ * those since 1970 for India. The others are from general knowledge and were not looked up one by one, such as 1918 and 1945 for
+ * the cities that Austria and Germany lost. The year 700 stands for the slow change from the names of Rome to those of today.
  */
 export const NAMES: Readonly<Record<string, string>> = {
   // antiquity
@@ -90,6 +91,8 @@ export const NAMES: Readonly<Record<string, string>> = {
   Tripolis: 'Tripolitsa',
   'Usti nad Labem': 'Aussig 1945 Ústí nad Labem',
   // Germany, Poland and the Baltic
+  'Bergisch Gladbach': 'Mönchengladbach',
+  Cassel: 'Kassel',
   Augsberg: 'Augsburg',
   Bialystok: 'Białystok',
   Bydgoszcz: 'Bromberg 1920 Bydgoszcz',
@@ -136,6 +139,8 @@ export const NAMES: Readonly<Record<string, string>> = {
   Wuppertal: 'Elberfeld and Barmen 1930 Wuppertal',
   Wurzburg: 'Würzburg',
   // the rest of Europe
+  Barrow: 'Barrow-in-Furness',
+  Stoke: 'Stoke-on-Trent',
   Abo: 'Turku',
   Alost: 'Aalst',
   Angouleme: 'Angoulême',
@@ -230,6 +235,7 @@ export const NAMES: Readonly<Record<string, string>> = {
   Thiruvananthapuram: 'Trivandrum 1991 Thiruvananthapuram',
   Vadodara: 'Baroda 1974 Vadodara',
   // the far east and the south-east of Asia
+  'Penang Serai': 'George Town',
   Akyab: 'Akyab 1989 Sittwe',
   'Bandar Seri Begawan': 'Brunei 1970 Bandar Seri Begawan',
   Bassein: 'Bassein 1989 Pathein',
@@ -263,6 +269,8 @@ export const NAMES: Readonly<Record<string, string>> = {
   Yangon: 'Rangoon 1989 Yangon',
   Yinchuan: 'Xingqing 1288 Ningxia 1945 Yinchuan',
   // Africa
+  Hippos: 'Hippo Regius',
+  Kalaa: 'Qal’at Bani Hammad',
   'Abomey-Calavi': 'Abomey',
   Antananarivo: 'Tananarive 1977 Antananarivo',
   Dienne: 'Djenné',
@@ -303,12 +311,79 @@ export const NAMES: Readonly<Record<string, string>> = {
   Tucuman: 'Tucumán',
 };
 
-/** Cities that stand in the wrong place in the source. */
+/**
+ * Cities that stand in the wrong place in the source. Some have the place of a namesake or a wrong sign, and some that of the
+ * whole province. Those that are still there stand where GeoNames has them, and those that are gone where Wikipedia has them.
+ */
 export const MOVED: Readonly<Record<string, readonly [lon: number, lat: number]>> = {
+  Alkalawa: [6.26, 13.613],
+  Allentown: [-75.49, 40.608],
+  Anbar: [43.717, 33.375],
+  // the old city lies 7.5 km north-west of the seat of the county of Xia
+  Anyi: [111.154, 35.187],
+  Arrah: [84.663, 25.556],
+  Balasaghun: [75.249, 42.747],
+  Barrow: [-3.228, 54.111],
+  // its numbers are those of München-Gladbach and Rheydt together
+  'Bergisch Gladbach': [6.442, 51.185],
+  Bihar: [85.524, 25.201],
+  'Binh Dinh': [109.108, 13.886],
+  Bobastro: [-4.781, 36.903],
+  'Campulung Muscel': [25.05, 45.267],
+  Cassel: [9.5, 51.317],
+  Chanda: [79.295, 19.951],
+  Changteh: [111.698, 29.032],
+  'Cordoba, Spain': [-4.773, 37.892],
+  Dayton: [-84.192, 39.759],
+  Dienne: [-4.553, 13.906],
+  Diu: [70.982, 20.714],
+  'El Tajin': [-97.378, 20.448],
+  Elvira: [-3.708, 37.238],
+  Firuzkoh: [64.516, 34.397],
+  Fua: [30.549, 31.204],
+  Gelibolu: [26.672, 40.408],
+  Goa: [73.912, 15.503],
+  Halebidu: [75.994, 13.213],
+  'Hamilton, Canada': [-79.85, 43.25],
+  Hippos: [7.75, 36.883],
+  Hydra: [23.466, 37.35],
+  Isanapura: [105.043, 12.871],
+  Jilin: [126.561, 43.847],
+  Kalaa: [4.793, 35.814],
+  Kilwa: [39.513, -8.96],
   Kush: [32.763, 25.916],
   Londonderry: [-7.32, 54.997],
+  Majapahit: [112.391, -7.542],
+  Mansura: [68.777, 25.882],
+  Mayapan: [-89.461, 20.629],
+  Minneapolis: [-93.264, 44.98],
+  Mirzapur: [82.565, 25.145],
+  Nadiya: [88.369, 23.407],
+  Ohrid: [20.802, 41.117],
+  Pau: [-0.356, 43.311],
+  'Penang Serai': [100.335, 5.411],
+  Pundravardhana: [89.343, 24.961],
+  Raipur: [81.633, 21.233],
+  'Richmond, United States of America': [-77.46, 37.554],
+  'Rostov-on-Don': [39.708, 47.22],
+  Songadh: [73.564, 21.17],
   'St. Helens': [-2.737, 53.454],
+  Stoke: [-2.185, 53.004],
+  Thanesar: [76.832, 29.973],
+  'Toledo, United States of America': [-83.555, 41.664],
+  Vaishali: [85.13, 25.99],
+  Wanxian: [108.374, 30.816],
+  Zempoala: [-96.408, 19.444],
 };
+/**
+ * Two cities of one name that the source has as one. The counts after some year are of another one, which stood elsewhere. Kish by
+ * the Euphrates was gone long before Kish in the Persian Gulf grew rich, and those of Mansura after 1600 are of Hyderabad.
+ */
+export const APART: Readonly<Record<string, { after: number; name: string; at: readonly [number, number] }>> =
+  {
+    Kish: { after: 500, name: 'Kish', at: [54, 26.567] },
+    Mansura: { after: 1600, name: 'Neroon Kot 1768 Hyderabad', at: [68.377, 25.397] },
+  };
 /**
  * Cities that the source has twice, and which of the two it is. The numbers it gives for the Sverdlovsk in Ukraine are
  * those of the city in Russia.

@@ -1,7 +1,7 @@
 import type { LonLat, Mark } from '../../packages/finder/src/index.ts';
 import { readCsv } from './csv.ts';
 import { get } from './get.ts';
-import { MOVED, NAMES, namesOf, TWICE } from './names.ts';
+import { APART, MOVED, NAMES, namesOf, TWICE } from './names.ts';
 
 /** The largest cities at each time, with how many people lived in them. */
 export const about = {
@@ -32,6 +32,14 @@ export interface City {
  * and nobody knows how many there were in between. After a thousand years it may not have been there either.
  */
 export const [NEAR, GONE, HOLDS] = [300, 1000, 150];
+/** Since this year cities have grown so fast that a count says nothing of the years before it. */
+const FAST = 1850;
+/**
+ * From which year on it goes by the later one of two counts that are too far apart. An old one holds for a while before its own
+ * year, and towards one of our own time the city grows from what it was.
+ */
+export const turnOf = (from: number, to: number): number =>
+  to > FAST ? Math.max(FAST, from + HOLDS) : to - HOLDS;
 /** What nobody counted is only shown from this much closer by. */
 const FAINT = 1 / 4;
 
@@ -42,7 +50,10 @@ function peopleIn({ years, people }: City, year: number): number {
   const [from, to] = [years[i]!, years[i + 1] ?? Infinity];
   if (to - from <= NEAR) return people[i]! * (people[i + 1]! / people[i]!) ** ((year - from) / (to - from));
   if (year === from || (to < Infinity && year - from <= HOLDS)) return people[i]!;
-  return to - from <= GONE && to - year <= HOLDS ? people[i + 1]! : 0;
+  const turn = turnOf(from, to);
+  if (to - from > GONE || year < turn) return 0;
+  if (to <= FAST) return people[i + 1]!;
+  return people[i]! * (people[i + 1]! / people[i]!) ** ((year - turn) / (to - turn));
 }
 
 /** What one book has for a city: the counts of each year. Two cities that are one have two. */
@@ -108,8 +119,10 @@ function timesOf({ years, people }: City, wide: readonly number[]): Piece[][] {
     if (!stays) times.push([]);
     else if (to === Infinity) time.push({ from: from + HOLDS, to, across: a * FAINT });
     else {
-      time.push({ from: from + HOLDS, to: to - HOLDS, across: [a * FAINT, b * FAINT] });
-      time.push({ from: to - HOLDS, to, across: [b * FAINT, b], size: [then, then] });
+      const turn = turnOf(from, to);
+      const [far, many] = to > FAST ? [a * FAINT, now] : [b * FAINT, then];
+      if (turn > from + HOLDS) time.push({ from: from + HOLDS, to: turn, across: [a * FAINT, far] });
+      time.push({ from: turn, to, across: [far, b], size: [many, then] });
     }
   });
   return times.filter((t) => t.length);
@@ -141,15 +154,27 @@ export function citiesOf(): City[] {
   for (const c of counts) add(c, c.source);
   // the United Nations count from 1975, and the years to come are only expected
   for (const c of later) if (c.source.startsWith('UN') && Number(c.year) <= NOW) add(c, 'UN');
-  return places.flatMap((p) => {
+  return places.flatMap((p): City[] => {
     const books = all.get(p.place_id);
     if (!books || !p.lat) return [];
-    return {
+    const full = `${p.name}, ${p.country}`;
+    const city = {
       id: `city-${p.place_id}`,
-      names: namesOf(NAMES[`${p.name}, ${p.country}`] ?? NAMES[p.name] ?? p.name),
-      at: MOVED[p.name] ?? ([Number(p.lon), Number(p.lat)] as const),
+      names: namesOf(NAMES[full] ?? NAMES[p.name] ?? p.name),
+      at: MOVED[full] ?? MOVED[p.name] ?? ([Number(p.lon), Number(p.lat)] as const),
       ...agreed(books.values()),
     };
+    const other = APART[full] ?? APART[p.name];
+    if (!other) return [city];
+    const n = city.years.findIndex((y) => y > other.after);
+    const [early, late] = [
+      { years: city.years.slice(0, n), people: city.people.slice(0, n) },
+      { years: city.years.slice(n), people: city.people.slice(n) },
+    ];
+    return [
+      { ...city, ...early },
+      { id: `${city.id}-later`, names: namesOf(other.name), at: other.at, ...late },
+    ];
   });
 }
 
