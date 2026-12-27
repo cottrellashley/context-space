@@ -4,17 +4,26 @@ This is the form that everything in the universe takes, and the one rule that de
 
 The code is in `packages/records`. What the form taught us on the way is in [records.md](records.md).
 
-## The universe is five settings
+## Two worlds, and the concept that joins them
 
-| Setting | What it is | How it is changed |
+There are two worlds to look at, the universe and the mind. Each has the same four settings, and they are its own. Whatever is done in one leaves the other where it is, so the mind can be at 1905 while the universe is at the first stars.
+
+| Setting of each world | What it is | How it is changed |
 | --- | --- | --- |
-| object | What is held: the Earth, a star, the galaxy | The mini-map, or a touch |
-| across | How wide the view is, in metres | Zoom |
+| object | What is held: the Earth or a star in the universe, a field or a subject in the mind | The mini-map, or a touch |
+| across | How wide the view is. That is in metres in the universe, and 1 is the whole map in the mind | Zoom |
 | year | The date | The line of time |
-| lens | Which tags are looked at | The lenses, or any tag |
-| picked | What was touched last | A touch, or a link in a page |
+| at | What is in the middle of the view | A drag |
 
-Two more follow from these and are never set by hand. `at` is what is in the middle of the view. `stretch` is how many years round the date hold as much change as a person can take in, and it also gives the speed of time.
+| Setting of both | What it is | How it is changed |
+| --- | --- | --- |
+| picked | The concept that the reader is with. Each world shows it in its own way | A touch, or a link in a page |
+| lens | Which tags are looked at | The lenses, or any tag |
+| shown | Which of the two are on the page | Opening or closing one of them |
+
+- To go to a concept is to go to it in both worlds. A world that has nothing of it stays as it is.
+- `stretch` is never set by hand. It is how many years round the date hold as much change as a person can take in, and it gives the speed of time. Each world has its own.
+- What can be chosen of a type depends on the date: there is no Earth before the Earth. A thing that stands for its kind, such as a supergiant, can be chosen since there have been such things.
 
 ## Everything else is an asset
 
@@ -90,6 +99,7 @@ Tags are the words that say what a thing is and what it is about. They are in on
 - **The rest say what it is about.** These are all under `subject`: physics, chemistry, computer science, warfare. Franklin is `human`, and about `electricity` and `politics`.
 - **A tag never repeats a coordinate.** There is no tag for the 1770s or for France, because the dates and the place say so.
 - **A wider tag is never written beside a narrower one.** It follows by itself.
+- **A tag can say since when there have been such things.** That is `when`, with its `source`. There were stars long before the oldest star that is here.
 
 They take the place of the fixed types and kinds, which are gone from the data. A lens is now a short list of tags with a name, and only the ones worth offering are in `lenses.json`. Any other tag works as a lens too. Search looks at names and at tags, so "human electricity" finds Franklin.
 

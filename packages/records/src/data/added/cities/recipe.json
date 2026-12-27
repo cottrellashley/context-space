@@ -78,7 +78,7 @@
  {"id": "chicago", "tags": ["city"], "name": "Chicago", "say": "It grew on meat packing from about 400,000 people in 1875 to 3.6 million in 1925. The first modern skyscraper stood here.", "when": "1833~/..", "matters": {"across": 6000000.0, "over": 4000}, "map": {"region": "history", "complexity": 0.65}, "arrive": {"when": "1893", "across": 2500000.0}, "source": "os-us-urban", "note": "The founding year is from general knowledge.", "where": [{"at": {"on": "earth", "point": [-87.65, 41.85]}, "source": "city-sizes", "sure": "guess"}], "same": {"atlas": "city-295"}}
 ],
 "tags": {
- "city": {"name": "City", "means": "A city, or a town that mattered as one.", "in": ["place"], "look": {"face": "caps", "rank": 9, "touch": "visit"}}
+ "city": {"name": "City", "means": "A city, or a town that mattered as one.", "when": "-8299~/..", "source": "os-neolithic-cities", "sure": "likely", "in": ["place"], "look": {"face": "caps", "rank": 9, "touch": "visit"}}
 },
 "sources": {
  "city-sizes": {"title": "City places and sizes from Chandler, Modelski and the United Nations", "url": "https://doi.org/10.5281/zenodo.24134676", "read": "2026-12-26"},

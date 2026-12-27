@@ -1,5 +1,6 @@
+import type { Source, Thing } from '@hkp/chosen';
 import { type Atlas, atlasOf, type Finder, type LonLat, type Mark } from '@hkp/finder';
-import { type Entry, looks, type Records, readWhen, sayYear } from '@hkp/records';
+import { type Entry, looks, type Records, readWhen, sayYear, upward } from '@hkp/records';
 import type { Asset, Loose, Shelf } from './asset.ts';
 
 const OURS = {
@@ -107,7 +108,44 @@ export function recordShelf(records: Records): Shelf {
     // what comes round every year has no first place and no last one, so it is not cut up into marks
     return e.repeats ? [{ asset: is, where: (year) => where(e.id, year) }] : [{ asset: is }];
   });
-  return { atlases, loose, same: records.all.flatMap((e) => Object.values(e.same ?? {})), asset, where };
+  const since = Object.entries(records.tags).flatMap(([id, t]) =>
+    t.when ? [[id, readWhen(t.when).from]] : [],
+  );
+  return {
+    ...{ atlases, loose, asset, where },
+    same: records.all.flatMap((e) => Object.values(e.same ?? {})),
+    since: Object.fromEntries(since),
+    offers: records.all.map((e) => asset(e.id)!),
+  };
+}
+
+/** A small thing in space has no type of its own, so its name says what it is. */
+const typeOf = (t: Thing): string => (t.type === 'small' ? t.id : t.type);
+/**
+ * The few things of the universe that the view can be held on, as something to choose from. What there is to know of one
+ * that has a record as well is in the record.
+ */
+export function chosenShelf(
+  things: readonly Thing[],
+  sources: Readonly<Record<string, Source>>,
+  records: Records,
+): Shelf {
+  const assets = things.map((t): Asset => {
+    const source = sources[t.stages.flatMap((s) => s.sources)[0] ?? ''];
+    const across = t.amounts.across.keys.at(-1)![1] ?? t.amounts.across.keys[0]![1]!;
+    const [from, to] = [NOW - t.began, t.ends === undefined ? Number.POSITIVE_INFINITY : NOW - t.ends];
+    return {
+      ...{ id: t.id, name: t.name, type: typeOf(t), kind: t.kind, on: t.within, from, to, across },
+      tags: upward(records.tags, [typeOf(t), 'space-object']),
+      over: Number.POSITIVE_INFINITY,
+      arrive: { year: Math.min(NOW, to), across: across * 3 },
+      ...{ held: true, links: [], say: t.say },
+      ...(t.since && { since: NOW - t.since.at }),
+      source: source ? { title: source.cite, url: source.url } : OURS.source,
+    };
+  });
+  const byName = new Map(assets.map((a) => [a.id, a]));
+  return { offers: assets, asset: (id) => byName.get(id), where: () => undefined };
 }
 
 /** An atlas from outside. What is known of one of its assets is what is on its mark. */

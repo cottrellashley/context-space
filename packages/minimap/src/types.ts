@@ -26,7 +26,7 @@ export interface Type {
 }
 export type Point = readonly [number, number];
 
-/** The dates that are not in a record are rounded, and set by hand. */
+/** Everything here is set by hand. The dates are rounded: when the first such thing was there to be seen. */
 export const TYPES: readonly Type[] = [
   {
     ...{ id: 'particles', name: 'Particles', tags: ['matter'], from: 13.787e9, size: 1, phase: 0 },

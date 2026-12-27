@@ -118,6 +118,10 @@ export interface Tag {
   readonly means: string;
   /** The wider tags that it is under. What has this tag has those as well. */
   readonly in?: readonly string[];
+  /** Since when there have been such things, whether or not one of them that old is here. */
+  readonly when?: string;
+  readonly source?: string;
+  readonly sure?: 'likely' | 'guess';
   /** How a thing of this sort is marked. Without it, as the nearest wider tag says. */
   readonly look?: Look;
 }

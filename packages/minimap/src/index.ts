@@ -538,7 +538,13 @@ export class MiniMap {
     put(this.#note, cx - R / 2, foot);
     // a narrow disc is full, so this stands under it
     const low = all.length > 0 && this.#most < MOST;
-    put(this.#turn, cx - R / 2, low ? cy + R + 3 : foot + (note ? this.#note.offsetHeight + 3 : 0));
+    put(
+      this.#turn,
+      cx - R / 2,
+      low
+        ? Math.min(cy + R + 3, this.#box[1] + this.#box[3] - 24)
+        : foot + (note ? this.#note.offsetHeight + 3 : 0),
+    );
   }
 
   #draw(lay: Lay): void {

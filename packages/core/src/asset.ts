@@ -35,6 +35,10 @@ export interface Asset {
   readonly source: { readonly title: string; readonly url: string };
   /** It came in with many others, and no person has read it. */
   readonly imported?: boolean;
+  /** It is only told by the object that the view can be held on. Where there is no such object nobody can go to it. */
+  readonly held?: boolean;
+  /** Since which year there have been such things, for one that stands for its whole kind. */
+  readonly since?: number;
 }
 
 /** What an asset was called at a date. */
@@ -62,14 +66,28 @@ export interface Loose {
 
 /** A set of assets, from one place. That is what is put into the universe. */
 export interface Shelf {
-  /** Those that lie on the ground of something, by what they are on. */
-  readonly atlases: Readonly<Record<string, Atlas>>;
+  /** Those that lie on the ground of something, by what they are on. The map of the mind is such a ground as well. */
+  readonly atlases?: Readonly<Record<string, Atlas>>;
   readonly loose?: readonly Loose[];
   /** What these are called in other sets. Where one of them is in such a set as well, only the one here is shown. */
   readonly same?: readonly string[];
+  /** Those that a reader can be offered by their type. */
+  readonly offers?: readonly Asset[];
+  /** Since when there has been anything of a type, by its tag. */
+  readonly since?: Readonly<Record<string, number>>;
   asset(id: string): Asset | undefined;
   /** Where one is on the ground at a date, or was last, or will be first. */
   where(id: string, year: number): LonLat | undefined;
+}
+
+/** Where a concept is on the map of the mind. That goes from -1 to 1 across and down, and is 1 wide. */
+export interface Spot {
+  /** What the view is held on there: a field or a subject. */
+  readonly object: string;
+  readonly at: LonLat;
+  /** The view in which it is seen best, and the widest one in which it is still shown. */
+  readonly across: number;
+  readonly wide?: number;
 }
 
 /** Something that the view can be held on. */

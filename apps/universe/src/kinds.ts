@@ -1,112 +1,79 @@
 import { fields } from '@hkp/border';
-import { thing } from '@hkp/chosen';
+import type { Asset } from '@hkp/core';
 import type { Kind, Type } from '@hkp/minimap';
-import { places } from './places.ts';
-import { NOW, records } from './universe.ts';
+import { NOW, universe } from './universe.ts';
 
-/** What can be on a disc: something that can be gone to, with its tags and the years between which it exists. */
-interface Known extends Kind {
-  readonly tags: readonly string[];
-  readonly from: number;
-  readonly to: number;
-}
-/** What the discs call the bodies: by their kind where we show one of many, and by name where there is one. */
-const CALLED: Readonly<Record<string, readonly [tag: string, name: string, gloss?: string]>> = {
-  earth: ['planet', 'The Earth'],
-  sun: ['star', 'The Sun'],
-  moon: ['moon', 'The Moon'],
-  supergiant: ['star', 'Supergiant', 'Betelgeuse'],
-  'black-hole': ['black-hole', 'Black hole', 'Cygnus X-1'],
-  'neutron-star': ['star', 'Neutron star', 'the Crab pulsar'],
-  mars: ['planet', 'Mars'],
-  exoplanet: ['planet', 'Exoplanet', 'TRAPPIST-1 e'],
-  'red-dwarf': ['star', 'Red dwarf', 'Proxima Centauri'],
-  'sagittarius-a': ['black-hole', 'Sagittarius A*', 'a giant black hole'],
-  venus: ['planet', 'Venus'],
-  jupiter: ['planet', 'Jupiter'],
-  saturn: ['planet', 'Saturn'],
-  mercury: ['planet', 'Mercury'],
-  uranus: ['planet', 'Uranus'],
-  neptune: ['planet', 'Neptune'],
-  'solar-system': ['system', 'The Solar System'],
-  galaxy: ['galaxy', 'The Milky Way'],
-  universe: ['universe', 'The universe'],
+/**
+ * What the discs of the map hold. The universe says what there is at a date, and here it gets the few words that fit on
+ * a disc: the kind where we show one of many, and the name where there is only one. The first come first.
+ */
+const CALLED: Readonly<Record<string, readonly [name: string, gloss?: string]>> = {
+  earth: ['The Earth'],
+  sun: ['The Sun'],
+  moon: ['The Moon'],
+  supergiant: ['Supergiant', 'Betelgeuse'],
+  'black-hole': ['Black hole', 'Cygnus X-1'],
+  'neutron-star': ['Neutron star', 'the Crab pulsar'],
+  mars: ['Mars'],
+  exoplanet: ['Exoplanet', 'TRAPPIST-1 e'],
+  'red-dwarf': ['Red dwarf', 'Proxima Centauri'],
+  'sagittarius-a': ['Sagittarius A*', 'a giant black hole'],
+  venus: ['Venus'],
+  jupiter: ['Jupiter'],
+  saturn: ['Saturn'],
+  mercury: ['Mercury'],
+  uranus: ['Uranus'],
+  neptune: ['Neptune'],
 };
-/** Until this the star that is now the Crab pulsar had not burst, so it was no neutron star. */
-const SINCE: Readonly<Record<string, number>> = { 'neutron-star': 972 };
-/** Before writing the first of them were counting and measuring. Logic begins with Aristotle. */
-const FIELD: Readonly<Record<string, number>> = { logic: 2375 };
+const RANK = Object.keys(CALLED);
+const rank = (a: Asset): number => {
+  const i = RANK.indexOf(a.id);
+  return i < 0 ? RANK.length : i;
+};
+/** Before writing, the first of them were counting and measuring. Logic begins with Aristotle. Set by hand. */
+const FIELD: Readonly<Record<string, number>> = { logic: 2375, computing: 90 };
+const ideas = fields.map((f) => ({
+  kind: { id: `mind:${f.id}`, name: f.name },
+  since: FIELD[f.id] ?? 5200,
+}));
 
-const bodies: readonly Known[] = Object.entries(CALLED).flatMap(([id, [tag, name, gloss]]) => {
-  if (!(id in places)) return [];
-  const from = SINCE[id] ?? thing(id)?.began ?? 0;
-  return [{ id, name, tags: [tag], from: NOW - from, to: Number.POSITIVE_INFINITY, ...(gloss && { gloss }) }];
-});
 const year = (y: number): string => {
   const n = Math.floor(y);
   return n > 0 ? String(n) : `${(1 - n).toLocaleString('en-GB')} BC`;
 };
-const written: readonly Known[] = records.all.flatMap((e) => {
-  // what is in the sky is above, under the name that the picture has for it
-  if (e.id in places || ['cygnus-x-1', 'crab-nebula', 'halleys-comet'].includes(e.id)) return [];
-  const { from, to } = records.span(e);
+function dates({ from, to }: Asset): string | undefined {
+  if (from < -1e5 || !Number.isFinite(from)) return undefined;
+  if (!Number.isFinite(to)) return `since ${year(from)}`;
   // a year is counted from its beginning to its end
   const last = to - from > 1 ? to - 0.01 : from;
-  const gloss =
-    from < -1e5 || !Number.isFinite(from)
-      ? undefined
-      : !Number.isFinite(to)
-        ? `since ${year(from)}`
-        : last - from < 1
-          ? year(from)
-          : `${year(from)} to ${year(last)}`;
-  return [{ id: e.id, name: e.name, tags: e.tags ?? [], from, to, ...(gloss && { gloss }) }];
-});
-const ideas: readonly Known[] = fields.map((f) => ({
-  ...{ id: `mind:${f.id}`, name: f.name, tags: ['field'] },
-  ...{ from: NOW - (FIELD[f.id] ?? 5200), to: Number.POSITIVE_INFINITY },
-}));
-const all = [...bodies, ...written, ...ideas];
-
-/** A tag and every narrower one, so that a battle is an event. */
-const wider = (tag: string): readonly string[] => [
-  tag,
-  ...((records.tags[tag] as { in?: readonly string[] } | undefined)?.in ?? []).flatMap(wider),
-];
-const byType = new Map<string, readonly Known[]>();
-const of = (type: Type): readonly Known[] => {
-  let list = byType.get(type.id);
-  if (!list) {
-    list = all.filter((k) => k.tags.flatMap(wider).some((t) => type.tags.includes(t)));
-    byType.set(type.id, list);
-  }
-  return list;
-};
-const slack = (type: Type, ago: number): number =>
-  type.within ? Math.max(type.within[0], ago * type.within[1]) : 0;
-
-/** Everything of a type that exists at a date. A stand-in until the core answers this itself. */
-export function kindsAt(type: Type, ago: number): readonly Kind[] {
-  const [y, s] = [NOW - ago, slack(type, ago)];
-  const near = of(type).filter((k) => k.from <= y + s && k.to >= y - s);
-  if (!type.within) return near;
-  return [...near].sort((a, b) => Math.abs(a.from - y) - Math.abs(b.from - y));
+  return last - from < 1 ? year(from) : `${year(from)} to ${year(last)}`;
 }
-/** Whether something exists at a date. */
-export const thereAt = (id: string, ago: number): boolean =>
-  all.some((k) => k.id === id && k.from <= NOW - ago && k.to >= NOW - ago);
+const told = (a: Asset): Kind => {
+  const [name, gloss] = CALLED[a.id] ?? [a.name, dates(a)];
+  return { id: a.id, name, ...(gloss && { gloss }) };
+};
+
+/** Everything of a type that exists at a date. */
+export function kindsAt(type: Type, ago: number): readonly Kind[] {
+  if (type.id === 'ideas') return ideas.filter((i) => ago <= i.since).map((i) => i.kind);
+  const within = type.within ? Math.max(type.within[0], ago * type.within[1]) : 0;
+  const list = universe
+    .kinds(type.tags, NOW - ago, { within })
+    // of some it is not written since when they are there, so they cannot be placed
+    .filter((a) => Number.isFinite(a.from))
+    .sort((a, b) => rank(a) - rank(b));
+  const all = list.map(told);
+  // there is one of these, and it is no kind of anything
+  return type.id === 'galaxies' ? [...all, { id: 'universe', name: 'The universe' }] : all;
+}
 /** The nearest date, in years before today, at which there is anything of a type. */
 export function nearestTo(type: Type, ago: number): number | undefined {
-  let best: number | undefined;
-  for (const { from, to } of of(type)) {
-    const middle = Number.isFinite(to) && Number.isFinite(from) ? (from + to) / 2 : from + 1;
-    const t = NOW - (Number.isFinite(from) ? middle : to);
-    if (
-      t >= 0 &&
-      (best === undefined ||
-        Math.abs(Math.log((t + 30) / (ago + 30))) < Math.abs(Math.log((best + 30) / (ago + 30))))
-    )
-      best = t;
-  }
-  return best;
+  if (type.id === 'ideas') return 5000;
+  const y = universe.nearest(type.tags, NOW - ago);
+  return y === undefined ? undefined : Math.max(0, NOW - y);
+}
+/** Whether this very thing exists at a date, and not only others of its kind. */
+export function thereAt(id: string, ago: number): boolean {
+  const a = universe.asset(id);
+  return !a || (a.from <= NOW - ago && a.to >= NOW - ago && !(id === 'neutron-star' && ago > 972));
 }

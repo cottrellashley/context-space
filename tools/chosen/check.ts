@@ -35,6 +35,8 @@ export interface Thing {
   within: string | null;
   began: number;
   between: [number, number];
+  /** For what stands for its kind: when there were first such things. */
+  since?: { at: number; sure: Sure; source: string[]; note: string };
   ends: number | null;
   before: { from: number; to: number; show: string; across: number; say: string }[];
   amounts: Record<string, { between: 'log' | 'linear'; points: Point[] }>;
@@ -110,6 +112,13 @@ export function problemsIn(file: Evidence, ids: ReadonlySet<string>): string[] {
       if (b.to !== (t.before[i + 1]?.from ?? t.began)) out.push(`${w}: before ${b.show} leaves a gap`);
       words(`${w} before`, b.say);
     });
+
+    if (t.since) {
+      if (!(t.since.at >= t.began)) out.push(`${w}: is older than the first of its kind`);
+      if (!t.since.note) out.push(`${w} since: no note`);
+      sourced(`${w} since`, t.since.source, t.since.sure);
+      words(`${w} since`, t.since.note);
+    }
 
     if (!t.amounts.across) out.push(`${w}: has no size`);
     for (const [name, a] of Object.entries(t.amounts)) {
