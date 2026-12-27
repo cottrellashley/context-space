@@ -1,0 +1,49 @@
+{
+  "id": "venus",
+  "name": "Venus",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    6051800.0,
+    6051800.0
+  ],
+  "across": "242072 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "0.72333566 au",
+    "eccentricity": 0.00677672,
+    "inclination": 3.39467605,
+    "node": 76.67984255,
+    "nearest": 54.92262463,
+    "start": 50.37663232,
+    "days": 224.700811469,
+    "drift": {
+      "node": -0.27769418,
+      "nearest": 0.28037747
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      0.018690814,
+      0.010872523,
+      0.999766194
+    ],
+    "days": -243.0184839859,
+    "start": 42.55133
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}
