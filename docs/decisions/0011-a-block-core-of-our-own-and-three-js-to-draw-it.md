@@ -1,6 +1,7 @@
 # 11. A block core of our own, and Three.js to draw it
 
-27 December 2026. Proposed. It takes the place of [note 2](0002-our-own-engine.md) once the owner agrees. Nothing has been moved.
+27 December 2026. **Withdrawn the same day.** The engine is being rebuilt from the ground up, and that work chooses what draws it. The numbers below
+stand. What they do not show is in the [handover](../handover-block-core.md).
 
 **The choice.** The universe is held as a block of space and time by a small core that is ours. Three.js draws it, through
 WebGPU, on computers only. PlayCanvas and Babylon.js would draw it as fast. The gain is in how the world is held and not in who
