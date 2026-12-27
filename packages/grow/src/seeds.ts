@@ -723,6 +723,7 @@ export class Seeds {
     return {
       ...{ id: nameOf(cell), cell, level: cell.level, at: toLonLat(middle), wide },
       ...{ ground: g.ground, things: g.things(this.names), streets: g.streets() },
+      squares: [...g.squares.values()],
       ...{
         setting,
         settings: all.map((k) => k.setting),

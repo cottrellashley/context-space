@@ -98,7 +98,8 @@ Each says at its top what to download.
   than many historians now think. Which land in a region was the best for fields is judged once, over the last 2,000 years.
 - **A region has one way to build for all of it.** So the few farmers of Mongolia have Chinese houses in the north as in the south.
 - **Of the real towns only the large ones are known.** The books count cities, mostly from about 10,000 people on. All smaller towns and
-  villages are where chance puts them. A known town has its true place and its size by a rule, and its streets are made up.
+  villages are where chance puts them. A known town has its true place and its size by a rule, and its streets are made up. So are its
+  squares, and what stands on them: a temple in Rome is one as Rome had them, and not a certain one.
 - **Wells and good soil do not draw people yet** within a cell of half a degree, but villages lie near water.
 - **Fields hold fewer stems than real ones**, about a quarter, as the wheat of Philadelphia does.
 - **The height of the sea in the age of dinosaurs is not settled.** World curves give about 220 metres above today, and the rocks of New Jersey about 70. The

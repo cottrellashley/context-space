@@ -80,7 +80,7 @@ describe('the land', () => {
     for (const t of left) expect(apart(t.at, middle)).toBeGreaterThan(30);
   });
 
-  it('has houses along the streets, and people in them', () => {
+  it('has houses along the streets, and people in them and on the squares', () => {
     const tile = grow(TOWN, 15);
     const { over, up, wide, turn, x, y } = tile.streets!;
     const frame = frameAt(fromLonLat(tile.at));
@@ -92,13 +92,30 @@ describe('the land', () => {
       ];
       return ((a % over) + over) % over < wide || ((b % up) + up) % up < wide;
     };
+    // the squares round it, told from the middle of this tile
+    const squares = [-1, 0, 1].flatMap((di) =>
+      [-1, 0, 1].flatMap((dj) => {
+        const { i, j, ...on } = tile.cell;
+        const other = seeds.grow({ ...on, i: i + di, j: j + dj }, tile.from, tile.to)!;
+        const [e, n] = inFrame(frame, fromLonLat(other.at), RADIUS);
+        return other.squares.map((s) => ({ ...s, at: [s.at[0] + e, s.at[1] + n] as const }));
+      }),
+    );
+    const onSquare = (at: LonLat): boolean => {
+      const [e, n] = inFrame(frame, fromLonLat(at), RADIUS);
+      return squares.some((s) => {
+        const [x, y, c, q] = [e - s.at[0], n - s.at[1], Math.cos(s.turn), Math.sin(s.turn)];
+        return Math.abs(x * c + y * q) < s.long / 2 + 1 && Math.abs(y * c - x * q) < s.deep / 2 + 1;
+      });
+    };
     const things = thingsOn(tile).concat(thingsOn(grow(TOWN, 17)));
     const houses = things.filter((t) => t.kind === 'house');
     const people = things.filter((t) => t.kind === 'person');
     expect(houses.length).toBeGreaterThan(20);
     expect(people.length).toBeGreaterThan(5);
-    expect(houses.filter((t) => inStreet(t.at))).toEqual([]);
-    expect(people.filter((t) => !inStreet(t.at))).toEqual([]);
+    expect(houses.filter((t) => inStreet(t.at) || onSquare(t.at))).toEqual([]);
+    expect(people.filter((t) => !inStreet(t.at) && !onSquare(t.at))).toEqual([]);
+    expect(people.filter((t) => onSquare(t.at)).length).toBeGreaterThan(0);
   });
 });
 

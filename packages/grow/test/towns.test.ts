@@ -6,7 +6,7 @@ import { shown } from '../src/show.ts';
 import { TILE } from '../src/sown.ts';
 import { nature } from '../src/testing/nature.ts';
 import { apart, named, RADIUS, thingsOn } from '../src/testing/things.ts';
-import type { Tile } from '../src/tile.ts';
+import type { Square, Tile } from '../src/tile.ts';
 import { townFinder, wideIn } from '../src/towns.ts';
 
 /** A city in the woods. It is founded in the year 1000, is 4 km wide in 1500, and is gone in 1650. */
@@ -226,6 +226,102 @@ describe('a town that is known', () => {
     const houses = [...early!].filter(([, t]) => t.kind === 'house' && t.to > 1480.05);
     expect(houses.length).toBeGreaterThan(10);
     for (const [name, house] of houses) expect(late!.get(name)?.at, name).toEqual(house.at);
+  });
+});
+
+describe('the squares of a town', () => {
+  /** The city with so many temples on a square kilometre, and with streets that run some way. */
+  const withTemples = (many: number, plan: Partial<Streets> = {}): Seeds => {
+    const all = withTowns([CITY], { streets: 'grid' });
+    const settings = all.settings.map((s): Setting => {
+      const patches = s.patches.map((p): Patch => {
+        if (p.cover !== 'town' || !p.plan) return p;
+        return { ...p, plan: { ...p.plan, ...plan }, holds: [...p.holds, { kind: 'temple', many }] };
+      });
+      return { ...s, patches };
+    });
+    const temple = { high: [12, 18], wide: [18, 26], life: [300, 500], built: true, deep: 1.5 } as const;
+    return new Seeds({ ...all, kinds: { ...all.kinds, temple }, settings });
+  };
+  /** Where something is on a square: how far along it from its middle, and how far across. */
+  const on = ({ at, turn }: Square, x: number, y: number): readonly [number, number] => {
+    const [e, n, c, s] = [x - at[0], y - at[1], Math.cos(turn), Math.sin(turn)];
+    return [e * c + n * s, n * c - e * s];
+  };
+  const spotsOf = (tile: Tile, kind: string): (readonly [number, number])[] =>
+    tile.things.runs
+      .filter((r) => r.kind === kind)
+      .flatMap(({ first, count }) =>
+        Array.from({ length: count }, (_, i) => {
+          const k = (first + i) * 3;
+          return [tile.things.at[k]!, tile.things.at[k + 1]!] as const;
+        }),
+      );
+
+  it.each([0, 30, 60, 100, 200, 300])(
+    'are free but for a temple that looks south: streets at %i°',
+    (turn) => {
+      const tile = grow(withTemples(6, { turn }), CITY.at, 13, 1500);
+      expect(tile.squares.length).toBeGreaterThan(6);
+      const [houses, temples] = [spotsOf(tile, 'house'), spotsOf(tile, 'temple')];
+      for (const square of tile.squares) {
+        const { long, deep, great } = square;
+        const inside = ([x, y]: readonly [number, number], room = 0): boolean => {
+          const [u, v] = on(square, x, y);
+          return Math.abs(u) < long / 2 - room && Math.abs(v) < deep / 2 - room;
+        };
+        expect(houses.filter((p) => inside(p))).toEqual([]);
+        if (!great) continue;
+        expect(inside(great.at, Math.min(great.wide, great.deep) / 2 - 1)).toBe(true);
+        expect(great.at[1]).toBeGreaterThan(square.at[1]);
+        expect(Math.sin(great.turn)).toBeLessThan(-0.7);
+        expect(great.deep / great.wide).toBeCloseTo(1.5);
+        expect(temples.some(([x, y]) => Math.hypot(x - great.at[0], y - great.at[1]) < 0.01)).toBe(true);
+      }
+      expect(tile.squares.filter((s) => s.great).length).toBeGreaterThan(2);
+      // a temple whose square has its middle on the next tile is on this one only in part
+      expect(temples.length).toBeGreaterThanOrEqual(tile.squares.filter((s) => s.great).length);
+    },
+  );
+
+  /** All squares of some tiles by where they are on the Earth. */
+  const where = (tiles: readonly Tile[]): LonLat[] =>
+    tiles.flatMap((t) => t.squares.map((s) => from(t.at, ...s.at)));
+  const four = (seeds: Seeds, { cell, from: a, to }: Tile): Tile[] =>
+    [0, 1, 2, 3].map((k) => {
+      const { side, level, i, j } = cell;
+      return seeds.grow({ side, level: level + 1, i: i * 2 + (k & 1), j: j * 2 + (k >> 1) }, a, to)!;
+    });
+  it('are the same from closer by', () => {
+    const seeds = withTemples(6);
+    const far = grow(seeds, CITY.at, 13, 1500);
+    const [known, finer] = [where([far]), where(four(seeds, far))];
+    expect(finer.length).toBe(known.length);
+    for (const at of known) expect(Math.min(...finer.map((o) => apart(o, at)))).toBeLessThan(0.01);
+  });
+
+  it('stay where they are when other things are built there', () => {
+    const [few, many] = [0, 12].map((n) => where([grow(withTemples(n), CITY.at, 13, 1500)]));
+    expect(few!.length).toBeGreaterThan(4);
+    expect(many!.length).toBeGreaterThan(few!.length);
+    for (const at of few!) expect(Math.min(...many!.map((o) => apart(o, at)))).toBeLessThan(0.01);
+  });
+
+  it('are as many as the plan says, and none are told of from far off', () => {
+    // how many there are within 1.2 km of the middle of the town
+    const count = (squares: number): number => {
+      const seeds = withTemples(0, { squares });
+      const { cell, from: a, to } = grow(seeds, CITY.at, 13, 1500);
+      const round = [-2, -1, 0, 1, 2].flatMap((di) =>
+        [-2, -1, 0, 1, 2].map((dj) => seeds.grow({ ...cell, i: cell.i + di, j: cell.j + dj }, a, to)!),
+      );
+      return where(round).filter((at) => apart(at, CITY.at) < 1200).length;
+    };
+    expect(count(0)).toBe(0);
+    const each = count(20) / (Math.PI * 1.2 ** 2);
+    expect(each).toBeGreaterThan(15);
+    expect(each).toBeLessThan(25);
+    expect(grow(withTemples(6), CITY.at, 11, 1500).squares).toEqual([]);
   });
 });
 

@@ -221,6 +221,7 @@ const draw = (k: Kind) => ({
   grows: k.grows,
   ...(k.moves ? { moves: k.moves } : {}),
   ...(BUILT.has(k.shape) ? { built: true } : {}),
+  ...(k.form?.plan === 'long' ? { deep: k.form.like === 'pylon-temple' ? 1.3 : 0.5 } : {}),
   // the widest view in which one of them may stand for the rest
   ...(TREES.has(k.shape) ? { across: 4e6 } : k.shape === 'house' ? { across: 6e4 } : {}),
   ...(k.made[0] ? { made: k.made[0] } : {}),

@@ -1,6 +1,7 @@
 import { EARTH, SIDE } from './cells.ts';
 import { mix, seedOf, share } from './chance.ts';
 import type { Kind, Nature, Patch, Setting, Streets } from './rules.ts';
+import { placesIn } from './streets.ts';
 
 /** A tile has 2 to the power of `ROOM` squares along each side, and is drawn at most so many pixels wide. */
 export const [ROOM, TILE] = [4, 384];
@@ -8,6 +9,21 @@ export const [ROOM, TILE] = [4, 384];
 const PAGE = 1000;
 /** So much of the time there is something where there can be. Then it is gone, and the next one has not come yet. */
 const THERE = 0.88;
+/** A house that is at least so wide on average, and of which there are no more than so many on a square kilometre, is a great one. */
+const [GREAT, FEW] = [15, 40];
+/** In a view that is wider than this, in metres, a town is only its houses. */
+const SEEN = 1e4;
+/** So many squares a town has on a square kilometre, if nothing else is said, and at most so much of it is open in all. */
+const [SQUARES, MOST] = [8, 0.25];
+
+/** Where the squares of a town are: the places in its plan that have no houses. */
+export interface Opened {
+  /** What a place is told by. It is the same for the same plan, so a square stays where it is from one age to the next. */
+  readonly salt: number;
+  /** The part of all places that are open, and the part of all that have a great building at one side. */
+  readonly part: number;
+  readonly great: number;
+}
 
 /** The level of the squares that a view of so many metres to a pixel is made of. It goes up as one comes closer. */
 export const levelOf = (metres: number, radius = EARTH): number =>
@@ -35,6 +51,10 @@ export interface Sown {
   readonly moves: boolean;
   readonly built: boolean;
   readonly plan: Streets | undefined;
+  /** The squares, if it is in a town. */
+  readonly open: Opened | undefined;
+  /** Whether each of them has a square for itself. */
+  readonly great: boolean;
   /** The years in which there were any at all. */
   readonly since: number;
   readonly until: number;
@@ -91,7 +111,13 @@ function rowsOf(nature: Nature, setting: Setting, kinds: readonly string[], radi
       if (!kind) throw new Error(`${setting.id}: nobody has said what a ${h.kind} is`);
       return { ...h, is: kind, number: kinds.indexOf(h.kind) };
     });
-    const one = (of: typeof rows, plan?: Streets): Sown => {
+    const housed = patch.plan ? rows.filter((r) => r.is.built) : [];
+    // what is large, and of which there are few, stands on a square
+    const large = housed.filter((r) => r.many > 0 && r.many <= FEW && middle(r.is.wide) >= GREAT);
+    const great = large.length < housed.length ? large : [];
+    const open = patch.plan && openIn(patch.plan, great);
+    const across = (of: typeof rows): number => Math.max(...of.map((r) => acrossOf(r.is)));
+    const one = (of: typeof rows, plan?: Streets, seen = across(of)): Sown => {
       const life = Math.min(...of.map((r) => (r.is.life ? middle(r.is.life) : Number.POSITIVE_INFINITY)));
       const total = of.reduce((s, r) => s + r.many, 0);
       const many = (total * ground) / (life === Number.POSITIVE_INFINITY ? 1 : THERE);
@@ -100,24 +126,42 @@ function rowsOf(nature: Nature, setting: Setting, kinds: readonly string[], radi
       const name = `${patch.cover} ${of.map((r) => r.kind)} ${plan ? JSON.stringify(plan) : ''}`;
       let sum = 0;
       return {
-        ...{ patch: n, plan, salt: seedOf(name), level, part: many / 4 ** level, deep: 0, life },
+        ...{ patch: n, plan, open, great: false, salt: seedOf(name) },
+        ...{ level, part: many / 4 ** level, deep: 0, life },
         of: of.map((r) => {
           sum += r.many / total;
           return { kind: r.number, upTo: sum };
         }),
-        first: levelOf(Math.max(...of.map((r) => acrossOf(r.is))) / PAGE, radius),
+        first: levelOf(seen / PAGE, radius),
         since: Math.min(...of.map((r) => r.from ?? Number.NEGATIVE_INFINITY)),
         until: Math.max(...of.map((r) => r.to ?? Number.POSITIVE_INFINITY)),
         moves: of.some((r) => !!r.is.moves),
         built: of.some((r) => !!r.is.built),
       };
     };
-    const housed = patch.plan ? rows.filter((r) => r.is.built) : [];
+    const small = housed.filter((r) => !great.includes(r));
     return [
-      ...(housed.length ? [one(housed, patch.plan)] : []),
+      ...(small.length ? [one(small, patch.plan, across(housed))] : []),
+      // these are not sown over the ground: each square has one or none
+      ...(great.length
+        ? [
+            {
+              ...one(great, patch.plan, Math.min(SEEN, across(great))),
+              ...{ great: true, level: 0, part: open!.great },
+            },
+          ]
+        : []),
       ...rows.filter((r) => !housed.includes(r) && r.many > 0).map((r) => one([r])),
     ];
   });
+}
+
+/** How much of a town is open, so that there is a square for every great building and some more. */
+function openIn(plan: Streets, great: readonly { readonly many: number }[]): Opened {
+  const places = placesIn(plan);
+  const part = Math.min(MOST, great.reduce((s, r) => s + r.many, 0) / THERE / places);
+  const more = (plan.squares ?? SQUARES) / places;
+  return { salt: seedOf(`squares ${JSON.stringify(plan)}`), part: Math.min(MOST, part + more), great: part };
 }
 
 /** Something in one square: when it came and went, and the number that everything else about it is taken from. */

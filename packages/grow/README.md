@@ -28,6 +28,8 @@ A tile is a square of land, at most 384 pixels wide on the screen. None lies on 
 - `things`: everything that stands or walks on it, as columns, one kind after another (`runs`), so that each kind can be drawn
   with one call for many copies.
 - `streets`: how the streets of a town cross it, for whoever draws the ground.
+- `squares`: the open squares of that town, and the great building on each, for whoever looks for a good place to stand. Only
+  tiles less than 4 km wide have them.
 
 A few trees stand for the whole forest when it is seen from far off. `shown(rank, far, fine)` says how strongly each thing is
 there, `drawn(high, far, fine)` how large to draw it, and `grown(year, from, to, grows)` how much of its height it has at a
@@ -56,6 +58,11 @@ side of the mathematics can show the same rows.
 Towns, dams and lakes change in a year that is known. Every tile says in `quiet` since when and until when all of them stay as
 they are on it. Woods can follow the date in steps, so `year` in `look` may be some years off, but with the exact `date` beside it
 the tiles whose time is over are grown anew, and only those. A town gets larger by a tenth at a time.
+
+In a town some of the blocks have no houses, so that there is a square: 8 on a square kilometre, or as many as the plan says in
+`squares`. Whatever is built, at least 15 m wide and rare, such as a temple or a church, stands on a square of its own, on the
+side that is furthest north, and looks back over it. `deep` says how deep such a building is against its width. Where the squares
+are depends only on the plan of the streets, so from one age to the next they stay where they are.
 
 When one setting follows another, the land turns piece by piece over `comes` years. A patch that is called the same in both
 stays in the same spots, and the same trees go on standing there. So use the same names for the same sort of land.

@@ -260,6 +260,8 @@ export interface Streets {
   readonly street: number;
   /** Which way the streets run, in degrees from east to north. */
   readonly turn: number;
+  /** How many open squares there are on a square kilometre, besides those that a great building stands on. Without it, 8. */
+  readonly squares?: number;
   /** Where two of them cross. Without it, that is in the middle of the setting. */
   readonly at?: LonLat;
 }
@@ -275,6 +277,8 @@ export interface Kind {
   readonly moves?: number;
   /** It was built, so it stands in the streets where there are any, and nothing else grows where it is. */
   readonly built?: boolean;
+  /** How deep it is against its width, if it was built. Without it, it is as deep as it is wide. */
+  readonly deep?: number;
   /** The widest view, in metres, in which one of them may stand for all the others. */
   readonly across?: number;
   /** What one meets first when one goes into it, such as a leaf or a skin. */
