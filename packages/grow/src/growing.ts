@@ -15,7 +15,7 @@ import {
   wideOf,
 } from './cells.ts';
 import { between, mix, share } from './chance.ts';
-import { asideOf, RIVERS } from './ground.ts';
+import { asideOf, KNOWN, RIVERS } from './ground.ts';
 import { LOOKS, type Streets } from './rules.ts';
 import type { Around, Place, Seeds } from './seeds.ts';
 import { has, type Lived, livedIn, pick, ROOM, type Sown } from './sown.ts';
@@ -116,13 +116,13 @@ export class Growing {
       const { river } = this.#seeds;
       for (let i = 0; place && i < 4; i++) {
         let [far, by] = [place.ground.aside[i]!, place.ground.half(i)];
-        if (mouth && i < 3) [far, by] = [asideOf(i, p, this.#radius), RIVERS[i]!.wide / 2];
-        if (mouth && i === 0 && river) {
+        if (mouth && i < 3) [far, by] = [asideOf(i, p, this.#radius, cell), RIVERS[i]!.wide / 2];
+        if (mouth && i < KNOWN && river) {
           river.look(p);
-          [far, by] = [river.aside, river.half];
+          [far, by] = [river.aside[i]!, river.half[i]!];
         }
         // halfway between two known rivers the side changes, and there must be none between those two points of the net
-        if (i === 0 && river && Math.abs(far) - by > cell * step * 1.5) by = 0;
+        if (i < KNOWN && river && Math.abs(far) - by > cell * step * 1.5) by = 0;
         aside[k * 4 + i] = Math.min(FAR, Math.max(-FAR, far));
         half[k * 4 + i] = by;
       }

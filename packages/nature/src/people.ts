@@ -42,6 +42,11 @@ const OUTSIDE = 0.15;
 const SMALLEST = 1e-6;
 /** No more of any country than this was ever built on. */
 const BUILT = 0.4;
+/**
+ * In a region that is all desert, so many times as much of the wet land is under the plough, on top of what the whole region
+ * has, up to so much of it. That comes to about two thirds for Egypt in the Middle Ages. Ours.
+ */
+const [WATERED, FILLED] = [8, 0.85];
 /** Ground that a field can take, so that water, rock and ice stay as they are. */
 const WILD_TAKEN = new Set(['forest', 'grass', 'scrub', 'swamp', 'marsh']);
 
@@ -124,6 +129,8 @@ export interface Stretch {
   readonly region: string;
   readonly span: readonly [from: number, to: number];
   readonly year: number;
+  /** How much of the land in that region is desert, from 0 to 1. */
+  readonly dry?: number | undefined;
 }
 /** The same for a whole stretch of time at once. */
 export function laid(p: People, setting: Setting, on: Stretch): Setting {
@@ -147,7 +154,9 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
   const now = (of: readonly number[]): number => along(p.totals.at, of, best);
   const digits = (way: Way, of: readonly number[]): number => yearly(p.ways.at, region[way], best, of);
   const [fields, grazing, town] = [
-    now(total.fields) * MOST[zone],
+    // where most of the land is dry, whoever farms does so by the water
+    Math.min(FILLED, now(total.fields) * (zone === 'wet-grass' ? 1 + WATERED * (on.dry ?? 0) : 1)) *
+      MOST[zone],
     now(total.grazing) * GRAZED[zone],
     now(total.town),
   ];
@@ -323,7 +332,7 @@ const alike = (a: Setting, b: Setting): boolean => {
 export function laidThrough(
   p: People,
   setting: Setting,
-  on: Pick<Stretch, 'zone' | 'realm' | 'region'>,
+  on: Pick<Stretch, 'zone' | 'realm' | 'region' | 'dry'>,
 ): Setting[] {
   const out: Setting[] = [];
   STRETCHES.slice(1).forEach((end, i) => {

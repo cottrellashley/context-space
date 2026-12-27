@@ -1,12 +1,14 @@
+type Part = readonly [kind: number, wide: number, name: number, points: readonly number[], river: number];
 /** The great rivers of today, in squares. See tools/nature/rivers.py. */
 export interface GreatRivers {
   readonly step: number;
   readonly kinds: readonly string[];
   readonly names: readonly string[];
-  /** Each part of a river: which of the kinds it is, how many metres wide, which of the names, and its points as steps. */
-  readonly squares: Readonly<
-    Record<string, readonly (readonly [number, number, number, readonly number[]])[]>
-  >;
+  /**
+   * Each part of a river: which of the kinds it is, how many metres wide, which of the names, its points as steps, and which
+   * river it is a part of. Of two that meet, one has an even number and one an odd one. See tools/nature/join.py.
+   */
+  readonly squares: Readonly<Record<string, readonly Part[]>>;
 }
 
 /** Today's courses count for as long as today's kinds of country do. */
@@ -16,26 +18,47 @@ const DAMS = 1930;
 /** Where nobody can tell how wide it was before, in metres. */
 const NARROW = 300;
 
-const middle = (all: number[]): number => all.sort((a, b) => a - b)[all.length >> 1]!;
+const middle = (all: number[]): number | undefined => all.sort((a, b) => a - b)[all.length >> 1];
+/** How long a line of longitudes and latitudes is, in metres. */
+function lengthOf(line: Float32Array): number {
+  let long = 0;
+  for (let i = 2; i < line.length; i += 2) {
+    const flat = Math.cos((line[i + 1]! * Math.PI) / 180);
+    long += Math.hypot((line[i]! - line[i - 2]!) * flat, line[i + 1]! - line[i - 1]!) * 111_195;
+  }
+  return long;
+}
 
 /** The rivers in the form that @hkp/grow takes. */
 export function riversOf({ step, kinds, squares }: GreatRivers) {
   const all = Object.values(squares).flat();
-  const widths = new Map<number, number[]>();
-  for (const [kind, wide, name] of all)
-    if (name && kinds[kind] === 'river') widths.set(name, [...(widths.get(name) ?? []), wide]);
-  const usual = new Map([...widths].map(([name, own]) => [name, middle(own)]));
+  const lines = all.map(([, , , points]) => {
+    const line = new Float32Array(points.length);
+    const at = [0, 0];
+    points.forEach((v, i) => {
+      at[i % 2]! += v;
+      line[i] = at[i % 2]! * step;
+    });
+    return line;
+  });
+  const whole = new Map<number, { long: number; widths: number[] }>();
+  all.forEach(([kind, wide, , , river], n) => {
+    const own = whole.get(river) ?? { long: 0, widths: [] };
+    whole.set(river, own);
+    own.long += lengthOf(lines[n]!);
+    // a lake behind a dam says nothing about how wide the river is
+    if (kinds[kind] !== 'lake') own.widths.push(wide);
+  });
+  const usual = new Map([...whole].map(([n, { long, widths }]) => [n, { long, wide: middle(widths) }]));
   return {
     from: SINCE,
-    lines: all.map(([kind, wide, name, points]) => {
-      const line = new Float32Array(points.length);
-      const at = [0, 0];
-      points.forEach((v, i) => {
-        at[i % 2]! += v;
-        line[i] = at[i % 2]! * step;
-      });
-      const was = Math.min(wide, usual.get(name) ?? NARROW);
-      return { line, wide, ...(kinds[kind] === 'lake' && { before: { until: DAMS, wide: was } }) };
+    lines: all.map(([kind, wide, , , river], n) => {
+      const { long, wide: narrow = Math.min(wide, NARROW) } = usual.get(river)!;
+      const before = { until: DAMS, wide: Math.min(wide, narrow) };
+      return {
+        ...{ line: lines[n]!, wide, side: (river % 2) as 0 | 1, of: { long, wide: narrow } },
+        ...(kinds[kind] === 'lake' && { before }),
+      };
     }),
   };
 }

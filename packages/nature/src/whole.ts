@@ -12,6 +12,8 @@ const THAW = 1200;
 const PEOPLED = 10_000;
 /** A land with less water than this has none of its own. */
 const DRY = 0.008;
+/** Along a river a desert is green, on each side so many times as far as the water is wide, and no further than so many metres. */
+const GREEN = { from: 'desert', to: 'wet-grass', times: 60, most: 8000 } as const;
 const OCEANS = ['atlantic', 'indian-ocean', 'pacific-ocean'] as const;
 /** The numbers on the older map are for steps of so many degrees. */
 const STEP = 5;
@@ -53,8 +55,9 @@ interface Code {
   /** Degrees from the equator, from and to. */
   readonly belt: readonly [number, number];
   readonly realm?: Realm;
-  /** Which of the regions that archaeologists were asked about it is in. */
+  /** Which of the regions that archaeologists were asked about it is in, and how much of the land there is desert. */
   readonly region?: string;
+  readonly dry?: number;
   readonly half: 'north' | 'south';
 }
 type Row = number[];
@@ -81,6 +84,8 @@ function mapsOf(z: Zones, people?: People) {
     pairs.set(key, code);
     return code;
   };
+  const deserts = z.zones.indexOf(GREEN.from);
+  const lands = new Map<number, [all: number, dry: number]>();
   z.rows.forEach((runs, y) => {
     const lat = 90 - (y + 0.5) * z.cell;
     const off = Math.abs(lat);
@@ -99,6 +104,10 @@ function mapsOf(z: Zones, people?: People) {
         const n = land && people ? regionAt(people.ways, lon, lat) : -1;
         const region = people?.ways.regions[n]?.name;
         const a = region ? pair(south + own, n) : south + (land ? own : sea);
+        if (region) {
+          const [all, dry] = lands.get(n) ?? [0, 0];
+          lands.set(n, [all + 1, dry + +(Math.floor(own / 10) === deserts)]);
+        }
         const b = south + (land ? 1000 + step * 10 + (own % 10) : 2000 + step * 10);
         put(country, a);
         put(belts, b);
@@ -120,7 +129,23 @@ function mapsOf(z: Zones, people?: People) {
     maps.country.push(country);
     maps.belts.push(belts);
   });
-  return { codes, maps };
+  // each desert in a region has a strip of green along its rivers, which may be on the map by itself as well
+  const beside: Record<number, number> = {};
+  const wet = z.zones.indexOf(GREEN.to) * 10;
+  for (const [key, code] of [...pairs]) {
+    const [own, n] = key.split(' ').map(Number) as [number, number];
+    const south = own >= 5000 ? 5000 : 0;
+    if (Math.floor((own - south) / 10) !== deserts) continue;
+    const green = pair(south + wet + (own % 10), n);
+    beside[code] = green;
+    if (!codes.country.has(green))
+      codes.country.set(green, { ...codes.country.get(code)!, code: green, zone: GREEN.to });
+  }
+  for (const [key, code] of pairs) {
+    const [all, dry] = lands.get(Number(key.split(' ')[1]))!;
+    codes.country.set(code, { ...codes.country.get(code)!, dry: dry / all });
+  }
+  return { codes, maps, beside };
 }
 
 /** Whether a setting is for the places that a number stands for. */
@@ -151,7 +176,7 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
  * `country` has under one number when somebody comes near, in about two thousandths of a second.
  */
 export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More = {}) {
-  const { codes, maps } = mapsOf(t.zones, people);
+  const { codes, maps, beside } = mapsOf(t.zones, people);
   const kinds: Rules['kinds'] = {};
   const made = (s: Setting) => {
     // a river that crosses a desert comes from elsewhere, and is known. No others are made up beside it
@@ -198,7 +223,7 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More 
   const lived = (code: number): Placed[] => {
     const c = codes.country.get(code);
     if (!people || !c?.region || !c.zone) return [];
-    const on = { zone: c.zone as Zone, realm: c.realm, region: c.region };
+    const on = { zone: c.zone as Zone, realm: c.realm, region: c.region, dry: c.dry };
     return t.settings
       .filter((s) => 'zone' in s.where && s.where.zone === c.zone)
       .flatMap((s) => laidThrough(people, only(s, c.realm, c.half), on))
@@ -220,6 +245,7 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More 
       {
         ...{ name: 'country', cell: t.zones.cell, rows: maps.country, sea: sea('country') },
         ...{ from: NOW, comes: THAW },
+        ...(people && rivers && { beside: { as: beside, times: GREEN.times, most: GREEN.most } }),
       },
       { name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW, sea: sea('belts') },
     ],

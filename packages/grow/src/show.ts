@@ -1,5 +1,5 @@
 import { SIDE } from './cells.ts';
-import { RIVERS } from './ground.ts';
+import { KNOWN, RIVERS } from './ground.ts';
 import { TILE } from './sown.ts';
 
 /**
@@ -19,9 +19,17 @@ export const drawn = (high: number, far: number, fine: number, least = 13): numb
 export const grown = (year: number, from: number, to: number, grows = 0): number =>
   year < from || year > to ? 0 : grows ? 1 - (1 - Math.min(1, (year - from) / grows)) ** 2 : 1;
 
-/** How much of a sort of river is drawn where a pixel is so many metres wide. Brooks would make far land one grey. */
-export const flows = (sort: number, pixel: number): number =>
-  ease((Math.log2(RIVERS[sort]!.apart / pixel) - 4.3) / 1.6);
+/** A great river comes in as half its width gets from the first to the second of these shares of a pixel. */
+const [FAINT, PLAIN] = [0.1, 0.35];
+/**
+ * How much of a sort of river is drawn where a pixel is so many metres wide. Brooks would make far land one grey. But those of
+ * the sorts that can be known are there from as far off as the net has them.
+ */
+export const flows = (sort: number, pixel: number, half: number = RIVERS[sort]!.wide / 2): number =>
+  Math.max(
+    ease((Math.log2(RIVERS[sort]!.apart / pixel) - 4.3) / 1.6),
+    sort < KNOWN ? ease((half / pixel - FAINT) / (PLAIN - FAINT)) : 0,
+  );
 
 /**
  * How much of a spot is river, from 0 to 1, for a shader. It takes what a tile has in `aside` and `half`, and how many metres
@@ -29,7 +37,9 @@ export const flows = (sort: number, pixel: number): number =>
  */
 export const RIVERED = `
 float rivered(vec4 aside, vec4 half_, float pixel) {
-  vec4 strong = smoothstep(0., 1., (log2(vec4(${RIVERS.map((r) => r.apart.toFixed(1)).join(', ')}) / pixel) - 4.3) / 1.6) * step(.01, half_);
+  vec4 strong = smoothstep(0., 1., (log2(vec4(${RIVERS.map((r) => r.apart.toFixed(1)).join(', ')}) / pixel) - 4.3) / 1.6);
+  strong.xy = max(strong.xy, smoothstep(${FAINT.toFixed(2)}, ${PLAIN.toFixed(2)}, half_.xy / pixel));
+  strong *= step(.01, half_);
   vec4 bank = abs(aside) - max(half_, vec4(.55 * pixel)), wet = strong * smoothstep(.5 * pixel, -.5 * pixel, bank);
   return max(max(wet.x, wet.y), max(wet.z, wet.w));
 }

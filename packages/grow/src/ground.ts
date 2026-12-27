@@ -1,7 +1,7 @@
 import { EARTH, frameAt, fromLonLat, type LonLat, toLonLat, type Vec } from './cells.ts';
-import { land, seedOf, share } from './chance.ts';
+import { hills, land, seedOf, share } from './chance.ts';
 import type { Lay } from './lay.ts';
-import type { River } from './rivers.ts';
+import { REACH, type River } from './rivers.ts';
 import { LOOKS, type Patch, type Setting, type Shape } from './rules.ts';
 import type { Tile } from './tile.ts';
 
@@ -63,6 +63,17 @@ export const RIVERS = [
   { apart: 4500, wide: 14, valley: 350, seed: seedOf('stream') },
   { apart: 6000, wide: 90, valley: 600, seed: seedOf('river in wet land') },
 ] as const;
+/** The first ones are not made up where the real ones are known: those are kept in as many sorts, so that two can meet. */
+export const KNOWN = 2;
+/**
+ * But the known ones are only the great ones. So the second sort is there as well, that much narrower, wherever it is further
+ * than so many metres from any known one of its own sort. Towards that it dries up.
+ */
+const [LESSER, GIVES] = [0.45, 7000];
+/** Most of the water of a wet land is in its great rivers, and so much narrower are the others. */
+const FEW_LEFT = 0.35;
+/** A river bends, each bend about so many times as long as the water is wide, and swings out by up to so many times. */
+const [BEND, SWING] = [12, 4.5];
 /** How steep such chance is where it is 0, and how long all those lines are together on a square that is 1 wide. */
 const [STEEP, LONG] = [0.847, 1.527];
 /** From how much water on the land there are the last ones, and how much the others are of it by themselves. */
@@ -122,7 +133,7 @@ export class Ground {
   #worn = 1;
   /** How much of the smaller rivers there is at the last spot, and half the width of the known one that is nearest. */
   #thin = 1;
-  #great = 0;
+  readonly #great = new Float64Array(KNOWN);
   /** How far the last spot is from the middle of each sort of river, in metres. The sign says on which side it is. */
   readonly aside = new Float64Array(RIVERS.length);
   /** How far a spot is inside each of the looks, in metres: by what is known, and by what was made up. */
@@ -268,16 +279,20 @@ export class Ground {
     const river = this.#river;
     if (river) {
       river.look(p);
-      this.#great = river.half;
+      this.#great.set(river.half);
     }
     if (this.#stream >= 0 || river) {
       for (let i = 0; i < RIVERS.length; i++) {
-        const known = i === 0 && river;
-        if (!known && this.#stream < 0) break;
         const { apart, valley } = RIVERS[i]!;
+        let known = i < KNOWN && river ? river.aside[i]! : undefined;
+        if (i === 1 && Math.abs(known ?? 0) > GIVES && this.#stream >= 0 && cell * PLAIN < apart) {
+          this.#great[i] = this.#usual(i) * LESSER * ease((Math.abs(known!) - GIVES) / (REACH - GIVES));
+          known = undefined;
+        }
+        if (known === undefined && this.#stream < 0) break;
         const half = this.half(i);
-        if (!half || (!known && cell * PLAIN > apart)) continue;
-        const aside = known ? known.aside : asideOf(i, p, this.#radius);
+        if (!half || (known === undefined && cell * PLAIN > apart)) continue;
+        const aside = known ?? asideOf(i, p, this.#radius, cell);
         this.aside[i] = aside;
         const bank = Math.abs(aside) - half;
         off = Math.min(off, bank);
@@ -289,9 +304,13 @@ export class Ground {
   }
   /** Half the width of one sort of river here, in metres. */
   half(i: number): number {
-    if (i === 0 && this.#river) return this.#great;
+    return i < KNOWN && this.#river ? this.#great[i]! : this.#usual(i);
+  }
+  /** The same for one that is made up. */
+  #usual(i: number): number {
     if (this.#stream < 0) return 0;
-    return (RIVERS[i]!.wide / 2) * this.wet[i < 3 ? 0 : 1] * (i ? this.#thin : 1);
+    const few = i === 3 && this.#river ? FEW_LEFT : 1;
+    return (RIVERS[i]!.wide / 2) * this.wet[i < 3 ? 0 : 1] * (i ? this.#thin : 1) * few;
   }
   /**
    * How high the ground is, in metres. A river has worn down what lies beside it, and its banks are low. So is the shore, which
@@ -498,10 +517,24 @@ function hill(p: Vec, radius: number, cell = 0): number {
   return Math.min(1, Math.max(0, 0.5 + 0.95 * all * land(p[0] * s, p[1] * s, p[2] * s, RELIEF, times)));
 }
 /** How far a spot is from the middle of the nearest river of one sort, in metres, with a sign for the side it is on. */
-export function asideOf(sort: number, p: Vec, radius: number): number {
-  const { apart, seed } = RIVERS[sort]!;
+export function asideOf(sort: number, p: Vec, radius: number, cell = 0): number {
+  const { apart, wide, seed } = RIVERS[sort]!;
   const s = radius / apart;
-  return (land(p[0] * s, p[1] * s, p[2] * s, seed, 2) * apart) / STEEP;
+  const far = (land(p[0] * s, p[1] * s, p[2] * s, seed, 2) * apart) / STEEP;
+  // near the water it is worth it to bend it, and far from it nobody could tell
+  const swing = wide * SWING;
+  const near = 1 - ease(Math.abs(far) / swing / 4 - 1);
+  if (!near || cell > wide * BEND * 0.3) return far;
+  let [x, y, z] = [p[0] * s, p[1] * s, p[2] * s];
+  let [b, off] = [radius / (wide * BEND), (near * swing) / apart];
+  for (let i = 0; i < 2; i++) {
+    x += off * hills(p[0] * b + 3.1, p[1] * b, p[2] * b, seed + 11 + i);
+    y += off * hills(p[0] * b, p[1] * b + 7.7, p[2] * b, seed + 23 + i);
+    z += off * hills(p[0] * b, p[1] * b, p[2] * b + 5.3, seed + 37 + i);
+    b *= 2.3;
+    off *= 0.4;
+  }
+  return (land(x, y, z, seed, 2) * apart) / STEEP;
 }
 /** Whether a setting is a piece of the sea. */
 export const isSea = ({ patches }: Setting): boolean => patches.at(-1)?.like === 'water';

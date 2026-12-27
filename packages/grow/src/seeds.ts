@@ -88,6 +88,8 @@ const [EDGE, RAGS] = [0.12, 6];
 const BORDER = seedOf('border');
 /** The border between two countries of a map winds by up to so much of a cell, in bends of about so many metres. */
 const [WINDS, BENDS] = [0.55, 40_000];
+/** The strip along a river is wider in one place than in the next, by up to so much of it, in bends of so many metres. */
+const [UNEVEN, SWELLS, STRIP] = [0.35, 5000, seedOf('strip along a river')];
 /** The pieces in which a land turns from one thing into another are about so wide, in metres. */
 const PIECE = 500;
 const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
@@ -201,9 +203,32 @@ export class Seeds {
   }
   /** The numbers that a map has near a round piece of ground, for the land as well as for the sea if there is a shore. */
   #codesOf(chart: Charted, p: Vec, reach: number): ReadonlySet<number> {
+    const { as } = (this.#here.river && chart.chart.beside) ?? {};
+    const own = this.#mapped(chart, p, reach);
+    if (!as) return own;
+    return new Set([...own].flatMap((c) => (as[c] === undefined ? [c] : [c, as[c]])));
+  }
+  #mapped(chart: Charted, p: Vec, reach: number): ReadonlySet<number> {
     if (!this.#shore) return chart.around(p, reach);
     if (this.#shore.none) return chart.around(p, reach, this.#side(p));
     return new Set([...chart.around(p, reach, 'land'), ...chart.around(p, reach, 'sea')]);
+  }
+  /** How much of the land round a spot is the strip along a river, in a piece of land that is `over` metres wide. */
+  #beside({ chart: { beside } }: Charted, p: Vec, over: number): number {
+    const { river } = this.#here;
+    if (!beside || !river) return 0;
+    river.look(p);
+    let most = 0;
+    river.half.forEach((half, i) => {
+      const off = Math.abs(river.aside[i]!) - half;
+      const room = Math.min(beside.most, river.usual[i]! * beside.times);
+      if (off > room * (1 + UNEVEN) + over / 2) return;
+      const wide = room * (1 + UNEVEN * (2 * this.#clump(p, SWELLS, STRIP) - 1));
+      // as much of that piece as lies between the two edges of the strip
+      const both = Math.min(wide, off + over / 2) - Math.max(-wide - 2 * half, off - over / 2);
+      most = Math.max(most, over ? both / over : +(off < wide));
+    });
+    return Math.min(1, most);
   }
   /** The settings that a round piece of ground is in at some time from one year to another. */
   #around(p: Vec, wide: number, from: number, to: number): Around {
@@ -273,12 +298,15 @@ export class Seeds {
     return this.#here.river;
   }
   #goTo(p: Vec, wide: number, year: number, cell = 0): void {
+    this.#cell = cell;
     this.#lay?.at(year);
     this.#here.river = this.#rivers?.near(p, wide, cell, year);
     this.#shore = this.#shores && new Shore(this.#shores, p, wide);
     [this.#dry, this.#asked] = [undefined, undefined];
   }
 
+  /** How wide the cells of the net are that is being laid, in metres. */
+  #cell = 0;
   readonly #near: Near = { codes: new Uint16Array(4), parts: new Float64Array(4) };
   #asked: Vec | undefined;
   #chart: Charted | undefined;
@@ -286,6 +314,12 @@ export class Seeds {
   /** The number that a map has for a spot. Between two cells the border does not run straight, but winds. */
   #codeAt(chart: Charted, p: Vec): number {
     if (p === this.#asked && chart === this.#chart) return this.#code;
+    const own = this.#mappedAt(chart, p);
+    const other = chart.chart.beside?.as[own];
+    if (other !== undefined && this.#beside(chart, p, 0)) this.#code = other;
+    return this.#code;
+  }
+  #mappedAt(chart: Charted, p: Vec): number {
     const { codes, parts } = this.#near;
     chart.near(p, this.#near, this.#side(p));
     [this.#asked, this.#chart, this.#code] = [p, chart, codes[0]!];
@@ -355,17 +389,26 @@ export class Seeds {
     // what is by a map comes after what is round a spot, and shares what that has left
     const shared = left;
     const { codes, parts } = this.#near;
+    const some = (own: readonly number[] | undefined, much: number): void => {
+      for (const n of own ?? NONE) {
+        const { begins, ends } = all[n]!;
+        if (!now(all[n]!)) continue;
+        const part = shared * much * gone(begins, year) * (1 - gone(ends, year));
+        out[n] = out[n]! + part;
+        left -= part;
+      }
+    };
     for (const { chart, by } of maps) {
       chart.near(p, this.#near, side);
       this.#asked = undefined;
-      for (let k = 0; k < 4; k++)
-        for (const n of by.get(codes[k]!) ?? NONE) {
-          const { begins, ends } = all[n]!;
-          if (!now(all[n]!)) continue;
-          const part = shared * parts[k]! * gone(begins, year) * (1 - gone(ends, year));
-          out[n] = out[n]! + part;
-          left -= part;
-        }
+      const { as } = chart.chart.beside ?? {};
+      const strip = as && side !== 'sea' ? this.#beside(chart, p, this.#cell) : 0;
+      for (let k = 0; k < 4; k++) {
+        const other = strip ? as![codes[k]!] : undefined;
+        const much = other === undefined ? 0 : strip;
+        some(by.get(codes[k]!), parts[k]! * (1 - much));
+        if (much) some(by.get(other!), parts[k]! * much);
+      }
     }
     for (const n of rest) if (left > 1e-3 && now(all[n]!)) over(n, 1);
   }

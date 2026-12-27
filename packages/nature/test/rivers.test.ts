@@ -41,6 +41,58 @@ describe('the known rivers', () => {
     expect(widest(known)).toBeGreaterThan(900);
     expect(widest(old)).toBeLessThan(600);
   });
+  it('are whole, and never lie on the same side as the one that they run into', () => {
+    const { squares, names } = read('rivers.json') as {
+      squares: Record<string, [number, number, number, number[], number][]>;
+      names: string[];
+    };
+    const parts = Object.values(squares).flat();
+    const long = new Map<string, number>();
+    rivers.lines.forEach(({ of }, n) => {
+      const name = names[parts[n]![2]]!;
+      long.set(name, Math.max(long.get(name) ?? 0, of.long));
+    });
+    for (const [name, least] of Object.entries({
+      Nile: 2000,
+      Amazonas: 1500,
+      Yangtze: 3000,
+      Rhine: 700,
+      Mississippi: 1800,
+    }))
+      expect(long.get(name)! / 1000, name).toBeGreaterThan(least);
+    // of all the places where one of them ends in another, there are few where the two could not be told apart
+    const ends = new Map<string, Set<number>>();
+    for (const [, , , points, river] of parts) {
+      const at = [0, 0];
+      points.forEach((v, i) => {
+        at[i % 2]! += v;
+        if (i === 1 || i === points.length - 1)
+          ends.set(at.join(), (ends.get(at.join()) ?? new Set()).add(river));
+      });
+    }
+    const meet = [...ends.values()].filter((all) => all.size === 2);
+    const alike = meet.filter((all) => new Set([...all].map((n) => n % 2)).size === 1);
+    expect(meet.length).toBeGreaterThan(1000);
+    expect(alike.length / meet.length).toBeLessThan(0.05);
+  });
+  it('make a strip of the desert green, and leave the rest of it dry', () => {
+    const people = {
+      ...{ livings: read('livings.json'), ways: read('ways.json') },
+      ...{ totals: read('totals.json'), kinds: tables.kinds },
+    };
+    const peopled = new Land(wholeEarth(tables, { coasts, rivers, people }) as Nature);
+    const fields = (at: LonLat, year: number): number => {
+      const { setting } = peopled.rules(at, year)!;
+      return setting.patches.find((p) => p.cover === 'field')?.share ?? 0;
+    };
+    // by the Nile south of Cairo, and forty kilometres east of it
+    expect(peopled.rules([31.25, 29.5], 1300)!.setting.id).toMatch(/^zone-wet-grass\/Egypt/);
+    expect(fields([31.25, 29.5], 1300)).toBeGreaterThan(0.4);
+    expect(peopled.rules([31.7, 29.5], 1300)!.setting.id).toMatch(/^zone-desert\/Egypt/);
+    expect(fields([31.7, 29.5], 1300)).toBeLessThan(0.01);
+    // the same land before anybody farmed there
+    expect(fields([31.25, 29.5], -9000)).toBe(0);
+  });
   it('leave no tree standing in the water', () => {
     const at: LonLat = [-59.0, -3.27];
     let standing = 0;

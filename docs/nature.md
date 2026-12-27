@@ -49,7 +49,7 @@ Every result is a `guess`. A page has to call it plausible.
 | `ages.json` | For each square degree of today's map, how far north it lay and whether it was land, shallow sea or deep sea, every 10 million years to 540 million years ago and every 50 to 1.8 billion. `landThen(ages, lon, lat, ago)` reads it | `tools/nature/ages.py` |
 | `heights.png` and `heights.json` | How high the land lies and how rough it is, for each quarter of a degree. The upper half of the picture is the height and the lower half the roughness, which is how far heights in the cell spread round their mean. A grey is `(grey / 255) ** 2 * most` metres | `tools/nature/heights.py` |
 | `lines.json` | How high the last trees stand and where the snow begins that stays all year, at some fifty places | by hand, from two tables |
-| `rivers.json` | The great rivers of today as lines with how many metres wide they are, in squares of 5 degrees. A line is `[kind, wide, name, points]`, and points are steps from the one before | `tools/nature/rivers.py` |
+| `rivers.json` | The great rivers of today as lines with how many metres wide they are, in squares of 5 degrees. A line is `[kind, wide, name, points, river]`. Points are steps from the one before. All lines with one `river` are parts of the same one, and of two that meet, one number is even and one is odd | `tools/nature/rivers.py`, then `tools/nature/join.py` |
 
 They are large, so load them when they are needed.
 
@@ -75,7 +75,8 @@ Each says at its top what to download.
 
 - **Before 540 million years ago no map says what was sea.** What is land today counts as land.
 - **How far north and what was sea come from two models.** They differ by some degrees, and more the older it gets.
-- **Rivers are today's.** Where one runs through a lake behind a dam its kind is `lake`, and before the dam it was narrower.
+- **Rivers are today's.** Where one runs through a lake behind a dam its kind is `lake`, and before the dam it was narrower. Where a part of a river was too narrow to be measured, up to 45 km of its course are made up.
+- **A desert is green along its rivers.** No map of the kinds of country shows the valley of the Nile, which is a few kilometres wide. So within 60 times the width of a known river, and at the most 8 km from it, a desert gives way to the wet grassland of its region. In a dry region that land has up to nine times as many fields as the region has on average, which comes to two thirds of it for Egypt in the Middle Ages. Those two numbers are ours.
 - **Most numbers outside Philadelphia are guesses.** How many trees and large animals there are comes from counts for some, and from the size
   of a body or from general knowledge for the rest.
 - **The map of countries is today's**, used for 11,700 years. The Sahara was green for the first half of that time, and the edges of the

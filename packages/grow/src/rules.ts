@@ -26,6 +26,10 @@ export interface Rivers {
     readonly wide: number;
     /** Until some year it was not so wide, such as before there was a dam. */
     readonly before?: { readonly until: number; readonly wide: number };
+    /** How wide the whole river usually is, and how long, in metres. It is one part of that, and is seen from as far off. */
+    readonly of?: { readonly wide: number; readonly long: number };
+    /** Two that meet need different sides, or nobody could say on which side of which one a spot between them lies. */
+    readonly side?: 0 | 1;
   }[];
 }
 /**
@@ -88,6 +92,15 @@ export interface Chart {
   readonly comes?: number;
   /** Which of the numbers are for the sea. */
   readonly sea?: readonly number[];
+  /**
+   * Along a river that is known some of the numbers give way to others, as a desert does to fields. The strip on each side is
+   * so many times as wide as the water, and at the most so many metres.
+   */
+  readonly beside?: {
+    readonly as: Readonly<Record<number, number>>;
+    readonly times: number;
+    readonly most: number;
+  };
 }
 
 /** What a part of the Earth was like from one year to another. The smallest one that fits a place and a date is used. */
