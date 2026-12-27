@@ -1,0 +1,338 @@
+{
+  "id": "solar-system/birth-disc",
+  "kind": "protoplanetary-disc",
+  "name": "The disc the planets formed in",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "solar-system",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "110 au"
+        },
+        "scale": [
+          "0.05 au",
+          "1000 au"
+        ],
+        "time": [
+          "4568.1 Ma",
+          "4563.4 Ma"
+        ]
+      }
+    }
+  ],
+  "about": "A disc of gas and dust went round the young Sun for a few million years. Jupiter cleared a lane in it, dust piled up at the edges of the lane, and then the gas went.",
+  "sure": "disputed",
+  "sources": [
+    {
+      "source": "Desch and others 2023, Icarus, doi:10.1016/j.icarus.2023.115607",
+      "where": "the age of the first solids"
+    },
+    {
+      "source": "Connelly and others 2012, Science 338, 651, doi:10.1126/science.1226919",
+      "where": "the younger age of the first solids"
+    },
+    {
+      "source": "Kruijer and others 2017, PNAS 114, 6712, doi:10.1073/pnas.1704461114",
+      "where": "when Jupiter's core formed, and how long it stayed below 50 Earths"
+    },
+    {
+      "source": "Srivastava and Izidoro 2025, Science Advances, doi:10.1126/sciadv.ady4823",
+      "where": "the set-up of the disc, Jupiter's lane, and the rings of dust"
+    },
+    {
+      "source": "Weiss, Bai and Fu 2021, Science Advances 7, eaba5967, doi:10.1126/sciadv.aba5967",
+      "where": "when the gas had gone, near the Sun and further out"
+    }
+  ],
+  "numbers": {
+    "fine": {
+      "keys": [
+        [
+          "4568.12 Ma",
+          5.5
+        ],
+        [
+          "4566.92 Ma",
+          2.6
+        ],
+        [
+          "4565.92 Ma",
+          1.7
+        ],
+        [
+          "4565.02 Ma",
+          0.7
+        ],
+        [
+          "4564.22 Ma",
+          0.1
+        ],
+        [
+          "4563.42 Ma",
+          0.02
+        ]
+      ]
+    },
+    "pebbles": {
+      "keys": [
+        [
+          "4568.12 Ma",
+          0.6
+        ],
+        [
+          "4566.42 Ma",
+          2.2
+        ],
+        [
+          "4565.02 Ma",
+          1.8
+        ],
+        [
+          "4563.42 Ma",
+          0.7
+        ]
+      ]
+    },
+    "inner": {
+      "keys": [
+        [
+          "4568.12 Ma",
+          0.09
+        ],
+        [
+          "4566.02 Ma",
+          0.12
+        ],
+        [
+          "4565.42 Ma",
+          0.6
+        ],
+        [
+          "4564.82 Ma",
+          2.6
+        ],
+        [
+          "4564.22 Ma",
+          4.6
+        ],
+        [
+          "4563.42 Ma",
+          7
+        ]
+      ]
+    },
+    "soft": {
+      "keys": [
+        [
+          "4568.12 Ma",
+          0.2
+        ],
+        [
+          "4565.42 Ma",
+          0.35
+        ],
+        [
+          "4563.42 Ma",
+          0.5
+        ]
+      ]
+    },
+    "outer": {
+      "keys": [
+        [
+          "4568.12 Ma",
+          48
+        ],
+        [
+          "4566.42 Ma",
+          42
+        ],
+        [
+          "4564.42 Ma",
+          34
+        ],
+        [
+          "4563.42 Ma",
+          28
+        ]
+      ]
+    },
+    "snow": {
+      "keys": [
+        [
+          "4568.12 Ma",
+          4.2
+        ],
+        [
+          "4566.42 Ma",
+          2.4
+        ],
+        [
+          "4563.42 Ma",
+          1.7
+        ]
+      ]
+    },
+    "thick": 0.03,
+    "flare": 0.25,
+    "neighbour": 0.00012,
+    "first_at": 5.4,
+    "first_round": 0.1114,
+    "first_mark": {
+      "keys": [
+        [
+          "4568.02 Ma",
+          0
+        ],
+        [
+          "4567.42 Ma",
+          1
+        ],
+        [
+          "4566.92 Ma",
+          1.05
+        ],
+        [
+          "4566.62 Ma",
+          2
+        ],
+        [
+          "4566.22 Ma",
+          3
+        ]
+      ]
+    },
+    "first_glow": {
+      "keys": [
+        [
+          "4566.92 Ma",
+          0.0
+        ],
+        [
+          "4566.42 Ma",
+          0.0004
+        ],
+        [
+          "4563.42 Ma",
+          0.0001
+        ]
+      ]
+    },
+    "second_at": 9.6,
+    "second_round": 0.6207,
+    "second_mark": {
+      "keys": [
+        [
+          "4567.62 Ma",
+          0
+        ],
+        [
+          "4566.62 Ma",
+          1
+        ],
+        [
+          "4566.02 Ma",
+          1.1
+        ],
+        [
+          "4565.42 Ma",
+          2
+        ]
+      ]
+    },
+    "second_glow": {
+      "keys": [
+        [
+          "4566.12 Ma",
+          0.0
+        ],
+        [
+          "4565.52 Ma",
+          0.00016
+        ],
+        [
+          "4563.42 Ma",
+          4e-05
+        ]
+      ]
+    },
+    "third_at": 15.2,
+    "third_round": 0.8913,
+    "third_mark": {
+      "keys": [
+        [
+          "4567.42 Ma",
+          0
+        ],
+        [
+          "4565.42 Ma",
+          0.8
+        ]
+      ]
+    },
+    "fourth_at": 23.0,
+    "fourth_round": 0.3183,
+    "fourth_mark": {
+      "keys": [
+        [
+          "4567.42 Ma",
+          0
+        ],
+        [
+          "4565.02 Ma",
+          0.9
+        ]
+      ]
+    }
+  },
+  "files": {
+    "wakes": "wakes.bin",
+    "means": "means.bin"
+  },
+  "body": {
+    "disputes": [
+      {
+        "about": "How long ago the first solids formed",
+        "shown": {
+          "says": "4,568.42 million years ago, give or take 0.24",
+          "source": "Desch and others 2023"
+        },
+        "others": [
+          {
+            "says": "4,567.30 million years ago, give or take 0.16",
+            "source": "Connelly and others 2012"
+          }
+        ]
+      },
+      {
+        "about": "When Jupiter grew large enough to clear its lane",
+        "shown": {
+          "says": "about 2 million years after the first solids, early enough for chondrites to form in its rings at 2 to 3 million years",
+          "source": "Srivastava and Izidoro 2025"
+        },
+        "others": [
+          {
+            "says": "not before 3 to 4 million years, when it passed 50 Earths",
+            "source": "Kruijer and others 2017"
+          }
+        ]
+      }
+    ],
+    "computed": [
+      "The gas, the wakes, the lane and the pebbles: a two-dimensional flow round the Sun with a core of 20 Earths, a planet of 100 and one of 330 (bake/disc.cpp).",
+      "How the light of the Sun falls through the dust, for each picture."
+    ],
+    "chosen": [
+      "The eddies are drawn, not computed. They are carried round and pulled out as the gas would do it.",
+      "How dusty the disc is, its colours, and the cloud behind it. A hot star near by is possible but not known.",
+      "Where Saturn, Uranus and Neptune formed, and when. They are set near where they are now.",
+      "At rest years go by slowly enough to see the disc turn. Turns too quick to follow are slowed."
+    ]
+  }
+}
