@@ -60,7 +60,7 @@ export const mapsOf = async (fields: Fields, on: string): Promise<Maps> => {
       return [
         lay(id, date, (v) => clamped((v + 16_384) / 2, 16_383)),
         lay(other('lava'), date, (v) => clamped(v * 15, 15) << 14),
-        lay(other('since'), date, (v) => (clamped(v * 10, 16_383) << 18) >>> 0),
+        lay(other('since'), date, (v) => (clamped(v / 1e5, 16_383) << 18) >>> 0),
       ];
     }),
   );
