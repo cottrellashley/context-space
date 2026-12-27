@@ -2,7 +2,7 @@
 
 This page has two halves. The first is the hand that draws the world. The second is what we ask of an asset, and how a model gets from somebody's computer into the block. The code is in [apps/look](../apps/look).
 
-You can try all of it with `npm run look`.
+You can try the look with `npm run look`, and the page that is made from flat pictures with `npm run cape`.
 
 ## The hand that draws the world
 
@@ -37,6 +37,12 @@ Lengths on the page are in 900ths of the height of the picture, so that the page
 
 They are kept in [drawn.wgsl](../apps/look/wgsl/drawn.wgsl). Strokes that follow a flow, such as gas, dust and molten rock, are the work of the Solar System pages and share this page and these lines.
 
+### One angle near the ground
+
+Near the ground everything is seen from one angle: a bird's-eye view, halfway between level and straight down. North is up everywhere on the Earth. The view moves and zooms, but it does not turn. So a building shows the same sides in every year and at every hour.
+
+This is a setting of the universe, and no asset knows it. It is in [build.json](../build.json). The build takes each whole model and leaves out what that angle can never show. For another angle, or for full 3D on stronger computers, the setting changes, and the same models are built again.
+
 ## What an asset is
 
 An asset is a folder in `content/assets`. It has a record, a model and the years of its parts.
@@ -48,6 +54,8 @@ An asset is a folder in `content/assets`. It has a record, a model and the years
 | `life.csv` | When each part came, when it went, and when it came back |
 
 **A model has no lines, no light and no textures in it.** You give the shape, one plain colour for each part, and what it is made of. The look does the rest. So a simple model is enough, and all assets look as if one hand had drawn them.
+
+**A model is whole.** It has all of its sides, also those that this universe does not show yet. The build cuts a copy down, and never the model itself. If nobody knows what a side looked like, model what is most likely and say that it is a guess.
 
 **One model holds a whole life.** A house that was built, lost its roof and was rebuilt is one model. Its roof is there twice, as two parts with different years. Nothing is modelled again for each date.
 
@@ -63,6 +71,7 @@ An asset is a folder in `content/assets`. It has a record, a model and the years
 6. **Every part has its years.** No part comes before the asset does, and none goes before it came.
 7. **Its shapes are clean.** Faces look outwards. No textures. The name of each material says what it is made of: stone, mudbrick, wood, plaster, tile, metal, earth or cloth.
 8. **It is no heavier than it has to be.** A thing the size of a house has at most a million triangles close by, 400,000 from some way off and 150,000 from far away. The coarser ones are made for you, and the outline has to stay the same.
+9. **It is whole.** It is closed on all sides, so that one never looks into it from outside. Only what it stands on may be open. For its front, back, left, right, top and inside it says how sure we are: `measured`, `worked out`, `disputed` or `guess`. Left and right are those of somebody who stands in its front and looks out.
 
 One rule no program can check: **look at it.** Near and far, early and late, by day and by night. If you would not stop to look at it, it is not finished.
 

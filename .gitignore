@@ -8,6 +8,8 @@ test-output/
 .cache/
 # made by `npm run pages`
 public/bench/
+public/cape/index.html
+public/cape/assets/
 
 # held back until the owner agrees to publish them (this repository is public)
 docs/history/
