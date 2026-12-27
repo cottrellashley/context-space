@@ -180,7 +180,8 @@ export const LOOKS: Readonly<Record<string, Look>> = {
       for (const side of [1, -1])
         for (let i = 0; i < 90; i++) {
           const s = ((i * 0.61803) % 1) ** 0.8;
-          const a = i * 2.39996;
+          // not by the golden angle, which goes round once as s goes from 0 to 1 and would bend the beam
+          const a = i * 3.5802;
           const w = 0.012 + 0.11 * s;
           const r = w * Math.sqrt((i * 0.7548) % 1);
           const p = turned(turn, [Math.cos(a) * r, side * (0.11 + 0.42 * s), Math.sin(a) * r]);
@@ -224,7 +225,7 @@ export const LOOKS: Readonly<Record<string, Look>> = {
       // the far side of the ring is seen above and below, because light bends round the hole
       for (let i = 0; i < 260; i++) {
         const a = i * 2.39996;
-        const r = 0.178 + 0.075 * ((i * 0.618) % 1) ** 2 * (Math.sin(a) > -0.1 ? 1 : 0.35);
+        const r = 0.178 + 0.075 * ((i * 0.7548) % 1) ** 2 * (Math.sin(a) > -0.1 ? 1 : 0.35);
         inner.put([Math.cos(a) * r, Math.sin(a) * r, 0], [-Math.sin(a), Math.cos(a), 0], 0.014, 0.95);
       }
       return [

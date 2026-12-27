@@ -1,5 +1,5 @@
 import { BENDS, type Bend, type Lay, MAPPING } from './mapping.ts';
-import type { Grains, Line, Piece, Skin, Solid, Wash } from './parts.ts';
+import type { Grains, Line, Piece, Skin, Solid, Tint, Wash } from './parts.ts';
 import { GRAIN } from './parts.ts';
 import { type Shape, STRIDE } from './shapes.ts';
 import { type Mat, STILL, type Vec } from './space.ts';
@@ -149,6 +149,12 @@ interface Held {
   count: number;
 }
 
+const tint = (washes: Surface['washes'], t: Tint): Colour => {
+  if (typeof t === 'string') return washes[t];
+  const [a, b, u] = [washes[t[0]], washes[t[1]], t[2]];
+  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
+};
+
 /** Draws everything that is solid, and the field behind it, on one canvas and with one depth. */
 export class Engraver {
   readonly #gl: WebGL2RenderingContext;
@@ -163,6 +169,7 @@ export class Engraver {
   #surface: Surface;
   #dpr = 1;
   #sec = 0;
+  #size: readonly [number, number] = [1, 1];
   /** The page was taken away from the graphics chip and given back. */
   onrestored: (() => void) | undefined;
 
@@ -247,12 +254,17 @@ export class Engraver {
     }
   }
 
-  /** A clean page. `sec` is for what moves by itself. */
-  begin(width: number, height: number, dpr: number, sec: number): void {
+  /**
+   * A clean page. `sec` is for what moves by itself. When pages of several sizes are drawn in turn on one canvas, it is
+   * `kept` as large as the largest, and a smaller page is in its lower left corner.
+   */
+  begin(width: number, height: number, dpr: number, sec: number, kept = false): void {
     const gl = this.#gl;
     const [w, h] = [Math.round(width * dpr), Math.round(height * dpr)];
-    if (this.#canvas.width !== w || this.#canvas.height !== h)
-      [this.#canvas.width, this.#canvas.height] = [w, h];
+    const { width: W, height: H } = this.#canvas;
+    if (kept ? W < w || H < h : W !== w || H !== h)
+      [this.#canvas.width, this.#canvas.height] = kept ? [Math.max(W, w), Math.max(H, h)] : [w, h];
+    this.#size = [w, h];
     this.#dpr = dpr;
     this.#sec = sec;
     gl.viewport(0, 0, w, h);
@@ -263,7 +275,7 @@ export class Engraver {
   }
 
   get #page(): Record<string, Uniform> {
-    return { page: [this.#canvas.width, this.#canvas.height], dpr: this.#dpr, sec: this.#sec };
+    return { page: this.#size, dpr: this.#dpr, sec: this.#sec };
   }
 
   #vertices(
@@ -407,7 +419,7 @@ export class Engraver {
         where: s.at ?? [0, 0, 0],
         size,
         own: s.turn ?? STILL,
-        wash: w[s.wash],
+        wash: tint(w, s.wash),
         ink: lines[s.line ?? 'ink'],
         how: s.how ?? [0, 0, 0, 0],
         lamp: s.lamp ? [...s.lamp, 1] : [0, 0, 0, 0],
@@ -472,11 +484,10 @@ export class Engraver {
     gl.depthMask(true);
   }
 
-  /** Forget the lines of an age that will not be seen again. */
+  /** Forget the lines of an age, or the strokes of a thing, that will not be seen again. */
   forget(key: string): void {
-    for (const part of [`${key}/wash`, `${key}/lines`]) {
-      const held = this.#held.get(part);
-      if (!held) continue;
+    for (const [part, held] of this.#held) {
+      if (!part.startsWith(`${key}/`)) continue;
       this.#gl.deleteBuffer(held.buffer);
       this.#gl.deleteVertexArray(held.vao);
       this.#held.delete(part);

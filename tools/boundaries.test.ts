@@ -15,8 +15,16 @@ const MAY: Record<string, readonly string[]> = {
   'packages/eye/src': [],
   'packages/assets/src': ['@hkp/engine', '@hkp/solid'],
   'packages/solid/src': [],
-  'packages/pages/src': ['@hkp/engine', '@hkp/solid', '@hkp/minimap'],
+  'packages/pages/src': ['@hkp/engine', '@hkp/solid', '@hkp/minimap', '@hkp/view', '@hkp/view/style.css'],
   'packages/minimap/src': ['@hkp/engine', '@hkp/solid', '@hkp/assets/solid', '@hkp/look/tokens.json'],
+  'packages/view/src': [
+    '@hkp/solid',
+    '@hkp/minimap',
+    '@hkp/chosen',
+    '@hkp/assets/solid',
+    '@hkp/assets/plates',
+    '@hkp/look/faces.css',
+  ],
   'packages/field/src': ['@hkp/engine'],
   'packages/knowledge/src': [],
 };
