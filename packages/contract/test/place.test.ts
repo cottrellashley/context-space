@@ -6,12 +6,15 @@ import {
   type Cell,
   cellAt,
   childrenOf,
+  DAY,
   type Event,
   fromGlobe,
+  held,
   holds,
   isMet,
   isThere,
   later,
+  type Moment,
   metres,
   moment,
   onGlobe,
@@ -120,7 +123,11 @@ describe('a region', () => {
     across,
     when: moment(year),
   });
-  const passing = (year: number, pace = 0, shutter = pace / 60) => ({ when: moment(year), pace, shutter });
+  /** Pictures side by side, each a sixtieth of a second long, while so many years go by in a second. */
+  const pictures = (first: Moment, pace: number, count: number) => {
+    const edges = Array.from({ length: count + 1 }, (_, i) => later(first, (i * pace) / 60));
+    return edges.slice(1).map((to, i) => ({ pace, covers: [edges[i]!, to] as const }));
+  };
 
   it('holds the events inside it and no others', () => {
     expect(holds(b, at(1000, 100), EARTH)).toBe(true);
@@ -131,39 +138,41 @@ describe('a region', () => {
   });
 
   it('is not shown by itself while time runs past it', () => {
-    expect(isThere(b, passing(100, 20), 1000)).toBe(true);
-    expect(isThere(b, passing(100, 5000), 1000)).toBe(false);
+    expect(isThere(b, pictures(moment(100), 20, 1)[0]!, 1000)).toBe(true);
+    expect(isThere(b, pictures(moment(100), 5000, 1)[0]!, 1000)).toBe(false);
   });
 
   it('is met on every pass, however short it is', () => {
-    // half a year, while a hundred years go by in a second, sixty pictures a second
+    // half a year, while a hundred years go by in a second
     const [from, to] = [moment(1900), moment(1900.5)];
-    const shutter = 100 / 60;
     for (let k = 0; k < 500; k++) {
-      let all = 0;
-      let met = false;
-      const first = later(moment(1890), (k / 500) * shutter);
-      for (let i = 0; i < 14; i++) {
-        const now = { when: later(first, i * shutter), shutter };
-        all += shareOf(from, to, now) * shutter;
-        met ||= isMet(from, to, now);
-      }
-      expect(met).toBe(true);
+      const all = pictures(later(moment(1890), (k / 500) * (100 / 60)), 100, 14);
+      expect(all.some((p) => isMet(from, to, p.covers))).toBe(true);
       // and all the pictures together show it for as long as it was there
-      expect(all).toBeCloseTo((182.5 * 86_400) / SECONDS, 9);
+      const shown = all.reduce((sum, p) => sum + shareOf(from, to, p.covers) * (100 / 60), 0);
+      expect(shown).toBeCloseTo((182.5 * DAY) / SECONDS, 9);
     }
   });
 
   it('is there or not while time is held still', () => {
     const [from, to] = [moment(1900), moment(1901)];
-    const held = (year: number) => ({ when: moment(year), shutter: 0 });
-    expect(shareOf(from, to, held(1900))).toBe(1);
-    expect(shareOf(from, to, held(1901))).toBe(0);
-    expect(isMet(from, to, held(1899.999))).toBe(false);
-    // what is over in no time is met on its date, and by one picture of those that go past it
-    expect(isMet(from, from, held(1900))).toBe(true);
-    expect(isMet(from, from, { when: later(from, 0.5), shutter: 1 })).toBe(true);
-    expect(isMet(from, from, { when: later(from, -0.5), shutter: 1 })).toBe(false);
+    const still = (year: number) => held(moment(year)).covers;
+    expect(shareOf(from, to, still(1900))).toBe(1);
+    expect(shareOf(from, to, still(1901))).toBe(0);
+    expect(isMet(from, to, still(1899.999))).toBe(false);
+    expect(isMet(from, to, still(1900))).toBe(true);
+    expect(isMet(from, to, still(1901))).toBe(false);
+  });
+
+  it('is met by one picture alone when it is over in no time', () => {
+    expect(isMet(moment(1900), moment(1900), held(moment(1900)).covers)).toBe(true);
+    expect(isMet(moment(1900), moment(1900), held(moment(1900.5)).covers)).toBe(false);
+    // at the very edges between pictures as well, where a hair decides
+    for (let k = 0; k < 300; k++) {
+      const all = pictures(later(moment('1776-07-04'), k * 0.123), 3.7, 40);
+      const at = all[17]!.covers[k % 2]!;
+      expect(all.filter((p) => isMet(at, at, p.covers)).length).toBe(1);
+    }
   });
 
   it('says what is wrong in plain words', () => {

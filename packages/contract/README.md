@@ -18,6 +18,8 @@ It answers three questions.
 
 **Point.** On a globe, longitude, latitude and metres above the ground. In space, x, y and z in metres.
 
+**Page.** How the ground is seen from close by. In space a thing can be turned. Near the ground there is one angle for the whole Earth, with north up, looking down halfway between level and straight down. So only the side that can be seen is ever made. The plan of the page is the usual map of the web, and what is high stands further up on it. The angle is said in [page.ts](src/page.ts) and nowhere else.
+
 **Across.** The scale of a view, in metres. A ball that many metres across fits the shorter side of the picture. It goes from the Planck length to the whole universe.
 
 **Record.** Anything in the block: what it is, its regions, its sources, and how sure it is. It says nothing about how it looks.
@@ -38,7 +40,7 @@ It answers three questions.
 ## The rules
 
 1. **What is drawn follows from the event alone.** Nothing is kept from the picture before. Any date can be opened at once, and it looks the same whichever way a person came.
-2. **What is too quick to be seen is shown as it is on average.** `now.shutter` says how many years one picture covers. What was there for a tenth of that time is a tenth as strong, so nothing is too short to be met.
+2. **What is too quick to be seen is shown as it is on average.** `now.covers` says from when to when one picture shows, and `now.shutter` how many years that is. What was there for a tenth of that time is a tenth as strong, so nothing is too short to be met.
 3. **What has a true place is shown there, at any pace.** `swept` gives the angle of whatever goes round, and how much of a round this picture covers. A planet that goes round many times in one picture is a ring. It never seems to go at a speed that it did not have.
 4. **Only texture has a time of its own.** Waves, flames and swirl go by `now.beat`. It comes from the date and not from a clock on the wall. When years go by in a second, one beat stands for many seconds.
 5. **A form works in its own space.** Its middle is the place of the thing, and 1 is its radius or a metre. The engine keeps the true places in 64-bit and gives the form an eye in that space.

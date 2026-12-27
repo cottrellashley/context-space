@@ -7,6 +7,7 @@ export * from './ktx2.ts';
 export * from './length.ts';
 export * from './mesh-file.ts';
 export * from './moment.ts';
+export * from './page.ts';
 export * from './place.ts';
 export * from './record.ts';
 export * from './region.ts';
