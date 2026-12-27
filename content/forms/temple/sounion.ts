@@ -404,8 +404,8 @@ function above(yard: Yard, s: Side): void {
     yard.begin(s.put((u0 + u1) / 2, 0.3, (z[2] + z[3]) / 2), l);
     yard.drawn(
       outline,
-      zero(s.put(u0, -s.from, 0)),
-      zero(s.put(u1, -s.from, 0)),
+      zero(s.put(u0, 0, 0)),
+      zero(s.put(u1, 0, 0)),
       s.out,
       [0, 0, 1],
       [0, 0, RED, 0, RED, 0, 0, 0, 0, 0, 0],

@@ -50,11 +50,11 @@ fn stone_surface(local: vec3f, seed: f32, kind: f32, normal: vec3f, age: f32, up
     s.colour = base * (1.0 + 0.55 * face.high + 0.25 * fine.high) * (1.0 - 0.45 * pit); let bend = face.slope * 0.28 + fine.slope * 0.05; s.normal = normalize(normal - (bend - normal * dot(bend, normal)));
     s.rough = 0.95; s.open = clamp(0.92 + 0.5 * face.high - 0.4 * pit, 0.3, 1.0); return s;
   }
-  var stone = s.colour * (0.95 + 0.10 * r.x) * mix(vec3f(1.0), vec3f(0.76, 0.80, 0.84), eased(-0.05, 0.42, band) * 0.75);
+  var stone = s.colour * (0.95 + 0.10 * r.x) * mix(vec3f(1.0), vec3f(0.76, 0.80, 0.84), eased(0.02, 0.5, band) * (0.25 + 0.4 * r.z));
   // what two thousand years do: pits, a grey crust where rain does not reach, and lichen where it does
   let c = cells(p * vec3f(24.0, 24.0, 17.0)); let pit = eased(0.42, 0.12, c.near) * eased(0.35, 0.8, c.own.x) * seen_at(0.04, step) * worn;
   let rain = eased(-0.25, 0.55, normal.z + 0.5 * face.high); let crust = eased(0.02, 0.45, face.high + 0.35 * warp.w - 0.25 * normal.z) * worn;
-  stone = mix(stone, stone * vec3f(0.90, 0.85, 0.76), worn * (0.55 + 0.45 * r.y)); stone *= 1.0 - 0.42 * crust; stone *= 1.0 - 0.35 * pit;
+  stone = mix(stone, stone * vec3f(0.90, 0.85, 0.76), worn * (0.55 + 0.45 * r.y)); stone *= 1.0 - 0.34 * crust; stone *= 1.0 - 0.35 * pit;
   let l = cells(p * 3.3 + warp.xyz * 0.12); let spot_ = eased(0.34, 0.2, l.near + 0.16 * fine.high) * eased(0.72, 0.9, l.own.y) * worn * seen_at(0.1, step);
   stone = mix(stone, mix(vec3f(0.42, 0.40, 0.35), vec3f(0.50, 0.33, 0.10), step_up(0.8, l.own.z)), spot_ * 0.6 * rain);
   // colour was brushed on the parts above the beam. It wore off in some hundred years

@@ -33,8 +33,8 @@ fn ground(at: Ground, q: vec2f, dx: vec2f, dy: vec2f) -> Surface {
     let bed = dot(p, normalize(vec3f(0.18, 0.32, 1.0)));
     let fine = grain(p * vec3f(1.0, 1.0, 1.7), 1.3, 0.66, at.step, 8);
     let beds = bumps(vec3f(bed * 2.3 + wide.high * 0.6, p.x * 0.06, p.y * 0.06), FAR_ROUND);
-    let split = cells(p * vec3f(0.55, 0.55, 1.1) + fine.slope * 0.05); let crack = eased(0.10, 0.0, split.next - split.near) * seen_at(0.5, at.step);
-    let stony = cells(p * 5.5); let stones = eased(0.42, 0.26, stony.near) * seen_at(0.18, at.step) * eased(0.35, 0.8, stony.own.x);
+    let split = cells(p * vec3f(0.55, 0.55, 1.1) + fine.slope * 0.05); let crack = eased(0.09, 0.0, split.next - split.near) * seen_at(0.5, at.step) * eased(-0.1, 0.35, wide.high + fine.high * 0.5);
+    let stony = cells(p * 5.5 + wide.slope * 0.4); let stones = eased(0.40, 0.24, stony.near / (0.35 + stony.own.z)) * seen_at(0.18, at.step) * eased(0.55, 0.9, stony.own.x) * eased(-0.05, 0.4, wide.high + 0.1);
     let small = grain(p, 0.35, 0.6, at.step, 6);
     // colours turn round the one that the satellite saw
     let warm = vec3f(1.16, 0.99, 0.78); let cool = vec3f(0.95, 1.0, 1.04);
