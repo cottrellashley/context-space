@@ -17,6 +17,7 @@ const KIN: Partial<Record<PlaceId, Kin>> = {
   supergiant: { best: 3e4 },
   'red-dwarf': { best: 4.9e9, slow: true, own: [0] },
   'neutron-star': { best: -100 },
+  'white-dwarf': { best: 1.2606e8, own: [0] },
   'black-hole': { best: -1000 },
   exoplanet: { best: 6e9, slow: true, own: [9, 1] },
 };

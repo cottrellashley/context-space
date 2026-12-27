@@ -14,10 +14,12 @@ const CALLED: Readonly<Record<string, readonly [name: string, gloss?: string]>> 
   supergiant: ['Supergiant', 'Betelgeuse'],
   'black-hole': ['Black hole', 'Cygnus X-1'],
   'neutron-star': ['Neutron star', 'the Crab pulsar'],
+  'white-dwarf': ['White dwarf', 'Sirius B'],
   mars: ['Mars'],
   exoplanet: ['Exoplanet', 'TRAPPIST-1 e'],
   'red-dwarf': ['Red dwarf', 'Proxima Centauri'],
   'sagittarius-a': ['Sagittarius A*', 'a giant black hole'],
+  comet: ['Comet', 'Halley’s Comet'],
   venus: ['Venus'],
   jupiter: ['Jupiter'],
   saturn: ['Saturn'],
@@ -62,7 +64,8 @@ export function kindsAt(type: Type, ago: number): readonly Kind[] {
   const list = universe
     .kinds(type.tags, NOW - ago, { within })
     // of some it is not written since when they are there, so they cannot be placed
-    .filter((a) => Number.isFinite(a.from))
+    // and there were other comets before this one, but only this one is drawn
+    .filter((a) => Number.isFinite(a.from) && (a.id !== 'comet' || thereAt(a.id, ago)))
     .sort((a, b) => rank(a) - rank(b));
   const all = list.map((a) => told(a, ago));
   // there is one of these, and it is no kind of anything
@@ -74,8 +77,10 @@ export function nearestTo(type: Type, ago: number): number | undefined {
   const y = universe.nearest(type.tags, NOW - ago);
   return y === undefined ? undefined : Math.max(0, NOW - y);
 }
+/** When a star became what its name says. Before that it was another kind of star. */
+const DIED: Readonly<Record<string, number>> = { 'neutron-star': 972, 'white-dwarf': 126077316 };
 /** Whether this very thing exists at a date, and not only others of its kind. */
 export function thereAt(id: string, ago: number): boolean {
   const a = universe.asset(id);
-  return !a || (a.from <= NOW - ago && a.to >= NOW - ago && !(id === 'neutron-star' && ago > 972));
+  return !a || (a.from <= NOW - ago && a.to >= NOW - ago && ago <= (DIED[id] ?? Number.POSITIVE_INFINITY));
 }

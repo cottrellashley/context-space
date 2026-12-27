@@ -2,7 +2,7 @@ import { sources, type Thing, thing } from '@hkp/chosen';
 import type { Page } from '@hkp/pages';
 import { places } from './places.ts';
 import { sayWhen } from './tape.ts';
-import { records, universe } from './universe.ts';
+import { objectOf, records, universe } from './universe.ts';
 
 /** What a place is called in the records, where that is not the name of its type. */
 export const recorded = (place: string): string => universe.objects[place]?.record ?? place;
@@ -50,7 +50,7 @@ function lifeOf(
 /** A plain page for anything in the records or on the list of places, made from what is written there and no more. */
 export function plainPage(id: string): Page | undefined {
   const p = records.plain(id);
-  const told = thing(records.get(id)?.history ?? (id in places ? id : ''));
+  const told = thing(records.get(id)?.history ?? objectOf(id) ?? (id in places ? id : ''));
   const life = told && lifeOf(told);
   if (!p?.say)
     return (

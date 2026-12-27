@@ -54,9 +54,11 @@ const BY_PLACE: Readonly<Partial<Record<PlaceId, string>>> = {
   mars: 'planets',
   venus: 'planets',
   exoplanet: 'planets',
+  comet: 'planets',
   supergiant: 'stars',
   'red-dwarf': 'stars',
   'neutron-star': 'stars',
+  'white-dwarf': 'stars',
   'black-hole': 'relativity',
   'sagittarius-a': 'relativity',
 };

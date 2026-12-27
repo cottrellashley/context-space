@@ -1,4 +1,5 @@
 import { type Fit, fits, HOME, type Moment } from './assets.ts';
+import { cometSay, MADE } from './comet.ts';
 import { moments, say } from './data.ts';
 import { FIRST_STATE, PEOPLE } from './earth.ts';
 import { called, own } from './kin.ts';
@@ -61,6 +62,20 @@ const tellings: readonly Telling[] = [
     with: ['exoplanet'],
     name: 'A small red star',
     say: 'One of its planets is held here.',
+  },
+  {
+    with: ['comet'],
+    high: [0, 1e15],
+    when: [MADE, -FAR],
+    name: 'Halley’s Comet',
+    say: (s) =>
+      s.high > 1e11 && s.ago < 39 && s.ago > -100
+        ? s.ago > 2.4
+          ? 'It is on its way out again, past Neptune.'
+          : s.ago > -35.57
+            ? 'It is on its way back, and will be here in July 2061.'
+            : 'It has been here, and goes out again.'
+        : cometSay(s.ago),
   },
   { with: HOME, when: [FAR, 4.6e9], name: 'Empty space', say: 'The Sun has not been made yet.' },
   ...world('moon', 'The Moon', 4.5e9),
