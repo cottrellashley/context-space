@@ -3,8 +3,10 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { metres, moment, years } from '@hkp/contract';
 import { Block, getWith, lookAt, near, sayLeft, sayNear, sayNumber, saySpan, sayValue } from '@hkp/data';
+import { listOfCopies } from './copies.ts';
 import { readFrames } from './frames.ts';
 import { drafted } from './new.ts';
+import { readFolders } from './recipe.ts';
 import { finishAll, finishRecords, type Outcome } from './shop.ts';
 import { HERE, readLock, writeBlock, writeLock } from './write.ts';
 
@@ -12,6 +14,7 @@ const HELP = `
 npm run data -- check [set]            Look for mistakes in the sets, and say what they are
 npm run data -- build [--out folder]   Compile all sets, and write the lock file
 npm run data -- new <set> <file>       Begin a set from a table: it reads the columns and writes a recipe
+npm run data -- copies                 List the files that are fetched, for the place where we keep copies
 npm run data -- near <lon,lat> <date>  What lies near a place and a date
      --across "60 km"  --stretch "5 years"  --each 3
 `;
@@ -127,6 +130,7 @@ try {
   if (what === 'check') process.exitCode = await run(false, rest[0]);
   else if (what === 'build') process.exitCode = await run(true);
   else if (what === 'near') await around(rest[0], rest[1]);
+  else if (what === 'copies') say(listOfCopies(readFolders(HERE.sets)));
   else if (what === 'new') begin(rest[0], rest[1]);
   else say(HELP);
 } catch (e) {

@@ -19,6 +19,8 @@ export interface Where {
   readonly frames: string;
   /** Files that were fetched. It can be thrown away. */
   readonly cache: string;
+  /** Our own copies of the files that are fetched. `npm run data -- copies` says what they are. */
+  readonly copies?: string;
 }
 export const HERE: Where = {
   assets: 'content/assets',
@@ -26,6 +28,7 @@ export const HERE: Where = {
   sets: 'content/data',
   frames: 'content/frames',
   cache: '.cache/data',
+  copies: 'https://github.com/cottrellashley/context-space/releases/download/sources',
 };
 
 /** What is known of a set after it was compiled. It is kept in `lock.json`, so that a change in it shows in a review. */
