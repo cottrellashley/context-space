@@ -74,7 +74,12 @@ fn ruled(s: f32, grade: f32, much: f32, p: vec2f, apart: f32) -> f32 {
 struct Known { colour: vec3f, open: f32, kind: i32, n: vec3f, ink: f32, rim: f32, lit: f32 }
 fn know(dot_: vec2f, plate: u32, other: u32, building: bool) -> Known {
   let uv = dot_ / FULL; let c = textureSampleLevel(colours, smooth_stop, uv, plate, 0.0); let r = textureSampleLevel(reliefs, smooth_stop, uv, plate, 0.0);
-  let kind = i32(textureLoad(colours, clamp(vec2i(dot_), vec2i(0), vec2i(FULL) - 1), plate, 0).a * 255.0 + 0.5) & 3; let xy = r.xy * 2.0 - 1.0;
+  let kind = i32(textureLoad(colours, clamp(vec2i(dot_), vec2i(0), vec2i(FULL) - 1), plate, 0).a * 255.0 + 0.5) & 3; var xy = r.xy * 2.0 - 1.0;
+  if (kind < 2) {
+    // small stones and dust are not drawn one by one, or low light would turn level ground into leather
+    var about = vec2f(0.0); for (var i = 0; i < 6; i++) { let a = f32(i) * 1.0472 + 0.3; about += textureSampleLevel(reliefs, smooth_stop, clamp((dot_ + vec2f(cos(a), sin(a)) * (3.0 + 2.5 * f32(i & 1))) / FULL, vec2f(0.0), vec2f(1.0)), plate, 0.0).xy; }
+    let mean = about / 3.0 - 1.0; let level = eased(0.60, 0.80, mean.y * RISE + SLANT * sqrt(max(0.0, 1.0 - dot(mean, mean)))); xy = mix(xy, mean, level * select(eased(0.55, 0.25, distance(xy, mean)) * 0.85, 0.9, kind == 1));
+  }
   return Known(c.rgb, c.a, kind, vec3f(xy.x, 0.0, 0.0) + UPWARD * xy.y + TO_EYE * sqrt(max(0.0, 1.0 - dot(xy, xy))), r.z, r.w, reached(uv, plate, other, building));
 }
 

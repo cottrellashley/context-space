@@ -49,7 +49,9 @@ export interface State {
 
 export function stateOf(level: number, l: Level, name: string, year: number): State | undefined {
   const t = l.tiles[name];
-  if (!t || t === 'sea') return;
+  if (!t) return;
+  // deep water looks the same everywhere, so all of it is drawn from one plate
+  if (t === 'sea') return { key: 'deep', rich: false, from: 0, until: 1, near: [] };
   if (t === 'one') return { key: `${level}/${name}`, rich: false, from: 0, until: 1, near: [] };
   if (l.not?.some(([from, until]) => year > from && year < until)) return;
   let i = l.years.findIndex((y) => y >= year);

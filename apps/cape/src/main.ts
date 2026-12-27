@@ -476,14 +476,12 @@ async function main() {
       return q.shown >= 1;
     };
     const visible = new Set(seen(level).map((q) => `${level}/${q.x}-${q.y}`));
-    const deep = (l: number, x: number, y: number): boolean =>
-      index.levels[l]?.tiles[`${x}-${y}`] === 'sea' && l === level;
     const covered = new Map<string, boolean>();
     for (let l = level; l >= coarsest; l--)
       for (const q of seen(l)) {
         const key = `${l}/${q.x}-${q.y}`;
         const s = squares.get(key);
-        let full = Boolean(s && s.shown >= 1 && at - s.used < 400 && store.here(s.key)) || deep(l, q.x, q.y);
+        let full = Boolean(s && s.shown >= 1 && at - s.used < 400 && store.here(s.key));
         if (!full && l < level) {
           full = true;
           for (let k = 0; k < 4 && full; k++) {

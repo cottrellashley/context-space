@@ -148,6 +148,8 @@ async function pack_(l) {
           const p = await pack(raws[0], x, y, 2);
           tiles[name] = p.sea ? 'sea' : 'one';
           if (!p.sea) keep(p.file);
+          // deep water looks the same everywhere, so one plate does for all of it
+          else if (!existsSync(join(out, 'deep.plate'))) writeFileSync(join(out, 'deep.plate'), p.file);
           return;
         }
         const list = [];
