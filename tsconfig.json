@@ -23,6 +23,7 @@
     "packages/*/src",
     "packages/*/test",
     "apps/*/src/**/*.ts",
+    "apps/*/server/**/*.ts",
     "apps/*/*.ts",
     "tools/**/*.ts",
     "vitest.config.ts"

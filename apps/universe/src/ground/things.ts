@@ -1,14 +1,15 @@
 import { type Hue, SHADES } from '@hkp/depths';
 import { grown, seenFrom, type Tile } from '@hkp/grow';
-import { after, type Mat, type Shape, type Vec } from '@hkp/solid';
+import { aboutZ, after, type Mat, type Shape, type Vec } from '@hkp/solid';
 import { creatureOf, flierOf } from './creatures.ts';
-import { type Crowd, type Crowds, EACH, type Manner, type Reach, reachOf } from './crowds.ts';
+import { type Crowd, type Crowds, EACH, type Manner, type Reach, reachOf, type Steps } from './crowds.ts';
 import { beastOf, type Drawing } from './fauna.ts';
 import { personOf, shadeOf } from './folk.ts';
 import { built, type Form, forms } from './houses.ts';
 import { house, type Model, models } from './models.ts';
 import type { Found, Look } from './nature.ts';
 import { chance } from './setting.ts';
+import { vehicleOf } from './vehicles.ts';
 
 const EARTH = 6.371e6;
 type Inks = Readonly<Record<string, Vec>>;
@@ -168,6 +169,12 @@ export interface Eye {
   readonly clear: number;
   /** How far a shadow goes east and south for each metre of height, if there are any. */
   readonly shadow: readonly [number, number] | undefined;
+  /** Places where a story has the ground to itself, so nothing that grew there is drawn. */
+  readonly rooms?: readonly Room[];
+}
+export interface Room {
+  readonly at: Vec;
+  readonly wide: number;
 }
 /** A shape that has a name already and is only made when somebody sees it. */
 export type Later = readonly [key: string, make: () => Shape];
@@ -546,6 +553,12 @@ export class Things {
     const px = ((V[0] * sx + V[2] * sz) / 2) * lx;
     const py = ((V[3] * sx + V[5] * sz) / 2) * ly;
     const pw = -(V[6] * sx + V[8] * sz) / 2;
+    // the rooms as the tile has them
+    const rooms = (eye.rooms ?? []).flatMap(({ at: p, wide: r }) => {
+      const [x, y, z] = [p[0] - off[0], p[1] - off[1], p[2] - off[2]];
+      const [a, c] = [own[0] * x + own[3] * y + own[6] * z, own[2] * x + own[5] * y + own[8] * z];
+      return Math.hypot(a, c) < r + tile.wide ? [{ a, c, r: r * r }] : [];
+    });
     for (let q = 0; q < runs.length; q++) {
       const sort = stock.sorts[q];
       if (!sort) continue;
@@ -562,6 +575,7 @@ export class Things {
         const lc = -b - ez;
         const flat = la * la + lc * lc;
         if (flat > limit) continue;
+        if (rooms.some((o) => (a - o.a) ** 2 + (b + o.c) ** 2 < o.r)) continue;
         const lb = at[i * 3 + 2]! - (a * a + b * b) / 2 / EARTH - SUNK - ey;
         const d2 = flat + lb * lb;
         if (d2 > limit) continue;
@@ -665,6 +679,108 @@ export class Things {
       eye,
     );
   }
+
+  readonly #steps = new Map<string, Steps>();
+  /** Somebody or something in a story. `high` is how high the ground is under each place that they touch. */
+  actor(a: Actor, at: Vec, eye: Eye): void {
+    const { warm, paper, ink } = this.#inks as Record<string, Vec>;
+    const { id, kind, seed, turn, gone, pace } = a;
+    const steps = (key: string): Steps => {
+      const own = this.#steps.get(key) ?? { walk: [0, 0] };
+      this.#steps.set(key, own);
+      return own;
+    };
+    const vehicle = vehicleOf(kind, eye.year);
+    if (vehicle) {
+      const { long, tall, parts, wheel, wheels, name } = vehicle;
+      const { colours } = this.#known.kinds.get(kind)!;
+      const paint = colours[Math.floor(chance(seed, 9, 7) * colours.length)]!;
+      const manner: Manner = { kind: 2, outline: [1, 1, 1] };
+      for (const { shape, colour } of parts)
+        this.one(
+          shape,
+          manner,
+          {
+            at,
+            size: [long, tall, long],
+            turn: [turn, 0, 0],
+            colour: blend(tint(colour || paint), paper!, 0.12),
+          },
+          eye,
+        );
+      const [c, s] = [Math.cos(turn), Math.sin(turn)];
+      for (const [i, { at: p, size }] of wheels.entries()) {
+        const own = steps(`${id} ${name} ${i}`);
+        own.own = aboutZ((-gone * 2) / size);
+        this.one(
+          wheel,
+          { kind: 0, outline: [1, 1, 1], steps: own },
+          {
+            at: [at[0] + c * p[0] + s * p[2], at[1] + p[1], at[2] - s * p[0] + c * p[2]],
+            ...{ size: [size, size, size], turn: [turn, 0, 0], colour: blend(ink!, paper!, 0.35) },
+          },
+          eye,
+          `/${id} ${i}`,
+        );
+      }
+      return;
+    }
+    const look = this.#known.looks[kind];
+    const sizes = this.#known.nature.kinds[kind];
+    if (!look || !sizes) return;
+    if (look.shape === 'house') {
+      this.#building(a, look, at, eye);
+      return;
+    }
+    const u = 0.3 + 0.5 * chance(seed, 2, 25);
+    const [tall, wide] = [sizes.high, sizes.wide].map(([a, b]) => a + (b - a) * u) as [number, number];
+    const drawing = drawingOf(look, kind, seed);
+    const own = steps(id);
+    // as in the shader, for whoever goes on a round of their own
+    own.walk = [(gone * 7) / tall, Math.min(1, pace / 0.6)];
+    const person = look.shape === 'person';
+    this.one(
+      [drawing.name, () => drawing.fine],
+      { kind: person ? 6 : 5, outline: [1, 1, 1], person, steps: own },
+      {
+        ...{ at, size: [wide, tall, wide], turn: [turn, gaitOf(look, kind, seed, chance(seed, 1, 5)), 0] },
+        colour: blend(tint(colourOf(look, seed)), chance(seed, 4, 5) < 0.3 ? warm! : paper!, 0.22),
+      },
+      eye,
+      `/${id}`,
+    );
+  }
+  /** A building in a story, as the same kind is drawn where it stands by itself. At 0 its front is to the reader. */
+  #building({ kind, seed, turn }: Actor, look: Look, at: Vec, eye: Eye): void {
+    const { high, wide } = this.#known.nature.kinds[kind]!;
+    const { fill, forms } = this.#house(kind, look);
+    const row: Row = { own: new Float32Array(EACH), k: 0, other: new Float32Array(3), o: 0 };
+    // no larger than most of its kind, so that there is room for whoever stands before it
+    const form = fill(seed, high[0] + (high[1] - high[0]) * 0.15, wide[0] + (wide[1] - wide[0]) * 0.15, row);
+    const three = (from: Float32Array, k: number): Vec => [from[k]!, from[k + 1]!, from[k + 2]!];
+    const size_ = three(row.own, 3);
+    for (const { crowd, colour } of forms[form]![0]!.pieces) {
+      const own = colour === 'own' ? three(row.own, 9) : colour === 'other' ? three(row.other, 0) : colour;
+      this.#put(crowd, { at, size: size_, turn: [turn, row.own[7]!, 0], colour: own }, eye);
+    }
+  }
+  /** How high an actor is, in metres, for whoever writes its name over it. */
+  tallness(kind: string, year: number): number {
+    const { high = [1.8, 1.8] } = this.#known.nature.kinds[kind] ?? {};
+    if (this.#known.looks[kind]?.shape === 'house') return high[0] + (high[1] - high[0]) * 0.15;
+    return vehicleOf(kind, year)?.tall ?? high[1];
+  }
+}
+/** Somebody or something in a story, in metres east and north of the spot. */
+export interface Actor {
+  readonly id: string;
+  readonly kind: string;
+  readonly seed: number;
+  readonly at: readonly [east: number, north: number];
+  /** 0 is east, and it goes against the clock. */
+  readonly turn: number;
+  readonly gone: number;
+  readonly pace: number;
 }
 interface Goer {
   readonly look: Look;

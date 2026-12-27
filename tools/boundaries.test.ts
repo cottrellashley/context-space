@@ -12,6 +12,8 @@ const MAY: Record<string, readonly string[]> = {
   'packages/finder/src': [],
   'packages/grow/src': [],
   'packages/nature/src': [],
+  // an agent acts on whatever offers it a stage, and knows neither the engine nor the records
+  'packages/guide/src': [],
   'packages/core/src': ['@hkp/finder', '@hkp/records', '@hkp/chosen'],
   'packages/engine/src': [],
   'packages/eye/src': [],

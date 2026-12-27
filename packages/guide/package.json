@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/guide",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A harness for an agent: what it can see and do in the universe, and the stories that it tells there, as data.",
+  "exports": { ".": "./src/index.ts" }
+}

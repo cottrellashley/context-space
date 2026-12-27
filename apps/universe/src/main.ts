@@ -51,6 +51,8 @@ import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
 import { back, Eye, facing, smooth, type Trip, tight } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
+import { Guide } from './guide/page.ts';
+import { UniverseStage } from './guide/stage.ts';
 import { type Inside, isInside } from './inside.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
 import { kindsAt, leans, mathematics, minds, nearestTo, onMap, thereAt } from './kinds.ts';
@@ -114,6 +116,8 @@ import { bodyFor, inMind, notesIn, ofMind, placeFor } from './together.ts';
 import { NOW, records, START, universe } from './universe.ts';
 import { isWorld, rings, storySpans, WORLDS, type WorldId } from './worlds.ts';
 
+/** Between the head of whoever is told of and their name, in pixels. */
+const LEAD = 30;
 const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
 const root = document.documentElement;
 const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -829,7 +833,7 @@ const widest = (t: number): number => (t < -7.59e9 ? 256 * SUN : wide('sun', t))
 const taken = (): { x: number; y: number; w: number; h: number }[] =>
   [
     ...document.querySelectorAll(
-      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot',
+      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot, #guide:not([hidden])',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -1345,6 +1349,8 @@ function draw(dt: number): void {
     const [east, south] = waysAt(lon, lat);
     const p = local(lon, lat);
     const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
+    land.cast = stage_.cast;
+    footing = M;
     const turn = ages && turnOf(eye.trip?.t ?? 1);
     // on the way to another age it is the hour that was left, then none, and then the one that is there
     const [hour, pace] = turn
@@ -1371,7 +1377,7 @@ function draw(dt: number): void {
     chip.same = { ...chip.same, lamp: [0, 0, 1] };
     if (h < 8e4) list.length = 0;
     // one of each kind that can be gone up to has its name over it
-    if (h > 2.5 && h < 60 && !eye.trip) {
+    if (h > 2.5 && h < 60 && !eye.trip && !land.cast.length) {
       const told = new Set<string>();
       const words_ = taken();
       for (const { other, at: v, tall } of land.others(M)) {
@@ -1498,7 +1504,9 @@ function draw(dt: number): void {
           ...(w.measure ? { face: 'italic', size: 15, rank: 2 } : { size: 17, rank: 3 }),
         });
   }
-  shown = list;
+  const told = toldOf();
+  // what is told of has its name on the page once
+  shown = [...list.filter((n) => !told.some((t) => t.text === n.text)), ...told];
   const boxes = taken();
   // on a phone the page shows through behind the words at the top, for as far down as they go
   if (phone) {
@@ -1506,7 +1514,16 @@ function draw(dt: number): void {
     const foot = Math.max(...words_.map((x) => x.getBoundingClientRect().bottom)) - corner[1];
     $('#labels').style.setProperty('--said', `${Math.round(foot)}px`);
   }
-  names.draw(shown, boxes, { w: W, h: H, dpr: sharp, ink: words.ink, paper: words.paper, dt });
+  names.draw(shown, boxes, {
+    w: W,
+    h: H,
+    dpr: sharp,
+    ink: words.ink,
+    paper: words.paper,
+    hi: words.hi,
+    dark,
+    dt,
+  });
   tape.draw({
     line,
     ago: is.ago,
@@ -1518,6 +1535,31 @@ function draw(dt: number): void {
     muted: words.ink,
     hi: words.hi,
     dpr: Math.min(devicePixelRatio || 1, 2),
+  });
+}
+/** The ways of the ground as the eye has them, while there is ground under it. */
+let footing: Mat | undefined;
+/** What the guide is telling of has its name over it, with a line that leads to it. */
+function toldOf(): Name[] {
+  const { now } = stage_;
+  if (!now || eye.trip) return [];
+  const seen = view();
+  const low = seen.place === 'earth' && seen.high < 5e4;
+  return now.points.flatMap((id): Name[] => {
+    const actor = now.players.find((p) => p.id === id);
+    const stands = actor && footing && land.actor(id, footing);
+    if (actor && !(stands && stands.at[2] < -0.5)) return [];
+    const at = actor ? undefined : universe.where(id, seen.year);
+    // from close by, a point that is known to a street or two is nowhere to be shown
+    const put = !low && at && eye.place.id === 'earth' ? seen.put(...at) : undefined;
+    const own = shown.find((n) => n.key === id);
+    const [x, y] = stands ? page(stands.at) : put ? [put.x, put.y] : own ? [own.x, own.y] : [-1, -1];
+    if (x < 0 || y < 0 || x > W || y > H || (put && put.face <= 0)) return [];
+    const kind = actor && land.named(actor.form);
+    const text = actor ? (actor.name ?? kind ?? '') : (universe.asset(id)?.name ?? '');
+    const half = text.length * 5 + 12;
+    const over = { x: clamp(x, half, W - half), y: y - LEAD - 10 };
+    return text ? [{ key: `told:${id}`, text, ...over, size: 16, rank: 1e3, told: [x, y - 3] }] : [];
   });
 }
 const marksHere = (): { at: number; name: string }[] => [];
@@ -1642,6 +1684,42 @@ const site = new Site($('#open'), {
         },
       })),
 });
+/** How many times the universe was drawn. */
+let drawn = 0;
+/** The universe as a stage for the guide, and the guide itself. Without it everything else is as it was. */
+const stage_ = new UniverseStage({
+  get land() {
+    return land;
+  },
+  heading,
+  get busy() {
+    return !!eye.trip || (eye.place.id === 'earth' && eye.high < LOW && land.behind > 0);
+  },
+  get moving() {
+    return !!eye.trip;
+  },
+  get drawn() {
+    return drawn;
+  },
+  day: (year, lat) => NOW - forenoon(waking(NOW - year, lat)),
+});
+const guide = new Guide({
+  ...{ root: $('#guide'), stage: stage_ },
+  nameOf: (id) => universe.asset(id)?.name,
+  open: (id) => universe.go({ page: id }),
+});
+$('#ask').addEventListener('click', () => {
+  site.close();
+  guide.open();
+});
+// whoever takes the view, the date or a link into their own hands has the universe to themselves
+canvas.addEventListener('pointermove', (e) => {
+  if (e.buttons) guide.yield();
+});
+canvas.addEventListener('wheel', () => guide.yield(), { passive: true });
+$('#tape').addEventListener('pointerdown', () => guide.yield());
+$('#run').addEventListener('click', () => guide.yield());
+universe.onstep(() => guide.yield());
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
 const withNow = (): string => seenOf(universe.state.picked) ?? universe.state.track ?? recorded(eye.place.id);
 /** The two other sides of what the reader is with. Only the one that is not on the page is offered. */
@@ -2521,6 +2599,8 @@ function step(dt: number): void {
       pull[1] *= 1 - left;
     }
   }
+  drawn++;
+  guide.step(dt);
   mind.step(dt);
   if (divide.step(dt)) share();
   rule();
@@ -2644,6 +2724,8 @@ Object.assign(window, {
     mind,
     divide,
     site,
+    guide,
+    stage: stage_,
     goTo,
     go: go_,
     stand: standIn,

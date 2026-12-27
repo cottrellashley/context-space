@@ -16,6 +16,7 @@ expensive to change.
 | `packages/field` | The living background that runs through every blank space. | The engine |
 | `packages/look` | The two surfaces and the type: colours as tokens, and the fonts. `npm run look` makes the stylesheets. | Nothing else here |
 | `packages/knowledge` | What there is to learn and what leans on what: fields, plates, ideas, paths. Data and checks. | Nothing else here |
+| `packages/guide` | What a language model can see and do in the universe, and the rules a story keeps to. No picture of its own. | Nothing else here |
 | `content` | The words and facts themselves, one folder for each idea and one file for each field. No code. | |
 | `apps/site` | The site people visit: the Space, the plates and the lessons. | All of the above |
 | `apps/workbench` | One asset at a time, with a hand on every dial. For making assets and checking them. | The engine and the assets |

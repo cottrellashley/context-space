@@ -33,6 +33,15 @@ export interface Manner {
   readonly held?: true;
   /** The months in which it is in leaf. */
   readonly months?: readonly number[];
+  /** Somebody in a story, who goes where the story says and not on a round of their own. */
+  readonly steps?: Steps;
+}
+/** How an actor is in the middle of moving. It is another in every picture, so it is not part of the shape. */
+export interface Steps {
+  /** How far the legs have swung, as an angle, and how much of a stride they take, from 0 to 1. */
+  walk: readonly [number, number];
+  /** How a wheel has turned. */
+  own?: Mat;
 }
 
 /** Some that are drawn in one go: how finely, and where they are among all that is sent. */
