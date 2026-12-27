@@ -4,6 +4,7 @@ import { gzipSync } from 'node:zlib';
 import { contentsOf, cut, type Mark, sheetOf, tableOf } from '../../packages/finder/src/index.ts';
 import * as battles from './battles.ts';
 import * as cities from './cities.ts';
+import { writeTowns } from './towns.ts';
 
 /** Turns data from outside into atlases. To add some, write a file that gives its marks and says where they come from. */
 const recipes: Record<string, { about: Parameters<typeof contentsOf>[2]; marks(): Mark[] }> = {
@@ -36,3 +37,4 @@ for (const [id, { about, marks }] of Object.entries(recipes)) {
     `${id}: ${table.count} marks on ${sheets.length} sheets, ${kb(plain)}, ${kb(packed)} packed, contents ${kb(first)}`,
   );
 }
+console.log(writeTowns());

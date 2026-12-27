@@ -1,3 +1,5 @@
+/** What is said of every place that is grown and not recorded. */
+export const EXAMPLE = 'What stands here is an example.';
 /** Somewhere on the ground, by where that piece of land is today, and which plate carries it. */
 export interface Spot {
   readonly lon: number;
@@ -18,6 +20,8 @@ export interface Scene {
   readonly tree?: string;
   /** How much snow lies in the middle of winter, from 0 to 1. */
   readonly snow: number;
+  /** What a drop of the water there is: fresh, of the sea, of a salt lake or brine, by the names of the steps. */
+  readonly water: string;
   /** The leaf that the way down leads into, where anything has leaves. */
   readonly leaf?: Leaf;
 }

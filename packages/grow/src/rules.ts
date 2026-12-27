@@ -14,6 +14,7 @@ export interface Nature {
   readonly late?: Late;
   readonly heights?: Heights;
   readonly rivers?: Rivers;
+  readonly towns?: Towns;
   readonly older?: Older;
 }
 /** There is more to be known about the time before some year, but it is only read once somebody goes there. */
@@ -31,15 +32,37 @@ export interface Rivers {
   readonly lines: readonly {
     /** A flat list of longitude and latitude in degrees. */
     readonly line: ArrayLike<number>;
-    /** In metres. */
+    /** In metres. If it is another at its two ends, it changes evenly from each of them to this one half way. */
     readonly wide: number;
-    /** Until some year it was not so wide, such as before there was a dam. */
-    readonly before?: { readonly until: number; readonly wide: number };
+    readonly ends?: readonly [number, number];
+    /** Until some year it was not so wide, such as before there was a dam, or with 0 not there at all. */
+    readonly before?: {
+      readonly until: number;
+      readonly wide: number;
+      readonly ends?: readonly [number, number];
+    };
     /** How wide the whole river usually is, and how long, in metres. It is one part of that, and is seen from as far off. */
     readonly of?: { readonly wide: number; readonly long: number };
     /** Two that meet need different sides, or nobody could say on which side of which one a spot between them lies. */
     readonly side?: 0 | 1;
   }[];
+}
+/**
+ * Towns that are known. Each is there before anything is left to chance, though never on water, and has fields round it. Those
+ * that are made up keep away from it. If a setting for one spot is about a town and nothing else, the town is as that has it.
+ */
+export interface Towns {
+  /** The patch that they are made of. In a setting without such a patch there are none. */
+  readonly cover: string;
+  readonly all: readonly Town[];
+}
+export interface Town {
+  readonly at: LonLat;
+  /**
+   * How wide it was in some years, in metres, as if it were round. Between two of them it grew or shrank by equal shares. Before
+   * the first there was nothing of it, and after the last it stayed as it was. With 0 it was not there.
+   */
+  readonly wide: readonly (readonly [year: number, metres: number])[];
 }
 /**
  * How high the land really lies, for cells of so many degrees, row by row from the north pole and from 180 degrees west, all in
@@ -85,6 +108,8 @@ export interface Shores {
   readonly lakes?: readonly (readonly number[])[];
   /** How far the real shore may have been from its line, in metres. It winds by about so much, and the finer the nearer one is. */
   readonly loose: number;
+  /** The same shores followed much more closely. They come in place of the lines once somebody is near. */
+  readonly fine?: Fine;
   /**
    * Maps of the land in older times, from the youngest to the oldest, for cells of so many degrees, row by row from the north
    * pole and from 180 degrees west. When one goes back, the lines hold until the year of the first one, which is of the same
@@ -99,6 +124,37 @@ export interface Shores {
       readonly land: ArrayLike<number>;
     }[];
   };
+}
+/** Shores that are too long to be read all at once. The map is cut into squares, and one is read when somebody comes near. */
+export interface Fine {
+  /** How many degrees a square is wide, and how many one step of a line is. */
+  readonly cell: number;
+  readonly step: number;
+  readonly loose: number;
+  /** For each square a letter, in rows from the north pole and from 180 degrees west: `~` for sea, `#` for land, `x` for both. */
+  readonly rows: readonly string[];
+  /** The shores in one of those with both. If they do not come, the coarser lines do. */
+  read(row: number, column: number): Promise<FineSquare>;
+}
+export interface FineSquare {
+  /** What there is just inside its south-west corner: 0 for sea, 1 for land, and 2 more for each number of the lake it is in. */
+  readonly corner: number;
+  /**
+   * What each line is the edge of, 1 for land and twice the number of a lake, and then its points, each as steps from the one
+   * before. A line ends on the edge of the square, or where it began.
+   */
+  readonly lines: readonly (readonly [of: number, points: readonly number[]])[];
+  /**
+   * For each lake, the first of which is number 1, how large it is, some points of all of its shore, in degrees, and those
+   * parts of it that were not always there.
+   */
+  readonly lakes: readonly (readonly [size: number, shore: readonly number[], parts?: readonly LakePart[]])[];
+}
+/** A lake, or what of it lies in a box, with the years from which on and until which it was there. Without it there is land. */
+export interface LakePart {
+  readonly box?: readonly [west: number, south: number, east: number, north: number];
+  readonly from?: number;
+  readonly to?: number;
 }
 /**
  * A map of the whole Earth that has a number for each cell of so many degrees, such as one for each kind of country. Each row
@@ -204,6 +260,8 @@ export interface Streets {
   readonly street: number;
   /** Which way the streets run, in degrees from east to north. */
   readonly turn: number;
+  /** How many open squares there are on a square kilometre, besides those that a great building stands on. Without it, 8. */
+  readonly squares?: number;
   /** Where two of them cross. Without it, that is in the middle of the setting. */
   readonly at?: LonLat;
 }
@@ -219,6 +277,8 @@ export interface Kind {
   readonly moves?: number;
   /** It was built, so it stands in the streets where there are any, and nothing else grows where it is. */
   readonly built?: boolean;
+  /** How deep it is against its width, if it was built. Without it, it is as deep as it is wide. */
+  readonly deep?: number;
   /** The widest view, in metres, in which one of them may stand for all the others. */
   readonly across?: number;
   /** What one meets first when one goes into it, such as a leaf or a skin. */

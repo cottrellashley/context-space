@@ -7,4 +7,5 @@ export { type Aim, Land, type Look } from './land.ts';
 export { farOf } from './older.ts';
 export * from './rules.ts';
 export { drawn, flows, grown, RIVERED, SHOWN, seenFrom, shown } from './show.ts';
-export type { Kept, Things, Tile } from './tile.ts';
+export type { Kept, Square, Things, Tile } from './tile.ts';
+export { townFinder } from './towns.ts';

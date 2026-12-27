@@ -112,7 +112,16 @@ export const cell: Level = {
           how: [0.66, 1, 0.035, 0],
           outline: 0.7,
         },
-        { shape: sac, at: add(AXIS, [-0.12, -0.06, 0.1]), wash: ['sea', 'paper', 0.15] },
+        // water is clear, so the sac opens to the eye like the walls round it, and its side to the kernel is in the light
+        {
+          shape: sac,
+          at: add(AXIS, [-0.12, -0.06, 0.1]),
+          wash: ['sea', 'paper', 0.5],
+          skin: 'glass',
+          how: [0.7, 1, 0.035, 0],
+          lamp: [2.4, 0.7, 2.2],
+          outline: 0.8,
+        },
         {
           shape: ball,
           size: [1, 0.46, 1],

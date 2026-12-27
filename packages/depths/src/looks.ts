@@ -173,6 +173,30 @@ export const LOOKS: Readonly<Record<string, Drawn>> = {
     },
   ],
   'sea-network': [{ atoms: () => water('sea') }],
+  'salt-lake-water': [
+    { form: specks, from: 3, to: 1.6e-7 },
+    {
+      ...{ across: 1e-6, from: 700, to: 0.8 },
+      form: swimmers([
+        { many: 20, size: 0.4, long: 2.2, wash: ['life', 'sea', 0.35], far: 60 },
+        { many: 14, size: 0.5, long: 1, wash: ['ochre', 'paper', 0.25], far: 48 },
+        { many: 4, size: 6, long: 1.7, wash: 'life', far: 260 },
+      ]),
+    },
+  ],
+  'salt-lake-network': [{ atoms: () => water('lake') }],
+  // what lives in brine makes a red colour against the strong light
+  brine: [
+    { form: specks, from: 3, to: 1.6e-7 },
+    {
+      ...{ across: 1e-6, from: 500, to: 0.6 },
+      form: swimmers([
+        { many: 18, size: 0.35, long: 4, wash: ['hot', 'paper', 0.4], far: 55 },
+        { many: 9, size: 0.8, long: 1, wash: ['warm', 'hot', 0.4], far: 55 },
+      ]),
+    },
+  ],
+  'brine-network': [{ atoms: () => water('brine') }],
   'leaf-broad': green,
   'needle-leaf': green,
   'grass-blade': green,

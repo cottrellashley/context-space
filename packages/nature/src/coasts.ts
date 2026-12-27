@@ -17,8 +17,18 @@ export interface CoastSquare {
    * the first from 0 degrees. Land lies on the left. A line ends on the border of the square, or where it began.
    */
   readonly lines: readonly (readonly [of: number, points: readonly number[]])[];
-  /** For each lake, the first of which is number 1, its square kilometres and some points of its whole shore, in degrees. */
-  readonly lakes: readonly (readonly [size: number, shore: readonly number[]])[];
+  /**
+   * For each lake, the first of which is number 1, its square kilometres and some points of its whole shore, in degrees.
+   * `dated` adds those parts of it that were not always there.
+   */
+  readonly lakes: readonly (readonly [size: number, shore: readonly number[], parts?: readonly LakePart[]])[];
+}
+
+/** A lake, or what of it lies in a box, with the years from which on and until which it was there. */
+export interface LakePart {
+  readonly box?: readonly [west: number, south: number, east: number, north: number];
+  readonly from?: number;
+  readonly to?: number;
 }
 
 /** What there is at a spot in a square, as `corner` has it. It counts what is crossed on the way from the corner. */

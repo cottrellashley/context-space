@@ -1,22 +1,12 @@
 import type { Step } from '@hkp/depths';
 import { clamp } from '@hkp/engine';
-import {
-  frameAt,
-  fromLonLat,
-  inFrame,
-  Land,
-  type LonLat,
-  type Nature,
-  ruled,
-  type Setting,
-  type Tile,
-  toLonLat,
-  WATER,
-} from '@hkp/grow';
+import { fromLonLat, inFrame, Land, type LonLat, type Nature, ruled, type Tile, WATER } from '@hkp/grow';
 import { after, type Mat, type Shape, STILL, turned, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
+import { BACK, before, hereAt, homesBy, landing, round } from './arrive.ts';
 import { type Crowd, Crowds, type Manner } from './crowds.ts';
+import { type At, EARTH, type Home, homeAt, type Lies, lie, onMap } from './lie.ts';
 import { type Light, leafed } from './light.ts';
 import { leaf, leaves, models, twig } from './models.ts';
 import { type Found, gather, type Look as Kin } from './nature.ts';
@@ -35,13 +25,14 @@ import {
   under,
 } from './near.ts';
 import { boxOf, type Net, Nets } from './nets.ts';
+import { type Goal, Scout } from './scout.ts';
 import { CORNER, chance, FIELD, type Leaf, type Scene, type Spot } from './setting.ts';
 import { BANKS, LAND, OVER, STAND } from './shaders.ts';
 import { blend, boxed, type Eye, type Place, Things, tint } from './things.ts';
+import { airOf, seenFrom } from './view.ts';
 
-export { COATS, insideOf, LEAN, type Other } from './near.ts';
+export { COATS, LEAN, type Other } from './near.ts';
 
-const EARTH = 6.371e6;
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */
 const UP = 2.7;
 const upOf = (s: Scene): number => (s.trees ? UP : s.leaf ? 0.45 : 0);
@@ -59,6 +50,8 @@ export interface Look {
   /** Where the middle of the view is, in metres east and south of the spot. */
   readonly at: readonly [number, number];
   readonly fade: number;
+  /** How far all that stands about has come up out of the ground, from 0 to 1. Without this it is all there. */
+  readonly risen?: number;
   /** The date, in years before 2026, and how many years go by in a second. */
   readonly ago: number;
   readonly speed: number;
@@ -73,13 +66,14 @@ const SIGN = 2.3;
 const TURNING = 1.5;
 /** What lies round the tree over the spot is left free. */
 const FREE = 5;
+/** So wide is the ground round the eye that nothing stands on, in metres, so that there is no tree before it. */
+const CLEAR = 24;
 /** What a leaf looks like that hangs from the twig. */
 const BLADE: Manner = { kind: 3, outline: [0, 0, 0], two: true };
 /** So many tiles are kept, and those that nobody has looked at for so many pictures are let go of. */
 const [KEEP, LONG] = [600, 60];
 /** A tile, where it lies, and its ground on the chip once somebody has seen it. */
-interface Laid extends Place {
-  readonly tile: Tile;
+interface Laid extends Place, Lies {
   own: Mat;
   off: Vec;
   readonly middle: Vec;
@@ -87,7 +81,6 @@ interface Laid extends Place {
   net: Net | undefined;
   used: number;
 }
-type Three = [number, number, number];
 
 /** The known waters of a setting, as pieces of line in metres east and south of the spot, each with half its width. */
 interface Waters {
@@ -95,7 +88,7 @@ interface Waters {
   readonly wides: Float32Array;
   readonly many: number;
 }
-function watersOf(s: Nature['settings'][number], home: ReturnType<typeof frameAt>): Waters {
+function watersOf(s: Nature['settings'][number], home: Home): Waters {
   const parts = (s.known ?? []).flatMap((k) => {
     if (!k.line || (k.cover !== 'river' && k.cover !== 'sea')) return [];
     const flat = k.line.map((p) => {
@@ -115,11 +108,24 @@ function watersOf(s: Nature['settings'][number], home: ReturnType<typeof frameAt
 /** What has been read from the tables of nature. */
 interface Known extends Found {
   readonly land: Land;
+  readonly lived: ReturnType<typeof homesBy>;
 }
 /** From so high the spot that the leaf is over goes along with the view, and below that it stays. */
 const HOLD = 900;
-/** From how many metres off a village draws whoever comes down. */
-const HOME = 12_000;
+/** So many squares of land are kept for whoever is at rest, and while somebody is on the way down. */
+const [RESTING, FALLING] = [160, 700];
+/** From so high up on the houses of a village are known one by one. */
+const HOUSED = 2600;
+/** Whoever is lower than this has arrived, and is not taken anywhere else any more. */
+const THERE = 40;
+/** So high up an eye waits before its spot is known, and before the ground there is grown. */
+const [UNKNOWN, UNGROWN] = [2.5e4, 2000];
+
+/** Where somebody is on the way to, at a date that is told in years before 2026, and how many years go by in a second meanwhile. */
+export interface Bound extends Omit<Goal, 'year' | 'date'> {
+  readonly ago: number;
+  readonly speed?: number;
+}
 
 /** The ground and all that stands on it, grown from the place and the date alone. */
 export class Ground {
@@ -131,26 +137,42 @@ export class Ground {
   readonly #crowds: Crowds;
   #known: Known | undefined;
   /** Until the tables of nature are there, nothing can be grown. */
-  readonly came: Promise<void> = gather().then((found) => {
+  readonly came: Promise<void>;
+  #takes(found: Found): void {
     this.#known = {
       ...found,
+      lived: homesBy(found.looks),
       land: new Land(found.nature, {
         hands: found.hands,
-        known: () => [{ at: this.#around(this.#spot), wide: FREE }],
+        // where the spot is, and where the eye will be
+        known: () => {
+          const [x, z] = this.#spot;
+          return [
+            { at: onMap(this.#home, [x, z]), wide: FREE },
+            { at: onMap(this.#home, [x, z + BACK]), wide: CLEAR },
+          ];
+        },
       }),
     };
     this.#things = new Things(this.#crowds, found);
-  });
+  }
   #things: Things | undefined;
   get ready(): boolean {
     return !!this.#known;
   }
+  /** How many squares of the last view are still to be grown. */
+  get behind(): number {
+    return this.#known?.land.behind ?? 0;
+  }
   /** Where all distances are measured from. It stays while the eye is anywhere near. */
-  #home = frameAt(fromLonLat([0, 0]));
+  #home = homeAt([0, 0]);
   #at: LonLat = [Number.NaN, 0];
   #waters = new Map<string, Waters | undefined>();
   /** Where the leaf is that one can go down to, in metres east and south of there. */
   #spot: readonly [east: number, south: number] = [0, 0];
+  get spot(): At {
+    return this.#spot;
+  }
   /** Whether there is water at that spot, and nothing dry near it. */
   wet = false;
   /** Whether the way down leads into the ground at the spot, and not into the leaf over it. */
@@ -210,36 +232,32 @@ export class Ground {
   settle(lon: number, lat: number): void {
     if (lon === this.#at[0] && lat === this.#at[1]) return;
     this.#at = [lon, lat];
-    this.#home = frameAt(fromLonLat(this.#at));
+    this.#home = homeAt(this.#at);
     this.#waters.clear();
     this.#spot = [0, 0];
-    this.#homely = false;
+    this.#homely = this.#housed = false;
+    [this.#scout, this.#sent] = [undefined, ''];
     this.#chosen = undefined;
     this.#near = [];
     this.#turned = 0;
     this.#met = '';
     this.#stood = [];
     this.wet = false;
-    for (const l of this.#laid.values()) Object.assign(l, this.#place(l.tile));
-  }
-  /** Where on today's map something is that is so many metres east and south. */
-  #around([x, z]: readonly [number, number]): LonLat {
-    const { at, east, north } = this.#home;
-    const p = at.map((v, i) => v + (east[i]! * x - north[i]! * z) / EARTH);
-    const l = Math.hypot(...p);
-    return toLonLat([p[0]! / l, p[1]! / l, p[2]! / l]);
+    for (const l of this.#laid.values()) Object.assign(l, lie(this.#home, l.tile));
   }
   #seen: { key: string; scene: Scene | undefined } = { key: '', scene: undefined };
   /** What the place is like at a date. */
   scene(ago: number): Scene | undefined {
     const [year, old, known] = [2026 - ago, ago > 1e5, this.#known];
-    // where an old sea was is known best from what has been grown there
-    const at = old ? this.#around(this.#spot) : this.#at;
-    const id = old ? known?.land.rules(at, this.#year)?.setting.id : undefined;
+    const [lon, lat] = onMap(this.#home, this.#spot);
+    // where an old sea was is known best from what has been grown there, if that is for about the same date
+    const here = old && Math.abs(year - this.#year) < ago * 0.01;
+    const id = here ? known?.land.rules([lon, lat], this.#year)?.setting.id : undefined;
+    const shore = known?.shore(lon, lat, year);
     const when = old ? ago.toPrecision(5) : Math.round(ago / 5);
-    const key = [...at.map((x) => x!.toFixed(2)), when, id, known?.has(year)].join();
-    if (key !== this.#seen.key)
-      this.#seen = { key, scene: known?.scene(...(at as [number, number]), year, id) };
+    const water = shore?.is === 'lake' ? (shore.lake?.name ?? shore.size) : shore?.is;
+    const key = [lon.toFixed(2), lat.toFixed(2), when, id, known?.has(year), water].join();
+    if (key !== this.#seen.key) this.#seen = { key, scene: known?.scene(lon, lat, year, id) };
     return this.#seen.scene;
   }
   /** Whether anything with a leaf to go into grows at a spot at a date. */
@@ -254,13 +272,26 @@ export class Ground {
   /** How high the ground is at the spot. It follows the tiles as they get finer. */
   #base: number | undefined;
 
-  constructor(chip: Chip) {
+  /** One that is made after another draws in the same way and grows from the same rules, for a date of its own. */
+  constructor(chip: Chip, first?: Ground) {
     this.#chip = chip;
-    this.#land = chip.program(LAND);
-    this.#stand = chip.program(STAND);
-    this.#sky = chip.program(OVER);
+    this.#land = first ? first.#land : chip.program(LAND);
+    this.#stand = first ? first.#stand : chip.program(STAND);
+    this.#sky = first ? first.#sky : chip.program(OVER);
     this.#nets = new Nets(chip);
     this.#crowds = new Crowds(chip);
+    this.came = (first ? first.came.then(() => first.#known!) : gather()).then((found) => this.#takes(found));
+  }
+  /** The ground of the same place at another date. It can be grown while this one is still on the page. */
+  beside(): Ground {
+    return new Ground(this.#chip, this);
+  }
+  /** Nobody looks at it, so nothing on it has to go smoothly. */
+  #away = true;
+  /** Nobody looks at it any more. It stays as it is, in case they come back. */
+  leave(): void {
+    this.#away = true;
+    [this.#chosen, this.#turned, this.#leaving, this.below] = [undefined, 0, false, false];
   }
   /** For looking at a moment: the eye is at once where it should be. */
   whole = false;
@@ -274,34 +305,39 @@ export class Ground {
     }
   }
 
+  /** How far the eye still has to go after another spot was chosen, in metres east and south. It gets there within a second. */
+  #lag: At = [0, 0];
+  /** Chooses another spot, without a jump. */
+  #move(to: At, high: number): void {
+    const [x, z] = this.#spot;
+    this.#spot = to;
+    if (this.#away) {
+      [this.#lag, this.#base] = [[0, 0], undefined];
+      return;
+    }
+    const u = this.whole ? 0 : smooth(2e4, 900, high);
+    this.#lag = [this.#lag[0] + (x - to[0]) * u, this.#lag[1] + (z - to[1]) * u];
+  }
   /** The place that is looked at: the ground below the middle of the view, and from close by the leaf over the spot. */
   #aim(at: readonly [number, number], high: number, up: number): Vec {
     // a village can be some way off, so the eye sets out for it from higher up
     const u = this.#homely ? smooth(2e4, 900, high) : smooth(HOLD, 60, high);
     const [x, z] = this.#spot;
-    const leaf: Vec = [at[0] + (x - at[0]) * u, (this.#base ?? 0) + up * u, at[1] + (z - at[1]) * u];
+    const [ox, oz] = this.#lag;
+    const leaf: Vec = [
+      at[0] + (x - at[0]) * u + ox,
+      (this.#base ?? 0) + up * u,
+      at[1] + (z - at[1]) * u + oz,
+    ];
     const t = smooth(0, 1, this.#turned);
     return t ? (leaf.map((v, i) => v + (this.#skin[i]! - v) * t) as unknown as Vec) : leaf;
-  }
-
-  /** From the flat plane of a tile to the ways at the spot: east, up and south. */
-  #place(tile: Tile): { own: Mat; off: Vec } {
-    const t = frameAt(fromLonLat(tile.at));
-    const { at, east, north } = this.#home;
-    const to = (v: Vec): Vec => {
-      const d = (a: Vec): number => a[0] * v[0] + a[1] * v[1] + a[2] * v[2];
-      return [d(east), d(at), -d(north)];
-    };
-    const [e, u, n] = [to(t.east), to(t.at), to(t.north)];
-    const [x, y, z] = inFrame(this.#home, t.at, EARTH);
-    return { own: [e[0], u[0], -n[0], e[1], u[1], -n[1], e[2], u[2], -n[2]], off: [x, z, -y] };
   }
 
   /** Finds out where a tile lies, once. */
   #lay(tile: Tile): Laid {
     let own = this.#laid.get(tile);
     if (!own) {
-      own = { tile, ...this.#place(tile), ...boxOf(tile), net: undefined, used: 0 };
+      own = { ...lie(this.#home, tile), ...boxOf(tile), net: undefined, used: 0 };
       this.#laid.set(tile, own);
     }
     own.used = this.#frames;
@@ -332,133 +368,131 @@ export class Ground {
   }
 
   /**
-   * How high the ground is at the spot, from the finest tile that has it, and whether it is dry there. If it is not, the
-   * nearest dry one is taken, as long as the eye is still high enough for that not to be a jump.
+   * How high the ground is at the spot, and where that is for whoever comes nearer by hand. It goes along with the view, but from
+   * less high up a village near by draws them, and if it is wet there, the nearest dry ground does.
    */
-  #level(tiles: readonly Tile[], at: readonly [number, number], high: number): void {
+  #level(laid: readonly Laid[], at: At, high: number): void {
+    const [up, due] = [high > HOLD, this.whole || this.#frames % 12 === 0];
     // someone's village stays the one that is gone to, as long as nobody looks elsewhere
-    const [ox, oz] = this.#from;
     const held = this.#homely && !this.#anew && high < 3e4;
-    const due = this.whole || this.#frames % 12 === 0;
-    const same = held && (!due || Math.hypot(at[0] - ox, at[1] - oz) < 300 + high * 0.15);
-    if (high > HOLD && !this.wet && !same) this.#spot = [at[0], at[1]];
-    let best: { level: number; high: number; wet: boolean } | undefined;
-    let dry: { off: number; x: number; z: number } | undefined;
-    // villages are looked for now and then, and not in every picture
-    const homes: Vec[] = [];
-    const free = high > HOLD * 0.4 || this.#anew;
-    const wants = free && high < 6e4 && !same;
-    const seeks = wants && high > HOLD && due;
-    const [sx, sz] = high > HOLD && !same ? at : this.#spot;
-    for (const tile of tiles) {
-      const { off } = this.#lay(tile);
-      const away = Math.hypot(off[0] - sx, off[2] - sz);
-      const over = away < tile.wide && !(best && tile.level <= best.level);
-      if (!over && !(wants && away < HOME + tile.wide)) continue;
-      const { n, at: p, cover, bank, aside, half, whose, patch } = tile.ground;
-      const lived = tile.settings.map((o) => o && this.#homes(o));
-      let [near, k0] = [Number.POSITIVE_INFINITY, 0];
-      const wet = (k: number, room = 6): boolean => {
-        if (cover[k * 4 + 3]! > 110 || bank[k]! < room) return true;
-        for (let q = 0; q < 4; q++)
-          if (half[k * 4 + q]! > 1 && Math.abs(aside[k * 4 + q]!) < half[k * 4 + q]! + room) return true;
-        return false;
-      };
-      for (let k = 0; k < n * n; k++) {
-        const [x, z] = [p[k * 3]! + off[0], -p[k * 3 + 1]! + off[2]];
-        const d = Math.hypot(x - sx, z - sz);
-        if (d < near) [near, k0] = [d, k];
-        if (wants && d < (dry?.off ?? 6000) && !wet(k, 32)) dry = { off: d, x, z };
-        // where people live, and not in the midst of it, so that the houses are in front of whoever comes down
-        if (seeks && d < HOME && lived[whose[k]!]?.[patch[k]!] && !wet(k, 12))
-          homes.push(d < tile.wide / n ? [sx, sz, d] : [x, z, d]);
-      }
-      if (over && near < (tile.wide / n) * 1.5)
-        best = { level: tile.level, high: p[k0 * 3 + 2]!, wet: wet(k0) };
-    }
-    if (!best) return;
-    // one with much around it is worth going further for than a hut on its own
-    let [home, least] = [undefined as Vec | undefined, Number.POSITIVE_INFINITY];
-    for (const p of homes.slice(0, 600)) {
-      const round = homes.filter((q) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 260).length;
-      const cost = p[2] / 1000 - Math.min(round, 10) * 0.6;
-      if (cost < least) [home, least] = [p, cost];
-    }
-    if (free && !same) {
-      this.#from = [at[0], at[1]];
-      this.wet = best.wet && !dry;
-      if (home && high > HOLD) this.#spot = [home[0], home[1]];
-      else if (best.wet && dry) this.#spot = [dry.x, dry.z];
-      else if (high > HOLD) this.#spot = [at[0], at[1]];
-      if (high > HOLD) this.#homely = !!home;
+    const away = Math.hypot(at[0] - this.#from[0], at[1] - this.#from[1]);
+    // and whoever has a scout ahead leaves it to that one
+    const same = !!this.#scout || (held && (!due || away < 300 + high * 0.15));
+    if (up && !this.wet && !same) this.#spot = at;
+    const free = (high > HOLD * 0.4 || this.#anew) && !same;
+    const from = up && !same ? at : this.#spot;
+    const here = hereAt(laid, from);
+    if (!here) return;
+    if (free) {
+      // villages are looked for now and then, and not in every picture
+      const { dry, home } = high < 6e4 ? round(laid, from, up && due ? this.#known!.lived : undefined) : {};
+      this.#from = at;
+      this.wet = here.wet && !dry;
+      if (home) this.#move(home, high);
+      else if (here.wet && dry) this.#spot = dry;
+      else if (up) this.#spot = at;
+      if (up) this.#homely = !!home;
       this.#housed = false;
-    } else if (best.wet && !same) this.wet = true; // whoever comes down fast can miss the height at which that is told
+    } else if (here.wet && !same) this.wet = true; // whoever comes down fast can miss the height at which that is told
     const jumps = this.whole || this.#anew;
     if (this.#anew && !this.#known?.land.missing && !this.#known?.land.behind) this.#anew = false;
-    const now = this.#base ?? best.high;
-    this.#base = jumps || Math.abs(now - best.high) < 1e-3 ? best.high : now + (best.high - now) * 0.2;
+    const now = this.#base ?? here.high;
+    this.#base = jumps || Math.abs(now - here.high) < 1e-3 ? here.high : now + (here.high - now) * 0.2;
   }
 
   /**
-   * The house of the village that one comes down to: one near by with few trees before it, so that it can be seen. The spot is
-   * a little in front of it. From higher up the houses are not there yet, and from lower down it would be a jump.
+   * Where exactly one comes down to where people live, as soon as that is known: on a square of the town, with something to see
+   * behind it, or else in front of a house of the village.
    */
   #housed = false;
-  #before(tiles: readonly Tile[], year: number, high: number): void {
-    const { land, looks } = this.#known!;
-    if (!this.#homely || this.#housed || high > 2600 || high < HOLD || land.behind || land.missing) return;
+  #arrive(laid: readonly Laid[], year: number, high: number): void {
+    if (!this.#homely || this.#housed || this.#scout || high < THERE) return;
+    const { looks } = this.#known!;
+    const spot = this.#spot;
+    const to = landing(laid, spot, year, looks) ?? (high < HOUSED && before(laid, spot, year, looks));
+    if (!to) return;
     this.#housed = true;
-    const [sx, sz] = this.#spot;
-    const homes: Vec[] = [];
-    const trees: (readonly [number, number])[] = [];
-    for (const tile of tiles) {
-      const { own, off } = this.#lay(tile);
-      if (Math.hypot(off[0] - sx, off[2] - sz) > tile.wide + 700) continue;
-      const { runs, at, wide, high: tall, from, to } = tile.things;
-      for (const { kind, first, count } of runs) {
-        const shape = looks[kind]?.shape;
-        const home = shape === 'house';
-        if (!home && shape !== 'broadleaf' && shape !== 'conifer' && shape !== 'palm') continue;
-        for (let i = first; i < first + count; i++) {
-          if (year < from[i]! || year > to[i]!) continue;
-          const [a, b] = [at[i * 3]!, at[i * 3 + 1]!];
-          const x = own[0] * a - own[2] * b + off[0];
-          const z = own[6] * a - own[8] * b + off[2];
-          if (Math.hypot(x - sx, z - sz) > 700) continue;
-          if (home) homes.push([x, z, wide[i]!]);
-          else if (tall[i]! > 3) trees.push([x, z]);
-        }
-      }
-    }
-    let least = Number.POSITIVE_INFINITY;
-    for (const [x, z, wide] of homes) {
-      const spot = [x - 3, z + wide / 2 + 9] as const;
-      // the eye comes from the south, so what stands there would hide the house
-      const before = ([a, b]: readonly number[]): boolean =>
-        Math.abs(a! - x) < 18 && b! > z + 4 && b! < z + 80;
-      const hidden = trees.filter(before).length + 2 * homes.filter(before).length;
-      const round = homes.filter(([a, b]) => b < z + 4 && Math.hypot(a - x, b - z + 25) < 45).length;
-      const cost = hidden * 2.5 - Math.min(round, 6) + Math.hypot(x - sx, z - sz) / 150;
-      if (cost < least) [least, this.#spot] = [cost, spot];
-    }
+    this.#move(to, high);
   }
-  /** Which patches of a country people have their houses or tents on. */
-  readonly #lived = new WeakMap<Setting, readonly boolean[]>();
-  #homes(o: Setting): readonly boolean[] {
-    const known = this.#lived.get(o);
-    if (known) return known;
-    const found = o.patches.map(({ holds }) =>
-      holds.some(({ kind, many }) => {
-        if (this.#known?.looks[kind]?.shape !== 'house') return false;
-        return (typeof many === 'number' ? many : many[1]) > 100;
-      }),
-    );
-    this.#lived.set(o, found);
-    return found;
+
+  /** Whoever has gone ahead of somebody who is still far up, what they were sent for, and where they set out. */
+  #scout: Scout | undefined;
+  #sent = '';
+  #start: At = [0, 0];
+  /**
+   * No eye should come lower than this yet, in metres. Before it is known where to come down to, it can still turn there from far
+   * up, and before the ground is there, there is nothing to see from close by.
+   */
+  get floor(): number {
+    const { found = true, there = true } = this.#scout ?? {};
+    return found ? (there ? 0 : UNGROWN) : UNKNOWN;
+  }
+  /**
+   * Somebody is on the way down to the ground, and the eye is `high` by now. What they will see is grown before they are there.
+   * Without a goal nobody is on the way any more, but what is not there yet is still waited for. Whoever comes from another age
+   * comes from the same spot, or `back` to the one that they had left.
+   */
+  expect(goal: Bound | undefined, high: number, start?: At | 'back'): void {
+    if (!this.#known) return;
+    if (goal) {
+      const sent = [...this.#at, goal.ago, goal.high, start].join();
+      if (sent !== this.#sent) {
+        const year = this.#dated(2026 - goal.ago, 0);
+        const stays = start === 'back' || (!start && this.#homely && this.#housed && !this.#anew);
+        this.#send(goal, year, sent, stays ? this.#spot : undefined, stays ? undefined : (start as At));
+      }
+    } else if (this.#scout?.there) {
+      [this.#scout, this.#sent] = [undefined, ''];
+      this.#known.land.keep = RESTING;
+    }
+    this.#scouted(high);
+  }
+  /**
+   * The same for somebody who comes down by hand. `to` is what the hand is over, in metres east and south of where the ground is
+   * measured from. A hand is not still, so nobody is sent again before it has gone some way, and close to the ground the spot stays.
+   */
+  lead(goal: Bound, to: At, high: number): void {
+    if (!this.#known) return;
+    const year = this.#dated(2026 - goal.ago, goal.speed ?? 0);
+    const sent = [...this.#at, year].join();
+    const away = (from: At): boolean => Math.hypot(to[0] - from[0], to[1] - from[1]) > 300 + high * 0.15;
+    if (sent !== this.#sent || away(this.#start)) {
+      const stays = high < HOLD || (this.#homely && this.#housed && !this.#anew && !away(this.#from));
+      if (!stays) [this.#spot, this.#homely, this.#housed] = [to, false, false];
+      this.#send(goal, year, sent, stays ? this.#spot : undefined, to);
+    }
+    this.#scouted(high);
+  }
+  #send({ ago, ...goal }: Bound, year: number, sent: string, chosen?: At, start: At = [0, 0]): void {
+    const { land, looks, lived } = this.#known!;
+    const field = {
+      ...{ land, looks, lived },
+      around: (at: At) => onMap(this.#home, at),
+      lay: (tile: Tile) => this.#lay(tile),
+    };
+    this.#scout = new Scout(field, { ...goal, year, date: 2026 - ago }, start, chosen);
+    this.#sent = sent;
+    this.#start = start;
+    land.keep = FALLING;
+  }
+  /** The scout goes on, and what they have found is where one comes down to. */
+  #scouted(high: number): void {
+    const scout = this.#scout;
+    if (!scout) return;
+    const looked = scout.found;
+    // when there is something of it to be seen already, every other time is for that
+    if (!looked || high > 1e5 || this.#away || this.#frames % 2) scout.step(high);
+    if (looked || !scout.found) return;
+    this.#move(scout.spot, high);
+    [this.#homely, this.#housed, this.#from, this.wet] = [scout.moved, true, this.#start, scout.wet];
+    this.#anew = false;
   }
   /** Whether the spot is a village that was near, and what was looked at when that was found. */
+  get homely(): boolean {
+    return this.#homely;
+  }
   #homely = false;
-  #from: readonly [number, number] = [0, 0];
+  #from: At = [0, 0];
 
   /** What one goes into at a point of a tile. Out on open water that is not known yet. */
   #madeOf({ tile, k }: Under): string | undefined {
@@ -650,7 +684,10 @@ export class Ground {
     const known = this.#known;
     if (o.fade < 0.01 || !known) return;
     this.#frames++;
+    this.#away = false;
     const { high, view: V } = o;
+    const left = this.whole ? 0 : Math.exp(-o.dt * 3);
+    this.#lag = Math.hypot(...this.#lag) > 0.01 ? [this.#lag[0] * left, this.#lag[1] * left] : [0, 0];
     const eyeAt = (): Vec => {
       const aim = this.#aim(o.at, high, this.#up);
       return [aim[0] + V[6] * high, aim[1] + V[7] * high, aim[2] + V[8] * high];
@@ -663,45 +700,25 @@ export class Ground {
       if (this.#leaving && !this.#turned) [this.#chosen, this.#leaving] = [undefined, false];
     }
     let eye = eyeAt();
-    // whether a ball can be in the picture
-    // the point that is looked at is not always in the middle of the page, so it goes by the corner furthest from it
-    const [lx, ly, mx, my] = o.lens;
-    const slack = Math.hypot((1 + Math.abs(mx)) / lx, (1 + Math.abs(my)) / ly) + 0.12;
-    // all of it is told from the spot, and not from where the frame is: in the mountains that can lie a kilometre higher
-    const sees =
-      ([sx, sz]: readonly [number, number], floor: number) =>
-      (p: Vec, wide: number): boolean => {
-        // the ground at the spot is always wanted, because how high the eye goes is measured from it
-        if (Math.hypot(p[0], p[1]) < wide) return true;
-        const d: Vec = [p[0] + sx - eye[0], p[2] + floor - eye[1], sz - p[1] - eye[2]];
-        const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
-        return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
-      };
     const year = this.#dated(2026 - o.ago, o.speed);
-    // the air hides what is further off than this, so nothing is grown there
-    const over = Math.max(high * 0.02, V[7] * high);
-    const air = 1100 + 26 * over + Math.sqrt(over) * 260;
-    const look = (): readonly Tile[] => {
-      const at = this.#around(this.#spot);
-      const [sx, sz] = this.#spot;
-      const floor = known.land.high(at);
-      return known.land.look({
-        // how high the eye is over the ground there, and not over the sea
-        ...{ at, eye: [eye[0] - sx, sz - eye[2], eye[1] - floor], fine: 1 / o.focal },
-        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees: sees([sx, sz], floor) },
-      });
+    const look = (): readonly Laid[] => {
+      const [x, z] = this.#spot;
+      const at = onMap(this.#home, [x, z]);
+      // all of it is told from the ground at the spot, which in the mountains can lie a kilometre over the sea
+      const own: Vec = [eye[0] - x, eye[1] - known.land.high(at), eye[2] - z];
+      const tiles = known.land.look({ at, year, date: 2026 - o.ago, ...seenFrom({ ...o, eye: own }) });
+      return tiles.map((t) => this.#lay(t));
     };
     this.#ask = look;
-    let tiles = look();
-    this.#level(tiles, o.at, high);
-    this.#before(tiles, year, high);
+    let laid = look();
+    this.#level(laid, o.at, high);
+    this.#arrive(laid, year, high);
     // for one picture everything has to be in its place at once
     for (let i = 0; this.whole && i < 2; i++) {
       eye = eyeAt();
-      tiles = look();
-      this.#level(tiles, o.at, high);
+      laid = look();
+      this.#level(laid, o.at, high);
     }
-    const laid = tiles.map((t) => this.#lay(t));
     const here = high < HOLD ? under(laid, ...this.#spot) : undefined;
     if (here) this.under = this.#madeOf(here);
     this.#meet(known, s, laid, high, year);
@@ -734,7 +751,7 @@ export class Ground {
       ...{ haze, night: night * low, glow: light.glow * low, snow: winter, sun: light.sun },
       ...{ view: V, lens: o.lens, fade: o.fade },
       near: [Math.log2(Math.max(high * 0.03, 1e-6)), Math.log2(6e5 + high * 4)],
-      air,
+      air: airOf(o),
       page: o.page,
       fine: 1 / o.focal,
     };
@@ -794,7 +811,10 @@ export class Ground {
         shadow: falls > 0.01 ? [-sx / Math.max(sy, 0.1), -sz / Math.max(sy, 0.1)] : undefined,
       });
       const chip = this.#chip;
-      chip.use(this.#stand, { ...same, off: from([0, 0, 0]), clear, lobes: s.leaf?.lobes ?? 0, reach: 1e6 });
+      chip.use(this.#stand, {
+        ...{ ...same, off: from([0, 0, 0]), clear, lobes: s.leaf?.lobes ?? 0, reach: 1e6 },
+        rise: o.risen ?? 1,
+      });
       const turned_ = smooth(0, 1, this.#turned);
       const tell = ({ manner: c }: Crowd): void => {
         const roam = c.pace ? 3 + c.pace * 2 : 0;

@@ -20,6 +20,65 @@ const at = (lon: number, lat: number): 'sea' | 'land' | 'lake' => {
   return is === 0 ? 'sea' : is === 1 ? 'land' : 'lake';
 };
 
+interface Lake {
+  readonly name: string;
+  readonly at: readonly [number, number];
+  readonly size: number;
+  readonly water: 'salt' | 'fresh';
+  readonly box?: readonly [number, number, number, number];
+  readonly made?: number;
+  readonly source: string;
+}
+describe('the names of the lakes', () => {
+  const lakes: Lake[] = read('lakes');
+  // reservoirs.py adds them, and some of those are narrow, or lie on the map as several lakes
+  const listed = (l: Lake) => ['gdat-2023', 'natural-earth-lakes'].includes(l.source) || 'listed' in l;
+  it('are at spots that lie well inside a lake', () => {
+    for (const { name, at: spot } of lakes) expect(at(...spot), name).toBe('lake');
+    for (const { name, at: spot } of lakes.filter((l) => !listed(l)))
+      for (const [dx, dy] of [
+        [0, 0],
+        [0.01, 0],
+        [-0.01, 0],
+        [0, 0.01],
+        [0, -0.01],
+      ] as const)
+        expect(at(spot[0] + dx, spot[1] + dy), name).toBe('lake');
+    for (const lake of lakes)
+      for (const other of lakes)
+        if (other !== lake && other.name === lake.name)
+          expect(listed(lake) || listed(other), lake.name).toBe(true);
+  });
+  it('have the size of their outline, which no other lake near them has', () => {
+    for (const lake of lakes) {
+      const { name, at: spot, size, box } = lake;
+      const [y, x] = nameAt(...spot);
+      const square = all.get(`${y}-${x}`)!;
+      const own = square.lakes[(coastAt(map, square, ...spot) >> 1) - 1]!;
+      expect(own[0], name).toBe(size);
+      // lakes.test.ts looks at how near another is
+      if (box || listed(lake)) continue;
+      const near = square.lakes.filter(([other]) => other === size);
+      expect(near.length, name).toBe(1);
+    }
+    // names that share an outline each have a box
+    for (const lake of lakes)
+      if (!listed(lake) && lakes.some((l) => l.size === lake.size && l !== lake && !listed(l)))
+        expect(lake.box, lake.name).toBeDefined();
+  });
+  it('have a source, and a box round their own spot where one lake has several names', () => {
+    const sources = read('sources');
+    for (const { name, at: spot, box, source } of lakes) {
+      expect(sources[source], name).toBeDefined();
+      if (!box) continue;
+      const own = lakes.filter(
+        (l) => l.box && spot[0] > l.box[0] && spot[1] > l.box[1] && spot[0] < l.box[2] && spot[1] < l.box[3],
+      );
+      expect(own.map((l) => l.name)).toEqual([name]);
+    }
+  });
+});
+
 describe('the fine coasts', () => {
   it('have small islands and narrow water where they are', () => {
     const land = {

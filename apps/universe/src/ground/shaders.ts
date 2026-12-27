@@ -1,3 +1,4 @@
+import { SHADES } from '@hkp/depths';
 import { RIVERED, SHOWN } from '@hkp/grow';
 import { HEAD, INK, SHEET_V, STARS } from '../shaders.ts';
 
@@ -9,6 +10,11 @@ const LENS = `
 const AIR = `
   uniform float air, fade, night, glow; uniform vec3 haze;
   vec3 hazy(vec3 c, float d) { c = mix(c, c * vec3(.24, .33, .48) + mix(sea, haze, .5) * .34, night * .82); c = mix(c, c * mix(vec3(1.), hot * 1.25, .35), glow * .5); return mix(c, haze, (1. - exp(-d / air)) * .93); }`;
+
+/** The shades of skin are the ones that the skin has that one goes into. */
+const FLESH = `const vec3 SHADES_[${SHADES.length}] = vec3[${SHADES.length}](${SHADES.map(
+  (hex) => `vec3(${[1, 3, 5].map((i) => (Number.parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3))})`,
+)});`;
 
 /** The sky over the ground: the Sun and the Moon larger than they are, and the stars, which go round the pole. */
 export const OVER = [
@@ -96,8 +102,8 @@ export const LAND = [
     c = mix(c, mix(mix(matter, ink, .55), sea, .25), away * (dark > .5 ? .5 : .55)); c = mix(c, dark > .5 ? mix(c, ink, .5) : paper, to_ * (dark > .5 ? .35 : .5));
     float layer = P.y + 60. * noise(vec3(w / 700., 3.)) + 14. * noise(vec3(w / 90., 4.)); line = max(line * (1. - steep * .5), steep * cut(layer / 34., .1 + .3 * away, 3.) * (.35 + .5 * away));
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
-    // water is ruled, and moves a little
-    float shore = min(bank(real, edge.x), edge.z), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
+    // water is ruled, and moves a little. Where the bank is suddenly far away another kind of country begins, and there is no shore
+    float shore = min(bank(real, edge.x), edge.z), wet = clamp(fwidth(shore), .02, max(px * 1.5, .02)), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
     if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5 * smoothstep(110., 45., px) * smoothstep(.006, .02, px));
       // from close by there are smaller waves on those, each kind with a wind of its own, down to ripples of a few millimetres
       if (px < .04) for (int k = 0; k < 6; k++) { float s_ = .62 * pow(.3, float(k)), big = s_ / px, there = smoothstep(16., 60., big) * smoothstep(1600., 420., big); if (there < .01) continue; float a = .5 * sin(float(k) * 2.4 + .4), go = sec * .22 / sqrt(s_);
@@ -115,42 +121,52 @@ export const STAND = [
   `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
   layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w; layout(location=9) in vec2 g;
-  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat; uniform vec3 sun; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
+  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade, stay, beats, beat, rise; uniform vec3 sun; out vec3 N, Q, E, M, tint; out vec2 C; out float far, seed;
   const float LOOK = ${LOOK.toFixed(3)}, NECK = ${NECK.toFixed(3)};
   void main() {
     vec3 A = a; float yaw = y.x, leg = 0., step_ = 0.;
     // what walks goes about on a crooked round of its own, and stands still now and then
     if (roam > 0.) { float u = gone + y.y * 50., k = u - (beats > 0. ? 0. : sin(u)), f = y.y * 9.; vec2 q = vec2(cos(k) + .45 * cos(2.3 * k + f), sin(k) + .45 * sin(1.7 * k + f)) * roam, r = vec2(-sin(k) - 1.035 * sin(2.3 * k + f), cos(k) + .765 * cos(1.7 * k + f)); q *= 1. - stay; A += vec3(q.x, dot(g, q), q.y); yaw += (mod(atan(-r.y, r.x) - yaw + 3.14159, 6.28318) - 3.14159) * (1. - stay); leg = k * roam * 7. / s.y; step_ = (.5 - .5 * cos(u)) * (1. - stay); }
-    float d = length(A + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), big = y.z > 1.5 ? drawn(s.y, d, fine, 7.) / s.y : 1.; mat3 t = mat3(cos(yaw), 0., -sin(yaw), 0., 1., 0., sin(yaw), 0., cos(yaw));
+    float d = length(A + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), broad = max(s.y, .4 * s.x), big = y.z > 1.5 ? drawn(broad, d, fine, 7.) / broad : 1.; mat3 t = mat3(cos(yaw), 0., -sin(yaw), 0., 1., 0., sin(yaw), 0., cos(yaw));
     vec3 p_ = p; if (roam > 0.) { if (beats > 0.) p_.y += c.y * mix(.18, sin(beat + y.y * 40.), beats > .7 ? beats : smoothstep(.9 - beats * 1.6, 1.1 - beats * 1.6, sin(gone * 2.3 + y.y * 60.) * .5 + .5)); else p_.x += sin(leg) * c.y * step_; }
     // whoever is gone up to looks up at the eye
     vec3 n_ = n, o_ = o; if (stay > 0. && s.x < s.y * .5) { float t = stay * LOOK * smoothstep(.855, .885, p.y), c_ = cos(t), s_ = sin(t), r = s.y / s.x; vec2 h = vec2(p.x, (p.y - NECK) * r), m = vec2(n.x, n.y / r); p_.x += c_ * h.x - s_ * h.y - p.x; p_.y = NECK + (s_ * h.x + c_ * h.y) / r; n_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, n.z); m = vec2(o.x, o.y / r); o_ = vec3(c_ * m.x - s_ * m.y, (s_ * m.x + c_ * m.y) * r, o.z); }
-    vec3 q = own * p_ * s * big * up * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
-    vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
+    // when one age gives way to another all of it goes down or comes up, each thing at a moment of its own
+    float up_ = up * smoothstep(0., 1., rise * 1.6 - .6 * fract(y.y * 31.7));
+    vec3 q = own * p_ * s * big * up_ * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
+    M = q; vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
     vec3 v = view * (h + A + off); N = view * t * normalize(own * n_ / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
-    gl_Position = (grown < .02 && y.z > .5) || up < .02 ? vec4(2., 2., 2., 1.) : seen(v);
+    gl_Position = (grown < .02 && y.z > .5) || up_ < .02 ? vec4(2., 2., 2., 1.) : seen(v);
     if (hull > 0.) { vec2 u = (view * t * own * o_).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }
   }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
-  const vec3 SHADES_[8] = vec3[8](vec3(.231, .141, .094), vec3(.353, .220, .145), vec3(.478, .306, .200), vec3(.588, .388, .255), vec3(.690, .490, .341), vec3(.788, .604, .455), vec3(.863, .710, .584), vec3(.925, .816, .722));
+  in vec3 N, Q, E, M, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
+  ${FLESH}
+  const vec3 BARK_ = vec3(.52, .45, .38);
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   // the same, but it comes round again after so many
   float plates(vec2 x, float n) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), h = vec2(mod(i.x + g.x, n), i.y + g.y), q = g + .5 + .8 * (vec2(hash(vec3(h, 1.)), hash(vec3(h, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
+  // the same net, with the way in which it is further from the border, and how a cushion leans that lies on each of its cells
+  vec3 net(vec2 x) { vec2 i = floor(x), f = fract(x), p = vec2(1.), r = p; float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; r = p; d = k; p = q; } else if (k < e) { e = k; r = q; } } d = sqrt(d); e = sqrt(e); return vec3(e - d, p / max(d, 1e-4) - r / max(e, 1e-4)); }
+  vec2 swell(vec3 n) { return n.yz * (1. - min(n.x / .5, 1.)); } float heap(vec3 n) { float w = min(n.x, .5); return w - w * w; }
   void main() {
     // what would stand right before the eye on its way down opens, so that nothing hides the ground
     if ((kind < 3 || (kind > 4 && kind < 7)) && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
     // and so does a bush that stands beside somebody who is gone up to
     if (kind != 3 && kind != 4 && bush > 0. && far < bush * (hull > 0. ? 1.2 : .7 + .5 * noise(Q * 14. + seed * 5.))) discard;
-    // a tree without its leaves is a cloud of twigs
-    if (kind == 1 && leaves < .98 && noise(Q * 23. + seed * 11.) * .6 + noise(Q * 61.) * .4 > .34 + .7 * leaves) discard;
+    // a tree without its leaves has branches that part again and again on the way out, and from far off it is a pale haze
+    float haze_ = 0.; if (kind == 1 && leaves < .98) {
+      if (hull > 0. && leaves < .5) discard;
+      vec3 d = Q - vec3(0., .22, 0.); float round_ = max(length(d.xz), .04), a = atan(d.z, d.x) / 6.28318, px = length(fwidth(Q)) / round_ / 6.28318, bend = noise(Q * 6. + seed * 11.) * .09 + noise(Q * 17. + seed * 5.) * .035; bool twig = false;
+      for (float n = 11.; n < 100.; n *= 2.) { float p = px * n; if (p > .3) break; twig = twig || abs(fract((a + bend) * n) - .5) < max(.05, p * .75); }
+      haze_ = smoothstep(.012, .03, px); if (!twig && haze_ < .5 && noise(Q * 23. + seed * 11.) * .6 + noise(Q * 61.) * .4 > .1 + .94 * leaves) discard; }
     // shadows: the darker one stays, so that two of them are no darker than one
     if (shade > 0.) { vec3 k = dark > .5 ? mix(paper, life, .16) : mix(mix(life, ink, .30), paper, .12); o = vec4(mix(vec3(1.), k, shade * exp(-far / air * 1.5)), 1.); return; }
     if (hull > 0.) { o = vec4(hazy(ink, far), 1.) * fade; return; }
-    vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0.;
+    vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0., hatch = 0.;
     if (kind == 1) { // a crown: the light catches one bunch of leaves and not the next
       bump = (fbm(Q * 9. + seed * 7.) - .5) * 1.1; float g = noise(Q * 26. + seed * 9.); c = mix(c, mix(c, paper, .4), smoothstep(.55, .8, g) * .6);
-      c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(matter, ochre, .35), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * .8 * smoothstep(.1, .6, Q.y + .3 * g)); }
+      c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(mix(mix(matter, ochre, .35), ink, dark > .5 ? .2 : .55), mix(BARK_, paper, .25), haze_), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * mix(.12, .8, leaves) * smoothstep(.1, .6, Q.y + .3 * g)); }
     else if (kind == 2) { // boards, bricks and slates
       vec3 w = E / max(fwidth(E), vec3(1e-6)); line = (1. - smoothstep(.4, 1.3, min(w.x, min(w.y, w.z)))) * step(E.x + E.y + E.z, 26.); }
     else if (kind == 7) { // bark: plates that are longer than wide, with cracks between them, and finer ones in those
@@ -159,7 +175,7 @@ export const STAND = [
       bump = -.9 * smoothstep(.22, .02, g) * smoothstep(.4, .08, px) - .5 * smoothstep(.16, .02, g2) * smoothstep(.14, .03, px) - .35 * smoothstep(.14, .02, g3) * smoothstep(.035, .008, px) + (fbm(vec3(u * vec2(5., 1.6), 1.)) - .5) * .5;
       line = smoothstep(px * 1.6, px * .5, g - .03) * smoothstep(.3, .1, px) * .7; }
     else if (kind > 4) { // an animal, or a person and their clothes: a number that comes with each part says which it is
-      float m = C.x; int shade_ = int(clamp(seed, 0., .999) * 8.); float own = fract(seed * 8.);
+      float m = C.x, all = float(SHADES_.length()); int shade_ = int(clamp(seed, 0., .999) * all); float own = fract(seed * all);
       if (abs(m) < 1. || abs(m - 50.) < 2. || abs(m - 30.) < 1. || abs(m - 40.) < 1.) bump = kind == 5 ? (fbm(Q * vec3(26., 60., 60.)) - .5) * .5 : (fbm(vec3(Q.x * 9. + Q.z * 9., Q.y * 2.6, Q.z * 7. + seed * 9.)) - .5) * .8;
       if (abs(m - 50.) < 2. && sin((m - 50.) * 62. + Q.y * 5. + 2. * noise(Q * 7.)) > .05) c = mix(ink, paper, dark > .5 ? .75 : .12);
       if (abs(m - 40.) < 1.) { float px = length(fwidth(Q)); vec2 u = vec2(Q.x * 1.3 + Q.y * .4, Q.y + Q.z); c = mix(c, mix(c, ink, dark > .5 ? -.35 : .55), smoothstep(.1, .45, sin(Q.x * 44. + 5. * noise(Q * 9. + seed * 7.)) + noise(Q * 31.) - .7) * smoothstep(-.4, .4, n.y + .3) * .7); bump -= .5 * smoothstep(.12, .02, worley(u * 90.)) * smoothstep(.006, .002, px); }
@@ -172,16 +188,25 @@ export const STAND = [
       if (abs(m - 60.) < 1.) { c = shade_ < 5 || own < .3 ? vec3(.11, .08, .07) : own < .7 ? vec3(.29, .18, .11) : own < .9 ? vec3(.55, .38, .2) : vec3(.6, .58, .55); bump = (fbm(vec3(Q.x * 60., Q.y * 12., Q.z * 60.)) - .5) * .7; } }
     else if (kind == 4) c = mix(c, mix(core, hi, .5), step(.35, fract(seed * 13.)) * night);
     else if (kind == 3) { // a leaf and its veins, the large ones and then finer and finer nets of them
-      vec2 u = vec2(C.x + .55, abs(C.y)); float px = max(length(fwidth(C)), 1e-9), rib = u.y - .0055 * (1.15 - u.x);
-      float N1 = lobes > .5 ? lobes * 2. : 11., s = (u.x - u.y * (lobes > .5 ? .75 : .55)) * N1, side_ = abs(fract(s) - .5) / N1 * .8;
-      float v2 = side_ - .0024 * (1. - u.y * 3.2);
+      vec2 u = vec2(C.x + .55, abs(C.y)); float px = max(length(fwidth(C)), 1e-9), thick = .0055 * (1.15 - u.x), rib = u.y - thick, down = C.y < 0. ? -1. : 1.;
+      float N1 = lobes > .5 ? lobes * 2. : 11., slant = lobes > .5 ? .75 : .55, s = (u.x - u.y * slant) * N1, side_ = abs(fract(s) - .5) / N1 * .8, thin = .0024 * (1. - u.y * 3.2);
+      float v2 = side_ - thin; vec2 away = vec2(1., -slant * down) * (fract(s) < .5 ? -.876 : .876);
       vec2 q = C + .004 * vec2(noise(vec3(C * 60., 1.)), noise(vec3(C * 60., 2.)));
-      float v3 = worley(q * vec2(46., 60.)) / 50. - .0006, v4 = worley(q * 210.) / 210. - .00014, v5 = worley(q * 900.) / 900. - .00003;
+      vec3 w3 = net(q * vec2(46., 60.)), w4 = net(q * 210.), w5 = net(q * 900.); float v3 = w3.x / 50. - .0006, v4 = w4.x / 210. - .00014, v5 = w5.x / 900. - .00003;
       float a = smoothstep(px, -px, rib), b = smoothstep(px, -px, v2), e = smoothstep(px, -px, v3) * smoothstep(.004, .0012, px), f = smoothstep(px, -px, v4) * smoothstep(.0009, .0002, px), g = smoothstep(px, -px, v5) * smoothstep(.0002, .00005, px);
       c = mix(c, mix(c, ochre, .3), .5 * noise(vec3(C * 14., 5.))); c = mix(c, mix(c, paper, .55), max(max(a, b * .9), max(e * .8, max(f * .75, g * .75)))); 
-      float skin = smoothstep(.00012, .00004, px); if (skin > 0.) { float w6 = worley(q * 2700.); c = mix(c, ink, skin * .22 * smoothstep(.22, .04, w6)); c = mix(c, mix(c, paper, .5), skin * .5 * hash(vec3(floor(q * 1300.), 3.))); }
-      bump = smoothstep(.00025, .002, px) * (.1 * smoothstep(.02, 0., v2) - .3 * smoothstep(.006, .0, v3) * smoothstep(.004, .001, px) + (fbm(vec3(C * 40., 2.)) - .5) * .4); line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .4 * smoothstep(.006, .001, px)); }
+      float skin = smoothstep(.00012, .00004, px); vec3 w6 = vec3(1., 0., 0.); if (skin > 0.) { w6 = net(q * 2700.); c = mix(c, ink, skin * .22 * smoothstep(.22, .04, w6.x)); c = mix(c, mix(c, paper, .5), skin * .5 * hash(vec3(floor(q * 1300.), 3.))); }
+      // the blade swells between the veins of every size, and the large ones are cords that lie in it
+      vec2 lie = .6 * (v2 < rib ? away : vec2(0., down)) * (1. - min(max(min(v2, rib), 0.) / .034, 1.)) + .42 * swell(w3) * smoothstep(.0022, .0006, px) + .36 * swell(w4) * smoothstep(.0005, .00014, px) + .32 * swell(w5) * smoothstep(.00012, .00003, px);
+      float r = min(side_ / thin, .97); lie = mix(lie, -away * 1.1 * r / sqrt(1. - r * r), b); r = min(u.y / thick, .97); lie = mix(lie, vec2(0., -down) * 1.1 * r / sqrt(1. - r * r) + .3 * swell(w5) * smoothstep(.00012, .00003, px), a); lie += .34 * swell(w6) * skin;
+      n = normalize(n - vec3(dot(lie, dFdx(C)), dot(lie, dFdy(C)), 0.) * 1.414 / px);
+      // fine lines run along with the veins and over what swells, and across the cords
+      float b2 = 1. - min(max(min(v2, rib), 0.) / .034, 1.), rise = .0102 * (1. - b2 * b2) + .0084 * heap(w3) + .0017 * heap(w4) + .00036 * heap(w5) + .00013 * heap(w6) * skin;
+      float over = u.x - u.y * slant + .85 * rise; over = b > .5 ? u.y * 1.2 + .8 * thin * sqrt(max(0., 1. - side_ * side_ / (thin * thin))) + rise : over; over = a > .5 ? u.x + .8 * thick * sqrt(max(0., 1. - r * r)) + rise : over;
+      float lum = dot(n, lamp), t = mix(clamp(.52 - .60 * lum, 0., .85), clamp(.04 + .34 * lum, 0., .7), dark); hatch = cut(over, t, dark > .5 ? 5. : 4.6) * smoothstep(.0045, .002, px);
+      bump = smoothstep(.00025, .002, px) * (fbm(vec3(C * 40., 2.)) - .5) * .3; line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .5 * (1. - a) * smoothstep(.006, .001, px)); }
     if (kind == 3) { c = dark > .5 ? min(c * 1.45, vec3(1.)) : mix(c, ink, .1); line = max(line, smoothstep(2.2, .8, E.x / max(fwidth(E.x), 1e-6)) * .9); }
-    vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), dark > .5 && kind == 3 ? .25 : .85); t = mix(t, ink, line * (dark > .5 ? .5 : .8)); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
+    // a wall or a roof is flat, and as dark at one end as at the other, so it is ruled straight across
+    bool flat_ = kind == 2 || kind == 4; float down = M.y + .6 * (M.x + M.z); vec3 t = flat_ ? ruled(c, n, 0., .62, down, fwidth(down) * .7) : toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), kind == 3 ? .25 * smoothstep(.002, .0045, length(fwidth(C))) : .85); t = mix(t, ink, max(line * (dark > .5 ? .5 : .8), hatch * (dark > .5 ? .4 : .72))); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
   }`,
 ] as const;

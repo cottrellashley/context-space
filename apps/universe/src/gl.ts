@@ -212,4 +212,24 @@ export class Chip {
     run();
     gl.disable(gl.DEPTH_TEST);
   }
+  /** While this runs, everything is painted and leaves its own nearness behind, over that of what was there. */
+  marking(run: () => void): void {
+    const { gl } = this;
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.ALWAYS);
+    run();
+    gl.depthFunc(gl.LESS);
+    gl.disable(gl.DEPTH_TEST);
+  }
+  /** While this runs, only those spots are painted where something as near or nearer has been left behind. */
+  over(run: () => void, leave = true): void {
+    const { gl } = this;
+    gl.enable(gl.DEPTH_TEST);
+    gl.depthFunc(gl.GEQUAL);
+    gl.depthMask(leave);
+    run();
+    gl.depthMask(true);
+    gl.depthFunc(gl.LESS);
+    gl.disable(gl.DEPTH_TEST);
+  }
 }

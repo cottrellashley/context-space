@@ -60,6 +60,11 @@ function open(m: Maker, z: number, list: readonly (readonly number[])[], back = 
     for (const [x, y, w, h] of list) m.block([x!, y!, z * side], [w!, h!, 0.012]);
   return m;
 }
+/** The same in the walls at its two ends, which stand at these x. Whoever is on a square often sees a house from there. */
+function ends(m: Maker, at: readonly number[], list: readonly (readonly number[])[], thick = 0.012): Maker {
+  for (const x of at) for (const [z, y, w, h] of list) m.block([x, y!, z!], [thick, h!, w!]);
+  return m;
+}
 /** Even rows of windows. */
 const rows = (cols: number, floors: number, top: number, w: number, h: number): number[][] =>
   Array.from({ length: cols * floors }, (_, i) => [
@@ -72,15 +77,22 @@ const rows = (cols: number, floors: number, top: number, w: number, h: number): 
 /** Walls under a roof with a ridge. `eaves` is how high the walls are. */
 function gable(name: string, eaves: number, over: number, hip: number, deep: number, most: number): Form {
   const h = eaves;
+  const holes = open(new Maker(), 0.5, [
+    [0.04, h * 0.42, 0.055, h * 0.42],
+    [-0.28, h * 0.58, 0.04, h * 0.14],
+    [0.31, h * 0.58, 0.04, h * 0.14],
+  ]);
+  // walls as high as these have a room at each end with a window of its own
+  if (eaves > 0.5)
+    ends(
+      holes,
+      [-0.5, 0.5],
+      [-0.22, 0.22].map((z) => [z, h * 0.58, 0.055, h * 0.14]),
+    );
   return {
     walls: new Maker().block([0, h / 2, 0], [0.5, h / 2, 0.5]).shape(`${name}-walls`),
     roof: ridge(new Maker(), h - 0.04, 1, 0.5 + over, 0.5 + over * 1.6, hip).shape(`${name}-roof`),
-    holes: open(new Maker(), 0.5, [
-      [0.04, h * 0.42, 0.055, h * 0.42],
-      [-0.28, h * 0.58, 0.04, h * 0.14],
-      [0.31, h * 0.58, 0.04, h * 0.14],
-    ]).shape(`${name}-holes`),
-    ...{ deep, most },
+    ...{ holes: holes.shape(`${name}-holes`), deep, most },
   };
 }
 /** Walls with a flat roof and a low rim round it. */
@@ -98,11 +110,9 @@ function box(name: string, floors: number, cols: number, extra: (m: Maker) => vo
         [-0.25, 0.62, 0.035, 0.05],
         [0.34, 0.62, 0.035, 0.05],
       ];
-  return {
-    walls: walls.shape(`${name}-walls`),
-    holes: open(new Maker(), 0.5, holes, floors > 0).shape(`${name}-holes`),
-    deep,
-  };
+  const all = open(new Maker(), 0.5, holes, floors > 0);
+  if (floors) ends(all, [-0.5, 0.5], rows(3, floors, 0.86, 0.07, 0.24 / floors));
+  return { walls: walls.shape(`${name}-walls`), holes: all.shape(`${name}-holes`), deep };
 }
 /** Walls in steps, each smaller than the one below, with stairs in front and a house of the god on top. */
 function steps(): Form {
@@ -332,12 +342,30 @@ export const forms = {
     const roof = new Maker();
     moved(roof, ridge(new Maker(), 0.41, 0.66, 0.42, 0.55), [0.1, 0, 0]);
     roof.block([-0.38, 0.86, 0], [0.125, 0.14, 0.35], 0.03);
+    const holes = open(new Maker(), 0.5, [...[-0.14, 0.02, 0.18, 0.34].map((x) => [x, 0.23, 0.025, 0.11])]);
+    // three high windows behind the altar, and the door and a window in the tower
+    ends(
+      holes,
+      [0.5],
+      [
+        [-0.2, 0.22, 0.05, 0.1],
+        [0, 0.24, 0.05, 0.13],
+        [0.2, 0.22, 0.05, 0.1],
+      ],
+      0.004,
+    );
+    ends(
+      holes,
+      [-0.5],
+      [
+        [0, 0.09, 0.08, 0.09],
+        [0, 0.5, 0.05, 0.09],
+      ],
+      0.004,
+    );
     return {
       ...{ walls: walls.shape('church-walls'), roof: roof.shape('church-roof') },
-      holes: open(new Maker(), 0.5, [...[-0.14, 0.02, 0.18, 0.34].map((x) => [x, 0.23, 0.025, 0.11])]).shape(
-        'church-holes',
-      ),
-      ...{ deep: 0.42, most: 26 },
+      ...{ holes: holes.shape('church-holes'), deep: 0.42, most: 26 },
     };
   })(),
   /** Columns all round under a low gable. */
@@ -382,6 +410,69 @@ export const forms = {
       deep: 1,
     };
   })(),
+  /** A square church under a dome on a drum, with the arms of a cross and three rounded ends. */
+  domed: ((): Form => {
+    const walls = new Maker();
+    walls.block([0, 0.21, 0.02], [0.46, 0.21, 0.4]);
+    // the arms stand higher than the corners between them
+    walls.block([0, 0.28, 0.02], [0.17, 0.28, 0.44]);
+    walls.block([0, 0.28, 0.02], [0.48, 0.28, 0.16]);
+    for (const [x, r, h] of [
+      [-0.3, 0.1, 0.32],
+      [0, 0.15, 0.4],
+      [0.3, 0.1, 0.32],
+    ] as const)
+      moved(
+        walls,
+        turned(new Maker(), [
+          [0, r],
+          [h, r],
+        ]),
+        [x, 0, -0.36],
+      );
+    moved(
+      walls,
+      turned(new Maker(), [
+        [0.5, 0.18],
+        [0.74, 0.18],
+      ]),
+      [0, 0, 0.02],
+    );
+    const roof = new Maker();
+    const over = (r: number, foot: number, high: number, at: Vec) =>
+      moved(
+        roof,
+        turned(
+          new Maker(),
+          Array.from({ length: 8 }, (_, i) => {
+            const a = (i / 7) * (Math.PI / 2);
+            return [foot + high * Math.sin(a), r * Math.cos(a) + 0.002] as const;
+          }),
+        ),
+        at,
+      );
+    over(0.2, 0.74, 0.2, [0, 0, 0.02]);
+    over(0.115, 0.32, 0.1, [-0.3, 0, -0.36]);
+    over(0.165, 0.4, 0.13, [0, 0, -0.36]);
+    over(0.115, 0.32, 0.1, [0.3, 0, -0.36]);
+    roof.block([0, 0.435, 0.02], [0.475, 0.015, 0.415]);
+    roof.block([0, 0.575, 0.02], [0.185, 0.015, 0.455]);
+    moved(roof, ridge(new Maker(), 0.56, 0.68, 0.5, 0.185), [0, 0, 0.02]);
+    return {
+      ...{ walls: walls.shape('domed-walls'), roof: roof.shape('domed-roof') },
+      holes: open(
+        new Maker(),
+        0.46,
+        [
+          [0, 0.13, 0.05, 0.13],
+          [-0.07, 0.4, 0.022, 0.06],
+          [0.07, 0.4, 0.022, 0.06],
+        ],
+        false,
+      ).shape('domed-holes'),
+      deep: 1,
+    };
+  })(),
   /** Two broad towers with a gate between them, and the halls behind. */
   pylon: ((): Form => {
     const walls = new Maker();
@@ -399,13 +490,16 @@ export const forms = {
     const walls = new Maker();
     walls.block([-0.05, 0.2, 0], [0.45, 0.2, 0.5]);
     walls.block([0.45, 0.5, 0], [0.03, 0.5, 0.1], 0.6);
+    const holes = open(
+      new Maker(),
+      0.5,
+      rows(9, 3, 0.38, 0.018, 0.035).map(([x, y, w, h]) => [x! * 0.86 - 0.05, y!, w!, h!]),
+    );
+    const side = rows(3, 3, 0.38, 0.055, 0.035).map(([z, ...rest]) => [z! * 0.86, ...rest]);
+    ends(holes, [-0.5, 0.4], side, 0.004);
     return {
       walls: walls.shape('works-walls'),
-      holes: open(
-        new Maker(),
-        0.5,
-        rows(9, 3, 0.38, 0.018, 0.035).map(([x, y, w, h]) => [x! * 0.86 - 0.05, y!, w!, h!]),
-      ).shape('works-holes'),
+      holes: holes.shape('works-holes'),
       ...{ deep: 0.35, most: 18 },
     };
   })(),
@@ -484,6 +578,7 @@ export const built: Readonly<Record<string, Built>> = {
     'temple-angkor-asia-east temple-tower-mudbrick maya-temple-pyramid platform-mound-america',
   ),
   ...each('church', 0, 2, 'stone-church-village cathedral-stone church-baroque-latin'),
+  ...each('domed', 0, 2, 'church-domed-east'),
   ...each('columns', 0, 1, 'temple-columns-classical'),
   ...each('mosque', 0, 1, 'mosque-town'),
   ...each('pylon', 0, 0, 'temple-pylon-egypt'),

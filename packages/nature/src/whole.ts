@@ -1,8 +1,11 @@
 import { type Ages, landIn } from './ages.ts';
+import type { CoastMap, CoastSquare } from './coasts.ts';
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
 import type { heightsOf } from './heights.ts';
+import { dated, type Lake } from './lakes.ts';
 import { laidThrough, type People, partAt, regionAt } from './people.ts';
 import type { riversOf } from './rivers.ts';
+import type { townsOf } from './towns.ts';
 import type { Holds, Realm, Setting, Zone } from './types.ts';
 
 /** From here on today's map of the kinds of country holds. Before that a spot goes by how far north it lies. */
@@ -47,9 +50,15 @@ function shoresOf({ step, shapes }: Coasts) {
 /** What makes the whole Earth more like the real one. */
 export interface More {
   readonly coasts?: Coasts;
+  /** The same coasts more closely. A square of them is read when somebody comes near, by its row and column on the map. */
+  readonly fine?: CoastMap & { read(row: number, column: number): Promise<CoastSquare> };
+  /** Without them every lake of `fine` was always there. */
+  readonly lakes?: readonly Lake[];
   readonly people?: People;
   readonly heights?: ReturnType<typeof heightsOf>;
   readonly rivers?: ReturnType<typeof riversOf>;
+  /** The cities that are known. They need `people`, as the houses in them are those of their region and date. */
+  readonly towns?: ReturnType<typeof townsOf>;
   /** Without them the land has always lain where it lies today. */
   readonly ages?: Ages;
 }
@@ -262,6 +271,42 @@ function agesOf(all: Ages, z: Zones) {
   return { codes, charts, older: { cell, loose: OLD_LOOSE, maps } };
 }
 
+/** On the maps a border winds between the middles of two cells, so a town has to do with the cells beside its own as well. */
+const BESIDE = 1;
+/**
+ * For each number on the map of the kinds of country, from when to when there was a known town at a place that has it. Some of them
+ * stand where the map has only sea, and those have the number of the nearest land.
+ */
+function stoodIn(
+  { all }: NonNullable<More['towns']>,
+  rows: readonly Row[],
+  cell: number,
+  { codes, beside }: Pick<ReturnType<typeof mapsOf>, 'codes' | 'beside'>,
+): ReadonlyMap<number, readonly [number, number]> {
+  const own = rows.map((row) => unrolled(row, 360 / cell));
+  const out = new Map<number, readonly [number, number]>();
+  for (const { at, wide } of all) {
+    const [since, [last, width]] = [wide[0]![0], wide.at(-1)!];
+    const until = width ? Number.POSITIVE_INFINITY : last;
+    const reach = Math.max(...wide.map(([, w]) => w)) / 111_320 / cell;
+    const flat = Math.cos((at[1] * Math.PI) / 180);
+    const [x, y] = [Math.floor((at[0] + 180) / cell), Math.floor((90 - at[1]) / cell)];
+    const near = new Set<number>();
+    for (let r = Math.ceil(reach) + BESIDE; !near.size && r < own.length; r++)
+      for (let b = Math.max(0, y - r); b <= Math.min(own.length - 1, y + r); b++)
+        for (let a = x - Math.ceil(r / flat); a <= x + Math.ceil(r / flat); a++) {
+          const row = own[b]!;
+          const code = row[((a % row.length) + row.length) % row.length]!;
+          if (codes.country.get(code)?.region) near.add(code);
+        }
+    for (const code of [...near].flatMap((c) => [c, ...(beside[c] ? [beside[c]] : [])])) {
+      const [from, to] = out.get(code) ?? [Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY];
+      out.set(code, [Math.min(from, since), Math.max(to, until)]);
+    }
+  }
+  return out;
+}
+
 /** Whether a setting is for the places that a number stands for. */
 function fits({ where: w }: Setting, c: Code): boolean {
   if ('zone' in w) return w.zone === c.zone;
@@ -282,15 +327,26 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
 /**
  * Every setting of the whole Earth at once, in the form that @hkp/grow grows land from. A setting that is for a kind of
  * country is there once for each part of the world that has other animals and plants in it. With `coasts` the land ends where
- * those lines run, and without them wherever the cells of the map do. With `heights` it lies as high as it really does, and with
- * `rivers` the great ones run where they are. With `ages` the old seas come and go, and every spot lies as far north as it did.
+ * those lines run, and from close by where those of `fine` do. Without them it ends wherever the cells of the map do. With
+ * `lakes` those that people made are only there from then on. With `heights` it lies as high as it really does, and with
+ * `rivers` the great ones run where they are. With `towns` a city stands where it stood, as wide as it was. With `ages` the old
+ * seas come and go, and every spot lies as far north as it did.
  *
  * With `people` the last 11,700 years have fields, villages and towns, as they plausibly were in each region. That is about 7,000
  * settings, which is too many to make at once. So `settings` then has only the others, and `late` makes the dozen that the map
  * `country` has under one number when somebody comes near, in about two thousandths of a second.
  */
-export function wholeEarth(t: Tables, { coasts, people, heights, rivers, ages }: More = {}) {
-  const { codes, maps, beside } = mapsOf(t.zones, people);
+export function wholeEarth(
+  t: Tables,
+  { coasts, fine, lakes, people, heights, rivers, towns, ages }: More = {},
+) {
+  const near = fine && {
+    ...fine,
+    read: async (row: number, column: number) => dated(await fine.read(row, column), lakes ?? []),
+  };
+  const mapped = mapsOf(t.zones, people);
+  const { codes, maps, beside } = mapped;
+  const stood = people && towns && stoodIn(towns, maps.country, t.zones.cell, mapped);
   const then = ages && agesOf(ages, t.zones);
   if (then) codes.belts = then.codes;
   const kinds: Rules['kinds'] = {};
@@ -340,7 +396,7 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers, ages }:
     const c = codes.country.get(code);
     if (!people || !c?.region || !c.zone || !c.part) return [];
     const { realm, region, part, green } = c;
-    const on = { zone: c.zone as Zone, realm, region, part, green };
+    const on = { zone: c.zone as Zone, realm, region, part, green, stood: stood?.get(code) };
     return t.settings
       .filter((s) => 'zone' in s.where && s.where.zone === c.zone)
       .flatMap((s) => laidThrough(people, only(s, c.realm, c.half), on))
@@ -371,9 +427,12 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers, ages }:
       },
       ...(then?.charts ?? []),
     ],
-    ...(coasts && { shores: { ...shoresOf(coasts), ...(then && { older: then.older }) } }),
+    ...(coasts && {
+      shores: { ...shoresOf(coasts), ...(near && { fine: near }), ...(then && { older: then.older }) },
+    }),
     ...(heights && { heights }),
     ...(rivers && { rivers }),
+    ...(people && towns && { towns }),
   };
 }
 function numberAt(row: Row, column: number): number {

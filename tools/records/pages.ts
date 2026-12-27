@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { addressesIn, read } from '../../packages/pages/src/markdown.ts';
 import type { Finding, Recipe } from '../../packages/records/src/index.ts';
+import { faults } from '../../packages/view/src/forms/index.ts';
 
 /** Everything that a page can lead to, by the first word of the address. */
 export type Known = Readonly<Record<string, ReadonlySet<string>>>;
@@ -47,6 +48,13 @@ export function readPages(files: Readonly<Record<string, string>>, recipe: Recip
         is: 'ask',
         say: 'The site can not show this yet. A reader sees only its caption.',
       });
+  // what a simulation asks for has to be something that the engine has, with numbers that it takes
+  for (const [path, text] of Object.entries(files)) {
+    if (!/^sims\/.*\.json$/.test(path)) continue;
+    const { object, numbers } = JSON.parse(text) as { object?: string; numbers?: Record<string, unknown> };
+    for (const wrong of faults(object ?? '', numbers))
+      out.push({ id: path, is: 'no', say: `${wrong[0]!.toUpperCase()}${wrong.slice(1)}.` });
+  }
   for (const [path, text] of Object.entries(files)) {
     if (!/^pages\/.*\.md$/.test(path)) continue;
     const id = path.slice(6, -3);

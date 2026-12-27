@@ -1,0 +1,23 @@
+{
+  "name": "@hkp/block",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A rough model of one screen: the universe, the mind, the map and the page beside them, all at one date.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@hkp/border": "*",
+    "@hkp/chosen": "*",
+    "@hkp/core": "*",
+    "@hkp/depths": "*",
+    "@hkp/engine": "*",
+    "@hkp/look": "*",
+    "@hkp/mind": "*",
+    "@hkp/minimap": "*",
+    "@hkp/pages": "*",
+    "@hkp/records": "*"
+  }
+}

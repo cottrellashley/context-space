@@ -1,20 +1,35 @@
 import type { Step } from '@hkp/depths';
-import { type Hand, handOf, type Nature } from '@hkp/grow';
+import { type Hand, handOf, type Nature, townFinder } from '@hkp/grow';
 import {
   type Ages,
+  cityIn,
   drawnKinds,
+  dropOf,
   type Kind,
   landThen,
   OLDER,
   peopled,
   type Setting,
   settingAt,
+  townsOf,
   wholeEarth,
   zoneAt,
 } from '@hkp/nature';
 import stepsFile from '@hkp/nature/steps.json?url';
-import type { Leaf, Scene } from './setting.ts';
-import { drawn, fromFile, type Look, type Looks, older, read } from './tables.ts';
+import { EXAMPLE, type Leaf, type Scene } from './setting.ts';
+import {
+  cityList,
+  drawn,
+  fromFile,
+  type Look,
+  type Looks,
+  lakeNames,
+  older,
+  read,
+  shoreIn,
+  shoreMap,
+} from './tables.ts';
+import { type Shore, toldOf, Waters } from './waters.ts';
 
 export type { Look };
 
@@ -61,6 +76,17 @@ function leafOf(s: Setting, kinds: ReadonlyMap<string, Kind>): { leaf: Leaf; tre
   return undefined;
 }
 
+/** A city, with how many lived in it as far as anybody has been able to count. */
+export function told(
+  { name, people }: { readonly name: string; readonly people: number },
+  year: number,
+): Pick<Scene, 'name' | 'say'> {
+  const to = 10 ** Math.max(0, Math.floor(Math.log10(Math.max(people, 1))) - 1);
+  const many = (Math.round(people / to) * to).toLocaleString('en-GB');
+  const count = people < 100 ? '' : `Perhaps ${many} people ${year < 2000 ? 'lived' : 'live'} here. `;
+  return { name, say: `${count}${EXAMPLE}` };
+}
+
 export interface Found {
   /** The kinds, and those settings that are round one spot. Only the workers know all of them. */
   readonly nature: Nature;
@@ -69,6 +95,8 @@ export interface Found {
   readonly hands: readonly Hand[];
   /** What a place was like in a year. If it has been grown there, `id` says as what. */
   scene(lon: number, lat: number, year: number, id?: string): Scene | undefined;
+  /** Whether a place that somebody is at is land, sea or a lake, once that has been read. Before the ice ages it is not known. */
+  shore(lon: number, lat: number, year: number): Shore | undefined;
   /** What everything is made of, one size after another. */
   readonly steps: readonly Step[];
   /** Whether there was land in a year, and for older times also all round it, as far as that is known yet. */
@@ -85,7 +113,32 @@ export async function gather(): Promise<Found> {
       : [0, 1].map(() =>
           handOf(undefined, new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' })),
         );
-  const [all, steps] = await Promise.all([read(), fromFile<readonly Step[]>(stepsFile)]);
+  const [all, steps, map, named, cities] = await Promise.all([
+    read(),
+    fromFile<readonly Step[]>(stepsFile),
+    shoreMap(),
+    lakeNames(),
+    cityList(),
+  ]);
+  const townHere = townFinder(townsOf(cities));
+  /** The town of a spot, or the one that begins within a kilometre of it, which still fills the view from there. */
+  const townAt = (lon: number, lat: number, year: number): number | undefined => {
+    const [north, east] = [1 / 111.32, 1 / 111.32 / Math.max(0.05, Math.cos((lat * Math.PI) / 180))];
+    for (const [e, n] of [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [-1, 0],
+      [0, -1],
+    ] as const) {
+      const town = townHere([lon + e * east, lat + n * north], year);
+      if (town !== undefined) return town;
+    }
+    return undefined;
+  };
+  const waters = new Waters(map, named, shoreIn);
+  const shore = (lon: number, lat: number, year: number): Shore | undefined =>
+    year > OLDER ? waters.at(lon, lat, year, true) : undefined;
   const round = drawn(all).settings.filter((s) => 'at' in s.where || 'box' in s.where);
   const byName = new Map(all.kinds.map((k) => [k.id, k]));
   let ages: Ages | undefined;
@@ -110,30 +163,48 @@ export async function gather(): Promise<Found> {
     kinds: byName,
     hands,
     scene: (lon, lat, year, id) => {
-      const map = then(lon, lat, year);
+      const [map, today] = [then(lon, lat, year), shore(lon, lat, year)];
       const spot = {
         ...{ lon, lat, year: Math.min(year, 2025), as: id?.split('/')[0] },
+        ...(today && { land: today.is !== 'sea' }),
         ...(map && { land: map.kind === 'land', laid: (map.north[0] + map.north[1]) / 2 }),
       };
       const wild = settingAt(all, spot);
       if (!wild) return undefined;
       const { setting: s } = peopled(all.people, wild, spot);
-      const leaf = leafOf(s, byName);
-      return {
-        ...{ id: s.id, name: s.name },
-        say: `${s.say} What stands here is an example.`,
+      const round = {
         worked: s.patches.some((p) => p.cover === 'field'),
-        trees: !!leaf?.tree,
         snow: SNOW[wild.setting.id] ?? 0,
+      };
+      // the land round a lake is as it would be without it
+      if (today?.is === 'lake')
+        return { id: 'lake', ...toldOf(today), ...round, trees: false, water: dropOf(today.lake) };
+      const leaf = leafOf(s, byName);
+      // a setting that was written for one spot has its own words for its town
+      const town =
+        today?.is === 'land' && 'zone' in s.where ? townAt(lon, lat, Math.min(year, 2025)) : undefined;
+      return {
+        ...(town === undefined
+          ? { name: s.name, say: `${s.say} ${EXAMPLE}` }
+          : told(cityIn(cities, town, year), year)),
+        id: s.id,
+        ...round,
+        trees: !!leaf?.tree,
+        water: /(^|-)sea(-|$)/.test(s.id) ? 'sea-water' : 'water',
         ...(leaf && { leaf: leaf.leaf }),
         ...(leaf?.tree && { tree: leaf.tree }),
       };
     },
+    shore,
     steps,
     has: (year) => year > OLDER || !!ages,
     dry: (lon, lat, year) => {
       const dry = (x: number, y: number): boolean => (then(x, y, year)?.kind ?? 'land') === 'land';
-      if (year > OLDER) return zoneAt(all.zones, lon, lat) !== undefined;
+      if (year > OLDER) {
+        // whoever looks for land asks all round, so nothing is sent for here
+        const today = waters.at(lon, lat, year);
+        return today ? today.is === 'land' : zoneAt(all.zones, lon, lat) !== undefined;
+      }
       // the coast winds by up to a third of a cell of that map
       return dry(lon, lat) && [-1, 1].every((d) => dry(lon + d, lat) && dry(lon, lat + d));
     },

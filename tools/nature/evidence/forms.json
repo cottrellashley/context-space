@@ -107,6 +107,7 @@
   "stone-house-aztec": {"plan": "court", "roof": "flat", "walls": 0.94, "floors": 1, "colours": {"wall": 0, "roof": 1}},
   "andean-city-wall-house": {"plan": "court", "roof": "gable", "walls": 0.6, "floors": 1, "colours": {"wall": 0, "roof": 2}},
   "colonial-town-house-latin": {"plan": "court", "roof": "gable", "walls": 0.75, "floors": 2, "colours": {"wall": 0, "roof": 1}},
+  "church-domed-east": {"plan": "square", "roof": "dome", "walls": 0.6, "floors": 1, "colours": {"wall": 0, "roof": 2}, "like": "domed-church"},
   "church-baroque-latin": {"plan": "long", "roof": "dome", "walls": 0.5, "floors": 1, "colours": {"wall": 0, "roof": 2}, "like": "domed-church"},
   "brick-terrace-industrial": {"plan": "long", "roof": "gable", "walls": 0.7, "floors": 2, "colours": {"wall": 0, "roof": 1}},
   "tenement-stone-1800s": {"plan": "court", "roof": "hip", "walls": 0.88, "floors": 5, "colours": {"wall": 0, "roof": 2}},

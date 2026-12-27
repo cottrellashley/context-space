@@ -27,6 +27,9 @@ const [TILT, SPRING] = [0.4091, 0.2205];
 /** A new moon in the year 2000, and the days from one to the next. */
 const [NEW_MOON, MONTH] = [10962.76, 29.530589];
 
+/** When so many years go by in a second or more, nobody can tell what hour it is. From the first number on it gets hard. */
+export const [HURRIES, HURRIED] = [3e-4, 1.3e-3];
+
 const leap = (y: number): boolean => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 const daysIn = (y: number): number => (leap(y) ? 366 : 365);
 /** The hours of a date are those of the place that is looked at, so the Sun is highest at twelve everywhere. */
@@ -49,7 +52,7 @@ export function lightAt(ago: number, latitude: number, speed: number): Light {
   const lat = latitude * (Math.PI / 180);
   const { whole, part, day } = dayOf(ago);
   // today is no hour of any day, so nothing can be said about its light
-  const hours = ago < 1e-6 ? 0 : 1 - smooth(Math.log(3e-4), Math.log(1.3e-3), Math.log(speed));
+  const hours = ago < 1e-6 ? 0 : 1 - smooth(Math.log(HURRIES), Math.log(HURRIED), Math.log(speed));
   const summer = latitude < 0 ? 0.97 : 0.47;
   const years = ago < 1e-6 ? 1 : smooth(Math.log(0.12), Math.log(0.5), Math.log(speed));
   const season = years > 0.5 ? summer : part;
@@ -80,6 +83,23 @@ export function morning(ago: number, latitude: number): number {
   const whole = Math.min(2025, Math.floor(2026 - ago + 1e-9));
   const days = daysIn(whole);
   return 2026 - (whole + (Math.round((latitude < 0 ? 0.96 : 0.46) * days) + 0.4) / days);
+}
+
+/** The same day at ten in the morning. */
+export function forenoon(ago: number): number {
+  const { whole, day } = dayOf(ago);
+  // a midnight that is a little too early in the numbers is that of the day that begins
+  return 2026 - (whole + (Math.floor(day + 1e-4) + 10 / 24) / daysIn(whole));
+}
+/**
+ * A date that only says a year is the first moment of it, and one that only says a day is its first moment too. Nobody means to come
+ * at midnight, so they find a morning, and one in summer if only the year was said. A date that says more stays what it is.
+ */
+export function waking(ago: number, latitude: number): number {
+  const { part, day } = dayOf(ago);
+  const near = (x: number, close: number): boolean => Math.abs(x - Math.round(x)) < close;
+  if (ago < 1e-6 || !near(day, 1e-4)) return ago;
+  return near(part, 1e-6) ? morning(ago, latitude) : forenoon(ago);
 }
 
 /** How fast time goes when one is so high over the ground, in years each second: from the years of a wood to real time. */

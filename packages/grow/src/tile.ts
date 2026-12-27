@@ -76,6 +76,8 @@ export interface Tile {
         readonly y: number;
       }
     | undefined;
+  /** The squares of that town that have their middle on the tile, unless it is wider than a few kilometres. */
+  readonly squares: readonly Square[];
   /** The setting that its middle is in, and all that it may have a part of. */
   readonly setting: Setting;
   readonly settings: readonly Setting[];
@@ -85,8 +87,49 @@ export interface Tile {
   readonly from: number;
   readonly to: number;
   readonly brief: number;
+  /**
+   * The years round its date in which everything that is known there stays as it is: no dam is built, and no town becomes much
+   * larger or smaller.
+   */
+  readonly quiet: Quiet;
   /** The time by the clock of `Land` at which it was first given out. What only finer squares have can fade in from then. */
   readonly since: number;
+}
+
+/** A part of a town where no houses stand: a market, a garden, or the ground before a great building. */
+export interface Square {
+  /** Its middle, in metres east and north of the middle of the tile. */
+  readonly at: readonly [east: number, north: number];
+  /** Which way its length runs, in radians from east to north. */
+  readonly turn: number;
+  /** How long and how deep it is, and how wide the streets round it are, in metres. */
+  readonly long: number;
+  readonly deep: number;
+  readonly street: number;
+  /** The great building at one side of it, if there is one at the date of the tile. */
+  readonly great:
+    | {
+        /** Its middle, and which way its front looks, told as for the square. */
+        readonly at: readonly [east: number, north: number];
+        readonly turn: number;
+        readonly high: number;
+        readonly wide: number;
+        readonly deep: number;
+      }
+    | undefined;
+}
+
+/** Since when nothing has changed, and until when nothing will. */
+export type Quiet = readonly [since: number, until: number];
+export const ALWAYS: Quiet = [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
+/** What is left of such a time if there are changes in some years. The first year with a change in it is not in it any more. */
+export function quietIn([since, until]: Quiet, date: number, changes: Iterable<number>): Quiet {
+  let [a, b] = [since, until];
+  for (const year of changes) {
+    if (year <= date) a = Math.max(a, year);
+    else b = Math.min(b, year);
+  }
+  return [a, b];
 }
 
 /** What has to be left free for something that is known to have been there. */

@@ -246,6 +246,8 @@ export const house = ((): { readonly walls: Shape; readonly roof: Shape; readonl
       [0, 0.17, 0.075, 0.17],
     ] as const)
       holes.block([x, y, 0.5 * side], [w, h, 0.012]);
+    for (const z of [-0.24, 0.24])
+      for (const y of [0.27, 0.73]) holes.block([0.5 * side, y, z], [0.012, 0.1, 0.07]);
   }
   return { walls: walls.shape('walls'), roof: roof.shape('roof'), holes: holes.shape('holes') };
 })();

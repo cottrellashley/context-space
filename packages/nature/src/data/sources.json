@@ -108,6 +108,16 @@
   "url": "https://registry.opendata.aws/terrain-tiles/",
   "read": "part"
  },
+ "gdat-2023": {
+  "cite": "Zhang and Gu, Global Dam Tracker, a database of more than 35,000 dams with location, catchment and attributes, Scientific Data 2023, version 1, CC BY-SA 4.0 by its own readme",
+  "url": "https://zenodo.org/records/7616852",
+  "read": "part"
+ },
+ "natural-earth-lakes": {
+  "cite": "Natural Earth, lakes and reservoirs at 1:10 million, with the years of dams, public domain",
+  "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/",
+  "read": "part"
+ },
  "grwl-2018": {
   "cite": "Allen and Pavelsky, Global extent of rivers and streams, Science 2018, and its data GRWL, CC BY 4.0",
   "url": "https://zenodo.org/records/1297434",
@@ -141,6 +151,71 @@
  "tree-lines": {
   "cite": "Tree line, Wikipedia, table of alpine tree lines",
   "url": "https://en.wikipedia.org/wiki/Tree_line",
+  "read": "part"
+ },
+ "wiki-salinity": {
+  "cite": "Wikipedia, List of bodies of water by salinity, read December 2026",
+  "url": "https://en.wikipedia.org/wiki/List_of_bodies_of_water_by_salinity",
+  "read": "part"
+ },
+ "central-asia-salt-2021": {
+  "cite": "Large saline lakes of Central Asia, Zoological Institute of the Russian Academy of Sciences, 2021",
+  "url": "https://zin.ru/labs/brackish/pdfs/2021/Large_saline_lakes_of_Central_Asia.pdf",
+  "read": "part"
+ },
+ "williams-salt-lakes-2008": {
+  "cite": "Salt lakes: values, threats and future, chapter kept by the Zoological Institute of the Russian Academy of Sciences, 2008",
+  "url": "https://www.zin.ru/labs/brackish/pdfs/2008/Salt_lakes_values,_threats_and_future.pdf",
+  "read": "part"
+ },
+ "alonso-2019": {
+  "cite": "Alonso, on salt lakes of Mongolia, Aral 2019 conference",
+  "url": "https://zin.ru/conferences/Aral2019/PDFs/Alonso.pdf",
+  "read": "part"
+ },
+ "fao-african-lakes": {
+  "cite": "FAO, on the lakes and rivers of Africa, AC751E",
+  "url": "https://www.fao.org/4/ac751e/AC751E03.htm",
+  "read": "part"
+ },
+ "manych-2013": {
+  "cite": "Hydrological and hydrochemical characteristics of lake Manych-Gudilo water, measured in 2010 to 2013",
+  "url": "https://cyberleninka.ru/article/n/hydrological-and-hydrochemical-characteristics-of-lake-manych-gudilo-water",
+  "read": "part"
+ },
+ "limfjord-2007": {
+  "cite": "Poulsen, Holm and MacKenzie, on the fisheries of the Limfjord, Fisheries Research 2007",
+  "url": "https://vbn.aau.dk/ws/portalfiles/portal/62749374/Poulsen_Holm_MacKenzie_Fish.Res.2007.pdf",
+  "read": "part"
+ },
+ "iaglr-lakes": {
+  "cite": "International Association for Great Lakes Research, profiles of large lakes",
+  "url": "https://iaglr.org/lakes/",
+  "read": "part"
+ },
+ "wiki-salt-lakes": {
+  "cite": "Wikipedia, the articles on Khyargas Nuur, Siling Lake, Zhari Namco, Tangra Yumco, Ang Laren Lake, Lake Ayakkum, Lake Hala, Ebi Lake, Lake Kulunda, Lake Chany, Mar Chiquita Lake, Lake Poopó and Lake Milh, and the List of saltwater lakes of China, read December 2026",
+  "url": "https://en.wikipedia.org/wiki/Salt_lake",
+  "read": "part"
+ },
+ "dnieper-2022": {
+  "cite": "Khilchevskyi, on the reservoirs of Ukraine, Journal of Water and Land Development 2022, table 2",
+  "url": "https://journals.pan.pl//Content/122606/PDF/2022-01-JWLD-14-Khilchevskyi.pdf",
+  "read": "part"
+ },
+ "lop-nur-2022": {
+  "cite": "Scientific Reports 2022, article 23462, on Lop Nur, which has been dry since 1962. Its last return is from Wikipedia, Lop Nur",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9633776",
+  "read": "part"
+ },
+ "dnieper-widths": {
+  "cite": "Encyclopedia of Ukraine, Dnipro River, with the Small Brockhaus and Efron, Днепр, for the river below the rapids, and Sokolova, on shipping near Kremenchuk",
+  "url": "https://encyclopediaofukraine.com/pages%5CD%5CN%5CDniproRiver.htm",
+  "read": "part"
+ },
+ "hotham-2026": {
+  "cite": "T. Hotham, The Largest City on Earth: Six Thousand Years of the World's Biggest Cities, 2026, CC BY 4.0",
+  "url": "https://doi.org/10.5281/zenodo.24134676",
   "read": "part"
  },
  "general-knowledge": {
@@ -280,6 +355,36 @@
  "bristol-dairying": {
   "cite": "University of Bristol, news of 2012 on the first dairying in Saharan Africa",
   "url": "https://www.bristol.ac.uk/news/2012/8566.html",
+  "read": "summary"
+ },
+ "smarthistory-byzantine-towns": {
+  "cite": "Smarthistory, Middle Byzantine secular architecture and urban planning",
+  "url": "https://smarthistory.org/middle-byzantine-secular-architecture",
+  "read": "summary"
+ },
+ "wiki-turkification": {
+  "cite": "Wikipedia, Turkification, read on Wikiwand",
+  "url": "https://www.wikiwand.com/en/Turkification",
+  "read": "summary"
+ },
+ "wiki-mozarabs": {
+  "cite": "Wikipedia, Mozarabs",
+  "url": "https://en.wikipedia.org/wiki/Mozarabs",
+  "read": "summary"
+ },
+ "wiki-andalus-exchange": {
+  "cite": "Wikipedia, Social and cultural exchange in al-Andalus",
+  "url": "https://en.wikipedia.org/wiki/Social_and_cultural_exchange_in_al-Andalus",
+  "read": "summary"
+ },
+ "wiki-islamization-egypt": {
+  "cite": "Wikipedia, Islamization of Egypt",
+  "url": "https://en.wikipedia.org/wiki/Islamization_of_Egypt",
+  "read": "summary"
+ },
+ "shboul-1996": {
+  "cite": "Shboul, Christians and Muslims in Syria and Upper Mesopotamia in the Early Arab Islamic Period, Sydney Studies in Society and Culture 12, 1996",
+  "url": "https://openjournals.library.sydney.edu.au/SSSC/article/view/11744/11069",
   "read": "summary"
  },
  "abrams-2006": {
@@ -500,6 +605,16 @@
  "hossenfelder-2013": {
   "cite": "Hossenfelder, Minimal Length Scale Scenarios for Quantum Gravity, Living Reviews in Relativity 2013",
   "url": "https://link.springer.com/article/10.12942/lrr-2013-2",
+  "read": "part"
+ },
+ "dead-sea-bloom": {
+  "cite": "Rhodes, Oren and House, Dynamics and Persistence of Dead Sea Microbial Populations, Applied and Environmental Microbiology 2012",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3302590",
+  "read": "part"
+ },
+ "urmia-brine": {
+  "cite": "Thermodynamic quantities and Urmia Sea water evaporation, Saline Systems, table 1",
+  "url": "https://aquaticbiosystems.biomedcentral.com/articles/10.1186/1746-1448-6-3/tables/1",
   "read": "part"
  },
  "crowther-2015-trees": {

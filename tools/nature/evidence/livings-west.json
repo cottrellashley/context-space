@@ -5396,7 +5396,7 @@
    "sources": [
     "general-knowledge"
    ],
-   "note": "Bread wheat took the place of emmer over most of this time and is drawn alike. North Africa had round huts of stone and brush in many places before Roman rule. In Roman times big estates worked by tenants and enslaved people stood among the villages.",
+   "note": "Bread wheat took the place of emmer over most of this time and is drawn alike. North Africa had round huts of stone and brush in many places before Roman rule. In Roman times big estates worked by tenants and enslaved people stood among the villages. How many villages had a church, and that fewer had one after about 1300, is a guess. Village mosques are not shown.",
    "patches": [
     {
      "cover": "village",
@@ -5454,6 +5454,42 @@
        "many": [
         80,
         300
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        2,
+        10
+       ],
+       "from": 450,
+       "to": 1300,
+       "only": [
+        "Turkey",
+        "Syria, Cyprus, and the Levant"
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        2,
+        10
+       ],
+       "from": 450,
+       "only": [
+        "The Caucasus"
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        1,
+        4
+       ],
+       "from": 1300,
+       "only": [
+        "Turkey",
+        "Syria, Cyprus, and the Levant"
        ]
       }
      ]
@@ -6117,10 +6153,11 @@
    "to": 1920,
    "sure": "guess",
    "sources": [
+    "wiki-islamization-egypt",
     "wiki-deir-el-medina",
     "general-knowledge"
    ],
-   "note": "Big sails are shown from about 3200 BC. After about 1840 dams and canals let farmers water in summer and grow cotton, much of it by forced labour.",
+   "note": "Big sails are shown from about 3200 BC. After about 1840 dams and canals let farmers water in summer and grow cotton, much of it by forced labour. Most villagers were Christians until some time between the 1200s and 1300s, and the number of their churches is a guess. Village mosques are not shown.",
    "patches": [
     {
      "cover": "village",
@@ -6191,6 +6228,23 @@
         5000
        ],
        "to": -3600
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        2,
+        10
+       ],
+       "from": 450,
+       "to": 1300
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        0,
+        3
+       ],
+       "from": 1300
       }
      ]
     },
@@ -11399,7 +11453,8 @@
        "many": [
         5,
         18
-       ]
+       ],
+       "to": 450
       },
       {
        "kind": "townsperson-classical",
@@ -11434,6 +11489,30 @@
        "many": [
         100,
         600
+       ]
+      },
+      {
+       "kind": "church-domed-east",
+       "many": [
+        3,
+        14
+       ],
+       "from": 450,
+       "only": [
+        "Turkey",
+        "Syria, Cyprus, and the Levant"
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        3,
+        14
+       ],
+       "from": 450,
+       "not": [
+        "Turkey",
+        "Syria, Cyprus, and the Levant"
        ]
       }
      ],
@@ -11565,11 +11644,571 @@
    "say": "The army and traders brought towns with a street grid, baths and stone walls. After about 400 most shrank, and gardens grew inside the walls."
   },
   {
+   "id": "city-byzantine",
+   "name": "Towns of Byzantium and of the first Turkish states",
+   "way": "cities",
+   "regions": [
+    "Turkey"
+   ],
+   "from": 640,
+   "to": 1453,
+   "sure": "guess",
+   "sources": [
+    "smarthistory-byzantine-towns",
+    "wiki-turkification",
+    "general-knowledge"
+   ],
+   "note": "By the sources Constantinople may have had 400,000 people by the 1100s, and Christians were still by far the most people of Anatolia fifty years after 1071. The mix after that is a guess for all of Turkey: Konya was mostly Muslim much earlier, and Constantinople stayed Christian to 1453.",
+   "patches": [
+    {
+     "cover": "town",
+     "rank": 1,
+     "share": 1,
+     "across": [
+      300,
+      1500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "A tenement of three floors and houses round a court are in the source. The numbers are a guess.",
+     "holds": [
+      {
+       "kind": "courtyard-house-classical",
+       "many": [
+        1100,
+        2400
+       ]
+      },
+      {
+       "kind": "apartment-block-roman",
+       "many": [
+        30,
+        150
+       ]
+      },
+      {
+       "kind": "islamic-courtyard-house",
+       "many": [
+        200,
+        1200
+       ],
+       "from": 1100
+      },
+      {
+       "kind": "church-domed-east",
+       "many": [
+        8,
+        30
+       ]
+      },
+      {
+       "kind": "mosque-town",
+       "many": [
+        1,
+        8
+       ],
+       "from": 1100
+      },
+      {
+       "kind": "townsperson-byzantine",
+       "many": [
+        1500,
+        4200
+       ],
+       "to": 1100
+      },
+      {
+       "kind": "townsperson-byzantine",
+       "many": [
+        1000,
+        3000
+       ],
+       "from": 1100
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        400,
+        1600
+       ],
+       "from": 1100
+      },
+      {
+       "kind": "donkey-working",
+       "many": [
+        150,
+        600
+       ]
+      },
+      {
+       "kind": "ox-cart-old",
+       "many": [
+        30,
+        150
+       ]
+      },
+      {
+       "kind": "fruit-tree-oasis",
+       "many": [
+        300,
+        1500
+       ]
+      }
+     ],
+     "plan": {
+      "streets": "grown",
+      "block": [
+       70,
+       40
+      ],
+      "plot": [
+       13,
+       15
+      ],
+      "street": 3,
+      "turn": 35
+     }
+    }
+   ],
+   "say": "Old Roman streets still served, with workshops and houses along them and kitchen gardens within the walls. After 1071 Turkish towns with mosques grew up farther inland."
+  },
+  {
+   "id": "city-ottoman",
+   "name": "Towns of Ottoman Turkey",
+   "way": "cities",
+   "regions": [
+    "Turkey"
+   ],
+   "from": 1453,
+   "to": 1920,
+   "sure": "guess",
+   "sources": [
+    "wiki-turkification",
+    "general-knowledge"
+   ],
+   "note": "Greeks, Armenians and Jews were a large part of many towns, in Istanbul some four in ten, which is general knowledge. Its wooden houses are not shown. After about 1860 straight streets and European houses were added in many places.",
+   "patches": [
+    {
+     "cover": "town",
+     "rank": 1,
+     "share": 1,
+     "across": [
+      300,
+      1500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "About 150 to 300 people a hectare, a common estimate for old towns.",
+     "holds": [
+      {
+       "kind": "islamic-courtyard-house",
+       "many": [
+        2400,
+        4600
+       ]
+      },
+      {
+       "kind": "mosque-town",
+       "many": [
+        6,
+        25
+       ]
+      },
+      {
+       "kind": "church-domed-east",
+       "many": [
+        2,
+        8
+       ]
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        1300,
+        3300
+       ]
+      },
+      {
+       "kind": "townsperson-christian-east",
+       "many": [
+        600,
+        1700
+       ]
+      },
+      {
+       "kind": "donkey-working",
+       "many": [
+        150,
+        600
+       ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        30,
+        200
+       ]
+      },
+      {
+       "kind": "fruit-tree-oasis",
+       "many": [
+        300,
+        1500
+       ]
+      },
+      {
+       "kind": "herder-near-east",
+       "many": [
+        20,
+        120
+       ]
+      }
+     ],
+     "plan": {
+      "streets": "grown",
+      "block": [
+       70,
+       40
+      ],
+      "plot": [
+       13,
+       15
+      ],
+      "street": 3,
+      "turn": 35
+     }
+    }
+   ],
+   "say": "Domes and slim towers rose over lanes of houses with courts and gardens. Greeks, Armenians and Jews lived beside Turks, most in quarters of their own."
+  },
+  {
+   "id": "city-andalus",
+   "name": "Towns of al-Andalus and its Christian neighbours",
+   "way": "cities",
+   "regions": [
+    "Spain and Portugal"
+   ],
+   "from": 640,
+   "to": 1240,
+   "sure": "guess",
+   "sources": [
+    "wiki-mozarabs",
+    "wiki-andalus-exchange",
+    "general-knowledge"
+   ],
+   "note": "By the sources about half of the Christians had become Muslims by the 900s, and more than eight in ten by the 1000s, and about one person in twenty was a Jew. The far north stayed under Christian kings, and Toledo was theirs from 1085, so this fits the south and the middle best. Cordoba fell to Castile in 1236.",
+   "patches": [
+    {
+     "cover": "town",
+     "rank": 1,
+     "share": 1,
+     "across": [
+      300,
+      1500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "About 150 to 300 people a hectare, a common estimate for old towns.",
+     "holds": [
+      {
+       "kind": "courtyard-house-classical",
+       "many": [
+        800,
+        2000
+       ],
+       "to": 750
+      },
+      {
+       "kind": "islamic-courtyard-house",
+       "many": [
+        2200,
+        4400
+       ],
+       "from": 750
+      },
+      {
+       "kind": "mosque-town",
+       "many": [
+        6,
+        25
+       ],
+       "from": 750
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        4,
+        14
+       ],
+       "to": 1130
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        1,
+        5
+       ],
+       "from": 1130
+      },
+      {
+       "kind": "townsperson-medieval",
+       "many": [
+        1000,
+        3000
+       ],
+       "to": 750
+      },
+      {
+       "kind": "townsperson-medieval",
+       "many": [
+        700,
+        2000
+       ],
+       "from": 750,
+       "to": 950
+      },
+      {
+       "kind": "townsperson-medieval",
+       "many": [
+        250,
+        900
+       ],
+       "from": 950
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        800,
+        2200
+       ],
+       "from": 750,
+       "to": 950
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        1600,
+        4200
+       ],
+       "from": 950
+      },
+      {
+       "kind": "donkey-working",
+       "many": [
+        150,
+        600
+       ]
+      },
+      {
+       "kind": "ox-cart-old",
+       "many": [
+        30,
+        150
+       ]
+      },
+      {
+       "kind": "fruit-tree-oasis",
+       "many": [
+        300,
+        1500
+       ]
+      },
+      {
+       "kind": "olive-grove-tree",
+       "many": [
+        50,
+        300
+       ]
+      }
+     ],
+     "plan": {
+      "streets": "grown",
+      "block": [
+       70,
+       40
+      ],
+      "plot": [
+       13,
+       15
+      ],
+      "street": 3,
+      "turn": 35
+     }
+    }
+   ],
+   "say": "Muslim rulers held most of this land from 711. Cordoba in the 900s was among the largest cities of the world, where Muslims, Christians and Jews used Arabic every day."
+  },
+  {
+   "id": "city-iberia-later",
+   "name": "Towns of Spain and Portugal after 1240",
+   "way": "cities",
+   "regions": [
+    "Spain and Portugal"
+   ],
+   "from": 1240,
+   "to": 1820,
+   "sure": "guess",
+   "sources": [
+    "general-knowledge"
+   ],
+   "note": "Built of stone and brick more than of timber, so the house with a court stands for most of them. Muslims ruled Granada to 1492. Jews were driven out of Spain in 1492 and Muslims made to convert soon after. Townspeople after 1600 use a kind of Philadelphia in the 1700s.",
+   "patches": [
+    {
+     "cover": "town",
+     "rank": 1,
+     "share": 1,
+     "across": [
+      300,
+      1500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "About 100 to 200 people a hectare, a common estimate for medieval towns.",
+     "holds": [
+      {
+       "kind": "half-timbered-town-house",
+       "many": [
+        400,
+        1000
+       ]
+      },
+      {
+       "kind": "islamic-courtyard-house",
+       "many": [
+        1400,
+        2800
+       ]
+      },
+      {
+       "kind": "mosque-town",
+       "many": [
+        1,
+        4
+       ],
+       "to": 1492
+      },
+      {
+       "kind": "cathedral-stone",
+       "many": [
+        1,
+        3
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        8,
+        25
+       ]
+      },
+      {
+       "kind": "brick-row-house",
+       "many": [
+        100,
+        900
+       ],
+       "from": 1600
+      },
+      {
+       "kind": "townsperson-medieval",
+       "many": [
+        1500,
+        4000
+       ],
+       "to": 1600
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        150,
+        700
+       ],
+       "to": 1492
+      },
+      {
+       "kind": "farmer-early-modern-europe",
+       "many": [
+        100,
+        400
+       ],
+       "from": 1550
+      },
+      {
+       "kind": "philadelphia-townsperson",
+       "many": [
+        1500,
+        4000
+       ],
+       "from": 1600
+      },
+      {
+       "kind": "pig-village-old",
+       "many": [
+        100,
+        600
+       ],
+       "to": 1700
+      },
+      {
+       "kind": "horse-herded",
+       "many": [
+        100,
+        400
+       ]
+      },
+      {
+       "kind": "ox-cart-old",
+       "many": [
+        60,
+        250
+       ]
+      },
+      {
+       "kind": "orchard-tree-europe",
+       "many": [
+        400,
+        2000
+       ]
+      }
+     ],
+     "plan": {
+      "streets": "grown",
+      "block": [
+       90,
+       55
+      ],
+      "plot": [
+       7,
+       25
+      ],
+      "street": 5,
+      "turn": 15
+     }
+    }
+   ],
+   "say": "Churches took the place of mosques, often within the same walls. Jews had to convert or leave in 1492, and the families of Muslims were driven out from 1609."
+  },
+  {
    "id": "city-islamic",
    "name": "Towns of the Islamic lands",
    "way": "cities",
    "regions": [
-    "Turkey",
     "The Caucasus",
     "Syria, Cyprus, and the Levant",
     "Iraq",
@@ -11598,9 +12237,11 @@
    "to": 1920,
    "sure": "guess",
    "sources": [
+    "shboul-1996",
+    "wiki-islamization-egypt",
     "general-knowledge"
    ],
-   "note": "Constantinople was Christian to 1453, and so were the towns of the Caucasus. The steppe had few towns. After about 1860 straight streets and European houses were added in many places.",
+   "note": "By the sources most people of Syria and the Levant were still Christian before the crusades, and Muslims became the most in Egypt between the 1200s and 1300s. How they were mixed in the towns, where more were Muslim, is a guess. In the Caucasus Georgians and Armenians stayed Christian, and the towns nearer the Caspian were Muslim. The steppe had few towns. After about 1860 straight streets and European houses were added in many places.",
    "patches": [
     {
      "cover": "town",
@@ -11632,7 +12273,51 @@
         25
        ],
        "not": [
-        "Turkey"
+        "The Caucasus"
+       ]
+      },
+      {
+       "kind": "mosque-town",
+       "many": [
+        2,
+        10
+       ],
+       "only": [
+        "The Caucasus"
+       ]
+      },
+      {
+       "kind": "church-domed-east",
+       "many": [
+        4,
+        15
+       ],
+       "to": 1300,
+       "only": [
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "church-domed-east",
+       "many": [
+        1,
+        5
+       ],
+       "from": 1300,
+       "only": [
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "church-domed-east",
+       "many": [
+        4,
+        14
+       ],
+       "only": [
+        "The Caucasus"
        ]
       },
       {
@@ -11640,6 +12325,79 @@
        "many": [
         2000,
         5000
+       ],
+       "not": [
+        "The Caucasus",
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        1000,
+        2600
+       ],
+       "to": 1300,
+       "only": [
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        1800,
+        4400
+       ],
+       "from": 1300,
+       "only": [
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "townsperson-islamic",
+       "many": [
+        900,
+        2400
+       ],
+       "only": [
+        "The Caucasus"
+       ]
+      },
+      {
+       "kind": "townsperson-christian-east",
+       "many": [
+        1000,
+        2400
+       ],
+       "to": 1300,
+       "only": [
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "townsperson-christian-east",
+       "many": [
+        200,
+        600
+       ],
+       "from": 1300,
+       "only": [
+        "Syria, Cyprus, and the Levant",
+        "Egypt"
+       ]
+      },
+      {
+       "kind": "townsperson-christian-east",
+       "many": [
+        1100,
+        2600
+       ],
+       "only": [
+        "The Caucasus"
        ]
       },
       {
@@ -11663,7 +12421,6 @@
         400
        ],
        "not": [
-        "Turkey",
         "The Caucasus",
         "Afghanistan",
         "Southeastern Central Asia",
@@ -11686,17 +12443,6 @@
        "many": [
         20,
         120
-       ]
-      },
-      {
-       "kind": "mosque-town",
-       "many": [
-        6,
-        25
-       ],
-       "from": 1071,
-       "only": [
-        "Turkey"
        ]
       }
      ],
@@ -11723,7 +12469,6 @@
    "way": "cities",
    "regions": [
     "United Kingdom and Ireland",
-    "Spain and Portugal",
     "France",
     "Central Europe",
     "Southern Europe",
@@ -11735,7 +12480,7 @@
    "sources": [
     "general-knowledge"
    ],
-   "note": "Towns of Spain and Italy were built of stone and brick more than of timber, and much of Spain was under Muslim rule from 711 to 1492. Townspeople after 1600 use a kind of Philadelphia in the 1700s.",
+   "note": "Towns of Italy were built of stone and brick more than of timber. Townspeople after 1600 use a kind of Philadelphia in the 1700s.",
    "patches": [
     {
      "cover": "town",
@@ -11774,15 +12519,6 @@
         8,
         25
        ]
-      },
-      {
-       "kind": "islamic-courtyard-house",
-       "many": [
-        0,
-        200
-       ],
-       "from": 750,
-       "to": 1492
       },
       {
        "kind": "brick-row-house",
@@ -20921,6 +21657,134 @@
    "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
   },
   {
+   "id": "townsperson-byzantine",
+   "name": "Townspeople of Byzantium",
+   "latin": "Homo sapiens",
+   "shape": "person",
+   "high": [
+    1.45,
+    1.75
+   ],
+   "wide": [
+    0.4,
+    0.6
+   ],
+   "life": [
+    20,
+    70
+   ],
+   "grows": 18,
+   "moves": 1.3,
+   "colours": [
+    "#8a3f3a",
+    "#d8ccb0",
+    "#3f4f6a"
+   ],
+   "coloursSure": "modelled",
+   "together": [
+    1,
+    8
+   ],
+   "awake": "day",
+   "doing": [
+    "works",
+    "walks"
+   ],
+   "made": [
+    "wool-cloth",
+    "skin-human"
+   ],
+   "look": "Long belted tunics of wool or linen with coloured bands at hem and cuff, cloaks pinned at the shoulder, women with covered hair.",
+   "say": "They called themselves Romans, spoke Greek and kept the feasts of the church. Silk was woven here, but few could wear it.",
+   "sure": "modelled",
+   "sources": [
+    "general-knowledge"
+   ],
+   "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
+  },
+  {
+   "id": "townsperson-christian-east",
+   "name": "Christian townspeople of the Near East",
+   "latin": "Homo sapiens",
+   "shape": "person",
+   "high": [
+    1.45,
+    1.75
+   ],
+   "wide": [
+    0.4,
+    0.6
+   ],
+   "life": [
+    20,
+    70
+   ],
+   "grows": 18,
+   "moves": 1.3,
+   "colours": [
+    "#4a5a7a",
+    "#e0d6bc",
+    "#6e5a40"
+   ],
+   "coloursSure": "modelled",
+   "together": [
+    1,
+    8
+   ],
+   "awake": "day",
+   "doing": [
+    "works",
+    "walks"
+   ],
+   "made": [
+    "wool-cloth",
+    "skin-human"
+   ],
+   "look": "Long robes and turbans or caps much like those of their neighbours, a belt at the waist, women in wide cloaks.",
+   "say": "They spoke Arabic, Coptic, Aramaic, Armenian or Georgian. Under Muslim rule they kept their churches and paid a tax of their own.",
+   "sure": "modelled",
+   "sources": [
+    "shboul-1996",
+    "general-knowledge"
+   ],
+   "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
+  },
+  {
+   "id": "church-domed-east",
+   "name": "Domed church",
+   "shape": "house",
+   "high": [
+    10,
+    30
+   ],
+   "wide": [
+    10,
+    30
+   ],
+   "life": [
+    200,
+    1200
+   ],
+   "grows": 0,
+   "colours": [
+    "#b8876a",
+    "#d2c2a2",
+    "#9a5a44"
+   ],
+   "made": [
+    "brick",
+    "stone-cobble"
+   ],
+   "look": "A compact church of brick and stone in bands, with a dome on a drum over the middle and three rounded ends to the east.",
+   "say": "Gold mosaics or paintings covered the inside, and the outside was plain. Many later served as mosques and so still stand.",
+   "coloursSure": "modelled",
+   "sure": "modelled",
+   "sources": [
+    "general-knowledge"
+   ],
+   "note": "Size, colour and life span are general knowledge."
+  },
+  {
    "id": "townsperson-medieval",
    "name": "Townspeople of the Middle Ages",
    "latin": "Homo sapiens",
@@ -21674,6 +22538,36 @@
   "bristol-dairying": {
    "cite": "University of Bristol, news of 2012 on the first dairying in Saharan Africa",
    "url": "https://www.bristol.ac.uk/news/2012/8566.html",
+   "read": "summary"
+  },
+  "smarthistory-byzantine-towns": {
+   "cite": "Smarthistory, Middle Byzantine secular architecture and urban planning",
+   "url": "https://smarthistory.org/middle-byzantine-secular-architecture",
+   "read": "summary"
+  },
+  "wiki-turkification": {
+   "cite": "Wikipedia, Turkification, read on Wikiwand",
+   "url": "https://www.wikiwand.com/en/Turkification",
+   "read": "summary"
+  },
+  "wiki-mozarabs": {
+   "cite": "Wikipedia, Mozarabs",
+   "url": "https://en.wikipedia.org/wiki/Mozarabs",
+   "read": "summary"
+  },
+  "wiki-andalus-exchange": {
+   "cite": "Wikipedia, Social and cultural exchange in al-Andalus",
+   "url": "https://en.wikipedia.org/wiki/Social_and_cultural_exchange_in_al-Andalus",
+   "read": "summary"
+  },
+  "wiki-islamization-egypt": {
+   "cite": "Wikipedia, Islamization of Egypt",
+   "url": "https://en.wikipedia.org/wiki/Islamization_of_Egypt",
+   "read": "summary"
+  },
+  "shboul-1996": {
+   "cite": "Shboul, Christians and Muslims in Syria and Upper Mesopotamia in the Early Arab Islamic Period, Sydney Studies in Society and Culture 12, 1996",
+   "url": "https://openjournals.library.sydney.edu.au/SSSC/article/view/11744/11069",
    "read": "summary"
   }
  }

@@ -31,15 +31,22 @@ export class Cutter {
   #points: number[] = [];
   #order: number[] = [];
 
-  /** Rings are flat lists of longitude and latitude in degrees. The first is the edge and the others are holes in it. */
-  add(rings: readonly Flat[], tag: Tag): void {
+  /**
+   * Rings are flat lists of longitude and latitude in degrees. The first is the edge and the others are holes in it. Points in
+   * one line with those beside them are left out, unless `bent` tells of a place for each point where they are not.
+   */
+  add(
+    rings: readonly Flat[],
+    tag: Tag,
+    bent?: (lon: number, lat: number) => readonly [number, number],
+  ): void {
     const flat: number[] = [];
     const holes: number[] = [];
     rings.forEach((r, i) => {
       if (i) holes.push(flat.length / 2);
       for (const v of r) flat.push(v);
     });
-    const cut = earcut(flat, holes, 2);
+    const cut = earcut(bent ? flat.flatMap((v, i) => (i % 2 ? [] : bent(v, flat[i + 1]!))) : flat, holes, 2);
     const seat = new Map<string, number>();
     const start = this.#points.length / 6;
     const put = (lon: number, lat: number): number => {
@@ -72,11 +79,11 @@ export class Cutter {
       else work.push(c, middle(c, a), b, middle(c, a), a, b);
     }
   }
-  /** What lies between two outlines with as many points, each with numbers of its own. */
-  between(a: Flat, b: Flat, own: Tag, other: Tag): void {
+  /** What lies between two outlines with as many points, each with numbers of its own, or between two lines if they are open. */
+  between(a: Flat, b: Flat, own: Tag, other: Tag, open = false): void {
     const n = a.length / 2;
     let last: number | undefined;
-    for (let i = 0; i <= n; i++) {
+    for (let i = 0; i <= n - (open ? 1 : 0); i++) {
       const [k, before] = [(i % n) * 2, ((i || n) - 1) * 2];
       const far = i ? sideways(a, before, k) : 0;
       // a long side is cut, so that it lies on the ball
@@ -232,6 +239,31 @@ export function inside(ring: Flat, lon: number, lat: number): boolean {
   }
   return odd;
 }
+/** Outer edges, each with the holes that are in it. A hole goes round the other way. */
+export function grouped(rings: readonly Flat[]): Flat[][] {
+  const outer = rings
+    .filter((r) => area(r) >= 0)
+    .map((ring) => {
+      let [west, south, east, north] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < ring.length; i += 2) {
+        [west, east] = [Math.min(west, ring[i]!), Math.max(east, ring[i]!)];
+        [south, north] = [Math.min(south, ring[i + 1]!), Math.max(north, ring[i + 1]!)];
+      }
+      return { all: [ring], size: area(ring), box: [west, south, east, north] as const };
+    })
+    // a hole is in the smallest of those round it
+    .sort((a, b) => a.size - b.size);
+  for (const h of rings) {
+    if (area(h) >= 0) continue;
+    const [x, y] = [h[0]!, h[1]!];
+    outer
+      .find(
+        ({ all, box }) => x >= box[0] && y >= box[1] && x <= box[2] && y <= box[3] && inside(all[0]!, x, y),
+      )
+      ?.all.push(h);
+  }
+  return outer.map((o) => o.all);
+}
 /** Somewhere well inside an outline to write its name, and how much room there is on each side, in degrees. */
 export function seat(ring: Flat): [lon: number, lat: number, wide: number] {
   let best: [number, number, number] = [ring[0]!, ring[1]!, 0];
@@ -257,8 +289,11 @@ export function seat(ring: Flat): [lon: number, lat: number, wide: number] {
   }
   return best;
 }
-/** Fewer points along a line whose ends stay, so that two neighbours who share it go on sharing it. */
-export function plainer(line: Flat, least: number): Flat {
+/**
+ * Fewer points along a line whose ends stay, so that two neighbours who share it go on sharing it. `flat` is how long a
+ * degree to the east is against one to the north.
+ */
+export function plainer(line: Flat, least: number, flat = 1): Flat {
   const n = line.length / 2;
   if (n < 3) return line;
   const keep = new Uint8Array(n);
@@ -267,11 +302,11 @@ export function plainer(line: Flat, least: number): Flat {
   while (work.length) {
     const [a, b] = work.pop() as [number, number];
     const [x, y] = [line[a * 2]!, line[a * 2 + 1]!];
-    const [dx, dy] = [line[b * 2]! - x, line[b * 2 + 1]! - y];
+    const [dx, dy] = [(line[b * 2]! - x) * flat, line[b * 2 + 1]! - y];
     const l = Math.hypot(dx, dy);
     let [most, at] = [least, -1];
     for (let i = a + 1; i < b; i++) {
-      const [px, py] = [line[i * 2]! - x, line[i * 2 + 1]! - y];
+      const [px, py] = [(line[i * 2]! - x) * flat, line[i * 2 + 1]! - y];
       const d = l < 1e-9 ? Math.hypot(px, py) : Math.abs(px * dy - py * dx) / l;
       if (d > most) [most, at] = [d, i];
     }

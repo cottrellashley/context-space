@@ -28,6 +28,9 @@ A tile is a square of land, at most 384 pixels wide on the screen. None lies on 
 - `things`: everything that stands or walks on it, as columns, one kind after another (`runs`), so that each kind can be drawn
   with one call for many copies.
 - `streets`: how the streets of a town cross it, for whoever draws the ground.
+- `squares`: the open squares of that town that have their middle on the tile, and the great building of each, for whoever looks
+  for a good place to stand. Only tiles less than 4 km wide have them. The building itself is with the `things` of the tile that
+  it stands on, which can be the next one.
 
 A few trees stand for the whole forest when it is seen from far off. `shown(rank, far, fine)` says how strongly each thing is
 there, `drawn(high, far, fine)` how large to draw it, and `grown(year, from, to, grows)` how much of its height it has at a
@@ -36,6 +39,13 @@ still at nothing when they take over. So there is no cut on the way in or out.
 
 For a picture of one moment pass `whole: true` to `look`: then everything is grown before it comes back. Without `hands` a few
 squares are grown in every frame, right there. That is what the tests do.
+
+Whoever falls to the ground from far up is there before the land can be grown, so somebody has to go ahead. `look` can be asked
+for a view that is still to come. With `level` it gives all squares of that one level, as on a map, to find a good spot. And
+`land.keep` says how many squares are kept, so that those that were grown early are not forgotten again. The open world does
+this in `apps/universe/src/ground/scout.ts`.
+
+A `Land` holds each of its squares for one date only. To go from one age to another without an empty page, take two of them.
 
 ## Adding to the world
 
@@ -50,7 +60,18 @@ side of the mathematics can show the same rows.
   say which numbers they are for. Between two of them the border winds. `shores` are the lines where the land ends. They
   decide what is land, and the map only says what sort of it. A shore winds by as much as its line may be wrong.
 - **What is known** comes before what is made up. A setting can have rivers and towns as lines and areas (`known`), and records
-  keep the spot where they stand to themselves.
+  keep the spot where they stand to themselves. `towns` is a list of places with how wide a town was there in some years. It has
+  the streets and houses of the setting that is there, and more fields round it. No town is made up close to it. It stands on
+  the floor of its valley at any date, on nearly level land, and the hills begin outside.
+
+Towns, dams and lakes change in a year that is known. Every tile says in `quiet` since when and until when all of them stay as
+they are on it. Woods can follow the date in steps, so `year` in `look` may be some years off, but with the exact `date` beside it
+the tiles whose time is over are grown anew, and only those. A town gets larger by a tenth at a time.
+
+In a town some of the blocks have no houses, so that there is a square: 8 on a square kilometre, or as many as the plan says in
+`squares`. Whatever is built, at least 15 m wide and rare, such as a temple or a church, stands on a square of its own, on the
+side that is furthest north, and looks back over it. `deep` says how deep such a building is against its width. Where the squares
+are depends only on the plan of the streets, so from one age to the next they stay where they are.
 
 When one setting follows another, the land turns piece by piece over `comes` years. A patch that is called the same in both
 stays in the same spots, and the same trees go on standing there. So use the same names for the same sort of land.
@@ -73,6 +94,9 @@ for by what is in one of the four in it. That is what makes the zoom whole.
 | `shore.ts` | how far it is to the sea or to a lake |
 | `hands.ts`, `worker.ts` | the growing, beside the page |
 | `streets.ts` | the plan of a town |
+| `towns.ts` | the towns that are known: which are near, how wide they were and how far a spot is inside one |
+| `rivers.ts` | the rivers that are known |
+| `fine.ts`, `older.ts` | today's shores from close by, and the shores of older ages |
 | `seeds.ts` | which setting a spot is in at a date, and how one follows another |
 | `growing.ts` | one tile while it is grown |
 | `land.ts` | which tiles a view needs, a few in every frame, and what the reader is coming to |

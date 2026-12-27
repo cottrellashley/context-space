@@ -1,15 +1,16 @@
+import type { Hue } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { grown, type LonLat, type Tile } from '@hkp/grow';
 import type { Kind } from '@hkp/nature';
 import { add, cross, dot, orderOf, type Shape, STRIDE, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
-import { seedOf } from './folk.ts';
 import { models } from './models.ts';
 import type { Found, Look } from './nature.ts';
 import { chance, type Scene } from './setting.ts';
 import { LOOK, NECK } from './shaders.ts';
-import { aloft, drawingOf, gaitOf, type Place, pointAt, shadeFor, slopeOf } from './things.ts';
+import { aloft, drawingOf, gaitOf, hueOf, type Place, pointAt, slopeOf } from './things.ts';
 
+type Patch = Tile['settings'][number]['patches'][number];
 const EARTH = 6.371e6;
 /** How far the light falls in from the straight way down, which is how the leaf lies. */
 export const LEAN = 0.72;
@@ -31,6 +32,8 @@ export interface Other {
   readonly made: string;
   /** The number that is only its own, so that everything inside it is always the same. */
   readonly seed: number;
+  /** The colour of its skin or its coat, which goes on inside. A trunk has none, for all bark is of one colour. */
+  readonly hue?: Hue;
 }
 export interface Near extends Other {
   readonly look: Look;
@@ -56,9 +59,6 @@ export interface Spot {
   readonly high: number;
 }
 
-/** The number that all that is inside somebody grows from. The skin that one goes into has the shade of the one that is drawn. */
-export const insideOf = ({ person, seed, kind }: Other): number =>
-  person ? seedOf(shadeFor(kind, seed), seed) : seed;
 /** The bark that is inside has this colour, so the trunk that leads to it has it too. A birch is white, and is not gone into. */
 export const BARK = '#7a6a58';
 const barked = (k: Kind | undefined): boolean => !!k?.made.includes('bark') && !/birch/.test(k.id);
@@ -70,13 +70,16 @@ export const COATS: Readonly<Record<string, string>> = {
   ...{ feather: 'feathers', 'scale-reptile': 'scales', 'scale-fish': 'scales', 'shell-insect': 'shell' },
   bark: 'bark',
 };
-/** What there is to say of a kind that can be gone up to. The eye comes to the face of a person, which has no clothes on it. */
-function told({ kinds, looks }: Found, kind: string): Pick<Other, 'name' | 'say' | 'person' | 'made'> {
+/** What there is to say of one that can be gone up to. The eye comes to the face of a person, which has no clothes on it. */
+function told({ kinds, looks }: Found, kind: string, seed: number): Omit<Other, 'key'> {
   const { name, say, made } = kinds.get(kind)!;
-  const person = looks[kind]!.shape === 'person';
+  const look = looks[kind]!;
+  const person = look.shape === 'person';
+  const own = { kind, name, say, person, seed };
   // nobody catches up with what is in the air
-  if (looks[kind]!.shape === 'flier') return { name, say, person, made: '' };
-  return { name, say, person, made: person ? 'skin-human' : (made.find((s) => COATS[s]) ?? '') };
+  if (look.shape === 'flier') return { ...own, made: '' };
+  const coat = person ? 'skin-human' : (made.find((s) => COATS[s]) ?? '');
+  return { ...own, made: coat, ...(coat !== 'bark' && { hue: hueOf(look, kind, seed) }) };
 }
 /** Whoever is gone up to turns to the eye, and an animal shows its side. */
 const facing = (look: Look, seed: number): number =>
@@ -143,6 +146,16 @@ const placed = ({ own, off }: Placed, a: number, b: number, y: number): Vec =>
     (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
   ) as unknown as Vec;
 
+/** The people there are most of on some patches of land. */
+export function mostOf(known: Pick<Found, 'looks'>, patches: readonly Patch[]): string | undefined {
+  const many = new Map<string, number>();
+  for (const p of patches)
+    for (const { kind, many: m } of p.holds)
+      if (known.looks[kind]?.shape === 'person')
+        many.set(kind, (many.get(kind) ?? 0) + p.share * (typeof m === 'number' ? m : (m[0] + m[1]) / 2));
+  return [...many].sort((a, b) => b[1] - a[1])[0]?.[0];
+}
+
 /**
  * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
  * could look for a day and not meet any. These are as likely as the rest, and the same whenever one comes back.
@@ -157,7 +170,11 @@ export function company(
   const { settings, ground } = here.tile;
   const seed = Math.round(home[0] * 1e3) * 7 + Math.round(home[1] * 1e3) * 13;
   const many = new Map<string, number>();
-  const patches = settings[ground.whose[here.k]!]?.patches ?? [];
+  const land = settings[ground.whose[here.k]!]?.patches ?? [];
+  const foot = land[ground.patch[here.k]!];
+  // what lives in the woods round a village does not come between its houses, and in a town there is only what is kept there
+  const round = foot?.like === 'town' ? land.filter((p) => p.like === 'town' || p.like === 'field') : land;
+  const patches = foot?.cover === 'town' ? [foot] : round;
   for (const p of patches)
     if (p.like !== 'water')
       for (const h of p.holds)
@@ -168,10 +185,8 @@ export function company(
   const all = [...many]
     .map(([kind, n], i) => ({ kind, by: n ** 0.4 * (0.3 + chance(seed, i, 21)) }))
     .sort((a, b) => b.by - a.by);
-  // where there are people, some of them are here too
-  const people = patches
-    .flatMap((p) => p.holds.map((h) => h.kind))
-    .find((kind) => known.looks[kind]?.shape === 'person');
+  // where there are people, some of them are here too: those of this very spot, or else those there are most of
+  const people = mostOf(known, foot ? [foot] : []) ?? mostOf(known, patches) ?? mostOf(known, land);
   // and of the animals one that can be gone into comes first
   const beasts = all.filter(({ kind }) => !/^(person|flier)$/.test(known.looks[kind]!.shape));
   const birds = all.filter(({ kind }) => known.looks[kind]!.shape === 'flier').slice(0, 1);
@@ -195,7 +210,7 @@ export function company(
       const u = chance(i, 2, 25);
       const { at } = on.tile.ground;
       return {
-        ...{ kind, key: `${kind} ${j}`, ...told(known, kind), seed: i },
+        ...{ key: `${kind} ${j}`, ...told(known, kind, i) },
         ...{ look, at: [x, on.high - 0.03 + aloft(look, i), z] as Vec },
         turn: [facing(look, i), gaitOf(look, kind, i, chance(i, 1, 5)), 0] as Vec,
         ...{ tall: mix(high[0], high[1], u), wide: mix(wide[0], wide[1], u) },
@@ -230,7 +245,7 @@ export function passing(
         if (part < 0.5 || Math.hypot(at[0] - sx, at[2] - sz) > REACH) continue;
         const seed = things.seed[i]!;
         near.push({
-          ...{ kind, key: `${kind} ${seed}`, ...told(known, kind), seed, look, at, loose: true },
+          ...{ key: `${kind} ${seed}`, ...told(known, kind, seed), look, at, loose: true },
           ...{ tall: things.high[i]! * part, wide: things.wide[i]! * part },
           lean: slopeOf(tile, a, b),
           turn: [facing(look, seed), gaitOf(look, kind, seed, chance(seed, 1, 7)), 0],
@@ -254,7 +269,7 @@ export function tree(
     const seed = Math.round(home[0] * 1e3) * 3 + Math.round(home[1] * 1e3) * 11;
     return [
       {
-        ...{ kind: s.tree, key: `${s.tree} here`, ...told(known, s.tree), seed },
+        ...{ key: `${s.tree} here`, ...told(known, s.tree, seed) },
         ...{ look: known.looks[s.tree]!, at: [sx + at[0], high + at[1], sz + at[2]], tall, wide, turn },
         ...{ lean: [0, 0], bole: models.broadleaf[0]!.bole! },
       },
@@ -285,7 +300,7 @@ export function tree(
         const seed = things.seed[i]!;
         const list = models[look.shape];
         best = {
-          ...{ kind, key: `${kind} ${seed}`, ...told(known, kind), seed, look, at, tall },
+          ...{ key: `${kind} ${seed}`, ...told(known, kind, seed), look, at, tall },
           wide: things.wide[i]! * part * (look.shape === 'broadleaf' ? 1.2 : 1),
           ...{ lean: [0, 0], turn: [things.turn[i]!, chance(seed, 1, 7), 0] },
           bole: list[Math.floor(chance(seed, 3, 7) * list.length)]!.bole!,

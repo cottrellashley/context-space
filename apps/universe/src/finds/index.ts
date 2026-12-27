@@ -1,6 +1,7 @@
 import { type Asset, atlasShelf, nameAt, type Seen } from '@hkp/core';
 import { clamp } from '@hkp/engine';
 import { openAtlas } from '@hkp/finder';
+import { cityWide } from '@hkp/nature';
 import { type LonLat, looks } from '@hkp/records';
 import { EDGE_ON, type Guest, type Shown, type Stroke, type View } from '../guest.ts';
 import { leave, met, spot } from '../lives/index.ts';
@@ -13,11 +14,6 @@ import { universe } from '../universe.ts';
  */
 const ATLASES = ['battles', 'cities'];
 
-/** How wide a city was, in metres, from how many lived in it. People lived far closer together before there were trains. */
-function wideOf(people: number, year: number): number {
-  const crowd = 25_000 * (5_000 / 25_000) ** clamp((year - 1800) / 180);
-  return 2000 * Math.sqrt(people / crowd / Math.PI);
-}
 const round = (n: number): string => {
   const to = 10 ** Math.max(0, Math.floor(Math.log10(n)) - 1);
   return (Math.round(n / to) * to).toLocaleString('en-GB');
@@ -51,7 +47,7 @@ function mark(asset: Asset, at: LonLat, view: View, dark: number, face: number, 
       line(at, view, [-3.5, 3.5], [3.5, -3.5], 1.5, dark),
     ];
   }
-  const real = size ? wideOf(size, view.year) / (view.across / view.width) : 0;
+  const real = size ? cityWide(size, view.year) / (view.across / view.width) : 0;
   const wide =
     asset.type !== 'place'
       ? 5

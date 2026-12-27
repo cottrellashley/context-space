@@ -1,6 +1,6 @@
 /**
- * Writes packages/depths/src/data/water.json: fresh and salt water as a reader finds it, after it has been left to itself
- * for a while. The molecules are first set out in rows, and then `Pool` lets them go.
+ * Writes packages/depths/src/data/water.json: fresh water, that of the sea, that of a salt lake and brine as a reader finds
+ * them, after they have been left to themselves for a while. The molecules are first set out in rows, and then `Pool` lets them go.
  *
  *     node tools/crystals/water.ts packages/depths/src/data/water.json [picoseconds]
  */
@@ -9,13 +9,21 @@ import { Pool, type Start } from '../../packages/depths/src/forms/pool.ts';
 import { roll } from '../../packages/depths/src/levels/chance.ts';
 
 const BOX = [24.8, 24.8, 15.5] as const;
-const ROWS = [8, 8, 5] as const;
-/** So many fit into the box when it is as dense as water is. */
-const MANY = 317;
+/**
+ * How many molecules there are, and how many of each ion. In water that is as dense as it should be, 317 molecules fit into the
+ * box. In brine one sodium and one chlorine together take the room of little more than one of them.
+ */
+const POOLS = {
+  fresh: { waters: 317, salt: 0, rows: [8, 8, 5] },
+  sea: { waters: 311, salt: 3, rows: [8, 8, 5] },
+  // the Caspian Sea has one sodium for about 400 molecules
+  lake: { waters: 315, salt: 1, rows: [8, 8, 5] },
+  // Lake Urmia has one of each for about 11
+  brine: { waters: 287, salt: 26, rows: [8, 8, 6] },
+} as const;
 const [out, time] = [process.argv[2]!, Number(process.argv[3] ?? 60)];
 
-/** `salt` of each ion. Each takes about the room of a molecule. */
-function begun(salt: number): Start {
+function begun({ waters, salt, rows: ROWS }: (typeof POOLS)[keyof typeof POOLS]): Start {
   const places: [number, number, number][] = [];
   for (let i = 0; i < ROWS[0]; i++)
     for (let j = 0; j < ROWS[1]; j++)
@@ -28,7 +36,7 @@ function begun(salt: number): Start {
   // the ions are taken from places far from one another
   const step = Math.floor(places.length / Math.max(1, salt * 2));
   const ions = Array.from({ length: salt * 2 }, (_, n) => (n * step + 17 * (n % 3)) % places.length);
-  const free = places.filter((_, i) => !ions.includes(i)).slice(0, MANY - salt * 2);
+  const free = places.filter((_, i) => !ions.includes(i)).slice(0, waters);
   const tell = (n: readonly number[]): number[] => n.map((x) => Math.round(x * 100));
   const at = (parity: number): number[] => ions.flatMap((i, n) => (n % 2 === parity ? tell(places[i]!) : []));
   return {
@@ -40,6 +48,31 @@ function begun(salt: number): Start {
     sodium: at(0),
     chlorine: at(1),
   };
+}
+const round = (x: number): number => Math.round(x * 100);
+/** Everything where it is now, in the form that a pool begins from. */
+function now(pool: Pool): Start {
+  const inside = (x: number, k: number): number => round(x - BOX[k]! * Math.floor(x / BOX[k]!));
+  const water: number[] = [];
+  for (let i = 0; i < pool.waters; i++)
+    water.push(
+      ...[0, 1, 2].map((k) => inside(pool.at[i * 3 + k]!, k)),
+      ...[0, 1, 2, 3].map((k) => round(pool.spin[i * 4 + k]!)),
+    );
+  const ions = (kind: 'Na' | 'Cl'): number[] =>
+    Array.from({ length: pool.bodies - pool.waters }, (_, n) => n)
+      .filter((n) => pool.ion(n) === kind)
+      .flatMap((n) => [0, 1, 2].map((k) => inside(pool.at[(pool.waters + n) * 3 + k]!, k)));
+  return { box: BOX, water, sodium: ions('Na'), chlorine: ions('Cl') };
+}
+/** Where many stand in rows, some are too close and fling each other away. They are stopped until none does that any more. */
+function calm(pool: Pool): Pool {
+  let own = pool;
+  for (let i = 2; own.waters < 300 && i < 2000; i++) {
+    own.step();
+    if (own.warmth() > 330) own = new Pool(now(own), i);
+  }
+  return own;
 }
 /** How often one oxygen is so far from another, against a gas. The first number is for 0 to 0.2 ångströms. */
 function apart(pool: Pool, sum: number[]): void {
@@ -59,11 +92,8 @@ function apart(pool: Pool, sum: number[]): void {
 }
 
 const written: Record<string, Start> = {};
-for (const [name, salt] of [
-  ['fresh', 0],
-  ['sea', 3],
-] as const) {
-  const pool = new Pool(begun(salt), 1);
+for (const [name, how] of Object.entries(POOLS)) {
+  const pool = calm(new Pool(begun(how), 1));
   const began = performance.now();
   const steps = Math.round(time / 0.004);
   const sum: number[] = [];
@@ -92,18 +122,6 @@ for (const [name, salt] of [
       .map((x) => x.toFixed(2))
       .join(' '),
   );
-  const round = (x: number): number => Math.round(x * 100);
-  const inside = (x: number, k: number): number => round(x - BOX[k]! * Math.floor(x / BOX[k]!));
-  const water: number[] = [];
-  for (let i = 0; i < pool.waters; i++)
-    water.push(
-      ...[0, 1, 2].map((k) => inside(pool.at[i * 3 + k]!, k)),
-      ...[0, 1, 2, 3].map((k) => round(pool.spin[i * 4 + k]!)),
-    );
-  const ions = (kind: 'Na' | 'Cl'): number[] =>
-    Array.from({ length: pool.bodies - pool.waters }, (_, n) => n)
-      .filter((n) => pool.ion(n) === kind)
-      .flatMap((n) => [0, 1, 2].map((k) => inside(pool.at[(pool.waters + n) * 3 + k]!, k)));
-  written[name] = { box: BOX, water, sodium: ions('Na'), chlorine: ions('Cl') };
+  written[name] = now(pool);
 }
-writeFileSync(out, `${JSON.stringify(written).replace('},"sea"', '},\n"sea"')}\n`);
+writeFileSync(out, `${JSON.stringify(written).replace(/\},("\w+")/g, '},\n$1')}\n`);

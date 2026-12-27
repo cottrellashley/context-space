@@ -67,115 +67,135 @@
  {"id": "passy",
   "tags": ["place"],
   "name": "Passy",
+  "when": "1250~/..",
   "matters": {"across":60000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-passy",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[2.279,48.857]}}
+   {"at":{"on":"earth","point":[2.279,48.857]},"source":"natural-earth"}
   ]},
  {"id": "edinburgh",
   "tags": ["place"],
   "name": "Edinburgh",
   "same": {"atlas": "city-415"},
+  "when": "1124~/..",
   "matters": {"across":3000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-edinburgh",
+  "note": "It is dated from its first charter. There was a fort on the rock long before.",
   "where": [
-   {"at":{"on":"earth","point":[-3.19,55.951]}}
+   {"at":{"on":"earth","point":[-3.19,55.951]},"source":"natural-earth"}
   ]},
  {"id": "albany",
   "tags": ["place"],
   "name": "Albany",
   "same": {"atlas": "city-28"},
+  "when": "1614/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-albany",
+  "note": "It is dated from the first Dutch fort. It became a city in 1686.",
   "where": [
-   {"at":{"on":"earth","point":[-73.755,42.65]}}
+   {"at":{"on":"earth","point":[-73.755,42.65]},"source":"natural-earth"}
   ]},
  {"id": "montreal",
   "tags": ["place"],
   "name": "Montreal",
   "same": {"atlas": "city-944"},
+  "when": "1642-05-17/..",
   "matters": {"across":3000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-montreal",
   "where": [
-   {"at":{"on":"earth","point":[-73.554,45.505]}}
+   {"at":{"on":"earth","point":[-73.554,45.505]},"source":"natural-earth"}
   ]},
  {"id": "cambridge",
   "tags": ["place"],
   "name": "Cambridge",
+  "when": "1630-12/..",
   "matters": {"across":100000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-cambridge",
   "where": [
-   {"at":{"on":"earth","point":[-71.12,42.375]}}
+   {"at":{"on":"earth","point":[-71.12,42.375]},"source":"natural-earth"}
   ]},
  {"id": "falmouth",
   "tags": ["place"],
   "name": "Falmouth",
+  "when": "1613~/..",
   "matters": {"across":800000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-falmouth",
   "where": [
-   {"at":{"on":"earth","point":[-5.07,50.155]}}
+   {"at":{"on":"earth","point":[-5.07,50.155]},"source":"natural-earth"}
   ]},
  {"id": "portsmouth",
   "tags": ["place"],
   "name": "Portsmouth",
   "same": {"atlas": "city-1132"},
+  "when": "1180~/..",
   "matters": {"across":800000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-portsmouth",
   "where": [
-   {"at":{"on":"earth","point":[-1.1,50.795]}}
+   {"at":{"on":"earth","point":[-1.1,50.795]},"source":"natural-earth"}
   ]},
  {"id": "southampton",
   "tags": ["place"],
   "name": "Southampton",
   "same": {"atlas": "city-1319"},
+  "when": "09XX/..",
   "matters": {"across":600000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-southampton",
+  "note": "It is dated from the walled town of the tenth century. Romans and Saxons had lived near by.",
   "where": [
-   {"at":{"on":"earth","point":[-1.404,50.9]}}
+   {"at":{"on":"earth","point":[-1.404,50.9]},"source":"natural-earth"}
   ]},
  {"id": "plymouth",
   "tags": ["place"],
   "name": "Plymouth",
   "same": {"atlas": "city-1117"},
+  "when": "1086/..",
   "matters": {"across":1000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-plymouth",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[-4.14,50.37]}}
+   {"at":{"on":"earth","point":[-4.14,50.37]},"source":"natural-earth"}
   ]},
  {"id": "le-havre",
   "tags": ["place"],
   "name": "Le Havre",
   "same": {"atlas": "city-779"},
+  "when": "1517/..",
   "matters": {"across":800000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-le-havre",
   "where": [
-   {"at":{"on":"earth","point":[0.107,49.494]}}
+   {"at":{"on":"earth","point":[0.107,49.494]},"source":"natural-earth"}
   ]},
  {"id": "auray",
   "tags": ["place"],
   "name": "Auray",
+  "when": "12XX/..",
   "matters": {"across":600000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-auray",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[-2.98,47.667]}}
+   {"at":{"on":"earth","point":[-2.98,47.667]},"source":"natural-earth"}
   ]},
  {"id": "nantes",
   "tags": ["place"],
   "name": "Nantes",
   "same": {"atlas": "city-983"},
+  "when": "-0099~/..",
   "matters": {"across":1200000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-nantes",
+  "note": "A tribe settled here about 100 BC. A town is certain only from the first century AD.",
   "where": [
-   {"at":{"on":"earth","point":[-1.553,47.218]}}
+   {"at":{"on":"earth","point":[-1.553,47.218]},"source":"natural-earth"}
   ]},
  {"id": "bordeaux",
   "tags": ["place"],
   "name": "Bordeaux",
   "same": {"atlas": "city-198"},
+  "when": "-0299~/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-bordeaux",
   "where": [
-   {"at":{"on":"earth","point":[-0.58,44.84]}}
+   {"at":{"on":"earth","point":[-0.58,44.84]},"source":"natural-earth"}
   ]},
  {"id": "marly",
   "tags": ["place"],
@@ -189,10 +209,12 @@
   "tags": ["place"],
   "name": "Dublin",
   "same": {"atlas": "city-395"},
+  "when": "0841/..",
   "matters": {"across":2000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-dublin",
+  "note": "It is dated from the first camp of the Vikings. Ireland itself counts from 988.",
   "where": [
-   {"at":{"on":"earth","point":[-6.26,53.345]}}
+   {"at":{"on":"earth","point":[-6.26,53.345]},"source":"natural-earth"}
   ]},
  {"id": "amsterdam",
   "tags": ["city"],
@@ -211,19 +233,23 @@
   "tags": ["place"],
   "name": "Leiden",
   "same": {"atlas": "city-786"},
+  "when": "10XX/..",
   "matters": {"across":200000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-leiden",
+  "note": "It is dated from the small fort on its mound. Nobody knows when the town began.",
   "where": [
-   {"at":{"on":"earth","point":[4.494,52.158]}}
+   {"at":{"on":"earth","point":[4.494,52.158]},"source":"natural-earth"}
   ]},
  {"id": "brussels",
   "tags": ["place"],
   "name": "Brussels",
   "same": {"atlas": "city-225"},
+  "when": "0979/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-brussels",
+  "note": "This is the official date. A legend puts the first village about 580.",
   "where": [
-   {"at":{"on":"earth","point":[4.35,50.847]}}
+   {"at":{"on":"earth","point":[4.35,50.847]},"source":"natural-earth"}
   ]},
  {"id": "pyrmont",
   "tags": ["place"],
@@ -237,176 +263,207 @@
   "tags": ["place"],
   "name": "Hanover",
   "same": {"atlas": "city-546"},
+  "when": "1241/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-hanover",
+  "note": "It is dated from its rights as a town. The village is older.",
   "where": [
-   {"at":{"on":"earth","point":[9.735,52.372]}}
+   {"at":{"on":"earth","point":[9.735,52.372]},"source":"natural-earth"}
   ]},
  {"id": "cologne",
   "tags": ["place"],
   "name": "Cologne",
   "same": {"atlas": "city-320"},
+  "when": "-0037/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-cologne",
   "where": [
-   {"at":{"on":"earth","point":[6.957,50.938]}}
+   {"at":{"on":"earth","point":[6.957,50.938]},"source":"natural-earth"}
   ]},
  {"id": "ferney",
   "tags": ["place"],
   "name": "Ferney",
+  "when": "13XX/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-ferney",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[6.108,46.256]}}
+   {"at":{"on":"earth","point":[6.108,46.256]},"source":"natural-earth"}
   ]},
  {"id": "geneva",
   "tags": ["place"],
   "name": "Geneva",
   "same": {"atlas": "city-477"},
+  "when": "-0120/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-geneva",
+  "note": "It is dated from when Rome took it. The town was there already.",
   "where": [
-   {"at":{"on":"earth","point":[6.143,46.204]}}
+   {"at":{"on":"earth","point":[6.143,46.204]},"source":"natural-earth"}
   ]},
  {"id": "potsdam",
   "tags": ["place"],
   "name": "Potsdam",
   "same": {"atlas": "city-1134"},
+  "when": "0993/..",
   "matters": {"across":1500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-potsdam",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[13.04,52.4]}}
+   {"at":{"on":"earth","point":[13.04,52.4]},"source":"natural-earth"}
   ]},
  {"id": "cirey",
   "tags": ["place"],
   "name": "Cirey",
+  "when": "10XX/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-cirey",
+  "note": "It is dated from the first castle. The house of today was begun in 1642.",
   "where": [
-   {"at":{"on":"earth","point":[4.946,48.403]}}
+   {"at":{"on":"earth","point":[4.946,48.403]},"source":"natural-earth"}
   ]},
  {"id": "braintree",
   "tags": ["place"],
   "name": "Braintree",
+  "when": "1625/..",
   "matters": {"across":120000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-braintree",
   "where": [
-   {"at":{"on":"earth","point":[-71,42.24]}}
+   {"at":{"on":"earth","point":[-71,42.24]},"source":"natural-earth"}
   ]},
  {"id": "mount-vernon",
   "tags": ["place"],
   "name": "Mount Vernon",
+  "when": "1734~/..",
   "matters": {"across":1000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-mount-vernon",
+  "note": "It is dated from the first house. The family had the land from 1674.",
   "where": [
-   {"at":{"on":"earth","point":[-77.086,38.708]}}
+   {"at":{"on":"earth","point":[-77.086,38.708]},"source":"natural-earth"}
   ]},
  {"id": "monticello",
   "tags": ["place"],
   "name": "Monticello",
+  "when": "1768/..",
   "matters": {"across":1000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-monticello",
   "where": [
-   {"at":{"on":"earth","point":[-78.452,38.008]}}
+   {"at":{"on":"earth","point":[-78.452,38.008]},"source":"natural-earth"}
   ]},
  {"id": "williamsburg",
   "tags": ["place"],
   "name": "Williamsburg",
+  "names": [{"name": "Middle Plantation", "when": "1632/1699"}],
+  "when": "1632/..",
   "matters": {"across":800000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-williamsburg",
   "where": [
-   {"at":{"on":"earth","point":[-76.7,37.271]}}
+   {"at":{"on":"earth","point":[-76.7,37.271]},"source":"natural-earth"}
   ]},
  {"id": "richmond",
   "tags": ["place"],
   "name": "Richmond",
+  "when": "1737/..",
   "matters": {"across":1000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-richmond",
   "where": [
-   {"at":{"on":"earth","point":[-77.436,37.54]}}
+   {"at":{"on":"earth","point":[-77.436,37.54]},"source":"natural-earth"}
   ]},
  {"id": "trenton",
   "tags": ["place"],
   "name": "Trenton",
   "same": {"atlas": "city-1445"},
+  "when": "1679/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-trenton",
   "where": [
-   {"at":{"on":"earth","point":[-74.763,40.22]}}
+   {"at":{"on":"earth","point":[-74.763,40.22]},"source":"natural-earth"}
   ]},
  {"id": "morristown",
   "tags": ["place"],
   "name": "Morristown",
+  "when": "1715/..",
   "matters": {"across":400000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-morristown",
   "where": [
-   {"at":{"on":"earth","point":[-74.481,40.797]}}
+   {"at":{"on":"earth","point":[-74.481,40.797]},"source":"natural-earth"}
   ]},
  {"id": "valley-forge",
   "tags": ["place"],
   "name": "Valley Forge",
+  "when": "1742/..",
   "matters": {"across":300000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-valley-forge",
   "where": [
-   {"at":{"on":"earth","point":[-75.45,40.1]}}
+   {"at":{"on":"earth","point":[-75.45,40.1]},"source":"natural-earth"}
   ]},
  {"id": "newburgh",
   "tags": ["place"],
   "name": "Newburgh",
   "same": {"atlas": "city-994"},
+  "when": "1709/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-newburgh",
   "where": [
-   {"at":{"on":"earth","point":[-74.01,41.503]}}
+   {"at":{"on":"earth","point":[-74.01,41.503]},"source":"natural-earth"}
   ]},
  {"id": "yorktown",
   "tags": ["place"],
   "name": "Yorktown",
+  "when": "1691/..",
   "matters": {"across":600000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-yorktown",
   "where": [
-   {"at":{"on":"earth","point":[-76.507,37.234]}}
+   {"at":{"on":"earth","point":[-76.507,37.234]},"source":"natural-earth"}
   ]},
  {"id": "annapolis",
   "tags": ["place"],
   "name": "Annapolis",
+  "names": [{"name": "Providence", "when": "1649/1694"}],
+  "when": "1649/..",
   "matters": {"across":700000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-annapolis",
   "where": [
-   {"at":{"on":"earth","point":[-76.492,38.978]}}
+   {"at":{"on":"earth","point":[-76.492,38.978]},"source":"natural-earth"}
   ]},
  {"id": "bethlehem",
   "tags": ["place"],
   "name": "Bethlehem",
+  "when": "1741-12-24/..",
   "matters": {"across":400000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-bethlehem",
   "where": [
-   {"at":{"on":"earth","point":[-75.381,40.618]}}
+   {"at":{"on":"earth","point":[-75.381,40.618]},"source":"natural-earth"}
   ]},
  {"id": "gnadenhutten",
   "tags": ["place"],
   "name": "Gnadenhütten",
+  "when": "1745/..",
   "matters": {"across":400000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-gnadenhutten",
+  "note": "The mission was destroyed on 24 November 1755.",
   "where": [
-   {"at":{"on":"earth","point":[-75.72,40.826]}}
+   {"at":{"on":"earth","point":[-75.72,40.826]},"source":"natural-earth"}
   ]},
  {"id": "lancaster",
   "tags": ["place"],
   "name": "Lancaster",
   "same": {"atlas": "city-772"},
+  "when": "1729/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-lancaster",
+  "note": "People had settled near by from the 1720s.",
   "where": [
-   {"at":{"on":"earth","point":[-76.306,40.038]}}
+   {"at":{"on":"earth","point":[-76.306,40.038]},"source":"natural-earth"}
   ]},
  {"id": "frederick",
   "tags": ["place"],
   "name": "Frederick",
+  "when": "1745/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-frederick",
   "where": [
-   {"at":{"on":"earth","point":[-77.411,39.414]}}
+   {"at":{"on":"earth","point":[-77.411,39.414]},"source":"natural-earth"}
   ]},
  {"id": "canajoharie",
   "tags": ["place"],
@@ -427,45 +484,53 @@
  {"id": "bridgetown",
   "tags": ["place"],
   "name": "Bridgetown",
+  "when": "1628/..",
   "matters": {"across":3000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-bridgetown",
   "where": [
-   {"at":{"on":"earth","point":[-59.615,13.1]}}
+   {"at":{"on":"earth","point":[-59.615,13.1]},"source":"natural-earth"}
   ]},
  {"id": "leeds",
   "tags": ["place"],
   "name": "Leeds",
   "same": {"atlas": "city-782"},
+  "when": "0731~/..",
   "matters": {"across":1000000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-leeds",
+  "note": "It is dated from Bede, who wrote of the district. That he wrote about 731 is general knowledge.",
   "where": [
-   {"at":{"on":"earth","point":[-1.549,53.8]}}
+   {"at":{"on":"earth","point":[-1.549,53.8]},"source":"natural-earth"}
   ]},
  {"id": "warrington",
   "tags": ["place"],
   "name": "Warrington",
   "same": {"atlas": "city-1523"},
+  "when": "1086/..",
   "matters": {"across":600000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-warrington",
+  "note": "It is dated from the Domesday Book. The Romans had a settlement near by.",
   "where": [
-   {"at":{"on":"earth","point":[-2.597,53.39]}}
+   {"at":{"on":"earth","point":[-2.597,53.39]},"source":"natural-earth"}
   ]},
  {"id": "calne",
   "tags": ["place"],
   "name": "Calne",
+  "when": "0978/..",
   "matters": {"across":500000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-calne",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[-2.005,51.437]}}
+   {"at":{"on":"earth","point":[-2.005,51.437]},"source":"natural-earth"}
   ]},
  {"id": "birmingham",
   "tags": ["place"],
   "name": "Birmingham",
   "same": {"atlas": "city-185"},
+  "when": "0600~/..",
   "matters": {"across":1200000,"over":20000},
-  "source": "natural-earth",
+  "source": "wp-place-birmingham",
   "where": [
-   {"at":{"on":"earth","point":[-1.9,52.48]}}
+   {"at":{"on":"earth","point":[-1.9,52.48]},"source":"natural-earth"}
   ]},
  {"id": "cape-town",
   "tags": ["city"],
@@ -564,42 +629,50 @@
   "tags": ["place"],
   "name": "Bath",
   "same": {"atlas": "city-139"},
+  "when": "0060~/..",
   "matters": {"across": 600000.0, "over": 20000},
-  "source": "natural-earth",
+  "source": "wp-place-bath",
   "where": [
-   {"at":{"on":"earth","point":[-2.36,51.38]}}
+   {"at":{"on":"earth","point":[-2.36,51.38]},"source":"natural-earth"}
   ]},
  {"id": "sunderland",
   "tags": ["place"],
   "name": "Sunderland",
   "same": {"atlas": "city-1346"},
+  "when": "0674~/..",
   "matters": {"across": 600000.0, "over": 20000},
-  "source": "natural-earth",
+  "source": "wp-place-sunderland",
   "where": [
-   {"at":{"on":"earth","point":[-1.38,54.91]}}
+   {"at":{"on":"earth","point":[-1.38,54.91]},"source":"natural-earth"}
   ]},
  {"id": "datchet",
   "tags": ["place"],
   "name": "Datchet",
+  "when": "0990~/..",
   "matters": {"across": 200000.0, "over": 20000},
-  "source": "natural-earth",
+  "source": "wp-place-datchet",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[-0.579,51.484]}}
+   {"at":{"on":"earth","point":[-0.579,51.484]},"source":"natural-earth"}
   ]},
  {"id": "old-windsor",
   "tags": ["place"],
   "name": "Old Windsor",
+  "when": "08XX/..",
   "matters": {"across": 200000.0, "over": 20000},
-  "source": "natural-earth",
+  "source": "wp-place-old-windsor",
+  "note": "It is dated from what has been dug up.",
   "where": [
-   {"at":{"on":"earth","point":[-0.58,51.46]}}
+   {"at":{"on":"earth","point":[-0.58,51.46]},"source":"natural-earth"}
   ]},
  {"id": "slough",
   "tags": ["place"],
   "name": "Slough",
+  "when": "1195/..",
   "matters": {"across": 200000.0, "over": 20000},
-  "source": "natural-earth",
+  "source": "wp-place-slough",
+  "note": "It is dated from when it is first written of, and may be older.",
   "where": [
-   {"at":{"on":"earth","point":[-0.595,51.51]}}
+   {"at":{"on":"earth","point":[-0.595,51.51]},"source":"natural-earth"}
   ]}
 ]

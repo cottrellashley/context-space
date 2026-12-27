@@ -158,6 +158,13 @@ export interface Stretch {
   /** Whether it is the green strip along a river in a desert. */
   readonly green?: boolean | undefined;
 }
+/** The shape of each kind, and how many things of some shapes there are on a square kilometre of a patch. */
+function countsOf({ kinds }: People) {
+  const shape = new Map(kinds.map((k) => [k.id, k.shape]));
+  const count = (holds: readonly Holds[], of: readonly string[]): number =>
+    holds.reduce((a, h) => a + (of.includes(shape.get(h.kind) ?? '') ? middle(h.many) : 0), 0);
+  return [shape, count] as const;
+}
 /** The same for a whole stretch of time at once. */
 export function laid(p: People, setting: Setting, on: Stretch): Setting {
   const { zone, realm, year } = on;
@@ -214,9 +221,7 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
       folk.cities += folk[way] * town;
       folk[way] *= 1 - town;
     }
-  const shape = new Map(p.kinds.map((k) => [k.id, k.shape]));
-  const count = (holds: readonly Holds[], of: readonly string[]): number =>
-    holds.reduce((a, h) => a + (of.includes(shape.get(h.kind) ?? '') ? middle(h.many) : 0), 0);
+  const [shape, count] = countsOf(p);
   for (const [way, l] of living) {
     if (!folk[way]) continue;
     const list = l.patches.map((q) => ({ ...q, holds: q.holds.filter(here) }));
@@ -327,11 +332,12 @@ export function peopledAround(t: Tables, p: People, s: Spot): Found[] {
 
 /**
  * Where the last 11,700 years are cut when the whole Earth is made at once. Each stretch has the crops and houses of its middle,
- * and the years in which there were any still count, so that no horse is in America before 1493.
+ * so they are cut where people came to live in another way in the most regions, such as in 640, when the first mosques were
+ * built. The years in which there were any still count, so that no horse is in America before 1493.
  */
 const STRETCHES = [
-  -9700, -8000, -6500, -5000, -3500, -2000, -1000, 0, 500, 1000, 1493, 1700, 1800, 1850, 1900, 1950, 1985,
-  2026,
+  -9700, -9000, -8000, -6100, -4200, -2600, -1500, -1000, -20, 640, 1100, 1550, 1700, 1820, 1870, 1920, 1950,
+  1985, 2026,
 ];
 /** Fewer than this many on a square kilometre make no difference. */
 const LEAST = 0.01;
@@ -353,11 +359,47 @@ const alike = (a: Setting, b: Setting): boolean => {
     );
   });
 };
-/** A kind of country in one region, once for each stretch of time. */
+/**
+ * Gives a setting the ground that a town stands on, if it has none. A city that is known can stand where there were too few towns
+ * to come upon one by chance, so nothing else is made of this. Its houses are those of the cities there that are nearest in time.
+ */
+export function withTown(p: People, setting: Setting, region: string, year: number): Setting {
+  if (setting.patches.some((q) => q.cover === 'town')) return setting;
+  const off = ({ from, to }: Living): number => Math.max(0, from - year, year - to);
+  const [living] = p.livings
+    .filter((l) => l.way === 'cities' && l.regions.includes(region))
+    .sort((a, b) => off(a) - off(b));
+  const town = living?.patches.find((q) => q.cover === 'town');
+  if (!town) return setting;
+  const here = (h: Holds): boolean =>
+    (!h.only || h.only.includes(region)) &&
+    !h.not?.includes(region) &&
+    (h.from ?? -Infinity) <= year &&
+    year < (h.to ?? Infinity);
+  const [shape, count] = countsOf(p);
+  const all = town.holds.filter(here);
+  const out = count(all, ['person']);
+  const crowd = out ? (count(all, ['house', 'tent']) * HOUSEHOLD * OUTSIDE) / out : 0;
+  const holds = all.map((h) =>
+    shape.get(h.kind) === 'person' ? { ...h, many: [h.many[0] * crowd, h.many[1] * crowd] as const } : h,
+  );
+  // water stays first, and what takes the rest last
+  const first = setting.patches.filter((q) => q.cover === 'river' || q.cover === 'sea').length;
+  const patches = [
+    ...setting.patches.slice(0, first),
+    { ...town, share: 0, holds: once(holds) },
+    ...setting.patches.slice(first),
+  ].map((q, i) => ({ ...q, rank: i + 1 }));
+  return { ...setting, patches, sources: [...new Set([...setting.sources, ...living!.sources])] };
+}
+/**
+ * A kind of country in one region, once for each stretch of time. Where a known town stood from one year to another, each stretch
+ * that can be seen in that time has the ground for it.
+ */
 export function laidThrough(
   p: People,
   setting: Setting,
-  on: Pick<Stretch, 'zone' | 'realm' | 'region' | 'part' | 'green'>,
+  on: Omit<Stretch, 'span' | 'year'> & { readonly stood?: readonly [from: number, to: number] | undefined },
 ): Setting[] {
   const out: Setting[] = [];
   STRETCHES.slice(1).forEach((end, i) => {
@@ -368,5 +410,12 @@ export function laidThrough(
     if (last && alike(last, next)) out[out.length - 1] = { ...last, to, comes: to - last.from };
     else out.push(next);
   });
-  return out;
+  const { stood } = on;
+  if (!stood) return out;
+  return out.map((s, i) => {
+    // the land turns a spot at a time, so some of it is as it was until the next stretch has wholly come
+    const next = out[i + 1];
+    const [first, last] = [s.from - (s.comes ?? 0) / 2, next ? next.from + (next.comes ?? 0) / 2 : s.to];
+    return stood[0] < last && stood[1] > first ? withTown(p, s, on.region, (s.from + s.to) / 2) : s;
+  });
 }

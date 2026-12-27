@@ -2,6 +2,7 @@ import { atlasOf, type Mark } from '@hkp/finder';
 import { DAY, type Entry, strength } from '@hkp/records';
 import { describe, expect, it } from 'vitest';
 import { read, write } from './address.ts';
+import { nameAt } from './asset.ts';
 import { atlasShelf, recordShelf } from './shelves.ts';
 import type { State } from './state.ts';
 import { make, names, records, start } from './testing/universe.ts';
@@ -78,6 +79,8 @@ describe('the rule', () => {
       { year: 1759.2, across: 1e12, at: [0, 0] },
       { year: 1759.2, across: 1e12, at: [0, 0], object: 'solar-system', lens: 'sky' },
       { year: 1990, across: 1e20, at: [0, 0], object: 'galaxy' },
+      { year: 1760, across: 6e6, at: [-75, 40], lens: 'ideas' },
+      { year: 1969.5, across: 5e6, at: [20, 0], object: 'moon', stretch: 10 },
       { year: 2015, across: 5e6, at: [140, 0], object: 'mars', stretch: 10 },
       { year: -3.4e9, across: 5e6, at: [230, 10], object: 'mars', stretch: 1e8 },
     ] as (Partial<State> & { stretch?: number })[]) {
@@ -87,11 +90,9 @@ describe('the rule', () => {
       const { stretch, reach } = u;
       const seen = new Map(u.seen.map((s) => [s.id, s.strength]));
       for (const e of records.all) {
-        const { from, to } = records.span(e);
-        // while nobody knows where somebody was, there is no place to show them in. What is over is where it was last
+        const { to } = records.span(e);
         const { year } = u.state;
-        const known = !e.where || year < from || year > to || records.where(e, year);
-        const should = known ? strength(records, e, { ...u.state, stretch, reach }) : 0;
+        const should = strength(records, e, { ...u.state, stretch, reach });
         const off = Math.abs((seen.get(e.id) ?? 0) - (should < 0.004 ? 0 : should));
         // the last place that is known can be some months older than the end
         expect(off, `${e.id} in ${JSON.stringify(goal)}`).toBeLessThan(year > to ? 0.03 : 0.005);
@@ -265,6 +266,33 @@ describe('the rule', () => {
     expect(u.state).toMatchObject({ picked: 'old-town', year: 1400 });
     expect(u.follow('#city-1?year=1990')).toBe(true);
     expect(u.state).toMatchObject({ picked: 'new-town', year: 1990 });
+  });
+
+  it('calls a city from an atlas by the name that it had at the date', () => {
+    const mark = (name: string, from: number, to: number): Mark => ({
+      ...{ of: 'city-2', name, sort: { type: 'place', kind: 'city', in: 'people' } },
+      ...{ from, to, at: [44.5, 48.7], across: 3e7, over: 5000, quiet: true },
+    });
+    const marks = [
+      mark('Volgograd', 1961, 2100),
+      mark('Tsaritsyn', 1800, 1925),
+      mark('Stalingrad', 1925, 1961),
+    ];
+    const source = { title: 'Counts', url: 'https://c.example', licence: 'open' };
+    const u = make([]);
+    u.add(atlasShelf('earth', atlasOf(marks, { name: 'Cities', source }), u.finder('earth')));
+    u.moved({}, { corner: 0.8, off: 2, room: 200, stretch: 100 });
+    const nameIn = (year: number) => {
+      u.go({ year, across: 2e6, at: [44, 48] });
+      return nameAt(u.seen.find((s) => s.id === 'city-2')!.asset, year);
+    };
+    expect([1850, 1942, 2000, 1900].map(nameIn)).toEqual([
+      'Tsaritsyn',
+      'Stalingrad',
+      'Volgograd',
+      'Tsaritsyn',
+    ]);
+    expect(u.asset('city-2')!.name).toBe('Volgograd');
   });
 
   it('lets only what has something behind it be picked', () => {

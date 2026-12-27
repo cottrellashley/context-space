@@ -199,6 +199,10 @@ export class OlderShore {
     }
     return near + (then - near) * part;
   }
+  /** Whether a spot is in the sea. No river is known from so long ago, so nobody has to ask. */
+  wet(_: Vec): boolean {
+    return false;
+  }
   /** How far inland a spot is, in metres, and less than nothing in the sea. */
   inland(p: Vec): number {
     let out = this.#mapped(p);

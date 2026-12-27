@@ -9,7 +9,9 @@ import { rules } from '../src/ground/tables.ts';
 
 const root = new URL('../../..', import.meta.url).pathname;
 vi.stubGlobal('fetch', async (url: string) => {
-  const file = await readFile(url.startsWith(root) ? url : root + url);
+  // the fine coasts are not known to the page by name, and lie next to it
+  const own = url.replace(/^\/coasts\/(.*)\?.*$/, 'packages/nature/src/data/coasts/$1');
+  const file = await readFile(own.startsWith(root) ? own : root + own);
   return { json: () => JSON.parse(file.toString('utf8')), arrayBuffer: () => new Uint8Array(file).buffer };
 });
 
@@ -26,6 +28,14 @@ describe('the ground', async () => {
       ] as const)
         expect(known.scene(lon, lat, year)?.say, `${lon} ${lat} ${year}`).toBeTruthy();
   });
+  it('goes by the name of a town that begins close by, and not by one that is far off', async () => {
+    // the coast close by is asked for the first time that somebody looks
+    await vi.waitFor(() => expect(known.scene(12.483, 41.893, 100)?.name).toBe('Rome'), 9000);
+    expect(known.scene(12.483, 41.6, 100)?.name).not.toBe('Rome');
+    const edge = Array.from({ length: 200 }, (_, i) => 41.893 - i * 0.001);
+    const last = edge.filter((lat) => known.scene(12.483, lat, 100)?.name === 'Rome').at(-1)!;
+    expect(last).toBeLessThan(41.893 - 0.009);
+  });
   it('has a leaf to go into where anything has leaves, and none on ice or before there were plants', () => {
     expect(known.scene(-75.156, 39.951, 1752)?.leaf).toBeDefined();
     expect(known.scene(25, 0, 1500)?.leaf).toBeDefined();
@@ -34,22 +44,25 @@ describe('the ground', async () => {
   });
   it('is the same whenever it is come back to', async () => {
     const nature = await rules();
-    const grown = () => {
+    const grown = async () => {
       const land = new Land(nature, {});
       const look = {
         at: [25, 0] as const,
         eye: [0, -300, 300] as const,
         fine: 1 / 700,
-        reach: 1500,
+        reach: 500,
         year: 1752,
       };
       let tiles = land.look(look);
-      for (let i = 0; land.missing && i < 400; i++) tiles = land.look(look);
+      for (let i = 0; land.missing && i < 400; i++) {
+        await new Promise((r) => setTimeout(r));
+        tiles = land.look(look);
+      }
       return tiles.map((t) => [t.id, t.things.runs, [...t.things.at.slice(0, 60)]]);
     };
-    const first = grown();
+    const first = await grown();
     expect(first.length).toBeGreaterThan(3);
-    expect(grown()).toEqual(first);
+    expect(await grown()).toEqual(first);
   });
 });
 

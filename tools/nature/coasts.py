@@ -115,8 +115,9 @@ def main() -> None:
     for of, ring in rings:
         p = cut(ring)
         a, b = p[:-1], p[1:]
-        # where a map ends there is no shore
+        # where a map ends there is no shore, and Antarctica is cut along Greenwich as well
         edge = (np.abs(a[:, 0]) == round(180 / STEP)) & (a[:, 0] == b[:, 0]) | (a[:, 1] <= round(-89.9 / STEP)) & (b[:, 1] <= round(-89.9 / STEP))
+        edge |= (a[:, 0] == 0) & (b[:, 0] == 0) & (a[:, 1] < round(-69 / STEP)) & (b[:, 1] < round(-69 / STEP))
         x = np.floor((a[:, 0] + b[:, 0]) / 2 / UNIT).astype(int) + WIDE // 2
         y = HIGH // 2 - 1 - np.floor((a[:, 1] + b[:, 1]) / 2 / UNIT).astype(int)
         own = np.where(edge, -1, np.clip(y, 0, HIGH - 1) * WIDE + x % WIDE)

@@ -54,6 +54,18 @@ export function zoneAt(z: Zones, lon: number, lat: number): { zone: Zone; realm:
   return undefined;
 }
 
+/** The same for a spot that is on land although the map has the sea there: what grows nearest to it, up to so many cells away. */
+function zoneNear(z: Zones, lon: number, lat: number, most = 8): ReturnType<typeof zoneAt> {
+  for (let r = 0; r <= most; r++)
+    for (let k = 0; k < Math.max(1, r * 8); k++) {
+      const a = (k / Math.max(1, r * 8)) * 2 * Math.PI;
+      const flat = Math.max(0.1, Math.cos((lat * Math.PI) / 180));
+      const found = zoneAt(z, lon + (r * z.cell * Math.cos(a)) / flat, lat + r * z.cell * Math.sin(a));
+      if (found) return found;
+    }
+  return undefined;
+}
+
 /** Which ocean a spot at sea is in, roughly. Central America is taken as a straight line. */
 export function oceanAt(lon: number, lat: number): Ocean {
   const west = lat > 9 ? (lat < 18 ? -98 + ((18 - lat) * 20) / 9 : -98) : -70;
@@ -80,7 +92,10 @@ function room(w: Where, s: Spot, land: boolean, zone: Zone | undefined): number 
 
 /** What there was at a spot at a date: the smallest setting that fits. */
 export function settingAt(t: Tables, s: Spot): Found | undefined {
-  const here = zoneAt(t.zones, s.lon, s.lat);
+  const mapped = zoneAt(t.zones, s.lon, s.lat);
+  // in our time somebody can know better than the map whether there is land, and long ago today's map says nothing about it
+  const better = s.laid === undefined && s.land !== undefined;
+  const here = !better ? mapped : s.land ? (mapped ?? zoneNear(t.zones, s.lon, s.lat)) : undefined;
   const land = s.land ?? here !== undefined;
   let best = s.as ? t.settings.find((one) => one.id === s.as) : undefined;
   let least = best ? 0 : Number.POSITIVE_INFINITY;
@@ -206,6 +221,7 @@ const draw = (k: Kind) => ({
   grows: k.grows,
   ...(k.moves ? { moves: k.moves } : {}),
   ...(BUILT.has(k.shape) ? { built: true } : {}),
+  ...(k.form?.plan === 'long' ? { deep: k.form.like === 'pylon-temple' ? 1.3 : 0.5 } : {}),
   // the widest view in which one of them may stand for the rest
   ...(TREES.has(k.shape) ? { across: 4e6 } : k.shape === 'house' ? { across: 6e4 } : {}),
   ...(k.made[0] ? { made: k.made[0] } : {}),

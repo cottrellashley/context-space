@@ -30,7 +30,19 @@ In `packages/assets/src/history/data/`:
 | `borders.json` | Every state, its region and its years, and which file has which years | `tools/history/borders.ts` | Cliopatria (2025), CC BY 4.0 |
 | `borders-01.json` to `-15` | The outlines, one file for each stretch of time | the same | the same |
 | `reach.json` | How much land each state had, in square kilometres | the same | the same |
+| `islands.json` | Small islands that the borders leave out, by the country that has them today, and a spot on its main land | `tools/history/islands.ts` | Whose they are: Natural Earth, public domain. Their outlines: GSHHG, LGPL, see `LICENSE.md` beside it |
 | `ways.json` | How common foraging, herding and farming were in 146 regions at eleven dates, and where there were cities | `tools/history/ways.ts` | ArchaeoGLOBE (Stephens and others, 2019), CC0 |
+
+In `public/atlas/`, cut into sheets that are read as the view needs them. `node tools/atlas/build.ts` makes both, and
+fetches what it needs:
+
+| Folder | What | Made by | From |
+| --- | --- | --- | --- |
+| `cities/` | 1,652 cities, with how many people lived in them at each date | `tools/atlas/cities.ts` | Hotham (2026), CC BY 4.0. What they were called, and where the source has a city in the wrong place or twice: `tools/atlas/names.ts`, from Wikipedia and general knowledge |
+| `battles/` | 13,593 battles with a date and a place | `tools/atlas/battles.ts` | Hotham (2026), from Wikidata, CC BY 4.0 |
+
+The same run writes `packages/nature/src/data/towns.json`, from which the ground has its towns. `tools/atlas/cities.test.ts` makes sure that a
+city has as many people there as on the globe, in the same place.
 
 Each script says at its top what to download and how to run it. `node tools/earth/globes.ts out.png` and
 `node tools/history/maps.ts out.png` and `node tools/history/lives.ts out.png` draw plain pictures of the data, to look for what is wrong with it.
@@ -58,6 +70,9 @@ Each script says at its top what to download and how to run it. `node tools/eart
   given here with credit. Ask its authors before publishing more of it.
 - **Borders are one reading of history.** Historians dispute many of them, and the page has to say so. The source has gaps of its
   own, such as Mexico from 1913 to 1919. It ends in 2024, and its last borders are carried to today.
+- **The borders leave out most small islands, and the tip of Siberia east of 180 degrees.** `islands.json` gives them back. Since 1950 an
+  island belongs to whoever has the main land of its country. Before that nobody here knows whose it was, and it stays unpainted. Small
+  countries that the borders do not have, such as Samoa and the Maldives, stay unpainted too.
 - **Most of the world has no border for most of history.** The source holds states. `ways.json` says how people lived everywhere, and is
   the ground to draw the borders on.
 - **`ways.json` is a judgement and not a survey.** 255 archaeologists said how much of a region was used in each way: none, under 1 in 100,

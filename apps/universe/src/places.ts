@@ -205,7 +205,7 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     name: 'The Earth',
     within: 'sun',
     radius: EARTH,
-    near: 1e-35,
+    near: 2.2e-35,
     arrive: 1.3e7,
     from: [0.35, 0.36],
     frame: equator,

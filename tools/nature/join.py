@@ -8,13 +8,20 @@ kilometres where the water was too narrow to be measured. A short gap is closed.
 made up that winds like a river. Where two rivers meet, the one with the same name before and after goes on, and the other runs into it. Every
 river gets a number, which each of its parts has. It is even for the one and odd for the other where two of them meet, so that whoever draws
 them can keep them apart.
+
+Lakes were measured on the water as it is now. Most of them lie behind a dam, and their lines go into every bay. Before the dam there was only
+the river, so what is not on its way through the lake becomes a kind of its own, "arm". A long arm is the valley of another river, and stays.
 """
 
+import heapq
 import json
 import math
 import random
+import sys
 from collections import Counter, defaultdict
 from pathlib import Path
+
+import numpy as np
 
 FILE = Path(__file__).resolve().parents[2] / "packages/nature/src/data/rivers.json"
 KM = 0.111195  # one step of 0.001 degrees from south to north
@@ -24,7 +31,8 @@ BROAD, ON = 400, 0.004  # metres, and km for each metre of its width: so far a w
 MISSING = 45  # km: so long a gap in one river is filled
 TURN = 80  # degrees: how far it may turn there
 BIN = 60  # steps
-RIVER = 0
+LONG = 40  # km: an arm as long as that had a river in it before the dam too
+RIVER, LAKE, ARM = 0, 1, 3
 
 
 def flat(y: float) -> float:
@@ -38,13 +46,13 @@ def far(a, b) -> float:
 def read(squares: dict) -> list[dict]:
     parts = []
     for name, rows in squares.items():
-        for kind, wide, whom, steps, *_ in rows:
+        for kind, wide, whom, steps, whole, piece in rows:
             x = y = 0
             line = []
             for i in range(0, len(steps), 2):
                 x, y = x + steps[i], y + steps[i + 1]
                 line.append((x, y))
-            parts.append({"square": name, "kind": kind, "wide": wide, "name": whom, "line": line})
+            parts.append({"square": name, "kind": kind, "wide": wide, "name": whom, "line": line, "whole": whole, "piece": piece})
     return parts
 
 
@@ -117,23 +125,23 @@ def close(parts: list[dict]) -> int:
             if ends[p] > 1:
                 continue
             # another end is a better place to meet than somewhere along a line, and a line runs down the middle of its water
-            reach = part["wide"] * WATER
+            reach = part["whole"] * WATER
             some = [
-                (far(p, q) - reach - parts[k]["wide"] * WATER + (0 if last else 0.25), q)
+                (far(p, q) - reach - parts[k]["whole"] * WATER + (0 if last else 0.25), q)
                 for q, k, last in near.at(p, CLOSE + reach + 4)
                 if k != n and q != p
             ]
             best = min(some, default=(CLOSE, None))
-            if best[0] >= CLOSE and part["wide"] > BROAD:
+            if best[0] >= CLOSE and part["whole"] > BROAD:
                 # so wide a river does not end on dry land, but runs on into the one before it
                 out = heads(part["line"], end)
                 ahead = [
                     (far(p, q), q)
-                    for q, k, _ in near.at(p, part["wide"] * ON)
+                    for q, k, _ in near.at(p, part["whole"] * ON)
                     if k != n and q != p and between(out, math.atan2(q[1] - p[1], (q[0] - p[0]) * flat(p[1]))) < math.radians(TURN)
                 ]
                 long, q = min(ahead, default=(math.inf, None))
-                if long < part["wide"] * ON:
+                if long < part["whole"] * ON:
                     best = (0, q)
             if best[0] < CLOSE and best[1] not in (part["line"][0], part["line"][-1]):
                 part["line"].insert(0 if end == 0 else len(part["line"]), best[1])
@@ -178,9 +186,127 @@ def fill(parts: list[dict]) -> int:
         used |= {(n, e), (m, f)}
         a, b = parts[n], parts[m]
         line = course(a["line"][e], b["line"][f], chance)
-        parts.append({**a, "kind": RIVER, "wide": min(a["wide"], b["wide"]), "line": line})
+        parts.append({**a, "piece": -len(parts), "kind": RIVER, "wide": min(a["wide"], b["wide"]), "line": line})
         many += 1
     return many
+
+
+def together(parts: list[dict]) -> tuple[Same, dict]:
+    """Which parts hang together, and which of them are at each point."""
+    same, at = Same(len(parts)), defaultdict(list)
+    for n, part in enumerate(parts):
+        for p in part["line"]:
+            if not at[p] or at[p][-1] != n:
+                at[p].append(n)
+    for some in at.values():
+        for n in some[1:]:
+            same.join(some[0], n)
+    return same, at
+
+
+def bridge(parts: list[dict]) -> int:
+    """Makes up what is missing of a river in its lakes. Nobody measured those from one end to the other, so the gap may be beside an arm."""
+    chance = random.Random(2)
+    same, at = together(parts)
+    flows = {same(n) for n, part in enumerate(parts) if part["kind"] != LAKE}
+    lakes, loose, every = (defaultdict(lambda: defaultdict(list)) for _ in range(3))
+    for n, part in enumerate(parts):
+        if not part["name"]:
+            continue
+        line, own = part["line"], same(n)
+        lake = part["kind"] == LAKE
+        lakes[part["name"]][own] += [(*p, n) for p in line if lake]
+        # a pool beside a river is not a part of it, and only goes on from where one ends
+        loose[part["name"]][own] += [(*p, n) for p in line if lake or (p in (line[0], line[-1]) and len(at[p]) == 1)]
+        every[part["name"]][own] += [(*p, n) for p in line]
+    gaps = []
+    for name, some in lakes.items():
+        for a, spots in some.items():
+            for b in every[name]:
+                others = (every if a in flows and b in flows else loose)[name][b]
+                if a == b or not spots or not others:
+                    continue
+                p, q = np.array(spots, float), np.array(others, float)
+                wide = (p[:, None, 0] - q[None, :, 0]) * flat(p[:, 1].mean())
+                long = np.hypot(wide, p[:, None, 1] - q[None, :, 1]) * KM
+                u, v = np.unravel_index(long.argmin(), long.shape)
+                if long[u, v] < MISSING:
+                    gaps.append((float(long[u, v]), spots[u], others[v]))
+    many = 0
+    for _, (x, y, n), (u, v, m) in sorted(gaps):
+        if same.join(n, m):
+            a, b = parts[n], parts[m]
+            line = course((x, y), (u, v), chance)
+            parts.append({**a, "piece": -len(parts), "kind": LAKE, "wide": min(a["wide"], b["wide"]), "line": line, "made": True})
+            many += 1
+    return many
+
+
+def arms(parts: list[dict]) -> list[dict]:
+    """Cuts the arms of the lakes off from the rivers that run through them."""
+    _, meet = together(parts)
+    cut = []
+    for n, part in enumerate(parts):
+        line, first = part["line"], 0
+        for k in range(1, len(line)):
+            if k == len(line) - 1 or (part["kind"] == LAKE and len(meet[line[k]]) > 1):
+                own = line[first : k + 1]
+                cut.append({**part, "line": own, "of": n, "km": sum(map(far, own, own[1:]))})
+                first = k
+    at, ports, stem = defaultdict(list), set(), set()
+    for n, piece in enumerate(cut):
+        a, b = piece["line"][0], piece["line"][-1]
+        if piece["kind"] == LAKE:
+            at[a].append((n, b))
+            at[b].append((n, a))
+        else:
+            ports.update(piece["line"])
+
+    def ways(start) -> tuple[dict, dict]:
+        """How far it is from there to everywhere in the same lake, and by which piece one comes there."""
+        long, by, queue = {start: 0.0}, {}, [(0.0, start)]
+        while queue:
+            d, p = heapq.heappop(queue)
+            for n, q in at[p] if d == long[p] else ():
+                if d + cut[n]["km"] < long.get(q, math.inf):
+                    long[q], by[q] = d + cut[n]["km"], (n, p)
+                    heapq.heappush(queue, (long[q], q))
+        return long, by
+
+    done = set()
+    for start in list(at):
+        if start in done:
+            continue
+        long, _ = ways(start)
+        done.update(long)
+        doors = [p for p in long if p in ports]
+        # where no river goes on, it runs as far as it can
+        root = doors[0] if doors else max(long, key=long.get)
+        long, by = ways(root)
+        on, goals = {root}, doors[1:] or [max(long, key=long.get)]
+        while goals:
+            for p in goals:
+                while p not in on:
+                    on.add(p)
+                    n, p = by[p]
+                    stem.add(n)
+            off = {}
+            for p in sorted(long, key=long.get):
+                off[p] = 0.0 if p in on else off[by[p][1]] + cut[by[p][0]]["km"]
+            tip = max(off, key=off.get)
+            goals = [tip] if off[tip] > LONG else []
+    out = []
+    for n, piece in enumerate(cut):
+        if piece["kind"] == LAKE and n not in stem:
+            if piece.get("made"):
+                continue
+            piece["kind"] = ARM
+        last = out[-1] if out else None
+        if last and (last["of"], last["kind"]) == (piece["of"], piece["kind"]) and last["line"][-1] == piece["line"][0]:
+            last["line"] = last["line"] + piece["line"][1:]
+        else:
+            out.append(piece)
+    return out
 
 
 def rivers(parts: list[dict]) -> tuple[int, int]:
@@ -194,16 +320,24 @@ def rivers(parts: list[dict]) -> tuple[int, int]:
             along[p].append(n)
     whole, touch = Same(len(parts)), []
     for p, some in ends.items():
-        left = sorted(some, key=lambda s: -parts[s[0]]["wide"])
-        if not along[p] and len(left) > 1:
-            pairs = [
-                (parts[a[0]]["name"] != parts[b[0]]["name"] or not parts[a[0]]["name"], i, k)
-                for i, a in enumerate(left)
-                for k, b in enumerate(left)
-                if i < k and a[0] != b[0]
-            ]
-            if pairs:
-                _, i, k = min(pairs)
+        # no river goes on into an arm
+        left = sorted(some, key=lambda s: (parts[s[0]]["kind"] == ARM, -parts[s[0]]["whole"]))
+        pairs = [
+            (
+                parts[b[0]]["kind"] == ARM,
+                # two pieces of what was measured as one are the same river
+                parts[a[0]]["piece"] != parts[b[0]]["piece"],
+                parts[a[0]]["name"] != parts[b[0]]["name"] or not parts[a[0]]["name"],
+                i,
+                k,
+            )
+            for i, a in enumerate(left)
+            for k, b in enumerate(left)
+            if i < k and a[0] != b[0]
+        ]
+        if pairs:
+            arm, other, *_, i, k = min(pairs)
+            if not ((arm or other) and along[p]):
                 whole.join(left[i][0], left[k][0])
         first = [n for n, _ in left] + along[p]
         touch += [(first[0], n) for n in first[1:]] + [(a, b) for a in first[1:] for b in first[1:] if a < b]
@@ -240,8 +374,14 @@ def rivers(parts: list[dict]) -> tuple[int, int]:
 
 def main() -> None:
     file = json.loads(FILE.read_text())
+    if "arm" in file["kinds"]:
+        sys.exit("These are joined already. Run rivers.py first.")
     parts = read(file["squares"])
-    print(close(parts), "ends closed,", fill(parts), "gaps filled,", "%d rivers, %d that can not be told from one that they meet" % rivers(parts))
+    print(close(parts), "ends closed,", fill(parts), "gaps filled,", end=" ")
+    print(bridge(parts), "gaps in lakes,", end=" ")
+    parts = arms(parts)
+    print(sum(part["kind"] == ARM for part in parts), "arms,", "%d rivers, %d that can not be told from one that they meet" % rivers(parts))
+    file["kinds"] = ["river", "lake", "tidal", "arm"]
     squares = defaultdict(list)
     for part in parts:
         line = part["line"]

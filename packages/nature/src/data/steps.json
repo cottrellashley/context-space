@@ -1390,6 +1390,244 @@
   "note": "A million cells and ten million viruses in a millilitre, times the volume of the drop. Viruses are not drawn as a step."
  },
  {
+  "id": "salt-lake-water",
+  "name": "Drop of salt lake water",
+  "level": "thing",
+  "across": [
+   0.002,
+   0.005
+  ],
+  "parts": [
+   {
+    "of": "salt-lake-clear",
+    "many": [
+     1000,
+     1000000000
+    ],
+    "lie": "packed",
+    "way": true
+   },
+   {
+    "of": "bacterium",
+    "many": [
+     500,
+     300000
+    ],
+    "lie": "scattered"
+   }
+  ],
+  "colours": [
+   "#dfe8e6",
+   "#b0c9ca"
+  ],
+  "look": "As fresh water to the eye. Dries to a thin white crust.",
+  "say": "Rivers bring a little salt, and only the water leaves again, into the air. So the salt stays and adds up.",
+  "sure": "modelled",
+  "sources": [
+   "central-asia-salt-2021",
+   "known"
+  ],
+  "note": "For lakes with 3 to about 50 grams of salt in a litre, such as the Caspian Sea with up to 13 and Issyk-Kul with 6. Bacteria are counted as for the water of any lake."
+ },
+ {
+  "id": "salt-lake-clear",
+  "name": "Clear salt lake water",
+  "level": "inside",
+  "across": [
+   0.000001,
+   0.0001
+  ],
+  "parts": [
+   {
+    "of": "salt-lake-network",
+    "many": [
+     100000,
+     100000000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Empty and clear, as fresh water is. A living cell may drift by.",
+  "say": "The salt cannot be seen at any size until the single atoms come into view.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "A window on the water, not a thing."
+ },
+ {
+  "id": "salt-lake-network",
+  "name": "Lake water with salt in it",
+  "level": "molecule",
+  "across": [
+   3e-9,
+   2e-8
+  ],
+  "parts": [
+   {
+    "of": "water-molecule",
+    "many": [
+     900,
+     260000
+    ],
+    "lie": "packed",
+    "way": true
+   },
+   {
+    "of": "sodium-atom",
+    "many": [
+     1,
+     3300
+    ],
+    "lie": "scattered"
+   },
+   {
+    "of": "chlorine-atom",
+    "many": [
+     1,
+     3500
+    ],
+    "lie": "scattered"
+   },
+   {
+    "of": "magnesium-atom",
+    "many": [
+     1,
+     700
+    ],
+    "lie": "scattered"
+   }
+  ],
+  "look": "As in fresh water, with a charged atom here and there that wears a coat of water molecules.",
+  "say": "In the Caspian Sea there is about one sodium for every four hundred water molecules, a quarter to a third of what the ocean has.",
+  "sure": "modelled",
+  "sources": [
+   "central-asia-salt-2021",
+   "known"
+  ],
+  "note": "Counts are worked out for 3 to 50 grams in a litre. The share of each salt differs from lake to lake. The Caspian has more sulphate and magnesium for its chlorine than the ocean, and sulphate is not drawn as a step."
+ },
+ {
+  "id": "brine",
+  "name": "Drop of brine",
+  "level": "thing",
+  "across": [
+   0.002,
+   0.005
+  ],
+  "parts": [
+   {
+    "of": "brine-clear",
+    "many": [
+     1000,
+     1000000000
+    ],
+    "lie": "packed",
+    "way": true
+   },
+   {
+    "of": "bacterium",
+    "many": [
+     2000,
+     2300000
+    ],
+    "lie": "scattered"
+   }
+  ],
+  "colours": [
+   "#e6e4e0",
+   "#d9b9b4"
+  ],
+  "look": "A clear, heavy drop, sometimes pink. Dries to a thick crust of white cubes.",
+  "say": "Hardly any fish can live in it. Some cells need it this salty, and when they are many they turn the whole lake red.",
+  "sure": "modelled",
+  "sources": [
+   "dead-sea-bloom",
+   "known"
+  ],
+  "note": "For lakes with more than about 50 grams in a litre, such as Urmia, Tuz, the Great Salt Lake and the Dead Sea. In the Dead Sea there are below 500,000 cells in a millilitre, and 35 million were counted in the bloom of 1992. Most are archaea and not bacteria, but about as large. Between them and the ocean there is every step of saltness."
+ },
+ {
+  "id": "brine-clear",
+  "name": "Clear brine",
+  "level": "inside",
+  "across": [
+   0.000001,
+   0.0001
+  ],
+  "parts": [
+   {
+    "of": "brine-network",
+    "many": [
+     100000,
+     100000000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Empty and clear, as fresh water is. A living cell may drift by.",
+  "say": "It is so full of salt that crystals begin to grow when a little more water leaves.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "A window on the water, not a thing. Lakes with less salt than about 300 grams in a litre are not yet full."
+ },
+ {
+  "id": "brine-network",
+  "name": "Water crowded with salt",
+  "level": "molecule",
+  "across": [
+   3e-9,
+   2e-8
+  ],
+  "parts": [
+   {
+    "of": "water-molecule",
+    "many": [
+     800,
+     230000
+    ],
+    "lie": "packed",
+    "way": true
+   },
+   {
+    "of": "sodium-atom",
+    "many": [
+     70,
+     20000
+    ],
+    "lie": "scattered"
+   },
+   {
+    "of": "chlorine-atom",
+    "many": [
+     75,
+     22000
+    ],
+    "lie": "scattered"
+   },
+   {
+    "of": "magnesium-atom",
+    "many": [
+     6,
+     1900
+    ],
+    "lie": "scattered"
+   }
+  ],
+  "look": "Charged atoms everywhere. Hardly any water molecule is without one beside it.",
+  "say": "In Lake Urmia there is one sodium and one chlorine for about every eleven water molecules.",
+  "sure": "modelled",
+  "sources": [
+   "urmia-brine",
+   "known"
+  ],
+  "note": "Counts from the water of Urmia: 4.9 moles of sodium, 5.4 of chlorine and 0.46 of magnesium in a kilogram of water, which is 55.5 moles. The Dead Sea has more magnesium than sodium."
+ },
+ {
   "id": "leaf-tissue",
   "name": "Slice through a leaf",
   "level": "tissue",

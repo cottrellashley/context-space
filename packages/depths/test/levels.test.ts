@@ -2,7 +2,7 @@ import { seeded } from '@hkp/engine';
 import type { Engraver, Mat } from '@hkp/solid';
 import { describe, expect, it } from 'vitest';
 import steps from '../../nature/src/data/steps.json' with { type: 'json' };
-import { chain, Depths, type Level, levels, type Step, wayDown } from '../src/index.ts';
+import { chain, Depths, type Hue, type Level, levels, SHADES, type Step, wayDown } from '../src/index.ts';
 import { BONDS } from '../src/levels/dna.ts';
 import { BOHR, electronsOf } from '../src/levels/electrons.ts';
 import { PLANCK } from '../src/levels/space.ts';
@@ -10,9 +10,12 @@ import { PLANCK } from '../src/levels/space.ts';
 const STILL: Mat = [1, 0, 0, 0, 1, 0, 0, 0, 1];
 const size = (l: (typeof levels)[number], tall: number): number => l.unit * tall;
 
+/** Those of them that are drawn. The others are only names for a size at which something is still there. */
+const drawn = levels.filter((l) => l.from > l.to);
+
 describe('the depths', () => {
   it('go from a leaf down to the Planck length with no empty page on the way', () => {
-    const sorted = [...levels].sort((a, b) => size(b, b.from) - size(a, a.from));
+    const sorted = [...drawn].sort((a, b) => size(b, b.from) - size(a, a.from));
     const first = size(sorted[0]!, sorted[0]!.from);
     expect(first).toBeGreaterThan(1e-3);
     for (let page = first / 2.3; page > PLANCK; page /= 1.05) {
@@ -28,7 +31,7 @@ describe('the depths', () => {
   });
 
   it('draw only what has a place and a size, at every distance and at any second', () => {
-    for (const level of levels) {
+    for (const level of drawn) {
       const at = level.begin(1);
       for (let i = 0; i <= 12; i++) {
         const tall = level.from * (level.to / level.from) ** (i / 12);
@@ -89,11 +92,11 @@ describe('someone who falls into it', () => {
     expect(most).toBe(1);
     expect(new Set(begun).size).toBe(begun.length);
     expect(ready).toBe(begun.length);
-    expect(begun.length).toBe(levels.length);
+    expect(begun.length).toBe(drawn.length);
     // what it lets go of is made again when it is wanted
     depths.forget();
     depths.show(look(1e-9) as never);
-    expect(begun.length).toBeGreaterThan(levels.length);
+    expect(begun.length).toBeGreaterThan(drawn.length);
   });
 });
 
@@ -147,6 +150,39 @@ describe('every way down', () => {
         }
       }
     }
+  });
+});
+
+describe('a thing that was seen from outside', () => {
+  const all = steps as unknown as readonly Step[];
+  /** The colours that come first on the way down, for one that has this number. */
+  const colours = (made: string, seed: number, hue?: Hue): readonly unknown[] => {
+    const first = wayDown(all, made, hue).find((l) => l.from > l.to)!;
+    const tall = first.from / 3;
+    const seen = { px: 800 / tall, tall, wide: tall, turn: STILL, sec: 0, dt: 0, dark: false };
+    return first
+      .begin(seed)(seen)
+      .flatMap((p) => ('wash' in p ? [p.wash] : []));
+  };
+  it('has its own colour inside too', () => {
+    for (const hue of SHADES) expect(colours('skin-human', 3, hue).flat(), hue).toContain(hue);
+    for (const made of [
+      'skin-mammal',
+      'skin-frog',
+      'skin-soft',
+      'scale-fish',
+      'scale-reptile',
+      'feather',
+      'shell-insect',
+    ])
+      expect(colours(made, 3, '#7a3f2b').flat(), made).toContain('#7a3f2b');
+    // what lies under the long hairs is darker than they are, as it is in any coat
+    expect(colours('fur', 3, '#7a5c40')).toContain('#5a4634');
+    expect(colours('fur', 3, '#000000')).toContain('#000000');
+  });
+  it('has any of the likely ones if nobody saw it', () => {
+    const some = new Set(Array.from({ length: 60 }, (_, seed) => colours('skin-human', seed).flat()[0]));
+    expect(some.size).toBe(SHADES.length);
   });
 });
 

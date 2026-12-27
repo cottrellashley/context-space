@@ -27,11 +27,18 @@ describe('the land as it looks from space', async () => {
     expect(look(-76, -12)[0]).toBeGreaterThan(140);
   });
   it('has every great river in one of the groups, and all of them on the ball', () => {
-    const groups = streamsOf(riversOf(json('rivers.json')));
-    expect(groups).toHaveLength(LONG.length);
-    for (const { ends } of groups) {
-      expect(ends.length).toBeGreaterThan(900);
-      expect(Math.hypot(ends[0]!, ends[1]!, ends[2]!)).toBeCloseTo(1, 4);
+    const [far, near] = streamsOf(riversOf(json('rivers.json')));
+    for (const groups of [far!, near!]) {
+      expect(groups).toHaveLength(LONG.length);
+      for (const { ends } of groups) {
+        expect(ends.length).toBeGreaterThan(900);
+        expect(Math.hypot(ends[0]!, ends[1]!, ends[2]!)).toBeCloseTo(1, 4);
+        // each piece says how many metres wide it is
+        expect(ends[6]).toBeGreaterThan(10);
+      }
     }
+    // from far off they need only a few points
+    const many = (groups: typeof far): number => groups!.reduce((n, { ends }) => n + ends.length, 0);
+    expect(many(far)).toBeLessThan(many(near) / 3);
   });
 });

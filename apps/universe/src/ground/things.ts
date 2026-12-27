@@ -1,9 +1,10 @@
+import { type Hue, SHADES } from '@hkp/depths';
 import { grown, seenFrom, type Tile } from '@hkp/grow';
 import { after, type Mat, type Shape, type Vec } from '@hkp/solid';
 import { creatureOf, flierOf } from './creatures.ts';
 import { type Crowd, type Crowds, EACH, type Manner, type Reach, reachOf } from './crowds.ts';
 import { beastOf, type Drawing } from './fauna.ts';
-import { personOf, SHADES, shadeOf } from './folk.ts';
+import { personOf, shadeOf } from './folk.ts';
 import { built, type Form, forms } from './houses.ts';
 import { house, type Model, models } from './models.ts';
 import type { Found, Look } from './nature.ts';
@@ -27,8 +28,14 @@ export const shadeFor = (kind: string, seed: number): number => shadeOf(kind, ch
  * over that is the walk.
  */
 export function gaitOf(look: Look, kind: string, seed: number, by: number): number {
-  return look.shape === 'person' ? (shadeFor(kind, seed) + by * 0.98 + 0.01) / SHADES : by;
+  return look.shape === 'person' ? (shadeFor(kind, seed) + by * 0.98 + 0.01) / SHADES.length : by;
 }
+/** The colour of one of them: what a person wears, or the coat of an animal. */
+export const colourOf = ({ colour, colours }: Look, seed: number): string =>
+  colours[Math.floor(chance(seed, 9, 7) * colours.length)] ?? colour;
+/** The colour that one meets who goes into somebody: the skin of a person, or the coat of an animal. */
+export const hueOf = (look: Look, kind: string, seed: number): Hue =>
+  look.shape === 'person' ? SHADES[shadeFor(kind, seed)]! : (colourOf(look, seed) as Hue);
 /** What one of a kind looks like, from close by and from further off. */
 export function drawingOf(look: Look, kind: string, seed: number): Drawing {
   if (look.shape === 'person') return personOf(kind, formOf(look, seed));
@@ -217,8 +224,11 @@ export const ROOM: Readonly<Record<'person' | 'beast' | 'creature' | 'flier', Re
   creature: { middle: 1.05, up: 1.07, side: 1 },
   flier: { middle: 0, up: 0.35, side: 0.88 },
 };
-/** Nothing is drawn lower than this, in pixels: it is as in the shader. */
-const LEAST = 7;
+/**
+ * Nothing is drawn smaller than this, in pixels. That is how high it is, or this part of how wide it is if that is more, or a
+ * long low house would be as large as a village from far off. It is all as in the shader.
+ */
+const [LEAST, BROAD] = [7, 0.4];
 /** What has grown up by less than this is not to be seen yet. */
 const SEEN = 0.03;
 
@@ -342,7 +352,7 @@ export class Things {
     const drawings = seeds.map((form) =>
       look.shape === 'person' ? personOf(kind, form as 0 | 1) : drawingOf(look, kind, 0),
     );
-    const colours = (look.colours.length ? look.colours : [look.colour]).map(tint);
+    const inks = new Map([look.colour, ...look.colours].map((c) => [c, tint(c)]));
     const pace = Math.max(1, Math.round((look.pace ?? 1) * 2)) / 2;
     return {
       ...{ goes: true, house: false, least: 0 },
@@ -357,7 +367,7 @@ export class Things {
         size(row, wide, high, wide);
         row.own[row.k + 1]! += aloft(look, seed);
         row.own[row.k + 7] = gaitOf(look, kind, seed, chance(seed, 1, 7));
-        const own = colours[Math.floor(chance(seed, 9, 7) * colours.length)]!;
+        const own = inks.get(colourOf(look, seed))!;
         dyed(row.own, row.k + 9, own, chance(seed, 4, 7) < 0.3 ? warm! : paper!, 0.22);
         return formOf(look, seed);
       },
@@ -562,7 +572,7 @@ export class Things {
         const across = wide[i]! * part;
         const large = (Math.max(tall, across) * focal) / Math.max(d, 0.1);
         if (large < smallest) continue;
-        // what is small is drawn larger than it is
+        // what is small is drawn larger than it is, by no more than this
         const big = Math.sqrt(1 + ((least * d) / tall) ** 2);
         const up = reach.up * tall * big;
         const side = (reach.side * across + more) * big;
@@ -604,9 +614,9 @@ export class Things {
         const { pieces } = ways[n]!;
         const k = i * EACH;
         const { own: rows, other } = row;
-        const unit =
-          (Math.max(rows[k + 3]!, rows[k + 4]!, rows[k + 5]!) * part * big * focal * dpr) /
-          Math.max(d - r, 0.02 * d);
+        const [x_, y_, z_] = [rows[k + 3]! * part, rows[k + 4]! * part, rows[k + 5]! * part];
+        const drawn = Math.sqrt(1 + ((least * d) / Math.max(y_, BROAD * x_)) ** 2);
+        const unit = (Math.max(x_, y_, z_) * drawn * focal * dpr) / Math.max(d - r, 0.02 * d);
         for (let p = 0; p < pieces.length; p++) {
           const { crowd, colour, near: close } = pieces[p]!;
           if ((far && close) || !(crowd.begun || this.#crowds.open(crowd))) continue;
@@ -645,8 +655,7 @@ export class Things {
     const drawing = drawingOf(look, kind, seed);
     const away = Math.hypot(at[0] - eye.at[0], at[1] - eye.at[1], at[2] - eye.at[2]);
     const fine = held ?? (Math.max(tall, wide) * eye.focal) / Math.max(away, 0.1) >= BODY;
-    const { colours } = look;
-    const colour = tint(colours[Math.floor(chance(seed, 9, 7) * colours.length)] ?? look.colour);
+    const colour = tint(colourOf(look, seed));
     this.#put(
       this.#walker(kind, look, drawing, fine, held),
       {

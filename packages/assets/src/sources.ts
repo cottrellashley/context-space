@@ -261,6 +261,13 @@ export const sources: Readonly<Record<string, Source>> = {
     year: 2026,
     url: 'https://www.eurekalert.org/news-releases/1112900',
   },
+  gshhg: {
+    title: 'GSHHG, a global shoreline database, version 2.3.6',
+    by: 'P. Wessel and W. H. F. Smith',
+    year: 2016,
+    url: 'https://www.soest.hawaii.edu/pwessel/gshhg/',
+    licence: 'LGPL-3.0-or-later',
+  },
   'gudel-2007': {
     title: 'The Sun in time: activity and environment',
     by: 'M. Gudel, in Living Reviews in Solar Physics',

@@ -7,10 +7,10 @@ import { kernel } from './kernel.ts';
 import { leaf } from './leaf.ts';
 import { nucleus, proton } from './nucleus.ts';
 import { quark } from './quark.ts';
-import { planck, space } from './space.ts';
+import { desert, forces, planck } from './space.ts';
 
 /** From the skin of a leaf down to one of its atoms, and through that to where nobody has looked. */
 export const levels: readonly Level[] = [
   ...[leaf, cell, kernel, beads, dna, atoms],
-  ...[cloud, pull, nucleus, proton, quark, space, planck],
+  ...[cloud, pull, nucleus, proton, quark, ...desert, forces, planck],
 ];
