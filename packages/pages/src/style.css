@@ -11,7 +11,7 @@
 .side[data-phone] .side-head { touch-action: none; position: relative; padding: 10px 16px 0; min-height: 46px; cursor: grab; }
 .side[data-phone] .side-grip { display: block; position: absolute; left: 50%; top: 0; width: 88px; height: 44px; margin-left: -44px; }
 .side[data-phone] .side-grip::before { content: ""; position: absolute; left: 26px; right: 26px; top: 9px; border-top: 1.5px solid var(--rule-2); }
-.side-main { position: relative; display: flex; flex: 1; min-height: 0; }
+.side-main { position: relative; display: flex; flex: 1; min-height: 0; border-top: 1px solid var(--rule); }
 .side-body { user-select: text; -webkit-user-select: text; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 4px 30px 40px; font: 400 18.5px/1.46 "TS Roman", serif; }
 .side[data-phone] .side-body { padding: 0 16px max(30px, env(safe-area-inset-bottom)); font-size: 18px; }
 .side[data-size="small"] .side-body { overflow: hidden; }
@@ -95,12 +95,18 @@
 .side .side-find:focus-visible { outline: none; border-bottom: 2px solid var(--accent); padding-bottom: 4.3px; }
 .side-find::-webkit-search-cancel-button { appearance: none; }
 .side .side-plain[data-here] { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); border-bottom-color: transparent; }
-.side-path { flex: none; padding: 6px 30px 7px; font: 400 16px/1.6 "TS Small", serif; border-bottom: 1px solid var(--rule); }
+.side-path { flex: none; padding: 6px 30px 7px; font: 400 16px/1.6 "TS Small", serif; }
 .side .side-path .side-plain { padding: 5px 0 1px; margin: 0; }
 .side-path .side-slash { color: var(--muted); }
 .side-path .side-this { font-style: italic; }
-.side[data-phone] .side-path { padding: 5px 16px 6px; }
+.side[data-phone] .side-path { padding: 0 16px 6px; }
 .side[data-size="small"] .side-path { display: none; }
+/* on a phone the nearest two steps are enough */
+.side[data-phone] .side-path .side-step:nth-last-child(n + 4) { display: none; }
+.side-kept { white-space: nowrap; }
+.side[data-size="small"] .side-main { border-top-color: transparent; }
+.side-head { padding-bottom: 7px; }
+.side-path { padding-top: 0; }
 .side-found { position: absolute; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: var(--paper); padding: 10px 30px 40px; font: 400 18.5px/1.46 "TS Roman", serif; }
 .side-found > * { max-width: 34rem; }
 .side[data-phone] .side-found { padding: 8px 16px 30px; }
@@ -131,14 +137,14 @@
 .side .side-map { display: flex; align-items: flex-start; gap: 14px; width: 100%; }
 .side-map > span > span, .side-map i { display: block; }
 .side-map i { font: italic 400 16px/1.3 "TS Small", serif; color: var(--ink-2); }
-.side-map .side-map-name { font: 400 21px/1.2 "TS Display", serif; display: inline-block; border-bottom: 1px solid var(--ink); margin-bottom: 3px; }
+.side-map .side-map-name { font: 400 21px/1.2 "TS Display", serif; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; margin-bottom: 3px; }
 .side-map-say { font-size: 16.5px; line-height: 1.35; margin-top: 3px; }
 @media (hover: hover) { .side .side-map:hover { background: none; color: inherit; } .side-map:hover .side-map-name { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); } }
-.side-brief { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 14px 18px; }
+.side-brief { grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 14px 18px; }
 .side-brief .side-map { flex-direction: column; gap: 4px; }
 .side-sketch { flex: none; width: 104px; height: 84px; }
-.side-sketch path { fill: none; stroke: var(--ink); stroke-width: 5; opacity: 0.55; }
-.side-sketch circle { fill: var(--paper); stroke: var(--ink); stroke-width: 6; }
+.side-sketch path { fill: none; stroke: var(--ink); stroke-width: 0.9; vector-effect: non-scaling-stroke; opacity: 0.6; }
+.side-sketch circle { fill: var(--paper); stroke: var(--ink); stroke-width: 1.1; vector-effect: non-scaling-stroke; }
 .side-sketch .side-read { fill: var(--hi); }
 .side-every { margin-top: 12px; columns: 290px 3; column-gap: 34px; }
 .side-every section { break-inside: avoid; padding: 0 0 15px; }

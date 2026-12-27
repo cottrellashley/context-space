@@ -308,10 +308,14 @@ export class SidePage {
     this.#library.toggleAttribute('data-here', top);
     this.#path.hidden = top;
     this.#path.replaceChildren(
-      ...(way?.steps ?? []).flatMap((s) => [
-        s.open ? link(s.name, 'plain', () => this.open(s.open!)) : el('span', '', s.name),
-        el('span', 'side-slash', ' / '),
-      ]),
+      ...(way?.steps ?? []).map((s) =>
+        el(
+          'span',
+          'side-step',
+          s.open ? link(s.name, 'plain', () => this.open(s.open!)) : s.name,
+          el('span', 'side-slash', ' / '),
+        ),
+      ),
       el('span', 'side-this', name),
     );
     this.#rail.replaceChildren(...(way?.rail ? [way.rail] : []));

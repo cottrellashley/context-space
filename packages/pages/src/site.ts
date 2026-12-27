@@ -218,7 +218,14 @@ export function sketch(plate: Plate): SVGElement {
   });
   for (const e of plate.edges ?? []) root.append(s('path', { d: e.d }));
   for (const [id, at] of Object.entries(plate.nodes ?? {}))
-    root.append(s('circle', { cx: at.x, cy: at.y, r: 17, ...(hasRead(id) && { class: 'side-read' }) }));
+    root.append(
+      s('circle', {
+        cx: at.x,
+        cy: at.y,
+        r: Math.max(plate.w / 104, plate.h / 84) * 2.7,
+        ...(hasRead(id) && { class: 'side-read' }),
+      }),
+    );
   return root;
 }
 

@@ -525,7 +525,12 @@ export class MiniMap {
     delete this.#turn.dataset.to;
     if (!all.length) {
       const to = this.#asks.nearest(type, this.#ago);
-      note = to === undefined ? 'There are none to visit yet.' : 'There are none to visit at this date.';
+      note =
+        to === undefined
+          ? 'There are none to visit yet.'
+          : to > this.#ago
+            ? 'They belong to an earlier time.'
+            : 'They come later.';
       if (to !== undefined) {
         turn = 'Go to the nearest';
         this.#turn.dataset.to = String(to);
