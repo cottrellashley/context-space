@@ -54,7 +54,8 @@ struct Lamp {
   toward: vec3f,
   /// Half the angle it takes up in the sky, in radians, seen from the middle of the thing.
   wide: f32,
-  /// What arrives at the middle of the thing, falling straight on it.
+  /// What arrives at the middle of the thing, falling straight on it. Where the lamp stands inside the thing, as a star
+  /// does in its own disc of dust, it is what arrives at a distance of 1 from the lamp.
   light: vec3f,
 }
 
@@ -233,7 +234,9 @@ var<private> lamp: Lamp;
 //
 // And these functions:
 //
-//   sunlight(p: vec3f) -> vec3f   the light of the lamp that arrives at a point of this space, with air and shadow
+//   sunlight(p: vec3f) -> vec3f   the light of the lamp that arrives at a point of this space, with air and with the
+//                                 shadow of other things. Close to the lamp it grows with the square of the distance.
+//                                 The shadow that gas throws on itself is for the form to work out
 //   skylight(n: vec3f) -> vec3f   the light of everything else, falling on a surface that faces n
 //
 // And this one, in `seen` only:

@@ -1,13 +1,15 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import {
   axesAt,
+  type Build,
   fromPlan,
-  LEAN,
+  leanOf,
   onGlobe,
   onPlan,
   PLAN_ENDS,
-  SLANT,
   seenOnPlan,
+  slantOf,
   squareAt,
   squareName,
   squaresIn,
@@ -50,12 +52,28 @@ describe('the page', () => {
     }
   });
 
-  it('shows what is high further north, by as much as the angle says', () => {
-    const [, foot] = seenOnPlan([24, 37.65, 0], RADIUS);
-    const [, head] = seenOnPlan([24, 37.65, 10], RADIUS);
-    expect((foot - head) * wideAt(37.65, RADIUS)).toBeCloseTo(10 * LEAN, 6);
-    // seen from halfway down, a wall is as tall on the screen as the ground before it is deep
-    expect(LEAN * SLANT).toBeCloseTo(SLANT, 12);
+  it('shows what is high farther away, by as much as the angle says', () => {
+    for (const lift of [30, 45, 60, 90]) {
+      const angle = { turn: 0, lift };
+      const [, foot] = seenOnPlan([24, 37.65, 0], RADIUS, angle);
+      const [, head] = seenOnPlan([24, 37.65, 10], RADIUS, angle);
+      const metres = (foot - head) * wideAt(37.65, RADIUS);
+      expect(metres).toBeCloseTo(10 / Math.tan((lift * Math.PI) / 180), 5);
+      // on the screen a wall is as tall as its height, seen so much from the side
+      expect(metres * slantOf(angle)).toBeCloseTo(10 * Math.cos((lift * Math.PI) / 180), 5);
+    }
+    // looking east, what is high is seen farther east
+    const [x, y] = seenOnPlan([24, 37.65, 10], RADIUS, { turn: 90, lift: 45 });
+    const [x0, y0] = onPlan(24, 37.65);
+    expect((x - x0) * wideAt(37.65, RADIUS)).toBeCloseTo(10 * leanOf({ turn: 90, lift: 45 }), 5);
+    expect(y).toBeCloseTo(y0, 15);
+  });
+
+  it('is seen from the angle that build.json says, and from nowhere else', () => {
+    const build = JSON.parse(readFileSync(new URL('../../../build.json', import.meta.url), 'utf8')) as Build;
+    expect(build.angle.lift).toBeGreaterThan(0);
+    expect(build.angle.lift).toBeLessThanOrEqual(90);
+    expect(['pictures', 'sides', 'whole']).toContain(build.near);
   });
 
   it('has the usual addresses of map tiles', () => {

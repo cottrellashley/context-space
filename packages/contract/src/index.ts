@@ -1,4 +1,5 @@
 export * from './beat.ts';
+export * from './build.ts';
 export * from './cell.ts';
 export * from './event.ts';
 export * from './form.ts';
