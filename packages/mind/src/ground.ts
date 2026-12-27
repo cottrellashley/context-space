@@ -21,7 +21,7 @@ export interface Paint {
 const MOST = 220;
 const ROWS = 360;
 const COLS = 360;
-/** The tilt of the view. */
+/** The tilt of the view on a wide page. A tall page looks further down, so that the land fills it. */
 const PITCH = 0.74;
 const FOCAL = 2.1;
 
@@ -51,6 +51,7 @@ export class Ground {
   readonly #size = 1024;
   #width = 1;
   #height = 1;
+  #pitch = PITCH;
 
   constructor(readonly canvas: HTMLCanvasElement) {
     const gl = canvas.getContext('webgl2', { antialias: true, alpha: false });
@@ -101,6 +102,7 @@ export class Ground {
   resize(width: number, height: number, sharp: number): void {
     this.#width = Math.max(1, width);
     this.#height = Math.max(1, height);
+    this.#pitch = PITCH + 0.42 * Math.min(1, Math.max(0, this.#height / this.#width - 0.8) / 0.7);
     this.canvas.width = Math.round(this.#width * sharp);
     this.canvas.height = Math.round(this.#height * sharp);
   }
@@ -115,8 +117,8 @@ export class Ground {
     const dx = (x - eye.x) / eye.across;
     const dy = (eye.y - y) / eye.across;
     const dz = z / eye.across;
-    const far = FOCAL + dy * Math.cos(PITCH) - dz * Math.sin(PITCH);
-    const up = dy * Math.sin(PITCH) + dz * Math.cos(PITCH);
+    const far = FOCAL + dy * Math.cos(this.#pitch) - dz * Math.sin(this.#pitch);
+    const up = dy * Math.sin(this.#pitch) + dz * Math.cos(this.#pitch);
     const k = (FOCAL * this.#width) / Math.max(0.05, far);
     return [this.#width / 2 + dx * k, this.#height * 0.54 - up * k, far / FOCAL];
   }
@@ -125,8 +127,8 @@ export class Ground {
   under(eye: Eye, px: number, py: number): [x: number, y: number] {
     const u = (px - this.#width / 2) / (FOCAL * this.#width);
     const v = (this.#height * 0.54 - py) / (FOCAL * this.#width);
-    const dy = Math.min(3, (v * FOCAL) / Math.max(0.12, Math.sin(PITCH) - v * Math.cos(PITCH)));
-    const far = FOCAL + dy * Math.cos(PITCH);
+    const dy = Math.min(3, (v * FOCAL) / Math.max(0.12, Math.sin(this.#pitch) - v * Math.cos(this.#pitch)));
+    const far = FOCAL + dy * Math.cos(this.#pitch);
     return [eye.x + u * far * eye.across, eye.y - dy * eye.across];
   }
 
@@ -147,7 +149,7 @@ export class Ground {
       gl.uniform3f(u('eye'), eye.x, eye.y, eye.across);
       gl.uniform2f(u('page'), this.#width, this.#height);
       gl.uniform1f(u('tall'), this.tall(eye));
-      gl.uniform2f(u('pitch'), Math.sin(PITCH), Math.cos(PITCH));
+      gl.uniform2f(u('pitch'), Math.sin(this.#pitch), Math.cos(this.#pitch));
       gl.uniform1f(u('focal'), FOCAL);
       gl.uniform1i(u('count'), used.length);
       gl.uniform3fv(u('paper'), paint.paper);
