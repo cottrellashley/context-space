@@ -50,6 +50,8 @@ Each says at its top what to download.
 - **The map of countries is today's**, used for 11,700 years. The Sahara was green for the first half of that time, and the edges of the
   forests moved.
 - **No fields, towns or people yet outside Philadelphia.** How people lived in 146 regions is in `packages/assets`, and should be laid over this.
+- **The height of the sea in the age of dinosaurs is not settled.** World curves give about 220 metres above today, and the rocks of New Jersey about 70. The
+  local settings use the second.
 - **Philadelphia 66 million years ago may have been under the sea.** No beach is left. The shore is drawn about nine kilometres away.
 - **The banks of the rivers are today's.** In 1752 the town's bank lay further west, and marshes that are filled now lay along both rivers.
 - **No weather record from Philadelphia in 1752 was found.** The months are today's, made colder by what is known of that century.

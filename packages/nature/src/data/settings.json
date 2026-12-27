@@ -3704,7 +3704,7 @@
        "europe-and-north-asia",
        "north-america"
       ],
-      "from": -375000000
+      "from": -365000000
      }
     ],
     "sure": "modelled",
@@ -3763,7 +3763,7 @@
        "europe-and-north-asia",
        "north-america"
       ],
-      "from": -375000000
+      "from": -365000000
      },
      {
       "kind": "millipede-old",
@@ -8071,7 +8071,7 @@
     "note": "The kinds are known for the age. The share of the ground, the mixture and the numbers are guesses after living country of the same sort."
    }
   ],
-  "say": "The largest animals that ever walked fed on conifers and ferns. Most of the year was dry, and trees kept to the rivers.",
+  "say": "Some of the largest animals that ever walked fed on conifers and ferns. Most of the year was dry, and trees kept to the rivers.",
   "sure": "modelled",
   "sources": [
    "nps-morrison",
@@ -9016,7 +9016,11 @@
        4300,
        17000
       ],
-      "from": -100000000
+      "from": -100000000,
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
+      ]
      },
      {
       "kind": "ginkgo",
@@ -9095,7 +9099,7 @@
        0.014,
        0.1
       ],
-      "to": -68000000
+      "to": -90000000
      },
      {
       "kind": "mammal-mesozoic",
@@ -9199,7 +9203,7 @@
        0.01,
        0.075
       ],
-      "to": -68000000
+      "to": -90000000
      },
      {
       "kind": "insect-mesozoic",
@@ -9266,7 +9270,7 @@
     75
    ],
    "co2": 952,
-   "day": 23.7,
+   "day": 23.5,
    "sure": "modelled",
    "sources": [
     "earth-curves",
@@ -9355,6 +9359,10 @@
       "many": [
        2400,
        7200
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -9546,7 +9554,7 @@
        0.014,
        0.1
       ],
-      "to": -68000000
+      "to": -90000000
      },
      {
       "kind": "mammal-mesozoic",
@@ -9664,7 +9672,7 @@
        0.014,
        0.1
       ],
-      "to": -68000000
+      "to": -90000000
      },
      {
       "kind": "velociraptor",
@@ -9961,7 +9969,7 @@
     63
    ],
    "co2": 877,
-   "day": 23.8,
+   "day": 23.5,
    "sure": "modelled",
    "sources": [
     "earth-curves",
@@ -10085,6 +10093,10 @@
       "many": [
        56,
        1700
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10106,7 +10118,11 @@
        28,
        840
       ],
-      "from": -66000000
+      "from": -66000000,
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
+      ]
      }
     ],
     "sure": "modelled",
@@ -10138,6 +10154,10 @@
       "many": [
        600,
        9000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10146,7 +10166,11 @@
        180,
        2700
       ],
-      "from": -66000000
+      "from": -66000000,
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
+      ]
      },
      {
       "kind": "palm-cenozoic",
@@ -10202,7 +10226,8 @@
   "sources": [
    "known"
   ],
-  "note": "The dark lasted months to a few years, too short for this age to show. The heat given is that of the longer time after. Lands far from Mexico, New Zealand for one, lost less."
+  "note": "The dark lasted months to a few years, too short for this age to show. The heat given is that of the longer time after. Lands far from Mexico, New Zealand for one, lost less.",
+  "comes": 5
  },
  {
   "id": "paleocene-land-warm",
@@ -10345,6 +10370,10 @@
       "many": [
        2300,
        6500
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10419,6 +10448,10 @@
       "many": [
        5600,
        15000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10611,6 +10644,10 @@
       "many": [
        6900,
        23000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10618,6 +10655,10 @@
       "many": [
        2100,
        6900
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10685,6 +10726,10 @@
       "many": [
        5700,
        17000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10692,6 +10737,10 @@
       "many": [
        4000,
        12000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -10960,7 +11009,11 @@
        300,
        3000
       ],
-      "from": -50000000
+      "from": -50000000,
+      "in": [
+       "australia",
+       "antarctica"
+      ]
      }
     ],
     "sure": "guess",
@@ -11124,7 +11177,11 @@
        300,
        3000
       ],
-      "from": -50000000
+      "from": -50000000,
+      "in": [
+       "australia",
+       "antarctica"
+      ]
      }
     ],
     "sure": "guess",
@@ -11262,6 +11319,10 @@
       "many": [
        8600,
        24000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -11269,6 +11330,11 @@
       "many": [
        4300,
        12000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -11361,6 +11427,11 @@
       "many": [
        9500,
        26000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -11537,7 +11608,11 @@
        300,
        3000
       ],
-      "from": -50000000
+      "from": -50000000,
+      "in": [
+       "australia",
+       "antarctica"
+      ]
      }
     ],
     "sure": "modelled",
@@ -11668,6 +11743,10 @@
       "many": [
        5700,
        23000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -11675,6 +11754,11 @@
       "many": [
        1700,
        6900
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -11792,6 +11876,11 @@
       "many": [
        4100,
        15000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -11799,6 +11888,10 @@
       "many": [
        4100,
        15000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -11911,7 +12004,11 @@
        150,
        1500
       ],
-      "from": -50000000
+      "from": -50000000,
+      "in": [
+       "australia",
+       "antarctica"
+      ]
      }
     ],
     "sure": "modelled",
@@ -12334,7 +12431,28 @@
       "many": [
        300,
        3000
+      ],
+      "in": [
+       "australia",
+       "antarctica",
+       "pacific"
       ]
+     },
+     {
+      "kind": "songbird",
+      "many": [
+       300,
+       3000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-america",
+       "africa",
+       "madagascar",
+       "south-asia"
+      ],
+      "from": -30000000
      },
      {
       "kind": "big-cat-old",
@@ -12569,7 +12687,28 @@
       "many": [
        300,
        3000
+      ],
+      "in": [
+       "australia",
+       "antarctica",
+       "pacific"
       ]
+     },
+     {
+      "kind": "songbird",
+      "many": [
+       300,
+       3000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-america",
+       "africa",
+       "madagascar",
+       "south-asia"
+      ],
+      "from": -30000000
      }
     ],
     "sure": "guess",
@@ -12700,6 +12839,11 @@
       "many": [
        8300,
        25000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -12718,6 +12862,10 @@
       "many": [
        2500,
        7400
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -12840,7 +12988,28 @@
       "many": [
        300,
        3000
+      ],
+      "in": [
+       "australia",
+       "antarctica",
+       "pacific"
       ]
+     },
+     {
+      "kind": "songbird",
+      "many": [
+       300,
+       3000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-america",
+       "africa",
+       "madagascar",
+       "south-asia"
+      ],
+      "from": -30000000
      }
     ],
     "sure": "guess",
@@ -12872,6 +13041,11 @@
       "many": [
        200,
        4000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -13061,7 +13235,28 @@
       "many": [
        300,
        3000
+      ],
+      "in": [
+       "australia",
+       "antarctica",
+       "pacific"
       ]
+     },
+     {
+      "kind": "songbird",
+      "many": [
+       300,
+       3000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-america",
+       "africa",
+       "madagascar",
+       "south-asia"
+      ],
+      "from": -30000000
      }
     ],
     "sure": "modelled",
@@ -13177,6 +13372,10 @@
       "many": [
        4800,
        17000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
       ]
      },
      {
@@ -13195,6 +13394,11 @@
       "many": [
        1900,
        6700
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -13265,7 +13469,28 @@
       "many": [
        150,
        1500
+      ],
+      "in": [
+       "australia",
+       "antarctica",
+       "pacific"
       ]
+     },
+     {
+      "kind": "songbird",
+      "many": [
+       150,
+       1500
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-america",
+       "africa",
+       "madagascar",
+       "south-asia"
+      ],
+      "from": -30000000
      },
      {
       "kind": "insect-mesozoic",
@@ -13393,7 +13618,28 @@
       "many": [
        90,
        900
+      ],
+      "in": [
+       "australia",
+       "antarctica",
+       "pacific"
       ]
+     },
+     {
+      "kind": "songbird",
+      "many": [
+       90,
+       900
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-america",
+       "africa",
+       "madagascar",
+       "south-asia"
+      ],
+      "from": -30000000
      }
     ],
     "sure": "guess",
@@ -13850,8 +14096,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ],
       "from": -5000000
      },
@@ -14126,8 +14371,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ],
       "from": -5000000
      },
@@ -14260,6 +14504,11 @@
       "many": [
        10000,
        30000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -14377,8 +14626,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ],
       "from": -5000000
      },
@@ -14436,6 +14684,11 @@
       "many": [
        200,
        4000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -14662,8 +14915,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ],
       "from": -5000000
      },
@@ -14800,13 +15052,22 @@
        1400,
        8100
       ],
-      "to": -3000000
+      "to": -3000000,
+      "in": [
+       "north-america",
+       "europe-and-north-asia"
+      ]
      },
      {
       "kind": "broadleaf-cenozoic",
       "many": [
        900,
        5400
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -14877,8 +15138,7 @@
        5000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ],
       "from": -5000000
      },
@@ -14998,8 +15258,7 @@
        4000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ],
       "from": -5000000
      },
@@ -15266,8 +15525,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -15678,8 +15936,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -15822,6 +16079,11 @@
       "many": [
        4600,
        20000
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -15938,8 +16200,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -16071,6 +16332,11 @@
       "many": [
        84,
        2500
+      ],
+      "in": [
+       "north-america",
+       "europe-and-north-asia",
+       "south-asia"
       ]
      },
      {
@@ -16150,10 +16416,20 @@
        5
       ],
       "in": [
-       "europe-and-north-asia",
-       "north-america"
+       "europe-and-north-asia"
       ],
       "from": -800000
+     },
+     {
+      "kind": "bison-steppe",
+      "many": [
+       1,
+       5
+      ],
+      "in": [
+       "north-america"
+      ],
+      "from": -165000
      },
      {
       "kind": "megatherium",
@@ -16377,8 +16653,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -16551,10 +16826,20 @@
        1
       ],
       "in": [
-       "europe-and-north-asia",
-       "north-america"
+       "europe-and-north-asia"
       ],
       "from": -400000
+     },
+     {
+      "kind": "mammoth-woolly",
+      "many": [
+       0.2,
+       1
+      ],
+      "in": [
+       "north-america"
+      ],
+      "from": -216000
      },
      {
       "kind": "rhino-woolly",
@@ -16575,10 +16860,20 @@
        5
       ],
       "in": [
-       "europe-and-north-asia",
-       "north-america"
+       "europe-and-north-asia"
       ],
       "from": -800000
+     },
+     {
+      "kind": "bison-steppe",
+      "many": [
+       1,
+       5
+      ],
+      "in": [
+       "north-america"
+      ],
+      "from": -165000
      },
      {
       "kind": "horse-ice-age",
@@ -16776,8 +17071,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -16870,10 +17164,20 @@
        1
       ],
       "in": [
-       "europe-and-north-asia",
-       "north-america"
+       "europe-and-north-asia"
       ],
       "from": -400000
+     },
+     {
+      "kind": "mammoth-woolly",
+      "many": [
+       0.2,
+       1
+      ],
+      "in": [
+       "north-america"
+      ],
+      "from": -216000
      },
      {
       "kind": "people-ice-age",
@@ -16960,8 +17264,7 @@
        10000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -17152,10 +17455,20 @@
        1
       ],
       "in": [
-       "europe-and-north-asia",
-       "north-america"
+       "europe-and-north-asia"
       ],
       "from": -400000
+     },
+     {
+      "kind": "mammoth-woolly",
+      "many": [
+       0.2,
+       1
+      ],
+      "in": [
+       "north-america"
+      ],
+      "from": -216000
      },
      {
       "kind": "bison-steppe",
@@ -17164,10 +17477,20 @@
        5
       ],
       "in": [
-       "europe-and-north-asia",
-       "north-america"
+       "europe-and-north-asia"
       ],
       "from": -800000
+     },
+     {
+      "kind": "bison-steppe",
+      "many": [
+       1,
+       5
+      ],
+      "in": [
+       "north-america"
+      ],
+      "from": -165000
      },
      {
       "kind": "horse-ice-age",
@@ -17316,8 +17639,7 @@
        5000
       ],
       "in": [
-       "australia",
-       "pacific"
+       "australia"
       ]
      },
      {
@@ -26598,7 +26920,7 @@
    "usgs-nj-sequences",
    "kpg-date"
   ],
-  "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
+  "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures.  The sea is set at 70 metres above today, which fits the local rocks. World curves give up to about 220, and the two are not settled.",
   "lines": [
    {
     "id": "warm-sea",
@@ -26913,7 +27235,7 @@
    "edelman-2021",
    "miller-2010-kpg"
   ],
-  "note": "That this was open shelf is certain from the Navesink, New Egypt and Tinton beds and from cores. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. "
+  "note": "That this was open shelf is certain from the Navesink, New Egypt and Tinton beds and from cores. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures.  The sea is set at 70 metres above today, which fits the local rocks. World curves give up to about 220, and the two are not settled."
  },
  {
   "id": "after-the-impact",
@@ -27271,7 +27593,7 @@
    "fna-history",
    "known"
   ],
-  "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
+  "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures.  The sea is set at 70 metres above today, which fits the local rocks. World curves give up to about 220, and the two are not settled.",
   "lines": [
    {
     "id": "warm-sea",
@@ -27328,7 +27650,8 @@
     "sources": [],
     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland. It is written as a line 60 kilometres wide, whose north-western side is the shore."
    }
-  ]
+  ],
+  "comes": 5
  },
  {
   "id": "zone-rainforest",
@@ -28177,7 +28500,6 @@
        100
       ],
       "in": [
-       "africa",
        "south-asia",
        "australia",
        "pacific",
@@ -29555,21 +29877,6 @@
       ]
      },
      {
-      "kind": "great-egret",
-      "many": [
-       0.5,
-       5
-      ],
-      "in": [
-       "north-america",
-       "south-america",
-       "europe-and-north-asia",
-       "africa",
-       "south-asia",
-       "australia"
-      ]
-     },
-     {
       "kind": "bald-eagle",
       "many": [
        0.1,
@@ -29999,21 +30306,6 @@
       "many": [
        50000,
        400000
-      ]
-     },
-     {
-      "kind": "great-egret",
-      "many": [
-       0.5,
-       5
-      ],
-      "in": [
-       "north-america",
-       "south-america",
-       "europe-and-north-asia",
-       "africa",
-       "south-asia",
-       "australia"
       ]
      }
     ]
@@ -30595,10 +30887,19 @@
        0.05
       ],
       "in": [
-       "north-america",
-       "europe-and-north-asia"
+       "north-america"
       ],
       "to": 1920
+     },
+     {
+      "kind": "grey-wolf",
+      "many": [
+       0.01,
+       0.05
+      ],
+      "in": [
+       "europe-and-north-asia"
+      ]
      },
      {
       "kind": "horse-wild",
@@ -30609,7 +30910,7 @@
       "in": [
        "europe-and-north-asia"
       ],
-      "to": 1880
+      "to": 1969
      },
      {
       "kind": "saiga",
@@ -31308,21 +31609,6 @@
       "many": [
        50000,
        400000
-      ]
-     },
-     {
-      "kind": "great-egret",
-      "many": [
-       0.5,
-       5
-      ],
-      "in": [
-       "north-america",
-       "south-america",
-       "europe-and-north-asia",
-       "africa",
-       "south-asia",
-       "australia"
       ]
      }
     ]
@@ -34071,6 +34357,10 @@
       "many": [
        100,
        5000
+      ],
+      "in": [
+       "indian-ocean",
+       "pacific-ocean"
       ]
      },
      {
@@ -34303,7 +34593,11 @@
       "many": [
        50,
        5000
-      ]
+      ],
+      "in": [
+       "atlantic"
+      ],
+      "half": "north"
      },
      {
       "kind": "sardine",
@@ -34391,6 +34685,18 @@
       "many": [
        0.005,
        0.1
+      ],
+      "half": "south"
+     },
+     {
+      "kind": "albatross",
+      "many": [
+       0.005,
+       0.1
+      ],
+      "half": "north",
+      "in": [
+       "pacific-ocean"
       ]
      },
      {
@@ -34510,7 +34816,11 @@
       "many": [
        50,
        5000
-      ]
+      ],
+      "in": [
+       "atlantic"
+      ],
+      "half": "north"
      }
     ]
    },
@@ -34535,14 +34845,8 @@
       "many": [
        100000,
        50000000
-      ]
-     },
-     {
-      "kind": "oceanic-shark",
-      "many": [
-       0.1,
-       3
-      ]
+      ],
+      "half": "south"
      },
      {
       "kind": "sperm-whale",
@@ -34563,7 +34867,8 @@
       "many": [
        0.005,
        0.1
-      ]
+      ],
+      "half": "south"
      },
      {
       "kind": "brittle-star",

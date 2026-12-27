@@ -10227,7 +10227,8 @@
    "sources": [
     "known"
    ],
-   "note": "The dark lasted months to a few years, too short for this age to show. The heat given is that of the longer time after. Lands far from Mexico, New Zealand for one, lost less."
+   "note": "The dark lasted months to a few years, too short for this age to show. The heat given is that of the longer time after. Lands far from Mexico, New Zealand for one, lost less.",
+   "comes": 5
   },
   {
    "id": "paleocene-land-warm",
@@ -16416,10 +16417,20 @@
         5
        ],
        "in": [
-        "europe-and-north-asia",
-        "north-america"
+        "europe-and-north-asia"
        ],
        "from": -800000
+      },
+      {
+       "kind": "bison-steppe",
+       "many": [
+        1,
+        5
+       ],
+       "in": [
+        "north-america"
+       ],
+       "from": -165000
       },
       {
        "kind": "megatherium",
@@ -16816,10 +16827,20 @@
         1
        ],
        "in": [
-        "europe-and-north-asia",
-        "north-america"
+        "europe-and-north-asia"
        ],
        "from": -400000
+      },
+      {
+       "kind": "mammoth-woolly",
+       "many": [
+        0.2,
+        1
+       ],
+       "in": [
+        "north-america"
+       ],
+       "from": -216000
       },
       {
        "kind": "rhino-woolly",
@@ -16840,10 +16861,20 @@
         5
        ],
        "in": [
-        "europe-and-north-asia",
-        "north-america"
+        "europe-and-north-asia"
        ],
        "from": -800000
+      },
+      {
+       "kind": "bison-steppe",
+       "many": [
+        1,
+        5
+       ],
+       "in": [
+        "north-america"
+       ],
+       "from": -165000
       },
       {
        "kind": "horse-ice-age",
@@ -17134,10 +17165,20 @@
         1
        ],
        "in": [
-        "europe-and-north-asia",
-        "north-america"
+        "europe-and-north-asia"
        ],
        "from": -400000
+      },
+      {
+       "kind": "mammoth-woolly",
+       "many": [
+        0.2,
+        1
+       ],
+       "in": [
+        "north-america"
+       ],
+       "from": -216000
       },
       {
        "kind": "people-ice-age",
@@ -17415,10 +17456,20 @@
         1
        ],
        "in": [
-        "europe-and-north-asia",
-        "north-america"
+        "europe-and-north-asia"
        ],
        "from": -400000
+      },
+      {
+       "kind": "mammoth-woolly",
+       "many": [
+        0.2,
+        1
+       ],
+       "in": [
+        "north-america"
+       ],
+       "from": -216000
       },
       {
        "kind": "bison-steppe",
@@ -17427,10 +17478,20 @@
         5
        ],
        "in": [
-        "europe-and-north-asia",
-        "north-america"
+        "europe-and-north-asia"
        ],
        "from": -800000
+      },
+      {
+       "kind": "bison-steppe",
+       "many": [
+        1,
+        5
+       ],
+       "in": [
+        "north-america"
+       ],
+       "from": -165000
       },
       {
        "kind": "horse-ice-age",
@@ -20264,7 +20325,7 @@
   },
   {
    "id": "gorgonopsid",
-   "name": "Inostrancevia",
+   "name": "Gorgonopsian",
    "latin": "Gorgonopsia",
    "shape": "four-legs",
    "high": [

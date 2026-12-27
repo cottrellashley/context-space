@@ -126,6 +126,8 @@ export interface Setting extends Known {
   readonly where: Where;
   readonly from: number;
   readonly to: number;
+  /** How many years it took until all of it was like this. Left out where that is not known to be quick. */
+  readonly comes?: number;
   /** The date this was written for. The further from it, the less it is worth. */
   readonly best: number;
   readonly climate: Known & {

@@ -122,7 +122,17 @@ const LIKE: Partial<Record<Cover, 'wood' | 'field' | 'town' | 'water'>> = {
   sea: 'water',
 };
 /** What one goes into where nothing stands. */
-const MADE: Readonly<Record<string, string>> = { mud: 'soil', granite: 'rock', schist: 'rock', 'sea-water': 'water' };
+const MADE: Readonly<Record<string, string>> = {
+  mud: 'soil',
+  basalt: 'rock',
+  lava: 'rock',
+  'stone-cobble': 'rock',
+  snow: 'ice',
+  'sea-ice': 'ice',
+  granite: 'rock',
+  schist: 'rock',
+  'sea-water': 'water',
+};
 const TREES = new Set(['broadleaf', 'conifer', 'palm', 'tree-fern']);
 const BUILT = new Set(['house', 'fence', 'tent']);
 type Pair = readonly [number, number];
@@ -148,6 +158,7 @@ export function rulesFor(t: Tables, found: Found) {
       share: 0,
       across: [100, 100] as const,
       lies: 'any' as const,
+      ground: cover === 'road' ? 'soil' : 'water',
       holds: [],
       plan: undefined,
     })),
@@ -159,6 +170,9 @@ export function rulesFor(t: Tables, found: Found) {
       {
         id: s.id,
         ...('at' in s.where ? { where: s.where } : {}),
+        ...(s.comes ? { comes: s.comes } : {}),
+        from: s.from,
+        to: s.to,
         relief: s.relief.height,
         known: drawn.map((d) =>
           'rings' in d

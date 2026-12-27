@@ -2493,8 +2493,8 @@
  },
  {
   "id": "gorgonopsid",
-  "name": "Inostrancevia",
-  "latin": "Inostrancevia",
+  "name": "Gorgonopsian",
+  "latin": "Gorgonopsia",
   "shape": "four-legs",
   "high": [
    0.8,
@@ -9329,7 +9329,7 @@
    "wood"
   ],
   "look": "From afar a round tuft on a bare pole. Near by, stiff fans split into rays and a skirt of dead leaves.",
-  "say": "Palms say that winters here were mild. Today wild ones stop about 650 kilometres farther south on this coast.",
+  "say": "Palms say that winters here were mild. Today wild ones stop about 400 kilometres farther south on this coast.",
   "sure": "modelled",
   "sources": [
    "fna-history",
@@ -9792,7 +9792,7 @@
  {
   "id": "pycnodonte-oyster",
   "name": "oyster",
-  "latin": "Pycnodonte dissimilaris",
+  "latin": "Pycnodonte",
   "shape": "shell",
   "high": [
    0.03,
@@ -9830,7 +9830,7 @@
    "edelman-2021",
    "known"
   ],
-  "note": "Found in New Jersey rocks of the right age. The most common animal in a careful one square metre dig. The shape list has none for shellfish. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+  "note": "Found in New Jersey rocks of the right age. The most common animal in a careful one square metre dig. The shape list has none for shellfish. How long it lives, grows and how fast it goes: carried over from living relatives, a guess. The species before the impact was mostly P. convexa, and after it P. dissimilaris."
  },
  {
   "id": "hoploparia-lobster",
@@ -11159,7 +11159,7 @@
  {
   "id": "columnar-cactus",
   "name": "Columnar cactus",
-  "latin": "Pachycereeae",
+  "latin": "Cactaceae",
   "shape": "cactus",
   "high": [
    4,
@@ -11581,7 +11581,7 @@
    "skin-mammal"
   ],
   "look": "Plain sand colour. The male has a mane from pale gold to nearly black.",
-  "say": "Lions live in family groups and rest for about twenty hours a day. They also once lived in North Africa, Greece and across to India.",
+  "say": "Lions live in family groups and rest for about twenty hours a day. They once lived in North Africa and Greece too, and a few hundred are left in India.",
   "sure": "modelled",
   "sources": [
    "serengeti-wikiwand",
@@ -13668,7 +13668,7 @@
   "sources": [
    "general-knowledge"
   ],
-  "note": "Size, life, colour and speed are general knowledge of the living kind; no source was opened for them."
+  "note": "Size, life, colour and speed are general knowledge of the living kind; no source was opened for them. The wild horses of Europe were gone by about 1880, and those of Mongolia by about 1969. They have been put back there since the 1990s."
  },
  {
   "id": "saiga",
