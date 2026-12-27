@@ -111,8 +111,9 @@ export function settingAt(t: Tables, s: Spot): Found | undefined {
   };
 }
 
-/** What a cover looks like from far off. Open land is none of them. */
-const LIKE: Partial<Record<Cover, 'wood' | 'field' | 'town' | 'water'>> = {
+type Looks = 'wood' | 'field' | 'town' | 'water' | 'sand' | 'rock' | 'ice' | 'marsh';
+/** What a cover looks like from far off. Open land is none of them, and goes by what its ground is made of. */
+const LIKE: Partial<Record<Cover, Looks>> = {
   forest: 'wood',
   swamp: 'wood',
   orchard: 'wood',
@@ -121,6 +122,20 @@ const LIKE: Partial<Record<Cover, 'wood' | 'field' | 'town' | 'water'>> = {
   river: 'water',
   sea: 'water',
 };
+const BARE: Readonly<Record<string, Looks>> = {
+  sand: 'sand',
+  granite: 'rock',
+  schist: 'rock',
+  basalt: 'rock',
+  lava: 'rock',
+  'stone-cobble': 'rock',
+  ice: 'ice',
+  snow: 'ice',
+  'sea-ice': 'ice',
+  mud: 'marsh',
+};
+const looksOf = (cover: Cover, ground: string): Looks | undefined =>
+  cover === 'sea' && (ground === 'ice' || ground === 'sea-ice') ? 'ice' : (LIKE[cover] ?? BARE[ground]);
 /** What one goes into where nothing stands. */
 const MADE: Readonly<Record<string, string>> = {
   mud: 'soil',
@@ -180,7 +195,7 @@ export function rulesFor(t: Tables, found: Found) {
             : { cover: d.cover, line: d.along, wide: d.wide },
         ),
         patches: patches.map((p) => {
-          const like = LIKE[p.cover];
+          const like = looksOf(p.cover, p.ground);
           return {
             cover: p.cover,
             ...(like ? { like } : {}),
@@ -189,7 +204,11 @@ export function rulesFor(t: Tables, found: Found) {
             wide: middle(p.across),
             // with no water drawn, the low ground is where the wet places are
             lies: p.lies === 'water' && !wet ? ('low' as const) : p.lies,
-            holds: p.holds.map((h) => ({ kind: h.kind, many: middle(h.many) })),
+            holds: p.holds.map((h) => ({
+              ...{ kind: h.kind, many: middle(h.many) },
+              ...(h.from === undefined ? {} : { from: h.from }),
+              ...(h.to === undefined ? {} : { to: h.to }),
+            })),
             ...(p.plan && 'streets' in p.plan ? { plan: p.plan } : {}),
           };
         }),

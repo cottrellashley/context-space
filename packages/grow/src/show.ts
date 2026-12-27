@@ -1,4 +1,5 @@
 import { SIDE } from './cells.ts';
+import { RIVERS } from './ground.ts';
 import { TILE } from './sown.ts';
 
 /**
@@ -17,6 +18,22 @@ export const drawn = (high: number, far: number, fine: number, least = 13): numb
 /** How much of its height it has at a date, and 0 before it came and after it went. */
 export const grown = (year: number, from: number, to: number, grows = 0): number =>
   year < from || year > to ? 0 : grows ? 1 - (1 - Math.min(1, (year - from) / grows)) ** 2 : 1;
+
+/** How much of a sort of river is drawn where a pixel is so many metres wide. Brooks would make far land one grey. */
+export const flows = (sort: number, pixel: number): number =>
+  ease((Math.log2(RIVERS[sort]!.apart / pixel) - 4.3) / 1.6);
+
+/**
+ * How much of a spot is river, from 0 to 1, for a shader. It takes what a tile has in `aside` and `half`, and how many metres
+ * a pixel is wide there. A river that is finer than a pixel is still drawn as a line, as on a map.
+ */
+export const RIVERED = `
+float rivered(vec4 aside, vec4 half_, float pixel) {
+  vec4 strong = smoothstep(0., 1., (log2(vec4(${RIVERS.map((r) => r.apart.toFixed(1)).join(', ')}) / pixel) - 4.3) / 1.6) * step(.01, half_);
+  vec4 bank = abs(aside) - max(half_, vec4(.55 * pixel)), wet = strong * smoothstep(.5 * pixel, -.5 * pixel, bank);
+  return max(max(wet.x, wet.y), max(wet.z, wet.w));
+}
+`;
 
 /** The first two for a shader. */
 export const SHOWN = `
