@@ -80,6 +80,8 @@ import {
   waysAt,
 } from './places.ts';
 import { plainPage, recorded } from './plain.ts';
+import { Portals } from './portals/index.ts';
+import { Key } from './portals/key.ts';
 import { BALL, SKY } from './shaders.ts';
 import { ideaFor, ruleFor } from './sides.ts';
 import { Site } from './site.ts';
@@ -623,7 +625,8 @@ function pace(): (ago: number) => number {
     const drift = clamp(((h / focal) * 42) / 0.05, 1e5, 1.9e7);
     const share = smooth(9.6, 8.5, Math.log10(h));
     const u = under();
-    const states = universe.shows('state') ? [...people, ...nationsPace([u.lon, u.lat], u.wide)] : [];
+    const states =
+      universe.shows('state') || portals.land ? [...people, ...nationsPace([u.lon, u.lat], u.wide)] : [];
     const own = guests.flatMap((g) => g.spans?.(view()) ?? []);
     // where the land lay before two billion years ago is not known, so there is less to watch
     parts.push({
@@ -746,6 +749,7 @@ const sky = new Sky(chip, phone);
 const around = new Around(chip);
 around.read().catch(() => {});
 const earth = new Earth(chip);
+const portals = new Portals();
 let land = new Ground(chip);
 /** The ground of the age that was left last, as it was then, or of the one that somebody is on the way to. */
 let other: Ground | undefined;
@@ -829,7 +833,7 @@ const widest = (t: number): number => (t < -7.59e9 ? 256 * SUN : wide('sun', t))
 const taken = (): { x: number; y: number; w: number; h: number }[] =>
   [
     ...document.querySelectorAll(
-      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot',
+      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #key, #foot',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -1275,7 +1279,8 @@ function draw(dt: number): void {
           size: angular,
           ago: Math.max(is.ago, 0),
           soft: clamp(is.running || held ? v * 0.3 : 1, 1, 14),
-          states: universe.shows('state'),
+          states: universe.shows('state') || portals.land,
+          tints: portals.tints(NOW - is.ago, dark),
           fade: smooth(26, 60, size),
           dt,
         });
@@ -1953,6 +1958,7 @@ function layMap(): void {
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
+const key = new Key($('#key'), (idea) => portals.open(idea));
 
 /** This view has an address, and the browser keeps those of the ones before it. So its Back is the only one there is. */
 function keepAddress(link = universe.address): void {
@@ -2111,6 +2117,7 @@ function tell(dt = 0): void {
   // inside of a leaf or a stone there is nothing to choose between
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip && !inside;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
+  key.show(looking ? portals.key(NOW - is.ago, dark) : [], universe.state.picked);
   $('#tape').setAttribute('aria-valuetext', $('#date b').textContent ?? '');
 }
 
@@ -2586,7 +2593,7 @@ function frame(t: number): void {
   requestAnimationFrame(frame);
 }
 place();
-guests.push(nations(earth));
+guests.push(portals, nations(earth, portals));
 for (const g of guests) g.wake?.(world);
 eye.high = 6e7;
 eye.stand = standing('earth', START);

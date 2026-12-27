@@ -107,19 +107,37 @@ export function reached(subject: Subject, year: number): Met[] {
   );
 }
 
-/** The first states that an idea held in, as far as that is written down and more than likely, in the order of time. */
-export function firsts(idea: string, most = 6): { readonly state: string; readonly year: number }[] {
+/** The study that says how states were ruled begins here, so nothing in it is known to have begun in this year. */
+export const STUDY = 1789;
+const runsOf = (idea: string): { state: string; run: Run; first: boolean }[] => {
   const subject = under(idea);
   const kinds = subject?.kinds.filter((k) => k.idea === idea) ?? [];
   // where every kind is about the same idea none of them stands for it, and the last is what it leads to
   const wanted = new Set((kinds.length === subject?.kinds.length ? kinds.slice(-1) : kinds).map((k) => k.id));
-  return Object.entries(lands[subject?.id ?? ''] ?? {})
-    .flatMap(([state, runs]) => {
-      const first = runs.find((r) => !r[3] && r[2].split(' ').some((id) => wanted.has(id)));
-      return first ? [{ state, year: first[0] }] : [];
-    })
-    .sort((a, b) => a.year - b.year)
-    .slice(0, most);
+  return Object.entries(lands[subject?.id ?? ''] ?? {}).flatMap(([state, runs]) => {
+    const i = runs.findIndex((r) => r[2].split(' ').some((id) => wanted.has(id)));
+    return i < 0 ? [] : [{ state, run: runs[i]!, first: i === 0 }];
+  });
+};
+/** Since when there has been an idea, as far as it is told of here. */
+export const since = (idea: string): number =>
+  Math.min(...(ideaOf(idea)?.marks ?? []).map((m) => m.from), ...runsOf(idea).map((r) => r.run[0]));
+/**
+ * The first states that an idea held in, in the order of time. There are none for an idea that is older than what is
+ * written down, because nobody can say here who was the first.
+ */
+export function firsts(idea: string, most = 6): { readonly state: string; readonly year: number }[] {
+  const all = runsOf(idea);
+  const politics = under(idea)?.id === 'politics';
+  if (politics && all.some(({ run }) => run[0] <= STUDY)) return [];
+  return (
+    all
+      // what a state had as soon as it was counted it may have had long before
+      .filter(({ run, first }) => !run[3] && !(first && under(idea)?.id === 'economics'))
+      .map(({ state, run }) => ({ state, year: run[0] }))
+      .sort((a, b) => a.year - b.year)
+      .slice(0, most)
+  );
 }
 /**
  * In how many states an idea held at a date, out of all those of which anything is written down, or nothing if there are

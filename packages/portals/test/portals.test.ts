@@ -5,7 +5,17 @@ import { describe, expect, it } from 'vitest';
 import borders from '../../assets/src/history/data/borders.json' with { type: 'json' };
 import land from '../src/data/land.json' with { type: 'json' };
 import reigns from '../src/data/rulers.json' with { type: 'json' };
-import { firsts, ideaOf, known, reached, rulerOf, shareOf, subjectOf, subjects } from '../src/index.ts';
+import {
+  firsts,
+  ideaOf,
+  known,
+  reached,
+  rulerOf,
+  shareOf,
+  since,
+  subjectOf,
+  subjects,
+} from '../src/index.ts';
 
 const states = new Set(borders.polities.map((p) => p.id));
 const politics = subjectOf('politics')!;
@@ -38,8 +48,7 @@ describe('the ideas', () => {
     }
   });
   it('can each be seen on the Earth, by a place or by the land', () => {
-    for (const s of subjects)
-      for (const i of s.ideas) expect(i.marks.length + firsts(i.id).length, i.id).toBeGreaterThan(0);
+    for (const s of subjects) for (const i of s.ideas) expect(Number.isFinite(since(i.id)), i.id).toBe(true);
   });
   it('are led to by every kind of land', () => {
     for (const s of subjects) for (const k of s.kinds) expect(ideaOf(k.idea), k.id).toBeDefined();
@@ -81,6 +90,15 @@ describe('the land', () => {
     expect(shareOf('stoicism', 100)).toBeUndefined();
     expect(shareOf('economic-growth', 2000)).toBeUndefined();
     expect(law.kinds.reduce((n, k) => n + shareOf(k.idea, 1900)!.share, 0)).toBeGreaterThanOrEqual(1);
+  });
+});
+
+describe('the first states', () => {
+  it('are told of only where the beginning is known', () => {
+    expect(firsts('monarchy')).toEqual([]);
+    const one = firsts('one-party-rule');
+    expect(one.length).toBeGreaterThan(2);
+    expect(one[0]!.year).toBeGreaterThan(1900);
   });
 });
 
