@@ -88,7 +88,7 @@ export const makeRun = async (
     return {
       ...{ room: r, now },
       light: { sun: SUN, sunlight: SUNLIGHT, sky: [0.004, 0.004, 0.005], exposure, night: 1 },
-      things: [{ brush, pose: { at: [0, 0, 0], axes: STRAIGHT, by: 1 / across }, state }],
+      things: [{ brush, pose: () => ({ at: [0, 0, 0], axes: STRAIGHT, by: 1 / across }), state }],
       shaded: { half: [7 / across, 7 / across], low: -2 / across, high: 2 / across },
       hollow: 0.01,
     };

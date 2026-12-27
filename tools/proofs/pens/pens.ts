@@ -100,9 +100,9 @@ export const pensOf = async (
     }),
   );
   return (pass) => {
-    const [room_, things] = painter.sets;
-    pass.setBindGroup(0, room_);
-    pass.setBindGroup(1, things!, [0]);
+    const [room_, things] = painter.sets!;
+    pass.setBindGroup(0, room_, [0]);
+    pass.setBindGroup(1, things, [0]);
     pass.setBindGroup(2, brush.lists.set);
     for (const { pipe, count, corners } of pens) {
       pass.setPipeline(pipe);

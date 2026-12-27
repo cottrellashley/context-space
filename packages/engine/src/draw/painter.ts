@@ -1,7 +1,11 @@
-import type { Moment, Now, State, Vec3 } from '@hkp/contract';
+import type { Moment, Now, Point, State, Vec3 } from '@hkp/contract';
 import { into, long, type Pose, unit } from '../maths.ts';
+import { DOTS, type Page, type Place, SPARE } from '../page/page.ts';
+import { type Pace, Plates } from '../page/plates.ts';
 import { clipOf, type Room } from '../where/room.ts';
-import { type Brush, compiled, DEPTH, LAYERS, type Tray } from './brush.ts';
+import { type Brush, compiled, DEPTH, type For, LAYERS, type Tray } from './brush.ts';
+import { chanceOnChip, paperAt } from './chance.ts';
+import { Row } from './row.ts';
 import { Timer } from './timer.ts';
 import { inkShader, structsOf } from './words.ts';
 
@@ -17,15 +21,23 @@ export interface Daylight {
   readonly night: number;
 }
 
-/** What lays a thing down. `shade` says for which of the two pictures of the shade it is asked. */
+/** What lays a thing down. */
 export type Lays = Pick<Brush, 'draw' | 'size' | 'structs'>;
 
 /** One thing that is there. */
 export interface Drawn {
   readonly brush: Lays;
-  /** How it lies in the room. */
-  readonly pose: Pose;
   readonly state: State;
+  /** How it lies in a room. */
+  readonly pose: (room: Room) => Pose;
+  /** For what stands on the ground and keeps still. What moves by the clock is drawn anew for every picture. */
+  readonly still?: {
+    readonly at: Point;
+    /** How far it reaches from there, in metres. */
+    readonly reach: number;
+    /** Says what it looks like. For as long as this is the same, so is the thing. */
+    readonly key: string;
+  };
 }
 
 /** All that a picture follows from. */
@@ -43,11 +55,22 @@ export interface Picture {
   readonly hollow: number;
 }
 
+const PACE: Pace = { most: 4, next: 1 };
 /** How many dots the pictures of the shade are wide. */
 const SHADE = 2048;
 
+/** How the page near the ground is kept. */
+export interface Keeps {
+  readonly page: Page;
+  /** How many plates there is room for. One takes about 3 MB. */
+  readonly plates: number;
+  /** Whether the lines of anything on the ground follow a rule of their own. */
+  readonly ruled?: boolean;
+}
+
 /**
- * Draws pictures. It keeps nothing from one to the next: a picture follows from what it is given, and from nothing else.
+ * Draws pictures. A picture follows from what it is given, and from nothing else. Near the ground it may keep what it has
+ * laid down before, but only as long as laying it down again would give the same.
  */
 export class Painter {
   readonly tray: Tray;
@@ -56,19 +79,17 @@ export class Painter {
   readonly #ink: GPURenderPipeline;
   readonly #layout: GPUBindGroupLayout;
   readonly #structs = structsOf();
-  readonly #room: GPUBuffer;
-  readonly #roomSet: GPUBindGroup;
+  /** The rooms that something is drawn in for a picture: that of the view, and one for each plate that is made. */
+  readonly #rooms: Row;
+  /** What is true of each thing in each of these rooms. */
+  readonly #things: Row;
   readonly #shade: GPUTexture;
+  #plates: Plates | undefined;
   #size: readonly [number, number] = [0, 0];
   #layers: readonly GPUTexture[] = [];
   #depth?: GPUTexture;
   #laid?: GPUBindGroup;
-  #things?: {
-    readonly buffer: GPUBuffer;
-    readonly set: GPUBindGroup;
-    readonly each: number;
-    readonly count: number;
-  };
+  #last?: readonly [GPUBindGroup, GPUBindGroup];
   readonly #compare: GPUSampler;
   /** How many bytes the pictures take that are as large as the screen. */
   bytes = 0;
@@ -80,21 +101,16 @@ export class Painter {
     this.#ink = ink;
     this.#layout = layout;
     this.timer = new Timer(device);
-    this.#room = device.createBuffer({
-      ...{ size: this.#structs.get('Room').size, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST },
-    });
     const smooth = { magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear' } as const;
-    this.#roomSet = device.createBindGroup({
-      layout: tray.room,
-      entries: [
-        { binding: 0, resource: { buffer: this.#room } },
-        { binding: 1, resource: device.createSampler(smooth) },
-        {
-          binding: 2,
-          resource: device.createSampler({ ...smooth, addressModeU: 'repeat', addressModeV: 'repeat' }),
-        },
-      ],
-    });
+    this.#rooms = new Row(device, tray.room, [
+      { binding: 1, resource: device.createSampler(smooth) },
+      {
+        binding: 2,
+        resource: device.createSampler({ ...smooth, addressModeU: 'repeat', addressModeV: 'repeat' }),
+      },
+      { binding: 3, resource: chanceOnChip(device).createView() },
+    ]);
+    this.#things = new Row(device, tray.thing);
     this.#shade = device.createTexture({
       ...{ size: [SHADE, SHADE, 2], format: DEPTH },
       usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.TEXTURE_BINDING,
@@ -109,9 +125,10 @@ export class Painter {
     const { VERTEX, FRAGMENT } = GPUShaderStage;
     const room = device.createBindGroupLayout({
       entries: [
-        { binding: 0, visibility: VERTEX | FRAGMENT, buffer: { type: 'uniform' } },
+        { binding: 0, visibility: VERTEX | FRAGMENT, buffer: { type: 'uniform', hasDynamicOffset: true } },
         { binding: 1, visibility: VERTEX | FRAGMENT, sampler: { type: 'filtering' } },
         { binding: 2, visibility: VERTEX | FRAGMENT, sampler: { type: 'filtering' } },
+        { binding: 3, visibility: VERTEX | FRAGMENT, texture: { sampleType: 'float' } },
       ],
     });
     const thing = device.createBindGroupLayout({
@@ -165,135 +182,206 @@ export class Painter {
     return this.#depth ? [...this.#layers, this.#depth] : [];
   }
 
-  /** What the last picture was drawn with, for whoever draws over it: the room, and all things in one row. */
-  get sets(): readonly [room: GPUBindGroup, things: GPUBindGroup | undefined] {
-    return [this.#roomSet, this.#things?.set];
+  /** What the last picture was drawn with, for whoever draws over it: its room, and its things. Both begin at 0. */
+  get sets(): readonly [room: GPUBindGroup, things: GPUBindGroup] | undefined {
+    return this.#last;
   }
 
-  /** Draws a picture so many pixels wide and high. */
-  paint(target: GPUTextureView, width: number, height: number, picture: Picture): void {
+  /** From now on it keeps the page near the ground in plates, or no longer if nothing is given. */
+  async keep(keeps?: Keeps): Promise<void> {
+    const { page, plates = 0, ruled = false } = keeps ?? {};
+    const next = page && (await Plates.make(this.tray, page, this.#structs, plates, ruled));
+    this.#plates?.destroy();
+    this.#plates = next || undefined;
+  }
+
+  /** The plates that it keeps, if any. */
+  get plates(): Plates | undefined {
+    return this.#plates;
+  }
+
+  /**
+   * Draws a picture so many pixels wide and high. `pace` says how many plates it may make for it. What it gives back is how
+   * many are still missing. Until they are there, coarser ones stand in, and the picture should be drawn again.
+   */
+  paint(target: GPUTextureView, width: number, height: number, picture: Picture, pace: Pace = PACE): number {
     this.#resize(width, height);
-    this.#writeRoom(picture, width, height);
-    const at = this.#writeThings(picture);
+    this.#rooms.clear();
+    this.#things.clear();
+    const { room, things } = picture;
+    // the plates hold the ground as a page, and what stands still on it
+    const plates = room.flat === 1 ? this.#plates : undefined;
+    const still = plates ? things.filter((t) => t.still) : [];
+    const lively = plates ? things.filter((t) => !t.still) : things;
+    const plan = plates?.plan(room, [width, height], { on: (place) => keyOf(plates, still, place) }, pace);
+
+    const view = this.#writeRoom(picture, room, [width, height]);
+    const own = new Map(things.map((t, i) => [t, this.#writeThing(picture, room, height, t, i + 1)]));
+    const orders = (plan?.make ?? []).map((order) => {
+      const on = still.filter((t) => plates!.page.touches(order.place, t.still!.at, t.still!.reach));
+      const high = on.reduce((sum, t) => sum + (t.still!.at[2] ?? 0), 0) / Math.max(on.length, 1);
+      const at = plates!.page.room(room.in, order.place, high);
+      const size = [DOTS + 2 * SPARE, plates!.page.rows + 2 * SPARE] as const;
+      return {
+        order,
+        room: this.#writeRoom(picture, at, size),
+        things: on.map((t) => ({ t, at: this.#writeThing(picture, at, size[1], t, things.indexOf(t) + 1) })),
+      };
+    });
+    const [rooms, all] = [this.#rooms.send(), this.#things.send()];
+    this.#last = [rooms, all];
+
     const encoder = this.#device.createCommandEncoder();
-    const lay = (pass: GPURenderPassEncoder, shade?: number) => {
-      pass.setBindGroup(0, this.#roomSet);
-      for (const [i, { brush }] of picture.things.entries()) {
-        pass.setBindGroup(1, this.#things!.set, [at[i]!]);
-        brush.draw(pass, shade);
+    const lay = (
+      pass: GPURenderPassEncoder,
+      at: number,
+      list: Iterable<readonly [Drawn, number]>,
+      to: For,
+    ) => {
+      pass.setBindGroup(0, rooms, [at]);
+      for (const [t, offset] of list) {
+        pass.setBindGroup(1, all, [offset]);
+        t.brush.draw(pass, to);
       }
-      pass.end();
     };
-    for (const shade of [0, 1]) {
-      const view = this.#shade.createView({ dimension: '2d', baseArrayLayer: shade, arrayLayerCount: 1 });
-      lay(
-        encoder.beginRenderPass({
-          ...this.timer.pass(shade ? 'the sky from above' : 'shadows'),
-          colorAttachments: [],
-          depthStencilAttachment: { view, depthClearValue: 0, depthLoadOp: 'clear', depthStoreOp: 'store' },
-        }),
-        shade,
-      );
-    }
-    lay(
-      encoder.beginRenderPass({
-        ...this.timer.pass('laying down'),
-        colorAttachments: this.#layers.map((t) => ({
-          ...{ view: t.createView(), loadOp: 'clear' as const, storeOp: 'store' as const },
-        })),
+    for (const [i, to] of (['lamp', 'above'] as const).entries()) {
+      const layer = this.#shade.createView({ dimension: '2d', baseArrayLayer: i, arrayLayerCount: 1 });
+      const pass = encoder.beginRenderPass({
+        ...this.timer.pass(i ? 'the sky from above' : 'shadows'),
+        colorAttachments: [],
         depthStencilAttachment: {
-          ...{ view: this.#depth!.createView(), depthClearValue: 0 },
+          ...{ view: layer, depthClearValue: 0 },
           ...{ depthLoadOp: 'clear', depthStoreOp: 'store' },
         },
-      }),
+      });
+      lay(pass, view, own, to);
+      pass.end();
+    }
+    for (const { order, room: at, things: on } of orders) {
+      const pass = encoder.beginRenderPass(plates!.laying(this.timer.pass('laying plates')));
+      lay(
+        pass,
+        at,
+        on.map((o) => [o.t, o.at] as const),
+        'plate',
+      );
+      pass.end();
+      plates!.finish(
+        encoder,
+        order,
+        (p) => p.setBindGroup(0, rooms, [at]),
+        () => this.timer.pass('finishing plates'),
+      );
+    }
+    const laying = encoder.beginRenderPass({
+      ...this.timer.pass('laying down'),
+      colorAttachments: this.#layers.map((t) => ({
+        ...{ view: t.createView(), loadOp: 'clear' as const, storeOp: 'store' as const },
+      })),
+      depthStencilAttachment: {
+        ...{ view: this.#depth!.createView(), depthClearValue: 0 },
+        ...{ depthLoadOp: 'clear', depthStoreOp: 'store' },
+      },
+    });
+    laying.setBindGroup(0, rooms, [view]);
+    plates?.lay(laying);
+    lay(
+      laying,
+      view,
+      lively.map((t) => [t, own.get(t)!] as const),
+      'screen',
     );
+    laying.end();
     const last = encoder.beginRenderPass({
       ...this.timer.pass('light and ink'),
       colorAttachments: [{ view: target, loadOp: 'clear', storeOp: 'store' }],
     });
     last.setPipeline(this.#ink);
-    last.setBindGroup(0, this.#roomSet);
+    last.setBindGroup(0, rooms, [view]);
     last.setBindGroup(1, this.#laid!);
     last.draw(3);
     last.end();
     const timed = this.timer.end(encoder);
     this.#device.queue.submit([encoder.finish()]);
     timed();
+    return plan?.left ?? 0;
   }
 
-  #writeRoom({ room: r, now, light, shaded, hollow }: Picture, width: number, height: number): void {
-    const bytes = new DataView(new ArrayBuffer(this.#structs.get('Room').size));
+  /** Writes down a room, and says where in the row it lies. */
+  #writeRoom(
+    { now, light, shaded, hollow }: Picture,
+    r: Room,
+    [width, height]: readonly [number, number],
+  ): number {
+    const { at, bytes } = this.#rooms.add(this.#structs.get('Room').size);
     const suns = shadeOf(light.sun, shaded);
     const above = shadeOf([0, 0, 1], shaded);
-    this.#structs.write(bytes, 0, 'Room', {
+    const fine = Math.max(1, height / 900);
+    this.#structs.write(bytes, at, 'Room', {
       ...{ clip: clipOf(r), right: r.right, up: r.up, toward: r.toward, near: r.near },
       ...{ wide: r.wide, high: r.high, deep: r.deep, size: [width, height] },
       ...{ sun: light.sun, sunlight: light.sunlight, sky: light.sky, exposure: light.exposure },
-      ...{ night: light.night, fine: Math.max(1, height / 900), beat: now.beat, metres: r.pose.by },
+      ...{ night: light.night, fine, beat: now.beat, metres: r.pose.by, base: r.globe?.at[2] ?? 0 },
       ...{ dot_: [suns.dot, above.dot], reach: [0, hollow] },
+      ...this.#paper(r, [width, height], fine),
     });
-    const { at } = this.#structs.get('Room').fields.get('shade')!;
-    for (const [i, v] of [...suns.matrix, ...above.matrix].entries()) bytes.setFloat32(at + i * 4, v, true);
-    this.#device.queue.writeBuffer(this.#room, 0, bytes.buffer as ArrayBuffer);
+    const { at: shade } = this.#structs.get('Room').fields.get('shade')!;
+    for (const [i, v] of [...suns.matrix, ...above.matrix].entries())
+      bytes.setFloat32(at + shade + i * 4, v, true);
+    return at;
   }
 
-  /** Writes what is true for each thing, and says where in the row it lies. */
-  #writeThings({ things, now, room, light }: Picture): readonly number[] {
-    const { minUniformBufferOffsetAlignment: step } = this.#device.limits;
-    let end = 0;
-    const at = things.map(({ brush }) => {
-      const here = end;
-      end += Math.ceil(brush.size / step) * step;
-      return here;
-    });
-    const each = Math.max(256, ...things.map(({ brush }) => brush.size));
-    if (!this.#things || this.#things.count < end + each || this.#things.each < each) {
-      this.#things?.buffer.destroy();
-      const count = Math.ceil((end + each) * 1.5);
-      const buffer = this.#device.createBuffer({
-        ...{ size: count, usage: GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST },
-      });
-      const set = this.#device.createBindGroup({
-        layout: this.tray.thing,
-        entries: [{ binding: 0, resource: { buffer, size: each } }],
-      });
-      this.#things = { buffer, set, each, count };
-    }
-    const bytes = new DataView(new ArrayBuffer(end));
-    for (const [i, { brush, pose, state }] of things.entries()) {
-      const metres = pose.by * room.pose.by;
-      const back = (v: Vec3): Vec3 => into(pose.axes, v);
-      const sun = back(light.sun);
-      const from = back([-pose.at[0], -pose.at[1], -pose.at[2]]).map((v) => v / pose.by) as unknown as Vec3;
-      const behind = back(room.toward);
-      const off = room.near > 0 ? 1 / room.near / pose.by : 0;
-      brush.structs.write(bytes, at[i]!, 'Its', {
-        thing: {
-          ...{ scale: pose.by, metres, number: i + 1 },
-          now: {
-            ...{ pace: now.pace, shutter: now.shutter, beat: now.beat, stands: now.stands },
-            ...{ across: now.across, here: 1, size: (pose.by * this.#size[1] * room.high) / 1 },
-          },
-          eye: {
-            at: from.map((v, k) => v - behind[k]! * off),
-            ...{ pixel: pixelOf(room, this.#size[1]) * (room.near > 0 ? room.near : 1 / pose.by) },
-            ...{ toward: behind, unit: metres, up: back(room.up), parallel: room.near > 0 ? 0 : 1 },
-          },
-          lamp: { toward: sun, light: light.sunlight, at: sun.map((v) => v * 1e6), wide: 0.004_65 },
+  /** Where the paper lies under a picture. On the page it lies still on the ground. */
+  #paper(r: Room, size: readonly [number, number], fine: number) {
+    if (r.flat < 1 || !this.#plates) return paperAt(0, 0, 1, 150 * fine);
+    const { right, ahead, half, pixel } = this.#plates.page.seen(r, size);
+    return paperAt(right - half[0], (ahead + half[1]) * this.#plates.page.slant, pixel, 150 * fine);
+  }
+
+  /** Writes down what is true of a thing in a room, and says where in the row it lies. */
+  #writeThing({ now, light }: Picture, room: Room, height: number, thing: Drawn, number: number): number {
+    const { brush, state } = thing;
+    const { at, bytes } = this.#things.add(brush.size);
+    const pose = thing.pose(room);
+    const metres = pose.by * room.pose.by;
+    const back = (v: Vec3): Vec3 => into(pose.axes, v);
+    const sun = back(light.sun);
+    const from = back([-pose.at[0], -pose.at[1], -pose.at[2]]).map((v) => v / pose.by) as unknown as Vec3;
+    const behind = back(room.toward);
+    const off = room.near > 0 ? 1 / room.near / pose.by : 0;
+    brush.structs.write(bytes, at, 'Its', {
+      thing: {
+        ...{ scale: pose.by, metres, number },
+        now: {
+          ...{ pace: now.pace, shutter: now.shutter, beat: now.beat, stands: now.stands },
+          ...{ across: now.across, here: 1, size: pose.by * height * room.high },
         },
-        state,
-      });
-      const o = at[i]! + brush.structs.get('Thing').fields.get('out_')!.at;
-      for (let row = 0; row < 3; row++) {
-        for (let k = 0; k < 3; k++)
-          bytes.setFloat32(o + (row * 4 + k) * 4, pose.axes[k]![row]! * pose.by, true);
-        bytes.setFloat32(o + (row * 4 + 3) * 4, pose.at[row]!, true);
-      }
+        eye: {
+          at: from.map((v, k) => v - behind[k]! * off),
+          ...{ pixel: pixelOf(room, height) * (room.near > 0 ? room.near : 1 / pose.by) },
+          ...{ toward: behind, unit: metres, up: back(room.up), parallel: room.near > 0 ? 0 : 1 },
+        },
+        lamp: { toward: sun, light: light.sunlight, at: sun.map((v) => v * 1e6), wide: 0.004_65 },
+      },
+      state,
+    });
+    const o = at + brush.structs.get('Thing').fields.get('out_')!.at;
+    for (let row = 0; row < 3; row++) {
+      for (let k = 0; k < 3; k++)
+        bytes.setFloat32(o + (row * 4 + k) * 4, pose.axes[k]![row]! * pose.by, true);
+      bytes.setFloat32(o + (row * 4 + 3) * 4, pose.at[row]!, true);
     }
-    if (end) this.#device.queue.writeBuffer(this.#things.buffer, 0, bytes.buffer as ArrayBuffer);
     return at;
   }
 }
+
+/** What is seen on a plate, and what each thing there looks like. */
+const keyOf = (plates: Plates, still: readonly Drawn[], place: Place): string =>
+  still
+    .flatMap((t, i) =>
+      plates.page.touches(place, t.still!.at, t.still!.reach) ? [`${i}:${t.still!.key}`] : [],
+    )
+    .join(' ');
 
 /** How wide a pixel is at the middle of the room. */
 const pixelOf = (r: Room, height: number): number => 2 / (r.high * height);

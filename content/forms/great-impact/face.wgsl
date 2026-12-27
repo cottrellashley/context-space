@@ -61,7 +61,7 @@ fn v_toward(body: u32, t: u32) -> vec3f {
 }
 
 /// Heat, where the rock lay on its own world, and how well that is still known. Smooth between the directions.
-fn told(body: u32, uv: vec2f) -> vec3f {
+fn heard(body: u32, uv: vec2f) -> vec3f {
   let b = round_about(state.hour);
   let n = sides(body);
   let at = uv * f32(n - 1u);
@@ -84,7 +84,7 @@ fn told(body: u32, uv: vec2f) -> vec3f {
 
 fn surface(at: Point) -> Surface {
   let body = u32(at.colour.r * 255.0 + 0.5);
-  let t = told(body, at.uv);
+  let t = heard(body, at.uv);
   let heat = kelvin(t.x);
   var s = plain(mix(vec3f(0.17, 0.15, 0.14), vec3f(0.11, 0.115, 0.125), smoothstep(1.35, 1.5, length(at.at))), at.normal);
   s.rough = 0.95;

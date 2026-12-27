@@ -34,10 +34,7 @@ struct Seen {
   return o;
 }
 
-@fragment fn solid_seen(v: Seen, @builtin(front_facing) front: bool) -> Layers {
-  begin();
-  let r = to_room(v.at);
-  let wide = width_at(r) / its.thing.scale;
+fn point_of(v: Seen, r: vec3f, front: bool) -> Point {
   var at: Point;
   at.at = v.at;
   at.rest = v.rest;
@@ -45,40 +42,57 @@ struct Seen {
   at.uv = v.uv;
   at.colour = v.colour;
   at.toward = from_room(eye_from(r));
-  at.pixel = wide;
+  at.pixel = width_at(r) / its.thing.scale;
   at.front = front;
+  return at;
+}
+
+/// To the screen.
+@fragment fn solid_seen(v: Seen, @builtin(front_facing) front: bool) -> Layers {
+  begin();
+  let at = point_of(v, to_room(v.at), front);
   let s = surface(at);
   if (CUT && s.cover < 0.5) { discard; }
 
-  let m = its.thing.metres;
-  let p = v.at * m;
+  let p = v.at * its.thing.metres;
   let slanted = dot(p, SLANTED);
-  let per = array<vec2f, 4>(change(s.rule.x), change(s.rule.y), change(p.z), change(slanted));
-  let need = pen(s, v.rest * m, eased(0.86, 0.97, abs(at.normal.z)),
-    vec4f(s.rule, length(per[0]), length(per[1])), vec2f(p.z, length(per[2])), vec2f(slanted, length(per[3])), wide * m);
+  let loose = drift(v.screen.xy);
+  let level = level_lines(vec2f(p.z, change(p.z)), vec2f(slanted, change(slanted)), level_of(at.normal), loose);
+  let own = own_lines(vec2f(s.rule.x, change(s.rule.x)), vec2f(s.rule.y, change(s.rule.y)), loose);
+  let line = select(select(level, own, s.rule.x < 1e29), NO_LINE, s.hand == BARE);
 
-  let n = turned_to_room(s.normal);
-  let blot = blots(v.rest * m, wide * m);
-  // the colour of what comes to be runs in from one side
-  let ran = 0.5 + 0.5 * blot;
-  let laid = eased(0.0, 0.1, s.made * 1.52 - 0.42 - ran);
-  let begun = mix(eased(0.0, 0.1, s.made * 1.8 - ran * 0.8), 1.0, laid);
   var o: Layers;
   o.colour = vec4f(s.colour, s.open);
-  o.face = folded(normalize(n));
-  o.ink = vec4f(clamp(mix(1.0, need, begun), 0.0, 1.0), 0.5 + 0.5 * blot, laid, 1.0);
-  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), false);
-  if (grey(s.glow) > 0.0) {
+  o.face = folded(normalize(turned_to_room(s.normal)));
+  o.ink = vec4f(line, 0.0, s.made);
+  let glows = grey(s.glow) > 0.0;
+  o.what = named(its.thing.number, s.part, select(s.hand, GLOWS, glows), s.rough, grey(s.through), 1.0, false);
+  if (glows) {
     let lit = s.colour * lamp.light * max(dot(s.normal, lamp.toward), 0.0);
     o.colour = light_in(s.glow + lit, fract(52.9829189 * fract(dot(v.screen.xy, vec2f(0.06711056, 0.00583715)))));
-    o.what |= LIT;
   }
   return o;
 }
 
-/// How much a number changes from one pixel to the next, to the right and down.
-fn change(x: f32) -> vec2f {
-  return vec2f(dpdx(x), dpdy(x));
+/// To a plate.
+@fragment fn solid_kept(v: Seen, @builtin(front_facing) front: bool) -> Raw {
+  begin();
+  let r = to_room(v.at);
+  let s = surface(point_of(v, r, front));
+  if (CUT && s.cover < 0.5) { discard; }
+  var o: Raw;
+  o.colour = vec4f(s.colour, s.open);
+  o.face = folded(normalize(turned_to_room(s.normal)));
+  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), 1.0, true);
+  o.high = r.z * room.metres + room.base;
+  o.made = s.made;
+  o.rule = ruling(s.rule, dpdx(s.rule), dpdy(s.rule));
+  return o;
+}
+
+/// How much a number changes from one pixel to the next.
+fn change(x: f32) -> f32 {
+  return length(vec2f(dpdx(x), dpdy(x)));
 }
 
 /// The same shape, as the lamp sees it.

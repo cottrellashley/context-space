@@ -113,8 +113,7 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
 @fragment fn ink(@builtin(position) at: vec4f) -> @location(0) vec4f {
   let px = vec2i(at.xy);
   let z = textureLoad(l_depth, px, 0);
-  let q = at.xy / room.fine;
-  let tooth = noise(vec3f(q * 0.42, 1.0));
+  let tooth = textureSampleLevel(chance_, round_, at.xy / room.fine * 0.0066, 0.0).w;
   if (z <= 0.0) {
     return vec4f(mix(PAPER + 0.016 * tooth, NIGHT + 0.006 * tooth, room.night), 1.0);
   }
@@ -127,7 +126,7 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
 
   // light, as it is in nature
   let turned_ = dot(n, room.sun);
-  var lit = pen_.a;
+  var lit = lit_of(what);
   if (turned_ > 0.0 && grey(room.sunlight) > 1e-6) { lit *= past_things(p, n); }
   let open = colour.a * under_sky(p, n, at.xy);
   let level = room.sunlight * max(room.sun.z, 0.0) + room.sky;
@@ -138,13 +137,17 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
   let light = room.sunlight * lit * max(turned_, 0.0) + from_sky + from_ground
     + room.sunlight * lit * max(-turned_, 0.0) * through_;
 
-  let glows = (what & LIT) != 0u;
+  let glows = hand == GLOWS;
   let all = select(colour.rgb * light, light_out(colour), glows);
   // on the dark page light is drawn together, one stop for about every three, so that a dark rock beside a melted one is seen
   let c = shown(all * pow(max(grey(all), 1e-12), -0.36 * room.night) * room.exposure);
   let tone = grey(c);
-  let blot = pen_.g * 2.0 - 1.0;
-  let laid = pen_.b;
+  let loose = drift(at.xy);
+  let blot = loose.z;
+  // what comes to be is drawn as lines first, and then its colour runs in from one side
+  let ran = 0.5 + 0.5 * blot;
+  let laid = eased(0.0, 0.1, pen_.a * 1.52 - 0.42 - ran);
+  let begun = mix(eased(0.0, 0.1, pen_.a * 1.8 - ran * 0.8), 1.0, laid);
 
   // the wash
   let night = room.night;
@@ -153,12 +156,9 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
 
   // the lines: by day they are thicker where it is darker, and on the dark page where it is brighter
   let much = mix(0.80 * eased(0.70, 0.06, tone), eased(0.02, 0.75, tone), night);
-  // from no ink to all of it takes one pixel
-  let quick = 0.36 * APART * room.fine;
-  let one = clamp((much - pen_.r) * quick + 0.5, 0.0, 1.0) * clamp(much * quick * 4.0 / room.fine, 0.0, 1.0);
-  let shiver = vec2f(blot, fract(pen_.g * 7.0) - 0.5) * 0.7;
-  let rim = outline(px, p, n, what, shiver);
-  let line = max(select(one, 0.0, pen_.r >= 0.999), rim * mix(1.0, 0.75, night));
+  var rim = pen_.b;
+  if (!is_lined(what)) { rim = outline(px, p, n, what, loose.xy * 0.7); }
+  let line = max(ink_of(pen_.rg, much, press_of(loose)), rim * mix(1.0, 0.75, night)) * begun;
 
   hue = mix(vec3f(1.0), hue, laid);
   step_ = mix(select(0.92, 0.10, night > 0.5), step_, laid);

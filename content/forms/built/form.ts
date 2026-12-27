@@ -16,6 +16,7 @@ export interface Of {
 /** A thing made of parts, such as a building, a ship or a tool. Each part knows when it came and when it went. */
 export const built = ({ id, about, make, surface }: Of): Form => {
   const made = new Map<Grade, Built>();
+  let times: Changes | undefined;
   const at = (grade: Grade): Built => {
     const b = made.get(grade) ?? make(grade);
     made.set(grade, b);
@@ -25,6 +26,10 @@ export const built = ({ id, about, make, surface }: Of): Form => {
     ...{ id, about, unit: 'metre' },
     gives: { year: 'f32' },
     state: (now) => ({ year: yearOf(now.when) }),
+    holds: (now) => {
+      times ??= changesOf(at(2));
+      return holdsAt(times, yearOf(now.when));
+    },
     lists: { stones: { of: 'vec4f', count: at(2).parts * 4, make: () => at(2).rows } },
     parts: [
       {
@@ -37,6 +42,45 @@ export const built = ({ id, about, make, surface }: Of): Form => {
       },
     ],
   });
+};
+
+/** When parts are on their way, each while with how short a step has to be for nobody to see it, and when they are not. */
+interface Changes {
+  /** The ends of all whiles in which something moves or is drawn, in order. */
+  readonly at: readonly number[];
+  /** How many things are under way from each of them on. */
+  readonly busy: readonly number[];
+}
+
+const changesOf = ({ rows, parts }: Built): Changes => {
+  const ends = new Map<number, number>();
+  const count = (from: number, until: number): void => {
+    ends.set(from, (ends.get(from) ?? 0) + 1);
+    ends.set(until, (ends.get(until) ?? 0) - 1);
+  };
+  for (let i = 0; i < parts; i++) {
+    const [set, gone, back, until] = rows.subarray(i * ROW + 4, i * ROW + 8) as unknown as number[];
+    count(set! - SLOW, set!);
+    if (back! < NEVER) count(back! - SLOW, back!);
+    if (gone! < Math.min(back!, NEVER)) count(gone!, gone! + FALL);
+    if (until! < NEVER) count(until!, until!);
+  }
+  const at = [...ends.keys()].sort((a, b) => a - b);
+  let sum = 0;
+  return { at, busy: at.map((t) => (sum += ends.get(t)!)) };
+};
+
+/** From the last change to the next. While there is work going on it is a few days, and at rest never longer than wear takes. */
+const holdsAt = ({ at, busy }: Changes, year: number): readonly [from: number, until: number] => {
+  let [low, high] = [-1, at.length];
+  while (high - low > 1) {
+    const mid = (low + high) >> 1;
+    if (at[mid]! <= year) low = mid;
+    else high = mid;
+  }
+  const step = low >= 0 && busy[low]! > 0 ? SLOW / 8 : WEARS;
+  const from = Math.floor(year / step) * step;
+  return [Math.max(from, at[low] ?? from), Math.min(from + step, at[high] ?? from + step)];
 };
 
 /** The corners of all parts, in their places. `uv` has what the face shows and the number of the part. */
@@ -78,6 +122,10 @@ const staysOf = (row: Float32Array): Stay[] => {
 };
 /** How long a stone is drawn for before it is there. `DRAWING` in `built.wgsl`. */
 const SLOW = 0.09;
+/** How long one takes to fall. `LOWER` in `built.wgsl`. */
+const FALL = 0.012;
+/** In so many years the wind takes less from a stone than anybody sees. */
+const WEARS = 32;
 const NEVER = 1e8;
 
 /** Turned about x, then y, then z, row by row. `rolled` in `built.wgsl`. */
