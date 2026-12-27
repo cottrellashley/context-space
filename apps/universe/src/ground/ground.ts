@@ -6,7 +6,7 @@ import type { Chip, Program } from '../gl.ts';
 import { house, leaf, leaves, models, twig } from './models.ts';
 import { looks, nature } from './nature.ts';
 import { CORNER, chance, FIELD, type Setting, SPOT } from './setting.ts';
-import { LAND, STAND } from './shaders.ts';
+import { BANKS, LAND, STAND } from './shaders.ts';
 
 const EARTH = 6.371e6;
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */
@@ -42,6 +42,10 @@ interface Crowd {
   readonly two?: true;
 }
 const EACH = 12;
+/** Numbers for each point of the ground: 3 place, 3 normal, 4 cover, how far the bank is, and how soft the borders are. */
+const POINT = 12;
+/** From so many pixels on a thing is drawn with all its leaves, and below so many without an outline. */
+const [FINE, SMALL] = [110, 7];
 /** What lies round the tree over the spot is left free. */
 const FREE = 5;
 /** Points along one side of a tile, with one more all round that hangs down, so that no gap opens between two tiles. */
@@ -59,6 +63,28 @@ const blend = (a: Vec, b: Vec, u: number): Vec => [
   a[1] + (b[1] - a[1]) * u,
   a[2] + (b[2] - a[2]) * u,
 ];
+
+/** The known waters of each setting, as pieces of line in metres east and south of the spot. */
+const waters = nature.settings.map((s) => {
+  const home = frameAt(fromLonLat([SPOT.lon, SPOT.lat]));
+  const known = (s.known ?? []).filter((k) => k.cover === 'water' && k.line);
+  const lines = known.map((k) =>
+    k.line!.map((p) => {
+      const [east, north] = inFrame(home, fromLonLat(p), EARTH);
+      return [east, -north] as const;
+    }),
+  );
+  const parts = lines.flatMap((l) => l.slice(1).map((b, i) => [...l[i]!, ...b]));
+  if (parts.length > BANKS || known.length > 2)
+    throw new Error(`The waters of ${s.id} are more than the ground can draw`);
+  const half = (i: number): number => (known[i]?.wide ?? 0) / 2;
+  return {
+    ...{ from: s.from, to: s.to },
+    at: new Float32Array(parts.flat()),
+    many: parts.length,
+    half: [half(0), half(1), (lines[0]?.length ?? 1) - 1] as Vec,
+  };
+});
 
 /** The ground and all that stands on it, grown from the place and the date alone. */
 export class Ground {
@@ -126,8 +152,8 @@ export class Ground {
       return kept;
     }
     const { gl } = this.#chip;
-    const { n, at, cover } = tile.ground;
-    const g = new Float32Array(NET * NET * 10);
+    const { n, at, cover, soft, bank } = tile.ground;
+    const g = new Float32Array(NET * NET * POINT);
     const inner = (v: number): number => clamp(v - 1, 0, n - 1);
     const p = (i: number, j: number, c: number): number =>
       at[(clamp(i, 0, n - 1) * n + clamp(j, 0, n - 1)) * 3 + c]!;
@@ -147,8 +173,10 @@ export class Ground {
             ...[x, h - (x * x + y * y) / 2 / EARTH - (edge ? tile.wide * 0.02 : 0), -y],
             ...[m[0] / l, m[2] / l, -m[1] / l],
             ...[0, 1, 2, 3].map((q) => cover[c + q]! / 255),
+            clamp(bank[a * n + b]!, -1e6, 1e6),
+            soft[a * n + b]! / 255,
           ],
-          (i * NET + j) * 10,
+          (i * NET + j) * POINT,
         );
       }
     const [vao, points] = [gl.createVertexArray()!, gl.createBuffer()!];
@@ -156,9 +184,9 @@ export class Ground {
     gl.bindBuffer(gl.ARRAY_BUFFER, points);
     gl.bufferData(gl.ARRAY_BUFFER, g, gl.STATIC_DRAW);
     let from = 0;
-    [3, 3, 4].forEach((size, i) => {
+    [3, 3, 4, 2].forEach((size, i) => {
       gl.enableVertexAttribArray(i);
-      gl.vertexAttribPointer(i, size, gl.FLOAT, false, 40, from);
+      gl.vertexAttribPointer(i, size, gl.FLOAT, false, POINT * 4, from);
       from += size * 4;
     });
     gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.#order.buffer);
@@ -179,7 +207,6 @@ export class Ground {
   }
 
   #year = Number.NaN;
-  #before: readonly Tile[] = [];
   /**
    * The year that the ground is grown for. It follows the date in steps, so that a wood is not grown anew in every
    * picture while time runs. In deep time one example stands for a million years.
@@ -211,11 +238,35 @@ export class Ground {
     this.#base = Math.abs(now - best.high) < 1e-3 ? best.high : now + (best.high - now) * 0.2;
   }
 
+  readonly #numbers = new WeakMap<Tile, number>();
+  #count = 0;
+  #number(tile: Tile): number {
+    if (!this.#numbers.has(tile)) this.#numbers.set(tile, this.#count++);
+    return this.#numbers.get(tile)!;
+  }
+
   /** Everything that stands on the tiles, one crowd for each shape, and the tree over the spot with its leaf. */
-  #grow(s: Setting, tiles: readonly Tile[], high: number, year: number, inks: Look['inks']): void {
+  #grow(
+    s: Setting,
+    tiles: readonly Tile[],
+    high: number,
+    year: number,
+    inks: Look['inks'],
+    eye: Vec,
+    focal: number,
+  ): void {
     const near = high < 90 ? 2 : high < 2600 ? 1 : 0;
     const far = high > 1300 ? 2 : high > 420 ? 1 : 0;
-    const key = `${s.id} ${near} ${far} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => `${t.id} ${t.from}`).join()}`;
+    // how fine each thing is drawn goes by how large it looks, which is worked out anew once the eye has moved by a part of its height
+    const step = Math.log(Math.max(high, 1)) / Math.log(1.2);
+    const pace = 1.2 ** Math.round(step) * 0.2;
+    const stood = [
+      Math.round(step),
+      Math.round(eye[0] / pace),
+      Math.round(eye[2] / pace),
+      Math.round(focal / 50),
+    ];
+    const key = `${s.id} ${near} ${far} ${stood.join()} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => this.#number(t)).join()}`;
     if (key === this.#stood) return;
     this.#stood = key;
     const crowds = new Map<string, Crowd>();
@@ -253,6 +304,8 @@ export class Ground {
             (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
           );
           const [tall, wide] = [things.high[i]! * part, things.wide[i]! * part];
+          const away = Math.hypot(at[0]! - eye[0], at[1]! - eye[1], at[2]! - eye[2]);
+          const large = (Math.max(tall, wide) * focal) / Math.max(away, 0.1);
           const by = (k: number): number => chance(things.seed[i]!, k, 7);
           // the last of the three says from how near it is there: 2 and its rank
           const turn = [things.turn[i]!, by(1), 2 + things.rank[i]!];
@@ -275,8 +328,11 @@ export class Ground {
           );
           const across = wide * (look.shape === 'broadleaf' ? 1.2 : 1);
           const row = [...at, across, tall, across, ...turn];
-          if (m.plain && (far || tall < 3)) {
-            put(m.plain, 1, 1e6, [...row, ...green], { outline: far > 1 ? 0.35 : 0.7 });
+          if (m.plain && large < FINE) {
+            const small = large < SMALL;
+            put(small ? { ...m.plain, key: `${m.plain.key}/small` } : m.plain, 1, 1e6, [...row, ...green], {
+              outline: small ? 0 : far > 1 ? 0.35 : 0.7,
+            });
             continue;
           }
           if (m.wood) put(m.wood, 0, 1e6, [...row, ...bark], { sway: 0.2 });
@@ -395,11 +451,8 @@ export class Ground {
       });
     let tiles = look();
     for (let i = 0; this.whole && this.#grown.missing && i < 900; i++) tiles = look();
-    // until there is something for a new date or place, what was there stays
-    if (tiles.length) this.#before = tiles;
-    else tiles = this.#before;
     this.#level(tiles);
-    this.#grow(s, tiles, high, year, o.inks);
+    this.#grow(s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
     const { gl } = this.#chip;
     const from = (p: Vec): Vec => [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]];
@@ -422,18 +475,27 @@ export class Ground {
         warmth: s.fields ? 0.3 : 0.9,
       });
       const where = (name: string) => gl.getUniformLocation(this.#land.p, name);
-      const parts = s.rivers.flatMap((r) =>
-        r.line.slice(1).map((b, i) => ({ at: [...r.line[i]!, ...b], half: r.wide / 2 })),
-      );
-      gl.uniform4fv(where('banks'), new Float32Array(parts.flatMap((p) => p.at)));
-      gl.uniform1fv(where('wides'), new Float32Array(parts.map((p) => p.half)));
-      gl.uniform1i(where('many'), parts.length);
-      const [own, off, moved] = [where('own'), where('off'), where('moved')];
+      const [own, off, moved, streets, along] = ['own', 'off', 'moved', 'streets', 'along'].map(where) as [
+        WebGLUniformLocation | null,
+        WebGLUniformLocation | null,
+        WebGLUniformLocation | null,
+        WebGLUniformLocation | null,
+        WebGLUniformLocation | null,
+      ];
+      const water = waters.find((w) => year >= (w.from ?? -1e99) && year <= (w.to ?? 1e99)) ?? waters[0]!;
+      gl.uniform4fv(where('banks'), water.at);
+      gl.uniform3fv(where('waters'), new Float32Array(water.half));
+      gl.uniform1i(where('many'), water.many);
+      const cell = where('cell');
       for (const tile of tiles) {
         const l = this.#lay(tile);
+        gl.uniform1f(cell, tile.wide / (tile.ground.n - 1));
         gl.uniformMatrix3fv(own, true, new Float32Array(l.own));
         gl.uniform3fv(off, new Float32Array(from(l.off)));
         gl.uniform3fv(moved, new Float32Array(l.off));
+        const t = tile.streets;
+        gl.uniform4f(streets, t?.over ?? 1e6, t?.up ?? 1e6, t?.x ?? 5e5, t?.y ?? 5e5);
+        gl.uniform2f(along, t?.turn ?? 0, t?.wide ?? 0);
         gl.bindVertexArray(l.vao);
         gl.drawElements(gl.TRIANGLES, this.#order.count, gl.UNSIGNED_SHORT, 0);
       }
@@ -450,6 +512,7 @@ export class Ground {
           sway: c.sway,
           kind: c.kind,
           lobes: s.leaf.lobes,
+          clear: high * 0.55 * smooth(9, 26, high),
         };
         if (c.outline) {
           gl.enable(gl.CULL_FACE);

@@ -33,6 +33,19 @@ const SCHUYLKILL: readonly LonLat[] = [
   [-75.202, 39.921],
   [-75.195, 39.886],
 ];
+/** The same line with its corners cut off, twice, so that a river bends and does not turn on the spot. */
+function bends(line: readonly LonLat[]): readonly LonLat[] {
+  let now = line;
+  for (let k = 0; k < 2; k++) {
+    const last = now.length - 1;
+    const between = (i: number, u: number): LonLat => [
+      now[i]![0] + (now[i + 1]![0] - now[i]![0]) * u,
+      now[i]![1] + (now[i + 1]![1] - now[i]![1]) * u,
+    ];
+    now = [now[0]!, ...now.slice(1).flatMap((_, i) => [between(i, 0.25), between(i, 0.75)]), now[last]!];
+  }
+  return now;
+}
 const PHILADELPHIA: LonLat = [-75.156, 39.951];
 
 export const nature: Nature = {
@@ -84,8 +97,8 @@ export const nature: Nature = {
       to: 1826,
       relief: [2, 70],
       known: [
-        { cover: 'water', wide: 820, line: DELAWARE },
-        { cover: 'water', wide: 130, line: SCHUYLKILL },
+        { cover: 'water', wide: 820, line: bends(DELAWARE) },
+        { cover: 'water', wide: 130, line: bends(SCHUYLKILL) },
         {
           cover: 'town',
           area: [
@@ -149,7 +162,7 @@ export const nature: Nature = {
       known: [
         {
           ...{ cover: 'water', wide: 150 },
-          line: [
+          line: bends([
             [-75.262, 40.014],
             [-75.198, 39.983],
             [-75.169, 39.9645],
@@ -159,17 +172,17 @@ export const nature: Nature = {
             [-75.138, 39.929],
             [-75.107, 39.9186],
             [-75.05, 39.893],
-          ],
+          ]),
         },
         {
           ...{ cover: 'water', wide: 22_000 },
-          line: [
+          line: bends([
             [-74.453, 40.419],
             [-74.851, 40.032],
             [-74.98, 39.843],
             [-75.133, 39.609],
             [-75.625, 39.321],
-          ],
+          ]),
         },
       ],
       patches: [
