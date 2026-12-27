@@ -131,7 +131,7 @@ export async function near(
       ...(c.value && !Number.isNaN(c.value[i]!) && { value: c.value[i]! }),
     };
     const name = `${t.pack}/${found.key}`;
-    if (found.near > (g.all.get(name)?.near ?? 0)) g.all.set(name, found);
+    if (found.near > (g.all.get(name)?.near ?? -1)) g.all.set(name, found);
   }
   return [...groups.values()]
     .map(({ about, kind, all }): Group => {

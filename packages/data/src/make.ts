@@ -204,7 +204,10 @@ async function tile(
   areas: readonly string[],
 ): Promise<Ready> {
   const n = own.length;
-  const middle = [0, 1, 2].map((d) => (box[d]! + box[d + 4]!) / 2) as unknown as Vec3;
+  const middle = [0, 1, 2].map((d) => {
+    const at = (box[d]! + box[d + 4]!) / 2;
+    return Number.isFinite(at) ? at : 0;
+  }) as unknown as Vec3;
   const ends = [...own].flatMap((i) => [p.from[i]!, p.to[i]!]).filter(Number.isFinite);
   const epoch = ends.length ? (Math.min(...ends) + Math.max(...ends)) / 2 : 0;
   const pick = <T extends Float32Array | Uint32Array | Uint16Array | Uint8Array>(from: T): T => {
@@ -258,7 +261,7 @@ async function tile(
   const most = (a: Float32Array): number => a.reduce((x, y) => Math.max(x, y));
   const [rank, slow] = [most(widestOf), most(over)];
   const head: TileHead = {
-    ...{ frame: p.frame, sort: p.sort, middle, radius, epoch, count: n },
+    ...{ frame: p.frame, sort: p.sort, middle, radius: ended(radius), epoch, count: n },
     ...{ closest: closestOf ? least(closestOf) : 0, widest: rank },
     ...{ from: ended(box[3]!), to: ended(box[7]!) },
   };

@@ -66,7 +66,12 @@ export function forEngine({ id, head, columns }: Loaded, sort: Sort): Tile {
   }
   return {
     ...{ id, set: sort.set, kind: sort.kind, in: head.frame, count: head.count },
-    ...{ middle: head.middle, radius: head.radius, closest: head.closest, widest: head.widest },
+    ...{
+      middle: head.middle,
+      radius: head.radius ?? Number.POSITIVE_INFINITY,
+      closest: head.closest,
+      widest: head.widest,
+    },
     ...{
       from: head.from ?? Number.NEGATIVE_INFINITY,
       to: head.to ?? Number.POSITIVE_INFINITY,

@@ -1,10 +1,12 @@
-import { mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
+import type { Record as Hand } from '@hkp/contract';
 import { Block, type Kept, lookAt, near, sayNear } from '@hkp/data';
 import { describe, expect, it } from 'vitest';
 import { readFrames } from '../frames.ts';
 import type { Recipe, Thing } from '../recipe.ts';
+import { fromRecords, readWorks } from '../records.ts';
 import { Shop } from '../shop.ts';
 import { finish, readLock, type Where, writeBlock } from '../write.ts';
 
@@ -252,6 +254,90 @@ describe('sets that know nothing of each other', () => {
   });
 });
 
+describe('things that were written by hand', () => {
+  const EARTH = { radii: [6378137, 6356752.314245] } as const;
+  const tools = { frames: new Map([['earth', EARTH]]), shared: WORDS, works: { book: { title: 'A book' } } };
+  const hut: Hand = {
+    ...{
+      id: 'huts/one',
+      kind: 'find',
+      name: 'A hut',
+      sure: 'measured',
+      sources: [{ source: 'book', where: 'p. 3' }],
+    },
+    regions: [
+      {
+        role: 'at',
+        region: {
+          in: 'earth',
+          place: { at: [10, 50], radius: '5 m' },
+          scale: ['1 m', '3 km'],
+          time: ['1200', '1300'],
+        },
+      },
+    ],
+  };
+  const block = async (...things: Hand[]) => {
+    const out = mkdtempSync(join(tmpdir(), 'out-'));
+    await writeBlock(out, await Promise.all(fromRecords(things, tools).map(finish)));
+    return new Block(JSON.parse(readFileSync(join(out, 'block.json'), 'utf8')), async (file, spot) => {
+      const all = readFileSync(join(out, file));
+      return spot ? all.subarray(spot[0], spot[0] + spot[1]) : all;
+    });
+  };
+  const at = (lon: number, across: number, when: number) =>
+    lookAt({ in: 'earth', at: [lon, 50, 0], across, when }, EARTH);
+
+  it('are found like everything else', async () => {
+    const b = await block(hut);
+    const [group] = await near(b, EARTH, at(10, 1000, 1250));
+    const { key, pack } = group!.best[0]!;
+    expect(await b.record(pack, key)).toMatchObject({
+      name: 'A hut',
+      sources: [{ title: 'A book', at: 'p. 3' }],
+    });
+    // from too far off, and before it was there, it is not
+    expect(await near(b, EARTH, at(10, 5000, 1250))).toEqual([]);
+    expect(await near(b, EARTH, at(10, 1000, 1100))).toEqual([]);
+  });
+
+  it('can move, and can be everywhere', async () => {
+    const along: Hand = {
+      ...{ ...hut, id: 'huts/two' },
+      regions: [
+        {
+          role: 'at',
+          region: {
+            ...hut.regions[0]!.region,
+            place: {
+              along: [
+                ['1200', [10, 50]],
+                ['1300', [11, 50]],
+              ],
+            },
+          },
+        },
+      ],
+    };
+    const all: Hand = {
+      ...{ ...hut, id: 'huts/air' },
+      regions: [{ role: 'at', region: { ...hut.regions[0]!.region, place: { all: true } } }],
+    };
+    const b = await block(along, all);
+    const keys = async (lon: number, year: number) =>
+      (await near(b, EARTH, at(lon, 1000, year)))[0]!.best.map((n) => n.key).sort();
+    // in the order of their names the air is 0, and the hut on its way is 1
+    expect(await keys(10.5, 1250)).toEqual([0, 1]);
+    expect(await keys(10, 1250)).toEqual([0]);
+  });
+
+  it('are refused if they name a source that nobody knows', () => {
+    expect(() => fromRecords([{ ...hut, sources: ['hearsay'] }], tools)).toThrow(
+      'huts/one: its source "hearsay"',
+    );
+  });
+});
+
 describe('the sets in this repository', () => {
   const HERE: Where = {
     sets: 'content/data',
@@ -274,6 +360,20 @@ describe('the sets in this repository', () => {
   );
   it.each(local.map((f) => f.id))('%s comes out as it is locked', async (id) => {
     expect((await finish(await shop.make(id))).locked).toEqual(lock[id]);
+  });
+  it('name only sources that are on the list', () => {
+    const list = Object.keys(readWorks('content/sources.json'));
+    const files = ['frames', 'assets'].flatMap((d) => {
+      const root = join('content', d);
+      if (!existsSync(root)) return [];
+      return readdirSync(root, { recursive: true, encoding: 'utf8' }).map((f) => join(root, f));
+    });
+    for (const f of files.filter((n) => n.endsWith('.json'))) {
+      const { sources = [] } = JSON.parse(readFileSync(f, 'utf8')) as {
+        sources?: (string | { source: string })[];
+      };
+      for (const s of sources) expect(list, f).toContain(typeof s === 'string' ? s : s.source);
+    }
   });
   it('need no program of their own', () => {
     const files = readdirSync(HERE.sets, { recursive: true, encoding: 'utf8' });

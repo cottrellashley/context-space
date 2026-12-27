@@ -8,6 +8,7 @@ import { Worker } from 'node:worker_threads';
 import { compile, type Made, type Places, type Tools } from './compile.ts';
 import { readFrames } from './frames.ts';
 import { type Folder, placesOf, readFolders } from './recipe.ts';
+import { fromRecords, readRecords, readWorks } from './records.ts';
 import { readShared } from './words.ts';
 import { type Finished, finish, type Where } from './write.ts';
 
@@ -135,6 +136,14 @@ export async function finishAll(where: Where, only?: string): Promise<readonly O
     }),
   );
   return folders.map((f) => out.get(f.id)!);
+}
+
+/** The things that were written by hand, ready to be written. There are few of them, so they are done anew each time. */
+export async function finishRecords(where: Where): Promise<readonly Finished[]> {
+  if (!where.assets || !where.works) return [];
+  const [frames, shared] = [readFrames(where.frames), readShared(join(where.sets, 'words.json'))];
+  const made = fromRecords(readRecords(where.assets), { frames, shared, works: readWorks(where.works) });
+  return Promise.all(made.map(finish));
 }
 
 /** One set, from its folder to what will be written. */

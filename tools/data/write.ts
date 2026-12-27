@@ -11,13 +11,22 @@ const SMALL = 4096;
 const OURS = /\.[0-9a-f]{16}\.(pack|dir)$/;
 
 export interface Where {
+  /** Things that were written by hand, and the works that they name. */
+  readonly assets?: string;
+  readonly works?: string;
   /** The folder with a folder for each set. */
   readonly sets: string;
   readonly frames: string;
   /** Files that were fetched. It can be thrown away. */
   readonly cache: string;
 }
-export const HERE: Where = { sets: 'content/data', frames: 'content/frames', cache: '.cache/data' };
+export const HERE: Where = {
+  assets: 'content/assets',
+  works: 'content/sources.json',
+  sets: 'content/data',
+  frames: 'content/frames',
+  cache: '.cache/data',
+};
 
 /** What is known of a set after it was compiled. It is kept in `lock.json`, so that a change in it shows in a review. */
 export interface Locked {

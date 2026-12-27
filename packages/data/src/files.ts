@@ -72,7 +72,8 @@ export interface SetAbout {
   readonly name: string;
   readonly about: string;
   readonly subjects: readonly string[];
-  readonly source: Source;
+  /** Left out where each record names its own. */
+  readonly source?: Source;
   /** What somebody has to know before they rely on it. */
   readonly mind?: string;
   readonly records: number;
@@ -97,7 +98,8 @@ export interface TileHead {
   readonly sort: number;
   /** In metres along the axes of the frame. Places in the tile are measured from here. */
   readonly middle: Vec3;
-  readonly radius: number;
+  /** `null` when something in it fills the whole frame. */
+  readonly radius: number | null;
   readonly closest: number;
   readonly widest: number;
   /** In decimal years, and `null` where it is open. */
@@ -157,6 +159,8 @@ export interface Kept {
   readonly numbers?: Readonly<Record<string, readonly (number | null)[]>>;
   /** The outline of a place, in degrees, as rings. */
   readonly shape?: readonly (readonly number[])[];
+  /** Where it is known from, if not from the source of its set. `at` is a page, a table or a chapter. */
+  readonly sources?: readonly (Partial<Source> & { readonly title: string; readonly at?: string })[];
   /** The line of the file that it was first read from. */
   readonly line?: number;
 }

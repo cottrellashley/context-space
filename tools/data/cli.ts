@@ -5,7 +5,7 @@ import { metres, moment, years } from '@hkp/contract';
 import { Block, lookAt, near, sayNear, sayNumber, saySpan } from '@hkp/data';
 import { readFrames } from './frames.ts';
 import { drafted } from './new.ts';
-import { finishAll, type Outcome } from './shop.ts';
+import { finishAll, finishRecords, type Outcome } from './shop.ts';
 import { HERE, readLock, writeBlock, writeLock } from './write.ts';
 
 const HELP = `
@@ -62,9 +62,11 @@ async function run(write: boolean, only?: string): Promise<number> {
       bad++;
     }
   }
+  const things = only ? [] : await finishRecords(HERE);
+  for (const t of things) say(`${t.id}: ${count(t.locked.records, 'thing')} written by hand`);
   if (write && !bad) {
     const done = all.map((o) => o.done!);
-    const { bytes, files, tiles } = await writeBlock(resolve(options.out), done);
+    const { bytes, files, tiles } = await writeBlock(resolve(options.out), [...done, ...things]);
     writeLock(HERE, Object.fromEntries(done.map((d) => [d.id, d.locked])));
     say(
       `\n${count(files, 'file')} with ${count(tiles, 'tile')}, ${(bytes / 1e6).toFixed(1)} MB, in ${options.out}`,
