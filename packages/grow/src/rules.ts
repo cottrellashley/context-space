@@ -18,6 +18,8 @@ export interface Setting {
   readonly where?: { readonly at: LonLat; readonly within: number };
   readonly from?: number;
   readonly to?: number;
+  /** How many years it took until all of it was like this. Without a word about it, a tenth of the time that it lasted. */
+  readonly comes?: number;
   /** How high the ground is above the water, in metres, from its hollows to its hills. */
   readonly relief: Range;
   /** The first one that claims a spot has it, and the last one takes what is left. */
@@ -39,6 +41,10 @@ export const COVERS = ['wood', 'field', 'town', 'water'] as const;
 export type Look4 = (typeof COVERS)[number];
 
 export interface Patch {
+  /**
+   * What it is called. Where a place has the same cover in one setting and in the next, it has it in the same spots, and the
+   * same trees go on standing there. If the next one has more of it, it spreads.
+   */
   readonly cover: string;
   /** What it looks like from far off, where nothing on it can be told apart. Open land is none of them. */
   readonly like?: Look4;
@@ -49,6 +55,8 @@ export interface Patch {
   readonly lies?: 'high' | 'low' | 'water' | 'any';
   readonly holds: readonly Holding[];
   readonly plan?: Streets;
+  /** What one goes into where nothing stands: soil, rock, sand, ice or water. */
+  readonly made?: string;
 }
 /** So many of one kind on a square kilometre. */
 export interface Holding {
@@ -63,6 +71,8 @@ export interface Streets {
   readonly street: number;
   /** Which way the streets run, in degrees from east to north. */
   readonly turn: number;
+  /** Where two of them cross. Without it, that is in the middle of the setting. */
+  readonly at?: LonLat;
 }
 
 export interface Kind {
