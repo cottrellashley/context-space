@@ -7,8 +7,8 @@ import { rules } from '../src/ground/tables.ts';
 
 const root = new URL('../../..', import.meta.url).pathname;
 vi.stubGlobal('fetch', async (url: string) => {
-  const file = await readFile(url.startsWith(root) ? url : root + url, 'utf8');
-  return { json: () => JSON.parse(file) };
+  const file = await readFile(url.startsWith(root) ? url : root + url);
+  return { json: () => JSON.parse(file.toString('utf8')), arrayBuffer: () => new Uint8Array(file).buffer };
 });
 
 describe('the ground', async () => {

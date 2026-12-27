@@ -13,6 +13,7 @@
     "./ages.json": "./src/data/ages.json",
     "./heights.json": "./src/data/heights.json",
     "./heights.png": "./src/data/heights.png",
+    "./lines.json": "./src/data/lines.json",
     "./rivers.json": "./src/data/rivers.json",
     "./totals.json": "./src/data/totals.json",
     "./ways.json": "./src/data/ways.json",

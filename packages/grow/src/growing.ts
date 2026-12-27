@@ -108,7 +108,7 @@ export class Growing {
       const [x, y] = inFrame(this.#frame, p, this.#radius);
       this.ground.whose[k] = n;
       shore[k] = Math.min(FAR, inland);
-      patch[k] = place ? place.ground.read(p, cell, looks, inland, lake) : -1;
+      patch[k] = place ? place.ground.read(p, cell, looks, inland, lake, this.#seeds.level) : -1;
       bank[k] = place?.ground.bank(p, inland, cell) ?? Number.POSITIVE_INFINITY;
       // a river goes on a little way into the sea, or it would end before it gets there
       const mouth = place?.sea && inland > -3 * cell;
@@ -122,7 +122,7 @@ export class Growing {
       for (let i = 0; i < parts.length; i++) {
         if (!parts[i]) continue;
         this.#met[i] = 1;
-        high += parts[i]! * all[i]!.ground.height(p, inland, cell);
+        high += parts[i]! * all[i]!.ground.height(p, inland, cell, this.#seeds.level);
         blurred += parts[i]! * all[i]!.ground.blurred(cell);
       }
       // from far off the border between two settings is not ragged but soft
@@ -158,7 +158,7 @@ export class Growing {
     const sum = new Float64Array(looks.length);
     parts.forEach((part, n) => {
       if (!part) return;
-      this.#all[n]!.ground.read(p, cell, looks, inland, lake);
+      this.#all[n]!.ground.read(p, cell, looks, inland, lake, this.#seeds.level);
       for (let c = 0; c < looks.length; c++) sum[c]! += part * looks[c]!;
     });
     looks.set(sum);
@@ -217,7 +217,7 @@ export class Growing {
         if (least > cell * 2.5 + 200 || most < -cell * 2.5) return is;
       }
     }
-    return ground.patch(p, this.#seeds.inland(p), this.#seeds.inLake);
+    return this.#seeds.patch(this.#all[n]!, p);
   }
   /** Whether no river that nobody wrote down runs between the points of the net there. */
   #dry(k: number, u: number, v: number): boolean {

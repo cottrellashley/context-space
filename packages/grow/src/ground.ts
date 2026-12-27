@@ -1,6 +1,8 @@
 import { EARTH, frameAt, fromLonLat, type LonLat, toLonLat, type Vec } from './cells.ts';
 import { land, seedOf, share } from './chance.ts';
+import type { Lay } from './lay.ts';
 import { LOOKS, type Patch, type Setting, type Shape } from './rules.ts';
+import type { Tile } from './tile.ts';
 
 const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 /** From one hill to the next, in metres, how far a river has worn down the land beside it, and how wide its banks are. */
@@ -16,14 +18,20 @@ const [SPOTS, FEW, MORE] = [2400, 60, 32_768];
 export const [WATER, BEACH] = [-2, -3];
 /** The pieces are too small there to say which one it is. */
 export const MIXED = -4;
+/** From here on down it is one of the zones that begin at some height, such as snow: the first, the second, and so on. */
+export const ABOVE = -5;
 /** What is written about one spot: the setting, the patch of it if it is one, and what one goes into there if nothing stands on it. */
 export interface Ruled {
   readonly setting: Setting;
   readonly patch: Patch | undefined;
   readonly made: string | undefined;
+  /** What it is instead of a patch, if it lies so high that there is something else. */
+  readonly above?: string;
 }
-export function ruled(setting: Setting, part: number): Ruled {
+export function ruled(setting: Setting, part: number, above: Tile['above'] = []): Ruled {
   const patch = setting.patches[part];
+  const high = part <= ABOVE ? above[ABOVE - part] : undefined;
+  if (high) return { setting, patch, made: high.made, above: high.name };
   if (part === WATER || part === BEACH) return { setting, patch, made: part === WATER ? 'water' : 'sand' };
   // where the pieces are too small to be told apart, the largest part stands for all of them
   const { made } = patch ?? setting.patches.reduce((a, b) => (b.share > a.share ? b : a));
@@ -97,18 +105,22 @@ export class Ground {
   readonly sea: boolean;
   /** Ice goes down to the water, and has no beach. */
   readonly #cold: boolean;
+  /** How the land really lies, where that is known. */
+  #lay: Lay | undefined;
   /** The spot that was asked about last, because its hill and its water are asked for more than once. */
   #spot: Vec | undefined;
   #high = 0;
   #off = 0;
   #worn = 1;
+  /** How much of the smaller rivers there is at the last spot. */
+  #thin = 1;
   /** How far the last spot is from the middle of each sort of river, in metres. The sign says on which side it is. */
   readonly aside = new Float64Array(RIVERS.length);
   /** How far a spot is inside each of the looks, in metres: by what is known, and by what was made up. */
   readonly #sure = new Float64Array(MANY);
   readonly #made = new Float64Array(MANY);
 
-  constructor(setting: Setting, radius = EARTH) {
+  constructor(setting: Setting, radius = EARTH, lay?: Lay) {
     this.setting = setting;
     this.#radius = radius;
     const { where, patches } = setting;
@@ -137,6 +149,8 @@ export class Ground {
     });
     this.#piece = piece;
     this.#share();
+    // how much of it each patch takes up has nothing to do with where on the Earth somebody looks first
+    [this.#lay, this.#spot] = [lay, undefined];
   }
 
   #knownOf({ cover, line, wide = 0, area }: Shape): Known {
@@ -226,7 +240,12 @@ export class Ground {
     this.#high = hill(p, this.#radius, cell);
     let off = Number.POSITIVE_INFINITY;
     for (const k of this.#known) if (k.like === WET) off = Math.min(off, -this.#deep(k, p));
-    this.#worn = worn(off, VALLEY, BANK);
+    const lay = this.#lay?.part ? this.#lay : undefined;
+    lay?.look(p);
+    // the higher the mountains, the wider the valley, and no brook runs over them
+    const deep = lay ? lay.mean + 2 * lay.rough - lay.floor : 0;
+    this.#thin = lay ? 1 - ease((lay.rough - 60) / 140) * lay.part : 1;
+    this.#worn = worn(off, Math.max(VALLEY, deep), BANK, deep);
     this.aside.fill(Number.POSITIVE_INFINITY);
     if (this.#stream >= 0) {
       for (let i = 0; i < RIVERS.length; i++) {
@@ -237,25 +256,48 @@ export class Ground {
         this.aside[i] = aside;
         const bank = Math.abs(aside) - half;
         off = Math.min(off, bank);
-        this.#worn = Math.min(this.#worn, worn(bank, valley, Math.min(BANK, 6 + half * 2)));
+        const side = i ? valley : Math.max(valley, deep);
+        this.#worn = Math.min(this.#worn, worn(bank, side, Math.min(BANK, 6 + half * 2), deep));
       }
     }
     this.#off = off;
   }
   /** Half the width of one sort of river here, in metres. */
   half(i: number): number {
-    return (RIVERS[i]!.wide / 2) * this.wet[i < 3 ? 0 : 1];
+    return (RIVERS[i]!.wide / 2) * this.wet[i < 3 ? 0 : 1] * (i ? this.#thin : 1);
   }
   /**
    * How high the ground is, in metres. A river has worn down what lies beside it, and its banks are low. So is the shore, which
-   * is `inland` metres away.
+   * is `inland` metres away, and where the water is at `level`.
    */
-  height(p: Vec, inland = Number.POSITIVE_INFINITY, cell = 0): number {
-    if (this.sea || inland <= 0) return 0;
+  height(p: Vec, inland = Number.POSITIVE_INFINITY, cell = 0, level = 0): number {
+    if (this.sea) return 0;
+    if (inland <= 0) return level;
     this.#look(p, cell);
-    if (this.#off <= 0) return 0;
     const [low, high] = this.setting.relief;
-    return (low + (high - low) * this.#high) * Math.min(this.#worn, worn(inland, VALLEY, BANK));
+    let [foot, up, deep] = [0, low + (high - low) * this.#high, 0];
+    const lay = this.#lay;
+    if (lay?.part) {
+      const { part, floor, mean, rough } = lay;
+      deep = mean + 2 * rough - level;
+      foot = floor * part;
+      up += (low + lay.over(p, cell, this.#high) - up) * part;
+    }
+    const all = this.#off <= 0 ? foot : foot + up * this.#worn;
+    if (inland > Math.max(VALLEY, deep)) return all;
+    return level + (all - level) * worn(inland, Math.max(VALLEY, deep), BANK, deep);
+  }
+  /** Which of the zones above some height a spot is in, in place of one of the patches, or -1. */
+  #above(p: Vec, inland: number, level: number, like: number): number {
+    const lay = this.#lay;
+    if (!lay) return -1;
+    lay.look(p);
+    if (!lay.tall) return -1;
+    return lay.zone(p, this.height(p, inland, 0, level), (n) => this.#gives(n, like));
+  }
+  #gives(zone: number, like: number): boolean {
+    const over = this.#lay!.above[zone]!.over;
+    return !over || (like >= 0 && over.includes(LOOKS[like]!));
   }
   /** How wide the beach is, in metres. There is none along a lake, nor where there is ice. */
   #beach(p: Vec, inland: number, lake: boolean): number {
@@ -293,8 +335,14 @@ export class Ground {
     return inside(k.border, toLonLat(p)) ? far : -far;
   }
 
-  /** Which patch a spot belongs to, or that it is water or a beach. */
-  patch(p: Vec, inland = Number.POSITIVE_INFINITY, lake = false): number {
+  /** Which patch a spot belongs to, or that it is water, a beach, or so high that something else lies there. */
+  patch(p: Vec, inland = Number.POSITIVE_INFINITY, lake = false, level = 0): number {
+    const own = this.#patch(p, inland, lake);
+    if (own < 0 || own === this.#stream) return own;
+    const above = this.#above(p, inland, level, this.#like[own]!);
+    return above < 0 ? own : ABOVE - above;
+  }
+  #patch(p: Vec, inland: number, lake: boolean): number {
     if (!this.sea && inland <= 0) return WATER;
     for (const k of this.#known) if (this.#deep(k, p) > 0) return k.patch;
     if (!this.sea && inland < this.#beach(p, inland, lake)) return BEACH;
@@ -314,7 +362,14 @@ export class Ground {
    * each of the looks, from 0 to 255. A border runs where that is a half, and between the points of the net it runs as
    * smoothly as it should. Where the pieces are too small to be told apart, each has its share of the whole instead.
    */
-  read(p: Vec, cell: number, looks: Uint8Array, inland = Number.POSITIVE_INFINITY, lake = false): number {
+  read(
+    p: Vec,
+    cell: number,
+    looks: Uint8Array,
+    inland = Number.POSITIVE_INFINITY,
+    lake = false,
+    level = 0,
+  ): number {
     const { patches } = this.setting;
     const sure = this.#sure.fill(Number.NEGATIVE_INFINITY);
     const made = this.#made.fill(Number.NEGATIVE_INFINITY);
@@ -366,7 +421,25 @@ export class Ground {
       const by = part(made[c]!) * (1 - blurred) + this.#whole[c]! * blurred;
       looks[c] = 255 * Math.max(Math.min(by, part(out)), part(sure[c]!));
     }
-    return found;
+    const lay = this.#lay;
+    if (inland <= 0 || !lay?.tall) return found;
+    // what lies up there covers what would be there otherwise
+    const high = this.height(p, inland, cell, level);
+    lay.above.forEach(({ like, over }, k) => {
+      const share = lay.share(k, high, cell);
+      if (!share) return;
+      let taken = 0;
+      for (let c = 0; c < MANY; c++) {
+        if (over && !over.includes(LOOKS[c]!)) continue;
+        taken += looks[c]!;
+        looks[c]! *= 1 - share;
+      }
+      const c = like ? LOOKS.indexOf(like) : -1;
+      if (c >= 0) looks[c] = Math.min(255, looks[c]! + share * (over ? taken : 255));
+    });
+    if (found < 0 || found === this.#stream || blurred === 1) return found;
+    const above = this.#above(p, inland, level, this.#like[found]!);
+    return above < 0 ? found : ABOVE - above;
   }
   /** Whether the pieces are too small to be told apart on such a net, from 0 to 1. */
   blurred(cell: number): number {
@@ -383,9 +456,11 @@ export class Ground {
 /** How much a spot is the sort of place where a patch is, by chance and by how high the spot lies. */
 const liking = (lies: 'high' | 'low' | 'any', by: number, high: number): number =>
   lies === 'any' ? by : by * 0.6 + (lies === 'high' ? 1 : -1) * (high - 0.5);
-/** How much of a hill is left so far from the bank of a river, from 0 to 1. */
-const worn = (off: number, valley: number, bank: number): number =>
-  0.08 * ease(off / bank) + 0.92 * ease(off / valley);
+/** How much of a hill is left so far from the bank of a river, from 0 to 1. The bank itself is low, however `deep` the valley. */
+const worn = (off: number, valley: number, bank: number, deep = 0): number => {
+  const low = Math.min(0.08, 14 / Math.max(deep, 1));
+  return low * ease(off / bank) + (1 - low) * ease(off / valley);
+};
 /** How high a spot is, from the hollows to the hills. Those that are finer than such cells are left out. */
 function hill(p: Vec, radius: number, cell = 0): number {
   const s = radius / HILLS;

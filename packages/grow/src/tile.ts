@@ -1,5 +1,5 @@
 import type { Cell, LonLat } from './cells.ts';
-import type { Setting } from './rules.ts';
+import type { Above, Setting } from './rules.ts';
 
 /** Everything that stands on a tile, as columns, so that many copies of one thing can be drawn at once. */
 export interface Things {
@@ -55,7 +55,7 @@ export interface Tile {
     readonly half: Float32Array;
     /**
      * Which of the `settings` each point is in, and which patch of that. Less than nothing is none: -2 for water, -3 for a
-     * beach, and -4 where the patches are too small to be told apart.
+     * beach, -4 where the patches are too small to be told apart, and from -5 on down one of those in `above`.
      */
     readonly whose: Int8Array;
     readonly patch: Int8Array;
@@ -79,6 +79,8 @@ export interface Tile {
   /** The setting that its middle is in, and all that it may have a part of. */
   readonly setting: Setting;
   readonly settings: readonly Setting[];
+  /** What lies where the land is so high, such as snow. */
+  readonly above: readonly Pick<Above, 'name' | 'made'>[];
   /** From which year to which it holds, and how many years something had to last to be on it. */
   readonly from: number;
   readonly to: number;

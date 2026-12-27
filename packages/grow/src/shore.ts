@@ -32,21 +32,29 @@ export class Shored {
   /** How far the real shore may lie from its line, in metres. */
   readonly loose: number;
   readonly pieces: Float64Array;
-  /** What each piece is the edge of: 0 for land and 1 for a lake. */
-  readonly of: Uint8Array;
+  /** What each piece is the edge of: 1 for land, and for a lake twice its number, which begins at 1. */
+  readonly of: Int32Array;
+  /** How high the water of each lake lies, in metres. The first one is the sea. */
+  readonly levels: Float64Array;
   /** Pieces that are only there because a map has to end somewhere. No water lies along them. */
   readonly seam: Uint8Array;
   readonly #first: Int32Array;
   readonly #list: Int32Array;
-  /** For the spot of each square: 1 if it is on land, and 2 more if it is in a lake. */
-  readonly #is: Uint8Array;
+  /** For the spot of each square: 1 if it is on land, and twice the number of a lake more if it is in one. */
+  readonly #is: Int32Array;
 
-  constructor({ land, lakes = [], loose }: Shores, radius = EARTH) {
+  /** `level` says how high the water of a lake lies, by the points of its shore. */
+  constructor(
+    { land, lakes = [], loose }: Shores,
+    radius = EARTH,
+    level: (ring: readonly number[]) => number = () => 0,
+  ) {
     [this.radius, this.loose] = [radius, loose];
+    this.levels = Float64Array.from([0, ...lakes.map(level)]);
     const rings = [...land, ...lakes];
     const most = rings.reduce((n, r) => n + r.length / 2, 0);
     this.pieces = new Float64Array(most * EACH);
-    this.of = new Uint8Array(most);
+    this.of = new Int32Array(most);
     this.seam = new Uint8Array(most);
     const squares: number[] = [];
     const whose: number[] = [];
@@ -61,7 +69,7 @@ export class Shored {
         const long = way[0] ** 2 + way[1] ** 2 + way[2] ** 2;
         if (long < 1e-20) continue;
         this.pieces.set([...a, ...way, ...cross(a, b), 1 / long], n * EACH);
-        this.of[n] = r < land.length ? 0 : 1;
+        this.of[n] = r < land.length ? 1 : (r - land.length + 1) * 2;
         this.seam[n] = Math.abs(x) > 179.9 && Math.abs(Math.abs(x) - Math.abs(u)) < 0.01 ? 1 : 0;
         // a ring that goes over the edge of the map goes on beyond it
         const w = u + Math.round((x - u) / 360) * 360;
@@ -92,8 +100,8 @@ export class Shored {
     return onBall((s % WIDE) - 180 + OFF_X, 90 - Math.floor(s / WIDE) - OFF_Y);
   }
   /** Goes from square to square, beginning in the sea at the north pole, and sees what it crosses on the way. */
-  #known(): Uint8Array {
-    const is = new Uint8Array(WIDE * TALL);
+  #known(): Int32Array {
+    const is = new Int32Array(WIDE * TALL);
     const both = new Set<number>();
     const step = (from: number, to: number): void => {
       both.clear();
@@ -122,13 +130,16 @@ export class Shored {
       const [a, b, c] = [pieces[k]!, pieces[k + 1]!, pieces[k + 2]!];
       const from = x * a + y * b + z * c;
       const to = from + x * pieces[k + 3]! + y * pieces[k + 4]! + z * pieces[k + 5]!;
-      if (from >= 0 !== to >= 0) out ^= 1 << of[n]!;
+      if (from >= 0 !== to >= 0) out ^= of[n]!;
     }
     return out;
   }
+  /** The piece that was the nearest to the last spot, or -1. */
+  nearest = -1;
   /** How far a spot is from the nearest of some pieces, in metres. */
   far(p: Vec, some: ArrayLike<number>, most: number): number {
     const { pieces, seam } = this;
+    this.nearest = -1;
     let least = (most / this.radius) ** 2;
     for (let i = 0; i < some.length; i++) {
       const n = some[i]!;
@@ -145,7 +156,7 @@ export class Shored {
       // the line is a little way under the ground between its ends, and that does not count
       const up = dx * p[0] + dy * p[1] + dz * p[2];
       const far = dx * dx + dy * dy + dz * dz - up * up;
-      if (far < least) least = far;
+      if (far < least) [least, this.nearest] = [far, n];
     }
     return Math.sqrt(Math.max(0, least)) * this.radius;
   }
@@ -189,8 +200,9 @@ export class Shore {
   readonly #some: Int32Array | undefined;
   readonly #squares = new Map<number, Int32Array>();
   readonly #most: number;
-  /** Whether the spot that was asked about last is in a lake. */
+  /** Whether the spot that was asked about last is in a lake, and how high the nearest water lies, in metres. */
   lake = false;
+  level = 0;
 
   constructor(all: Shored, middle: Vec, round: number) {
     [this.#all, this.#middle] = [all, middle];
@@ -211,6 +223,7 @@ export class Shore {
     const most = this.#most;
     if (this.none) {
       this.lake = this.#is > 1;
+      this.level = all.levels[this.#is >> 1]!;
       return this.#is === 1 ? most : -most;
     }
     const some = this.#some ?? this.#nearIn(p);
@@ -224,6 +237,8 @@ export class Shore {
     }
     const is = this.#some ? all.across(this.#middle, q, some, this.#is) : all.is(q);
     this.lake = is > 1;
+    const lake = is !== 1 ? is >> 1 : all.nearest < 0 ? 0 : all.of[all.nearest]! >> 1;
+    this.level = all.levels[lake]!;
     return is === 1 ? far : -far;
   }
   /** The pieces that matter anywhere in the square of the map that a spot is in. */

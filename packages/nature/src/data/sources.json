@@ -128,6 +128,16 @@
   "url": "https://registry.opendata.aws/copernicus-dem/",
   "read": "part"
  },
+ "snow-lines": {
+  "cite": "Snow line, HandWiki, table of approximate snow lines, copied on Encyclopedia.pub",
+  "url": "https://encyclopedia.pub/entry/38541",
+  "read": "part"
+ },
+ "tree-lines": {
+  "cite": "Tree line, Wikipedia, table of alpine tree lines",
+  "url": "https://en.wikipedia.org/wiki/Tree_line",
+  "read": "part"
+ },
  "general-knowledge": {
   "cite": "General knowledge",
   "read": "known"

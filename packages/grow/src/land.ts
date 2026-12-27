@@ -7,7 +7,6 @@ import {
   inFrame,
   type LonLat,
   middleOf,
-  nameOf,
   outOf,
   toLonLat,
   type Vec,
@@ -36,8 +35,7 @@ export interface Look {
   /** How many years go by in a second, less than nothing when time runs back. Nobody sees a tree while centuries go by. */
   readonly speed?: number;
   /**
-   * Whether a ball can be in the picture, by its middle in metres from the spot, and by its size. Left out, all are. How high
-   * the ground is comes to light only when it is grown, so the balls are told of as if all of it lay as high as the spot.
+   * Whether a ball can be in the picture, by its middle in metres from the spot, and by its size. Left out, all are.
    */
   sees?(at: Vec, wide: number): boolean;
   /** For a picture of one moment: all of it is grown before `look` comes back, however long that takes. */
@@ -88,6 +86,9 @@ interface Square {
   readonly cell: Cell;
   readonly middle: Vec;
   readonly round: number;
+  /** How high its middle lies over the sea, and how far the highest and the lowest of it are from that, as far as it is known. */
+  high: number;
+  tall: number;
   four: readonly Square[] | undefined;
   have: Have | undefined;
   /** A hand is growing it. */
@@ -129,6 +130,8 @@ export class Land {
   /** The view of this frame, and how long a square holds in it, in years. */
   #look: Look = { at: [0, 0], eye: [0, 0, 1], fine: 1, reach: 0, year: 0 };
   #span = 1;
+  /** How high the spot lies over the sea. */
+  #base = 0;
   /** How many squares have nothing to show yet, and how many are missing or have grown old. */
   missing = 0;
   behind = 0;
@@ -156,7 +159,7 @@ export class Land {
   #square(cell: Cell): Square {
     return {
       ...{ cell, middle: middleOf(cell), round: wideOf(cell.level, this.#radius) * 0.95 },
-      ...{ four: undefined, have: undefined, sent: false, frame: -1, far: 0, seen: false },
+      ...{ high: 0, tall: 0, four: undefined, have: undefined, sent: false, frame: -1, far: 0, seen: false },
     };
   }
   #fourOf(square: Square): readonly Square[] {
@@ -165,8 +168,20 @@ export class Land {
       square.four = [0, 1, 2, 3].map((k) =>
         this.#square({ side, level: level + 1, i: i * 2 + (k & 1), j: j * 2 + (k >> 1) }),
       );
+      this.#lift(square);
     }
     return square.four;
+  }
+  /** Tells the four in a square how high they lie, as far as it knows. */
+  #lift({ four, have, high, tall }: Square): void {
+    const ground = have?.tile?.ground;
+    four?.forEach((c, k) => {
+      if (c.have?.tile) return;
+      const [a, b] = [(ground?.n ?? 1) * (k & 1 ? 0.75 : 0.25), (ground?.n ?? 1) * (k >> 1 ? 0.75 : 0.25)];
+      c.high = ground ? ground.at[(Math.floor(b) * ground.n + Math.floor(a)) * 3 + 2]! : high;
+      c.tall = tall / 2;
+      this.#lift(c);
+    });
   }
 
   get #seeds(): Seeds {
@@ -180,22 +195,36 @@ export class Land {
    */
   rules(at: LonLat, year: number): Ruled | undefined {
     if (!this.#hands.length) return this.#seeds.rules(at, year);
+    const { tile, k } = this.#spot(at) ?? {};
+    if (!tile) return undefined;
+    const { whose, patch } = tile.ground;
+    const setting = tile.settings[whose[k!]!];
+    return setting && ruled(setting, patch[k!]!, tile.above);
+  }
+  /** The finest square over a spot that has been grown, and the point of its net that is nearest. */
+  #spot(at: LonLat): { tile: Tile; k: number } | undefined {
     const p = fromLonLat(at);
     let best: Tile | undefined;
-    for (const tile of this.#out) {
-      if (best && tile.level <= best.level) continue;
-      if (nameOf(cellAt(p, tile.level)) === tile.id) best = tile;
+    let square: Square | undefined = this.#sides[cellAt(p, 0).side];
+    while (square) {
+      best = square.have?.tile ?? best;
+      const { i, j } = cellAt(p, square.cell.level + 1);
+      square = square.four?.[(i & 1) + 2 * (j & 1)];
     }
     if (!best) return undefined;
-    const { n, at: points, whose, patch } = best.ground;
+    const { n, at: points } = best.ground;
     const [x, y] = inFrame(frameAt(fromLonLat(best.at)), p, this.#radius);
     let [near, k] = [Number.POSITIVE_INFINITY, 0];
     for (let i = 0; i < n * n; i++) {
       const far = Math.hypot(points[i * 3]! - x, points[i * 3 + 1]! - y);
       if (far < near) [near, k] = [far, i];
     }
-    const setting = best.settings[whose[k]!];
-    return setting && ruled(setting, patch[k]!);
+    return { tile: best, k };
+  }
+  /** How high the ground lies over the sea at a spot, in metres, as finely as it has been grown there. */
+  high(at: LonLat): number {
+    const { tile, k } = this.#spot(at) ?? {};
+    return tile ? tile.ground.at[k! * 3 + 2]! : 0;
   }
 
   /**
@@ -215,7 +244,8 @@ export class Land {
     this.#span = 4 ** Math.ceil(Math.log2(Math.max(Math.abs(look.speed ?? 0) * 3, 0.05)) / 2);
     this.#wants.length = 0;
     this.#out = [];
-    const sees = eyeOf(look, this.#radius);
+    this.#base = this.high(look.at);
+    const sees = eyeOf(look, this.#radius, this.#base);
     this.#see = (square) => {
       if (square.frame !== this.#frames) {
         square.frame = this.#frames;
@@ -343,11 +373,19 @@ export class Land {
     brief: number,
   ): void {
     const own = square.have;
+    if (tile) {
+      const { at, n } = tile.ground;
+      square.high = at[((n * n) >> 1) * 3 + 2]!;
+      square.tall = 0;
+      for (let k = 2; k < at.length; k += 3)
+        square.tall = Math.max(square.tall, Math.abs(at[k]! - square.high));
+    }
     if (!own) {
       square.have = { tile, next: undefined, from, to, brief, used: this.#frames };
       this.#held.add(square);
     } else if (when === 2) own.next = { tile, from, to };
     else this.#take(own, tile, from, to);
+    this.#lift(square);
   }
   #forget(): void {
     const many = this.#held.size;
@@ -419,13 +457,15 @@ export class Land {
   #under({ at, year }: Look): Aim | undefined {
     const { made, patch } = this.rules(at, year) ?? {};
     if (!made) return undefined;
-    const none = { ground: 0, high: 0, wide: 0, turn: 0, from: -Infinity, to: Infinity };
+    const none = { ground: this.high(at), high: 0, wide: 0, turn: 0, from: -Infinity, to: Infinity };
     return { kind: patch?.cover ?? made, made, seed: 1, at, ...none };
   }
 }
 
+/** Whatever stands beside the eye, no ground is taken for nearer than this part of how high the eye is over the spot. */
+const NEAREST = 0.35;
 /** The eye over the ball. It says of a square how far it is, and whether any of it can be seen. */
-function eyeOf(look: Look, radius: number): (square: Square) => void {
+function eyeOf(look: Look, radius: number, base: number): (square: Square) => void {
   const p = fromLonLat(look.at);
   const frame = frameAt(p);
   const eye = [0, 1, 2].map(
@@ -436,16 +476,20 @@ function eyeOf(look: Look, radius: number): (square: Square) => void {
   const [ex, ey, ez] = eye;
   const [px, py, pz] = p;
   return (square) => {
-    const { middle, round } = square;
+    const { middle, tall } = square;
     const [x, y, z] = middle;
-    const far = Math.sqrt((x * radius - ex) ** 2 + (y * radius - ey) ** 2 + (z * radius - ez) ** 2);
+    // it lies so much higher than the spot, and what stands up from it needs room as well
+    const lift = square.high - base;
+    const round = Math.hypot(square.round, tall);
+    const r = radius + lift;
+    const far = Math.sqrt((x * r - ex) ** 2 + (y * r - ey) ** 2 + (z * r - ez) ** 2);
     const away = Math.sqrt((x - px) ** 2 + (y - py) ** 2 + (z - pz) ** 2) * radius;
     // what is behind the edge of the ball can not be seen
     const over = (x * ex + y * ey + z * ez) * radius;
-    square.far = Math.max(up, far - round);
-    square.seen =
-      away - round < look.reach &&
-      over + round * high > radius * radius * 0.999 &&
-      (!look.sees || look.sees(inFrame(frame, middle, radius), round));
+    square.far = Math.max(up * NEAREST, up - lift - tall, far - round);
+    square.seen = away - round < look.reach && over + round * high > radius * radius * 0.999;
+    if (!square.seen || !look.sees) return;
+    const [a, b, c] = inFrame(frame, middle, radius);
+    square.seen = look.sees([a, b, c + lift], round);
   };
 }

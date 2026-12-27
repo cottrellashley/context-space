@@ -88,6 +88,39 @@ export function hills(x: number, y: number, z: number, seed: number): number {
   const low = p1 + (q1 - p1) * v;
   return low + (r1 + (s1 - r1) * v - low) * fade(fz);
 }
+/** The same, with how steep it is along each of the three ways. It writes the height and then the three slopes into `out`. */
+export function sloped(x: number, y: number, z: number, seed: number, out: Float64Array): void {
+  const ix = Math.floor(x);
+  const iy = Math.floor(y);
+  const iz = Math.floor(z);
+  const fx = x - ix;
+  const fy = y - iy;
+  const fz = z - iz;
+  const [u, v, w] = [fade(fx), fade(fy), fade(fz)];
+  const du = 30 * fx * fx * (fx - 1) * (fx - 1);
+  const dv = 30 * fy * fy * (fy - 1) * (fy - 1);
+  const dw = 30 * fz * fz * (fz - 1) * (fz - 1);
+  let [high, sx, sy, sz] = [0, 0, 0, 0];
+  for (let k = 0; k < 8; k++) {
+    const a = k & 1;
+    const b = (k >> 1) & 1;
+    const c = k >> 2;
+    const way = Math.imul(on(on(on(seed, ix + a), iy + b), iz + c), 0x85ebca6b) >>> 28;
+    const by = X[way]! * (fx - a) + Y[way]! * (fy - b) + Z[way]! * (fz - c);
+    const pu = a ? u : 1 - u;
+    const pv = b ? v : 1 - v;
+    const pw = c ? w : 1 - w;
+    const part = pu * pv * pw;
+    high += part * by;
+    sx += part * X[way]! + (a ? du : -du) * pv * pw * by;
+    sy += part * Y[way]! + (b ? dv : -dv) * pu * pw * by;
+    sz += part * Z[way]! + (c ? dw : -dw) * pu * pv * by;
+  }
+  out[0] = high;
+  out[1] = sx;
+  out[2] = sy;
+  out[3] = sz;
+}
 /** Hills with smaller ones on them, and smaller ones on those. */
 export function land(x: number, y: number, z: number, seed: number, times: number): number {
   let sum = 0;

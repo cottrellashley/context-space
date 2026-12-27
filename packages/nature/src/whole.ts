@@ -1,4 +1,5 @@
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
+import type { heightsOf } from './heights.ts';
 import { laidThrough, type People, regionAt } from './people.ts';
 import type { Holds, Realm, Setting, Zone } from './types.ts';
 
@@ -136,8 +137,15 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
  * With `people` the last 11,700 years have fields, villages and towns, as they plausibly were in each region. That is about 7,000
  * settings, which is too many to make at once. So `settings` then has only the others, and `late` makes the dozen that the map
  * `country` has under one number when somebody comes near, in about two thousandths of a second.
+ *
+ * With `heights`, which `heightsOf` makes, the land of the last millions of years lies as high as it really does.
  */
-export function wholeEarth(t: Tables, coasts?: Coasts, people?: People) {
+export function wholeEarth(
+  t: Tables,
+  coasts?: Coasts,
+  people?: People,
+  heights?: ReturnType<typeof heightsOf>,
+) {
   const { codes, maps } = mapsOf(t.zones, people);
   const kinds: Rules['kinds'] = {};
   const made = (setting: Setting) => {
@@ -207,6 +215,7 @@ export function wholeEarth(t: Tables, coasts?: Coasts, people?: People) {
       { name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW, sea: sea('belts') },
     ],
     ...(coasts && { shores: shoresOf(coasts) }),
+    ...(heights && { heights }),
   };
 }
 function numberAt(row: Row, column: number): number {

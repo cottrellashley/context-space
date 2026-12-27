@@ -424,7 +424,7 @@ export class Ground {
     const { settings, ground } = tile;
     const own = settings[ground.whose[k]!];
     const part = ground.patch[k]!;
-    return own && part !== WATER ? ruled(own, part).made : undefined;
+    return own && part !== WATER ? ruled(own, part, tile.above).made : undefined;
   }
   /**
    * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one

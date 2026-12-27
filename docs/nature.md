@@ -37,8 +37,8 @@ after it. Give all three to `rulesFor`, since a wood turns to field a bit at a t
   and `tools/nature/totals.ts` shares it out by how common each way was.
 - `livings.json` says how it looked.
 
-`wholeEarth(tables, coasts, people)` puts them on the map that the whole Earth is grown from. There are about 7,000 settings with people, too many
-to make at once, so `lived(number)` makes those of one number of the map when somebody comes near.
+`wholeEarth(tables, coasts, people, heights)` puts them on the map that the whole Earth is grown from. There are about 7,000 settings with people, too many
+to make at once, so what it gives has a `late.made(number)`, which makes those of one number of the map when somebody comes near.
 
 Every result is a `guess`. A page has to call it plausible.
 
@@ -48,6 +48,7 @@ Every result is a `guess`. A page has to call it plausible.
 | --- | --- | --- |
 | `ages.json` | For each square degree of today's map, how far north it lay and whether it was land, shallow sea or deep sea, every 10 million years to 540 million years ago and every 50 to 1.8 billion. `landThen(ages, lon, lat, ago)` reads it | `tools/nature/ages.py` |
 | `heights.png` and `heights.json` | How high the land lies and how rough it is, for each quarter of a degree. The upper half of the picture is the height and the lower half the roughness, which is how far heights in the cell spread round their mean. A grey is `(grey / 255) ** 2 * most` metres | `tools/nature/heights.py` |
+| `lines.json` | How high the last trees stand and where the snow begins that stays all year, at some fifty places | by hand, from two tables |
 | `rivers.json` | The great rivers of today as lines with how many metres wide they are, in squares of 5 degrees. A line is `[kind, wide, name, points]`, and points are steps from the one before | `tools/nature/rivers.py` |
 
 They are large, so load them when they are needed.

@@ -13,6 +13,7 @@ import { land, mix, seedOf } from './chance.ts';
 import { Charted, type Near, type Side } from './chart.ts';
 import { Ground, isSea, type Ruled, ruled } from './ground.ts';
 import { Growing } from './growing.ts';
+import { Lay } from './lay.ts';
 import type { Kind, Nature, Setting } from './rules.ts';
 import { Shore, Shored } from './shore.ts';
 import { has, type Lived, Sowing, type Sown } from './sown.ts';
@@ -109,10 +110,24 @@ export class Seeds {
   readonly #sown: Sowing;
   readonly #radius: number;
   readonly #shores: Shored | undefined;
+  readonly #lay: Lay | undefined;
+  readonly #above: Tile['above'];
 
   constructor(nature: Nature, radius = EARTH) {
     this.#radius = radius;
-    this.#shores = nature.shores && new Shored(nature.shores, radius);
+    const lay = nature.heights && new Lay(nature.heights, radius);
+    this.#lay = lay;
+    this.#above = (lay?.above ?? []).map(({ name, made }) => ({ name, made }));
+    // a lake lies as high as the valleys that its shore runs through, but for some of them
+    const level = (ring: readonly number[]): number => {
+      const all: number[] = [];
+      for (let i = 0; i < ring.length; i += 2) {
+        lay!.look(fromLonLat([ring[i]!, ring[i + 1]!]));
+        all.push(lay!.floor);
+      }
+      return all.sort((a, b) => a - b)[all.length >> 1]!;
+    };
+    this.#shores = nature.shores && new Shored(nature.shores, radius, lay && level);
     this.names = Object.keys(nature.kinds);
     this.kinds = Object.values(nature.kinds);
     this.#sown = new Sowing(nature, this.names, radius);
@@ -173,7 +188,7 @@ export class Seeds {
   #groundOf(setting: Setting): Ground {
     let ground = this.#grounds.get(setting);
     if (!ground) {
-      ground = new Ground(setting, this.#radius);
+      ground = new Ground(setting, this.#radius, this.#lay);
       this.#grounds.set(setting, ground);
     }
     return ground;
@@ -243,7 +258,12 @@ export class Seeds {
     if (!this.#shore) return 'all';
     return this.inland(p) > 0 || this.inLake ? 'land' : 'sea';
   }
-  #goTo(p: Vec, wide: number): void {
+  /** How high the water lies that is nearest to the spot that `inland` was asked about last, in metres. */
+  get level(): number {
+    return this.#lay?.part && this.#shore ? this.#shore.level * this.#lay.part : 0;
+  }
+  #goTo(p: Vec, wide: number, year: number): void {
+    this.#lay?.at(year);
     this.#shore = this.#shores && new Shore(this.#shores, p, wide);
     [this.#dry, this.#asked] = [undefined, undefined];
   }
@@ -362,7 +382,7 @@ export class Seeds {
   #same(place: Place | undefined, sown: Sown, base: number, part: number, p: Vec): boolean {
     const like = place?.sown.filter((s) => s.salt === sown.salt && s.level === sown.level);
     if (!like?.length) return false;
-    const patch = place!.ground.patch(p, this.inland(p), this.inLake);
+    const patch = this.patch(place!, p);
     const row = like.find((s) => s.patch === patch);
     return !!row && has(base, (row.part / sown.part) * part);
   }
@@ -413,10 +433,14 @@ export class Seeds {
   /** What is written about one spot at one date: the setting, and the patch of it. */
   rules(at: LonLat, year: number): Ruled | undefined {
     const p = fromLonLat(at);
-    this.#goTo(p, 0);
+    this.#goTo(p, 0, year);
     const round = this.#around(p, 0, year, year);
     const place = round.all[this.at(round, p, year)];
-    return place && ruled(place.setting, place.ground.patch(p, this.inland(p), this.inLake));
+    return place && ruled(place.setting, this.patch(place, p), this.#above);
+  }
+  /** Which patch of a setting a spot is in, or something else, by its number. */
+  patch({ ground }: Place, p: Vec): number {
+    return ground.patch(p, this.inland(p), this.inLake, this.level);
   }
 
   /**
@@ -427,7 +451,7 @@ export class Seeds {
     const middle = middleOf(cell);
     const wide = wideOf(cell.level, this.#radius);
     const reach = wide * 0.9;
-    this.#goTo(middle, reach);
+    this.#goTo(middle, reach, (from + to) / 2);
     const round = this.#around(middle, reach, from, to);
     const { all } = round;
     const year = (from + to) / 2;
@@ -457,7 +481,7 @@ export class Seeds {
     return {
       ...{ id: nameOf(cell), cell, level: cell.level, at: toLonLat(middle), wide },
       ...{ ground: g.ground, things: g.things(this.names), streets: g.streets() },
-      ...{ setting, settings: all.map((k) => k.setting), from, to, brief, since: 0 },
+      ...{ setting, settings: all.map((k) => k.setting), above: this.#above, from, to, brief, since: 0 },
     };
   }
 }

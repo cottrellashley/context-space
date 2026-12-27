@@ -12,6 +12,32 @@ export interface Nature {
   readonly charts?: readonly Chart[];
   readonly shores?: Shores;
   readonly late?: Late;
+  readonly heights?: Heights;
+}
+/**
+ * How high the land really lies, for cells of so many degrees, row by row from the north pole and from 180 degrees west, all in
+ * metres. Hills and mountains are made up between them, so that they spread round the mean by as much as is known.
+ */
+export interface Heights {
+  readonly cell: number;
+  readonly mean: ArrayLike<number>;
+  readonly rough: ArrayLike<number>;
+  /** The year from which on the land lies like that, and how many years before that it comes to. Before, its setting says it. */
+  readonly from?: number;
+  readonly comes?: number;
+  /** What lies there because it is so high, from the lowest to the highest. A higher one lies on those below it. */
+  readonly above?: readonly Above[];
+}
+/** What is found above some height, such as snow. How high that is, is a map as well, with cells of its own. */
+export interface Above {
+  readonly name: string;
+  readonly cell: number;
+  readonly from: ArrayLike<number>;
+  /** What it looks like from far off, and what one goes into there. */
+  readonly like?: Looks;
+  readonly made: string;
+  /** It only comes in place of what looks like these. Without a word about it, in place of anything. */
+  readonly over?: readonly Looks[];
 }
 /**
  * Settings that are only made once somebody looks at a place of theirs, because there are too many to make them all at once. No
