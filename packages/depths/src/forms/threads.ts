@@ -13,49 +13,59 @@ export interface Threads {
   /** When they are wound: how far the outer ones are from the middle, and how far they turn while they go on by their width. */
   readonly round?: number;
   readonly turn?: number;
-  /** What a thread is like on its outside: plates that lie over one another like tiles, or strands of its own. */
-  readonly skin?: 'tiles' | { readonly strands: number; readonly turn: number };
+  /** What a thread is like on its outside: plates that lie over one another like tiles, strands of its own, or bands across it. */
+  readonly skin?: 'tiles' | { readonly strands: number; readonly turn: number } | { readonly bands: number };
+  /** How far it is from one to the next that lies beside it. */
+  readonly apart?: number;
   /** How flat they are: how thick against how wide. */
   readonly flat?: number;
 }
 
-const HALF = 26;
+/** How far each way a thread is made. Seen from close by it need not be so long. */
+const [HALF, CLOSE] = [26, 12];
 type Line = (x: number) => Vec;
+/** A ring round a thread: where it is, and how far out it goes and how far it is from an edge in each direction. */
+interface Ring {
+  readonly x: number;
+  readonly on?: (a: number) => number;
+  readonly reach: (a: number) => number;
+  readonly edge: (a: number) => number;
+  /** How far the first of its corners is turned round the thread. */
+  readonly turn?: number;
+  /** How far its outside leans on along the thread. Without it that is worked out from the rings beside it. */
+  readonly tilt?: number;
+}
 
-/** One thread along a line, with its relief. `high` is how far its outside is from the line, against its half width. */
-function thread(
-  key: string,
-  line: Line,
-  rows: number,
-  cols: number,
-  flat: number,
-  high: (x: number, a: number) => readonly [reach: number, edge: number],
-): Shape {
+/** One thread along a line, with its relief. */
+function thread(key: string, line: Line, rings: readonly Ring[], cols: number, flat: number): Shape {
   const m = new Maker();
-  const at = (i: number): number => HALF * (2 * (i / rows) - 1);
-  const frames = Array.from({ length: rows + 1 }, (_, i) => {
-    const x = at(i);
+  const rows = rings.length - 1;
+  const frames = rings.map(({ x }) => {
     const p = line(x);
     const t = unit(add(line(x + 0.05), line(x - 0.05), -1));
     const s = unit(add([0, 1, 0], t, -t[1]));
-    return { p, s, u: cross(t, s), x };
+    return { p, t, s, u: cross(t, s), x };
   });
-  const ring = frames.map(({ p, s, u, x }) =>
-    Array.from({ length: cols }, (_, j) => {
-      const a = (j / cols) * Math.PI * 2;
-      const [r, edge] = high(x, a);
-      const out = add(times(s, Math.cos(a) * 0.5 * r), u, Math.sin(a) * 0.5 * r * flat);
-      return { p: add(p, out), edge, a };
+  const P = rings.map(({ on, reach, edge, tilt, turn = 0 }, i) => {
+    const { p, t, s, u, x } = frames[i]!;
+    return Array.from({ length: cols }, (_, j) => {
+      const a = (j / cols) * Math.PI * 2 + turn;
+      const r = reach(a) * 0.5;
+      const out = add(times(s, Math.cos(a) * r), u, Math.sin(a) * r * flat);
+      const at = add(on ? line(x + on(a)) : p, out);
+      const lean = tilt === undefined ? undefined : unit(add(unit(out), t, tilt));
+      return { p: at, edge: edge(a), n: lean };
+    });
+  });
+  const N = P.map((ring, i) =>
+    ring.map(({ p, n }, j) => {
+      if (n) return n;
+      const along = add(P[Math.min(rows, i + 1)]![j]!.p, P[Math.max(0, i - 1)]![j]!.p, -1);
+      const round = add(ring[(j + 1) % cols]!.p, ring[(j + cols - 1) % cols]!.p, -1);
+      const v = unit(cross(round, along));
+      return dot(v, add(p, frames[i]!.p, -1)) < 0 ? times(v, -1) : v;
     }),
   );
-  const normal = (i: number, j: number): Vec => {
-    const along = add(ring[Math.min(rows, i + 1)]![j]!.p, ring[Math.max(0, i - 1)]![j]!.p, -1);
-    const round = add(ring[i]![(j + 1) % cols]!.p, ring[i]![(j + cols - 1) % cols]!.p, -1);
-    const n = unit(cross(round, along));
-    const out = add(ring[i]![j]!.p, frames[i]!.p, -1);
-    return dot(n, out) < 0 ? times(n, -1) : n;
-  };
-  const N = ring.map((r, i) => r.map((_, j) => normal(i, j)));
   for (let i = 0; i < rows; i++)
     for (let j = 0; j < cols; j++) {
       const k = (j + 1) % cols;
@@ -67,11 +77,65 @@ function thread(
         [i, k, j + 1],
         [i + 1, k, j + 1],
       ] as const) {
-        const q = ring[a]![b]!;
+        const q = P[a]![b]!;
         m.corner(q.p, N[a]![b]!, N[a]![b]!, [frames[a]!.x, (c / cols) * 1.6], [q.edge, 8, 8]);
       }
     }
   return m.shape(key);
+}
+
+/** How many corners go round it. */
+const colsOf = (skin: Threads['skin'], near: boolean): number =>
+  !skin
+    ? near
+      ? 18
+      : 9
+    : typeof skin === 'object' && 'strands' in skin
+      ? skin.strands * (near ? 6 : 2)
+      : near
+        ? 32
+        : 12;
+/** How long a plate of a hair is, against how thick the hair is. */
+const PLATE = 0.62;
+const even = (half: number, n: number): number[] =>
+  Array.from({ length: n + 1 }, (_, i) => half * (2 * (i / n) - 1));
+/** The rings of a thread with some skin. From far off it has fewer of them. */
+function ringsOf(skin: Threads['skin'], seed: number, near: boolean): readonly Ring[] {
+  const half = near ? CLOSE : HALF;
+  if (!skin) return even(half, near ? 60 : 46).map((x) => ({ x, reach: () => 1, edge: () => 9 }));
+  if (skin !== 'tiles' && 'strands' in skin) {
+    // the corners go round with the strands, so that there is one at the bottom of each groove
+    return even(half, near ? 130 : 74).map((x) => {
+      const turn = skin.turn * x;
+      const w = (a: number): number => Math.abs(Math.sin((skin.strands * (a - turn)) / 2));
+      return { x, turn, reach: (a) => 0.76 + 0.27 * w(a) ** 0.8, edge: (a) => w(a) / skin.strands };
+    });
+  }
+  const long = skin === 'tiles' ? PLATE : skin.bands;
+  const flat = (edge: number) => (): number => edge;
+  // a whole number of them on each side, so that both shapes have them at the same places
+  const each = Math.ceil(half / long);
+  return Array.from({ length: 2 * each }, (_, i): Ring[] => {
+    const k = i - each;
+    const x = k * long;
+    if (skin !== 'tiles')
+      return [
+        { x, reach: () => 1, edge: flat(0), tilt: -0.1 },
+        { x: x + 0.28 * long, reach: () => 1.02, edge: flat(0.3), tilt: 0 },
+        { x: x + 0.55 * long, reach: () => 1, edge: flat(0), tilt: 0.1 },
+        { x: x + 0.55 * long, reach: () => 0.93, edge: flat(0.3), tilt: 0.35 },
+        { x: x + long, reach: () => 0.93, edge: flat(0.3), tilt: -0.35 },
+      ];
+    // each plate rises to its free edge, which goes up and down round the hair
+    const wave = (n: number, a: number): number => {
+      const w = (i: number): number => a * [2, 5, 9][i]! + 6.3 * roll(n, i, seed + 5);
+      return 0.12 * Math.sin(w(0)) + 0.07 * Math.sin(w(1)) + 0.03 * Math.sin(w(2));
+    };
+    const from: Ring = { x, on: (a) => wave(k, a), reach: () => 1, edge: flat(0.3), tilt: 0.75 };
+    const to: Ring = { x: x + long, on: (a) => wave(k + 1, a), reach: () => 1.1, edge: flat(0), tilt: -0.1 };
+    const middle: Ring = { x: x + long * 0.45, reach: () => 1.045, edge: flat(0.3), tilt: -0.1 };
+    return near ? [from, middle, to] : [from, to];
+  }).flat();
 }
 
 export const threads =
@@ -92,26 +156,11 @@ export const threads =
       };
       return (x) => [x, w(1, x), 0.5 * w(2, x)];
     };
-    const skin = how.skin;
-    const high = (x: number, a: number): readonly [number, number] => {
-      if (skin === 'tiles') {
-        // the free edge of each plate goes up and down round the thread
-        const edge = 0.16 * Math.sin(a * 2 + 1.3) + 0.09 * Math.sin(a * 5 + x * 0.4) + 0.05 * Math.sin(a * 9);
-        const u = ((((x + edge) / 0.62) % 1) + 1) % 1;
-        return [1 + 0.07 * u, Math.min(u, 1 - u) * 0.62];
-      }
-      if (skin) {
-        const w = Math.cos((skin.strands * (a - skin.turn * x)) / 2);
-        return [0.84 + 0.18 * Math.abs(w), Math.abs(w) / skin.strands];
-      }
-      return [1, 9];
-    };
-    const fine = skin ? 3.2 : 1;
+    const { skin, flat = 1 } = how;
     const kinds = how.lie === 'beside' ? 4 : 1;
-    const flat = how.flat ?? 1;
     const shapes = Array.from({ length: kinds }, (_, k) => ({
-      near: thread(`${id}/near${k}`, line(k), Math.round(110 * fine), skin ? 40 : 18, flat, high),
-      far: thread(`${id}/far${k}`, line(k), Math.round(46 * (skin ? 1.6 : 1)), skin ? 14 : 9, flat, high),
+      near: thread(`${id}/near${k}`, line(k), ringsOf(skin, seed + k, true), colsOf(skin, true), flat),
+      far: thread(`${id}/far${k}`, line(k), ringsOf(skin, seed + k, false), colsOf(skin, false), flat),
     }));
     const sets: Copy[][] = Array.from({ length: kinds * how.tints.length }, () => []);
     const put = (n: number, shape: number, c: Copy): void => {
@@ -126,7 +175,7 @@ export const threads =
           put(n, Math.floor(roll(n, seed, 73) * kinds), {
             at: [
               0,
-              (j + (layer % 2) * 0.5) * 1.02 + (roll(n, seed, 74) - 0.5) * stray,
+              (j + (layer % 2) * 0.5) * (how.apart ?? 1.02) + (roll(n, seed, 74) - 0.5) * stray,
               (-layer * 0.86 + (roll(n, seed, 75) - 0.6) * 0.4 * Math.min(1, stray * 5)) * flat,
             ],
             size: 1 - 0.16 * roll(n, seed, 76),

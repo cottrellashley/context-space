@@ -15,6 +15,8 @@ export interface Hide {
   readonly halves?: number;
   /** How far the corners lie from an even net. */
   readonly loose?: number;
+  /** How much longer than wide they are, up the page. */
+  readonly tall?: number;
   /** No line is drawn in the furrows. */
   readonly soft?: boolean;
   /** How high the top of the reader's field lies, so that what comes next can lie under it. */
@@ -28,11 +30,11 @@ const [NEAR, FAR] = [6, 2];
 const wrap = (a: number, n: number): number => ((a % n) + n) % n;
 
 /** The corner that two furrows make, and a number for it that is the same in every piece that repeats. */
-const corner = (a: number, b: number, loose: number, seed: number): Vec => {
+const corner = (a: number, b: number, loose: number, tall: number, seed: number): Vec => {
   const [i, j] = [wrap(a + b, 10), wrap(a - b, 6)];
   return [
     0.6 * (a + b) + (roll(i, j, seed + 1) - 0.5) * loose,
-    a - b + (roll(i, j, seed + 2) - 0.5) * loose * 1.3,
+    (a - b + (roll(i, j, seed + 2) - 0.5) * loose * 1.3) * tall,
     0,
   ];
 };
@@ -45,8 +47,8 @@ interface Side {
 export const hide =
   (how: Hide): Form =>
   ({ id, seed }) => {
-    const loose = how.loose ?? 0.5;
-    const at = (a: number, b: number): Vec => corner(a, b, loose, seed);
+    const { loose = 0.5, tall: high = 1 } = how;
+    const at = (a: number, b: number): Vec => corner(a, b, loose, high, seed);
     /** The places along a side, with how deep the furrow is at each. */
     const along = ({ from, to }: Side, n: number): Vec[] => {
       // both fields that share a side ask for it, one of them from the other end
@@ -171,7 +173,7 @@ export const hide =
       return m.shape(`${id}/${name}`);
     };
     const [near, far] = [piece('near', NEAR), piece('far', FAR)];
-    const places = tiles(id, SIDE, 9);
+    const places = tiles(id, SIDE, 9, [1, high, 1]);
     return (seen) => [
       {
         shape: seen.tall < 9 ? near : far,
@@ -190,7 +192,14 @@ export interface Hairs {
   readonly long: number;
   /** How far it is from one to the next. */
   readonly every: number;
-  readonly pore?: Tint;
+  /** The colour of the pores, where that is not the colour of the hairs. Without a skin there are none. */
+  readonly pore?: Tint | false;
+  /** Which way they lie, and how far they turn from that. */
+  readonly way?: readonly [toward: number, loose: number];
+  /** How far they rise from the skin, against their length. */
+  readonly rise?: number;
+  /** Several hairs in place of one, so that they have to be simple. */
+  readonly dense?: boolean;
 }
 const [SORTS, MOST] = [3, 46];
 
@@ -198,27 +207,30 @@ export const hairs =
   (how: Hairs): Form =>
   ({ id, seed }) => {
     const shapes = Array.from({ length: SORTS }, (_, n) => {
-      const swing = (roll(n, 1, seed) - 0.5) * 0.5;
+      const swing = (roll(n, 1, seed) - 0.5) * (how.dense ? 0.16 : 0.5);
+      const rise = how.rise ?? 0.34;
+      const parts = how.dense ? 6 : 12;
       return new Maker()
         .tube(
-          Array.from({ length: 13 }, (_, i) => {
-            const u = i / 12;
+          Array.from({ length: parts + 1 }, (_, i) => {
+            const u = i / parts;
             const thick = how.thick * 0.5 * Math.min(1, 1.12 - u ** 2) * (i ? 1 : 1.3);
             return {
               at: [
                 how.long * u,
                 how.long * swing * u * u,
-                how.long * (0.34 * u - 0.3 * u * u) - how.thick * 1.5 * (i ? 0 : 1),
+                how.long * rise * (u - 0.88 * u * u) - how.thick * 1.5 * (i ? 0 : 1),
               ] as Vec,
               tall: thick,
               wide: thick,
             };
           }),
           [0, 0, 1],
-          6,
+          how.dense ? 5 : 6,
         )
         .shape(`${id}/hair${n}`);
     });
+    const [toward, free] = how.way ?? [-0.7, 0.9];
     const pit = new Maker()
       .skin(
         (i, j) => {
@@ -242,7 +254,7 @@ export const hairs =
         spots.push({
           at,
           far: Math.hypot(at[0], at[1]),
-          turn: -0.7 + (roll(i, j, seed + 3) - 0.5) * 0.9 + 0.35 * Math.sin((i + 2 * j) * 0.12 + seed),
+          turn: toward + free * (roll(i, j, seed + 3) - 0.5 + 0.39 * Math.sin((i + 2 * j) * 0.12 + seed)),
           size: 0.6 + 0.8 * roll(i, j, seed + 4),
           sort: Math.floor(roll(i, j, seed + 5) * SORTS),
         });
@@ -260,7 +272,7 @@ export const hairs =
       const reach = Math.hypot(tall, wide) * 0.5 + how.long * 1.4;
       // a hair never gets thinner on the page than a fine line
       const fat = Math.max(1, 1.3 / (how.thick * px));
-      const pores = grows(90 * how.thick, 45 * how.thick, tall);
+      const pores = how.pore === false ? 0 : grows(90 * how.thick, 45 * how.thick, tall);
       return lots.flatMap(({ shape, far, many }): Piece[] => {
         const beyond = far.findIndex((r) => r > reach);
         const seen = { ...many, count: beyond < 0 ? far.length : beyond };
@@ -269,7 +281,7 @@ export const hairs =
           ...{ fine: how.thick * 9, outline: fat > 1.6 ? 0 : 0.7 },
         };
         if (!pores) return [hair];
-        return [hair, { shape: pit, many: seen, wash: how.pore ?? how.wash, outline: 0, fine: how.thick }];
+        return [hair, { shape: pit, many: seen, wash: how.pore || how.wash, outline: 0, fine: how.thick }];
       });
     };
   };

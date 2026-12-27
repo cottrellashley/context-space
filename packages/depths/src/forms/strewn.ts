@@ -35,6 +35,16 @@ const SIZES = Math.ceil(Math.log2(MOST / LEAST)) + 1;
  * Small things at every size. From a grain of rock down to its atoms there is next to nothing new for a long way, and
  * they show how far one has come.
  */
+/**
+ * The inside of something that looks the same at every size, for the long way from what it is built of down to its
+ * molecules: a plain ground with fine marks in it.
+ */
+export const plain = (ground: Tint, along?: Vec): Form =>
+  strewn({
+    ...(along ? { many: 60, long: 0.8, along, loose: 0.05 } : { many: 40, long: 0.06 }),
+    ...{ dark: 0.5, from: 1.6, behind: ground },
+  });
+
 export const strewn =
   (how: Strewn): Form =>
   ({ id, seed }) => {

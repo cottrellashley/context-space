@@ -161,10 +161,14 @@ const view = (at: LonLat, across: number, more: Partial<Look> = {}): Look => ({
   ...{ at, eye: [0, 0, across], fine: 1 / 1000, reach: across * 0.8, year: 1752 },
   ...more,
 });
+/** Looks until two looks in a row ask for nothing more. On a busy machine one look can end before it has all it wants. */
 const settle = (land: Land, look: Look): readonly Tile[] => {
-  land.look(look);
-  for (let i = 0; i < 400 && land.behind; i++) land.look(look);
-  return land.look(look);
+  let tiles = land.look(look);
+  for (let i = 0, calm = 0; i < 400 && calm < 2; i++) {
+    tiles = land.look(look);
+    calm = land.behind || land.missing ? 0 : calm + 1;
+  }
+  return tiles;
 };
 
 describe('looking at it', () => {

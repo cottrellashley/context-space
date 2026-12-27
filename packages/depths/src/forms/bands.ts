@@ -19,7 +19,9 @@ export interface Bands {
   /** How much their thickness differs from one time to the next, from 0 to 1. */
   readonly uneven?: number;
 }
-const [HALF, COLS] = [40, 150];
+const HALF = 40;
+/** In so many pieces a band is cut near the middle, and in so many further off. */
+const [NEAR, FAR] = [120, 36];
 
 export const bands =
   (how: Bands): Form =>
@@ -36,8 +38,8 @@ export const bands =
       return s;
     };
     const flat = bend(0, 0);
-    const x = (c: number): number => {
-      const u = (c / COLS) * 2 - 1;
+    const x = (c: number, cols: number): number => {
+      const u = (c / cols) * 2 - 1;
       return Math.sign(u) * HALF * (0.25 * Math.abs(u) + 0.75 * u * u);
     };
     // from the middle of the reader's layer up, and then down
@@ -51,8 +53,16 @@ export const bands =
         y = step > 0 ? top : low;
         const m = makers[k]!;
         const z = i ? high : Math.max(0.04, high);
-        for (let c = 0; c < COLS; c++) {
-          const [a, b] = [x(c), x(c + 1)];
+        const cols = Math.min(Math.abs(low), Math.abs(top)) < 5 ? NEAR : FAR;
+        const lower = (j: number): boolean => (how.layers[(((i + j) % n) + n) % n]!.high ?? 0) < z;
+        const sides = (
+          [
+            [low, -1],
+            [top, 1],
+          ] as const
+        ).filter(([, out]) => lower(out));
+        for (let c = 0; c < cols; c++) {
+          const [a, b] = [x(c, cols), x(c + 1, cols)];
           const at = (u: number, v: number, w: number): Vec => [u, v + bend(u, v) - flat, w];
           const q = [at(a, low, z), at(b, low, z), at(b, top, z), at(a, top, z)] as const;
           const cut = (p: Vec): readonly [number, number] =>
@@ -60,10 +70,7 @@ export const bands =
           for (const j of [0, 1, 2, 0, 2, 3])
             m.corner(q[j]!, UP, UP, cut(q[j]!), [j < 2 ? 0 : wide, j < 2 ? wide : 0, 9]);
           // its sides, where it stands higher than the next
-          for (const [v, out] of [
-            [low, -1],
-            [top, 1],
-          ] as const) {
+          for (const [v, out] of sides) {
             const w = [at(a, v, z - 0.6), at(b, v, z - 0.6), at(b, v, z), at(a, v, z)] as const;
             const order = out < 0 ? [0, 1, 2, 0, 2, 3] : [1, 0, 3, 1, 3, 2];
             for (const j of order)

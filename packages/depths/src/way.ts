@@ -59,6 +59,7 @@ export function wayDown(
   const levels: Level[] = [];
   let held: Held | undefined;
   /** What is drawn at each size, so that the one before stays until the next is there. */
+  let before = '';
   const draw = (level: Omit<Level, 'name' | 'say' | 'sure' | 'named'>): void => {
     levels.push({ ...level, name: '', say: '', sure: 'drawn', named: 0 });
   };
@@ -69,7 +70,9 @@ export function wayDown(
     const { id, name, say } = step;
     const sure = known(step);
     const size = middle(step.across);
-    const own = looks[id];
+    // some things look different by what they are in, such as the pieces of a protein
+    const own = looks[`${before}>${id}`] ?? looks[id];
+    before = id;
     const key = `depths/${made}/${id}`;
     if (step.level === 'atom') {
       const kind = KINDS[id.split('-')[0]!]!;
