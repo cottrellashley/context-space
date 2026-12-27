@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { type Globe, metres, type Role, type Sure, stretchOf, type Vec3, yearOf, years } from '@hkp/contract';
-import { type Kept, ROLES, type SetAbout, type Sort } from '@hkp/data';
+import { type Kept, type Outline, ROLES, type SetAbout, type Sort } from '@hkp/data';
 import type { Pieces } from '@hkp/data/make';
 import { middleOf, outlineOf } from './outline.ts';
 import { type Folder, type Recipe, rolesOf, type Thing, type Where, wrongIn } from './recipe.ts';
@@ -51,6 +51,7 @@ export interface Made {
   readonly names: readonly string[];
   /** The places with an outline that pieces lie in. */
   readonly areas: readonly string[];
+  readonly outlines: ReadonlyMap<string, { readonly rough: Outline; readonly fine: Outline }>;
   readonly pieces: readonly Pieces[];
   readonly records: readonly Kept[];
   readonly report: Report;
@@ -434,7 +435,7 @@ function build(
   drafts: Draft[],
   { shared, places, frames }: Tools,
   leave: Leave,
-): Pick<Made, 'sorts' | 'names' | 'areas' | 'pieces' | 'records'> {
+): Pick<Made, 'sorts' | 'names' | 'areas' | 'outlines' | 'pieces' | 'records'> {
   const of = thing.counts && shared.measures[thing.counts.of];
   if (thing.counts && !of)
     throw new Error(missing('measures', thing.counts.of, Object.keys(shared.measures)));
@@ -462,6 +463,7 @@ function build(
   };
   const groups = new Map<string, Growing>();
   const records: Kept[] = [];
+  const outlines = new Map<string, { rough: Outline; fine: Outline }>();
   const seen = seenFrom(thing, drafts, way);
   drafts.forEach((d, key) => {
     d.steps.sort((a, b) => a.from - b.from || a.to - b.to || a.line - b.line);
@@ -479,7 +481,8 @@ function build(
     const sort = sortOf(d.kind);
     const id = `${set}/${d.id}`;
     const outline = d.shape && outlineOf(d.shape);
-    const outlined = !!outline?.length;
+    const outlined = !!outline?.fine.length;
+    if (outlined) outlines.set(id, outline!);
     ROLES.forEach((_, role) => {
       steps.forEach((s, i) => {
         const spot = s.spots[role];
@@ -530,7 +533,7 @@ function build(
       ...(words.length && {
         numbers: Object.fromEntries(words.map((w, k) => [w, steps.map((s) => tidy(s.numbers[k]!))])),
       }),
-      ...(outlined && { shape: outline }),
+
       line: Math.min(...steps.map((s) => s.line)),
     });
     const at = steps.flatMap((s, i) => {
@@ -570,7 +573,7 @@ function build(
       numbers: Object.fromEntries(words.map((w, i) => [w, Float32Array.from(g.numbers[i]!)])),
     };
   });
-  return { sorts, names, areas, pieces, records };
+  return { sorts, names, areas, outlines, pieces, records };
 }
 
 /** A point on the way from one place to the next. On a globe it follows the ground. */
@@ -673,9 +676,14 @@ function whereOf(
 }
 
 /** The hash of all that a set came to, so that a change in it can be seen at a glance. */
-export function hashOfMade({ records, pieces }: Pick<Made, 'records' | 'pieces'>): string {
+export function hashOfMade({
+  records,
+  pieces,
+  outlines,
+}: Pick<Made, 'records' | 'pieces' | 'outlines'>): string {
   const h = createHash('sha256');
   for (const r of records) h.update(JSON.stringify(r)).update('\n');
+  for (const o of outlines) h.update(JSON.stringify(o)).update('\n');
   for (const p of pieces) {
     for (const list of [
       p.place,

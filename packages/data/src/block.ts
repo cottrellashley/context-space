@@ -15,6 +15,7 @@ import {
   type TileHead,
   type TileWords,
 } from './files.ts';
+import type { Outline } from './outline.ts';
 
 /** An event in plain numbers, and how far round it to look. */
 export interface Look {
@@ -62,6 +63,16 @@ export interface Want {
   readonly worth: number;
 }
 
+/** Which sorts of which packs to look at, from `Block.only`. */
+export type Only = ReadonlySet<string>;
+export interface Reach {
+  /** So many requests at the same time. */
+  readonly atOnce?: number;
+  /** It stops with an error when a view needs more than this. */
+  readonly most?: number;
+  readonly only?: Only;
+}
+
 export type Get = (file: string, spot?: Spot, stop?: AbortSignal) => Promise<Uint8Array>;
 
 /** Fetches parts of files that lie in one folder. A server that cannot send a part sends all of it, once. */
@@ -99,6 +110,7 @@ export class Block {
   readonly #coming = new Map<string, Promise<void>>();
   readonly #words = new Map<string, Promise<TileWords>>();
   readonly #lists = new Map<string, Promise<readonly (readonly [string, number])[]>>();
+  readonly #outlines = new Map<string, Promise<Outline | undefined>>();
   readonly #leaves = new Map<string, Promise<readonly Kept[]>>();
   /** What has come over the line so far, in bytes and in requests. */
   readonly spent = { bytes: 0, requests: 0 };
@@ -124,11 +136,15 @@ export class Block {
    * as well, the nearest first. It only looks at what is in memory and can be asked in every picture. With `all`, it names
    * the tiles that are here as well.
    */
-  want(views: readonly Look[], { all = false } = {}): readonly Want[] {
+  want(
+    views: readonly Look[],
+    { all = false, only }: { readonly all?: boolean; readonly only?: Only } = {},
+  ): readonly Want[] {
     const wants = new Map<string, Want>();
     views.forEach((view, i) => {
       this.#walk(view, (id, line, worth) => {
         if (!all && this.#tiles.has(id)) return;
+        if (only && !line.page && !only.has(`${line.pack}/${line.sort}`)) return;
         const w = worth / (1 + i);
         if (w > (wants.get(id)?.worth ?? 0)) wants.set(id, { id, line, worth: w });
       });
@@ -137,13 +153,21 @@ export class Block {
   }
 
   /** The tiles that a view reaches and that are here. */
-  tiles(view: Look): readonly Loaded[] {
+  tiles(view: Look, only?: Only): readonly Loaded[] {
     const out: Loaded[] = [];
-    this.#walk(view, (id) => {
+    this.#walk(view, (id, line) => {
       const t = this.#tiles.get(id);
-      if (t) out.push(t);
+      if (t && (!only || only.has(`${line.pack}/${line.sort}`))) out.push(t);
     });
     return out;
+  }
+  /** Leaves out all sets but these. The tiles of others are then not even fetched. */
+  async only(...sets: readonly string[]): Promise<Only> {
+    const packs = this.file.packs.flatMap((p, i) => (p.sets.some((s) => sets.includes(s)) ? [i] : []));
+    const all = await Promise.all(packs.map(async (i) => [i, (await this.head(i)).sorts] as const));
+    return new Set(
+      all.flatMap(([i, sorts]) => sorts.flatMap((s, k) => (sets.includes(s.set) ? [`${i}/${k}`] : []))),
+    );
   }
 
   /** Goes down the directory as far as it is here. A page that is missing is something to want as well. */
@@ -219,15 +243,15 @@ export class Block {
   }
 
   /** Fetches all that a view needs. A page of its own can use this. The engine asks for a little at a time instead. */
-  async reach(view: Look, { atOnce = 8, most = 2000 } = {}): Promise<readonly Loaded[]> {
+  async reach(view: Look, { atOnce = 8, most = 2000, only }: Reach = {}): Promise<readonly Loaded[]> {
     for (let had = 0; ; ) {
-      const wants = this.want([view]).slice(0, atOnce);
+      const wants = this.want([view], only && { only }).slice(0, atOnce);
       if (!wants.length) break;
       await Promise.all(wants.map((w) => this.bring(w)));
       had += wants.length;
       if (had > most) throw new Error('There is too much here. Look at less of the space or of the time.');
     }
-    return this.tiles(view);
+    return this.tiles(view, only);
   }
 
   /** Lets go of a tile, to make room. It is wanted again when a view needs it. */
@@ -283,10 +307,27 @@ export class Block {
     }
     return (await leaf)[key % PAGE]!;
   }
+  /** The outline of a place, if it has one. */
+  outline(name: string, how: 'rough' | 'fine' = 'fine'): Promise<Outline | undefined> {
+    const at = `${how} ${name}`;
+    let outline = this.#outlines.get(at);
+    if (!outline) {
+      outline = this.find(name).then(async (r) => {
+        if (!r?.outline) return undefined;
+        const { file } = this.file.packs[this.#packOf(name)]!;
+        return parse<Outline>(await grow(await this.#fetch(file, r.outline[how])));
+      });
+      this.#outlines.set(at, outline);
+    }
+    return outline;
+  }
+  #packOf(name: string): number {
+    const set = name.slice(0, name.indexOf('/'));
+    return this.file.packs.findIndex((p: PackEntry) => p.sets.includes(set));
+  }
   /** Finds a record by its name, such as `battles/q48965466`. */
   async find(name: string): Promise<Kept | undefined> {
-    const set = name.slice(0, name.indexOf('/'));
-    const pack = this.file.packs.findIndex((p: PackEntry) => p.sets.includes(set));
+    const pack = this.#packOf(name);
     if (pack < 0) return undefined;
     const { ids, moved } = await this.head(pack);
     const id = moved?.[name] ?? name;

@@ -39,6 +39,7 @@ flowchart LR
 | `content/assets` | Single things. One folder each: a record, its files, its pages |
 | `content/data` | Sets of data. One folder each: rows, sources, and what the columns mean. [How to add one](../content/data/README.md) |
 | `apps/universe` | The page people will visit |
+| `apps/near` | A plain map and list of what lies near a place and a date, for whoever adds data |
 | `apps/bench` | One thing at one event, for whoever makes a form or an asset |
 | `tools` | Makes files ready, and checks them |
 | `public` | The site that is live today. It stays until the new one is ready |

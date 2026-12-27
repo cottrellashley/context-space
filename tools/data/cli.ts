@@ -16,6 +16,8 @@ npm run data -- near <lon,lat> <date>  What lies near a place and a date
      --across "60 km"  --stretch "5 years"  --each 3
 `;
 const { positionals, values: options } = parseArgs({
+  // a place in the west begins with a minus, and is not an option
+  args: process.argv.slice(2).map((a) => (/^-[\d.]/.test(a) ? ` ${a}` : a)),
   allowPositionals: true,
   options: {
     out: { type: 'string', default: '.cache/data/block' },

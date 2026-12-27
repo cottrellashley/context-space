@@ -77,12 +77,13 @@ export function simpler(ring: readonly number[], fine: number): number[] {
 }
 const round = (v: number): number => Math.round(v * 1e4) / 1e4;
 
-/** An outline for keeping: each ring no finer than a thousandth of its width, and without specks beside large ones. */
-export function outlineOf(rings: Rings): number[][] {
+/** Outlines for keeping, without specks beside large parts. A point is left out if nobody would miss it. */
+export function outlineOf(rings: Rings): { readonly rough: number[][]; readonly fine: number[][] } {
   const wide = rings.map((r) => Math.sqrt(Math.abs(ringArea(r))));
-  const speck = Math.max(...wide) * 0.005;
-  return rings
-    .filter((_, i) => wide[i]! >= speck)
-    .map((r) => simpler(r, (Math.sqrt(Math.abs(ringArea(r))) / 111_000) * 0.001))
-    .filter((r) => r.length >= 8);
+  const widest = Math.max(...wide);
+  const at = (speck: number, part: number): number[][] =>
+    rings
+      .flatMap((r, i) => (wide[i]! >= widest * speck ? [simpler(r, (wide[i]! / 111_000) * part)] : []))
+      .filter((r) => r.length >= 8);
+  return { rough: at(0.03, 0.01), fine: at(0.003, 0.0005) };
 }

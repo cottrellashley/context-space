@@ -31,6 +31,8 @@ Three things keep this honest.
 | **Pack** | The tiles and the records of one set, in one file. Small sets share one |
 | **Directory** | Where every tile of every pack is |
 
+Outlines, such as those of counties, lie beside the records. Each is kept twice, rough and fine, and a page asks for the one it needs.
+
 Things written by hand in `content/assets` go through the same door. A palace is found next to the harvest of its year.
 
 ## How a view finds what it needs

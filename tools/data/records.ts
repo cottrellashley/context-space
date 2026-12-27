@@ -111,7 +111,16 @@ export function fromRecords(
         ...{ id: set, name: set, about: '', subjects: [], records: records.length, pieces: count },
       };
       return {
-        ...{ id: set, about, sorts, names: sorted.map((t) => t.name), areas: [], pieces, records },
+        ...{
+          id: set,
+          about,
+          sorts,
+          names: sorted.map((t) => t.name),
+          areas: [],
+          outlines: new Map(),
+          pieces,
+          records,
+        },
         source: hashOf(new TextEncoder().encode(JSON.stringify(sorted))),
         report: { rows: sorted.length, left: {}, proofs: [] },
       };

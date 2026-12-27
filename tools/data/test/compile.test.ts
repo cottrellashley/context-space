@@ -242,10 +242,17 @@ describe('sets that know nothing of each other', () => {
     expect([west!.value, west!.far, west!.area]).toEqual([30, 0, 'z-areas/west']);
     expect(east!.far).toBeGreaterThan(2000);
     expect(east!.far).toBeLessThan(2200);
-    expect(sayNear(found[0]!.best[0]!, view)).toBe('709 m away, at this date');
+    expect(sayNear(found[0]!.best[0]!, view)).toBe('709 m away');
     expect((await block.find('counts/west')) satisfies Kept | undefined).toMatchObject({
       name: 'People in west',
     });
+    // an outline is fetched when it is asked for, and what has none says so
+    expect((await block.outline('z-areas/west', 'rough'))?.[0]).toHaveLength(10);
+    expect(await block.outline('finds/coin')).toBeUndefined();
+    // whoever wants only some sets does not get the tiles of others
+    const only = await block.only('counts');
+    const sorts = (await block.reach(view, { only })).map(async (t) => (await block.sortOf(t.line)).set);
+    expect(await Promise.all(sorts)).toEqual(['counts']);
   });
 
   it('are left out where their place is not known', async () => {

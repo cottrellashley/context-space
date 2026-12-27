@@ -9,7 +9,7 @@ Once the folder is there, everything in it can be found by its place and its dat
 1. Run `npm run data -- new my-set path/to/table.csv`. It makes the folder, looks at the names of the columns, and writes a first `set.json`.
 2. Open `set.json` and fill in what is empty. The next part says how.
 3. Run `npm run data -- check my-set`. It says in plain words what is wrong and in which line.
-4. Run `npm run data -- build`, and then look at what lies round your data: `npm run data -- near -- -73.97,40.75 1912`.
+4. Run `npm run data -- build`, and then look at what lies round your data: `npm run data -- near -73.97,40.75 1912`, or with a map: `npm run near`.
 
 Then open a pull request. It holds your folder and a few lines in [lock.json](lock.json), and nothing else.
 

@@ -6,7 +6,7 @@
     "geography"
   ],
   "source": {
-    "title": "Natural Earth, countries at 1:50 million, as world-atlas",
+    "title": "Natural Earth, countries at 1:10 million, as world-atlas",
     "by": "Natural Earth; Mike Bostock",
     "url": "https://www.npmjs.com/package/world-atlas",
     "licence": "PDM-1.0",
@@ -17,7 +17,7 @@
   "rows": {
     "fetch": "https://registry.npmjs.org/world-atlas/-/world-atlas-2.0.2.tgz",
     "sha256": "032e7765f2ce00edaeafec23ff22bc3b77e42987c257da944cc585b452c05b97",
-    "inside": "package/countries-50m.json"
+    "inside": "package/countries-10m.json"
   },
   "only": "layer = 'countries'",
   "thing": {

@@ -32,7 +32,7 @@
   "thing": {
     "id": "{county}",
     "kind": "vote",
-    "name": "The vote for president in {county|now?|us-counties}",
+    "name": "Vote for president in {county|now?|us-counties}",
     "where": "us-counties/{county|now?}",
     "when": "{year}-11",
     "counts": {

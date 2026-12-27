@@ -18,7 +18,7 @@
   },
   "books": {
     "source": "b843c78c64136f347c7ac2f01c4cba6bcfaa8830049161f206aadc6552d5525d",
-    "is": "5e61f947c0deca5e",
+    "is": "9afb0b702830bba0",
     "rows": 21296,
     "records": 18962,
     "pieces": 18962,
@@ -30,11 +30,11 @@
     }
   },
   "countries": {
-    "source": "04342cdc1e3016bcd7db1630de95684d67b79fe3c8c460321e87aef469502394",
-    "is": "98c16eaa77921d4f",
-    "rows": 242,
-    "records": 241,
-    "pieces": 241,
+    "source": "3bc6f1d367a9bcec479841bae0e76092f512838411d0cef124e92eec4db45f79",
+    "is": "c0a02ef52078140a",
+    "rows": 256,
+    "records": 255,
+    "pieces": 255,
     "left": {}
   },
   "earthquakes": {
@@ -47,7 +47,7 @@
   },
   "italian-emigration": {
     "source": "027552570eed4b957b92966d0fc7f90d8d9de8c9e7d1bda1f2db32bc6052b4b0",
-    "is": "fa9816e7070e5ae3",
+    "is": "a5e90f5c802a4d20",
     "rows": 2622,
     "records": 1986,
     "pieces": 66999,
@@ -104,7 +104,7 @@
   },
   "us-counties": {
     "source": "145aaf5d1433352a6a1d8e86b5f149c7c653f9171baf14aaf75ee66575def1b0",
-    "is": "407be99843078947",
+    "is": "e0150c062c8d9272",
     "rows": 3288,
     "records": 3231,
     "pieces": 3231,
@@ -112,7 +112,7 @@
   },
   "us-county-italians": {
     "source": "38c7cbd2d02d519bb12074f9000f0c80313002b76d9e5024c5f3ae9cb552dd4a",
-    "is": "23383368de870226",
+    "is": "9ebfcabd63d8cde9",
     "rows": 4326,
     "records": 1998,
     "pieces": 8626,
@@ -125,7 +125,7 @@
   },
   "us-county-votes": {
     "source": "4c4d3a9750b700ddcdb0005137bb37554f5f287dd2635fd4866591a112c22987",
-    "is": "af7a3a571e17dcf8",
+    "is": "309961c26fb59da4",
     "rows": 32772,
     "records": 3080,
     "pieces": 32599,

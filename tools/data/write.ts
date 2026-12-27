@@ -91,6 +91,7 @@ export function bind(all: readonly Made[]): Contents {
   const moved = Object.assign({}, ...all.map((m) => m.moved));
   return {
     ...{ sets: all.map((m) => m.about), sorts, names, areas, pieces, records },
+    outlines: new Map(all.flatMap((m) => [...m.outlines])),
     ...(Object.keys(moved).length && { moved }),
   };
 }

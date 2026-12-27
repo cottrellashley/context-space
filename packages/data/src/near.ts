@@ -97,6 +97,7 @@ export async function near(
         const straight = apart(whereAt(t, i, view.year), view.at);
         const far = Math.max(0, overGround(frame, straight) - (c.radius?.[i] ?? 0));
         if (Math.abs(gap) > view.stretch || far > view.across / 2) continue;
+        if (c.widestOf[i]! < view.across || (c.closestOf?.[i] ?? 0) > view.across) continue;
         const area = areas?.[c.area![i]! - 1];
         close.push({ t, i, far, gap, ...(area && { area }) });
       }
@@ -107,8 +108,8 @@ export async function near(
   const toArea = new Map<string, number>();
   await Promise.all(
     [...new Set(close.flatMap((n) => n.area ?? []))].map(async (id) => {
-      const place = await block.find(id);
-      if (place?.shape) toArea.set(id, outside(place.shape, lon, lat));
+      const outline = await block.outline(id);
+      if (outline) toArea.set(id, outside(outline, lon, lat));
     }),
   );
   const groups = new Map<string, { about: SetAbout; kind: string; all: Map<string, Near> }>();
@@ -146,7 +147,7 @@ export async function near(
 /** How near something is, in words. They speak of place and time, and of nothing else. */
 export function sayNear({ far, gap, radius }: Near, view: Look): string {
   const place = radius > view.across * 2 ? 'all around here' : far > 0 ? `${sayFar(far)} away` : 'here';
-  if (Math.abs(gap) < 1e-3) return `${place}, at this date`;
+  if (Math.abs(gap) < 1e-3) return place;
   return `${place}, ${sayYears(Math.abs(gap))} ${gap < 0 ? 'before' : 'after'}`;
 }
 

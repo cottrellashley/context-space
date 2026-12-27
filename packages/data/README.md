@@ -5,6 +5,7 @@ This package finds what is at an event, and fetches it. It runs in a browser and
 | For | Use |
 | --- | --- |
 | The engine | `new Shelves(block, frames)`. It is the `Store` of the contract: `want` says which tiles to fetch for the events ahead, and `fetch` brings one |
+| A page that draws a map | `block.outline(id, 'rough')`. It gives the rings of a place in degrees |
 | A page or an agent | `near(block, frame, view)`. It gives the nearest things from each set, the closest set first |
 | One record | `block.find('battles/q48965466')` |
 

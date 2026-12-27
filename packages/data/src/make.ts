@@ -15,6 +15,7 @@ import {
   type Spot,
   type TileHead,
 } from './files.ts';
+import type { Outline } from './outline.ts';
 
 /**
  * Any number of pieces of one kind in one frame, as columns. A piece is one thing, or one part of its way, for one stretch
@@ -109,6 +110,8 @@ export interface Contents {
   readonly sorts: readonly Sort[];
   readonly names: readonly string[];
   readonly areas?: readonly string[];
+  /** The outlines of records, by their ids. */
+  readonly outlines?: ReadonlyMap<string, { readonly rough: Outline; readonly fine: Outline }>;
   readonly pieces: readonly Pieces[];
   /** The records in the order of their keys. */
   readonly records:
@@ -123,6 +126,7 @@ export async function makePack({
   sorts,
   names,
   areas = [],
+  outlines,
   pieces,
   records,
   moved,
@@ -150,13 +154,27 @@ export async function makePack({
   }
   const some = (from: number, to: number): readonly Kept[] =>
     'page' in records ? records.page(from, to) : records.slice(from, to);
+  const drawn = new Map<string, NonNullable<Kept['outline']>>();
+  const shapes = [...(outlines ?? [])];
+  await inTurn(
+    shapes.length,
+    1,
+    async (i) => {
+      const [id, { rough, fine }] = shapes[i]!;
+      return [id, await json(rough), await json(fine)] as const;
+    },
+    ([id, rough, fine]) => void drawn.set(id, { rough: roll.add(rough), fine: roll.add(fine) }),
+  );
   const pages: Spot[] = [];
   const all: [string, number][] = [];
   await inTurn(
     records.length,
     PAGE,
     (from, to) => {
-      const page = some(from, to);
+      const page = some(from, to).map((r) => {
+        const outline = drawn.get(r.id);
+        return outline ? { ...r, outline } : r;
+      });
       page.forEach((r, k) => void all.push([r.id, from + k]));
       return json(page);
     },

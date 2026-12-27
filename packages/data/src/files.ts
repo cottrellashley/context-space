@@ -157,8 +157,8 @@ export interface Kept {
   };
   /** More numbers by name, one for each step. */
   readonly numbers?: Readonly<Record<string, readonly (number | null)[]>>;
-  /** The outline of a place, in degrees, as rings. */
-  readonly shape?: readonly (readonly number[])[];
+  /** Where its outline is in the pack. The rough one is for views in which it is small. */
+  readonly outline?: { readonly rough: Spot; readonly fine: Spot };
   /** Where it is known from, if not from the source of its set. `at` is a page, a table or a chapter. */
   readonly sources?: readonly (Partial<Source> & { readonly title: string; readonly at?: string })[];
   /** The line of the file that it was first read from. */

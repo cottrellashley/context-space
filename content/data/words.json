@@ -15,18 +15,18 @@
   },
   "measures": {
     "arrivals": {
-      "name": "people who had come",
+      "name": "people",
       "adds": true
     },
     "emigrants": {
-      "name": "people who left",
+      "name": "people",
       "adds": true
     },
     "magnitude": {
       "name": "on the scale of moment magnitude"
     },
     "vote-democratic": {
-      "name": "of the vote for the Democrat",
+      "name": "for the Democrat",
       "unit": "%"
     }
   },

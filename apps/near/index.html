@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>What lies near</title>
+    <script type="module" src="./main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <section class="plate">
+        <canvas tabindex="0" aria-label="The map. Drag it to move, and scroll to come closer."></canvas>
+        <p class="scale"><span></span><i></i></p>
+        <p class="borders">Borders are those of today. An open ring is from a few years before or after.</p>
+        <label class="date">
+          <input type="range" min="1340" max="2024" step="1" aria-label="The year" />
+        </label>
+      </section>
+      <section class="page">
+        <h1><input name="when" size="6" aria-label="The date" /></h1>
+        <p class="where"></p>
+        <p class="starts">
+          Start in <a href="#-73.97,40.75,60,1912">New York in 1912</a>, in
+          <a href="#15.55,38.19,160,1908-12-28">Messina in 1908</a>, in
+          <a href="#2.35,48.85,400,1349">Paris in 1349</a>, or
+          <a href="#-22,8,5000,1790">out on the Atlantic in 1790</a>.
+        </p>
+        <div class="sets"></div>
+        <p class="honest">
+          These lists were made by different people and know nothing of each other. They are side by side because they
+          speak of the same place and time. That does not say that one thing came from another.
+        </p>
+      </section>
+    </main>
+  </body>
+</html>
