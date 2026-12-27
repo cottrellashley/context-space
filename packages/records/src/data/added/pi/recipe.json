@@ -1,0 +1,32 @@
+{"assets": [
+ {"id": "pi-between-two-numbers",
+  "tags": ["idea", "mathematics"],
+  "name": "Pi is between two numbers",
+  "say": "Archimedes closes in on a circle with a shape of 96 sides inside it and another outside. It gives pi to two places after the point.",
+  "when": "-0249~/..",
+  "matters": {"across": 9000000.0, "over": 3000},
+  "map": {"region": "mind", "complexity": 0.6},
+  "arrive": {"when": "-0249~", "across": 1500000.0},
+  "source": "ubc-archimedes-pi",
+  "note": "The date is a common estimate. The number of sides and the way he did it are in the source.",
+  "links": [
+   {"as": "held by", "to": "archimedes", "when": "-0249~/-0211~", "source": "wp-measurement-circle"}
+  ]},
+ {"id": "archimedes",
+  "tags": ["human", "mathematics"],
+  "name": "Archimedes",
+  "say": "A mathematician of Syracuse in Sicily, who measured circles and balls.",
+  "when": "-0286~/-0211~",
+  "matters": {"across": 9000000.0, "over": 3000},
+  "map": {"region": "history", "complexity": 0.8},
+  "arrive": {"when": "-0249~", "across": 1200000.0},
+  "source": "mt-archimedes",
+  "where": [
+   {"at": {"on": "earth", "point": [15.29, 37.06]}, "when": "-0286~/-0211~", "title": "Syracuse", "sure": "likely", "say": "He is born in Syracuse, and works there for most of his life."}
+  ]}
+],
+"sources": {
+ "ubc-archimedes-pi": {"title": "Archimedes’ computation of pi, Joel Feldman", "url": "https://personal.math.ubc.ca/~feldman/m120/archimedesPi.pdf", "read": "2026-12-27"},
+ "wp-measurement-circle": {"title": "Measurement of a Circle, Wikipedia", "url": "https://en.wikipedia.org/wiki/Measurement_of_a_Circle", "read": "2026-12-27"},
+ "mt-archimedes": {"title": "Archimedes of Syracuse, MacTutor", "url": "https://mathshistory.st-andrews.ac.uk/Biographies/Archimedes", "read": "2026-12-27"}
+}}
