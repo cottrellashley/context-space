@@ -62,9 +62,9 @@ There are two boundaries, and they are different in kind.
 | B2 | A side page can lead on to further pages, such as a plate, a lesson or a related concept. | Go three pages deep and come back. The universe is where it was left. | Settled |
 | B6 | The border to the world of the mind is inside the main view. It lies between the physical universe as a whole and the mind as a whole, and not between single things. | With both open, a person can point to the universe, the border and the mind. | Settled, C32 |
 | B7 | The border has one shape, in which the universe narrows like a cone to an eye and the mind lies beyond it. It is a way to picture how the two join. Nobody has to travel out to it or through it to reach either world. | Open the mind from close to the Earth. No zooming out is needed. | Exploring, C36 |
-| B8 | The universe and the mind can be on the screen together, and both can be explored while both are there. | With both open, zoom and choose in one, then in the other. Neither closes, freezes or has to be left first. | Settled, C38 |
-| B10 | Neither world limits the other. Any scale, place or time can be reached in the universe while the mind is shown, and the same is true the other way round. | With the mind open, take the universe to the Big Bang, to a galaxy and to one town. Nothing in the mind prevents it, and nothing in the mind is lost. | Settled, C37 |
-| B11 | The concept a person is looking at is what joins the two worlds. | Choose a concept that has a side in each, such as gravity. Both worlds can show their side of it. Choose one with a side in only one world, and the other says so plainly. | Settled |
+| B8 | Two worlds can be on the screen together, and both can be explored while both are there. The third is a small sign that can be touched. | With two open, zoom and choose in one, then in the other. Neither closes, freezes or has to be left first. | Settled, C38 |
+| B10 | No world limits another. Any scale, place or time can be reached in the universe while the mind or mathematics is shown, and the same is true the other way round. | With the mind open, take the universe to the Big Bang, to a galaxy and to one town. Nothing in the mind prevents it, and nothing in the mind is lost. | Settled, C37 |
+| B11 | The concept a person is looking at is what joins the worlds. | Choose a concept such as gravity. Each world can show its side of it. | Settled |
 | B4 | An idea can also be seen where somebody held it, at that place and date. | Choose a theorem. The universe can go to where it was found while the mind shows what it rests on. | Exploring, C32 |
 | B5 | The page and the universe act on each other. | A step in the page can move the universe, and choosing something else in the universe changes the page. | Exploring |
 
@@ -234,6 +234,8 @@ The first story runs from the galaxy to the Solar System, the Earth, the Moon, l
 | O11 | Things have their true sizes and distances in the open world, once the picture has opened out from the map. | Compare any two with their sources. | Exploring, C10 |
 | O12 | The map stays in reach in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read, and the map is one action away. | Exploring |
 | O13 | The hand-over between the map and the open world has no cut and no loading screen, and a thing looks the same on both sides of it. | Film the hand-over. No single frame shows a different thing or an empty screen. | Exploring |
+| O17 | The world is generated as a person arrives. It fills in what belongs at that place, scale and date, wherever there is no record or measurement. | Zoom into a drop of the sea at two dates. Each holds what could have lived then. Come back, and it is the same drop. It is marked as an example. | Settled |
+| O18 | The zoom goes on down to the Planck length. Below what has been measured it shows the mathematics that people have proposed, marked as untested, and does not invent a picture. | Zoom in without stopping. The pictures end at the finest scale that has been measured. | Settled |
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
@@ -241,7 +243,7 @@ Universe Simulator shows what is possible in a browser. It is inspiration for th
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| M1 | The mind has a simulated world of its own, separate from the physical one. Mathematics, philosophy, art and everything else that minds make are found there. | With both on the screen, a person always knows which is which. | Settled |
+| M1 | There are three worlds to explore: the universe, mathematics and the mind. The mind holds what people sense, think and make, such as philosophy, art and the subjects they study. Mathematics holds the rules and shapes. | With any two on the screen, a person always knows which is which. | Settled |
 | M2 | The senses are the boundary between the two worlds: eyes, ears, touch and the rest, and the mind that joins them. | Wherever something is shown passing from one world to the other, it goes through a sense or a mind. | Settled, C13, C40 |
 | M3 | Each sense leads to its own part of the world of the mind. | Cross through the ear and you arrive somewhere different than through the eye. | Exploring |
 | M4 | The world of the mind has laws of its own. Nearness means that ideas are related, and things follow from each other by reason and not by force. | Put two ideas side by side. The world can say why they are near. | Exploring |
@@ -253,6 +255,10 @@ Universe Simulator shows what is possible in a browser. It is inspiration for th
 | M11 | Two readings of the same thing push each other out. | The same stars can be seen as a hunter or as a canoe, and never as both at once. | Exploring |
 | M12 | While a sense is open, it corrects what the mind imagines. | Close the eye and a star can be moved. Open it and the star goes back. | Exploring |
 | M13 | No idea passes straight from one mind to another. It goes out through a hand or a voice, crosses the physical world and comes in through a sense. | Follow an idea between two people. Part of its way is ink, sound or something else physical. | Exploring |
+| M14 | Whatever a person is looking at can have a side in each world, and they can turn from any side straight to any other. | Take an electron, Franklin's kite and pi. Turn each to all of its sides, in any order. No new code is written for any of them. | Settled |
+| M15 | From a thing a person can see the rule it follows. They can change that rule and run it, and see what would happen. | Change the pull inside an atom, and the cloud around it changes. Put it back, and it returns. What really happened is never altered. | Settled |
+| M16 | Mathematics has no date. The mind has dates, because somebody held each idea at some time. | Move through time. A rule stays as it is, while the people who knew it come and go. | Exploring |
+| M17 | When a side is missing, the world says so. | Look for the rule of a poem or a battle. It says that none is known, and nothing is made up. | Exploring |
 
 M9 to M13 come from the first model of a crossing, from a star through the eye. The thinking behind them is in `mind.md`, which is in a separate pull request. The owner has not reacted to them yet, and only sight has been modelled, so M3 is untested.
 
@@ -312,13 +318,13 @@ Each of these needs a decision or a working model before the rebuild.
 | C2 | The mini-map keeps the pile of ages (N9). But the pile was also to take the S-curve of the expanding universe, and a first version of that curve, as a slider, was rejected. | Keep the pile, as the owner has asked. Try the curve as the line that the slides stand along, and drop it if it makes the slides harder to read. |
 | C4 | Everything is alive at once. But the page must be readable at a glance, on a phone first. | Only the subject has full detail and words. The rest keep to their simplest true movement. Test how many a phone can hold. |
 | C5 | Simulated physics depends on what happened before. But the reader can scroll to any moment, from either side. | The records decide the state and the main motion at every date. Simulation adds life on top, and never decides what happened. |
-| C6 | Place comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, while mathematics as a whole belongs to the mind. | Give mathematics its home in the world of the mind, where place comes from how ideas are related. On the map, let Mathematical Physics be where that world shows through at the foot of physics. |
+| C6 | Place on the map comes from scale and complexity. But mathematical ideas have no size. Mathematical Physics belongs at the bottom of Physics, and is also a part of mathematics. | Mathematics is a world of its own (M1), where place comes from what leads to what. On the map, let Mathematical Physics be where that world shows through at the foot of physics. |
 | C7 | A chosen path was to be lit in yellow. But yellow connection lines on the field were rejected as ugly and disconnected. | Let the field itself carry the path, by gathering and brightening along it. Keep yellow for words, if anywhere. |
 | C8 | Everything is to be rebuilt from the ground up. But saved progress, and every address that ever worked, was to keep working. | Rebuild the world and the engine. Carry over the lessons, the 116 plates, the researched data, the saved progress and the addresses. |
 | C9 | The map has a drawn look. A simulated universe usually looks realistic. But everything must feel made by one hand. | Carry the drawn line and its light into the open world. Try one place both ways before deciding. |
 | C10 | True sizes and distances are honest. But space is almost all empty, so true journeys are long and most things are too small to see. | Keep the true numbers. Change the speed of travel and not the distances. Moving only between chosen things (N2) takes away the long empty journeys. Say so wherever something is enlarged. In the first flight the eye crosses an equal number of powers of ten each second, small things never shrink below a dot, and a ring marks the Earth. |
 | C11 | An Earth that is alive at every date and scale is a vast amount to make. But it must be finished to a very high standard, and run on a phone. | Let data give breadth: every place shows what is recorded there. Let hand-made detail give depth in a few chosen places, and add more over time. |
-| C13 | The senses are the boundary between the worlds. But mathematics also describes the physical world directly, at the bottom of physics, where nobody is sensing anything. | Keep the senses as the only way for a person to cross. Show the link between mathematics and physics as something seen from both sides, like a window and not a door. The first model suggests how: a mind asks how far away a star is, and measuring gives the real distance. |
+| C13 | The senses are the boundary between the universe and the mind (M2). But mathematics also describes the universe directly, where nobody is sensing anything. | Keep the senses for what passes between the universe and the mind. Between the universe and mathematics the link is the rule (M15), and no sense is needed. |
 | C14 | Two separate worlds suggest that mind and matter are different things. But the platform was to leave that open: matter lies inside mathematics, mathematics inside a mind, and the mind inside matter again. | Keep both. The boundary is how the worlds are travelled. Going far enough into either world leads round to the other, so the loop stays true. |
 | C16 | On the map, mind is a colour phase that melts into life and matter with no border (F7). But the two worlds have a boundary. | Let the map keep melting, because it shows how things are related. The boundary is met only in the main view. |
 | C17 | Games keep people coming back with rewards. But rewards for habit were ruled out, because curiosity is meant to be the reward. | Let the world itself be the reward: new places, new things to do, and seeing how two things connect. |
@@ -354,7 +360,7 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 4. **What does the reader see first?** It could be today with everything alive, or the beginning of time.
 5. **What colour is each region?** History is violet. The others are still being tried.
 6. **How strong should the field be?** A quiet version is in the current preview, and its strength has not been judged.
-7. **How is the question of what everything stands on reached?** It was to be found by zooming out past everything. The mind is no longer reached that way (B7), so this needs its own answer.
+7. **How is the question of what everything stands on reached?** The proposal is to go from a thing to its rule, to the mind that found it, to the brain that mind was in, and so back among things, finding no first step.
 8. **Is sound in the first release?**
 9. **How does a person move in the open world?** Scroll and zoom work for time and depth on the map. Flying, turning and walking need controls too, on a phone as well as a desk. The first flight uses drag to look, hold to walk, tap to act, pinch for scale and a line at the foot for time. Nobody has tried it by hand on a phone yet. Free flight is ruled out by N2, so what is needed is turning, zooming, moving through time and choosing something else.
 10. **How close can a person get?** It could stop at a view from the air, or go down to standing on the ground and into a cell. The first flight is accurate to under a millimetre on the ground. Anything smaller than a grain of sand is untested.
@@ -385,7 +391,6 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 46. **How do the universe and the mind share the screen?** They could be side by side, one above the other, or one large with the other small. It has to work for a phone too (C38).
 47. **Does the cone with the eye stay?** It could be the shape of the border between the two worlds, a sign for it, or go altogether.
 48. **What does the re-imagined website look like?** What a person sees first, and how plates and lessons are found, both need drawing before anything is built.
-49. **How do the universe, the mind and mathematics fit together?** Three options are in [three-worlds.md](three-worlds.md). The choice may change M1, C6, C13 and question 7.
 
 ### About the records
 
@@ -427,6 +432,7 @@ These were assumed in earlier versions of this page, and the owner corrected the
 | The mind is reached by going out past the whole universe and through an eye, and only one world is open at a time | Both can be open together, and each is explored freely (B8, B10) |
 | Time waits while a person is in the mind (B9) | Neither world limits the time of the other (B10) |
 | The mini-map is the living front page made small, with everything on it | It is a pile of slides that holds types, with scale and complexity clearly shown (N9, N10) |
+| Mathematics is one field inside the mind | It is a world of its own, holding the rules that things follow (M1) |
 | The map is a full experience of its own, where fine detail can be found too | It is for finding things and going to them, and the main view has the detail (N10, N12) |
 
 ## Folded in
@@ -468,4 +474,4 @@ Four conflicts were settled. Time follows what is in view (T6), which answers C3
 | 26 December 2026 | Named the two halves, the universe and the pages (P1 to P4). Added tags and the recipe (U5, U6) and C33 to C35. The details of a recipe are being worked out separately |
 | 26 December 2026 | Corrected the two boundaries. The side separates the world from the website (B1). The border to the mind lies between the whole physical universe and the mind (B6), in one shape (B7), which the owner then chose from two drawings. B3 is dropped |
 | 27 December 2026 | Corrected the mini-map and the mind after a reaction to the models. The mini-map is a pile of slides holding types, each with a disc of kinds that is true to the date (N4, N9 to N12). The universe and the mind can be open together with no limits on either, joined by the concept in view (B8, B10, B11). The shape in B7 went back to being explored. B9 is dropped, O2 is folded in and C29 is settled. Added P5, C37 to C40 and questions 47 and 48 |
-| 27 December 2026 | Added question 49. How the universe, the mind and mathematics fit together is worked out in `three-worlds.md`, with three options |
+| 27 December 2026 | Mathematics became a third world. The owner chose one thing with three sides from the options in [three-worlds.md](three-worlds.md) (M1, M14 to M17). Added the generated world and the zoom to the Planck length (O17, O18), and rewrote C6 and C13 |

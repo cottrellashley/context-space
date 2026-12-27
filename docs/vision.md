@@ -102,7 +102,8 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
 | Side pages | Where the two halves meet. The website stands beside the universe with its own navigation, and opens the page of whatever you chose. |
 | Lessons | Where an idea is explained, with something to experiment with. |
-| The world of the mind | The second world in the main view. It can be open beside the universe, and the concept you are looking at joins the two. |
+| The world of the mind | What people sense, think and make. It can be open beside the universe, and the concept you are looking at joins them. |
+| Mathematics | The rules that things follow. They also generate the world as you zoom in, and drive the simulations in lessons. |
 
 It is a platform because these parts share one body of knowledge and keep growing with it. What exists today is the beginning.
 
@@ -182,7 +183,7 @@ What happened comes from the records. Simulation adds the movement in between, s
 
 ## The world of the mind
 
-The mind has a world of its own, separate from the physical one and just as open to explore. It holds mathematics, philosophy, art and everything else that minds make.
+The mind has a world of its own, separate from the physical one and just as open to explore. It holds what people sense, think and make: philosophy, art and every subject they study.
 
 The universe and the mind can both be open at once, and you move freely in each. Neither limits the other: with the mind open, the universe can be at any scale, place or time. What joins them is the concept you are looking at. Choose gravity, and the universe can show things falling while the mind shows the idea and what it rests on.
 
@@ -190,7 +191,7 @@ The border between them may take the shape of a cone narrowing to an eye, after 
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
 
-Mathematics may become a third world beside these two, because it is what the universe follows and what the mind discovers. [three-worlds.md](three-worlds.md) sets out three ways to join them, and the owner has not chosen yet.
+**Mathematics is the third world.** It holds the rules that the universe follows and the mind discovers. Whatever you look at can have a side in each world, and you can turn from any one to any other. From the kite you can see the rule for how charges push and pull, change it and run it, or see the storm as Franklin did. [three-worlds.md](three-worlds.md) describes how this works.
 
 This part is still being explored. It does not claim that mind and matter are truly separate. That question stays open, as [What it all stands on](#what-it-all-stands-on) describes.
 

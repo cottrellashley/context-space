@@ -1,6 +1,6 @@
 # Universe, mathematics and mind
 
-How do the three fit together, and what does a person do to get from one to another? This page offers three answers and recommends one. The owner has not chosen yet, and nothing here should be built before that.
+How do the three fit together, and what does a person do to get from one to another? Three answers were tested on paper. On 27 December 2026 the owner chose the second, **one thing, three sides**. The others are kept here to show why.
 
 Until now mathematics was one field inside the mind. That gave it no job. It has two of its own: it is the rule that things follow, and it is what a world generated as you zoom is generated from.
 
@@ -32,7 +32,7 @@ There is a single line of zoom. The mind opens where there is a brain. Mathemati
 
 It is the simplest to understand. But it can show only one world at a time, and it says that things are made of mathematics, which nobody knows.
 
-### B. One thing, three sides (recommended)
+### B. One thing, three sides (chosen)
 
 ![The kite in the universe, in mathematics and in the mind, with arrows both ways between each pair](images/three-worlds-b.png)
 
@@ -65,16 +65,14 @@ The universe narrows into mathematics, mathematics into the mind, and the mind i
 
 It is the most beautiful as an idea. But it is a passage again, with a fixed order, and moving freely between worlds is settled.
 
-## The recommendation
-
-Take **B**, with one thing from each of the others.
+## What B takes from the others
 
 - **From A, the bottom of the zoom.** The finest measurements reach [about 10⁻²⁰ metres](https://home.cern/cms-looks-deep-inside-quarks/). The [Planck length](https://en.wikipedia.org/wiki/Planck_units) is about fifteen powers of ten below that, and nobody has seen anything there. A picture would be invented. So as the pictures run out, the mathematics people have proposed comes forward, marked as untested.
 - **From C, the last question.** Go from a thing to its rule, to the mind that found it, to the brain that mind was in, and you are back among things. That is how a person reaches the question of what it all stands on: by going round and finding no first step.
 
 So is the smallest scale where matter gives way to mathematics? Only partly. It is where pictures end. But the rule is just as present in a kite or an orbit, so mathematics must be reachable from every scale and not only the bottom.
 
-## If B is chosen
+## What follows
 
 - Mathematics moves out of the mind and becomes a third world. The subjects people study stay in the mind, and each leads to its rules.
 - Every kind of thing in the universe gets a rule, or says that none is known. The same rules drive the generator and the simulations in lessons, so each is written once.
