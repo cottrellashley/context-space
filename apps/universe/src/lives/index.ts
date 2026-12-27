@@ -133,7 +133,7 @@ const others = (event: Entry | undefined): Entry[] =>
 function heading(year: number): Shown['heading'] {
   if (visited) {
     const who = others(visited);
-    const say = `${sayWhen(visited.when!)}. ${visited.say ?? ''}`;
+    const say = `${capital(sayWhen(visited.when!))}. ${visited.say ?? ''}`;
     return { name: visited.name, say: who.length ? `${say} Touch a name to go on with them.` : say };
   }
   if (!followed) return undefined;

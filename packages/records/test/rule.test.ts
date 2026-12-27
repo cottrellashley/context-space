@@ -62,7 +62,7 @@ describe('one rule for everything', () => {
   it('lets a thing be touched when there is something to open', () => {
     expect(touchable(world.get('kite-experiment')!, 1)).toBe(true);
     expect(touchable(world.get('kite-experiment')!, 0.3)).toBe(false);
-    expect(opens(world.get('boston')!)).toBe(false);
+    expect(opens(world.get('nantes')!)).toBe(false);
     expect(world.plain('kite-experiment')!.ties.map((t) => t.name)).toContain('Benjamin Franklin');
   });
   it('knows the ground of other bodies', () => {

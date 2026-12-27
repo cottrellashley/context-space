@@ -1,43 +1,67 @@
 [
  {"id": "boston",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Boston",
+  "say": "An English settler lived here from 1625, and Puritans founded the town in 1630. It led the protests that grew into the American Revolution.",
+  "when": "1625/..",
+  "same": {"atlas": "city-201"},
   "matters": {"across":4000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1773", "across": 4000000},
+  "source": "wp-oldest-cities",
+  "note": "The start is that of the first settler, in Wikipedia’s list of cities. That he was alone is from general knowledge.",
   "where": [
-   {"at":{"on":"earth","point":[-71.057,42.36]}}
+   {"at":{"on":"earth","point":[-71.057,42.36]},"source":"natural-earth"}
   ]},
  {"id": "philadelphia",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Philadelphia",
+  "say": "William Penn was given Pennsylvania in 1681, and laid out this city for Quakers and others. Its port grew fast, and its merchants took part in the slave trade. In 1800 it held perhaps 68,000 people.",
+  "when": "1682/..",
+  "same": {"atlas": "city-1105"},
   "matters": {"across":6000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1776", "across": 4000000},
+  "source": "os-us-penn",
+  "note": "The source dates the colony. The year of the city, 1682, is from general knowledge.",
   "where": [
-   {"at":{"on":"earth","point":[-75.145,39.952]}}
+   {"at":{"on":"earth","point":[-75.145,39.952]},"source":"natural-earth"}
   ]},
  {"id": "new-york",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "New York",
+  "say": "The Dutch founded New Amsterdam here in 1624, and England took it in 1664. Enslaved Africans built the wall that Wall Street is named after. By 1925 it was perhaps the largest city on Earth.",
+  "when": "1624/..",
+  "same": {"atlas": "city-993"},
   "matters": {"across":4000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1925", "across": 4000000},
+  "source": "os-colonies-america",
   "where": [
-   {"at":{"on":"earth","point":[-74.012,40.705]}}
+   {"at":{"on":"earth","point":[-74.012,40.705]},"source":"natural-earth"}
   ]},
  {"id": "london",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "London",
+  "say": "It held perhaps 60,000 people in 1450 and more than 6 million in 1900, when it was the largest city in the world. Its underground railway of 1863 was the first.",
+  "when": "0047~/..",
+  "same": {"atlas": "city-814"},
   "matters": {"across":8000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1863", "across": 4000000},
+  "source": "os-industrial-city",
+  "note": "The start is that of the Roman town, from general knowledge.",
   "where": [
-   {"at":{"on":"earth","point":[-0.125,51.508]}}
+   {"at":{"on":"earth","point":[-0.125,51.508]},"source":"natural-earth"}
   ]},
  {"id": "paris",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Paris",
+  "say": "Its people took the Bastille in 1789 and set off the French Revolution. It held perhaps 300,000 people in 1382 and over 2 million in 1875, after its centre had been rebuilt.",
+  "when": "-0051~/..",
+  "same": {"atlas": "city-1078"},
   "matters": {"across":8000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1789", "across": 4000000},
+  "source": "os-city-reform",
+  "note": "The start is about when the Romans took it, from general knowledge. From 1853 the rebuilding tore down many homes of workers.",
   "where": [
-   {"at":{"on":"earth","point":[2.341,48.857]}}
+   {"at":{"on":"earth","point":[2.341,48.857]},"source":"natural-earth"}
   ]},
  {"id": "passy",
   "tags": ["place"],
@@ -160,12 +184,17 @@
    {"at":{"on":"earth","point":[-6.26,53.345]}}
   ]},
  {"id": "amsterdam",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Amsterdam",
+  "say": "In the 1600s no city was richer. Its companies traded in Asia and the Americas. It grew from about 48,000 people in 1600 to perhaps 200,000 in 1662.",
+  "when": "1275~/..",
+  "same": {"atlas": "city-56"},
   "matters": {"across":2000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1662", "across": 4000000},
+  "source": "os-us-dutch",
+  "note": "The start is the year in which it is first named, from general knowledge.",
   "where": [
-   {"at":{"on":"earth","point":[4.9,52.372]}}
+   {"at":{"on":"earth","point":[4.9,52.372]},"source":"natural-earth"}
   ]},
  {"id": "leiden",
   "tags": ["place"],
@@ -416,12 +445,16 @@
    {"at":{"on":"earth","point":[-1.9,52.48]}}
   ]},
  {"id": "cape-town",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Cape Town",
+  "say": "The Dutch East India Company founded it in 1652, on the way round Africa. Britain took the colony over in 1806. In 1900 it held perhaps 150,000 people.",
+  "when": "1652/..",
+  "same": {"atlas": "city-255"},
   "matters": {"across":8000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1806", "across": 4000000},
+  "source": "wp-oldest-cities",
   "where": [
-   {"at":{"on":"earth","point":[18.424,-33.92]}}
+   {"at":{"on":"earth","point":[18.424,-33.92]},"source":"natural-earth"}
   ]},
  {"id": "tahiti",
   "tags": ["place"],
@@ -432,12 +465,17 @@
    {"at":{"on":"earth","point":[-149.5,-17.5]}}
   ]},
  {"id": "batavia",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Batavia",
+  "say": "Today it is Jakarta. The Dutch founded it in 1619, had enslaved people from the Banda islands work on it, and ran their Asian trade from it. In 1793 it held perhaps 55,000 people.",
+  "when": "1619/..",
+  "same": {"atlas": "city-633"},
   "matters": {"across":8000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1700~", "across": 4000000},
+  "source": "os-malacca",
+  "note": "A port stood here long before the Dutch.",
   "where": [
-   {"at":{"on":"earth","point":[106.83,-6.13]}}
+   {"at":{"on":"earth","point":[106.83,-6.13]},"source":"natural-earth"}
   ]},
  {"id": "madeira",
   "tags": ["place"],
@@ -448,12 +486,17 @@
    {"at":{"on":"earth","point":[-16.91,32.65]}}
   ]},
  {"id": "rio",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Rio de Janeiro",
+  "say": "The Portuguese court fled here in 1808, and for the first time a European empire was ruled from America. It grew from perhaps 44,000 people in 1800 to over a million in 1914.",
+  "when": "1565/..",
+  "same": {"atlas": "city-1191"},
   "matters": {"across":8000000,"over":20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1808", "across": 4000000},
+  "source": "os-brazil-free",
+  "note": "The founding year is from general knowledge.",
   "where": [
-   {"at":{"on":"earth","point":[-43.17,-22.9]}}
+   {"at":{"on":"earth","point":[-43.17,-22.9]},"source":"natural-earth"}
   ]},
  {"id": "botany-bay",
   "tags": ["place"],
@@ -480,12 +523,17 @@
    {"at":{"on":"earth","point":[174.25,-41.1]}}
   ]},
  {"id": "kaifeng",
-  "tags": ["place"],
+  "tags": ["city"],
   "name": "Kaifeng",
+  "say": "As Bianjing it was the capital of the Northern Song from 960 to 1127. About 1100 it held perhaps 440,000 people, more than nearly any other city.",
+  "when": "-0499~/..",
+  "same": {"atlas": "city-659"},
   "matters": {"across": 3000000.0, "over": 20000},
-  "source": "natural-earth",
+  "arrive": {"when": "1100~", "across": 4000000},
+  "source": "wp-capitals-china",
+  "note": "The start is the first year for which the city data has a size.",
   "where": [
-   {"at":{"on":"earth","point":[114.35,34.79]}}
+   {"at":{"on":"earth","point":[114.35,34.79]},"source":"natural-earth"}
   ]},
  {"id": "bath",
   "tags": ["place"],
