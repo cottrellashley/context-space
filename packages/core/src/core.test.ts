@@ -2,6 +2,7 @@ import { atlasOf, type Mark } from '@hkp/finder';
 import { DAY, type Entry, strength } from '@hkp/records';
 import { describe, expect, it } from 'vitest';
 import { read, write } from './address.ts';
+import { nameAt } from './asset.ts';
 import { atlasShelf, recordShelf } from './shelves.ts';
 import type { State } from './state.ts';
 import { make, names, records, start } from './testing/universe.ts';
@@ -265,6 +266,33 @@ describe('the rule', () => {
     expect(u.state).toMatchObject({ picked: 'old-town', year: 1400 });
     expect(u.follow('#city-1?year=1990')).toBe(true);
     expect(u.state).toMatchObject({ picked: 'new-town', year: 1990 });
+  });
+
+  it('calls a city from an atlas by the name that it had at the date', () => {
+    const mark = (name: string, from: number, to: number): Mark => ({
+      ...{ of: 'city-2', name, sort: { type: 'place', kind: 'city', in: 'people' } },
+      ...{ from, to, at: [44.5, 48.7], across: 3e7, over: 5000, quiet: true },
+    });
+    const marks = [
+      mark('Volgograd', 1961, 2100),
+      mark('Tsaritsyn', 1800, 1925),
+      mark('Stalingrad', 1925, 1961),
+    ];
+    const source = { title: 'Counts', url: 'https://c.example', licence: 'open' };
+    const u = make([]);
+    u.add(atlasShelf('earth', atlasOf(marks, { name: 'Cities', source }), u.finder('earth')));
+    u.moved({}, { corner: 0.8, off: 2, room: 200, stretch: 100 });
+    const nameIn = (year: number) => {
+      u.go({ year, across: 2e6, at: [44, 48] });
+      return nameAt(u.seen.find((s) => s.id === 'city-2')!.asset, year);
+    };
+    expect([1850, 1942, 2000, 1900].map(nameIn)).toEqual([
+      'Tsaritsyn',
+      'Stalingrad',
+      'Volgograd',
+      'Tsaritsyn',
+    ]);
+    expect(u.asset('city-2')!.name).toBe('Volgograd');
   });
 
   it('lets only what has something behind it be picked', () => {
