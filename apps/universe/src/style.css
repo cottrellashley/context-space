@@ -45,7 +45,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 #here h2 { margin: 0 0 2px; font: 400 30px/1.15 "TS Display", serif; }
 #here p { margin: 0; }
 /* a long name ends before the eye between the worlds, and the words begin below it */
-@container universe (max-width: 720px) { #here h2 { max-width: calc(50cqw - 52px); min-height: 40px; } }
+@container universe (max-width: 720px) { #here h2 { max-width: calc(50cqw - 52px); min-height: 48px; } }
 #here .touch { font-style: italic; margin-top: 3px; }
 #lens button { font-size: 18px; line-height: 1.25; padding: 4px 3px; text-shadow: inherit; }
 #lens [aria-expanded="true"], #date b { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
@@ -69,7 +69,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   #here .say { font-size: 16px; line-height: 1.3; }
   #here .touch { font-size: 15px; }
   #here { display: contents; }
-  #here h2, #here p { margin-left: 16px; margin-right: 60px; position: relative; }
+  #here h2, #here p { margin-left: 16px; margin-right: 16px; position: relative; }
   #here h2 { padding-top: 10px; }
   /* the words go round the map, where that lies on the line between the two worlds */
   #here::before { content: ""; position: static; float: right; width: var(--map-corner-w, 0); height: var(--map-corner-h, 0); background: none; }
@@ -87,7 +87,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   #foot button { padding: 8px 0 3px; margin: 0 0 5px; }
   #tape { order: -1; flex: 0 0 calc(100% + 32px); margin: 0 -16px; height: 46px; }
   /* over land the words at the top and the date at the foot would be lost, so the page shows through behind them */
-  #labels { background: linear-gradient(color-mix(in srgb, var(--paper) 88%, transparent) 90px, transparent 230px), linear-gradient(0deg, color-mix(in srgb, var(--paper) 84%, transparent) 110px, transparent 170px); }
+  #labels { background: linear-gradient(color-mix(in srgb, var(--paper) 88%, transparent) calc(var(--said, 150px) - 40px), transparent calc(var(--said, 150px) + 60px)), linear-gradient(0deg, color-mix(in srgb, var(--paper) 84%, transparent) 110px, transparent 170px); }
 }
 @container universe (max-height: 500px) {
   #here .touch { display: none; }
@@ -114,7 +114,7 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   #date, #foot { right: 16px; }
 }
 #here .read, #here .into, #here .skin, #here .dig, #here .down, #here .turn { display: block; width: fit-content; text-align: left; margin-top: 5px; padding: 4px 0 1px; border-bottom: 1px solid var(--rule-2); line-height: 1.3; pointer-events: auto; text-shadow: inherit; }
-@container universe (max-width: 720px) { #here .read, #here .into, #here .skin, #here .dig, #here .down, #here .turn { position: relative; margin-left: 16px; font-size: 16px; } }
+@container universe (max-width: 720px) { #here .read, #here .into, #here .skin, #here .dig, #here .down, #here .turn { display: inline-block; position: relative; margin-right: 8px; margin-left: 16px; font-size: 16px; } }
 /* over land the words at the top would be lost on a desk too */
 @container universe (min-width: 721px) {
   #here { isolation: isolate; }

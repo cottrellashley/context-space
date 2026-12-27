@@ -13,7 +13,7 @@ import {
   zoneAt,
 } from '@hkp/nature';
 import stepsFile from '@hkp/nature/steps.json?url';
-import type { Leaf, Scene } from './setting.ts';
+import { EXAMPLE, type Leaf, type Scene } from './setting.ts';
 import {
   drawn,
   fromFile,
@@ -150,7 +150,7 @@ export async function gather(): Promise<Found> {
       const leaf = leafOf(s, byName);
       return {
         ...{ id: s.id, name: s.name },
-        say: `${s.say} What stands here is an example.`,
+        say: `${s.say} ${EXAMPLE}`,
         ...round,
         trees: !!leaf?.tree,
         salt: /(^|-)sea(-|$)/.test(s.id),

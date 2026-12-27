@@ -1,3 +1,5 @@
+/** What is said of every place that is grown and not recorded. */
+export const EXAMPLE = 'What stands here is an example.';
 /** Somewhere on the ground, by where that piece of land is today, and which plate carries it. */
 export interface Spot {
   readonly lon: number;
