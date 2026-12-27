@@ -14,7 +14,11 @@ const A = 0.46, C = 0.60;
 const discCanvas = $('disc'), nearCanvas = $('c'); let chip, disc, near;
 const trouble = (e) => { showFault(e, nearCanvas); B.run = false; B.fault = e.kind ?? 'other'; };
 const B = window.bench = { at: +(q.get('at') ?? 0.18), az: 118, el: 17, dist: 15, sharp: 1, run: true, t: 0, knobs: {}, years: 0, hour: 0 }, want = B.want = { at: B.at, az: B.az, el: B.el, dist: B.dist };
-try { chip = await openChip(); [disc, near] = await Promise.all([makeLook(discCanvas, { dev: chip, trouble, time: q.has('time') }), makeImpact(nearCanvas, { dev: chip })]); } catch (e) { trouble(e); throw e; }
+try {
+  chip = await openChip();
+  const grid = { nr: 256, np: 448, nz: 32, na: 32 };                               // under the strokes a coarser dust looks the same
+  [disc, near] = await Promise.all([makeLook(discCanvas, { dev: chip, trouble, grid, time: q.has('time') }), makeImpact(nearCanvas, { dev: chip })]);
+} catch (e) { trouble(e); throw e; }
 Object.assign(B, { disc, near }); const END = near.data.hours.at(-1) - 0.3;
 const fit = () => { const s = devicePixelRatio * B.sharp, w = Math.round(innerWidth * s), h = Math.round(innerHeight * s); disc.resize(w, h, 0.35); near.resize(w, h); }; fit(); addEventListener('resize', fit);
 

@@ -125,9 +125,9 @@ export async function makeLook(canvas, opts = {}) {
     const go = (name, q, b, ...x) => { const p = en.beginComputePass(stamp(name)); p.setBindGroup(0, g0); p.setPipeline(q.p); p.setBindGroup(1, b); p.dispatchWorkgroups(...x); p.end(); };
     if (timed && !tq.busy) tq.names = [];
     if (tilesDone < tiles.length && k.sky > 0) { const p = en.beginComputePass(); p.setBindGroup(0, g0); p.setPipeline(P.nebula.p); for (let q = 0; q < (opts.skyRate ?? 6) && tilesDone < tiles.length; q++) { p.setBindGroup(1, NB, [tilesDone++ * 256]); p.dispatchWorkgroups(TS / 8, TS / 8); } p.end(); }
-    // The dust is worked out again only when the date has changed. In ink its light and its surface follow one picture later, turn about, which cannot be seen.
+    // The dust is worked out again only when the date has changed. In ink, while the date goes slowly, its light and its surface follow one picture later, turn about, which cannot be seen.
     const now = [years, turn, going?.pace, going?.rest, k.ink, k.opacity, k.ragged, k.streaks, k.stride].join(); if (now !== was || fresh) { was = now; owed = 3; }
-    const work = !k.hold && (!k.ink || owed > 0), dust = fresh || (work && (!k.ink || n % 2 === 0)), after = fresh || (work && (!k.ink || n % 2 === 1)); if (work) owed--;
+    const work = !k.hold && (!k.ink || owed > 0), whole = !k.ink || Math.abs(going?.pace ?? 0) > 3 * (going?.rest ?? 0.28), dust = fresh || (work && (whole || n % 2 === 0)), after = fresh || (work && (whole || n % 2 === 1)); if (work) owed--;
     if (dust) { go('map', P.map, B.map, G.mapP / 8, G.mapR / 8); go('volume', P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); } if (after) { go('light', P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); if (k.ink) { go('skin', P.skin, B.skin, G.nr / 8, G.np / 8); go('smooth', P.smooth, B.smooth, G.nr / 8, G.np / 8); } } go('veil', P.veil, B.veil, 1);
     pass(en, P.march, B.march, R.m, 3, 1, 'clear', 'march'); pass(en, P.gather, R.g[i], R.a[i], 3, 1, 'clear', 'gather');
     pass(en, P.sky, B.sky, [R.back], 3, 1, 'clear', 'sky'); if (starCount) pass(en, P.stars, B.stars, [R.back], 4, starCount, 'load', 'stars');
