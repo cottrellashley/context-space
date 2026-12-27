@@ -68,7 +68,7 @@ function tick(now) {
   const raw = now - last, dt = Math.min(0.1, raw / 1000); last = now; const f = 1 - Math.exp(-dt * 6);
   if (B.run) {
     if (B.drift) want.az += dt * 0.35; for (const k of ['az', 'el', 'dist']) B[k] = k === 'dist' ? B.dist * Math.pow(want.dist / B.dist, f) : B[k] + (want[k] - B[k]) * f; blend = Math.min(1, blend + dt / 2.6);
-    paint(dt); words(); if (B.look.ready()) { canvas.classList.add('on'); if (raw < 200) { slow = slow * 0.96 + raw * 0.04; if (++seen > 90 && slow > 23 && B.sharp > 0.5) { B.sharp *= 0.85; fit(); seen = 0; slow = 16; } } }
+    paint(dt); words(); if (B.look.ready()) { canvas.classList.add('on'); if (raw < 200) { slow = slow * 0.96 + raw * 0.04; if (++seen > 90 && slow > 18.5 && B.sharp > 0.45) { B.sharp *= 0.85; fit(); seen = 0; slow = 16; } } }
   }
   requestAnimationFrame(tick);
 }

@@ -17,7 +17,7 @@ cd bake
 g++ -O3 -march=native -ffast-math -fopenmp disc.cpp -o disc
 ./disc 6e-5 50 10 1024 core      # 20 Earths, 50 turns
 ./disc 3e-4 60 15 1024 sat       # 100 Earths
-./disc 1e-3 100 20 1024 jup      # 330 Earths
+./disc 1e-3 100 60 1024 jup      # 330 Earths, brought in over 60 turns
 python3 pack.py ../../../public/birth/data core-0050.f32 sat-0060.f32 jup-0100.f32
 ```
 
