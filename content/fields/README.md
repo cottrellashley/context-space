@@ -63,17 +63,41 @@ This is how a map of the heights of the Moon would look. The numbers in it are o
 | `off` | How far off the numbers are, as the source itself says |
 | `step` | The smallest difference that is worth keeping. Heights do not need it, because it follows from the scale |
 | `bands` | The names of the numbers, if each place has more than one, such as `["red", "green", "blue"]` |
-| `mean` | `"light"` for the colours of a picture, so that they are mixed as light is |
+| `mean` | `"light"` for the colours of a picture, so that they are mixed as light is. `"nearest"` for numbers that cannot be mixed |
 | `grain` | How fine it is to be made for now. Without it, it is made as fine as the source |
 | `net` | The file, and how the numbers lie in it |
 
 In `net`, `lon` goes from the first column to the last and `lat` from the first row to the last, both counted to the outer edges. If the first and the last number lie on the edges, write `"edges": true`. `skip` is the number of bytes before the first number, `order` is `"big"` if the large byte comes first, `times` and `plus` turn a number of the file into the unit, and `none` is the number that stands where nothing was measured.
+
+## Numbers that cannot be mixed
+
+Some numbers stand for something else, such as the owner of a province or the kind of rock. Between owner 3 and owner 5 there is no owner 4. Other numbers jump, such as the moment at which a place was hit. For these, write `"mean": "nearest"`, and a `step` that every number is a multiple of.
+
+Each number of a tile is then one that stands in the source. If a place has several numbers, they stay together. An edge that lies a little beside its true place does not count as an error. Something that a coarse tile leaves out, such as a small island, does.
+
+Count such numbers from 0, one by one. More than 65,000 of them do not fit into a graphics chip.
+
+## A file that a program makes
+
+Some maps are worked out by a program and not fetched. Name the program in `net`, beside the name of the file:
+
+```json
+"net": { "made": "content/assets/moon-blows/bake", "file": "moon-blows/heights-4350.raw", … }
+```
+
+`made` is the path of the program, or of its folder, from the top of the repository. The program writes its file into `.cache/fields/made/`, so that it does not end up in the repository. `check` does not need the file. If it is missing, `build` says which program to run.
+
+If the program makes other numbers one day, run it and build again. The tiles that follow from them are then made anew.
+
+## The form of the file
 
 The file has to be a plain list of numbers. Many large maps are given out like that. For others, GDAL makes one: `gdal_translate -of ENVI map.tif numbers.raw`.
 
 ## The same thing at several dates
 
 The Moon had other heights when it was young. Each date gets a folder of its own, with the same `in` and `of` and another `when`. They are then a row, and between two dates the one goes over into the other. No two of them can say something about the same date.
+
+Numbers that cannot be mixed cannot go over into each other either. Write `"changes": "in steps"` for who owned a province.
 
 ## A finer map of one part
 

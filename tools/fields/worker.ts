@@ -4,7 +4,7 @@ import { Builder, type Job } from './builder.ts';
 import { Sheets } from './net.ts';
 
 const job = workerData as Job;
-const sheets = new Sheets(job.net, job.file, job.cache, job.rules.radius, job.rules.light);
+const sheets = new Sheets(job.net, job.file, job.cache, job.rules);
 const builder = new Builder(job, sheets);
 parentPort!.on('message', (cell: Cell) => {
   parentPort!.postMessage({ cell, done: builder.make(cell) });

@@ -31,6 +31,8 @@ export async function fileOf(
 ): Promise<{ readonly file: string; readonly sha256: string }> {
   if (net.file) {
     const file = join(path, net.file);
+    if (net.made && !existsSync(file))
+      throw new Error(`${file} is not there. It is made by ${net.made}, so run that first.`);
     const sha256 = await hashOf(file);
     if (net.sha256 && net.sha256 !== sha256)
       throw new Error(`${net.file} is not the file that the recipe means`);

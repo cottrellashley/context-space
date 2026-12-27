@@ -10,6 +10,11 @@ export const KINDS = ['i8', 'u8', 'i16', 'u16', 'i32', 'u32', 'f32', 'f64'] as c
 export interface Net {
   /** A file in the folder of the recipe, or one that has to be fetched first, which can be very large. */
   readonly file?: string;
+  /**
+   * The program that makes the file, if nobody can fetch it. The file is then looked for where `MADE` says, and not in the
+   * folder of the recipe, because it does not belong in the repository.
+   */
+  readonly made?: string;
   readonly fetch?: string;
   readonly sha256?: string;
   readonly numbers: (typeof KINDS)[number];
@@ -32,6 +37,9 @@ export interface Net {
   /** The number that stands where nothing was measured. */
   readonly none?: number;
 }
+
+/** Where the files lie that a program made, inside the folder for what can be thrown away. */
+export const MADE = 'made';
 
 /** What a folder in `content/fields` says of a measured map. */
 export interface FieldRecipe {
@@ -59,8 +67,11 @@ export interface FieldRecipe {
   readonly off: number;
   /** The smallest difference that is kept. It has to be told for everything but heights. */
   readonly step?: number;
-  /** `light` if the numbers are the colours of a picture, so that a mean of them is the mean of their light. */
-  readonly mean?: 'light';
+  /**
+   * `light` if the numbers are the colours of a picture, so that a mean of them is the mean of their light. `nearest` if they
+   * have no mean, such as numbers that stand for names. A coarse tile then takes those that lie closest.
+   */
+  readonly mean?: 'light' | 'nearest';
   /** How fine it is to be made for now: a distance on the ground. Without it, as fine as the source is. */
   readonly grain?: string;
   /** The field that this one makes finer, in one part of the globe. */
@@ -76,11 +87,11 @@ const FIELDS = new Set(
   ),
 );
 const NET = new Set(
-  'file fetch sha256 numbers order skip width height bands lon lat edges times plus none'.split(' '),
+  'file made fetch sha256 numbers order skip width height bands lon lat edges times plus none'.split(' '),
 );
 
 /** Says in plain words what is wrong with a recipe. */
-export function wrongIn(r: FieldRecipe): readonly string[] {
+export function wrongIn(r: FieldRecipe): string[] {
   const no: string[] = [];
   const must = (ok: unknown, text: string): void => void (ok || no.push(text));
   must(r.format === 'field@1', '"format" has to be "field@1"');
@@ -100,6 +111,7 @@ export function wrongIn(r: FieldRecipe): readonly string[] {
   if (!n) return no;
   for (const k of Object.keys(n)) must(NET.has(k), `Nothing reads "net.${k}"`);
   must(n.file || (n.fetch && n.sha256), 'The net needs a "file", or "fetch" with "sha256"');
+  must(!n.made || n.file, 'A net that is "made" needs the name of its "file"');
   must(KINDS.includes(n.numbers), `"numbers" is one of ${KINDS.join(', ')}`);
   must(n.width > 1 && n.height > 1, 'The net needs its "width" and "height"');
   must(n.lon?.length === 2 && n.lat?.length === 2, 'The net needs "lon" and "lat", each from and to');
@@ -108,6 +120,7 @@ export function wrongIn(r: FieldRecipe): readonly string[] {
     'A latitude goes from -90 to 90',
   );
   must((n.bands ?? 1) === (r.bands?.length ?? 1), 'The net and the recipe do not have as many "bands"');
+  must(!r.mean || ['light', 'nearest'].includes(r.mean), '"mean" is "light" or "nearest"');
   must(r.mean !== 'light' || /^u/.test(n.numbers), 'Only whole numbers without a sign can be colours');
   return no;
 }
@@ -141,7 +154,7 @@ function holdRows(all: readonly FieldFolder[]): void {
         throw new Error(
           `${a.id} and ${b.id} both say what ${what} was at the same time. Let one lie "over" the other, or call what it says something else under "of".`,
         );
-      for (const k of ['unit', 'bands', 'changes'] as const)
+      for (const k of ['unit', 'bands', 'mean', 'changes'] as const)
         if (`${a.recipe[k]}` !== `${b.recipe[k]}`)
           throw new Error(`${a.id} and ${b.id} are ${what} at two dates, and do not have the same "${k}"`);
     }
@@ -161,6 +174,7 @@ export function readFieldFolders(root: string): readonly FieldFolder[] {
       const path = join(root, d.name);
       const recipe = JSON.parse(readFileSync(join(path, 'field.json'), 'utf8')) as FieldRecipe;
       const wrong = wrongIn(recipe);
+      if (recipe.net?.made && !existsSync(recipe.net.made)) wrong.push(`There is no ${recipe.net.made}`);
       if (wrong.length) throw new Error(`${d.name}/field.json: ${wrong.join('\n')}`);
       return { id: d.name, path, recipe };
     })

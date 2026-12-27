@@ -12,6 +12,7 @@ import { endianness } from 'node:os';
 import { join } from 'node:path';
 import type { Vec3 } from '@hkp/contract';
 import type { Net } from './recipe.ts';
+import type { Rules } from './tiles.ts';
 
 const READ = {
   i8: Int8Array,
@@ -123,7 +124,13 @@ export class Sheets {
   readonly #lonStep: number;
   readonly #latStep: number;
 
-  constructor(net: Net, file: string, cache: string, radius: number, light: boolean, room = 2 ** 28) {
+  constructor(
+    net: Net,
+    file: string,
+    cache: string,
+    { radius, light, nearest, blend }: Pick<Rules, 'radius' | 'light' | 'nearest' | 'blend'>,
+    room = 2 ** 28,
+  ) {
     this.#radius = radius;
     let [width, [west, east], [north, south]] = [net.width, net.lon, net.lat];
     if (net.edges) {
@@ -151,7 +158,8 @@ export class Sheets {
       throw new Error(`${file} is too short. It needs ${needs} bytes and has ${fstatSync(fd).size}`);
     const sheets = [new Sheet(fd, 0, net, change, room / 2)];
     mkdirSync(cache, { recursive: true });
-    for (let last = sheets[0]!, w = width; ; ) {
+    // numbers without a mean have no smaller copies. Only an edge that is blended asks how much is known round it
+    for (let last = sheets[0]!, w = width; !nearest || blend; ) {
       // half a number cannot be shared out round the globe, so there it ends
       if (Math.min(w, last.height) < 64 || (this.round && w % 2)) break;
       const next = join(cache, `${last.level + 1}.means`);
@@ -194,6 +202,22 @@ export class Sheets {
   }
   get width(): number {
     return this.#width;
+  }
+
+  /** The numbers of the source that lie closest to a direction, into `out`. It gives back 1 if they were measured, or else 0. */
+  nearest(up: Vec3, out: Float64Array): number {
+    out.fill(Number.NaN);
+    const sheet = this.all[0]!;
+    // the pole lies half a number beyond the first row or the last, and a little more once it is worked out
+    const [px, py] = this.at(up);
+    let x = Math.round(px);
+    const y = Math.round(Math.max(-0.4, Math.min(sheet.height - 0.6, py)));
+    if (Math.abs(py - y) > 0.5 + 1e-6) return 0;
+    if (this.round) x = ((x % this.#width) + this.#width) % this.#width;
+    if (x < 0 || x >= this.#width) return 0;
+    const [square, i] = [sheet.square(x, y), ((y % SIDE) * SIDE + (x % SIDE)) * sheet.bands];
+    for (let b = 0; b < out.length; b++) out[b] = square[i + b]!;
+    return Number.isNaN(out[0]!) ? 0 : 1;
   }
 
   /**
