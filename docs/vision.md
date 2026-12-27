@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The eight things it must be are in [requirements.md](requirements.md), the testable detail is in [laws.md](laws.md), and the build order is in [plan.md](plan.md). Where this page and the laws differ, the laws are newer.
+Omnia is an encyclopaedia of human knowledge with a game engine and a whole website in it. The name is Latin for "all things". You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The eight things it must be are in [requirements.md](requirements.md), the testable detail is in [laws.md](laws.md), and the build order is in [plan.md](plan.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 

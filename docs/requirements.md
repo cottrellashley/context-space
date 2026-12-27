@@ -1,6 +1,6 @@
-# What the project must be
+# What Omnia must be
 
-These are the necessary requirements, as the project's owner named them on 27 December 2026. Everything else is checked against this page. If a design, a feature or a law works against one of these, it is wrong.
+Omnia is Latin for "all things". These are its necessary requirements, as the project's owner named them on 27 December 2026. Everything else is checked against this page. If a design, a feature or a law works against one of these, it is wrong.
 
 The full, testable form is in [laws.md](laws.md), and the numbers below point to it. What it is all for is in [vision.md](vision.md), and the build order is in [plan.md](plan.md).
 

@@ -1,6 +1,6 @@
 # Plan
 
-This is the build order for the vision in [vision.md](vision.md), with the decisions behind it. The eight things it must be are in [requirements.md](requirements.md), and the laws it has to meet are in [laws.md](laws.md).
+This is the build order for Omnia, whose vision is in [vision.md](vision.md), with the decisions behind it. The eight things it must be are in [requirements.md](requirements.md), and the laws it has to meet are in [laws.md](laws.md).
 
 ## Build order
 
@@ -30,7 +30,7 @@ Everything built before 27 December 2026 is a proof of concept. The repository i
 
 **The agent grows alongside from stage 2.** First it moves the view and explains what is there. Stories come later, once stage 5 has finished assets to build them from. The first person's life to follow from place to place is Benjamin Franklin's. The details are being designed separately.
 
-**The rename** to The Human Knowledge Project can happen at any point before the rebuilt site goes live. The repository becomes `human-knowledge-project`, because repository names cannot contain spaces.
+**The name** is Omnia. It replaces both Theory Space and The Human Knowledge Project, and the rebuilt site carries it from the start. The repository and the web address keep their present names until the owner asks for a change.
 
 **The pages do not have to wait for the universe.** New plates and lessons can be written at any time, for any subject. **Lessons keep growing alongside**, because 114 plates have none. The first new plate suggested is mathematical logic and set theory, as the ground under mathematics. The first expedition suggested is waves, running from Mathematical Physics into Music.
 

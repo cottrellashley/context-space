@@ -1,6 +1,6 @@
 # The laws of the world
 
-These are the requirements for The Human Knowledge Project: an encyclopaedia of human knowledge with a game engine and a whole website in it. Each is written so that it can be tested. They come from reactions to working previews. Everything built up to 27 December 2026 is a proof of concept, and the whole repository is now being rebuilt from the ground up to obey them.
+These are the requirements for Omnia: an encyclopaedia of human knowledge with a game engine and a whole website in it. Each is written so that it can be tested. They come from reactions to working previews. Everything built up to 27 December 2026 is a proof of concept, and the whole repository is now being rebuilt from the ground up to obey them.
 
 The eight things that everything here must serve are on one short page, [requirements.md](requirements.md).
 
@@ -605,3 +605,4 @@ Twelve conflicts were settled. Time follows what is in view (T6), which answers 
 | 27 December 2026 | The rebuild began. [requirements.md](requirements.md) now has eight requirements. Added that nothing is simulated live (U12), that data from any source meets by place and time (U13), and that a few finished things come before many (Q8), with C58 and C59. Settled C5 |
 | 27 December 2026 | Corrected C26, C46 and C55 from the engine trial's handover: its data came in time, but its picture broke on the way |
 | 27 December 2026 | Added the rebuild's design to C1, C21, C24 and C26, and its choice of renderer to the plan |
+| 27 December 2026 | The project is named Omnia. It was The Human Knowledge Project before |
