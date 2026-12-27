@@ -5,10 +5,10 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, MindPanel, subjects } from '@hkp/border';
-import { read } from '@hkp/core';
+import { Divide, fieldOf, MindPanel } from '@hkp/border';
+import { MIND, read } from '@hkp/core';
 import { clamp, mix } from '@hkp/engine';
-import { BREATH, type Clock } from '@hkp/finder';
+import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
 import { MiniMap } from '@hkp/minimap';
 import { SidePage } from '@hkp/pages';
@@ -68,7 +68,7 @@ import {
 } from './stars.ts';
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 import { telling } from './tellings.ts';
-import { placeFor, subjectOf } from './together.ts';
+import { bodyFor, inMind, notesIn, ofMind, placeFor } from './together.ts';
 import { NOW, records, START, universe } from './universe.ts';
 import { isWorld, rings, storySpans, WORLDS, type WorldId } from './worlds.ts';
 
@@ -349,29 +349,12 @@ const birth = (id: StarId): Span => {
   const long = thing(id)!.began;
   return { from: born + long * 0.02, to: born, speed: long * 0.008 };
 };
-interface Pace {
-  readonly speed: (ago: number) => number;
-  readonly edges: readonly number[];
-  /** More moments at which the speed has to be measured, because it is another one between them. */
-  readonly more: readonly number[];
-}
-/** The dates of a clock as years before now. The same clock gives the same list, so that nothing is measured twice. */
-const agoOf = new WeakMap<Clock, number[]>();
-const agos = (clock: Clock): number[] => {
-  let list = agoOf.get(clock);
-  if (!list) {
-    list = clock.dates.map((year) => NOW - year);
-    agoOf.set(clock, list);
-  }
-  return list;
-};
-const NONE: readonly number[] = [];
 /**
  * The speed of time at every moment, for the view as it is now. It has three parts: how close the eye is says which
  * thing fills the view, that thing says how fast it changes at that moment, and the lens says which of its changes
  * count. Nothing here is set by hand for one zoom.
  */
-function pace(): Pace {
+function pace(): (ago: number) => number {
   const h = eye.high;
   const at = eye.place.id;
   const home = isHome(at);
@@ -405,7 +388,7 @@ function pace(): Pace {
     });
   // what is known to change on the ground in this view slows time down to where a person can take it in. Whoever goes
   // along with somebody goes by that one life, and not by everything round it
-  const known = eye.place.radius && !universe.state.track ? universe.change.clock() : undefined;
+  const known = eye.place.radius && !universe.state.track ? universe.change : undefined;
   const till =
     (idle: (t: number) => number) =>
     (t: number): number =>
@@ -430,19 +413,15 @@ function pace(): Pace {
       idle: till(() => 2.4e8),
       spans: earlier(at) ? storySpans(at) : worldSpans[at],
     });
-  return {
-    speed: (t) => {
-      const wishes: Wish[] = [];
-      for (const p of parts)
-        if (p.share > 0.001)
-          wishes.push({
-            share: p.share,
-            speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
-          });
-      return together(wishes);
-    },
-    edges: parts.filter((p) => p.share > 0.05).flatMap((p) => p.spans.flatMap((s) => [s.from, s.to])),
-    more: known ? agos(known) : NONE,
+  return (t) => {
+    const wishes: Wish[] = [];
+    for (const p of parts)
+      if (p.share > 0.001)
+        wishes.push({
+          share: p.share,
+          speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
+        });
+    return together(wishes);
   };
 }
 /** What the guests are told. */
@@ -484,17 +463,23 @@ let here_: readonly Label[] = [];
 function settle(dt: number): void {
   const [w, h, small] = [W - is.room.right, H - is.room.bottom, shorter()];
   const { lon, lat } = under();
-  breath *= ((now.speed(is.ago) * BREATH) / breath) ** (1 - Math.exp(-dt * 5));
+  breath *= ((speedAt(is.ago) * BREATH) / breath) ** (1 - Math.exp(-dt * 5));
   universe.moved(
     { object: eye.place.id, across: (eye.high * small) / focal, year: NOW - is.ago, at: [lon, lat] },
     { corner: Math.hypot(w, h) / 2 / small, off: focal / small, room: phone ? 26 : 60, stretch: breath },
     !!eye.trip,
   );
+  const { on, look, going } = mind.view;
+  universe.mind.moved(
+    { object: on === undefined ? MIND : inMind(on), at: [look.x, look.y], across: 1 / look.m },
+    undefined,
+    going,
+  );
   const at = moment();
   here_ = labels.filter((l) => l.seen.some((f) => fits(f, at)));
 }
 let said: { readonly name: string; readonly say: string } | undefined;
-let now: Pace;
+let speedAt: (ago: number) => number;
 const line = new Line();
 let ruled = '';
 let counted: typeof universe.change | undefined;
@@ -513,8 +498,8 @@ function rule(): void {
   const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()}`;
   if (key === ruled && change === counted) return;
   [ruled, counted] = [key, change];
-  now = pace();
-  line.set(now.speed, [...new Set(now.edges)], youngest(), BANG, now.more);
+  speedAt = pace();
+  line.set(speedAt, youngest(), BANG);
 }
 
 // ------------------------------------------------------------------------------------------------------------ the drawing
@@ -918,7 +903,7 @@ function draw(dt: number): void {
       });
       if (round) sky.strokes(round.lines[1], round.view, round.eye, b.r, round.fade * b.there, { most: 60 });
       if (b.id === 'earth' && size > 26 && inFront) {
-        const v = now.speed(Math.max(is.ago, 0));
+        const v = speedAt(Math.max(is.ago, 0));
         earth.draw({
           view: V,
           frame: places.earth.frame,
@@ -1077,7 +1062,7 @@ function draw(dt: number): void {
     ago: is.ago,
     first: youngest(),
     last: BANG,
-    speed: now.speed,
+    speed: speedAt,
     marks: marksHere(),
     ink: words.ink,
     muted: words.ink,
@@ -1099,7 +1084,9 @@ function heading(): { readonly name: string; readonly say: string } {
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
     return telling(moment());
   if (said && !eye.trip) return said;
-  const a = picked === undefined ? undefined : universe.asset(picked);
+  // a subject of the mind is seen here in something that it studies, and only while that is in view
+  const about = ofMind(picked) === undefined ? picked : placeFor(ofMind(picked)!);
+  const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
 platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
@@ -1135,14 +1122,19 @@ side.onchange = () => {
   universe.moved({ page: side.opened ?? null }, undefined, !!eye.trip);
   // a page about a subject moves the mind to it
   const about = side.opened ? mindOf(side.opened) : undefined;
-  if (about && about !== mind.view.picked) mind.view.visit(about);
+  const bound = universe.mind.bound?.object ?? universe.state.mind.object;
+  const spot = about && inMind(about) !== bound ? universe.mind.spot(inMind(about)) : undefined;
+  if (spot) universe.mind.leave({ object: spot.object, at: spot.at, across: spot.across });
 };
 universe.watch(
   (s) => s.page,
   (page) => side.turn(page),
 );
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
-const withNow = (): string => universe.state.picked ?? universe.state.track ?? recorded(eye.place.id);
+const withNow = (): string =>
+  (ofMind(universe.state.picked) === undefined ? universe.state.picked : undefined) ??
+  universe.state.track ??
+  recorded(eye.place.id);
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1154,6 +1146,7 @@ const mindPage = (id: string): string | undefined => pageOf(id, (page) => side.h
 /** The mind, with its own drawing and its own hands. What is done there by hand never moves the universe. */
 const mind = new MindPanel({
   writer: (canvas) => new Names(canvas),
+  over: () => document.querySelectorAll('#side, .side-tab:not([hidden]), .divide canvas'),
   read: (id) => {
     const page = mindPage(id);
     if (page) side.open(page);
@@ -1167,36 +1160,50 @@ const divide = new Divide();
 $('#open').append(mind.root, divide.root);
 stage.addEventListener('pointerdown', () => (divide.busy = 'universe'), true);
 stage.addEventListener('wheel', () => (divide.busy = 'universe'), { capture: true, passive: true });
-/** Goes to something in the universe, or to a field or a subject in the mind as `mind:sets`. Only that world moves. */
+/** Goes to a concept, and both worlds show it, each in its own way. A field or a subject of the mind is `mind:sets`. */
 function goTo(id: string, goal: Parameters<typeof universe.visit>[1] = {}): void {
-  if (!id.startsWith('mind:')) {
-    universe.visit(id, goal);
+  const own = ofMind(id);
+  if (own === undefined) {
+    // it was chosen to be seen, so the universe comes back if the mind has the whole page
+    universe.visit(id, { ...(universe.state.shown === 'mind' && { shown: 'both' }), ...goal });
     return;
   }
   divide.busy = 'mind';
-  if (divide.want === 0) divide.both();
-  mind.view.visit(id.slice(5) || undefined);
+  const body = bodyFor(universe, own);
+  const page = mindPage(own);
+  const { opened } = side;
+  universe.visit(id, {
+    ...(body && { object: body }),
+    ...(universe.state.shown === 'universe' && { shown: 'both' }),
+    // a page about a subject turns to the one that is chosen
+    ...(page && opened && mindOf(opened) && { page }),
+    ...goal,
+  });
 }
-/** The concept that brought the two together last, so that the one that follows does not lead the other. */
-let concept = '';
-const both = (): boolean => divide.want > 0 && divide.want < 1;
-/** The reader chose something in the universe, and the mind goes to the subject that it belongs to. */
-function followed(id: string): void {
-  if (id === concept) return;
-  concept = id;
-  const to = subjectOf(id, records.get(id)?.tags);
-  if (to && both() && to !== mind.view.picked) mind.view.visit(to);
-}
-/** The reader chose a subject in the mind, and the universe goes to where it can be seen, if there is such a place. */
-mind.view.onpick = (id) => {
-  const page = id && mindPage(id);
-  // a page about a subject turns to the one that is chosen
-  if (page && side.opened && mindOf(side.opened) && side.opened !== page) side.open(page);
-  const to = id && subjects.has(id) ? placeFor(id) : undefined;
-  if (!to || !both() || to === concept) return;
-  concept = to;
-  universe.visit(to, { page: universe.state.page ?? null });
+mind.view.onchoose = (id, far) => {
+  if (id !== undefined && universe.asset(id)?.type === 'idea') universe.visit(id);
+  else if (id !== undefined) goTo(inMind(id));
+  else if (far) universe.go({ picked: null, mind: { object: MIND, at: [0, 0], across: 1 } });
+  else {
+    // to touch nothing lets go, and both stay where they are
+    universe.mind.moved({ object: MIND });
+    universe.pick(null);
+  }
 };
+/** The state says where the mind should be looked at, and this carries the eye there. A link that opens the page is there at once. */
+universe.mind.carry(({ object, at, across }) => {
+  mind.view.go(
+    { on: object === undefined ? mind.view.on : ofMind(object), at, across },
+    !!mind.root.hidden || !before,
+  );
+});
+divide.onshare = () => {
+  if (divide.shown !== universe.state.shown) universe.go({ shown: divide.shown });
+};
+universe.watch(
+  (s) => s.shown,
+  (shown) => divide.show(shown),
+);
 /** Shares the page between the two, beside a page that is open. */
 let shared = '';
 function share(): void {
@@ -1229,7 +1236,6 @@ const map = new MiniMap($('#mini'), {
   kinds: kindsAt,
   nearest: nearestTo,
   pick: (id) => {
-    if (!id.startsWith('mind:') && divide.want === 1) divide.both();
     // it goes there at the date that the map shows
     goTo(id, id in places || thereAt(id, is.ago) ? { year: NOW - is.ago } : {});
   },
@@ -1238,7 +1244,7 @@ const map = new MiniMap($('#mini'), {
     acted++;
     if (atOnce) {
       if (!eye.trip) is.ago = clamp(ago, youngest(), BANG);
-    } else universe.go({ year: NOW - ago });
+    } else universe.go({ year: NOW - ago, running: false });
   },
 });
 map.onchange = () => {
@@ -1254,11 +1260,14 @@ function layMap(): void {
   const w = width - side.room.right;
   const narrow = width < 721;
   const wide = Math.min(1180, w - (narrow ? 12 : 56));
+  const low = narrow && H < 400 && height < 720;
+  $('#open').classList.toggle('low', low);
   map.room = {
     large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
     // beside a narrow universe the date stands at the foot, and the map stands on it
     small: phone
-      ? [8, height - 168, clamp(height * 0.19, 90, 150)]
+      ? // on a short phone with both worlds the words need the left side
+        [low ? width - 74 : 8, height - 168, low ? 90 : clamp(height * 0.19, 90, 150)]
       : [22, height - 84, clamp(height * 0.27, 130, 230)],
   };
 }
@@ -1270,19 +1279,11 @@ function keepAddress(link = universe.address): void {
 }
 universe.onstep((left, came) => {
   const next = side.step();
-  // where the reader is in the mind is kept beside the address, until the address has both
-  const at = { mind: mind.view.picked ?? '' };
-  history.replaceState({ ...(history.state as object | null), ...at }, '');
   keepAddress(left);
-  history.pushState({ ...next, ...at }, '', came);
-  const to = universe.state.picked ?? read(came)?.id;
-  if (to) followed(to);
+  history.pushState(next, '', came);
 });
 addEventListener('popstate', () => {
-  const was = (history.state as { mind?: string } | null)?.mind;
   universe.follow(location.hash || '#earth', true);
-  concept = universe.state.picked ?? read(location.hash)?.id ?? '';
-  if (was !== undefined && was !== (mind.view.picked ?? '')) mind.view.visit(was || undefined);
   side.came();
 });
 
@@ -1297,10 +1298,10 @@ function tell(dt = 0): void {
       universe.state.picked ?? '',
       universe.state.track ?? '',
       eye.trip ? eye.trip.to : held,
-      `mind:${(divide.want > 0 && mind.view.picked && fieldOf(mind.view.picked)?.id) || ''}`,
+      `mind:${(divide.want > 0 && mind.view.on && fieldOf(mind.view.on)?.id) || ''}`,
     ],
     ago: is.ago,
-    say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(now.speed(is.ago), is.ago / 200)),
+    say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
     dark,
     dt,
   });
@@ -1320,7 +1321,7 @@ function tell(dt = 0): void {
         ? 'Drag to turn it. Pinch to come closer. Drag the line below to move through time.'
         : 'Drag to turn it. Scroll to come closer. Drag the line below to move through time.',
   );
-  const v = now.speed(Math.max(is.ago, youngest()));
+  const v = speedAt(Math.max(is.ago, youngest()));
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
   write('#run', is.running ? 'Hold time' : 'Let time run');
@@ -1341,6 +1342,8 @@ let runNext = false;
 universe.carry(({ object, across, year, at, running }) => {
   const id = (object ?? eye.trip?.to ?? eye.place.id) as PlaceId;
   const stays = object === undefined;
+  // whoever is taken to something wants to see it, whichever way they asked for it
+  if (!stays) map.large = false;
   go_(id, {
     ago: year === undefined ? undefined : NOW - year,
     high: across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined,
@@ -1606,7 +1609,7 @@ function step(dt: number): void {
     !eye.trip &&
     (stopped || eye.place.id !== 'earth' || eye.high > 3e8 || earth.loaded(is.ago))
   ) {
-    is.ago = Math.max(youngest(), is.ago - (now.speed(is.ago) * dt) / (1 + (eye.behind / 0.8) ** 2));
+    is.ago = Math.max(youngest(), is.ago - (speedAt(is.ago) * dt) / (1 + (eye.behind / 0.8) ** 2));
     if (is.ago <= youngest()) is.running = false;
   }
   if (glide) {
@@ -1621,7 +1624,7 @@ function step(dt: number): void {
   pairTurn.step(dt, 0.05);
   // the gas round the hole keeps going at least slowly, and never too fast to follow
   const crossing = HOLE / 2 / 2.998e8 / 3.15576e7;
-  gasTime += clamp(is.running ? (now.speed(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);
+  gasTime += clamp(is.running ? (speedAt(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);
   place();
 }
 function frame(t: number): void {
@@ -1633,7 +1636,7 @@ function frame(t: number): void {
   settle(dt);
   if (!stage.style.visibility) draw(dt);
   const opened = side.opened && mindOf(side.opened);
-  mind.draw({ dark, dpr: sharp, dt, ink: words.ink, paper: words.paper, opened });
+  mind.draw({ dark, dpr: sharp, dt, ink: words.ink, paper: words.paper, opened, notes: notesIn(universe) });
   divide.draw(dark);
   tell(dt);
   // at rest the address says where this is, so that it can be sent to somebody or come back to
@@ -1659,7 +1662,11 @@ void Promise.all(
 ).then(() => {
   place();
   // a link can lead anywhere, and without one it begins today, with the map
-  if (!universe.follow(location.hash, true)) {
+  // a link that says nothing of a view is only a name, and both worlds show what it is for
+  const whole = !!read(location.hash)?.year;
+  const led = universe.follow(location.hash, true);
+  if (!whole) universe.moved({ shown: 'both' }, undefined, !!eye.trip);
+  if (!led) {
     go_('earth', { ago: 0 });
     acted = 0;
   }
@@ -1728,7 +1735,7 @@ Object.assign(window, {
         step(1 / 30);
         settle(1 / 30);
       }
-      const v = now.speed(is.ago);
+      const v = speedAt(is.ago);
       is.ago = o.run ? is.ago : when;
       settle(1);
       draw(1);
@@ -1769,13 +1776,13 @@ Object.assign(window, {
         settle(1 / 30);
         if (Math.floor(t / 2) !== Math.floor((t - 1 / 30) / 2))
           out.push(
-            `${t.toFixed(0)}s ${sayWhen(is.ago, now.speed(is.ago))} ${eye.high.toExponential(1)} ${heading().name}: ${heading().say}`,
+            `${t.toFixed(0)}s ${sayWhen(is.ago, speedAt(is.ago))} ${eye.high.toExponential(1)} ${heading().name}: ${heading().say}`,
           );
       }
       return [...out, `${t.toFixed(0)}s end`];
     },
     seconds: (a: number, b: number) => line.seconds(a) - line.seconds(b),
-    speedAt: (ago: number) => now.speed(ago),
+    speedAt: (ago: number) => speedAt(ago),
     state: () => ({
       ago: is.ago,
       high: eye.high,
@@ -1783,7 +1790,7 @@ Object.assign(window, {
       trip: eye.trip?.t,
       running: is.running,
       sharp,
-      speed: now.speed(is.ago),
+      speed: speedAt(is.ago),
     }),
   },
 });

@@ -440,27 +440,27 @@ describe('how much changes in a view', () => {
     expect(guess.total / true_.total).toBeLessThan(2);
   });
 
-  it('gives a clock the same for every date at once', () => {
+  it('gives the same speed for a date, whatever was asked before', () => {
     const finder = new Finder(() => 0);
     finder.add(atlasOf(t));
-    const all = finder.change(view({ across: 3e6, reach: 3e6 }));
-    const few = new Change([1976.5, 1976.6, 0.5, 2012.6, 2012.7, 0.5], [1976.5, 0.3]);
+    const aim = view({ across: 3e6, reach: 3e6 });
+    const few = [1976.5, 1976.6, 0.5, 2012.6, 2012.7, 0.5];
     // hardly anything for ages, and then a great deal in a few hundred years
     const late = Array.from({ length: 300 }, (_, i) => [1700 + i, 1700.1 + i, 1]).flat();
-    const deep = new Change([-3.8e9, -3.7e9, 1, ...late]);
-    for (const [change, from, step] of [
-      [all, -9000, 7.3],
-      [few, -9000, 7.3],
-      [deep, -9000, 7.3],
-      [deep, -4e9, 7.7e6],
-    ] as const) {
-      const { speed } = change.clock();
-      for (let year = from; year < 2500; year += step) {
-        const is = change.speed(year);
-        expect(Math.abs(speed(year) - is) / is).toBeLessThan(0.1);
+    const deep = [-3.8e9, -3.7e9, 1, ...late];
+    for (const make of [() => finder.change(aim), () => new Change(few), () => new Change(deep)]) {
+      const asked = make();
+      for (const year of [-4e9, -3.75e9, -1e6, 1066, 1700.05, 1776.5, 1812.3, 1976.55, 2012.6, 2400, 9e6]) {
+        const is = asked.speed(year);
+        expect(make().speed(year) / is).toBeCloseTo(1, 5);
+        // it is as far as one has to look for so much change, and no further
+        const part = (2 * Math.max(1, asked.total / 200)) / 3;
+        const [less, more] = [(is / 3) * (1 - 1e-6), (is / 3) * (1 + 1e-6)];
+        expect(asked.upTo(year + less) - asked.upTo(year - less)).toBeLessThan(part + 1e-3);
+        expect(asked.upTo(year + more) - asked.upTo(year - more)).toBeGreaterThan(part - 1e-3);
       }
     }
-    expect(new Change([]).clock().speed(1066)).toBe(Infinity);
+    expect(new Change([]).speed(1066)).toBe(Infinity);
   });
 
   it('waits for the little that happens, however long ago the rest was', () => {
@@ -473,7 +473,6 @@ describe('how much changes in a view', () => {
     expect(change.speed(1970.5)).toBeCloseTo(0.3 + 6 * 5, 6);
     expect(change.speed(1982.5)).toBeCloseTo(0.3 + 6 * 1.5, 6);
     expect(change.speed(-1e9)).toBeGreaterThan(5e8);
-    expect(change.clock().speed(1976.5)).toBeCloseTo(0.3, 6);
     // one date is not waited for if waiting for the one beside it is enough
     const close = new Change([], [100, 50, 101, 10, 130, 45]);
     expect(close.speed(100)).toBeCloseTo(15, 6);

@@ -6,11 +6,10 @@ import {
   fieldOf,
   fields,
   kept,
-  type Laid,
   type Look,
-  layMind,
   type Point,
   type Subject,
+  spots,
   subjects,
 } from './mind.ts';
 
@@ -32,26 +31,49 @@ export interface Size {
   /** The mind is above the universe and not beside it. */
   readonly phone: boolean;
 }
+/** Something that lies beside a subject, such as an idea that somebody had. */
+export interface Note {
+  readonly id: string;
+  readonly name: string;
+  readonly at: Point;
+  /** The subject that it lies beside. */
+  readonly by: string;
+  /** How clearly it is there, from 0 to 1. */
+  readonly strength: number;
+  readonly chosen: boolean;
+}
+/** A way through the mind. What is left out stays as it is. */
+export interface Way {
+  /** The field or subject that it is held on, or nothing for the whole mind. */
+  readonly on: string | undefined;
+  readonly at?: Point | undefined;
+  readonly across?: number | undefined;
+}
 const smooth = (a: number, b: number, x: number): number => {
   const u = clamp((x - a) / (b - a));
   return u * u * (3 - 2 * u);
 };
 const on = (c: Point, r: number, a: number): Point => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)];
 
-/** The view of the mind: where the reader looks, what they have chosen, and the drawing of it. It knows nothing of the universe. */
+/**
+ * The view of the mind: where the reader looks, and the drawing of it. It knows nothing of the universe. What a reader
+ * chooses is told to somebody else, who says where to go.
+ */
 export class MindView {
   look: Look = { x: 0, y: 0, m: 1 };
-  /** The field or subject that the reader has chosen. */
-  picked: string | undefined;
-  /** Told when the reader has chosen something else, or let go. */
-  onpick: ((id: string | undefined) => void) | undefined;
+  /** The field or subject that the view is held on. */
+  on: string | undefined;
+  /** Told what the reader has chosen, or that they let go. They may also want to stand back and see the whole. */
+  onchoose: ((id: string | undefined, far: boolean) => void) | undefined;
   readonly #c: CanvasRenderingContext2D;
   readonly #canvas: HTMLCanvasElement;
   #aim: Look = { x: 0, y: 0, m: 1 };
   #flight: { from: Look; to: Look; t: number; seconds: number } | undefined;
   #size: Size = { w: 1, h: 1, phone: false };
-  #laid: Laid = layMind(1, 1);
-  #half: readonly [number, number] = [1, 1];
+  #half: Point = [1, 1];
+  /** How many pixels there are to one of the map, across and down, when all of it is on the page. */
+  #scale: Point = [1, 1];
+  #notes: readonly Note[] = [];
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
 
   constructor(canvas: HTMLCanvasElement) {
@@ -60,34 +82,17 @@ export class MindView {
   }
   set(size: Size): void {
     const { w, h } = size;
-    if (w === this.#size.w && h === this.#size.h) return;
     this.#size = size;
-    const was = this.#half;
-    const spot = (): Point | undefined => {
-      const p = this.#laid.subjects.get(this.picked ?? '') ?? this.#laid.fields.get(this.picked ?? '');
-      return p && [p.x, p.y];
-    };
-    const old = spot();
     this.#half = [w / 2, h / 2];
-    this.#laid = layMind(w * 0.5 * 0.86, h * 0.5 * (size.phone ? 0.7 : 0.8));
-    // everything has moved a little with the size of the panel, and the view goes with it
-    const now = spot();
-    const [kx, ky] = [this.#half[0] / was[0], this.#half[1] / was[1]];
-    const moved = (l: Look): Look =>
-      kept(
-        old && now
-          ? { m: l.m, x: l.x + now[0] - old[0], y: l.y + now[1] - old[1] }
-          : { m: l.m, x: l.x * kx, y: l.y * ky },
-        ...this.#half,
-      );
-    this.look = moved(this.look);
-    this.#aim = moved(this.#aim);
-    if (this.#flight)
-      this.#flight = { ...this.#flight, from: moved(this.#flight.from), to: moved(this.#flight.to) };
+    this.#scale = [(w / 2) * 0.86, (h / 2) * (size.phone ? 0.7 : 0.8)];
   }
   get #middle(): Point {
     // the words are at the top, so what is looked at stands a little below the middle
     return [this.#half[0], this.#half[1] * (this.#size.phone ? 1.14 : 1.03)];
+  }
+  /** Whether it is on its way to somewhere. */
+  get going(): boolean {
+    return !!this.#flight;
   }
 
   // --------------------------------------------------------------------------------------------------------- the reader
@@ -96,50 +101,42 @@ export class MindView {
     const a = this.#aim;
     const m = clamp(a.m / by, 1, CLOSEST);
     const [cx, cy] = this.#middle;
+    const [sx, sy] = this.#scale;
+    const k = 1 / a.m - 1 / m;
     // what is under the hand stays there
-    this.#aim = kept(
-      { m, x: a.x + (x - cx) * (1 / a.m - 1 / m), y: a.y + (y - cy) * (1 / a.m - 1 / m) },
-      ...this.#half,
-    );
+    this.#aim = kept({ m, x: a.x + ((x - cx) / sx) * k, y: a.y + ((y - cy) / sy) * k });
   }
   drag(dx: number, dy: number): void {
     this.#flight = undefined;
-    const { m } = this.look;
-    this.look = kept({ m, x: this.look.x - dx / m, y: this.look.y - dy / m }, ...this.#half);
-    this.#aim = kept({ ...this.look, m: this.#aim.m }, ...this.#half);
+    const { m, x, y } = this.look;
+    const [sx, sy] = this.#scale;
+    this.look = kept({ m, x: x - dx / m / sx, y: y - dy / m / sy });
+    this.#aim = kept({ ...this.look, m: this.#aim.m });
   }
   tap(x: number, y: number): void {
-    this.choose(this.#nearest(x, y, 24));
+    this.onchoose?.(this.#nearest(x, y, 24), false);
   }
   /** One step back: from a subject to its field, and then to the whole mind. */
   back(): void {
-    const at = this.picked;
-    this.choose(at && subjects.has(at) ? fieldOf(at)!.id : undefined, true);
+    const at = this.on;
+    this.onchoose?.(at && subjects.has(at) ? fieldOf(at)!.id : undefined, true);
   }
-  /** A choice of the reader's. To choose nothing lets go, and stays where it is unless they want to stand back. */
-  choose(id: string | undefined, far = false): void {
-    if (id !== undefined || far) this.visit(id);
-    else this.picked = undefined;
-    this.onpick?.(this.picked);
-  }
-  /** Goes to a field or a subject, or to where the whole mind is on the page. */
-  visit(id: string | undefined): void {
-    const f = id === undefined ? undefined : this.#laid.fields.get(id);
-    const s = id === undefined ? undefined : this.#laid.subjects.get(id);
-    this.picked = f || s ? id : undefined;
-    const small = Math.min(...this.#half);
-    const m = s ? 10 : f ? clamp((small * 0.6) / f.r, 2.4, 6) : 1;
-    const to = kept({ m, x: (s ?? f)?.x ?? 0, y: (s ?? f)?.y ?? 0 }, ...this.#half);
-    const far = Math.hypot(to.x - this.look.x, to.y - this.look.y) / this.#half[0];
-    this.#flight = {
-      from: { ...this.look },
-      to,
-      t: 0,
-      seconds: this.#still.matches
-        ? 0.001
-        : clamp(0.9 + 0.35 * Math.abs(Math.log(m / this.look.m)) + far * 0.5, 0.9, 2.4),
-    };
+  /** Goes to a part of the map. It is there at once if nobody can see it. */
+  go({ on, at, across }: Way, hidden = false): void {
+    this.on = on !== undefined && spots.has(on) ? on : undefined;
+    if (!at && across === undefined) return;
+    const m = across === undefined ? this.#aim.m : 1 / across;
+    const to = kept({ m, x: at?.[0] ?? this.#aim.x, y: at?.[1] ?? this.#aim.y });
     this.#aim = to;
+    if (hidden || this.#still.matches) {
+      this.look = to;
+      this.#flight = undefined;
+      return;
+    }
+    const from = this.look;
+    const far = Math.hypot(to.x - from.x, to.y - from.y);
+    const seconds = clamp(0.9 + 0.35 * Math.abs(Math.log(to.m / from.m)) + far * 0.5, 0.9, 2.4);
+    this.#flight = { from, to, t: 0, seconds };
   }
 
   // --------------------------------------------------------------------------------------------------------- the beat
@@ -148,7 +145,8 @@ export class MindView {
     if (F) {
       F.t = Math.min(1, F.t + dt / F.seconds);
       const u = F.t * F.t * (3 - 2 * F.t);
-      const off = Math.hypot(F.to.x - F.from.x, F.to.y - F.from.y) * Math.min(F.from.m, F.to.m);
+      const [sx, sy] = this.#scale;
+      const off = Math.hypot((F.to.x - F.from.x) * sx, (F.to.y - F.from.y) * sy) * Math.min(F.from.m, F.to.m);
       // far apart and both close: it stands back a little on the way, so that the way is seen
       const dip = Math.max(0, Math.log(off / (this.#half[0] * 1.1)));
       const l = between(F.from, F.to, u);
@@ -175,7 +173,7 @@ export class MindView {
   }
   /** What to say at the head of the panel. */
   get words(): { readonly name: string; readonly say: string } {
-    const s = this.picked && subjects.get(this.picked);
+    const s = this.on && subjects.get(this.on);
     if (s) {
       const [first] = s.needs;
       return {
@@ -183,14 +181,15 @@ export class MindView {
         say: first ? `It leans on ${subjects.get(first[0])!.name}: ${first[1]}.` : fieldOf(s.id)!.name,
       };
     }
-    const f = this.picked && fields.find((x) => x.id === this.picked);
+    const f = this.on && fields.find((x) => x.id === this.on);
     return f
       ? { name: f.name, say: `${f.subjects.length} subjects.` }
       : { name: 'The mind', say: 'What people have worked out, by subject.' };
   }
 
   // ------------------------------------------------------------------------------------------------------- the drawing
-  draw(o: { readonly dark: boolean; readonly dpr: number }): Label[] {
+  draw(o: { readonly dark: boolean; readonly dpr: number; readonly notes?: readonly Note[] }): Label[] {
+    this.#notes = o.notes ?? [];
     const { w, h } = this.#size;
     const c = this.#c;
     const [pw, ph] = [Math.round(w * o.dpr), Math.round(h * o.dpr)];
@@ -267,7 +266,6 @@ export class MindView {
   /** A line from each subject to what it leans on. Those of the chosen one are plain, and the rest faint. */
   #links(
     pens: Pens,
-    laid: Laid,
     put: (p: { readonly x: number; readonly y: number }) => Point,
     thin: number,
     there: number,
@@ -275,11 +273,11 @@ export class MindView {
     const c = this.#c;
     const strong = new Path2D();
     const weak = new Path2D();
-    const at = this.picked && subjects.has(this.picked) ? this.picked : undefined;
+    const at = this.on && subjects.has(this.on) ? this.on : undefined;
     for (const s of subjects.values()) {
-      const b = laid.subjects.get(s.id)!;
+      const b = spots.get(s.id)!;
       for (const [id] of s.needs) {
-        const a = laid.subjects.get(id)!;
+        const a = spots.get(id)!;
         const [x0, y0] = put(a);
         const [x1, y1] = put(b);
         const p = at && (s.id === at || id === at) ? strong : weak;
@@ -299,17 +297,18 @@ export class MindView {
   /** Everything in the mind, from where the reader looks at it. */
   #world(pens: Pens, labels: Label[]): void {
     const { look } = this;
-    const laid = this.#laid;
     const mid = this.#middle;
     const half = this.#half;
     const there = 1;
     const c = this.#c;
     const { m } = look;
     const put = (p: { readonly x: number; readonly y: number }): Point => [
-      mid[0] + (p.x - look.x) * m,
-      mid[1] + (p.y - look.y) * m,
+      mid[0] + (p.x - look.x) * this.#scale[0] * m,
+      mid[1] + (p.y - look.y) * this.#scale[1] * m,
     ];
-    const at_ = (p: Point): Point => put({ x: p[0], y: p[1] });
+    // the lines are drawn in pixels of the whole map, and not in its own measure
+    const [ox, oy] = [look.x * this.#scale[0], look.y * this.#scale[1]];
+    const at_ = (p: Point): Point => [mid[0] + (p[0] - ox) * m, mid[1] + (p[1] - oy) * m];
     const [ax, ay] = half;
     c.globalAlpha = there * (pens.dark ? 0.4 : 0.5);
     c.fillStyle = pens.mind;
@@ -333,25 +332,25 @@ export class MindView {
     c.strokeStyle = pens.line;
     c.lineWidth = 1;
     c.stroke(flow);
-    this.#links(pens, laid, put, 1, there * smooth(0.8, 2.4, m) * 0.5 + there * 0.3);
+    this.#links(pens, put, 1, there * smooth(0.8, 2.4, m) * 0.5 + there * 0.3);
 
-    const at = this.picked;
+    const at = this.on;
     for (const f of fields) {
-      const F = laid.fields.get(f.id)!;
+      const F = spots.get(f.id)!;
       const [fx, fy] = put(F);
       labels.push({
         key: `mind ${f.id}`,
         text: f.name,
         x: fx,
-        y: fy - (F.r + ay * 0.02) * m - 14,
+        y: fy - (F.r * this.#scale[1] + ay * 0.02) * m - 14,
         size: this.#size.phone ? 17 : 22,
         rank: m < 2 ? 80 : 50,
-        to: () => this.visit(f.id),
+        to: () => this.onchoose?.(f.id, false),
       });
       for (const s of f.subjects) {
-        const p = laid.subjects.get(s.id)!;
+        const p = spots.get(s.id)!;
         const [px, py] = put(p);
-        const pr = Math.max(2.6 * Math.min(1, m * 2), Math.min(p.r * m, 54));
+        const pr = Math.max(2.6 * Math.min(1, m * 2), Math.min(this.#bulk * m, 54));
         if (px < -80 || py < -80 || px > this.#size.w + 80 || py > this.#size.h + 80) continue;
         this.#bead(pens, px, py, pr, s, 1, there, at === s.id);
         if (m > 1.7)
@@ -362,12 +361,63 @@ export class MindView {
             y: py + pr + 15,
             size: at === s.id ? 20 : 15.5,
             rank: at === s.id ? 100 : 60 - s.name.length * 0.2,
-            to: () => this.visit(s.id),
+            to: () => this.onchoose?.(s.id, false),
           });
         if (at === s.id && m > 5) this.#parts(pens, s, [px, py], pr, smooth(5, 8, m) * there, labels);
       }
     }
+    this.#beside(pens, put, m, labels);
     c.globalAlpha = 1;
+  }
+  /** How large a subject is when the whole mind is on the page. */
+  get #bulk(): number {
+    return Math.min(...this.#scale) * 0.0125;
+  }
+
+  /** What lies beside a subject, as a small open ring on a line from it. */
+  #beside(
+    pens: Pens,
+    put: (p: { readonly x: number; readonly y: number }) => Point,
+    m: number,
+    labels: Label[],
+  ): void {
+    const c = this.#c;
+    for (const n of this.#notes) {
+      const [x, y] = put({ x: n.at[0], y: n.at[1] });
+      const from = spots.get(n.by);
+      const r = 5;
+      c.globalAlpha = n.strength;
+      c.strokeStyle = pens.ink;
+      c.lineWidth = 1.1;
+      if (from) {
+        const [fx, fy] = put(from);
+        const long = Math.hypot(fx - x, fy - y);
+        // its own name is under the subject, and the line begins below that
+        const start = Math.min(this.#bulk * m, 54) + 26;
+        if (long > start + r) {
+          c.beginPath();
+          c.moveTo(fx + ((x - fx) * start) / long, fy + ((y - fy) * start) / long);
+          c.lineTo(x + ((fx - x) * r) / long, y + ((fy - y) * r) / long);
+          c.stroke();
+        }
+      }
+      c.beginPath();
+      c.arc(x, y, r, 0, 7);
+      c.fillStyle = n.chosen ? pens.hi : pens.mind;
+      c.fill();
+      c.stroke();
+      if (n.strength > 0.5)
+        labels.push({
+          key: `mind ${n.id}`,
+          text: n.name,
+          x,
+          y: y + r + 15,
+          size: n.chosen ? 18 : 16,
+          rank: n.chosen ? 99 : 90,
+          face: 'italic',
+          to: () => this.onchoose?.(n.id, false),
+        });
+    }
   }
 
   /** What is in the chosen subject, round it. */
@@ -405,15 +455,20 @@ export class MindView {
   }
   /** The field or subject nearest to a touch. */
   #nearest(x: number, y: number, most: number): string | undefined {
-    const { m, x: lx, y: ly } = this.look;
+    const { look } = this;
     const [cx, cy] = this.#middle;
-    const spots = [...(m > 1.7 ? this.#laid.subjects : this.#laid.fields).values()];
+    const [sx, sy] = this.#scale;
+    const close = look.m > 1.7;
     let best: string | undefined;
     let least = Number.POSITIVE_INFINITY;
-    for (const p of spots) {
-      const d = Math.hypot(cx + (p.x - lx) * m - x, cy + (p.y - ly) * m - y) - p.r * m;
-      if (d < least) [best, least] = [p.id, d];
-    }
+    const near = (id: string, px: number, py: number, r: number): void => {
+      const d = Math.hypot(cx + (px - look.x) * sx * look.m - x, cy + (py - look.y) * sy * look.m - y) - r;
+      if (d < least) [best, least] = [id, d];
+    };
+    for (const p of spots.values())
+      if (subjects.has(p.id) === close)
+        near(p.id, p.x, p.y, (close ? this.#bulk : p.r * Math.min(sx, sy)) * look.m);
+    for (const n of this.#notes) if (n.strength > 0.5) near(n.id, ...n.at, 5);
     return least < most ? best : undefined;
   }
 }

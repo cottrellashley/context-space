@@ -85,7 +85,10 @@ export interface Spot {
   /** What the view is held on there: a field or a subject. */
   readonly object: string;
   readonly at: LonLat;
-  /** The view in which it is seen best, and the widest one in which it is still shown. */
+  /**
+   * The view in which it is seen best, and the widest one in which it is still shown. With 0 it is never on the map itself,
+   * and only leads to a place there, as a battle leads to the study of war.
+   */
   readonly across: number;
   readonly wide?: number;
 }

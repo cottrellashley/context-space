@@ -35,7 +35,7 @@ The mind has a map, which goes from -1 to 1 across and down. Somebody has to lay
 universe.mind.places((id) => ({ object: 'physics', at: [-0.4, 0.1], across: 0.25 }));
 ```
 
-It is asked once about every asset that people have written, and gives nothing for what has no place there. `across` is the view in which the thing is seen best, and `wide`, which can be left out, the widest one in which it still shows.
+It is asked once about every asset that people have written, and gives nothing for what has no place there. `across` is the view in which the thing is seen best, and `wide`, which can be left out, the widest one in which it still shows. With a `wide` of 0 it leads to that place and is never on the map itself.
 
 ## For whoever offers something to choose
 

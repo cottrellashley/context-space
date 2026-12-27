@@ -10,6 +10,8 @@ export interface Lines {
   /** Two ends on a ball of 1, and then three numbers of its own. */
   readonly ends: Float32Array;
 }
+/** Parts of a mesh that lie one after another: the first corner, how many, and from when until when they are there. */
+export type Runs = readonly (readonly [first: number, count: number, from: number, to: number])[];
 type Tag = readonly [number, number, number];
 type Flat = number[];
 const D = Math.PI / 180;
@@ -65,6 +67,35 @@ export class Cutter {
   mesh(): Mesh {
     return { points: new Float32Array(this.#points), order: new Uint32Array(this.#order) };
   }
+}
+
+/** The parts of a mesh by their dates, so that only what is there at one of them has to be drawn. */
+export function runsOf({ points, order }: Mesh): Runs {
+  const out: [number, number, number, number][] = [];
+  let last: [number, number, number, number] | undefined;
+  for (let i = 0; i < order.length; i += 3) {
+    const p = order[i]! * 6;
+    const [from, to] = [points[p + 4]!, points[p + 5]!];
+    if (last && last[2] === from && last[3] === to) last[1] += 3;
+    else {
+      last = [i, 3, from, to];
+      out.push(last);
+    }
+  }
+  return out;
+}
+/** Fewer corners than this are drawn along, because beginning anew costs more. */
+const NEAR = 300;
+/** What has to be drawn from `from` until `to`, in as few pieces as is worth it. */
+export function during(runs: Runs, from: number, to: number): [first: number, count: number][] {
+  const out: [number, number][] = [];
+  for (const [first, count, a, b] of runs) {
+    if (a > to || b < from) continue;
+    const last = out.at(-1);
+    if (last && first - last[0] - last[1] < NEAR) last[1] = first + count - last[0];
+    else out.push([first, count]);
+  }
+  return out;
 }
 
 /** The points of a list in which each is told as the step from the one before. */

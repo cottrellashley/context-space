@@ -9,6 +9,7 @@ import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import type { Span as Watch } from './pace.ts';
 import { EDGE, LAND } from './shaders.ts';
+import { during, type Runs } from './shapes.ts';
 import type { Answer, Ask, Label } from './worker.ts';
 
 const files = import.meta.glob<string>('../../../packages/assets/src/history/data/borders-*.json', {
@@ -108,7 +109,7 @@ export class Earth {
   readonly #worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
   readonly #have = new Map<
     string,
-    { mesh?: Held; over?: Held; lines?: Held; labels: readonly Label[]; used: number }
+    { mesh?: Held; runs?: Runs; over?: Held; lines?: Held; labels: readonly Label[]; used: number }
   >();
   readonly #asked = new Set<string>();
   #plates: NonNullable<Answer['plates']> = [];
@@ -151,6 +152,7 @@ export class Earth {
     this.#turned = Number.NaN;
     this.#have.set(a.url, {
       ...(a.mesh && { mesh: this.#chip.mesh(a.mesh) }),
+      ...(a.runs && { runs: a.runs }),
       ...(a.over && { over: this.#chip.mesh(a.over) }),
       ...(a.lines && { lines: this.#chip.lines(a.lines) }),
       labels: a.labels ?? [],
@@ -276,10 +278,18 @@ export class Earth {
       });
       chip.each(lands.lines!);
     });
-    const lay = (h: Held | undefined, kind: number, when: number, fade: number, more = {}): void => {
+    const lay = (
+      h: Held | undefined,
+      kind: number,
+      when: number,
+      fade: number,
+      more = {},
+      runs?: Runs,
+    ): void => {
       if (!h || fade < 0.01) return;
       chip.use(this.#land, { ...same, kind, when, fade, ...more });
-      chip.triangles(h);
+      // the coming and going of a border lies within its own dates, give or take a year
+      chip.triangles(h, runs && during(runs, when - 1, when + 1));
     };
     lay(lands.mesh, kind, when, soil);
     const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
@@ -306,7 +316,7 @@ export class Earth {
         if (!p) continue;
         p.used = this.#clock;
         const year = toYear(ago);
-        lay(p.mesh, 4, year, o.fade);
+        lay(p.mesh, 4, year, o.fade, {}, p.runs);
         chip.nearest(() => {
           chip.use(this.#edge, {
             ...same,

@@ -16,7 +16,7 @@ import {
   planetAt,
   type Whereabouts,
 } from '../src/places.ts';
-import { area, Cutter, closed, inside, plainer, steps } from '../src/shapes.ts';
+import { area, Cutter, closed, during, inside, plainer, runsOf, steps } from '../src/shapes.ts';
 import { lives, type StarId, SUN, sayOf, spansOf, stand, wide } from '../src/stars.ts';
 import { sayWhen } from '../src/tape.ts';
 import { rings, storySpans, WORLDS } from '../src/worlds.ts';
@@ -60,7 +60,7 @@ describe('the clock', () => {
   });
   it('agrees with the line of time', () => {
     const line = new Line();
-    line.set(speed, [5000, 0], 0, 1.3787e10);
+    line.set(speed, 0, 1.3787e10);
     for (const t of [3, 900, 4999, 5001, 1e5, 3e7, 2e9])
       expect(line.ago(line.seconds(t)) / t).toBeCloseTo(1, 6);
     // ten seconds of running is ten seconds of line
@@ -68,6 +68,33 @@ describe('the clock', () => {
     const s = line.seconds(t);
     for (let i = 0; i < 6000; i++) t -= speed(t) / 600;
     expect(s - line.seconds(t)).toBeCloseTo(10, 0);
+  });
+  it('is only measured as far as somebody looks, and goes past nothing on the way', () => {
+    // one day, two million years away, that takes five seconds
+    const day = { from: 2e6 + 1 / 365, to: 2e6, speed: 1 / 365 / 5 };
+    let asked = 0;
+    const slow = (t: number): number => {
+      asked++;
+      return wanted(t, 3e6, [day]);
+    };
+    const line = new Line();
+    line.set(slow, 0, 1.3787e10);
+    const here = line.seconds(5e6);
+    line.ago(here - 5);
+    line.ago(here + 5);
+    expect(asked).toBeLessThan(150);
+    let exact = 0;
+    for (let t = 3e6; t > 1e6; ) {
+      const step = wanted(t, 3e6, [day]) / 400;
+      exact += step / wanted(t - step / 2, 3e6, [day]);
+      t -= step;
+    }
+    expect(line.seconds(3e6) - line.seconds(1e6)).toBeCloseTo(exact, 1);
+    expect(line.seconds(day.from) - line.seconds(day.to)).toBeGreaterThan(4.5);
+    // and it ends where there is no more
+    expect(line.ago(here - 1e6)).toBe(0);
+    expect(line.ago(here + 1e6)).toBe(1.3787e10);
+    expect(line.seconds(-50)).toBe(line.seconds(0));
   });
   it('hands over from the wide to the close', () => {
     expect(
@@ -165,6 +192,20 @@ describe('shapes', () => {
     const want = area(biggest) * (Math.PI / 180) ** 2;
     expect(sum / want).toBeGreaterThan(0.99);
     expect(sum / want).toBeLessThan(1.01);
+  });
+  it('draws only the borders of a date', () => {
+    const land = new Cutter();
+    const square = (x: number): number[] => [x, 0, x + 40, 0, x + 40, 40, x, 40];
+    for (let k = 0; k < 30; k++) land.add([square(k)], [k, k * 100, k * 100 + 100]);
+    const mesh = land.mesh();
+    const runs = runsOf(mesh);
+    expect(runs.length).toBe(30);
+    const parts = during(runs, 1449, 1451);
+    expect(parts.length).toBe(1);
+    const [first, count] = parts[0]!;
+    expect(count).toBeLessThan(mesh.order.length / 20);
+    expect(mesh.points[mesh.order[first]! * 6 + 4]).toBe(1400);
+    expect(during(runs, -1e4, 1e4)).toEqual([[0, mesh.order.length]]);
   });
   it('knows inside from outside, and keeps the ends of a line', () => {
     expect(inside([0, 0, 10, 0, 10, 10, 0, 10], 5, 5)).toBe(true);

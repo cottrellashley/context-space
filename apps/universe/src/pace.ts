@@ -19,6 +19,12 @@ export interface Wish {
   readonly speed: Speed;
 }
 
+/** To the power of 8, which is asked for a million times while somebody zooms. */
+const eighth = (x: number): number => {
+  const square = x * x;
+  const fourth = square * square;
+  return fourth * fourth;
+};
 /**
  * How fast one thing would like time to go. `idle` is for when nothing in particular happens to it. A stretch slows
  * time down to its own speed, and it is felt from far off: time comes in to it by equal shares of what is left, as the
@@ -26,12 +32,12 @@ export interface Wish {
  */
 export function wanted(ago: number, idle: Speed, spans: readonly Span[], ease = 0.75): Speed {
   // a soft least, so that the speed has no corner in it
-  let sum = 1 / idle ** 8;
+  let sum = 1 / eighth(idle);
   for (const s of spans) {
     const off = ago > s.from ? ago - s.from : ago < s.to ? s.to - ago : 0;
     const rush = ago < s.to ? (s.after ?? s.ease ?? ease) : (s.ease ?? ease);
     const here = s.speed + rush * off;
-    sum += 1 / here ** 8;
+    sum += 1 / eighth(here);
   }
   return sum ** -0.125;
 }
@@ -51,79 +57,74 @@ export function round(suns: number, metres: number): Speed {
   return (2 * Math.PI * Math.sqrt((metres * 0.16) ** 3 / (SUN * suns))) / YEAR / 6;
 }
 
-const STEP = 0.09;
-/** The moments that a line of time is measured at: closer and closer together towards today, and round every edge. */
-const base = (() => {
-  const out: number[] = [];
-  for (let x = Math.asinh(-5e12 * 50); x < Math.asinh(1.4e10 * 50); x += STEP) out.push(Math.sinh(x) / 50);
-  return out;
-})();
+/** How far apart the moments are at which the line is measured, in seconds of watching. */
+const STEP = 0.08;
+/** The moments that have been measured one way from where the line was first looked at, and the seconds to each. */
+interface Side {
+  readonly ago: number[];
+  readonly sum: number[];
+}
 
 /**
  * A line of time on which every centimetre is a second of watching. It is the speed added up, so the line and the clock
  * can not disagree: where time goes slowly the years lie far apart.
+ *
+ * It is measured from where somebody looks at it, and only as far as they look, so it costs little to have another one in
+ * every frame. Whatever is slow is felt from far off, so steps that all take as long to watch cannot go past anything.
  */
 export class Line {
-  #at: readonly number[] = base;
-  #sum = new Float64Array(0);
-  #edges = '';
-  #more: readonly number[] = [];
+  #speed: (ago: number) => Speed = () => 1;
+  #first = 0;
+  #last = 0;
+  #sides: { readonly old: Side; readonly young: Side } | undefined;
 
-  /**
-   * `first` is the youngest moment and `last` the oldest that can be reached. The speed is measured closely round every
-   * edge, and once at each of the moments in `more`.
-   */
-  set(
-    speed: (ago: number) => Speed,
-    edges: readonly number[],
-    first: number,
-    last: number,
-    more: readonly number[] = [],
-  ): void {
-    const key = `${first} ${last} ${edges.join()}`;
-    if (key !== this.#edges || more !== this.#more) {
-      [this.#edges, this.#more] = [key, more];
-      const all = new Set([...base, ...more].filter((x) => x > first && x < last));
-      for (const e of [first, last, ...edges]) {
-        if (e < first || e > last) continue;
-        all.add(e);
-        for (let k = 0; k < 14; k++)
-          for (const s of [-1, 1]) {
-            const x = e + s * Math.max(1e-7, Math.abs(e)) * 0.5 ** k;
-            if (x > first && x < last) all.add(x);
-          }
-      }
-      this.#at = [...all].sort((a, b) => a - b);
-      this.#sum = new Float64Array(this.#at.length);
-    }
-    let old = speed(this.#at[0]!);
-    for (let i = 1; i < this.#at.length; i++) {
-      const v = speed(this.#at[i]!);
+  /** `first` is the youngest moment and `last` the oldest that can be reached. */
+  set(speed: (ago: number) => Speed, first: number, last: number): void {
+    [this.#speed, this.#first, this.#last, this.#sides] = [speed, first, last, undefined];
+  }
+  #from(ago: number): { readonly old: Side; readonly young: Side } {
+    this.#sides ??= { old: { ago: [ago], sum: [0] }, young: { ago: [ago], sum: [0] } };
+    return this.#sides;
+  }
+  /** Measures on from the last moment of one side, until somebody has what they want or there is no more. */
+  #on(side: Side, way: 1 | -1, enough: (ago: number, sum: number) => boolean): void {
+    const end = way > 0 ? this.#last : this.#first;
+    let [ago, sum] = [side.ago.at(-1)!, side.sum.at(-1)!];
+    let old = this.#speed(ago);
+    while (ago !== end && !enough(ago, sum)) {
+      const next = way > 0 ? Math.min(end, ago + old * STEP) : Math.max(end, ago - old * STEP);
+      const v = this.#speed(next);
       // the speed goes evenly from one to the other
       const k = v / old;
-      const d = this.#at[i]! - this.#at[i - 1]!;
-      this.#sum[i] = this.#sum[i - 1]! + (Math.abs(k - 1) < 1e-4 ? d / v : (d * Math.log(k)) / (v - old));
-      old = v;
+      sum += Math.abs(k - 1) < 1e-4 ? (next - ago) / v : ((next - ago) * Math.log(k)) / (v - old);
+      side.ago.push(next);
+      side.sum.push(sum);
+      [ago, old] = [next, v];
     }
   }
-  #find(list: ArrayLike<number>, x: number): number {
-    let [a, b] = [0, list.length - 1];
+  /** Reads off one list where the other has a value. Both go up, or both go down. */
+  #read(from: readonly number[], to: readonly number[], x: number, way: 1 | -1): number {
+    let [a, b] = [0, from.length - 1];
+    if (!b) return to[0]!;
     while (b - a > 1) {
       const m = (a + b) >> 1;
-      if (list[m]! <= x) a = m;
+      if (from[m]! * way <= x * way) a = m;
       else b = m;
     }
-    return a;
+    return to[a]! + clamp((x - from[a]!) / (from[b]! - from[a]!)) * (to[b]! - to[a]!);
   }
-  /** Seconds of watching between a moment and the youngest. */
+  /** Seconds of watching between a moment and the one that was asked for first. The past is more. */
   seconds(ago: number): number {
-    const i = this.#find(this.#at, ago);
-    const u = (ago - this.#at[i]!) / (this.#at[i + 1]! - this.#at[i]!);
-    return this.#sum[i]! + clamp(u) * (this.#sum[i + 1]! - this.#sum[i]!);
+    const at = clamp(ago, this.#first, this.#last);
+    const { old, young } = this.#from(at);
+    const [side, way] = at >= old.ago[0]! ? ([old, 1] as const) : ([young, -1] as const);
+    this.#on(side, way, (a) => a * way >= at * way);
+    return this.#read(side.ago, side.sum, at, way);
   }
   ago(seconds: number): number {
-    const i = this.#find(this.#sum, seconds);
-    const u = (seconds - this.#sum[i]!) / (this.#sum[i + 1]! - this.#sum[i]! || 1);
-    return this.#at[i]! + clamp(u) * (this.#at[i + 1]! - this.#at[i]!);
+    const { old, young } = this.#from(this.#first);
+    const [side, way] = seconds >= 0 ? ([old, 1] as const) : ([young, -1] as const);
+    this.#on(side, way, (_, sum) => sum * way >= seconds * way);
+    return this.#read(side.sum, side.ago, seconds, way);
   }
 }
