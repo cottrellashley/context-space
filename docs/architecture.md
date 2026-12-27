@@ -33,11 +33,11 @@ flowchart LR
 | --- | --- |
 | `packages/contract` | Moments, places, frames, events, regions, records, tiles and forms. [Read this first](../packages/contract/README.md) |
 | `packages/engine` | The way between events, the clock, the frames, the loader, the budget and the renderer |
-| `packages/data` | Reads tiles of data and says which ones a view needs |
+| `packages/data` | Reads tiles of data and says which ones a view needs. [How data is kept and found](data.md) |
 | `content/frames` | Places inside places: the universe, the Milky Way, the Solar System, the Earth |
 | `content/forms` | How kinds of things look. One folder each, with WGSL |
 | `content/assets` | Single things. One folder each: a record, its files, its pages |
-| `content/data` | Sets of data. One folder each: rows, sources, and what the columns mean |
+| `content/data` | Sets of data. One folder each: rows, sources, and what the columns mean. [How to add one](../content/data/README.md) |
 | `apps/universe` | The page people will visit |
 | `apps/bench` | One thing at one event, for whoever makes a form or an asset |
 | `tools` | Makes files ready, and checks them |
