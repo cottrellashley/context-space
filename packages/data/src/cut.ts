@@ -60,9 +60,10 @@ function split(lot: Lot, ids: Uint32Array, size: number, whole: boolean): Cut {
     let even = false;
     for (const i of rest) {
       const m = mid(i);
-      // what lies exactly on the cut goes to both sides in turn, or many things at one spot could never be cut
-      if (m === middle) even = !even;
+      // what lies exactly on the cut goes to both sides in turn, or many things at one spot could never be cut. The first
+      // goes up, because there is always something below it or a second one.
       (m < middle || (m === middle && even) ? low : high).push(i);
+      if (m === middle) even = !even;
     }
     for (const part of [low, high])
       if (part.length) under.push(split(lot, Uint32Array.from(part), size, whole));
@@ -97,7 +98,8 @@ function fine(lot: Lot, own: Uint32Array): boolean {
     }
     over = Math.min(over, Math.max(lot.over[i]!, Number.isFinite(b - a) ? (b - a) / 100 : 0));
   }
-  return !(last - first > over * 2000);
+  // rounding moves a date by up to a 30 millionth of the whole, which is then less than a hundredth of what can be seen
+  return !(last - first > over * 50_000);
 }
 
 const FAR = 1e30;

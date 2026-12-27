@@ -219,12 +219,13 @@ export class Block {
   }
 
   /** Fetches all that a view needs. A page of its own can use this. The engine asks for a little at a time instead. */
-  async reach(view: Look, { atOnce = 8, most = 400 } = {}): Promise<readonly Loaded[]> {
-    for (let had = 0; had < most; ) {
+  async reach(view: Look, { atOnce = 8, most = 2000 } = {}): Promise<readonly Loaded[]> {
+    for (let had = 0; ; ) {
       const wants = this.want([view]).slice(0, atOnce);
       if (!wants.length) break;
       await Promise.all(wants.map((w) => this.bring(w)));
       had += wants.length;
+      if (had > most) throw new Error('There is too much here. Look at less of the space or of the time.');
     }
     return this.tiles(view);
   }

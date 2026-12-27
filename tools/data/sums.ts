@@ -10,6 +10,9 @@ export type Row = Readonly<Record<string, Value>>;
 export type Sum = (row: Row) => Value;
 export type Words = Readonly<Record<string, Readonly<Record<string, string>>>>;
 
+/** What a list has under a name, and nothing that every object in JavaScript has as well. */
+const own = <T>(list: Readonly<Record<string, T>>, name: string): T | undefined =>
+  Object.hasOwn(list, name) ? list[name] : undefined;
 const known = (v: Value): v is string | number => v !== undefined && v !== '' && !Number.isNaN(v);
 const number = (v: Value): number => (known(v) ? Number(v) : Number.NaN);
 
@@ -116,7 +119,7 @@ export function sum(text: string, columns: ReadonlySet<string>, words: Words = {
     for (let op = sign(...LEVELS[n]!); op; op = sign(...LEVELS[n]!)) {
       const a = left;
       if (op === 'in') {
-        const table = words[list[at]?.[1] ?? ''];
+        const table = own(words, list[at]?.[1] ?? '');
         if (!table) throw new Error(`"in" needs one of the lists under words: ${text}`);
         at++;
         left = (row) => yes(Object.hasOwn(table, String(a(row) ?? '')));
@@ -146,7 +149,7 @@ export function sum(text: string, columns: ReadonlySet<string>, words: Words = {
     if (t[0] === 'number') return () => Number(t[1]);
     if (t[0] === 'text') return () => t[1];
     if (sign('(')) {
-      const f = DOORS[t[1]];
+      const f = own(DOORS, t[1]);
       const args: Sum[] = [];
       if (!sign(')')) {
         do args.push(level(0));
@@ -178,16 +181,18 @@ export function fill(text: string, columns: ReadonlySet<string>, words: Words = 
     if (!columns.has(name!)) throw new Error(`There is no column "${name}", in "${text}"`);
     const steps = ways.map((w) => {
       // a list with a question mark keeps what it does not know: `{county|moved?}`
-      const table = words[w.replace(/\?$/, '')];
+      const table = own(words, w.replace(/\?$/, ''));
       if (table) {
         const keep = w.endsWith('?');
         return (v: string | number): Value =>
           Object.hasOwn(table, String(v)) ? table[String(v)] : keep ? v : undefined;
       }
       const [way, told] = w.split(/:(.*)/s);
-      if (told !== undefined && TOLD[way!]) return TOLD[way!]!(told);
-      if (!WAYS[w]) throw new Error(`Nothing is known of "${w}", in "${text}"`);
-      return WAYS[w];
+      const make = own(TOLD, way!);
+      if (told !== undefined && make) return make(told);
+      const change = own(WAYS, w);
+      if (!change) throw new Error(`Nothing is known of "${w}", in "${text}"`);
+      return change;
     });
     return (row) => {
       let v = row[name!];
