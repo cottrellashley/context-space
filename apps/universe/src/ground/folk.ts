@@ -1,7 +1,7 @@
 import { Maker, type Shape, unit, type Vec } from '@hkp/solid';
 // the skins in `@hkp/depths` take their shade from this number
 import { roll } from '../../../../packages/depths/src/levels/chance.ts';
-import { type Drawing, fitted, limb, MARK, type Sway, taper } from './fauna.ts';
+import { type Drawing, drawing, fitted, limb, MARK, type Sway, taper } from './fauna.ts';
 
 /**
  * People. One body is drawn for all of them, in metres, 1.65 m tall. What they wear is written down as a few words for each
@@ -782,7 +782,11 @@ export function personOf(kind: string, k: 0 | 1): Drawing {
   const key = `${name}${k}`;
   let own = made.get(key);
   if (!own) {
-    own = { fine: drawn(name, k, pair[k], true), plain: drawn(name, k, pair[k], false), core: 0.9 };
+    own = drawing(
+      `folk-${key}`,
+      (fine) => drawn(name, k, pair[k], fine),
+      () => 0.9,
+    );
     made.set(key, own);
   }
   return own;

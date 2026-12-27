@@ -57,6 +57,10 @@ export class Chip {
     }
     return { p, at };
   }
+  /** Tells the program that is in use something more, or something else. */
+  tell(p: Program, values: Values): void {
+    this.#set(p, values);
+  }
   use(p: Program, values: Values): void {
     this.gl.useProgram(p.p);
     this.#units = 0;

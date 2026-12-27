@@ -41,13 +41,8 @@ export class Maker {
 
   /** Puts down one corner. Outside a sheet each three of them are a triangle. */
   corner(p: Vec, n: Vec, out: Vec, cut: readonly [number, number], edge?: Vec): void {
-    let c = this.#corners;
     const at = this.#count * STRIDE;
-    if (at === c.length) {
-      this.#corners = new Float32Array(c.length * 2);
-      this.#corners.set(c);
-      c = this.#corners;
-    }
+    const c = this.#room(1);
     c[at] = p[0];
     c[at + 1] = p[1];
     c[at + 2] = p[2];
@@ -66,6 +61,17 @@ export class Maker {
     this.#count++;
   }
 
+  /** Makes room for so many more corners. */
+  #room(more: number): Float32Array {
+    const size = (this.#count + more) * STRIDE;
+    if (size > this.#corners.length) {
+      const longer = new Float32Array(Math.max(size, this.#corners.length * 2));
+      longer.set(this.corners);
+      this.#corners = longer;
+    }
+    return this.#corners;
+  }
+
   /** The numbers of all corners so far. They may be changed until the shape is made. */
   get corners(): Float32Array {
     return this.#corners.subarray(0, this.#count * STRIDE);
@@ -81,14 +87,9 @@ export class Maker {
   /** Everything that a shape is made of, once more. */
   join(shape: Shape): this {
     const first = this.#count;
-    const size = (first + shape.corners.length / STRIDE) * STRIDE;
-    if (size > this.#corners.length) {
-      const more = new Float32Array(Math.max(size, this.#corners.length * 2));
-      more.set(this.corners);
-      this.#corners = more;
-    }
-    this.#corners.set(shape.corners, first * STRIDE);
-    this.#count = size / STRIDE;
+    const more = shape.corners.length / STRIDE;
+    this.#room(more).set(shape.corners, first * STRIDE);
+    this.#count += more;
     for (const s of shape.sheets) this.#sheets.push({ ...s, first: s.first + first });
     for (const i of shape.loose) this.#loose.push(i + first);
     return this;
@@ -115,29 +116,58 @@ export class Maker {
     cols: number,
     cut: (row: number, col: number) => readonly [number, number],
   ): this {
-    const P: Vec[][] = [];
+    // whole crowds are made of these while somebody waits, so it goes without lists
+    const ring = cols * 3;
+    const P = new Float64Array((rows + 1) * ring);
+    for (let i = 0, k = 0; i <= rows; i++)
+      for (let j = 0; j < cols; j++) {
+        const p = at(i, j);
+        P[k++] = p[0];
+        P[k++] = p[1];
+        P[k++] = p[2];
+      }
+    const first = this.#count;
+    const c = this.#room((rows + 1) * (cols + 1));
+    let to = first * STRIDE;
     for (let i = 0; i <= rows; i++) {
-      P.push(Array.from({ length: cols }, (_, j) => at(i, j)));
+      const own = i * ring;
+      const next = Math.min(rows, i + 1) * ring;
+      const last = Math.max(0, i - 1) * ring;
+      for (let j = 0; j <= cols; j++) {
+        const p = own + (j % cols) * 3;
+        const [a, b] = [p + next - own, p + last - own];
+        const [d, e] = [own + ((j + 1) % cols) * 3, own + ((j + cols - 1) % cols) * 3];
+        const [ax, ay, az] = [P[a]! - P[b]!, P[a + 1]! - P[b + 1]!, P[a + 2]! - P[b + 2]!];
+        const [bx, by, bz] = [P[d]! - P[e]!, P[d + 1]! - P[e + 1]!, P[d + 2]! - P[e + 2]!];
+        let [x, y, z] = [by * az - bz * ay, bz * ax - bx * az, bx * ay - by * ax];
+        if (!(x * x + y * y + z * z > 1e-14)) {
+          // at a pole the ring has no width, so it faces the way the row beside it leads
+          const beside = (i === 0 ? 1 : rows - 1) * ring;
+          [x, y, z] = [0, 0, 0];
+          for (let k = beside; k < beside + ring; k += 3) {
+            x += P[k]!;
+            y += P[k + 1]!;
+            z += P[k + 2]!;
+          }
+          [x, y, z] = [P[p]! - x / cols, P[p + 1]! - y / cols, P[p + 2]! - z / cols];
+        }
+        const one = 1 / (Math.sqrt(x * x + y * y + z * z) || 1);
+        const lines = cut(i, j);
+        c[to] = P[p]!;
+        c[to + 1] = P[p + 1]!;
+        c[to + 2] = P[p + 2]!;
+        c[to + 3] = c[to + 6] = x * one;
+        c[to + 4] = c[to + 7] = y * one;
+        c[to + 5] = c[to + 8] = z * one;
+        c[to + 9] = lines[0];
+        c[to + 10] = lines[1];
+        c[to + 11] = c[to + 12] = c[to + 13] = 9;
+        to += STRIDE;
+      }
     }
-    const N = P.map((row, i) =>
-      row.map((p, j) => {
-        const along = add(P[Math.min(rows, i + 1)]![j]!, P[Math.max(0, i - 1)]![j]!, -1);
-        const round = add(row[(j + 1) % cols]!, row[(j + cols - 1) % cols]!, -1);
-        const n = cross(round, along);
-        if (dot(n, n) > 1e-14) return unit(n);
-        // at a pole the ring has no width, so it faces the way the row beside it leads
-        const next = P[i === 0 ? 1 : rows - 1]!;
-        const middle = times(
-          next.reduce<Vec>((s, q) => add(s, q), [0, 0, 0]),
-          1 / cols,
-        );
-        return unit(add(p, middle, -1));
-      }),
-    );
-    return this.sheet(rows, cols, (i, j) => {
-      const n = N[i]![j % cols]!;
-      this.corner(P[i]![j % cols]!, n, n, cut(i, j));
-    });
+    this.#count += (rows + 1) * (cols + 1);
+    this.#sheets.push({ first, rows, cols });
+    return this;
   }
 
   /** A flat face with drawn edges. Its corners go round against the clock as seen from outside. */

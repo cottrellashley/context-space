@@ -1,9 +1,8 @@
 import type { Step } from '@hkp/depths';
-import { clamp, mix } from '@hkp/engine';
+import { clamp } from '@hkp/engine';
 import {
   frameAt,
   fromLonLat,
-  grown,
   inFrame,
   Land,
   type LonLat,
@@ -14,30 +13,38 @@ import {
   toLonLat,
   WATER,
 } from '@hkp/grow';
-import type { Kind } from '@hkp/nature';
-import { add, cross, dot, type Mat, orderOf, type Shape, STILL, STRIDE, turned, type Vec } from '@hkp/solid';
+import { after, type Mat, type Shape, STILL, turned, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
-import { creatureOf, flierOf } from './creatures.ts';
-import { beastOf, type Drawing } from './fauna.ts';
-import { personOf, SHADES, seedOf, shadeOf } from './folk.ts';
-import { built, type Form, forms } from './houses.ts';
+import { type Crowd, Crowds, type Manner } from './crowds.ts';
 import { type Light, leafed } from './light.ts';
-import { house, leaf, leaves, models, twig } from './models.ts';
+import { leaf, leaves, models, twig } from './models.ts';
 import { type Found, gather, type Look as Kin } from './nature.ts';
+import {
+  BARK,
+  company,
+  LEAN,
+  type Near,
+  type Other,
+  passing,
+  REACH,
+  SPOT_TREE,
+  skinOf,
+  tree,
+  type Under,
+  under,
+} from './near.ts';
+import { boxOf, type Net, Nets } from './nets.ts';
 import { CORNER, chance, FIELD, type Leaf, type Scene, type Spot } from './setting.ts';
-import { BANKS, LAND, LOOK, NECK, OVER, STAND } from './shaders.ts';
+import { BANKS, LAND, OVER, STAND } from './shaders.ts';
+import { blend, boxed, type Eye, type Place, Things, tint } from './things.ts';
+
+export { COATS, insideOf, LEAN, type Other } from './near.ts';
 
 const EARTH = 6.371e6;
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */
 const UP = 2.7;
 const upOf = (s: Scene): number => (s.trees ? UP : s.leaf ? 0.45 : 0);
-/** How far the light falls in from the straight way down, which is how the leaf lies. */
-export const LEAN = 0.72;
-
-/** The tree over the spot, which the twig hangs from, told from there. */
-const SPOT_TREE = { at: [-4.9, -0.05, -2.9] as Vec, tall: 17, wide: 15, turn: [1.1, 0.4, 0] as Vec } as const;
-
 /** What the ground is told for each picture. */
 export interface Look {
   /** From the ground's own ways, east, up and south, to those of the eye. */
@@ -60,93 +67,27 @@ export interface Look {
   readonly south: boolean;
   readonly dark: boolean;
 }
-/** Somebody who can be gone up to: a person or an animal near the spot. */
-export interface Other {
-  readonly key: string;
-  readonly kind: string;
-  readonly name: string;
-  readonly say: string;
-  readonly person: boolean;
-  /** What one meets first who goes into it, by its step in the tables of nature. */
-  readonly made: string;
-  /** The number that is only its own, so that everything inside it is always the same. */
-  readonly seed: number;
-}
-/** The number that all that is inside somebody grows from. The skin that one goes into has the shade of the one that is drawn. */
-export const insideOf = ({ person, seed, kind }: Other): number =>
-  person ? seedOf(shadeFor(kind, seed), seed) : seed;
-const shadeFor = (kind: string, seed: number): number => shadeOf(kind, chance(seed, 8, 7));
-interface Near extends Other {
-  readonly look: Kin;
-  readonly at: Vec;
-  readonly tall: number;
-  readonly wide: number;
-  readonly lean: readonly [number, number];
-  readonly turn: Vec;
-  /** Whether it stands on a tile, which draws it with the rest until it is gone up to. */
-  readonly loose?: true;
-  /** The trunk, if it is a tree. It stays where it is, and the eye comes to its bark. */
-  readonly bole?: Shape;
-}
-/** The bark that is inside has this colour, so the trunk that leads to it has it too. A birch is white, and is not gone into. */
-const BARK = '#7a6a58';
-const barked = (k: Kind | undefined): boolean => !!k?.made.includes('bark') && !/birch/.test(k.id);
-/** How high up its trunk one comes to a tree, and how high its name stands beside it, in metres. */
-const [BREAST, SIGN] = [1.35, 2.3];
-/** What the outside of an animal is called, by its step in the tables of nature. */
-export const COATS: Readonly<Record<string, string>> = {
-  ...{ 'skin-human': 'skin', 'skin-mammal': 'skin', 'skin-frog': 'skin', 'skin-soft': 'skin', fur: 'fur' },
-  ...{ feather: 'feathers', 'scale-reptile': 'scales', 'scale-fish': 'scales', 'shell-insect': 'shell' },
-  bark: 'bark',
-};
+/** How high the name of a tree stands beside it, in metres. */
+const SIGN = 2.3;
 /** How long it takes to turn from the leaf to somebody else, in seconds. */
 const TURNING = 1.5;
-interface Crowd {
-  readonly shape: Shape;
-  readonly kind: number;
-  /** Numbers of each: 3 place, 3 size, 3 turn and chance, 3 colour. */
-  readonly data: number[];
-  readonly outline: number;
-  readonly sway: number;
-  readonly reach: number;
-  readonly own?: Mat;
-  readonly two?: true;
-  readonly pace?: number;
-  readonly awake?: Kin['awake'];
-  readonly person?: boolean;
-  /** For what flies: how much of the time it beats its wings, and how broad they are in metres. */
-  readonly beats?: number;
-  readonly span?: number;
-  /** Whether it is the one that was gone up to, which stands still. */
-  readonly held?: true;
-  readonly months?: readonly number[];
-}
-const EACH = 14;
-/**
- * Numbers for each point of the ground: 3 place, 3 normal, 4 cover, how far the bank is, how soft the borders are, 4 for what is
- * bare, and for the rivers 4 for how far the middle is and 4 for half the width.
- */
-const PARTS = [3, 3, 4, 3, 4, 4, 4] as const;
-const POINT = 25;
-/** From so many pixels on a thing is drawn with all its leaves, and below so many without an outline. */
-const [FINE, SMALL] = [110, 7];
 /** What lies round the tree over the spot is left free. */
 const FREE = 5;
-/** Points along one side of a tile, with one more all round that hangs down, so that no gap opens between two tiles. */
-const NET = 35;
-interface Laid {
-  readonly vao: WebGLVertexArrayObject;
-  readonly points: WebGLBuffer;
+/** What a leaf looks like that hangs from the twig. */
+const BLADE: Manner = { kind: 3, outline: [0, 0, 0], two: true };
+/** So many tiles are kept, and those that nobody has looked at for so many pictures are let go of. */
+const [KEEP, LONG] = [600, 60];
+/** A tile, where it lies, and its ground on the chip once somebody has seen it. */
+interface Laid extends Place {
+  readonly tile: Tile;
   own: Mat;
   off: Vec;
+  readonly middle: Vec;
+  readonly half: Vec;
+  net: Net | undefined;
   used: number;
 }
 type Three = [number, number, number];
-const blend = (a: Vec, b: Vec, u: number): Vec => [
-  a[0] + (b[0] - a[0]) * u,
-  a[1] + (b[1] - a[1]) * u,
-  a[2] + (b[2] - a[2]) * u,
-];
 
 /** The known waters of a setting, as pieces of line in metres east and south of the spot, each with half its width. */
 interface Waters {
@@ -179,73 +120,6 @@ interface Known extends Found {
 const HOLD = 900;
 /** From how many metres off a village draws whoever comes down. */
 const HOME = 12_000;
-const tint = (hex: string): Vec =>
-  [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255) as unknown as Vec;
-
-/** So many metres from the spot somebody can be gone up to. */
-const REACH = 60;
-/** What there is to say of a kind that can be gone up to. The eye comes to the face of a person, which has no clothes on it. */
-function told({ kinds, looks }: Known, kind: string): Pick<Other, 'name' | 'say' | 'person' | 'made'> {
-  const { name, say, made } = kinds.get(kind)!;
-  const person = looks[kind]!.shape === 'person';
-  // nobody catches up with what is in the air
-  if (looks[kind]!.shape === 'flier') return { name, say, person, made: '' };
-  return { name, say, person, made: person ? 'skin-human' : (made.find((s) => COATS[s]) ?? '') };
-}
-/** Whoever is gone up to turns to the eye, and an animal shows its side. */
-const facing = (look: Kin, seed: number): number =>
-  (look.shape === 'person' ? -Math.PI / 2 : 0) +
-  (look.shape === 'person' ? 0.3 : 0.6) * (chance(seed, 6, 25) - 0.5);
-/**
- * How one of them walks and which shade its skin has, in one number from 0 to 1. For people it is the shade, and by how much it is
- * over that is the walk.
- */
-function gaitOf(look: Kin, kind: string, seed: number, by: number): number {
-  return look.shape === 'person' ? (shadeFor(kind, seed) + by * 0.98 + 0.01) / SHADES : by;
-}
-/** What one of a kind looks like, from close by and from further off. */
-function drawingOf(look: Kin, kind: string, seed: number): Drawing {
-  if (look.shape === 'person') return personOf(kind, chance(seed, 3, 9) < 0.5 ? 0 : 1);
-  if (look.shape === 'beast') return beastOf(kind);
-  return look.shape === 'flier' ? flierOf(kind, look.ratio) : creatureOf(kind, look.ratio);
-}
-const GOES: ReadonlySet<string> = new Set(['person', 'beast', 'creature', 'flier']);
-/** So high over the ground one flies, in metres. */
-const aloft = (look: Kin, seed: number): number => (look.shape === 'flier' ? 4 + 9 * chance(seed, 12, 7) : 0);
-/** Where the eye meets somebody, when it comes down on them as it does on a leaf: on the face of a person, on the side of an animal. */
-function skinOf({ look, kind, seed, at, tall, wide, turn, person, bole }: Near): Vec {
-  const { fine, core } = bole ? { fine: bole, core: BREAST / tall } : drawingOf(look, kind, seed);
-  const { corners: data } = fine;
-  const order = orderOf(fine);
-  const [c, s] = [Math.cos(turn[0]), Math.sin(turn[0])];
-  const P = (corner: number): Vec => {
-    const k = corner * STRIDE;
-    let [x, y, z] = [data[k]! * wide, data[k + 1]! * tall, data[k + 2]! * wide];
-    if (person) {
-      // the head is lifted, as in shaders.ts
-      const a = LOOK * smooth(0.855, 0.885, y / tall);
-      const h = y - NECK * tall;
-      [x, y] = [Math.cos(a) * x - Math.sin(a) * h, NECK * tall + Math.sin(a) * x + Math.cos(a) * h];
-    }
-    return [c * x + s * z, y, c * z - s * x];
-  };
-  const way: Vec = [0, Math.cos(LEAN), Math.sin(LEAN)];
-  const from: Vec = [0, core * tall, 0];
-  let far = 0;
-  for (let k = 0; k < order.length; k += 3) {
-    const [a, b, d] = [P(order[k]!), P(order[k + 1]!), P(order[k + 2]!)];
-    const [u, v, w] = [add(b, a, -1), add(d, a, -1), add(from, a, -1)];
-    const n = cross(way, v);
-    const det = dot(u, n);
-    if (Math.abs(det) < 1e-12) continue;
-    const p = dot(w, n) / det;
-    const q = cross(w, u);
-    const r = dot(way, q) / det;
-    if (p < 0 || r < 0 || p + r > 1) continue;
-    far = Math.max(far, dot(v, q) / det);
-  }
-  return add(add(at, from), way, far);
-}
 
 /** The ground and all that stands on it, grown from the place and the date alone. */
 export class Ground {
@@ -253,11 +127,8 @@ export class Ground {
   readonly #land: Program;
   readonly #stand: Program;
   readonly #sky: Program;
-  readonly #order: { readonly buffer: WebGLBuffer; readonly count: number };
-  readonly #shapes = new Map<
-    string,
-    { buffer: WebGLBuffer; count: number; vao: WebGLVertexArrayObject; each: WebGLBuffer }
-  >();
+  readonly #nets: Nets;
+  readonly #crowds: Crowds;
   #known: Known | undefined;
   /** Until the tables of nature are there, nothing can be grown. */
   readonly came: Promise<void> = gather().then((found) => {
@@ -268,7 +139,9 @@ export class Ground {
         known: () => [{ at: this.#around(this.#spot), wide: FREE }],
       }),
     };
+    this.#things = new Things(this.#crowds, found);
   });
+  #things: Things | undefined;
   get ready(): boolean {
     return !!this.#known;
   }
@@ -344,9 +217,10 @@ export class Ground {
     this.#chosen = undefined;
     this.#near = [];
     this.#turned = 0;
-    this.#stood = '';
+    this.#met = '';
+    this.#stood = [];
     this.wet = false;
-    for (const [tile, l] of this.#laid) Object.assign(l, this.#place(tile));
+    for (const l of this.#laid.values()) Object.assign(l, this.#place(l.tile));
   }
   /** Where on today's map something is that is so many metres east and south. */
   #around([x, z]: readonly [number, number]): LonLat {
@@ -377,8 +251,6 @@ export class Ground {
   }
   readonly #laid = new Map<Tile, Laid>();
   #frames = 0;
-  #stood = '';
-  #crowds: Crowd[] = [];
   /** How high the ground is at the spot. It follows the tiles as they get finer. */
   #base: number | undefined;
 
@@ -387,18 +259,8 @@ export class Ground {
     this.#land = chip.program(LAND);
     this.#stand = chip.program(STAND);
     this.#sky = chip.program(OVER);
-    const { gl } = chip;
-    const g: number[] = [];
-    for (let i = 0; i < NET - 1; i++)
-      for (let j = 0; j < NET - 1; j++) {
-        const [a, b] = [i * NET + j, i * NET + j + 1];
-        g.push(a, b, a + NET, b, b + NET, a + NET);
-      }
-    const buffer = gl.createBuffer()!;
-    gl.bindVertexArray(null);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, new Uint16Array(g), gl.STATIC_DRAW);
-    this.#order = { buffer, count: g.length };
+    this.#nets = new Nets(chip);
+    this.#crowds = new Crowds(chip);
   }
   /** For looking at a moment: the eye is at once where it should be. */
   whole = false;
@@ -435,68 +297,21 @@ export class Ground {
     return { own: [e[0], u[0], -n[0], e[1], u[1], -n[1], e[2], u[2], -n[2]], off: [x, z, -y] };
   }
 
-  /** Sends the net of a tile to the chip, once. */
+  /** Finds out where a tile lies, once. */
   #lay(tile: Tile): Laid {
-    const kept = this.#laid.get(tile);
-    if (kept) {
-      kept.used = this.#frames;
-      return kept;
+    let own = this.#laid.get(tile);
+    if (!own) {
+      own = { tile, ...this.#place(tile), ...boxOf(tile), net: undefined, used: 0 };
+      this.#laid.set(tile, own);
     }
-    const { gl } = this.#chip;
-    const { n, at, cover, soft, bank, shore, bare, aside, half } = tile.ground;
-    const g = new Float32Array(NET * NET * POINT);
-    const inner = (v: number): number => clamp(v - 1, 0, n - 1);
-    const p = (i: number, j: number, c: number): number =>
-      at[(clamp(i, 0, n - 1) * n + clamp(j, 0, n - 1)) * 3 + c]!;
-    for (let i = 0; i < NET; i++)
-      for (let j = 0; j < NET; j++) {
-        const [a, b] = [inner(i), inner(j)];
-        const k = (a * n + b) * 3;
-        const [x, y, h] = [at[k]!, at[k + 1]!, at[k + 2]!];
-        const edge = i === 0 || j === 0 || i === NET - 1 || j === NET - 1;
-        const [ux, uy, uh] = [0, 1, 2].map((c) => p(a, b + 1, c) - p(a, b - 1, c)) as Three;
-        const [vx, vy, vh] = [0, 1, 2].map((c) => p(a + 1, b, c) - p(a - 1, b, c)) as Three;
-        const m: Three = [uy * vh - uh * vy, uh * vx - ux * vh, ux * vy - uy * vx];
-        const l = (Math.hypot(...m) || 1) * (m[2] < 0 ? -1 : 1);
-        const c = (a * n + b) * 4;
-        g.set(
-          [
-            ...[x, h - (x * x + y * y) / 2 / EARTH - (edge ? tile.wide * 0.02 : 0), -y],
-            ...[m[0] / l, m[2] / l, -m[1] / l],
-            ...[0, 1, 2, 3].map((q) => cover[c + q]! / 255),
-            clamp(bank[a * n + b]!, -1e6, 1e6),
-            soft[a * n + b]! / 255,
-            clamp(shore[a * n + b]!, -1e6, 1e6),
-            ...[0, 1, 2, 3].map((q) => bare[c + q]! / 255),
-            ...[0, 1, 2, 3].map((q) => clamp(aside[c + q]!, -1e6, 1e6)),
-            ...[0, 1, 2, 3].map((q) => half[c + q]!),
-          ],
-          (i * NET + j) * POINT,
-        );
-      }
-    const [vao, points] = [gl.createVertexArray()!, gl.createBuffer()!];
-    gl.bindVertexArray(vao);
-    gl.bindBuffer(gl.ARRAY_BUFFER, points);
-    gl.bufferData(gl.ARRAY_BUFFER, g, gl.STATIC_DRAW);
-    let from = 0;
-    PARTS.forEach((size, i) => {
-      gl.enableVertexAttribArray(i);
-      gl.vertexAttribPointer(i, size, gl.FLOAT, false, POINT * 4, from);
-      from += size * 4;
-    });
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, this.#order.buffer);
-    gl.bindVertexArray(null);
-    const laid = { vao, points, ...this.#place(tile), used: this.#frames };
-    this.#laid.set(tile, laid);
-    return laid;
+    own.used = this.#frames;
+    return own;
   }
   #forget(): void {
-    if (this.#laid.size < 1200) return;
-    const { gl } = this.#chip;
-    for (const [tile, l] of this.#laid) {
-      if (l.used > this.#frames - 60) continue;
-      gl.deleteVertexArray(l.vao);
-      gl.deleteBuffer(l.points);
+    if (this.#laid.size < KEEP) return;
+    for (const [tile, { used, net }] of this.#laid) {
+      if (used > this.#frames - LONG) continue;
+      if (net) this.#nets.drop(net);
       this.#laid.delete(tile);
     }
   }
@@ -645,195 +460,12 @@ export class Ground {
   #homely = false;
   #from: readonly [number, number] = [0, 0];
 
-  readonly #numbers = new WeakMap<Tile, number>();
-  #count = 0;
-  #number(tile: Tile): number {
-    if (!this.#numbers.has(tile)) this.#numbers.set(tile, this.#count++);
-    return this.#numbers.get(tile)!;
-  }
-
-  /** How the ground leans at a spot of a tile: how much it goes up for each metre east, and for each metre south. */
-  #slope(tile: Tile, x: number, y: number): readonly [number, number] {
-    const { n, at } = tile.ground;
-    const p = (i: number, j: number, c: number): number => at[(i * n + j) * 3 + c]!;
-    const [ux, uy] = [p(0, n - 1, 0) - p(0, 0, 0), p(0, n - 1, 1) - p(0, 0, 1)];
-    const [vx, vy] = [p(n - 1, 0, 0) - p(0, 0, 0), p(n - 1, 0, 1) - p(0, 0, 1)];
-    const [dx, dy, size] = [x - p(0, 0, 0), y - p(0, 0, 1), ux * vy - uy * vx];
-    const j = clamp(Math.round(((dx * vy - dy * vx) / size) * (n - 1)), 1, n - 2);
-    const i = clamp(Math.round(((ux * dy - uy * dx) / size) * (n - 1)), 1, n - 2);
-    const [a, b] = [p(i, j + 1, 2) - p(i, j - 1, 2), p(i + 1, j, 2) - p(i - 1, j, 2)];
-    const k = (n - 1) / 2 / size;
-    return [(a * vy - b * uy) * k, -(b * ux - a * vx) * k];
-  }
-
-  /** The finest tile over a spot, and the point of its net that is nearest. */
-  #under(tiles: readonly Tile[], x: number, z: number): { tile: Tile; k: number; high: number } | undefined {
-    let best: { tile: Tile; k: number; high: number } | undefined;
-    for (const tile of tiles) {
-      if (best && tile.level <= best.tile.level) continue;
-      const { off } = this.#lay(tile);
-      if (Math.hypot(off[0] - x, off[2] - z) > tile.wide) continue;
-      const { n, at } = tile.ground;
-      let [near, k] = [(tile.wide / n) * 1.5, -1];
-      for (let i = 0; i < n * n; i++) {
-        const d = Math.hypot(at[i * 3]! + off[0] - x, -at[i * 3 + 1]! + off[2] - z);
-        if (d < near) [near, k] = [d, i];
-      }
-      if (k >= 0) best = { tile, k, high: at[k * 3 + 2]! };
-    }
-    return best;
-  }
   /** What one goes into at a point of a tile. Out on open water that is not known yet. */
-  #madeOf({ tile, k }: { tile: Tile; k: number }): string | undefined {
+  #madeOf({ tile, k }: Under): string | undefined {
     const { settings, ground } = tile;
     const own = settings[ground.whose[k]!];
     const part = ground.patch[k]!;
     return own && part !== WATER ? ruled(own, part, tile.above).made : undefined;
-  }
-  /**
-   * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
-   * could look for a day and not meet any. These are as likely as the rest, and the same whenever one comes back.
-   */
-  #company(known: Known, tiles: readonly Tile[]): readonly Near[] {
-    const [sx, sz] = this.#spot;
-    const here = this.#under(tiles, sx, sz);
-    if (!here) return [];
-    const { settings, ground } = here.tile;
-    const seed = Math.round(this.#at[0] * 1e3) * 7 + Math.round(this.#at[1] * 1e3) * 13;
-    const many = new Map<string, number>();
-    for (const p of settings[ground.whose[here.k]!]?.patches ?? [])
-      if (p.like !== 'water')
-        for (const h of p.holds)
-          if (known.looks[h.kind]?.pace) {
-            const [a, b] = typeof h.many === 'number' ? [h.many, h.many] : h.many;
-            many.set(h.kind, Math.max(many.get(h.kind) ?? 0, a + b));
-          }
-    const all = [...many]
-      .map(([kind, n], i) => ({ kind, by: n ** 0.4 * (0.3 + chance(seed, i, 21)) }))
-      .sort((a, b) => b.by - a.by);
-    // where there are people, some of them are here too
-    const people = (settings[ground.whose[here.k]!]?.patches ?? [])
-      .flatMap((p) => p.holds.map((h) => h.kind))
-      .find((kind) => known.looks[kind]?.shape === 'person');
-    // and of the animals one that can be gone into comes first
-    const beasts = all.filter(({ kind }) => !/^(person|flier)$/.test(known.looks[kind]!.shape));
-    const birds = all.filter(({ kind }) => known.looks[kind]!.shape === 'flier').slice(0, 1);
-    const open = beasts.find(({ kind }) => known.kinds.get(kind)!.made.some((m) => COATS[m]));
-    const rest = beasts.filter((b) => b !== open);
-    const two = [...(people ? [{ kind: people }] : []), ...(open ? [open] : []), ...rest].slice(0, 2);
-    return [...two, ...birds].flatMap(({ kind }, g) => {
-      const look = known.looks[kind]!;
-      const { high, wide } = known.nature.kinds[kind]!;
-      const [least, most] = look.together ?? [1, 2];
-      const n = clamp(Math.round(mix(least, Math.min(most, 6), chance(seed, g, 22))), 1, 6);
-      const large = high[1];
-      const way = (g > 1 ? 0 : g ? -0.6 : 0.28) + 0.4 * (chance(seed, g, 23) - 0.5);
-      const far = 7 + 3.2 * large + 6 * chance(seed, g, 24);
-      return Array.from({ length: n }, (_, j) => {
-        const i = seed + g * 100 + j;
-        const [a, r] = [chance(i, 1, 25) * 2 * Math.PI, (2 + 2.2 * large) * Math.sqrt(j)];
-        const x = sx + Math.sin(way) * far + Math.cos(a) * r;
-        const z = sz - Math.cos(way) * far + Math.sin(a) * r;
-        const on = this.#under(tiles, x, z) ?? here;
-        const u = chance(i, 2, 25);
-        const { at } = on.tile.ground;
-        return {
-          ...{ kind, key: `${kind} ${j}`, ...told(known, kind), seed: i },
-          ...{ look, at: [x, on.high - 0.03 + aloft(look, i), z] as Vec },
-          turn: [facing(look, i), gaitOf(look, kind, i, chance(i, 1, 5)), 0] as Vec,
-          ...{ tall: mix(high[0], high[1], u), wide: mix(wide[0], wide[1], u) },
-          lean: this.#slope(on.tile, at[on.k * 3]!, at[on.k * 3 + 1]!),
-        };
-      });
-    });
-  }
-
-  /** Those who stand on the tiles, within a few steps of the spot. */
-  #passing(known: Known, tiles: readonly Tile[], year: number): readonly Near[] {
-    const [sx, sz] = this.#spot;
-    const near: Near[] = [];
-    for (const tile of tiles) {
-      const { own, off } = this.#lay(tile);
-      if (Math.hypot(off[0] - sx, off[2] - sz) > tile.wide + REACH) continue;
-      const { things } = tile;
-      for (const { kind, first, count } of things.runs) {
-        const look = known.looks[kind];
-        if (!look?.pace || look.shape === 'house' || look.shape === 'flier') continue;
-        for (let i = first; i < first + count; i++) {
-          const [a, b, h] = [0, 1, 2].map((c) => things.at[i * 3 + c]!) as Three;
-          const at = [0, 1, 2].map(
-            (r) => own[r * 3]! * a + own[r * 3 + 1]! * (h - 0.03) - own[r * 3 + 2]! * b + off[r]!,
-          ) as unknown as Vec;
-          const part = grown(year, things.from[i]!, things.to[i]!, known.nature.kinds[kind]!.grows);
-          if (part < 0.5 || Math.hypot(at[0] - sx, at[2] - sz) > REACH) continue;
-          const seed = things.seed[i]!;
-          near.push({
-            ...{ kind, key: `${kind} ${seed}`, ...told(known, kind), seed, look, at, loose: true },
-            ...{ tall: things.high[i]! * part, wide: things.wide[i]! * part },
-            lean: this.#slope(tile, a, b),
-            turn: [facing(look, seed), gaitOf(look, kind, seed, chance(seed, 1, 7)), 0],
-          });
-        }
-      }
-    }
-    return near;
-  }
-
-  /** A tree to go up to: the one that the leaf hangs from, or else the nearest one with bark that stands before the eye. */
-  #tree(known: Known, s: Scene, tiles: readonly Tile[], year: number): readonly Near[] {
-    const [sx, sz] = this.#spot;
-    if (s.trees && s.tree && barked(known.kinds.get(s.tree))) {
-      const { tall, wide, at, turn } = SPOT_TREE;
-      const seed = Math.round(this.#at[0] * 1e3) * 3 + Math.round(this.#at[1] * 1e3) * 11;
-      return [
-        {
-          ...{
-            kind: s.tree,
-            key: `${s.tree} here`,
-            ...told(known, s.tree),
-            seed,
-            look: known.looks[s.tree]!,
-          },
-          ...{ at: [sx + at[0], (this.#base ?? 0) + at[1], sz + at[2]] as Vec, tall, wide, turn },
-          ...{ lean: [0, 0] as const, bole: models.broadleaf[0]!.bole! },
-        },
-      ];
-    }
-    let best: Near | undefined;
-    let least = REACH;
-    for (const tile of tiles) {
-      const { own, off } = this.#lay(tile);
-      if (Math.hypot(off[0] - sx, off[2] - sz) > tile.wide + REACH) continue;
-      const { things } = tile;
-      for (const { kind, first, count } of things.runs) {
-        const look = known.looks[kind];
-        if (look?.shape !== 'broadleaf' && look?.shape !== 'conifer') continue;
-        if (!barked(known.kinds.get(kind))) continue;
-        for (let i = first; i < first + count; i++) {
-          const [a, b] = [things.at[i * 3]!, things.at[i * 3 + 1]!];
-          const y = things.at[i * 3 + 2]! - (a * a + b * b) / 2 / EARTH - 0.03;
-          const at = [0, 1, 2].map(
-            (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
-          ) as unknown as Vec;
-          // it is looked for a little way before the eye, where it can be seen from above
-          const far = Math.hypot(at[0] - sx, at[2] - sz + 8);
-          if (far > least) continue;
-          const part = grown(year, things.from[i]!, things.to[i]!, known.nature.kinds[kind]!.grows);
-          const tall = things.high[i]! * part;
-          if (tall < 5) continue;
-          least = far;
-          const seed = things.seed[i]!;
-          const list = models[look.shape];
-          best = {
-            ...{ kind, key: `${kind} ${seed}`, ...told(known, kind), seed, look, at, tall },
-            wide: things.wide[i]! * part * (look.shape === 'broadleaf' ? 1.2 : 1),
-            ...{ lean: [0, 0], turn: [things.turn[i]!, chance(seed, 1, 7), 0] },
-            bole: list[Math.floor(chance(seed, 3, 7) * list.length)]!.bole!,
-          };
-        }
-      }
-    }
-    return best ? [best] : [];
   }
 
   /** For how long those have walked that are up by day, by night and always, in seconds. */
@@ -849,304 +481,151 @@ export class Ground {
     this.#walked.any += by;
   }
 
-  /** Everything that stands on the tiles, one crowd for each shape, and the tree over the spot with its leaf. */
-  #grow(
-    known: Known,
-    s: Scene,
-    tiles: readonly Tile[],
-    high: number,
-    year: number,
-    inks: Look['inks'],
-    eye: Vec,
-    focal: number,
-  ): void {
+  #met = '';
+  /** Finds out who is near the spot, whenever that can have changed. */
+  #meet(known: Known, s: Scene, tiles: readonly Laid[], high: number, year: number): void {
+    if (high >= HOLD || this.wet) {
+      this.#met = '';
+      this.#near = [];
+      return;
+    }
+    const [sx, sz] = this.#spot;
+    const level = this.#base ?? 0;
+    const close = tiles.filter(({ tile, off }) => Math.hypot(off[0] - sx, off[2] - sz) < tile.wide + REACH);
+    const key = `${s.id} ${sx} ${sz} ${year} ${this.#chosen?.key} ${close.map(({ tile }) => tile.id).join()}`;
+    const held = this.#chosen;
+    if (key === this.#met) {
+      // the tree over the spot stands on the ground, which is known better and better
+      const up = level - this.#stands;
+      if (!up) return;
+      this.#stands = level;
+      this.#near = this.#near.map((n) => {
+        if (!n.key.endsWith(' here') || (n.key === held?.key && high < 3)) return n;
+        const own = { ...n, at: [n.at[0], n.at[1] + up, n.at[2]] as Vec };
+        if (n.key === held?.key) {
+          this.#chosen = own;
+          this.#skin = [this.#skin[0], this.#skin[1] + up, this.#skin[2]];
+        }
+        return own;
+      });
+      return;
+    }
+    this.#met = key;
+    this.#stands = level;
+    const spot = { home: this.#at, at: this.#spot, high: level };
+    this.#near = [
+      ...company(known, close, spot),
+      ...passing(known, close, spot, year),
+      ...tree(known, s, close, spot, year),
+    ];
+    if (!held) return;
+    // from close by nothing may move any more, however much finer the ground gets
+    const again = this.#near.find((n) => n.key === held.key);
+    if (again && high > 3) [this.#chosen, this.#skin] = [again, skinOf(again)];
+    else this.#near = [...this.#near.filter((n) => n !== again), held];
+  }
+  /** How high the spot was when those who are near were put there. */
+  #stands = 0;
+
+  /** The numbers that the last crowds were put together from. */
+  #stood: readonly unknown[] = [];
+  /** Puts together what can be seen of all that stands about: on the tiles, near the spot, and the tree with its leaf. */
+  #gather(s: Scene, tiles: readonly Laid[], o: Look, eye: Eye): void {
+    const things = this.#things!;
+    const { high } = o;
     // the leaf, and the tree that it hangs from
     const near =
       !s.leaf || this.wet ? 0 : high < 90 && !this.below && !this.#chosen ? 2 : high < HOLD ? 1 : 0;
-    const [mx, mz] = near ? this.#spot : [0, 0];
-    const far = high > 1300 ? 2 : high > 420 ? 1 : 0;
-    // how fine each thing is drawn goes by how large it looks, which is worked out anew once the eye has moved by a part of its height
-    const step = Math.log(Math.max(high, 1)) / Math.log(1.2);
-    const pace = 1.2 ** Math.round(step) * 0.2;
-    const stood = [
-      Math.round(step),
-      Math.round(eye[0] / pace),
-      Math.round(eye[2] / pace),
-      Math.round(focal / 50),
-    ];
-    const key = `${s.id} ${near} ${mx} ${mz} ${far} ${this.#chosen?.key} ${stood.join()} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => this.#number(t)).join()}`;
-    if (key === this.#stood) return;
-    this.#stood = key;
-    this.#near =
-      high < HOLD && !this.wet
-        ? [
-            ...this.#company(known, tiles),
-            ...this.#passing(known, tiles, year),
-            ...this.#tree(known, s, tiles, year),
-          ]
-        : [];
-    // from close by nothing may move any more, however much finer the ground gets
     const held = this.#chosen;
-    if (held) {
-      const again = this.#near.find((n) => n.key === held.key);
-      if (again && high > 3) [this.#chosen, this.#skin] = [again, skinOf(again)];
-      else this.#near = [...this.#near.filter((n) => n !== again), held];
-    }
-    const crowds = new Map<string, Crowd>();
-    const put = (
-      shape: Shape,
-      kind: number,
-      reach: number,
-      n: readonly number[],
-      more: Partial<Crowd> = {},
-    ): void => {
-      const k = `${shape.key} ${kind}`;
-      let c = crowds.get(k);
-      if (!c) {
-        c = { shape, kind, reach, data: [], outline: 1, sway: 0, ...more };
-        crowds.set(k, c);
-      }
-      for (const v of n) c.data.push(v);
-      c.data.push(lean[0], lean[1]);
-    };
-    let lean: readonly [number, number] = [0, 0];
-    const { life, ochre, matter, warm, hot, paper, ink } = inks as Record<string, Vec>;
-    const bark = blend(matter!, ochre!, 0.4);
-    // what is alive keeps its own colour, only a little nearer to the page
-    const goer = (
-      look: Kin,
-      kind: string,
-      i: number,
-      at: Vec,
-      tall: number,
-      wide: number,
-      turn: Vec,
-      by: number,
-      held?: true,
-    ): void => {
-      const away = Math.hypot(at[0] - eye[0], at[1] - eye[1], at[2] - eye[2]);
-      const { fine, plain } = drawingOf(look, kind, i);
-      const m = (Math.max(tall, wide) * focal) / Math.max(away, 0.1) < 60 ? plain : fine;
-      const { colours } = look;
-      const colour = colours[Math.floor(chance(i, 9, 7) * colours.length)] ?? look.colour;
-      const { pace = 1, awake = 'any' } = look;
-      const steps = Math.max(1, Math.round(pace * 2));
-      put(
-        { ...m, key: `${m.key}/${awake}${steps}${held ? '/held' : ''}` },
-        look.shape === 'person' ? 6 : 5,
-        1e6,
-        [...at, wide, tall, wide, ...turn, ...blend(tint(colour), by < 0.3 ? warm! : paper!, 0.22)],
-        {
-          ...{ pace: steps / 2, awake, person: look.shape === 'person', ...(held && { held }) },
-          ...(look.shape === 'flier' && { beats: flierOf(kind, look.ratio).beats, span: wide }),
-        },
-      );
-    };
-    if (high < HOLD && !this.wet)
-      for (const one of this.#near) {
-        if (one.bole) {
-          const { at, wide, tall, turn } = one;
-          put(one.bole, 7, 1e6, [...at, wide, tall, wide, ...turn, ...blend(tint(BARK), paper!, 0.1)]);
-          continue;
-        }
-        const held = one.key === this.#chosen?.key || undefined;
-        if (one.loose && !held) continue;
-        lean = one.lean;
-        goer(
-          one.look,
-          one.kind,
-          one.seed,
-          one.at,
-          one.tall,
-          one.wide,
-          one.turn,
-          chance(one.seed, 4, 5),
-          held,
+    const { at, view, lens, shadow } = eye;
+    const now: readonly unknown[] = [
+      ...[near, this.#base, held, this.#near, s.id, o.inks.paper![0], eye.year, eye.far, eye.clear, eye.dpr],
+      ...[
+        ...at,
+        ...view,
+        ...lens,
+        eye.focal,
+        shadow && Math.round(shadow[0] * 20),
+        shadow && Math.round(shadow[1] * 20),
+      ],
+      ...tiles,
+    ];
+    if (now.length === this.#stood.length && now.every((v, i) => v === this.#stood[i])) return;
+    this.#stood = now;
+    things.dye(o.inks);
+    this.#crowds.whole = this.whole;
+    this.#crowds.clear();
+    // the nearest first, so that what they hide need not be coloured
+    const far = new Map(
+      tiles.map((l) => [l, Math.hypot(l.off[0] - at[0], l.off[1] - at[1], l.off[2] - at[2])]),
+    );
+    for (const l of [...tiles].sort((a, b) => far.get(a)! - far.get(b)!)) things.tile(l.tile, l, eye, held);
+    const [paper, ochre, life] = ['paper', 'ochre', 'life'].map((k) => o.inks[k]!) as [Vec, Vec, Vec];
+    for (const n of this.#near) {
+      const { bole, tall, wide, turn } = n;
+      if (bole) {
+        const colour = blend(tint(BARK), paper, 0.1);
+        things.one(
+          bole,
+          { kind: 7, outline: [1, 1, 1] },
+          { at: n.at, size: [wide, tall, wide], turn, colour },
+          eye,
         );
-      }
-    for (const tile of tiles) {
-      const { own, off } = this.#lay(tile);
-      const { things } = tile;
-      for (const { kind, first, count } of things.runs) {
-        const look = known.looks[kind];
-        if (!look) continue;
-        const { grows } = known.nature.kinds[kind]!;
-        const goes = GOES.has(look.shape);
-        const list = goes || look.shape === 'house' ? [] : models[look.shape as keyof typeof models];
-        for (let i = first; i < first + count; i++) {
-          const part = grown(year, things.from[i]!, things.to[i]!, grows);
-          if (part < 0.03) continue;
-          const [a, b] = [things.at[i * 3]!, things.at[i * 3 + 1]!];
-          const y = things.at[i * 3 + 2]! - (a * a + b * b) / 2 / EARTH - 0.03;
-          const at = [0, 1, 2].map(
-            (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
-          );
-          if (high < 1000) lean = this.#slope(tile, a, b);
-          const [tall, wide] = [things.high[i]! * part, things.wide[i]! * part];
-          const away = Math.hypot(at[0]! - eye[0], at[1]! - eye[1], at[2]! - eye[2]);
-          const large = (Math.max(tall, wide) * focal) / Math.max(away, 0.1);
-          const by = (k: number): number => chance(things.seed[i]!, k, 7);
-          // the last of the three says from how near it is there: 2 and its rank
-          const turn = [things.turn[i]!, by(1), 2 + things.rank[i]!];
-          if (look.shape === 'house') {
-            if (large < 1.2) continue;
-            const way = built[kind];
-            if (way) {
-              const f: Form = forms[way[0]];
-              const deep = Math.min(wide * f.deep, f.most ?? 1e6);
-              const age = by(2);
-              const n = (k: number): number[] => {
-                const c = tint(look.colours[k] ?? look.colour);
-                return [
-                  ...at,
-                  wide,
-                  tall,
-                  deep,
-                  ...turn,
-                  ...blend(c, age < 0.5 ? warm! : paper!, 0.08 + 0.16 * age),
-                ];
-              };
-              const more = { outline: far > 1 ? 0 : f.round ? 0.8 : 1 };
-              const kind_ = f.round ? 0 : 2;
-              if (f.walls) put(f.walls, kind_, 1e6, n(way[1]), more);
-              if (f.roof) put(f.roof, kind_, 1e6, n(way[2]), more);
-              if (f.holes && !far)
-                put(f.holes, 4, 1e6, [...n(0).slice(0, 9), ...blend(ink!, paper!, 0.2)], { outline: 0 });
-              continue;
-            }
-            const n = (tint: Vec): number[] => [...at, wide, tall / 1.62, 10, ...turn, ...tint];
-            const brick = blend(blend(hot!, matter!, 0.42), by(2) < 0.2 ? paper! : warm!, 0.3);
-            const outline = far > 1 ? 0 : 1;
-            put(house.walls, 2, 1e6, n(brick), { outline });
-            put(house.roof, 2, 1e6, n(blend(matter!, ink!, 0.12)), { outline });
-            if (!far) put(house.holes, 4, 1e6, n(blend(ink!, paper!, 0.25)), { outline: 0 });
-            continue;
-          }
-          if (goes) {
-            const who = things.seed[i]!;
-            const turn_: Vec = [turn[0]!, gaitOf(look, kind, who, turn[1]!), turn[2]!];
-            const over: Vec = [at[0]!, at[1]! + aloft(look, who), at[2]!];
-            if (this.#chosen?.key !== `${kind} ${who}`) goer(look, kind, who, over, tall, wide, turn_, by(4));
-            continue;
-          }
-          const m = list[Math.floor(by(3) * list.length)]!;
-          const cone = look.shape === 'conifer';
-          const leafy = cone || look.shape === 'broadleaf';
-          const green = blend(
-            blend(life!, ochre!, 0.06 + 0.22 * by(4)),
-            cone ? ink! : paper!,
-            cone ? 0.14 : 0.14 * by(5),
-          );
-          const across = wide * (look.shape === 'broadleaf' ? 1.2 : 1);
-          const row = [...at, across, tall, across, ...turn];
-          // those that are in leaf in the same months change together
-          const { months } = look;
-          const own_ = (x: Shape): Shape => (months ? { ...x, key: `${x.key}/${months.join()}` } : x);
-          const when = months && { months };
-          if (m.plain && large < FINE) {
-            const small = large < SMALL;
-            put(own_(small ? (m.tiny ?? m.plain) : m.plain), 1, 1e6, [...row, ...green], {
-              ...when,
-              outline: small ? 0 : far > 1 ? 0.35 : 0.7,
-            });
-            continue;
-          }
-          if (m.wood) put(m.wood, 0, 1e6, [...row, ...bark], { sway: 0.2 });
-          // what is low is a little darker than the ground that it stands on
-          put(own_(m.green), leafy ? 1 : 0, 1e6, [...row, ...(leafy ? green : blend(green, ink!, 0.24))], {
-            outline: leafy ? 1 : 0,
-            sway: leafy ? 0.35 : 9,
-            ...(!leafy && { two: true }),
-            ...when,
-          });
-        }
-      }
+      } else if (n.key === held?.key) things.goer(n, chance(n.seed, 4, 5), eye, true);
+      else if (!n.loose) things.goer(n, chance(n.seed, 4, 5), eye);
     }
+    const [mx, mz] = this.#spot;
     const level = this.#base ?? 0;
-    lean = [0, 0];
     // ---- the tree over the spot, which the twig belongs to
     if (near && s.trees) {
-      const m = models.broadleaf[0]!;
-      const { at, tall, wide, turn } = SPOT_TREE;
-      const row = [mx + at[0], level + at[1], mz + at[2], wide, tall, wide, ...turn];
-      put(m.wood!, 0, 1e6, [...row, ...bark], { sway: 0.2 });
-      put(m.green, 1, 1e6, [...row, ...blend(life!, ochre!, 0.1)], { sway: 0.35 });
+      const { at: p, tall, wide, turn } = SPOT_TREE;
+      const own = { at: [mx + p[0], level + p[1], mz + p[2]] as Vec, size: [wide, tall, wide] as Vec, turn };
+      const { wood, green } = models.broadleaf[0]!;
+      things.one(wood!, { kind: 0, outline: [1, 1, 1], sway: 0.2 }, { ...own, colour: things.bark }, eye);
+      things.one(
+        green,
+        { kind: 1, outline: [1, 1, 1], sway: 0.35 },
+        { ...own, colour: blend(life, ochre, 0.1) },
+        eye,
+      );
     }
     // ---- the twig over the spot
     if (near > 1 && s.leaf) {
       const y = level + upOf(s);
+      const { long } = s.leaf;
+      const green = blend(life, paper, 0.12);
+      const wood = { at: [mx, y, mz], size: [1, 1, 1], turn: [0, 0.3, 0], colour: things.bark } as const;
+      things.one(twig, { kind: 0, outline: [1, 1, 1] }, wood, eye);
       const { leaf } = s;
-      const green = blend(life!, paper!, 0.12);
-      put(twig, 0, 1e6, [mx, y, mz, 1, 1, 1, 0, 0.3, 0, ...bark], { outline: 1 });
-      const blade = this.#leaf(leaf);
-      for (const l of leaves)
-        put(
-          { ...blade, key: `${blade.key}/${leaves.indexOf(l)}` },
-          3,
-          1e6,
-          [
-            mx + l.at[0],
-            y + l.at[1],
-            mz + l.at[2],
-            ...Array(3).fill(leaf.long * l.size),
-            0,
-            chance(leaves.indexOf(l), 1, 2),
-            0,
-            ...blend(green, ochre!, 0.2 * chance(leaves.indexOf(l), 5, 2)),
-          ],
-          { own: l.turn, two: true, outline: 0 },
+      const blade = [`leaf${leaf.lobes}`, () => this.#leaf(leaf)] as const;
+      const hang = (name: string, own: Mat, p: Vec, size: number, by: number, colour: Vec): void =>
+        things.one(
+          blade,
+          { ...BLADE, own },
+          { at: [mx + p[0], y + p[1], mz + p[2]], size: [size, size, size], turn: [0, by, 0], colour },
+          ...([eye, `/${name}`] as const),
         );
+      leaves.forEach((l, i) => {
+        hang(
+          `${i}`,
+          l.turn,
+          l.at,
+          long * l.size,
+          chance(i, 1, 2),
+          blend(green, ochre, 0.2 * chance(i, 5, 2)),
+        );
+      });
       // the one in the middle lies square to the light and to the eye
       const [c, d] = [Math.cos(LEAN), Math.sin(LEAN)];
-      const turn: Mat = [1, 0, 0, 0, c, -d, 0, d, c];
-      put(
-        { ...blade, key: `${blade.key}/this` },
-        3,
-        1e6,
-        [mx, y, mz, ...Array(3).fill(leaf.long), 0, 0.5, 0, ...green],
-        { own: turn, two: true, outline: 0 },
-      );
+      hang('this', [1, 0, 0, 0, c, -d, 0, d, c], [0, 0, 0], long, 0.5, green);
     }
-    this.#crowds = [...crowds.values()];
-    for (const c of this.#crowds) this.#send(c);
+    this.#crowds.send();
+    if (this.#crowds.behind) this.#stood = [];
   }
   #blades = new Map<number, Shape>();
   #leaf({ lobes }: Leaf): Shape {
     if (!this.#blades.has(lobes)) this.#blades.set(lobes, leaf(lobes));
     return this.#blades.get(lobes)!;
-  }
-  #send(c: Crowd): void {
-    const { gl } = this.#chip;
-    let h = this.#shapes.get(c.shape.key);
-    if (!h) {
-      const [vao, buffer, each] = [gl.createVertexArray()!, gl.createBuffer()!, gl.createBuffer()!];
-      gl.bindVertexArray(vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, c.shape.corners, gl.STATIC_DRAW);
-      const order = orderOf(c.shape);
-      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
-      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, order, gl.STATIC_DRAW);
-      let from = 0;
-      [3, 3, 3, 2, 3].forEach((n, i) => {
-        gl.enableVertexAttribArray(i);
-        gl.vertexAttribPointer(i, n, gl.FLOAT, false, 56, from);
-        from += n * 4;
-      });
-      gl.bindBuffer(gl.ARRAY_BUFFER, each);
-      for (let i = 0; i < 4; i++) {
-        gl.enableVertexAttribArray(5 + i);
-        gl.vertexAttribPointer(5 + i, 3, gl.FLOAT, false, EACH * 4, i * 12);
-        gl.vertexAttribDivisor(5 + i, 1);
-      }
-      gl.enableVertexAttribArray(9);
-      gl.vertexAttribPointer(9, 2, gl.FLOAT, false, EACH * 4, 48);
-      gl.vertexAttribDivisor(9, 1);
-      gl.bindVertexArray(null);
-      h = { buffer, count: order.length, vao, each };
-      this.#shapes.set(c.shape.key, h);
-    }
-    gl.bindBuffer(gl.ARRAY_BUFFER, h.each);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(c.data), gl.DYNAMIC_DRAW);
   }
 
   /** The rivers that were written down for this part of the Earth. The widest setting knows the whole of them. */
@@ -1222,9 +701,10 @@ export class Ground {
       tiles = look();
       this.#level(tiles, o.at, high);
     }
-    const here = high < HOLD ? this.#under(tiles, ...this.#spot) : undefined;
+    const laid = tiles.map((t) => this.#lay(t));
+    const here = high < HOLD ? under(laid, ...this.#spot) : undefined;
     if (here) this.under = this.#madeOf(here);
-    this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
+    this.#meet(known, s, laid, high, year);
     eye = eyeAt();
     this.#eye = eye;
     const { gl } = this.#chip;
@@ -1271,57 +751,64 @@ export class Ground {
         warmth: s.worked ? 0.3 : 0.9,
         autumn: s.snow > 0 && s.leaf ? leafed([4, 5, 6, 7, 8, 9, 10], light.season, o.south)[1] : 0,
       });
-      const where = (name: string) => gl.getUniformLocation(this.#land.p, name);
-      const [own, off, moved, streets, along] = ['own', 'off', 'moved', 'streets', 'along'].map(where) as [
-        WebGLUniformLocation | null,
-        WebGLUniformLocation | null,
-        WebGLUniformLocation | null,
-        WebGLUniformLocation | null,
-        WebGLUniformLocation | null,
-      ];
+      const where = (name: string) => this.#land.at.get(name)?.u ?? null;
+      const [own, off, moved, streets, along, cell] = [
+        ...[where('own'), where('off'), where('moved')],
+        ...[where('streets'), where('along'), where('cell')],
+      ] as const;
       const water = this.#river(known, year);
       gl.uniform1i(where('many'), water?.many ?? 0);
       if (water?.many) {
-        gl.uniform4fv(where('banks'), water.at);
-        gl.uniform4fv(where('wides'), water.wides);
+        gl.uniform4fv(where('banks[0]'), water.at);
+        gl.uniform4fv(where('wides[0]'), water.wides);
       }
-      const cell = where('cell');
-      for (const tile of tiles) {
-        const l = this.#lay(tile);
+      for (const l of laid) {
+        const { tile, own: M, off: P } = l;
+        const p = from(P);
+        const [dx, dy, dz] = [-p[0], -p[1], -p[2]];
+        const at: Vec = [
+          M[0] * dx + M[3] * dy + M[6] * dz,
+          M[1] * dx + M[4] * dy + M[7] * dz,
+          M[2] * dx + M[5] * dy + M[8] * dz,
+        ];
+        if (!boxed(after(V, M), at, l, o.lens)) continue;
+        l.net ??= this.#nets.lay(tile);
         gl.uniform1f(cell, tile.wide / (tile.ground.n - 1));
-        gl.uniformMatrix3fv(own, true, new Float32Array(l.own));
-        gl.uniform3fv(off, new Float32Array(from(l.off)));
-        gl.uniform3fv(moved, new Float32Array(l.off));
+        gl.uniformMatrix3fv(own, true, M);
+        gl.uniform3f(off, ...p);
+        gl.uniform3f(moved, ...P);
         const t = tile.streets;
         gl.uniform4f(streets, t?.over ?? 1e6, t?.up ?? 1e6, t?.x ?? 5e5, t?.y ?? 5e5);
         gl.uniform2f(along, t?.turn ?? 0, t?.wide ?? 0);
-        gl.bindVertexArray(l.vao);
-        gl.drawElements(gl.TRIANGLES, this.#order.count, gl.UNSIGNED_SHORT, 0);
+        this.#nets.draw(l.net);
       }
       if (o.fade < 0.99) return;
-      const height = light.sun[1];
-      const falls = high < 700 ? light.hours * smooth(0.02, 0.16, height) * 0.9 : 0;
-      const told = (c: Crowd) => {
+      const [sx, sy, sz] = light.sun;
+      const falls = high < 700 ? light.hours * smooth(0.02, 0.16, sy) * 0.9 : 0;
+      const clear = 17 * smooth(9, 26, high);
+      const far = high > 1300 ? 2 : high > 420 ? 1 : 0;
+      this.#gather(s, laid, o, {
+        ...{ at: eye, view: V, lens: o.lens, focal: o.focal, dpr: gl.drawingBufferWidth / o.page[0], year },
+        ...{ far, clear: clear * 0.6 },
+        // as in the shader
+        shadow: falls > 0.01 ? [-sx / Math.max(sy, 0.1), -sz / Math.max(sy, 0.1)] : undefined,
+      });
+      const chip = this.#chip;
+      chip.use(this.#stand, { ...same, off: from([0, 0, 0]), clear, lobes: s.leaf?.lobes ?? 0, reach: 1e6 });
+      const turned_ = smooth(0, 1, this.#turned);
+      const tell = ({ manner: c }: Crowd): void => {
         const roam = c.pace ? 3 + c.pace * 2 : 0;
         const [leaves, turned] = c.months ? leafed(c.months, light.season, o.south) : [1, 0];
         const at = c.awake === 'day' ? 'day' : c.awake === 'any' || !c.awake ? 'any' : 'night';
         const gone = roam ? (this.#walked[at] * c.pace!) / (roam * 2.2) : 0;
-        return {
-          ...same,
-          off: from([0, 0, 0]),
-          own: c.own ?? STILL,
-          reach: c.reach,
-          sway: c.sway,
-          kind: c.kind,
-          lobes: s.leaf?.lobes ?? 0,
-          clear: 17 * smooth(9, 26, high),
+        chip.tell(this.#stand, {
+          ...{ own: c.own ?? STILL, sway: c.sway ?? 0, kind: c.kind, roam, leaves, turned, gone },
           // the others who stand about only make room for the eye itself
           bush:
             this.#chosen && !c.held && c.kind !== 7
               ? (c.kind > 4 ? 0.7 : 1.6) * clamp(high, 1.2, 6) * smooth(0, 0.3, this.#turned)
               : 0,
-          stay: c.held ? smooth(0, 1, this.#turned) : 0,
-          ...{ roam, leaves, turned, gone },
+          stay: c.held ? turned_ : 0,
           // what is small beats its wings faster
           beats: c.beats ?? 0,
           beat: c.beats ? (gone * roam * 1.1) / Math.sqrt(c.span ?? 1) : 0,
@@ -1333,38 +820,40 @@ export class Ground {
               : c.awake === 'night'
                 ? smooth(0.7, 0.3, light.day)
                 : 1,
-        };
+        });
       };
+      const all = this.#crowds;
       if (falls > 0.01) {
+        chip.tell(this.#stand, { hull: 0, shade: falls });
         gl.enable(gl.BLEND);
         gl.blendEquation(gl.MIN);
-        for (const c of this.#crowds) {
-          if (c.kind === 3 || c.kind === 4) continue;
-          const h = this.#shapes.get(c.shape.key)!;
-          gl.bindVertexArray(h.vao);
-          this.#chip.use(this.#stand, { ...told(c), hull: 0, shade: falls });
-          gl.drawElementsInstanced(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0, c.data.length / EACH);
+        for (const c of all.now) {
+          if (c.manner.kind === 3 || c.manner.kind === 4) continue;
+          tell(c);
+          // a shadow is flat, so what is small can throw one that is a little plainer
+          for (const p of c.parts) all.draw(c, p, p.grade ? 1 : 0);
+          if (c.shade) all.draw(c, c.shade);
         }
         gl.blendEquation(gl.FUNC_ADD);
       }
-      for (const c of this.#crowds) {
-        const h = this.#shapes.get(c.shape.key)!;
-        const n = c.data.length / EACH;
-        gl.bindVertexArray(h.vao);
-        const values = { ...told(c), shade: 0 };
-        if (c.outline) {
+      chip.tell(this.#stand, { shade: 0 });
+      for (const c of all.now) {
+        if (!c.parts.length) continue;
+        tell(c);
+        const outline = c.manner.outline[far];
+        if (outline) {
           gl.enable(gl.CULL_FACE);
           gl.cullFace(gl.FRONT);
-          this.#chip.use(this.#stand, { ...values, hull: c.outline });
-          gl.drawElementsInstanced(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0, n);
+          chip.tell(this.#stand, { hull: outline });
+          for (const p of c.parts) all.draw(c, p);
           gl.disable(gl.CULL_FACE);
         }
-        if (!c.two) {
+        if (!c.manner.two) {
           gl.enable(gl.CULL_FACE);
           gl.cullFace(gl.BACK);
         }
-        this.#chip.use(this.#stand, { ...values, hull: 0 });
-        gl.drawElementsInstanced(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0, n);
+        chip.tell(this.#stand, { hull: 0 });
+        for (const p of c.parts) all.draw(c, p);
         gl.disable(gl.CULL_FACE);
       }
     });

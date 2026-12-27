@@ -4,7 +4,7 @@ import type { Above, Setting } from './rules.ts';
 /** Everything that stands on a tile, as columns, so that many copies of one thing can be drawn at once. */
 export interface Things {
   readonly count: number;
-  /** Those of one kind lie next to each other. */
+  /** Those of one kind lie next to each other, and of those the ones that can be seen from furthest off come first. */
   readonly runs: readonly { readonly kind: string; readonly first: number; readonly count: number }[];
   /** Three to a thing: metres east and north of the middle of the tile, in its flat plane, and how high the ground is there. */
   readonly at: Float32Array;

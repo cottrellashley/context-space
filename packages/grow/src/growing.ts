@@ -479,7 +479,8 @@ export class Growing {
   things(names: readonly string[]): Things {
     const of = (c: (typeof COLUMNS)[number]): number[] => this.#rows[COLUMNS.indexOf(c)]!;
     const [kind, x, y, z] = [of('kind'), of('x'), of('y'), of('z')];
-    const order = kind.map((_, i) => i).sort((a, b) => kind[a]! - kind[b]!);
+    const rank = of('rank');
+    const order = kind.map((_, i) => i).sort((a, b) => kind[a]! - kind[b]! || rank[a]! - rank[b]!);
     const runs: { kind: string; first: number; count: number }[] = [];
     const at = new Float32Array(kind.length * 3);
     order.forEach((i, n) => {

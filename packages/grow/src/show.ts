@@ -12,6 +12,12 @@ const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * 
 /** How strongly something is there, from 0 to 1, by its rank, how far off it is in metres, and how large a pixel looks. */
 export const shown = (rank: number, far: number, fine: number, radius = 6.371e6): number =>
   ease(Math.log2((SIDE * radius) / (TILE * far * fine)) - rank + 1);
+/**
+ * From how far off something of rank 0 begins to be seen, in metres. Of the next rank it is half as far, and so on. What is
+ * further off need not be sent to be drawn.
+ */
+export const seenFrom = (fine: number, radius = 6.371e6): number =>
+  ((SIDE * radius) / (TILE * fine)) * 2 ** 0.917;
 /** How large it is drawn, in metres: as large as it is, and no smaller than so many pixels. */
 export const drawn = (high: number, far: number, fine: number, least = 13): number =>
   Math.hypot(high, least * far * fine);

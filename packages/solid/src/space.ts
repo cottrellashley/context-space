@@ -13,7 +13,7 @@ export const cross = (a: Vec, b: Vec): Vec => [
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
-export const long = (a: Vec): number => Math.hypot(a[0], a[1], a[2]);
+export const long = (a: Vec): number => Math.sqrt(a[0] * a[0] + a[1] * a[1] + a[2] * a[2]);
 export const unit = (a: Vec): Vec => times(a, 1 / (long(a) || 1));
 export const lerp = (a: Vec, b: Vec, u: number): Vec => add(times(a, 1 - u), b, u);
 

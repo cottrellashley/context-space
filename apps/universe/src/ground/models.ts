@@ -38,7 +38,8 @@ export interface Model {
   readonly bole?: Shape;
   readonly green: Shape;
   readonly plain?: Shape;
-  /** One with next to no corners, for what is only a few pixels high. There are thousands of those on a page. */
+  /** Fewer still, for what is no larger than a letter on the page, and next to none for what is only a few pixels high. */
+  readonly small?: Shape;
   readonly tiny?: Shape;
 }
 /**
@@ -97,6 +98,16 @@ function broadleaf(k: number): Model {
   }
   trunk(plain, 0.5, 0.022, 0, 3);
   lump(plain, [0, 0.68, 0], [0.42, 0.33, 0.42], k * 7 + 1, 6, 9);
+  const small = new Maker();
+  small.tube(
+    [
+      { at: [0, 0, 0], tall: 0.028, wide: 0.028 },
+      { at: [0, 0.5, 0], tall: 0.013, wide: 0.013 },
+    ],
+    [0, 0, 1],
+    3,
+  );
+  lump(small, [0, 0.68, 0], [0.42, 0.33, 0.42], k * 7 + 1, 4, 7);
   const tiny = new Maker();
   lump(tiny, [0, 0.62, 0], [0.42, 0.38, 0.42], k * 7 + 1, 3, 5);
   return {
@@ -104,6 +115,7 @@ function broadleaf(k: number): Model {
     bole: bole(0.62, 0.021, 0.03 * (chance(k, 1, 3) - 0.5), k),
     green: green.shape(`green${k}`),
     plain: plain.shape(`plain${k}`),
+    small: small.shape(`small${k}`),
     tiny: tiny.shape(`tiny${k}`),
   };
 }

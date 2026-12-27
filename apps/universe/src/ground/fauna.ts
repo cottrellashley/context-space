@@ -225,7 +225,8 @@ function rounds(
   const at_ = (i: number, j: number): Vec => {
     const { at, tall, wide, s, u } = frame[i]!;
     const a = (j / cols) * Math.PI * 2;
-    return add(add(at, u, Math.cos(a) * tall), s, Math.sin(a) * wide);
+    const [c, d] = [Math.cos(a) * tall, Math.sin(a) * wide];
+    return [at[0] + u[0] * c + s[0] * d, at[1] + u[1] * c + s[1] * d, at[2] + u[2] * c + s[2] * d];
   };
   m.skin(at_, frame.length - 1, cols, (i, j) => [
     mark === MARK.stripes ? mark + frame[i]!.at[0] : mark,
@@ -569,10 +570,30 @@ function drawn(name: string, b: Beast, fine: boolean): Shape {
 
 /** An animal from close by, and the same one with fewer corners for further off. */
 export interface Drawing {
+  /** Kinds that look the same share one. */
+  readonly name: string;
   readonly fine: Shape;
   readonly plain: Shape;
   /** How high the middle of the body is, as a part of the whole. */
   readonly core: number;
+}
+/** A drawing of which each of the two is made when somebody first asks for it, since that takes a while. */
+export function drawing(name: string, make: (fine: boolean) => Shape, core: () => number): Drawing {
+  let [fine, plain] = [undefined as Shape | undefined, undefined as Shape | undefined];
+  return {
+    name,
+    get fine() {
+      fine ??= make(true);
+      return fine;
+    },
+    get plain() {
+      plain ??= make(false);
+      return plain;
+    },
+    get core() {
+      return core();
+    },
+  };
 }
 const made = new Map<string, Drawing>();
 /** What an animal on four legs looks like. */
@@ -580,11 +601,11 @@ export function beastOf(kind: string): Drawing {
   const [name, b] = LIKE.find(([like]) => like.test(kind))?.slice(1) ?? OTHERWISE;
   let own = made.get(name as string);
   if (!own) {
-    own = {
-      fine: drawn(name as string, b as Beast, true),
-      plain: drawn(name as string, b as Beast, false),
-      core: 0.78,
-    };
+    own = drawing(
+      `beast-${name}`,
+      (fine) => drawn(name as string, b as Beast, fine),
+      () => 0.78,
+    );
     made.set(name as string, own);
   }
   return own;

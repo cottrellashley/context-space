@@ -1,5 +1,5 @@
 import { Maker, type Shape, type Vec } from '@hkp/solid';
-import { type Drawing, fitted, limb, MARK, smoothed, taper } from './fauna.ts';
+import { type Drawing, drawing, fitted, limb, MARK, smoothed, taper } from './fauna.ts';
 
 /**
  * Dinosaurs, other reptiles, birds and whatever else goes on two legs. One body is drawn for all of them, along one line from
@@ -740,8 +740,13 @@ export function creatureOf(id: string, ratio: number): Drawing {
     const c =
       LIKE.find(([like]) => like.test(id))?.[1] ??
       (/crocodile|caiman|alligator|suchus/.test(id) ? CROCODILE : RUNNER);
-    const { shape: fine, core } = drawn(id, c, true, ratio);
-    own = { fine, plain: drawn(id, c, false, ratio).shape, core };
+    let core: number | undefined;
+    const make = (fine: boolean): Shape => {
+      const { shape, core: high } = drawn(id, c, fine, ratio);
+      if (fine) core = high;
+      return shape;
+    };
+    own = drawing(`creature-${id}`, make, () => core ?? drawn(id, c, true, ratio).core);
     made.set(id, own);
   }
   return own;
@@ -937,13 +942,21 @@ function winged(id: string, b: Flier, fine: boolean, ratio: number): Shape {
   fitted(m.corners, 1, 1 / ratio, 0, 1 / ratio);
   return m.shape(`flier-${id}${fine ? '' : '-far'}`);
 }
+const flying = new Map<string, Drawing & { readonly beats: number }>();
 /** What a bird looks like in the air, and how much of the time it beats its wings. */
 export function flierOf(id: string, ratio: number): Drawing & { readonly beats: number } {
   const b = FLIERS.find(([like]) => like.test(id))?.[1] ?? SONG;
-  let own = made.get(`flier ${id}`);
+  let own = flying.get(id);
   if (!own) {
-    own = { fine: winged(id, b, true, ratio), plain: winged(id, b, false, ratio), core: 0 };
-    made.set(`flier ${id}`, own);
+    own = Object.assign(
+      drawing(
+        `flier-${id}`,
+        (fine) => winged(id, b, fine, ratio),
+        () => 0,
+      ),
+      { beats: b.beats },
+    );
+    flying.set(id, own);
   }
-  return { ...own, beats: b.beats };
+  return own;
 }

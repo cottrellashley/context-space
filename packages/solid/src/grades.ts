@@ -28,19 +28,22 @@ export function roomOf(shape: Shape): Room {
   if (!room) {
     const c = shape.corners;
     let far = 0;
-    const low = [c[0] ?? 0, c[1] ?? 0, c[2] ?? 0];
-    const top = [...low];
+    let [ax, ay, az] = [c[0] ?? 0, c[1] ?? 0, c[2] ?? 0];
+    let [bx, by, bz] = [ax, ay, az];
     for (let i = 0; i < c.length; i += STRIDE) {
-      far = Math.max(far, c[i]! * c[i]! + c[i + 1]! * c[i + 1]! + c[i + 2]! * c[i + 2]!);
-      for (let k = 0; k < 3; k++) {
-        if (c[i + k]! < low[k]!) low[k] = c[i + k]!;
-        if (c[i + k]! > top[k]!) top[k] = c[i + k]!;
-      }
+      const [x, y, z] = [c[i]!, c[i + 1]!, c[i + 2]!];
+      far = Math.max(far, x * x + y * y + z * z);
+      if (x < ax) ax = x;
+      if (x > bx) bx = x;
+      if (y < ay) ay = y;
+      if (y > by) by = y;
+      if (z < az) az = z;
+      if (z > bz) bz = z;
     }
     room = {
       reach: Math.sqrt(far),
-      middle: low.map((v, k) => (v + top[k]!) / 2) as unknown as Vec,
-      half: low.map((v, k) => (top[k]! - v) / 2) as unknown as Vec,
+      middle: [(ax + bx) / 2, (ay + by) / 2, (az + bz) / 2],
+      half: [(bx - ax) / 2, (by - ay) / 2, (bz - az) / 2],
     };
     ROOM.set(shape.corners, room);
   }
