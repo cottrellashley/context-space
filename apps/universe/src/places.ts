@@ -31,6 +31,11 @@ export type PlaceId =
   | 'earth'
   | 'venus'
   | 'mars'
+  | 'mercury'
+  | 'jupiter'
+  | 'saturn'
+  | 'uranus'
+  | 'neptune'
   | 'exoplanet'
   | 'moon';
 /** Somewhere to be. Everything that can be gone to is one of these, and nothing else is known about it by the eye. */
@@ -95,6 +100,24 @@ export function neighbours(sun: Vec): Record<Neighbour, Vec> {
   ) as Record<Neighbour, Vec>;
 }
 
+/** A planet that is seen from as far off as shows it whole, with its axis leaning as it does. `room` is for its rings. */
+const world = (
+  id: PlaceId,
+  name: string,
+  radius: number,
+  lean: number,
+  above: number,
+  room = 2.15,
+): Place => ({
+  id,
+  name,
+  within: 'sun',
+  radius,
+  near: radius * 0.1,
+  arrive: radius * room,
+  from: [0.35, above],
+  frame: after(ecliptic, aboutZ(lean * D)),
+});
 export const places: Readonly<Record<PlaceId, Place>> = {
   universe: {
     id: 'universe',
@@ -178,6 +201,11 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     from: [-1.75, 0.12],
     frame: after(ecliptic, after(aboutY(-97.1 * D), aboutZ(25.19 * D))),
   },
+  mercury: world('mercury', 'Mercury', 2.4397e6, 0.03, 0.2),
+  jupiter: world('jupiter', 'Jupiter', 6.9911e7, 3.13, 0.12),
+  saturn: world('saturn', 'Saturn', 5.8232e7, 26.73, 0.32, 4.3),
+  uranus: world('uranus', 'Uranus', 2.5362e7, 97.77, 0.3, 3.4),
+  neptune: world('neptune', 'Neptune', 2.4622e7, 28.32, 0.16),
   exoplanet: {
     ...star('exoplanet', 'TRAPPIST-1 e', 6e5),
     radius: 0.92 * EARTH,
@@ -209,6 +237,17 @@ export const PLANETS = [
   ['Neptune', 30.069, 0.0086, 44.97, 304.88, 164.79, 2.462e7, 'sea', 4.562e9],
 ] as const;
 
+/** The planets by the names that the rest of the universe knows them by, from the Sun outwards. */
+export const PLANET_IDS = [
+  'mercury',
+  'venus',
+  'earth',
+  'mars',
+  'jupiter',
+  'saturn',
+  'uranus',
+  'neptune',
+] as const satisfies readonly PlaceId[];
 /** Kepler's equation: how far round something is, seen from the middle of its path. */
 export function anomaly(mean: number, e: number): number {
   const m = Math.atan2(Math.sin(mean), Math.cos(mean));

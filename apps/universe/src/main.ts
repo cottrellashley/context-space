@@ -31,6 +31,7 @@ import {
   neighbours,
   ofSun,
   PAIR,
+  PLANET_IDS,
   PLANETS,
   type PlaceId,
   places,
@@ -65,7 +66,7 @@ import {
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 import { telling } from './tellings.ts';
 import { NOW, records, START, universe } from './universe.ts';
-import { storySpans } from './worlds.ts';
+import { isWorld, rings, storySpans, WORLDS, type WorldId } from './worlds.ts';
 
 const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
 const root = document.documentElement;
@@ -241,9 +242,9 @@ function place(): void {
     'solar-system': [0, 0, 0],
     ...neighbours(sun),
     sun,
-    venus: turned(E, planetAt(1, planetTurn[1]!.shown, 1 / weight(is.ago))),
-    mars: turned(E, planetAt(3, planetTurn[3]!.shown, 1 / weight(is.ago))),
-    earth: turned(E, planetAt(2, planetTurn[2]!.shown, 1 / weight(is.ago))),
+    ...(Object.fromEntries(
+      PLANET_IDS.map((id, i) => [id, turned(E, planetAt(i, planetTurn[i]!.shown, 1 / weight(is.ago)))]),
+    ) as Record<(typeof PLANET_IDS)[number], Vec>),
     moon: turned(E, [Math.cos(m) * moonAway(), 0.09 * Math.sin(m) * moonAway(), -Math.sin(m) * moonAway()]),
   };
 }
@@ -284,6 +285,8 @@ function standing(id: PlaceId, t: number): number {
   for (const [to, a, b] of steps) far = mix(far, Math.log(to), smooth(a, b, t));
   return Math.exp(far);
 }
+const isPlanet = (id: PlaceId): id is (typeof PLANET_IDS)[number] =>
+  (PLANET_IDS as readonly PlaceId[]).includes(id);
 const thereIs = (id: PlaceId, t: number): boolean =>
   id === 'earth'
     ? t < 4.5e9
@@ -291,8 +294,8 @@ const thereIs = (id: PlaceId, t: number): boolean =>
       ? t < 4.49e9
       : id === 'sun'
         ? t < 4.5655e9
-        : id === 'venus' || id === 'mars'
-          ? t < 4.55e9
+        : isPlanet(id)
+          ? t < PLANETS[PLANET_IDS.indexOf(id)]![8]
           : id === 'exoplanet'
             ? t < 7.6e9
             : !isStar(id) || t < lives[id].born;
@@ -343,12 +346,10 @@ const goingRound = (suns: number, high: number): Span => {
   const speed = round(suns, high);
   return { from: speed * 15, to: -speed * 15, speed };
 };
-const worldSpans = {
-  moon: storySpans('moon'),
-  mars: storySpans('mars'),
-  venus: storySpans('venus'),
-  exoplanet: storySpans('exoplanet'),
-};
+const worldSpans = Object.fromEntries(WORLDS.map((id) => [id, storySpans(id)])) as Record<
+  WorldId,
+  readonly Span[]
+>;
 /** From as far as the whole galaxy one star is nothing, so its beginning has to be waited for by name. */
 const birth = (id: StarId): Span => {
   const { born } = lives[id];
@@ -429,7 +430,7 @@ function pace(): Pace {
       spans: [...earthSpans, ...states, ...own],
     });
   }
-  if (at === 'mars' || at === 'venus' || at === 'exoplanet' || at === 'moon')
+  if (isWorld(at))
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
       idle: till(() => 2.4e8),
@@ -773,6 +774,16 @@ function far_(off: Vec): void {
 }
 
 /** The universe where it stands in the whole shape. In the mind, only what is there is drawn. */
+/** What each planet is drawn as, from the Sun outwards. */
+const GLOBE = [8, 6, 4, 5, 9, 10, 11, 12] as const;
+/** The rings of a planet, seen from here and in the light that the planet stands in. Those of Saturn may be only a hundred million years old. */
+function ringsOf(id: WorldId, at: Vec, lit: Vec) {
+  const view = after(eye.view, places[id].frame);
+  const eye_ = turned(back(view), times(at, -1));
+  const lines = rings(id, eye_, turned(back(view), lit));
+  if (!lines) return undefined;
+  return { lines, view, eye: eye_, fade: id === 'saturn' ? smooth(1.1e8, 9e7, is.ago) : 1 };
+}
 function draw(dt: number): void {
   const high = eye.high;
   mid = high < 7e22 ? middle : border.mid;
@@ -858,11 +869,11 @@ function scene(dt: number): void {
       const there = smooth(born + 3e6, born, is.ago) * swallowed(i);
       if (i !== 2)
         bodies.push({
-          id: i === 1 ? 'venus' : i === 3 ? 'mars' : n,
+          id: PLANET_IDS[i]!,
           name: n,
           at: turned(V, add(turned(E, planetAt(i, planetTurn[i]!.shown, loose)), fromSun, -1)),
           r: r * Math.cbrt(there),
-          kind: i === 1 ? 6 : i === 3 ? 5 : i > 3 && i < 6 ? 3 : 0,
+          kind: GLOBE[i]!,
           wash: inks[wash]!,
           there,
         });
@@ -891,7 +902,7 @@ function scene(dt: number): void {
       if (b.there < 0.02) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
-      const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 3 ? 2.3 : 1.7;
+      const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
       const close = far < b.r * 60;
       if (!close && b.at[2] >= 0) continue;
       if (b.id === 'moon' && h > 6e10) continue;
@@ -906,12 +917,11 @@ function scene(dt: number): void {
       if (x < -r * 1.3 - 20 || x > W + r * 1.3 + 20 || y < -r * 1.3 - 20 || y > H + r * 1.3 + 20) {
         if (!close) continue;
       }
-      const bodyFrame =
-        b.id === 'earth' || b.id === 'mars' || b.id === 'venus' || b.id === 'moon'
-          ? places[b.id].frame
-          : after(E, aboutY(sec * 0.05));
+      const bodyFrame = b.id === 'sun' ? after(E, aboutY(sec * 0.05)) : places[b.id as PlaceId].frame;
       chip.same = { ...chip.same, lamp: light };
       const angular = close ? (focal * b.r) / Math.sqrt(Math.max(1, far * far - b.r * b.r)) : r;
+      const round = isWorld(b.id) && size > 5 && inFront ? ringsOf(b.id, b.at, light) : undefined;
+      if (round) sky.strokes(round.lines[0], round.view, round.eye, b.r, round.fade * b.there, { most: 60 });
       chip.square(ball, {
         kind: b.kind,
         near: close && b.kind !== 1 ? 1 : 0,
@@ -923,6 +933,7 @@ function scene(dt: number): void {
         ...(b.id === 'sun' ? face('sun') : PLAIN),
         ...(b.kind === 4 ? Earth.ground(is.ago) : { heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 }),
       });
+      if (round) sky.strokes(round.lines[1], round.view, round.eye, b.r, round.fade * b.there, { most: 60 });
       if (b.id === 'earth' && size > 26 && inFront) {
         const v = now.speed(Math.max(is.ago, 0));
         earth.draw({
@@ -1176,7 +1187,10 @@ function toMind(id = '', back = false): void {
 }
 $('#out').addEventListener('click', () => border.leave());
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
-const map = new MiniMap($('#mini'), { pick: (id) => universe.visit(id), has: (id) => id in places });
+const map = new MiniMap($('#mini'), {
+  pick: (id: string, ago?: number) => universe.visit(id, ago === undefined ? {} : { year: NOW - ago }),
+  has: (id) => id in places,
+});
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
 
 /** This view has an address, and the browser keeps those of the ones before it. So its Back is the only one there is. */
@@ -1306,6 +1320,10 @@ function fitting(id: PlaceId, t: number): number {
   if (id === 'moon') return t > 4.49e9 ? 4e9 : t;
   if (id === 'mars') return t > 4.5e9 || t < 3e9 ? 4.2e9 : t;
   if (id === 'venus') return t > 4.4e9 || t < 1 ? START : t;
+  if (id === 'jupiter') return t > 4.5e9 || t < 1 ? 260 : t;
+  if (id === 'saturn') return t > 4.5e9 || t < 1 ? 1.4e8 : t;
+  if (id === 'uranus' || id === 'neptune') return t > 4.5e9 || t < 1 ? START : t;
+  if (id === 'mercury') return t > 4.5e9 || t < 1 ? 4.1e9 : t;
   if (id === 'exoplanet') return t > 7.5e9 || t < 1 ? 2e9 : t;
   return t < 1e8 ? (id === 'universe' ? 1.36e10 : 1.3e10) : t;
 }
