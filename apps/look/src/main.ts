@@ -6,6 +6,7 @@ import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
 import grassCode from '../../../content/forms/grass/grass.wgsl?raw';
 import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
 import shrubCode from '../../../content/forms/shrub/shrub.wgsl?raw';
+import starCode from '../../../content/forms/stars/stars.wgsl?raw';
 import { STANDS, temple } from '../../../content/forms/temple/sounion.ts';
 import stoneCode from '../../../content/forms/temple/stone.wgsl?raw';
 import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
@@ -26,6 +27,7 @@ import screenCode from '../wgsl/screen.wgsl?raw';
 import settleCode from '../wgsl/settle.wgsl?raw';
 import shadowCode from '../wgsl/shadow.wgsl?raw';
 import shrubPass from '../wgsl/shrub.wgsl?raw';
+import starPass from '../wgsl/stars.wgsl?raw';
 import stonePass from '../wgsl/stone.wgsl?raw';
 import toneCode from '../wgsl/tone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
@@ -37,6 +39,7 @@ import { load } from './land.ts';
 import { CELLS, piece, pieces } from './net.ts';
 import { panel } from './panel.ts';
 import { plants } from './plants.ts';
+import { heavens, stars } from './stars.ts';
 import { steer } from './steer.ts';
 import {
   add,
@@ -163,6 +166,7 @@ async function main() {
     shrubM,
     grassM,
     cloudM,
+    starM,
     waterM,
     airM,
     openM,
@@ -197,6 +201,7 @@ async function main() {
     ),
     make('grass', grassCode, paintedCode, grassPass),
     make('clouds', screenCode, cloudPass),
+    make('stars', starCode, starPass),
     make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
     make('air', screenCode, airPass),
     make('open', screenCode, openCode),
@@ -418,6 +423,35 @@ async function main() {
     texture: {},
   });
   let drawnLine = pass(drawnM, 'drawn', HDR, drawnL);
+  const shining = await stars(device);
+  const skyTurn = buffer(device, 'sky turn', 48, GPUBufferUsage.UNIFORM);
+  const starL = device.createBindGroupLayout({
+    entries: [
+      { binding: 0, visibility: F, texture: {} },
+      { binding: 1, visibility: F, texture: { sampleType: 'depth' } },
+      { binding: 2, visibility: F, texture: {} },
+      { binding: 3, visibility: V, buffer: {} },
+    ],
+  });
+  const starLine = device.createRenderPipeline({
+    label: 'stars',
+    layout: device.createPipelineLayout({ bindGroupLayouts: [layout, starL] }),
+    vertex: { module: starM, entryPoint: 'star', buffers: shining.layout },
+    primitive: { topology: 'triangle-strip' },
+    fragment: {
+      module: starM,
+      entryPoint: 'star_paint',
+      targets: [
+        {
+          format: HDR,
+          blend: {
+            color: { srcFactor: 'one', dstFactor: 'one' },
+            alpha: { srcFactor: 'zero', dstFactor: 'one' },
+          },
+        },
+      ],
+    },
+  });
   /** Try another way of drawing while the page runs. */
   const ink = async (code: string) => {
     drawnLine = pass(await make('drawn', screenCode, toneCode, code), 'drawn', HDR, drawnL);
@@ -530,6 +564,15 @@ async function main() {
       }),
       page,
       drawn: group(drawnL, fresh.view, paint[1]!.view, paint[2]!.view, above.view, depth.view, cloudFar.view),
+      stars: device.createBindGroup({
+        layout: starL,
+        entries: [
+          { binding: 0, resource: fresh.view },
+          { binding: 1, resource: above.view },
+          { binding: 2, resource: cloudFar.view },
+          { binding: 3, resource: { buffer: skyTurn } },
+        ],
+      }),
       clouds: [cloudLight, cloudFar],
       drift: group(cloudL, above.view),
       air: group(airL, wet.view, above.view, cloudLight.view, cloudFar.view),
@@ -773,7 +816,20 @@ async function main() {
     }
     full(airLine, s.fresh.view, s.air, 'air');
     const drawing = now.look !== 'real';
-    if (drawing) full(drawnLine, s.page.view, s.drawn, 'drawn');
+    if (drawing) {
+      full(drawnLine, s.page.view, s.drawn, 'drawn');
+      device.queue.writeBuffer(skyTurn, 0, heavens(now.when, now.year, land.lon, land.lat));
+      const r = encoder.beginRenderPass({
+        label: 'stars',
+        colorAttachments: [{ view: s.page.view, loadOp: 'load', storeOp: 'store' }],
+      });
+      r.setPipeline(starLine);
+      r.setBindGroup(0, shared);
+      r.setBindGroup(1, s.stars);
+      r.setVertexBuffer(0, shining.rows);
+      r.draw(4, shining.count);
+      r.end();
+    }
     full(settleLine, u.now.view, drawing ? u.settlePage : u.settle, 'settle');
     if (!still || count + 1 >= still) {
       const soft = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup, keep: boolean) => {

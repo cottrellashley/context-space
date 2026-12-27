@@ -112,7 +112,7 @@ export function along(light: V3, middle: V3, reach: number, deep: number, points
 }
 
 /** From a place among the stars, by longitude and latitude along the path of the Sun, to where it stands in the sky. */
-function overhead(d: number, along: number, off: number, lon: number, lat: number): V3 {
+export function overhead(d: number, along: number, off: number, lon: number, lat: number): V3 {
   const rad = Math.PI / 180;
   const e = (23.439 - 0.00000036 * d) * rad;
   const [cl, sl, cb, sb] = [Math.cos(along), Math.sin(along), Math.cos(off), Math.sin(off)];

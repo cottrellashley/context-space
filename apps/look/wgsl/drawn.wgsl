@@ -126,7 +126,9 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   let pen = mix(mix(INK, INK * 0.6 + 0.16 * hue * vec3f(0.9, 0.55, 0.45), 0.55), vec3f(0.36, 0.42, 0.58), 1.0 - air); day = mix(day, pen, clamp(line_, 0.0, 1.0) * mix(0.45, 0.94, air));
   // on the dark page
   let shine = clamp(hue, vec3f(0.0), vec3f(2.2)); var night = NIGHT + shine * step_ * vec3f(0.58, 0.58, 0.62) * mix(1.0, 0.8, fill) + 0.006 * tooth;
-  night = mix(night, mix(CHALK, shine, 0.45) * (0.35 + 1.0 * tone), clamp(line_, 0.0, 1.0) * mix(0.35, 0.9, air) * eased(0.0, 0.10, tone + 0.03));
+  // by moonlight the chalk is cooler
+  let chalk = mix(CHALK, vec3f(0.80, 0.90, 1.06), 0.75 * night_ * (1.0 - space));
+  night = mix(night, mix(chalk, shine, 0.45) * (0.42 + 1.0 * tone), clamp(line_, 0.0, 1.0) * mix(0.35, 0.9, air) * eased(0.0, 0.10, tone + 0.03));
   // the two meet at dusk, when the paper has grown as dark as the ink
   let out = mix(day, night, page);
   return vec4f(pow(max(out, vec3f(0.0)), vec3f(2.2)), 1.0);
