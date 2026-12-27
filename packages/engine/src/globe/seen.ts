@@ -1,0 +1,182 @@
+import { sideOf, type Vec3 } from '@hkp/contract';
+import { dot, long, type Pose } from '../maths.ts';
+import type { Room } from '../where/room.ts';
+import { EACH, MIDDLE, type Patch } from './patch.ts';
+
+/** Who looks at a globe, and how. A line of sight is told by what it takes to get from the room to the picture. */
+export interface Sight {
+  /** To the right and up on the picture, from -1 to 1, each with what has to be added. */
+  readonly x: readonly [...Vec3, number];
+  readonly y: readonly [...Vec3, number];
+  /** The way it looks, and 1 over the distance of the eye from the middle of the room, or 0 if there is none. */
+  readonly toward: Vec3;
+  readonly near: number;
+}
+
+/** How a globe lies in a room. */
+export interface Lies {
+  readonly room: Room;
+  readonly globe: Pose;
+  /** How far it has become a page. Only the globe that the room stands on ever does. */
+  readonly flat: number;
+  /** Its radius at the equator, in metres. */
+  readonly radius: number;
+}
+
+/** The lowest and the highest that the ground can be in a cell, in metres, or nothing if that is not known. */
+export type Range = readonly [low: number, high: number];
+
+export const sightOf = (r: Room): Sight => ({
+  x: [r.right[0] * r.wide, r.right[1] * r.wide, r.right[2] * r.wide, 0],
+  y: [r.up[0] * r.high, r.up[1] * r.high, r.up[2] * r.high, 0],
+  ...{ toward: r.toward, near: r.near },
+});
+
+type Row = readonly [number, number, number, number];
+
+/** The numbers that take a spot of a cell to the room. They are the same for all cells, so they are worked out once. */
+export class Lay {
+  readonly lies: Lies;
+  /** From the ball to the room, a row for each number that comes out. */
+  readonly rows: readonly [Row, Row, Row];
+  /** 1 of the plan in the room, and where the room is on the plan. */
+  readonly wide: number;
+  readonly own: readonly [number, number];
+  /** The cosine of the latitude at which a metre on the plan is a metre. */
+  readonly true_: number;
+
+  constructor(lies: Lies) {
+    this.lies = lies;
+    const { at, axes, by } = lies.globe;
+    const row = (k: number): Row => [axes[0][k]! * by, axes[1][k]! * by, axes[2][k]! * by, at[k]!];
+    this.rows = [row(0), row(1), row(2)];
+    const { globe, pose } = lies.room;
+    this.wide = globe ? globe.wide / pose.by : 0;
+    this.own = globe?.plan ?? [0, 0];
+    this.true_ = Math.cos(((globe?.at[1] ?? 0) * Math.PI) / 180);
+  }
+
+  /** Where spot number `k` of a cell is on the ball, in the room, at a height of 0. */
+  ball({ spots }: Patch, k: number, out: Float64Array | number[]): void {
+    const s = k * EACH + 3;
+    for (const [i, r] of this.rows.entries())
+      out[i] = r[0] * spots[s]! + r[1] * spots[s + 1]! + r[2] * spots[s + 2]! + r[3];
+  }
+
+  /** The same on the page, in x and y. The page goes round, so the nearer way counts. */
+  page({ spots }: Patch, k: number, out: Float64Array | number[]): void {
+    const s = k * EACH + 6;
+    const middle = spots[MIDDLE * EACH + 6]! - this.own[0];
+    const east = spots[s]! - this.own[0] - Math.round(middle);
+    out[0] = east * this.wide;
+    out[1] = (this.own[1] - spots[s + 1]!) * this.wide;
+  }
+}
+
+const [P, Q] = [new Float64Array(3), new Float64Array(3)];
+
+/**
+ * The cells of a globe that somebody sees, down to a level. What lies behind the horizon or beside the picture is left out.
+ * It never leaves out what is seen, and may give a few cells that are not.
+ *
+ * `between` says how low and how high the ground of a cell can be. If it does not know, what is known of the cell that holds
+ * it counts.
+ */
+export const cellsIn = (
+  lay: Lay,
+  sight: Sight,
+  level: number,
+  tops: readonly Patch[],
+  all: Range,
+  between: (patch: Patch) => Range | undefined = () => undefined,
+): Patch[] => {
+  const { room, globe, flat, radius } = lay.lies;
+  const { x, y, toward, near } = sight;
+  const [from, to] = [Math.min(all[0], 0), Math.max(all[1], 0)];
+
+  // which way the middle of what is seen lies from the middle of the globe, and how far round from there anything is seen
+  let way: Vec3;
+  let reach: number;
+  if (flat > 0) {
+    const { at } = room.globe!;
+    const [lon, lat] = [(at[0] * Math.PI) / 180, (at[1] * Math.PI) / 180];
+    way = [Math.cos(lat) * Math.cos(lon), Math.cos(lat) * Math.sin(lon), Math.sin(lat)];
+    reach = (4 * room.pose.by + 8 * (to - from)) / radius;
+  } else {
+    const far = near > 0 ? 1 / near : 1e6;
+    const off: Vec3 = [0, 1, 2].map((k) => -toward[k]! * far - globe.at[k]!) as unknown as Vec3;
+    const away = long(off);
+    way = [0, 1, 2].map((k) => dot(globe.axes[k]!, off) / away) as unknown as Vec3;
+    reach =
+      Math.acos(Math.min(1, (radius * globe.by) / Math.max(away, 1e-30))) + Math.acos(radius / (radius + to));
+  }
+  /** The least cosine of what may be seen, for a cell of each level: its corners can lie farther off than its spots. */
+  const least = Array.from({ length: level + 1 }, (_, l) =>
+    Math.cos(Math.min(Math.PI, reach + sideOf(l) * 0.45)),
+  );
+
+  const shows = (patch: Patch, [low, high]: Range): boolean => {
+    const { spots, cell } = patch;
+    let most = -1;
+    for (let k = 0; k < 9; k++) {
+      const s = k * EACH;
+      most = Math.max(most, spots[s]! * way[0] + spots[s + 1]! * way[1] + spots[s + 2]! * way[2]);
+    }
+    if (most < least[cell.level]!) return false;
+    if (cell.level < 2) return true;
+    let [left, right, foot, top, behind] = [Infinity, -Infinity, Infinity, -Infinity, 0];
+    for (let k = 0; k < 9; k++) {
+      const s = k * EACH;
+      // where it is at a height of 0, and how far a metre up moves it
+      const [ux, uy, uz] = [spots[s]!, spots[s + 1]!, spots[s + 2]!];
+      let [px, py, pz, dx, dy, dz] = [0, 0, 0, 0, 0, 0];
+      if (flat < 1) {
+        lay.ball(patch, k, P);
+        [px, py, pz] = [P[0]!, P[1]!, P[2]!];
+        const [a, b, c] = lay.rows;
+        dx = a[0] * ux + a[1] * uy + a[2] * uz;
+        dy = b[0] * ux + b[1] * uy + b[2] * uz;
+        dz = c[0] * ux + c[1] * uy + c[2] * uz;
+      }
+      if (flat > 0) {
+        lay.page(patch, k, Q);
+        const up = lay.true_ / Math.max(Math.hypot(ux, uy), 0.03) / room.pose.by;
+        px += (Q[0]! - px) * flat;
+        py += (Q[1]! - py) * flat;
+        pz += (-room.globe!.at[2] / room.pose.by - pz) * flat;
+        dx -= dx * flat;
+        dy -= dy * flat;
+        dz += (up - dz) * flat;
+      }
+      for (let e = 0; e < 2; e++) {
+        const h = e ? high : low;
+        const [ax, ay, az] = [px + dx * h, py + dy * h, pz + dz * h];
+        const w = 1 + near * (ax * toward[0] + ay * toward[1] + az * toward[2]);
+        if (w < 1e-3) {
+          behind++;
+          continue;
+        }
+        const cx = (ax * x[0] + ay * x[1] + az * x[2] + x[3]) / w;
+        const cy = (ax * y[0] + ay * y[1] + az * y[2] + y[3]) / w;
+        if (cx < left) left = cx;
+        if (cx > right) right = cx;
+        if (cy < foot) foot = cy;
+        if (cy > top) top = cy;
+      }
+    }
+    if (behind) return behind < 18;
+    // between two spots the ground bends out a little
+    const [a, b] = [(right - left) * sideOf(cell.level) * 0.15, (top - foot) * sideOf(cell.level) * 0.15];
+    return right + a >= -1 && left - a <= 1 && top + b >= -1 && foot - b <= 1;
+  };
+
+  const out: Patch[] = [];
+  const down = (patch: Patch, range: Range): void => {
+    const own = between(patch) ?? range;
+    if (!shows(patch, own)) return;
+    if (patch.cell.level >= level) out.push(patch);
+    else for (const kid of patch.kids) down(kid, own);
+  };
+  for (const patch of tops) down(patch, all);
+  return out;
+};

@@ -173,11 +173,15 @@ struct Ground {
   /// Metres from the middle of the globe, less a whole number of 8,192 metres. The same spot always gets the same
   /// numbers, and they are exact enough for a grain of sand. Noise for anything smaller than a hill starts here.
   metres: vec3f,
-  /// How many metres apart the spots are that are being asked for. Leave out what is finer.
+  /// How many metres apart the spots are that are being asked for. Leave out what is finer. Maps do so by themselves, and with
+  /// a larger step they give the mean of a wider patch.
   step: f32,
   /// For `ground` and `layer`: the height that was found, in metres, and the slope as a normal in the axes of the globe.
   height: f32,
   normal: vec3f,
+  /// Where that is on the tiles of the measured maps. Only the engine reads it. To look at a spot beside this one, ask
+  /// for it with `beside`.
+  spot: vec2f,
 }
 
 /// What is seen through something clear, before the clear thing itself is added.
@@ -246,6 +250,11 @@ var<private> lamp: Lamp;
 //                                 shadow of other things. Close to the lamp it grows with the square of the distance.
 //                                 The shadow that gas throws on itself is for the form to work out
 //   skylight(n: vec3f) -> vec3f   the light of everything else, falling on a surface that faces n
+//
+// And these, for a `ground` and a `layer`:
+//
+//   beside(at: Ground, east: f32, north: f32) -> Ground   the spot so many metres from this one. Stay within a few steps
+//   a function for each of its maps, and one for its slope. See `maps` in `form.ts`
 //
 // And this one, in `seen` only:
 //

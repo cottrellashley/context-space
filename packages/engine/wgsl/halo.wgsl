@@ -15,13 +15,13 @@ struct Full { @builtin(position) at: vec4f, @location(0) uv: vec2f }
 }
 
 /// The mean of a patch, a little wider than what one dot stands for.
-fn patch_(t: texture_2d<f32>, uv: vec2f, wide: f32) -> vec3f {
+fn patch_(t: texture_2d<f32>, uv: vec2f, wide: f32) -> vec4f {
   let one = wide / vec2f(textureDimensions(t));
-  var sum = vec3f(0.0);
+  var sum = vec4f(0.0);
   for (var y = -1; y <= 1; y++) {
     for (var x = -1; x <= 1; x++) {
       let w = (2.0 - abs(f32(x))) * (2.0 - abs(f32(y))) / 16.0;
-      sum += w * textureSampleLevel(t, soft_, uv + vec2f(f32(x), f32(y)) * one, 0.0).rgb;
+      sum += w * textureSampleLevel(t, soft_, uv + vec2f(f32(x), f32(y)) * one, 0.0);
     }
   }
   return sum;
@@ -29,15 +29,15 @@ fn patch_(t: texture_2d<f32>, uv: vec2f, wide: f32) -> vec3f {
 
 @fragment fn bright(v: Full) -> @location(0) vec4f {
   let p = patch_(from_, v.uv, 1.6);
-  // what is only lit by the Sun throws nothing
+  // what glows does, and so does a point of light. What is only lit by the Sun throws nothing
   let warm = max(p.r - p.b * 0.9, 0.0);
-  return vec4f(p * smoothstep(0.22, 0.55, warm), 1.0);
+  return vec4f(p.rgb * max(smoothstep(0.22, 0.55, warm), p.a), 1.0);
 }
-@fragment fn smaller(v: Full) -> @location(0) vec4f { return vec4f(patch_(from_, v.uv, 1.4), 1.0); }
+@fragment fn smaller(v: Full) -> @location(0) vec4f { return patch_(from_, v.uv, 1.4); }
 
 @fragment fn show(v: Full) -> @location(0) vec4f {
   let page = textureSampleLevel(from_, soft_, v.uv, 0.0).rgb;
   let halo = 0.16 * patch_(a, v.uv, 1.0) + 0.20 * patch_(b, v.uv, 1.0) + 0.24 * patch_(c, v.uv, 1.0) + 0.24 * patch_(d, v.uv, 1.0);
-  let light = halo * vec3f(1.0, 0.72, 0.48) * room.night;
+  let light = halo.rgb * vec3f(1.0, 0.72, 0.48) * room.night;
   return vec4f(page + light * (1.0 - page), 1.0);
 }

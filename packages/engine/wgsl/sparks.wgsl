@@ -22,7 +22,9 @@ struct D {
   let light = grey(s.light) * wide * wide * room.exposure;
   if (light < 1e-4) { return o; }
   let ink = inked(s.light / max(grey(s.light), 1e-9) * 0.4 / room.exposure);
-  let r = min(1.15 * pow(light, 0.30), 40.0) * room.fine;
+  // a very bright one grows only a little more
+  let much = 1.15 * pow(light, 0.30) / 10.0;
+  let r = 10.0 * select(1.0 + 0.6 * log(much), much, much < 1.0) * room.fine;
   let c = vec2f(f32(i & 1u), f32(i >> 1u)) * 2.0 - 1.0;
   // a dot keeps the lines behind it a little way off, so that it stands out among them
   o.at = c * (r + 1.0 + GAP * room.fine);

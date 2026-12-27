@@ -3,11 +3,11 @@ import { into, long, unit } from '../maths.ts';
 import { DOTS, SPARE } from '../page/page.ts';
 import { type Keeps, type Left, NOTHING_LEFT, Plates, type Shown } from '../page/plates.ts';
 import { clipOf, type Room } from '../where/room.ts';
-import { compiled, DEPTH, type For, LAYERS, type Tray } from './brush.ts';
 import type { Pace } from './budget.ts';
 import { chanceOnChip, paperAt } from './chance.ts';
 import type { Drawn } from './drawn.ts';
 import { Glow } from './glow.ts';
+import { compiled, DEPTH, type For, LAYERS, SHADES, type Tray } from './part.ts';
 import { PAGE } from './pens.ts';
 import { Row } from './row.ts';
 import { Timer } from './timer.ts';
@@ -46,7 +46,6 @@ export interface Picture {
 const PACE: Pace = { most: 4, next: 1 };
 /** How many dots the pictures of the shade are wide. */
 const SHADE = 2048;
-const SHADES: GPUTextureFormat = 'depth16unorm';
 
 /**
  * Draws pictures. A picture follows from what it is given, and from nothing else. Near the ground it may keep what it has
@@ -138,11 +137,17 @@ export class Painter {
       ],
     });
     const module = await compiled(device, inkShader());
+    const { RED, GREEN, BLUE, ALL } = GPUColorWrite;
+    const COLOUR = RED | GREEN | BLUE;
     const inks = [format, PAGE].map((to) =>
       device.createRenderPipelineAsync({
         layout: device.createPipelineLayout({ bindGroupLayouts: [room, layout] }),
         vertex: { module, entryPoint: 'whole' },
-        fragment: { module, entryPoint: 'ink', targets: [{ format: to }] },
+        fragment: {
+          module,
+          entryPoint: 'ink',
+          targets: [{ format: to, writeMask: to === PAGE ? COLOUR : ALL }],
+        },
       }),
     );
     const [ink, glow] = await Promise.all([Promise.all(inks), Glow.make(device, room, format)]);
@@ -277,8 +282,9 @@ export class Painter {
     lay(laying, view, plates ? lively : [...lively, ...standing], 'screen');
     laying.end();
     // what shines on a dark page throws light on it, and a pen draws over the page before it is shown
-    const over = lively.filter(([t]) => t.brush.pens);
-    const page = over.length || picture.light.night > 0 ? this.#glow.page(width, height) : undefined;
+    const over = lively.filter(([t]) => t.brush.over);
+    const glows = picture.light.night > 0 && [...lively, ...standing].some(([t]) => t.brush.glows);
+    const page = over.length || glows ? this.#glow.page(width, height) : undefined;
     const last = encoder.beginRenderPass({
       ...this.timer.pass('light and ink'),
       colorAttachments: [{ view: page ?? target, loadOp: 'clear', storeOp: 'store' }],
@@ -294,11 +300,7 @@ export class Painter {
         colorAttachments: [{ view: page, loadOp: 'load', storeOp: 'store' }],
         depthStencilAttachment: { view: this.#depth!.createView(), depthReadOnly: true },
       });
-      pass.setBindGroup(0, rooms, [view]);
-      for (const [t, offset] of over) {
-        pass.setBindGroup(1, all, [offset]);
-        t.brush.over!(pass);
-      }
+      lay(pass, view, over, 'over');
       pass.end();
     }
     if (page) this.#glow.show(encoder, target, (p) => p.setBindGroup(0, rooms, [view]), this.timer);

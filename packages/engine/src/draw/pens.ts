@@ -1,6 +1,5 @@
 /** What is drawn over the page with a pen: the ways that bits take, fine lines, and points of light. */
-import type { Form } from '@hkp/contract';
-import { compiled, DEPTH } from './brush.ts';
+import { compiled, DEPTH, type Making, type PartOnChip } from './part.ts';
 import { type Over, overOf } from './words.ts';
 
 /**
@@ -9,24 +8,14 @@ import { type Over, overOf } from './words.ts';
  */
 export const PAGE: GPUTextureFormat = 'rgb10a2unorm';
 
-/** A part that is ready to draw. */
-export interface Pen {
-  readonly pipe: GPURenderPipeline;
-  /** How many there are, and how many corners each has. */
-  readonly count: number;
-  readonly corners: number;
-}
-
 export const penOnChip = async (
-  device: GPUDevice,
-  form: Form,
+  { tray: { device }, form, layout }: Making,
   part: Over,
-  layout: GPUPipelineLayout,
-): Promise<Pen> => {
+): Promise<PartOnChip> => {
   const kept = part.draw === 'strokes' && 'kept' in part.on ? part.on : undefined;
   const pieces = part.draw === 'lines' ? part.pieces : (kept?.pieces ?? 16);
-  const module = await compiled(device, overOf(form, part, pieces));
   const dots = part.draw === 'sparks';
+  const module = await compiled(device, overOf(form, part, pieces));
   const pipe = await device.createRenderPipelineAsync({
     layout,
     vertex: { module, entryPoint: 'vs' },
@@ -35,10 +24,11 @@ export const penOnChip = async (
       targets: [
         {
           format: PAGE,
-          // light on light, so that the order does not matter. Only a point of light keeps what is behind it away
           blend: {
+            // light on light, so that the order does not matter. Only a point of light keeps what is behind it away
             color: { srcFactor: 'one', dstFactor: dots ? 'one-minus-src-alpha' : 'one-minus-src' },
-            alpha: { srcFactor: 'zero', dstFactor: 'one' },
+            // the page keeps in mind where a point of light is, because that shines on what is round it
+            alpha: { srcFactor: dots ? 'one' : 'zero', dstFactor: 'one' },
           },
         },
       ],
@@ -47,5 +37,12 @@ export const penOnChip = async (
     depthStencil: { format: DEPTH, depthWriteEnabled: false, depthCompare: 'greater' },
   });
   const count = kept ? kept.kept : (part as { readonly count: number }).count;
-  return { pipe, count, corners: dots ? 4 : 2 * pieces + 2 };
+  return {
+    ...{ bytes: 0, over: true },
+    draw: (pass, to) => {
+      if (to !== 'over') return;
+      pass.setPipeline(pipe);
+      pass.draw(dots ? 4 : 2 * pieces + 2, count);
+    },
+  };
 };

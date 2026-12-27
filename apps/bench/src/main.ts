@@ -2,7 +2,7 @@
 import type { Build, Frame } from '@hkp/contract';
 import { Budget, Dates, type Left, openChip, Painter, Trouble } from '@hkp/engine';
 import build from '../../../build.json' with { type: 'json' };
-import { dayOf, measured, type Way } from './measure.ts';
+import { dayOf, filmed, measured, type Way } from './measure.ts';
 import { sounion } from './sounion.ts';
 import './bench.css';
 
@@ -23,7 +23,8 @@ const start = async (): Promise<void> => {
     console.error(e.error.message);
   });
   const context = canvas.getContext('webgpu')!;
-  context.configure({ device, format });
+  const { RENDER_ATTACHMENT, COPY_DST } = GPUTextureUsage;
+  context.configure({ device, format, usage: RENDER_ATTACHMENT | COPY_DST });
   const grain = Number.parseFloat(finest as string) / 100;
   const [live, keeping] = await Promise.all([
     Painter.make(device, format, grain),
@@ -177,7 +178,13 @@ const start = async (): Promise<void> => {
     dirty = true;
     return { chip: chip.name, loaded: { whole: whole.loaded, sides: sides.loaded }, out };
   };
-  Object.assign(window, { measure });
+  /** Shows a run as a sheet of small pictures instead of the view. */
+  const film = async (what: Parameters<typeof filmed>[4], across = 44) => {
+    busy = true;
+    const from = { ...look, when: dayOf(-437.5), hour: 9, across, east: 0, north: 0 };
+    await filmed(device, context.getCurrentTexture(), way, from, what);
+  };
+  Object.assign(window, { measure, film });
 };
 
 start().catch((error: Error) => {

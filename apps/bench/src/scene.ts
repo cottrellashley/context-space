@@ -41,6 +41,8 @@ export interface Look {
   readonly at: readonly [number, number, number];
   readonly across: number;
   readonly when: Moment | MomentText;
+  /** When the light is from, if not from the same moment. While years go by, the hour and the season stand still. */
+  readonly light?: Moment;
   readonly turn?: number;
   readonly lift?: number;
 }
@@ -73,7 +75,7 @@ export const sceneOf = (frames: readonly Frame[], angle: Angle, stands: readonly
       ...{ turn: look.turn ?? angle.turn, lift: look.lift ?? angle.lift },
     } as View;
     const room = roomOf(view, earth, angle, size);
-    const sun = into(room.pose.axes, unit(all.pose(lamp.in, 'earth', when).at));
+    const sun = into(room.pose.axes, unit(all.pose(lamp.in, 'earth', look.light ?? when).at));
     const [w, d] = groundSeen(room, angle);
     const low = -8 / look.across;
     const high = 20 / look.across;

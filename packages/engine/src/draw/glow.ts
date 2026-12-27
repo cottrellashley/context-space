@@ -1,4 +1,4 @@
-import { compiled } from './brush.ts';
+import { compiled } from './part.ts';
 import { PAGE } from './pens.ts';
 import type { Timer } from './timer.ts';
 import { haloShader } from './words.ts';
