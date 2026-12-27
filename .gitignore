@@ -5,6 +5,7 @@ __pycache__/
 test-output/
 .vercel
 .DS_Store
+.cache/
 
 # held back until the owner agrees to publish them (this repository is public)
 docs/history/

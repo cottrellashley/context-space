@@ -3,8 +3,8 @@
  *
  * A form is a description and a few functions in WGSL, the language of graphics chips in browsers. It says what
  * numbers it needs, and gives functions that answer simple questions: what colour is this spot, how high is the ground
- * here, what does a ray through this cloud see. The engine does everything else: where the thing is on the screen,
- * light, shadow, loading, how fine to draw it, and joining it with the rest of the picture.
+ * here, how thick is the dust at this point. The engine does everything else: where the thing is on the screen, light,
+ * shadow, ink, loading, how fine to draw it, and joining it with the rest of the picture.
  *
  * One rule holds for all of it. **What a form draws follows from the event alone.** It keeps nothing from the picture
  * before, so any date can be opened at once, from either side.
@@ -40,6 +40,11 @@ export interface Form {
    * axes are those of its frame, or east, north and up on a globe.
    */
   readonly unit?: 'radius' | 'metre';
+  /**
+   * How far it reaches from its middle, in its own radii. It is 1 if this is left out. A planet with rings says 2.3, and
+   * one with thin air 1.02. What lies farther out may be missing from the picture.
+   */
+  readonly reach?: number;
 
   readonly pictures?: Readonly<{ [name: string]: Picture }>;
   readonly lists?: Readonly<{ [name: string]: List }>;
@@ -82,9 +87,27 @@ export type FileRef = { readonly file: string } | { readonly from: string };
  * States that were worked out beforehand, one for each moment. The engine holds the two around the date and blends
  * them. The name of the file has `{key}` in it, which stands for 0, 1, 2 and so on.
  */
-export interface Keyed {
-  readonly keys?: readonly MomentText[];
-}
+export type Keyed =
+  | { readonly keys?: undefined; readonly by?: undefined; readonly between?: undefined }
+  | {
+      /** The moments. */
+      readonly keys: readonly MomentText[];
+      readonly by?: undefined;
+      readonly between?: Between;
+    }
+  | {
+      /** The values of a number of `state`, from the least to the most, where the states follow from that and not from the date. */
+      readonly keys: readonly number[];
+      /** The name of that number. */
+      readonly by: string;
+      readonly between?: Between;
+    };
+
+/**
+ * What shows between two states. `straight` turns one into the other evenly, and is meant if this is left out. `step`
+ * keeps each one until the next begins, for what does not change little by little, such as who owns a field.
+ */
+export type Between = 'straight' | 'step';
 
 /**
  * A picture on the graphics chip. The shaders get a function with its name, which is blended between dates if there are
@@ -133,7 +156,7 @@ export interface Step {
   readonly rounds?: number;
 }
 
-export type Part = Solid | Crowd | Volume | Ground | Layer | Sparks | Lines | Sky;
+export type Part = Solid | Crowd | Volume | Ground | Layer | Air | Strokes | Sparks | Lines | Sky;
 
 interface Common {
   readonly shader: string;
@@ -151,10 +174,12 @@ interface Common {
 export interface Solid extends Common, Clear {
   readonly draw: 'solid';
   readonly shape: Shape;
-  /** Whether it throws a shadow. It does unless this is false. */
-  readonly shadow?: boolean;
+  /** Whether it throws a shadow, which it does unless this is false. A simpler shape may throw it instead. */
+  readonly shadow?: boolean | Shape;
   /** Whether some of it is cut away, where `surface` gives a `cover` under a half. */
   readonly cut?: boolean;
+  /** Whether `surface` says how far each spot stands out from the shape towards the eye, as `deep`. */
+  readonly deep?: boolean;
 }
 
 interface Clear {
@@ -173,13 +198,22 @@ export interface Crowd extends Omit<Solid, 'draw'> {
   readonly reads?: Readonly<{ [column: string]: Kind }>;
 }
 
-/** Gas, dust, cloud, fire. `fn march(ray: Ray) -> Glow` says what a ray through it sees. */
+/**
+ * Gas, dust, cloud, fire. `fn medium(s: Stretch) -> Medium` says what a short stretch of it takes from the light that goes
+ * through, and what it adds. The engine follows each line of sight and joins everything along it in the right order, so two
+ * clouds may lie inside each other, and a star or a stone may lie inside a cloud.
+ *
+ * `fn stride(at: vec3f, toward: vec3f) -> f32` may say how far a line of sight can go from there in one step without
+ * passing over something. Give long strides where there is nothing. It decides more than anything else how fast this is.
+ * Without it, a stride is a sixty-fourth of the space.
+ *
+ * `fn was(p: vec3f, ago: f32) -> vec3f` may say where the stuff at p was so many beats ago. The picture then stays sharp
+ * while the stuff moves.
+ */
 export interface Volume extends Common {
   readonly draw: 'volume';
   /** The space it fills, in its own units. */
   readonly within: { readonly ball: number } | { readonly box: readonly [number, number, number] };
-  /** Rays for each pixel. A half or a quarter is enough for most, because the engine builds the picture up. */
-  readonly fine?: 1 | 0.5 | 0.25;
 }
 
 /** The face of a globe. `fn height(at: Ground) -> f32` in metres, and `fn ground(at: Ground) -> Surface`. */
@@ -192,6 +226,40 @@ export interface Ground extends Common, Clear {
 /** Something that lies on the ground, such as a border or a field of numbers. `fn layer(at: Ground, below: Surface) -> Surface`. */
 export interface Layer extends Common {
   readonly draw: 'layer';
+}
+
+/**
+ * The air round a globe. It colours the light on its way to the ground, and lies between the ground and the eye. `p` is a
+ * point in the space of the globe and `sun` the way to the lamp.
+ *
+ * - `fn air_sun(p: vec3f, sun: vec3f) -> vec3f`: how much of the lamp's light comes through to a point.
+ * - `fn air_sky(p: vec3f, n: vec3f, sun: vec3f) -> vec3f`: the light of the whole sky on a surface that faces n.
+ * - `fn air_between(p: vec3f, toward: vec3f, far: f32, sun: vec3f) -> Glow`: what the air adds and takes on the way from p.
+ */
+export interface Air extends Common {
+  readonly draw: 'air';
+  /** How high it goes, in metres above the ground. */
+  readonly top: number;
+}
+
+/**
+ * The ways that stuff takes, drawn as strokes of a pen: gas that goes round a star, smoke, a current in the sea. The form
+ * says how a bit of stuff goes, and the engine rules the strokes: as many as look right at every distance, each as long as
+ * the way that the stuff goes in a while, and each fading in and out in its own time.
+ *
+ * - `fn path(bit: Bit, after: f32) -> Way` says where a bit is. A bit on a sheet was at its place there, `bit.at`, once.
+ *   `after` counts the years from then. For a bit that was kept it counts from now. It is less than 0 for the time before.
+ * - `fn stay(bit: Bit) -> f32` says how many years a bit on a sheet may be followed before a new one takes its place. Let it
+ *   be long enough for a good stroke, and short enough that what goes round quicker inside is not wound up.
+ */
+export interface Strokes extends Common {
+  readonly draw: 'strokes';
+  /**
+   * What the strokes are laid on. `sheet`: evenly over a sheet from 0 to 1, across the flow and along it, which `path` puts
+   * in its place. The two numbers say how many strokes the coarsest layer has each way. `kept`: one for each bit of a list
+   * that was made beforehand.
+   */
+  readonly on: { readonly sheet: readonly [across: number, along: number] } | { readonly kept: number };
 }
 
 /** Points of light: stars, sparks, dust. `fn spark(i: u32) -> Spark`. */
@@ -223,7 +291,12 @@ export type Shape =
   /** Made once, by code. */
   | { readonly make: () => Mesh }
   /** Only corners with a number, three to a face. `place` puts them where they belong. */
-  | { readonly corners: number };
+  | { readonly corners: number }
+  /**
+   * A flat card that faces the eye, so wide and so high. Its foot stands at the middle. `at.uv` goes from 0 to 1 over it.
+   * Near the ground, where there is one angle, a card can be as good as the whole thing.
+   */
+  | { readonly card: readonly [width: number, height: number] };
 
 /** Corners and faces. `at` and `normal` have three numbers for each corner, `uv` two, and `colour` four from 0 to 255. */
 export interface Mesh {

@@ -2,7 +2,12 @@
  * The page around one place, in metres. The rule of the page itself, its angle and the addresses of its squares, is in
  * the contract. Here it is only told for the baker and the shader.
  */
-import { LEAN, onPlan, SLANT, wideAt } from '../../../packages/contract/src/page.ts';
+import build from '../../../build.json' with { type: 'json' };
+import { leanOf, onPlan, slantOf, wideAt } from '../../../packages/contract/src/page.ts';
+
+/** The one angle comes from the build. For another angle that file is changed, and everything is baked again. */
+export const SLANT = slantOf(build.angle);
+const LEAN = leanOf(build.angle);
 
 /** Dots in the picture of one square, and how many more lie around it so that neighbours join. */
 export const WIDE = 512;

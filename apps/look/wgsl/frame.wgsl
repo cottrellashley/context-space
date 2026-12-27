@@ -68,7 +68,6 @@ fn above_sea(p: vec3f) -> f32 {
   return (dot(p, p) + 2.0 * p.z * F.globe) / (length(vec3f(p.xy, p.z + F.globe)) + F.globe);
 }
 
-fn eased(a: f32, b: f32, x: f32) -> f32 { let t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
 
 var<private> now: Now;
 

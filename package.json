@@ -12,6 +12,9 @@
     "apps/*"
   ],
   "scripts": {
+    "data": "node tools/data/cli.ts",
+    "fields": "node tools/fields/cli.ts",
+    "near": "vite --config apps/near/vite.config.ts",
     "bench": "vite --config apps/bench/vite.config.ts",
     "asset": "node tools/asset/cli.ts",
     "look": "vite --config apps/look/vite.config.ts",
@@ -31,6 +34,7 @@
     "sharp": "0.35.6",
     "typescript": "7.1.2",
     "vite": "8.4.6",
-    "vitest": "5.1.2"
+    "vitest": "5.1.2",
+    "webgpu": "0.6.2"
   }
 }

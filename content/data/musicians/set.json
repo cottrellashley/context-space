@@ -1,0 +1,39 @@
+{
+  "format": "set@1",
+  "name": "Where musicians were born, up to 1909",
+  "about": "Musicians and composers in Wikidata, at the place where they were born.",
+  "subjects": [
+    "music"
+  ],
+  "source": {
+    "title": "Where the World's Music Comes From",
+    "by": "Tristan Hotham, from Wikidata",
+    "url": "https://zenodo.org/records/24136658",
+    "licence": "CC-BY-4.0",
+    "version": "2",
+    "read": "2026-12-27"
+  },
+  "mind": "Only births before 1910 are here, so that nobody who may be alive is on the map. Wikidata knows more of Europe and North America than of the rest of the world.",
+  "rows": {
+    "fetch": "https://zenodo.org/api/records/24136658/files/music-birthplaces_data_and_code.zip/content",
+    "sha256": "e41e022ed7779322cad672955909ba2734c3cc20fcbfb845e510a7a4e36bc361",
+    "inside": "music-birthplaces/data/musicians.csv.gz"
+  },
+  "only": "birth_year < 1910 and birth_year > 0",
+  "thing": {
+    "id": "{wikidata}",
+    "kind": "birth",
+    "name": "{name}, born in {birthplace}",
+    "where": {
+      "lon": "{lon}",
+      "lat": "{lat}"
+    },
+    "when": "{birth_year}",
+    "weight": "{sitelinks}",
+    "page": "https://www.wikidata.org/wiki/{wikidata}"
+  },
+  "leaves": {
+    "no place": "Wikidata does not say where they were born.",
+    "no name": "Wikidata has no name in English for the person or the place."
+  }
+}

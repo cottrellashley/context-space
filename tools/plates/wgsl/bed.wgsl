@@ -17,7 +17,6 @@ struct Bake {
 @group(0) @binding(6) var shapes: texture_2d_array<f32>;
 @group(0) @binding(12) var globe: texture_2d_array<f32>;
 
-fn eased(a: f32, b: f32, x: f32) -> f32 { let t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
 /// Near the place the ground is as good as flat.
 fn turn(q: vec2f, n: vec3f) -> vec3f { return n; }
 

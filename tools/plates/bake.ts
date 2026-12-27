@@ -8,6 +8,7 @@ import {
   corner as edgeOf,
   FULL,
   type Place,
+  SLANT,
   side,
   TALL,
   WIDE,
@@ -25,7 +26,6 @@ import squaresCode from '../../content/forms/earth/squares.wgsl?raw';
 import seaCode from '../../content/forms/sea/sea.wgsl?raw';
 import { leaves, shrub } from '../../content/forms/shrub/shrub.ts';
 import shrubCode from '../../content/forms/shrub/shrub.wgsl?raw';
-import { SLANT } from '../../packages/contract/src/page.ts';
 import noiseCode from '../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../packages/contract/wgsl/shared.wgsl?raw';
 import bedCode from './wgsl/bed.wgsl?raw';

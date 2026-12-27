@@ -36,7 +36,7 @@ export interface View extends Event {
   readonly lens?: string;
 }
 
-/** From when to when a picture shows. The end belongs to the next picture. */
+/** From when to when a picture shows. The earlier end comes first, also while time runs back. The later end belongs to the next picture. */
 export type Covers = readonly [from: Moment, to: Moment];
 
 /** An event, and how time runs through it while it is drawn. A picture follows from this alone. */
@@ -44,9 +44,9 @@ export interface Now extends Event {
   /** Years that go by in a second, less than 0 when time runs back. 0 while it is held still. */
   readonly pace: number;
   /**
-   * From when to when this one picture shows, like the open shutter of a camera. `when` is the middle of it. The next
-   * picture begins at the very moment at which this one ends, so nothing is lost between two of them. While time is held
-   * still, both are `when`.
+   * From when to when this one picture shows, like the open shutter of a camera. `when` is the middle of it. Two pictures
+   * that follow one another share an end to the last digit, so nothing is lost between them. While time is held still,
+   * both are `when`.
    *
    * What moves faster than this is shown as it is on average. From far away the Earth then has no day and no night, and
    * a planet is the ring that it runs along.
