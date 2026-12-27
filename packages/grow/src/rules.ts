@@ -1,0 +1,83 @@
+import type { LonLat } from './cells.ts';
+
+/**
+ * The rules that a place is grown from, as somebody writes them down. A rule is one row that a person can read: so many oaks
+ * on a square kilometre of this forest, from so high to so high. There is no rule in the code that grows them.
+ */
+export type Range = readonly [least: number, most: number];
+
+export interface Nature {
+  readonly settings: readonly Setting[];
+  readonly kinds: Readonly<Record<string, Kind>>;
+}
+
+/** What a part of the Earth was like from one year to another. The smallest one that fits a place and a date is used. */
+export interface Setting {
+  readonly id: string;
+  /** Without it, it is for everywhere. */
+  readonly where?: { readonly at: LonLat; readonly within: number };
+  readonly from?: number;
+  readonly to?: number;
+  /** How high the ground is above the water, in metres, from its hollows to its hills. */
+  readonly relief: Range;
+  /** The first one that claims a spot has it, and the last one takes what is left. */
+  readonly patches: readonly Patch[];
+  /** What is really known to have been there comes before all that. */
+  readonly known?: readonly Shape[];
+}
+
+/** A line, so many metres wide, or an area with a border. It is made of the same as one of the patches, or of water. */
+export interface Shape {
+  readonly cover: string;
+  readonly line?: readonly LonLat[];
+  readonly wide?: number;
+  readonly area?: readonly LonLat[];
+}
+
+/** What the four colours of the ground are for: how much of it is under trees, is worked, is built on, or is water. */
+export const COVERS = ['wood', 'field', 'town', 'water'] as const;
+export type Look4 = (typeof COVERS)[number];
+
+export interface Patch {
+  readonly cover: string;
+  /** What it looks like from far off, where nothing on it can be told apart. Open land is none of them. */
+  readonly like?: Look4;
+  /** How much of the setting it takes up, from 0 to 1. */
+  readonly share: number;
+  /** How wide one piece of it is, in metres. */
+  readonly wide: number;
+  readonly lies?: 'high' | 'low' | 'water' | 'any';
+  readonly holds: readonly Holding[];
+  readonly plan?: Streets;
+}
+/** So many of one kind on a square kilometre. */
+export interface Holding {
+  readonly kind: string;
+  readonly many: number;
+}
+/** Houses do not stand anywhere: they stand along streets. All in metres. */
+export interface Streets {
+  readonly streets: 'grid' | 'grown';
+  readonly block: readonly [along: number, deep: number];
+  readonly plot: readonly [wide: number, deep: number];
+  readonly street: number;
+  /** Which way the streets run, in degrees from east to north. */
+  readonly turn: number;
+}
+
+export interface Kind {
+  /** What is above most of them and what is below most of them, in metres, when they are fully grown. */
+  readonly high: Range;
+  readonly wide: Range;
+  /** How long one lasts, in years, and how long it takes until it is as large as it gets. Without it, it is always there. */
+  readonly life?: Range;
+  readonly grows?: number;
+  /** In metres a second, for what does not stay where it is. */
+  readonly moves?: number;
+  /** It was built, so it stands in the streets where there are any, and nothing else grows where it is. */
+  readonly built?: boolean;
+  /** The widest view, in metres, in which one of them may stand for all the others. */
+  readonly across?: number;
+  /** What one meets first when one goes into it, such as a leaf or a skin. */
+  readonly made?: string;
+}

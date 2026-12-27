@@ -96,6 +96,7 @@
   "name": "The Battle of the Monongahela",
   "say": "About 900 French and Native fighters break a British army of over two thousand. Braddock is mortally wounded, and Washington is unhurt.",
   "when": "1755-07-09",
+  "same": {"wikidata": "Q524828"},
   "matters": {"across":5000000,"over":200},
   "map": {"region":"history","complexity":0.8},
   "source": "abt-monongahela",

@@ -70,7 +70,8 @@ export interface Table {
   readonly sort: Uint16Array;
   /**
    * 1: it goes on from another mark. 2: another mark goes on from it. 4: nothing happens at its first or last date. 8: it
-   * is not to be shown, because the same thing is here in a better form.
+   * is not to be shown, because the same thing is here in a better form. 16: that is so as well, but it says how large the
+   * thing was.
    */
   readonly joins: Uint8Array;
   readonly sorts: readonly Sort[];
