@@ -46,6 +46,8 @@ interface Trip {
   readonly view: readonly [Mat, Mat];
   readonly turnAt: number;
   readonly seconds: number;
+  /** On the way down to the ground it has to be over the right place long before the end. */
+  readonly soon?: true;
   t: number;
 }
 
@@ -55,7 +57,33 @@ interface Trip {
  */
 export class Eye {
   place: Place = places.earth;
-  view: Mat = facing(places.earth, 0.35, 0.36);
+  /** Looking straight down at the middle of the place. */
+  base: Mat = facing(places.earth, 0.35, 0.36);
+  /** How far the eye tips up from that, and how far it has gone round what it looks at. Only close to the ground. */
+  tip: (high: number) => number = () => 0;
+  round = 0;
+  nod = 0;
+  /** How the eye looks now. */
+  get view(): Mat {
+    const a = this.tip(this.high);
+    if (!a) return this.base;
+    const V = this.base;
+    let [r, u, b]: [Vec, Vec, Vec] = [
+      [V[0], V[1], V[2]],
+      [V[3], V[4], V[5]],
+      [V[6], V[7], V[8]],
+    ];
+    const k = Math.min(1, a / 0.5);
+    r = about(r, b, this.round * k);
+    u = about(u, b, this.round * k);
+    const t = clamp(a + this.nod * k, 0, 1.5);
+    [u, b] = [add(times(u, Math.cos(t)), b, Math.sin(t)), add(times(b, Math.cos(t)), u, -Math.sin(t))];
+    return rows(r, u, b);
+  }
+  set view(m: Mat) {
+    this.base = m;
+    this.round = this.nod = 0;
+  }
   /** How far off, in metres: from the ground where there is ground, and otherwise from the middle. */
   high = places.earth.arrive;
   /** Where the reader has asked to be, in the same metres. */
@@ -122,12 +150,18 @@ export class Eye {
   }
   drag(x: number, y: number, focal: number): void {
     if (this.trip) return;
+    if (this.tip(this.high) > 0.3) {
+      // on the ground the hand goes round what is looked at, and not over the land
+      this.round -= x * 0.0055;
+      this.nod = clamp(this.nod - y * 0.004, -0.6, 0.35);
+      return;
+    }
     const k = this.#grip(focal);
     this.turn(-x * k, -y * k);
   }
   turn(along: number, over: number): void {
     const up = upOf(this.place);
-    const V = this.view;
+    const V = this.base;
     let [r, b]: [Vec, Vec] = [
       [V[0], V[1], V[2]],
       [V[6], V[7], V[8]],
@@ -141,12 +175,12 @@ export class Eye {
     const level = unit(cross(up, b));
     r = unit(add(times(r, 0.94), level, 0.06 * Math.sign(dot(level, r) || 1)));
     r = unit(add(r, b, -dot(r, b)));
-    this.view = rows(r, cross(b, r), b);
+    this.base = rows(r, cross(b, r), b);
   }
   /** Comes round to another way of looking, by a part of what is left. */
   lean(to: Mat, high: number, part: number): void {
     if (this.trip) return;
-    this.view = slerp(this.view, to, part);
+    this.base = slerp(this.base, to, part);
     this.want = Math.exp(
       Math.log(this.want) + (Math.log(clamp(high, this.place.near, this.far)) - Math.log(this.want)) * part,
     );
@@ -157,21 +191,22 @@ export class Eye {
     this.want = clamp(this.want * by, Math.max(this.least, this.place.near), this.far);
     this.#choose();
   }
-  go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat } = {}): number {
+  go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat; seconds?: number } = {}): number {
     const p = places[to];
     const end = clamp(how.high ?? p.arrive, p.near, this.far);
     const view = how.view ?? facing(p, ...p.from);
     const far = long(between(this.place.id, to, at));
     const top = to === this.place.id ? Math.max(this.high, end) : Math.max(this.high, end, far * 1.1);
     const [a, b] = [Math.log10(top / this.high), Math.log10(top / end)];
-    const seconds = clamp(2.4 + 0.52 * (a + b), 2.4, 13);
+    const seconds = how.seconds ?? clamp(2.4 + 0.52 * (a + b), 2.4, 13);
     this.trip = {
       from: this.place.id,
       to,
       high: [Math.log(this.high), Math.log(top), Math.log(end)],
-      view: [this.view, view],
+      view: [this.base, view],
       turnAt: a + b < 0.01 ? 0.5 : clamp((a + 0.4) / (a + b + 0.8), 0.12, 0.88),
       seconds,
+      ...(how.seconds && { soon: true }),
       t: 0,
     };
     this.spin = [0, 0];
@@ -197,7 +232,7 @@ export class Eye {
         ? h0 + (top - h0) * softer(u / T.turnAt)
         : top + (h1 - top) * softer((u - T.turnAt) / (1 - T.turnAt));
     this.high = this.want = Math.exp(h);
-    this.view = slerp(T.view[0], T.view[1], softer(u));
+    this.base = slerp(T.view[0], T.view[1], softer(T.soon ? Math.min(1, u * 3.4) : u));
     if (T.from !== T.to) {
       // sideways no faster than the eye is far off, so that each end stays in the middle until it is small
       const s = smooth(T.turnAt * 0.45, T.turnAt + (1 - T.turnAt) * 0.55, u);
@@ -217,8 +252,9 @@ export class Eye {
   }
   /** From a place to the eye. */
   from(id: PlaceId, at: Whereabouts): Vec {
-    const b: Vec = [this.view[6], this.view[7], this.view[8]];
-    const mine = add(this.off, b, this.high + this.place.radius);
+    const V = this.view;
+    const down: Vec = [this.base[6], this.base[7], this.base[8]];
+    const mine = add(add(this.off, down, this.place.radius), [V[6], V[7], V[8]], this.high);
     return id === this.place.id ? mine : add(between(id, this.place.id, at), mine);
   }
 }

@@ -1,5 +1,5 @@
 import { clamp, toYear } from '@hkp/engine';
-import { after, type Mat, times, type Vec } from '@hkp/solid';
+import { add, after, cross, type Mat, times, type Vec } from '@hkp/solid';
 import platesUrl from '../../../packages/assets/src/earth/data/plates.json?url';
 import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
 import index from '../../../packages/assets/src/history/data/borders.json' with { type: 'json' };
@@ -8,6 +8,7 @@ import { iceNorth, iceSouth, molten, oceans, plants } from './data.ts';
 import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import type { Span as Watch } from './pace.ts';
+import { local } from './places.ts';
 import { EDGE, LAND } from './shaders.ts';
 import { during, type Runs } from './shapes.ts';
 import type { Answer, Ask, Label } from './worker.ts';
@@ -212,6 +213,17 @@ export class Earth {
       this.#data.set([q[0]! / l, q[2]! / l, -q[1]! / l, q[3]! / l], i * 4);
     });
     this.#chip.texture(1024, 1, this.#data, this.#turns);
+  }
+
+  /** Where a spot in the east of North America was at a date. The plate that carries it is the first of all. */
+  carried(lon: number, lat: number, ago: number): [lon: number, lat: number] {
+    if (!this.#plates.length || ago < 1.2e5) return [lon, lat];
+    this.#turn(ago);
+    const p = local(lon, lat);
+    const [x, y, z, w] = [this.#data[0]!, this.#data[1]!, this.#data[2]!, this.#data[3]!];
+    const q: Vec = [x, y, z];
+    const r = add(p, cross(q, add(cross(q, p), p, w)), 2);
+    return [Math.atan2(-r[2], r[0]) / D, Math.asin(clamp(r[1], -1, 1)) / D];
   }
 
   /**
