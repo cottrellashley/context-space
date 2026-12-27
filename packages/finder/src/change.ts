@@ -28,11 +28,6 @@ const LEAVE = 1.5;
  *
  * 1 is as much change as a person can take in within a second. That is one great event, or several small ones.
  */
-/** How fast time goes by at each date of a view, and the dates between which that is known to be even. */
-export interface Clock {
-  readonly speed: (year: number) => number;
-  readonly dates: readonly number[];
-}
 export class Change {
   /** The dates at which something begins or is over, in order. */
   readonly #dates: Float64Array;
@@ -121,13 +116,13 @@ export class Change {
    * closer together where more happens, and read off between them. That is right to within a tenth, and it cannot jump
    * either.
    */
-  clock(): Clock {
+  clock(): (year: number) => number {
     this.#clock ??= this.#wind();
     return this.#clock;
   }
-  #clock: Clock | undefined;
-  #wind(): Clock {
-    if (!this.total) return { speed: (year) => this.#wait(year), dates: [...this.#waits] };
+  #clock: ((year: number) => number) | undefined;
+  #wind(): (year: number) => number {
+    if (!this.total) return (year) => this.#wait(year);
     const [first, end] = [this.#dates[0]!, this.#dates.at(-1)!];
     const years = [first];
     const found = [this.#around(first)];
@@ -147,10 +142,7 @@ export class Change {
       const u = (year - dates[i]!) / (dates[i + 1]! - dates[i]!);
       return found[i]! + (found[i + 1]! - found[i]!) * u;
     };
-    return {
-      speed: (year) => Math.min(around(year) * RUSH, this.#wait(year)),
-      dates: [...years, ...this.#waits],
-    };
+    return (year) => Math.min(around(year) * RUSH, this.#wait(year));
   }
   /** How far one has to look on both sides of a date to find so much change. It is looked for from a first guess on. */
   #around(year: number, high = 1, fine = 1e-6): number {

@@ -454,13 +454,13 @@ describe('how much changes in a view', () => {
       [deep, -9000, 7.3],
       [deep, -4e9, 7.7e6],
     ] as const) {
-      const { speed } = change.clock();
+      const speed = change.clock();
       for (let year = from; year < 2500; year += step) {
         const is = change.speed(year);
         expect(Math.abs(speed(year) - is) / is).toBeLessThan(0.1);
       }
     }
-    expect(new Change([]).clock().speed(1066)).toBe(Infinity);
+    expect(new Change([]).clock()(1066)).toBe(Infinity);
   });
 
   it('waits for the little that happens, however long ago the rest was', () => {
@@ -473,7 +473,7 @@ describe('how much changes in a view', () => {
     expect(change.speed(1970.5)).toBeCloseTo(0.3 + 6 * 5, 6);
     expect(change.speed(1982.5)).toBeCloseTo(0.3 + 6 * 1.5, 6);
     expect(change.speed(-1e9)).toBeGreaterThan(5e8);
-    expect(change.clock().speed(1976.5)).toBeCloseTo(0.3, 6);
+    expect(change.clock()(1976.5)).toBeCloseTo(0.3, 6);
     // one date is not waited for if waiting for the one beside it is enough
     const close = new Change([], [100, 50, 101, 10, 130, 45]);
     expect(close.speed(100)).toBeCloseTo(15, 6);

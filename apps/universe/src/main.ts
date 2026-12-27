@@ -7,7 +7,7 @@ import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { Divide, MindPanel, subjects } from '@hkp/border';
 import { read } from '@hkp/core';
 import { clamp, mix } from '@hkp/engine';
-import { BREATH, type Clock } from '@hkp/finder';
+import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
 import { MiniMap } from '@hkp/minimap';
 import { SidePage } from '@hkp/pages';
@@ -349,29 +349,12 @@ const birth = (id: StarId): Span => {
   const { born } = lives[id];
   return { from: born * 1.02, to: born, speed: born * 0.008 };
 };
-interface Pace {
-  readonly speed: (ago: number) => number;
-  readonly edges: readonly number[];
-  /** More moments at which the speed has to be measured, because it is another one between them. */
-  readonly more: readonly number[];
-}
-/** The dates of a clock as years before now. The same clock gives the same list, so that nothing is measured twice. */
-const agoOf = new WeakMap<Clock, number[]>();
-const agos = (clock: Clock): number[] => {
-  let list = agoOf.get(clock);
-  if (!list) {
-    list = clock.dates.map((year) => NOW - year);
-    agoOf.set(clock, list);
-  }
-  return list;
-};
-const NONE: readonly number[] = [];
 /**
  * The speed of time at every moment, for the view as it is now. It has three parts: how close the eye is says which
  * thing fills the view, that thing says how fast it changes at that moment, and the lens says which of its changes
  * count. Nothing here is set by hand for one zoom.
  */
-function pace(): Pace {
+function pace(): (ago: number) => number {
   const h = eye.high;
   const at = eye.place.id;
   const home = isHome(at);
@@ -409,7 +392,7 @@ function pace(): Pace {
   const till =
     (idle: (t: number) => number) =>
     (t: number): number =>
-      known ? (idle(t) ** -8 + known.speed(NOW - t) ** -8) ** -0.125 : idle(t);
+      known ? (idle(t) ** -8 + known(NOW - t) ** -8) ** -0.125 : idle(t);
   if (at === 'earth') {
     // fast enough that a plate, which goes five centimetres in a year, can be seen to go across the page
     const drift = clamp(((h / focal) * 42) / 0.05, 1e5, 1.9e7);
@@ -430,19 +413,15 @@ function pace(): Pace {
       idle: till(() => 2.4e8),
       spans: worldSpans[at],
     });
-  return {
-    speed: (t) => {
-      const wishes: Wish[] = [];
-      for (const p of parts)
-        if (p.share > 0.001)
-          wishes.push({
-            share: p.share,
-            speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
-          });
-      return together(wishes);
-    },
-    edges: parts.filter((p) => p.share > 0.05).flatMap((p) => p.spans.flatMap((s) => [s.from, s.to])),
-    more: known ? agos(known) : NONE,
+  return (t) => {
+    const wishes: Wish[] = [];
+    for (const p of parts)
+      if (p.share > 0.001)
+        wishes.push({
+          share: p.share,
+          speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
+        });
+    return together(wishes);
   };
 }
 /** What the guests are told. */
@@ -484,7 +463,7 @@ let here_: readonly Label[] = [];
 function settle(dt: number): void {
   const [w, h, small] = [W - is.room.right, H - is.room.bottom, shorter()];
   const { lon, lat } = under();
-  breath *= ((now.speed(is.ago) * BREATH) / breath) ** (1 - Math.exp(-dt * 5));
+  breath *= ((speedAt(is.ago) * BREATH) / breath) ** (1 - Math.exp(-dt * 5));
   universe.moved(
     { object: eye.place.id, across: (eye.high * small) / focal, year: NOW - is.ago, at: [lon, lat] },
     { corner: Math.hypot(w, h) / 2 / small, off: focal / small, room: phone ? 26 : 60, stretch: breath },
@@ -494,7 +473,7 @@ function settle(dt: number): void {
   here_ = labels.filter((l) => l.seen.some((f) => fits(f, at)));
 }
 let said: { readonly name: string; readonly say: string } | undefined;
-let now: Pace;
+let speedAt: (ago: number) => number;
 const line = new Line();
 let ruled = '';
 let counted: typeof universe.change | undefined;
@@ -512,8 +491,8 @@ function rule(): void {
   const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${guests.map((g) => g.mood ?? '').join()}`;
   if (key === ruled && change === counted) return;
   [ruled, counted] = [key, change];
-  now = pace();
-  line.set(now.speed, [...new Set(now.edges)], youngest(), BANG, now.more);
+  speedAt = pace();
+  line.set(speedAt, youngest(), BANG);
 }
 
 // ------------------------------------------------------------------------------------------------------------ the drawing
@@ -916,7 +895,7 @@ function draw(dt: number): void {
       });
       if (round) sky.strokes(round.lines[1], round.view, round.eye, b.r, round.fade * b.there, { most: 60 });
       if (b.id === 'earth' && size > 26 && inFront) {
-        const v = now.speed(Math.max(is.ago, 0));
+        const v = speedAt(Math.max(is.ago, 0));
         earth.draw({
           view: V,
           frame: places.earth.frame,
@@ -1075,7 +1054,7 @@ function draw(dt: number): void {
     ago: is.ago,
     first: youngest(),
     last: BANG,
-    speed: now.speed,
+    speed: speedAt,
     marks: marksHere(),
     ink: words.ink,
     muted: words.ink,
@@ -1277,7 +1256,7 @@ function tell(dt = 0): void {
         ? 'Drag to turn it. Pinch to come closer. Drag the line below to move through time.'
         : 'Drag to turn it. Scroll to come closer. Drag the line below to move through time.',
   );
-  const v = now.speed(Math.max(is.ago, youngest()));
+  const v = speedAt(Math.max(is.ago, youngest()));
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
   write('#run', is.running ? 'Hold time' : 'Let time run');
@@ -1556,7 +1535,7 @@ function step(dt: number): void {
     !eye.trip &&
     (stopped || eye.place.id !== 'earth' || eye.high > 3e8 || earth.loaded(is.ago))
   ) {
-    is.ago = Math.max(youngest(), is.ago - (now.speed(is.ago) * dt) / (1 + (eye.behind / 0.8) ** 2));
+    is.ago = Math.max(youngest(), is.ago - (speedAt(is.ago) * dt) / (1 + (eye.behind / 0.8) ** 2));
     if (is.ago <= youngest()) is.running = false;
   }
   if (glide) {
@@ -1571,7 +1550,7 @@ function step(dt: number): void {
   pairTurn.step(dt, 0.05);
   // the gas round the hole keeps going at least slowly, and never too fast to follow
   const crossing = HOLE / 2 / 2.998e8 / 3.15576e7;
-  gasTime += clamp(is.running ? (now.speed(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);
+  gasTime += clamp(is.running ? (speedAt(is.ago) / crossing) * dt : 0, 5 * dt, 26 * dt);
   place();
 }
 function frame(t: number): void {
@@ -1677,7 +1656,7 @@ Object.assign(window, {
         step(1 / 30);
         settle(1 / 30);
       }
-      const v = now.speed(is.ago);
+      const v = speedAt(is.ago);
       is.ago = o.run ? is.ago : when;
       settle(1);
       draw(1);
@@ -1718,13 +1697,13 @@ Object.assign(window, {
         settle(1 / 30);
         if (Math.floor(t / 2) !== Math.floor((t - 1 / 30) / 2))
           out.push(
-            `${t.toFixed(0)}s ${sayWhen(is.ago, now.speed(is.ago))} ${eye.high.toExponential(1)} ${heading().name}: ${heading().say}`,
+            `${t.toFixed(0)}s ${sayWhen(is.ago, speedAt(is.ago))} ${eye.high.toExponential(1)} ${heading().name}: ${heading().say}`,
           );
       }
       return [...out, `${t.toFixed(0)}s end`];
     },
     seconds: (a: number, b: number) => line.seconds(a) - line.seconds(b),
-    speedAt: (ago: number) => now.speed(ago),
+    speedAt: (ago: number) => speedAt(ago),
     state: () => ({
       ago: is.ago,
       high: eye.high,
@@ -1732,7 +1711,7 @@ Object.assign(window, {
       trip: eye.trip?.t,
       running: is.running,
       sharp,
-      speed: now.speed(is.ago),
+      speed: speedAt(is.ago),
     }),
   },
 });

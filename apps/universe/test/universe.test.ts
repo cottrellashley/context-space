@@ -60,7 +60,7 @@ describe('the clock', () => {
   });
   it('agrees with the line of time', () => {
     const line = new Line();
-    line.set(speed, [5000, 0], 0, 1.3787e10);
+    line.set(speed, 0, 1.3787e10);
     for (const t of [3, 900, 4999, 5001, 1e5, 3e7, 2e9])
       expect(line.ago(line.seconds(t)) / t).toBeCloseTo(1, 6);
     // ten seconds of running is ten seconds of line
@@ -68,6 +68,33 @@ describe('the clock', () => {
     const s = line.seconds(t);
     for (let i = 0; i < 6000; i++) t -= speed(t) / 600;
     expect(s - line.seconds(t)).toBeCloseTo(10, 0);
+  });
+  it('is only measured as far as somebody looks, and goes past nothing on the way', () => {
+    // one day, two million years away, that takes five seconds
+    const day = { from: 2e6 + 1 / 365, to: 2e6, speed: 1 / 365 / 5 };
+    let asked = 0;
+    const slow = (t: number): number => {
+      asked++;
+      return wanted(t, 3e6, [day]);
+    };
+    const line = new Line();
+    line.set(slow, 0, 1.3787e10);
+    const here = line.seconds(5e6);
+    line.ago(here - 5);
+    line.ago(here + 5);
+    expect(asked).toBeLessThan(150);
+    let exact = 0;
+    for (let t = 3e6; t > 1e6; ) {
+      const step = wanted(t, 3e6, [day]) / 400;
+      exact += step / wanted(t - step / 2, 3e6, [day]);
+      t -= step;
+    }
+    expect(line.seconds(3e6) - line.seconds(1e6)).toBeCloseTo(exact, 1);
+    expect(line.seconds(day.from) - line.seconds(day.to)).toBeGreaterThan(4.5);
+    // and it ends where there is no more
+    expect(line.ago(here - 1e6)).toBe(0);
+    expect(line.ago(here + 1e6)).toBe(1.3787e10);
+    expect(line.seconds(-50)).toBe(line.seconds(0));
   });
   it('hands over from the wide to the close', () => {
     expect(

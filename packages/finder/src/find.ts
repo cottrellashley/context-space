@@ -375,6 +375,26 @@ function near(t: Table, i: number, year: number, eye: Eye): number {
   return byPlace(Math.sqrt(d), eye.edge);
 }
 
+/**
+ * Where each mark is halfway through its time, as points on a ball of radius 1. That is asked of all of them whenever the
+ * view changes, so it is worked out only once.
+ */
+const middles = new WeakMap<Table, Float64Array>();
+function middlesOf(t: Table): Float64Array {
+  let mid = middles.get(t);
+  if (!mid) {
+    mid = new Float64Array(t.count * 3);
+    for (let i = 0; i < t.count; i++) {
+      const [ax, ay, az, bx, by, bz] = ends(t, i);
+      const [px, py, pz] = [ax + bx, ay + by, az + bz];
+      const long = Math.hypot(px, py, pz) || 1;
+      mid.set([px / long, py / long, pz / long], i * 3);
+    }
+    middles.set(t, mid);
+  }
+  return mid;
+}
+
 /** How much it matters at a date, as a power of 2. */
 const muchOf = (t: Table, i: number, year: number): number => {
   const [a, b] = [t.across[i * 2]!, t.across[i * 2 + 1]!];
@@ -436,11 +456,14 @@ function count(
   parts: number[],
   waits: number[],
 ): void {
+  const mid = middlesOf(t);
+  const off = (i: number): number =>
+    Math.hypot(mid[i * 3]! - eye.x, mid[i * 3 + 1]! - eye.y, mid[i * 3 + 2]! - eye.z);
   for (let i = 0; i < t.count; i++) {
     if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT) continue;
     const over = (t.across[i * 2]! + t.across[i * 2 + 1]!) / 2 - wide;
     let much = t.joins[i]! & 4 && !moves(t, i) ? 0 : weigh(over);
-    const here = much > 0 ? near(t, i, (t.from[i]! + t.to[i]!) / 2, eye) : 0;
+    const here = much > 0 ? byPlace(off(i), eye.edge) : 0;
     much *= here;
     if (much <= 0) continue;
     const [from, to, joins] = [t.from[i]!, t.to[i]!, t.joins[i]!];

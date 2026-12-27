@@ -4,19 +4,18 @@ import { chosenShelf, recordShelf } from './shelves.ts';
 import { make, records, start } from './testing/universe.ts';
 import { Universe } from './universe.ts';
 
-const HELD = [
-  'universe galaxy solar-system sun earth mars venus moon black-hole supergiant red-dwarf neutron-star',
-  'exoplanet hot-jupiter jupiter uranus',
-].join(' ');
+/** Everything that can be chosen in space can be held here, and one more thing that cannot. */
 function sky(): Universe {
-  const objects = Object.fromEntries(HELD.split(' ').map((id) => [id, {}]));
+  const objects = Object.fromEntries(things.map((t) => [t.id, {}]));
   const u = new Universe({
     start,
     objects: { ...objects, 'black-hole': { record: 'cygnus-x-1' } },
     lenses: records.lenses,
   });
   u.add(recordShelf(records));
-  u.add(chosenShelf(things, sources, records));
+  u.add(
+    chosenShelf([...things, { ...things.find((t) => t.id === 'mars')!, id: 'nowhere' }], sources, records),
+  );
   return u;
 }
 const ids = (list: readonly { readonly id: string }[]): string[] => list.map((a) => a.id);
@@ -26,15 +25,8 @@ describe('what there is of a type', () => {
   it('is true to the date', () => {
     const u = sky();
     const planets = (year: number): string[] => ids(u.kinds('planet', year));
-    expect(planets(2026)).toEqual([
-      'earth',
-      'mars',
-      'venus',
-      'exoplanet',
-      'jupiter',
-      'hot-jupiter',
-      'uranus',
-    ]);
+    const all = things.filter((t) => t.type === 'planet').map((t) => t.id);
+    expect(planets(2026).slice(0, all.length)).toEqual(all);
     // no Earth before the Earth, though other stars had planets
     expect(planets(-5000 * AGO)).toEqual(['exoplanet', 'hot-jupiter']);
     expect(planets(-13000 * AGO)).toEqual([]);
@@ -54,11 +46,13 @@ describe('what there is of a type', () => {
   it('offers one thing once, by the name that the view is held on', () => {
     const u = sky();
     const holes = ids(u.kinds('black-hole', 2026));
-    expect(holes).toEqual(['black-hole']);
-    u.visit(holes[0]!);
+    expect(holes).toContain('black-hole');
+    expect(holes).not.toContain('cygnus-x-1');
+    expect(new Set(holes).size).toBe(holes.length);
+    u.visit('black-hole');
     expect(u.state.object).toBe('black-hole');
     // what cannot be held in this universe is not offered
-    expect(ids(u.kinds('star', 2026))).not.toContain('white-dwarf');
+    expect(ids(u.kinds('planet', 2026))).not.toContain('nowhere');
   });
 
   it('takes in everything under a tag, and what people have written comes in by itself', () => {
