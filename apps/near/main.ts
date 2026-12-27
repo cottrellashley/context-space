@@ -199,7 +199,7 @@ function write(
         foot.append(
           'From ',
           link,
-          `${source.by ? `, ${source.by}` : ''}, ${source.licence.replace(/-(?=\d)/, ' ')}. `,
+          `${source.by ? `, ${source.by}` : ''}, ${licence(source.licence)}. `,
           mind ?? '',
         );
       }
@@ -207,6 +207,8 @@ function write(
     }),
   );
 }
+const licence = (id: string): string =>
+  id.startsWith('PDM') ? 'public domain' : id.replace('CC-', 'CC ').replace(/-(?=\d)/, ' ');
 const capital = (text: string): string => text.charAt(0).toUpperCase() + text.slice(1);
 
 /** How a count went through the years, with the date marked on it. */
