@@ -1,0 +1,109 @@
+.mind-land {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "TS Roman", serif;
+}
+.mind-land canvas {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+}
+.mind-land canvas:active {
+  cursor: grabbing;
+}
+.mind-land svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.mind-land path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.1;
+}
+.mind-land .mind-newer {
+  stroke-dasharray: 1 4;
+  stroke-linecap: round;
+  stroke-width: 1.6;
+}
+.mind-names {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mind-land button {
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.mind-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 0 2px;
+  font: 14px / 1.15 "TS Roman", serif;
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
+}
+.mind-subject {
+  font: 21px / 1.1 "TS Caps", serif;
+}
+.mind-name:hover span,
+.mind-on span {
+  background: linear-gradient(transparent calc(100% - var(--hl-size)), var(--hi) 0);
+}
+.mind-foot {
+  position: absolute;
+  left: 22px;
+  bottom: 16px;
+  max-width: min(27em, 62%);
+  font-size: 15px;
+  line-height: 1.35;
+  text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper), 0 0 8px var(--paper);
+}
+.mind-foot p {
+  margin: 0;
+}
+.mind-doors {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mind-door {
+  position: absolute;
+  left: 0;
+  top: 0;
+  padding: 1px 6px 2px 4px;
+  font: italic 14px / 1.2 "TS Roman", serif;
+  white-space: nowrap;
+  text-shadow: 0 0 3px var(--paper), 0 0 3px var(--paper), 0 0 6px var(--paper);
+}
+.mind-door:hover {
+  background: linear-gradient(transparent calc(100% - var(--hl-size)), var(--hi) 0);
+}
+.mind-land .mind-circle {
+  stroke: var(--sx-math-line);
+  stroke-dasharray: 5 4;
+}
+.mind-ring {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  color: var(--sx-math-line);
+  font: italic 14px / 1.2 "TS Roman", serif;
+  white-space: nowrap;
+  pointer-events: none;
+}

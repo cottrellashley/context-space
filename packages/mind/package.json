@@ -1,0 +1,9 @@
+{
+  "name": "@hkp/mind",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The world of the mind as a land: every idea is a hill, and the land has a state at every date.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@hkp/engine": "*", "@hkp/look": "*" }
+}
