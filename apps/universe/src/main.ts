@@ -1127,7 +1127,7 @@ function draw(dt: number): void {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: fromSpot(is.ago),
       // the leaf makes room for what is inside it
-      fade: smooth(3.6e5, 9e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
+      fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
     chip.same = { ...chip.same, lamp: [0, 0, 1] };
     if (h < 8e4) list.length = 0;
