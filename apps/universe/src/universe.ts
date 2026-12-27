@@ -2,6 +2,7 @@ import { sources, things } from '@hkp/chosen';
 import { chosenShelf, type Held, recordShelf, Universe } from '@hkp/core';
 import { open } from '@hkp/records';
 import { PLANET_IDS, type PlaceId, places } from './places.ts';
+import { mindShelf, spotIn } from './together.ts';
 
 /** The clock of the picture counts the years before this one, and the universe counts the years of the calendar. */
 export const NOW = 2026;
@@ -37,9 +38,12 @@ export const universe = new Universe({
   start: {
     ...{ object: 'earth', across: 1.3e7, at: [20, 20], lens: 'everything', running: false },
     year: NOW - START,
+    shown: 'both',
   },
   objects,
   lenses: records.lenses,
 });
 universe.add(recordShelf(records));
 universe.add(chosenShelf(things, sources, records));
+universe.add(mindShelf(universe));
+universe.mind.places(spotIn(universe));

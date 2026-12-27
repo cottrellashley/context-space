@@ -5,8 +5,8 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, MindPanel, subjects } from '@hkp/border';
-import { read } from '@hkp/core';
+import { Divide, fieldOf, MindPanel } from '@hkp/border';
+import { MIND, read } from '@hkp/core';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
@@ -68,7 +68,7 @@ import {
 } from './stars.ts';
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 import { telling } from './tellings.ts';
-import { placeFor, subjectOf } from './together.ts';
+import { bodyFor, inMind, notesIn, ofMind, placeFor } from './together.ts';
 import { NOW, records, START, universe } from './universe.ts';
 import { isWorld, rings, storySpans, WORLDS, type WorldId } from './worlds.ts';
 
@@ -468,6 +468,12 @@ function settle(dt: number): void {
     { object: eye.place.id, across: (eye.high * small) / focal, year: NOW - is.ago, at: [lon, lat] },
     { corner: Math.hypot(w, h) / 2 / small, off: focal / small, room: phone ? 26 : 60, stretch: breath },
     !!eye.trip,
+  );
+  const { on, look, going } = mind.view;
+  universe.mind.moved(
+    { object: on === undefined ? MIND : inMind(on), at: [look.x, look.y], across: 1 / look.m },
+    undefined,
+    going,
   );
   const at = moment();
   here_ = labels.filter((l) => l.seen.some((f) => fits(f, at)));
@@ -1078,7 +1084,9 @@ function heading(): { readonly name: string; readonly say: string } {
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
     return telling(moment());
   if (said && !eye.trip) return said;
-  const a = picked === undefined ? undefined : universe.asset(picked);
+  // a subject of the mind is seen here in something that it studies, and only while that is in view
+  const about = ofMind(picked) === undefined ? picked : placeFor(ofMind(picked)!);
+  const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
 platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
@@ -1110,14 +1118,19 @@ side.onchange = () => {
   universe.moved({ page: side.opened ?? null }, undefined, !!eye.trip);
   // a page about a subject moves the mind to it
   const about = side.opened ? mindOf(side.opened) : undefined;
-  if (about && about !== mind.view.picked) mind.view.visit(about);
+  const bound = universe.mind.bound?.object ?? universe.state.mind.object;
+  const spot = about && inMind(about) !== bound ? universe.mind.spot(inMind(about)) : undefined;
+  if (spot) universe.mind.leave({ object: spot.object, at: spot.at, across: spot.across });
 };
 universe.watch(
   (s) => s.page,
   (page) => side.turn(page),
 );
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
-const withNow = (): string => universe.state.picked ?? universe.state.track ?? recorded(eye.place.id);
+const withNow = (): string =>
+  (ofMind(universe.state.picked) === undefined ? universe.state.picked : undefined) ??
+  universe.state.track ??
+  recorded(eye.place.id);
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1129,6 +1142,7 @@ const mindPage = (id: string): string | undefined => pageOf(id, (page) => side.h
 /** The mind, with its own drawing and its own hands. What is done there by hand never moves the universe. */
 const mind = new MindPanel({
   writer: (canvas) => new Names(canvas),
+  over: () => document.querySelectorAll('#side, .side-tab:not([hidden]), .divide canvas'),
   read: (id) => {
     const page = mindPage(id);
     if (page) side.open(page);
@@ -1142,36 +1156,50 @@ const divide = new Divide();
 $('#open').append(mind.root, divide.root);
 stage.addEventListener('pointerdown', () => (divide.busy = 'universe'), true);
 stage.addEventListener('wheel', () => (divide.busy = 'universe'), { capture: true, passive: true });
-/** Goes to something in the universe, or to a field or a subject in the mind as `mind:sets`. Only that world moves. */
+/** Goes to a concept, and both worlds show it, each in its own way. A field or a subject of the mind is `mind:sets`. */
 function goTo(id: string, goal: Parameters<typeof universe.visit>[1] = {}): void {
-  if (!id.startsWith('mind:')) {
-    universe.visit(id, goal);
+  const own = ofMind(id);
+  if (own === undefined) {
+    // it was chosen to be seen, so the universe comes back if the mind has the whole page
+    universe.visit(id, { ...(universe.state.shown === 'mind' && { shown: 'both' }), ...goal });
     return;
   }
   divide.busy = 'mind';
-  if (divide.want === 0) divide.both();
-  mind.view.visit(id.slice(5) || undefined);
+  const body = bodyFor(universe, own);
+  const page = mindPage(own);
+  const { opened } = side;
+  universe.visit(id, {
+    ...(body && { object: body }),
+    ...(universe.state.shown === 'universe' && { shown: 'both' }),
+    // a page about a subject turns to the one that is chosen
+    ...(page && opened && mindOf(opened) && { page }),
+    ...goal,
+  });
 }
-/** The concept that brought the two together last, so that the one that follows does not lead the other. */
-let concept = '';
-const both = (): boolean => divide.want > 0 && divide.want < 1;
-/** The reader chose something in the universe, and the mind goes to the subject that it belongs to. */
-function followed(id: string): void {
-  if (id === concept) return;
-  concept = id;
-  const to = subjectOf(id, records.get(id)?.tags);
-  if (to && both() && to !== mind.view.picked) mind.view.visit(to);
-}
-/** The reader chose a subject in the mind, and the universe goes to where it can be seen, if there is such a place. */
-mind.view.onpick = (id) => {
-  const page = id && mindPage(id);
-  // a page about a subject turns to the one that is chosen
-  if (page && side.opened && mindOf(side.opened) && side.opened !== page) side.open(page);
-  const to = id && subjects.has(id) ? placeFor(id) : undefined;
-  if (!to || !both() || to === concept) return;
-  concept = to;
-  universe.visit(to, { page: universe.state.page ?? null });
+mind.view.onchoose = (id, far) => {
+  if (id !== undefined && universe.asset(id)?.type === 'idea') universe.visit(id);
+  else if (id !== undefined) goTo(inMind(id));
+  else if (far) universe.go({ picked: null, mind: { object: MIND, at: [0, 0], across: 1 } });
+  else {
+    // to touch nothing lets go, and both stay where they are
+    universe.mind.moved({ object: MIND });
+    universe.pick(null);
+  }
 };
+/** The state says where the mind should be looked at, and this carries the eye there. A link that opens the page is there at once. */
+universe.mind.carry(({ object, at, across }) => {
+  mind.view.go(
+    { on: object === undefined ? mind.view.on : ofMind(object), at, across },
+    !!mind.root.hidden || !before,
+  );
+});
+divide.onshare = () => {
+  if (divide.shown !== universe.state.shown) universe.go({ shown: divide.shown });
+};
+universe.watch(
+  (s) => s.shown,
+  (shown) => divide.show(shown),
+);
 /** Shares the page between the two, beside a page that is open. */
 let shared = '';
 function share(): void {
@@ -1204,7 +1232,6 @@ const map = new MiniMap($('#mini'), {
   kinds: kindsAt,
   nearest: nearestTo,
   pick: (id) => {
-    if (!id.startsWith('mind:') && divide.want === 1) divide.both();
     // it goes there at the date that the map shows
     goTo(id, id in places || thereAt(id, is.ago) ? { year: NOW - is.ago } : {});
   },
@@ -1248,19 +1275,11 @@ function keepAddress(link = universe.address): void {
 }
 universe.onstep((left, came) => {
   const next = side.step();
-  // where the reader is in the mind is kept beside the address, until the address has both
-  const at = { mind: mind.view.picked ?? '' };
-  history.replaceState({ ...(history.state as object | null), ...at }, '');
   keepAddress(left);
-  history.pushState({ ...next, ...at }, '', came);
-  const to = universe.state.picked ?? read(came)?.id;
-  if (to) followed(to);
+  history.pushState(next, '', came);
 });
 addEventListener('popstate', () => {
-  const was = (history.state as { mind?: string } | null)?.mind;
   universe.follow(location.hash || '#earth', true);
-  concept = universe.state.picked ?? read(location.hash)?.id ?? '';
-  if (was !== undefined && was !== (mind.view.picked ?? '')) mind.view.visit(was || undefined);
   side.came();
 });
 
@@ -1275,7 +1294,7 @@ function tell(dt = 0): void {
       universe.state.picked ?? '',
       universe.state.track ?? '',
       eye.trip ? eye.trip.to : held,
-      `mind:${(divide.want > 0 && mind.view.picked && fieldOf(mind.view.picked)?.id) || ''}`,
+      `mind:${(divide.want > 0 && mind.view.on && fieldOf(mind.view.on)?.id) || ''}`,
     ],
     ago: is.ago,
     say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
@@ -1319,6 +1338,8 @@ let runNext = false;
 universe.carry(({ object, across, year, at, running }) => {
   const id = (object ?? eye.trip?.to ?? eye.place.id) as PlaceId;
   const stays = object === undefined;
+  // whoever is taken to something wants to see it, whichever way they asked for it
+  if (!stays) map.large = false;
   go_(id, {
     ago: year === undefined ? undefined : NOW - year,
     high: across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined,
@@ -1611,7 +1632,7 @@ function frame(t: number): void {
   settle(dt);
   if (!stage.style.visibility) draw(dt);
   const opened = side.opened && mindOf(side.opened);
-  mind.draw({ dark, dpr: sharp, dt, ink: words.ink, paper: words.paper, opened });
+  mind.draw({ dark, dpr: sharp, dt, ink: words.ink, paper: words.paper, opened, notes: notesIn(universe) });
   divide.draw(dark);
   tell(dt);
   // at rest the address says where this is, so that it can be sent to somebody or come back to
@@ -1637,7 +1658,11 @@ void Promise.all(
 ).then(() => {
   place();
   // a link can lead anywhere, and without one it begins today, with the map
-  if (!universe.follow(location.hash, true)) {
+  // a link that says nothing of a view is only a name, and both worlds show what it is for
+  const whole = !!read(location.hash)?.year;
+  const led = universe.follow(location.hash, true);
+  if (!whole) universe.moved({ shown: 'both' }, undefined, !!eye.trip);
+  if (!led) {
     go_('earth', { ago: 0 });
     acted = 0;
   }
