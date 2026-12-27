@@ -1,273 +1,113 @@
+import { type Thing, thing } from '@hkp/chosen';
 import { clamp } from '@hkp/engine';
 import { add, long, times, unit, type Vec } from '@hkp/solid';
-import { sunWide } from './data.ts';
 import { smooth } from './eye.ts';
 import type { Span } from './pace.ts';
+import { PAIR, SMALL_HOLE } from './places.ts';
 
 /** Metres. */
 export const SUN = 6.957e8;
-export type StarId = 'sun' | 'supergiant' | 'red-dwarf' | 'neutron-star';
+export type StarId = 'sun' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'black-hole';
 
 interface Stage {
   /** Years before today, so what is still to come is below nothing. */
   readonly from: number;
   readonly to: number;
-  /** How long it should take to watch. */
+  /** How long it should take to watch. Nothing, when the end of the star sets the pace. */
   readonly seconds: number;
   readonly say: string;
 }
 /** The end of a star that throws its outer layers away, and what is left in the middle. */
 interface End {
   readonly at: number;
-  /** How fast the layers fly, in metres a second. */
-  readonly speed: number;
   /** The years after which there is more to see in the middle than in the cloud: when to begin to go in, and to be there. */
   readonly calm: readonly [number, number];
-  readonly left: 'white dwarf' | 'neutron star';
+  readonly left: 'white dwarf' | 'neutron star' | 'black hole';
   /** The first years, in which it all happens. */
   readonly first: number;
 }
-interface Life {
+/** What the drawing needs to know of a star beside its history. */
+interface Told {
   readonly name: string;
-  readonly born: number;
-  /** The last moment that there is something to say about. */
+  /** The last moment to go to. */
   readonly last: number;
-  /** When, how wide in Suns, and how hot its face is in kelvin. */
-  readonly keys: readonly (readonly [ago: number, wide: number, kelvin: number])[];
   readonly end: End;
+  /** Where so much happens in a stage that a part of it needs more time: from when until when, and in how many seconds. */
+  readonly slow?: readonly (readonly [from: number, to: number, seconds: number])[];
+}
+interface Life extends Told {
+  readonly born: number;
   readonly stages: readonly Stage[];
 }
 
 const TIP = -7.59e9;
-const LATE = -7.72e9;
-/**
- * Four real stars. Sizes and heats at the corners of each life are published values, and the way between them is only
- * a smooth line. Sources: the Sun, Schröder and Smith (2008), table 1; Betelgeuse, Joyce and others (2020), for its
- * width, heat and mass; red dwarfs, Laughlin, Bodenheimer and Adams (1997); the Crab, its light seen in 1054.
- */
-export const lives: Readonly<Record<StarId, Life>> = {
+const LATE = -7.72715e9;
+const told: Readonly<Record<StarId, Told>> = {
   sun: {
     name: 'The Sun',
-    born: 4.568e9,
     last: -8.4e9,
-    keys: [
-      [4.5e9, 0.89, 5596],
-      [0, 1, 5774],
-      [-2.55e9, 1.11, 5820],
-      [-5.42e9, 1.37, 5751],
-      [-6.6e9, 2.1, 5100],
-      [-7.1e9, 3.4, 4850],
-      [TIP + 2e8, 9, 4500],
-      [TIP + 5e7, 26, 4050],
-      [TIP + 5e6, 83, 3400],
-      [TIP + 8e5, 160, 2950],
-      [TIP, 256, 2602],
-      [TIP - 9e6, 40, 3900],
-      [TIP - 2.6e7, 11.2, 4667],
-      [TIP - 1e8, 13, 4600],
-      [LATE + 1.5e7, 24, 4200],
-      [LATE + 2e6, 80, 3500],
-      [LATE + 1e3, 179, 3467],
-      [LATE, 170, 3500],
-      [LATE - 10, 1.5, 20000],
-      [LATE - 3e3, 0.03, 110000],
-      [LATE - 2e4, 0.0135, 90000],
-      [LATE - 1e8, 0.0125, 20000],
-      [-8.4e9, 0.0123, 9000],
-    ],
-    end: { at: LATE, speed: 2e4, calm: [1.6e4, 6e4], left: 'white dwarf', first: 900 },
-    stages: [
-      {
-        from: 4.5665e9,
-        to: 4.3e9,
-        seconds: 0,
-        say: 'The young Sun shrinks and heats up, until hydrogen begins to burn in its middle.',
-      },
-      {
-        from: 4.3e9,
-        to: -5.42e9,
-        seconds: 22,
-        say: 'It turns hydrogen into helium, and it slowly grows brighter as it does.',
-      },
-      {
-        from: -5.42e9,
-        to: TIP + 6e7,
-        seconds: 12,
-        say: 'The hydrogen in its middle is used up. The middle shrinks and the outside swells.',
-      },
-      {
-        from: TIP + 6e7,
-        to: TIP,
-        seconds: 9,
-        say: 'A red giant. It grows past the paths of Mercury and Venus, and probably takes in the Earth.',
-      },
-      {
-        from: TIP,
-        to: LATE + 1.6e7,
-        seconds: 9,
-        say: 'Helium begins to burn. The Sun shrinks again, and is quiet for a hundred million years.',
-      },
-      { from: LATE + 1.6e7, to: LATE, seconds: 7, say: 'It swells for the last time.' },
-      {
-        from: LATE,
-        to: LATE - 6e4,
-        seconds: 0,
-        say: 'Its outer layers drift away, and the bare middle is left.',
-      },
-      {
-        from: LATE - 6e4,
-        to: -8.4e9,
-        seconds: 14,
-        say: 'A white dwarf: half of the Sun in a ball as small as the Earth. It has nothing left to burn, and only cools.',
-      },
+    end: { at: LATE, calm: [8e4, 2.1e5], left: 'white dwarf', first: 2e4 },
+    slow: [
+      [-7.55e9, -7.585e9, 3],
+      [-7.585e9, -7.5895e9, 4],
+      [-7.5895e9, -7.5912e9, 3],
+      [-7.7235e9, -7.72712e9, 5],
+      [-7.72717e9, -7.727352e9, 6],
     ],
   },
   supergiant: {
     name: 'Betelgeuse',
-    born: 9e6,
-    last: -1.2e5 - 4e3,
-    keys: [
-      [9e6, 9, 31000],
-      [8.8e6, 6.2, 34500],
-      [3e6, 9, 31500],
-      [9e5, 14, 26500],
-      [8e5, 15, 27000],
-      [7.7e5, 90, 11000],
-      [7.4e5, 480, 3800],
-      [6e5, 620, 3650],
-      [0, 764, 3600],
-      [-1e5, 850, 3500],
-      [-1.2e5, 880, 3480],
-      [-1.2e5 - 0.001, 1.72e-5, 1e6],
-      [-2e5, 1.72e-5, 1e6],
-    ],
-    end: { at: -1.2e5, speed: 4e6, calm: [900, 2600], left: 'neutron star', first: 0.3 },
-    stages: [
-      {
-        from: 9e6,
-        to: 9e5,
-        seconds: 14,
-        say: 'Nearly twenty times as heavy as the Sun, so it burns hot and blue, and it will not last long.',
-      },
-      { from: 9e5, to: 7e5, seconds: 7, say: 'Its hydrogen runs out, and it swells into a red supergiant.' },
-      {
-        from: 7e5,
-        to: -1.1e5,
-        seconds: 12,
-        say: 'A red supergiant. In the place of the Sun it would reach almost to Jupiter.',
-      },
-      {
-        from: -1.1e5,
-        to: -1.2e5,
-        seconds: 6,
-        say: 'It will explode one day. Nobody knows when, so the date here is only a guess.',
-      },
-      {
-        from: -1.2e5,
-        to: -1.2e5 - 900,
-        seconds: 0,
-        say: 'Its middle falls in on itself in less than a second, and the rest is thrown out.',
-      },
-      {
-        from: -1.2e5 - 900,
-        to: -1.24e5,
-        seconds: 0,
-        say: 'What is left is probably a neutron star, as heavy as the Sun and as wide as a city.',
-      },
-    ],
+    last: -1.3e5,
+    end: { at: -1e5, calm: [900, 2600], left: 'neutron star', first: 0.3 },
   },
+  // it only fades, and throws nothing off
   'red-dwarf': {
     name: 'Proxima Centauri',
-    born: 4.85e9,
-    last: -4.4e12,
-    keys: [
-      [4.85e9, 0.9, 2900],
-      [4.84e9, 0.45, 2950],
-      [4.7e9, 0.2, 2980],
-      [4.3e9, 0.154, 2990],
-      [0, 0.154, 2990],
-      [-1.5e12, 0.17, 3150],
-      [-3.2e12, 0.19, 3700],
-      [-3.9e12, 0.2, 5000],
-      [-4.05e12, 0.17, 5700],
-      [-4.15e12, 0.06, 5200],
-      [-4.25e12, 0.03, 4200],
-      [-4.4e12, 0.025, 3000],
-    ],
-    end: { at: -9e12, speed: 1, calm: [1, 2], left: 'white dwarf', first: 1 },
-    stages: [
-      {
-        from: 4.85e9,
-        to: 4.3e9,
-        seconds: 6,
-        say: 'Newly made. It takes hundreds of millions of years to shrink to its lasting size.',
-      },
-      {
-        from: 4.3e9,
-        to: -2e9,
-        seconds: 12,
-        say: 'The nearest star to the Sun, and an eighth of its weight. It is cool and dim, and often flares.',
-      },
-      {
-        from: -2e9,
-        to: -3.6e12,
-        seconds: 18,
-        say: 'It uses its fuel so slowly that it lasts for trillions of years. No red dwarf has grown old yet.',
-      },
-      {
-        from: -3.6e12,
-        to: -4.1e12,
-        seconds: 9,
-        say: 'Near its end it does not swell. It only grows hotter, and turns from red towards white.',
-      },
-      { from: -4.1e12, to: -4.4e12, seconds: 9, say: 'Its fuel is gone, and it fades.' },
-    ],
+    last: -5e12,
+    end: { at: Number.NEGATIVE_INFINITY, calm: [1, 2], left: 'white dwarf', first: 1 },
   },
   'neutron-star': {
     name: 'The Crab pulsar',
-    born: 2.2e7,
-    last: 0,
-    keys: [
-      [2.2e7, 5, 23000],
-      [2.17e7, 3.9, 25500],
-      [6e6, 6, 24000],
-      [2.4e6, 9, 21000],
-      [2.1e6, 300, 3900],
-      [1.6e6, 420, 3700],
-      [1e4, 560, 3500],
-      [971.5, 600, 3450],
-      [971.5 - 0.001, 1.72e-5, 1e6],
-      [0, 1.72e-5, 1e6],
-    ],
-    end: { at: 971.5, speed: 1.5e6, calm: [600, 930], left: 'neutron star', first: 0.3 },
-    stages: [
-      {
-        from: 2.2e7,
-        to: 2.4e6,
-        seconds: 13,
-        say: 'It began as a blue star, about ten times as heavy as the Sun.',
-      },
-      {
-        from: 2.4e6,
-        to: 971.5,
-        seconds: 11,
-        say: 'It has swollen into a red supergiant, and is near its end.',
-      },
-      {
-        from: 971.5,
-        to: 971.5 - 600,
-        seconds: 0,
-        say: 'In 1054 people in China wrote down a new star, bright enough to be seen by day. This was it.',
-      },
-      {
-        from: 971.5 - 600,
-        to: 0,
-        seconds: 0,
-        say: 'A neutron star, heavier than the Sun and about 24 kilometres wide. It turns 30 times each second, and is slowed here.',
-      },
+    last: -2e7,
+    end: { at: 972, calm: [600, 930], left: 'neutron star', first: 0.3 },
+    // it swells in a few hundred thousand years, after nearly thirty million of calm
+    slow: [[3.55e6, 3.1e6, 4]],
+  },
+  // nothing is thrown off: the core falls in, and the rest goes with it
+  'black-hole': {
+    name: 'Cygnus X-1',
+    last: -2e6,
+    end: { at: 5e4, calm: [600, 1.5e4], left: 'black hole', first: 1000 },
+    slow: [
+      [6.7e5, 6.47e5, 2],
+      [6.47e5, 6.4e5, 5],
+      [6.4e5, 6e5, 3],
+      [7e4, 5e4, 4],
     ],
   },
 };
+const storyOf = (id: StarId): Thing => thing(id)!;
+/** Four real stars. Their stages, widths, heats and clouds are the sourced histories in `packages/chosen`. */
+export const lives = Object.fromEntries(
+  (Object.keys(told) as StarId[]).map((id): [StarId, Life] => {
+    const t = storyOf(id);
+    const { last, end } = told[id];
+    const stages = t.stages
+      // the words about its end begin when the drawing of it does
+      .map((s) => (s.looks === 'burst' || (id === 'sun' && s.id === 'nebula') ? { ...s, at: end.at } : s))
+      .filter((s) => s.at > last)
+      .map(
+        (s, i, all): Stage => ({
+          from: s.at,
+          to: all[i + 1]?.at ?? last,
+          // the Sun is made together with its planets, and they say how fast that goes
+          seconds: s.looks === 'burst' || (id === 'sun' && s.at > 4.53e9) ? 0 : s.watch,
+          say: s.say,
+        }),
+      );
+    return [id, { ...told[id], born: t.began, stages }];
+  }),
+) as Record<StarId, Life>;
 export const isStar = (id: string): id is StarId => id in lives;
 
 /** A smooth line through points that never goes past any of them. */
@@ -297,37 +137,64 @@ function through(points: readonly (readonly [number, number])[]): (x: number) =>
     );
   };
 }
-const lines = Object.fromEntries(
-  Object.entries(lives).map(([id, l]) => [
-    id,
-    [1, 2].map((k) => through(l.keys.map((p) => [-p[0], Math.log(p[k]!)] as const))),
-  ]),
-) as unknown as Record<StarId, [(x: number) => number, (x: number) => number]>;
+/** A line through an amount of the history, in the logarithm, because these go through many sizes. */
+function amount(id: StarId, of: 'across' | 'kelvin' | 'cloud'): (ago: number) => number {
+  const keys = (storyOf(id).amounts[of]?.keys ?? []).filter((k) => k[1] !== null);
+  if (!keys.length) return () => 0;
+  const line = through(keys.map((k) => [-k[0], Math.log(k[1]!)] as const));
+  return (ago) => Math.exp(line(-ago));
+}
+const each = (of: 'across' | 'kelvin' | 'cloud'): Record<StarId, (ago: number) => number> =>
+  Object.fromEntries((Object.keys(told) as StarId[]).map((id) => [id, amount(id, of)])) as Record<
+    StarId,
+    (ago: number) => number
+  >;
+const [across, heat_, clouds] = [each('across'), each('kelvin'), each('cloud')];
 
 /** Half of its width in metres, for the star itself or for what is left of it. */
-export function wide(id: StarId, ago: number): number {
-  if (id === 'sun' && ago > 4.5e9) return SUN * sunWide(ago);
-  return SUN * Math.exp(lines[id][0](-ago));
-}
-export const kelvin = (id: StarId, ago: number): number => Math.exp(lines[id][1](-ago));
-const YEAR = 3.15576e7;
+export const wide = (id: StarId, ago: number): number => across[id](ago) / 2;
+export const kelvin = (id: StarId, ago: number): number => heat_[id](ago);
+/** Whether its end has come, so that only its cloud and its middle are left. */
+export const over = (id: StarId, ago: number): boolean => ago < lives[id].end.at;
 /** How far the outer layers have come since they were thrown off, or nothing. */
-export function cast(id: StarId, ago: number): number {
-  const { at, speed } = lives[id].end;
-  return ago < at ? (at - ago) * YEAR * speed + wide(id, at + 1e-9) * 0.5 : 0;
+export const cast = (id: StarId, ago: number): number => (over(id, ago) ? clouds[id](ago) / 2 : 0);
+/** How much can still be seen of the cloud. After the last date that is known for it, it thins away. */
+export function haze(id: StarId, ago: number): number {
+  const { at } = lives[id].end;
+  const known = storyOf(id).amounts.cloud?.keys.findLast((k) => k[1] !== null)?.[0];
+  if (known === undefined || !over(id, ago)) return 0;
+  return smooth((at - known) * 3, (at - known) * 0.8, at - ago);
 }
 /** How much of the Sun's weight it still has, which is how tightly it holds its planets. */
 export const weight = (ago: number): number =>
   1 - 0.332 * smooth(TIP + 6e6, TIP, ago) - 0.122 * smooth(LATE + 3e6, LATE, ago);
+
+// ---- the star beside the black hole
+const ALONE = -1.3e6;
+/** How far apart the two are. Only the last distance is measured: they were further apart while the first was so wide. */
+export const apart = (ago: number): number => PAIR.apart * (1 + 1.1 * smooth(6.1e5, 6.5e5, ago));
+/** Half the width of the other star. It has grown to what is measured now, and in the end it falls in as well. */
+export const mateWide = (ago: number): number =>
+  ago < ALONE ? 0 : PAIR.wide * (0.45 + 0.55 * smooth(4.7e6, 0, ago));
+/** How much gas goes from one to the other: above nothing it falls to the hole, and below it falls to the other star. */
+export const flow = (ago: number): number =>
+  smooth(5e4, 4.6e4, ago) * smooth(ALONE, ALONE + 5e4, ago) -
+  smooth(6.6e5, 6.5e5, ago) * smooth(6e5, 6.3e5, ago);
 
 /** How far off the eye should stand to see what matters about it at that moment. */
 export function stand(id: StarId, ago: number): number {
   const L = lives[id];
   const r0 = wide(id, id === 'sun' ? 0 : L.born * 0.5);
   const body = (r: number): number => 4.3 * r0 * (r / r0) ** 0.9;
+  const { at, calm, left } = L.end;
+  if (left === 'black hole') {
+    // far enough off for both stars, and then close to the one that has gone dark
+    const both = apart(ago) * 4.9;
+    const u = smooth(calm[0], calm[1], at - ago);
+    return Math.exp(Math.log(both) * (1 - u) + Math.log(SMALL_HOLE * 26) * u);
+  }
   const out = cast(id, ago);
   if (!out) return body(wide(id, ago));
-  const { at, calm, left } = L.end;
   const before = body(wide(id, at + 1e-9));
   const close = left === 'neutron star' ? 1.3e5 : wide(id, ago) * 4.5;
   const cloud = Math.max(before, out * 2.9);
@@ -339,6 +206,7 @@ export function spansOf(id: StarId): readonly Span[] {
   const out: Span[] = L.stages
     .filter((s) => s.seconds)
     .map((s) => ({ from: s.from, to: s.to, speed: (s.from - s.to) / s.seconds }));
+  for (const [from, to, seconds] of L.slow ?? []) out.push({ from, to, speed: (from - to) / seconds });
   if (L.end.at > L.last)
     out.push({
       from: L.end.at + L.end.first * 0.4,
@@ -369,6 +237,55 @@ const cross3 = (a: Vec, b: Vec): Vec => [
   a[2] * b[0] - a[0] * b[2],
   a[0] * b[1] - a[1] * b[0],
 ];
+/**
+ * Gas that goes from one of a pair to the other, with the hole in the middle and the other star at 1 along the first
+ * axis. `way` is 1 when the hole takes it and winds it into a ring, and -1 when the other star does.
+ */
+export function torn(sec: number, way: number, from: number): Float32Array {
+  const g: number[] = [];
+  const put = (p: Vec, d: Vec, half: number, wide_: number, dark: number, heat: number): void => {
+    g.push(...p, ...unit(d), half, wide_, dark, heat);
+  };
+  const RING = 0.17;
+  /** The way of the gas: straight at first, and then bent aside by the turning of the pair. */
+  const at = (u: number): Vec => {
+    const x = way > 0 ? from + (RING * 0.8 - from) * u : from + (1 - from) * u;
+    return [x, 0, (way > 0 ? 0.2 : -0.14) * Math.sin(u * Math.PI * 0.86) * (way > 0 ? u : 1)];
+  };
+  for (let i = 0; i < 420; i++) {
+    const u = (hash(i, 21) + sec * (0.1 + 0.05 * hash(i, 22))) % 1;
+    const loose = 0.075 * (1 - u) ** 1.2 + 0.012;
+    const off: Vec = [0, (hash(i, 23) - 0.5) * loose * 2, (hash(i, 24) - 0.5) * loose * 2];
+    const p = at(u);
+    const q = at(Math.min(1, u + 0.02));
+    const ends = Math.min(1, u * 8, (1 - u) * 8);
+    put(
+      add(p, off),
+      add(q, p, -1),
+      0.01 + 0.02 * hash(i, 25),
+      1.2,
+      0.85 * ends,
+      0.15 + 0.6 * u * hash(i, 26),
+    );
+  }
+  if (way > 0)
+    for (let i = 0; i < 1100; i++) {
+      const r = RING * (0.05 + 0.95 * hash(i, 31) ** 0.8);
+      const a = -(hash(i, 32) * TAU + (sec * 0.028) / r ** 1.5);
+      const [c, s] = [Math.cos(a), Math.sin(a)];
+      const y = (hash(i, 33) - 0.5) * 0.12 * r;
+      const heat = clamp(1.05 - r / RING + 0.25 * hash(i, 34), 0.1, 1);
+      put(
+        [c * r, y, -s * r],
+        [s, 0, c],
+        (0.05 + 0.16 * hash(i, 35)) * r,
+        1.1 + 0.6 * hash(i, 36),
+        0.85,
+        heat,
+      );
+    }
+  return new Float32Array(g);
+}
 /** A rolling field. The threads of a burst star lie where it goes through nothing, so they join up into a net. */
 const field = (p: Vec, k: number): number =>
   Math.sin(p[0] * 4.1 + 1.7 * Math.sin(p[1] * 3.3 + k)) +

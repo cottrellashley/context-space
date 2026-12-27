@@ -1,0 +1,3049 @@
+{
+ "about": "New curves and moments for the story of life, to be merged with those in early.json. Pages were read through a tool that takes the text out of a page and answers questions about it, so check a figure against its paper before it is put in front of a reader. Sources that early.json, gathered.json or the phases file already held keep the reading they had there and were not opened again. The counts of trilobites, corals and jawed fish are ours, made from Sepkoski's list in the same way as the count of sea animals, and the method gives the same totals as that curve. Many single dates rest on Wikipedia's timeline, which is a list made from other works, so all of these are marked modelled. Where a source names only a part of a period, the dates are ours from the time chart. Not found: gene or genome counts for groups in a table that could be opened, numbers of land plants, insects and four-legged animals through time, and a history of photosynthesis in numbers. The spread of C4 grass is already in the moment called grasslands and is not repeated.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "bar-on-2018": {
+   "cite": "Bar-On Y.M., Phillips R. & Milo R., 2018, The biomass distribution on Earth, PNAS 115",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6016768",
+   "licence": null,
+   "read": "full"
+  },
+  "bbg-trees": {
+   "cite": "Brooklyn Botanic Garden, Great moments in plant evolution, part 2: the origin of trees and forests",
+   "url": "https://www.bbg.org/article/great_moments_in_plant_evolution_part_2_the_origin_of_trees_and_forests",
+   "licence": null,
+   "read": "full"
+  },
+  "betts-2018": {
+   "cite": "Betts H.C. et al., 2018, Integrated genomic and fossil evidence illuminates life's early evolution and eukaryote origin, Nature Ecology & Evolution",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6152910",
+   "licence": null,
+   "read": "full"
+  },
+  "burgess-2015": {
+   "cite": "Burgess S.D. & Bowring S.A., 2015, High-precision geochronology confirms voluminous magmatism before, during, and after Earth's most severe extinction, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4643808",
+   "licence": null,
+   "read": "full"
+  },
+  "ceballos-2015": {
+   "cite": "Ceballos G. et al., 2015, Accelerated modern human-induced species losses: entering the sixth mass extinction, Science Advances 1",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4640606",
+   "licence": null,
+   "read": "full"
+  },
+  "clapham-2012": {
+   "cite": "Clapham M.E. & Karr J.A., 2012, Environmental and biotic controls on the evolutionary history of insect body size, PNAS 109",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3390886",
+   "licence": null,
+   "read": "full"
+  },
+  "durbin-2026": {
+   "cite": "Durbin O.L. et al., 2026, Re-evaluating molecular clock maximum age calibrations revives pre-Ediacaran divergence estimates for animals, Science Advances, read through the University of Oxford news page",
+   "url": "https://www.ox.ac.uk/news/2026-09-23-new-study-suggests-animals-may-have-evolved-vastly-earlier-than-fossil-evidence",
+   "licence": null,
+   "read": "full"
+  },
+  "gumsley-2017": {
+   "cite": "Gumsley A.P. et al., 2017, Timing and tempo of the Great Oxidation Event, PNAS",
+   "url": "https://portal.research.lu.se/en/publications/timing-and-tempo-of-the-great-oxidation-event/",
+   "licence": null,
+   "read": "abstract"
+  },
+  "hoffman-2017": {
+   "cite": "Hoffman P.F. et al., 2017, Snowball Earth climate dynamics and Cryogenian geology-geobiology, Science Advances",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5677351",
+   "licence": null,
+   "read": "full"
+  },
+  "judd-2024": {
+   "cite": "Judd E.J. et al., 2024, A 485-million-year history of Earth's surface temperature, Science (PhanDA_GMSTandCO2_percentiles.csv)",
+   "url": "https://github.com/EJJudd/PhanDA",
+   "licence": "No licence stated in the repository",
+   "read": "dataset"
+  },
+  "krissansen-totton-2018": {
+   "cite": "Krissansen-Totton J., Arney G. & Catling D.C., 2018, Constraining the climate and ocean pH of the early Earth with a geological carbon cycle model, PNAS",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5910859",
+   "licence": null,
+   "read": "full"
+  },
+  "mills-2020": {
+   "cite": "Mills D.B., 2020, The origin of phagocytosis in Earth history, Interface Focus 10 (first 100,000 characters read)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7333901",
+   "licence": null,
+   "read": "full"
+  },
+  "mills-2023": {
+   "cite": "Mills B.J.W. et al., 2023, Evolution of atmospheric O2 through the Phanerozoic, revisited, Annual Review of Earth and Planetary Sciences",
+   "url": "https://doi.org/10.1146/annurev-earth-032320-095425",
+   "licence": null,
+   "read": "abstract"
+  },
+  "montanez-2016": {
+   "cite": "Montanez I.P., 2016, A Late Paleozoic climate window of opportunity, PNAS 113, 2334-2336",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4780642",
+   "licence": null,
+   "read": "full"
+  },
+  "moody-2024": {
+   "cite": "Moody E.R.R. et al., 2024, The nature of the last universal common ancestor and its impact on the early Earth system, Nature Ecology & Evolution 8",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11383801/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "moon-2023": {
+   "cite": "Moon J., Caron J.-B. & Moysiuk J., 2023, A macroscopic free-swimming medusa from the middle Cambrian Burgess Shale, Proceedings of the Royal Society B 290",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10394413",
+   "licence": null,
+   "read": "full"
+  },
+  "noaa-2026": {
+   "cite": "NOAA Global Monitoring Laboratory, 2026, Trends in atmospheric carbon dioxide, global monthly mean",
+   "url": "https://gml.noaa.gov/ccgg/trends/global.html",
+   "licence": null,
+   "read": "full"
+  },
+  "omran-2020": {
+   "cite": "Omran A. & Pasek M., 2020, A constructive way to think about different hydrothermal environments for the origins of life, Life 10, 36",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7235985",
+   "licence": null,
+   "read": "full"
+  },
+  "osborne-2004": {
+   "cite": "Osborne C.P. et al., 2004, Biophysical constraints on the origin of leaves inferred from the fossil record, PNAS 101, 10360-10362",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC478576",
+   "licence": null,
+   "read": "full"
+  },
+  "owid-extinctions": {
+   "cite": "Our World in Data, mass extinctions (species loss from Barnosky et al. 2011, Nature 471)",
+   "url": "https://ourworldindata.org/mass-extinctions",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "owid-forest": {
+   "cite": "Our World in Data, The world has lost one-third of its forest, but an end of deforestation is possible",
+   "url": "https://ourworldindata.org/world-lost-one-third-forests",
+   "licence": null,
+   "read": "full"
+  },
+  "owid-mammals": {
+   "cite": "Our World in Data, Wild mammals and birds: biomass (reports Barnosky 2008 and Greenspoon et al. 2023 and 2025)",
+   "url": "https://ourworldindata.org/wild-mammals-birds-biomass",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "sandom-2014": {
+   "cite": "Sandom C. et al., 2014, Global late Quaternary megafauna extinctions linked to humans, not climate change, Proceedings of the Royal Society B 281",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4071532",
+   "licence": null,
+   "read": "full"
+  },
+  "sciencedaily-2007": {
+   "cite": "ScienceDaily, 2007, on whole fossils of the tree Wattieza (reports a paper in Nature, 19 April 2007)",
+   "url": "https://sciencedaily.com/releases/2007/04/070418130435.htm",
+   "licence": null,
+   "read": "full"
+  },
+  "sepkoski-2002": {
+   "cite": "Sepkoski J.J., 2002, A compendium of fossil marine animal genera, Bulletins of American Paleontology 363, read as the R package sepkoski by L.A. Jones (stage ages as set in the package)",
+   "url": "https://github.com/palaeoverse/sepkoski",
+   "licence": "GPL-3.0 (package); counts here are our own, the file is not copied",
+   "read": "dataset"
+  },
+  "smith-2010": {
+   "cite": "Smith F.A. et al., 2010, The evolution of maximum body size of terrestrial mammals, Science 330",
+   "url": "https://spot.colorado.edu/~mccainc/PDFs/Smith%20et%20al.%202010.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "sperling-2022": {
+   "cite": "Sperling E.A. et al., 2022, Breathless through time, Biological Bulletin",
+   "url": "https://doi.org/10.1086/721754",
+   "licence": null,
+   "read": "full"
+  },
+  "sprain-2019": {
+   "cite": "Sprain C.J. et al., 2019, The eruptive tempo of Deccan volcanism in relation to the Cretaceous-Paleogene boundary, Science",
+   "url": "https://par.nsf.gov/servlets/purl/10111636",
+   "licence": null,
+   "read": "full"
+  },
+  "strassert-2021": {
+   "cite": "Strassert J.F.H. et al., 2021, A molecular timescale for eukaryote evolution with implications for the origin of red algal-derived plastids, Nature Communications 12 (first 100,000 characters read)",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7994803",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "terrestrialization-2024": {
+   "cite": "Terrestrialization: toward a shared framework for ecosystem evolution, Paleobiology, 2024 (first 100,000 characters read)",
+   "url": "https://www.cambridge.org/core/product/7F656344D6FA2FBCE2A305F381F9F642/core-reader",
+   "licence": null,
+   "read": "full"
+  },
+  "wikipedia-general-sherman": {
+   "cite": "Wikipedia, General Sherman (tree)",
+   "url": "https://en.wikipedia.org/wiki/General_Sherman_(tree)",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  },
+  "wikipedia-timeline": {
+   "cite": "Wikipedia, Timeline of the evolutionary history of life",
+   "url": "https://en.wikipedia.org/wiki/Timeline_of_life",
+   "licence": "CC BY-SA 4.0 (text, not copied)",
+   "read": "full"
+  }
+ },
+ "assets": {
+  "life": {
+   "curves": {
+    "tallest_plant": {
+     "label": "Tallest plant on land",
+     "unit": "metres",
+     "meaning": "Height of the tallest known land plant of each time. Early heights are from stems and stumps, and between the points the line is ours.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 469,
+       "value": 0.005,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": "terrestrialization-2024",
+       "note": "The source says millimetres at the start and gives no figure; the value is ours"
+      },
+      {
+       "ma": 423,
+       "value": 0.5,
+       "low": null,
+       "high": 1,
+       "confidence": "guess",
+       "source": "terrestrialization-2024",
+       "note": "Upright stems of the late Silurian were under a metre; the value is ours"
+      },
+      {
+       "ma": 407.6,
+       "value": 0.5,
+       "low": 0.2,
+       "high": 0.5,
+       "confidence": "modelled",
+       "source": "terrestrialization-2024",
+       "note": "Most Early Devonian plants stood 20 to 50 cm"
+      },
+      {
+       "ma": 400,
+       "value": 3,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bbg-trees",
+       "note": "Some plants reached about 10 feet by the end of the Early Devonian"
+      },
+      {
+       "ma": 385,
+       "value": 8,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sciencedaily-2007",
+       "note": "Wattieza, from whole fossils"
+      },
+      {
+       "ma": 372,
+       "value": 30,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "bbg-trees",
+       "note": "Archaeopteris could reach about 100 feet; the date is late in its range"
+      },
+      {
+       "ma": 0,
+       "value": 83.8,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "wikipedia-general-sherman",
+       "note": "The giant sequoia General Sherman. Some living coast redwoods are taller, and were not looked up"
+      }
+     ]
+    },
+    "forest_share": {
+     "label": "Land that is forest",
+     "unit": "percent of habitable land",
+     "meaning": "Forest as a share of land that is not ice or desert. The two middle points are our sums from the share of the loss that had happened by then.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 0.01,
+       "value": 57,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-forest",
+       "note": "About 6 billion hectares"
+      },
+      {
+       "ma": 0.005,
+       "value": 55.1,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-forest",
+       "note": "Our sum: a tenth of the loss came before this"
+      },
+      {
+       "ma": 0.000126,
+       "value": 47.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-forest",
+       "note": "The year 1900. Our sum: half of the loss came before this"
+      },
+      {
+       "ma": 3e-06,
+       "value": 38,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "owid-forest",
+       "note": "The year 2023, about 4 billion hectares"
+      }
+     ]
+    },
+    "heaviest_land_mammal": {
+     "label": "Heaviest land mammal",
+     "unit": "kilograms",
+     "meaning": "A growth curve fitted by the authors to the largest land mammal of each age, worked out here from their equation. The largest known single kinds, at about 17 tonnes, stand above it.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 66,
+       "value": 6.92,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "The curve starts here, soon after the asteroid"
+      },
+      {
+       "ma": 60,
+       "value": 123.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation"
+      },
+      {
+       "ma": 55,
+       "value": 575.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation"
+      },
+      {
+       "ma": 50,
+       "value": 1610.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation"
+      },
+      {
+       "ma": 42.9,
+       "value": 4010.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "Where growth slows, near 4,850 kg in the paper"
+      },
+      {
+       "ma": 34,
+       "value": 7350.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation. Indricotherium soon passes it, at about 17,000 kg"
+      },
+      {
+       "ma": 20,
+       "value": 10900.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation"
+      },
+      {
+       "ma": 10,
+       "value": 12100.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation"
+      },
+      {
+       "ma": 1,
+       "value": 12600.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "smith-2010",
+       "note": "From the equation; the loss of the last giants is not in it"
+      }
+     ]
+    },
+    "wild_land_mammals": {
+     "label": "Weight of wild land mammals",
+     "unit": "million tonnes, living weight",
+     "meaning": "All wild mammals on land weighed together.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 0.1,
+       "value": 120,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-mammals",
+       "note": "Before most of the great losses"
+      },
+      {
+       "ma": 0.01,
+       "value": 90,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-mammals",
+       "note": "The page names no paper for this figure"
+      },
+      {
+       "ma": 0.000176,
+       "value": 50,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-mammals",
+       "note": "The year 1850; very uncertain"
+      },
+      {
+       "ma": 3e-06,
+       "value": 22,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "owid-mammals",
+       "note": "Now. A second study has a sevenfold fall since before the great losses, and this line has less"
+      }
+     ]
+    },
+    "extinction_rate": {
+     "label": "How fast backboned animals die out",
+     "unit": "times the usual rate",
+     "meaning": "Rate of loss of vertebrate species, against a usual rate of 2 in each 10,000 species in 100 years. It counts kinds that are probably gone too. Rates between 1500 and 1900 are our sum from the two counts in the table.",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 0.012,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "The usual rate, by definition; earlier losses caused by people are not counted here"
+      },
+      {
+       "ma": 0.000527,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "guess",
+       "source": null,
+       "note": "Before records begin"
+      },
+      {
+       "ma": 0.000526,
+       "value": 4.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "ceballos-2015",
+       "note": "The year 1500. Our sum: 140 of 39,223 kinds in 400 years"
+      },
+      {
+       "ma": 0.000127,
+       "value": 4.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "ceballos-2015",
+       "note": "The same, up to 1900"
+      },
+      {
+       "ma": 0.000126,
+       "value": 53,
+       "low": 22,
+       "high": 53,
+       "confidence": "modelled",
+       "source": "ceballos-2015",
+       "note": "Since 1900: 477 kinds lost where 9 were expected; 22 if only sure losses count"
+      },
+      {
+       "ma": 1.2e-05,
+       "value": 53,
+       "low": 22,
+       "high": 53,
+       "confidence": "modelled",
+       "source": "ceballos-2015",
+       "note": "The year 2014, when the count was made"
+      }
+     ]
+    },
+    "trilobite_genera": {
+     "label": "Kinds of trilobite",
+     "unit": "genera",
+     "meaning": "Genera of trilobites known to cross each boundary. It is counted by us in the same way as the kinds of sea animal, with no correction for lost rock.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 538.8,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Fortunian"
+      },
+      {
+       "ma": 529.0,
+       "value": 31,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 2"
+      },
+      {
+       "ma": 521.0,
+       "value": 46,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 3"
+      },
+      {
+       "ma": 514.0,
+       "value": 53,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 4"
+      },
+      {
+       "ma": 509.0,
+       "value": 69,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wuliuan"
+      },
+      {
+       "ma": 504.5,
+       "value": 150,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Drumian"
+      },
+      {
+       "ma": 500.5,
+       "value": 161,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Guzhangian"
+      },
+      {
+       "ma": 497.0,
+       "value": 87,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Paibian"
+      },
+      {
+       "ma": 494.0,
+       "value": 155,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Jiangshanian"
+      },
+      {
+       "ma": 489.5,
+       "value": 235,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Stage 10"
+      },
+      {
+       "ma": 485.4,
+       "value": 58,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tremadocian"
+      },
+      {
+       "ma": 477.7,
+       "value": 145,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Floian"
+      },
+      {
+       "ma": 470.0,
+       "value": 137,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Dapingian"
+      },
+      {
+       "ma": 467.3,
+       "value": 106,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Darriwilian"
+      },
+      {
+       "ma": 458.4,
+       "value": 191,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sandbian"
+      },
+      {
+       "ma": 453.0,
+       "value": 169,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Katian"
+      },
+      {
+       "ma": 445.3,
+       "value": 217,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Ordovician, first blow, so the fall shows as sudden"
+      },
+      {
+       "ma": 445.2,
+       "value": 131,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hirnantian"
+      },
+      {
+       "ma": 443.8,
+       "value": 50,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rhuddanian"
+      },
+      {
+       "ma": 440.8,
+       "value": 78,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aeronian"
+      },
+      {
+       "ma": 438.5,
+       "value": 80,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Telychian"
+      },
+      {
+       "ma": 433.4,
+       "value": 85,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sheinwoodian"
+      },
+      {
+       "ma": 430.5,
+       "value": 91,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Homerian"
+      },
+      {
+       "ma": 427.4,
+       "value": 89,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gorstian"
+      },
+      {
+       "ma": 425.6,
+       "value": 84,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ludfordian"
+      },
+      {
+       "ma": 423.0,
+       "value": 78,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pridoli"
+      },
+      {
+       "ma": 419.2,
+       "value": 61,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lochkovian"
+      },
+      {
+       "ma": 410.8,
+       "value": 105,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pragian"
+      },
+      {
+       "ma": 407.6,
+       "value": 120,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Emsian"
+      },
+      {
+       "ma": 393.3,
+       "value": 118,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Eifelian"
+      },
+      {
+       "ma": 387.7,
+       "value": 62,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Givetian"
+      },
+      {
+       "ma": 382.7,
+       "value": 17,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Frasnian"
+      },
+      {
+       "ma": 372.3,
+       "value": 27,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the Late Devonian, so the fall shows as sudden"
+      },
+      {
+       "ma": 372.2,
+       "value": 9,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Famennian"
+      },
+      {
+       "ma": 358.9,
+       "value": 8,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tournaisian"
+      },
+      {
+       "ma": 346.7,
+       "value": 39,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Visean"
+      },
+      {
+       "ma": 330.9,
+       "value": 28,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serpukhovian"
+      },
+      {
+       "ma": 323.2,
+       "value": 13,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bashkirian"
+      },
+      {
+       "ma": 315.2,
+       "value": 16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Moscovian"
+      },
+      {
+       "ma": 307.0,
+       "value": 13,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kasimovian"
+      },
+      {
+       "ma": 303.7,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gzhelian"
+      },
+      {
+       "ma": 298.9,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Asselian"
+      },
+      {
+       "ma": 293.52,
+       "value": 15,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sakmarian"
+      },
+      {
+       "ma": 290.1,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Artinskian"
+      },
+      {
+       "ma": 283.5,
+       "value": 12,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kungurian"
+      },
+      {
+       "ma": 273.01,
+       "value": 14,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Roadian"
+      },
+      {
+       "ma": 266.9,
+       "value": 16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wordian"
+      },
+      {
+       "ma": 264.28,
+       "value": 15,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Capitanian"
+      },
+      {
+       "ma": 259.51,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wuchiapingian"
+      },
+      {
+       "ma": 254.14,
+       "value": 3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Changhsingian"
+      },
+      {
+       "ma": 252.002,
+       "value": 3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Permian, so the fall shows as sudden"
+      },
+      {
+       "ma": 251.902,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Induan"
+      }
+     ]
+    },
+    "coral_genera": {
+     "label": "Kinds of coral",
+     "unit": "genera",
+     "meaning": "Genera of corals and their close kin known to cross each boundary. It is counted by us in the same way as the kinds of sea animal, with no correction for lost rock. The old corals end with the Permian and other kinds build later.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 485.4,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tremadocian"
+      },
+      {
+       "ma": 477.7,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Floian"
+      },
+      {
+       "ma": 470.0,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Dapingian"
+      },
+      {
+       "ma": 467.3,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Darriwilian"
+      },
+      {
+       "ma": 458.4,
+       "value": 17,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sandbian"
+      },
+      {
+       "ma": 453.0,
+       "value": 71,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Katian"
+      },
+      {
+       "ma": 445.3,
+       "value": 136,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Ordovician, first blow, so the fall shows as sudden"
+      },
+      {
+       "ma": 445.2,
+       "value": 78,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hirnantian"
+      },
+      {
+       "ma": 443.8,
+       "value": 38,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rhuddanian"
+      },
+      {
+       "ma": 440.8,
+       "value": 76,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aeronian"
+      },
+      {
+       "ma": 438.5,
+       "value": 83,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Telychian"
+      },
+      {
+       "ma": 433.4,
+       "value": 89,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sheinwoodian"
+      },
+      {
+       "ma": 430.5,
+       "value": 75,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Homerian"
+      },
+      {
+       "ma": 427.4,
+       "value": 88,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gorstian"
+      },
+      {
+       "ma": 425.6,
+       "value": 68,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ludfordian"
+      },
+      {
+       "ma": 423.0,
+       "value": 78,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pridoli"
+      },
+      {
+       "ma": 419.2,
+       "value": 68,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lochkovian"
+      },
+      {
+       "ma": 410.8,
+       "value": 97,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pragian"
+      },
+      {
+       "ma": 407.6,
+       "value": 128,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Emsian"
+      },
+      {
+       "ma": 393.3,
+       "value": 153,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Eifelian"
+      },
+      {
+       "ma": 387.7,
+       "value": 150,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Givetian"
+      },
+      {
+       "ma": 382.7,
+       "value": 92,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Frasnian"
+      },
+      {
+       "ma": 372.3,
+       "value": 129,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the Late Devonian, so the fall shows as sudden"
+      },
+      {
+       "ma": 372.2,
+       "value": 34,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Famennian"
+      },
+      {
+       "ma": 358.9,
+       "value": 51,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tournaisian"
+      },
+      {
+       "ma": 346.7,
+       "value": 86,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Visean"
+      },
+      {
+       "ma": 330.9,
+       "value": 92,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serpukhovian"
+      },
+      {
+       "ma": 323.2,
+       "value": 56,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bashkirian"
+      },
+      {
+       "ma": 315.2,
+       "value": 78,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Moscovian"
+      },
+      {
+       "ma": 307.0,
+       "value": 67,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kasimovian"
+      },
+      {
+       "ma": 303.7,
+       "value": 64,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gzhelian"
+      },
+      {
+       "ma": 298.9,
+       "value": 51,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Asselian"
+      },
+      {
+       "ma": 293.52,
+       "value": 74,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sakmarian"
+      },
+      {
+       "ma": 290.1,
+       "value": 63,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Artinskian"
+      },
+      {
+       "ma": 283.5,
+       "value": 63,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kungurian"
+      },
+      {
+       "ma": 273.01,
+       "value": 53,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Roadian"
+      },
+      {
+       "ma": 266.9,
+       "value": 56,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wordian"
+      },
+      {
+       "ma": 264.28,
+       "value": 54,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Capitanian"
+      },
+      {
+       "ma": 259.51,
+       "value": 39,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wuchiapingian"
+      },
+      {
+       "ma": 254.14,
+       "value": 25,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Changhsingian"
+      },
+      {
+       "ma": 252.002,
+       "value": 25,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Permian, so the fall shows as sudden"
+      },
+      {
+       "ma": 251.902,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Induan"
+      },
+      {
+       "ma": 251.2,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Olenekian"
+      },
+      {
+       "ma": 247.2,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Anisian"
+      },
+      {
+       "ma": 242.0,
+       "value": 15,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ladinian"
+      },
+      {
+       "ma": 237.0,
+       "value": 25,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Carnian"
+      },
+      {
+       "ma": 227.0,
+       "value": 47,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Norian"
+      },
+      {
+       "ma": 208.5,
+       "value": 51,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rhaetian"
+      },
+      {
+       "ma": 201.5,
+       "value": 66,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Triassic, so the fall shows as sudden"
+      },
+      {
+       "ma": 201.4,
+       "value": 21,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hettangian"
+      },
+      {
+       "ma": 199.5,
+       "value": 73,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sinemurian"
+      },
+      {
+       "ma": 192.9,
+       "value": 74,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pliensbachian"
+      },
+      {
+       "ma": 184.2,
+       "value": 72,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Toarcian"
+      },
+      {
+       "ma": 174.7,
+       "value": 72,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aalenian"
+      },
+      {
+       "ma": 170.9,
+       "value": 103,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bajocian"
+      },
+      {
+       "ma": 168.2,
+       "value": 123,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bathonian"
+      },
+      {
+       "ma": 165.3,
+       "value": 136,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Callovian"
+      },
+      {
+       "ma": 161.5,
+       "value": 119,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Oxfordian"
+      },
+      {
+       "ma": 154.8,
+       "value": 189,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kimmeridgian"
+      },
+      {
+       "ma": 149.2,
+       "value": 181,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tithonian"
+      },
+      {
+       "ma": 145.0,
+       "value": 101,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Berriasian"
+      },
+      {
+       "ma": 139.8,
+       "value": 160,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Valanginian"
+      },
+      {
+       "ma": 132.6,
+       "value": 162,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hauterivian"
+      },
+      {
+       "ma": 125.77,
+       "value": 188,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Barremian"
+      },
+      {
+       "ma": 121.4,
+       "value": 186,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aptian"
+      },
+      {
+       "ma": 113.0,
+       "value": 171,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Albian"
+      },
+      {
+       "ma": 100.5,
+       "value": 150,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Cenomanian"
+      },
+      {
+       "ma": 93.9,
+       "value": 198,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Turonian"
+      },
+      {
+       "ma": 89.8,
+       "value": 214,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Coniacian"
+      },
+      {
+       "ma": 86.3,
+       "value": 205,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Santonian"
+      },
+      {
+       "ma": 83.6,
+       "value": 210,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Campanian"
+      },
+      {
+       "ma": 72.1,
+       "value": 207,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Maastrichtian"
+      },
+      {
+       "ma": 66.1,
+       "value": 229,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Cretaceous, so the fall shows as sudden"
+      },
+      {
+       "ma": 66.0,
+       "value": 83,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Danian"
+      },
+      {
+       "ma": 61.6,
+       "value": 108,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Selandian"
+      },
+      {
+       "ma": 59.2,
+       "value": 108,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Thanetian"
+      },
+      {
+       "ma": 56.0,
+       "value": 96,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ypresian"
+      },
+      {
+       "ma": 47.8,
+       "value": 149,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lutetian"
+      },
+      {
+       "ma": 41.2,
+       "value": 156,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bartonian"
+      },
+      {
+       "ma": 37.71,
+       "value": 151,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Priabonian"
+      },
+      {
+       "ma": 33.9,
+       "value": 122,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rupelian"
+      },
+      {
+       "ma": 27.82,
+       "value": 155,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Chattian"
+      },
+      {
+       "ma": 23.03,
+       "value": 135,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aquitanian"
+      },
+      {
+       "ma": 20.44,
+       "value": 192,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Burdigalian"
+      },
+      {
+       "ma": 15.98,
+       "value": 196,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Langhian"
+      },
+      {
+       "ma": 13.82,
+       "value": 204,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serravallian"
+      },
+      {
+       "ma": 11.63,
+       "value": 196,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tortonian"
+      },
+      {
+       "ma": 7.246,
+       "value": 205,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Messinian"
+      },
+      {
+       "ma": 5.333,
+       "value": 172,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Zanclean"
+      },
+      {
+       "ma": 0,
+       "value": 171,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Living genera with a fossil record"
+      }
+     ]
+    },
+    "jawed_fish_genera": {
+     "label": "Kinds of fish with jaws",
+     "unit": "genera",
+     "meaning": "Genera of jawed fish in the sea known to cross each boundary. It is counted by us in the same way as the kinds of sea animal, with no correction for lost rock. Fish of rivers and lakes are left out.",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 438.5,
+       "value": 0,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Telychian"
+      },
+      {
+       "ma": 433.4,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sheinwoodian"
+      },
+      {
+       "ma": 430.5,
+       "value": 1,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Homerian"
+      },
+      {
+       "ma": 427.4,
+       "value": 2,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gorstian"
+      },
+      {
+       "ma": 425.6,
+       "value": 4,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ludfordian"
+      },
+      {
+       "ma": 423.0,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pridoli"
+      },
+      {
+       "ma": 419.2,
+       "value": 6,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lochkovian"
+      },
+      {
+       "ma": 410.8,
+       "value": 17,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pragian"
+      },
+      {
+       "ma": 407.6,
+       "value": 11,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Emsian"
+      },
+      {
+       "ma": 393.3,
+       "value": 16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Eifelian"
+      },
+      {
+       "ma": 387.7,
+       "value": 44,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Givetian"
+      },
+      {
+       "ma": 382.7,
+       "value": 37,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Frasnian"
+      },
+      {
+       "ma": 372.3,
+       "value": 122,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the Late Devonian, so the fall shows as sudden"
+      },
+      {
+       "ma": 372.2,
+       "value": 37,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Famennian"
+      },
+      {
+       "ma": 358.9,
+       "value": 13,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tournaisian"
+      },
+      {
+       "ma": 346.7,
+       "value": 42,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Visean"
+      },
+      {
+       "ma": 330.9,
+       "value": 46,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serpukhovian"
+      },
+      {
+       "ma": 323.2,
+       "value": 27,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bashkirian"
+      },
+      {
+       "ma": 315.2,
+       "value": 28,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Moscovian"
+      },
+      {
+       "ma": 307.0,
+       "value": 21,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kasimovian"
+      },
+      {
+       "ma": 303.7,
+       "value": 19,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Gzhelian"
+      },
+      {
+       "ma": 298.9,
+       "value": 10,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Asselian"
+      },
+      {
+       "ma": 293.52,
+       "value": 17,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sakmarian"
+      },
+      {
+       "ma": 290.1,
+       "value": 16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Artinskian"
+      },
+      {
+       "ma": 283.5,
+       "value": 16,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kungurian"
+      },
+      {
+       "ma": 273.01,
+       "value": 7,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Roadian"
+      },
+      {
+       "ma": 266.9,
+       "value": 9,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wordian"
+      },
+      {
+       "ma": 264.28,
+       "value": 8,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Capitanian"
+      },
+      {
+       "ma": 259.51,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Wuchiapingian"
+      },
+      {
+       "ma": 254.14,
+       "value": 25,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Changhsingian"
+      },
+      {
+       "ma": 252.002,
+       "value": 25,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Permian, so the fall shows as sudden"
+      },
+      {
+       "ma": 251.902,
+       "value": 5,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Induan"
+      },
+      {
+       "ma": 251.2,
+       "value": 40,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Olenekian"
+      },
+      {
+       "ma": 247.2,
+       "value": 19,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Anisian"
+      },
+      {
+       "ma": 242.0,
+       "value": 31,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ladinian"
+      },
+      {
+       "ma": 237.0,
+       "value": 31,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Carnian"
+      },
+      {
+       "ma": 227.0,
+       "value": 35,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Norian"
+      },
+      {
+       "ma": 208.5,
+       "value": 39,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rhaetian"
+      },
+      {
+       "ma": 201.5,
+       "value": 45,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Triassic, so the fall shows as sudden"
+      },
+      {
+       "ma": 201.4,
+       "value": 24,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hettangian"
+      },
+      {
+       "ma": 199.5,
+       "value": 30,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Sinemurian"
+      },
+      {
+       "ma": 192.9,
+       "value": 33,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Pliensbachian"
+      },
+      {
+       "ma": 184.2,
+       "value": 33,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Toarcian"
+      },
+      {
+       "ma": 174.7,
+       "value": 32,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aalenian"
+      },
+      {
+       "ma": 170.9,
+       "value": 39,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bajocian"
+      },
+      {
+       "ma": 168.2,
+       "value": 41,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bathonian"
+      },
+      {
+       "ma": 165.3,
+       "value": 43,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Callovian"
+      },
+      {
+       "ma": 161.5,
+       "value": 41,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Oxfordian"
+      },
+      {
+       "ma": 154.8,
+       "value": 51,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Kimmeridgian"
+      },
+      {
+       "ma": 149.2,
+       "value": 60,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tithonian"
+      },
+      {
+       "ma": 145.0,
+       "value": 38,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Berriasian"
+      },
+      {
+       "ma": 139.8,
+       "value": 45,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Valanginian"
+      },
+      {
+       "ma": 132.6,
+       "value": 45,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Hauterivian"
+      },
+      {
+       "ma": 125.77,
+       "value": 41,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Barremian"
+      },
+      {
+       "ma": 121.4,
+       "value": 40,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aptian"
+      },
+      {
+       "ma": 113.0,
+       "value": 44,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Albian"
+      },
+      {
+       "ma": 100.5,
+       "value": 54,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Cenomanian"
+      },
+      {
+       "ma": 93.9,
+       "value": 101,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Turonian"
+      },
+      {
+       "ma": 89.8,
+       "value": 102,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Coniacian"
+      },
+      {
+       "ma": 86.3,
+       "value": 106,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Santonian"
+      },
+      {
+       "ma": 83.6,
+       "value": 105,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Campanian"
+      },
+      {
+       "ma": 72.1,
+       "value": 85,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Maastrichtian"
+      },
+      {
+       "ma": 66.1,
+       "value": 110,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera known from the last stage before the end of the Cretaceous, so the fall shows as sudden"
+      },
+      {
+       "ma": 66.0,
+       "value": 49,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Danian"
+      },
+      {
+       "ma": 61.6,
+       "value": 71,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Selandian"
+      },
+      {
+       "ma": 59.2,
+       "value": 71,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Thanetian"
+      },
+      {
+       "ma": 56.0,
+       "value": 107,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Ypresian"
+      },
+      {
+       "ma": 47.8,
+       "value": 179,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Lutetian"
+      },
+      {
+       "ma": 41.2,
+       "value": 270,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Bartonian"
+      },
+      {
+       "ma": 37.71,
+       "value": 247,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Priabonian"
+      },
+      {
+       "ma": 33.9,
+       "value": 267,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Rupelian"
+      },
+      {
+       "ma": 27.82,
+       "value": 324,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Chattian"
+      },
+      {
+       "ma": 23.03,
+       "value": 342,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Aquitanian"
+      },
+      {
+       "ma": 20.44,
+       "value": 404,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Burdigalian"
+      },
+      {
+       "ma": 15.98,
+       "value": 421,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Langhian"
+      },
+      {
+       "ma": 13.82,
+       "value": 447,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Serravallian"
+      },
+      {
+       "ma": 11.63,
+       "value": 436,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Tortonian"
+      },
+      {
+       "ma": 7.246,
+       "value": 532,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Messinian"
+      },
+      {
+       "ma": 5.333,
+       "value": 486,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Genera crossing the base of the Zanclean"
+      },
+      {
+       "ma": 0,
+       "value": 567,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "sepkoski-2002",
+       "note": "Living genera with a fossil record"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "a-skin",
+     "name": "A skin round the first cell",
+     "begin_ma": 4500,
+     "end_ma": 4330,
+     "what": "At some point a thin film closed round the first chemistry of life and kept it in.",
+     "look": "Small molecules line up in two rows, bend, and close into trembling bubbles. Some bubbles swell and split.",
+     "confidence": "guess",
+     "source": "omran-2020",
+     "dispute": "No trace of this step is left. The dates only say that it came before the shared ancestor."
+    },
+    {
+     "id": "the-code",
+     "name": "The code",
+     "begin_ma": 4500,
+     "end_ma": 4330,
+     "what": "Cells came to share one code that turns genes into proteins, and nobody knows when.",
+     "look": "A strand is read three letters at a time, and for each three one bead is added to a growing chain. Show no date.",
+     "confidence": "guess",
+     "source": "moody-2024",
+     "dispute": "Nothing is known of the date. The shared ancestor already had genes and proteins, so the code is older than it."
+    },
+    {
+     "id": "viruses",
+     "name": "Viruses",
+     "begin_ma": 4330,
+     "end_ma": 4090,
+     "what": "Even the shared ancestor seems to have had defences, so viruses were probably already at work.",
+     "look": "Tiny many-sided grains settle on a cell. Some cells burst with new grains, and some cut the invader up.",
+     "confidence": "modelled",
+     "source": "moody-2024",
+     "dispute": "This is read from genes for defence. Viruses leave almost no fossils, and where they came from is not known."
+    },
+    {
+     "id": "living-on-gas",
+     "name": "Living on gas",
+     "begin_ma": 4330,
+     "end_ma": 3480,
+     "what": "The first ways of living that we can trace ran on hydrogen and carbon dioxide, with no light and no oxygen.",
+     "look": "Dark warm water seeps from rock. Gas goes into plain cells and waste gas comes out. Nothing here is green.",
+     "confidence": "modelled",
+     "source": "moody-2024",
+     "dispute": "Read from genes that living things share. When one way of living gave way to the next is not known."
+    },
+    {
+     "id": "green-guest",
+     "name": "A green guest",
+     "begin_ma": 2137,
+     "end_ma": 1118,
+     "what": "One of these cells took in a green bacterium, and from it come all seaweeds and plants.",
+     "look": "A clear cell swallows a blue-green one and turns green. It drifts up into the light.",
+     "confidence": "modelled",
+     "source": "strassert-2021",
+     "dispute": "Two studies of genes disagree: one gives 2,137 to 1,807 million years ago and the other 1,774 to 1,118. A red seaweed of about 1,050 is the first sure fossil."
+    },
+    {
+     "id": "powerhouse",
+     "name": "A cell inside a cell",
+     "begin_ma": 2053,
+     "end_ma": 1210,
+     "what": "One cell took in a bacterium that stayed and became its powerhouse.",
+     "look": "A small rod slips inside a larger cell and is not eaten. It splits, and splits again, until the large cell is full of them and moves faster.",
+     "confidence": "modelled",
+     "source": "betts-2018",
+     "dispute": "The dates are from genes. Fossils of large cells at about 1,650 million years ago suggest that it came before them. Whether the guest or the inner rooms came first is argued over."
+    },
+    {
+     "id": "sex",
+     "name": "Two parents",
+     "begin_ma": 1200,
+     "end_ma": 1047,
+     "what": "By now cells of the larger kind mix the genes of two parents.",
+     "look": "Two cells touch and join, their threads pair up and swap pieces, and four different cells come out.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "Nearly all complex life shares the needed parts, so it may be as old as the first complex cells. The first fossil sign, in a red seaweed, is about 1,047 million years old."
+    },
+    {
+     "id": "cell-hunters",
+     "name": "Hunters among cells",
+     "begin_ma": 1150,
+     "end_ma": 789,
+     "what": "Small round holes in tiny fossils show that some cells had begun to eat others.",
+     "look": "A soft cell settles on a round one, opens a neat hole and empties it. Later some cells carry vases and scales as armour.",
+     "confidence": "measured",
+     "source": "mills-2020",
+     "dispute": "The oldest holes lie between 1,150 and 900 million years ago, and clear vase-shaped hunters by about 789. Swallowing other cells may be much older."
+    },
+    {
+     "id": "sticking-together",
+     "name": "Cells that stick and signal",
+     "begin_ma": 1000,
+     "end_ma": 600,
+     "what": "In one line, cells learned to stick to each other, pass signals and share out the work.",
+     "look": "Loose cells with whips gather into a ball. A touch on one side makes the whole ball draw in.",
+     "confidence": "guess",
+     "source": "durbin-2026",
+     "dispute": "No fossil shows it. The dates only bracket the start of animals by the clocks."
+    },
+    {
+     "id": "sponges",
+     "name": "Sponges and comb jellies",
+     "begin_ma": 550,
+     "end_ma": 540,
+     "what": "The first fossils agreed by many to be sponges and comb jellies date from here.",
+     "look": "Pale cups stand on the mud and draw water in at the sides and out at the top. Clear bells row past on shimmering combs.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "Clocks put both much earlier, and which of the two branched off first is one of the great arguments about animals."
+    },
+    {
+     "id": "front-and-back",
+     "name": "A front and a back",
+     "begin_ma": 550,
+     "end_ma": 540,
+     "what": "Small worm-like animals with two like sides, a front and a back, burrow in the sea floor.",
+     "look": "A rice-sized oval noses under the mat and leaves a thin groove behind it. Then many grooves cross.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "Clocks put the start of this body plan earlier. The best known fossil is a tiny animal from Australia called Ikaria."
+    },
+    {
+     "id": "jellies",
+     "name": "Swimming jellies",
+     "begin_ma": 505,
+     "end_ma": 505,
+     "what": "A bell with over ninety short arms is the oldest sure swimming jellyfish.",
+     "look": "A clear bell about 20 cm tall rows itself through dim blue water in slow beats.",
+     "confidence": "measured",
+     "source": "moon-2023",
+     "dispute": "Older fossils once called jellyfish may be comb jellies."
+    },
+    {
+     "id": "coral-seas",
+     "name": "Coral gardens",
+     "begin_ma": 458.4,
+     "end_ma": 372.3,
+     "what": "Corals of old kinds grow from a few to over a hundred and spread over warm shallow floors.",
+     "look": "Horns, honeycombs and chains of pale stone rise in clear water, with stalked animals swaying between them. Fish slip through later.",
+     "confidence": "measured",
+     "source": "sepkoski-2002",
+     "dispute": "The rise is in our count of genera. What they looked like, and that they built reefs, is general knowledge."
+    },
+    {
+     "id": "jaws",
+     "name": "Jaws",
+     "begin_ma": 433.4,
+     "end_ma": 372.3,
+     "what": "Fish with jaws appear in the count of sea fossils and grow to over a hundred kinds.",
+     "look": "Small armoured fish nip at the mud. Then larger ones with bony blades for teeth chase the rest.",
+     "confidence": "measured",
+     "source": "sepkoski-2002",
+     "dispute": "This is their first place in one list of fossils. Older jawed fish have been reported."
+    },
+    {
+     "id": "veins",
+     "name": "Plants with veins",
+     "begin_ma": 427.4,
+     "end_ma": 419.2,
+     "what": "Plants grow tubes that carry water, so they can stand up.",
+     "look": "Thin green forks without leaves, less than a metre tall, stand in patches at the water's edge with small knobs at their tips.",
+     "confidence": "measured",
+     "source": "terrestrialization-2024",
+     "dispute": "Their first relatives may go back to the Ordovician. The source says late Silurian and the dates are ours from the time chart."
+    },
+    {
+     "id": "roots",
+     "name": "Roots",
+     "begin_ma": 419.2,
+     "end_ma": 393.3,
+     "what": "Plants put down their first roots and begin to turn rock into soil.",
+     "look": "Below ground, pale threads creep into cracks and dark soil thickens round them. Above, stems grow from knee high to the height of a door and more.",
+     "confidence": "modelled",
+     "source": "bbg-trees",
+     "dispute": "Roots came more than once in different lines. The source gives the Early Devonian, and the dates are from the time chart."
+    },
+    {
+     "id": "seeds",
+     "name": "Seeds",
+     "begin_ma": 372.2,
+     "end_ma": 358.9,
+     "what": "The first seeds let plants breed away from open water.",
+     "look": "A small shrub holds cups at its tips. A seed falls on dry ground, waits, and sprouts after rain.",
+     "confidence": "measured",
+     "source": "terrestrialization-2024",
+     "dispute": "The source says Late Devonian; the dates are ours from the time chart."
+    },
+    {
+     "id": "insect-wings",
+     "name": "The first wings",
+     "begin_ma": 323.2,
+     "end_ma": 315.2,
+     "what": "Insects become the first animals to fly.",
+     "look": "A long-bodied insect with four stiff wings lifts off a stem over black water. For many millions of years nothing else is in the air.",
+     "confidence": "modelled",
+     "source": "terrestrialization-2024",
+     "dispute": "The oldest sure wings are from the middle of the Carboniferous, and the dates are ours. Clocks that put flight far earlier are not accepted by this source."
+    },
+    {
+     "id": "coal-swamps",
+     "name": "Coal swamps",
+     "begin_ma": 323.2,
+     "end_ma": 298.9,
+     "what": "Wet forests bury so much dead wood that it becomes coal and oxygen climbs.",
+     "look": "Scaly trunks stand in black water, fall and sink. Layers of brown peat press into black bands.",
+     "confidence": "modelled",
+     "source": "montanez-2016",
+     "dispute": "It was once said that nothing could yet rot wood. Climate and sinking ground may explain the coal without that."
+    },
+    {
+     "id": "giant-insects",
+     "name": "Insects as wide as a hawk",
+     "begin_ma": 315.2,
+     "end_ma": 259.5,
+     "what": "Some insects grow wings up to 70 cm across while the air is rich in oxygen.",
+     "look": "A great dragonfly-like hunter patrols between trunks, its wings ticking slowly.",
+     "confidence": "measured",
+     "source": "clapham-2012",
+     "dispute": "High oxygen fits their size at first. Later, birds and other fliers seem to matter more. The dates are ours, inside the Carboniferous and Permian."
+    },
+    {
+     "id": "slow-recovery",
+     "name": "The slow recovery",
+     "begin_ma": 251.88,
+     "end_ma": 227,
+     "what": "After the worst loss of all, kinds of sea animal take about 25 million years to climb back to their old number.",
+     "look": "Empty grey sea floor with one or two kinds of shell in great numbers. Slowly other shapes return, but they are new ones, and the old corals and trilobites do not.",
+     "confidence": "measured",
+     "source": "sepkoski-2002",
+     "dispute": "From our count of genera, 782 before and 803 by 227 million years ago. Some groups came back much sooner and reefs later."
+    },
+    {
+     "id": "back-to-the-sea",
+     "name": "Reptiles go back to the sea",
+     "begin_ma": 251.2,
+     "end_ma": 66,
+     "what": "Several lines of land reptiles take to the water and become its great hunters.",
+     "look": "A lizard-like swimmer paddles, then a dolphin-shaped one beats its tail, then a long-necked one flies through the water on four paddles.",
+     "confidence": "measured",
+     "source": "sepkoski-2002",
+     "dispute": "Dolphin-shaped ones are first known at about 245 million years ago and were gone by about 90. Turtles went back too, and are still here."
+    },
+    {
+     "id": "pterosaurs",
+     "name": "Wings of skin",
+     "begin_ma": 205,
+     "end_ma": 66,
+     "what": "Pterosaurs fly on skin stretched from one long finger, the first backboned animals to do so.",
+     "look": "Small long-tailed fliers skim a lagoon. Later kinds have wings like small planes and walk folded on all fours.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "They are common by about 205 million years ago. The first of them were earlier, by how much is not dated here."
+    },
+    {
+     "id": "bees",
+     "name": "Bees and flowers",
+     "begin_ma": 114,
+     "end_ma": 0,
+     "what": "Bees begin to live on flowers, and each changes the other.",
+     "look": "A small dusty wasp-like insect crawls into a bloom and flies to the next with yellow grains on it. The blooms grow brighter and more varied.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "Clocks give an earlier start, near 120 million years ago or before."
+    },
+    {
+     "id": "mammals-grow",
+     "name": "Mammals grow large",
+     "begin_ma": 66,
+     "end_ma": 40,
+     "what": "With the great dinosaurs gone, the largest land mammals grow about a thousandfold in 25 million years.",
+     "look": "A furry animal the size of a cat gives way to one like a sheep, then a rhinoceros, then one that browses the treetops.",
+     "confidence": "modelled",
+     "source": "smith-2010",
+     "dispute": "The rate is a curve fitted to the fossils. A second study has the growth going on until about 30 million years ago."
+    },
+    {
+     "id": "whales",
+     "name": "Whales go back to the sea",
+     "begin_ma": 55,
+     "end_ma": 40,
+     "what": "A line of four-legged land mammals wades in, and in about 15 million years becomes whales.",
+     "look": "A wolf-sized animal wades and dives. Its hind legs shrink, its tail spreads, and it no longer comes ashore.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "How old the very first whales are is argued over."
+    },
+    {
+     "id": "bats",
+     "name": "Wings of fingers",
+     "begin_ma": 52,
+     "end_ma": 0,
+     "what": "Bats fly on skin stretched between long fingers, the fourth time that flight begins.",
+     "look": "At dusk small dark shapes flicker between trees and turn hard after moths.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "This is the oldest well known fossil. The way from climbing to flying has left no fossils."
+    },
+    {
+     "id": "great-animals-lost",
+     "name": "The great animals go",
+     "begin_ma": 0.132,
+     "end_ma": 0.001,
+     "what": "As people spread, at least 177 kinds of large mammal die out.",
+     "look": "Herds of mammoths, giant sloths and great marsupials thin out and stop, land by land, soon after small fires appear.",
+     "confidence": "measured",
+     "source": "sandom-2014",
+     "dispute": "People explain about 64 percent of the pattern in this study and climate about 20. Others give climate a larger part."
+    },
+    {
+     "id": "tamed",
+     "name": "Tame animals and crops",
+     "begin_ma": 0.035,
+     "end_ma": 0.005,
+     "what": "First dogs, then herds and crops, begin to live with people and change shape.",
+     "look": "A wolf lies down at the edge of the firelight. Later goats and cattle stand in pens, and grass with fat seeds grows in squares.",
+     "confidence": "modelled",
+     "source": "wikipedia-timeline",
+     "dispute": "Dates for dogs are argued over; 35,000 to 25,000 years ago is the range in this source, and others give later ones. Herds and crops come with farming, after about 12,000 years ago."
+    },
+    {
+     "id": "losses-now",
+     "name": "Losses now",
+     "begin_ma": 0.000126,
+     "end_ma": 0,
+     "what": "Since 1900 backboned animals have been dying out many times faster than usual.",
+     "look": "Single lights go out across the whole picture, one after another, much faster than new ones appear.",
+     "confidence": "measured",
+     "source": "ceballos-2015",
+     "dispute": "From 8 to 100 times the usual rate, by group and by how strictly a loss is counted. Only 59 percent of known kinds had been checked."
+    },
+    {
+     "id": "weight-of-life",
+     "name": "What life weighs today",
+     "begin_ma": 0,
+     "end_ma": 0,
+     "what": "Plants hold about four fifths of the carbon in living things, and all animals together well under one part in a hundred.",
+     "look": "A great green mass, a smaller dim mass of bacteria, and a speck for all animals. Inside the speck, cattle and other stock outweigh all wild mammals more than ten to one.",
+     "confidence": "modelled",
+     "source": "bar-on-2018",
+     "dispute": "In thousand million tonnes of carbon: plants 450, bacteria 70, fungi 12, animals 2, stock 0.1, people 0.06, wild mammals 0.007. Bacteria deep in the ground are the least sure."
+    }
+   ]
+  }
+ },
+ "meetings": [
+  {
+   "id": "oxygen-and-rust",
+   "ma_begin": 2460,
+   "ma_end": 2060,
+   "from": "life/oxygen-makers",
+   "to": "earth/great-oxidation",
+   "say": "Bacteria that split water fill the air with oxygen, and the land rusts.",
+   "how": "Oxygen passes from green films to sea and air. On one side bubbles rise. On the other bare grey ground turns red and the haze thins.",
+   "source": "gumsley-2017",
+   "confidence": "modelled",
+   "dispute": "The makers may be hundreds of millions of years older than the rise. The colours are inferred."
+  },
+  {
+   "id": "oxygen-and-ice",
+   "ma_begin": 2460,
+   "ma_end": 2240,
+   "from": "life/oxygen-rises",
+   "to": "earth/huronian",
+   "say": "The rise of oxygen and a run of great ice ages come together.",
+   "how": "Oxygen may use up a gas that kept the Earth warm. The air clears and white spreads from the poles.",
+   "source": "gumsley-2017",
+   "confidence": "modelled",
+   "dispute": "That one caused the other is likely and not proved. Volcanic rock wearing down may also have cooled the Earth."
+  },
+  {
+   "id": "ice-and-life",
+   "ma_begin": 717.5,
+   "ma_end": 634.7,
+   "from": "earth/sturtian",
+   "to": "life/life-under-ice",
+   "say": "The Earth freezes nearly over and life holds on in small wet places.",
+   "how": "Ice shuts light out of the sea. Mats are left in ponds and cracks, and spread again when the white goes.",
+   "source": "hoffman-2017",
+   "confidence": "modelled",
+   "dispute": "How much water stayed open is argued over."
+  },
+  {
+   "id": "oxygen-and-hunters",
+   "ma_begin": 539,
+   "ma_end": 500,
+   "from": "earth/oxygen",
+   "to": "life/cambrian",
+   "say": "With more oxygen, larger and faster animals can live.",
+   "how": "Oxygen passes from water to blood. As the level climbs, slow flat bodies give way to swimmers and hunters.",
+   "source": "sperling-2022",
+   "confidence": "modelled",
+   "dispute": "Whether oxygen set it off, or animals and their genes did, is an old argument."
+  },
+  {
+   "id": "roots-and-carbon",
+   "ma_begin": 419.2,
+   "ma_end": 358.9,
+   "from": "life/roots",
+   "to": "earth/carbonDioxide",
+   "say": "Roots break up rock, and that draws carbon dioxide out of the air.",
+   "how": "Acid from roots eats rock and carbon washes to the sea. Forest spreads while the amount in the air falls.",
+   "source": "judd-2024",
+   "confidence": "guess",
+   "dispute": "The fall is in the data. How much of it is owed to plants is modelled and argued over."
+  },
+  {
+   "id": "air-and-leaves",
+   "ma_begin": 396,
+   "ma_end": 340,
+   "from": "earth/carbonDioxide",
+   "to": "life/forests",
+   "say": "As carbon dioxide falls, wide leaves become possible.",
+   "how": "More pores open on each leaf to take in the thin gas, and they also cool it. Bare stems and small leaves broaden into blades.",
+   "source": "osborne-2004",
+   "confidence": "modelled",
+   "dispute": "This is worked out from a model of heat in leaves."
+  },
+  {
+   "id": "coal-and-oxygen",
+   "ma_begin": 323.2,
+   "ma_end": 298.9,
+   "from": "life/coal-swamps",
+   "to": "earth/oxygen",
+   "say": "Buried wood leaves its oxygen in the air, more than there is today.",
+   "how": "Carbon goes down as peat and oxygen stays up. The swamp darkens and the insects grow.",
+   "source": "mills-2023",
+   "confidence": "modelled",
+   "dispute": "Estimates for this time differ widely."
+  },
+  {
+   "id": "lava-and-end-permian",
+   "ma_begin": 252.24,
+   "ma_end": 251.88,
+   "from": "earth/siberian-traps",
+   "to": "life/end-permian",
+   "say": "Lava floods Siberia and most life in the sea dies.",
+   "how": "Gas from lava and baked ground warms the air and sours the sea. Red cracks open on one side, and on the other the seas empty.",
+   "source": "burgess-2015",
+   "confidence": "measured",
+   "dispute": "The dates match closely. Which of heat, sour water and lost oxygen killed most is argued over."
+  },
+  {
+   "id": "lava-and-end-triassic",
+   "ma_begin": 201.4,
+   "ma_end": 201.4,
+   "from": "earth/pangaea-breakup",
+   "to": "life/end-triassic",
+   "say": "As Pangaea tears, lava pours out and many kinds end, and dinosaurs take over.",
+   "how": "Gas from a line of fire along the future Atlantic warms the air. Many large reptiles stop and dinosaurs spread into the gaps.",
+   "source": "owid-extinctions",
+   "confidence": "modelled",
+   "dispute": null
+  },
+  {
+   "id": "asteroid",
+   "ma_begin": 66.052,
+   "ma_end": 66.052,
+   "from": "earth/chicxulub",
+   "to": "life/dinosaurs-end",
+   "say": "An asteroid strikes Mexico and ends the great dinosaurs.",
+   "how": "Dust and soot shut out the light. The globe goes dark, green turns brown, and ferns come first when it clears.",
+   "source": "sprain-2019",
+   "confidence": "measured",
+   "dispute": "Lava floods in India at the same time may have added to it."
+  },
+  {
+   "id": "shells-and-stone",
+   "ma_begin": 538.8,
+   "ma_end": 0,
+   "from": "life/marineGenera",
+   "to": "earth/carbonDioxide",
+   "say": "Shells sink and turn to limestone, and lock away carbon.",
+   "how": "Carbon that rain washed off the land becomes shell, then white mud, then rock. The sea floor pales as the shelled animals increase.",
+   "source": "krissansen-totton-2018",
+   "confidence": "guess",
+   "dispute": "The source is about carbon turning to rock on the sea floor in general. The part owed to shells is general knowledge and is not measured here."
+  },
+  {
+   "id": "people-and-giants",
+   "ma_begin": 0.132,
+   "ma_end": 0.001,
+   "from": "life/people",
+   "to": "life/great-animals-lost",
+   "say": "Where people arrive, the largest animals soon disappear.",
+   "how": "Hunting and fire pass from people to herds. Small fires spread along the coasts and the herds behind them thin.",
+   "source": "sandom-2014",
+   "confidence": "modelled",
+   "dispute": "Climate changed at the same time in some places."
+  },
+  {
+   "id": "farms-and-forest",
+   "ma_begin": 0.01,
+   "ma_end": 0,
+   "from": "life/farming",
+   "to": "life/forest_share",
+   "say": "Fields and pastures replace a third of the world's forest.",
+   "how": "Wood and soil pass to fields. Straight bites open in the green, join up, and leave islands of trees.",
+   "source": "owid-forest",
+   "confidence": "modelled",
+   "dispute": "Forest long ago is worked out from models."
+  },
+  {
+   "id": "coal-burned",
+   "ma_begin": 0.0002,
+   "ma_end": 0,
+   "from": "life/coal-swamps",
+   "to": "earth/carbonDioxide",
+   "say": "People burn the buried swamps and send their carbon back to the air.",
+   "how": "Black bands are dug out and burned. Points of light multiply, and the line of carbon dioxide that had been flat turns sharply up.",
+   "source": "noaa-2026",
+   "confidence": "modelled",
+   "dispute": "Oil, gas and cut forest add to it. The rise is measured, and the rest is general knowledge."
+  }
+ ]
+}

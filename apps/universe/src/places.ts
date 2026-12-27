@@ -22,6 +22,7 @@ export type PlaceId =
   | 'universe'
   | 'galaxy'
   | 'black-hole'
+  | 'sagittarius-a'
   | 'solar-system'
   | 'sun'
   | 'supergiant'
@@ -55,6 +56,12 @@ export const HEAVY = 4.261e6;
 export const AWAY = 8246.7 * PARSEC;
 /** Half of the width of the hole: what falls nearer than this does not come back. */
 export const HOLE = 2 * HEAVY * 1476.625;
+/**
+ * Cygnus X-1 and the star beside it, as Miller-Jones and others (2021) measured them: the weight of the hole in Suns, and
+ * how far apart they are, half the width of the star, in metres, and the years they take to go round each other.
+ */
+export const PAIR = { heavy: 21.2, apart: 3.65e10, wide: 1.55e10, years: 5.6 / 365.25 };
+export const SMALL_HOLE = 2 * PAIR.heavy * 1476.625;
 
 const star = (id: PlaceId, name: string, near: number): Place => ({
   id,
@@ -72,8 +79,9 @@ const SKY: readonly (readonly [PlaceId, number, number, number])[] = [
   ['red-dwarf', 313.94, -1.93, 1.301],
   ['neutron-star', 184.56, -5.78, 2000],
   ['exoplanet', 69.71, -56.64, 12.47],
+  ['black-hole', 71.33, 3.07, 2220],
 ];
-type Neighbour = 'supergiant' | 'red-dwarf' | 'neutron-star' | 'exoplanet';
+type Neighbour = 'black-hole' | 'supergiant' | 'red-dwarf' | 'neutron-star' | 'exoplanet';
 export function neighbours(sun: Vec): Record<Neighbour, Vec> {
   const inward = unit(times(sun, -1));
   // the way that the Sun is going round
@@ -106,8 +114,8 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     from: [0.5, 0.62],
     frame: STILL,
   },
-  'black-hole': {
-    id: 'black-hole',
+  'sagittarius-a': {
+    id: 'sagittarius-a',
     name: 'Sagittarius A*',
     radius: 0,
     near: HOLE * 5,
@@ -138,6 +146,7 @@ export const places: Readonly<Record<PlaceId, Place>> = {
   supergiant: star('supergiant', 'Betelgeuse', 3e4),
   'red-dwarf': star('red-dwarf', 'Proxima Centauri', 2e7),
   'neutron-star': star('neutron-star', 'The Crab pulsar', 3e4),
+  'black-hole': { ...star('black-hole', 'Cygnus X-1', SMALL_HOLE * 5), arrive: SMALL_HOLE * 26 },
   earth: {
     id: 'earth',
     name: 'The Earth',
@@ -182,7 +191,8 @@ export const places: Readonly<Record<PlaceId, Place>> = {
     radius: 1.7374e6,
     near: 5e5,
     arrive: 5e6,
-    from: [0.35, 0.2],
+    // from the side that the Earth sees
+    from: [0.05, 0.12],
     frame: equator,
   },
 };
@@ -190,7 +200,7 @@ export const places: Readonly<Record<PlaceId, Place>> = {
 /** Mean distance, stretch, where the near point is and where it was at the start of 2000, and the years it takes. */
 export const PLANETS = [
   ['Mercury', 0.3871, 0.2056, 77.46, 252.25, 0.2408, 2.44e6, 'matter', 4.52e9],
-  ['Venus', 0.7233, 0.0068, 131.53, 181.98, 0.6152, 6.052e6, 'ochre', 4.51e9],
+  ['Venus', 0.7233, 0.0068, 131.53, 181.98, 0.6152, 6.052e6, 'ochre', 4.55e9],
   ['The Earth', 1, 0.0167, 102.95, 100.46, 1, 6.371e6, 'sea', 4.5e9],
   ['Mars', 1.5237, 0.0934, 336.04, 355.45, 1.8808, 3.39e6, 'ochre', 4.55e9],
   ['Jupiter', 5.2034, 0.0484, 14.75, 34.4, 11.862, 6.991e7, 'ochre', 4.564e9],

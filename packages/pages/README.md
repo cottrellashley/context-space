@@ -11,20 +11,27 @@ import { SidePage } from '@hkp/pages';
 
 const side = new SidePage(root, {
   go: (id, ago) => {}, // take the reader to a thing, and to a date if there is one
-  stand: () => token, // where the reader is
-  back: (token) => {}, // and the way back to it
+  page: (id) => {}, // the reader asks for another page, or for none
   read: (id) => page, // a page that is kept elsewhere
+  find: (words) => [], // things in the world, for the search in the contents
   cross: (idea) => {}, // into the mind
 });
 ```
 
+The page keeps no address. Which one is open belongs to the state of the world, in the same link as the object and the
+date, so that Back always returns to all of them.
+
+- `side.turn(id)` whenever the state has another page, or none. That is the only thing that opens or shuts it.
+- When the reader takes a step, `const next = side.step()` before the history changes, and `pushState(next, …)`. It keeps
+  the place on the page with the step that is left. The world must not lose `history.state` when it replaces an address.
+- `side.came()` after `popstate`, when the world has followed the link, and once at the start.
+- `side.onchange` when a page has come or gone, or was not there. Then `side.opened` is what is open.
+- `side.stays` says that a page is about no one thing, so that picking something should not turn it.
+
 - `side.show({ ago, dark, dt })` in every frame. Then `side.room` says how many pixels it covers on the right and at the
   bottom, so that the world can be centred in what is left. `--side-right` and `--side-bottom` on the root say the same.
-- `side.has(id)` before offering a page, `side.open(id)` to open it, and `side.turn(id)` when the reader picks another
-  thing in the world while a page is open. Do not call `turn` for a move that came from `go` or `back`.
+- `side.has(id)` before offering a page, and `side.open(id)` to ask for it.
 - The root carries `data-page`: `shut`, `small`, `open` or `whole`. Use it to put away words that no longer fit.
-- The page keeps the browser's history, as `?read=`. A move that came from `go` or `back` must replace the address and
-  not add to it, or Back stops at the world's own step.
 
 `/data.json`, `/lessons.html`, `/sims.js`, `/app.css`, `/fonts.css` and KaTeX come from the site, and only when a map, a
 lesson or a simulation is opened.
@@ -49,3 +56,17 @@ Neither needs a browser.
 ## What is missing
 
 Exercises are not on the page. A lesson links to them on the site.
+
+## The way about
+
+The page is a website of its own in a side tab. A tab at the edge of the screen is always there while the page is shut,
+and opens the contents. From there a reader goes from a subject to its map and its lessons, and nothing they do moves the
+universe. Only a `go:` link does that.
+
+- `contents`, or `contents:physics` with one part of it unfolded. It also finds things by name.
+- `subject:geometry` is made from the site's own list of plates (`/plates.html`). A page in `written` that has the name
+  of a subject, such as `quantum-mechanics`, takes its place, and what the list says is added at its foot.
+- A line above the title says where a subject, a map or a lesson is.
+- Picking something in the universe leaves these pages, and maps and lessons, as they are (`stays`). It only turns a page
+  about a thing.
+- `find(words)`, if the world has it, adds things from the world to what is found.

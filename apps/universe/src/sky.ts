@@ -90,12 +90,15 @@ export class Sky {
     ) as [Held, Held, Held, Held, Held];
     const some = dice(7);
     const gauss = (): number => (some() + some() + some() + some() - 2) * 1.0;
+    /** How far off the furthest things that can be seen are now, in millions of parsecs. */
+    const EDGE = 14160;
     // galaxies lie along threads that meet in knots. Where these lie is made up
     const N = phone ? 5000 : 9000;
     const web = new Float32Array(N * EACH);
-    const knots = Array.from({ length: 170 }, () => {
+    const knots = Array.from({ length: 260 }, (_, i) => {
       const v = unit([gauss(), gauss(), gauss()]);
-      return times(v, 14000 * Math.cbrt(some()));
+      // all that can be seen is a ball with us in the middle, and some lie at its edge so that it has the shape of one
+      return times(v, EDGE * (i < 110 ? 0.97 : Math.cbrt(some())));
     });
     for (let i = 0; i < N; i++) {
       const a = knots[Math.floor(some() * knots.length)]!;
@@ -104,7 +107,8 @@ export class Sky {
       ]!;
       const u = some() ** 1.6;
       const w = 160 + 420 * u;
-      const p = add(add(times(a, 1 - u), near.k, u), [gauss() * w, gauss() * w, gauss() * w]);
+      const q = add(add(times(a, 1 - u), near.k, u), [gauss() * w, gauss() * w, gauss() * w]);
+      const p = times(q, Math.min(1, EDGE / long(q)));
       const d = unit([gauss(), gauss(), gauss()]);
       web.set([...p, ...d, 9 + 14 * some(), 0.8 + 1.1 * some() ** 3, 0.35 + 0.6 * some(), -1], i * EACH);
     }
@@ -422,12 +426,12 @@ export class Sky {
     return smooth(4e12, 5e13, o.high) * smooth(3e17, 5e15, o.high) > 0.4 ? out : [];
   }
 
-  /** Lines that somebody has drawn on the ground, `turn` being how the Earth lies before the eye. */
-  onGround(lines: readonly number[], turn: Mat, fromEarth: Vec): void {
+  /** Lines that somebody has drawn on the ground of a ball, `turn` being how it lies before the eye. */
+  onGround(lines: readonly number[], turn: Mat, from: Vec, radius: number): void {
     const n = lines.length / EACH;
     if (!n) return;
     this.#chip.fill(this.#round, new Float32Array(lines), n, true);
-    this.#draw(this.#round, turn, times(fromEarth, -1), 6.371e6, 1);
+    this.#draw(this.#round, turn, times(from, -1), radius, 1);
   }
 
   /** The hole itself. `went` is time for the gas, in the time that light takes to cross half of the hole's radius. */
@@ -437,13 +441,20 @@ export class Sky {
     went: number,
     fade: number,
     starry: number,
+    is_: {
+      readonly id: 'black-hole' | 'sagittarius-a';
+      readonly heavy: number;
+      readonly gas: number;
+      /** The star beside it: which way it is from the hole, as the eye has it, and the cosine of half its width there. */
+      readonly mate?: readonly [way: Vec, edge: number];
+    } = { id: 'sagittarius-a', heavy: HEAVY, gas: 1 },
   ): boolean {
-    const M = HEAVY * 1476.625;
+    const M = is_.heavy * 1476.625;
     const away = long(at.off);
     const px = (o.focal * M) / away;
     const r = Math.min(34 * px * 1.06, 6000);
     if (px * 6 < 0.5 || fade < 0.01) return false;
-    const f = places['black-hole'].frame;
+    const f = places[is_.id].frame;
     const t: Mat = [f[0], f[3], f[6], f[1], f[4], f[7], f[2], f[5], f[8]];
     const from = turned(t, times(at.off, 1 / M));
     const inv: Mat = [
@@ -457,7 +468,8 @@ export class Sky {
       back: inv,
       went,
       starry: starry,
-      gas: 1,
+      gas: is_.gas,
+      mate: is_.mate ? [...turned(inv, is_.mate[0]), is_.mate[1]] : [0, 1, 0, 2],
       fade: fade * smooth(1, 4, px * 6),
     });
     return true;

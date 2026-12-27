@@ -2,10 +2,11 @@
 .side[hidden] { display: none; }
 .side[data-phone] { left: 0; top: auto; border-left: 0; border-top: 1.3px solid var(--ink); }
 .side button { font: inherit; color: inherit; background: none; border: 0; padding: 0; margin: 0; text-align: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.side-head { flex: none; display: flex; justify-content: flex-end; align-items: center; gap: 20px; padding: 8px 26px 0 30px; min-height: 44px; font: 400 18px/1.3 "TS Small", serif; }
-.side .side-plain { padding: 9px 3px 5px; margin: 0 -3px; border-bottom: 1px solid var(--rule-2); }
+.side-head { flex: none; display: flex; align-items: center; gap: clamp(12px, 2vw, 20px); padding: 8px 26px 0 30px; min-height: 44px; font: 400 18px/1.3 "TS Small", serif; }
+.side .side-plain { white-space: nowrap; padding: 9px 3px 5px; margin: 0 -3px; border-bottom: 1px solid var(--rule-2); }
 .side .side-plain[hidden] { display: none; }
-.side-head > .side-plain:nth-of-type(2) { margin-right: auto; }
+.side-head > .side-wider { margin-left: auto; }
+.side[data-phone] .side-head > .side-plain:last-child { margin-left: auto; }
 .side .side-grip { display: none; }
 .side[data-phone] .side-head { touch-action: none; position: relative; padding: 10px 16px 0; min-height: 46px; cursor: grab; }
 .side[data-phone] .side-grip { display: block; position: absolute; left: 50%; top: 0; width: 88px; height: 44px; margin-left: -44px; }
@@ -55,6 +56,32 @@
 .side-foot ul { margin: 0; padding: 0; list-style: none; }
 .side-foot li { margin: 0 0 6px; padding-left: 1.1em; text-indent: -1.1em; }
 .side-foot a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: var(--rule-2); }
+.side-tab { position: absolute; z-index: 4; right: 0; top: 50%; transform: translateY(-50%); writing-mode: vertical-rl; margin: 0; padding: 16px 8px 16px 7px; border: 1.3px solid var(--ink); border-right: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.2 "TS Small", serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.side-tab[hidden], .side-areas[hidden] { display: none; }
+@media (hover: hover) { .side-tab:hover { padding-right: 13px; } }
+.side-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.side-body .side-trail { font: 400 16px/1.5 "TS Small", serif; color: var(--muted); margin: 0 0 2px; max-width: none; }
+.side .side-trail .side-plain { padding: 5px 0 1px; margin: 0; color: var(--ink); }
+.side-find { display: block; width: 100%; max-width: 34rem; margin: 12px 0 6px; padding: 8px 2px 7px; border: 0; border-bottom: 1.3px solid var(--ink); border-radius: 0; background: none; color: var(--ink); font: 400 18px/1.3 "TS Roman", serif; -webkit-appearance: none; appearance: none; }
+.side-find::placeholder { color: var(--muted); font-style: italic; opacity: 1; }
+.side .side-find:focus-visible { outline: none; border-bottom: 2px solid var(--accent); padding-bottom: 6.3px; }
+.side-rows { list-style: none; margin: 0 0 8px; padding: 0; }
+.side-rows li { break-inside: avoid; }
+.side .side-entry { position: relative; display: block; width: 100%; padding: 6px 0 6px 21px; line-height: 1.3; }
+.side-rows .side-entry[data-w]::before { content: ""; position: absolute; left: 2px; top: 13px; width: 9px; height: 9px; box-sizing: border-box; border: 1.3px solid var(--w); border-radius: 50%; }
+.side-rows .side-have::before { background: var(--w); }
+.side-rows .side-entry:not([data-w]) { padding-left: 0; }
+.side-entry i { display: block; font: italic 400 16px/1.3 "TS Small", serif; color: var(--ink-2); }
+[data-w="matter"] { --w: var(--sx-mat-line); } [data-w="maths"] { --w: var(--sx-math-line); } [data-w="mind"] { --w: var(--sx-mind-line); }
+.side-areas details { border-top: 1px solid var(--rule); }
+.side-areas summary { list-style: none; cursor: pointer; padding: 9px 0 8px; font: 400 23px/1.2 "TS Display", serif; color: var(--w); }
+.side-areas summary::-webkit-details-marker { display: none; }
+.side-areas summary i { font: italic 400 16px/1.2 "TS Small", serif; color: var(--ink-2); }
+.side-body .side-key-line { font: italic 400 16px/1.4 "TS Small", serif; color: var(--ink-2); margin: 10px 0 8px; }
+.side-dot { display: inline-block; width: 9px; height: 9px; margin: 0 9px 0 2px; border-radius: 50%; background: var(--ink); }
+.side-none { font-style: italic; padding: 8px 0; }
+.side[data-size="whole"]:not([data-phone]) .side-body > .side-contents { max-width: 52rem; }
+.side[data-size="whole"]:not([data-phone]) .side-areas .side-rows { columns: 2; column-gap: 40px; }
 /* what the site already has: its own styles come with it, and these seat them on this page */
 :root { --f-body: "TS Roman", "Latin Modern Roman", Georgia, serif; --f-ui: "TS Small", "TS Roman", Georgia, serif; }
 .side-site { --f-display: "TS Display", "TS Roman", Georgia, serif; --f-caps: "TS Caps", "TS Small", Georgia, serif; --f-mono: ui-monospace, Menlo, monospace; --t-xs: 0.8125rem; --t-sm: 0.9375rem; --t-ui: 1rem; --t-body: 1.125rem; --t-h3: 1.25rem; --t-h2: 1.625rem; --measure: 34rem; --wide: 58rem; --gut: 0px; --gut-r: 0px; --bar-h: 0px; --rail: 0px; }

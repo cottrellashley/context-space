@@ -140,4 +140,17 @@ describe('one rule for everything', () => {
     expect(world.search('car').map((e) => e.id)).toContain('ford-model-t');
     expect(world.search('human electricity').map((e) => e.id)).toContain('benjamin-franklin');
   });
+  it('calls a city by the name of its time', () => {
+    const e = world.get('istanbul')!;
+    expect([-300, 329, 1000, 1453.4, 1931, 2026].map((y) => world.nameAt(e, y))).toEqual([
+      'Byzantion',
+      'Byzantion',
+      'Constantinople',
+      'Constantinople',
+      'Istanbul',
+      'Istanbul',
+    ]);
+    expect(world.search('constantinople')[0]?.id).toMatch(/istanbul|constantinople-falls/);
+    expect(world.search('byzantion').map((x) => x.id)).toEqual(['istanbul']);
+  });
 });

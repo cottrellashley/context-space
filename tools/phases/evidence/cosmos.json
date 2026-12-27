@@ -1,0 +1,4929 @@
+{
+ "about": "Phases of the cosmic assets. Dates of the universe, galaxy, solar system and sun come from tools/cosmos/evidence/cosmos.json, whose source entries are copied with the way they were read then. Sources marked search-snippet were found by title only, because the shared web budget ran out or they were not opened: treat what rests on them as standard textbook matter still to be checked. Weak points: the age of Saturn's rings (disputed, drawn at 100 million years), every date of the star, which is one invented heavy star near the birth cloud of the Sun and lives a life of the right length, the length of its red stage and of its shell, and the widths of the cloud, the falling knot, the young Saturn and the blue star. Times in years cannot hold less than about a minute at this age, so free quarks are drawn for one minute and not 15 millionths of a second. Sizes: the universe is the part we can see today, 8.8e26 m, times the size curve at the start of the phase, and for the last phase as it is today. The web is one patch now 1.3e25 m across, as long as the Sloan Great Wall. The galaxy is 7.2 times its half-mass radius, which gives today's 100,000 light years, read or judged from the curve for each phase. A nucleus is 2 x 1.2 fm x the cube root of its parts, a rule quoted in the catalogue. Rings of Saturn are measured to the edge of the A ring. Many turns are choices. Some curves pass a trigger's level more than once (star making, the light of the Sun, the gas of the disc), so a trigger means the crossing at the start of its phase and not any other.",
+ "sources": {
+  "planck-2020": {
+   "cite": "Planck Collaboration, 2020, Planck 2018 results. VI. Cosmological parameters, Astronomy & Astrophysics 641, A6 (Table 2, last column)",
+   "url": "https://arxiv.org/pdf/1807.06209",
+   "licence": null,
+   "read": "full"
+  },
+  "fixsen-2009": {
+   "cite": "Fixsen D.J., 2009, The temperature of the cosmic microwave background, Astrophysical Journal",
+   "url": "https://pdf.arxiv.org/pdf/0911.1955",
+   "licence": null,
+   "read": "full"
+  },
+  "klessen-2023": {
+   "cite": "Klessen R.S. & Glover S.C.O., 2023, The first stars: formation, properties, and impact, Annual Review of Astronomy and Astrophysics",
+   "url": "https://ar5iv.labs.arxiv.org/html/2303.12500",
+   "licence": null,
+   "read": "full"
+  },
+  "naidu-2025": {
+   "cite": "Naidu R.P. et al., 2025, A cosmic miracle: a remarkably luminous galaxy at z = 14.44",
+   "url": "https://arxiv.org/abs/2505.11263v2",
+   "licence": null,
+   "read": "abstract"
+  },
+  "donnan-2024": {
+   "cite": "Donnan C.T. et al., 2024, JWST PRIMER: a new multi-field determination of the evolving galaxy UV luminosity function at redshifts 9-15",
+   "url": "https://arxiv.org/html/2403.03171v3",
+   "licence": null,
+   "read": "full"
+  },
+  "bosman-2022": {
+   "cite": "Bosman S.E.I. et al., 2022, Hydrogen reionisation ends by z = 5.3, MNRAS",
+   "url": "https://arxiv.org/pdf/2108.03699",
+   "licence": null,
+   "read": "full"
+  },
+  "umeda-2025": {
+   "cite": "Umeda H. et al., 2025, Probing the cosmic reionization history with JWST: Gunn-Peterson and Lyman-alpha damping wing absorption at 4.5 < z < 13",
+   "url": "https://arxiv.org/pdf/2504.04683",
+   "licence": null,
+   "read": "full"
+  },
+  "madau-2014": {
+   "cite": "Madau P. & Dickinson M., 2014, Cosmic star-formation history, Annual Review of Astronomy and Astrophysics 52, 415",
+   "url": "https://ned.ipac.caltech.edu/level5/March14/Madau/Madau5.html",
+   "licence": null,
+   "read": "full"
+  },
+  "madau-2017": {
+   "cite": "Madau P. & Fragos T., 2017, Radiation backgrounds at cosmic dawn: X-rays from compact binaries, Astrophysical Journal (equation 1, an update of Madau & Dickinson 2014)",
+   "url": "https://arxiv.org/pdf/1606.07887",
+   "licence": null,
+   "read": "full"
+  },
+  "web-paradigm-2014": {
+   "cite": "Yakov Zeldovich and the cosmic web paradigm, 2014, arXiv:1410.6932",
+   "url": "https://arxiv.org/pdf/1410.6932",
+   "licence": null,
+   "read": "full"
+  },
+  "cautun-2014": {
+   "cite": "Cautun M. et al., 2014, Evolution of the cosmic web, MNRAS 441, 2923",
+   "url": "https://ar5iv.labs.arxiv.org/html/1401.7866",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "belokurov-2022": {
+   "cite": "Belokurov V. & Kravtsov A., 2022, From dawn till disk: Milky Way's turbulent youth revealed by the APOGEE+Gaia data, MNRAS",
+   "url": "https://ar5iv.labs.arxiv.org/html/2203.04980",
+   "licence": null,
+   "read": "full"
+  },
+  "xiang-2022": {
+   "cite": "Xiang M. & Rix H.-W., 2022, A time-resolved picture of our Milky Way's early formation history, Nature 603, 599",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8942851/",
+   "licence": null,
+   "read": "full"
+  },
+  "xiang-2025": {
+   "cite": "Xiang M. et al., 2025, The formation and survival of the Milky Way's oldest stellar disk, Nature Astronomy (arXiv version read)",
+   "url": "https://arxiv.org/html/2410.09705v1",
+   "licence": null,
+   "read": "full"
+  },
+  "mirabal-2026": {
+   "cite": "Mirabal D. et al., 2026, A two-stage settling of the Milky Way disk revealed by precise ChronoGal ages, arXiv:2610.03164",
+   "url": "https://arxiv.org/pdf/2610.03164",
+   "licence": null,
+   "read": "full"
+  },
+  "deason-2024": {
+   "cite": "Deason A.J. & Belokurov V., 2024, Galactic archaeology with Gaia, New Astronomy Reviews",
+   "url": "https://arxiv.org/html/2402.12443v2",
+   "licence": null,
+   "read": "full"
+  },
+  "donlon-2023": {
+   "cite": "Donlon T. et al., 2023, The debris of the \"last major merger\" is dynamically young, arXiv:2310.09376",
+   "url": "https://arxiv.org/pdf/2310.09376",
+   "licence": null,
+   "read": "abstract"
+  },
+  "tsukui-2025": {
+   "cite": "Tsukui T. et al., 2025, The emergence of galactic thin and thick discs across cosmic history, MNRAS",
+   "url": "https://arxiv.org/html/2409.15909v2",
+   "licence": null,
+   "read": "full"
+  },
+  "nepal-2024": {
+   "cite": "Nepal S. et al., 2024, Discovery of the local counterpart of disc galaxies at z > 4: the oldest thin disc of the Milky Way using Gaia-RVS, Astronomy & Astrophysics 688, A167",
+   "url": "https://web3.arxiv.org/abs/2402.00561",
+   "licence": null,
+   "read": "abstract"
+  },
+  "sanders-2024": {
+   "cite": "Sanders J.L. et al., 2024, The epoch of the Milky Way's bar formation: dynamical modelling of Mira variables in the nuclear stellar disc, MNRAS 530, 2972",
+   "url": "https://ar5iv.labs.arxiv.org/html/2311.00035",
+   "licence": null,
+   "read": "full"
+  },
+  "kuhn-2024": {
+   "cite": "Kuhn V. et al., 2024, JWST reveals a surprisingly high fraction of galaxies being spiral-like at 0.5 <= z <= 4, Astrophysical Journal Letters 968, L15",
+   "url": "https://ar5iv.labs.arxiv.org/html/2312.12389",
+   "licence": null,
+   "read": "full"
+  },
+  "nepal-2024b": {
+   "cite": "Nepal S. et al., 2024, Insights from super-metal-rich stars: is the Milky Way bar young?, Astronomy & Astrophysics",
+   "url": "https://web3.arxiv.org/abs/2311.16993",
+   "licence": null,
+   "read": "abstract"
+  },
+  "esa-2020": {
+   "cite": "European Space Agency, 25 May 2020, Galactic crash may have triggered Solar System formation (on Ruiz-Lara et al. 2020, Nature Astronomy)",
+   "url": "https://www.esa.int/Science_Exploration/Space_Science/Gaia/Galactic_crash_may_have_triggered_Solar_System_formation",
+   "licence": null,
+   "read": "full"
+  },
+  "bland-hawthorn-2016": {
+   "cite": "Bland-Hawthorn J. & Gerhard O., 2016, The Galaxy in context: structural, kinematic, and integrated properties, Annual Review of Astronomy and Astrophysics",
+   "url": "https://ar5iv.arxiv.org/html/1602.07702",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-lifecycles": {
+   "cite": "NASA Goddard, Imagine the Universe, The life cycles of stars",
+   "url": "https://imagine.gsfc.nasa.gov/educators/lifecycles/SC_main_p1.html",
+   "licence": null,
+   "read": "full"
+  },
+  "weinberg-lecture": {
+   "cite": "Weinberg D.H., Ohio State University, Introduction to astronomy, lecture 14, on massive stars and supernovae",
+   "url": "https://www.astronomy.ohio-state.edu/~dhw/Intro/lec14.html",
+   "licence": null,
+   "read": "full"
+  },
+  "ucf-massive-stars": {
+   "cite": "Astronomy (Pressbooks edition of the OpenStax book, University of Central Florida), 23.2 Evolution of massive stars: an explosive finish",
+   "url": "https://pressbooks.online.ucf.edu/astronomybc/chapter/23-2-evolution-of-massive-stars-an-explosive-finish/",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-stars": {
+   "cite": "NASA Goddard, Imagine the Universe, Stars",
+   "url": "https://imagine.gsfc.nasa.gov/science/objects/stars1.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "schroder-2008": {
+   "cite": "Schroder K.-P. & Smith R.C., 2008, Distant future of the Sun and Earth revisited, MNRAS 386, 155",
+   "url": "https://ar5iv.arxiv.org/html/0801.4031",
+   "licence": null,
+   "read": "full"
+  },
+  "segura-2026": {
+   "cite": "Segura A. et al., 2026, Setting the stage: the early history of the Solar System, arXiv:2607.27543",
+   "url": "https://arxiv.org/pdf/2607.27543",
+   "licence": null,
+   "read": "full"
+  },
+  "wuchterl-2001": {
+   "cite": "Wuchterl G. & Klessen R.S., 2001, The first million years of the Sun: a calculation of formation and early evolution of a solar-mass star, Astrophysical Journal Letters",
+   "url": "https://arxiv.org/pdf/astro-ph/0109051",
+   "licence": null,
+   "read": "full"
+  },
+  "baraffe-1998": {
+   "cite": "Baraffe I. et al., 1998, Evolutionary models for solar metallicity low-mass stars, Astronomy & Astrophysics (Tables I and III, 1 solar mass)",
+   "url": "https://arxiv.org/pdf/astro-ph/9805009",
+   "licence": null,
+   "read": "full"
+  },
+  "bahcall-2001": {
+   "cite": "Bahcall J.N., Pinsonneault M.H. & Basu S., 2001, Solar models: current epoch and time dependences, neutrinos, and helioseismological properties, Astrophysical Journal",
+   "url": "https://ar5iv.labs.arxiv.org/html/astro-ph/0010346",
+   "licence": null,
+   "read": "full"
+  },
+  "gudel-2007": {
+   "cite": "Gudel M., 2007, The Sun in time: activity and environment, Living Reviews in Solar Physics",
+   "url": "https://ar5iv.arxiv.org/html/0712.1763",
+   "licence": null,
+   "read": "full"
+  },
+  "desch-2024": {
+   "cite": "Desch S. et al., 2024, The Sun's birth environment: context for meteoritics, Space Science Reviews",
+   "url": "https://link.springer.com/article/10.1007/s11214-024-01113-x",
+   "licence": null,
+   "read": "full"
+  },
+  "schonbachler-2025": {
+   "cite": "Schonbachler M. et al., 2025, Initial conditions of planet formation: time constraints from small bodies and the lifetime of reservoirs in the solar protoplanetary disk, Space Science Reviews",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC12534327/",
+   "licence": null,
+   "read": "full"
+  },
+  "huang-2018": {
+   "cite": "Huang J. et al., 2018, The Disk Substructures at High Angular Resolution Project (DSHARP): II. Characteristics of annular substructures",
+   "url": "https://ar5iv.labs.arxiv.org/html/1812.04041",
+   "licence": null,
+   "read": "full"
+  },
+  "kruijer-2017": {
+   "cite": "Kruijer T.S. et al., 2017, Age of Jupiter inferred from the distinct genetics and formation times of meteorites, PNAS 114, 6712",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5495263",
+   "licence": null,
+   "read": "full"
+  },
+  "alibert-2018": {
+   "cite": "Alibert Y. et al., 2018, The formation of Jupiter by hybrid pebble-planetesimal accretion, Nature Astronomy 2, 873",
+   "url": "https://arxiv.org/pdf/1809.05383",
+   "licence": null,
+   "read": "full"
+  },
+  "weiss-2021": {
+   "cite": "Weiss B.P., Bai X.-N. & Fu R.R., 2021, History of the solar nebula from meteorite paleomagnetism, Science Advances 7",
+   "url": "https://arxiv.org/abs/2103.02011v1",
+   "licence": null,
+   "read": "abstract"
+  },
+  "lunine-2009": {
+   "cite": "Lunine J.I. et al., 2009, Dynamical models of terrestrial planet formation, arXiv:0906.4369",
+   "url": "https://ar5iv.labs.arxiv.org/html/0906.4369",
+   "licence": null,
+   "read": "full"
+  },
+  "walsh-2019": {
+   "cite": "Walsh K.J. & Levison H.F., 2019, Planetesimals to terrestrial planets: collisional evolution amidst a dissipating gas disk, Icarus",
+   "url": "https://ar5iv.arxiv.org/html/1908.00897",
+   "licence": null,
+   "read": "full"
+  },
+  "raymond-2024": {
+   "cite": "Raymond S.N., 2024, The Solar System: structural overview, origins and evolution, arXiv:2404.14982",
+   "url": "https://arxiv.org/pdf/2404.14982",
+   "licence": null,
+   "read": "full"
+  },
+  "avdellidou-2024": {
+   "cite": "Avdellidou C. et al., 2024, Dating the Solar System's giant planet orbital instability using enstatite meteorites, Science",
+   "url": "https://crimson.oca.eu/images/LAGRANGE/pages_perso/morby/science.adg8092.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "nesvorny-2018": {
+   "cite": "Nesvorny D., 2018, Dynamical evolution of the early Solar System, Annual Review of Astronomy and Astrophysics 56, 137",
+   "url": "https://ar5iv.labs.arxiv.org/html/1807.06647",
+   "licence": null,
+   "read": "full"
+  },
+  "liu-2022": {
+   "cite": "Liu B., Raymond S.N. & Jacobson S.A., 2022, Early Solar System instability triggered by dispersal of the gaseous disk, Nature 604",
+   "url": "https://web3.arxiv.org/pdf/2205.02026",
+   "licence": null,
+   "read": "full"
+  },
+  "nimmo-2024": {
+   "cite": "Nimmo F. et al., 2024, Tidally driven remelting around 4.35 billion years ago indicates the Moon is old, Nature 636",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11655352/",
+   "licence": null,
+   "read": "full"
+  },
+  "mojzsis-2019": {
+   "cite": "Mojzsis S.J. et al., 2019, Onset of giant planet migration before 4480 million years ago, Astrophysical Journal 881, 44",
+   "url": "https://arxiv.org/pdf/1903.08825",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-planets": {
+   "cite": "NASA Space Science Data Coordinated Archive, Planetary fact sheet (metric)",
+   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/index.html",
+   "licence": null,
+   "read": "dataset"
+  },
+  "saturn-model-2025": {
+   "cite": "Formation and evolution simulations of Saturn, including composition gradients and helium immiscibility, 2025, arXiv:2504.17227",
+   "url": "https://arxiv.org/html/2504.17227v1",
+   "licence": null,
+   "read": "full"
+  },
+  "kempf-2023": {
+   "cite": "University of Colorado Boulder, 12 May 2023, How old are Saturn's rings? Far younger than once thought, according to new study (on Kempf et al. 2023, Science Advances)",
+   "url": "https://www.colorado.edu/today/2023/05/12/how-old-are-saturns-rings-far-younger-once-thought-according-new-study",
+   "licence": null,
+   "read": "full"
+  },
+  "hyodo-2024": {
+   "cite": "Associated Press by ABC News, December 2024, How old are Saturn's rings? Study suggests they could be as old as the planet (on Hyodo et al. 2024, Nature Geoscience)",
+   "url": "https://abcnews.go.com/Technology/wireStory/saturns-rings-study-suggests-planet-116830215",
+   "licence": null,
+   "read": "full"
+  },
+  "nasa-rings-2019": {
+   "cite": "NASA, 2019, NASA's Cassini data show Saturn's rings relatively new",
+   "url": "https://science.nasa.gov/missions/cassini/nasas-cassini-data-show-saturns-rings-relatively-new/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "three-body-intro": {
+   "cite": "An introduction to the classical three-body problem, 2019, arXiv:1901.07289",
+   "url": "https://ar5iv.labs.arxiv.org/html/1901.07289",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "pdg-bbn-2025": {
+   "cite": "Particle Data Group, 2025, Review of Particle Physics, 24. Big Bang nucleosynthesis",
+   "url": "https://pdg.lbl.gov/2025/reviews/rpp2025-rev-bbang-nucleosynthesis.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "elements-origin": {
+   "cite": "Physics Today, The origin of the elements",
+   "url": "https://physicstoday.aip.org/features/the-origin-of-the-elements",
+   "licence": null,
+   "read": "full"
+  },
+  "nuclei-openstax": {
+   "cite": "OpenStax, University Physics volume 3, 10.1 Properties of nuclei",
+   "url": "https://openstax.org/books/university-physics-volume-3/pages/10-1-properties-of-nuclei",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "rafelski-2013": {
+   "cite": "Rafelski J. & Birrell J., 2013, Traveling through the Universe: back in time to the quark-gluon plasma era, arXiv:1311.0075",
+   "url": "https://arxiv.org/pdf/1311.0075",
+   "licence": null,
+   "read": "full"
+  },
+  "tong-qft": {
+   "cite": "Tong D., Lectures on quantum field theory",
+   "url": "https://www.damtp.cam.ac.uk/user/tong/qft.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "hera-quark-2016": {
+   "cite": "ZEUS Collaboration, 2016, Limits on the effective quark radius from inclusive ep scattering and contact interactions at HERA, arXiv:1611.03825",
+   "url": "https://ar5iv.arxiv.org/html/1611.03825",
+   "licence": null,
+   "read": "abstract"
+  },
+  "hyperphysics-hydrogen": {
+   "cite": "HyperPhysics, Georgia State University, Hydrogen energies and spectrum",
+   "url": "https://hyperphysics.gsu.edu/hbase/hyde.html",
+   "licence": null,
+   "read": "full"
+  },
+  "tong-lectures": {
+   "cite": "Tong D., Lectures on theoretical physics",
+   "url": "https://www.damtp.cam.ac.uk/user/tong/teaching.html",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "c60-waves": {
+   "cite": "Physics World, Wave-particle duality seen in carbon-60 molecules",
+   "url": "https://physicsworld.com/a/wave-particle-duality-seen-in-carbon-60-molecules/",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "decoherence": {
+   "cite": "Decoherence and definite outcomes, arXiv:1208.0904",
+   "url": "https://arxiv.org/pdf/1208.0904",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "path-integrals": {
+   "cite": "Path integrals in quantum physics, arXiv:1209.1315",
+   "url": "https://arxiv.org/pdf/1209.1315",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "okun-cube": {
+   "cite": "arXiv:physics/0310069, found in a search for the cube of physical theories and its history",
+   "url": "https://ar5iv.labs.arxiv.org/html/physics/0310069",
+   "licence": null,
+   "read": "search-snippet"
+  },
+  "moving-charge": {
+   "cite": "A simple derivation of the electromagnetic field of an arbitrarily moving charge, arXiv:0810.4246",
+   "url": "https://arxiv.org/pdf/0810.4246",
+   "licence": null,
+   "read": "search-snippet"
+  }
+ },
+ "new_laws": [
+  {
+   "id": "ripple-growth",
+   "name": "Small unevenness grows",
+   "formula": "x = q + D(t) s(q): each bit of matter keeps going the way it was first pulled, and D grows nearly as fast as space does while matter rules",
+   "kind": "exact",
+   "solver": "particles"
+  },
+  {
+   "id": "ionisation",
+   "name": "Light that takes atoms apart",
+   "formula": "light with over 13.6 eV frees the electron of hydrogen, and a bubble holds as many atoms as it was given such rays: V = N / n",
+   "kind": "exact",
+   "solver": "formula"
+  },
+  {
+   "id": "mass-energy",
+   "name": "Energy into matter and back",
+   "formula": "E² = (m c²)² + (p c)², and new particles come out only if the crash has energy enough for their mass",
+   "kind": "exact",
+   "solver": "formula"
+  },
+  {
+   "id": "blast",
+   "name": "A blast wave",
+   "formula": "R = 1.15 (E t² / ρ)^(1/5)",
+   "kind": "exact",
+   "solver": "formula"
+  }
+ ],
+ "assets": {
+  "universe": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "fog",
+     "name": "A glowing fog",
+     "say": "Everything is one hot fog that glows the same everywhere.",
+     "from": 13787000000,
+     "to": 13786630000,
+     "turn": 50000,
+     "form": "fog",
+     "look": "A smooth glow fills the whole view and has no edge or centre. It goes from white to orange as it thins.",
+     "trigger": {
+      "say": "It begins, hot and dense.",
+      "kind": "event",
+      "of": "universe/first-atoms"
+     },
+     "matters": [
+      "It glows evenly",
+      "It has no centre",
+      "It thins and cools"
+     ],
+     "physics": [
+      {
+       "law": "expansion",
+       "say": "Every part moves away from every other as space stretches.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.000291
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "Its colour is that of any hot body, so the temperature sets it.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 9367
+       }
+      },
+      {
+       "law": "ionisation",
+       "say": "Free electrons scatter the light, so nothing can be seen through it.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Run it back",
+     "place": {
+      "size": 2.56e+23,
+      "complexity": 0,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "fixsen-2009"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "dark",
+     "name": "Dark and clear",
+     "say": "Atoms form, the fog clears, and there is nothing yet to shine.",
+     "from": 13786630000,
+     "to": 13688100000,
+     "turn": 170000,
+     "form": "dark",
+     "look": "The fog turns clear and its glow goes orange, red and then black. Very faint knots of gas gather in the dark.",
+     "trigger": {
+      "say": "It cools until electrons stay with nuclei.",
+      "kind": "amount",
+      "of": "universe/backgroundTemperature",
+      "below": 2973
+     },
+     "matters": [
+      "The glow fades to black",
+      "Faint knots begin to gather"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "As space stretches the old light it reddens until no eye could see it.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 2973
+       }
+      },
+      {
+       "law": "expansion",
+       "say": "It keeps stretching, and slows as it goes.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.0009168
+       }
+      },
+      {
+       "law": "ripple-growth",
+       "say": "Places a little fuller than others pull in more.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Let it cool",
+     "place": {
+      "size": 8.07e+23,
+      "complexity": 0.02,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "fixsen-2009",
+      "klessen-2023"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "first-stars",
+     "name": "First lights",
+     "say": "The first stars light up, far apart in the dark.",
+     "from": 13688100000,
+     "to": 13504100000,
+     "turn": 20000000,
+     "form": "sparks",
+     "look": "Hard blue-white points come on in small clusters, each in its own knot of gas. Many go out after a few million years while others appear.",
+     "trigger": {
+      "say": "Gas in the densest knots falls in on itself.",
+      "kind": "event",
+      "of": "universe/first-stars"
+     },
+     "matters": [
+      "Points of blue light in the dark",
+      "They go out and others come on"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "A knot falls in once its weight beats its pressure.",
+       "how": "bake"
+      },
+      {
+       "law": "fusion",
+       "say": "Heavy stars burn hard and do not last.",
+       "how": "bake"
+      },
+      {
+       "law": "expansion",
+       "say": "The knots drift apart.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.0325
+       }
+      }
+     ],
+     "hand": "Find the first one",
+     "place": {
+      "size": 2.86e+25,
+      "complexity": 0.04,
+      "region": "physics"
+     },
+     "source": [
+      "klessen-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "Nobody has seen these stars. The date comes from models. Older books make each a lone giant, and newer work puts them in small clusters."
+    },
+    {
+     "id": "first-galaxies",
+     "name": "First galaxies",
+     "say": "Stars gather into small, bright, ragged galaxies.",
+     "from": 13504100000,
+     "to": 13340400000,
+     "turn": 50000000,
+     "form": "clumps",
+     "look": "Small intense clumps flare where threads of gas cross. They are knots and not spirals.",
+     "trigger": {
+      "say": "Enough clumps have fallen together.",
+      "kind": "event",
+      "of": "universe/first-galaxies"
+     },
+     "matters": [
+      "Bright ragged clumps",
+      "They sit where threads cross"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "Small clumps form first and fall together into larger ones.",
+       "how": "bake"
+      },
+      {
+       "law": "expansion",
+       "say": "The space between them widens.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.0643
+       }
+      }
+     ],
+     "hand": "Bring one closer",
+     "place": {
+      "size": 5.66e+25,
+      "complexity": 0.06,
+      "region": "physics"
+     },
+     "source": [
+      "naidu-2025",
+      "donnan-2024"
+     ],
+     "sure": "measured",
+     "dispute": "More of them are bright than models led people to expect, and why is still open."
+    },
+    {
+     "id": "bubbles",
+     "name": "Clearing the haze",
+     "say": "Starlight blows clear bubbles in the thin gas between the galaxies.",
+     "from": 13340400000,
+     "to": 12699000000,
+     "turn": 100000000,
+     "form": "bubbles",
+     "look": "Clear bubbles swell round groups of galaxies in a dim haze. They touch and join until the last islands of haze are gone.",
+     "trigger": {
+      "say": "There is enough hard starlight to split hydrogen.",
+      "kind": "event",
+      "of": "universe/reionisation"
+     },
+     "matters": [
+      "Clear bubbles that swell and join",
+      "A galaxy inside each"
+     ],
+     "physics": [
+      {
+       "law": "ionisation",
+       "say": "Each bubble holds as many atoms as it was given hard rays.",
+       "how": "exact",
+       "numbers": {
+        "energy_ev": 13.6
+       }
+      },
+      {
+       "law": "expansion",
+       "say": "The gas thins as it stretches.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.0873
+       }
+      }
+     ],
+     "hand": "Blow a bubble",
+     "place": {
+      "size": 7.68e+25,
+      "complexity": 0.07,
+      "region": "physics"
+     },
+     "source": [
+      "bosman-2022",
+      "umeda-2025"
+     ],
+     "sure": "measured",
+     "dispute": "The end was long put about 160 million years earlier. How much had cleared by the start is not settled."
+    },
+    {
+     "id": "busy",
+     "name": "The brightest time",
+     "say": "Galaxies everywhere feed, collide and fill with new stars.",
+     "from": 12699000000,
+     "to": 7936000000,
+     "turn": 1055400000,
+     "form": "busy",
+     "look": "The web is at its brightest. Galaxies glow blue, draw in gas and often strike each other.",
+     "trigger": {
+      "say": "The haze is gone and gas is still falling in fast.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Blue light all along the web",
+      "Galaxies that collide"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Galaxies pull on each other and merge.",
+       "how": "step"
+      },
+      {
+       "law": "fusion",
+       "say": "Star making rises to about ten times what it is today.",
+       "how": "bake",
+       "numbers": {
+        "peak_solar_masses_a_year_per_cubic_megaparsec": 0.104
+       }
+      },
+      {
+       "law": "expansion",
+       "say": "Gravity is still slowing the stretch.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.159
+       }
+      }
+     ],
+     "hand": "Send two together",
+     "place": {
+      "size": 1.4e+26,
+      "complexity": 0.09,
+      "region": "physics"
+     },
+     "source": [
+      "madau-2014",
+      "madau-2017"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "calm",
+     "name": "Growing quiet",
+     "say": "The gas runs low, and the lights redden and settle.",
+     "from": 7936000000,
+     "to": 6148200000,
+     "turn": 1000000000,
+     "form": "calm",
+     "look": "New blue stars are fewer and old red ones are left. Galaxies are larger, and strike each other less.",
+     "trigger": {
+      "say": "Star making falls to about half of its peak.",
+      "kind": "amount",
+      "of": "universe/starFormationDensity",
+      "below": 0.0575
+     },
+     "matters": [
+      "The light turns from blue to gold",
+      "Large, settled galaxies"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "Short-lived blue stars die and are not replaced.",
+       "how": "bake",
+       "numbers": {
+        "solar_masses_a_year_per_cubic_megaparsec": 0.0575
+       }
+      },
+      {
+       "law": "expansion",
+       "say": "It stretches at a steadily falling pace.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.5
+       }
+      }
+     ],
+     "hand": "Compare it with today",
+     "place": {
+      "size": 4.4e+26,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "madau-2014",
+      "madau-2017"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "speeding",
+     "name": "Speeding up",
+     "say": "Space begins to stretch faster and the great gaps widen.",
+     "from": 6148200000,
+     "to": 0,
+     "turn": 1000000000,
+     "form": "web",
+     "look": "The threads stop drawing together and the empty places between them open. Inside a galaxy nothing changes.",
+     "trigger": {
+      "say": "Matter has thinned until dark energy outweighs its pull.",
+      "kind": "event",
+      "of": "universe/dark-energy"
+     },
+     "matters": [
+      "Bright web and wide dark gaps",
+      "The gaps widen",
+      "Galaxies keep their size"
+     ],
+     "physics": [
+      {
+       "law": "expansion",
+       "say": "What drives it does not thin out, so it wins in the end.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.609
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "The first light is now far too cold to see.",
+       "how": "exact",
+       "numbers": {
+        "temperature_today_k": 2.72548
+       }
+      }
+     ],
+     "hand": "Let it expand",
+     "place": {
+      "size": 8.8e+26,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "fixsen-2009"
+     ],
+     "sure": "modelled",
+     "dispute": "The change is worked out from the best-fitting model. What dark energy is remains unknown."
+    }
+   ]
+  },
+  "cosmic-web": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "ripples",
+     "name": "Faint ripples",
+     "say": "Matter is spread almost evenly, a very little thicker in some places.",
+     "from": 13786630000,
+     "to": 13688100000,
+     "turn": 170000,
+     "form": "ripples",
+     "look": "A smooth dark cloud with faint mottling. The thick places slowly deepen.",
+     "trigger": {
+      "say": "Light lets go of the gas, and gravity can gather it.",
+      "kind": "event",
+      "of": "universe/dark-ages"
+     },
+     "matters": [
+      "Almost even",
+      "A faint mottled pattern"
+     ],
+     "physics": [
+      {
+       "law": "ripple-growth",
+       "say": "Each bit of matter keeps moving the way it was first pulled.",
+       "how": "exact"
+      },
+      {
+       "law": "expansion",
+       "say": "The whole pattern stretches as it forms.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Press play on gravity",
+     "place": {
+      "size": 1.19e+22,
+      "complexity": 0.02,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "web-paradigm-2014"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "threads",
+     "name": "Sheets and threads",
+     "say": "The thick places draw out into sheets, and the sheets into threads.",
+     "from": 13688100000,
+     "to": 13504100000,
+     "turn": 50000000,
+     "form": "threads",
+     "look": "Thin sheets fold together, threads run between them, and knots grow where threads meet. A few sparks light in the knots.",
+     "trigger": {
+      "say": "The densest knots fall in on themselves.",
+      "kind": "event",
+      "of": "universe/first-stars"
+     },
+     "matters": [
+      "Threads that meet in knots",
+      "A few sparks"
+     ],
+     "physics": [
+      {
+       "law": "ripple-growth",
+       "say": "Paths cross first along one direction, which makes a sheet, and then along another.",
+       "how": "exact"
+      },
+      {
+       "law": "gravity-collapse",
+       "say": "Where threads cross, a knot falls in.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Follow one thread",
+     "place": {
+      "size": 4.23e+23,
+      "complexity": 0.08,
+      "region": "physics"
+     },
+     "source": [
+      "web-paradigm-2014",
+      "klessen-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "When threads first counted as threads is a choice. Nothing this early has been seen."
+    },
+    {
+     "id": "lit",
+     "name": "Strings of lights",
+     "say": "Galaxies light up along the threads and gas runs down to them.",
+     "from": 13504100000,
+     "to": 11643600000,
+     "turn": 200000000,
+     "form": "strings",
+     "look": "Small lights sit along the threads and thickest at the knots. Gas slides along the threads towards them.",
+     "trigger": {
+      "say": "Galaxies form at the crossings.",
+      "kind": "event",
+      "of": "universe/first-galaxies"
+     },
+     "matters": [
+      "Lights strung on threads",
+      "Gas flowing to the knots"
+     ],
+     "physics": [
+      {
+       "law": "ripple-growth",
+       "say": "Matter leaves the hollows for the sheets, the threads and then the knots.",
+       "how": "exact"
+      },
+      {
+       "law": "gravity-many",
+       "say": "Galaxies slide along the threads towards each other.",
+       "how": "step"
+      }
+     ],
+     "hand": "Fly along a thread",
+     "place": {
+      "size": 8.36e+23,
+      "complexity": 0.12,
+      "region": "physics"
+     },
+     "source": [
+      "web-paradigm-2014",
+      "naidu-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "foam",
+     "name": "A bright foam",
+     "say": "The threads thicken and merge round growing hollows.",
+     "from": 11643600000,
+     "to": 6148200000,
+     "turn": 1000000000,
+     "form": "foam",
+     "look": "A foam of bright walls and threads round dark hollows. Small threads join larger ones and clusters swell at the knots.",
+     "trigger": {
+      "say": "Star making reaches its height.",
+      "kind": "event",
+      "of": "universe/cosmic-noon"
+     },
+     "matters": [
+      "Dark hollows with bright edges",
+      "Thick knots",
+      "Threads that merge"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Hollows empty out and push their walls together.",
+       "how": "step"
+      },
+      {
+       "law": "expansion",
+       "say": "It stretches while it gathers.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.25
+       }
+      }
+     ],
+     "hand": "Fly through it",
+     "place": {
+      "size": 3.25e+24,
+      "complexity": 0.17,
+      "region": "physics"
+     },
+     "source": [
+      "web-paradigm-2014",
+      "cautun-2014",
+      "madau-2014"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "set",
+     "name": "Held in place",
+     "say": "The pattern stops gathering and only stretches.",
+     "from": 6148200000,
+     "to": 0,
+     "turn": 1000000000,
+     "form": "web",
+     "look": "The same web, with wider hollows and thinner threads between large clusters. It hardly changes but in size.",
+     "trigger": {
+      "say": "The expansion begins to speed up.",
+      "kind": "event",
+      "of": "universe/dark-energy"
+     },
+     "matters": [
+      "Dark hollows with bright edges",
+      "Large clusters at the knots",
+      "The hollows widen"
+     ],
+     "physics": [
+      {
+       "law": "expansion",
+       "say": "Space opens faster than gravity can gather on the largest scale.",
+       "how": "bake",
+       "numbers": {
+        "share_of_todays_size": 0.609
+       }
+      },
+      {
+       "law": "ripple-growth",
+       "say": "The factor D levels off, so the pattern keeps its shape.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Find a cluster",
+     "place": {
+      "size": 1.3e+25,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "cautun-2014"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "galaxy": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "swarm",
+     "name": "A swarm of clumps",
+     "say": "Many small clumps of stars fall together with no shape yet.",
+     "from": 13600000000,
+     "to": 13000000000,
+     "turn": 100000000,
+     "form": "swarm",
+     "look": "Loose blue clumps pass through each other and join. Stars go every way round a bright middle.",
+     "trigger": {
+      "say": "Small knots of gas and stars fall in along the threads.",
+      "kind": "event",
+      "of": "galaxy/clumps"
+     },
+     "matters": [
+      "A loose blue swarm",
+      "No flat shape"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Clumps fall through each other and settle into one.",
+       "how": "step"
+      },
+      {
+       "law": "gravity-collapse",
+       "say": "Gas in each clump turns into stars.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Throw in a clump",
+     "place": {
+      "size": 67000000000000000000,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "belokurov-2022"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "stubby",
+     "name": "A thick disc",
+     "say": "The swarm turns one way and flattens into a fat spinning disc.",
+     "from": 13000000000,
+     "to": 11000000000,
+     "turn": 500000000,
+     "form": "thick-disc",
+     "look": "A stubby bright pancake, nearly as thick as it is wide. Glowing knots ride round in it while gas rains in.",
+     "trigger": {
+      "say": "Gas that falls in shares one turn.",
+      "kind": "event",
+      "of": "galaxy/thick-disc"
+     },
+     "matters": [
+      "A fat disc seen from the side",
+      "It turns",
+      "Bright lumps"
+     ],
+     "physics": [
+      {
+       "law": "spin",
+       "say": "Gas keeps its turn as it falls in, so it can sink to a disc and no further.",
+       "how": "exact"
+      },
+      {
+       "law": "differential-rotation",
+       "say": "The inside goes round sooner.",
+       "how": "exact"
+      },
+      {
+       "law": "fusion",
+       "say": "It makes stars faster than it ever will again.",
+       "how": "bake",
+       "numbers": {
+        "peak_solar_masses_a_year": 11
+       }
+      }
+     ],
+     "hand": "Tip it on its side",
+     "place": {
+      "size": 160000000000000000000,
+      "complexity": 0.13,
+      "region": "physics"
+     },
+     "source": [
+      "xiang-2022",
+      "xiang-2025",
+      "mirabal-2026"
+     ],
+     "sure": "measured",
+     "dispute": "The disc may have begun to turn 13,500 million years ago or more than a thousand million years later. Star ages are uncertain by about a tenth."
+    },
+    {
+     "id": "struck",
+     "name": "The great merger",
+     "say": "A smaller galaxy falls in, is torn apart and shakes the disc.",
+     "from": 11000000000,
+     "to": 9000000000,
+     "turn": 300000000,
+     "form": "merger",
+     "look": "A dwarf plunges almost straight in, swings out and falls back, and leaves fans and shells of stars. The disc shudders and some of its stars splash out.",
+     "trigger": {
+      "say": "A dwarf galaxy falls in.",
+      "kind": "event",
+      "of": "galaxy/big-merger"
+     },
+     "matters": [
+      "A second galaxy tearing apart",
+      "Shells and streams of stars"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Two sets of stars pass through each other and never touch.",
+       "how": "step"
+      },
+      {
+       "law": "tide",
+       "say": "The near side of the dwarf is pulled harder than its far side, so it is drawn out into streams.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Aim the small one",
+     "place": {
+      "size": 310000000000000000000,
+      "complexity": 0.16,
+      "region": "physics"
+     },
+     "source": [
+      "deason-2024",
+      "xiang-2022",
+      "donlon-2023"
+     ],
+     "sure": "measured",
+     "dispute": "Dates run from 11,000 to 8,000 million years ago, and one paper puts the debris within the last 3,000 million. The weight of the dwarf is known only to about a factor of ten."
+    },
+    {
+     "id": "thin",
+     "name": "The thin disc",
+     "say": "Calmer gas settles into a wide, thin sheet of new stars.",
+     "from": 9000000000,
+     "to": 8000000000,
+     "turn": 500000000,
+     "form": "thin-disc",
+     "look": "A broad flat sheet grows outwards from the middle, bluer and thinner than the old disc round it. Faint arms come and go.",
+     "trigger": {
+      "say": "The mergers end and the gas calms.",
+      "kind": "event",
+      "of": "galaxy/thin-disc"
+     },
+     "matters": [
+      "A thin line from the side",
+      "A pale disc from above",
+      "It grows outwards"
+     ],
+     "physics": [
+      {
+       "law": "spin",
+       "say": "Gas that arrives later has more turn, so it settles further out.",
+       "how": "exact"
+      },
+      {
+       "law": "differential-rotation",
+       "say": "Any streak across it is wound up.",
+       "how": "exact"
+      },
+      {
+       "law": "density-wave",
+       "say": "Arms are crowds that stars pass through.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Tip it on its side",
+     "place": {
+      "size": 490000000000000000000,
+      "complexity": 0.18,
+      "region": "physics"
+     },
+     "source": [
+      "xiang-2022",
+      "tsukui-2025",
+      "nepal-2024"
+     ],
+     "sure": "measured",
+     "dispute": "Some thin-disc stars may be older than 13,000 million years, so this may be when the thin disc took over and not when it began."
+    },
+    {
+     "id": "barred",
+     "name": "Arms and a bar",
+     "say": "The middle draws out into a bar, and arms wind round it.",
+     "from": 8000000000,
+     "to": 5700000000,
+     "turn": 700000000,
+     "form": "barred-spiral",
+     "look": "The round middle stretches into a bar that turns as one piece. Curved ridges of blue stars and pink gas trail from it, with dark dust on their inner edges.",
+     "trigger": {
+      "say": "The orbits in the middle line up.",
+      "kind": "event",
+      "of": "galaxy/bar"
+     },
+     "matters": [
+      "Two sweeping arms",
+      "A bar across the middle",
+      "Dust along the arms"
+     ],
+     "physics": [
+      {
+       "law": "density-wave",
+       "say": "Bar and arms turn at their own pace and stars pass through them.",
+       "how": "exact"
+      },
+      {
+       "law": "differential-rotation",
+       "say": "The outside lags behind the inside.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Spin it",
+     "place": {
+      "size": 600000000000000000000,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "sanders-2024",
+      "kuhn-2024",
+      "nepal-2024b"
+     ],
+     "sure": "modelled",
+     "dispute": "The bar may have finished forming only 3,000 million years ago. The age of our own arms is not known."
+    },
+    {
+     "id": "rippled",
+     "name": "Our galaxy",
+     "say": "A small galaxy passes through now and then, and the disc ripples.",
+     "from": 5700000000,
+     "to": 0,
+     "turn": 300000000,
+     "form": "milky-way",
+     "look": "The full spiral, with a smudge that drops through it and trails long streamers. Ripples run out and patches brighten after each pass.",
+     "trigger": {
+      "say": "The Sagittarius dwarf crosses the disc.",
+      "kind": "event",
+      "of": "galaxy/sagittarius"
+     },
+     "matters": [
+      "Two sweeping arms",
+      "A bar across the middle",
+      "Streamers of a small galaxy"
+     ],
+     "physics": [
+      {
+       "law": "density-wave",
+       "say": "Arms fade and form again.",
+       "how": "exact"
+      },
+      {
+       "law": "tide",
+       "say": "The small galaxy is drawn out into streams.",
+       "how": "exact"
+      },
+      {
+       "law": "gravity-many",
+       "say": "Each pass sets the disc rocking.",
+       "how": "step"
+      }
+     ],
+     "hand": "Find the Sun",
+     "place": {
+      "size": 940000000000000000000,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "esa-2020",
+      "bland-hawthorn-2016"
+     ],
+     "sure": "measured",
+     "dispute": "That the passes set off the bursts of new stars, or the birth of the Sun, is only a suggestion."
+    }
+   ]
+  },
+  "star": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "gathers",
+     "name": "Gathering",
+     "say": "A knot of cold gas falls in on itself and warms.",
+     "from": 4590000000,
+     "to": 4589900000,
+     "turn": 20000,
+     "form": "knot",
+     "look": "A dark knot shrinks, flattens and begins to glow deep red inside its own dust.",
+     "trigger": {
+      "say": "A cold cloud breaks into knots.",
+      "kind": "event",
+      "of": "solar-system/cloud"
+     },
+     "matters": [
+      "A dark knot with a warm heart",
+      "It shrinks"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "The denser it gets the faster it falls.",
+       "how": "bake"
+      },
+      {
+       "law": "spin",
+       "say": "It turns faster as it shrinks.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add more gas",
+     "place": {
+      "size": 3000000000000000,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "nasa-lifecycles"
+     ],
+     "sure": "guess",
+     "dispute": "The star is one of the heavy ones thought to have lived near the Sun before it formed. Its dates are ours."
+    },
+    {
+     "id": "blue",
+     "name": "A blue giant",
+     "say": "Hydrogen burns fast in the heart of a heavy star.",
+     "from": 4589900000,
+     "to": 4581900000,
+     "turn": 20000,
+     "form": "blue",
+     "look": "A hard blue-white ball, steady and fierce, that blows a clear bubble in the cloud.",
+     "trigger": {
+      "say": "Its heart passes 15 million degrees.",
+      "kind": "amount",
+      "of": null,
+      "above": 15000000
+     },
+     "matters": [
+      "Hard blue-white light",
+      "A bubble blown in the gas"
+     ],
+     "physics": [
+      {
+       "law": "hydrostatic",
+       "say": "Heat from the heart holds up its weight.",
+       "how": "exact"
+      },
+      {
+       "law": "fusion",
+       "say": "A star twenty times as heavy as the Sun burns its hydrogen in about 8 million years.",
+       "how": "bake",
+       "numbers": {
+        "mass_suns": 20,
+        "life_years": 8000000,
+        "core_temperature_c": 15000000
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "The hotter the surface, the bluer the light.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add mass and see how it ends",
+     "place": {
+      "size": 7700000000,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "weinberg-lecture",
+      "nasa-lifecycles"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "red",
+     "name": "A red supergiant",
+     "say": "The heart runs out of hydrogen, and the outside swells and cools.",
+     "from": 4581900000,
+     "to": 4581000000,
+     "turn": 100000,
+     "form": "red",
+     "look": "A vast, slow, orange-red ball with a boiling edge. Cut open it has shells like an onion, down to iron.",
+     "trigger": {
+      "say": "The hydrogen in its heart runs out.",
+      "kind": "amount",
+      "of": null,
+      "below": 0
+     },
+     "matters": [
+      "Vast and red",
+      "A tiny heart in shells",
+      "Its edge boils"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "Heavier atoms join in shells, each faster than the last, until iron.",
+       "how": "bake",
+       "numbers": {
+        "helium_burning_c": 200000000
+       }
+      },
+      {
+       "law": "hydrostatic",
+       "say": "The heart shrinks while the outside swells.",
+       "how": "exact"
+      },
+      {
+       "law": "convection",
+       "say": "A few huge cells of gas rise and sink at the surface.",
+       "how": "step"
+      }
+     ],
+     "hand": "Cut it open",
+     "place": {
+      "size": 1400000000000,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "nasa-lifecycles",
+      "ucf-massive-stars"
+     ],
+     "sure": "guess",
+     "dispute": "The order is well known. The length of this stage is drawn as about a tenth of the life, and that figure is ours."
+    },
+    {
+     "id": "blast",
+     "name": "The blast",
+     "say": "The iron heart gives way in less than a second and the star is blown apart.",
+     "from": 4581000000,
+     "to": 4580900000,
+     "turn": 1,
+     "form": "supernova",
+     "look": "A flash, and then a ragged glowing shell that spreads, thins and fades.",
+     "trigger": {
+      "say": "The heart is iron, and iron gives no heat when it joins.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "A flash",
+      "A ragged shell that spreads"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "A core the size of the Earth falls to under 20 km across.",
+       "how": "bake",
+       "numbers": {
+        "collapsed_core_km": 20,
+        "core_mass_suns": 1
+       }
+      },
+      {
+       "law": "blast",
+       "say": "The shell slows as it sweeps up gas.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Set it off",
+     "place": {
+      "size": 2100000000000000000,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "ucf-massive-stars",
+      "weinberg-lecture"
+     ],
+     "sure": "modelled",
+     "dispute": "How long the shell can be seen is drawn as 100,000 years, which is our figure."
+    },
+    {
+     "id": "neutron",
+     "name": "A neutron star",
+     "say": "What is left is a ball no wider than a city that weighs about as much as the Sun.",
+     "from": 4580900000,
+     "to": 0,
+     "turn": 20000,
+     "form": "neutron-star",
+     "look": "A tiny hard white point that spins and sweeps two beams round. The shell has gone and left atoms for new stars.",
+     "trigger": {
+      "say": "The shell has thinned away.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A tiny bright point",
+      "Two beams that sweep round"
+     ],
+     "physics": [
+      {
+       "law": "spin",
+       "say": "A heart that shrinks so far must spin very fast.",
+       "how": "exact"
+      },
+      {
+       "law": "hydrostatic",
+       "say": "Neutrons packed side by side hold up the weight.",
+       "how": "exact",
+       "numbers": {
+        "diameter_km": 20
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "It has nothing to burn and slowly cools.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Time its beat",
+     "place": {
+      "size": 20000,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "ucf-massive-stars"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "small",
+      "name": "A small red star",
+      "say": "A light star is small, cool and red, and lasts longest.",
+      "from": 0,
+      "to": 0.33,
+      "turn": 0,
+      "form": "red-dwarf",
+      "look": "A small dim red ball with spots and now and then a flare.",
+      "trigger": {
+       "say": "You give it little mass.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Small and red",
+       "Dim"
+      ],
+      "physics": [
+       {
+        "law": "hydrostatic",
+        "say": "Little weight needs little heat to hold it up.",
+        "how": "exact"
+       },
+       {
+        "law": "radiation",
+        "say": "A cool surface glows red.",
+        "how": "exact"
+       },
+       {
+        "law": "fusion",
+        "say": "It burns so slowly that none has yet run out.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Add mass",
+      "place": {
+       "size": 280000000,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "nasa-stars"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "middle",
+      "name": "A star like the Sun",
+      "say": "A middling star burns for thousands of millions of years.",
+      "from": 0.33,
+      "to": 0.66,
+      "turn": 0.08,
+      "form": "yellow",
+      "look": "A steady white-yellow ball with small spots.",
+      "trigger": {
+       "say": "You add mass.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Round and yellow-white",
+       "Steady"
+      ],
+      "physics": [
+       {
+        "law": "hydrostatic",
+        "say": "Weight and heat balance.",
+        "how": "exact"
+       },
+       {
+        "law": "radiation",
+        "say": "Its surface temperature sets the colour.",
+        "how": "exact",
+        "numbers": {
+         "surface_temperature_k": 5774
+        }
+       },
+       {
+        "law": "fusion",
+        "say": "It joins hydrogen into helium in its heart.",
+        "how": "bake",
+        "numbers": {
+         "core_temperature_c": 15000000
+        }
+       }
+      ],
+      "hand": "Add more mass",
+      "place": {
+       "size": 1391400000,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "nasa-lifecycles",
+       "schroder-2008"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "heavy",
+      "name": "A heavy blue star",
+      "say": "A heavy star is hot and blue, and soon gone.",
+      "from": 0.66,
+      "to": 1,
+      "turn": 0.08,
+      "form": "blue",
+      "look": "A hard blue-white ball that lights the gas around it.",
+      "trigger": {
+       "say": "You add still more mass.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Hard blue-white light",
+       "Large"
+      ],
+      "physics": [
+       {
+        "law": "fusion",
+        "say": "Twenty times the mass burns in a tiny part of the time.",
+        "how": "bake",
+        "numbers": {
+         "mass_suns": 20,
+         "life_years": 8000000
+        }
+       },
+       {
+        "law": "radiation",
+        "say": "A hot surface glows blue.",
+        "how": "exact"
+       }
+      ],
+      "hand": "See how it ends",
+      "place": {
+       "size": 7700000000,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "weinberg-lecture"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "sun": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "cocoon",
+     "name": "A dark cocoon",
+     "say": "A knot of gas falls in, and the Sun begins in the dark.",
+     "from": 4567900000,
+     "to": 4567300000,
+     "turn": 100000,
+     "form": "cocoon",
+     "look": "A dark cocoon with a deep red glow at its heart. Two thin jets push out from its poles.",
+     "trigger": {
+      "say": "A knot of the cloud falls in on itself.",
+      "kind": "event",
+      "of": "sun/protostar"
+     },
+     "matters": [
+      "A dark cocoon with a warm heart",
+      "Two thin jets"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "The middle falls in first and the rest follows.",
+       "how": "bake"
+      },
+      {
+       "law": "spin",
+       "say": "What falls in turns faster, so it makes a disc.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Look inside",
+     "place": {
+      "size": 3000000000000000,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "segura-2026",
+      "wuchterl-2001"
+     ],
+     "sure": "modelled",
+     "dispute": "No clock ties the first stages of the Sun to the first solids. We count both from the same date."
+    },
+    {
+     "id": "protostar",
+     "name": "A swollen young Sun",
+     "say": "Gas crashes on to a swollen Sun and makes it very bright.",
+     "from": 4567300000,
+     "to": 4566800000,
+     "turn": 100000,
+     "form": "protostar",
+     "look": "A wide deep orange ball that flickers as gas lands on it. The jets open the cocoon.",
+     "trigger": {
+      "say": "Gas falls in at its fastest.",
+      "kind": "amount",
+      "of": "sun/luminosity",
+      "above": 100
+     },
+     "matters": [
+      "A deep orange glow",
+      "It flickers",
+      "Two jets"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "Falling gas gives up its energy as heat and light.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 2000,
+        "brightness_suns": 100
+       }
+      },
+      {
+       "law": "gravity-collapse",
+       "say": "Its own weight goes on squeezing it.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Drop in more gas",
+     "place": {
+      "size": 6960000000,
+      "complexity": 0.12,
+      "region": "physics"
+     },
+     "source": [
+      "wuchterl-2001",
+      "segura-2026"
+     ],
+     "sure": "guess",
+     "dispute": "The peak brightness comes from a calculation that gives it no date. The width is our figure."
+    },
+    {
+     "id": "restless",
+     "name": "Large and restless",
+     "say": "The young Sun is large and orange, and shines because it shrinks.",
+     "from": 4566800000,
+     "to": 4557300000,
+     "turn": 300000,
+     "form": "t-tauri",
+     "look": "An orange ball two to three times as wide as today, with big dark spots and flares. It shrinks and dims while the disc around it clears.",
+     "trigger": {
+      "say": "The cocoon has fallen in or blown away.",
+      "kind": "event",
+      "of": "sun/t-tauri"
+     },
+     "matters": [
+      "Large and orange",
+      "Big dark spots",
+      "Flares"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "It is large, so it is bright although it is cool.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 4950,
+        "brightness_suns": 4,
+        "width_suns": 2.7
+       }
+      },
+      {
+       "law": "convection",
+       "say": "All of it boils, from the heart to the surface.",
+       "how": "step"
+      }
+     ],
+     "hand": "Stir up a flare",
+     "place": {
+      "size": 3760000000,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "wuchterl-2001",
+      "baraffe-1998"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "shrinking",
+     "name": "Shrinking to size",
+     "say": "The Sun shrinks and heats up inside until hydrogen can burn.",
+     "from": 4557300000,
+     "to": 4527000000,
+     "turn": 5000000,
+     "form": "shrinking",
+     "look": "The orange ball grows smaller, steadier and whiter. Its light sinks to its lowest and then recovers.",
+     "trigger": {
+      "say": "It has dimmed to its lowest light.",
+      "kind": "event",
+      "of": "sun/contraction"
+     },
+     "matters": [
+      "It grows smaller",
+      "Orange turns to white"
+     ],
+     "physics": [
+      {
+       "law": "hydrostatic",
+       "say": "As it loses heat it shrinks, and shrinking heats its heart.",
+       "how": "exact"
+      },
+      {
+       "law": "radiation",
+       "say": "The surface warms, so it whitens.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 4325,
+        "brightness_suns": 0.44,
+        "width_suns": 1.2
+       }
+      },
+      {
+       "law": "spin",
+       "say": "It turns faster as it shrinks.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Squeeze it",
+     "place": {
+      "size": 1670000000,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "baraffe-1998",
+      "segura-2026"
+     ],
+     "sure": "modelled",
+     "dispute": "The time to settle is given as 30 to 50 million years."
+    },
+    {
+     "id": "faint",
+     "name": "Faint and fierce",
+     "say": "Hydrogen burning holds the Sun steady, with about seven tenths of its light today.",
+     "from": 4527000000,
+     "to": 3567300000,
+     "turn": 10000000,
+     "form": "young-sun",
+     "look": "A small, calm, pale disc that still throws strong flares. It hardly changes to the eye.",
+     "trigger": {
+      "say": "Hydrogen burning takes over.",
+      "kind": "event",
+      "of": "sun/main-sequence"
+     },
+     "matters": [
+      "A steady pale disc",
+      "Fainter than now",
+      "Strong flares"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "If it burns too fast it swells and cools, so it keeps itself steady.",
+       "how": "bake",
+       "numbers": {
+        "brightness_suns": 0.68
+       }
+      },
+      {
+       "law": "hydrostatic",
+       "say": "Heat holds up the weight.",
+       "how": "exact",
+       "numbers": {
+        "width_suns": 0.87
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "A white disc, a little cooler than today.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 5596
+       }
+      }
+     ],
+     "hand": "Compare it with today",
+     "place": {
+      "size": 1210000000,
+      "complexity": 0.18,
+      "region": "physics"
+     },
+     "source": [
+      "bahcall-2001",
+      "gudel-2007",
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "steady",
+     "name": "The Sun we know",
+     "say": "The Sun burns on, a little wider and brighter all the time.",
+     "from": 3567300000,
+     "to": 0,
+     "turn": 500000000,
+     "form": "sun",
+     "look": "A bright white disc with small spots that come and go and fine grains that boil. Its edge is a little dimmer than its middle.",
+     "trigger": {
+      "say": "It passes about three quarters of its light today.",
+      "kind": "amount",
+      "of": "sun/luminosity",
+      "above": 0.764
+     },
+     "matters": [
+      "A bright round disc",
+      "A dimmer edge",
+      "Small spots"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "Helium builds up in the heart, which shrinks, heats and burns faster.",
+       "how": "bake",
+       "numbers": {
+        "brightness_suns_at_start": 0.764,
+        "brightness_suns_today": 1
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "Its temperature gives its colour.",
+       "how": "exact",
+       "numbers": {
+        "temperature_k": 5774
+       }
+      },
+      {
+       "law": "convection",
+       "say": "Hot gas rises in grains all over it.",
+       "how": "step"
+      }
+     ],
+     "hand": "Look at it through a filter",
+     "place": {
+      "size": 1391400000,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "bahcall-2001",
+      "schroder-2008"
+     ],
+     "sure": "modelled",
+     "dispute": "Nothing sudden happens here. The place of the break is ours, at a thousand million years old."
+    }
+   ]
+  },
+  "solar-system": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "cloud",
+     "name": "A cold cloud",
+     "say": "Stars form in a cold, dark cloud, and one of them will be the Sun.",
+     "from": 4590000000,
+     "to": 4567900000,
+     "turn": 5000000,
+     "form": "cloud",
+     "look": "A ragged dark cloud lit from inside by a few fierce blue stars. Threads of gas break into beads.",
+     "trigger": {
+      "say": "Gas gathers in an arm of the galaxy.",
+      "kind": "event",
+      "of": "solar-system/cloud"
+     },
+     "matters": [
+      "A ragged dark cloud",
+      "Blue stars inside it"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "Where the cloud is thick and cold it breaks into knots.",
+       "how": "bake"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "Winds from hot stars carve it.",
+       "how": "step"
+      }
+     ],
+     "hand": "Push the cloud about",
+     "place": {
+      "size": 16000000000000000,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "desch-2024"
+     ],
+     "sure": "guess",
+     "dispute": "How long the cloud lived before the Sun is not measured. The start is ours."
+    },
+    {
+     "id": "falls-in",
+     "name": "A knot falls in",
+     "say": "One knot falls in on itself, turns faster and flattens.",
+     "from": 4567900000,
+     "to": 4567300000,
+     "turn": 100000,
+     "form": "collapse",
+     "look": "A dark knot shrinks inside a wide falling veil. A small disc appears at its heart, with two thin jets.",
+     "trigger": {
+      "say": "The knot is too heavy for its own pressure.",
+      "kind": "event",
+      "of": "solar-system/collapse"
+     },
+     "matters": [
+      "It shrinks and flattens",
+      "A glow at the heart",
+      "Two jets"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "The middle falls fastest.",
+       "how": "bake"
+      },
+      {
+       "law": "spin",
+       "say": "What falls in turns faster, and settles into a disc.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Give it more spin",
+     "place": {
+      "size": 3000000000000000,
+      "complexity": 0.12,
+      "region": "earth"
+     },
+     "source": [
+      "segura-2026"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "disc",
+     "name": "A disc with rings",
+     "say": "Dust circles the young Sun in bright rings and gathers into worlds.",
+     "from": 4567300000,
+     "to": 4564300000,
+     "turn": 100000,
+     "form": "disc",
+     "look": "A wide flat disc, hot and bright in the middle, with narrow rings and dark gaps. Dust drifts in and clumps, and one dark core clears a lane.",
+     "trigger": {
+      "say": "The first solid grains form from the cooling gas.",
+      "kind": "event",
+      "of": "solar-system/first-solids"
+     },
+     "matters": [
+      "A flat disc with rings",
+      "A bright middle",
+      "Dark lanes"
+     ],
+     "physics": [
+      {
+       "law": "gravity-orbit",
+       "say": "The inner lanes go round sooner.",
+       "how": "exact"
+      },
+      {
+       "law": "phase-change",
+       "say": "Near the Sun only rock stays solid, and far out there is ice too.",
+       "how": "exact"
+      },
+      {
+       "law": "gravity-collapse",
+       "say": "Crowded pebbles fall together into the first bodies.",
+       "how": "bake"
+      },
+      {
+       "law": "tide",
+       "say": "A large core clears a gap.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Run a finger through the dust",
+     "place": {
+      "size": 10000000000000,
+      "complexity": 0.2,
+      "region": "earth"
+     },
+     "source": [
+      "schonbachler-2025",
+      "huang-2018",
+      "kruijer-2017"
+     ],
+     "sure": "measured",
+     "dispute": "The first solids are usually put at 4,567.3 million years, and one group argues for 4,568.4. Rings are seen round other young stars and only inferred for ours."
+    },
+    {
+     "id": "giants",
+     "name": "The giants fill",
+     "say": "Jupiter and then Saturn pull in gas in a rush before it is gone.",
+     "from": 4564300000,
+     "to": 4562410000,
+     "turn": 300000,
+     "form": "giants",
+     "look": "Gas pours along two spiral streams on to a glowing ball, and then on to a second one further out. The haze thins from the middle.",
+     "trigger": {
+      "say": "Jupiter passes about fifty times the weight of the Earth.",
+      "kind": "amount",
+      "of": "solar-system/jupiterMass",
+      "above": 50
+     },
+     "matters": [
+      "Two glowing balls in the disc",
+      "Spiral streams",
+      "The haze thins"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "Past a certain weight the more gas it takes the more it can take.",
+       "how": "bake",
+       "numbers": {
+        "jupiter_earths_at_start": 50,
+        "jupiter_earths_at_end": 318
+       }
+      },
+      {
+       "law": "density-wave",
+       "say": "Each planet raises a spiral wave in the gas.",
+       "how": "exact"
+      },
+      {
+       "law": "spin",
+       "say": "Gas that falls in circles the planet first.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Feed Jupiter",
+     "place": {
+      "size": 5980000000000,
+      "complexity": 0.22,
+      "region": "earth"
+     },
+     "source": [
+      "alibert-2018",
+      "weiss-2021"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "crashing",
+     "name": "Worlds collide",
+     "say": "The gas has gone, and about a hundred small worlds cross paths and crash.",
+     "from": 4562410000,
+     "to": 4507300000,
+     "turn": 900000,
+     "form": "crashing",
+     "look": "Bare planets and many small dark worlds on tilted paths. Now and then two meet in a flash that leaves a molten globe.",
+     "trigger": {
+      "say": "The last of the gas is swept away.",
+      "kind": "amount",
+      "of": "solar-system/gas",
+      "below": 0.001
+     },
+     "matters": [
+      "Many small worlds",
+      "Flashes where two meet",
+      "The view is clear"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Without gas to calm them their paths stretch until they cross.",
+       "how": "step"
+      },
+      {
+       "law": "gravity-orbit",
+       "say": "Between meetings each keeps to its ellipse.",
+       "how": "exact"
+      },
+      {
+       "law": "radiation",
+       "say": "A world that has been struck glows and then darkens.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Send two worlds together",
+     "place": {
+      "size": 5980000000000,
+      "complexity": 0.25,
+      "region": "earth"
+     },
+     "source": [
+      "weiss-2021",
+      "lunine-2009",
+      "walsh-2019",
+      "raymond-2024"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "tangle",
+     "name": "The giants break step",
+     "say": "The giant planets pull each other out of line and scatter the ice beyond.",
+     "from": 4507300000,
+     "to": 4400000000,
+     "turn": 1000000,
+     "form": "tangle",
+     "look": "The giants wobble and swing across each other in a short tangle. Then Neptune ploughs outwards, comets stream every way and the last great crashes happen near the Sun.",
+     "trigger": {
+      "say": "The giants fall out of step.",
+      "kind": "event",
+      "of": "solar-system/instability"
+     },
+     "matters": [
+      "Giant planets that swerve",
+      "Comets streaming every way",
+      "One great flash near the Sun"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "A small push at the right beat builds until orbits cross.",
+       "how": "step"
+      },
+      {
+       "law": "chaos",
+       "say": "The least change at the start gives another outcome, so we follow one finished run.",
+       "how": "step"
+      },
+      {
+       "law": "gravity-orbit",
+       "say": "Afterwards each settles on a new ellipse.",
+       "how": "exact",
+       "numbers": {
+        "neptune_au_before": 25,
+        "neptune_au_after": 27.5
+       }
+      }
+     ],
+     "hand": "Nudge a giant",
+     "place": {
+      "size": 7480000000000,
+      "complexity": 0.28,
+      "region": "earth"
+     },
+     "source": [
+      "avdellidou-2024",
+      "nesvorny-2018",
+      "liu-2022",
+      "nimmo-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "It could be as early as 4,560 or as late as 4,467 million years ago, and we draw it at 4,507. The blow that made the Moon falls in this phase, drawn at 4,500."
+    },
+    {
+     "id": "settled",
+     "name": "The planets we know",
+     "say": "Eight planets keep to calm paths and strikes grow rare.",
+     "from": 4400000000,
+     "to": 0,
+     "turn": 50000000,
+     "form": "settled",
+     "look": "Eight planets on nearly round paths, close in near the Sun and wide apart further out. Two faint belts, one of rock and one of ice.",
+     "trigger": {
+      "say": "Most of the loose rubble has been swept up or thrown out.",
+      "kind": "event",
+      "of": "solar-system/settled"
+     },
+     "matters": [
+      "A bright Sun with planets round it",
+      "Inner planets go round sooner",
+      "Wide gaps"
+     ],
+     "physics": [
+      {
+       "law": "gravity-orbit",
+       "say": "The further out, the slower, so the outer planets lag.",
+       "how": "exact",
+       "numbers": {
+        "earth_au": 1,
+        "jupiter_au": 5.2,
+        "saturn_au": 9.57,
+        "neptune_au": 30.1
+       }
+      },
+      {
+       "law": "chance",
+       "say": "Strikes come at random, and fewer each age.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn the clock",
+     "place": {
+      "size": 9010000000000,
+      "complexity": 0.3,
+      "region": "earth"
+     },
+     "source": [
+      "mojzsis-2019",
+      "nasa-planets"
+     ],
+     "sure": "measured",
+     "dispute": "A late storm of strikes about 3,900 million years ago used to be standard. Recent work finds a steady fall instead."
+    }
+   ]
+  },
+  "planet": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "core",
+     "name": "A dark core",
+     "say": "Ice, rock and dust gather into a core in the outer disc.",
+     "from": 4566700000,
+     "to": 4563800000,
+     "turn": 500000,
+     "form": "core",
+     "look": "A dark lumpy ball sweeps up pebbles from a ring of dust.",
+     "trigger": {
+      "say": "Pebbles pile up in the cold part of the disc.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A dark ball in a dusty lane"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "It pulls in pebbles that pass close.",
+       "how": "step"
+      },
+      {
+       "law": "phase-change",
+       "say": "Beyond the frost line water is solid, so there is more to build with.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Throw it a pebble",
+     "place": {
+      "size": 26000000,
+      "complexity": 0.1,
+      "region": "earth"
+     },
+     "source": [
+      "saturn-model-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "The start is that of one model, counted from the first solids."
+    },
+    {
+     "id": "filling",
+     "name": "Filling with gas",
+     "say": "Gas rushes in and Saturn swells to hundreds of times its width.",
+     "from": 4563800000,
+     "to": 4563620000,
+     "turn": 80000,
+     "form": "filling",
+     "look": "A huge soft glowing ball with two spiral streams pouring into it. It is far wider than it will ever be again.",
+     "trigger": {
+      "say": "The gas round it grows as heavy as its solid heart.",
+      "kind": "event",
+      "of": "solar-system/gas-giants"
+     },
+     "matters": [
+      "A vast soft glow",
+      "Two streams pouring in"
+     ],
+     "physics": [
+      {
+       "law": "gravity-collapse",
+       "say": "More weight pulls more gas, until the disc runs out.",
+       "how": "bake",
+       "numbers": {
+        "gas_rush_years": 100000,
+        "widest_radius_earths": 1734
+       }
+      },
+      {
+       "law": "spin",
+       "say": "The gas brings its turn with it.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open the stream",
+     "place": {
+      "size": 22000000000,
+      "complexity": 0.12,
+      "region": "earth"
+     },
+     "source": [
+      "saturn-model-2025",
+      "alibert-2018"
+     ],
+     "sure": "modelled",
+     "dispute": "Models agree on a rush. Its date is set by when the gas went."
+    },
+    {
+     "id": "shrinking",
+     "name": "Hot and shrinking",
+     "say": "The gas is gone, and a hot, swollen Saturn shrinks and dims.",
+     "from": 4563620000,
+     "to": 4507300000,
+     "turn": 10000,
+     "form": "hot",
+     "look": "A deep orange ball that shrinks fast at first and then slowly. It is still several times as wide as it is now.",
+     "trigger": {
+      "say": "The disc has no more gas to give.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "An orange ball",
+      "It shrinks"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "It glows with heat left from its own fall.",
+       "how": "exact"
+      },
+      {
+       "law": "hydrostatic",
+       "say": "As it cools its weight squeezes it smaller.",
+       "how": "exact",
+       "numbers": {
+        "radius_earths_at_start": 41.8
+       }
+      }
+     ],
+     "hand": "Let it cool",
+     "place": {
+      "size": 530000000,
+      "complexity": 0.15,
+      "region": "earth"
+     },
+     "source": [
+      "saturn-model-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "bare",
+     "name": "Bare and banded",
+     "say": "Saturn moves out to its present path as a plain banded ball.",
+     "from": 4507300000,
+     "to": 3137300000,
+     "turn": 1000000,
+     "form": "bare",
+     "look": "A pale gold ball, flattened by its spin, with soft bands. It has small moons and no bright rings.",
+     "trigger": {
+      "say": "The giants fall out of step and Saturn is pushed outwards.",
+      "kind": "event",
+      "of": "solar-system/instability"
+     },
+     "matters": [
+      "A flattened ball",
+      "Soft bands",
+      "No rings"
+     ],
+     "physics": [
+      {
+       "law": "spin",
+       "say": "It turns so fast that it bulges at the middle.",
+       "how": "exact"
+      },
+      {
+       "law": "fluid-flow",
+       "say": "Winds run in bands because the ball turns fast.",
+       "how": "step"
+      },
+      {
+       "law": "gravity-orbit",
+       "say": "Its path widens.",
+       "how": "exact",
+       "numbers": {
+        "saturn_au_before": 8.7,
+        "saturn_au_after": 9.3
+       }
+      }
+     ],
+     "hand": "Spin it faster",
+     "place": {
+      "size": 130000000,
+      "complexity": 0.25,
+      "region": "earth"
+     },
+     "source": [
+      "nesvorny-2018",
+      "avdellidou-2024"
+     ],
+     "sure": "modelled",
+     "dispute": "If the rings are as old as the planet, it was ringed by now."
+    },
+    {
+     "id": "raining",
+     "name": "Rain inside",
+     "say": "Deep down, drops of helium fall and keep the old planet warm.",
+     "from": 3137300000,
+     "to": 100000000,
+     "turn": 500000000,
+     "form": "bare",
+     "look": "From outside the same pale banded ball. In a cut you see fine drops sinking through the deep layers.",
+     "trigger": {
+      "say": "The inside cools until helium no longer mixes in.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "A flattened ball",
+      "Soft bands",
+      "Helium rain in the cut"
+     ],
+     "physics": [
+      {
+       "law": "phase-change",
+       "say": "Below a certain heat helium parts from hydrogen, as oil does from water.",
+       "how": "exact",
+       "numbers": {
+        "begins_after_years": 1430000000
+       }
+      },
+      {
+       "law": "radiation",
+       "say": "The falling drops give out heat, so it cools more slowly.",
+       "how": "exact",
+       "numbers": {
+        "temperature_today_k": 97.2
+       }
+      }
+     ],
+     "hand": "Cut it open",
+     "place": {
+      "size": 117000000,
+      "complexity": 0.27,
+      "region": "earth"
+     },
+     "source": [
+      "saturn-model-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "One run of the same model starts the rain about 700 million years later. No outside change would show it."
+    },
+    {
+     "id": "ringed",
+     "name": "Ringed",
+     "say": "Saturn wears wide, thin rings of clean ice.",
+     "from": 100000000,
+     "to": 0,
+     "turn": 1000000,
+     "form": "ringed",
+     "look": "Bright flat rings with a dark gap round a pale gold ball, which casts its shadow across them. The inner ring goes round sooner than the outer.",
+     "trigger": {
+      "say": "A moon may have come too close and been pulled to pieces.",
+      "kind": "event",
+      "of": null
+     },
+     "matters": [
+      "Flat rings round a ball",
+      "A dark gap in the rings",
+      "The shadow of the ball on them"
+     ],
+     "physics": [
+      {
+       "law": "tide",
+       "say": "So close in, loose lumps cannot gather into a moon.",
+       "how": "exact",
+       "numbers": {
+        "limit_in_radii_for_equal_density": 2.44
+       }
+      },
+      {
+       "law": "gravity-orbit",
+       "say": "Each lump is a small moon on its own path.",
+       "how": "exact"
+      },
+      {
+       "law": "geometry",
+       "say": "Seen edge on they are a line, because they are so thin.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Tilt it",
+     "place": {
+      "size": 273000000,
+      "complexity": 0.3,
+      "region": "earth"
+     },
+     "source": [
+      "kempf-2023",
+      "hyodo-2024",
+      "nasa-rings-2019"
+     ],
+     "sure": "modelled",
+     "dispute": "Strongly disputed. Clean ice and little dust suggest 100 to 400 million years at most. A study of 2024 says dust does not stick, so they may be as old as the planet. How they formed is not known, and drawing them at 100 million is our choice."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "ball",
+      "name": "A ball with a line",
+      "say": "From far off the rings are a bright line through a ball.",
+      "from": 0,
+      "to": 90,
+      "turn": 0,
+      "form": "ringed-small",
+      "look": "A pale dot with a bar through it.",
+      "trigger": {
+       "say": "You are far away.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A ball with a line through it"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "The tilt alone sets how open the rings look.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 273000000,
+       "complexity": 0.3,
+       "region": "earth"
+      },
+      "source": [
+       "nasa-planets"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "rings",
+      "name": "Many rings",
+      "say": "Closer, one ring is many, with dark gaps.",
+      "from": 90,
+      "to": 900,
+      "turn": 40,
+      "form": "ringed",
+      "look": "Fine bands of different brightness with dark gaps, and the shadow of the ball across them.",
+      "trigger": {
+       "say": "You come closer.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Rings with a dark gap",
+       "The shadow"
+      ],
+      "physics": [
+       {
+        "law": "gravity-orbit",
+        "say": "The inner ones go round sooner.",
+        "how": "exact"
+       },
+       {
+        "law": "resonance",
+        "say": "Moons outside clear gaps by pulling in time.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Tilt it",
+      "place": {
+       "size": 273000000,
+       "complexity": 0.3,
+       "region": "earth"
+      },
+      "source": [
+       "kempf-2023"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "lumps",
+      "name": "Lumps of ice",
+      "say": "Closer still, a ring is a crowd of icy lumps.",
+      "from": 900,
+      "to": null,
+      "turn": 300,
+      "form": "ring-lumps",
+      "look": "Lumps of clean ice, most no larger than a boulder, drift side by side and gently knock.",
+      "trigger": {
+       "say": "You go inside a ring.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Tumbling lumps of ice",
+       "All moving together"
+      ],
+      "physics": [
+       {
+        "law": "gravity-orbit",
+        "say": "Neighbours move at almost the same speed.",
+        "how": "exact"
+       },
+       {
+        "law": "gravity-many",
+        "say": "They clump and are pulled apart again.",
+        "how": "step"
+       },
+       {
+        "law": "tide",
+        "say": "The pull of Saturn stops them from joining for good.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Push a lump",
+      "place": {
+       "size": 10,
+       "complexity": 0.2,
+       "region": "earth"
+      },
+      "source": [
+       "kempf-2023"
+      ],
+      "sure": "measured",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "orbit": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "circle",
+     "name": "A circle",
+     "say": "One body goes round another at one steady speed.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0,
+     "form": "circle",
+     "look": "A small body on a round path. Its trail fades behind it.",
+     "trigger": {
+      "say": "You throw it at just the right speed.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A path that closes",
+      "One body in the middle"
+     ],
+     "physics": [
+      {
+       "law": "gravity-orbit",
+       "say": "It falls all the time and always misses.",
+       "how": "exact",
+       "numbers": {
+        "earth_distance_km": 149600000,
+        "earth_eccentricity": 0.017
+       }
+      }
+     ],
+     "hand": "Throw a planet",
+     "place": {
+      "size": 299000000000,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "nasa-planets"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "ellipse",
+     "name": "An ellipse",
+     "say": "Thrown harder it swings out, slow when far and quick when near.",
+     "from": 0.3,
+     "to": 0.65,
+     "turn": 0.1,
+     "form": "ellipse",
+     "look": "A stretched path with the heavy body off to one side. The mover rushes past it and lingers far away.",
+     "trigger": {
+      "say": "You change its speed.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A stretched path",
+      "Quick when near and slow when far"
+     ],
+     "physics": [
+      {
+       "law": "gravity-orbit",
+       "say": "The line to it sweeps equal areas in equal times.",
+       "how": "exact",
+       "numbers": {
+        "mercury_distance_km": 57900000,
+        "mercury_eccentricity": 0.206
+       }
+      }
+     ],
+     "hand": "Change its speed",
+     "place": {
+      "size": 116000000000,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "nasa-planets"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "three",
+     "name": "Three bodies",
+     "say": "With a third body the path seldom repeats.",
+     "from": 0.65,
+     "to": 1,
+     "turn": 0.1,
+     "form": "three-body",
+     "look": "Three trails that loop and swap partners. Often one is thrown out.",
+     "trigger": {
+      "say": "You add a third body.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Three tangled trails",
+      "One may be thrown out"
+     ],
+     "physics": [
+      {
+       "law": "gravity-many",
+       "say": "Each pulls on both of the others.",
+       "how": "step"
+      },
+      {
+       "law": "chaos",
+       "say": "Two starts that look alike soon part.",
+       "how": "step"
+      }
+     ],
+     "hand": "Move one a little",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "three-body-intro"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "nucleus": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "loose",
+     "name": "Loose parts",
+     "say": "Protons and neutrons fly about and cannot stay joined.",
+     "from": 13787000000,
+     "to": 13786999999.999994,
+     "turn": 0,
+     "form": "loose",
+     "look": "Red and pale balls in a fierce glow. Two that touch are knocked apart at once.",
+     "trigger": {
+      "say": "Quarks have joined in threes.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Single balls that never stay joined"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "Light is so hot that it breaks every pair.",
+       "how": "exact",
+       "numbers": {
+        "joins_below_mev": 0.1
+       }
+      },
+      {
+       "law": "decay",
+       "say": "Neutrons turn into protons, so fewer are left.",
+       "how": "exact",
+       "numbers": {
+        "protons_for_each_neutron_at_1s": 6,
+        "protons_for_each_neutron_at_end": 7
+       }
+      }
+     ],
+     "hand": "Hold two together",
+     "place": {
+      "size": 1.7e-15,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "pdg-bbn-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "light",
+     "name": "The first nuclei",
+     "say": "In the first three minutes about a quarter of the matter becomes helium.",
+     "from": 13786999999.999994,
+     "to": 13688100000,
+     "turn": 0.000002,
+     "form": "light",
+     "look": "Balls pair, and pairs join in fours. Most protons stay alone.",
+     "trigger": {
+      "say": "It cools until pairs hold.",
+      "kind": "amount",
+      "of": null,
+      "below": 0.1
+     },
+     "matters": [
+      "A tight cluster of four",
+      "Many single protons"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "Protons and neutrons join, first by twos.",
+       "how": "bake",
+       "numbers": {
+        "helium_share_by_mass": 0.245,
+        "seconds": 180
+       }
+      },
+      {
+       "law": "strong-force",
+       "say": "A strong, short pull holds them once they touch.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Add a neutron",
+     "place": {
+      "size": 3.8e-15,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "pdg-bbn-2025"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "forged",
+     "name": "Forged in stars",
+     "say": "Stars press small nuclei into larger ones, up to iron and beyond.",
+     "from": 13688100000,
+     "to": 0,
+     "turn": 3000000,
+     "form": "heavy",
+     "look": "A packed ball of many protons and neutrons that quivers like a drop. The largest now and then throw a piece out.",
+     "trigger": {
+      "say": "The first stars burn.",
+      "kind": "event",
+      "of": "universe/first-stars"
+     },
+     "matters": [
+      "A packed quivering ball",
+      "Large ones throw pieces out"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "Joining gives out energy as far as iron and costs it after that.",
+       "how": "bake"
+      },
+      {
+       "law": "strong-force",
+       "say": "The pull reaches only to neighbours, while protons push on all the others.",
+       "how": "bake"
+      },
+      {
+       "law": "decay",
+       "say": "A nucleus with too many parts breaks at a time that only chance sets.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Wait for it to decay",
+     "place": {
+      "size": 9.2e-15,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "elements-origin",
+      "klessen-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "The first of these came from the first stars, whose date is worked out. The heaviest came partly from neutron stars that merged, at a date not known."
+    }
+   ],
+   "also": {
+    "along": "complexity",
+    "phases": [
+     {
+      "id": "one",
+      "name": "One proton",
+      "say": "The nucleus of hydrogen is one proton.",
+      "from": 0,
+      "to": 0.2,
+      "turn": 0,
+      "form": "proton",
+      "look": "A single soft ball.",
+      "trigger": {
+       "say": "You begin with one.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "One ball"
+      ],
+      "physics": [
+       {
+        "law": "strong-force",
+        "say": "Its quarks are held inside it.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Add a neutron",
+      "place": {
+       "size": 1.7e-15,
+       "complexity": 0.1,
+       "region": "physics"
+      },
+      "source": [
+       "nuclei-openstax"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "few",
+      "name": "A tight few",
+      "say": "Protons need neutrons between them to hold together.",
+      "from": 0.2,
+      "to": 0.5,
+      "turn": 0.1,
+      "form": "helium",
+      "look": "Four balls packed close and very still.",
+      "trigger": {
+       "say": "You add parts.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A tight cluster"
+      ],
+      "physics": [
+       {
+        "law": "strong-force",
+        "say": "Neighbours hold each other.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Take one away",
+      "place": {
+       "size": 3.8e-15,
+       "complexity": 0.15,
+       "region": "physics"
+      },
+      "source": [
+       "nuclei-openstax"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "iron",
+      "name": "Iron",
+      "say": "Near iron the parts are held most tightly.",
+      "from": 0.5,
+      "to": 0.8,
+      "turn": 0.1,
+      "form": "iron",
+      "look": "A round ball of 56 parts.",
+      "trigger": {
+       "say": "You go on adding.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A round packed ball"
+      ],
+      "physics": [
+       {
+        "law": "strong-force",
+        "say": "Most parts are surrounded on every side.",
+        "how": "bake"
+       },
+       {
+        "law": "geometry",
+        "say": "Its width grows as the cube root of the count.",
+        "how": "exact",
+        "numbers": {
+         "parts": 56
+        }
+       }
+      ],
+      "hand": "Go on adding",
+      "place": {
+       "size": 9.2e-15,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "nuclei-openstax"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "uranium",
+      "name": "Too large to last",
+      "say": "Past a certain size a nucleus cannot hold for ever.",
+      "from": 0.8,
+      "to": 1,
+      "turn": 0.1,
+      "form": "uranium",
+      "look": "A large ball that wobbles and stretches. Now and then four parts fly out.",
+      "trigger": {
+       "say": "You add too many.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A wobbling ball",
+       "Pieces fly out"
+      ],
+      "physics": [
+       {
+        "law": "decay",
+        "say": "Each has the same chance of breaking every second, however old it is.",
+        "how": "exact",
+        "numbers": {
+         "parts": 238
+        }
+       },
+       {
+        "law": "strong-force",
+        "say": "The push of the protons nearly wins.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Wait for it to decay",
+      "place": {
+       "size": 1.5e-14,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "nuclei-openstax"
+      ],
+      "sure": "measured",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "quark": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "free",
+     "name": "Free quarks",
+     "say": "For the first instant quarks move freely in a hot soup.",
+     "from": 13787000000,
+     "to": 13786999999.999998,
+     "turn": 0,
+     "form": "soup",
+     "look": "A crowd of coloured points streaming past each other in a white glare. No groups last.",
+     "trigger": {
+      "say": "It begins, too hot for anything to hold.",
+      "kind": "clock",
+      "of": null
+     },
+     "matters": [
+      "Points that move freely",
+      "No groups"
+     ],
+     "physics": [
+      {
+       "law": "strong-force",
+       "say": "Packed so close and hot, they hardly hold each other.",
+       "how": "bake",
+       "numbers": {
+        "ends_after_microseconds": 15,
+        "ends_at_mev": 155
+       }
+      },
+      {
+       "law": "gas",
+       "say": "They fly and knock like a hot gas.",
+       "how": "step"
+      }
+     ],
+     "hand": "Heat it",
+     "place": {
+      "size": null,
+      "complexity": 0,
+      "region": "physics"
+     },
+     "source": [
+      "rafelski-2013"
+     ],
+     "sure": "modelled",
+     "dispute": "It ended after 10 to 20 millionths of a second. Our clock cannot hold so short a time, so it is drawn as its smallest step, about a minute."
+    },
+    {
+     "id": "bound",
+     "name": "Bound in threes",
+     "say": "It cools, and quarks join in threes that cannot be pulled apart.",
+     "from": 13786999999.999998,
+     "to": 0,
+     "turn": 0.000001,
+     "form": "bound",
+     "look": "Three points of three colours dart about inside a soft ball. Pull one and a band stretches, snaps and makes a new pair.",
+     "trigger": {
+      "say": "It cools past about two million million degrees.",
+      "kind": "amount",
+      "of": null,
+      "below": 155
+     },
+     "matters": [
+      "Three points in a ball",
+      "A band that stretches"
+     ],
+     "physics": [
+      {
+       "law": "strong-force",
+       "say": "The band pulls as hard at any length, so it takes ever more energy.",
+       "how": "bake",
+       "numbers": {
+        "binds_below_mev": 155
+       }
+      },
+      {
+       "law": "rule",
+       "say": "When the band snaps, each end gets a new partner.",
+       "how": "step"
+      }
+     ],
+     "hand": "Try to pull one out",
+     "place": {
+      "size": 1.7e-15,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "rafelski-2013",
+      "pdg-bbn-2025"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "ball",
+      "name": "A soft ball",
+      "say": "From outside you see only a proton.",
+      "from": 0,
+      "to": 80,
+      "turn": 0,
+      "form": "proton",
+      "look": "A soft round ball with no parts to be seen.",
+      "trigger": {
+       "say": "You are far away.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A soft ball"
+      ],
+      "physics": [
+       {
+        "law": "strong-force",
+        "say": "What holds the quarks hardly reaches outside.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 1.7e-15,
+       "complexity": 0.1,
+       "region": "physics"
+      },
+      "source": [
+       "pdg-bbn-2025"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "three",
+      "name": "Three points",
+      "say": "Inside, three points dart about.",
+      "from": 80,
+      "to": 800,
+      "turn": 30,
+      "form": "bound",
+      "look": "Three coloured points, joined by bands that shift all the time.",
+      "trigger": {
+       "say": "You come closer.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "Three points",
+       "Bands between them"
+      ],
+      "physics": [
+       {
+        "law": "strong-force",
+        "say": "They are looser close together than far apart.",
+        "how": "bake"
+       }
+      ],
+      "hand": "Try to pull one out",
+      "place": {
+       "size": 1.7e-15,
+       "complexity": 0.1,
+       "region": "physics"
+      },
+      "source": [
+       "tong-qft"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "point",
+      "name": "Still a point",
+      "say": "However close you come, a quark is still a point.",
+      "from": 800,
+      "to": null,
+      "turn": 200,
+      "form": "point",
+      "look": "The view closes in and the point grows no larger.",
+      "trigger": {
+       "say": "You come as close as anyone has.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A point that never grows"
+      ],
+      "physics": [
+       {
+        "law": "geometry",
+        "say": "No size has been found, only a limit.",
+        "how": "exact",
+        "numbers": {
+         "radius_is_below_m": 4.3e-19
+        }
+       }
+      ],
+      "hand": "Come closer still",
+      "place": {
+       "size": 8.6e-19,
+       "complexity": 0.1,
+       "region": "physics"
+      },
+      "source": [
+       "hera-quark-2016"
+      ],
+      "sure": "measured",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "atom": {
+   "along": "time",
+   "phases": [
+    {
+     "id": "apart",
+     "name": "Kept apart",
+     "say": "It is too hot for atoms, and electrons fly loose among the nuclei.",
+     "from": 13787000000,
+     "to": 13786630000,
+     "turn": 0,
+     "form": "plasma",
+     "look": "Small dots race between heavier ones in a bright haze. An electron that is caught is knocked off at once.",
+     "trigger": {
+      "say": "It begins, far too hot.",
+      "kind": "event",
+      "of": "universe/first-atoms"
+     },
+     "matters": [
+      "Loose dots in a bright haze"
+     ],
+     "physics": [
+      {
+       "law": "ionisation",
+       "say": "Light hot enough to free an electron is everywhere.",
+       "how": "exact",
+       "numbers": {
+        "energy_ev": 13.6
+       }
+      },
+      {
+       "law": "electromagnetism",
+       "say": "Unlike charges bend towards each other and miss.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Cool it",
+     "place": {
+      "size": null,
+      "complexity": 0.05,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "fixsen-2009"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "simple",
+     "name": "The first atoms",
+     "say": "It cools, and electrons settle round nuclei as hydrogen and helium.",
+     "from": 13786630000,
+     "to": 13688100000,
+     "turn": 170000,
+     "form": "hydrogen",
+     "look": "A soft round cloud with a point in the middle. It rings when struck and gives out a flash as it calms.",
+     "trigger": {
+      "say": "It cools below about 3,000 degrees.",
+      "kind": "amount",
+      "of": "universe/backgroundTemperature",
+      "below": 2973
+     },
+     "matters": [
+      "A round soft cloud",
+      "A point in the middle"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "The electron is a wave that must fit round the nucleus.",
+       "how": "exact",
+       "numbers": {
+        "lowest_level_ev": -13.6
+       }
+      },
+      {
+       "law": "quantum-jump",
+       "say": "A step down gives out light of one colour.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Lift the electron a step",
+     "place": {
+      "size": 1.06e-10,
+      "complexity": 0.15,
+      "region": "physics"
+     },
+     "source": [
+      "planck-2020",
+      "pdg-bbn-2025"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "heavier",
+     "name": "Heavier atoms",
+     "say": "Stars make carbon, oxygen and iron and scatter them.",
+     "from": 13688100000,
+     "to": 4567300000,
+     "turn": 3000000,
+     "form": "heavy",
+     "look": "More electrons, in clouds of several shapes that fit inside each other. The middle holds a larger nucleus.",
+     "trigger": {
+      "say": "The first stars burn, and die.",
+      "kind": "event",
+      "of": "universe/first-stars"
+     },
+     "matters": [
+      "Several clouds, one inside another",
+      "A point in the middle"
+     ],
+     "physics": [
+      {
+       "law": "fusion",
+       "say": "The nuclei are made in the heat of stars.",
+       "how": "bake"
+      },
+      {
+       "law": "quantum-state",
+       "say": "Each new pair of electrons must take another shape of cloud.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add a proton",
+     "place": {
+      "size": 1.4e-10,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "elements-origin",
+      "klessen-2023"
+     ],
+     "sure": "modelled",
+     "dispute": "When the first of them were made is known only from models of the first stars."
+    },
+    {
+     "id": "joined",
+     "name": "Atoms that join",
+     "say": "In cool discs and on planets atoms join into grains, rock and water.",
+     "from": 4567300000,
+     "to": 0,
+     "turn": 300000,
+     "form": "joined",
+     "look": "Clouds of neighbouring atoms overlap and share electrons. Rows of them build a crystal.",
+     "trigger": {
+      "say": "The gas round the young Sun cools into solid grains.",
+      "kind": "event",
+      "of": "solar-system/first-solids"
+     },
+     "matters": [
+      "Clouds that overlap",
+      "Rows of atoms"
+     ],
+     "physics": [
+      {
+       "law": "bonding",
+       "say": "Two atoms rest at the distance where the energy is lowest.",
+       "how": "exact"
+      },
+      {
+       "law": "quantum-state",
+       "say": "Shared electrons lie between the nuclei.",
+       "how": "exact"
+      },
+      {
+       "law": "quantum-jump",
+       "say": "Each kind still has its own colours.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Bring two together",
+     "place": {
+      "size": 1.4e-10,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "schonbachler-2025"
+     ],
+     "sure": "modelled",
+     "dispute": "Dust round older stars came long before. This is when it happened here."
+    }
+   ],
+   "also": {
+    "along": "scale",
+    "phases": [
+     {
+      "id": "ball",
+      "name": "A soft ball",
+      "say": "From far off an atom is a soft round blur.",
+      "from": 0,
+      "to": 70,
+      "turn": 0,
+      "form": "blur",
+      "look": "A round blur with no edge.",
+      "trigger": {
+       "say": "You are far away.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A round blur"
+      ],
+      "physics": [
+       {
+        "law": "quantum-state",
+        "say": "The cloud thins outwards and never quite ends.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Come closer",
+      "place": {
+       "size": 1.06e-10,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "hyperphysics-hydrogen"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "cloud",
+      "name": "A cloud with a point",
+      "say": "Closer, it is a cloud with a tiny heart.",
+      "from": 70,
+      "to": 1500,
+      "turn": 30,
+      "form": "cloud",
+      "look": "A grained cloud, thickest near a tiny point.",
+      "trigger": {
+       "say": "You come closer.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A cloud",
+       "A tiny heart"
+      ],
+      "physics": [
+       {
+        "law": "quantum-state",
+        "say": "The cloud is thick where the electron is likely to be found.",
+        "how": "exact",
+        "numbers": {
+         "lowest_level_ev": -13.6
+        }
+       },
+       {
+        "law": "quantum-jump",
+        "say": "It rings between two shapes while it jumps.",
+        "how": "exact",
+        "numbers": {
+         "red_line_nm": 656.3
+        }
+       }
+      ],
+      "hand": "Lift the electron a step",
+      "place": {
+       "size": 1.06e-10,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "hyperphysics-hydrogen"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "nucleus",
+      "name": "Almost all empty",
+      "say": "Close in the cloud is a thin haze, and all the weight is in the point.",
+      "from": 1500,
+      "to": null,
+      "turn": 500,
+      "form": "nucleus-in-view",
+      "look": "The cloud fills the view as faint grain. A small packed ball grows in the middle.",
+      "trigger": {
+       "say": "You come very close.",
+       "kind": "hand",
+       "of": null
+      },
+      "matters": [
+       "A small packed ball in a faint haze"
+      ],
+      "physics": [
+       {
+        "law": "electromagnetism",
+        "say": "The pull of the nucleus shapes the cloud.",
+        "how": "exact"
+       },
+       {
+        "law": "geometry",
+        "say": "The nucleus is tens of thousands of times narrower than the atom.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Go into the nucleus",
+      "place": {
+       "size": 1.06e-10,
+       "complexity": 0.2,
+       "region": "physics"
+      },
+      "source": [
+       "nuclei-openstax"
+      ],
+      "sure": "measured",
+      "dispute": null
+     }
+    ]
+   }
+  },
+  "spectrum": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "one",
+     "name": "One line",
+     "say": "One step in one kind of atom gives one colour.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0,
+     "form": "line",
+     "look": "A single sharp line on black.",
+     "trigger": {
+      "say": "You let one electron fall one step.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One bright line"
+     ],
+     "physics": [
+      {
+       "law": "quantum-jump",
+       "say": "The size of the step sets the colour.",
+       "how": "exact",
+       "numbers": {
+        "red_line_nm": 656.3
+       }
+      }
+     ],
+     "hand": "Let an electron fall",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "chemistry"
+     },
+     "source": [
+      "hyperphysics-hydrogen"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "series",
+     "name": "A series",
+     "say": "All the steps of hydrogen give lines that crowd together towards violet.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.1,
+     "form": "series",
+     "look": "Red, blue-green and violet lines on black, closer and closer together.",
+     "trigger": {
+      "say": "You light the whole gas.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A few bright lines",
+      "They crowd towards violet"
+     ],
+     "physics": [
+      {
+       "law": "quantum-jump",
+       "say": "Each line is a fall to the second level from a higher one.",
+       "how": "exact",
+       "numbers": {
+        "from_3_nm": 656.3,
+        "from_4_nm": 486.1,
+        "from_5_nm": 434,
+        "from_6_nm": 410.2
+       }
+      }
+     ],
+     "hand": "Match the lines",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "chemistry"
+     },
+     "source": [
+      "hyperphysics-hydrogen"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "many",
+     "name": "Many lines",
+     "say": "A mix of elements gives a pattern that names each of them.",
+     "from": 0.5,
+     "to": 0.8,
+     "turn": 0.1,
+     "form": "forest",
+     "look": "A band of colour crossed by many dark lines, or black crossed by many bright ones.",
+     "trigger": {
+      "say": "You add more elements.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Many fine lines",
+      "Each element has its own set"
+     ],
+     "physics": [
+      {
+       "law": "quantum-jump",
+       "say": "Each element has its own steps.",
+       "how": "exact"
+      },
+      {
+       "law": "wave",
+       "say": "If the source moves away every line slides towards red.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Move the source away",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "chemistry"
+     },
+     "source": [
+      "hyperphysics-hydrogen"
+     ],
+     "sure": "guess",
+     "dispute": null
+    },
+    {
+     "id": "smear",
+     "name": "A smear",
+     "say": "What is hot and dense gives every colour at once.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.1,
+     "form": "continuous",
+     "look": "A smooth band from red to violet. It brightens and leans to blue as it heats.",
+     "trigger": {
+      "say": "You pack the atoms together and heat them.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A smooth band of colour",
+      "Its brightest part moves"
+     ],
+     "physics": [
+      {
+       "law": "radiation",
+       "say": "Only the heat decides where it is brightest.",
+       "how": "exact",
+       "numbers": {
+        "sun_surface_k": 5774
+       }
+      }
+     ],
+     "hand": "Heat it",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "chemistry"
+     },
+     "source": [
+      "fixsen-2009",
+      "schroder-2008"
+     ],
+     "sure": "measured",
+     "dispute": null
+    }
+   ]
+  },
+  "wavefunction": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "packet",
+     "name": "One wave",
+     "say": "A particle is a small wave that spreads as it goes.",
+     "from": 0,
+     "to": 0.3,
+     "turn": 0,
+     "form": "packet",
+     "look": "A bundle of ripples that moves and widens, with a soft cloud showing where it may be found.",
+     "trigger": {
+      "say": "You let one go.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A bundle of ripples",
+      "It widens"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "The sharper it starts, the faster it spreads.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Let one go",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "slits",
+     "name": "Two slits",
+     "say": "It goes through both slits and meets itself.",
+     "from": 0.3,
+     "to": 0.6,
+     "turn": 0.1,
+     "form": "interference",
+     "look": "Ripples leave two gaps and cross. Dots land one at a time and build up into bands.",
+     "trigger": {
+      "say": "You open a second slit.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Bands of dots",
+      "Ripples that cross"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "Where crests meet it is likely, and where crest meets trough it is not.",
+       "how": "exact"
+      },
+      {
+       "law": "chance",
+       "say": "Each dot lands by chance, and many of them show the wave.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Open the second slit",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "c60-waves",
+      "tong-lectures"
+     ],
+     "sure": "measured",
+     "dispute": null
+    },
+    {
+     "id": "looked",
+     "name": "Looked at",
+     "say": "Find out which slit it took, and the bands are gone.",
+     "from": 0.6,
+     "to": 0.8,
+     "turn": 0.05,
+     "form": "measured",
+     "look": "The ripples from the two gaps no longer cross. Dots make two plain heaps.",
+     "trigger": {
+      "say": "You look at the slits.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two heaps and no bands"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "What looks at it becomes tied to it, and the two parts no longer add up.",
+       "how": "exact"
+      },
+      {
+       "law": "chance",
+       "say": "The dots follow plain chances.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Look away again",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "decoherence"
+     ],
+     "sure": "modelled",
+     "dispute": "What happens when it is looked at is agreed in the sums and disputed in its meaning."
+    },
+    {
+     "id": "pair",
+     "name": "A pair",
+     "say": "Two particles can share one wave, however far apart they are.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "entangled",
+     "look": "Two clouds joined by one pattern. Find one here and the other settles at once.",
+     "trigger": {
+      "say": "You let two of them meet.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two clouds that settle together"
+     ],
+     "physics": [
+      {
+       "law": "quantum-state",
+       "say": "The wave belongs to the pair and not to either.",
+       "how": "exact"
+      },
+      {
+       "law": "chance",
+       "say": "Each result alone is chance, so no message can be sent.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Measure one",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "physics"
+     },
+     "source": [
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "scattering": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "meet",
+     "name": "Two meet",
+     "say": "Two particles come in, meet and go out another way.",
+     "from": 0,
+     "to": 0.35,
+     "turn": 0,
+     "form": "tracks",
+     "look": "Two trails run in, bend at one bright dot and run out.",
+     "trigger": {
+      "say": "You aim two at each other.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two trails in and two out",
+      "A dot where they meet"
+     ],
+     "physics": [
+      {
+       "law": "ballistic",
+       "say": "Far from the meeting each goes straight.",
+       "how": "exact"
+      },
+      {
+       "law": "chance",
+       "say": "The angle can only be given as a chance.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Aim two particles",
+     "place": {
+      "size": 1e-15,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "tong-qft"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "ways",
+     "name": "Many ways to meet",
+     "say": "The meeting is a sum of all the ways it could have gone.",
+     "from": 0.35,
+     "to": 0.6,
+     "turn": 0.1,
+     "form": "diagrams",
+     "look": "The dot opens into small drawings of lines and loops that flicker over each other.",
+     "trigger": {
+      "say": "You look into the dot.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Lines and loops in place of the dot"
+     ],
+     "physics": [
+      {
+       "law": "path-sum",
+       "say": "Each way adds its arrow, and more loops usually add less.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add a loop",
+     "place": {
+      "size": 1e-15,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "tong-qft"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "new",
+     "name": "New ones come out",
+     "say": "Hit hard enough and the energy turns into new particles.",
+     "from": 0.6,
+     "to": 0.8,
+     "turn": 0.08,
+     "form": "jets",
+     "look": "Sprays of curved trails burst from one point.",
+     "trigger": {
+      "say": "You give them more energy.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Sprays from one point",
+      "Curled trails"
+     ],
+     "physics": [
+      {
+       "law": "mass-energy",
+       "say": "The energy of the crash becomes the mass of the new particles.",
+       "how": "exact"
+      },
+      {
+       "law": "electromagnetism",
+       "say": "A magnet curls the trails of the charged ones.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Count what comes out",
+     "place": {
+      "size": 1e-15,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "tong-qft"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "bath",
+     "name": "A crowded bath",
+     "say": "In the first moments everything met everything, all the time.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "bath",
+     "look": "A dense glare of short trails that appear, meet and vanish.",
+     "trigger": {
+      "say": "You crowd them together and heat them.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A glare of short trails"
+     ],
+     "physics": [
+      {
+       "law": "gas",
+       "say": "So many meetings give one shared temperature.",
+       "how": "step",
+       "numbers": {
+        "quarks_bind_at_mev": 155
+       }
+      },
+      {
+       "law": "expansion",
+       "say": "As it thins, meetings grow rare and stop.",
+       "how": "bake"
+      }
+     ],
+     "hand": "Cool it",
+     "place": {
+      "size": null,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "rafelski-2013"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "path-sum": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "two",
+     "name": "Two ways",
+     "say": "With two ways to go, both count.",
+     "from": 0,
+     "to": 0.33,
+     "turn": 0,
+     "form": "two-paths",
+     "look": "Two paths from start to end. A small arrow turns along each, and at the end the arrows are laid head to tail.",
+     "trigger": {
+      "say": "You open two slits.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Two paths",
+      "Two arrows added up"
+     ],
+     "physics": [
+      {
+       "law": "path-sum",
+       "say": "Arrows that agree make it likely, and arrows that oppose cancel.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Bend a path",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "path-integrals"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "all",
+     "name": "Every way",
+     "say": "Open every slit, and every path counts, however wild.",
+     "from": 0.33,
+     "to": 0.66,
+     "turn": 0.1,
+     "form": "all-paths",
+     "look": "A fan of many paths. The arrows of the wild ones curl round on themselves.",
+     "trigger": {
+      "say": "You add screens and slits until nothing is left of them.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A fan of paths",
+      "A curl of small arrows"
+     ],
+     "physics": [
+      {
+       "law": "path-sum",
+       "say": "Every path gives an arrow of the same length.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Add more paths",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "path-integrals"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "one-wins",
+     "name": "One path wins",
+     "say": "For large things all but one narrow band of paths cancel.",
+     "from": 0.66,
+     "to": 1,
+     "turn": 0.12,
+     "form": "classical",
+     "look": "The fan fades but for one smooth curve. Its arrows line up in one long run.",
+     "trigger": {
+      "say": "You make the thing heavier.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One clear curve",
+      "A faint fan round it"
+     ],
+     "physics": [
+      {
+       "law": "path-sum",
+       "say": "Near the path of least action neighbours agree.",
+       "how": "exact"
+      },
+      {
+       "law": "ballistic",
+       "say": "What is left is the path of a thrown ball.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Make it heavier",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "path-integrals"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ]
+  },
+  "laws-cube": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "corner",
+     "name": "One corner",
+     "say": "Plain mechanics needs none of the three constants.",
+     "from": 0,
+     "to": 0.2,
+     "turn": 0,
+     "form": "cube-corner",
+     "look": "A cube in thin line with one corner lit. A ball rolls there.",
+     "trigger": {
+      "say": "You begin with everything turned off.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A cube with one corner lit"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "Three constants, each on or off, make eight corners.",
+       "how": "exact",
+       "numbers": {
+        "corners": 8
+       }
+      }
+     ],
+     "hand": "Turn a constant on",
+     "place": {
+      "size": null,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "okun-cube"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "edges",
+     "name": "One constant on",
+     "say": "Turn on gravity, the speed of light or the quantum, and you reach a new theory.",
+     "from": 0.2,
+     "to": 0.5,
+     "turn": 0.1,
+     "form": "cube-edges",
+     "look": "Light runs along an edge to the next corner, where a small scene plays.",
+     "trigger": {
+      "say": "You turn one constant on.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One lit edge",
+      "A scene at its end"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "A constant that matters is on, and one too small to matter is off.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn on another",
+     "place": {
+      "size": null,
+      "complexity": 0.3,
+      "region": "physics"
+     },
+     "source": [
+      "okun-cube"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "faces",
+     "name": "Two on",
+     "say": "With two on you have curved space or quantum fields.",
+     "from": 0.5,
+     "to": 0.8,
+     "turn": 0.1,
+     "form": "cube-faces",
+     "look": "A whole face lights, and its far corner shows its scene.",
+     "trigger": {
+      "say": "You turn on a second.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "One lit face",
+      "A scene at the far corner"
+     ],
+     "physics": [
+      {
+       "law": "switch",
+       "say": "Turn either off and the older theory comes back.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn one off",
+     "place": {
+      "size": null,
+      "complexity": 0.4,
+      "region": "physics"
+     },
+     "source": [
+      "okun-cube",
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "last",
+     "name": "The last corner",
+     "say": "With all three on nobody yet knows the theory.",
+     "from": 0.8,
+     "to": 1,
+     "turn": 0.08,
+     "form": "cube-last",
+     "look": "The last corner stays open, drawn in broken line, with nothing in it.",
+     "trigger": {
+      "say": "You turn on all three.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "An empty last corner",
+      "Seven lit ones"
+     ],
+     "physics": [
+      {
+       "law": "geometry",
+       "say": "The cube says that there is a corner. It does not say what is there.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn the cube",
+     "place": {
+      "size": null,
+      "complexity": 0.5,
+      "region": "physics"
+     },
+     "source": [
+      "okun-cube"
+     ],
+     "sure": "modelled",
+     "dispute": "Several theories are proposed for it and none has been tested."
+    }
+   ]
+  },
+  "electromagnetic-field": {
+   "along": "complexity",
+   "phases": [
+    {
+     "id": "charge",
+     "name": "One charge",
+     "say": "A charge fills the space round it with a field.",
+     "from": 0,
+     "to": 0.25,
+     "turn": 0,
+     "form": "radial",
+     "look": "Straight lines run out evenly from a dot and thin as they go.",
+     "trigger": {
+      "say": "You put down one charge.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Lines that spread from a dot"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "Twice as far away, it is a quarter as strong.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Move the charge",
+     "place": {
+      "size": 1e-10,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "pair",
+     "name": "Two charges",
+     "say": "Lines run from one charge to the other.",
+     "from": 0.25,
+     "to": 0.5,
+     "turn": 0.1,
+     "form": "dipole",
+     "look": "Curved lines arch from a plus to a minus. Two of the same kind push their lines apart.",
+     "trigger": {
+      "say": "You add a second charge.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Lines that arch between two dots"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "The two fields simply add.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn one over",
+     "place": {
+      "size": 1e-10,
+      "complexity": 0.1,
+      "region": "physics"
+     },
+     "source": [
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "magnet",
+     "name": "A magnet",
+     "say": "Moving charge makes a magnetic field that loops back on itself.",
+     "from": 0.5,
+     "to": 0.75,
+     "turn": 0.1,
+     "form": "magnet",
+     "look": "Closed loops through a coil or a bar, with iron dust lying along them.",
+     "trigger": {
+      "say": "You set charges going round.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "Closed loops",
+      "Dust lying along them"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "Magnetic lines have no ends.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Turn the magnet",
+     "place": {
+      "size": 0.1,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    },
+    {
+     "id": "wave",
+     "name": "A wave",
+     "say": "Shake a charge and its field breaks loose as light.",
+     "from": 0.75,
+     "to": 1,
+     "turn": 0.1,
+     "form": "wave",
+     "look": "A kink runs outwards along the lines. Two waves travel at right angles, each making the other.",
+     "trigger": {
+      "say": "You shake the charge.",
+      "kind": "hand",
+      "of": null
+     },
+     "matters": [
+      "A ripple that leaves the charge",
+      "Two waves at right angles"
+     ],
+     "physics": [
+      {
+       "law": "electromagnetism",
+       "say": "News of the move travels at the speed of light.",
+       "how": "exact",
+       "numbers": {
+        "speed_m_per_s": 299792458
+       }
+      },
+      {
+       "law": "wave",
+       "say": "Quick shaking makes short waves.",
+       "how": "exact"
+      }
+     ],
+     "hand": "Shake it",
+     "place": {
+      "size": 5e-7,
+      "complexity": 0.2,
+      "region": "physics"
+     },
+     "source": [
+      "moving-charge",
+      "tong-lectures"
+     ],
+     "sure": "modelled",
+     "dispute": null
+    }
+   ],
+   "also": {
+    "along": "time",
+    "phases": [
+     {
+      "id": "caught",
+      "name": "Caught in the fog",
+      "say": "Light bounces from electron to electron and gets nowhere.",
+      "from": 13787000000,
+      "to": 13786630000,
+      "turn": 0,
+      "form": "scattered",
+      "look": "Short zigzag rays in a bright fog.",
+      "trigger": {
+       "say": "It begins, full of light.",
+       "kind": "event",
+       "of": "universe/first-atoms"
+      },
+      "matters": [
+       "Zigzag rays in a glow"
+      ],
+      "physics": [
+       {
+        "law": "diffusion",
+        "say": "A ray that turns at random gets nowhere fast.",
+        "how": "exact"
+       },
+       {
+        "law": "radiation",
+        "say": "Light and matter share one temperature.",
+        "how": "exact",
+        "numbers": {
+         "temperature_k": 9367
+        }
+       }
+      ],
+      "hand": "Follow one ray",
+      "place": {
+       "size": null,
+       "complexity": 0,
+       "region": "physics"
+      },
+      "source": [
+       "planck-2020",
+       "fixsen-2009"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     },
+     {
+      "id": "loose",
+      "name": "Let go",
+      "say": "Atoms form, and light runs straight from then on.",
+      "from": 13786630000,
+      "to": 13688100000,
+      "turn": 170000,
+      "form": "free",
+      "look": "The zigzags straighten into long lines that go on for ever and redden.",
+      "trigger": {
+       "say": "Electrons are taken up into atoms.",
+       "kind": "amount",
+       "of": "universe/backgroundTemperature",
+       "below": 2973
+      },
+      "matters": [
+       "Long straight rays",
+       "They redden"
+      ],
+      "physics": [
+       {
+        "law": "expansion",
+        "say": "Each wave is stretched as space stretches.",
+        "how": "bake",
+        "numbers": {
+         "share_of_todays_size": 0.0009168
+        }
+       },
+       {
+        "law": "wave",
+        "say": "It keeps its speed and loses its energy.",
+        "how": "exact"
+       }
+      ],
+      "hand": "Stretch a wave",
+      "place": {
+       "size": null,
+       "complexity": 0.05,
+       "region": "physics"
+      },
+      "source": [
+       "planck-2020",
+       "fixsen-2009"
+      ],
+      "sure": "measured",
+      "dispute": null
+     },
+     {
+      "id": "starlight",
+      "name": "Starlight",
+      "say": "Stars add new light to the old.",
+      "from": 13688100000,
+      "to": 0,
+      "turn": 20000000,
+      "form": "starlight",
+      "look": "Blue waves spread from points through the faint old glow.",
+      "trigger": {
+       "say": "The first stars light.",
+       "kind": "event",
+       "of": "universe/first-stars"
+      },
+      "matters": [
+       "Waves spreading from points",
+       "A faint old glow behind"
+      ],
+      "physics": [
+       {
+        "law": "electromagnetism",
+        "say": "Hot charges shake and send out waves.",
+        "how": "exact"
+       },
+       {
+        "law": "radiation",
+        "say": "Hot stars send short blue waves.",
+        "how": "exact",
+        "numbers": {
+         "old_light_today_k": 2.72548
+        }
+       }
+      ],
+      "hand": "Light a star",
+      "place": {
+       "size": null,
+       "complexity": 0.1,
+       "region": "physics"
+      },
+      "source": [
+       "klessen-2023",
+       "fixsen-2009"
+      ],
+      "sure": "modelled",
+      "dispute": null
+     }
+    ]
+   }
+  }
+ }
+}

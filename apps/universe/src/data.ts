@@ -5,7 +5,6 @@ import galaxyCurves from '../../../packages/assets/src/galaxy/data/curves.json' 
 import galaxyMoments from '../../../packages/assets/src/galaxy/data/moments.json' with { type: 'json' };
 import systemCurves from '../../../packages/assets/src/solar-system/data/curves.json' with { type: 'json' };
 import systemMoments from '../../../packages/assets/src/solar-system/data/moments.json' with { type: 'json' };
-import sunCurves from '../../../packages/assets/src/sun/data/curves.json' with { type: 'json' };
 import sunMoments from '../../../packages/assets/src/sun/data/moments.json' with { type: 'json' };
 import universeCurves from '../../../packages/assets/src/universe/data/curves.json' with { type: 'json' };
 import universeMoments from '../../../packages/assets/src/universe/data/moments.json' with { type: 'json' };
@@ -26,7 +25,6 @@ export const size = read(universeCurves, 'size');
 export const order = read(galaxyCurves, 'discOrder');
 export const reach = read(galaxyCurves, 'halfMassRadius');
 export const gas = read(systemCurves, 'gas');
-export const sunWide = read(sunCurves, 'radius');
 export const molten = read(earthCurves, 'surfaceMolten');
 export const oceans = read(earthCurves, 'oceanCover');
 export const plants = read(earthCurves, 'landPlants');

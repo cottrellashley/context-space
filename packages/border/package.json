@@ -1,0 +1,9 @@
+{
+  "name": "@hkp/border",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The shape that holds both worlds: the universe at one end, the mind at the other, and an eye between them.",
+  "exports": { ".": "./src/index.ts" },
+  "dependencies": { "@hkp/engine": "*", "@hkp/eye": "*", "@hkp/look": "*" }
+}

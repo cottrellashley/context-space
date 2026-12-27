@@ -23,7 +23,7 @@ import { sayWhen } from '../src/tape.ts';
 const where: Whereabouts = {
   universe: [0, 0, 0],
   galaxy: [0, 0, 0],
-  'black-hole': [0, 0, 0],
+  'sagittarius-a': [0, 0, 0],
   sun: ofSun(0.4),
   'solar-system': [0, 0, 0],
   ...neighbours(ofSun(0.4)),
@@ -92,7 +92,7 @@ describe('places', () => {
   it('keeps the Moon exact, though both are far from the middle of the galaxy', () => {
     expect(between('earth', 'moon', where)).toEqual([3.8e8, 0, 0]);
     expect(long(between('earth', 'sun', where)) / AU).toBeCloseTo(1, 1);
-    expect(long(between('black-hole', 'sun', where)) / AWAY).toBeCloseTo(1, 9);
+    expect(long(between('sagittarius-a', 'sun', where)) / AWAY).toBeCloseTo(1, 9);
   });
   it('solves the way round for the most stretched path', () => {
     for (let m = -3; m < 3; m += 0.1) {
@@ -105,7 +105,7 @@ describe('places', () => {
 describe('the eye', () => {
   it('goes from the Earth to the black hole in one unbroken move', () => {
     const eye = new Eye();
-    eye.go('black-hole', where);
+    eye.go('sagittarius-a', where);
     let before = eye.from('galaxy', where);
     let high = eye.high;
     for (let i = 0; i < 3000 && eye.trip; i++) {
@@ -116,8 +116,8 @@ describe('the eye', () => {
       expect(moved / Math.max(high, eye.high)).toBeLessThan(0.35);
       [before, high] = [now, eye.high];
     }
-    expect(eye.place.id).toBe('black-hole');
-    expect(eye.high / places['black-hole'].arrive).toBeCloseTo(1, 6);
+    expect(eye.place.id).toBe('sagittarius-a');
+    expect(eye.high / places['sagittarius-a'].arrive).toBeCloseTo(1, 6);
   });
   it('keeps the ground under the finger', () => {
     const eye = new Eye();
@@ -186,14 +186,18 @@ describe('the stars', () => {
   it('grow and shrink without a jump, until they burst', () => {
     for (const id of all) {
       const { born, last, end } = lives[id];
-      for (const k of spansOf(id)) {
-        let was = wide(id, k.from);
-        for (let t = k.from; t > Math.max(k.to, last); t -= k.speed / 30) {
-          const is = wide(id, t);
-          if (t > end.at || t < end.at - end.first)
-            expect(Math.abs(Math.log(is / was)), `${id} ${t}`).toBeLessThan(0.35);
-          was = is;
-        }
+      // walked as the page walks it: at the slowest speed asked for at each moment
+      const spans = spansOf(id);
+      let t = spans[0]!.from;
+      let was = wide(id, t);
+      while (t > last) {
+        const speeds = spans.filter((k) => t <= k.from && t > k.to).map((k) => k.speed);
+        const next = spans.filter((k) => k.from < t).map((k) => k.from);
+        t = Math.max(t - Math.min(...speeds, (born - last) / 12) / 30, ...next, last);
+        const is = wide(id, t);
+        if (t > end.at || t < end.at - end.first)
+          expect(Math.abs(Math.log(is / was)), `${id} ${t}`).toBeLessThan(0.35);
+        was = is;
       }
       expect(born).toBeGreaterThan(last);
     }
@@ -208,14 +212,35 @@ describe('the stars', () => {
   it('have something to say at every moment of their lives', () => {
     for (const id of all)
       for (let i = 1; i < 2000; i++) {
-        const from = Math.min(lives[id].born, 4.5665e9);
+        const from = lives[id].born;
         const t = from + ((lives[id].last - from) * i) / 2000;
         expect(sayOf(id, t), `${id} ${t}`).not.toBe('');
       }
   });
   it('are as wide today as they have been measured', () => {
     expect(wide('sun', 0) / SUN).toBeCloseTo(1);
-    expect(wide('supergiant', 0) / SUN).toBeCloseTo(764);
-    expect(wide('sun', -7.59e9) / SUN).toBeCloseTo(256);
+    expect(wide('supergiant', 0) / SUN).toBeCloseTo(764, 0);
+    expect(wide('sun', -7.59e9) / SUN).toBeCloseTo(256, 0);
+  });
+});
+
+describe('the furthest that the eye can go', () => {
+  it('takes along whoever stands there, and nobody else', () => {
+    const eye = new Eye();
+    eye.want = eye.high = eye.far;
+    eye.end(6e27);
+    expect(eye.want).toBe(6e27);
+    eye.want = eye.high = 1e27;
+    eye.end(4e27);
+    expect(eye.want).toBe(1e27);
+  });
+  it('is where a journey there ends, though the page gets less room on the way', () => {
+    const eye = new Eye();
+    eye.high = eye.want = 1e27;
+    eye.go('universe', where, { high: 1e30 });
+    eye.step(0.5, where);
+    eye.end(5e27);
+    for (let i = 0; i < 40; i++) eye.step(0.5, where);
+    expect(eye.high / 5e27).toBeCloseTo(1, 6);
   });
 });

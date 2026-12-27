@@ -2,7 +2,7 @@ import { apart } from './ground.ts';
 import { filled, SUBJECT, type Tags, upward } from './tags.ts';
 import { type Source, TIES, type Written } from './types.ts';
 import { plain, readWhen } from './when.ts';
-import { Records } from './world.ts';
+import { namesOf, Records } from './world.ts';
 
 /** Something about an asset that a person or an agent has to look at. A `no` keeps it out, and an `ask` does not. */
 export interface Finding {
@@ -27,7 +27,7 @@ export interface Shelf {
 }
 
 const FIELDS = new Set(
-  `id tags chosen history name say when where repeats links size matters map arrive pace same note source page
+  `id tags chosen history name names say when where repeats links size matters map arrive pace same note source page
   within`.split(/\s+/),
 );
 
@@ -148,7 +148,14 @@ function form(e: Written, no: (say: string) => void): void {
   else if (m.close && m.close >= m.across) no('It would never be shown: close has to be less than across.');
   if (!e.where?.length && !e.links?.some((l) => l.as === 'held by' || l.as === 'found in'))
     no('It has no place, and it does not say where it is held or found.');
-  const dates = [e.when, e.arrive?.when, ...(e.repeats ? [] : (e.where ?? []).map((s) => s.when))];
+  for (const n of e.names ?? [])
+    if (!n.name || !n.when) no('Each of its other names has to have a name and dates.');
+  const dates = [
+    ...(e.names ?? []).map((n) => n.when),
+    e.when,
+    e.arrive?.when,
+    ...(e.repeats ? [] : (e.where ?? []).map((s) => s.when)),
+  ];
   for (const d of [...dates, ...(e.links ?? []).map((l) => l.when)]) {
     if (d === undefined) continue;
     try {
@@ -209,8 +216,10 @@ function twins(fresh: readonly Written[], shelf: readonly Written[]): Finding[] 
   const keep = (e: Written): void => {
     by.set(e.id, e);
     for (const [where, id] of Object.entries(e.same ?? {})) by.set(`${where} ${id}`, e);
-    const n = `${e.tags[0]} ${plain(e.name)}`;
-    names.set(n, [...(names.get(n) ?? []), e]);
+    for (const name of namesOf(e)) {
+      const n = `${e.tags[0]} ${plain(name)}`;
+      names.set(n, [...(names.get(n) ?? []), e]);
+    }
   };
   for (const e of shelf) keep(e);
   for (const e of fresh) {
@@ -220,7 +229,9 @@ function twins(fresh: readonly Written[], shelf: readonly Written[]): Finding[] 
     if (same)
       out.push({ id: e.id, is: 'no', say: `It is here already, as "${by.get(same)!.id}" (${same}).` });
     else {
-      const twin = names.get(`${e.tags[0]} ${plain(e.name)}`)?.find((o) => meet(e, o));
+      const twin = namesOf(e)
+        .flatMap((n) => names.get(`${e.tags[0]} ${plain(n)}`) ?? [])
+        .find((o) => meet(e, o));
       if (twin) out.push({ id: e.id, is: 'ask', say: `It may be here already, as "${twin.id}".` });
     }
     keep(e);

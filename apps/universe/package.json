@@ -9,7 +9,12 @@
     "build": "vite build"
   },
   "dependencies": {
+    "@hkp/border": "*",
+    "@hkp/chosen": "*",
+    "@hkp/core": "*",
+    "@hkp/finder": "*",
     "@hkp/minimap": "*",
+    "@hkp/pages": "*",
     "@hkp/records": "*",
     "earcut": "3.3.0"
   }

@@ -8,13 +8,18 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 /** What each part may import. An arrow that is not here is one that points the wrong way. */
 const MAY: Record<string, readonly string[]> = {
   'packages/records/src': [],
+  'packages/chosen/src': [],
+  'packages/finder/src': [],
+  'packages/core/src': ['@hkp/finder', '@hkp/records'],
   'packages/engine/src': [],
+  'packages/eye/src': [],
   'packages/assets/src': ['@hkp/engine', '@hkp/solid'],
   'packages/solid/src': [],
   'packages/pages/src': ['@hkp/engine', '@hkp/solid', '@hkp/minimap'],
   'packages/minimap/src': ['@hkp/engine', '@hkp/solid', '@hkp/assets/solid', '@hkp/look/tokens.json'],
   'packages/field/src': ['@hkp/engine'],
   'packages/knowledge/src': [],
+  'packages/border/src': ['@hkp/engine', '@hkp/eye', '@hkp/look/tokens.json'],
 };
 /** The half of the engine that has to run where there is no page. */
 const PAGELESS = ['math', 'time', 'space', 'asset', 'world', 'geo'];

@@ -1,4 +1,5 @@
 import { clamp } from '@hkp/engine';
+import type { Found } from './contents.ts';
 import { el } from './el.ts';
 import { figures } from './figures/index.ts';
 import type { Shown } from './site.ts';
@@ -6,21 +7,24 @@ import { type Asks, link, written } from './text.ts';
 import type { Block, Figure, Page } from './types.ts';
 import { pages } from './written.ts';
 
+export type { Found } from './contents.ts';
 export { addressesIn, linksIn, read } from './markdown.ts';
 export type { Block, Figure, Page, Part, Placed, Source, Stage } from './types.ts';
 
 /** The lessons are a large part of the page, so they come when one is asked for. */
 const site = () => import('./site.ts');
+const about = () => import('./contents.ts');
 
 /** What the page needs from the world. It knows nothing else about it. */
-export interface SideAsks<Token = unknown> {
+export interface SideAsks {
   /** Goes to a thing, and to a date if one is given. */
   go(id: string, ago?: number): void;
-  /** Where the reader stands, and the way back to it. */
-  stand(): Token;
-  back(token: Token): void;
+  /** Asks for another page, or for none. Whoever keeps the state of the world answers with `turn`. */
+  page(id: string | null): void;
   /** A plain page for something that nobody has written about yet. */
   read?(id: string): Promise<Page | undefined> | Page | undefined;
+  /** The things in the world that these words find, for the contents. Only those with a page, the best first. */
+  find?(words: string): readonly Found[];
   /** Goes across to an idea. Without it, no way across is offered. */
   cross?(idea: string): void;
 }
@@ -32,28 +36,37 @@ export interface SideState {
 }
 /** Shut, only its name, beside the world, or nearly all of the screen. */
 export type SideSize = 'shut' | 'small' | 'open' | 'whole';
-interface Entry<Token> {
-  readonly id: string;
-  /** Where the reader stood when they left it. */
-  stood?: Token;
-  scroll: number;
-  size: SideSize;
+/** What the history of the browser keeps of the page at each step. */
+interface Kept {
+  readonly scroll?: number;
+  readonly size?: SideSize;
+  /** How many steps the reader has taken since the page was opened. */
+  readonly deep: number;
 }
+const kept = (): Kept | undefined => (history.state as { side?: Kept } | null)?.side;
 
 /** What takes the whole page as soon as it is opened. */
 const LARGE = /^(lesson|plate):(.+)$/;
+/** The pages of the site itself. They are about no one thing in the world, so they stay when the reader picks one. */
+const SITE = /^(contents|subject|lesson|plate)(?::(.+))?$/;
 
-export class SidePage<Token = unknown> {
+export class SidePage {
   /** How many pixels of the world it covers, now. */
   readonly room = { right: 0, bottom: 0 };
   readonly #root: HTMLElement;
-  readonly #asks: SideAsks<Token>;
+  readonly #asks: SideAsks;
   readonly #page = el('section', 'side');
   readonly #head = el('header', 'side-head');
   readonly #body = el('div', 'side-body');
+  /** The tab at the side, while the page is shut. */
+  readonly #tab = el('button', 'side-tab', 'Contents');
   readonly #back: HTMLButtonElement;
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
-  #past: Entry<Token>[] = [];
+  /** What is open, or on its way. */
+  #open: string | undefined;
+  /** How the page was before the step that is being taken, and how it should be after going back. */
+  #left: Kept | undefined;
+  #return: Kept | undefined;
   #size: SideSize = 'shut';
   #covers = 0;
   /** What is written on the page now. */
@@ -62,17 +75,20 @@ export class SidePage<Token = unknown> {
   #figures: Figure[] = [];
   #shown: Shown[] = [];
   readonly #wider: HTMLButtonElement;
+  readonly #contents = link('Contents', 'plain', () => this.#asks.page('contents'));
   #marks: { at: number; el: HTMLElement }[] = [];
   #reached = -2;
   #asked = 0;
+  #coming = false;
+  #wish: SideSize | undefined;
   /** How many things are still on their way to the page, and where to be on it when they have come. */
   #waits = 0;
   #seek = 0;
   #from: HTMLElement | undefined;
-  /** Told when it opens, shuts or turns. */
+  /** Told when it has opened, shut or turned, and when there was no such page. */
   onchange: (() => void) | undefined;
 
-  constructor(root: HTMLElement, asks: SideAsks<Token>) {
+  constructor(root: HTMLElement, asks: SideAsks) {
     this.#root = root;
     this.#asks = asks;
     this.#back = link('Back', 'plain', () => this.back());
@@ -85,6 +101,7 @@ export class SidePage<Token = unknown> {
     this.#head.append(
       grip,
       this.#back,
+      this.#contents,
       this.#wider,
       link('Close', 'plain', () => this.close()),
     );
@@ -92,7 +109,9 @@ export class SidePage<Token = unknown> {
     this.#page.setAttribute('aria-label', 'Page');
     this.#page.tabIndex = -1;
     this.#page.hidden = true;
-    root.append(this.#page);
+    this.#tab.type = 'button';
+    this.#tab.addEventListener('click', () => this.open('contents'));
+    root.append(this.#page, this.#tab);
     this.#page.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') this.close();
       // the world has keys of its own
@@ -101,9 +120,6 @@ export class SidePage<Token = unknown> {
     this.#drag();
     for (const its of ['wheel', 'pointerdown', 'keydown'])
       this.#body.addEventListener(its, () => (this.#seek = 0), { passive: true });
-    addEventListener('popstate', (e) => this.#came(e.state as { side?: number } | null));
-    const first = new URL(location.href).searchParams.get('read');
-    if (first) void this.#turnTo(first, 'keep');
   }
 
   /** Whether somebody has written a page about it. A lesson and a map are asked for as `lesson:paths` and `plate:integral`. */
@@ -112,132 +128,142 @@ export class SidePage<Token = unknown> {
   }
   /** What is open, or nothing. */
   get opened(): string | undefined {
-    return this.#size === 'shut' ? undefined : this.#past.at(-1)?.id;
+    return this.#open;
+  }
+  /** Whether the page stays as it is when the reader picks something. Then it is about no one thing in the world. */
+  get stays(): boolean {
+    return SITE.test(this.#open ?? '');
   }
   open(id: string): void {
-    this.#from = document.activeElement as HTMLElement;
-    void this.#turnTo(id, 'new');
-  }
-  /** The reader chose something else in the world. An open page follows, if there is one for it. */
-  turn(id: string): void {
-    if (this.#size === 'shut' || id === this.opened) return;
-    if (this.has(id) || this.#asks.read) void this.#turnTo(id, 'new');
+    this.#leave();
+    this.#asks.page(id);
   }
   close(): void {
-    if (this.#size === 'shut') return;
-    this.#past = [];
-    this.#set('shut');
-    this.#address(undefined, 'same');
-    if (this.#from?.isConnected) this.#from.focus({ preventScroll: true });
-    this.onchange?.();
+    this.#leave();
+    this.#asks.page(null);
   }
   back(): void {
-    if (this.#past.length > 1) history.back();
+    if (kept()?.deep) history.back();
+  }
+  /** Shows this page, or none. It is told by whoever keeps the state of the world, whatever the reason. */
+  turn(id: string | null | undefined): void {
+    if ((id ?? undefined) === this.#open) return;
+    this.#leave();
+    if (this.#size === 'shut' && !this.#coming) this.#from = document.activeElement as HTMLElement;
+    this.#open = id ?? undefined;
+    if (id) void this.#turnTo(id);
+    else this.#shut();
+  }
+  /**
+   * A step is being taken. It keeps where the reader was on the page with the step they leave, and gives what the next one
+   * should have as its state.
+   */
+  step(): { readonly side: Kept } {
+    this.#return = undefined;
+    this.#leave();
+    const { deep } = kept() ?? { deep: 0 };
+    const was = this.#left!;
+    this.#left = undefined;
+    history.replaceState({ ...(history.state as object | null), side: { ...was, deep } }, '');
+    const next = { deep: was.size === 'shut' ? 0 : deep + 1 };
+    this.#back.hidden = !next.deep;
+    return { side: next };
+  }
+  /** The reader went back, or forward, and the world has followed. The page is put as it was at that step. */
+  came(): void {
+    this.#left = undefined;
+    const to = kept();
+    this.#back.hidden = !to?.deep;
+    if (this.#coming) this.#return = to;
+    else if (this.#open) this.#put(to);
   }
   size(size: SideSize): void {
+    // a page that is still on its way opens at the size that was asked for
+    if (this.#coming) this.#wish = size;
     if (size === 'shut') this.close();
     else if (this.#size !== 'shut') this.#set(size);
   }
 
   #go(id: string, ago?: number): void {
-    // going somewhere from a page is a step that can be taken back
-    const now = this.#leave();
-    if (now) {
-      this.#past.push({ ...now });
-      this.#address(now.id, 'new');
-      this.#back.hidden = false;
-    }
+    this.#leave();
     // and the reader wants to see where they went
     if (this.#size === 'whole') this.#set('open');
     this.#asks.go(id, ago);
   }
-  /** Keeps where the reader is, before they go on. */
-  #leave(): Entry<Token> | undefined {
-    const now = this.#past.at(-1);
-    if (!now || this.#size === 'shut') return undefined;
-    now.stood = this.#asks.stand();
-    now.scroll = this.#body.scrollTop;
-    now.size = this.#size;
-    return now;
+  /** Keeps how the page is, before anything of it changes. */
+  #leave(): void {
+    if (this.#left) return;
+    this.#left = { scroll: this.#body.scrollTop, size: this.#size, deep: 0 };
+    // if it is a step, it is taken at once
+    queueMicrotask(() => {
+      this.#left = undefined;
+    });
   }
-  #address(id: string | undefined, how: 'new' | 'same'): void {
-    const url = new URL(location.href);
-    if (id) url.searchParams.set('read', id);
-    else url.searchParams.delete('read');
-    history[how === 'new' ? 'pushState' : 'replaceState']({ side: this.#past.length - 1 }, '', url);
+  #put(to: Kept | undefined): void {
+    if (to?.size && to.size !== 'shut') this.#set(to.size);
+    const scroll = to?.scroll ?? 0;
+    this.#body.scrollTop = scroll;
+    this.#seek = this.#waits ? scroll : 0;
   }
-  #came(state: { side?: number } | null): void {
-    const id = new URL(location.href).searchParams.get('read');
-    if (!id) {
-      if (this.#size === 'shut') return;
-      this.#past = [];
-      this.#set('shut');
-      this.onchange?.();
-      return;
-    }
-    const to = state?.side;
-    // the world changed its own part of the address
-    if (to === undefined && id === this.opened) return;
-    const entry = to === undefined ? undefined : this.#past[to];
-    if (entry?.id !== id) {
-      this.#past = [];
-      void this.#turnTo(id, 'keep');
-      return;
-    }
-    if (to! >= this.#past.length - 1) return;
-    this.#past.length = to! + 1;
-    if (entry.stood !== undefined) this.#asks.back(entry.stood);
-    void this.#turnTo(id, 'back');
+  #shut(): void {
+    // what is still on its way does not open after this
+    this.#asked++;
+    this.#coming = false;
+    this.#set('shut');
+    if (this.#from?.isConnected) this.#from.focus({ preventScroll: true });
+    this.onchange?.();
   }
 
-  async #turnTo(id: string, how: 'new' | 'keep' | 'back'): Promise<void> {
+  async #turnTo(id: string): Promise<void> {
     const asked = ++this.#asked;
-    const same = this.#here === id && this.#size !== 'shut';
+    this.#coming = true;
+    this.#wish = undefined;
     // everything that the page needs is fetched before the old one goes
-    const make = same ? undefined : await this.#make(id).catch(() => undefined);
+    const make = await this.#make(id).catch(() => undefined);
     // another was asked for while this one was on its way
-    if ((!same && !make) || asked !== this.#asked) return;
-    const large = LARGE.test(id);
-    if (how !== 'back') {
-      this.#leave();
-      this.#past.push({ id, scroll: 0, size: large ? 'whole' : 'open' });
-      this.#address(id, how === 'new' ? 'new' : 'same');
-    }
-    const now = this.#past.at(-1)!;
-    this.#back.hidden = this.#past.length < 2;
-    if (make) {
-      this.#clear();
-      this.#here = id;
-      this.#page.setAttribute('aria-label', make());
-      this.#page.toggleAttribute('data-large', large);
-    }
-    this.#set(now.size);
-    this.#body.scrollTop = now.scroll;
-    this.#seek = this.#waits ? now.scroll : 0;
-    if (make) {
-      if (how === 'new') this.#page.focus({ preventScroll: true });
+    if (asked !== this.#asked) return;
+    this.#coming = false;
+    const to = this.#return;
+    this.#return = undefined;
+    if (!make) {
+      // there is no such page, so what was open stays
+      this.#open = this.#size === 'shut' ? undefined : this.#here;
       this.onchange?.();
+      return;
     }
+    const large = LARGE.test(id);
+    // a reader who goes from page to page keeps the size they chose
+    const stays = this.#size === 'whole';
+    this.#contents.hidden = id.startsWith('contents');
+    this.#clear();
+    this.#here = id;
+    this.#page.setAttribute('aria-label', make());
+    this.#page.toggleAttribute('data-large', large);
+    this.#set(this.#wish ?? (large || stays ? 'whole' : 'open'));
+    this.#put(to);
+    if (!to) this.#page.focus({ preventScroll: true });
+    this.onchange?.();
   }
   /** Fetches what an address opens, and gives back the way to put it on the page, which tells its name. */
   async #make(id: string): Promise<(() => string) | undefined> {
     const asks = this.#links();
-    const [, way, what] = LARGE.exec(id) ?? [];
+    const [, way, what] = SITE.exec(id) ?? [];
     if (way) {
-      const from = this.#past.at(-1)?.id;
-      const whole =
-        way === 'lesson'
-          ? await (await site()).lesson(what!, asks)
-          : await (await site()).plate(what!, asks, from?.startsWith('lesson:') ? from.slice(7) : undefined);
+      const [it, up] = await Promise.all([
+        this.#fromSite(way, what, asks),
+        // the contents are the top
+        way === 'contents' ? undefined : about().then((a) => a.trail(id, asks)),
+      ]);
       return (
-        whole &&
+        it &&
         (() => {
-          this.#shown = [whole];
-          this.#body.replaceChildren(whole.el);
-          return whole.name;
+          this.#shown = [it];
+          this.#body.replaceChildren(...(up ? [up.el] : []), it.el);
+          return it.name;
         })
       );
     }
+    const own = pages.has(id);
     const page = (await pages.get(id)?.()) ?? (await this.#asks.read?.(id));
     if (!page) return undefined;
     const wanted = [
@@ -246,11 +272,25 @@ export class SidePage<Token = unknown> {
         p.text.map((t) => (typeof t === 'object' && 'way' in t && t.way === 'figure' ? t.id : undefined)),
       ),
     ].filter((f) => f !== undefined);
+    // a page can be read without the list of subjects, if that does not come
+    const up = own
+      ? await about()
+          .then((a) => a.trail(id, asks))
+          .catch(() => undefined)
+      : undefined;
     const made = new Map(await Promise.all(wanted.map(async (f) => [f, await figures[f]?.()] as const)));
     return () => {
-      this.#write(page, (f) => made.get(f)?.());
+      this.#write(page, (f) => made.get(f)?.(), own);
+      if (up) this.#body.prepend(up.el);
       return page.name;
     };
+  }
+  async #fromSite(way: string, what = '', asks: Asks): Promise<(Shown & { name: string }) | undefined> {
+    if (way === 'contents') return (await about()).contents(what || undefined, asks, this.#asks.find);
+    if (way === 'subject') return (await about()).subject(what, asks);
+    if (way === 'lesson') return (await site()).lesson(what, asks);
+    const from = this.#here;
+    return (await site()).plate(what, asks, from?.startsWith('lesson:') ? from.slice(7) : undefined);
   }
   #clear(): void {
     for (const it of this.#shown) it.stop?.();
@@ -264,23 +304,24 @@ export class SidePage<Token = unknown> {
   #links(): Asks {
     return {
       go: (id, ago) => this.#go(id, ago),
-      open: (id) => void this.#turnTo(id, 'new'),
+      open: (id) => this.open(id),
     };
   }
   /** A place on the page for something that comes from the site, filled when it has come. */
-  #place(ask: Promise<Shown | undefined>, words: string): HTMLElement {
-    const here = el('div', 'side-place', el('p', 'side-caption', words));
+  #place(ask: Promise<Shown | undefined>, words = ''): HTMLElement {
+    const here = el('div', 'side-place', ...(words ? [el('p', 'side-caption', words)] : []));
     this.#waits++;
     ask.then(
       (it) => {
-        if (!it || !here.isConnected) return;
+        if (!here.isConnected) return;
         this.#waits--;
+        if (!it) return;
         this.#shown.push(it);
         here.replaceWith(it.el);
         // a simulation takes its full height a moment later
         if (this.#seek) requestAnimationFrame(() => requestAnimationFrame(() => this.#reseek()));
       },
-      () => here.append(el('p', 'side-caption', 'It did not load.')),
+      () => words && here.append(el('p', 'side-caption', 'It did not load.')),
     );
     return here;
   }
@@ -309,7 +350,7 @@ export class SidePage<Token = unknown> {
     return el('figure', '', ...(figure?.el ? [figure.el] : []), el('figcaption', '', written(b.words, asks)));
   }
 
-  #write(page: Page, make: (id: string) => Figure | undefined): void {
+  #write(page: Page, make: (id: string) => Figure | undefined, own: boolean): void {
     const main = page.figure ? make(page.figure) : undefined;
     if (main) this.#figures.push(main);
     const asks = this.#links();
@@ -337,6 +378,8 @@ export class SidePage<Token = unknown> {
       if (part.title) out.push(el('h2', '', part.title));
       out.push(...part.text.map((t) => this.#block(t, make)));
     }
+    // a page about a subject goes on with what the list of subjects says of it
+    if (own) out.push(this.#place(about().then((a) => a.more(page.id, asks))));
     if (page.ties?.length) {
       out.push(el('h2', '', 'Tied to'));
       out.push(
@@ -393,6 +436,7 @@ export class SidePage<Token = unknown> {
     this.#page.dataset.size = size;
     // for the world around it, which has less room for its own words
     this.#root.dataset.page = size;
+    this.#tab.hidden = size !== 'shut';
     this.#wider.textContent = size === 'whole' ? 'Beside the universe' : 'Full page';
     if (size !== 'shut') this.#page.hidden = false;
   }

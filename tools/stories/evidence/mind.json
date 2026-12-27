@@ -1,0 +1,1267 @@
+{
+ "about": "The story of mind, from the first signals between cells to people who study thinking and machines that learn. Most figures come from papers, museum and university pages and open datasets that were read for this file. Papers read through a tool that answers questions about a page should be checked against the paper before a figure is put in front of a reader. budd-2015 and strausfeld-2022 were read when the phases of mind were first written and not again here. Three tables were read as copies on GitHub, and the table of skulls does not name who gathered it. OpenStax books were read in the publisher's own source files, and the addresses lead to those. Where two chapters are named, the address is that of the first. News pages stand in for papers that could not be opened, and say so. What is weak: everything before 525 million years ago is worked out from living animals, the numbers of nerve cells and the age of first breeding are those of living animals placed at old dates, language has no direct evidence, and the slopes between the few points for tools and carried stone are ours. No published count of how childhood lengthened through the fossils was found that could be opened.",
+ "unit": "millions of years before present (Ma)",
+ "sources": {
+  "budd-2015": {
+   "cite": "Budd G.E., 2015, Early animal evolution and the origins of nervous systems, Philosophical Transactions of the Royal Society B 370",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4650121",
+   "licence": null,
+   "read": "full"
+  },
+  "richter-2018": {
+   "cite": "Richter D.J. et al., 2018, Gene family innovation, conservation and loss on the animal stem lineage, eLife 7, e34226",
+   "url": "https://elifesciences.org/articles/34226",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "pallasdies-2019": {
+   "cite": "Pallasdies F. et al., 2019, From single neurons to behavior in the jellyfish Aurelia aurita, eLife 8, e50084",
+   "url": "https://elifesciences.org/articles/50084",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "nath-2017": {
+   "cite": "Nath R.D. et al., 2017, The jellyfish Cassiopea exhibits a sleep-like state, Current Biology 27, 2984-2990",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5653286",
+   "licence": null,
+   "read": "full"
+  },
+  "anemone-learning-2023": {
+   "cite": "PubMed record 36940325, abstract of a paper on associative learning in the starlet sea anemone Nematostella vectensis (the page read gave no authors)",
+   "url": "https://www.pubmed.gov/36940325/",
+   "licence": null,
+   "read": "abstract"
+  },
+  "strausfeld-2022": {
+   "cite": "EurekAlert, 2022, on the brain of Cardiodictyon (reports Strausfeld N.J. et al., 2022, The Lower Cambrian lobopodian Cardiodictyon resolves the origin of euarthropod brains, Science)",
+   "url": "https://www.eurekalert.org/news-releases/971620",
+   "licence": null,
+   "read": "full"
+  },
+  "schoenemann-2017": {
+   "cite": "Schoenemann B., Parnaste H. & Clarkson E.N.K., 2017, Structure and function of a compound eye, more than half a billion years old, PNAS 114, 13489-13494",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5754809",
+   "licence": "CC BY-NC-ND 4.0",
+   "read": "full"
+  },
+  "figueroa-2023": {
+   "cite": "EurekAlert, 2023, on the brain of a fossil fish (reports Figueroa R. et al., 2023, Exceptional fossil preservation and evolution of the ray-finned fish brain, Nature)",
+   "url": "https://www.eurekalert.org/news-releases/978069",
+   "licence": null,
+   "read": "full"
+  },
+  "rowe-2011": {
+   "cite": "Rowe T.B., Macrini T.E. & Luo Z.-X., 2011, Fossil evidence on origin of the mammalian brain, Science 332, 955-957",
+   "url": "https://www.jsg.utexas.edu/rowe/files/072b_Rowe-et-al-Brains5.pdf",
+   "licence": null,
+   "read": "full"
+  },
+  "kverkova-2022": {
+   "cite": "Kverkova K. et al., 2022, The evolution of brain neuron numbers in amniotes, PNAS 119",
+   "url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC8931369/",
+   "licence": null,
+   "read": "full"
+  },
+  "olkowicz-2016": {
+   "cite": "Olkowicz S. et al., 2016, Birds have primate-like numbers of neurons in the forebrain, PNAS 113, 7255-7260. Dataset S1, read as a copy in the Evo-Trait-Data repository",
+   "url": "https://github.com/AleAliSousa/Evo-Trait-Data/tree/main/Olkowicz_etal_2016",
+   "licence": null,
+   "read": "dataset"
+  },
+  "herculano-houzel-2015": {
+   "cite": "Herculano-Houzel S. et al., 2015, table 5, cells and neurons in the whole brains of mammals. Read as a copy in the Evo-Trait-Data repository",
+   "url": "https://github.com/AleAliSousa/Evo-Trait-Data/tree/main/HerculanoHouzel_etal_2015",
+   "licence": null,
+   "read": "dataset"
+  },
+  "harvey-1985": {
+   "cite": "Harvey P.H. & Clutton-Brock T.H., 1985, table 1, life history of living primates. Read as a copy in the Evo-Trait-Data repository",
+   "url": "https://github.com/AleAliSousa/Evo-Trait-Data/tree/main/Harvey_CluttonBrock_1985",
+   "licence": null,
+   "read": "dataset"
+  },
+  "perelman-2011": {
+   "cite": "Perelman P. et al., 2011, A molecular phylogeny of living primates, PLoS Genetics 7, e1001342",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3060065",
+   "licence": "CC0",
+   "read": "full"
+  },
+  "gonzales-2015": {
+   "cite": "Science News, 2015, on the brain of the fossil monkey Victoriapithecus (reports Gonzales L.A. et al., 2015, Cerebral complexity preceded enlarged brain size and reduced olfactory bulbs in Old World monkeys, Nature Communications 6)",
+   "url": "https://www.sciencenews.org/?p=18392",
+   "licence": null,
+   "read": "full"
+  },
+  "skull-table": {
+   "cite": "Human brain evolution, a table of 987 fossil and recent skulls with the brain volume, the age and the first source of each. Read as a copy in the datasci-langmind-datasets repository, which does not name who gathered it",
+   "url": "https://github.com/kschuler/datasci-langmind-datasets/tree/main/human-brain-evolution",
+   "licence": null,
+   "read": "dataset"
+  },
+  "beaudet-2023": {
+   "cite": "Beaudet A. & de Jager E., 2023, Broca's area, variation and taxic diversity in early Homo from Koobi Fora (Kenya), eLife 12, e89054",
+   "url": "https://elifesciences.org/articles/89054",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "harmand-2015": {
+   "cite": "Smithsonian Magazine, 2015, on the stone tools of Lomekwi 3 (reports Harmand S. et al., 2015, Nature, doi 10.1038/nature14464)",
+   "url": "https://www.smithsonianmag.com/science-nature/oldest-known-stone-tools-unearthed-kenya-180955341/",
+   "licence": null,
+   "read": "full"
+  },
+  "finestone-2025": {
+   "cite": "Finestone E.M. et al., 2025, Selective use of distant stone resources by the earliest Oldowan toolmakers, Science Advances 11, eadu5838",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12356259/",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "smithsonian-tools": {
+   "cite": "Smithsonian National Museum of Natural History, Human Origins Program, Early Stone Age Tools",
+   "url": "https://humanorigins.si.edu/evidence/behavior/stone-tools/early-stone-age-tools",
+   "licence": null,
+   "read": "full"
+  },
+  "paige-2024": {
+   "cite": "EurekAlert, 2024, on the steps in stone tools (reports Paige J. & Perreault C., 2024, 3.3 million years of stone tool complexity suggests that cumulative culture began during the Middle Pleistocene, PNAS)",
+   "url": "https://www.eurekalert.org/news-releases/1048415",
+   "licence": null,
+   "read": "full"
+  },
+  "gowlett-2016": {
+   "cite": "Gowlett J.A.J., 2016, The discovery of fire by humans: a long and convoluted process, Philosophical Transactions of the Royal Society B 371, 20150164",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4874402",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "brooks-2018": {
+   "cite": "Science News, 2018, on Olorgesailie in Kenya (reports Brooks A.S. et al., 2018, Long-distance stone transport and pigment use in the earliest Middle Stone Age, and Potts R. et al., 2018, both in Science)",
+   "url": "https://www.sciencenews.org/article/ancient-climate-shifts-may-have-sparked-human-ingenuity-and-networking",
+   "licence": null,
+   "read": "full"
+  },
+  "hutson-2025": {
+   "cite": "University of York, 2025, on the age of the Schoningen spears (reports Hutson J.M. et al., 2025, Science Advances)",
+   "url": "https://www.york.ac.uk/news-and-events/news/2025/research/age-schoningen-spears/",
+   "licence": null,
+   "read": "full"
+  },
+  "sehasseh-2021": {
+   "cite": "Sehasseh E.M. et al., 2021, Early Middle Stone Age personal ornaments from Bizmoune Cave, Essaouira, Morocco, Science Advances 7, eabi8620",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8457661",
+   "licence": "CC BY-NC 4.0",
+   "read": "full"
+  },
+  "miyagawa-2025": {
+   "cite": "EurekAlert, 2025, on when language began (reports Miyagawa S. et al., 2025, Linguistic capacity was present in the Homo sapiens population 135 thousand years ago, Frontiers in Psychology)",
+   "url": "https://www.eurekalert.org/news-releases/1077363",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-language": {
+   "cite": "OpenStax, Introduction to Anthropology, The Emergence and Development of Language",
+   "url": "https://github.com/openstax/osbooks-introduction-anthropology/blob/main/modules/m00037/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "martinon-torres-2021": {
+   "cite": "Max Planck Society, 2021, Oldest human burial in Africa (reports Martinon-Torres M. et al., 2021, Earliest known human burial in Africa, Nature)",
+   "url": "https://www.mpg.de/16809187/oldest-human-burial-in-africa",
+   "licence": null,
+   "read": "full"
+  },
+  "higham-2012": {
+   "cite": "University of Oxford, 2012, Earliest musical instruments in Europe 40,000 years ago (reports Higham T. et al., Journal of Human Evolution)",
+   "url": "https://www.ox.ac.uk/node/10620",
+   "licence": null,
+   "read": "full"
+  },
+  "openstax-early-people": {
+   "cite": "OpenStax, World History Volume 1, Early Human Evolution and Migration",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00088/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-numbers": {
+   "cite": "OpenStax, College Algebra, chapter introduction to real numbers and algebra",
+   "url": "https://github.com/openstax/osbooks-college-algebra-bundle/blob/main/modules/m51240/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-mesopotamia": {
+   "cite": "OpenStax, World History Volume 1, Ancient Mesopotamia",
+   "url": "https://github.com/openstax/osbooks-world-history/blob/main/modules/m00105/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-philosophy": {
+   "cite": "OpenStax, Introduction to Philosophy, Classical Philosophy (m00021), and Philosophical Methods for Discovering Truth",
+   "url": "https://github.com/openstax/osbooks-introduction-philosophy/blob/main/modules/m00021/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-psychology": {
+   "cite": "OpenStax, Psychology 2e, History of Psychology",
+   "url": "https://github.com/openstax/osbooks-psychology/blob/main/modules/m82163/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-neuroscience": {
+   "cite": "OpenStax, Introduction to Behavioral Neuroscience, Building a Nervous System, and Organization of the Nervous System (m00022)",
+   "url": "https://github.com/openstax/osbooks-neuroscience/blob/main/modules/m00021/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-biology": {
+   "cite": "OpenStax, Biology 2e, Neurons and Glial Cells",
+   "url": "https://github.com/openstax/osbooks-biology-bundle/blob/main/modules/m66620/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "openstax-homo": {
+   "cite": "OpenStax, Introduction to Anthropology, Defining the Genus Homo, and Tools and Brains (m00033)",
+   "url": "https://github.com/openstax/osbooks-introduction-anthropology/blob/main/modules/m00032/index.cnxml",
+   "licence": "CC BY 4.0",
+   "read": "full"
+  },
+  "cohen-2012": {
+   "cite": "Cohen M.S. & Schmitt F., 2012, Echo planar imaging before and after fMRI: a personal history, NeuroImage 62, 652-659",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3389209",
+   "licence": null,
+   "read": "full"
+  },
+  "epoch-2026": {
+   "cite": "Epoch AI, Notable AI models, training compute. Read as a copy in the Introduction_to_AI repository, which includes models up to 2026",
+   "url": "https://github.com/AnatoDu/Introduction_to_AI/tree/main/course_support/data/trends",
+   "licence": null,
+   "read": "dataset"
+  }
+ },
+ "assets": {
+  "mind": {
+   "curves": {
+    "brain_volume": {
+     "label": "Volume of the brain along our line",
+     "unit": "millilitres",
+     "meaning": "Mean of the skulls in one table for each group. Low and high are the smallest and largest skull. The groups follow each other in time, but not each is the parent of the next",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 7.0,
+       "value": 365,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Sahelanthropus, one skull. Whether it belongs to our line is disputed"
+      },
+      {
+       "ma": 4.4,
+       "value": 300,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Ardipithecus ramidus, one skull"
+      },
+      {
+       "ma": 3.8,
+       "value": 367,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Australopithecus anamensis, one skull"
+      },
+      {
+       "ma": 3.136,
+       "value": 435,
+       "low": 382,
+       "high": 522,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Australopithecus afarensis, five skulls"
+      },
+      {
+       "ma": 2.27,
+       "value": 463,
+       "low": 400,
+       "high": 555,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Australopithecus africanus, eight skulls"
+      },
+      {
+       "ma": 1.79,
+       "value": 629,
+       "low": 509,
+       "high": 777,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Homo habilis, six skulls"
+      },
+      {
+       "ma": 1.66,
+       "value": 725,
+       "low": 546,
+       "high": 908,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Homo erectus older than 1.5 million years, twelve skulls"
+      },
+      {
+       "ma": 1.24,
+       "value": 921,
+       "low": 813,
+       "high": 1067,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Homo erectus of 1.5 to 0.95 million years ago, twelve skulls"
+      },
+      {
+       "ma": 0.696,
+       "value": 984,
+       "low": 727,
+       "high": 1225,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Homo erectus of 950,000 to 400,000 years ago, thirteen skulls"
+      },
+      {
+       "ma": 0.378,
+       "value": 1238,
+       "low": 880,
+       "high": 1450,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Homo heidelbergensis as the table sorts them, 26 skulls"
+      },
+      {
+       "ma": 0.156,
+       "value": 1456,
+       "low": 1280,
+       "high": 1590,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Our species before 100,000 years ago, fourteen skulls"
+      },
+      {
+       "ma": 0.031,
+       "value": 1476,
+       "low": 1100,
+       "high": 1775,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Our species from 100,000 to 20,000 years ago, 52 skulls"
+      },
+      {
+       "ma": 0.0138,
+       "value": 1470,
+       "low": 1117,
+       "high": 1774,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Our species from 20,000 to 10,000 years ago, 107 skulls"
+      },
+      {
+       "ma": 0.007,
+       "value": 1494,
+       "low": 1265,
+       "high": 1861,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "Our species from 10,000 to 3,000 years ago, 29 skulls"
+      },
+      {
+       "ma": 0,
+       "value": 1304,
+       "low": 907,
+       "high": 1859,
+       "confidence": "measured",
+       "source": "skull-table",
+       "note": "The last 3,000 years, 634 skulls. The drop is disputed, for the skulls come from other places and other collections than the older ones"
+      }
+     ]
+    },
+    "neurons_in_brain": {
+     "label": "Nerve cells in one living animal of each kind",
+     "unit": "nerve cells",
+     "meaning": "Counted in an animal alive today and placed at the date when its group is first known. It shows what each line came to, not what its first members had",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 540,
+       "value": 302,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "openstax-neuroscience",
+       "note": "A roundworm, whole body. Placed at the first sure fossils of animals with two sides"
+      },
+      {
+       "ma": 410,
+       "value": 100000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "openstax-biology",
+       "note": "A fruit fly. Placed at the first insect relatives"
+      },
+      {
+       "ma": 358.9,
+       "value": 78000000,
+       "low": null,
+       "high": 83000000,
+       "confidence": "modelled",
+       "source": "kverkova-2022",
+       "note": "An Asian water monitor. High is a Nile crocodile. Placed at the first animals that bred away from water"
+      },
+      {
+       "ma": 225,
+       "value": 67873741,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "herculano-houzel-2015",
+       "note": "A house mouse, mean of four. Placed at the first mammals"
+      },
+      {
+       "ma": 149,
+       "value": 220839857,
+       "low": null,
+       "high": 2170677586,
+       "confidence": "modelled",
+       "source": "olkowicz-2016",
+       "note": "A red junglefowl. High is a raven. Placed at the first birds"
+      },
+      {
+       "ma": 43.5,
+       "value": 635800000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "herculano-houzel-2015",
+       "note": "A marmoset, mean of three. Placed where the monkeys of America part from ours"
+      },
+      {
+       "ma": 25.2,
+       "value": 6376160000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "herculano-houzel-2015",
+       "note": "A rhesus monkey, one brain. Placed at the oldest fossils of apes and monkeys of the Old World"
+      },
+      {
+       "ma": 0.315,
+       "value": 86060000000,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "herculano-houzel-2015",
+       "note": "A person, mean of four. Placed at our oldest fossils"
+      }
+     ]
+    },
+    "brain_for_body": {
+     "label": "Size of the brain for the size of the body",
+     "unit": "times a typical mammal's",
+     "meaning": "One is what a typical living mammal of the same weight has. The early and the late points come from two sources whose sums may differ a little, so compare them loosely",
+     "interpolate": "smooth",
+     "points": [
+      {
+       "ma": 260,
+       "value": 0.2,
+       "low": 0.16,
+       "high": 0.23,
+       "confidence": "modelled",
+       "source": "rowe-2011",
+       "note": "First cynodonts, forebears of mammals"
+      },
+      {
+       "ma": 200,
+       "value": 0.32,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "rowe-2011",
+       "note": "Morganucodon, Early Jurassic. The exact year is ours"
+      },
+      {
+       "ma": 195,
+       "value": 0.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "rowe-2011",
+       "note": "Hadrocodium, Early Jurassic. The exact year is ours"
+      },
+      {
+       "ma": 3,
+       "value": 2.75,
+       "low": 2.5,
+       "high": 3.0,
+       "confidence": "modelled",
+       "source": "openstax-homo",
+       "note": "Australopithecines"
+      },
+      {
+       "ma": 0,
+       "value": 6.5,
+       "low": 6.0,
+       "high": 7.0,
+       "confidence": "modelled",
+       "source": "openstax-homo",
+       "note": "People today. The source warns that body size may be a poor yardstick for thought"
+      }
+     ]
+    },
+    "first_young": {
+     "label": "Age at which mothers first breed in living primates",
+     "unit": "years",
+     "meaning": "A stand-in for the length of growing up. Each is a living animal, placed where its line parts from ours. No fossil gives this number",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 87.2,
+       "value": 2.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "harvey-1985",
+       "note": "Ring-tailed lemur, 30 months. The split is dated by genes at 76 to 99 million years ago"
+      },
+      {
+       "ma": 43.5,
+       "value": 1.4,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "harvey-1985",
+       "note": "Marmoset, 17 months. Split at 39 to 48 million years ago, by Perelman and others"
+      },
+      {
+       "ma": 29,
+       "value": 3.6,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "harvey-1985",
+       "note": "Rhesus monkey, 43 months. The split is only held between 20 and 38 million years ago, and the middle is ours"
+      },
+      {
+       "ma": 15.5,
+       "value": 10.7,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "harvey-1985",
+       "note": "Orangutan, 128 months. Great apes begin 13 to 18 million years ago, and the middle is ours"
+      },
+      {
+       "ma": 6.5,
+       "value": 11.5,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "harvey-1985",
+       "note": "Chimpanzee, 138 months. Split at 6 to 7 million years ago"
+      },
+      {
+       "ma": 0,
+       "value": 19.3,
+       "low": null,
+       "high": null,
+       "confidence": "measured",
+       "source": "harvey-1985",
+       "note": "People, 232 months, from an old table that takes one group for all"
+      }
+     ]
+    },
+    "tool_steps": {
+     "label": "Most steps in making one stone tool",
+     "unit": "steps",
+     "meaning": "The top of the range found for each span of time. Low and high give the range. The source gives three spans, so the slopes between them are ours",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 3.3,
+       "value": 6,
+       "low": 1,
+       "high": 6,
+       "confidence": "measured",
+       "source": "paige-2024",
+       "note": "No more than apes and beginners reach"
+      },
+      {
+       "ma": 1.8,
+       "value": 6,
+       "low": 1,
+       "high": 6,
+       "confidence": "measured",
+       "source": "paige-2024",
+       "note": "Still within that range"
+      },
+      {
+       "ma": 1.7,
+       "value": 7,
+       "low": 4,
+       "high": 7,
+       "confidence": "measured",
+       "source": "paige-2024",
+       "note": "From 1.8 million to 600,000 years ago"
+      },
+      {
+       "ma": 0.6,
+       "value": 7,
+       "low": 4,
+       "high": 7,
+       "confidence": "measured",
+       "source": "paige-2024",
+       "note": "The end of that span"
+      },
+      {
+       "ma": 0.3,
+       "value": 18,
+       "low": 5,
+       "high": 18,
+       "confidence": "modelled",
+       "source": "paige-2024",
+       "note": "The source gives one range for all that is younger than 600,000 years. Where in that time the top was reached is ours"
+      }
+     ]
+    },
+    "stone_carried": {
+     "label": "How far stone and shell were carried",
+     "unit": "kilometres",
+     "meaning": "Far finds from four sites, one for each date. Most stone at most sites before 2 million years ago moved a few metres to a few hundred. One hand may have carried it, or many in turn",
+     "interpolate": "linear",
+     "points": [
+      {
+       "ma": 2.8,
+       "value": 13,
+       "low": null,
+       "high": 18.6,
+       "confidence": "measured",
+       "source": "finestone-2025",
+       "note": "Nyayanga, Kenya, somewhere between 3.04 and 2.58 million years ago. High is the farthest source named"
+      },
+      {
+       "ma": 2.0,
+       "value": 10,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "finestone-2025",
+       "note": "Kanjera South, Kenya, over 10 kilometres. The date is counted from the source, about 600,000 years after Nyayanga"
+      },
+      {
+       "ma": 0.32,
+       "value": 25,
+       "low": 25,
+       "high": 50,
+       "confidence": "measured",
+       "source": "brooks-2018",
+       "note": "Olorgesailie, Kenya, volcanic glass from at least 25 to 50 kilometres away"
+      },
+      {
+       "ma": 0.142,
+       "value": 30,
+       "low": 30,
+       "high": 50,
+       "confidence": "modelled",
+       "source": "sehasseh-2021",
+       "note": "Bizmoune, Morocco, sea shells. How far off the sea was then is worked out, not seen"
+      }
+     ]
+    },
+    "machine_learning_sums": {
+     "label": "Sums done to train one machine",
+     "unit": "sums",
+     "meaning": "Single additions and multiplications spent in training one well-known machine of its year. Many are worked out from what was made public. It says how much work, not how much understanding",
+     "interpolate": "log",
+     "points": [
+      {
+       "ma": 7.6e-05,
+       "value": 40,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "Theseus, a mechanical mouse that learned a maze"
+      },
+      {
+       "ma": 6.9e-05,
+       "value": 694895,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "Perceptron Mark I"
+      },
+      {
+       "ma": 3.9e-05,
+       "value": 28300000000.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "NetTalk, which learned to read aloud"
+      },
+      {
+       "ma": 3.7e-05,
+       "value": 1500000000000.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "A network that read postcodes"
+      },
+      {
+       "ma": 2.9e-05,
+       "value": 31500000000000.0,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "LSTM"
+      },
+      {
+       "ma": 1.4e-05,
+       "value": 4.7e+17,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "AlexNet, which named what is in photographs"
+      },
+      {
+       "ma": 8e-06,
+       "value": 2.85e+20,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "BERT-Large"
+      },
+      {
+       "ma": 6e-06,
+       "value": 3.14e+23,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "GPT-3"
+      },
+      {
+       "ma": 3e-06,
+       "value": 2.1e+25,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "GPT-4. The maker has not published it"
+      },
+      {
+       "ma": 1e-06,
+       "value": 3.8e+26,
+       "low": null,
+       "high": null,
+       "confidence": "modelled",
+       "source": "epoch-2026",
+       "note": "GPT-4.5. The maker has not published it"
+      }
+     ]
+    }
+   },
+   "stages": [
+    {
+     "id": "signals-before-nerves",
+     "name": "Signals before nerves",
+     "begin_ma": 800,
+     "end_ma": 600,
+     "what": "Cells already pass each other signals with some of the parts that nerves will use.",
+     "look": "A clump of cells in dim water. A soft glow starts at one cell and creeps to its neighbours, slow and without a path.",
+     "confidence": "modelled",
+     "source": "richter-2018",
+     "dispute": "The parts are read from the genes of living animals and their nearest kin. The dates are ours, from the span in which animals may have begun."
+    },
+    {
+     "id": "first-nerve-cells",
+     "name": "The first nerve cells",
+     "begin_ma": 635,
+     "end_ma": 540,
+     "what": "Some cells grow long threads and send quick signals to one place and no other.",
+     "look": "One cell stretches out a thread. A bright bead runs along it and jumps to the next cell.",
+     "confidence": "modelled",
+     "source": "budd-2015",
+     "dispute": "No fossil shows them. They may have begun once, or twice if the comb jellies made their own."
+    },
+    {
+     "id": "sleep",
+     "name": "Rest that is more than stillness",
+     "begin_ma": 600,
+     "end_ma": 600,
+     "what": "Animals without a brain already sleep.",
+     "look": "The bell beats slower as the light goes, about a third less often. Nudge it and it takes a while to wake.",
+     "confidence": "modelled",
+     "source": "nath-2017",
+     "dispute": "Sleep was seen in a living jellyfish. That it is as old as the parting of jellyfish from us is an inference, and sleep may have begun more than once."
+    },
+    {
+     "id": "nerve-net",
+     "name": "A net with no centre",
+     "begin_ma": 600,
+     "end_ma": 560,
+     "what": "Nerve cells join in a net that lets a soft body swim and pull in as one.",
+     "look": "A bell of clear jelly. A flicker runs round the net and the whole bell squeezes, then opens.",
+     "confidence": "modelled",
+     "source": "pallasdies-2019",
+     "dispute": "Drawn from living moon jellies, which are thought to be like the first swimmers with nerves. The dates are ours."
+    },
+    {
+     "id": "learning-by-linking",
+     "name": "One thing means another",
+     "begin_ma": 600,
+     "end_ma": 540,
+     "what": "Animals with only a net of nerves can learn that one thing comes before another.",
+     "look": "Light falls, then a sting, and the animal shrinks. After some rounds it shrinks at the light alone.",
+     "confidence": "modelled",
+     "source": "anemone-learning-2023",
+     "dispute": "Shown in a living sea anemone. That their shared forebear with us could do it is the view of the authors, and the dates are ours."
+    },
+    {
+     "id": "first-brain",
+     "name": "The first brain in rock",
+     "begin_ma": 525,
+     "end_ma": 525,
+     "what": "The oldest brain we have is a dark trace in the head of a small walker of the sea floor.",
+     "look": "A soft armoured worm with legs, shorter than a finger joint. In its head three joined knots light up.",
+     "confidence": "measured",
+     "source": "strausfeld-2022",
+     "dispute": "Brains may have begun more than once, and earlier. Not all agree on how such dark traces are read."
+    },
+    {
+     "id": "eyes-that-see-shapes",
+     "name": "Eyes that see shapes",
+     "begin_ma": 521,
+     "end_ma": 514,
+     "what": "Eyes with many windows let animals see where others are and how they move.",
+     "look": "A dome of about a hundred small windows. A shadow passes and one window after another darkens. Later eyes pack them close and the picture sharpens.",
+     "confidence": "measured",
+     "source": "schoenemann-2017",
+     "dispute": "The oldest eye known is a little older than the beds of 520 million years ago. It saw movement better than shape. When eyes began is not known."
+    },
+    {
+     "id": "fish-brain",
+     "name": "A brain in a row",
+     "begin_ma": 319,
+     "end_ma": 319,
+     "what": "A fish keeps its brain in stone, with the front, middle and back that all backboned animals share.",
+     "look": "A brain the size of a raisin with fine nerves out to both sides. Three swellings light in turn from front to back.",
+     "confidence": "measured",
+     "source": "figueroa-2023",
+     "dispute": "It is the oldest kept brain of an animal with a backbone, not the first. Its front folds inwards, where most living fish of its group fold outwards."
+    },
+    {
+     "id": "first-mammal-brains",
+     "name": "Smell and touch swell the brain",
+     "begin_ma": 200,
+     "end_ma": 165,
+     "what": "In the first small mammals the brain grows, above all where it smells and feels.",
+     "look": "A mouse-sized skull turned to glass. The two bulbs in front swell first, then the rind behind them. Whiskers and fur send in sparks.",
+     "confidence": "measured",
+     "source": "rowe-2011",
+     "dispute": "That the rind had already its six-layered part is inferred from fur and from the shape inside the skull."
+    },
+    {
+     "id": "bird-brains",
+     "name": "Small brains packed tight",
+     "begin_ma": 149,
+     "end_ma": 66,
+     "what": "Birds pack many nerve cells into a small head.",
+     "look": "A brain like a walnut half. Come close and the sparks stand far denser than in a mammal of the same size.",
+     "confidence": "modelled",
+     "source": "kverkova-2022",
+     "dispute": "Counted in living birds. The dates run from the oldest known bird to the end of the great dinosaurs, and the great rise came on the way to the later land birds."
+    },
+    {
+     "id": "anthropoid-brains",
+     "name": "Monkeys gain nerve cells",
+     "begin_ma": 43.5,
+     "end_ma": 38.6,
+     "what": "The monkeys of America part from our line, and in both the brain holds far more nerve cells than in most mammals.",
+     "look": "A small face with two eyes to the front among leaves. Behind it the brain fills with sparks while the head hardly grows.",
+     "confidence": "modelled",
+     "source": "perelman-2011",
+     "dispute": "The date is by genes and could be 5 million years off either way. The rise in nerve cells comes from another study, of brains of living animals, and is not dated."
+    },
+    {
+     "id": "folds-first",
+     "name": "Folds before size",
+     "begin_ma": 15,
+     "end_ma": 15,
+     "what": "A monkey of Lake Victoria has a small brain that is already deeply folded.",
+     "look": "A brain of 36 millilitres, half that of a living monkey its size, with ridges like a much larger one.",
+     "confidence": "measured",
+     "source": "gonzales-2015",
+     "dispute": "Some hold that folds show no better thinking and may only follow from how the brain is pressed as it grows."
+    },
+    {
+     "id": "lomekwi",
+     "name": "The first stone tools",
+     "begin_ma": 3.3,
+     "end_ma": 3.3,
+     "what": "Someone at Lake Turkana strikes heavy stones on others to break off flakes.",
+     "look": "A lakeside with a few trees. Two hands lift a block and bring it down on a flat rock, and a flake jumps off.",
+     "confidence": "measured",
+     "source": "harmand-2015",
+     "dispute": "Who made them is not known. How they are tied to later tools is not known either, and some want more sites before they are sure."
+    },
+    {
+     "id": "oldowan",
+     "name": "Sharp flakes on purpose",
+     "begin_ma": 2.6,
+     "end_ma": 1.7,
+     "what": "Early people choose good stone, carry it for kilometres and strike sharp flakes from it.",
+     "look": "A round stone hits another and thin flakes fall. A figure walks off with a cobble in each hand.",
+     "confidence": "measured",
+     "source": "smithsonian-tools",
+     "dispute": "A Kenyan site may be as old as 3 million years. Homo may not have been the only maker."
+    },
+    {
+     "id": "a-new-front",
+     "name": "The front of the brain changes",
+     "begin_ma": 1.9,
+     "end_ma": 1.5,
+     "what": "The part of the brain behind the brow takes on its human shape.",
+     "look": "Two casts of brains side by side. Folds near the brow slide and a third part fits in between.",
+     "confidence": "measured",
+     "source": "beaudet-2023",
+     "dispute": "It is seen in few skulls. The place takes part in speech today, and that says nothing sure about speech then."
+    },
+    {
+     "id": "handaxes",
+     "name": "A shape held in mind",
+     "begin_ma": 1.76,
+     "end_ma": 0.25,
+     "what": "Toolmakers work a stone to a shape that they had in mind before they began.",
+     "look": "A large flake turns in the hand, struck on one side and then on the other, until it is a teardrop.",
+     "confidence": "measured",
+     "source": "smithsonian-tools",
+     "dispute": "How far the shape was planned is argued over."
+    },
+    {
+     "id": "fire",
+     "name": "Fire is kept",
+     "begin_ma": 1.0,
+     "end_ma": 0.4,
+     "what": "People use fire, and at last sit round the same hearth night after night.",
+     "look": "Grass burns deep in a cave. Later there are ring after ring of ash in the same spot and faces lit from below.",
+     "confidence": "measured",
+     "source": "gowlett-2016",
+     "dispute": "Traces of 1.5 million years ago could be wild fires. Fire becomes common only after about 400,000 years ago, and making it is harder to show than using it."
+    },
+    {
+     "id": "many-steps",
+     "name": "Know-how piles up",
+     "begin_ma": 0.6,
+     "end_ma": 0.3,
+     "what": "Making a tool now takes more steps than one person is likely to find alone.",
+     "look": "Stones lie in a row, each one step further on. The row was short for two million years and now runs out of sight.",
+     "confidence": "modelled",
+     "source": "paige-2024",
+     "dispute": "The steps are counted. That they show teaching and copying is how the authors read them."
+    },
+    {
+     "id": "stone-from-afar",
+     "name": "Black glass and red earth",
+     "begin_ma": 0.32,
+     "end_ma": 0.295,
+     "what": "People at Olorgesailie use black glass and red earth brought from far away.",
+     "look": "Glassy points flash in the hand. Red lumps are ground on a slab. A thin line runs off the map to a far hill.",
+     "confidence": "measured",
+     "source": "brooks-2018",
+     "dispute": "What the colour was for is not known. Bartering with other groups is likely, but the finds do not show it. The end date is ours."
+    },
+    {
+     "id": "planned-hunt",
+     "name": "A hunt planned together",
+     "begin_ma": 0.2,
+     "end_ma": 0.2,
+     "what": "Hunters with wooden spears take horses at a lakeshore, season after season.",
+     "look": "Reeds and still water. Figures wait on both sides while horses come down to drink.",
+     "confidence": "measured",
+     "source": "hutson-2025",
+     "dispute": "The spears were first held to be 400,000 years old, then 300,000. The new date of 200,000 rests on snail shells. The time is that of the Neanderthals."
+    },
+    {
+     "id": "language",
+     "name": "Words",
+     "begin_ma": 0.2,
+     "end_ma": 0.05,
+     "what": "Somewhere in this time, or before it, people come to speak in words.",
+     "look": "Two people face each other. Between them a short row of sounds breaks up and joins again in new orders.",
+     "confidence": "modelled",
+     "source": "openstax-language",
+     "dispute": "This is argued over more than most things here. The span is one textbook's. One group reasons from genes that the gift was there by 135,000 years ago, and some would go back more than a million years. No fossil holds a word."
+    },
+    {
+     "id": "beads",
+     "name": "Shells to be seen in",
+     "begin_ma": 0.142,
+     "end_ma": 0.142,
+     "what": "People pierce small sea shells and wear them, so that others can tell who they are.",
+     "look": "Thirty-three small shells on a cord, some with red in the grooves. They swing and click as someone walks.",
+     "confidence": "measured",
+     "source": "sehasseh-2021",
+     "dispute": "It is a least age. What the beads meant is our guess from people today."
+    },
+    {
+     "id": "burial",
+     "name": "The dead are laid down",
+     "begin_ma": 0.12,
+     "end_ma": 0.078,
+     "what": "People begin to lay their dead in the ground with care.",
+     "look": "A small child on its side in a shallow round pit, knees drawn up, the head on something soft.",
+     "confidence": "measured",
+     "source": "martinon-torres-2021",
+     "dispute": "Graves in western Asia are up to 120,000 years old, and Neanderthals buried their dead too. A claim that the small-brained Homo naledi did so long before has not convinced all who judged it."
+    },
+    {
+     "id": "music",
+     "name": "Music",
+     "begin_ma": 0.043,
+     "end_ma": 0.042,
+     "what": "Someone in a cave in Germany plays a flute made from the bone of a bird.",
+     "look": "A thin pale bone with holes. Fingers lift and the pitch steps up. The air in the tube shows as standing waves.",
+     "confidence": "measured",
+     "source": "higham-2012",
+     "dispute": "The dates are for bones in the same layer. People surely sang long before, and that leaves no trace."
+    },
+    {
+     "id": "counting-marks",
+     "name": "Marks that count",
+     "begin_ma": 0.037025,
+     "end_ma": 0.022025,
+     "what": "People cut rows of notches in bone, perhaps to keep count.",
+     "look": "A small dark bone. Notches appear one by one and fall into groups.",
+     "confidence": "measured",
+     "source": "openstax-numbers",
+     "dispute": "Nobody knows what was counted, or whether the marks are numbers at all. Days, the Moon and a better grip have all been put forward."
+    },
+    {
+     "id": "animals-on-walls",
+     "name": "Animals on the walls",
+     "begin_ma": 0.036,
+     "end_ma": 0.036,
+     "what": "Painters cover a cave at Altamira with bison, horses and deer.",
+     "look": "A lamp moves under a low roof and one animal after another comes out of the dark, its belly on a bulge of the rock.",
+     "confidence": "measured",
+     "source": "openstax-early-people",
+     "dispute": "Such caves were painted again and again over thousands of years. The oldest dated picture, a hand on Sulawesi, is much older."
+    },
+    {
+     "id": "memory-outside-the-head",
+     "name": "Memory outside the head",
+     "begin_ma": 0.005025,
+     "end_ma": 0.005025,
+     "what": "With writing in Sumer, what one person knows can be kept without anyone remembering it.",
+     "look": "A reed presses small wedges into wet clay. A person walks away, another picks the clay up and reads.",
+     "confidence": "measured",
+     "source": "openstax-mesopotamia",
+     "dispute": "The first signs are some centuries older and mostly keep accounts. Whether clay counting pieces led to them is argued over. Writing was made afresh in other lands."
+    },
+    {
+     "id": "schools-of-mind",
+     "name": "People ask what a mind is",
+     "begin_ma": 0.003525,
+     "end_ma": 0.002347,
+     "what": "Thinkers in India and Greece ask what in us thinks, and whether it lasts.",
+     "look": "Two small lit groups far apart on the map, each in a ring, talking. Lines of text rise and cross.",
+     "confidence": "measured",
+     "source": "openstax-philosophy",
+     "dispute": "The first date is the earliest given for the Vedas, which were spoken long before they were written. The last is the death of Aristotle. Buddhists denied that there is a lasting self. The question is surely older than its texts."
+    },
+    {
+     "id": "mind-in-the-laboratory",
+     "name": "The mind is measured",
+     "begin_ma": 0.000147,
+     "end_ma": 0.000147,
+     "what": "Wilhelm Wundt opens a laboratory in Leipzig to time how people see, hear and answer.",
+     "look": "A quiet room. A light blinks, a finger lifts from a key, and a needle draws the gap between.",
+     "confidence": "measured",
+     "source": "openstax-psychology",
+     "dispute": "Others had measured the senses before him. The year is that of the laboratory."
+    },
+    {
+     "id": "nerve-cells-seen",
+     "name": "The cells of thought are seen",
+     "begin_ma": 0.000138,
+     "end_ma": 0.000138,
+     "what": "Santiago Ramon y Cajal shows that the brain is made of separate cells.",
+     "look": "Yellow glass under a lens. Out of a haze a few cells stand black and whole, each a bush with one long thread.",
+     "confidence": "measured",
+     "source": "openstax-neuroscience",
+     "dispute": "The source says the late 1880s, and the year is ours. Camillo Golgi, whose stain he used, held to one unbroken web."
+    },
+    {
+     "id": "machines-that-learn",
+     "name": "Machines that learn",
+     "begin_ma": 6.9e-05,
+     "end_ma": 0,
+     "what": "People build machines that change with what they are shown.",
+     "look": "A wall of wires and knobs that turn by themselves after each mistake. It shrinks to a chip, and then rows of halls light up.",
+     "confidence": "measured",
+     "source": "epoch-2026",
+     "dispute": "Whether any of them thinks or understands is not agreed. A mechanical mouse learned a maze in 1950."
+    },
+    {
+     "id": "brain-watched",
+     "name": "A living brain is watched",
+     "begin_ma": 3.5e-05,
+     "end_ma": 3.5e-05,
+     "what": "A scanner shows which parts of a living brain take more blood as a person looks at a light.",
+     "look": "A head from the side, turned to glass. At the back a patch warms while a light flickers and cools when it stops.",
+     "confidence": "measured",
+     "source": "cohen-2012",
+     "dispute": "It shows blood, not thought. Other ways of seeing into the brain came earlier."
+    }
+   ]
+  }
+ },
+ "meetings": [
+  {
+   "id": "animals-make-nerves",
+   "ma_begin": 635,
+   "ma_end": 540,
+   "from": "life/first-animals",
+   "to": "mind/first-nerve-cells",
+   "say": "Bodies of many cells need a quick way to act as one.",
+   "how": "Life passes on many cells that must move together. Mind gives back nerves. On one side the body pulls in as one, on the other a spark runs through it.",
+   "source": "budd-2015",
+   "confidence": "modelled",
+   "dispute": "Which came first, moving or nerves, is not known."
+  },
+  {
+   "id": "eyes-in-the-cambrian",
+   "ma_begin": 521,
+   "ma_end": 514,
+   "from": "life/cambrian",
+   "to": "mind/eyes-that-see-shapes",
+   "say": "In a sea full of moving animals, eyes become worth having.",
+   "how": "Many kinds of animal pass on things worth seeing. The sea floor fills with movers and domes of small windows turn to follow them.",
+   "source": "schoenemann-2017",
+   "confidence": "modelled",
+   "dispute": "Whether eyes drove the burst of animals or came with it is argued over."
+  },
+  {
+   "id": "fur-feeds-the-brain",
+   "ma_begin": 200,
+   "ma_end": 165,
+   "from": "life/mammals",
+   "to": "mind/first-mammal-brains",
+   "say": "A small warm animal with fur smells and feels its way, and its brain grows with that.",
+   "how": "Fur and nose pass in more to sense. On the body hairs quiver, and in the head the bulbs and the rind swell.",
+   "source": "rowe-2011",
+   "confidence": "modelled",
+   "dispute": null
+  },
+  {
+   "id": "wings-and-nerve-cells",
+   "ma_begin": 149,
+   "ma_end": 66,
+   "from": "life/birds",
+   "to": "mind/bird-brains",
+   "say": "The line of birds comes to hold about twenty times the nerve cells of a reptile of its size.",
+   "how": "Life passes on a new kind of body. A feathered animal takes off, and inside its small head the sparks crowd together.",
+   "source": "kverkova-2022",
+   "confidence": "modelled",
+   "dispute": "The rise is worked out from living animals. That flight was its cause is not shown."
+  },
+  {
+   "id": "colder-swings",
+   "ma_begin": 2.7,
+   "ma_end": 0,
+   "from": "earth/northern-ice",
+   "to": "mind/brain_volume",
+   "say": "Brains grew most in the time when the climate grew colder and swung more.",
+   "how": "Ice comes and goes in the north. On one side the white edge swings, on the other the brain in the skull grows.",
+   "source": "openstax-homo",
+   "confidence": "modelled",
+   "dispute": "They go together in time. That does not show that one caused the other."
+  },
+  {
+   "id": "softer-food",
+   "ma_begin": 1.0,
+   "ma_end": 0.4,
+   "from": "mind/fire",
+   "to": "life/people",
+   "say": "Cooked food is softer and gives more, and bodies changed with it.",
+   "how": "Fire passes softer food to the body. On one side the hearth glows, on the other teeth and jaws grow small.",
+   "source": "openstax-homo",
+   "confidence": "modelled",
+   "dispute": "When cooking began is argued over, and so is how much it did."
+  },
+  {
+   "id": "shells-from-a-far-shore",
+   "ma_begin": 0.142,
+   "ma_end": 0.142,
+   "from": "earth/seaLevel",
+   "to": "mind/beads",
+   "say": "With the sea lower, the shells for the beads came from a shore 30 to 50 kilometres away.",
+   "how": "Ice on land holds water and the shore moves out. On the map the coast slides away, and a small figure walks back from it with shells.",
+   "source": "sehasseh-2021",
+   "confidence": "modelled",
+   "dispute": "How far away the sea was is worked out from its level."
+  },
+  {
+   "id": "one-people-one-gift",
+   "ma_begin": 0.315,
+   "ma_end": 0.135,
+   "from": "life/people",
+   "to": "mind/language",
+   "say": "Every people on Earth has language, so it was likely there before they parted.",
+   "how": "Life passes on one people that spreads. Lights split over the map, and every branch carries the same speaking pair.",
+   "source": "miyagawa-2025",
+   "confidence": "modelled",
+   "dispute": "This reasons back from people today. Some hold that language is far older than our species."
+  },
+  {
+   "id": "signs-from-words",
+   "ma_begin": 0.135,
+   "ma_end": 0.0678,
+   "from": "mind/language",
+   "to": "life/art",
+   "say": "People who can let a sound stand for a thing can let a mark stand for it too.",
+   "how": "Mind passes on the use of signs. Two people talk, and then a hand is left on a wall.",
+   "source": "miyagawa-2025",
+   "confidence": "modelled",
+   "dispute": "Whether language came first and led to signs is one view of several."
+  },
+  {
+   "id": "counting-the-harvest",
+   "ma_begin": 0.012,
+   "ma_end": 0.005025,
+   "from": "life/farming",
+   "to": "mind/memory-outside-the-head",
+   "say": "Stores of grain and herds have to be counted, and the counts become writing.",
+   "how": "Farming passes on goods to keep track of. Jars and sheep stand on one side, and on the other small clay pieces turn into marks.",
+   "source": "openstax-mesopotamia",
+   "confidence": "modelled",
+   "dispute": "Many agree that clay counting pieces mattered. That they turned into writing step by step is doubted."
+  },
+  {
+   "id": "cities-write",
+   "ma_begin": 0.006,
+   "ma_end": 0.005025,
+   "from": "life/first-cities",
+   "to": "mind/memory-outside-the-head",
+   "say": "In the first cities of Sumer more must be kept in mind than any head can hold.",
+   "how": "The city passes on trade, tax and strangers. Streets fill on one side, and on the other clay tablets stack up.",
+   "source": "openstax-mesopotamia",
+   "confidence": "modelled",
+   "dispute": "One scholar holds that writing was made to set down speech, and not to keep accounts."
+  }
+ ]
+}

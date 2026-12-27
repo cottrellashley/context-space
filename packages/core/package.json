@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "The universe as one object: its scale, its time, what it is held on and its lens, and the one rule for what can be seen.",
+  "exports": { ".": "./src/index.ts" }
+}
