@@ -62,7 +62,7 @@ Every step reads the event and what has been loaded. No step reads the picture b
 | --- | --- | --- |
 | A set of data | `content/data/<set>`: rows, a source, and what the columns mean | None |
 | A measured map | `content/fields/<map>`: a source, and how the numbers lie in its file | None |
-| An asset | `content/assets/<id>`: a record, and a model or baked states if it has them | None |
+| An asset | `content/assets/<id>`: a record, a model made of named parts, and the years of each part. See [the standard](standard.md) | None |
 | A way of showing things | `content/forms/<id>`: a description and WGSL functions | WGSL |
 | A place inside a place | `content/frames/<id>.json` | None |
 

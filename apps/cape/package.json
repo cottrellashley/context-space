@@ -1,0 +1,7 @@
+{
+  "name": "@hkp/cape",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "The cape and the temple as a flat page: baked beforehand from the whole models, and lit and inked here."
+}

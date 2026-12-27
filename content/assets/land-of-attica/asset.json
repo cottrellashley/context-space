@@ -1,0 +1,269 @@
+{
+  "id": "assets/land-of-attica",
+  "kind": "land",
+  "name": "The land of Attica",
+  "about": "What covered the dry ground of Attica: how much of it was wood, scrub, olives, fields and open land. The numbers of 1950 follow the first photographs from the air, at Marathon. For older times pollen tells when woods, olives and corn had more or less, and the numbers are our guess.",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "earth",
+        "place": {
+          "at": [
+            23.8,
+            37.95
+          ],
+          "radius": "45 km"
+        },
+        "scale": [
+          "1 m",
+          "200 km"
+        ],
+        "time": [
+          "6000 BC",
+          null
+        ]
+      }
+    }
+  ],
+  "numbers": {
+    "woods": {
+      "keys": [
+        [
+          "6000 BC",
+          0.7
+        ],
+        [
+          "3000 BC",
+          0.52
+        ],
+        [
+          "1300 BC",
+          0.38
+        ],
+        [
+          "1000 BC",
+          0.48
+        ],
+        [
+          "600 BC",
+          0.34
+        ],
+        [
+          "400 BC",
+          0.22
+        ],
+        [
+          "100 BC",
+          0.26
+        ],
+        [
+          300,
+          0.34
+        ],
+        [
+          700,
+          0.42
+        ],
+        [
+          1100,
+          0.3
+        ],
+        [
+          1400,
+          0.34
+        ],
+        [
+          1650,
+          0.26
+        ],
+        [
+          1834,
+          0.22
+        ],
+        [
+          1950,
+          0.15
+        ],
+        [
+          2020,
+          0.12
+        ]
+      ]
+    },
+    "scrub": {
+      "keys": [
+        [
+          "6000 BC",
+          0.18
+        ],
+        [
+          "3000 BC",
+          0.25
+        ],
+        [
+          "1000 BC",
+          0.32
+        ],
+        [
+          "400 BC",
+          0.32
+        ],
+        [
+          300,
+          0.36
+        ],
+        [
+          1100,
+          0.34
+        ],
+        [
+          1650,
+          0.42
+        ],
+        [
+          1834,
+          0.45
+        ],
+        [
+          1950,
+          0.41
+        ],
+        [
+          2020,
+          0.37
+        ]
+      ]
+    },
+    "olives": {
+      "keys": [
+        [
+          "3000 BC",
+          0.005
+        ],
+        [
+          "1000 BC",
+          0.01
+        ],
+        [
+          "600 BC",
+          0.06
+        ],
+        [
+          "400 BC",
+          0.1
+        ],
+        [
+          "100 BC",
+          0.07
+        ],
+        [
+          300,
+          0.05
+        ],
+        [
+          700,
+          0.02
+        ],
+        [
+          1100,
+          0.07
+        ],
+        [
+          1400,
+          0.04
+        ],
+        [
+          1834,
+          0.04
+        ],
+        [
+          1950,
+          0.1
+        ],
+        [
+          2020,
+          0.07
+        ]
+      ]
+    },
+    "fields": {
+      "keys": [
+        [
+          "6000 BC",
+          0
+        ],
+        [
+          "3000 BC",
+          0.07
+        ],
+        [
+          "1300 BC",
+          0.15
+        ],
+        [
+          "1000 BC",
+          0.06
+        ],
+        [
+          "600 BC",
+          0.18
+        ],
+        [
+          "400 BC",
+          0.27
+        ],
+        [
+          "100 BC",
+          0.2
+        ],
+        [
+          300,
+          0.14
+        ],
+        [
+          700,
+          0.05
+        ],
+        [
+          1100,
+          0.16
+        ],
+        [
+          1400,
+          0.08
+        ],
+        [
+          1834,
+          0.11
+        ],
+        [
+          1950,
+          0.26
+        ],
+        [
+          2020,
+          0.1
+        ]
+      ]
+    }
+  },
+  "sources": [
+    "kouli-2012",
+    "vignola-2022",
+    "gaitanis-2015"
+  ],
+  "sure": "guess",
+  "form": "land",
+  "body": {
+    "known": [
+      "How much of the land round Marathon was wood, scrub and fields in 1945, 1991 and 2007.",
+      "When pine woods, olives and corn had more and when they had less, from pollen in the marsh of Vravron and in the bay of Eleusis."
+    ],
+    "guessed": [
+      "How much of all Attica each of them covered before 1945. The numbers follow the rise and fall of the pollen.",
+      "Where exactly each wood, plot and grove lay.",
+      "Which half of the plots rested in which year."
+    ]
+  }
+}
