@@ -45,7 +45,7 @@ import {
 } from './comet.ts';
 import { moments, moonFar, spans } from './data.ts';
 import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
-import { back, Eye, facing, smooth } from './eye.ts';
+import { back, Eye, facing, smooth, tight } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
@@ -1569,7 +1569,12 @@ function fall(ago: number, high = 4e-3): void {
   go_('earth', {
     ...{ ago, high, run: false },
     view: facing(places.earth, lon * RAD, lat * RAD),
-    seconds: 3 + 2.4 * Math.abs(Math.log10((eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high) / high)),
+    seconds:
+      3 +
+      1.04 *
+        Math.abs(
+          tight(Math.log(eye.high > 2e4 ? Math.max(eye.high, 1e7) : eye.high)) - tight(Math.log(high)),
+        ),
   });
 }
 let runNext = false;
