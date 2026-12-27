@@ -11,7 +11,9 @@ import { threads } from './forms/threads.ts';
 import { tubes } from './forms/tubes.ts';
 import { water } from './forms/water.ts';
 import type { Level } from './level.ts';
+import type { Atom } from './levels/atom.ts';
 import { levels as leaf } from './levels/index.ts';
+import { living } from './living.ts';
 
 /** How a step is drawn: as things of some form, or as atoms. */
 export type Look = {
@@ -27,11 +29,13 @@ export type Look = {
     }
   | { readonly atoms: () => Matter }
 );
+/** The atom that the reader comes to there, and what holds it. */
+export type Held = Pick<Atom, 'kind' | 'bonds' | 'others'>;
 export type Drawn =
   /** What is drawn when the reader comes there, the largest first. */
   | readonly Look[]
   /** Levels that were made by hand. They take their name, and what is said of them, from the step. */
-  | { readonly hand: readonly Level[] }
+  | { readonly hand: readonly Level[]; readonly atom?: Held }
   /** Everything from there down was made by hand. */
   | { readonly whole: readonly Level[] };
 
@@ -75,6 +79,7 @@ const CLAY: Cut = { crystal: 'kaolinite', into: 'Si', out: 'a', up: 'c' };
  * atoms and nuclei need no line of their own.
  */
 export const LOOKS: Readonly<Record<string, Drawn>> = {
+  ...living,
   'quartz-grain': [
     {
       form: together(

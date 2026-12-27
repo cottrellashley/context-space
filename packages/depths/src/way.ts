@@ -1,12 +1,11 @@
 import { atomsOf, othersOf } from './forms/atoms.ts';
-import type { Matter } from './forms/matter.ts';
 import type { Level, Sure } from './level.ts';
 import { cloudOf, pull } from './levels/atom.ts';
 import type { Kind } from './levels/electrons.ts';
 import { nucleusOf, packed, proton } from './levels/nucleus.ts';
 import { quark } from './levels/quark.ts';
 import { planck, space } from './levels/space.ts';
-import { type Drawn, LOOKS } from './looks.ts';
+import { type Drawn, type Held, LOOKS } from './looks.ts';
 import type { Step } from './step.ts';
 
 /** How tall the page is when things come in, and how tall when the first of them gives its name, against their size. */
@@ -58,7 +57,7 @@ export function wayDown(
   const whole = looks[made];
   if (whole && 'whole' in whole) return whole.whole;
   const levels: Level[] = [];
-  let matter: Matter | undefined;
+  let held: Held | undefined;
   /** What is drawn at each size, so that the one before stays until the next is there. */
   const draw = (level: Omit<Level, 'name' | 'say' | 'sure' | 'named'>): void => {
     levels.push({ ...level, name: '', say: '', sure: 'drawn', named: 0 });
@@ -74,20 +73,8 @@ export function wayDown(
     const key = `depths/${made}/${id}`;
     if (step.level === 'atom') {
       const kind = KINDS[id.split('-')[0]!]!;
-      const its = matter?.kind === kind ? matter : undefined;
-      levels.push(
-        {
-          ...cloudOf({
-            kind,
-            name,
-            say,
-            bonds: its?.bonds ?? [],
-            others: its ? othersOf(its) : () => () => [],
-          }),
-          sure,
-        },
-        pull,
-      );
+      const its = held?.kind === kind ? held : { bonds: [], others: () => () => [] };
+      levels.push({ ...cloudOf({ ...its, kind, name, say }), sure }, pull);
       return;
     }
     if (step.level === 'nucleus') {
@@ -95,7 +82,9 @@ export function wayDown(
       levels.push({ ...nucleusOf({ name, say, ...packed(count('proton'), count('neutron')) }), sure });
       return;
     }
-    const hand = BELOW[id] ?? (own && 'hand' in own ? own.hand : undefined);
+    const byHand = own && 'hand' in own ? own : undefined;
+    const hand = BELOW[id] ?? byHand?.hand;
+    held = byHand?.atom ?? held;
     if (hand) {
       levels.push(...hand.map((l, k) => (k ? { ...l, named: 0 } : { ...l, name, say, sure })));
       return;
@@ -110,7 +99,7 @@ export function wayDown(
       if (look.to === 'next') soon.add(`${key}/${n}`);
       if ('atoms' in look) {
         const its = look.atoms();
-        matter = its;
+        held = { kind: its.kind, bonds: its.bonds, others: othersOf(its) };
         const form = its.form ?? atomsOf(its);
         draw({
           ...{ id: `${key}/atoms`, unit: ATOMS.unit, from: look.from ?? ATOMS.from, to: last ?? ATOMS.to },

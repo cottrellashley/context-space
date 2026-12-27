@@ -35,9 +35,9 @@
    "url": "https://doi.org/10.7910/DVN/CNCANQ",
    "read": "part"
   },
-  "hyde-2017": {
-   "cite": "Klein Goldewijk and others, Anthropogenic land use estimates for the Holocene, HYDE 3.2, Earth System Science Data 2017, as summed for 13 parts of the world by Our World in Data",
-   "url": "https://doi.org/10.5194/essd-9-927-2017",
+  "hyde-2023": {
+   "cite": "HYDE 3.3, Klein Goldewijk and others, Utrecht University 2023, the five-minute maps of cropland, grazing land and people, read from the copy at zenodo.org/records/23208896, CC BY 4.0",
+   "url": "https://doi.org/10.24416/UU01-94FNH0",
    "read": "part"
   },
   "copernicus-dem": {

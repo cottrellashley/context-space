@@ -1,5 +1,5 @@
 import { type Found, middle, type Spot, settingAt, type Tables } from './find.ts';
-import { along, FULL, GRAZED, HERD, LAND, MOST, WILD, yearly } from './share.ts';
+import { along, FULL, HERD, LAND, WILD, yearly } from './share.ts';
 import type { Holds, Kind, Living, Patch, Realm, Setting, Way, Zone } from './types.ts';
 
 /** How common each way of living was in each region, and where the regions are. See tools/nature/ways.ts. */
@@ -11,17 +11,27 @@ export interface Ways {
   readonly regions: readonly (Readonly<Record<Way, string>> & { readonly name: string })[];
   readonly rows: readonly (readonly number[])[];
 }
-/** What was known of whole parts of the world, shared out among the regions. See tools/nature/totals.ts. */
+/** How much of the land was worked, how many lived on it, and where. See tools/nature/hyde.py and totals.ts. */
 export interface Totals {
   readonly at: readonly number[];
   readonly regions: readonly {
     readonly name: string;
-    /** How much of the land that could be ploughed, and that could be grazed, was. */
-    readonly fields: readonly number[];
-    readonly grazing: readonly number[];
     /** How many people a square kilometre of field kept, and what share of all lived in towns. */
     readonly people: readonly number[];
     readonly town: readonly number[];
+  }[];
+  /** Which part each cell is in: 1 where most of a country's fields lay, 2 where there were fewer, 3 where there were hardly any. */
+  readonly cell: number;
+  readonly rows: readonly (readonly number[])[];
+  /** What share of each part of each kind of country in a region was field and pasture. */
+  readonly lands: readonly {
+    readonly region: number;
+    readonly zone: Zone;
+    readonly part: number;
+    readonly fields: readonly number[];
+    readonly grazing: readonly number[];
+    /** In a desert, the share of fields on the green strip along a river. */
+    readonly green?: readonly number[];
   }[];
 }
 export interface People {
@@ -42,23 +52,33 @@ const OUTSIDE = 0.15;
 const SMALLEST = 1e-6;
 /** No more of any country than this was ever built on. */
 const BUILT = 0.4;
-/**
- * In a region that is all desert, so many times as much of the wet land is under the plough, on top of what the whole region
- * has, up to so much of it. That comes to about two thirds for Egypt in the Middle Ages. Ours.
- */
-const [WATERED, FILLED] = [8, 0.85];
 /** Ground that a field can take, so that water, rock and ice stay as they are. */
 const WILD_TAKEN = new Set(['forest', 'grass', 'scrub', 'swamp', 'marsh']);
 
-/** The number of the region that a spot is in, or -1. */
-export function regionAt(w: Ways, lon: number, lat: number): number {
-  const row = w.rows[Math.min(w.rows.length - 1, Math.max(0, Math.floor((90 - lat) / w.cell)))]!;
-  let left = Math.floor(((((lon + 180) % 360) + 360) % 360) / w.cell);
+type Grid = { readonly cell: number; readonly rows: readonly (readonly number[])[] };
+function numberOn({ cell, rows }: Grid, lon: number, lat: number): number {
+  const row = rows[Math.min(rows.length - 1, Math.max(0, Math.floor((90 - lat) / cell)))]!;
+  let left = Math.floor(((((lon + 180) % 360) + 360) % 360) / cell);
   for (let i = 0; i < row.length; i += 2) {
     left -= row[i + 1]!;
-    if (left < 0) return row[i]! - 1;
+    if (left < 0) return row[i]!;
   }
-  return -1;
+  return 0;
+}
+/** The number of the region that a spot is in, or -1. */
+export const regionAt = (w: Ways, lon: number, lat: number): number => numberOn(w, lon, lat) - 1;
+/** How good for fields the land at a spot is, among all of its kind in its region: 1, 2 or 3, where 1 is the best. */
+export const partAt = (t: Totals, lon: number, lat: number): number => numberOn(t, lon, lat) || 1;
+
+type Land = Totals['lands'][number];
+const known = new WeakMap<Totals, Map<string, Land>>();
+function landOf(t: Totals, region: number, zone: Zone, part: number): Land | undefined {
+  let all = known.get(t);
+  if (!all) {
+    all = new Map(t.lands.map((l) => [`${l.region} ${l.zone} ${l.part}`, l]));
+    known.set(t, all);
+  }
+  return all.get(`${region} ${zone} ${part}`);
 }
 
 /** A kind that is there for two reasons, such as wild and as food for a herd, is one kind with as many as both. */
@@ -119,7 +139,11 @@ export function peopled(p: People, found: Found, s: Spot): Found {
   const region = p.ways.regions[regionAt(p.ways, s.lon, s.lat)];
   if (!region) return found;
   const span = era(p, region.name, setting, s.year);
-  return { ...found, setting: laid(p, setting, { zone, realm, region: region.name, span, year: s.year }) };
+  const own = laid(p, setting, {
+    ...{ zone, realm, region: region.name, part: partAt(p.totals, s.lon, s.lat) },
+    ...{ span, year: s.year },
+  });
+  return { ...found, setting: own };
 }
 
 /** A kind of country in one region, for a stretch of time. `year` is the one whose crops, houses and people it has. */
@@ -129,8 +153,10 @@ export interface Stretch {
   readonly region: string;
   readonly span: readonly [from: number, to: number];
   readonly year: number;
-  /** How much of the land in that region is desert, from 0 to 1. */
-  readonly dry?: number | undefined;
+  /** How good it is for fields, as `partAt` says. */
+  readonly part: number;
+  /** Whether it is the green strip along a river in a desert. */
+  readonly green?: boolean | undefined;
 }
 /** The same for a whole stretch of time at once. */
 export function laid(p: People, setting: Setting, on: Stretch): Setting {
@@ -142,7 +168,7 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
   const own: Patch[] = [];
   const adds: { to: ReadonlySet<string>; holds: readonly Holds[] }[] = [];
   const said: string[] = [];
-  const sources = new Set([...setting.sources, 'stephens-2019', 'hyde-2017']);
+  const sources = new Set([...setting.sources, 'stephens-2019', 'hyde-2023']);
   let worked = 0;
   const here = (h: Holds): boolean =>
     year >= (h.from ?? Number.NEGATIVE_INFINITY) &&
@@ -153,13 +179,11 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
   const total = p.totals.regions[nth]!;
   const now = (of: readonly number[]): number => along(p.totals.at, of, best);
   const digits = (way: Way, of: readonly number[]): number => yearly(p.ways.at, region[way], best, of);
-  const [fields, grazing, town] = [
-    // where most of the land is dry, whoever farms does so by the water
-    Math.min(FILLED, now(total.fields) * (zone === 'wet-grass' ? 1 + WATERED * (on.dry ?? 0) : 1)) *
-      MOST[zone],
-    now(total.grazing) * GRAZED[zone],
-    now(total.town),
-  ];
+  const land = landOf(p.totals, nth, on.green ? 'desert' : zone, on.part);
+  const none = [0];
+  const fields = now((on.green ? land?.green : land?.fields) ?? none);
+  const grazing = on.green ? 0 : now(land?.grazing ?? none);
+  const town = now(total.town);
   const settled = digits('farming', LAND.farming) || (digits('shifting', LAND.shifting) ? 0 : 1);
   const steady = settled / (settled + digits('shifting', LAND.shifting) / 3);
   const living = new Map(
@@ -184,7 +208,8 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
     foraging: living.has('foraging') ? each * WILD[zone] * digits('foraging', FULL) : 0,
     cities: 0,
   };
-  if (living.has('cities'))
+  // a town needs fields round it, and has none where all live from their herds
+  if (living.has('cities') && fields)
     for (const way of ['farming', 'shifting', 'herding'] as const) {
       folk.cities += folk[way] * town;
       folk[way] *= 1 - town;
@@ -197,7 +222,7 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
     const list = l.patches.map((q) => ({ ...q, holds: q.holds.filter(here) }));
     const of = (set: ReadonlySet<string>) => list.reduce((a, q) => a + (set.has(q.cover) ? q.share : 0), 0);
     const [ploughed, homes] = [of(PLOUGHED), of(HOME)];
-    const land =
+    const used =
       way === 'herding' ? grazing : way === 'farming' || way === 'shifting' ? fields * farmed[way] : 0;
     const base = way === 'herding' ? 1 - homes : ploughed;
     const roofs = list.reduce(
@@ -207,7 +232,7 @@ export function laid(p: People, setting: Setting, on: Stretch): Setting {
     const built = roofs ? Math.min(BUILT, folk[way] / HOUSEHOLD / roofs) : 0;
     const mine = list.map((q) => ({
       ...q,
-      share: HOME.has(q.cover) ? (q.share / homes) * built : base > 0 ? (q.share / base) * land : 0,
+      share: HOME.has(q.cover) ? (q.share / homes) * built : base > 0 ? (q.share / base) * used : 0,
     }));
     const more = (l.adds ?? []).map((a) => ({ to: new Set<string>(a.to), holds: a.holds.filter(here) }));
     const out =
@@ -332,7 +357,7 @@ const alike = (a: Setting, b: Setting): boolean => {
 export function laidThrough(
   p: People,
   setting: Setting,
-  on: Pick<Stretch, 'zone' | 'realm' | 'region' | 'dry'>,
+  on: Pick<Stretch, 'zone' | 'realm' | 'region' | 'part' | 'green'>,
 ): Setting[] {
   const out: Setting[] = [];
   STRETCHES.slice(1).forEach((end, i) => {

@@ -17,6 +17,8 @@ export interface Shingles {
   readonly loose?: number;
   /** Rings that show how it grew, or a ridge along its middle. */
   readonly mark?: 'rings' | 'ridge';
+  /** How high they lie, so that what comes next can lie under them. */
+  readonly high?: number;
 }
 const [ACROSS, RINGS, ROUND] = [26, 10, 30];
 
@@ -98,22 +100,28 @@ export const shingles =
     const [along, down] = how.step;
     const loose = how.loose ?? 0.1;
     const sets: Copy[][] = how.tints.map(() => []);
-    const top = 0.03 + (how.dome ?? 0.05);
-    const place = (i: number, j: number): Copy => {
+    const top = 0.03 + (how.dome ?? 0.05) - (how.high ?? 0);
+    // under them there is another sheet of the same, that is seen where two of them do not meet
+    const place = (i: number, j: number, low = 0): Copy => {
       const own = !i && !j;
       const w = (k: number): number => (own ? 0 : (roll(i, j, seed + k) - 0.5) * loose);
       // each row lies over the one below it on the page
       const x = how.tip * (1 + (own ? 0 : 0.5 * (roll(i, j, seed + 4) - 0.5)));
       const z = w(3) * 0.6;
       return {
-        at: [(i + (j % 2 ? 0.5 : 0) + w(1)) * along, (j + w(2)) * down, -top + (own ? 0 : w(5) * 0.05)],
-        size: 1 + w(6) * 0.5,
+        at: [
+          (i + (j % 2 ? 0.5 : 0) + w(1) + 0.55 * low) * along,
+          (j + w(2) + 0.6 * low) * down,
+          -top + (own ? 0 : w(5) * 0.05) - low * (0.07 + how.tip * 0.5),
+        ],
+        size: (1 + w(6) * 0.5) * (1 + 0.15 * low),
         spin: [Math.sin(x / 2) * Math.cos(z / 2), 0, Math.sin(z / 2), Math.cos(x / 2) * Math.cos(z / 2)],
       };
     };
     for (let i = -ACROSS; i <= ACROSS; i++)
       for (let j = -ACROSS; j <= ACROSS; j++)
-        if (i || j) sets[chosen(how.tints, roll(i, j, seed + 9))]!.push(place(i, j));
+        for (const low of [0, 1])
+          if (i || j || low) sets[chosen(how.tints, roll(i, j, seed + 9 + low))]!.push(place(i, j, low));
     const lots = sets.map((copies, n) => {
       copies.sort((a, b) => Math.hypot(...a.at) - Math.hypot(...b.at));
       return {

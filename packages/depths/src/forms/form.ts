@@ -1,5 +1,6 @@
 import type { Piece, Tint } from '@hkp/solid';
 import type { Seen } from '../level.ts';
+import { roll } from '../levels/chance.ts';
 
 /** What a form is told about the things that it draws. Sizes are in units of one of them. */
 export interface Its {
@@ -30,4 +31,11 @@ export const together =
     // shapes are kept by their name, so each form has names of its own
     const all = forms.map((f, k) => f({ ...its, id: `${its.id}/${k}` }));
     return (seen) => all.flatMap((f) => f(seen));
+  };
+/** The same form in one of several colours, which is one and the same all the way down through one living thing. */
+export const oneOf =
+  <T>(tints: readonly T[], form: (tint: T, n: number) => Form): Form =>
+  (its) => {
+    const n = Math.floor(roll(its.seed, 77, 5) * tints.length);
+    return form(tints[n]!, n)(its);
   };
