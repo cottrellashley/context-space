@@ -14,13 +14,20 @@ fn shown(c: vec3f) -> vec3f {
   return max(back * v, vec3f(0.0));
 }
 
+/// Light as the dark page shows it. A disc of dust is ten thousand times brighter near its star than at its edge, so light is
+/// drawn together first: a stop less for about every three.
+fn drawn_together(light: vec3f) -> vec3f {
+  return shown(light * pow(max(grey(light), 1e-12), -0.36) * room.exposure);
+}
+/// A pen shows more in the dark than the eye would see.
+fn lifted(t: f32) -> f32 { return pow(clamp(t, 0.0, 1.0), 0.70); }
+/// Whether a colour is warm, 0 to 1.
+fn warm_of(c: vec3f) -> f32 { return smoothstep(0.44, 0.66, c.r / max(c.r + c.b, 0.01)); }
+
 /// The colour of a line or a dot, and how hard the pen is pressed, 0 to 1, for a light.
 fn inked(light: vec3f) -> vec4f {
-  let c = shown(light * pow(max(grey(light), 1e-12), -0.36) * room.exposure);
-  let press = smoothstep(0.03, 0.85, pow(clamp(grey(c), 0.0, 1.0), 0.70));
-  let warm = smoothstep(0.44, 0.66, c.r / max(c.r + c.b, 0.01));
-  let hue = mix(vec3f(0.62, 0.86, 1.0), vec3f(1.0, 0.56, 0.22), warm);
+  let c = drawn_together(light);
+  let press = smoothstep(0.03, 0.85, lifted(grey(c)));
+  let hue = mix(vec3f(0.62, 0.86, 1.0), vec3f(1.0, 0.56, 0.22), warm_of(c));
   return vec4f(mix(hue, vec3f(1.0, 0.93, 0.78), 0.65 * pow(press, 4.0)) * (0.30 + 0.70 * press), press);
 }
-
-fn on_screen(p: vec3f) -> vec4f { return room.clip * vec4f(to_room(p), 1.0); }

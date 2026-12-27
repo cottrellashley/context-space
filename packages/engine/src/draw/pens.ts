@@ -9,7 +9,7 @@ import { type Over, overOf } from './words.ts';
 export const PAGE: GPUTextureFormat = 'rgb10a2unorm';
 
 export const penOnChip = async (
-  { tray: { device }, form, layout }: Making,
+  { tray: { device, room, thing, seen }, form, own }: Making,
   part: Over,
 ): Promise<PartOnChip> => {
   const kept = part.draw === 'strokes' && 'kept' in part.on ? part.on : undefined;
@@ -17,7 +17,7 @@ export const penOnChip = async (
   const dots = part.draw === 'sparks';
   const module = await compiled(device, overOf(form, part, pieces));
   const pipe = await device.createRenderPipelineAsync({
-    layout,
+    layout: device.createPipelineLayout({ bindGroupLayouts: [room, thing, own, seen] }),
     vertex: { module, entryPoint: 'vs' },
     fragment: {
       ...{ module, entryPoint: 'fs' },

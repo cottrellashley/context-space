@@ -86,6 +86,7 @@ const start = async () => {
   const measure = async (n: number, change?: (i: number) => void) => {
     const passes: { [name: string]: number[] } = {};
     const all: number[] = [];
+    const wholes: number[] = [];
     for (let i = 0; i < n; i++) {
       change?.(i);
       draw(0);
@@ -94,10 +95,17 @@ const start = async () => {
       const t = [...run.painter.timer.last];
       for (const [k, v] of t) passes[k] = [...(passes[k] ?? []), v];
       all.push(t.reduce((sum, [, v]) => sum + v, 0));
+      wholes.push(run.painter.timer.whole);
     }
     const say = (a: number[]) => [0.5, 0.95, 1].map((q) => +quantile(a, q).toFixed(2));
     return {
-      ...{ size: [canvas.width, canvas.height], all: say(all), megabytes: run.bytes() / 1e6, errors },
+      ...{
+        size: [canvas.width, canvas.height],
+        all: say(all),
+        whole: say(wholes),
+        megabytes: run.bytes() / 1e6,
+        errors,
+      },
       ...Object.fromEntries(Object.entries(passes).map(([k, v]) => [k, say(v)])),
     };
   };

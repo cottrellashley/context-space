@@ -1,7 +1,8 @@
 import type { Maps, Moment, Now, Vec3 } from '@hkp/contract';
+import { Gas, MOST } from '../gas/gas.ts';
 import { Atlas } from '../globe/atlas.ts';
 import { type Sight, sightOf } from '../globe/seen.ts';
-import { into, long, unit } from '../maths.ts';
+import { into, less, long, type Pose, unit } from '../maths.ts';
 import { DOTS, SPARE } from '../page/page.ts';
 import { type Keeps, type Left, NOTHING_LEFT, Plates, type Shown } from '../page/plates.ts';
 import { clipOf, type Room } from '../where/room.ts';
@@ -9,7 +10,7 @@ import type { Pace } from './budget.ts';
 import { chanceOnChip, paperAt } from './chance.ts';
 import type { Drawn, Still } from './drawn.ts';
 import { Glow } from './glow.ts';
-import { compiled, DEPTH, type For, type InView, LAYERS, SHADES, type Tray } from './part.ts';
+import { compiled, DEPTH, type For, type InView, LAYERS, type Ready, SHADES, type Tray } from './part.ts';
 import { PAGE } from './pens.ts';
 import { Row } from './row.ts';
 import { Timer } from './timer.ts';
@@ -25,6 +26,11 @@ export interface Daylight {
   readonly exposure: number;
   /** How dark the page is. */
   readonly night: number;
+  /**
+   * The lamp itself, where it stands so near that its light is not the same everywhere, as a star in its own disc of dust.
+   * All of it is told in the room, and `light` is what arrives at a distance of 1.
+   */
+  readonly lamp?: { readonly at: Vec3; readonly radius: number; readonly light: Vec3 } | undefined;
 }
 
 /** All that a picture follows from. */
@@ -64,6 +70,7 @@ export class Painter {
   /** The same, for a page that something is drawn over before it is shown. */
   readonly #under: GPURenderPipeline;
   readonly #glow: Glow;
+  readonly #gas: Gas;
   readonly #layout: GPUBindGroupLayout;
   readonly #structs = structsOf();
   /** The rooms that something is drawn in for a picture: that of the view, and one for each plate that is made. */
@@ -77,13 +84,14 @@ export class Painter {
   #depth?: GPUTexture;
   #laid?: GPUBindGroup;
   readonly #compare: GPUSampler;
-  /** How many bytes the pictures take that are as large as the screen. */
-  bytes = 0;
+  /** How many bytes the layers take. */
+  #bytes = 0;
 
   private constructor(
     tray: Tray,
     [ink, under]: readonly GPURenderPipeline[],
     glow: Glow,
+    gas: Gas,
     layout: GPUBindGroupLayout,
   ) {
     const { device } = tray;
@@ -92,6 +100,7 @@ export class Painter {
     this.#ink = ink!;
     this.#under = under!;
     this.#glow = glow;
+    this.#gas = gas;
     this.#layout = layout;
     this.timer = new Timer(device);
     const smooth = { magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear' } as const;
@@ -121,20 +130,26 @@ export class Painter {
     format: GPUTextureFormat,
     { finest = 0, maps = NO_MAPS }: { readonly finest?: number; readonly maps?: Maps } = {},
   ): Promise<Painter> {
-    const { VERTEX, FRAGMENT } = GPUShaderStage;
+    const { VERTEX, FRAGMENT, COMPUTE } = GPUShaderStage;
+    const all = VERTEX | FRAGMENT | COMPUTE;
     const room = device.createBindGroupLayout({
       entries: [
-        { binding: 0, visibility: VERTEX | FRAGMENT, buffer: { type: 'uniform', hasDynamicOffset: true } },
-        { binding: 1, visibility: VERTEX | FRAGMENT, sampler: { type: 'filtering' } },
-        { binding: 2, visibility: VERTEX | FRAGMENT, sampler: { type: 'filtering' } },
-        { binding: 3, visibility: VERTEX | FRAGMENT, texture: { sampleType: 'float' } },
+        { binding: 0, visibility: all, buffer: { type: 'uniform', hasDynamicOffset: true } },
+        { binding: 1, visibility: all, sampler: { type: 'filtering' } },
+        { binding: 2, visibility: all, sampler: { type: 'filtering' } },
+        { binding: 3, visibility: all, texture: { sampleType: 'float' } },
       ],
     });
     const thing = device.createBindGroupLayout({
-      entries: [
-        { binding: 0, visibility: VERTEX | FRAGMENT, buffer: { type: 'uniform', hasDynamicOffset: true } },
-      ],
+      entries: [{ binding: 0, visibility: all, buffer: { type: 'uniform', hasDynamicOffset: true } }],
     });
+    const seen = device.createBindGroupLayout({
+      entries: [0, 1].map((binding) => ({ binding, visibility: VERTEX | FRAGMENT, texture: {} })),
+    });
+    const solids = device.createBindGroupLayout({
+      entries: [{ binding: 0, visibility: FRAGMENT, texture: { sampleType: 'depth' } }],
+    });
+    const tray: Tray = { device, finest, room, thing, atlas: new Atlas(device, maps), seen, solids };
     const layout = device.createBindGroupLayout({
       entries: [
         { binding: 0, visibility: FRAGMENT, texture: { sampleType: 'float' } },
@@ -160,9 +175,12 @@ export class Painter {
         },
       }),
     );
-    const [ink, glow] = await Promise.all([Promise.all(inks), Glow.make(device, room, format)]);
-    const atlas = new Atlas(device, maps);
-    return new Painter({ device, finest, room, thing, atlas }, ink, glow, layout);
+    const [ink, glow, gas] = await Promise.all([
+      Promise.all(inks),
+      Glow.make(device, room, format),
+      Gas.make(tray),
+    ]);
+    return new Painter(tray, ink, glow, gas, layout);
   }
 
   #resize(width: number, height: number): void {
@@ -175,7 +193,7 @@ export class Painter {
       this.#device.createTexture({ size: [width, height], format, usage });
     this.#layers = LAYERS.map(make);
     this.#depth = make(DEPTH);
-    this.bytes = width * height * 4 * (LAYERS.length + 1);
+    this.#bytes = width * height * 4 * (LAYERS.length + 1);
     this.#laid = this.#device.createBindGroup({
       layout: this.#layout,
       entries: [
@@ -186,9 +204,19 @@ export class Painter {
     });
   }
 
+  /** How many bytes the pictures take that grow with the screen. */
+  get bytes(): number {
+    return this.#bytes + this.#glow.bytes + this.#gas.bytes;
+  }
+
   /** What the last picture was laid down in: the layers, and how far away everything is. */
   get laid(): readonly GPUTexture[] {
     return this.#depth ? [...this.#layers, this.#depth] : [];
+  }
+
+  /** What the last gas was seen on. */
+  get gas(): Gas {
+    return this.#gas;
   }
 
   /** From now on it keeps the page near the ground in plates, or no longer if nothing is given. */
@@ -266,6 +294,14 @@ export class Painter {
         thing.brush.draw(pass, to, seen[to]);
       }
     };
+    const ready = (t: Drawn, offset: number): Ready => ({
+      ...{ encoder, now: picture.now, state: t.state, timer: this.timer },
+      bind: (pass) => {
+        pass.setBindGroup(0, rooms, [view]);
+        pass.setBindGroup(1, all, [offset]);
+      },
+    });
+    for (const { thing: t, at } of lively) t.brush.work?.(ready(t, at));
     for (const [date, there] of (shown?.next ? [standing, coming] : [standing]).entries())
       for (const [i, to] of SUNS.entries()) {
         if (!suns[to]) continue;
@@ -308,8 +344,15 @@ export class Painter {
     laying.end();
     // what shines on a dark page throws light on it, and a pen draws over the page before it is shown
     const over = lively.filter(({ thing }) => thing.brush.over);
+    // of more clouds than can be joined, the ones that fill the most of the picture are seen
+    const gas = lively
+      .filter(({ thing }) => thing.brush.gas)
+      .map((w) => [w, w.thing.pose(room)] as const)
+      .toSorted(([, a], [, b]) => b.by / farOf(room, b.at) - a.by / farOf(room, a.at))
+      .slice(0, MOST)
+      .map(([w]) => w);
     const glows = light.night > 0 && [...lively, ...standing].some(({ thing }) => thing.brush.glows);
-    const page = over.length || glows ? this.#glow.page(width, height) : undefined;
+    const page = over.length || gas.length || glows ? this.#glow.page(width, height) : undefined;
     const last = encoder.beginRenderPass({
       ...this.timer.pass('light and ink'),
       colorAttachments: [{ view: page ?? target, loadOp: 'clear', storeOp: 'store' }],
@@ -319,14 +362,28 @@ export class Painter {
     last.setBindGroup(1, this.#laid!);
     last.draw(3);
     last.end();
-    if (page && over.length) {
-      const pass = encoder.beginRenderPass({
-        ...this.timer.pass('strokes'),
-        colorAttachments: [{ view: page, loadOp: 'load', storeOp: 'store' }],
-        depthStencilAttachment: { view: this.#depth!.createView(), depthReadOnly: true },
+    if (page && (over.length || gas.length)) {
+      const own = {
+        ...{ encoder, timer: this.timer },
+        room: (pass: GPURenderPassEncoder) => pass.setBindGroup(0, rooms, [view]),
+      };
+      const looks = gas.map(({ thing: t, at }) => (pass: GPURenderPassEncoder) => {
+        pass.setBindGroup(1, all, [at]);
+        t.brush.draw(pass, 'gas');
       });
-      lay(pass, view, over, 'over');
-      pass.end();
+      const seen = this.#gas.see(own, size, this.#depth!, looks);
+      if (gas.length) this.#gas.wash(own, page, seen);
+      for (const { thing: t, at } of over) t.brush.ready?.({ ...ready(t, at), seen });
+      if (over.length) {
+        const pass = encoder.beginRenderPass({
+          ...this.timer.pass('strokes'),
+          colorAttachments: [{ view: page, loadOp: 'load', storeOp: 'store' }],
+          depthStencilAttachment: { view: this.#depth!.createView(), depthReadOnly: true },
+        });
+        pass.setBindGroup(3, seen.set);
+        lay(pass, view, over, 'over');
+        pass.end();
+      }
     }
     if (page) this.#glow.show(encoder, target, (p) => p.setBindGroup(0, rooms, [view]), this.timer);
     const timed = this.timer.end(encoder);
@@ -399,7 +456,7 @@ export class Painter {
           ...{ pixel: pixelOf(room, height) * (room.near > 0 ? room.near : 1 / pose.by) },
           ...{ toward: behind, unit: metres, up: back(room.up), parallel: room.near > 0 ? 0 : 1 },
         },
-        lamp: { toward: sun, light: light.sunlight, at: sun.map((v) => v * 1e6), wide: 0.004_65 },
+        lamp: lampIn(pose, light, sun),
       },
       state,
     });
@@ -427,6 +484,26 @@ interface Written {
   readonly at: number;
   readonly seen: Readonly<Partial<Record<For, readonly (InView | undefined)[]>>>;
 }
+
+/** How far a place in the room is from the eye. Where lines of sight run side by side, everything is equally far. */
+const farOf = (room: Room, at: Vec3): number =>
+  room.near > 0
+    ? Math.max(long(less(at, room.toward.map((v) => -v / room.near) as unknown as Vec3)), 1e-9)
+    : 1;
+
+/** The lamp, as a thing in the room has it. */
+const lampIn = ({ at, axes, by }: Pose, { lamp, sunlight }: Daylight, sun: Vec3) => {
+  if (!lamp) return { toward: sun, light: sunlight, at: sun.map((v) => v * 1e6), wide: 0.004_65 };
+  const its = into(axes, less(lamp.at, at)).map((v) => v / by) as unknown as Vec3;
+  const far = Math.max(long(its), 1);
+  return {
+    ...{ at: its, radius: lamp.radius / by, toward: unit(its) },
+    // what arrives in the middle of it, or at a distance of 1 where the lamp stands inside it
+    light: lamp.light.map((v) => v / (far * by) ** 2),
+    wide: lamp.radius / by / far,
+  };
+};
+
 /** What stands on the ground has numbers of its own, so that it keeps them whatever else is there. */
 const FIRST = 1024;
 

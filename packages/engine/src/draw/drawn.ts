@@ -5,7 +5,7 @@ import type { Brush } from './brush.ts';
 
 /** What lays a thing down. */
 export type Lays = Pick<Brush, 'draw' | 'size' | 'structs'> &
-  Partial<Pick<Brush, 'over' | 'glows' | 'begin' | 'see' | 'send'>>;
+  Partial<Pick<Brush, 'over' | 'glows' | 'gas' | 'work' | 'ready' | 'begin' | 'see' | 'send'>>;
 
 /** The globe that something is the ground of. */
 export interface Globe {

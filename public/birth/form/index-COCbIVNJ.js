@@ -1,0 +1,2820 @@
+(function(){let e=document.createElement(`link`).relList;if(e&&e.supports&&e.supports(`modulepreload`))return;for(let e of document.querySelectorAll(`link[rel="modulepreload"]`))t(e);new MutationObserver(e=>{for(let n of e)if(n.type===`childList`)for(let e of n.addedNodes)e.tagName===`LINK`&&e.rel===`modulepreload`&&t(e)}).observe(document,{childList:!0,subtree:!0});function t(e){var t;if(e.ep)return;e.ep=!0;let n=(t={},e.integrity&&(t.integrity=e.integrity),e.referrerPolicy&&(t.referrerPolicy=e.referrerPolicy),t.credentials=e.crossOrigin===`use-credentials`?`include`:e.crossOrigin===`anonymous`?`omit`:`same-origin`,t);fetch(e.href,n).catch(()=>{})}})();var O={id:`assets/solar-birth-disc`,kind:`protoplanetary-disc`,name:`The disc the planets formed in`,regions:[{role:`at`,region:{in:`solar-system`,place:{at:[0,0,0],radius:`110 au`},scale:[`0.05 au`,`1000 au`],time:[`4568.1 Ma`,`4563.4 Ma`]}}],about:`A disc of gas and dust went round the young Sun for a few million years. Jupiter cleared a lane in it, dust piled up at the edges of the lane, and then the gas went.`,sure:`disputed`,sources:[{source:`desch-2023`,where:`the age of the first solids`},{source:`connelly-2012`,where:`the younger age of the first solids`},{source:`kruijer-2017`,where:`when Jupiter's core formed, and how long it stayed below 50 Earths`},{source:`srivastava-izidoro-2025`,where:`the set-up of the disc, Jupiter's lane, and the rings of dust`},{source:`weiss-2021`,where:`when the gas had gone, near the Sun and further out`}],numbers:{fine:{keys:[[`4568.12 Ma`,5.5],[`4566.92 Ma`,2.6],[`4565.92 Ma`,1.7],[`4565.02 Ma`,.7],[`4564.22 Ma`,.1],[`4563.42 Ma`,.02]]},pebbles:{keys:[[`4568.12 Ma`,.6],[`4566.42 Ma`,2.2],[`4565.02 Ma`,1.8],[`4563.42 Ma`,.7]]},inner:{keys:[[`4568.12 Ma`,.09],[`4566.02 Ma`,.12],[`4565.42 Ma`,.6],[`4564.82 Ma`,2.6],[`4564.22 Ma`,4.6],[`4563.42 Ma`,7]]},soft:{keys:[[`4568.12 Ma`,.2],[`4565.42 Ma`,.35],[`4563.42 Ma`,.5]]},outer:{keys:[[`4568.12 Ma`,48],[`4566.42 Ma`,42],[`4564.42 Ma`,34],[`4563.42 Ma`,28]]},snow:{keys:[[`4568.12 Ma`,4.2],[`4566.42 Ma`,2.4],[`4563.42 Ma`,1.7]]},thick:.03,flare:.25,neighbour:12e-5,first_at:5.4,first_round:.1114,first_mark:{keys:[[`4568.02 Ma`,0],[`4567.42 Ma`,1],[`4566.92 Ma`,1.05],[`4566.62 Ma`,2],[`4566.22 Ma`,3]]},first_glow:{keys:[[`4566.92 Ma`,0],[`4566.42 Ma`,4e-4],[`4563.42 Ma`,1e-4]]},second_at:9.6,second_round:.6207,second_mark:{keys:[[`4567.62 Ma`,0],[`4566.62 Ma`,1],[`4566.02 Ma`,1.1],[`4565.42 Ma`,2]]},second_glow:{keys:[[`4566.12 Ma`,0],[`4565.52 Ma`,16e-5],[`4563.42 Ma`,4e-5]]},third_at:15.2,third_round:.8913,third_mark:{keys:[[`4567.42 Ma`,0],[`4565.42 Ma`,.8]]},fourth_at:23,fourth_round:.3183,fourth_mark:{keys:[[`4567.42 Ma`,0],[`4565.02 Ma`,.9]]}},files:{wakes:`wakes.bin`,means:`means.bin`},body:{disputes:[{about:`How long ago the first solids formed`,shown:{says:`4,568.42 million years ago, give or take 0.24`,source:`desch-2023`},others:[{says:`4,567.30 million years ago, give or take 0.16`,source:`connelly-2012`}]},{about:`When Jupiter grew large enough to clear its lane`,shown:{says:`about 2 million years after the first solids, early enough for chondrites to form in its rings at 2 to 3 million years`,source:`srivastava-izidoro-2025`},others:[{says:`not before 3 to 4 million years, when it passed 50 Earths`,source:`kruijer-2017`}]}],computed:[`The gas, the wakes, the lane and the pebbles: a two-dimensional flow round the Sun with a core of 20 Earths, a planet of 100 and one of 330 (bake/disc.cpp).`,`How the light of the Sun falls through the dust, for each picture.`],chosen:[`The eddies are drawn, not computed. They are carried round and pulled out as the gas would do it.`,`How dusty the disc is, its colours, and the cloud behind it. A hot star near by is possible but not known.`,`Where Saturn, Uranus and Neptune formed, and when. They are set near where they are now.`,`At rest years go by slowly enough to see the disc turn. Turns too quick to follow are slowed.`]}},k=86400,I=365.2425,L=I*k,i=(e,t=0)=>{if(!Number.isFinite(e))return{day:e,second:0};let n=Math.floor(e),r=t+(e-n)*k,i=Math.floor(r/k),a=r-i*k;return a>=86400?{day:n+i+1,second:0}:{day:n+i+0,second:a+0}},a=e=>e%4==0&&e%100!=0||e%400==0,o=[0,31,59,90,120,151,181,212,243,273,304,334],s=(e,t,n)=>o[t-1]+(a(e)&&t>2?1:0)+n-1,c=(e,t)=>t===12?31:s(e,t+1,1)-s(e,t,1),l=e=>{let t=e-1;return 365*t+Math.floor(t/4)-Math.floor(t/100)+Math.floor(t/400)-730119},u=(e,t=1,n=1,r=0)=>i(l(e)+s(e,t,n),r*3600),d=(e,t,n)=>{let r=+(t<3),[i,a]=[e+4800-r,t+12*r-3];return n+Math.floor((153*a+2)/5)+365*i+Math.floor(i/4)-32083-2451545},f=e=>{if(!Number.isFinite(e))return{day:e,second:0};let t=Math.floor(e);return i(l(t),Math.round((e-t)*(e=>a(e)?366:365)(t)*k*1e3)/1e3)},p=u(-13786998e3),m=(e,t)=>e.day===t.day?e.second-t.second:e.day<t.day?-1:1,h=(e,t)=>(e.day===t.day?t.second-e.second:(t.day-e.day)*k+(t.second-e.second))/L,g=(e,t)=>{let n=t*I,r=Math.trunc(n);return i(e.day+r,e.second+(n-r)*k)},_={ka:1e3,kyr:1e3,ma:1e6,myr:1e6,ga:1e9,gyr:1e9},v={s:1/L,second:1/L,seconds:1/L,min:60/L,minutes:60/L,h:3600/L,hours:3600/L,d:1/I,day:1/I,days:1/I,yr:1,year:1,years:1,..._},y=e=>{throw Error(`"${e}" is not a moment. Write a year (1754), a date (1754-07-10), "44 BC", "4568 Ma", "12 ka", "Bang + 380 kyr" or "4519 Ma + 16 hours".`)},b=e=>{if(typeof e==`number`)return e;let t=/^\s*([\d.,]+(?:e[+-]?\d+)?)\s*([a-z]+)\s*$/i.exec(e),n=t&&v[t[2].toLowerCase()];if(!t||!n)throw Error(`"${e}" is not a stretch of time. Write "12 days", "300 years" or "20 Myr".`);return Number(t[1].replaceAll(`,`,``))*n},x=e=>Number(e.replaceAll(`,`,``)),S=e=>[e,e],C=e=>[u(e),u(e+1)],w=/^(-?\d{1,6})-(\d{2})(?:-(\d{2})(?:[T ](\d{2}):(\d{2})(?::(\d{2}(?:\.\d+)?))?)?)?(\s*\(?julian\)?)?$/i,T=e=>{if(typeof e==`number`)return Number.isInteger(e)?C(e):S(f(e));if(typeof e!=`string`)return S(`bang`in e?g(p,e.bang):e);let t=e.trim();if(/^the bang$|^bang$/i.test(t))return S(p);let n=/^bang\s*\+\s*(.+)$/i.exec(t);if(n)return S(g(p,b(n[1])));if(n=/^(.+?)\s+([+-])\s+([\d.,]+(?:e[+-]?\d+)?\s*[a-z]+)$/i.exec(t))return S(g(E(n[1]),b(n[3])*(n[2]===`-`?-1:1)));if(n=/^([\d.,]+(?:e[+-]?\d+)?)\s*(ka|ma|ga)$/i.exec(t))return S(u(Math.round(2e3-x(n[1])*_[n[2].toLowerCase()])));if(n=/^([\d,]+)\s*(?:bc|bce)$/i.exec(t))return C(1-x(n[1]));if(n=/^(?:ad\s*)?(-?\d{1,6})(?:\s*(?:ad|ce))?$/i.exec(t))return C(Number(n[1]));if(!(n=w.exec(t)))return y(e);let[r,a,o]=[Number(n[1]),Number(n[2]),n[3]?Number(n[3]):0];if(a<1||a>12)return y(e);if(n[7]){let t=a===2?r%4==0?29:28:c(r,a);if(!o||o>t)return y(e)}else if(o>c(r,a))return y(e);if(!o)return[u(r,a),a===12?u(r+1):u(r,a+1)];let s=n[7]?i(d(r,a,o)):u(r,a,o);return n[4]?S(i(s.day,Number(n[4])*3600+Number(n[5])*60+Number(n[6]??0))):[s,i(s.day+1)]},E=e=>T(e)[0],D=(e,t)=>{let n=e%t;return n>=0?n+0:n+t<t?n+t:0},e=0x219c7bf72246c0,t=0x6da012f95c9e88,ee={m:1,km:1e3,cm:.01,mm:.001,um:1e-6,µm:1e-6,μm:1e-6,nm:1e-9,pm:1e-12,fm:1e-15,planck:1616255e-41,au:0x22d4ba5a6c,ly:e,kly:e*1e3,mly:e*1e6,gly:e*1e9,pc:t,kpc:t*1e3,mpc:t*1e6,gpc:t*1e9},A=e=>{if(typeof e==`number`)return e;let t=/^\s*(-?[\d.,]+(?:e[+-]?\d+)?)\s*([a-zµμ]+)\s*$/i.exec(e),n=t&&(ee[t[2]]??ee[t[2].toLowerCase()]);if(!t||!n)throw Error(`"${e}" is not a length. Write metres, or "30 km", "1.5 au", "0.1 nm".`);return Number(t[1].replaceAll(`,`,``))*n},te={f32x3:[Float32Array,3],s8x4:[Int8Array,4],f32x2:[Float32Array,2],u8x4:[Uint8Array,4],u16:[Uint16Array,3],u32:[Uint32Array,3]},j=`mesh`,M=8,N=e=>{let t=(t,n)=>new TextDecoder().decode(new Uint8Array(e).subarray(t,n));if(t(0,4)!==j)throw Error(`This is not a .mesh file.`);let n=`This .mesh file is cut short.`;if(e.byteLength<M)throw Error(n);let r=M+new DataView(e).getUint32(4,!0),i=(e=>Math.ceil(e/4)*4)(r);if(i>e.byteLength)throw Error(n);let{middle:a,radius:o,grades:s}=JSON.parse(t(M,r));return{middle:a,radius:o,grades:s.map(({error:t,corners:r,faces:a,arrays:o})=>{let s=(t,r)=>{let[a,s]=o[t],[c,l]=te[s];if(i+a+r*l*c.BYTES_PER_ELEMENT>e.byteLength)throw Error(n);return new c(e,i+a,r*l)};return{error:t,corners:r,faces:a,at:s(`at`,r),normal:s(`normal`,r),...o.uv&&{uv:s(`uv`,r)},...o.colour&&{colour:s(`colour`,r)},index:s(`index`,a)}}),rows:new Uint8Array(e,i)}},P=[1/6.4,1/64],ne=Math.PI/180,F=Math.PI/180,re=(e,t,n=0)=>{let r=t[0]*t[0],i=t[1]*t[1],a=1/Math.sqrt(r*(e[0]*e[0]+e[1]*e[1])+i*e[2]*e[2]);return[e[0]*(r*a+n),e[1]*(r*a+n),e[2]*(i*a+n)]},ie=(e,t)=>{let[n,r,i,a]=[Math.sin(e*F),Math.cos(e*F),Math.sin(t*F),Math.cos(t*F)];return[[-n,r,0],[-i*r,-i*n,a],[a*r,a*n,i]]},ae=(e,t,n=0)=>{let r=Math.abs(t);return{round:D(D(D(e.when.day,r)+e.when.second/k-.5,r)/t+n,1),arc:e.shutter*I/r}},oe=e=>Math.log10(Math.max(1e-60,h(p,e))),se=e=>{if(typeof e==`number`)return()=>e;let t=e.between??`smooth`,n=e.keys.map(([e])=>E(e)),r=e.keys.map(([,e])=>t===`ratio`?Math.log(e):e),i=n.length;if(!i)throw Error(`A track needs at least one key.`);let a=e.powers?(e,t)=>oe(t)-oe(e):(e,t)=>h(e,t),o=Array.from({length:i-1},(e,t)=>a(n[t],n[t+1])),s=o.findIndex(e=>!(e>0));if(s>=0)throw Error(`The keys of a track have to be in order of time: key ${s+2}.`);let c=t===`smooth`?ce(o,r):[],l=t===`ratio`?Math.exp:e=>e;return e=>{if(m(e,n[0])<=0)return l(r[0]);if(m(e,n[i-1])>=0)return l(r[i-1]);let s=0,u=i-1;for(;u-s>1;){let t=s+u>>1;m(n[t],e)<=0?s=t:u=t}let[d,f]=[r[s],r[u]];if(t===`step`)return d;let p=o[s],h=a(n[s],e)/p;if(t!==`smooth`)return l(d+(f-d)*h);let[g,_]=[1-h,h*h];return(1+2*h)*g*g*d+h*g*g*p*c[s]+_*(3-2*h)*f-_*g*p*c[u]}},ce=(e,t)=>{let n=e.map((e,n)=>(t[n+1]-t[n])/e);return t.map((r,i)=>{if(i===0||i===t.length-1)return 0;let[a,o]=[n[i-1],n[i]];if(a*o<=0)return 0;let[s,c]=[e[i-1],e[i]],[l,u]=[2*c+s,c+2*s];return(l+u)/(l/a+u/o)})},n=`// What every part of the disc shares. Lengths in here are in au, the distance from the Earth to the Sun. An angle is a
+// round, from 0 to 1. \`u\` is how far out something is, from 0 at 0.07 au to 1 at 110 au, in even steps of the logarithm.
+
+const TAU: f32 = 6.283185307;
+const NEAREST: f32 = -2.6592600;
+const FARTHEST: f32 = 4.7004804;
+const REACH: f32 = FARTHEST - NEAREST;
+
+/// How opaque a column of dust of 1 is, looked at from above.
+const HIDES: f32 = 3.0;
+/// How far up the light is worked out, as a share of the distance from the star.
+const HIGHEST: f32 = 0.34;
+/// How much thin gas and dust rises off the face, against the bell.
+const THIN: f32 = 0.0015;
+/// Blue is taken away more than red.
+const TAKES: vec3f = vec3f(0.66, 1.0, 1.67);
+
+fn out_at(r: f32) -> f32 { return (log(max(r, 1e-6)) - NEAREST) / REACH; }
+fn far_at(u: f32) -> f32 { return exp(NEAREST + REACH * u); }
+
+/// Pictures round the disc repeat with the angle, and must not repeat with the distance.
+fn inside(u: f32, cells: f32) -> f32 { return clamp(u, 0.5 / cells, 1.0 - 0.5 / cells); }
+
+/// How thick the disc is where nothing stirs it, as a share of the distance.
+fn thick_at(r: f32) -> f32 { return state.dust.z * pow(r, state.dust.w); }
+
+/// The height at which a share of a bell lies above. For shares up to a half (Abramowitz and Stegun, 26.2.22).
+fn height_of(share: f32) -> f32 {
+  let t = sqrt(-2.0 * log(clamp(share, 1e-9, 0.5)));
+  return t - (2.30753 + 0.27061 * t) / (1.0 + (0.99229 + 0.04481 * t) * t);
+}
+
+/// How much of a bell lies above a height, counted in its own width. Exact to seven places.
+fn above(x: f32) -> f32 {
+  let a = abs(x);
+  let t = 1.0 / (1.0 + 0.2316419 * a);
+  let tail = 0.39894228 * exp(-0.5 * a * a) * t
+    * (0.31938153 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429))));
+  return select(tail, 1.0 - tail, x < 0.0);
+}
+
+/// How dense a bell is on average between two heights. The whole bell holds 1. A bell that is thinner than the stretch
+/// counts in full, so nothing is stepped over.
+fn bell(z: f32, half: f32, wide: f32) -> f32 {
+  let x = abs(z) / wide;
+  let h = half / wide;
+  if (h < 0.15) { return 0.39894228 / wide * exp(-0.5 * x * x) * (1.0 + h * h * (x * x - 1.0) / 6.0); }
+  return (above(x - h) - above(x + h)) / (2.0 * half);
+}
+`,le=A(`1 au`),ue=86400,de=[`first`,`second`,`third`,`fourth`],r=(e,t)=>({[`${e}_at`]:{about:`How far out the ${t} planet goes round`,unit:`au`,usual:5,least:.1},[`${e}_round`]:{about:`How far round the ${t} planet was at noon on 1 January 2000`,usual:0},[`${e}_mark`]:{about:`Which mark the ${t} planet leaves on the gas: a picture of \`wakes\`, counted from 1, or between two`,usual:0,least:0,most:3},[`${e}_glow`]:{about:`The light that the ${t} planet gives off, against the Sun of today`,usual:0,least:0}}),et=(e,{numbers:t},n)=>{let r=t[`${n}_at`],{round:i,arc:a}=ae(e,r**1.5*L/ue,t[`${n}_round`]);return[r,i,a,t[`${n}_mark`]]},tt={id:`dust-disc`,about:`A disc of gas and dust round a young star, and the lanes that planets clear in it.`,draws:[`protoplanetary-disc`],asks:{fine:{about:`How much fine dust there is. It hides the disc, and shines in the light of the star`,least:0},pebbles:{about:`How many pebbles there are, in the same measure. They lie in a thin sheet`,least:0},inner:{about:`Where the disc begins`,unit:`au`,least:.01},soft:{about:`How soft that edge is, as a share of its distance`,usual:.2,least:.01,most:1},outer:{about:`Where the disc thins out`,unit:`au`},snow:{about:`Outside this the dust has ice on it`,unit:`au`,usual:2},thick:{about:`How thick the disc is at 1 au, as a share of the distance`,usual:.03},flare:{about:`How much thicker it is farther out, as a power of the distance`,usual:.25},neighbour:{about:`Light of a hot star near by, against sunlight at the Earth`,usual:0,least:0},...r(`first`,`first`),...r(`second`,`second`),...r(`third`,`third`),...r(`fourth`,`fourth`)},gives:{au:`f32`,dust:`vec4f`,edge:`vec4f`,neighbour:`f32`,glows:`vec4f`,first:`vec4f`,second:`vec4f`,third:`vec4f`,fourth:`vec4f`},state:(e,t)=>{let n=t.numbers,[r,i,a,o]=de.map(n=>et(e,t,n));return{au:t.radius/le,dust:[n.fine,n.pebbles,n.thick,n.flare],edge:[n.inner,n.outer,n.soft,n.snow],neighbour:n.neighbour,glows:de.map(e=>n[`${e}_glow`]),first:r,second:i,third:a,fourth:o}},tempo:`0.125 years`,pictures:{wakes:{from:`wakes`,format:`rg16float`,shape:`stack`,size:[1024,456,3],edge:`repeat`},column:{step:!0,format:`rgba16float`,size:[768,384],edge:`repeat`},face:{step:!0,format:`rgba16float`,size:[256,192],edge:`repeat`},shade:{step:!0,format:`rgba16float`,shape:`solid`,size:[256,24,128],edge:`repeat`}},lists:{means:{from:`means`,of:`vec2f`,count:1368}},steps:[{fills:`column`,when:`state`,shader:n+`
+// The disc from above: how much fine dust and how many pebbles stand over each spot, how thick the disc is there, and
+// how much gas there is against a disc without planets, as a power of ten.
+
+const ACROSS: vec2f = vec2f(768.0, 384.0);
+/// The pictures of the marks go from 0.28 to 4.6 times the distance of the planet.
+const MARK_FROM: f32 = -1.2729657;
+const MARK_LONG: f32 = 2.7990218;
+
+/// The mark of one planet, for its gas and for its pebbles, as powers of ten.
+fn mark(planet: vec4f, r: f32, round_: f32) -> vec2f {
+  let x = (log(r / planet.x) - MARK_FROM) / MARK_LONG;
+  if (x <= 0.0 || x >= 1.0 || planet.w <= 0.0) { return vec2f(0.0); }
+  let stage = clamp(planet.w, 0.0, 3.0);
+  let low = min(u32(stage), 2u);
+  let share = stage - f32(low);
+  // while the planet goes a good part of the way round in one picture, its mark is spread along the way it goes
+  let all = smoothstep(0.15, 0.5, planet.z);
+  let looks = select(select(1.0, 8.0, planet.z > 0.003), 0.0, all >= 1.0);
+  var a = vec2f(0.0);
+  var b = vec2f(0.0);
+  for (var i = 0.0; i < looks; i += 1.0) {
+    let at = vec2f(round_ - planet.y - ((i + 0.5) / looks - 0.5) * planet.z, inside(x, 456.0));
+    if (low > 0u) { a += wakes(at, low - 1u).xy; }
+    b += wakes(at, low).xy;
+  }
+  a /= max(looks, 1.0);
+  b /= max(looks, 1.0);
+  if (all > 0.0) {
+    let g = clamp(x * 456.0 - 0.5, 0.0, 454.999);
+    let j = u32(g);
+    if (low > 0u) {
+      let o = (low - 1u) * 456u + j;
+      a = mix(a, mix(means(o), means(o + 1u), g - f32(j)), all);
+    }
+    let o = low * 456u + j;
+    b = mix(b, mix(means(o), means(o + 1u), g - f32(j)), all);
+  }
+  return mix(a, b, share) * smoothstep(0.0, 0.12, x) * smoothstep(1.0, 0.85, x);
+}
+
+/// Eddies: nobody knows where one was, so they go by the beat. The gas carries them round and pulls them out, faster near
+/// the star. Each lasts about half a round and gives way to another, before it is wound up. Where a round is over in less than eight beats, they
+/// are slowed until they can be followed. The small ones are left to the strokes.
+fn eddies(r: f32, round_: f32) -> vec2f {
+  let period = pow(r, 1.5) * YEAR / now.stands;
+  let zone = log2(period);
+  let near = floor(zone);
+  let next = smoothstep(0.25, 0.75, zone - near);
+  var sum = vec2f(0.0);
+  var strength = 0.0;
+  for (var j = 0.0; j < 2.0; j += 1.0) {
+    let part = mix(1.0 - next, next, j);
+    if (part <= 0.0) { continue; }
+    let lasts = 0.5 * exp2(near + j);
+    let every = clamp(lasts, 8.0, 4096.0);
+    let turn = min(lasts, every) / (period * every);
+    let f = flowing(every);
+    for (var k = 0; k < 2; k++) {
+      let much = part * select(1.0 - f.mix, f.mix, k == 1);
+      if (much <= 0.0) { continue; }
+      let beats = select(f.first, f.second, k == 1) + 0.85 * every;
+      let seed = select(f.first_seed, f.second_seed, k == 1) + 13.7 * (near + j);
+      let at = vec3f(log(r) * 5.0 + seed, (round_ - turn * beats) * 4.0, seed * 0.37);
+      let large = bumps(at, vec3i(1048576, 4, 1048576)).w;
+      let small = bumps(vec3f(at.x * 1.8, at.y * 2.0, at.z + 40.0), vec3i(1048576, 8, 1048576)).w;
+      sum += much * vec2f(large, small);
+      strength += much * much;
+    }
+  }
+  return sum / sqrt(max(strength, 1e-4));
+}
+
+fn fill(at: vec3u) -> vec4f {
+  let uv = (vec2f(at.xy) + 0.5) / ACROSS;
+  let r = far_at(uv.y);
+  let w = mark(state.first, r, uv.x) + mark(state.second, r, uv.x) + mark(state.third, r, uv.x)
+    + mark(state.fourth, r, uv.x);
+  let begins = smoothstep(state.edge.x * (1.0 - state.edge.z), state.edge.x * (1.0 + state.edge.z), r);
+  let there = begins * exp(-pow(r / state.edge.y, 2.2)) / r;
+  let e = eddies(r, uv.x);
+  // fine dust goes with the gas, and thins where pebbles have swept it up. Pebbles gather in rings
+  let fine = state.dust.x * there * pow(max(r, 0.5) / 5.4, 0.45)
+    * pow(10.0, clamp(w.x * 1.15 + 0.25 * min(w.y, 0.0), -3.0, 1.2)) * exp(1.2 * e.x + 1.4 * e.y);
+  let pebbles = state.dust.y * there * pow(10.0, clamp(w.y, -3.0, 1.6));
+  let swell = clamp(1.0 + 1.6 * e.x + 0.4 * e.y, 0.4, 2.0);
+  return vec4f(fine * HIDES, pebbles, thick_at(r) * swell * pow(10.0, clamp(w.x, -1.0, 1.0) * 0.08), w.x);
+}
+`},{fills:`shade`,when:`state`,rounds:8,shader:n+`
+// How much dust lies between each spot and the star. The star is at the middle, so its light runs along lines of one
+// slope, and the sum along such a line gives every shadow in the disc. The first round looks at each ring by itself.
+// Then each round adds what twice as many rings before it hold, so seven rounds go all the way through 128 rings.
+//
+// On the way, x is all the dust up to the far side of the ring, and y is what the ring itself holds. The last round leaves
+// the logarithm of the dust up to the middle of the ring. It is close to a straight line between two heights, so a few
+// heights are enough.
+
+const CELLS: vec3f = vec3f(256.0, 24.0, 128.0);
+
+fn fill(at: vec3u) -> vec4f {
+  let p = (vec3f(at) + 0.5) / CELLS;
+  if (lap == 0u) {
+    let slope = HIGHEST * p.y * sqrt(p.y);
+    let wide = 1.0 / CELLS.z;
+    var sum = 0.0;
+    for (var k = -1.0; k <= 1.0; k += 1.0) {
+      let c = column(vec2f(p.x, inside(p.z + k * wide / 3.0, 384.0)));
+      let x = slope / c.z;
+      sum += c.x / c.z * (0.39894228 * exp(-0.5 * x * x) + THIN * exp(-0.7 * x));
+    }
+    let own = sum / 3.0 * wide * REACH * sqrt(1.0 + slope * slope);
+    return vec4f(min(own, 6e4), min(own, 6e4), 0.0, 0.0);
+  }
+  let here = shade_last(p);
+  let back = 1u << (lap - 1u);
+  var all = here.x;
+  if (at.z >= back) { all += shade_last(vec3f(p.xy, p.z - f32(back) / CELLS.z)).x; }
+  if (lap == 7u) { return vec4f(log(max(all - 0.5 * here.y, 1e-9)), 0.0, 0.0, 0.0); }
+  return vec4f(min(all, 6e4), here.y, 0.0, 0.0);
+}
+`},{fills:`face`,when:`state`,shader:n+`
+// The face of the disc, which the strokes lie on: how high it is where the dust begins to hide what is under it, as a
+// share of the distance. The small lumps are taken out, so that a line runs over it as a hand would draw it. y is how
+// much dust there is.
+
+fn fill(at: vec3u) -> vec4f {
+  let uv = (vec2f(at.xy) + 0.5) / vec2f(256.0, 192.0);
+  var sum = vec4f(0.0);
+  var all = 0.0;
+  for (var y = -2.0; y <= 2.0; y += 1.0) {
+    for (var x = -2.0; x <= 2.0; x += 1.0) {
+      let c = column(vec2f(uv.x + x * 0.012, inside(uv.y + y * 0.0045, 384.0)));
+      let much = exp(-0.35 * (x * x + y * y));
+      let high = height_of(min(0.45, c.x * 0.5) / max(c.x, 1e-6)) * c.z;
+      sum += much * vec4f(high * smoothstep(0.02, 0.25, c.x), c.x, c.z, 0.0);
+      all += much;
+    }
+  }
+  return sum / all;
+}
+`}],parts:[{draw:`volume`,within:{box:[1,1,.42]},shader:n+`
+// The dust itself: what a short stretch of a line of sight takes from the light, and what it sends to the eye.
+
+/// Bare rock inside the snow line, and ice on it outside.
+fn colour_at(r: f32) -> vec3f {
+  return mix(vec3f(0.92, 0.57, 0.31), vec3f(0.94, 0.80, 0.66), smoothstep(state.edge.w * 0.7, state.edge.w * 2.2, r));
+}
+
+/// The same as \`bell\` for the thin gas that rises off the face, which gives way more slowly.
+fn thin(z: f32, half: f32, wide: f32) -> f32 {
+  let a = z - half;
+  let b = z + half;
+  let high = 1.0 - exp(-0.7 * abs(vec2f(a, b)) / wide);
+  if (half < 0.05 * wide) { return exp(-0.7 * abs(z) / wide) / wide; }
+  return (sign(b) * high.y - sign(a) * high.x) / (1.4 * half);
+}
+
+/// How much dust lies between a point and the star.
+fn sun_dust(p: vec3f) -> f32 {
+  let r = length(p.xy);
+  let high = pow(min(abs(p.z) / (r * HIGHEST), 1.0), 0.6667);
+  return exp(shade(vec3f(atan2(p.y, p.x) / TAU, inside(high, 24.0), inside(out_at(r), 128.0))).x);
+}
+
+/// How much of a light still falls on the dust of a stretch, as the eye sees it: the near end counts more, because the
+/// dust hides what lies behind it. \`a\` and \`b\` are the dust that the light has gone through at the near and at the far
+/// end, and \`hides\` is what the stretch hides. All three grow in step with the dust, so the sum over the stretch is known
+/// exactly, and a long stretch is as right as many short ones.
+fn falls(a: vec3f, b: vec3f, hides: vec3f) -> vec3f {
+  let d = hides + b - a;
+  let sum = select((exp(-a) - exp(-b - hides)) / d, exp(-0.5 * (a + b + hides)), abs(d) < vec3f(1e-2));
+  return sum * select(hides / (1.0 - exp(-hides)), 1.0 + 0.5 * hides, hides < vec3f(1e-2));
+}
+
+fn medium(s: Stretch) -> Medium {
+  let p = s.at * state.au;
+  let r = length(p.xy);
+  let u = out_at(r);
+  if (u <= 0.0 || u >= 1.0) { return nothing(); }
+  let round_ = atan2(p.y, p.x) / TAU;
+  let c = column(vec2f(round_, inside(u, 384.0)));
+  let wide = c.z * r;
+  let half = 0.5 * s.long * state.au * abs(s.toward.z);
+  let fine = c.x * (bell(p.z, half, wide) + THIN * thin(p.z, half, wide));
+  // pebbles have sunk to the middle
+  let pebbles = 2.0 * c.y * bell(p.z, half, 0.08 * wide);
+  if ((fine + pebbles) * s.long * state.au < 1e-5) { return nothing(); }
+
+  let takes = fine * TAKES;
+  let peb_takes = pebbles * TAKES;
+  let hides = (takes + peb_takes) * s.long * state.au;
+  // how much dust the light goes through on its way to both ends of the stretch, from the star and from straight above
+  let ends = 0.5 * s.long * state.au * s.toward;
+  let sun_a = sun_dust(p - ends) * TAKES;
+  let sun_b = sun_dust(p + ends) * TAKES;
+  let up_a = c.x * above(abs(p.z - ends.z) / wide) * TAKES;
+  let up_b = c.x * above(abs(p.z + ends.z) / wide) * TAKES;
+  let toward = -normalize(p);
+  let turn = dot(s.toward, -toward);
+
+  // the star, through the dust on the way, and thrown from grain to grain a few times
+  var thrown = vec3f(0.0);
+  var much = 1.0;
+  var deep = 1.0;
+  var ahead = 1.0;
+  for (var k = 0; k < 3; k++) {
+    thrown += much * falls(sun_a * deep, sun_b * deep, hides) * (0.72 * scatter(turn, 0.62 * ahead) + 0.28 * scatter(turn, -0.22 * ahead));
+    much *= 0.35;
+    deep *= 0.25;
+    ahead *= 0.45;
+  }
+  let light = sunlight(s.at);
+  let colour = colour_at(r);
+  var gives = light * (thrown + falls(0.5 * up_a, 0.5 * up_b, hides) * 0.01) * colour;
+  // a hot star near by lights one side of the disc
+  if (state.neighbour > 0.0) {
+    let hot = vec3f(0.62, 0.86, 1.35) * state.neighbour;
+    let side = select(0.0, 1.0, p.z > 0.0);
+    gives += hot * colour
+      * (side * falls(up_a / NEIGHBOUR.z, up_b / NEIGHBOUR.z, hides) * scatter(dot(s.toward, -NEIGHBOUR), 0.5) * 1.6 + falls(0.3 * up_a, 0.3 * up_b, hides) * 0.047);
+  }
+  // its own heat, which is seen only close to the star
+  gives += blackbody(clamp(290.0 / sqrt(r), 10.0, 1500.0));
+  gives += warmth(p, state.first, state.glows.x) + warmth(p, state.second, state.glows.y);
+
+  let peb_light = light * colour * vec3f(0.80, 0.62, 0.48)
+    * (falls(0.16 * sun_a, 0.16 * sun_b, hides) * (0.09 + 0.31 * scatter(turn, 0.35)) + 0.04 * falls(0.4 * up_a, 0.4 * up_b, hides));
+  // told for each 1 of this space
+  return Medium((takes + peb_takes) * state.au, (takes * gives + peb_takes * peb_light) * state.au);
+}
+
+/// Where the light of the hot neighbour comes from.
+const NEIGHBOUR: vec3f = vec3f(-0.5495, 0.6194, 0.5594);
+
+/// A growing planet is hot, and lights the dust round it. While it is a ring to the eye, so is its light.
+fn warmth(p: vec3f, planet: vec4f, glow: f32) -> vec3f {
+  if (glow <= 0.0) { return vec3f(0.0); }
+  let a = planet.y * TAU;
+  let off = p - planet.x * vec3f(cos(a), sin(a), 0.0);
+  let d = dot(off, off);
+  // the nearest of it is left to the planet itself, because it is too small for a line of sight to meet it every time
+  let near = exp(-d / (0.005 * planet.x * planet.x)) / (d + 4e-4 * planet.x * planet.x);
+  return vec3f(1.0, 0.42, 0.16) * glow * 0.25 * near * (1.0 - smoothstep(0.02, 0.1, planet.z));
+}
+
+/// Long steps where there is nothing, and short ones on the lit face, where the light changes quickest.
+fn stride(at: vec3f, toward: vec3f) -> f32 {
+  let p = at * state.au;
+  let r = max(length(p.xy), 0.03);
+  let h = thick_at(r) * r;
+  let over = abs(p.z) - 4.4 * h;
+  let flat = length(toward.xy);
+  let steep = abs(toward.z);
+  if (over > 0.0) {
+    // the disc gets thicker outwards, so a line that runs outwards may meet it sooner
+    let rises = 5.5 * thick_at(r + over) * flat;
+    // close to the star even the thin gas is bright, and it begins all at once
+    let near = select(1e9, 0.06 * r / max(flat, 0.02), r < 2.0 * state.edge.x);
+    return min(max(over / (steep + rises), 0.4 * h), near) / state.au;
+  }
+  return min(0.4 * h / max(steep, 0.02), 0.08 * r / max(flat, 0.02)) / state.au;
+}
+`},{draw:`strokes`,on:{sheet:[56,4]},shader:n+`
+// How the dust goes round the star: on the face of the disc, faster near the middle.
+
+fn path(bit: Bit, after: f32) -> Way {
+  let u = bit.at.x;
+  let r = far_at(u);
+  let round_ = bit.at.y + after * pow(r, -1.5);
+  // lines draw together on the crests, and along the marks of the planets, as the flow itself does
+  let e = 1.5 / 192.0;
+  let leans = (face(vec2f(round_, inside(u + e, 192.0))).x - face(vec2f(round_, inside(u - e, 192.0))).x) / (2.0 * e * REACH);
+  let v = u + clamp(leans * 0.05, -0.05, 0.05) / REACH;
+  let far = far_at(v);
+  let f = face(vec2f(round_, inside(v, 192.0)));
+  // on the side that the eye sees, with some on the other when the disc is seen from its edge
+  let steep = abs(to_eye(vec3f(0.0)).z);
+  let up = select(-1.0, 1.0, to_eye(vec3f(0.0)).z >= 0.0);
+  let side = up * select(1.0, -1.0, bit.chance.x < 0.45 * smoothstep(0.35, 0.05, steep));
+  let lifted = select(1.0, 1.0 + 0.8 * bit.chance.y, bit.chance.z < 0.25);
+  let a = round_ * TAU;
+  let at = vec3f(far * cos(a), far * sin(a), f.x * far * side * lifted);
+  return Way(at / state.au, smoothstep(0.02, 0.2, f.y) * smoothstep(1.0, 0.98, u), vec3f(0.0));
+}
+
+/// As long as it takes to go three strokes of this size, so that what goes round quicker inside is not wound up.
+fn stay(bit: Bit) -> f32 {
+  return 0.75 * exp2(-f32(bit.level)) * pow(far_at(bit.at.x), 1.5);
+}
+`},{draw:`sparks`,count:de.length,shader:n+`
+// The planets that are still hot from growing. One that goes round too quickly to be seen is a ring, which its lane shows.
+fn spark(i: u32) -> Spark {
+  let planet = array(state.first, state.second, state.third, state.fourth)[i];
+  let a = planet.y * TAU;
+  let wide = 0.0009;
+  let light = state.glows[i] * vec3f(1.0, 0.42, 0.16) / (wide * wide);
+  return Spark(
+    planet.x * vec3f(cos(a), sin(a), 0.0) / state.au,
+    wide / state.au,
+    light * (1.0 - smoothstep(0.02, 0.1, planet.z)),
+  );
+}
+`}]},nt=`// What the shader of every form can use. The engine puts this in front of it, and fills in the values.
+//
+// A form works in its own space. Its middle is the place of the thing, and 1 is its radius, or a metre if the form
+// says so. The axes are those of its frame; on a globe x is east, y is north and z is up. The eye and the lamp are
+// given in that space too, so a form never has to know where in the universe it is.
+//
+// Light is linear, in the colours of Rec. 709. The light of today's Sun at the distance of the Earth, falling straight
+// on a surface, is 1, and so is what comes back from white chalk there. Glow is told in that measure too. Give true
+// values, however bright. Exposure and tone come after, and are not yours to set.
+
+/// There is no date in here, because a chip cannot tell the days of a year apart, let alone the seconds. Work out in
+/// \`state\` whatever follows from the date, or read \`entry.since\` and \`entry.until\`.
+struct Now {
+  /// Years that go by in a second. 0 while time is held still.
+  pace: f32,
+  /// Years that this one picture covers, and 0 while time is held still. Show the average of whatever is faster.
+  shutter: f32,
+  /// Beats, for what moves all the time and has no true place, such as waves and swirl. They come from the date, and stop
+  /// when it does. After 4,096 they start again, so let every movement repeat in a power of two.
+  beat: f32,
+  /// How many seconds of the date one beat stands for.
+  stands: f32,
+  /// The width of the view, in metres, at the distance of this thing.
+  across: f32,
+  /// How much of the thing is there, 0 to 1, while it comes into view or leaves it. The engine sees to the fading.
+  here: f32,
+  /// How many pixels across it is on the screen.
+  size: f32,
+}
+
+/// Who looks. In space the lines of sight meet in the eye. Near the ground there is one angle for everything, and they run
+/// side by side, as if the eye were endlessly far away. \`to_eye(p)\` and \`pixel_at(p)\` are right in both.
+struct Eye {
+  /// Where it is. Of no use when the lines of sight run side by side.
+  at: vec3f,
+  /// How wide a pixel is: at distance 1, or everywhere when they run side by side.
+  pixel: f32,
+  /// The way it looks.
+  toward: vec3f,
+  /// Metres in 1 of this space.
+  unit: f32,
+  /// What is up on the screen.
+  up: vec3f,
+  /// 1 when the lines of sight run side by side, and 0 when they meet in the eye.
+  parallel: f32,
+}
+
+/// The star that lights this place.
+struct Lamp {
+  at: vec3f,
+  /// Its own radius.
+  radius: f32,
+  /// The way to it from the middle of the thing.
+  toward: vec3f,
+  /// Half the angle it takes up in the sky, in radians, seen from the middle of the thing.
+  wide: f32,
+  /// What arrives at the middle of the thing, falling straight on it. Where the lamp stands inside the thing, as a star
+  /// does in its own disc of dust, it is what arrives at a distance of 1 from the lamp.
+  light: vec3f,
+}
+
+/// A corner of a shape, before \`place\` moves it.
+struct Vertex {
+  at: vec3f,
+  normal: vec3f,
+  uv: vec2f,
+  colour: vec4f,
+  /// Its number.
+  index: u32,
+}
+
+/// A spot on a solid, that a pixel sees.
+struct Point {
+  at: vec3f,
+  /// Where it was before \`place\` moved it. The grain of a stone starts here, so that it falls with the stone.
+  rest: vec3f,
+  normal: vec3f,
+  uv: vec2f,
+  colour: vec4f,
+  /// The way to the eye.
+  toward: vec3f,
+  /// How wide a pixel is here. Leave out what is finer.
+  pixel: f32,
+  /// Whether its front is seen.
+  front: bool,
+}
+
+/// What a spot is made of, and how a pen would go over it.
+struct Surface {
+  /// How much of each colour it sends back, 0 to 1.
+  colour: vec3f,
+  normal: vec3f,
+  /// 0 is a mirror, 1 is chalk.
+  rough: f32,
+  /// 1 for bare metal, and 0 for everything else.
+  metal: f32,
+  /// Light of its own.
+  glow: vec3f,
+  /// What comes through from the other side, as in a leaf.
+  through: vec3f,
+  /// How open it is to the sky, 0 to 1, where it knows better than the engine can see.
+  open: f32,
+  /// Less than a half is cut away, for parts that say \`cut\`.
+  cover: f32,
+  /// How far it stands out towards the eye from the shape that it is drawn on, in 1 of this space. For parts that say
+  /// \`deep\`, such as a picture of a tree on a card.
+  deep: f32,
+  /// How far it has come to be, 0 to 1. What comes to be is drawn as lines first, and its colour comes after.
+  made: f32,
+  /// Where the lines of the pen run: along all spots at which this number is the same. It is told in metres, and lines that
+  /// follow one another are always as far apart on the screen. Height above the ground gives level lines, as on a map.
+  /// The second number is for the lines that cross the first ones in deep shade. It may come from data, and it may change
+  /// with the date. Leave it at \`BY_HEIGHT\` for level lines, and only the second number at 1e30 for lines that nothing crosses.
+  rule: vec2f,
+  /// With which hand it is drawn: \`STONE\`, \`LEAVES\`, \`WATER\`, \`GAS\` or \`BARE\`.
+  hand: u32,
+  /// Which part of the thing it is, for things that are made of parts, such as the stones of a wall. The pen draws a fine
+  /// line where two parts meet, for as long as they are large enough on the screen. Any number will do.
+  part: u32,
+}
+
+/// The lines run level, at one height above the ground each, or round a thing in space.
+const BY_HEIGHT = vec2f(1e30, 1e30);
+
+/// Ruled lines, closer and broader in the shade. For everything that is hard: rock, walls, skin, wood.
+const STONE = 0u;
+/// Flat colour with single leaves picked out.
+const LEAVES = 1u;
+/// Broken rows that run across the wind.
+const WATER = 2u;
+/// Long soft strokes.
+const GAS = 3u;
+/// Colour and an outline, and no lines on its face.
+const BARE = 4u;
+
+/// A short stretch of a line of sight, inside something that light goes through.
+struct Stretch {
+  /// Its middle.
+  at: vec3f,
+  /// How long it is. Give the mean over all of it. So a sheet that is thinner than the stretch still counts in full.
+  long: f32,
+  /// The way it goes, away from the eye.
+  toward: vec3f,
+  /// How wide a pixel is here. Leave out what is finer.
+  wide: f32,
+}
+
+/// What gas, dust, cloud or fire does to light, for each 1 of this space that the light goes through it.
+struct Medium {
+  /// How much it takes away of each colour. After a way of 1, exp(-takes) is left.
+  takes: vec3f,
+  /// How much light it sends to the eye: its own, and what it throws this way of the light that falls on it.
+  gives: vec3f,
+}
+
+/// What was seen along a line of sight.
+struct Glow {
+  /// The light that came from it.
+  light: vec3f,
+  /// How much of what is behind still comes through, 0 to 1.
+  through: vec3f,
+  /// How far along most of it was. This keeps the picture sharp while the view moves.
+  depth: f32,
+}
+
+/// A spot on the face of a globe.
+struct Ground {
+  /// Straight up, in the axes of the globe.
+  up: vec3f,
+  /// In degrees.
+  lon: f32,
+  lat: f32,
+  /// Metres from the middle of the globe, less a whole number of 8,192 metres. The same spot always gets the same
+  /// numbers, and they are exact enough for a grain of sand. Noise for anything smaller than a hill starts here.
+  metres: vec3f,
+  /// How many metres apart the spots are that are being asked for. Leave out what is finer. Maps do so by themselves, and with
+  /// a larger step they give the mean of a wider patch.
+  step: f32,
+  /// For \`ground\` and \`layer\`: the height that was found, in metres, and the slope as a normal in the axes of the globe.
+  height: f32,
+  normal: vec3f,
+  /// Where that is on the tiles of the measured maps. Only the engine reads it. To look at a spot beside this one, ask
+  /// for it with \`beside\`.
+  spot: vec2f,
+}
+
+/// What is seen through something clear, before the clear thing itself is added.
+struct Behind {
+  /// The light that comes from there.
+  light: vec3f,
+  /// How far the light went through the clear thing, from there to here, in 1 of this space. On a globe, in metres.
+  far: f32,
+}
+
+/// A point of light.
+struct Spark {
+  at: vec3f,
+  /// Its radius. It may be far smaller than a pixel: it then gives as much light as it should and no more.
+  radius: f32,
+  /// The light that leaves its face.
+  light: vec3f,
+}
+
+/// A spot on a fine line.
+struct Thread {
+  at: vec3f,
+  /// Pixels.
+  wide: f32,
+  colour: vec3f,
+  /// 0 to 1.
+  cover: f32,
+}
+
+/// A bit of stuff whose path is drawn as one stroke of the pen.
+struct Bit {
+  /// Its number. For bits that were kept, its place in the list.
+  index: u32,
+  /// For bits that are sown on a sheet: where, 0 to 1 across the flow and along it.
+  at: vec2f,
+  /// Which size of stroke it belongs to. 0 is the largest, and each next one is half as large.
+  level: u32,
+  /// Three numbers of its own, 0 to 1.
+  chance: vec3f,
+}
+
+/// Where a bit of stuff is.
+struct Way {
+  at: vec3f,
+  /// How much of it is there, 0 to 1.
+  here: f32,
+  /// The light that it sends to the eye: its own, and what it throws back. A bit of gas or dust that lies in a volume leaves
+  /// this at 0, and its stroke takes the light of what is there.
+  light: vec3f,
+}
+
+/// The event, who looks, and what lights the thing. The engine sets them before it calls a form.
+var<private> now: Now;
+var<private> eye: Eye;
+var<private> lamp: Lamp;
+
+// It also sets:
+//
+//   state  the numbers of the form, as \`gives\` names them
+//   entry  for a crowd: \`since\` and \`until\` in years from now (since is less than 0 for what is there already), \`here\` for
+//          how much of this picture's time it was there, \`key\`, and the columns that the form reads
+//
+// And these functions:
+//
+//   sunlight(p: vec3f) -> vec3f   the light of the lamp that arrives at a point of this space, with air and with the
+//                                 shadow of other things. Close to the lamp it grows with the square of the distance.
+//                                 The shadow that gas throws on itself is for the form to work out
+//   skylight(n: vec3f) -> vec3f   the light of everything else, falling on a surface that faces n
+//
+// And these, for a \`ground\` and a \`layer\`:
+//
+//   beside(at: Ground, east: f32, north: f32) -> Ground   the spot so many metres from this one. Stay within a few steps
+//   a function for each of its maps, and one for its slope. See \`maps\` in \`form.ts\`
+//
+// And this one, in \`seen\` only:
+//
+//   look_behind(toward: vec3f, far: f32) -> Behind   what is seen along a ray that goes on that way so far, for light
+//                                                    that is bent on its way in
+//
+// More that can be used is in the files beside this one: \`time.wgsl\`, \`noise.wgsl\` and \`light.wgsl\`.
+
+/// The way from a point to the eye, of length 1.
+fn to_eye(p: vec3f) -> vec3f {
+  return select(normalize(eye.at - p), -eye.toward, eye.parallel > 0.5);
+}
+
+/// How wide a pixel is at a point.
+fn pixel_at(p: vec3f) -> f32 {
+  return select(eye.pixel * distance(eye.at, p), eye.pixel, eye.parallel > 0.5);
+}
+
+/// A plain surface to start from.
+fn plain(colour: vec3f, normal: vec3f) -> Surface {
+  return Surface(
+    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE, 0u,
+  );
+}
+
+/// What \`place\` gives for a corner of something that is not there. A shape is left out where all its corners are gone.
+const GONE = vec3f(1e30);
+
+/// Nothing there: light goes through as if it were not there.
+fn nothing() -> Medium {
+  return Medium(vec3f(0.0), vec3f(0.0));
+}
+
+/// Nothing seen up to a distance: all of what is behind comes through.
+fn unseen(far: f32) -> Glow {
+  return Glow(vec3f(0.0), vec3f(1.0), far);
+}
+
+/// What a stretch of a medium looks like: what it sends to the eye, and what it lets through.
+fn through_medium(m: Medium, long: f32) -> Glow {
+  let lost = m.takes * long;
+  let left = exp(-lost);
+  // where next to nothing is taken, the light of the whole stretch comes through
+  let kept = select((1.0 - left) / max(m.takes, vec3f(1e-30)), long * (1.0 - 0.5 * lost), lost < vec3f(1e-3));
+  return Glow(m.gives * kept, left, 0.5 * long);
+}
+
+/// Something near, seen in front of something far. It may be done in any grouping, but never in another order.
+fn before(near: Glow, far: Glow) -> Glow {
+  let through = near.through * far.through;
+  // each counts for the distance by as much as it hides
+  let open = dot(near.through, vec3f(1.0 / 3.0));
+  let first = 1.0 - open;
+  let second = open - dot(through, vec3f(1.0 / 3.0));
+  let all = first + second;
+  let depth = select(far.depth, (near.depth * first + far.depth * second) / max(all, 1e-9), all > 1e-9);
+  return Glow(near.light + near.through * far.light, through, depth);
+}
+
+/// A soft step from 0 at \`from\` to 1 at \`to\`. It may also run downwards, which \`smoothstep\` may not.
+fn eased(from_: f32, to_: f32, x: f32) -> f32 {
+  let t = clamp((x - from_) / (to_ - from_), 0.0, 1.0);
+  return t * t * (3.0 - 2.0 * t);
+}
+`,rt=`// How the cells of a globe lie. The engine writes a row of these for each room that the globe is drawn in.
+
+/// A cell of a globe, as it lies in one room.
+struct Patch {
+  /// How far a spot lies from the middle of the cell, as a cubic in both directions: on the ball in metres, and then in x on
+  /// the plan. See \`patch.ts\`.
+  ball: array<vec4f, 16>,
+  /// The same in y on the plan.
+  plan: array<vec4f, 4>,
+  /// The middle on the ball, in metres from that of the globe.
+  middle: vec3f,
+  /// How many metres apart the numbers of a tile of this level are.
+  grain: f32,
+  /// The middle once more, less whole rounds of 8,192 metres.
+  metres: vec3f,
+  /// How far its edge is folded down, in metres.
+  fold: f32,
+  /// Where the middle is in the room, on the ball and on the page.
+  at: vec3f,
+  /// How far the globe has become a page.
+  flat_: f32,
+  page: vec2f,
+  /// How wide the whole plan is in the room.
+  wide: f32,
+  /// The cosine of the latitude at which a metre on the plan is a metre.
+  true_: f32,
+  /// How much flatter the globe is than a ball.
+  round_: f32,
+  /// The first of its looks. For each map there are four grains of one date, and then four of the next.
+  looks: u32,
+  /// For each map, how the date lies between the two that it is told for: see \`gone_over\`.
+  dates: array<vec4f, 8>,
+}
+@group(2) @binding(0) var<storage, read> patches: array<Patch>;
+`,it=`// Follows each line of sight through a volume, and adds up what \`medium\` says of each stretch. In front of this stand the
+// space that it fills, and \`stride\`.
+
+/// How far away everything solid is.
+@group(3) @binding(0) var solids: texture_depth_2d;
+
+struct Full {
+  @builtin(position) at: vec4f,
+  @location(0) uv: vec2f,
+}
+@vertex fn whole(@builtin(vertex_index) i: u32) -> Full {
+  let p = vec2f(f32((i << 1u) & 2u), f32(i & 2u));
+  return Full(vec4f(p * 2.0 - 1.0, 0.0, 1.0), vec2f(p.x, 1.0 - p.y));
+}
+
+/// What a line of sight has met. Distances are told in the room, from where the line begins.
+struct Seen {
+  @location(0) light: vec4f,
+  /// Where the gas begins, where a good part of it has been passed, where hardly anything comes through any more, and where it ends.
+  @location(1) marks: vec4f,
+}
+@fragment fn gas(in: Full) -> Seen {
+  begin();
+  let px = in.uv * room.size;
+  let depth = textureLoad(solids, vec2u(px), 0);
+  let ray = ray_at(in.uv);
+  // the same line in the space of the thing
+  let m = its.thing.out_;
+  let from_ = from_room(ray.at - vec3f(m[0].w, m[1].w, m[2].w)) / its.thing.scale;
+  let toward = normalize(from_room(ray.toward));
+  let scale = its.thing.scale;
+  var until = 1e30;
+  if (depth > 0.0) { until = distance(place_of(px, depth), ray.at) / scale; }
+
+  let span = through_all(from_, toward);
+  let end = min(span.y, until);
+  let start = max(span.x, 0.0);
+  var t = start;
+  var seen = unseen(t);
+  var first = NEVER;
+  var back = NEVER;
+  for (var k = 0; k < 4000; k++) {
+    if (t >= end || max(seen.through.x, seen.through.z) < 0.003) { break; }
+    let wide = eye.pixel * SHARE * select(t, 1.0, eye.parallel > 0.5);
+    let long = min(max(stride(from_ + toward * t, toward), wide * 0.02) * STRETCHED, end - t);
+    var g = through_medium(medium(Stretch(from_ + toward * (t + 0.5 * long), long, toward, wide)), long);
+    g.depth += t;
+    seen = before(seen, g);
+    t += long;
+    if (first == NEVER && seen.through.y < FIRST) { first = t * scale; }
+    if (back == NEVER && seen.through.y < BACK) { back = t * scale; }
+  }
+  if (t <= start) { return Seen(vec4f(0.0, 0.0, 0.0, 1.0), vec4f(NEVER)); }
+  return Seen(vec4f(seen.light, grey(seen.through)), vec4f(start * scale, first, back, t * scale));
+}
+`,at=`// The light that something bright throws on the dark page round it. The page is made smaller step by step, and laid over
+// itself. By day the page is paper, and nothing on it shines.
+
+@group(1) @binding(0) var soft_: sampler;
+@group(1) @binding(1) var from_: texture_2d<f32>;
+@group(1) @binding(2) var a: texture_2d<f32>;
+@group(1) @binding(3) var b: texture_2d<f32>;
+@group(1) @binding(4) var c: texture_2d<f32>;
+
+struct Full { @builtin(position) at: vec4f, @location(0) uv: vec2f }
+@vertex fn whole(@builtin(vertex_index) i: u32) -> Full {
+  let p = vec2f(f32((i << 1u) & 2u), f32(i & 2u));
+  return Full(vec4f(p * 2.0 - 1.0, 0.0, 1.0), vec2f(p.x, 1.0 - p.y));
+}
+
+/// The mean of a patch, a little wider than what one dot stands for.
+fn patch_(t: texture_2d<f32>, uv: vec2f, wide: f32) -> vec4f {
+  let one = wide / vec2f(textureDimensions(t));
+  var sum = vec4f(0.0);
+  for (var y = -1; y <= 1; y++) {
+    for (var x = -1; x <= 1; x++) {
+      let w = (2.0 - abs(f32(x))) * (2.0 - abs(f32(y))) / 16.0;
+      sum += w * textureSampleLevel(t, soft_, uv + vec2f(f32(x), f32(y)) * one, 0.0);
+    }
+  }
+  return sum;
+}
+
+@fragment fn bright(v: Full) -> @location(0) vec4f {
+  let p = patch_(from_, v.uv, 1.6);
+  // what glows does, and so does a point of light. What is only lit by the Sun throws nothing
+  let warm = max(p.r - p.b * 0.9, 0.0);
+  return vec4f(p.rgb * max(smoothstep(0.22, 0.55, warm), p.a), 1.0);
+}
+@fragment fn smaller(v: Full) -> @location(0) vec4f { return patch_(from_, v.uv, 1.4); }
+
+/// All of the light that is thrown, from the smaller pages. It is soft, so a quarter of the dots each way is enough for it.
+@fragment fn halo(v: Full) -> @location(0) vec4f {
+  let light = 0.16 * patch_(from_, v.uv, 1.0) + 0.20 * patch_(a, v.uv, 1.0) + 0.24 * patch_(b, v.uv, 1.0) + 0.24 * patch_(c, v.uv, 1.0);
+  return vec4f(light.rgb * vec3f(1.0, 0.72, 0.48) * room.night, 1.0);
+}
+
+@fragment fn show(v: Full) -> @location(0) vec4f {
+  let page = textureLoad(from_, vec2u(v.at.xy), 0).rgb;
+  let light = textureSampleLevel(a, soft_, v.uv, 0.0).rgb;
+  return vec4f(page + light * (1.0 - page), 1.0);
+}
+`,ot=`// Light and ink. This goes once over the whole picture, after everything in it has been laid down. It works out the light
+// as it is in nature, lays the colour as a wash in a few flat steps, and lets the pen leave its ink where it is dark. On
+// the dark page of the night and of space it is the other way round, and the lines are bright.
+
+@group(1) @binding(0) var l_colour: texture_2d<f32>;
+@group(1) @binding(1) var l_face: texture_2d<f32>;
+@group(1) @binding(2) var l_ink: texture_2d<f32>;
+@group(1) @binding(3) var l_what: texture_2d<u32>;
+@group(1) @binding(4) var l_depth: texture_depth_2d;
+@group(1) @binding(5) var shades: texture_depth_2d_array;
+@group(1) @binding(6) var in_shade: sampler_comparison;
+
+const PAPER = vec3f(0.972, 0.948, 0.892);
+const NIGHT = vec3f(0.032, 0.038, 0.070);
+const INK = vec3f(0.070, 0.066, 0.135);
+const CHALK = vec3f(1.0, 0.930, 0.780);
+
+@vertex fn whole(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  return vec4f(f32(i & 1u) * 4.0 - 1.0, f32(i >> 1u) * 4.0 - 1.0, 0.0, 1.0);
+}
+
+/// Brings any brightness into what a screen can show, and keeps the colours true. AgX by Troy Sobotka, with the curve
+/// fitted by Benjamin Wrensch, and a little more contrast.
+fn shown(c: vec3f) -> vec3f {
+  let into_ = mat3x3f(0.842479062, 0.042328242, 0.042375655, 0.0784336, 0.878468636, 0.0784336, 0.079223745, 0.079166127, 0.879142974);
+  let back = mat3x3f(1.196879005, -0.052896852, -0.052971636, -0.098020881, 1.15190313, -0.09804345, -0.099029744, -0.098961177, 1.151073673);
+  let x = clamp((log2(max(into_ * c, vec3f(1e-10))) + 12.47393) / 16.5, vec3f(0.0), vec3f(1.0));
+  let x2 = x * x;
+  let x4 = x2 * x2;
+  var v = 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
+  v = pow(max(v, vec3f(0.0)), vec3f(1.22));
+  v = mix(vec3f(grey(v)), v, 1.18);
+  return max(back * v, vec3f(0.0));
+}
+
+/// A smooth run of tones, laid as a few flat washes with soft edges.
+fn washes(t: f32, many: f32) -> f32 {
+  let f = t * many;
+  let i = floor(f);
+  return (i + smoothstep(0.30, 0.70, f - i)) / many;
+}
+
+/// How much of the lamp is seen past other things, 0 to 1. \`date\` is 0 for what stands there now, and 1 for the next date.
+fn past_things(p: vec3f, n: vec3f, date: i32) -> f32 {
+  let s = room.shade[0] * vec4f(p + n * room.dot_.x * 1.5, 1.0);
+  let uv = s.xy * vec2f(0.5, -0.5) + 0.5;
+  if (any(abs(s.xy) > vec2f(1.0))) { return 1.0; }
+  let one = 1.0 / f32(textureDimensions(shades).x);
+  var lit = 0.0;
+  for (var i = 0; i < 9; i++) {
+    let o = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) * one * 1.1;
+    lit += textureSampleCompareLevel(shades, in_shade, uv + o, date * 2, s.z);
+  }
+  return lit / 9.0;
+}
+
+/// How much of the sky is seen, roughly: what lies under a roof or between walls sees less of it. It asks how much of a
+/// round patch above is covered, in the picture that is taken from straight above.
+fn under_sky(p: vec3f, n: vec3f, date: i32) -> f32 {
+  let s = room.shade[1] * vec4f(p + n * room.dot_.y * 2.0, 1.0);
+  let uv = s.xy * vec2f(0.5, -0.5) + 0.5;
+  if (any(abs(s.xy) > vec2f(1.0))) { return 1.0; }
+  // some way out from the face, where its sky begins
+  let out_ = (room.shade[1] * vec4f(n * room.reach.y, 0.0)).xy * vec2f(0.5, -0.5) * 0.6;
+  let wide = abs(room.shade[1][0][0]) * room.reach.y * 0.5;
+  var open = 0.0;
+  for (var i = 0; i < 12; i++) {
+    let a = f32(i) * 2.39996;
+    let r = sqrt((f32(i) + 0.5) / 12.0);
+    open += textureSampleCompareLevel(shades, in_shade, uv + out_ + vec2f(cos(a), sin(a)) * r * wide, date * 2 + 1, s.z);
+  }
+  return open / 12.0;
+}
+
+/// The outline. It is broad where the next thing lies far behind, and fine where a face only turns away or where two parts
+/// of one thing meet.
+fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
+  let wide = width_at(p);
+  let k = room.fine;
+  let flat_ = dot(p, n);
+  let deep = dot(p, room.toward);
+  let most = vec2i(room.size) - 1;
+  let own = number_of(what);
+  var rim = 0.0;
+  for (var i = 0; i < 4; i++) {
+    let d = array(vec2f(1.0, 0.0), vec2f(0.0, 1.0), vec2f(-1.0, 0.0), vec2f(0.0, -1.0))[i];
+    // what lies right beside this spot
+    let q = clamp(px + vec2i(d), vec2i(0), most);
+    let z = textureLoad(l_depth, q, 0);
+    if (z <= 0.0) { rim = 1.0; continue; }
+    let r = place_of(vec2f(q) + 0.5, z);
+    // how far behind it lies, and how far from the plane of this face, in pixels
+    let behind = (dot(r, room.toward) - deep) / wide;
+    if (behind > 0.0) {
+      rim = max(rim, eased(4.0, 12.0, abs(dot(r, n) - flat_) / wide + behind * 0.2));
+      // a whole thing has its outline from however far it is seen
+      if (thing_of(textureLoad(l_what, q, 0).r) != thing_of(what)) { rim = max(rim, eased(1.5, 5.0, behind)); }
+    }
+    let m = unfolded(textureLoad(l_face, q, 0).xy);
+    rim = max(rim, eased(0.75, 0.25, dot(n, m)) * 0.7);
+    // the line between two parts lies on one side of it only, and gives way where the parts get narrow
+    let other = number_of(textureLoad(l_what, q, 0).r);
+    if (i < 2 && other != own) {
+      let back = number_of(textureLoad(l_what, clamp(px - vec2i(d * 3.0 * k), vec2i(0), most), 0).r);
+      let on = number_of(textureLoad(l_what, clamp(q + vec2i(d * 3.0 * k), vec2i(0), most), 0).r);
+      rim = max(rim, 0.85 - 0.35 * f32(back != own) - 0.35 * f32(on != other));
+    }
+    // what lies a little farther off, for the broad outline of a whole thing
+    let far_ = clamp(px + vec2i(round(d * 2.1 * k + shiver * k)), vec2i(0), most);
+    let y = textureLoad(l_depth, far_, 0);
+    if (y <= 0.0) { rim = 1.0; continue; }
+    rim = max(rim, eased(40.0, 130.0, (dot(place_of(vec2f(far_) + 0.5, y), room.toward) - deep) / wide));
+  }
+  return rim;
+}
+
+@fragment fn ink(@builtin(position) at: vec4f) -> @location(0) vec4f {
+  let px = vec2i(at.xy);
+  let z = textureLoad(l_depth, px, 0);
+  let tooth = textureSampleLevel(chance_, round_, at.xy / room.fine * 0.0066, 0.0).w;
+  if (z <= 0.0) {
+    return vec4f(mix(PAPER + 0.016 * tooth, NIGHT + 0.006 * tooth, room.night), 1.0);
+  }
+  let colour = textureLoad(l_colour, px, 0);
+  let n = unfolded(textureLoad(l_face, px, 0).xy);
+  let pen_ = textureLoad(l_ink, px, 0);
+  let what = textureLoad(l_what, px, 0).r;
+  let hand = hand_of(what);
+  let p = place_of(at.xy, z);
+
+  // light, as it is in nature
+  let turned_ = dot(n, room.sun);
+  var lit = lit_of(what);
+  let shone = turned_ > 0.0 && grey(room.sunlight) > 1e-6;
+  if (shone) { lit *= past_things(p, n, 0); }
+  var open = under_sky(p, n, 0);
+  if (room.next > 0.0) {
+    // the shade of what comes and goes takes as long as they do
+    let next = eased(0.25, 0.95, room.next);
+    if (shone) { lit = mix(lit, lit_of(what) * past_things(p, n, 1), next); }
+    open = mix(open, under_sky(p, n, 1), next);
+  }
+  open *= colour.a;
+  // the ground about lies in the sun by day. On the dark page it is night, or there is no ground
+  let level = room.sunlight * max(room.sun.z, 0.0) * (1.0 - room.night) + room.sky;
+  let from_sky = room.sky * (0.62 + 0.38 * n.z) * open;
+  // the ground about sends some of it back up
+  let from_ground = level * vec3f(0.30, 0.27, 0.22) * (0.5 - 0.5 * n.z) * (0.35 + 0.65 * open);
+  let through_ = through_of(what);
+  let light = room.sunlight * lit * max(turned_, 0.0) + from_sky + from_ground
+    + room.sunlight * lit * max(-turned_, 0.0) * through_;
+
+  let glows = hand == GLOWS;
+  let all = select(colour.rgb * light, light_out(colour), glows);
+  // on the dark page light is drawn together, one stop for about every three, so that a dark rock beside a melted one is seen
+  let c = shown(all * pow(max(grey(all), 1e-12), -0.36 * room.night) * room.exposure);
+  let tone = grey(c);
+  let loose = drift(at.xy);
+  let blot = loose.z;
+  // what comes to be is drawn as lines first, and then its colour runs in from one side
+  let ran = 0.5 + 0.5 * blot;
+  let laid = eased(0.0, 0.1, pen_.a * 1.52 - 0.42 - ran);
+  let begun = mix(eased(0.0, 0.1, pen_.a * 1.8 - ran * 0.8), 1.0, laid);
+
+  // the wash
+  let night = room.night;
+  var step_ = mix(tone, washes(clamp(tone + 0.045 * blot, 0.0, 1.0), 5.0), 0.65);
+  var hue = max(mix(vec3f(1.0), c / max(tone, 0.02), 1.30), vec3f(0.0));
+
+  // the lines: by day they are thicker where it is darker, and on the dark page where it is brighter
+  let much = mix(0.80 * eased(0.70, 0.06, tone), eased(0.02, 0.75, tone), night);
+  var rim = pen_.b;
+  if (!is_lined(what)) { rim = outline(px, p, n, what, loose.xy * 0.7); }
+  let line = max(ink_of(pen_.rg, much, press_of(loose)), rim * mix(1.0, 0.75, night)) * begun;
+
+  hue = mix(vec3f(1.0), hue, laid);
+  step_ = mix(select(0.92, 0.10, night > 0.5), step_, laid);
+
+  // by day
+  let bright = eased(0.55, 0.95, tone);
+  let deep = mix(0.40, 1.0, eased(0.0, 0.86, step_));
+  let cool = mix(vec3f(0.74, 0.80, 1.10), vec3f(1.02, 0.995, 0.95), eased(0.15, 0.60, step_));
+  let strong = clamp((0.92 + 0.16 * blot) * mix(1.0, 0.55, bright), 0.0, 1.1);
+  var day = PAPER * mix(vec3f(1.0), hue, strong) * deep * cool + 0.016 * tooth;
+  let nib = mix(INK, INK * 0.6 + 0.16 * hue * vec3f(0.9, 0.55, 0.45), 0.55);
+  day = mix(day, nib, clamp(line, 0.0, 1.0) * 0.94);
+
+  // on the dark page
+  let shine = clamp(hue, vec3f(0.0), vec3f(2.2));
+  // what glows is painted at full strength, and what is only lit leaves room for the lines
+  var dark = NIGHT + shine * step_ * select(vec3f(0.58, 0.58, 0.62), vec3f(1.12), glows) + 0.006 * tooth;
+  dark = mix(dark, mix(CHALK, shine, 0.45) * (0.42 + tone), clamp(line, 0.0, 1.0) * 0.9 * eased(0.0, 0.10, tone + 0.03));
+
+  return vec4f(mix(day, dark, night), 1.0);
+}
+`,st=`// What the pen has to know of every pixel. Everything that is drawn is first laid down here, whether it comes from a model
+// or from a plate that was made before. Light and ink are added once, over all of it.
+
+struct Layers {
+  /// The colour without any light, and how open the spot is to the sky.
+  @location(0) colour: vec4f,
+  /// Which way it faces.
+  @location(1) face: vec2f,
+  /// The line of the pen that is nearest to it, in two numbers (see \`told\`), how much of an outline there is, and how far the
+  /// spot has come to be.
+  @location(2) ink: vec4f,
+  /// What it is: see \`named\`.
+  @location(3) what: u32,
+}
+
+/// The same for a dot of a plate, before anyone has looked for its outlines. It says nothing about ink, because a plate is
+/// looked at from many heights, and lines are as broad on the screen from all of them.
+struct Raw {
+  @location(0) colour: vec4f,
+  @location(1) face: vec2f,
+  @location(2) what: u32,
+  /// Metres above the sea.
+  @location(3) high: f32,
+  /// How far it has come to be, and when it changes while one date gives way to the next.
+  @location(4) made: vec2f,
+  /// Along what the lines run: see \`ruling\`.
+  @location(5) rule: vec4u,
+}
+
+/// The number of the thing and of its part, the hand that draws it, how rough it is, how much light comes through it, how much
+/// of the Sun reaches it past what is not in the picture of the shade, and whether its outline is known already.
+fn named(number: u32, part: u32, hand: u32, rough: f32, through: f32, lit: f32, lined: bool) -> u32 {
+  // things that lie side by side almost never get the same number, and nor do two parts of one thing. No thing gets 0, which
+  // is nothing at all
+  let mixed_ = part * 0x9e3779b1u;
+  return ((number % 63u + 1u) << 26u) | (((mixed_ ^ (mixed_ >> 11u)) >> 6u) & 0x3ff0000u) | (hand & 7u)
+    | (sixteenth(rough) << 3u) | (sixteenth(through) << 7u) | (sixteenth(lit) << 11u) | (select(0u, 1u, lined) << 15u);
+}
+/// The hand of what glows. It has all its light already, and \`colour\` holds that and not what the thing is made of.
+const GLOWS = 7u;
+
+/// Any light in four numbers of 8 bits: its colour, and how strong it is in doublings. \`odd\` is a number from 0 to 1 of the
+/// pixel's own, so that no steps are seen.
+fn light_in(light: vec3f, odd: f32) -> vec4f {
+  let most = max(max(light.r, light.g), max(light.b, 1e-6));
+  return vec4f(light / most, (log2(most) + 14.0) / 28.0 + (odd - 0.5) / 255.0);
+}
+fn light_out(v: vec4f) -> vec3f { return v.rgb * exp2(v.a * 28.0 - 14.0); }
+
+fn sixteenth(x: f32) -> u32 { return u32(clamp(x, 0.0, 1.0) * 15.0 + 0.5); }
+fn hand_of(what: u32) -> u32 { return what & 7u; }
+fn rough_of(what: u32) -> f32 { return f32((what >> 3u) & 15u) / 15.0; }
+fn through_of(what: u32) -> f32 { return f32((what >> 7u) & 15u) / 15.0; }
+fn lit_of(what: u32) -> f32 { return f32((what >> 11u) & 15u) / 15.0; }
+fn is_lined(what: u32) -> bool { return (what & 0x8000u) != 0u; }
+/// The thing and its part in one number, and the thing alone.
+fn number_of(what: u32) -> u32 { return what >> 16u; }
+fn thing_of(what: u32) -> u32 { return what >> 26u; }
+`,ct=`// The light that falls on gas and on strokes.
+
+/// The light of the lamp at a point. A lamp far away gives the same everywhere. One that stands inside the thing gives more
+/// the closer the point is to it.
+fn sunlight(p: vec3f) -> vec3f {
+  let d = p - lamp.at;
+  return lamp.light * (max(dot(lamp.at, lamp.at), 1.0) / max(dot(d, d), lamp.radius * lamp.radius));
+}
+fn skylight(n: vec3f) -> vec3f { return room.sky * (0.62 + 0.38 * n.z); }
+`,lt=`// The numbers of measured maps. A tile has 256 steps along a side, a number at each end, and one more on every side for the
+// slope. They are whole numbers, because those lose nothing on the way. A chip cannot mix them, so they are mixed here.
+
+/// How a spot of a cell is found in a tile. A cell may be shown from the tile of a coarser one that holds it.
+struct Look {
+  /// Where the cell begins: a whole number of numbers, and the part of a step that is left.
+  whole: vec2u,
+  part: vec2f,
+  /// How many steps of the tile the cell is wide.
+  scale: f32,
+  /// A number is \`(middle + whole) * step\`.
+  step: f32,
+  /// The layer, and in the upper bits how the numbers go together: see \`NEAREST_ONE\` and \`COLOURS\`. Less than 0 if there is no
+  /// tile.
+  layer: i32,
+  /// How far it has taken the place of what was there before it came.
+  fresh: f32,
+  middle: vec4f,
+}
+@group(2) @binding(1) var<storage, read> looks: array<Look>;
+@group(2) @binding(2) var plain_: sampler;
+
+/// Numbers that have no mean, so that only the closest one counts.
+const NEAREST_ONE = 1;
+/// Colours as the eye sees them, 0 to 255. Their light is mixed.
+const COLOURS = 2;
+
+const TILE = 259;
+const NONE = -32768;
+/// For each map and each date there are four grains to read from. Each is twice as coarse as the one before.
+const GRAINS = 4u;
+const LONG_AGO = 1e10;
+
+/// The cell that is being drawn, and how far a spot moves on it for a metre to the east and one to the north.
+var<private> cell_: u32;
+var<private> by_: mat2x2f;
+
+/// Which grain a spot is read from, and how much of it is shown. The rest is shown of the next one. It follows from how far
+/// apart the spots are that are asked for, so nothing is ever read more finely than it can be seen.
+fn grain_of(step: f32) -> vec2f {
+  let d = log2(max(step, 1e-9) / patches[cell_].grain);
+  let k = max(ceil(d - 0.5), 0.0);
+  if (k >= f32(GRAINS - 1u)) { return vec2f(f32(GRAINS - 1u), 1.0); }
+  return vec2f(k, eased(0.0, 0.35, k + 0.5 - d));
+}
+
+/// The number of a tile that lies before a spot, counted from the corner of the tile, and how far behind it the spot lies.
+struct Near { i: vec2i, f: vec2f }
+fn near_in(l: Look, spot: vec2f) -> Near {
+  let q = l.part + spot * l.scale;
+  let begins = vec2i(l.whole) % TILE;
+  let i = clamp(vec2i(floor(q)) + begins, vec2i(1), vec2i(TILE - 3));
+  return Near(i, q - vec2f(i - begins));
+}
+
+/// Light from the number of a colour.
+fn light_of(v: vec4f) -> vec4f {
+  let c = clamp(v / 255.0, vec4f(0.0), vec4f(1.0));
+  return select(pow((c + 0.055) / 1.055, vec4f(2.4)), c / 12.92, c <= vec4f(0.04045));
+}
+
+/// Four by four numbers round a spot, in rows. \`base\` is taken off each, so that nothing of a slope is lost in high ground.
+fn rows_of(tiles: texture_2d_array<i32>, l: Look, band: i32, i: vec2i, usual: f32, base: f32) -> mat4x4f {
+  let first = vec2i(l.whole) / TILE * TILE + i;
+  let one = 1.0 / vec2f(textureDimensions(tiles).xy);
+  let layer = (l.layer & 0xffff) + band;
+  let middle = l.middle[band] * l.step;
+  let colours = (l.layer >> 16u) == COLOURS;
+  var g: array<vec4f, 4>;
+  for (var k = 0; k < 4; k++) {
+    let v = textureGather(0, tiles, plain_, vec2f(first + vec2i(k & 1, k >> 1u) * 2) * one, layer);
+    var n = vec4f(v) * l.step + (middle - base);
+    if (colours) { n = light_of(vec4f(v) * l.step + middle) - base; }
+    g[k] = select(n, vec4f(usual - base), v == vec4i(NONE));
+  }
+  return mat4x4f(
+    vec4f(g[0].wz, g[1].wz), vec4f(g[0].xy, g[1].xy), vec4f(g[2].wz, g[3].wz), vec4f(g[2].xy, g[3].xy),
+  );
+}
+
+/// How much each of four numbers in a row counts for a spot between the second and the third, and how that changes from there.
+/// With \`soft\` at 0 it is as sharp as the numbers allow. With 1 it bends so smoothly that no kink shows from close by.
+fn taps(f: f32, soft: f32) -> mat2x4f {
+  let first = f < 0.5;
+  let t = select(f - 1.0, f, first);
+  let p = vec3f(0.5 * (0.5 - t) * (0.5 - t), 0.75 - t * t, 0.5 * (0.5 + t) * (0.5 + t));
+  let dp = vec3f(t - 0.5, -2.0 * t, t + 0.5);
+  let w = select(vec4f(0.0, p), vec4f(p, 0.0), first);
+  let d = select(vec4f(0.0, dp), vec4f(dp, 0.0), first);
+  let g = 1.0 - f;
+  let c = vec4f(g * g * g, 4.0 - 6.0 * f * f + 3.0 * f * f * f, 4.0 - 6.0 * g * g + 3.0 * g * g * g, f * f * f) / 6.0;
+  let dc = vec4f(-g * g, 3.0 * f * f - 4.0 * f, 4.0 * g - 3.0 * g * g, f * f) * 0.5;
+  return mat2x4f(mix(w, c, soft), mix(d, dc, soft));
+}
+
+/// The number at a spot among four by four, and how much it changes for each metre to the east and to the north.
+fn mixed_from(rows: mat4x4f, f: vec2f, scale: f32, base: f32, step: f32) -> vec3f {
+  let wide = patches[cell_].grain * 256.0 / scale;
+  let soft = clamp(wide / step - 1.0, 0.0, 1.0);
+  let x = taps(f.x, soft);
+  let y = taps(f.y, soft);
+  let along = x[0] * rows;
+  let slope = vec2f(dot(x[1] * rows, y[0]), dot(along, y[1])) * scale;
+  return vec3f(base + dot(along, y[0]), slope * by_);
+}
+fn base_of(l: Look, band: i32) -> f32 {
+  return select(l.middle[band] * l.step, 0.0, (l.layer >> 16u) == COLOURS);
+}
+
+/// What one tile says at a spot. \`usual\` stands where nobody measured.
+fn read_tile(tiles: texture_2d_array<i32>, l: Look, band: i32, usual: f32, at: Ground) -> vec3f {
+  if (l.layer < 0) { return vec3f(usual, 0.0, 0.0); }
+  if ((l.layer >> 16u) == NEAREST_ONE) {
+    let i = clamp(vec2i(round(l.part + at.spot * l.scale)) + vec2i(l.whole) % TILE, vec2i(0), vec2i(TILE - 1));
+    let v = textureLoad(tiles, vec2i(l.whole) / TILE * TILE + i, (l.layer & 0xffff) + band, 0).r;
+    return vec3f(select((l.middle[band] + f32(v)) * l.step, usual, v == NONE), 0.0, 0.0);
+  }
+  let n = near_in(l, at.spot);
+  let base = base_of(l, band);
+  return mixed_from(rows_of(tiles, l, band, n.i, usual, base), n.f, l.scale, base, at.step);
+}
+
+/// The dates that a map is told for: how far this one lies from the first to the second, 0 to 1, how many years are left to the
+/// second, and how many have gone by since the first.
+fn gone_over(age: vec4f, date: vec4f) -> vec4f {
+  return select(select(vec4f(0.0), vec4f(1.0), age >= vec4f(date.y)), vec4f(date.x), age < vec4f(0.0));
+}
+
+/// The same between two dates. \`ages\` says for each number how many years before the second date its place was made anew. Each
+/// number is taken from the one date or the other before they are mixed, so what is mixed is the ground of one moment.
+fn read_grain(
+  tiles: texture_2d_array<i32>, ages: texture_2d_array<i32>, first: u32, first_age: i32, band: i32, usual: f32,
+  at: Ground, date: vec4f,
+) -> vec3f {
+  let a = looks[first];
+  let b = looks[first + GRAINS];
+  if (date.x <= 0.0 || b.layer < 0) { return read_tile(tiles, a, band, usual, at); }
+  if (a.layer < 0) { return read_tile(tiles, b, band, usual, at); }
+  var gone = date.x;
+  if (first_age >= 0) {
+    let s = looks[first_age];
+    if (s.layer >= 0 && a.scale == b.scale && s.scale == b.scale && (a.layer >> 16u) != NEAREST_ONE) {
+      let n = near_in(a, at.spot);
+      let base = base_of(a, band);
+      var rows = rows_of(tiles, a, band, n.i, usual, base);
+      let next = rows_of(tiles, b, band, n.i, usual, base);
+      let age = rows_of(ages, s, 0, n.i, -1.0, 0.0);
+      for (var r = 0; r < 4; r++) { rows[r] = mix(rows[r], next[r], gone_over(age[r], date)); }
+      return mixed_from(rows, n.f, a.scale, base, at.step);
+    }
+    gone = gone_over(vec4f(read_tile(ages, s, 0, -1.0, at).x), date).x;
+  }
+  return mix(read_tile(tiles, a, band, usual, at), read_tile(tiles, b, band, usual, at), gone);
+}
+
+/// What a map says at a spot, from the grain that can be seen there. \`first\` is the first of its looks.
+fn read_map(
+  tiles: texture_2d_array<i32>, ages: texture_2d_array<i32>, first: u32, first_age: i32, band: i32, usual: f32,
+  at: Ground, date: vec4f,
+) -> vec3f {
+  let grain = grain_of(at.step);
+  let k = u32(grain.x);
+  let own = read_grain(tiles, ages, first + k, first_age + i32(k), band, usual, at, date);
+  var fresh = looks[first + k].fresh;
+  if (date.x > 0.0) { fresh = min(fresh, looks[first + GRAINS + k].fresh); }
+  let much = grain.y * fresh;
+  if (much >= 1.0 || k == GRAINS - 1u) { return own; }
+  // where there is nothing finer, two grains are the same tile
+  if (is_next(first + k) && (date.x <= 0.0 || is_next(first + GRAINS + k))) { return own; }
+  return mix(read_grain(tiles, ages, first + k + 1u, first_age + i32(k) + 1, band, usual, at, date), own, much);
+}
+fn is_next(i: u32) -> bool {
+  return looks[i].layer == looks[i + 1u].layer && all(looks[i].whole == looks[i + 1u].whole);
+}
+
+/// How many years ago the ground of a spot was made anew.
+fn read_ago(ages: texture_2d_array<i32>, first: u32, at: Ground, date: vec4f) -> f32 {
+  let k = u32(grain_of(at.step).x);
+  if (date.x > 0.0) {
+    let next = read_tile(ages, looks[first + GRAINS + k], 0, -1.0, at).x;
+    if (next >= date.y) { return next - date.y; }
+  }
+  let age = read_tile(ages, looks[first + k], 0, -1.0, at).x;
+  return select(age + date.z, LONG_AGO, age < 0.0);
+}
+`,ut=`// Joins several volumes along each line of sight. Two clouds may lie inside each other: where they do, each takes from the
+// light of the other. Between two marks a volume is taken to be even.
+
+@group(1) @binding(0) var lights: texture_2d_array<f32>;
+@group(1) @binding(1) var marks: texture_2d_array<f32>;
+
+struct Seen { @location(0) light: vec4f, @location(1) marks: vec4f }
+@vertex fn whole(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  return vec4f(vec2f(f32((i << 1u) & 2u), f32(i & 2u)) * 2.0 - 1.0, 0.0, 1.0);
+}
+
+@fragment fn mingle(@builtin(position) at: vec4f) -> Seen {
+  let px = vec2u(at.xy);
+  let count = min(textureNumLayers(lights), MOST);
+  var light: array<vec4f, MOST>;
+  var mark: array<vec4f, MOST>;
+  var stops: array<f32, 4 * MOST>;
+  var n = 0u;
+  for (var i = 0u; i < count; i++) {
+    light[i] = textureLoad(lights, px, i, 0);
+    mark[i] = textureLoad(marks, px, i, 0);
+    for (var k = 0u; k < 4u; k++) {
+      let v = mark[i][k];
+      if (v >= NEVER) { continue; }
+      // put in its place among those that are there
+      var j = n;
+      while (j > 0u && stops[j - 1u] > v) { stops[j] = stops[j - 1u]; j--; }
+      stops[j] = v;
+      n++;
+    }
+  }
+  if (n == 0u) { return Seen(vec4f(0.0, 0.0, 0.0, 1.0), vec4f(NEVER)); }
+  var sum = vec3f(0.0);
+  var through = 1.0;
+  var out = vec4f(stops[0], NEVER, NEVER, stops[n - 1u]);
+  for (var j = 1u; j < n; j++) {
+    let a = stops[j - 1u];
+    let b = stops[j];
+    if (b <= a) { continue; }
+    var lost = 0.0;
+    var gives = vec3f(0.0);
+    for (var i = 0u; i < count; i++) {
+      if (mark[i].x >= NEVER) { continue; }
+      let x = left_at(light[i].w, mark[i], a);
+      let y = left_at(light[i].w, mark[i], b);
+      let own = log(max(x, 1e-6) / max(y, 1e-6));
+      lost += own;
+      // of its light, as much as it hides here, or by length where it hides next to nothing
+      let share = select((x - y) / max(1.0 - light[i].w, 1e-6), (b - a) / (mark[i].w - mark[i].x), light[i].w > 0.999);
+      let there = a >= mark[i].x && b <= mark[i].w;
+      if (there) { gives += light[i].rgb * share * select(own / max(x - y, 1e-6), 1.0, own < 1e-3); }
+    }
+    let kept = select((1.0 - exp(-lost)) / max(lost, 1e-6), 1.0, lost < 1e-3);
+    sum += through * gives * kept;
+    through *= exp(-lost);
+    if (out.y == NEVER && through < FIRST) { out.y = b; }
+    if (out.z == NEVER && through < BACK) { out.z = b; }
+  }
+  return Seen(vec4f(sum, through), out);
+}
+`,dt=`// Lays the page down from its plates. For every pixel it finds the plate and the dot in it, and works out the ink for just
+// this height above the ground. So lines are as sharp and as broad on the screen from every height, and they lie still.
+
+struct Sheet {
+  /// Where the top left corner of the picture is, in dots, counted from the first plate of this sheet.
+  corner: vec2f,
+  /// How many dots a pixel is wide.
+  step: f32,
+  /// How much of this sheet is shown. The rest is shown of the one after it.
+  much: f32,
+  /// How many plates there are across and down, and where the first of them stands in the list.
+  across: u32,
+  down: u32,
+  first: u32,
+  /// How many metres a dot is wide.
+  metres: f32,
+  /// Where the slanted lines begin, in dots.
+  slanted: f32,
+}
+struct Sheets {
+  /// The ground as it is, in one level or two, and then the same of the next date.
+  sheets: array<Sheet, 4>,
+  /// For each plate of a sheet: its place in the stack, or less than 0 if there is none, how large a dot of this sheet is in
+  /// its own, and where the square begins in it. A square may be shown from a coarser plate until its own is ready.
+  plates: array<vec4f, 1024>,
+}
+@group(1) @binding(0) var<uniform> page: Sheets;
+@group(1) @binding(1) var p_colour: texture_2d_array<f32>;
+@group(1) @binding(2) var p_high: texture_2d_array<u32>;
+@group(1) @binding(3) var p_ink: texture_2d_array<f32>;
+@group(1) @binding(4) var p_rule: texture_2d_array<u32>;
+
+struct Laid {
+  @location(0) colour: vec4f,
+  @location(1) face: vec2f,
+  @location(2) ink: vec4f,
+  @location(3) what: u32,
+  @builtin(frag_depth) depth: f32,
+}
+struct Read {
+  here: bool,
+  colour: vec4f,
+  face: vec3f,
+  ink: vec4f,
+  what: u32,
+  depth: f32,
+  /// Metres above the sea.
+  high: f32,
+  /// When it changes, while one date gives way to the next.
+  turn: f32,
+}
+
+@vertex fn whole(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  return vec4f(f32(i & 1u) * 4.0 - 1.0, f32(i >> 1u) * 4.0 - 1.0, 0.0, 1.0);
+}
+
+/// How much ink an outline leaves. \`near\` is 1 on the line and 0 so far from it that nothing is known, \`half\` is half its
+/// width in pixels, and \`px\` how many pixels a dot is wide.
+fn outlined(near: f32, half: f32, px: f32) -> f32 {
+  let d = (1.0 - near) * NEAREST;
+  // between two dots a line looks a little farther away than it is
+  return stroke(sqrt(max(d * d - 0.17, 0.0)) * px, half) * clamp(near * 12.0, 0.0, 1.0);
+}
+
+/// Which plate of a sheet lies under a spot, counted from its first one, and less than 0 if there is none.
+fn under(sheet: Sheet, d: vec2f) -> i32 {
+  let cell = floor(d / vec2f(DOTS, ROWS));
+  if (any(cell < vec2f(0.0)) || cell.x >= f32(sheet.across) || cell.y >= f32(sheet.down)) { return -1; }
+  return i32(cell.y) * i32(sheet.across) + i32(cell.x);
+}
+
+fn read(sheet: Sheet, px: vec2f, loose: vec4f) -> Read {
+  var o: Read;
+  let d = sheet.corner + px * sheet.step;
+  let k = under(sheet, d);
+  if (k < 0) { return o; }
+  let plate = page.plates[sheet.first + u32(k)];
+  if (plate.x < 0.0) { return o; }
+  let size = vec2f(DOTS, ROWS);
+  let q = plate.zw + (d - floor(d / size) * size) * plate.y;
+  let layer = i32(plate.x);
+  let i = vec2i(floor(q)) + RIM;
+  let high = textureLoad(p_high, i, layer, 0).rg;
+  o.what = high.y & 0xffffu;
+  if (o.what == 0u) { return o; }
+  o.here = true;
+
+  let uv = (q + f32(RIM)) / vec2f(textureDimensions(p_colour).xy);
+  o.colour = textureSampleLevel(p_colour, smooth_, uv, layer, 0.0);
+  let kept = textureSampleLevel(p_ink, smooth_, uv, layer, 0.0);
+  o.face = unfolded((vec2f(f32(high.y >> 24u), f32((high.y >> 16u) & 255u)) - 127.0) / 127.0);
+
+  // the face goes on from the middle of the dot to this pixel, as a plane
+  let off = (fract(q) - 0.5) * vec2f(1.0, -1.0);
+  let by = min(dot(o.face, room.toward), -0.08);
+  let right = room.right - room.toward * dot(o.face, room.right) / by;
+  let up = room.up - room.toward * dot(o.face, room.up) / by;
+  // in dots of this sheet
+  let tall = bitcast<f32>(high.x) / sheet.metres + clamp(right.z * off.x + up.z * off.y, -2.0, 2.0) / plate.y;
+
+  let on = (px - 0.5 * room.size) * vec2f(1.0, -1.0);
+  o.high = tall * sheet.metres;
+  let from_middle = tall - room.base / sheet.metres;
+  let far = (from_middle / sheet.step - room.up.z * on.y) / room.toward.z;
+  let wide = 2.0 / (room.high * room.size.y);
+  o.depth = room.deep.x + room.deep.y * far * wide;
+
+  // the lines on its face
+  var line = NO_LINE;
+  if (hand_of(o.what) != BARE) {
+    let rule = textureLoad(p_rule, min(i, vec2i(textureDimensions(p_rule).xy) - 1), layer * RULED, 0);
+    if (rule.z != 0u) {
+      let a = unruled(rule.x, rule.z, off * vec2f(1.0, -1.0));
+      let b = unruled(rule.y, rule.w, off * vec2f(1.0, -1.0));
+      let px_ = sheet.step * plate.y;
+      line = own_lines(vec2f(a.x, a.y * px_), vec2f(b.x, b.y * px_), loose);
+    } else {
+      // where it is on the plan, in dots
+      let ground = vec3f(d.x, -d.y / SLANT - tall * LEAN, tall);
+      let slanted = sheet.slanted + dot(ground, SLANTED);
+      line = level_lines(
+        vec2f(tall * sheet.metres, length(vec2f(right.z, up.z)) * sheet.step * sheet.metres),
+        vec2f(slanted, length(vec2f(dot(right, SLANTED), dot(up, SLANTED))) * sheet.step),
+        level_of(o.face), loose,
+      );
+    }
+  }
+  // the outline of a whole thing is broad, and the lines inside it are fine. A pen presses now more and now less
+  let wide_dot = 1.0 / (sheet.step * plate.y);
+  let press = (1.0 + 0.35 * loose.z) * room.fine;
+  let outline = max(outlined(kept.x, 0.85 * press, wide_dot), 0.9 * outlined(kept.y, 0.30 * press, wide_dot));
+  o.ink = vec4f(line, outline, kept.z);
+  o.turn = kept.w;
+  return o;
+}
+
+/// The ground at one date. Two sheets may show the same thing, one of them finer. Only their colours and outlines are not
+/// quite the same, and those go over from one to the other.
+fn ground_at(date: u32, px: vec2f, loose: vec4f) -> Read {
+  var a = read(page.sheets[date], px, loose);
+  let much = page.sheets[date].much;
+  if (much < 1.0) {
+    let b = read(page.sheets[date + 1u], px, loose);
+    if (!a.here) { return b; }
+    if (b.here) {
+      a.colour = mix(b.colour, a.colour, much);
+      a.ink = vec4f(a.ink.xy, mix(b.ink.zw, a.ink.zw, much));
+    }
+  }
+  return a;
+}
+
+/// Whether a spot is shown from another plate at the next date.
+fn changes(px: vec2f) -> bool {
+  let sheet = page.sheets[0];
+  let k = under(sheet, sheet.corner + px * sheet.step);
+  return k >= 0 && any(page.plates[sheet.first + u32(k)] != page.plates[page.sheets[2].first + u32(k)]);
+}
+
+/// The next date is drawn over this one. First come the lines of what is new, and then its colour runs in from somewhere. Each
+/// thing has its own moment for it.
+fn redrawn(a: Read, b: Read, loose: vec4f) -> Read {
+  // whatever stands higher is what comes or goes
+  let turn = select(b.turn, a.turn, a.here && (!b.here || a.high > b.high + 0.2));
+  let t = clamp((room.next - 0.55 * turn) / 0.45, 0.0, 1.0);
+  let ran = 0.5 + 0.5 * loose.z;
+  let drawn = eased(0.0, 0.2, t * 1.8 - ran * 0.6);
+  let laid = eased(0.0, 0.2, t * 1.8 - 0.6 - ran);
+  var o = a;
+  if (laid > 0.5 || !a.here) { o = b; }
+  if (a.here && b.here) { o.colour = mix(a.colour, b.colour, laid); }
+  o.ink.z = max(a.ink.z * (1.0 - laid), b.ink.z * drawn);
+  return o;
+}
+
+@fragment fn lay(@builtin(position) at: vec4f) -> Laid {
+  let loose = drift(at.xy);
+  var a = ground_at(0u, at.xy, loose);
+  if (room.next > 0.0 && changes(at.xy)) { a = redrawn(a, ground_at(2u, at.xy, loose), loose); }
+  if (!a.here) { discard; }
+  return Laid(a.colour, folded(a.face), a.ink, a.what, a.depth);
+}
+`,en=`// Where a pen would go over a surface. The lines lie on the thing, and stay there while the view moves.
+//
+// A line runs along all spots where the \`rule\` of the surface is the same number. On the screen the lines are about
+// \`APART\` apart. When the view comes closer they draw apart, and a new one grows between every two. So their number never
+// jumps, and none of them ever moves.
+
+/// The line that is nearest to a spot: how many pixels away it is, and how far it has grown, 0 to 1.
+///
+/// \`s\` is the rule at this spot, and \`grade\` how much it changes from one pixel to the next.
+fn ruled(s: f32, grade: f32, sway: f32) -> vec2f {
+  let level = log2(max(grade * APART * room.fine, 1e-30));
+  let whole = floor(level);
+  let size = exp2(whole + 1.0);
+  let px = size / max(grade, 1e-30);
+  // every second line is a young one
+  let away = 0.5 - abs(fract(s / size + sway) - 0.5);
+  let young = 1.0 - (level - whole);
+  if (away * max(young, 1e-3) <= 0.5 - away) { return vec2f(away * px, 1.0); }
+  return vec2f((0.5 - away) * px, young);
+}
+
+/// When there is a line: always, only in the shade, or only where it is darkest.
+const ALWAYS = 0u;
+const IN_SHADE = 1u;
+const IN_DARK = 2u;
+
+/// A line in two numbers from 0 to 1: how far away it is, and how far it has grown together with when there is one.
+fn told(line: vec2f, much: f32, when: u32) -> vec2f {
+  return vec2f(clamp(line.x / (APART * room.fine), 0.0, 1.0),
+    (f32(when) * 64.0 + floor(clamp(line.y * much, 0.0, 1.0) * 63.0 + 0.5)) / 255.0);
+}
+const NO_LINE = vec2f(1.0, 0.0);
+
+/// How much ink there is at a spot, from what was told of the line that is nearest to it. \`dark\` is how dark it is there, and
+/// \`press\` how hard the pen is pressed: 1 on average.
+fn ink_of(told_: vec2f, dark: f32, press: f32) -> f32 {
+  let code = u32(told_.y * 255.0 + 0.5);
+  let much = array(dark, 1.2 * dark - 0.28, 1.7 * dark - 0.95, 0.0)[code >> 6u] * f32(code & 63u) / 63.0;
+  return stroke(told_.x * APART * room.fine, 0.33 * APART * room.fine * press * max(much, 0.0));
+}
+/// How much of a pixel lies under a stroke. \`away\` is how far its middle is from that of the stroke, and \`half\` half the width
+/// of the stroke. A stroke that is finer than a pixel is a faint one.
+fn stroke(away: f32, half: f32) -> f32 {
+  return clamp(half - away + 0.5, 0.0, min(1.0, 2.0 * half));
+}
+
+/// Lines cross others only where it is darkest, and give way to them wherever the two meet.
+fn crossed(first: vec2f, second: vec2f, when: u32) -> vec2f {
+  if (first.x < 0.16 * APART * room.fine * first.y || first.x < second.x) { return told(first, 1.0, when); }
+  return told(second, 1.0, IN_DARK);
+}
+
+/// A slant that lines take on level ground, where lines of one height would run apart.
+const SLANTED = vec3f(0.9056, 0.3522, 0.2362);
+
+/// Lines of one height. On level ground the slanted ones take over, but only in the shade, so that a shadow stands out on it.
+/// Each measure comes with its change from one pixel to the next, and \`level_\` says how level the ground is.
+fn level_lines(high: vec2f, slanted: vec2f, level_: f32, loose: vec4f) -> vec2f {
+  let sway = sway_of(loose);
+  let other = ruled(slanted.x, slanted.y, -sway);
+  if (level_ > 0.5) { return told(other, 2.0 * level_ - 1.0, IN_SHADE); }
+  var first = ruled(high.x, high.y, sway);
+  first.y *= 1.0 - 2.0 * level_;
+  return crossed(first, other, ALWAYS);
+}
+
+/// Lines along a rule that the surface gives, and those that cross them.
+fn own_lines(first: vec2f, second: vec2f, loose: vec4f) -> vec2f {
+  let sway = sway_of(loose);
+  if (second.x > 1e29) { return told(ruled(first.x, first.y, sway), 1.0, ALWAYS); }
+  return crossed(ruled(first.x, first.y, sway), ruled(second.x, second.y, -sway), ALWAYS);
+}
+
+/// No line is quite straight, and none is quite even.
+fn sway_of(loose: vec4f) -> f32 { return 0.13 * loose.x; }
+fn press_of(loose: vec4f) -> f32 { return 1.0 + 0.45 * loose.y; }
+
+fn level_of(n: vec3f) -> f32 { return eased(0.86, 0.97, abs(n.z)); }
+
+/// A rule in four numbers of 16 bits, for a dot of a plate. The rule may be any number, however large. A chip could not
+/// keep all of it exactly enough, but the pen only needs to know where between two lines a dot lies. So whole rounds are left
+/// out. A round is a power of two, and always many lines wide.
+///
+/// \`right\` and \`down\` say how much it changes from one dot to the next.
+fn ruling(s: vec2f, right: vec2f, down: vec2f) -> vec4u {
+  if (s.x > 1e29) { return vec4u(0u); }
+  let a = ruling_of(s.x, vec2f(right.x, down.x));
+  let b = ruling_of(s.y, vec2f(right.y, down.y));
+  return vec4u(a.x, b.x, a.y, b.y);
+}
+fn ruling_of(s: f32, per: vec2f) -> vec2u {
+  let grade = u32(clamp(round((log2(max(length(per), 1e-20)) + 20.0) * 8.0), 1.0, 255.0));
+  let round_ = exp2(floor(f32(grade) / 8.0) - 12.0);
+  let way = u32(round((atan2(per.y, per.x) / 6.283185 + 1.0) * 256.0)) & 255u;
+  return vec2u(u32(floor(fract(s / round_) * 65536.0)) & 0xffffu, (grade << 8u) | way);
+}
+/// The rule so far from the middle of the dot, less whole rounds, and how much it changes from one dot to the next.
+fn unruled(at: u32, how: u32, off: vec2f) -> vec2f {
+  let grade = f32(how >> 8u) / 8.0;
+  let per = exp2(grade - 20.0);
+  let way = f32(how & 255u) / 256.0 * 6.283185;
+  return vec2f((f32(at) + 0.5) / 65536.0 * exp2(floor(grade) - 12.0) + per * dot(vec2f(cos(way), sin(way)), off), per);
+}
+`,tn=`// Makes a plate from what was laid down for it. A plate is a square of the ground as the one angle sees it. It is made
+// once and looked at many times, so all that can be found out beforehand is found out here: above all, where its outlines
+// are. The room in here is that of the plate, and lengths are told in dots.
+//
+// A dot is seldom all of one kind. So a plate gets better when it is laid down more than once, each time moved aside by a
+// part of a dot, and the mean of all is kept.
+
+@group(1) @binding(0) var r_colour: texture_2d<f32>;
+@group(1) @binding(1) var r_face: texture_2d<f32>;
+@group(1) @binding(2) var r_what: texture_2d<u32>;
+@group(1) @binding(3) var r_high: texture_2d<f32>;
+@group(1) @binding(4) var r_made: texture_2d<f32>;
+@group(1) @binding(5) var r_rule: texture_2d<u32>;
+@group(2) @binding(0) var r_pairs: texture_2d<f32>;
+@group(2) @binding(1) var r_crowd: texture_2d<f32>;
+@group(2) @binding(2) var s_colour: texture_2d<f32>;
+@group(2) @binding(3) var s_face: texture_2d<f32>;
+@group(2) @binding(4) var s_lines: texture_2d<f32>;
+@group(2) @binding(5) var s_here: texture_2d<f32>;
+
+@vertex fn whole(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
+  return vec4f(f32(i & 1u) * 4.0 - 1.0, f32(i >> 1u) * 4.0 - 1.0, 0.0, 1.0);
+}
+
+/// One dot: where it is, counted in dots from the middle of the plate, and how far along the line of sight.
+struct Dot { at: vec3f, far: f32, face: vec3f, what: u32 }
+
+fn dot_at(i: vec2i) -> Dot {
+  var o: Dot;
+  o.what = textureLoad(r_what, i, 0).r;
+  if (o.what == 0u) { return o; }
+  let on = (vec2f(i) + 0.5 - 0.5 * room.size) * vec2f(1.0, -1.0);
+  let high = (textureLoad(r_high, i, 0).r - room.base) * DOTS / room.metres;
+  o.far = (high - room.up.z * on.y) / room.toward.z;
+  o.at = room.right * on.x + room.up * on.y + room.toward * o.far;
+  o.face = unfolded(textureLoad(r_face, i, 0).xy);
+  return o;
+}
+
+/// How strong a line there is between two dots that lie side by side: a broad one round a whole thing, and a fine one where
+/// a face turns away or where two parts meet.
+fn between(a: Dot, b: Dot) -> vec2f {
+  if (a.what == 0u && b.what == 0u) { return vec2f(0.0); }
+  if (a.what == 0u || b.what == 0u) { return vec2f(1.0, 1.0); }
+  // how far the one that lies behind is from the plane of the other
+  let n = select(b.face, a.face, a.far < b.far);
+  let behind = abs(a.far - b.far);
+  let off = abs(dot(b.at - a.at, n)) + behind * 0.2;
+  var fine = eased(4.0, 12.0, off);
+  // the outline of a whole thing is broad from however far it is seen, and so is that of a part which stands far out
+  let whole_ = thing_of(a.what) != thing_of(b.what);
+  let broad = max(eased(40.0, 130.0, behind), eased(1.5, 5.0, behind) * f32(whole_)) * max(fine, f32(whole_));
+  fine = max(fine, 0.72 * eased(0.75, 0.25, dot(a.face, b.face)));
+  let own = number_of(a.what);
+  let other = number_of(b.what);
+  if (own != other) { fine = max(fine, 0.8); }
+  return vec2f(broad, fine);
+}
+
+/// For each dot, how strong the line to its right is and the one below it: broad in x and y, fine in z and w.
+@fragment fn pairs(@builtin(position) at: vec4f) -> @location(0) vec4f {
+  let i = vec2i(at.xy);
+  let most = vec2i(room.size) - 1;
+  let own = dot_at(i);
+  let right = between(own, dot_at(min(i + vec2i(1, 0), most)));
+  let below = between(own, dot_at(min(i + vec2i(0, 1), most)));
+  return vec4f(right.x, below.x, right.y, below.y);
+}
+
+/// How much of each block of four by four dots is taken up by fine lines.
+@fragment fn crowd(@builtin(position) at: vec4f) -> @location(0) vec4f {
+  let one = 1.0 / vec2f(textureDimensions(r_pairs));
+  let uv = floor(at.xy) * 4.0 * one;
+  var sum = 0.0;
+  for (var i = 0; i < 4; i++) {
+    let p = textureSampleLevel(r_pairs, smooth_, uv + vec2f(1.0 + 2.0 * f32(i & 1), 1.0 + 2.0 * f32(i >> 1)) * one, 0.0);
+    sum += p.z + p.w;
+  }
+  return vec4f(sum / 8.0);
+}
+
+/// What is added up over all times that a plate is laid down. The chip multiplies each time by how much it counts.
+struct Sum {
+  @location(0) colour: vec4f,
+  /// Which way it faces, and how far it has come to be.
+  @location(1) face: vec4f,
+  /// How much ink of outlines there is: from edges that stand up in x and y, and from those that lie down in z and w. The
+  /// first of each two is for broad lines.
+  @location(2) lines: vec4f,
+  /// Whether there is anything at all.
+  @location(3) here: f32,
+}
+
+/// How wide the ink of one stretch of an outline spreads, in dots.
+const SPREAD = 1.1;
+
+@fragment fn add(@builtin(position) at: vec4f) -> Sum {
+  let i = vec2i(at.xy);
+  // The outline goes along the edges of dots, up and down stairs. Each edge leaves a soft blot, and together the blots make
+  // a smooth ridge. Edges that stand up and edges that lie down are added up apart, because a slanting line has both.
+  var stood = vec2f(0.0);
+  var lay = vec2f(0.0);
+  for (var y = -3; y <= 3; y++) {
+    for (var x = -3; x <= 3; x++) {
+      let p = textureLoad(r_pairs, clamp(i + vec2i(x, y), vec2i(0), vec2i(room.size) - 1), 0);
+      let o = vec2f(f32(x), f32(y)) - room.aside;
+      let r = o + vec2f(0.5, 0.0);
+      let b = o + vec2f(0.0, 0.5);
+      stood += strong(p.xz) * exp(-dot(r, r) / (2.0 * SPREAD * SPREAD));
+      lay += strong(p.yw) * exp(-dot(b, b) / (2.0 * SPREAD * SPREAD));
+    }
+  }
+  // where fine lines would crowd each other, a pen leaves them out
+  let block = 1.0 / vec2f(textureDimensions(r_crowd));
+  let here = at.xy * 0.25 * block;
+  var many = 0.0;
+  for (var k = 0; k < 4; k++) {
+    many += textureSampleLevel(r_crowd, smooth_, here + (vec2f(f32(k & 1), f32(k >> 1)) - 0.5) * 1.6 * block, 0.0).r * 0.25;
+  }
+  let much = vec2f(1.0, eased(0.21, 0.13, many));
+  var o: Sum;
+  o.lines = vec4f(stood * much, lay * much) / (SPREAD * 2.5066);
+  if (textureLoad(r_what, i, 0).r == 0u) { return o; }
+  o.colour = textureLoad(r_colour, i, 0);
+  o.face = vec4f(unfolded(textureLoad(r_face, i, 0).xy), textureLoad(r_made, i, 0).r);
+  o.here = 1.0;
+  return o;
+}
+
+/// A weaker line is a thinner one. So its ridge is lower, by as much as makes it narrower.
+fn strong(s: vec2f) -> vec2f {
+  let thin = (1.0 - s) * 1.3 / SPREAD;
+  return exp(-0.5 * thin * thin) * clamp(s * 5.0, vec2f(0.0), vec2f(1.0));
+}
+
+struct Plate {
+  @location(0) colour: vec4f,
+  /// The height above the sea as it is, and which way the dot faces beside what it is.
+  @location(1) high: vec2u,
+  /// How close the nearest broad and fine lines are, how far it has come to be, and when it changes.
+  @location(2) ink: vec4f,
+  @location(3) rule: vec4u,
+}
+
+/// What it is and how high comes from the last time, when nothing was moved aside. The rest is the mean of all times that
+/// there was something.
+@fragment fn plate(@builtin(position) at: vec4f) -> Plate {
+  let i = vec2i(at.xy) + SPARE;
+  let lines = textureLoad(s_lines, i, 0);
+  let ridge = max(sqrt(lines.xy * lines.xy + lines.zw * lines.zw), vec2f(1e-9));
+  let away = SPREAD * sqrt(max(-2.0 * log(ridge), vec2f(0.0)));
+  let all = max(textureLoad(s_here, i, 0).r, 1e-3);
+  let mean = textureLoad(s_face, i, 0) / all;
+  let face = vec2u(round(folded(normalize(mean.xyz + vec3f(0.0, 0.0, 1e-6))) * 127.0 + 127.0));
+  let what = textureLoad(r_what, i, 0).r;
+  var o: Plate;
+  o.colour = textureLoad(s_colour, i, 0) / all;
+  o.high = vec2u(bitcast<u32>(textureLoad(r_high, i, 0).r), (face.x << 24u) | (face.y << 16u) | (what & 0xffffu));
+  o.ink = vec4f(clamp(1.0 - away / NEAREST, vec2f(0.0), vec2f(1.0)), mean.w, textureLoad(r_made, i, 0).g);
+  o.rule = textureLoad(r_rule, i, 0);
+  return o;
+}
+`,R=`// The space that a picture is drawn in. Its middle is the point that the view is centred on, and 1 is the width of the
+// view. So numbers are never far from 1, whether the view holds an atom or a galaxy.
+
+struct Room {
+  /// From the room to the screen.
+  clip: mat4x4f,
+  /// From the room to the picture of what the lamp sees, and to that of what is seen from straight above.
+  shade: array<mat4x4f, 2>,
+  /// What lies to the right on the screen, what is up, and the way the eye looks.
+  right: vec3f,
+  wide: f32,
+  up: vec3f,
+  high: f32,
+  toward: vec3f,
+  /// 1 over the distance of the eye from the middle. 0 when the lines of sight run side by side.
+  near: f32,
+  /// How the depth of a pixel follows from how far away it is.
+  deep: vec2f,
+  /// Pixels.
+  size: vec2f,
+  /// The way to the lamp, and the light that comes from it to a face that looks at it.
+  sun: vec3f,
+  /// How many pixels a 900th of the height of the picture is, and never less than 1.
+  fine: f32,
+  sunlight: vec3f,
+  exposure: f32,
+  /// The light of the sky on level ground.
+  sky: vec3f,
+  /// How dark the page is: 0 for paper by day, and 1 for the dark page of the night and of space.
+  night: f32,
+  /// How wide a dot of each picture of shade is, in the room.
+  dot_: vec2f,
+  /// How far around itself a spot is shaded by what stands there, in the room. The second number is for the sky.
+  reach: vec2f,
+  /// The paper that the picture is drawn on lies still on the ground. This says where on it a pixel is: x and y of the top
+  /// left corner, and how much of it a pixel is wide.
+  paper: vec3f,
+  /// How much is shown of the next finer grain of the paper.
+  finer: f32,
+  /// The same corner for that finer grain.
+  paper_finer: vec2f,
+  beat: f32,
+  /// Metres in 1 of the room.
+  metres: f32,
+  /// How high the middle of the room is above the sea, in metres.
+  base: f32,
+  /// By how many pixels everything is moved to the right and down. Only while a plate is made.
+  aside: vec2f,
+  /// How far the drawing of the next date has come to take the place of this one. 0 when there is none.
+  next: f32,
+}
+
+@group(0) @binding(0) var<uniform> room: Room;
+@group(0) @binding(1) var smooth_: sampler;
+@group(0) @binding(2) var round_: sampler;
+@group(0) @binding(3) var chance_: texture_2d<f32>;
+
+/// Four numbers from -1 to 1 that change slowly from place to place, for all that no hand does evenly. They belong to the
+/// paper, so they move with the ground. \`px\` counts from the top left.
+fn drift(px: vec2f) -> vec4f {
+  let first = textureSampleLevel(chance_, round_, room.paper.xy + px * room.paper.z, 0.0);
+  if (room.finer <= 0.0) { return first; }
+  return mix(first, textureSampleLevel(chance_, round_, room.paper_finer + px * room.paper.z * 2.0, 0.0), room.finer);
+}
+
+/// How far along the line of sight something lies, from the depth of its pixel. 0 is as far as the middle.
+fn far_of(depth: f32) -> f32 {
+  return (depth - room.deep.x) / (room.deep.y - room.near * depth);
+}
+
+/// The place in the room of what is seen at a pixel. \`px\` counts from the top left, in whole and in parts.
+fn place_of(px: vec2f, depth: f32) -> vec3f {
+  let far = far_of(depth);
+  let on = (px / room.size * 2.0 - 1.0) * vec2f(1.0, -1.0) * (1.0 + room.near * far);
+  return room.right * (on.x / room.wide) + room.up * (on.y / room.high) + room.toward * far;
+}
+
+/// How wide a pixel is at a place.
+fn width_at(p: vec3f) -> f32 {
+  return 2.0 / (room.high * room.size.y) * (1.0 + room.near * dot(p, room.toward));
+}
+
+/// The way to the eye from a place.
+fn eye_from(p: vec3f) -> vec3f {
+  // the eye stands 1 / near behind the middle
+  return normalize(-room.toward - p * room.near);
+}
+
+/// A direction in two numbers, and back (Cigolle and others, 2014).
+fn folded(n: vec3f) -> vec2f {
+  let p = n.xy / (abs(n.x) + abs(n.y) + abs(n.z));
+  let turned_ = (1.0 - abs(p.yx)) * select(vec2f(-1.0), vec2f(1.0), p >= vec2f(0.0));
+  return select(turned_, p, n.z >= 0.0);
+}
+fn unfolded(e: vec2f) -> vec3f {
+  let z = 1.0 - abs(e.x) - abs(e.y);
+  let t = max(-z, 0.0);
+  return normalize(vec3f(e + select(vec2f(t), vec2f(-t), e >= vec2f(0.0)), z));
+}
+`,nn=`// Strokes on a sheet: the ways of stuff that flows. A tree of tiles is opened over the sheet as far as an eye can tell lines
+// apart. For each tile it is worked out which strokes are seen, and those are drawn. In front of this stands the SHEET.
+
+/// The most tiles that are looked at, and the most strokes that are drawn.
+const TILES = 8192u;
+const STROKES = 65536u;
+/// How far apart lines lie on a page that is 900 high, and from how much of that on a size of strokes is used.
+const LINES = 3.4;
+const LEAST = 0.72;
+/// How many strokes of its own length a bit goes in its life.
+const TRAVEL = 3.0;
+
+struct Stroke { at: vec2f, after: f32, long: f32, chance: vec3f, much: f32, level: u32, index: u32, free: vec2f }
+struct Heads { start: u32, tail: atomic<u32>, chosen: atomic<u32>, strokes: atomic<u32>, end: u32 }
+`,rn=`// Draws the strokes that were chosen. The light where a stroke runs decides how hard the pen is pressed.
+@group(3) @binding(2) var<storage, read> strokes: array<Stroke>;
+
+struct V {
+  @builtin(position) screen: vec4f,
+  @location(0) @interpolate(linear) across: f32,
+  @location(1) @interpolate(linear) half: f32,
+  @location(2) @interpolate(linear) colour: vec3f,
+}
+@vertex fn vs(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> V {
+  begin();
+  var o: V;
+  o.screen = vec4f(2.0, 2.0, 2.0, 1.0);
+  let s = strokes[n];
+  let k = f32(i >> 1u) / 14.0;
+  let e = select(-1.0, 1.0, (i & 1u) == 1u);
+  let bit = Bit(s.index, s.at, s.level, s.chance);
+  let when = s.after + (k - 0.5) * s.long;
+  let way = path(bit, when);
+  let p = on_screen(way.at);
+  let q = on_screen(path(bit, when + s.long / 28.0).at);
+  if (p.w <= 0.0 || q.w <= 0.0) { return o; }
+  let half = room.size * 0.5;
+  let a = p.xy / p.w;
+  let along = (q.xy / q.w - a) * half;
+  let dir = along / max(length(along), 1e-6);
+  let c = drawn_together(light_of(way, a));
+  let t = lifted(grey(c));
+  let press = smoothstep(0.03, 0.85, t);
+  let wide = mix(0.5, 3.6, pow(press, 1.15)) * room.fine * pow(max(sin(PI * k), 0.0), 0.6) * s.much
+    * (0.7 + 0.6 * s.chance.y) * smoothstep(0.015, 0.06, t);
+  let r = wide * 0.5 + 0.8;
+  o.screen = vec4f((a + vec2f(-dir.y, dir.x) * e * r / half) * p.w, p.zw);
+  o.across = e * r;
+  o.half = wide * 0.5;
+  let hue = mix(vec3f(0.62, 0.86, 1.0), vec3f(1.0, 0.66, 0.34), warm_of(c));
+  o.colour = mix(hue, vec3f(1.0, 0.97, 0.90), 0.10 + 0.65 * press) * (0.50 + 0.52 * press);
+  return o;
+}
+@fragment fn fs(v: V) -> @location(0) vec4f {
+  let a = clamp(v.half + 0.5 - abs(v.across), 0.0, 1.0) * min(v.half * 2.0, 1.0);
+  return vec4f(v.colour * a, a);
+}
+`,an=`// Opens the tree. A tile has 16 strokes across the flow and 4 along it. It asks \`path\` where its corners are, so it knows
+// nothing of what flows.
+@group(3) @binding(0) var<storage, read_write> heads: Heads;
+@group(3) @binding(1) var<storage, read_write> tiles: array<vec4u>;
+@group(3) @binding(2) var<storage, read_write> chosen: array<vec4u>;
+
+fn push(t: vec4u) {
+  let i = atomicAdd(&heads.tail, 1u);
+  if (i < TILES) { tiles[i] = t; }
+}
+@compute @workgroup_size(16) fn grow(@builtin(global_invocation_id) id: vec3u) {
+  begin();
+  let i = heads.start + id.x;
+  if (i >= heads.end) { return; }
+  let t = tiles[i];
+  let cell = 1.0 / (SHEET * f32(1u << t.x));
+  let from_ = vec2f(t.yz) * vec2f(16.0, 4.0) * cell;
+  if (from_.x >= 1.0) { return; }
+  let size = vec2f(min(16.0 * cell.x, 1.0 - from_.x), 4.0 * cell.y);
+
+  var spots: array<vec3f, 9>;
+  var gaps: array<f32, 9>;
+  var middle = vec3f(0.0);
+  for (var k = 0u; k < 9u; k++) {
+    let share = vec2f(f32(k % 3u), f32(k / 3u)) * 0.5;
+    var bit = Bit(0u, from_ + share * size, t.x, vec3f(0.5));
+    // the ends go as far as a bit can be carried from there
+    let carried = (share.y - 0.5) * stay(bit) * 1.4;
+    spots[k] = path(bit, carried).at;
+    bit.at.x += select(cell.x, -cell.x, share.x > 0.75);
+    gaps[k] = distance(path(bit, carried).at, spots[k]);
+    middle += spots[k] / 9.0;
+  }
+  var ball = 0.0;
+  for (var k = 0u; k < 9u; k++) { ball = max(ball, distance(spots[k], middle)); }
+  ball *= 1.15;
+  // outside the view
+  let p = to_room(middle);
+  let wide = ball * its.thing.scale;
+  let w = 1.0 + room.near * dot(p, room.toward);
+  let x = abs(dot(p, room.right)) * room.wide - w;
+  let y = abs(dot(p, room.up)) * room.high - w;
+  if (w < -wide * room.near || x > wide * length(vec2f(room.wide, room.near)) || y > wide * length(vec2f(room.high, room.near))) { return; }
+
+  var most = 0.0;
+  var least = 1e9;
+  let far = distance(middle, eye.at);
+  let pen = eye.pixel * room.fine * LINES;
+  let near_ = select(max(far - ball, 0.02 * far), 1.0, eye.parallel > 0.5) * pen;
+  let far_ = select(far + ball, 1.0, eye.parallel > 0.5) * pen;
+  for (var k = 0u; k < 9u; k++) {
+    most = max(most, gaps[k] / near_);
+    least = min(least, gaps[k] * 0.22 / far_);
+  }
+  if (most > LEAST && least < 2.0) {
+    let c = atomicAdd(&heads.chosen, 1u);
+    if (c < TILES) { chosen[c] = t; }
+  }
+  if (most * 0.5 > LEAST && t.x < 13u) {
+    for (var k = 0u; k < 4u; k++) { push(vec4u(t.x + 1u, t.yz * 2u + vec2u(k & 1u, k >> 1u), 0u)); }
+  }
+}
+`,on=`// Says how much there is to do in the next round.
+@group(3) @binding(0) var<storage, read_write> heads: Heads;
+@group(3) @binding(1) var<storage, read_write> goes: array<u32, 12>;
+@compute @workgroup_size(1) fn next() {
+  heads.start = heads.end;
+  heads.end = min(atomicLoad(&heads.tail), TILES);
+  goes[0] = (heads.end - heads.start + 15u) / 16u;
+  goes[1] = 1u;
+  goes[2] = 1u;
+  goes[4] = min(atomicLoad(&heads.chosen), TILES);
+  goes[5] = 1u;
+  goes[6] = 1u;
+  goes[8] = 30u;
+  goes[9] = min(atomicLoad(&heads.strokes), STROKES);
+  goes[10] = 0u;
+  goes[11] = 0u;
+}
+`,sn=`// Chooses the strokes. A stroke is the way that a bit of stuff takes in a while, and it comes and goes in its own time.
+@group(3) @binding(2) var<storage, read> chosen: array<vec4u>;
+@group(3) @binding(3) var<storage, read_write> heads: Heads;
+@group(3) @binding(4) var<storage, read_write> strokes: array<Stroke>;
+@group(3) @binding(5) var<storage, read> clocks: array<vec4f>;
+
+fn put(bit: Bit, after: f32, long: f32, much: f32) {
+  if (much <= 0.02) { return; }
+  let way = path(bit, after);
+  let c = on_screen(way.at);
+  if (c.w <= 0.0 || way.here <= 0.02) { return; }
+  let s = c.xy / c.w;
+  let ends = on_screen(path(bit, after + long * 0.5).at) - on_screen(path(bit, after - long * 0.5).at);
+  if (any(abs(s) > 1.1 + abs(ends.xy) / c.w)) { return; }
+  // how far apart lines of this size lie here, as the eye sees them
+  var beside = bit;
+  let step_ = 1.0 / (SHEET.x * f32(1u << bit.level));
+  beside.at.x += select(step_, -step_, bit.at.x > 0.5);
+  let v = to_eye(way.at);
+  let across = path(beside, after).at - way.at;
+  let gap = max(length(across - v * dot(across, v)), 0.22 * length(across));
+  let apart = gap / (pixel_at(way.at) * room.fine * LINES);
+  let on = smoothstep(0.72, 1.0, apart) * (1.0 - smoothstep(1.44, 2.0, apart));
+  if (on <= 0.02) { return; }
+  let light = grey(drawn_together(light_of(way, s)));
+  let there = smoothstep(BACK * 0.8, BACK, through_gas(way.at, s));
+  let all = much * on * smoothstep(0.002, 0.02, light) * there * way.here;
+  if (all <= 0.02) { return; }
+  let i = atomicAdd(&heads.strokes, 1u);
+  if (i >= STROKES) { return; }
+  strokes[i] = Stroke(bit.at, after, long, bit.chance, all, bit.level, bit.index, vec2f(0.0));
+}
+
+@compute @workgroup_size(64) fn pick(@builtin(workgroup_id) g: vec3u, @builtin(local_invocation_index) i: u32) {
+  begin();
+  let t = chosen[g.x];
+  let cell = 1.0 / (SHEET * f32(1u << t.x));
+  let row = t.y * 16u + i / 4u;
+  let col = t.z * 4u + i % 4u;
+  let own = random_of(row * 65599u + col, t.x * 31u + 7u);
+  let rest = vec2f(f32(row) + 0.15 + 0.7 * own.x, f32(col) + 0.5 + 0.5 * f32(row % 2u)) * cell;
+  if (rest.x >= 1.0) { return; }
+  let index = row * 65536u + col;
+  var bit = Bit(index, rest, t.x, own);
+  let years = stay(bit);
+  let clock = clocks[u32(clamp(floor(log2(years)) + 24.0, 0.0, 48.0))];
+  let long = years / TRAVEL;
+  // while lives are too short to be followed, strokes stand still. They show the ring that the stuff would sweep
+  if (clock.z > 0.0) {
+    bit.at.y = rest.y + (own.y - 0.5) * 0.3 * cell.y;
+    put(bit, 0.0, long * 1.3, clock.z);
+  }
+  if (clock.z < 1.0) {
+    let age = clock.x + own.z;
+    let life = u32(clock.y) + u32(age);
+    let new_ = random_of(index + life * 7919u, t.x * 31u + 11u);
+    let lasts = exp2(floor(log2(years)));
+    bit = Bit(index, rest + vec2f((new_.z - 0.5) * 0.6, new_.x - 0.5) * cell, t.x, new_);
+    put(bit, (fract(age) - 0.5) * lasts, long * (0.7 + 0.8 * new_.y), (1.0 - clock.z) * sqrt(sin(PI * fract(age))));
+  }
+}
+`,cn=`// Lines of sight, and what the gas has left of what lies along them.
+
+/// How much still comes through at the second and at the third mark on a line of sight through gas.
+const FIRST = 0.60;
+const BACK = 0.15;
+/// A mark that the line does not come to.
+const NEVER = 6e4;
+
+struct Ray { at: vec3f, toward: vec3f }
+/// The line of sight through a spot of the picture. \`uv\` goes from 0 to 1, from the top left.
+fn ray_at(uv: vec2f) -> Ray {
+  let q = (uv * 2.0 - 1.0) * vec2f(1.0, -1.0);
+  let mid = room.right * (q.x / room.wide) + room.up * (q.y / room.high);
+  if (room.near > 0.0) {
+    let from_ = -room.toward / room.near;
+    return Ray(from_, normalize(mid - from_));
+  }
+  return Ray(mid - room.toward * 12.0, room.toward);
+}
+/// How far along its line of sight a place in the room is.
+fn along_ray(p: vec3f) -> f32 {
+  return select(dot(p, room.toward) + 12.0, length(p + room.toward / max(room.near, 1e-9)), room.near > 0.0);
+}
+
+/// How much of the light of something comes through the gas before it. \`seen\` is how much comes through all of the gas,
+/// \`marks\` are those of its line of sight, and \`far\` is how far along it is.
+fn left_at(seen: f32, marks: vec4f, far: f32) -> f32 {
+  if (far <= marks.x) { return 1.0; }
+  // between two marks, what is lost grows evenly with the distance
+  var from_ = vec2f(marks.x, 0.0);
+  let losses = vec3f(-log(FIRST), -log(BACK), -log(max(seen, 1e-4)));
+  for (var i = 0; i < 3; i++) {
+    let to_ = vec2f(marks[i + 1], losses[i]);
+    if (to_.x >= NEVER) { continue; }
+    if (far < to_.x) { return exp(-mix(from_.y, to_.y, (far - from_.x) / max(to_.x - from_.x, 1e-9))); }
+    from_ = to_;
+  }
+  return seen;
+}
+`,ln=`// A solid shape. In front of this stand the words of the contract, the form, and \`room\`, \`thing\`, \`layers\` and \`pen\`.
+
+struct Corner {
+  @location(0) at: vec3f,
+  @location(1) normal: vec3f,
+  @location(2) uv: vec2f,
+  @location(3) colour: vec4f,
+  @builtin(vertex_index) index: u32,
+}
+struct Seen {
+  @builtin(position) screen: vec4f,
+  @location(0) at: vec3f,
+  @location(1) rest: vec3f,
+  @location(2) normal: vec3f,
+  @location(3) uv: vec2f,
+  @location(4) colour: vec4f,
+}
+
+@vertex fn solid_corner(c: Corner) -> Seen {
+  begin();
+  let v = Vertex(c.at, c.normal, c.uv, c.colour, c.index);
+  let p = place(v);
+  var o: Seen;
+  if (p.x > 1e29) {
+    o.screen = vec4f(2.0, 2.0, 2.0, 1.0);
+    return o;
+  }
+  o.at = p;
+  o.rest = v.at;
+  o.normal = faces(v);
+  o.uv = v.uv;
+  o.colour = v.colour;
+  o.screen = room.clip * vec4f(to_room(p), 1.0);
+  return o;
+}
+
+fn point_of(v: Seen, r: vec3f, front: bool) -> Point {
+  var at: Point;
+  at.at = v.at;
+  at.rest = v.rest;
+  at.normal = normalize(select(-v.normal, v.normal, front));
+  at.uv = v.uv;
+  at.colour = v.colour;
+  at.toward = from_room(eye_from(r));
+  at.pixel = width_at(r) / its.thing.scale;
+  at.front = front;
+  return at;
+}
+
+/// To the screen.
+@fragment fn solid_seen(v: Seen, @builtin(front_facing) front: bool) -> Layers {
+  begin();
+  let at = point_of(v, to_room(v.at), front);
+  let s = surface(at);
+  if (CUT && s.cover < 0.5) { discard; }
+
+  let p = v.at * its.thing.metres;
+  let slanted = dot(p, SLANTED);
+  let loose = drift(v.screen.xy);
+  let level = level_lines(vec2f(p.z, change(p.z)), vec2f(slanted, change(slanted)), level_of(at.normal), loose);
+  let own = own_lines(vec2f(s.rule.x, change(s.rule.x)), vec2f(s.rule.y, change(s.rule.y)), loose);
+  let line = select(select(level, own, s.rule.x < 1e29), NO_LINE, s.hand == BARE);
+
+  var o: Layers;
+  o.colour = vec4f(s.colour, s.open);
+  o.face = folded(normalize(turned_to_room(s.normal)));
+  o.ink = vec4f(line, 0.0, s.made);
+  let glows = grey(s.glow) > 0.0;
+  o.what = named(its.thing.number, s.part, select(s.hand, GLOWS, glows), s.rough, grey(s.through), 1.0, false);
+  if (glows) {
+    let lit = s.colour * lamp.light * max(dot(s.normal, lamp.toward), 0.0);
+    o.colour = light_in(s.glow + lit, fract(52.9829189 * fract(dot(v.screen.xy, vec2f(0.06711056, 0.00583715)))));
+  }
+  return o;
+}
+
+/// To a plate.
+@fragment fn solid_kept(v: Seen, @builtin(front_facing) front: bool) -> Raw {
+  begin();
+  let r = to_room(v.at);
+  let s = surface(point_of(v, r, front));
+  if (CUT && s.cover < 0.5) { discard; }
+  var o: Raw;
+  o.colour = vec4f(s.colour, s.open);
+  o.face = folded(normalize(turned_to_room(s.normal)));
+  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), 1.0, true);
+  o.high = r.z * room.metres + room.base;
+  o.made = vec2f(s.made, its.thing.turn);
+  o.rule = ruling(s.rule, dpdx(s.rule), dpdy(s.rule));
+  return o;
+}
+
+/// How much a number changes from one pixel to the next.
+fn change(x: f32) -> f32 {
+  return length(vec2f(dpdx(x), dpdy(x)));
+}
+
+/// The same shape, as the lamp sees it.
+@vertex fn solid_shade(c: Corner) -> @builtin(position) vec4f {
+  begin();
+  let p = place(Vertex(c.at, c.normal, c.uv, c.colour, c.index));
+  if (p.x > 1e29) { return vec4f(2.0, 2.0, 2.0, 1.0); }
+  let at = room.shade[SHADE] * vec4f(to_room(p), 1.0);
+  // what stands far outside still throws its shadow in, however low the lamp
+  return vec4f(at.xy, clamp(at.z, 0.0, 1.0), 1.0);
+}
+`,un=`// One thing in the room. The engine writes this once for each thing that is drawn.
+
+struct Thing {
+  /// From its own space to the room, a row for each number that comes out.
+  out_: array<vec4f, 3>,
+  /// How wide 1 of its own space is in the room.
+  scale: f32,
+  /// How many metres that is.
+  metres: f32,
+  /// Its number in this picture.
+  number: u32,
+  /// When it changes while one date gives way to the next, from 0 to 1. No two things do it at once.
+  turn: f32,
+  now: Now,
+  eye: Eye,
+  lamp: Lamp,
+}
+
+struct Its {
+  thing: Thing,
+  state: State,
+}
+@group(1) @binding(0) var<uniform> its: Its;
+var<private> state: State;
+
+/// Lays out what the form reads. Every entry point calls it first.
+fn begin() {
+  now = its.thing.now;
+  eye = its.thing.eye;
+  lamp = its.thing.lamp;
+  state = its.state;
+}
+
+fn to_room(p: vec3f) -> vec3f {
+  let m = its.thing.out_;
+  let v = vec4f(p, 1.0);
+  return vec3f(dot(m[0], v), dot(m[1], v), dot(m[2], v));
+}
+/// The same for a direction.
+fn turned_to_room(n: vec3f) -> vec3f {
+  let m = its.thing.out_;
+  return vec3f(dot(m[0].xyz, n), dot(m[1].xyz, n), dot(m[2].xyz, n)) / its.thing.scale;
+}
+fn from_room(d: vec3f) -> vec3f {
+  let m = its.thing.out_;
+  return (m[0].xyz * d.x + m[1].xyz * d.y + m[2].xyz * d.z) / its.thing.scale;
+}
+/// Where a point is on the screen. Divide the first two by the fourth: they are then from -1 to 1.
+fn on_screen(p: vec3f) -> vec4f { return room.clip * vec4f(to_room(p), 1.0); }
+`,dn=`// What the pens share: the tone of the dark page, and the way to the screen.
+
+/// Brings any brightness into what a screen can show, and keeps the colours true. AgX by Troy Sobotka, with the curve
+/// fitted by Benjamin Wrensch, and a little more contrast.
+fn shown(c: vec3f) -> vec3f {
+  let into_ = mat3x3f(0.842479062, 0.042328242, 0.042375655, 0.0784336, 0.878468636, 0.0784336, 0.079223745, 0.079166127, 0.879142974);
+  let back = mat3x3f(1.196879005, -0.052896852, -0.052971636, -0.098020881, 1.15190313, -0.09804345, -0.099029744, -0.098961177, 1.151073673);
+  let x = clamp((log2(max(into_ * c, vec3f(1e-10))) + 12.47393) / 16.5, vec3f(0.0), vec3f(1.0));
+  let x2 = x * x;
+  let x4 = x2 * x2;
+  var v = 15.5 * x4 * x2 - 40.14 * x4 * x + 31.96 * x4 - 6.868 * x2 * x + 0.4298 * x2 + 0.1191 * x - 0.00232;
+  v = pow(max(v, vec3f(0.0)), vec3f(1.22));
+  v = mix(vec3f(grey(v)), v, 1.18);
+  return max(back * v, vec3f(0.0));
+}
+
+/// Light as the dark page shows it. A disc of dust is ten thousand times brighter near its star than at its edge, so light is
+/// drawn together first: a stop less for about every three.
+fn drawn_together(light: vec3f) -> vec3f {
+  return shown(light * pow(max(grey(light), 1e-12), -0.36) * room.exposure);
+}
+/// A pen shows more in the dark than the eye would see.
+fn lifted(t: f32) -> f32 { return pow(clamp(t, 0.0, 1.0), 0.70); }
+/// Whether a colour is warm, 0 to 1.
+fn warm_of(c: vec3f) -> f32 { return smoothstep(0.44, 0.66, c.r / max(c.r + c.b, 0.01)); }
+
+/// The colour of a line or a dot, and how hard the pen is pressed, 0 to 1, for a light.
+fn inked(light: vec3f) -> vec4f {
+  let c = drawn_together(light);
+  let press = smoothstep(0.03, 0.85, lifted(grey(c)));
+  let hue = mix(vec3f(0.62, 0.86, 1.0), vec3f(1.0, 0.56, 0.22), warm_of(c));
+  return vec4f(mix(hue, vec3f(1.0, 0.93, 0.78), 0.65 * pow(press, 4.0)) * (0.30 + 0.70 * press), press);
+}
+`,er=`// Lays the light of gas on the dark page, as a wash in a few tones. What lies behind it shows through.
+struct Full {
+  @builtin(position) at: vec4f,
+  @location(0) uv: vec2f,
+}
+@vertex fn whole(@builtin(vertex_index) i: u32) -> Full {
+  let p = vec2f(f32((i << 1u) & 2u), f32(i & 2u));
+  return Full(vec4f(p * 2.0 - 1.0, 0.0, 1.0), vec2f(p.x, 1.0 - p.y));
+}
+const NIGHT = vec3f(0.032, 0.038, 0.070);
+fn in_steps(t: f32, n: f32) -> f32 {
+  let x = t * n;
+  let e = clamp(fwidth(x), 0.02, 0.5);
+  return (floor(x) + smoothstep(0.5 - e, 0.5 + e, fract(x))) / n;
+}
+fn ramp(t: f32, warm: f32) -> vec3f {
+  var w = array<vec3f, 6>(NIGHT, vec3f(0.095, 0.055, 0.105), vec3f(0.300, 0.115, 0.105), vec3f(0.700, 0.320, 0.120), vec3f(0.965, 0.690, 0.340), vec3f(1.0, 0.965, 0.870));
+  var c = array<vec3f, 6>(NIGHT, vec3f(0.040, 0.070, 0.125), vec3f(0.085, 0.165, 0.235), vec3f(0.250, 0.400, 0.460), vec3f(0.680, 0.780, 0.770), vec3f(1.0, 0.965, 0.870));
+  let x = clamp(t, 0.0, 0.9999) * 5.0;
+  let i = u32(x);
+  return mix(mix(c[i], c[i + 1u], fract(x)), mix(w[i], w[i + 1u], fract(x)), warm);
+}
+@fragment fn wash(in: Full) -> @location(0) vec4f {
+  let gas = textureSampleLevel(gas_light, smooth_, in.uv, 0.0);
+  let s = clamp(drawn_together(gas.rgb), vec3f(0.0), vec3f(1.0));
+  let t = grey(s);
+  let up = lifted(t);
+  let tone = max(mix(up, in_steps(up, 9.0), 0.6) * 0.8, smoothstep(0.55, 0.95, t) * t);
+  // the page itself is as dark as the darkest dust
+  return vec4f(ramp(tone, warm_of(s)) - NIGHT * gas.a, gas.a);
+}
+`,z=(e,t)=>Math.ceil(e/t)*t,tr={f32:[4,4],u32:[4,4],i32:[4,4],vec2f:[8,8],vec3f:[12,16],vec4f:[16,16],vec2u:[8,8],vec3u:[12,16],vec4u:[16,16],mat4x4f:[64,16],mat3x3f:[48,16],mat3x4f:[48,16]},nr=class{known=new Map;constructor(...e){for(let t of e){let e=t.replace(/\/\/[^\n]*/g,``);for(let[,t,n]of e.matchAll(/\bstruct\s+(\w+)\s*\{([^}]*)\}/g))this.known.set(t,this.read(t,n))}}get(e){let t=this.known.get(e);if(!t)throw Error(`No struct ${e}.`);return t}has(e){return this.known.has(e)}read(e,t){let n=new Map,[r,i]=[0,4];for(let[,e,a]of t.matchAll(/(?:@[\w()@, ]+\s+)?(\w+)\s*:\s*([\w]+(?:<[\w<>, ]+>)?)\s*,?/g)){let[t,o]=this.sizeOf(a),s=z(r,o);n.set(e,{at:s,type:a}),r=s+t,i=Math.max(i,o)}return{name:e,size:z(r,i),align:i,fields:n}}sizeOf(e){let t=tr[e];if(t)return t;let n=/^array<\s*(\w+)\s*,\s*(\d+)\s*>$/.exec(e);if(n){let[e,t]=this.sizeOf(n[1]);return[z(e,t)*Number(n[2]),t]}let r=this.known.get(e);return r?[r.size,r.align]:[0,4]}write(e,t,n,r){let i=this.get(n);for(let[a,o]of Object.entries(r)){let r=i.fields.get(a);if(!r)throw Error(`${n} has no field ${a}.`);this.put(e,t+r.at,r.type,o)}}put(e,t,n,r){if(typeof r==`number`||typeof r==`boolean`){n===`u32`?e.setUint32(t,Number(r),!0):n===`i32`?e.setInt32(t,Number(r),!0):e.setFloat32(t,Number(r),!0);return}if(!(`length`in r)){this.write(e,t,n,r);return}if(n===`mat3x3f`){for(let n=0;n<9;n++)e.setFloat32(t+(n+Math.floor(n/3))*4,r[n],!0);return}let i=n.endsWith(`u`)||n.startsWith(`array<u32`),a=n.startsWith(`array`)?z(...this.sizeOf(/<\s*(\w+)/.exec(n)[1])):4;for(let n=0;n<r.length;n++)i?e.setUint32(t+n*a,r[n],!0):e.setFloat32(t+n*a,r[n],!0)}},B=[nt,`// Light, in the measure that everything here is told in: 1 is what comes back from white chalk in full sunlight at the
+// distance of the Earth. In that measure no form ever has to think of pi.
+
+const PI: f32 = 3.14159265359;
+
+/// The light of something that glows because it is hot, in kelvin. The face of the Sun, at 5,772, is 46,239 and white.
+/// Lava at 1,400 is as bright as a stone in the shade, and only shines at night.
+fn blackbody(kelvin: f32) -> vec3f {
+  // Planck's law at three wavelengths that come closest to what the eye makes of the whole: 627, 542 and 436 nanometres
+  let reach = vec3f(22950.0, 26560.0, 33000.0);
+  let sun = exp(reach / 5772.0) - 1.0;
+  return 46239.0 * sun / (exp(min(reach / max(kelvin, 1.0), vec3f(80.0))) - 1.0);
+}
+
+/// How bright a colour looks.
+fn grey(colour: vec3f) -> f32 {
+  return dot(colour, vec3f(0.2126, 0.7152, 0.0722));
+}
+
+/// How much of the light that dust or mist throws about comes this way. \`turn\` is the cosine of the angle that it is
+/// turned by, 1 for straight on. \`g\` is how much it goes forwards: 0 for all ways alike, 0.6 for dust, 0.85 for mist.
+fn scatter(turn: f32, g: f32) -> f32 {
+  let d = max(1.0 + g * g - 2.0 * g * turn, 1e-4);
+  return 0.25 * (1.0 - g * g) / (d * sqrt(d));
+}
+
+/// The same for clear air, whose molecules throw light forwards and back alike.
+fn scatter_air(turn: f32) -> f32 {
+  return 0.1875 * (1.0 + turn * turn);
+}
+
+/// How much light a smooth face throws back. \`facing\` is the cosine of the angle to it, \`straight\` what it throws back
+/// to someone right in front: 0.02 for water, 0.04 for most things, the colour itself for metal.
+fn mirrored(facing: f32, straight: vec3f) -> vec3f {
+  let m = 1.0 - clamp(facing, 0.0, 1.0);
+  return straight + (1.0 - straight) * (m * m) * (m * m) * m;
+}
+
+/// Where a ray enters and leaves a ball round the middle. The second is less than the first when it misses.
+fn through_ball(origin: vec3f, toward: vec3f, radius: f32) -> vec2f {
+  // the nearest point is found first, which stays exact when the ball is far away
+  let b = dot(origin, toward);
+  let off = origin - b * toward;
+  let h = radius * radius - dot(off, off);
+  if (h < 0.0) { return vec2f(1.0, -1.0); }
+  let r = sqrt(h);
+  return vec2f(-b - r, -b + r);
+}
+
+/// The same for a box round the middle, given by half its sides.
+fn through_box(origin: vec3f, toward: vec3f, half_sides: vec3f) -> vec2f {
+  let inverse = 1.0 / select(toward, vec3f(1e-12), abs(toward) < vec3f(1e-12));
+  let a = (-half_sides - origin) * inverse;
+  let b = (half_sides - origin) * inverse;
+  let near = min(a, b);
+  let far = max(a, b);
+  return vec2f(max(near.x, max(near.y, near.z)), min(far.x, min(far.y, far.z)));
+}
+`,`// Chance that is the same every time: the same place always gets the same numbers.
+//
+// Everything here can be asked for a number of pixels, \`pixel\`: how wide a pixel is, in the same measure as \`p\`. What
+// is finer than that is left out, so nothing sparkles while the view moves.
+
+/// Whole numbers, thoroughly mixed (pcg3d: Jarzynski and Olano, 2020).
+fn mixed(p: vec3u) -> vec3u {
+  var v = p * 1664525u + 1013904223u;
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  v ^= v >> vec3u(16u);
+  v.x += v.y * v.z;
+  v.y += v.z * v.x;
+  v.z += v.x * v.y;
+  return v;
+}
+
+/// Three numbers from 0 to 1 for a cell of space.
+fn random(cell: vec3i) -> vec3f {
+  return vec3f(mixed(bitcast<vec3u>(cell)) >> vec3u(8u)) * (1.0 / 16777216.0);
+}
+
+/// Three numbers from 0 to 1 for the thing with this number.
+fn random_of(i: u32, seed: u32) -> vec3f {
+  return vec3f(mixed(vec3u(i, seed, 7919u)) >> vec3u(8u)) * (1.0 / 16777216.0);
+}
+
+fn lean(cell: vec3i, every: vec3i) -> vec3f {
+  // whole rounds are taken off, so that the pattern repeats after \`every\` cells
+  let c = cell - every * vec3i(floor(vec3f(cell) / vec3f(every)));
+  return random(c) * 2.0 - 1.0;
+}
+
+/// Soft bumps, one to each 1 of \`p\`. The slope is in xyz, and the height from -1 to 1 in w. Repeats after \`every\`.
+fn bumps(p: vec3f, every: vec3i) -> vec4f {
+  let cell = vec3i(floor(p));
+  let f = p - floor(p);
+  let u = f * f * f * (f * (f * 6.0 - 15.0) + 10.0);
+  let du = 30.0 * f * f * (f * (f - 2.0) + 1.0);
+  let ga = lean(cell, every);
+  let gb = lean(cell + vec3i(1, 0, 0), every);
+  let gc = lean(cell + vec3i(0, 1, 0), every);
+  let gd = lean(cell + vec3i(1, 1, 0), every);
+  let ge = lean(cell + vec3i(0, 0, 1), every);
+  let gf = lean(cell + vec3i(1, 0, 1), every);
+  let gg = lean(cell + vec3i(0, 1, 1), every);
+  let gh = lean(cell + vec3i(1, 1, 1), every);
+  let va = dot(ga, f);
+  let vb = dot(gb, f - vec3f(1.0, 0.0, 0.0));
+  let vc = dot(gc, f - vec3f(0.0, 1.0, 0.0));
+  let vd = dot(gd, f - vec3f(1.0, 1.0, 0.0));
+  let ve = dot(ge, f - vec3f(0.0, 0.0, 1.0));
+  let vf = dot(gf, f - vec3f(1.0, 0.0, 1.0));
+  let vg = dot(gg, f - vec3f(0.0, 1.0, 1.0));
+  let vh = dot(gh, f - vec3f(1.0, 1.0, 1.0));
+  let k1 = vb - va;
+  let k2 = vc - va;
+  let k3 = ve - va;
+  let k4 = va - vb - vc + vd;
+  let k5 = va - vc - ve + vg;
+  let k6 = va - vb - ve + vf;
+  let k7 = -va + vb + vc - vd + ve - vf - vg + vh;
+  let height = va + u.x * k1 + u.y * k2 + u.z * k3 + u.x * u.y * k4 + u.y * u.z * k5 + u.z * u.x * k6
+    + u.x * u.y * u.z * k7;
+  let slope = ga + u.x * (gb - ga) + u.y * (gc - ga) + u.z * (ge - ga) + u.x * u.y * (ga - gb - gc + gd)
+    + u.y * u.z * (ga - gc - ge + gg) + u.z * u.x * (ga - gb - ge + gf)
+    + u.x * u.y * u.z * (-ga + gb + gc - gd + ge - gf - gg + gh)
+    + du * (vec3f(k1, k2, k3) + u.yzx * vec3f(k4, k5, k6) + u.zxy * vec3f(k6, k4, k5) + u.yzx * u.zxy * k7);
+  return vec4f(slope, height);
+}
+
+const FAR_ROUND: vec3i = vec3i(1048576);
+
+/// Soft bumps, one to each 1 of \`p\`, from -1 to 1 and 0 on average.
+fn noise(p: vec3f) -> f32 {
+  return bumps(p, FAR_ROUND).w;
+}
+
+/// How much of the bumps of this size to show, when a pixel is so wide. 1 when they are large, 0 when they are lost.
+fn seen_at(size: f32, pixel: f32) -> f32 {
+  return clamp(size / max(pixel, 1e-30) * 0.5 - 0.5, 0.0, 1.0);
+}
+
+// each size is turned against the one before it, so that the cells do not line up
+const TWIST: mat3x3f = mat3x3f(0.0, 1.6, 1.2, -1.6, 0.72, -0.96, -1.2, -0.96, 1.28);
+
+/// Bumps of every size, each half as high as the one twice as large. Mostly from -0.5 to 0.5, and 0 on average.
+fn fbm(p: vec3f, pixel: f32) -> f32 {
+  var q = p;
+  var w = pixel;
+  var high = 0.5;
+  var sum = 0.0;
+  for (var i = 0; i < 14; i++) {
+    let much = seen_at(1.0, w);
+    if (much <= 0.0) { break; }
+    sum += high * much * noise(q);
+    q = TWIST * q + 17.3;
+    w *= 2.0;
+    high *= 0.5;
+  }
+  return sum;
+}
+
+/// Sharp crests with smooth valleys between them, as mountains have. 0 to about 1.
+fn ridges(p: vec3f, pixel: f32) -> f32 {
+  var q = p;
+  var w = pixel;
+  var high = 0.55;
+  var last = 1.0;
+  var sum = 0.0;
+  for (var i = 0; i < 14; i++) {
+    let much = seen_at(1.0, w);
+    if (much <= 0.0) { break; }
+    let r = 1.0 - abs(noise(q)) * 1.7;
+    let crest = max(r, 0.0) * max(r, 0.0);
+    // there is fine detail on the crests, and little in the valleys
+    sum += high * mix(0.35, crest, much) * last;
+    last = clamp(crest * 1.6, 0.0, 1.0);
+    q = TWIST * q + 11.9;
+    w *= 2.0;
+    high *= 0.5;
+  }
+  return sum;
+}
+
+struct Cells {
+  /// How far it is to the nearest point, and to the second nearest.
+  near: f32,
+  next: f32,
+  /// The way to the nearest point.
+  toward: vec3f,
+  /// Three numbers that belong to the nearest point.
+  own: vec3f,
+}
+
+/// Points strewn through space, one to each 1 of \`p\`. For pebbles, cracks, craters, foam and stars.
+fn cells(p: vec3f) -> Cells {
+  let at = floor(p);
+  let f = p - at;
+  var found = Cells(9.0, 9.0, vec3f(0.0), vec3f(0.0));
+  for (var z = -1; z <= 1; z++) {
+    for (var y = -1; y <= 1; y++) {
+      for (var x = -1; x <= 1; x++) {
+        let step = vec3i(x, y, z);
+        let own = random(vec3i(at) + step);
+        let toward = vec3f(step) + own - f;
+        let d = dot(toward, toward);
+        if (d < found.near) {
+          found.next = found.near;
+          found.near = d;
+          found.toward = toward;
+          found.own = own;
+        } else if (d < found.next) {
+          found.next = d;
+        }
+      }
+    }
+  }
+  found.near = sqrt(found.near);
+  found.next = sqrt(found.next);
+  found.own = fract(found.own * 71.13 + found.own.yzx * 37.71);
+  return found;
+}
+
+/// A flow that neither gathers nor thins out, for moving gas and smoke along.
+fn swirl(p: vec3f) -> vec3f {
+  return cross(bumps(p, FAR_ROUND).xyz, bumps(p + vec3f(31.4, 47.2, -12.7), FAR_ROUND).xyz);
+}
+
+/// Bumps on the ground, so many metres across. They fit together all round the globe, at every zoom. The size is taken
+/// to the nearest 1, 2, 4 and so on up to 4,096. The slope is for each metre, in the axes of the globe.
+fn ground_bumps(at: Ground, size: f32) -> vec4f {
+  let s = exp2(clamp(round(log2(size)), -6.0, 12.0));
+  let n = bumps(at.metres / s, vec3i(i32(8192.0 / s)));
+  return vec4f(n.xyz / s, n.w) * seen_at(s, at.step);
+}
+`,`// Movement that a person can watch, whatever the pace. See \`beat.ts\`, which has the same for the processor.
+
+const YEAR: f32 = 31556952.0;
+
+/// How fast to show something that goes round once in \`period\` years, in rounds for each beat. What goes round once in
+/// \`quickest\` years is shown no quicker than about once in eight beats, and all the rest is slowed as much as that. So
+/// the inside of a disc still goes round quicker than its edge.
+fn rounds(period: f32, quickest: f32) -> f32 {
+  let real = now.stands / (period * YEAR);
+  return real / max(1.0, 8.0 * now.stands / (quickest * YEAR));
+}
+
+/// Gas that goes round, quicker inside than outside, would be wound up without end. So it is shown as two patterns.
+/// Each is carried along for a while, fades, and starts again with another one.
+struct Flow {
+  /// How many beats to carry each pattern along. Less than 0 in the first half of its life.
+  first: f32,
+  second: f32,
+  /// How much of the second to show, 0 to 1.
+  mix: f32,
+  /// Numbers that change with each new start, to add to the place where the pattern is read.
+  first_seed: f32,
+  second_seed: f32,
+}
+
+/// Two patterns that each last \`every\` beats. Let it be a power of two, up to 4,096.
+fn flowing(every: f32) -> Flow {
+  let a = now.beat / every;
+  let b = a + 0.5;
+  // from one round of beats to the next, the seeds have to agree
+  let all = 4096.0 / every;
+  return Flow(
+    (fract(a) - 0.5) * every,
+    (fract(b) - 0.5) * every,
+    abs(2.0 * fract(a) - 1.0),
+    fract((floor(a) % all) * 0.754877) * 64.0,
+    fract((floor(b) % all) * 0.569840 + 0.5) * 64.0,
+  );
+}
+
+/// Turned about z, by so many rounds.
+fn turned(p: vec3f, round: f32) -> vec3f {
+  let a = fract(round) * 6.283185307;
+  let c = cos(a);
+  let s = sin(a);
+  return vec3f(c * p.x - s * p.y, s * p.x + c * p.y, p.z);
+}
+`,`const APART = 5.0;`].join(`
+`),rr=e=>[...e.matchAll(/^(?:@\w+(?:\([^)]*\))?\s*)*(?:fn|const|override|struct|alias|var(?:<[^>]*>)?)\s+(\w+)/gm)].map(e=>e[1]),V=e=>{let t=e=>e.startsWith(`the `)&&!e.startsWith(`the form`),n=new Set(e.filter(([e])=>t(e)).flatMap(([,e])=>rr(e))),r=e.filter(([e])=>!t(e)).flatMap(([,e])=>rr(e)).filter(e=>n.has(e)),i=RegExp(`\\b(${r.join(`|`)})\\b`,`g`),a=e.map(([e,n])=>[e,r.length&&!t(e)?n.replace(i,`$1_own`):n]),o=1,s=[];for(let[e,t]of a)s.push({name:e,from:o}),o+=t.split(`
+`).length;return{code:a.map(([,e])=>e).join(`
+`),parts:s}},ir=e=>{let t=e.gives??Object.fromEntries(Object.keys(e.asks??{}).map(e=>[e,`f32`])),n=Object.entries(t).map(([e,t])=>`  ${e}: ${t},`);return`struct State {
+${n.length?n.join(`
+`):`  nothing_: f32,`}
+}`},ar=(e,t=0)=>Object.entries(e.lists??{}).map(([e,{of:n}],r)=>`@group(2) @binding(${t+r}) var<storage, read> ${e}_list: array<${n}>;
+fn ${e}(i: u32) -> ${n} { return ${e}_list[i]; }`).join(`
+`),or={flat:{view:`2d`,type:`texture_2d`,at:`uv: vec2f`,by:`uv`},solid:{view:`3d`,type:`texture_3d`,at:`p: vec3f`,by:`p`},cube:{view:`cube`,type:`texture_cube`,at:`toward: vec3f`,by:`toward`},stack:{view:`2d-array`,type:`texture_2d_array`,at:`uv: vec2f, layer: u32`,by:`uv, layer`}},H=e=>e.shape??`flat`,sr=(e,t)=>RegExp(`\\bfn\\s+${t}\\s*\\(`).test(e),cr=(e,t,n)=>V([[`the contract`,B],[`the engine: room`,R],[`its state`,ir(e)],[`the engine: thing`,un],[`its lists`,ar(e)],[`the form ${e.id}`,t],[`the engine`,[sr(t,`place`)?``:`fn place(v: Vertex) -> vec3f { return v.at; }`,sr(t,`faces`)?``:`fn faces(v: Vertex) -> vec3f { return v.normal; }`,`const CUT = ${n.cut};`,`const SHADE = ${n.shade};`].join(`
+`)],[`the engine: layers`,st],[`the engine: pen`,en],[`the engine: solid`,ln]]),lr={strokes:`// Draws the ways of bits that were kept, each as one stroke of the pen. A bit moves along its way, and the stroke shows where
+// it was a little before and will be a little later.
+
+// In front of this stands in how many PIECES each is cut.
+
+struct V {
+  @builtin(position) screen: vec4f,
+  @location(0) @interpolate(linear) across: f32,
+  @location(1) @interpolate(linear) half: f32,
+  @location(2) @interpolate(linear) colour: vec3f,
+}
+
+fn own_number(n: u32) -> f32 {
+  var v = n * 747796405u + 2891336453u;
+  v = ((v >> ((v >> 28u) + 4u)) ^ v) * 277803737u;
+  return f32(((v >> 22u) ^ v) >> 8u) / 16777216.0;
+}
+
+@vertex fn vs(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> V {
+  begin();
+  var o: V;
+  o.screen = vec4f(2.0, 2.0, 2.0, 1.0);
+  let bit = Bit(n, vec2f(0.0), 0u, vec3f(own_number(n), own_number(n + 1013u), own_number(n + 50021u)));
+  let mid = path(bit, 0.0);
+  let c = on_screen(mid.at);
+  if (mid.here < 0.03) { return o; }
+
+  let long = stay(bit);
+  let k = f32(i >> 1u) / f32(PIECES);
+  let e = select(-1.0, 1.0, (i & 1u) == 1u);
+  let when = (k - 0.5) * long;
+  // a stroke that comes back to where it began is a ring, and has no ends
+  let ends = on_screen(path(bit, -0.5 * long).at);
+  let ends2 = on_screen(path(bit, 0.5 * long).at);
+  let ring = 1.0 - smoothstep(0.002, 0.06, distance(ends.xy / ends.w, ends2.xy / ends2.w));
+  // one that is short and lies outside the screen is left out
+  if (any(abs(c.xy) > vec2f(1.3 * c.w)) && distance(ends.xy / ends.w, c.xy / c.w) < 0.3) { return o; }
+  let way = path(bit, when);
+  let p = on_screen(way.at);
+  let q = on_screen(path(bit, when + 0.5 * long / f32(PIECES)).at);
+  if (p.w <= 0.0 || q.w <= 0.0) { return o; }
+  let half = room.size * 0.5;
+  let along = (q.xy / q.w - p.xy / p.w) * half;
+  let far = length(along);
+  let dir = along / max(far, 1e-5);
+
+  let spot = c.xy / c.w;
+  let ink = inked(light_of(mid, spot) * select(1.0, through_gas(mid.at, spot), grey(mid.light) > 0.0));
+  let press = ink.w;
+  // what hardly moves on the screen leaves no line
+  let moving = smoothstep(0.32, 1.6, 2.0 * f32(PIECES) * far / room.fine);
+  let wide = mix(0.45, 2.1, press * press) * room.fine * mix(pow(max(sin(PI * k), 0.0), 0.7), 1.0, ring)
+    * 1.85 * way.here * moving * smoothstep(0.0, 0.011, press);
+  let r = wide * 0.5 + 0.8;
+  o.screen = vec4f(p.xy + vec2f(-dir.y, dir.x) * e * r / half * p.w, p.zw);
+  o.across = e * r;
+  o.half = wide * 0.5;
+  o.colour = ink.rgb;
+  return o;
+}
+
+@fragment fn fs(v: V) -> @location(0) vec4f {
+  let a = clamp(v.half + 0.5 - abs(v.across), 0.0, 1.0) * min(v.half * 2.0, 1.0);
+  return vec4f(v.colour * a, a);
+}
+`,lines:`// Draws fine lines that keep their width on the screen. The form says where each one is, and how wide.
+
+// In front of this stands in how many PIECES each is cut.
+
+struct V {
+  @builtin(position) screen: vec4f,
+  @location(0) @interpolate(linear) across: f32,
+  @location(1) @interpolate(linear) half: f32,
+  @location(2) @interpolate(linear) colour: vec3f,
+}
+
+@vertex fn vs(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> V {
+  begin();
+  var o: V;
+  o.screen = vec4f(2.0, 2.0, 2.0, 1.0);
+  let k = f32(i >> 1u) / f32(PIECES);
+  let t = line(n, k);
+  if (t.at.x > 1e29) { return o; }
+  // the way it goes, from a spot a little farther on, or a little back at its end
+  let on = select(1.0, -1.0, 2u * (i >> 1u) >= PIECES);
+  let p = on_screen(t.at);
+  let q = on_screen(line(n, k + on * 0.5 / f32(PIECES)).at);
+  if (p.w <= 0.0 || q.w <= 0.0) { return o; }
+  let half = room.size * 0.5;
+  let way = (q.xy / q.w - p.xy / p.w) * half * on;
+  let dir = way / max(length(way), 1e-5);
+  let ink = inked(t.colour * through_gas(t.at, p.xy / p.w));
+  let wide = t.wide * room.fine * t.cover;
+  let r = wide * 0.5 + 0.8;
+  let e = select(-1.0, 1.0, (i & 1u) == 1u);
+  o.screen = vec4f(p.xy + vec2f(-dir.y, dir.x) * e * r / half * p.w, p.zw);
+  o.across = e * r;
+  o.half = wide * 0.5;
+  o.colour = ink.rgb;
+  return o;
+}
+
+@fragment fn fs(v: V) -> @location(0) vec4f {
+  let a = clamp(v.half + 0.5 - abs(v.across), 0.0, 1.0) * clamp(v.half * 2.0, 0.0, 1.0);
+  return vec4f(v.colour * a, a);
+}
+`,sparks:`// Draws points of light, each as a dot of the pen. More light makes a larger dot, and never a paler one. A very bright
+// one is a star: a white disc with rays round it, ruled as an engraver would.
+
+const GAP = 2.2;
+
+struct D {
+  @builtin(position) screen: vec4f,
+  @location(0) at: vec2f,
+  @location(1) @interpolate(flat) radius: f32,
+  @location(2) @interpolate(flat) colour: vec3f,
+  /** How far its rays may reach, in times its own width. It is 0 when it has none. */
+  @location(3) @interpolate(flat) reach: f32,
+}
+
+@vertex fn vs(@builtin(vertex_index) i: u32, @builtin(instance_index) n: u32) -> D {
+  begin();
+  var o: D;
+  o.screen = vec4f(2.0, 2.0, 2.0, 1.0);
+  let s = spark(n);
+  if (s.radius <= 0.0) { return o; }
+  let p = on_screen(s.at);
+  if (p.w <= 0.0) { return o; }
+  // all the light that comes from it, against that of a pixel of white chalk in the Sun
+  let wide = s.radius / pixel_at(s.at);
+  let light = grey(s.light) * wide * wide * room.exposure * through_gas(s.at, p.xy / p.w);
+  if (light < 1e-4) { return o; }
+  let ink = inked(s.light / max(grey(s.light), 1e-9) * 0.4 / room.exposure);
+  // a very bright one hardly grows, but it has longer rays. A thing that shows its true size is not smaller than that
+  let much = 1.15 * pow(light, 0.30) / 6.0;
+  let r = max(6.0 * select(1.0 + 0.15 * log(much), much, much < 1.0) * room.fine, wide * smoothstep(1.0, 2.0, much));
+  o.reach = 1.6 * smoothstep(1.0, 2.0, much) * (1.0 + 0.5 * log(max(much, 1.0)));
+  let c = vec2f(f32(i & 1u), f32(i >> 1u)) * 2.0 - 1.0;
+  // a dot keeps the lines behind it a little way off, so that it stands out among them
+  o.at = c * (r + max(1.0 + GAP * room.fine, o.reach * 12.0 * r));
+  o.radius = r;
+  o.colour = ink.rgb;
+  o.screen = vec4f(p.xy + o.at / (room.size * 0.5) * p.w, p.zw);
+  return o;
+}
+
+/** How much of the ink of its rays is here. */
+fn rays(at: vec2f, R: f32, reach: f32) -> f32 {
+  let far = length(at);
+  var ink = 0.0;
+  for (var j = 0; j < 2; j++) {
+    let n = select(36.0, 96.0, j == 1);
+    let a = (atan2(at.y, at.x) / (2.0 * PI) + 0.5) * n;
+    let h = random_of(u32(a) % u32(n), u32(j)).x;
+    let start = R * (1.7 + 0.9 * h * f32(j));
+    let k = (far - start) / (R * reach * select(3.0 + 9.0 * h * h, 1.5 + 3.0 * h, j == 1));
+    if (k < 0.0 || k >= 1.0) { continue; }
+    let half = (1.0 - k) * select(0.75, 0.45, j == 1) * min(1.0, k * 12.0) * room.fine;
+    let off = abs(fract(a) - 0.5) / n * (2.0 * PI) * far;
+    ink = max(ink, clamp(half + 0.5 - off, 0.0, 1.0) * min(half * 2.0, 1.0));
+  }
+  return ink;
+}
+
+@fragment fn fs(v: D) -> @location(0) vec4f {
+  let far = length(v.at);
+  let a = clamp(v.radius + 0.5 - far, 0.0, 1.0) * min(v.radius * 2.0, 1.0);
+  // the middle of a bright one is almost white
+  let size = v.radius / room.fine;
+  let c = mix(v.colour, vec3f(1.0, 0.97, 0.88), 0.7 * smoothstep(1.0, 0.3, far / max(v.radius, 0.01)) * smoothstep(2.0, 6.0, size));
+  if (v.reach > 0.0) {
+    let ink = max(a, 0.85 * rays(v.at, v.radius, v.reach));
+    return vec4f(mix(vec3f(1.0, 0.95, 0.84), c, a) * ink, ink);
+  }
+  let clear = clamp(v.radius + GAP * room.fine + 0.5 - far, 0.0, 1.0) * smoothstep(0.8, 2.0, size) * smoothstep(6.0, 4.0, size);
+  return vec4f(c * a, max(a, clear));
+}
+`},U=(e,t)=>[[`the contract`,B],[`the engine: room`,R],[`its state`,ir(e)],[`the engine: thing`,un],[`the engine: lit`,ct],[`its lists`,ar(e)],[`its pictures`,((e,t)=>Object.entries(e.pictures??{}).map(([n,r],i)=>{let{type:a,at:o,by:s}=or[H(r)],c=n===t?`${n}_last`:n;return`@group(2) @binding(${Object.keys(e.lists??{}).length+i}) var ${c}_map: ${a}<f32>;
+fn ${c}(${o}) -> vec4f { return textureSampleLevel(${c}_map, ${r.edge===`repeat`?`round_`:`smooth_`}, ${s}, 0.0); }`}).join(`
+`))(e,t)]],ur=`@group(3) @binding(0) var gas_light: texture_2d<f32>;
+@group(3) @binding(1) var gas_marks: texture_2d<f32>;`,dr=[[`the engine: tone`,dn],[`the engine: sight`,cn],[`the engine`,ur],[`the engine: behind`,`// What gas there is in the picture, for all that is drawn over the page. It is told in \`gas_light\` and \`gas_marks\`, which are
+// the first two of group 3.
+
+/// How much of something comes through the gas before it. \`s\` is where it is on the screen, from -1 to 1.
+fn through_gas(p: vec3f, s: vec2f) -> f32 {
+  let uv = clamp(s * vec2f(0.5, -0.5) + 0.5, vec2f(0.0), vec2f(1.0));
+  let seen = textureSampleLevel(gas_light, smooth_, uv, 0.0).w;
+  if (seen > 0.999) { return 1.0; }
+  // marks are not mixed, because a line of sight that misses the gas has none
+  let marks = textureLoad(gas_marks, vec2u(uv * vec2f(textureDimensions(gas_marks)) * 0.9999), 0);
+  return left_at(seen, marks, along_ray(to_room(p)));
+}
+/// The light of the gas at a spot of the screen.
+fn light_of_gas(s: vec2f) -> vec3f {
+  return textureSampleLevel(gas_light, smooth_, clamp(s * vec2f(0.5, -0.5) + 0.5, vec2f(0.0), vec2f(1.0)), 0.0).rgb;
+}
+/// The light that a stroke is drawn with: its own, or that of the gas that it lies in.
+fn light_of(way: Way, s: vec2f) -> vec3f {
+  return select(light_of_gas(s), way.light, grey(way.light) > 0.0);
+}
+`]],ei=(e,t,n)=>{let r=`const SHEET = vec2f(${n.map(e=>e.toFixed(1)).join(`, `)});
+${nn}`,i=(n,i,a)=>V([...U(e),[`the form ${e.id}`,t.shader],...a?dr:[],[`the engine: sheet`,r],[`the engine: ${n}`,i]]);return{next:i(`sheet-next`,on,!1),grow:i(`sheet-grow`,an,!1),pick:i(`sheet-pick`,sn,!0),draw:i(`sheet-draw`,rn,!0)}},ti=(e,t)=>{let n=e.pictures[t.fills],r=H(n)===`solid`;return V([...U(e,t.fills),[`the engine`,`override LAP: u32 = 0u;
+var<private> lap: u32;`],[`the form ${e.id}`,t.shader],[`the engine`,`@group(3) @binding(0) var filled: texture_storage_${r?`3d`:`2d`}<${n.format}, write>;
+@compute @workgroup_size(8, 8) fn filling(@builtin(global_invocation_id) id: vec3u) {
+  begin();
+  lap = LAP;
+  textureStore(filled, id${r?``:`.xy`}, fill(id));
+}`]])},ni=(e,t,n)=>{let{within:r}=t,i=`box`in r,a=i?`vec3f(${r.box.join(`, `)})`:`${r.ball}`,o=i?2*Math.max(...r.box):2*r.ball;return V([...U(e),[`the form ${e.id}`,t.shader],[`the engine: sight`,cn],[`the engine`,[`const SHARE = ${n.toFixed(1)};`,`override STRETCHED = 1.0;`,`fn through_all(p: vec3f, toward: vec3f) -> vec2f { return through_${i?`box`:`ball`}(p, toward, ${a}); }`,sr(t.shader,`stride`)?``:`fn stride(at: vec3f, toward: vec3f) -> f32 { return ${(o/64).toPrecision(6)}; }`].join(`
+`)],[`the engine: gas`,it]])},ri=(e,t,n)=>V([[`the contract`,B],[`the engine: room`,R],[`the engine: layers`,st],[`the engine: pen`,en],[`its size`,((e,t)=>Object.entries(e).map(([e,n])=>`const ${e} = ${t.includes(e)?Math.round(n):n.toPrecision(12)};`).join(`
+`))(e,[`RIM`,`SPARE`,`RULED`])],[`the engine: ${t}`,n]]),ii=e=>new nr(nt,R,e?ir(e):`struct State { nothing_: f32, }`,un,dt,rt,lt),ai=[`rgba8unorm-srgb`,`rg16float`,`rgba8unorm`,`r32uint`],W=`depth32float`,oi=[`rgba8unorm-srgb`,`rg16float`,`r32uint`,`r32float`,`rg8unorm`,`rgba16uint`],si=`depth16unorm`,G=async(e,t)=>{let n=e.createShaderModule({code:t.code}),r=((e,t)=>t.messages.filter(e=>e.type===`error`).map(t=>{let n=e.parts.findLast(e=>e.from<=t.lineNum)??e.parts[0],r=e.code.split(`
+`)[t.lineNum-1]?.trim()??``;return`${n.name}, line ${t.lineNum-n.from+1}: ${t.message}
+    ${r}`}))(t,await n.getCompilationInfo());if(r.length)throw Error(r.join(`
+`));return n},K=`rgba16float`,ci=async({tray:{device:e,room:t,thing:n,solids:r},form:i,own:a},o,s=1)=>{let c=await G(e,ni(i,o,4)),l=await e.createRenderPipelineAsync({layout:e.createPipelineLayout({bindGroupLayouts:[t,n,a,r]}),vertex:{module:c,entryPoint:`whole`},fragment:{module:c,entryPoint:`gas`,constants:{STRETCHED:1/s},targets:[{format:K},{format:K}]}});return{bytes:0,gas:!0,draw:(e,t)=>{t===`gas`&&(e.setPipeline(l),e.draw(3))}}},q=`rgb10a2unorm`,li=async({tray:{device:e,room:t,thing:n,seen:r},form:i,own:a},o)=>{let s=o.draw===`strokes`&&`kept`in o.on?o.on:void 0,c=o.draw===`lines`?o.pieces:s?.pieces??16,l=o.draw===`sparks`,u=await G(e,V([...U(i),[`the form ${i.id}`,o.shader],...dr,[`the engine`,`const PIECES = ${c}u;`],[`the engine: ${o.draw}`,lr[o.draw]]])),d=await e.createRenderPipelineAsync({layout:e.createPipelineLayout({bindGroupLayouts:[t,n,a,r]}),vertex:{module:u,entryPoint:`vs`},fragment:{module:u,entryPoint:`fs`,targets:[{format:q,blend:{color:{srcFactor:`one`,dstFactor:l?`one-minus-src-alpha`:`one-minus-src`},alpha:{srcFactor:l?`one`:`zero`,dstFactor:`one`}}}]},primitive:{topology:`triangle-strip`},depthStencil:{format:W,depthWriteEnabled:!1,depthCompare:`greater`}}),f=s?s.kept:o.count;return{bytes:0,over:!0,draw:(e,t)=>{t===`over`&&(e.setPipeline(d),e.draw(l?4:2*c+2,f))}}},ui=(e,t)=>{let n=e.file??t?.[e.from??``];if(!n)throw Error(`The record does not say which file holds ${e.from}.`);return n},di=({device:e},t,n,r)=>Promise.all(Object.entries(t.pictures??{}).map(async([i,a])=>{if(a.keys)throw Error(`The engine cannot blend the picture ${i} between dates yet.`);if(!a.size)throw Error(`The picture ${i} does not say how large it is.`);let o=H(a),[s,c,l=1]=a.size,u=`step`in a,{TEXTURE_BINDING:d,COPY_DST:f,STORAGE_BINDING:p}=GPUTextureUsage,m=()=>e.createTexture({label:i,size:[s,c,l],format:a.format,dimension:o===`solid`?`3d`:`2d`,usage:d|(u?p:f)}),h=(t.steps?.find(e=>e.fills===i)?.rounds??1)>1?[m(),m()]:[m()];if(!u){let t=await n(ui(a,r)),i={bytesPerRow:t.byteLength/c/l,rowsPerImage:c};e.queue.writeTexture({texture:h[0]},t,i,[s,c,l])}return{name:i,all:h,view:{dimension:or[o].view}}})),ea=8192,ta=65536,na=14,ra=49,ia=async({tray:{device:e,room:t,thing:n},form:r,own:i},a,o)=>{let{VERTEX:s,COMPUTE:c}=GPUShaderStage,{STORAGE:l,COPY_DST:u,INDIRECT:d}=GPUBufferUsage,f=(t,n,r=0)=>e.createBuffer({label:t,size:n,usage:l|u|r}),p=f(`clocks`,784),m=f(`tiles`,ea*16),h=f(`chosen tiles`,ea*16),g=f(`heads`,32),_=f(`goes`,48,d),v=f(`strokes`,ta*48),y=[0,1].map(e=>({binding:e,visibility:c|s,texture:{}})),b=(e,t,...n)=>n.map((n,r)=>({binding:e+r,visibility:t,buffer:{type:n===`read`?`read-only-storage`:`storage`}})),x={next:e.createBindGroupLayout({entries:b(0,c,`write`,`write`)}),grow:e.createBindGroupLayout({entries:b(0,c,`write`,`write`,`write`)}),pick:e.createBindGroupLayout({entries:[...y,...b(2,c,`read`,`write`,`write`,`read`)]}),draw:e.createBindGroupLayout({entries:[...y,...b(2,s,`read`)]})},S=(t,...n)=>e.createBindGroup({layout:t,entries:n.map((e,t)=>({binding:t,resource:e instanceof GPUBuffer?{buffer:e}:e}))}),C=r=>e.createPipelineLayout({bindGroupLayouts:[t,n,i,r]}),w=ei(r,a,o),T=async t=>e.createComputePipelineAsync({layout:C(x[t]),compute:{module:await G(e,w[t])}}),E=await G(e,w.draw),[D,O,k,ee]=await Promise.all([T(`next`),T(`grow`),T(`pick`),e.createRenderPipelineAsync({layout:C(x.draw),vertex:{module:E,entryPoint:`vs`},fragment:{module:E,entryPoint:`fs`,targets:[{format:q,blend:{color:{srcFactor:`one`,dstFactor:`one-minus-src`},alpha:{srcFactor:`zero`,dstFactor:`one`}}}]},primitive:{topology:`triangle-strip`},depthStencil:{format:W,depthWriteEnabled:!1,depthCompare:`greater`}})]),[A,te]=[S(x.next,g,_),S(x.grow,g,m,h)],j,[M,N]=[Math.ceil(o[0]/16),Math.ceil(o[1]/4)],P=new Uint32Array(M*N*4);for(let e=0;e<M*N;e++)P.set([0,e%M,Math.floor(e/M),0],e*4);let ne=new Uint32Array([0,M*N,0,0,0,0,0,0]);return{bytes:[p,m,h,g,_,v].reduce((e,t)=>e+t.size,0),over:!0,ready({encoder:t,now:n,timer:r,bind:i,seen:a}){if(!a)return;j?.seen!==a&&(j={seen:a,pick:S(x.pick,a.light,a.marks,h,g,v,p),draw:S(x.draw,a.light,a.marks,v)}),e.queue.writeBuffer(p,0,aa(n.when,n.pace)),e.queue.writeBuffer(m,0,P),e.queue.writeBuffer(g,0,ne);let o=t.beginComputePass(r.pass(`choosing strokes`));i(o);let s=()=>{o.setPipeline(D),o.setBindGroup(3,A),o.dispatchWorkgroups(1)};for(let e=0;e<na;e++)s(),o.setPipeline(O),o.setBindGroup(3,te),o.dispatchWorkgroupsIndirect(_,0);s(),o.setPipeline(k),o.setBindGroup(3,j.pick),o.dispatchWorkgroupsIndirect(_,16),s(),o.end()},draw(e,t){t===`over`&&j&&(e.setPipeline(ee),e.setBindGroup(3,j.draw),e.drawIndirect(_,32),e.setBindGroup(3,j.seen.set))}}},aa=(e,t)=>{let n=new Float32Array(196);for(let r=0;r<ra;r++){let i=2**(r-24)*(L/86400),a=Math.floor(e.day/i)+0,o=(e.day-a*i+e.second/86400)/i,s=Math.log2(2**(r-24)/Math.max(Math.abs(t),1e-12)),c=t?Math.min(1,Math.max(0,.5-s)):0;n.set([o%1,((a+Math.floor(o))%65536+65536)%65536,c,0],r*4)}return n},oa=e=>{let[t,n]=[Math.max(2,e),Math.max(3,e*2)],r=[],i=[],a=[];for(let e=0;e<=t;e++)for(let o=0;o<=n;o++){let[s,c]=[o/n*2*Math.PI,e/t*Math.PI];if(r.push(Math.sin(c)*Math.cos(s),Math.sin(c)*Math.sin(s),Math.cos(c)),i.push(o/n,e/t),o===n||e===t)continue;let l=e*(n+1)+o;e>0&&a.push(l,l+n+1,l+1),e<t-1&&a.push(l+1,l+n+1,l+n+2)}let o=Float32Array.from(r);return{at:o,normal:o,uv:Float32Array.from(i),faces:Uint32Array.from(a)}},sa=(e,t)=>{let n=[],r=[],i=[],a=[];for(let o=0;o<=t;o++)for(let s=0;s<=e;s++){if(n.push(s/e,o/t,0),r.push(0,0,1),i.push(s/e,o/t),s===e||o===t)continue;let c=o*(e+1)+s;a.push(c,c+1,c+e+2,c,c+e+2,c+e+1)}return{at:Float32Array.from(n),normal:Float32Array.from(r),uv:Float32Array.from(i),faces:Uint32Array.from(a)}},ca=({at:e,normal:t,uv:n,colour:r,faces:i})=>({at:e,index:e.length/3<=65535?Uint16Array.from(i):i,...t&&{normal:eo(t)},...n&&{uv:n},...r&&{colour:r}}),la=async(e,t,n)=>{if(`ball`in e)return ca(oa(e.ball));if(`sheet`in e)return ca(sa(...e.sheet));if(`make`in e)return ca(e.make(t));if(`corners`in e)return e;if(`mesh`in e&&`file`in e.mesh)return N(await n(e.mesh.file)).grades[0];throw Error(`The engine cannot draw this shape yet: ${Object.keys(e)[0]}.`)},ua=async(e,t,n,r)=>{let i=await la(t,n,r);if(`corners`in i&&!(`at`in i))return{count:i.corners,bytes:0,layout:da({}),destroy:()=>void 0};let a=[],o=(t,n)=>{let r=e.createBuffer({size:Math.ceil(t.byteLength/4)*4,usage:n|GPUBufferUsage.COPY_DST,mappedAtCreation:!0});return new Uint8Array(r.getMappedRange()).set(new Uint8Array(t.buffer,t.byteOffset,t.byteLength)),r.unmap(),a.push(r),r},{at:s,normal:c,uv:l,colour:u,index:d}=i,{VERTEX:f,INDEX:p}=GPUBufferUsage;return{at:o(s,f),...c&&{normal:o(c,f)},...l&&{uv:o(l,f)},...u&&{colour:o(u,f)},index:o(d,p),count:d.length,wide:d instanceof Uint32Array,layout:da(i),bytes:a.reduce((e,t)=>e+t.size,0),destroy:()=>{for(let e of a)e.destroy()}}},da=({at:e,normal:t,uv:n,colour:r})=>{let i=t instanceof Int8Array;return[[`float32x3`,12,e],[i?`snorm8x4`:`snorm16x4`,i?4:8,t],[`float32x2`,8,n],[`unorm8x4`,4,r]].map(([e,t,n],r)=>({arrayStride:n?t:0,attributes:[{format:e,offset:0,shaderLocation:r}]}))},eo=e=>{let t=new Int16Array(e.length/3*4);for(let n=0;n<e.length/3;n++)for(let r=0;r<3;r++)t[n*4+r]=Math.round(e[n*3+r]*32767);return t},to=new WeakMap,no=e=>{let t=to.get(e);return t||(t=e.createBuffer({size:16,usage:GPUBufferUsage.VERTEX}),to.set(e,t)),t},ro=async({tray:{device:e,finest:t},form:n,layout:r,files:i},a)=>{let[o,s]=await Promise.all([ua(e,a.shape,t,i),typeof a.shadow==`object`?ua(e,a.shadow,t,i):void 0]),c=s??o,l={topology:`triangle-list`,cullMode:a.cut?`none`:`back`},u={format:W,depthWriteEnabled:!0,depthCompare:`greater`},d={...u,format:si},f=a.cut??!1,p=await G(e,cr(n,a.shader,{cut:f,shade:0})),m=(t,n)=>e.createRenderPipelineAsync({layout:r,primitive:l,depthStencil:u,vertex:{module:p,entryPoint:`solid_corner`,buffers:o.layout},fragment:{module:p,entryPoint:t,targets:n.map(e=>({format:e}))}}),h=async t=>{if(a.shadow===!1)return;let i=await G(e,cr(n,a.shader,{cut:f,shade:t}));return e.createRenderPipelineAsync({layout:r,depthStencil:d,vertex:{module:i,entryPoint:`solid_shade`,buffers:c.layout},primitive:{topology:`triangle-list`,cullMode:`none`}})},[g,_,v,y]=await Promise.all([m(`solid_seen`,ai),m(`solid_kept`,oi),h(0),h(1)]),b={screen:g,plate:_,lamp:v,above:y};return{bytes:o.bytes+(c===o?0:c.bytes),draw(t,n){let r=b[n];if(!r)return;t.setPipeline(r);let i=n===`screen`||n===`plate`?o:c,a=no(e),{at:s=a,normal:l=a,uv:u=a,colour:d=a}=i;for(let[e,n]of[s,l,u,d].entries())t.setVertexBuffer(e,n);i.index?(t.setIndexBuffer(i.index,i.wide?`uint32`:`uint16`),t.drawIndexed(i.count)):t.draw(i.count)}}},io=class e{#e;#t;#n=``;constructor(e,t){this.#e=t,this.#t=(e.steps??[]).some(e=>/\bnow\./.test(e.shader))}static async make({tray:{device:t,room:n,thing:r},form:i,own:a},o,s){let c=await Promise.all((i.steps??[]).map(async e=>{let c=i.pictures?.[e.fills];if(!c)throw Error(`The engine can only fill pictures yet, and ${e.fills} is not one.`);if(e.when!==`state`)throw Error(`The engine cannot fill ${e.fills} ${e.when} yet.`);let l=H(c)===`solid`,[u,d,f=1]=c.size,p=l?`3d`:`2d`,m=t.createBindGroupLayout({entries:[{binding:0,visibility:GPUShaderStage.COMPUTE,storageTexture:{format:c.format,viewDimension:p}}]}),h=await G(t,ti(i,e)),g=t.createPipelineLayout({bindGroupLayouts:[n,r,a,m]}),{all:_}=o.find(t=>t.name===e.fills),v=e.rounds??1,y=t.createTexture({size:[1,1,1],dimension:p,format:`rgba16float`,usage:GPUTextureUsage.TEXTURE_BINDING}),b=Array.from({length:v},async(n,r)=>{let i=_[(v-1-r)%_.length];return{pipe:await t.createComputePipelineAsync({layout:g,compute:{module:h,constants:{LAP:r}}}),own:s(e.fills,_.length>1?_[(v-r)%2]:y),into:t.createBindGroup({layout:m,entries:[{binding:0,resource:i.createView({dimension:p})}]}),size:[Math.ceil(u/8),Math.ceil(d/8),l?f:1]}});return{name:e.fills,rounds:await Promise.all(b)}}));return new e(i,c)}run({encoder:e,now:t,state:n,bind:r,timer:i}){let a=this.#t?[t.pace,t.shutter,t.beat,t.stands,t.across]:[],o=JSON.stringify([n,a]);if(o!==this.#n){this.#n=o;for(let{name:t,rounds:n}of this.#e){let a=e.beginComputePass(i.pass(t));r(a);for(let{pipe:e,own:t,into:r,size:i}of n)a.setPipeline(e),a.setBindGroup(2,t),a.setBindGroup(3,r),a.dispatchWorkgroups(...i);a.end()}}}},ao=(e,t)=>{switch(t.draw){case`solid`:return ro(e,t);case`lines`:case`sparks`:return li(e,t);case`strokes`:return`kept`in t.on?li(e,t):ia(e,t,t.on.sheet);case`volume`:return ci(e,t,e.finer)}throw Error(`${e.form.id} has a part that the engine cannot draw yet: ${t.draw}.`)},oo=class e{form;structs;size;bytes;#e;#t;#n;constructor(e,t,n,r,i){this.form=e,this.structs=ii(e),this.size=this.structs.get(`Its`).size,this.#e=t,this.#t=n,this.#n=r,this.bytes=t.reduce((e,t)=>e+t.bytes,i)}static async make(t,n,r=co,i={},a=1){let{device:o}=t,s=Object.keys(n.lists??{}),{VERTEX:c,FRAGMENT:l,COMPUTE:u}=GPUShaderStage,d=c|l|u,f=o.createBindGroupLayout({entries:[...s.map((e,t)=>({binding:t,visibility:d,buffer:{type:`read-only-storage`}})),...Object.values(n.pictures??{}).map((e,t)=>({binding:s.length+t,visibility:d,texture:{viewDimension:or[H(e)].view}}))]}),p=0,[m,h]=await Promise.all([Promise.all(s.map(e=>so(e,n.lists[e],r,i))),di(t,n,r,i)]),g=m.map(e=>{let t=o.createBuffer({size:e.byteLength,usage:GPUBufferUsage.STORAGE|GPUBufferUsage.COPY_DST});return o.queue.writeBuffer(t,0,e.buffer,e.byteOffset,e.byteLength),p+=e.byteLength,t}),_=(e,t)=>o.createBindGroup({layout:f,entries:[...g.map((e,t)=>({binding:t,resource:{buffer:e}})),...h.map(({name:n,all:r,view:i},a)=>({binding:s.length+a,resource:(n===e?t:r[0]).createView(i)}))]}),v={tray:t,form:n,files:r,own:f,finer:a,layout:o.createPipelineLayout({bindGroupLayouts:[t.room,t.thing,f]})},[y,b]=await Promise.all([n.steps&&io.make(v,h,_),Promise.all(n.parts.map(e=>ao(v,e)))]);if(b.filter(e=>e.gas).length>1)throw Error(`${n.id} has more than one volume.`);return new e(n,b,y,_(),p)}state(e,t,n,r){return this.form.state?.(e,{numbers:r,radius:n,record:t})??r}kept(e,t,n,r){let i=this.form.holds?.(e,{numbers:r,radius:n,record:t});if(!i){let i=this.state(e,t,n,r);return{state:i,key:JSON.stringify(i)}}let a=E((i[0]+i[1])/2);return{state:this.state({...e,when:a},t,n,r),key:i.join(),holds:i}}get ruled(){return this.form.parts.some(e=>/\.rule\b/.test(e.shader))}get glows(){return this.over||this.form.parts.some(e=>/\.glow\b/.test(e.shader))}get over(){return this.#e.some(e=>e.over)}get gas(){return this.#e.some(e=>e.gas)}work(e){this.#t?.run(e)}ready(e){let t=t=>{e.bind(t),t.setBindGroup(2,this.#n)};for(let n of this.#e)n.ready?.({...e,bind:t})}draw(e,t){e.setBindGroup(2,this.#n);for(let n of this.#e)n.draw(e,t)}},so=async(e,t,n,r)=>{if(`make`in t)return t.make();if(`file`in t||`from`in t)return new Uint32Array(await n(ui(t,r)));throw Error(`The engine cannot fill the list ${e} yet.`)},co=e=>Promise.reject(Error(`Nobody said where ${e} is.`)),lo=class e{#e;#t;#n;#r;#i;#a;#o;bytes=0;#s;#c;constructor(e,t,n){this.#e=e.device,this.#t=e,this.#n=t,this.#r=n;let r=this.#l([1,1,1],GPUTextureUsage.COPY_DST);for(let[e,t]of[new Uint16Array([0,0,0,15360]),new Uint16Array(4).fill(31571)].entries())this.#e.queue.writeTexture({texture:r[e]},t,{},[1,1]);this.#i=this.#u(r)}static async make(t){let{device:n,room:r,seen:i}=t,a={sampleType:`float`,viewDimension:`2d-array`},o=n.createBindGroupLayout({entries:[0,1].map(e=>({binding:e,visibility:GPUShaderStage.FRAGMENT,texture:a}))}),[s,c]=await Promise.all([G(n,V([[`the contract`,B],[`the engine`,`const MOST = 4u;`],[`the engine: room`,R],[`the engine: sight`,cn],[`the engine: mingle`,ut]])),G(n,V([[`the contract`,B],[`the engine: room`,R],[`the engine: tone`,dn],[`the engine`,ur],[`the engine: wash`,er]]))]),l=n.createBindGroupLayout({entries:[]});return new e(t,...await Promise.all([n.createRenderPipelineAsync({layout:n.createPipelineLayout({bindGroupLayouts:[r,o]}),vertex:{module:s,entryPoint:`whole`},fragment:{module:s,entryPoint:`mingle`,targets:[{format:K},{format:K}]}}),n.createRenderPipelineAsync({layout:n.createPipelineLayout({bindGroupLayouts:[r,l,l,i]}),vertex:{module:c,entryPoint:`whole`},fragment:{module:c,entryPoint:`wash`,targets:[{format:q,blend:{color:{srcFactor:`one`,dstFactor:`src-alpha`},alpha:{srcFactor:`zero`,dstFactor:`one`}}}]}})]))}#l(e,t=0){let n=GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_SRC,r=()=>this.#e.createTexture({size:[...e],format:K,usage:n|t});return[r(),r()]}#u([e,t]){let[n,r]=[e,t].map(e=>e.createView({dimension:`2d`,arrayLayerCount:1}));return{light:n,marks:r,set:this.#e.createBindGroup({layout:this.#t.seen,entries:[{binding:0,resource:n},{binding:1,resource:r}]})}}get pictures(){return this.#o??this.#a}see({encoder:e,timer:t,room:n},[r,i],a,o){if(!o.length)return this.#i;let[s,c]=[Math.ceil(r/4),Math.ceil(i/4)],l=this.#a?.[0];if(l?.width!==s||l.height!==c||l.depthOrArrayLayers!==o.length){for(let e of[...this.#a??[],...this.#o??[]])e.destroy();let e=this.#l([s,c,o.length]),t=o.length>1?this.#l([s,c,1]):void 0;[this.#a,this.#o]=[e,t],this.bytes=s*c*(o.length+ +!!t)*16,t&&(this.#c=this.#e.createBindGroup({layout:this.#n.getBindGroupLayout(1),entries:e.map((e,t)=>({binding:t,resource:e.createView({dimension:`2d-array`})}))})),this.#s=this.#u(t??e)}let u=(n,r,i)=>e.beginRenderPass({...t.pass(n),colorAttachments:r.map(e=>({view:e.createView({dimension:`2d`,baseArrayLayer:i,arrayLayerCount:1}),loadOp:`clear`,storeOp:`store`}))}),d=this.#e.createBindGroup({layout:this.#t.solids,entries:[{binding:0,resource:a.createView()}]});for(let[e,t]of o.entries()){let r=u(`gas`,this.#a,e);n(r),r.setBindGroup(3,d),t(r),r.end()}if(this.#o){let e=u(`joining gas`,this.#o,0);e.setPipeline(this.#n),n(e),e.setBindGroup(1,this.#c),e.draw(3),e.end()}return this.#s}wash({encoder:e,timer:t,room:n},r,i){let a=e.beginRenderPass({...t.pass(`wash`),colorAttachments:[{view:r,loadOp:`load`,storeOp:`store`}]});a.setPipeline(this.#r),n(a),a.setBindGroup(1,this.#d()),a.setBindGroup(2,this.#d()),a.setBindGroup(3,i.set),a.draw(3),a.end()}#d(){return this.#e.createBindGroup({layout:this.#r.getBindGroupLayout(1),entries:[]})}},uo=(e,t)=>[e[0]-t[0],e[1]-t[1],e[2]-t[2]],J=(e,t)=>[e[0]*t,e[1]*t,e[2]*t],es=(e,t)=>e[0]*t[0]+e[1]*t[1]+e[2]*t[2],ts=e=>Math.hypot(e[0],e[1],e[2]),ns=e=>J(e,1/(ts(e)||1)),rs=(e,t,n)=>Math.min(n,Math.max(t,e)),is=(e,t,n)=>{let r=rs((n-e)/(t-e),0,1);return r*r*(3-2*r)},as=[[1,0,0],[0,1,0],[0,0,1]],os=(e,t)=>[es(e[0],t),es(e[1],t),es(e[2],t)],ss=36*Math.PI/180,cs=e=>{let[t,n]=[e.turn*Math.PI/180,e.lift*Math.PI/180],[r,i]=[Math.sin(t),Math.cos(t)];return{right:[i,-r,0],up:[r*Math.sin(n),i*Math.sin(n),Math.cos(n)],toward:[r*Math.cos(n),i*Math.cos(n),-Math.sin(n)]}},ls=(e,t,n,r)=>{let i=t.kind===`globe`&&t.radii?t.radii:void 0,a=i?((e,t)=>is(Math.log(P[0]),Math.log(P[1]),Math.log(e/t)))(e.across,i[0]):0,o=i?ie(e.at[0],e.at[1]):as,s=i?re(o[2],i,e.at[2]):e.at,c=((e.turn-n.turn)%360+540)%360-180,l=n.turn+c*(1-a),u=cs({turn:i?l:90-l,lift:((e,t,n)=>e+(t-e)*n)(e.lift,n.lift,a)}),d=ss*(1-a)/2,f=2*Math.sin(d),p=2*Math.cos(d),[m,h]=r,[g,_]=m>h?[p*h/m,p]:[p,p*m/h];return{in:t.id,pose:{at:s,axes:o,by:e.across},flat:a,...u,near:f,wide:g,high:_,deep:ds(f,us),...i&&{globe:{radii:i,at:e.at,plan:((e,t)=>[(e+180)/360,.5-Math.asinh(Math.tan(t*ne))/(2*Math.PI)])(e.at[0],e.at[1]),wide:((e,t)=>2*Math.PI*t*Math.cos(e*ne))(e.at[1],i[0])}}}},us=12,ds=(e,t)=>{let n=e>0?Math.max(-t,-.9995/e):-t,r=1+e*n,i=e>.001?1/0:t;if(i===1/0)return[r,0];let a=r/(n-i);return[-a*i,a]},ec=e=>{let t=[[...J(e.right,e.wide),0],[...J(e.up,e.high),0],[...J(e.toward,e.deep[1]),e.deep[0]],[...J(e.toward,e.near),1]];return[0,1,2,3].flatMap(e=>t.map(t=>t[e]))},tc=({level:e,i:t,j:n})=>`${e}/${t}/${n}`,nc=e=>Array.from({length:e},(t,n)=>{if(n===e-1)return[0,0];let[r,i]=[.5*Math.sqrt((n+1)/e),n*2.399963];return[r*Math.cos(i),r*Math.sin(i)]}),rc=[`rgba16float`,`rgba16float`,`rgba16float`,`r16float`],ic=(e,t)=>({DOTS:512,ROWS:e.rows,RIM:1,SPARE:5,NEAREST:ac,RULED:+!!t,SLANT:e.slant,LEAN:(e=>1/Math.tan(e.lift*Math.PI/180))(e.angle)}),ac=3.4,oc=class e{bytes;#e;#t;#n;#r;#i;#a;#o;constructor(e,t,n){let{RENDER_ATTACHMENT:r,TEXTURE_BINDING:i,COPY_SRC:a}=GPUTextureUsage,o=r|i|a,s=[524,t.rows+12],c=t=>e.createTexture({size:s,format:t,usage:o});this.#a=n,this.#e=oi.map(c),this.#t=c(W),this.#n=c(`rgba8unorm`),this.#r=e.createTexture({size:s.map(e=>Math.ceil(e/4)),format:`r8unorm`,usage:o}),this.#i=[rc.map(c),rc.map(c)],this.bytes=s[0]*s[1]*84;let l=(t,n,r,...i)=>e.createBindGroup({layout:t.getBindGroupLayout(n),entries:i.map((e,t)=>({binding:r+t,resource:e.createView()}))});this.#o={raw:l(n.plate,1,0,...this.#e),pairs:l(n.crowd,2,0,this.#n),edges:l(n.add,2,0,this.#n,this.#r),sums:this.#i.map(e=>l(n.plate,2,2,...e))}}static async make(t,n,r,i){let{device:a}=t,o=(e,t=0)=>a.createBindGroupLayout({entries:e.map((e,n)=>({binding:n+t,visibility:GPUShaderStage.FRAGMENT,texture:{sampleType:e}}))}),s=o([`float`,`float`,`uint`,`unfilterable-float`,`float`,`uint`]),c=await G(a,(e=>ri(e,`plate`,tn))(ic(n,i))),l={srcFactor:`constant`,dstFactor:`one`,operation:`add`},u=(e,n,r,i)=>a.createRenderPipelineAsync({layout:a.createPipelineLayout({bindGroupLayouts:[t.room,s,...n?[n]:[]]}),vertex:{module:c,entryPoint:`whole`},fragment:{module:c,entryPoint:e,targets:r.map(e=>({format:e,...i&&{blend:i}}))}}),[d,f,p,m]=await Promise.all([u(`pairs`,void 0,[`rgba8unorm`]),u(`crowd`,o([`float`]),[`r8unorm`]),u(`add`,o([`float`,`float`]),rc,{color:l,alpha:l}),u(`plate`,o([`float`,`float`,`float`,`float`],2),r)]);return new e(a,n,{pairs:d,crowd:f,add:p,plate:m})}laying(e){return{colorAttachments:this.#e.map(e=>({view:e.createView(),loadOp:`clear`,storeOp:`store`})),depthStencilAttachment:{view:this.#t.createView(),depthClearValue:0,depthLoadOp:`clear`,depthStoreOp:`discard`},...e}}run(e,{sum:t,first:n,share:r},i,a,o){let s=(t,n,i,s=`clear`)=>{let c=e.beginRenderPass({...o(),colorAttachments:n.map(e=>({view:e,loadOp:s,storeOp:`store`}))});c.setPipeline(t),c.setBlendConstant([r,r,r,r]),a(c),c.setBindGroup(1,this.#o.raw),i&&c.setBindGroup(2,i),c.draw(3),c.end()},{pairs:c,crowd:l,add:u,plate:d}=this.#a;s(c,[this.#n.createView()]),s(l,[this.#r.createView()],this.#o.pairs),s(u,this.#i[t].map(e=>e.createView()),this.#o.edges,n?`clear`:`load`),i&&s(d,i,this.#o.sums[t])}destroy(){for(let e of[...this.#e,this.#t,this.#n,this.#r,...this.#i.flat()])e.destroy()}},sc=[`rgba8unorm-srgb`,`rg32uint`,`rgba8unorm`],cc=`rgba16uint`,lc={kept:16,rule:8},uc=class{room;bytes;formats;#e=new Map;#t;#n;#r;#i;#a=0;constructor(e,t,n,r){let{RENDER_ATTACHMENT:i,TEXTURE_BINDING:a,COPY_SRC:o}=GPUTextureUsage,s=i|a|o;this.room=n,this.#t=Array.from({length:n},(e,t)=>n-1-t),this.#i=r,this.formats=r?[...sc,cc]:sc,this.#n=sc.map(r=>e.createTexture({size:[...t,n],format:r,usage:s})),this.#r=e.createTexture({size:r?[...t,n]:[1,1,1],format:cc,usage:s}),this.bytes=t[0]*t[1]*n*(lc.kept+(r?lc.rule:0))}begin(){this.#a++}get(e){let t=this.#e.get(e);return t&&(t.used=this.#a),t}has(e){return this.#e.get(e.name)===e}put(e){let t=this.#t.pop()??this.#o();if(t===void 0)return;let n={name:e,layer:t,times:0,used:this.#a};return this.#e.set(e,n),n}#o(){let e;for(let t of this.#e.values())t.used<this.#a&&(!e||t.used<e.used)&&(e=t);return e&&this.#e.delete(e.name),e?.layer}into(e){let t={dimension:`2d`,baseArrayLayer:e,arrayLayerCount:1};return[...this.#n,...this.#i?[this.#r]:[]].map(e=>e.createView(t))}get views(){return[...this.#n,this.#r].map(e=>e.createView({dimension:`2d-array`}))}destroy(){for(let e of[...this.#n,this.#r])e.destroy()}},dc=1024,el=.75,tl=5,nl={made:0,missing:0,soon:0,rough:0,differs:!1},rl=class e{page;press;stack;#e;#t;#n;#r;#i;#a;#o;#s;constructor(...[e,{page:t,times:n=8},r,i,a,o]){let{device:s}=e;this.#e=e,this.page=t,this.#o=nc(n),this.#t=r,this.stack=i,this.press=a,this.#n=o;let{size:c}=r.get(`Sheets`);this.#a=new DataView(new ArrayBuffer(c)),this.#i=s.createBuffer({size:c,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),this.#r=s.createBindGroup({layout:o.getBindGroupLayout(1),entries:[{buffer:this.#i},...i.views].map((e,t)=>({binding:t,resource:e}))})}static async make(t,n,r){let{device:i}=t,{page:a,plates:o,ruled:s=!1}=n,c=GPUShaderStage.FRAGMENT,l=new uc(i,[514,a.rows+2],o,s),u=i.createBindGroupLayout({entries:[{binding:0,visibility:c,buffer:{type:`uniform`}},...[`float`,`uint`,`float`,`uint`].map((e,t)=>({binding:t+1,visibility:c,texture:{sampleType:e,viewDimension:`2d-array`}}))]}),d=await G(i,(e=>ri(e,`page`,dt))(ic(a,s))),[f,p]=await Promise.all([oc.make(t,a,l.formats,s),i.createRenderPipelineAsync({layout:i.createPipelineLayout({bindGroupLayouts:[t.room,u]}),vertex:{module:d,entryPoint:`whole`},fragment:{module:d,entryPoint:`lay`,targets:ai.map(e=>({format:e}))},depthStencil:{format:W,depthWriteEnabled:!0,depthCompare:`greater`}})]);return new e(t,n,r,l,f,p)}get bytes(){return this.stack.bytes+this.press.bytes}plan(e,t,n,{most:r,next:i}){let{page:a,stack:o}=this;o.begin();let s=a.seen(e,t),c=Math.max(1,Math.min(...t)/900*el),{level:l,much:u}=a.level(s.pixel*c,this.#e.finest/tl,e.globe.at[1]),d=u<1&&l>1?[l,l-1]:[l],f=(e,t=1)=>{let n=[s.half[0]*t,s.half[1]*t],{i:r,j:i,across:o,along:c}=a.under({...s,half:n},e),l=2**e,u=e=>Math.hypot((e.i+.5)/l-s.right,((e.j+.5)/l-s.ahead)*a.slant);return Array.from({length:o*c},(t,n)=>({level:e,i:r+n%o,j:i+Math.floor(n/o)})).sort((e,t)=>u(e)-u(t))},p=[f(Math.max(1,l-3)),...d.map(e=>f(e))].flat(),m=new Set,h=(e,t=p)=>(e?t:[]).flatMap(t=>{let n=il(e,t);return!n||m.has(n)?[]:(m.add(n),o.get(n)?[]:[{name:n,place:t,ground:e}])}),g=[...h(n.ground),...h(n.next?.ground)],_=h(n.soon),v=[],y=(e,t)=>{for(let{name:n,place:r,ground:i}of e){let e=o.put(n);if(!e)return;e.times=t;for(let[n,a]of nc(t).entries()){let o=n===t-1?e.layer:void 0;v.push({place:r,ground:i,aside:a,share:1/t,sum:0,first:n===0,layer:o})}}},b=[...g,..._].slice(0,r);b.length&&y(b,rs(Math.floor(r/b.length),1,this.#o.length));let x=[];if(!n.next&&!n.soon){for(let e of d.flatMap(e=>f(e))){let t=il(n.ground,e),r=t&&o.get(t);r&&r.times<this.#o.length&&x.push({name:t,place:e,ground:n.ground})}for(;v.length<r&&this.#c(x,v););}return v.length||y(h(n.ground,[...f(l,2),...f(l+1,.5)]).slice(0,i),1),this.#u(e,t,d,u,n),{make:v,made:v.length,missing:Math.max(0,g.length-b.length),soon:Math.min(_.length,g.length+_.length-b.length),rough:x.length,differs:p.some(e=>n.soon&&n.soon.on(e).key!==(n.next?.ground??n.ground).on(e).key)}}#c(e,t){let n=this.#s;if(!n||!this.stack.has(n.plate)){let t=e[0];if(!t)return!1;this.#s={...t,plate:this.stack.get(t.name),time:0}}let{place:r,ground:i,plate:a,time:o,name:s}=this.#s,{length:c}=this.#o,l=o===c-1;if(t.push({place:r,ground:i,aside:this.#o[o],share:1/c,sum:1,first:o===0,layer:l?a.layer:void 0}),this.#s.time++,l){a.times=c,this.#s=void 0;let t=e.findIndex(e=>e.name===s);t>=0&&e.splice(t,1)}return!0}#l(e,{level:t,i:n,j:r}){for(let i=0;i<t&&i<12;i++){let a=2**i,o={level:t-i,i:Math.floor(n/a),j:Math.floor(r/a)},s=il(e,o);if(!s)return al;let c=this.stack.get(s);if(c?.times)return[c.layer,1/a,(n-o.i*a)/a*512,((o.j+1)*a-(r+1))/a*this.page.rows]}return al}#u(e,t,n,r,{ground:i,next:a}){let{page:o}=this,s=o.seen(e,t),[c,l]=[this.#t.get(`Sheet`),this.#t.get(`Sheets`).fields.get(`plates`)],u=0;for(let[t,d]of[i,a?.ground].entries())for(let[i,a]of n.entries()){if(!d)continue;let{i:f,j:p,across:m,along:h}=o.under(s,a),g=2**a,_=p+h,v=[((s.right-s.half[0])*g-f)*512,(_-(s.ahead+s.half[1])*g)*o.rows],[y,b]=[f*512,_*o.rows/o.slant],x=y*ol[0]+b*ol[1];this.#t.write(this.#a,(t*2+i)*c.size,`Sheet`,{corner:v,step:s.pixel*g*512,much:n.length>1?r:1,across:m,down:h,first:u,metres:e.globe.wide/g/512,slanted:x-Math.floor(x/sl)*sl});for(let e=0;e<m*h&&u<dc;e++,u++){let t={level:a,i:f+e%m,j:_-1-Math.floor(e/m)};for(let[e,n]of this.#l(d,t).entries())this.#a.setFloat32(l.at+u*16+e*4,n,!0)}}this.#e.device.queue.writeBuffer(this.#i,0,this.#a.buffer,0,l.at+u*16)}lay(e){e.setPipeline(this.#n),e.setBindGroup(1,this.#r),e.draw(3)}destroy(){this.stack.destroy(),this.press.destroy(),this.#i.destroy()}},il=(e,t)=>{let{key:n}=e.on(t);return n&&`${tc(t)} ${n}`},al=[-1,1,0,0],ol=[.9056,.3522],sl=4096,[Y,X]=[256,64],cl=(e,t,n)=>{let r=Math.imul(e,668265261)^Math.imul(t,374761393)^Math.imul(n,0x9e3779b1);return r=Math.imul(r^r>>>15,0x85ebca77),((r=Math.imul(r^r>>>13,0xc2b2ae3d))^r>>>16)>>>0},ll=()=>{let e=new Int8Array(Y*Y*4),t=(e,t,n)=>{let r=cl((e%X+X)%X,(t%X+X)%X,n)/2**32*2*Math.PI;return[Math.cos(r),Math.sin(r)]},n=e=>e*e*e*(e*(e*6-15)+10);for(let r=0;r<4;r++){let i=Array.from({length:X*X},(e,n)=>t(n%X,Math.floor(n/X),r)),a=(e,t)=>i[t%X*X+e%X];for(let t=0;t<Y;t++)for(let i=0;i<Y;i++){let[o,s]=[(i+.5)*X/Y,(t+.5)*X/Y],[c,l]=[Math.floor(o),Math.floor(s)],[u,d]=[o-c,s-l],[f,p]=[n(u),n(d)],m=(e,t)=>{let[n,r]=a(c+e,l+t);return n*(u-e)+r*(d-t)},h=m(0,0)+(m(1,0)-m(0,0))*f,g=(h+(m(0,1)+(m(1,1)-m(0,1))*f-h)*p)*1.5;e[(t*Y+i)*4+r]=Math.round(Math.max(-1,Math.min(1,g))*127)}}return e},ul=e=>{let t=e.createTexture({size:[Y,Y],format:`rgba8snorm`,usage:GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_DST});return e.queue.writeTexture({texture:t},ll(),{bytesPerRow:Y*4},[Y,Y]),t},dl=(e,t,n,r)=>{let i=Math.log2(n*r*2),a=Math.ceil(i),o=2**a*X,s=(e,t)=>e/t-Math.floor(e/t),c=Math.max(0,Math.min(1,(a-i-.5)*2));return{paper:[s(e,o),s(-t,o),n/o],finer:c*c*(3-2*c),paper_finer:[s(e,o/2),s(-t,o/2)]}},eu=[4,8,16,32,64],Z=`rgba16float`,tu=class e{#e;#t;#n;#r;#i;bytes=0;#a=[];#o;#s=[];constructor(e,t,n){this.#e=e,this.#t=t,this.#n=n,this.#r=e.createSampler({magFilter:`linear`,minFilter:`linear`})}static async make(t,n,r){let i=GPUShaderStage.FRAGMENT,a=t.createBindGroupLayout({entries:[{binding:0,visibility:i,sampler:{type:`filtering`}},...[1,2,3,4].map(e=>({binding:e,visibility:i,texture:{sampleType:`float`}}))]}),o=await G(t,V([[`the contract`,B],[`the engine: room`,R],[`the engine: halo`,at]])),s=(e,r)=>t.createRenderPipelineAsync({layout:t.createPipelineLayout({bindGroupLayouts:[n,a]}),vertex:{module:o,entryPoint:`whole`},fragment:{module:o,entryPoint:e,targets:[{format:r}]}}),c=[s(`bright`,Z),s(`smaller`,Z),s(`halo`,Z),s(`show`,r)];return new e(t,a,await Promise.all(c))}page(e,t){if(this.#i?.width===e&&this.#i.height===t)return this.#i.createView();for(let e of[this.#i,this.#o,...this.#a])e?.destroy();let n=GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING,r=(r,i)=>this.#e.createTexture({size:[Math.ceil(e/r),Math.ceil(t/r)],format:i,usage:n}),i=r(1,q);this.#i=i,this.#a=eu.map(e=>r(e,Z));let a=r(eu[0],Z);this.#o=a,this.bytes=[...this.#a,a].reduce((e,t)=>e+t.width*t.height*8,e*t*4);let[o,s,c,l]=this.#n,u=(e,t=[i,i,i])=>this.#e.createBindGroup({layout:this.#t,entries:[{binding:0,resource:this.#r},...[e,...t].map((e,t)=>({binding:t+1,resource:e.createView()}))]});return this.#s=[...this.#a.map((e,t)=>({to:e.createView(),pipe:t?s:o,set:u(t?this.#a[t-1]:i)})),{to:a.createView(),pipe:c,set:u(this.#a[1],this.#a.slice(2))},{pipe:l,set:u(i,[a,a,a])}],i.createView()}show(e,t,n,r){for(let{to:i,pipe:a,set:o}of this.#s){let s=e.beginRenderPass({...r.pass(i?`glow`:`show`),colorAttachments:[{view:i??t,loadOp:`clear`,storeOp:`store`}]});s.setPipeline(a),n(s),s.setBindGroup(1,o),s.draw(3),s.end()}}},nu=class{#e;#t;#n;#r;#i=new DataView(new ArrayBuffer(16384));#a=0;#o=256;#s;constructor(e,t,n=[]){this.#e=e,this.#t=t,this.#n=n,this.#r=e.limits.minUniformBufferOffsetAlignment}clear(){this.#a=0}add(e){let t=this.#a;if(this.#a+=Math.ceil(e/this.#r)*this.#r,this.#o=Math.max(this.#o,e),this.#a>this.#i.byteLength){let e=new DataView(new ArrayBuffer(this.#a*2));new Uint8Array(e.buffer).set(new Uint8Array(this.#i.buffer)),this.#i=e}return new Uint8Array(this.#i.buffer,t,this.#a-t).fill(0),{at:t,bytes:this.#i}}send(){let e=Math.max(this.#i.byteLength,this.#a+this.#o);if(!this.#s||this.#s.buffer.size<e||this.#s.most<this.#o){this.#s?.buffer.destroy();let t=this.#e.createBuffer({size:e+this.#o,usage:GPUBufferUsage.UNIFORM|GPUBufferUsage.COPY_DST}),n=this.#e.createBindGroup({layout:this.#t,entries:[{binding:0,resource:{buffer:t,size:this.#o}},...this.#n]});this.#s={buffer:t,set:n,most:this.#o}}return this.#a&&this.#e.queue.writeBuffer(this.#s.buffer,0,this.#i.buffer,0,this.#a),this.#s.set}},ru=class{#e;#t;#n;#r=[];#i=[];last=new Map;whole=0;coming=Promise.resolve();constructor(e){this.#e=e,e.features.has(`timestamp-query`)&&(this.#t=e.createQuerySet({type:`timestamp`,count:iu*2}),this.#n=e.createBuffer({size:iu*16,usage:GPUBufferUsage.QUERY_RESOLVE|GPUBufferUsage.COPY_SRC}))}pass(e){if(!this.#t||this.#r.length>=iu)return{};let t=this.#r.push(e)-1;return{timestampWrites:{querySet:this.#t,beginningOfPassWriteIndex:t*2,endOfPassWriteIndex:t*2+1}}}end(e){let t=this.#r;if(this.#r=[],!this.#t||!this.#n||!t.length)return()=>void 0;e.resolveQuerySet(this.#t,0,t.length*2,this.#n,0);let n=this.#i.pop()??this.#e.createBuffer({size:iu*16,usage:GPUBufferUsage.COPY_DST|GPUBufferUsage.MAP_READ});return e.copyBufferToBuffer(this.#n,0,n,0,t.length*16),()=>{this.coming=n.mapAsync(GPUMapMode.READ).then(()=>{let e=new BigUint64Array(n.getMappedRange()),r=new Map,[i,a]=[e[0],e[1]];for(let[n,o]of t.entries()){let[t,s]=[e[n*2],e[n*2+1]];r.set(o,(r.get(o)??0)+Number(s-t)/1e6),t<i&&(i=t),s>a&&(a=s)}this.last=r,this.whole=Number(a-i)/1e6,n.unmap(),this.#i.push(n)},()=>void 0)}}},iu=64,au={most:4,next:1},ou=2048,su=class e{tray;timer;#e;#t;#n;#r;#i;#a;#o=ii();#s;#c;#l;#u;#d=[0,0];#f=[];#p;#m;#h;#g=0;constructor(e,[t,n],r,i,a){let{device:o}=e;this.tray=e,this.#e=o,this.#t=t,this.#n=n,this.#r=r,this.#i=i,this.#a=a,this.timer=new ru(o);let s={magFilter:`linear`,minFilter:`linear`,mipmapFilter:`linear`};this.#s=new nu(o,e.room,[{binding:1,resource:o.createSampler(s)},{binding:2,resource:o.createSampler({...s,addressModeU:`repeat`,addressModeV:`repeat`})},{binding:3,resource:ul(o).createView()}]),this.#c=new nu(o,e.thing),this.#l=o.createTexture({size:[ou,ou,4],format:si,usage:GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING}),this.#h=o.createSampler({magFilter:`linear`,minFilter:`linear`,compare:`greater-equal`})}static async make(t,n,r=0){let{VERTEX:i,FRAGMENT:a,COMPUTE:o}=GPUShaderStage,s=i|a|o,c=t.createBindGroupLayout({entries:[{binding:0,visibility:s,buffer:{type:`uniform`,hasDynamicOffset:!0}},{binding:1,visibility:s,sampler:{type:`filtering`}},{binding:2,visibility:s,sampler:{type:`filtering`}},{binding:3,visibility:s,texture:{sampleType:`float`}}]}),l={device:t,finest:r,room:c,thing:t.createBindGroupLayout({entries:[{binding:0,visibility:s,buffer:{type:`uniform`,hasDynamicOffset:!0}}]}),seen:t.createBindGroupLayout({entries:[0,1].map(e=>({binding:e,visibility:i|a,texture:{}}))}),solids:t.createBindGroupLayout({entries:[{binding:0,visibility:a,texture:{sampleType:`depth`}}]})},u=t.createBindGroupLayout({entries:[{binding:0,visibility:a,texture:{sampleType:`float`}},{binding:1,visibility:a,texture:{sampleType:`float`}},{binding:2,visibility:a,texture:{sampleType:`float`}},{binding:3,visibility:a,texture:{sampleType:`uint`}},{binding:4,visibility:a,texture:{sampleType:`depth`}},{binding:5,visibility:a,texture:{sampleType:`depth`,viewDimension:`2d-array`}},{binding:6,visibility:a,sampler:{type:`comparison`}}]}),d=await G(t,V([[`the contract`,B],[`the engine: room`,R],[`the engine: layers`,st],[`the engine: pen`,en],[`the engine: ink`,ot]])),{RED:f,GREEN:p,BLUE:m,ALL:h}=GPUColorWrite,g=f|p|m,_=[n,q].map(e=>t.createRenderPipelineAsync({layout:t.createPipelineLayout({bindGroupLayouts:[c,u]}),vertex:{module:d,entryPoint:`whole`},fragment:{module:d,entryPoint:`ink`,targets:[{format:e,writeMask:e===`rgb10a2unorm`?g:h}]}})),[v,y,b]=await Promise.all([Promise.all(_),tu.make(t,c,n),lo.make(l)]);return new e(l,v,y,b,u)}#_(e,t){if(this.#d[0]===e&&this.#d[1]===t)return;for(let e of[...this.#f,this.#p])e?.destroy();this.#d=[e,t];let n=GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING|GPUTextureUsage.COPY_SRC,r=r=>this.#e.createTexture({size:[e,t],format:r,usage:n});this.#f=ai.map(r),this.#p=r(W),this.#g=e*t*4*(ai.length+1),this.#m=this.#e.createBindGroup({layout:this.#a,entries:[...[...this.#f,this.#p].map((e,t)=>({binding:t,resource:e.createView()})),{binding:5,resource:this.#l.createView({dimension:`2d-array`})},{binding:6,resource:this.#h}]})}get bytes(){return this.#g+this.#r.bytes+this.#i.bytes}get laid(){return this.#p?[...this.#f,this.#p]:[]}get gas(){return this.#i}async keep(e){let t=e&&await rl.make(this.tray,e,this.#o);this.#u?.destroy(),this.#u=t||void 0}get plates(){return this.#u}paint(e,t,n,r,i=au){this.#_(t,n),this.#s.clear(),this.#c.clear();let{room:a,shown:o}=r,s=a.flat===1&&o?this.#u:void 0,c=s?.plan(a,[t,n],o,i),[l,u=[]]=[o?.ground.things??[],o?.next?.ground.things],d=[t,n],f=this.#v(r,a,d),p=(e,t)=>e.map((e,i)=>[e,this.#b(r,a,n,e,t+i)]),m=p(r.things,1),h=p(l,uu),g=(c?.make??[]).map(e=>{let{ground:t,place:n,aside:i}=e,{things:o}=t.on(n),c=o.reduce((e,t)=>e+(t.at[2]??0),0)/Math.max(o.length,1),l=s.page.room(a.in,n,c),u=[524,s.page.rows+12];return{laying:e,room:this.#v(r,l,u,i),things:o.map(e=>[e,this.#b(r,l,u[1],e,uu+t.things.indexOf(e),du(e.name))])}}),_=o?.next?p(u,uu):[],[v,y]=[this.#s.send(),this.#c.send()],b=this.#e.createCommandEncoder(),x=(e,t,n,r)=>{e.setBindGroup(0,v,[t]);for(let[t,i]of n)e.setBindGroup(1,y,[i]),t.brush.draw(e,r)},S=(e,t)=>({encoder:b,now:r.now,state:e.state,timer:this.timer,bind:e=>{e.setBindGroup(0,v,[f]),e.setBindGroup(1,y,[t])}});for(let[e,t]of m)e.brush.work?.(S(e,t));for(let[e,t]of(o?.next?[h,_]:[h]).entries())for(let[n,r]of[`lamp`,`above`].entries()){let i={dimension:`2d`,baseArrayLayer:e*2+n,arrayLayerCount:1},a=b.beginRenderPass({...this.timer.pass(n?`the sky from above`:`shadows`),colorAttachments:[],depthStencilAttachment:{view:this.#l.createView(i),depthClearValue:0,depthLoadOp:`clear`,depthStoreOp:`store`}});x(a,f,[...m,...t],r),a.end()}for(let{laying:e,room:t,things:n}of g){let{press:r,stack:i}=s,a=b.beginRenderPass(r.laying(this.timer.pass(`laying plates`)));x(a,t,n,`plate`),a.end(),r.run(b,e,e.layer===void 0?void 0:i.into(e.layer),e=>e.setBindGroup(0,v,[t]),()=>this.timer.pass(`finishing plates`))}let C=b.beginRenderPass({...this.timer.pass(`laying down`),colorAttachments:this.#f.map(e=>({view:e.createView(),loadOp:`clear`,storeOp:`store`})),depthStencilAttachment:{view:this.#p.createView(),depthClearValue:0,depthLoadOp:`clear`,depthStoreOp:`store`}});C.setBindGroup(0,v,[f]),s?.lay(C),x(C,f,s?m:[...m,...h],`screen`),C.end();let w=m.filter(([e])=>e.brush.over),T=m.filter(([e])=>e.brush.gas).map(e=>[e,e[0].pose(a)]).toSorted(([,e],[,t])=>t.by/cu(a,t.at)-e.by/cu(a,e.at)).slice(0,4).map(([e])=>e),E=r.light.night>0&&[...m,...h].some(([e])=>e.brush.glows),D=w.length||T.length||E?this.#r.page(t,n):void 0,O=b.beginRenderPass({...this.timer.pass(`light and ink`),colorAttachments:[{view:D??e,loadOp:`clear`,storeOp:`store`}]});if(O.setPipeline(D?this.#n:this.#t),O.setBindGroup(0,v,[f]),O.setBindGroup(1,this.#m),O.draw(3),O.end(),D&&(w.length||T.length)){let e={encoder:b,timer:this.timer,room:e=>e.setBindGroup(0,v,[f])},t=T.map(([e,t])=>n=>{n.setBindGroup(1,y,[t]),e.brush.draw(n,`gas`)}),n=this.#i.see(e,d,this.#p,t);T.length&&this.#i.wash(e,D,n);for(let[e,t]of w)e.brush.ready?.({...S(e,t),seen:n});if(w.length){let e=b.beginRenderPass({...this.timer.pass(`strokes`),colorAttachments:[{view:D,loadOp:`load`,storeOp:`store`}],depthStencilAttachment:{view:this.#p.createView(),depthReadOnly:!0}});e.setBindGroup(3,n.set),x(e,f,w,`over`),e.end()}}D&&this.#r.show(b,e,e=>e.setBindGroup(0,v,[f]),this.timer);let k=this.timer.end(b);return this.#e.queue.submit([b.finish()]),k(),c??nl}#v({now:e,light:t,shaded:n,hollow:r,shown:i},a,[o,s],c=[0,0]){let{at:l,bytes:u}=this.#s.add(this.#o.get(`Room`).size),d=td(t.sun,n),f=td([0,0,1],n),p=Math.max(1,s/900),m=ec(a);m[12]+=2*c[0]/o,m[13]-=2*c[1]/s,this.#o.write(u,l,`Room`,{aside:c,next:i?.next?.much??0,clip:m,right:a.right,up:a.up,toward:a.toward,near:a.near,wide:a.wide,high:a.high,deep:a.deep,size:[o,s],sun:t.sun,sunlight:t.sunlight,sky:t.sky,exposure:t.exposure,night:t.night,fine:p,beat:e.beat,metres:a.pose.by,base:a.globe?.at[2]??0,dot_:[d.dot,f.dot],reach:[0,r],...this.#y(a,[o,s],p)});let{at:h}=this.#o.get(`Room`).fields.get(`shade`);for(let[e,t]of[...d.matrix,...f.matrix].entries())u.setFloat32(l+h+e*4,t,!0);return l}#y(e,t,n){if(e.flat<1||!this.#u)return dl(0,0,1,150*n);let{right:r,ahead:i,half:a,pixel:o}=this.#u.page.seen(e,t);return dl(r-a[0],(i+a[1])*this.#u.page.slant,o,150*n)}#b(...[{now:e,light:t},n,r,i,a,o=0]){let{brush:s,state:c}=i,{at:l,bytes:u}=this.#c.add(s.size),d=i.pose(n),f=d.by*n.pose.by,p=e=>os(d.axes,e),m=p(t.sun),h=p([-d.at[0],-d.at[1],-d.at[2]]).map(e=>e/d.by),g=p(n.toward),_=n.near>0?1/n.near/d.by:0;s.structs.write(u,l,`Its`,{thing:{scale:d.by,metres:f,number:a,turn:o,now:{pace:e.pace,shutter:e.shutter,beat:e.beat,stands:e.stands,across:e.across,here:1,size:d.by*r*n.high},eye:{at:h.map((e,t)=>e-g[t]*_),pixel:ed(n,r)*(n.near>0?n.near:1/d.by),toward:g,unit:f,up:p(n.up),parallel:n.near>0?0:1},lamp:lu(d,t,m)},state:c});let v=l+s.structs.get(`Thing`).fields.get(`out_`).at;for(let e=0;e<3;e++){for(let t=0;t<3;t++)u.setFloat32(v+(e*4+t)*4,d.axes[t][e]*d.by,!0);u.setFloat32(v+(e*4+3)*4,d.at[e],!0)}return l}},cu=(e,t)=>e.near>0?Math.max(ts(uo(t,e.toward.map(t=>-t/e.near))),1e-9):1,lu=({at:e,axes:t,by:n},{lamp:r,sunlight:i},a)=>{if(!r)return{toward:a,light:i,at:a.map(e=>e*1e6),wide:.00465};let o=os(t,uo(r.at,e)).map(e=>e/n),s=Math.max(ts(o),1);return{at:o,radius:r.radius/n,toward:ns(o),light:r.light.map(e=>e/(s*n)**2),wide:r.radius/n/s}},uu=1024,du=e=>{let t=0x811c9dc5;for(let n=0;n<e.length;n++)t=Math.imul(t^e.charCodeAt(n),16777619);return(((t=Math.imul(t^t>>>15,0x85ebca77))^t>>>13)>>>0)/2**32},ed=(e,t)=>2/(e.high*t),td=(e,{half:[t,n],low:r,high:i})=>{let a=ns(e),o=Math.hypot(a[0],a[1]),s=o<1e-6?[1,0,0]:[-a[1]/o,a[0]/o,0],c=[a[1]*s[2]-a[2]*s[1],a[2]*s[0]-a[0]*s[2],a[0]*s[1]-a[1]*s[0]],l=[r,i].flatMap(e=>[-t,t].flatMap(t=>[-n,n].map(n=>[t,n,e]))),u=[s,c].map(e=>{let t=l.map(t=>t[0]*e[0]+t[1]*e[1]+t[2]*e[2]),[n,r]=[Math.min(...t),Math.max(...t)],i=2**(Math.ceil(Math.log2((r-n)*1.03)*4)/4),a=i/ou,o=Math.round((n+r)/2/a)*a;return{row:[...e.map(e=>e*2/i),-o*2/i],step:a}}),d=2+2*ts([t,n,i]),f=[a[0]/(2*d),a[1]/(2*d),a[2]/(2*d),.5],p=[u[0].row,u[1].row,f,[0,0,0,1]];return{matrix:[0,1,2,3].flatMap(e=>p.map(t=>t[e])),dot:Math.max(u[0].step,u[1].step)}},nd=A(`1 au`),rd=e=>{let[t,n,r]=[e.light,e.warmth,e.radius].map(e=>se(e));return e=>({light:t(e),warmth:n(e),radius:r(e)})},id=e=>{let t=[22950,26560,33e3].map(t=>Math.expm1(t/5772)/Math.expm1(t/e)),n=.2126*t[0]+.7152*t[1]+.0722*t[2];return t.map(e=>e/n)},ad=({light:e,warmth:t,radius:n},r)=>{let i=e/(Math.max(r,n)/nd)**2;return id(t).map(e=>e*i)},od={id:`star`,about:`A star, as a point of light.`,draws:[],asks:{red:{about:`The light that leaves its face: red`},green:{about:`The same: green`},blue:{about:`The same: blue`}},parts:[{draw:`sparks`,count:1,shader:`fn spark(i: u32) -> Spark { return Spark(vec3f(0.0), 1.0, vec3f(state.red, state.green, state.blue)); }`}]},sd=e=>{let[t,n,r]=ad(e,e.radius);return{red:t,green:n,blue:r}},cd={id:`solar-system`,name:`The Solar System`,in:`milky-way`,kind:`space`,across:`2 ly`,time:[`4568.6 Ma`,null],move:{kind:`orbit`,half:`8178 pc`,eccentricity:0,inclination:180,node:180,nearest:0,start:0,days:84e9},turn:{kind:`still`,turn:[-.373820806502,.334192173402,.644789400841,.576905732704]},lamp:{light:{keys:[[`4568.6 Ma`,3.4],[`4568.12 Ma`,3.4],[`4567.42 Ma`,2.2],[`4566.42 Ma`,1.5],[`4563.42 Ma`,.95],[`4530 Ma`,.7],[`3000 Ma`,.79],[`2000 Ma`,.86],[`1000 Ma`,.93],[`0 Ma`,1]],between:`straight`},warmth:{keys:[[`4568.12 Ma`,4050],[`4567.42 Ma`,4150],[`4566.42 Ma`,4250],[`4563.42 Ma`,4350],[`4530 Ma`,5600],[`0 Ma`,5772]],between:`straight`},radius:{keys:[[`4568.12 Ma`,2468e6],[`4567.42 Ma`,187e7],[`4566.42 Ma`,1541e6],[`4563.42 Ma`,1167e6],[`4530 Ma`,61e7],[`0 Ma`,6957e5]],between:`straight`}},sources:[`gravity-2019`,{source:`gough-1981`,where:`the light of the young Sun`}]},ld=A(`1 au`),ud=cd,dd=async(e,t,n,r,i,a=1)=>{let o=await su.make(e,i),[s,c]=await Promise.all([oo.make(o.tray,t,r,n.files,a),oo.make(o.tray,od)]),l=rd(ud.lamp),u=Object.fromEntries(Object.entries(t.asks??{}).map(([e,t])=>[e,t.usual??0])),d=Object.entries(n.numbers??{}).map(([e,t])=>[e,se(t)]),f=A(n.regions[0].region.place.radius),p=({m:e,turn:t,lift:r,across:i,pace:a=0},o,p)=>{let m=(e=>E(`${4568.42-e} Ma`))(e),h=i*ld,g=ls({in:`solar-system`,at:[0,0,0],across:h,when:m,turn:t,lift:r},ud,{turn:0,lift:45},[o,p]),_={...((e,t,n,r)=>({in:r,at:n,across:t,when:e,pace:0,covers:[e,e],shutter:0,beat:0,stands:1}))(m,h,[0,0,0],`solar-system`),pace:a,shutter:Math.abs(a)/60},v={...u,...Object.fromEntries(d.map(([e,t])=>[e,t(m)]))},y=l(m),b={at:[0,0,0],axes:as},x=i/12.7;return{room:g,now:_,light:{sun:[0,0,1],sunlight:[0,0,0],sky:[0,0,0],night:1,exposure:20*Math.min(x,1)**.8*Math.max(x,1)**.55,lamp:{at:[0,0,0],radius:y.radius/h,light:ad(y,h)}},things:[{brush:s,state:s.state(_,n,f,v),pose:()=>({...b,by:f/h})},{brush:c,state:sd(y),pose:()=>({...b,by:y.radius/h})}],shaded:{half:[1,1],low:-1,high:1},hollow:.01}};return{painter:o,bytes:()=>s.bytes+o.bytes,draw(e,t,n,r){o.paint(e,t,n,p(r,t,n))}}},Q=document.querySelector(`canvas`),ef=document.querySelector(`p`),tf=new URLSearchParams(location.search),$=(e,t)=>Number(tf.get(e)??t);(async()=>{let e=await navigator.gpu?.requestAdapter({powerPreference:`high-performance`});if(!e)throw Error(`This needs a browser with WebGPU, such as Chrome.`);let t=await e.requestDevice({requiredFeatures:e.features.has(`timestamp-query`)?[`timestamp-query`]:[]}),n=[];t.addEventListener(`uncapturederror`,e=>n.push(e.error.message));let r=Q.getContext(`webgpu`),i=navigator.gpu.getPreferredCanvasFormat();r.configure({device:t,format:i});let a=await dd(t,tt,O,async e=>(await fetch(`../data/${e}`)).arrayBuffer(),i),o={m:$(`m`,2.2),turn:$(`turn`,-62),lift:$(`lift`,17),across:$(`across`,12.7),pace:$(`pace`,.28)},s=0,c=e=>{let[t,n]=[Math.round(innerWidth*devicePixelRatio),Math.round(innerHeight*devicePixelRatio)];(Q.width!==t||Q.height!==n)&&([Q.width,Q.height]=[t,n]),s+=o.pace*e,a.draw(r.getCurrentTexture().createView(),t,n,{...o,m:o.m+s/1e6})};Object.assign(window,{bench:{view:o,draw:c,measure:async(e,r)=>{let i={},o=[],s=[];for(let n=0;n<e;n++){r?.(n),c(1/60),await t.queue.onSubmittedWorkDone();let e=[...a.painter.timer.last];for(let[t,n]of e)i[t]=[...i[t]??[],n];o.push(e.reduce((e,[,t])=>e+t,0)),s.push(a.painter.timer.whole)}let l=e=>[.5,.95,1].map(t=>+((e,t)=>e.toSorted((e,t)=>e-t)[Math.floor((e.length-1)*t)])(e,t).toFixed(2));return{size:[Q.width,Q.height],all:l(o),whole:l(s),megabytes:a.bytes()/1e6,errors:n,...Object.fromEntries(Object.entries(i).map(([e,t])=>[e,l(t)]))}},run:a,errors:n}}),Q.onpointermove=e=>{e.buttons&&(o.turn-=e.movementX*.25,o.lift=Math.max(-89,Math.min(89,o.lift+e.movementY*.25)))},Q.onwheel=e=>{o.across=Math.max(.3,Math.min(200,o.across*Math.exp(e.deltaY*.0015)))};let l=performance.now(),u=e=>{c(Math.min(.05,(e-l)/1e3)),l=e,requestAnimationFrame(u)};requestAnimationFrame(u)})().catch(e=>{ef.textContent=e.message});

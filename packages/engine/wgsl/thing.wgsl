@@ -45,3 +45,5 @@ fn from_room(d: vec3f) -> vec3f {
   let m = its.thing.out_;
   return (m[0].xyz * d.x + m[1].xyz * d.y + m[2].xyz * d.z) / its.thing.scale;
 }
+/// Where a point is on the screen. Divide the first two by the fourth: they are then from -1 to 1.
+fn on_screen(p: vec3f) -> vec4f { return room.clip * vec4f(to_room(p), 1.0); }

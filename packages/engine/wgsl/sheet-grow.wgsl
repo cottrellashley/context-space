@@ -1,18 +1,12 @@
-// Which strokes a view needs: a tree of tiles over the sheet, opened as far as the eye can tell lines apart. A tile has
-// 16 strokes across the flow and 4 along it. It asks `path` where its corners are, so it knows nothing of the disc.
-
-struct Heads { start: u32, tail: atomic<u32>, chosen: atomic<u32>, strokes: u32, end: u32 }
-@group(1) @binding(0) var<storage, read_write> heads: Heads;
-@group(1) @binding(1) var<storage, read_write> tiles: array<vec4u>;
-@group(1) @binding(2) var<storage, read_write> chosen: array<vec4u>;
-
-/// How far apart lines lie on a page that is 900 high, and from how much of that on a size of strokes is used.
-const APART: f32 = 3.4;
-const LEAST: f32 = 0.72;
+// Opens the tree. A tile has 16 strokes across the flow and 4 along it. It asks `path` where its corners are, so it knows
+// nothing of what flows.
+@group(3) @binding(0) var<storage, read_write> heads: Heads;
+@group(3) @binding(1) var<storage, read_write> tiles: array<vec4u>;
+@group(3) @binding(2) var<storage, read_write> chosen: array<vec4u>;
 
 fn push(t: vec4u) {
   let i = atomicAdd(&heads.tail, 1u);
-  if (i < MOST_TILES) { tiles[i] = t; }
+  if (i < TILES) { tiles[i] = t; }
 }
 @compute @workgroup_size(16) fn grow(@builtin(global_invocation_id) id: vec3u) {
   begin();
@@ -41,25 +35,26 @@ fn push(t: vec4u) {
   for (var k = 0u; k < 9u; k++) { ball = max(ball, distance(spots[k], middle)); }
   ball *= 1.15;
   // outside the view
-  let d = middle - eye.at;
-  let ahead = dot(d, raw[10].xyz);
-  let tx = length(raw[8].xyz);
-  let ty = length(raw[9].xyz);
-  let x = abs(dot(d, raw[8].xyz)) / tx;
-  let y = abs(dot(d, raw[9].xyz)) / ty;
-  if (ahead < -ball || x - ahead * tx > ball * sqrt(1.0 + tx * tx) || y - ahead * ty > ball * sqrt(1.0 + ty * ty)) { return; }
+  let p = to_room(middle);
+  let wide = ball * its.thing.scale;
+  let w = 1.0 + room.near * dot(p, room.toward);
+  let x = abs(dot(p, room.right)) * room.wide - w;
+  let y = abs(dot(p, room.up)) * room.high - w;
+  if (w < -wide * room.near || x > wide * length(vec2f(room.wide, room.near)) || y > wide * length(vec2f(room.high, room.near))) { return; }
 
   var most = 0.0;
   var least = 1e9;
-  let far = length(d);
+  let far = distance(middle, eye.at);
+  let pen = eye.pixel * room.fine * LINES;
+  let near_ = select(max(far - ball, 0.02 * far), 1.0, eye.parallel > 0.5) * pen;
+  let far_ = select(far + ball, 1.0, eye.parallel > 0.5) * pen;
   for (var k = 0u; k < 9u; k++) {
-    let pen = eye.pixel * raw[10].w * APART;
-    most = max(most, gaps[k] / (max(far - ball, 0.02 * far) * pen));
-    least = min(least, gaps[k] * 0.22 / ((far + ball) * pen));
+    most = max(most, gaps[k] / near_);
+    least = min(least, gaps[k] * 0.22 / far_);
   }
   if (most > LEAST && least < 2.0) {
     let c = atomicAdd(&heads.chosen, 1u);
-    if (c < MOST_TILES) { chosen[c] = t; }
+    if (c < TILES) { chosen[c] = t; }
   }
   if (most * 0.5 > LEAST && t.x < 13u) {
     for (var k = 0u; k < 4u; k++) { push(vec4u(t.x + 1u, t.yz * 2u + vec2u(k & 1u, k >> 1u), 0u)); }
