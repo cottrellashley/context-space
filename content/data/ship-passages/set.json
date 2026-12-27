@@ -1,0 +1,40 @@
+{
+  "format": "set@1",
+  "name": "Ships under sail, 1750 to 1850",
+  "about": "The ways of British, Dutch, Spanish and French ships, from the positions in their logbooks.",
+  "subjects": [
+    "seafaring"
+  ],
+  "source": {
+    "title": "Ships Before Steam, from the CLIWOC logbooks",
+    "by": "Tristan Hotham",
+    "url": "https://zenodo.org/records/24136613",
+    "licence": "CC-BY-4.0",
+    "version": "2",
+    "read": "2026-12-27"
+  },
+  "mind": "The positions of a passage are spread evenly over its days. Where a logbook skips days, a ship can be a few days off.",
+  "rows": {
+    "fetch": "https://zenodo.org/api/records/24136613/files/passages.geojson/content",
+    "sha256": "ebe9687feb4b47cce097b26fa1d16182d9c5e49002c361976679173bf6462ff7"
+  },
+  "thing": {
+    "id": "{passage}",
+    "kind": "voyage",
+    "name": "{ship|title}",
+    "say": "A {nation} ship, {days} days at sea.",
+    "tags": [
+      "{nation}",
+      "{company}"
+    ],
+    "sure": "worked out",
+    "where": {
+      "path": true
+    },
+    "when": {
+      "from": "{start}",
+      "to": "{end}"
+    },
+    "between": "moves"
+  }
+}

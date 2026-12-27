@@ -59,6 +59,8 @@ export interface Tools {
   readonly frames: ReadonlyMap<string, Globe>;
   readonly shared: Shared;
   readonly places: Places;
+  /** What the records of each set are called, so that a recipe can say `{county|us-counties}`. */
+  readonly called: Record<string, Record<string, string>>;
   readonly cache: string;
 }
 
@@ -96,9 +98,10 @@ const toYears = (v: Value): number =>
 const toMetres = (v: Value): number =>
   v === undefined ? Number.NaN : typeof v === 'number' ? v : /^[\d.]+$/.test(v) ? Number(v) : metres(v);
 
-export async function compile({ id: set, path, recipe }: Folder, tools: Tools): Promise<Made> {
-  const wrong = wrongIn(recipe);
+export async function compile({ id: set, path, recipe: told }: Folder, tools: Tools): Promise<Made> {
+  const wrong = wrongIn(told);
   if (wrong.length) throw new Error(wrong.join('\n'));
+  const recipe: Recipe = { ...told, words: { ...tools.called, ...told.words } };
   for (const s of recipe.subjects) {
     if (!Object.hasOwn(tools.shared.subjects, s)) {
       throw new Error(missing('subjects', s, Object.keys(tools.shared.subjects)));
@@ -132,6 +135,7 @@ export async function compile({ id: set, path, recipe }: Folder, tools: Tools): 
   const built = build(set, recipe, [...drafts.values()], tools, leave);
   if (!built.records.length)
     throw new Error(`None of the ${read()} rows could be used. ${JSON.stringify(left)}`);
+  tools.called[set] = Object.fromEntries(built.records.map((r) => [r.id.slice(set.length + 1), r.name]));
   const about: SetAbout = {
     ...{ id: set, name: recipe.name, about: recipe.about, subjects: recipe.subjects, source: recipe.source },
     ...(recipe.mind && { mind: recipe.mind }),
@@ -237,7 +241,8 @@ function readThing(
   const onWay = rolesOf(thing.where).some(([, w]) => typeof w === 'object' && 'path' in w);
   if (onWay && thing.between !== 'moves') throw new Error('What goes along a path has "between": "moves"');
   const { when } = thing;
-  const [from, to] = typeof when === 'object' ? [f(when.from), f(when.to)] : [f(when), undefined];
+  const date = (text: string): Sum => (text.startsWith('date(') ? n(text) : f(text));
+  const [from, to] = typeof when === 'object' ? [date(when.from), date(when.to)] : [date(when), undefined];
   const value = n(thing.counts?.is);
   const numbers = Object.values(thing.numbers ?? {}).map(n);
   const [weight, widest, near, over] = [n(thing.weight), n(thing.widest), n(thing.closest), n(thing.over)];
@@ -321,7 +326,7 @@ function stretch(from: Value, to: Value): readonly [number, number] | undefined 
 type Find = (
   row: Row,
   year: number,
-  drawn: Pick<Lined, 'shape' | 'path'>,
+  drawn: { readonly shape: Lined['shape'] | undefined; readonly path: Lined['path'] | undefined },
   point: number,
 ) => Spot | string | undefined;
 
@@ -449,7 +454,7 @@ function build(
       return false;
     });
     const ends = steps.map((s, i) => {
-      if (way === 'still') return s.to;
+      if (way === 'still') return s.to > s.from ? s.to : s.from + (lasts ?? 0);
       return steps[i + 1]?.from ?? (lasts === undefined ? s.to : s.from + lasts);
     });
     if (!nameAt.has(d.name)) nameAt.set(d.name, names.push(d.name) - 1);

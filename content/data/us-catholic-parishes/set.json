@@ -1,0 +1,37 @@
+{
+  "format": "set@1",
+  "name": "Catholic parishes of four American cities",
+  "about": "When the parishes of immigrants in Boston, Chicago, New York and Philadelphia built their churches, and which people they were for.",
+  "subjects": [
+    "religion",
+    "migration"
+  ],
+  "source": {
+    "title": "Replication package for \"Enclaves and Assimilation in the Age of Mass Migration\"",
+    "by": "Ran Abramitzky; Leah Boustan; Osea Giuntella",
+    "url": "https://zenodo.org/records/23811165",
+    "licence": "CC-BY-4.0",
+    "read": "2026-12-27"
+  },
+  "mind": "From the Official Catholic Directory of 1900, 1910, 1920 and 1940. Where the directory gives no year for the building, its authors worked one out. When a church closed is not known.",
+  "rows": {
+    "file": "churches.csv"
+  },
+  "thing": {
+    "id": "{city} {church_name} {address}",
+    "kind": "church",
+    "name": "{church_name|title}, {city|title}",
+    "tags": [
+      "{ethnicity}"
+    ],
+    "where": {
+      "lon": "{longitude}",
+      "lat": "{latitude}"
+    },
+    "when": {
+      "from": "{construction_year}",
+      "to": "1940"
+    },
+    "say": "A parish of the {ethnicity|title} at {address|title}."
+  }
+}

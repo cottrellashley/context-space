@@ -1,0 +1,43 @@
+{
+  "format": "set@1",
+  "name": "Books in English at Project Gutenberg",
+  "about": "Books by the year of an early printing and the country of their author.",
+  "subjects": [
+    "literature"
+  ],
+  "source": {
+    "title": "Gutenberg Atlas",
+    "by": "Jason Timm",
+    "url": "https://zenodo.org/records/24691389",
+    "licence": "CC-BY-4.0",
+    "version": "1.1.0",
+    "read": "2026-12-27"
+  },
+  "mind": "A book is placed in the country of its author, because the town is not known. Where an author had several countries, the first one in Wikidata is taken. The year is that of a printing in HathiTrust, which can be later than the first.",
+  "rows": {
+    "fetch": "https://zenodo.org/api/records/24691389/files/release.csv/content",
+    "sha256": "b843c78c64136f347c7ac2f01c4cba6bcfaa8830049161f206aadc6552d5525d"
+  },
+  "words": {
+    "as": {
+      "United States": "united-states-of-america",
+      "Czech Republic": "czechia",
+      "Marshall Islands": "marshall-is",
+      "Pitcairn Islands": "pitcairn-is"
+    }
+  },
+  "thing": {
+    "id": "{pg_id}",
+    "kind": "book",
+    "name": "{title}",
+    "say": "By {authors}.",
+    "where": {
+      "made": "countries/{citizenship_modern|before:;|as?|name}"
+    },
+    "when": "{ht_year}",
+    "page": "https://www.gutenberg.org/ebooks/{pg_id}"
+  },
+  "leaves": {
+    "no place": "Nothing is known of the country of these authors."
+  }
+}

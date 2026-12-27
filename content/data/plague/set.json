@@ -1,0 +1,30 @@
+{
+  "format": "set@1",
+  "name": "Years of plague, 1347 to 1900",
+  "about": "Towns in Europe and round the Mediterranean, and the years in which the plague was there.",
+  "subjects": [
+    "disease"
+  ],
+  "source": {
+    "title": "The Plague Years, from the inventory of J.-N. Biraben",
+    "by": "Tristan Hotham",
+    "url": "https://zenodo.org/records/24136717",
+    "licence": "CC-BY-4.0",
+    "version": "2",
+    "read": "2026-12-27"
+  },
+  "mind": "Biraben knew France best. A town that is not here may have had the plague without anybody writing it down in a book that he read.",
+  "rows": {
+    "file": "outbreaks.csv"
+  },
+  "thing": {
+    "id": "{town} {country_iso3} {lat} {lon}",
+    "kind": "epidemic",
+    "name": "Plague in {town}",
+    "where": {
+      "lon": "{lon}",
+      "lat": "{lat}"
+    },
+    "when": "{year}"
+  }
+}

@@ -169,6 +169,8 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
     }
     since[k] = p.from[i]! - epoch;
     until[k] = p.to[i]! - epoch;
+    // what is over in a moment must not be over before it began, once its dates are rounded
+    if (until[k]! <= since[k]! && p.to[i]! > p.from[i]!) until[k] = after(since[k]!);
     const w = p.name[i]!;
     if (!said.has(w)) said.set(w, said.size);
     name[k] = said.get(w)!;
@@ -208,6 +210,14 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
   };
 }
 
+const bits = new DataView(new ArrayBuffer(4));
+/** The next number that 32 bits can hold. */
+function after(v: number): number {
+  if (v === 0) return 1e-9;
+  bits.setFloat32(0, v);
+  bits.setInt32(0, bits.getInt32(0) + (v > 0 ? 1 : -1));
+  return bits.getFloat32(0);
+}
 const ended = (year: number): number | null => (Number.isFinite(year) ? year : null);
 
 /** One directory over the tiles of all packs, however many there are. */

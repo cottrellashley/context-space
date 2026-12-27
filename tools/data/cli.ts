@@ -3,10 +3,10 @@ import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { metres, moment, years } from '@hkp/contract';
 import { Block, lookAt, near, sayNear, sayNumber, saySpan, valueAt } from '@hkp/data';
-import type { Made } from './compile.ts';
 import { readFrames } from './frames.ts';
 import { drafted } from './new.ts';
-import { compileAll, HERE, lockOf, readLock, Writer, writeLock } from './write.ts';
+import { finishAll, type Outcome } from './shop.ts';
+import { HERE, readLock, writeBlock, writeLock } from './write.ts';
 
 const HELP = `
 npm run data -- check [set]            Look for mistakes in the sets, and say what they are
@@ -29,51 +29,43 @@ const say = (text: string): void => void process.stdout.write(`${text}\n`);
 const count = (n: number, one: string, many = `${one}s`): string =>
   `${n.toLocaleString('en-GB')} ${n === 1 ? one : many}`;
 
-/** What went wrong with a set, and what a person should know of it even if nothing did. */
-function look(made: Made, leaves: Readonly<Record<string, string>> = {}): readonly string[] {
-  const { rows, left, proofs } = made.report;
-  say(
-    `${made.id}: ${count(rows, 'row')}, ${count(made.about.records, 'record')}, ${count(made.about.pieces, 'piece')}`,
-  );
-  const wrong: string[] = [];
+/** Tells of one set, and gives back what is wrong with it. */
+function look({ folder, done, wrong }: Outcome): readonly string[] {
+  if (!done) return [`${folder.id}: ${wrong}`];
+  const { rows, records, pieces, left } = done.locked;
+  say(`${folder.id}: ${count(rows, 'row')}, ${count(records, 'record')}, ${count(pieces, 'piece')}`);
+  const bad: string[] = [];
   for (const [why, { count: n, first }] of Object.entries(left)) {
-    const known = leaves[why];
+    const known = folder.recipe.leaves?.[why];
     const text = `${count(n, 'row')} left out, ${why}. The first is ${first}.`;
     if (known) say(`  ${text} ${known}`);
-    else wrong.push(`${text} Put it right, or say under "leaves" why that is as it should be.`);
+    else bad.push(`${text} Put it right, or say under "leaves" why that is as it should be.`);
   }
-  for (const p of proofs) {
-    const text = `${p.say}: ${sayNumber(p.found)}, and it should be ${sayNumber(p.is)}`;
-    if (p.ok) say(`  ${text}. Good.`);
-    else wrong.push(`${text}.`);
+  for (const p of done.proofs) {
+    const text = `${p.say}: ${sayNumber(p.found)}, and elsewhere it is ${sayNumber(p.is)}`;
+    if (p.ok) say(`  ${text}. That is close enough.`);
+    else bad.push(`${text}.`);
   }
-  return wrong;
+  return bad;
 }
 
 async function run(write: boolean, only?: string): Promise<number> {
-  const writer = write ? new Writer(resolve(options.out)) : undefined;
-  const [had, now] = [readLock(HERE), {} as Record<string, ReturnType<typeof lockOf>>];
+  const [had, all] = [readLock(HERE), await finishAll(HERE, only)];
   let bad = 0;
-  await compileAll(
-    HERE,
-    async (folder, made) => {
-      const wrong =
-        made instanceof Error ? [`${folder.id}: ${made.message}`] : look(made, folder.recipe.leaves);
-      for (const w of wrong) say(`  WRONG  ${w.replaceAll('\n', '\n         ')}`);
-      bad += wrong.length;
-      if (made instanceof Error) return;
-      now[made.id] = lockOf(made);
-      if (!write && JSON.stringify(had[made.id]) !== JSON.stringify(now[made.id])) {
-        say('  It is not what lock.json says. "npm run data -- build" brings that up to date.');
-        if (had[made.id]) bad++;
-      }
-      await writer?.add(made);
-    },
-    only,
-  );
-  if (writer && !bad) {
-    const { lock, bytes, files, tiles } = await writer.finish();
-    writeLock(HERE, lock);
+  for (const one of all) {
+    const wrong = look(one);
+    for (const w of wrong) say(`  WRONG  ${w.replaceAll('\n', '\n         ')}`);
+    bad += wrong.length;
+    if (write || !one.done) continue;
+    if (JSON.stringify(had[one.folder.id]) !== JSON.stringify(one.done.locked)) {
+      say('  WRONG  It is not what lock.json says. "npm run data -- build" brings that up to date.');
+      bad++;
+    }
+  }
+  if (write && !bad) {
+    const done = all.map((o) => o.done!);
+    const { bytes, files, tiles } = await writeBlock(resolve(options.out), done);
+    writeLock(HERE, Object.fromEntries(done.map((d) => [d.id, d.locked])));
     say(
       `\n${count(files, 'file')} with ${count(tiles, 'tile')}, ${(bytes / 1e6).toFixed(1)} MB, in ${options.out}`,
     );

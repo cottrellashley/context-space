@@ -6,7 +6,8 @@ import type { Row, Value } from './sums.ts';
 
 /** Where the rows of a set are: in a file beside its recipe, or at an address with the hash that the file must have. */
 export type RowsAt =
-  | { readonly file: string; readonly inside?: string }
+  /** `made` is the program that made the file, if it is not as it was found. */
+  | { readonly file: string; readonly inside?: string; readonly made?: string }
   | { readonly fetch: string; readonly sha256: string; readonly inside?: string };
 
 export const hashOf = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');

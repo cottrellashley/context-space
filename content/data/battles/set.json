@@ -1,0 +1,41 @@
+{
+  "format": "set@1",
+  "name": "Battles in Wikidata",
+  "about": "Every battle in Wikidata that has a place and a year.",
+  "subjects": [
+    "war"
+  ],
+  "source": {
+    "title": "Every Battle in History",
+    "by": "Tristan Hotham, from Wikidata",
+    "url": "https://zenodo.org/records/24134768",
+    "licence": "CC-BY-4.0",
+    "version": "2",
+    "read": "2026-12-27"
+  },
+  "mind": "Wikidata knows far more battles in Europe and in recent times than elsewhere. What it does not have is not a place without war.",
+  "rows": {
+    "fetch": "https://zenodo.org/api/records/24134768/files/battles.csv/content",
+    "sha256": "12d7567a1a0dd1be15c65ae660437211e724ce8074eb616e64e2719e5817a20a"
+  },
+  "only": "kind != 'Other or no English label'",
+  "thing": {
+    "id": "{qid}",
+    "kind": "battle",
+    "name": "{label}",
+    "where": {
+      "lon": "{lon}",
+      "lat": "{lat}"
+    },
+    "when": "{year}",
+    "weight": "{sitelinks}",
+    "tags": [
+      "{war}"
+    ],
+    "page": "https://www.wikidata.org/wiki/{qid}"
+  },
+  "leaves": {
+    "no place": "Wikidata does not say where these were.",
+    "no date": "Wikidata does not say when these were."
+  }
+}

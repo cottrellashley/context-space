@@ -1,0 +1,71 @@
+{
+  "format": "set@1",
+  "name": "The vote for president by county, 1900 to 1940",
+  "about": "How each county of the United States voted for president.",
+  "subjects": [
+    "politics"
+  ],
+  "source": {
+    "title": "Replication package for \"The Seeds of Ideology\"",
+    "by": "Paola Giuliano; Marco Tabellini",
+    "url": "https://zenodo.org/records/23399014",
+    "licence": "CC-BY-4.0",
+    "read": "2026-12-27"
+  },
+  "mind": "The votes were first gathered by ICPSR. Counties are drawn where they lie today, and some that are gone could not be placed. Three counties have two different counts for the same year, and in twelve rows the two parties together have more votes than were cast. Those are left out.",
+  "rows": {
+    "file": "votes.csv",
+    "made": "tools/data/make/seeds_of_ideology.py"
+  },
+  "words": {
+    "now": {
+      "12025": "12086",
+      "46113": "46102"
+    },
+    "doubled": {
+      "47087": "Jackson County, Tennessee",
+      "51113": "Madison County, Virginia",
+      "51187": "Warren County, Virginia"
+    }
+  },
+  "only": "republican + democratic <= votes and not (county in doubled)",
+  "thing": {
+    "id": "{county}",
+    "kind": "vote",
+    "name": "The vote for president in {county|now?|us-counties}",
+    "where": "us-counties/{county|now?}",
+    "when": "{year}",
+    "counts": {
+      "of": "vote-democratic",
+      "is": "round(democratic / votes * 1000) / 10"
+    },
+    "numbers": {
+      "votes": "votes",
+      "republican": "round(republican / votes * 1000) / 10"
+    },
+    "between": "holds",
+    "lasts": "4 years"
+  },
+  "leaves": {
+    "place not found": "These counties are gone, or were towns that became part of a county.",
+    "no name": "These counties are gone, or were towns that became part of a county."
+  },
+  "proofs": [
+    {
+      "say": "Votes for Wilson in 1916",
+      "sum": "democratic",
+      "only": "year = 1916",
+      "is": 9126063,
+      "within": 0.005,
+      "url": "https://www.presidency.ucsb.edu/statistics/elections/1916"
+    },
+    {
+      "say": "Votes for Hughes in 1916",
+      "sum": "republican",
+      "only": "year = 1916",
+      "is": 8547030,
+      "within": 0.005,
+      "url": "https://www.presidency.ucsb.edu/statistics/elections/1916"
+    }
+  ]
+}

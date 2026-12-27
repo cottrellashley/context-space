@@ -49,7 +49,7 @@ export interface Thing {
    * until the next one. `moves`: it goes straight on from one to the next.
    */
   readonly between?: 'still' | 'holds' | 'moves';
-  /** How long the last row holds. */
+  /** How long the last row holds, or how long it takes when all that is known is a moment. */
   readonly lasts?: string;
   readonly counts?: { readonly of: string; readonly is: string };
   /** More numbers for each row, for whoever draws it. */
@@ -177,8 +177,9 @@ export function readFolders(root: string): readonly Folder[] {
   return out;
 }
 
-/** The sets that a recipe takes places from. */
-export function placesOf({ thing, words }: Recipe): readonly string[] {
-  const text = `${JSON.stringify(thing?.where ?? '')} ${JSON.stringify(words ?? {})}`;
-  return [...new Set([...text.matchAll(/"([a-z][a-z0-9-]*)\//g)].map((m) => m[1]!))];
+/** The sets that a recipe takes places or names from. It may name some that are none. */
+export function placesOf({ thing, words, let: sums }: Recipe): readonly string[] {
+  const text = JSON.stringify([thing, words, sums]);
+  const found = [...text.matchAll(/"([a-z][a-z0-9-]*)\/|\|([a-z][a-z0-9-]*)\??[|}]/g)];
+  return [...new Set(found.map((m) => m[1] ?? m[2]!))];
 }

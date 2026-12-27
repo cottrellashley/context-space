@@ -1,3 +1,5 @@
+import { yearFrom } from '@hkp/contract';
+
 /**
  * The small language of a recipe. `{name}` puts a column into words, `{name|title}` changes it on the way, and sums such
  * as `rep / total > 0.5 and year >= 1900` are worked out for each row. There is nothing in it that can do harm, so a
@@ -32,6 +34,13 @@ const WAYS: Record<string, (v: string | number) => Value> = {
   one: (v) => Number(v).toFixed(1),
 };
 
+/** Ways that need to be told something: `first:2`, `last:3`, and `before:;` for the first of a list. */
+const TOLD: Record<string, (told: string) => (v: string | number) => Value> = {
+  first: (n) => (v) => String(v).slice(0, Number(n)),
+  last: (n) => (v) => String(v).slice(-Number(n)),
+  before: (mark) => (v) => String(v).split(mark)[0]!.trim(),
+};
+
 const DOORS: Record<string, (...a: number[]) => number> = {
   round: Math.round,
   floor: Math.floor,
@@ -39,6 +48,9 @@ const DOORS: Record<string, (...a: number[]) => number> = {
   min: Math.min,
   max: Math.max,
   sqrt: Math.sqrt,
+  // a hair after midnight, because a whole number would stand for a whole year
+  date: (year = 0, month = 1, day = 1, hour = 0, minute = 0) =>
+    yearFrom(year, month, day, hour + minute / 60) + 1e-10,
 };
 
 const TOKEN = /\s*(?:(\d+(?:\.\d+)?)|'([^']*)'|`([^`]+)`|([\p{L}_][\p{L}\d_]*)|(>=|<=|!=|[-+*/()<>=,]))/uy;
@@ -133,13 +145,15 @@ export function sum(text: string, columns: ReadonlySet<string>, words: Words = {
     if (t[0] === 'text') return () => t[1];
     if (sign('(')) {
       const f = DOORS[t[1]];
-      if (!f) throw new Error(`There is no "${t[1]}" to work out, in "${text}"`);
       const args: Sum[] = [];
       if (!sign(')')) {
         do args.push(level(0));
         while (sign(','));
         if (!sign(')')) throw new Error(`A bracket is not closed: ${text}`);
       }
+      const [test, yes, no] = args;
+      if (t[1] === 'if' && test && yes && no) return (row) => (test(row) ? yes : no)(row);
+      if (!f) throw new Error(`There is no "${t[1]}" to work out, in "${text}"`);
       return (row) => f(...args.map((a) => number(a(row))));
     }
     if (!columns.has(t[1])) throw new Error(`There is no column "${t[1]}", in "${text}"`);
@@ -161,10 +175,15 @@ export function fill(text: string, columns: ReadonlySet<string>, words: Words = 
     const [name, ...ways] = part.split('|').map((s) => s.trim());
     if (!columns.has(name!)) throw new Error(`There is no column "${name}", in "${text}"`);
     const steps = ways.map((w) => {
-      const table = words[w];
-      if (table) return (v: string | number): Value => table[String(v)];
-      const first = /^first:(\d+)$/.exec(w);
-      if (first) return (v: string | number): Value => String(v).slice(0, Number(first[1]));
+      // a list with a question mark keeps what it does not know: `{county|moved?}`
+      const table = words[w.replace(/\?$/, '')];
+      if (table) {
+        const keep = w.endsWith('?');
+        return (v: string | number): Value =>
+          Object.hasOwn(table, String(v)) ? table[String(v)] : keep ? v : undefined;
+      }
+      const [way, told] = w.split(/:(.*)/s);
+      if (told !== undefined && TOLD[way!]) return TOLD[way!]!(told);
       if (!WAYS[w]) throw new Error(`Nothing is known of "${w}", in "${text}"`);
       return WAYS[w];
     });
