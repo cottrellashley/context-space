@@ -1,4 +1,5 @@
 export * from './block.ts';
+export * from './chip.ts';
 export { type Columns, grow, type Numbers, readColumns, shrink, writeColumns } from './columns.ts';
 export * from './field.ts';
 export * from './files.ts';

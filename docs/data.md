@@ -102,4 +102,3 @@ The compiler works on several sets at the same time and leaves alone those that 
 - **Borders that change.** Counties and countries have the borders of today. A place can have other outlines at other dates, but nobody has added them.
 - **When something came to be known.** A record can say it, but no set does so yet, and a view cannot ask what was known in a given year.
 - **How exact a place is.** A place in a tile is good to about a ten millionth of the width of the tile. For something seen from all over the Earth that is half a metre. The record has it exactly.
-- **"Perhaps" in the picture.** The page says when a thing was only perhaps there. The engine gets those dates with each tile, but only roughly, because the contract has no place for them yet.

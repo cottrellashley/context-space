@@ -72,7 +72,7 @@ export class Shelves implements Store {
 const PIXELS = 1000;
 
 /** The names that the engine has a place of its own for. Everything else that a set brings goes under `columns`. */
-const OWN = new Set(['place', 'since', 'until', 'widestOf', 'key', 'name']);
+const OWN = new Set(['place', 'since', 'until', 'surely', 'widestOf', 'key', 'name']);
 
 /** A tile in the words of the contract. The chip reads numbers of 32 bits only, so smaller ones are made wider. */
 export function forEngine({ id, head, columns }: Loaded, sort: Sort): Tile {
@@ -89,6 +89,7 @@ export function forEngine({ id, head, columns }: Loaded, sort: Sort): Tile {
     ...{ closest: head.closest, widest: head.widest },
     ...{ from: unwritten(head.from, -1), to: unwritten(head.to, 1), epoch: { day: head.epoch, second: 0 } },
     ...{ place: columns.place, since: columns.since, until: columns.until },
+    ...(columns.surely && { surely: columns.surely }),
     ...{ widestOf: columns.widestOf, key: columns.key, columns: more },
   };
 }
