@@ -512,7 +512,7 @@ export class Ground {
           sway: c.sway,
           kind: c.kind,
           lobes: s.leaf.lobes,
-          clear: high * 0.55 * smooth(9, 26, high),
+          clear: 17 * smooth(9, 26, high),
         };
         if (c.outline) {
           gl.enable(gl.CULL_FACE);

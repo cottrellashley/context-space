@@ -71,7 +71,7 @@ export const STAND = [
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   void main() {
     // what would stand right before the eye on its way down opens, so that nothing hides the ground
-    if (kind < 3 && far < clear * 1.4 && far < clear * (.6 + .8 * noise(Q * 14. + seed * 5.))) discard;
+    if (kind < 3 && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
     if (hull > 0.) { o = vec4(hazy(ink, far), 1.) * fade; return; }
     vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0.;
     if (kind == 1) { // a crown: the light catches one bunch of leaves and not the next
