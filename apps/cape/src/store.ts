@@ -7,6 +7,8 @@ export interface Level {
   wide: number;
   tall: number;
   years: number[];
+  /** Between these years a coarser level is shown, because too much changes. */
+  not?: [number, number][];
   /** `one` if it is always the same, `sea` if it is only deep water, or for each year the number of its plate. */
   tiles: Record<string, 'one' | 'sea' | number[]>;
 }
@@ -49,6 +51,7 @@ export function stateOf(level: number, l: Level, name: string, year: number): St
   const t = l.tiles[name];
   if (!t || t === 'sea') return;
   if (t === 'one') return { key: `${level}/${name}`, rich: false, from: 0, until: 1, near: [] };
+  if (l.not?.some(([from, until]) => year > from && year < until)) return;
   let i = l.years.findIndex((y) => y >= year);
   if (i < 0) i = l.years.length - 1;
   const of = (k: number) => `${level}/${name}@${t[k]}`;

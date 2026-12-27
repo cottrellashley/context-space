@@ -23,31 +23,17 @@ const SIDE = 6;
 
 /**
  * The years for which there are whole pictures of the temple. Between two of them each dot changes once, in a year of its
- * own. In the first year it is not there yet. After `whole` no part falls before the year 480.
+ * own. In the first year it is not there yet. After `DONE` no part falls before the year 480.
  */
-const WHOLE = -439.7;
-const YEARS = [
-  -446,
-  -442.6,
-  -442.1,
-  -441.6,
-  -441.1,
-  -440.7,
-  -440.3,
-  WHOLE,
-  0,
-  600,
-  900,
-  1200,
-  1500,
-  1660,
-  1765,
-  1900,
-  1962,
+const DONE = -439;
+const YEARS = [-446, -442.6, -441.6, -440.7, DONE, 600, 900, 1200, 1660, 1900, 1962];
+const FAR = [-446, -441.6, DONE, 1000, 1962];
+/** Of the finest level there are only long states. While the temple rises or falls, a coarser level is shown. */
+const LONG = [-446, DONE, 1962];
+const RISES_AND_FALLS = [
+  [-443.4, DONE],
+  [480, 1962],
 ];
-/** Close by only the long times are baked finely. The short ones are shown one step coarser. */
-const LONG = [-446, WHOLE, 0, 1962];
-const FAR = [-446, -441.6, WHOLE, 600, 1000, 1660, 1962];
 
 const levels = [14, 15, 16, 17, 18, 19, 20, 21].map((level) => {
   const [x, y] = squareOf(place, level, 0, 78);
@@ -58,6 +44,7 @@ const levels = [14, 15, 16, 17, 18, 19, 20, 21].map((level) => {
     wide: SIDE,
     tall: SIDE,
     years: level > 20 ? LONG : level < 17 ? FAR : YEARS,
+    ...(level > 20 && { not: RISES_AND_FALLS }),
   };
 });
 
@@ -107,12 +94,10 @@ async function bake(l, b) {
     const to = nameOf(l, j);
     if (existsSync(join(to, 'done.json'))) continue;
     mkdirSync(to, { recursive: true });
-    const same = l.years.map((y) => (y > WHOLE && y <= 600 ? l.years.indexOf(WHOLE) : undefined));
     const told = await b.bake({
       ...j,
       level: l.level,
       years: l.years,
-      same,
       steps: l.level > 18 ? 64 : 48,
       ways: 16,
       day: DAY,
@@ -159,8 +144,8 @@ async function pack_(l) {
           return;
         }
         const list = [];
-        for (const [k, year] of l.years.entries()) {
-          const before = k ? { from: l.years[k - 1], until: year, raw: raws[k - 1] } : undefined;
+        for (const [k, until] of l.years.entries()) {
+          const before = k ? { from: l.years[k - 1], until, raw: raws[k - 1] } : undefined;
           const p = await pack(raws[k], x, y, 4, before);
           // where nothing has changed, the plate before is shown on
           if (k && p.changed < 0.0004) list.push(list.at(-1));

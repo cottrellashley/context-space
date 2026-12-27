@@ -77,7 +77,9 @@ fn to_screen(c: vec3f) -> vec3f { return select(1.055 * pow(max(c, vec3f(0.0)), 
   } else {
     let e = across(n) * mat2x2f(B.dot, 0.0, 0.0, B.dot); let stone = kind == IS_STONE; let way_ = select(normalize(vec3f(1.0, 0.45, 0.0)), normalize(vec3f(0.9, 0.35, 0.55)), stone); let level_ = eased(0.86, 0.97, abs(n.z));
     let up_ = length(vec2f(e[0].z, e[1].z)); let on = length(vec2f(dot(e[0], way_), dot(e[1], way_)));
-    let first = needed(p.z, up_, p, APART) / max(1.0 - level_, 0.02); let second = (needed(dot(p, way_), on, p.yzx, APART) + 0.95) / 1.7; let flat_ = needed(dot(p, way_), on, p, APART) / (0.75 * max(level_, 0.02));
+    // on level ground the hand lays strokes, and lifts between them. Each row begins and ends at a place of its own
+    let row = B.dot * FINE * APART * 1.5; let beside = dot(p.xy, vec2f(-way_.y, way_.x)); let bent = dot(p, way_) + row * 1.6 * noise(vec3f(p.xy / (row * 26.0), 3.0)); let lifts = 1.0 + 1.5 * eased(-0.06, 0.30, noise(vec3f(bent / (row * 1.1), beside / (row * 8.0), 7.0)));
+    let first = needed(p.z, up_, p, APART) / max(1.0 - level_, 0.02); let second = (needed(dot(p, way_), on, p.yzx, APART) + 0.95) / 1.7; let flat_ = needed(select(bent, dot(p, way_), stone), on, p, APART) * select(lifts, 1.0, stone) / (0.75 * max(level_, 0.02));
     ink = min(min(first, flat_), second);
   }
   // the outline: broad where the next thing lies far behind, and fine where a face only turns away

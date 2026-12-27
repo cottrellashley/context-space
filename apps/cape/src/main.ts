@@ -133,29 +133,35 @@ async function main() {
   const rough = device.createTexture({ size: [256, 256], format: 'rgba8unorm', usage: 0x06 });
   device.queue.writeTexture({ texture: rough }, bumps(), { bytesPerRow: 1024 }, [256, 256]);
 
-  // a plate comes as four pictures, and is laid into the stacks once
-  const comes = [1, 3, 2, 10].map((wide) =>
+  // a plate comes as four pictures, and is laid into the stacks once. Those of buildings are larger
+  const [half, all] = [[FULL[0] / 2, FULL[1] / 2] as const, FULL];
+  const comes = (
+    [
+      [all, 1],
+      [half, 3],
+      [all, 2],
+      [all, 2],
+      [all, 3],
+      [all, 4],
+    ] as const
+  ).map(([size, wide]) =>
     device.createTexture({
-      size: [FULL[0] * wide, FULL[1]],
+      size: [size[0] * wide, size[1]],
       format: 'rgba8unorm',
       usage: TEXTURE.TEXTURE_BINDING | TEXTURE.COPY_DST | TEXTURE.RENDER_ATTACHMENT,
     }),
   );
-  // the last picture is narrower for land than for buildings, and its width says whether something changes in it
-  const last = [5, 9].map((wide) =>
-    device.createTexture({
-      size: [FULL[0] * wide, FULL[1]],
-      format: 'rgba8unorm',
-      usage: TEXTURE.TEXTURE_BINDING | TEXTURE.COPY_DST | TEXTURE.RENDER_ATTACHMENT,
-    }),
-  );
+  const [forLand, forRich] = [[0, 1, 2, 3].map((i) => comes[i]!), [0, 4, 2, 5].map((i) => comes[i]!)];
   const settleM = await shader(device, 'settle', `const WIDTH = ${FULL[0]};\n${settleCode}`);
   const settleL = device.createBindGroupLayout({
-    entries: [0, 1, 2, 3].map((binding) => ({
-      binding,
-      visibility: GPUShaderStage.FRAGMENT,
-      texture: {},
-    })),
+    entries: [
+      ...[0, 1, 2, 3].map((binding) => ({
+        binding,
+        visibility: GPUShaderStage.FRAGMENT,
+        texture: {},
+      })),
+      { binding: 4, visibility: GPUShaderStage.FRAGMENT, sampler: {} },
+    ],
   });
   const settles = (entryPoint: string, formats: GPUTextureFormat[]) =>
     device.createRenderPipeline({
@@ -165,17 +171,19 @@ async function main() {
     });
   const land = settles('land', ['rgba8unorm', 'rgba8unorm', 'rgba8unorm']);
   const rich = settles('rich', ['rgba8unorm', 'r8unorm']);
-  const settleG = [last[0]!, last[1]!, comes[3]!].map((t) =>
+  const settleS = device.createSampler({ minFilter: 'linear', magFilter: 'linear' });
+  const [landG, richG] = [forLand, forRich].map((textures) =>
     device.createBindGroup({
       layout: settleL,
-      entries: [...comes.slice(0, 3), t].map((t, binding) => ({ binding, resource: t.createView() })),
+      entries: [
+        ...textures.map((t, binding) => ({ binding, resource: t.createView() })),
+        { binding: 4, resource: settleS },
+      ],
     }),
-  );
+  ) as [GPUBindGroup, GPUBindGroup];
   const settle = (p: Plate) => {
-    const pictures = p.pictures!;
-    const which = pictures[3]!.width === FULL[0] * 5 ? 0 : pictures[3]!.width === FULL[0] * 9 ? 1 : 2;
-    const to = [...comes.slice(0, 3), which === 2 ? comes[3]! : last[which]!];
-    for (const [i, source] of pictures.entries())
+    const to = p.rich ? forRich : forLand;
+    for (const [i, source] of p.pictures!.entries())
       device.queue.copyExternalImageToTexture({ source }, { texture: to[i]! }, [source.width, source.height]);
     const encoder = device.createCommandEncoder();
     const lay = (line: GPURenderPipeline, views: GPUTextureView[]) => {
@@ -183,7 +191,7 @@ async function main() {
         colorAttachments: views.map((view) => ({ view, loadOp: 'clear', storeOp: 'store' })),
       });
       pass.setPipeline(line);
-      pass.setBindGroup(0, settleG[which]!);
+      pass.setBindGroup(0, p.rich ? richG : landG);
       pass.draw(3);
       pass.end();
     };

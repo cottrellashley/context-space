@@ -118,7 +118,9 @@ fn know(dot_: vec2f, plate: u32, other: u32, building: bool) -> Known {
     line_ = mix(eased(-0.10, -0.34, beside) * 0.9, eased(0.10, 0.40, beside) * 0.8, page); light_line = eased(0.16, 0.42, beside + 0.10 * blow) * 0.55 * (1.0 - page);
     step_ = washes(clamp(tone * (1.0 + 0.10 * blow) + 0.06 * blot, 0.0, 1.0), 6.0);
   } else {
-    let wide = much * GROWS * grown; let least = 0.275 * k; line_ = clamp(max(wide, least) + 0.5 - a.ink * 1.2 * GROWS * grown, 0.0, 1.0) * clamp(wide / least, 0.0, 1.0);
+    // level ground in the light is left bare. In the shade it is hatched
+    let bare = select(0.0, eased(0.86, 0.97, a.n.z) * a.lit * (1.0 - page), a.kind == 0);
+    let wide = much * GROWS * grown * (1.0 - 0.85 * bare); let least = 0.275 * k; line_ = clamp(max(wide, least) + 0.5 - a.ink * 1.2 * GROWS * grown, 0.0, 1.0) * clamp(wide / least, 0.0, 1.0);
     if (made < 1.0) { let turn_in = 0.5 + 0.5 * soft(v.q / (V.step * 120.0)).y; laid = eased(0.0, 0.10, made * 1.5 - 0.42 - turn_in); line_ *= mix(eased(0.0, 0.10, made * 1.8 - turn_in * 0.8), 1.0, laid); }
   }
   let rim = a.rim * mix(eased(0.0, 0.3, made), 1.0, laid); line_ = max(line_, rim * mix(1.0, 0.75, page));
