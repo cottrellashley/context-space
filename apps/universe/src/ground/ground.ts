@@ -855,24 +855,30 @@ export class Ground {
     // the point that is looked at is not always in the middle of the page, so it goes by the corner furthest from it
     const [lx, ly, mx, my] = o.lens;
     const slack = Math.hypot((1 + Math.abs(mx)) / lx, (1 + Math.abs(my)) / ly) + 0.12;
-    const sees = (p: Vec, wide: number): boolean => {
-      // the ground at the spot is always wanted, because how high the eye goes is measured from it
-      if (Math.hypot(p[0] - this.#spot[0], p[1] + this.#spot[1]) < wide) return true;
-      // squares are told of as if they lay as high as the spot
-      const d: Vec = [p[0] - eye[0], p[2] + (this.#base ?? 0) - eye[1], -p[1] - eye[2]];
-      const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
-      return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
-    };
+    // all of it is told from the spot, and not from where the frame is: in the mountains that can lie a kilometre higher
+    const sees =
+      ([sx, sz]: readonly [number, number], floor: number) =>
+      (p: Vec, wide: number): boolean => {
+        // the ground at the spot is always wanted, because how high the eye goes is measured from it
+        if (Math.hypot(p[0], p[1]) < wide) return true;
+        const d: Vec = [p[0] + sx - eye[0], p[2] + floor - eye[1], sz - p[1] - eye[2]];
+        const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
+        return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
+      };
     const year = this.#dated(2026 - o.ago, known);
     // the air hides what is further off than this, so nothing is grown there
     const over = Math.max(high * 0.02, V[7] * high);
     const air = 1100 + 26 * over + Math.sqrt(over) * 260;
-    const look = (): readonly Tile[] =>
-      known.land.look({
-        // how high the eye is over the ground, and not over the sea
-        ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1] - (this.#base ?? 0)], fine: 1 / o.focal },
-        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees },
+    const look = (): readonly Tile[] => {
+      const at = this.#around(this.#spot);
+      const [sx, sz] = this.#spot;
+      const floor = known.land.high(at);
+      return known.land.look({
+        // how high the eye is over the ground there, and not over the sea
+        ...{ at, eye: [eye[0] - sx, sz - eye[2], eye[1] - floor], fine: 1 / o.focal },
+        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees: sees([sx, sz], floor) },
       });
+    };
     this.#ask = look;
     let tiles = look();
     this.#level(tiles, o.at, high);
@@ -922,6 +928,7 @@ export class Ground {
       this.#chip.use(this.#land, {
         ...same,
         field: FIELD,
+        level: this.#base ?? 0,
         corner: CORNER,
         // from far up the ground opens out from the spot, so that the coast on the globe is not lost before its time
         spread: high < 8e4 ? 1e9 : 2.4e5 * (8e4 / high) ** 1.1,

@@ -264,6 +264,7 @@ export class Land {
   #cover(square: Square): boolean {
     if (!this.#see(square)) return true;
     const { level } = square.cell;
+    const { year } = this.#look;
     const due = levelOf(square.far * this.#look.fine, this.#radius) - level;
     const finer = due > 0 && level < LAST;
     // far above the finest ones there is no need for it
@@ -274,7 +275,15 @@ export class Land {
       for (const c of this.#fourOf(square)) if (!this.#cover(c)) all = false;
       if (all) return true;
       // what is there of the finer ones is better than nothing, but one that is whole is better than that
-      if (!own) return false;
+      if (!own) {
+        // far too coarse, but the eye came down faster than anything finer could grow, and no ground at all is worse
+        const { have } = square;
+        if (!have?.tile || year < have.from || year >= have.to) return false;
+        have.used = this.#frames;
+        this.#out.length = start;
+        this.#out.push(have.tile);
+        return true;
+      }
       this.#out.length = start;
     } else if (!own) {
       // on the way out, the finer ones stay until this one is there
