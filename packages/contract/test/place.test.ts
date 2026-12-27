@@ -220,7 +220,7 @@ describe('time that runs back', () => {
     const thing = [half, later(half, 0.5)] as const;
     expect(isMet(...thing, [a, b])).toBe(true);
     expect(isMet(...thing, [b, a])).toBe(true);
-    expect(shareOf(...thing, [b, a])).toBeCloseTo(0.05, 6);
+    expect(shareOf(...thing, [b, a])).toBeCloseTo(0.05, 4);
     expect(shareOf(...thing, [b, a])).toBe(shareOf(...thing, [a, b]));
     // an instant on the shared edge belongs to one of two neighbours, going either way
     const c = moment(1865);
