@@ -82,6 +82,8 @@ export interface Room {
   readonly foot: number;
   readonly rest: number;
   readonly full: number;
+  /** Time is shown by whatever the map stands on, so it has no line of its own. */
+  readonly bare?: boolean;
 }
 
 const button = (cls: string, text = ''): HTMLButtonElement => {
@@ -426,7 +428,8 @@ export class MiniMap {
     }
     drawChart(g, scene);
     g.restore();
-    drawTime(g, scene);
+    if (!this.#room.bare) drawTime(g, scene);
+    this.#time.hidden = !!this.#room.bare;
     this.#hitting(scene);
     this.#labels(state);
     this.#pictures(fine, scene);
