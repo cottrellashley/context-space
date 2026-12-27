@@ -699,11 +699,11 @@ function base(yard: Yard): void {
     };
     for (const [a, b] of rowsOf(tx, 1.2)) {
       wall([a + 0.004, ty - 0.62, 0], [b - 0.004, ty - 0.04 * chance(a, c), 0], a);
-      if (c < 2) wall([a + 0.004, -ty + 0.04 * chance(a, c), 0], [b - 0.004, -ty + 0.62, 0], a);
+      if (c < 6) wall([a + 0.004, -ty + 0.04 * chance(a, c), 0], [b - 0.004, -ty + 0.62, 0], a);
     }
     for (const [a, b] of rowsOf(ty - 0.62, 1.2)) {
       wall([-tx + 0.04 * chance(b, c), a + 0.004, 0], [-tx + 0.62, b - 0.004, 0], b);
-      if (c < 2) wall([tx - 0.62, a + 0.004, 0], [tx - 0.04 * chance(b, c), b - 0.004, 0], b);
+      if (c < 6) wall([tx - 0.62, a + 0.004, 0], [tx - 0.04 * chance(b, c), b - 0.004, 0], b);
     }
   }
 }
