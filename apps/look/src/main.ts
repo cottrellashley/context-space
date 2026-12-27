@@ -20,6 +20,7 @@ import { air, airNumbers } from './air.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
 import { load } from './land.ts';
 import { CELLS, piece, pieces } from './net.ts';
+import { steer } from './steer.ts';
 import {
   add,
   along,
@@ -500,7 +501,6 @@ async function main() {
     document.title = 'ready';
     return;
   }
-  const { steer } = await import('./steer.ts');
   const move = steer(canvas, eye, land);
   let then = performance.now();
   let slow = 0;
@@ -513,6 +513,7 @@ async function main() {
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
     const n = draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
     const q = unlay(eye.at);
+    (globalThis as any).look = { eye, frames: count, seconds: slow };
     words.textContent = `${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second, ${n} pieces of ground, ${q.h < 3000 ? `${q.h.toFixed(0)} m` : `${(q.h / 1000).toFixed(0)} km`} up`;
     requestAnimationFrame(go);
   };
