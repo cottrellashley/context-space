@@ -39,6 +39,7 @@ export function state(years, going = { pace: 0.28, rest: 0.28, shutter: 0, back:
     return { name: b.name, r: b.r, phase: a, arc: covers / period, stage: track(b.stage, m), glow: glow * 4e-4, pos: [b.r * Math.cos(a), b.r * Math.sin(a), 0], radius: glow > 0 ? 0.0009 : 0 };
   });
   const ages = smooth(Math.log(going.rest * 4), Math.log(going.rest * 4000), Math.log(Math.max(pace, 1e-9)));
+  const fast = smooth(Math.log(going.rest * 1.6), Math.log(going.rest * 12), Math.log(Math.max(pace, 1e-9)));
   const two = (x, k, s) => [fract(x), fract(x + 0.5), seedOf(Math.floor(x), k + s), seedOf(Math.floor(x + 0.5) + 0.5, k + s + 20)];
   const rings = [[], [], []], weight = [];
   LIFE.forEach((l, k) => {
@@ -47,7 +48,7 @@ export function state(years, going = { pace: 0.28, rest: 0.28, shutter: 0, back:
     const w = [(1 - ages) * (1 - mix), (1 - ages) * mix, ages]; weight.push([...w, (w[0] + w[1] / 2) / 2 ** n + w[2] * l / LONG]);      // last: how many years they seem to go on for each one that goes by
   });
   return {
-    m, planets, rings: rings.flat(), weight, ages,
+    m, planets, rings: rings.flat(), weight, ages, fast,
     sun: { T: track([[0.3, 4050], [2, 4250], [5, 4350]], m), L: track([[0.3, 3.4], [1, 2.2], [2, 1.5], [5, 0.95]], m), R: track([[0.3, 0.0165], [1, 0.0125], [2, 0.0103], [5, 0.0078]], m) },
     fine: track([[0.3, 5.5], [1.5, 2.6], [2.5, 1.7], [3.4, 0.7], [4.2, 0.10], [5, 0.02]], m),
     pebbles: track([[0.3, 0.6], [2, 2.2], [3.4, 1.8], [5, 0.7]], m),

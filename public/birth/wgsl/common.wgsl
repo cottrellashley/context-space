@@ -32,6 +32,8 @@ struct State {
   turned: vec4f,                                // how far the frame of the ages has turned, and by how much since the last picture
   rings: array<vec4f, 36>,                      // three sets of eddies, and in each for every octave of radius: two ages, two seeds
   weight: array<vec4f, 12>,                     // how much of each set, and how fast they seem to go round against the date
+  pen: vec4f,                                   // the drawn look: how far lines lie apart, least and greatest width, and 1 while the ages run past
+  pen2: vec4f,                                  // how far lines draw together on crests; tones in the wash, how sharply they part, how strong it is
 };
 
 @group(0) @binding(0) var<uniform> S: State;

@@ -4,7 +4,7 @@ import { state, SPAN, FIRST_SOLIDS } from './state.js';
 
 const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) ? +q.get(k) : d), $ = (id) => document.getElementById(id);
 const canvas = $('c'), bare = q.has('bare');
-const B = window.bench = { years: num('m', 2.2) * 1e6, az: num('az', 118), el: num('el', 17), dist: num('d', 15), fov: num('fov', 48), focus: 'Sun', knobs: {}, sharp: num('dpr', 1), run: true, t: 0, drift: true };
+const B = window.bench = { years: num('m', 2.2) * 1e6, az: num('az', 118), el: num('el', 17), dist: num('d', 15), fov: num('fov', 48), focus: 'Sun', knobs: {}, sharp: num('dpr', 1), run: true, t: 0, drift: true, ink: q.get('look') === 'ink' };
 const want = { az: B.az, el: B.el, dist: B.dist, years: B.years }, still = { pace: 0, rest: 0.28, shutter: 0 }; B.want = want;
 let from = [0, 0, 0], blend = 1, S = state(B.years, still);
 const place = (n) => (n === 'Sun' ? [0, 0, 0] : S.planets.find((p) => p.name === n).pos);
@@ -13,16 +13,18 @@ B.turn = () => (B.focus === 'Sun' ? 0 : S.planets.find((p) => p.name === B.focus
 B.eye = () => { const a = B.az * Math.PI / 180 + B.turn(), e = B.el * Math.PI / 180, t = B.target(); return [t[0] + B.dist * Math.cos(e) * Math.cos(a), t[1] + B.dist * Math.cos(e) * Math.sin(a), t[2] + B.dist * Math.sin(e)]; };
 B.look_at = (n, dist) => { if (n === B.focus) return; from = B.target(); const was = B.turn(); B.focus = n; const by = (was - B.turn()) * 180 / Math.PI; B.az += by; want.az += by; blend = 0; want.dist = dist ?? (n === 'Sun' ? 15 : 2.2); };
 B.go = (o) => { Object.assign(B, o); Object.assign(want, { az: B.az, el: B.el, dist: B.dist, years: B.years }); if (o.focus) blend = 1; };
-const fit = () => { const s = devicePixelRatio * B.sharp; B.look.resize(Math.round(innerWidth * s), Math.round(innerHeight * s)); };
+const fit = () => { const s = devicePixelRatio * B.sharp; B.look.resize(Math.round(innerWidth * s), Math.round(innerHeight * s), num('share', B.ink ? 0.35 : 0.5)); };
+// The two looks of the same disc: as an eye would see it, and drawn. The L key goes from one to the other.
+B.draw = (ink) => { B.ink = ink; document.body.classList.toggle('ink', ink); fit(); };
 B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), time: q.has('time'), rays: num('rays', 0.5), source, trouble: fail }); fit(); };
 
 // At rest the date creeps on by an amount that suits the scale, so the planets are seen going round as they did. Whoever follows
 // a planet goes round with it.
 function paint(dt) {
-  B.t += dt; const R = B.dist * Math.cos(B.el * Math.PI / 180) + place(B.focus).reduce((s, x) => Math.hypot(s, x), 0) * 0.5, rest = 0.28 * Math.pow(Math.max(0.3, Math.min(B.dist, 40)) / 15, 1.5);
+  B.t += dt; const rest = 0.28 * Math.pow(Math.max(0.3, Math.min(B.dist, 40)) / 15, 1.5);
   const slid = want.years - B.years, step = Math.abs(slid) < 1e-3 ? slid : slid * (1 - Math.exp(-dt * (5 + 3 * Math.max(0, Math.min(4, 4 - Math.log10(Math.abs(slid)))))));
   const on = B.held || want.years >= SPAN[1] ? 0 : dt * rest; want.years += on; B.years += step + on; B.going = { pace: (step + on) / dt, rest, shutter: dt };
-  B.shown = { exposure: 140 * Math.pow(B.dist / 15, 0.8) * (B.dist > 15 ? Math.pow(B.dist / 15, -0.25) : 1), ...B.knobs };
+  B.shown = { ink: B.ink, exposure: 140 * Math.pow(B.dist / 15, 0.8) * (B.dist > 15 ? Math.pow(B.dist / 15, -0.25) : 1), ...B.knobs };
   S = state(B.years, B.going); B.look.frame(B.years, { eye: B.eye(), target: B.target(), fov: B.fov, turn: B.turn() }, B.t, B.shown, B.going);
 }
 // Draws n pictures one after another, however slowly the browser is running the page, and says how long each took.
@@ -79,7 +81,7 @@ canvas.addEventListener('pointermove', (e) => { if (!e.buttons) return; want.az 
 canvas.addEventListener('wheel', (e) => { e.preventDefault(); want.dist = Math.max(0.12, Math.min(160, want.dist * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * 0.0016))); }, { passive: false });
 const slide = (e) => { const r = $('time').getBoundingClientRect(); want.years = SPAN[0] + (SPAN[1] - SPAN[0]) * Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)); };
 $('time').addEventListener('pointerdown', (e) => { $('time').setPointerCapture(e.pointerId); slide(e); }); $('time').addEventListener('pointermove', (e) => { if (e.buttons) slide(e); });
-addEventListener('keydown', (e) => { const d = { ArrowRight: 2e4, ArrowLeft: -2e4 }[e.key]; if (d) want.years = Math.max(SPAN[0], Math.min(SPAN[1], want.years + d * (e.shiftKey ? 5 : 1))); if (e.key === 'Escape') B.look_at('Sun'); });
+addEventListener('keydown', (e) => { const d = { ArrowRight: 2e4, ArrowLeft: -2e4 }[e.key]; if (d) want.years = Math.max(SPAN[0], Math.min(SPAN[1], want.years + d * (e.shiftKey ? 5 : 1))); if (e.key === 'Escape') B.look_at('Sun'); if (e.key.toLowerCase() === 'l' && !e.metaKey && !e.ctrlKey) B.draw(!B.ink); });
 
 // The picture gets a little coarser if this computer cannot keep up, and never slower.
 let last = performance.now(), slow = 0, seen = 0;

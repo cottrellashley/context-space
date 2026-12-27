@@ -30,7 +30,7 @@ fn surface(n: vec3f, t: f32) -> f32 { let a = textureSampleLevel(noise, rep, n *
 // The young Sun and the glowing planets stand inside the dust. Each is dimmed by what lies in front of it and by nothing else.
 fn stars(rd: vec3f) -> vec3f {
   var c = vec3f(0.0); let px = S.up.w * 2.0 * S.size.w;
-  for (var i = 0; i < 3; i++) {
+  let last = select(3, 1, S.pen.x > 0.0); for (var i = 0; i < last; i++) {      // in the drawn look planets are marks on the page
     let l = lamps[i]; let R = l.at.w; if (R <= 0.0) { continue; } let q = S.eye.xyz - l.at.xyz; let b = -dot(q, rd); if (b <= 0.0) { continue; }
     let k = length(q + rd * b) / R; let w = px * b / R; let cover = sat((1.0 - k) / w + 0.5) * min(1.0, 1.0 / max(w * w * 0.25, 1.0)); if (cover <= 0.0) { continue; }
     var f = 1.0;
@@ -56,16 +56,6 @@ fn stars(rd: vec3f) -> vec3f {
   let p = 1.0 / vec2f(textureDimensions(a)); var s = vec3f(0.0);
   for (var y = -1; y <= 1; y++) { for (var x = -1; x <= 1; x++) { s += textureSampleLevel(a, lin, in.uv + vec2f(f32(x), f32(y)) * p, 0.0).rgb * (2.0 - abs(f32(x))) * (2.0 - abs(f32(y))) / 16.0; } }
   return vec4f(mix(textureSampleLevel(b, lin, in.uv, 0.0).rgb, s, 0.78), 1.0);
-}
-// AgX, after Troy Sobotka, in Benjamin Wrensch's short form, with a little more contrast.
-fn agx(v0: vec3f) -> vec3f {
-  let m = mat3x3f(0.842479062253094, 0.0423282422610123, 0.0423756549057051, 0.0784335999999992, 0.878468636469772, 0.0784336, 0.0792237451477643, 0.0791661274605434, 0.879142973793104);
-  let i = mat3x3f(1.19687900512017, -0.0528968517574562, -0.0529716355144438, -0.0980208811401368, 1.15190312990417, -0.0980434501171241, -0.0990297440797205, -0.0989611768448433, 1.15107367264116);
-  var v = m * max(v0, vec3f(0.0)); v = clamp(log2(max(v, vec3f(1e-10))), vec3f(-12.47393), vec3f(4.026069)); v = (v + 12.47393) / 16.5;
-  let x2 = v * v; let x4 = x2 * x2;
-  v = 15.5 * x4 * x2 - 40.14 * x4 * v + 31.96 * x4 - 6.868 * x2 * v + 0.4298 * x2 + 0.1191 * v - 0.00232;
-  v = pow(max(v, vec3f(0.0)), vec3f(S.tone.x)); let l = dot(v, vec3f(0.2126, 0.7152, 0.0722)); v = l + S.tone.y * (v - l);
-  return i * v;
 }
 @fragment fn show(in: Full) -> @location(0) vec4f {
   let sharp = textureSampleLevel(a, lin, in.uv, 0.0).rgb; let soft = textureSampleLevel(b, lin, in.uv, 0.0).rgb;

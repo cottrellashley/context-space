@@ -1,5 +1,6 @@
 // Draws the disc from its state. A bench for judging the look until the engine carries it: WebGPU and WGSL, no libraries.
 import { state } from './state.js';
+import { tilesFor, clocksFor, MOST_TILES, LEVELS } from './strokes.js';
 
 const F16 = 'rgba16float';
 const fault = (kind, detail = '') => Object.assign(new Error(detail || kind), { kind });
@@ -17,7 +18,7 @@ export async function makeLook(canvas, opts = {}) {
   const ctx = canvas.getContext('webgpu'); const fmt = opts.grab ? 'rgba8unorm' : navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({ device: dev, format: fmt, alphaMode: 'opaque', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
 
-  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'veil', 'sky', 'stars', 'post']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
+  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'veil', 'sky', 'stars', 'agx', 'post', 'skin', 'smooth', 'strokes', 'pick', 'lines', 'page']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
   const mod = (label, ...parts) => dev.createShaderModule({ label, code: parts.map((p) => src[p]).join('\n') });
 
   // ---- what every pass can read ----
@@ -44,11 +45,17 @@ export async function makeLook(canvas, opts = {}) {
     march: draw('march', ['t3', 't3', 't3', 't2'], ['common', 'full', 'eddies', 'march'], 'fs', [{ format: F16 }, { format: F16 }]),
     sky: draw('sky', ['cube'], ['common', 'full', 'sky'], 'fs', [{ format: F16 }]),
     stars: draw('stars', ['buf'], ['common', 'stars'], 'fs', [{ format: F16, blend: { color: { srcFactor: 'one', dstFactor: 'one' }, alpha: { srcFactor: 'zero', dstFactor: 'one' } } }], { vis: Ve, top: 'triangle-strip' }),
-    gather: draw('gather', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'post'], 'gather', [{ format: F16 }, { format: F16 }]),
-    join: draw('join', ['t2', 't2', 't2', 't2', 'buf', 't3'], ['common', 'full', 'eddies', 'post'], 'join', [{ format: F16 }]),
-    down: draw('down', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'post'], 'down', [{ format: F16 }]),
-    up: draw('up', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'post'], 'up', [{ format: F16 }]),
-    show: draw('show', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'post'], 'show', [{ format: fmt }]),
+    gather: draw('gather', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'agx', 'post'], 'gather', [{ format: F16 }, { format: F16 }]),
+    join: draw('join', ['t2', 't2', 't2', 't2', 'buf', 't3'], ['common', 'full', 'eddies', 'agx', 'post'], 'join', [{ format: F16 }]),
+    down: draw('down', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'agx', 'post'], 'down', [{ format: F16 }]),
+    up: draw('up', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'agx', 'post'], 'up', [{ format: F16 }]),
+    skin: compute('skin', ['t3', 's2'], ['common', 'skin']),
+    smooth: compute('smooth', ['t2', 's2'], ['common', 'smooth']),
+    pick: compute('pick', ['buf', 'buf', 't2', 't2', 't2', 'out', 'out'], ['common', 'strokes', 'pick']),
+    tone: draw('tone', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'page'], 'tone', [{ format: F16 }]),
+    lay: draw('lay', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'page'], 'lay', [{ format: fmt }]),
+    lines: draw('lines', ['buf', 't2', 't2', 't2'], ['common', 'strokes', 'lines'], 'fs', [{ format: fmt, blend: { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } } }], { vis: Ve | Fr, top: 'triangle-strip' }),
+    show: draw('show', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'agx', 'post'], 'show', [{ format: fmt }]),
   };
 
   // ---- how long each pass takes on the chip ----
@@ -61,11 +68,11 @@ export async function makeLook(canvas, opts = {}) {
   const tex = (size, format, usage, more = {}) => dev.createTexture({ size, format, usage, ...more });
   const TB = GPUTextureUsage.TEXTURE_BINDING, SB = GPUTextureUsage.STORAGE_BINDING, RA = GPUTextureUsage.RENDER_ATTACHMENT, CD = GPUTextureUsage.COPY_DST;
   const noise = tex([G.noise, G.noise, G.noise], 'rgba8snorm', TB | SB, { dimension: '3d' });
-  const map = tex([G.mapP, G.mapR], F16, TB | SB), vol = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' }), lit = tex([G.nr, G.np, G.na], F16, TB | SB, { dimension: '3d' });
+  const map = tex([G.mapP, G.mapR], F16, TB | SB), vol = tex([G.nr, G.np, G.nz], F16, TB | SB, { dimension: '3d' }), lit = tex([G.nr, G.np, G.na], F16, TB | SB, { dimension: '3d' }), rough = tex([G.nr, G.np], F16, TB | SB), skin = tex([G.nr, G.np], F16, TB | SB);
   const man = await get('data/wakes.json').then((r) => r.json());
   const wakes = tex([man.angles, man.rings, man.layers], 'rg16float', TB | CD); wakes.asArray = true;
   dev.queue.writeTexture({ texture: wakes }, await get('data/wakes.bin').then((r) => r.arrayBuffer()), { bytesPerRow: man.angles * 4, rowsPerImage: man.rings }, [man.angles, man.rings, man.layers]);
-  const store = (size, more = 0) => dev.createBuffer({ size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | more }), mean = store(man.mean.length * 4), lamps = store(96); dev.queue.writeBuffer(mean, 0, new Float32Array(man.mean));
+  const store = (size, more = 0) => dev.createBuffer({ size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | more }), mean = store(man.mean.length * 4), lamps = store(96), tiles_ = store(MOST_TILES * 16), clocks = store(LEVELS * 192), strokes = store(65536 * 32), args = store(16, GPUBufferUsage.INDIRECT); dev.queue.writeBuffer(mean, 0, new Float32Array(man.mean));
   // the clouds behind, a tile at a time so that no picture has to wait for them
   const sky = tex([G.sky, G.sky, 6], F16, TB | SB); sky.asCube = true; const TS = 128, tiles = [];
   for (let f = 0; f < 6; f++) for (let y = 0; y < G.sky; y += TS) for (let x = 0; x < G.sky; x += TS) tiles.push([f, x, y, G.sky]);
@@ -73,7 +80,7 @@ export async function makeLook(canvas, opts = {}) {
   let tilesDone = 0; const NB = dev.createBindGroup({ layout: P.nebula.l, entries: [{ binding: 0, resource: noise.createView() }, { binding: 1, resource: { buffer: tbuf, size: 16 } }, { binding: 2, resource: sky.createView({ dimension: '2d-array' }) }] });
   const { data: starData, count: starCount } = makeStars(); const starBuf = dev.createBuffer({ size: starData.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST }); dev.queue.writeBuffer(starBuf, 0, starData);
   { const e = dev.createCommandEncoder(), p = e.beginComputePass(); p.setPipeline(P.noise.p); p.setBindGroup(0, g0); p.setBindGroup(1, bind(P.noise, noise)); p.dispatchWorkgroups(G.noise / 4, G.noise / 4, G.noise / 4); p.end(); dev.queue.submit([e.finish()]); }
-  const B = { map: bind(P.map, wakes, noise, map, { buffer: mean }), veil: bind(P.veil, vol, { buffer: lamps }), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky), stars: bind(P.stars, { buffer: starBuf }) };
+  const B = { map: bind(P.map, wakes, noise, map, { buffer: mean }), veil: bind(P.veil, vol, { buffer: lamps }), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), skin: bind(P.skin, vol, rough), smooth: bind(P.smooth, rough, skin), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky), stars: bind(P.stars, { buffer: starBuf }) };
 
   // ---- things that follow the size of the window ----
   let R = null, W = 0, H = 0, n = 0, fresh = true, prevVP = null, prevYears = null, prevTurn = 0;
@@ -86,7 +93,8 @@ export async function makeLook(canvas, opts = {}) {
     R.j = [0, 1].map((i) => bind(P.join, R.back, R.a[i][0], R.a[i][1], R.a[i][0], { buffer: lamps }, noise));
     R.db = R.dn.map((_, i) => { const s = i ? R.dn[i - 1] : R.full; return bind(P.down, s, s, s, s); });
     R.ub = R.dn.map((_, i) => i === 6 ? null : bind(P.up, i === 5 ? R.dn[6] : R.up[i + 1], R.dn[i], R.dn[i], R.dn[i]));
-    R.s = bind(P.show, R.full, R.up[0], R.full, R.full); fresh = true;
+    R.s = bind(P.show, R.full, R.up[0], R.full, R.full); R.tone = rt(w >> 1, h >> 1); R.t = bind(P.tone, R.full, R.up[0], R.full, { buffer: lamps }); R.l = bind(P.lay, R.full, R.up[0], R.dn[1], { buffer: lamps });
+    R.p = [0, 1].map((i) => bind(P.pick, { buffer: tiles_ }, { buffer: clocks }, skin, R.a[i][0], R.a[i][1], { buffer: strokes }, { buffer: args })); R.n = bind(P.lines, { buffer: strokes }, skin, R.tone, R.tone); fresh = true;
   }
 
   const pass = (e, pipe, group, views, count = 3, inst = 1, load = 'clear', name = '') => {
@@ -96,7 +104,7 @@ export async function makeLook(canvas, opts = {}) {
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}, going) {
-    const s = state(years, going), turn = view.turn ?? 0, whirl = Math.abs(((turn - prevTurn) / (2 * Math.PI) % 1 + 1.5) % 1 - 0.5); const k = { exposure: 140, even: 0.36, bloom: 0.05, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.32, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.45, relief: 0.6, stride: 0.8, glare: 1, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
+    const s = state(years, going), turn = view.turn ?? 0, whirl = Math.abs(((turn - prevTurn) / (2 * Math.PI) % 1 + 1.5) % 1 - 0.5); const k = { exposure: 140, even: 0.36, bloom: 0.05, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.32, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.45, relief: 0.6, stride: 0.8, glare: 1, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ink: false, apart: 3.4, thin: 0.5, thick: 3.6, bunch: 0.05, tones: 9, steps: 0.6, wash: 0.8, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
     put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, years - (prevYears ?? years)); prevYears = years;
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
@@ -107,19 +115,26 @@ export async function makeLook(canvas, opts = {}) {
     const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky / (1 + (whirl * 400) ** 2)); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, k.stride, k.glare, 0, 0, 0, k.bounce, k.soak, k.soakHot, 0);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius, p.arc, 0, 0, 0); else put(...new Array(12).fill(0)); }
     put(turn, fresh ? 0 : wrap(turn - prevTurn) * s.ages, 0, 0); prevTurn = turn;
-    for (const r of s.rings) put(...r); for (const w of s.weight) put(...w);
+    for (const r of s.rings) put(...r); for (const w of s.weight) put(...w); put(k.ink ? k.apart : 0, k.thin, k.thick, s.fast, k.bunch, k.tones, k.steps, k.wash);
     if (o > 512) throw new Error('uniforms'); dev.queue.writeBuffer(ubuf, 0, UB);
     const i = n & 1, en = dev.createCommandEncoder();
     const go = (name, q, b, ...x) => { const p = en.beginComputePass(stamp(name)); p.setBindGroup(0, g0); p.setPipeline(q.p); p.setBindGroup(1, b); p.dispatchWorkgroups(...x); p.end(); };
     if (timed && !tq.busy) tq.names = [];
     if (tilesDone < tiles.length && k.sky > 0) { const p = en.beginComputePass(); p.setBindGroup(0, g0); p.setPipeline(P.nebula.p); for (let q = 0; q < (opts.skyRate ?? 6) && tilesDone < tiles.length; q++) { p.setBindGroup(1, NB, [tilesDone++ * 256]); p.dispatchWorkgroups(TS / 8, TS / 8); } p.end(); }
-    if (!k.hold || fresh) { go('map', P.map, B.map, G.mapP / 8, G.mapR / 8); go('volume', P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go('light', P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); } go('veil', P.veil, B.veil, 1);
+    if (!k.hold || fresh) { go('map', P.map, B.map, G.mapP / 8, G.mapR / 8); go('volume', P.volume, B.volume, Math.ceil(G.nr / 8), Math.ceil(G.np / 8), G.nz); go('light', P.light, B.light, Math.ceil(G.np / 4), Math.ceil(G.na / 4)); if (k.ink) { go('skin', P.skin, B.skin, G.nr / 8, G.np / 8); go('smooth', P.smooth, B.smooth, G.nr / 8, G.np / 8); } } go('veil', P.veil, B.veil, 1);
     pass(en, P.march, B.march, R.m, 3, 1, 'clear', 'march'); pass(en, P.gather, R.g[i], R.a[i], 3, 1, 'clear', 'gather');
     pass(en, P.sky, B.sky, [R.back], 3, 1, 'clear', 'sky'); if (starCount) pass(en, P.stars, B.stars, [R.back], 4, starCount, 'load', 'stars');
     pass(en, P.join, R.j[i], [R.full], 3, 1, 'clear', 'join');
     for (let q = 0; q < 7; q++) pass(en, P.down, R.db[q], [R.dn[q]], 3, 1, 'clear', q ? '' : 'down');
     for (let q = 5; q >= 0; q--) pass(en, P.up, R.ub[q], [R.up[q]]);
-    const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); pass(en, P.show, R.s, [out], 3, 1, 'clear', 'show');
+    const out = opts.grab ? (R.out ??= tex([W, H], fmt, RA | GPUTextureUsage.COPY_SRC)) : ctx.getCurrentTexture(); 
+    if (!k.ink) pass(en, P.show, R.s, [out], 3, 1, 'clear', 'show');
+    else {
+      const { tiles: list, n: many } = tilesFor(cam, view.eye, H, k.apart); dev.queue.writeBuffer(tiles_, 0, list, 0, many * 4); dev.queue.writeBuffer(clocks, 0, clocksFor(years)); dev.queue.writeBuffer(args, 0, new Uint32Array([30, 0, 0, 0])); api.tiles = many;
+      pass(en, P.tone, R.t, [R.tone]); if (many) go('pick', P.pick, R.p[i], many);
+      const p = en.beginRenderPass({ ...stamp('draw'), colorAttachments: [{ view: out.createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 1] }] }); p.setBindGroup(0, g0);
+      p.setPipeline(P.lay.p); p.setBindGroup(1, R.l); p.draw(3); p.setPipeline(P.lines.p); p.setBindGroup(1, R.n); p.drawIndirect(args, 0); p.end();
+    }
     if (timed && !tq.busy) { en.resolveQuerySet(TQ, 0, tq.names.length * 2, tq.r, 0); en.copyBufferToBuffer(tq.r, 0, tq.m, 0, 512); }
     dev.queue.submit([en.finish()]);
     if (timed && !tq.busy) { tq.busy = true; tq.m.mapAsync(GPUMapMode.READ).then(() => { const a = new BigInt64Array(tq.m.getMappedRange()); tq.names.forEach((x, q) => { const v = Number(a[q * 2 + 1] - a[q * 2]) / 1e6; tq.ms[x] = +((tq.ms[x] ?? v) * 0.8 + v * 0.2).toFixed(2); }); tq.m.unmap(); tq.busy = false; }); } api.vp = prevVP = cam.vp; n++; fresh = false; return s;
