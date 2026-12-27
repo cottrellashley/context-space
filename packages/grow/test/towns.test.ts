@@ -257,6 +257,11 @@ describe('the squares of a town', () => {
           return [tile.things.at[k]!, tile.things.at[k + 1]!] as const;
         }),
       );
+  /** Whether a spot that is told from the middle of a tile is on that tile. */
+  const isOn = ({ at, cell }: Tile, [x, y]: readonly [number, number]): boolean => {
+    const own = cellAt(fromLonLat(from(at, x, y)), cell.level);
+    return own.side === cell.side && own.i === cell.i && own.j === cell.j;
+  };
 
   it.each([0, 30, 60, 100, 200, 300])(
     'are free but for a temple that looks south: streets at %i°',
@@ -276,13 +281,35 @@ describe('the squares of a town', () => {
         expect(great.at[1]).toBeGreaterThan(square.at[1]);
         expect(Math.sin(great.turn)).toBeLessThan(-0.7);
         expect(great.deep / great.wide).toBeCloseTo(1.5);
-        expect(temples.some(([x, y]) => Math.hypot(x - great.at[0], y - great.at[1]) < 0.01)).toBe(true);
+        // the middle of the square can be on this tile while the temple stands on the next one
+        const stands = temples.some(([x, y]) => Math.hypot(x - great.at[0], y - great.at[1]) < 0.01);
+        expect(stands).toBe(isOn(tile, great.at));
       }
-      expect(tile.squares.filter((s) => s.great).length).toBeGreaterThan(2);
-      // a temple whose square has its middle on the next tile is on this one only in part
-      expect(temples.length).toBeGreaterThanOrEqual(tile.squares.filter((s) => s.great).length);
+      expect(temples.length).toBeGreaterThan(2);
+      expect(temples.every((p) => isOn(tile, p))).toBe(true);
     },
   );
+
+  it('have their temple on the piece of ground that it stands on, however small that is', () => {
+    const seeds = withTemples(6, { turn: 30 });
+    const tile = grow(seeds, CITY.at, 13, 1500);
+    const greats = tile.squares.filter((s) => s.great).slice(0, 4);
+    expect(greats.length).toBe(4);
+    for (const { at, great } of greats) {
+      const [middle, temple] = [from(tile.at, ...at), from(tile.at, ...great!.at)];
+      for (const level of [14, 16, 18, 20, 22]) {
+        const [here, there] = [temple, middle].map((spot) =>
+          seeds.grow(cellAt(fromLonLat(spot), level), tile.from, tile.to),
+        );
+        const found = thingsOn(here!).filter((t) => t.kind === 'temple' && apart(t.at, temple) < 0.5);
+        expect(found.length, `on level ${level}`).toBe(1);
+        expect(found[0]!.wide).toBeCloseTo(great!.wide, 3);
+        // whoever is told of the square is told of the temple, wherever that is
+        const told = there!.squares.find((s) => apart(from(there!.at, ...s.at), middle) < 0.5);
+        expect(apart(from(there!.at, ...told!.great!.at), temple)).toBeLessThan(0.5);
+      }
+    }
+  });
 
   /** All squares of some tiles by where they are on the Earth. */
   const where = (tiles: readonly Tile[]): LonLat[] =>

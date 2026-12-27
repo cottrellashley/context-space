@@ -50,6 +50,13 @@ interface Quarter {
   /** What tells its plots from those with the same numbers in another one. */
   readonly seed: number;
 }
+/** Whether a spot is in a quarter. */
+function inQuarter({ cell }: Quarter, p: Vec): boolean {
+  if (!cell) return true;
+  const [side, s, t] = sideOf(p);
+  const many = 2 ** cell.level;
+  return side === cell.side && Math.floor(s * many) === cell.i && Math.floor(t * many) === cell.j;
+}
 /** From where to where something goes along the streets, and across them, in metres. */
 type Ends = readonly [readonly [number, number], readonly [number, number]];
 const COLUMNS = ['kind', 'x', 'y', 'z', 'high', 'wide', 'turn', 'rank', 'from', 'to', 'seed'] as const;
@@ -496,16 +503,10 @@ export class Growing {
     }) as [Ends[0], Ends[1]];
     return ends.some(([a, b]) => a > b) ? undefined : ends;
   }
-  /** Where a spot is on the ground, if it is on this tile, in this quarter, and in a patch of this town. */
-  #within(n: number, patch: number, { cell: square, town }: Quarter, p: Vec): boolean {
-    const { side, level } = this.#cell;
-    const [on, s, t] = sideOf(p);
-    if (on !== side || !this.#holds(s, t)) return false;
-    if (square && square.level > level) {
-      const many = 2 ** square.level;
-      if (Math.floor(s * many) !== square.i || Math.floor(t * many) !== square.j) return false;
-    }
-    return this.#built(n, patch, town, p);
+  /** Whether a spot is on this tile. */
+  #here(p: Vec): boolean {
+    const [side, s, t] = sideOf(p);
+    return side === this.#cell.side && this.#holds(s, t);
   }
   /** Whether a spot is in a patch of a town, and in that very town. */
   #built(n: number, patch: number, town: Stood | undefined, p: Vec): boolean {
@@ -515,39 +516,42 @@ export class Growing {
     const { town: whose, deep } = this.#all[n]!.ground.near(p);
     return (deep > 0 ? whose : undefined) === town;
   }
-  /** Goes through the squares of a quarter that have their middle on the tile. */
-  *#blocks(
-    n: number,
-    { patch, open }: Sown,
-    quarter: Quarter,
+  /** Goes through the places of a quarter that the tile touches, for those that are left open, and says where their middle is. */
+  *#places(
+    { open }: Sown,
+    { plan, seed }: Quarter,
     [[x0, x1], [y0, y1]]: Ends,
   ): Generator<{ readonly base: number; readonly x: number; readonly y: number }> {
-    const { plan, seed: own, town } = quarter;
     const [[a0, b0], [a1, b1]] = [plan.block(x0, y0), plan.block(x1, y1)];
     for (let b = b0; b <= b1; b++) {
       for (let a = a0; a <= a1; a++) {
-        const base = mix(a, b, own, open!.salt);
+        const base = mix(a, b, seed, open!.salt);
         if (!has(base, open!.part)) continue;
         const [x, y] = plan.middle(a, b);
-        const p = plan.off(x, y);
-        if (this.#all.length > 1 && !this.#seeds.has(this.#all[n]!, p)) continue;
-        if (!this.#within(n, patch, quarter, p)) continue;
-        // no part of it may be in a river, or beyond the last houses
-        const whole = [-1, 1].every((u) =>
-          [-1, 1].every((v) =>
-            this.#built(n, patch, town, plan.off(x + (u * plan.long) / 2, y + (v * plan.deep) / 2)),
-          ),
-        );
-        if (whole) yield { base, x, y };
+        yield { base, x, y };
       }
     }
   }
-  /** Writes down where the squares are, for whoever looks for a place to stand. */
+  /** Whether there is a square round its middle. No part of it may be in a river, or beyond the last houses. */
+  #whole(n: number, { patch }: Sown, quarter: Quarter, x: number, y: number): boolean {
+    const { plan, town } = quarter;
+    const p = plan.off(x, y);
+    if (!inQuarter(quarter, p) || (this.#all.length > 1 && !this.#seeds.has(this.#all[n]!, p))) return false;
+    const [long, deep] = [plan.long / 2, plan.deep / 2];
+    return (
+      this.#built(n, patch, town, p) &&
+      [-1, 1].every((u) =>
+        [-1, 1].every((v) => this.#built(n, patch, town, plan.off(x + u * long, y + v * deep))),
+      )
+    );
+  }
+  /** Writes down where the squares are that have their middle on the tile, for whoever looks for a place to stand. */
   #opens(n: number, sown: Sown, quarter: Quarter, ends: Ends): void {
     const { plan } = quarter;
     const { street } = this.#all[n]!.setting.patches[sown.patch]!.plan!;
-    for (const { base, x, y } of this.#blocks(n, sown, quarter, ends)) {
+    for (const { base, x, y } of this.#places(sown, quarter, ends)) {
       const p = plan.off(x, y);
+      if (!this.#here(p) || !this.#whole(n, sown, quarter, x, y)) continue;
       if (this.#seeds.at(this.#around, p, this.#date) !== n) continue;
       const [east, north] = inFrame(this.#frame, p, this.#radius);
       const { turn, long, deep } = plan;
@@ -569,8 +573,10 @@ export class Growing {
     // it looks back from its side over the rest of the square
     const turn = plan.turn + (plan.side / 2 + 1) * Math.PI;
     const [side, room] = plan.side % 2 ? [plan.long, plan.deep] : [plan.deep, plan.long];
-    for (const { base, x, y } of this.#blocks(n, sown, quarter, ends)) {
+    for (const { base, x, y } of this.#places(sown, quarter, ends)) {
       if (!has(base, sown.part)) continue;
+      const name = `${n} ${sown.patch} ${base}`;
+      let whole: boolean | undefined;
       for (const lived of livedIn(base, sown.life, ...this.#span)) {
         const number = kindOf(sown, lived.seed);
         const by = this.#seeds.kinds[number]!.deep ?? 1;
@@ -578,11 +584,14 @@ export class Growing {
         const [high, wide] = this.#sizeOf(number, lived.seed, most);
         const off = ((room - wide * by) / 2) * (plan.side < 2 ? 1 : -1);
         const p = plan.side % 2 ? plan.off(x, y + off) : plan.off(x + off, y);
+        // it stands on the tile that has its own place, which need not be the one with the middle of the square
+        const [stands, square] = [this.#here(p), this.squares.get(name)];
+        if (!inQuarter(quarter, p) || (!stands && !square)) continue;
+        whole ??= this.#whole(n, sown, quarter, x, y);
+        if (!whole) break;
         const stood = this.#seeds.stay(this.#around, n, sown, base, sown.part, p, lived, this.#span);
         if (!stood) continue;
-        this.#put(n, sown, p, stood, 0, turn, most);
-        const name = `${n} ${sown.patch} ${base}`;
-        const square = this.squares.get(name);
+        if (stands) this.#put(n, sown, p, stood, 0, turn, most);
         if (!square || stood.from > this.#date || stood.to < this.#date) continue;
         const [east, north] = inFrame(this.#frame, p, this.#radius);
         this.squares.set(name, {
