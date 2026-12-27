@@ -25,6 +25,8 @@ describe('a lake with a name', () => {
       const [size, shore] = own.lakes[(coastAt(map, own, ...lake.at) >> 1) - 1]!;
       for (const [name, square] of all)
         for (const one of square.lakes) {
+          // one with a box is told from others by that
+          if (lake.box) continue;
           const same = one[0] === size && one[1].join() === shore.join();
           const [found] = dated({ ...square, lakes: [one] }, [{ ...lake, made: 1000 }]).lakes;
           expect(!!found![2], `${lake.name} in ${name}`).toBe(same);
@@ -36,6 +38,26 @@ describe('a lake with a name', () => {
     expect(water(-87.5, 42)?.lake?.name).toBe('Lake Michigan');
     expect(water(-87.5, 42)?.size).toBeUndefined();
     expect(water(50, 42)).toMatchObject({ size: 397052, lake: { water: 'salt' } });
+  });
+  it('comes with its dam if it is a reservoir, and was always there if a dam only raised it', () => {
+    const spots = {
+      ...{ 'Lake Kariba': [28.0, -17.0, 1959], 'Bratsk Reservoir': [101.86, 55.934, 1964] },
+      ...{ 'Lake Mead': [-114.755, 36.082, 1935], 'Lake Powell': [-111.251, 37.076, 1963] },
+      'Lake Argyle': [128.797, -16.306, 1972],
+    } as const;
+    for (const [name, [lon, lat, made]] of Object.entries(spots)) {
+      expect(water(lon, lat, 100), name).toBeUndefined();
+      expect(water(lon, lat, made - 1), name).toBeUndefined();
+      expect(water(lon, lat, made)?.lake?.name, name).toBe(name);
+    }
+    for (const [lon, lat] of [
+      [33, -1],
+      [6.57, 46.46],
+      [84.0, 48.0],
+      [107.7, 53.5],
+      [-78, 43.6],
+    ] as const)
+      expect(water(lon, lat, 100)).toBeDefined();
   });
   it('has a drop of its own water, by how much salt was measured in it', () => {
     const drop = (name: string) => dropOf(lakes.find((l) => l.name === name));

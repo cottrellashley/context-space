@@ -91,6 +91,9 @@ describe('the great rivers', () => {
       new Set(rivers.squares[square].filter((p: number[]) => p.length === 7).map((p: number[]) => p[5]));
     // Lake Nasser, and the reservoirs of the Dnieper
     expect(made('30 20')).toContain(1970);
+    // Lake Assad, Itaipu and Tucuruí, which the coasts don't have, and Lake Mead and Bratsk, which they do
+    const others = { '35 35': 1974, '-55 -25': 1984, '-50 -5': 1984, '-115 35': 1935, '100 50': 1964 };
+    for (const [square, year] of Object.entries(others)) expect(made(square), square).toContain(year);
     for (const year of [1932, 1956, 1964]) expect([...made('30 45'), ...made('35 45')]).toContain(year);
     for (const [kind, , , , , ...more] of Object.values<number[][]>(rivers.squares).flat())
       expect(more.length).toBe(['lake', 'arm'].includes(rivers.kinds[kind!]) ? 2 : 0);

@@ -25,6 +25,8 @@
    "url": "https://registry.opendata.aws/terrain-tiles/",
    "read": "part"
   },
+  "gdat-2023": { "cite": "Zhang and Gu, Global Dam Tracker, a database of more than 35,000 dams with location, catchment and attributes, Scientific Data 2023, version 1, CC BY-SA 4.0 by its own readme", "url": "https://zenodo.org/records/7616852", "read": "part" },
+  "natural-earth-lakes": { "cite": "Natural Earth, lakes and reservoirs at 1:10 million, with the years of dams, public domain", "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/10m-lakes/", "read": "part" },
   "grwl-2018": {
    "cite": "Allen and Pavelsky, Global extent of rivers and streams, Science 2018, and its data GRWL, CC BY 4.0",
    "url": "https://zenodo.org/records/1297434",
