@@ -85,7 +85,7 @@ export class Eye {
     this.want = clamp(
       k > 1.6 ? Math.max(stand, this.#chose) : stand * k,
       Math.max(least, this.place.near),
-      Eye.FAR,
+      this.far,
     );
   }
   #choose(): void {
@@ -101,8 +101,19 @@ export class Eye {
     return this.trip ? 0 : Math.abs(Math.log(this.want / this.high));
   }
 
-  /** Far enough out for the whole universe to be one thing on the page, with room round it. */
-  static readonly FAR = 4e27;
+  /** The furthest that the eye can go. It is where both worlds are on the page. */
+  far = 4e27;
+  /** Gives the end another place, when the page has more or less room. Whoever stood there or is on the way there goes along. */
+  end(far: number): void {
+    const { trip: T, far: was } = this;
+    this.far = far;
+    if (T) {
+      const [h0, top, h1] = T.high;
+      if (h1 < Math.log(was * 0.98)) return;
+      const more = Math.log(far) - h1;
+      this.trip = { ...T, high: [h0, Math.max(top, top + more), h1 + more] };
+    } else if (this.want > was * 0.98) this.want = far;
+  }
 
   /** How far round a turn of the hand by one pixel goes, so that the ground stays under the finger. */
   #grip(focal: number): number {
@@ -137,18 +148,18 @@ export class Eye {
     if (this.trip) return;
     this.view = slerp(this.view, to, part);
     this.want = Math.exp(
-      Math.log(this.want) + (Math.log(clamp(high, this.place.near, Eye.FAR)) - Math.log(this.want)) * part,
+      Math.log(this.want) + (Math.log(clamp(high, this.place.near, this.far)) - Math.log(this.want)) * part,
     );
     this.#choose();
   }
   zoom(by: number): void {
     if (this.trip) return;
-    this.want = clamp(this.want * by, Math.max(this.least, this.place.near), Eye.FAR);
+    this.want = clamp(this.want * by, Math.max(this.least, this.place.near), this.far);
     this.#choose();
   }
   go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat } = {}): number {
     const p = places[to];
-    const end = clamp(how.high ?? p.arrive, p.near, Eye.FAR);
+    const end = clamp(how.high ?? p.arrive, p.near, this.far);
     const view = how.view ?? facing(p, ...p.from);
     const far = long(between(this.place.id, to, at));
     const top = to === this.place.id ? Math.max(this.high, end) : Math.max(this.high, end, far * 1.1);

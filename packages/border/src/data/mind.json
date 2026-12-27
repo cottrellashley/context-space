@@ -1,0 +1,1981 @@
+[
+ {
+  "id": "logic",
+  "name": "Logic and reason",
+  "subjects": [
+   {
+    "id": "reason",
+    "name": "Philosophy of logic",
+    "maths": false,
+    "parts": [
+     [
+      "arguments",
+      "validity, soundness, fallacies, hidden premises"
+     ],
+     [
+      "truth",
+      "what follows from what, vagueness, the liar"
+     ],
+     [
+      "induction",
+      "Hume’s problem, confirmation, the best explanation"
+     ],
+     [
+      "other logics",
+      "modal, intuitionistic, many-valued, relevant"
+     ]
+    ],
+    "needs": [],
+    "books": "Quine; Haack; Priest",
+    "maps": []
+   },
+   {
+    "id": "logic",
+    "name": "Mathematical logic",
+    "maths": true,
+    "parts": [
+     [
+      "statements",
+      "connectives, quantifiers, formal languages"
+     ],
+     [
+      "proof",
+      "natural deduction, soundness, completeness"
+     ],
+     [
+      "models",
+      "compactness, Löwenheim and Skolem, nonstandard numbers"
+     ],
+     [
+      "incompleteness",
+      "arithmetic in code, Gödel’s theorems, Tarski on truth"
+     ]
+    ],
+    "needs": [],
+    "books": "Enderton; Boolos, Burgess and Jeffrey",
+    "maps": []
+   },
+   {
+    "id": "sets",
+    "name": "Set theory",
+    "maths": true,
+    "parts": [
+     [
+      "sets and functions",
+      "relations, equivalence, the countable and the uncountable"
+     ],
+     [
+      "the axioms, ZFC",
+      "extensionality, pairing, union, power set, infinity, separation, replacement, foundation, choice"
+     ],
+     [
+      "infinities",
+      "ordinals, cardinals, Cantor’s diagonal"
+     ],
+     [
+      "independence",
+      "the continuum hypothesis, Gödel’s constructible sets, Cohen’s forcing"
+     ]
+    ],
+    "needs": [
+     [
+      "logic",
+      "the language the axioms are written in"
+     ]
+    ],
+    "books": "Halmos; Enderton; Jech",
+    "maps": []
+   },
+   {
+    "id": "computability",
+    "name": "Computability",
+    "maths": true,
+    "parts": [
+     [
+      "machines",
+      "Turing machines, recursive functions, the lambda calculus"
+     ],
+     [
+      "limits",
+      "the halting problem, undecidable problems, reductions"
+     ],
+     [
+      "languages",
+      "finite automata, grammars, the Chomsky hierarchy"
+     ]
+    ],
+    "needs": [
+     [
+      "logic",
+      "rules so exact a machine can follow"
+     ]
+    ],
+    "books": "Sipser; Boolos, Burgess and Jeffrey",
+    "maps": []
+   },
+   {
+    "id": "categories",
+    "name": "Categories and types",
+    "maths": true,
+    "parts": [
+     [
+      "categories",
+      "objects and arrows, functors, natural transformations"
+     ],
+     [
+      "universal properties",
+      "products, limits, adjoints, Yoneda’s lemma"
+     ],
+     [
+      "types",
+      "typed lambda calculus, dependent types, proofs as programs"
+     ],
+     [
+      "other foundations",
+      "toposes, homotopy type theory, univalence"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "sets and functions, the first category"
+     ]
+    ],
+    "books": "Lawvere and Schanuel; Awodey; Mac Lane",
+    "maps": []
+   },
+   {
+    "id": "philmath",
+    "name": "Philosophy of mathematics",
+    "maths": false,
+    "parts": [
+     [
+      "what numbers are",
+      "Platonism, nominalism, structuralism"
+     ],
+     [
+      "the search for foundations",
+      "logicism, formalism, intuitionism"
+     ],
+     [
+      "certainty",
+      "why axioms are believed, proofs by computer"
+     ],
+     [
+      "why it fits the world",
+      "applied mathematics, Wigner’s puzzle"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "what makes an argument good"
+     ],
+     [
+      "sets",
+      "the paradoxes that forced the axioms"
+     ]
+    ],
+    "books": "Shapiro; Benacerraf and Putnam",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "mathematics",
+  "name": "Mathematics",
+  "subjects": [
+   {
+    "id": "calculus",
+    "name": "Calculus and linear algebra",
+    "maths": true,
+    "parts": [
+     [
+      "one variable",
+      "limits, derivatives, integrals, power series"
+     ],
+     [
+      "many variables",
+      "gradients, multiple integrals, Gauss and Stokes"
+     ],
+     [
+      "vectors and matrices",
+      "linear maps, determinants, eigenvalues"
+     ]
+    ],
+    "needs": [],
+    "books": "Spivak; Strang",
+    "maps": []
+   },
+   {
+    "id": "algebra",
+    "name": "Algebra",
+    "maths": true,
+    "parts": [
+     [
+      "groups",
+      "symmetry, quotients, actions"
+     ],
+     [
+      "rings and fields",
+      "polynomials, ideals, Galois theory"
+     ],
+     [
+      "modules",
+      "vector spaces over rings, tensor products"
+     ],
+     [
+      "representations",
+      "groups as matrices, characters"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "its language of sets, maps and proof"
+     ],
+     [
+      "calculus",
+      "matrices, the first examples"
+     ]
+    ],
+    "books": "Dummit and Foote; Artin",
+    "maps": []
+   },
+   {
+    "id": "analysis",
+    "name": "Analysis",
+    "maths": true,
+    "parts": [
+     [
+      "real analysis",
+      "sequences, continuity, compactness"
+     ],
+     [
+      "complex analysis",
+      "residues, conformal maps, analytic continuation"
+     ],
+     [
+      "measure",
+      "Lebesgue’s integral, null sets, convergence theorems"
+     ],
+     [
+      "spaces of functions",
+      "Hilbert and Banach spaces, Fourier series, operators"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "what a real number is, from the axioms"
+     ],
+     [
+      "calculus",
+      "the limits it makes exact"
+     ]
+    ],
+    "books": "Rudin; Stein and Shakarchi",
+    "maps": []
+   },
+   {
+    "id": "numbers",
+    "name": "Number theory",
+    "maths": true,
+    "parts": [
+     [
+      "primes and remainders",
+      "congruences, Euler’s theorem, quadratic reciprocity"
+     ],
+     [
+      "algebraic numbers",
+      "number fields, ideals, unique factorization"
+     ],
+     [
+      "primes in the large",
+      "the zeta function, the prime number theorem"
+     ],
+     [
+      "elliptic curves",
+      "rational points, modular forms, Fermat’s last theorem"
+     ]
+    ],
+    "needs": [
+     [
+      "algebra",
+      "rings, fields and remainders"
+     ]
+    ],
+    "books": "Hardy and Wright; Ireland and Rosen",
+    "maps": []
+   },
+   {
+    "id": "combinatorics",
+    "name": "Combinatorics and graphs",
+    "maths": true,
+    "parts": [
+     [
+      "counting",
+      "permutations, recurrences, generating functions"
+     ],
+     [
+      "graphs",
+      "trees, matchings, colourings, flows"
+     ],
+     [
+      "random graphs",
+      "thresholds, small worlds, the probabilistic method"
+     ],
+     [
+      "unavoidable order",
+      "pigeonholes, Ramsey theory"
+     ]
+    ],
+    "needs": [
+     [
+      "sets",
+      "finite sets, and proof by induction"
+     ]
+    ],
+    "books": "Diestel; van Lint and Wilson",
+    "maps": []
+   },
+   {
+    "id": "diffeq",
+    "name": "Differential equations",
+    "maths": true,
+    "parts": [
+     [
+      "ordinary",
+      "linear systems, phase portraits, stability"
+     ],
+     [
+      "partial",
+      "heat, waves, Laplace’s equation, Green’s functions"
+     ],
+     [
+      "chaos",
+      "bifurcations, the Lorenz attractor, fractals"
+     ]
+    ],
+    "needs": [
+     [
+      "calculus",
+      "rates of change, the raw material"
+     ]
+    ],
+    "books": "Strogatz; Evans",
+    "maps": []
+   },
+   {
+    "id": "geometry",
+    "name": "Geometry and topology",
+    "maths": true,
+    "parts": [
+     [
+      "topology",
+      "continuity, homotopy, homology"
+     ],
+     [
+      "manifolds",
+      "charts, tangent spaces, differential forms"
+     ],
+     [
+      "Lie groups",
+      "Lie algebras, the exponential map"
+     ],
+     [
+      "fibre bundles",
+      "connections, curvature, characteristic classes"
+     ]
+    ],
+    "needs": [
+     [
+      "algebra",
+      "groups, for symmetries and for holes"
+     ],
+     [
+      "analysis",
+      "limits and derivatives on a curved space"
+     ]
+    ],
+    "books": "following Nakahara and Schuller",
+    "maps": [
+     "geometry"
+    ]
+   },
+   {
+    "id": "probability",
+    "name": "Probability",
+    "maths": true,
+    "parts": [
+     [
+      "chance",
+      "events, conditional probability, expectation, Bayes’ rule"
+     ],
+     [
+      "the long run",
+      "laws of large numbers, the central limit theorem"
+     ],
+     [
+      "processes",
+      "Markov chains, random walks, martingales"
+     ],
+     [
+      "continuous noise",
+      "Brownian motion, Itô’s calculus"
+     ]
+    ],
+    "needs": [
+     [
+      "calculus",
+      "areas under a curve"
+     ]
+    ],
+    "books": "Grimmett and Stirzaker; Durrett",
+    "maps": []
+   },
+   {
+    "id": "statistics",
+    "name": "Statistics",
+    "maths": true,
+    "parts": [
+     [
+      "estimation",
+      "samples, likelihood, confidence intervals"
+     ],
+     [
+      "testing",
+      "null hypotheses, p-values, power"
+     ],
+     [
+      "models",
+      "regression, analysis of variance"
+     ],
+     [
+      "Bayes",
+      "priors, posteriors, hierarchical models"
+     ],
+     [
+      "cause and effect",
+      "experiments, confounding, causal graphs"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "how far chance alone can go"
+     ]
+    ],
+    "books": "Wasserman; Gelman and others",
+    "maps": []
+   },
+   {
+    "id": "optimization",
+    "name": "Optimization and control",
+    "maths": true,
+    "parts": [
+     [
+      "linear and convex",
+      "duality, the simplex method, gradient descent"
+     ],
+     [
+      "planning ahead",
+      "dynamic programming, Bellman’s equation"
+     ],
+     [
+      "control",
+      "feedback, stability, the Kalman filter"
+     ]
+    ],
+    "needs": [
+     [
+      "diffeq",
+      "systems that move, to be steered"
+     ]
+    ],
+    "books": "Boyd and Vandenberghe; Åström and Murray",
+    "maps": []
+   },
+   {
+    "id": "games",
+    "name": "Game theory",
+    "maths": true,
+    "parts": [
+     [
+      "choice under risk",
+      "utility, expected value, paradoxes"
+     ],
+     [
+      "games",
+      "Nash equilibrium, repeated games, bargaining"
+     ],
+     [
+      "designing a game",
+      "auctions, voting, matching"
+     ],
+     [
+      "evolving games",
+      "hawks and doves, stable strategies"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "risk, and strategies that mix"
+     ]
+    ],
+    "books": "Osborne and Rubinstein",
+    "maps": []
+   },
+   {
+    "id": "information",
+    "name": "Information theory",
+    "maths": true,
+    "parts": [
+     [
+      "entropy",
+      "bits, mutual information, divergence"
+     ],
+     [
+      "compression",
+      "source coding, Huffman codes"
+     ],
+     [
+      "noisy channels",
+      "capacity, error-correcting codes"
+     ],
+     [
+      "complexity",
+      "Kolmogorov’s measure, randomness"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "surprise, which is what it measures"
+     ]
+    ],
+    "books": "Cover and Thomas; MacKay",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "psychology",
+  "name": "Psychology",
+  "subjects": [
+   {
+    "id": "perception",
+    "name": "Perception",
+    "maths": false,
+    "parts": [
+     [
+      "sight",
+      "colour, depth, motion"
+     ],
+     [
+      "hearing",
+      "pitch, loudness, place"
+     ],
+     [
+      "touch, taste and smell",
+      ""
+     ],
+     [
+      "illusions",
+      "filling in, guessing"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "a threshold, told from a guess"
+     ]
+    ],
+    "books": "Wolfe and others",
+    "maps": []
+   },
+   {
+    "id": "cognition",
+    "name": "Cognitive psychology",
+    "maths": false,
+    "parts": [
+     [
+      "attention",
+      "filters, limits, search"
+     ],
+     [
+      "memory",
+      "working, lasting, forgetting"
+     ],
+     [
+      "thinking",
+      "reasoning, problems, expertise"
+     ],
+     [
+      "judgement",
+      "heuristics and biases"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "an effect, told from chance"
+     ]
+    ],
+    "books": "Eysenck and Keane",
+    "maps": []
+   },
+   {
+    "id": "mathpsych",
+    "name": "Mathematical psychology",
+    "maths": false,
+    "parts": [
+     [
+      "measuring sensation",
+      "Weber, Fechner, power laws"
+     ],
+     [
+      "signal detection",
+      "hits, false alarms, bias"
+     ],
+     [
+      "tests",
+      "reliability, hidden factors, item response"
+     ],
+     [
+      "models of choice",
+      "random walks to a decision, learning rules, the Bayesian brain"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "the behaviour to be modelled"
+     ],
+     [
+      "probability",
+      "random walks towards a choice"
+     ],
+     [
+      "calculus",
+      "matrices, which find hidden factors"
+     ]
+    ],
+    "books": "Lewandowsky and Farrell; Lord and Novick",
+    "maps": []
+   },
+   {
+    "id": "traits",
+    "name": "Personality and intelligence",
+    "maths": false,
+    "parts": [
+     [
+      "personality",
+      "the big five, how stable it is"
+     ],
+     [
+      "intelligence",
+      "general ability, testing, fairness"
+     ],
+     [
+      "genes and upbringing",
+      "twins, heritability"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "correlation, and the factors behind it"
+     ]
+    ],
+    "books": "Maltby and others",
+    "maps": []
+   },
+   {
+    "id": "childhood",
+    "name": "Developmental psychology",
+    "maths": false,
+    "parts": [
+     [
+      "infancy",
+      "attachment, objects, first words"
+     ],
+     [
+      "childhood",
+      "counting, other minds, play"
+     ],
+     [
+      "adolescence",
+      "identity, risk, friends"
+     ],
+     [
+      "ageing",
+      "memory, loss, adapting"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "the grown mind it leads to"
+     ]
+    ],
+    "books": "Siegler and others",
+    "maps": []
+   },
+   {
+    "id": "social",
+    "name": "Social psychology",
+    "maths": false,
+    "parts": [
+     [
+      "attitudes",
+      "persuasion, dissonance"
+     ],
+     [
+      "influence",
+      "conformity, obedience"
+     ],
+     [
+      "groups",
+      "prejudice, identity"
+     ],
+     [
+      "bonds",
+      "attraction, helping, trust"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "fair experiments on people"
+     ]
+    ],
+    "books": "Aronson and others; Hogg and Vaughan",
+    "maps": []
+   },
+   {
+    "id": "clinical",
+    "name": "Mental health",
+    "maths": false,
+    "parts": [
+     [
+      "disorders",
+      "anxiety, depression, psychosis"
+     ],
+     [
+      "therapies",
+      "talking, changing habits, what works"
+     ],
+     [
+      "drugs and the brain",
+      "transmitters, side effects"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "how thoughts feed a mood"
+     ]
+    ],
+    "books": "Kring and Johnson; Davey",
+    "maps": []
+   },
+   {
+    "id": "consciousness",
+    "name": "Consciousness",
+    "maths": false,
+    "parts": [
+     [
+      "watching a brain",
+      "scans, electrodes, timing"
+     ],
+     [
+      "awareness",
+      "blindsight, masking, rivalry"
+     ],
+     [
+      "states",
+      "sleep, dreams, anaesthesia"
+     ],
+     [
+      "theories",
+      "workspace, integration, prediction"
+     ]
+    ],
+    "needs": [
+     [
+      "cognition",
+      "attention, and what can be reported"
+     ]
+    ],
+    "books": "Blackmore; Gazzaniga, Ivry and Mangun",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "language",
+  "name": "Language",
+  "subjects": [
+   {
+    "id": "speech",
+    "name": "Speech sounds",
+    "maths": false,
+    "parts": [
+     [
+      "phonetics",
+      "tongue, lips, voice"
+     ],
+     [
+      "the sound wave",
+      "vowels, formants, spectrograms"
+     ],
+     [
+      "phonology",
+      "phonemes, syllables, stress, tone"
+     ]
+    ],
+    "needs": [],
+    "books": "Ladefoged and Johnson",
+    "maps": []
+   },
+   {
+    "id": "grammar",
+    "name": "Grammar and meaning",
+    "maths": false,
+    "parts": [
+     [
+      "morphology",
+      "roots, endings, compounds"
+     ],
+     [
+      "syntax",
+      "phrases, movement"
+     ],
+     [
+      "semantics",
+      "truth, scope, reference"
+     ],
+     [
+      "pragmatics",
+      "what is said and what is meant"
+     ]
+    ],
+    "needs": [],
+    "books": "Fromkin, Rodman and Hyams; Heim and Kratzer",
+    "maps": []
+   },
+   {
+    "id": "langmind",
+    "name": "Language in the mind",
+    "maths": false,
+    "parts": [
+     [
+      "learning to speak",
+      "babbling, first grammar"
+     ],
+     [
+      "understanding",
+      "words in time, sentences that mislead"
+     ],
+     [
+      "reading",
+      "letters, sounds, dyslexia"
+     ],
+     [
+      "the brain",
+      "aphasia, scans"
+     ]
+    ],
+    "needs": [
+     [
+      "grammar",
+      "what has to be learned"
+     ],
+     [
+      "cognition",
+      "memory and attention at work"
+     ]
+    ],
+    "books": "Sedivy",
+    "maps": []
+   },
+   {
+    "id": "langchange",
+    "name": "How languages change",
+    "maths": false,
+    "parts": [
+     [
+      "sound change",
+      "Grimm’s law, shifting vowels"
+     ],
+     [
+      "families",
+      "trees, lost languages rebuilt"
+     ],
+     [
+      "contact",
+      "loans, creoles, dying tongues"
+     ],
+     [
+      "who says what",
+      "class, region, gender"
+     ]
+    ],
+    "needs": [
+     [
+      "speech",
+      "sounds that shift together"
+     ]
+    ],
+    "books": "Campbell; Holmes and Wilson",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "economics",
+  "name": "Economics",
+  "subjects": [
+   {
+    "id": "micro",
+    "name": "Microeconomics",
+    "maths": false,
+    "parts": [
+     [
+      "people and firms",
+      "demand, cost, choice"
+     ],
+     [
+      "markets",
+      "equilibrium, monopoly, welfare"
+     ],
+     [
+      "strategy",
+      "rivals, entry, bargaining"
+     ],
+     [
+      "who knows what",
+      "signals, contracts, insurance"
+     ]
+    ],
+    "needs": [
+     [
+      "calculus",
+      "the best choice, where a slope is zero"
+     ]
+    ],
+    "books": "Varian; Mas-Colell, Whinston and Green",
+    "maps": []
+   },
+   {
+    "id": "macro",
+    "name": "Macroeconomics",
+    "maths": false,
+    "parts": [
+     [
+      "growth",
+      "capital, ideas"
+     ],
+     [
+      "money",
+      "inflation, interest, central banks"
+     ],
+     [
+      "booms and slumps",
+      "jobs, spending, policy"
+     ],
+     [
+      "debt",
+      "governments, crises"
+     ]
+    ],
+    "needs": [
+     [
+      "micro",
+      "the choices it adds up"
+     ]
+    ],
+    "books": "Blanchard; Romer",
+    "maps": []
+   },
+   {
+    "id": "econometrics",
+    "name": "Econometrics",
+    "maths": false,
+    "parts": [
+     [
+      "regression",
+      "fit, bias, errors"
+     ],
+     [
+      "cause and effect",
+      "natural experiments, instruments"
+     ],
+     [
+      "time series",
+      "trends, forecasts"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "regression, and its errors"
+     ],
+     [
+      "micro",
+      "something to test"
+     ]
+    ],
+    "books": "Wooldridge; Angrist and Pischke",
+    "maps": []
+   },
+   {
+    "id": "behavioural",
+    "name": "Behavioural economics",
+    "maths": false,
+    "parts": [
+     [
+      "risk and loss",
+      "prospect theory, framing"
+     ],
+     [
+      "now and later",
+      "self-control, saving"
+     ],
+     [
+      "fairness",
+      "trust, punishment"
+     ],
+     [
+      "nudges",
+      "defaults, field trials"
+     ]
+    ],
+    "needs": [
+     [
+      "micro",
+      "the rational choice it corrects"
+     ],
+     [
+      "cognition",
+      "heuristics and biases"
+     ]
+    ],
+    "books": "Cartwright; Dhami",
+    "maps": []
+   },
+   {
+    "id": "finance",
+    "name": "Finance",
+    "maths": false,
+    "parts": [
+     [
+      "assets and risk",
+      "bonds, portfolios"
+     ],
+     [
+      "options",
+      "hedging, Black and Scholes"
+     ],
+     [
+      "banks",
+      "runs, crises, regulation"
+     ]
+    ],
+    "needs": [
+     [
+      "probability",
+      "prices that walk at random"
+     ],
+     [
+      "micro",
+      "what sets a price"
+     ]
+    ],
+    "books": "Hull; Brealey, Myers and Allen",
+    "maps": []
+   },
+   {
+    "id": "publicecon",
+    "name": "Public economics",
+    "maths": false,
+    "parts": [
+     [
+      "when markets fail",
+      "public goods, spillovers"
+     ],
+     [
+      "taxes and benefits",
+      "who pays, who gains"
+     ],
+     [
+      "work, health and school",
+      ""
+     ],
+     [
+      "the environment",
+      "carbon prices, commons"
+     ]
+    ],
+    "needs": [
+     [
+      "micro",
+      "what a market gets right"
+     ]
+    ],
+    "books": "Gruber",
+    "maps": []
+   },
+   {
+    "id": "trade",
+    "name": "Trade and development",
+    "maths": false,
+    "parts": [
+     [
+      "trade",
+      "advantage, tariffs, who gains"
+     ],
+     [
+      "rich and poor",
+      "institutions, poverty traps"
+     ],
+     [
+      "testing what works",
+      "field trials"
+     ],
+     [
+      "money across borders",
+      "exchange rates, debt"
+     ]
+    ],
+    "needs": [
+     [
+      "macro",
+      "what makes a whole economy grow"
+     ]
+    ],
+    "books": "Krugman, Obstfeld and Melitz; Ray",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "society",
+  "name": "Society",
+  "subjects": [
+   {
+    "id": "politics",
+    "name": "Politics",
+    "maths": false,
+    "parts": [
+     [
+      "the state",
+      "power, legitimacy"
+     ],
+     [
+      "choosing rulers",
+      "elections, parties"
+     ],
+     [
+      "comparing countries",
+      "democracies, autocracies"
+     ],
+     [
+      "policy",
+      "how a law gets made"
+     ]
+    ],
+    "needs": [],
+    "books": "Heywood; Caramani",
+    "maps": []
+   },
+   {
+    "id": "ir",
+    "name": "International relations",
+    "maths": false,
+    "parts": [
+     [
+      "why wars start",
+      "fear, resources, miscalculation"
+     ],
+     [
+      "keeping the peace",
+      "deterrence, alliances"
+     ],
+     [
+      "world order",
+      "treaties, the United Nations"
+     ]
+    ],
+    "needs": [
+     [
+      "politics",
+      "what a state is"
+     ]
+    ],
+    "books": "Baylis, Smith and Owens",
+    "maps": []
+   },
+   {
+    "id": "publiclaw",
+    "name": "Public law",
+    "maths": false,
+    "parts": [
+     [
+      "constitutions",
+      "courts, parliaments"
+     ],
+     [
+      "crime",
+      "intent, proof, punishment"
+     ],
+     [
+      "rights",
+      "speech, privacy"
+     ],
+     [
+      "between nations",
+      "treaties, war crimes"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "privatelaw",
+    "name": "Private law",
+    "maths": false,
+    "parts": [
+     [
+      "contracts",
+      "promises, breach"
+     ],
+     [
+      "wrongs",
+      "negligence, harm"
+     ],
+     [
+      "property",
+      "ownership, land"
+     ],
+     [
+      "trusts and companies",
+      ""
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "sociology",
+    "name": "Sociology",
+    "maths": false,
+    "parts": [
+     [
+      "class and power",
+      "inequality, mobility"
+     ],
+     [
+      "institutions",
+      "family, work, school"
+     ],
+     [
+      "networks",
+      "ties, trust, how ideas spread"
+     ],
+     [
+      "modern life",
+      "cities, media, risk"
+     ]
+    ],
+    "needs": [],
+    "books": "Giddens and Sutton",
+    "maps": []
+   },
+   {
+    "id": "anthropology",
+    "name": "Anthropology",
+    "maths": false,
+    "parts": [
+     [
+      "fieldwork",
+      "living among others, writing it down"
+     ],
+     [
+      "kinship",
+      "families, marriage"
+     ],
+     [
+      "exchange",
+      "gifts, debt, markets"
+     ],
+     [
+      "ritual",
+      "myth, magic, taboo"
+     ]
+    ],
+    "needs": [],
+    "books": "Eriksen",
+    "maps": []
+   },
+   {
+    "id": "religion",
+    "name": "Religion",
+    "maths": false,
+    "parts": [
+     [
+      "texts",
+      "scripture, commentary, translation"
+     ],
+     [
+      "practice",
+      "prayer, pilgrimage, law"
+     ],
+     [
+      "traditions",
+      "Hindu, Buddhist, Jewish, Christian, Muslim, and others"
+     ],
+     [
+      "religion and the state",
+      "tolerance, conflict"
+     ]
+    ],
+    "needs": [],
+    "books": "Smart",
+    "maps": []
+   },
+   {
+    "id": "cities",
+    "name": "Human geography",
+    "maths": false,
+    "parts": [
+     [
+      "populations",
+      "births, deaths, migration"
+     ],
+     [
+      "cities",
+      "growth, housing, transport"
+     ],
+     [
+      "regions",
+      "borders, resources, trade routes"
+     ],
+     [
+      "maps",
+      "projections, satellites, data"
+     ]
+    ],
+    "needs": [],
+    "books": "Knox and Marston",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "history",
+  "name": "History",
+  "subjects": [
+   {
+    "id": "archaeology",
+    "name": "Archaeology",
+    "maths": false,
+    "parts": [
+     [
+      "finding and digging",
+      "surveys, layers, context"
+     ],
+     [
+      "dating",
+      "radiocarbon, tree rings"
+     ],
+     [
+      "remains",
+      "bones, seeds, ancient DNA"
+     ],
+     [
+      "things",
+      "tools, pots, graves"
+     ]
+    ],
+    "needs": [],
+    "books": "Renfrew and Bahn",
+    "maps": []
+   },
+   {
+    "id": "prehistory",
+    "name": "Prehistory",
+    "maths": false,
+    "parts": [
+     [
+      "out of Africa",
+      "how people spread"
+     ],
+     [
+      "ice-age life",
+      "hunting, cave art"
+     ],
+     [
+      "farming",
+      "wheat, rice, maize, herds"
+     ],
+     [
+      "the first cities",
+      "Uruk, the Indus, writing"
+     ]
+    ],
+    "needs": [
+     [
+      "archaeology",
+      "there is nothing written to read"
+     ]
+    ],
+    "books": "Scarre",
+    "maps": []
+   },
+   {
+    "id": "ancient",
+    "name": "The ancient world",
+    "maths": false,
+    "parts": [
+     [
+      "Egypt and Mesopotamia",
+      "kings, temples, law codes"
+     ],
+     [
+      "Greece",
+      "city states, Athens, Alexander"
+     ],
+     [
+      "Rome",
+      "republic, empire, fall"
+     ],
+     [
+      "India and China",
+      "Ashoka, the Qin and the Han"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "medieval",
+    "name": "The medieval world",
+    "maths": false,
+    "parts": [
+     [
+      "after Rome",
+      "Byzantium, the Franks"
+     ],
+     [
+      "Islam",
+      "the caliphates, Baghdad, al-Andalus"
+     ],
+     [
+      "the steppe and the Silk Roads",
+      "Turks, Mongols, trade"
+     ],
+     [
+      "Europe",
+      "lords, towns, plague"
+     ]
+    ],
+    "needs": [],
+    "books": "Wickham",
+    "maps": []
+   },
+   {
+    "id": "earlymodern",
+    "name": "The early modern world",
+    "maths": false,
+    "parts": [
+     [
+      "oceans crossed",
+      "conquest, silver, slavery"
+     ],
+     [
+      "print and reform",
+      "Luther, wars of religion"
+     ],
+     [
+      "land empires",
+      "Ottomans, Mughals, Ming and Qing"
+     ],
+     [
+      "new certainties",
+      "science, the Enlightenment"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "modern",
+    "name": "The modern world",
+    "maths": false,
+    "parts": [
+     [
+      "revolutions",
+      "America, France, Haiti"
+     ],
+     [
+      "industry",
+      "coal, railways, factories"
+     ],
+     [
+      "the world wars",
+      "1914, 1939, genocide"
+     ],
+     [
+      "after empire",
+      "independence, cold war"
+     ]
+    ],
+    "needs": [],
+    "books": "Bayly; Hobsbawm",
+    "maps": []
+   },
+   {
+    "id": "histsci",
+    "name": "History of science",
+    "maths": false,
+    "parts": [
+     [
+      "before Newton",
+      "Babylon, Greece, Baghdad, China"
+     ],
+     [
+      "the scientific revolution",
+      "Copernicus, Galileo, Newton"
+     ],
+     [
+      "steam and species",
+      "energy, evolution, fields"
+     ],
+     [
+      "the last century",
+      "quanta, relativity, DNA"
+     ]
+    ],
+    "needs": [],
+    "books": "Lindberg; Kuhn; Bowler and Morus",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "philosophy",
+  "name": "Philosophy",
+  "subjects": [
+   {
+    "id": "metaphysics",
+    "name": "Knowledge and reality",
+    "maths": false,
+    "parts": [
+     [
+      "knowing",
+      "scepticism, belief, evidence"
+     ],
+     [
+      "what there is",
+      "things, properties, possibility"
+     ],
+     [
+      "cause and time",
+      ""
+     ],
+     [
+      "the self",
+      "identity, free will"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "what makes an argument good"
+     ]
+    ],
+    "books": "Audi; Loux and Crisp",
+    "maps": []
+   },
+   {
+    "id": "philsci",
+    "name": "Philosophy of science",
+    "maths": false,
+    "parts": [
+     [
+      "what science is",
+      "testing, proving wrong"
+     ],
+     [
+      "how theories change",
+      "paradigms, progress"
+     ],
+     [
+      "laws and causes",
+      "explanation"
+     ],
+     [
+      "what physics says is real",
+      "measurement, spacetime"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "how evidence bears on a theory"
+     ]
+    ],
+    "books": "Godfrey-Smith",
+    "maps": []
+   },
+   {
+    "id": "philmind",
+    "name": "Philosophy of mind",
+    "maths": false,
+    "parts": [
+     [
+      "mind and body",
+      "dualism, physicalism, functionalism"
+     ],
+     [
+      "what it is like",
+      "experience, the hard problem"
+     ],
+     [
+      "thoughts about things",
+      "belief, meaning"
+     ],
+     [
+      "can a machine think",
+      "Turing, the Chinese room"
+     ]
+    ],
+    "needs": [
+     [
+      "metaphysics",
+      "what there is, and what causes what"
+     ]
+    ],
+    "books": "Kim; Chalmers",
+    "maps": []
+   },
+   {
+    "id": "ethics",
+    "name": "Ethics",
+    "maths": false,
+    "parts": [
+     [
+      "right and wrong",
+      "results, duties, character"
+     ],
+     [
+      "where values come from",
+      "realism, relativism"
+     ],
+     [
+      "hard cases",
+      "life, death, animals, the future"
+     ]
+    ],
+    "needs": [
+     [
+      "reason",
+      "arguments that have to be weighed"
+     ]
+    ],
+    "books": "Shafer-Landau; Singer",
+    "maps": []
+   },
+   {
+    "id": "polphil",
+    "name": "Political philosophy",
+    "maths": false,
+    "parts": [
+     [
+      "authority",
+      "consent, the social contract"
+     ],
+     [
+      "justice",
+      "Rawls, Nozick, equality"
+     ],
+     [
+      "liberty",
+      "rights, toleration"
+     ]
+    ],
+    "needs": [
+     [
+      "ethics",
+      "what people owe one another"
+     ]
+    ],
+    "books": "Kymlicka; Rawls",
+    "maps": []
+   },
+   {
+    "id": "aesthetics",
+    "name": "Aesthetics",
+    "maths": false,
+    "parts": [
+     [
+      "beauty",
+      "taste, the sublime, nature"
+     ],
+     [
+      "what art is",
+      "imitation, expression"
+     ],
+     [
+      "meaning",
+      "interpretation, fiction, feeling"
+     ]
+    ],
+    "needs": [],
+    "books": "Stecker",
+    "maps": []
+   },
+   {
+    "id": "thinkers",
+    "name": "History of philosophy",
+    "maths": false,
+    "parts": [
+     [
+      "Greece",
+      "Plato, Aristotle, the Stoics"
+     ],
+     [
+      "India and China",
+      "Nagarjuna, Confucius, Zhuangzi"
+     ],
+     [
+      "Descartes to Kant",
+      "reason, experience"
+     ],
+     [
+      "since Kant",
+      "Nietzsche, Wittgenstein"
+     ]
+    ],
+    "needs": [],
+    "books": "Kenny",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "arts",
+  "name": "The arts",
+  "subjects": [
+   {
+    "id": "poetry",
+    "name": "Poetry",
+    "maths": false,
+    "parts": [
+     [
+      "sound",
+      "metre, rhyme, free verse"
+     ],
+     [
+      "epic",
+      "Gilgamesh, Homer, the Ramayana"
+     ],
+     [
+      "lyric",
+      "Sappho, Du Fu, the sonnet"
+     ],
+     [
+      "modern verse",
+      "Dickinson, Rilke, Walcott"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "drama",
+    "name": "Drama",
+    "maths": false,
+    "parts": [
+     [
+      "tragedy",
+      "Sophocles, Aristotle on plot"
+     ],
+     [
+      "Shakespeare",
+      "histories, comedies, tragedies"
+     ],
+     [
+      "the modern stage",
+      "Ibsen, Chekhov, Beckett"
+     ],
+     [
+      "other stages",
+      "Noh, kathakali, opera"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "novel",
+    "name": "The novel",
+    "maths": false,
+    "parts": [
+     [
+      "beginnings",
+      "Genji, Don Quixote"
+     ],
+     [
+      "realism",
+      "Austen, George Eliot, Tolstoy"
+     ],
+     [
+      "modernism",
+      "Proust, Joyce, Woolf"
+     ],
+     [
+      "the wider world",
+      "Achebe, Rushdie, Morrison"
+     ]
+    ],
+    "needs": [],
+    "maps": []
+   },
+   {
+    "id": "harmony",
+    "name": "Harmony and counterpoint",
+    "maths": false,
+    "parts": [
+     [
+      "harmony",
+      "scales, chords, cadences"
+     ],
+     [
+      "counterpoint",
+      "canon, fugue"
+     ],
+     [
+      "form",
+      "song, sonata, variation"
+     ],
+     [
+      "orchestration",
+      "colour, balance"
+     ]
+    ],
+    "needs": [],
+    "books": "Aldwell and Schachter",
+    "maps": []
+   },
+   {
+    "id": "musichistory",
+    "name": "History of music",
+    "maths": false,
+    "parts": [
+     [
+      "chant to Bach",
+      "polyphony, opera"
+     ],
+     [
+      "Haydn to Mahler",
+      "symphony, song"
+     ],
+     [
+      "the twentieth century",
+      "Stravinsky, jazz, tape"
+     ],
+     [
+      "music of the world",
+      "raga, gamelan, drumming"
+     ]
+    ],
+    "needs": [
+     [
+      "harmony",
+      "the rules each age rewrote"
+     ]
+    ],
+    "books": "Burkholder, Grout and Palisca; Taruskin",
+    "maps": []
+   },
+   {
+    "id": "painting",
+    "name": "Painting and sculpture",
+    "maths": false,
+    "parts": [
+     [
+      "the ancient world",
+      "Egypt, Greece"
+     ],
+     [
+      "China and Japan",
+      "ink, landscape, prints"
+     ],
+     [
+      "the Renaissance",
+      "perspective, oil"
+     ],
+     [
+      "the moderns",
+      "Cézanne, Picasso, abstraction"
+     ]
+    ],
+    "needs": [],
+    "books": "Gombrich",
+    "maps": []
+   },
+   {
+    "id": "buildings",
+    "name": "Architecture",
+    "maths": false,
+    "parts": [
+     [
+      "standing up",
+      "arches, domes, frames"
+     ],
+     [
+      "temples and cathedrals",
+      ""
+     ],
+     [
+      "the modern city",
+      "steel, glass, concrete"
+     ]
+    ],
+    "needs": [],
+    "books": "Kostof",
+    "maps": []
+   },
+   {
+    "id": "film",
+    "name": "Photography and film",
+    "maths": false,
+    "parts": [
+     [
+      "the photograph",
+      "light, framing"
+     ],
+     [
+      "editing",
+      "the cut, montage, sound"
+     ],
+     [
+      "story",
+      "script, acting, genre"
+     ],
+     [
+      "cinema of the world",
+      "Kurosawa, Ray, Kiarostami"
+     ]
+    ],
+    "needs": [],
+    "books": "Bordwell and Thompson",
+    "maps": []
+   }
+  ]
+ }
+]
