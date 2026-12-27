@@ -90,7 +90,7 @@ function shapeOf(k: Kind): Drawn | undefined {
     ? 'beast'
     : 'creature';
 }
-function looksOf(kinds: readonly Kind[]): Looks {
+export function looksOf(kinds: readonly Kind[]): Looks {
   const looks: Record<string, Look> = {};
   for (const k of kinds) {
     const shape = shapeOf(k);

@@ -1,6 +1,6 @@
 import { bands } from './forms/bands.ts';
 import { combs } from './forms/combs.ts';
-import { type Form, oneOf, together } from './forms/form.ts';
+import { type Form, type Hue, oneOf, together } from './forms/form.ts';
 import { hairs, hide } from './forms/hide.ts';
 import { ledges } from './forms/ledges.ts';
 import { coils, sheets, sugars, threes } from './forms/molecules.ts';
@@ -10,7 +10,6 @@ import { type Threads, threads } from './forms/threads.ts';
 import type { Drawn } from './looks.ts';
 import { fibres } from './timber.ts';
 
-type Hue = `#${string}`;
 /** One animal has the same coat on every level. From dark to pale: what is under it, the locks, a hair. */
 const COATS: readonly (readonly [under: Hue, lock: Hue, hair: Hue])[] = [
   ['#5a4634', '#7a5c40', '#8d6c4b'],
@@ -26,6 +25,9 @@ const REPTILE: readonly (readonly [Hue, Hue])[] = [
   ['#8a7b58', '#6f6a48'],
 ];
 const INSECT: readonly Hue[] = ['#4a3423', '#5e4426', '#33322f'];
+/** The shaft, its branches from pale to dark, and the vane that they make in the middle. */
+const FEATHERS = [['#d8cdb9', '#a3968a', '#8a7d6e', '#6f6458', '#5a5047']] as const;
+const FISH = [['#aab4b5', '#c3c9c8', '#dcded6']] as const;
 const CLOTH: readonly (readonly [Hue, Hue])[] = [
   ['#8b8376', '#b3a993'],
   ['#5b5348', '#7a7264'],
@@ -197,33 +199,39 @@ export const coats: Readonly<Record<string, Drawn>> = {
   feather: [
     {
       ...{ across: 1e-3, from: 200, to: 0.6 },
-      form: combs({
-        ...{ wash: '#d8cdb9', stem: 2.4, thick: 0.5, long: 24, every: 0.42, lean: 0.72 },
-        ...{ tints: ['#8a7d6e', '#6f6458', '#a3968a', '#5a5047'], bar: 5.5 },
-        turn: -0.02,
-      }),
+      form: oneOf(FEATHERS, ([shaft, pale, vane, dark, darker]) =>
+        combs({
+          ...{ wash: shaft, stem: 2.4, thick: 0.5, long: 24, every: 0.42, lean: 0.72 },
+          ...{ tints: [vane, dark, pale, darker], bar: 5.5 },
+          turn: -0.02,
+        }),
+      ),
     },
   ],
   'feather-barb': [
     {
       ...{ across: 1e-4, from: 44, to: 0.2 },
-      form: combs({
-        ...{ wash: '#a3968a', stem: 0.85, apart: 4.4, thick: 0.13, long: 4.6, every: 0.27, lean: 0.83 },
-        ...{ tints: ['#8a7d6e', '#7a6d60'], hooks: true, turn: 0.83 - Math.PI / 2 },
-      }),
+      form: oneOf(FEATHERS, ([, pale, vane, dark]) =>
+        combs({
+          ...{ wash: pale, stem: 0.85, apart: 4.4, thick: 0.13, long: 4.6, every: 0.27, lean: 0.83 },
+          ...{ tints: [vane, [vane, dark, 0.6]], hooks: true, turn: 0.83 - Math.PI / 2 },
+        }),
+      ),
     },
   ],
   'feather-barbule': [
     {
       ...{ across: 1e-5, from: 14 },
       form: together(
-        strands({
-          tints: [
-            ['#a3968a', 0.6],
-            ['#8a7d6e', 0.4],
-          ],
-          ...{ stray: 0.16, apart: 2.5, flat: 0.45, skin: { bands: 2.4 } },
-        }),
+        oneOf(FEATHERS, ([, pale, vane]) =>
+          strands({
+            tints: [
+              [pale, 0.6],
+              [vane, 0.4],
+            ],
+            ...{ stray: 0.16, apart: 2.5, flat: 0.45, skin: { bands: 2.4 } },
+          }),
+        ),
         strewn({ many: 26, long: 0.09, dark: 0.75, along: [1, 0, 0], loose: 0.4, from: 3 }),
       ),
     },
@@ -285,25 +293,37 @@ export const coats: Readonly<Record<string, Drawn>> = {
   'scale-fish': [
     {
       ...{ from: 16, to: 0.12 },
-      form: shingles({
-        tints: [
-          ['#c3c9c8', 0.5],
-          ['#aab4b5', 0.3],
-          ['#dcded6', 0.2],
-        ],
-        ...{ edge: 'round', step: [0.9, 0.5], tip: 0.12, dome: 0.06, loose: 0.04, mark: 'rings', high: 0.03 },
-      }),
+      form: oneOf(FISH, ([dark, own, pale]) =>
+        shingles({
+          tints: [
+            [own, 0.5],
+            [dark, 0.3],
+            [pale, 0.2],
+          ],
+          ...{
+            edge: 'round',
+            step: [0.9, 0.5],
+            tip: 0.12,
+            dome: 0.06,
+            loose: 0.04,
+            mark: 'rings',
+            high: 0.03,
+          },
+        }),
+      ),
     },
     // the rings in which it grew
     {
       ...{ across: 7e-5, from: 90, to: 'next' },
-      form: bands({
-        layers: [
-          { tint: '#c3c9c8', thick: 0.7, high: -0.1, lines: 'across' },
-          { tint: '#d8dcd8', thick: 0.3, high: 0.06 },
-        ],
-        ...{ wave: 0.5, long: 16, uneven: 0.2 },
-      }),
+      form: oneOf(FISH, ([, own, pale]) =>
+        bands({
+          layers: [
+            { tint: own, thick: 0.7, high: -0.1, lines: 'across' },
+            { tint: [own, pale, 0.8], thick: 0.3, high: 0.06 },
+          ],
+          ...{ wave: 0.5, long: 16, uneven: 0.2 },
+        }),
+      ),
     },
   ],
   'scale-ply': [

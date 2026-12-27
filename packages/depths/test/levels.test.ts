@@ -2,7 +2,7 @@ import { seeded } from '@hkp/engine';
 import type { Engraver, Mat } from '@hkp/solid';
 import { describe, expect, it } from 'vitest';
 import steps from '../../nature/src/data/steps.json' with { type: 'json' };
-import { chain, Depths, type Level, levels, type Step, wayDown } from '../src/index.ts';
+import { chain, Depths, type Hue, type Level, levels, SHADES, type Step, wayDown } from '../src/index.ts';
 import { BONDS } from '../src/levels/dna.ts';
 import { BOHR, electronsOf } from '../src/levels/electrons.ts';
 import { PLANCK } from '../src/levels/space.ts';
@@ -150,6 +150,39 @@ describe('every way down', () => {
         }
       }
     }
+  });
+});
+
+describe('a thing that was seen from outside', () => {
+  const all = steps as unknown as readonly Step[];
+  /** The colours that come first on the way down, for one that has this number. */
+  const colours = (made: string, seed: number, hue?: Hue): readonly unknown[] => {
+    const first = wayDown(all, made, hue).find((l) => l.from > l.to)!;
+    const tall = first.from / 3;
+    const seen = { px: 800 / tall, tall, wide: tall, turn: STILL, sec: 0, dt: 0, dark: false };
+    return first
+      .begin(seed)(seen)
+      .flatMap((p) => ('wash' in p ? [p.wash] : []));
+  };
+  it('has its own colour inside too', () => {
+    for (const hue of SHADES) expect(colours('skin-human', 3, hue).flat(), hue).toContain(hue);
+    for (const made of [
+      'skin-mammal',
+      'skin-frog',
+      'skin-soft',
+      'scale-fish',
+      'scale-reptile',
+      'feather',
+      'shell-insect',
+    ])
+      expect(colours(made, 3, '#7a3f2b').flat(), made).toContain('#7a3f2b');
+    // what lies under the long hairs is darker than they are, as it is in any coat
+    expect(colours('fur', 3, '#7a5c40')).toContain('#5a4634');
+    expect(colours('fur', 3, '#000000')).toContain('#000000');
+  });
+  it('has any of the likely ones if nobody saw it', () => {
+    const some = new Set(Array.from({ length: 60 }, (_, seed) => colours('skin-human', seed).flat()[0]));
+    expect(some.size).toBe(SHADES.length);
   });
 });
 

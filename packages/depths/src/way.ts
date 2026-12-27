@@ -1,4 +1,5 @@
 import { atomsOf, othersOf } from './forms/atoms.ts';
+import type { Hue, Its } from './forms/form.ts';
 import type { Level, Sure } from './level.ts';
 import { cloudOf, pull } from './levels/atom.ts';
 import type { Kind } from './levels/electrons.ts';
@@ -48,13 +49,12 @@ export function chain(steps: readonly Step[], made: string): readonly Step[] {
   return way;
 }
 
-/** Everything that a reader goes through who goes into something, from the thing itself down to the Planck length. */
-export function wayDown(
-  steps: readonly Step[],
-  made: string,
-  looks: Readonly<Record<string, Drawn>> = LOOKS,
-): readonly Level[] {
-  const whole = looks[made];
+/**
+ * Everything that a reader goes through who goes into something, from the thing itself down to the Planck length. A person's skin or
+ * an animal's coat goes on in the colour that it had from outside, if that is given.
+ */
+export function wayDown(steps: readonly Step[], made: string, hue?: Hue): readonly Level[] {
+  const whole = LOOKS[made];
   if (whole && 'whole' in whole) return whole.whole;
   const levels: Level[] = [];
   let held: Held | undefined;
@@ -63,6 +63,11 @@ export function wayDown(
   const draw = (level: Omit<Level, 'name' | 'say' | 'sure' | 'named'>): void => {
     levels.push({ ...level, name: '', say: '', sure: 'drawn', named: 0 });
   };
+  /** What a form is told. Shapes are kept by the name in it, and one of another colour is another shape. */
+  const its = (name: string, seed: number, next: number): Its => ({
+    ...{ id: `${name}/${seed}${hue ?? ''}`, seed, next },
+    ...(hue && { hue }),
+  });
   /** Those that go as soon as the next one is there. */
   const soon = new Set<string>();
   const way = chain(steps, made);
@@ -71,13 +76,13 @@ export function wayDown(
     const sure = known(step);
     const size = middle(step.across);
     // some things look different by what they are in, such as the pieces of a protein
-    const own = looks[`${before}>${id}`] ?? looks[id];
+    const own = LOOKS[`${before}>${id}`] ?? LOOKS[id];
     before = id;
     const key = `depths/${made}/${id}`;
     if (step.level === 'atom') {
       const kind = KINDS[id.split('-')[0]!]!;
-      const its = held?.kind === kind ? held : { bonds: [], others: () => () => [] };
-      levels.push({ ...cloudOf({ ...its, kind, name, say }), sure }, pull);
+      const atom = held?.kind === kind ? held : { bonds: [], others: () => () => [] };
+      levels.push({ ...cloudOf({ ...atom, kind, name, say }), sure }, pull);
       return;
     }
     if (step.level === 'nucleus') {
@@ -103,12 +108,12 @@ export function wayDown(
       const last = look.to === 'next' ? 0 : look.to;
       if (look.to === 'next') soon.add(`${key}/${n}`);
       if ('atoms' in look) {
-        const its = look.atoms();
-        held = { kind: its.kind, bonds: its.bonds, others: othersOf(its) };
-        const form = its.form ?? atomsOf(its);
+        const matter = look.atoms();
+        held = { kind: matter.kind, bonds: matter.bonds, others: othersOf(matter) };
+        const form = matter.form ?? atomsOf(matter);
         draw({
           ...{ id: `${key}/atoms`, unit: ATOMS.unit, from: look.from ?? ATOMS.from, to: last ?? ATOMS.to },
-          begin: (seed) => form({ id: `${key}/atoms/${seed}`, seed, next: 1 }),
+          begin: (seed) => form(its(`${key}/atoms`, seed, 1)),
         });
         continue;
       }
@@ -116,7 +121,7 @@ export function wayDown(
       const next = middle((way[i + 1] ?? step).across) / unit;
       draw({
         ...{ id: `${key}/${n}`, unit, from: look.from ?? FROM, to: last ?? 0 },
-        begin: (seed) => look.form({ id: `${key}/${n}/${seed}`, seed, next }),
+        begin: (seed) => look.form(its(`${key}/${n}`, seed, next)),
       });
     }
   });

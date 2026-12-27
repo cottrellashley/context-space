@@ -1,9 +1,10 @@
+import { type Hue, SHADES } from '@hkp/depths';
 import { grown, seenFrom, type Tile } from '@hkp/grow';
 import { after, type Mat, type Shape, type Vec } from '@hkp/solid';
 import { creatureOf, flierOf } from './creatures.ts';
 import { type Crowd, type Crowds, EACH, type Manner, type Reach, reachOf } from './crowds.ts';
 import { beastOf, type Drawing } from './fauna.ts';
-import { personOf, SHADES, shadeOf } from './folk.ts';
+import { personOf, shadeOf } from './folk.ts';
 import { built, type Form, forms } from './houses.ts';
 import { house, type Model, models } from './models.ts';
 import type { Found, Look } from './nature.ts';
@@ -27,8 +28,14 @@ export const shadeFor = (kind: string, seed: number): number => shadeOf(kind, ch
  * over that is the walk.
  */
 export function gaitOf(look: Look, kind: string, seed: number, by: number): number {
-  return look.shape === 'person' ? (shadeFor(kind, seed) + by * 0.98 + 0.01) / SHADES : by;
+  return look.shape === 'person' ? (shadeFor(kind, seed) + by * 0.98 + 0.01) / SHADES.length : by;
 }
+/** The colour of one of them: what a person wears, or the coat of an animal. */
+export const colourOf = ({ colour, colours }: Look, seed: number): string =>
+  colours[Math.floor(chance(seed, 9, 7) * colours.length)] ?? colour;
+/** The colour that one meets who goes into somebody: the skin of a person, or the coat of an animal. */
+export const hueOf = (look: Look, kind: string, seed: number): Hue =>
+  look.shape === 'person' ? SHADES[shadeFor(kind, seed)]! : (colourOf(look, seed) as Hue);
 /** What one of a kind looks like, from close by and from further off. */
 export function drawingOf(look: Look, kind: string, seed: number): Drawing {
   if (look.shape === 'person') return personOf(kind, formOf(look, seed));
@@ -342,7 +349,7 @@ export class Things {
     const drawings = seeds.map((form) =>
       look.shape === 'person' ? personOf(kind, form as 0 | 1) : drawingOf(look, kind, 0),
     );
-    const colours = (look.colours.length ? look.colours : [look.colour]).map(tint);
+    const inks = new Map([look.colour, ...look.colours].map((c) => [c, tint(c)]));
     const pace = Math.max(1, Math.round((look.pace ?? 1) * 2)) / 2;
     return {
       ...{ goes: true, house: false, least: 0 },
@@ -357,7 +364,7 @@ export class Things {
         size(row, wide, high, wide);
         row.own[row.k + 1]! += aloft(look, seed);
         row.own[row.k + 7] = gaitOf(look, kind, seed, chance(seed, 1, 7));
-        const own = colours[Math.floor(chance(seed, 9, 7) * colours.length)]!;
+        const own = inks.get(colourOf(look, seed))!;
         dyed(row.own, row.k + 9, own, chance(seed, 4, 7) < 0.3 ? warm! : paper!, 0.22);
         return formOf(look, seed);
       },
@@ -645,8 +652,7 @@ export class Things {
     const drawing = drawingOf(look, kind, seed);
     const away = Math.hypot(at[0] - eye.at[0], at[1] - eye.at[1], at[2] - eye.at[2]);
     const fine = held ?? (Math.max(tall, wide) * eye.focal) / Math.max(away, 0.1) >= BODY;
-    const { colours } = look;
-    const colour = tint(colours[Math.floor(chance(seed, 9, 7) * colours.length)] ?? look.colour);
+    const colour = tint(colourOf(look, seed));
     this.#put(
       this.#walker(kind, look, drawing, fine, held),
       {

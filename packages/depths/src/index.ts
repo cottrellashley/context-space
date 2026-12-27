@@ -3,8 +3,10 @@ import { turned } from '@hkp/solid';
 import type { Level, Sure } from './level.ts';
 import { levels } from './levels/index.ts';
 
+export type { Hue } from './forms/form.ts';
 export type { Level, Seen, Sure, Word } from './level.ts';
 export { levels } from './levels/index.ts';
+export { SHADES } from './living.ts';
 export type { Step } from './step.ts';
 export { chain, wayDown } from './way.ts';
 

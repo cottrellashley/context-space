@@ -1,13 +1,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { roll } from '../../../packages/depths/src/levels/chance.ts';
+import { SHADES } from '../../../packages/depths/src/index.ts';
 import type { Kind } from '../../../packages/nature/src/index.ts';
 import { orderOf } from '../../../packages/solid/src/index.ts';
 import { creatureOf, flierOf } from '../src/ground/creatures.ts';
 import { beastOf } from '../src/ground/fauna.ts';
-import { personOf, SHADES, seedOf, shadeOf } from '../src/ground/folk.ts';
+import { personOf } from '../src/ground/folk.ts';
 import { models } from '../src/ground/models.ts';
-import { coats } from '../src/ground/tables.ts';
+import { coats, looksOf } from '../src/ground/tables.ts';
+import { gaitOf, hueOf } from '../src/ground/things.ts';
 
 const kinds: readonly Kind[] = JSON.parse(
   readFileSync(new URL('../../../packages/nature/src/data/kinds.json', import.meta.url), 'utf8'),
@@ -40,12 +41,15 @@ describe('the people and the animals', () => {
     for (const { fine, plain } of [personOf('farmer-nile', 0), beastOf('cow-colonial')])
       expect(orderOf(plain).length * 3).toBeLessThan(orderOf(fine).length);
   });
-  it('have the same shade outside as in the skin that one goes into', () => {
+  it('have the same colour outside as in the skin or the coat that one goes into', () => {
+    const looks = looksOf(kinds);
     for (const { id } of people)
-      for (const seed of [1, -52, 80_311]) {
-        const shade = shadeOf(id, roll(seed));
-        expect(Math.floor(roll(seedOf(shade, seed), 77, 5) * SHADES)).toBe(shade);
+      for (const seed of [1, 52, 80_311]) {
+        // the number that the shader is given says the shade, and how they walk
+        const drawn = Math.floor(gaitOf(looks[id]!, id, seed, 0.7) * SHADES.length);
+        expect(hueOf(looks[id]!, id, seed), id).toBe(SHADES[drawn]);
       }
+    for (const { id, colours } of beasts) if (looks[id]) expect(colours).toContain(hueOf(looks[id]!, id, 7));
   });
   it('come as reptiles and birds too, each on its own feet', () => {
     const all = kinds.filter(

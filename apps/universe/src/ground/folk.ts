@@ -1,6 +1,4 @@
 import { Maker, type Shape, unit, type Vec } from '@hkp/solid';
-// the skins in `@hkp/depths` take their shade from this number
-import { roll } from '../../../../packages/depths/src/levels/chance.ts';
 import { type Drawing, drawing, fitted, limb, MARK, type Sway, taper } from './fauna.ts';
 
 /**
@@ -792,9 +790,7 @@ export function personOf(kind: string, k: 0 | 1): Drawing {
   return own;
 }
 
-/** From very dark to very pale, as in `@hkp/depths`. The skin that one goes into has the same shade as the drawing. */
-export const SHADES = 8;
-/** Between which two shades the people of a kind mostly are. These are guesses from where they lived. */
+/** Between which two shades of `SHADES` the people of a kind mostly are. These are guesses from where they lived. */
 const SKINS: readonly (readonly [RegExp, readonly [number, number]])[] = [
   [/enslaved-roman/, [3, 6]],
   [
@@ -817,10 +813,4 @@ const SKINS: readonly (readonly [RegExp, readonly [number, number]])[] = [
 export function shadeOf(kind: string, u: number): number {
   const [a, b] = SKINS.find(([like]) => like.test(kind))?.[1] ?? [2, 5];
   return a + Math.min(b - a, Math.floor(u * (b - a + 1)));
-}
-/** The first number from `seed` on whose skin has this shade all the way down. */
-export function seedOf(shade: number, seed: number): number {
-  let n = seed;
-  while (Math.floor(roll(n, 77, 5) * SHADES) !== shade) n += 7919;
-  return n;
 }

@@ -39,7 +39,7 @@ import { CORNER, chance, FIELD, type Leaf, type Scene, type Spot } from './setti
 import { BANKS, LAND, OVER, STAND } from './shaders.ts';
 import { blend, boxed, type Eye, type Place, Things, tint } from './things.ts';
 
-export { COATS, insideOf, LEAN, type Other } from './near.ts';
+export { COATS, LEAN, type Other } from './near.ts';
 
 const EARTH = 6.371e6;
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */

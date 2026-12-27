@@ -1,5 +1,5 @@
 import { bodies } from './forms/bodies.ts';
-import { type Form, oneOf } from './forms/form.ts';
+import { type Form, type Hue, oneOf } from './forms/form.ts';
 import { hairs, hide } from './forms/hide.ts';
 import { shingles } from './forms/shingles.ts';
 import { beads } from './levels/beads.ts';
@@ -8,8 +8,7 @@ import { kernel } from './levels/kernel.ts';
 import type { Drawn } from './looks.ts';
 
 /** Skin is every shade from very dark to very pale. One person has the same one all the way down. */
-type Hue = `#${string}`;
-const SHADES = [
+export const SHADES = [
   '#3b2418',
   '#5a3825',
   '#7a4e33',

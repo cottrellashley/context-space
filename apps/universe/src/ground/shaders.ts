@@ -1,3 +1,4 @@
+import { SHADES } from '@hkp/depths';
 import { RIVERED, SHOWN } from '@hkp/grow';
 import { HEAD, INK, SHEET_V, STARS } from '../shaders.ts';
 
@@ -9,6 +10,11 @@ const LENS = `
 const AIR = `
   uniform float air, fade, night, glow; uniform vec3 haze;
   vec3 hazy(vec3 c, float d) { c = mix(c, c * vec3(.24, .33, .48) + mix(sea, haze, .5) * .34, night * .82); c = mix(c, c * mix(vec3(1.), hot * 1.25, .35), glow * .5); return mix(c, haze, (1. - exp(-d / air)) * .93); }`;
+
+/** The shades of skin are the ones that the skin has that one goes into. */
+const FLESH = `const vec3 SHADES_[${SHADES.length}] = vec3[${SHADES.length}](${SHADES.map(
+  (hex) => `vec3(${[1, 3, 5].map((i) => (Number.parseInt(hex.slice(i, i + 2), 16) / 255).toFixed(3))})`,
+)});`;
 
 /** The sky over the ground: the Sun and the Moon larger than they are, and the stars, which go round the pole. */
 export const OVER = [
@@ -133,7 +139,7 @@ export const STAND = [
   }`,
   `${HEAD}${INK}${AIR}
   in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
-  const vec3 SHADES_[8] = vec3[8](vec3(.231, .141, .094), vec3(.353, .220, .145), vec3(.478, .306, .200), vec3(.588, .388, .255), vec3(.690, .490, .341), vec3(.788, .604, .455), vec3(.863, .710, .584), vec3(.925, .816, .722));
+  ${FLESH}
   const vec3 BARK_ = vec3(.52, .45, .38);
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   // the same, but it comes round again after so many
@@ -167,7 +173,7 @@ export const STAND = [
       bump = -.9 * smoothstep(.22, .02, g) * smoothstep(.4, .08, px) - .5 * smoothstep(.16, .02, g2) * smoothstep(.14, .03, px) - .35 * smoothstep(.14, .02, g3) * smoothstep(.035, .008, px) + (fbm(vec3(u * vec2(5., 1.6), 1.)) - .5) * .5;
       line = smoothstep(px * 1.6, px * .5, g - .03) * smoothstep(.3, .1, px) * .7; }
     else if (kind > 4) { // an animal, or a person and their clothes: a number that comes with each part says which it is
-      float m = C.x; int shade_ = int(clamp(seed, 0., .999) * 8.); float own = fract(seed * 8.);
+      float m = C.x, all = float(SHADES_.length()); int shade_ = int(clamp(seed, 0., .999) * all); float own = fract(seed * all);
       if (abs(m) < 1. || abs(m - 50.) < 2. || abs(m - 30.) < 1. || abs(m - 40.) < 1.) bump = kind == 5 ? (fbm(Q * vec3(26., 60., 60.)) - .5) * .5 : (fbm(vec3(Q.x * 9. + Q.z * 9., Q.y * 2.6, Q.z * 7. + seed * 9.)) - .5) * .8;
       if (abs(m - 50.) < 2. && sin((m - 50.) * 62. + Q.y * 5. + 2. * noise(Q * 7.)) > .05) c = mix(ink, paper, dark > .5 ? .75 : .12);
       if (abs(m - 40.) < 1.) { float px = length(fwidth(Q)); vec2 u = vec2(Q.x * 1.3 + Q.y * .4, Q.y + Q.z); c = mix(c, mix(c, ink, dark > .5 ? -.35 : .55), smoothstep(.1, .45, sin(Q.x * 44. + 5. * noise(Q * 9. + seed * 7.)) + noise(Q * 31.) - .7) * smoothstep(-.4, .4, n.y + .3) * .7); bump -= .5 * smoothstep(.12, .02, worley(u * 90.)) * smoothstep(.006, .002, px); }

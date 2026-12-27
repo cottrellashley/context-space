@@ -1,6 +1,6 @@
 import { thing } from '@hkp/chosen';
 import { Around } from './around.ts';
-import { COATS, Ground, insideOf, LEAN } from './ground/ground.ts';
+import { COATS, Ground, LEAN } from './ground/ground.ts';
 import { lightAt, morning, paceAt, turnedBy } from './ground/light.ts';
 import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
@@ -651,8 +651,8 @@ function depthsHere(): Depths | undefined {
   const { chosen } = land;
   const made = chosen ? chosen.made : groundHere();
   if (!engraver || !made || !(chosen || intoGround(land.scene(is.ago)))) return leafDepths;
-  const [key, seed] = chosen ? [`${made} ${chosen.seed}`, insideOf(chosen)] : [made, 1752];
-  const own = otherDepths.get(key) ?? new Depths(engraver, seed, wayDown(land.steps, made));
+  const [key, seed] = chosen ? [`${chosen.kind} ${chosen.seed}`, chosen.seed] : [made, 1752];
+  const own = otherDepths.get(key) ?? new Depths(engraver, seed, wayDown(land.steps, made, chosen?.hue));
   otherDepths.delete(key);
   otherDepths.set(key, own);
   const [oldest] = otherDepths;
