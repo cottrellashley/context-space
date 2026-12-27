@@ -1,10 +1,12 @@
 /** Runs that a person would make, drawn as fast as they come, with how long the chip and the page took for each picture. */
 import type { MomentText } from '@hkp/contract';
-import type { Painter } from '@hkp/engine';
+import type { Left, Painter } from '@hkp/engine';
 import type { Look } from './sounion.ts';
 
-/** Draws a view, and says how many plates are still missing. */
-export type Paint = (look: Look, size: readonly [number, number], view: GPUTextureView) => number;
+/** Draws a view, and says what is not done yet. `pace` is how many years go by in a second, and `clock` counts seconds. */
+export type Paint = (
+  ...[look, size, view, pace, clock]: [Look, readonly [number, number], GPUTextureView, number, number]
+) => Left;
 
 /** One of the ways to draw. */
 export interface Way {
@@ -37,7 +39,11 @@ export const dayOf = (year: number): MomentText => {
 
 /** What happens in each run, 60 pictures to a second. */
 const RUNS: Readonly<{
-  [name: string]: { readonly pictures: number; readonly at: (i: number, from: Look) => Look };
+  [name: string]: {
+    readonly pictures: number;
+    readonly pace?: number;
+    readonly at: (i: number, from: Look) => Look;
+  };
 }> = {
   'the hour goes by': { pictures: 60, at: (i, l) => ({ ...l, hour: 7 + i / 6 }) },
   'one width a second': {
@@ -50,10 +56,14 @@ const RUNS: Readonly<{
   },
   'twice as far every half second': { pictures: 105, at: (i, l) => ({ ...l, across: 13.3 * 2 ** (i / 30) }) },
   'two years a second while it is built': {
-    pictures: 150,
+    ...{ pictures: 150, pace: 2 },
     at: (i, l) => ({ ...l, when: dayOf(-443.5 + i / 30) }),
   },
-  'a century a second': { pictures: 150, at: (i, l) => ({ ...l, when: dayOf(-430 + (i * 100) / 60) }) },
+  'a century a second': {
+    pictures: 150,
+    pace: 100,
+    at: (i, l) => ({ ...l, when: dayOf(-430 + (i * 100) / 60) }),
+  },
 };
 
 export const measured = async (
@@ -68,27 +78,32 @@ export const measured = async (
   });
   const view = target.createView();
   const out: object[] = [];
-  const one = async (way: Way, look: Look) => {
+  let clock = 0;
+  const one = async (way: Way, look: Look, pace = 0) => {
     const began = performance.now();
-    const left = way.paint(look, size, view);
+    clock += 1 / 60;
+    const left = way.paint(look, size, view, pace, clock);
     const page = performance.now() - began;
     await device.queue.onSubmittedWorkDone();
     await way.painter.timer.coming;
     await next();
     return { left, page, chip: way.painter.timer.whole };
   };
-  for (const [run, { pictures, at }] of Object.entries(RUNS)) {
+  for (const [run, { pictures, pace, at }] of Object.entries(RUNS)) {
     for (const way of ways) {
       // the run begins at rest, with all that it shows in place
-      for (let i = 0; i < 60; i++) if (!(await one(way, at(0, from))).left && i > 4) break;
+      for (let i = 0; i < 400; i++) {
+        const { missing, soon, rough } = (await one(way, at(0, from))).left;
+        if (missing + soon + rough === 0 && i > 40) break;
+      }
       const [chip, page, passes] = [[] as number[], [] as number[], new Map<string, number[]>()];
       let [without, most] = [0, 0];
       for (let i = 0; i < pictures; i++) {
-        const p = await one(way, at(i, from));
+        const p = await one(way, at(i, from), pace);
         chip.push(p.chip);
         page.push(p.page);
-        if (p.left) without++;
-        most = Math.max(most, p.left);
+        if (p.left.missing) without++;
+        most = Math.max(most, p.left.missing);
         for (const [name, ms] of way.painter.timer.last) passes.set(name, [...(passes.get(name) ?? []), ms]);
       }
       out.push({

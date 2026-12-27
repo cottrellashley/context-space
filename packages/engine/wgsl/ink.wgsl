@@ -40,8 +40,8 @@ fn washes(t: f32, many: f32) -> f32 {
   return (i + smoothstep(0.30, 0.70, f - i)) / many;
 }
 
-/// How much of the lamp is seen past other things, 0 to 1.
-fn past_things(p: vec3f, n: vec3f) -> f32 {
+/// How much of the lamp is seen past other things, 0 to 1. `date` is 0 for what stands there now, and 1 for the next date.
+fn past_things(p: vec3f, n: vec3f, date: i32) -> f32 {
   let s = room.shade[0] * vec4f(p + n * room.dot_.x * 1.5, 1.0);
   let uv = s.xy * vec2f(0.5, -0.5) + 0.5;
   if (any(abs(s.xy) > vec2f(1.0))) { return 1.0; }
@@ -49,14 +49,14 @@ fn past_things(p: vec3f, n: vec3f) -> f32 {
   var lit = 0.0;
   for (var i = 0; i < 9; i++) {
     let o = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) * one * 1.1;
-    lit += textureSampleCompareLevel(shades, in_shade, uv + o, 0, s.z);
+    lit += textureSampleCompareLevel(shades, in_shade, uv + o, date * 2, s.z);
   }
   return lit / 9.0;
 }
 
 /// How much of the sky is seen, roughly: what lies under a roof or between walls sees less of it. It asks how much of a
 /// round patch above is covered, in the picture that is taken from straight above.
-fn under_sky(p: vec3f, n: vec3f, px: vec2f) -> f32 {
+fn under_sky(p: vec3f, n: vec3f, date: i32) -> f32 {
   let s = room.shade[1] * vec4f(p + n * room.dot_.y * 2.0, 1.0);
   let uv = s.xy * vec2f(0.5, -0.5) + 0.5;
   if (any(abs(s.xy) > vec2f(1.0))) { return 1.0; }
@@ -67,7 +67,7 @@ fn under_sky(p: vec3f, n: vec3f, px: vec2f) -> f32 {
   for (var i = 0; i < 12; i++) {
     let a = f32(i) * 2.39996;
     let r = sqrt((f32(i) + 0.5) / 12.0);
-    open += textureSampleCompareLevel(shades, in_shade, uv + out_ + vec2f(cos(a), sin(a)) * r * wide, 1, s.z);
+    open += textureSampleCompareLevel(shades, in_shade, uv + out_ + vec2f(cos(a), sin(a)) * r * wide, date * 2 + 1, s.z);
   }
   return open / 12.0;
 }
@@ -91,7 +91,11 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
     let r = place_of(vec2f(q) + 0.5, z);
     // how far behind it lies, and how far from the plane of this face, in pixels
     let behind = (dot(r, room.toward) - deep) / wide;
-    if (behind > 0.0) { rim = max(rim, eased(4.0, 12.0, abs(dot(r, n) - flat_) / wide + behind * 0.2)); }
+    if (behind > 0.0) {
+      rim = max(rim, eased(4.0, 12.0, abs(dot(r, n) - flat_) / wide + behind * 0.2));
+      // a whole thing has its outline from however far it is seen
+      if (thing_of(textureLoad(l_what, q, 0).r) != thing_of(what)) { rim = max(rim, eased(1.5, 5.0, behind)); }
+    }
     let m = unfolded(textureLoad(l_face, q, 0).xy);
     rim = max(rim, eased(0.75, 0.25, dot(n, m)) * 0.7);
     // the line between two parts lies on one side of it only, and gives way where the parts get narrow
@@ -127,8 +131,16 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
   // light, as it is in nature
   let turned_ = dot(n, room.sun);
   var lit = lit_of(what);
-  if (turned_ > 0.0 && grey(room.sunlight) > 1e-6) { lit *= past_things(p, n); }
-  let open = colour.a * under_sky(p, n, at.xy);
+  let shone = turned_ > 0.0 && grey(room.sunlight) > 1e-6;
+  if (shone) { lit *= past_things(p, n, 0); }
+  var open = under_sky(p, n, 0);
+  if (room.next > 0.0) {
+    // the shade of what comes and goes takes as long as they do
+    let next = eased(0.25, 0.95, room.next);
+    if (shone) { lit = mix(lit, lit_of(what) * past_things(p, n, 1), next); }
+    open = mix(open, under_sky(p, n, 1), next);
+  }
+  open *= colour.a;
   // the ground about lies in the sun by day. On the dark page it is night, or there is no ground
   let level = room.sunlight * max(room.sun.z, 0.0) * (1.0 - room.night) + room.sky;
   let from_sky = room.sky * (0.62 + 0.38 * n.z) * open;

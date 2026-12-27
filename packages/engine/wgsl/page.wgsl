@@ -18,10 +18,11 @@ struct Sheet {
   slanted: f32,
 }
 struct Sheets {
-  sheets: array<Sheet, 2>,
+  /// The ground as it is, in one level or two, and then the same of the next date.
+  sheets: array<Sheet, 4>,
   /// For each plate of a sheet: its place in the stack, or less than 0 if there is none, how large a dot of this sheet is in
   /// its own, and where the square begins in it. A square may be shown from a coarser plate until its own is ready.
-  plates: array<vec4f, 512>,
+  plates: array<vec4f, 1024>,
 }
 @group(1) @binding(0) var<uniform> page: Sheets;
 @group(1) @binding(1) var p_colour: texture_2d_array<f32>;
@@ -43,6 +44,10 @@ struct Read {
   ink: vec4f,
   what: u32,
   depth: f32,
+  /// Metres above the sea.
+  high: f32,
+  /// When it changes, while one date gives way to the next.
+  turn: f32,
 }
 
 @vertex fn whole(@builtin(vertex_index) i: u32) -> @builtin(position) vec4f {
@@ -57,15 +62,22 @@ fn outlined(near: f32, half: f32, px: f32) -> f32 {
   return stroke(sqrt(max(d * d - 0.17, 0.0)) * px, half) * clamp(near * 12.0, 0.0, 1.0);
 }
 
+/// Which plate of a sheet lies under a spot, counted from its first one, and less than 0 if there is none.
+fn under(sheet: Sheet, d: vec2f) -> i32 {
+  let cell = floor(d / vec2f(DOTS, ROWS));
+  if (any(cell < vec2f(0.0)) || cell.x >= f32(sheet.across) || cell.y >= f32(sheet.down)) { return -1; }
+  return i32(cell.y) * i32(sheet.across) + i32(cell.x);
+}
+
 fn read(sheet: Sheet, px: vec2f, loose: vec4f) -> Read {
   var o: Read;
   let d = sheet.corner + px * sheet.step;
-  let size = vec2f(DOTS, ROWS);
-  let cell = floor(d / size);
-  if (any(cell < vec2f(0.0)) || cell.x >= f32(sheet.across) || cell.y >= f32(sheet.down)) { return o; }
-  let plate = page.plates[sheet.first + u32(cell.y) * sheet.across + u32(cell.x)];
+  let k = under(sheet, d);
+  if (k < 0) { return o; }
+  let plate = page.plates[sheet.first + u32(k)];
   if (plate.x < 0.0) { return o; }
-  let q = plate.zw + (d - cell * size) * plate.y;
+  let size = vec2f(DOTS, ROWS);
+  let q = plate.zw + (d - floor(d / size) * size) * plate.y;
   let layer = i32(plate.x);
   let i = vec2i(floor(q)) + RIM;
   let high = textureLoad(p_high, i, layer, 0).rg;
@@ -87,6 +99,7 @@ fn read(sheet: Sheet, px: vec2f, loose: vec4f) -> Read {
   let tall = bitcast<f32>(high.x) / sheet.metres + clamp(right.z * off.x + up.z * off.y, -2.0, 2.0) / plate.y;
 
   let on = (px - 0.5 * room.size) * vec2f(1.0, -1.0);
+  o.high = tall * sheet.metres;
   let from_middle = tall - room.base / sheet.metres;
   let far = (from_middle / sheet.step - room.up.z * on.y) / room.toward.z;
   let wide = 2.0 / (room.high * room.size.y);
@@ -117,21 +130,53 @@ fn read(sheet: Sheet, px: vec2f, loose: vec4f) -> Read {
   let press = (1.0 + 0.35 * loose.z) * room.fine;
   let outline = max(outlined(kept.x, 0.85 * press, wide_dot), 0.9 * outlined(kept.y, 0.30 * press, wide_dot));
   o.ink = vec4f(line, outline, kept.z);
+  o.turn = kept.w;
+  return o;
+}
+
+/// The ground at one date. Two sheets may show the same thing, one of them finer. Only their colours and outlines are not
+/// quite the same, and those go over from one to the other.
+fn ground_at(date: u32, px: vec2f, loose: vec4f) -> Read {
+  var a = read(page.sheets[date], px, loose);
+  let much = page.sheets[date].much;
+  if (much < 1.0) {
+    let b = read(page.sheets[date + 1u], px, loose);
+    if (!a.here) { return b; }
+    if (b.here) {
+      a.colour = mix(b.colour, a.colour, much);
+      a.ink = vec4f(a.ink.xy, mix(b.ink.zw, a.ink.zw, much));
+    }
+  }
+  return a;
+}
+
+/// Whether a spot is shown from another plate at the next date.
+fn changes(px: vec2f) -> bool {
+  let sheet = page.sheets[0];
+  let k = under(sheet, sheet.corner + px * sheet.step);
+  return k >= 0 && any(page.plates[sheet.first + u32(k)] != page.plates[page.sheets[2].first + u32(k)]);
+}
+
+/// The next date is drawn over this one. First come the lines of what is new, and then its colour runs in from somewhere. Each
+/// thing has its own moment for it.
+fn redrawn(a: Read, b: Read, loose: vec4f) -> Read {
+  // whatever stands higher is what comes or goes
+  let turn = select(b.turn, a.turn, a.here && (!b.here || a.high > b.high + 0.2));
+  let t = clamp((room.next - 0.55 * turn) / 0.45, 0.0, 1.0);
+  let ran = 0.5 + 0.5 * loose.z;
+  let drawn = eased(0.0, 0.2, t * 1.8 - ran * 0.6);
+  let laid = eased(0.0, 0.2, t * 1.8 - 0.6 - ran);
+  var o = a;
+  if (laid > 0.5 || !a.here) { o = b; }
+  if (a.here && b.here) { o.colour = mix(a.colour, b.colour, laid); }
+  o.ink.z = max(a.ink.z * (1.0 - laid), b.ink.z * drawn);
   return o;
 }
 
 @fragment fn lay(@builtin(position) at: vec4f) -> Laid {
   let loose = drift(at.xy);
-  var a = read(page.sheets[0], at.xy, loose);
-  let much = page.sheets[0].much;
-  if (much < 1.0) {
-    // two sheets that show the same thing, one of them finer. Only their colours and outlines are not quite the same
-    let b = read(page.sheets[1], at.xy, loose);
-    if (!a.here) { a = b; } else if (b.here) {
-      a.colour = mix(b.colour, a.colour, much);
-      a.ink = vec4f(a.ink.xy, mix(b.ink.zw, a.ink.zw, much));
-    }
-  }
+  var a = ground_at(0u, at.xy, loose);
+  if (room.next > 0.0 && changes(at.xy)) { a = redrawn(a, ground_at(2u, at.xy, loose), loose); }
   if (!a.here) { discard; }
   return Laid(a.colour, folded(a.face), a.ink, a.what, a.depth);
 }

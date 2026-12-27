@@ -1,11 +1,15 @@
 export * from './draw/brush.ts';
+export * from './draw/budget.ts';
 export { type Chip, openChip, Trouble } from './draw/chip.ts';
+export * from './draw/drawn.ts';
 export * from './draw/painter.ts';
 export { type Files, type Made, withMade } from './draw/shape.ts';
 export * from './draw/timer.ts';
 export * from './light/daylight.ts';
 export * from './maths.ts';
+export { Dates } from './page/dates.ts';
+export { Ground } from './page/ground.ts';
 export * from './page/page.ts';
-export type { Pace, Plates } from './page/plates.ts';
+export type { Keeps, Left, Plates, Shown } from './page/plates.ts';
 export * from './where/frames.ts';
 export * from './where/room.ts';
