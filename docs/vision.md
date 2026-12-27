@@ -68,7 +68,7 @@ Six ideas follow from this.
 
 ### 1. You always look at something chosen
 
-The view is always centred on the thing you chose. You zoom in and out on it, turn it, and move through its history. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map is where you find the next thing. It holds types, and pointing at one opens a disc of its kinds: bodies in space opens onto the Earth, a supergiant or a black hole.
+The view is always centred on the thing you chose. You zoom in and out on it and move through its history. In space you can turn it too. Close to the ground, you look down on the Earth as a bird does, always from the same angle, and watch a place change below you. In space the list is short, and each thing on it has something worth reading about: a few kinds of star, a black hole, the planets, the Milky Way. Choose a heavy star and move through time, and it swells, explodes and leaves something behind. The mini-map is where you find the next thing. It holds types, and pointing at one opens a disc of its kinds: bodies in space opens onto the Earth, a supergiant or a black hole.
 
 The Earth is the main thing to zoom in on, and most of the detail is there. If you go back to before it formed, the view opens out to the young Solar System, where there is a change to watch.
 

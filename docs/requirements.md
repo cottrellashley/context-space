@@ -36,9 +36,13 @@ This comes before everything else the engine does. The world is always loading a
 
 Beauty is a requirement and not a finish added at the end. The forming of the Solar System, the forming of the Earth and its bombardment should each take a person's breath away. From a galaxy to a street, all of it must look and feel like parts of the same world.
 
-That look is Omnia's own: inked, animated, and not a copy of reality. A picture that tries to look exactly real can never quite get there, and people feel it. A look of our own can stun them with simpler means. The facts stay exact all the same, such as shapes, places and dates. The measure is a major game made with great care.
+That look is Omnia's own: inked, animated, and not a copy of reality. A picture that tries to look exactly real can never quite get there, and people feel it. A look of our own can stun them with simpler means. The facts stay exact all the same, such as shapes, places and dates.
 
-**Ask of anything new:** would someone stop to look at it, and does it belong beside everything else? *(Q1 to Q3, Q9, A9, A12)*
+Close to the ground, the Earth is seen as a bird sees it, from one fixed angle. It is 2.5D: things have height, depth and shadow, but only the side that can be seen is ever made. Full 3D models are not needed there. This keeps the compute low, so the effort goes into beauty and change.
+
+The measure is a major game made with great care.
+
+**Ask of anything new:** would someone stop to look at it, and does it belong beside everything else? *(Q1 to Q3, Q9, A9, A12)* Does it cost only what the picture can show? *(O21, Q10)*
 
 ### 5. It captures comprehensible change, at every scale
 
