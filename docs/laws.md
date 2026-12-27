@@ -1,8 +1,8 @@
 # The laws of the world
 
-These are the requirements for The Human Knowledge Project: an encyclopaedia of human knowledge with a game engine and a whole website in it. Each is written so that it can be tested. They come from reactions to working previews. When they are complete and agreed, the engine and everything on it is rebuilt from the ground up to obey them.
+These are the requirements for The Human Knowledge Project: an encyclopaedia of human knowledge with a game engine and a whole website in it. Each is written so that it can be tested. They come from reactions to working previews. Everything built up to 27 December 2026 is a proof of concept, and the whole repository is now being rebuilt from the ground up to obey them.
 
-The five things that everything here must serve are on one short page, [requirements.md](requirements.md).
+The eight things that everything here must serve are on one short page, [requirements.md](requirements.md).
 
 This is a living document. [vision.md](vision.md) says what the platform is for and [plan.md](plan.md) says what is built when. Where either differs from this page, this page is newer.
 
@@ -52,11 +52,13 @@ There are two boundaries, and they are different in kind.
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
 | U1 | There is one universe, from the Big Bang to today, and one view of it: scale, time, the chosen object and the lens. The picture, the mini-map, the side page and the sound all read that view. | Change any one of the four. Everything on the screen that shows the universe answers in the same frame. | Settled, C28 |
-| U7 | At any date, the whole universe has one complete state. It comes from the date alone, and not from what was played or visited before. | Go to one date by three routes: forward, backward and straight there. Compare the galaxy, the Earth and one town. All three visits match. | Settled, C5, C46, C48 |
+| U7 | At any date, the whole universe has one complete state. It comes from the date alone, and not from what was played or visited before. | Go to one date by three routes: forward, backward and straight there. Compare the galaxy, the Earth and one town. All three visits match. | Settled, C46, C48 |
 | U8 | A person changes only where, how closely and when they look, and through which lens. Nothing they do changes the universe itself. | Visit a hundred places and dates and touch everything. The universe is the same afterwards as before. | Settled, C47, C49 |
 | U9 | The view is always at one event: a time and a region, where a region is a point and a scale. | Stop anywhere. The time, the point and the scale can be read out, and giving the same three again brings back the same view. | Settled |
 | U10 | The way from any event to any other is always smooth. This comes before everything else the engine does. | Pick a hundred pairs of events at random, near and far apart in time, place and scale. Film each journey. No frame is empty, frozen, or cut off from the one before. | Settled, C55 |
 | U11 | The universe captures comprehensible change, at every scale. Between one event and the next there is a change that a person can see and understand, and that is worth seeing. | Take any two neighbouring events on a journey, among cells, nations or galaxies. Someone new can say what changed between them. | Settled, C56 |
+| U12 | Nothing in the universe is simulated live. Every state is prepared beforehand or follows from a fixed rule, and is read when it is needed. | Turn off everything that runs step by step. Any date can still be drawn, in full. | Settled, C58 |
+| U13 | Data from any source shares one way of saying where, when, how sure and from whom. So data sets that were never joined meet wherever their regions meet. | Two people who do not know of each other add figures on the same country and years. Go there, and both can be seen together, each with its source. | Settled, C59 |
 | U2 | Everything in the universe is an asset with a region of its own: a stretch of places, a range of scales and a span of time. It also says which object it belongs around, through which lenses it is seen, and what it is linked to. Assets come at every size, and each belongs to larger ones and holds smaller ones. | Choose any asset or piece of data. The world can list its region in place, scale and time. From one person, move out to their city, their nation and their age. | Settled, C19 |
 | U3 | The view decides what can be seen and what can be chosen, and nothing else does. An asset or a piece of data appears when the view is inside its region of place, scale and time, and the lens lets it through. Coming closer brings out more of what matters there. | For any view, a script can list what should be visible. The screen shows exactly that, and every asset it shows opens with a click. | Settled, C24 |
 | U4 | Any new data can be put into the system by giving it coordinates. A new asset, story or lens needs no change to the engine. | Add a person nobody prepared for, using only a data file. They are there at the right dates, places and scales. | Settled, C23 |
@@ -243,9 +245,9 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | --- | --- | --- | --- |
 | A1 | An asset is a real three-dimensional thing. It has form, depth and dimensions, and it can be seen from more than one side. | Move the camera around it. It has another side, and it hides what is behind it. | Settled, C1 |
 | A2 | Every asset has researched phases. The date decides which phase it is in. | For any date, the asset gives its phase and a source for it. | Settled |
-| A3 | An asset moves by its own real physics where that is possible, worked out so that its state at any date is known. Where it is not possible, its behaviour is prescribed. | Take an asset that has physics to one date from the past and from the future. Its state is the same, and obeys its law. Every other asset lists what it follows. | Settled, C5 |
+| A3 | An asset moves by its own real physics where that is possible, worked out beforehand so that its state at any date is known. Where it is not possible, its behaviour is prescribed. | Take an asset that has physics to one date from the past and from the future. Its state is the same, and obeys its law. Every other asset lists what it follows. | Settled |
 | A4 | How assets travel through the space on a scroll, click or zoom is choreographed. | The same action from the same state gives the same movement. | Settled |
-| A5 | An asset keeps its own motion while it is being carried. | Open a spinning planet. It never stops, restarts or changes speed because of the move. | Exploring, C5 |
+| A5 | An asset keeps its own motion while it is being carried. | Open a spinning planet. It never stops, restarts or changes speed because of the move. | Exploring |
 | A7 | Every asset knows what matters most about it, and keeps that when it is small. | Shrink it until it is tiny. It can still be recognised, and still shows what it is doing. | Settled |
 | A9 | Every kind of asset gets the same level of care. Cells, animals, brains, cities and mathematical objects match the planets. | Put one asset from each region side by side. None looks like it had less attention. | Settled |
 | A10 | Every fact has a source, or is marked as a guess. That includes what lessons teach and the order of things in a story. | A script lists the source of every date, size and phase, and every statement in a lesson. | Settled |
@@ -285,7 +287,7 @@ The design is being worked out separately, and these laws hold only the principl
 | --- | --- | --- | --- |
 | O3 | The journey to what was chosen on the map moves smoothly through both time and scale until it arrives. | Choose anything that has a time and a place, and film the journey. The date and the scale both change smoothly all the way. | Settled |
 | O6 | The Earth is the dense centre. Chemistry, life, climate and history all happen there, in far more detail than anywhere else. | Pick ten random dates in the Earth's life. Each has something worth going to see. | Settled, C11 |
-| O10 | The records say what happened, at every date. Simulation adds the movement in between. Each place adds only the kinds of detail it needs, and only what is near the view is worked out in full. | Leave a place and come back, or arrive from the past or the future. It is always in the state that belongs to that date. | Exploring, C5 |
+| O10 | The records say what happened, at every date. The movement in between is worked out beforehand. Each place adds only the kinds of detail it needs, and only what is near the view is worked out in full. | Leave a place and come back, or arrive from the past or the future. It is always in the state that belongs to that date. | Exploring |
 | O11 | Things have their true sizes and distances in the open world, once the picture has opened out from the map. | Compare any two with their sources. | Exploring, C10 |
 | O12 | The mini-map stays in view in the open world and shows where and when the person is. | Stop anywhere. The place, date and scale can all be read from it. | Exploring |
 | O13 | The hand-over between the map and the open world has no cut and no loading screen, and a thing looks the same on both sides of it. | Film the hand-over. No single frame shows a different thing or an empty screen. | Exploring |
@@ -362,6 +364,7 @@ In a lesson the simulation has a clean setting, with sliders for the quantities 
 | Q1 | It is one work. Assets, field, motion, light, colour and sound share one theme and one energy. | Show a still from each part to someone new. They say that all of them come from the same place. | Settled |
 | Q2 | It is built with the care of a major game, as if every part had its own team. | Each part is reviewed by itself, against this page, before it is shown. | Settled |
 | Q3 | It is visually stunning. It is not enough that it works. | The owner's reaction decides. The simulations shown up to 27 December 2026 were judged far too crude. | Settled |
+| Q8 | A few things finished to the full standard come before many. No asset is made quickly just to satisfy a rule. | For each asset, show the sources, the design that was agreed and the review it passed. Without these it stays out. | Settled |
 | Q4 | Nothing is added as a separate feature. Each addition works through the world, the field and the assets. | Remove the addition. Something else in the world feels poorer. | Settled |
 | Q5 | It runs smoothly on an ordinary computer, and not only on a powerful one. | Measure it on a laptop without a separate graphics card, such as a MacBook Air. The target is 60 frames a second, and never below 30. | Exploring |
 | Q7 | It is made for browsers on a computer, Macs and PCs alike. Mobile is set aside for now, and may come later. | Open it in Chrome, Edge, Safari and Firefox on a computer. All of it works in each. No work waits on a phone. | Settled |
@@ -387,7 +390,6 @@ A recommendation is being tried, or has to be. What the model shows, and how the
 | No. | What pulls apart | Recommendation |
 | --- | --- | --- |
 | C4 | Everything is alive at once. But the page must be readable at a glance. | Only the subject has full detail and words. The rest keep to their simplest true movement. Test how many an ordinary laptop can hold. |
-| C5 | The state of the world comes from the date alone (U7). But most simulated physics has to be run step by step from what came before, and some of it, such as weather or a crash, never runs the same way twice. | Use a formula where there is one, as for an orbit. Otherwise run the physics beforehand, once, and keep the result as something that can be read at any date. Small movement, such as spray, is made from the place and the date, so it repeats. |
 | C20 | Speed is to follow the zoom. But the whole Earth is in view both for moving continents and for 12,000 years of nations, and those need very different speeds. | Let three things set the speed together: how close the view is, which date it has reached, and which lens is on. Try it in a model early. What happens needs a say too: an ocean crossing takes six weeks out of a life of 84 years, so the clock has to slow for it and hurry through quiet years. The second model has a rule that never jumped in its tests: everything in view asks for a speed at which its own change can be seen, and the slowest gently wins. Only what can be seen may slow time. The owner has not reacted yet. **Trial:** time runs so that about the same share of the picture changes each second (4.5%). It never jumped. |
 | C21 | Things are to be seen changing as they really do. But at a speed that moves continents, a day lasts far less than one frame. | Average what is too fast to see. Let an object under close view keep its own motion, and say that it is not to the same clock. The first flight supports this: the date, the sky and falling things could not share one hurried clock. |
 | C24 | The world could hold millions of records. But the page must be readable at a glance. | In space, the short list settles this (N1). On the Earth, show only what matters most at this depth, date and lens, and bring in more on the way closer. K13 is the first attempt at a measure. **Trial:** a group of things is worth its size on the screen, now and at the events that come next. |
@@ -401,7 +403,7 @@ A recommendation is being tried, or has to be. What the model shows, and how the
 | C54 | Subjects of the mind are to be shown by region. But ideas seldom have borders. A country never had one philosophy, and a map in flat colours would say that it did. | Give borders only to what has them, such as states and their laws. Show the rest by how strong it was, by the places where it was made or taught, and by the paths it travelled. Let two overlap, and mark what is disputed or unknown (K8, K9). |
 | C55 | The way between events is always smooth (U10). But each event has a limit on detail (O20), and a leap from the Big Bang to a street in 1752 needs a whole new world at once. | When both cannot be had, let detail give way and never smoothness. Keep a simple form of everything ready, so there is always something true to show, and let it sharpen on arrival. Let a long journey take as long as the loading needs. The boundary changes how finely a thing is worked out, and never whether it is there or what state it is in (U3, U7). **Trial:** the way from New York in 1890 to Rome in AD 100 took 14 seconds, and nothing came late, even on a slow line. At three times that pace one small piece did. A leap from the Big Bang has not been tried. |
 
-The notes marked **Trial** come from the engine trial of 27 December 2026. It ran without a graphics chip, so nothing is known yet about speed on a real computer, and Safari and Firefox have not been tried. The tables are in decision 11, which has not reached the main branch yet. The owner has not reacted, so none of these is closed. C4, C5 and C21 have not been tested.
+The notes marked **Trial** come from the engine trial of 27 December 2026. It ran without a graphics chip, so nothing is known yet about speed on a real computer, and Safari and Firefox have not been tried. The tables are in decision 11, which has not reached the main branch yet. The owner has not reacted, so none of these is closed. C4 and C21 have not been tested.
 
 ### Working rules
 
@@ -439,6 +441,8 @@ Nothing here has to be tested or decided before work goes on. Each recommendatio
 | C50 | Any contributor can add to the world (U6). But it must all look made by one hand (Q1), and be true (A10). | Give contributors finished parts to build with, and one clear example of each kind. Let a script check the facts, the sources and the speed, and show the asset in its place before anyone reviews it. Then a person looks at every one before it goes in. |
 | C56 | The aim is to hold every event at every scale. But only change that a person can understand is worth showing (U11), and most of the universe is quiet or far too busy for that. | Let the change decide what is recorded and how fast time runs. Pass over quiet stretches quickly, and gather a crowd of small changes into one that can be grasped, such as a forest growing and not every leaf. Say what was gathered. This also gives K13 its meaning: a thing matters as much as the change it makes. |
 | C57 | Everything is to have an interactive page (P9). But there will be far more records than anyone can write pages for. | Let every recipe make a short page by itself, from the facts, the links and the asset, which can be turned and moved through its history there. People write the full pages for what matters most. |
+| C58 | Nothing is simulated live (U12). But the world fills in what is unknown as a person arrives (O17), and lessons have simulations to play with (L1). | Let the filling in follow fixed rules from the place and the date, so that it gives the same result every time, and prepare it beforehand wherever a place matters. Lessons are the exception. They run live, on a copy inside the page, because trying things is how they teach. |
+| C59 | Data sets that share a region are to be seen together (U13). But two things that happened in the same place and years need not have anything to do with each other. | Show them side by side and let the person wonder. Never draw a link of cause unless a source claims it, and then name the source. The agent follows the same rule (H4). |
 
 ## Open questions
 
@@ -528,6 +532,7 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | The field opening like a lens at one spot on the screen | The lines grew in place and did not travel with the asset | F5, F8 |
 | One polished story, with planets better made than anything else | The planets had a renderer and clock of their own, inside a page that was otherwise flat and still. The world felt disconnected, and the reader was stuck with one story | A9, S1, S2, W7 |
 | A map laid out as circles on hills | Nobody could tell what it meant | W5 |
+| Buildings and assets made quickly because a rule mentioned them | They were crude, and looked random and not designed | Q8, A12 |
 
 These were assumed in earlier versions of this page, and the owner corrected them.
 
@@ -541,6 +546,7 @@ These were assumed in earlier versions of this page, and the owner corrected the
 | The mini-map is the living front page made small, with everything on it | It is a small chart that holds types, with scale and complexity clearly shown (N9, N10) |
 | The mini-map is a pile of slides, one for each age, and can be opened to a larger size | It is one chart, always small, with the mind as its sky (N13 to N16) |
 | Mathematics is a world with a view of its own, beside the universe and the mind | It is a map inside the mind, with one part joined to the physical world (M1, M18) |
+| The rebuild waits until every law is agreed | It has begun, with the engine and the base mechanics first |
 | The world is a simulation that runs forward, and a visitor can set things going in it | It is a block that is already complete, and only the view moves (U7, U8) |
 | The map is a full experience of its own, where fine detail can be found too | It is for finding things and going to them, and the main view has the detail (N10, N12) |
 
@@ -566,13 +572,13 @@ These numbers are retired, because another law now covers what they said.
 | O3 | O1, O4 |
 | O10 | O7 |
 
-Eleven conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15. The universe cannot be changed by a visitor, and experiments belong in lessons (U8, I3), which answers C22. Making it for computers only (Q7) answers C31 and C39. The mini-map is one chart and not a pile of slides (N9, N13), which answers C2. Mathematical physics is the circled part of mathematics, with its line to the physical world (M18), which answers C6. The universe and the mind are explored freely, each at its own place, scale and time (B10), which answers C37 and C40. Later the mini-map was given types with a disc of kinds (N4, N10), which answers C29.
+Twelve conflicts were settled. Time follows what is in view (T6), which answers C3. An idea is reached through the place where it was found (B4), which answers C12. The mind is inside the one world, past a border (B6), which answers C15. The universe cannot be changed by a visitor, and experiments belong in lessons (U8, I3), which answers C22. Making it for computers only (Q7) answers C31 and C39. The mini-map is one chart and not a pile of slides (N9, N13), which answers C2. Mathematical physics is the circled part of mathematics, with its line to the physical world (M18), which answers C6. The universe and the mind are explored freely, each at its own place, scale and time (B10), which answers C37 and C40. Everything is prepared beforehand (U12), which answers C5. Later the mini-map was given types with a disc of kinds (N4, N10), which answers C29.
 
 ## Keeping it in step
 
 - After every preview, each reaction becomes a new law, a changed status or an entry in **Tried and dropped**.
 - A law moves from **Exploring** to **Settled** only when the owner says so. A working experiment is evidence for it, not agreement.
-- The rebuild starts when the owner has chosen how the world looks, no conflict is left that needs a working model, and the owner has agreed to this page.
+- The rebuild began on 27 December 2026, at the owner's request. Conflicts that are still open are answered as the new base is designed and shown, starting with how the world looks (C1, C9).
 
 | Date | What changed |
 | --- | --- |
@@ -596,3 +602,4 @@ Eleven conflicts were settled. Time follows what is in view (T6), which answers 
 | 27 December 2026 | The owner named the five necessary requirements, now in [requirements.md](requirements.md), and three details that are still open. Added comprehensible change (U11, T11) and a page for everything (P9), with C56, C57 and question 53 |
 | 27 December 2026 | Sorted the conflicts by what would close them, and settled C2, C6, C37 and C40 |
 | 27 December 2026 | Added what the engine trial showed to C20, C24, C26, C46 and C55 |
+| 27 December 2026 | The rebuild began. [requirements.md](requirements.md) now has eight requirements. Added that nothing is simulated live (U12), that data from any source meets by place and time (U13), and that a few finished things come before many (Q8), with C58 and C59. Settled C5 |

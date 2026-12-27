@@ -1,6 +1,6 @@
 # Vision
 
-The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The five things it must be are in [requirements.md](requirements.md), the testable detail is in [laws.md](laws.md), and the build order is in [plan.md](plan.md). Where this page and the laws differ, the laws are newer.
+The Human Knowledge Project is an encyclopaedia of human knowledge with a game engine and a whole website in it. You can travel to things in a real universe, where they stand in their own place and time. You can also sit down and learn about them, page by page, at your own pace. Parts marked **Proposed** are the working design and can still change. The eight things it must be are in [requirements.md](requirements.md), the testable detail is in [laws.md](laws.md), and the build order is in [plan.md](plan.md). Where this page and the laws differ, the laws are newer.
 
 ## The goal
 
@@ -13,6 +13,8 @@ The deeper aim is to work human curiosity so hard that people break out of the b
 Every place and every asset gets the clearest and most striking moving picture that can be made of it, at every date of its life. New York is a small Dutch town in 1660 and a vast city today. You should be able to stay over it, move through time, and watch the one become the other.
 
 No small group can make all of that. So the engine and the core have to be so well made, and so general, that any contributor can add to the world without thinking about them. They bring an asset and its data, and it takes its place in the universe. This will take time, and the world is meant to keep growing for years.
+
+The data is the lasting value. Knowledge usually sits in separate books and tables that never meet. Here, everything says where and when it belongs, so figures on emigration from one source and on elections from another appear side by side in the same country and the same years. The world does not claim that one caused the other. It lets a person notice, and ask.
 
 ### What the goal asks for
 
@@ -211,7 +213,7 @@ The mini-map is the way to find things in the open universe described [above](#t
 - **Choosing a kind** moves the main view there. The person travels smoothly through time and scale until they arrive at the real place and moment.
 - **The Earth is the dense centre.** Most of the universe is simple and nearly empty. On the Earth, chemistry, life, climate and history are all happening together, so that is where the most detail goes.
 
-What happened comes from the records. Simulation adds the movement in between, such as water flowing or a planet turning, and gives the same result at the same date however you got there. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
+What happened comes from the records. The movement in between, such as water flowing or a planet turning, is worked out beforehand, so it is the same at the same date however you got there. Nothing is simulated live. The work goes into showing it beautifully. Each place adds the kinds of detail it needs and leaves out the rest, so the open world can grow one place at a time.
 
 ## The world of the mind
 
