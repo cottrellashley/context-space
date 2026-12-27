@@ -9,7 +9,7 @@ export interface Sight {
 }
 
 export const VIEWS: Record<string, Sight> = {
-  morning: { at: [44, -34, 77.5], to: [1.5, -1, 74.4], tall: 30, when: '2026-10-01T07:40:00Z' },
+  morning: { at: [36, -37, 74.6], to: [4, -2.5, 75.8], tall: 30, when: '2026-10-01T06:15:00Z' },
   temple: { at: [48, -62, 66], to: [0, 0, 66], tall: 42, when: '2026-09-24T14:45:00Z' },
   dusk: { at: [70, 40, 68], to: [-10, -8, 66], tall: 40, when: '2026-09-24T16:12:00Z' },
   cape: { at: [420, -760, 210], to: [-10, 20, 45], tall: 40, when: '2026-09-24T06:10:00Z' },
