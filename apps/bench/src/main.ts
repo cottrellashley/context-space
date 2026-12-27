@@ -18,7 +18,14 @@ const say = find<HTMLElement>('.say');
 
 const mean = (all: readonly number[]): number => all.reduce((sum, v) => sum + v, 0) / Math.max(all.length, 1);
 const middle = (all: readonly number[]): number => all.toSorted((a, b) => a - b)[all.length >> 1] ?? 0;
-const next = (): Promise<number> => new Promise((done) => requestAnimationFrame(done));
+/** Lets the page breathe. It does not wait for the screen, because a browser holds that back while nobody looks. */
+const next = (): Promise<void> => {
+  const { port1, port2 } = new MessageChannel();
+  return new Promise((done) => {
+    port1.onmessage = () => done();
+    port2.postMessage(0);
+  });
+};
 
 const start = async (): Promise<void> => {
   const chip = await openChip();
