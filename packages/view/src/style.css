@@ -1,0 +1,27 @@
+.view { display: block; width: 100%; container-type: inline-size; font: 400 16.5px/1.35 "TS Small", serif; color: var(--ink); }
+.view-picture { display: block; width: 100%; height: 60cqw; color: var(--ink); touch-action: pan-y; cursor: grab; outline: none; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+/* room for the line that says how large it is */
+.view-picture[data-measured] { height: calc(60cqw + 26px); }
+.view-picture:active { cursor: grabbing; }
+.view-picture[data-near] { cursor: pointer; }
+.view-picture:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.view .view-words { margin: 8px 0 0; max-width: 34rem; min-height: 2.7em; font: inherit; text-wrap: pretty; }
+.view-clock { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; margin-top: 4px; }
+.view .view-run { font: inherit; color: inherit; background: none; border: 0; border-bottom: 1px solid var(--rule-2); border-radius: 0; padding: 9px 0 3px; margin: 0 0 5px; cursor: pointer; white-space: nowrap; }
+.view-run:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.view-when { font-style: italic; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.view-numbers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 0 34px; margin-top: 6px; }
+.view-number { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: baseline; align-content: end; padding-top: 7px; }
+.view-number output { font-style: italic; font-variant-numeric: lining-nums tabular-nums; text-align: right; }
+.view-number .view-line { grid-column: 1 / -1; }
+/* a line of ink with a yellow mark on it, as the line of time has */
+.view .view-line { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 34px; margin: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat; cursor: pointer; touch-action: pan-y; }
+.view .view-line[data-steps] { background: linear-gradient(var(--ink), var(--ink)) center / calc(100% - 15px) 1px no-repeat, repeating-linear-gradient(90deg, var(--ink) 0 1px, #0000 1px calc((100% - 1px) / var(--steps))) 7px center / calc(100% - 14px) 9px no-repeat; }
+.view-line::-webkit-slider-runnable-track { height: 34px; background: none; }
+.view-line::-moz-range-track { height: 34px; background: none; }
+.view-line::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 15px; height: 15px; margin-top: 9.5px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--hi); box-shadow: none; }
+.view-line::-moz-range-thumb { box-sizing: border-box; width: 15px; height: 15px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--hi); }
+.view-line:focus-visible { outline: none; }
+.view-line:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.view-line:focus-visible::-moz-range-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.view-line:disabled { opacity: 0.35; cursor: default; }
