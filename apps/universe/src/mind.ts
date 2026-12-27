@@ -19,3 +19,12 @@ export function mindOf(page: string): string | undefined {
   if (own !== undefined) return subjects.has(own) ? own : undefined;
   return [...subjects.values()].find((s) => slug(s.name) === page)?.id;
 }
+
+/** The address among the pages of the site that such a page has: a plate, a lesson, or one of the lists of them. */
+export function pageAt(page: string): string | undefined {
+  const [kind, what] = page.split(':') as [string, string?];
+  if (kind === 'lesson' && what) return what;
+  if (kind === 'plate' && what) return `plate-${what}`;
+  if (kind === 'subject' && what) return `plates--${what}`;
+  return kind === 'contents' ? 'plates' : undefined;
+}

@@ -65,6 +65,8 @@ const SOLID_V = `${HEAD}${STAND}
     vec3 v = where + own * (copy.xyz + copy.w * spun(p * size)); vec4 s = stood(v);
     N = turn * normalize(own * spun(n / max(size, vec3(1e-5)))); Q = p; C = c * copy.w * max(size.x, max(size.y, size.z)); E = e;
     L = lamp.w > .5 ? turn * normalize(lamp.xyz - v) : vec3(${LIGHT.join(', ')});
+    // what comes too near loses its outline first, or the reader would look into it from behind
+    if (hull > 0. && far > 0.) close_ = max(close_, ((turn * (where + own * copy.xyz)).z + copy.w * max(size.x, max(size.y, size.z))) * px / far);
     if (hull > 0.) { vec2 d = (turn * (own * spun(o / max(size, vec3(1e-5))))).xy; s.xy += vec2(d.x, -d.y) / max(length(d), 1e-4) * hull * min(1., length(d) * 9.); s.z -= 1.5; }
     gl_Position = onPage(s.xy, s.z);
   }`;
@@ -86,7 +88,7 @@ const SOLID_F = `#version 300 es
   uniform mat3 turn, own; in float close_;
   void main() {
     if (close_ > .6) { float k = smoothstep(.6, .84, close_); vec2 g = floor(gl_FragCoord.xy / max(1., dpr)); if (k > .98 || h(vec3(g, 3.)) < k) discard; }
-    float opened = skin == 6 ? dot(normalize(Q), how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6 && opened > 1. - how.x) discard;
+    float rim = 0., pixel = 1., opened = skin == 6 ? dot(normalize(Q), how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6) { rim = acos(clamp(opened, -1., 1.)) - acos(clamp(1. - how.x, -1., 1.)); pixel = max(fwidth(rim), 1e-6); if (rim < 0.) discard; }
     if (hull > 0.) { if (how.y > .5 && skin == 6 && close_ > .3) discard; o_ = vec4(ink, 1.) * solid; return; }
     if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
     vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;
@@ -103,7 +105,7 @@ const SOLID_F = `#version 300 es
     else if (skin == 5) {
       vec3 u = q * 3.7; vec3 w = vec3(n3(u + 9.), n3(u + 21.), n3(u + 33.)) - .5; float f = n3(u * 1.15 + w * 2.4) , g = abs(sin(f * 15.)); float groove = smoothstep(.42, .0, g) * how.x; ring = smoothstep(.20, .02, g / (1. + .2 * fwidth(g))) * how.x; bump = groove * .45; d.x += f * .5 * how.x;
       float wave = smoothstep(.16, .0, abs(distance(q, vec3(.7, .3, .2)) - how.y)); c = mix(c, mix(wash, ink, .4), wave * .8);
-    } else if (skin == 6) { ring = smoothstep(1. - how.x - .035, 1. - how.x - .02, opened); if (face < 0.) { lum = lum * .4 + .25; c = mix(wash, paper, .55); } }
+    } else if (skin == 6) { ring = how.z > 0. ? 1. - smoothstep(how.z * .6, how.z, rim) : 1. - smoothstep(dpr, 1.7 * dpr, rim / pixel); if (face < 0.) { lum = lum * .4 + .25; c = mix(wash, paper, .55); } }
     // ink where the light does not reach, and on the blackboard chalk where it does
     float shade = clamp(.40 - .62 * lum + bump + .12 * smoothstep(.45, .1, n.z), 0., 1.), lit = clamp(.10 + .52 * lum - bump * .8, 0., 1.), t = mix(shade, lit, dark); t *= 1. - .85 * glow; t = clamp(t * mix(.72, 1.05, smoothstep(20., 160., big)), 0., .93);
     float k = cut(d.x, t); k = max(k, cut(d.y, clamp((t - .56) * 1.5, 0., .8)));
@@ -451,6 +453,12 @@ export class Engraver {
       far: stand.far ?? 0,
     };
     const solids = pieces.filter((p): p is Solid => 'shape' in p);
+    if (solids.length && stand.ink < 0.99) {
+      // what is only partly there is one thing to look through: first which of its surfaces is in front, then the colours
+      gl.colorMask(false, false, false, false);
+      this.#solids(solids, stand, place);
+      gl.colorMask(true, true, true, true);
+    }
     if (solids.length) this.#solids(solids, stand, place);
     pieces.forEach((p, i) => {
       if ('grains' in p && p.count) this.#grains(`${id}/${i}`, p, place);

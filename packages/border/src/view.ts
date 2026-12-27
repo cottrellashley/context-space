@@ -107,7 +107,8 @@ export class MindView {
     const at = phone ? 54 + wide : this.#clear - (ruleOf(this.on) ? 22 : 62);
     const one = this.#inside * (ruleOf(this.on) ? 1 : 0);
     return [
-      mix(this.#half[0], x, one),
+      // the circle makes some room for the map as well
+      mix(this.#half[0] + (phone ? 0 : (this.#left - 28) * 0.6 * this.#inside), x, one),
       mix(y, phone && !ruleOf(this.on) ? this.#clear - 50 : at, this.#inside),
     ];
   }

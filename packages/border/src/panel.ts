@@ -150,7 +150,7 @@ export class MindPanel {
     this.view.room(
       last.getBoundingClientRect().bottom - here.y + 10,
       this.#foot.root.offsetHeight + 10,
-      this.#foot.root.offsetLeft,
+      28 + (Number.parseFloat(getComputedStyle(this.root).getPropertyValue('--map-over')) || 0),
     );
     this.root.classList.toggle('mind-rule', !!rule);
     const boxes = [...this.#head.children, this.#foot.root, ...this.#asks.over()].map((e) => {

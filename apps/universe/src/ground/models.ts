@@ -36,6 +36,8 @@ export interface Model {
   readonly wood?: Shape;
   readonly green: Shape;
   readonly plain?: Shape;
+  /** One with next to no corners, for what is only a few pixels high. There are thousands of those on a page. */
+  readonly tiny?: Shape;
 }
 function broadleaf(k: number): Model {
   const [wood, green, plain] = [new Maker(), new Maker(), new Maker()];
@@ -68,7 +70,14 @@ function broadleaf(k: number): Model {
   }
   trunk(plain, 0.5, 0.022, 0, 3);
   lump(plain, [0, 0.68, 0], [0.42, 0.33, 0.42], k * 7 + 1, 6, 9);
-  return { wood: wood.shape(`wood${k}`), green: green.shape(`green${k}`), plain: plain.shape(`plain${k}`) };
+  const tiny = new Maker();
+  lump(tiny, [0, 0.62, 0], [0.42, 0.38, 0.42], k * 7 + 1, 3, 5);
+  return {
+    wood: wood.shape(`wood${k}`),
+    green: green.shape(`green${k}`),
+    plain: plain.shape(`plain${k}`),
+    tiny: tiny.shape(`tiny${k}`),
+  };
 }
 function conifer(k: number): Model {
   const [wood, green, plain] = [new Maker(), new Maker(), new Maker()];
@@ -91,7 +100,10 @@ function conifer(k: number): Model {
     tier(green, 0.17 + 0.74 * u, 0.5 * (1 - u) ** 0.8 * (0.85 + 0.3 * chance(k, i, 9)) + 0.04, 0.2, 14);
   }
   for (let i = 0; i < 3; i++) tier(plain, 0.14 + 0.26 * i, 0.48 - 0.13 * i, 0.38, 7);
+  const tiny = new Maker();
+  tier(tiny, 0.12, 0.44, 0.88, 5);
   return {
+    tiny: tiny.shape(`ctiny${k}`),
     wood: wood.shape(`cwood${k}`),
     green: green.shape(`cgreen${k}`),
     plain: plain.shape(`cplain${k}`),
@@ -169,6 +181,140 @@ function herb(k: number): Model {
   }
   return { green: green.shape(`herb${k}`) };
 }
+/** One that goes on four legs, one long and one high at the back. A saurian has a long tail and a small head. */
+function beast(k: number, saurian: boolean): Model {
+  const green = new Maker();
+  const leg = (x: number, z: number, to: number, thick: number): void => {
+    green.tube(
+      [0, 0.5, 1].map((u) => ({
+        at: [x + 0.02 * Math.sin(u * 3), u * to, z] as Vec,
+        tall: thick * (0.7 + 0.6 * u),
+        wide: thick * (0.7 + 0.6 * u),
+      })),
+      [0, 0, 1],
+      5,
+    );
+  };
+  const thick = saurian ? 0.034 : 0.024;
+  const stride = 0.03 * (chance(k, 3, 3) - 0.5);
+  for (const z of [0.07, -0.07]) {
+    leg(-0.24 + (z > 0 ? stride : -stride), z, 0.6, thick * 1.2);
+    leg(0.2 + (z > 0 ? -stride : stride), z, 0.58, thick);
+  }
+  const grazes = chance(k, 5, 3) > 0.5;
+  const head: Vec = grazes ? [0.5, 0.36, 0] : [0.46, saurian ? 1.12 : 1.06, 0];
+  lump(green, [-0.02, 0.76, 0], [0.31, 0.25, 0.115], k + 21, 8, 12);
+  green.tube(
+    [0, 0.5, 1].map((u) => ({
+      at: [0.2 + (head[0] - 0.2) * u, 0.82 + (head[1] - 0.82) * u, 0] as Vec,
+      tall: 0.1 - 0.055 * u,
+      wide: 0.06 - 0.025 * u,
+    })),
+    [0, 0, 1],
+    7,
+  );
+  lump(green, [head[0] + 0.05, head[1] - 0.02, 0], [0.09, 0.07, 0.042], k + 22, 6, 8);
+  const [out, thin] = saurian ? [0.42, 0.075] : [0.07, 0.014];
+  green.tube(
+    [0, 0.4, 1].map((u) => ({
+      at: [-0.27 - out * u, 0.8 - (saurian ? 0.22 : 0.4) * u, 0] as Vec,
+      tall: thin * (1.05 - u),
+      wide: thin * (1.05 - u) * 0.7,
+    })),
+    [0, 0, 1],
+    6,
+  );
+  return { green: green.shape(`beast${saurian}${k}`) };
+}
+/** One that goes on two legs, with its tail held out behind it. */
+function strider(k: number): Model {
+  const green = new Maker();
+  for (const z of [0.05, -0.05])
+    green.tube(
+      [
+        { at: [0.06 * Math.sign(z), 0, z], tall: 0.012, wide: 0.012 },
+        { at: [-0.05, 0.22, z], tall: 0.02, wide: 0.02 },
+        { at: [0.03, 0.42, z], tall: 0.034, wide: 0.03 },
+        { at: [0, 0.6, z], tall: 0.055, wide: 0.036 },
+      ],
+      [0, 0, 1],
+      6,
+    );
+  green.tube(
+    [
+      { at: [-0.5, 0.7, 0], tall: 0.006, wide: 0.004 },
+      { at: [-0.2, 0.66, 0], tall: 0.05, wide: 0.035 },
+      { at: [0.02, 0.66, 0], tall: 0.13, wide: 0.07 },
+      { at: [0.2, 0.74, 0], tall: 0.09, wide: 0.05 },
+      { at: [0.29, 0.92, 0], tall: 0.05, wide: 0.034 },
+    ],
+    [0, 0, 1],
+    9,
+  );
+  lump(green, [0.36, 0.94, 0], [0.1, 0.06, 0.036], k + 31, 6, 8);
+  return { green: green.shape(`strider${k}`) };
+}
+/** Somebody in a coat or a long skirt, and a hat. */
+function person(k: number): Model {
+  const green = new Maker();
+  const skirt = k % 2 === 1;
+  const rows = skirt
+    ? [
+        [0, 0.42],
+        [0.3, 0.32],
+        [0.6, 0.16],
+        [0.7, 0.2],
+        [0.82, 0.2],
+        [0.86, 0.07],
+      ]
+    : [
+        [0.26, 0.26],
+        [0.45, 0.24],
+        [0.6, 0.2],
+        [0.72, 0.23],
+        [0.82, 0.22],
+        [0.86, 0.07],
+      ];
+  green.tube(
+    rows.map(([y, r]) => ({ at: [0, y!, 0] as Vec, tall: r! * 0.75, wide: r! })),
+    [0, 0, 1],
+    9,
+  );
+  if (!skirt)
+    for (const z of [0.11, -0.11])
+      green.tube(
+        [0, 1].map((u) => ({
+          at: [(z > 0 ? 0.08 : -0.08) * (1 - u), u * 0.34, z] as Vec,
+          tall: 0.075,
+          wide: 0.075,
+        })),
+        [0, 0, 1],
+        6,
+      );
+  for (const z of [0.25, -0.25])
+    green.tube(
+      [0, 0.5, 1].map((u) => ({
+        at: [(z > 0 ? 0.14 : -0.1) * (1 - u), 0.44 + 0.36 * u, z * (1.15 - 0.25 * u)] as Vec,
+        tall: 0.05 + 0.02 * u,
+        wide: 0.05 + 0.02 * u,
+      })),
+      [0, 0, 1],
+      5,
+    );
+  lump(green, [0, 0.925, 0], [0.13, 0.068, 0.12], k + 41, 6, 9);
+  green.tube(
+    [
+      [0.955, 0.3],
+      [0.965, 0.3],
+      [0.968, 0.15],
+      [1, 0.13],
+      [1.004, 0.01],
+    ].map(([y, r]) => ({ at: [0, y!, 0] as Vec, tall: r!, wide: r! })),
+    [0, 0, 1],
+    10,
+  );
+  return { green: green.shape(`person${k}`) };
+}
 /** A brick house of the middle of the 18th century: two floors and a steep roof. It is one long each way at the ground. */
 export const house = ((): { readonly walls: Shape; readonly roof: Shape; readonly holes: Shape } => {
   const [walls, roof, holes] = [new Maker(), new Maker(), new Maker()];
@@ -198,13 +344,6 @@ export const house = ((): { readonly walls: Shape; readonly roof: Shape; readonl
   }
   return { walls: walls.shape('walls'), roof: roof.shape('roof'), holes: holes.shape('holes') };
 })();
-/** One rail of a fence between two posts, a metre long. */
-export const fence = new Maker()
-  .block([0, 0.55, 0], [0.018, 0.55, 0.018])
-  .block([0.5, 0.45, 0], [0.5, 0.028, 0.012])
-  .block([0.5, 0.85, 0], [0.5, 0.028, 0.012])
-  .shape('fence');
-
 /**
  * A leaf, one long, lying flat with its stalk at the left. It bends a little, and its edge has lobes or none. The
  * two measures that go with each corner are where it lies in the leaf, for the veins.
@@ -267,13 +406,17 @@ export const leaves = Array.from({ length: 17 }, (_, i) => {
     size: 0.75 + 0.4 * chance(i, 2, 3),
   };
 });
-export const models: Readonly<
-  Record<'broadleaf' | 'conifer' | 'palm' | 'fern' | 'herb' | 'grass', readonly Model[]>
-> = {
+type Growing = 'broadleaf' | 'conifer' | 'palm' | 'fern' | 'herb' | 'grass';
+type Going = 'beast' | 'saurian' | 'strider' | 'person';
+export const models: Readonly<Record<Growing | Going, readonly Model[]>> = {
   broadleaf: [0, 1, 2].map(broadleaf),
   conifer: [0, 1].map(conifer),
   palm: [0].map(palm),
   fern: [0].map(fern),
   herb: [0].map(herb),
   grass: [0, 1].map(grass),
+  beast: [0, 1].map((k) => beast(k, false)),
+  saurian: [0, 1].map((k) => beast(k, true)),
+  strider: [0].map(strider),
+  person: [0, 1].map(person),
 };
