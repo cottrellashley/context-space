@@ -719,7 +719,7 @@ function drawn(id: string, c: Creature, fine: boolean, ratio: number): { shape: 
   }
 
   // what is long goes by its length, and a bird by its height
-  const { data } = m.shape('');
+  const data = m.corners;
   let [low, high, far, near] = [9, 0, 9, -9];
   for (let i = 0; i < data.length; i += 14) {
     [far, near] = [Math.min(far, data[i]!), Math.max(near, data[i]!)];
@@ -728,10 +728,8 @@ function drawn(id: string, c: Creature, fine: boolean, ratio: number): { shape: 
   const upright = c.wing !== undefined && tl < 1 ? true : !!c.ears || /moa/.test(id);
   const [ux, uy] = upright ? [ratio / high, 1 / high] : [1 / (near - far), 1 / (near - far) / ratio];
   const mid = body(0.42);
-  return {
-    shape: { key: `creature-${id}${fine ? '' : '-far'}`, version: 0, data: fitted(data, ux, uy, mid[0]) },
-    core: mid[1] * uy,
-  };
+  fitted(data, ux, uy, mid[0]);
+  return { shape: m.shape(`creature-${id}${fine ? '' : '-far'}`), core: mid[1] * uy };
 }
 
 const made = new Map<string, Drawing>();
@@ -936,11 +934,8 @@ function winged(id: string, b: Flier, fine: boolean, ratio: number): Shape {
         );
       }
   }
-  return {
-    key: `flier-${id}${fine ? '' : '-far'}`,
-    version: 0,
-    data: fitted(m.shape('').data, 1, 1 / ratio, 0, 1 / ratio),
-  };
+  fitted(m.corners, 1, 1 / ratio, 0, 1 / ratio);
+  return m.shape(`flier-${id}${fine ? '' : '-far'}`);
 }
 /** What a bird looks like in the air, and how much of the time it beats its wings. */
 export function flierOf(id: string, ratio: number): Drawing & { readonly beats: number } {

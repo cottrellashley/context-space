@@ -47,31 +47,33 @@ const APART = 1.85;
 export function packed(protons: number, neutrons: number): Pick<Nucleus, 'protons' | 'neutrons'> {
   const n = protons + neutrons;
   if (protons === 6 && neutrons === 6) return twelve;
-  const at: [number, number, number][] = Array.from({ length: n }, (_, i) => {
-    const d = anywhere(roll(i, n, 1), roll(i, n, 2));
-    return [d[0], d[1], d[2]].map((x) => x * 1.1 * Math.cbrt(n) * Math.cbrt(roll(i, n, 3))) as [
-      number,
-      number,
-      number,
-    ];
-  });
+  const all = new Float64Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    const out = 1.1 * Math.cbrt(n) * Math.cbrt(roll(i, n, 3));
+    all.set(times(anywhere(roll(i, n, 1), roll(i, n, 2)), out), i * 3);
+  }
   for (let round = 0; round < 260; round++) {
     // they are drawn to the middle, less and less, and no two may be in one place
     const pull = 0.06 * (1 - round / 260);
-    for (const p of at) for (let k = 0; k < 3; k++) p[k]! -= p[k]! * pull;
-    for (let i = 0; i < n; i++)
-      for (let j = i + 1; j < n; j++) {
-        const [a, b] = [at[i]!, at[j]!];
-        const [x, y, z] = [b[0] - a[0], b[1] - a[1], b[2] - a[2]];
-        const far = Math.hypot(x, y, z) || 1e-3;
-        if (far >= APART) continue;
+    for (let k = 0; k < n * 3; k++) all[k]! -= all[k]! * pull;
+    for (let a = 0; a < n * 3; a += 3)
+      for (let b = a + 3; b < n * 3; b += 3) {
+        const x = all[b]! - all[a]!;
+        const y = all[b + 1]! - all[a + 1]!;
+        const z = all[b + 2]! - all[a + 2]!;
+        const square = x * x + y * y + z * z;
+        if (square >= APART * APART) continue;
+        const far = Math.sqrt(square) || 1e-3;
         const push = (0.5 * (APART - far)) / far;
-        for (const [k, d] of [x, y, z].entries()) {
-          a[k]! -= d * push;
-          b[k]! += d * push;
-        }
+        all[a]! -= x * push;
+        all[a + 1]! -= y * push;
+        all[a + 2]! -= z * push;
+        all[b]! += x * push;
+        all[b + 1]! += y * push;
+        all[b + 2]! += z * push;
       }
   }
+  const at = Array.from({ length: n }, (_, i): Vec => [all[i * 3]!, all[i * 3 + 1]!, all[i * 3 + 2]!]);
   // every second one that is met from the front is a proton, as long as there are any
   const front = [...at].sort(
     (a, b) => b[2] - 0.3 * Math.hypot(b[0], b[1]) - a[2] + 0.3 * Math.hypot(a[0], a[1]),

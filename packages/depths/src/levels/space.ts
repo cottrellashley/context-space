@@ -13,18 +13,23 @@ const UP: Vec = unit([0, 0.91, 0.42]);
 const [REACH, PARTS] = [1.25, 26];
 const MOST = 5200;
 
+const smooth = (u: number): number => u * u * (3 - 2 * u);
+/** Chance at the corners of a square of the sheet, smooth between them. */
+function flat(i: number, j: number, u: number, v: number, salt: number): number {
+  const a = roll(i, j, salt);
+  const b = roll(i, j + 1, salt);
+  const low = a + (roll(i + 1, j, salt) - a) * u;
+  return low + (b + (roll(i + 1, j + 1, salt) - b) * u - low) * v;
+}
 /** Smooth chance over the sheet and in time, from -1 to 1. */
 function wave(x: number, y: number, t: number, salt: number): number {
-  const [i, j, k] = [Math.floor(x), Math.floor(y), Math.floor(t)];
-  const f = (u: number): number => u * u * (3 - 2 * u);
-  const [u, v, w] = [f(x - i), f(y - j), f(t - k)];
-  const at = (a: number, b: number, c: number): number => roll(i + a, j + b, (k + c) * 7919 + salt);
-  const flat = (c: number): number => {
-    const low = at(0, 0, c) + (at(1, 0, c) - at(0, 0, c)) * u;
-    return low + (at(0, 1, c) + (at(1, 1, c) - at(0, 1, c)) * u - low) * v;
-  };
-  const a = flat(0);
-  return (a + (flat(1) - a) * w) * 2 - 1;
+  const i = Math.floor(x);
+  const j = Math.floor(y);
+  const k = Math.floor(t);
+  const u = smooth(x - i);
+  const v = smooth(y - j);
+  const a = flat(i, j, u, v, k * 7919 + salt);
+  return (a + (flat(i, j, u, v, (k + 1) * 7919 + salt) - a) * smooth(t - k)) * 2 - 1;
 }
 /**
  * How far space is out of its place, in Planck lengths. If space trembles as is thought, it does so by about one Planck
@@ -63,14 +68,17 @@ function sheet(grains: Float32Array, tall: number, metres: number, sec: number):
         let [px, py, pz] = [0, 0, 0];
         for (let n = 0; n <= PARTS; n++) {
           const s = (n / PARTS) * 2 - 1;
-          const [a, b] = across ? [off, s * half] : [s * half, off];
+          const a = across ? off : s * half;
+          const b = across ? s * half : off;
           const h = trembles ? foam(a, b, sec, tall) : 0;
           const x = EAST[0] * a + NORTH[0] * b + UP[0] * h;
           const y = EAST[1] * a + NORTH[1] * b + UP[1] * h;
           const z = EAST[2] * a + NORTH[2] * b + UP[2] * h;
           if (n && count < MOST) {
-            const [dx, dy, dz] = [x - px, y - py, z - pz];
-            const long = Math.hypot(dx, dy, dz) || 1;
+            const dx = x - px;
+            const dy = y - py;
+            const dz = z - pz;
+            const long = Math.sqrt(dx * dx + dy * dy + dz * dz) || 1;
             const g = count++ * GRAIN;
             grains[g] = (x + px) / 2;
             grains[g + 1] = (y + py) / 2;
@@ -79,9 +87,11 @@ function sheet(grains: Float32Array, tall: number, metres: number, sec: number):
             grains[g + 4] = dy / long;
             grains[g + 5] = dz / long;
             grains[g + 6] = long / 2;
-            grains[g + 7] = strong * (1 - Math.min(1, Math.hypot(a, b) / far) ** 2);
+            grains[g + 7] = strong * (1 - Math.min(1, (a * a + b * b) / (far * far)));
           }
-          [px, py, pz] = [x, y, z];
+          px = x;
+          py = y;
+          pz = z;
         }
       }
     }

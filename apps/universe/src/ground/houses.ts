@@ -1,4 +1,4 @@
-import { Maker, type Shape, type Vec } from '@hkp/solid';
+import { Maker, type Shape, STRIDE, type Vec } from '@hkp/solid';
 
 /**
  * How people have built, in a few forms that each stand for many. One is a metre wide, a metre deep and a metre high with its
@@ -50,18 +50,9 @@ const turned = (m: Maker, line: readonly (readonly [y: number, r: number])[], co
   );
 /** Puts what one maker has made into another, some way off. */
 function moved(to: Maker, from: Maker, by: Vec): void {
-  const n = from.shape('').data;
-  const three = (i: number): Vec => [n[i]!, n[i + 1]!, n[i + 2]!];
-  for (let i = 0; i < n.length; i += 14) {
-    const [x, y, z] = three(i);
-    to.corner(
-      [x + by[0], y + by[1], z + by[2]],
-      three(i + 3),
-      three(i + 6),
-      [n[i + 9]!, n[i + 10]!],
-      three(i + 11),
-    );
-  }
+  const n = from.corners;
+  for (let i = 0; i < n.length; i += STRIDE) for (let k = 0; k < 3; k++) n[i + k]! += by[k]!;
+  to.join(from.shape(''));
 }
 /** Openings in the front and the back wall: where, and half of how wide and how high. */
 function open(m: Maker, z: number, list: readonly (readonly number[])[], back = true): Maker {

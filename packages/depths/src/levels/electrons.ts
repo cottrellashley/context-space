@@ -149,6 +149,7 @@ export interface Electrons {
 /** The table of how many lie within a distance goes in steps that grow with it. */
 const [STEPS, NEAR, FAR] = [900, 1e-5, 14];
 const radius = (i: number): number => NEAR * (FAR / NEAR) ** (i / STEPS);
+const RADII = Float64Array.from({ length: STEPS + 1 }, (_, i) => radius(i));
 
 /** Any direction, as likely as `much` says, which is never more than `most`. */
 function aimed(random: () => number, most: number, much: (d: Vec) => number): Vec {
@@ -205,7 +206,7 @@ export function electronsOf(kind: Kind, bonds: readonly Vec[] = []): Electrons {
   };
   const within = new Float64Array(STEPS + 1);
   for (let i = 1; i <= STEPS; i++) {
-    const [a, b] = [radius(i - 1), radius(i)];
+    const [a, b] = [RADII[i - 1]!, RADII[i]!];
     within[i] = within[i - 1]! + ((shell(a) + 4 * shell((a + b) / 2) + shell(b)) * (b - a)) / 6;
   }
   const inside = (r: number): number => {
@@ -215,29 +216,37 @@ export function electronsOf(kind: Kind, bonds: readonly Vec[] = []): Electrons {
     const n = Math.floor(i);
     return within[n]! + (within[n + 1]! - within[n]!) * (i - n);
   };
-  const distance = (share: number, most: number): number => {
-    const want = share * inside(most);
-    if (want <= within[1]!) return NEAR * Math.cbrt(share);
+  /** The step of the table by which so many of them are within it. */
+  const stepTo = (want: number): number => {
     let [a, b] = [0, STEPS];
     while (b - a > 1) {
       const m = (a + b) >> 1;
       if (within[m]! < want) a = m;
       else b = m;
     }
-    const u = (want - within[a]!) / (within[b]! - within[a]! || 1);
-    return radius(a) + (radius(b) - radius(a)) * u;
+    return a;
   };
   const total = ways.reduce((sum, w) => sum + w.much, 0);
+  // how much there is of each sort, at every step of the table
+  const known = Array.from(RADII, (r) => {
+    const q = parts(r);
+    return { ...q, all: q.closed.reduce((x, y) => x + y, 0) + q.out + q.across };
+  });
   return {
     count: shells.reduce((sum, [, , , c]) => sum + c, 0),
     inside,
     places(most, many, random) {
       const at = new Float32Array(many * 3);
       const sort = new Uint8Array(many);
+      const whole = inside(most);
       for (let i = 0; i < many; i++) {
-        const r = distance(random(), most);
-        const q = parts(r);
-        let pick = random() * (q.closed.reduce((x, y) => x + y, 0) + q.out + q.across);
+        const share = random();
+        const want = share * whole;
+        const step = stepTo(want);
+        const u = (want - within[step]!) / (within[step + 1]! - within[step]! || 1);
+        const r = step ? RADII[step]! + (RADII[step + 1]! - RADII[step]!) * u : NEAR * Math.cbrt(share);
+        const q = known[step + (u > 0.5 ? 1 : 0)]!;
+        let pick = random() * q.all;
         let d: Vec | undefined;
         for (let c = 0; c < closed.length && !d; c++) {
           pick -= q.closed[c]!;
@@ -262,7 +271,9 @@ export function electronsOf(kind: Kind, bonds: readonly Vec[] = []): Electrons {
             (v) => (q.a + k * q.b * dot(v, w.to)) ** 2,
           );
         }
-        at.set([d[0] * r, d[1] * r, d[2] * r], i * 3);
+        at[i * 3] = d[0] * r;
+        at[i * 3 + 1] = d[1] * r;
+        at[i * 3 + 2] = d[2] * r;
       }
       return { at, sort };
     },

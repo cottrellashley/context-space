@@ -40,6 +40,10 @@ const grows = (a: number, b: number, x: number): number => {
   return u * u * (3 - 2 * u);
 };
 
+type Show = ReturnType<Level['begin']>;
+/** A size is made ready when the page is no more than so many times as tall as it is when that size comes in. */
+const AHEAD = 100;
+
 /** Everything below the skin of a leaf. The page is begun by whoever owns the engraver. */
 export class Depths {
   here: Here | undefined;
@@ -47,7 +51,9 @@ export class Depths {
   readonly #engraver: Engraver;
   readonly #seed: number;
   readonly #levels: readonly Level[];
-  readonly #alive = new Map<string, ReturnType<Level['begin']>>();
+  readonly #alive = new Map<string, Show>();
+  /** The sizes whose shapes are on the graphics chip. */
+  readonly #ready = new Set<string>();
 
   constructor(engraver: Engraver, seed = 1, which: readonly Level[] = levels) {
     this.#engraver = engraver;
@@ -60,12 +66,54 @@ export class Depths {
     return this.#levels.some((l) => metres < l.unit * l.from && metres > l.unit * l.to);
   }
 
-  show({ high, focal, turn, middle, page, sec, dt, dark }: Look): void {
+  #begun(level: Level): Show {
+    let show = this.#alive.get(level.id);
+    if (!show) {
+      show = level.begin(this.#seed);
+      this.#alive.set(level.id, show);
+    }
+    return show;
+  }
+  /**
+   * Makes something ready that the reader will soon come to, one thing each time it is asked, so that no picture has to wait
+   * long. It can be asked before there is anything to see.
+   */
+  ahead({ high, focal, turn, page, sec, dark }: Look): void {
+    const metres = (high * page[1]) / focal;
+    const near = this.#levels.filter(
+      (l) =>
+        l.from > l.to &&
+        metres < l.unit * l.from * AHEAD &&
+        metres > (l.unit * l.to) / AHEAD &&
+        !this.#ready.has(l.id),
+    );
+    if (!near.length) return;
+    const off = (l: Level): number => Math.abs(Math.log(metres / (l.unit * l.from)));
+    const level = near.reduce((a, b) => (off(b) < off(a) ? b : a));
+    if (!this.#alive.has(level.id)) {
+      this.#begun(level);
+      return;
+    }
+    // as it will be when it has just come in
+    const tall = level.from * 0.8;
+    const px = page[1] / tall;
+    this.#engraver.ready(this.#begun(level)({ px, tall, wide: page[0] / px, turn, sec, dt: 0, dark }));
+    this.#ready.add(level.id);
+  }
+  /** Lets go of everything that was made. If the reader comes back it is made again, and is the same. */
+  forget(): void {
+    for (const id of this.#alive.keys()) this.#engraver.forget(id);
+    this.#alive.clear();
+    this.#ready.clear();
+  }
+
+  show(look: Look): void {
+    const { high, focal, turn, middle, page, sec, dt, dark } = look;
     this.said.length = 0;
     this.here = undefined;
     let least = Number.POSITIVE_INFINITY;
-    const parts: { level: Level; pieces: ReturnType<ReturnType<Level['begin']>>; px: number; ink: number }[] =
-      [];
+    let late = false;
+    const parts: { level: Level; pieces: ReturnType<Show>; px: number; ink: number }[] = [];
     for (const level of this.#levels) {
       const px = (focal / high) * level.unit;
       const tall = page[1] / px;
@@ -75,11 +123,8 @@ export class Depths {
         least = level.named * level.unit;
       }
       if (tall > level.from || tall < level.to) continue;
-      let pieces = this.#alive.get(level.id);
-      if (!pieces) {
-        pieces = level.begin(this.#seed);
-        this.#alive.set(level.id, pieces);
-      }
+      late ||= !this.#alive.has(level.id);
+      const pieces = this.#begun(level);
       const ink = grows(level.from, level.from / 2.2, tall) * grows(level.to, level.to * 3, tall);
       parts.push({ level, pieces: pieces({ px, tall, wide: page[0] / px, turn, sec, dt, dark }), px, ink });
       for (const w of level.words ?? []) {
@@ -95,5 +140,6 @@ export class Depths {
     parts.sort((a, b) => b.ink - a.ink);
     for (const { level, pieces, px, ink } of parts)
       this.#engraver.thing(level.id, pieces, { at: [middle[0], middle[1], 0], px, turn, ink, far: focal });
+    if (!late) this.ahead(look);
   }
 }

@@ -45,37 +45,30 @@ function skin(seed: number, FINE: number): Shape {
     }
     return two - one;
   };
-  const high = (x: number, y: number): number => {
-    const edge = Math.min(1, border(x, y) / 0.3);
+  const high = (far: number): number => {
+    const edge = Math.min(1, far / 0.3);
     return TOP + 0.085 * Math.sqrt(edge * (2 - edge));
   };
   const step = SIDE / FINE;
+  // how far each point is from a border is asked for by its neighbours too, so it is worked out once for all of them
+  const far = Array.from({ length: FINE * FINE }, (_, k) =>
+    border(((k % FINE) + 0.5) * step, (Math.floor(k / FINE) + 0.5) * step),
+  );
+  const farAt = (i: number, j: number): number => far[((j + FINE) % FINE) * FINE + ((i + FINE) % FINE)]!;
+  const highAt = (i: number, j: number): number => high(farAt(i, j));
   const maker = new Maker();
-  const corner = (i: number, j: number): void => {
-    const p: Vec = [
-      (i + 0.5) * step - SIDE / 2,
-      (j + 0.5) * step - SIDE / 2,
-      high((i + 0.5) * step, (j + 0.5) * step),
-    ];
-    const e = step;
+  maker.sheet(FINE, FINE, (row, col) => {
+    const [i, j] = [col - 1, row - 1];
     const [px, py] = [(i + 0.5) * step, (j + 0.5) * step];
-    const dx = (high(px + e * 0.5, py) - high(px - e * 0.5, py)) / e;
-    const dy = (high(px, py + e * 0.5) - high(px, py - e * 0.5)) / e;
+    const dx = (highAt(i + 1, j) - highAt(i - 1, j)) / step / 2;
+    const dy = (highAt(i, j + 1) - highAt(i, j - 1)) / step / 2;
     const l = Math.hypot(dx, dy, 1);
     const n: Vec = [-dx / l, -dy / l, 1 / l];
-    maker.corner(p, n, n, [px * 1.4 + py * 0.5, py * 1.4 - px * 0.5], [border(px, py) - 0.028, 8, 8]);
-  };
-  for (let j = -1; j < FINE - 1; j++)
-    for (let i = -1; i < FINE - 1; i++)
-      for (const [a, b] of [
-        [0, 0],
-        [1, 0],
-        [1, 1],
-        [0, 0],
-        [1, 1],
-        [0, 1],
-      ] as const)
-        corner(i + a, j + b);
+    maker.corner(
+      ...[[px - SIDE / 2, py - SIDE / 2, highAt(i, j)] as Vec, n, n],
+      ...[[px * 1.4 + py * 0.5, py * 1.4 - px * 0.5] as const, [farAt(i, j) - 0.028, 8, 8] as Vec],
+    );
+  });
   return maker.shape(`depths/skin/${seed}/${FINE}`);
 }
 

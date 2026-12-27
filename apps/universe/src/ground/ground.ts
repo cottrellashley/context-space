@@ -15,7 +15,7 @@ import {
   WATER,
 } from '@hkp/grow';
 import type { Kind } from '@hkp/nature';
-import { add, cross, dot, type Mat, type Shape, STILL, turned, type Vec } from '@hkp/solid';
+import { add, cross, dot, type Mat, orderOf, type Shape, STILL, STRIDE, turned, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
 import { creatureOf, flierOf } from './creatures.ts';
@@ -215,9 +215,11 @@ const aloft = (look: Kin, seed: number): number => (look.shape === 'flier' ? 4 +
 /** Where the eye meets somebody, when it comes down on them as it does on a leaf: on the face of a person, on the side of an animal. */
 function skinOf({ look, kind, seed, at, tall, wide, turn, person, bole }: Near): Vec {
   const { fine, core } = bole ? { fine: bole, core: BREAST / tall } : drawingOf(look, kind, seed);
-  const { data } = fine;
+  const { corners: data } = fine;
+  const order = orderOf(fine);
   const [c, s] = [Math.cos(turn[0]), Math.sin(turn[0])];
-  const P = (k: number): Vec => {
+  const P = (corner: number): Vec => {
+    const k = corner * STRIDE;
     let [x, y, z] = [data[k]! * wide, data[k + 1]! * tall, data[k + 2]! * wide];
     if (person) {
       // the head is lifted, as in shaders.ts
@@ -230,8 +232,8 @@ function skinOf({ look, kind, seed, at, tall, wide, turn, person, bole }: Near):
   const way: Vec = [0, Math.cos(LEAN), Math.sin(LEAN)];
   const from: Vec = [0, core * tall, 0];
   let far = 0;
-  for (let k = 0; k < data.length; k += 42) {
-    const [a, b, d] = [P(k), P(k + 14), P(k + 28)];
+  for (let k = 0; k < order.length; k += 3) {
+    const [a, b, d] = [P(order[k]!), P(order[k + 1]!), P(order[k + 2]!)];
     const [u, v, w] = [add(b, a, -1), add(d, a, -1), add(from, a, -1)];
     const n = cross(way, v);
     const det = dot(u, n);
@@ -1120,7 +1122,10 @@ export class Ground {
       const [vao, buffer, each] = [gl.createVertexArray()!, gl.createBuffer()!, gl.createBuffer()!];
       gl.bindVertexArray(vao);
       gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, c.shape.data, gl.STATIC_DRAW);
+      gl.bufferData(gl.ARRAY_BUFFER, c.shape.corners, gl.STATIC_DRAW);
+      const order = orderOf(c.shape);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, order, gl.STATIC_DRAW);
       let from = 0;
       [3, 3, 3, 2, 3].forEach((n, i) => {
         gl.enableVertexAttribArray(i);
@@ -1137,7 +1142,7 @@ export class Ground {
       gl.vertexAttribPointer(9, 2, gl.FLOAT, false, EACH * 4, 48);
       gl.vertexAttribDivisor(9, 1);
       gl.bindVertexArray(null);
-      h = { buffer, count: c.shape.data.length / 14, vao, each };
+      h = { buffer, count: order.length, vao, each };
       this.#shapes.set(c.shape.key, h);
     }
     gl.bindBuffer(gl.ARRAY_BUFFER, h.each);
@@ -1338,7 +1343,7 @@ export class Ground {
           const h = this.#shapes.get(c.shape.key)!;
           gl.bindVertexArray(h.vao);
           this.#chip.use(this.#stand, { ...told(c), hull: 0, shade: falls });
-          gl.drawArraysInstanced(gl.TRIANGLES, 0, h.count, c.data.length / EACH);
+          gl.drawElementsInstanced(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0, c.data.length / EACH);
         }
         gl.blendEquation(gl.FUNC_ADD);
       }
@@ -1351,7 +1356,7 @@ export class Ground {
           gl.enable(gl.CULL_FACE);
           gl.cullFace(gl.FRONT);
           this.#chip.use(this.#stand, { ...values, hull: c.outline });
-          gl.drawArraysInstanced(gl.TRIANGLES, 0, h.count, n);
+          gl.drawElementsInstanced(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0, n);
           gl.disable(gl.CULL_FACE);
         }
         if (!c.two) {
@@ -1359,7 +1364,7 @@ export class Ground {
           gl.cullFace(gl.BACK);
         }
         this.#chip.use(this.#stand, { ...values, hull: 0 });
-        gl.drawArraysInstanced(gl.TRIANGLES, 0, h.count, n);
+        gl.drawElementsInstanced(gl.TRIANGLES, h.count, gl.UNSIGNED_SHORT, 0, n);
         gl.disable(gl.CULL_FACE);
       }
     });

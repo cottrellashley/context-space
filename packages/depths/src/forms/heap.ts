@@ -1,6 +1,6 @@
 import { seeded } from '@hkp/engine';
 import { Maker, type Piece, type Shape, type Tint, times, type Vec } from '@hkp/solid';
-import { type Copy, many } from '../levels/build.ts';
+import { type Copy, nearby } from '../levels/build.ts';
 import { anywhere, grows, roll } from '../levels/chance.ts';
 import { chosen, type Form, type Tints } from './form.ts';
 import { type Plane, reach } from './planes.ts';
@@ -111,15 +111,11 @@ export const heap =
           const shape = Math.floor(roll(i, j, seed + 61 + layer) * SHAPES);
           sets[kind * SHAPES + shape]!.push(place(i, j, layer));
         }
-    const lots = sets.map((copies, n) => {
-      copies.sort((a, b) => Math.hypot(...a.at) - Math.hypot(...b.at));
-      return {
-        far: copies.map((c) => Math.hypot(...c.at)),
-        data: many(`${id}/${n}`, copies),
-        wash: how.tints[Math.floor(n / SHAPES)]![0],
-        shape: shapes[n % SHAPES]!,
-      };
-    });
+    const lots = sets.map((copies, n) => ({
+      many: nearby(`${id}/${n}`, copies),
+      wash: how.tints[Math.floor(n / SHAPES)]![0],
+      shape: shapes[n % SHAPES]!,
+    }));
     const own = shapes[0]!.near;
     const far = worn(how, seed * 7);
     // the face of the cut goes to the edge of the grain all round
@@ -134,9 +130,10 @@ export const heap =
       return [Math.cos(a) * r * 1.01, Math.sin(a) * r * 1.01, -CUT];
     });
     const face = new Maker();
-    for (let i = 0; i < 60; i++)
-      for (const p of [[0, 0, -CUT] as Vec, rim[i]!, rim[i + 1]!])
-        face.corner(p, UP, UP, [p[0] * 0.8 + p[1] * 0.6, p[1] * 0.8 - p[0] * 0.6]);
+    face.sheet(1, 60, (row, i) => {
+      const p = row ? ([0, 0, -CUT] as const) : rim[i]!;
+      face.corner(p, UP, UP, [p[0] * 0.8 + p[1] * 0.6, p[1] * 0.8 - p[0] * 0.6]);
+    });
     const cut = face.shape(`${id}/cut`);
     const [w, low] = [ACROSS * 3, -LAYERS * 0.62 * step - 0.4];
     const ground = new Maker()
@@ -158,16 +155,13 @@ export const heap =
     const under: Tint = how.under ?? [Array.isArray(first) ? first[0] : (first as '#000'), '#1c1a18', 0.55];
     const size = how.sides ?? 1;
     return (seen) => {
-      const seenTo = sight(seen, 2);
+      const reach = sight(seen, 2);
       const close = seen.tall < 9;
       const open = grows(2.1, 1.15, seen.tall);
-      const pieces: Piece[] = lots.map(({ far, data, wash, shape }) => {
-        const beyond = far.findIndex((r) => r > seenTo);
-        return {
-          ...{ shape: close ? shape.near : shape.far, size, wash, outline: 0.8, fine: 0.9 },
-          many: { ...data, count: beyond < 0 ? far.length : beyond },
-        };
-      });
+      const pieces: Piece[] = lots.map(({ many, wash, shape }) => ({
+        ...{ shape: close ? shape.near : shape.far, size, wash, outline: 0.8, fine: 0.9 },
+        many: many(reach),
+      }));
       pieces.push({
         ...{ shape: own, size: how.sides ? times(how.sides, 0.5) : 0.5 },
         ...{

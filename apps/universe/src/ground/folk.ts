@@ -766,13 +766,13 @@ function drawn(name: string, k: 0 | 1, d: Dress, fine: boolean): Shape {
   }
 
   // whatever hangs below the hips goes along with the legs, and a skirt less in its middle
-  const { data } = m.shape('');
+  const data = m.corners;
   for (let i = 0; i < data.length; i += 14)
     if (!data[i + 10] && data[i + 1]! < 0.88)
       data[i + 10] = Math.max(-1, Math.min(1, -data[i + 2]! * 14)) * 0.4 * (0.88 - data[i + 1]!);
   // from metres into a body that is one tall and one wide
   fitted(data, 1 / 0.5, 1 / TALL);
-  return { key: `folk-${name}${k}${fine ? '' : '-far'}`, version: 0, data };
+  return m.shape(`folk-${name}${k}${fine ? '' : '-far'}`);
 }
 
 const made = new Map<string, Drawing>();

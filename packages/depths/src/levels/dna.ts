@@ -1,7 +1,7 @@
 import { seeded } from '@hkp/engine';
 import { add, ball, bead, Maker, type Piece, type Tint, times, unit, type Vec } from '@hkp/solid';
 import type { Level } from '../level.ts';
-import { type Copy, frame, many, pip, tubeOf } from './build.ts';
+import { type Copy, frame, many, nearby, pip, tubeOf } from './build.ts';
 
 /**
  * The atoms of the four bases where they lie flat in a pair, in ångströms, as agreed by Olson and others in 2001. The
@@ -183,21 +183,17 @@ export const atoms: Level = {
   begin(seed) {
     const all: Record<Atom[0], Copy[]> = { C: [], N: [], O: [], P: [] };
     for (const { kind, at } of atomsRound(seed)) all[kind].push({ at, size: SIZE[kind] });
-    const near = (c: Copy): number => Math.hypot(...c.at);
-    const sets = (Object.keys(all) as Atom[0][]).map((kind) => {
-      all[kind].sort((a, b) => near(a) - near(b));
-      return { kind, far: all[kind].map(near), many: many(`depths/atoms/${kind}`, all[kind]) };
-    });
+    const sets = (Object.keys(all) as Atom[0][]).map((kind) => ({
+      ...{ kind, many: nearby(`depths/atoms/${kind}`, all[kind]) },
+    }));
     return ({ tall }) => {
       const reach = Math.max(6, tall * 1.6);
       return [
-        ...sets.map((s): Piece => {
-          const beyond = s.far.findIndex((r) => r > reach);
-          return {
-            ...{ shape: tall < 14 ? bead : pip, wash: LOOK[s.kind], fine: 0.75 },
-            many: { ...s.many, count: beyond < 0 ? s.many.count : beyond },
-          };
-        }),
+        ...sets.map(
+          ({ kind, many }): Piece => ({
+            ...{ shape: tall < 14 ? bead : pip, wash: LOOK[kind], fine: 0.75, many: many(reach) },
+          }),
+        ),
         { shape: ball, size: SIZE.C, wash: LOOK.C },
       ];
     };

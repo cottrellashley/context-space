@@ -73,12 +73,12 @@ it('knows how every kind of house is built', () => {
   for (const [id, [form, walls, roof]] of Object.entries(built)) {
     const kind = homes.find((k) => k.id === id);
     expect(kind?.colours[walls] && kind.colours[roof], id).toBeTruthy();
-    const { data } = (forms[form] as Form).walls!;
+    const { corners } = (forms[form] as Form).walls!;
     // it stands on the ground and fits its measure
-    for (let i = 0; i < data.length; i += 14) {
-      expect(data.subarray(i, i + 14).some(Number.isNaN), form).toBe(false);
-      expect(data[i + 1]!, form).toBeGreaterThan(-0.02);
-      expect(data[i + 1]!, form).toBeLessThan(1.02);
+    for (let i = 0; i < corners.length; i += 14) {
+      expect(corners.subarray(i, i + 14).some(Number.isNaN), form).toBe(false);
+      expect(corners[i + 1]!, form).toBeGreaterThan(-0.02);
+      expect(corners[i + 1]!, form).toBeLessThan(1.02);
     }
   }
 });

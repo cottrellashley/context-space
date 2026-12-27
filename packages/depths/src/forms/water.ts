@@ -1,4 +1,4 @@
-import { bead, type Many, type Piece, unit, type Vec } from '@hkp/solid';
+import { bead, COPY, type Many, type Piece, unit, type Vec } from '@hkp/solid';
 import start from '../data/water.json' with { type: 'json' };
 import { pip } from '../levels/build.ts';
 import { grows } from '../levels/chance.ts';
@@ -6,7 +6,7 @@ import type { Kind } from '../levels/electrons.ts';
 import { COLOUR, SIZE } from './atoms.ts';
 import type { Matter, Placed } from './matter.ts';
 import { HYDROGEN, OXYGEN, Pool, type Start } from './pool.ts';
-import { sight } from './tiles.ts';
+import { EYE } from './tiles.ts';
 
 /** So many picoseconds go by in a second when the whole crowd is seen. From closer by it is less, so that one can follow. */
 const PACE = 0.13;
@@ -103,18 +103,19 @@ export function water(which: 'fresh' | 'sea'): Matter {
         let back = times(lying, [-q[0]!, -q[1]!, -q[2]!, q[3]!]);
         if (back[3] < 0) back = [-back[0], -back[1], -back[2], -back[3]];
         const turn = long(FREE.map((x, n) => x + (back[n]! - x) * held) as unknown as Turn);
-        const reach = sight(seen, tall * 0.35);
-        const [ni, nj] = [Math.ceil(reach / A - 0.5), Math.ceil(reach / B - 0.5)];
+        // only what can be on the page: it is as wide as the page from corner to corner, and wider further down
+        const half = Math.hypot(tall, seen.wide) / 2;
+        const spread = half / (EYE * tall);
+        const most = Math.hypot(half + C * spread, C) + 1;
+        const [ni, nj] = [Math.max(1, Math.ceil(most / A - 0.5)), Math.max(1, Math.ceil(most / B - 0.5))];
         const deep = held ? 2 : 1;
-        const copies = (2 * Math.max(1, ni) + 1) * (2 * Math.max(1, nj) + 1) * deep * 2;
+        const view = seen.turn;
         version++;
         around = [];
         // the matrix of the turn, as there are many to be turned
         const [ex, ey, ez] = [turned(turn, [1, 0, 0]), turned(turn, [0, 1, 0]), turned(turn, [0, 0, 1])];
         const pieces: Piece[] = sets.map((set) => {
           const size = SIZE[set.kind];
-          if (set.data.length < set.which.length * copies * 8)
-            set.data = new Float32Array(set.which.length * copies * 8);
           let count = 0;
           for (const i of set.which) {
             const k = i * 3;
@@ -122,28 +123,41 @@ export function water(which: 'fresh' | 'sea'): Matter {
             const m = i < W * 3 ? Math.floor(i / 3) * 9 : k;
             const [mx, my, mz] = [at(m) - from![0], at(m + 1) - from![1], at(m + 2) - from![2]];
             const [bx, by, bz] = [A * Math.round(mx / A), B * Math.round(my / B), C * Math.round(mz / C)];
-            const [x0, y0, z0] = [
-              at(k) - from![0] - bx,
-              at(k + 1) - from![1] - by,
-              at(k + 2) - from![2] - bz,
-            ];
+            const [x0, y0, z0] = [at(k) - at(m), at(k + 1) - at(m + 1), at(k + 2) - at(m + 2)];
             const [cx, cy, cz] = [mx - bx, my - by, mz - bz];
-            for (let a = -Math.max(1, ni); a <= Math.max(1, ni); a++)
-              for (let b = -Math.max(1, nj); b <= Math.max(1, nj); b++)
+            for (let a = -ni; a <= ni; a++)
+              for (let b = -nj; b <= nj; b++)
                 for (let c = -deep; c < deep; c++) {
-                  const [X, Y, Z] = [cx + a * A, cy + b * B, cz + c * C];
+                  const X = cx + a * A;
+                  const Y = cy + b * B;
+                  const Z = cz + c * C;
                   const high = X * ex[2] + Y * ey[2] + Z * ez[2];
-                  if (high > CUT || high < -C || Math.hypot(X, Y, Z) > reach) continue;
-                  const [x, y, z] = [x0 + a * A, y0 + b * B, z0 + c * C];
-                  const p: Vec = [
-                    x * ex[0] + y * ey[0] + z * ez[0],
-                    x * ex[1] + y * ey[1] + z * ez[1],
-                    x * ex[2] + y * ey[2] + z * ez[2],
-                  ];
+                  if (high > CUT || high < -C) continue;
+                  const p = X * ex[0] + Y * ey[0] + Z * ez[0];
+                  const q = X * ex[1] + Y * ey[1] + Z * ez[1];
+                  const right = view[0] * p + view[1] * q + view[2] * high;
+                  const up = view[3] * p + view[4] * q + view[5] * high;
+                  const near = view[6] * p + view[7] * q + view[8] * high;
+                  const reach = half - near * spread + 1;
+                  if (reach < 0 || right * right + up * up > reach * reach) continue;
+                  const x = p + x0 * ex[0] + y0 * ey[0] + z0 * ez[0];
+                  const y = q + x0 * ex[1] + y0 * ey[1] + z0 * ez[1];
+                  const z = high + x0 * ex[2] + y0 * ey[2] + z0 * ez[2];
                   const there = Math.min(1, (CUT - high) / SOFT);
-                  set.data.set([p[0], p[1], p[2], size * there, 0, 0, 0, 1], count * 8);
+                  const g = count * COPY;
+                  if (g >= set.data.length) {
+                    const more = new Float32Array(Math.max(1024 * COPY, set.data.length * 2));
+                    more.set(set.data);
+                    set.data = more;
+                  }
+                  set.data[g] = x;
+                  set.data[g + 1] = y;
+                  set.data[g + 2] = z;
+                  set.data[g + 3] = size * there;
+                  set.data[g + 7] = 1;
                   count++;
-                  if (there === 1 && Math.hypot(...p) < 6) around.push({ kind: set.kind, at: p });
+                  if (there === 1 && x * x + y * y + z * z < 36)
+                    around.push({ kind: set.kind, at: [x, y, z] });
                 }
           }
           const many: Many = { key: `${id}/${set.kind}`, version, data: set.data, count };

@@ -1,8 +1,8 @@
 import { seeded } from '@hkp/engine';
-import type { Mat } from '@hkp/solid';
+import type { Engraver, Mat } from '@hkp/solid';
 import { describe, expect, it } from 'vitest';
 import steps from '../../nature/src/data/steps.json' with { type: 'json' };
-import { chain, levels, type Step, wayDown } from '../src/index.ts';
+import { chain, Depths, type Level, levels, type Step, wayDown } from '../src/index.ts';
 import { BONDS } from '../src/levels/dna.ts';
 import { BOHR, electronsOf } from '../src/levels/electrons.ts';
 import { PLANCK } from '../src/levels/space.ts';
@@ -59,6 +59,44 @@ describe('the depths', () => {
   });
 });
 
+describe('someone who falls into it', () => {
+  const look = (tall: number) => ({
+    ...{ high: tall * 1.5, focal: 1200, turn: STILL, middle: [195, 422], page: [390, 800] },
+    ...{ sec: 0, dt: 0.016, dark: false },
+  });
+  it('finds everything begun before it is to be seen, one thing in each picture', () => {
+    const begun: string[] = [];
+    let [now, most, ready] = [0, 0, 0];
+    const noted = levels.map(
+      (l): Level => ({
+        ...l,
+        begin: (seed) => {
+          begun.push(l.id);
+          now++;
+          return l.begin(seed);
+        },
+      }),
+    );
+    const engraver = { thing() {}, forget() {}, ready: () => void ready++ };
+    const depths = new Depths(engraver as unknown as Engraver, 1, noted);
+    // it stands before the leaf for a second, and then falls through one power of ten in each second
+    for (let i = 0; i < 60; i++) depths.ahead(look(0.05) as never);
+    for (let e = Math.log10(0.05); e > -35; e -= 1 / 60) {
+      now = 0;
+      depths.show(look(10 ** e) as never);
+      most = Math.max(most, now);
+    }
+    expect(most).toBe(1);
+    expect(new Set(begun).size).toBe(begun.length);
+    expect(ready).toBe(begun.length);
+    expect(begun.length).toBe(levels.length);
+    // what it lets go of is made again when it is wanted
+    depths.forget();
+    depths.show(look(1e-9) as never);
+    expect(begun.length).toBeGreaterThan(levels.length);
+  });
+});
+
 describe('every way down', () => {
   const all = steps as unknown as readonly Step[];
   // what is no part of anything else is what one can go into first
@@ -103,7 +141,7 @@ describe('every way down', () => {
           ).toBe(true);
           if (!('grains' in piece))
             expect(
-              piece.shape.data.every((n) => Number.isFinite(n)),
+              piece.shape.corners.every((n) => Number.isFinite(n)),
               piece.shape.key,
             ).toBe(true);
         }

@@ -1,5 +1,5 @@
 import { Maker, type Piece, type Tint, type Vec } from '@hkp/solid';
-import { type Copy, many } from '../levels/build.ts';
+import { type Copy, nearby } from '../levels/build.ts';
 import { grows, roll } from '../levels/chance.ts';
 import { chosen, type Form, type Tints } from './form.ts';
 import { sight } from './tiles.ts';
@@ -47,24 +47,18 @@ export const laths =
         ],
       });
     }
-    const lots = sets.map((copies, n) => {
-      copies.sort((a, b) => Math.hypot(...a.at) - Math.hypot(...b.at));
-      return {
-        far: copies.map((c) => Math.hypot(...c.at)),
-        data: many(`${id}/${n}`, copies),
-        wash: how.tints[Math.floor(n / SHAPES)]![0],
-        shape: shapes[n % SHAPES]!,
-      };
-    });
+    const lots = sets.map((copies, n) => ({
+      many: nearby(`${id}/${n}`, copies),
+      wash: how.tints[Math.floor(n / SHAPES)]![0],
+      shape: shapes[n % SHAPES]!,
+    }));
     const own: Tint = how.tints[0]![0];
     return (seen) => {
       const reach = sight(seen, 2) + how.long[1] * 0.5;
       const open = grows(1.6, 0.6, seen.tall);
-      const pieces: Piece[] = lots.flatMap(({ far, data, wash, shape }) => {
-        const beyond = far.findIndex((r) => r > reach);
-        const count = beyond < 0 ? far.length : beyond;
-        return count ? [{ shape, wash, many: { ...data, count }, outline: 0.8, fine: 0.8 }] : [];
-      });
+      const pieces: Piece[] = lots.map(({ many, wash, shape }) => ({
+        ...{ shape, wash, many: many(reach), outline: 0.8, fine: 0.8 },
+      }));
       pieces.push({
         ...{ shape: shapes[SHAPES - 1]!, wash: own, skin: open ? 'glass' : 'plain' },
         turn: LYING,

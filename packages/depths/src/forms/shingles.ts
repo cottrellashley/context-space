@@ -1,5 +1,5 @@
 import { Maker, type Piece, type Shape, type Tint, unit, type Vec } from '@hkp/solid';
-import { type Copy, many } from '../levels/build.ts';
+import { type Copy, many, nearby } from '../levels/build.ts';
 import { grows, roll } from '../levels/chance.ts';
 import { chosen, type Form, type Tints } from './form.ts';
 import { sight } from './tiles.ts';
@@ -64,32 +64,22 @@ function plate(key: string, how: Shingles): Shape {
       a[0]! * b[1]! - a[1]! * b[0]!,
     ]);
   };
-  for (let i = 0; i < RINGS; i++)
-    for (let j = 0; j < ROUND; j++)
-      for (const [a, b] of [
-        [i, j],
-        [i + 1, j],
-        [i + 1, j + 1],
-        [i, j],
-        [i + 1, j + 1],
-        [i, j + 1],
-      ] as const) {
-        const p = at(a, b);
-        const n = normal(a, b);
-        const left = (1 - a / RINGS) * 0.5;
-        m.corner(p, n, n, how.mark === 'rings' ? [(a / RINGS) * 2.2, b * 0.1] : [p[0] * 1.6, p[1] * 1.6], [
-          left,
-          9,
-          9,
-        ]);
-      }
+  // the last of its rings comes first, so that its front is on top
+  m.sheet(RINGS, ROUND, (row, j) => {
+    const i = RINGS - row;
+    const p = at(i, j);
+    const n = normal(i, j);
+    const cut =
+      how.mark === 'rings' ? ([row * -0.22, j * 0.1] as const) : ([p[0] * 1.6, p[1] * 1.6] as const);
+    m.corner(p, n, n, cut, [(1 - i / RINGS) * 0.5, 9, 9]);
+  });
   // its rim has some thickness
-  for (let j = 0; j < ROUND; j++) {
-    const [p, q] = [at(RINGS, j), at(RINGS, j + 1)];
-    const n = unit([p[0] + q[0], p[1] + q[1], 0]);
-    const low = (v: Vec): Vec => [v[0], v[1], v[2] - 0.035];
-    for (const v of [low(p), low(q), q, low(p), q, p]) m.corner(v, n, n, [v[2] * 9, j * 0.1], [9, 9, 9]);
-  }
+  m.sheet(1, ROUND, (row, j) => {
+    const [x, y, z] = at(RINGS, j);
+    const low = row ? 0 : 0.035;
+    const n = unit([x, y, 0]);
+    m.corner([x, y, z - low], n, n, [(z - low) * 9, j * 0.1]);
+  });
   return m.shape(key);
 }
 
@@ -122,30 +112,17 @@ export const shingles =
       for (let j = -ACROSS; j <= ACROSS; j++)
         for (const low of [0, 1])
           if (i || j || low) sets[chosen(how.tints, roll(i, j, seed + 9 + low))]!.push(place(i, j, low));
-    const lots = sets.map((copies, n) => {
-      copies.sort((a, b) => Math.hypot(...a.at) - Math.hypot(...b.at));
-      return {
-        far: copies.map((c) => Math.hypot(...c.at)),
-        data: many(`${id}/${n}`, copies),
-        wash: how.tints[n]![0],
-      };
-    });
+    const lots = sets.map((copies, n) => ({
+      many: nearby(`${id}/${n}`, copies),
+      wash: how.tints[n]![0],
+    }));
     const own = many(`${id}/own`, [place(0, 0)]);
     const wash: Tint = how.tints[0]![0];
     return (seen) => {
       const reach = sight(seen, 1);
       const open = grows(0.5, 0.2, seen.tall);
       return [
-        ...lots.map(({ far, data, wash }): Piece => {
-          const beyond = far.findIndex((r) => r > reach);
-          return {
-            shape,
-            wash,
-            many: { ...data, count: beyond < 0 ? far.length : beyond },
-            fine: 0.8,
-            outline: 0.7,
-          };
-        }),
+        ...lots.map(({ many, wash }): Piece => ({ shape, wash, many: many(reach), fine: 0.8, outline: 0.7 })),
         {
           ...{ shape, wash, many: own, skin: open ? 'glass' : 'plain', how: [open * 1.6, 1, 0, 0] },
           outline: Math.max(0, 0.7 - 3 * open),

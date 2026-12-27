@@ -61,22 +61,18 @@ export const bands =
             [top, 1],
           ] as const
         ).filter(([, out]) => lower(out));
-        for (let c = 0; c < cols; c++) {
-          const [a, b] = [x(c, cols), x(c + 1, cols)];
-          const at = (u: number, v: number, w: number): Vec => [u, v + bend(u, v) - flat, w];
-          const q = [at(a, low, z), at(b, low, z), at(b, top, z), at(a, top, z)] as const;
-          const cut = (p: Vec): readonly [number, number] =>
-            lines === 'across' ? [p[0] * 1.2, p[1]] : [p[1] * 1.2, p[0]];
-          for (const j of [0, 1, 2, 0, 2, 3])
-            m.corner(q[j]!, UP, UP, cut(q[j]!), [j < 2 ? 0 : wide, j < 2 ? wide : 0, 9]);
-          // its sides, where it stands higher than the next
-          for (const [v, out] of sides) {
-            const w = [at(a, v, z - 0.6), at(b, v, z - 0.6), at(b, v, z), at(a, v, z)] as const;
-            const order = out < 0 ? [0, 1, 2, 0, 2, 3] : [1, 0, 3, 1, 3, 2];
-            for (const j of order)
-              m.corner(w[j]!, [0, out, 0], [0, out, 0], [w[j]![2] * 3, w[j]![0]], [9, 9, 9]);
-          }
-        }
+        const at = (u: number, v: number, w: number): Vec => [u, v + bend(u, v) - flat, w];
+        m.sheet(1, cols, (row, c) => {
+          const p = at(x(c, cols), row ? top : low, z);
+          const cut = lines === 'across' ? ([p[0] * 1.2, p[1]] as const) : ([p[1] * 1.2, p[0]] as const);
+          m.corner(p, UP, UP, cut, row ? [wide, 0, 9] : [0, wide, 9]);
+        });
+        // its sides, where it stands higher than the next
+        for (const [v, out] of sides)
+          m.sheet(1, cols, (row, c) => {
+            const p = at(x(out < 0 ? c : cols - c, cols), v, row ? z : z - 0.6);
+            m.corner(p, [0, out, 0], [0, out, 0], [p[2] * 3, p[0]]);
+          });
       }
     };
     const half = how.layers[0]!.thick / 2;

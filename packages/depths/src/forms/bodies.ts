@@ -47,13 +47,9 @@ const ballOf = (key: string, planes: readonly Plane[], at: Vec, rows: number, fl
 };
 /** All of them in one shape, so that a sheet of cells is drawn at once. */
 const joined = (key: string, all: readonly Shape[]): Shape => {
-  const data = new Float32Array(all.reduce((n, s) => n + s.data.length, 0));
-  let from = 0;
-  for (const s of all) {
-    data.set(s.data, from);
-    from += s.data.length;
-  }
-  return { key, version: 0, data };
+  const m = new Maker();
+  for (const s of all) m.join(s);
+  return m.shape(key);
 };
 
 export const bodies =

@@ -42,11 +42,15 @@ class Strokes {
     const g = this.#count * GRAIN;
     if (g >= this.#all.length) return;
     this.#count++;
-    const deep = (turn[6] * x + turn[7] * y + turn[8] * z) / tall;
-    const [p, q, r] = [x - o[0], y - o[1], z - o[2]];
+    const deep = (turn[6] * x + turn[7] * y + turn[8] * z) / tall / 0.15;
+    const p = x - o[0];
+    const q = y - o[1];
+    const r = z - o[2];
     const up = this.#up;
-    const [a, b, c] = [q * up[2] - r * up[1], r * up[0] - p * up[2], p * up[1] - q * up[0]];
-    const long = Math.hypot(a, b, c) || 1;
+    const a = q * up[2] - r * up[1];
+    const b = r * up[0] - p * up[2];
+    const c = p * up[1] - q * up[0];
+    const long = Math.sqrt(a * a + b * b + c * c) || 1;
     const all = this.#all;
     all[g] = x;
     all[g + 1] = y;
@@ -55,10 +59,41 @@ class Strokes {
     all[g + 4] = b / long;
     all[g + 5] = c / long;
     all[g + 6] = half;
-    all[g + 7] = dark * (0.2 + 0.8 * Math.exp(-((deep / 0.15) ** 2)));
+    all[g + 7] = dark * (0.2 + 0.8 * Math.exp(-deep * deep));
   }
   piece(width: number): Grains {
     return { grains: this.#all, count: this.#count, wash: this.#wash, width };
+  }
+}
+
+/** Every stroke is there for some seconds, and comes again in another place. */
+class Blinks {
+  readonly #life: Float32Array;
+  readonly #off: Float32Array;
+  readonly #turn: Int32Array;
+  readonly #place: Uint16Array;
+  constructor(most: number) {
+    this.#life = new Float32Array(most);
+    this.#off = new Float32Array(most);
+    this.#turn = new Int32Array(most).fill(-1);
+    this.#place = new Uint16Array(most);
+  }
+  /** Which of the places it has, and how much of it is there. */
+  place = 0;
+  there = 0;
+  at(i: number, sec: number): void {
+    if (!this.#life[i]) {
+      this.#life[i] = 3.2 + 4 * roll(i, 1, 1);
+      this.#off[i] = roll(i, 2, 2);
+    }
+    const age = sec / this.#life[i]! + this.#off[i]!;
+    const turn = Math.floor(age);
+    if (this.#turn[i] !== turn) {
+      this.#turn[i] = turn;
+      this.#place[i] = roll(i, turn, 3) * POOL;
+    }
+    this.place = this.#place[i]!;
+    this.there = Math.sin((age - turn) * Math.PI);
   }
 }
 
@@ -99,12 +134,7 @@ export const cloudOf = (atom: Atom): Level => ({
       balls[n] ??= electrons.places(WIDEST / 2 ** n / BOHR, POOL, random);
       return balls[n];
     };
-    /** Where a stroke is now: it is there for some seconds, and comes again in another place. */
-    const now = (i: number, sec: number): readonly [place: number, there: number] => {
-      const age = sec / (3.2 + 4 * roll(i, 1, 1)) + roll(i, 2, 2);
-      const turn = Math.floor(age);
-      return [Math.floor(roll(i, turn, 3) * POOL), Math.sin((age - turn) * Math.PI)];
-    };
+    const [own, theirs] = [new Blinks((BALLS + 1) * STROKES), new Blinks(MOST * OTHERS)];
     return ({ tall, turn, sec, px }) => {
       for (const s of [...sorts, pale]) s.clear();
       const half = tall * 0.0074;
@@ -119,10 +149,11 @@ export const cloudOf = (atom: Atom): Level => ({
         if (much < 0.02) continue;
         const { at: all, sort } = ball(n);
         for (let i = 0; i < STROKES; i++) {
-          const [k, there] = now(i + n * STROKES, sec);
+          own.at(i + n * STROKES, sec);
+          const k = own.place;
           const [x, y, z] = [all[k * 3]! * BOHR, all[k * 3 + 1]! * BOHR, all[k * 3 + 2]! * BOHR];
           const long = half * (0.65 + 0.7 * roll(i, 5));
-          sorts[sort[k]!]!.round(x, y, z, HERE, long, much * there * 0.95, turn, tall);
+          sorts[sort[k]!]!.round(x, y, z, HERE, long, much * own.there * 0.95, turn, tall);
         }
       }
       const seen = grows(0.9, 2.4, tall);
@@ -131,10 +162,11 @@ export const cloudOf = (atom: Atom): Level => ({
         const others = round().filter((at) => Math.hypot(...at) > 0.1 && Math.hypot(...at) < AROUND);
         others.slice(0, MOST).forEach((o, j) => {
           for (let i = 0; i < OTHERS; i++) {
-            const [k, there] = now(i + (j + 90) * OTHERS, sec);
+            theirs.at(i + j * OTHERS, sec);
+            const k = theirs.place;
             if (sort[k] === UPRIGHT) continue;
             const [x, y, z] = [all[k * 3]! * BOHR, all[k * 3 + 1]! * BOHR, all[k * 3 + 2]! * BOHR];
-            pale.round(x + o[0], y + o[1], z + o[2], o, half, seen * there * 0.6, turn, tall);
+            pale.round(x + o[0], y + o[1], z + o[2], o, half, seen * theirs.there * 0.6, turn, tall);
           }
         });
       }

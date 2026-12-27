@@ -1,5 +1,5 @@
 import { seeded } from '@hkp/engine';
-import { Maker, type Piece, unit, type Vec } from '@hkp/solid';
+import { empty, Maker, type Piece, unit, type Vec } from '@hkp/solid';
 import { grows } from '../levels/chance.ts';
 import { chosen, type Form, type Tints } from './form.ts';
 import { between, facesOf, hew, type Plane } from './planes.ts';
@@ -77,7 +77,7 @@ export const mosaic =
       const { all, others: far } = places(seen);
       const open = grows(2.4, 0.8, seen.tall);
       const pieces: Piece[] = shapes.flatMap((shape, k): Piece[] =>
-        shape.data.length ? [{ shape, size, many: all, wash: how.tints[k]![0], outline: 0.7 }] : [],
+        empty(shape) ? [] : [{ shape, size, many: all, wash: how.tints[k]![0], outline: 0.7 }],
       );
       if (far.count) pieces.push({ shape: others, size, many: far, wash: how.tints[0]![0], outline: 0.7 });
       pieces.push({

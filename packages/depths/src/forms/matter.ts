@@ -63,6 +63,28 @@ export interface Cut {
 /** The neighbours of the reader's atom are there even above the cut, which is so high above it. */
 const [BOND, CUT] = [2.25, 0.9];
 
+/** The atoms no further than so far from the reader's own, and not above the cut. */
+class Lot {
+  readonly #far: number;
+  readonly #above: number;
+  readonly #all: (Placed & { readonly off: number })[] = [];
+  constructor(far: number, above: number) {
+    this.#far = far * far;
+    this.#above = above;
+  }
+  holds(x: number, y: number, z: number): boolean {
+    const off = x * x + y * y + z * z;
+    return off <= this.#far && (z <= this.#above || off <= BOND * BOND);
+  }
+  put(kind: Kind, at: Vec): void {
+    this.#all.push({ kind, at, off: at[0] * at[0] + at[1] * at[1] + at[2] * at[2] });
+  }
+  /** The nearest first. */
+  sorted(): Placed[] {
+    return this.#all.sort((p, q) => p.off - q.off);
+  }
+}
+
 const cache = new Map<string, Matter>();
 /** A crystal, cut open where the reader looks at it. */
 export function crystal(cut: Cut): Matter {
@@ -95,23 +117,25 @@ export function crystal(cut: Cut): Matter {
   const volume = Math.abs(A[0] * cross(B, C)[0] + A[1] * cross(B, C)[1] + A[2] * cross(B, C)[2]);
   const thick = [cross(B, C), cross(C, A), cross(A, B)].map((v) => volume / Math.hypot(...v));
   const fill = (far: number, above: number): Placed[] => {
-    const out: Placed[] = [];
+    const lot = new Lot(far, above);
     const [ni, nj, nk] = thick.map((t) => Math.ceil(far / t) + 1) as [number, number, number];
-    for (let i = -ni; i <= ni; i++)
-      for (let j = -nj; j <= nj; j++)
-        for (let k = -nk; k <= nk; k++)
-          list.forEach((q, n) => {
-            const p = add(at(q[1] + i, q[2] + j, q[3] + k), here, -1);
-            const r = Math.hypot(...p);
-            if (r > far || (p[2] > above && r > BOND) || r < 1e-3) return;
-            let kind = q[0] as Kind;
-            if (q[4] && roll(i * 31 + j, k * 31 + n, 3) < q[5]!) kind = q[4] as Kind;
-            if (cut.swap && kind === cut.swap[0] && roll(i * 31 + j, k * 31 + n, 5) < cut.swap[2])
-              kind = cut.swap[1];
-            out.push({ kind, at: p });
-          });
-    out.sort((p, q) => Math.hypot(...p.at) - Math.hypot(...q.at));
-    return [{ kind: cut.into, at: [0, 0, 0] }, ...out];
+    list.forEach((q, n) => {
+      const kindAt = (i: number, j: number, k: number): Kind => {
+        const kind = (q[4] && roll(i * 31 + j, k * 31 + n, 3) < q[5]! ? q[4] : q[0]) as Kind;
+        const other = kind === cut.swap?.[0] && roll(i * 31 + j, k * 31 + n, 5) < cut.swap[2];
+        return other ? cut.swap[1] : kind;
+      };
+      const own = add(at(q[1], q[2], q[3]), here, -1);
+      for (let i = -ni; i <= ni; i++)
+        for (let j = -nj; j <= nj; j++)
+          for (let k = -nk; k <= nk; k++) {
+            const x = own[0] + A[0] * i + B[0] * j + C[0] * k;
+            const y = own[1] + A[1] * i + B[1] * j + C[1] * k;
+            const z = own[2] + A[2] * i + B[2] * j + C[2] * k;
+            if (lot.holds(x, y, z)) lot.put(kindAt(i, j, k), [x, y, z]);
+          }
+    });
+    return [{ kind: cut.into, at: [0, 0, 0] }, ...lot.sorted().slice(1)];
   };
   const near = fill(BOND + 0.4, 9);
   const matter: Matter = {
@@ -132,17 +156,16 @@ export function glass(which: keyof typeof boxes): Matter {
     ([k, ...at]) => k === 'Si' && at.every((v) => Math.abs(v / side - 0.5) < 0.22),
   )!;
   const fill = (far: number, above: number): Placed[] => {
-    const out: Placed[] = [];
+    const lot = new Lot(far, above);
     const n = Math.ceil(far / side);
     for (const [kind, a, b, c] of atoms)
       for (let i = -n; i <= n; i++)
         for (let j = -n; j <= n; j++)
           for (let k = -n; k <= n; k++) {
-            const at: Vec = [a - x + i * side, b - y + j * side, c - z + k * side];
-            const r = Math.hypot(...at);
-            if (r <= far && (at[2] <= above || r < BOND)) out.push({ kind, at });
+            const [X, Y, Z] = [a - x + i * side, b - y + j * side, c - z + k * side];
+            if (lot.holds(X, Y, Z)) lot.put(kind, [X, Y, Z]);
           }
-    return out.sort((p, q) => Math.hypot(...p.at) - Math.hypot(...q.at));
+    return lot.sorted();
   };
   return { kind: 'Si', bonds: bound('Si', fill(BOND + 0.4, 9)), round: (far) => fill(far, CUT) };
 }

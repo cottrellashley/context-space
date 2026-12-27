@@ -5,6 +5,7 @@ import {
   aboutZ,
   after,
   ball,
+  empty,
   GRAIN,
   hewn,
   Maker,
@@ -254,11 +255,11 @@ export const city: Thing = {
     const all: Piece[] = [
       { shape: plate, at: y, size: [1, 1, 1], turn, wash: ago > 9000 ? 'life' : 'ochre', outline: 1.1 },
     ];
-    if (shapes[0]!.data.length)
+    if (!empty(shapes[0]!))
       all.push({ shape: shapes[0]!, at: y, turn, wash: 'paper', line: 'ink', outline: 0.8, fine: 0.05 });
-    if (shapes[1]!.data.length)
+    if (!empty(shapes[1]!))
       all.push({ shape: shapes[1]!, at: y, turn, wash: 'mind', line: 'mind', outline: 0.8, fine: 0.1 });
-    if (roofs.data.length)
+    if (!empty(roofs))
       all.push({ shape: roofs, at: y, turn, wash: 'ochre', line: 'ink', outline: 0.6, fine: 0.05 });
     all.push({ grains: g, count: n, wash: 'ink', width: 1.8 });
     return all;

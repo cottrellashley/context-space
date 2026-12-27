@@ -630,7 +630,9 @@ const land = new Ground(chip);
 const small = $<HTMLCanvasElement>('#small');
 const engraver = Engraver.on(small, surfaceOf(false));
 const leafDepths = engraver && new Depths(engraver, 1752);
+/** The one that was looked at last is at the end, and only so many are kept. */
 const otherDepths = new Map<string, Depths>();
+const KEPT = 4;
 /** The kinds of ground that are drawn all the way down, and what they are called in a link. */
 const GROUNDS: Readonly<Record<string, string>> = {
   ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
@@ -650,10 +652,13 @@ function depthsHere(): Depths | undefined {
   const made = chosen ? chosen.made : groundHere();
   if (!engraver || !made || !(chosen || intoGround(land.scene(is.ago)))) return leafDepths;
   const [key, seed] = chosen ? [`${made} ${chosen.seed}`, insideOf(chosen)] : [made, 1752];
-  let own = otherDepths.get(key);
-  if (!own) {
-    own = new Depths(engraver, seed, wayDown(land.steps, made));
-    otherDepths.set(key, own);
+  const own = otherDepths.get(key) ?? new Depths(engraver, seed, wayDown(land.steps, made));
+  otherDepths.delete(key);
+  otherDepths.set(key, own);
+  const [oldest] = otherDepths;
+  if (oldest && otherDepths.size > KEPT) {
+    oldest[1].forget();
+    otherDepths.delete(oldest[0]);
   }
   return own;
 }
@@ -1333,8 +1338,10 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
-  const depths = depthsHere();
-  const low = !!depths && at === 'earth' && h < 1 && !!overLand(is.ago) && depths.shows(h, focal, H);
+  const depths = at === 'earth' && h < 10 && overLand(is.ago) ? depthsHere() : undefined;
+  const below = { high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark } as const;
+  const low = !!depths && h < 1 && depths.shows(h, focal, H);
+  if (!low) depths?.ahead(below);
   if (low || deep) {
     engraver!.begin(W, H, sharp, sec);
     small.style.visibility = low ? '' : 'hidden';
@@ -1344,7 +1351,7 @@ function draw(dt: number): void {
     // inside a leaf nothing in the sky has a name
     list.length = 0;
     engraver!.surface = surfaceOf(dark);
-    depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
+    depths.show(below);
     for (const w of depths.said)
       if (w.ink > 0.4) list.push({ key: `in:${w.name}`, text: w.name, x: w.x, y: w.y, size: 17, rank: 3 });
   }

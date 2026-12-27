@@ -19,28 +19,57 @@ export function across(n: Vec): readonly [Vec, Vec] {
 /** The faces of the body that is left when everything beyond each of the planes is cut away. */
 export function facesOf(planes: readonly Plane[], wide = 4): Face[] {
   const faces: Face[] = [];
+  // the corners of the face as it is now, and as it is after the next cut, three numbers for each
+  let face = new Float64Array(planes.length * 6 + 24);
+  let kept = new Float64Array(face.length);
+  const inside = new Float64Array(face.length / 3);
   for (const p of planes) {
     const [u, v] = across(p.n);
     const middle = times(p.n, p.d);
-    let face: Vec[] = [
+    [
       [-wide, -wide],
       [wide, -wide],
       [wide, wide],
       [-wide, wide],
-    ].map(([a, b]) => add(add(middle, u, a!), v, b!));
+    ].forEach(([a, b], i) => {
+      face.set(add(add(middle, u, a!), v, b!), i * 3);
+    });
+    let count = 4;
     for (const q of planes) {
       if (q === p) continue;
-      const kept: Vec[] = [];
-      for (let i = 0; i < face.length; i++) {
-        const [a, b] = [face[i]!, face[(i + 1) % face.length]!];
-        const [da, db] = [q.d - dot(a, q.n), q.d - dot(b, q.n)];
-        if (da >= 0) kept.push(a);
-        if (da * db < 0) kept.push(add(a, add(b, a, -1), da / (da - db)));
+      let least = 0;
+      for (let i = 0; i < count; i++) {
+        const k = i * 3;
+        inside[i] = q.d - (face[k]! * q.n[0] + face[k + 1]! * q.n[1] + face[k + 2]! * q.n[2]);
+        if (inside[i]! < least) least = inside[i]!;
       }
-      face = kept;
-      if (face.length < 3) break;
+      // most planes are too far off to cut anything from this face
+      if (least === 0) continue;
+      let left = 0;
+      for (let i = 0; i < count; i++) {
+        const a = i * 3;
+        const b = ((i + 1) % count) * 3;
+        const da = inside[i]!;
+        const db = inside[(i + 1) % count]!;
+        if (da >= 0) {
+          for (let k = 0; k < 3; k++) kept[left + k] = face[a + k]!;
+          left += 3;
+        }
+        if (da * db < 0) {
+          const at = da / (da - db);
+          for (let k = 0; k < 3; k++) kept[left + k] = face[a + k]! + (face[b + k]! - face[a + k]!) * at;
+          left += 3;
+        }
+      }
+      [face, kept] = [kept, face];
+      count = left / 3;
+      if (count < 3) break;
     }
-    const corners = face.filter((c, i) => Math.hypot(...add(c, face[(i + 1) % face.length]!, -1)) > 1e-4);
+    const all = Array.from(
+      { length: count },
+      (_, i): Vec => [face[i * 3]!, face[i * 3 + 1]!, face[i * 3 + 2]!],
+    );
+    const corners = all.filter((c, i) => Math.hypot(...add(c, all[(i + 1) % count]!, -1)) > 1e-4);
     if (corners.length > 2) faces.push({ n: p.n, corners });
   }
   return faces;
@@ -60,12 +89,16 @@ export function hew(maker: Maker, faces: readonly Face[], at: Vec, random: () =>
   }
 }
 
-/** How far a body with round edges reaches in a direction. The more, the sharper its edges are. */
+/** How far a body with round edges reaches in a direction. The more `sharp` it is, a whole number, the sharper they are. */
 export function reach(planes: readonly Plane[], way: Vec, sharp: number): number {
   let sum = 0;
   for (const { n, d } of planes) {
     const k = dot(n, way);
-    if (k > 0) sum += (k / d) ** sharp;
+    if (k <= 0) continue;
+    // to the power of `sharp`. This is asked for so often that it is worth multiplying by hand
+    let much = 1;
+    for (let left = sharp, x = k / d; left; left >>= 1, x *= x) if (left & 1) much *= x;
+    sum += much;
   }
   return sum ? sum ** (-1 / sharp) : 1;
 }
@@ -80,9 +113,10 @@ export function between(
   const planes: Plane[] = [];
   for (const o of others) {
     const way = add(o.at, at, -1);
-    const far = Math.hypot(...way);
-    if (far < 1e-6 || far > most) continue;
-    planes.push({ n: times(way, 1 / far), d: Math.max(0.05, (far * far + weight - o.weight) / (2 * far)) });
+    const square = dot(way, way);
+    if (square < 1e-12 || square > most * most) continue;
+    const far = Math.sqrt(square);
+    planes.push({ n: times(way, 1 / far), d: Math.max(0.05, (square + weight - o.weight) / (2 * far)) });
   }
   return planes;
 }

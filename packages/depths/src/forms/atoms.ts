@@ -1,5 +1,5 @@
-import { ball, bead, type Many, type Piece, type Tint, type Vec } from '@hkp/solid';
-import { many, pip } from '../levels/build.ts';
+import { ball, bead, COPY, type Many, type Piece, type Tint, type Vec } from '@hkp/solid';
+import { nearby, pip } from '../levels/build.ts';
 import { roll } from '../levels/chance.ts';
 import type { Kind } from '../levels/electrons.ts';
 import type { Form } from './form.ts';
@@ -51,40 +51,36 @@ export const atomsOf =
     const kinds = [...new Set(all.map((a) => a.kind))];
     const sets = kinds.map((kind) => {
       const own = all.filter((a, i) => i && a.kind === kind);
-      return {
-        kind,
-        far: own.map((a) => Math.hypot(...a.at)),
-        at: own.map((a) => a.at),
-        still: many(
-          `${id}/${kind}`,
-          own.map((a) => ({ at: a.at, size: SIZE[kind] })),
-        ),
-        moved: new Float32Array(own.length * 8),
-      };
+      const still = nearby(
+        `${id}/${kind}`,
+        own.map((a) => ({ at: a.at, size: SIZE[kind] })),
+      );
+      // how each of them trembles: how quickly, and where in that it begins, for each of the three ways
+      const swing = Float32Array.from({ length: own.length * 6 }, (_, k) =>
+        roll(Math.floor(k / 6), k % 6, seed + 1),
+      );
+      return { kind, still, swing, moved: still(0).data.slice() };
     });
     let version = 0;
     return (seen) => {
       const { tall, sec } = seen;
-      const reach = sight(seen, tall * 0.4);
+      const reach = sight(seen, Math.min(1, tall * 0.4));
       const lively = tall < LIVELY;
       if (lively) version++;
       return [
-        ...sets.map((s, n): Piece => {
-          const beyond = s.far.findIndex((r) => r > reach);
-          const count = beyond < 0 ? s.far.length : beyond;
-          let which: Many = { ...s.still, count };
+        ...sets.map(({ kind, still, swing, moved }): Piece => {
+          let many: Many = still(reach);
           if (lively) {
             // nothing is ever quite still
             const k = 0.07 * Math.min(1, (LIVELY - tall) / 8);
-            for (let i = 0; i < count; i++) {
-              const p = s.at[i]!;
-              const w = (a: number): number =>
-                k * Math.sin(sec * (3 + 3 * roll(i, a, seed + n)) + 6.3 * roll(i, a + 3, seed + n));
-              s.moved.set([p[0] + w(0), p[1] + w(1), p[2] + w(2), SIZE[s.kind], 0, 0, 0, 1], i * 8);
-            }
-            which = { key: `${id}/${s.kind}/moved`, version, data: s.moved, count };
+            for (let i = 0; i < many.count; i++)
+              for (let a = 0; a < 3; a++)
+                moved[i * COPY + a] =
+                  many.data[i * COPY + a]! +
+                  k * Math.sin(sec * (3 + 3 * swing[i * 6 + a]!) + 6.3 * swing[i * 6 + a + 3]!);
+            many = { key: `${id}/${kind}/moved`, version, data: moved, count: many.count };
           }
-          return { shape: tall < 13 ? bead : pip, wash: COLOUR[s.kind], fine: 0.75, many: which };
+          return { shape: tall < 13 ? bead : pip, wash: COLOUR[kind], fine: 0.75, many };
         }),
         { shape: ball, size: SIZE[matter.kind], wash: COLOUR[matter.kind] },
       ];

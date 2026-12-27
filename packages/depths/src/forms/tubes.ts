@@ -46,9 +46,6 @@ export const tubes =
     const wall = between(one.at, one.weight, [two])[0]!;
     const here: Vec = [one.at[0] + wall.n[0] * wall.d, one.at[1] + wall.n[1] * wall.d, 0];
     const [rims, insides] = [new Maker(), new Maker()];
-    const quad = (m: Maker, q: readonly (readonly [Vec, Vec, readonly [number, number], Vec])[]): void => {
-      for (const i of [0, 1, 2, 0, 2, 3]) m.corner(q[i]![0], q[i]![1], q[i]![1], q[i]![2], q[i]![3]);
-    };
     const up: Vec = [0, 0, 1];
     for (const p of points) {
       const planes: Plane[] = between(p.at, p.weight, round);
@@ -67,27 +64,22 @@ export const tubes =
         return [way[0] * r, way[1] * r, 0];
       });
       const cut = (v: Vec): readonly [number, number] => [v[0] * 0.8 + v[1] * 0.6, v[1] * 0.8 - v[0] * 0.6];
-      let run = 0;
-      border.forEach((v, i) => {
-        const k = (i + 1) % border.length;
-        const [a, b, c, d] = [at(v, TOP), at(border[k]!, TOP), at(hollow[k]!, TOP), at(hollow[i]!, TOP)];
-        // a line where two cells meet, and one round the hollow
-        quad(rims, [
-          [a, up, cut(a), [0, 1, 9]],
-          [b, up, cut(b), [0, 1, 9]],
-          [c, up, cut(c), [1, 0, 9]],
-          [d, up, cut(d), [1, 0, 9]],
-        ]);
-        const [m, n] = [unit(hollow[i]!), unit(hollow[k]!)];
-        const [e, f] = [at(hollow[i]!, TOP - how.deep), at(hollow[k]!, TOP - how.deep)];
-        const next = run + Math.hypot(c[0] - d[0], c[1] - d[1]) * 0.8;
-        quad(insides, [
-          [d, [-m[0], -m[1], 0], [d[2], run], [9, 9, 9]],
-          [c, [-n[0], -n[1], 0], [c[2], next], [9, 9, 9]],
-          [f, [-n[0], -n[1], 0], [f[2], next], [9, 9, 9]],
-          [e, [-m[0], -m[1], 0], [e[2], run], [9, 9, 9]],
-        ]);
-        run = next;
+      const n = border.length;
+      // a line where two cells meet, and one round the hollow
+      rims.sheet(1, n, (i, j) => {
+        const v = at((i ? hollow : border)[j % n]!, TOP);
+        rims.corner(v, up, up, cut(v), i ? [1, 0, 9] : [0, 1, 9]);
+      });
+      const run = [0];
+      for (let j = 1; j <= n; j++) {
+        const [v, w] = [hollow[j - 1]!, hollow[j % n]!];
+        run.push(run[j - 1]! + Math.hypot(w[0] - v[0], w[1] - v[1]) * 0.8);
+      }
+      insides.sheet(1, n, (i, j) => {
+        const v = hollow[j % n]!;
+        const z = i ? TOP - how.deep : TOP;
+        const inward = unit([-v[0], -v[1], 0]);
+        insides.corner(at(v, z), inward, inward, [z, run[j]!]);
       });
     }
     // it is dark at the bottom

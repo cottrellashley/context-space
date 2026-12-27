@@ -178,12 +178,10 @@ const blade = (m: Maker, a: number, lean: number, tall: number, wide: number): v
   ];
   const side: Vec = [-Math.sin(a) * wide, 0, Math.cos(a) * wide];
   const n: Vec = [Math.cos(a) * -0.4, 0.85, Math.sin(a) * -0.4];
-  for (let i = 0; i < 3; i++) {
-    const [u, v] = [i / 3, (i + 1) / 3];
-    const [p, q] = [at(u), at(v)];
-    const c = [add(p, side, 1 - u), add(p, side, u - 1), add(q, side, 1 - v), add(q, side, v - 1)];
-    for (const j of [0, 1, 2, 2, 1, 3]) m.corner(c[j]!, n, n, [c[j]![1] * 9, j]);
-  }
+  m.sheet(3, 1, (i, j) => {
+    const p = add(at(i / 3), side, (j ? -1 : 1) * (1 - i / 3));
+    m.corner(p, n, n, [p[1] * 9, 2 * i + j]);
+  });
 };
 function grass(k: number): Model {
   const green = new Maker();
@@ -257,16 +255,12 @@ export function leaf(lobes: number): Shape {
     const v = (j / M) * edge(u);
     return [u - 0.55, 0.05 * Math.abs(v) ** 0.9 * (1 + 0.2 * Math.sin(u * 40)) - 0.09 * (u - 0.55) ** 2, v];
   };
-  for (let i = 0; i < N; i++)
-    for (let j = -M; j < M; j++) {
-      const p = [at(i, j), at(i + 1, j), at(i, j + 1), at(i + 1, j + 1)];
-      for (const k of [0, 2, 1, 1, 2, 3]) {
-        const q = p[k]!;
-        const n: Vec = [0.18 * (q[0] / 1), 1, -0.16 * Math.sign(q[2] || 1)];
-        const e = (k > 1 ? j + 1 : j) / M;
-        m.corner(q, n, [0, 0, Math.sign(q[2])], [q[0], q[2]], [1 - Math.abs(e), 9, 9]);
-      }
-    }
+  m.sheet(N, 2 * M, (i, col) => {
+    const j = col - M;
+    const q = at(i, j);
+    const n: Vec = [0.18 * q[0], 1, -0.16 * Math.sign(q[2] || 1)];
+    m.corner(q, n, [0, 0, Math.sign(q[2])], [q[0], q[2]], [1 - Math.abs(j / M), 9, 9]);
+  });
   return m.shape(`leaf${lobes}`);
 }
 /** The twig that the leaves hang from, from the left of the picture. One unit is a metre. */

@@ -1,7 +1,9 @@
+import { type Grade, gradesOf, orderOf, type Room, roomOf } from './grades.ts';
 import { BENDS, type Bend, type Lay, MAPPING } from './mapping.ts';
 import type { Grains, Line, Many, Piece, Real, Skin, Solid, Tint, Wash } from './parts.ts';
 import { COPY, GRAIN } from './parts.ts';
 import { type Shape, STRIDE } from './shapes.ts';
+import { type Run, type Sight, Sorter } from './sight.ts';
 import { type Mat, STILL, type Vec } from './space.ts';
 
 type Colour = readonly [number, number, number];
@@ -73,7 +75,7 @@ const SOLID_V = `${HEAD}${STAND}
 
 const SOLID_F = `#version 300 es
   precision highp float; in vec3 N, Q, L, E; in vec2 C; out vec4 o_;
-  uniform vec3 wash, ink, paper, hot, warm, sea, life, ice, ochre; uniform vec4 how; uniform int skin; uniform float hull, dpr, gap, sec, solid, dark, kick; uniform sampler2D map; uniform float px, big;
+  uniform vec3 wash, ink, paper, hot, warm, sea, life, ice, ochre; uniform vec4 how; uniform int skin; uniform float hull, bare, dpr, gap, sec, solid, dark, kick; uniform sampler2D map; uniform float px, big;
   float h(vec3 p) { p = fract(p * .3183099 + .1); p *= 17.; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }
   float n3(vec3 x) { vec3 i = floor(x), f = fract(x); f = f * f * (3. - 2. * f); return mix(mix(mix(h(i), h(i + vec3(1,0,0)), f.x), mix(h(i + vec3(0,1,0)), h(i + vec3(1,1,0)), f.x), f.y), mix(mix(h(i + vec3(0,0,1)), h(i + vec3(1,0,1)), f.x), mix(h(i + vec3(0,1,1)), h(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fbm(vec3 x) { return .55 * n3(x) + .28 * n3(x * 2.03 + 3.1) + .17 * n3(x * 4.1 + 7.7); }
@@ -90,6 +92,7 @@ const SOLID_F = `#version 300 es
     if (close_ > .6) { float k = smoothstep(.6, .84, close_); vec2 g = floor(gl_FragCoord.xy / max(1., dpr)); if (k > .98 || h(vec3(g, 3.)) < k) discard; }
     float rim = 0., pixel = 1., opened = skin == 6 ? dot(normalize(Q), how.y > 1.5 ? vec3(0., 0., 1.) : how.y > .5 ? normalize((transpose(turn) * vec3(0., 0., 1.)) * own) : normalize(vec3(.28, .22, 1.))) : -1.; if (skin == 6) { rim = acos(clamp(opened, -1., 1.)) - acos(clamp(1. - how.x, -1., 1.)); pixel = max(fwidth(rim), 1e-6); if (rim < 0.) discard; }
     if (hull > 0.) { if (how.y > .5 && skin == 6 && close_ > .3) discard; o_ = vec4(ink, 1.) * solid; return; }
+    if (bare > 0.) { o_ = vec4(0.); return; }
     if (skin == 7) { o_ = vec4(vec3(.035, .04, .045), 1.) * solid; return; }
     vec3 n = normalize(N); float face = gl_FrontFacing ? 1. : -1.; n *= face; vec3 l = normalize(L), c = wash, q = Q; float lum = dot(n, l), ring = 0., glow = 0., bump = 0.; vec2 d = C;
     if (skin == 1) {
@@ -160,6 +163,40 @@ interface Held {
   version: number;
   count: number;
 }
+/** A shape on the graphics chip. */
+interface Net extends Omit<Held, 'count'> {
+  /** The triangles of all its grades, one grade after another. */
+  readonly order: WebGLBuffer;
+  /** Whether its corners are counted in four bytes or in two. */
+  wide: boolean;
+  parts: readonly { readonly from: number; readonly count: number }[];
+  offs: readonly number[];
+  room: Room;
+  /** What its triangles were made from, for a shape that changes. */
+  shape: Shape;
+}
+/** The copies of a shape that are on the page now. */
+interface Crowd extends Omit<Held, 'count'> {
+  /** From where they were looked at when they were chosen. */
+  seen: readonly number[];
+  runs: readonly Run[];
+  was: Uint8Array;
+  /** At which copy the chip begins to read. */
+  from: number;
+}
+/** One surface that is on the page, with what is drawn of it. */
+interface Drawn {
+  readonly solid: Solid;
+  readonly net: Net;
+  readonly crowd: Crowd | undefined;
+  readonly grade: number;
+  readonly size: Vec;
+  readonly big: number;
+}
+/** What has fewer corners than this is always drawn in full. */
+const SIMPLE = 40;
+/** Where a thing is larger than this on the screen, its coarser grades need not be known yet. */
+const LARGE = 700;
 
 const REAL = new Map<string, Colour>();
 /** So much of a real colour is left on the blackboard, where things are lit by less. */
@@ -179,6 +216,13 @@ function one({ washes, dark }: Surface, t: Wash | Real): Colour {
   }
   return c;
 }
+const NOWHERE: Vec = [0, 0, 0];
+/** Whether two shapes have their corners joined in the same way. */
+const alike = (a: Shape, b: Shape): boolean =>
+  a.corners.length === b.corners.length &&
+  a.loose.length === b.loose.length &&
+  a.sheets.length === b.sheets.length &&
+  a.sheets.every((s, i) => s.rows === b.sheets[i]!.rows && s.cols === b.sheets[i]!.cols);
 const mixed = (a: Colour, b: Colour, u: number): Colour => [
   a[0] + (b[0] - a[0]) * u,
   a[1] + (b[1] - a[1]) * u,
@@ -196,6 +240,9 @@ export class Engraver {
   #field!: Program;
   #wash!: Program;
   #held = new Map<string, Held>();
+  #nets = new Map<string, Net>();
+  #crowds = new Map<string, Crowd>();
+  readonly #sorter = new Sorter();
   #maps = new Map<string, { readonly texture: WebGLTexture; version: number }>();
   #none!: WebGLTexture;
   #surface: Surface;
@@ -234,6 +281,8 @@ export class Engraver {
   #start(): void {
     const gl = this.#gl;
     this.#held.clear();
+    this.#nets.clear();
+    this.#crowds.clear();
     this.#maps.clear();
     this.#solid = this.#program(SOLID_V, SOLID_F);
     this.#grain = this.#program(GRAIN_V, GRAIN_F);
@@ -358,48 +407,106 @@ export class Engraver {
     return held;
   }
 
-  #shape(shape: Shape): Held {
-    return this.#vertices(
-      shape.key,
-      shape.version,
-      shape.data,
-      shape.data.length / STRIDE,
-      [3, 3, 3, 2, 3],
-      false,
-    );
+  /** Where the numbers of a corner are found. */
+  #corners(buffer: WebGLBuffer): void {
+    const gl = this.#gl;
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    let from = 0;
+    [3, 3, 3, 2, 3].forEach((n, i) => {
+      gl.enableVertexAttribArray(i);
+      gl.vertexAttribPointer(i, n, gl.FLOAT, false, STRIDE * 4, from);
+      from += n * 4;
+    });
   }
 
-  /** A shape with the places of all its copies. */
-  #copies(shape: Shape, many: Many): Held {
+  /** A shape, and its coarser grades too if it is `small` on the page. */
+  #net(shape: Shape, small: boolean): Net {
     const gl = this.#gl;
-    const key = `${many.key}/of/${shape.key}`;
-    const its = this.#shape(shape);
-    let held = this.#held.get(key);
-    if (!held) {
-      held = { vao: gl.createVertexArray()!, buffer: gl.createBuffer()!, version: Number.NaN, count: 0 };
-      this.#held.set(key, held);
-      gl.bindVertexArray(held.vao);
-      gl.bindBuffer(gl.ARRAY_BUFFER, its.buffer);
-      let from = 0;
-      [3, 3, 3, 2, 3].forEach((n, i) => {
+    let net = this.#nets.get(shape.key);
+    if (!net) {
+      net = {
+        ...{ vao: gl.createVertexArray()!, buffer: gl.createBuffer()!, order: gl.createBuffer()! },
+        ...{ version: Number.NaN, wide: false, parts: [], offs: [], room: roomOf(shape), shape },
+      };
+      this.#nets.set(shape.key, net);
+      gl.bindVertexArray(net.vao);
+      this.#corners(net.buffer);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, net.order);
+    }
+    const changes = shape.version !== 0;
+    if (net.version !== shape.version) {
+      const known = changes && !!net.parts.length && alike(net.shape, shape);
+      gl.bindBuffer(gl.ARRAY_BUFFER, net.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, shape.corners, changes ? gl.DYNAMIC_DRAW : gl.STATIC_DRAW);
+      net.version = shape.version;
+      net.shape = shape;
+      net.room = roomOf(shape);
+      if (!known) this.#order(net, [{ order: orderOf(shape), off: 0 }]);
+    }
+    // what changes is drawn in full
+    if (small && !changes && net.parts.length === 1 && shape.corners.length > SIMPLE * STRIDE) {
+      const grades = gradesOf(shape);
+      if (grades.length > 1) this.#order(net, grades);
+    }
+    return net;
+  }
+  #order(net: Net, grades: readonly Grade[]): void {
+    const gl = this.#gl;
+    let from = 0;
+    net.parts = grades.map(({ order }) => {
+      const part = { from, count: order.length };
+      from += order.length;
+      return part;
+    });
+    net.offs = grades.map((g) => g.off);
+    net.wide = grades[0]!.order.BYTES_PER_ELEMENT === 4;
+    const all = net.wide ? new Uint32Array(from) : new Uint16Array(from);
+    grades.forEach(({ order }, i) => {
+      all.set(order, net.parts[i]!.from);
+    });
+    gl.bindVertexArray(net.vao);
+    gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, all, gl.STATIC_DRAW);
+  }
+
+  /** The copies of a shape that are on the page, for the graphics chip. */
+  #crowd(key: string, net: Net, many: Many, where: Vec, own: Mat, size: Vec, s: Sight): Crowd {
+    const gl = this.#gl;
+    let crowd = this.#crowds.get(key);
+    if (!crowd) {
+      crowd = {
+        ...{ vao: gl.createVertexArray()!, buffer: gl.createBuffer()!, version: Number.NaN },
+        ...{ seen: [], runs: [], was: new Uint8Array(many.count), from: -1 },
+      };
+      this.#crowds.set(key, crowd);
+      gl.bindVertexArray(crowd.vao);
+      this.#corners(net.buffer);
+      gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, net.order);
+      for (const i of [5, 6]) {
         gl.enableVertexAttribArray(i);
-        gl.vertexAttribPointer(i, n, gl.FLOAT, false, STRIDE * 4, from);
-        from += n * 4;
-      });
-      gl.bindBuffer(gl.ARRAY_BUFFER, held.buffer);
-      for (const i of [0, 1]) {
-        gl.enableVertexAttribArray(5 + i);
-        gl.vertexAttribPointer(5 + i, 4, gl.FLOAT, false, COPY * 4, i * 16);
-        gl.vertexAttribDivisor(5 + i, 1);
+        gl.vertexAttribDivisor(i, 1);
       }
     }
-    if (held.version !== many.version) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, held.buffer);
-      gl.bufferData(gl.ARRAY_BUFFER, many.data.subarray(0, many.count * COPY), gl.DYNAMIC_DRAW);
-      held.version = many.version;
+    const seen = [
+      ...[many.count, net.offs.length, s.px, s.far, s.dpr, s.at[0]!, s.at[1]!, ...s.page],
+      ...[...s.turn, ...where, ...own, ...size],
+    ];
+    if (crowd.version === many.version && seen.every((v, i) => v === crowd.seen[i])) return crowd;
+    if (crowd.was.length < many.count) crowd.was = new Uint8Array(many.count);
+    crowd.runs = this.#sorter.sort(many, where, own, size, { ...net.room, offs: net.offs }, s, crowd.was);
+    crowd.version = many.version;
+    crowd.seen = seen;
+    const count = crowd.runs.reduce((n, r) => n + r.count, 0);
+    if (count) {
+      gl.bindBuffer(gl.ARRAY_BUFFER, crowd.buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, this.#sorter.data.subarray(0, count * COPY), gl.DYNAMIC_DRAW);
     }
-    held.count = its.count;
-    return held;
+    return crowd;
+  }
+
+  /** Puts the shapes of a thing on the graphics chip that will be drawn soon, so that it does not wait for them then. */
+  ready(pieces: readonly Piece[]): void {
+    if (this.#gl.isContextLost()) return;
+    for (const p of pieces) if ('shape' in p && !p.shape.version) this.#net(p.shape, true);
   }
 
   /** The field. `flows` are the ages that are seen now and how much of each. */
@@ -472,20 +579,53 @@ export class Engraver {
       solid: stand.ink,
       far: stand.far ?? 0,
     };
-    const solids = pieces.filter((p): p is Solid => 'shape' in p);
-    if (solids.length && stand.ink < 0.99) {
+    const drawn = this.#seen(pieces, stand);
+    if (drawn.length && stand.ink < 0.99) {
       // what is only partly there is one thing to look through: first which of its surfaces is in front, then the colours
       gl.colorMask(false, false, false, false);
-      this.#solids(solids, stand, place);
+      this.#solids(drawn, stand, place, true);
       gl.colorMask(true, true, true, true);
     }
-    if (solids.length) this.#solids(solids, stand, place);
+    if (drawn.length) this.#solids(drawn, stand, place, false);
     pieces.forEach((p, i) => {
       if ('grains' in p && p.count) this.#grains(`${id}/${i}`, p, place);
     });
   }
 
-  #solids(solids: readonly Solid[], stand: Stand, place: Record<string, Uniform>): void {
+  /** What is on the page of all the surfaces of a thing, and how finely each has to be drawn. */
+  #seen(pieces: readonly Piece[], stand: Stand): Drawn[] {
+    const { px, turn, at } = stand;
+    const dpr = this.#dpr;
+    const page = [this.#size[0] / dpr, this.#size[1] / dpr] as const;
+    const sight: Sight = { at, page, px, turn, far: stand.far || FAR * px, into: !!stand.far, dpr };
+    const crowds = new Set<string>();
+    const all: Drawn[] = [];
+    for (const solid of pieces) {
+      if (!('shape' in solid) || (solid.many && !solid.many.count) || !solid.shape.corners.length) continue;
+      const size: Vec =
+        typeof solid.size === 'number' ? [solid.size, solid.size, solid.size] : (solid.size ?? [1, 1, 1]);
+      const most = Math.max(...size);
+      const big = most * px * (solid.fine ?? 1);
+      if (big < 0.25) continue;
+      const net = this.#net(solid.shape, most * px * dpr * roomOf(solid.shape).reach < LARGE);
+      const where = solid.at ?? NOWHERE;
+      const own = solid.turn ?? STILL;
+      if (!solid.many) {
+        const grade = this.#sorter.one(where, own, size, { ...net.room, offs: net.offs }, sight);
+        if (grade >= 0) all.push({ solid, net, crowd: undefined, grade, size, big });
+        continue;
+      }
+      let key = `${solid.many.key}/of/${solid.shape.key}`;
+      while (crowds.has(key)) key += '/more';
+      crowds.add(key);
+      const crowd = this.#crowd(key, net, solid.many, where, own, size, sight);
+      if (crowd.runs.length) all.push({ solid, net, crowd, grade: 0, size, big });
+    }
+    return all;
+  }
+
+  /** Draws them. If it is `bare`, only what is in front of what, for which the outlines are not needed. */
+  #solids(all: readonly Drawn[], stand: Stand, place: Record<string, Uniform>, bare: boolean): void {
     const gl = this.#gl;
     const { washes: w, lines, dark } = this.#surface;
     const S = this.#solid;
@@ -501,20 +641,12 @@ export class Engraver {
       ochre: w.ochre,
       gap: Math.max(2.4, Math.min(3.6, 2.2 + stand.px / 300)),
       dark: dark ? 1 : 0,
+      bare: bare ? 1 : 0,
     });
     gl.depthMask(true);
-    for (const s of solids) {
-      if (s.many && !s.many.count) continue;
-      const v = s.many ? this.#copies(s.shape, s.many) : this.#shape(s.shape);
-      const draw = (): void => {
-        if (s.many) gl.drawArraysInstanced(gl.TRIANGLES, 0, v.count, s.many.count);
-        else gl.drawArrays(gl.TRIANGLES, 0, v.count);
-      };
-      const size: Vec = typeof s.size === 'number' ? [s.size, s.size, s.size] : (s.size ?? [1, 1, 1]);
-      const big = Math.max(...size) * stand.px * (s.fine ?? 1);
-      if (big < 0.25) continue;
+    for (const { solid: s, net, crowd, grade, size, big } of all) {
       this.#set(S, {
-        where: s.at ?? [0, 0, 0],
+        where: s.at ?? NOWHERE,
         size,
         own: s.turn ?? STILL,
         wash: tint(this.#surface, s.wash),
@@ -526,13 +658,13 @@ export class Engraver {
       gl.uniform1i(S.u('skin'), SKINS[s.skin ?? 'plain']);
       gl.activeTexture(gl.TEXTURE0);
       gl.bindTexture(gl.TEXTURE_2D, s.map ? this.#map(s.map) : this.#none);
-      gl.bindVertexArray(v.vao);
+      gl.bindVertexArray((crowd ?? net).vao);
       const line = (s.outline ?? 1) * Math.max(0.55, Math.min(1.35, 0.4 + big / 160));
-      if (line > 0 && s.outline !== 0) {
+      if (line > 0 && s.outline !== 0 && !bare) {
         gl.enable(gl.CULL_FACE);
         gl.cullFace(gl.FRONT);
         this.#set(S, { hull: line });
-        draw();
+        this.#draw(net, crowd, grade);
         gl.disable(gl.CULL_FACE);
       }
       this.#set(S, { hull: 0 });
@@ -540,8 +672,27 @@ export class Engraver {
         gl.enable(gl.CULL_FACE);
         gl.cullFace(gl.BACK);
       }
-      draw();
+      this.#draw(net, crowd, grade);
       gl.disable(gl.CULL_FACE);
+    }
+  }
+  #draw(net: Net, crowd: Crowd | undefined, grade: number): void {
+    const gl = this.#gl;
+    const [type, bytes] = net.wide ? [gl.UNSIGNED_INT, 4] : [gl.UNSIGNED_SHORT, 2];
+    if (!crowd) {
+      const { from, count } = net.parts[grade]!;
+      gl.drawElements(gl.TRIANGLES, count, type, from * bytes);
+      return;
+    }
+    for (const run of crowd.runs) {
+      if (crowd.from !== run.from) {
+        gl.bindBuffer(gl.ARRAY_BUFFER, crowd.buffer);
+        gl.vertexAttribPointer(5, 4, gl.FLOAT, false, COPY * 4, run.from * COPY * 4);
+        gl.vertexAttribPointer(6, 4, gl.FLOAT, false, COPY * 4, run.from * COPY * 4 + 16);
+        crowd.from = run.from;
+      }
+      const { from, count } = net.parts[run.grade]!;
+      gl.drawElementsInstanced(gl.TRIANGLES, count, type, from * bytes, run.count);
     }
   }
 
@@ -582,14 +733,16 @@ export class Engraver {
     gl.depthMask(true);
   }
 
-  /** Forget the lines of an age, or the strokes of a thing, that will not be seen again. */
+  /** Forget the lines of an age, or the shapes and strokes of a thing, that will not be seen again. */
   forget(key: string): void {
-    for (const [part, held] of this.#held) {
-      if (!part.startsWith(`${key}/`)) continue;
-      this.#gl.deleteBuffer(held.buffer);
-      this.#gl.deleteVertexArray(held.vao);
-      this.#held.delete(part);
-    }
+    for (const all of [this.#held, this.#nets, this.#crowds] as Map<string, Held | Net | Crowd>[])
+      for (const [part, held] of all) {
+        if (!part.startsWith(`${key}/`)) continue;
+        this.#gl.deleteBuffer(held.buffer);
+        if ('order' in held) this.#gl.deleteBuffer(held.order);
+        this.#gl.deleteVertexArray(held.vao);
+        all.delete(part);
+      }
   }
 
   stop(): void {

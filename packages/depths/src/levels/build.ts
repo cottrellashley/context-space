@@ -3,6 +3,7 @@ import {
   COPY,
   cross,
   dot,
+  long,
   Maker,
   type Many,
   type Mat,
@@ -48,10 +49,40 @@ export interface Copy {
 }
 export function many(key: string, copies: readonly Copy[], version = 0): Many {
   const data = new Float32Array(copies.length * COPY);
-  copies.forEach((c, i) => {
-    data.set([...c.at, c.size, ...(c.spin ?? [0, 0, 0, 1])], i * COPY);
+  copies.forEach(({ at, size, spin }, i) => {
+    const k = i * COPY;
+    data[k] = at[0];
+    data[k + 1] = at[1];
+    data[k + 2] = at[2];
+    data[k + 3] = size;
+    if (spin) data.set(spin, k + 4);
+    else data[k + 7] = 1;
   });
   return { key, version, data, count: copies.length };
+}
+
+/** Copies with the nearest first, so that those further off than one can see are left out by counting. */
+export function nearby(
+  key: string,
+  copies: readonly Copy[],
+  far: (c: Copy) => number = (c) => long(c.at),
+): (reach: number) => Many {
+  const off = copies.map(far);
+  const order = copies.map((_, i) => i).sort((a, b) => off[a]! - off[b]!);
+  const all = many(
+    key,
+    order.map((i) => copies[i]!),
+  );
+  const ends = order.map((i) => off[i]!);
+  return (reach) => {
+    let [low, top] = [0, ends.length];
+    while (low < top) {
+      const m = (low + top) >> 1;
+      if (ends[m]! > reach) top = m;
+      else low = m + 1;
+    }
+    return { ...all, count: low };
+  };
 }
 
 /** A ball with few corners, for what is always small. */

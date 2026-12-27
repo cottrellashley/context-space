@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { roll } from '../../../packages/depths/src/levels/chance.ts';
 import type { Kind } from '../../../packages/nature/src/index.ts';
+import { orderOf } from '../../../packages/solid/src/index.ts';
 import { creatureOf, flierOf } from '../src/ground/creatures.ts';
 import { beastOf } from '../src/ground/fauna.ts';
 import { personOf, SHADES, seedOf, shadeOf } from '../src/ground/folk.ts';
@@ -13,9 +14,10 @@ const kinds: readonly Kind[] = JSON.parse(
 );
 const people = kinds.filter((k) => k.shape === 'person');
 const beasts = kinds.filter((k) => k.shape === 'four-legs' && /^(fur|wool|skin-mammal)$/.test(k.made[0]!));
-const height = (data: Float32Array): readonly [number, number] => {
+const height = (corners: Float32Array): readonly [number, number] => {
   let [low, high] = [9, -9];
-  for (let i = 1; i < data.length; i += 14) [low, high] = [Math.min(low, data[i]!), Math.max(high, data[i]!)];
+  for (let i = 1; i < corners.length; i += 14)
+    [low, high] = [Math.min(low, corners[i]!), Math.max(high, corners[i]!)];
   return [low, high];
 };
 
@@ -26,9 +28,9 @@ describe('the people and the animals', () => {
       ...beasts.map((k) => beastOf(k.id)),
     ];
     for (const { fine, plain } of new Set(all))
-      for (const { key, data } of [fine, plain]) {
-        expect(data.every(Number.isFinite), key).toBe(true);
-        const [low, high] = height(data);
+      for (const { key, corners } of [fine, plain]) {
+        expect(corners.every(Number.isFinite), key).toBe(true);
+        const [low, high] = height(corners);
         expect(Math.abs(low), key).toBeLessThan(0.03);
         expect(high, key).toBeGreaterThan(0.9);
       }
@@ -36,7 +38,7 @@ describe('the people and the animals', () => {
   });
   it('are drawn with fewer corners from further off', () => {
     for (const { fine, plain } of [personOf('farmer-nile', 0), beastOf('cow-colonial')])
-      expect(plain.data.length * 3).toBeLessThan(fine.data.length);
+      expect(orderOf(plain).length * 3).toBeLessThan(orderOf(fine).length);
   });
   it('have the same shade outside as in the skin that one goes into', () => {
     for (const { id } of people)
@@ -52,18 +54,18 @@ describe('the people and the animals', () => {
     for (const k of all) {
       const ratio = k.high[1] / k.wide[1];
       const { fine, plain } = creatureOf(k.id, ratio);
-      for (const { data } of [fine, plain]) {
-        expect(data.every(Number.isFinite), k.id).toBe(true);
-        expect(Math.abs(height(data)[0]), k.id).toBeLessThan(0.05);
+      for (const { corners } of [fine, plain]) {
+        expect(corners.every(Number.isFinite), k.id).toBe(true);
+        expect(Math.abs(height(corners)[0]), k.id).toBeLessThan(0.05);
       }
-      expect(plain.data.length, k.id).toBeLessThan(fine.data.length);
+      expect(orderOf(plain).length, k.id).toBeLessThan(orderOf(fine).length);
     }
     expect(all.length).toBeGreaterThan(30);
   });
   it('fly with a beat of their own', () => {
     for (const k of kinds.filter((k) => k.shape === 'bird' && (k.moves ?? 0) > 5)) {
       const { fine, beats } = flierOf(k.id, k.high[1] / k.wide[1]);
-      expect(fine.data.every(Number.isFinite), k.id).toBe(true);
+      expect(fine.corners.every(Number.isFinite), k.id).toBe(true);
       expect(beats, k.id).toBeGreaterThan(0);
     }
   });
@@ -76,16 +78,16 @@ describe('the people and the animals', () => {
 describe('the trees', () => {
   it('have a trunk to go up to that goes round the plain one and into the ground', () => {
     for (const { bole, wood } of [...models.broadleaf, ...models.conifer]) {
-      const [low, high] = height(bole!.data);
+      const [low, high] = height(bole!.corners);
       expect(low).toBeLessThan(-0.01);
-      const far = (data: Float32Array, from: number, to: number): number => {
+      const far = (corners: Float32Array, from: number, to: number): number => {
         let most = 0;
-        for (let i = 0; i < data.length; i += 14)
-          if (data[i + 1]! >= from && data[i + 1]! <= to)
-            most = Math.max(most, Math.hypot(data[i]!, data[i + 2]!));
+        for (let i = 0; i < corners.length; i += 14)
+          if (corners[i + 1]! >= from && corners[i + 1]! <= to)
+            most = Math.max(most, Math.hypot(corners[i]!, corners[i + 2]!));
         return most;
       };
-      expect(far(bole!.data, 0, 0.02)).toBeGreaterThan(far(wood!.data, 0, 0.02));
+      expect(far(bole!.corners, 0, 0.02)).toBeGreaterThan(far(wood!.corners, 0, 0.02));
       expect(high).toBeGreaterThan(0.6);
     }
   });

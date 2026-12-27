@@ -1,28 +1,111 @@
 import { add, cross, dot, type Mat, STILL, times, turned, unit, type Vec } from './space.ts';
 
+/** Numbers for each corner: 3 place, 3 facing, 3 outline, 2 cut, 3 edges. */
+export const STRIDE = 14;
+
+/** Corners in rows, each joined to the next one in its row and to those in the row after it. */
+export interface Sheet {
+  /** Which of the corners is its first. */
+  readonly first: number;
+  /** How many squares it has each way. It has one corner more than that. */
+  readonly rows: number;
+  readonly cols: number;
+}
+
 /**
- * A surface, as triangles. Each corner has its place, the way the surface faces there, the way its outline is pushed
+ * A surface. Each corner is there once, with its place, the way the surface faces there, the way its outline is pushed
  * out, two measures that the engraver's lines are cut along, and how far it is from each drawn edge of its triangle.
+ * Which corners belong together is told by its sheets, and how coarsely it can be drawn when it is small follows from
+ * them: see `gradesOf`.
  */
 export interface Shape {
   readonly key: string;
   /** A surface that has changed says so with another number, and one that has not is not sent again. */
   readonly version: number;
-  readonly data: Float32Array;
+  readonly corners: Float32Array;
+  readonly sheets: readonly Sheet[];
+  /** The corners that are in no sheet. Each three of them are a triangle. */
+  readonly loose: Uint32Array;
 }
 
-/** Numbers for each corner: 3 place, 3 facing, 3 outline, 2 cut, 3 edges. */
-export const STRIDE = 14;
+/** Whether there is anything of it at all. */
+export const empty = (shape: Shape): boolean => !shape.corners.length;
 
 export class Maker {
-  readonly #n: number[] = [];
+  #corners = new Float32Array(64 * STRIDE);
+  #count = 0;
+  readonly #sheets: Sheet[] = [];
+  readonly #loose: number[] = [];
+  /** Whether the corners that are put down belong to a sheet. */
+  #laying = false;
 
-  corner(p: Vec, n: Vec, out: Vec, cut: readonly [number, number], edge: Vec = [9, 9, 9]): void {
-    this.#n.push(...p, ...n, ...out, cut[0], cut[1], ...edge);
+  /** Puts down one corner. Outside a sheet each three of them are a triangle. */
+  corner(p: Vec, n: Vec, out: Vec, cut: readonly [number, number], edge?: Vec): void {
+    let c = this.#corners;
+    const at = this.#count * STRIDE;
+    if (at === c.length) {
+      this.#corners = new Float32Array(c.length * 2);
+      this.#corners.set(c);
+      c = this.#corners;
+    }
+    c[at] = p[0];
+    c[at + 1] = p[1];
+    c[at + 2] = p[2];
+    c[at + 3] = n[0];
+    c[at + 4] = n[1];
+    c[at + 5] = n[2];
+    c[at + 6] = out[0];
+    c[at + 7] = out[1];
+    c[at + 8] = out[2];
+    c[at + 9] = cut[0];
+    c[at + 10] = cut[1];
+    c[at + 11] = edge ? edge[0] : 9;
+    c[at + 12] = edge ? edge[1] : 9;
+    c[at + 13] = edge ? edge[2] : 9;
+    if (!this.#laying) this.#loose.push(this.#count);
+    this.#count++;
+  }
+
+  /** The numbers of all corners so far. They may be changed until the shape is made. */
+  get corners(): Float32Array {
+    return this.#corners.subarray(0, this.#count * STRIDE);
   }
 
   shape(key: string, version = 0): Shape {
-    return { key, version, data: new Float32Array(this.#n) };
+    return {
+      ...{ key, version, corners: this.corners.slice() },
+      ...{ sheets: [...this.#sheets], loose: Uint32Array.from(this.#loose) },
+    };
+  }
+
+  /** Everything that a shape is made of, once more. */
+  join(shape: Shape): this {
+    const first = this.#count;
+    const size = (first + shape.corners.length / STRIDE) * STRIDE;
+    if (size > this.#corners.length) {
+      const more = new Float32Array(Math.max(size, this.#corners.length * 2));
+      more.set(this.corners);
+      this.#corners = more;
+    }
+    this.#corners.set(shape.corners, first * STRIDE);
+    this.#count = size / STRIDE;
+    for (const s of shape.sheets) this.#sheets.push({ ...s, first: s.first + first });
+    for (const i of shape.loose) this.#loose.push(i + first);
+    return this;
+  }
+
+  /**
+   * A sheet of `rows` by `cols` squares. Its front is the side from where the rows go up and the columns to the right.
+   * `corner` is asked for each of its corners, row by row, and puts down one. On a sheet that closes on itself the last
+   * column lies on the first.
+   */
+  sheet(rows: number, cols: number, corner: (row: number, col: number) => void): this {
+    const first = this.#count;
+    this.#laying = true;
+    for (let i = 0; i <= rows; i++) for (let j = 0; j <= cols; j++) corner(i, j);
+    this.#laying = false;
+    this.#sheets.push({ first, rows, cols });
+    return this;
   }
 
   /** A sheet of places, `rows` by `cols`, that closes on itself across the columns. Facings are worked out. */
@@ -51,21 +134,10 @@ export class Maker {
         return unit(add(p, middle, -1));
       }),
     );
-    for (let i = 0; i < rows; i++) {
-      for (let j = 0; j < cols; j++) {
-        const k = (j + 1) % cols;
-        const c = [
-          [i, j, j],
-          [i + 1, k, j + 1],
-          [i + 1, j, j],
-          [i, j, j],
-          [i, k, j + 1],
-          [i + 1, k, j + 1],
-        ] as const;
-        for (const [a, b, turn] of c) this.corner(P[a]![b]!, N[a]![b]!, N[a]![b]!, cut(a, turn));
-      }
-    }
-    return this;
+    return this.sheet(rows, cols, (i, j) => {
+      const n = N[i]![j % cols]!;
+      this.corner(P[i]![j % cols]!, n, n, cut(i, j));
+    });
   }
 
   /** A flat face with drawn edges. Its corners go round against the clock as seen from outside. */
@@ -140,33 +212,24 @@ export class Maker {
   }
 }
 
-/** A ball of radius 1. Its lines go round its axis. */
-export const ball: Shape = new Maker()
-  .skin(
-    (i, j) => {
-      const a = (i / 28) * Math.PI;
-      const b = (j / 40) * Math.PI * 2;
-      return [Math.sin(a) * Math.cos(b), -Math.cos(a), -Math.sin(a) * Math.sin(b)];
-    },
-    28,
-    40,
-    (i, j) => [(i / 28) * Math.PI, (j / 40) * Math.PI * 2 * 0.6],
-  )
-  .shape('ball');
+/** A ball of radius 1 with so many rows and columns. Its lines go round its axis. */
+export const round = (key: string, rows: number, cols: number, turn = 3.7): Shape =>
+  new Maker()
+    .skin(
+      (i, j) => {
+        const a = (i / rows) * Math.PI;
+        const b = (j / cols) * Math.PI * 2;
+        return [Math.sin(a) * Math.cos(b), -Math.cos(a), -Math.sin(a) * Math.sin(b)];
+      },
+      rows,
+      cols,
+      (i, j) => [(i / rows) * Math.PI, (j / cols) * turn],
+    )
+    .shape(key);
+export const ball: Shape = round('ball', 28, 40, Math.PI * 1.2);
 
 /** The same with fewer corners, for what is small and many. */
-export const bead: Shape = new Maker()
-  .skin(
-    (i, j) => {
-      const a = (i / 10) * Math.PI;
-      const b = (j / 14) * Math.PI * 2;
-      return [Math.sin(a) * Math.cos(b), -Math.cos(a), -Math.sin(a) * Math.sin(b)];
-    },
-    10,
-    14,
-    (i, j) => [(i / 10) * Math.PI, (j / 14) * 3.7],
-  )
-  .shape('bead');
+export const bead: Shape = round('bead', 10, 14);
 
 /** The solid that is left when all that lies beyond each plane is cut away. */
 export function hewn(maker: Maker, planes: readonly { readonly n: Vec; readonly d: number }[]): Maker {

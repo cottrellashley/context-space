@@ -1,5 +1,5 @@
 import { Maker, type Piece, type Shape, type Tint, times, type Vec } from '@hkp/solid';
-import { type Copy, many } from '../levels/build.ts';
+import { type Copy, nearby } from '../levels/build.ts';
 import { grows, roll } from '../levels/chance.ts';
 import type { Form } from './form.ts';
 import { sight } from './tiles.ts';
@@ -75,16 +75,10 @@ export const blocks =
           copies.push({ at: [(i + (hex && j % 2 ? 0.5 : 0)) * size[0], -j * size[1], z * size[2]], size: 1 });
         }
       }
-    copies.sort((a, b) => Math.hypot(...a.at) - Math.hypot(...b.at));
-    const far = copies.map((c) => Math.hypot(...c.at));
-    const data = many(`${id}/blocks`, copies);
+    const many = nearby(`${id}/blocks`, copies);
     return (seen) => {
-      const reach = sight(seen, 3);
-      const beyond = far.findIndex((r) => r > reach);
       const open = grows(4.2, 1.6, seen.tall);
-      const pieces: Piece[] = [
-        { shape, many: { ...data, count: beyond < 0 ? far.length : beyond }, wash, outline: 0.5 },
-      ];
+      const pieces: Piece[] = [{ shape, many: many(sight(seen, 3)), wash, outline: 0.5 }];
       if (open < 1)
         pieces.push({
           ...{ shape, wash, skin: open ? 'glass' : 'plain' },

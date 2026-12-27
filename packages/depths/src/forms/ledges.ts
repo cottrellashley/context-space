@@ -1,4 +1,4 @@
-import { Maker, type Piece, type Tint, type Vec } from '@hkp/solid';
+import { Maker, type Piece, type Tint, unit, type Vec } from '@hkp/solid';
 import { grows, roll } from '../levels/chance.ts';
 import type { Form } from './form.ts';
 
@@ -55,33 +55,18 @@ export const ledges =
         const u = (r / ROWS) * 2 - 1;
         return Math.sign(u) * HALF * (0.18 * Math.abs(u) + 0.82 * Math.abs(u) ** 2.6);
       };
-      for (let r = 0; r < ROWS; r++) {
-        const [y0, y1] = [y(r), y(r + 1)];
-        const [e0, e1] = [edge(y0), edge(y1)];
-        const far = k * how.step - HALF * 1.6;
-        const q: readonly Vec[] = [
-          [far, y0, top],
-          [e0, y0, top],
-          [e1, y1, top],
-          [far, y1, top],
-        ];
-        for (const n of [0, 1, 2, 0, 2, 3]) {
-          const p = q[n]!;
-          m.corner(p, up, up, cut(p), [n === 1 || n === 2 ? 0 : 9, 9, 9]);
-        }
-        const l = Math.hypot(e1 - e0, y1 - y0) || 1;
-        const out: Vec = [(y1 - y0) / l, -(e1 - e0) / l, 0];
-        const w: readonly Vec[] = [
-          [e0, y0, top - how.thick],
-          [e1, y1, top - how.thick],
-          [e1, y1, top],
-          [e0, y0, top],
-        ];
-        for (const n of [0, 1, 2, 0, 2, 3]) {
-          const p = w[n]!;
-          m.corner(p, out, out, [p[2] * 3, p[1]], [n < 2 ? 0 : 1, n < 2 ? 1 : 0, 9]);
-        }
-      }
+      const far = k * how.step - HALF * 1.6;
+      m.sheet(ROWS, 1, (r, side) => {
+        const p: Vec = [side ? edge(y(r)) : far, y(r), top];
+        m.corner(p, up, up, cut(p), [side ? 0 : 9, 9, 9]);
+      });
+      // where it is broken off
+      m.sheet(1, ROWS, (row, r) => {
+        const [y0, y1] = [y(Math.max(0, r - 1)), y(Math.min(ROWS, r + 1))];
+        const out = unit([y1 - y0, edge(y0) - edge(y1), 0]);
+        const z = row ? top : top - how.thick;
+        m.corner([edge(y(r)), y(r), z], out, out, [z * 3, y(r)], row ? [1, 0, 9] : [0, 1, 9]);
+      });
       return m.shape(`${id}/${i}`);
     });
     return ({ tall }) => {

@@ -1,4 +1,5 @@
 import { add, Maker, type Piece, type Shape, type Tint, times, unit, type Vec } from '@hkp/solid';
+import { type Copy, nearby } from '../levels/build.ts';
 import { grows, roll } from '../levels/chance.ts';
 import type { Form } from './form.ts';
 import { tiles } from './tiles.ts';
@@ -104,29 +105,13 @@ export const hide =
         return unit([out[0] * tilt, out[1] * tilt, 1]);
       };
       const top: Vec = [heart[0], heart[1], tall - low];
-      for (let i = 0; i < rim.length; i++) {
-        const [p, q] = [rim[i]!, rim[(i + 1) % rim.length]!];
-        for (let r = 0; r < 2; r++) {
-          const c = [
-            [p, r, 0],
-            [q, r, 0],
-            [q, r + 1, 1],
-            [p, r, 0],
-            [q, r + 1, 1],
-            [p, r + 1, 1],
-          ] as const;
-          for (const [v, ring, high] of c) {
-            const to = place(v, ring);
-            const f = facing(v, ring);
-            m.corner(to, f, f, cut(to), r || how.soft ? [9, 9, 9] : [high, 8, 8]);
-          }
-        }
-        for (const v of [p, q, undefined]) {
-          const to = v ? place(v, 2) : top;
-          const f: Vec = v ? facing(v, 2) : [0, 0, 1];
-          m.corner(to, f, f, cut(to));
-        }
-      }
+      m.sheet(rings.length, rim.length, (r, i) => {
+        const v = rim[i % rim.length]!;
+        const last = r === rings.length;
+        const [to, f] = last ? ([top, [0, 0, 1]] as const) : [place(v, r), facing(v, r)];
+        // a line is drawn along the bottom of the furrow
+        m.corner(to, f, f, cut(to), how.soft ? undefined : [(last ? 1 : rings[r]!) / rings[1]!, 8, 8]);
+      });
     };
     const sidesOf = (a: number, b: number): Side[][] => {
       const [p, q, r, s] = [
@@ -243,7 +228,7 @@ export const hairs =
         (i, j) => [i, j * 0.2],
       )
       .shape(`${id}/pit`);
-    const spots: { at: Vec; far: number; turn: number; size: number; sort: number }[] = [];
+    const spots: Copy[][] = shapes.map(() => []);
     for (let i = -MOST; i <= MOST; i++)
       for (let j = -MOST; j <= MOST; j++) {
         const at: Vec = [
@@ -251,31 +236,22 @@ export const hairs =
           (j + 0.5 + (roll(i, j, seed + 2) - 0.5) * 0.9) * how.every,
           0,
         ];
-        spots.push({
+        const turn =
+          toward + free * (roll(i, j, seed + 3) - 0.5 + 0.39 * Math.sin((i + 2 * j) * 0.12 + seed));
+        spots[Math.floor(roll(i, j, seed + 5) * SORTS)]!.push({
           at,
-          far: Math.hypot(at[0], at[1]),
-          turn: toward + free * (roll(i, j, seed + 3) - 0.5 + 0.39 * Math.sin((i + 2 * j) * 0.12 + seed)),
           size: 0.6 + 0.8 * roll(i, j, seed + 4),
-          sort: Math.floor(roll(i, j, seed + 5) * SORTS),
+          spin: [0, 0, Math.sin(turn / 2), Math.cos(turn / 2)],
         });
       }
-    spots.sort((a, b) => a.far - b.far);
-    const lots = shapes.map((shape, n) => {
-      const own = spots.filter((s) => s.sort === n);
-      const data = new Float32Array(own.length * 8);
-      own.forEach((s, i) => {
-        data.set([...s.at, s.size, 0, 0, Math.sin(s.turn / 2), Math.cos(s.turn / 2)], i * 8);
-      });
-      return { shape, far: own.map((s) => s.far), many: { key: `${id}/at${n}`, version: 0, data } };
-    });
+    const lots = shapes.map((shape, n) => ({ shape, many: nearby(`${id}/at${n}`, spots[n]!) }));
     return ({ tall, wide, px }) => {
       const reach = Math.hypot(tall, wide) * 0.5 + how.long * 1.4;
       // a hair never gets thinner on the page than a fine line
       const fat = Math.max(1, 1.3 / (how.thick * px));
       const pores = how.pore === false ? 0 : grows(90 * how.thick, 45 * how.thick, tall);
-      return lots.flatMap(({ shape, far, many }): Piece[] => {
-        const beyond = far.findIndex((r) => r > reach);
-        const seen = { ...many, count: beyond < 0 ? far.length : beyond };
+      return lots.flatMap(({ shape, many }): Piece[] => {
+        const seen = many(reach);
         const hair: Piece = {
           ...{ shape, many: seen, wash: how.wash, size: [1, fat, fat] },
           ...{ fine: how.thick * 9, outline: fat > 1.6 ? 0 : 0.7 },

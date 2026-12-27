@@ -1,5 +1,5 @@
 import { add, cross, dot, Maker, type Piece, type Shape, times, unit, type Vec } from '@hkp/solid';
-import { type Copy, many } from '../levels/build.ts';
+import { type Copy, nearby } from '../levels/build.ts';
 import { grows, roll } from '../levels/chance.ts';
 import { chosen, type Form, type Tints } from './form.ts';
 import { sight } from './tiles.ts';
@@ -66,21 +66,10 @@ function thread(key: string, line: Line, rings: readonly Ring[], cols: number, f
       return dot(v, add(p, frames[i]!.p, -1)) < 0 ? times(v, -1) : v;
     }),
   );
-  for (let i = 0; i < rows; i++)
-    for (let j = 0; j < cols; j++) {
-      const k = (j + 1) % cols;
-      for (const [a, b, c] of [
-        [i, j, j],
-        [i + 1, k, j + 1],
-        [i + 1, j, j],
-        [i, j, j],
-        [i, k, j + 1],
-        [i + 1, k, j + 1],
-      ] as const) {
-        const q = P[a]![b]!;
-        m.corner(q.p, N[a]![b]!, N[a]![b]!, [frames[a]!.x, (c / cols) * 1.6], [q.edge, 8, 8]);
-      }
-    }
+  m.sheet(rows, cols, (i, j) => {
+    const [q, n] = [P[i]![j % cols]!, N[i]![j % cols]!];
+    m.corner(q.p, n, n, [frames[i]!.x, (j / cols) * 1.6], [q.edge, 8, 8]);
+  });
   return m.shape(key);
 }
 
@@ -208,32 +197,21 @@ export const threads =
           spin: [0, 0, Math.SQRT1_2, Math.SQRT1_2],
         });
       }
-    const lots = sets.map((copies, n) => {
-      const far = copies.map(
-        (c) => Math.abs(how.lie === 'woven' && c.spin ? c.at[0] : c.at[1]) - c.at[2] * 0.3,
-      );
-      const order = far.map((_, i) => i).sort((a, b) => far[a]! - far[b]!);
-      return {
-        far: order.map((i) => far[i]!),
-        data: many(
-          `${id}/${n}`,
-          order.map((i) => copies[i]!),
-        ),
-        wash: how.tints[Math.floor(n / kinds)]![0],
-        shape: shapes[n % kinds]!,
-      };
-    });
+    const off = ({ at, spin }: Copy): number =>
+      Math.abs(how.lie === 'woven' && spin ? at[0] : at[1]) - at[2] * 0.3;
+    const lots = sets.map((copies, n) => ({
+      many: nearby(`${id}/${n}`, copies, off),
+      wash: how.tints[Math.floor(n / kinds)]![0],
+      shape: shapes[n % kinds]!,
+    }));
     return (seen) => {
       const reach = sight(seen, 2);
       const close = seen.tall < 8;
       const open = grows(1.7, 0.7, seen.tall);
-      const pieces: Piece[] = lots.map(({ far, data, wash, shape }) => {
-        const beyond = far.findIndex((r) => r > reach);
-        return {
-          ...{ shape: close ? shape.near : shape.far, wash, outline: 0.8, fine: 0.9 },
-          many: { ...data, count: beyond < 0 ? far.length : beyond },
-        };
-      });
+      const pieces: Piece[] = lots.map(({ many, wash, shape }) => ({
+        ...{ shape: close ? shape.near : shape.far, wash, outline: 0.8, fine: 0.9 },
+        many: many(reach),
+      }));
       pieces.push({
         ...{ shape: shapes[0]!.near, wash: how.tints[0]![0], skin: open ? 'glass' : 'plain' },
         ...{ how: [open * 1.45, 1, 0, 0], outline: Math.max(0, 0.8 - open * 3) },

@@ -1,5 +1,5 @@
 import { Maker, type Piece, type Shape, type Tint, type Vec } from '@hkp/solid';
-import { type Copy, many } from '../levels/build.ts';
+import { type Copy, many, nearby } from '../levels/build.ts';
 import { roll } from '../levels/chance.ts';
 import type { Form } from './form.ts';
 import { sight } from './tiles.ts';
@@ -115,26 +115,21 @@ export const combs =
         14,
       )
       .shape(`${id}/stem`);
-    const lots = sets.map((copies, i) => {
-      copies.sort((a, b) => Math.hypot(a.at[0], a.at[1]) - Math.hypot(b.at[0], b.at[1]));
-      return {
-        far: copies.map((p) => Math.hypot(p.at[0], p.at[1])),
-        data: many(`${id}/${i}`, copies),
-        shape: i % 2 ? plain : hooked,
-        wash: how.tints[i >> 1]!,
-      };
-    });
+    const lots = sets.map((copies, i) => ({
+      many: nearby(`${id}/${i}`, copies, (c) => Math.hypot(c.at[0], c.at[1])),
+      shape: i % 2 ? plain : hooked,
+      wash: how.tints[i >> 1]!,
+    }));
     const rods = many(`${id}/stems`, stems);
     return (seen) => {
       const reach = sight(seen, 1) + long;
       return [
-        ...lots.map(({ far, data, shape, wash }): Piece => {
-          const beyond = far.findIndex((r) => r > reach);
-          return {
-            ...{ shape, wash, many: { ...data, count: beyond < 0 ? far.length : beyond } },
+        ...lots.map(
+          ({ many, shape, wash }): Piece => ({
+            ...{ shape, wash, many: many(reach) },
             ...{ fine: thick * 1.4, outline: thick * seen.px > 5 ? 0.8 : 0 },
-          };
-        }),
+          }),
+        ),
         { shape: rod, many: rods, wash: how.wash, fine: stem, outline: 0.9 },
       ];
     };

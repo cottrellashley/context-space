@@ -256,7 +256,7 @@ export function taper(
   );
 }
 /** Brings a drawing to the size of one, and its facings with it. `by` is what the steps go by. */
-export function fitted(data: Float32Array, ux: number, uy: number, x0 = 0, by = ux): Float32Array {
+export function fitted(data: Float32Array, ux: number, uy: number, x0 = 0, by = ux): void {
   for (let i = 0; i < data.length; i += 14) {
     data[i] = (data[i]! - x0) * ux;
     data[i + 1] = data[i + 1]! * uy;
@@ -267,7 +267,6 @@ export function fitted(data: Float32Array, ux: number, uy: number, x0 = 0, by = 
       for (let c = 0; c < 3; c++) data[i + o + c] = n[c]!;
     }
   }
-  return data;
 }
 
 function drawn(name: string, b: Beast, fine: boolean): Shape {
