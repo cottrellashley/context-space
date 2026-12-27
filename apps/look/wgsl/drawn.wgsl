@@ -75,8 +75,9 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
     // how far apart two neighbouring pixels lie on this face
     let wx = way(v.uv + vec2f(1.0 / F.size.x, 0.0)); let wy = way(v.uv + vec2f(0.0, 1.0 / F.size.y));
     let ax = wx * (dot(rel, round_) / min(dot(wx, round_), -0.02)) - rel; let ay = wy * (dot(rel, round_) / min(dot(wy, round_), -0.02)) - rel;
-    // seen from space, all lines run round the globe from west to east
-    let axis = vec3f(0.0, cos(MIDDLE.y), sin(MIDDLE.y)); let turns = ruled(dot(p, axis), length(vec2f(dot(ax, axis), dot(ay, axis))), much * 0.9, p, 5.0) * wide;
+    // seen from space, all lines run round the globe from west to east, and rise over the clouds
+    let axis = vec3f(0.0, cos(MIDDLE.y), sin(MIDDLE.y)); var heap = 0.0; if (wide > 0.0) { for (var i = 0; i < 12; i++) { let a = f32(i) * 2.39996; heap += (1.0 - cloud_open(v.uv + vec2f(cos(a), sin(a)) * sqrt(f32(i) + 0.5) * 3.2 * k / F.size)) / 12.0; } }
+    let turns = ruled(dot(p, axis) + heap * 190000.0, length(vec2f(dot(ax, axis), dot(ay, axis))), much * 0.9, p, 6.0) * wide;
     let high = select(p.z, above_sea(p), far > 3000.0);
     if (wide >= 1.0) { line_ = turns; }
     else if (sea) {
@@ -107,7 +108,7 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
     line_ = max(line_, rim * mix(1.0, 0.75, page));
   }
   // clouds: bare paper with a line round them, and shade that follows their bellies. They hide the lines behind them
-  if (cloud > 0.02) {
+  if (cloud > 0.02 && lofty < 90000.0) {
     let o = 2.0 * k / F.size; let grow = vec2f(cloud_open(v.uv + vec2f(o.x, 0.0)) - cloud_open(v.uv - vec2f(o.x, 0.0)), cloud_open(v.uv + vec2f(0.0, o.y)) - cloud_open(v.uv - vec2f(0.0, o.y)));
     let body = eased(0.20, 0.70, cloud); let rim = clamp(length(grow) * 1.5 - 0.10, 0.0, 1.0) * eased(0.10, 0.35, cloud) * eased(0.97, 0.70, cloud); let near_ = eased(90000.0, 12000.0, cloud_way);
     let spot_ = toward * cloud_way; let e = asin(clamp(toward.z, -1.0, 1.0));
@@ -122,8 +123,8 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   var day = PAPER * mix(vec3f(1.0), hue, clamp(strength, 0.0, 1.1)) * mix(1.0, depth_, mix(0.75, 1.0, fill)) * cool + 0.016 * tooth;
   let pen = mix(mix(INK, INK * 0.6 + 0.16 * hue * vec3f(0.9, 0.55, 0.45), 0.55), vec3f(0.36, 0.42, 0.58), 1.0 - air); day = mix(day, pen, clamp(line_, 0.0, 1.0) * mix(0.45, 0.94, air));
   // on the dark page
-  let shine = clamp(hue, vec3f(0.0), vec3f(2.2)); var night = NIGHT + shine * step_ * vec3f(0.46, 0.46, 0.50) * mix(1.0, 0.8, fill) + 0.006 * tooth;
-  night = mix(night, mix(CHALK, shine, 0.45) * (0.40 + 0.75 * tone), clamp(line_, 0.0, 1.0) * mix(0.35, 0.9, air) * eased(0.0, 0.10, tone + 0.03));
+  let shine = clamp(hue, vec3f(0.0), vec3f(2.2)); var night = NIGHT + shine * step_ * vec3f(0.58, 0.58, 0.62) * mix(1.0, 0.8, fill) + 0.006 * tooth;
+  night = mix(night, mix(CHALK, shine, 0.45) * (0.35 + 1.0 * tone), clamp(line_, 0.0, 1.0) * mix(0.35, 0.9, air) * eased(0.0, 0.10, tone + 0.03));
   // the two meet at dusk, when the paper has grown as dark as the ink
   let out = mix(day, night, page);
   return vec4f(pow(max(out, vec3f(0.0)), vec3f(2.2)), 1.0);

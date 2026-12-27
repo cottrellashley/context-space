@@ -20,19 +20,20 @@ fn cloud_at(v: vec3f, high: f32, over: vec2f, wide: f32, fair: f32, fine: bool) 
   let q = ROLLED * v; let lod = clamp(log2(max(wide, 1.0) / 118.0), 0.0, 5.0);
   let vast = textureSampleLevel(roll_map, smooth_round, q / 410000.0, clamp(log2(max(wide, 1.0) / 3200.0), 0.0, 5.0));
   let wild = eased(0.30, 0.72, vast.a); let low_share = over.x * (1.0 - 0.7 * eased(0.40, 0.70, over.y));
+  // from far away the picture of the day says it all, and no rolling shape is needed
+  let plainly = eased(2500.0, 14000.0, wide); if (plainly >= 1.0 && over.x < 0.01) { return 0.0; }
   var cover: f32; var shape: f32;
   if (high < MID) {
-    cover = clamp(max(low_share * (0.55 + 0.75 * wild), fair * (0.20 + 0.80 * wild)), 0.0, 1.0); let tower = eased(0.6, 0.9, over.x) * eased(0.45, 0.75, over.y);
+    cover = clamp(max(low_share * mix(0.55 + 0.75 * wild, 1.0, plainly), fair * (0.20 + 0.80 * wild) * (1.0 - plainly)), 0.0, 1.0); let tower = eased(0.6, 0.9, over.x) * eased(0.45, 0.75, over.y);
     let top = LOW + mix(500.0, 2300.0, cover); let x = (high - LOW) / (top - LOW); shape = eased(0.0, 0.10, x) * max(eased(1.05, 0.35, x), tower); cover = max(cover, tower);
   } else {
-    cover = over.x * eased(0.18, 0.55, over.y) * (0.6 + 0.6 * wild); let mid = mix(4200.0, 9200.0, over.y); let half = 900.0 + 2300.0 * over.x; shape = eased(half, half * 0.35, abs(high - mid));
+    cover = over.x * eased(0.18, 0.55, over.y) * mix(0.6 + 0.6 * wild, 1.0, plainly); let mid = mix(4200.0, 9200.0, over.y); let half = 900.0 + 2300.0 * over.x; shape = eased(half, half * 0.35, abs(high - mid));
   }
+  let smooth_ = pow(cover, 1.5) * shape * select(0.45, 0.07, high < MID); if (plainly >= 1.0) { return smooth_; }
   if (cover < 0.02 || shape <= 0.0) { return 0.0; }
-  let broad = textureSampleLevel(roll_map, smooth_round, q / 15000.0, lod); 
-  // from far away the picture of the day says it all, and the rolling shapes only roughen its edges
-  let s = mix(mix(broad.r, vast.r, 0.32 + 0.4 * clamp(lod * 0.4, 0.0, 1.0)), 0.72, 0.75 * eased(4000.0, 26000.0, wide));
+  let broad = textureSampleLevel(roll_map, smooth_round, q / 15000.0, lod);  let s = mix(broad.r, vast.r, 0.32 + 0.4 * clamp(lod * 0.4, 0.0, 1.0));
   var d = clamp((s * shape - (1.0 - cover) * 0.92) / max(cover * 0.55, 0.06), 0.0, 1.0);
-  if (d <= 0.0 || !fine) { return d; }
+  d = mix(d, smooth_, plainly); if (d <= 0.0 || !fine) { return d; }
   if (wide < 900.0) {
     let small = textureSampleLevel(roll_map, smooth_round, q / 3100.0, clamp(log2(max(wide, 1.0) / 25.0), 0.0, 5.0)); let e = mix(small.g, small.b, 0.4) * eased(900.0, 200.0, wide);
     d = clamp((d - e * 0.42 * (1.0 - d * 0.6)) / (1.0 - e * 0.30), 0.0, 1.0);
