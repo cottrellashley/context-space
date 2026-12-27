@@ -20,7 +20,8 @@ import numpy as np
 import shapefile
 import tifffile
 from shapely.affinity import scale
-from shapely.geometry import Polygon, box, shape
+from shapely.geometry import LineString, Point, Polygon, box, shape
+from shapely.ops import linemerge, unary_union
 
 LON, LAT = -75.15, 39.95
 EAST = 111320 * math.cos(math.radians(LAT))
@@ -66,6 +67,42 @@ def rows(name, title, area, within, fine, small, narrow):
     return out
 
 
+def middle(folder, name, title, area):
+    """The course of a river, in stretches that each have one width: twice the way from the middle to the nearer bank."""
+    r = shapefile.Reader(f"{folder}/Shape/NHDFlowline.shp")
+    at = [f[0].lower() for f in r.fields[1:]].index("gnis_name")
+    own = [LineString([p[:2] for p in s.shape.points]) for s in r.iterShapeRecords() if s.record[at] == title]
+    whole = linemerge(unary_union(own))
+    line = max(getattr(whole, "geoms", [whole]), key=lambda g: g.length)
+    near = line.intersection(box(LON - 0.52, LAT - 0.4, LON + 0.52, LAT + 0.4))
+    line = max(getattr(near, "geoms", [near]), key=lambda g: g.length)
+    line = scale(line, EAST / NORTH, 1, origin=(LON, LAT))
+    # small islands do not make a river narrow
+    bank = scale(Polygon(area.exterior), EAST / NORTH, 1, origin=(LON, LAT)).simplify(5 / NORTH).boundary
+    line = line.simplify(40 / NORTH)
+    step = 400 / NORTH
+    at_step = [line.interpolate(step * i) for i in range(int(line.length / step) + 1)]
+    wide = [2 * p.distance(bank) * NORTH for p in at_step]
+    wide = [sorted(wide[max(0, i - 4) : i + 5])[len(wide[max(0, i - 4) : i + 5]) // 2] for i in range(len(wide))]
+    out, start = [], 0
+    for i in range(1, len(at_step) + 1):
+        part = wide[start:i]
+        if i < len(at_step) and max(*part, wide[i]) < 1.6 * min(*part, wide[i]):
+            continue
+        end = min(i, len(at_step) - 1)
+        if end > start:
+            course = LineString(at_step[start : end + 1]).simplify(45 / NORTH)
+            course = scale(course, NORTH / EAST, 1, origin=(LON, LAT))
+            out.append({
+                "id": f"{name}-{len(out) + 1}", "name": f"The {title}", "cover": "river",
+                "wide": max(20, round(sum(part) / len(part) / 10) * 10),
+                "along": [[round(x, 5), round(y, 5)] for x, y in course.coords],
+                "sure": "modelled", "sources": ["nhd"], "note": NOTE,
+            })
+        start = i
+    return out
+
+
 def heights(tifs, half, cell):
     """The mean height of each cell, in whole metres, in rows from the north-west corner."""
     n = round(2 * half / cell)
@@ -97,7 +134,15 @@ def main(delaware, schuylkill, root, *tifs):
     with open(where, encoding="utf-8") as f:
         d = json.load(f)
     both = rivers((delaware, schuylkill))
+    courses = [
+        *middle(delaware, "delaware-river", "Delaware River", both["delaware"]),
+        *middle(schuylkill, "schuylkill-river", "Schuylkill River", both["schuylkill"]),
+    ]
+    print(len(courses), "stretches,", sum(len(c["along"]) for c in courses), "points")
     for s in d["settings"]:
+        reach = (LON, LAT, 6000 / NORTH if s["id"] == "philadelphia-town" else 1)
+        near = [c for c in courses if LineString(c["along"]).distance(Point(reach[:2])) < reach[2]]
+        s["lines"] = [*near, *(x for x in s.get("lines", []) if "nhd" not in x["sources"])]
         town = s["id"] == "philadelphia-town"
         size = (4000, 15, 20000, 30) if town else (42000, 70, 250000, 45)
         old = [a for a in s.get("areas", []) if "nhd" not in a["sources"]]

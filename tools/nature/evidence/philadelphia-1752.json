@@ -123,8 +123,54 @@
      ]
     },
     {
-     "cover": "marsh",
+     "cover": "road",
      "rank": 2,
+     "share": 0,
+     "across": [
+      10,
+      15
+     ],
+     "lies": "any",
+     "ground": "mud",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "The roads out of the town. They lie only where they are drawn. The numbers are guesses.",
+     "holds": [
+      {
+       "kind": "farm-cart-colonial",
+       "many": [
+        10,
+        60
+       ]
+      },
+      {
+       "kind": "horse-colonial",
+       "many": [
+        20,
+        90
+       ]
+      },
+      {
+       "kind": "pennsylvania-farmer",
+       "many": [
+        20,
+        120
+       ]
+      },
+      {
+       "kind": "philadelphia-townsperson",
+       "many": [
+        20,
+        150
+       ]
+      }
+     ]
+    },
+    {
+     "cover": "marsh",
+     "rank": 3,
      "share": 0.04,
      "across": [
       50,
@@ -177,7 +223,7 @@
     },
     {
      "cover": "town",
-     "rank": 3,
+     "rank": 4,
      "share": 0.24,
      "across": [
       90,
@@ -309,7 +355,7 @@
     },
     {
      "cover": "orchard",
-     "rank": 4,
+     "rank": 5,
      "share": 0.1,
      "across": [
       60,
@@ -378,7 +424,7 @@
     },
     {
      "cover": "pasture",
-     "rank": 5,
+     "rank": 6,
      "share": 0.2,
      "across": [
       150,
@@ -459,7 +505,7 @@
     },
     {
      "cover": "field",
-     "rank": 6,
+     "rank": 7,
      "share": 0.08,
      "across": [
       80,
@@ -534,7 +580,7 @@
     },
     {
      "cover": "scrub",
-     "rank": 7,
+     "rank": 8,
      "share": 0.07,
      "across": [
       80,
@@ -602,7 +648,7 @@
     },
     {
      "cover": "forest",
-     "rank": 8,
+     "rank": 9,
      "share": 0.06,
      "across": [
       200,
@@ -2277,6 +2323,233 @@
     }
    ],
    "lines": [
+    {
+     "id": "delaware-river-2",
+     "name": "The Delaware River",
+     "cover": "river",
+     "wide": 610,
+     "along": [
+      [
+       -75.00934,
+       40.02343
+      ],
+      [
+       -75.01692,
+       40.0193
+      ],
+      [
+       -75.02123,
+       40.01793
+      ],
+      [
+       -75.03494,
+       40.01551
+      ],
+      [
+       -75.04714,
+       40.01022
+      ],
+      [
+       -75.05057,
+       40.00782
+      ],
+      [
+       -75.05562,
+       40.00179
+      ],
+      [
+       -75.06244,
+       39.9884
+      ],
+      [
+       -75.07185,
+       39.98046
+      ],
+      [
+       -75.08026,
+       39.97739
+      ],
+      [
+       -75.09386,
+       39.97468
+      ],
+      [
+       -75.10696,
+       39.9708
+      ],
+      [
+       -75.1193,
+       39.96563
+      ],
+      [
+       -75.13038,
+       39.95908
+      ],
+      [
+       -75.13281,
+       39.95601
+      ],
+      [
+       -75.13516,
+       39.94907
+      ],
+      [
+       -75.13673,
+       39.93476
+      ],
+      [
+       -75.13574,
+       39.92767
+      ],
+      [
+       -75.12976,
+       39.9141
+      ],
+      [
+       -75.1296,
+       39.90696
+      ],
+      [
+       -75.13336,
+       39.89658
+      ],
+      [
+       -75.13987,
+       39.88708
+      ],
+      [
+       -75.14321,
+       39.88463
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-13",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 150,
+     "along": [
+      [
+       -75.19219,
+       40.00548
+      ],
+      [
+       -75.1918,
+       39.99846
+      ],
+      [
+       -75.19385,
+       39.99529
+      ],
+      [
+       -75.20256,
+       39.98683
+      ],
+      [
+       -75.20423,
+       39.98355
+      ],
+      [
+       -75.20168,
+       39.98064
+      ],
+      [
+       -75.19418,
+       39.97637
+      ],
+      [
+       -75.19052,
+       39.96999
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-14",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 90,
+     "along": [
+      [
+       -75.19052,
+       39.96999
+      ],
+      [
+       -75.1867,
+       39.96791
+      ],
+      [
+       -75.18154,
+       39.96191
+      ],
+      [
+       -75.17976,
+       39.95868
+      ],
+      [
+       -75.18038,
+       39.9552
+      ],
+      [
+       -75.18186,
+       39.95179
+      ],
+      [
+       -75.18445,
+       39.9489
+      ],
+      [
+       -75.19096,
+       39.94373
+      ],
+      [
+       -75.19491,
+       39.94211
+      ],
+      [
+       -75.19923,
+       39.94347
+      ],
+      [
+       -75.20364,
+       39.9432
+      ],
+      [
+       -75.20521,
+       39.94007
+      ],
+      [
+       -75.20574,
+       39.9365
+      ],
+      [
+       -75.21184,
+       39.92697
+      ],
+      [
+       -75.21215,
+       39.92348
+      ],
+      [
+       -75.20915,
+       39.92101
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
     {
      "id": "high-street-west",
      "name": "The road to the Schuylkill ferry",
@@ -7035,6 +7308,1058 @@
     }
    ],
    "lines": [
+    {
+     "id": "delaware-river-1",
+     "name": "The Delaware River",
+     "cover": "river",
+     "wide": 670,
+     "along": [
+      [
+       -74.93237,
+       40.06909
+      ],
+      [
+       -74.94451,
+       40.06366
+      ],
+      [
+       -74.95176,
+       40.05911
+      ],
+      [
+       -74.96461,
+       40.05488
+      ],
+      [
+       -74.98301,
+       40.04375
+      ],
+      [
+       -74.9951,
+       40.03277
+      ],
+      [
+       -75.00934,
+       40.02343
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "delaware-river-2",
+     "name": "The Delaware River",
+     "cover": "river",
+     "wide": 610,
+     "along": [
+      [
+       -75.00934,
+       40.02343
+      ],
+      [
+       -75.01692,
+       40.0193
+      ],
+      [
+       -75.02123,
+       40.01793
+      ],
+      [
+       -75.03494,
+       40.01551
+      ],
+      [
+       -75.04714,
+       40.01022
+      ],
+      [
+       -75.05057,
+       40.00782
+      ],
+      [
+       -75.05562,
+       40.00179
+      ],
+      [
+       -75.06244,
+       39.9884
+      ],
+      [
+       -75.07185,
+       39.98046
+      ],
+      [
+       -75.08026,
+       39.97739
+      ],
+      [
+       -75.09386,
+       39.97468
+      ],
+      [
+       -75.10696,
+       39.9708
+      ],
+      [
+       -75.1193,
+       39.96563
+      ],
+      [
+       -75.13038,
+       39.95908
+      ],
+      [
+       -75.13281,
+       39.95601
+      ],
+      [
+       -75.13516,
+       39.94907
+      ],
+      [
+       -75.13673,
+       39.93476
+      ],
+      [
+       -75.13574,
+       39.92767
+      ],
+      [
+       -75.12976,
+       39.9141
+      ],
+      [
+       -75.1296,
+       39.90696
+      ],
+      [
+       -75.13336,
+       39.89658
+      ],
+      [
+       -75.13987,
+       39.88708
+      ],
+      [
+       -75.14321,
+       39.88463
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "delaware-river-3",
+     "name": "The Delaware River",
+     "cover": "river",
+     "wide": 1000,
+     "along": [
+      [
+       -75.14321,
+       39.88463
+      ],
+      [
+       -75.14761,
+       39.88339
+      ],
+      [
+       -75.16155,
+       39.88348
+      ],
+      [
+       -75.17089,
+       39.88286
+      ],
+      [
+       -75.18913,
+       39.87969
+      ],
+      [
+       -75.1974,
+       39.87645
+      ],
+      [
+       -75.21125,
+       39.8668
+      ],
+      [
+       -75.23636,
+       39.8571
+      ],
+      [
+       -75.25404,
+       39.85235
+      ],
+      [
+       -75.27666,
+       39.84763
+      ],
+      [
+       -75.28132,
+       39.84732
+      ],
+      [
+       -75.29979,
+       39.84922
+      ],
+      [
+       -75.31381,
+       39.84873
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "delaware-river-4",
+     "name": "The Delaware River",
+     "cover": "river",
+     "wide": 1300,
+     "along": [
+      [
+       -75.31381,
+       39.84873
+      ],
+      [
+       -75.32778,
+       39.84761
+      ],
+      [
+       -75.33679,
+       39.84562
+      ],
+      [
+       -75.34916,
+       39.84059
+      ],
+      [
+       -75.40345,
+       39.80638
+      ],
+      [
+       -75.44819,
+       39.78679
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-1",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 70,
+     "along": [
+      [
+       -75.67,
+       40.24478
+      ],
+      [
+       -75.66531,
+       40.24487
+      ],
+      [
+       -75.65735,
+       40.24137
+      ],
+      [
+       -75.65269,
+       40.24172
+      ],
+      [
+       -75.64837,
+       40.24074
+      ],
+      [
+       -75.63188,
+       40.23424
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-2",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 90,
+     "along": [
+      [
+       -75.63188,
+       40.23424
+      ],
+      [
+       -75.61934,
+       40.22961
+      ],
+      [
+       -75.61723,
+       40.2264
+      ],
+      [
+       -75.61416,
+       40.22384
+      ],
+      [
+       -75.60999,
+       40.2235
+      ],
+      [
+       -75.60572,
+       40.22485
+      ],
+      [
+       -75.60335,
+       40.22773
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-3",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 60,
+     "along": [
+      [
+       -75.60335,
+       40.22773
+      ],
+      [
+       -75.60719,
+       40.23376
+      ],
+      [
+       -75.60623,
+       40.23706
+      ],
+      [
+       -75.60195,
+       40.23788
+      ],
+      [
+       -75.59745,
+       40.23694
+      ],
+      [
+       -75.58859,
+       40.21669
+      ],
+      [
+       -75.58422,
+       40.21044
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-4",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 100,
+     "along": [
+      [
+       -75.58422,
+       40.21044
+      ],
+      [
+       -75.58178,
+       40.2074
+      ],
+      [
+       -75.57922,
+       40.20049
+      ],
+      [
+       -75.57329,
+       40.195
+      ],
+      [
+       -75.56901,
+       40.19395
+      ],
+      [
+       -75.56513,
+       40.19576
+      ],
+      [
+       -75.56249,
+       40.19854
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-5",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 60,
+     "along": [
+      [
+       -75.56249,
+       40.19854
+      ],
+      [
+       -75.56293,
+       40.20204
+      ],
+      [
+       -75.56471,
+       40.20537
+      ],
+      [
+       -75.56434,
+       40.20887
+      ],
+      [
+       -75.56028,
+       40.20939
+      ],
+      [
+       -75.55715,
+       40.20679
+      ],
+      [
+       -75.55523,
+       40.20351
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-6",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 80,
+     "along": [
+      [
+       -75.55523,
+       40.20351
+      ],
+      [
+       -75.54928,
+       40.1899
+      ],
+      [
+       -75.54682,
+       40.18695
+      ],
+      [
+       -75.54573,
+       40.18345
+      ],
+      [
+       -75.54161,
+       40.177
+      ],
+      [
+       -75.53855,
+       40.1744
+      ],
+      [
+       -75.53111,
+       40.17003
+      ],
+      [
+       -75.52842,
+       40.16725
+      ],
+      [
+       -75.52761,
+       40.16371
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-7",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 120,
+     "along": [
+      [
+       -75.52761,
+       40.16371
+      ],
+      [
+       -75.52686,
+       40.16017
+      ],
+      [
+       -75.5268,
+       40.1495
+      ],
+      [
+       -75.52331,
+       40.14741
+      ],
+      [
+       -75.51906,
+       40.14806
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-8",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 80,
+     "along": [
+      [
+       -75.51906,
+       40.14806
+      ],
+      [
+       -75.51585,
+       40.15467
+      ],
+      [
+       -75.51348,
+       40.15775
+      ],
+      [
+       -75.50963,
+       40.1595
+      ],
+      [
+       -75.50502,
+       40.15973
+      ],
+      [
+       -75.50131,
+       40.15786
+      ],
+      [
+       -75.50111,
+       40.1544
+      ],
+      [
+       -75.50916,
+       40.14567
+      ],
+      [
+       -75.51046,
+       40.14222
+      ],
+      [
+       -75.51035,
+       40.13866
+      ],
+      [
+       -75.50885,
+       40.13564
+      ],
+      [
+       -75.50595,
+       40.13291
+      ],
+      [
+       -75.49429,
+       40.12689
+      ],
+      [
+       -75.49005,
+       40.12568
+      ],
+      [
+       -75.48113,
+       40.12679
+      ],
+      [
+       -75.47239,
+       40.12915
+      ],
+      [
+       -75.46386,
+       40.12625
+      ],
+      [
+       -75.46139,
+       40.12342
+      ],
+      [
+       -75.46223,
+       40.11993
+      ],
+      [
+       -75.46998,
+       40.11629
+      ],
+      [
+       -75.47137,
+       40.11289
+      ],
+      [
+       -75.47047,
+       40.10954
+      ],
+      [
+       -75.46818,
+       40.10647
+      ],
+      [
+       -75.46477,
+       40.104
+      ],
+      [
+       -75.46055,
+       40.10311
+      ],
+      [
+       -75.44365,
+       40.10921
+      ],
+      [
+       -75.43454,
+       40.11091
+      ],
+      [
+       -75.42988,
+       40.11082
+      ],
+      [
+       -75.4214,
+       40.108
+      ],
+      [
+       -75.41683,
+       40.10831
+      ],
+      [
+       -75.4043,
+       40.1131
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-9",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 120,
+     "along": [
+      [
+       -75.4043,
+       40.1131
+      ],
+      [
+       -75.39615,
+       40.11659
+      ],
+      [
+       -75.39178,
+       40.11771
+      ],
+      [
+       -75.38244,
+       40.11833
+      ],
+      [
+       -75.37338,
+       40.11672
+      ],
+      [
+       -75.35947,
+       40.11594
+      ],
+      [
+       -75.35508,
+       40.11473
+      ],
+      [
+       -75.34311,
+       40.10981
+      ],
+      [
+       -75.32996,
+       40.10624
+      ],
+      [
+       -75.32597,
+       40.10452
+      ],
+      [
+       -75.32161,
+       40.09833
+      ],
+      [
+       -75.32087,
+       40.08757
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-10",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 80,
+     "along": [
+      [
+       -75.32087,
+       40.08757
+      ],
+      [
+       -75.32055,
+       40.08399
+      ],
+      [
+       -75.31468,
+       40.07427
+      ],
+      [
+       -75.30753,
+       40.06967
+      ],
+      [
+       -75.30293,
+       40.06908
+      ],
+      [
+       -75.29838,
+       40.06969
+      ],
+      [
+       -75.28515,
+       40.0731
+      ],
+      [
+       -75.28102,
+       40.07206
+      ],
+      [
+       -75.27572,
+       40.06621
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-11",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 120,
+     "along": [
+      [
+       -75.27572,
+       40.06621
+      ],
+      [
+       -75.25901,
+       40.04892
+      ],
+      [
+       -75.24868,
+       40.04162
+      ],
+      [
+       -75.24296,
+       40.0361
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-12",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 70,
+     "along": [
+      [
+       -75.24296,
+       40.0361
+      ],
+      [
+       -75.23299,
+       40.02857
+      ],
+      [
+       -75.21755,
+       40.02047
+      ],
+      [
+       -75.21155,
+       40.01496
+      ],
+      [
+       -75.20787,
+       40.01273
+      ],
+      [
+       -75.19546,
+       40.00776
+      ],
+      [
+       -75.19219,
+       40.00548
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-13",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 150,
+     "along": [
+      [
+       -75.19219,
+       40.00548
+      ],
+      [
+       -75.1918,
+       39.99846
+      ],
+      [
+       -75.19385,
+       39.99529
+      ],
+      [
+       -75.20256,
+       39.98683
+      ],
+      [
+       -75.20423,
+       39.98355
+      ],
+      [
+       -75.20168,
+       39.98064
+      ],
+      [
+       -75.19418,
+       39.97637
+      ],
+      [
+       -75.19052,
+       39.96999
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-14",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 90,
+     "along": [
+      [
+       -75.19052,
+       39.96999
+      ],
+      [
+       -75.1867,
+       39.96791
+      ],
+      [
+       -75.18154,
+       39.96191
+      ],
+      [
+       -75.17976,
+       39.95868
+      ],
+      [
+       -75.18038,
+       39.9552
+      ],
+      [
+       -75.18186,
+       39.95179
+      ],
+      [
+       -75.18445,
+       39.9489
+      ],
+      [
+       -75.19096,
+       39.94373
+      ],
+      [
+       -75.19491,
+       39.94211
+      ],
+      [
+       -75.19923,
+       39.94347
+      ],
+      [
+       -75.20364,
+       39.9432
+      ],
+      [
+       -75.20521,
+       39.94007
+      ],
+      [
+       -75.20574,
+       39.9365
+      ],
+      [
+       -75.21184,
+       39.92697
+      ],
+      [
+       -75.21215,
+       39.92348
+      ],
+      [
+       -75.20915,
+       39.92101
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-15",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 160,
+     "along": [
+      [
+       -75.20915,
+       39.92101
+      ],
+      [
+       -75.20447,
+       39.9209
+      ],
+      [
+       -75.20178,
+       39.91876
+      ],
+      [
+       -75.20566,
+       39.91226
+      ],
+      [
+       -75.20925,
+       39.9106
+      ],
+      [
+       -75.21386,
+       39.91031
+      ],
+      [
+       -75.21558,
+       39.90726
+      ],
+      [
+       -75.21376,
+       39.90031
+      ],
+      [
+       -75.21112,
+       39.89735
+      ],
+      [
+       -75.20758,
+       39.89513
+      ],
+      [
+       -75.19848,
+       39.89338
+      ],
+      [
+       -75.19524,
+       39.89096
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
+    {
+     "id": "schuylkill-river-16",
+     "name": "The Schuylkill River",
+     "cover": "river",
+     "wide": 200,
+     "along": [
+      [
+       -75.19524,
+       39.89096
+      ],
+      [
+       -75.1949,
+       39.88749
+      ]
+     ],
+     "sure": "modelled",
+     "sources": [
+      "nhd"
+     ],
+     "note": "The banks of today, from a survey. In 1752 the west bank of the Delaware by the town lay up to about 150 metres further west, at Water Street, and marshes that are filled in now lay along both rivers."
+    },
     {
      "id": "high-street-west",
      "name": "The road to the Schuylkill ferry",

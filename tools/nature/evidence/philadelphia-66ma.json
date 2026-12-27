@@ -632,70 +632,61 @@
     "kpg-date"
    ],
    "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
-   "areas": [
+   "lines": [
     {
      "id": "warm-sea",
      "name": "The warm sea",
      "cover": "sea",
-     "rings": [
+     "wide": 60000,
+     "along": [
       [
-       [
-        -75.75,
-        39.42
-       ],
-       [
-        -75.58,
-        39.6
-       ],
-       [
-        -75.36,
-        39.72
-       ],
-       [
-        -75.2,
-        39.8
-       ],
-       [
-        -75.06,
-        39.9
-       ],
-       [
-        -74.93,
-        39.98
-       ],
-       [
-        -74.82,
-        40.1
-       ],
-       [
-        -74.66,
-        40.2
-       ],
-       [
-        -74.5,
-        40.36
-       ],
-       [
-        -74.0,
-        40.36
-       ],
-       [
-        -74.0,
-        39.2
-       ],
-       [
-        -75.75,
-        39.2
-       ],
-       [
-        -75.75,
-        39.42
-       ]
+       -75.952,
+       38.86
+      ],
+      [
+       -75.502,
+       39.23
+      ],
+      [
+       -75.332,
+       39.41
+      ],
+      [
+       -75.112,
+       39.53
+      ],
+      [
+       -74.952,
+       39.61
+      ],
+      [
+       -74.812,
+       39.71
+      ],
+      [
+       -74.682,
+       39.79
+      ],
+      [
+       -74.572,
+       39.91
+      ],
+      [
+       -74.412,
+       40.01
+      ],
+      [
+       -74.252,
+       40.17
+      ],
+      [
+       -73.802,
+       40.51
       ]
      ],
      "sure": "guess",
      "sources": [],
-     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland."
+     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland. It is written as a line 60 kilometres wide, whose north-western side is the shore."
     }
    ]
   },
@@ -1314,70 +1305,61 @@
     "known"
    ],
    "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
-   "areas": [
+   "lines": [
     {
      "id": "warm-sea",
      "name": "The warm sea",
      "cover": "sea",
-     "rings": [
+     "wide": 60000,
+     "along": [
       [
-       [
-        -75.75,
-        39.42
-       ],
-       [
-        -75.58,
-        39.6
-       ],
-       [
-        -75.36,
-        39.72
-       ],
-       [
-        -75.2,
-        39.8
-       ],
-       [
-        -75.06,
-        39.9
-       ],
-       [
-        -74.93,
-        39.98
-       ],
-       [
-        -74.82,
-        40.1
-       ],
-       [
-        -74.66,
-        40.2
-       ],
-       [
-        -74.5,
-        40.36
-       ],
-       [
-        -74.0,
-        40.36
-       ],
-       [
-        -74.0,
-        39.2
-       ],
-       [
-        -75.75,
-        39.2
-       ],
-       [
-        -75.75,
-        39.42
-       ]
+       -75.952,
+       38.86
+      ],
+      [
+       -75.502,
+       39.23
+      ],
+      [
+       -75.332,
+       39.41
+      ],
+      [
+       -75.112,
+       39.53
+      ],
+      [
+       -74.952,
+       39.61
+      ],
+      [
+       -74.812,
+       39.71
+      ],
+      [
+       -74.682,
+       39.79
+      ],
+      [
+       -74.572,
+       39.91
+      ],
+      [
+       -74.412,
+       40.01
+      ],
+      [
+       -74.252,
+       40.17
+      ],
+      [
+       -73.802,
+       40.51
       ]
      ],
      "sure": "guess",
      "sources": [],
-     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland."
+     "note": "No beach is left from this time. The sea certainly lay over southern New Jersey, and its rocks run from south-west to north-east. The shore is drawn along them, about nine kilometres from where the town is now. It may have been further inland. It is written as a line 60 kilometres wide, whose north-western side is the shore."
     }
    ]
   }

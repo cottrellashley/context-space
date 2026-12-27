@@ -1,5 +1,473 @@
 [
  {
+  "id": "microbial-mat",
+  "name": "Piece of microbial mat",
+  "level": "thing",
+  "across": [
+   0.005,
+   0.05
+  ],
+  "parts": [
+   {
+    "of": "mat-layer",
+    "many": [
+     5,
+     60
+    ],
+    "lie": "layer",
+    "way": true
+   },
+   {
+    "of": "water-network",
+    "many": [
+     1000000000000000000,
+     1e+22
+    ],
+    "lie": "packed"
+   }
+  ],
+  "look": "A wet skin like thin leather. In a cut it shows bands: green on top, then purple, then black.",
+  "say": "A mat is a town of microbes in layers. Those on top live on light, and those below live on what the upper ones leave.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#4d6b46",
+   "#8a7a3c",
+   "#3b3a30",
+   "#7a4f58"
+  ]
+ },
+ {
+  "id": "mat-layer",
+  "name": "Layer of a mat",
+  "level": "tissue",
+  "across": [
+   0.0001,
+   0.001
+  ],
+  "parts": [
+   {
+    "of": "bacterium",
+    "many": [
+     100000,
+     1000000000
+    ],
+    "lie": "packed",
+    "way": true
+   },
+   {
+    "of": "mud-floc",
+    "many": [
+     10,
+     100000
+    ],
+    "lie": "scattered"
+   }
+  ],
+  "look": "Threads and dots of cells in clear slime, with grains of sand caught between them.",
+  "say": "The cells hold together with a slime that they make themselves. It keeps them wet and shields them from the sun.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#5b7a4a",
+   "#6f6a40"
+  ]
+ },
+ {
+  "id": "limestone",
+  "name": "Piece of limestone",
+  "level": "thing",
+  "across": [
+   0.03,
+   0.2
+  ],
+  "parts": [
+   {
+    "of": "lime-grain",
+    "many": [
+     10000,
+     100000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Pale and dense, with fine wavy bands. Vinegar makes it fizz.",
+  "say": "Nearly all limestone comes from living things that took lime out of the water.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#b9b09a",
+   "#d3ccb8",
+   "#8f8876"
+  ]
+ },
+ {
+  "id": "lime-grain",
+  "name": "Grain of lime",
+  "level": "tissue",
+  "across": [
+   0.0001,
+   0.001
+  ],
+  "parts": [
+   {
+    "of": "lime-crystal",
+    "many": [
+     1000,
+     10000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Small cloudy grain, made of many tiny crystals set close together.",
+  "say": "A grain of lime mud may be a crumb of shell, or may have formed in warm water with the help of microbes.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#d6d0be",
+   "#bdb49c"
+  ]
+ },
+ {
+  "id": "lime-crystal",
+  "name": "Crystal of lime",
+  "level": "inside",
+  "across": [
+   0.000002,
+   0.00001
+  ],
+  "parts": [
+   {
+    "of": "aragonite-lattice",
+    "many": [
+     10000,
+     1000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Clear needle or block with flat faces.",
+  "say": "Lime comes as two crystals, calcite and aragonite. They hold the same atoms, set out in two ways.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes. Aragonite is drawn; in old rock most of it has turned to calcite."
+ },
+ {
+  "id": "basalt",
+  "name": "Piece of basalt",
+  "level": "thing",
+  "across": [
+   0.05,
+   0.2
+  ],
+  "parts": [
+   {
+    "of": "basalt-crystal",
+    "many": [
+     1000000,
+     10000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Dark, heavy and fine-grained, often with small round holes left by gas.",
+  "say": "Basalt is lava gone hard. It makes the floor of every ocean, and it made the first crust of the Earth.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#3a3a3c",
+   "#55524f",
+   "#2b2b2d"
+  ]
+ },
+ {
+  "id": "basalt-crystal",
+  "name": "Small crystal in basalt",
+  "level": "tissue",
+  "across": [
+   0.00005,
+   0.001
+  ],
+  "parts": [
+   {
+    "of": "feldspar-inner",
+    "many": [
+     100,
+     100000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Thin pale laths lying every way, with dark green and black grains between.",
+  "say": "The faster lava cools, the smaller its crystals are. In basalt most are too small to see without a lens.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes. Only the feldspar is followed down; the dark grains are pyroxene and olivine.",
+  "colours": [
+   "#8f8f8c",
+   "#3f4440"
+  ]
+ },
+ {
+  "id": "lava",
+  "name": "Piece of molten rock",
+  "level": "thing",
+  "across": [
+   0.05,
+   0.5
+  ],
+  "parts": [
+   {
+    "of": "lava-drop",
+    "many": [
+     100000,
+     10000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Glows orange where it is open. A dark skin forms on it and cracks again.",
+  "say": "The colour tells the heat: dull red is about 700 degrees, orange about 1,000 and yellow more.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#c8461e",
+   "#e88a2e",
+   "#3a2a26"
+  ]
+ },
+ {
+  "id": "lava-drop",
+  "name": "Drop of melt",
+  "level": "tissue",
+  "across": [
+   0.0001,
+   0.001
+  ],
+  "parts": [
+   {
+    "of": "melt-speck",
+    "many": [
+     1000000,
+     1000000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Smooth and glowing, with bubbles and a few first crystals.",
+  "say": "Gas in the melt comes out as bubbles, as it does in a bottle that is opened.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes.",
+  "colours": [
+   "#e88a2e"
+  ]
+ },
+ {
+  "id": "melt-speck",
+  "name": "Inside of the melt",
+  "level": "inside",
+  "across": [
+   1e-7,
+   0.000001
+  ],
+  "parts": [
+   {
+    "of": "melt-network",
+    "many": [
+     1000,
+     100000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "No pattern at all: a crowd that never holds still.",
+  "say": "A melt has no crystal order. That order comes only when it cools slowly enough.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes."
+ },
+ {
+  "id": "melt-network",
+  "name": "Loose chains in the melt",
+  "level": "molecule",
+  "across": [
+   2e-9,
+   1e-8
+  ],
+  "parts": [
+   {
+    "of": "silica-tetrahedron",
+    "many": [
+     20,
+     5000
+    ],
+    "lie": "chain",
+    "way": true
+   }
+  ],
+  "look": "Short chains and rings that break and join all the time.",
+  "say": "The longer these chains are, the stiffer the lava. Lava with short chains runs like syrup.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes."
+ },
+ {
+  "id": "skin-soft",
+  "name": "Soft skin of an animal",
+  "level": "thing",
+  "across": [
+   0.01,
+   0.05
+  ],
+  "parts": [
+   {
+    "of": "animal-skin-cell",
+    "many": [
+     100000,
+     100000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Smooth and damp, without scale or hair.",
+  "say": "For the first animals and for many swimmers there is only an outline in the rock. The skin itself is almost never kept.",
+  "sure": "modelled",
+  "sources": [
+   "known"
+  ],
+  "note": "General knowledge for the size. Counts are worked out from the sizes. For animals whose skin is hardly known. The cell is that of living animals.",
+  "colours": [
+   "#a89482",
+   "#8a7a70"
+  ]
+ },
+ {
+  "id": "stem-of-tubes",
+  "name": "Piece of a Prototaxites trunk",
+  "level": "thing",
+  "across": [
+   0.02,
+   0.1
+  ],
+  "parts": [
+   {
+    "of": "trunk-tube",
+    "many": [
+     1000000,
+     10000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Like wood at first sight, with rings. In a slice there are only small tubes running together, and no wood cells.",
+  "say": "It has rings but no wood. What living thing it belonged to is still argued about.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-prototaxites",
+   "known"
+  ],
+  "note": "The tubes are known from slices of the fossils. Counts are worked out from the sizes.",
+  "colours": [
+   "#8a7a63",
+   "#5f5445"
+  ]
+ },
+ {
+  "id": "trunk-tube",
+  "name": "Tube in the trunk",
+  "level": "cell",
+  "across": [
+   0.00001,
+   0.00005
+  ],
+  "parts": [
+   {
+    "of": "tube-wall",
+    "many": [
+     100,
+     100000
+    ],
+    "lie": "around",
+    "way": true
+   }
+  ],
+  "look": "Long clear tube with a thin wall, some with fine cross bars.",
+  "say": "Tubes wide and narrow are woven together in it. That is unlike any living plant.",
+  "sure": "modelled",
+  "sources": [
+   "wiki-prototaxites",
+   "known"
+  ],
+  "note": "General knowledge for the size, from slices of the fossil."
+ },
+ {
+  "id": "tube-wall",
+  "name": "Wall of the tube",
+  "level": "inside",
+  "across": [
+   2e-7,
+   0.000002
+  ],
+  "parts": [
+   {
+    "of": "glucose-unit",
+    "many": [
+     10000,
+     1000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "look": "Thin even wall, dark in the fossil.",
+  "say": "What the wall was made of is not known. A study of 2026 found it unlike the walls of fungi and of plants.",
+  "sure": "guess",
+  "sources": [
+   "wiki-prototaxites",
+   "known"
+  ],
+  "note": "Drawn with sugar units, as in the walls of plants and fungi. That is a guess, and the study of 2026 speaks against a near kinship with either."
+ },
+ {
   "id": "leaf-broad",
   "name": "Leaf of a broadleaf tree",
   "level": "thing",
@@ -5302,5 +5770,253 @@
    "known"
   ],
   "note": "What is here is unknown. Only the length is worked out: the root of hbar times G over c cubed, uncertain by about 1 in 100,000 because of G. It is where gravity and quantum theory should both matter, and where the usual idea of distance is expected to fail. It is not known to be a pixel or a smallest length. String theory and loop quantum gravity are among the proposals, and none has been tested."
+ },
+ {
+  "id": "ice",
+  "name": "Piece of ice",
+  "level": "thing",
+  "across": [
+   0.03,
+   0.2
+  ],
+  "parts": [
+   {
+    "of": "ice-grain",
+    "many": [
+     100,
+     1000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "colours": [
+   "#c8dde4",
+   "#a4c6d4",
+   "#eef4f5"
+  ],
+  "look": "Clear to blue, with strings of small round bubbles and faint lines where crystals meet.",
+  "say": "The bubbles are old air. In deep ice they still hold the air of the time when the snow fell.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Ice of a glacier. The count is worked out from the sizes."
+ },
+ {
+  "id": "sea-ice",
+  "name": "Piece of sea ice",
+  "level": "thing",
+  "across": [
+   0.05,
+   0.3
+  ],
+  "parts": [
+   {
+    "of": "ice-grain",
+    "many": [
+     100,
+     1000000
+    ],
+    "lie": "packed",
+    "way": true
+   },
+   {
+    "of": "sea-clear",
+    "many": [
+     1000,
+     1000000000000
+    ],
+    "lie": "scattered"
+   }
+  ],
+  "colours": [
+   "#dfe9ea",
+   "#b4ccd2",
+   "#f4f7f6"
+  ],
+  "look": "Milky and layered, damp with brine, with snow on top.",
+  "say": "Salt does not fit into ice. It is pushed out into small pockets of very salt water between the crystals.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Brine is given as sea water, though it is much more salt. Counts are worked out from the sizes."
+ },
+ {
+  "id": "snow",
+  "name": "Handful of snow",
+  "level": "thing",
+  "across": [
+   0.05,
+   0.12
+  ],
+  "parts": [
+   {
+    "of": "snow-grain",
+    "many": [
+     30000,
+     3000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "colours": [
+   "#f4f7f8",
+   "#dde6ea"
+  ],
+  "look": "White and grainy, with a faint blue in the hollows.",
+  "say": "Snow is mostly air. Each clear grain bends the light, and all of them together look white.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Old wind-packed snow, not fresh flakes."
+ },
+ {
+  "id": "snow-grain",
+  "name": "Grain of snow",
+  "level": "tissue",
+  "across": [
+   0.0003,
+   0.002
+  ],
+  "parts": [
+   {
+    "of": "ice-inner",
+    "many": [
+     1000,
+     1000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "colours": [
+   "#e8f0f2"
+  ],
+  "look": "A clear rounded grain, stuck by thin necks to its neighbours.",
+  "say": "A flake loses its arms within days. The grains then grow together, slowly, until they are ice.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "General knowledge for the size. The count is worked out."
+ },
+ {
+  "id": "ice-grain",
+  "name": "Crystal in ice",
+  "level": "tissue",
+  "across": [
+   0.001,
+   0.01
+  ],
+  "parts": [
+   {
+    "of": "ice-inner",
+    "many": [
+     1000,
+     1000000000000
+    ],
+    "lie": "packed",
+    "way": true
+   }
+  ],
+  "colours": [
+   "#d4e6ea"
+  ],
+  "look": "A clear lump with flat sides pressed against others. In polarised light each has its own colour.",
+  "say": "Under its own weight an ice crystal slowly shears like a pack of cards. That is how a glacier flows.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "General knowledge for the size; deep ice has larger crystals. The count is worked out."
+ },
+ {
+  "id": "ice-inner",
+  "name": "Inside of an ice crystal",
+  "level": "inside",
+  "across": [
+   0.000001,
+   0.00001
+  ],
+  "parts": [
+   {
+    "of": "ice-lattice",
+    "many": [
+     100000,
+     100000000000
+    ],
+    "lie": "grid",
+    "way": true
+   }
+  ],
+  "look": "Clear and empty, with now and then a speck of dust or salt.",
+  "say": "Ice is among the cleanest crystals in nature. Almost nothing but water fits into it.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "A window on the crystal, not a thing with an edge. The count is worked out from the sizes."
+ },
+ {
+  "id": "ice-lattice",
+  "name": "Rows of the ice crystal",
+  "level": "molecule",
+  "across": [
+   2e-9,
+   2e-8
+  ],
+  "parts": [
+   {
+    "of": "water-molecule",
+    "many": [
+     245,
+     245000
+    ],
+    "lie": "grid",
+    "way": true
+   }
+  ],
+  "look": "Molecules in six-sided rings, stacked in layers with open channels between.",
+  "say": "Each molecule holds four neighbours at arm's length. The gaps make ice lighter than water, so it floats.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "30.7 molecules in a cubic nanometre, from a density of 917 kilograms in a cubic metre."
+ },
+ {
+  "id": "moss-leaf",
+  "name": "Leaf of moss",
+  "level": "thing",
+  "across": [
+   0.001,
+   0.004
+  ],
+  "parts": [
+   {
+    "of": "chloroplast",
+    "many": [
+     3000,
+     300000
+    ],
+    "lie": "grid",
+    "way": true
+   }
+  ],
+  "colours": [
+   "#7f9a44",
+   "#5f7a34"
+  ],
+  "look": "A tiny clear green blade, pointed, one layer of cells thick, with green grains in each cell.",
+  "say": "A moss leaf has no veins like those of a tree. Light goes straight through to the green grains.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "It goes from the leaf to the green grains without a step for the cell. The count is a guess from some thousand cells with a few dozen each."
  }
 ]

@@ -9,6 +9,8 @@
     "./settings.json": "./src/data/settings.json",
     "./kinds.json": "./src/data/kinds.json",
     "./steps.json": "./src/data/steps.json",
+    "./zones.json": "./src/data/zones.json",
+    "./philadelphia-heights.json": "./src/data/philadelphia-heights.json",
     "./sources.json": "./src/data/sources.json"
   }
 }
