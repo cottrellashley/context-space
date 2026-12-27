@@ -98,12 +98,12 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | --- | --- |
 | The universe | One half. A chosen set of things, where and when they really were. |
 | The pages | The other half. Plates and lessons on every subject. |
-| The mini-map | A pile of slides, one for each age, with scale and complexity clearly shown. You find a type, open its kinds, click on one, and the main view goes there. |
+| The mini-map | A small chart at the bottom right, with scale and complexity clearly shown and the mind as its sky. You find a type, open its kinds, click on one, and the main view goes there. |
 | Stories | Routes through the universe, such as the making of the Earth or one person's life. |
 | Side pages | Where the two halves meet. The website stands beside the universe with its own navigation, and opens the page of whatever you chose. |
 | Lessons | Where an idea is explained, with something to experiment with. |
 | The world of the mind | What people sense, think and make. It can be open beside the universe, and the concept you are looking at joins them. |
-| Mathematics | The rules that things follow. They also generate the world as you zoom in, and drive the simulations in lessons. |
+| Mathematics | A map inside the mind. Its circled part holds the rules that things follow. They also generate the world as you zoom in, and drive the simulations in lessons. |
 
 It is a platform because these parts share one body of knowledge and keep growing with it. What exists today is the beginning.
 
@@ -123,7 +123,7 @@ The platform already has a front page, courses and lessons. These counts were ta
 
 This example shows the finished experience, from everything to one idea and out again.
 
-1. You open the mini-map and see a pile of slides, one for each age. On each slide, small things are to the left and large ones to the right, with simple things low and complex ones high. A faint field moves through the gaps.
+1. At the bottom right is a small chart of everything. Small things are to the left and large ones to the right, with simple things low and complex ones high. The mind is the sky above. A faint field moves through the gaps.
 2. You point at bodies in space, and a disc of kinds opens around it. You choose the Earth. In the main view the galaxy opens around you, then the Solar System, and the Earth grows until it fills the view.
 3. You go back through time. Continents slide apart and together under your hand.
 4. You come forward again to the last 12,000 years, and time slows. The first cities appear, then empires spread and break up.
@@ -157,7 +157,7 @@ The map of geometry and topology is the model: ideas joined by what they lean on
 
 ### The mini-map
 
-The mini-map stays in view on every page below home. It is a pile of slides, like the original front page, with the field behind. Each slide is an age. Scale runs across it and complexity runs up, both clearly marked.
+The mini-map stays in view on every page below home. It is one small chart at the bottom right, and it never gets larger. When the mind is open, it sits between the two worlds. Scale runs across it and complexity runs up, both clearly marked, with the field behind. The physical world is a mountain that rises from particles to brains, and the mind is the sky above it. A window at the summit lets you go in: from the physical world to the mind, on into mathematics, and back to the physical world.
 
 It works one level above the main view. It holds types, such as bodies in space, and not every star or town. Pointing at a type opens a disc of its kinds. Everything is true to the date, so before the Earth formed there is no Earth in the disc. Choosing a kind takes the main view there, whether it belongs to the universe or the mind. The exact layout is still being explored.
 
@@ -191,7 +191,7 @@ The border between them may take the shape of a cone narrowing to an eye, after 
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
 
-**Mathematics is the third world.** It holds the rules that the universe follows and the mind discovers. Whatever you look at can have a side in each world, and you can turn from any one to any other. From the kite you can see the rule for how charges push and pull, change it and run it, or see the storm as Franklin did. [three-worlds.md](three-worlds.md) describes how this works.
+**Mathematics is a map inside the mind.** One part of it is circled, and a line runs from there to the physical world. That part is mathematical physics, the mathematics that explains reality. The rest of mathematics has no such line. Whatever you look at can have three sides, the thing, its rule and what people have made of it, and you can turn from any one to any other. From the kite you can see the rule for how charges push and pull, change it and run it, or see the storm as Franklin did. [three-worlds.md](three-worlds.md) describes how this works.
 
 This part is still being explored. It does not claim that mind and matter are truly separate. That question stays open, as [What it all stands on](#what-it-all-stands-on) describes.
 
