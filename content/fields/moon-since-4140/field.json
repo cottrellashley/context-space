@@ -1,7 +1,7 @@
 {
   "format": "field@1",
   "name": "How new the ground of the Moon was, 4,140 million years ago",
-  "about": "How many million years before this date the ground was made anew, by a blow or by lava.",
+  "about": "How many years before this date the ground was made anew, by a blow or by lava.",
   "subjects": [
     "earth"
   ],
@@ -16,9 +16,9 @@
   "in": "moon",
   "when": "4140 Ma",
   "of": "since",
-  "unit": "million years",
+  "unit": "years",
   "off": 0,
-  "step": 0.5,
+  "step": 500000,
   "mean": "nearest",
   "net": {
     "made": "content/assets/moon-blows/bake",
@@ -34,7 +34,7 @@
       90,
       -90
     ],
-    "times": 0.1
+    "times": 100000
   },
   "grain": "5.5 km"
 }

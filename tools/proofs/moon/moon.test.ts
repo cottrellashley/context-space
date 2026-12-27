@@ -73,7 +73,7 @@ describe('the blows on the Moon', () => {
         });
         if (near) continue;
         seen++;
-        const since = (await field.value(b.up))!.is[0]!;
+        const since = (await field.value(b.up))!.is[0]! / 1e6;
         expect(Math.abs(since - (b.age - date)), `${b.wide} km, ${b.age} Ma`).toBeLessThan(0.51);
       }
     }

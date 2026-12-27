@@ -10,7 +10,7 @@ ma = [round(float(d) * 1000) for d in dates]; FLOOD = 3700      # the last date 
 SOURCE = {'title': 'Craters and basins of the young Moon, laid down in the order of their ages', 'url': 'https://github.com/cottrellashley/context-space/tree/main/content/assets/moon-blows', 'licence': 'CC0-1.0', 'version': '1', 'read': '2026-12-27'}
 WHAT = {
     'height': ('The heights of the Moon', 'How far the ground lay above or below a ball with a radius of 1,737.4 km.', {'unit': 'm', 'off': 20}, 'i16', 0.5),
-    'since': ('How new the ground of the Moon was', 'How many million years before this date the ground was made anew, by a blow or by lava.', {'unit': 'million years', 'off': 0, 'step': 0.5, 'mean': 'nearest'}, 'u16', 0.1),
+    'since': ('How new the ground of the Moon was', 'How many years before this date the ground was made anew, by a blow or by lava.', {'unit': 'years', 'off': 0, 'step': 500_000, 'mean': 'nearest'}, 'u16', 100_000),
     'lava': ('The lava plains of the Moon', 'How much of the ground was covered by lava, from 0 to 1.', {'off': 0.02, 'step': 0.02}, 'u8', 0.004)}
 for k, when in enumerate(ma):
     for of, (name, about, more, numbers, times) in WHAT.items():
