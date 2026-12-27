@@ -137,6 +137,9 @@ export const STAND = [
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   // the same, but it comes round again after so many
   float plates(vec2 x, float n) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), h = vec2(mod(i.x + g.x, n), i.y + g.y), q = g + .5 + .8 * (vec2(hash(vec3(h, 1.)), hash(vec3(h, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
+  // the same net, with the way in which it is further from the border, and how a cushion leans that lies on each of its cells
+  vec3 net(vec2 x) { vec2 i = floor(x), f = fract(x), p = vec2(1.), r = p; float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; r = p; d = k; p = q; } else if (k < e) { e = k; r = q; } } d = sqrt(d); e = sqrt(e); return vec3(e - d, p / max(d, 1e-4) - r / max(e, 1e-4)); }
+  vec2 swell(vec3 n) { return n.yz * (1. - min(n.x / .5, 1.)); } float heap(vec3 n) { float w = min(n.x, .5); return w - w * w; }
   void main() {
     // what would stand right before the eye on its way down opens, so that nothing hides the ground
     if ((kind < 3 || (kind > 4 && kind < 7)) && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
@@ -147,7 +150,7 @@ export const STAND = [
     // shadows: the darker one stays, so that two of them are no darker than one
     if (shade > 0.) { vec3 k = dark > .5 ? mix(paper, life, .16) : mix(mix(life, ink, .30), paper, .12); o = vec4(mix(vec3(1.), k, shade * exp(-far / air * 1.5)), 1.); return; }
     if (hull > 0.) { o = vec4(hazy(ink, far), 1.) * fade; return; }
-    vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0.;
+    vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0., hatch = 0.;
     if (kind == 1) { // a crown: the light catches one bunch of leaves and not the next
       bump = (fbm(Q * 9. + seed * 7.) - .5) * 1.1; float g = noise(Q * 26. + seed * 9.); c = mix(c, mix(c, paper, .4), smoothstep(.55, .8, g) * .6);
       c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(matter, ochre, .35), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * .8 * smoothstep(.1, .6, Q.y + .3 * g)); }
@@ -172,16 +175,24 @@ export const STAND = [
       if (abs(m - 60.) < 1.) { c = shade_ < 5 || own < .3 ? vec3(.11, .08, .07) : own < .7 ? vec3(.29, .18, .11) : own < .9 ? vec3(.55, .38, .2) : vec3(.6, .58, .55); bump = (fbm(vec3(Q.x * 60., Q.y * 12., Q.z * 60.)) - .5) * .7; } }
     else if (kind == 4) c = mix(c, mix(core, hi, .5), step(.35, fract(seed * 13.)) * night);
     else if (kind == 3) { // a leaf and its veins, the large ones and then finer and finer nets of them
-      vec2 u = vec2(C.x + .55, abs(C.y)); float px = max(length(fwidth(C)), 1e-9), rib = u.y - .0055 * (1.15 - u.x);
-      float N1 = lobes > .5 ? lobes * 2. : 11., s = (u.x - u.y * (lobes > .5 ? .75 : .55)) * N1, side_ = abs(fract(s) - .5) / N1 * .8;
-      float v2 = side_ - .0024 * (1. - u.y * 3.2);
+      vec2 u = vec2(C.x + .55, abs(C.y)); float px = max(length(fwidth(C)), 1e-9), thick = .0055 * (1.15 - u.x), rib = u.y - thick, down = C.y < 0. ? -1. : 1.;
+      float N1 = lobes > .5 ? lobes * 2. : 11., slant = lobes > .5 ? .75 : .55, s = (u.x - u.y * slant) * N1, side_ = abs(fract(s) - .5) / N1 * .8, thin = .0024 * (1. - u.y * 3.2);
+      float v2 = side_ - thin; vec2 away = vec2(1., -slant * down) * (fract(s) < .5 ? -.876 : .876);
       vec2 q = C + .004 * vec2(noise(vec3(C * 60., 1.)), noise(vec3(C * 60., 2.)));
-      float v3 = worley(q * vec2(46., 60.)) / 50. - .0006, v4 = worley(q * 210.) / 210. - .00014, v5 = worley(q * 900.) / 900. - .00003;
+      vec3 w3 = net(q * vec2(46., 60.)), w4 = net(q * 210.), w5 = net(q * 900.); float v3 = w3.x / 50. - .0006, v4 = w4.x / 210. - .00014, v5 = w5.x / 900. - .00003;
       float a = smoothstep(px, -px, rib), b = smoothstep(px, -px, v2), e = smoothstep(px, -px, v3) * smoothstep(.004, .0012, px), f = smoothstep(px, -px, v4) * smoothstep(.0009, .0002, px), g = smoothstep(px, -px, v5) * smoothstep(.0002, .00005, px);
       c = mix(c, mix(c, ochre, .3), .5 * noise(vec3(C * 14., 5.))); c = mix(c, mix(c, paper, .55), max(max(a, b * .9), max(e * .8, max(f * .75, g * .75)))); 
-      float skin = smoothstep(.00012, .00004, px); if (skin > 0.) { float w6 = worley(q * 2700.); c = mix(c, ink, skin * .22 * smoothstep(.22, .04, w6)); c = mix(c, mix(c, paper, .5), skin * .5 * hash(vec3(floor(q * 1300.), 3.))); }
-      bump = smoothstep(.00025, .002, px) * (.1 * smoothstep(.02, 0., v2) - .3 * smoothstep(.006, .0, v3) * smoothstep(.004, .001, px) + (fbm(vec3(C * 40., 2.)) - .5) * .4); line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .4 * smoothstep(.006, .001, px)); }
+      float skin = smoothstep(.00012, .00004, px); vec3 w6 = vec3(1., 0., 0.); if (skin > 0.) { w6 = net(q * 2700.); c = mix(c, ink, skin * .22 * smoothstep(.22, .04, w6.x)); c = mix(c, mix(c, paper, .5), skin * .5 * hash(vec3(floor(q * 1300.), 3.))); }
+      // the blade swells between the veins of every size, and the large ones are cords that lie in it
+      vec2 lie = .6 * (v2 < rib ? away : vec2(0., down)) * (1. - min(max(min(v2, rib), 0.) / .034, 1.)) + .42 * swell(w3) * smoothstep(.0022, .0006, px) + .36 * swell(w4) * smoothstep(.0005, .00014, px) + .32 * swell(w5) * smoothstep(.00012, .00003, px);
+      float r = min(side_ / thin, .97); lie = mix(lie, -away * 1.1 * r / sqrt(1. - r * r), b); r = min(u.y / thick, .97); lie = mix(lie, vec2(0., -down) * 1.1 * r / sqrt(1. - r * r) + .3 * swell(w5) * smoothstep(.00012, .00003, px), a); lie += .34 * swell(w6) * skin;
+      n = normalize(n - vec3(dot(lie, dFdx(C)), dot(lie, dFdy(C)), 0.) * 1.414 / px);
+      // fine lines run along with the veins and over what swells, and across the cords
+      float b2 = 1. - min(max(min(v2, rib), 0.) / .034, 1.), rise = .0102 * (1. - b2 * b2) + .0084 * heap(w3) + .0017 * heap(w4) + .00036 * heap(w5) + .00013 * heap(w6) * skin;
+      float over = u.x - u.y * slant + .85 * rise; over = b > .5 ? u.y * 1.2 + .8 * thin * sqrt(max(0., 1. - side_ * side_ / (thin * thin))) + rise : over; over = a > .5 ? u.x + .8 * thick * sqrt(max(0., 1. - r * r)) + rise : over;
+      float lum = dot(n, lamp), t = mix(clamp(.52 - .60 * lum, 0., .85), clamp(.04 + .34 * lum, 0., .7), dark); hatch = cut(over, t, dark > .5 ? 5. : 4.6) * smoothstep(.0045, .002, px);
+      bump = smoothstep(.00025, .002, px) * (fbm(vec3(C * 40., 2.)) - .5) * .3; line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .5 * (1. - a) * smoothstep(.006, .001, px)); }
     if (kind == 3) { c = dark > .5 ? min(c * 1.45, vec3(1.)) : mix(c, ink, .1); line = max(line, smoothstep(2.2, .8, E.x / max(fwidth(E.x), 1e-6)) * .9); }
-    vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), dark > .5 && kind == 3 ? .25 : .85); t = mix(t, ink, line * (dark > .5 ? .5 : .8)); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
+    vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), kind == 3 ? .25 * smoothstep(.002, .0045, length(fwidth(C))) : .85); t = mix(t, ink, max(line * (dark > .5 ? .5 : .8), hatch * (dark > .5 ? .4 : .72))); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
   }`,
 ] as const;
