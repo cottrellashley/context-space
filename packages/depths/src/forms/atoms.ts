@@ -7,7 +7,7 @@ import type { Matter } from './matter.ts';
 import { sight } from './tiles.ts';
 
 /** How large the ball of each atom is drawn, in ångströms: two that are bound just touch. */
-const SIZE: Readonly<Record<Kind, number>> = {
+export const SIZE: Readonly<Record<Kind, number>> = {
   H: 0.36,
   C: 0.77,
   N: 0.72,
@@ -89,4 +89,7 @@ export const atomsOf =
     };
   };
 /** Where the atoms round the reader's own are, for the clouds of their electrons. */
-export const othersOf = (matter: Matter) => (): readonly Vec[] => matter.round(6).map((a) => a.at);
+export const othersOf = (matter: Matter) => (): (() => readonly Vec[]) => {
+  const still = matter.form ? undefined : matter.round(6).map((a) => a.at);
+  return () => still ?? matter.round(6).map((a) => a.at);
+};

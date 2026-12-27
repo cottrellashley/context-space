@@ -1,4 +1,4 @@
-import type { Many } from '@hkp/solid';
+import type { Many, Vec } from '@hkp/solid';
 import type { Seen } from '../level.ts';
 import { many } from '../levels/build.ts';
 
@@ -7,9 +7,16 @@ export const sight = ({ tall, wide }: Seen, deep = 0.5): number =>
   Math.hypot(tall, wide) * 0.5 * (1 + deep / 1.5) + 1;
 
 /** The places of a piece of ground that repeats, the nearest first, as far as it is seen. The first is the middle one. */
-export function tiles(key: string, side: number, most: number): (seen: Seen) => { all: Many; others: Many } {
+export function tiles(
+  key: string,
+  side: number,
+  most: number,
+  sides: Vec = [1, 1, 1],
+): (seen: Seen) => { all: Many; others: Many } {
   const at: [number, number, number][] = [];
-  for (let i = -most; i <= most; i++) for (let j = -most; j <= most; j++) at.push([i * side, j * side, 0]);
+  const [ni, nj] = [Math.ceil(most / sides[0]), Math.ceil(most / sides[1])];
+  for (let i = -ni; i <= ni; i++)
+    for (let j = -nj; j <= nj; j++) at.push([i * side * sides[0], j * side * sides[1], 0]);
   at.sort((a, b) => Math.hypot(a[0], a[1]) - Math.hypot(b[0], b[1]));
   const far = at.map((p) => Math.hypot(p[0], p[1]));
   const copies = at.map((p) => ({ at: p, size: 1 }));

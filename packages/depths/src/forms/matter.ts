@@ -1,7 +1,9 @@
 import { add, cross, times, unit, type Vec } from '@hkp/solid';
 import crystals from '../data/crystals.json' with { type: 'json' };
+import boxes from '../data/glass.json' with { type: 'json' };
 import { roll } from '../levels/chance.ts';
 import type { Kind } from '../levels/electrons.ts';
+import type { Form } from './form.ts';
 
 /** An atom, and where it is from the one that the reader goes to, in ångströms. */
 export interface Placed {
@@ -14,7 +16,33 @@ export interface Matter {
   readonly kind: Kind;
   /** All atoms no further than that from it, and not above the face that is looked at. */
   round(far: number): readonly Placed[];
+  /** The ways to those that it shares electrons with. */
   readonly bonds: readonly Vec[];
+  /** How it is drawn when it does not lie still. */
+  readonly form?: Form;
+}
+
+/** How far the middle of an atom is from where it touches one that it shares electrons with, in ångströms. */
+const HOLDS: Partial<Readonly<Record<Kind, number>>> = {
+  H: 0.31,
+  C: 0.76,
+  N: 0.71,
+  O: 0.66,
+  Al: 1.21,
+  Si: 1.11,
+  P: 1.07,
+};
+/** The ways from an atom to those that it is bound to. A metal in a salt only lies among its neighbours. */
+export function bound(kind: Kind, near: readonly Placed[]): readonly Vec[] {
+  const own = HOLDS[kind];
+  if (!own) return [];
+  return near
+    .filter((p) => {
+      const far = Math.hypot(...p.at);
+      return far > 0.1 && far < (own + (HOLDS[p.kind] ?? -9)) * 1.18;
+    })
+    .slice(0, 4)
+    .map((p) => unit(p.at));
 }
 
 type Name = keyof typeof crystals;
@@ -31,8 +59,8 @@ export interface Cut {
   readonly swap?: readonly [from: Kind, to: Kind, share: number];
 }
 
-/** How long a bond to each is at most, from the reader's atom. */
-const BOND = 2.25;
+/** The neighbours of the reader's atom are there even above the cut, which is so high above it. */
+const [BOND, CUT] = [2.25, 0.9];
 
 const cache = new Map<string, Matter>();
 /** A crystal, cut open where the reader looks at it. */
@@ -87,13 +115,33 @@ export function crystal(cut: Cut): Matter {
   const near = fill(BOND + 0.4, 9);
   const matter: Matter = {
     kind: cut.into,
-    bonds: near
-      .slice(1)
-      .filter((p) => p.kind === 'O' && Math.hypot(...p.at) < BOND)
-      .slice(0, 4)
-      .map((p) => unit(p.at)),
-    round: (far) => fill(far, 0.9),
+    bonds: bound(cut.into, near),
+    round: (far) => fill(far, CUT),
   };
   cache.set(key, matter);
   return matter;
+}
+
+/** A glass, or rock that is molten: atoms in a box that comes again on every side, with no order in it. */
+export function glass(which: keyof typeof boxes): Matter {
+  const { side } = boxes[which];
+  const atoms = boxes[which].atoms as unknown as readonly (readonly [Kind, number, number, number])[];
+  // a silicon in the middle, so that the box comes again as far off as can be
+  const [, x, y, z] = atoms.find(
+    ([k, ...at]) => k === 'Si' && at.every((v) => Math.abs(v / side - 0.5) < 0.22),
+  )!;
+  const fill = (far: number, above: number): Placed[] => {
+    const out: Placed[] = [];
+    const n = Math.ceil(far / side);
+    for (const [kind, a, b, c] of atoms)
+      for (let i = -n; i <= n; i++)
+        for (let j = -n; j <= n; j++)
+          for (let k = -n; k <= n; k++) {
+            const at: Vec = [a - x + i * side, b - y + j * side, c - z + k * side];
+            const r = Math.hypot(...at);
+            if (r <= far && (at[2] <= above || r < BOND)) out.push({ kind, at });
+          }
+    return out.sort((p, q) => Math.hypot(...p.at) - Math.hypot(...q.at));
+  };
+  return { kind: 'Si', bonds: bound('Si', fill(BOND + 0.4, 9)), round: (far) => fill(far, CUT) };
 }
