@@ -63,7 +63,9 @@ An asset is there as strongly as the product of seven parts. Each is a number fr
 | 7 | Lens | One of its tags, or a wider one, is in the lens | None is |
 
 - What is picked, and all that it is tied to, skips 3, 4, 5 and 7. So a page can show what it talks about.
-- What has no place is as strongly there as the strongest asset that it is held by or found in.
+- What has no place is as strongly there as the strongest asset that it is held by or found in. The lens asks about the thing itself, and not about who has it.
+- While nobody knows where something was, it is not shown.
+- What is on the ground of a world is seen only while that world is held.
 - Where there is not room for all, those with the largest `across` are shown.
 - An asset can be touched when it is at least half there and has a page or words. A bare name cannot.
 
@@ -178,9 +180,10 @@ This is for an agent or a person who reads sources and adds what they find. Many
 | A tag that is not in the list, or a first tag that is a subject | A page that is not in the folder |
 | A page without a name, a first paragraph or a source, or with HTML in it | |
 | A link in a page to an asset, page, lesson, plate, simulation or figure that isn't here | |
+| A simulation of something that the engine does not have, or with a number that it can't take | |
 | A picture without a licence, or a file that has no place in a folder | |
 
-Not checked yet: whether a simulation names a real object of the engine with numbers it can take, which waits for a list from the engine, and whether the fonts of the site have every letter that is used.
+Not checked yet: whether the fonts of the site have every letter that is used.
 
 The checks find what is badly formed and what cannot be. They do not find what is false. Before a large import, a second agent that has not seen the first one's work should open the sources of a sample of it, and the share of mistakes decides whether the rest goes in. That is not built. Nor is a check that `say` is not too close to the words of its source.
 

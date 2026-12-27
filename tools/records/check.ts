@@ -6,13 +6,15 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { basename, join, relative, resolve } from 'node:path';
 import { createServer } from 'vite';
 import type { Recipe } from '../../packages/records/src/index.ts';
-import { readPages, siteHas } from './pages.ts';
 
 const ADDED = resolve('packages/records/src/data/added');
 const vite = await createServer({ configFile: false, logLevel: 'error', server: { middlewareMode: true } });
 const { check, shelf } = (await vite.ssrLoadModule(
   '/packages/records/src/index.ts',
 )) as typeof import('../../packages/records/src/index.ts');
+const { readPages, siteHas } = (await vite.ssrLoadModule(
+  '/tools/records/pages.ts',
+)) as typeof import('./pages.ts');
 const all = shelf();
 const site = siteHas(
   new URL('../../', import.meta.url),

@@ -79,6 +79,8 @@ describe('the rule', () => {
       { year: 1759.2, across: 1e12, at: [0, 0] },
       { year: 1759.2, across: 1e12, at: [0, 0], object: 'solar-system', lens: 'sky' },
       { year: 1990, across: 1e20, at: [0, 0], object: 'galaxy' },
+      { year: 1760, across: 6e6, at: [-75, 40], lens: 'ideas' },
+      { year: 1969.5, across: 5e6, at: [20, 0], object: 'moon', stretch: 10 },
       { year: 2015, across: 5e6, at: [140, 0], object: 'mars', stretch: 10 },
       { year: -3.4e9, across: 5e6, at: [230, 10], object: 'mars', stretch: 1e8 },
     ] as (Partial<State> & { stretch?: number })[]) {
@@ -88,11 +90,9 @@ describe('the rule', () => {
       const { stretch, reach } = u;
       const seen = new Map(u.seen.map((s) => [s.id, s.strength]));
       for (const e of records.all) {
-        const { from, to } = records.span(e);
-        // while nobody knows where somebody was, there is no place to show them in. What is over is where it was last
+        const { to } = records.span(e);
         const { year } = u.state;
-        const known = !e.where || year < from || year > to || records.where(e, year);
-        const should = known ? strength(records, e, { ...u.state, stretch, reach }) : 0;
+        const should = strength(records, e, { ...u.state, stretch, reach });
         const off = Math.abs((seen.get(e.id) ?? 0) - (should < 0.004 ? 0 : should));
         // the last place that is known can be some months older than the end
         expect(off, `${e.id} in ${JSON.stringify(goal)}`).toBeLessThan(year > to ? 0.03 : 0.005);

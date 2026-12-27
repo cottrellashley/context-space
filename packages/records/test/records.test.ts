@@ -15,6 +15,9 @@ describe('dates', () => {
   it('says them in words', () => {
     expect(sayWhen('1755-04-22~')).toBe('about 22 April 1755');
     expect(sayWhen('1752-06')).toBe('June 1752');
+    expect(readWhen('09XX')).toMatchObject({ from: 900, to: 1000 });
+    expect(sayWhen('09XX/..')).toBe('from the 900s');
+    expect(() => readWhen('9XXX')).toThrow();
     expect(sayWhen('Y-335E6S3~/Y-175E6S3~')).toBe(
       'about 335 million years ago to about 175 million years ago',
     );
@@ -91,5 +94,18 @@ describe('a life', () => {
     expect(voyage.seconds).toBeGreaterThan(2);
     for (const s of world.steps(franklin))
       expect(all.some((x) => x.from < s.year && x.to > s.year)).toBe(true);
+  });
+  it('has nobody in a town before it was there', () => {
+    const early = world.all.flatMap((e) =>
+      (e.where ?? []).flatMap((s) => {
+        const at = typeof s.at === 'string' ? world.get(s.at) : undefined;
+        const when = s.when ?? e.when;
+        if (!at?.when || !when || e.repeats) return [];
+        return readWhen(when).starts.to < readWhen(at.when).starts.from
+          ? [`${e.id} in ${at.id}, ${when}`]
+          : [];
+      }),
+    );
+    expect(early).toEqual([]);
   });
 });
