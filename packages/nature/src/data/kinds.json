@@ -18164,6 +18164,145 @@
   "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
  },
  {
+  "id": "townsperson-byzantine",
+  "name": "Townspeople of Byzantium",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.45,
+   1.75
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   70
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#8a3f3a",
+   "#d8ccb0",
+   "#3f4f6a"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   8
+  ],
+  "awake": "day",
+  "doing": [
+   "works",
+   "walks"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Long belted tunics of wool or linen with coloured bands at hem and cuff, cloaks pinned at the shoulder, women with covered hair.",
+  "say": "They called themselves Romans, spoke Greek and kept the feasts of the church. Silk was woven here, but few could wear it.",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
+ },
+ {
+  "id": "townsperson-christian-east",
+  "name": "Christian townspeople of the Near East",
+  "latin": "Homo sapiens",
+  "shape": "person",
+  "high": [
+   1.45,
+   1.75
+  ],
+  "wide": [
+   0.4,
+   0.6
+  ],
+  "life": [
+   20,
+   70
+  ],
+  "grows": 18,
+  "moves": 1.3,
+  "colours": [
+   "#4a5a7a",
+   "#e0d6bc",
+   "#6e5a40"
+  ],
+  "coloursSure": "modelled",
+  "together": [
+   1,
+   8
+  ],
+  "awake": "day",
+  "doing": [
+   "works",
+   "walks"
+  ],
+  "made": [
+   "wool-cloth",
+   "skin-human"
+  ],
+  "look": "Long robes and turbans or caps much like those of their neighbours, a belt at the waist, women in wide cloaks.",
+  "say": "They spoke Arabic, Coptic, Aramaic, Armenian or Georgian. Under Muslim rule they kept their churches and paid a tax of their own.",
+  "sure": "modelled",
+  "sources": [
+   "shboul-1996",
+   "general-knowledge"
+  ],
+  "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
+ },
+ {
+  "id": "church-domed-east",
+  "name": "Domed church",
+  "shape": "house",
+  "high": [
+   10,
+   30
+  ],
+  "wide": [
+   10,
+   30
+  ],
+  "life": [
+   200,
+   1200
+  ],
+  "grows": 0,
+  "colours": [
+   "#b8876a",
+   "#d2c2a2",
+   "#9a5a44"
+  ],
+  "made": [
+   "brick",
+   "stone-cobble"
+  ],
+  "look": "A compact church of brick and stone in bands, with a dome on a drum over the middle and three rounded ends to the east.",
+  "say": "Gold mosaics or paintings covered the inside, and the outside was plain. Many later served as mosques and so still stand.",
+  "coloursSure": "modelled",
+  "sure": "modelled",
+  "sources": [
+   "general-knowledge"
+  ],
+  "note": "Size, colour and life span are general knowledge.",
+  "form": {
+   "plan": "square",
+   "roof": "dome",
+   "walls": 0.6,
+   "floors": 1,
+   "colours": {
+    "wall": 0,
+    "roof": 2
+   },
+   "like": "domed-church"
+  }
+ },
+ {
   "id": "townsperson-medieval",
   "name": "Townspeople of the Middle Ages",
   "latin": "Homo sapiens",
