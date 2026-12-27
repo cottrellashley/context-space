@@ -1,147 +1,107 @@
 /**
- * Shares out what is known of thirteen great parts of the world, how much land was ploughed and grazed and how many people there
- * were, among the 146 regions of ways.json. It follows how common the archaeologists said each way of living was in each region.
+ * Says how full of fields and herds each kind of country in each of the 146 regions of ways.json was, how many people lived on
+ * them, and how many of those lived in towns. How much there was comes from HYDE 3.3, added up by hyde.py, and who was there to
+ * do it from the archaeologists in ways.json.
  *
- *   node tools/nature/totals.ts "<the folder>/Land Use Data - HYDE (2017).csv"
- *
- * The file is HYDE 3.2 (Klein Goldewijk and others 2017), as summed by Our World in Data in github.com/owid/owid-datasets.
+ *   node tools/nature/totals.ts sums.json
  */
 import { readFileSync, writeFileSync } from 'node:fs';
-import { FULL, GRAZED, HERD, LAND, MOST, WILD, yearly } from '../../packages/nature/src/share.ts';
+import { FULL, HERD, LAND, WILD, yearly } from '../../packages/nature/src/share.ts';
 import type { Zone } from '../../packages/nature/src/types.ts';
 
-const root = new URL('../../', import.meta.url);
-const read = (name: string) =>
-  JSON.parse(readFileSync(new URL(`packages/nature/src/data/${name}.json`, root), 'utf8'));
-const [ways, zones] = [read('ways'), read('zones')];
+interface Sums {
+  readonly at: readonly number[];
+  readonly rows: readonly (readonly number[])[];
+  /** Square kilometres of land, and then of fields and pasture for each of the years, with the people and those in towns. */
+  readonly lands: readonly (Readonly<Record<'fields' | 'grazing' | 'people' | 'urban', readonly number[]>> & {
+    readonly region: string;
+    readonly zone: Zone;
+    readonly part: number;
+    readonly land: number;
+  })[];
+}
 const file = process.argv[2];
-if (!file) throw new Error('Give the path of the HYDE file.');
+if (!file) throw new Error('Give the path of what hyde.py wrote.');
+const { at, rows, lands: sums }: Sums = JSON.parse(readFileSync(file, 'utf8'));
+const data = new URL('../../packages/nature/src/data/', import.meta.url);
+const ways = JSON.parse(readFileSync(new URL('ways.json', data), 'utf8'));
 
-/** Which regions each part of the world has. Every region that is not named here is in Africa. */
-const PARTS: Readonly<Record<string, string>> = {
-  Canada:
-    'Yukon Territory;Northwest Territories;Nunavut;British Columbia;Alberta;Saskatchewan;Manitoba;Ontario;Quebec;New Brunswick and Nova Scotia;Newfoundland and Labrador',
-  'United States':
-    'Alaska;Western USA;Southwestern USA;Rocky Mountains USA;Central Plains USA;Midwest USA;Northeastern USA;Southern USA;Southeastern USA',
-  Greenland: 'Greenland',
-  Brazil: 'Amazon Basin;Brazilian Highlands',
-  'Latin America and the Caribbean (excl. Brazil)':
-    'Northern Mexico;Central Mexico;Southern Mexico, Belize, Guatemala, and El Salvador;Honduras, Nicaragua, Costa Rica, and Panama;The Caribbean;Northern Andes Mountains;Llanos;Guiana Highlands;Central Andes Mountains;Gran Chaco;Southern Andes Mountains;Pampas;Patagonia',
-  'Europe (excl. Russia)':
-    'Iceland;United Kingdom and Ireland;Scandinavia;Finland, Estonia, Latvia, and Lithuania;Spain and Portugal;France;Central Europe;Southern Europe;Eastern Europe;Belarus;Ukraine;Romania, Bulgaria, and Moldova',
-  Russia: 'Northwestern Russia;Central Russia;Southern Russia;Volga;Urals;Siberia;Far Eastern Russia',
-  'Middle East':
-    'Turkey;Syria, Cyprus, and the Levant;Iraq;Northwestern Iran;Western Iran;Eastern Iran;Arabia;Yemen, Oman, and the UAE',
-  India:
-    'Northern India;Southwestern India;Northwestern India;Southern India;Eastern India and Bangladesh;Northeastern India and Bhutan',
-  China:
-    'Northwestern China;Northeastern China;Tibet;North Central China;Northern China;South Central China;Southeastern China and Taiwan;Eastern China',
-  'Rest of Asia (excl. India & China)':
-    'The Caucasus;Northwestern Kazakhstan;Western Central Asia;Northern Kazakhstan;Eastern Kazakhstan;Turan Lowland;Southeastern Central Asia;Afghanistan;Pakistan;Himalayas;Sri Lanka;Mongolia;Korea;Japan;Myanmar;Thailand;Laos;Vietnam and Cambodia;Peninsular Malaysia;Sumatra;Java and Timor;Borneo;Philippines;Indonesia',
-  Oceania:
-    'Papua New Guinea;Western Australia;Northern Territory Australia;South Australia;Queensland;New South Wales;Victoria and Tasmania;Melanesia;New Zealand;Micronesia;Polynesia;Hawaii',
-};
-const names: string[] = ways.regions.map((r: { name: string }) => r.name);
-const partOf = new Map(
-  Object.entries(PARTS).flatMap(([part, list]) => list.split(';').map((n) => [n, part] as const)),
-);
-for (const n of partOf.keys()) if (!names.includes(n)) throw new Error(`There is no region ${n}.`);
+/** No land was ever fuller of fields than this, and no more of all people than this lived in towns. Ours. */
+const [FILLED, TOWN] = [0.9, 0.95];
+/**
+ * Where archaeologists said that a few farmed, or that many did, this much of the land is the least that they had, also where
+ * HYDE has none. It is a tenth of what their own steps begin with. Ours.
+ */
+const LEAST = [0, 0.0001, 0.001, 0.001];
+/**
+ * In a region that is all desert, so many times as much of the wet land is under the plough as HYDE has, on top of what it has. It
+ * gives Egypt far less farmland in the Middle Ages than the land that the Nile flooded. This comes to about two thirds. Ours.
+ */
+const WATERED = 8;
+/** Where less of the land than this is under the plough, nobody farms. That is a hectare in a hundred square kilometres. Ours. */
+const SOME = 0.0001;
+/** How much of the best land of a desert lies beside its great river. Ours. */
+const STRIP = 1 / 3;
 
-/** The square kilometres of each kind of country in each region. */
-const ZONES: Zone[] = zones.zones;
-const flat = (row: number[]) => row.flatMap((v, i) => (i % 2 ? Array<number>(v).fill(row[i - 1]!) : []));
-const land = names.map(() => new Map<Zone, number>());
-ways.rows.forEach((row: number[], j: number) => {
-  const size = (111.2 * ways.cell) ** 2 * Math.cos(((90 - (j + 0.5) * ways.cell) * Math.PI) / 180);
-  const zone = flat(zones.rows[j]);
-  flat(row).forEach((n, i) => {
-    const z = ZONES[Math.floor(zone[i]! / 10)];
-    if (n && z && zone[i]! >= 10) land[n - 1]!.set(z, (land[n - 1]!.get(z) ?? 0) + size);
-  });
-});
-const sum = (n: number, of: Readonly<Record<Zone, number>>) =>
-  [...land[n]!].reduce((a, [z, k]) => a + k * of[z], 0);
-
-const [head, ...lines] = readFileSync(file, 'utf8')
-  .trim()
-  .split('\n')
-  .map((l) => l.replace(/\r$/, '').split(','));
-const column = (name: string) => head!.findIndex((h) => h.startsWith(`${name} (HYDE`));
-const [CROPS, GRAZING, PEOPLE, URBAN] = ['Cropland', 'Grazing', 'Total population', 'Urban population'].map(
-  column,
-) as [number, number, number, number];
-const known = new Map(lines.map((l) => [`${l[0]} ${l[1]}`, l.map(Number)]));
-
-const AT = [
-  -10000, -8000, -6000, -5000, -4000, -3000, -2000, -1000, 0, 500, 1000, 1200, 1300, 1400, 1500, 1600, 1700,
-  1750, 1800, 1850, 1900, 1950, 1980, 2000, 2016,
-];
-/** Gives each a part of the whole by its weight, though none can be more than full. */
-function fill(whole: number, room: number[], weight: number[]): number[] {
-  const out = room.map(() => 0);
-  let left = whole;
-  for (let turn = 0; turn < 30 && left > whole * 1e-6; turn++) {
-    const open = room.reduce((a, r, i) => a + (out[i]! < 1 ? r * weight[i]! : 0), 0);
-    if (!open) break;
-    const had = left;
-    room.forEach((r, i) => {
-      if (out[i]! >= 1) return;
-      const more = Math.min(1 - out[i]!, (had * weight[i]!) / open);
-      out[i]! += more;
-      left -= more * r;
-    });
-  }
-  return out;
-}
 const round = (x: number) => Number(x.toPrecision(3));
-const regions = names.map((name) => ({
-  name,
-  fields: [] as number[],
-  grazing: [] as number[],
-  people: [] as number[],
-  town: [] as number[],
-}));
-for (const part of new Set([...partOf.values(), 'Africa'])) {
-  const mine = names.flatMap((n, i) => ((partOf.get(n) ?? 'Africa') === part ? [i] : []));
-  for (const year of AT) {
-    const row = known.get(`${part} ${year}`);
-    if (!row) throw new Error(`Nothing for ${part} in ${year}.`);
-    const digit = (
-      i: number,
-      way: 'farming' | 'shifting' | 'herding' | 'cities' | 'foraging',
-      of: readonly number[],
-    ) => yearly(ways.at, ways.regions[i][way], year, of);
-    const plough = mine.map((i) => sum(i, MOST));
-    const graze = mine.map((i) => sum(i, GRAZED));
-    const fields = fill(
-      row[CROPS]! / 100,
-      plough,
-      mine.map((i) => digit(i, 'farming', LAND.farming) + digit(i, 'shifting', LAND.shifting) / 3),
-    );
-    // the ways of living end in 1850, and by 1900 there were ranches in places that had none
-    const grazing = fill(
-      row[GRAZING]! / 100,
-      graze,
-      mine.map((i) => digit(i, 'herding', LAND.herding) + (year > 1850 ? 0.02 : 0)),
-    );
-    const live = mine.map(
-      (i, k) =>
-        fields[k]! * plough[k]! + HERD * grazing[k]! * graze[k]! + digit(i, 'foraging', FULL) * sum(i, WILD),
-    );
-    const each = row[PEOPLE]! / (live.reduce((a, b) => a + b, 0) || 1);
-    const towns = mine.map((i) => digit(i, 'cities', [0, 0.1, 1]) + (year > 1850 ? 0.1 : 0));
-    const all = live.reduce((a, l, k) => a + l * towns[k]!, 0);
-    const urban = all ? row[URBAN]! / each / all : 0;
-    mine.forEach((i, k) => {
-      const r = regions[i]!;
-      r.fields.push(round(fields[k]!));
-      r.grazing.push(round(grazing[k]!));
-      r.people.push(round(each));
-      r.town.push(round(Math.min(0.95, urban * towns[k]!)));
-    });
-  }
+const add = (list: readonly number[]) => list.reduce((a, b) => a + b, 0);
+interface Land {
+  readonly region: number;
+  readonly zone: Zone;
+  readonly part: number;
+  readonly fields: number[];
+  readonly grazing: number[];
+  /** The fields on the green strip along a river, in a desert. */
+  readonly green?: number[];
 }
+const lands: Land[] = [];
+const regions = ways.regions.map((region: Record<string, string>, n: number) => {
+  const mine = sums.filter((l) => l.region === region.name);
+  const all = add(mine.map((l) => l.land));
+  const dry = add(mine.map((l) => (l.zone === 'desert' ? l.land : 0))) / all;
+  const own = mine.map((l) => ({
+    ...{ region: n, zone: l.zone, part: l.part, fields: [] as number[], grazing: [] as number[] },
+    ...(l.zone === 'desert' && { green: [] as number[] }),
+  }));
+  lands.push(...own);
+  // where a region has no fields yet, those that it gets lie where they came to be
+  const later = mine.map((l) => add(l.fields));
+  const out = { name: region.name, people: [] as number[], town: [] as number[] };
+  at.forEach((year, i) => {
+    const digit = (way: string, by: readonly number[]) => yearly(ways.at, region[way]!, year, by);
+    const farmed = digit('farming', LAND.farming) + digit('shifting', LAND.shifting) > 0;
+    const herded = digit('herding', LAND.herding) > 0;
+    const had = add(mine.map((l) => l.fields[i]!));
+    const least = Math.max(digit('farming', LEAST), digit('shifting', LEAST)) * all;
+    const short = farmed && year <= ways.at.at(-1) ? Math.max(0, least - had) : 0;
+    let live = 0;
+    mine.forEach((l, k) => {
+      const o = own[k]!;
+      const more = short && add(later) ? (short * later[k]!) / add(later) : 0;
+      let fields = farmed && l.land ? Math.min(FILLED, (l.fields[i]! + more) / l.land) : 0;
+      const grazing = herded && l.land ? Math.min(1 - fields, l.grazing[i]! / l.land) : 0;
+      let ploughed = fields;
+      if (l.zone === 'wet-grass') ploughed = fields = Math.min(FILLED, fields * (1 + WATERED * dry));
+      if (o.green) {
+        // whoever farms in a desert does so by the water, and on the rest only if there is not room enough
+        const green = Math.min(FILLED, (fields / STRIP) * (1 + WATERED * dry));
+        fields = Math.max(fields / 10, (fields - green * STRIP) / (1 - STRIP));
+        ploughed = l.part === 1 ? green * STRIP + fields * (1 - STRIP) : fields;
+        o.green.push(round(green));
+      }
+      live += l.land * (ploughed + HERD * grazing + digit('foraging', FULL) * WILD[l.zone]);
+      if (fields < SOME) fields = 0;
+      o.fields.push(round(fields));
+      o.grazing.push(round(grazing));
+    });
+    const people = add(mine.map((l) => l.people[i]!));
+    out.people.push(round(live ? people / live : 0));
+    out.town.push(round(people ? Math.min(TOWN, add(mine.map((l) => l.urban[i]!)) / people) : 0));
+  });
+  return out;
+});
+const lines = (list: readonly unknown[]) => list.map((r) => JSON.stringify(r)).join(',\n');
 writeFileSync(
-  new URL('packages/nature/src/data/totals.json', root),
-  `{"source":"hyde-2017","at":${JSON.stringify(AT)},"regions":[\n${regions.map((r) => JSON.stringify(r)).join(',\n')}\n]}\n`,
+  new URL('totals.json', data),
+  `{"source":"hyde-2023","at":${JSON.stringify(at)},"regions":[\n${lines(regions)}\n],\n"cell":${ways.cell},"rows":[\n${lines(rows)}\n],\n"lands":[\n${lines(lands)}\n]}\n`,
 );

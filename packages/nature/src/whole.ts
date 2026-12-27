@@ -1,6 +1,6 @@
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
 import type { heightsOf } from './heights.ts';
-import { laidThrough, type People, regionAt } from './people.ts';
+import { laidThrough, type People, partAt, regionAt } from './people.ts';
 import type { riversOf } from './rivers.ts';
 import type { Holds, Realm, Setting, Zone } from './types.ts';
 
@@ -55,9 +55,11 @@ interface Code {
   /** Degrees from the equator, from and to. */
   readonly belt: readonly [number, number];
   readonly realm?: Realm;
-  /** Which of the regions that archaeologists were asked about it is in, and how much of the land there is desert. */
+  /** Which of the regions that archaeologists were asked about it is in, and how good for fields the land is there. */
   readonly region?: string;
-  readonly dry?: number;
+  readonly part?: number;
+  /** Whether it is the green strip along a river in a desert. */
+  readonly green?: boolean;
   readonly half: 'north' | 'south';
 }
 type Row = number[];
@@ -76,16 +78,15 @@ function mapsOf(z: Zones, people?: People) {
     if (row.at(-2) === code) row[row.length - 1]!++;
     else row.push(code, 1);
   };
-  // with people on it, a kind of country has a number of its own in each region, and those begin after all the others
+  // with people on it, a kind of country has a number of its own in each part of each region, and those begin after all the others
   const pairs = new Map<string, number>();
-  const pair = (own: number, region: number): number => {
-    const key = `${own} ${region}`;
+  const pair = (own: number, region: number, part: number, green = false): number => {
+    const key = `${own} ${region} ${part} ${green}`;
     const code = pairs.get(key) ?? PEOPLED + pairs.size;
     pairs.set(key, code);
     return code;
   };
   const deserts = z.zones.indexOf(GREEN.from);
-  const lands = new Map<number, [all: number, dry: number]>();
   z.rows.forEach((runs, y) => {
     const lat = 90 - (y + 0.5) * z.cell;
     const off = Math.abs(lat);
@@ -103,11 +104,8 @@ function mapsOf(z: Zones, people?: People) {
         const sea = 1 + Math.floor(off / 30) * 3 + OCEANS.indexOf(realm as (typeof OCEANS)[number]);
         const n = land && people ? regionAt(people.ways, lon, lat) : -1;
         const region = people?.ways.regions[n]?.name;
-        const a = region ? pair(south + own, n) : south + (land ? own : sea);
-        if (region) {
-          const [all, dry] = lands.get(n) ?? [0, 0];
-          lands.set(n, [all + 1, dry + +(Math.floor(own / 10) === deserts)]);
-        }
+        const part = region ? partAt(people!.totals, lon, lat) : 0;
+        const a = region ? pair(south + own, n, part) : south + (land ? own : sea);
         const b = south + (land ? 1000 + step * 10 + (own % 10) : 2000 + step * 10);
         put(country, a);
         put(belts, b);
@@ -116,7 +114,7 @@ function mapsOf(z: Zones, people?: People) {
           codes.country.set(a, {
             ...{ code: a, land, half, belt: [wide, wide + 30] as const, realm },
             ...(land ? { zone: z.zones[Math.floor(own / 10)]! } : {}),
-            ...(region ? { region } : {}),
+            ...(region ? { region, part } : {}),
           });
         if (!codes.belts.has(b))
           codes.belts.set(b, {
@@ -129,21 +127,16 @@ function mapsOf(z: Zones, people?: People) {
     maps.country.push(country);
     maps.belts.push(belts);
   });
-  // each desert in a region has a strip of green along its rivers, which may be on the map by itself as well
+  // each desert in a region has a strip of green along its rivers
   const beside: Record<number, number> = {};
   const wet = z.zones.indexOf(GREEN.to) * 10;
   for (const [key, code] of [...pairs]) {
-    const [own, n] = key.split(' ').map(Number) as [number, number];
+    const [own, n, part] = key.split(' ').map(Number) as [number, number, number];
     const south = own >= 5000 ? 5000 : 0;
     if (Math.floor((own - south) / 10) !== deserts) continue;
-    const green = pair(south + wet + (own % 10), n);
+    const green = pair(south + wet + (own % 10), n, part, true);
     beside[code] = green;
-    if (!codes.country.has(green))
-      codes.country.set(green, { ...codes.country.get(code)!, code: green, zone: GREEN.to });
-  }
-  for (const [key, code] of pairs) {
-    const [all, dry] = lands.get(Number(key.split(' ')[1]))!;
-    codes.country.set(code, { ...codes.country.get(code)!, dry: dry / all });
+    codes.country.set(green, { ...codes.country.get(code)!, code: green, zone: GREEN.to, green: true });
   }
   return { codes, maps, beside };
 }
@@ -222,8 +215,9 @@ export function wholeEarth(t: Tables, { coasts, people, heights, rivers }: More 
   });
   const lived = (code: number): Placed[] => {
     const c = codes.country.get(code);
-    if (!people || !c?.region || !c.zone) return [];
-    const on = { zone: c.zone as Zone, realm: c.realm, region: c.region, dry: c.dry };
+    if (!people || !c?.region || !c.zone || !c.part) return [];
+    const { realm, region, part, green } = c;
+    const on = { zone: c.zone as Zone, realm, region, part, green };
     return t.settings
       .filter((s) => 'zone' in s.where && s.where.zone === c.zone)
       .flatMap((s) => laidThrough(people, only(s, c.realm, c.half), on))

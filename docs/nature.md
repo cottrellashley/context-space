@@ -33,8 +33,9 @@ after it. Give all three to `rulesFor`, since a wood turns to field a bit at a t
 `{ livings, ways, totals, kinds }`. A result holds for all of one kind of country in one region from `from` to `to`, so it can be kept by its `id`.
 
 - `ways.json` says how common foraging, herding, farming and towns were in 146 regions, as archaeologists judged it.
-- `totals.json` says how much land was ploughed and grazed and how many people there were. HYDE gives that for 13 parts of the world,
-  and `tools/nature/totals.ts` shares it out by how common each way was.
+- `totals.json` says how much land was ploughed and grazed and how many people there were, from the five-minute maps of HYDE 3.3. Each kind of
+  country in a region is cut in three: where half of its fields lay, where nearly all the others did, and the rest. `partAt` says which of them a
+  spot is in. `tools/nature/hyde.py` adds up the maps and `tools/nature/totals.ts` makes the shares.
 - `livings.json` says how it looked.
 
 `wholeEarth(tables, { coasts, people, heights, rivers })` puts them on the map that the whole Earth is grown from. There are about 7,000 settings with people, too many
@@ -76,16 +77,16 @@ Each says at its top what to download.
 - **Before 540 million years ago no map says what was sea.** What is land today counts as land.
 - **How far north and what was sea come from two models.** They differ by some degrees, and more the older it gets.
 - **Rivers are today's.** Where one runs through a lake behind a dam its kind is `lake`, and before the dam it was narrower. Where a part of a river was too narrow to be measured, up to 45 km of its course are made up.
-- **A desert is green along its rivers.** No map of the kinds of country shows the valley of the Nile, which is a few kilometres wide. So within 60 times the width of a known river, and at the most 8 km from it, a desert gives way to the wet grassland of its region. In a dry region that land has up to nine times as many fields as the region has on average, which comes to two thirds of it for Egypt in the Middle Ages. Those two numbers are ours.
+- **A desert is green along its rivers.** No map of the kinds of country shows the valley of the Nile, which is a few kilometres wide. So within 60 times the width of a known river, and at the most 8 km from it, a desert gives way to the wet grassland of its region. In a dry region that land has up to nine times as many fields as HYDE counts, and the desert round it a tenth, which comes to two thirds of it for Egypt in the Middle Ages. Those two numbers are ours.
 - **Most numbers outside Philadelphia are guesses.** How many trees and large animals there are comes from counts for some, and from the size
   of a body or from general knowledge for the rest.
 - **The map of countries is today's**, used for 11,700 years. The Sahara was green for the first half of that time, and the edges of the
   forests moved.
-- **Numbers of people are right for large parts of the world, not for one country.** Mongolia has too many farmers and Java too few, since both are
-  counted in "the rest of Asia". HYDE is itself a model, and before 1700 mostly a guess. For the Americas before 1492 it is lower than many
-  historians now think.
+- **Numbers of people are as good as HYDE**, which is itself a model, and before 1700 mostly a guess. For the Americas before 1492 it is lower
+  than many historians now think. Which land in a region was the best for fields is judged once, over the last 2,000 years.
+- **A region has one way to build for all of it.** So the few farmers of Mongolia have Chinese houses in the north as in the south.
 - **Real towns are not on the map.** A town is grown where chance puts it. Records of real cities have to go before it.
-- **Water, wells and good soil do not draw people yet**, but for the rule that villages lie near water.
+- **Wells and good soil do not draw people yet** within a cell of half a degree, but villages lie near water.
 - **Fields hold fewer stems than real ones**, about a quarter, as the wheat of Philadelphia does.
 - **The height of the sea in the age of dinosaurs is not settled.** World curves give about 220 metres above today, and the rocks of New Jersey about 70. The
   local settings use the second.
