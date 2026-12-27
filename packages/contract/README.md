@@ -37,6 +37,32 @@ It answers three questions.
 | [light.wgsl](wgsl/light.wgsl) | The light of hot things, of dust and of smooth faces, and rays through balls and boxes |
 | [time.wgsl](wgsl/time.wgsl) | Swirl and waves that can be watched at any pace |
 
+## What a form can draw
+
+A form has one or more parts. Each asks for a function or two.
+
+| Part | It answers | For |
+| --- | --- | --- |
+| `solid`, `crowd` | `place`: where a corner goes. `surface`: what a spot is made of | A rock, a temple, ten thousand houses |
+| `ground` | `height`: how high it is here. `ground`: what it is made of | The face of a globe |
+| `layer` | `layer`: what lies on the ground here | A border, a field of numbers |
+| `air` | `air_sun`, `air_sky`, `air_between`: what the air does to light | The air round a globe |
+| `volume` | `medium`: what a short stretch takes from the light, and what it adds. `stride`: how far to go in one step | Gas, dust, cloud, fire |
+| `strokes` | `path`: where a bit of stuff is, so many years from now. `stay`: how long to follow it | Gas that goes round a star, smoke, currents |
+| `lines` | `line`: a spot along a fine line | Orbits, ways |
+| `sparks` | `spark`: a point of light | Stars, embers |
+| `sky` | `sky`: what lies behind everything | The night sky |
+
+**Gas and dust.** `medium` is asked for a stretch of a line of sight, and answers with two colours: how much is taken from the light for each 1 of space, and how much is sent to the eye. The engine adds up everything that lies in one place before it goes on to the next. So gas may lie inside dust, and a star inside both, and each hides what is behind it by as much as it should.
+
+**Ink.** The picture is drawn with a pen. A form says only what a pen needs to know, and all of it can be left out.
+
+- `made`: how far a thing has come to be. It is lines first, and its colour comes after.
+- `rule`: along what the lines run. It is a number in metres, and a line runs along all spots where that number is the same. If nothing is said it is the height, as on a map. The beds of a rock, the grain of wood or the way the wind blows can say it better.
+- `hand`: which way of drawing suits it: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
+
+How thick a line is, how far apart they lie, and what colour the paper has, is the same for all of Omnia. No form sets it.
+
 ## The rules
 
 1. **What is drawn follows from the event alone.** Nothing is kept from the picture before. Any date can be opened at once, and it looks the same whichever way a person came.

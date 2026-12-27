@@ -28,14 +28,21 @@ struct Now {
   size: f32,
 }
 
+/// Who looks. In space the lines of sight meet in the eye. Near the ground there is one angle for everything, and they run
+/// side by side, as if the eye were endlessly far away. `to_eye(p)` and `pixel_at(p)` are right in both.
 struct Eye {
+  /// Where it is. Of no use when the lines of sight run side by side.
   at: vec3f,
-  /// How wide a pixel is, at distance 1.
+  /// How wide a pixel is: at distance 1, or everywhere when they run side by side.
   pixel: f32,
   /// The way it looks.
   toward: vec3f,
   /// Metres in 1 of this space.
   unit: f32,
+  /// What is up on the screen.
+  up: vec3f,
+  /// 1 when the lines of sight run side by side, and 0 when they meet in the eye.
+  parallel: f32,
 }
 
 /// The star that lights this place.
@@ -75,7 +82,7 @@ struct Point {
   front: bool,
 }
 
-/// What a spot is made of.
+/// What a spot is made of, and how a pen would go over it.
 struct Surface {
   /// How much of each colour it sends back, 0 to 1.
   colour: vec3f,
@@ -92,30 +99,61 @@ struct Surface {
   open: f32,
   /// Less than a half is cut away, for parts that say `cut`.
   cover: f32,
+  /// How far it stands out towards the eye from the shape that it is drawn on, in 1 of this space. For parts that say
+  /// `deep`, such as a picture of a tree on a card.
+  deep: f32,
+  /// How far it has come to be, 0 to 1. What comes to be is drawn as lines first, and its colour comes after.
+  made: f32,
+  /// Where the lines of the pen run: along all spots at which this number is the same. It is told in metres, and lines that
+  /// follow one another are always as far apart on the screen. Height above the ground gives level lines, as on a map.
+  /// The second number is for the lines that cross the first ones in deep shade. It may come from data, and it may change
+  /// with the date. Leave it at `BY_HEIGHT` for level lines.
+  rule: vec2f,
+  /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
+  hand: u32,
 }
 
-/// A ray through a volume, in its own space.
-struct Ray {
-  /// Where the eye is.
-  origin: vec3f,
-  /// Its direction, of length 1.
+/// The lines run level, at one height above the ground each, or round a thing in space.
+const BY_HEIGHT = vec2f(1e30, 1e30);
+
+/// Ruled lines, closer and broader in the shade. For everything that is hard: rock, walls, skin, wood.
+const STONE = 0u;
+/// Flat colour with single leaves picked out.
+const LEAVES = 1u;
+/// Broken rows that run across the wind.
+const WATER = 2u;
+/// Long soft strokes.
+const GAS = 3u;
+/// Colour and an outline, and no lines on its face.
+const BARE = 4u;
+
+/// A short stretch of a line of sight, inside something that light goes through.
+struct Stretch {
+  /// Its middle.
+  at: vec3f,
+  /// How long it is. Give the mean over all of it. So a sheet that is thinner than the stretch still counts in full.
+  long: f32,
+  /// The way it goes, away from the eye.
   toward: vec3f,
-  /// Where the ray enters and leaves the volume. It ends early where something solid is in the way.
-  near: f32,
-  far: f32,
-  /// 0 to 1, another one for each pixel and picture. Start this much of a step further on, and no steps can be seen.
-  jitter: f32,
-  /// How wide the ray is at distance 1.
-  pixel: f32,
+  /// How wide a pixel is here. Leave out what is finer.
+  wide: f32,
 }
 
-/// What a ray has seen.
+/// What gas, dust, cloud or fire does to light, for each 1 of this space that the light goes through it.
+struct Medium {
+  /// How much it takes away of each colour. After a way of 1, exp(-takes) is left.
+  takes: vec3f,
+  /// How much light it sends to the eye: its own, and what it throws this way of the light that falls on it.
+  gives: vec3f,
+}
+
+/// What was seen along a line of sight.
 struct Glow {
   /// The light that came from it.
   light: vec3f,
   /// How much of what is behind still comes through, 0 to 1.
   through: vec3f,
-  /// How far along the ray most of it was. This keeps the picture sharp while the view moves.
+  /// How far along most of it was. This keeps the picture sharp while the view moves.
   depth: f32,
 }
 
@@ -131,10 +169,6 @@ struct Ground {
   metres: vec3f,
   /// How many metres apart the spots are that are being asked for. Leave out what is finer.
   step: f32,
-  /// The tile: its face and level, and where in it, 0 to 1.
-  face: u32,
-  level: u32,
-  uv: vec2f,
   /// For `ground` and `layer`: the height that was found, in metres, and the slope as a normal in the axes of the globe.
   height: f32,
   normal: vec3f,
@@ -167,11 +201,32 @@ struct Thread {
   cover: f32,
 }
 
-// Set by the engine before it calls a form:
+/// A bit of stuff whose path is drawn as one stroke of the pen.
+struct Bit {
+  /// Its number. For bits that were kept, its place in the list.
+  index: u32,
+  /// For bits that are sown on a sheet: where, 0 to 1 across the flow and along it.
+  at: vec2f,
+  /// Which size of stroke it belongs to. 0 is the largest, and each next one is half as large.
+  level: u32,
+  /// Three numbers of its own, 0 to 1.
+  chance: vec3f,
+}
+
+/// Where a bit of stuff is.
+struct Way {
+  at: vec3f,
+  /// How much of it is there, 0 to 1.
+  here: f32,
+}
+
+/// The event, who looks, and what lights the thing. The engine sets them before it calls a form.
+var<private> now: Now;
+var<private> eye: Eye;
+var<private> lamp: Lamp;
+
+// It also sets:
 //
-//   now    the event
-//   eye    who looks
-//   lamp   what lights it
 //   state  the numbers of the form, as `gives` names them
 //   entry  for a crowd: `since` and `until` in years from now (since is less than 0 for what is there already), `here` for
 //          how much of this picture's time it was there, `key`, and the columns that the form reads
@@ -188,12 +243,56 @@ struct Thread {
 //
 // More that can be used is in the files beside this one: `time.wgsl`, `noise.wgsl` and `light.wgsl`.
 
-/// A plain surface to start from.
-fn plain(colour: vec3f, normal: vec3f) -> Surface {
-  return Surface(colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0);
+/// The way from a point to the eye, of length 1.
+fn to_eye(p: vec3f) -> vec3f {
+  return select(normalize(eye.at - p), -eye.toward, eye.parallel > 0.5);
 }
 
-/// Nothing seen: all of what is behind comes through.
-fn clear(ray: Ray) -> Glow {
-  return Glow(vec3f(0.0), vec3f(1.0), ray.far);
+/// How wide a pixel is at a point.
+fn pixel_at(p: vec3f) -> f32 {
+  return select(eye.pixel * distance(eye.at, p), eye.pixel, eye.parallel > 0.5);
+}
+
+/// A plain surface to start from.
+fn plain(colour: vec3f, normal: vec3f) -> Surface {
+  return Surface(
+    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE,
+  );
+}
+
+/// Nothing there: light goes through as if it were not there.
+fn nothing() -> Medium {
+  return Medium(vec3f(0.0), vec3f(0.0));
+}
+
+/// Nothing seen up to a distance: all of what is behind comes through.
+fn unseen(far: f32) -> Glow {
+  return Glow(vec3f(0.0), vec3f(1.0), far);
+}
+
+/// What a stretch of a medium looks like: what it sends to the eye, and what it lets through.
+fn through_medium(m: Medium, long: f32) -> Glow {
+  let lost = m.takes * long;
+  let left = exp(-lost);
+  // where next to nothing is taken, the light of the whole stretch comes through
+  let kept = select((1.0 - left) / max(m.takes, vec3f(1e-30)), long * (1.0 - 0.5 * lost), lost < vec3f(1e-3));
+  return Glow(m.gives * kept, left, 0.5 * long);
+}
+
+/// Something near, seen in front of something far. It may be done in any grouping, but never in another order.
+fn before(near: Glow, far: Glow) -> Glow {
+  let through = near.through * far.through;
+  // each counts for the distance by as much as it hides
+  let open = dot(near.through, vec3f(1.0 / 3.0));
+  let first = 1.0 - open;
+  let second = open - dot(through, vec3f(1.0 / 3.0));
+  let all = first + second;
+  let depth = select(far.depth, (near.depth * first + far.depth * second) / max(all, 1e-9), all > 1e-9);
+  return Glow(near.light + near.through * far.light, through, depth);
+}
+
+/// A soft step from 0 at `from` to 1 at `to`. It may also run downwards, which `smoothstep` may not.
+fn eased(from_: f32, to_: f32, x: f32) -> f32 {
+  let t = clamp((x - from_) / (to_ - from_), 0.0, 1.0);
+  return t * t * (3.0 - 2.0 * t);
 }
