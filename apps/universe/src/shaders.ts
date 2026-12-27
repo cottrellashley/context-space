@@ -21,13 +21,15 @@ export const INK = `
       mix(mix(hash(i + vec3(0,0,1)), hash(i + vec3(1,0,1)), f.x), mix(hash(i + vec3(0,1,1)), hash(i + vec3(1,1,1)), f.x), f.y), f.z); }
   float fbm(vec3 p) { return noise(p) * .54 + noise(p * 2.03 + 7.) * .27 + noise(p * 4.1 + 3.) * .13 + noise(p * 8.3) * .06; }
   // ink where the light does not reach, and on the blackboard chalk where it does. The lines go round with the light
-  vec3 toned(vec3 c, vec3 n, float bump, float much) {
+  vec3 across_() { return normalize(cross(lamp, vec3(.12, .2, 1.))); }
+  // The last number is how close to each other the lines are at most, for land that is nearly even
+  vec3 toned(vec3 c, vec3 n, float bump, float much, float least) {
     float lum = dot(n, lamp), t = mix(clamp(.34 - .66 * lum + bump + .10 * smoothstep(.45, .1, n.z), 0., .9), clamp(.05 + .42 * lum - bump * .8, 0., .8), dark) * much;
-    vec3 side = normalize(cross(lamp, vec3(.12, .2, 1.)));
-    float k = cut(asin(clamp(dot(n, side), -.9995, .9995)) * 60. + bump * 2., t, dark > .5 ? 5. : 4.6);
+    float l = asin(clamp(dot(n, across_()), -.9995, .9995)) * 60. + bump * 2., k = cutw(l, t, dark > .5 ? 5. : 4.6, max(fwidth(l), least));
     c = mix(c, mix(c, dark > .5 ? paper : ink, dark > .5 ? .55 : .20), smoothstep(.15, -.75, lum));
     return mix(c, ink, k * (dark > .5 ? .42 : .8));
-  }`;
+  }
+  vec3 toned(vec3 c, vec3 n, float bump, float much) { return toned(c, n, bump, much, 0.); }`;
 
 export const SHEET_V = `${HEAD}
   out vec2 at; void main() { vec2 p = vec2(gl_VertexID == 1 ? 3. : -1., gl_VertexID == 2 ? 3. : -1.); at = p; gl_Position = vec4(p, 0., 1.); }`;
@@ -105,15 +107,27 @@ const TURN = `
 /** Lands, lakes, ice, how people lived and nations: flat pieces that lie on the ball. */
 export const LAND = [
   `${HEAD}${TURN}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n; flat out vec3 own; flat out float life_; flat out vec4 way;
+  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n, home; flat out vec3 own; flat out float life_; flat out vec4 way;
   uniform sampler2D ways; uniform vec2 row; uniform float up;
   void main() {
-    n = carried(p, t.x); own = t; life_ = there(t); way = vec4(0.);
+    n = carried(p, t.x); home = p; own = t; life_ = there(t); way = vec4(0.);
     if (kind == 3) way = mix(texelFetch(ways, ivec2(int(t.x), int(row.x)), 0), texelFetch(ways, ivec2(int(t.x), min(int(row.x) + 1, int(row.y >= 0. ? row.x + 1. : row.x))), 0), max(row.y, 0.));
     gl_Position = life_ > .002 ? laid(n) : vec4(2., 2., 2., 1.);
   }`,
   `${HEAD}${INK}
-  in vec3 n; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, relief;
+  in vec3 n, home; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, relief, risen, size; uniform sampler2D high;
+  // The land as high as it is today. It is found by where it lies today, and leans with the plate that carries it.
+  float even(vec3 v) { return fwidth(asin(clamp(dot(v, across_()), -.9995, .9995))) * 60. * 1.9 * risen; }
+  float high_; // on the blackboard plains are quiet, so that the lit side of a mountain stands out
+  float chalk(float much) { return mix(much, mix(much * .4, 1.15, high_), dark * risen); }
+  float peaks(vec3 u, vec3 v, out vec3 t, out float white) {
+    vec3 h = normalize(home); vec4 r = textureLod(high, vec2(atan(-h.z, h.x) / 6.2831853 + .5, .5 - asin(clamp(h.y, -1., 1.)) / 3.14159265), max(0., log2(230. / size)));
+    vec3 e = normalize(vec3(u.z, 0., -u.x) + 1e-5), up = cross(u, e); vec2 s = (r.xy - .502) * 2. * risen; float rough = r.z * risen; high_ = mix(1., smoothstep(.16, .5, rough + length(s)), dark);
+    float fine = smoothstep(300., 1400., size), a = noise(h * 90.), b = noise(h * 230. + a * 2.), c = noise(h * 700. + b * 3.); float ridge = 1. - abs(2. * mix(mix(a, b, .5), c, .3 * smoothstep(1500., 6000., size)) - 1.) * 2.;
+    vec2 d = clamp(vec2(dFdx(ridge), dFdy(ridge)) * size * dpr * .007, -1.4, 1.4) * rough * smoothstep(.06, .22, rough) * fine;
+    t = normalize(v - (frame * e * s.x + frame * up * s.y) * mix(4.4, 2.6, fine) * high_ - vec3(d, 0.) * high_); white = smoothstep(.54, .72, r.w + (ridge - .5) * .16) * risen;
+    return clamp((ridge - .55) * rough * mix(.5, .25, fine), -.5, .5) * high_ * mix(1., 1.8, dark);
+  }
   vec3 wash(float id) { float h = hash(vec3(id * 1.37, id * .73, 5.)); return h < .27 ? ochre : h < .52 ? warm : h < .76 ? mind : maths; }
   void main() {
     vec3 u = normalize(n); if (dot(u, eye) < 1.) discard;
@@ -124,14 +138,14 @@ export const LAND = [
       c = mix(mix(ochre, paper, .25), life, clamp(green * 1.5 - dry * .75 * smoothstep(.30, .46, g + .12) + (hi_ - .5) * .5, 0., 1.)); c = mix(c, mix(mix(paper, matter, .8), ochre, .4), .5 * (1. - smoothstep(0., .12, green)));
       float eN = frostN + (fbm(u * 6.) - .5) * 14. * smoothstep(0., 8., frostN), eS = frostS + (fbm(u * 6. + 9.) - .5) * 14. * smoothstep(0., 8., frostS);
       c = mix(c, ice, max(smoothstep(-.4, .4, lat - eN + 3.), smoothstep(-.4, .4, -lat - eS + 3.)) * frostly * .95);
-      c = toned(c, v, (hi_ - .5) * .55 * relief, .82);
+      vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .9); c = toned(c, t, (hi_ - .5) * mix(.55, .05, dark * risen) * relief * (1. - white * .7) + b, chalk(.82), even(v));
     } else if (kind == 2) { c = toned(own.x < 1.5 ? sea : ice, v, 0., .7); a = own.x < 1.5 ? 1. : .94; }
     else if (kind == 3) {
       // small strokes, closer together where more of the land was used
       float s = asin(clamp(u.y, -1., 1.)) * 57.29578, lo = atan(-u.z, u.x) * 57.29578 * cos(floor(s * big) / big / 57.29578); vec2 g = vec2(lo, s) * big, id = floor(g), f = fract(g) - .5; float h = hash(vec3(id, 3.)), h2 = hash(vec3(id, 8.));
       float w = fwidth(g.y); float farm = way.r, herd = way.g * .8; f += (vec2(h, h2) - .5) * .35; bool plough = h2 * (farm + herd) < farm; float d = plough ? max(abs(f.y) - .10, abs(f.x) - .30) : length(f) - .15;
       float k = smoothstep(w, -w, d) * step(h, max(farm, herd) * .95); a = k * .8 * smoothstep(.5, .25, w); c = plough ? (dark > .5 ? mix(ochre, hot, .6) : mix(ochre, deep, .75)) : mix(ink, life, .3);
-    } else { c = own.x == chosen ? mix(hi, paper, dark > .5 ? .45 : .1) : mix(wash(own.x), paper, dark > .5 ? .0 : .08); if (dark > .5 && own.x != chosen) c *= 1.25; c = toned(c, v, (fbm(u * 26.) - .5) * .4 * relief, .6); a = .93 * life_; }
+    } else { c = own.x == chosen ? mix(hi, paper, dark > .5 ? .45 : .1) : mix(wash(own.x), paper, dark > .5 ? .0 : .08); if (dark > .5 && own.x != chosen) c *= 1.25; vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .8); c = toned(c, t, (fbm(u * 26.) - .5) * mix(.4, .05, dark * risen) * relief + b, chalk(.6), even(v)); a = .93 * life_; }
     a *= fade; o = vec4(c * a, a);
   }`,
 ] as const;
@@ -156,7 +170,7 @@ export const EDGE = [
     if (mode == 0) { float w = wide * front, g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5); k = smoothstep(line, line + .8, d) > .5 ? smoothstep(.22, .42, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.; k = max(k, smoothstep(line + .7, line - .4, d)); if (d < 2.2 && d > line + .7) k = 0.; }
     else k = smoothstep(line + .6, line - .5, d) * alive;
     if (k < .01) { if (mode == 0) { o = vec4(0.); return; } discard; }
-    o = vec4(ink * k, k) * fade;
+    o = vec4((mode == 2 ? dark > .5 ? mix(sea * vec3(1.4, 2., 2.4), ink, .15) : sea * vec3(.22, .48, .74) : ink) * k, k) * fade;
   }`,
 ] as const;
 

@@ -1,3 +1,5 @@
+import { greyOf, heightsOf, riversOf } from '@hkp/nature';
+import { type Relief, reliefOf, streamsOf } from './relief.ts';
 import {
   area,
   Cutter,
@@ -47,6 +49,12 @@ export interface Label {
 }
 export type Ask =
   | { readonly want: 'plates' | 'today' | 'ways'; readonly url: string; readonly ids?: undefined }
+  | {
+      readonly want: 'relief' | 'rivers';
+      readonly url: string;
+      readonly more: readonly string[];
+      readonly ids?: undefined;
+    }
   | { readonly want: 'borders'; readonly url: string; readonly ids: readonly string[] }
   | {
       readonly want: 'who';
@@ -70,6 +78,9 @@ export interface Answer {
   readonly crust?: readonly Crust[];
   readonly values?: { readonly wide: number; readonly tall: number; readonly data: Uint8Array };
   readonly who?: number;
+  readonly relief?: Relief;
+  /** The rivers, in groups from the longest to the shortest. */
+  readonly streams?: readonly Lines[];
 }
 
 /** An outer edge with the holes that are in it. */
@@ -97,7 +108,17 @@ async function answer(q: Ask): Promise<Answer> {
     }
     return { want: q.want, url: q.url, who };
   }
+  if (q.want === 'relief') {
+    const [how, some, greys] = await Promise.all([
+      fetch(q.more[0]!).then((r) => r.json()),
+      fetch(q.more[1]!).then((r) => r.json()),
+      fetch(q.url).then((r) => r.arrayBuffer()),
+    ]);
+    const { grey } = await greyOf(new Uint8Array(greys));
+    return { want: q.want, url: q.url, relief: reliefOf(heightsOf(how, grey, some)) };
+  }
   const data = await (await fetch(q.url)).json();
+  if (q.want === 'rivers') return { want: q.want, url: q.url, streams: streamsOf(riversOf(data)) };
   const land = new Cutter();
   const edges: number[] = [];
   if (q.want === 'plates') {
