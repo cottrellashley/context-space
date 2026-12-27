@@ -13,7 +13,7 @@ import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
-import { MiniMap } from '@hkp/minimap';
+import { MiniMap, type World as Realm } from '@hkp/minimap';
 import { surfaceOf } from '@hkp/minimap/surface';
 import { SidePage } from '@hkp/pages';
 import {
@@ -49,7 +49,7 @@ import { back, Eye, facing, smooth } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
-import { kindsAt, nearestTo, thereAt } from './kinds.ts';
+import { kindsAt, leans, mathematics, minds, nearestTo, onMap, thereAt } from './kinds.ts';
 import { LensList } from './lens.ts';
 import { mindOf, pageOf } from './mind.ts';
 import { type Name, Names } from './names.ts';
@@ -1231,7 +1231,7 @@ function draw(dt: number): void {
   shown = list;
   const boxes = [
     ...document.querySelectorAll(
-      '#here h2, #here p, #here a, #here button, #mini:not([data-size="large"]), #date b, #date span, #lens:not([hidden]), #foot, #side, .side-tab:not([hidden])',
+      '#here h2, #here p, #here a, #here button, #mini, #date b, #date span, #lens:not([hidden]), #foot, #side, .side-tab:not([hidden])',
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
@@ -1351,7 +1351,7 @@ const mindPage = (id: string): string | undefined => pageOf(id, (page) => side.h
 /** The mind, with its own drawing and its own hands. What is done there by hand never moves the universe. */
 const mind = new MindPanel({
   writer: (canvas) => new Names(canvas),
-  over: () => document.querySelectorAll('#side, .side-tab:not([hidden]), .divide canvas'),
+  over: () => document.querySelectorAll('#side, #mini, .side-tab:not([hidden]), .divide canvas'),
   read: (id) => {
     const page = mindPage(id);
     if (page) side.open(page);
@@ -1438,6 +1438,7 @@ function share(): void {
 }
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
 const map = new MiniMap($('#mini'), {
+  ...{ fields: minds, subjects: mathematics, links: leans },
   kinds: kindsAt,
   nearest: nearestTo,
   pick: (id) => {
@@ -1451,35 +1452,38 @@ const map = new MiniMap($('#mini'), {
       if (!eye.trip) is.ago = clamp(ago, youngest(), BANG);
     } else universe.go({ year: NOW - ago, running: false });
   },
+  size: (across) => {
+    if (eye.trip) return;
+    acted++;
+    moved = sec;
+    eye.zoom((across * focal) / shorter() / eye.want);
+  },
 });
-map.onchange = () => {
-  $('#open').dataset.map = map.large ? 'large' : 'small';
-};
-// the page begins with the universe itself, and the map is small beside it
-map.large = false;
 if (!read(location.hash)) is.ago = 0;
-map.onchange();
+/** Which world the thing is in that was chosen last. */
+function worldOf(id: string | undefined): Realm | undefined {
+  const own = ofMind(id);
+  if (own === undefined) return id ? 'matter' : undefined;
+  return fieldOf(own)?.id === 'mathematics' && own !== 'mathematics' ? 'maths' : 'mind';
+}
 /** The map lies over both worlds, and it makes room for the page beside them. */
 function layMap(): void {
   const { width, height } = $('#open').getBoundingClientRect();
   const w = width - side.room.right;
   const narrow = width < 721;
-  const wide = Math.min(1180, w - (narrow ? 12 : 56));
   const low = narrow && H < 400 && height < 720;
   $('#open').classList.toggle('low', low);
   // at the bottom right, and between the two worlds when both are there
   const here = $('#universe').getBoundingClientRect();
   const all = $('#open').getBoundingClientRect();
-  const tall = phone ? clamp(height * 0.17, 84, 140) : clamp(height * 0.27, 130, 230);
-  const across = (tall * wide) / (height - (narrow ? 112 : 92));
-  const beside = here.width < w - 40;
-  const above = here.height < height - 40;
-  const right = beside ? here.right - all.left - across / 2 : w - across - (phone ? (above ? 46 : 10) : 30);
-  const foot = above ? here.top - all.top + tall / 2 : height - (phone ? 104 : 92);
+  const beside = here.width > 2 && here.width < w - 40;
+  const above = here.height > 2 && here.height < height - 40;
+  const full = Math.min(330, w - 16);
+  const rest = phone ? clamp(height * 0.17, 104, 150) : full;
   map.room = {
-    large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
-    // beside a narrow universe the date stands at the foot, and the map stands on it
-    small: [right, foot, tall],
+    ...{ rest, full },
+    right: beside ? Math.min(here.right - all.left + rest / 2, w - 14) : w - (phone ? 10 : 22),
+    foot: above && phone ? here.top - all.top + rest * 0.43 : height - (phone ? 104 : 106),
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
@@ -1509,8 +1513,15 @@ function tell(dt = 0): void {
       universe.state.picked ?? '',
       universe.state.track ?? '',
       eye.trip ? eye.trip.to : held,
-      `mind:${(divide.want > 0 && mind.view.on && fieldOf(mind.view.on)?.id) || ''}`,
+      ...(divide.want > 0 && mind.view.on
+        ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
+        : []),
     ],
+    across: (eye.high * shorter()) / focal,
+    world: worldOf(universe.state.picked),
+    ...(divide.want > 0 && {
+      thought: { at: onMap(mind.view.look.x, mind.view.look.y), wide: 1 / mind.view.look.m },
+    }),
     ago: is.ago,
     say: sayWhen(is.ago, sweep ? is.ago / 50 : Math.max(speedAt(is.ago), is.ago / 200)),
     dark,
@@ -1576,8 +1587,6 @@ let runNext = false;
 universe.carry(({ object, across, year, at, running }) => {
   const id = (object ?? eye.trip?.to ?? eye.place.id) as PlaceId;
   const stays = object === undefined;
-  // whoever is taken to something wants to see it, whichever way they asked for it
-  if (!stays) map.large = false;
   go_(id, {
     ago: year === undefined ? undefined : NOW - year,
     high: across !== undefined ? (across * focal) / shorter() : stays ? eye.high : undefined,
@@ -1801,10 +1810,6 @@ $('#run').addEventListener('click', () => {
   is.running = !is.running;
 });
 addEventListener('keydown', (e) => {
-  if (e.key === 'Escape' && map.large) {
-    map.large = false;
-    return;
-  }
   if (!eye.trip) {
     const by = { ArrowLeft: [0.09, 0], ArrowRight: [-0.09, 0], ArrowUp: [0, 0.09], ArrowDown: [0, -0.09] }[
       e.key

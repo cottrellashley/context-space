@@ -19,13 +19,13 @@
 .minimap-disc { pointer-events: none; }
 .minimap-disc > * { position: absolute; left: 0; top: 0; }
 .minimap-disc button { pointer-events: auto; }
-.minimap .minimap-kind { width: 74px; text-align: center; }
+.minimap .minimap-kind { width: 70px; text-align: center; font-size: 11px; line-height: 12px; hyphens: manual; }
 .minimap-kind[data-drawn="true"] { padding-top: 29px !important; }
-.minimap-kind span { font: 400 11.5px/1.1 "TS Caps", serif; letter-spacing: 0.02em; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.minimap-kind span { font: 400 11px/12px "TS Caps", serif; letter-spacing: 0.02em; padding: 0 1px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
 .minimap-kind i { display: block; font: italic 400 10px/1.15 "TS Small", serif; color: var(--ink-2); }
 .minimap-kind[data-drawn="true"] i { display: none; }
 .minimap-kind:is(:hover, [aria-current="true"]) span, .minimap .minimap-title:hover:enabled { background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% var(--hl-size) no-repeat; color: var(--hl-ink); }
-.minimap .minimap-title { width: 110px; text-align: center; font: 400 13px/1.1 "TS Caps", serif; letter-spacing: 0.03em; }
+.minimap .minimap-title { width: 72px; text-align: center; font: 400 12.5px/13px "TS Caps", serif; letter-spacing: 0.03em; }
 .minimap .minimap-title:disabled { cursor: default; color: var(--ink); }
 .minimap-disc[data-world="mind"] :is(.minimap-title, .minimap-kind) { color: var(--sx-mind-line); }
 .minimap-disc[data-world="maths"] :is(.minimap-title, .minimap-kind) { color: var(--sx-math-line); }

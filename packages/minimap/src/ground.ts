@@ -19,19 +19,32 @@ export const SMALLEST = -35;
 export const LARGEST = 26.6;
 export const along = (size: number): number =>
   mix(LEFT, RIGHT, clamp((size - SMALLEST) / (LARGEST - SMALLEST)));
-export const sizeAt = (x: number): number =>
-  mix(SMALLEST, LARGEST, clamp((x - LEFT) / (RIGHT - LEFT)));
+export const sizeAt = (x: number): number => mix(SMALLEST, LARGEST, clamp((x - LEFT) / (RIGHT - LEFT)));
 /** The lowest band holds a name of its own, so it is higher than the others. */
 const LOW = 33;
 const STEP = 19;
-export const up = (level: number): number =>
-  FOOT - (level < 1 ? level * LOW : LOW + (level - 1) * STEP);
+export const up = (level: number): number => FOOT - (level < 1 ? level * LOW : LOW + (level - 1) * STEP);
 export const SUMMIT: Point = [along(-1.9), along(1.4)];
 
 /** The outline of matter: how organised things of each size can be. The most complex are near our own size. */
 const KNOTS: readonly Point[] = [
-  ...([[SMALLEST, 1], [-15.4, 1], [-10, 2], [-7, 3], [-4.2, 4], [-1.9, 5], [1.4, 5]] as const),
-  ...([[2.7, 4], [7, 4], [8.6, 3], [18, 2], [24, 1], [LARGEST, 1]] as const),
+  ...([
+    [SMALLEST, 1],
+    [-15.4, 1],
+    [-10, 2],
+    [-7, 3],
+    [-4.2, 4],
+    [-1.9, 5],
+    [1.4, 5],
+  ] as const),
+  ...([
+    [2.7, 4],
+    [7, 4],
+    [8.6, 3],
+    [18, 2],
+    [24, 1],
+    [LARGEST, 1],
+  ] as const),
 ];
 /** A line through the points that never overshoots them. */
 function through(knots: readonly Point[]): (x: number) => number {
@@ -59,7 +72,10 @@ function through(knots: readonly Point[]): (x: number) => number {
 const outline = through(KNOTS);
 /** The outline as it is drawn, at every so many pixels. */
 export const EVERY = 2;
-export const COLUMNS = Array.from({ length: Math.floor((RIGHT - LEFT) / EVERY) + 1 }, (_, i) => LEFT + i * EVERY);
+export const COLUMNS = Array.from(
+  { length: Math.floor((RIGHT - LEFT) / EVERY) + 1 },
+  (_, i) => LEFT + i * EVERY,
+);
 export const HEIGHTS = COLUMNS.map((x) => outline(sizeAt(x)));
 /** A softer one, for the lines that run inside the mountain. */
 export const SOFT = HEIGHTS.map((_, i) => {
@@ -70,10 +86,19 @@ export const SOFT = HEIGHTS.map((_, i) => {
   }
   return sum / n;
 });
-export const heightAt = (x: number): number => HEIGHTS[Math.round(clamp((x - LEFT) / EVERY, 0, COLUMNS.length - 1))]!;
+export const heightAt = (x: number): number =>
+  HEIGHTS[Math.round(clamp((x - LEFT) / EVERY, 0, COLUMNS.length - 1))]!;
 
 /** How high the mountain has grown at a date: nothing was more organised than this yet. */
-const GROWN: readonly Point[] = [[4.7, 5], [5.15, 4], [5.75, 4], [6.15, 3], [8.6, 3], [9.15, 2], [9.7, 1]];
+const GROWN: readonly Point[] = [
+  [4.7, 5],
+  [5.15, 4],
+  [5.75, 4],
+  [6.15, 3],
+  [8.6, 3],
+  [9.15, 2],
+  [9.7, 1],
+];
 export const grownAt = (ago: number): number => {
   const deep = deepOf(ago);
   if (deep <= GROWN[0]![0]) return BANDS;
@@ -112,7 +137,7 @@ export const inside = ([x, y, w, h]: Rect, [u, v]: Point): Point => [x + u * w, 
 export const SKY: Rect = [27, 25, 292, 60];
 /** Where the map of mathematics lies in the mind, as parts of it: when it is the sky, and when it fills the frame. */
 const FAR: Rect = [0.034, 0.36, 0.41, 0.52];
-export const NEAR: Rect = [0.27, 0.13, 0.4, 0.31];
+export const NEAR: Rect = [0.32, 0.17, 0.42, 0.31];
 export interface Places {
   /** Where the sky has gone to. The physical world is carried with it. */
   readonly mind: Rect;

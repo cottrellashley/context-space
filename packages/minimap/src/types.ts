@@ -15,7 +15,7 @@ export interface Type {
   /** How organised it is, in the bands of the mountain. Above five it is in the mesh between the summit and the mind. */
   readonly level: number;
   /** On which side of its point the name stands. */
-  readonly side: 'left' | 'right';
+  readonly side: 'left' | 'right' | 'above';
   /** A moment has no length on this chart, so those that lie near the date count. In years, and as a part of the date. */
   readonly within?: readonly [years: number, part: number];
 }
@@ -24,7 +24,15 @@ export interface Type {
 export const BANDS = 5;
 /** Everything here is set by hand. The dates are rounded: when the first such thing was there to be seen. */
 export const TYPES: readonly Type[] = [
-  { id: 'particles', name: 'Particles', tags: ['matter'], from: 13.787e9, size: -20, level: 0.6, side: 'left' },
+  {
+    id: 'particles',
+    name: 'Particles',
+    tags: ['matter'],
+    from: 13.787e9,
+    size: -20,
+    level: 0.6,
+    side: 'left',
+  },
   { id: 'cells', name: 'Cells', tags: ['cell'], from: 3.8e9, size: -4.6, level: 3.42, side: 'left' },
   { id: 'animals', name: 'Animals', tags: ['animal'], from: 6e8, size: -2.2, level: 4.4, side: 'left' },
   { id: 'people', name: 'People', tags: ['human'], from: 3e5, size: 0.2, level: 5, side: 'left' },
@@ -37,11 +45,11 @@ export const TYPES: readonly Type[] = [
   { id: 'lands', name: 'Lands', tags: ['landform'], from: 4.45e9, size: 5.4, level: 1.5, side: 'right' },
   {
     // one disc for all of them. To split it, give each part its own line with its own tags
-    ...{ id: 'bodies', name: 'Bodies in space', from: 13.6e9, size: 8.6, level: 2.9, side: 'right' },
+    ...{ id: 'bodies', name: 'Bodies\nin space', from: 13.6e9, size: 8.6, level: 2.9, side: 'right' },
     tags: ['planet', 'moon', 'star', 'black-hole', 'comet', 'nebula'],
   },
   {
-    ...{ id: 'galaxies', name: 'Galaxies', from: 13.6e9, size: 20.6, level: 1.62, side: 'right' },
+    ...{ id: 'galaxies', name: 'Galaxies', from: 13.6e9, size: 20.6, level: 1.62, side: 'above' },
     tags: ['galaxy', 'system', 'universe'],
   },
 ];

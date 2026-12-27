@@ -81,39 +81,21 @@ export function circleIn({ maths }: Places, deep: number): { at: Point; r: numbe
   const b = clamp(deep - 1);
   const a = clamp(deep);
   return {
-    at: inside(maths, [mix(mix(0.125, 0.15, a), 0.185, b), mix(mix(0.5, 0.55, a), 0.56, b)]),
-    r: mix(mix(9.5, 13, a), 37, b),
+    at: inside(maths, [mix(mix(0.125, 0.15, a), 0.19, b), mix(mix(0.5, 0.4, a), 0.62, b)]),
+    r: mix(mix(9.5, 13, a), 42, b),
   };
 }
 const CAPS = '"TS Caps", serif';
 const SMALL = '"TS Small", serif';
 
-/** Everything on the map except the pictures on a disc. */
-export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
-  const { inks, deep, ago, scale } = s;
-  const places = placesAt(deep);
+const caps = (px: number): string => `400 ${px}px ${CAPS}`;
+const italic = (px: number): string => `italic 400 ${px}px ${SMALL}`;
+
+/** What everything on the map is drawn with: a line, and words that no line runs through. */
+function penOn(c: CanvasRenderingContext2D, { inks, scale }: Scene) {
   const words = clamp((scale - 0.72) / 0.12);
   // on a very small map a line is still a line
   const thin = Math.min(2.2, 1 / scale);
-  const a = clamp(deep);
-  const b = clamp(deep - 1);
-  const minds = clamp((4.95 - deepOf(ago)) * 6);
-  const { lens } = s;
-  const bend = (p: Point): Point => {
-    if (!lens || lens.open < 0.004) return p;
-    const { from, to, open } = lens;
-    const [dx, dy] = [p[0] - from[0], p[1] - from[1]];
-    // what is near goes along with the disc, and then it makes room for it
-    const near = open * Math.exp(-(dx * dx + dy * dy) / (2.2 * lens.r) ** 2);
-    const q: Point = [p[0] + (to[0] - from[0]) * near, p[1] + (to[1] - from[1]) * near];
-    const [x, y] = [q[0] - to[0], q[1] - to[1]];
-    const d = Math.hypot(x, y) || 0.01;
-    const r = lens.r * open;
-    const k = (d ** 2.6 + r ** 2.6) ** (1 / 2.6) / d;
-    return [to[0] + x * k, to[1] + y * k];
-  };
-  /** The physical world is carried along when the sky opens. */
-  const world = (p: Point): Point => bend(a ? carried(SKY, places.mind, p) : p);
   const line = (points: readonly Point[]): void => {
     points.forEach(([x, y], i) => {
       if (i) c.lineTo(x, y);
@@ -127,33 +109,18 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
     c.stroke();
     c.globalAlpha = 1;
   };
-  const box = ([x, y, w, h]: Rect, r: number): Point[] => {
-    const out: Point[] = [];
-    const side = (x0: number, y0: number, x1: number, y1: number): void => {
-      const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / (lens?.open ? 6 : 400)));
-      for (let i = 0; i <= n; i++) out.push(bend([mix(x0, x1, i / n), mix(y0, y1, i / n)]));
-    };
-    const turn = (cx: number, cy: number, from: number): void => {
-      for (let i = 1; i < 5; i++) {
-        const g = from + (i / 5) * (Math.PI / 2);
-        out.push(bend([cx + Math.cos(g) * r, cy + Math.sin(g) * r]));
-      }
-    };
-    side(x + r, y, x + w - r, y);
-    turn(x + w - r, y + r, -Math.PI / 2);
-    side(x + w, y + r, x + w, y + h - r);
-    turn(x + w - r, y + h - r, 0);
-    side(x + w - r, y + h, x + r, y + h);
-    turn(x + r, y + h - r, Math.PI / 2);
-    side(x, y + h - r, x, y + r);
-    turn(x + r, y + r, Math.PI);
-    return out;
-  };
   /** Words with a little of the paper round them, so that no line runs through a letter. */
   const write = (
     text: string,
     [x, y]: Point,
-    o: { font: string; colour: string; align?: CanvasTextAlign; alpha?: number; on?: boolean; space?: number },
+    o: {
+      font: string;
+      colour: string;
+      align?: CanvasTextAlign;
+      alpha?: number;
+      on?: boolean;
+      space?: number;
+    },
   ): void => {
     const alpha = (o.alpha ?? 1) * words;
     if (alpha < 0.01) return;
@@ -178,13 +145,64 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
     c.globalAlpha = 1;
     c.letterSpacing = '0px';
   };
-  const caps = (px: number): string => `400 ${px}px ${CAPS}`;
-  const italic = (px: number): string => `italic 400 ${px}px ${SMALL}`;
+  const long = (text: string, font: string, space: number): number => {
+    c.font = font;
+    return c.measureText(text).width + text.length * space;
+  };
+  return { thin, line, stroke, write, long };
+}
+
+/** Everything on the map except the pictures on a disc and the line of time. */
+export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
+  const { inks, deep, ago, scale } = s;
+  const { thin, line, stroke, write, long } = penOn(c, s);
+  const places = placesAt(deep);
+  const a = clamp(deep);
+  const b = clamp(deep - 1);
+  const minds = clamp((4.95 - deepOf(ago)) * 6);
+  const { lens } = s;
+  const bend = (p: Point): Point => {
+    if (!lens || lens.open < 0.004) return p;
+    const { from, to, open } = lens;
+    const [dx, dy] = [p[0] - from[0], p[1] - from[1]];
+    // what is near goes along with the disc, and then it makes room for it
+    const near = open * Math.exp(-(dx * dx + dy * dy) / (2.2 * lens.r) ** 2);
+    const q: Point = [p[0] + (to[0] - from[0]) * near, p[1] + (to[1] - from[1]) * near];
+    const [x, y] = [q[0] - to[0], q[1] - to[1]];
+    const d = Math.hypot(x, y) || 0.01;
+    const r = lens.r * open;
+    const k = (d ** 2.6 + r ** 2.6) ** (1 / 2.6) / d;
+    return [to[0] + x * k, to[1] + y * k];
+  };
+  /** The physical world is carried along when the sky opens. */
+  const world = (p: Point): Point => bend(a ? carried(SKY, places.mind, p) : p);
+  const box = ([x, y, w, h]: Rect, r: number): Point[] => {
+    const out: Point[] = [];
+    const side = (x0: number, y0: number, x1: number, y1: number): void => {
+      const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / (lens?.open ? 6 : 400)));
+      for (let i = 0; i <= n; i++) out.push(bend([mix(x0, x1, i / n), mix(y0, y1, i / n)]));
+    };
+    const turn = (cx: number, cy: number, from: number): void => {
+      for (let i = 1; i < 5; i++) {
+        const g = from + (i / 5) * (Math.PI / 2);
+        out.push(bend([cx + Math.cos(g) * r, cy + Math.sin(g) * r]));
+      }
+    };
+    side(x + r, y, x + w - r, y);
+    turn(x + w - r, y + r, -Math.PI / 2);
+    side(x + w, y + r, x + w, y + h - r);
+    turn(x + w - r, y + h - r, 0);
+    side(x + w - r, y + h, x + r, y + h);
+    turn(x + r, y + h - r, Math.PI / 2);
+    side(x, y + h - r, x, y + r);
+    turn(x + r, y + r, Math.PI);
+    return out;
+  };
   /** An arrowhead on a line, which moves along it slowly. */
   const heads = (points: readonly Point[], colour: string, shift: number, alpha: number): void => {
     if (scale < 0.6) return;
     const n = points.length;
-    const at = 2 + Math.floor((((s.sec * 0.035 + shift) % 1) + 1) % 1 * (n - 4));
+    const at = 2 + Math.floor(((((s.sec * 0.035 + shift) % 1) + 1) % 1) * (n - 4));
     const [p, q] = [points[at - 1], points[at + 1]];
     if (!p || !q) return;
     const g = Math.atan2(q[1] - p[1], q[0] - p[0]);
@@ -381,7 +399,10 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
       line(
         Array.from({ length: 13 }, (_, k): Point => {
           const u = (k / 12) * 2 - 1;
-          return [own[0] + u * r, own[1] + (v - Math.sign(v || 1) * -0.34 * Math.exp(-u * u * 5) * (1 - Math.abs(v) * 0.6)) * r];
+          return [
+            own[0] + u * r,
+            own[1] + (v - Math.sign(v || 1) * -0.34 * Math.exp(-u * u * 5) * (1 - Math.abs(v) * 0.6)) * r,
+          ];
         }),
       );
     }
@@ -397,7 +418,13 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
     const corner = carried(SKY, places.mind, [LEFT, FOOT]);
     const low = mix(at[1], corner[1], 1);
     const x = mix(corner[0], FRAME[0] - 0.5, clamp(a * 3));
-    const down = Array.from({ length: 24 }, (_, i): Point => [x, mix(at[1] + 5, Math.min(low, 600), i / 23)]);
+    const down = Array.from(
+      { length: 24 },
+      (_, i): Point => [
+        x,
+        mix(at[1] + 5, Math.min(low, mix(FOOT, FRAME[1] + FRAME[3] - 5, clamp(a * 3))), i / 23),
+      ],
+    );
     c.beginPath();
     line([
       bend([at[0] - r, at[1]]),
@@ -408,6 +435,17 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
       ...(far > 0.003 ? Array.from({ length: 40 }, (_, i) => world([mix(LEFT, W - 5, i / 39), FOOT])) : []),
     ]);
     stroke(inks.maths, rules ? 2.6 : 1.6);
+    if (a > 0.5) {
+      // it leads out of here, to the physical world
+      const y = FRAME[1] + FRAME[3] - 4;
+      c.beginPath();
+      line([
+        [x - 3, y - 5],
+        [x, y],
+        [x + 3, y - 5],
+      ]);
+      stroke(inks.maths, 1.6, clamp(a * 2 - 1) * (1 - (lens?.open ?? 0)));
+    }
     if (far > 0.003) {
       const tip = world([W - 4, FOOT]);
       c.beginPath();
@@ -458,7 +496,7 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
     stroke(inks.ink, 0.9, far);
   }
   // -------------------------------------------------------------------------------------------------------- the names
-  const quiet = (id: string): number => (lens && s.hot !== id ? 1 - 0.9 * lens.open : 1);
+  const quiet = (id: string): number => (lens && s.hot !== id ? 1 - lens.open : 1);
   if (far > 0.003) {
     for (const t of TYPES) {
       const there = clamp((deepOf(t.from) - deepOf(ago)) * 8 + 0.6);
@@ -476,14 +514,25 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
         c.globalAlpha = 1;
       }
       const gap = mine ? 10.5 : 6;
-      write(t.name, [p[0] + (t.side === 'left' ? -gap : gap), p[1] + 3.6], {
-        ...{ font: caps(12), colour: inks.ink, align: t.side === 'left' ? 'right' : 'left' },
-        ...{ alpha: show * quiet(''), on: on || mine, space: 0.35 },
+      const lines = t.name.split('\n');
+      const name = { font: caps(12), colour: inks.ink, alpha: show * quiet(''), on: on || mine, space: 0.35 };
+      lines.forEach((text, k) => {
+        const y = p[1] + 3.6 - (lines.length - 1 - k) * 11.5;
+        if (t.side === 'above') write(text, [p[0], p[1] - (mine ? 10 : 6)], { ...name, align: 'center' });
+        else if (t.side === 'left') write(text, [p[0] - gap, y], { ...name, align: 'right' });
+        else write(text, [p[0] + gap, y - (lines.length - 1) * 1.6], name);
       });
     }
-    const [cx, cy] = world([LEFT, up(5.35)]);
-    write('Complexity', [cx + 7, cy], { font: caps(11.5), colour: inks.muted, alpha: far * quiet(''), space: 0.4 });
-    write('how organised a thing is', [cx + 7, cy + 11], { font: italic(10), colour: inks.muted, alpha: far * quiet('') });
+    const [cx, cy] = world([LEFT, 98]);
+    write('Complexity', [cx + 7, cy], {
+      font: caps(11.5),
+      colour: inks.muted,
+      alpha: far * quiet(''),
+      space: 0.4,
+    });
+    const gloss = { font: italic(10), colour: inks.muted, alpha: far * quiet('') };
+    write('how organised', [cx + 7, cy + 11], gloss);
+    write('a thing is', [cx + 7, cy + 21.5], gloss);
     // the axis of scale
     const y = FOOT + 13;
     for (const [size, align, x] of [
@@ -497,13 +546,28 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
       stroke(inks.ink, 0.9, far);
       const [px, py] = a ? world([x, y]) : [x, y];
       const clear = Math.abs(along(s.size) - along(size)) < (size ? 22 : 15) ? 0.25 : 1;
-      if (size) power(size, [px, py], align, far * clear);
-      else write('1 m', [px, py], { font: `400 10px ${SMALL}`, colour: inks.ink, align: 'center', alpha: far * clear });
+      if (size) power(size, [px, py], align, far * clear * quiet(''));
+      else
+        write('1 m', [px, py], {
+          font: `400 10px ${SMALL}`,
+          colour: inks.ink,
+          align: 'center',
+          alpha: far * clear * quiet(''),
+        });
     }
-    const [sx, sy] = world([54, y]);
+    const [sx, sy] = world([52, y]);
     const busy = Math.abs(along(s.size) - 105) < 60 ? 0.3 : 1;
-    write('Scale', [sx, sy], { font: caps(11.5), colour: inks.muted, alpha: far * busy, space: 0.4 });
-    write('the size of a thing', [sx + 34, sy], { font: italic(10), colour: inks.muted, alpha: far * busy });
+    write('Scale', [sx, sy], {
+      font: caps(11.5),
+      colour: inks.muted,
+      alpha: far * busy * quiet(''),
+      space: 0.4,
+    });
+    write('size of a thing', [sx + 5 + long('Scale', caps(11.5), 0.4), sy], {
+      font: italic(10),
+      colour: inks.muted,
+      alpha: far * busy * quiet(''),
+    });
   }
   function power(n: number, [x, y]: Point, align: 'left' | 'right', alpha: number): void {
     const [big, little] = [`400 10px ${SMALL}`, `400 7.4px ${SMALL}`];
@@ -522,9 +586,16 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
   const sky = (1 - clamp(a * 3)) * quiet('');
   if (sky > 0.01) {
     const colour = minds > 0.5 ? inks.mind : inks.muted;
-    write('Mind', [mx + 9, my + 15], { font: caps(12), colour, alpha: sky, on: s.hot === 'mind', space: 0.35 });
-    write('what is felt and thought', [mx + 41, my + 15], { font: italic(10), colour, alpha: sky * minds });
-    write('no mind yet', [mx + 41, my + 15], { font: italic(10), colour, alpha: sky * (1 - minds) });
+    const next = mx + 15 + long('Mind', caps(12), 0.35);
+    write('Mind', [mx + 9, my + 15], {
+      font: caps(12),
+      colour,
+      alpha: sky,
+      on: s.hot === 'mind',
+      space: 0.35,
+    });
+    write('what is felt and thought', [next, my + 15], { font: italic(10), colour, alpha: sky * minds });
+    write('no mind yet', [next, my + 15], { font: italic(10), colour, alpha: sky * (1 - minds) });
   }
   if (a > 0.3 && whole > 0.01)
     for (const f of s.fields) {
@@ -536,13 +607,18 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
       });
     }
   {
-    const [x, y, , h] = places.maths;
     const show = (1 - clamp(b * 3)) * quiet('') * minds;
     const on = s.hot === 'mathematics' || (a > 0.5 && s.with.has('mathematics'));
     const tx = own[0] + r + 6;
     if (show > 0.01) {
       const mid = lens ? own[1] : at[1];
-      write('Mathematics', [tx, mid - 0.6], { font: caps(12), colour: inks.maths, alpha: show, on, space: 0.35 });
+      write('Mathematics', [tx, mid - 0.6], {
+        font: caps(12),
+        colour: inks.maths,
+        alpha: show,
+        on,
+        space: 0.35,
+      });
       write('what has to be so', [tx, mid + 10.6], { font: italic(10), colour: inks.maths, alpha: show });
     }
     if (b > 0.3) {
@@ -554,14 +630,40 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
         const parts = f.name.split('\n');
         parts.forEach((t, i) => {
           write(t, [p[0], p[1] + 4 + i * 11.5 - (parts.length - 1) * 5.7], {
-            ...{ font: caps(11.5), colour: inks.maths, align: 'center', alpha: inner * minds, on: mine, space: 0.3 },
+            ...{
+              font: caps(11.5),
+              colour: inks.maths,
+              align: 'center',
+              alpha: inner * minds,
+              on: mine,
+              space: 0.3,
+            },
           });
         });
       }
       const [ox, oy] = own;
-      write('Physics', [ox, oy - 3], { font: caps(11.5), colour: inks.maths, align: 'center', alpha: inner, space: 0.3, on: rules });
-      write('mathematics', [ox, oy + 9], { font: caps(11.5), colour: inks.maths, align: 'center', alpha: inner, space: 0.3, on: rules });
-      write('what matter obeys', [x + 9, y + h - 9], { font: italic(10), colour: inks.maths, alpha: inner });
+      write('Physics', [ox, oy - 3], {
+        font: caps(11),
+        colour: inks.maths,
+        align: 'center',
+        alpha: inner,
+        space: 0.3,
+        on: rules,
+      });
+      write('mathematics', [ox, oy + 9], {
+        font: caps(11),
+        colour: inks.maths,
+        align: 'center',
+        alpha: inner,
+        space: 0.3,
+        on: rules,
+      });
+      write('what matter obeys', [ox, oy + r + 13], {
+        font: italic(10),
+        colour: inks.maths,
+        align: 'center',
+        alpha: inner,
+      });
     }
   }
   if (s.thought && minds > 0.5) {
@@ -569,36 +671,46 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
     // where mathematics is moved to when it is small, the reader goes with it
     const p =
       thought.maths && (b > 0.5 || a < 0.5)
-        ? inside(places.maths, b > 0.5 ? thought.maths : [mix(0.62, 0.95, thought.maths[0]), mix(0.2, 0.85, thought.maths[1])])
+        ? inside(
+            places.maths,
+            b > 0.5 ? thought.maths : [mix(0.62, 0.95, thought.maths[0]), mix(0.2, 0.85, thought.maths[1])],
+          )
         : inside(places.mind, thought.at);
     here(bend(p), a < 0.5 ? 0.85 : 1, shut * (b > 0.5 && !thought.maths ? 0 : 1));
   }
+}
 
-  // ---------------------------------------------------------------------------------------------------- the rule of time
-  {
-    const [l, r_, y] = [LEFT, W - 11, H - 17];
-    const n = SHEETS.length - 1;
-    const x = (d: number): number => mix(r_, l, d / n);
-    c.beginPath();
-    line([[l, y] as Point, [r_, y] as Point]);
-    stroke(inks.muted, 1);
-    c.beginPath();
-    for (let i = 0; i <= n; i++) line([[x(i), y - (i % n ? 2.4 : 4)] as Point, [x(i), y + (i % n ? 2.4 : 4)] as Point]);
-    stroke(inks.muted, 0.9);
-    const now = x(deepOf(ago));
-    // what has been until then
-    c.beginPath();
-    line([[l, y] as Point, [now, y] as Point]);
-    stroke(inks.ink, 1.9);
-    c.beginPath();
-    c.arc(now, y, 5.2 * thin, 0, Math.PI * 2);
-    c.fillStyle = inks.hi;
-    c.fill();
-    stroke(inks.ink, 1);
-    write('the Big Bang', [l - 7, H - 3], { font: italic(10), colour: inks.muted });
-    write('today', [W - 4, H - 3], { font: italic(10), colour: inks.muted, align: 'right' });
-    const near = SHEETS[Math.round(deepOf(ago))]!;
-    if (near.ago && near.ago < 1.378e10)
-      write(near.name, [clamp(now, 118, 246), H - 3], { font: italic(10), colour: inks.ink, align: 'center' });
-  }
+/** The line of time at the foot, which is there whatever else the map shows. */
+export function drawTime(c: CanvasRenderingContext2D, s: Scene): void {
+  const { inks, ago } = s;
+  const { thin, line, stroke, write } = penOn(c, s);
+  const [l, r_, y] = [LEFT, W - 11, H - 17];
+  const n = SHEETS.length - 1;
+  const x = (d: number): number => mix(r_, l, d / n);
+  c.beginPath();
+  line([[l, y] as Point, [r_, y] as Point]);
+  stroke(inks.muted, 1);
+  c.beginPath();
+  for (let i = 0; i <= n; i++)
+    line([[x(i), y - (i % n ? 2.4 : 4)] as Point, [x(i), y + (i % n ? 2.4 : 4)] as Point]);
+  stroke(inks.muted, 0.9);
+  const now = x(deepOf(ago));
+  // what has been until then
+  c.beginPath();
+  line([[l, y] as Point, [now, y] as Point]);
+  stroke(inks.ink, 1.9);
+  c.beginPath();
+  c.arc(now, y, 5.2 * thin, 0, Math.PI * 2);
+  c.fillStyle = inks.hi;
+  c.fill();
+  stroke(inks.ink, 1);
+  write('the Big Bang', [l - 7, H - 3], { font: italic(10), colour: inks.muted });
+  write('today', [W - 4, H - 3], { font: italic(10), colour: inks.muted, align: 'right' });
+  const near = SHEETS[Math.round(deepOf(ago))]!;
+  if (near.ago && near.ago < 1.378e10)
+    write(near.name, [clamp(now, 118, 246), H - 3], {
+      font: italic(10),
+      colour: inks.ink,
+      align: 'center',
+    });
 }

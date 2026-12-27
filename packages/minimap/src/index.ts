@@ -1,12 +1,11 @@
 import { clamp, mix } from '@hkp/engine';
 import tokens from '@hkp/look/tokens.json';
 import { Engraver } from '@hkp/solid';
-import { circleIn, drawChart, type Inks, type Lens, type Named, type Scene } from './chart.ts';
+import { circleIn, drawChart, drawTime, type Inks, type Lens, type Named, type Scene } from './chart.ts';
 import { FIGURES, tipOf } from './figures.ts';
 import {
   along,
   carried,
-  FOOT,
   FRAME,
   H,
   inside,
@@ -95,8 +94,8 @@ const slow = (u: number): number => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) 
 /** How many kinds a disc holds at once. */
 const MOST = 6;
 /** The open disc fills the frame. */
-const DISC = 101;
-const MIDDLE: Point = [FRAME[0] + FRAME[2] / 2, FRAME[1] + FRAME[3] / 2];
+const DISC = 113;
+const MIDDLE: Point = [W / 2, 137];
 const WORLDS: readonly World[] = ['matter', 'mind', 'maths'];
 const NAMES = ['The physical world', 'Mind', 'Mathematics'] as const;
 /** Each place that can be touched is a button, so it can be reached by a keyboard and be read out. */
@@ -318,7 +317,15 @@ export class MiniMap {
       this.#dark = dark;
       const t = tokens[dark ? 'board' : 'paper'];
       this.#inks = {
-        ...{ paper: t.paper, ink: t.ink, muted: t.muted, rule: t['rule-2'], stream: t.stream, hi: t.hi, dark },
+        ...{
+          paper: t.paper,
+          ink: t.ink,
+          muted: t.muted,
+          rule: t['rule-2'],
+          stream: t.stream,
+          hi: t.hi,
+          dark,
+        },
         ...{ mind: t['sx-mind-line'], maths: t['sx-math-line'] },
       };
       if (this.#engraver) this.#engraver.surface = surfaceOf(dark);
@@ -364,7 +371,14 @@ export class MiniMap {
     this.#level += ((type?.level ?? 1.5) - this.#level) * k(5);
     const maths = this.#asks.subjects.find((f) => own.has(f.id));
     const scene: Scene = {
-      ...{ deep: this.#deep, ago: state.ago, sec: this.#sec, scale, hot: this.#shown ?? this.#hot, with: own },
+      ...{
+        deep: this.#deep,
+        ago: state.ago,
+        sec: this.#sec,
+        scale,
+        hot: this.#shown ?? this.#hot,
+        with: own,
+      },
       ...{ lens: this.#lens(), size: this.#size, level: this.#level, inks: this.#inks! },
       thought: state.thought && { ...state.thought, ...(maths && { maths: maths.at }) },
       ...{ fields: this.#asks.fields, subjects: this.#asks.subjects, streams: this.#streams },
@@ -377,15 +391,16 @@ export class MiniMap {
     g.setTransform(fine, 0, 0, fine, 0, 0);
     g.clearRect(0, 0, W, H);
     g.save();
-    if (this.#deep > 0.002) {
-      // nothing runs over the frame, but the foot of the map stays free
+    if (this.#deep > 0.002 || this.#out > 0.004) {
+      // nothing runs over the frame, and what a disc pushes aside stays off the title and the line of time
+      const top = mix(0, 22, clamp(Math.max(this.#deep, this.#out) * 60));
       g.beginPath();
-      g.rect(0, 0, W, mix(H, FRAME[1] + FRAME[3] + 1, clamp(this.#deep * 60)));
-      g.rect(0, FOOT + 14, W, H - FOOT - 14);
+      g.rect(0, top, W, mix(H - 26, FRAME[1] + FRAME[3] + 1, clamp(this.#deep * 60)) - top);
       g.clip();
     }
     drawChart(g, scene);
     g.restore();
+    drawTime(g, scene);
     this.#hitting(scene);
     this.#labels(state);
     this.#pictures(fine, scene);
@@ -471,8 +486,22 @@ export class MiniMap {
         for (const t of TYPES) {
           if (s.ago > t.from) continue;
           const [x, y] = [along(t.size), up(t.level)];
-          const w = 14 + t.name.length * 7;
-          put(t.id, t.name, [t.side === 'left' ? x - w : x - 9, y - 9, w + 9, 18], open(t.id), true);
+          const parts = t.name.split('\n');
+          const w = 14 + Math.max(...parts.map((p) => p.length)) * 7;
+          const h = 7 + parts.length * 11;
+          const left = t.side === 'left' ? x - w : t.side === 'above' ? x - w / 2 : x - 9;
+          put(
+            t.id,
+            parts.join(' '),
+            [
+              left,
+              y + (t.side === 'above' ? 6 : 9) - h - (t.side === 'above' ? 3 : 0),
+              t.side === 'above' ? w : w + 9,
+              h + (t.side === 'above' ? 3 : 0),
+            ],
+            open(t.id),
+            true,
+          );
         }
       } else if (this.#goal === 1) {
         for (const f of this.#asks.fields) {
@@ -491,13 +520,20 @@ export class MiniMap {
           const h = 12 + parts.length * 11;
           put(f.id, parts.join(' '), [x - w / 2, y - h / 2, w, h], () => this.#take(`mind:${f.id}`));
         }
-      put('rules', 'The mathematics that matter obeys', [at[0] - r - 3, at[1] - r - 3, r * 2 + 6, r * 2 + 6], open('rules'), true);
+      put(
+        'rules',
+        'The mathematics that matter obeys',
+        [at[0] - r - 3, at[1] - r - 3, r * 2 + 6, r * 2 + 6],
+        open('rules'),
+        true,
+      );
     }
     for (const [id, x] of this.#spots) {
       x.button.hidden = !x.used;
       if (!x.used && this.#hot === id) this.#hot = undefined;
       const here = s.with.has(id);
-      if (x.button.getAttribute('aria-current') !== String(here)) x.button.setAttribute('aria-current', String(here));
+      if (x.button.getAttribute('aria-current') !== String(here))
+        x.button.setAttribute('aria-current', String(here));
     }
   }
 
@@ -528,7 +564,7 @@ export class MiniMap {
     this.#disc.style.opacity = String(o);
     const field = this.#asks.fields.find((f) => f.id === id);
     const type = TYPES.find((t) => t.id === id);
-    write(this.#title, field?.name ?? type?.name ?? 'Physics mathematics');
+    write(this.#title, field?.name ?? type?.name.replace('\n', ' ') ?? 'Physics mathematics');
     this.#title.disabled = !field;
     this.#disc.dataset.world = type ? 'matter' : field ? 'mind' : 'maths';
     this.#kinds.forEach((k, i) => {
@@ -536,16 +572,17 @@ export class MiniMap {
       k.button.hidden = !kind;
       if (!kind) return;
       k.id = kind.id;
-      write(k.name, kind.name);
+      // a long word may be broken where its parts meet
+      write(k.name, kind.name.replace('Electromagnetism', 'Electro\u00admagnetism'));
       write(k.gloss, kind.gloss ?? '');
       const drawn = kind.id in LOOKS;
       const a = -Math.PI / 2 + ((i + (list.length % 2 ? 0 : 0.5)) / list.length) * Math.PI * 2;
-      const far = DISC * 0.68 * mix(0.6, 1, o);
+      const far = DISC * 0.655 * mix(0.6, 1, o);
       const [x, y] = [cx + Math.cos(a) * far, cy + Math.sin(a) * far];
       this.#slots.push({ id: kind.id, x, y });
       k.button.dataset.drawn = String(drawn);
       k.button.setAttribute('aria-current', String(state.at.includes(kind.id)));
-      k.button.style.transform = `translate(${(x - 37).toFixed(1)}px, ${(y - (drawn ? 22 : 17)).toFixed(1)}px)`;
+      k.button.style.transform = `translate(${(x - 35).toFixed(1)}px, ${(y - (drawn ? 22 : 13)).toFixed(1)}px)`;
     });
     let [note, more] = ['', ''];
     delete this.#more.dataset.to;
@@ -565,9 +602,9 @@ export class MiniMap {
     write(this.#note, note);
     write(this.#more, more);
     this.#more.hidden = !more;
-    this.#title.style.transform = `translate(${cx - 55}px, ${cy + (type ? 8 : more ? -14 : -8)}px)`;
-    this.#note.style.transform = `translate(${cx - 55}px, ${cy + 26}px)`;
-    this.#more.style.transform = `translate(${cx - 55}px, ${cy + (note ? 56 : type ? 23 : 6)}px)`;
+    this.#title.style.transform = `translate(${cx - 36}px, ${cy + (type ? 7 : more ? -20 : -13)}px)`;
+    this.#note.style.transform = `translate(${cx - 55}px, ${cy + 34}px)`;
+    this.#more.style.transform = `translate(${cx - 55}px, ${cy + (note ? 64 : type ? 35 : 10)}px)`;
   }
 
   #pictures(fine: number, s: Scene): void {
@@ -579,7 +616,8 @@ export class MiniMap {
     const g = this.#chart.getContext('2d')!;
     g.setTransform(fine, 0, 0, fine, 0, 0);
     const { ink, paper, mind, maths } = s.inks;
-    const colour = this.#held === 'rules' ? maths : this.#asks.fields.some((f) => f.id === this.#held) ? mind : ink;
+    const colour =
+      this.#held === 'rules' ? maths : this.#asks.fields.some((f) => f.id === this.#held) ? mind : ink;
     const r = DISC * lens.open;
     g.beginPath();
     g.arc(...lens.to, r, 0, Math.PI * 2);
@@ -601,7 +639,7 @@ export class MiniMap {
     const fig = this.#held ? FIGURES[this.#held] : undefined;
     if (fig && TYPES.some((t) => t.id === this.#held))
       e.thing(this.#held!, fig.pieces({ ago, sec: this.#sec, px: 40 }), {
-        ...{ at: [lens.to[0], lens.to[1] - 14, 200], px: 42 * lens.open, turn: tipOf(fig) },
+        ...{ at: [lens.to[0], lens.to[1] - 15, 200], px: 38 * lens.open, turn: tipOf(fig) },
         ink: lens.open * (this.#of(this.#held!).length ? 1 : 0.42),
       });
     for (const { id, x, y } of o > 0.02 ? this.#slots : []) {
