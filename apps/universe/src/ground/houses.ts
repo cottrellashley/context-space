@@ -382,6 +382,69 @@ export const forms = {
       deep: 1,
     };
   })(),
+  /** A square church under a dome on a drum, with the arms of a cross and three rounded ends. */
+  domed: ((): Form => {
+    const walls = new Maker();
+    walls.block([0, 0.21, 0.02], [0.46, 0.21, 0.4]);
+    // the arms stand higher than the corners between them
+    walls.block([0, 0.28, 0.02], [0.17, 0.28, 0.44]);
+    walls.block([0, 0.28, 0.02], [0.48, 0.28, 0.16]);
+    for (const [x, r, h] of [
+      [-0.3, 0.1, 0.32],
+      [0, 0.15, 0.4],
+      [0.3, 0.1, 0.32],
+    ] as const)
+      moved(
+        walls,
+        turned(new Maker(), [
+          [0, r],
+          [h, r],
+        ]),
+        [x, 0, -0.36],
+      );
+    moved(
+      walls,
+      turned(new Maker(), [
+        [0.5, 0.18],
+        [0.74, 0.18],
+      ]),
+      [0, 0, 0.02],
+    );
+    const roof = new Maker();
+    const over = (r: number, foot: number, high: number, at: Vec) =>
+      moved(
+        roof,
+        turned(
+          new Maker(),
+          Array.from({ length: 8 }, (_, i) => {
+            const a = (i / 7) * (Math.PI / 2);
+            return [foot + high * Math.sin(a), r * Math.cos(a) + 0.002] as const;
+          }),
+        ),
+        at,
+      );
+    over(0.2, 0.74, 0.2, [0, 0, 0.02]);
+    over(0.115, 0.32, 0.1, [-0.3, 0, -0.36]);
+    over(0.165, 0.4, 0.13, [0, 0, -0.36]);
+    over(0.115, 0.32, 0.1, [0.3, 0, -0.36]);
+    roof.block([0, 0.435, 0.02], [0.475, 0.015, 0.415]);
+    roof.block([0, 0.575, 0.02], [0.185, 0.015, 0.455]);
+    moved(roof, ridge(new Maker(), 0.56, 0.68, 0.5, 0.185), [0, 0, 0.02]);
+    return {
+      ...{ walls: walls.shape('domed-walls'), roof: roof.shape('domed-roof') },
+      holes: open(
+        new Maker(),
+        0.46,
+        [
+          [0, 0.13, 0.05, 0.13],
+          [-0.07, 0.4, 0.022, 0.06],
+          [0.07, 0.4, 0.022, 0.06],
+        ],
+        false,
+      ).shape('domed-holes'),
+      deep: 1,
+    };
+  })(),
   /** Two broad towers with a gate between them, and the halls behind. */
   pylon: ((): Form => {
     const walls = new Maker();
@@ -484,6 +547,7 @@ export const built: Readonly<Record<string, Built>> = {
     'temple-angkor-asia-east temple-tower-mudbrick maya-temple-pyramid platform-mound-america',
   ),
   ...each('church', 0, 2, 'stone-church-village cathedral-stone church-baroque-latin'),
+  ...each('domed', 0, 2, 'church-domed-east'),
   ...each('columns', 0, 1, 'temple-columns-classical'),
   ...each('mosque', 0, 1, 'mosque-town'),
   ...each('pylon', 0, 0, 'temple-pylon-egypt'),

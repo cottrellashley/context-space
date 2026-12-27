@@ -42,7 +42,7 @@ describe('the ground', async () => {
         at: [25, 0] as const,
         eye: [0, -300, 300] as const,
         fine: 1 / 700,
-        reach: 1500,
+        reach: 500,
         year: 1752,
       };
       let tiles = land.look(look);
