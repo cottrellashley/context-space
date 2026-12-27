@@ -22,7 +22,7 @@ export async function makeLook(canvas, opts = {}) {
   const ctx = canvas.getContext('webgpu'); const fmt = opts.grab ? 'rgba8unorm' : navigator.gpu.getPreferredCanvasFormat();
   ctx.configure({ device: dev, format: fmt, alphaMode: 'opaque', usage: GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC });
 
-  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'veil', 'sky', 'stars', 'agx', 'post', 'skin', 'smooth', 'strokes', 'pick', 'lines', 'ink', 'page']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
+  const src = {}; for (const n of ['common', 'full', 'eddies', 'noise', 'nebula', 'map', 'volume', 'light', 'march', 'veil', 'sky', 'stars', 'agx', 'post', 'skin', 'smooth', 'strokes', 'pick', 'lines', 'ink', 'page', 'worlds']) src[n] = opts.source?.[n] ?? await text(`wgsl/${n}.wgsl`);
   const mod = (label, ...parts) => dev.createShaderModule({ label, code: parts.map((p) => src[p]).join('\n') });
 
   // ---- what every pass can read ----
@@ -36,9 +36,10 @@ export async function makeLook(canvas, opts = {}) {
   const lay = (visibility, ...k) => dev.createBindGroupLayout({ entries: k.map((x, binding) => ({ binding, visibility, ...T[x] })) });
   const C = GPUShaderStage.COMPUTE, Fr = GPUShaderStage.FRAGMENT, Ve = GPUShaderStage.VERTEX;
   const compute = (name, k, parts) => { const l = lay(C, ...k); return { l, p: dev.createComputePipeline({ label: name, layout: dev.createPipelineLayout({ bindGroupLayouts: [g0l, l] }), compute: { module: mod(name, ...parts) } }) }; };
-  const draw = (name, k, parts, entry, targets, extra = {}) => { const l = lay(extra.vis ?? Fr, ...k), module = mod(name, ...parts); return { l, p: dev.createRenderPipeline({ label: name, layout: dev.createPipelineLayout({ bindGroupLayouts: [g0l, l] }), vertex: { module, entryPoint: 'vs' }, fragment: { module, entryPoint: entry, targets }, primitive: { topology: extra.top ?? 'triangle-list' } }) }; };
+  const draw = (name, k, parts, entry, targets, extra = {}) => { const l = lay(extra.vis ?? Fr, ...k), module = mod(name, ...parts); return { l, p: dev.createRenderPipeline({ label: name, layout: dev.createPipelineLayout({ bindGroupLayouts: [g0l, l] }), vertex: { module, entryPoint: extra.from ?? 'vs' }, fragment: { module, entryPoint: entry, targets }, primitive: { topology: extra.top ?? 'triangle-list' } }) }; };
   const bind = (pipe, ...r) => dev.createBindGroup({ layout: pipe.l, entries: r.map((x, binding) => ({ binding, resource: x.createView ? x.createView(x.asCube ? { dimension: 'cube' } : x.asArray ? { dimension: '2d-array' } : {}) : x })) });
 
+  const over = { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } };
   const P = {
     noise: compute('noise', ['n8'], ['common', 'noise']),
     map: compute('map', ['a2', 't3', 's2', 'buf'], ['common', 'map']),
@@ -58,7 +59,9 @@ export async function makeLook(canvas, opts = {}) {
     pick: compute('pick', ['buf', 'buf', 't2', 't2', 't2', 'out', 'out'], ['common', 'strokes', 'pick']),
     tone: draw('tone', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'ink', 'page'], 'tone', [{ format: F16 }]),
     lay: draw('lay', ['t2', 't2', 't2', 'buf'], ['common', 'full', 'agx', 'ink', 'page'], 'lay', [{ format: fmt }]),
-    lines: draw('lines', ['buf', 't2', 't2', 't2'], ['common', 'strokes', 'lines'], 'fs', [{ format: fmt, blend: { color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' }, alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' } } }], { vis: Ve | Fr, top: 'triangle-strip' }),
+    lines: draw('lines', ['buf', 't2', 't2', 't2'], ['common', 'strokes', 'lines'], 'fs', [{ format: fmt, blend: over }], { vis: Ve | Fr, top: 'triangle-strip' }),
+    paths: draw('paths', ['buf'], ['common', 'worlds'], 'pen', [{ format: fmt, blend: over }], { vis: Ve | Fr, top: 'triangle-strip', from: 'line' }),
+    marks: draw('marks', ['buf'], ['common', 'worlds'], 'mark', [{ format: fmt, blend: over }], { vis: Ve | Fr, top: 'triangle-strip', from: 'dot_' }),
     show: draw('show', ['t2', 't2', 't2', 't2'], ['common', 'full', 'eddies', 'agx', 'post'], 'show', [{ format: fmt }]),
   };
 
@@ -76,7 +79,7 @@ export async function makeLook(canvas, opts = {}) {
   const man = await get('data/wakes.json').then((r) => r.json());
   const wakes = tex([man.angles, man.rings, man.layers], 'rg16float', TB | CD); wakes.asArray = true;
   dev.queue.writeTexture({ texture: wakes }, await get('data/wakes.bin').then((r) => r.arrayBuffer()), { bytesPerRow: man.angles * 4, rowsPerImage: man.rings }, [man.angles, man.rings, man.layers]);
-  const store = (size, more = 0) => dev.createBuffer({ size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | more }), mean = store(man.mean.length * 4), lamps = store(96), tiles_ = store(MOST_TILES * 16), clocks = store(LEVELS * 192), strokes = store(65536 * 32), args = store(16, GPUBufferUsage.INDIRECT); dev.queue.writeBuffer(mean, 0, new Float32Array(man.mean));
+  const store = (size, more = 0) => dev.createBuffer({ size, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST | more }), mean = store(man.mean.length * 4), lamps = store(96), tiles_ = store(MOST_TILES * 16), clocks = store(LEVELS * 192), strokes = store(65536 * 32), args = store(16, GPUBufferUsage.INDIRECT), worlds = store(512 * 64); dev.queue.writeBuffer(mean, 0, new Float32Array(man.mean));
   // the clouds behind, a tile at a time so that no picture has to wait for them
   const sky = tex([G.sky, G.sky, 6], F16, TB | SB); sky.asCube = true; const TS = 128, tiles = [];
   for (let f = 0; f < 6; f++) for (let y = 0; y < G.sky; y += TS) for (let x = 0; x < G.sky; x += TS) tiles.push([f, x, y, G.sky]);
@@ -84,7 +87,7 @@ export async function makeLook(canvas, opts = {}) {
   let tilesDone = 0; const NB = dev.createBindGroup({ layout: P.nebula.l, entries: [{ binding: 0, resource: noise.createView() }, { binding: 1, resource: { buffer: tbuf, size: 16 } }, { binding: 2, resource: sky.createView({ dimension: '2d-array' }) }] });
   const { data: starData, count: starCount } = makeStars(); const starBuf = dev.createBuffer({ size: starData.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST }); dev.queue.writeBuffer(starBuf, 0, starData);
   { const e = dev.createCommandEncoder(), p = e.beginComputePass(); p.setPipeline(P.noise.p); p.setBindGroup(0, g0); p.setBindGroup(1, bind(P.noise, noise)); p.dispatchWorkgroups(G.noise / 4, G.noise / 4, G.noise / 4); p.end(); dev.queue.submit([e.finish()]); }
-  const B = { map: bind(P.map, wakes, noise, map, { buffer: mean }), veil: bind(P.veil, vol, { buffer: lamps }), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), skin: bind(P.skin, vol, rough), smooth: bind(P.smooth, rough, skin), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky), stars: bind(P.stars, { buffer: starBuf }) };
+  const B = { map: bind(P.map, wakes, noise, map, { buffer: mean }), veil: bind(P.veil, vol, { buffer: lamps }), volume: bind(P.volume, map, noise, vol), light: bind(P.light, vol, lit), skin: bind(P.skin, vol, rough), smooth: bind(P.smooth, rough, skin), march: bind(P.march, vol, lit, noise, map), sky: bind(P.sky, sky), stars: bind(P.stars, { buffer: starBuf }), paths: bind(P.paths, { buffer: worlds }), marks: bind(P.marks, { buffer: worlds }) };
 
   // ---- things that follow the size of the window ----
   let R = null, W = 0, H = 0, n = 0, fresh = true, prevVP = null, prevYears = null, prevTurn = 0, owed = 3, was = '';
@@ -140,7 +143,9 @@ export async function makeLook(canvas, opts = {}) {
       const { tiles: list, n: many } = tilesFor(cam, view.eye, H, k.apart, s.inner * (1 - s.innerEdge), s.outer * 2.6); dev.queue.writeBuffer(tiles_, 0, list, 0, many * 4); dev.queue.writeBuffer(clocks, 0, clocksFor(years)); dev.queue.writeBuffer(args, 0, new Uint32Array([30, 0, 0, 0])); api.tiles = many;
       pass(en, P.tone, R.t, [R.tone]); if (many) go('pick', P.pick, R.p[i], many);
       const p = en.beginRenderPass({ ...stamp('draw'), colorAttachments: [{ view: out.createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 1] }] }); p.setBindGroup(0, g0);
-      p.setPipeline(P.lay.p); p.setBindGroup(1, R.l); p.draw(3); p.setPipeline(P.lines.p); p.setBindGroup(1, R.n); p.drawIndirect(args, 0); p.end();
+      p.setPipeline(P.lay.p); p.setBindGroup(1, R.l); p.draw(3); p.setPipeline(P.lines.p); p.setBindGroup(1, R.n); p.drawIndirect(args, 0);
+      if (view.worlds?.n) { dev.queue.writeBuffer(worlds, 0, view.worlds.list, 0, view.worlds.n * 16); p.setPipeline(P.paths.p); p.setBindGroup(1, B.paths); p.draw(322, view.worlds.n); p.setPipeline(P.marks.p); p.setBindGroup(1, B.marks); p.draw(4, view.worlds.n); }
+      p.end();
     }
     if (timed && !tq.busy) { en.resolveQuerySet(TQ, 0, tq.names.length * 2, tq.r, 0); en.copyBufferToBuffer(tq.r, 0, tq.m, 0, 512); }
     dev.queue.submit([en.finish()]);

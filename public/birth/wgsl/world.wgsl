@@ -15,6 +15,7 @@ struct World {
   base: array<vec4i, 3>,                        // for each of nine points along a path: the first of the four moments it lies between
   mix_: array<vec4f, 9>,                        // and how much each of the four counts
   drift: array<vec4f, 9>,                       // where the thing that is looked at was then, against where it is now
+  shift: vec4f,                                 // before the first kept moment: how much farther off the smaller world still was
 };
 @group(0) @binding(0) var<uniform> W: World;
 @group(0) @binding(1) var lin: sampler;
@@ -26,7 +27,7 @@ fn sat(x: f32) -> f32 { return clamp(x, 0.0, 1.0); }
 fn hash(n: u32) -> f32 { var v = n * 747796405u + 2891336453u; v = ((v >> ((v >> 28u) + 4u)) ^ v) * 277803737u; return f32(((v >> 22u) ^ v) >> 8u) / 16777216.0; }
 fn wide(v: vec3f) -> vec3f { let a = v * W.bit.y; return (exp(a) - exp(-a)) * 0.5; }
 fn placeOf(b: array<u32, 3>) -> vec3f { return wide(vec3f(unpack2x16snorm(b[0]), unpack2x16snorm(b[1]).x)); }
-fn whereAt(i: u32, j: u32) -> vec3f { let k = W.base[j >> 2u][j & 3u]; let w = W.mix_[j]; var p = vec3f(0.0); for (var q = 0; q < 4; q++) { if (w[q] != 0.0) { p += w[q] * placeOf(bits[u32(clamp(k + q, 0, i32(W.many.y) - 1)) * W.many.x + i]); } } return p; }
+fn whereAt(i: u32, j: u32) -> vec3f { let k = W.base[j >> 2u][j & 3u]; let w = W.mix_[j]; var p = vec3f(0.0); for (var q = 0; q < 4; q++) { if (w[q] != 0.0) { p += w[q] * placeOf(bits[u32(clamp(k + q, 0, i32(W.many.y) - 1)) * W.many.x + i]); } } return p + W.shift.xyz * f32(first[i] >> 24u); }
 struct Is { heat: f32, dense: f32, face: vec3f };
 fn faceOf(b: u32) -> vec3f { if ((b & 255u) == 128u) { return vec3f(0.0); } let q = unpack4x8snorm(b).xy; var n = vec3f(q, 1.0 - abs(q.x) - abs(q.y)); if (n.z < 0.0) { n = vec3f((1.0 - abs(n.yx)) * select(vec2f(-1.0), vec2f(1.0), n.xy >= vec2f(0.0)), n.z); } return normalize(n); }
 fn isNow(i: u32) -> Is {
