@@ -315,7 +315,11 @@ export class Universe {
     const { object, shown } = this.#state;
     const { shelves, loose } = this.#things;
     const sorts = shelves.flatMap((s) => s.atlases?.[object]?.contents.sorts ?? []);
-    const here = loose.filter((l) => (l.holders ? sorts.length > 0 : l.asset.on === object));
+    // on a world it is what is on the ground that counts, and not what goes round it
+    const ground = sorts.length > 0;
+    const here = loose.filter((l) =>
+      l.holders ? ground : l.asset.on === object && (!ground || l.where !== undefined),
+    );
     const inMind = shown === 'universe' ? [] : this.finder(MIND).atlases.flatMap((a) => a.contents.sorts);
     const all = [...sorts, ...here.map((l) => l.asset), ...inMind];
     return this.lenses.filter(({ tags }) => !tags || all.some((h) => isAny(h, tags)));

@@ -55,6 +55,8 @@
   ]},
  {"id": "uranus",
   "tags": ["ice-giant"],
+  "chosen": true,
+  "history": "uranus",
   "name": "Uranus",
   "say": "The first planet that nobody had known about since ancient times.",
   "when": "Y-45E8S2~/..",

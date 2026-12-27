@@ -328,8 +328,9 @@ export class Records {
       return { on: at.on, ground: at.point, ...(at.borders ? { borders: at.borders } : {}), ...own };
     if ('everywhere' in at) return { space: [0, 0, 0], everywhere: true, ...own };
     if ('round' in at) {
+      const from = orbitAt(at.orbit, year - readWhen(at.orbit.closest).from);
       return {
-        space: this.#fromEarth(orbitAt(at.orbit, year - readWhen(at.orbit.closest).from), year),
+        space: at.round === 'sun' ? this.#fromEarth(from, year) : from,
         orbit: at.orbit,
         ...own,
       };
@@ -531,7 +532,7 @@ export class Records {
       return by && this.objectOf(by, deep + 1);
     }
     if ('on' in at) return at.on;
-    if ('round' in at) return 'solar-system';
+    if ('round' in at) return at.round === 'sun' ? 'solar-system' : at.round;
     return 'toward' in at ? 'galaxy' : 'universe';
   }
   /** An object and all that hold it, from the inside out. */
