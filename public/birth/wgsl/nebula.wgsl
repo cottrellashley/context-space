@@ -9,9 +9,9 @@ struct Tile { face: u32, x: u32, y: u32, size: u32 };
 fn n4(p: vec3f) -> vec4f { return textureSampleLevel(noise, rep, p, 0.0); }
 fn cloud(p: vec3f, star: vec3f, fineOn: bool) -> f32 {
   let w = n4(p * 0.043 + 0.3).xyz; let q = p + w * 1.6; let a = n4(q * 0.071); let b = n4(q * 0.19 + a.zxy * 0.05);
-  let hollow = length((p - star * 0.55) * vec3f(1.0, 1.0, 1.25)) - 3.6;
+  let hollow = length((p - star * 0.55) * vec3f(1.0, 1.0, 1.25)) - 3.8;
   var s = hollow * 0.42 + 1.9 * a.x + 1.3 * a.y + 0.9 * b.x + 0.62 * b.y;
-  if (fineOn) { let c = n4(q * 0.67 + b.yzx * 0.06); s += 0.46 * c.x + 0.30 * c.y + 0.18 * c.z + 0.10 * c.w; }
+  if (fineOn) { let c = n4(q * 0.61 + b.yzx * 0.05); let e = n4(q * 2.3 + c.zxy * 0.05); s += 0.50 * (0.32 - abs(c.x)) * 1.6 + 0.34 * c.y + 0.22 * c.z + 0.13 * c.w + 0.10 * e.x + 0.08 * e.y; }
   return exp(clamp(s * 1.9 - 1.2, -9.0, 3.2));
 }
 @compute @workgroup_size(8, 8) fn main(@builtin(global_invocation_id) id: vec3u) {
