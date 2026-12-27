@@ -101,7 +101,7 @@ const RULES = 'mind:rule-physical';
 const MOST = 6;
 /** The open disc fills the frame. */
 const DISC = 113;
-const MIDDLE: Point = [W / 2, 137];
+const MIDDLE: Point = [W / 2, 149];
 const WORLDS: readonly World[] = ['matter', 'mind', 'maths'];
 const NAMES = ['The physical world', 'Mind', 'Mathematics'] as const;
 /** Each place that can be touched is a button, so it can be reached by a keyboard and be read out. */

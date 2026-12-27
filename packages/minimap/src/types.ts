@@ -36,12 +36,12 @@ export const TYPES: readonly Type[] = [
   { id: 'cells', name: 'Cells', tags: ['cell'], from: 3.8e9, size: -4.6, level: 3.42, side: 'left' },
   { id: 'animals', name: 'Animals', tags: ['animal'], from: 6e8, size: -2.2, level: 4.4, side: 'left' },
   { id: 'people', name: 'People', tags: ['human'], from: 3e5, size: 0.2, level: 5, side: 'left' },
-  { id: 'made', name: 'Made things', tags: ['made-thing'], from: 5000, size: 1, level: 5.95, side: 'left' },
+  { id: 'made', name: 'Made things', tags: ['made-thing'], from: 5000, size: 1, level: 6.15, side: 'left' },
   {
-    ...{ id: 'events', name: 'Events', tags: ['event'], from: 6000, size: 4.2, level: 5.55, side: 'right' },
+    ...{ id: 'events', name: 'Events', tags: ['event'], from: 6000, size: 4.2, level: 5.75, side: 'right' },
     within: [12, 0.02],
   },
-  { id: 'nations', name: 'Nations', tags: ['state'], from: 5100, size: 6.3, level: 6.35, side: 'right' },
+  { id: 'nations', name: 'Nations', tags: ['state'], from: 5100, size: 6.3, level: 6.75, side: 'right' },
   { id: 'lands', name: 'Lands', tags: ['landform'], from: 4.45e9, size: 5.4, level: 1.5, side: 'right' },
   {
     // one disc for all of them. To split it, give each part its own line with its own tags

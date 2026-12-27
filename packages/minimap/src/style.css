@@ -14,8 +14,8 @@
 .minimap-hits, .minimap-disc { position: absolute; left: 0; top: 0; }
 .minimap .minimap-spot { position: absolute; left: 0; top: 0; }
 .minimap-time, .minimap-scale { position: absolute; left: 0; right: 0; cursor: ew-resize; touch-action: none; }
-.minimap-time { top: 254px; height: 28px; }
-.minimap-scale { top: 230px; height: 20px; }
+.minimap-time { top: 278px; height: 28px; }
+.minimap-scale { top: 254px; height: 20px; }
 .minimap-disc { pointer-events: none; }
 .minimap-disc > * { position: absolute; left: 0; top: 0; }
 .minimap-disc button { pointer-events: auto; }
