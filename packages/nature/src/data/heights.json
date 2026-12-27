@@ -1,0 +1,1 @@
+{"sources": ["terrain-tiles", "copernicus-dem"], "cell": 0.25, "wide": 1440, "high": 720, "most": {"height": 6400, "rough": 1800}}

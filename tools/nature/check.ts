@@ -247,7 +247,9 @@ console.log(
   `${settings.length} settings, ${livings.length} livings, ${kinds.size} kinds, ${steps.size} steps, ${wrong.length} wrong`,
 );
 if (process.argv.includes('--write') && !wrong.length) {
-  const used = new Set<string>();
+  // the maps and totals are made by other tools, and name their sources in their own files
+  const maps = JSON.parse(readFileSync(new URL('ground.json', from), 'utf8'));
+  const used = new Set<string>(Object.keys(maps.sources));
   const note = (r: Row | undefined) => r?.sources?.forEach((x) => void used.add(x));
   for (const s of settings)
     [s, s.climate, s.relief, s.lay, ...s.patches, ...(s.lines ?? []), ...(s.areas ?? [])].forEach(note);

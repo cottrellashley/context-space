@@ -42,6 +42,16 @@ to make at once, so `lived(number)` makes those of one number of the map when so
 
 Every result is a `guess`. A page has to call it plausible.
 
+## The ground
+
+| File | What it has | Made by |
+| --- | --- | --- |
+| `ages.json` | For each square degree of today's map, how far north it lay and whether it was land, shallow sea or deep sea, every 10 million years to 540 million years ago and every 50 to 1.8 billion. `landThen(ages, lon, lat, ago)` reads it | `tools/nature/ages.py` |
+| `heights.png` and `heights.json` | How high the land lies and how rough it is, for each quarter of a degree. The upper half of the picture is the height and the lower half the roughness, which is how far heights in the cell spread round their mean. A grey is `(grey / 255) ** 2 * most` metres | `tools/nature/heights.py` |
+| `rivers.json` | The great rivers of today as lines with how many metres wide they are, in squares of 5 degrees. A line is `[kind, wide, name, points]`, and points are steps from the one before | `tools/nature/rivers.py` |
+
+They are large, so load them when they are needed.
+
 ## The way down
 
 Each kind says what it is `made` of, and each step has one part marked `way`: the one that is reached by going straight in. Every way
@@ -62,6 +72,9 @@ Each says at its top what to download.
 
 ## What is weak
 
+- **Before 540 million years ago no map says what was sea.** What is land today counts as land.
+- **How far north and what was sea come from two models.** They differ by some degrees, and more the older it gets.
+- **Rivers are today's.** Where one runs through a lake behind a dam its kind is `lake`, and before the dam it was narrower.
 - **Most numbers outside Philadelphia are guesses.** How many trees and large animals there are comes from counts for some, and from the size
   of a body or from general knowledge for the rest.
 - **The map of countries is today's**, used for 11,700 years. The Sahara was green for the first half of that time, and the edges of the

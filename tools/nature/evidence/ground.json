@@ -1,0 +1,49 @@
+{
+ "sources": {
+  "cao-2024": {
+   "cite": "Cao and others, Earth's tectonic and plate boundary evolution over 1.8 billion years, Geoscience Frontiers 2024, and its plate model, CC BY 4.0",
+   "url": "https://zenodo.org/records/13628813",
+   "read": "part"
+  },
+  "scotese-wright-2018": {
+   "cite": "Scotese and Wright, PALEOMAP Paleodigital Elevation Models for the Phanerozoic, 2018, CC BY 4.0",
+   "url": "https://zenodo.org/records/5460860",
+   "read": "part"
+  },
+  "kocsis-scotese-2023": {
+   "cite": "Kocsis and Scotese, PaleoMAP PaleoCoastlines data, with the plate model of the PALEOMAP maps, 2023, CC BY 4.0",
+   "url": "https://zenodo.org/records/7994000",
+   "read": "part"
+  },
+  "terrain-tiles": {
+   "cite": "Mapzen Terrain Tiles on AWS, joined from SRTM, GMTED2010, ETOPO1 and other public elevation maps",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "read": "part"
+  },
+  "grwl-2018": {
+   "cite": "Allen and Pavelsky, Global extent of rivers and streams, Science 2018, and its data GRWL, CC BY 4.0",
+   "url": "https://zenodo.org/records/1297434",
+   "read": "part"
+  },
+  "natural-earth": {
+   "cite": "Natural Earth, rivers and lake centrelines, public domain",
+   "url": "https://www.naturalearthdata.com/",
+   "read": "part"
+  },
+  "stephens-2019": {
+   "cite": "Stephens and others, Archaeological assessment reveals Earth's early transformation through land use, Science 2019, and its data ArchaeoGLOBE",
+   "url": "https://doi.org/10.7910/DVN/CNCANQ",
+   "read": "part"
+  },
+  "hyde-2017": {
+   "cite": "Klein Goldewijk and others, Anthropogenic land use estimates for the Holocene, HYDE 3.2, Earth System Science Data 2017, as summed for 13 parts of the world by Our World in Data",
+   "url": "https://doi.org/10.5194/essd-9-927-2017",
+   "read": "part"
+  },
+  "copernicus-dem": {
+   "cite": "Copernicus DEM GLO-90, European Space Agency and Airbus, 2021, free to use with this name",
+   "url": "https://registry.opendata.aws/copernicus-dem/",
+   "read": "part"
+  }
+ }
+}
