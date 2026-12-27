@@ -106,3 +106,33 @@ export function reached(subject: Subject, year: number): Met[] {
     }),
   );
 }
+
+/** The first states that an idea held in, as far as that is written down and more than likely, in the order of time. */
+export function firsts(idea: string, most = 6): { readonly state: string; readonly year: number }[] {
+  const subject = under(idea);
+  const kinds = subject?.kinds.filter((k) => k.idea === idea) ?? [];
+  // where every kind is about the same idea none of them stands for it, and the last is what it leads to
+  const wanted = new Set((kinds.length === subject?.kinds.length ? kinds.slice(-1) : kinds).map((k) => k.id));
+  return Object.entries(lands[subject?.id ?? ''] ?? {})
+    .flatMap(([state, runs]) => {
+      const first = runs.find((r) => !r[3] && r[2].split(' ').some((id) => wanted.has(id)));
+      return first ? [{ state, year: first[0] }] : [];
+    })
+    .sort((a, b) => a.year - b.year)
+    .slice(0, most);
+}
+/**
+ * In how many states an idea held at a date, out of all those of which anything is written down, or nothing if there are
+ * none. It counts states and not people. Only ideas that colour the land can be counted, and economic growth cannot.
+ */
+export function shareOf(
+  idea: string,
+  year: number,
+): { readonly share: number; readonly states: number } | undefined {
+  const subject = under(idea);
+  if (!subject || new Set(subject.kinds.map((k) => k.idea)).size < 2) return undefined;
+  if (!subject.kinds.some((k) => k.idea === idea)) return undefined;
+  const all = Object.keys(lands[subject.id] ?? {}).flatMap((state) => known(subject, state, year) ?? []);
+  const held = all.filter((k) => k.kinds.some((x) => x.idea === idea)).length;
+  return all.length ? { share: held / all.length, states: all.length } : undefined;
+}
