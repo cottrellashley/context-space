@@ -143,7 +143,7 @@ export const bodies =
           ...holds.map(
             (h): Piece => ({
               ...{ shape: bean, size: [1, 1, h.long], many: h.data, wash: h.wash },
-              ...{ skin: h.long > 1.2 ? 'bands' : 'plain', how: [0.8, 0, 0, 0], fine: h.size, outline: 0.8 },
+              ...{ skin: h.long > 2 ? 'bands' : 'plain', how: [0.8, 0, 0, 0], fine: h.size, outline: 0.8 },
             }),
           ),
         );
