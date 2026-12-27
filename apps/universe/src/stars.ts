@@ -2,6 +2,7 @@ import { type Thing, thing } from '@hkp/chosen';
 import { clamp } from '@hkp/engine';
 import { add, long, times, unit, type Vec } from '@hkp/solid';
 import { smooth } from './eye.ts';
+import { called, earlier, own, stagesOf } from './kin.ts';
 import type { Span } from './pace.ts';
 import { PAIR, SMALL_HOLE } from './places.ts';
 
@@ -87,28 +88,47 @@ const told: Readonly<Record<StarId, Told>> = {
   },
 };
 const storyOf = (id: StarId): Thing => thing(id)!;
-/** Four real stars. Their stages, widths, heats and clouds are the sourced histories in `packages/chosen`. */
-export const lives = Object.fromEntries(
-  (Object.keys(told) as StarId[]).map((id): [StarId, Life] => {
-    const t = storyOf(id);
-    const { last, end } = told[id];
-    const stages = t.stages
-      // the words about its end begin when the drawing of it does
-      .map((s) => (s.looks === 'burst' || (id === 'sun' && s.id === 'nebula') ? { ...s, at: end.at } : s))
-      .filter((s) => s.at > last)
-      .map(
-        (s, i, all): Stage => ({
-          from: s.at,
-          to: all[i + 1]?.at ?? last,
-          // the Sun is made together with its planets, and they say how fast that goes
-          seconds: s.looks === 'burst' || (id === 'sun' && s.at > 4.53e9) ? 0 : s.watch,
-          say: s.say,
-        }),
-      );
-    return [id, { ...told[id], born: t.began, stages }];
-  }),
-) as Record<StarId, Life>;
-export const isStar = (id: string): id is StarId => id in lives;
+function lifeOf(id: StarId): Life {
+  const by = earlier(id);
+  const l = told[id];
+  const last = l.last + by;
+  const end = { ...l.end, at: l.end.at + by };
+  const stages = stagesOf(id)
+    // the words about its end begin when the drawing of it does
+    .map((s) => (s.looks === 'burst' || (id === 'sun' && s.id === 'nebula') ? { ...s, at: end.at } : s))
+    .filter((s) => s.at > last)
+    .map(
+      (s, i, all): Stage => ({
+        from: s.at,
+        to: all[i + 1]?.at ?? last,
+        // the Sun is made together with its planets, and they say how fast that goes
+        seconds: s.looks === 'burst' || (id === 'sun' && s.at > 4.53e9) ? 0 : s.watch,
+        say: s.say,
+      }),
+    );
+  const slow = l.slow?.map(([a, b, seconds]) => [a + by, b + by, seconds] as const);
+  return { name: called(id), last, end, ...(slow && { slow }), born: storyOf(id).began + by, stages };
+}
+const known = new Map<StarId, { readonly by: number; readonly life: Life }>();
+function life(id: StarId): Life {
+  const by = earlier(id);
+  const k = known.get(id);
+  if (k?.by === by) return k.life;
+  const fresh = lifeOf(id);
+  known.set(id, { by, life: fresh });
+  return fresh;
+}
+/**
+ * The stars that can be gone to. Their stages, widths, heats and clouds are the sourced histories in `packages/chosen`.
+ * Each is a real one, or another of its kind that lived earlier: see `kin.ts`.
+ */
+export const lives = Object.defineProperties(
+  {},
+  Object.fromEntries(
+    (Object.keys(told) as StarId[]).map((id) => [id, { enumerable: true, get: () => life(id) }]),
+  ),
+) as Readonly<Record<StarId, Life>>;
+export const isStar = (id: string): id is StarId => Object.hasOwn(told, id);
 
 /** A smooth line through points that never goes past any of them. */
 function through(points: readonly (readonly [number, number])[]): (x: number) => number {
@@ -152,18 +172,19 @@ const each = (of: 'across' | 'kelvin' | 'cloud'): Record<StarId, (ago: number) =
 const [across, heat_, clouds] = [each('across'), each('kelvin'), each('cloud')];
 
 /** Half of its width in metres, for the star itself or for what is left of it. */
-export const wide = (id: StarId, ago: number): number => across[id](ago) / 2;
-export const kelvin = (id: StarId, ago: number): number => heat_[id](ago);
+export const wide = (id: StarId, ago: number): number => across[id](own(id, ago)) / 2;
+export const kelvin = (id: StarId, ago: number): number => heat_[id](own(id, ago));
 /** Whether its end has come, so that only its cloud and its middle are left. */
 export const over = (id: StarId, ago: number): boolean => ago < lives[id].end.at;
 /** How far the outer layers have come since they were thrown off, or nothing. */
-export const cast = (id: StarId, ago: number): number => (over(id, ago) ? clouds[id](ago) / 2 : 0);
+export const cast = (id: StarId, ago: number): number => (over(id, ago) ? clouds[id](own(id, ago)) / 2 : 0);
 /** How much can still be seen of the cloud. After the last date that is known for it, it thins away. */
 export function haze(id: StarId, ago: number): number {
   const { at } = lives[id].end;
-  const known = storyOf(id).amounts.cloud?.keys.findLast((k) => k[1] !== null)?.[0];
-  if (known === undefined || !over(id, ago)) return 0;
-  return smooth((at - known) * 3, (at - known) * 0.8, at - ago);
+  const last = storyOf(id).amounts.cloud?.keys.findLast((k) => k[1] !== null)?.[0];
+  if (last === undefined || !over(id, ago)) return 0;
+  const long = at - earlier(id) - last;
+  return smooth(long * 3, long * 0.8, at - ago);
 }
 /** How much of the Sun's weight it still has, which is how tightly it holds its planets. */
 export const weight = (ago: number): number =>
@@ -172,19 +193,25 @@ export const weight = (ago: number): number =>
 // ---- the star beside the black hole
 const ALONE = -1.3e6;
 /** How far apart the two are. Only the last distance is measured: they were further apart while the first was so wide. */
-export const apart = (ago: number): number => PAIR.apart * (1 + 1.1 * smooth(6.1e5, 6.5e5, ago));
+export const apart = (ago: number): number =>
+  PAIR.apart * (1 + 1.1 * smooth(6.1e5, 6.5e5, own('black-hole', ago)));
 /** Half the width of the other star. It has grown to what is measured now, and in the end it falls in as well. */
-export const mateWide = (ago: number): number =>
-  ago < ALONE ? 0 : PAIR.wide * (0.45 + 0.55 * smooth(4.7e6, 0, ago));
+export function mateWide(ago: number): number {
+  const t = own('black-hole', ago);
+  return t < ALONE ? 0 : PAIR.wide * (0.45 + 0.55 * smooth(4.7e6, 0, t));
+}
 /** How much gas goes from one to the other: above nothing it falls to the hole, and below it falls to the other star. */
-export const flow = (ago: number): number =>
-  smooth(5e4, 4.6e4, ago) * smooth(ALONE, ALONE + 5e4, ago) -
-  smooth(6.6e5, 6.5e5, ago) * smooth(6e5, 6.3e5, ago);
+export function flow(ago: number): number {
+  const t = own('black-hole', ago);
+  return (
+    smooth(5e4, 4.6e4, t) * smooth(ALONE, ALONE + 5e4, t) - smooth(6.6e5, 6.5e5, t) * smooth(6e5, 6.3e5, t)
+  );
+}
 
 /** How far off the eye should stand to see what matters about it at that moment. */
 export function stand(id: StarId, ago: number): number {
   const L = lives[id];
-  const r0 = wide(id, id === 'sun' ? 0 : L.born * 0.5);
+  const r0 = wide(id, id === 'sun' ? 0 : earlier(id) + storyOf(id).began * 0.5);
   const body = (r: number): number => 4.3 * r0 * (r / r0) ** 0.9;
   const { at, calm, left } = L.end;
   if (left === 'black hole') {
