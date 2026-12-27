@@ -20,7 +20,7 @@ describe('the universe and the mind together', () => {
     expect(universe.state).toMatchObject({ object: 'mars', mind: { object: 'mind:sets' } });
   });
   it('keeps both in the link, and comes back to both', () => {
-    universe.visit(inMind('em'));
+    universe.visit(inMind('em'), { shown: 'both' });
     universe.go({ mind: { at: [0.1, 0.2], across: 0.3 } });
     const { address, state } = universe;
     universe.visit('mars');

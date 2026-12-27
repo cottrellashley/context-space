@@ -2,9 +2,9 @@ import { GLOBES } from './globes.ts';
 import { MOON } from './moon.ts';
 
 /** Ink on paper, or chalk on a board. The hatching and the colours are those of the mini-map, for a real camera. */
-const HEAD = `#version 300 es
+export const HEAD = `#version 300 es
   precision highp float; precision highp int; precision highp sampler2D;`;
-const INK = `
+export const INK = `
   uniform vec3 paper, ink, sea, life, ice, ochre, matter, warm, mind, maths, deep, hot, core, hi; uniform float dark, dpr, sec;
   uniform vec3 lamp;
   float cutw(float c, float t, float gap, float w) {
