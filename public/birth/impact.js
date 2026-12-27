@@ -19,7 +19,7 @@ export function between(hours, t) {
 }
 
 // The eye narrows as the rock begins to glow: how much light it lets in, by hours since the worlds touched.
-const EYES = [[-0.02, 1], [0.12, 0.6], [0.6, 0.3], [1.5, 0.14], [3, 0.05], [6, 0.026]];
+const EYES = [[-0.02, 1], [0.12, 0.7], [0.6, 0.4], [1.5, 0.2], [3, 0.07], [6, 0.035]];
 const eyes = (h) => { let i = EYES.findIndex(([a]) => h < a); if (i === 0) return EYES[0][1]; if (i < 0) return EYES.at(-1)[1]; const [a, x] = EYES[i - 1], [b, y] = EYES[i], f = (h - a) / (b - a); return x * (y / x) ** (f * f * (3 - 2 * f)); };
 
 export async function makeImpact(canvas, opts = {}) {
@@ -41,21 +41,21 @@ export async function makeImpact(canvas, opts = {}) {
   };
   const bind = (q, ...r) => dev.createBindGroup({ layout: q.l, entries: r.map((x, binding) => ({ binding, resource: x.createView() })) });
   let R, S, W = 0, H = 0;
-  function resize(w, h, share = opts.share ?? 0.4) {
+  function resize(w, h, share = opts.share ?? 0.5) {
     W = canvas.width = w; H = canvas.height = h; const tex = (x, y, format = F16) => dev.createTexture({ size: [Math.max(1, x | 0), Math.max(1, y | 0)], format, usage: X.TEXTURE_BINDING | X.RENDER_ATTACHMENT | X.COPY_SRC }), vw = w * share, vh = h * share;
     R = { z: tex(vw, vh, 'depth32float'), a: [0, 1, 2].map(() => tex(vw, vh)), light: tex(vw, vh), tone: tex(vw, vh), dn: [], up: [] }; let x = vw, y = vh; for (let i = 0; i < 6; i++) { x /= 2; y /= 2; R.dn.push(tex(x, y)); R.up.push(tex(x, y)); }
     S = { deep: bind(P.deep), lay: bind(P.lay, R.z), light: bind(P.light, ...R.a, R.z), dn: R.dn.map((_, i) => { const s = i ? R.dn[i - 1] : R.light; return bind(P.down, s, s, s, R.z); }), up: R.dn.map((_, i) => (i === 5 ? null : bind(P.up, i === 4 ? R.dn[5] : R.up[i + 1], R.dn[i], R.dn[i], R.z))), tone: bind(P.tone, R.light, R.up[0], R.light, R.z), rock: bind(P.rock, R.a[0], R.a[1], R.tone, R.z), spray: bind(P.spray, R.a[0], R.a[1], R.tone, R.z) };
   }
   const middle = (t) => { const { base, w } = between(data.hours, t); return [0, 1, 2].map((c) => w.reduce((s, x, q) => s + (x ? x * data.middle[Math.max(0, Math.min(data.hours.length - 1, base + q))][c] : 0), 0)); };
   function frame(hour, view, seconds, knobs = {}) {
-    const k = { exposure: 1, open: (view.pace ? Math.min(0.3, Math.abs(view.pace) * 0.06) : 0) + 0.04 + 0.08 * Math.max(0, Math.min(1, (hour - 2) / 5)), apart: 6, thin: 0.5, thick: 2.6, many: 0.8, tones: 9, steps: 0.6, wash: 0.85, glow: 0.3, sun: 3.2, touch: data.touch ?? 1.12, ...knobs }; k.exposure *= eyes(hour - k.touch); const cam = camera(view, W / H), here = middle(hour); let o = 0; const put = (...v) => { for (const x of v) F[o++] = x; };
-    put(...cam.vp, ...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0, W, H, 1 / W, 1 / H, ...(view.sun ?? [-0.62, -0.70, 0.36]), k.sun, k.exposure, seconds, 0, 1, k.apart, k.thin, k.thick, k.many, k.tones, k.steps, k.wash, k.glow, data.mass, Math.asinh(data.span), 0, 0);
+    const k = { exposure: 1, open: (view.pace ? Math.min(0.3, Math.abs(view.pace) * 0.06) : 0) + 0.04 + 0.08 * Math.max(0, Math.min(1, (hour - 2) / 5)), apart: 6, thin: 0.5, thick: 2.4, many: 0.8, tones: 9, steps: 0.6, wash: 0.85, glow: 0.3, sun: 3.2, touch: data.touch ?? 1.12, ...knobs }; k.exposure *= eyes(hour - k.touch); const cam = camera(view, W / H), here = middle(hour); let o = 0; const put = (...v) => { for (const x of v) F[o++] = x; };
+    put(...cam.vp, ...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0, W, H, 1 / W, 1 / H, ...(view.sun ?? [-0.62, -0.70, 0.36]), k.sun, k.exposure, seconds, Math.exp(-Math.max(0, hour - k.touch) / 1.3), 1, k.apart, k.thin, k.thick, k.many, k.tones, k.steps, k.wash, k.glow, ...here, Math.max(0, Math.min(1, (hour - k.touch) / 3)), data.mass, Math.asinh(data.span), 0, 0);
     I[o++] = data.count; I[o++] = data.hours.length; o += 2; for (let i = 0; i < 2; i++) put(...(view.quiet?.[i] ?? [0, 0, 0, 0]));
     const paths = Array.from({ length: 9 }, (_, j) => { const t = Math.max(data.hours[0], Math.min(data.hours.at(-1), hour + (j / 4 - 1) * k.open)); return { t, ...between(data.hours, t) }; });
     for (let j = 0; j < 12; j++) I[o++] = paths[Math.min(j, 8)].base; for (const p of paths) put(...p.w); for (const p of paths) { const m = middle(p.t); put(m[0] - here[0], m[1] - here[1], m[2] - here[2], 0); } dev.queue.writeBuffer(ub, 0, UB);
     const e = dev.createCommandEncoder(), pass = (views, z, ...draws) => { const p = e.beginRenderPass({ colorAttachments: views.map((v) => ({ view: v.createView(), loadOp: 'clear', storeOp: 'store', clearValue: [0, 0, 0, 0] })), ...(z ? { depthStencilAttachment: { view: z.createView(), depthLoadOp: 'clear', depthStoreOp: 'store', depthClearValue: 0 } } : {}) }); p.setBindGroup(0, g0); for (const [q, g, v = 3, n = 1] of draws) { p.setPipeline(q.p); p.setBindGroup(1, g); p.draw(v, n); } p.end(); };
     pass([], R.z, [P.deep, S.deep, 4, data.count]); pass(R.a, null, [P.lay, S.lay, 4, data.count]); pass([R.light], null, [P.light, S.light]); for (let i = 0; i < 6; i++) pass([R.dn[i]], null, [P.down, S.dn[i]]); for (let i = 4; i >= 0; i--) pass([R.up[i]], null, [P.up, S.up[i]]); pass([R.tone], null, [P.tone, S.tone]);
-    const out = opts.grab ? (R.out ??= dev.createTexture({ size: [W, H], format: fmt, usage: X.RENDER_ATTACHMENT | X.COPY_SRC })) : ctx.getCurrentTexture(); pass([out], null, [P.rock, S.rock], [P.spray, S.spray, 18, data.count * 3]); dev.queue.submit([e.finish()]);
+    const out = opts.grab ? (R.out ??= dev.createTexture({ size: [W, H], format: fmt, usage: X.RENDER_ATTACHMENT | X.COPY_SRC })) : ctx.getCurrentTexture(); pass([out], null, [P.rock, S.rock], [P.spray, S.spray, 18, data.count * 6]); dev.queue.submit([e.finish()]);
   }
   async function grab() { const bpr = Math.ceil(W * 4 / 256) * 256, b = dev.createBuffer({ size: bpr * H, usage: B.COPY_DST | B.MAP_READ }), e = dev.createCommandEncoder(); e.copyTextureToBuffer({ texture: R.out }, { buffer: b, bytesPerRow: bpr }, [W, H]); dev.queue.submit([e.finish()]); await b.mapAsync(GPUMapMode.READ); const a = new Uint8Array(b.getMappedRange()), o = new Uint8ClampedArray(W * H * 4); for (let y = 0; y < H; y++) o.set(a.subarray(y * bpr, y * bpr + W * 4), y * W * 4); return new ImageData(o, W, H); }
   return { dev, data, errors, resize, frame, middle, grab };

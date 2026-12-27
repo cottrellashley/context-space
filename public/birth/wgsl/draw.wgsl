@@ -12,7 +12,7 @@ fn laid(uv: vec2f) -> array<vec4f, 3> { return array<vec4f, 3>(textureSampleLeve
   let s = laid(in.uv); let k = s[0].w; let cover = smoothstep(0.03, 0.25, k); if (cover <= 0.0) { return vec4f(0.0); }
   let n = normalize(s[0].xyz / k + vec3f(1e-6)); let T = 250.0 * exp2(s[1].w / k * 6.0); let v = look(in.uv);
   let day = sat(dot(n, W.sun.xyz) * 1.05 + 0.02); let rock = mix(vec3f(0.17, 0.15, 0.14), vec3f(0.11, 0.115, 0.125), sat(s[2].x / k));
-  let edge = 0.55 + 0.45 * sat(-dot(n, v));                                       // a glowing haze is thinner to look through at the rim
+  let edge = 0.30 + 0.70 * sat(-dot(n, v));                                       // a glowing haze is thinner to look through at the rim
   return vec4f((rock * day * W.sun.w + fire(skinHeat(T)) * edge) * W.show.x * cover, cover);
 }
 @fragment fn down(in: Full) -> @location(0) vec4f {

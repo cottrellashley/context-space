@@ -5,8 +5,9 @@ struct World {
   viewProj: mat4x4f, right: vec4f, up: vec4f, fwd: vec4f, eye: vec4f,
   size: vec4f,                                  // width, height, and one over each
   sun: vec4f,                                   // the way to the Sun, and how strong it shines
-  show: vec4f,                                  // exposure, seconds of show, how hot the page's middle tone is, how much of the rock's own lines is drawn
+  show: vec4f,                                  // exposure, seconds of show, how fresh the spray is, how much of the rock's own lines is drawn
   pen: vec4f, pen2: vec4f,                      // as in the disc: apart, thin, thick, how many strokes; tones, how sharply they part, wash, -
+  here: vec4f,                                  // the middle of the Earth, and 1 once it glows all the way round
   bit: vec4f,                                   // the weight of one particle in Earths, ln-scale of the places, -, -
   many: vec4u,                                  // particles, moments
   quiet: array<vec4f, 2>,
@@ -41,5 +42,5 @@ fn room(uv: vec2f) -> f32 {
 fn blackbody(T: f32) -> vec3f { let a = 14387.77 / vec3f(0.610, 0.546, 0.460); return (exp(a / 5772.0) - 1.0) / (exp(a / max(T, 200.0)) - 1.0); }
 // How hot rock looks from outside. Below the melting of its crust it only shows its sunlit side; above it, the glow is that of the
 // skin, which cools as fast as it shines, and never that of the much hotter rock underneath.
-fn skinHeat(T: f32) -> f32 { return mix(700.0, clamp(1150.0 + (T - 2300.0) * 0.42, 1150.0, 2900.0), smoothstep(2300.0, 2700.0, T)); }
+fn skinHeat(T: f32) -> f32 { return mix(700.0, 1150.0 + 1250.0 * (1.0 - exp(-max(T - 2300.0, 0.0) / 3000.0)) + 300.0 * sat((T - 6000.0) / 10000.0), smoothstep(2300.0, 2700.0, T)); }
 fn fire(T: f32) -> vec3f { return blackbody(T) * 14713.0; }

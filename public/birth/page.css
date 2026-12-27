@@ -2,7 +2,7 @@ html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color:
 canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; opacity: 0; transition: opacity 1.6s ease; }
 canvas.on { opacity: 1; } canvas:active { cursor: grabbing; }
 #say { position: fixed; left: 48px; bottom: 72px; max-width: 30em; width: fit-content; pointer-events: none; text-shadow: 0 0 14px #000a, 0 0 3px #000a; }
-#date { font: 400 34px/1.15 "TS Display", "TS Roman", serif; margin: 0 0 6px; }
+#date { font: 400 34px/1.15 "TS Display", "TS Roman", serif; margin: 0 0 6px; white-space: nowrap; }
 #what { font-size: 18px; line-height: 1.42; margin: 0; min-height: 2.84em; }
 #or { font-size: 16px; font-style: italic; line-height: 1.42; margin: 4px 0 0; min-height: 1.42em; white-space: nowrap; opacity: .85; }
 #scale { position: fixed; right: 48px; bottom: 76px; margin: 0; font-size: 16px; font-style: italic; text-shadow: 0 0 10px #000c; pointer-events: none; }
