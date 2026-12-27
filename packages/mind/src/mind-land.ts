@@ -135,6 +135,7 @@ export class MindLand {
   close(): void {
     if (!this.#picked) return;
     this.#picked = undefined;
+    this.#came = undefined;
     this.#options.onPick?.(undefined);
     this.#ask();
   }
@@ -305,7 +306,7 @@ export class MindLand {
   /** The places that hold the idea in view, as posts round its hill. Each is a way back to the Earth. */
   #posts(): void {
     const spot = this.#picked ? this.spots.get(this.#picked) : undefined;
-    const came = this.#came;
+    const came = spot && this.#came;
     const places = spot?.depth ? heldAt(spot.idea, this.#year).filter((h) => h.place !== came?.place) : [];
     const held = came ? [came, ...places.slice(0, 8)] : places.slice(0, 9);
     const key = spot ? `${spot.idea.id}|${held.map((h) => h.place + h.from).join()}` : '';
@@ -388,7 +389,7 @@ export class MindLand {
   #words(idea: Idea, year: number, part: number | undefined): string {
     const { since } = idea;
     if (since !== undefined && year < since)
-      return `In ${yearWords(year)} there is no record of it yet. The first is from ${yearWords(since)}.`;
+      return `There is no record of it yet. The first is from ${yearWords(since)}.`;
     if (part !== undefined) {
       const n = part * 100;
       if (!n) return `None of the ${idea.of} had it in ${yearWords(year)}.`;

@@ -66,9 +66,9 @@
 }
 .mind-foot {
   position: absolute;
-  left: 22px;
+  left: 112px;
   bottom: 16px;
-  max-width: min(27em, 62%);
+  max-width: min(27em, calc(100% - 134px));
   font-size: 15px;
   line-height: 1.35;
   text-shadow: 0 0 4px var(--paper), 0 0 4px var(--paper), 0 0 8px var(--paper);
