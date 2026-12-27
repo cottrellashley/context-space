@@ -1,6 +1,7 @@
 import { clamp, mix } from '@hkp/engine';
 import {
   CIRCLE,
+  Cloud,
   type Knobs,
   left,
   Orbit,
@@ -34,6 +35,7 @@ export class RuleMap {
   knobs: Knobs = TRUE;
   readonly threads = new Threads();
   readonly orbit = new Orbit();
+  readonly cloud = new Cloud();
   readonly #c: CanvasRenderingContext2D;
   #sec = 0;
   constructor(c: CanvasRenderingContext2D) {
@@ -43,6 +45,7 @@ export class RuleMap {
     this.#sec += dt;
     this.threads.step(dt, this.knobs);
     this.orbit.step(dt, this.knobs);
+    this.cloud.step(dt);
   }
   /** `unit` is half the width of a picture in pixels, as the map is seen now. */
   draw(
@@ -92,6 +95,14 @@ export class RuleMap {
       if (over < under) continue;
       c.moveTo(x0, over);
       c.bezierCurveTo(x0, mix(over, under, 0.5), x1, mix(over, under, 0.5), x1, under);
+    }
+    // and from the mathematics outside the circle to what is written with it
+    for (const r of rules) {
+      if (!r.uses) continue;
+      const [x0, y0] = put(placed.get(r.id)!);
+      const [x1, y1] = put(placed.get(r.uses)!);
+      c.moveTo(x0 + unit + 3, y0);
+      c.lineTo(x1 - unit - 3, y1);
     }
     c.stroke();
     c.restore();
@@ -314,6 +325,45 @@ export class RuleMap {
       this.#line(this.orbit.trail, R, 1.1 * thin, 0.7);
       this.#ball(0, 0, 0.13, pens.back, R, 1.6 * thin);
       this.#ball(...this.orbit.at, 0.05, pens.hi, R, 1.4 * thin);
+    },
+    cloud: (pens, R, thin) => {
+      const c = this.#c;
+      const { pull } = this.knobs;
+      c.fillStyle = pens.ink;
+      for (const { way, far, age } of this.cloud.dots) {
+        c.globalAlpha = 0.8 * clamp(age * 4, 0, 1) * clamp((9 - age) / 3, 0, 1);
+        c.beginPath();
+        c.arc((way[0] * far * R) / pull, (way[1] * far * R) / pull, 1.5 * thin, 0, 7);
+        c.fill();
+      }
+      this.#ball(0, 0, 0.035, pens.hi, R, 1.2 * thin);
+    },
+    polygon: (pens, R, thin) => {
+      const c = this.#c;
+      const { sides } = this.knobs;
+      const wide = 0.72;
+      const shape = (r: number): [number, number][] =>
+        Array.from({ length: sides + 1 }, (_, i) => {
+          const a = ((2 * i + 1) * Math.PI) / sides + Math.PI / 2;
+          return [r * Math.cos(a), r * Math.sin(a)];
+        });
+      this.#line(shape(wide / Math.cos(Math.PI / sides)), R, 1.5 * thin);
+      this.#line(shape(wide), R, 1.5 * thin);
+      c.beginPath();
+      c.arc(0, 0, wide * R, 0, 7);
+      c.globalAlpha = 1;
+      c.strokeStyle = pens.hi;
+      c.lineWidth = 3.4 * thin;
+      c.stroke();
+      c.strokeStyle = pens.ink;
+      this.#line(
+        [
+          [-wide, 0],
+          [wide, 0],
+        ],
+        R,
+        1.1 * thin,
+      );
     },
     light: (pens, R, thin) => {
       const c = this.#c;

@@ -882,7 +882,7 @@ a.l-plate:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .finding body { background: none; }
 .framed .bar, .framed .mm-world, .framed .mm-zoom { display: none; }
 .framed .locator.main > svg { outline: 0.9px solid var(--rule-2); }
-.map-slot { float: right; position: relative; z-index: -1; margin: 14px 0 12px 16px; width: 112px; aspect-ratio: 330 / 282; pointer-events: none; }
+.map-slot { float: right; position: relative; z-index: -1; margin: 14px 0 12px 16px; width: 112px; aspect-ratio: 330 / 306; pointer-events: none; }
 .map-slot.edge { margin-right: 22px; }
 .map-slot.in { float: none; margin: 0; flex: none; align-self: flex-start; width: 104px; }
 .framed .l-top { justify-content: flex-start; }

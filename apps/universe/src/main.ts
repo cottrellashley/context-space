@@ -7,8 +7,8 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, isRule, MindPanel, ruleOf, subjects, Tether } from '@hkp/border';
-import { MIND, read } from '@hkp/core';
+import { Divide, fieldOf, inCircle, isRule, MindPanel, ruleOf, subjects, Tether } from '@hkp/border';
+import { type Asset, MIND, read } from '@hkp/core';
 import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
@@ -433,7 +433,8 @@ const people: readonly Span[] = [
 function under(): { lon: number; lat: number; wide: number } {
   const { frame, radius } = eye.place;
   if (!radius) return { lon: 0, lat: 0, wide: 180 };
-  const b = turned(back(frame), [eye.view[6], eye.view[7], eye.view[8]]);
+  // close to the ground the eye is tipped, and what is under it is still what it was
+  const b = turned(back(frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const reach = Math.acos(clamp(radius / (radius + eye.high), 0, 1));
   const seen = Math.min(reach, (eye.high / radius) * (Math.min(W, H) / focal) * 0.6);
   return {
@@ -1262,6 +1263,8 @@ function draw(dt: number): void {
     deep = low;
   }
   if (low) {
+    // inside a leaf nothing in the sky has a name
+    list.length = 0;
     engraver!.surface = surfaceOf(dark);
     depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
     for (const w of depths.said)
@@ -1317,17 +1320,20 @@ function onGround(): { readonly name: string; readonly say: string } | undefined
   if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
   return eye.high < 0.9 && s?.leaf ? s.leaf : s;
 }
+/** What was picked, while that is in view. A subject of the mind is seen here in something that it studies. */
+function inView(): Asset | undefined {
+  const about = seenOf(universe.state.picked);
+  return universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
+}
 function heading(): { readonly name: string; readonly say: string } {
+  const a = inView();
   const low = onGround();
-  if (low) return low;
+  if (low) return a && !eye.trip ? { name: a.name, say: a.say ?? '' } : low;
   const { object, picked } = universe.state;
   // on the way to something it is already named, unless the way there leads past other things
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
     return telling(moment());
   if (said && !eye.trip) return said;
-  // a subject of the mind is seen here in something that it studies, and only while that is in view
-  const about = seenOf(picked);
-  const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
 platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
@@ -1525,9 +1531,12 @@ function drawTether(): void {
   const page = $('#open').getBoundingClientRect();
   const { edge } = mind.view;
   const box = mind.root.getBoundingClientRect();
-  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip;
   const id = withNow();
-  const follows = ruleFor(id);
+  const rule = ruleFor(id);
+  const follows = rule && inCircle(rule);
+  // a subject has no line, unless what is with the reader follows a rule
+  const own = isRule(mind.view.on) || mind.view.on === 'mathematics' || mind.view.on === undefined;
+  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip && (own || follows);
   const flat = box.y + box.height < page.height - 2 && box.width > page.width - 2;
   const [left, top] = [corner[0] - page.x, corner[1] - page.y];
   // whatever is in the middle of the universe is under the same rules
@@ -1645,12 +1654,17 @@ function layMap(): void {
   const above = here.height > 2 && here.height < height - 40;
   const full = Math.min(beside ? 292 : 330, w - 16);
   const rest = phone ? clamp(height * 0.17, 104, 150) : full;
-  // how far the map reaches into the mind
-  $('#open').style.setProperty('--map-over', `${beside ? rest / 2 + 10 : 0}px`);
+  // how far the map reaches into the mind. Most of it is on the side of the universe, where there is more room
+  const over = beside ? rest * 0.1 : 0;
+  $('#open').style.setProperty('--map-over', `${over && over + 10}px`);
+  // and how much of the corner of each world it takes when one is below the other, for the words to go round it
+  const taken = above && phone ? [rest + 18, rest * 0.465 + 8] : [0, 0];
+  $('#open').style.setProperty('--map-corner-w', `${taken[0]}px`);
+  $('#open').style.setProperty('--map-corner-h', `${taken[1]}px`);
   map.room = {
     ...{ where: 'universe', rest, full },
-    right: beside ? Math.min(here.right - all.left + rest / 2, w - 14) : w - (phone ? 10 : 22),
-    foot: above && phone ? here.top - all.top + rest * 0.43 : height - (phone ? 130 : 106),
+    right: beside ? Math.min(here.right - all.left + over, w - 14) : w - (phone ? 10 : 22),
+    foot: above && phone ? here.top - all.top + rest * 0.465 : height - (phone ? 130 : 106),
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
@@ -1676,6 +1690,23 @@ addEventListener('popstate', () => {
   side.came();
 });
 
+/** A rule that is not about the universe lies outside the circle on the small map, and is mathematics like any other. */
+const onChart = (id: string): string => {
+  const rule = isRule(id.slice(5)) ? ruleOf(id.slice(5)) : undefined;
+  return rule && !inCircle(rule) ? inMind('mathematics') : id;
+};
+/** What is on the page when the Earth is so near that it is the ground, or something that lives there, or what that is made of. */
+function nearType(across: number): string | undefined {
+  if (
+    (eye.trip && eye.trip.to !== 'earth') ||
+    eye.place.id !== 'earth' ||
+    (universe.state.picked ?? 'earth') !== 'earth'
+  )
+    return undefined;
+  if (across > 2e5) return undefined;
+  if (across > 3e-3) return 'lands';
+  return across > 1e-7 ? 'cells' : 'particles';
+}
 function tell(dt = 0): void {
   const { id } = eye.place;
   const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
@@ -1683,9 +1714,10 @@ function tell(dt = 0): void {
   const held = thereIs(id, is.ago) ? out : id;
   const reads = site.view;
   if ($('#open').dataset.opens) return;
+  const across = (eye.high * shorter()) / focal;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
-    at: reads
+    at: (reads
       ? [inMind(reads.subject ?? ''), inMind(fieldOf(reads.subject ?? '')?.id ?? '')]
       : [
           universe.state.picked ?? '',
@@ -1694,8 +1726,10 @@ function tell(dt = 0): void {
           ...(divide.want > 0 && mind.view.on
             ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
             : []),
-        ],
-    across: (eye.high * shorter()) / focal,
+        ]
+    ).map(onChart),
+    across,
+    on: reads ? undefined : nearType(across),
     world: reads
       ? (worldOf(reads.subject && inMind(reads.subject)) ?? 'mind')
       : (worldOf(universe.state.picked) ?? 'matter'),
@@ -1718,9 +1752,10 @@ function tell(dt = 0): void {
   const id_ = withNow();
   $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
   const idea = ideaFor(universe, id_);
-  $('#here .to-rule').hidden =
-    !!eye.trip || !!onGround() || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
-  $('#here .to-mind').hidden = !!eye.trip || !!onGround() || !idea || idea === universe.state.picked;
+  // the ground has no other sides of its own
+  const ground = !!onGround() && !inView();
+  $('#here .to-rule').hidden = !!eye.trip || ground || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
+  $('#here .to-mind').hidden = !!eye.trip || ground || !idea || idea === universe.state.picked;
   write(
     '#here .touch',
     acted > 2 || eye.trip
@@ -1733,12 +1768,14 @@ function tell(dt = 0): void {
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
   const way = $('#here .down');
+  // whoever looks at one thing down there has other ways to turn
   const low_ = onGround();
   way.hidden =
     eye.place.id !== 'earth' ||
     !!eye.trip ||
     is.ago > FIRST_LAND ||
     !land.ready ||
+    (!!low_ && !!inView()) ||
     (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
   write(
     '#here .down',
