@@ -36,7 +36,7 @@ browser, so a check of recipes or pages can use it.
 | `pendulum` | A pendulum without friction | `length` in metres, `swing` in degrees, `gravity` |
 | `sun`, `supergiant`, `red-dwarf`, `neutron-star`, `white-dwarf`, `black-hole`, `sagittarius-a` | The life of a star or a black hole | `ago` |
 | `universe`, `galaxy`, `solar-system` | How they came about | `ago` |
-| `earth`, `moon`, `mars`, `venus`, `exoplanet`, `hot-jupiter` | A world from its beginning until today | `ago` |
+| `earth`, `moon`, `mars`, `venus`, `exoplanet`, `hot-jupiter`, `mercury`, `jupiter`, `saturn`, `uranus`, `neptune` | A world from its beginning until today | `ago` |
 | `cell`, `creature`, `dinosaur`, `brain` | Living things as they change | `ago` |
 | `dna`, `polyhedron` | Things that only move | |
 

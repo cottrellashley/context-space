@@ -48,8 +48,10 @@ function dates({ from, to }: Asset): string | undefined {
   const last = to - from > 1 ? to - 0.01 : from;
   return last - from < 1 ? year(from) : `${year(from)} to ${year(last)}`;
 }
-const told = (a: Asset): Kind => {
-  const [name, gloss] = CALLED[a.id] ?? [a.name, dates(a)];
+const told = (a: Asset, ago: number): Kind => {
+  const known = CALLED[a.id];
+  // before the one that we know there were others of its kind, and those have no name
+  const [name, gloss] = known ? [known[0], thereAt(a.id, ago) ? known[1] : undefined] : [a.name, dates(a)];
   return { id: a.id, name, ...(gloss && { gloss }) };
 };
 
@@ -62,7 +64,7 @@ export function kindsAt(type: Type, ago: number): readonly Kind[] {
     // of some it is not written since when they are there, so they cannot be placed
     .filter((a) => Number.isFinite(a.from))
     .sort((a, b) => rank(a) - rank(b));
-  const all = list.map(told);
+  const all = list.map((a) => told(a, ago));
   // there is one of these, and it is no kind of anything
   return type.id === 'galaxies' ? [...all, { id: 'universe', name: 'The universe' }] : all;
 }

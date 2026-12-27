@@ -1,6 +1,7 @@
 import { type Fit, fits, HOME, type Moment } from './assets.ts';
 import { moments, say } from './data.ts';
 import { FIRST_STATE, PEOPLE } from './earth.ts';
+import { called, own } from './kin.ts';
 import { type PlaceId, places } from './places.ts';
 import { isStar, lives, sayOf } from './stars.ts';
 import { storySay, type WorldId } from './worlds.ts';
@@ -55,21 +56,11 @@ const tellings: readonly Telling[] = [
     name: 'Sagittarius A*',
     say: 'Its pull bends light, so the far side of the ring of gas is seen above the hole. The gas is drawn thinner than it is.',
   },
-  ...Object.entries(lives).flatMap(([id, l]): Telling[] => {
-    if (!isStar(id as PlaceId)) return [];
-    const star = id as keyof typeof lives;
-    if (star === 'sun')
-      return [{ with: ['sun'], when: [4.5665e9, -FAR], name: l.name, say: (s) => sayOf(star, s.ago) }];
-    return [
-      { with: [star], when: [FAR, l.born], name: l.name, say: NOT_YET },
-      { with: [star], name: l.name, say: (s) => sayOf(star, s.ago) },
-    ];
-  }),
-  ...world('exoplanet', 'TRAPPIST-1 e', 7.6e9),
+  { with: ['sun'], when: [4.5665e9, -FAR], name: 'The Sun', say: (s) => sayOf('sun', s.ago) },
   {
     with: ['exoplanet'],
-    name: 'TRAPPIST-1',
-    say: 'A small red star. One of its seven planets is held here.',
+    name: 'A small red star',
+    say: 'One of its planets is held here.',
   },
   { with: HOME, when: [FAR, 4.6e9], name: 'Empty space', say: 'The Sun has not been made yet.' },
   ...world('moon', 'The Moon', 4.5e9),
@@ -116,7 +107,17 @@ const tellings: readonly Telling[] = [
     say: 'The distances are true. The planets are too small to see, so each is drawn as a dot.',
   },
 ];
+/** A star may be another of its kind at another date, so what is said of it is not known until it is asked for. */
+function ofKin(s: Moment): { readonly name: string; readonly say: string } | undefined {
+  const { at, ago, high } = s;
+  if (at === 'sun' || high > 2e18) return undefined;
+  if (isStar(at)) return { name: called(at), say: ago >= lives[at].born ? NOT_YET : sayOf(at, ago) };
+  if (at !== 'exoplanet' || high > Math.max(3e8, places[at].radius * 12)) return undefined;
+  return { name: called(at), say: own(at, ago) >= 7.6e9 ? NOT_YET : storySay(at, ago) };
+}
 export function telling(s: Moment): { readonly name: string; readonly say: string } {
+  const kin = ofKin(s);
+  if (kin) return kin;
   const t = tellings.find((x) => fits(x, s))!;
   return { name: t.name, say: typeof t.say === 'string' ? t.say : t.say(s) };
 }

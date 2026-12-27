@@ -25,8 +25,11 @@ export function sayWhen(ago: number, fine: number): string {
             ? [ago / 1e6, ' million']
             : [ago, ''];
     const step = fine / (ago >= 1e12 ? 1e12 : ago >= 1e9 ? 1e9 : ago >= 1e6 ? 1e6 : 1);
-    const places = clamp(Math.ceil(-Math.log10(step * 1.01)), 0, 3);
-    const s = word ? n.toFixed(ago >= 1e6 ? places : 0) : (Math.round(n / 100) * 100).toLocaleString('en-GB');
+    const wanted = Math.ceil(-Math.log10(step * 1.01));
+    const places = clamp(wanted, 0, 3);
+    // where even the last figure cannot be seen to change, it need not stand there as nothing
+    const said = wanted > 3 ? String(Number(n.toFixed(places))) : n.toFixed(places);
+    const s = word ? said : (Math.round(n / 100) * 100).toLocaleString('en-GB');
     return `${s}${word} years ago`;
   }
   const year = NOW - ago;
@@ -126,7 +129,7 @@ export class Tape {
       c.moveTo(px, Y - 5);
       c.lineTo(px, Y + 5);
       c.stroke();
-      if (px + half < free - 10 && px - half > 0 && px + half < W) {
+      if (text && px + half < free - 10 && px - half > 0 && px + half < W) {
         c.fillStyle = o.muted;
         c.fillText(text, px, Y + 21);
         free = px - half;
@@ -154,9 +157,14 @@ function short(ago: number, gap: number): string {
   if (Math.abs(ago) < 1 && gap > 1000) return 'today';
   if (ago <= -12500 || (ago < 0 && gap > 1000)) return `in ${short(-ago, gap)}`;
   if (ago >= 12500 || gap > 1000) {
-    if (ago >= 1e12) return `${Number((ago / 1e12).toFixed(2))} trillion`;
-    if (ago >= 1e9) return `${Number((ago / 1e9).toFixed(gap < 1e6 ? 4 : 3))} billion`;
-    if (ago >= 1e6) return `${Number((ago / 1e6).toFixed(3))} million`;
+    // a date that would need more figures than can be read there goes without its name
+    const in_ = (unit: number, places: number, word: string): string => {
+      const n = Number((ago / unit).toFixed(places));
+      return Math.abs(n * unit - ago) < gap * 0.1 ? `${n} ${word}` : '';
+    };
+    if (ago >= 1e12) return in_(1e12, 2, 'trillion');
+    if (ago >= 1e9) return in_(1e9, gap < 1e6 ? 4 : 3, 'billion');
+    if (ago >= 1e6) return in_(1e6, 3, 'million');
     return Math.round(ago).toLocaleString('en-GB');
   }
   if (gap >= 0.99) return sayWhen(ago, 1);

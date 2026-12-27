@@ -46,3 +46,4 @@
 .minimap[data-narrow] .minimap-tab { font-size: 10.5px; }
 .minimap[data-narrow] .minimap-head em { font-size: 13px; }
 .minimap[data-narrow] .minimap-type span { font-size: 13.5px; }
+.minimap[data-narrow] .minimap-kind span { font-size: 12px; }

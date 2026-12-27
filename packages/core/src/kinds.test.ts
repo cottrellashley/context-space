@@ -34,6 +34,9 @@ describe('what there is of a type', () => {
       'jupiter',
       'hot-jupiter',
       'uranus',
+      'neptune',
+      'saturn',
+      'mercury',
     ]);
     // no Earth before the Earth, though other stars had planets
     expect(planets(-5000 * AGO)).toEqual(['exoplanet', 'hot-jupiter']);
@@ -54,7 +57,7 @@ describe('what there is of a type', () => {
   it('offers one thing once, by the name that the view is held on', () => {
     const u = sky();
     const holes = ids(u.kinds('black-hole', 2026));
-    expect(holes).toEqual(['black-hole']);
+    expect(holes).toEqual(['black-hole', 'sagittarius-a']);
     u.visit(holes[0]!);
     expect(u.state.object).toBe('black-hole');
     // what cannot be held in this universe is not offered
