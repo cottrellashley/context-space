@@ -1234,7 +1234,7 @@ const map = new MiniMap($('#mini'), {
     acted++;
     if (atOnce) {
       if (!eye.trip) is.ago = clamp(ago, youngest(), BANG);
-    } else universe.go({ year: NOW - ago });
+    } else universe.go({ year: NOW - ago, running: false });
   },
 });
 map.onchange = () => {
@@ -1250,11 +1250,14 @@ function layMap(): void {
   const w = width - side.room.right;
   const narrow = width < 721;
   const wide = Math.min(1180, w - (narrow ? 12 : 56));
+  const low = narrow && H < 400 && height < 720;
+  $('#open').classList.toggle('low', low);
   map.room = {
     large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
     // beside a narrow universe the date stands at the foot, and the map stands on it
     small: phone
-      ? [8, height - 168, clamp(height * 0.19, 90, 150)]
+      ? // on a short phone with both worlds the words need the left side
+        [low ? width - 74 : 8, height - 168, low ? 90 : clamp(height * 0.19, 90, 150)]
       : [22, height - 84, clamp(height * 0.27, 130, 230)],
   };
 }

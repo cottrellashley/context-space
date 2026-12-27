@@ -103,3 +103,6 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 [data-map="large"] :is(.mind, .divide) { opacity: 0.07; pointer-events: none; }
 [data-page="whole"] #mini { display: none; }
 @media (max-width: 720px) { [data-map="large"] #side { visibility: hidden; } }
+/* a short phone with both worlds: the small map is on the right, beside the words and out of the way of the lenses */
+.low #here p { margin-right: 84px; }
+.low:has(#lens [aria-expanded="true"]) #mini:not([data-size="large"]) { visibility: hidden; }
