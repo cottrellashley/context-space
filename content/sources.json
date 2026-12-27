@@ -31,5 +31,23 @@
   "wgs84": {
     "title": "Department of Defense World Geodetic System 1984, TR8350.2",
     "by": "National Imagery and Mapping Agency"
+  },
+  "chandler-1776": {
+    "title": "Travels in Greece",
+    "by": "Richard Chandler, who was there in 1765"
+  },
+  "dinsmoor-1940": {
+    "title": "The Temple of Ares at Athens, Hesperia 9",
+    "by": "William B. Dinsmoor",
+    "url": "https://ascsa.edu.gr/publications/hesperia/article/9/1/1-52"
+  },
+  "paga-miles-2016": {
+    "title": "The Archaic Temple of Poseidon at Sounion, Hesperia 85",
+    "by": "Jessica Paga and Margaret M. Miles",
+    "url": "https://ascsa.edu.gr/publications/hesperia/article/85/4/657-710"
+  },
+  "wheler-1682": {
+    "title": "A Journey into Greece",
+    "by": "George Wheler, who was there in 1676"
   }
 }

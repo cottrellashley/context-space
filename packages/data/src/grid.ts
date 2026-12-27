@@ -116,7 +116,7 @@ export function valueIn(list: Int32Array, step: number, i: number, j: number): n
 }
 
 /** Where a direction meets the plane of a face, also if it lies a little outside of that face. */
-function onPlane(face: number, [x, y, z]: Vec3): readonly [u: number, v: number] {
+export function onPlane(face: number, [x, y, z]: Vec3): readonly [u: number, v: number] {
   if (face === 0) return [y / x, z / x];
   if (face === 1) return [-x / y, z / y];
   if (face === 2) return [-x / z, -y / z];

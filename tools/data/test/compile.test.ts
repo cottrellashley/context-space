@@ -8,7 +8,7 @@ import { onward, roughly, stay } from '../dates.ts';
 import { readFrames } from '../frames.ts';
 import type { Recipe, Thing } from '../recipe.ts';
 import { fromRecords, readWorks } from '../records.ts';
-import { Shop } from '../shop.ts';
+import { finishRecords, Shop } from '../shop.ts';
 import { finish, readLock, type Where, writeBlock } from '../write.ts';
 
 const SOURCE = { title: 'A table', url: 'https://example.org', licence: 'CC0-1.0', read: '2026-12-27' };
@@ -549,6 +549,11 @@ describe('the sets in this repository', () => {
       };
       for (const s of sources) expect(list, f).toContain(typeof s === 'string' ? s : s.source);
     }
+  });
+  it('stand beside things written by hand, which can all be read', async () => {
+    const things = await finishRecords({ ...HERE, assets: 'content/assets', works: 'content/sources.json' });
+    const written = readdirSync('content/assets', { withFileTypes: true }).filter((d) => d.isDirectory());
+    expect(things.reduce((n, t) => n + t.locked.records, 0)).toBe(written.length);
   });
   it('need no program of their own', () => {
     const files = readdirSync(HERE.sets, { recursive: true, encoding: 'utf8' });
