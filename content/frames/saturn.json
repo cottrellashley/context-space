@@ -1,0 +1,49 @@
+{
+  "id": "saturn",
+  "name": "Saturn",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    60268000,
+    54364000
+  ],
+  "across": "2410720 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "9.53667594 au",
+    "eccentricity": 0.05386179,
+    "inclination": 2.48599187,
+    "node": 113.66242448,
+    "nearest": 338.93645383,
+    "start": 317.35536592,
+    "days": 10752.199349884,
+    "drift": {
+      "node": -0.28867794,
+      "nearest": -0.13029422
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      0.085478832,
+      0.462441677,
+      0.882519725
+    ],
+    "days": 0.4440092592,
+    "start": 358.934459
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}

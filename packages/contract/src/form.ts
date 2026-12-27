@@ -81,13 +81,20 @@ export interface Keyed {
 }
 
 /**
- * A picture on the graphics chip: flat, solid, or a cube. The shaders get a function with its name. `rock(uv)` gives
- * the colour at a place from 0 to 1, blended between dates if it has keys, and `rock_map` is the texture itself.
+ * A picture on the graphics chip. The shaders get a function with its name, which is blended between dates if there are
+ * keys. `rock(uv)` gives the colour at a place from 0 to 1, and `rock_map` is the texture itself.
+ *
+ * - `flat`: `rock(uv: vec2f)`. It is flat unless it says otherwise.
+ * - `solid`: `rock(p: vec3f)`, with a depth as well.
+ * - `cube`: `rock(toward: vec3f)`, for a sky or a whole globe.
+ * - `stack`: `rock(uv: vec2f, layer: u32)`, flat pictures of one size, one on top of another.
+ *
+ * In a file without a header, such as `heights.bin`, the numbers follow one another row by row, from the top left.
  */
 export type Picture = Keyed & {
-  /** Width and height, and depth for a solid one. Not needed for a file that says so itself (png, jpg, webp, ktx2). */
+  /** Width and height, then the depth of a solid one or the layers of a stack. A png, jpg, webp or ktx2 says so itself. */
   readonly size?: readonly [number, number] | readonly [number, number, number];
-  readonly shape?: 'flat' | 'solid' | 'cube';
+  readonly shape?: 'flat' | 'solid' | 'cube' | 'stack';
   /** `srgb` is for colours in pictures that people look at. Everything else is plain numbers. */
   readonly format:
     | 'srgb'
@@ -131,14 +138,26 @@ interface Common {
   readonly size?: readonly [from: number, to: number];
 }
 
-/** Something solid. `fn place(v: Vertex) -> vec3f` moves its corners, and `fn surface(at: Point) -> Surface` says what it is made of. */
-export interface Solid extends Common {
+/**
+ * Something solid. `fn place(v: Vertex) -> vec3f` moves its corners, and `fn surface(at: Point) -> Surface` says what it
+ * is made of.
+ */
+export interface Solid extends Common, Clear {
   readonly draw: 'solid';
   readonly shape: Shape;
   /** Whether it throws a shadow. It does unless this is false. */
   readonly shadow?: boolean;
   /** Whether some of it is cut away, where `surface` gives a `cover` under a half. */
   readonly cut?: boolean;
+}
+
+interface Clear {
+  /**
+   * Light goes through it, as through water and glass. It is drawn after everything else is lit, the farthest first.
+   * In place of what it is made of it says what the eye sees there, with `fn seen(at: Point, behind: Behind) -> vec3f`.
+   * On a globe `at` is a `Ground`. It throws no shadow.
+   */
+  readonly clear?: boolean;
 }
 
 /** The same solid thing many times over, one for each entry of a tile. `entry` has the entry's own numbers. */
@@ -158,7 +177,7 @@ export interface Volume extends Common {
 }
 
 /** The face of a globe. `fn height(at: Ground) -> f32` in metres, and `fn ground(at: Ground) -> Surface`. */
-export interface Ground extends Common {
+export interface Ground extends Common, Clear {
   readonly draw: 'ground';
   /** The lowest and the highest that `height` can give, in metres. */
   readonly between: readonly [low: number, high: number];

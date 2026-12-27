@@ -56,6 +56,8 @@ export interface Orbit {
   readonly start: number;
   /** Days for one round. */
   readonly days: number;
+  /** How far the node and the nearest point go on in a hundred years, in degrees. */
+  readonly drift?: { readonly node: number; readonly nearest: number };
 }
 
 export type Turn =

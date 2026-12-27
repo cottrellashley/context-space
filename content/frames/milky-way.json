@@ -1,0 +1,19 @@
+{
+  "id": "milky-way",
+  "name": "The Milky Way",
+  "in": "universe",
+  "kind": "space",
+  "across": "600 kly",
+  "turn": {
+    "kind": "still",
+    "turn": [
+      0.483210692504,
+      -0.196253760601,
+      -0.699229748831,
+      0.488947488438
+    ]
+  },
+  "sources": [
+    "gravity-2019"
+  ]
+}

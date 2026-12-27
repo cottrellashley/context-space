@@ -5,19 +5,23 @@
 // given in that space too, so a form never has to know where in the universe it is.
 //
 // Light is linear, in the colours of Rec. 709. The light of today's Sun at the distance of the Earth, falling straight
-// on a surface, is 1. Give true values, however bright. Exposure and tone come after, and are not yours to set.
+// on a surface, is 1, and so is what comes back from white chalk there. Glow is told in that measure too. Give true
+// values, however bright. Exposure and tone come after, and are not yours to set.
 
 struct Now {
   /// The decimal year. Good for choosing by. For how far round an orbit is, use `state`.
   year: f32,
   /// Years since the Bang.
   bang: f32,
-  /// Years that go by in a second.
+  /// Years that go by in a second. While time is held still, the pace at which it would go on.
   pace: f32,
-  /// Years that this one picture covers. Show the average of whatever is faster.
+  /// Years that this one picture covers, and 0 while time is held still. Show the average of whatever is faster.
   shutter: f32,
-  /// Seconds, for swirl and waves that are far too fast for the date. It never says where a thing is.
+  /// Seconds for what moves all the time, such as waves and swirl. They come from the date, and stop when it does.
+  /// After 4,096 they start again, so let every movement repeat in a power of two.
   beat: f32,
+  /// How many seconds of the date one beat stands for.
+  stands: f32,
   /// The width of the view, in metres, at the distance of this thing.
   across: f32,
   /// How much of the thing is there, 0 to 1, while it comes into view or leaves it. The engine sees to the fading.
@@ -138,6 +142,14 @@ struct Ground {
   normal: vec3f,
 }
 
+/// What is seen through something clear, before the clear thing itself is added.
+struct Behind {
+  /// The light that comes from there.
+  light: vec3f,
+  /// How far the light went through the clear thing, from there to here, in 1 of this space. On a globe, in metres.
+  far: f32,
+}
+
 /// A point of light.
 struct Spark {
   at: vec3f,
@@ -170,6 +182,13 @@ struct Thread {
 //
 //   sunlight(p: vec3f) -> vec3f   the light of the lamp that arrives at a point of this space, with air and shadow
 //   skylight(n: vec3f) -> vec3f   the light of everything else, falling on a surface that faces n
+//
+// And this one, in `seen` only:
+//
+//   look_behind(toward: vec3f, far: f32) -> Behind   what is seen along a ray that goes on that way so far, for light
+//                                                    that is bent on its way in
+//
+// More that can be used is in the files beside this one: `time.wgsl`, `noise.wgsl` and `light.wgsl`.
 
 /// A plain surface to start from.
 fn plain(colour: vec3f, normal: vec3f) -> Surface {

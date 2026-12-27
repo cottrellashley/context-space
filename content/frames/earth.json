@@ -1,0 +1,28 @@
+{
+  "id": "earth",
+  "name": "The Earth",
+  "in": "earth-moon",
+  "kind": "globe",
+  "radii": [
+    6378137.0,
+    6356752.314245
+  ],
+  "across": "150000 km",
+  "time": [
+    "4540 Ma",
+    null
+  ],
+  "turn": {
+    "kind": "spin",
+    "north": [
+      0.0,
+      0.397777156,
+      0.917482062
+    ],
+    "days": 0.9972696323,
+    "start": 100.460618
+  },
+  "sources": [
+    "wgs84"
+  ]
+}
