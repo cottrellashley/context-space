@@ -2,6 +2,7 @@
  * The maps of ideas, the lessons and their simulations that the site already has, set on a page beside the universe. They
  * are taken from the site's own files as they are, with its own styles, and only when somebody opens one.
  */
+import { hasRead, type Idea, lessonsOf, type Region, reads, startOf } from './course.ts';
 import { el } from './el.ts';
 import type { Asks } from './text.ts';
 import { link } from './text.ts';
@@ -11,14 +12,7 @@ export interface Shown {
   readonly el: HTMLElement;
   stop?(): void;
 }
-interface Idea {
-  readonly id: string;
-  readonly title: string;
-  readonly short: string;
-  readonly region: string;
-  readonly needs: readonly string[];
-}
-interface Plate {
+export interface Plate {
   readonly id: string;
   readonly name: string;
   readonly blurb: string;
@@ -32,11 +26,6 @@ interface Plate {
   readonly edges?: readonly { from: string; to: string; d: string; h: string }[];
   readonly streams?: readonly { d: string; h: string | null }[];
 }
-interface Region {
-  readonly id: string;
-  readonly name: string;
-  readonly blurb?: string;
-}
 interface Item {
   readonly key: string;
   readonly short?: string;
@@ -47,7 +36,7 @@ interface Item {
   /** Some notes are one file for each chapter. */
   readonly parts?: readonly { readonly pdf_url: string; readonly first_page: number }[];
 }
-interface Data {
+export interface Data {
   readonly nodes: readonly Idea[];
   readonly plates: readonly Plate[];
   readonly regions: readonly Region[];
@@ -89,10 +78,18 @@ export const once = <T>(make: () => Promise<T>): (() => Promise<T>) => {
     return kept;
   };
 };
+/** The list of maps and lessons alone, which is enough for the front page. */
+export const lists = once(async () => {
+  const data = (await (await got('/data.json')).json()) as Data;
+  const every = await lessons();
+  // an idea can be on a map before anybody has written its lesson
+  const nodes = data.nodes.map((n) => ({ ...n, planned: !every.getElementById(`node-${n.id}`) }));
+  return { ...data, nodes };
+});
 /** The maps, the lessons and what is needed to show them. */
 export const site = once(async (): Promise<Site> => {
   const [data, styles] = await Promise.all([
-    got('/data.json').then((r) => r.json() as Promise<Data>),
+    lists(),
     got('/app.css').then((r) => r.text()),
     put('link', { rel: 'stylesheet', href: '/fonts.css' }),
     put('script', { src: '/katex.min.js' }).then(() => put('script', { src: '/auto-render.min.js' })),
@@ -212,6 +209,19 @@ function map({ data, kit }: Site, plate: Plate, asks: Asks, here?: string): HTML
   return out;
 }
 
+/** A map drawn small, to know it by. The lessons that the reader has read are marked. */
+export function sketch(plate: Plate): SVGElement {
+  const root = s('svg', {
+    viewBox: `-10 -10 ${plate.w + 20} ${plate.h + 20}`,
+    class: 'side-sketch',
+    'aria-hidden': 'true',
+  });
+  for (const e of plate.edges ?? []) root.append(s('path', { d: e.d }));
+  for (const [id, at] of Object.entries(plate.nodes ?? {}))
+    root.append(s('circle', { cx: at.x, cy: at.y, r: 17, ...(hasRead(id) && { class: 'side-read' }) }));
+  return root;
+}
+
 /** A map to be set among the words of a page. */
 export async function plateIn(id: string, words: string, asks: Asks): Promise<Shown | undefined> {
   const all = await site();
@@ -260,11 +270,24 @@ export async function plate(id: string, asks: Asks, here?: string): Promise<Whol
   const all = await site();
   const its = all.data.plates.find((p) => p.id === id);
   if (!its?.nodes) return undefined;
+  const first = startOf(all.data, id);
+  const begun = lessonsOf(all.data, id).some((i) => hasRead(i.id));
   const root = el(
     'div',
     'side-site',
     el('h1', '', its.name),
     el('p', 'side-gloss', its.blurb),
+    ...(first
+      ? [
+          el(
+            'p',
+            'side-near',
+            begun ? 'Go on with ' : 'Begin with ',
+            link(first.title, 'page', () => asks.open(`lesson:${first.id}`)),
+            '.',
+          ),
+        ]
+      : []),
     map(all, its, asks, here),
     el(
       'p',
@@ -361,14 +384,31 @@ export async function lesson(id: string, asks: Asks): Promise<Whole | undefined>
     if (!ideas.length) return [];
     const links = ideas.flatMap((n, i) => [
       i ? ', ' : ' ',
-      link(n.title, 'page', () => asks.open(`lesson:${n.id}`)),
+      n.planned ? el('span', '', n.title) : link(n.title, 'page', () => asks.open(`lesson:${n.id}`)),
     ]);
     return [el('p', 'side-near', `${words}:`, ...links)];
   };
+  const on = plateOf(all.data, id);
+  const order = on ? lessonsOf(all.data, on.id) : [];
+  const at = order.findIndex((n) => n.id === id);
+  const next = order[at + 1];
+  reads(id);
+  const foot = el('nav', 'side-next');
+  foot.setAttribute('aria-label', 'The next lesson');
+  if (next) {
+    const b = link(next.title, 'onward', () => asks.open(`lesson:${next.id}`));
+    foot.append(el('p', 'side-count-of', 'The next lesson'), b, el('p', 'side-gloss', next.short));
+  } else if (on) {
+    foot.append(
+      el('p', 'side-count-of', `That is the last lesson of ${on.name}`),
+      link('Back to its map', 'onward', () => asks.open(`plate:${on.id}`)),
+    );
+  }
   const root = el(
     'div',
     'side-site',
     el('h1', '', idea.title),
+    ...(on && at >= 0 ? [el('p', 'side-count-of', `Lesson ${at + 1} of ${order.length} in ${on.name}`)] : []),
     el('p', 'side-gloss', idea.short),
     ...list(
       'It leans on',
@@ -376,9 +416,10 @@ export async function lesson(id: string, asks: Asks): Promise<Whole | undefined>
     ),
     prose,
     ...list(
-      'Next',
+      'It leads to',
       nodes.filter((n) => n.needs.includes(id)),
     ),
+    foot,
   );
   return { name: idea.title, ...alive(all, root) };
 }

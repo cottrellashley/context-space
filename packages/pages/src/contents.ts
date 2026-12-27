@@ -1,9 +1,10 @@
 /**
- * The way about the pages: every subject there is, what each is made of and what it leans on. It is taken from the site's
- * own list of plates. Nothing here moves the universe.
+ * The way about the pages: the front page, a page for each field, every subject there is, what each is made of and what it
+ * leans on. It is taken from the site's own list of plates. Nothing here moves the universe.
  */
+import { chaptersOf, hasRead, lastRead, lessonsOf } from './course.ts';
 import { el } from './el.ts';
-import { got, once, plateOf, type Shown, site } from './site.ts';
+import { type Data, got, lists, once, type Plate, plateOf, type Shown, sketch } from './site.ts';
 import { type Asks, link } from './text.ts';
 import { pages } from './written.ts';
 
@@ -53,42 +54,88 @@ const mapsOf = (s: Subject): string[] => [...new Set(s.maps.map((m) => m.split('
 const every = (all: Listed): Subject[] => all.fields.flatMap((f) => f.plates);
 const areaOf = (all: Listed, s: Subject): Area => all.fields.find((f) => f.plates.includes(s))!;
 
-/** Where the reader is among the pages, each step a way back up. */
-export async function trail(id: string, asks: Asks): Promise<Shown | undefined> {
-  const steps: { name: string; open: string }[] = [];
+/** A step of the way to a page. One that opens nothing is only a name. */
+export interface Step {
+  readonly name: string;
+  readonly open?: string;
+}
+export interface Way {
+  /** From the front page down to this one, without either of them. */
+  readonly steps: readonly Step[];
+  /** What is around this page, for the side of a wide one. */
+  readonly rail?: HTMLElement;
+}
+const railOf = (words: string, ...inside: Node[]): HTMLElement => {
+  const nav = el('nav', 'side-rail', ...inside);
+  nav.setAttribute('aria-label', words);
+  return nav;
+};
+const railLink = (name: string, open: string, here: boolean, asks: Asks): HTMLElement => {
+  const b = link(name, 'entry', () => asks.open(open));
+  if (here) b.setAttribute('aria-current', 'page');
+  return el('li', '', b);
+};
+/** The lessons of a map in their order. */
+function lessonsRail(data: Data, plate: Plate, here: string, asks: Asks): HTMLElement {
+  const inside = chaptersOf(data, plate.id).flatMap((c) => [
+    el('h3', '', c.name),
+    el(
+      'ul',
+      '',
+      ...c.ideas.map((i) => {
+        if (i.planned) return el('li', 'side-planned', i.title);
+        const li = railLink(i.title, `lesson:${i.id}`, `lesson:${i.id}` === here, asks);
+        li.classList.toggle('side-was-read', hasRead(i.id));
+        return li;
+      }),
+    ),
+  ]);
+  return railOf('The lessons of this map', ...inside);
+}
+/** Every field, with the subjects of the one that the reader is in. */
+function fieldsRail(all: Listed, area: Area, here: string, asks: Asks): HTMLElement {
+  const fields = all.fields.map((f) => {
+    const open = `contents:${slug(f.name)}`;
+    const li = railLink(f.name, open, open === here, asks);
+    if (f === area)
+      li.append(
+        el('ul', '', ...f.plates.map((s) => railLink(s.name, subjectAt(s), subjectAt(s) === here, asks))),
+      );
+    return li;
+  });
+  return railOf('Every field', el('ul', 'side-fields', ...fields));
+}
+
+/** Where a page is among the others. A page that is in no subject is about a thing in the universe. */
+export async function way(id: string, asks: Asks): Promise<Way> {
+  if (id === 'contents') return { steps: [] };
   const all = await listed();
-  const up = (s: Subject, itself: boolean): void => {
-    const area = areaOf(all, s);
-    steps.push({ name: area.name, open: `contents:${slug(area.name)}` });
-    if (!itself) steps.push({ name: s.name, open: subjectAt(s) });
+  const area = all.fields.find((f) => id === `contents:${slug(f.name)}`);
+  if (area) return { steps: [], rail: fieldsRail(all, area, id, asks) };
+  const up = (s: Subject): Step => {
+    const { name } = areaOf(all, s);
+    return { name, open: `contents:${slug(name)}` };
   };
   const own = every(all).find((s) => subjectAt(s) === id);
-  if (own) up(own, true);
-  else if (/^(lesson|plate):/.test(id)) {
-    const { data } = await site();
-    const what = id.slice(id.indexOf(':') + 1);
-    const map = id.startsWith('plate:') ? data.plates.find((p) => p.id === what) : plateOf(data, what);
-    const on = every(all).find((s) => map && mapsOf(s).includes(map.id));
-    if (on) up(on, false);
-    if (map && id.startsWith('lesson:')) steps.push({ name: map.name, open: `plate:${map.id}` });
-  }
-  if (!steps.length) return undefined;
-  const nav = el('nav', 'side-trail');
-  nav.setAttribute('aria-label', 'Where this page is');
-  steps.forEach((s, i) => {
-    if (i) nav.append(el('span', '', ' / '));
-    nav.append(link(s.name, 'plain', () => asks.open(s.open)));
-  });
-  return { el: nav };
+  if (own) return { steps: [up(own)], rail: fieldsRail(all, areaOf(all, own), id, asks) };
+  if (!/^(lesson|plate):/.test(id)) return { steps: [{ name: 'In the universe' }] };
+  const data = await lists();
+  const what = id.slice(id.indexOf(':') + 1);
+  const map = id.startsWith('plate:') ? data.plates.find((p) => p.id === what) : plateOf(data, what);
+  if (!map) return { steps: [] };
+  const on = every(all).find((s) => mapsOf(s).includes(map.id));
+  return {
+    steps: [
+      ...(on ? [up(on), { name: on.name, open: subjectAt(on) }] : []),
+      ...(id.startsWith('lesson:') ? [{ name: map.name, open: `plate:${map.id}` }] : []),
+    ],
+    rail: lessonsRail(data, map, id, asks),
+  };
 }
 
 const row = (s: Subject, asks: Asks, why = ''): HTMLElement => {
   const b = link(s.name, 'entry', () => asks.open(subjectAt(s)));
-  b.dataset.w = s.world;
-  if (mapsOf(s).length || pages.has(slug(s.name))) {
-    b.classList.add('side-have');
-    b.setAttribute('aria-label', `${s.name}. It can be read here.`);
-  }
+  b.classList.toggle('side-have', mapsOf(s).length > 0);
   if (why) b.append(el('i', '', why));
   return el('li', '', b);
 };
@@ -132,94 +179,146 @@ export function search(
   return [...out.values()].sort((a, b) => a.rank - b.rank).map((o) => o.found);
 }
 
-/** What was typed and unfolded, so that it is still so when the reader comes back. */
-const kept = { text: '', open: new Set<string>() };
-
-export async function contents(
-  at: string | undefined,
+/** What a reader types in the head of the page finds. */
+export async function find(
+  text: string,
   asks: Asks,
-  find?: (words: string) => readonly Found[],
-): Promise<Shown & { readonly name: string }> {
-  const [all, { data }, wrote] = await Promise.all([
+  world?: (words: string) => readonly Found[],
+): Promise<HTMLElement> {
+  const [all, data, wrote] = await Promise.all([
     listed(),
-    site(),
+    lists(),
     Promise.all([...pages.values()].map((p) => p().catch(() => undefined))),
   ]);
   const others = wrote.flatMap((p) => (p ? [{ name: p.name, gloss: p.gloss ?? 'a page', open: p.id }] : []));
-  if (at) kept.open = new Set([at]);
-  const box = el('input', 'side-find');
-  box.type = 'search';
-  box.placeholder = 'Find by name';
-  box.setAttribute('aria-label', box.placeholder);
-  box.value = kept.text;
-  const found = el('ul', 'side-rows');
-  found.setAttribute('aria-live', 'polite');
-  const areas = el(
-    'div',
-    'side-areas',
-    el('p', 'side-key-line', el('span', 'side-dot'), 'can be read here already'),
-  );
-  for (const area of all.fields) {
-    const id = slug(area.name);
-    const fold = el(
-      'details',
-      '',
-      el('summary', '', area.name, el('i', '', `, ${area.cut}`)),
-      el('ul', 'side-rows', ...area.plates.map((s) => row(s, asks))),
-    );
-    fold.dataset.w = area.world;
-    fold.dataset.id = id;
-    fold.open = kept.open.has(id);
-    fold.addEventListener('toggle', () => (fold.open ? kept.open.add(id) : kept.open.delete(id)));
-    areas.append(fold);
-  }
-  const look = (): void => {
-    kept.text = box.value;
-    const asked = kept.text.trim().length > 1;
-    areas.hidden = asked;
-    const list = asked ? search(kept.text, all, data, others, find?.(kept.text)).slice(0, 30) : [];
-    found.replaceChildren(
-      ...list.map((f) => {
-        const b = link(f.name, 'entry', () => asks.open(f.open));
-        b.append(el('i', '', f.gloss));
-        return el('li', '', b);
-      }),
-    );
-    if (asked && !list.length) found.append(el('li', 'side-none', 'Nothing here has that name.'));
-  };
-  box.addEventListener('input', look);
-  box.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') found.querySelector('button')?.click();
+  const nodes = data.nodes.filter((n) => !n.planned);
+  const list = search(text, all, { nodes }, others, world?.(text)).slice(0, 30);
+  const found = list.map((f) => {
+    const b = link(f.name, 'entry', () => asks.open(f.open));
+    b.append(el('i', '', f.gloss));
+    return el('li', '', b);
   });
-  look();
-  const root = el('div', 'side-contents', el('h1', '', 'Contents'), box, found, areas);
-  if (at)
-    requestAnimationFrame(() =>
-      areas.querySelector(`[data-id="${CSS.escape(at)}"]`)?.scrollIntoView({ block: 'start' }),
+  return list.length
+    ? el('ul', 'side-rows', ...found)
+    : el('p', 'side-none', 'Nothing here has that name. Try a shorter word.');
+}
+
+/** The maps that have lessons to read, each with its drawing. */
+function maps(data: Data, which: readonly Plate[], asks: Asks, brief = false): HTMLElement {
+  const out = el('ul', brief ? 'side-maps side-brief' : 'side-maps');
+  for (const map of which) {
+    const all = lessonsOf(data, map.id);
+    const read = all.filter((i) => hasRead(i.id)).length;
+    const b = link('', 'map', () => asks.open(`plate:${map.id}`));
+    b.append(
+      sketch(map),
+      el(
+        'span',
+        '',
+        el('span', 'side-map-name', map.name),
+        el('i', '', `${all.length} lessons${read ? `, ${read} read` : ''}`),
+        ...(brief ? [] : [el('span', 'side-map-say', map.blurb)]),
+      ),
     );
-  return { name: 'Contents', el: root };
+    out.append(el('li', '', b));
+  }
+  return out;
+}
+const drawn = (data: Data): Plate[] => data.plates.filter((p) => p.nodes && lessonsOf(data, p.id).length);
+
+/** The front page: what the reader is with now, where they stopped, the lessons, and every subject at a glance. */
+export async function front(asks: Asks, here?: Found): Promise<Shown & { readonly name: string }> {
+  const [all, data] = await Promise.all([listed(), lists()]);
+  const root = el('div', 'side-front', el('h1', '', 'The library'));
+  root.append(el('p', 'side-gloss', 'What people have worked out, to read at your own pace.'));
+  const last = data.nodes.find((n) => n.id === lastRead() && !n.planned);
+  const on = last && plateOf(data, last.id);
+  const now = el('ul', 'side-now');
+  const line = (words: string, name: string, open: string): void => {
+    now.append(
+      el(
+        'li',
+        '',
+        el('i', '', words),
+        link(name, 'page', () => asks.open(open)),
+      ),
+    );
+  };
+  if (here) line('You are looking at', here.name, here.open);
+  if (last && on) line(`You were reading, in ${on.name}`, last.title, `lesson:${last.id}`);
+  if (now.childNodes.length) root.append(now);
+  root.append(el('h2', '', 'Lessons'), maps(data, drawn(data), asks, true));
+  root.append(
+    el('h2', '', 'Every subject'),
+    el(
+      'p',
+      'side-caption',
+      'The underlined ones have lessons. The others say what the subject is made of, what it needs first and where to study it.',
+    ),
+  );
+  const fields = el('div', 'side-every');
+  for (const f of all.fields) {
+    const head = link(f.name, 'field', () => asks.open(`contents:${slug(f.name)}`));
+    const names = f.plates.flatMap((s, i) => {
+      const b = link(s.name, 'name', () => asks.open(subjectAt(s)));
+      b.classList.toggle('side-have', mapsOf(s).length > 0);
+      // the comma stays with its name
+      return [el('span', 'side-kept', b, i < f.plates.length - 1 ? ',' : ''), ' '];
+    });
+    const part = el('section', '', el('h3', '', head), el('p', '', ...names));
+    part.dataset.w = f.world;
+    fields.append(part);
+  }
+  root.append(fields);
+  return { name: 'The library', el: root };
+}
+/** One field: its subjects, those that need no other of them first. */
+export async function field(
+  id: string,
+  asks: Asks,
+): Promise<(Shown & { readonly name: string }) | undefined> {
+  const [all, data] = await Promise.all([listed(), lists()]);
+  const area = all.fields.find((f) => slug(f.name) === id);
+  if (!area) return undefined;
+  const mine = new Set(area.plates.map((s) => s.id));
+  const later = area.plates.filter((s) => Object.keys(s.needs).some((n) => mine.has(n)));
+  const first = area.plates.filter((s) => !later.includes(s));
+  const list = (which: readonly Subject[]): HTMLElement =>
+    el('ul', 'side-rows', ...which.map((s) => row(s, asks, s.mods.map(([name]) => name).join(', '))));
+  const root = el(
+    'div',
+    'side-front',
+    el('h1', '', area.name),
+    el('p', 'side-gloss', `Divided ${area.cut}.`),
+  );
+  const own = drawn(data).filter((p) => area.plates.some((s) => mapsOf(s).includes(p.id)));
+  if (own.length) root.append(el('h2', '', 'Lessons'), maps(data, own, asks));
+  if (later.length && first.length)
+    root.append(
+      el('h2', '', 'Begin with one of these'),
+      list(first),
+      el('h2', '', 'Then these'),
+      list(later),
+    );
+  else root.append(el('h2', '', 'Subjects'), list(area.plates));
+  return { name: area.name, el: root };
 }
 
 /** What is known of a subject: its parts, its lessons, what it leans on, and what to study it from. */
 async function about(s: Subject, asks: Asks, sources: boolean): Promise<Node[]> {
-  const [all, { data }] = await Promise.all([listed(), site()]);
-  const out: Node[] = [el('h2', '', 'What is in it')];
+  const [all, data] = await Promise.all([listed(), lists()]);
+  const out: Node[] = [];
+  const its = mapsOf(s).flatMap((id) => data.plates.find((p) => p.id === id) ?? []);
+  if (its.length) {
+    const ready = drawn(data).filter((p) => its.includes(p));
+    const later = its.filter((p) => !ready.includes(p)).map((p) => p.name);
+    out.push(el('h2', '', 'Lessons'), maps(data, ready, asks));
+    if (later.length) out.push(el('p', 'side-caption', `Not drawn yet: ${later.join(', ')}.`));
+  }
   out.push(
+    el('h2', '', 'What is in it'),
     el('ul', 'side-list', ...s.mods.map(([name, what]) => el('li', '', el('em', '', name), `: ${what}.`))),
   );
-  const maps = mapsOf(s).flatMap((id) => data.plates.find((p) => p.id === id) ?? []);
-  if (maps.length) {
-    out.push(el('h2', '', 'Lessons'));
-    for (const map of maps)
-      out.push(
-        el(
-          'p',
-          '',
-          map.nodes ? link(map.name, 'page', () => asks.open(`plate:${map.id}`)) : el('em', '', map.name),
-          map.nodes ? `. ${map.blurb}` : '. This map is not drawn yet.',
-        ),
-      );
-  }
   const near = (title: string, to: readonly (readonly [string, string])[]): void => {
     const rows = to.flatMap(([id, why]) => {
       const other = every(all).find((o) => o.id === id);

@@ -1112,6 +1112,10 @@ const side = new SidePage($('#open'), {
   },
   page: (page) => universe.go({ page }),
   read: plainPage,
+  here: () => {
+    const open = withNow();
+    return readable(open) ? { name: heading().name, gloss: '', open } : undefined;
+  },
   find: (words) =>
     records
       .search(words)
