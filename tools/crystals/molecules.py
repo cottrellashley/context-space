@@ -124,6 +124,20 @@ def side(smiles, chis):
     return [[m.GetAtomWithIdx(a).GetSymbol(), *(round(float((p[a] - p[ca]) @ w), 3) for w in (x, y, z))] for a in line]
 
 
+def ring(smiles, handed):
+    """The same for proline, whose side group comes back to the nitrogen, and for proline with an OH on it."""
+    m = Chem.AddHs(Chem.MolFromSmiles(smiles))
+    assert [c[1] for c in Chem.FindMolChiralCenters(m, useLegacyImplementation=False)] == handed
+    AllChem.EmbedMolecule(m, randomSeed=5)
+    AllChem.MMFFOptimizeMolecule(m)
+    q = m.GetSubstructMatch(Chem.MolFromSmarts('[N;R]1[C;R][C;R][C;R][C;R]1C(=O)NC'))
+    n, cd, cg, cb, ca, c = q[:6]
+    p = m.GetConformer().GetPositions()
+    line = [cb, cg, cd] + [b.GetIdx() for b in m.GetAtomWithIdx(cg).GetNeighbors() if b.GetSymbol() == 'O']
+    f = frame([p[n], p[ca], p[c]])
+    return [[m.GetAtomWithIdx(a).GetSymbol(), *(round(float(x), 3) for x in f @ (p[a] - p[ca]))] for a in line]
+
+
 def frame(res):
     x = (res[2] - res[1]) / np.linalg.norm(res[2] - res[1])
     y = res[0] - res[1]
@@ -174,6 +188,29 @@ def chain_of(smiles, phi, psi, step):
                 line.append(b.GetIdx())
     q = along(axis, point, p[line])
     kinds = [m.GetAtomWithIdx(a).GetSymbol() for a in line]
+    # what can still turn: each OH, the CH2OH at the end of the ring, and what hangs on a nitrogen
+    at = {a: i for i, a in enumerate(line)}
+    rotors = []
+    for b in m.GetBonds():
+        for a, c in ((b.GetBeginAtomIdx(), b.GetEndAtomIdx()), (b.GetEndAtomIdx(), b.GetBeginAtomIdx())):
+            if a not in at or c not in at or b.IsInRing() or m.GetAtomWithIdx(c).GetDegree() < 2:
+                continue
+            on, line_ = {a, c}, [c]
+            for k in line_:
+                for n in m.GetAtomWithIdx(k).GetNeighbors():
+                    if n.GetIdx() not in on:
+                        on.add(n.GetIdx())
+                        line_.append(n.GetIdx())
+            if a in r and all(k in at for k in line_) and len(line_) < 9 or m.GetAtomWithIdx(c).GetSymbol() == 'O' and len(line_) == 2:
+                if all(k in at for k in line_):
+                    rotors.append((at[a], at[c], [at[k] for k in line_[1:]]))
+    near = Chem.GetDistanceMatrix(m)[np.ix_(line, line)]
+    charge = []
+    for a in line:
+        x = m.GetAtomWithIdx(a)
+        by = {n.GetSymbol() for n in x.GetNeighbors()}
+        polar = 'O' in by or 'N' in by
+        charge.append({'H': 0.42 if 'O' in by else 0.31 if 'N' in by else 0.05, 'O': -0.62 if 'H' in by else -0.45, 'N': -0.46, 'C': 0.2 if polar else -0.05}[x.GetSymbol()])
     # the ring lies in the plane of x and y
     ring = q[[line.index(a) for a in (r[0], r[1], r[3], r[5], r[7], r[9])]]
     _, _, vt = np.linalg.svd(ring - ring.mean(0))
@@ -181,7 +218,92 @@ def chain_of(smiles, phi, psi, step):
     c, d = math.cos(tip), math.sin(tip)
     q = q @ np.array([[1, 0, 0], [0, c, d], [0, -d, c]])
     print('  its ring is', round(math.degrees(math.acos(abs(vt[2][0]))), 1), 'degrees from the line')
-    return kinds, q
+    return kinds, q, (rotors, near, np.array(charge))
+
+
+def spun(q, rotor, angle):
+    a, b, moves = rotor
+    axis = (q[b] - q[a]) / np.linalg.norm(q[b] - q[a])
+    v = q[moves] - q[a]
+    c, d = math.cos(angle), math.sin(angle)
+    out = q.copy()
+    out[moves] = q[a] + v * c + np.cross(axis, v) * d + np.outer(v @ axis, axis) * (1 - c)
+    return out
+
+
+def settled(kinds, q, how, repeat, B, A, second, flip):
+    """Turns what can turn, tips the chain and slides the second one until nothing is too close and the hydrogens hold."""
+    rotors, near, charge = how
+    polar = np.array([k == 'H' and c > 0.2 for k, c in zip(kinds, charge)])
+    size = np.array([{'C': 1.95, 'O': 1.68, 'N': 1.8, 'H': 1.3}[k] for k in kinds])
+    size[polar] = 0.65
+    M = np.array([[repeat, 0, 0], B, A], float)
+    shifts = np.array([[i, j, k] for i in (-1, 0, 1) for j in (-1, 0, 1) for k in (-1, 0, 1)]) @ M
+
+    def copies(q, second):
+        half = q * [1, -1, -1] + [repeat / 2, 0, 0]
+        turn = np.array([-1, -1, 1] if flip else [1, 1, 1])
+        return np.concatenate([q, half, q * turn + second, half * turn + second])
+
+    def cost(q, second):
+        all_ = copies(q, second)
+        d = np.linalg.norm(q[:, None, None] - (all_[None, :, None] + shifts[None, None]), axis=-1)
+        own = np.full(d.shape, True)
+        own[:, :len(q), 13] = near > 2
+        r = np.maximum(np.tile(size, 4)[None, :, None] + size[:, None, None], 0.1)
+        x = (r / np.maximum(d, 0.7)) ** 6
+        held = 332 * 0.5 * charge[:, None, None] * np.tile(charge, 4)[None, :, None] / np.maximum(d, 0.9)
+        return float((np.where(own & (d < 9), np.minimum(0.09 * (x * x - 2 * x), 60) + held * (1 - (d / 9) ** 2) ** 2 * (d < 9), 0)).sum())
+
+    def tipped(q, angle):
+        c, d = math.cos(rad(angle)), math.sin(rad(angle))
+        return q @ np.array([[1, 0, 0], [0, c, d], [0, -d, c]])
+
+    # from several ways to begin, the one that comes out best
+    longest = max(rotors, key=lambda r: len(r[2]))
+    found = []
+    for start in (0, 120, 240):
+        for tip in (-16, 0, 16):
+            t = tipped(spun(q, longest, rad(start)), tip)
+            found.append((cost(t, second), t))
+    found = [settle(t, second, cost, tipped, rotors) for _, t in sorted(found, key=lambda f: f[0])[:5]]
+    _, q, second = min(found, key=lambda f: f[0])
+    all_ = copies(q, second)
+    d = np.linalg.norm(q[:, None, None] - (all_[None, :, None] + shifts[None, None]), axis=-1)
+    d[:, :len(q), 13] = np.where(near > 3, d[:, :len(q), 13], 9)
+    heavy = np.array([k != 'H' for k in kinds])
+    link = d < 1.6
+    d = np.where(link & heavy[:, None, None] & np.tile(heavy, 4)[None, :, None], 9, d)
+    h = d[polar][:, np.tile(np.array([k in 'ON' for k in kinds]), 4)]
+    # what is one bond further than the link between two rings is always near, and nothing to worry about
+    print('  closest: heavy', sorted(round(float(x), 2) for x in d[heavy][:, np.tile(heavy, 4)].reshape(int(heavy.sum()), -1).min(1))[:6],
+          'with a plain hydrogen', sorted(round(float(x), 2) for x in d[~heavy & ~polar].reshape(int((~heavy & ~polar).sum()), -1).min(1))[:6],
+          'each OH to the next oxygen', [round(float(x), 2) for x in h.reshape(len(h), -1).min(1)])
+    return q, second
+
+
+def settle(q, second, cost, tipped, rotors):
+    best = cost(q, second)
+    for sweep in range(7):
+        before = best
+        for rotor in rotors:
+            fine = 10 if sweep < 2 else 3
+            tries = [spun(q, rotor, rad(a)) for a in (range(0, 360, 10) if sweep < 2 else range(-15, 16, fine))]
+            costs = [cost(t, second) for t in tries]
+            if min(costs) < best:
+                best, q = min(costs), tries[int(np.argmin(costs))]
+        for a in (-9, -6, -3, -1, 1, 3, 6, 9):
+            t = tipped(q, a)
+            if cost(t, second) < best:
+                best, q = cost(t, second), t
+        for way in np.eye(3):
+            for d in (-1.2, -0.6, -0.3, -0.1, 0.1, 0.3, 0.6, 1.2):
+                t = second + way * d
+                if cost(q, t) < best:
+                    best, second = cost(q, t), t
+        if before - best < 0.05 and sweep > 2:
+            break
+    return best, q, second
 
 
 def cell(kinds, q, repeat, B, A, second, flip):
@@ -212,18 +334,35 @@ def main(out):
         }
     for k, (s, chis) in SIDES.items():
         data['side'][k] = side(s, chis)
+    data['side']['P'] = ring('CC(=O)N1CCC[C@H]1C(=O)NC', ['S'])
+    data['side']['O'] = ring('CC(=O)N1C[C@H](O)C[C@H]1C(=O)NC', ['R', 'S'])
+    # collagen, after the crystal of (Pro-Pro-Gly)10 (Berisio and others 2002). Three chains go round one line, and each is as
+    # far on from the one before as a third of what brings three residues to the next three. The angles measured there are
+    # -74.5 164.3, -60.1 152.4 and -71.7 175.9. With our bonds they have to be up to two degrees different, so that each
+    # glycine reaches the next chain, 2.95 angstrom away
+    b, angle, step = helix([(-76.1, 162.7), (-60.8, 151.5), (-72.1, 174.2)])
+    print('triple turns', round(math.degrees(angle), 1), 'and steps', round(step, 2), 'every three residues')
+    data['helix']['triple'] = {
+        'turn': round(angle, 5), 'step': round(step, 4),
+        'atoms': [[k, *(round(float(x), 3) for x in v)] for res in b for k, v in zip('NCCO', res)],
+        'frame': [[[round(float(x), 4) for x in row] for row in frame(res)] for res in b],
+    }
     glucose = 'OC[C@H]1O[C@@H](O[C@H]2[C@H](O)[C@@H](O)[C@H](O[C@H]3[C@H](O)[C@@H](O)[C@H](O[C@H]4[C@H](O)[C@@H](O)[C@H](O)O[C@@H]4CO)O[C@@H]3CO)O[C@@H]2CO)[C@H](O)[C@@H](O)[C@@H]1O'
     print('cellulose')
-    kinds, q = chain_of(glucose, -93, -145, 5.19)
+    kinds, q, how = chain_of(glucose, -93, -145, 5.19)
     # after Nishiyama, Langan and Chanzy (2002): the sheets of cellulose I beta
-    data['chain']['cellulose'] = cell(kinds, q, 10.38, [0, 8.201, 0], [0, 7.784 * math.cos(rad(96.55)), 7.784 * math.sin(rad(96.55))],
-                                      np.array([2.6, 8.201 / 2 + 7.784 * math.cos(rad(96.55)) / 2, 7.784 * math.sin(rad(96.55)) / 2]), False)
+    A = [0, 7.784 * math.cos(rad(96.55)), 7.784 * math.sin(rad(96.55))]
+    second = np.array([2.6, 8.201 / 2 + A[1] / 2, A[2] / 2])
+    q, second = settled(kinds, q, how, 10.38, [0, 8.201, 0], A, second, False)
+    data['chain']['cellulose'] = cell(kinds, q, 10.38, [0, 8.201, 0], A, second, False)
     chitin = glucose.replace('[C@H](O)[C@@H](O)[C@H](O[C@H]3', '[C@H](O)[C@@H](NC(C)=O)[C@H](O[C@H]3').replace(
         '[C@H](O)[C@@H](O)[C@H](O[C@H]4', '[C@H](O)[C@@H](NC(C)=O)[C@H](O[C@H]4')
     print('chitin')
-    kinds, q = chain_of(chitin, -91, -148, 5.16)
+    kinds, q, how = chain_of(chitin, -91, -148, 5.16)
     # after Sikorski, Hori and Wada (2009): in alpha chitin the chains run up and down by turns
-    data['chain']['chitin'] = cell(kinds, q, 10.33, [0, 18.86, 0], [0, 0, 4.74 * 2], np.array([1.3, 18.86 / 2, 4.74]), True)
+    second = np.array([1.3, 18.86 / 2, 4.74])
+    q, second = settled(kinds, q, how, 10.33, [0, 18.86, 0], [0, 0, 4.74 * 2], second, True)
+    data['chain']['chitin'] = cell(kinds, q, 10.33, [0, 18.86, 0], [0, 0, 4.74 * 2], second, True)
     with open(out, 'w') as f:
         f.write(json.dumps(data, separators=(',', ':')).replace('},"', '},\n"') + '\n')
 

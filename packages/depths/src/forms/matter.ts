@@ -31,6 +31,7 @@ const HOLDS: Partial<Readonly<Record<Kind, number>>> = {
   Al: 1.21,
   Si: 1.11,
   P: 1.07,
+  S: 1.05,
 };
 /** The ways from an atom to those that it is bound to. A metal in a salt only lies among its neighbours. */
 export function bound(kind: Kind, near: readonly Placed[]): readonly Vec[] {
