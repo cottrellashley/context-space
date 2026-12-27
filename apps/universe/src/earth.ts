@@ -1,4 +1,8 @@
 import { clamp, toYear } from '@hkp/engine';
+import heightsHow from '@hkp/nature/heights.json?url';
+import heightsUrl from '@hkp/nature/heights.png?url';
+import heightsMore from '@hkp/nature/lines.json?url';
+import riversUrl from '@hkp/nature/rivers.json?url';
 import { add, after, cross, type Mat, times, type Vec } from '@hkp/solid';
 import platesUrl from '../../../packages/assets/src/earth/data/plates.json?url';
 import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
@@ -104,6 +108,11 @@ export function nationsPace(at: readonly [number, number], wide: number): readon
   return watched;
 }
 
+/** The rivers run where they do now since then, in years before 2026. */
+const STREAMS = 11_700;
+/** How large the Earth is on the page, in pixels from its middle, before each group of rivers is seen. */
+const FROM = [110, 240, 560] as const;
+
 export class Earth {
   readonly #chip: Chip;
   readonly #land: Program;
@@ -119,6 +128,8 @@ export class Earth {
   readonly #data = new Float32Array(1024 * 4);
   #turned = Number.NaN;
   #ways: WebGLTexture | undefined;
+  #high: WebGLTexture | undefined;
+  #streams: readonly Held[] = [];
   #clock = 0;
   chosen = -1;
   onwho: ((id: number) => void) | undefined;
@@ -140,6 +151,8 @@ export class Earth {
     this.#ask({ want: 'plates', url: platesUrl });
     this.#ask({ want: 'today', url: todayUrl });
     this.#ask({ want: 'ways', url: waysUrl });
+    this.#ask({ want: 'relief', url: heightsUrl, more: [heightsHow, heightsMore] });
+    this.#ask({ want: 'rivers', url: riversUrl, more: [] });
   }
   get ready(): boolean {
     return this.#have.has(platesUrl) && this.#have.has(todayUrl) && !!this.#ways;
@@ -147,6 +160,14 @@ export class Earth {
   #got(a: Answer): void {
     if (a.want === 'who') {
       this.onwho?.(a.who ?? -1);
+      return;
+    }
+    if (a.relief) {
+      this.#high = this.#chip.picture(a.relief.wide, a.relief.tall, a.relief.data);
+      return;
+    }
+    if (a.streams) {
+      this.#streams = a.streams.map((l) => this.#chip.lines(l));
       return;
     }
     if (a.plates) this.#plates = a.plates;
@@ -292,6 +313,10 @@ export class Earth {
       green: plants(ago),
       chosen: this.chosen,
       relief: smooth(150, 900, size),
+      high: this.#high ?? this.#turns,
+      // today's mountains had begun to rise by then, and before that nobody can say how high the land was
+      risen: this.#high ? smooth(4e7, 1e7, ago) * smooth(70, 200, size) : 0,
+      size,
       row: [0, 0],
       soft: o.soft,
     };
@@ -377,6 +402,22 @@ export class Earth {
         this.#have.delete(url);
         this.#asked.delete(url);
       }
+    }
+    // over the colours of the nations, for a river has none
+    if (fine && ago < STREAMS) {
+      this.#streams.forEach((h, i) => {
+        const seen = smooth(FROM[i]!, FROM[i]! * 2, size);
+        if (seen < 0.01) return;
+        chip.nearest(() => {
+          chip.use(this.#edge, {
+            ...same,
+            ...{ kind: 1, when, wide: 2, mode: 2 },
+            line: clamp((size / 560) * (1 - i * 0.25), 0.45, 1.8),
+            fade: o.fade * seen,
+          });
+          chip.each(h);
+        });
+      });
     }
   }
 }

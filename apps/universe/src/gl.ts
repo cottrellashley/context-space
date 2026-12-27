@@ -147,6 +147,16 @@ export class Chip {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
     return t;
   }
+  /** A picture that goes smoothly from one point to the next, goes on round the Earth, and can be looked at from afar. */
+  picture(wide: number, tall: number, data: Uint8Array): WebGLTexture {
+    const { gl } = this;
+    const t = this.texture(wide, tall, data);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+    return t;
+  }
   begin(w: number, h: number, dpr: number): void {
     const { gl } = this;
     const [W, H] = [Math.round(w * dpr), Math.round(h * dpr)];
