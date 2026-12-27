@@ -97,6 +97,8 @@ export interface Here {
   readonly town: string | undefined;
   /** The shore runs where the known places have it, so that nothing of the sea has to be drawn on the land. */
   readonly held: boolean;
+  /** Whether a spot is in the sea or in a lake that has a shore of its own. */
+  readonly wet?: (p: Vec) => boolean;
 }
 
 /** Water that is known and wider than this is the sea and not a river, in metres. */
@@ -314,8 +316,11 @@ export class Ground {
       if (this.half(i)) off = Math.min(off, Math.abs(aside[i]!) - this.half(i));
     return off;
   }
-  /** Works out the hill and the water of a spot, once. What is too small for a net with such cells is left out. */
-  #look(p: Vec, cell = 0): void {
+  /**
+   * Works out the hill and the water of a spot, once, that is so many metres `inland`. What is too small for a net with such
+   * cells is left out.
+   */
+  #look(p: Vec, cell = 0, inland = Number.POSITIVE_INFINITY): void {
     if (p === this.#spot) return;
     this.#spot = p;
     this.#high = hill(p, this.#radius, cell);
@@ -331,7 +336,12 @@ export class Ground {
     const river = this.#river;
     if (river) {
       river.look(p);
-      this.#great.set(river.half);
+      river.half.forEach((half, i) => {
+        const far = Math.abs(river.aside[i]!);
+        // where it runs through a lake or the sea, the shore of that is its bank
+        const through = half && inland > 0 && inland < far && this.#here!.wet?.(river.middle(i));
+        this.#great[i] = through ? Math.min(half, far - inland) : half;
+      });
     }
     if (this.#stream >= 0 || river) {
       for (let i = 0; i < RIVERS.length; i++) {
@@ -371,7 +381,7 @@ export class Ground {
   height(p: Vec, inland = Number.POSITIVE_INFINITY, cell = 0, level = 0): number {
     if (this.sea) return 0;
     if (inland <= 0) return level;
-    this.#look(p, cell);
+    this.#look(p, cell, inland);
     const [low, high] = this.setting.relief;
     let [foot, up, deep] = [0, low + (high - low) * this.#high, 0];
     const lay = this.#lay;
@@ -451,7 +461,7 @@ export class Ground {
     for (const k of this.#known) if (this.#deep(k, p) > 0) return k.patch;
     if (!this.sea && inland < this.#beach(p, inland, lake)) return BEACH;
     if (this.#stream >= 0 || this.#river) {
-      this.#look(p);
+      this.#look(p, 0, inland);
       if (this.#off <= 0) return this.#stream < 0 ? WATER : this.#stream;
     }
     if (this.near(p).deep > 0) return this.built;
@@ -496,7 +506,7 @@ export class Ground {
       out = Math.min(out, -deep);
     }
     if (this.#stream >= 0 || this.#river) {
-      this.#look(p, cell);
+      this.#look(p, cell, inland);
       if (this.#off <= 0 && found === -1) found = this.#stream < 0 ? WATER : this.#stream;
       // on a net that is wider than the river it is only told by how far its middle is, or it would blur over all of the land
       if (cell < 2 * this.half(0) * BROAD) {
@@ -560,7 +570,7 @@ export class Ground {
   /** How far it is to the nearest bank of a river, in metres. It is less than nothing in the water. */
   bank(p: Vec, inland = Number.POSITIVE_INFINITY, cell = 0): number {
     if (this.sea) return inland < 0 ? inland : Number.NEGATIVE_INFINITY;
-    this.#look(p, cell);
+    this.#look(p, cell, inland);
     return Math.min(this.#off, inland);
   }
 }

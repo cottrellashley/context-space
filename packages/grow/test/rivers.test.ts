@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
 import { fromLonLat, type LonLat } from '../src/cells.ts';
+import type { Nature } from '../src/index.ts';
 import { Rivered } from '../src/rivers.ts';
 import type { Rivers } from '../src/rules.ts';
+import { Seeds } from '../src/seeds.ts';
+import { nature as small } from '../src/testing/nature.ts';
 import { RADIUS } from '../src/testing/things.ts';
 
 /** A straight river along the equator, 22 km long, that gets wider and then narrow again, and was only a brook before 1950. */
@@ -54,5 +57,36 @@ describe('a river that is known', () => {
   it('is a line that can still be seen from far off, however narrow it is', () => {
     expect(wideAt([0, 0], 1900, 20_000)).toBeDefined();
     expect(wideAt([0.1, 0], 2000, 3000)!.wide).toBeCloseTo(900, -1);
+  });
+});
+
+describe('a river that is wider than the lake that it runs through', () => {
+  /** An island with a lake that is 2.2 km wide, and a river right through it that is thought to be 6 km wide. */
+  const lake = [-0.3, 49.99, -0.3, 50.01, 0.3, 50.01, 0.3, 49.99];
+  const nature: Nature = {
+    kinds: small.kinds,
+    settings: [
+      {
+        ...{ id: 'heath', relief: [0, 0], where: { chart: 'country', on: [1] } },
+        patches: [{ cover: 'heath', share: 1, wide: 900, holds: [{ kind: 'oak', many: 1 }] }],
+      },
+    ],
+    charts: [{ name: 'country', cell: 10, sea: [9], rows: Array.from({ length: 18 }, () => [1, 36]) }],
+    shores: { land: [[-10, 40, -10, 60, 10, 60, 10, 40]], lakes: [lake], loose: 0 },
+    rivers: { lines: [{ line: [-1, 50, -0.5, 50, 0, 50, 0.5, 50, 1, 50], wide: 6000 }] },
+  };
+  const seeds = new Seeds(nature);
+  const isLand = (lon: number, north: number): boolean =>
+    seeds.rules([lon, 50 + north * km], 2000)?.patch?.cover === 'heath';
+
+  it('has the shore of the lake as its bank there, and its own on both sides of it', () => {
+    for (const side of [-1, 1]) {
+      expect([0, 0.8, 1.6, 2.8, 4].map((north) => isLand(0.1, north * side))).toEqual([
+        ...[false, false, true, true, true],
+      ]);
+      expect([0, 1.6, 2.6, 3.4].map((north) => isLand(0.7 * side, north))).toEqual([
+        ...[false, false, false, true],
+      ]);
+    }
   });
 });

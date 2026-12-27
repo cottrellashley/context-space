@@ -281,6 +281,10 @@ export class Shore {
     return this.#some?.length === 0;
   }
 
+  /** Whether a spot is in the sea or in a lake, also if that is some way outside of the piece of ground. */
+  wet(p: Vec): boolean {
+    return this.#all.is(p) !== 1;
+  }
   /** How far inland a spot is, in metres. It is less than nothing in the sea and in a lake. */
   inland(p: Vec): number {
     const all = this.#all;

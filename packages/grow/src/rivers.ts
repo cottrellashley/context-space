@@ -1,4 +1,4 @@
-import { type Frame, frameAt, fromLonLat, inFrame, toLonLat, type Vec } from './cells.ts';
+import { type Frame, frameAt, fromLonLat, inFrame, outOf, toLonLat, type Vec } from './cells.ts';
 import { hills, seedOf } from './chance.ts';
 import type { Rivers } from './rules.ts';
 
@@ -160,6 +160,8 @@ export class River {
   readonly aside = new Float64Array(2);
   readonly half = new Float64Array(2);
   readonly usual = new Float64Array(2);
+  /** Where that spot in the middle of each of them is, in metres from the middle of the frame. */
+  readonly #middle = new Float64Array(4);
 
   constructor(
     pieces: Float64Array,
@@ -188,6 +190,10 @@ export class River {
     this.#boxes = boxes;
   }
 
+  /** The spot in the middle of the river on one of the two sides that `aside` was measured from. */
+  middle(i: number): Vec {
+    return outOf(this.#frame, this.#middle[i * 2]!, this.#middle[i * 2 + 1]!, this.#radius);
+  }
   look(p: Vec): void {
     if (p === this.#spot) return;
     this.#spot = p;
@@ -237,6 +243,8 @@ export class River {
       this.aside[i] = side < 0 ? -far : far;
       this.half[i] = half;
       this.usual[i] = o[k + 7]!;
+      this.#middle[i * 2] = o[k]! + dx * u;
+      this.#middle[i * 2 + 1] = o[k + 1]! + dy * u;
     }
   }
 }

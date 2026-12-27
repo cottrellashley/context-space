@@ -352,6 +352,15 @@ export class FineShores {
     this.height = block.levels[is >> 1] ?? 0;
     return is;
   }
+  /** Whether a spot is in the sea or in a lake. It is not if the square that it lies in has not been read. */
+  wet(p: Vec): boolean {
+    const [lon, lat] = toLonLat(p);
+    const { cell, rows } = this.#how;
+    const row = Math.min(rows.length - 1, Math.floor((90 - lat) / cell));
+    const column = Math.floor((lon + 180) / cell) % this.#across;
+    const known = rows[row]![column] !== 'x' || this.#blocks.has(row * this.#across + column);
+    return known && this.is(p) !== 1;
+  }
   /** How high the water lies where `is` was asked last, in metres. */
   height = 0;
   /** The same for the shore that `far` has found. */
@@ -377,6 +386,10 @@ export class FineShore {
     this.none = all.far(middle, near) >= near * 0.9999;
     this.#is = all.is(middle);
     [this.lake, this.level] = [this.#is > 1, all.height];
+  }
+  /** Whether a spot is in the sea or in a lake, also if that is some way outside of the piece of ground. */
+  wet(p: Vec): boolean {
+    return this.#all.wet(p);
   }
   /** How far inland a spot is, in metres. It is less than nothing in the sea and in a lake. */
   inland(p: Vec): number {

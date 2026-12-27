@@ -150,7 +150,10 @@ export class Seeds {
     const lay = nature.heights && new Lay(nature.heights, radius);
     this.#lay = lay;
     this.#rivers = nature.rivers && new Rivered(nature.rivers, radius);
-    this.#here = { lay, river: undefined, towns: [], town: nature.towns?.cover, held: false };
+    this.#here = {
+      ...{ lay, river: undefined, towns: [], town: nature.towns?.cover, held: false },
+      wet: (p) => !!this.#shore?.wet(p),
+    };
     this.#above = (lay?.above ?? []).map(({ name, made }) => ({ name, made }));
     // a lake lies as high as the valleys that its shore runs through, but for some of them
     const level = (ring: readonly number[]): number => {
