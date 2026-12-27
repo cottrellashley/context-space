@@ -35,7 +35,8 @@ function yearsAt(x) { const f = part(x); return f <= 0 ? lerp(SPAN[0], FIRST, cl
 // After the impact: years since it, at first by powers of ten, and then as a date in billions of years ago.
 const STRUCK = (FIRST_SOLIDS.best - HIT) / 1e9, MARKS = 4.35, LAST = 3.05, SOON = END * HOUR, COOL = (STRUCK - MARKS) * 1e9;
 const afterAt = (x) => (x <= M ? SOON * (COOL / SOON) ** clamp((x - D) / (M - D), 0, 1) : (STRUCK - agoAt(x)) * 1e9), agoAt = (x) => (x <= M ? STRUCK - afterAt(x) / 1e9 : MARKS - (MARKS - LAST) * (x < P ? (x - M) / (P - M) * CUT : CUT + clamp((x - Q) / (1 - Q), 0, 1) * (1 - CUT)) ** 1.15), atAgo = (g) => { const u = ((MARKS - g) / (MARKS - LAST)) ** (1 / 1.15); return u < CUT ? M + u / CUT * (P - M) : Q + (u - CUT) / (1 - CUT) * (1 - Q); };
-const MOON = 1737.4 / 6371, moonFar = (years) => 19 * (Math.max(years, 300) / 130e6) ** (2 / 13);      // how far off the Moon is, in radii of the Earth: 19 at 4.35 billion years ago, and pushed out by the tides as they weaken
+const LEFT_AT = (([a, b]) => [2, 3, 4].map((i) => lerp(a[i], b[i], (END - a[0]) / (b[0] - a[0]))))(near.data.left);      // where that lump is when the impact ends
+const MOON = 1737.4 / 6371, moonFar = (years) => (Math.hypot(...LEFT_AT) ** 8 + (19 * (years / 130e6) ** (2 / 13)) ** 8) ** (1 / 8);      // how far off the Moon is, in radii of the Earth: at first where the impact leaves a lump, and 19 at 4.35 billion years ago, pushed out by the tides as they weaken
 
 // The impact was worked out in a frame of its own. This turns the Solar System's frame into it, with the Sun where its light comes from.
 const sun = [-0.62, -0.70, 0.36].map((x, _, a) => x / Math.hypot(...a)), up = (() => { const d = sun[2], n = [-sun[0] * d, -sun[1] * d, 1 - sun[2] * d], l = Math.hypot(...n); return n.map((x) => x / l); })();
@@ -64,8 +65,9 @@ function goDown(view, d, fov) {
   const turn = smooth(0, 0.42, k), dist = Math.exp(lerp(Math.log(far), Math.log(100 / 1737.4 * B.dist / 15), k)), { back: dir, up: over } = between(facing(way, view.up), facing(unit(own), SPOT), turn), target = SPOT.map((x) => x * smooth(0, 0.34, k)), eye = add(target, dir, dist), high = B.high = (Math.hypot(...eye) - 1) * 1737.4, stand = smooth(850, 300, high);
   return [{ ...view, eye, target, up: over, flashes: [], blow: { n: BLOW, t: secondsAt(B.at), wide: smooth(1500, 500, high), close: smooth(420, 150, high), stand, on: high < 880, show: smooth(700, 300, high) } }, dist * MOON, { relief: lerp(2.6, 1.3, stand), lift: 0.006 * 0.1 ** stand }];
 }
+const homeAt = (years, g) => { const from = unit(LEFT_AT).map((q) => -q), to = TO_EARTH(g), n = across3(from, to), a = Math.atan2(Math.hypot(...n), dotp(from, to)); return spin(from, unit(n), a * smooth(Math.log10(SOON), 3.3, Math.log10(years))); };      // from the lump's place to the chosen one
 function paintMoon(off, earth, east, fov, dt) {
-  const o = into(off, earth, east), x = B.at, years = B.after = afterAt(x), ago = B.ago = agoAt(x), g = smooth(M - 0.012, M + 0.022, x), home = TO_EARTH(g), pos = home.map((q) => -q * moonFar(years)), far = Math.hypot(...o), d = Math.exp(lerp(Math.log(far), Math.log(far / 9 * 4.3 * MOON), g)), eyeWay = o.map((q) => q / far);
+  const o = into(off, earth, east), x = B.at, years = B.after = afterAt(x), ago = B.ago = agoAt(x), g = smooth(M - 0.012, M + 0.022, x), home = homeAt(years, g), pos = home.map((q) => -q * moonFar(years)), far = Math.hypot(...o), d = Math.exp(lerp(Math.log(far), Math.log(far / 9 * 4.3 * MOON), g)), eyeWay = o.map((q) => q / far);
   const target = pos.map((q) => q * g), eye = add(target, eyeWay, d), light = spin(sun, up, -0.95 * smooth(M - 0.012, M + 0.022, x)), X = home, Z = unit(add(up, X, -dotp(up, X))), Y = across3(Z, X), inn = (v) => [dotp(v, X), dotp(v, Y), dotp(v, Z)], own = (v) => inn(add(v, pos, -1)).map((q) => q / MOON);
   const lg = Math.log10(years), young = [1 - 0.62 * smooth(3, 5.6, lg) - 0.38 * smooth(5.6, 6.5, lg), smooth(3.4, 6, lg) * 0.75 + 0.25 * smooth(5.8, 6.3, lg) - 0.45 * smooth(6.6, 8, lg), smooth(6.4, 7.4, lg), 0.9 * (1 - smooth(1.5, 5.5, lg))];
   const flashes = []; if (x > M) { const w = 0.006, b = countAt(moon.data, ago, B.view), a = countAt(moon.data, Math.min(4.36, agoAt(x - w)), B.view); for (let n = b - 1; n >= a && flashes.length < 64; n--) if (moon.data.wide[n] > (n > 14500 ? 45 : 110) && ((moon.data.list[n * 4 + 3] >> 8) & 3) !== 2) flashes.push({ n, left: 1 - (x - atAgo(moon.data.ages[B.view][n])) / w }); }
@@ -111,7 +113,7 @@ SAY[0][0] = 0; SAY.push([inPart(0.03), 'Small worlds are left round the Sun. The
   [atHour(TOUCH), 'They meet at nine kilometres a second, and the rock between them melts.', 'How it happened is disputed. This is the blow that has been worked out most often.'],
   [atHour(TOUCH + 0.7), 'The smaller world is torn open. Its rock flies on past the Earth as a glowing arm.'],
   [atHour(TOUCH + 2.6), 'Much of the arm falls back. The blow has set the Earth spinning fast.'],
-  [atHour(TOUCH + 6), 'The Earth is molten all the way round. The Moon will come from what is left in orbit.', 'How soon it did so is disputed. It may have taken hours, or many years.'],
+  [atHour(TOUCH + 6), 'The Earth is molten all the way round. A lump a little heavier than the Moon is left in orbit.', 'Whether such a lump would last is disputed. The Moon may also have gathered slowly, out of a ring of rock and vapour.'],
   [D + 0.012, 'The Earth is a ball of molten rock under hot rock vapour, and glows like a small star.'],
   [D + (M - D) * 0.60, 'A skin of dark rock forms, breaks and sinks again. The Moon goes round close by.', 'How long the Earth stayed molten is disputed. It may have been a few million years.'],
   [D + (M - D) * 0.84, 'The rock has set. Steam turns to rain, and the first sea forms.']);

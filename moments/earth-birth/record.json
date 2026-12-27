@@ -128,15 +128,12 @@
       {
         "about": "How soon the Moon was there",
         "shown": {
-          "says": "nothing is claimed. The page says that it may have taken hours or many years"
+          "says": "within hours. In this run a lump of 0.0144 Earths, a little more than the Moon, stays on a path between 3.7 and 6 Earth radii. The page says that this is disputed",
+          "source": "bake/impact.cpp, in line with Kegerreis and others 2022"
         },
         "others": [
           {
-            "says": "within hours, in one piece",
-            "source": "Kegerreis and others 2022"
-          },
-          {
-            "says": "over months or years, out of a disc of rock and vapour"
+            "says": "over months or years, out of a ring of rock and vapour"
           }
         ]
       },
@@ -165,10 +162,11 @@
       "Two that touch become one. In truth a glancing blow may leave two.",
       "Where the Earth stood on its path that day, and where the Moon stands in the picture.",
       "How far off the Moon is follows one constant law of tides, through 19 Earth radii at 4.35 billion years ago.",
+      "That the lump of the run becomes the Moon. It is carried over from the place where the run leaves it.",
       "The bands and cracks on the cooling Earth are drawn, not computed."
     ],
     "limits": [
-      "What becomes of the arm of thrown-out rock needs about three million bits or more to be settled (Kegerreis and others 2022). This run has far fewer, so the page does not say that the Moon can be seen forming.",
+      "Whether a lump lasts needs about three million bits of matter or more to be settled (Kegerreis and others 2022). This run has 60,000. A run with 24,000 left a lump of 0.016 Earths as well, but it came nearer to the Earth and was torn down to a third of that.",
       "In the run the rock keeps no strength, and heat does not leave it as light."
     ]
   }

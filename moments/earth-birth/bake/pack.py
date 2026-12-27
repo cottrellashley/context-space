@@ -7,6 +7,8 @@ the way the surface faces there. Moments are stored as the change from the one b
 """
 import sys, glob, json, zlib
 import numpy as np
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components
 from scipy.spatial import cKDTree
 
 SPAN = 400.0                                         # Earth radii, the farthest that is told apart
@@ -40,5 +42,11 @@ for k, (t, a) in enumerate(frames):
 step = rows.copy(); w = step[:, :, :6].copy().reshape(len(frames), m, 6).view(np.int16); w[1:] -= w[:-1].copy(); step[:, :, :6] = w.view(np.uint8); step[1:, :, 6:8] -= rows[:-1, :, 6:8]
 planes = np.moveaxis(step[:, :, :10], 2, 0).tobytes(); blob = zlib.compress(first[keep].tobytes() + planes, 9)
 open(out + '.bin', 'wb').write(blob)
-mass = 1.02 / n; json.dump({'count': m, 'hours': [round(float(h), 4) for h in hours], 'span': SPAN, 'middle': [[round(float(q), 4) for q in c] for c in mids], 'mass': mass, 'of': n}, open(out + '.json', 'w'))
+mass = 1.02 / n
+# the largest lump that is left beside the Earth at the end: how heavy it is, and where, from the middle of the Earth
+lumps = []
+for (t, a), mid in list(zip(frames, mids))[-2:]:
+    x = a[a[:, 6] > 1500][:, :3]; p = cKDTree(x).query_pairs(0.09, output_type='ndarray'); _, l = connected_components(coo_matrix((np.ones(len(p)), (p[:, 0], p[:, 1])), (len(x), len(x))), False)
+    c = np.bincount(l); own = np.argsort(-c)[1]; lumps.append([round(t, 4), round(float(c[own] * mass), 5), *(round(float(q), 4) for q in x[l == own].mean(0) - mid)])
+print('left in orbit: hour, weight in Earths, place', lumps); json.dump({'left': lumps, 'count': m, 'hours': [round(float(h), 4) for h in hours], 'span': SPAN, 'middle': [[round(float(q), 4) for q in c] for c in mids], 'mass': mass, 'of': n}, open(out + '.json', 'w'))
 print(f'{len(blob) / 1e6:.1f} MB')
