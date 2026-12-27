@@ -41,23 +41,25 @@ export function riversOf({ step, kinds, squares }: GreatRivers) {
     });
     return line;
   });
+  const behind = (kind: number): boolean => kinds[kind] === 'lake' || kinds[kind] === 'arm';
   const whole = new Map<number, { long: number; widths: number[] }>();
   all.forEach(([kind, wide, , , river], n) => {
     const own = whole.get(river) ?? { long: 0, widths: [] };
     whole.set(river, own);
     own.long += lengthOf(lines[n]!);
     // a lake behind a dam says nothing about how wide the river is
-    if (kinds[kind] !== 'lake') own.widths.push(wide);
+    if (!behind(kind)) own.widths.push(wide);
   });
   const usual = new Map([...whole].map(([n, { long, widths }]) => [n, { long, wide: middle(widths) }]));
   return {
     from: SINCE,
     lines: all.map(([kind, wide, , , river], n) => {
       const { long, wide: narrow = Math.min(wide, NARROW) } = usual.get(river)!;
-      const before = { until: DAMS, wide: Math.min(wide, narrow) };
+      // before the dam there was a river all the way through the lake, and none in its arms
+      const before = { until: DAMS, wide: kinds[kind] === 'arm' ? 0 : Math.min(wide, narrow) };
       return {
         ...{ line: lines[n]!, wide, side: (river % 2) as 0 | 1, of: { long, wide: narrow } },
-        ...(kinds[kind] === 'lake' && { before }),
+        ...(behind(kind) && { before }),
       };
     }),
   };

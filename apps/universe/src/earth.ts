@@ -9,7 +9,7 @@ import platesUrl from '../../../packages/assets/src/earth/data/plates.json?url';
 import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
 import index from '../../../packages/assets/src/history/data/borders.json' with { type: 'json' };
 import waysUrl from '../../../packages/assets/src/history/data/ways.json?url';
-import { Closer } from './closer.ts';
+import { Closer, gradeFor, scaleOf } from './closer.ts';
 import { WIDEST } from './coasts.ts';
 import { iceNorth, iceSouth, molten, oceans, plants } from './data.ts';
 import { back, smooth } from './eye.ts';
@@ -18,6 +18,7 @@ import type { Spot } from './ground/setting.ts';
 import { shoreMap } from './ground/tables.ts';
 import type { Span as Watch } from './pace.ts';
 import { local, waysAt } from './places.ts';
+import { COURSES } from './relief.ts';
 import { Seas } from './seas.ts';
 import { EDGE, LAND } from './shaders.ts';
 import { during, inside, type Runs } from './shapes.ts';
@@ -145,7 +146,7 @@ export class Earth {
   #turned = Number.NaN;
   #ways: WebGLTexture | undefined;
   #high: WebGLTexture | undefined;
-  #streams: readonly Held[] = [];
+  #streams: readonly (readonly Held[])[] = [];
   readonly #seas: Seas;
   readonly #closer: Closer;
   #clock = 0;
@@ -194,7 +195,7 @@ export class Earth {
       return;
     }
     if (a.streams) {
-      this.#streams = a.streams.map((l) => this.#chip.lines(l));
+      this.#streams = a.streams.map((some) => some.map((l) => this.#chip.lines(l)));
       return;
     }
     if (a.square) {
@@ -476,10 +477,11 @@ export class Earth {
     }
     // over the colours of the nations, for a river has none
     if (fine && ago < STREAMS) {
-      this.#streams.forEach((h, i) => {
+      const close = scaleOf({ eye, focal: (lens[1] * page[1]) / 2 });
+      this.#streams[gradeFor(close, COURSES)]?.forEach((h, i) => {
         const seen = smooth(FROM[i]!, FROM[i]! * 2, size);
         if (seen < 0.01) return;
-        chip.nearest(() => {
+        chip.over(() => {
           chip.use(this.#edge, {
             ...same,
             ...{ kind: 1, when, wide: 2, mode: 2, masked: 0 },

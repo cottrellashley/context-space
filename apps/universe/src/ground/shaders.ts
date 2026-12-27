@@ -96,8 +96,8 @@ export const LAND = [
     c = mix(c, mix(mix(matter, ink, .55), sea, .25), away * (dark > .5 ? .5 : .55)); c = mix(c, dark > .5 ? mix(c, ink, .5) : paper, to_ * (dark > .5 ? .35 : .5));
     float layer = P.y + 60. * noise(vec3(w / 700., 3.)) + 14. * noise(vec3(w / 90., 4.)); line = max(line * (1. - steep * .5), steep * cut(layer / 34., .1 + .3 * away, 3.) * (.35 + .5 * away));
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
-    // water is ruled, and moves a little
-    float shore = min(bank(real, edge.x), edge.z), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
+    // water is ruled, and moves a little. Where the bank is suddenly far away another kind of country begins, and there is no shore
+    float shore = min(bank(real, edge.x), edge.z), wet = clamp(fwidth(shore), .02, max(px * 1.5, .02)), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
     if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5 * smoothstep(110., 45., px) * smoothstep(.006, .02, px));
       // from close by there are smaller waves on those, each kind with a wind of its own, down to ripples of a few millimetres
       if (px < .04) for (int k = 0; k < 6; k++) { float s_ = .62 * pow(.3, float(k)), big = s_ / px, there = smoothstep(16., 60., big) * smoothstep(1600., 420., big); if (there < .01) continue; float a = .5 * sin(float(k) * 2.4 + .4), go = sec * .22 / sqrt(s_);

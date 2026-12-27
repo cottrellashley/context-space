@@ -46,9 +46,9 @@ export interface View {
 export const scaleOf = ({ eye, focal }: Pick<View, 'eye' | 'focal'>): number =>
   focal / Math.max(1e-9, Math.hypot(...eye) - 1);
 /** The coarsest grade that is fine enough at that scale. */
-export const gradeFor = (scale: number): number => {
-  const k = GRADES.findIndex((g) => ((g * Math.PI) / 180) * scale < OFF);
-  return k < 0 ? GRADES.length - 1 : k;
+export const gradeFor = (scale: number, grades: readonly number[] = GRADES): number => {
+  const k = grades.findIndex((g) => ((g * Math.PI) / 180) * scale < OFF);
+  return k < 0 ? grades.length - 1 : k;
 };
 /** Whether any of a square can be on the page. */
 export function onPage({ frame, c0, eye, lens }: View, m: Vec, round: number): boolean {

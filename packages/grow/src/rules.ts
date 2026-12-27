@@ -33,7 +33,7 @@ export interface Rivers {
     readonly line: ArrayLike<number>;
     /** In metres. */
     readonly wide: number;
-    /** Until some year it was not so wide, such as before there was a dam. */
+    /** Until some year it was not so wide, such as before there was a dam, or with 0 not there at all. */
     readonly before?: { readonly until: number; readonly wide: number };
     /** How wide the whole river usually is, and how long, in metres. It is one part of that, and is seen from as far off. */
     readonly of?: { readonly wide: number; readonly long: number };

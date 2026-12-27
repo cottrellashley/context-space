@@ -133,8 +133,8 @@ export interface Answer {
   readonly values?: { readonly wide: number; readonly tall: number; readonly data: Uint8Array };
   readonly who?: number;
   readonly relief?: Relief;
-  /** The rivers, in groups from the longest to the shortest. */
-  readonly streams?: readonly Lines[];
+  /** The rivers, for each grade in groups from the longest to the shortest. */
+  readonly streams?: readonly (readonly Lines[])[];
   /** How long ago each of the older maps is for. */
   readonly dates?: readonly number[];
   readonly shore?: Shore;
@@ -413,7 +413,10 @@ if (typeof document === 'undefined' && typeof addEventListener === 'function')
     const a = await answer(e.data);
     const move = [a.mesh, a.over, a.whole, a.loose]
       .flatMap((m) => [m?.points, m?.order])
-      .concat([a.lines?.ends, a.rims?.ends, a.shore?.far])
+      .concat(
+        [a.lines?.ends, a.rims?.ends, a.shore?.far],
+        (a.streams ?? []).flat().map((l) => l.ends),
+      )
       .filter((x) => x !== undefined)
       .map((x) => x.buffer as ArrayBuffer);
     postMessage(a, { transfer: move });

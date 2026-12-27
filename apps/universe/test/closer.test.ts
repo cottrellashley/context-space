@@ -51,7 +51,7 @@ const world = Array.from({ length: 18 }, () => 'x'.repeat(36));
 
 describe('coming closer', () => {
   it('asks for a finer grade the larger a kilometre is on the page', () => {
-    expect([500, 5000, 50_000].map(gradeFor)).toEqual([0, 1, 2]);
+    expect([500, 5000, 50_000].map((s) => gradeFor(s))).toEqual([0, 1, 2]);
     expect(scaleOf(above(0, 0, 0.1))).toBeCloseTo(5450, 5);
   });
   it('knows which squares are on the page and which are not', () => {

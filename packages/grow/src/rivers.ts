@@ -104,6 +104,7 @@ export class Rivered {
       const course = this.#courses[n]!;
       const { before, of, side = 0 } = course;
       const wide = before && year < before.until ? before.wide : course.wide;
+      if (!wide) continue;
       const strong = cell ? ease(((of?.wide ?? wide) / cell - FAINT) / (PLAIN - FAINT)) : 1;
       if (!strong || (of && of.long < cell * SHORT)) continue;
       const half = Math.max(wide / 2, cell * LINE * strong);

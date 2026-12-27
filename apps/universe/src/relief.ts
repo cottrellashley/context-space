@@ -57,14 +57,21 @@ export function reliefOf({ cell, mean, rough, above }: Heights): Relief {
   return { wide, tall, data };
 }
 
-/** The great rivers as lines on the ball: the longest first, which can be seen from the furthest away. */
+/** The great rivers are drawn in groups: the longest first, which can be seen from the furthest away. */
 export const LONG = [9e5, 3e5, 0] as const;
-export function streamsOf({ lines }: ReturnType<typeof riversOf>): Lines[] {
-  return LONG.map((least, i) => {
+/** How far a line may be from where its river runs, in degrees, for each grade from the coarsest on. */
+export const COURSES = [0.06, 0.008] as const;
+const WIDE = 1e6;
+/** The rivers as lines on the ball, for each grade in those groups. */
+export function streamsOf({ lines }: ReturnType<typeof riversOf>): Lines[][] {
+  const group = (off: number, least: number, i: number): Lines => {
     const ends: number[] = [];
-    for (const { line, of } of lines)
-      if (of.long >= least && (i === 0 || of.long < LONG[i - 1]!))
-        strokes(plainer([...line], 0.02), [0, 0, 0], ends, false);
+    // the arms of a lake are not rivers
+    for (const { line, wide, of, before } of lines)
+      if (before?.wide !== 0 && of.long >= least && (i === 0 || of.long < LONG[i - 1]!))
+        // each says how wide it is, for a wide one is seen by its own water. Behind a dam there is only the lake
+        strokes(plainer([...line], off), [before ? WIDE : wide, 0, 0], ends, false);
     return { ends: new Float32Array(ends) };
-  });
+  };
+  return COURSES.map((off) => LONG.map((least, i) => group(off, least, i)));
 }

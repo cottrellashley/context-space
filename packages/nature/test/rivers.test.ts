@@ -33,6 +33,43 @@ describe('the known rivers', () => {
     expect(held.length).toBeGreaterThan(500);
     for (const { before, wide } of held) expect((before as { wide: number }).wide).toBeLessThanOrEqual(wide);
   });
+  it('run through a lake as they did before its dam, without its arms', () => {
+    const arms = rivers.lines.filter((l) => 'before' in l && l.before!.wide === 0);
+    const there = rivers.lines.filter((l) => !arms.includes(l));
+    expect(arms.length).toBeGreaterThan(400);
+    // from Khartoum to Cairo, from point to point of the lines that were there before there was a Lake Nasser
+    const next = new Map<string, Set<string>>();
+    const spot = (x: number, y: number): string => `${Math.round(x * 1000)} ${Math.round(y * 1000)}`;
+    for (const { line } of there)
+      for (let i = 2; i < line.length; i += 2) {
+        const [a, b] = [spot(line[i - 2]!, line[i - 1]!), spot(line[i]!, line[i + 1]!)];
+        for (const [p, q] of [
+          [a, b],
+          [b, a],
+        ] as const)
+          next.set(p, (next.get(p) ?? new Set()).add(q));
+      }
+    const near = (lon: number, lat: number): string =>
+      [...next.keys()].reduce((best, k) => {
+        const far = (p: string): number => {
+          const [x, y] = p.split(' ').map(Number) as [number, number];
+          return Math.hypot(x / 1000 - lon, y / 1000 - lat);
+        };
+        return far(k) < far(best) ? k : best;
+      });
+    const seen = new Set([near(32.5, 15.8)]);
+    for (const p of seen) for (const q of next.get(p) ?? []) seen.add(q);
+    expect(seen.has(near(31.23, 29.9))).toBe(true);
+    // an arm of that lake is water now, and was dry land
+    const { line } = arms.find(
+      (l) => Math.hypot(l.line[0]! - 32.4, l.line[1]! - 22.6) < 0.5 && l.wide > 500,
+    )!;
+    const end: LonLat = [line.at(-2)!, line.at(-1)!];
+    const start: LonLat = [line[0]!, line[1]!];
+    const free = seen.has(spot(...start)) ? end : start;
+    expect(wet(free, 1500, 1990)).toBeGreaterThan(0.1);
+    expect(wet(free, 1500, 1900)).toBe(0);
+  });
   it('come in place of the made-up ones only for as long as the map of today holds', () => {
     const at: LonLat = [-59.0, -3.27];
     const known = land.look({ at, eye: [0, 0, 9000], fine: 1 / 400, reach: 4000, year: 2020, whole: true });
