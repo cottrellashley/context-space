@@ -11,6 +11,7 @@ const MAY: Record<string, readonly string[]> = {
   'packages/chosen/src': [],
   'packages/finder/src': [],
   'packages/grow/src': [],
+  'packages/nature/src': [],
   'packages/core/src': ['@hkp/finder', '@hkp/records', '@hkp/chosen'],
   'packages/engine/src': [],
   'packages/eye/src': [],
