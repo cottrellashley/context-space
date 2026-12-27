@@ -92,7 +92,7 @@ When a new block takes the place of an old one, files of the old one can be gone
 | More | The packs go to a store for large files, such as Vercel Blob. Only the address changes, because the reader asks for parts of files already |
 | 100 million | The directory is made from the directories of the sets instead of all at once, and sets that go together get a pack for each region |
 
-The compiler works on several sets at the same time and leaves alone those that have not changed. All thirteen take about 20 seconds from nothing and one second when nothing is new.
+The compiler works on several sets at the same time and leaves alone those that have not changed. All thirteen take about 25 seconds from nothing and one second when nothing is new.
 
 ## What is not there yet
 
