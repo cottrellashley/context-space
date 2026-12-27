@@ -1,21 +1,26 @@
 import { ENTRIES, type Vec3 } from '@hkp/contract';
-import { empty, hold, SIDES } from './box.ts';
+import { SIDES } from './box.ts';
 import { type Columns, shrink, writeColumns } from './columns.ts';
 import { type Cut, cut } from './cut.ts';
 import {
   type BlockFile,
+  FILE,
   FORMAT,
   type Kept,
   LEAF,
   PAGE,
   type PackEntry,
   type PackHead,
+  ROOT,
   type SetAbout,
   type Sort,
   type Spot,
   type TileHead,
+  type Tree,
 } from './files.ts';
 import type { Outline } from './outline.ts';
+import { outward } from './round.ts';
+import { endOf } from './wire.ts';
 
 /**
  * Any number of pieces of one kind in one frame, as columns. A piece is one thing, or one part of its way, for one stretch
@@ -43,6 +48,10 @@ export interface Pieces {
   /** The place with an outline that it lies in, counted from 1, or 0. */
   readonly area?: Uint32Array;
   readonly value?: Float32Array;
+  /** Two for each piece: from when to when it was there for certain, if that is not all of its time. */
+  readonly surely?: Float64Array;
+  /** Why it has no value, or 0. */
+  readonly gap?: Uint8Array;
   readonly numbers: Readonly<Record<string, Float32Array>>;
 }
 
@@ -54,39 +63,69 @@ export interface TileLine {
   readonly rank: number;
   readonly over: number;
   readonly count: number;
-  readonly at: number;
-  readonly size: number;
+  readonly spot: Spot;
+  /** How many bytes it takes once it is unpacked. */
+  readonly room: number;
   /** How many bytes its names take. They come straight after it. */
   readonly names: number;
 }
 
 export interface Pack {
-  readonly bytes: Uint8Array;
+  readonly files: readonly Uint8Array[];
   readonly head: Spot;
   readonly tiles: readonly TileLine[];
+  readonly sorts: readonly Sort[];
   readonly records: number;
   readonly pieces: number;
 }
 
+/** Puts parts one after the other into files. No part goes over the end of a file. */
 class Roll {
-  readonly parts: Uint8Array[] = [];
-  length = 0;
-  add(bytes: Uint8Array): Spot {
-    const at = this.length;
-    this.parts.push(bytes);
-    this.length += bytes.length;
-    return [at, bytes.length];
+  readonly #title: Uint8Array;
+  readonly #files: Uint8Array[][] = [];
+  #length = FILE;
+  constructor(title: string) {
+    this.#title = new TextEncoder().encode(`${FORMAT} ${title}\n`);
   }
-  join(): Uint8Array {
-    const out = new Uint8Array(this.length);
-    let at = 0;
-    for (const p of this.parts) {
-      out.set(p, at);
-      at += p.length;
+  /** What belongs together comes in one call, so that it is not torn apart. */
+  add(...parts: readonly Uint8Array[]): readonly Spot[] {
+    const size = parts.reduce((n, p) => n + p.length, 0);
+    if (size > FILE / 2) throw new Error(`One part has ${size} bytes, which is too large for a file`);
+    if (this.#length + size > FILE) {
+      this.#files.push([this.#title]);
+      this.#length = this.#title.length;
     }
-    return out;
+    return parts.map((p) => {
+      this.#files.at(-1)!.push(p);
+      this.#length += p.length;
+      return [this.#files.length - 1, this.#length - p.length, p.length, endOf(p)[0]];
+    });
+  }
+  /** Puts a list down, and lists of its parts if it is long. */
+  async tree<K extends string | number>(list: readonly (readonly [K, Spot])[]): Promise<Tree<K>> {
+    for (let [level, all] = [0, list]; ; level++) {
+      if (all.length <= WIDE) return { level, list: all };
+      const next: [K, Spot][] = [];
+      for (let i = 0; i < all.length; i += WIDE) {
+        next.push([all[i]![0], this.add(await json(all.slice(i, i + WIDE)))[0]!]);
+      }
+      all = next;
+    }
+  }
+  join(): readonly Uint8Array[] {
+    return this.#files.map((parts) => {
+      const out = new Uint8Array(parts.reduce((n, p) => n + p.length, 0));
+      let at = 0;
+      for (const p of parts) {
+        out.set(p, at);
+        at += p.length;
+      }
+      return out;
+    });
   }
 }
+/** The most lines in a list that is not cut in parts. */
+const WIDE = 512;
 const json = (v: unknown): Promise<Uint8Array> => shrink(new TextEncoder().encode(JSON.stringify(v)));
 
 export function boxesOf(p: Pieces): Float64Array {
@@ -131,8 +170,7 @@ export async function makePack({
   records,
   moved,
 }: Contents): Promise<Pack> {
-  const roll = new Roll();
-  roll.add(new TextEncoder().encode(`${FORMAT} pack\n`));
+  const roll = new Roll('pack');
   const tiles: TileLine[] = [];
   let count = 0;
   for (const p of pieces) {
@@ -147,8 +185,8 @@ export async function makePack({
       1,
       async (i) => tile(p, full[i]!, names, areas),
       ({ data, words, line }) => {
-        const [at, size] = roll.add(data);
-        tiles.push({ ...line, at, size, names: roll.add(words)[1] });
+        const [spot, names] = roll.add(data, words);
+        tiles.push({ ...line, spot: spot!, room: endOf(data)[1], names: names![2] });
       },
     );
   }
@@ -163,9 +201,12 @@ export async function makePack({
       const [id, { rough, fine }] = shapes[i]!;
       return [id, await json(rough), await json(fine)] as const;
     },
-    ([id, rough, fine]) => void drawn.set(id, { rough: roll.add(rough), fine: roll.add(fine) }),
+    ([id, ...both]) => {
+      const [rough, fine] = roll.add(...both);
+      drawn.set(id, { rough: rough!, fine: fine! });
+    },
   );
-  const pages: Spot[] = [];
+  const pages: [number, Spot][] = [];
   const all: [string, number][] = [];
   await inTurn(
     records.length,
@@ -178,19 +219,22 @@ export async function makePack({
       page.forEach((r, k) => void all.push([r.id, from + k]));
       return json(page);
     },
-    (bytes) => void pages.push(roll.add(bytes)),
+    (bytes) => void pages.push([pages.length * PAGE, roll.add(bytes)[0]!]),
   );
   all.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
-  const ids: { first: string; spot: Spot }[] = [];
+  const ids: [string, Spot][] = [];
   await inTurn(
     all.length,
     2048,
-    async (from, to) => ({ first: all[from]![0], bytes: await json(all.slice(from, to)) }),
-    ({ first, bytes }) => void ids.push({ first, spot: roll.add(bytes) }),
+    async (from, to) => [all[from]![0], await json(all.slice(from, to))] as const,
+    ([first, bytes]) => void ids.push([first, roll.add(bytes)[0]!]),
   );
-  const head: PackHead = { sets, sorts, pages, ids, ...(moved && { moved }) };
-  const spot = roll.add(await json(head));
-  return { bytes: roll.join(), head: spot, tiles, records: records.length, pieces: count };
+  const head: PackHead = {
+    ...{ sets, pages: await roll.tree(pages), ids: await roll.tree(ids) },
+    ...(moved && { moved }),
+  };
+  const [spot] = roll.add(await json(head));
+  return { files: roll.join(), head: spot!, tiles, sorts, records: records.length, pieces: count };
 }
 
 /** Does the work on many parts at once, and puts them down in their order. */
@@ -213,7 +257,7 @@ async function inTurn<T>(
 type Ready = {
   readonly data: Uint8Array;
   readonly words: Uint8Array;
-  readonly line: Omit<TileLine, 'at' | 'size' | 'names'>;
+  readonly line: Omit<TileLine, 'spot' | 'room' | 'names'>;
 };
 async function tile(
   p: Pieces,
@@ -226,8 +270,12 @@ async function tile(
     const at = (box[d]! + box[d + 4]!) / 2;
     return Number.isFinite(at) ? at : 0;
   }) as unknown as Vec3;
-  const ends = [...own].flatMap((i) => [p.from[i]!, p.to[i]!]).filter(Number.isFinite);
-  const epoch = ends.length ? (Math.min(...ends) + Math.max(...ends)) / 2 : 0;
+  const ends = [...own]
+    .flatMap((i) => [p.from[i]!, p.to[i]!, ...(p.surely?.subarray(i * 2, i * 2 + 2) ?? [])])
+    .filter(Number.isFinite);
+  // a whole year near them, if taking it away and adding it again gives the same dates to the last digit
+  const mid = ends.length ? Math.round((Math.min(...ends) + Math.max(...ends)) / 2) : 0;
+  const epoch = ends.every((v) => v - mid + mid === v) ? mid : 0;
   const pick = <T extends Float32Array | Uint32Array | Uint16Array | Uint8Array>(from: T): T => {
     const out = new (from.constructor as new (n: number) => T)(n);
     for (let k = 0; k < n; k++) out[k] = from[own[k]!]!;
@@ -235,7 +283,9 @@ async function tile(
   };
   const place = new Float32Array(n * 3);
   const by = p.by && new Float32Array(n * 3);
-  const [since, until] = [new Float32Array(n), new Float32Array(n)];
+  const [since, until] = [new Float64Array(n), new Float64Array(n)];
+  const surely = p.surely && new Float64Array(n * 2);
+  let [doubt, gaps] = [false, false];
   // words are written once for each tile, and pieces name them by number
   const [said, lies] = [new Map<number, number>(), new Map<number, number>()];
   const numbered = (seen: Map<number, number>, w: number): number => {
@@ -250,8 +300,12 @@ async function tile(
     }
     since[k] = p.from[i]! - epoch;
     until[k] = p.to[i]! - epoch;
-    // what is over in a moment must not be over before it began, once its dates are rounded
-    if (until[k]! <= since[k]! && p.to[i]! > p.from[i]!) until[k] = after(since[k]!);
+    if (surely) {
+      surely[k * 2] = p.surely![i * 2]! - epoch;
+      surely[k * 2 + 1] = p.surely![i * 2 + 1]! - epoch;
+      doubt ||= surely[k * 2] !== since[k] || surely[k * 2 + 1] !== until[k];
+    }
+    gaps ||= !!p.gap?.[i];
     name[k] = numbered(said, p.name[i]!);
     if (p.area?.[i]) area[k] = numbered(lies, p.area[i]!) + 1;
   });
@@ -272,6 +326,8 @@ async function tile(
     ...(role.some(Boolean) && { role }),
     ...(area.some(Boolean) && { area }),
     ...(moves && { by: by! }),
+    ...(doubt && { surely: surely! }),
+    ...(gaps && { gap: pick(p.gap!) }),
     ...more,
   };
   const radius = Math.hypot(half, half2, half3) / 2;
@@ -293,89 +349,83 @@ async function tile(
   return { data, words, line: { frame: p.frame, sort: p.sort, box, count: n, rank, over: slow } };
 }
 
-const bits = new DataView(new ArrayBuffer(4));
-/** The next number that 32 bits can hold. */
-function after(v: number): number {
-  if (v === 0) return 1e-9;
-  bits.setFloat32(0, v);
-  bits.setInt32(0, bits.getInt32(0) + (v > 0 ? 1 : -1));
-  return bits.getFloat32(0);
-}
 const ended = (year: number): number | null => (Number.isFinite(year) ? year : null);
 
-/** One directory over the tiles of all packs, however many there are. */
+/** One line of the directory: a tile, or a page with more lines. */
+interface DirectoryLine extends Omit<TileLine, 'frame'> {
+  readonly page: 0 | 1;
+  readonly pack: number;
+  /** How many pieces there are in it and under it. */
+  readonly pieces: number;
+}
+
+/**
+ * One directory over the tiles of all packs. All that a page says of the pages under it is on the page itself, so a reader
+ * goes from one level to the next in one trip, however many pages that takes. Two levels do for half a million tiles.
+ */
 export async function makeDirectory(
   packs: readonly (readonly TileLine[])[],
-): Promise<{ readonly bytes: Uint8Array; readonly frames: Record<string, Spot> }> {
-  const roll = new Roll();
-  roll.add(new TextEncoder().encode(`${FORMAT} directory\n`));
-  const byFrame = new Map<string, { line: TileLine; pack: number }[]>();
+): Promise<{ readonly files: readonly Uint8Array[]; readonly frames: Record<string, Spot> }> {
+  const roll = new Roll('directory');
+  const byFrame = new Map<string, DirectoryLine[]>();
   packs.forEach((tiles, pack) => {
-    for (const line of tiles) {
-      if (!byFrame.has(line.frame)) byFrame.set(line.frame, []);
-      byFrame.get(line.frame)!.push({ line, pack });
+    for (const { frame, ...line } of tiles) {
+      if (!byFrame.has(frame)) byFrame.set(frame, []);
+      byFrame.get(frame)!.push({ ...line, page: 0, pack, pieces: line.count });
     }
   });
   const frames: Record<string, Spot> = {};
-  for (const [frame, all] of [...byFrame].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
-    const boxes = new Float64Array(all.length * SIDES);
-    all.forEach(({ line }, i) => void boxes.set(line.box, i * SIDES));
-    const lot = {
-      boxes,
-      rank: Float32Array.from(all, (a) => a.line.rank),
-      over: Float32Array.from(all, (a) => a.line.over),
-    };
-    // from the bottom up, because a page has to say where the pages under it are
-    const write = async (c: Cut): Promise<Spot> => {
-      const under = [];
-      for (const u of c.under) under.push({ cut: u, spot: await write(u) });
-      const n = c.own.length + under.length;
-      const page = {
-        box: new Float64Array(n * SIDES),
-        rank: new Float32Array(n),
-        over: new Float32Array(n),
-        count: new Uint32Array(n),
-        pack: new Uint32Array(n),
-        sort: new Uint16Array(n),
-        at: new Float64Array(n),
-        size: new Uint32Array(n),
-        names: new Uint32Array(n),
-        page: new Uint8Array(n),
+  for (const [frame, tiles] of [...byFrame].sort((a, b) => (a[0] < b[0] ? -1 : 1))) {
+    let lines: readonly DirectoryLine[] = tiles;
+    while (lines.length > ROOT) {
+      const lot = {
+        boxes: new Float64Array(lines.length * SIDES),
+        rank: Float32Array.from(lines, (l) => l.rank),
+        over: Float32Array.from(lines, (l) => l.over),
       };
-      const set = (
-        i: number,
-        box: Float64Array,
-        v: Omit<TileLine, 'box' | 'frame'>,
-        pack: number,
-        is: number,
-      ) => {
-        page.box.set(box, i * SIDES);
-        page.rank[i] = v.rank;
-        page.over[i] = v.over;
-        page.count[i] = v.count;
-        page.pack[i] = pack;
-        page.sort[i] = v.sort;
-        page.at[i] = v.at;
-        page.size[i] = v.size;
-        page.names[i] = v.names;
-        page.page[i] = is;
+      lines.forEach((l, i) => void lot.boxes.set(l.box, i * SIDES));
+      // what lies close together comes close together, so that neighbours can be fetched in one go
+      const pages: Cut[] = [];
+      const visit = (c: Cut): void => {
+        if (c.own.length) pages.push(c);
+        c.under.forEach(visit);
       };
-      c.own.forEach((k, i) => void set(i, all[k]!.line.box, all[k]!.line, all[k]!.pack, 0));
-      under.forEach(({ cut: u, spot: [at, size] }, i) => {
-        const tiles = u.count;
-        set(
-          c.own.length + i,
-          u.all,
-          { rank: u.rank, over: u.over, count: tiles, sort: 0, at, size, names: 0 },
-          0,
-          1,
-        );
-      });
-      return roll.add(await shrink(writeColumns({}, page)));
-    };
-    frames[frame] = await write(cut(lot, LEAF, false));
+      visit(cut(lot, LEAF, false));
+      const above: DirectoryLine[] = [];
+      for (const { own, box } of pages) {
+        const all = Array.from(own, (i) => lines[i]!);
+        const bytes = await shrink(writeColumns({}, pageOf(all)));
+        above.push({
+          ...{ page: 1, pack: 0, sort: 0, box, spot: roll.add(bytes)[0]!, room: endOf(bytes)[1], names: 0 },
+          ...{ rank: Math.max(...all.map((l) => l.rank)), over: Math.max(...all.map((l) => l.over)) },
+          ...{ count: all.length, pieces: all.reduce((n, l) => n + l.pieces, 0) },
+        });
+      }
+      lines = above;
+    }
+    frames[frame] = roll.add(await shrink(writeColumns({}, pageOf(lines))))[0]!;
   }
-  return { bytes: roll.join(), frames };
+  return { files: roll.join(), frames };
+}
+
+function pageOf(lines: readonly DirectoryLine[]): Columns {
+  const n = lines.length;
+  const box = new Float32Array(n * SIDES);
+  // boxes are written with 32 bits, and may only grow by that
+  lines.forEach((l, i) => {
+    for (let d = 0; d < SIDES; d++) box[i * SIDES + d] = outward(l.box[d]!, d < 4 ? -1 : 1);
+  });
+  const whole = (of: (l: DirectoryLine) => number): Uint32Array => Uint32Array.from(lines, of);
+  return {
+    box,
+    rank: Float32Array.from(lines, (l) => l.rank),
+    over: Float32Array.from(lines, (l) => l.over),
+    ...{ count: whole((l) => l.count), pieces: whole((l) => l.pieces), room: whole((l) => l.room) },
+    ...{ pack: Uint16Array.from(lines, (l) => l.pack), sort: Uint16Array.from(lines, (l) => l.sort) },
+    ...{ file: whole((l) => l.spot[0]), at: whole((l) => l.spot[1]), size: whole((l) => l.spot[2]) },
+    ...{ check: whole((l) => l.spot[3]), names: whole((l) => l.names) },
+    page: Uint8Array.from(lines, (l) => l.page),
+  };
 }
 
 export const makeBlock = (
@@ -383,10 +433,3 @@ export const makeBlock = (
   frames: Readonly<Record<string, Spot>>,
   packs: readonly PackEntry[],
 ): BlockFile => ({ format: FORMAT, directory, frames, packs });
-
-/** Round everything in a list of tiles. */
-export function around(tiles: readonly TileLine[]): Float64Array {
-  const out = empty();
-  for (const t of tiles) hold(out, 0, t.box, 0);
-  return out;
-}

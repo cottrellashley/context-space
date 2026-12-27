@@ -1,6 +1,17 @@
 import { type Event, type Globe, onGlobe, upAt } from '@hkp/contract';
 import { describe, expect, it } from 'vitest';
-import { Block, type Loaded, type Look, lookAt, type PackEntry, type Spot } from '../src/index.ts';
+import {
+  Block,
+  type Get,
+  Gone,
+  getWith,
+  isAt,
+  type Loaded,
+  type Look,
+  lookAt,
+  Outdated,
+  type PackEntry,
+} from '../src/index.ts';
 import { makeBlock, makeDirectory, makePack, type Pieces, type TileLine } from '../src/make.ts';
 import { Shelves } from '../src/store.ts';
 
@@ -57,7 +68,9 @@ function some(n: number, seed: number, sort = 0): Pieces {
 }
 
 const NAMES = ['a', 'b', 'c', 'd', 'e', 'f', 'g'];
-async function blockOf(...lots: Pieces[]): Promise<{ block: () => Block; bytes: number }> {
+async function blockOf(
+  ...lots: Pieces[]
+): Promise<{ files: ReadonlyMap<string, Uint8Array>; block: (get?: Get) => Block }> {
   const files = new Map<string, Uint8Array>();
   const packs: PackEntry[] = [];
   const lines: (readonly TileLine[])[] = [];
@@ -89,15 +102,24 @@ async function blockOf(...lots: Pieces[]): Promise<{ block: () => Block; bytes: 
         },
       })),
     });
-    files.set(id, pack.bytes);
-    packs.push({ file: id, bytes: 0, head: pack.head, sets: [id], records: n, pieces: n });
+    pack.files.forEach((f, k) => void files.set(`${id}.${k}.pack`, f));
+    const { head, sorts } = pack;
+    packs.push({
+      file: id,
+      files: pack.files.length,
+      bytes: 0,
+      head,
+      sorts,
+      sets: [id],
+      records: n,
+      pieces: n,
+    });
     lines.push(pack.tiles);
   }
-  const { bytes, frames } = await makeDirectory(lines);
-  files.set('directory', bytes);
-  const get = async (file: string, spot?: Spot): Promise<Uint8Array> =>
-    spot ? files.get(file)!.subarray(spot[0], spot[0] + spot[1]) : files.get(file)!;
-  return { block: () => new Block(makeBlock('directory', frames, packs), get), bytes: bytes.length };
+  const directory = await makeDirectory(lines);
+  directory.files.forEach((f, k) => void files.set(`directory.${k}.dir`, f));
+  const file = makeBlock('directory', directory.frames, packs);
+  return { files, block: (get = getWith((name) => files.get(name))) => new Block(file, get) };
 }
 
 /** Whether a piece is there in a view, worked out from the numbers that went in. */
@@ -178,11 +200,89 @@ describe('a block', async () => {
     for (const v of views) {
       const b = block();
       await b.reach({ ...v, stretch: 0 });
-      most = Math.max(most, b.spent.requests);
+      most = Math.max(most, b.spent.parts);
     }
     // 26 tiles hold all of it, and views with a date need fewer
     expect(most).toBeLessThan(40);
   });
+});
+
+/** The next number after `v` that 64 bits can hold, or the one before it. */
+function beside(v: number, by: 1 | -1): number {
+  const bits = new DataView(new ArrayBuffer(8));
+  bits.setFloat64(0, v);
+  bits.setBigInt64(0, bits.getBigInt64(0) + BigInt(v > 0 ? by : -by));
+  return bits.getFloat64(0);
+}
+
+it('knows who is there at any date, and to the last digit where one ends and the next begins', async () => {
+  // things that follow one another without a gap, all seen from everywhere, in our time and in deep time
+  const MANY = 3000;
+  const p = some(MANY, 11);
+  p.rank.fill(1e9);
+  p.over.fill(1e12);
+  p.radius.fill(1e7);
+  for (let i = 1; i < MANY; i++) if (i % 5) p.from[i] = p.to[i - 1]! < Infinity ? p.to[i - 1]! : p.from[i]!;
+  for (let i = 0; i < MANY; i++) p.to[i] = Math.max(p.to[i]!, p.from[i]! + 1 / 365);
+  const { block } = await blockOf(p);
+  const b = block();
+  const all = { in: 'earth', at: [0, 0, 0], across: 4e7, year: 1800, stretch: Infinity, pace: 0 } as const;
+  const tiles = await b.reach(all);
+  expect(tiles.reduce((n, t) => n + t.head.count, 0)).toBe(MANY);
+
+  const r = chance(4);
+  const dates = Array.from({ length: 10_000 }, () => (r() < 0.8 ? 1400 + r() * 700 : -(10 ** (4 + r() * 5))));
+  for (let k = 0; k < 1500; k++) {
+    const at = p.from[Math.floor(r() * MANY)]!;
+    dates.push(at, beside(at, 1), beside(at, -1));
+  }
+  // both lists in the order of their dates, so that each date needs only a look at how many have begun and ended
+  const begins = p.from.slice().sort();
+  const ends = p.to.slice().sort();
+  const upTo = (list: Float64Array, year: number): number => {
+    let [low, high] = [0, list.length];
+    while (low < high) {
+      const mid = (low + high) >> 1;
+      if (list[mid]! <= year) low = mid + 1;
+      else high = mid;
+    }
+    return low;
+  };
+  const wrong = dates.filter((year) => {
+    let count = 0;
+    for (const t of tiles) for (let i = 0; i < t.head.count; i++) if (isAt(t, i, year)) count++;
+    return count !== upTo(begins, year) - upTo(ends, year);
+  });
+  expect(wrong).toEqual([]);
+});
+
+it('says that there is more, where something is too small or over too soon to be shown', async () => {
+  const p = some(6000, 21);
+  const b = (await blockOf(p)).block();
+  const view: Look = { in: 'earth', at: [0, 0, 0], across: 3e7, year: 1700, stretch: 1000, pace: 1e5 };
+  const shown = (await b.reach(view)).reduce((n, t) => n + t.head.count, 0);
+  const more = b.gathered(view);
+  expect(new Set(more.map((m) => m.why))).toEqual(new Set(['too small', 'over too soon']));
+  // from the middle of the Earth, with a thousand years to each side, all but deep time is in view
+  const now = p.from.filter((from, i) => from <= 2700 && p.to[i]! >= 700).length;
+  expect(shown + more.reduce((n, m) => n + m.count, 0)).toBeGreaterThanOrEqual(now);
+  expect(more.every((m) => m.sort?.kind === 'thing' && m.radius > 0 && m.to >= m.from)).toBe(true);
+});
+
+it('does not mix an old block with a new one', async () => {
+  const { block, files } = await blockOf(some(3000, 1));
+  const view: Look = { in: 'earth', at: [6.3e6, 0, 0], across: 2e7, year: 1700, stretch: 50, pace: 0 };
+  let now = block().file;
+  const left = new Map(files);
+  const b = block(async (file, spot) => {
+    if (file === 'block.json') return new TextEncoder().encode(JSON.stringify(now));
+    return getWith((name) => left.get(name))(file, spot);
+  });
+  await b.reach({ ...view, across: 3e7 });
+  for (const name of [...left.keys()]) if (name.endsWith('.pack')) left.delete(name);
+  await expect(b.find('set0/a')).rejects.toBeInstanceOf(Gone);
+  now = { ...now, directory: 'another' };
+  await expect(b.find('set0/a')).rejects.toBeInstanceOf(Outdated);
 });
 
 it('gives the engine what the contract asks for', async () => {
@@ -202,6 +302,10 @@ it('gives the engine what the contract asks for', async () => {
   const tile = await shelves.fetch(wanted[0]!.id, new AbortController().signal);
   expect(tile.set).toBe('set0');
   expect(tile.place.length).toBe(tile.count * 3);
+  // what it costs is known before it is fetched
+  expect(wanted[0]).toMatchObject({ needs: [] });
+  expect(wanted[0]!.room).toBeGreaterThan(wanted[0]!.bytes);
+  tile.since.forEach((v, i) => void expect(tile.until[i]).toBeGreaterThan(v));
   for (const list of Object.values(tile.columns)) expect(list.BYTES_PER_ELEMENT).toBe(4);
   // what was fetched is still named, because only the engine knows what it kept
   expect(ask().map((w) => w.id)).toContain(tile.id);

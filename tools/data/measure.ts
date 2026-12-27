@@ -3,7 +3,7 @@
  * view of them costs. `node tools/data/measure.ts 1000000`, and for ten million with `--max-old-space-size=11000`.
  */
 import type { Vec3 } from '@hkp/contract';
-import { Block, type Look, type Spot } from '@hkp/data';
+import { Block, type Get, getWith, type Look, type PackEntry } from '@hkp/data';
 import { makeBlock, makeDirectory, makePack } from '@hkp/data/make';
 import { thin } from './thin.ts';
 
@@ -64,34 +64,57 @@ const pack = await makePack({
       }),
   },
 });
-say(`One pack of ${(pack.bytes.length / 1e6).toFixed(0)} MB with ${pack.tiles.length} tiles`);
+const size = (files: readonly Uint8Array[]): number => files.reduce((n, f) => n + f.length, 0);
+say(`${pack.files.length} files, ${(size(pack.files) / 1e6).toFixed(0)} MB, with ${pack.tiles.length} tiles`);
 const directory = await makeDirectory([pack.tiles]);
-say(`A directory of ${(directory.bytes.length / 1e3).toFixed(0)} kB`);
+say(`A directory of ${(size(directory.files) / 1e3).toFixed(0)} kB`);
 
-const files: Readonly<Record<string, Uint8Array>> = { many: pack.bytes, directory: directory.bytes };
-const get = async (file: string, spot?: Spot): Promise<Uint8Array> =>
-  spot ? files[file]!.subarray(spot[0], spot[0] + spot[1]) : files[file]!;
-const entry = { file: 'many', bytes: 0, head: pack.head, sets: ['many'], records: MANY, pieces: MANY };
+const files = new Map<string, Uint8Array>([
+  ...pack.files.map((f, i) => [`many.${i}.pack`, f] as const),
+  ...directory.files.map((f, i) => [`directory.${i}.dir`, f] as const),
+]);
+const entry: PackEntry = {
+  ...{ file: 'many', files: pack.files.length, bytes: size(pack.files), head: pack.head },
+  ...{ sets: ['many'], sorts: pack.sorts, records: MANY, pieces: MANY },
+};
+const block = makeBlock('directory', directory.frames, [entry]);
+
+/** Counts how often a reader has to wait for one answer before it can ask the next question. */
+let [open, trips] = [0, 0];
+const near = getWith((file) => files.get(file));
+const get: Get = async (...what) => {
+  if (!open++) trips++;
+  await new Promise((ok) => setTimeout(ok, 1));
+  const bytes = await near(...what);
+  open--;
+  return bytes;
+};
+/** A usual line at home: bytes in a millisecond, and how long an answer takes to begin. */
+const [SPEED, DELAY] = [30e6 / 8 / 1000, 60];
 
 for (const across of [2e7, 2e6, 2e5, 2e4, 2e3]) {
-  let [requests, bytes, most, asking] = [0, 0, 0, 0];
+  const all: { parts: number; bytes: number; trips: number; asking: number }[] = [];
   for (let k = 0; k < VIEWS; k++) {
     // a reader with nothing in memory, somewhere that something happened
-    const block = new Block(makeBlock('directory', directory.frames, [entry]), get);
+    const reader = new Block(block, get);
     const i = Math.floor(chance() * MANY);
     const at: Vec3 = [place[i * 3]!, place[i * 3 + 1]!, place[i * 3 + 2]!];
     const view: Look = { in: 'earth', at, across, year: from[i]! + 0.5, stretch: 0, pace: 0 };
-    await block.reach(view);
-    requests += block.spent.requests;
-    bytes += block.spent.bytes;
-    most = Math.max(most, block.spent.bytes);
+    // the first trip is for block.json
+    trips = 1;
+    await reader.reach(view);
     const begin = performance.now();
-    for (let n = 0; n < 20; n++) block.want([view], { all: true });
-    asking += (performance.now() - begin) / 20;
+    for (let n = 0; n < 20; n++) reader.want([view], { all: true });
+    all.push({ ...reader.spent, trips, asking: (performance.now() - begin) / 20 });
   }
+  const mean = (of: (one: (typeof all)[number]) => number): number =>
+    all.reduce((n, v) => n + of(v), 0) / VIEWS;
+  const most = (of: (one: (typeof all)[number]) => number): number => Math.max(...all.map(of));
   const kB = (n: number): string => `${(n / 1e3).toFixed(0)} kB`;
   process.stdout.write(
-    `A view ${across / 1e3} km wide: ${(requests / VIEWS).toFixed(0)} requests, ${kB(bytes / VIEWS)}, ` +
-      `at most ${kB(most)}. To ask what it needs takes ${(asking / VIEWS).toFixed(2)} ms.\n`,
+    `A view ${across / 1e3} km wide: ${mean((v) => v.parts).toFixed(0)} parts, ${kB(mean((v) => v.bytes))}, ` +
+      `at most ${kB(most((v) => v.bytes))}. ${most((v) => v.trips)} trips at most, about ` +
+      `${mean((v) => v.trips * DELAY + v.bytes / SPEED).toFixed(0)} ms at 30 Mbit/s. ` +
+      `To ask what it needs takes ${mean((v) => v.asking).toFixed(2)} ms.\n`,
   );
 }

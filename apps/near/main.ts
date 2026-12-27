@@ -10,9 +10,11 @@ import {
   lookAt,
   near,
   sayFar,
+  sayLeft,
   sayNear,
   sayNumber,
   saySpan,
+  sayValue,
 } from '@hkp/data';
 import earthFile from '../../content/frames/earth.json';
 import { Plate } from './map.ts';
@@ -73,7 +75,7 @@ async function learn(tiles: readonly Loaded[]): Promise<void> {
   const v = view();
   await Promise.all(
     tiles.map(async (t) => {
-      setOf.set(t.id, (await block.sortOf(t.line)).set);
+      setOf.set(t.id, block.sortOf(t.line).set);
       if (!t.columns.area || words.has(t.id)) return;
       words.set(t.id, (await block.words(t)).areas);
     }),
@@ -105,7 +107,7 @@ async function outlines(tiles: readonly Loaded[], v: Look): Promise<void> {
 }
 
 /** Countries lie under everything, at every date. They are only there to say where a place is. */
-const countries = await block.only('countries');
+const countries = block.only('countries');
 let ground: readonly string[] = [];
 async function lay(v: Look): Promise<void> {
   const today = { ...v, year: 2025, across: v.across * 1.5 };
@@ -170,6 +172,7 @@ function write(
   const east = `${Math.abs(lon).toFixed(2)}° ${lon < 0 ? 'west' : 'east'}`;
   get('.where').textContent =
     `${place ? `${place}. ` : ''}${north}, ${east}, in a view ${sayFar(across)} wide`;
+  get('.more').textContent = sayMore(v);
   get('.sets').replaceChildren(
     ...groups.map(({ about, best, count }, g) => {
       const pick = make('button', '', make('span', about.name));
@@ -181,9 +184,13 @@ function write(
       };
       const list = best.map((b, i) => {
         const record = pages[g]![i]!;
-        const { of } = b.sort;
-        const value = of && b.value !== undefined ? `: ${sayNumber(b.value)}${of.unit ?? ''} ${of.name}` : '';
-        const name = make('span', `${record.name}${value}, ${saySpan(b.from, b.to)}. `);
+        const value = sayValue(b);
+        // a date that is known only roughly is told in the words of the source
+        const rough = record.dates?.length === 1 ? record.dates[0] : undefined;
+        const name = make(
+          'span',
+          `${record.name}${value && `: ${value}`}, ${rough ?? saySpan(b.from, b.to)}. `,
+        );
         const row = make('li', '', name, make('em', `${capital(sayNear(b, v))}.`));
         const line =
           i === 0 && record.values && record.values.steps.length > 4 ? course(record, v.year) : undefined;
@@ -200,12 +207,20 @@ function write(
           'From ',
           link,
           `${source.by ? `, ${source.by}` : ''}, ${licence(source.licence)}. `,
-          mind ?? '',
+          [mind, sayLeft(about)].filter(Boolean).join(' '),
         );
       }
       return make('section', '', make('h2', '', pick), make('ul', '', ...list), foot);
     }),
   );
+}
+/** What the view does not show one by one, so that nothing is missing without a word. */
+function sayMore(v: Look): string {
+  const counts = new Map<string, number>();
+  for (const { why, count } of block.gathered(v)) counts.set(why, (counts.get(why) ?? 0) + count);
+  return [...counts]
+    .map(([why, n]) => `Up to ${sayNumber(n)} more ${n === 1 ? 'is' : 'are'} ${why} to be shown here.`)
+    .join(' ');
 }
 const licence = (id: string): string =>
   id.startsWith('PDM') ? 'public domain' : id.replace('CC-', 'CC ').replace(/-(?=\d)/, ' ');
@@ -215,9 +230,9 @@ const capital = (text: string): string => text.charAt(0).toUpperCase() + text.sl
 function course({ values }: Kept, year: number): SVGSVGElement {
   const NS = 'http://www.w3.org/2000/svg';
   const [w, h] = [300, 34];
-  const steps = values!.steps.map((s) => [s[0] ?? 0, s[1] ?? 0, s[2] ?? 0] as const);
+  const steps = values!.steps.map((s) => [s[0] ?? 0, s[1] ?? 0, s[2]] as const);
   const [first, last] = [steps[0]![0], steps.at(-1)![1]];
-  const most = Math.max(...steps.map((s) => s[2]));
+  const most = Math.max(...steps.map((s) => s[2] ?? 0));
   const x = (y: number): number => ((y - first) / (last - first)) * w;
   const svg = document.createElementNS(NS, 'svg');
   svg.setAttribute('viewBox', `0 0 ${w} ${h + 16}`);
@@ -227,15 +242,20 @@ function course({ values }: Kept, year: number): SVGSVGElement {
     e.textContent = text;
     svg.append(e);
   };
+  put('line', { x1: 0, x2: w, y1: h, y2: h, stroke: '#1d1b18', 'stroke-width': 0.8 });
   for (const [a, b, v] of steps) {
     const here = a <= year && year < b;
+    if (v == null) {
+      // no number is not a zero, so it is a gap in the line below as well
+      put('line', { x1: x(a), x2: x(b), y1: h, y2: h, stroke: '#fbf8f1', 'stroke-width': 3 });
+      continue;
+    }
     const high = Math.max(0.5, (v / most) * h);
     put('rect', {
       ...{ x: x(a), y: h - high, width: Math.max(1, x(b) - x(a) - 1), height: high },
       ...{ fill: here ? '#f6d94c' : '#d9d2c3', stroke: here ? '#1d1b18' : 'none', 'stroke-width': 0.8 },
     });
   }
-  put('line', { x1: 0, x2: w, y1: h, y2: h, stroke: '#1d1b18', 'stroke-width': 0.8 });
   const small = { y: h + 13, 'font-size': 13, fill: '#6d675d' };
   put('text', { x: 0, ...small }, saySpan(Math.floor(first), Math.floor(first) + 1));
   put('text', { x: w, 'text-anchor': 'end', ...small }, saySpan(Math.ceil(last) - 1, Math.ceil(last)));

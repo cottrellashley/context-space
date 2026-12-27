@@ -1,8 +1,8 @@
 import { fromGlobe, type Globe, type Role, type Vec3 } from '@hkp/contract';
 import type { Block, Loaded, Look } from './block.ts';
-import { type Kept, ROLES, type SetAbout, type Sort } from './files.ts';
+import { GAPS, type Gap, type Kept, ROLES, type SetAbout, type Sort } from './files.ts';
 import { outside } from './outline.ts';
-import { sayFar, sayYears } from './say.ts';
+import { sayFar, sayNumber, sayYears } from './say.ts';
 
 /**
  * What lies near an event, whoever wrote it down. Nearness is a place, a size and a date, and nothing else. That two
@@ -24,7 +24,11 @@ export interface Near {
   readonly area?: string;
   readonly from: number;
   readonly to: number;
+  /** Whether it was there for certain at the date. Otherwise it may have been. */
+  readonly sure: boolean;
   readonly value?: number;
+  /** Why there is no value, where there should be one. */
+  readonly missing?: Gap;
   /** The widest view in which it is seen. What matters more is seen from further off. */
   readonly rank: number;
   /** From 0 to 1. */
@@ -62,6 +66,10 @@ export interface Group {
   /** How many there are within the view and the stretch. */
   readonly count: number;
 }
+
+/** Whether a piece is there at a date. It is there when it begins, and no longer when it ends. */
+export const isAt = ({ head, columns: c }: Loaded, i: number, year: number): boolean =>
+  c.since[i]! + head.epoch <= year && year < c.until[i]! + head.epoch;
 
 /** Years from a date to a stretch. The last moment of a stretch is the first of the next, and belongs to that one. */
 function gapOf(from: number, to: number, year: number): number {
@@ -118,18 +126,23 @@ export async function near(
     if (far > view.across / 2) continue;
     const { columns: c, head } = t;
     const radius = c.radius?.[i] ?? 0;
-    const { about, ...sort } = await block.sortOf(t.line);
+    const [sort, about] = [block.sortOf(t.line), await block.aboutOf(t.line)];
     const id = `${sort.set}|${sort.kind}`;
     let g = groups.get(id);
     if (!g) {
       g = { about, kind: sort.kind, all: new Map() };
       groups.set(id, g);
     }
+    const [from, to] = [c.since[i]! + head.epoch, c.until[i]! + head.epoch];
+    const [first, last] = c.surely
+      ? [c.surely[i * 2]!, c.surely[i * 2 + 1]!].map((v) => v + head.epoch)
+      : [from, to];
     const found: Near = {
       ...{ pack: t.pack, key: c.key[i]!, sort, about, role: ROLES[c.role?.[i] ?? 0]! },
-      ...{ far, gap, radius, from: c.since[i]! + head.epoch, to: c.until[i]! + head.epoch },
+      ...{ far, gap, radius, from, to, sure: gap !== 0 || (first! <= view.year && view.year < last!) },
       ...{ rank: c.widestOf[i]!, near: nearness(view, far, gap, radius), ...(area && { area }) },
       ...(c.value && !Number.isNaN(c.value[i]!) && { value: c.value[i]! }),
+      ...(c.gap?.[i] && { missing: GAPS[c.gap[i]! - 1]! }),
     };
     const name = `${t.pack}/${found.key}`;
     if (found.near > (g.all.get(name)?.near ?? -1)) g.all.set(name, found);
@@ -145,10 +158,19 @@ export async function near(
 }
 
 /** How near something is, in words. They speak of place and time, and of nothing else. */
-export function sayNear({ far, gap, radius }: Near, view: Look): string {
-  const place = radius > view.across * 2 ? 'all around here' : far > 0 ? `${sayFar(far)} away` : 'here';
+export function sayNear({ far, gap, radius, sure }: Near, view: Look): string {
+  const at =
+    radius > view.across * 2 ? 'all around here' : far > view.across / 1000 ? `${sayFar(far)} away` : 'here';
+  const place = sure ? at : `perhaps ${at}`;
   if (Math.abs(gap) < 1e-3) return place;
   return `${place}, ${sayYears(Math.abs(gap))} ${gap < 0 ? 'before' : 'after'}`;
+}
+
+/** What was counted, in words, or why there is no number. Nothing where nothing is counted. */
+export function sayValue({ sort: { of }, value, missing }: Pick<Near, 'sort' | 'value' | 'missing'>): string {
+  if (!of) return '';
+  if (value !== undefined) return `${sayNumber(value)}${of.unit ?? ''} ${of.name}`;
+  return missing === 'withheld' ? 'the source withholds the number' : 'the number is not known';
 }
 
 /** What a record counted at a date, or at the last count before it. */

@@ -1,6 +1,6 @@
 import { type Event, type Globe, pointIn, type Vec3, yearOf } from '@hkp/contract';
-import { away, awayInTime } from './box.ts';
-import { type Columns, grow, readColumns } from './columns.ts';
+import { away, awayInTime, SIDES } from './box.ts';
+import { type Columns, readColumns } from './columns.ts';
 import {
   type BlockFile,
   FORMAT,
@@ -14,8 +14,10 @@ import {
   type TileColumns,
   type TileHead,
   type TileWords,
+  type Tree,
 } from './files.ts';
 import type { Outline } from './outline.ts';
+import { type Get, Gone, getFrom, open, Recent } from './wire.ts';
 
 /** An event in plain numbers, and how far round it to look. */
 export interface Look {
@@ -41,8 +43,12 @@ export interface Line {
   /** Which of the sorts of the pack a tile holds. */
   readonly sort: number;
   readonly spot: Spot;
+  /** How many bytes it takes once it is unpacked. */
+  readonly room: number;
   readonly names: number;
   readonly count: number;
+  /** How many pieces there are in it and under it. */
+  readonly pieces: number;
   readonly rank: number;
   readonly over: number;
 }
@@ -63,42 +69,42 @@ export interface Want {
   readonly worth: number;
 }
 
+/**
+ * Things that a view does not show one by one, because they are over too soon or too small. There is always a mark for
+ * them, so that nothing is missing without a word.
+ */
+export interface Gathered {
+  readonly why: 'over too soon' | 'too small';
+  /** What they are, if they are all of one sort. */
+  readonly sort?: Sort;
+  readonly count: number;
+  /** The ball and the time that they lie in. Some of them may lie outside the view. */
+  readonly middle: Vec3;
+  readonly radius: number;
+  readonly from: number;
+  readonly to: number;
+}
+
 /** Which sorts of which packs to look at, from `Block.only`. */
 export type Only = ReadonlySet<string>;
 export interface Reach {
-  /** So many requests at the same time. */
-  readonly atOnce?: number;
   /** It stops with an error when a view needs more than this. */
   readonly most?: number;
   readonly only?: Only;
 }
 
-export type Get = (file: string, spot?: Spot, stop?: AbortSignal) => Promise<Uint8Array>;
-
-/** Fetches parts of files that lie in one folder. A server that cannot send a part sends all of it, once. */
-export function getFrom(folder: string): Get {
-  const whole = new Map<string, Promise<Uint8Array>>();
-  return async (file, spot, stop) => {
-    const kept = await whole.get(file);
-    if (kept && spot) return kept.subarray(spot[0], spot[0] + spot[1]);
-    const answer = await fetch(`${folder}/${file}`, {
-      ...(spot && { headers: { Range: `bytes=${spot[0]}-${spot[0] + spot[1] - 1}` } }),
-      ...(stop && { signal: stop }),
-    });
-    if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
-    const bytes = new Uint8Array(await answer.arrayBuffer());
-    if (!spot || answer.status === 206) return bytes;
-    whole.set(file, Promise.resolve(bytes));
-    return bytes.subarray(spot[0], spot[0] + spot[1]);
-  };
-}
+/** There is a newer block, and this one can no longer be read. Open the block again. */
+export class Outdated extends Error {}
 
 interface Page {
-  readonly box: Float64Array;
+  readonly box: Float32Array;
   readonly lines: readonly Line[];
+  used: number;
 }
 
-const idOf = (file: string, [at]: Spot): string => `${file}:${at}`;
+const idOf = (file: string, [n, at]: Spot): string => `${file}.${n}:${at}`;
+/** So many pages of the directory are kept. A view needs about ten. */
+const PAGES = 512;
 
 /** Everything that has been compiled, read a little at a time. */
 export class Block {
@@ -106,14 +112,15 @@ export class Block {
   readonly #get: Get;
   readonly #pages = new Map<string, Page>();
   readonly #tiles = new Map<string, Loaded>();
-  readonly #heads = new Map<number, Promise<PackHead>>();
+  readonly #heads = new Recent<PackHead>(256);
   readonly #coming = new Map<string, Promise<void>>();
-  readonly #words = new Map<string, Promise<TileWords>>();
-  readonly #lists = new Map<string, Promise<readonly (readonly [string, number])[]>>();
-  readonly #outlines = new Map<string, Promise<Outline | undefined>>();
-  readonly #leaves = new Map<string, Promise<readonly Kept[]>>();
-  /** What has come over the line so far, in bytes and in requests. */
-  readonly spent = { bytes: 0, requests: 0 };
+  readonly #words = new Recent<TileWords>(1024);
+  readonly #lists = new Recent<unknown>(256);
+  readonly #outlines = new Recent<Outline | undefined>(4096);
+  readonly #leaves = new Recent<readonly Kept[]>(256);
+  #clock = 0;
+  /** What was asked for so far, in bytes and in parts. Neighbours can come in one request. */
+  readonly spent = { bytes: 0, parts: 0 };
 
   constructor(file: BlockFile, get: Get) {
     if (file.format !== FORMAT) throw new Error(`Not a block that this can read: ${file.format}`);
@@ -122,13 +129,29 @@ export class Block {
   }
   static async open(folder: string): Promise<Block> {
     const get = getFrom(folder);
-    return new Block(JSON.parse(new TextDecoder().decode(await get('block.json'))), get);
+    return new Block(JSON.parse(new TextDecoder().decode(await get(BLOCK, undefined, { again: true }))), get);
   }
 
-  async #fetch(file: string, spot: Spot, stop?: AbortSignal): Promise<Uint8Array> {
-    this.spent.requests++;
+  async #open(
+    kind: 'dir' | 'pack',
+    name: string,
+    [n, ...spot]: Spot,
+    stop?: AbortSignal,
+  ): Promise<Uint8Array> {
+    this.spent.parts++;
     this.spent.bytes += spot[1];
-    return this.#get(file, spot, stop);
+    try {
+      return await open(this.#get, [`${name}.${n}.${kind}`, ...spot], stop);
+    } catch (e) {
+      if (!(e instanceof Gone)) throw e;
+      // files are never changed, so one that is gone belongs to an old block. The two must not be mixed
+      const now = JSON.parse(new TextDecoder().decode(await this.#get(BLOCK, undefined, { again: true })));
+      if (now.directory === this.file.directory) throw e;
+      throw new Outdated('There is a newer block. Open it again.');
+    }
+  }
+  async #json<T>(pack: number, spot: Spot): Promise<T> {
+    return JSON.parse(new TextDecoder().decode(await this.#open('pack', this.file.packs[pack]!.file, spot)));
   }
 
   /**
@@ -162,29 +185,56 @@ export class Block {
     return out;
   }
   /** Leaves out all sets but these. The tiles of others are then not even fetched. */
-  async only(...sets: readonly string[]): Promise<Only> {
-    const packs = this.file.packs.flatMap((p, i) => (p.sets.some((s) => sets.includes(s)) ? [i] : []));
-    const all = await Promise.all(packs.map(async (i) => [i, (await this.head(i)).sorts] as const));
+  only(...sets: readonly string[]): Only {
     return new Set(
-      all.flatMap(([i, sorts]) => sorts.flatMap((s, k) => (sets.includes(s.set) ? [`${i}/${k}`] : []))),
+      this.file.packs.flatMap(({ sorts }, i) =>
+        sorts.flatMap((s, k) => (sets.includes(s.set) ? [`${i}/${k}`] : [])),
+      ),
     );
   }
 
+  /**
+   * What there is in a view besides what it shows one by one. It is known without fetching anything, as far as the
+   * directory is here.
+   */
+  gathered(view: Look): readonly Gathered[] {
+    const out: Gathered[] = [];
+    this.#walk(
+      view,
+      () => undefined,
+      (l, box) => {
+        const [half, middle] = [
+          [0, 1, 2],
+          [0, 1, 2],
+        ].map((ds, k) => ds.map((d) => (k ? box[d]! + box[d + 4]! : box[d + 4]! - box[d]!) / 2)) as [
+          number[],
+          number[],
+        ];
+        const sort = l.page ? undefined : this.file.packs[l.pack]!.sorts[l.sort]!;
+        out.push({
+          ...{ why: l.over < view.pace ? 'over too soon' : 'too small', count: l.pieces },
+          ...{ middle: middle as unknown as Vec3, radius: Math.hypot(...half), from: box[3]!, to: box[7]! },
+          ...(sort && { sort }),
+        });
+      },
+    );
+    return out;
+  }
+
   /** Goes down the directory as far as it is here. A page that is missing is something to want as well. */
-  #walk(view: Look, each: (id: string, line: Line, worth: number) => void): void {
+  #walk(
+    view: Look,
+    each: (id: string, line: Line, worth: number) => void,
+    gather?: (line: Line, box: Float32Array) => void,
+  ): void {
     const root = this.file.frames[view.in];
     if (!root) return;
     const reach = view.across * 0.75;
     const top: Line = {
-      page: true,
-      pack: 0,
-      sort: 0,
-      spot: root,
-      names: 0,
-      count: 0,
-      rank: Infinity,
-      over: Infinity,
+      ...{ page: true, pack: 0, sort: 0, spot: root, room: 0, names: 0, count: 0, pieces: 0 },
+      ...{ rank: Infinity, over: Infinity },
     };
+    this.#clock++;
     const go = (line: Line, worth: number): void => {
       const id = idOf(this.file.directory, line.spot);
       const page = this.#pages.get(id);
@@ -193,11 +243,17 @@ export class Block {
         each(id, line, worth * 2);
         return;
       }
+      page.used = this.#clock;
       page.lines.forEach((l, i) => {
-        if (l.rank < view.across || l.over < view.pace) return;
+        const hidden = l.rank < view.across || l.over < view.pace;
+        if (hidden && !gather) return;
         const far = away(page.box, i, ...view.at);
         const off = awayInTime(page.box, i, view.year);
         if (far > reach || off > view.stretch) return;
+        if (hidden) {
+          gather!(l, page.box.subarray(i * SIDES, (i + 1) * SIDES));
+          return;
+        }
         const w = Math.min(4, l.rank / view.across) / (1 + far / reach) / (1 + off / (view.stretch || 1));
         if (l.page) go(l, w);
         else each(idOf(this.file.packs[l.pack]!.file, l.spot), l, w);
@@ -216,40 +272,44 @@ export class Block {
   }
   async #bring(id: string, line: Line): Promise<void> {
     if (line.page) {
-      const c = readColumns(await grow(await this.#fetch(this.file.directory, line.spot))).columns;
+      const c = readColumns(await this.#open('dir', this.file.directory, line.spot)).columns;
       const of = (name: string, i: number): number => c[name]![i]!;
       this.#pages.set(id, {
-        box: c.box as Float64Array,
+        used: this.#clock,
+        box: c.box as Float32Array,
         lines: Array.from(c.rank!, (rank, i) => ({
-          page: of('page', i) === 1,
-          pack: of('pack', i),
-          sort: of('sort', i),
-          spot: [of('at', i), of('size', i)],
-          names: of('names', i),
-          count: of('count', i),
-          rank,
-          over: of('over', i),
+          ...{ page: of('page', i) === 1, pack: of('pack', i), sort: of('sort', i) },
+          ...{ spot: [of('file', i), of('at', i), of('size', i), of('check', i)] as const },
+          ...{ room: of('room', i), names: of('names', i), count: of('count', i), pieces: of('pieces', i) },
+          ...{ rank, over: of('over', i) },
         })),
       });
+      if (this.#pages.size > PAGES) {
+        const old = [...this.#pages].sort((a, b) => a[1].used - b[1].used);
+        for (const [name] of old.slice(0, PAGES / 4)) this.#pages.delete(name);
+      }
       return;
     }
     this.#tiles.set(id, await this.read({ id, line }));
   }
   /** Fetches a tile for somebody who keeps it. It is not kept here. */
   async read({ id, line }: Pick<Want, 'id' | 'line'>, stop?: AbortSignal): Promise<Loaded> {
-    const bytes = await this.#fetch(this.file.packs[line.pack]!.file, line.spot, stop);
-    const { head, columns } = readColumns<TileHead>(await grow(bytes));
+    const bytes = await this.#open('pack', this.file.packs[line.pack]!.file, line.spot, stop);
+    const { head, columns } = readColumns<TileHead>(bytes);
     return { id, pack: line.pack, line, head, columns: columns as Columns as TileColumns };
   }
 
-  /** Fetches all that a view needs. A page of its own can use this. The engine asks for a little at a time instead. */
-  async reach(view: Look, { atOnce = 8, most = 2000, only }: Reach = {}): Promise<readonly Loaded[]> {
+  /**
+   * Fetches all that a view needs, everything on one level at the same time. A page of its own can use this. The engine
+   * asks for a little at a time instead.
+   */
+  async reach(view: Look, { most = 2000, only }: Reach = {}): Promise<readonly Loaded[]> {
     for (let had = 0; ; ) {
-      const wants = this.want([view], only && { only }).slice(0, atOnce);
+      const wants = this.want([view], only && { only });
       if (!wants.length) break;
-      await Promise.all(wants.map((w) => this.bring(w)));
       had += wants.length;
       if (had > most) throw new Error('There is too much here. Look at less of the space or of the time.');
+      await Promise.all(wants.map((w) => this.bring(w)));
     }
     return this.tiles(view, only);
   }
@@ -257,7 +317,7 @@ export class Block {
   /** Lets go of a tile, to make room. It is wanted again when a view needs it. */
   drop(id: string): void {
     this.#tiles.delete(id);
-    this.#words.delete(id);
+    this.#words.drop(id);
   }
   get held(): Iterable<Loaded> {
     return this.#tiles.values();
@@ -266,60 +326,59 @@ export class Block {
   // ------------------------------------------------------------------------------------------------ what a piece stands for
 
   head(pack: number): Promise<PackHead> {
-    let head = this.#heads.get(pack);
-    if (!head) {
-      const { file, head: spot } = this.file.packs[pack]!;
-      head = this.#fetch(file, spot)
-        .then(grow)
-        .then(parse<PackHead>);
-      this.#heads.set(pack, head);
-    }
-    return head;
+    return this.#heads.get(`${pack}`, () => this.#json(pack, this.file.packs[pack]!.head));
   }
-  async sortOf({ pack, sort }: Line): Promise<Sort & { readonly about: SetAbout }> {
-    const head = await this.head(pack);
-    const one = head.sorts[sort]!;
-    return { ...one, about: head.sets.find((s) => s.id === one.set)! };
+  sortOf({ pack, sort }: Pick<Line, 'pack' | 'sort'>): Sort {
+    return this.file.packs[pack]!.sorts[sort]!;
+  }
+  async aboutOf({ pack, sort }: Pick<Line, 'pack' | 'sort'>): Promise<SetAbout> {
+    const { set } = this.sortOf({ pack, sort });
+    return (await this.head(pack)).sets.find((s) => s.id === set)!;
   }
   /** What the pieces of a tile are called, and which places they lie in. */
-  words(tile: Loaded): Promise<TileWords> {
-    let words = this.#words.get(tile.id);
-    if (!words) {
-      const { spot, names } = tile.line;
-      const file = this.file.packs[tile.pack]!.file;
-      words = this.#fetch(file, [spot[0] + spot[1], names])
-        .then(grow)
-        .then(parse<TileWords>);
-      this.#words.set(tile.id, words);
+  words({ id, pack, line: { spot, names } }: Loaded): Promise<TileWords> {
+    return this.#words.get(id, async () => {
+      this.spent.parts++;
+      this.spent.bytes += names;
+      const file = `${this.file.packs[pack]!.file}.${spot[0]}.pack`;
+      return JSON.parse(new TextDecoder().decode(await open(this.#get, [file, spot[1] + spot[2], names])));
+    });
+  }
+  /** Goes down a list that is cut in parts, to the last line whose name is not after `name`. */
+  async #down<K extends string | number>(
+    pack: number,
+    { level, list }: Tree<K>,
+    name: K,
+  ): Promise<Spot | undefined> {
+    for (let [left, here] = [level, list]; ; left--) {
+      let [low, high] = [0, here.length - 1];
+      while (low < high) {
+        const mid = (low + high + 1) >> 1;
+        if (here[mid]![0] <= name) low = mid;
+        else high = mid - 1;
+      }
+      const spot = here[low]?.[1];
+      if (!left || !spot) return spot;
+      here = await this.#list<Tree<K>['list']>(pack, spot);
     }
-    return words;
+  }
+  #list<T>(pack: number, spot: Spot): Promise<T> {
+    return this.#lists.get(`${pack}/${spot[0]}:${spot[1]}`, () => this.#json(pack, spot)) as Promise<T>;
   }
   async record(pack: number, key: number): Promise<Kept> {
     const page = Math.floor(key / PAGE);
-    const at = `${pack}/${page}`;
-    let leaf = this.#leaves.get(at);
-    if (!leaf) {
-      const { pages } = await this.head(pack);
-      leaf = this.#fetch(this.file.packs[pack]!.file, pages[page]!)
-        .then(grow)
-        .then(parse<readonly Kept[]>);
-      this.#leaves.set(at, leaf);
-    }
-    return (await leaf)[key % PAGE]!;
+    const leaf = await this.#leaves.get(`${pack}/${page}`, async () => {
+      const spot = await this.#down(pack, (await this.head(pack)).pages, key);
+      return this.#json(pack, spot!);
+    });
+    return leaf[key % PAGE]!;
   }
   /** The outline of a place, if it has one. */
   outline(name: string, how: 'rough' | 'fine' = 'fine'): Promise<Outline | undefined> {
-    const at = `${how} ${name}`;
-    let outline = this.#outlines.get(at);
-    if (!outline) {
-      outline = this.find(name).then(async (r) => {
-        if (!r?.outline) return undefined;
-        const { file } = this.file.packs[this.#packOf(name)]!;
-        return parse<Outline>(await grow(await this.#fetch(file, r.outline[how])));
-      });
-      this.#outlines.set(at, outline);
-    }
-    return outline;
+    return this.#outlines.get(`${how} ${name}`, async () => {
+      const r = await this.find(name);
+      return r?.outline && this.#json(this.#packOf(name), r.outline[how]);
+    });
   }
   #packOf(name: string): number {
     const set = name.slice(0, name.indexOf('/'));
@@ -330,25 +389,13 @@ export class Block {
     const pack = this.#packOf(name);
     if (pack < 0) return undefined;
     const { ids, moved } = await this.head(pack);
-    const id = moved?.[name] ?? name;
-    let [low, high] = [0, ids.length - 1];
-    while (low < high) {
-      const mid = (low + high + 1) >> 1;
-      if (ids[mid]!.first <= id) low = mid;
-      else high = mid - 1;
-    }
-    const spot = ids[low]?.spot;
+    const id = moved && Object.hasOwn(moved, name) ? moved[name]! : name;
+    const spot = await this.#down(pack, ids, id);
     if (!spot) return undefined;
-    const at = `${pack}/${low}`;
-    let list = this.#lists.get(at);
-    if (!list) {
-      list = this.#fetch(this.file.packs[pack]!.file, spot)
-        .then(grow)
-        .then(parse<readonly (readonly [string, number])[]>);
-      this.#lists.set(at, list);
-    }
-    const key = (await list).find(([name]) => name === id)?.[1];
+    const list = await this.#list<readonly (readonly [string, number])[]>(pack, spot);
+    const key = list.find(([one]) => one === id)?.[1];
     return key === undefined ? undefined : this.record(pack, key);
   }
 }
-const parse = <T>(bytes: Uint8Array): T => JSON.parse(new TextDecoder().decode(bytes)) as T;
+/** The only file whose name stays the same. */
+const BLOCK = 'block.json';

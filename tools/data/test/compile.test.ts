@@ -2,8 +2,9 @@ import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFil
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import type { Record as Hand } from '@hkp/contract';
-import { Block, type Kept, lookAt, near, sayNear } from '@hkp/data';
+import { Block, getWith, type Kept, lookAt, near, sayNear } from '@hkp/data';
 import { describe, expect, it } from 'vitest';
+import { roughly, stay } from '../dates.ts';
 import { readFrames } from '../frames.ts';
 import type { Recipe, Thing } from '../recipe.ts';
 import { fromRecords, readWorks } from '../records.ts';
@@ -40,6 +41,20 @@ function sets(all: Record<string, { rows: string; name?: string } & Partial<Omit
   writeFileSync(join(where.sets, 'words.json'), JSON.stringify(WORDS));
   return where;
 }
+const EARTH = readFrames('content/frames').get('earth')!;
+/** What was written to a folder, as a reader would read it from a server. */
+const readBlock = (out: string): Block =>
+  new Block(
+    JSON.parse(readFileSync(join(out, 'block.json'), 'utf8')),
+    getWith((file) => readFileSync(join(out, file))),
+  );
+async function blockOf(where: Where): Promise<Block> {
+  const shop = new Shop(where);
+  const done = [];
+  for (const f of shop.folders) done.push(await finish(await shop.make(f.id)));
+  await writeBlock(join(where.cache, 'block'), done);
+  return readBlock(join(where.cache, 'block'));
+}
 const made = (where: Where, id: string) => new Shop(where).make(id);
 const thing = (t: Partial<Thing>): Thing =>
   ({
@@ -50,6 +65,80 @@ const thing = (t: Partial<Thing>): Thing =>
     when: '{year}',
     ...t,
   }) as Thing;
+
+describe('dates that are known only roughly', () => {
+  it('reads them, and keeps the words where a plain date would say more than is known', () => {
+    expect(roughly('between 1810 and 1842')).toMatchObject({ from: 1810, to: 1843, sure: false });
+    expect(roughly('about 1660', '10 years')).toMatchObject({ from: 1650, to: 1671, sure: false });
+    expect(roughly('1840s')).toEqual({ from: 1840, to: 1850, sure: false, words: '1840s' });
+    expect(roughly('17th century')).toMatchObject({ from: 1601, to: 1701, sure: false });
+    expect(roughly('1st century BC')).toMatchObject({ from: -99, to: 1, sure: false });
+    expect(roughly('by 1842')).toEqual({ from: 1842, to: 1843, sure: true, words: 'by 1842' });
+    expect(roughly('1842')).toEqual({ from: 1842, to: 1843, sure: true });
+  });
+  it('does not guess how far off "about" can be', () => {
+    expect(() => stay('about 1660')).toThrow(/when\.within/);
+  });
+  it('knows the old calendar', () => {
+    // the last day of the old calendar in Rome, and the day on which the Bastille would have fallen by it
+    expect(roughly('1582-10-04 Julian').to).toBe(roughly('1582-10-15').from);
+    expect(roughly('1789-07-03 Julian').from).toBe(roughly('1789-07-14').from);
+    expect(roughly('1066-10-14 Julian').from).toBe(roughly('1066-10-20').from);
+  });
+  it('knows from when to when a thing was there for certain', () => {
+    expect(stay('between 1810 and 1842', '1900')).toEqual({
+      ...{ from: 1810, to: 1901, surely: [1843, 1901], words: 'between 1810 and 1842 to 1900' },
+    });
+    expect(stay('1900', '*')).toEqual({ from: 1900, to: Infinity, surely: [1900, Infinity] });
+    // at some moment of those years, and no moment of them is certain
+    const s = stay('1840s')!;
+    expect(s.surely[0]).toBeGreaterThan(s.surely[1]);
+    expect(stay('1900', '1850')).toBeUndefined();
+    expect(stay('one day')).toBeUndefined();
+  });
+
+  it('says "perhaps" while it is not certain, all the way to the reader', async () => {
+    const rows = 'id,lon,lat,a,b\nmill,10,50,between 1810 and 1842,1900\nmoat,10,50,by 1700,1900\n';
+    const when = { from: '{a}', to: '{b}' };
+    const where = sets({ s: { rows, thing: thing({ when, widest: '1000 km' }) } });
+    const block = await blockOf(where);
+    const at = async (year: number) => {
+      const event = { in: 'earth', at: [10, 50, 0], across: 60_000, when: year } as const;
+      const view = lookAt(event, EARTH, { stretch: 1 });
+      const [group] = await near(block, EARTH, view);
+      return Object.fromEntries(
+        await Promise.all(
+          group!.best.map(async (n) => [(await block.record(n.pack, n.key)).name, sayNear(n, view)]),
+        ),
+      );
+    };
+    expect(await at(1805)).toEqual({ moat: 'here' });
+    expect(await at(1820)).toEqual({ mill: 'perhaps here', moat: 'here' });
+    expect(await at(1850)).toEqual({ mill: 'here', moat: 'here' });
+    expect((await block.find('s/mill'))?.dates).toEqual(['between 1810 and 1842 to 1900']);
+  });
+});
+
+describe('numbers that are not there', () => {
+  const rows =
+    'id,lon,lat,year,n\na,10,50,1900,0\na,10,50,1901,D\na,10,50,1902,\na,10,50,1903,7\nb,,,1900,3\n';
+  const counts = { of: 'people', is: '{n}' };
+  it('are left out only if the recipe says so', async () => {
+    const m = await made(sets({ s: { rows, thing: thing({ kind: 'count', counts }) } }), 's');
+    expect(m.report.left['no number']).toEqual({ count: 2, first: 'line 3: D' });
+  });
+  it('are unknown or withheld, and never zero', async () => {
+    const missing = { D: 'withheld', '': 'unknown' } as const;
+    const where = sets({ s: { rows, thing: thing({ kind: 'count', counts: { ...counts, missing } }) } });
+    const m = await made(where, 's');
+    expect(m.report.left['no number']).toBeUndefined();
+    expect(m.records[0]!.values!.steps.map((s) => s[2])).toEqual([0, null, null, 7]);
+    expect(m.records[0]!.values!.gaps).toEqual([null, 'withheld', 'unknown', null]);
+    expect([...m.pieces[0]!.gap!]).toEqual([0, 2, 1, 0]);
+    // three of ten people live in a place that the table does not tell
+    expect(m.about.left).toEqual({ rows: 1, part: 0.3 });
+  });
+});
 
 describe('rows become records', () => {
   const rows = 'id,lon,lat,year,n\na,10,50,1900,5\na,10,50,1910,9\nb,11,50,1905,7\n';
@@ -218,20 +307,11 @@ describe('sets that know nothing of each other', () => {
   });
 
   it('meet at a place and a date', async () => {
-    const shop = new Shop(where);
-    const done = [];
-    for (const f of shop.folders) done.push(await finish(await shop.make(f.id)));
-    const out = join(where.cache, 'block');
-    const { files } = await writeBlock(out, done);
+    const block = await blockOf(where);
     // three small sets in one pack, with the directory and block.json
-    expect(files).toBe(3);
-    const block = new Block(JSON.parse(readFileSync(join(out, 'block.json'), 'utf8')), async (file, spot) => {
-      const all = readFileSync(join(out, file));
-      return spot ? all.subarray(spot[0], spot[0] + spot[1]) : all;
-    });
-    const earth = readFrames('content/frames').get('earth')!;
-    const view = lookAt({ in: 'earth', at: [10.97, 50.5, 0], across: 10_000, when: 1900.5 }, earth);
-    const found = await near(block, earth, view);
+    expect(readdirSync(join(where.cache, 'block'))).toHaveLength(3);
+    const view = lookAt({ in: 'earth', at: [10.97, 50.5, 0], across: 10_000, when: 1900.5 }, EARTH);
+    const found = await near(block, EARTH, view);
     // the coin comes first, because it is as small as the view, and a square is much larger
     expect(found.map((g) => [g.about.id, g.count])).toEqual([
       ['finds', 1],
@@ -250,9 +330,8 @@ describe('sets that know nothing of each other', () => {
     expect((await block.outline('z-areas/west', 'rough'))?.[0]).toHaveLength(10);
     expect(await block.outline('finds/coin')).toBeUndefined();
     // whoever wants only some sets does not get the tiles of others
-    const only = await block.only('counts');
-    const sorts = (await block.reach(view, { only })).map(async (t) => (await block.sortOf(t.line)).set);
-    expect(await Promise.all(sorts)).toEqual(['counts']);
+    const tiles = await block.reach(view, { only: block.only('counts') });
+    expect(tiles.map((t) => block.sortOf(t.line).set)).toEqual(['counts']);
   });
 
   it('are left out where their place is not known', async () => {
@@ -262,7 +341,6 @@ describe('sets that know nothing of each other', () => {
 });
 
 describe('things that were written by hand', () => {
-  const EARTH = { radii: [6378137, 6356752.314245] } as const;
   const tools = { frames: new Map([['earth', EARTH]]), shared: WORDS, works: { book: { title: 'A book' } } };
   const hut: Hand = {
     ...{
@@ -287,10 +365,7 @@ describe('things that were written by hand', () => {
   const block = async (...things: Hand[]) => {
     const out = mkdtempSync(join(tmpdir(), 'out-'));
     await writeBlock(out, await Promise.all(fromRecords(things, tools).map(finish)));
-    return new Block(JSON.parse(readFileSync(join(out, 'block.json'), 'utf8')), async (file, spot) => {
-      const all = readFileSync(join(out, file));
-      return spot ? all.subarray(spot[0], spot[0] + spot[1]) : all;
-    });
+    return readBlock(out);
   };
   const at = (lon: number, across: number, when: number) =>
     lookAt({ in: 'earth', at: [lon, 50, 0], across, when }, EARTH);

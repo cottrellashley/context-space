@@ -39,7 +39,7 @@
   },
   "earthquakes": {
     "source": "7888974fbf1248fa8ced0d5fd61985cb69a52982925b14d468b93b52f131d0bc",
-    "is": "6cff322229352ffd",
+    "is": "be1a0724e0c65053",
     "rows": 495044,
     "records": 495044,
     "pieces": 495044,
@@ -88,7 +88,7 @@
   },
   "ship-passages": {
     "source": "ebe9687feb4b47cce097b26fa1d16182d9c5e49002c361976679173bf6462ff7",
-    "is": "dbbfd4b114d6162e",
+    "is": "f51b8cc2283145b0",
     "rows": 6524,
     "records": 6524,
     "pieces": 369835,
@@ -125,7 +125,7 @@
   },
   "us-county-votes": {
     "source": "4c4d3a9750b700ddcdb0005137bb37554f5f287dd2635fd4866591a112c22987",
-    "is": "309961c26fb59da4",
+    "is": "23d7752f2f951811",
     "rows": 32772,
     "records": 3080,
     "pieces": 32599,

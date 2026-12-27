@@ -1,7 +1,7 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Role } from '@hkp/contract';
-import { ROLES, type Source } from '@hkp/data';
+import { GAPS, type Gap, ROLES, type Source } from '@hkp/data';
 import type { RowsAt } from './rows.ts';
 import type { Words } from './sums.ts';
 
@@ -43,7 +43,13 @@ export interface Thing {
   readonly sure?: string;
   /** Its place, or its places by what they are to it: at, from, to, about, made. */
   readonly where: Where | { readonly [role in Role]?: Where };
-  readonly when: string | { readonly from: string; readonly to: string };
+  /**
+   * A date, or a beginning and an end. Dates can be rough: `between 1810 and 1842`, `about 1660`, `1840s`. `within` says
+   * how far off `about` can be, such as `10 years`.
+   */
+  readonly when: string | { readonly from: string; readonly to?: string; readonly within?: string };
+  /** When people came to know of it, if that is told. That is not when it was so. */
+  readonly known?: string;
   /**
    * What is so between two rows of the same thing. `still`: each row holds for its own date only. `holds`: a row holds
    * until the next one. `moves`: it goes straight on from one to the next.
@@ -51,7 +57,12 @@ export interface Thing {
   readonly between?: 'still' | 'holds' | 'moves';
   /** How long the last row holds, or how long it takes when all that is known is a moment. */
   readonly lasts?: string;
-  readonly counts?: { readonly of: string; readonly is: string };
+  readonly counts?: {
+    readonly of: string;
+    readonly is: string;
+    /** What stands in the table where there is no number, and whether nobody knows it or somebody does not say it. */
+    readonly missing?: Readonly<Record<string, Gap>>;
+  };
   /** More numbers for each row, for whoever draws it. */
   readonly numbers?: Readonly<Record<string, string>>;
   /** What makes one more important than another. The most important are seen from the furthest off. */
@@ -102,7 +113,7 @@ const FIELDS = new Set(
   'format name about subjects source mind rows melt words let only thing leaves proofs moved'.split(' '),
 );
 const THING = new Set(
-  'id kind name say tags page sure where when between lasts counts numbers weight widest closest over links'.split(
+  'id kind name say tags page sure where when known between lasts counts numbers weight widest closest over links'.split(
     ' ',
   ),
 );
@@ -132,6 +143,8 @@ export function wrongIn(r: Recipe): readonly string[] {
   for (const k of Object.keys(t)) must(THING.has(k), `Nothing reads "thing.${k}"`);
   for (const k of ['id', 'kind', 'name', 'where', 'when'] as const) must(t[k], `The thing has no "${k}"`);
   must(!t.kind || /^[a-z][a-z-]*$/.test(t.kind), 'A kind is one word in small letters');
+  for (const why of Object.values(t.counts?.missing ?? {}))
+    must(GAPS.includes(why), `A number that is missing is ${GAPS.join(' or ')}, and not "${why}"`);
   must(!t.between || /^(still|holds|moves)$/.test(t.between), '"between" is still, holds or moves');
   return no;
 }

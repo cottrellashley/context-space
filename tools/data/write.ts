@@ -1,14 +1,14 @@
+import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Sort } from '@hkp/data';
 import { type Contents, makeBlock, makeDirectory, makePack, type Pack, type Pieces } from '@hkp/data/make';
 import { hashOfMade, type Made, type Report } from './compile.ts';
-import { hashOf } from './rows.ts';
 
 /** Sets with fewer pieces than this share one pack, or a view would have to open a file for each of them. */
 const SMALL = 4096;
 /** Files that this wrote, which have their hash in their name. Nothing else in the folder is ever taken away. */
-const OURS = /\.[0-9a-f]{16}\.(pack|dir)$/;
+const OURS = /\.[0-9a-f]{16}(\.\d+)?\.(pack|dir)$/;
 
 export interface Where {
   /** Things that were written by hand, and the works that they name. */
@@ -105,34 +105,41 @@ export interface Written {
 /** Writes the whole block into a folder. Files that are there already have the right name and are left alone. */
 export async function writeBlock(out: string, all: readonly Finished[]): Promise<Written> {
   mkdirSync(out, { recursive: true });
-  const put = (name: string, bytes: Uint8Array, end: string): string => {
-    const file = `${name}.${hashOf(bytes).slice(0, 16)}.${end}`;
-    if (!existsSync(join(out, file))) writeFileSync(join(out, file), bytes);
-    return file;
+  const keep = new Set<string>();
+  /** Writes the files of a pack, and gives back what their names begin with. */
+  const put = (name: string, files: readonly Uint8Array[], end: string): string => {
+    const hash = createHash('sha256');
+    for (const f of files) hash.update(f);
+    const first = `${name}.${hash.digest('hex').slice(0, 16)}`;
+    files.forEach((bytes, i) => {
+      const file = `${first}.${i}.${end}`;
+      keep.add(file);
+      if (!existsSync(join(out, file))) writeFileSync(join(out, file), bytes);
+    });
+    return first;
   };
+  const sizeOf = (files: readonly Uint8Array[]): number => files.reduce((n, f) => n + f.length, 0);
   const packs = all.flatMap((f) => (f.pack ? [{ ...f.pack, sets: [f.id] }] : []));
   const small = all.flatMap((f) => (f.made ? [f.made] : []));
   if (small.length) packs.push({ ...(await makePack(bind(small))), sets: small.map((m) => m.id) });
   const entries = packs
-    .map(({ bytes, sets, tiles, ...rest }) => {
-      const file = put(sets.length === 1 ? sets[0]! : 'small', bytes, 'pack');
-      const { head, records, pieces } = rest;
-      return { entry: { file, bytes: bytes.length, head, sets, records, pieces }, tiles };
+    .map(({ files, sets, tiles, ...rest }) => {
+      const file = put(sets.length === 1 ? sets[0]! : 'small', files, 'pack');
+      return { entry: { file, files: files.length, bytes: sizeOf(files), sets, ...rest }, tiles };
     })
     .sort((a, b) => (a.entry.file < b.entry.file ? -1 : 1));
-  const { bytes, frames } = await makeDirectory(entries.map((e) => e.tiles));
-  const directory = put('directory', bytes, 'dir');
+  const { files, frames } = await makeDirectory(entries.map((e) => e.tiles));
+  const directory = put('directory', files, 'dir');
   const block = makeBlock(
     directory,
     frames,
     entries.map((e) => e.entry),
   );
   writeFileSync(join(out, 'block.json'), JSON.stringify(block));
-  const keep = new Set([directory, ...entries.map((e) => e.entry.file)]);
   for (const f of readdirSync(out)) if (OURS.test(f) && !keep.has(f)) rmSync(join(out, f));
   return {
     files: keep.size + 1,
     tiles: entries.reduce((n, e) => n + e.tiles.length, 0),
-    bytes: entries.reduce((n, e) => n + e.entry.bytes, bytes.length),
+    bytes: entries.reduce((n, e) => n + e.entry.bytes, sizeOf(files)),
   };
 }

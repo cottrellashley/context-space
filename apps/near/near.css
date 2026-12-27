@@ -106,7 +106,8 @@ h1 input {
   font-style: italic;
 }
 .starts,
-.honest {
+.honest,
+.more {
   color: var(--soft);
   font-size: 16px;
 }
@@ -162,9 +163,13 @@ h2 button[aria-pressed='true'] span {
   overflow: visible;
 }
 .honest {
+  margin: 14px 0 0;
+}
+.starts {
+  margin: 8px 0 0;
+}
+.more {
   margin-top: 40px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
 }
 @media (max-width: 860px) {
   main {

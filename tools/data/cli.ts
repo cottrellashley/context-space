@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { parseArgs } from 'node:util';
 import { metres, moment, years } from '@hkp/contract';
-import { Block, lookAt, near, sayNear, sayNumber, saySpan } from '@hkp/data';
+import { Block, getWith, lookAt, near, sayLeft, sayNear, sayNumber, saySpan, sayValue } from '@hkp/data';
 import { readFrames } from './frames.ts';
 import { drafted } from './new.ts';
 import { finishAll, finishRecords, type Outcome } from './shop.ts';
@@ -84,10 +84,7 @@ async function around(place = '', date = ''): Promise<void> {
   if (!existsSync(join(options.out, 'block.json'))) throw new Error('Run "npm run data -- build" first.');
   const block = new Block(
     JSON.parse(readFileSync(join(options.out, 'block.json'), 'utf8')),
-    async (file, spot) => {
-      const bytes = readFileSync(join(options.out, file));
-      return spot ? bytes.subarray(spot[0], spot[0] + spot[1]) : bytes;
-    },
+    getWith((file) => readFileSync(join(options.out, file))),
   );
   const earth = readFrames(HERE.frames).get('earth')!;
   const event = {
@@ -97,18 +94,23 @@ async function around(place = '', date = ''): Promise<void> {
     when: moment(date),
   } as const;
   const view = lookAt(event, earth, { stretch: years(options.stretch) });
+  const more = new Map<string, number>();
   for (const { about, kind, best, count: n } of await near(block, earth, view, {
     each: Number(options.each),
   })) {
     say(`\n${about.name} (${n.toLocaleString('en-GB')} of the kind ${kind})`);
     for (const b of best) {
       const r = await block.record(b.pack, b.key);
-      const { of } = b.sort;
-      const value = of && b.value !== undefined ? `, ${sayNumber(b.value)}${of.unit ?? ''} ${of.name}` : '';
-      say(`  ${r.name}${value}, ${saySpan(b.from, b.to)}. ${sayNear(b, view)}`);
+      const value = sayValue(b);
+      say(`  ${r.name}${value && `, ${value}`}, ${saySpan(b.from, b.to)}. ${sayNear(b, view)}`);
     }
+    const left = sayLeft(about);
+    if (left) say(`  ${left}`);
   }
-  say(`\n${count(block.spent.requests, 'request')}, ${(block.spent.bytes / 1e3).toFixed(0)} kB`);
+  for (const g of block.gathered(view)) more.set(g.why, (more.get(g.why) ?? 0) + g.count);
+  for (const [why, n] of more)
+    say(`\nUp to ${count(n, 'more is', 'more are')} ${why} to be shown in this view`);
+  say(`\n${count(block.spent.parts, 'part')} of files, ${(block.spent.bytes / 1e3).toFixed(0)} kB`);
 }
 
 function begin(set = '', file = ''): void {

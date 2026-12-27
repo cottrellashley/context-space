@@ -1,4 +1,5 @@
 import { AU, dateOf, LIGHT_YEAR } from '@hkp/contract';
+import type { SetAbout } from './files.ts';
 
 /** Numbers of the block in words, for lists and for the agent. */
 const MONTHS = 'January February March April May June July August September October November December'.split(
@@ -31,6 +32,13 @@ export function saySpan(from: number, to: number): string {
   if (long < 1.01) return sayWhen(from + hair, long);
   const [a, b] = [sayWhen(from + hair), sayWhen(to - hair)];
   return a === b ? a : `${a} to ${b}`;
+}
+
+/** What of a source is not here, because nobody could place it. */
+export function sayLeft({ left }: SetAbout): string {
+  if (!left) return '';
+  const rows = `${sayNumber(left.rows)} ${left.rows === 1 ? 'row' : 'rows'} of it could not be placed`;
+  return left.part === undefined ? `${rows}.` : `${rows}, with ${sayNumber(left.part * 100)}% of all.`;
 }
 
 export function sayFar(metres: number): string {

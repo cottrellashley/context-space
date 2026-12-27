@@ -17,7 +17,7 @@ export function hold(into: Float64Array, i: number, from: Float64Array, k: numbe
 }
 
 /** How far a point is from box `i`, and nothing if it is inside. */
-export function away(boxes: Float64Array, i: number, x: number, y: number, z: number): number {
+export function away(boxes: Float32Array | Float64Array, i: number, x: number, y: number, z: number): number {
   const o = i * SIDES;
   const dx = Math.max(boxes[o]! - x, 0, x - boxes[o + 4]!);
   const dy = Math.max(boxes[o + 1]! - y, 0, y - boxes[o + 5]!);
@@ -26,5 +26,5 @@ export function away(boxes: Float64Array, i: number, x: number, y: number, z: nu
 }
 
 /** How many years a date is from box `i`, and nothing if it is inside. */
-export const awayInTime = (boxes: Float64Array, i: number, year: number): number =>
+export const awayInTime = (boxes: Float32Array | Float64Array, i: number, year: number): number =>
   Math.max(boxes[i * SIDES + 3]! - year, 0, year - boxes[i * SIDES + 7]!);

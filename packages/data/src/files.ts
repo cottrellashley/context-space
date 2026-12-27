@@ -4,31 +4,54 @@ import type { Columns } from './columns.ts';
 /**
  * What the compiler writes and the reader reads.
  *
- * `block.json` is the only file whose name stays the same. It names one directory and any number of packs, and all of
- * those have the hash of what is in them as their name. So they can be kept for ever once fetched, and a new set of data
- * changes no pack but its own.
+ * `block.json` is the only file whose name stays the same. All others have the hash of what is in them as their name. So
+ * they can be kept for ever once fetched, and a new set of data changes no pack but its own.
  *
  * A pack has tiles, then pages of records, then lists by which a record is found from its name, and a head. The
- * directory knows where every tile of every pack is in place, scale and time. It is cut into pages in the same way.
+ * directory knows where every tile of every pack is in place, scale and time. Both lie in files of no more than `FILE`
+ * bytes, and no part goes over the end of one.
  */
 export const FORMAT = 'block@1';
 /** The most records in a page, and lines in a page of the directory. */
 export const PAGE = 128;
 export const LEAF = 256;
+/**
+ * The most lines in the first page of a directory. With this many, a view of anything up to about 500,000 tiles takes four
+ * trips to the server from nothing: `block.json`, the first page, the pages under it, and the tiles.
+ */
+export const ROOT = 2048;
+/**
+ * The most bytes in a file. When a server cannot send parts, this is what it costs, and when a copy nearby has to be
+ * filled, this is what has to be fetched for it.
+ */
+export const FILE = 4 * 2 ** 20;
 
-/** Where something is in a file: how many bytes from its beginning, and how many bytes long. */
-export type Spot = readonly [at: number, size: number];
+/**
+ * Where something is in the files of a pack: in which of them, how many bytes from its beginning, how many bytes long, and
+ * the sum by which its packing can tell whether anything in it was changed.
+ */
+export type Spot = readonly [file: number, at: number, size: number, check: number];
+
+/** A list in the order of its first column, cut in parts if it is long. At `level` 0 the parts are what was looked for. */
+export interface Tree<K extends string | number> {
+  readonly level: number;
+  readonly list: readonly (readonly [first: K, spot: Spot])[];
+}
 
 export interface PackEntry {
+  /** The beginning of the names of its files. `battles.3558145d08c2064a` lies in `….0.pack`, `….1.pack` and so on. */
   readonly file: string;
+  readonly files: number;
   readonly bytes: number;
   readonly head: Spot;
   readonly sets: readonly string[];
+  readonly sorts: readonly Sort[];
   readonly records: number;
   readonly pieces: number;
 }
 export interface BlockFile {
   readonly format: typeof FORMAT;
+  /** The beginning of the names of its files, which end in `.dir`. */
   readonly directory: string;
   /** For each frame, the first page of its directory. */
   readonly frames: Readonly<Record<string, Spot>>;
@@ -64,6 +87,8 @@ export interface Source {
   readonly version?: string;
   /** The day on which it was read. */
   readonly read?: string;
+  /** When it came out. That is not when the things in it were so. */
+  readonly published?: string;
 }
 
 /** What there is to know of a whole set. */
@@ -76,17 +101,18 @@ export interface SetAbout {
   readonly source?: Source;
   /** What somebody has to know before they rely on it. */
   readonly mind?: string;
+  /** What is in the source and not here, because nobody could place it: so many rows, and so large a part of the whole. */
+  readonly left?: { readonly rows: number; readonly part?: number };
   readonly records: number;
   readonly pieces: number;
 }
 
 export interface PackHead {
   readonly sets: readonly SetAbout[];
-  readonly sorts: readonly Sort[];
-  /** Where each page of records is. Record `key` is on page `key / PAGE`. */
-  readonly pages: readonly Spot[];
-  /** Pages of `[id, key]` in the order of the alphabet, with the first id on each. */
-  readonly ids: readonly { readonly first: string; readonly spot: Spot }[];
+  /** Pages of records, by the key of the first one on each. */
+  readonly pages: Tree<number>;
+  /** Pages of `[id, key]` in the order of the alphabet, by the first id on each. */
+  readonly ids: Tree<string>;
   /** Names that records had before. */
   readonly moved?: Readonly<Record<string, string>>;
 }
@@ -105,7 +131,7 @@ export interface TileHead {
   /** In decimal years, and `null` where it is open. */
   readonly from: number | null;
   readonly to: number | null;
-  /** The year that the dates in the tile are counted from. */
+  /** The whole year that the dates in the tile are counted from. */
   readonly epoch: number;
   readonly count: number;
 }
@@ -117,14 +143,28 @@ export interface TileHead {
 export interface TileColumns extends Columns {
   /** Three for each piece, in metres from the middle of the tile. */
   readonly place: Float32Array;
-  /** In years from the epoch, and infinite where it is open. */
-  readonly since: Float32Array;
-  readonly until: Float32Array;
+  /**
+   * In years from the epoch, and infinite where it is open. Adding the epoch gives back the very number that was written,
+   * to the last digit. So where one thing ends and the next begins, both have the same date in every tile.
+   */
+  readonly since: Float64Array;
+  readonly until: Float64Array;
   /** The widest view, in metres, in which it is still shown. */
   readonly widestOf: Float32Array;
   /** The number of its record in the pack. */
   readonly key: Uint32Array;
+  /**
+   * Two for each piece, from the epoch: from when to when it was there for certain. Left out where that is all of its
+   * time. Where the second is not after the first, it was there at some moment that nobody knows.
+   */
+  readonly surely?: Float64Array;
+  /** Why there is no value: one of `GAPS`, counted from 1. 0 says that there is one. */
+  readonly gap?: Uint8Array;
 }
+
+/** Nobody knows it, or somebody does and does not say. Neither of them is a zero. */
+export const GAPS = ['unknown', 'withheld'] as const;
+export type Gap = (typeof GAPS)[number];
 
 /** The words of a tile. They come straight after it, and are fetched only when somebody wants to read them. */
 export interface TileWords {
@@ -154,7 +194,13 @@ export interface Kept {
   readonly values?: {
     readonly of: string;
     readonly steps: readonly (readonly (number | null)[])[];
+    /** For each step, why it has no number. */
+    readonly gaps?: readonly (Gap | null)[];
   };
+  /** For each step, its date in the words of the source, where a plain date would say more than is known. */
+  readonly dates?: readonly (string | null)[];
+  /** Since when people have known of it. That is not when it was so. */
+  readonly known?: string;
   /** More numbers by name, one for each step. */
   readonly numbers?: Readonly<Record<string, readonly (number | null)[]>>;
   /** Where its outline is in the pack. The rough one is for views in which it is small. */

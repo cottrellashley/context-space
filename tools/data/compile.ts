@@ -1,7 +1,8 @@
 import { createHash } from 'node:crypto';
-import { type Globe, metres, type Role, type Sure, stretchOf, type Vec3, yearOf, years } from '@hkp/contract';
-import { type Kept, type Outline, ROLES, type SetAbout, type Sort } from '@hkp/data';
+import { type Globe, metres, type Role, type Sure, type Vec3, years } from '@hkp/contract';
+import { GAPS, type Gap, type Kept, type Outline, ROLES, type SetAbout, type Sort } from '@hkp/data';
 import type { Pieces } from '@hkp/data/make';
+import { type Stay, stay } from './dates.ts';
 import { middleOf, outlineOf } from './outline.ts';
 import { type Folder, type Recipe, rolesOf, type Thing, type Where, wrongIn } from './recipe.ts';
 import { bytesOf, hashOf, type Lined, type Rings, type Table, tableOf } from './rows.ts';
@@ -29,7 +30,7 @@ export type Places = Map<
 >;
 
 /** Why a row was left out. */
-export type Reason = 'no id' | 'no name' | 'no place' | 'no date' | 'place not found' | 'twice';
+export type Reason = 'no id' | 'no name' | 'no place' | 'no date' | 'no number' | 'place not found' | 'twice';
 
 export interface Report {
   readonly rows: number;
@@ -73,7 +74,10 @@ interface Step {
   readonly from: number;
   readonly to: number;
   readonly spots: readonly (Spot | undefined)[];
+  readonly surely: Stay['surely'];
+  readonly words: string | undefined;
   readonly value: number;
+  readonly gap: Gap | undefined;
   readonly numbers: readonly number[];
   readonly line: number;
   readonly weight: number;
@@ -85,7 +89,7 @@ interface Draft {
   readonly id: string;
   readonly kind: string;
   readonly name: string;
-  readonly more: Pick<Kept, 'say' | 'tags' | 'page' | 'links'>;
+  readonly more: Pick<Kept, 'say' | 'tags' | 'page' | 'links' | 'known'>;
   readonly sure: Sure;
   readonly shape: Rings | undefined;
   readonly steps: Step[];
@@ -116,7 +120,10 @@ export async function compile({ id: set, path, recipe: told }: Folder, tools: To
   const { rows, columns, read } = prepared(tableOf(bytes, name), recipe);
 
   const left: Report['left'] = {};
-  const leave = (why: Reason, line: number, what: string): void => {
+  let [lost, unplaced] = [0, 0];
+  const leave: Leave = (why, line, what, amount = 0) => {
+    if (why !== 'twice') unplaced++;
+    lost += amount;
     const had = left[why];
     if (had) had.count++;
     else left[why] = { count: 1, first: `line ${line}${what && `: ${what}`}` };
@@ -137,6 +144,12 @@ export async function compile({ id: set, path, recipe: told }: Folder, tools: To
     else drafts.set(draft.id, draft);
   }
 
+  // how much of the whole could not be placed, for what can be added up
+  const adds = recipe.thing.counts && tools.shared.measures[recipe.thing.counts.of]?.adds;
+  let kept = 0;
+  if (!adds) lost = 0;
+  else for (const { steps } of drafts.values()) for (const s of steps) kept += s.value || 0;
+
   const built = build(set, recipe, [...drafts.values()], tools, leave);
   if (!built.records.length)
     throw new Error(`None of the ${read()} rows could be used. ${JSON.stringify(left)}`);
@@ -150,6 +163,7 @@ export async function compile({ id: set, path, recipe: told }: Folder, tools: To
     ...(recipe.mind && { mind: recipe.mind }),
     records: built.records.length,
     pieces: built.pieces.reduce((n, p) => n + p.from.length, 0),
+    ...(unplaced && { left: { rows: unplaced, ...(lost && { part: tidy(lost / (lost + kept))! }) } }),
   };
   return {
     ...{ id: set, about, source: hashOf(bytes) },
@@ -224,7 +238,7 @@ function prepared(
   };
 }
 
-type Leave = (why: Reason, line: number, what: string) => void;
+type Leave = (why: Reason, line: number, what: string, amount?: number) => void;
 
 /** Reads the part of a recipe that says what a row stands for, and gives back what does it for each row. */
 function readThing(
@@ -240,10 +254,10 @@ function readThing(
     if (/^[\d.,e]+\s*[a-zµ]+$/i.test(text) || text.includes('{')) return f(text);
     return sum(text, columns, words);
   };
-  const [id, kind, name, say, page, sure] = [
+  const [id, kind, name, say, page, sure, since] = [
     ...[f(thing.id), f(thing.kind), f(thing.name)],
-    ...[f(thing.say), f(thing.page), f(thing.sure ?? 'measured')],
-  ] as [Sum, Sum, Sum, Sum, Sum, Sum];
+    ...[f(thing.say), f(thing.page), f(thing.sure ?? 'measured'), f(thing.known)],
+  ] as [Sum, Sum, Sum, Sum, Sum, Sum, Sum];
   const tags = (thing.tags ?? []).map(f);
   const links = (thing.links ?? []).map((l) => ({ as: l.as, to: f(l.to) }));
   const roles = rolesOf(thing.where).map(([role, where]) => [role, readWhere(where, f, n, tools)] as const);
@@ -251,8 +265,15 @@ function readThing(
   if (onWay && thing.between !== 'moves') throw new Error('What goes along a path has "between": "moves"');
   const { when } = thing;
   const date = (text: string): Sum => (text.startsWith('date(') ? n(text) : f(text));
-  const [from, to] = typeof when === 'object' ? [date(when.from), date(when.to)] : [date(when), undefined];
+  const [from, to, within] =
+    typeof when === 'object'
+      ? [date(when.from), when.to === undefined ? undefined : date(when.to), when.within]
+      : [date(when)];
   const value = n(thing.counts?.is);
+  const missingAs = (word: string): Gap | undefined => {
+    const all = thing.counts?.missing ?? {};
+    return Object.hasOwn(all, word) ? all[word] : undefined;
+  };
   const numbers = Object.values(thing.numbers ?? {}).map(n);
   const [weight, widest, near, over] = [n(thing.weight), n(thing.widest), n(thing.closest), n(thing.over)];
 
@@ -260,10 +281,11 @@ function readThing(
     const called = name(row);
     const key = id(row);
     const drop = (why: Reason, what: Value = called ?? key): undefined =>
-      void leave(why, line, String(what ?? ''));
+      void leave(why, line, String(what ?? ''), toNumber(value(row)) || 0);
     if (key === undefined || !plainName(String(key))) return drop('no id');
     if (called === undefined) return drop('no name');
-    const time = stretch(from(row), to?.(row));
+    // an end that is told and empty is not known, and that is not the same as an end that is not told
+    const time = to && to(row) === undefined ? undefined : stay(from(row), to?.(row), within);
     if (!time) return drop('no date');
     const drawn = { shape, path };
     let lost: string | undefined;
@@ -276,25 +298,28 @@ function readThing(
       }
       return spots;
     };
-    const spots = spotsAt(0, time[0]);
+    const spots = spotsAt(0, time.from);
     if (!spots.some(Boolean)) return lost ? drop('place not found', lost) : drop('no place');
-    const what = value(row);
-    // a row that has nothing to count says nothing
-    if (thing.counts && what === undefined) return undefined;
+    // where there is no number, the recipe has to say what that means. It is never a zero
+    const told = value(row);
+    const what = toNumber(told);
+    const word = typeof told === 'string' ? told.trim() : '';
+    const gap = thing.counts && !isNumber(what) ? missingAs(word) : undefined;
+    if (thing.counts && !isNumber(what) && !gap) return drop('no number', word || called);
     const tagged = tags.map((t) => t(row)).filter((t) => t !== undefined);
     const linked = links.flatMap((l) => {
       const at = l.to(row);
       return at === undefined ? [] : [{ as: l.as, to: String(at) }];
     });
-    const [said, at] = [say(row), page(row)];
+    const [said, at, known] = [say(row), page(row), since(row)];
     const step = {
-      ...{ value: toNumber(what), numbers: numbers.map((g) => toNumber(g(row))) },
+      ...{ value: what, gap, numbers: numbers.map((g) => toNumber(g(row))) },
       ...{ weight: toNumber(weight(row)), widest: toMetres(widest(row)) },
       ...{ closest: toMetres(near(row)), over: toYears(over(row)), line },
     };
     // the points of a way are spread evenly over its time, so one for each day falls on its day
     const points = onWay && path ? path.length / 2 : 1;
-    const each = (time[1] - time[0]) / points;
+    const each = (time.to - time.from) / points;
     return {
       ...{ id: plainName(String(key)), kind: String(kind(row) ?? ''), name: String(called) },
       sure: (sure(row) ?? 'measured') as Sure,
@@ -303,32 +328,17 @@ function readThing(
         ...(tagged.length && { tags: tagged.map(String) }),
         ...(at !== undefined && { page: String(at) }),
         ...(linked.length && { links: linked }),
+        ...(known !== undefined && { known: String(known) }),
       },
       shape: shape?.length ? shape : undefined,
       steps: Array.from({ length: points }, (_, k): Step => {
-        const from = k ? time[0] + each * k : time[0];
-        const to = k === points - 1 ? time[1] : from + each;
-        return { ...step, from, to, spots: k ? spotsAt(k, from) : spots };
+        const from = k ? time.from + each * k : time.from;
+        const to = k === points - 1 ? time.to : from + each;
+        const surely = points > 1 ? ([from, to] as const) : time.surely;
+        return { ...step, from, to, surely, words: time.words, spots: k ? spotsAt(k, from) : spots };
       }),
     };
   };
-}
-
-/** From when to when, if it can be read. `*` is an open end. */
-function stretch(from: Value, to: Value): readonly [number, number] | undefined {
-  const read = (v: Value): readonly [number, number] | undefined => {
-    if (v === undefined) return undefined;
-    if (typeof v === 'number') return Number.isInteger(v) ? [v, v + 1] : [v, v];
-    try {
-      const [a, b] = stretchOf(v);
-      return [yearOf(a), yearOf(b)];
-    } catch {
-      return undefined;
-    }
-  };
-  const a = from === '*' ? ([-Infinity, -Infinity] as const) : read(from);
-  const b = to === '*' ? ([Infinity, Infinity] as const) : to === undefined ? a : read(to);
-  return a && b && b[1] >= a[0] ? [a[0], b[1]] : undefined;
 }
 
 /** Gives a place for a row, or the name of the one that it could not find, or nothing if the row has none. */
@@ -411,6 +421,9 @@ class Growing {
   readonly by: number[] = [];
   readonly from: number[] = [];
   readonly to: number[] = [];
+  readonly surely: number[] = [];
+  readonly gap: number[] = [];
+  rough = false;
   readonly radius: number[] = [];
   readonly key: number[] = [];
   readonly role: number[] = [];
@@ -477,6 +490,11 @@ function build(
       if (way === 'still') return s.to > s.from ? s.to : s.from + (lasts ?? 0);
       return steps[i + 1]?.from ?? (lasts === undefined ? s.to : s.from + lasts);
     });
+    // it was there for certain no longer than it was there at all
+    const surely = steps.map((s, i): Stay['surely'] => {
+      const last = way === 'still' && s.to > s.from ? s.surely[1] : ends[i]!;
+      return [s.surely[0], Math.min(last, ends[i]!)];
+    });
     if (!nameAt.has(d.name)) nameAt.set(d.name, names.push(d.name) - 1);
     const sort = sortOf(d.kind);
     const id = `${set}/${d.id}`;
@@ -504,6 +522,10 @@ function build(
           const long = ends[i]! - s.from;
           g.from.push(parts > 1 ? s.from + (long * k) / parts : s.from);
           g.to.push(parts > 1 ? s.from + (long * (k + 1)) / parts : ends[i]!);
+          const [first, last] = parts > 1 ? [g.from.at(-1)!, g.to.at(-1)!] : surely[i]!;
+          if (first > g.from.at(-1)! || last < g.to.at(-1)!) g.rough = true;
+          g.surely.push(first, last);
+          g.gap.push(s.gap ? GAPS.indexOf(s.gap) + 1 : 0);
           g.radius.push(spot.radius);
           g.key.push(key);
           g.role.push(role);
@@ -528,8 +550,10 @@ function build(
         values: {
           of: measure.id,
           steps: steps.map((s, i) => [ended(s.from), ended(ends[i]!), tidy(s.value)]),
+          ...(steps.some((s) => s.gap) && { gaps: steps.map((s) => s.gap ?? null) }),
         },
       }),
+      ...(steps.some((s) => s.words) && { dates: steps.map((s) => s.words ?? null) }),
       ...(words.length && {
         numbers: Object.fromEntries(words.map((w, k) => [w, steps.map((s) => tidy(s.numbers[k]!))])),
       }),
@@ -564,6 +588,8 @@ function build(
         to: Float64Array.from(g.to),
       },
       ...(g.moves && { by: Float64Array.from(g.by) }),
+      ...(g.rough && { surely: Float64Array.from(g.surely) }),
+      ...(g.gap.some(Boolean) && { gap: Uint8Array.from(g.gap) }),
       ...{ radius: Float32Array.from(g.radius), rank, over: see(seen.over)! },
       ...(close?.some((v) => v > 0) && { close }),
       ...{ key: Uint32Array.from(g.key), role: Uint8Array.from(g.role) },
@@ -642,7 +668,7 @@ function seenFrom(
   return { rank, over, close };
 }
 
-const ended = (year: number): number | null => (Number.isFinite(year) ? Number(year.toFixed(6)) : null);
+const ended = (year: number): number | null => (Number.isFinite(year) ? year : null);
 const tidy = (v: number): number | null => (isNumber(v) ? Number(v.toPrecision(9)) : null);
 
 /** The places of a record in one role. Steps that stay where they were are told once. */
@@ -690,6 +716,8 @@ export function hashOfMade({
       p.by,
       p.from,
       p.to,
+      p.surely,
+      p.gap,
       p.radius,
       p.rank,
       p.over,
