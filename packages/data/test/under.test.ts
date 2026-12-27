@@ -45,7 +45,9 @@ describe('a cell and a square of the page', () => {
       // many of them at the edges of the sides of the cube, and where the longitudes begin again
       const lon = k % 3 ? r(-180, 180) : Math.round(r(-4, 4)) * 45 + r(-1, 1) * 0.01;
       const lat = k % 5 ? r(-84, 84) : r(-1, 1) * 0.01 + (k % 2 ? 35.264 : 45);
-      const square = squareOf([lon, lat, r(least, most)], level, angle);
+      const own = squareOf([lon, lat, r(least, most)], level, angle);
+      // the page goes on beyond the edge of the plan, to the west and to the east
+      const square = { ...own, x: own.x + Math.round(r(-1.5, 1.5)) * 2 ** level };
       const cell = cellAt(upAt(lon, lat), Math.max(0, level + Math.floor(r(-3, 4))));
       if (!new Patch(square, angle, EARTH, 512, 2).shows(cell, { least, most }))
         missed.push(`${squareName(square)} ${cellName(cell)}`);
