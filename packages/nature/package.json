@@ -15,6 +15,7 @@
     "./coasts/*": "./src/data/coasts/*",
     "./heights.json": "./src/data/heights.json",
     "./heights.png": "./src/data/heights.png",
+    "./lakes.json": "./src/data/lakes.json",
     "./lines.json": "./src/data/lines.json",
     "./rivers.json": "./src/data/rivers.json",
     "./totals.json": "./src/data/totals.json",

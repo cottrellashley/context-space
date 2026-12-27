@@ -20,6 +20,40 @@ const at = (lon: number, lat: number): 'sea' | 'land' | 'lake' => {
   return is === 0 ? 'sea' : is === 1 ? 'land' : 'lake';
 };
 
+interface Lake {
+  readonly name: string;
+  readonly at: readonly [number, number];
+  readonly water: 'salt' | 'fresh';
+  readonly box?: readonly [number, number, number, number];
+  readonly source: string;
+}
+describe('the names of the lakes', () => {
+  const lakes: Lake[] = read('lakes');
+  it('are at spots that lie well inside a lake', () => {
+    for (const { name, at: spot } of lakes)
+      for (const [dx, dy] of [
+        [0, 0],
+        [0.01, 0],
+        [-0.01, 0],
+        [0, 0.01],
+        [0, -0.01],
+      ] as const)
+        expect(at(spot[0] + dx, spot[1] + dy), name).toBe('lake');
+    expect(new Set(lakes.map((l) => l.name)).size).toBe(lakes.length);
+  });
+  it('have a source, and a box round their own spot where one lake has several names', () => {
+    const sources = read('sources');
+    for (const { name, at: spot, box, source } of lakes) {
+      expect(sources[source], name).toBeDefined();
+      if (!box) continue;
+      const own = lakes.filter(
+        (l) => l.box && spot[0] > l.box[0] && spot[1] > l.box[1] && spot[0] < l.box[2] && spot[1] < l.box[3],
+      );
+      expect(own.map((l) => l.name)).toEqual([name]);
+    }
+  });
+});
+
 describe('the fine coasts', () => {
   it('have small islands and narrow water where they are', () => {
     const land = {

@@ -59,6 +59,51 @@
    "cite": "Tree line, Wikipedia, table of alpine tree lines",
    "url": "https://en.wikipedia.org/wiki/Tree_line",
    "read": "part"
+  },
+  "wiki-salinity": {
+   "cite": "Wikipedia, List of bodies of water by salinity, read December 2026",
+   "url": "https://en.wikipedia.org/wiki/List_of_bodies_of_water_by_salinity",
+   "read": "part"
+  },
+  "central-asia-salt-2021": {
+   "cite": "Large saline lakes of Central Asia, Zoological Institute of the Russian Academy of Sciences, 2021",
+   "url": "https://zin.ru/labs/brackish/pdfs/2021/Large_saline_lakes_of_Central_Asia.pdf",
+   "read": "part"
+  },
+  "williams-salt-lakes-2008": {
+   "cite": "Salt lakes: values, threats and future, chapter kept by the Zoological Institute of the Russian Academy of Sciences, 2008",
+   "url": "https://www.zin.ru/labs/brackish/pdfs/2008/Salt_lakes_values,_threats_and_future.pdf",
+   "read": "part"
+  },
+  "alonso-2019": {
+   "cite": "Alonso, on salt lakes of Mongolia, Aral 2019 conference",
+   "url": "https://zin.ru/conferences/Aral2019/PDFs/Alonso.pdf",
+   "read": "part"
+  },
+  "fao-african-lakes": {
+   "cite": "FAO, on the lakes and rivers of Africa, AC751E",
+   "url": "https://www.fao.org/4/ac751e/AC751E03.htm",
+   "read": "part"
+  },
+  "manych-2013": {
+   "cite": "Hydrological and hydrochemical characteristics of lake Manych-Gudilo water, measured in 2010 to 2013",
+   "url": "https://cyberleninka.ru/article/n/hydrological-and-hydrochemical-characteristics-of-lake-manych-gudilo-water",
+   "read": "part"
+  },
+  "limfjord-2007": {
+   "cite": "Poulsen, Holm and MacKenzie, on the fisheries of the Limfjord, Fisheries Research 2007",
+   "url": "https://vbn.aau.dk/ws/portalfiles/portal/62749374/Poulsen_Holm_MacKenzie_Fish.Res.2007.pdf",
+   "read": "part"
+  },
+  "iaglr-lakes": {
+   "cite": "International Association for Great Lakes Research, profiles of large lakes",
+   "url": "https://iaglr.org/lakes/",
+   "read": "part"
+  },
+  "wiki-salt-lakes": {
+   "cite": "Wikipedia, the articles on Khyargas Nuur, Siling Lake, Zhari Namco, Tangra Yumco, Ang Laren Lake, Lake Ayakkum, Lake Hala, Ebi Lake, Lake Kulunda, Lake Chany, Mar Chiquita Lake, Lake Poopó and Lake Milh, and the List of saltwater lakes of China, read December 2026",
+   "url": "https://en.wikipedia.org/wiki/Salt_lake",
+   "read": "part"
   }
  }
 }
