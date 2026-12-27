@@ -47,5 +47,5 @@
 .mind-small .rule-line::-webkit-slider-runnable-track { height: 26px; }
 .mind-small .rule-line::-webkit-slider-thumb { margin-top: 4.5px; }
 .mind-small .rule-said { display: none; }
-.mind-small .rule-changed .rule-said { display: flex; }
+.mind-small .rule-told .rule-said { display: flex; }
 .tether { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }

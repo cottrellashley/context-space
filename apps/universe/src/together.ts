@@ -33,6 +33,7 @@ const BY_TAG: readonly (readonly [tag: string, subject: string])[] = [
   ['geology', 'rocks'],
   ['astronomy', 'stars'],
   ['chemistry', 'inorganic'],
+  ['mathematics', 'geometry'],
   ['philosophy', 'thinkers'],
   ['war', 'ir'],
   ['battle', 'ir'],

@@ -46,6 +46,8 @@ button:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
   #here { display: contents; }
   #here h2, #here p { margin-left: 16px; margin-right: 60px; position: relative; }
   #here h2 { padding-top: 10px; }
+  /* the words go round the map, where that lies on the line between the two worlds */
+  #here::before { content: ""; position: static; float: right; width: var(--map-corner-w, 0); height: var(--map-corner-h, 0); background: none; }
   #date { left: 16px; right: 16px; top: auto; bottom: 106px; text-align: left; }
   #date b { font-size: 25px; margin-left: -4px; }
   #date span { padding: 0; margin: 0; }

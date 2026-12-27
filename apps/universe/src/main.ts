@@ -8,7 +8,7 @@ import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { Divide, fieldOf, MindPanel, ruleOf, Tether } from '@hkp/border';
-import { MIND, read } from '@hkp/core';
+import { type Asset, MIND, read } from '@hkp/core';
 import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
@@ -1280,17 +1280,20 @@ function onGround(): { readonly name: string; readonly say: string } | undefined
   if (eye.high < 0.9) return s.leaf;
   return { name: eye.high < 40 ? s.ground : s.name, say: s.say };
 }
+/** What was picked, while that is in view. A subject of the mind is seen here in something that it studies. */
+function inView(): Asset | undefined {
+  const about = seenOf(universe.state.picked);
+  return universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
+}
 function heading(): { readonly name: string; readonly say: string } {
+  const a = inView();
   const low = onGround();
-  if (low) return low;
+  if (low) return a && !eye.trip ? { name: a.name, say: a.say ?? '' } : low;
   const { object, picked } = universe.state;
   // on the way to something it is already named, unless the way there leads past other things
   if (eye.trip && (picked === undefined || eye.place.id !== object || eye.trip.to !== object))
     return telling(moment());
   if (said && !eye.trip) return said;
-  // a subject of the mind is seen here in something that it studies, and only while that is in view
-  const about = seenOf(picked);
-  const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
 platesFrom(async () => (await import('@hkp/assets/plates')).default as unknown as Plates);
@@ -1535,10 +1538,15 @@ function layMap(): void {
   const across = (tall * wide) / (height - (narrow ? 112 : 92));
   const beside = here.width < w - 40;
   const above = here.height < height - 40;
-  const right = beside ? here.right - all.left - across / 2 : w - across - (phone ? (above ? 46 : 10) : 30);
+  // most of it is on the side of the universe, where there is more room
+  const right = beside ? here.right - all.left - across * 0.9 : w - across - (phone ? (above ? 46 : 10) : 30);
   const foot = above ? here.top - all.top + tall / 2 : height - (phone ? 104 : 92);
   // how far the map reaches into the mind, with the thickness of it
-  $('#open').style.setProperty('--map-over', `${beside ? across / 2 + tall * 0.12 : 0}px`);
+  $('#open').style.setProperty('--map-over', `${beside ? across * 0.1 + tall * 0.12 : 0}px`);
+  // and how much of the corner of the universe it takes when that is below the mind, for the words to go round it
+  const taken = above && !beside && !map.large ? [w - right + 8, tall / 2 + 8] : [0, 0];
+  $('#open').style.setProperty('--map-corner-w', `${taken[0]}px`);
+  $('#open').style.setProperty('--map-corner-h', `${taken[1]}px`);
   map.room = {
     large: [(w - wide) / 2, narrow ? 8 : 14, wide, height - (narrow ? 112 : 92)],
     // beside a narrow universe the date stands at the foot, and the map stands on it
@@ -1588,9 +1596,10 @@ function tell(dt = 0): void {
   const id_ = withNow();
   $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
   const idea = ideaFor(universe, id_);
-  $('#here .to-rule').hidden =
-    !!eye.trip || !!onGround() || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
-  $('#here .to-mind').hidden = !!eye.trip || !!onGround() || !idea || idea === universe.state.picked;
+  // the ground has no other sides of its own
+  const ground = !!onGround() && !inView();
+  $('#here .to-rule').hidden = !!eye.trip || ground || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
+  $('#here .to-mind').hidden = !!eye.trip || ground || !idea || idea === universe.state.picked;
   write(
     '#here .touch',
     acted > 2 || eye.trip
