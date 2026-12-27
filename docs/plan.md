@@ -6,12 +6,12 @@ This is the build order for the vision in [vision.md](vision.md), with the decis
 
 The first two stages settle what is wanted, using previews that will be thrown away. Everything from stage 3 onward is built from the ground up. No dates are set.
 
-1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, drawn 3D on a phone, one journey from the mini-map into the open world, the small chart and its disc of kinds, the universe and the mind open together, one person added to the world as data alone, a speed of time that follows the view, and one thing seen in the universe, in mathematics and in the mind, one zoom that generates what it meets, and the state of the whole universe read straight from a date.
+1. **React to working models.** Quick previews show one idea at a time to react to. Small experiments answer the hard technical questions: one mapping for the space and the field, physics beside a clock that can be scrubbed, switching the subject, drawn 3D on an ordinary laptop, one journey from the mini-map into the open world, the small chart and its disc of kinds, the universe and the mind open together, one person added to the world as data alone, a speed of time that follows the view, and one thing seen in the universe, in mathematics and in the mind, one zoom that generates what it meets, and the state of the whole universe read straight from a date.
    - Done when every conflict in the laws has been tried in a working model.
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
 3. **Build the engine core from scratch.** It is a block universe: given any date, it returns the state of everything, without playing through what came before. On top of that is one view (scale, time, the chosen object and the lens), assets with coordinates, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Only code and data that proved themselves are carried over.
-   - Done when any date gives the same universe from whichever side it is reached, when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on a real phone.
+   - Done when any date gives the same universe from whichever side it is reached, when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on an ordinary laptop.
 4. **Prove it on the Earth, from continents to one life.** The view is centred on the Earth, and opens out to the young Solar System before the Earth exists. One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
    - Done when all three can be watched at a speed that suits them, his path can be followed from Boston to Philadelphia by way of London and Paris, and someone else can be followed away from Albany.
 5. **Finish one of each kind.** A planet, a star with its whole life, a cell, an animal, a brain, a city, a person, an event and a mathematical object, all to the same standard and each able to take its facts from a record.
@@ -21,7 +21,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 7. **Fill the world with data.** In space, the short list of chosen things is finished, each with its history and something to read. On the Earth, records come in by kind, and each new lens brings its own. Chosen places get hand-made detail.
    - Done when a kind can be added without a change to the engine, and what is unknown is marked. After that it keeps growing.
 8. **Bring in the pages.** They are half of the project and work as a website of their own. The top bar and the original lesson layout come back first, with the one mini-map at the top right. What surrounds the lessons is designed again so that it is far more intuitive, and that design is agreed before it is built. They also open beside the universe as side pages. Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
-   - Done when a new person on a phone gets from home to a lesson in three touches and back up in two.
+   - Done when a new person gets from home to a lesson in three clicks and back up in two.
 9. **Open the mind, with mathematics inside it.** It can be open beside the universe, with no limits on either, and the concept in view joins them. The first thing shown passing between them goes through one sense. Mathematics opens as a map inside the mind in the same step, with mathematical physics joined to the universe. The kite comes first with all three sides, and then the electron and pi with no new code. Ideas are linked to the people and places they came from.
    - Done when a person can cross and come back, always knows which world they are in, and can say what changed on the way.
 10. **Show what it all stands on.** Zooming out past everything reaches the loop of matter, mathematics and mind.
@@ -48,6 +48,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 
 - Zooming moves closer or further away, and dragging along a line moves through time. Zooming all the way out reaches the question of what it all stands on.
 - The universe is a block: all of space and time at once. A person moves only the view.
+- It is made for browsers on a computer, Macs and PCs alike. Mobile is set aside for now and may come later.
 - The repository is the only home for plans, code and assets. Each piece of work has its own git worktree and branch, arrives as a pull request, and is reviewed on its Vercel preview.
 - The Vercel site is the real copy of the site.
 
@@ -62,7 +63,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 ## Rules that hold throughout
 
 - The three axes are settled: scale, complexity and time. Whether the pile of ages stays is open, in conflict C2 of the laws.
-- Everything must be readable at a glance, on a phone first.
+- Everything must be readable at a glance.
 - The world keeps a drawn look, now in three dimensions. How it is lit is open, in conflict C1 of the laws. The Space is never laid out as circles or hills.
 - Nothing that teaches is made up. It comes from the sources and says which.
 - A plate is a subject people can study, not a claim about the world.

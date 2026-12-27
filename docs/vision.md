@@ -109,6 +109,8 @@ It is not a sandbox. In space games such as Universe Sandbox, people make things
 | The world of the mind | What people sense, think and make. It can be open beside the universe, and the concept you are looking at joins them. |
 | Mathematics | A map inside the mind. Its circled part holds the rules that things follow. They also generate the world as you zoom in, and drive the simulations in lessons. |
 
+It is made for browsers on a computer, Macs and PCs alike. Mobile may come later.
+
 It is a platform because these parts share one body of knowledge and keep growing with it. What exists today is the beginning.
 
 ## What exists today
@@ -150,7 +152,7 @@ For learning a subject there are three places to stop, with one continuous zoom 
 Three rules hold at every level:
 
 - **Movement is continuous.** Going deeper is a zoom or a change of shape, never a jump to an unrelated page.
-- **There is one picture on the screen at a time.** It can be read at a glance, on a phone first.
+- **There is one picture on the screen at a time.** It can be read at a glance.
 - **You always know where you are.** The way back up is as clear as the way down.
 
 ### Plates open on their map
@@ -217,12 +219,12 @@ It has three jobs:
 
 - The field carries meaning. It is denser where ideas are strongly related and calm where they are not. The 331 connections between plates already give it something real to follow.
 - It is drawn in the site's own hand, as fine ink lines, and stays behind everything. Nothing slides over the chart.
-- It responds gently to the pointer or a touch, so the space feels alive before anything is clicked.
+- It responds gently to the pointer, so the space feels alive before anything is clicked.
 - It stays quiet behind text, and it holds still for people who have asked their device to reduce motion.
 
 ### More room on the screen
 
-Objects, labels and panels get smaller so the screen feels larger. The space this frees belongs to the field, which makes the emptiness useful. Text people need to read stays at a comfortable size, and small objects keep a generous area to tap.
+Objects, labels and panels get smaller so the screen feels larger. The space this frees belongs to the field, which makes the emptiness useful. Text people need to read stays at a comfortable size, and small objects keep a generous area to click.
 
 ## The map: regions that overlap
 
