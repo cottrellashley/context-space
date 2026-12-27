@@ -2,7 +2,6 @@ import { seeded } from '@hkp/engine';
 import { add, ball, bead, Maker, type Piece, type Tint, times, unit, type Vec } from '@hkp/solid';
 import type { Level } from '../level.ts';
 import { type Copy, frame, many, pip, tubeOf } from './build.ts';
-import { grows } from './chance.ts';
 
 /**
  * The atoms of the four bases where they lie flat in a pair, in ångströms, as agreed by Olson and others in 2001. The
@@ -176,8 +175,9 @@ export const atoms: Level = {
   say: 'Carbon, nitrogen, oxygen and phosphorus, held by the electrons they share. The hydrogen is left out.',
   sure: 'measured',
   unit: 1e-10,
+  // a ball is only how large an atom is. From close by it goes, and the clouds of the electrons are left
   from: 60,
-  to: 3.2,
+  to: 3.6,
   named: 17,
   words: [{ name: 'Carbon', at: [0, 0, 0.6], from: 11, to: 5 }],
   begin(seed) {
@@ -190,19 +190,15 @@ export const atoms: Level = {
     });
     return ({ tall }) => {
       const reach = Math.max(6, tall * 1.6);
-      // from close by they open like shells, until only the clouds of their electrons are left
-      const how = [grows(13, 4.6, tall) * 2, 1, 0, 0] as const;
-      if (how[0] > 1.99) return [];
-      const skin = how[0] ? 'glass' : 'plain';
       return [
         ...sets.map((s): Piece => {
           const beyond = s.far.findIndex((r) => r > reach);
           return {
-            ...{ shape: tall < 14 ? bead : pip, wash: LOOK[s.kind], fine: 0.75, skin, how },
+            ...{ shape: tall < 14 ? bead : pip, wash: LOOK[s.kind], fine: 0.75 },
             many: { ...s.many, count: beyond < 0 ? s.many.count : beyond },
           };
         }),
-        { shape: ball, size: SIZE.C, wash: LOOK.C, skin, how },
+        { shape: ball, size: SIZE.C, wash: LOOK.C },
       ];
     };
   },

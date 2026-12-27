@@ -130,7 +130,7 @@ export const kernel: Level = {
           wash: ['mind', 'paper', 0.25],
           line: 'mind',
           skin: 'glass',
-          how: [0.55, 1, 0, 0],
+          how: [0.55, 1, 0.035, 0],
           outline: 1.2,
         },
         {
@@ -140,7 +140,7 @@ export const kernel: Level = {
           wash: ['mind', 'paper', 0.5],
           line: 'mind',
           skin: 'glass',
-          how: [0.6, 1, 0, 0],
+          how: [0.6, 1, 0.035, 0],
           outline: 0.6,
         },
         {

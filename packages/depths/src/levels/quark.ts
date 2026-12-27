@@ -30,7 +30,7 @@ export const quark: Level = {
       const page = Math.log2(tall);
       let count = 0;
       const pairs: Record<string, Copy[]> = { hot: [], life: [], sea: [] };
-      const first = Math.ceil((OUTER - page) * EACH);
+      const first = Math.ceil((-OUTER - page) * EACH);
       const last = Math.floor((INNER - page) * EACH);
       for (let k = first; k <= last; k++) {
         // so far out it is, as a power of two, and so large on the page

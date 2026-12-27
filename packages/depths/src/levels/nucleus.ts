@@ -1,4 +1,4 @@
-import { add, ball, bead, GRAIN, type Mat, type Piece, times, turned, unit, type Vec } from '@hkp/solid';
+import { add, ball, bead, GRAIN, type Piece, times, turned, unit, type Vec } from '@hkp/solid';
 import type { Level } from '../level.ts';
 import { type Copy, many } from './build.ts';
 import { anywhere, grows, roll } from './chance.ts';
@@ -90,10 +90,11 @@ export const nucleus: Level = {
         { grains, count, wash: 'warm', width: 2.2 },
       ];
       // the first one opens, and then only what is in it is left
-      if (tall > 1.7)
+      const open = grows(9, 2.4, tall);
+      if (open < 1)
         pieces.push({
-          ...{ shape: ball, size, wash: 'hot', skin: 'glass' },
-          how: [grows(8.5, 1.9, tall) * 2, 1, 0, 0],
+          ...{ shape: ball, size, wash: 'hot', skin: open ? 'glass' : 'plain' },
+          ...{ how: [open * 2, 1, 0, 0], outline: Math.max(0, 1 - open * 5) },
         });
       return pieces;
     };
@@ -103,6 +104,8 @@ export const nucleus: Level = {
 /** The three colours that quarks can have. They have nothing to do with light: together they come to nothing. */
 const COLOURS = ['hot', 'life', 'sea'] as const;
 const PAIRS = 15;
+/** A gluon is drawn as a coil, as physicists draw it: so many times round, and in so many strokes. */
+const [ROUND, COIL] = [9, 108];
 /** Where the middle of the proton is from the quark that the reader goes to. */
 const MIDDLE: Vec = [0.26, -0.22, -0.3];
 
@@ -113,14 +116,14 @@ export const proton: Level = {
   sure: 'drawn',
   unit: 1e-15,
   from: 7,
-  to: 0.0045,
+  to: 0.1,
   named: 3.2,
   words: [
     { name: 'Up quark', at: [0.05, 0.12, 0.1], from: 2.4, to: 0.7 },
     { name: 'Down quark', at: [0.62, -0.5, -0.1], from: 2.4, to: 1.1 },
   ],
   begin(seed) {
-    const strings = new Float32Array(3 * 72 * GRAIN);
+    const strings = new Float32Array(3 * COIL * GRAIN);
     let version = 0;
     return ({ tall, sec, turn }) => {
       // the other two go round in the proton as seen from the first one
@@ -151,14 +154,13 @@ export const proton: Level = {
         const far = Math.hypot(...way) || 1e-6;
         const along = times(way, 1 / far);
         const [u, v] = across(along);
-        // a gluon is drawn as a coil, as physicists draw it
-        for (let k = 0; k < 72; k++) {
+        for (let k = 0; k < COIL; k++) {
           const at = (s: number): Vec => {
-            const w = s * 9 * 2 * Math.PI + sec * 3 + i;
+            const w = s * ROUND * 2 * Math.PI + sec * 3 + i;
             const wide = 0.052 * Math.sin(Math.PI * Math.min(1, s * 1.05 + 0.02)) ** 0.5;
             return add(add(add(q, way, s), u, Math.cos(w) * wide), v, Math.sin(w) * wide);
           };
-          const [p, r] = [at(k / 72), at((k + 1) / 72)];
+          const [p, r] = [at(k / COIL), at((k + 1) / COIL)];
           const d = add(r, p, -1);
           const long = Math.hypot(...d);
           strings.set(
@@ -187,7 +189,7 @@ export const proton: Level = {
         {
           ...{ shape: ball, at: MIDDLE, size: PROTON, wash: ['hot', 'paper', 0.45], skin: 'glass' },
           // it is open towards the reader, and far enough for all three to be seen
-          how: [0.62 + Math.max(0, open) * 0.4 + grows(1.2, 0.35, tall) * 1.4, 1, 0, 0],
+          ...{ how: [0.62 + Math.max(0, open) * 0.4 + grows(1.2, 0.35, tall) * 1.4, 1, 0, 0], outline: 0 },
         },
         { grains: strings, count: n, wash: 'warm', width: Math.min(5, Math.max(1.3, 1.9 / Math.sqrt(tall))) },
         ...COLOURS.map(
@@ -217,4 +219,3 @@ export function across(way: Vec): readonly [Vec, Vec] {
   ]);
   return [u, [way[1] * u[2] - way[2] * u[1], way[2] * u[0] - way[0] * u[2], way[0] * u[1] - way[1] * u[0]]];
 }
-export type { Mat };

@@ -86,7 +86,7 @@ function sheet(grains: Float32Array, tall: number, metres: number, sec: number):
       }
     }
   }
-  return { grains, count, wash: 'maths', width: 1.1 };
+  return { grains, count, wash: 'ink', width: 0.9 };
 }
 
 export const space: Level = {
@@ -115,7 +115,7 @@ export const planck: Level = {
   sure: 'unknown',
   unit: PLANCK,
   from: 1500,
-  to: 0.35,
+  to: 0.3,
   named: 60,
   begin(seed) {
     const grains = new Float32Array(MOST * GRAIN);

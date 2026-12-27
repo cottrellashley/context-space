@@ -17,11 +17,11 @@ import { grows, roll } from './chance.ts';
 import { atomsRound, BONDS } from './dna.ts';
 
 /** So many strokes make up the cloud, and so many places are kept for them to come and go in. */
-const [STROKES, POOL] = [2700, 7000];
+const [STROKES, POOL] = [4200, 9000];
 /** The cloud is made in balls, each half as wide as the one before, so that there is enough of it at every size. */
 const [WIDEST, BALLS] = [5.6, 10];
 /** The atoms round this one have a cloud as well, with fewer strokes. They are drawn as far as so many ångströms. */
-const [OTHERS, AROUND] = [150, 5.2];
+const [OTHERS, AROUND] = [240, 5.2];
 /** The strokes go round the line that stands on the plane of the bonds. */
 const UP = unit(cross(add(BONDS[1]!, BONDS[0]!, -1), add(BONDS[2]!, BONDS[0]!, -1)));
 
@@ -94,7 +94,7 @@ export const cloud: Level = {
     };
     return ({ tall, turn, sec, px }) => {
       for (const s of [...sorts, pale]) s.clear();
-      const half = tall * 0.0056;
+      const half = tall * 0.0074;
       // the ball that just fills the page, and the next one in it
       const size = Math.max(0, Math.log2((2 * WIDEST) / (tall * 1.25)));
       const at = Math.min(BALLS - 1, Math.floor(size));
@@ -124,7 +124,7 @@ export const cloud: Level = {
           }
         });
       }
-      const width = Math.min(1.9, 1 + px / 900);
+      const width = Math.min(2, 1.15 + px / 700);
       return [pale.piece(width), ...sorts.map((s) => s.piece(width))];
     };
   },
