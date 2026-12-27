@@ -3,6 +3,7 @@ import {
   frameAt,
   fromLonLat,
   grown,
+  hands,
   inFrame,
   Land,
   type LonLat,
@@ -57,8 +58,8 @@ const EACH = 12;
  * Numbers for each point of the ground: 3 place, 3 normal, 4 cover, how far the bank is, how soft the borders are, 4 for what is
  * bare, and for the rivers 4 for how far the middle is and 4 for half the width.
  */
-const PARTS = [3, 3, 4, 2, 4, 4, 4] as const;
-const POINT = 24;
+const PARTS = [3, 3, 4, 3, 4, 4, 4] as const;
+const POINT = 25;
 /** From so many pixels on a thing is drawn with all its leaves, and below so many without an outline. */
 const [FINE, SMALL] = [110, 7];
 /** What lies round the tree over the spot is left free. */
@@ -126,7 +127,10 @@ export class Ground {
   readonly came: Promise<void> = gather().then((found) => {
     this.#known = {
       ...found,
-      land: new Land(found.nature, { known: () => [{ at: this.#around(this.#spot), wide: FREE }] }),
+      land: new Land(found.nature, {
+        hands: hands(found.nature),
+        known: () => [{ at: this.#around(this.#spot), wide: FREE }],
+      }),
     };
   });
   get ready(): boolean {
@@ -227,7 +231,7 @@ export class Ground {
       return kept;
     }
     const { gl } = this.#chip;
-    const { n, at, cover, soft, bank, bare, aside, half } = tile.ground;
+    const { n, at, cover, soft, bank, shore, bare, aside, half } = tile.ground;
     const g = new Float32Array(NET * NET * POINT);
     const inner = (v: number): number => clamp(v - 1, 0, n - 1);
     const p = (i: number, j: number, c: number): number =>
@@ -250,6 +254,7 @@ export class Ground {
             ...[0, 1, 2, 3].map((q) => cover[c + q]! / 255),
             clamp(bank[a * n + b]!, -1e6, 1e6),
             soft[a * n + b]! / 255,
+            clamp(shore[a * n + b]!, -1e6, 1e6),
             ...[0, 1, 2, 3].map((q) => bare[c + q]! / 255),
             ...[0, 1, 2, 3].map((q) => clamp(aside[c + q]!, -1e6, 1e6)),
             ...[0, 1, 2, 3].map((q) => half[c + q]!),
@@ -583,10 +588,9 @@ export class Ground {
     const look = (): readonly Tile[] =>
       known.land.look({
         ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
-        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees },
+        ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees, whole: this.whole },
       });
-    let tiles = look();
-    for (let i = 0; this.whole && known.land.missing && i < 900; i++) tiles = look();
+    const tiles = look();
     this.#level(tiles, o.at, high);
     this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();

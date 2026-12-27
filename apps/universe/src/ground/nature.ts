@@ -102,10 +102,12 @@ export interface Found {
   dry(lon: number, lat: number): boolean;
 }
 export async function gather(): Promise<Found> {
-  const [settings, kinds, zones] = await Promise.all([
+  const [settings, kinds, zones, coasts] = await Promise.all([
     import('@hkp/nature/settings.json'),
     import('@hkp/nature/kinds.json'),
     import('@hkp/nature/zones.json'),
+    // the same coasts as on the globe
+    import('../../../../packages/assets/src/earth/data/today.json'),
   ]);
   // what the tables say is checked where they are written, by tools/nature/check.ts
   const all = {
@@ -131,7 +133,7 @@ export async function gather(): Promise<Found> {
   };
   const byName = new Map(all.kinds.map((k) => [k.id, k]));
   return {
-    nature: wholeEarth(drawn),
+    nature: wholeEarth(drawn, coasts.default),
     looks,
     scene: (lon, lat, year) => {
       const found = settingAt(all, { lon, lat, year: Math.min(year, 2025) });
