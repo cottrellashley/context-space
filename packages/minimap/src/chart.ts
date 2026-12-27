@@ -351,6 +351,8 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
       // its subjects are points until there is room for their names
       for (const f of a < 0.75 ? s.fields : []) {
         if (f.id === 'mathematics' || ago > f.from) continue;
+        // none of them stands in the name of the mind
+        if (a < 0.25 && f.at[0] < 0.6 && f.at[1] < 0.36) continue;
         const p = bend(inside(places.mind, f.at));
         c.beginPath();
         c.arc(p[0], p[1], 1.25, 0, Math.PI * 2);
@@ -580,11 +582,11 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
       stroke(inks.maths, 0.9, far * grown);
     });
     if (minds > 0.01) {
-      const [tx, ty] = world([W - 7, 97]);
+      const [tx, ty] = world([W - 7, 94]);
       const there = { align: 'right', alpha: far * minds * quiet('') } as const;
       write('Culture', [tx, ty], { ...there, font: caps(11.5), colour: inks.muted, space: 0.4 });
-      write('matter', [tx, ty + 11], { ...there, font: italic(10), colour: inks.muted });
-      write('that means', [tx, ty + 21.5], { ...there, font: italic(10), colour: inks.muted });
+      write('matter', [tx, ty + 10.5], { ...there, font: italic(10), colour: inks.muted });
+      write('that means', [tx, ty + 20.5], { ...there, font: italic(10), colour: inks.muted });
     }
     if (scale > 0.6) {
       // a mark for every hundred thousand times

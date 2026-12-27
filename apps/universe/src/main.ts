@@ -1626,6 +1626,14 @@ addEventListener('popstate', () => {
   side.came();
 });
 
+/** What is on the page when the Earth is so near that it is the ground, or something that lives there, or what that is made of. */
+function nearType(across: number): string | undefined {
+  if (eye.trip || eye.place.id !== 'earth' || (universe.state.picked ?? 'earth') !== 'earth')
+    return undefined;
+  if (across > 2e5) return undefined;
+  if (across > 3e-3) return 'lands';
+  return across > 1e-7 ? 'cells' : 'particles';
+}
 function tell(dt = 0): void {
   const { id } = eye.place;
   const out: PlaceId = eye.high > 7e22 ? 'universe' : eye.high > 2e18 && id !== 'galaxy' ? 'galaxy' : id;
@@ -1633,6 +1641,7 @@ function tell(dt = 0): void {
   const held = thereIs(id, is.ago) ? out : id;
   const reads = site.view;
   if ($('#open').dataset.opens) return;
+  const across = (eye.high * shorter()) / focal;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
     at: reads
@@ -1645,7 +1654,8 @@ function tell(dt = 0): void {
             ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
             : []),
         ],
-    across: (eye.high * shorter()) / focal,
+    across,
+    on: reads ? undefined : nearType(across),
     world: reads
       ? (worldOf(reads.subject && inMind(reads.subject)) ?? 'mind')
       : (worldOf(universe.state.picked) ?? 'matter'),
