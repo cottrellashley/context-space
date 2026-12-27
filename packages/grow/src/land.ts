@@ -30,6 +30,11 @@ export interface Look {
   readonly fine: number;
   /** How far from the spot anything is wanted, in metres. */
   readonly reach: number;
+  /**
+   * The level of the squares, for whoever only wants to know how the land lies there. Left out, each is as fine as can be told
+   * apart from the eye.
+   */
+  readonly level?: number;
   /** The date, as a year of the calendar with its fraction. */
   readonly year: number;
   /**
@@ -141,6 +146,8 @@ export class Land {
   #span = 1;
   /** How high the spot lies over the sea. */
   #base = 0;
+  /** So many squares are kept. Whoever has more of them grown before somebody is there has to say so. */
+  keep = KEEP;
   /** How many squares have nothing to show yet, and how many are missing or have grown old. */
   missing = 0;
   behind = 0;
@@ -300,11 +307,11 @@ export class Land {
   #cover(square: Square): boolean {
     if (!this.#see(square)) return true;
     const { level } = square.cell;
-    const { year } = this.#look;
-    const due = levelOf(square.far * this.#look.fine, this.#radius) - level;
+    const { year, fine, level: only } = this.#look;
+    const due = (only ?? levelOf(square.far * fine, this.#radius)) - level;
     const finer = due > 0 && level < LAST;
     // far above the finest ones there is no need for it
-    const own = due <= BACK ? this.#have(square) : undefined;
+    const own = due <= (only === undefined ? BACK : 0) ? this.#have(square) : undefined;
     const start = this.#out.length;
     if (finer) {
       let all = true;
@@ -324,7 +331,7 @@ export class Land {
     } else if (!own) {
       // on the way out, the finer ones stay until this one is there
       return !!square.four && square.four.filter((c) => !this.#stands(c, 2)).length === 0;
-    } else if (due > -AHEAD && level < LAST) {
+    } else if (only === undefined && due > -AHEAD && level < LAST) {
       for (const c of this.#fourOf(square)) {
         if (!this.#see(c)) continue;
         // those that are there have to stay, or they would be forgotten and grown again all the time
@@ -444,11 +451,11 @@ export class Land {
   }
   #forget(): void {
     const many = this.#held.size;
-    if (many <= KEEP) return;
+    if (many <= this.keep) return;
     // those that nobody has looked at for the longest time are forgotten
     const old = [...this.#held].filter(({ have }) => have!.used < this.#frames);
     old.sort((a, b) => a.have!.used - b.have!.used);
-    for (const square of old.slice(0, many - Math.floor(KEEP * 0.8))) {
+    for (const square of old.slice(0, many - Math.floor(this.keep * 0.8))) {
       square.have = undefined;
       this.#held.delete(square);
     }

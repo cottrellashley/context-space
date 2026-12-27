@@ -39,7 +39,7 @@ const times3 = (a: Mat, b: Mat): Mat =>
     [0, 1, 2].map((k) => a[i]! * b[k]! + a[i + 1]! * b[k + 3]! + a[i + 2]! * b[k + 6]!),
   ) as unknown as Mat;
 
-interface Trip {
+export interface Trip {
   readonly from: PlaceId;
   readonly to: PlaceId;
   readonly high: readonly [number, number, number];

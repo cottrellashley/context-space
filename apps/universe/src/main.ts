@@ -47,7 +47,7 @@ import {
 } from './comet.ts';
 import { moments, moonFar, spans } from './data.ts';
 import { Earth, FIRST_STATE, nationsPace, PEOPLE } from './earth.ts';
-import { back, Eye, facing, smooth, tight } from './eye.ts';
+import { back, Eye, facing, smooth, type Trip, tight } from './eye.ts';
 import { Chip } from './gl.ts';
 import { guests, type View, type World } from './guest.ts';
 import { called, earlier, meet, own, part } from './kin.ts';
@@ -213,10 +213,11 @@ const present = (): number => {
   return 2026 - y - (d.getTime() - Date.UTC(y, 0, 1)) / (Date.UTC(y + 1, 0, 1) - Date.UTC(y, 0, 1));
 };
 const eye = new Eye();
-/** Close to the ground the eye tips up to look over the land, and then down again at a leaf. */
+/** Close to the ground the eye tips up to look over the land, and when it is there, at what stands on it. Then down again at a leaf. */
 eye.tip = (high) => {
   if (eye.place.id !== 'earth' || high > 6e5) return 0;
-  return mix(1.24 * smooth(1.6e5, 5e3, high), LEAN, smooth(14, 1.1, high));
+  const over = 1.24 * smooth(1.6e5, 5e3, high) + 0.18 * smooth(200, 25, high);
+  return mix(over, LEAN, smooth(14, 1.1, high));
 };
 /**
  * What changes within a frame. The universe is told of it once in each, and it keeps everything else: what is held, the
@@ -365,9 +366,9 @@ const STANDING = 2.5;
 const AROUND = 22;
 /** Before this no land is known well enough to go down to. */
 const FIRST_LAND = 1.8e9;
-/** Where the middle of the view is, in degrees. */
-function below(): [lon: number, lat: number] {
-  const [x, y, z] = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
+/** Where the middle of the view is, in degrees, or where it will be for an eye that looks another way. */
+function below(base = eye.base): [lon: number, lat: number] {
+  const [x, y, z] = turned(back(places.earth.frame), [base[6], base[7], base[8]]);
   return [Math.atan2(-z, x) / RAD, Math.asin(clamp(y, -1, 1)) / RAD];
 }
 /** Where the middle of the view is, in metres east and south of a piece of land. */
@@ -379,23 +380,62 @@ function from(spot: Spot, t: number): [number, number] {
   if (dot(b, p) < 0.9) return [1e9, 1e9];
   return [dot(b, e) * EARTH, dot(b, s) * EARTH];
 }
+/** How high the eye is at most when it can be said to be at the ground, in metres. */
+const LOW = 5000;
+/** The way down to the ground, if the eye is on it and comes from far up. */
+function coming(): Trip | undefined {
+  const T = eye.trip;
+  const [low, start, , end] = [Math.log(LOW), ...(T?.high ?? [0, 0, 0])];
+  return T?.to === 'earth' && land.ready && start! > low && end! < low ? T : undefined;
+}
+/** Makes a piece of land the one that the ground is measured from. */
+function hold(one: Spot): void {
+  if (plot !== one) land.settle(one.lon, one.lat);
+  plot = one;
+}
 /** Where the eye is over the ground that is drawn, if there is ground to go down to at that date. */
 function overLand(t: number): [number, number] | undefined {
   if (!land.ready || t > FIRST_LAND) return undefined;
+  const coming_ = coming();
   for (const one of [bound, plot]) {
     if (!one) continue;
     const at = from(one, t);
-    if (Math.hypot(...at) > (eye.high > 2e4 ? 3e4 : 2e5)) continue;
-    if (plot !== one) {
-      plot = one;
-      land.settle(one.lon, one.lat);
-    }
+    const near = Math.hypot(...at) <= (eye.high > 2e4 ? 3e4 : 2e5);
+    // what somebody is on the way to is already being grown, so no other land takes its place
+    if (!near && one === bound && coming_) return undefined;
+    if (!near) continue;
+    hold(one);
     return at;
   }
   plot = earth.crust(...below(), t);
   if (!plot) return undefined;
   land.settle(plot.lon, plot.lat);
   return from(plot, t);
+}
+/** Has the ground grown that the eye is on the way to, while it is still far up. */
+function ahead(): void {
+  const T = coming();
+  if (!T) {
+    land.expect(undefined, eye.high);
+    return;
+  }
+  const ago = sweep?.to ?? is.ago;
+  bound ??= earth.crust(...below(T.view[1]), ago);
+  // as long as the land on the page is that of another date, there is no room for this one
+  if (!bound || (eye.high < 4e5 && Math.abs(is.ago - ago) > 1)) return;
+  hold(bound);
+  land.expect({ ago, high: Math.exp(T.high[2]), tip: eye.tip, focal, lens: lens() }, eye.high);
+}
+/** How fast the way down goes on at the moment, and for how many seconds the eye has waited on it already. */
+let [stride, waited] = [1, 0];
+/** If the ground is not there yet, the eye goes on so much slower, but not for longer than this, in seconds. */
+const [SLOW, PATIENT] = [0.05, 8];
+/** So much of a moment goes by on the way of the eye. It does not come down to a spot before that is grown. */
+function going(dt: number): number {
+  const early = !!coming() && eye.high < land.floor && waited < PATIENT;
+  if (early) waited += dt;
+  stride += ((early ? SLOW : 1) - stride) * (1 - Math.exp(-dt * 5));
+  return dt * stride;
 }
 /** What the ground is like below the eye. */
 const sceneAt = (t: number): Scene | undefined => (overLand(t) ? land.scene(t) : undefined);
@@ -979,15 +1019,18 @@ function comet(look: Parameters<Sky['shine']>[0], v: Vec, ev: Mat, fromSun: Vec)
   sky.strokes(tails(sun, ahead, sec), ev, from, long_, awake_ * smooth(2e7, 2e9, h), { least: 0.9 });
   sky.strokes(jets(sun, sec), ev, from, cometLong(is.ago), awake_ * smooth(3e6, 6e5, h), { most: 60 });
 }
+/** How the page is told to the chip: how far it opens each way, and where on it lies what is looked at. */
+const lens = (): [number, number, number, number] => [
+  (2 * focal) / W,
+  (2 * focal) / H,
+  (mid[0] / W) * 2 - 1,
+  1 - (mid[1] / H) * 2,
+];
 function draw(dt: number): void {
   const V = eye.view;
   const h = eye.high;
-  const L: [number, number, number, number] = [
-    (2 * focal) / W,
-    (2 * focal) / H,
-    (mid[0] / W) * 2 - 1,
-    1 - (mid[1] / H) * 2,
-  ];
+  const L = lens();
+  ahead();
   const from = (id: PlaceId): Vec => eye.from(id, where);
   const inView = (id: PlaceId): Vec => turned(V, times(from(id), -1));
   const fromSun = from('sun');
@@ -1516,7 +1559,8 @@ $('#here .down').addEventListener('click', () => {
   if (onGround()) {
     const now = is.ago;
     fall(now > 1.2e5 ? DATES[0] : DATES[1], undefined, plot);
-  } else fall(is.ago, undefined, landing(is.ago));
+    // where a village draws the eye already, that is the one to come down to
+  } else fall(is.ago, undefined, eye.high < 3e4 && land.homely ? plot : landing(is.ago));
 });
 /** From so many degrees off the land one goes down to the open sea, and not to the shore. */
 const OPEN = 4.5;
@@ -2015,6 +2059,9 @@ function go_(id: PlaceId, how: Going = {}): void {
   eye.stand = standing(id, to);
   const look = how.view ?? pastIt(id, to);
   eye.round = eye.nod = 0;
+  // only whoever falls has a piece of land that they are bound for
+  if (!how.seconds) bound = undefined;
+  [stride, waited] = [1, 0];
   eye.go(id, where, {
     high: how.high ?? eye.stand,
     ...(look && { view: look }),
@@ -2243,7 +2290,7 @@ function step(dt: number): void {
   if (!eye.trip) eye.follow(standing(eye.place.id, is.ago), closest(eye.place.id, is.ago));
   if (eye.trip) {
     place();
-    const u = eye.step(dt, where);
+    const u = eye.step(going(dt), where);
     if (sweep) {
       // on the way down to the ground the date comes first
       const k = eye.trip?.soon ? smooth(0, 0.3, u) : smooth(0.12, 0.9, u);
@@ -2447,18 +2494,13 @@ Object.assign(window, {
       const v = speedAt(is.ago);
       is.ago = o.run ? is.ago : when;
       settle(1);
-      // whoever comes down finds the nearest village on the way, so that has to be passed here too
-      if (eye.high < 5000) {
-        const { high: low } = eye;
-        for (const by of [16_000, 8000, 1500]) {
-          eye.high = eye.want = Math.max(by, low);
-          for (let i = 0; i < 2; i++) {
-            draw(1);
-            await land.grown();
-          }
-          draw(1);
-        }
-        eye.high = eye.want = low;
+      // whoever comes down to the ground is taken to a good spot near by
+      if (id === 'earth' && eye.high < LOW) {
+        const goal = { ago: is.ago, high: eye.high, tip: eye.tip, focal, lens: lens() };
+        do {
+          land.expect(goal, eye.high);
+          await new Promise((r) => setTimeout(r, 4));
+        } while (land.floor);
         draw(1);
       }
       // how high the eye goes follows from the ground, so what can be seen is only known once that is there
