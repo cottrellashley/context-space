@@ -185,4 +185,15 @@ describe('one rule for everything', () => {
     for (const id of planets) expect(world.get(id)?.history, id).toBe(id);
     for (const id of planets.filter((p) => p !== 'earth')) expect(world.plain(id)?.say, id).toBeTruthy();
   });
+  it('keeps the Moon with the Earth, all through the year', () => {
+    const moon = world.get('moon')!;
+    expect(world.within('moon')).toEqual(['moon', 'earth', 'solar-system', 'galaxy', 'universe']);
+    for (const y of [1969.5, 2000.1, 2000.6]) {
+      const far = Math.hypot(...world.where(moon, y)!.space!);
+      expect(far).toBeGreaterThan(3.6e8);
+      expect(far).toBeLessThan(4.1e8);
+    }
+    expect(world.search('red dwarf')[0]?.id).toBe('red-dwarf');
+    expect(world.search('proxima')[0]?.id).toBe('red-dwarf');
+  });
 });

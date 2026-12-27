@@ -92,7 +92,7 @@ export function along({ points, run }: Line, u: number): LonLat {
     : points[0]!;
 }
 
-/** A path round the Sun, with its angles in degrees against the plane of the Earth's orbit. */
+/** A path round the Sun or the Earth, with its angles in degrees against the plane of the Earth's orbit. */
 export interface Orbit {
   /** Half of its long way, and how far it is from a circle: 0 is one, near 1 is very long and thin. */
   readonly half: number;
@@ -103,11 +103,11 @@ export interface Orbit {
   readonly turn: number;
   /** In years. */
   readonly period: number;
-  /** A date when it was nearest to the Sun. */
+  /** A date when it was nearest to what it goes round. */
   readonly closest: string;
 }
 const TILT = 23.4393 * rad;
-/** A place on an orbit in metres from the Sun, in the directions of the sky. `E` is the eccentric anomaly. */
+/** A place on an orbit in metres from what it goes round, in the directions of the sky. `E` is the eccentric anomaly. */
 export function onOrbit(o: Orbit, E: number): Metres {
   const a = o.half * UNIT[o.unit ?? 'au'];
   const [x, y] = [a * (Math.cos(E) - o.stretch), a * Math.sqrt(1 - o.stretch ** 2) * Math.sin(E)];
@@ -119,7 +119,7 @@ export function onOrbit(o: Orbit, E: number): Metres {
   const Z = sw * si * x + cw * si * y;
   return [X, Y * Math.cos(TILT) - Z * Math.sin(TILT), Y * Math.sin(TILT) + Z * Math.cos(TILT)];
 }
-/** Where on its orbit a body is, by Kepler's law, some years after it was nearest to the Sun. */
+/** Where on its orbit a body is, by Kepler's law, some years after it was nearest to what it goes round. */
 export function orbitAt(o: Orbit, since: number): Metres {
   const M = ((((since / o.period) % 1) + 1.5) % 1) * 2 * Math.PI - Math.PI;
   let E = o.stretch > 0.8 ? Math.sign(M) * 2.8 : M;
