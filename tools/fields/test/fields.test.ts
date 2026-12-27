@@ -1,4 +1,7 @@
+import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { type Cell, cellAt, cellName, parentOf, upIn, type Vec3 } from '@hkp/contract';
@@ -22,6 +25,7 @@ import { makeFieldDirectory } from '@hkp/data/make';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { buildField, type Outcome, sweep } from '../build.ts';
 import { Before } from '../disk.ts';
+import { fileOf } from '../fetch.ts';
 import { type MadeUp, madeUp, madeUpFolder } from '../made-up.ts';
 import { type FieldRecipe, readFieldFolders, wrongIn } from '../recipe.ts';
 
@@ -271,7 +275,8 @@ describe('going on later', () => {
     const hill = (up: Vec3): number => madeUp(up) + 40 + bump(up, 45) + bump(up, 40.3);
     // one stands in the middle, and one on the edge of the finer map, which would cut it in two
     const part: MadeUp = { width: 700, height: 700, lon: [40, 50], lat: [5, -5], of: hill };
-    lab.add('hill', part, { over: 'globe', blend: '20 km' });
+    // its source is less sure than that of the first map, which must not tear the two apart
+    lab.add('hill', part, { over: 'globe', blend: '20 km', off: 4 });
     const [, over] = await lab.build();
     expect(over!.layer.finest).toBe(5);
     expect(over!.fresh).toBeGreaterThan(10);
@@ -280,7 +285,7 @@ describe('going on later', () => {
 
     const field = lab.open().get('globe')!;
     const top = (await field.value([Math.SQRT1_2, Math.SQRT1_2, 0]))!;
-    expect(Math.abs(top.is[0]! - hill([Math.SQRT1_2, Math.SQRT1_2, 0]))).toBeLessThan(5);
+    expect(Math.abs(top.is[0]! - hill([Math.SQRT1_2, Math.SQRT1_2, 0]))).toBeLessThan(8);
     expect(field.about.layers[top.line.layer]!.id).toBe('hill');
     // the coarse tile is as it was, and now says that it is further off than was known
     expect(Math.max(...lab.lines().flatMap((l) => (l.layer ? [] : [l.error])))).toBeGreaterThan(400);
@@ -364,6 +369,34 @@ describe('pictures', () => {
     expect(is[1]! * 255).toBeCloseTo(255, 1);
     expect(is[2]! * 255).toBeCloseTo(128, 0);
   }, 30_000);
+});
+
+describe('a source that has to be fetched', () => {
+  it('goes on from where it was when the line breaks, and is not believed without its hash', async () => {
+    const bytes = Buffer.from(Array.from({ length: 300_000 }, (_, i) => (i * i) % 251));
+    const asked: (string | undefined)[] = [];
+    const server = createServer((ask, answer) => {
+      asked.push(ask.headers.range);
+      const from = Number(/\d+/.exec(ask.headers.range ?? '0')![0]);
+      answer.writeHead(from ? 206 : 200, { 'Content-Length': bytes.length - from });
+      // it hangs up twice on the way
+      if (asked.length > 2) answer.end(bytes.subarray(from));
+      else answer.write(bytes.subarray(from, from + 100_000), () => setTimeout(() => answer.destroy(), 50));
+    }).listen(0);
+    await new Promise((ok) => server.once('listening', ok));
+    const cache = mkdtempSync(join(tmpdir(), 'fetch-'));
+    const url = `http://localhost:${(server.address() as AddressInfo).port}/numbers.raw`;
+    const sha256 = createHash('sha256').update(bytes).digest('hex');
+    const net = { fetch: url, sha256, numbers: 'u8', width: 2, height: 2, lon: [0, 1], lat: [1, 0] } as const;
+    const { file } = await fileOf(net, '', cache, { wait: 1 });
+    expect(readFileSync(file).equals(bytes)).toBe(true);
+    expect(asked).toHaveLength(3);
+    expect(asked[2]).toMatch(/^bytes=[1-9]\d+-$/);
+    const other = { ...net, sha256: sha256.replace(/^../, '00') };
+    await expect(fileOf(other, '', cache, { wait: 1 })).rejects.toThrow(/not the file/);
+    server.close();
+    server.closeAllConnections();
+  });
 });
 
 describe('the parts', () => {

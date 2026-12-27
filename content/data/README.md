@@ -81,6 +81,18 @@ Some things have more than one place. People who moved have a place that they ca
 
 A date is `1912`, `1912-11`, `1912-11-05`, `44 BC`, `66 Ma`, or `{ "from": "{start}", "to": "{end}" }`. A `*` leaves an end open.
 
+Some dates are known only roughly. Write them as the source has them, and the page will say "perhaps".
+
+| Write | Meaning |
+| --- | --- |
+| `between 1810 and 1842` | At some moment in those years |
+| `1840s`, `17th century`, `1st century BC` | The same |
+| `about 1660` | Close to that year. How close has to be told: `{ "from": "{year}", "within": "10 years" }` |
+| `by 1842` | It was there in 1842, and nobody knows since when. The words are kept |
+| `1582-10-04 Julian` | A date of the old calendar |
+
+If the source also says when people came to know of something, put it under `known`. That is not when it was so.
+
 **Rows with the same `id` are one thing at different dates.** `between` says what is so between them.
 
 | `between` | Meaning | For |
@@ -92,6 +104,14 @@ A date is `1912`, `1912-11`, `1912-11-05`, `44 BC`, `66 Ma`, or `{ "from": "{sta
 ## What it counts
 
 `"counts": { "of": "emigrants", "is": "{people}" }` says that the row is a number of something. The word after `of` has to be in [words.json](words.json). So two sets that count the same thing call it the same. If yours is new, add a line there.
+
+A row without a number is not a zero. Say what it means, or the check will ask:
+
+```json
+"counts": { "of": "emigrants", "is": "{people}", "missing": { "": "unknown", "D": "withheld" } }
+```
+
+Here an empty cell is a number that nobody knows, and a `D` stands for one that the source does not give away.
 
 More numbers can go under `numbers`, for whoever draws the set.
 
@@ -126,7 +146,7 @@ If a table needs more work than the small language can do, put the program that 
 
 ## What the check looks at
 
-- Every row has a name, a place and a date that can be read, or the reason is under `leaves`.
+- Every row has a name, a place, a date that can be read, and a number if it counts something, or the reason is under `leaves`.
 - Every place that is named is there.
 - Every kind, subject and measure is one that the others use.
 - The licence allows it.

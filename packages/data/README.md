@@ -8,6 +8,8 @@ This package finds what is at an event, and fetches it. It runs in a browser and
 | A page that draws a map | `block.outline(id, 'rough')`. It gives the rings of a place in degrees |
 | A page or an agent | `near(block, frame, view)`. It gives the nearest things from each set, the closest set first |
 | One record | `block.find('battles/q48965466')` |
+| What a view does not show one by one | `block.gathered(view)`. It says how much there is, where, and why it is not shown |
+| A measured map, such as heights | `(await Fields.open('/fields')).get('moon-heights')`. `tile(cell)` brings a tile, and `value(up)` a single number |
 
 ```ts
 import { Block, lookAt, near, sayNear } from '@hkp/data';
@@ -22,4 +24,6 @@ for (const { about, best } of await near(block, earth, view)) {
 }
 ```
 
-`npm run data -- build` writes the files that it reads. What is in them is in [files.ts](src/files.ts), and why it is so is in [How data is kept and found](../../docs/data.md).
+`npm run data -- build` writes the files that it reads. What is in them is in [files.ts](src/files.ts), and why it is so is in [How data is kept and found](../../docs/data.md). For measured maps that is [field.ts](src/field.ts) and [How measured maps come in](../../docs/measured-maps.md).
+
+Before the engine fetches a tile, it knows what it costs: `bytes` over the line, `room` in memory, and what else it `needs`.

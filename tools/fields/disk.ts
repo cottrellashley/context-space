@@ -35,14 +35,14 @@ export function put(out: string, name: string, bytes: Uint8Array, end: string): 
 export class Before {
   readonly #out: string;
   readonly #lines: ReadonlyMap<string, FieldLine>;
-  readonly #levels: ReadonlySet<number>;
+  readonly #levels: Map<number, number | undefined>;
   readonly #grids = new Map<string, Grid>();
   readonly #most: number;
   constructor(out: string, lines: readonly FieldLine[], most = 64) {
     this.#most = most;
     this.#out = out;
     this.#lines = new Map(lines.map((l) => [cellName(l.cell), l]));
-    this.#levels = new Set(lines.map((l) => l.cell.level));
+    this.#levels = new Map(lines.map((l) => [l.cell.level, undefined]));
   }
   line(cell: Cell): FieldLine | undefined {
     return this.#lines.get(cellName(cell));
@@ -66,6 +66,15 @@ export class Before {
       }
     }
     return g;
+  }
+  /** What 1 is worth in the tiles of a level, if there are any. All tiles of a level have the same step. */
+  stepAt(level: number): number | undefined {
+    if (!this.#levels.has(level)) return undefined;
+    const kept = this.#levels.get(level);
+    if (kept) return kept;
+    const step = this.grid([...this.#lines.values()].find((l) => l.cell.level === level)!).step;
+    this.#levels.set(level, step);
+    return step;
   }
   /**
    * The numbers that a tile of this level already has at a crossing of its net, if one of those that meet there is one.

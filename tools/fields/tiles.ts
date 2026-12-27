@@ -36,7 +36,7 @@ export type Under = (up: Vec3, out: Float64Array) => void;
  */
 export function gridOf(cell: Cell, sheets: Sheets, rules: Rules, under?: Under, there?: There): Drawn {
   const { bands, light, radius } = rules;
-  const [step, grain] = [stepOf(cell.level, rules), grainOf(cell.level, radius)];
+  const [step, grain] = [there?.stepAt(cell.level) ?? stepOf(cell.level, rules), grainOf(cell.level, radius)];
   const lists = Array.from({ length: bands }, () => new Int32Array(WIDE * WIDE));
   const [own, low] = [new Float64Array(bands), new Float64Array(bands)];
   const seen = light ? fromLight : (v: number): number => v;
@@ -63,6 +63,7 @@ export function gridOf(cell: Cell, sheets: Sheets, rules: Rules, under?: Under, 
 
 /** The tiles that are there already. */
 export interface There {
+  stepAt(level: number): number | undefined;
   sameLevel(level: number, beside: readonly Vec3[], at: Vec3): readonly number[] | undefined;
 }
 /** Takes the numbers along the edges from the tiles beside it that are there already, because those do not change. */

@@ -1,18 +1,7 @@
 import { createHash } from 'node:crypto';
-import {
-  createReadStream,
-  createWriteStream,
-  existsSync,
-  mkdirSync,
-  readdirSync,
-  renameSync,
-  rmSync,
-  writeFileSync,
-} from 'node:fs';
+import { readdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
 import { availableParallelism } from 'node:os';
 import { join } from 'node:path';
-import { Readable, Transform } from 'node:stream';
-import { pipeline } from 'node:stream/promises';
 import { Worker } from 'node:worker_threads';
 import { type Cell, cellName, childrenOf, metres, stretchOf, yearOf } from '@hkp/contract';
 import { type FieldAbout, type FieldLine, type Layer, levelFor, type Source } from '@hkp/data';
@@ -20,8 +9,9 @@ import { makeFieldDirectory } from '@hkp/data/make';
 import { readFrames } from '../data/frames.ts';
 import { Builder, type Done, JOBS, type Job } from './builder.ts';
 import { Before, put, readFields } from './disk.ts';
+import { fileOf } from './fetch.ts';
 import { Sheets } from './net.ts';
-import type { FieldFolder, FieldRecipe, Net } from './recipe.ts';
+import type { FieldFolder, FieldRecipe } from './recipe.ts';
 import type { Rules } from './tiles.ts';
 
 /** It is part of what a tile follows from. When tiles come out differently, it has to go up, and all are made anew. */
@@ -34,39 +24,6 @@ export interface Places {
   /** So many at the same time. 1 does all the work here. */
   readonly workers?: number;
   readonly say?: (text: string) => void;
-}
-
-/** The file with the numbers. One that is not here is fetched, and never held in memory as a whole. */
-async function fileOf(net: Net, path: string, cache: string): Promise<{ file: string; sha256: string }> {
-  const hashOf = async (file: string): Promise<string> => {
-    const h = createHash('sha256');
-    for await (const part of createReadStream(file)) h.update(part);
-    return h.digest('hex');
-  };
-  if (net.file) {
-    const file = join(path, net.file);
-    const sha256 = await hashOf(file);
-    if (net.sha256 && net.sha256 !== sha256)
-      throw new Error(`${net.file} is not the file that the recipe means`);
-    return { file, sha256 };
-  }
-  const file = join(cache, net.sha256!);
-  if (!existsSync(file)) {
-    mkdirSync(cache, { recursive: true });
-    const got = await fetch(net.fetch!);
-    if (!got.ok || !got.body) throw new Error(`${net.fetch}: the server says ${got.status}`);
-    const h = createHash('sha256');
-    const count = new Transform({
-      transform(part, _, next) {
-        h.update(part);
-        next(null, part);
-      },
-    });
-    await pipeline(Readable.fromWeb(got.body as never), count, createWriteStream(`${file}.part`));
-    if (h.digest('hex') !== net.sha256) throw new Error(`${net.fetch} is not the file that the recipe means`);
-    renameSync(`${file}.part`, file);
-  }
-  return { file, sha256: net.sha256! };
 }
 
 export const rulesOf = (r: FieldRecipe, radius: number): Rules => ({
@@ -103,8 +60,9 @@ export async function buildField(
   for (const { id, path, recipe } of [base, ...over]) {
     const n = layers.length;
     const rules = rulesOf(recipe, radius);
-    if (n && rules.bands !== (base.recipe.bands?.length ?? 1))
-      throw new Error(`${id} has other bands than ${base.id}`);
+    for (const k of ['of', 'unit', 'bands', 'step', 'mean', 'in'] as const) {
+      if (`${recipe[k]}` !== `${base.recipe[k]}`) throw new Error(`${id} has another "${k}" than ${base.id}`);
+    }
     const { file, sha256 } = await fileOf(recipe.net, path, join(cache, 'files'));
     const { file: _, fetch: __, sha256: ___, ...net } = recipe.net;
     const of = createHash('sha256')
@@ -173,10 +131,10 @@ export async function buildField(
       ...{ bands: r.bands ?? [r.of], from: year(span[0]!, 0), to: year(span[1]!, 1), layers, root },
     };
     const all = readFields(out);
-    writeFileSync(
-      join(out, 'fields.json'),
-      JSON.stringify({ ...all, fields: { ...all.fields, [base.id]: about } }),
-    );
+    // it takes the place of the old one in one go, so that nobody reads half of it
+    const next = join(out, `fields.json.${process.pid}.part`);
+    writeFileSync(next, JSON.stringify({ ...all, fields: { ...all.fields, [base.id]: about } }));
+    renameSync(next, join(out, 'fields.json'));
   }
   return outcomes;
 }
@@ -197,13 +155,16 @@ async function runAll(
   const builder = new Builder(job, sheets);
   if (workers > 1 && job.finest >= JOBS) {
     const left = [...cells];
-    const crew = Array.from({ length: Math.min(workers, cells.length) }, () => {
-      const worker = new Worker(new URL('./worker.ts', import.meta.url), { workerData: job });
-      return new Promise<void>((ok, fail) => {
+    const crew = Array.from(
+      { length: Math.min(workers, cells.length) },
+      () => new Worker(new URL('./worker.ts', import.meta.url), { workerData: job }),
+    );
+    const work = (worker: Worker): Promise<void> =>
+      new Promise((ok, fail) => {
         const next = (): void => {
           const cell = left.shift();
           if (cell) worker.postMessage(cell);
-          else void worker.terminate().then(() => ok());
+          else ok();
         };
         worker.on('error', fail);
         worker.on('message', ({ cell, done }: { cell: Cell; done: Done | undefined }) => {
@@ -213,8 +174,12 @@ async function runAll(
         });
         next();
       });
-    });
-    await Promise.all(crew);
+    try {
+      await Promise.all(crew.map(work));
+    } finally {
+      // if one of them fails, the others have nothing more to do either
+      await Promise.all(crew.map((w) => w.terminate()));
+    }
   }
   return builder.all(ready);
 }

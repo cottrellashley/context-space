@@ -84,6 +84,7 @@ export function wrongIn(r: FieldRecipe): readonly string[] {
   const s = r.source;
   must(s?.title && s.url && s.licence, 'The "source" needs a "title", a "url" and a "licence"');
   must(!s?.licence || LICENCES.test(s.licence), `The licence "${s?.licence}" is not one that is known here`);
+  must(/^\d{4}-\d{2}-\d{2}$/.test(s?.read ?? ''), 'The source needs "read", the day on which it was read');
   must(r.off >= 0, 'It needs "off": how far off the source is by its own account');
   must(r.step! > 0 || r.of === 'height', 'It needs "step": the smallest difference that is worth keeping');
   must(!r.over || r.blend, 'What makes another field finer needs "blend", such as "5 km"');
@@ -110,7 +111,11 @@ export interface FieldFolder {
   readonly recipe: FieldRecipe;
 }
 
-/** Every field in a folder, with those that others lie over first. */
+const whenOf = ({ id, recipe }: FieldFolder): string => `${recipe.source.read} ${id}`;
+/**
+ * Every field in a folder, in the order in which their sources were read, with those that others lie over first. So a new
+ * one comes last, and what was built of the others can stay.
+ */
 export function readFieldFolders(root: string): readonly FieldFolder[] {
   if (!existsSync(root)) return [];
   const all = readdirSync(root, { withFileTypes: true })
@@ -122,7 +127,7 @@ export function readFieldFolders(root: string): readonly FieldFolder[] {
       if (wrong.length) throw new Error(`${d.name}/field.json: ${wrong.join('\n')}`);
       return { id: d.name, path, recipe };
     })
-    .sort((a, b) => (a.id < b.id ? -1 : 1));
+    .sort((a, b) => (whenOf(a) < whenOf(b) ? -1 : 1));
   const out: FieldFolder[] = [];
   const visit = (f: FieldFolder, from: readonly string[]): void => {
     if (out.includes(f)) return;

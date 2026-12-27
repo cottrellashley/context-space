@@ -37,6 +37,7 @@ flowchart LR
 | `content/frames` | Places inside places: the universe, the Milky Way, the Solar System, the Earth |
 | `content/forms` | How kinds of things look. One folder each, with WGSL |
 | `content/assets` | Single things. One folder each: a record, its files, its pages |
+| `content/fields` | Measured maps of whole globes, or of parts of them. [How to add one](../content/fields/README.md) |
 | `content/data` | Sets of data. One folder each: rows, sources, and what the columns mean. [How to add one](../content/data/README.md) |
 | `apps/universe` | The page people will visit |
 | `apps/near` | A plain map and list of what lies near a place and a date, for whoever adds data |
@@ -60,6 +61,7 @@ Every step reads the event and what has been loaded. No step reads the picture b
 | To add | Put in | Code |
 | --- | --- | --- |
 | A set of data | `content/data/<set>`: rows, a source, and what the columns mean | None |
+| A measured map | `content/fields/<map>`: a source, and how the numbers lie in its file | None |
 | An asset | `content/assets/<id>`: a record, and a model or baked states if it has them | None |
 | A way of showing things | `content/forms/<id>`: a description and WGSL functions | WGSL |
 | A place inside a place | `content/frames/<id>.json` | None |
