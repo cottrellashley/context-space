@@ -1,20 +1,23 @@
 /**
- * Turns the raw numbers of the baker into plates. A plate is one square of the page in one state: a few small pictures
- * in one file. Its first number says how many there are, and the next ones how many bytes each has.
+ * Turns the raw numbers of the baker into plates. A plate is one square of the page in one state: four small pictures in
+ * one file. The file begins with how many there are and how many bytes each has.
  *
  * 0. Colour without light.
  * 1. Side by side, in grey: which way the dot faces, east and up on the page, and how open it is to the sky.
  * 2. Side by side: how dark it has to be before ink is laid, and the outline.
- * 3. Side by side and exact: what kind of thing it is, and from when to when the Sun reaches it, twice or four times. In a
- *    plate that has something to change there is one more: when the dot came to look like this.
+ * 3. Side by side and exact: what kind of thing it is, and from when to when the Sun reaches it, twice or four times. If the
+ *    plate has something to change, there is one more: when the dot came to look like this.
  */
 import sharp from 'sharp';
-import { EDGE, FULL, TALL, WIDE } from '../../apps/cape/src/page.ts';
+import { FULL, TALL, WIDE } from '../../apps/cape/src/page.ts';
 
+/** A whole block of squares in one state, as the baker sends it. */
 export interface Raw {
   wide: number;
   tall: number;
+  /** For each dot 16 bytes: colour and kind, then facing, ink and outline, then two numbers: when it came, and its height. */
   made: Buffer;
+  /** For each dot 12 bytes: four times from when to when, then the share of the sky, and how many stretches there are. */
   days: Buffer;
 }
 export interface Plate {
@@ -24,104 +27,82 @@ export interface Plate {
   /** Nothing but deep water. */
   sea: boolean;
 }
-
-const [W, H] = FULL;
-const TIMES = 12;
-const DAY = 17;
-
-/** The stretches of light of one dot, as few as asked for. The shortest gaps and the shortest stretches go first. */
-export function fewer(found: number[], most: number): number[] {
-  const s = [...found];
-  while (s.length > most * 2) {
-    let least = 1;
-    let which = 0;
-    for (let i = 0; i + 1 < s.length; i++) {
-      if (s[i + 1]! - s[i]! < least) {
-        least = s[i + 1]! - s[i]!;
-        which = i;
-      }
-    }
-    // taking away a stretch or the gap between two of them is the same: both its ends go
-    s.splice(which, 2);
-  }
-  return s;
+/** The state before this one, and the years between which it became this one. */
+export interface Before {
+  from: number;
+  until: number;
+  raw: Raw;
 }
 
-const byte = (x: number) => Math.max(0, Math.min(255, Math.round(x)));
+const [W, H] = FULL;
+
+/** Fewer stretches of light. The shortest stretch or the shortest gap goes first: either way both its ends go. */
+export function fewer(times: readonly number[], most: number): number[] {
+  const left = [...times];
+  while (left.length > most * 2) {
+    const gaps = left.slice(1).map((t, i) => t - left[i]!);
+    left.splice(gaps.indexOf(Math.min(...gaps)), 2);
+  }
+  return left;
+}
+
 const grey = (data: Buffer, columns: number) =>
   sharp(data, { raw: { width: W * columns, height: H, channels: 1 } });
 
-/** One square out of a block. `from` and `until` are the years between which something may have changed. */
 export async function pack(
   raw: Raw,
   column: number,
   row: number,
   stretches: 2 | 4,
-  span?: { from: number; until: number; before: Raw },
+  before?: Before,
 ): Promise<Plate> {
-  const made = new Uint8Array(raw.made.buffer, raw.made.byteOffset, raw.made.length);
-  const came = new Float32Array(raw.made.buffer, raw.made.byteOffset, raw.made.length / 4);
-  const days = new Float32Array(raw.days.buffer, raw.days.byteOffset, raw.days.length / 4);
-  const many = new Int32Array(raw.days.buffer, raw.days.byteOffset, raw.days.length / 4);
-  const was = span && new Uint8Array(span.before.made.buffer, span.before.made.byteOffset, raw.made.length);
-  const wasDays =
-    span && new Float32Array(span.before.days.buffer, span.before.days.byteOffset, raw.days.length / 4);
+  const { made, days } = raw;
   const colour = Buffer.alloc(W * H * 3);
   const soft = Buffer.alloc(W * H * 3);
   const ink = Buffer.alloc(W * H * 2);
-  const columns = 1 + stretches * 2 + (span ? 1 : 0);
+  const columns = 1 + stretches * 2 + (before ? 1 : 0);
   const hard = Buffer.alloc(W * H * columns);
   let changed = 0;
-  let wet = 0;
+  let deep = 0;
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       const i = (row * TALL + y) * raw.wide + column * WIDE + x;
-      const o = y * W + x;
-      const at = i * 16;
-      for (let k = 0; k < 3; k++) colour[o * 3 + k] = made[at + k]!;
-      const line = y * W;
-      const kind = made[at + 3]!;
-      soft[line * 3 + x] = made[at + 4]!;
-      soft[line * 3 + W + x] = made[at + 5]!;
-      const [seen, whole] = [days[i * DAY + 3]!, days[i * DAY + 4]!];
-      soft[line * 3 + 2 * W + x] = byte(255 * (whole > 0 ? seen / whole : 1));
-      ink[line * 2 + x] = made[at + 6]!;
-      ink[line * 2 + W + x] = made[at + 7]!;
+      const [m, d, line] = [i * 16, i * 12, y * W];
+      made.copy(colour, (line + x) * 3, m, m + 3);
+      const kind = made[m + 3]!;
+      soft[line * 3 + x] = made[m + 4]!;
+      soft[line * 3 + W + x] = made[m + 5]!;
+      soft[line * 3 + 2 * W + x] = days[d + 8]!;
+      ink[line * 2 + x] = made[m + 6]!;
+      ink[line * 2 + W + x] = made[m + 7]!;
       hard[line * columns + x] = kind * 80;
-      if (kind === 3 && made[at + 6]! > 245) wet++;
-      const n = Math.min(many[i * DAY + 2]!, TIMES);
-      const found: number[] = [];
-      for (let k = 0; k < n; k++) found.push(days[i * DAY + 5 + k]!);
-      if (found.length % 2) found.push(1);
-      const kept = fewer(found, stretches);
+      if (kind === 3 && made[m + 6]! > 245) deep++;
+      let times: number[] = [...days.subarray(d, d + 2 * Math.min(4, days[d + 9]!))];
+      if (times.length > stretches * 2) times = fewer(times, stretches);
       for (let k = 0; k < stretches * 2; k++)
-        // a stretch that is not there begins at the end of the day and ends at its start
-        hard[line * columns + (1 + k) * W + x] = k < kept.length ? byte(kept[k]! * 255) : k % 2 ? 0 : 255;
-      if (span && was && wasDays) {
-        const c = came[i * 4 + 2]!;
-        const new_ = c > span.from;
-        // 255 means that nothing has changed here
-        hard[line * columns + (columns - 1) * W + x] = new_
-          ? Math.min(254, byte(((c - span.from) / (span.until - span.from)) * 254))
-          : 255;
-        const other =
-          Math.abs(made[at + 1]! - was[at + 1]!) > 12 ||
-          Math.abs(many[i * DAY + 2]! - new Int32Array(wasDays.buffer, wasDays.byteOffset)[i * DAY + 2]!) > 1;
-        if (new_ || other) changed++;
-      }
+        // a stretch that is not there begins when the day ends, and ends when it begins
+        hard[line * columns + (1 + k) * W + x] = times[k] ?? (k % 2 ? 0 : 255);
+      if (!before) continue;
+      const came = made.readFloatLE(m + 8);
+      const isNew = came > before.from;
+      // 255 means that nothing has changed here
+      hard[line * columns + (columns - 1) * W + x] = isNew
+        ? Math.min(254, Math.round(((came - before.from) / (before.until - before.from)) * 254))
+        : 255;
+      const was = before.raw;
+      const moved = Math.abs(made[m + 1]! - was.made[m + 1]!) > 10 || Math.abs(days[d]! - was.days[d]!) > 6;
+      if (isNew || moved || Math.abs(days[d + 1]! - was.days[d + 1]!) > 6) changed++;
     }
   const parts = await Promise.all([
     sharp(colour, { raw: { width: W, height: H, channels: 3 } })
-      .webp({ quality: 78, effort: 5 })
+      .webp({ quality: 76, effort: 5 })
       .toBuffer(),
-    grey(soft, 3).webp({ quality: 80, effort: 5 }).toBuffer(),
-    grey(ink, 2).webp({ quality: 80, effort: 5 }).toBuffer(),
+    grey(soft, 3).webp({ quality: 74, effort: 5 }).toBuffer(),
+    grey(ink, 2).webp({ quality: 76, effort: 5 }).toBuffer(),
     grey(hard, columns).webp({ lossless: true, effort: 5 }).toBuffer(),
   ]);
   const head = Buffer.alloc(4 * (parts.length + 1));
   head.writeUInt32LE(parts.length, 0);
   for (const [i, p] of parts.entries()) head.writeUInt32LE(p.length, 4 * (i + 1));
-  return { file: Buffer.concat([head, ...parts]), changed: changed / (W * H), sea: wet >= W * H * 0.999 };
+  return { file: Buffer.concat([head, ...parts]), changed: changed / (W * H), sea: deep >= W * H * 0.999 };
 }
-
-export { EDGE };

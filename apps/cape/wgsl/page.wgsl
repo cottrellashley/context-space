@@ -9,6 +9,7 @@ struct View {
   light: vec4f,                            // what it sends, and how far the eye has opened
   above: vec4f, front: vec4f, back: vec4f, // the light of the sky from above, from the side of the Sun and from the other
   sun: vec4f,                              // the way to the Sun itself, and the year
+  wind: vec4f,                             // how large the strokes of the wind are, twice, and how much of each is seen
 }
 @group(0) @binding(0) var<uniform> V: View;
 @group(0) @binding(1) var smooth_stop: sampler;
@@ -27,11 +28,10 @@ const CHALK = vec3f(1.0, 0.930, 0.780);
 const UPWARD = vec3f(0.0, SLANT, RISE);
 const TO_EYE = vec3f(0.0, -RISE, SLANT);
 /// How many dots thicker a line grows from light to dark.
-const GROWS = 2.54;
+const GROWS = 1.93;
 /// How long, in years, a thing is drawn: first as lines, then with its colour.
 const DRAWING = 0.09;
 
-fn eased(a: f32, b: f32, x: f32) -> f32 { let t = clamp((x - a) / (b - a), 0.0, 1.0); return t * t * (3.0 - 2.0 * t); }
 /// Soft bumps from -1 to 1, one to each 1 of `p`, read from a small picture that repeats after 32.
 fn soft(p: vec2f) -> vec4f { return textureSampleLevel(rough, smooth_round, p / 32.0, 0.0) * 2.0 - 1.0; }
 
@@ -75,7 +75,7 @@ struct Known { colour: vec3f, open: f32, kind: i32, n: vec3f, ink: f32, rim: f32
 fn know(dot_: vec2f, plate: u32, other: u32, building: bool) -> Known {
   let uv = dot_ / FULL; let c = textureSampleLevel(colours, smooth_stop, uv, plate, 0.0); let r = textureSampleLevel(reliefs, smooth_stop, uv, plate, 0.0);
   let kind = i32(textureLoad(colours, clamp(vec2i(dot_), vec2i(0), vec2i(FULL) - 1), plate, 0).a * 255.0 + 0.5) & 3; let xy = r.xy * 2.0 - 1.0;
-  return Known(pow(c.rgb, vec3f(2.2)), c.a, kind, vec3f(xy.x, 0.0, 0.0) + UPWARD * xy.y + TO_EYE * sqrt(max(0.0, 1.0 - dot(xy, xy))), r.z, r.w, reached(uv, plate, other, building));
+  return Known(c.rgb, c.a, kind, vec3f(xy.x, 0.0, 0.0) + UPWARD * xy.y + TO_EYE * sqrt(max(0.0, 1.0 - dot(xy, xy))), r.z, r.w, reached(uv, plate, other, building));
 }
 
 @fragment fn draw(v: Shown) -> @location(0) vec4f {
@@ -91,8 +91,8 @@ fn know(dot_: vec2f, plate: u32, other: u32, building: bool) -> Known {
   let slope = fwidth(a.ink); let sea = a.kind == 3; let plant = a.kind == 2; let world = at_sea(v.q); let on = v.q / V.step / k;
 
   // the light of this hour
-  let nl = dot(a.n, V.lamp.xyz); let wet = select(1.0, max(nl, 0.0), true); let hollow = vec3f(0.30) * (V.light.rgb * max(V.lamp.z, 0.0) + V.above.rgb) * (1.0 - a.open) * 0.30;
-  var light = a.colour * (V.light.rgb * a.lit * wet + sky(a.n) * a.open * mix(1.0, a.open, 0.5) + hollow); if (plant) { light += a.colour * V.light.rgb * a.lit * max(-nl, 0.0) * 0.7; }
+  let nl = dot(a.n, V.lamp.xyz); let hollow = vec3f(0.30) * (V.light.rgb * max(V.lamp.z, 0.0) + V.above.rgb) * (1.0 - a.open) * 0.30;
+  var light = a.colour * (V.light.rgb * a.lit * max(nl, 0.0) + sky(a.n) * a.open * mix(1.0, a.open, 0.5) + hollow); if (plant) { light += a.colour * V.light.rgb * a.lit * max(-nl, 0.0) * 0.7; }
   if (sea) { light += V.above.rgb * 0.030; }
   let c = agx(light * V.light.w); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722));
 

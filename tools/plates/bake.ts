@@ -6,8 +6,8 @@ import {
   dot,
   EDGE,
   corner as edgeOf,
-  FULL,
   type Place,
+  RISE,
   SLANT,
   side,
   TALL,
@@ -28,6 +28,7 @@ import { leaves, shrub } from '../../content/forms/shrub/shrub.ts';
 import shrubCode from '../../content/forms/shrub/shrub.wgsl?raw';
 import noiseCode from '../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../packages/contract/wgsl/shared.wgsl?raw';
+import { light, ROWS } from './light.ts';
 import bedCode from './wgsl/bed.wgsl?raw';
 import groundCode from './wgsl/ground.wgsl?raw';
 import partsCode from './wgsl/parts.wgsl?raw';
@@ -43,7 +44,10 @@ export interface Job {
   y: number;
   wide: number;
   tall: number;
+  /** If the temple stands here, the first year has to be one in which it is not there yet. */
   years: number[];
+  /** For a year in which every part stands where it did in an earlier one: which one. It has the same shadows. */
+  same?: (number | undefined)[];
   /** Whether the thing made of parts stands on these squares or throws its shadow there. */
   parts: boolean;
   /** In how many steps the Sun goes over, and from how many sides the sky is looked at. */
@@ -61,10 +65,14 @@ interface State {
   dots: GPUBuffer;
   made: GPUBuffer;
   days: GPUBuffer;
+  told: GPUBuffer;
   parts: GPUBuffer;
-  reach: GPUBindGroup;
+  reach?: GPUBindGroup;
 }
 
+/** How high the temple stands, and how far it and what falls from it reach from its middle, in metres. */
+const STANDS = 71.28;
+const NEAR = 24;
 /** Never, in years. */
 const LONG_AGO = -1e6;
 
@@ -87,7 +95,7 @@ async function main() {
       })),
     ],
   });
-  const bed = buffer(device, 'bed', 208, GPUBufferUsage.UNIFORM);
+  const bed = buffer(device, 'bed', 224, GPUBufferUsage.UNIFORM);
   const stop = { minFilter: 'linear', magFilter: 'linear', mipmapFilter: 'linear' } as const;
   const shared = device.createBindGroup({
     layout,
@@ -134,7 +142,7 @@ async function main() {
       layout: device.createPipelineLayout({ bindGroupLayouts: layouts }),
       vertex: { module, entryPoint: `${name}_net`, buffers },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
-      depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+      depthStencil: { format: 'depth32float', depthCompare: 'greater-equal', depthWriteEnabled: true },
       fragment: { module, entryPoint: `${name}_paint`, targets: PAINT.map((format) => ({ format })) },
     });
   const throws = (entryPoint: string, buffers: GPUVertexBufferLayout[]) =>
@@ -152,6 +160,9 @@ async function main() {
       },
     });
   const thrown = throws('thrown', [
+    { arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] },
+  ]);
+  const thrownNear = throws('thrown_near', [
     { arrayStride: 12, attributes: [{ shaderLocation: 0, offset: 0, format: 'float32x3' }] },
   ]);
   const domes = throws('dome', [
@@ -178,7 +189,7 @@ async function main() {
   const stand = filled(
     device,
     'stand',
-    new Float32Array([0, 0, 71.28, ((90 - 104.7) * Math.PI) / 180]),
+    new Float32Array([0, 0, STANDS, ((90 - 104.7) * Math.PI) / 180]),
     GPUBufferUsage.UNIFORM,
   );
   const partRows = filled(device, 'parts', built[0]!.rows, GPUBufferUsage.STORAGE);
@@ -198,21 +209,25 @@ async function main() {
       many: t.corners.length / 8,
     })),
   };
-  const parts = line(
-    partsM,
-    'part',
-    [layout, partL],
-    [
-      {
-        arrayStride: 32,
-        attributes: [
-          { shaderLocation: 0, offset: 0, format: 'float32x3' },
-          { shaderLocation: 1, offset: 12, format: 'float32x3' },
-          { shaderLocation: 2, offset: 24, format: 'float32x2' },
-        ],
-      },
-    ],
-  );
+  const hewn: GPUVertexBufferLayout[] = [
+    {
+      arrayStride: 32,
+      attributes: [
+        { shaderLocation: 0, offset: 0, format: 'float32x3' },
+        { shaderLocation: 1, offset: 12, format: 'float32x3' },
+        { shaderLocation: 2, offset: 24, format: 'float32x2' },
+      ],
+    },
+  ];
+  const parts = line(partsM, 'part', [layout, partL], hewn);
+
+  /** Where the parts are, before they are painted, so that only what is seen is painted. */
+  const partsFirst = device.createRenderPipeline({
+    layout: device.createPipelineLayout({ bindGroupLayouts: [layout, partL] }),
+    vertex: { module: partsM, entryPoint: 'part_net', buffers: hewn },
+    primitive: { topology: 'triangle-list', cullMode: 'none' },
+    depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+  });
 
   // the shrubs
   const raw = new Uint16Array(await (await fetch('./plants.bin')).arrayBuffer());
@@ -234,13 +249,12 @@ async function main() {
   const first = device.createCommandEncoder();
   shrink(leaf.texture, first);
   device.queue.submit([first.finish()]);
-  const plain = dome();
   const bush = {
-    dome: {
+    domes: [dome(9, [0.8, 0.42, 0]), dome(5, [0.5])].map((plain) => ({
       corners: filled(device, 'dome', plain.corners, GPUBufferUsage.VERTEX),
       threes: filled(device, 'dome threes', plain.threes, GPUBufferUsage.INDEX),
       count: plain.threes.length,
-    },
+    })),
     group: device.createBindGroup({ layout: leafL, entries: [{ binding: 0, resource: leaf.view }] }),
     grades: (
       [
@@ -312,6 +326,9 @@ async function main() {
       store(1),
       { binding: 2, visibility: C, texture: { sampleType: 'depth' } },
       { binding: 3, visibility: C, sampler: { type: 'comparison' } },
+      { binding: 4, visibility: C, texture: { sampleType: 'depth' } },
+      store(5),
+      store(6),
     ],
   });
   const compute = (module: GPUShaderModule, entryPoint: string, l: GPUBindGroupLayout) =>
@@ -322,7 +339,9 @@ async function main() {
     });
   const pressLine = compute(pressM, 'press', pressL);
   const beginLine = compute(reachM, 'begin', reachL);
+  const stillLine = compute(reachM, 'reach_still', reachL);
   const reachLine = compute(reachM, 'reach', reachL);
+  const tellLine = compute(reachM, 'tell', reachL);
   const throwL = device.createBindGroupLayout({
     entries: [store(0, false), store(1), store(2, false), { binding: 3, visibility: C, buffer: {} }],
   });
@@ -360,7 +379,7 @@ async function main() {
     const high = Math.max(land.height(mx, my), 0);
     const middle: V3 = [mx, my - high, high];
     const reach = Math.hypot(w * d, (h * d) / SLANT) / 2 + Math.min(30 + w * d * 0.12, 700);
-    const shade = job.wide > 2 ? 4096 : 3072;
+    const shade = Math.min(4096, 1024 * Math.ceil((2 * reach) / d / 1024));
     const hasHouse = job.parts;
     const years = hasHouse ? job.years : job.years.slice(0, 1);
     const [W, H] = [w * 2, h * 2];
@@ -370,10 +389,13 @@ async function main() {
     ];
     const base = sheets();
     const paint = hasHouse ? sheets() : base;
-    const map = (label: string) => sheet(device, label, [shade, shade], 'depth32float');
-    const still = map('still');
-    const shadeMap = hasHouse ? map('shade') : still;
-    const old = buffer(device, 'old', w * h * 16, STORE);
+    const map = (label: string, wide: number) => sheet(device, label, [wide, wide], 'depth32float');
+    const still = map('still', shade);
+    const close = map('close', hasHouse ? (d < 0.1 ? 2048 : 1024) : 1);
+    const [old, stillLit] = [
+      buffer(device, 'old', w * h * 16, STORE),
+      buffer(device, 'still lit', w * h * 4, STORE),
+    ];
 
     // the ground, in an even net for the picture, and in one that grows coarser with the distance for its shadows
     const even: number[] = [];
@@ -396,9 +418,16 @@ async function main() {
     const hasBushes = d < 3;
     const grade = d < 0.05 ? 0 : d < 0.15 ? 1 : d < 0.6 ? 2 : 3;
     const seen = hasBushes ? near(middle[0], middle[1], reach + 20) : [];
-    const casting = hasBushes ? near(middle[0], middle[1], reach * 1.1 + 25) : [];
+    const casting = d < 0.7 ? near(middle[0], middle[1], reach * 1.1 + 25) : [];
 
-    const raw = new Float32Array(52);
+    const raw = new Float32Array(56);
+    const seenFrom = (t: ArrayLike<number>, wide: number, about: V3, to: number) => {
+      const deep = 1 / (2 * reach + 6000);
+      for (let c = 0; c < 4; c++)
+        raw.set([t[c * 4]! / wide, t[c * 4 + 1]! / wide, t[c * 4 + 2]! * deep, 0], to + c * 4);
+      const off = [0, 1, 2].map((k) => -about.reduce((sum, a, c) => sum + a * raw[to + c * 4 + k]!, 0));
+      raw.set([off[0]!, off[1]!, 0.5 + off[2]!, 1], to + 12);
+    };
     const set = (year: number, step: readonly number[], light?: V3) => {
       raw.set([west - EDGE * d, foot, d, year]);
       raw.set([w, h, 0, 0], 4);
@@ -409,11 +438,8 @@ async function main() {
           [-light[0], -light[1], -light[2]],
           Math.abs(light[2]) > 0.95 ? [0, 1, 0] : [0, 0, 1],
         );
-        const wide = 1 / reach;
-        const deep = 1 / (2 * reach + 6000);
-        for (let c = 0; c < 4; c++)
-          raw.set([t[c * 4]! * wide, t[c * 4 + 1]! * wide, t[c * 4 + 2]! * deep, 0], 16 + c * 4);
-        raw.set([0, 0, 0.5, 1], 28);
+        seenFrom(t, reach, [0, 0, 0], 16);
+        seenFrom(t, NEAR, [-middle[0], -middle[1], STANDS + 5 - middle[2]], 40);
         raw.set([...light, (2 * reach) / shade], 32);
       }
       raw.set(step, 36);
@@ -463,16 +489,25 @@ async function main() {
         },
       });
 
+    const onto = (encoder: GPUCommandEncoder, to: Sheet, again: boolean) => {
+      const r = encoder.beginRenderPass({
+        colorAttachments: [],
+        depthStencilAttachment: {
+          view: to.view,
+          depthClearValue: 0,
+          depthLoadOp: again ? 'load' : 'clear',
+          depthStoreOp: 'store',
+        },
+      });
+      r.setBindGroup(0, shared);
+      return r;
+    };
+
     // first the ground and what grows on it, which are the same in every year
     set(years[0]!, [0, LONG_AGO, 0, 0]);
     await work((encoder) => {
       const r = picture(encoder, base, false);
       r.setBindGroup(0, shared);
-      r.setPipeline(ground);
-      r.setVertexBuffer(0, corners);
-      r.setVertexBuffer(1, evenly);
-      r.setIndexBuffer(nets[0]!.threes, 'uint32');
-      r.drawIndexed(nets[0]!.count, even.length / 4);
       if (seen.length) {
         const b = bush.grades[grade]!;
         r.setPipeline(shrubs);
@@ -482,6 +517,12 @@ async function main() {
         r.setIndexBuffer(b.threes, 'uint32');
         for (const [from, long] of seen) r.drawIndexed(b.count, long, 0, 0, from);
       }
+      // last, because most of it lies under the shrubs
+      r.setPipeline(ground);
+      r.setVertexBuffer(0, corners);
+      r.setVertexBuffer(1, evenly);
+      r.setIndexBuffer(nets[0]!.threes, 'uint32');
+      r.drawIndexed(nets[0]!.count, even.length / 4);
       r.end();
       const g = group(
         throwL,
@@ -499,32 +540,58 @@ async function main() {
     const known = house.grades[d < 0.2 ? 0 : 1]!;
     const casts = house.grades[d < 0.1 ? 1 : 2]!;
     const states: State[] = [];
+    /** Where on the picture the thing can stand, in dots. */
+    const within = (x: number, most: number) => Math.min(most, Math.max(0, Math.round(x)));
+    const top = foot + h * tallDot;
+    const box = [
+      within((-NEAR - west) / d + EDGE, w),
+      within((top - NEAR * SLANT - (STANDS + 16) * RISE) / tallDot, h),
+      within((NEAR - west) / d + EDGE, w),
+      within((top + NEAR * SLANT - (STANDS - 4) * RISE) / tallDot, h),
+    ] as const;
     for (const [k, year] of years.entries()) {
       const mine = {
         year,
-        dots: buffer(device, 'dots', w * h * 32, STORE),
+        dots: buffer(device, 'dots', w * h * 32, STORE | GPUBufferUsage.COPY_SRC),
         made: buffer(device, 'made', w * h * 16, STORE | GPUBufferUsage.COPY_SRC),
-        days: buffer(device, 'days', w * h * 68, STORE | GPUBufferUsage.COPY_SRC),
+        days: buffer(device, 'days', w * h * 68, STORE),
+        told: buffer(device, 'told', w * h * 12, STORE | GPUBufferUsage.COPY_SRC),
         parts: buffer(device, 'parts', hasHouse ? casts.many * 12 : 16, STORE | VERTEX),
       };
       set(year, [0, k === 0 ? LONG_AGO : years[k - 1]!, 0, 0]);
+      // after the first year only the thing itself has to be pressed anew
+      const [x0, y0, x1, y1] = k === 0 ? [0, 0, w, h] : box;
+      device.queue.writeBuffer(bed, 24, new Float32Array([x0, y0]));
       const s: State = {
         ...mine,
-        reach: group(reachL, { buffer: mine.dots }, { buffer: mine.days }, shadeMap.view, shadeNear),
+        ...(job.same?.[k] === undefined && {
+          reach: group(
+            reachL,
+            { buffer: mine.dots },
+            { buffer: mine.days },
+            still.view,
+            shadeNear,
+            close.view,
+            { buffer: stillLit },
+            { buffer: mine.told },
+          ),
+        }),
       };
       states.push(s);
       await work((encoder) => {
         if (hasHouse) {
           for (const [i, q] of base.entries())
             encoder.copyTextureToTexture({ texture: q.texture }, { texture: paint[i]!.texture }, [W, H]);
-          const r = picture(encoder, paint, true);
-          r.setBindGroup(0, shared);
-          r.setPipeline(parts);
-          r.setBindGroup(1, house.group);
-          r.setVertexBuffer(0, known.corners);
-          r.setIndexBuffer(known.threes, 'uint32');
-          r.drawIndexed(known.count);
-          r.end();
+          for (const line of [partsFirst, parts]) {
+            const r = line === parts ? picture(encoder, paint, true) : onto(encoder, paint[4]!, true);
+            r.setBindGroup(0, shared);
+            r.setPipeline(line);
+            r.setBindGroup(1, house.group);
+            r.setVertexBuffer(0, known.corners);
+            r.setIndexBuffer(known.threes, 'uint32');
+            r.drawIndexed(known.count);
+            r.end();
+          }
           const g = group(
             throwL,
             { buffer: casts.corners },
@@ -541,8 +608,12 @@ async function main() {
           { buffer: old },
           { buffer: s.made },
         );
-        count_(encoder, pressLine, g, [Math.ceil(w / 8), Math.ceil(h / 8)]);
-        count_(encoder, beginLine, s.reach, lots);
+        if (k > 0)
+          for (const which of ['dots', 'made'] as const)
+            encoder.copyBufferToBuffer(states[0]![which], 0, s[which], 0, s[which].size);
+        if (x1 > x0 && y1 > y0)
+          count_(encoder, pressLine, g, [Math.ceil((x1 - x0) / 8), Math.ceil((y1 - y0) / 8)]);
+        if (s.reach) count_(encoder, beginLine, s.reach, lots);
       });
     }
     await took('years');
@@ -552,19 +623,6 @@ async function main() {
     const [rise, fall] = [edgeOfDay(at, 0, 12), edgeOfDay(at, 23, 12)];
     const look = async (light: V3, step: readonly number[]) => {
       set(years[0]!, step, light);
-      const onto = (encoder: GPUCommandEncoder, to: Sheet, again: boolean) => {
-        const r = encoder.beginRenderPass({
-          colorAttachments: [],
-          depthStencilAttachment: {
-            view: to.view,
-            depthClearValue: 0,
-            depthLoadOp: again ? 'load' : 'clear',
-            depthStoreOp: 'store',
-          },
-        });
-        r.setBindGroup(0, shared);
-        return r;
-      };
       await work((encoder) => {
         const r = onto(encoder, still, false);
         r.setPipeline(thrown);
@@ -573,25 +631,25 @@ async function main() {
         for (let i = 0; i < kept; i++) r.drawIndexed(nets[1]!.count, 1, 0, i * (CELLS + 1) ** 2);
         if (casting.length) {
           r.setPipeline(domes);
-          r.setVertexBuffer(0, bush.dome.corners);
+          const b = bush.domes[d < 0.2 ? 0 : 1]!;
+          r.setVertexBuffer(0, b.corners);
           r.setVertexBuffer(1, stands);
-          r.setIndexBuffer(bush.dome.threes, 'uint32');
-          for (const [from, long] of casting) r.drawIndexed(bush.dome.count, long, 0, 0, from);
+          r.setIndexBuffer(b.threes, 'uint32');
+          for (const [from, long] of casting) r.drawIndexed(b.count, long, 0, 0, from);
         }
         r.end();
-        for (const s of states) {
-          if (hasHouse) {
-            encoder.copyTextureToTexture({ texture: still.texture }, { texture: shadeMap.texture }, [
-              shade,
-              shade,
-            ]);
-            const r = onto(encoder, shadeMap, true);
-            r.setPipeline(thrown);
-            r.setVertexBuffer(0, s.parts);
-            r.setIndexBuffer(casts.threes, 'uint32');
-            r.drawIndexed(casts.count);
-            r.end();
+        for (const [k, s] of states.entries()) {
+          if (!s.reach) continue;
+          if (k === 0) {
+            count_(encoder, stillLine, s.reach, lots);
+            continue;
           }
+          const r = onto(encoder, close, false);
+          r.setPipeline(thrownNear);
+          r.setVertexBuffer(0, s.parts);
+          r.setIndexBuffer(casts.threes, 'uint32');
+          r.drawIndexed(casts.count);
+          r.end();
           count_(encoder, reachLine, s.reach, lots);
         }
       });
@@ -605,13 +663,19 @@ async function main() {
       const s = Math.sqrt(1 - z * z);
       await look([Math.cos(i * 2.39996) * s, Math.sin(i * 2.39996) * s, z], [i, job.ways, 1, 0]);
     }
+    await work((encoder) => {
+      for (const s of states) if (s.reach) count_(encoder, tellLine, s.reach, lots);
+    });
     await took('sky');
     for (const [k, s] of states.entries())
-      await send(`${job.to}&year=${s.year}&k=${k}&w=${w}&h=${h}&rise=${rise}&fall=${fall}`, [s.made, s.days]);
+      await send(`${job.to}&year=${s.year}&k=${k}&w=${w}&h=${h}&rise=${rise}&fall=${fall}`, [
+        s.made,
+        states[job.same?.[k] ?? k]!.told,
+      ]);
     await took('send');
-    for (const t of new Set([...base, ...paint, still, shadeMap])) t.texture.destroy();
-    for (const b of [old, evenly, farNet, farAt, ...states.flatMap((s) => [s.dots, s.made, s.days, s.parts])])
-      b.destroy();
+    for (const t of new Set([...base, ...paint, still, close])) t.texture.destroy();
+    for (const b of [old, stillLit, evenly, farNet, farAt]) b.destroy();
+    for (const s of states) for (const b of [s.dots, s.made, s.days, s.told, s.parts]) b.destroy();
     return { seconds: (performance.now() - began) / 1000, told, dot: d, far: kept, reach };
   };
   const stands = filled(device, 'shrubs', f, GPUBufferUsage.VERTEX);
@@ -630,15 +694,14 @@ async function main() {
       out.destroy();
     }
   };
-  Object.assign(globalThis, { bake, plates: { FULL, EDGE } });
+  Object.assign(globalThis, { bake, light: async () => ({ ...ROWS, rows: await light(device) }) });
   document.title = 'ready';
 }
 
 /** The plain shape of a shrub, for its shadow. */
-function dome() {
+function dome(round: number, rings: number[]) {
   const [corners, threes]: [number[], number[]] = [[0, 0, 0.72], []];
-  const round = 9;
-  for (const up of [0.8, 0.42, 0])
+  for (const up of rings)
     for (let i = 0; i < round; i++) {
       const turn = (i / round) * 2 * Math.PI;
       const lump = 0.9 * (1 + 0.16 * Math.sin(turn * 3 + 1.3) + 0.1 * Math.sin(turn * 5 + up * 7));
@@ -648,7 +711,7 @@ function dome() {
   for (let i = 0; i < round; i++) {
     const j = (i + 1) % round;
     threes.push(0, 1 + i, 1 + j);
-    for (const k of [1, 1 + round])
+    for (let k = 1; k < 1 + round * (rings.length - 1); k += round)
       threes.push(k + i, k + round + i, k + round + j, k + i, k + round + j, k + j);
   }
   return { corners: new Float32Array(corners), threes: new Uint32Array(threes) };

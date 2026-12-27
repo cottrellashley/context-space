@@ -24,6 +24,7 @@ const NET = u32(CELLS) + 1u;
 }
 
 @vertex fn thrown(@location(0) at: vec3f) -> @builtin(position) vec4f { return B.sun * vec4f(at, 1.0); }
+@vertex fn thrown_near(@location(0) at: vec3f) -> @builtin(position) vec4f { return B.sun_parts * vec4f(at, 1.0); }
 /// A shrub throws its shadow as a plain dome.
 @vertex fn dome(@location(0) at: vec3f, @location(1) stand_: vec3f, @location(2) own: vec2f) -> @builtin(position) vec4f {
   let r = own.x * 65.535 * eased(1000.0, 860.0, max(abs(stand_.x), abs(stand_.y))); return B.sun * vec4f(stand_ + at * vec3f(1.0, 1.0, mix(0.62, 1.15, fract(own.y * 17.31))) * r - B.middle.xyz, 1.0);

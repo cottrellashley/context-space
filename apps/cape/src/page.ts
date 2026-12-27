@@ -7,7 +7,8 @@ import { leanOf, onPlan, slantOf, wideAt } from '../../../packages/contract/src/
 
 /** The one angle comes from the build. For another angle that file is changed, and everything is baked again. */
 export const SLANT = slantOf(build.angle);
-const LEAN = leanOf(build.angle);
+/** How much higher on the page a thing is for each metre of its height. */
+export const RISE = SLANT * leanOf(build.angle);
 
 /** Dots in the picture of one square, and how many more lie around it so that neighbours join. */
 export const WIDE = 512;
@@ -45,7 +46,7 @@ export function squareOf(p: Place, level: number, east: number, north: number): 
 /** The same for the shader. `BEND` is how much the plan grows to the north, for each metre. */
 export const words = (p: Place) => `
 const SLANT = ${SLANT};
-const RISE = ${SLANT * LEAN};
+const RISE = ${RISE};
 const BEND = ${Math.tan((p.lat * Math.PI) / 180) / EARTH};
 
 /// From metres east, north and up beside the place to the page. The last number is larger for what is nearer to the eye.

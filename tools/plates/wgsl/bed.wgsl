@@ -2,12 +2,13 @@
 
 struct Bake {
   corner: vec2f, dot: f32, year: f32,      // the lower left corner of the picture on the page, in metres, and the width of a dot
-  size: vec2f, shake: vec2f,               // of the picture in dots, and how far this one is moved, in dots
+  size: vec2f, shake: vec2f,               // of the picture in dots, and from which dot on it is pressed
   eye: vec3f, deep: f32,                   // from where the fineness of the ground is reckoned, and how deep the picture is
   middle: vec4f,                           // a spot that everything is measured from, so that the numbers stay small, and how tall a dot is
   sun: mat4x4f,                            // from there to the picture of what the light sees
   toward: vec4f,                           // the way to the light, and how wide a dot of that picture is
-  step: vec4f,                             // which step of the day this is, how many there are, whether it counts the sky, how many ways
+  step: vec4f,                             // which step of the day this is, how many there are, and whether it counts the sky
+  sun_parts: mat4x4f,                      // the same as `sun`, close around the thing made of parts
 }
 @group(0) @binding(0) var<uniform> B: Bake;
 @group(0) @binding(1) var smooth_stop: sampler;
@@ -22,7 +23,7 @@ fn turn(q: vec2f, n: vec3f) -> vec3f { return n; }
 
 /// To the picture itself. It is larger than the plates by a few dots on each side.
 fn to_picture(p: vec3f) -> vec4f {
-  let at = on_page(p); let to = on_page(B.middle.xyz); let q = ((at.xy - B.corner) / vec2f(B.dot, B.middle.w) + B.shake) / B.size * 2.0 - 1.0; return vec4f(q, 0.5 + (at.z - to.z) / B.deep, 1.0);
+  let at = on_page(p); let to = on_page(B.middle.xyz); let q = ((at.xy - B.corner) / vec2f(B.dot, B.middle.w)) / B.size * 2.0 - 1.0; return vec4f(q, 0.5 + (at.z - to.z) / B.deep, 1.0);
 }
 
 struct Laid {
@@ -31,5 +32,5 @@ struct Laid {
   @location(2) place: vec4f,               // metres from the middle, and what kind of thing it is
   @location(3) goes: vec2f,                // when it goes
 }
-const GROUND = 0.0; const STONE = 1.0; const PLANT = 2.0;
+const IS_GROUND = 0.0; const IS_STONE = 1.0; const IS_PLANT = 2.0;
 fn lay_down(s: Surface, p: vec3f, kind: f32, came: f32, goes: f32) -> Laid { return Laid(vec4f(s.colour, s.open), vec4f(s.normal, came), vec4f(p - B.middle.xyz, kind), vec2f(goes, 0.0)); }

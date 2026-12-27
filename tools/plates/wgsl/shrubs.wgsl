@@ -13,5 +13,5 @@ fn sized(stand: vec3f, own: vec2f) -> f32 { return own.x * 65.535 * eased(1000.0
   leaf = vec4f(leaf.rgb / max(leaf.a, 0.05), leaf.a);
   let face = normalize(cross(dpdx(v.p), dpdy(v.p))); let along = normalize(cross(face, vec3f(0.31, 0.2, 0.93)));
   let n = normalize(normalize(v.normal) + 0.4 * select(-face, face, dot(face, v.normal) > 0.0) + (leaf.g - 0.5) * 1.1 * along);
-  return lay_down(shrub_surface(leaf, n, v.more.x, v.more.y, v.more.z), v.p, PLANT, -1e6, 1e9);
+  return lay_down(shrub_surface(leaf, n, v.more.x, v.more.y, v.more.z), v.p, IS_PLANT, -1e6, 1e9);
 }

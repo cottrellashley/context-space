@@ -9,5 +9,5 @@ fn corner(v: Net) -> vec3f {
 @vertex fn ground_net(v: Net) -> Through { let p = corner(v); return Through(to_picture(p), p); }
 @fragment fn ground_paint(v: Through) -> Laid {
   var at: Ground; at.up = vec3f(0.0, 0.0, 1.0); at.metres = v.p; at.step = max(B.dot * 1.5, 0.004); at.height = v.p.z;
-  return lay_down(ground(at, v.p.xy, dpdx(v.p.xy), dpdy(v.p.xy), eased(1850.0, 2000.0, B.year)), v.p, GROUND, -1e6, 1e9);
+  return lay_down(ground(at, v.p.xy, dpdx(v.p.xy), dpdy(v.p.xy), eased(1850.0, 2000.0, B.year)), v.p, IS_GROUND, -1e6, 1e9);
 }

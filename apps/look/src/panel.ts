@@ -41,7 +41,7 @@ export function told(year: number): string {
   return year < -437 ? `${MONTHS[Math.floor((year - whole) * 12)]} ${name}` : name;
 }
 
-function state(year: number): string {
+export function state(year: number): string {
   if (year < -443.3) return 'The headland before the marble temple';
   if (year < -439.1) return 'The temple being built';
   if (year < 480) return 'The temple of Poseidon at Sounion';

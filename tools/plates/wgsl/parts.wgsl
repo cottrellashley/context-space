@@ -5,7 +5,7 @@ struct Stand { at: vec3f, turn: f32 }
 
 struct Hewn { @location(0) at: vec3f, @location(1) normal: vec3f, @location(2) own: vec2f }
 struct Shown {
-  @builtin(position) clip: vec4f, @location(0) p: vec3f, @location(1) normal: vec3f, @location(2) local: vec3f,
+  @invariant @builtin(position) clip: vec4f, @location(0) p: vec3f, @location(1) normal: vec3f, @location(2) local: vec3f,
   @location(3) @interpolate(flat) own: vec4f, @location(4) @interpolate(flat) look: vec2f, @location(5) @interpolate(flat) life: vec2f,
 }
 fn to_world(p: vec3f) -> vec3f { let c = cos(stand.turn); let s = sin(stand.turn); return vec3f(p.x * c - p.y * s, p.x * s + p.y * c, p.z); }
@@ -20,5 +20,5 @@ fn from_world(p: vec3f) -> vec3f { let c = cos(stand.turn); let s = sin(stand.tu
 @fragment fn part_paint(v: Shown) -> Laid {
   let n = from_world(normalize(v.normal)); let step_ = max(B.dot * 1.5, 0.0008); var s: Surface;
   if (v.look.x >= 0.0) { s = built_surface(v.look.x, v.look.y, v.local, v.own.x, n, v.own.z, step_); } else { s = stone_surface(v.local, v.own.x, v.own.y, n, v.own.z, vec3f(0.0, 0.0, 1.0), step_, 0.0); }
-  s.normal = to_world(s.normal); return lay_down(s, v.p, STONE, v.life.x, v.life.y);
+  s.normal = to_world(s.normal); return lay_down(s, v.p, IS_STONE, v.life.x, v.life.y);
 }

@@ -42,6 +42,7 @@ export async function baker(take) {
   });
   return {
     bake: (job) => page.evaluate((j) => globalThis.bake(j), job),
+    light: () => page.evaluate(() => globalThis.light()),
     async close() {
       await browser.close();
       server.close();
