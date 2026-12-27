@@ -381,5 +381,17 @@
    {"when":"1782-08-01/1785-06~","at":"datchet"},
    {"when":"1785-06~/1786-04-02","at":"old-windsor"},
    {"when":"1786-04-03/1822-08-25","at":"slough","say":"He moves to a house in Slough and lives there for the rest of his life."}
+  ]},
+ {"id": "charles-augustin-de-coulomb",
+  "tags": ["human", "electricity"],
+  "name": "Charles-Augustin de Coulomb",
+  "say": "An army engineer who measured the push between two charges with a needle on a fine thread.",
+  "when": "1736-06-14/1806-08-23",
+  "matters": {"across":1200000,"over":200},
+  "map": {"region":"history","complexity":0.8},
+  "arrive": {"when":"1785-06","across":200000},
+  "source": "mt-coulomb",
+  "where": [
+   {"when":"1781~/1806-08-23","sure":"likely","at":"paris","say":"He is elected to the Academy of Sciences and moves to Paris."}
   ]}
 ]

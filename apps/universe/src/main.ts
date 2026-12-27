@@ -5,7 +5,7 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, MindPanel } from '@hkp/border';
+import { Divide, fieldOf, MindPanel, ruleOf, Tether } from '@hkp/border';
 import { MIND, read } from '@hkp/core';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
@@ -58,6 +58,7 @@ import {
 } from './places.ts';
 import { plainPage, recorded } from './plain.ts';
 import { BALL, SKY } from './shaders.ts';
+import { ideaFor, ruleFor } from './sides.ts';
 import { Sky } from './sky.ts';
 import {
   apart,
@@ -1178,6 +1179,11 @@ const write = (q: string, text: string): void => {
   if (el.textContent !== text) el.textContent = text;
 };
 let acted = 0;
+/** What stands in the universe for what was picked: a subject and a rule are seen in something that they are about. */
+const seenOf = (picked: string | undefined): string | undefined => {
+  const own = ofMind(picked);
+  return own === undefined ? picked : placeFor(own);
+};
 function heading(): { readonly name: string; readonly say: string } {
   const { object, picked } = universe.state;
   // on the way to something it is already named, unless the way there leads past other things
@@ -1185,7 +1191,7 @@ function heading(): { readonly name: string; readonly say: string } {
     return telling(moment());
   if (said && !eye.trip) return said;
   // a subject of the mind is seen here in something that it studies, and only while that is in view
-  const about = ofMind(picked) === undefined ? picked : placeFor(ofMind(picked)!);
+  const about = seenOf(picked);
   const a = universe.seen.some((x) => x.id === about) ? universe.asset(about!) : undefined;
   return a ? { name: a.name, say: a.say ?? '' } : telling(moment());
 }
@@ -1231,10 +1237,10 @@ universe.watch(
   (page) => side.turn(page),
 );
 /** What the reader is with: what they picked, whoever they go along with, or else what is held. */
-const withNow = (): string =>
-  (ofMind(universe.state.picked) === undefined ? universe.state.picked : undefined) ??
-  universe.state.track ??
-  recorded(eye.place.id);
+const withNow = (): string => seenOf(universe.state.picked) ?? universe.state.track ?? recorded(eye.place.id);
+/** The two other sides of what the reader is with. Only the one that is not on the page is offered. */
+$('#here .to-rule').addEventListener('click', () => turnTo('rule'));
+$('#here .to-mind').addEventListener('click', () => turnTo('idea'));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1254,10 +1260,32 @@ const mind = new MindPanel({
   touched: () => {
     divide.busy = 'mind';
   },
+  turn: (on) => {
+    const { picked } = universe.state;
+    if (ruleOf(on)) {
+      const idea = ideaFor(universe, inMind(on!));
+      return idea ? () => universe.visit(idea) : undefined;
+    }
+    const idea = universe.asset(picked ?? '')?.type === 'idea' ? picked : undefined;
+    const rule = ruleFor(idea ?? inMind(on ?? ''));
+    return rule ? () => goTo(inMind(rule.id)) : undefined;
+  },
 });
+function turnTo(side_: 'rule' | 'idea'): void {
+  const id = withNow();
+  if (side_ === 'rule') {
+    const rule = ruleFor(id);
+    if (rule) goTo(inMind(rule.id));
+    return;
+  }
+  const idea = ideaFor(universe, id);
+  if (idea) universe.visit(idea, { ...(universe.state.shown === 'universe' && { shown: 'both' }) });
+}
+/** The line from the rules to what follows them. */
+const tether = new Tether();
 /** The line between them. */
 const divide = new Divide();
-$('#open').append(mind.root, divide.root);
+$('#open').append(mind.root, tether.root, divide.root);
 stage.addEventListener('pointerdown', () => (divide.busy = 'universe'), true);
 stage.addEventListener('wheel', () => (divide.busy = 'universe'), { capture: true, passive: true });
 /** Goes to a concept, and both worlds show it, each in its own way. A field or a subject of the mind is `mind:sets`. */
@@ -1304,6 +1332,35 @@ universe.watch(
   (s) => s.shown,
   (shown) => divide.show(shown),
 );
+/** The line begins at the rules, and ends at the thing in the universe that follows them, or at the edge of the universe. */
+function drawTether(): void {
+  const page = $('#open').getBoundingClientRect();
+  const { edge } = mind.view;
+  const box = mind.root.getBoundingClientRect();
+  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip;
+  const id = withNow();
+  const follows = ruleFor(id);
+  const flat = box.y + box.height < page.height - 2 && box.width > page.width - 2;
+  let to: [number, number] = flat ? [40, box.height] : [box.x - page.x, box.y + (edge?.[1] ?? 0)];
+  if (follows) {
+    const place = universe.asset(id)?.on === eye.place.id && universe.where(id, NOW - is.ago);
+    const mark = place && view().put(...place);
+    const { radius } = eye.place;
+    const [x, y] = [corner[0] - page.x, corner[1] - page.y];
+    if (mark) to = [mark.x + x, mark.y + y];
+    else if (id === eye.place.id && radius) {
+      const [w, h] = [W - is.room.right, H - is.room.bottom];
+      const wide = Math.min((radius * focal) / Math.max(1, eye.high), Math.min(w, h) / 2);
+      to = flat ? [x + w / 2 - wide, y + h / 2] : [x + w / 2 + wide, y + h / 2];
+    }
+  }
+  tether.draw({
+    ...{ w: page.width, h: page.height, dpr: sharp, ink: words.ink, paper: words.paper, hi: words.hi },
+    from: both ? [edge[0] + box.x - page.x, edge[1] + box.y - page.y] : undefined,
+    to,
+    phone: flat,
+  });
+}
 /** Shares the page between the two, beside a page that is open. */
 let shared = '';
 function share(): void {
@@ -1329,6 +1386,8 @@ function share(): void {
     standIn({ left: 0, top: u.y, right: w - u.x - u.w - (m.w && !stacked ? 0 : right), bottom: 0 });
   $('#open').style.setProperty('--page-right', `${right}px`);
   $('#open').style.setProperty('--mind-right', `${stacked ? 0 : m.w}px`);
+  $('#open').style.setProperty('--divide-x', `${stacked ? w - right : u.w}px`);
+  $('#open').style.setProperty('--divide-y', `${stacked ? m.h : h}px`);
   $('#open').style.setProperty('--mind-top', `${stacked ? m.h : 0}px`);
 }
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
@@ -1413,6 +1472,9 @@ function tell(dt = 0): void {
   write('#here .say', eye.trip ? '' : w.say);
   const id_ = withNow();
   $('#here .read').hidden = !!eye.trip || side.opened === id_ || !readable(id_);
+  const idea = ideaFor(universe, id_);
+  $('#here .to-rule').hidden = !!eye.trip || ruleFor(id_)?.id === mind.view.on || !ruleFor(id_);
+  $('#here .to-mind').hidden = !!eye.trip || !idea || idea === universe.state.picked;
   write(
     '#here .touch',
     acted > 2 || eye.trip
@@ -1752,7 +1814,16 @@ function frame(t: number): void {
   settle(dt);
   if (!stage.style.visibility) draw(dt);
   const opened = side.opened && mindOf(side.opened);
-  mind.draw({ dark, dpr: sharp, dt, ink: words.ink, paper: words.paper, opened, notes: notesIn(universe) });
+  mind.draw({
+    dark,
+    dpr: sharp,
+    dt,
+    ink: words.ink,
+    paper: words.paper,
+    opened,
+    notes: notesIn(universe, records),
+  });
+  drawTether();
   divide.draw(dark);
   tell(dt);
   // at rest the address says where this is, so that it can be sent to somebody or come back to

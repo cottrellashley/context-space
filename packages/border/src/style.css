@@ -23,3 +23,25 @@
 /* what is behind the words is kept faint, so that they can be read */
 .mind-head::before { content: ""; position: absolute; z-index: -1; inset: -30px auto -34px -60px; width: 440px; max-width: calc(100% + 100px); background: radial-gradient(closest-side, var(--paper) 40%, transparent); opacity: 0.86; }
 .mind-head { isolation: isolate; }
+/* the rules have lines to drag at the foot, like the line of time */
+.rule-foot { position: absolute; left: 28px; right: 64px; bottom: 14px; display: grid; gap: 4px; max-width: 460px; text-shadow: 0 0 4px var(--th-maths-flat), 0 0 4px var(--th-maths-flat); }
+.rule-knob { display: grid; grid-template-columns: 1fr auto; gap: 0 14px; align-items: baseline; }
+.rule-knob[hidden], .rule-foot[hidden] { display: none; }
+.rule-knob output { font-style: italic; }
+.rule-line { grid-column: 1 / -1; -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 30px; margin: 0; padding: 0; border: 0; border-radius: 0; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1px no-repeat; cursor: pointer; }
+.rule-line::-webkit-slider-runnable-track { height: 30px; background: none; }
+.rule-line::-moz-range-track { height: 30px; background: none; }
+.rule-line::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 17px; height: 17px; margin-top: 6.5px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--hi); box-shadow: none; }
+.rule-line::-moz-range-thumb { box-sizing: border-box; width: 17px; height: 17px; border: 1.4px solid var(--ink); border-radius: 50%; background: var(--hi); }
+.rule-line:focus-visible { outline: none; }
+.rule-line:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
+.rule-said { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; }
+.rule-said p { margin: 0; font-style: italic; }
+.rule-said button { flex: none; padding: 2px 0 1px; border-bottom: 1px solid var(--rule-2); line-height: 1.3; }
+.mind-small .rule-foot { left: 16px; right: 16px; bottom: 22px; gap: 0; font-size: 15px; }
+.mind-small .rule-line { height: 26px; }
+.mind-small .rule-line::-webkit-slider-runnable-track { height: 26px; }
+.mind-small .rule-line::-webkit-slider-thumb { margin-top: 4.5px; }
+.mind-small .rule-said { display: none; }
+.mind-small .rule-changed .rule-said { display: flex; }
+.tether { position: absolute; z-index: 2; left: 0; top: 0; width: 100%; height: 100%; pointer-events: none; }

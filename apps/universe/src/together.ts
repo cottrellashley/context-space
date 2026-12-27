@@ -1,5 +1,6 @@
-import { fields, type Note, spots, subjects } from '@hkp/border';
+import { CIRCLE, fields, type Note, rules, spots } from '@hkp/border';
 import type { Asset, Shelf, Spot, Universe } from '@hkp/core';
+import { type Records, readWhen } from '@hkp/records';
 import type { PlaceId } from './places.ts';
 
 /** The fields and subjects of the mind have names of their own, because there is an Earth in both worlds. */
@@ -76,7 +77,8 @@ const PLACES: Readonly<Record<string, string>> = {
 export function subjectOf(id: string, tags: readonly string[] = []): string | undefined {
   return BY_PLACE[id as PlaceId] ?? BY_TAG.find(([tag]) => tags.includes(tag))?.[1];
 }
-export const placeFor = (subject: string): string | undefined => PLACES[subject];
+export const placeFor = (subject: string): string | undefined =>
+  PLACES[subject] ?? rules.find((r) => r.id === subject)?.seen;
 
 /**
  * The fields and subjects of the mind as assets, so that they can be chosen, linked to and come back to like everything
@@ -104,6 +106,9 @@ export function mindShelf(universe: Universe): Shelf {
     put(f.id, f.name, 'field', `${f.subjects.length} subjects.`);
     for (const s of f.subjects) put(s.id, s.name, 'subject', f.name);
   }
+  put(CIRCLE.id, CIRCLE.name, 'field', CIRCLE.say);
+  // a rule has no date: it holds at all of them
+  for (const r of rules) put(r.id, r.name, 'rule', r.say);
   const nowhere = (): undefined => undefined;
   return {
     loose: [...known.values()].map((asset) => ({ asset, where: nowhere })),
@@ -134,14 +139,31 @@ export function spotIn(universe: Universe): (id: string) => Spot | undefined {
     return { object: inMind(on), at: [x + aside, y + 0.045], across, wide: across * 3 };
   };
 }
+/** Who and what held an idea, since when, in the order of time. */
+function holdersOf(records: Records, idea: string): readonly { id: string; name: string; year: number }[] {
+  return (records.get(idea)?.links ?? [])
+    .flatMap((l) => {
+      const by = l.as === 'held by' ? records.get(l.to) : undefined;
+      return by && l.when ? { id: by.id, name: by.name, year: readWhen(l.when).from } : [];
+    })
+    .sort((a, b) => a.year - b.year);
+}
 /** The ideas from the records that can be seen in the mind now. */
-export const notesIn = (universe: Universe): Note[] =>
+export const notesIn = (universe: Universe, records: Records): Note[] =>
   universe.mind.seen.flatMap(({ asset, id, at, strength }) => {
     const by = asset.type === 'idea' && at ? subjectOf(id, asset.tags) : undefined;
-    return by ? { id, name: asset.name, at: at!, by, strength, chosen: universe.state.picked === id } : [];
+    if (!by) return [];
+    const { picked } = universe.state;
+    const held = holdersOf(records, id).map((h) => ({
+      ...h,
+      to: () => universe.visit(h.id, { year: h.year }),
+    }));
+    // it stays open while the reader goes from one who held it to the next
+    const chosen = picked === id || held.some((h) => h.id === picked);
+    return { id, name: asset.name, at: at!, by, strength, chosen, held };
   });
 /** What to go to in the universe for a subject, where that is something that the view can be held on. */
 export function bodyFor(universe: Universe, id: string): string | undefined {
-  const place = subjects.has(id) ? placeFor(id) : undefined;
+  const place = placeFor(id);
   return place && universe.objects[place] ? place : undefined;
 }
