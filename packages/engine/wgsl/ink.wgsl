@@ -72,36 +72,40 @@ fn under_sky(p: vec3f, n: vec3f, px: vec2f) -> f32 {
   return open / 12.0;
 }
 
-struct Edge {
-  /// How much of an outline there is, 0 to 1.
-  line: f32,
-}
-
-/// The outline. It is broad where the next thing lies far behind, and fine where a face only turns away.
+/// The outline. It is broad where the next thing lies far behind, and fine where a face only turns away or where two parts
+/// of one thing meet.
 fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
   let wide = width_at(p);
   let k = room.fine;
   let flat_ = dot(p, n);
   let deep = dot(p, room.toward);
   let most = vec2i(room.size) - 1;
+  let own = number_of(what);
   var rim = 0.0;
-  for (var i = 0; i < 8; i++) {
-    let close = i < 4;
-    let d = array(vec2f(1.0, 0.0), vec2f(0.0, 1.0), vec2f(-1.0, 0.0), vec2f(0.0, -1.0))[i & 3];
-    let q = clamp(px + vec2i(round(d * select(2.1, 1.0, close) * k + shiver * k)), vec2i(0), most);
+  for (var i = 0; i < 4; i++) {
+    let d = array(vec2f(1.0, 0.0), vec2f(0.0, 1.0), vec2f(-1.0, 0.0), vec2f(0.0, -1.0))[i];
+    // what lies right beside this spot
+    let q = clamp(px + vec2i(d), vec2i(0), most);
     let z = textureLoad(l_depth, q, 0);
-    if (z <= 0.0) { rim = max(rim, 1.0); continue; }
+    if (z <= 0.0) { rim = 1.0; continue; }
     let r = place_of(vec2f(q) + 0.5, z);
     // how far behind it lies, and how far from the plane of this face, in pixels
     let behind = (dot(r, room.toward) - deep) / wide;
-    let off = abs(dot(r, n) - flat_) / wide;
-    if (behind > 0.0) {
-      rim = max(rim, select(eased(40.0, 130.0, behind), eased(4.0, 12.0, off + behind * 0.2), close));
+    if (behind > 0.0) { rim = max(rim, eased(4.0, 12.0, abs(dot(r, n) - flat_) / wide + behind * 0.2)); }
+    let m = unfolded(textureLoad(l_face, q, 0).xy);
+    rim = max(rim, eased(0.75, 0.25, dot(n, m)) * 0.7);
+    // the line between two parts lies on one side of it only, and gives way where the parts get narrow
+    let other = number_of(textureLoad(l_what, q, 0).r);
+    if (i < 2 && other != own) {
+      let back = number_of(textureLoad(l_what, clamp(px - vec2i(d * 3.0 * k), vec2i(0), most), 0).r);
+      let on = number_of(textureLoad(l_what, clamp(q + vec2i(d * 3.0 * k), vec2i(0), most), 0).r);
+      rim = max(rim, 0.85 - 0.35 * f32(back != own) - 0.35 * f32(on != other));
     }
-    if (close) {
-      let m = unfolded(textureLoad(l_face, q, 0).xy);
-      rim = max(rim, eased(0.75, 0.25, dot(n, m)) * 0.7);
-    }
+    // what lies a little farther off, for the broad outline of a whole thing
+    let far_ = clamp(px + vec2i(round(d * 2.1 * k + shiver * k)), vec2i(0), most);
+    let y = textureLoad(l_depth, far_, 0);
+    if (y <= 0.0) { rim = 1.0; continue; }
+    rim = max(rim, eased(40.0, 130.0, (dot(place_of(vec2f(far_) + 0.5, y), room.toward) - deep) / wide));
   }
   return rim;
 }

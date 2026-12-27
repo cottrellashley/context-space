@@ -67,7 +67,7 @@ struct Seen {
   o.colour = vec4f(s.colour, s.open);
   o.face = folded(normalize(n));
   o.ink = vec4f(clamp(mix(1.0, need, begun), 0.0, 1.0), 0.5 + 0.5 * blot, laid, 1.0);
-  o.what = named(its.thing.number, s.hand, s.rough, grey(s.through), false);
+  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), false);
   return o;
 }
 

@@ -7,11 +7,8 @@
 /// How far apart lines are, in 900ths of the height of the picture.
 const APART = 5.0;
 
-struct Ruled {
-  /// How dark it has to be before there is ink here. Above 1 there never is.
-  need: f32,
-}
-
+/// How dark it has to be before there is ink at a spot. Above 1 there never is.
+///
 /// `s` is the rule at this spot, `grade` how much it changes from one pixel to the next, and `press` how hard the pen is
 /// pressed here: 1 on average.
 fn ruled(s: f32, grade: f32, sway: f32, press: f32) -> f32 {

@@ -51,7 +51,8 @@ export class Brush {
     this.size = this.structs.get('Its').size;
     this.#solids = solids;
     this.#lists = lists;
-    this.bytes = bytes + solids.reduce((sum, s) => sum + s.shape.bytes, 0);
+    this.bytes =
+      bytes + solids.reduce((sum, s) => sum + s.shape.bytes + (s.casts === s.shape ? 0 : s.casts.bytes), 0);
   }
 
   static async make(tray: Tray, form: Form): Promise<Brush> {
@@ -94,13 +95,14 @@ export class Brush {
     for (const s of this.#solids) {
       if (shade !== undefined && !s.shades) continue;
       pass.setPipeline(shade === undefined ? s.seen : s.shades![shade]!);
+      const shape = shade === undefined ? s.shape : s.casts;
       const zeros = noneOf(s.device);
-      const { at = zeros, normal = zeros, uv = zeros, colour = zeros } = s.shape;
+      const { at = zeros, normal = zeros, uv = zeros, colour = zeros } = shape;
       for (const [i, b] of [at, normal, uv, colour].entries()) pass.setVertexBuffer(i, b);
-      if (s.shape.index) {
-        pass.setIndexBuffer(s.shape.index, indexFormat(s.shape));
-        pass.drawIndexed(s.shape.count);
-      } else pass.draw(s.shape.count);
+      if (shape.index) {
+        pass.setIndexBuffer(shape.index, indexFormat(shape));
+        pass.drawIndexed(shape.count);
+      } else pass.draw(shape.count);
     }
   }
 }
@@ -113,10 +115,26 @@ const rowOf = (name: string, list: List): Float32Array | Uint32Array => {
 interface SolidOnChip {
   readonly device: GPUDevice;
   readonly shape: ShapeOnChip;
+  /** What throws its shadow. It may be a simpler shape. */
+  readonly casts: ShapeOnChip;
   readonly seen: GPURenderPipeline;
   /** For what the lamp sees, and for what is seen from above. */
   readonly shades: readonly [GPURenderPipeline, GPURenderPipeline] | undefined;
 }
+
+/** How the corners of a shape lie in its buffers. What it does not have is the same zeros for every corner. */
+const buffersOf = (of: ShapeOnChip): GPUVertexBufferLayout[] =>
+  (
+    [
+      ['float32x3', 12, of.at],
+      ['snorm16x4', 8, of.normal],
+      ['float32x2', 8, of.uv],
+      ['unorm8x4', 4, of.colour],
+    ] as const
+  ).map(([format, arrayStride, there], shaderLocation) => ({
+    arrayStride: there ? arrayStride : 0,
+    attributes: [{ format, offset: 0, shaderLocation }],
+  }));
 
 const solidOnChip = async (
   { device }: Tray,
@@ -125,18 +143,7 @@ const solidOnChip = async (
   layout: GPUPipelineLayout,
 ): Promise<SolidOnChip> => {
   const shape = shapeOnChip(device, meshOf(part.shape));
-  const buffers = (
-    [
-      ['float32x3', 12, shape.at],
-      ['snorm16x4', 8, shape.normal],
-      ['float32x2', 8, shape.uv],
-      ['unorm8x4', 4, shape.colour],
-    ] as const
-  ).map(
-    ([format, arrayStride, there], shaderLocation): GPUVertexBufferLayout => ({
-      ...{ arrayStride: there ? arrayStride : 0, attributes: [{ format, offset: 0, shaderLocation }] },
-    }),
-  );
+  const casts = typeof part.shadow === 'object' ? shapeOnChip(device, meshOf(part.shadow)) : shape;
   const primitive: GPUPrimitiveState = { topology: 'triangle-list', cullMode: part.cut ? 'none' : 'back' };
   const depthStencil: GPUDepthStencilState = {
     ...{ format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater' },
@@ -144,17 +151,26 @@ const solidOnChip = async (
   const cut = part.cut ?? false;
   const module = await compiled(device, solidOf(form, part.shader, { cut, shade: 0 }));
   const seen = device.createRenderPipelineAsync({
-    ...{ layout, primitive, depthStencil, vertex: { module, entryPoint: 'solid_corner', buffers } },
+    ...{
+      layout,
+      primitive,
+      depthStencil,
+      vertex: { module, entryPoint: 'solid_corner', buffers: buffersOf(shape) },
+    },
     fragment: { module, entryPoint: 'solid_seen', targets: LAYERS.map((format) => ({ format })) },
   });
-  if (part.shadow === false) return { device, shape, seen: await seen, shades: undefined };
+  if (part.shadow === false) return { device, shape, casts, seen: await seen, shades: undefined };
   const shades = [0, 1].map(async (shade) => {
     const by = await compiled(device, solidOf(form, part.shader, { cut, shade }));
     return device.createRenderPipelineAsync({
-      ...{ layout, depthStencil, vertex: { module: by, entryPoint: 'solid_shade', buffers } },
+      ...{
+        layout,
+        depthStencil,
+        vertex: { module: by, entryPoint: 'solid_shade', buffers: buffersOf(casts) },
+      },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
     });
   });
   const [a, b] = await Promise.all(shades);
-  return { device, shape, seen: await seen, shades: [a!, b!] };
+  return { device, shape, casts, seen: await seen, shades: [a!, b!] };
 };

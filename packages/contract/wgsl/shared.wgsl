@@ -114,6 +114,9 @@ struct Surface {
   rule: vec2f,
   /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
   hand: u32,
+  /// Which part of the thing it is, for things that are made of parts, such as the stones of a wall. The pen draws a fine
+  /// line where two parts meet, for as long as they are large enough on the screen. Any number will do.
+  part: u32,
 }
 
 /// The lines run level, at one height above the ground each, or round a thing in space.
@@ -261,7 +264,7 @@ fn pixel_at(p: vec3f) -> f32 {
 /// A plain surface to start from.
 fn plain(colour: vec3f, normal: vec3f) -> Surface {
   return Surface(
-    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE,
+    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE, 0u,
   );
 }
 
