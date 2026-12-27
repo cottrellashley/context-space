@@ -134,6 +134,7 @@ export const STAND = [
   `${HEAD}${INK}${AIR}
   in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, bush, leaves, turned, snow, shade;
   const vec3 SHADES_[8] = vec3[8](vec3(.231, .141, .094), vec3(.353, .220, .145), vec3(.478, .306, .200), vec3(.588, .388, .255), vec3(.690, .490, .341), vec3(.788, .604, .455), vec3(.863, .710, .584), vec3(.925, .816, .722));
+  const vec3 BARK_ = vec3(.52, .45, .38);
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   // the same, but it comes round again after so many
   float plates(vec2 x, float n) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), h = vec2(mod(i.x + g.x, n), i.y + g.y), q = g + .5 + .8 * (vec2(hash(vec3(h, 1.)), hash(vec3(h, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
@@ -145,15 +146,19 @@ export const STAND = [
     if ((kind < 3 || (kind > 4 && kind < 7)) && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
     // and so does a bush that stands beside somebody who is gone up to
     if (kind != 3 && kind != 4 && bush > 0. && far < bush * (hull > 0. ? 1.2 : .7 + .5 * noise(Q * 14. + seed * 5.))) discard;
-    // a tree without its leaves is a cloud of twigs
-    if (kind == 1 && leaves < .98 && noise(Q * 23. + seed * 11.) * .6 + noise(Q * 61.) * .4 > .34 + .7 * leaves) discard;
+    // a tree without its leaves has branches that part again and again on the way out, and from far off it is a pale haze
+    float haze_ = 0.; if (kind == 1 && leaves < .98) {
+      if (hull > 0. && leaves < .5) discard;
+      vec3 d = Q - vec3(0., .22, 0.); float round_ = max(length(d.xz), .04), a = atan(d.z, d.x) / 6.28318, px = length(fwidth(Q)) / round_ / 6.28318, bend = noise(Q * 6. + seed * 11.) * .09 + noise(Q * 17. + seed * 5.) * .035; bool twig = false;
+      for (float n = 11.; n < 100.; n *= 2.) { float p = px * n; if (p > .3) break; twig = twig || abs(fract((a + bend) * n) - .5) < max(.05, p * .75); }
+      haze_ = smoothstep(.012, .03, px); if (!twig && haze_ < .5 && noise(Q * 23. + seed * 11.) * .6 + noise(Q * 61.) * .4 > .1 + .94 * leaves) discard; }
     // shadows: the darker one stays, so that two of them are no darker than one
     if (shade > 0.) { vec3 k = dark > .5 ? mix(paper, life, .16) : mix(mix(life, ink, .30), paper, .12); o = vec4(mix(vec3(1.), k, shade * exp(-far / air * 1.5)), 1.); return; }
     if (hull > 0.) { o = vec4(hazy(ink, far), 1.) * fade; return; }
     vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0., hatch = 0.;
     if (kind == 1) { // a crown: the light catches one bunch of leaves and not the next
       bump = (fbm(Q * 9. + seed * 7.) - .5) * 1.1; float g = noise(Q * 26. + seed * 9.); c = mix(c, mix(c, paper, .4), smoothstep(.55, .8, g) * .6);
-      c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(matter, ochre, .35), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * .8 * smoothstep(.1, .6, Q.y + .3 * g)); }
+      c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(mix(mix(matter, ochre, .35), ink, dark > .5 ? .2 : .55), mix(BARK_, paper, .25), haze_), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * mix(.12, .8, leaves) * smoothstep(.1, .6, Q.y + .3 * g)); }
     else if (kind == 2) { // boards, bricks and slates
       vec3 w = E / max(fwidth(E), vec3(1e-6)); line = (1. - smoothstep(.4, 1.3, min(w.x, min(w.y, w.z)))) * step(E.x + E.y + E.z, 26.); }
     else if (kind == 7) { // bark: plates that are longer than wide, with cracks between them, and finer ones in those
