@@ -153,4 +153,18 @@ describe('one rule for everything', () => {
     expect(world.search('constantinople')[0]?.id).toMatch(/istanbul|constantinople-falls/);
     expect(world.search('byzantion').map((x) => x.id)).toEqual(['istanbul']);
   });
+  it('tells a journey with the names of its time', () => {
+    const cities = ['tokyo', 'beijing', 'beijing', 'new-york', 'mumbai', 'batavia'];
+    const years = [1721, 1290, 1700, 1650, 1900, 1770];
+    expect(cities.map((id, i) => world.nameAt(world.get(id)!, years[i]!))).toEqual([
+      'Edo',
+      'Dadu',
+      'Beijing',
+      'New Amsterdam',
+      'Bombay',
+      'Batavia',
+    ]);
+    const titles = world.all.flatMap((e) => world.steps(e)).map((s) => s.title);
+    expect(titles).not.toContain('Jakarta');
+  });
 });
