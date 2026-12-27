@@ -7,7 +7,8 @@ Sources:
 - the paths of the planets: E. M. Standish, Approximate Positions of the Planets, JPL, table 1 (1800 to 2050)
   https://ssd.jpl.nasa.gov/planets/approx_pos.html
 - how the Sun, the planets and the Moon turn, and their radii: B. A. Archinal and others, Report of the IAU Working
-  Group on Cartographic Coordinates and Rotational Elements: 2015, doi 10.1007/s10569-017-9805-5
+  Group on Cartographic Coordinates and Rotational Elements: 2015, doi 10.1007/s10569-017-9805-5. Compared with the
+  file pck00011.tpc of NAIF at JPL. For Mars and the Moon the terms that go up and down are put in as they were at 2000
 - the path of the Moon: J. Meeus, Astronomical Algorithms, 1998, chapter 47
 - the size of the universe through time: Planck Collaboration, Planck 2018 results VI, table 2, last column,
   arXiv 1807.06209
@@ -114,9 +115,11 @@ def orbit(name):
 
 def moon():
     # mean longitude, longitude of the nearest point and node at 2000, and their rates a century (Meeus)
-    l0, l1 = 218.3164477, 481267.88123421
-    p0, p1 = 83.3532465, 4069.0137287
-    n0, n1 = 125.0445479, -1934.1362891
+    # Meeus counts from the equinox of the date, which goes back a little each year; here the axes stay those of 2000
+    back = 1.396971
+    l0, l1 = 218.3164477, 481267.88123421 - back
+    p0, p1 = 83.3532465, 4069.0137287 - back
+    n0, n1 = 125.0445479, -1934.1362891 - back
     return {
         "kind": "orbit",
         "half": "383397.8 km",
