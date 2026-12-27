@@ -219,6 +219,8 @@ The border between them may take the shape of a cone narrowing to an eye, after 
 
 The boundary between the two worlds is the senses: eyes, ears, touch and the rest, and the mind that joins them. Light reaches an eye and becomes a colour. A string shakes the air, an ear turns it into a note, and the note leads on to harmony.
 
+**Portals lead from the Earth into the mind.** Art, philosophy, economics, politics and law are not physical, and still they shape the world. So the Earth can be seen through each of them: by who ruled, by kind of law, or by how people traded. Move through time, and you see each one spread, meet others and change. The map only shows where and when. Click on what you see, and you are taken to that concept in the mind, where it is explained and stands among the ideas it is related to.
+
 **Mathematics is a map inside the mind.** One part of it is circled, and a line runs from there to the physical world. That part is mathematical physics, the mathematics that explains reality. The rest of mathematics has no such line. Whatever you look at can have three sides, the thing, its rule and what people have made of it, and you can turn from any one to any other. From the kite you can see the rule for how charges push and pull, change it and run it, or see the storm as Franklin did. [three-worlds.md](three-worlds.md) describes how this works.
 
 This part is still being explored. It does not claim that mind and matter are truly separate. That question stays open, as [What it all stands on](#what-it-all-stands-on) describes.

@@ -83,6 +83,16 @@ There are two boundaries, and they are different in kind.
 | B4 | An idea can also be seen where somebody held it, at that place and date. | Choose a theorem. The universe can go to where it was found while the mind shows what it rests on. | Exploring, C32 |
 | B5 | The page and the universe act on each other. | A step in the page can move the universe, and choosing something else in the universe changes the page. | Exploring |
 
+**Portals.** Some things that people think and make are not physical, and still leave their mark on the Earth. These are the places where a person can step from the one to the other.
+
+| No. | Law | How to test it | Status |
+| --- | --- | --- | --- |
+| B12 | Subjects of the mind can be laid over the Earth and followed through history. Art, philosophy, economics, politics and law come first. | Stay over Europe and go from 1500 to today. See it by who ruled, then by kind of law, then by economy. Each changes with the date and shows how places differed. | Settled, C54 |
+| B13 | Each of these is a portal. Clicking on it takes the person to that concept in the world of the mind. | Click on a region coloured by its kind of law. You arrive at that kind of law, among the ideas it is related to. | Settled, C53 |
+| B14 | The map shows only where and when a concept was at work, and how it spread. The concept itself is explained in the mind. | Read everything the map says about one concept. It is about places and dates. What the concept means is found through the portal. | Settled |
+
+The proposal is to make each of these a lens (V2), so that the borders of states, which the Earth already has, are simply the first one. The details are being worked out separately.
+
 The shape in B7 starts from a drawing of John Wheeler's participatory universe: a large U filled with stars, with an eye growing out of one end and looking across at the other. The U stands for the universe, and [the eye is made by it](https://arxiv.org/pdf/1304.2277). Here the idea is taken further, with the world of the mind behind the eye. It is drawn again in the project's own hand and not copied. The owner chose the cone from two drawings. Then a working model made it something to travel through, and the owner rejected that. How the shape should appear now, if it does, is open (question 47).
 
 ## How to read it
@@ -396,6 +406,8 @@ Each of these needs a decision or a working model before the rebuild.
 | C50 | Any contributor can add to the world (U6). But it must all look made by one hand (Q1), and be true (A10). | Give contributors finished parts to build with, and one clear example of each kind. Let a script check the facts, the sources and the speed, and show the asset in its place before anyone reviews it. Then a person looks at every one before it goes in. |
 | C51 | Nobody generates things in the universe or changes what happened (K6, U8). But an agent is to build stories and visuals of its own (H3). | Let its story be a layer over the block that is plainly marked as a story, and that can be closed. The records stay as they are. A real person in a story still does and says only what the evidence allows (K11), unless the story is clearly marked as invented. |
 | C52 | Every fact has a source (A10). But a language model can say false things with confidence. | Let the agent work from the records and point to the one it is using. Show anything else as its own words and not as a fact. |
+| C53 | A portal takes the person to the mind (B13). But the two worlds can be open together, and neither has to be left (B8, B10). | Let the mind open beside the Earth, already at that concept, with the Earth still where it was. From there a person can give the mind the whole view, or follow the concept back to another place that held it. |
+| C54 | Subjects of the mind are to be shown by region. But ideas seldom have borders. A country never had one philosophy, and a map in flat colours would say that it did. | Give borders only to what has them, such as states and their laws. Show the rest by how strong it was, by the places where it was made or taught, and by the paths it travelled. Let two overlap, and mark what is disputed or unknown (K8, K9). |
 
 ## Open questions
 
@@ -450,7 +462,7 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 36. **How close can a visitor get to a person from history?** They could be a mark moving over the Earth, or a figure in a room.
 37. **Are living people included?** Following somebody's movements is a different matter while they are alive. The suggestion is to leave them out at first.
 38. **How much is there to read?** Each record could have a line, a page or a full article.
-39. **Which lenses come first?** Civilisations, peoples and animals have been named.
+39. **Which lenses come first?** Civilisations, peoples and animals have been named, and then art, philosophy, economics, politics and law (B12).
 40. **What does the Earth show before 1.8 billion years ago?** The best open model of the continents [stops there](https://zenodo.org/records/13628813), so older positions would be guesses.
 
 ### About the chosen set
@@ -547,3 +559,4 @@ Seven conflicts were settled. Time follows what is in view (T6), which answers C
 | 27 December 2026 | Made it for browsers on a computer only, for now (Q7). Moved the ideas for phones to [Set aside for mobile](#set-aside-for-mobile), settled C31 and C39, and rewrote Q5, W8, I6 and C38 |
 | 27 December 2026 | Wrote down the ultimate goal: the best moving picture of every place and asset through its whole life, and a core that contributors never have to think about (U6, A11, A12). Added C50 |
 | 27 December 2026 | Added the agent that acts, explains and tells stories inside the universe (H1 to H6), with C51, C52 and questions 51 and 52 |
+| 27 December 2026 | Added portals from the Earth into the mind, starting with art, philosophy, economics, politics and law (B12 to B14), with C53 and C54 |
