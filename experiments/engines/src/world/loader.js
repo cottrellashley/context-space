@@ -1,5 +1,6 @@
 // Fetches and unpacks, in a thread of its own, so that the picture never waits for it. Everything leaves here in the very form in
 // which the chip holds it.
+import { decoded } from './formfile.js';
 let net = null; const slow = (bytes) => (net?.rate ? new Promise((f) => setTimeout(f, net.latency + (1000 * bytes) / net.rate)) : null); // for trying a slower line than the one we have
 const opened = async (url) => { const r = await fetch(url); await slow(+r.headers.get('content-length')); if (!r.ok) throw new Error(`${r.status} ${url}`); const raw = new Uint8Array(await r.arrayBuffer()); if (raw[0] !== 0x1f || raw[1] !== 0x8b) return raw; return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }; // some servers unpack a .gz on the way, so look at the first two bytes
 /** An array of the world's own form: planes of bytes, each number as the change from the one to its left. */
@@ -25,10 +26,16 @@ const slopes = (h, w, H, dx, dz, k, round) => {
   return out;
 };
 const picture = async (url) => { const b = await createImageBitmap(await (await fetch(url)).blob(), { colorSpaceConversion: 'none', premultiplyAlpha: 'none' }), c = new OffscreenCanvas(b.width, b.height), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(b, 0, 0); return x.getImageData(0, 0, b.width, b.height); };
+// What people have added takes the place of what was only made up. `clear` holds lines with a width and the years in which nothing else stands there
+const within = (x, z, r, [x0, z0, x1, z1, w]) => { const dx = x1 - x0, dz = z1 - z0, t = Math.max(0, Math.min(1, ((x - x0) * dx + (z - z0) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - x0 - dx * t, z - z0 - dz * t) < w + r * 0.35; };
+/** The years that are left to something, given those in which its spot is taken. */
+const left = (from, to, a, b) => (to <= a || from >= b ? null : from < a ? [from, a] : to > b ? [b, to] : [1e9, -1e9]);
 const jobs = {
   /** Sixteen bytes a thing, stored as sixteen planes. */
-  async things({ url, count }) { const raw = await opened(url), out = new Uint8Array(count * 16); for (let k = 0; k < 16; k++) for (let i = 0, p = k * count; i < count; i++) out[i * 16 + k] = raw[p + i]; return { things: out }; },
-  async buildings({ url, count, walls, roofs }) { const raw = await opened(url), n = raw.length / 4, out = new Uint8Array(raw.length); for (let k = 0; k < 4; k++) for (let i = 0, p = k * n; i < n; i++) out[i * 4 + k] = raw[p + i]; const a = count * 48, b = a + walls * 16; return { houses: out.slice(0, a), walls: out.slice(a, b), roofs: out.slice(b, b + roofs * 16) }; },
+  async things({ url, count, box, tick, clear }) { const raw = await opened(url), out = new Uint8Array(count * 16); for (let k = 0; k < 16; k++) for (let i = 0, p = k * count; i < count; i++) out[i * 16 + k] = raw[p + i]; if (clear?.length) { const v = new Uint16Array(out.buffer), [t0, t1] = tick; for (let i = 0; i < count; i++) { const x = box[0] + (v[i * 8] / 65535) * box[2], z = box[1] + (v[i * 8 + 1] / 65535) * box[2]; for (const c of clear) if (within(x, z, 0, c)) { const f = v[i * 8 + 3], t = v[i * 8 + 4], q = left(f ? t0 + f / t1 : -1e9, t === 65535 ? 1e9 : t0 + t / t1, c[5], c[6]); if (!q) continue; if (q[0] > q[1]) { v[i * 8 + 3] = 65535; v[i * 8 + 4] = 0; break; } if (q[0] > -1e8) v[i * 8 + 3] = Math.max(1, Math.round((q[0] - t0) * t1)); if (q[1] < 1e8) v[i * 8 + 4] = Math.round((q[1] - t0) * t1); } } } return { things: out }; },
+  async buildings({ url, count, walls, roofs, clear }) { const raw = await opened(url), n = raw.length / 4, out = new Uint8Array(raw.length); for (let k = 0; k < 4; k++) for (let i = 0, p = k * n; i < n; i++) out[i * 4 + k] = raw[p + i]; const a = count * 48, b = a + walls * 16; if (clear?.length) { const v = new Float32Array(out.buffer, 0, count * 12); for (let i = 0, o = 0; i < count; i++, o += 12) for (const c of clear) if (within(v[o], v[o + 2], v[o + 3], c)) { const q = left(v[o + 5] - v[o + 10], v[o + 6], c[5], c[6]); if (!q) continue; if (q[0] > q[1]) { v[o + 5] = 1e6; v[o + 6] = -1e6; break; } if (q[0] === c[6]) v[o + 5] = q[0] + v[o + 10]; v[o + 6] = q[1]; } } return { houses: out.slice(0, a), walls: out.slice(a, b), roofs: out.slice(b, b + roofs * 16) }; },
+  /** One grade of a form. */
+  async form({ url, part }) { return decoded(await opened(url), part); },
   async map({ url, form }) { return { levels: halves(numbers(await opened(url), form), form.w, form.h, form.c) }; },
   async heights({ url, form, step, low, size, slope, round }) {
     const v = numbers(await opened(url), form), h = new Float32Array(v.length); for (let i = 0; i < v.length; i++) h[i] = v[i] * step + low;

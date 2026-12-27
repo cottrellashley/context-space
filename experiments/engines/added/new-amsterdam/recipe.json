@@ -1,0 +1,164 @@
+{
+ "assets": [
+  {
+   "id": "fort-amsterdam",
+   "tags": [
+    "fort"
+   ],
+   "name": "Fort Amsterdam",
+   "say": "The Dutch West India Company built it to hold the mouth of the river, and the town grew in its shelter. Its walls were only earth, and it gave itself up in 1664 without a shot.",
+   "when": "1626/1790",
+   "matters": {
+    "across": 2500,
+    "over": 120
+   },
+   "source": "wp-fort-amsterdam",
+   "note": "How large it was is a guess after the plans of the time.",
+   "where": [
+    {
+     "at": {
+      "on": "earth",
+      "point": [
+       -74.01359,
+       40.70412
+      ]
+     },
+     "sure": "likely"
+    }
+   ],
+   "form": {
+    "file": "fort.js",
+    "faces": 25,
+    "built": "1626/1635"
+   }
+  },
+  {
+   "id": "church-in-the-fort",
+   "tags": [
+    "church"
+   ],
+   "name": "The church in the fort",
+   "say": "The first church of stone in the town. Settlers paid for it in 1642, promising money at a wedding.",
+   "when": "1645/1741-03-18",
+   "matters": {
+    "across": 1500,
+    "over": 60
+   },
+   "source": "wp-new-amsterdam",
+   "where": [
+    {
+     "at": {
+      "on": "earth",
+      "point": [
+       -74.01348,
+       40.70402
+      ]
+     },
+     "sure": "likely"
+    }
+   ],
+   "form": {
+    "file": "church.js",
+    "faces": 25,
+    "built": "1642/1645"
+   }
+  },
+  {
+   "id": "fort-windmill",
+   "tags": [
+    "mill"
+   ],
+   "name": "The windmill by the fort",
+   "say": "It ground the corn of the whole town from 1628 on. When it was worn out, a new mill was built with what was still good of it.",
+   "when": "1628-08/1663",
+   "matters": {
+    "across": 1500,
+    "over": 90
+   },
+   "source": "wp-windmills",
+   "note": "Its exact spot is not known: it stood near the fort, on the side of the great river.",
+   "where": [
+    {
+     "at": {
+      "on": "earth",
+      "point": [
+       -74.01436,
+       40.70516
+      ]
+     },
+     "sure": "guess"
+    }
+   ],
+   "form": [
+    {
+     "file": "mill.js",
+     "faces": 245,
+     "built": "1628-03/1628-08",
+     "clears": 15
+    },
+    {
+     "file": "sails.js",
+     "faces": 245,
+     "lift": 8.45,
+     "turns": {
+      "every": 11,
+      "about": "z"
+     },
+     "built": "1628-07/1628-08"
+    }
+   ]
+  },
+  {
+   "id": "the-wall",
+   "tags": [
+    "fort"
+   ],
+   "name": "The wall of New Amsterdam",
+   "say": "A row of stakes across the island, put up in 1653 out of fear of the English. Enslaved Africans did much of the work. Wall Street runs where it stood.",
+   "when": "1653/1699",
+   "matters": {
+    "across": 2500,
+    "over": 46
+   },
+   "source": "wp-wall-street",
+   "where": [
+    {
+     "at": {
+      "on": "earth",
+      "point": [
+       -74.01171,
+       40.7079
+      ]
+     }
+    }
+   ],
+   "form": {
+    "file": "wall.js",
+    "built": "1653-03/1653-07",
+    "clears": 0
+   }
+  }
+ ],
+ "sources": {
+  "wp-fort-amsterdam": {
+   "title": "Fort Amsterdam, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Fort_Amsterdam",
+   "read": "2026-12-27"
+  },
+  "wp-new-amsterdam": {
+   "title": "New Amsterdam, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/New_Amsterdam",
+   "read": "2026-12-27"
+  },
+  "wp-wall-street": {
+   "title": "Wall Street, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Wall_street",
+   "read": "2026-12-27"
+  },
+  "wp-windmills": {
+   "title": "New Amsterdam's windmills, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/New_Amsterdam%27s_windmills",
+   "read": "2026-12-27"
+  }
+ }
+}

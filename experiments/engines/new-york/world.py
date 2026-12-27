@@ -209,6 +209,52 @@ def bytes_of(years, first, step):
     return np.clip(np.round((years - first) / step), 0, 255).astype(np.uint8)
 
 
+def first_shore(since, today, box, size):
+    """How far inside the very first shore a spot is, in metres, without the steps of the map of years."""
+    now = resample(today, box, box, since.shape[1])[:: 1] if since.shape[0] == since.shape[1] else None
+    x, z = np.linspace(box[0], box[2], since.shape[1]), np.linspace(box[1], box[3], since.shape[0])
+    i, j = (x - box[0]) / (box[2] - box[0]) * (today.shape[1] - 1), (z - box[1]) / (box[3] - box[1]) * (today.shape[0] - 1)
+    now = ndimage.map_coordinates(today.astype(np.float32), np.meshgrid(j, i, indexing="ij"), order=1) if now is None else now
+    land = (since < 1592) & (now > 128)
+    d = (ndimage.distance_transform_edt(land) - ndimage.distance_transform_edt(~land)) * 8
+    d = np.minimum(ndimage.gaussian_filter(d, 1.7), (now - 128) / 2 + 200 * (now > 254))
+    return np.clip(128 + 2 * resample(d, box, box, size), 0, 255)
+
+
+def streets_round(st, today, box, size):
+    """The streets of the towns round Manhattan on the same map as those of Manhattan itself."""
+    import pickle
+
+    import around
+
+    D = around.districts()
+    x, z = np.meshgrid(np.linspace(box[0], box[2], size), np.linspace(box[1], box[3], size))
+    inner = pickle.load(open(HERE / "years.pkl", "rb"))[3]
+    here = ndimage.map_coordinates(inner.astype(np.float32), [(z - box[1]) / 20, (x - box[0]) / 20], order=1, mode="nearest") > 0.5
+    w = ~here & (today > 128)
+    out = st.astype(np.float32).copy()
+    p = np.column_stack([x[w], z[w]])
+    out[w] = np.clip(64 + 5 * np.concatenate([D.street(q) for q in np.array_split(p, 24)]), 0, 255)
+    return out
+
+
+def parks_round(years, box):
+    """The parks and graveyards of those towns, in the map of years."""
+    import shapely
+
+    import around
+
+    n = years.shape[0]
+    x, z = np.meshgrid(np.linspace(box[0], box[2], n), np.linspace(box[1], box[3], n))
+    for year, outline in around.PARKS:
+        g = shapely.polygons(around.away(outline))
+        x0, y0, x1, y1 = shapely.bounds(g)
+        w = (x > x0) & (x < x1) & (z > y0) & (z < y1)
+        if w.any():
+            i = np.flatnonzero(w.ravel())[shapely.contains(g, shapely.points(np.column_stack([x[w], z[w]])))]
+            years.reshape(-1, 3)[i, 2] = np.minimum(years.reshape(-1, 3)[i, 2], year)
+
+
 def new_york():
     F, W = [-4200, -19200, 9000, 4000], [-40000, -40000, 40000, 40000]
     hf, hw = np.clip(np.load(HERE / "hf.npy"), 0, 500), np.clip(np.load(HERE / "hw.npy"), 0, 500)
@@ -218,13 +264,22 @@ def new_york():
     sw, yw = pic("shore-wide").astype(np.float32), pic("years-wide").astype(np.float32) * 2 + 1600
     Yf = np.stack([resample(yf[..., k], F, F, 1024) for k in range(3)], -1)
     Yw = np.stack([resample(yw[..., k], W, W, 1024) for k in range(3)], -1)
+    parks_round(Yf, F), parks_round(Yw, W)
     place = {"name": "new-york", "title": "New York", "lon": -74.0060, "lat": 40.7128, "years": [1600, 2030], "fine": F, "wide": W, "year": [1600, 2], "slope": [6, 6], "maps": {}, "parcels": []}
     d, m = WORLD / "new-york", place["maps"]
     m["heights-fine"], m["heights-wide"] = save(d / "heights-fine.gz", np.round(fine / 0.02).astype(np.uint16)), save(d / "heights-wide.gz", np.round(wide / 0.02).astype(np.uint16))
     fine, wide = np.round(fine / 0.02) * 0.02, np.round(wide / 0.02) * 0.02
     since = np.load(HERE / "made.npy")
-    code = np.clip((resample(since, F, F, 2048) - 1590) / 2, 0, 255)
-    m["land-fine"] = save(d / "land-fine.gz", np.stack([resample(sf, F, F, 2048), resample(st, F, F, 2048), code, code * 0], -1).round().astype(np.uint8))
+    # land that was always there takes the year of what was filled in next to it, so that the years go on evenly over the first shore
+    away, (gi, gj) = ndimage.distance_transform_edt(since < 1592, return_indices=True)
+    years = np.where((since < 1592) & (away * 8 < 90), since[gi, gj], since)
+    code = np.clip((resample(years, F, F, 2048) - 1590) / 2, 0, 255)
+    m["land-fine"] = save(d / "land-fine.gz", np.stack([resample(sf, F, F, 2048), streets_round(resample(st, F, F, 2048), resample(sf, F, F, 2048), F, 2048), code, first_shore(since, sf, F, 2048)], -1).round().astype(np.uint8))
+    if ONLY_LAND:  # nothing else has changed
+        old = json.loads((d / "place.json").read_text())
+        old["maps"]["land-fine"] = m["land-fine"]
+        (d / "place.json").write_text(json.dumps(old))
+        return
     m["years-fine"] = save(d / "years-fine.gz", np.dstack([bytes_of(Yf, 1600, 2), np.zeros((1024, 1024), np.uint8)]))
     m["years-wide"] = save(d / "years-wide.gz", np.dstack([bytes_of(Yw, 1600, 2), np.clip(resample(sw, W, W, 1024), 0, 255).round().astype(np.uint8)]))
     m["relief-fine"] = save(d / "relief-fine.gz", relief(ndimage.gaussian_filter(fine, 0.7), 13200 / 1023, 23200 / 1023, 6))
@@ -312,5 +367,6 @@ def rome():
 
 
 if __name__ == "__main__":
-    for name in sys.argv[1:] or ["new-york", "rome"]:
+    ONLY_LAND = "land" in sys.argv
+    for name in [a for a in sys.argv[1:] if a != "land"] or ["new-york", "rome"]:
         {"new-york": new_york, "rome": rome}[name]()

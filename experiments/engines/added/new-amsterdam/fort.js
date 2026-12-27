@@ -1,0 +1,13 @@
+// Fort Amsterdam: four sides, a bastion at each corner, walls of earth. Nobody knows its measures well; these follow the plans of the time.
+export default function (b, { detail }) {
+  const corner = [[18, 30], [21, 41], [46, 46], [41, 21], [30, 18]], out = []; for (let q = 0; q < 4; q++) for (const [x, z] of corner) { let p = [x, z]; for (let i = 0; i < q; i++) p = [p[1], -p[0]]; out.push(p); }
+  const inner = out.map(([x, z]) => [x * 0.72, z * 0.72]), H = 4.6, n = out.length, top = out.map(([x, z]) => [x * 0.93, z * 0.93]);
+  for (let i = 0; i < n; i++) { const j = (i + 1) % n, [p, q, r, s, t, u] = [out[j], out[i], top[i], top[j], inner[i], inner[j]]; b.face([[p[0], -1.5, p[1]], [q[0], -1.5, q[1]], [r[0], H, r[1]], [s[0], H, s[1]]].reverse(), 'grass'); b.face([[s[0], H, s[1]], [r[0], H, r[1]], [t[0], H - 1.1, t[1]], [u[0], H - 1.1, u[1]]].reverse(), 'earth'); b.face([[u[0], H - 1.1, u[1]], [t[0], H - 1.1, t[1]], [t[0] * 0.95, 0.15, t[1] * 0.95], [u[0] * 0.95, 0.15, u[1] * 0.95]].reverse(), 'earth'); }
+  b.prism(inner.map(([x, z]) => [x * 0.95, z * 0.95]), 0, 0.16, 'sand'); if (detail < 0.05) return;
+  const house = (x, z, w, d, h, r, wall, roof, turn = 0) => b.put([x, 0.1, z], turn, () => { b.box([-w / 2, 0, -d / 2], [w / 2, h, d / 2], wall, 'du'); b.gable([-w / 2, -d / 2], [w / 2, d / 2], h, h + r, roof, wall, 0.3); if (detail >= 0.5) { b.box([-0.5, h, -d / 2 + 0.5], [0.5, h + r + 1.4, -d / 2 + 1.5], 'brick'); const m = Math.max(2, Math.round(d / 3)); for (let i = 0; i < m; i++) for (const s of [-1, 1]) { const q = -d / 2 + ((i + 0.5) * d) / m; b.box([s > 0 ? w / 2 - 0.05 : -w / 2 - 0.06, 1, q - 0.5], [s > 0 ? w / 2 + 0.06 : -w / 2 + 0.05, 2.5, q + 0.5], 'shade', ''); } } });
+  house(-13, 3, 9, 27, 6, 5, 'brick', 'tiles'); house(12, -21, 6, 30, 3, 3, 'wood', 'thatch', 90); house(-2, 21, 5.5, 22, 3, 2.8, 'wood', 'thatch', 90); // the director's house, the barracks, the store
+  // the gate towards the town, the flag, and guns on the bastions
+  b.box([-3.2, 0, 27], [3.2, 5.6, 34], 'brick'); b.box([-1.7, 0, 33.9], [1.7, 3.6, 34.15], 'dark wood'); b.bar([[-31, 3, 31], [-31, 25, 31]], 0.32, 'white', 6); for (const [i, c] of ['red', 'white', 'blue'].entries()) b.box([-31, 23.4 - i * 1.1, 30.97], [-25.4, 24.5 - i * 1.1, 31.03], c, '');
+  if (detail >= 0.5) for (const [x, z] of [[1, 1], [1, -1], [-1, -1], [-1, 1]]) for (const k of [0, 1, 2]) { const a = [[31, 31, 45], [35, 24, 80], [24, 35, 10]][k]; b.put([x * a[0], 3.7, z * a[1]], 0, () => { b.bar([[0, 0.7, 0], [x * Math.sin((a[2] * Math.PI) / 180) * 2.6, 0.9, z * Math.cos((a[2] * Math.PI) / 180) * 2.6]], 0.42, 'iron', 6); b.box([-0.6, 0, -0.6], [0.6, 0.6, 0.6], 'dark wood'); }); }
+  b.clear([0, 0], [0, 0], 52);
+}

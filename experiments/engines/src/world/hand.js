@@ -5,16 +5,17 @@ import { apart, beside } from './event.js';
 const WHEEL = 0.0042, PINCH = 0.014, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), wrap = (d) => ((((d + 540) % 360) + 360) % 360) - 180;
 export class Hand {
   /** `touched` is called whenever the reader takes over from a flight. */
-  constructor(U, M, canvas, touched = () => {}) {
+  constructor(U, M, canvas, touched = () => {}, names = null) {
     Object.assign(this, { U, M, canvas, hold: null, near: null, zoom: 0, at: [0, 0], keys: new Set(), speed: [0, 0] });
     const place = (e) => { const r = canvas.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }, take = () => { if (M.route || M.playing) touched(!!M.route); M.stop(); for (const k of Object.keys(M.drift)) M.drift[k] = 0; };
     canvas.addEventListener('pointerdown', (e) => {
       if (e.button > 2) return; canvas.setPointerCapture(e.pointerId); const played = M.playing; take(); M.playing = played; this.at = place(e); this.zoom = 0; const b = U.brink(), turn = e.button === 2 || e.shiftKey || e.ctrlKey || e.altKey || this.at[1] < b.sky + 2;
-      this.hold = { turn, from: this.at, x: this.at[0], y: this.at[1], spot: turn ? null : U.under(this.at[0], Math.max(b.most, this.at[1])), t: performance.now() }; this.speed = [0, 0]; canvas.style.cursor = 'grabbing';
+      this.hold = { turn, from: this.at, x: this.at[0], y: this.at[1], spot: turn ? null : U.under(this.at[0], Math.max(b.most, this.at[1])), t: performance.now() }; this.speed = [0, 0]; this.down = { at: this.at, t: performance.now() }; canvas.style.cursor = 'grabbing';
     });
-    canvas.addEventListener('pointermove', (e) => { this.at = place(e); if (this.hold) this.hold.t = performance.now(); else this.over = performance.now(); });
+    canvas.addEventListener('pointermove', (e) => { this.at = place(e); if (this.hold) this.hold.t = performance.now(); else if (names) canvas.style.cursor = names.point(...this.at) ? 'pointer' : 'grab'; });
     const leave = () => { if (!this.hold) return; if (!this.hold.turn && performance.now() - this.hold.t < 70) { M.drift.x = this.speed[0]; M.drift.z = this.speed[1]; } this.hold = null; canvas.style.cursor = 'grab'; };
-    canvas.addEventListener('pointerup', leave); canvas.addEventListener('pointercancel', leave); canvas.addEventListener('contextmenu', (e) => e.preventDefault()); canvas.style.cursor = 'grab'; canvas.style.touchAction = 'none';
+    // a short press without moving is a click on what lies there
+    canvas.addEventListener('pointerup', (e) => { const d = this.down, at = place(e); leave(); if (names && d && e.button === 0 && performance.now() - d.t < 450 && Math.hypot(at[0] - d.at[0], at[1] - d.at[1]) < 5) { const a = names.point(...at); if (a) names.choose(a); } }); canvas.addEventListener('pointerleave', () => { if (names) names.over = null; }); canvas.addEventListener('pointercancel', leave); canvas.addEventListener('contextmenu', (e) => e.preventDefault()); canvas.style.cursor = 'grab'; canvas.style.touchAction = 'none';
     canvas.addEventListener('wheel', (e) => {
       e.preventDefault(); const played = M.playing; if (M.route) take(); M.playing = played; this.at = place(e); const d = e.deltaMode === 1 ? e.deltaY * 32 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY; this.zoom = clamp(this.zoom + clamp(d, -140, 140) * (e.ctrlKey ? PINCH : WHEEL), -3.2, 3.2); this.near = U.under(this.at[0], Math.max(U.brink().most, this.at[1]));
     }, { passive: false });

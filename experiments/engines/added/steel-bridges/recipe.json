@@ -1,0 +1,141 @@
+{
+ "assets": [
+  {
+   "id": "williamsburg-bridge",
+   "tags": [
+    "bridge"
+   ],
+   "name": "The Williamsburg Bridge",
+   "say": "When it opened it was the longest hanging bridge in the world, by one and a half metres. Its towers are the first of steel on so large a bridge.",
+   "when": "1903-12-19/",
+   "matters": {
+    "across": 9000,
+    "over": 100
+   },
+   "source": "wp-williamsburg-bridge",
+   "where": [
+    {
+     "at": {
+      "on": "earth",
+      "point": [
+       -73.97194,
+       40.71361
+      ]
+     }
+    }
+   ],
+   "form": {
+    "file": "bridge.js",
+    "over": "sea",
+    "faces": 197.7,
+    "built": "1896-06-19/1903-12-19",
+    "with": {
+     "half": 243.8,
+     "side": 182,
+     "high": 102,
+     "road": 43,
+     "wide": 36,
+     "truss": 12.2,
+     "hung": false,
+     "ways": [
+      500,
+      420
+     ],
+     "colour": "steel",
+     "years": {
+      "towers": [
+       0.4,
+       0.73
+      ],
+      "cables": [
+       0.74,
+       0.8
+      ],
+      "deck": [
+       0.8,
+       0.97
+      ],
+      "ways": [
+       0.5,
+       0.95
+      ]
+     }
+    }
+   }
+  },
+  {
+   "id": "manhattan-bridge",
+   "tags": [
+    "bridge"
+   ],
+   "name": "The Manhattan Bridge",
+   "say": "The third bridge between the lower ends of Manhattan and Brooklyn. Its towers are so thin that they bend with the cables.",
+   "when": "1909-12-31/",
+   "matters": {
+    "across": 9000,
+    "over": 100
+   },
+   "source": "wp-manhattan-bridge",
+   "where": [
+    {
+     "at": {
+      "on": "earth",
+      "point": [
+       -73.99056,
+       40.70694
+      ]
+     }
+    }
+   ],
+   "form": {
+    "file": "bridge.js",
+    "over": "sea",
+    "faces": 248,
+    "built": "1901/1909-12-31",
+    "with": {
+     "half": 225.5,
+     "side": 221,
+     "high": 102,
+     "road": 44,
+     "wide": 36.6,
+     "truss": 7.3,
+     "ways": [
+      420,
+      460
+     ],
+     "colour": "painted steel",
+     "years": {
+      "towers": [
+       0.74,
+       0.815
+      ],
+      "cables": [
+       0.84,
+       0.885
+      ],
+      "deck": [
+       0.885,
+       0.975
+      ],
+      "ways": [
+       0.6,
+       0.97
+      ]
+     }
+    }
+   }
+  }
+ ],
+ "sources": {
+  "wp-williamsburg-bridge": {
+   "title": "Williamsburg Bridge, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Williamsburg_Bridge",
+   "read": "2026-12-27"
+  },
+  "wp-manhattan-bridge": {
+   "title": "Manhattan Bridge, Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Manhattan_Bridge_Arch_and_Colonnade",
+   "read": "2026-12-27"
+  }
+ }
+}

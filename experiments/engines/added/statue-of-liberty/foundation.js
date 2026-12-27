@@ -1,0 +1,2 @@
+// The block of concrete inside the fort on which the pedestal stands, 19.8 m high, and the grass banked up round it.
+export default function (b, { detail }) { const r = (s) => [[-s, -s], [s, -s], [s, s], [-s, s]]; b.prism(r(23), 4, 9, 'grass', { top: 0.78 }); b.prism(r(16.6), 8.5, 16.4, 'limestone', { top: 0.93 }); if (detail >= 0.5) for (const s of [0, 1, 2]) b.prism(r(14.9 - s * 1.1), 16.4 + s * 1.15, 17.55 + s * 1.15, 'limestone'); else b.prism(r(13.5), 16.4, 19.85, 'limestone'); }

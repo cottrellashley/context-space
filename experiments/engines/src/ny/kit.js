@@ -47,7 +47,7 @@ export class Kit {
   arrays() { return { at: new Float32Array(this.at), no: new Float32Array(this.no), on: new Float32Array(this.on), of: new Float32Array(this.of), ix: new Uint32Array(this.ix) }; }
 }
 const make = (f) => (g) => { const k = new Kit(); f(k, g); return k.arrays(); };
-const [slate, shingle, tileRed, tar, wood, dark, stone, white, iron, green] = ['#5b5a5e', '#7b6a58', '#9a5540', '#4a4744', '#7a5b3f', '#2b2724', '#a79c8b', '#e6dfd0', '#4b4a48', '#5d6b45'].map(hex);
+const [slate, shingle, tileRed, tar, wood, dark, stone, white, iron, green] = ['#5b5a5e', '#7b6a58', '#86452f', '#4a4744', '#7a5b3f', '#2b2724', '#a79c8b', '#e6dfd0', '#4b4a48', '#5d6b45'].map(hex);
 const chimney = (K, x, z, y, h = 1.6) => { K.box([x - 0.35, y, z - 0.3], [x + 0.35, y + h, z + 0.3], hex('#8a4c3a')); };
 const steps = (K, x, z, w, h, n) => { for (let i = 0; i < n; i++) K.box([x - w / 2, 0, z + (i / n) * h * 1.5], [x + w / 2, h * (1 - i / n), z + ((i + 1) / n) * h * 1.5], stone); };
 const row = 7.62;

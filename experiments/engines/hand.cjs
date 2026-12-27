@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch({ args: ['--enable-unsafe-webgpu', '--use-webgpu-adapter=swiftshader', '--enable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan', '--use-angle=vulkan', '--use-vulkan=swiftshader', '--ignore-gpu-blocklist'] }), p = await b.newPage({ viewport: { width: 1360, height: 800 } });
-  p.on('pageerror', (e) => console.log('ERROR', String(e.stack ?? e).slice(0, 700))); await p.goto('http://localhost:8123/trial/open.html?still&at=' + (process.argv[2] ?? 1) + '&shadow=0'); await p.waitForFunction('globalThis.ready === true', null, { timeout: 60000 });
+  p.on('pageerror', (e) => console.log('ERROR', String(e.stack ?? e).slice(0, 700))); await p.goto((process.env.BASE ?? 'http://localhost:8123/trial/open.html') + '?still&at=' + (process.argv[2] ?? 1) + '&shadow=0'); await p.waitForFunction('globalThis.ready === true', null, { timeout: 60000 });
   const run = (s) => p.evaluate(`(async () => { const { U, M, B, line, hand, EVENTS, step } = world; const rest = (ms) => new Promise((f) => setTimeout(f, ms)); ${s} })()`);
   await run(`for (let i = 0; i < 90; i++) { step(0.05, false); await rest(8); }`); const at = async (x, y) => run(`const u = U.under(${x}, ${y}); return u && [u.lon, u.lat, Math.round(u.far)];`), metres = (a, b) => Math.hypot((a[0] - b[0]) * 111195 * Math.cos(a[1] * 0.01745), (a[1] - b[1]) * 111195);
   for (const [name, set] of [['city, 2.6 km', {}], ['street, 150 m', { scale: 150, rise: 8 }], ['region, 60 km', { scale: 60000 }], ['the Earth', { scale: 9e6 }]]) {

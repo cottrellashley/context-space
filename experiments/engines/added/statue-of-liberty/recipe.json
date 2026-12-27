@@ -1,0 +1,27 @@
+{"assets": [
+ {"id": "fort-wood",
+  "tags": ["fort"],
+  "name": "Fort Wood",
+  "say": "A fort in the shape of a star, built to guard the harbour. It never had to fire at an enemy, and later it became the foot of a statue.",
+  "when": "1811/",
+  "matters": {"across": 2000, "over": 80},
+  "source": "wp-statue-of-liberty",
+  "where": [{"at": {"on": "earth", "point": [-74.04444, 40.68917]}}],
+  "form": {"file": "fort-wood.js", "built": "1807/1811"}},
+ {"id": "statue-of-liberty",
+  "tags": ["statue", "art"],
+  "name": "The Statue of Liberty",
+  "say": "A gift from the people of France. Sheets of copper as thin as two coins hang on a frame of iron. The copper was brown at first, and by 1906 the sea air had turned it green.",
+  "when": "1886-10-28/",
+  "matters": {"across": 6000, "over": 120},
+  "source": "wp-statue-of-liberty",
+  "where": [{"at": {"on": "earth", "point": [-74.04452, 40.68924]}}],
+  "form": [
+   {"file": "foundation.js", "built": "1883/1884-08"},
+   {"file": "liberty.glb", "tilt": [-90, 0, 0], "high": 73.2, "lift": 19.8, "faces": 145, "built": "1884-08/1886-10-28", "stuff": [{"below": 27.13, "is": "granite"}, {"is": "copper"}],
+    "from": {"title": "Statue of Liberty 3D Scan, by metron3d", "url": "https://zenodo.org/records/10355435", "terms": "CC BY 4.0"}}
+  ]}
+],
+"sources": {
+ "wp-statue-of-liberty": {"title": "Statue of Liberty, Wikipedia", "url": "https://en.wikipedia.org/wiki/Statue_of_Liberty", "read": "2026-12-27"}
+}}

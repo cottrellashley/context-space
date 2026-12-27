@@ -1,0 +1,14 @@
+{"assets": [
+ {"id": "brooklyn-bridge",
+  "tags": ["bridge"],
+  "name": "The Brooklyn Bridge",
+  "say": "The first bridge over the East River, and for twenty years the longest hanging bridge in the world. Its two towers of stone stood for years before a wire crossed between them.",
+  "when": "1883-05-24/",
+  "matters": {"across": 9000, "over": 150},
+  "source": "wp-brooklyn-bridge",
+  "where": [{"at": {"on": "earth", "point": [-73.9964, 40.7057]}}],
+  "form": {"file": "bridge.js", "over": "sea", "faces": 226.6, "built": "1870-01-02/1883-05-24"}}
+],
+"sources": {
+ "wp-brooklyn-bridge": {"title": "Brooklyn Bridge, Wikipedia", "url": "https://en.wikipedia.org/wiki/Brooklyn_Bridge", "read": "2026-12-27"}
+}}

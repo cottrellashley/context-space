@@ -1,0 +1,26 @@
+{"assets": [
+ {"id": "world-trade-center-north",
+  "tags": ["building"],
+  "name": "The World Trade Center, North Tower",
+  "say": "For two years the tallest building in the world. It stood until the morning of 11 September 2001.",
+  "when": "1972/2001-09-11",
+  "matters": {"across": 9000, "over": 60},
+  "source": "wp-wtc",
+  "where": [{"at": {"on": "earth", "point": [-74.013139, 40.712083]}}],
+  "form": [
+   {"file": "tower.js", "with": {"high": 417, "mast": true}, "faces": 209.4, "built": "1968-08-06/1970-12-23", "when": "1970/2001-09-11", "clearsFrom": "1966-03"},
+   {"file": "mast.js", "lift": 417, "built": "1978/1979", "when": "1978/2001-09-11"}
+  ]},
+ {"id": "world-trade-center-south",
+  "tags": ["building"],
+  "name": "The World Trade Center, South Tower",
+  "say": "The twin of the North Tower, two metres lower, with a deck at the top from which people looked over the city. It stood until the morning of 11 September 2001.",
+  "when": "1973/2001-09-11",
+  "matters": {"across": 9000, "over": 60},
+  "source": "wp-wtc",
+  "where": [{"at": {"on": "earth", "point": [-74.013056, 40.710944]}}],
+  "form": {"file": "tower.js", "with": {"high": 415.1}, "faces": 209.4, "built": "1969-01/1971-07-19", "when": "1971/2001-09-11", "clearsFrom": "1966-03"}}
+],
+"sources": {
+ "wp-wtc": {"title": "World Trade Center (1973–2001), Wikipedia", "url": "https://en.wikipedia.org/wiki/World_Trade_Center_(1973%E2%80%932001)", "read": "2026-12-27"}
+}}

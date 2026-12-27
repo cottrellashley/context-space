@@ -13,6 +13,7 @@ import shapely
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
+import around
 from streets import lines
 from years import ACROSS, ALONG
 
@@ -227,15 +228,19 @@ if __name__ == "__main__":
     wy = np.asarray(Image.open(OUT / "years-wide.png"))[..., 0].astype(float) * 2 + 1600
     h = houses(M, edge, street, shore)
     w = woods(M, edge, cut, park, shore, street)
-    o = across(wide, Map(wy, (-WIDE, -WIDE, WIDE, WIDE), 80), None, M)
+    # the closer map of the shore where there is one
+    inner_ = lambda p: M["inner"].at(*p.T) & (p[:, 0] > FINE[0]) & (p[:, 0] < FINE[2]) & (p[:, 1] > FINE[1]) & (p[:, 1] < FINE[3])
+    o, D = around.towns(wide, Map(wy, (-WIDE, -WIDE, WIDE, WIDE), 80), inner_, S, rng)
+    g = around.trees(D, wide, None, None, S, rng)
     p, s = harbour(wide)
+    p = np.concatenate([p, around.piers(wide, inner_, S, rng)])
     t, ty = tanks()
     print("houses", len(h), np.bincount(h[:, 6].astype(int)), "trees", len(w), "across", len(o), "piers", len(p), "ships", len(s), "tanks", len(t))
     for y in (1660, 1700, 1776, 1800, 1840, 1880, 1900, 1930, 1960, 2020):
         a = (h[:, 7] <= y) & (h[:, 8] > y)
         kept = np.fromfile(OUT / "houses.bin", np.float32).reshape(-1, 12)
         print(y, "old houses", a.sum(), "of today", (kept[:, 5] <= y).sum())
-    every = np.concatenate([h, w, o, p, s, t])
+    every = np.concatenate([h, w, o, g, p, s, t])
     high = np.concatenate([np.full(len(every) - len(t), -32768), np.round((ty + (t[:, 0] ** 2 + t[:, 1] ** 2) / (2 * 6371000)) / 0.02)])
     b = pack(every, high)
     b = b[np.argsort(b["sort"], kind="stable")]

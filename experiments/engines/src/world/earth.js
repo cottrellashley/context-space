@@ -7,7 +7,7 @@ import { landFn, noiseFn } from '../ny/ground.js';
 import { axes, direction, dot, EARTH } from './event.js';
 
 const N = 96, HALF = [2_500_000, 320_000]; // cells across the net; how far the two wide boxes round a place go
-export const SLOTS = 2;
+export const SLOTS = 2, FRAMES = 40; // places with maps of their own; spots on the Earth from which things are measured, those places first
 const soft2 = wgslFn(`fn soft2(p: vec2f) -> vec2f { let e = 0.35; let a = soft(p); return vec2f(a - soft(p + vec2f(e, 0.0)), a - soft(p + vec2f(0.0, e))) / e * 1.6; }`, [noiseFn]);
 const cloudFn = wgslFn(`
 fn clouds(d: vec3f, t: f32) -> f32 {
@@ -32,7 +32,7 @@ export class Earth {
       fine: chip.picture(1024, 1024, 'rgba8unorm', { layers: SLOTS }), land: chip.picture(2048, 2048, 'rgba8unorm', { layers: SLOTS }), fineH: chip.picture(1024, 1024, 'r32float', { layers: SLOTS, small: false }), fineS: chip.picture(1024, 1024, 'rg8unorm', { layers: SLOTS }),
     });
     const mats = (n) => [...Array(n)].map(() => new THREE.Matrix4()), fours = (n, v = 0) => [...Array(n)].map(() => new THREE.Vector4(v, v, v, v));
-    this.k = { into: uniformArray(mats(SLOTS), 'mat4'), out: uniformArray(mats(SLOTS), 'mat4'), globe: uniform(new THREE.Matrix3()), here: uniformArray(fours(SLOTS), 'vec4'), fine: uniformArray(fours(SLOTS, 1), 'vec4'), wide: uniformArray(fours(SLOTS, 1), 'vec4'), year: uniformArray(fours(SLOTS, 1), 'vec4'), rings: uniformArray(fours(24), 'vec4'), clouds: uniform(0), whole: uniform(0) };
+    this.k = { into: uniformArray(mats(SLOTS), 'mat4'), out: uniformArray(mats(FRAMES), 'mat4'), globe: uniform(new THREE.Matrix3()), here: uniformArray(fours(SLOTS), 'vec4'), fine: uniformArray(fours(SLOTS, 1), 'vec4'), wide: uniformArray(fours(SLOTS, 1), 'vec4'), year: uniformArray(fours(SLOTS, 1), 'vec4'), rings: uniformArray(fours(24), 'vec4'), clouds: uniform(0), whole: uniform(0) };
     this.mesh = this.build(T, this.k);
   }
   /** Fetches the picture of the whole Earth. Without it nothing is shown at all; it is small and always stays. */
@@ -95,7 +95,7 @@ export class Earth {
         const p = K.into.element(s).mul(vec4(P, 1)).xyz.toVar(), here = K.here.element(s), near = p.y.greaterThan(-2.5e6);
         HALF.forEach((half, i) => { const w = edge(p.xz, vec4(-half, -half, half, half)).mul(i ? here.y : here.x).toVar(); If(near.and(w.greaterThan(0)), () => { h.assign(mix(h, read(T.boxH, int(2 * s + i), p.xz.div(2 * half).add(0.5).mul(1023), 1024, 1024).max(0), w)); }); });
         const w = edge(p.xz, K.wide.element(s)).mul(here.z).toVar(); If(near.and(w.greaterThan(0)), () => { const b = K.wide.element(s); h.assign(mix(h, read(T.wideH, int(s), p.xz.sub(b.xy).div(b.zw.sub(b.xy)).mul(511), 512, 512), w)); });
-        const f = edge(p.xz, K.fine.element(s)).mul(here.w).toVar(); If(near.and(f.greaterThan(0)), () => { const b = K.fine.element(s); const q = p.xz.sub(b.xy).div(b.zw.sub(b.xy)).toVar(), Y = K.year.element(s), since = texture(T.land, q.mul(2047 / 2048).add(0.5 / 2048)).depth(int(s)).level(0).z.mul(255).mul(Y.y).add(Y.x).sub(10); h.assign(mix(h, read(T.fineH, int(s), q.mul(1023), 1024, 1024).mul(smoothstep(since.sub(3), since.add(1.5), u.when)), f)); });
+        const f = edge(p.xz, K.fine.element(s)).mul(here.w).toVar(); If(near.and(f.greaterThan(0)), () => { const b = K.fine.element(s); const q = p.xz.sub(b.xy).div(b.zw.sub(b.xy)).toVar(), Y = K.year.element(s), l = texture(T.land, q.mul(2047 / 2048).add(0.5 / 2048)).depth(int(s)).level(0).toVar(), since = l.z.mul(255).mul(Y.y).add(Y.x).sub(10), first = l.w.mul(255).sub(128).div(2); h.assign(mix(h, read(T.fineH, int(s), q.mul(1023), 1024, 1024).mul(select(l.w.lessThan(0.002), float(1), smoothstep(-4, 13, first)).max(smoothstep(since.sub(3), since.add(1.5), u.when))), f)); });
       }
       return h;
     });
@@ -113,8 +113,8 @@ export class Earth {
       const colour = lin(c0.xyz).toVar(), wetOf = (a, map) => { const e = far.div(map).mul(0.05).clamp(0.012, 0.35); return smoothstep(e, e.negate(), a.sub(0.502)); }, wet = wetOf(c0.w, 9780).toVar();
       const E = normalize(vec3(d.y.negate(), d.x, 0.0001)), Sx = s0.xy.sub(0.502).mul(2).toVar(), G = K.globe.transpose(), more = mix(1, 1.6, smoothstep(300, 9000, far)), n = up.sub(G.mul(E).mul(Sx.x.mul(more))).sub(G.mul(cross(E, d)).mul(Sx.y.mul(more))).toVar();
       const inTown = float(0).toVar();
-      /** How far inside the shore a spot is at the present date, in metres: today's shore, and before that the edge of what had been filled in. */
-      const shoreOf = (l, uv, s, G2, Y, size) => { const step = 1 / 2048, z = (a, b) => texture(T.land, uv.add(vec2(a, b))).depth(int(s)).grad(...G2).z, quick = vec2(z(step, 0).sub(l.z).div(size.x), z(0, step).sub(l.z).div(size.y)).length().mul(2047 * 255).mul(Y.y), since = l.z.mul(255).mul(Y.y).add(Y.x).sub(10); return l.x.mul(255).sub(128).div(2).min(u.when.sub(since).div(max(quick, 0.04))).toVar(); };
+      /** How far inside the shore a spot is at the present date, in metres: today's shore, before that the edge of what had been filled in, and never less than the first shore of all. */
+      const shoreOf = (l, uv, s, G2, Y, size) => { const step = 1 / 2048, z = (a, b) => texture(T.land, uv.add(vec2(a, b))).depth(int(s)).grad(...G2).z, quick = vec2(z(step, 0).sub(l.z).div(size.x), z(0, step).sub(l.z).div(size.y)).length().mul(2047 * 255).mul(Y.y), since = l.z.mul(255).mul(Y.y).add(Y.x).sub(10); return l.x.mul(255).sub(128).div(2).min(u.when.sub(since).div(max(quick, 0.04))).max(l.w.mul(255).sub(128).div(2)).toVar(); };
       for (let s = 0; s < SLOTS; s++) {
         const M = K.into.element(s), p = M.mul(vec4(P, 1)).xyz.toVar(), here = K.here.element(s), near = p.y.greaterThan(-2.5e6), gx = dFdx(p.xz).toVar(), gz = dFdy(p.xz).toVar(), ax = vec3(M.element(0).x, M.element(1).x, M.element(2).x), az = vec3(M.element(0).z, M.element(1).z, M.element(2).z);
         const lean = (t, layer, uv, size, k) => { const v = texture(t, uv).depth(layer).grad(gx.div(size), gz.div(size)).xy.sub(0.502).mul(2).mul(k).toVar(); return up.sub(ax.mul(v.x)).sub(az.mul(v.y)); };

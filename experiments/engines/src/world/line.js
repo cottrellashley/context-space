@@ -38,8 +38,10 @@ export class Line {
       const long = step >= 100 ? 9 : step >= 50 ? 7.5 : step >= 10 ? 5.5 : step === 5 ? 4 : 2.6; line(x, Y, x, Y + long, step >= 50 ? 1 : 0.7, step >= 10 ? look.ink : look.soft);
       if (step === 1 && room < 60) continue; if (step === 25) continue; c.font = look.years; const t = y === 0 ? 'AD 1' : named(y < 0 ? y + 0.5 : y), l = c.measureText(t).width; if (free(x - l / 2 - 9, x + l / 2 + 9) && x - l / 2 > 2 && x + l / 2 < wide - 2) { words.push([x - l / 2, x + l / 2]); c.fillStyle = step >= 100 ? look.ink : look.soft; c.fillText(t, x - l / 2, Y + 23); }
     }
+    // the life of the thing that was chosen, the years in which it was built drawn stronger
+    if (this.life) { const [a, b, z] = this.life.map((y) => Math.min(wide - left, Math.max(left, X(y)))); line(a, Y - 1.5, z, Y - 1.5, 3, look.ink); line(a, Y - 2.5, b, Y - 2.5, 5, look.ink); }
     // what happened: the weightiest first, and the one we are at in any case
-    const own = this.moments[this.key] ?? [], taken = [], all = own.map((m) => ({ m, x: X(m.when), near: Math.abs(X(m.when) - now) < 7 || (this.over !== null && Math.abs(X(m.when) - this.over) < 5) })).sort((p, q) => q.near - p.near || (q.m.weight ?? 0) - (p.m.weight ?? 0));
+    const own = this.moments[this.key] ?? [], taken = [], all = own.concat(this.own?.[this.key] ?? []).map((m) => ({ m, x: X(m.when), near: Math.abs(X(m.when) - now) < 7 || (this.over !== null && Math.abs(X(m.when) - this.over) < 5) })).sort((p, q) => q.near - p.near || (q.m.weight ?? 0) - (p.m.weight ?? 0));
     c.font = look.moment; for (const { m, x, near } of all) { line(x, Y - 6, x, Y, near ? 1.4 : 0.8, near ? look.ink : look.soft); const l = c.measureText(m.name).width, p = Math.min(wide - 6 - l, Math.max(6, x - 3)); if (taken.some(([u, v]) => p < v + 14 && p + l > u - 14)) continue; taken.push([p, p + l]); c.fillStyle = near ? look.ink : look.soft; c.fillText(m.name, p, Y - 11); }
     // where we are
     c.fillStyle = look.mark; c.fillRect(a - 5, Y + 9.5, w + 10, 18); line(now, Y - 8, now, Y + 9.5, 2, look.ink); c.font = look.date; c.fillStyle = look.dark ?? look.ink; c.fillText(label, a, Y + 23.5);
