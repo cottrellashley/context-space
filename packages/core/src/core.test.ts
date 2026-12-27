@@ -1,7 +1,8 @@
+import { atlasOf, type Mark } from '@hkp/finder';
 import { DAY, type Entry, strength } from '@hkp/records';
 import { describe, expect, it } from 'vitest';
 import { read, write } from './address.ts';
-import { recordShelf } from './shelves.ts';
+import { atlasShelf, recordShelf } from './shelves.ts';
 import type { State } from './state.ts';
 import { make, names, records, start } from './testing/universe.ts';
 import { Universe } from './universe.ts';
@@ -223,6 +224,47 @@ describe('the rule', () => {
     u.go(view);
     expect(names(u)).toContain('hastings');
     expect(names(u)).not.toContain('Q2');
+  });
+
+  it('tells of a city in the words of its record, and as large as an atlas says that it was', () => {
+    const town = (id: string, when: string): Entry =>
+      ({
+        ...{ id, name: id, type: 'place', kind: 'city', tags: ['city'], when, say: 'A city.' },
+        ...{ where: [{ at: { on: 'earth', point: [-99.1, 19.4] } }], same: { atlas: 'city-1' } },
+        ...{ matters: { across: 4e6, over: 2e4 }, source: 'natural-earth' },
+      }) as Entry;
+    const u = make([town('old-town', '1325/1521'), town('new-town', '1521/..')]);
+    const count = (from: number, to: number, size: [number, number], across: number): Mark => ({
+      ...{ of: 'city-1', name: 'The town', sort: { type: 'place', kind: 'city', in: 'people' } },
+      ...{ from, to, at: [-99.2, 19.5], across, over: 5000, size, quiet: true },
+    });
+    const source = { title: 'Counts', url: 'https://c.example', licence: 'open' };
+    const counts = [
+      count(1300, 1600, [50_000, 200_000], 3e7),
+      count(1600, 1900, [200_000, 800_000], 2e6),
+      count(1900, 2100, [800_000, 8e6], 3e7),
+    ];
+    u.add(atlasShelf('earth', atlasOf(counts, { name: 'Cities', source }), u.finder('earth')));
+    u.moved({}, { corner: 0.8, off: 2, room: 200, stretch: 100 });
+    const town_ = (year: number, across: number) => {
+      u.go({ year, across, at: [-99, 19] });
+      return u.seen.filter((s) => s.strength > 0.5 && /town|city-1/.test(s.id));
+    };
+    // it is seen from as far as its size deserves, always as one thing, and at the place that its record gives
+    const [old, ...none] = town_(1450, 2e7);
+    expect([old!.id, none.length, old!.size, old!.at]).toEqual(['old-town', 0, 100_000, [-99.1, 19.4]]);
+    expect(old!.strength).toBe(1);
+    expect(town_(1750, 2e7)).toEqual([]);
+    // its record alone can be seen from here, and the size is still known
+    expect(town_(1750, 3e6).map((s) => [s.id, Math.round(s.size!)])).toEqual([['new-town', 400_000]]);
+    expect(town_(2000, 2e7).map((s) => [s.id, Math.round(s.size!)])).toEqual([['new-town', 2_529_822]]);
+    // the atlas knows of it before the record says that it was there
+    expect(town_(1310, 2e7)).toEqual([]);
+    // whatever name it is called by, it leads to the one of that date
+    u.visit('city-1', { year: 1400 });
+    expect(u.state).toMatchObject({ picked: 'old-town', year: 1400 });
+    expect(u.follow('#city-1?year=1990')).toBe(true);
+    expect(u.state).toMatchObject({ picked: 'new-town', year: 1990 });
   });
 
   it('lets only what has something behind it be picked', () => {

@@ -75,6 +75,7 @@
  {"id": "edinburgh",
   "tags": ["place"],
   "name": "Edinburgh",
+  "same": {"atlas": "city-415"},
   "matters": {"across":3000000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -83,6 +84,7 @@
  {"id": "albany",
   "tags": ["place"],
   "name": "Albany",
+  "same": {"atlas": "city-28"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -91,6 +93,7 @@
  {"id": "montreal",
   "tags": ["place"],
   "name": "Montreal",
+  "same": {"atlas": "city-944"},
   "matters": {"across":3000000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -115,6 +118,7 @@
  {"id": "portsmouth",
   "tags": ["place"],
   "name": "Portsmouth",
+  "same": {"atlas": "city-1132"},
   "matters": {"across":800000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -123,6 +127,7 @@
  {"id": "southampton",
   "tags": ["place"],
   "name": "Southampton",
+  "same": {"atlas": "city-1319"},
   "matters": {"across":600000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -131,6 +136,7 @@
  {"id": "plymouth",
   "tags": ["place"],
   "name": "Plymouth",
+  "same": {"atlas": "city-1117"},
   "matters": {"across":1000000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -139,6 +145,7 @@
  {"id": "le-havre",
   "tags": ["place"],
   "name": "Le Havre",
+  "same": {"atlas": "city-779"},
   "matters": {"across":800000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -155,6 +162,7 @@
  {"id": "nantes",
   "tags": ["place"],
   "name": "Nantes",
+  "same": {"atlas": "city-983"},
   "matters": {"across":1200000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -163,6 +171,7 @@
  {"id": "bordeaux",
   "tags": ["place"],
   "name": "Bordeaux",
+  "same": {"atlas": "city-198"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -179,6 +188,7 @@
  {"id": "dublin",
   "tags": ["place"],
   "name": "Dublin",
+  "same": {"atlas": "city-395"},
   "matters": {"across":2000000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -200,6 +210,7 @@
  {"id": "leiden",
   "tags": ["place"],
   "name": "Leiden",
+  "same": {"atlas": "city-786"},
   "matters": {"across":200000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -208,6 +219,7 @@
  {"id": "brussels",
   "tags": ["place"],
   "name": "Brussels",
+  "same": {"atlas": "city-225"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -224,6 +236,7 @@
  {"id": "hanover",
   "tags": ["place"],
   "name": "Hanover",
+  "same": {"atlas": "city-546"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -232,6 +245,7 @@
  {"id": "cologne",
   "tags": ["place"],
   "name": "Cologne",
+  "same": {"atlas": "city-320"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -248,6 +262,7 @@
  {"id": "geneva",
   "tags": ["place"],
   "name": "Geneva",
+  "same": {"atlas": "city-477"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -256,6 +271,7 @@
  {"id": "potsdam",
   "tags": ["place"],
   "name": "Potsdam",
+  "same": {"atlas": "city-1134"},
   "matters": {"across":1500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -312,6 +328,7 @@
  {"id": "trenton",
   "tags": ["place"],
   "name": "Trenton",
+  "same": {"atlas": "city-1445"},
   "matters": {"across":500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -336,6 +353,7 @@
  {"id": "newburgh",
   "tags": ["place"],
   "name": "Newburgh",
+  "same": {"atlas": "city-994"},
   "matters": {"across":500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -376,6 +394,7 @@
  {"id": "lancaster",
   "tags": ["place"],
   "name": "Lancaster",
+  "same": {"atlas": "city-772"},
   "matters": {"across":500000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -416,6 +435,7 @@
  {"id": "leeds",
   "tags": ["place"],
   "name": "Leeds",
+  "same": {"atlas": "city-782"},
   "matters": {"across":1000000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -424,6 +444,7 @@
  {"id": "warrington",
   "tags": ["place"],
   "name": "Warrington",
+  "same": {"atlas": "city-1523"},
   "matters": {"across":600000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -440,6 +461,7 @@
  {"id": "birmingham",
   "tags": ["place"],
   "name": "Birmingham",
+  "same": {"atlas": "city-185"},
   "matters": {"across":1200000,"over":20000},
   "source": "natural-earth",
   "where": [
@@ -541,6 +563,7 @@
  {"id": "bath",
   "tags": ["place"],
   "name": "Bath",
+  "same": {"atlas": "city-139"},
   "matters": {"across": 600000.0, "over": 20000},
   "source": "natural-earth",
   "where": [
@@ -549,6 +572,7 @@
  {"id": "sunderland",
   "tags": ["place"],
   "name": "Sunderland",
+  "same": {"atlas": "city-1346"},
   "matters": {"across": 600000.0, "over": 20000},
   "source": "natural-earth",
   "where": [

@@ -51,6 +51,8 @@ interface Seen {
   readonly i: number;
   readonly much: number;
   readonly part: number;
+  /** Something else tells of the same thing, and has the room for it. */
+  readonly told?: boolean;
 }
 /** How much more something has to matter than the least that has room, to be shown in full. As a power of 2. */
 const SOFT = 0.5;
@@ -104,19 +106,31 @@ export class Finder {
     this.version++;
   }
 
-  /** Leaves out these records from now on, because something better is shown in their place. */
+  /**
+   * Leaves out what these did, because something better tells of them. What only counts how large they were is still found,
+   * for whatever that is, and takes no room.
+   */
   leave(ids: Iterable<string>): void {
     for (const id of ids) {
       this.#left.add(id);
-      for (const { leaf, i } of this.#ids.get(id) ?? []) leaf.marks!.joins[i]! |= LEFT;
+      for (const { leaf, i } of this.#ids.get(id) ?? []) leave(leaf.marks!, i);
     }
     this.version++;
+  }
+  /** How large something is at a date, in what its sort is counted in. It is 0 if nobody knows. */
+  size(id: string, year: number): number {
+    for (const { leaf, i } of this.#ids.get(id) ?? []) {
+      const t = leaf.marks!;
+      const size = year >= t.from[i]! && year <= t.to[i]! && sizeOf(t, i, year);
+      if (size) return size;
+    }
+    return 0;
   }
 
   #learn(leaf: Leaf): void {
     const t = leaf.marks!;
     for (let i = 0; i < t.count; i++) {
-      if (this.#left.has(t.id(i))) t.joins[i]! |= LEFT;
+      if (this.#left.has(t.id(i))) leave(t, i);
       const list = this.#ids.get(t.id(i));
       if (list) list.push({ leaf, i });
       else this.#ids.set(t.id(i), [{ leaf, i }]);
@@ -180,11 +194,10 @@ export class Finder {
     const t = leaf.marks!;
     const f = this.#known(leaf, i);
     f.strength = strength;
-    const [a, b] = [t.size[i * 2]!, t.size[i * 2 + 1]!];
-    const u = part(t, i, year);
-    f.size = a > 0 && b > 0 ? a * (b / a) ** u : 0;
+    f.size = sizeOf(t, i, year);
     if (moves(t, i)) {
-      f.at = between([t.at[i * 4]!, t.at[i * 4 + 1]!], [t.at[i * 4 + 2]!, t.at[i * 4 + 3]!], u);
+      const [from, to] = [i * 4, i * 4 + 2].map((k): LonLat => [t.at[k]!, t.at[k + 1]!]);
+      f.at = between(from!, to!, part(t, i, year));
     }
     return f;
   }
@@ -279,8 +292,11 @@ export class Finder {
   }
 }
 
-/** The mark is not to be shown. */
-const LEFT = 8;
+/** The mark is not to be shown, or it only says how large something is that is shown by something else. */
+const [LEFT, TOLD] = [8, 16];
+const leave = (t: Table, i: number): void => {
+  t.joins[i]! |= t.joins[i]! & 4 ? TOLD : LEFT;
+};
 /** Which sorts of an atlas a view takes in: one by one, and as the bits that a sheet has. */
 interface Takes {
   readonly bits: number;
@@ -333,6 +349,10 @@ const moves = (t: Table, i: number): boolean =>
 /** How much of a mark is over at a date, from 0 to 1. */
 const part = (t: Table, i: number, year: number): number =>
   Math.min(1, Math.max(0, (year - t.from[i]!) / (t.to[i]! - t.from[i]!))) || 0;
+const sizeOf = (t: Table, i: number, year: number): number => {
+  const [a, b] = [t.size[i * 2]!, t.size[i * 2 + 1]!];
+  return a > 0 && b > 0 ? a * (b / a) ** part(t, i, year) : 0;
+};
 
 /** The sheets still to be opened, as a heap with the most important on top. */
 function push(row: Leaf[], leaf: Leaf | undefined, eye: Eye, least: number): void {
@@ -419,7 +439,8 @@ function gather(leaf: Leaf, v: View, eye: Eye, come: number, seen: Seen[]): void
     if (!sorts[t.sort[i]!] || t.joins[i]! & LEFT || most(t, i) <= wide - 1 || v.held?.has(t.id(i))) continue;
     const place = near(t, i, v.year, eye);
     const here = place && come * place * then(t, i, v) * scaleOf(t, i, v.year, wide, long);
-    if (here > 0) seen.push({ leaf, i, much: muchOf(t, i, v.year) + luck(leaf, i), part: here });
+    const told = !!(t.joins[i]! & TOLD);
+    if (here > 0) seen.push({ leaf, i, much: muchOf(t, i, v.year) + luck(leaf, i), part: here, told });
   }
 }
 
@@ -434,10 +455,10 @@ function then(t: Table, i: number, v: Pick<View, 'year' | 'stretch'>): number {
  * How much a mark has to matter to be shown, so that no more are shown than there is room for. It is found from how
  * strongly each of them is there, so it moves smoothly when they come and go.
  */
-function floorOf(seen: readonly { much: number; part: number }[], room: number, least: number): number {
+function floorOf(seen: readonly Pick<Seen, 'much' | 'part' | 'told'>[], room: number, least: number): number {
   const shown = (floor: number): number => {
     let sum = 0;
-    for (const s of seen) sum += s.part * ease((s.much - floor) / SOFT);
+    for (const s of seen) if (!s.told) sum += s.part * ease((s.much - floor) / SOFT);
     return sum;
   };
   if (seen.length <= room || shown(least - SOFT) <= room) return least - SOFT;

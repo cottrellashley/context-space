@@ -69,8 +69,12 @@ export interface Shelf {
   /** Those that lie on the ground of something, by what they are on. The map of the mind is such a ground as well. */
   readonly atlases?: Readonly<Record<string, Atlas>>;
   readonly loose?: readonly Loose[];
-  /** What these are called in other sets. Where one of them is in such a set as well, only the one here is shown. */
-  readonly same?: readonly string[];
+  /**
+   * The names that things here have in other sets. Where one of them is in such a set as well, only what is here is shown,
+   * and the other set says no more of it than how large it was. What is one thing there can be several here, one after
+   * another, as with a city that was built where another had been.
+   */
+  readonly same?: Readonly<Record<string, readonly string[]>>;
   /** Those that a reader can be offered by their type. */
   readonly offers?: readonly Asset[];
   /** Since when there has been anything of a type, by its tag. */

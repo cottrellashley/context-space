@@ -280,9 +280,16 @@ export class World {
       all.set(asset.id, { asset, id: asset.id, strength, touch: strength >= CLEAR && !!opens, ...more });
     };
     for (const f of this.#things.finder(this.#ground).look(aim)) {
-      const asset = this.#things.asset(f.id);
-      const by = this.#mind && asset && this.#things.free(f.id)?.holders?.(year);
-      if (asset) put(asset, f.strength, { at: f.at, ...(f.size && { size: f.size }), ...(by && { by }) });
+      const id = this.#things.own(f.id, year);
+      const asset = this.#things.asset(id);
+      if (!asset) continue;
+      // an atlas may say how much something mattered by its size, but it is told by what is written about it
+      const told = id !== f.id;
+      const here = told ? byTime(year, asset.from, asset.to, stretch) : 1;
+      const at = (told && this.#things.where(id, year)) || f.at;
+      const size = this.#things.size(id, year) || (told ? 0 : f.size);
+      const by = this.#mind && this.#things.free(id)?.holders?.(year);
+      put(asset, f.strength * here, { at, ...(size && { size }), ...(by && { by }) });
     }
     if (!this.#mind) for (const l of this.#things.loose) this.#inSpace(l, aim, put);
     this.#seen = [...all.values()].sort((a, b) => b.asset.across - a.asset.across);

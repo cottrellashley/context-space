@@ -262,6 +262,25 @@ describe('finding what a view needs', () => {
     expect(finder.change(v).total).toBeLessThan(before);
   });
 
+  it('keeps what counts how large something was, and gives it no room', async () => {
+    const town = (of: string, across: number, quiet: boolean): Mark => ({
+      ...{ of, name: of, sort: SORTS[2]!, from: 1500, to: 1900, at: [0, 50], across, over: 5000 },
+      ...{ size: [1000, 4000] as const, quiet },
+    });
+    const all = ['a', 'b', 'c', 'd'].map((id, i) => town(id, 5e6 - i * 1e6, id !== 'd'));
+    const clock = { at: 0 };
+    const finder = new Finder(() => clock.at);
+    finder.add(atlasOf(tableOf(all)));
+    const v = view({ at: [0, 50], across: 1e5, reach: 1e5, year: 1700, room: 1 });
+    const shown = async () =>
+      (await settle(finder, v, clock)).filter((f) => f.strength > 0.5).map((f) => f.id);
+    expect(await shown()).toEqual(['a']);
+    finder.leave(['a', 'd']);
+    expect(await shown()).toEqual(['a', 'b']);
+    expect(finder.size('a', 1700)).toBeCloseTo(2000);
+    expect([finder.size('a', 1901), finder.size('nobody', 1700)]).toEqual([0, 0]);
+  });
+
   it('measures the ground of a smaller ball by its own size', async () => {
     const mark = { sort: SORTS[1]!, from: 0, to: 2000, across: 1e8, over: 1e4 };
     const marks: Mark[] = [

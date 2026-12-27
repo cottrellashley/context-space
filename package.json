@@ -21,6 +21,7 @@
     "types": "tsc --noEmit",
     "test": "vitest run",
     "assets:check": "node tools/records/check.ts",
+    "atlas": "node tools/atlas/build.ts",
     "sheet": "node tools/sheet.ts",
     "look": "node tools/look.ts"
   },

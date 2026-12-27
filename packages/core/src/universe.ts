@@ -155,8 +155,9 @@ export class Universe {
   visit(id: string, goal: Goal = {}): void {
     this.#visit(id, goal, true);
   }
-  #visit(id: string, { mind: aim, ...goal }: Goal, step: boolean): void {
-    const { page, shown } = this.#state;
+  #visit(called: string, { mind: aim, ...goal }: Goal, step: boolean): void {
+    const { page, shown, year } = this.#state;
+    const id = this.#things.own(called, goal.year ?? year);
     const body = this.#things.body(id);
     const name = (body && this.objects[body]?.record) ?? id;
     const here = body ? { object: body, track: null } : this.#way(id, goal.year ?? undefined);
@@ -222,7 +223,8 @@ export class Universe {
     const to = read(link);
     if (!to) return false;
     const { id, ...goal } = to;
-    const known = this.#things.body(id) || this.asset(id) || this.mind.spot(id);
+    const own = this.#things.own(id, goal.year ?? this.#state.year);
+    const known = this.#things.body(id) || this.asset(own) || this.mind.spot(id);
     if (!known && !to.at && !to.mind) return false;
     // what is not in the link was not there, unless it is somebody whom the view goes along with anyway
     const none = { page: null, shown: 'universe', ...(!this.asset(id)?.goes && { track: null }) } as const;
