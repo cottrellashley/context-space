@@ -58,5 +58,7 @@ export function readColumns<H>(bytes: Uint8Array): { head: H; columns: Columns }
 /** Packs bytes small, and the way back. Both are built into every browser and into Node. */
 const through = async (bytes: Uint8Array, by: { readable: ReadableStream; writable: WritableStream }) =>
   new Uint8Array(await new Response(new Blob([bytes as BlobPart]).stream().pipeThrough(by)).arrayBuffer());
-export const shrink = (bytes: Uint8Array): Promise<Uint8Array> => through(bytes, new CompressionStream('gzip'));
-export const grow = (bytes: Uint8Array): Promise<Uint8Array> => through(bytes, new DecompressionStream('gzip'));
+export const shrink = (bytes: Uint8Array): Promise<Uint8Array> =>
+  through(bytes, new CompressionStream('gzip'));
+export const grow = (bytes: Uint8Array): Promise<Uint8Array> =>
+  through(bytes, new DecompressionStream('gzip'));

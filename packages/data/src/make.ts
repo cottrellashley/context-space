@@ -7,9 +7,9 @@ import {
   FORMAT,
   type Kept,
   LEAF,
+  PAGE,
   type PackEntry,
   type PackHead,
-  PAGE,
   type SetAbout,
   type Sort,
   type Spot,
@@ -103,10 +103,14 @@ export interface Contents {
   readonly names: readonly string[];
   readonly pieces: readonly Pieces[];
   /** The records in the order of their keys. */
-  readonly records: readonly Kept[] | { readonly length: number; page(from: number, to: number): readonly Kept[] };
+  readonly records:
+    | readonly Kept[]
+    | { readonly length: number; page(from: number, to: number): readonly Kept[] };
+  /** Names that records had before, and their names now. */
+  readonly moved?: Readonly<Record<string, string>>;
 }
 
-export async function makePack({ sets, sorts, names, pieces, records }: Contents): Promise<Pack> {
+export async function makePack({ sets, sorts, names, pieces, records, moved }: Contents): Promise<Pack> {
   const roll = new Roll();
   roll.add(new TextEncoder().encode(`${FORMAT} pack\n`));
   const tiles: TileLine[] = [];
@@ -138,7 +142,7 @@ export async function makePack({ sets, sorts, names, pieces, records }: Contents
     const some = all.slice(i, i + 2048);
     ids.push({ first: some[0]![0], spot: roll.add(await json(some)) });
   }
-  const head: PackHead = { sets, sorts, pages, ids };
+  const head: PackHead = { sets, sorts, pages, ids, ...(moved && { moved }) };
   const spot = roll.add(await json(head));
   return { bytes: roll.join(), head: spot, tiles, records: records.length, pieces: count };
 }
@@ -150,7 +154,7 @@ async function tile(roll: Roll, p: Pieces, { own, box }: Cut, names: readonly st
   const epoch = ends.length ? (Math.min(...ends) + Math.max(...ends)) / 2 : 0;
   const pick = <T extends Float32Array | Uint32Array | Uint16Array | Uint8Array>(from: T): T => {
     const out = new (from.constructor as new (n: number) => T)(n);
-    own.forEach((i, k) => void (out[k] = from[i]!));
+    for (let k = 0; k < n; k++) out[k] = from[own[k]!]!;
     return out;
   };
   const place = new Float32Array(n * 3);
@@ -244,7 +248,13 @@ export async function makeDirectory(
         names: new Uint32Array(n),
         page: new Uint8Array(n),
       };
-      const set = (i: number, box: Float64Array, v: Omit<TileLine, 'box' | 'frame'>, pack: number, is: number) => {
+      const set = (
+        i: number,
+        box: Float64Array,
+        v: Omit<TileLine, 'box' | 'frame'>,
+        pack: number,
+        is: number,
+      ) => {
         page.box.set(box, i * SIDES);
         page.rank[i] = v.rank;
         page.over[i] = v.over;

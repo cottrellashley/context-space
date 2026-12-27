@@ -64,7 +64,8 @@ function split(lot: Lot, ids: Uint32Array, size: number, whole: boolean): Cut {
       if (m === middle) even = !even;
       (m < middle || (m === middle && even) ? low : high).push(i);
     }
-    for (const part of [low, high]) if (part.length) under.push(split(lot, Uint32Array.from(part), size, whole));
+    for (const part of [low, high])
+      if (part.length) under.push(split(lot, Uint32Array.from(part), size, whole));
   }
   const all = box.slice();
   let [rank, over, count] = [0, 0, own.length];

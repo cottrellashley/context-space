@@ -5,9 +5,9 @@ import {
   type BlockFile,
   FORMAT,
   type Kept,
+  PAGE,
   type PackEntry,
   type PackHead,
-  PAGE,
   type SetAbout,
   type Sort,
   type Spot,
@@ -148,13 +148,16 @@ export class Block {
       const id = idOf(this.file.directory, line.spot);
       const page = this.#pages.get(id);
       // without its page nothing under it can be known, so it comes before any tile of the same worth
-      if (!page) return each(id, line, worth * 2);
+      if (!page) {
+        each(id, line, worth * 2);
+        return;
+      }
       page.lines.forEach((l, i) => {
         if (l.rank < view.across || l.over < view.pace) return;
         const far = away(page.box, i, ...view.at);
         const off = awayInTime(page.box, i, view.year);
         if (far > reach || off > view.stretch) return;
-        const w = (Math.min(4, l.rank / view.across) / (1 + far / reach)) / (1 + off / (view.stretch || 1));
+        const w = Math.min(4, l.rank / view.across) / (1 + far / reach) / (1 + off / (view.stretch || 1));
         if (l.page) go(l, w);
         else each(idOf(this.file.packs[l.pack]!.file, l.spot), l, w);
       });
@@ -218,7 +221,9 @@ export class Block {
     let head = this.#heads.get(pack);
     if (!head) {
       const { file, head: spot } = this.file.packs[pack]!;
-      head = this.#fetch(file, spot).then(grow).then(parse<PackHead>);
+      head = this.#fetch(file, spot)
+        .then(grow)
+        .then(parse<PackHead>);
       this.#heads.set(pack, head);
     }
     return head;
@@ -241,17 +246,20 @@ export class Block {
     let leaf = this.#leaves.get(at);
     if (!leaf) {
       const { pages } = await this.head(pack);
-      leaf = this.#fetch(this.file.packs[pack]!.file, pages[page]!).then(grow).then(parse<readonly Kept[]>);
+      leaf = this.#fetch(this.file.packs[pack]!.file, pages[page]!)
+        .then(grow)
+        .then(parse<readonly Kept[]>);
       this.#leaves.set(at, leaf);
     }
     return (await leaf)[key % PAGE]!;
   }
   /** Finds a record by its name, such as `battles/q48965466`. */
-  async find(id: string): Promise<Kept | undefined> {
-    const set = id.slice(0, id.indexOf('/'));
+  async find(name: string): Promise<Kept | undefined> {
+    const set = name.slice(0, name.indexOf('/'));
     const pack = this.file.packs.findIndex((p: PackEntry) => p.sets.includes(set));
     if (pack < 0) return undefined;
-    const { ids } = await this.head(pack);
+    const { ids, moved } = await this.head(pack);
+    const id = moved?.[name] ?? name;
     let [low, high] = [0, ids.length - 1];
     while (low < high) {
       const mid = (low + high + 1) >> 1;
@@ -260,7 +268,9 @@ export class Block {
     }
     const spot = ids[low]?.spot;
     if (!spot) return undefined;
-    const list = parse<readonly [string, number][]>(await grow(await this.#fetch(this.file.packs[pack]!.file, spot)));
+    const list = parse<readonly [string, number][]>(
+      await grow(await this.#fetch(this.file.packs[pack]!.file, spot)),
+    );
     const key = list.find(([name]) => name === id)?.[1];
     return key === undefined ? undefined : this.record(pack, key);
   }

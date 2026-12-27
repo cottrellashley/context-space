@@ -36,7 +36,8 @@ export function thin(
     for (const i of left) {
       const at = (d: number): number => Math.floor((place[i * 3 + d]! - low[d]!) / w);
       const t = Math.floor((time[i]! - low[3]!) / s);
-      const key = level < 13 ? ((at(0) * many + at(1)) * many + at(2)) * many + t : `${at(0)},${at(1)},${at(2)},${t}`;
+      const key =
+        level < 13 ? ((at(0) * many + at(1)) * many + at(2)) * many + t : `${at(0)},${at(1)},${at(2)},${t}`;
       const had = cells.get(key) ?? 0;
       if (had < SHOWN || level === LEVELS - 1) {
         cells.set(key, had + 1);

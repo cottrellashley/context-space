@@ -21,9 +21,7 @@ export const plainName = (text: string): string =>
     .replace(/^-|-$/g, '');
 
 const title = (text: string): string =>
-  text
-    .toLowerCase()
-    .replace(/(^|[\s\-(/.])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase());
+  text.toLowerCase().replace(/(^|[\s\-(/.])(\p{L})/gu, (_, a: string, b: string) => a + b.toUpperCase());
 
 const WAYS: Record<string, (v: string | number) => Value> = {
   title: (v) => title(String(v)),
@@ -165,6 +163,8 @@ export function fill(text: string, columns: ReadonlySet<string>, words: Words = 
     const steps = ways.map((w) => {
       const table = words[w];
       if (table) return (v: string | number): Value => table[String(v)];
+      const first = /^first:(\d+)$/.exec(w);
+      if (first) return (v: string | number): Value => String(v).slice(0, Number(first[1]));
       if (!WAYS[w]) throw new Error(`Nothing is known of "${w}", in "${text}"`);
       return WAYS[w];
     });

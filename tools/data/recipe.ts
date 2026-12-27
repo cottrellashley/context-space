@@ -11,7 +11,13 @@ import type { Words } from './sums.ts';
  */
 export type Where =
   | string
-  | { readonly in?: string; readonly lon: string; readonly lat: string; readonly up?: string; readonly radius?: string }
+  | {
+      readonly in?: string;
+      readonly lon: string;
+      readonly lat: string;
+      readonly up?: string;
+      readonly radius?: string;
+    }
   | {
       readonly in: string;
       readonly x: string;
@@ -20,7 +26,11 @@ export type Where =
       readonly unit?: string;
       readonly radius?: string;
     }
-  | { readonly in: string; readonly all: true };
+  | { readonly in: string; readonly all: true }
+  /** The outline that the row brings with it, from a file with shapes. */
+  | { readonly in?: string; readonly outline: true }
+  /** The way that the row brings with it. Its points are spread evenly from the first date to the last. */
+  | { readonly in?: string; readonly path: true };
 
 /** What one row says of one thing. Rows with the same `id` are one thing at different dates. */
 export interface Thing {
@@ -86,12 +96,15 @@ export interface Recipe {
 }
 
 /** The licences under which data may be brought in. Others have to be talked about first. */
-const LICENCES = /^(CC0-1\.0|CC-BY-(3|4)\.0|CC-BY-SA-(3|4)\.0|PDM-1\.0|public domain|ODC-BY-1\.0|ODbL-1\.0|MIT|ISC)$/;
+const LICENCES =
+  /^(CC0-1\.0|CC-BY-(3|4)\.0|CC-BY-SA-(3|4)\.0|PDM-1\.0|public domain|ODC-BY-1\.0|ODbL-1\.0|MIT|ISC)$/;
 const FIELDS = new Set(
   'format name about subjects source mind rows melt words let only thing leaves proofs moved'.split(' '),
 );
 const THING = new Set(
-  'id kind name say tags page sure where when between lasts counts numbers weight widest closest over links'.split(' '),
+  'id kind name say tags page sure where when between lasts counts numbers weight widest closest over links'.split(
+    ' ',
+  ),
 );
 
 /** Says in plain words what is wrong with a recipe. */
@@ -109,7 +122,10 @@ export function wrongIn(r: Recipe): readonly string[] {
   must(!s?.url || /^https:\/\//.test(s.url), 'The "url" of the source has to begin with https://');
   must(!s?.licence || LICENCES.test(s.licence), `The licence "${s?.licence}" is not one that is known here`);
   must(/^\d{4}-\d{2}-\d{2}$/.test(s?.read ?? ''), 'The source needs "read", the day on which it was read');
-  must(r.rows && ('file' in r.rows || ('fetch' in r.rows && r.rows.sha256)), '"rows" needs a "file", or "fetch" with "sha256"');
+  must(
+    r.rows && ('file' in r.rows || ('fetch' in r.rows && r.rows.sha256)),
+    '"rows" needs a "file", or "fetch" with "sha256"',
+  );
   const t = r.thing;
   must(t, 'It has no "thing"');
   if (!t) return no;
@@ -121,7 +137,8 @@ export function wrongIn(r: Recipe): readonly string[] {
 }
 
 export const rolesOf = (w: Thing['where']): readonly (readonly [Role, Where])[] => {
-  if (typeof w === 'string' || 'lon' in w || 'x' in w || 'all' in w) return [['at', w as Where]];
+  if (typeof w === 'string' || 'lon' in w || 'x' in w || 'all' in w || 'outline' in w || 'path' in w)
+    return [['at', w as Where]];
   const roles = w as { readonly [role in Role]?: Where };
   return ROLES.flatMap((role) => (roles[role] ? [[role, roles[role]] as const] : []));
 };
@@ -149,7 +166,8 @@ export function readFolders(root: string): readonly Folder[] {
   const out: Folder[] = [];
   const visit = (f: Folder, from: readonly string[]): void => {
     if (out.includes(f)) return;
-    if (from.includes(f.id)) throw new Error(`These sets take places from each other: ${[...from, f.id].join(', ')}`);
+    if (from.includes(f.id))
+      throw new Error(`These sets take places from each other: ${[...from, f.id].join(', ')}`);
     for (const id of placesOf(f.recipe)) {
       if (names.has(id) && id !== f.id) visit(all.find((o) => o.id === id)!, [...from, f.id]);
     }

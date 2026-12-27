@@ -1,8 +1,9 @@
 import { AU, dateOf, LIGHT_YEAR } from '@hkp/contract';
 
 /** Numbers of the block in words, for lists and for the agent. */
-const MONTHS =
-  'January February March April May June July August September October November December'.split(' ');
+const MONTHS = 'January February March April May June July August September October November December'.split(
+  ' ',
+);
 
 export const sayNumber = (n: number): string =>
   Number(n.toPrecision(Math.abs(n) < 1000 ? 3 : 15)).toLocaleString('en-GB', { maximumFractionDigits: 2 });

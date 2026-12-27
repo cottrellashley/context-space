@@ -1,5 +1,5 @@
 import type { Globe, Role, Vec3 } from '@hkp/contract';
-import type { Block, Look, Loaded } from './block.ts';
+import type { Block, Loaded, Look } from './block.ts';
 import { type Kept, ROLES, type SetAbout, type Sort } from './files.ts';
 import { sayFar, sayYears } from './say.ts';
 
@@ -67,7 +67,12 @@ const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1],
 const overGround = ({ radii }: Globe, straight: number): number =>
   radii ? 2 * radii[0] * Math.asin(Math.min(1, straight / (2 * radii[0]))) : straight;
 
-export async function near(block: Block, frame: Globe, view: Look, { each = 3 } = {}): Promise<readonly Group[]> {
+export async function near(
+  block: Block,
+  frame: Globe,
+  view: Look,
+  { each = 3 } = {},
+): Promise<readonly Group[]> {
   const tiles = await block.reach(view);
   const groups = new Map<string, { about: SetAbout; kind: string; all: Map<string, Near> }>();
   for (const t of tiles) {
@@ -112,7 +117,10 @@ export function sayNear({ far, gap, radius }: Near, view: Look): string {
 }
 
 /** What a record counted at a date, or at the last count before it. */
-export function valueAt({ values }: Kept, year: number): readonly [from: number, to: number, value: number] | undefined {
+export function valueAt(
+  { values }: Kept,
+  year: number,
+): readonly [from: number, to: number, value: number] | undefined {
   let last: readonly (number | null)[] | undefined;
   for (const s of values?.steps ?? []) if ((s[0] ?? -Infinity) <= year) last = s;
   return last && [last[0] ?? -Infinity, last[1] ?? Infinity, last[2]!];

@@ -1,4 +1,4 @@
-import type { Role, Vec3 } from '@hkp/contract';
+import type { Role, Sure, Vec3 } from '@hkp/contract';
 import type { Columns } from './columns.ts';
 
 /**
@@ -42,7 +42,18 @@ export interface Sort {
   readonly set: string;
   readonly kind: string;
   /** What `value` counts, if it counts anything. */
-  readonly of?: string;
+  readonly of?: Measure;
+}
+
+/** Something that can be counted or measured, called the same in every set. */
+export interface Measure {
+  readonly id: string;
+  /** What follows the number: `people who left`. */
+  readonly name: string;
+  /** Written straight after the number, such as `%`. */
+  readonly unit?: string;
+  /** Whether two of them can be added up. Shares and sizes cannot. */
+  readonly adds?: boolean;
 }
 
 export interface Source {
@@ -75,6 +86,8 @@ export interface PackHead {
   readonly pages: readonly Spot[];
   /** Pages of `[id, key]` in the order of the alphabet, with the first id on each. */
   readonly ids: readonly { readonly first: string; readonly spot: Spot }[];
+  /** Names that records had before. */
+  readonly moved?: Readonly<Record<string, string>>;
 }
 
 /** The head of a tile. The numbers are in its columns. */
@@ -116,13 +129,23 @@ export interface Kept {
   readonly name: string;
   readonly say?: string;
   readonly tags?: readonly string[];
-  readonly sure?: 'likely' | 'guess';
+  readonly sure: Sure;
   readonly page?: string;
   readonly links?: readonly { readonly as: string; readonly to: string }[];
   /** Its regions by what they are to it. Each step is `[from, to, lon, lat, radius]`, or with x, y, z in space. */
-  readonly where: readonly { readonly role: Role; readonly in: string; readonly place?: string; readonly steps: readonly (readonly (number | null)[])[] }[];
+  readonly where: readonly {
+    readonly role: Role;
+    readonly in: string;
+    readonly place?: string;
+    readonly steps: readonly (readonly (number | null)[])[];
+  }[];
   /** What was counted, and `[from, to, value]` for each count. */
-  readonly values?: { readonly of: string; readonly unit: string; readonly steps: readonly (readonly (number | null)[])[] };
+  readonly values?: {
+    readonly of: string;
+    readonly steps: readonly (readonly (number | null)[])[];
+  };
+  /** More numbers by name, one for each step. */
+  readonly numbers?: Readonly<Record<string, readonly (number | null)[]>>;
   /** The outline of a place, in degrees, as rings. */
   readonly shape?: readonly (readonly number[])[];
   /** The line of the file that it was first read from. */

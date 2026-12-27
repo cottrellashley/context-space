@@ -12,7 +12,11 @@ function ringArea(ring: readonly number[]): number {
 }
 
 /** The middle of the largest ring, and the radius of a circle that is as large as all of the land inside. */
-export function middleOf(rings: Rings): { readonly lon: number; readonly lat: number; readonly radius: number } {
+export function middleOf(rings: Rings): {
+  readonly lon: number;
+  readonly lat: number;
+  readonly radius: number;
+} {
   const areas = rings.map(ringArea);
   const largest = areas.reduce((best, a, i) => (Math.abs(a) > Math.abs(areas[best]!) ? i : best), 0);
   const ring = rings[largest]!;

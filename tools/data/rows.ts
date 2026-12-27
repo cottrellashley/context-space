@@ -51,6 +51,20 @@ export function unzip(zip: Uint8Array, inside: string): Uint8Array {
   throw new Error(`There is no "${inside}" in the zip. It has ${names.slice(0, 20).join(', ')}`);
 }
 
+/** One file out of a tar. */
+export function untar(tar: Uint8Array, inside: string): Uint8Array {
+  const text = (at: number, long: number): string =>
+    new TextDecoder().decode(tar.subarray(at, at + long)).replace(/\0.*$/s, '');
+  const names: string[] = [];
+  for (let at = 0; at + 512 <= tar.length && tar[at]; ) {
+    const [name, size] = [text(at, 100), Number.parseInt(text(at + 124, 12), 8)];
+    if (name === inside) return tar.subarray(at + 512, at + 512 + size);
+    names.push(name);
+    at += 512 + Math.ceil(size / 512) * 512;
+  }
+  throw new Error(`There is no "${inside}" in the tar. It has ${names.slice(0, 20).join(', ')}`);
+}
+
 /** The file that a recipe names, unpacked. */
 export async function bytesOf(
   rows: RowsAt,
@@ -67,7 +81,7 @@ export async function bytesOf(
     name = new URL(rows.fetch).pathname.replace(/\/content$/, '');
   }
   if (rows.inside) {
-    bytes = unzip(bytes, rows.inside);
+    bytes = /\.(tgz|tar\.gz)$/.test(name) ? untar(gunzipSync(bytes), rows.inside) : unzip(bytes, rows.inside);
     name = rows.inside;
   }
   if (name.endsWith('.gz')) {
@@ -126,6 +140,8 @@ export interface Lined {
   readonly line: number;
   readonly row: Row;
   readonly shape?: Rings;
+  /** Its way over the ground, if the file has lines: longitude and latitude, one after the other. */
+  readonly path?: readonly number[];
 }
 export interface Table {
   readonly columns: readonly string[];
@@ -145,6 +161,7 @@ export function tableOf(bytes: Uint8Array, name: string): Table {
           line: i + 1,
           row: { ...f.properties, ...(f.id !== undefined && { id: f.id }) },
           shape: ringsOf(f.geometry),
+          ...(f.geometry?.type === 'LineString' && { path: (f.geometry.coordinates as number[][]).flat() }),
         }));
   return { columns: [...new Set(list.flatMap((l) => Object.keys(l.row)))], rows: list };
 }
@@ -179,7 +196,8 @@ interface GeoJson {
 }
 function ringsOf(g: Geometry | null): Rings {
   if (!g || !/Polygon$/.test(g.type)) return [];
-  const many = g.type === 'MultiPolygon' ? (g.coordinates as number[][][][]) : [g.coordinates as number[][][]];
+  const many =
+    g.type === 'MultiPolygon' ? (g.coordinates as number[][][][]) : [g.coordinates as number[][][]];
   return many.flat().map((ring) => ring.flat());
 }
 
@@ -209,7 +227,8 @@ function fromTopology({ transform, arcs, objects }: Topology): Lined[] {
   let line = 0;
   return Object.entries(objects).flatMap(([layer, { geometries }]) =>
     geometries.map((g) => {
-      const parts = g.type === 'MultiPolygon' ? (g.arcs as number[][][]).flat() : ((g.arcs ?? []) as number[][]);
+      const parts =
+        g.type === 'MultiPolygon' ? (g.arcs as number[][][]).flat() : ((g.arcs ?? []) as number[][]);
       const row = { ...g.properties, layer, ...(g.id !== undefined && { id: g.id }) };
       return { line: ++line, row, shape: /Polygon$/.test(g.type) ? parts.map(ring) : [] };
     }),
