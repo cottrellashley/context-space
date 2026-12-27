@@ -27,7 +27,7 @@ canvas:active {
 form {
   padding: 12px 28px 16px;
   display: grid;
-  grid-template-columns: 13em 1fr 1fr auto;
+  grid-template-columns: 9em auto 1fr 1fr auto;
   gap: 4px 28px;
   align-items: center;
 }

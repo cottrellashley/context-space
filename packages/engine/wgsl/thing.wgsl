@@ -9,6 +9,8 @@ struct Thing {
   metres: f32,
   /// Its number in this picture.
   number: u32,
+  /// When it changes while one date gives way to the next, from 0 to 1. No two things do it at once.
+  turn: f32,
   now: Now,
   eye: Eye,
   lamp: Lamp,

@@ -16,7 +16,7 @@ export const LAYERS: readonly GPUTextureFormat[] = ['rgba8unorm-srgb', 'rg16floa
 export const DEPTH: GPUTextureFormat = 'depth32float';
 /** What is laid down for a plate, before its outlines are found. See `Raw` in the same file. */
 export const RAW: readonly GPUTextureFormat[] = [
-  ...(['rgba8unorm-srgb', 'rg16float', 'r32uint', 'r32float', 'r8unorm', 'rgba16uint'] as const),
+  ...(['rgba8unorm-srgb', 'rg16float', 'r32uint', 'r32float', 'rg8unorm', 'rgba16uint'] as const),
 ];
 
 /** What something is laid down for: the screen, a plate, or what the lamp sees and what is seen from straight above. */
@@ -115,14 +115,14 @@ export class Brush {
     record: Thing,
     radius: number,
     numbers: Readonly<{ [name: string]: number }>,
-  ): { readonly state: State; readonly key: string } {
+  ): { readonly state: State; readonly key: string; readonly holds?: readonly [number, number] } {
     const span = this.form.holds?.(now, { numbers, radius, record });
     if (!span) {
       const state = this.state(now, record, radius, numbers);
       return { state, key: JSON.stringify(state) };
     }
     const when = moment((span[0] + span[1]) / 2);
-    return { state: this.state({ ...now, when }, record, radius, numbers), key: span.join() };
+    return { state: this.state({ ...now, when }, record, radius, numbers), key: span.join(), holds: span };
   }
 
   /** Whether the lines of its pen follow a rule of its own. */
@@ -180,6 +180,7 @@ const solidOnChip = async (
   const depthStencil: GPUDepthStencilState = {
     ...{ format: DEPTH, depthWriteEnabled: true, depthCompare: 'greater' },
   };
+  const shaded: GPUDepthStencilState = { ...depthStencil, format: 'depth16unorm' };
   const cut = part.cut ?? false;
   const module = await compiled(device, solidOf(form, part.shader, { cut, shade: 0 }));
   const to = (entryPoint: string, formats: readonly GPUTextureFormat[]) =>
@@ -192,7 +193,7 @@ const solidOnChip = async (
     if (part.shadow === false) return undefined;
     const by = await compiled(device, solidOf(form, part.shader, { cut, shade: which }));
     return device.createRenderPipelineAsync({
-      ...{ layout, depthStencil },
+      ...{ layout, depthStencil: shaded },
       vertex: { module: by, entryPoint: 'solid_shade', buffers: casts.layout },
       primitive: { topology: 'triangle-list', cullMode: 'none' },
     });
