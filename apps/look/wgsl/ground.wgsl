@@ -21,17 +21,6 @@ struct Through {
   return SHADE * vec4f(lay(c.xy, ground_height(c.xy, c.z)), 1.0);
 }
 
-struct Painted {
-  @location(0) colour: vec4f,
-  @location(1) normal: vec4f,
-  @location(2) more: vec4f,
-  @location(3) moved: vec2f,
-}
-
-fn paint(s: Surface, kind: f32, now: vec3f, before: vec3f) -> Painted {
-  return Painted(vec4f(s.colour, s.open), vec4f(s.normal, s.rough), vec4f(s.through, kind), (now.xy / now.z - before.xy / before.z) * vec2f(0.5, -0.5));
-}
-
 @fragment fn ground_paint(v: Through) -> Painted {
   now.year = F.year; let p = v.p + F.eye; var at: Ground;
   let dx = dpdx(v.q); let dy = dpdy(v.q);

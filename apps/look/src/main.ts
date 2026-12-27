@@ -2,6 +2,8 @@ import { shader as airCode } from '../../../content/forms/air/form.ts';
 import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
 import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
 import seaCode from '../../../content/forms/sea/sea.wgsl?raw';
+import { temple } from '../../../content/forms/temple/sounion.ts';
+import stoneCode from '../../../content/forms/temple/stone.wgsl?raw';
 import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
 import airPass from '../wgsl/air.wgsl?raw';
@@ -11,10 +13,12 @@ import frameCode from '../wgsl/frame.wgsl?raw';
 import groundCode from '../wgsl/ground.wgsl?raw';
 import lightCode from '../wgsl/light.wgsl?raw';
 import openCode from '../wgsl/open.wgsl?raw';
+import paintedCode from '../wgsl/painted.wgsl?raw';
 import realCode from '../wgsl/real.wgsl?raw';
 import screenCode from '../wgsl/screen.wgsl?raw';
 import settleCode from '../wgsl/settle.wgsl?raw';
 import shadowCode from '../wgsl/shadow.wgsl?raw';
+import stonePass from '../wgsl/stone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
 import { air, airNumbers } from './air.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
@@ -24,6 +28,7 @@ import { steer } from './steer.ts';
 import {
   add,
   along,
+  dot,
   EARTH,
   flipped,
   lay,
@@ -44,6 +49,31 @@ const SHADE = 2048;
 const REACH = [24, 110, 520] as const;
 const DEEP = 3000;
 const MOST = 6000;
+
+/**
+ * How far the eye has opened, in stops, for the height of the Sun where it is. It follows only a part of the way, so
+ * that evening still looks like evening.
+ */
+function opened(eye: V3, light: V3): number {
+  const up = unit([eye[0], eye[1], eye[2] + EARTH]);
+  const high = (Math.asin(Math.min(1, Math.max(-1, dot(up, light)))) * 180) / Math.PI;
+  const known = [
+    [-18, -27],
+    [-12, -23.6],
+    [-6, -14.8],
+    [0, -7.5],
+    [5, -4.4],
+    [10, -3.2],
+    [30, -0.9],
+    [60, 0],
+    [90, 0.1],
+  ] as const;
+  let i = 1;
+  while (i < known.length - 1 && known[i]![0] < high) i++;
+  const [a, b] = [known[i - 1]!, known[i]!];
+  const t = Math.min(1, Math.max(0, (high - a[0]) / (b[0] - a[0])));
+  return -(a[1] + (b[1] - a[1]) * t) * 0.62;
+}
 
 async function main() {
   const canvas = document.querySelector('canvas')!;
@@ -103,13 +133,22 @@ async function main() {
   ) as [GPUBindGroup, GPUBindGroup];
   const common = [sharedCode, noiseCode, frameCode, airNumbers(13), airCode, squaresCode, seaCode].join('\n');
   const make = (name: string, ...more: string[]) => shader(device, name, [common, ...more].join('\n'));
-  const [groundM, waterM, airM, openM, lightM, settleM, realM, bloomM] = await Promise.all([
+  const [groundM, stoneM, waterM, airM, openM, lightM, settleM, realM, bloomM] = await Promise.all([
     make(
       'ground',
       `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
       earthCode,
       cornerCode,
+      paintedCode,
       groundCode.replace('SHADE *', 'F.shade[CASCADE] *'),
+    ),
+    make(
+      'stone',
+      'override CASCADE = 0; ',
+      earthCode,
+      stoneCode,
+      paintedCode,
+      stonePass.replace('SHADE *', 'F.shade[CASCADE] *'),
     ),
     make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
     make('air', screenCode, airPass),
@@ -158,6 +197,59 @@ async function main() {
       },
     }),
   );
+  const built = temple();
+  const stoneRows = filled(device, 'stones', built.rows, GPUBufferUsage.STORAGE);
+  const stoneCorners = filled(device, 'stone corners', built.corners, GPUBufferUsage.VERTEX);
+  const stoneThrees = filled(device, 'stone threes', built.threes, GPUBufferUsage.INDEX);
+  const stoneL = device.createBindGroupLayout({
+    entries: [{ binding: 0, visibility: V, buffer: { type: 'read-only-storage' } }],
+  });
+  const stoneGroup = device.createBindGroup({
+    layout: stoneL,
+    entries: [{ binding: 0, resource: { buffer: stoneRows } }],
+  });
+  const stoneLayout = device.createPipelineLayout({ bindGroupLayouts: [layout, stoneL] });
+  const hewn: GPUVertexBufferLayout[] = [
+    {
+      arrayStride: 32,
+      attributes: [
+        { shaderLocation: 0, offset: 0, format: 'float32x3' },
+        { shaderLocation: 1, offset: 12, format: 'float32x3' },
+        { shaderLocation: 2, offset: 24, format: 'float32x2' },
+      ],
+    },
+  ];
+  const stoneLine = device.createRenderPipeline({
+    label: 'stone',
+    layout: stoneLayout,
+    vertex: { module: stoneM, entryPoint: 'stone_net', buffers: hewn },
+    primitive: solid,
+    depthStencil: { format: 'depth32float', depthCompare: 'greater', depthWriteEnabled: true },
+    fragment: { module: stoneM, entryPoint: 'stone_paint', targets: PAINT.map((f) => ({ format: f })) },
+  });
+  const stoneShade = REACH.map((_, i) =>
+    device.createRenderPipeline({
+      label: `stone shade ${i}`,
+      layout: stoneLayout,
+      vertex: { module: stoneM, entryPoint: 'stone_shade', buffers: hewn, constants: { CASCADE: i } },
+      primitive: { topology: 'triangle-list', cullMode: 'none' },
+      depthStencil: {
+        format: 'depth32float',
+        depthCompare: 'greater',
+        depthWriteEnabled: true,
+        depthBias: -2,
+        depthBiasSlopeScale: -2,
+      },
+    }),
+  );
+  const stones = (r: GPURenderPassEncoder, line: GPURenderPipeline) => {
+    r.setPipeline(line);
+    r.setBindGroup(0, shared);
+    r.setBindGroup(1, stoneGroup);
+    r.setVertexBuffer(0, stoneCorners);
+    r.setIndexBuffer(stoneThrees, 'uint32');
+    r.drawIndexed(built.threes.length);
+  };
   const pass = (module: GPUShaderModule, entryPoint: string, to: GPUTextureFormat, l: GPUBindGroupLayout) =>
     device.createRenderPipeline({
       label: entryPoint,
@@ -312,19 +404,34 @@ async function main() {
   };
   let all: ReturnType<typeof sized> | undefined;
 
-  const first = VIEWS[want.view]!;
-  const eye = { at: lay(...first.at), turn: 0, lean: 0 };
-  {
-    const t = lay(...first.to);
+  const eye = { at: [0, 0, 100] as V3, turn: 0, lean: 0 };
+  const now = { tall: 0.7, when: new Date(), year: 2026, exposure: 0, look: 'real' };
+  /** Go and stand somewhere, at some moment. */
+  const stand = (name: string, more: Partial<typeof now> = {}) => {
+    const v = VIEWS[name]!;
+    eye.at = lay(...v.at);
+    const t = lay(...v.to);
     const d = unit([t[0] - eye.at[0], t[1] - eye.at[1], t[2] - eye.at[2]]);
     eye.turn = Math.atan2(d[0], d[1]);
     eye.lean = Math.asin(d[2]);
-  }
-  const tall = ((want.tall ?? first.tall) * Math.PI) / 180;
-  const when = want.when ?? new Date(first.when);
+    const when = more.when ?? new Date(v.when);
+    Object.assign(
+      now,
+      { tall: (v.tall * Math.PI) / 180, when, year: when.getUTCFullYear() + 0.7, exposure: v.exposure ?? 0 },
+      more,
+    );
+    count = 0;
+  };
   const raw = new Float32Array(148);
   let last: { m: M4; eye: V3 } | undefined;
   let count = 0;
+  stand(want.view, {
+    ...(want.when && { when: want.when }),
+    ...(want.year !== undefined && { year: want.year }),
+    ...(want.exposure !== undefined && { exposure: want.exposure }),
+    ...(want.tall && { tall: (want.tall * Math.PI) / 180 }),
+    look: want.look,
+  });
 
   const draw = (w: number, h: number, still: number) => {
     if (!all || all.w !== w || all.h !== h) {
@@ -334,7 +441,8 @@ async function main() {
       count = 0;
     }
     const s = all;
-    const light = sun(when, land.lon, land.lat);
+    const { tall } = now;
+    const light = sun(now.when, land.lon, land.lat);
     const toward: V3 = [
       Math.sin(eye.turn) * Math.cos(eye.lean),
       Math.cos(eye.turn) * Math.cos(eye.lean),
@@ -362,9 +470,9 @@ async function main() {
     const pixel = (2 * Math.tan(tall / 2)) / h;
     raw.set([...eye.at, pixel], 64);
     raw.set([...last.eye, beat], 68);
-    raw.set([...light, want.year ?? when.getUTCFullYear()], 72);
+    raw.set([...light, now.year], 72);
     raw.set([w, h, ...shake], 76);
-    raw.set([want.exposure ?? first.exposure ?? 0, count + 1, 0, EARTH], 80);
+    raw.set([now.exposure + opened(eye.at, light), count + 1, now.look === 'real' ? 0 : 1, EARTH], 80);
     raw.set([...toward, 6], 84);
     const shades = REACH.map((r) => along(light, add(eye.at, toward, r * 0.75), r, DEEP, SHADE));
     for (const [k, m] of shades.entries()) raw.set(m, 88 + k * 16);
@@ -389,6 +497,7 @@ async function main() {
       r.drawIndexed(p.three.length, many);
     };
     const over = land.height(unlay(eye.at).x, unlay(eye.at).y);
+    const nearTemple = Math.hypot(...eye.at) < 30_000;
     const lowEnough = unlay(eye.at).h - over < 2000;
     REACH.forEach((reach, k) => {
       const r = encoder.beginRenderPass({
@@ -415,6 +524,7 @@ async function main() {
         device.queue.writeBuffer(near[k]!, 0, rows, 0, kept * 4);
         r.setPipeline(groundShade[k]!);
         net_(r, near[k]!, kept);
+        stones(r, stoneShade[k]!);
       }
       r.end();
     });
@@ -435,6 +545,7 @@ async function main() {
       });
       r.setPipeline(groundLine);
       net_(r, nodes, n);
+      if (nearTemple) stones(r, stoneLine);
       r.end();
     }
     const full = (line: GPURenderPipeline, to: GPUTextureView, g: GPUBindGroup | undefined, name: string) => {
@@ -505,15 +616,15 @@ async function main() {
   let then = performance.now();
   let slow = 0;
   const go = () => {
-    const now = performance.now();
-    const dt = Math.min((now - then) / 1000, 0.1);
-    then = now;
+    const at = performance.now();
+    const dt = Math.min((at - then) / 1000, 0.1);
+    then = at;
     slow += (dt - slow) * 0.05;
     move(dt);
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
     const n = draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
     const q = unlay(eye.at);
-    (globalThis as any).look = { eye, frames: count, seconds: slow };
+    (globalThis as any).look = { eye, now, stand, frames: count, seconds: slow };
     words.textContent = `${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second, ${n} pieces of ground, ${q.h < 3000 ? `${q.h.toFixed(0)} m` : `${(q.h / 1000).toFixed(0)} km`} up`;
     requestAnimationFrame(go);
   };

@@ -181,7 +181,11 @@ def build(only=None):
             lin = (cc.astype(np.float32) / 255) ** 2.2; lin = np.stack([lin[..., i] for i in range(3)])
             # the film was made late in the day: take the broad light and shade out of it, and keep the hue and the fine marks
             lum = lin.mean(0); wide = bl_n(lum, ok, 9 / px); lin = lin / np.maximum(wide, 0.02) * np.clip(gaussian_filter(col.mean(0), 9 / px), 0.05, 0.4)
-            col = col * (1 - edge) + np.clip(lin, 0.01, 0.8) * edge * 1.0
+            # the far side of the hill was filmed through haze and in the shade, which made it blue: give broad patches the hue
+            # that the satellite saw at noon
+            for i in range(3): lin[i] *= (np.maximum(gaussian_filter(col[i] / np.maximum(col.mean(0), .02), 25 / px), .2) / np.maximum(bl_n(lin[i] / np.maximum(lin.mean(0), .02), ok, 12 / px), .2)) ** 0.75
+            soil = np.array([.30, .225, .145])[:, None, None] * (1 + .35 * noise(k, 3, 6, .6, 77) if k <= 8 else 1); lin = np.where(ok, lin, soil)
+            col = col * (1 - edge) + np.clip(lin, 0.01, 0.8) * edge
             green = np.where(edge > 0.5, np.clip((lin[1] * 1.0 - 0.5 * (lin[0] + lin[2])) / np.maximum(lin.mean(0), 0.02) * 2.5, 0, 1), green)
         out = dict(h=h.astype(np.float32), c=col.astype(np.float32), m=built.astype(np.float32), w=(~land).astype(np.float32), v=green.astype(np.float32), known=known)
         fine[k] = None; np.savez(f'{WORK}/ground{k:02d}.npz', **out); print(k, 'height', h.min().round(1), h.max().round(1), 'land', land.mean().round(2), flush=True)
