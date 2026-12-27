@@ -131,6 +131,8 @@ export function drawSheets(
   c.textBaseline = 'alphabetic';
   if (small) {
     c.font = `${15 * px}px "TS Display"`;
+    c.fillText('Map', x + 5 * px, y + 15 * px);
+    if (tall) return;
     c.fillText('Scale', x, y + sh + 17 * px);
     c.save();
     c.translate(x - 6 * px, y + sh);
@@ -170,10 +172,6 @@ export function drawSheets(
     c.fillStyle = inks.muted;
     c.font = 'italic 14px "TS Small"';
     c.fillText('how large a thing is', 0, 0);
-    c.restore();
-    c.save();
-    c.translate(x - 6, y - 4);
-    c.rotate(-Math.PI / 2);
     c.restore();
   }
   c.save();

@@ -6,7 +6,7 @@
    {
     "id": "reason",
     "name": "Philosophy of logic",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "arguments",
@@ -32,7 +32,7 @@
    {
     "id": "logic",
     "name": "Mathematical logic",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "statements",
@@ -58,7 +58,7 @@
    {
     "id": "sets",
     "name": "Set theory",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "sets and functions",
@@ -89,7 +89,7 @@
    {
     "id": "computability",
     "name": "Computability",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "machines",
@@ -116,7 +116,7 @@
    {
     "id": "categories",
     "name": "Categories and types",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "categories",
@@ -147,7 +147,7 @@
    {
     "id": "philmath",
     "name": "Philosophy of mathematics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "what numbers are",
@@ -188,7 +188,7 @@
    {
     "id": "calculus",
     "name": "Calculus and linear algebra",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "one variable",
@@ -210,7 +210,7 @@
    {
     "id": "algebra",
     "name": "Algebra",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "groups",
@@ -245,7 +245,7 @@
    {
     "id": "analysis",
     "name": "Analysis",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "real analysis",
@@ -280,7 +280,7 @@
    {
     "id": "numbers",
     "name": "Number theory",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "primes and remainders",
@@ -311,7 +311,7 @@
    {
     "id": "combinatorics",
     "name": "Combinatorics and graphs",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "counting",
@@ -342,7 +342,7 @@
    {
     "id": "diffeq",
     "name": "Differential equations",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "ordinary",
@@ -369,7 +369,7 @@
    {
     "id": "geometry",
     "name": "Geometry and topology",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "topology",
@@ -406,7 +406,7 @@
    {
     "id": "probability",
     "name": "Probability",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "chance",
@@ -437,7 +437,7 @@
    {
     "id": "statistics",
     "name": "Statistics",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "estimation",
@@ -472,7 +472,7 @@
    {
     "id": "optimization",
     "name": "Optimization and control",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "linear and convex",
@@ -499,7 +499,7 @@
    {
     "id": "games",
     "name": "Game theory",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "choice under risk",
@@ -530,7 +530,7 @@
    {
     "id": "information",
     "name": "Information theory",
-    "maths": true,
+    "world": "maths",
     "parts": [
      [
       "entropy",
@@ -561,13 +561,1673 @@
   ]
  },
  {
+  "id": "physics",
+  "name": "Physics",
+  "subjects": [
+   {
+    "id": "mechanics",
+    "name": "Classical mechanics",
+    "world": "matter",
+    "parts": [
+     [
+      "Newton’s laws",
+      "force, energy, momentum, orbits"
+     ],
+     [
+      "least action",
+      "Lagrangians, constraints, Noether’s theorem"
+     ],
+     [
+      "phase space",
+      "Hamiltonians, Poisson brackets, chaos"
+     ],
+     [
+      "spinning bodies",
+      "moments of inertia, tops, gyroscopes"
+     ]
+    ],
+    "needs": [
+     [
+      "diffeq",
+      "every law of motion is one"
+     ]
+    ],
+    "books": "Goldstein; Arnold",
+    "maps": []
+   },
+   {
+    "id": "waves",
+    "name": "Waves and optics",
+    "world": "matter",
+    "parts": [
+     [
+      "vibration",
+      "oscillators, resonance, normal modes"
+     ],
+     [
+      "sound",
+      "strings, pipes, Fourier’s sums"
+     ],
+     [
+      "interference",
+      "diffraction, gratings, polarization"
+     ],
+     [
+      "lenses",
+      "rays, microscopes, telescopes"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "a mass on a spring, many times over"
+     ]
+    ],
+    "books": "French; Hecht",
+    "maps": []
+   },
+   {
+    "id": "em",
+    "name": "Electromagnetism",
+    "world": "matter",
+    "parts": [
+     [
+      "charges and currents",
+      "fields, potentials, magnets"
+     ],
+     [
+      "Maxwell’s equations",
+      "induction, waves"
+     ],
+     [
+      "fields in matter",
+      "conductors, dielectrics"
+     ],
+     [
+      "radiation",
+      "antennas, moving charges, gauge freedom"
+     ]
+    ],
+    "needs": [
+     [
+      "waves",
+      "light, as a wave in the field"
+     ]
+    ],
+    "books": "Griffiths; Jackson",
+    "maps": []
+   },
+   {
+    "id": "relativity",
+    "name": "Relativity",
+    "world": "matter",
+    "parts": [
+     [
+      "special relativity",
+      "light cones, slow clocks, mass as energy"
+     ],
+     [
+      "curved spacetime",
+      "metrics, geodesics, Einstein’s equations"
+     ],
+     [
+      "black holes",
+      "horizons, spin, singularities"
+     ],
+     [
+      "gravitational waves",
+      "ripples, mergers, detectors"
+     ]
+    ],
+    "needs": [
+     [
+      "em",
+      "a speed of light that no one can catch"
+     ],
+     [
+      "geometry",
+      "metrics, connections and curvature"
+     ]
+    ],
+    "books": "Carroll; Misner, Thorne and Wheeler",
+    "maps": []
+   },
+   {
+    "id": "quantum",
+    "name": "Quantum mechanics",
+    "world": "matter",
+    "parts": [
+     [
+      "wave mechanics",
+      "Schrödinger’s equation, wells, barriers, hydrogen"
+     ],
+     [
+      "spin and symmetry",
+      "angular momentum, identical particles"
+     ],
+     [
+      "approximation",
+      "perturbation theory, scattering"
+     ],
+     [
+      "entanglement",
+      "Bell’s theorem, measurement, decoherence"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "the Hamiltonian, made into an operator"
+     ],
+     [
+      "waves",
+      "things that spread and interfere"
+     ]
+    ],
+    "books": "Sakurai; Griffiths",
+    "maps": []
+   },
+   {
+    "id": "statmech",
+    "name": "Statistical mechanics",
+    "world": "matter",
+    "parts": [
+     [
+      "thermodynamics",
+      "heat, entropy, engines, free energy"
+     ],
+     [
+      "ensembles",
+      "Boltzmann’s law, partition functions, quantum gases"
+     ],
+     [
+      "phase transitions",
+      "Ising’s model, critical points"
+     ],
+     [
+      "out of equilibrium",
+      "Brownian motion, fluctuations, transport"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "what one particle does"
+     ],
+     [
+      "probability",
+      "what a crowd of them does"
+     ]
+    ],
+    "books": "Kardar; Pathria",
+    "maps": []
+   },
+   {
+    "id": "fluids",
+    "name": "Fluids and plasmas",
+    "world": "matter",
+    "parts": [
+     [
+      "ideal flow",
+      "Euler’s equations, vortices, lift"
+     ],
+     [
+      "viscous flow",
+      "Navier and Stokes, boundary layers"
+     ],
+     [
+      "turbulence",
+      "instability, eddies, cascades"
+     ],
+     [
+      "plasmas",
+      "hot gas in magnetic fields, fusion, the solar wind"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "Newton’s laws, spread through a liquid"
+     ]
+    ],
+    "books": "Acheson; Landau and Lifshitz",
+    "maps": []
+   },
+   {
+    "id": "atoms",
+    "name": "Atoms and nuclei",
+    "world": "matter",
+    "parts": [
+     [
+      "atoms",
+      "shells, spectra, cold atoms"
+     ],
+     [
+      "molecules",
+      "bonds, rotation, vibration"
+     ],
+     [
+      "nuclei",
+      "binding, the shell model, radioactivity"
+     ],
+     [
+      "reactions",
+      "fission, fusion, cross sections"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "shells, spin and tunnelling"
+     ]
+    ],
+    "books": "Foot; Krane",
+    "maps": []
+   },
+   {
+    "id": "condensed",
+    "name": "Condensed matter",
+    "world": "matter",
+    "parts": [
+     [
+      "crystals and bands",
+      "lattices, phonons, metals, insulators"
+     ],
+     [
+      "magnets",
+      "exchange, spin waves, domains"
+     ],
+     [
+      "superconductors",
+      "Cooper pairs, the Josephson effect"
+     ],
+     [
+      "topological matter",
+      "the quantum Hall effect"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "one electron in a lattice"
+     ],
+     [
+      "statmech",
+      "the other billion trillion"
+     ]
+    ],
+    "books": "Ashcroft and Mermin; Simon",
+    "maps": []
+   },
+   {
+    "id": "materials",
+    "name": "Materials science",
+    "world": "matter",
+    "parts": [
+     [
+      "structure",
+      "crystals, grains, dislocations, microscopes"
+     ],
+     [
+      "strength",
+      "elasticity, plastic flow, fracture, fatigue"
+     ],
+     [
+      "phases",
+      "phase diagrams, diffusion, heat treatment"
+     ],
+     [
+      "materials that do things",
+      "semiconductors, polymers, batteries"
+     ]
+    ],
+    "needs": [
+     [
+      "condensed",
+      "why some solids conduct"
+     ]
+    ],
+    "books": "Callister; Ashby and Jones",
+    "maps": []
+   },
+   {
+    "id": "instruments",
+    "name": "Lasers, clocks, detectors",
+    "world": "matter",
+    "parts": [
+     [
+      "lasers",
+      "stimulated emission, cavities, pulses"
+     ],
+     [
+      "clocks",
+      "quartz, caesium, optical lattices"
+     ],
+     [
+      "detectors",
+      "photons, particles, cameras"
+     ],
+     [
+      "precision",
+      "noise, interferometers, squeezed light"
+     ]
+    ],
+    "needs": [
+     [
+      "atoms",
+      "the transition a clock counts"
+     ]
+    ],
+    "books": "Saleh and Teich; Riehle",
+    "maps": []
+   },
+   {
+    "id": "stars",
+    "name": "Stars and galaxies",
+    "world": "matter",
+    "parts": [
+     [
+      "light from the sky",
+      "spectra, brightness, distance"
+     ],
+     [
+      "stars",
+      "structure, fusion, collapse"
+     ],
+     [
+      "what stars leave",
+      "white dwarfs, neutron stars, black holes"
+     ],
+     [
+      "galaxies",
+      "the Milky Way, quasars, clusters"
+     ]
+    ],
+    "needs": [
+     [
+      "atoms",
+      "fusion, and the lines in a spectrum"
+     ],
+     [
+      "statmech",
+      "the pressure that holds a star up"
+     ]
+    ],
+    "books": "Carroll and Ostlie",
+    "maps": []
+   },
+   {
+    "id": "cosmology",
+    "name": "Cosmology",
+    "world": "matter",
+    "parts": [
+     [
+      "expansion",
+      "redshift, Friedmann’s equations, dark energy"
+     ],
+     [
+      "the first minutes",
+      "light elements, relics"
+     ],
+     [
+      "the oldest light",
+      "the microwave background"
+     ],
+     [
+      "structure",
+      "dark matter, inflation, the first galaxies"
+     ]
+    ],
+    "needs": [
+     [
+      "relativity",
+      "space that stretches"
+     ],
+     [
+      "statmech",
+      "a hot gas that cools"
+     ]
+    ],
+    "books": "Dodelson; Ryden",
+    "maps": []
+   },
+   {
+    "id": "fieldtheory",
+    "name": "Field theory",
+    "world": "matter",
+    "parts": [
+     [
+      "particles and scattering",
+      "fields, spin, Feynman’s diagrams"
+     ],
+     [
+      "the path integral",
+      "sums over histories, generating functionals"
+     ],
+     [
+      "renormalization",
+      "loops, cutoffs, running couplings"
+     ],
+     [
+      "the flow",
+      "the renormalization group, fixed points, critical exponents"
+     ],
+     [
+      "gauge fields",
+      "Yang and Mills, ghosts, instantons"
+     ],
+     [
+      "the Standard Model",
+      "quarks, leptons, the Higgs field"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "states, operators and amplitudes"
+     ],
+     [
+      "relativity",
+      "the symmetry every field obeys"
+     ]
+    ],
+    "books": "from the sources in the Library",
+    "maps": [
+     "particles",
+     "integral",
+     "renormalization",
+     "flow",
+     "gauge",
+     "standard-model"
+    ]
+   },
+   {
+    "id": "gravity",
+    "name": "Quantum gravity",
+    "world": "matter",
+    "parts": [
+     [
+      "hot black holes",
+      "Hawking’s radiation, entropy, lost information"
+     ],
+     [
+      "strings",
+      "the worldsheet, extra dimensions, branes"
+     ],
+     [
+      "holography",
+      "gravity from its own boundary"
+     ],
+     [
+      "other roads",
+      "loops, spin networks, causal sets"
+     ]
+    ],
+    "needs": [
+     [
+      "fieldtheory",
+      "what works for every other force"
+     ]
+    ],
+    "books": "Zwiebach; Polchinski; Rovelli",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "computing",
+  "name": "Computing",
+  "subjects": [
+   {
+    "id": "electronics",
+    "name": "Electronics",
+    "world": "matter",
+    "parts": [
+     [
+      "circuits",
+      "resistors, capacitors, filters"
+     ],
+     [
+      "amplifiers",
+      "transistors at work, feedback"
+     ],
+     [
+      "signals",
+      "sampling, Fourier, noise"
+     ],
+     [
+      "digital logic",
+      "gates, flip-flops, counters"
+     ]
+    ],
+    "needs": [
+     [
+      "em",
+      "currents, voltages and fields"
+     ]
+    ],
+    "books": "Horowitz and Hill",
+    "maps": []
+   },
+   {
+    "id": "devices",
+    "name": "Semiconductor devices",
+    "world": "matter",
+    "parts": [
+     [
+      "doped silicon",
+      "carriers, drift, diffusion"
+     ],
+     [
+      "junctions",
+      "diodes, solar cells, LEDs"
+     ],
+     [
+      "transistors",
+      "the MOSFET, leakage, short channels"
+     ],
+     [
+      "memory",
+      "DRAM, flash"
+     ]
+    ],
+    "needs": [
+     [
+      "materials",
+      "pure silicon, and flaws put in on purpose"
+     ],
+     [
+      "condensed",
+      "bands and gaps"
+     ]
+    ],
+    "books": "Sze; Pierret",
+    "maps": []
+   },
+   {
+    "id": "chips",
+    "name": "Chips",
+    "world": "matter",
+    "parts": [
+     [
+      "gates in silicon",
+      "CMOS, memory arrays"
+     ],
+     [
+      "drawing one",
+      "layout, timing, verification"
+     ],
+     [
+      "making one",
+      "lithography, etching, deposition, yield"
+     ],
+     [
+      "the end of shrinking",
+      "heat, leakage, stacking"
+     ]
+    ],
+    "needs": [
+     [
+      "devices",
+      "the transistor, billions of times"
+     ],
+     [
+      "electronics",
+      "the gates it is drawn from"
+     ]
+    ],
+    "books": "Weste and Harris; Campbell",
+    "maps": []
+   },
+   {
+    "id": "machines",
+    "name": "Computer architecture",
+    "world": "matter",
+    "parts": [
+     [
+      "instructions",
+      "instruction sets, arithmetic, the datapath"
+     ],
+     [
+      "pipelines",
+      "hazards, branch prediction"
+     ],
+     [
+      "memory",
+      "caches, virtual memory"
+     ],
+     [
+      "many at once",
+      "multicore, graphics processors, accelerators"
+     ]
+    ],
+    "needs": [
+     [
+      "electronics",
+      "gates, clocks and registers"
+     ]
+    ],
+    "books": "Patterson and Hennessy",
+    "maps": []
+   },
+   {
+    "id": "algorithms",
+    "name": "Algorithms",
+    "world": "matter",
+    "parts": [
+     [
+      "data structures",
+      "lists, trees, hash tables, heaps"
+     ],
+     [
+      "methods",
+      "divide and conquer, greedy choices, dynamic programming"
+     ],
+     [
+      "hardness",
+      "P and NP, reductions, approximation"
+     ],
+     [
+      "luck",
+      "random algorithms, streaming"
+     ]
+    ],
+    "needs": [
+     [
+      "combinatorics",
+      "graphs, and how to count steps"
+     ],
+     [
+      "computability",
+      "what can be done at all"
+     ]
+    ],
+    "books": "Cormen and others; Kleinberg and Tardos",
+    "maps": []
+   },
+   {
+    "id": "languages",
+    "name": "Programming languages",
+    "world": "matter",
+    "parts": [
+     [
+      "grammar",
+      "parsing, syntax trees"
+     ],
+     [
+      "types",
+      "checking, inference, polymorphism"
+     ],
+     [
+      "meaning",
+      "the lambda calculus, semantics, proofs about programs"
+     ],
+     [
+      "compilers",
+      "optimization, machine code"
+     ]
+    ],
+    "needs": [
+     [
+      "computability",
+      "the lambda calculus, the first of them"
+     ]
+    ],
+    "books": "Pierce; Aho and others",
+    "maps": []
+   },
+   {
+    "id": "systems",
+    "name": "Systems and networks",
+    "world": "matter",
+    "parts": [
+     [
+      "operating systems",
+      "processes, scheduling, files"
+     ],
+     [
+      "networks",
+      "packets, routing, the internet’s protocols"
+     ],
+     [
+      "databases",
+      "relations, queries, transactions"
+     ],
+     [
+      "many machines",
+      "clocks, consensus, failure"
+     ]
+    ],
+    "needs": [
+     [
+      "machines",
+      "the machine it shares out"
+     ],
+     [
+      "algorithms",
+      "queues, trees and hash tables"
+     ]
+    ],
+    "books": "Tanenbaum; Kurose and Ross",
+    "maps": []
+   },
+   {
+    "id": "cryptography",
+    "name": "Cryptography",
+    "world": "matter",
+    "parts": [
+     [
+      "shared secrets",
+      "ciphers, hashes"
+     ],
+     [
+      "public keys",
+      "RSA, Diffie and Hellman, elliptic curves"
+     ],
+     [
+      "protocols",
+      "signatures, zero knowledge"
+     ],
+     [
+      "attacks",
+      "side channels, quantum computers"
+     ]
+    ],
+    "needs": [
+     [
+      "numbers",
+      "primes, remainders and curves"
+     ],
+     [
+      "algorithms",
+      "what is believed hard to compute"
+     ]
+    ],
+    "books": "Katz and Lindell",
+    "maps": []
+   },
+   {
+    "id": "learning",
+    "name": "Machine learning",
+    "world": "matter",
+    "parts": [
+     [
+      "learning from data",
+      "regression, kernels, overfitting"
+     ],
+     [
+      "neural networks",
+      "backpropagation, convolution, attention"
+     ],
+     [
+      "generative models",
+      "language, images, diffusion"
+     ],
+     [
+      "learning by trial",
+      "bandits, reinforcement learning"
+     ]
+    ],
+    "needs": [
+     [
+      "statistics",
+      "fitting, and when to trust a fit"
+     ],
+     [
+      "optimization",
+      "walking down a gradient"
+     ]
+    ],
+    "books": "Bishop; Goodfellow and others; Sutton and Barto",
+    "maps": []
+   },
+   {
+    "id": "robots",
+    "name": "Robotics",
+    "world": "matter",
+    "parts": [
+     [
+      "bodies",
+      "joints, grasping, walking"
+     ],
+     [
+      "seeing",
+      "cameras, mapping, finding itself on the map"
+     ],
+     [
+      "acting",
+      "feedback, planning a path"
+     ],
+     [
+      "learning to move",
+      "imitation, trial and error"
+     ]
+    ],
+    "needs": [
+     [
+      "mechanics",
+      "how a jointed body moves"
+     ],
+     [
+      "optimization",
+      "feedback, and a planned path"
+     ]
+    ],
+    "books": "Lynch and Park; Thrun and others",
+    "maps": []
+   },
+   {
+    "id": "qcomputing",
+    "name": "Quantum computing",
+    "world": "matter",
+    "parts": [
+     [
+      "qubits",
+      "superposition, gates, entanglement"
+     ],
+     [
+      "algorithms",
+      "Shor, Grover, simulation"
+     ],
+     [
+      "mending errors",
+      "stabilizer codes, thresholds"
+     ],
+     [
+      "building one",
+      "ions, superconducting circuits, photons"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "superposition and entanglement"
+     ],
+     [
+      "algorithms",
+      "what counts as fast"
+     ]
+    ],
+    "books": "Nielsen and Chuang",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "chemistry",
+  "name": "Chemistry",
+  "subjects": [
+   {
+    "id": "physchem",
+    "name": "Physical chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "quantum chemistry",
+      "orbitals, bonds, spectra"
+     ],
+     [
+      "energy and equilibrium",
+      "free energy, solutions, electrochemistry"
+     ],
+     [
+      "rates",
+      "transition states, catalysis"
+     ],
+     [
+      "surfaces",
+      "adsorption, colloids"
+     ]
+    ],
+    "needs": [
+     [
+      "quantum",
+      "orbitals, which shape the bond"
+     ],
+     [
+      "statmech",
+      "free energy, which picks the direction"
+     ]
+    ],
+    "books": "Atkins and de Paula",
+    "maps": []
+   },
+   {
+    "id": "inorganic",
+    "name": "Inorganic chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "the periodic table",
+      "trends, blocks, bonding"
+     ],
+     [
+      "metal complexes",
+      "ligand fields, colour, magnetism"
+     ],
+     [
+      "metals with carbon",
+      "organometallics, catalysts"
+     ],
+     [
+      "solids",
+      "lattices, oxides, conductors"
+     ]
+    ],
+    "needs": [
+     [
+      "physchem",
+      "bonds, energies and spectra"
+     ]
+    ],
+    "books": "Weller and others",
+    "maps": []
+   },
+   {
+    "id": "organic",
+    "name": "Organic chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "shape",
+      "chirality, conformation"
+     ],
+     [
+      "mechanisms",
+      "substitution, addition, carbonyls"
+     ],
+     [
+      "synthesis",
+      "planning backwards, protecting groups"
+     ],
+     [
+      "big molecules",
+      "sugars, peptides, polymers"
+     ]
+    ],
+    "needs": [
+     [
+      "physchem",
+      "the orbitals and rates behind each step"
+     ]
+    ],
+    "books": "Clayden, Greeves and Warren",
+    "maps": []
+   },
+   {
+    "id": "analytical",
+    "name": "Analytical chemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "separating",
+      "chromatography, electrophoresis"
+     ],
+     [
+      "weighing",
+      "mass spectrometry"
+     ],
+     [
+      "spectra",
+      "infrared, nuclear magnetic resonance"
+     ],
+     [
+      "crystals",
+      "X-ray and electron diffraction"
+     ]
+    ],
+    "needs": [
+     [
+      "physchem",
+      "how a molecule takes in light"
+     ]
+    ],
+    "books": "Harris; Williams and Fleming",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "life",
+  "name": "Life",
+  "subjects": [
+   {
+    "id": "biochem",
+    "name": "Biochemistry",
+    "world": "matter",
+    "parts": [
+     [
+      "proteins",
+      "folding, structure, binding"
+     ],
+     [
+      "enzymes",
+      "catalysis, kinetics, inhibition"
+     ],
+     [
+      "metabolism",
+      "sugar into energy, respiration"
+     ],
+     [
+      "membranes",
+      "lipids, pumps"
+     ]
+    ],
+    "needs": [
+     [
+      "organic",
+      "sugars, amino acids and how they react"
+     ]
+    ],
+    "books": "Nelson and Cox (Lehninger)",
+    "maps": []
+   },
+   {
+    "id": "genetics",
+    "name": "Genes and genomes",
+    "world": "matter",
+    "parts": [
+     [
+      "inheritance",
+      "Mendel, linkage, maps"
+     ],
+     [
+      "genes to proteins",
+      "transcription, translation, switches"
+     ],
+     [
+      "genomes",
+      "sequencing, comparison"
+     ],
+     [
+      "rewriting",
+      "cloning, gene editing"
+     ]
+    ],
+    "needs": [
+     [
+      "biochem",
+      "DNA, and the enzymes that copy it"
+     ]
+    ],
+    "books": "Alberts and others; Griffiths and others",
+    "maps": []
+   },
+   {
+    "id": "cells",
+    "name": "Cells",
+    "world": "matter",
+    "parts": [
+     [
+      "inside",
+      "organelles, traffic, the skeleton"
+     ],
+     [
+      "signals",
+      "receptors, pathways"
+     ],
+     [
+      "division",
+      "the cycle, its checks, cancer"
+     ],
+     [
+      "cells together",
+      "tissues, junctions"
+     ]
+    ],
+    "needs": [
+     [
+      "genetics",
+      "which genes are switched on"
+     ]
+    ],
+    "books": "Alberts and others",
+    "maps": []
+   },
+   {
+    "id": "biophysics",
+    "name": "Biophysics",
+    "world": "matter",
+    "parts": [
+     [
+      "molecular machines",
+      "motors, pumps, channels"
+     ],
+     [
+      "soft matter",
+      "membranes, polymers, crowding"
+     ],
+     [
+      "tools",
+      "optical tweezers, electron microscopes"
+     ],
+     [
+      "noise",
+      "diffusion, chance in small numbers"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "the machinery to be explained"
+     ],
+     [
+      "statmech",
+      "life where heat shakes everything"
+     ]
+    ],
+    "books": "Phillips and others; Nelson",
+    "maps": []
+   },
+   {
+    "id": "embryo",
+    "name": "Development",
+    "world": "matter",
+    "parts": [
+     [
+      "first days",
+      "cleavage, layers, folding"
+     ],
+     [
+      "patterns",
+      "gradients, segments, Hox genes"
+     ],
+     [
+      "organs",
+      "limbs, hearts, when to stop growing"
+     ],
+     [
+      "regrowth",
+      "stem cells, regeneration"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "division, signals and genes, in order"
+     ]
+    ],
+    "books": "Wolpert and others",
+    "maps": []
+   },
+   {
+    "id": "immunity",
+    "name": "Infection and immunity",
+    "world": "matter",
+    "parts": [
+     [
+      "microbiology",
+      "bacteria, viruses, parasites"
+     ],
+     [
+      "immunology",
+      "inflammation, antibodies, T cells"
+     ],
+     [
+      "memory",
+      "vaccines, allergy, autoimmunity"
+     ],
+     [
+      "epidemiology",
+      "spread, immunity in a crowd"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "recognition at a cell’s surface"
+     ]
+    ],
+    "books": "Murphy and Weaver (Janeway)",
+    "maps": []
+   },
+   {
+    "id": "physiology",
+    "name": "Physiology",
+    "world": "matter",
+    "parts": [
+     [
+      "heart and lungs",
+      "pressure, flow, breathing"
+     ],
+     [
+      "balance",
+      "kidneys, hormones, temperature"
+     ],
+     [
+      "movement",
+      "muscle, bone, exercise"
+     ],
+     [
+      "food",
+      "digestion, appetite"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "what each tissue is made of"
+     ]
+    ],
+    "books": "Boron and Boulpaep",
+    "maps": []
+   },
+   {
+    "id": "drugs",
+    "name": "Disease and drugs",
+    "world": "matter",
+    "parts": [
+     [
+      "pathology",
+      "inflammation, tumours, decay"
+     ],
+     [
+      "pharmacology",
+      "receptors, dose and response"
+     ],
+     [
+      "what the body does to a drug",
+      "uptake, breakdown"
+     ],
+     [
+      "trials",
+      "placebos, randomization, safety"
+     ]
+    ],
+    "needs": [
+     [
+      "physiology",
+      "the body when it works"
+     ],
+     [
+      "statistics",
+      "whether a treatment does anything"
+     ]
+    ],
+    "books": "Rang and Dale",
+    "maps": []
+   },
+   {
+    "id": "neuro",
+    "name": "Neurobiology",
+    "world": "matter",
+    "parts": [
+     [
+      "neurons",
+      "channels, the action potential, synapses"
+     ],
+     [
+      "sensing and moving",
+      "retina, reflexes, cortex"
+     ],
+     [
+      "learning",
+      "plasticity, the hippocampus"
+     ],
+     [
+      "circuits",
+      "rhythms, sleep, reward"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "channels, signals and synapses"
+     ],
+     [
+      "em",
+      "voltage across a membrane"
+     ]
+    ],
+    "books": "Kandel and others; Dayan and Abbott",
+    "maps": []
+   },
+   {
+    "id": "plants",
+    "name": "Plants",
+    "world": "matter",
+    "parts": [
+     [
+      "catching light",
+      "photosynthesis, leaves, water"
+     ],
+     [
+      "growing",
+      "hormones, roots, seasons"
+     ],
+     [
+      "flowers",
+      "pollen, seeds, partners"
+     ],
+     [
+      "crops",
+      "breeding, disease, yield"
+     ]
+    ],
+    "needs": [
+     [
+      "cells",
+      "chloroplasts and cell walls"
+     ]
+    ],
+    "books": "Taiz and others",
+    "maps": []
+   },
+   {
+    "id": "evolution",
+    "name": "Evolution",
+    "world": "matter",
+    "parts": [
+     [
+      "natural selection",
+      "variation, fitness, adaptation"
+     ],
+     [
+      "genes in populations",
+      "drift, mutation, migration"
+     ],
+     [
+      "the tree of life",
+      "species, trees from DNA"
+     ],
+     [
+      "human origins",
+      "apes, hominins, ancient DNA"
+     ]
+    ],
+    "needs": [
+     [
+      "genetics",
+      "what is inherited, and how it varies"
+     ],
+     [
+      "probability",
+      "luck, in a small population"
+     ]
+    ],
+    "books": "Futuyma and Kirkpatrick",
+    "maps": []
+   },
+   {
+    "id": "behaviour",
+    "name": "Animal behaviour",
+    "world": "matter",
+    "parts": [
+     [
+      "instinct and learning",
+      "imprinting, song"
+     ],
+     [
+      "signals",
+      "courtship, warning, deceit"
+     ],
+     [
+      "kin",
+      "altruism, parents and offspring"
+     ],
+     [
+      "societies",
+      "ants, bees, primates"
+     ]
+    ],
+    "needs": [
+     [
+      "evolution",
+      "why a behaviour pays"
+     ]
+    ],
+    "books": "Davies, Krebs and West",
+    "maps": []
+   },
+   {
+    "id": "ecology",
+    "name": "Ecology",
+    "world": "matter",
+    "parts": [
+     [
+      "populations",
+      "growth, predators and prey"
+     ],
+     [
+      "communities",
+      "food webs, competition, succession"
+     ],
+     [
+      "ecosystems",
+      "energy, nutrient cycles"
+     ],
+     [
+      "conservation",
+      "extinction, habitats"
+     ]
+    ],
+    "needs": [
+     [
+      "evolution",
+      "why each species is where it is"
+     ]
+    ],
+    "books": "Begon and Townsend",
+    "maps": []
+   },
+   {
+    "id": "mathbio",
+    "name": "Mathematical biology",
+    "world": "matter",
+    "parts": [
+     [
+      "populations",
+      "growth, cycles, chaos"
+     ],
+     [
+      "epidemics",
+      "thresholds, waves of infection"
+     ],
+     [
+      "patterns",
+      "diffusion, Turing’s stripes, travelling waves"
+     ],
+     [
+      "networks",
+      "genes, metabolism, nerves"
+     ]
+    ],
+    "needs": [
+     [
+      "diffeq",
+      "growth, spread and pattern"
+     ],
+     [
+      "ecology",
+      "populations to count"
+     ]
+    ],
+    "books": "Murray",
+    "maps": []
+   }
+  ]
+ },
+ {
+  "id": "earth",
+  "name": "Earth",
+  "subjects": [
+   {
+    "id": "rocks",
+    "name": "The solid Earth",
+    "world": "matter",
+    "parts": [
+     [
+      "minerals and rocks",
+      "crystals, magma, rock remade by heat"
+     ],
+     [
+      "moving plates",
+      "drift, ridges, volcanoes"
+     ],
+     [
+      "earthquakes",
+      "faults, waves, hazard"
+     ],
+     [
+      "the deep",
+      "mantle, core, the magnetic field"
+     ]
+    ],
+    "needs": [
+     [
+      "inorganic",
+      "what a mineral is"
+     ],
+     [
+      "fluids",
+      "a mantle that flows"
+     ]
+    ],
+    "books": "Fowler; Grotzinger and Jordan",
+    "maps": []
+   },
+   {
+    "id": "deeptime",
+    "name": "Earth history",
+    "world": "matter",
+    "parts": [
+     [
+      "layers",
+      "strata, fossils"
+     ],
+     [
+      "clocks in rock",
+      "isotopes, half-lives"
+     ],
+     [
+      "great changes",
+      "oxygen, snowball Earth, extinctions"
+     ],
+     [
+      "ice ages",
+      "orbits, ice cores, sea level"
+     ]
+    ],
+    "needs": [
+     [
+      "rocks",
+      "layers to read"
+     ],
+     [
+      "atoms",
+      "isotopes that keep time"
+     ]
+    ],
+    "books": "Stanley and Luczaj",
+    "maps": []
+   },
+   {
+    "id": "climate",
+    "name": "Weather and climate",
+    "world": "matter",
+    "parts": [
+     [
+      "the atmosphere",
+      "winds, storms, clouds"
+     ],
+     [
+      "the balance of heat",
+      "sunlight, greenhouse gases, feedbacks"
+     ],
+     [
+      "the carbon cycle",
+      "oceans, forests, fuel"
+     ],
+     [
+      "forecasting",
+      "models, chaos, uncertainty"
+     ]
+    ],
+    "needs": [
+     [
+      "fluids",
+      "air on a spinning planet"
+     ],
+     [
+      "physchem",
+      "how a gas traps heat"
+     ]
+    ],
+    "books": "Marshall and Plumb; Ruddiman",
+    "maps": []
+   },
+   {
+    "id": "oceans",
+    "name": "Oceans",
+    "world": "matter",
+    "parts": [
+     [
+      "currents",
+      "gyres, the deep circulation"
+     ],
+     [
+      "waves and tides",
+      "swell, tsunamis"
+     ],
+     [
+      "seawater",
+      "salt, acid, gases"
+     ],
+     [
+      "life in the sea",
+      "plankton, reefs, vents"
+     ]
+    ],
+    "needs": [
+     [
+      "fluids",
+      "water, salt and spin"
+     ]
+    ],
+    "books": "Talley and others",
+    "maps": []
+   },
+   {
+    "id": "planets",
+    "name": "Planets",
+    "world": "matter",
+    "parts": [
+     [
+      "the solar system",
+      "birth, orbits, debris"
+     ],
+     [
+      "surfaces",
+      "craters, volcanoes, ice"
+     ],
+     [
+      "air",
+      "atmospheres won and lost"
+     ],
+     [
+      "other suns",
+      "exoplanets, signs of life"
+     ]
+    ],
+    "needs": [
+     [
+      "rocks",
+      "the one planet we can dig"
+     ]
+    ],
+    "books": "de Pater and Lissauer",
+    "maps": []
+   }
+  ]
+ },
+ {
   "id": "psychology",
   "name": "Psychology",
   "subjects": [
    {
     "id": "perception",
     "name": "Perception",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "sight",
@@ -598,7 +2258,7 @@
    {
     "id": "cognition",
     "name": "Cognitive psychology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "attention",
@@ -629,7 +2289,7 @@
    {
     "id": "mathpsych",
     "name": "Mathematical psychology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "measuring sensation",
@@ -668,7 +2328,7 @@
    {
     "id": "traits",
     "name": "Personality and intelligence",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "personality",
@@ -695,7 +2355,7 @@
    {
     "id": "childhood",
     "name": "Developmental psychology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "infancy",
@@ -726,7 +2386,7 @@
    {
     "id": "social",
     "name": "Social psychology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "attitudes",
@@ -757,7 +2417,7 @@
    {
     "id": "clinical",
     "name": "Mental health",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "disorders",
@@ -776,6 +2436,10 @@
      [
       "cognition",
       "how thoughts feed a mood"
+     ],
+     [
+      "neuro",
+      "what a drug changes"
      ]
     ],
     "books": "Kring and Johnson; Davey",
@@ -784,7 +2448,7 @@
    {
     "id": "consciousness",
     "name": "Consciousness",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "watching a brain",
@@ -805,6 +2469,10 @@
     ],
     "needs": [
      [
+      "neuro",
+      "the activity that goes with it"
+     ],
+     [
       "cognition",
       "attention, and what can be reported"
      ]
@@ -821,7 +2489,7 @@
    {
     "id": "speech",
     "name": "Speech sounds",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "phonetics",
@@ -843,7 +2511,7 @@
    {
     "id": "grammar",
     "name": "Grammar and meaning",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "morphology",
@@ -869,7 +2537,7 @@
    {
     "id": "langmind",
     "name": "Language in the mind",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "learning to speak",
@@ -904,7 +2572,7 @@
    {
     "id": "langchange",
     "name": "How languages change",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "sound change",
@@ -941,7 +2609,7 @@
    {
     "id": "micro",
     "name": "Microeconomics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "people and firms",
@@ -972,7 +2640,7 @@
    {
     "id": "macro",
     "name": "Macroeconomics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "growth",
@@ -1003,7 +2671,7 @@
    {
     "id": "econometrics",
     "name": "Econometrics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "regression",
@@ -1034,7 +2702,7 @@
    {
     "id": "behavioural",
     "name": "Behavioural economics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "risk and loss",
@@ -1069,7 +2737,7 @@
    {
     "id": "finance",
     "name": "Finance",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "assets and risk",
@@ -1100,7 +2768,7 @@
    {
     "id": "publicecon",
     "name": "Public economics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "when markets fail",
@@ -1131,7 +2799,7 @@
    {
     "id": "trade",
     "name": "Trade and development",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "trade",
@@ -1168,7 +2836,7 @@
    {
     "id": "politics",
     "name": "Politics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "the state",
@@ -1194,7 +2862,7 @@
    {
     "id": "ir",
     "name": "International relations",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "why wars start",
@@ -1221,7 +2889,7 @@
    {
     "id": "publiclaw",
     "name": "Public law",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "constitutions",
@@ -1246,7 +2914,7 @@
    {
     "id": "privatelaw",
     "name": "Private law",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "contracts",
@@ -1271,7 +2939,7 @@
    {
     "id": "sociology",
     "name": "Sociology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "class and power",
@@ -1297,7 +2965,7 @@
    {
     "id": "anthropology",
     "name": "Anthropology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "fieldwork",
@@ -1323,7 +2991,7 @@
    {
     "id": "religion",
     "name": "Religion",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "texts",
@@ -1349,7 +3017,7 @@
    {
     "id": "cities",
     "name": "Human geography",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "populations",
@@ -1381,7 +3049,7 @@
    {
     "id": "archaeology",
     "name": "Archaeology",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "finding and digging",
@@ -1407,7 +3075,7 @@
    {
     "id": "prehistory",
     "name": "Prehistory",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "out of Africa",
@@ -1438,7 +3106,7 @@
    {
     "id": "ancient",
     "name": "The ancient world",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "Egypt and Mesopotamia",
@@ -1463,7 +3131,7 @@
    {
     "id": "medieval",
     "name": "The medieval world",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "after Rome",
@@ -1489,7 +3157,7 @@
    {
     "id": "earlymodern",
     "name": "The early modern world",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "oceans crossed",
@@ -1514,7 +3182,7 @@
    {
     "id": "modern",
     "name": "The modern world",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "revolutions",
@@ -1540,7 +3208,7 @@
    {
     "id": "histsci",
     "name": "History of science",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "before Newton",
@@ -1572,7 +3240,7 @@
    {
     "id": "metaphysics",
     "name": "Knowledge and reality",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "knowing",
@@ -1603,7 +3271,7 @@
    {
     "id": "philsci",
     "name": "Philosophy of science",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "what science is",
@@ -1634,7 +3302,7 @@
    {
     "id": "philmind",
     "name": "Philosophy of mind",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "mind and body",
@@ -1665,7 +3333,7 @@
    {
     "id": "ethics",
     "name": "Ethics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "right and wrong",
@@ -1692,7 +3360,7 @@
    {
     "id": "polphil",
     "name": "Political philosophy",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "authority",
@@ -1719,7 +3387,7 @@
    {
     "id": "aesthetics",
     "name": "Aesthetics",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "beauty",
@@ -1741,7 +3409,7 @@
    {
     "id": "thinkers",
     "name": "History of philosophy",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "Greece",
@@ -1773,7 +3441,7 @@
    {
     "id": "poetry",
     "name": "Poetry",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "sound",
@@ -1798,7 +3466,7 @@
    {
     "id": "drama",
     "name": "Drama",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "tragedy",
@@ -1823,7 +3491,7 @@
    {
     "id": "novel",
     "name": "The novel",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "beginnings",
@@ -1848,7 +3516,7 @@
    {
     "id": "harmony",
     "name": "Harmony and counterpoint",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "harmony",
@@ -1874,7 +3542,7 @@
    {
     "id": "musichistory",
     "name": "History of music",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "chant to Bach",
@@ -1905,7 +3573,7 @@
    {
     "id": "painting",
     "name": "Painting and sculpture",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "the ancient world",
@@ -1931,7 +3599,7 @@
    {
     "id": "buildings",
     "name": "Architecture",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "standing up",
@@ -1953,7 +3621,7 @@
    {
     "id": "film",
     "name": "Photography and film",
-    "maths": false,
+    "world": "mind",
     "parts": [
      [
       "the photograph",

@@ -1,50 +1,33 @@
-# The border between the universe and the mind
+# The universe and the mind, side by side
 
-The whole universe is at one end of a shape. The world of the mind is at the other. An eye is between them. Each end is a world to go into, so each has as much of the page as it can, and the join between them is short.
+Both worlds are on the page at once, and both are live. A thin line lies between them, with an eye on it. The reader can move either world while the other is shown, at any scale, place and date. Neither one holds the other back.
 
-![Both worlds from outside](images/two-worlds-both.png)
+![The kite of 1752 beside electromagnetism](images/two-worlds-kite.png)
 
-The form comes from a drawing by the physicist John Wheeler, a letter U that ends in an eye looking back at its own beginning. He used it to ask whether those who look at the universe have a part in making it. [Physicists disagree about that](https://discovermagazine.com/the-sciences/does-the-universe-exist-if-were-not-looking), and the site does not take a side. The shape is a drawing and not a claim about how things are.
+## How it works
 
-## Finding it and going through
+- **The line.** Drag it to give either world more room, or let it go near an edge to give one of them the whole page. A touch on the eye does the same for the world that the reader is busy with, and brings the other back.
+- **The eye** looks at the world that the reader is busy with.
+- **A concept moves both.** To choose the kite in the universe takes the mind to electromagnetism. To choose relativity in the mind takes the universe to a black hole.
+- **A hand moves one.** To drag, zoom or let time run on one side never moves the other.
+- **On a phone** the mind is above and the universe below, so the date and the line of time stay near the thumb. When a page is open, only the world that the reader was busy with is left beside it.
 
-1. Zoom out until the whole universe is on the page. The shape closes round it by itself, because the two are drawn to one scale.
-2. Touch the mind or the eye, or zoom in over them. The eye turns to face you, and its pupil opens on the mind.
-3. Inside, the mind fills the page and the shape is gone. Zoom out, press Escape or use "Back to both worlds" to return.
+![On a phone](images/two-worlds-phone.png)
 
-![The eye turning to face the reader](images/two-worlds-eye.png)
+## What is in the mind
 
-The date does not change on the way, and time waits in the mind. From outside, moving time makes the universe larger or smaller inside its end.
-
-## Inside the mind
-
-![The mind](images/two-worlds-mind.png)
-
-It is a world with its own things in it. They come from the site's own list of subjects, in `public/plates.html`, so nothing was made up for it: nine fields, 67 subjects, what is in each, and what each leans on. The subjects of matter, such as physics and chemistry, are left out, because what they study is in the other world.
-
-- From far off there are only the fields. Closer, each subject has its name. Closest, what is in it stands round it.
-- A line joins a subject to what it leans on. A blue-green one is mathematics.
-- A touch on a name goes there. "Read about it" opens the page about the subject, and the mind and an open page follow each other.
-
-![Set theory, close by](images/two-worlds-subject.png)
-
-Fields stand where they were put by hand, near what they lean on. How far apart they are means nothing more.
-
-## On a phone
-
-The two ends stand one above the other.
-
-![The shape on a phone](images/two-worlds-phone.png)
+All 14 fields and 116 subjects of the site's own list, in `public/plates.html`, with what is in each and what each leans on. Nothing was made up for it. Where the fields stand was set by hand, and means only that what leans on a thing is near it.
 
 ## How it is built
 
-`packages/border` holds the shape, the way through and the mind. It draws on a canvas over the sky. `packages/eye` draws the eye. The universe asks the border four things: where the middle of the page is, how far the eye may go, whether a zoom, a drag or a touch was meant for it, and which names to show. `tools/border/make.ts` writes the list of subjects again when the site's list changes.
+- `packages/border` has the mind as a panel with its own drawing, names and hands, and the line. It knows nothing of the universe.
+- `apps/universe/src/together.ts` says which subject goes with what in the universe, mostly by the tags of the records. So most new records have a subject without extra work. Which subject goes with which tag was chosen by hand.
+- `goTo('mind:sets')` moves the mind alone, and `goTo('mars')` the universe alone.
 
-A link to `mind:sets` goes to a subject from anywhere.
+## Not done yet
 
-## What is not settled
+- The address does not hold the view of the mind. The shared state in `packages/core` is getting a place for it.
+- The mind has no date of its own yet. Its subjects are the same at every time.
+- The ideas in the records, such as that lightning is electricity, are not among the subjects.
 
-- **A person as a way in.** A small copy of the same eye could open where somebody held an idea, such as Franklin in 1752. It is drawn in the history of this file and not built.
-- **Time in the mind.** The subjects have no dates. The ideas in the records do, and could be placed among the subjects.
-- **Whether the eye is shut** at dates before anybody was there to see. Choosing when it opens is a claim.
-- **Physics in both worlds.** The laws of nature are found in the universe and written in the mind. For now they are only in the first.
+The way there before this, where the reader zoomed out to a shape that held both worlds and went through the eye, was tried and left. It is in the history of this file.

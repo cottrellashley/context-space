@@ -71,6 +71,8 @@ interface Spot {
   px: number;
   /** How much of it there is at this date. */
   ink: number;
+  /** How far an open disc is over it, from 0 to 1. */
+  under: number;
 }
 /** How many kinds a disc holds at once. */
 const MOST = 8;
@@ -84,7 +86,7 @@ export class MiniMap {
   readonly #note = document.createElement('p');
   readonly #turn = button('minimap-more');
   readonly #open = button('minimap-open');
-  readonly #shut = button('minimap-shut', 'Close the map');
+  readonly #shut = button('minimap-shut', 'Close');
   readonly #on = button('minimap-on');
   readonly #now = button('minimap-on', 'Today');
   readonly #age = document.createElement('em');
@@ -139,7 +141,9 @@ export class MiniMap {
     const later = document.createElement('div');
     later.className = 'minimap-later';
     later.append(this.#on, this.#now);
-    this.#on.addEventListener('click', () => this.#asks.date(SHEETS[Number(this.#on.dataset.to)]!.ago, false));
+    this.#on.addEventListener('click', () =>
+      this.#asks.date(SHEETS[Number(this.#on.dataset.to)]!.ago, false),
+    );
     this.#now.addEventListener('click', () => this.#asks.date(0, false));
     this.#way.className = 'minimap-time';
     this.#way.innerHTML = 'Time <i>how long ago</i>';
@@ -171,7 +175,7 @@ export class MiniMap {
       b.addEventListener('pointerleave', () => {
         this.#want = undefined;
       });
-      return { type, button: b, label, x: 0, y: 0, px: 0, ink: 0 };
+      return { type, button: b, label, x: 0, y: 0, px: 0, ink: 0, under: 0 };
     });
     this.#disc.className = 'minimap-disc';
     this.#kinds = Array.from({ length: MOST }, () => {
@@ -188,13 +192,14 @@ export class MiniMap {
     });
     this.#turn.addEventListener('click', () => {
       if (this.#turn.dataset.to) this.#asks.date(Number(this.#turn.dataset.to), false);
-      else this.#from += MOST;
+      else this.#from += this.#most;
     });
     this.#disc.append(this.#note, this.#turn);
     this.#open.setAttribute('aria-label', 'Open the map');
     this.#open.addEventListener('click', () => {
       this.large = true;
     });
+    this.#shut.setAttribute('aria-label', 'Close the map');
     this.#shut.addEventListener('click', () => {
       this.large = false;
     });
@@ -249,6 +254,7 @@ export class MiniMap {
     if (key === this.#laid || room.large[2] < 200 || room.large[3] < 200) return;
     this.#laid = key;
     this.#frame = frameOf(room.large[2], room.large[3]);
+    this.#root.toggleAttribute('data-narrow', room.large[2] < 350);
     this.#layField();
   }
 
@@ -274,7 +280,8 @@ export class MiniMap {
       const [bx, by, bw, bh] = ideaBox(this.#frame);
       return [bx + bw / 2, by + bh * 0.5];
     }
-    return [x + u * sw, y + sh - v * (sh - head)];
+    // its name stays above the axis
+    return [x + u * sw, Math.min(y + sh - v * (sh - head), y + sh - this.#unit * t.size * 0.53 - 25)];
   }
   get #unit(): number {
     const { sw, sh, tall } = this.#frame;
@@ -401,6 +408,8 @@ export class MiniMap {
         x = clamp(x, box[0] + px * 0.4, box[0] + box[2] - px * 0.4);
         y = clamp(y, box[1] + px * 0.4, box[1] + box[3] - px * 0.5 - 24);
       }
+      const off = Math.hypot(x - this.#centre[0], y - this.#centre[1]) - R;
+      s.under = held && s.type !== held ? o * clamp(1 - off / (px * 0.45)) : 0;
       [s.x, s.y, s.px] = [x, y, px];
     }
     this.#high += (Math.min(1, high) - this.#high) * k;
@@ -445,7 +454,7 @@ export class MiniMap {
       const b = s.button;
       b.style.visibility = s.ink > 0.4 ? 'visible' : 'hidden';
       const covered = this.#held && !own ? o : 0;
-      b.style.opacity = String((s.ink * 2 - 1) * (1 - covered * 0.75));
+      b.style.opacity = String((s.ink * 2 - 1) * (1 - covered * 0.75) * (1 - s.under));
       const wide = Math.max(s.px * 0.9, 46);
       b.style.width = `${wide}px`;
       b.style.height = `${s.px * 0.98 + 21}px`;
@@ -474,11 +483,15 @@ export class MiniMap {
   #ofType(type: Type): boolean {
     return this.#of(type).some((k) => this.#at.includes(k.id));
   }
+  /** A narrow disc has room for fewer. */
+  get #most(): number {
+    return this.#reach < 180 ? 6 : MOST;
+  }
   #slots: { id: string; x: number; y: number }[] = [];
   #fill(type: Type): void {
     const all = this.#of(type);
     if (this.#from >= all.length) this.#from = 0;
-    const list = all.slice(this.#from, this.#from + MOST);
+    const list = all.slice(this.#from, this.#from + this.#most);
     const [cx, cy] = this.#centre;
     const R = this.#reach;
     const o = soft(clamp((this.#out - 0.3) / 0.7));
@@ -498,12 +511,12 @@ export class MiniMap {
       k.button.setAttribute('aria-current', String(this.#at.includes(kind.id)));
       const drawn = kind.id in LOOKS;
       k.button.dataset.drawn = String(drawn);
-      const w = Math.min(124, R * 0.56);
+      const w = Math.min(124, R * (this.#most < MOST ? 0.66 : 0.56));
       k.button.style.width = `${w}px`;
       put(k.button, x - w / 2, drawn ? y - R * 0.17 : y - k.button.offsetHeight / 2);
       k.button.style.paddingTop = drawn ? `${R * 0.29}px` : '0';
     });
-    const more = all.length - MOST;
+    const more = all.length - this.#most;
     let note = '';
     let turn = '';
     delete this.#turn.dataset.to;
@@ -519,8 +532,13 @@ export class MiniMap {
     write(this.#turn, turn);
     this.#turn.hidden = !turn;
     this.#note.style.width = this.#turn.style.width = `${R}px`;
-    put(this.#note, cx - R / 2, cy + R * 0.32);
-    put(this.#turn, cx - R / 2, all.length ? cy + R * 0.33 : cy + R * 0.54);
+    // under the name in the middle
+    const own = this.#spots.find((s) => s.type === type)!;
+    const foot = own.y + own.px * 0.53 + 24;
+    put(this.#note, cx - R / 2, foot);
+    // a narrow disc is full, so this stands under it
+    const low = all.length > 0 && this.#most < MOST;
+    put(this.#turn, cx - R / 2, low ? cy + R + 3 : foot + (note ? this.#note.offsetHeight + 3 : 0));
   }
 
   #draw(lay: Lay): void {
@@ -574,7 +592,7 @@ export class MiniMap {
         at: [s.x, s.y, own ? 200 : 0],
         px: s.px,
         turn: tipOf(fig),
-        ink: s.ink * (empty ? 0.42 : 1) * (this.#held && !own ? 1 - 0.72 * this.#out : 1),
+        ink: s.ink * (empty ? 0.42 : 1) * (this.#held && !own ? (1 - 0.72 * this.#out) * (1 - s.under) : 1),
       });
     }
     const o = clamp((this.#out - 0.3) / 0.7);

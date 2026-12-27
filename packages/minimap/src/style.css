@@ -31,6 +31,8 @@
 .minimap[data-size="small"] > :not(canvas, .minimap-open) { display: none; }
 @media (max-width: 720px) {
   .minimap-head { padding: 0 8px; }
+  .minimap-head em { white-space: nowrap; }
+  .minimap-kind[data-drawn="true"] i { display: none; }
   .minimap-head em { font-size: 14.5px; }
   .minimap-head b { font-size: 20px; }
   .minimap .minimap-tab { font-size: 12px; padding: 0 5px; }
@@ -41,3 +43,6 @@
   .minimap-later { gap: 14px; }
 }
 .minimap [hidden] { display: none; }
+.minimap[data-narrow] .minimap-tab { font-size: 10.5px; }
+.minimap[data-narrow] .minimap-head em { font-size: 13px; }
+.minimap[data-narrow] .minimap-type span { font-size: 13.5px; }
