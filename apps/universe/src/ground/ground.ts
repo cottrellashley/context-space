@@ -355,7 +355,7 @@ export class Ground {
             cone ? 0.14 : 0.14 * by(5),
           );
           const goes = look.shape === 'person' || look.shape === 'beast' || look.shape === 'saurian';
-          if (goes || look.shape === 'strider' || look.shape === 'fence') {
+          if (goes || look.shape === 'strider') {
             // what is alive or made by hand keeps its own colour, only a little nearer to the page
             put(m.green, 0, 1e6, [
               ...at,
@@ -371,7 +371,7 @@ export class Ground {
           const row = [...at, across, tall, across, ...turn];
           if (m.plain && large < FINE) {
             const small = large < SMALL;
-            put(small ? { ...m.plain, key: `${m.plain.key}/small` } : m.plain, 1, 1e6, [...row, ...green], {
+            put(small ? (m.tiny ?? m.plain) : m.plain, 1, 1e6, [...row, ...green], {
               outline: small ? 0 : far > 1 ? 0.35 : 0.7,
             });
             continue;

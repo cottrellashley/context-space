@@ -111,7 +111,7 @@ export const settings: readonly Setting[] = [
     id: 'philadelphia-66',
     when: [6.8e7, 6.602e7],
     name: 'A warm coast',
-    say: 'Long before people. No one has found what grew on this very spot, so this is what grew nearby.',
+    say: 'Long before people. No one has found what grew on this very spot, so this is what grew nearby. Where the shore lay is a guess.',
     ground: 'A clearing in a warm, wet wood',
     relief: [9, 1900],
     rivers: [

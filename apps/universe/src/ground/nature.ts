@@ -35,7 +35,7 @@ export interface Look {
 }
 const SHAPES: Partial<Record<Kind['shape'], Drawn>> = {
   ...{ broadleaf: 'broadleaf', conifer: 'conifer', palm: 'palm', 'tree-fern': 'fern', fern: 'fern' },
-  ...{ grass: 'grass', reed: 'grass', herb: 'herb', house: 'house', fence: 'fence', person: 'person' },
+  ...{ grass: 'grass', reed: 'grass', herb: 'herb', house: 'house', person: 'person' },
 };
 function shapeOf(k: Kind): Drawn | undefined {
   if (k.shape === 'shrub') return k.high[1] > 0.7 ? 'broadleaf' : 'herb';

@@ -36,6 +36,8 @@ export interface Model {
   readonly wood?: Shape;
   readonly green: Shape;
   readonly plain?: Shape;
+  /** One with next to no corners, for what is only a few pixels high. There are thousands of those on a page. */
+  readonly tiny?: Shape;
 }
 function broadleaf(k: number): Model {
   const [wood, green, plain] = [new Maker(), new Maker(), new Maker()];
@@ -68,7 +70,14 @@ function broadleaf(k: number): Model {
   }
   trunk(plain, 0.5, 0.022, 0, 3);
   lump(plain, [0, 0.68, 0], [0.42, 0.33, 0.42], k * 7 + 1, 6, 9);
-  return { wood: wood.shape(`wood${k}`), green: green.shape(`green${k}`), plain: plain.shape(`plain${k}`) };
+  const tiny = new Maker();
+  lump(tiny, [0, 0.62, 0], [0.42, 0.38, 0.42], k * 7 + 1, 3, 5);
+  return {
+    wood: wood.shape(`wood${k}`),
+    green: green.shape(`green${k}`),
+    plain: plain.shape(`plain${k}`),
+    tiny: tiny.shape(`tiny${k}`),
+  };
 }
 function conifer(k: number): Model {
   const [wood, green, plain] = [new Maker(), new Maker(), new Maker()];
@@ -91,7 +100,10 @@ function conifer(k: number): Model {
     tier(green, 0.17 + 0.74 * u, 0.5 * (1 - u) ** 0.8 * (0.85 + 0.3 * chance(k, i, 9)) + 0.04, 0.2, 14);
   }
   for (let i = 0; i < 3; i++) tier(plain, 0.14 + 0.26 * i, 0.48 - 0.13 * i, 0.38, 7);
+  const tiny = new Maker();
+  tier(tiny, 0.12, 0.44, 0.88, 5);
   return {
+    tiny: tiny.shape(`ctiny${k}`),
     wood: wood.shape(`cwood${k}`),
     green: green.shape(`cgreen${k}`),
     plain: plain.shape(`cplain${k}`),
@@ -332,26 +344,6 @@ export const house = ((): { readonly walls: Shape; readonly roof: Shape; readonl
   }
   return { walls: walls.shape('walls'), roof: roof.shape('roof'), holes: holes.shape('holes') };
 })();
-/** A fence of split rails that lie on each other in a zigzag, as farmers in Pennsylvania laid them. One long. */
-function rails(): Model {
-  const green = new Maker();
-  for (let i = 0; i < 4; i++)
-    for (const [x, turn] of [
-      [-0.25, 0.32],
-      [0.25, -0.32],
-    ] as const)
-      green.tube(
-        [-0.29, 0.29].map((u) => ({
-          at: [x + u * Math.cos(turn), 0.12 + 0.24 * i + (turn > 0 ? 0.05 : 0), u * Math.sin(turn)] as Vec,
-          tall: 0.045,
-          wide: 0.02,
-        })),
-        [0, 0, 1],
-        4,
-      );
-  return { green: green.shape('rails') };
-}
-
 /**
  * A leaf, one long, lying flat with its stalk at the left. It bends a little, and its edge has lobes or none. The
  * two measures that go with each corner are where it lies in the leaf, for the veins.
@@ -416,7 +408,7 @@ export const leaves = Array.from({ length: 17 }, (_, i) => {
 });
 type Growing = 'broadleaf' | 'conifer' | 'palm' | 'fern' | 'herb' | 'grass';
 type Going = 'beast' | 'saurian' | 'strider' | 'person';
-export const models: Readonly<Record<Growing | Going | 'fence', readonly Model[]>> = {
+export const models: Readonly<Record<Growing | Going, readonly Model[]>> = {
   broadleaf: [0, 1, 2].map(broadleaf),
   conifer: [0, 1].map(conifer),
   palm: [0].map(palm),
@@ -427,5 +419,4 @@ export const models: Readonly<Record<Growing | Going | 'fence', readonly Model[]
   saurian: [0, 1].map((k) => beast(k, true)),
   strider: [0].map(strider),
   person: [0, 1].map(person),
-  fence: [rails()],
 };
