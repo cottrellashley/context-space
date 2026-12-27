@@ -79,14 +79,19 @@ export function sheet(
   label: string,
   size: readonly [number, number, number?],
   format: GPUTextureFormat,
-  more: { stack?: boolean; mips?: number; store?: boolean } = {},
+  more: { stack?: boolean; mips?: number; store?: boolean; draw?: boolean } = {},
 ): Sheet {
   const texture = device.createTexture({
     label,
     size: [size[0], size[1], size[2] ?? 1],
     format,
     mipLevelCount: more.mips ?? 1,
-    usage: T.read | T.from | T.to | (more.store ? T.write : 0) | (format === 'r32float' ? 0 : T.draw),
+    usage:
+      T.read |
+      T.from |
+      T.to |
+      (more.store ? T.write : 0) |
+      (format === 'r32float' && !more.draw ? 0 : T.draw),
   });
   return { texture, view: texture.createView({ dimension: more.stack ? '2d-array' : '2d' }) };
 }

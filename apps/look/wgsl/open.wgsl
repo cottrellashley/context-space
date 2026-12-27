@@ -8,11 +8,17 @@ fn seen_spot(px: vec2f) -> vec3f {
   let z = textureLoad(g_depth, vec2i(clamp(px, vec2f(0.0), F.size - 1.0)), 0); return spot_at((floor(px) + 0.5) / F.size, max(z, 1e-9));
 }
 
+/// Red is how open a spot is, and green how much sunlight the clouds let down to it.
 @fragment fn openness(v: Full) -> @location(0) vec4f {
-  let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); if (z <= 0.0) { return vec4f(1.0); }
+  let z = textureLoad(g_depth, vec2i(v.at.xy), 0); if (z <= 0.0) { return vec4f(1.0); }
+  let rel = spot_at(v.uv, z); return vec4f(open_at(v), cloud_shade(rel + F.eye + vec3f(0.0, 0.0, F.globe), F.tune.y, length(rel) * F.pixel), 0.0, 1.0);
+}
+
+fn open_at(v: Full) -> f32 {
+  let px = vec2i(v.at.xy); let z = textureLoad(g_depth, px, 0); 
   let p = spot_at(v.uv, z); let far = length(p); let to_eye = -p / far; let n = normalize(textureLoad(g_normal, px, 0).xyz);
   // a hollow is looked at within four metres of a near spot, and wider for far ones
-  let round_ = max(4.0, far * 0.02); let wide = min(round_ / (far * F.pixel), F.size.y * 0.16); if (wide < 2.0) { return vec4f(1.0); }
+  let round_ = max(4.0, far * 0.02); let wide = min(round_ / (far * F.pixel), F.size.y * 0.16); if (wide < 2.0) { return 1.0; }
   let spin = chance(v.at.xy) * PI_AIR; let start = fract(chance(v.at.yx + 17.0) * 7.31); var sum = 0.0;
   let right = normalize(cross(vec3f(0.0, 0.0, 1.0), to_eye) + vec3f(1e-5, 0.0, 0.0)); let top = cross(to_eye, right);
   const SLICES = 3; const STEPS = 6;
@@ -34,5 +40,5 @@ fn seen_spot(px: vec2f) -> vec3f {
     let area = (cos(g) + 2.0 * h1 * sin(g) - cos(2.0 * h1 - g)) * 0.25 + (cos(g) + 2.0 * h2 * sin(g) - cos(2.0 * h2 - g)) * 0.25;
     sum += size_n * area;
   }
-  return vec4f(clamp(sum / f32(SLICES), 0.0, 1.0));
+  return clamp(sum / f32(SLICES), 0.0, 1.0);
 }

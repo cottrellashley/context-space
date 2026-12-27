@@ -52,7 +52,7 @@ fn height_in(q: vec2f, k: i32) -> f32 {
 fn ground_height(q: vec2f, step: f32) -> f32 {
   let out = beyond(q);
   if (out > 0.0) {
-    let dry = textureSampleLevel(globe, smooth_stop, globe_uv(q), 0.0).a;
+    let dry = textureSampleLevel(globe, smooth_stop, globe_uv(q), 0, 0.0).a;
     return mix(height_in(q, SQUARES - 1), mix(-3000.0, 300.0, dry), out);
   }
   let s = spot(q, step, 0.25);
@@ -76,7 +76,7 @@ fn land_at(q: vec2f, dx: vec2f, dy: vec2f) -> Land {
   let out = beyond(q);
   if (out > 0.0) {
     let size = max(length(dx), length(dy)) / 40075000.0 * f32(textureDimensions(globe).x);
-    a = mix(a, vec4f(textureSampleLevel(globe, smooth_stop, globe_uv(q), max(log2(size), 0.0)).rgb, 0.0), out);
+    a = mix(a, vec4f(textureSampleLevel(globe, smooth_stop, globe_uv(q), 0, max(log2(size), 0.0)).rgb, 0.0), out);
     b = mix(b, vec4f(0.50196, 0.50196, 1.0, 0.3), out);
   }
   let xy = (b.xy * 255.0 - 128.0) / 127.0;

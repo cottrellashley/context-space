@@ -12,7 +12,6 @@ export interface Land {
   colours: Sheet;
   shapes: Sheet;
   globe: Sheet;
-  clouds: Sheet;
   lon: number;
   lat: number;
   /** Metres above the sea at a place of the flat map, for keeping the eye out of the ground. */
@@ -68,15 +67,10 @@ export async function load(
       { texture: to, origin: [0, 0, layer], premultipliedAlpha: false },
       [from.width, from.height],
     );
-  const whole = async (name: string, format: GPUTextureFormat) => {
-    const p = await picture(`./${name}.webp`);
-    const s = sheet(device, name, [p.width, p.height], format, { mips: 8 });
-    paste(s.texture, p, 0);
-    return s;
-  };
-  const [globe, clouds] = await Promise.all([
-    whole('globe', 'rgba8unorm-srgb'),
-    whole('clouds', 'rgba8unorm'),
+  // the whole Earth, and its clouds on one day
+  const globe = sheet(device, 'globe', [4096, 2048, 2], 'rgba8unorm-srgb', { stack: true, mips: 8 });
+  await Promise.all([
+    ...['globe', 'clouds'].map(async (name, i) => paste(globe.texture, await picture(`./${name}.webp`), i)),
     ...listed.squares.map(async (s, i) => {
       const [h, c, p] = await Promise.all([
         unpack(`./height-${s.k}.bin`, s.low, s.high),
@@ -95,7 +89,7 @@ export async function load(
     }),
   ]);
   const encoder = device.createCommandEncoder();
-  for (const t of [colours, shapes, globe!, clouds!]) shrink(t.texture, encoder);
+  for (const t of [colours, shapes, globe]) shrink(t.texture, encoder);
   device.queue.submit([encoder.finish()]);
   const height = (x: number, y: number) => {
     const reach = Math.max(Math.abs(x), Math.abs(y), 1);
@@ -114,8 +108,7 @@ export async function load(
     heights,
     colours,
     shapes,
-    globe: globe!,
-    clouds: clouds!,
+    globe,
     lon: listed.lon,
     lat: listed.lat,
     height,

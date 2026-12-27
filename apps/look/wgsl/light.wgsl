@@ -17,8 +17,8 @@ fn gloss(n: vec3f, v: vec3f, l: vec3f, rough: f32, f0: vec3f) -> vec3f {
   if (z <= 0.0) { return vec4f(0.0); }
   let rel = spot_at(v.uv, z); let p = rel + F.eye; let c = textureLoad(g_colour, px, 0); let ng = textureLoad(g_normal, px, 0); let more = textureLoad(g_more, px, 0);
   let n = normalize(ng.xyz); let g = on_globe(p); let far = length(rel);
-  let hidden = textureLoad(g_open, px, 0).r; let open = min(c.a, hidden) * mix(1.0, max(c.a, hidden), 0.5);
-  let sun = air_sun(g, F.sun); var seen = 1.0; let nl = dot(n, F.sun);
+  let known = textureLoad(g_open, px, 0).rg; let hidden = known.r; let open = min(c.a, hidden) * mix(1.0, max(c.a, hidden), 0.5);
+  let sun = air_sun(g, F.sun) * known.g; var seen = 1.0; let nl = dot(n, F.sun);
   if (max(sun.r, sun.g) > 1e-4) {
     if (far < 2500.0) { seen = past_things(p, n, dice * 6.283); }
     if (seen > 0.0) { seen *= past_hills(p + n * 0.3, select(max(40.0, far * 0.01), 25.0, more.a > 0.5), dice); }

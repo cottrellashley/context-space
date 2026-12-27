@@ -25,9 +25,9 @@ struct Frame {
 @group(0) @binding(8) var many_map: texture_2d<f32>;
 @group(0) @binding(9) var round_sky_map: texture_2d_array<f32>;
 @group(0) @binding(10) var waves_map: texture_2d_array<f32>;
-@group(0) @binding(11) var cloud_map: texture_2d<f32>;
+@group(0) @binding(15) var roll_map: texture_3d<f32>;
 @group(0) @binding(14) var sky_map: texture_2d<f32>;
-@group(0) @binding(12) var globe: texture_2d<f32>;
+@group(0) @binding(12) var globe: texture_2d_array<f32>;    // the whole Earth, and its clouds
 
 fn thin(uv: vec2f) -> vec4f { return textureSampleLevel(thin_map, smooth_stop, uv, 0.0); }
 fn many(uv: vec2f) -> vec4f { return textureSampleLevel(many_map, smooth_stop, uv, 0.0); }

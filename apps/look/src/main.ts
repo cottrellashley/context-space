@@ -1,4 +1,6 @@
 import { shader as airCode } from '../../../content/forms/air/form.ts';
+import cloudCode from '../../../content/forms/clouds/clouds.wgsl?raw';
+import rollCode from '../../../content/forms/clouds/roll.wgsl?raw';
 import earthCode from '../../../content/forms/earth/earth.wgsl?raw';
 import squaresCode from '../../../content/forms/earth/squares.wgsl?raw';
 import grassCode from '../../../content/forms/grass/grass.wgsl?raw';
@@ -10,6 +12,7 @@ import noiseCode from '../../../packages/contract/wgsl/noise.wgsl?raw';
 import sharedCode from '../../../packages/contract/wgsl/shared.wgsl?raw';
 import airPass from '../wgsl/air.wgsl?raw';
 import bloomCode from '../wgsl/bloom.wgsl?raw';
+import cloudPass from '../wgsl/clouds.wgsl?raw';
 import cornerCode from '../wgsl/corner.wgsl?raw';
 import drawnCode from '../wgsl/drawn.wgsl?raw';
 import frameCode from '../wgsl/frame.wgsl?raw';
@@ -27,6 +30,7 @@ import stonePass from '../wgsl/stone.wgsl?raw';
 import toneCode from '../wgsl/tone.wgsl?raw';
 import waterCode from '../wgsl/water.wgsl?raw';
 import { air, airNumbers } from './air.ts';
+import { rolled } from './clouds.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
 import { grass } from './grass.ts';
 import { load } from './land.ts';
@@ -102,13 +106,14 @@ async function main() {
     entries: [
       { binding: 0, visibility: V | F, buffer: {} },
       ...[1, 2, 3].map((binding) => ({ binding, visibility: V | F, sampler: {} })),
-      ...[4, 5, 6, 9, 10].map((binding) => ({
+      ...[4, 5, 6, 9, 10, 12].map((binding) => ({
         binding,
         visibility: V | F,
         texture: { viewDimension: '2d-array' as const },
       })),
-      ...[7, 8, 11, 12, 14].map((binding) => ({ binding, visibility: V | F, texture: {} })),
+      ...[7, 8, 14].map((binding) => ({ binding, visibility: V | F, texture: {} })),
       { binding: 13, visibility: V | F, buffer: {} },
+      { binding: 15, visibility: V | F, texture: { viewDimension: '3d' } },
     ],
   });
   const frame = buffer(device, 'frame', 592, GPUBufferUsage.UNIFORM);
@@ -116,6 +121,7 @@ async function main() {
   const round = { ...stop, addressModeU: 'repeat', addressModeV: 'repeat', maxAnisotropy: 8 } as const;
   const skyMap = sheet(device, 'sky', [256, 144], 'rgba16float');
   const nothing = sheet(device, 'nothing', [1, 1], 'rgba16float');
+  const rolls = await rolled(device, [sharedCode, noiseCode, rollCode].join('\n'));
   // the picture of the sky cannot be read while it is being drawn
   const [shared, before] = [skyMap, nothing].map((above) =>
     device.createBindGroup({
@@ -131,51 +137,74 @@ async function main() {
         { binding: 7, resource: sky.tables.thin.view },
         { binding: 8, resource: sky.tables.many.view },
         { binding: 9, resource: sky.tables.round_sky.view },
-        { binding: 11, resource: land.clouds.view },
         { binding: 12, resource: land.globe.view },
         { binding: 10, resource: water.waves.view },
         { binding: 13, resource: { buffer: sky.numbers } },
         { binding: 14, resource: above.view },
+        { binding: 15, resource: rolls },
       ],
     }),
   ) as [GPUBindGroup, GPUBindGroup];
-  const common = [sharedCode, noiseCode, frameCode, airNumbers(13), airCode, squaresCode, seaCode].join('\n');
+  const common = [
+    sharedCode,
+    noiseCode,
+    frameCode,
+    airNumbers(13),
+    airCode,
+    squaresCode,
+    cloudCode,
+    seaCode,
+  ].join('\n');
   const make = (name: string, ...more: string[]) => shader(device, name, [common, ...more].join('\n'));
-  const [groundM, stoneM, shrubM, grassM, waterM, airM, openM, lightM, settleM, realM, drawnM, bloomM] =
-    await Promise.all([
-      make(
-        'ground',
-        `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
-        earthCode,
-        cornerCode,
-        paintedCode,
-        groundCode.replace('SHADE *', 'F.shade[CASCADE] *'),
-      ),
-      make(
-        'stone',
-        'override CASCADE = 0; ',
-        earthCode,
-        stoneCode,
-        paintedCode,
-        stonePass.replace('SHADE *', 'F.shade[CASCADE] *'),
-      ),
-      make(
-        'shrub',
-        'override CASCADE = 0; ',
-        shrubCode,
-        paintedCode,
-        shrubPass.replace('SHADE *', 'F.shade[CASCADE] *'),
-      ),
-      make('grass', grassCode, paintedCode, grassPass),
-      make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
-      make('air', screenCode, airPass),
-      make('open', screenCode, openCode),
-      make('light', screenCode, shadowCode, lightCode),
-      make('settle', screenCode, settleCode),
-      make('real', screenCode, toneCode, realCode),
-      make('drawn', screenCode, toneCode, drawnCode),
-      shader(device, 'bloom', bloomCode),
-    ]);
+  const [
+    groundM,
+    stoneM,
+    shrubM,
+    grassM,
+    cloudM,
+    waterM,
+    airM,
+    openM,
+    lightM,
+    settleM,
+    realM,
+    drawnM,
+    bloomM,
+  ] = await Promise.all([
+    make(
+      'ground',
+      `const CELLS = ${CELLS}.0; override CASCADE = 0; `,
+      earthCode,
+      cornerCode,
+      paintedCode,
+      groundCode.replace('SHADE *', 'F.shade[CASCADE] *'),
+    ),
+    make(
+      'stone',
+      'override CASCADE = 0; ',
+      earthCode,
+      stoneCode,
+      paintedCode,
+      stonePass.replace('SHADE *', 'F.shade[CASCADE] *'),
+    ),
+    make(
+      'shrub',
+      'override CASCADE = 0; ',
+      shrubCode,
+      paintedCode,
+      shrubPass.replace('SHADE *', 'F.shade[CASCADE] *'),
+    ),
+    make('grass', grassCode, paintedCode, grassPass),
+    make('clouds', screenCode, cloudPass),
+    make('water', `const CELLS = ${CELLS}.0; `, screenCode, shadowCode, cornerCode, waterCode),
+    make('air', screenCode, airPass),
+    make('open', screenCode, openCode),
+    make('light', screenCode, shadowCode, lightCode),
+    make('settle', screenCode, settleCode),
+    make('real', screenCode, toneCode, realCode),
+    make('drawn', screenCode, toneCode, drawnCode),
+    shader(device, 'bloom', bloomCode),
+  ]);
 
   const PAINT: GPUTextureFormat[] = ['rgba8unorm-srgb', 'rgba16float', 'rgba8unorm', 'rg16float'];
   const own = (...entries: Omit<GPUBindGroupLayoutEntry, 'visibility'>[]) =>
@@ -342,7 +371,8 @@ async function main() {
     { binding: 4, texture: { sampleType: 'depth', viewDimension: '2d-array' } },
     { binding: 5, sampler: { type: 'comparison' } },
   );
-  const airL = own(plain(0), deep(1));
+  const airL = own(plain(0), deep(1), { binding: 2, texture: {} }, plain(3));
+  const cloudL = own(deep(0));
   const waterLine = device.createRenderPipeline({
     label: 'water',
     layout: device.createPipelineLayout({ bindGroupLayouts: [layout, waterL] }),
@@ -367,8 +397,14 @@ async function main() {
   );
   const settleL = own(plain(0), { binding: 1, texture: {} }, plain(2), deep(3));
   const lookL = own(plain(0), { binding: 1, texture: {} });
-  const openLine = pass(openM, 'openness', 'r8unorm', openL);
+  const openLine = pass(openM, 'openness', 'rg8unorm', openL);
   const lightLine = pass(lightM, 'light', HDR, lightL);
+  const cloudLine = device.createRenderPipeline({
+    label: 'clouds',
+    layout: device.createPipelineLayout({ bindGroupLayouts: [layout, cloudL] }),
+    vertex: { module: cloudM, entryPoint: 'whole' },
+    fragment: { module: cloudM, entryPoint: 'drift', targets: [{ format: HDR }, { format: 'r32float' }] },
+  });
   const airLine = pass(airM, 'through_air', HDR, airL);
   const skyLine = device.createRenderPipeline({
     label: 'sky',
@@ -377,7 +413,12 @@ async function main() {
     fragment: { module: airM, entryPoint: 'sky_round', targets: [{ format: HDR }] },
   });
   const drawnL = own({ binding: 0, texture: {} }, plain(1), plain(2), deep(3), deep(4));
-  const drawnLine = pass(drawnM, 'drawn', HDR, drawnL);
+  let drawnLine = pass(drawnM, 'drawn', HDR, drawnL);
+  /** Try another way of drawing while the page runs. */
+  const ink = async (code: string) => {
+    drawnLine = pass(await make('drawn', screenCode, toneCode, code), 'drawn', HDR, drawnL);
+    return 'ok';
+  };
   const settleLine = pass(settleM, 'settle', HDR, settleL);
   const realLine = pass(realM, 'real', format, lookL);
   const bloomLine = (entryPoint: string) =>
@@ -427,11 +468,14 @@ async function main() {
     const fresh = s('through air', HDR);
     const page = s('page', HDR);
     const [hidden, lit, a, b] = [
-      s('open', 'r8unorm'),
+      s('open', 'rg8unorm'),
       s('lit', HDR),
       s('settled a', HDR),
       s('settled b', HDR),
     ] as const;
+    const [hw, hh] = [Math.ceil(w / 2), Math.ceil(h / 2)];
+    const cloudLight = sheet(device, 'cloud light', [hw, hh], HDR);
+    const cloudFar = sheet(device, 'cloud far', [hw, hh], 'r32float', { draw: true });
     const glow: Sheet[] = [];
     for (let i = 1; i <= 7 && h >> i > 4; i++) glow.push(sheet(device, `glow ${i}`, [w >> i, h >> i], HDR));
     const group = (l: GPUBindGroupLayout, ...r: GPUBindingResource[]) =>
@@ -482,14 +526,16 @@ async function main() {
       }),
       page,
       drawn: group(drawnL, fresh.view, paint[1]!.view, paint[2]!.view, above.view, depth.view),
-      air: group(airL, wet.view, above.view),
+      clouds: [cloudLight, cloudFar],
+      drift: group(cloudL, above.view),
+      air: group(airL, wet.view, above.view, cloudLight.view, cloudFar.view),
       up: glow.map((g) => group(upLine.getBindGroupLayout(0), g.view, smooth)),
     };
   };
   let all: ReturnType<typeof sized> | undefined;
 
   const eye = { at: [0, 0, 100] as V3, turn: 0, lean: 0 };
-  const now = { tall: 0.7, when: new Date(), year: 2026, exposure: 0, look: 'real' };
+  const now = { tall: 0.7, when: new Date(), year: 2026, exposure: 0, look: 'real', fair: 0.3 };
   /** Go and stand somewhere, at some moment. */
   const stand = (name: string, more: Partial<typeof now> = {}) => {
     const v = VIEWS[name]!;
@@ -513,6 +559,7 @@ async function main() {
     ...(want.when && { when: want.when }),
     ...(want.year !== undefined && { year: want.year }),
     ...(want.exposure !== undefined && { exposure: want.exposure }),
+    ...(want.fair !== undefined && { fair: want.fair }),
     ...(want.tall && { tall: (want.tall * Math.PI) / 180 }),
     look: want.look,
   });
@@ -561,7 +608,7 @@ async function main() {
     const shades = REACH.map((r) => along(light, add(eye.at, toward, r * 0.75), r, DEEP, SHADE));
     for (const [k, m] of shades.entries()) raw.set(m, 88 + k * 16);
     raw.set([...REACH, 0], 136);
-    raw.set([still > 0 ? count + 1 : 0, 0, 0, 0], 140);
+    raw.set([still > 0 ? count + 1 : 0, now.fair, 0, 0], 140);
     raw.set(water.steep, 144);
     device.queue.writeBuffer(frame, 0, raw);
     last = { m: stillM, eye: [...eye.at] };
@@ -677,6 +724,17 @@ async function main() {
       net_(r, nodes, n);
       r.end();
     }
+    {
+      const r = encoder.beginRenderPass({
+        label: 'clouds',
+        colorAttachments: s.clouds.map((q) => ({ view: q.view, loadOp: 'clear', storeOp: 'store' })),
+      });
+      r.setPipeline(cloudLine);
+      r.setBindGroup(0, shared);
+      r.setBindGroup(1, s.drift);
+      r.draw(3);
+      r.end();
+    }
     full(airLine, s.fresh.view, s.air, 'air');
     const drawing = now.look !== 'real';
     if (drawing) full(drawnLine, s.page.view, s.drawn, 'drawn');
@@ -725,7 +783,7 @@ async function main() {
     move(dt);
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
     draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
-    (globalThis as any).look = { eye, now, stand, frames: count, seconds: slow };
+    (globalThis as any).look = { eye, now, stand, ink, frames: count, seconds: slow };
     tell(want.speed ? `, ${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second` : '');
     requestAnimationFrame(go);
   };

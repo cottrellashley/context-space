@@ -34,6 +34,8 @@ export function asked(q: URLSearchParams) {
     tall: n('tall'),
     beat: n('beat'),
     exposure: n('exposure'),
+    /** How much of the sky the small clouds of fine weather take up. No record tells it, so it is a guess. */
+    fair: n('fair'),
     scale: n('scale'),
     speed: q.has('speed'),
     look: q.get('look') ?? 'real',
