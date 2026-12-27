@@ -1,17 +1,22 @@
 /** Puts the shaders together: the words of the contract, those of the engine, and what a form says. */
-import type { Form, Kind } from '@hkp/contract';
+import type { Form, Kind, Lines, Sparks, Strokes } from '@hkp/contract';
 import light from '@hkp/contract/wgsl/light.wgsl?raw';
 import noise from '@hkp/contract/wgsl/noise.wgsl?raw';
 import shared from '@hkp/contract/wgsl/shared.wgsl?raw';
 import time from '@hkp/contract/wgsl/time.wgsl?raw';
+import halo from '../../wgsl/halo.wgsl?raw';
 import ink from '../../wgsl/ink.wgsl?raw';
 import layers from '../../wgsl/layers.wgsl?raw';
+import lines from '../../wgsl/lines.wgsl?raw';
 import page from '../../wgsl/page.wgsl?raw';
 import pen from '../../wgsl/pen.wgsl?raw';
 import plate from '../../wgsl/plate.wgsl?raw';
 import room from '../../wgsl/room.wgsl?raw';
 import solid from '../../wgsl/solid.wgsl?raw';
+import sparks from '../../wgsl/sparks.wgsl?raw';
+import strokes from '../../wgsl/strokes.wgsl?raw';
 import thing from '../../wgsl/thing.wgsl?raw';
+import tone from '../../wgsl/tone.wgsl?raw';
 import { Structs } from './struct.ts';
 
 /** How far apart lines are, in 900ths of the height of the picture. */
@@ -89,6 +94,31 @@ export const solidOf = (
     ['the engine: layers', layers],
     ['the engine: pen', pen],
     ['the engine: solid', solid],
+  ]);
+
+/** What is drawn over the page, line by line and dot by dot. */
+export type Over = Strokes | Lines | Sparks;
+const PENS = { strokes, lines, sparks } as const;
+
+/** The shader of a part that is drawn with a pen. `pieces` is into how many straight pieces each line is cut. */
+export const overOf = (form: Form, part: Over, pieces: number): Shader =>
+  together([
+    ['the contract', CONTRACT],
+    ['the engine: room', room],
+    ['its state', stateOf(form)],
+    ['the engine: thing', thing],
+    ['its lists', listsOf(form)],
+    [`the form ${form.id}`, part.shader],
+    ['the engine: tone', tone],
+    ['the engine', `const PIECES = ${pieces}u;`],
+    [`the engine: ${part.draw}`, PENS[part.draw]],
+  ]);
+
+export const haloShader = (): Shader =>
+  together([
+    ['the contract', CONTRACT],
+    ['the engine: room', room],
+    ['the engine: halo', halo],
   ]);
 
 export const inkShader = (): Shader =>

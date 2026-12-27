@@ -4,7 +4,7 @@ import type { Room } from '../where/room.ts';
 import type { Brush } from './brush.ts';
 
 /** What lays a thing down. */
-export type Lays = Pick<Brush, 'draw' | 'size' | 'structs'>;
+export type Lays = Pick<Brush, 'draw' | 'size' | 'structs'> & Partial<Pick<Brush, 'over' | 'pens'>>;
 
 /** One thing that is there, as it is at one moment. */
 export interface Drawn {

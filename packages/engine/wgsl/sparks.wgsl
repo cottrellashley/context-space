@@ -13,8 +13,7 @@ struct D {
   begin();
   var o: D;
   o.screen = vec4f(2.0, 2.0, 2.0, 1.0);
-  var s: Spark;
-  if (n == STAR) { s = star(); } else { s = spark(n); }
+  let s = spark(n);
   if (s.radius <= 0.0) { return o; }
   let p = on_screen(s.at);
   if (p.w <= 0.0) { return o; }

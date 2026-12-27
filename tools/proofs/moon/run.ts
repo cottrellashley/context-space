@@ -1,4 +1,4 @@
-/** Draws the young Moon from its form, with the new engine's room, the pens of the proofs, and its ground on a ball. */
+/** Draws the young Moon from its form, with the new engine, and its ground on a ball. */
 import {
   type Form,
   type Frame,
@@ -15,7 +15,6 @@ import {
 import type { Fields } from '@hkp/data';
 import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT, unit } from '@hkp/engine';
 import { mapsOf, onBall } from '../pens/globe.ts';
-import { PAGE, pageOf, pensOf, withFiles } from '../pens/pens.ts';
 
 const MOON = metres('1737.4 km');
 const FRAME = { id: 'moon', kind: 'space' } as unknown as Frame;
@@ -44,17 +43,9 @@ export const makeRun = async (
   fields: Fields,
   format: GPUTextureFormat,
 ) => {
-  const painter = await Painter.make(device, PAGE);
-  const whole = onBall(withFiles(form, record.files!, form.parts), await mapsOf(fields, 'moon'), 360);
-  const brush = await Brush.make(
-    painter.tray,
-    { ...whole, parts: whole.parts.filter((p) => p.draw === 'solid') },
-    file,
-  );
-  const [strokes, page] = await Promise.all([
-    pensOf(device, painter, brush, whole, 0),
-    pageOf(device, painter, format),
-  ]);
+  const painter = await Painter.make(device, format);
+  const whole = onBall(form, await mapsOf(fields, 'moon'), 360);
+  const brush = await Brush.make(painter.tray, whole, file, record.files);
   const numbers = Object.fromEntries(
     Object.entries(form.asks ?? {}).map(([name, ask]) => [name, ask.usual ?? 0]),
   );
@@ -92,8 +83,7 @@ export const makeRun = async (
     painter,
     bytes: () => brush.bytes + painter.bytes,
     draw(target: GPUTextureView, w: number, h: number, look: Look): void {
-      painter.paint(page.of(w, h).createView(), w, h, picture(look, w, h));
-      page.show(target, strokes);
+      painter.paint(target, w, h, picture(look, w, h));
     },
   };
 };

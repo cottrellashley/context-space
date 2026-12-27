@@ -92,7 +92,7 @@ export default form({
     meets: { from: 'meets', of: 'vec4f', count: MEETS * 3 },
   },
   parts: [
-    { draw: 'strokes', on: { kept: WORLDS * SWAYS + MEETS * BITS }, shader: rounds + ways },
+    { draw: 'strokes', on: { kept: WORLDS * SWAYS + MEETS * BITS, pieces: 96 }, shader: rounds + ways },
     { draw: 'sparks', count: WORLDS + MEETS, shader: rounds + marks },
   ],
 });

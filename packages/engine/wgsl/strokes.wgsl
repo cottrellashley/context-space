@@ -1,7 +1,7 @@
 // Draws the ways of bits that were kept, each as one stroke of the pen. A bit moves along its way, and the stroke shows where
 // it was a little before and will be a little later.
 
-// The runner says in how many PIECES.
+// In front of this stands in how many PIECES each is cut.
 
 struct V {
   @builtin(position) screen: vec4f,

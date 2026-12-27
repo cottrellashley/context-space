@@ -1,6 +1,6 @@
 /**
- * Draws the great impact from its form. The new engine lays down the faces of the worlds and draws them with its ink. What it
- * cannot do yet is done here: the ways of bits that were kept, and how far the eye closes when a world glows.
+ * Draws the great impact from its form, with the new engine. What the engine cannot do yet is done here: how far the eye closes
+ * when a world glows.
  */
 import {
   type Form,
@@ -18,7 +18,6 @@ import {
   type View,
 } from '@hkp/contract';
 import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT, unit } from '@hkp/engine';
-import { PAGE, pageOf, pensOf, withFiles } from '../pens/pens.ts';
 
 const EARTH = metres('6371 km');
 /** The way to the Sun in the axes of the computation, and what arrives from it. It was a third weaker than today. */
@@ -45,9 +44,8 @@ export const makeRun = async (
   file: (name: string) => Promise<ArrayBuffer>,
   format: GPUTextureFormat,
 ) => {
-  const painter = await Painter.make(device, PAGE);
-  const solid = form.parts.filter((p) => p.draw === 'solid');
-  const brush = await Brush.make(painter.tray, withFiles(form, record.files!, solid), file);
+  const painter = await Painter.make(device, format);
+  const brush = await Brush.make(painter.tray, form, file, record.files);
   const numbers = Object.fromEntries(
     Object.entries(form.asks ?? {}).map(([name, ask]) => {
       const track = record.numbers?.[name] as Track | undefined;
@@ -68,10 +66,6 @@ export const makeRun = async (
     return (much! * 46_239 * Math.expm1(26_560 / 5772)) / Math.expm1(26_560 / face);
   };
 
-  const [strokes, page] = await Promise.all([
-    pensOf(device, painter, brush, form, 8),
-    pageOf(device, painter, format),
-  ]);
   const touched = moment((record.body as { touched: string }).touched);
   /** Everything that a picture of the impact follows from. */
   const picture = ({ hour, turn, lift, across, pace = 0 }: Look, w: number, h: number): Picture => {
@@ -98,8 +92,7 @@ export const makeRun = async (
     painter,
     bytes: () => brush.bytes + painter.bytes,
     draw(target: GPUTextureView, w: number, h: number, look: Look): void {
-      painter.paint(page.of(w, h).createView(), w, h, picture(look, w, h));
-      page.show(target, strokes);
+      painter.paint(target, w, h, picture(look, w, h));
     },
   };
 };

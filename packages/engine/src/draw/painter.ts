@@ -7,6 +7,8 @@ import { compiled, DEPTH, type For, LAYERS, type Tray } from './brush.ts';
 import type { Pace } from './budget.ts';
 import { chanceOnChip, paperAt } from './chance.ts';
 import type { Drawn } from './drawn.ts';
+import { Glow } from './glow.ts';
+import { PAGE } from './pens.ts';
 import { Row } from './row.ts';
 import { Timer } from './timer.ts';
 import { inkShader, structsOf } from './words.ts';
@@ -55,6 +57,9 @@ export class Painter {
   readonly timer: Timer;
   readonly #device: GPUDevice;
   readonly #ink: GPURenderPipeline;
+  /** The same, for a page that something is drawn over before it is shown. */
+  readonly #under: GPURenderPipeline;
+  readonly #glow: Glow;
   readonly #layout: GPUBindGroupLayout;
   readonly #structs = structsOf();
   /** The rooms that something is drawn in for a picture: that of the view, and one for each plate that is made. */
@@ -67,16 +72,22 @@ export class Painter {
   #layers: readonly GPUTexture[] = [];
   #depth?: GPUTexture;
   #laid?: GPUBindGroup;
-  #last?: readonly [GPUBindGroup, GPUBindGroup];
   readonly #compare: GPUSampler;
   /** How many bytes the pictures take that are as large as the screen. */
   bytes = 0;
 
-  private constructor(tray: Tray, ink: GPURenderPipeline, layout: GPUBindGroupLayout) {
+  private constructor(
+    tray: Tray,
+    [ink, under]: readonly GPURenderPipeline[],
+    glow: Glow,
+    layout: GPUBindGroupLayout,
+  ) {
     const { device } = tray;
     this.tray = tray;
     this.#device = device;
-    this.#ink = ink;
+    this.#ink = ink!;
+    this.#under = under!;
+    this.#glow = glow;
     this.#layout = layout;
     this.timer = new Timer(device);
     const smooth = { magFilter: 'linear', minFilter: 'linear', mipmapFilter: 'linear' } as const;
@@ -127,12 +138,15 @@ export class Painter {
       ],
     });
     const module = await compiled(device, inkShader());
-    const ink = await device.createRenderPipelineAsync({
-      layout: device.createPipelineLayout({ bindGroupLayouts: [room, layout] }),
-      vertex: { module, entryPoint: 'whole' },
-      fragment: { module, entryPoint: 'ink', targets: [{ format }] },
-    });
-    return new Painter({ device, finest, room, thing }, ink, layout);
+    const inks = [format, PAGE].map((to) =>
+      device.createRenderPipelineAsync({
+        layout: device.createPipelineLayout({ bindGroupLayouts: [room, layout] }),
+        vertex: { module, entryPoint: 'whole' },
+        fragment: { module, entryPoint: 'ink', targets: [{ format: to }] },
+      }),
+    );
+    const [ink, glow] = await Promise.all([Promise.all(inks), Glow.make(device, room, format)]);
+    return new Painter({ device, finest, room, thing }, ink, glow, layout);
   }
 
   #resize(width: number, height: number): void {
@@ -159,11 +173,6 @@ export class Painter {
   /** What the last picture was laid down in: the layers, and how far away everything is. */
   get laid(): readonly GPUTexture[] {
     return this.#depth ? [...this.#layers, this.#depth] : [];
-  }
-
-  /** What the last picture was drawn with, for whoever draws over it: its room, and its things. Both begin at 0. */
-  get sets(): readonly [room: GPUBindGroup, things: GPUBindGroup] | undefined {
-    return this.#last;
   }
 
   /** From now on it keeps the page near the ground in plates, or no longer if nothing is given. */
@@ -219,7 +228,6 @@ export class Painter {
     // for the shade of the next date
     const coming = shown?.next ? write(later, FIRST) : [];
     const [rooms, all] = [this.#rooms.send(), this.#things.send()];
-    this.#last = [rooms, all];
 
     const encoder = this.#device.createCommandEncoder();
     const lay = (pass: GPURenderPassEncoder, at: number, list: Written, to: For) => {
@@ -268,15 +276,32 @@ export class Painter {
     plates?.lay(laying);
     lay(laying, view, plates ? lively : [...lively, ...standing], 'screen');
     laying.end();
+    // what shines on a dark page throws light on it, and a pen draws over the page before it is shown
+    const over = lively.filter(([t]) => t.brush.pens);
+    const page = over.length || picture.light.night > 0 ? this.#glow.page(width, height) : undefined;
     const last = encoder.beginRenderPass({
       ...this.timer.pass('light and ink'),
-      colorAttachments: [{ view: target, loadOp: 'clear', storeOp: 'store' }],
+      colorAttachments: [{ view: page ?? target, loadOp: 'clear', storeOp: 'store' }],
     });
-    last.setPipeline(this.#ink);
+    last.setPipeline(page ? this.#under : this.#ink);
     last.setBindGroup(0, rooms, [view]);
     last.setBindGroup(1, this.#laid!);
     last.draw(3);
     last.end();
+    if (page && over.length) {
+      const pass = encoder.beginRenderPass({
+        ...this.timer.pass('strokes'),
+        colorAttachments: [{ view: page, loadOp: 'load', storeOp: 'store' }],
+        depthStencilAttachment: { view: this.#depth!.createView(), depthReadOnly: true },
+      });
+      pass.setBindGroup(0, rooms, [view]);
+      for (const [t, offset] of over) {
+        pass.setBindGroup(1, all, [offset]);
+        t.brush.over!(pass);
+      }
+      pass.end();
+    }
+    if (page) this.#glow.show(encoder, target, (p) => p.setBindGroup(0, rooms, [view]), this.timer);
     const timed = this.timer.end(encoder);
     this.#device.queue.submit([encoder.finish()]);
     timed();

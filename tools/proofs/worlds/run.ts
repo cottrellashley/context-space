@@ -1,4 +1,4 @@
-/** Draws the small worlds from their form, with the new engine's room and the pens of the proofs. */
+/** Draws the small worlds from their form, with the new engine. */
 import {
   type Form,
   type Frame,
@@ -11,8 +11,18 @@ import {
   secondsLater,
   type View,
 } from '@hkp/contract';
-import { Brush, heldNow, Painter, type Picture, roomOf, STRAIGHT } from '@hkp/engine';
-import { PAGE, pageOf, pensOf, withFiles } from '../pens/pens.ts';
+import {
+  Brush,
+  heldNow,
+  Painter,
+  type Picture,
+  roomOf,
+  STAR,
+  STRAIGHT,
+  starOf,
+  starState,
+} from '@hkp/engine';
+import frame from '../../../content/frames/solar-system.json';
 
 const AU = metres('1 au');
 /** How many au go into 1 of the form's space. */
@@ -39,19 +49,12 @@ export const makeRun = async (
   file: (name: string) => Promise<ArrayBuffer>,
   format: GPUTextureFormat,
 ) => {
-  const painter = await Painter.make(device, PAGE);
-  const brush = await Brush.make(painter.tray, withFiles(form, record.files!, []), file);
-  const [strokes, page] = await Promise.all([
-    pensOf(
-      device,
-      painter,
-      brush,
-      form,
-      96,
-      'Spark(vec3f(0.0), 0.00465 / state.au, vec3f(4000.0, 3300.0, 2200.0))',
-    ),
-    pageOf(device, painter, format),
+  const painter = await Painter.make(device, format);
+  const [brush, star] = await Promise.all([
+    Brush.make(painter.tray, form, file, record.files),
+    Brush.make(painter.tray, STAR),
   ]);
+  const sun = starOf((frame as unknown as Frame).lamp!);
   const ends = moment((record.body as { ends: string }).ends);
 
   /** Everything that a picture of the worlds follows from. */
@@ -68,7 +71,13 @@ export const makeRun = async (
     return {
       ...{ room, now },
       light: { sun: [0, 0, 1], sunlight: [0.7, 0.7, 0.7], sky: [0, 0, 0], exposure: 1, night: 1 },
-      things: [{ brush, pose: () => ({ at: from, axes: STRAIGHT, by: RADIUS / across }), state }],
+      things: [
+        { brush, pose: () => ({ at: from, axes: STRAIGHT, by: RADIUS / across }), state },
+        {
+          ...{ brush: star, state: starState(sun(when)) },
+          pose: () => ({ at: from, axes: STRAIGHT, by: sun(when).radius / wide }),
+        },
+      ],
       ...{ shaded: { half: [1, 1], low: -1, high: 1 }, hollow: 0.01 },
     };
   };
@@ -77,8 +86,7 @@ export const makeRun = async (
     painter,
     bytes: () => brush.bytes + painter.bytes,
     draw(target: GPUTextureView, w: number, h: number, look: Look): void {
-      painter.paint(page.of(w, h).createView(), w, h, picture(look, w, h));
-      page.show(target, strokes);
+      painter.paint(target, w, h, picture(look, w, h));
     },
   };
 };

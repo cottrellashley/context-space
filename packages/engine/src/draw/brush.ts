@@ -7,9 +7,10 @@ import {
   type State,
   type Record as Thing,
 } from '@hkp/contract';
+import { type Pen, penOnChip } from './pens.ts';
 import { type Files, type ShapeOnChip, shapeOnChip } from './shape.ts';
 import type { Structs } from './struct.ts';
-import { faultsOf, type Shader, solidOf, structsOf } from './words.ts';
+import { faultsOf, type Over, type Shader, solidOf, structsOf } from './words.ts';
 
 /** The pictures that a solid is laid down in. See `layers.wgsl`. */
 export const LAYERS: readonly GPUTextureFormat[] = ['rgba8unorm-srgb', 'rg16float', 'rgba8unorm', 'r32uint'];
@@ -60,25 +61,33 @@ export class Brush {
   readonly size: number;
   readonly bytes: number;
   readonly #solids: readonly SolidOnChip[];
-  /** The lists of the form, for other ways of drawing it. */
-  readonly lists: { readonly layout: GPUBindGroupLayout; readonly set: GPUBindGroup };
+  readonly #pens: readonly Pen[];
+  readonly #lists: GPUBindGroup;
 
   private constructor(
     form: Form,
     solids: readonly SolidOnChip[],
-    lists: { readonly layout: GPUBindGroupLayout; readonly set: GPUBindGroup },
+    pens: readonly Pen[],
+    lists: GPUBindGroup,
     bytes: number,
   ) {
     this.form = form;
     this.structs = structsOf(form);
     this.size = this.structs.get('Its').size;
     this.#solids = solids;
-    this.lists = lists;
+    this.#pens = pens;
+    this.#lists = lists;
     this.bytes =
       bytes + solids.reduce((sum, s) => sum + s.shape.bytes + (s.casts === s.shape ? 0 : s.casts.bytes), 0);
   }
 
-  static async make(tray: Tray, form: Form, files: Files = noFiles): Promise<Brush> {
+  /** `named` are the files that the record names. */
+  static async make(
+    tray: Tray,
+    form: Form,
+    files: Files = noFiles,
+    named: Thing['files'] = {},
+  ): Promise<Brush> {
     const { device } = tray;
     const names = Object.keys(form.lists ?? {});
     const layout = device.createBindGroupLayout({
@@ -88,7 +97,7 @@ export class Brush {
       })),
     });
     let bytes = 0;
-    const rows = await Promise.all(names.map((name) => rowOf(name, form.lists![name]!, files)));
+    const rows = await Promise.all(names.map((name) => rowOf(name, form.lists![name]!, files, named)));
     const lists = device.createBindGroup({
       layout,
       entries: rows.map((row, binding) => {
@@ -101,10 +110,15 @@ export class Brush {
       }),
     });
     const parts = form.parts.filter((p) => p.draw === 'solid');
-    if (parts.length < form.parts.length) throw new Error(`${form.id} has parts that cannot be drawn yet.`);
+    const over = form.parts.filter(isOver);
+    if (parts.length + over.length < form.parts.length)
+      throw new Error(`${form.id} has parts that cannot be drawn yet.`);
     const pipes = device.createPipelineLayout({ bindGroupLayouts: [tray.room, tray.thing, layout] });
-    const solids = await Promise.all(parts.map((p) => solidOnChip(tray, form, p, pipes, files)));
-    return new Brush(form, solids, { layout, set: lists }, bytes);
+    const [solids, pens] = await Promise.all([
+      Promise.all(parts.map((p) => solidOnChip(tray, form, p, pipes, files))),
+      Promise.all(over.map((p) => penOnChip(device, form, p, pipes))),
+    ]);
+    return new Brush(form, solids, pens, lists, bytes);
   }
 
   /** What the shaders read as `state` at an event. */
@@ -138,7 +152,7 @@ export class Brush {
 
   /** Lays the thing down for a picture of this kind. */
   draw(pass: GPURenderPassEncoder, to: For): void {
-    pass.setBindGroup(2, this.lists.set);
+    pass.setBindGroup(2, this.#lists);
     for (const s of this.#solids) {
       const pipe = s.pipes[to];
       if (!pipe) continue;
@@ -153,11 +167,38 @@ export class Brush {
       } else pass.draw(shape.count);
     }
   }
+
+  /** Whether some of it is drawn over the page with a pen. */
+  get pens(): boolean {
+    return this.#pens.length > 0;
+  }
+
+  /** Draws its strokes, its lines and its points of light over the page. */
+  over(pass: GPURenderPassEncoder): void {
+    pass.setBindGroup(2, this.#lists);
+    for (const { pipe, corners, count } of this.#pens) {
+      pass.setPipeline(pipe);
+      pass.draw(corners, count);
+    }
+  }
 }
 
-const rowOf = async (name: string, list: List, files: Files): Promise<Float32Array | Uint32Array> => {
+const isOver = (p: Form['parts'][number]): p is Over =>
+  p.draw === 'lines' || p.draw === 'sparks' || (p.draw === 'strokes' && 'kept' in p.on);
+
+const rowOf = async (
+  name: string,
+  list: List,
+  files: Files,
+  named: NonNullable<Thing['files']>,
+): Promise<Float32Array | Uint32Array> => {
   if ('make' in list) return list.make();
   if ('file' in list) return new Uint32Array(await files(list.file));
+  if ('from' in list) {
+    const file = named[list.from];
+    if (!file) throw new Error(`The record does not say which file holds ${list.from}.`);
+    return new Uint32Array(await files(file));
+  }
   throw new Error(`The engine cannot fill the list ${name} yet.`);
 };
 

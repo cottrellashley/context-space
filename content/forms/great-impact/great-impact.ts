@@ -102,6 +102,6 @@ export default form({
   parts: [
     { draw: 'solid', shape: { make: balls }, shader: rock + face },
     // each loose bit stands for three, because far more was thrown out than could be computed
-    { draw: 'strokes', on: { kept: BITS * 3 }, shader: rock + spray },
+    { draw: 'strokes', on: { kept: BITS * 3, pieces: 8 }, shader: rock + spray },
   ],
 });

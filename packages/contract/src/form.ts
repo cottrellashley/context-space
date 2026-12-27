@@ -271,9 +271,11 @@ export interface Strokes extends Common {
   /**
    * What the strokes are laid on. `sheet`: evenly over a sheet from 0 to 1, across the flow and along it, which `path` puts
    * in its place. The two numbers say how many strokes the coarsest layer has each way. `kept`: one for each bit of a list
-   * that was made beforehand.
+   * that was made beforehand, cut into so many straight pieces, or into 16.
    */
-  readonly on: { readonly sheet: readonly [across: number, along: number] } | { readonly kept: number };
+  readonly on:
+    | { readonly sheet: readonly [across: number, along: number] }
+    | { readonly kept: number; readonly pieces?: number };
 }
 
 /** Points of light: stars, sparks, dust. `fn spark(i: u32) -> Spark`. */

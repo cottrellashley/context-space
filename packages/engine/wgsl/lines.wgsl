@@ -1,6 +1,6 @@
 // Draws fine lines that keep their width on the screen. The form says where each one is, and how wide.
 
-// The runner says in how many PIECES.
+// In front of this stands in how many PIECES each is cut.
 
 struct V {
   @builtin(position) screen: vec4f,
