@@ -27,6 +27,13 @@ describe('a chosen thing', () => {
     }
     expect(stageAt(t, t.began + 1)).toBeUndefined();
   });
+  it('says since when there have been others of its kind', () => {
+    const kinds = things.filter((t) => t.since);
+    expect(kinds.length).toBe(10);
+    for (const t of kinds) expect(t.since!.at).toBeGreaterThanOrEqual(t.began);
+    expect(thing('supergiant')!.since!.at).toBeGreaterThan(1.3e10);
+    expect(thing('earth')!.since).toBeUndefined();
+  });
   it('fills in between what is known', () => {
     const line = {
       between: 'linear',
