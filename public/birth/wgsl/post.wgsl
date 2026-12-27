@@ -30,7 +30,7 @@ fn surface(n: vec3f, t: f32) -> f32 { let a = textureSampleLevel(noise, rep, n *
 // The young Sun and the glowing planets stand inside the dust. Each is dimmed by what lies in front of it and by nothing else.
 fn stars(rd: vec3f) -> vec3f {
   var c = vec3f(0.0); let px = S.up.w * 2.0 * S.size.w;
-  let last = select(3, 1, S.pen.x > 0.0); for (var i = 0; i < last; i++) {      // in the drawn look planets are marks on the page
+  let last = select(3, 0, S.pen.x > 0.0); for (var i = 0; i < last; i++) {      // in the drawn look they are marks on the page
     let l = lamps[i]; let R = l.at.w; if (R <= 0.0) { continue; } let q = S.eye.xyz - l.at.xyz; let b = -dot(q, rd); if (b <= 0.0) { continue; }
     let k = length(q + rd * b) / R; let w = px * b / R; let cover = sat((1.0 - k) / w + 0.5) * min(1.0, 1.0 / max(w * w * 0.25, 1.0)); if (cover <= 0.0) { continue; }
     var f = 1.0;

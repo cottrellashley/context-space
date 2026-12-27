@@ -17,10 +17,10 @@ fn put(u: f32, phi: f32, len: f32, much: f32, level: u32, rnd: vec3f) {
   let to = p - S.eye.xyz; let far = length(to); let out = vec3f(cos(phi), sin(phi), 0.0); let v = to / far; let seen = max(length(out - v * dot(out, v)), 0.22);
   let apart = whole(level) / SLIM * exp(u) * seen / (far * S.up.w * 2.0 / S.size.y) / unit() / S.pen.x;
   let on = smoothstep(0.72, 1.0, apart) * (1.0 - smoothstep(1.44, 2.0, apart)); if (on <= 0.02) { return; }
-  let uv = s * vec2f(0.5, -0.5) + 0.5; let D = textureSampleLevel(depth, lin, uv, 0.0).x; let th = textureSampleLevel(skin, pol3, vec2f(uOf(u), phi / TAU), 0.0);
+  let uv = s * vec2f(0.5, -0.5) + 0.5; let light = textureSampleLevel(wash, lin, uv, 0.0).rgb * S.look.x; let lit = smoothstep(0.002, 0.02, dot(light, vec3f(0.2126, 0.7152, 0.0722))); if (lit <= 0.0) { return; } let D = textureSampleLevel(depth, lin, uv, 0.0).x; let th = textureSampleLevel(skin, pol3, vec2f(uOf(u), phi / TAU), 0.0);
   let slip = th.z * exp(u) / max(abs(v.z), 0.12); let there = 1.0 - smoothstep(1.2, 3.0, (far - D) / slip); if (there <= 0.02) { return; }
   let n = atomicAdd(&args.many, 1u); if (n >= MOST) { return; }
-  strokes[n] = Stroke(u, phi, len, much * on * there * smoothstep(0.03, 0.3, th.y), side, lift, far, rnd.y);
+  strokes[n] = Stroke(u, phi, len, much * on * there * lit, side, lift, far, rnd.y);
 }
 @compute @workgroup_size(64) fn main(@builtin(workgroup_id) g: vec3u, @builtin(local_invocation_index) i: u32) {
   let t = tiles[g.x]; let around = 4u << t.level; let row = t.row * ROWS + i / COLS; let col = (t.col * COLS + i % COLS) % around; let long = whole(t.level);
