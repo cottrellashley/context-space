@@ -6,6 +6,8 @@ export interface Seen {
   readonly px: number;
   /** How tall the page is in its units, at that point. */
   readonly tall: number;
+  /** How wide it is. */
+  readonly wide: number;
   /** How it is turned to the reader. */
   readonly turn: Mat;
   readonly sec: number;

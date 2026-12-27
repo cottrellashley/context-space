@@ -5,6 +5,8 @@ import { levels } from './levels/index.ts';
 
 export type { Level, Seen, Sure, Word } from './level.ts';
 export { levels } from './levels/index.ts';
+export type { Step } from './step.ts';
+export { wayDown } from './way.ts';
 
 export interface Look {
   /** Metres from the eye to the point it looks at. */
@@ -61,12 +63,17 @@ export class Depths {
   show({ high, focal, turn, middle, page, sec, dt, dark }: Look): void {
     this.said.length = 0;
     this.here = undefined;
+    let least = Number.POSITIVE_INFINITY;
     const parts: { level: Level; pieces: ReturnType<ReturnType<Level['begin']>>; px: number; ink: number }[] =
       [];
     for (const level of this.#levels) {
       const px = (focal / high) * level.unit;
       const tall = page[1] / px;
-      if (tall < level.named) this.here = level;
+      // the smallest of the things that are large enough to be looked at gives its name
+      if (tall < level.named && level.named * level.unit < least) {
+        this.here = level;
+        least = level.named * level.unit;
+      }
       if (tall > level.from || tall < level.to) continue;
       let pieces = this.#alive.get(level.id);
       if (!pieces) {
@@ -74,7 +81,7 @@ export class Depths {
         this.#alive.set(level.id, pieces);
       }
       const ink = grows(level.from, level.from / 2.2, tall) * grows(level.to, level.to * 3, tall);
-      parts.push({ level, pieces: pieces({ px, tall, turn, sec, dt, dark }), px, ink });
+      parts.push({ level, pieces: pieces({ px, tall, wide: page[0] / px, turn, sec, dt, dark }), px, ink });
       for (const w of level.words ?? []) {
         const ink = grows(w.from, w.from / 1.5, tall) * grows(w.to, w.to * 1.5, tall);
         const v = turned(turn, w.at);

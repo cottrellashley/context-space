@@ -1,5 +1,5 @@
 import { BENDS, type Bend, type Lay, MAPPING } from './mapping.ts';
-import type { Grains, Line, Many, Piece, Skin, Solid, Tint, Wash } from './parts.ts';
+import type { Grains, Line, Many, Piece, Real, Skin, Solid, Tint, Wash } from './parts.ts';
 import { COPY, GRAIN } from './parts.ts';
 import { type Shape, STRIDE } from './shapes.ts';
 import { type Mat, STILL, type Vec } from './space.ts';
@@ -161,11 +161,31 @@ interface Held {
   count: number;
 }
 
-const tint = (washes: Surface['washes'], t: Tint): Colour => {
-  if (typeof t === 'string') return washes[t];
-  const [a, b, u] = [washes[t[0]], washes[t[1]], t[2]];
-  return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u];
-};
+const REAL = new Map<string, Colour>();
+/** So much of a real colour is left on the blackboard, where things are lit by less. */
+const LIT = 0.5;
+function one({ washes, dark }: Surface, t: Wash | Real): Colour {
+  if (t[0] !== '#') return washes[t as Wash];
+  const key = dark ? t : `${t} on paper`;
+  let c = REAL.get(key);
+  if (!c) {
+    const [r, g, b] = [1, 3, 5].map((i) => Number.parseInt(t.slice(i, i + 2), 16) / 255) as [
+      number,
+      number,
+      number,
+    ];
+    c = dark ? mixed(washes.paper, [r, g, b], LIT) : [r, g, b];
+    REAL.set(key, c);
+  }
+  return c;
+}
+const mixed = (a: Colour, b: Colour, u: number): Colour => [
+  a[0] + (b[0] - a[0]) * u,
+  a[1] + (b[1] - a[1]) * u,
+  a[2] + (b[2] - a[2]) * u,
+];
+const tint = (surface: Surface, t: Tint): Colour =>
+  typeof t === 'string' ? one(surface, t) : mixed(one(surface, t[0]), one(surface, t[1]), t[2]);
 
 /** Draws everything that is solid, and the field behind it, on one canvas and with one depth. */
 export class Engraver {
@@ -497,7 +517,7 @@ export class Engraver {
         where: s.at ?? [0, 0, 0],
         size,
         own: s.turn ?? STILL,
-        wash: tint(w, s.wash),
+        wash: tint(this.#surface, s.wash),
         ink: lines[s.line ?? 'ink'],
         how: s.how ?? [0, 0, 0, 0],
         lamp: s.lamp ? [...s.lamp, 1] : [0, 0, 0, 0],
@@ -555,7 +575,7 @@ export class Engraver {
       true,
     );
     gl.useProgram(G.p);
-    this.#set(G, { ...place, wash: this.#surface.washes[g.wash], width: g.width ?? 1.3 });
+    this.#set(G, { ...place, wash: tint(this.#surface, g.wash), width: g.width ?? 1.3 });
     gl.depthMask(false);
     gl.bindVertexArray(v.vao);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP, 0, 4, v.count);

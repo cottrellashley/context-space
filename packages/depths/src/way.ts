@@ -1,0 +1,128 @@
+import { atomsOf, othersOf } from './forms/atoms.ts';
+import type { Matter } from './forms/matter.ts';
+import type { Level, Sure } from './level.ts';
+import { cloudOf, pull } from './levels/atom.ts';
+import type { Kind } from './levels/electrons.ts';
+import { nucleusOf, packed, proton } from './levels/nucleus.ts';
+import { quark } from './levels/quark.ts';
+import { planck, space } from './levels/space.ts';
+import { type Drawn, LOOKS } from './looks.ts';
+import type { Step } from './step.ts';
+
+/** How tall the page is when things come in, and how tall when the first of them gives its name, against their size. */
+const [FROM, NAMED] = [24, 3.2];
+/** Atoms are drawn in ångströms, from so tall a page to so tall a one. */
+const ATOMS = { unit: 1e-10, from: 36, to: 3.6 };
+
+const KINDS: Readonly<Record<string, Kind>> = {
+  hydrogen: 'H',
+  carbon: 'C',
+  nitrogen: 'N',
+  oxygen: 'O',
+  sodium: 'Na',
+  magnesium: 'Mg',
+  aluminium: 'Al',
+  silicon: 'Si',
+  phosphorus: 'P',
+  chlorine: 'Cl',
+  potassium: 'K',
+  calcium: 'Ca',
+  iron: 'Fe',
+};
+/** Below the nucleus it is the same in everything. */
+const BELOW: Readonly<Record<string, readonly Level[]>> = {
+  proton: [proton],
+  quark: [quark],
+  'below-the-quark': [space],
+  'planck-length': [planck],
+};
+const known = (step: Step): Sure =>
+  step.level === 'unknown' ? 'unknown' : step.sure === 'measured' ? 'measured' : 'drawn';
+const middle = ([least, most]: Step['across']): number => Math.sqrt(least * most);
+
+/** The steps from a thing down, by the part of each that the reader comes to. */
+export function chain(steps: readonly Step[], made: string): readonly Step[] {
+  const all = new Map(steps.map((s) => [s.id, s]));
+  const way: Step[] = [];
+  for (let s = all.get(made); s && !way.includes(s); s = all.get(s.parts.find((p) => p.way)?.of ?? ''))
+    way.push(s);
+  return way;
+}
+
+/** Everything that a reader goes through who goes into something, from the thing itself down to the Planck length. */
+export function wayDown(
+  steps: readonly Step[],
+  made: string,
+  looks: Readonly<Record<string, Drawn>> = LOOKS,
+): readonly Level[] {
+  const levels: Level[] = [];
+  let matter: Matter | undefined;
+  /** What is drawn at each size, so that the one before stays until the next is there. */
+  const draw = (level: Omit<Level, 'name' | 'say' | 'sure' | 'named'>): void => {
+    levels.push({ ...level, name: '', say: '', sure: 'drawn', named: 0 });
+  };
+  const way = chain(steps, made);
+  way.forEach((step, i) => {
+    const { id, name, say } = step;
+    const sure = known(step);
+    const size = middle(step.across);
+    const own = looks[id];
+    const key = `depths/${made}/${id}`;
+    if (step.level === 'atom') {
+      const kind = KINDS[id.split('-')[0]!]!;
+      const its = matter?.kind === kind ? matter : undefined;
+      levels.push(
+        {
+          ...cloudOf({ kind, name, say, bonds: its?.bonds ?? [], others: its ? othersOf(its) : () => [] }),
+          sure,
+        },
+        pull,
+      );
+      return;
+    }
+    if (step.level === 'nucleus') {
+      const count = (what: string): number => step.parts.find((p) => p.of === what)?.many[0] ?? 0;
+      levels.push({ ...nucleusOf({ name, say, ...packed(count('proton'), count('neutron')) }), sure });
+      return;
+    }
+    const hand = BELOW[id] ?? (own && 'hand' in own ? own.hand : undefined);
+    if (hand) {
+      levels.push(...hand.map((l, k) => (k ? { ...l, named: 0 } : { ...l, name, say, sure })));
+      return;
+    }
+    // its name comes when one of them fills a good part of the page
+    levels.push({
+      ...{ id: `${key}/name`, name, say, sure, unit: size, from: NAMED, to: NAMED, named: NAMED },
+      begin: () => () => [],
+    });
+    for (const [n, look] of ((own ?? []) as Extract<Drawn, readonly unknown[]>).entries()) {
+      if ('atoms' in look) {
+        const its = look.atoms();
+        matter = its;
+        const form = atomsOf(its);
+        draw({
+          ...{ id: `${key}/atoms`, unit: ATOMS.unit, from: look.from ?? ATOMS.from, to: look.to ?? ATOMS.to },
+          begin: (seed) => form({ id: `${key}/atoms/${seed}`, seed, next: 1 }),
+        });
+        continue;
+      }
+      const next = middle((way[i + 1] ?? step).across) / size;
+      draw({
+        ...{ id: `${key}/${n}`, unit: size, from: look.from ?? FROM, to: look.to ?? 0 },
+        begin: (seed) => look.form({ id: `${key}/${n}/${seed}`, seed, next }),
+      });
+    }
+  });
+  return lasting(levels);
+}
+
+/** Lets each level that does not say how long it is there stay until the next one is there in full. */
+function lasting(levels: readonly Level[]): Level[] {
+  return levels.map((level, i) => {
+    if (level.to || !level.from) return level;
+    const next = levels.slice(i + 1).find((l) => l.from > l.to);
+    if (!next) return level;
+    const there = (next.unit * next.from) / 2.2;
+    return { ...level, to: Math.min(0.3, (0.9 * there) / (3 * level.unit)) };
+  });
+}
