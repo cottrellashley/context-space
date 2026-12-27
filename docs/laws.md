@@ -12,6 +12,8 @@ This is a living document. [vision.md](vision.md) says what the platform is for 
 
 Everything below follows from these two statements.
 
+**The ultimate goal** is that every place and every asset has the clearest and most striking moving picture that can be made of it, at every date of its life. New York is a small Dutch town in 1660 and a vast city today, and a person can watch the one become the other. That takes many hands and a long time. So the core has to be good enough, and general enough, that a contributor adds only assets and data and never has to think about the engine.
+
 The project has two halves of equal weight, and they share the same assets.
 
 - **The universe** shows things in their place and time. A person travels to them.
@@ -50,7 +52,7 @@ There are two boundaries, and they are different in kind.
 | U3 | The view decides what can be seen and what can be chosen, and nothing else does. An asset or a piece of data appears when the view is inside its region of place, scale and time, and the lens lets it through. Coming closer brings out more of what matters there. | For any view, a script can list what should be visible. The screen shows exactly that, and every asset it shows opens with a click. | Settled, C24 |
 | U4 | Any new data can be put into the system by giving it coordinates. A new asset, story or lens needs no change to the engine. | Add a person nobody prepared for, using only a data file. They are there at the right dates, places and scales. | Settled, C23 |
 | U5 | Every asset has tags that say what it is. Lenses, the mini-map and the pages all choose by tag. | Tag one new asset "human" and nothing else. It appears wherever humans are shown, and nowhere has to be told about it. | Settled, C33 |
-| U6 | An asset is added by handing in one filled-in recipe. It can bring its own pages, simulations and forms with it, beside those that the engine already has. | Someone who has never seen the engine adds an asset from the recipe alone. If something is missing, they are told what. | Settled, C34 |
+| U6 | A contributor adds assets and data, and never has to understand the engine. An asset is handed in as one filled-in recipe. It can bring its own pages, simulations and forms with it, beside those that the engine already has. | Someone who has never seen the engine's code adds an asset from the recipe alone, without changing a line of that code. It takes its right place in the block. If something is missing, they are told what. | Settled, C34, C50 |
 
 ## The pages
 
@@ -225,6 +227,8 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | A7 | Every asset knows what matters most about it, and keeps that when it is small. | Shrink it until it is tiny. It can still be recognised, and still shows what it is doing. | Settled |
 | A9 | Every kind of asset gets the same level of care. Cells, animals, brains, cities and mathematical objects match the planets. | Put one asset from each region side by side. None looks like it had less attention. | Settled |
 | A10 | Every fact has a source, or is marked as a guess. That includes what lessons teach and the order of events in a story. | A script lists the source of every date, size and phase, and every statement in a lesson. | Settled |
+| A11 | A place or a thing is shown changing through its whole life, and not as one picture that stands for all dates. | Stay over New York and move from 1600 to today. The settlement appears, and the town grows into the city, street by street where that is known. At no date does it look like another age. | Settled, C11 |
+| A12 | Each place and asset gets the clearest and most striking moving picture we can make of it. It can be replaced by a better one at any time, without touching anything else. | Swap one asset's form for a better one. Every record, page and link that uses it still works. | Settled, C11, C23 |
 
 ## Stories
 
@@ -372,6 +376,7 @@ Each of these needs a decision or a working model before the rebuild.
 | C47 | Nothing a visitor does changes the universe (U8). But every asset is to respond to them (W4, I1). | Let the response be in how a thing is shown: its light, its lines, how far it opens and which way it is turned. What it is, and where it is at that date, never answer to a visitor. |
 | C48 | The whole universe has one state at each date (U7). But the block universe is an idea from relativity, which says that no single "now" is shared by everybody. | Use the age of the universe as the date, as cosmologists do. Show each thing as it was at that date, and not as its light reaches us later. Explain this on a page. The block is how this world is built. The site does not claim that the future is really fixed (M8). |
 | C49 | A person can change the place they are zooming in on (U8). But they choose from a short list and do not fly freely (N1, N2). | Keep the short list for space. On the Earth, let any place be chosen as well as any record, because every place has a state at every date. The owner has not been asked about this yet. |
+| C50 | Any contributor can add to the world (U6). But it must all look made by one hand (Q1), and be true (A10). | Give contributors finished parts to build with, and one clear example of each kind. Let a script check the facts, the sources and the speed, and show the asset in its place before anyone reviews it. Then a person looks at every one before it goes in. |
 
 ## Open questions
 
@@ -419,7 +424,7 @@ The missing numbers were answered. Plates and lessons open as side pages (B1, B2
 ### About the records
 
 34. **Where does the data come from?** [Wikidata](https://en.wikipedia.org/wiki/Wikidata) is the obvious start. It is free to use without conditions, and it already holds things with dates, links and references. How complete its places and movements are has to be tested. Wikipedia can be a source for facts, but its wording is not copied. The data set of Founders Online does not allow commercial use, so it is linked to and not copied.
-35. **Who can add a record, and who checks it?** It could be only the project, invited people or everyone. One proposal is that most records are brought in from open data, and people correct the ones that matter.
+35. **Who checks what contributors add?** Contributors are meant to add assets and data (U6). Whether that is open to everyone or by invitation at first, and who reviews it, is not decided. One proposal is that most records are brought in from open data, and people correct the ones that matter.
 36. **How close can a visitor get to a person from history?** They could be a mark moving over the Earth, or a figure in a room.
 37. **Are living people included?** Following somebody's movements is a different matter while they are alive. The suggestion is to leave them out at first.
 38. **How much is there to read?** Each record could have a line, a page or a full article.
@@ -518,3 +523,4 @@ Seven conflicts were settled. Time follows what is in view (T6), which answers C
 | 27 December 2026 | Brought back the top bar and the original lesson pages, with the one mini-map at the top right of a page (P6 to P8, N14). Added C44 and C45 |
 | 27 December 2026 | Made the block universe the central idea (U7, U8). Every asset has a region of place, scale and time, and appears when the view is inside it (U2, U3). Rewrote U1, A3, O10, O17, I3 and C5 to agree with it, folded in W6 and settled C22. Added C46 to C49 and question 50 |
 | 27 December 2026 | Made it for browsers on a computer only, for now (Q7). Moved the ideas for phones to [Set aside for mobile](#set-aside-for-mobile), settled C31 and C39, and rewrote Q5, W8, I6 and C38 |
+| 27 December 2026 | Wrote down the ultimate goal: the best moving picture of every place and asset through its whole life, and a core that contributors never have to think about (U6, A11, A12). Added C50 |

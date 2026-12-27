@@ -8,6 +8,14 @@ The Human Knowledge Project is an encyclopaedia of human knowledge with a game e
 
 The deeper aim is to work human curiosity so hard that people break out of the boundaries between knowledge domains. Someone who comes for physics should find themselves in music or biology without noticing a border.
 
+### What that means in the end
+
+Every place and every asset gets the clearest and most striking moving picture that can be made of it, at every date of its life. New York is a small Dutch town in 1660 and a vast city today. You should be able to stay over it, move through time, and watch the one become the other.
+
+No small group can make all of that. So the engine and the core have to be so well made, and so general, that any contributor can add to the world without thinking about them. They bring an asset and its data, and it takes its place in the universe. This will take time, and the world is meant to keep growing for years.
+
+### What the goal asks for
+
 Each part of the goal asks for something specific:
 
 | Part of the goal | What it commits the platform to |

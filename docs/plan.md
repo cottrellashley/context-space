@@ -11,7 +11,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 2. **Agree the laws.** Each reaction is written down as a law that can be tested.
    - Done when no conflict is open and the owner has agreed to the laws. The rebuild does not start before that.
 3. **Build the engine core from scratch.** It is a block universe: given any date, it returns the state of everything, without playing through what came before. On top of that is one view (scale, time, the chosen object and the lens), assets with coordinates, the clock, the camera, 3D rendering, lenses, phases, physics and the field. It serves the universe, the map and the world of the mind. Only code and data that proved themselves are carried over.
-   - Done when any date gives the same universe from whichever side it is reached, when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on an ordinary laptop.
+   - Done when any date gives the same universe from whichever side it is reached, when a new asset appears at its right time and place from a filled-in recipe alone, with its tags and a page, when someone who has never seen the engine's code can add one, and a person can zoom from a galaxy to an object on the Earth and back without a break, smoothly, on an ordinary laptop.
 4. **Prove it on the Earth, from continents to one life.** The view is centred on the Earth, and opens out to the young Solar System before the Earth exists. One Earth carries the moving continents, the rise and fall of nations, and the life of Benjamin Franklin. The speed of time follows the view, and the first lens is civilisations.
    - Done when all three can be watched at a speed that suits them, his path can be followed from Boston to Philadelphia by way of London and Paris, and someone else can be followed away from Albany.
 5. **Finish one of each kind.** A planet, a star with its whole life, a cell, an animal, a brain, a city, a person, an event and a mathematical object, all to the same standard and each able to take its facts from a record.
@@ -19,7 +19,8 @@ The first two stages settle what is wanted, using previews that will be thrown a
 6. **Build the mini-map over the same records.** It is one small chart at the bottom right, with scale and complexity clearly shown, the field behind and the mind as its sky. It holds types, each opening a disc of kinds that is true to the date, and choosing one moves the main view there.
    - Done when two stories run at once with a live switch, and any asset with a place leads into the universe and back without a cut.
 7. **Fill the world with data.** In space, the short list of chosen things is finished, each with its history and something to read. On the Earth, records come in by kind, and each new lens brings its own. Chosen places get hand-made detail.
-   - Done when a kind can be added without a change to the engine, and what is unknown is marked. After that it keeps growing.
+   - New York comes first among the cities, from a small town to today, as the example for contributors to follow.
+   - Done when a kind can be added without a change to the engine, when a contributor from outside has added a place with only assets and data, and what is unknown is marked. After that it keeps growing.
 8. **Bring in the pages.** They are half of the project and work as a website of their own. The top bar and the original lesson layout come back first, with the one mini-map at the top right. What surrounds the lessons is designed again so that it is far more intuitive, and that design is agreed before it is built. They also open beside the universe as side pages. Plates open on their map, and records lead to the lessons that explain them. Tangent vectors becomes the first lesson in the new pattern, approved before any other lesson changes. Newton's laws follows, as the first lesson with a simulation that is shared with the open world. Then comes committing to a path. Saved progress and old addresses carry over.
    - Done when a new person gets from home to a lesson in three clicks and back up in two.
 9. **Open the mind, with mathematics inside it.** It can be open beside the universe, with no limits on either, and the concept in view joins them. The first thing shown passing between them goes through one sense. Mathematics opens as a map inside the mind in the same step, with mathematical physics joined to the universe. The kite comes first with all three sides, and then the electron and pi with no new code. Ideas are linked to the people and places they came from.
@@ -58,7 +59,7 @@ The first two stages settle what is wanted, using previews that will be thrown a
 | --- | --- |
 | Who is it for first? | Curious adults and older teenagers. The full text in each lesson serves people who know more. |
 | Do people need an account? | Not at first. Progress is saved on the person's own device. |
-| Which licence covers the code and text? | Choose before inviting contributors. None has been chosen yet. |
+| Which licence covers the code and text? | Choose before inviting contributors, because the core is being built for them. None has been chosen yet. |
 
 ## Rules that hold throughout
 
