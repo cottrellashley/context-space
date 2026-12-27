@@ -61,21 +61,16 @@ export const writeLock = ({ sets }: Where, lock: Lock): void => {
   writeFileSync(join(sets, 'lock.json'), `${JSON.stringify(sorted, null, 2)}\n`);
 };
 
-/** Puts several sets into one, to go into the same pack. */
+/** Puts several sets side by side, to go into the same pack. */
 export function bind(all: readonly Made[]): Contents {
   const [sorts, names, areas] = [[] as Sort[], [] as string[], [] as string[]];
   const records: Made['records'][number][] = [];
-  const byFrame = new Map<string, Pieces[]>();
+  const pieces: Pieces[] = [];
   for (const m of all) {
     const [sort, name, area, key] = [sorts.length, names.length, areas.length, records.length];
     for (const p of m.pieces) {
-      const list = byFrame.get(p.frame) ?? [];
-      byFrame.set(p.frame, list);
-      list.push({
-        ...p,
-        key: p.key.map((k) => k + key),
-        sort: p.sort.map((s) => s + sort),
-        name: p.name.map((n) => n + name),
+      pieces.push({
+        ...{ ...p, sort: p.sort + sort, key: p.key.map((k) => k + key), name: p.name.map((n) => n + name) },
         ...(p.area && { area: p.area.map((a) => (a ? a + area : 0)) }),
       });
     }
@@ -86,36 +81,8 @@ export function bind(all: readonly Made[]): Contents {
   }
   const moved = Object.assign({}, ...all.map((m) => m.moved));
   return {
-    ...{ sets: all.map((m) => m.about), sorts, names, areas, records },
+    ...{ sets: all.map((m) => m.about), sorts, names, areas, pieces, records },
     ...(Object.keys(moved).length && { moved }),
-    pieces: [...byFrame.values()].map(joined),
-  };
-}
-
-type Numbers = Float64Array | Float32Array | Uint32Array | Uint16Array | Uint8Array;
-function together<T extends Numbers>(lists: readonly T[]): T {
-  const out = new (lists[0]!.constructor as new (n: number) => T)(lists.reduce((n, l) => n + l.length, 0));
-  let at = 0;
-  for (const l of lists) {
-    out.set(l, at);
-    at += l.length;
-  }
-  return out;
-}
-function joined(all: readonly Pieces[]): Pieces {
-  if (all.length === 1) return all[0]!;
-  const of = <T extends Numbers>(get: (p: Pieces) => T): T => together(all.map(get));
-  const gap = (p: Pieces): Float32Array => new Float32Array(p.from.length).fill(Number.NaN);
-  const words = [...new Set(all.flatMap((p) => Object.keys(p.numbers)))];
-  return {
-    ...{ frame: all[0]!.frame, place: of((p) => p.place), from: of((p) => p.from), to: of((p) => p.to) },
-    ...(all.some((p) => p.by) && { by: of((p) => p.by ?? p.place) }),
-    ...{ radius: of((p) => p.radius), rank: of((p) => p.rank), over: of((p) => p.over) },
-    ...(all.some((p) => p.close) && { close: of((p) => p.close ?? new Float32Array(p.from.length)) }),
-    ...{ key: of((p) => p.key), sort: of((p) => p.sort), role: of((p) => p.role), name: of((p) => p.name) },
-    ...(all.some((p) => p.area) && { area: of((p) => p.area ?? new Uint32Array(p.from.length)) }),
-    ...(all.some((p) => p.value) && { value: of((p) => p.value ?? gap(p)) }),
-    numbers: Object.fromEntries(words.map((w) => [w, of((p) => p.numbers[w] ?? gap(p))])),
   };
 }
 

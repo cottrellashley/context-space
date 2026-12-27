@@ -404,7 +404,7 @@ function onGround(lon: number, lat: number, up: number, [equator, pole]: readonl
 
 const apart = (a: Vec3, b: Vec3): number => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
-/** Lists that grow, for the pieces of one frame. */
+/** Lists that grow, for the pieces of one kind in one frame. */
 class Growing {
   readonly place: number[] = [];
   readonly by: number[] = [];
@@ -412,14 +412,17 @@ class Growing {
   readonly to: number[] = [];
   readonly radius: number[] = [];
   readonly key: number[] = [];
-  readonly sort: number[] = [];
   readonly role: number[] = [];
   readonly name: number[] = [];
   readonly area: number[] = [];
   readonly value: number[] = [];
   readonly numbers: readonly number[][];
   moves = false;
-  constructor(many: number) {
+  readonly frame: string;
+  readonly sort: number;
+  constructor(frame: string, sort: number, many: number) {
+    this.frame = frame;
+    this.sort = sort;
     this.numbers = Array.from({ length: many }, () => []);
   }
 }
@@ -457,7 +460,7 @@ function build(
     if (!areaAt.has(place)) areaAt.set(place, areas.push(place));
     return areaAt.get(place)!;
   };
-  const byFrame = new Map<string, Growing>();
+  const groups = new Map<string, Growing>();
   const records: Kept[] = [];
   const seen = seenFrom(thing, drafts, way);
   drafts.forEach((d, key) => {
@@ -481,8 +484,9 @@ function build(
       steps.forEach((s, i) => {
         const spot = s.spots[role];
         if (!spot) return;
-        const g = byFrame.get(spot.in) ?? new Growing(words.length);
-        byFrame.set(spot.in, g);
+        const group = `${spot.in} ${sort}`;
+        const g = groups.get(group) ?? new Growing(spot.in, sort, words.length);
+        groups.set(group, g);
         const next = way === 'moves' ? steps[i + 1]?.spots[role] : undefined;
         const round = !!frames.get(spot.in)?.radii;
         const parts = next && round ? Math.ceil(apart(spot.at, next.at) / PART) || 1 : 1;
@@ -499,7 +503,6 @@ function build(
           g.to.push(parts > 1 ? s.from + (long * (k + 1)) / parts : ends[i]!);
           g.radius.push(spot.radius);
           g.key.push(key);
-          g.sort.push(sort);
           g.role.push(role);
           g.name.push(nameAt.get(d.name)!);
           g.area.push(outlined && !role ? areaOf(id) : spot.outlined ? areaOf(spot.place!) : 0);
@@ -539,7 +542,8 @@ function build(
     if (at.length) places.set(id, at);
   });
 
-  const pieces = [...byFrame].map(([frame, g]): Pieces => {
+  const pieces = [...groups.values()].map((g): Pieces => {
+    const { frame, sort } = g;
     const see = (list: Float32Array | undefined): Float32Array | undefined =>
       list && Float32Array.from(g.key, (k) => list[k]!);
     // roles of one record can lie in places of different sizes, so a place without a rank of its own gets it here
@@ -551,6 +555,7 @@ function build(
     return {
       ...{
         frame,
+        sort,
         place: Float64Array.from(g.place),
         from: Float64Array.from(g.from),
         to: Float64Array.from(g.to),
@@ -558,7 +563,7 @@ function build(
       ...(g.moves && { by: Float64Array.from(g.by) }),
       ...{ radius: Float32Array.from(g.radius), rank, over: see(seen.over)! },
       ...(close?.some((v) => v > 0) && { close }),
-      ...{ key: Uint32Array.from(g.key), sort: Uint16Array.from(g.sort), role: Uint8Array.from(g.role) },
+      ...{ key: Uint32Array.from(g.key), role: Uint8Array.from(g.role) },
       name: Uint32Array.from(g.name),
       ...(areas.length && { area: Uint32Array.from(g.area) }),
       ...(measure && { value: Float32Array.from(g.value) }),

@@ -16,9 +16,14 @@ import {
   type TileHead,
 } from './files.ts';
 
-/** Any number of pieces of one frame, as columns. A piece is one thing, or one part of its way, for one stretch of time. */
+/**
+ * Any number of pieces of one kind in one frame, as columns. A piece is one thing, or one part of its way, for one stretch
+ * of time.
+ */
 export interface Pieces {
   readonly frame: string;
+  /** Which of the sorts of the pack they are. */
+  readonly sort: number;
   /** Three for each piece, in metres along the axes of the frame. */
   readonly place: Float64Array;
   /** Where it is at the end of its time, if it moves. */
@@ -32,7 +37,6 @@ export interface Pieces {
   readonly close?: Float32Array;
   readonly over: Float32Array;
   readonly key: Uint32Array;
-  readonly sort: Uint16Array;
   readonly role: Uint8Array;
   readonly name: Uint32Array;
   /** The place with an outline that it lies in, counted from 1, or 0. */
@@ -44,6 +48,7 @@ export interface Pieces {
 /** What the directory has to know of a tile. */
 export interface TileLine {
   readonly frame: string;
+  readonly sort: number;
   readonly box: Float64Array;
   readonly rank: number;
   readonly over: number;
@@ -229,7 +234,7 @@ async function tile(
     name[k] = numbered(said, p.name[i]!);
     if (p.area?.[i]) area[k] = numbered(lies, p.area[i]!) + 1;
   });
-  const [reach, role, sort] = [pick(p.radius), pick(p.role), pick(p.sort)];
+  const [reach, role] = [pick(p.radius), pick(p.role)];
   const more: Columns = {};
   if (p.value) more.value = pick(p.value);
   for (const [word, all] of Object.entries(p.numbers)) more[word] = pick(all);
@@ -240,7 +245,7 @@ async function tile(
   const moves = by?.some((v, k) => v !== place[k]);
   const [half, half2, half3] = [box[4]! - box[0]!, box[5]! - box[1]!, box[6]! - box[2]!];
   const columns: Columns = {
-    ...{ place, since, until, widestOf, key, over, sort, name },
+    ...{ place, since, until, widestOf, key, over, name },
     ...(closestOf?.some(Boolean) && { closestOf }),
     ...(reach.some(Boolean) && { radius: reach }),
     ...(role.some(Boolean) && { role }),
@@ -253,7 +258,7 @@ async function tile(
   const most = (a: Float32Array): number => a.reduce((x, y) => Math.max(x, y));
   const [rank, slow] = [most(widestOf), most(over)];
   const head: TileHead = {
-    ...{ frame: p.frame, middle, radius, epoch, count: n },
+    ...{ frame: p.frame, sort: p.sort, middle, radius, epoch, count: n },
     ...{ closest: closestOf ? least(closestOf) : 0, widest: rank },
     ...{ from: ended(box[3]!), to: ended(box[7]!) },
   };
@@ -264,7 +269,7 @@ async function tile(
       areas: [...lies.keys()].map((a) => areas[a - 1]!),
     }),
   ]);
-  return { data, words, line: { frame: p.frame, box, count: n, rank, over: slow } };
+  return { data, words, line: { frame: p.frame, sort: p.sort, box, count: n, rank, over: slow } };
 }
 
 const bits = new DataView(new ArrayBuffer(4));
@@ -310,6 +315,7 @@ export async function makeDirectory(
         over: new Float32Array(n),
         count: new Uint32Array(n),
         pack: new Uint32Array(n),
+        sort: new Uint16Array(n),
         at: new Float64Array(n),
         size: new Uint32Array(n),
         names: new Uint32Array(n),
@@ -327,6 +333,7 @@ export async function makeDirectory(
         page.over[i] = v.over;
         page.count[i] = v.count;
         page.pack[i] = pack;
+        page.sort[i] = v.sort;
         page.at[i] = v.at;
         page.size[i] = v.size;
         page.names[i] = v.names;
@@ -335,7 +342,13 @@ export async function makeDirectory(
       c.own.forEach((k, i) => void set(i, all[k]!.line.box, all[k]!.line, all[k]!.pack, 0));
       under.forEach(({ cut: u, spot: [at, size] }, i) => {
         const tiles = u.count;
-        set(c.own.length + i, u.all, { rank: u.rank, over: u.over, count: tiles, at, size, names: 0 }, 0, 1);
+        set(
+          c.own.length + i,
+          u.all,
+          { rank: u.rank, over: u.over, count: tiles, sort: 0, at, size, names: 0 },
+          0,
+          1,
+        );
       });
       return roll.add(await shrink(writeColumns({}, page)));
     };

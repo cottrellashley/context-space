@@ -37,6 +37,8 @@ export const lookAt = (e: Event, frame: Globe, { stretch = 0, pace = 0 } = {}): 
 export interface Line {
   readonly page: boolean;
   readonly pack: number;
+  /** Which of the sorts of the pack a tile holds. */
+  readonly sort: number;
   readonly spot: Spot;
   readonly names: number;
   readonly count: number;
@@ -60,16 +62,18 @@ export interface Want {
   readonly worth: number;
 }
 
-export type Get = (file: string, spot: Spot | undefined) => Promise<Uint8Array>;
+export type Get = (file: string, spot?: Spot, stop?: AbortSignal) => Promise<Uint8Array>;
 
 /** Fetches parts of files that lie in one folder. A server that cannot send a part sends all of it, once. */
 export function getFrom(folder: string): Get {
   const whole = new Map<string, Promise<Uint8Array>>();
-  return async (file, spot) => {
+  return async (file, spot, stop) => {
     const kept = await whole.get(file);
     if (kept && spot) return kept.subarray(spot[0], spot[0] + spot[1]);
-    const headers = spot && { Range: `bytes=${spot[0]}-${spot[0] + spot[1] - 1}` };
-    const answer = await fetch(`${folder}/${file}`, headers && { headers });
+    const answer = await fetch(`${folder}/${file}`, {
+      ...(spot && { headers: { Range: `bytes=${spot[0]}-${spot[0] + spot[1] - 1}` } }),
+      ...(stop && { signal: stop }),
+    });
     if (!answer.ok) throw new Error(`${file}: ${answer.status}`);
     const bytes = new Uint8Array(await answer.arrayBuffer());
     if (!spot || answer.status === 206) return bytes;
@@ -106,24 +110,25 @@ export class Block {
   }
   static async open(folder: string): Promise<Block> {
     const get = getFrom(folder);
-    return new Block(JSON.parse(new TextDecoder().decode(await get('block.json', undefined))), get);
+    return new Block(JSON.parse(new TextDecoder().decode(await get('block.json'))), get);
   }
 
-  async #fetch(file: string, spot: Spot): Promise<Uint8Array> {
+  async #fetch(file: string, spot: Spot, stop?: AbortSignal): Promise<Uint8Array> {
     this.spent.requests++;
     this.spent.bytes += spot[1];
-    return this.#get(file, spot);
+    return this.#get(file, spot, stop);
   }
 
   /**
    * What a view needs and does not have yet, with what it would miss most at the front. Give it the events that lie ahead
-   * as well, the nearest first. It only looks at what is in memory and can be asked in every picture.
+   * as well, the nearest first. It only looks at what is in memory and can be asked in every picture. With `all`, it names
+   * the tiles that are here as well.
    */
-  want(views: readonly Look[]): readonly Want[] {
+  want(views: readonly Look[], { all = false } = {}): readonly Want[] {
     const wants = new Map<string, Want>();
     views.forEach((view, i) => {
       this.#walk(view, (id, line, worth) => {
-        if (this.#tiles.has(id)) return;
+        if (!all && this.#tiles.has(id)) return;
         const w = worth / (1 + i);
         if (w > (wants.get(id)?.worth ?? 0)) wants.set(id, { id, line, worth: w });
       });
@@ -146,7 +151,16 @@ export class Block {
     const root = this.file.frames[view.in];
     if (!root) return;
     const reach = view.across * 0.75;
-    const top: Line = { page: true, pack: 0, spot: root, names: 0, count: 0, rank: Infinity, over: Infinity };
+    const top: Line = {
+      page: true,
+      pack: 0,
+      sort: 0,
+      spot: root,
+      names: 0,
+      count: 0,
+      rank: Infinity,
+      over: Infinity,
+    };
     const go = (line: Line, worth: number): void => {
       const id = idOf(this.file.directory, line.spot);
       const page = this.#pages.get(id);
@@ -185,6 +199,7 @@ export class Block {
         lines: Array.from(c.rank!, (rank, i) => ({
           page: of('page', i) === 1,
           pack: of('pack', i),
+          sort: of('sort', i),
           spot: [of('at', i), of('size', i)],
           names: of('names', i),
           count: of('count', i),
@@ -194,9 +209,13 @@ export class Block {
       });
       return;
     }
-    const file = this.file.packs[line.pack]!.file;
-    const { head, columns } = readColumns<TileHead>(await grow(await this.#fetch(file, line.spot)));
-    this.#tiles.set(id, { id, pack: line.pack, line, head, columns: columns as Columns as TileColumns });
+    this.#tiles.set(id, await this.read({ id, line }));
+  }
+  /** Fetches a tile for somebody who keeps it. It is not kept here. */
+  async read({ id, line }: Pick<Want, 'id' | 'line'>, stop?: AbortSignal): Promise<Loaded> {
+    const bytes = await this.#fetch(this.file.packs[line.pack]!.file, line.spot, stop);
+    const { head, columns } = readColumns<TileHead>(await grow(bytes));
+    return { id, pack: line.pack, line, head, columns: columns as Columns as TileColumns };
   }
 
   /** Fetches all that a view needs. A page of its own can use this. The engine asks for a little at a time instead. */
@@ -232,10 +251,10 @@ export class Block {
     }
     return head;
   }
-  async sortOf(tile: Loaded, i: number): Promise<Sort & { readonly about: SetAbout }> {
-    const head = await this.head(tile.pack);
-    const sort = head.sorts[tile.columns.sort![i]!]!;
-    return { ...sort, about: head.sets.find((s) => s.id === sort.set)! };
+  async sortOf({ pack, sort }: Line): Promise<Sort & { readonly about: SetAbout }> {
+    const head = await this.head(pack);
+    const one = head.sorts[sort]!;
+    return { ...one, about: head.sets.find((s) => s.id === one.set)! };
   }
   /** What the pieces of a tile are called, and which places they lie in. */
   words(tile: Loaded): Promise<TileWords> {

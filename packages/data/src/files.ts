@@ -37,7 +37,7 @@ export interface BlockFile {
 
 export const ROLES: readonly Role[] = ['at', 'from', 'to', 'about', 'made'];
 
-/** What a piece is: which set it is from and which kind of thing. Pieces name it by its number. */
+/** Which set something is from, and which kind of thing it is. All that lies in one tile is of the same sort. */
 export interface Sort {
   readonly set: string;
   readonly kind: string;
@@ -93,6 +93,8 @@ export interface PackHead {
 /** The head of a tile. The numbers are in its columns. */
 export interface TileHead {
   readonly frame: string;
+  /** Its place in the list of sorts of the pack. */
+  readonly sort: number;
   /** In metres along the axes of the frame. Places in the tile are measured from here. */
   readonly middle: Vec3;
   readonly radius: number;

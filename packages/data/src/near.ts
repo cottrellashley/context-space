@@ -115,18 +115,17 @@ export async function near(
   for (const { t, i, far: least, gap, area } of close) {
     const far = (area === undefined ? undefined : toArea.get(area)) ?? least;
     if (far > view.across / 2) continue;
-    const { sorts, sets } = await block.head(t.pack);
     const { columns: c, head } = t;
     const radius = c.radius?.[i] ?? 0;
-    const sort = sorts[c.sort![i]!]!;
+    const { about, ...sort } = await block.sortOf(t.line);
     const id = `${sort.set}|${sort.kind}`;
     let g = groups.get(id);
     if (!g) {
-      g = { about: sets.find((s) => s.id === sort.set)!, kind: sort.kind, all: new Map() };
+      g = { about, kind: sort.kind, all: new Map() };
       groups.set(id, g);
     }
     const found: Near = {
-      ...{ pack: t.pack, key: c.key[i]!, sort, about: g.about, role: ROLES[c.role?.[i] ?? 0]! },
+      ...{ pack: t.pack, key: c.key[i]!, sort, about, role: ROLES[c.role?.[i] ?? 0]! },
       ...{ far, gap, radius, from: c.since[i]! + head.epoch, to: c.until[i]! + head.epoch },
       ...{ rank: c.widestOf[i]!, near: nearness(view, far, gap, radius), ...(area && { area }) },
       ...(c.value && !Number.isNaN(c.value[i]!) && { value: c.value[i]! }),
