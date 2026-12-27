@@ -7,7 +7,7 @@ fn eddies(r: f32, phi: f32, zh: f32) -> array<vec4f, 2> {
   let o = octave(r); var a = vec4f(0.0); var b = vec4f(0.0); var ww = 0.0;
   for (var j = 0; j < 2; j++) {
     let wj = select(1.0 - o.y, o.y, j == 1); if (wj <= 0.0) { continue; }
-    for (var h = 0; h < 2; h++) {
+    for (var h = 0; h < SETS; h++) {
       let e = eddy(r, phi, i32(o.x) + j, h); let w = wj * e.w; if (w <= 0.0) { continue; }
       let q = vec3f(log(r) * 1.7 + e.seed, e.turn / TAU * 3.0, zh * 0.09 + e.seed * 3.7);
       let u = textureSampleLevel(noise, rep, q, 0.0);

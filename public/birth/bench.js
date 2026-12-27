@@ -1,29 +1,29 @@
 // A page to judge the look on. The engine will take its place: the look (look.js, wgsl) and the state (state.js) are what stay.
 import { makeLook } from './look.js';
-import { state, SPAN, LIFE, FIRST_SOLIDS } from './state.js';
+import { state, SPAN, FIRST_SOLIDS } from './state.js';
 
 const q = new URLSearchParams(location.search), num = (k, d) => (q.has(k) ? +q.get(k) : d), $ = (id) => document.getElementById(id);
 const canvas = $('c'), bare = q.has('bare');
 const B = window.bench = { years: num('m', 2.2) * 1e6, az: num('az', 118), el: num('el', 17), dist: num('d', 15), fov: num('fov', 48), focus: 'Sun', knobs: {}, sharp: num('dpr', 1), run: true, t: 0, drift: true };
-const want = { az: B.az, el: B.el, dist: B.dist, years: B.years }, clock = { turned: 5210, eddies: LIFE.map((_, k) => 700 + k * 13.7) }; B.want = want;
-let from = [0, 0, 0], blend = 1, S = state(B.years, clock);
+const want = { az: B.az, el: B.el, dist: B.dist, years: B.years }, still = { pace: 0, rest: 0.28, shutter: 0 }; B.want = want;
+let from = [0, 0, 0], blend = 1, S = state(B.years, still);
 const place = (n) => (n === 'Sun' ? [0, 0, 0] : S.planets.find((p) => p.name === n).pos);
 B.target = () => { const a = place(B.focus), f = blend * blend * (3 - 2 * blend); return a.map((x, i) => from[i] + (x - from[i]) * f); };
-B.eye = () => { const a = B.az * Math.PI / 180, e = B.el * Math.PI / 180, t = B.target(); return [t[0] + B.dist * Math.cos(e) * Math.cos(a), t[1] + B.dist * Math.cos(e) * Math.sin(a), t[2] + B.dist * Math.sin(e)]; };
-B.look_at = (n, dist) => { if (n === B.focus) return; from = B.target(); B.focus = n; blend = 0; want.dist = dist ?? (n === 'Sun' ? 15 : 2.2); };
+B.turn = () => (B.focus === 'Sun' ? 0 : S.planets.find((p) => p.name === B.focus).phase);
+B.eye = () => { const a = B.az * Math.PI / 180 + B.turn(), e = B.el * Math.PI / 180, t = B.target(); return [t[0] + B.dist * Math.cos(e) * Math.cos(a), t[1] + B.dist * Math.cos(e) * Math.sin(a), t[2] + B.dist * Math.sin(e)]; };
+B.look_at = (n, dist) => { if (n === B.focus) return; from = B.target(); const was = B.turn(); B.focus = n; const by = (was - B.turn()) * 180 / Math.PI; B.az += by; want.az += by; blend = 0; want.dist = dist ?? (n === 'Sun' ? 15 : 2.2); };
 B.go = (o) => { Object.assign(B, o); Object.assign(want, { az: B.az, el: B.el, dist: B.dist, years: B.years }); if (o.focus) blend = 1; };
 const fit = () => { const s = devicePixelRatio * B.sharp; B.look.resize(Math.round(innerWidth * s), Math.round(innerHeight * s)); };
 B.reload = async (source) => { B.look = await makeLook(canvas, { share: num('share', 0.5), time: q.has('time'), rays: num('rays', 0.5), source, trouble: fail }); fit(); };
 
-// At rest the date creeps on by an amount that suits the scale, and the disc turns as it truly did. Turns too quick to be seen
-// are slowed to one that can be. When the date is dragged the disc turns a little quicker, and never so fast that it smears.
-const whirl = 1.2e-6;
+// At rest the date creeps on by an amount that suits the scale, so the planets are seen going round as they did. Whoever follows
+// a planet goes round with it.
 function paint(dt) {
-  B.t += dt; const R = Math.hypot(...B.eye()), pace = 0.28 * Math.pow(Math.min(R, 40) / 15, 1.5), slid = want.years - B.years; const step = slid * (1 - Math.exp(-dt * 5));
-  B.years += step; clock.turned += dt * pace + step * whirl;
-  const on = dt * pace + Math.abs(step) * whirl; LIFE.forEach((l, k) => { clock.eddies[k] += Math.min(on / l, dt / 7); });
-  B.shown = { exposure: 140 * Math.pow(R / 15, 0.8) * (R > 15 ? Math.pow(R / 15, -0.25) : 1), ...B.knobs };
-  S = B.look.frame(B.years, { eye: B.eye(), target: B.target(), fov: B.fov }, B.t, B.shown, clock);
+  B.t += dt; const R = B.dist * Math.cos(B.el * Math.PI / 180) + place(B.focus).reduce((s, x) => Math.hypot(s, x), 0) * 0.5, rest = 0.28 * Math.pow(Math.max(0.3, Math.min(B.dist, 40)) / 15, 1.5);
+  const slid = want.years - B.years, step = Math.abs(slid) < 1e-3 ? slid : slid * (1 - Math.exp(-dt * (5 + 3 * Math.max(0, Math.min(4, 4 - Math.log10(Math.abs(slid)))))));
+  const on = B.held || want.years >= SPAN[1] ? 0 : dt * rest; want.years += on; B.years += step + on; B.going = { pace: (step + on) / dt, rest, shutter: dt };
+  B.shown = { exposure: 140 * Math.pow(B.dist / 15, 0.8) * (B.dist > 15 ? Math.pow(B.dist / 15, -0.25) : 1), ...B.knobs };
+  S = state(B.years, B.going); B.look.frame(B.years, { eye: B.eye(), target: B.target(), fov: B.fov, turn: B.turn() }, B.t, B.shown, B.going);
 }
 // Draws n pictures one after another, however slowly the browser is running the page, and says how long each took.
 B.step = async (n = 60, dt = 1 / 60) => { B.run = false; const a = performance.now(); for (let i = 0; i < n; i++) { paint(dt); if (i % 3 === 2) await B.look.dev.queue.onSubmittedWorkDone(); } await B.look.dev.queue.onSubmittedWorkDone(); if (B.look.ready()) canvas.classList.add('on'); words(); return (performance.now() - a) / n; };
@@ -45,10 +45,11 @@ function words() {
   $('scale').textContent = `${w < 1 ? w.toFixed(2) : w < 10 ? w.toFixed(1) : Math.round(w)} times as far across as the Earth is from the Sun`;
   const v = B.look.vp; if (!v) return; for (const b of names) {
     const p = place(b.id), k = p[0] * v[3] + p[1] * v[7] + p[2] * v[11] + v[15], x = (p[0] * v[0] + p[1] * v[4] + p[2] * v[8] + v[12]) / k, y = (p[0] * v[1] + p[1] * v[5] + p[2] * v[9] + v[13]) / k;
-    const there = k > 0 && Math.abs(x) < 1 && Math.abs(y) < 1 && b.id !== B.focus && (b.id === 'Sun' ? B.focus !== 'Sun' : S.planets.find((p) => p.name === b.id).glow > 4e-5 && B.dist < 60);
+    const there = k > 0 && Math.abs(x) < 1 && Math.abs(y) < 1 && b.id !== B.focus && (b.id === 'Sun' ? B.focus !== 'Sun' : S.planets.find((p) => p.name === b.id).glow > 4e-5 && B.dist < 60 && arcOf(b.id) < 0.02);
     b.hidden = !there; if (there) b.style.transform = `translate(${(x * 0.5 + 0.5) * innerWidth + 8}px, ${(0.5 - y * 0.5) * innerHeight - 30}px)`;
   }
 }
+const arcOf = (n) => (n === 'Sun' ? 0 : S.planets.find((p) => p.name === n).arc);
 const names = bare ? [] : ['Sun', 'Jupiter', 'Saturn'].map((n) => { const b = document.createElement('button'); b.id = n; b.textContent = n === 'Sun' ? 'The Sun' : n; b.addEventListener('click', () => B.look_at(n)); $('names').append(b); return b; });
 if (bare) for (const i of ['say', 'scale', 'time']) $(i).hidden = true; if (bare) document.head.append(Object.assign(document.createElement('style'), { textContent: '#say,#scale,#time{display:none}' }));
 

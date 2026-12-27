@@ -24,17 +24,30 @@ const seedOf = (n, k) => fract(Math.sin((n % 100003) * 12.9898 + k * 78.233) * 4
 // How long the eddies of each octave of radius live, in years: 0.62 of a turn round the Sun.
 export const LIFE = Array.from({ length: 12 }, (_, k) => 0.62 * Math.pow(2, 1.5 * (k - 4)));
 
-// clock is how far round things are. turned is in years and carries the planets. eddies counts lives for each octave of radius.
-// Without a clock both come from the date alone.
-export function state(years, clock = { turned: years, eddies: LIFE.map((l) => years / l) }) {
-  const m = years / 1e6;
+const SEEN = 7;                     // seconds that an eddy has to last, to be followed by eye
+const LONG = 5e6;                   // years that an eddy lasts while the ages run past, when true ones are a blur
+
+// going.pace is how many years go by in a second, going.rest how many would if nobody touched the date, and going.shutter how
+// many seconds this one picture covers. The same date and pace always give the same answer, whichever way they were reached.
+// Planets stand at their true angle. What moves too fast is given as the arc it covers, for the picture to spread it out.
+// Eddies have no true angle, since nobody knows where one was. So where they would be too quick they are slowed by whole
+// doublings, and while the ages run past others take their place that belong to the age.
+export function state(years, going = { pace: 0.28, rest: 0.28, shutter: 0, back: false }) {
+  const m = years / 1e6, pace = Math.abs(going.pace), covers = pace * going.shutter;
   const planets = BODIES.map((b) => {
-    const a = fract(clock.turned / Math.pow(b.r, 1.5) + b.at / (2 * Math.PI)) * 2 * Math.PI, glow = track(b.glow, m);
-    return { name: b.name, r: b.r, phase: a, stage: track(b.stage, m), glow: glow * 4e-4, pos: [b.r * Math.cos(a), b.r * Math.sin(a), 0], radius: glow > 0 ? 0.0009 : 0 };
+    const period = Math.pow(b.r, 1.5), a = fract(years / period + b.at / (2 * Math.PI)) * 2 * Math.PI, glow = track(b.glow, m);
+    return { name: b.name, r: b.r, phase: a, arc: covers / period, stage: track(b.stage, m), glow: glow * 4e-4, pos: [b.r * Math.cos(a), b.r * Math.sin(a), 0], radius: glow > 0 ? 0.0009 : 0 };
   });
-  const rings = LIFE.map((_, k) => { const x = clock.eddies[k] + k * 0.37; return [fract(x), fract(x + 0.5), seedOf(Math.floor(x), k), seedOf(Math.floor(x + 0.5) + 0.5, k + 20)]; });
+  const ages = smooth(Math.log(going.rest * 4), Math.log(going.rest * 4000), Math.log(Math.max(pace, 1e-9)));
+  const two = (x, k, s) => [fract(x), fract(x + 0.5), seedOf(Math.floor(x), k + s), seedOf(Math.floor(x + 0.5) + 0.5, k + s + 20)];
+  const rings = [[], [], []], weight = [];
+  LIFE.forEach((l, k) => {
+    const x = Math.max(0, Math.log2(going.rest * SEEN / l)), n = Math.floor(x), t = Math.max(0, (x - n - 0.75) * 4), mix = t * t * (3 - 2 * t), at = k * 0.37;
+    rings[0].push(two(years / (l * 2 ** n) + at, k, n * 40)); rings[1].push(two(years / (l * 2 ** (n + 1)) + at, k, (n + 1) * 40)); rings[2].push(two(years / LONG + at, k, 7));
+    const w = [(1 - ages) * (1 - mix), (1 - ages) * mix, ages]; weight.push([...w, (w[0] + w[1] / 2) / 2 ** n + w[2] * l / LONG]);      // last: how many years they seem to go on for each one that goes by
+  });
   return {
-    m, planets, rings,
+    m, planets, rings: rings.flat(), weight, ages,
     sun: { T: track([[0.3, 4050], [2, 4250], [5, 4350]], m), L: track([[0.3, 3.4], [1, 2.2], [2, 1.5], [5, 0.95]], m), R: track([[0.3, 0.0165], [1, 0.0125], [2, 0.0103], [5, 0.0078]], m) },
     fine: track([[0.3, 5.5], [1.5, 2.6], [2.5, 1.7], [3.4, 0.7], [4.2, 0.10], [5, 0.02]], m),
     pebbles: track([[0.3, 0.6], [2, 2.2], [3.4, 1.8], [5, 0.7]], m),

@@ -4,7 +4,7 @@
 const PI = 3.14159265359;
 const TAU = 6.28318530718;
 
-struct Planet { r: f32, phase: f32, stage: f32, glow: f32, pos: vec3f, radius: f32 };
+struct Planet { r: f32, phase: f32, stage: f32, glow: f32, pos: vec3f, radius: f32, arc: f32, a: f32, b: f32, c: f32 };      // arc: turns covered in this picture
 
 struct State {
   viewProj: mat4x4f, prevViewProj: mat4x4f,
@@ -29,7 +29,9 @@ struct State {
   shape2: vec4f,                                // how far the Sun's own glare is let through
   edge2: vec4f,                                 // how much light is left after each bounce, and how much soaks in from the Sun and from the hot neighbour
   planets: array<Planet, 5>,
-  rings: array<vec4f, 12>,                      // for each octave of radius: two ages of the eddies, two seeds
+  turned: vec4f,                                // how far the frame of the ages has turned, and by how much since the last picture
+  rings: array<vec4f, 36>,                      // three sets of eddies, and in each for every octave of radius: two ages, two seeds
+  weight: array<vec4f, 12>,                     // how much of each set, and how fast they seem to go round against the date
 };
 
 @group(0) @binding(0) var<uniform> S: State;

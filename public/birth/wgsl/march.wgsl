@@ -14,7 +14,7 @@ fn even(R2: f32) -> f32 { return pow(R2 + 0.02, S.look.y); }
 
 // Fine streaks below what the volume can hold. They ride on the same eddies, one octave picked at a time.
 fn fine(p: vec3f, r: f32, phi: f32, h: f32, pick: f32, w: f32) -> vec2f {
-  let o = octave(r); let k = i32(o.x) + select(0, 1, pick < o.y); let e0 = eddy(r, phi, k, 0); var e = e0; if (fract(pick * 7.13) > e0.w) { e = eddy(r, phi, k, 1); }
+  let o = octave(r); let k = i32(o.x) + select(0, 1, pick < o.y); let e = eddyFor(r, phi, k, fract(pick * 7.13));
   let qa = vec3f(log(r) * 11.0 + e.seed, e.turn / TAU * 15.0, p.z / h * 0.5 + e.seed); let qb = vec3f(log(r) * 41.0 + e.seed, e.turn / TAU * 43.0, p.z / h * 1.6 + e.seed);
   let fa = vec4f(1.0, 0.8, 0.6, 0.4) * smoothstep(vec4f(0.024, 0.012, 0.006, 0.003), vec4f(0.010, 0.005, 0.0025, 0.0012), vec4f(w)); let fb = vec4f(0.7, 0.6, 0.5, 0.4) * smoothstep(vec4f(0.006, 0.003, 0.0015, 0.0008), vec4f(0.0025, 0.0012, 0.0006, 0.0003), vec4f(w));
   if (fa.x <= 0.0) { return vec2f(0.0); }
@@ -26,7 +26,7 @@ fn fine(p: vec3f, r: f32, phi: f32, h: f32, pick: f32, w: f32) -> vec2f {
 fn ringlets(r: f32, phi: f32, fr: f32) -> f32 {
   let o = octave(r); var s = 0.0; var ww = 0.0; let l = log(r); let w = fr / r;
   for (var j = 0; j < 2; j++) { let wj = select(1.0 - o.y, o.y, j == 1); if (wj <= 0.0) { continue; }
-    for (var h = 0; h < 2; h++) { let e = eddy(r, phi, i32(o.x) + j, h); let k = wj * e.w; if (k <= 0.0) { continue; }
+    for (var h = 0; h < SETS; h++) { let e = eddy(r, phi, i32(o.x) + j, h); let k = wj * e.w; if (k <= 0.0) { continue; }
       let a = textureSampleLevel(noise, rep, vec3f(l * 5.0 + e.seed, e.turn / TAU * 1.0, e.seed * 5.1), 0.0);
       let b = textureSampleLevel(noise, rep, vec3f(l * 17.0 + a.x * 0.10, e.turn / TAU * 2.0 + e.seed, e.seed * 9.3), 0.0);
       let c = textureSampleLevel(noise, rep, vec3f(l * 61.0 + b.x * 0.12, e.turn / TAU * 5.0 + e.seed, e.seed * 2.7), 0.0);
