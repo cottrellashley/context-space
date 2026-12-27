@@ -232,6 +232,31 @@ export function inside(ring: Flat, lon: number, lat: number): boolean {
   }
   return odd;
 }
+/** Outer edges, each with the holes that are in it. A hole goes round the other way. */
+export function grouped(rings: readonly Flat[]): Flat[][] {
+  const outer = rings
+    .filter((r) => area(r) >= 0)
+    .map((ring) => {
+      let [west, south, east, north] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < ring.length; i += 2) {
+        [west, east] = [Math.min(west, ring[i]!), Math.max(east, ring[i]!)];
+        [south, north] = [Math.min(south, ring[i + 1]!), Math.max(north, ring[i + 1]!)];
+      }
+      return { all: [ring], size: area(ring), box: [west, south, east, north] as const };
+    })
+    // a hole is in the smallest of those round it
+    .sort((a, b) => a.size - b.size);
+  for (const h of rings) {
+    if (area(h) >= 0) continue;
+    const [x, y] = [h[0]!, h[1]!];
+    outer
+      .find(
+        ({ all, box }) => x >= box[0] && y >= box[1] && x <= box[2] && y <= box[3] && inside(all[0]!, x, y),
+      )
+      ?.all.push(h);
+  }
+  return outer.map((o) => o.all);
+}
 /** Somewhere well inside an outline to write its name, and how much room there is on each side, in degrees. */
 export function seat(ring: Flat): [lon: number, lat: number, wide: number] {
   let best: [number, number, number] = [ring[0]!, ring[1]!, 0];
@@ -257,8 +282,11 @@ export function seat(ring: Flat): [lon: number, lat: number, wide: number] {
   }
   return best;
 }
-/** Fewer points along a line whose ends stay, so that two neighbours who share it go on sharing it. */
-export function plainer(line: Flat, least: number): Flat {
+/**
+ * Fewer points along a line whose ends stay, so that two neighbours who share it go on sharing it. `flat` is how long a
+ * degree to the east is against one to the north.
+ */
+export function plainer(line: Flat, least: number, flat = 1): Flat {
   const n = line.length / 2;
   if (n < 3) return line;
   const keep = new Uint8Array(n);
@@ -267,11 +295,11 @@ export function plainer(line: Flat, least: number): Flat {
   while (work.length) {
     const [a, b] = work.pop() as [number, number];
     const [x, y] = [line[a * 2]!, line[a * 2 + 1]!];
-    const [dx, dy] = [line[b * 2]! - x, line[b * 2 + 1]! - y];
+    const [dx, dy] = [(line[b * 2]! - x) * flat, line[b * 2 + 1]! - y];
     const l = Math.hypot(dx, dy);
     let [most, at] = [least, -1];
     for (let i = a + 1; i < b; i++) {
-      const [px, py] = [line[i * 2]! - x, line[i * 2 + 1]! - y];
+      const [px, py] = [(line[i * 2]! - x) * flat, line[i * 2 + 1]! - y];
       const d = l < 1e-9 ? Math.hypot(px, py) : Math.abs(px * dy - py * dx) / l;
       if (d > most) [most, at] = [d, i];
     }

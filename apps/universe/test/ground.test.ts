@@ -9,7 +9,9 @@ import { rules } from '../src/ground/tables.ts';
 
 const root = new URL('../../..', import.meta.url).pathname;
 vi.stubGlobal('fetch', async (url: string) => {
-  const file = await readFile(url.startsWith(root) ? url : root + url);
+  // the fine coasts are not known to the page by name, and lie next to it
+  const own = url.replace(/^\/coasts\/(.*)\?.*$/, 'packages/nature/src/data/coasts/$1');
+  const file = await readFile(own.startsWith(root) ? own : root + own);
   return { json: () => JSON.parse(file.toString('utf8')), arrayBuffer: () => new Uint8Array(file).buffer };
 });
 
@@ -34,7 +36,7 @@ describe('the ground', async () => {
   });
   it('is the same whenever it is come back to', async () => {
     const nature = await rules();
-    const grown = () => {
+    const grown = async () => {
       const land = new Land(nature, {});
       const look = {
         at: [25, 0] as const,
@@ -44,12 +46,15 @@ describe('the ground', async () => {
         year: 1752,
       };
       let tiles = land.look(look);
-      for (let i = 0; land.missing && i < 400; i++) tiles = land.look(look);
+      for (let i = 0; land.missing && i < 400; i++) {
+        await new Promise((r) => setTimeout(r));
+        tiles = land.look(look);
+      }
       return tiles.map((t) => [t.id, t.things.runs, [...t.things.at.slice(0, 60)]]);
     };
-    const first = grown();
+    const first = await grown();
     expect(first.length).toBeGreaterThan(3);
-    expect(grown()).toEqual(first);
+    expect(await grown()).toEqual(first);
   });
 });
 

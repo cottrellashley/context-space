@@ -9,10 +9,12 @@ import platesUrl from '../../../packages/assets/src/earth/data/plates.json?url';
 import todayUrl from '../../../packages/assets/src/earth/data/today.json?url';
 import index from '../../../packages/assets/src/history/data/borders.json' with { type: 'json' };
 import waysUrl from '../../../packages/assets/src/history/data/ways.json?url';
+import { Closer } from './closer.ts';
 import { iceNorth, iceSouth, molten, oceans, plants } from './data.ts';
 import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import type { Spot } from './ground/setting.ts';
+import { shoreMap } from './ground/tables.ts';
 import type { Span as Watch } from './pace.ts';
 import { local, waysAt } from './places.ts';
 import { Seas } from './seas.ts';
@@ -144,6 +146,7 @@ export class Earth {
   #high: WebGLTexture | undefined;
   #streams: readonly Held[] = [];
   readonly #seas: Seas;
+  readonly #closer: Closer;
   #clock = 0;
   chosen = -1;
   onwho: ((id: number) => void) | undefined;
@@ -154,6 +157,14 @@ export class Earth {
     this.#edge = chip.program(EDGE);
     this.#turns = chip.texture(1024, 1, this.#data);
     this.#seas = new Seas(chip, (q) => this.#worker.postMessage(q), [agesUrl, todayUrl]);
+    this.#closer = new Closer(chip, 72, 36, (row, column, grade) => {
+      const square = { row, column, grade };
+      this.#worker.postMessage({ want: 'coast', url: `${row}-${column}.${grade}`, square } satisfies Ask);
+    });
+    shoreMap().then(
+      (map) => this.#closer.knows(map),
+      () => {},
+    );
     this.#worker.addEventListener('message', (e: MessageEvent<Answer>) => this.#got(e.data));
   }
   #ask(q: Ask): void {
@@ -183,6 +194,11 @@ export class Earth {
     }
     if (a.streams) {
       this.#streams = a.streams.map((l) => this.#chip.lines(l));
+      return;
+    }
+    if (a.square) {
+      const { row, column, grade } = a.square;
+      this.#closer.got(row, column, grade, a.mesh && a.lines && { mesh: a.mesh, lines: a.lines });
       return;
     }
     if (a.dates || a.shore) {
@@ -216,6 +232,10 @@ export class Earth {
   loaded(ago: number): boolean {
     if (!this.ready || !this.#seas.ready(ago)) return false;
     return ago > FIRST_STATE || this.#periods(ago, 0).every((u) => this.#have.has(u));
+  }
+  /** How many squares of the fine coasts are still to come for the last view. */
+  get behind(): number {
+    return this.#closer.behind;
   }
   who(lon: number, lat: number, ago: number): void {
     const url = this.#periods(ago, 0)[0];
@@ -304,6 +324,8 @@ export class Earth {
     /** Whether the lens shows what people have made of the land: their fields and their borders. */
     states: boolean;
     fade: number;
+    /** How many seconds have gone by since the last picture. */
+    dt: number;
   }): void {
     this.#clock++;
     const { ago, size } = o;
@@ -353,9 +375,23 @@ export class Earth {
       ...{ wide: clamp(size * 0.028, 3, 17), line: clamp(size / 420, 0.45, 1.15) },
     };
     const whole = seas && lands.whole;
+    // from close by the coasts of today come more finely still, and the coarser ones are left out where those are
+    const { lens, page } = chip.same as {
+      readonly lens: readonly [number, number, number, number];
+      readonly page: readonly [number, number];
+    };
+    if (fine) this.#closer.step({ frame, c0: c, eye, lens, focal: (lens[1] * page[1]) / 2 }, o.dt);
+    const closer = fine ? [...this.#closer.each()] : [];
+    const masked = { masked: closer.length ? 1 : 0, left: this.#closer.left };
     chip.nearest(() => {
-      chip.use(this.#edge, { ...same, ...coast });
+      chip.use(this.#edge, { ...same, ...coast, ...masked });
       chip.each(whole ? lands.rims! : lands.lines!);
+      if (closer.length) chip.tell(this.#edge, { masked: 0 });
+      for (const { lines, seen } of closer) {
+        if (!lines) continue;
+        chip.tell(this.#edge, { fade: soil * seen });
+        chip.each(lines);
+      }
       if (!whole) return;
       chip.use(this.#land, { ...same, ...coast, mode: 1 });
       chip.triangles(whole);
@@ -377,8 +413,14 @@ export class Earth {
     chip.nearest(() => {
       lay(whole, kind, when, soil, coast);
       // an island that lies on none of them comes last
-      lay(whole ? lands.loose : lands.mesh, kind, when, soil, { ...coast, mode: 2 });
+      lay(whole ? lands.loose : lands.mesh, kind, when, soil, { ...coast, ...masked, mode: 2 });
     });
+    if (closer.length) chip.use(this.#land, { ...same, ...coast, masked: 0, mode: 2 });
+    for (const { mesh, seen } of closer) {
+      if (!mesh) continue;
+      chip.tell(this.#land, { fade: soil * seen });
+      chip.triangles(mesh);
+    }
     const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
     if (people > 0 && this.#ways) {
       const year = toYear(ago);
@@ -396,7 +438,7 @@ export class Earth {
         big: Math.sqrt(big) * 0.9,
       });
     }
-    if (fine) lay(now.over, 2, 0, 1 - ground.frostly!);
+    if (fine) lay(now.over, 2, 0, 1 - ground.frostly!, masked);
     if (o.states && ago < 5600) {
       for (const url of this.#periods(ago, clamp(o.soft * 14, 4, 260))) {
         const p = this.#have.get(url);
@@ -435,7 +477,7 @@ export class Earth {
         chip.nearest(() => {
           chip.use(this.#edge, {
             ...same,
-            ...{ kind: 1, when, wide: 2, mode: 2 },
+            ...{ kind: 1, when, wide: 2, mode: 2, masked: 0 },
             line: clamp((size / 560) * (1 - i * 0.25), 0.45, 1.8),
             fade: o.fade * seen,
           });

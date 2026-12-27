@@ -1,4 +1,6 @@
-import { type Ages, greyOf, heightsOf, riversOf } from '@hkp/nature';
+import { type Ages, type CoastMap, type CoastSquare, dated, greyOf, heightsOf, riversOf } from '@hkp/nature';
+import { coastOf } from './coasts.ts';
+import { lakeNames, shoreIn, shoreMap } from './ground/tables.ts';
 import { type Relief, reliefOf, streamsOf } from './relief.ts';
 import { type Coast, loose, type Piece, seams } from './seams.ts';
 import { FINE, landOf, type Shore, shoreOf } from './seas.ts';
@@ -6,6 +8,7 @@ import {
   area,
   Cutter,
   closed,
+  grouped,
   inside,
   type Lines,
   type Mesh,
@@ -65,6 +68,12 @@ export type Ask =
       readonly ids?: undefined;
     }
   | {
+      readonly want: 'coast';
+      readonly url: string;
+      readonly square: Square;
+      readonly ids?: undefined;
+    }
+  | {
       readonly want: 'relief' | 'rivers';
       readonly url: string;
       readonly more: readonly string[];
@@ -78,9 +87,16 @@ export type Ask =
       readonly lat: number;
       readonly year: number;
     };
+/** A square of the fine coasts, and how finely it is to be drawn. */
+export interface Square {
+  readonly row: number;
+  readonly column: number;
+  readonly grade: number;
+}
 export interface Answer {
   readonly want: Ask['want'];
   readonly url: string;
+  readonly square?: Square;
   readonly mesh?: Mesh;
   /** For borders, the parts of the mesh by their dates. */
   readonly runs?: Runs;
@@ -105,20 +121,29 @@ export interface Answer {
   readonly shore?: Shore;
 }
 
-/** An outer edge with the holes that are in it. */
-function grouped(rings: readonly number[][]): number[][][] {
-  const outer = rings.filter((r) => area(r) >= 0).map((r) => [r]);
-  for (const h of rings) {
-    if (area(h) >= 0) continue;
-    const home = outer
-      .filter((o) => inside(o[0]!, h[0]!, h[1]!))
-      .sort((a, b) => area(a[0]!) - area(b[0]!))[0];
-    home?.push(h);
-  }
-  return outer;
-}
 const kept = new Map<string, { id: number; from: number; to: number; rings: number[][] }[]>();
 let ages: Ages;
+/** The squares of the fine coasts that were read last, for they are asked for again in other grades. */
+const read = new Map<string, Promise<CoastSquare>>();
+const READ = 40;
+let coasts: Promise<readonly [CoastMap, Awaited<ReturnType<typeof lakeNames>>]> | undefined;
+async function coast({ row, column, grade }: Square): Promise<Pick<Answer, 'mesh' | 'lines'>> {
+  coasts ??= Promise.all([shoreMap(), lakeNames()]);
+  const name = `${row}-${column}`;
+  const own = read.get(name) ?? shoreIn(row, column);
+  read.delete(name);
+  read.set(name, own);
+  if (read.size > READ) read.delete(read.keys().next().value!);
+  try {
+    const [[map, lakes], square] = await Promise.all([coasts, own]);
+    return coastOf(dated(square, lakes), map, row, column, grade);
+  } catch {
+    // the coarser map does until it is asked for again
+    read.delete(name);
+    coasts = undefined;
+    return {};
+  }
+}
 
 async function answer(q: Ask): Promise<Answer> {
   if (q.want === 'who') {
@@ -148,6 +173,7 @@ async function answer(q: Ask): Promise<Answer> {
         .map((s) => closed(steps(s.ring, today.step)));
     return { want: q.want, url: q.url, shore: shoreOf(q.n, ages, () => landOf(rings(), FINE)) };
   }
+  if (q.want === 'coast') return { ...q, ...(await coast(q.square)) };
   const data = await (await fetch(q.url)).json();
   if (q.want === 'ages') {
     ages = data;

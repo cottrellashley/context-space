@@ -183,8 +183,9 @@ async function highland(): Promise<ReturnType<typeof heightsOf>> {
 
 /** Which parts of the Earth have a fine shore, and one square of it. A shore stays as it is, so none is ever asked for twice. */
 export const shoreMap = (): Promise<CoastMap> => fromFile<CoastMap>(coastMap);
+/** Another number whenever they have been made anew. */
+const made = [...coastMap].reduce((n, c) => (Math.imul(n, 31) + c.charCodeAt(0)) >>> 0, 7).toString(36);
 export async function shoreIn(row: number, column: number): Promise<CoastSquare> {
-  const made = coastMap.split('/').at(-1);
   const url = `${import.meta.env.BASE_URL}coasts/${row}-${column}.json?${made}`;
   return (await fetch(url, { cache: 'force-cache' })).json();
 }

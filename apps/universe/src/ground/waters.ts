@@ -61,7 +61,8 @@ export class Waters {
 
 /** The name of a lake, and a sentence or two about it. */
 export function toldOf({ size, lake }: Water): { readonly name: string; readonly say: string } {
-  const wide = size === undefined ? '' : `${size.toLocaleString('en')} square kilometres`;
+  const wide =
+    size === undefined ? '' : `${Number(size.toPrecision(3)).toLocaleString('en')} square kilometres`;
   if (!lake) return { name: 'A lake', say: `It covers ${wide}.` };
   const { name, water, grams, made, note } = lake;
   const [least, most] = grams ?? [0, 0];

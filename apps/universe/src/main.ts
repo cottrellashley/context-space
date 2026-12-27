@@ -1150,6 +1150,7 @@ function draw(dt: number): void {
           soft: clamp(is.running || held ? v * 0.3 : 1, 1, 14),
           states: universe.shows('state'),
           fade: smooth(26, 60, size),
+          dt,
         });
       }
       if (b.id === 'earth' && is.ago > MEET - 4e6 && is.ago < MEET + 2e6 && h < 1e9) {
@@ -2412,6 +2413,11 @@ Object.assign(window, {
       draw(1);
       for (let i = 0; i < 100 && id === 'earth' && !earth.loaded(is.ago); i++)
         await new Promise((r) => setTimeout(r, 100));
+      // from close by the coasts come square by square
+      for (let i = 0; i < 2 || (i < 100 && id === 'earth' && earth.behind); i++) {
+        draw(1);
+        await new Promise((r) => setTimeout(r, 30));
+      }
       is.running = true;
       for (let i = 0; i < (o.run ?? 0) * 30; i++) {
         step(1 / 30);
