@@ -1,0 +1,115 @@
+{
+  "id": "assets/great-impact",
+  "kind": "great-impact",
+  "name": "The great impact",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "earth-moon",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "6371 km"
+        },
+        "scale": [
+          "1000 km",
+          "2.5e6 km"
+        ],
+        "time": [
+          "4519 Ma - 40 days",
+          "4519 Ma + 15 hours"
+        ]
+      }
+    }
+  ],
+  "about": "A world a little heavier than Mars ran into the young Earth. Both melted, and rock was thrown out from which the Moon came about.",
+  "sure": "disputed",
+  "sources": [
+    {
+      "source": "kegerreis-2022",
+      "where": "the weights, the angle and the speed of the great impact, and how fine a computation must be"
+    },
+    {
+      "source": "nimmo-2024",
+      "where": "when the Moon formed, why many of its rocks are 4.35 billion years old, and how far off it was then"
+    }
+  ],
+  "numbers": {
+    "touch": 1.12,
+    "smaller": 2308,
+    "heavy": 1.02
+  },
+  "files": {
+    "skin": "skin.bin",
+    "bits": "bits.bin",
+    "middles": "middles.bin"
+  },
+  "body": {
+    "touched": "4519 Ma",
+    "at": [
+      4.99821,
+      0.13592,
+      0
+    ],
+    "moved": [
+      -2.69406,
+      1.05516,
+      3e-05
+    ],
+    "disputes": [
+      {
+        "about": "When the great impact happened",
+        "shown": {
+          "says": "4,519 million years ago, where the computed paths put it. It lies inside the likely range of 4,430 to 4,530",
+          "source": "nimmo-2024"
+        },
+        "others": [
+          {
+            "says": "about 4,350 million years ago, the age of many of the Moon's rocks",
+            "source": "the older reading of the same rocks, set out in Nimmo, Kleine and Morbidelli 2024"
+          }
+        ]
+      },
+      {
+        "about": "How the great impact went",
+        "shown": {
+          "says": "a world a little heavier than Mars met an almost finished Earth at 45 degrees, at the speed they fell together with",
+          "source": "kegerreis-2022"
+        },
+        "others": [
+          {
+            "says": "other weights, angles and speeds can also give an Earth and a Moon of the right kind"
+          }
+        ]
+      },
+      {
+        "about": "How soon the Moon was there",
+        "shown": {
+          "says": "within hours. In this run a lump of 0.0144 Earths, a little more than the Moon, stays on a path between 3.7 and 6 Earth radii. The page says that this is disputed",
+          "source": "bake/impact.cpp, in line with Kegerreis and others 2022"
+        },
+        "others": [
+          {
+            "says": "over months or years, out of a ring of rock and vapour"
+          }
+        ]
+      }
+    ],
+    "computed": [
+      "The great impact: two worlds of rock and iron, as many bits of matter that press on and pull at one another (bake/impact.cpp).",
+      "How the two fell towards each other before that, as two bodies."
+    ],
+    "chosen": [
+      "The weights are 0.887 and 0.133 Earths, and they meet at 45 degrees.",
+      "The Sun was a third weaker than today, and stands where its light shows the shapes best."
+    ],
+    "limits": [
+      "Whether a lump lasts needs about three million bits of matter or more to be settled (Kegerreis and others 2022). This run has 60,000. A run with 24,000 left a lump of 0.016 Earths as well, but it came nearer to the Earth and was torn down to a third of that.",
+      "In the run the rock keeps no strength, and heat does not leave it as light."
+    ]
+  }
+}

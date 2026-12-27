@@ -110,7 +110,7 @@ struct Surface {
   /// Where the lines of the pen run: along all spots at which this number is the same. It is told in metres, and lines that
   /// follow one another are always as far apart on the screen. Height above the ground gives level lines, as on a map.
   /// The second number is for the lines that cross the first ones in deep shade. It may come from data, and it may change
-  /// with the date. Leave it at `BY_HEIGHT` for level lines.
+  /// with the date. Leave it at `BY_HEIGHT` for level lines, and only the second number at 1e30 for lines that nothing crosses.
   rule: vec2f,
   /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
   hand: u32,
@@ -224,6 +224,9 @@ struct Way {
   at: vec3f,
   /// How much of it is there, 0 to 1.
   here: f32,
+  /// The light that it sends to the eye: its own, and what it throws back. A bit of gas or dust that lies in a volume leaves
+  /// this at 0, and its stroke takes the light of what is there.
+  light: vec3f,
 }
 
 /// The event, who looks, and what lights the thing. The engine sets them before it calls a form.

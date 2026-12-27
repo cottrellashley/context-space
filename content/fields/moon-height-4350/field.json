@@ -1,0 +1,38 @@
+{
+  "format": "field@1",
+  "name": "The heights of the Moon, 4,350 million years ago",
+  "about": "How far the ground lay above or below a ball with a radius of 1,737.4 km.",
+  "subjects": [
+    "earth"
+  ],
+  "source": {
+    "title": "Craters and basins of the young Moon, laid down in the order of their ages",
+    "url": "https://github.com/cottrellashley/context-space/tree/main/content/assets/moon-blows",
+    "licence": "CC0-1.0",
+    "version": "1",
+    "read": "2026-12-27"
+  },
+  "mind": "Worked out and not measured. Only the great basins and the lava plains lie where they are. All other craters are placed by chance.",
+  "in": "moon",
+  "when": "4350 Ma",
+  "of": "height",
+  "unit": "m",
+  "off": 20,
+  "net": {
+    "made": "content/assets/moon-blows/bake",
+    "file": "moon-blows/height-4350.raw",
+    "numbers": "i16",
+    "width": 5760,
+    "height": 2880,
+    "lon": [
+      -180,
+      180
+    ],
+    "lat": [
+      90,
+      -90
+    ],
+    "times": 0.5
+  },
+  "grain": "5.5 km"
+}

@@ -67,6 +67,7 @@ fn level_lines(high: vec2f, slanted: vec2f, level_: f32, loose: vec4f) -> vec2f 
 /// Lines along a rule that the surface gives, and those that cross them.
 fn own_lines(first: vec2f, second: vec2f, loose: vec4f) -> vec2f {
   let sway = sway_of(loose);
+  if (second.x > 1e29) { return told(ruled(first.x, first.y, sway), 1.0, ALWAYS); }
   return crossed(ruled(first.x, first.y, sway), ruled(second.x, second.y, -sway), ALWAYS);
 }
 

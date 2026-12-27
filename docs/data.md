@@ -78,7 +78,7 @@ When a new block takes the place of an old one, files of the old one can be gone
 
 **Names stay.** A record is known by its name for ever. If one has to change, `moved` keeps the old one working.
 
-**Every source is held fast.** Rows are kept in the repository, or fetched with a hash. If somebody changes the file at the other end, the check fails.
+**Every source is held fast.** Rows are kept in the repository, or fetched with a hash. If somebody changes the file at the other end, the check fails. We keep our own copies of what is fetched, so that a build works on a day when a source does not answer. They are the files of [a release](https://github.com/cottrellashley/context-space/releases/tag/sources), outside the history of the repository, so they can be taken away again. Beside them is a list of who made each file, and under which licence. Without a copy, the source is asked.
 
 **Every change can be seen.** `lock.json` has the number of rows, records and left out rows of every set, and the hash of all that it came to. A pull request that changes any of this shows it.
 
@@ -97,7 +97,7 @@ The compiler works on several sets at the same time and leaves alone those that 
 ## What is not there yet
 
 - **Finding by word.** You can find by place, date and name, but not yet search the text. The pages of names are sorted, so it can be added in the same way.
-- **A copy of what we fetch.** Eight sets come from Zenodo and npm when they are compiled. If one of those closes, the hash will tell us, but we would have to find the file. It has happened for a while already: after a day of many builds Zenodo refused to send anything more to that network. We should keep our own copies, and build from those.
+- **Copies of measured maps.** The files of the sets have copies of our own, but measured maps are fetched from their source only. A file of a release can have up to 2 GB, and some of those maps are larger.
 - **Old files for open visits.** When a new block takes the place of an old one, a visit that is going on has to open the block again. Files are named by what is in them, so the old ones could stay for some days and nobody would notice. That is to be settled together with the store for large files.
 - **Borders that change.** Counties and countries have the borders of today. A place can have other outlines at other dates, but nobody has added them.
 - **When something came to be known.** A record can say it, but no set does so yet, and a view cannot ask what was known in a given year.

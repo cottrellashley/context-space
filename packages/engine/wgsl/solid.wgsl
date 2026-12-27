@@ -65,7 +65,12 @@ fn point_of(v: Seen, r: vec3f, front: bool) -> Point {
   o.colour = vec4f(s.colour, s.open);
   o.face = folded(normalize(turned_to_room(s.normal)));
   o.ink = vec4f(line, 0.0, s.made);
-  o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), 1.0, false);
+  let glows = grey(s.glow) > 0.0;
+  o.what = named(its.thing.number, s.part, select(s.hand, GLOWS, glows), s.rough, grey(s.through), 1.0, false);
+  if (glows) {
+    let lit = s.colour * lamp.light * max(dot(s.normal, lamp.toward), 0.0);
+    o.colour = light_in(s.glow + lit, fract(52.9829189 * fract(dot(v.screen.xy, vec2f(0.06711056, 0.00583715)))));
+  }
   return o;
 }
 

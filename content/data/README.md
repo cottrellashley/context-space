@@ -146,7 +146,16 @@ Up to about one megabyte, keep the table in the folder. Above that, let it be fe
 
 The hash makes sure that everybody has the same file. If the file at the address changes, the check fails until somebody has looked at it.
 
-If a table needs more work than the small language can do, put the program that makes it in `tools/data/make`, keep the finished table in the folder, and name the program in `"made"`.
+We keep a copy of every file that is fetched, and a build asks for that first. So the licence has to allow passing the file on. Whoever adds the set to the repository also adds the copy:
+
+```sh
+npm run data -- build
+npm run data -- copies > SOURCES.md
+```
+
+The file is then in `.cache/data/files`. Give it the name that the list says, and put both with [the other copies](https://github.com/cottrellashley/context-space/releases/tag/sources). Until that is done, the file comes from its source. If a table names people who may be alive, keep only a copy of the rows that the set shows.
+
+If a table needs more work than the small language can do, put the program that makes it in `tools/data/make`, keep the finished table in the folder or with the copies, and name the program in `"made"`.
 
 ## What the check looks at
 

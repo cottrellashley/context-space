@@ -1,0 +1,555 @@
+{
+  "id": "assets/moon-blows",
+  "kind": "moon-blows",
+  "name": "The blows that marked the Moon",
+  "regions": [
+    {
+      "role": "at",
+      "region": {
+        "in": "moon",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "1740 km"
+        },
+        "scale": [
+          "20 km",
+          "5100 km"
+        ],
+        "time": [
+          "4500 Ma",
+          "3050 Ma"
+        ]
+      }
+    }
+  ],
+  "about": "Stones of all sizes fell on the young Moon, fewer and fewer of them as time went on. The greatest left rings that can still be seen. Later, dark lava filled the low ground.",
+  "sure": "disputed",
+  "sources": [
+    {
+      "source": "neumann-2015",
+      "where": "where the great basins lie and how wide they are"
+    },
+    {
+      "source": "fassett-2012",
+      "where": "the order in which they formed"
+    },
+    {
+      "source": "nesvorny-2023",
+      "where": "how many craters there are on ground of each age, and the age of Imbrium"
+    },
+    {
+      "source": "su-2025",
+      "where": "the age of the South Pole-Aitken basin"
+    },
+    {
+      "source": "orgel-2018",
+      "where": "the age of Nectaris"
+    },
+    {
+      "source": "morbidelli-2018",
+      "where": "blows that grew fewer all the time"
+    },
+    {
+      "source": "hiesinger-2011",
+      "where": "the ages of the lava plains"
+    },
+    {
+      "source": "pike-1977",
+      "where": "how deep a crater is and how high its rim stands"
+    },
+    {
+      "source": "nimmo-2024",
+      "where": "when the crust of the Moon was hard for good"
+    }
+  ],
+  "numbers": {},
+  "files": {
+    "blows": "blows.bin",
+    "rims": "rims.bin",
+    "places": "places.bin"
+  },
+  "body": {
+    "basins": [
+      {
+        "name": "South Pole-Aitken",
+        "blow": 9868,
+        "wide": 2400,
+        "age": 4.25,
+        "storm": 4.25
+      },
+      {
+        "name": "Coulomb-Sarton",
+        "blow": 10162,
+        "wide": 672,
+        "age": 4.245,
+        "storm": 4.229
+      },
+      {
+        "name": "Bailly",
+        "blow": 10309,
+        "wide": 299,
+        "age": 4.242,
+        "storm": 4.229
+      },
+      {
+        "name": "Dirichlet-Jackson",
+        "blow": 10401,
+        "wide": 452,
+        "age": 4.24,
+        "storm": 4.208
+      },
+      {
+        "name": "Sikorsky-Rittenhouse",
+        "blow": 10633,
+        "wide": 270,
+        "age": 4.235,
+        "storm": 4.202
+      },
+      {
+        "name": "Cruger-Sirsalis",
+        "blow": 10650,
+        "wide": 430,
+        "age": 4.235,
+        "storm": 4.188
+      },
+      {
+        "name": "Milne",
+        "blow": 10721,
+        "wide": 264,
+        "age": 4.234,
+        "storm": 4.188
+      },
+      {
+        "name": "Smythii",
+        "blow": 10880,
+        "wide": 878,
+        "age": 4.23,
+        "storm": 4.167
+      },
+      {
+        "name": "Mendel-Rydberg",
+        "blow": 10885,
+        "wide": 650,
+        "age": 4.23,
+        "storm": 4.167
+      },
+      {
+        "name": "Schiller-Zucchius",
+        "blow": 11103,
+        "wide": 361,
+        "age": 4.225,
+        "storm": 4.146
+      },
+      {
+        "name": "Amundsen-Ganswindt",
+        "blow": 11332,
+        "wide": 378,
+        "age": 4.22,
+        "storm": 4.125
+      },
+      {
+        "name": "Vaporum",
+        "blow": 11366,
+        "wide": 410,
+        "age": 4.219,
+        "storm": 4.125
+      },
+      {
+        "name": "Nubium",
+        "blow": 11540,
+        "wide": 690,
+        "age": 4.215,
+        "storm": 4.105
+      },
+      {
+        "name": "Asperitatis",
+        "blow": 11614,
+        "wide": 730,
+        "age": 4.213,
+        "storm": 4.105
+      },
+      {
+        "name": "Poincare",
+        "blow": 11729,
+        "wide": 312,
+        "age": 4.21,
+        "storm": 4.084
+      },
+      {
+        "name": "Lorentz",
+        "blow": 11901,
+        "wide": 351,
+        "age": 4.205,
+        "storm": 4.063
+      },
+      {
+        "name": "Fecunditatis",
+        "blow": 11977,
+        "wide": 690,
+        "age": 4.203,
+        "storm": 4.063
+      },
+      {
+        "name": "Fitzgerald-Jackson",
+        "blow": 12060,
+        "wide": 600,
+        "age": 4.2,
+        "storm": 4.042
+      },
+      {
+        "name": "Birkhoff",
+        "blow": 12217,
+        "wide": 334,
+        "age": 4.195,
+        "storm": 4.022
+      },
+      {
+        "name": "Ingenii",
+        "blow": 12366,
+        "wide": 342,
+        "age": 4.19,
+        "storm": 4.001
+      },
+      {
+        "name": "Balmer-Kapteyn",
+        "blow": 12408,
+        "wide": 265,
+        "age": 4.188,
+        "storm": 4.001
+      },
+      {
+        "name": "Serenitatis",
+        "blow": 12508,
+        "wide": 923,
+        "age": 4.185,
+        "storm": 3.98
+      },
+      {
+        "name": "Apollo",
+        "blow": 12647,
+        "wide": 492,
+        "age": 4.18,
+        "storm": 3.97
+      },
+      {
+        "name": "Freundlich-Sharonov",
+        "blow": 12797,
+        "wide": 582,
+        "age": 4.175,
+        "storm": 3.96
+      },
+      {
+        "name": "Nectaris",
+        "blow": 12934,
+        "wide": 885,
+        "age": 4.17,
+        "storm": 3.95
+      },
+      {
+        "name": "Korolev",
+        "blow": 13531,
+        "wide": 417,
+        "age": 4.145,
+        "storm": 3.942
+      },
+      {
+        "name": "Mendeleev",
+        "blow": 13981,
+        "wide": 331,
+        "age": 4.12,
+        "storm": 3.934
+      },
+      {
+        "name": "Hertzsprung",
+        "blow": 14352,
+        "wide": 571,
+        "age": 4.095,
+        "storm": 3.926
+      },
+      {
+        "name": "Grimaldi",
+        "blow": 14658,
+        "wide": 460,
+        "age": 4.07,
+        "storm": 3.918
+      },
+      {
+        "name": "Planck",
+        "blow": 14907,
+        "wide": 321,
+        "age": 4.045,
+        "storm": 3.91
+      },
+      {
+        "name": "Moscoviense",
+        "blow": 15088,
+        "wide": 421,
+        "age": 4.02,
+        "storm": 3.902
+      },
+      {
+        "name": "Crisium",
+        "blow": 15282,
+        "wide": 1076,
+        "age": 3.995,
+        "storm": 3.894
+      },
+      {
+        "name": "Humorum",
+        "blow": 15438,
+        "wide": 816,
+        "age": 3.97,
+        "storm": 3.886
+      },
+      {
+        "name": "Humboldtianum",
+        "blow": 15544,
+        "wide": 618,
+        "age": 3.945,
+        "storm": 3.878
+      },
+      {
+        "name": "Imbrium",
+        "blow": 15652,
+        "wide": 1321,
+        "age": 3.92,
+        "storm": 3.87
+      },
+      {
+        "name": "Schrodinger",
+        "blow": 15842,
+        "wide": 326,
+        "age": 3.865,
+        "storm": 3.845
+      },
+      {
+        "name": "Orientale",
+        "blow": 15992,
+        "wide": 937,
+        "age": 3.81,
+        "storm": 3.82
+      }
+    ],
+    "plains": [
+      {
+        "name": "Tranquillitatis",
+        "blow": 16211,
+        "wide": 760,
+        "age": 3.65
+      },
+      {
+        "name": "Nectaris",
+        "blow": 16212,
+        "wide": 320,
+        "age": 3.65
+      },
+      {
+        "name": "Fecunditatis",
+        "blow": 16252,
+        "wide": 640,
+        "age": 3.6
+      },
+      {
+        "name": "Australe",
+        "blow": 16253,
+        "wide": 420,
+        "age": 3.6
+      },
+      {
+        "name": "Humboldtianum",
+        "blow": 16254,
+        "wide": 230,
+        "age": 3.6
+      },
+      {
+        "name": "Marginis",
+        "blow": 16255,
+        "wide": 300,
+        "age": 3.6
+      },
+      {
+        "name": "Moscoviense",
+        "blow": 16256,
+        "wide": 250,
+        "age": 3.6
+      },
+      {
+        "name": "Ingenii",
+        "blow": 16257,
+        "wide": 240,
+        "age": 3.6
+      },
+      {
+        "name": "Orientale",
+        "blow": 16289,
+        "wide": 300,
+        "age": 3.55
+      },
+      {
+        "name": "Crisium",
+        "blow": 16321,
+        "wide": 430,
+        "age": 3.5
+      },
+      {
+        "name": "Nubium",
+        "blow": 16322,
+        "wide": 600,
+        "age": 3.5
+      },
+      {
+        "name": "Vaporum",
+        "blow": 16323,
+        "wide": 230,
+        "age": 3.5
+      },
+      {
+        "name": "Frigoris",
+        "blow": 16324,
+        "wide": 330,
+        "age": 3.5
+      },
+      {
+        "name": "Frigoris",
+        "blow": 16325,
+        "wide": 300,
+        "age": 3.5
+      },
+      {
+        "name": "Frigoris",
+        "blow": 16326,
+        "wide": 300,
+        "age": 3.5
+      },
+      {
+        "name": "Frigoris",
+        "blow": 16327,
+        "wide": 260,
+        "age": 3.5
+      },
+      {
+        "name": "Serenitatis",
+        "blow": 16345,
+        "wide": 640,
+        "age": 3.45
+      },
+      {
+        "name": "Humorum",
+        "blow": 16346,
+        "wide": 380,
+        "age": 3.45
+      },
+      {
+        "name": "Cognitum",
+        "blow": 16366,
+        "wide": 370,
+        "age": 3.4
+      },
+      {
+        "name": "Imbrium",
+        "blow": 16367,
+        "wide": 1080,
+        "age": 3.4
+      },
+      {
+        "name": "Insularum",
+        "blow": 16368,
+        "wide": 480,
+        "age": 3.4
+      },
+      {
+        "name": "Procellarum",
+        "blow": 16379,
+        "wide": 560,
+        "age": 3.35
+      },
+      {
+        "name": "Procellarum",
+        "blow": 16380,
+        "wide": 520,
+        "age": 3.35
+      },
+      {
+        "name": "Smythii",
+        "blow": 16401,
+        "wide": 330,
+        "age": 3.3
+      },
+      {
+        "name": "Procellarum",
+        "blow": 16402,
+        "wide": 760,
+        "age": 3.3
+      },
+      {
+        "name": "Procellarum",
+        "blow": 16403,
+        "wide": 700,
+        "age": 3.3
+      },
+      {
+        "name": "Procellarum",
+        "blow": 16408,
+        "wide": 820,
+        "age": 3.25
+      }
+    ],
+    "disputes": [
+      {
+        "about": "Whether most of the great blows came in one late storm",
+        "shown": {
+          "says": "No. They grew fewer all the time from the start",
+          "source": "morbidelli-2018"
+        },
+        "others": [
+          {
+            "says": "Most of the great basins formed within about 100 million years, some 3.9 billion years ago. This was first proposed from the ages of the rocks that Apollo brought back",
+            "view": "Each basin keeps a second age for this view, under `storm`."
+          }
+        ]
+      },
+      {
+        "about": "The age of Nectaris",
+        "shown": {
+          "says": "4,170 million years",
+          "source": "orgel-2018"
+        },
+        "others": [
+          {
+            "says": "4,210 to 4,290 million years",
+            "source": "nesvorny-2023"
+          },
+          {
+            "says": "about 3,900 million years, if there was a late storm"
+          }
+        ]
+      }
+    ],
+    "measured": [
+      "Where 37 great basins lie, how wide they are, and the order of 29 of them.",
+      "Where the lava plains lie, roughly how wide they are, and roughly when they came up."
+    ],
+    "computed": [
+      "How many craters wider than 20 km there are at each date, and how many there are of each width (bake/craters.py).",
+      "What the ground was like at 12 dates, how new each part of it was, and which later blow broke each part of a rim (bake/ground.cpp)."
+    ],
+    "chosen": [
+      "Where each of the 16,373 smaller craters lies, by chance. None of them is a real one.",
+      "The ages of the basins between those that have been dated, evenly by their order. Eight basins are not in the published order and are taken as older than Nectaris.",
+      "A crust had closed over all of the molten rock 4,400 million years ago.",
+      "The ground is drawn 2.6 times too high.",
+      "The outlines of the lava are rough.",
+      "The lava stands up to 2 km above the mean ground in the widest plains, so that the old craters under it are covered.",
+      "Broken rock is bright at first and darkens in about 90 million years."
+    ],
+    "limits": [
+      "Craters narrower than 20 km are left out.",
+      "Every crater is round. A real one is a little longer one way when the stone came in low."
+    ],
+    "to_replace": "Measured heights and craters can take the place of these without any change to the form. A map of heights needs the frame `moon` and a date, and a crater needs a place, a width, an age and a kind."
+  }
+}

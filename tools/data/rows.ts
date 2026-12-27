@@ -1,14 +1,27 @@
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { extname, join } from 'node:path';
+import { threadId } from 'node:worker_threads';
 import { gunzipSync, inflateRawSync } from 'node:zlib';
 import type { Row, Value } from './sums.ts';
 
+type Fetched = Extract<RowsAt, { readonly fetch: string }>;
 /** Where the rows of a set are: in a file beside its recipe, or at an address with the hash that the file must have. */
 export type RowsAt =
-  /** `made` is the program that made the file, if it is not as it was found. */
   | { readonly file: string; readonly inside?: string; readonly made?: string }
-  | { readonly fetch: string; readonly sha256: string; readonly inside?: string };
+  /** `made` is the program that made the file, if it is not as it was found. */
+  | { readonly fetch: string; readonly sha256: string; readonly inside?: string; readonly made?: string };
+
+/** Where files are kept that were fetched, and the address of our own copies of them. */
+export interface Stores {
+  readonly cache: string;
+  readonly copies?: string;
+}
+
+/** What a file is called where it comes from. */
+const nameOf = ({ fetch }: Fetched): string => new URL(fetch).pathname.replace(/\/content$/, '');
+/** What our copy of it is called: its hash, so that it can never become another file, and what kind of file it is. */
+export const copyOf = (rows: Fetched): string => rows.sha256 + extname(nameOf(rows));
 
 export const hashOf = (bytes: Uint8Array): string => createHash('sha256').update(bytes).digest('hex');
 
@@ -27,21 +40,39 @@ async function answerOf(url: string, { tries = 4, wait = 5000 } = {}): Promise<R
   }
 }
 
-/**
- * The bytes of a file that is too large for the repository. They are fetched once, and refused if the hash is not the
- * one in the recipe, because then the numbers may have changed since somebody looked at them.
- */
-async function fetched(url: string, sha256: string, cache: string): Promise<Uint8Array> {
-  const at = join(cache, sha256);
-  if (existsSync(at)) return readFileSync(at);
+/** A file from an address. It is refused if it has another hash, because then somebody may have changed the numbers. */
+async function got(url: string, sha256: string): Promise<Uint8Array> {
   const answer = await answerOf(url);
   const bytes = new Uint8Array(await answer.arrayBuffer());
   const hash = hashOf(bytes);
   if (hash !== sha256) throw new Error(`${url} is not the file that the recipe names. Its hash is ${hash}.`);
-  mkdirSync(cache, { recursive: true });
-  writeFileSync(`${at}.part`, bytes);
-  renameSync(`${at}.part`, at);
   return bytes;
+}
+
+/**
+ * The bytes of a file that is too large for the repository. They are fetched once. Our own copy is asked for first, so
+ * that a build does not depend on the source being there, and does not burden it. Without one, the source is asked.
+ */
+async function fetched(rows: Fetched, { cache, copies }: Stores): Promise<Uint8Array> {
+  const { fetch: url, sha256 } = rows;
+  const at = join(cache, sha256);
+  if (existsSync(at)) return readFileSync(at);
+  const no: string[] = [];
+  for (const from of new Set(copies ? [`${copies}/${copyOf(rows)}`, url] : [url])) {
+    try {
+      const bytes = await got(from, sha256);
+      mkdirSync(cache, { recursive: true });
+      // two sets that are made side by side can need the same file
+      const part = `${at}.${threadId}.part`;
+      writeFileSync(part, bytes);
+      renameSync(part, at);
+      return bytes;
+    } catch (e) {
+      const { message, cause } = e as Error;
+      no.push(cause ? `${from}: ${(cause as Error).message}` : message);
+    }
+  }
+  throw new Error(no.join('\n'));
 }
 
 /** One file out of a zip. */
@@ -84,7 +115,7 @@ export function untar(tar: Uint8Array, inside: string): Uint8Array {
 export async function bytesOf(
   rows: RowsAt,
   folder: string,
-  cache: string,
+  stores: Stores,
 ): Promise<{ bytes: Uint8Array; name: string }> {
   let bytes: Uint8Array;
   let name: string;
@@ -92,8 +123,8 @@ export async function bytesOf(
     bytes = readFileSync(join(folder, rows.file));
     name = rows.file;
   } else {
-    bytes = await fetched(rows.fetch, rows.sha256, cache);
-    name = new URL(rows.fetch).pathname.replace(/\/content$/, '');
+    bytes = await fetched(rows, stores);
+    name = nameOf(rows);
   }
   if (rows.inside) {
     bytes = /\.(tgz|tar\.gz)$/.test(name) ? untar(gunzipSync(bytes), rows.inside) : unzip(bytes, rows.inside);

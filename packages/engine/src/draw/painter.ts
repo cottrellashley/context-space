@@ -67,6 +67,7 @@ export class Painter {
   #layers: readonly GPUTexture[] = [];
   #depth?: GPUTexture;
   #laid?: GPUBindGroup;
+  #last?: readonly [GPUBindGroup, GPUBindGroup];
   readonly #compare: GPUSampler;
   /** How many bytes the pictures take that are as large as the screen. */
   bytes = 0;
@@ -160,6 +161,11 @@ export class Painter {
     return this.#depth ? [...this.#layers, this.#depth] : [];
   }
 
+  /** What the last picture was drawn with, for whoever draws over it: its room, and its things. Both begin at 0. */
+  get sets(): readonly [room: GPUBindGroup, things: GPUBindGroup] | undefined {
+    return this.#last;
+  }
+
   /** From now on it keeps the page near the ground in plates, or no longer if nothing is given. */
   async keep(keeps?: Keeps): Promise<void> {
     const next = keeps && (await Plates.make(this.tray, keeps, this.#structs));
@@ -213,6 +219,7 @@ export class Painter {
     // for the shade of the next date
     const coming = shown?.next ? write(later, FIRST) : [];
     const [rooms, all] = [this.#rooms.send(), this.#things.send()];
+    this.#last = [rooms, all];
 
     const encoder = this.#device.createCommandEncoder();
     const lay = (pass: GPURenderPassEncoder, at: number, list: Written, to: For) => {

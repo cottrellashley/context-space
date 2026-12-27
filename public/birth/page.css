@@ -1,0 +1,24 @@
+html, body { margin: 0; height: 100%; background: #000; overflow: hidden; color: #ece7dc; font-family: "TS Roman", serif; -webkit-font-smoothing: antialiased; }
+canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; cursor: grab; opacity: 0; transition: opacity 1.6s ease; }
+canvas.on { opacity: 1; } #disc ~ canvas { transition: none; visibility: hidden; } #disc ~ canvas.there { visibility: visible; } canvas:active { cursor: grabbing; }
+#say { position: fixed; left: 48px; bottom: 72px; max-width: 30em; width: fit-content; pointer-events: none; text-shadow: 0 0 14px #000a, 0 0 3px #000a; }
+#date { font: 400 34px/1.15 "TS Display", "TS Roman", serif; margin: 0 0 6px; white-space: nowrap; }
+#what { font-size: 18px; line-height: 1.42; margin: 0; min-height: 2.84em; }
+#or { font-size: 16px; font-style: italic; line-height: 1.42; margin: 4px 0 0; min-height: 1.42em; white-space: nowrap; opacity: .85; }
+#scale { position: fixed; right: 48px; bottom: 76px; margin: 0; font-size: 16px; font-style: italic; text-shadow: 0 0 10px #000c; pointer-events: none; }
+#time { position: fixed; left: 48px; right: 48px; bottom: 28px; height: 32px; cursor: pointer; outline: none; touch-action: none; }
+#line { position: absolute; left: 0; right: 0; top: 15.5px; height: 1px; background: #ece7dc; opacity: .65; }
+#time u { position: absolute; top: 11px; width: 1px; height: 10px; background: #ece7dc; opacity: .65; }
+#dot { position: absolute; top: 9px; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%; background: #f7dc4a; }
+#time:focus-visible #dot { outline: 1px solid #ece7dc; outline-offset: 4px; }
+#names { opacity: 0; transition: opacity 1.6s ease; } .on ~ #names { opacity: 1; }
+#names button { position: fixed; left: 0; top: 0; background: none; border: 0; padding: 4px 6px; color: #ece7dc; font: 400 16px "TS Caps", serif; letter-spacing: .045em; cursor: pointer; text-shadow: 0 0 8px #000, 0 0 2px #000; opacity: .82; }
+#names button:hover, #names button:focus-visible { opacity: 1; text-decoration: underline; text-decoration-color: #f7dc4a; text-decoration-thickness: 2px; text-underline-offset: 4px; outline: none; }
+#no { position: fixed; inset: 0; box-sizing: border-box; padding: 34vh 48px 0; }
+#no > * { max-width: 660px; margin-left: auto; margin-right: auto; text-wrap: pretty; }
+#no h1 { font: 400 34px/1.15 "TS Display", "TS Roman", serif; margin-top: 0; margin-bottom: 12px; }
+#no-what { font-size: 20px; line-height: 1.45; margin-top: 0; margin-bottom: 14px; }
+#no-why { font-size: 15px; line-height: 1.45; opacity: .7; overflow-wrap: anywhere; }
+#no[hidden], .failed > :not(#no) { display: none; }
+#or button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; pointer-events: auto; text-decoration: underline; text-decoration-color: #f7dc4a; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+#or button:focus-visible { outline: 1px solid #ece7dc; outline-offset: 3px; }
