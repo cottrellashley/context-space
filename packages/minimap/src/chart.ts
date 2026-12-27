@@ -149,13 +149,13 @@ function penOn(c: CanvasRenderingContext2D, { inks, scale }: Scene) {
     c.font = font;
     return c.measureText(text).width + text.length * space;
   };
-  return { thin, line, stroke, write, long };
+  return { thin, words, line, stroke, write, long };
 }
 
 /** Everything on the map except the pictures on a disc and the line of time. */
 export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
   const { inks, deep, ago, scale } = s;
-  const { thin, line, stroke, write, long } = penOn(c, s);
+  const { thin, words, line, stroke, write, long } = penOn(c, s);
   const places = placesAt(deep);
   const a = clamp(deep);
   const b = clamp(deep - 1);
@@ -665,6 +665,28 @@ export function drawChart(c: CanvasRenderingContext2D, s: Scene): void {
         alpha: inner,
       });
     }
+  }
+  if (words < 1 && minds > 0.5) {
+    // where there is no room for a name a dot stands for it, and the one that the reader is with is marked
+    const show = (1 - words) * clamp(a * 2 - 1);
+    for (const [names, place, part, colour] of [
+      [s.fields, places.mind, 1 - clamp(b * 2), inks.mind],
+      [s.subjects, places.maths, clamp(b * 2 - 1), inks.maths],
+    ] as const)
+      for (const f of names) {
+        if (show * part < 0.01 || ago > f.from || f.id === 'mathematics') continue;
+        const p = bend(inside(place, f.at));
+        if (s.with.has(f.id)) {
+          here(p, 1.1, show * part);
+          continue;
+        }
+        c.beginPath();
+        c.arc(p[0], p[1], 1.5 * thin, 0, Math.PI * 2);
+        c.globalAlpha = show * part * 0.8;
+        c.fillStyle = colour;
+        c.fill();
+        c.globalAlpha = 1;
+      }
   }
   if (s.thought && minds > 0.5) {
     const { thought } = s;

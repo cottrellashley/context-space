@@ -72,6 +72,10 @@ export interface MapAsks {
 }
 /** Where the map stands: its right and lower edges, and how wide it is, at rest and when it is touched. */
 export interface Room {
+  /** The name of the place. From one place to another the map travels, and in the same place it stays put. */
+  readonly where?: string;
+  /** Its upper edge, if it hangs from there and does not stand on its foot. */
+  readonly top?: number;
   readonly right: number;
   readonly foot: number;
   readonly rest: number;
@@ -135,6 +139,10 @@ export class MiniMap {
   readonly #streams: readonly Stream[];
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
   #room: Room = { right: 0, foot: 0, rest: W, full: W };
+  /** How far it has come from where it was before, and where that was. */
+  #moved = 1;
+  #left: readonly [x: number, y: number, scale: number] | undefined;
+  #stands: readonly [x: number, y: number, scale: number] | undefined;
   #inks: Inks | undefined;
   #dark: boolean | undefined;
   #sec = 20;
@@ -253,6 +261,11 @@ export class MiniMap {
     if (this.#still.matches) this.#deep = goal;
   }
   set room(room: Room) {
+    if (room.where !== this.#room.where && this.#stands && !this.#still.matches) {
+      [this.#left, this.#moved] = [this.#stands, 0];
+      this.#show(undefined);
+      this.#touched = false;
+    }
     this.#room = room;
   }
 
@@ -354,12 +367,19 @@ export class MiniMap {
     this.#out += ((this.#shown ? 1 : 0) - this.#out) * k(this.#shown ? 8 : 12);
     if (!this.#shown && this.#out < 0.01) [this.#held, this.#out] = [undefined, 0];
 
-    const { right, foot, rest, full } = this.#room;
-    const scale = mix(rest, full, soft(this.#grown)) / W;
+    const { right, foot, rest, full, top } = this.#room;
+    let scale = mix(rest, full, soft(this.#grown)) / W;
+    let [x, y] = [right - W * scale, top ?? foot - H * scale];
+    if (this.#moved < 1 && this.#left) {
+      this.#moved = Math.min(1, this.#moved + dt / 0.75);
+      const u = slow(this.#moved);
+      [x, y, scale] = [mix(this.#left[0], x, u), mix(this.#left[1], y, u), mix(this.#left[2], scale, u)];
+    }
+    this.#stands = [x, y, scale];
     const r = this.#root;
     r.style.width = `${W}px`;
     r.style.height = `${H}px`;
-    r.style.transform = `translate(${(right - W * scale).toFixed(1)}px, ${(foot - H * scale).toFixed(1)}px) scale(${scale.toFixed(4)})`;
+    r.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${scale.toFixed(4)})`;
     r.dataset.size = scale > 0.8 ? 'full' : 'small';
 
     const own = new Set<string>();
