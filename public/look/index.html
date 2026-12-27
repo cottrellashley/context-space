@@ -4,14 +4,15 @@
     <meta charset="utf-8" />
     <title>The cape and the temple</title>
     <style>html,body{background:#000;height:100%;margin:0;overflow:hidden}canvas{cursor:grab;width:100vw;height:100vh;display:block}canvas:active{cursor:grabbing}form{color:#fff;text-shadow:0 0 5px #0009,0 0 1px #000;gap:6px;font:15px/1.5 Georgia,Times New Roman,serif;display:grid;position:fixed;inset:auto 32px 20px}form.page{color:#231d19;text-shadow:0 0 4px #f4eee0,0 0 2px #f4eee0}p{font-variant-numeric:tabular-nums;margin:0}p+p{opacity:.85;font-size:13px}input{appearance:none;width:100%;height:18px;color:inherit;cursor:pointer;background:0 0;margin:0}input::-webkit-slider-runnable-track{background:currentColor;height:1px}input::-moz-range-track{background:currentColor;height:1px}input::-webkit-slider-thumb{appearance:none;background:currentColor;width:3px;height:17px;margin-top:-8px}input::-moz-range-thumb{background:currentColor;border:0;border-radius:0;width:3px;height:17px}</style>
-    <script type="module" crossorigin src="./assets/index-BwQRkc4v.js"></script>
+    <script type="module" crossorigin src="./assets/index-HQkf_Bnz.js"></script>
   </head>
   <body>
     <canvas></canvas>
     <form hidden>
       <p id="when"></p>
-      <input type="range" min="0" max="1000" aria-label="Year" />
-      <p id="how">Drag to look about. Scroll, or use W A S D, to go. L changes between a real and a drawn world. 1 to 7 are places to stand.</p>
+      <input id="year" type="range" min="0" max="1000" aria-label="Year" />
+      <input id="hour" type="range" min="0" max="1439" aria-label="Hour of the day" />
+      <p id="how">The first line is the year, and the second the hour of the day. Drag to look about. Scroll, or use W A S D, to go. 1 to 8 are places to stand.</p>
     </form>
   </body>
 </html>

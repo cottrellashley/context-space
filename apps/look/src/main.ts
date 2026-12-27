@@ -876,7 +876,11 @@ async function main() {
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
     draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
     (globalThis as any).look = { eye, now, stand, ink, frames: count, seconds: slow };
-    tell(want.speed ? `, ${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second` : '');
+    const low = sun(now.when, land.lon, land.lat)[2] < -0.09;
+    tell(
+      want.speed ? `, ${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second` : '',
+      low || Math.hypot(...eye.at) > 80_000,
+    );
     requestAnimationFrame(go);
   };
   requestAnimationFrame(go);

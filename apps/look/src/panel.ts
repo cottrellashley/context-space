@@ -49,15 +49,25 @@ function state(year: number): string {
   return 'What is left of the temple';
 }
 
-/** The line of years at the foot of the page, and the keys. */
-export function panel(now: { year: number; look: string }, stand: (view: string, more: object) => void) {
+/** The hour at the cape, two hours ahead of universal time. */
+const hourOf = (when: Date) => (when.getTime() / 3_600_000 + 2) % 24;
+
+/** The line of years and the line of hours at the foot of the page, and the keys. */
+export function panel(
+  now: { year: number; look: string; when: Date },
+  stand: (view: string, more: object) => void,
+) {
   const form = document.querySelector('form')!;
-  const line = form.querySelector('input')!;
+  const line = form.querySelector<HTMLInputElement>('#year')!;
+  const hours = form.querySelector<HTMLInputElement>('#hour')!;
   const when = form.querySelector('#when')!;
   form.hidden = false;
   form.addEventListener('submit', (e) => e.preventDefault());
   line.addEventListener('input', () => {
     now.year = yearAt(Number(line.value));
+  });
+  hours.addEventListener('input', () => {
+    now.when = new Date(now.when.getTime() + (Number(hours.value) / 60 - hourOf(now.when)) * 3_600_000);
   });
   addEventListener('keydown', (e: KeyboardEvent) => {
     if (e.key.toLowerCase() === 'l') now.look = now.look === 'real' ? 'drawn' : 'real';
@@ -65,10 +75,13 @@ export function panel(now: { year: number; look: string }, stand: (view: string,
     if (view) stand(view, { year: now.year, look: now.look });
   });
   let last = '';
-  return (more: string) => {
-    form.className = now.look === 'real' ? '' : 'page';
+  return (more: string, dark: boolean) => {
+    form.className = now.look === 'real' || dark ? '' : 'page';
     if (document.activeElement !== line) line.value = String(placeOf(now.year));
-    const text = `${state(now.year)}, ${told(now.year)}${more}`;
+    const minutes = Math.round(hourOf(now.when) * 60) % 1440;
+    if (document.activeElement !== hours) hours.value = String(minutes);
+    const clock = `${Math.floor(minutes / 60)}:${String(minutes % 60).padStart(2, '0')}`;
+    const text = `${state(now.year)}, ${told(now.year)}, ${clock}${more}`;
     if (text !== last) when.textContent = last = text;
   };
 }

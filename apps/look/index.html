@@ -22,8 +22,9 @@
     <canvas></canvas>
     <form hidden>
       <p id="when"></p>
-      <input type="range" min="0" max="1000" aria-label="Year" />
-      <p id="how">Drag to look about. Scroll, or use W A S D, to go. L changes between a real and a drawn world. 1 to 7 are places to stand.</p>
+      <input id="year" type="range" min="0" max="1000" aria-label="Year" />
+      <input id="hour" type="range" min="0" max="1439" aria-label="Hour of the day" />
+      <p id="how">The first line is the year, and the second the hour of the day. Drag to look about. Scroll, or use W A S D, to go. 1 to 8 are places to stand.</p>
     </form>
     <script type="module" src="./src/main.ts"></script>
   </body>

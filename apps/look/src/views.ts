@@ -21,7 +21,7 @@ export const VIEWS: Record<string, Sight> = {
     tall: 45,
     when: '2026-09-24T09:30:00Z',
   },
-  rocks: { at: [-28, -30, 60.5], to: [-8, -14, 57], tall: 45, when: '2026-09-24T14:45:00Z' },
+  night: { at: [36, -37, 73.6], to: [2, -1, 79], tall: 30, when: '2026-09-24T18:40:00Z' },
 };
 
 export function asked(q: URLSearchParams) {
