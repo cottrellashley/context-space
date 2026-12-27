@@ -7,7 +7,7 @@
 struct Out { @location(0) col: vec4f, @location(1) dep: vec4f };
 
 fn ext() -> vec3f { return mix(vec3f(1.0), vec3f(0.62, 1.0, 1.75), S.shape.w); }     // dust takes more blue than red
-fn albedo(r: f32) -> vec3f { return mix(vec3f(0.86, 0.62, 0.42), vec3f(0.88, 0.86, 0.86), smoothstep(S.edge.w * 0.7, S.edge.w * 2.2, r)); }   // bare rock inside the snow line, ice outside
+fn albedo(r: f32) -> vec3f { return mix(vec3f(0.92, 0.57, 0.31), vec3f(0.92, 0.80, 0.70), smoothstep(S.edge.w * 0.7, S.edge.w * 2.2, r)); }   // bare rock inside the snow line, ice outside
 fn along(r: f32) -> f32 { return (log(max(r, 1e-4)) - S.volume.x) / (S.volume.y - S.volume.x); }
 fn lightAt(u: f32, a: f32, zr: f32) -> vec4f { return textureSampleLevel(lit, pol3, vec3f(u, a, pow(sat(zr / S.volume.z), 0.66667)), 0.0); }
 fn even(R2: f32) -> f32 { return pow(R2 + 0.02, S.look.y); }
@@ -54,14 +54,15 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
     let r = length(p.xy); let u = along(r); let a = atan2(p.y, p.x) / TAU; let zr = abs(p.z) / max(r, 1e-4); let zh = zr / (S.disc.z * pow(max(r, 1e-3), S.disc.w));
     if (u > 0.0 && u < 1.0 && zh < TOP) {
       let v = textureSampleLevel(vol, pol3, vec3f(u, a, zh / TOP), 0.0);
-      if (v.x > 1e-5) {
+      let rho = exp2(v.x);
+      if (rho * dt > 2e-5) {
         let l = lightAt(u, a, zr); let R = length(p);
-        let d = v.x * exp(1.7 * fine(p, r, a * TAU, v.y * r, fract(seed * 3.77 + j), max(t * px * 2.0, dt * 0.2) / r) - 0.25);
+        let d = rho * exp(1.7 * fine(p, r, a * TAU, v.y * r, fract(seed * 3.77 + j), max(t * px * 2.0, dt * 0.2) / r) - 0.25);
         let c = dot(rd, p / R); let col = S.sun.rgb / (R * R); let alb = albedo(r);
         // the Sun, through what dust lies on the way, and bounced a few times
         var s = vec3f(0.0); var am = 1.0; var e = 1.0; var gg = 1.0;
         for (var o = 0; o < 3; o++) { s += am * exp(-l.x * E * e) * (0.72 * hg(c, 0.62 * gg) + 0.28 * hg(c, -0.22 * gg)); am *= 0.5; e *= 0.25; gg *= 0.45; }
-        var src = col * (s + exp(-l.y * E * 0.5) * 0.010) * alb;
+        var src = col * (s + exp(-l.y * E * 0.5) * 0.006) * alb;
         // the hot neighbour, from its own side of the disc
         let mu = S.ext.z * sign(p.z + 1e-6); let hot = select(0.0, 1.0, mu > 0.0);
         src += S.extCol.rgb * alb * (hot * exp(-l.y / max(abs(mu), 0.15) * E) * hg(dot(rd, S.ext.xyz), 0.5) * 1.6 + exp(-l.y * E * 0.3) * 0.03);
@@ -78,7 +79,7 @@ fn cover(ro: vec3f, rd: vec3f) -> vec2f {    // where the ray is inside the oute
         let m = textureSampleLevel(map, pol, vec2f(a1, u1), 0.0); let foot = sheet * px * (abs(dot(rd.xy, q.xy)) / r1 / max(abs(rd.z), 0.02) + 0.5);
         let tau = m.y * exp(S.shape.z * ringlets(r1, a1 * TAU, foot) - 0.3 * S.shape.z) / max(abs(rd.z), 0.08) * 2.0;
         if (tau > 1e-4) {
-          let l = lightAt(u1, a1, 0.004); let col = S.sun.rgb / (r1 * r1); let alb = albedo(r1) * vec3f(0.92, 0.80, 0.68); let c = dot(rd, q / r1);
+          let l = lightAt(u1, a1, 0.004); let col = S.sun.rgb / (r1 * r1); let alb = albedo(r1) * vec3f(0.80, 0.62, 0.48); let c = dot(rd, q / r1);
           var src = col * alb * (exp(-l.x * E * 0.16) * (0.030 + 0.10 * hg(c, 0.35)) + 0.012 * exp(-l.y * E * 0.4)) + S.extCol.rgb * alb * exp(-l.y * E * 0.6) * 0.10;
           src *= even(r1 * r1); let tr = exp(-tau * E); let add = T * src * (1.0 - tr); L += add; let w = add.g + 1e-6; dsum += w * sheet; wsum += w; T *= tr;
         }

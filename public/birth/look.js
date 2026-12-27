@@ -46,7 +46,7 @@ export async function makeLook(canvas, opts = {}) {
   };
 
   // ---- things made once ----
-  const G = { nr: 384, np: 640, nz: 48, na: 64, noise: 128, mapP: 2048, mapR: 1024, sky: 1024, ...opts.grid };
+  const G = { nr: 384, np: 640, nz: 64, na: 72, noise: 128, mapP: 2048, mapR: 1024, sky: 1024, ...opts.grid };
   const tex = (size, format, usage, more = {}) => dev.createTexture({ size, format, usage, ...more });
   const TB = GPUTextureUsage.TEXTURE_BINDING, SB = GPUTextureUsage.STORAGE_BINDING, RA = GPUTextureUsage.RENDER_ATTACHMENT, CD = GPUTextureUsage.COPY_DST;
   const noise = tex([G.noise, G.noise, G.noise], F16, TB | SB, { dimension: '3d' });
@@ -84,7 +84,7 @@ export async function makeLook(canvas, opts = {}) {
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}) {
-    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 90, even: 0.45, bloom: 0.10, grain: 0.012, opacity: 1, keep: 0.92, sky: 0.02, ext: 1, ragged: 1.6, haze: 0.004, streaks: 2.2, red: 0.8, still: false, ...knobs };
+    const s = opts.state ? opts.state(years) : state(years); const k = { exposure: 110, even: 0.36, bloom: 0.08, grain: 0.012, opacity: 8, keep: 0.9, sky: 0.10, ext: 0.4, ragged: 2.4, haze: 0.0008, streaks: 1.6, red: 0.9, contrast: 1.4, colour: 1.3, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
     put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, 0);
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
@@ -92,7 +92,7 @@ export async function makeLook(canvas, opts = {}) {
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
     put(s.fine, s.pebbles, s.thick, s.flare); put(s.inner, s.outer, s.innerEdge, s.snow); put(Math.log(0.07), Math.log(110), 0.34, k.opacity);
     put(k.exposure, k.even, k.bloom, k.grain);
-    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red);
+    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, 0, 0);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius); else put(0, 0, 0, 0, 0, 0, 0, 0); }
     for (const r of s.rings) put(...r);
     dev.queue.writeBuffer(ubuf, 0, UB);

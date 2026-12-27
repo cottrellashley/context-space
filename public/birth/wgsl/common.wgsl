@@ -25,6 +25,7 @@ struct State {
   extCol: vec4f,
   jet: vec4f,                                   // strength, length, spread; how bright the clouds behind are
   shape: vec4f,                                 // how ragged the dust is, haze over it, the pebbles' streaks, how red the dust is
+  tone: vec4f,                                  // contrast, colour
   planets: array<Planet, 5>,
   rings: array<vec4f, 12>,                      // for each octave of radius: two ages of the eddies, two seeds
 };

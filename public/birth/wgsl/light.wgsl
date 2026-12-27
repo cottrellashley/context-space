@@ -10,8 +10,8 @@
     let lu = (f32(i) + 0.5) / f32(n.x); let r = exp(mix(S.volume.x, S.volume.y, lu)); let h = S.disc.z * pow(r, S.disc.w); let zh = zr / h;
     var part = 0.0; var up = 0.0;
     if (zh < TOP) {
-      part = textureSampleLevel(vol, pol3, vec3f(lu, phi, zh / TOP), 0.0).x * r * dl * sqrt(1.0 + zr * zr);
-      var z = zh; for (var k = 0; k < 9; k++) { let s = 0.22 + 0.16 * f32(k); z += s * 0.5; if (z >= TOP) { break; } up += textureSampleLevel(vol, pol3, vec3f(lu, phi, z / TOP), 0.0).x * s * h * r; z += s * 0.5; }
+      part = exp2(textureSampleLevel(vol, pol3, vec3f(lu, phi, zh / TOP), 0.0).x) * r * dl * sqrt(1.0 + zr * zr);
+      var z = zh; for (var k = 0; k < 9; k++) { let s = 0.22 + 0.16 * f32(k); z += s * 0.5; if (z >= TOP) { break; } up += exp2(textureSampleLevel(vol, pol3, vec3f(lu, phi, z / TOP), 0.0).x) * s * h * r; z += s * 0.5; }
     }
     textureStore(outLight, vec3u(i, id.x, id.y), vec4f(min(tau + 0.5 * part, 6e4), min(up, 6e4), 0.0, 0.0));
     tau += part;

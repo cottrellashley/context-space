@@ -26,5 +26,5 @@ fn eddies(r: f32, phi: f32, zh: f32) -> array<vec4f, 2> {
   let x = zh / hs; let body = exp(-0.5 * x * x) / (2.5066 * hs * m.z * r);
   let tex = exp(S.shape.x * (0.55 * u.y + 0.9 * v.x + 0.8 * v.y + 0.5 * v.z) - 0.22 * S.shape.x);
   let haze = S.shape.y * exp(-zh * 0.7) / (m.z * r) * exp(2.0 * u.x + 2.6 * v.x + 1.2 * v.y);      // thin gas rising off the surface
-  textureStore(outVol, id, vec4f(m.x * (body * tex + haze) * S.volume.w, m.z, m.x, m.w));
+  textureStore(outVol, id, vec4f(log2(m.x * (body * tex + haze) * S.volume.w + 1e-9), m.z, m.x, m.w));     // as a logarithm, so that a bell curve stays smooth between the layers
 }
