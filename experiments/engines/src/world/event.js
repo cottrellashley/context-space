@@ -25,6 +25,13 @@ const YEAR = 30, AGE = 3000;
 export const depth = (when) => (when > NOW ? (NOW - when) * YEAR : YEAR * AGE * Math.log(1 + (NOW - when) / AGE));
 export const year = (deep) => (deep < 0 ? NOW - deep / YEAR : NOW - AGE * (Math.exp(deep / YEAR / AGE) - 1));
 
+/** The turn that the view really has: from afar north is always at the top. */
+export const turned = (e) => ((((e.turn + 180) % 360) + 360) % 360 - 180) * (1 - above(e.scale)) * rad;
+/** An event so many metres to the right and so many towards the one who looks. */
+export const beside = (e, x, z) => { const a = turned(e), c = Math.cos(a), s = Math.sin(a), [u, v] = [x * c - z * s, x * s + z * c]; return { ...e, lat: clamp(e.lat - v / 111195, -84, 84), lon: ((e.lon + u / (111195 * Math.cos(e.lat * rad)) + 540) % 360) - 180 }; };
+/** How far one has come from an event to another, in the view's own directions: to the right and towards the one who looks. */
+export const apart = (a, b) => { const t = turned(a), c = Math.cos(t), s = Math.sin(t), u = ((((b.lon - a.lon + 540) % 360) + 360) % 360 - 180) * 111195 * Math.cos(a.lat * rad), v = (a.lat - b.lat) * 111195; return [u * c + v * s, v * c - u * s]; };
+
 const RHO = 1.42; // how readily a way rises: more is steeper
 /**
  * The way from one event to another. Of all ways it is the one on which the picture changes least, if a step along the ground, a step
@@ -50,4 +57,4 @@ export function way(a, b) {
   };
 }
 /** From afar one looks straight down on the Earth, with north at the top. How much of that there is at a scale. */
-export const above = (scale) => smooth(Math.log(1.2e5), Math.log(4e6), Math.log(scale));
+export const above = (scale) => smooth(Math.log(7e3), Math.log(9e5), Math.log(scale));

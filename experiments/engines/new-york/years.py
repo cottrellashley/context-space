@@ -65,11 +65,19 @@ def maps(box, step, seed=3):
     order = s + wobble * 320 - 700 * np.exp(-d / 110)
     order = np.where(order < -500, s + wobble * 60, order)
     land = inner & ~park
-    ranked = np.sort(order[land])
-    hectares = np.searchsorted(ranked, order) * step * step / 1e4
+    # since when each spot is land at all. Nobody builds before there is land
+    made_ = np.load(HERE / "made.npy")
+    i, j = np.clip((z - FINE[1]) / 8, 0, made_.shape[0] - 1).round().astype(int), np.clip((x - FINE[0]) / 8, 0, made_.shape[1] - 1).round().astype(int)
+    since = np.where((x >= FINE[0]) & (x <= FINE[2]) & (z >= FINE[1]) & (z <= FINE[3]), made_[i, j], 1590)
     scale = 4466 / (land.sum() * step * step / 1e4)
     years, area = np.array(BUILT).T
-    edge = np.interp(hectares * scale, area, years)
+    fine_years = np.arange(1625, 1952, 3)
+    want = np.interp(fine_years, years, area) / scale / (step * step / 1e4)  # so many spots are built on in each year
+    line = []
+    for y, n in zip(fine_years, want):
+        o = np.sort(order[land & (since + 4 <= y)])
+        line.append(o[min(len(o) - 1, int(n))])
+    edge = np.interp(order, np.maximum.accumulate(line) + np.arange(len(line)) * 1e-6, fine_years)
     cut = np.interp(s, [-1500, 0, 3000, 8000, 14000, 20000], [1627, 1640, 1665, 1705, 1745, 1776]) + wobble * 16
     # ---- all round it: towns of their own that grow towards each other
     seeds = [(-73.9935, 40.7010, 1790, 1.0), (-73.9640, 40.7130, 1835, 0.9), (-73.9400, 40.7480, 1850, 0.75), (-73.9230, 40.7700, 1845, 0.6), (-74.0380, 40.7170, 1815, 0.9), (-74.0300, 40.7440, 1840, 0.8), (-73.9230, 40.8090, 1858, 0.95), (-74.1720, 40.7350, 1780, 0.9), (-74.0760, 40.6420, 1850, 0.45), (-74.1100, 40.6680, 1865, 0.7), (-73.8980, 40.9340, 1850, 0.6), (-73.8300, 40.7620, 1850, 0.55), (-73.8010, 40.7020, 1850, 0.6), (-74.1700, 40.9160, 1830, 0.7), (-73.7800, 40.9100, 1870, 0.5), (-74.2100, 40.6640, 1820, 0.6), (-73.9500, 40.5800, 1880, 0.5)]
@@ -82,6 +90,7 @@ def maps(box, step, seed=3):
     edge, cut = np.where(inner, edge, out), np.where(inner, cut, np.minimum(1660 + np.hypot(x, z) / 1000 * 4 + wobble * 45, 1850))
     made = np.where(park, np.where(inner, 1860, 1880), 0)
     edge = np.where(park, 2300, edge)
+    edge, cut, made = np.maximum(edge, since + 4), np.maximum(cut, since + 1), np.where(made > 0, np.maximum(made, since + 2), 0)
     return edge, cut, made, inner, park
 
 

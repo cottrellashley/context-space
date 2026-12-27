@@ -48,6 +48,8 @@ export class Ahead {
       }, bytes, p.worth);
     } catch (e) { console.log('lost', p.url, String(e)); this.held[p.kind].delete(p.page); this.free[p.kind].push(p.page); p.page = -1; p.state = 'away'; } finally { this.under--; }
   }
+  /** Which sorts of things may be on the chip now: those of the places of which it holds anything. */
+  sorts() { const near = new Set(); for (const p of this.held.things.values()) near.add(p.place); const key = [...near].map((p) => p.name).sort().join(' '); if (key !== this.sortKey) { this.sortKey = key; this.sortSet = new Set([...near].flatMap((p) => p.sorts ?? [])); } return { key, set: this.sortSet ?? new Set() }; }
   clock() { return 0; }
 }
 /** Where an eye is, in metres from the middle of each place. */

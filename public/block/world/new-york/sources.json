@@ -1,0 +1,26 @@
+[
+ {
+  "what": "The outlines, heights and years of the buildings that stand today, and the streets",
+  "who": "NYC Open Data, as gathered at Zenodo",
+  "link": "https://zenodo.org/records/24217751",
+  "terms": "CC BY 4.0"
+ },
+ {
+  "what": "When the town reached each part of Manhattan",
+  "who": "S. Angel and P. Lamson-Hall, The Rise and Fall of Manhattan's Densities",
+  "link": "https://marroninstitute.nyu.edu/uploads/content/Manhattan_Densities_High_Res,_1_January_2015.pdf",
+  "terms": ""
+ },
+ {
+  "what": "The moments on the line of time",
+  "who": "Timeline of New York City, Wikipedia",
+  "link": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City",
+  "terms": "CC BY-SA 4.0"
+ },
+ {
+  "what": "The houses that are gone, the trees and the ships",
+  "who": "made up from the streets and the years above",
+  "link": "https://github.com/cottrellashley/context-space/tree/claude/project-thread-vlc1v1/experiments/engines/new-york",
+  "terms": "so no single one of them is a record"
+ }
+]

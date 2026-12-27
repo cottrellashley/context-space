@@ -1,0 +1,104 @@
+[
+{
+"when": 1626,
+"name": "the Dutch buy the island",
+"weight": 7,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1664,
+"name": "the English take the town",
+"weight": 8,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1776.72,
+"name": "a fire burns 1,000 houses",
+"weight": 6,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1811,
+"name": "the plan of straight streets",
+"weight": 9,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1835.96,
+"name": "the great fire",
+"weight": 7,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1842,
+"name": "water from the Croton",
+"weight": 4,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1858,
+"name": "Central Park opens",
+"weight": 8,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1883.4,
+"name": "Brooklyn Bridge",
+"weight": 9,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1898,
+"name": "five towns become one city",
+"weight": 5,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1902,
+"name": "the Flatiron",
+"weight": 4,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1904,
+"name": "the subway",
+"weight": 6,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1913,
+"name": "the Woolworth Building",
+"weight": 5,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1930,
+"name": "the Chrysler Building",
+"weight": 5,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1931.33,
+"name": "the Empire State Building",
+"weight": 9,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1973.26,
+"name": "the World Trade Center",
+"weight": 8,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+},
+{
+"when": 1976.5,
+"name": "Battery Park City is filled in",
+"weight": 5,
+"source": "https://en.wikipedia.org/wiki/Land_reclamation_in_Lower_Manhattan"
+},
+{
+"when": 2001.69,
+"name": "the towers fall",
+"weight": 8,
+"source": "https://en.wikipedia.org/wiki/Timeline_of_New_York_City"
+}
+]

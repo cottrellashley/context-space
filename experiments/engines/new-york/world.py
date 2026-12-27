@@ -122,6 +122,7 @@ def things(place, a, base, first, last, tick=100, size=0.01):
             rows.append(row)
             # planes of single bytes pack better than whole records
             place["parcels"].append((row, np.frombuffer(q.tobytes(), np.uint8).reshape(-1, 16).T.tobytes()))
+    place["sorts"] = sorted(set(k.tolist()))
     print(place["name"], "things", len(a), "in", len(rows), "parcels, filled", round(len(a) / len(rows) / PAGE, 2))
 
 
@@ -221,7 +222,9 @@ def new_york():
     d, m = WORLD / "new-york", place["maps"]
     m["heights-fine"], m["heights-wide"] = save(d / "heights-fine.gz", np.round(fine / 0.02).astype(np.uint16)), save(d / "heights-wide.gz", np.round(wide / 0.02).astype(np.uint16))
     fine, wide = np.round(fine / 0.02) * 0.02, np.round(wide / 0.02) * 0.02
-    m["land-fine"] = save(d / "land-fine.gz", np.stack([resample(sf, F, F, 2048), resample(st, F, F, 2048)], -1).round().astype(np.uint8))
+    since = np.load(HERE / "made.npy")
+    code = np.clip((resample(since, F, F, 2048) - 1590) / 2, 0, 255)
+    m["land-fine"] = save(d / "land-fine.gz", np.stack([resample(sf, F, F, 2048), resample(st, F, F, 2048), code, code * 0], -1).round().astype(np.uint8))
     m["years-fine"] = save(d / "years-fine.gz", np.dstack([bytes_of(Yf, 1600, 2), np.zeros((1024, 1024), np.uint8)]))
     m["years-wide"] = save(d / "years-wide.gz", np.dstack([bytes_of(Yw, 1600, 2), np.clip(resample(sw, W, W, 1024), 0, 255).round().astype(np.uint8)]))
     m["relief-fine"] = save(d / "relief-fine.gz", relief(ndimage.gaussian_filter(fine, 0.7), 13200 / 1023, 23200 / 1023, 6))
@@ -233,6 +236,14 @@ def new_york():
     y = np.where(t["y"] != -32768, t["y"] * 0.02 - (x * x + z * z) / (2 * R), np.where(SHIP[k] | (k == NAMES.index("pier")), -(x * x + z * z) / (2 * R), g(x, z)))
     a = np.column_stack([x, z, y, t["turn"] / 256 * 2 * np.pi, t["sx"] / 100, t["sy"] / 100, t["sz"] / 100, k, np.where(t["from"] == 0, -1e6, 1500 + t["from"] / 100), np.where(t["to"] == 65535, 1e6, 1500 + t["to"] / 100), t["own"] / 255.99])
     houses = np.fromfile(OUT / "houses.bin", np.float32).reshape(-1, 12)
+    # nothing stands before there is land under it
+    land = lambda x, z: np.where((x > F[0]) & (x < F[2]) & (z > F[1]) & (z < F[3]), since[np.clip((z - F[1]) / 8, 0, since.shape[0] - 1).round().astype(int), np.clip((x - F[0]) / 8, 0, since.shape[1] - 1).round().astype(int)], 1590)
+    dry = ~(SHIP[k] | (k == NAMES.index("pier")))
+    first = land(a[:, 0], a[:, 1])
+    a[:, 8] = np.where(dry & (first > 1591), np.maximum(a[:, 8], first + 2 + 2 * a[:, 10]), a[:, 8])
+    a = a[a[:, 9] > a[:, 8] + 1]
+    first = land(houses[:, 0], houses[:, 2])
+    houses[:, 5] = np.where(first > 1591, np.maximum(houses[:, 5], first + 2), houses[:, 5])
     walls, roofs = np.fromfile(OUT / "walls.bin", np.uint32).reshape(-1, 4), np.fromfile(OUT / "roofs.bin", np.uint32).reshape(-1, 4)
     things(place, a, 1500, 1600, 2030)
     buildings(place, houses, walls, roofs, g)
@@ -283,10 +294,10 @@ def rome():
     u, v = x * np.cos(T) - z * np.sin(T), -x * np.sin(T) - z * np.cos(T)  # along and across the streets, north up
     away = lambda q, step, at, half: np.abs((q - at + step / 2) % step - step / 2) - half
     street = np.minimum(away(u, 80, -68.75, 2.5), away(v, 43, -38, 2.5))
-    place = {"name": "rome", "title": "Rome", "lon": 12.4922, "lat": 41.8902, "years": [-100, 400], "fine": F, "wide": W, "year": [-200, 2.5], "slope": [6, 6], "base": -base, "maps": {}, "parcels": []}
+    place = {"name": "rome", "title": "Rome", "lon": 12.4922, "lat": 41.8902, "years": [-100, 400], "fine": F, "wide": W, "year": [-200, 2.5], "slope": [6, 6], "base": -base, "dry": 1, "maps": {}, "parcels": []}
     d, m = WORLD / "rome", place["maps"]
     m["heights-fine"], m["heights-wide"] = save(d / "heights-fine.gz", np.round((fine + base) / 0.02).astype(np.uint16)), save(d / "heights-wide.gz", np.round((wide + base) / 0.02).astype(np.uint16))
-    m["land-fine"] = save(d / "land-fine.gz", np.stack([np.clip(128 + (resample(bf, F, F, 2048) - 64) * 2, 0, 255), np.clip(64 + 5 * street, 0, 255)], -1).round().astype(np.uint8))
+    m["land-fine"] = save(d / "land-fine.gz", np.stack([np.clip(128 + (resample(bf, F, F, 2048) - 64) * 2, 0, 255), np.clip(64 + 5 * street, 0, 255), street * 0, street * 0], -1).round().astype(np.uint8))
     m["years-fine"] = save(d / "years-fine.gz", np.dstack([bytes_of(up(Yf, 1024), -200, 2.5), np.zeros((1024, 1024), np.uint8)]))
     m["years-wide"] = save(d / "years-wide.gz", np.dstack([bytes_of(up(Yw, 1024), -200, 2.5), np.clip(128 + (resample(bw, W, W, 1024) - 64) * 4 * 0.25, 0, 255).round().astype(np.uint8)]))
     m["relief-fine"] = save(d / "relief-fine.gz", relief(ndimage.gaussian_filter(fine, 1.2), 2 * FH / 1023, 2 * FH / 1023, 6))

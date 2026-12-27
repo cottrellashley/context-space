@@ -29,7 +29,7 @@ export class Earth {
       earth: chip.picture(4096, 2048, 'rgba8unorm', { round: true }), earthH: chip.picture(2048, 1024, 'r32float', { small: false }), earthS: chip.picture(2048, 1024, 'rg8unorm', { round: true }),
       box: chip.picture(1024, 1024, 'rgba8unorm', { layers: 2 * SLOTS }), boxH: chip.picture(1024, 1024, 'r32float', { layers: 2 * SLOTS, small: false }), boxS: chip.picture(1024, 1024, 'rg8unorm', { layers: 2 * SLOTS }),
       wide: chip.picture(1024, 1024, 'rgba8unorm', { layers: SLOTS }), wideH: chip.picture(512, 512, 'r32float', { layers: SLOTS, small: false }), wideS: chip.picture(512, 512, 'rg8unorm', { layers: SLOTS }),
-      fine: chip.picture(1024, 1024, 'rgba8unorm', { layers: SLOTS }), land: chip.picture(2048, 2048, 'rg8unorm', { layers: SLOTS }), fineH: chip.picture(1024, 1024, 'r32float', { layers: SLOTS, small: false }), fineS: chip.picture(1024, 1024, 'rg8unorm', { layers: SLOTS }),
+      fine: chip.picture(1024, 1024, 'rgba8unorm', { layers: SLOTS }), land: chip.picture(2048, 2048, 'rgba8unorm', { layers: SLOTS }), fineH: chip.picture(1024, 1024, 'r32float', { layers: SLOTS, small: false }), fineS: chip.picture(1024, 1024, 'rg8unorm', { layers: SLOTS }),
     });
     const mats = (n) => [...Array(n)].map(() => new THREE.Matrix4()), fours = (n, v = 0) => [...Array(n)].map(() => new THREE.Vector4(v, v, v, v));
     this.k = { into: uniformArray(mats(SLOTS), 'mat4'), out: uniformArray(mats(SLOTS), 'mat4'), globe: uniform(new THREE.Matrix3()), here: uniformArray(fours(SLOTS), 'vec4'), fine: uniformArray(fours(SLOTS, 1), 'vec4'), wide: uniformArray(fours(SLOTS, 1), 'vec4'), year: uniformArray(fours(SLOTS, 1), 'vec4'), rings: uniformArray(fours(24), 'vec4'), clouds: uniform(0), whole: uniform(0) };
@@ -95,7 +95,7 @@ export class Earth {
         const p = K.into.element(s).mul(vec4(P, 1)).xyz.toVar(), here = K.here.element(s), near = p.y.greaterThan(-2.5e6);
         HALF.forEach((half, i) => { const w = edge(p.xz, vec4(-half, -half, half, half)).mul(i ? here.y : here.x).toVar(); If(near.and(w.greaterThan(0)), () => { h.assign(mix(h, read(T.boxH, int(2 * s + i), p.xz.div(2 * half).add(0.5).mul(1023), 1024, 1024).max(0), w)); }); });
         const w = edge(p.xz, K.wide.element(s)).mul(here.z).toVar(); If(near.and(w.greaterThan(0)), () => { const b = K.wide.element(s); h.assign(mix(h, read(T.wideH, int(s), p.xz.sub(b.xy).div(b.zw.sub(b.xy)).mul(511), 512, 512), w)); });
-        const f = edge(p.xz, K.fine.element(s)).mul(here.w).toVar(); If(near.and(f.greaterThan(0)), () => { const b = K.fine.element(s); h.assign(mix(h, read(T.fineH, int(s), p.xz.sub(b.xy).div(b.zw.sub(b.xy)).mul(1023), 1024, 1024), f)); });
+        const f = edge(p.xz, K.fine.element(s)).mul(here.w).toVar(); If(near.and(f.greaterThan(0)), () => { const b = K.fine.element(s); const q = p.xz.sub(b.xy).div(b.zw.sub(b.xy)).toVar(), Y = K.year.element(s), since = texture(T.land, q.mul(2047 / 2048).add(0.5 / 2048)).depth(int(s)).level(0).z.mul(255).mul(Y.y).add(Y.x).sub(10); h.assign(mix(h, read(T.fineH, int(s), q.mul(1023), 1024, 1024).mul(smoothstep(since.sub(3), since.add(1.5), u.when)), f)); });
       }
       return h;
     });
@@ -113,6 +113,8 @@ export class Earth {
       const colour = lin(c0.xyz).toVar(), wetOf = (a, map) => { const e = far.div(map).mul(0.05).clamp(0.012, 0.35); return smoothstep(e, e.negate(), a.sub(0.502)); }, wet = wetOf(c0.w, 9780).toVar();
       const E = normalize(vec3(d.y.negate(), d.x, 0.0001)), Sx = s0.xy.sub(0.502).mul(2).toVar(), G = K.globe.transpose(), more = mix(1, 1.6, smoothstep(300, 9000, far)), n = up.sub(G.mul(E).mul(Sx.x.mul(more))).sub(G.mul(cross(E, d)).mul(Sx.y.mul(more))).toVar();
       const inTown = float(0).toVar();
+      /** How far inside the shore a spot is at the present date, in metres: today's shore, and before that the edge of what had been filled in. */
+      const shoreOf = (l, uv, s, G2, Y, size) => { const step = 1 / 2048, z = (a, b) => texture(T.land, uv.add(vec2(a, b))).depth(int(s)).grad(...G2).z, quick = vec2(z(step, 0).sub(l.z).div(size.x), z(0, step).sub(l.z).div(size.y)).length().mul(2047 * 255).mul(Y.y), since = l.z.mul(255).mul(Y.y).add(Y.x).sub(10); return l.x.mul(255).sub(128).div(2).min(u.when.sub(since).div(max(quick, 0.04))).toVar(); };
       for (let s = 0; s < SLOTS; s++) {
         const M = K.into.element(s), p = M.mul(vec4(P, 1)).xyz.toVar(), here = K.here.element(s), near = p.y.greaterThan(-2.5e6), gx = dFdx(p.xz).toVar(), gz = dFdy(p.xz).toVar(), ax = vec3(M.element(0).x, M.element(1).x, M.element(2).x), az = vec3(M.element(0).z, M.element(1).z, M.element(2).z);
         const lean = (t, layer, uv, size, k) => { const v = texture(t, uv).depth(layer).grad(gx.div(size), gz.div(size)).xy.sub(0.502).mul(2).mul(k).toVar(); return up.sub(ax.mul(v.x)).sub(az.mul(v.y)); };
@@ -125,11 +127,11 @@ export class Earth {
           const b = K[name].element(s), size = b.zw.sub(b.xy).toVar(), w = edge(p.xz, b).mul(name === 'wide' ? here.z : here.w).toVar(), step = size.x.div(1023), n0 = name === 'wide' ? 1024 : 1024;
           If(near.and(w.greaterThan(0.001)), () => {
             const uv = p.xz.sub(b.xy).div(size).toVar(), at = (k) => uv.mul((k - 1) / k).add(0.5 / k), G2 = [gx.div(size), gz.div(size)], y = texture(T[name], at(n0)).depth(int(s)).grad(...G2).toVar(), Y = K.year.element(s), years = y.xyz.mul(255).mul(Y.y).add(Y.x).toVar();
-            const l = name === 'fine' ? texture(T.land, at(2048)).depth(int(s)).grad(...G2).toVar() : null, sd = l ? l.x.mul(255).sub(128).div(2) : y.w.mul(255).sub(128).mul(4), street = l ? l.y.mul(255).sub(64).div(5) : float(99);
-            const ground = landFn(p.xz, u.when, years.x, years.y, years.z, street, far, sd).mul(mix(vec3(1), vec3(1.32, 1.1, 0.8), Y.z)).toVar(), town = smoothstep(years.x.sub(3), years.x.add(5), u.when).mul(smoothstep(years.z.sub(2), years.z.add(6), u.when).oneMinus()).toVar();
+            const l = name === 'fine' ? texture(T.land, at(2048)).depth(int(s)).grad(...G2).toVar() : null, sd = l ? shoreOf(l, at(2048), s, G2, Y, size) : y.w.mul(255).sub(128).mul(4), street = l ? l.y.mul(255).sub(64).div(5) : float(99);
+            const ground = landFn(p.xz, u.when, years.x, years.y, years.z, street, far, sd, Y.z).mul(mix(vec3(1), vec3(1.3, 1.1, 0.82), Y.z.mul(smoothstep(4, 40, far).mul(0.4).oneMinus()))).toVar(), town = smoothstep(years.x.sub(3), years.x.add(5), u.when).mul(smoothstep(years.z.sub(2), years.z.add(6), u.when).oneMinus()).toVar();
             // from afar fields and woods look as they do in the picture of the Earth, and only the town stands out
             const seen = smoothstep(260, 40, far).toVar(); colour.assign(mix(colour, mix(ground, mix(colour, ground, seen), town.oneMinus()), w)); wet.assign(mix(wet, smoothstep(far.mul(0.5).add(0.3), far.mul(-0.5).sub(0.3), sd), w.mul(l ? 1 : smoothstep(400, 120, far)))); inTown.assign(mix(inTown, town, w));
-            n.assign(mix(n, lean(T[name + 'S'], int(s), at(name === 'wide' ? 512 : 1024), size, 0.55), w));
+            n.assign(mix(n, lean(T[name + 'S'], int(s), at(name === 'wide' ? 512 : 1024), size, 0.5), w));
           });
         }
         // water close by: two trains of small waves
@@ -138,7 +140,7 @@ export class Earth {
           n.assign(mix(n, up.add(ax.mul(v.x)).add(az.mul(v.y)), wet)); colour.assign(mix(colour, mix(vec3(0.016, 0.045, 0.055), colour, smoothstep(30, 70, far)), wet));
         }).Else(() => { n.assign(mix(n, up, wet)); });
       }
-      rough.assign(mix(float(0.95), mix(float(0.17), float(0.34), smoothstep(5, 900, far)), wet));
+      rough.assign(mix(float(0.95), mix(float(0.17), float(0.5), smoothstep(5, 3000, far)), wet));
       // clouds, seen only from high up: one comes down through them
       const shade = float(0).toVar(), white = float(0).toVar(); If(K.clouds.greaterThan(0.001), () => { white.assign(cloudFn(d, u.now).mul(K.clouds)); shade.assign(cloudFn(normalize(d.add(K.globe.mul(u.sun).mul(0.0035))), u.now).mul(K.clouds)); });
       colour.mulAssign(shade.mul(0.55).oneMinus()); colour.assign(mix(colour, vec3(0.86, 0.88, 0.92), white)); rough.assign(mix(rough, float(1), white)); n.assign(mix(n, up, white.mul(0.85)));

@@ -1,0 +1,20 @@
+[
+ {
+  "what": "The colours of the Earth",
+  "who": "Blue Marble Next Generation, NASA Earth Observatory",
+  "link": "https://visibleearth.nasa.gov/collection/1484/blue-marble",
+  "terms": ""
+ },
+ {
+  "what": "The heights of the land and the sea floor",
+  "who": "Terrain Tiles on AWS",
+  "link": "https://registry.opendata.aws/terrain-tiles/",
+  "terms": "from USGS 3DEP, SRTM, GMTED2010, ETOPO1 and others"
+ },
+ {
+  "what": "The shores",
+  "who": "GSHHG, P. Wessel and W. H. F. Smith",
+  "link": "https://www.soest.hawaii.edu/pwessel/gshhg/",
+  "terms": "LGPL"
+ }
+]

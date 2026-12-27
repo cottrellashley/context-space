@@ -1,7 +1,7 @@
 // Fetches and unpacks, in a thread of its own, so that the picture never waits for it. Everything leaves here in the very form in
 // which the chip holds it.
 let net = null; const slow = (bytes) => (net?.rate ? new Promise((f) => setTimeout(f, net.latency + (1000 * bytes) / net.rate)) : null); // for trying a slower line than the one we have
-const opened = async (url) => { const r = await fetch(url); await slow(+r.headers.get('content-length')); if (!r.ok) throw new Error(`${r.status} ${url}`); return new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); };
+const opened = async (url) => { const r = await fetch(url); await slow(+r.headers.get('content-length')); if (!r.ok) throw new Error(`${r.status} ${url}`); const raw = new Uint8Array(await r.arrayBuffer()); if (raw[0] !== 0x1f || raw[1] !== 0x8b) return raw; return new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()); }; // some servers unpack a .gz on the way, so look at the first two bytes
 /** An array of the world's own form: planes of bytes, each number as the change from the one to its left. */
 const numbers = (raw, { w, h, c, bits }) => {
   const n = w * h, out = bits === 16 ? new Uint16Array(n * c) : new Uint8Array(n * c), mask = bits === 16 ? 65535 : 255; let at = 0;

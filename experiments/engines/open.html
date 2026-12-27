@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>One world, any place, any time</title>
+<style>
+@font-face { font-family: "TS Roman"; src: url("./type/TSRoman-Regular.woff2") format("woff2"); font-display: block }
+@font-face { font-family: "TS Roman"; font-style: italic; src: url("./type/TSRoman-Italic.woff2") format("woff2"); font-display: block }
+@font-face { font-family: "TS Small"; src: url("./type/TSSmall-Regular.woff2") format("woff2"); font-display: block }
+@font-face { font-family: "TS Small"; font-style: italic; src: url("./type/TSSmall-Italic.woff2") format("woff2"); font-display: block }
+@font-face { font-family: "TS Caps"; src: url("./type/TSCaps-Regular.woff2") format("woff2"); font-display: block }
+:root { color-scheme: light; --paper: #fdfdfb; --ink: #0e0e10; --soft: #62656b; --rule: #a3a39d; --hi: #ffe45c }
+:root[data-surface="board"] { color-scheme: dark; --paper: #1e2725; --ink: #eceade; --soft: #9ba39b; --rule: #5f6e67; --hi: #f2d864 }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper); color: var(--ink) }
+body { display: grid; grid-template-rows: 1fr auto }
+#view { position: relative; overflow: hidden; background: #0b0d10 }
+#world { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.4s; outline: none }
+#world.open { opacity: 1 }
+#wait { position: absolute; left: 32px; bottom: 26px; margin: 0; max-width: 34em; font: italic 19px/1.45 "TS Roman", Georgia, serif; color: #eceade; transition: opacity .6s }
+#wait.gone { opacity: 0; pointer-events: none }
+#foot { user-select: none; -webkit-user-select: none }
+#line { display: block }
+#words { display: flex; align-items: baseline; gap: 34px; padding: 0 28px 14px; font: 15px/1.35 "TS Small", Georgia, serif; min-height: 27px }
+#here { margin: 0; flex: 1 1 auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font: 17px/1.35 "TS Roman", Georgia, serif }
+#here b { font: 21px/1.2 "TS Caps", Georgia, serif; margin-right: .35em }
+#here i { color: var(--soft) }
+#go span { margin-left: 18px } #go span + button { margin-left: 7px }
+#words p.say { margin: 0; white-space: nowrap; color: var(--soft) }
+button { all: unset; cursor: pointer; color: var(--ink); border-bottom: 1px solid var(--rule); margin-left: 13px }
+button[hidden] { display: none }
+button:hover, button:focus-visible { border-bottom-color: var(--ink); background: linear-gradient(var(--hi), var(--hi)) 0 88% / 100% 46% no-repeat; color: #0e0e10 }
+#told { position: absolute; right: 0; bottom: 0; max-width: 40em; background: var(--paper); padding: 20px 28px 18px; font: 16px/1.5 "TS Roman", Georgia, serif }
+#told[hidden] { display: none }
+#told table { border-collapse: collapse; margin: 10px 0 12px; font: 15px/1.5 "TS Small", Georgia, serif }
+#told td { padding: 1px 22px 1px 0; vertical-align: baseline } #told td + td { text-align: right; padding-right: 0; white-space: nowrap }
+#told p { margin: 0 0 8px } #told a { color: inherit; text-decoration-color: var(--rule); text-underline-offset: 3px } #told button:first-of-type { margin-left: 0 }
+@media (max-width: 1180px) { #words { gap: 24px } button { margin-left: 10px } }
+</style>
+</head>
+<body>
+<div id="view"><canvas id="world" tabindex="0" aria-label="The world. Drag to move it, scroll to go closer, drag with the right button to turn."></canvas><p id="wait">The world is opening.</p><div id="told" hidden></div></div>
+<footer id="foot"><canvas id="line" aria-label="The line of time"></canvas>
+<div id="words"><p id="here"><b></b><i></i></p><p class="say" id="go"></p><p class="say" id="do"></p></div></footer>
+<script type="module" src="./src/world/page.js"></script>
+</body>
+</html>

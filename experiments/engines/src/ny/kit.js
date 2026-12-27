@@ -17,7 +17,7 @@ export class Kit {
   /** A wall with windows from (x0,z0) to (x1,z1), seen with x0 on the left. `kind` and `story` as in dress.js; `own` tells houses of one row apart. */
   wall([x0, z0], [x1, z1], y0, y1, kind, story, own = 0) {
     const d = [x1 - x0, z1 - z0], l = Math.hypot(...d), n = [-d[1] / l, 0, d[0] / l], f = this.at.length / 3;
-    for (const [k, y] of [[0, y0], [1, y0], [1, y1], [0, y1]]) this.point([x0 + d[0] * k, y, z0 + d[1] * k], n, [k * l, y + 1.2, l, y1 + 1.2], [kind, story, own, 0]);
+    for (const [k, y] of [[0, y0], [1, y0], [1, y1], [0, y1]]) this.point([x0 + d[0] * k, y, z0 + d[1] * k], n, [k * l, y + 1.2, l, y1 + 1.2], [kind, story, own, l > 50 && kind < 3 ? 1 : 0]); // a long wall of bricks is a row of houses, each in its own
     this.ix.push(f, f + 1, f + 2, f, f + 2, f + 3);
   }
   /** Four walls and a flat roof. */
@@ -63,7 +63,7 @@ export const THINGS = {
   office: make((K, g) => { const w = row * 1.5; K.block([-w, -27], [w, 0], -1, 46, 3, 3.9, 0, tar); if (g > 0.3) { K.box([-w - 0.5, 44.4, -27.5], [w + 0.5, 46.2, 0.9], hex('#a5967c')); K.box([-w - 0.2, 11, -27.2], [w + 0.2, 11.6, 0.35], hex('#b3a68f')); K.box([-4, 46, -16], [3, 50, -9], shade(stone, 0.8)); } }),
   factory: make((K, g) => { K.block([-22, -30], [22, 0], -1, 14, 1, 4.4, 0, tar); K.round([-15, -24], [[0, 1.9], [34, 1.2]], g === 1 ? 12 : 6, hex('#8a4c3a')); }),
   pier: make((K, g) => { K.box([-14, -2.5, -170], [14, 1.4, 6], shade(wood, 0.55)); K.block([-12.6, -166], [12.6, 0], 1.4, 9.2, 0, 7.8, 0.4, null); K.gable([-12.6, -166], [12.6, 0], 9.2, 12.6, hex('#6e6a63'), [0, 7.8, 0.4], 0.2, true); if (g > 0.3) K.box([-13.6, 1.4, -0.5], [13.6, 14.5, 1.2], hex('#8d8b7c')); }),
-  rows: make((K, g) => { const n = g > 0.3 ? 8 : 3, w = 64 / n, r = (i) => (i * 0.618) % 1; for (const s of [1, -1]) for (let i = 0; i < n; i++) { const x = -32 + i * w, h = 8.6 + 3.4 * r(i + (s > 0 ? 0 : 5)); const [z0, z1] = s > 0 ? [9, 22] : [-22, -9]; K.block([x, z0], [x + w - (r(i + 3) > 0.8 ? 1.5 : 0), z1], -4, h, r(i * 3 + s) > 0.62 ? 2 : 1, 3.1, r(i * 5 + s + 2), shade(tar, 0.8 + 0.7 * r(i + 1))); } }),
+  rows: make((K, g) => { const n = g > 0.3 ? 8 : 1, w = 64 / n, r = (i) => (i * 0.618) % 1; for (const s of [1, -1]) for (let i = 0; i < n; i++) { const x = -32 + i * w, h = 8.6 + 3.4 * r(i + (s > 0 ? 0 : 5)); const [z0, z1] = s > 0 ? [9, 22] : [-22, -9]; K.block([x, z0], [x + w - (r(i + 3) > 0.8 ? 1.5 : 0), z1], -4, h, r(i * 3 + s) > 0.62 ? 2 : 1, 3.1, r(i * 5 + s + 2), shade(tar, 0.8 + 0.7 * r(i + 1))); } }),
   flats: make((K, g) => { K.block([-28, 4], [28, 20], -4, 22, 5, 2.95, 0, tar); K.block([-28, -20], [28, -4], -4, 19, 5, 2.95, 0.3, tar); if (g > 0.3) K.block([-9, -4], [9, 4], -4, 20, 5, 2.95, 0.15, tar); }),
   tower: make((K, g) => { K.block([-22, -18], [22, 18], -4, 14, 7, 4, 0, tar); K.block([-14, -13], [14, 13], 14, 100, 7, 3.4, 0, tar); if (g > 0.3) K.block([-7, -6], [7, 6], 100, 106, 7, 6, 0.4, tar); }),
   tree: make((K, g) => { const c = hex('#66793a'); if (g === 1) { K.round([0, 0], [[-0.5, 0.42], [3, 0.27], [7, 0.16]], 7, hex('#5b4a3a')); [[0, 9.2, 0, 3.4, 3], [2.4, 7.6, 0.7, 2.6, 2.2], [-2.2, 7.9, 1.1, 2.7, 2.3], [0.5, 7.4, -2.5, 2.7, 2.2], [-0.9, 10.7, -0.5, 2.3, 2]].forEach(([x, y, z, r, h], i) => K.lump([x, y, z], [r, h, r], 12, shade(c, 0.85 + 0.08 * i), i * 1.7)); } else if (g > 0.3) { K.round([0, 0], [[-0.5, 0.4], [6, 0.2]], 3, hex('#5b4a3a')); K.lump([0.3, 8.6, 0], [4.3, 3.8, 4.1], 9, c, 1, 0.3); } else K.lump([0, 7.6, 0], [4.4, 4.4, 4.4], 5, c, 1, 0.15); }),

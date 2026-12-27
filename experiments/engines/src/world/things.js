@@ -4,23 +4,26 @@ import * as THREE from 'three/webgpu';
 import { atomicAdd, atomicLoad, atomicStore, attribute, bool, cameraPosition, cos, float, Fn, fwidth, If, instanceIndex, Loop, mix, positionWorld, Return, select, sin, smoothstep, storage, transformNormalToView, uint, varying, vec2, vec3, vec4, wgslFn } from 'three/tsl';
 import { wallColour } from '../ny/dress.js';
 import { PAGE } from './chip.js';
-import { models } from './kinds.js';
+import { models, plain } from './kinds.js';
+import { RANGES, ranges } from './shade.js';
 
-export const GRADES = [1, 0.5, 0.1], FROM = [90, 16]; // three grades of detail, and from how many pixels the first two are used
+/** The same over a whole face: a number that must not change from pixel to pixel. */
+export const flat = (n) => varying(n).setInterpolation(THREE.InterpolationSamplingType.FLAT, THREE.InterpolationSamplingMode.FIRST);
+export const GRADES = [1, 0.5, 0.1, 0], FROM = [90, 16, 5.5], G = GRADES.length; // four grades of detail, and from how many pixels the first three are used
 const leafFn = wgslFn(`
 fn leaf(p: vec3f, c: vec3f, own: f32, near: f32) -> vec4f {
   let q = p * 1.7; let i = floor(q); let h = fract(sin(dot(i, vec3f(12.7, 78.2, 37.7)) + own * 9.0) * 43758.5453); let g = fract(sin(dot(floor(p * 3.9), vec3f(39.3, 11.1, 83.1))) * 24634.6345);
   return vec4f(c * (0.62 + 0.62 * mix(0.5, h, 0.5 + 0.5 * near)) * mix(vec3f(1.0), vec3f(1.12, 1.0, 0.72), own), g);
 }`);
 export function things(chip, u, K, extra = []) {
-  const all = [...models, ...extra], M = all.length, S = M * 3, room = chip.room.things, N = room * PAGE, parts = all.map((m) => GRADES.map((g) => m.make(g)));
+  const all = [...models, ...extra], M = all.length, S = M * G, L = 1 + RANGES, room = chip.room.things, N = room * PAGE, parts = all.map((m) => GRADES.map((g) => (g ? m.make(g) : plain(m.make(0.1), m))));
   let v = 0, f = 0; for (const p of parts) for (const m of p) { v += m.at.length / 3; f += m.ix.length; }
   const at = new Float32Array(v * 3), no = new Float32Array(v * 3), on = new Float32Array(v * 4), of = new Float32Array(v * 4), ix = new Uint32Array(f), spans = []; let a = 0, b = 0;
   for (const p of parts) for (const m of p) { at.set(m.at, a * 3); no.set(m.no, a * 3); on.set(m.on, a * 4); of.set(m.of, a * 4); for (let i = 0; i < m.ix.length; i++) ix[b + i] = m.ix[i] + a; spans.push([b, m.ix.length]); a += m.at.length / 3; b += m.ix.length; }
   const kindsF = new Float32Array(M * 4); parts.forEach(([m], k) => { let lo = 1e9, hi = -1e9, r = 0; for (let i = 1; i < m.at.length; i += 3) { lo = Math.min(lo, m.at[i]); hi = Math.max(hi, m.at[i]); } const y = (lo + hi) / 2; for (let i = 0; i < m.at.length; i += 3) r = Math.max(r, Math.hypot(m.at[i], m.at[i + 1] - y, m.at[i + 2])); kindsF.set([y, r, all[k].tree ? 1 : all[k].ship ? 2 : 0, 0], k * 4); });
   const kinds = storage(new THREE.StorageBufferAttribute(kindsF, 4), 'vec4', M).toReadOnly(), pool = storage(chip.things, 'uvec4', N).toReadOnly(), pages = storage(chip.pagesOf.things, 'vec4', room * 3).toReadOnly(), active = storage(chip.active.things, 'uint', room).toReadOnly();
-  const fresh = (n) => new THREE.StorageBufferAttribute(new Uint32Array(n), 1), seenA = fresh(N * 2), seenW = storage(seenA, 'uint', N * 2), seen = storage(seenA, 'uint', N * 2).toReadOnly(), marks = storage(fresh(N), 'uint', N), counts = storage(fresh(S * 2), 'uint', S * 2).toAtomic();
-  const args = new Uint32Array(S * 2 * 5); for (let i = 0; i < S * 2; i++) args.set([spans[i % S][1], 0, spans[i % S][0], 0, 0], i * 5);
+  const fresh = (n) => new THREE.StorageBufferAttribute(new Uint32Array(n), 1), seenA = fresh(N * 3), seenW = storage(seenA, 'uint', N * 3), seen = storage(seenA, 'uint', N * 3).toReadOnly(), marks = storage(fresh(N), 'uint', N), counts = storage(fresh(S * L), 'uint', S * L).toAtomic();
+  const args = new Uint32Array(S * L * 5); for (let i = 0; i < S * L; i++) args.set([spans[i % S][1], 0, spans[i % S][0], 0, 0], i * 5);
   const drawsA = new THREE.IndirectStorageBufferAttribute(args, 5), draws = storage(drawsA, 'uint', args.length).toAtomic();
   /** Where a thing is now and how large. It comes and goes over some time: its own, or longer when time runs fast, so that nobody sees it jump. */
   const stand = (i) => {
@@ -34,36 +37,40 @@ export function things(chip, u, K, extra = []) {
     const full = select(tree.or(ship), size.mul(select(ship, sail.mul(come.mul(8).min(1)).mul(go.mul(8).min(1)).mul(here), grown)), size.mul(vec3(1, grown, 1))).toVar();
     return { p, from, own, turn, far, px, sort, kind, slot, size: full, there: u.when.greaterThanEqual(from).and(u.when.lessThan(to)).and(own.lessThanEqual(keep.add(0.001))).and(grown.greaterThan(0.001)), count: uint(C.y) };
   };
-  const wipe = Fn(() => { atomicStore(counts.element(instanceIndex), uint(0)); })().compute(S * 2);
+  const wipe = Fn(() => { atomicStore(counts.element(instanceIndex), uint(0)); })().compute(S * L);
   const each = () => { const i = instanceIndex, page = active.element(i.div(PAGE)).toVar(); return page.mul(PAGE).add(i.mod(PAGE)).toVar(); };
   const cull = Fn(() => {
     const i = each(); marks.element(i).assign(uint(0)); If(i.mod(PAGE).greaterThanEqual(uint(pages.element(i.div(PAGE).mul(3).add(2)).y)), () => { Return(); });
     const g = stand(i); If(g.there.not(), () => { Return(); });
     const p = g.p.add(vec3(0, g.kind.x.mul(g.size.y), 0)).toVar(), r = g.kind.y.mul(g.size.x.max(g.size.y).max(g.size.z)).toVar(), size = r.mul(g.px).toVar(); If(size.lessThan(0.8), () => { Return(); });
-    const grade = select(size.greaterThan(FROM[0]), uint(0), select(size.greaterThan(FROM[1]), uint(1), uint(2))).toVar(), slot = g.sort.mul(3).add(grade).toVar(), mark = uint(0).toVar();
+    const grade = select(size.greaterThan(FROM[0]), uint(0), select(size.greaterThan(FROM[1]), uint(1), select(size.greaterThan(FROM[2]), uint(2), uint(3)))).toVar(), slot = g.sort.mul(G).add(grade).toVar(), mark = uint(0).toVar();
     let inside = bool(true); for (let j = 0; j < 4; j++) inside = inside.and(u.planes.element(j).dot(vec4(p, 1)).greaterThan(r.negate()));
-    If(inside, () => { atomicAdd(counts.element(slot), uint(1)); mark.assign(slot.add(1)); });
-    If(g.far.lessThan(u.reach).and(size.greaterThan(2.5)), () => { atomicAdd(counts.element(slot.add(S)), uint(1)); mark.assign(mark.bitOr(slot.add(1).shiftLeft(16))); });
+    If(inside, () => { mark.assign(uint(1)); });
+    If(g.far.lessThan(u.reach).and(size.greaterThan(2.5)), () => { mark.assign(mark.bitOr(ranges(u, p, r, r.add(g.kind.x.mul(g.size.y))).shiftLeft(1))); });
+    If(mark.greaterThan(0), () => { for (let l = 0; l < L; l++) If(mark.shiftRight(l).bitAnd(1).equal(1), () => { atomicAdd(counts.element(slot.add(l * S)), uint(1)); }); mark.assign(mark.bitOr(slot.shiftLeft(8))); });
     marks.element(i).assign(mark);
   })().compute([1, 1, 1], [64]);
-  const sum = Fn(() => { const run = uint(0).toVar(); Loop(S * 2, ({ i }) => { const n = atomicLoad(counts.element(i)).toVar(), o = uint(i).mul(5).toVar(); atomicStore(draws.element(o.add(4)), run); atomicStore(draws.element(o.add(1)), uint(0)); run.addAssign(n); }); })().compute(1, [1]);
+  const sum = Fn(() => { const run = uint(0).toVar(); Loop(S * L, ({ i }) => { const n = atomicLoad(counts.element(i)).toVar(), o = uint(i).mul(5).toVar(); atomicStore(draws.element(o.add(4)), run); atomicStore(draws.element(o.add(1)), uint(0)); run.addAssign(n); }); })().compute(1, [1]);
   const sort = Fn(() => {
     const i = each(), m = marks.element(i).toVar(); If(m.equal(0), () => { Return(); });
-    for (const [k, h] of [[m.bitAnd(0xffff), 0], [m.shiftRight(16), S]]) If(k.greaterThan(0), () => { const o = k.sub(1).add(h).mul(5).toVar(), n = atomicAdd(draws.element(o.add(1)), uint(1)).toVar(); seenW.element(atomicLoad(draws.element(o.add(4))).add(n)).assign(i); });
+    const slot = m.shiftRight(8).toVar(); for (let l = 0; l < L; l++) If(m.shiftRight(l).bitAnd(1).equal(1), () => { const o = slot.add(l * S).mul(5).toVar(), n = atomicAdd(draws.element(o.add(1)), uint(1)).toVar(); seenW.element(atomicLoad(draws.element(o.add(4))).add(n)).assign(i); });
   })().compute([1, 1, 1], [64]);
   const g0 = new THREE.BufferGeometry(); g0.setAttribute('position', new THREE.BufferAttribute(at, 3)); g0.setAttribute('normal', new THREE.BufferAttribute(no, 3)); g0.setAttribute('lies', new THREE.BufferAttribute(on, 4)); g0.setAttribute('made', new THREE.BufferAttribute(of, 4)); g0.setIndex(new THREE.BufferAttribute(ix, 1));
-  const slots = (h) => [...Array(S)].map((_, i) => (h * S + i) * 20);
+  const slots = (h, only) => [...Array(S)].map((_, i) => i).filter((i) => !only || only.has((i / G) | 0)).map((i) => (h * S + i) * 20);
   const placed = (m) => { const g = stand(seen.element(instanceIndex)), c = cos(g.turn), s = sin(g.turn), l = attribute('position', 'vec3').mul(g.size), O = K.out.element(g.slot), way = (q) => O.mul(vec4(vec3(c.mul(q.x).add(s.mul(q.z)), q.y, c.mul(q.z).sub(s.mul(q.x))), 0)).xyz; m.positionNode = way(l).add(g.p); return { ...g, way }; };
   const meshes = [];
   { const m = new THREE.MeshStandardNodeMaterial({ side: THREE.DoubleSide }), g = placed(m), n = varying(g.way(attribute('normal', 'vec3').div(g.size.max(0.01))).normalize());
-    const w = attribute('lies', 'vec4'), across = mix(g.size.x, g.size.z, attribute('normal', 'vec3').x.abs()), o = varying(vec4(w.x.mul(across), w.y.mul(g.size.y), w.z.mul(across), w.w.mul(g.size.y))), of_ = varying(attribute('made', 'vec4')), own = varying(g.own);
+    const w = attribute('lies', 'vec4'), across = mix(g.size.x, g.size.z, attribute('normal', 'vec3').x.abs()), o = varying(vec4(w.x.mul(across), w.y.mul(g.size.y), w.z.mul(across), w.w.mul(g.size.y))), of_ = flat(attribute('made', 'vec4')), own = flat(g.own);
     const N3 = n.normalize(), along = vec3(N3.z, 0, N3.x.negate()), look = cameraPosition.sub(positionWorld).normalize(), local = vec3(look.dot(along), look.y, look.dot(N3)), wall = of_.x.greaterThan(-0.5);
-    const c = wallColour(o.xy, o.zw, fwidth(o.xy).max(1e-4), of_.x.add(0.5).floor().max(0), of_.y.max(2), own.add(of_.z.mul(3.7)).fract(), local, float(1)), near = smoothstep(0.5, 0.03, fwidth(o.xy).length().add(fwidth(positionWorld).length().mul(0.5)));
+    const c = wallColour(o.xy, o.zw, fwidth(o.xy).max(1e-4), of_.x.add(0.5).floor().max(0), of_.y.max(2), own.add(of_.z.mul(3.7)).add(select(wall.and(of_.w.greaterThan(0.5)), o.x.div(7.62).floor().mul(0.618), float(0))).fract(), local, float(1)), near = smoothstep(0.5, 0.03, fwidth(o.xy).length().add(fwidth(positionWorld).length().mul(0.5)));
     const leaf = leafFn(positionWorld, of_.yzw, own, near).toVar(), isLeaf = of_.x.lessThan(-1.5);
     m.colorNode = Fn(() => { const thin = N3.dot(look).abs(); isLeaf.and(thin.lessThan(0.42)).and(leaf.w.greaterThan(thin.mul(2.2).add(0.12))).and(near.greaterThan(0.05)).discard(); return vec4(select(wall, c.xyz, select(isLeaf, leaf.xyz, of_.yzw.mul(own.mul(0.24).add(0.88)))), 1); })();
     m.roughnessNode = select(wall, c.w, float(0.9)); m.normalNode = transformNormalToView(select(isLeaf, N3.add(leaf.w.sub(0.5).mul(0.7)).normalize(), N3)).normalize();
     g0.setIndirect(drawsA, slots(0)); const q = new THREE.Mesh(g0, m); q.receiveShadow = true; meshes.push(q); }
-  { const m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); placed(m); const g = new THREE.BufferGeometry(); g.setAttribute('position', g0.attributes.position); g.setIndex(g0.index); g.setIndirect(drawsA, slots(1)); const q = new THREE.Mesh(g, m); q.layers.set(1); q.castShadow = true; meshes.push(q); }
+  // the same without its colours, once for each range of the shadows
+  { const m = new THREE.MeshBasicNodeMaterial({ side: THREE.DoubleSide }); placed(m); for (let l = 1; l < L; l++) { const g = new THREE.BufferGeometry(); g.setAttribute('position', g0.attributes.position); g.setIndex(g0.index); g.setIndirect(drawsA, slots(l)); const q = new THREE.Mesh(g, m); q.layers.set(l); q.castShadow = true; meshes.push(q); } }
   for (const o of meshes) o.frustumCulled = false;
-  return { meshes, passes: [wipe, cull, sum, sort], pages(n) { cull.dispatchSize = sort.dispatchSize = [(n * PAGE) / 64, 1, 1]; }, draws: drawsA, slots: S, names: all.map((m) => m.name) };
+  return { meshes, passes: [wipe, cull, sum, sort], pages(n) { cull.dispatchSize = sort.dispatchSize = [(n * PAGE) / 64, 1, 1]; }, draws: drawsA, slots: S, lists: L,
+    /** Only the sorts that are on the chip at all have to be asked for. */
+    sorts(only) { meshes.forEach((q, l) => { q.geometry.indirectOffset = slots(l, only); }); }, names: all.map((m) => m.name) };
 }

@@ -50,8 +50,8 @@ export async function light({ canvas, size: [W, H], dpr = 1, u, shadows = true, 
   scene.add(sun);
   // what lies in the shade is lit by the sky, and water and glass show it again
   const heaven = Fn(([d]) => { const h = d.y.max(0), s = d.dot(u.sun).max(0), low = h.oneMinus().pow(5), blue = mix(vec3(0.07, 0.19, 0.47), vec3(0.22, 0.43, 0.72), h.oneMinus().pow(2.4)), pale = mix(vec3(0.56, 0.7, 0.82), vec3(1.15, 0.82, 0.52), s.pow(3).mul(0.8)); return mix(blue, pale, low).add(vec3(1, 0.72, 0.42).mul(s.pow(24).mul(0.35).add(s.pow(420).mul(3)))); });
-  const room = new THREE.Scene(), inside = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 32), new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide })); inside.material.colorNode = vec4(mix(heaven(positionWorld.normalize()), vec3(0.2, 0.19, 0.17), smoothstep(0.02, -0.12, positionWorld.normalize().y)), 1); room.add(inside);
-  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, 0, 1, 1000).texture; scene.environmentIntensity = 0.6;
+  const room = new THREE.Scene(), inside = new THREE.Mesh(new THREE.SphereGeometry(100, 48, 32), new THREE.MeshBasicNodeMaterial({ side: THREE.BackSide })); inside.material.colorNode = vec4(mix(heaven(positionWorld.normalize()), vec3(0.4, 0.36, 0.3), smoothstep(0.02, -0.12, positionWorld.normalize().y)), 1); room.add(inside);
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(room, 0, 1, 1000).texture; scene.environmentIntensity = 0.85;
   // ---- the pass over the whole picture
   const post = new THREE.RenderPipeline(renderer), p = pass(scene, cam, { samples: 4 }); p.setMRT(mrt({ output, normal: normalView }));
   const c = p.getTextureNode('output'), n = p.getTextureNode('normal'), d = p.getTextureNode('depth'), shade = ao(d, n, cam); shade.resolutionScale = 0.5; shade.radius.value = 14; shade.thickness.value = 12; shade.distanceFallOff.value = 0.6; shade.scale.value = 1.1; shade.samples.value = 12;
@@ -59,7 +59,7 @@ export async function light({ canvas, size: [W, H], dpr = 1, u, shadows = true, 
   const distance = (at) => { const k = d.sample(at).r; return v.near.mul(v.far).div(k.mul(v.far.sub(v.near)).add(v.near)); };
   const look = Fn(() => {
     const at = screenUV, ray = v.z.add(v.x.mul(at.x.mul(2).sub(1))).add(v.y.mul(float(1).sub(at.y.mul(2)))).toVar(), long = ray.length().toVar(), D = ray.div(long).toVar(), k = d.sample(at).r.toVar(), z = distance(at).toVar(), sky = k.lessThanEqual(1e-9), far = select(sky, float(1e12), z.mul(long)).toVar();
-    const A = airFn(u.eye.xyz, D, far, u.sun, v.haze).toVar(), sunlight = vec3(4.9, 4.4, 3.8), gain = A.element(1).y.oneMinus().mul(1.7).add(1.05), k2 = mix(float(1), shade.getTextureNode().sample(at).r, v.shade), base = c.sample(at).rgb.mul(mix(vec3(0.32, 0.3, 0.33), vec3(1), k2));
+    const A = airFn(u.eye.xyz, D, far, u.sun, v.haze).toVar(), sunlight = vec3(4.9, 4.4, 3.8), gain = A.element(1).y.oneMinus().pow(1.5).mul(1.9).add(0.95), k2 = mix(float(1), shade.getTextureNode().sample(at).r, v.shade), base = c.sample(at).rgb.mul(mix(vec3(0.32, 0.3, 0.33), vec3(1), k2));
     const s = D.dot(u.sun).max(0), space = starsFn(D).mul(A.element(2).x.pow(3)), disc = vec3(1, 0.86, 0.66).mul(smoothstep(0.99994, 0.99997, s).mul(60).add(s.pow(900).mul(1.2))).mul(A.element(1));
     const real = select(sky, vec3(space).add(disc), base.mul(A.element(1))).add(A.element(0).mul(sunlight).mul(gain)).toVar();
     // ---- the same in ink: outlines where the depth or the lie of the surface breaks, and strokes for the shade
@@ -83,6 +83,8 @@ export async function light({ canvas, size: [W, H], dpr = 1, u, shadows = true, 
       const t = Math.tan((cam.fov * Math.PI) / 360), e = cam.matrixWorld.elements; v.x.value.set(e[0], e[1], e[2]).multiplyScalar(t * cam.aspect); v.y.value.set(e[4], e[5], e[6]).multiplyScalar(t); v.z.value.set(-e[8], -e[9], -e[10]); v.near.value = cam.near; v.far.value = cam.far;
       shade.radius.value = Math.min(30, Math.max(1.2, scale * 0.012)); shade.thickness.value = shade.radius.value * 0.9; v.shade.value = 1 - Math.min(1, Math.max(0, Math.log(scale / 12000) / Math.log(8))); if (csm) { csm.maxFar = reach; csm.updateFrustums(); }
     },
+    /** How far away each range of the shadows begins and ends. Where two meet, the one goes over into the other. */
+    ranges() { if (!csm?.breaks?.length || !csm.lights?.length) return [...Array(4)].map(() => (csm ? [-1e9, 1e9] : [1, 0])); csm.lights.forEach((l, i) => l.shadow.camera.layers.set(1 + i)); const far = Math.min(cam.far, csm.maxFar), at = (i, k) => (i < 0 ? 0 : csm.breaks[i] + k * 0.13 * csm.breaks[i] ** 2) * far; return csm.breaks.map((_, i) => [i ? at(i - 1, -1) : -1e9, at(i, 1) + 1]); },
     render: () => post.render(),
   };
 }
