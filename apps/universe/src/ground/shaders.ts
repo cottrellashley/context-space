@@ -23,9 +23,9 @@ export const LAND = [
   // the woods and the fields are worked out here as well as in coverAt, or the mesh would draw them out along its rings
   vec4 grown(vec2 w, vec4 c) {
     float near = length(w + vec2(0., 10.)), px = length(fwidth(w)), open = smoothstep(170., 70., length(vec2(w.x * .8, w.y - 40.))) * 1.4;
-    float u = .5 + .5 * wave(w / 620., 11) * smoothstep(900., 250., px) + .22 * wave(w / 170., 12) * smoothstep(250., 60., px) - open, soft = .05 + px / 900.;
+    float u = .5 + .5 * wave(w / 620., 11) * smoothstep(190., 60., px) + .22 * wave(w / 170., 12) * smoothstep(60., 18., px) - open, soft = .05 + px / 320.;
     float wood = smoothstep(1. - wooded.x - soft, 1. - wooded.x + soft, u * .8 + .1) * (1. - c.z) * smoothstep(2., 9., near);
-    ivec2 i = ivec2(floor((w - corner) / field)); float f = step(chance(i.x, i.y, 21), wooded.y); f = mix(f, wooded.y, smoothstep(60., 200., px));
+    ivec2 i = ivec2(floor((w - corner) / field)); float f = step(chance(i.x, i.y, 21), wooded.y); f = mix(f, wooded.y, smoothstep(18., 55., px));
     return vec4(wood, f * (1. - wood) * (1. - c.z) * smoothstep(60., 120., near), c.zw);
   }
   void main() {
@@ -37,6 +37,7 @@ export const LAND = [
     vec3 crop = h < .3 ? mix(ochre, hot, .25) : h < .6 ? mix(ochre, paper, .25) : mix(life, paper, .3);
     c = mix(c, crop, k * .85); line = max(line, k * cut(way * 1.2, .34, 5.) * step(h, .75) * .7);
     float hedge = min(min(in_.x, field.x - in_.x), min(in_.y, field.y - in_.y)); line = max(line, k * smoothstep(px * 1.1 + .4, px * .3, hedge) * .8);
+    c = mix(c, mix(life, paper, .22 * (1. - dark)), .85 * smoothstep(30., 110., px));
     // streets between the houses
     vec2 b = fract(w / vec2(${(1040 / 8).toFixed(1)}, 95.)) * vec2(130., 95.); float street = min(min(b.x, 130. - b.x), min(b.y, 95. - b.y)) - 5.;
     c = mix(c, street < 0. ? mix(ochre, paper, .55) : mix(mix(matter, paper, .5), warm, .25), cover.z); line = max(line, cover.z * smoothstep(px * 1.2, 0., abs(street)) * .6);
@@ -46,7 +47,7 @@ export const LAND = [
     vec2 to; float d = worley(w / 10., to), show = cover.x * crowns; float grain = smoothstep(4.5, 1.2, px);
     vec3 dome = normalize(vec3(-to.x * 1.5, .75, -to.y * 1.5)); vec3 m = normalize(mix(n, dome, show * grain * .95)); 
     vec3 leafy = mix(life, mix(life, ink, dark > .5 ? -.12 : .22), hash(vec3(floor(w / 23.), 5.)) * .6); leafy = mix(leafy, mix(life, ochre, .55), .45 * step(.86, hash(vec3(floor(w / 10.), 6.))));
-    c = mix(c, leafy, cover.x * .92); line = max(line, show * grain * smoothstep(.5, .74, d) * .6); bump += show * (noise(vec3(w / 41., 9.)) - .5) * .35;
+    c = mix(c, leafy, cover.x * mix(.92, .12, smoothstep(30., 110., px))); line = max(line, show * grain * smoothstep(.5, .74, d) * .6); bump += show * (noise(vec3(w / 41., 9.)) - .5) * .35;
     // close by, the ground itself
     float close = smoothstep(.12, .015, px); bump += close * (fbm(vec3(w * 2.2, 1.)) - .5) * .7 * (1. - cover.w); 
     float fine = smoothstep(.02, .003, px); bump += fine * (fbm(vec3(w * 17., 3.)) - .5) * .5; c = mix(c, mix(ochre, ink, .25), close * .4 * smoothstep(.5, .68, noise(vec3(w * 1.3, 8.))));
@@ -54,7 +55,7 @@ export const LAND = [
     // water is ruled, and moves a little
     float shore = bank(real), wet = max(fwidth(shore), .02), e = smoothstep(wet, -wet, shore);
     if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5); t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
-    t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .6, length(real));
+    t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .15, length(real));
   }`,
 ] as const;
 

@@ -231,8 +231,8 @@ function twins(fresh: readonly Written[], shelf: readonly Written[]): Finding[] 
   };
   for (const e of shelf) keep(e);
   for (const e of fresh) {
-    const same = [e.id, ...Object.entries(e.same ?? {}).map(([w, id]) => `${w} ${id}`)].find((k) =>
-      by.has(k),
+    const same = [e.id, ...Object.entries(e.same ?? {}).map(([w, id]) => `${w} ${id}`)].find(
+      (k) => by.has(k) && !follow(e, by.get(k)!),
     );
     if (same)
       out.push({ id: e.id, is: 'no', say: `It is here already, as "${by.get(same)!.id}" (${same}).` });
@@ -246,6 +246,10 @@ function twins(fresh: readonly Written[], shelf: readonly Written[]): Finding[] 
   }
   return out;
 }
+/** One of two came out of the other, as a city did that was built where another had been. Elsewhere they may be one. */
+const follow = (a: Written, b: Written): boolean =>
+  [a, b].some((e) => e.links?.some((l) => l.as === 'out of' && l.to === (e === a ? b : a).id));
+
 /** The same name is the same thing only if the dates and the places can be. */
 function meet(a: Written, b: Written): boolean {
   const [p, q] = [readWhen(a.when ?? '../..'), readWhen(b.when ?? '../..')];

@@ -108,12 +108,16 @@ export function recordShelf(records: Records): Shelf {
     // what comes round every year has no first place and no last one, so it is not cut up into marks
     return e.repeats ? [{ asset: is, where: (year) => where(e.id, year) }] : [{ asset: is }];
   });
+  const same: Record<string, string[]> = {};
+  for (const e of records.all) {
+    for (const name of Object.values(e.same ?? {})) same[name] = [...(same[name] ?? []), e.id];
+  }
   const since = Object.entries(records.tags).flatMap(([id, t]) =>
     t.when ? [[id, readWhen(t.when).from]] : [],
   );
   return {
     ...{ atlases, loose, asset, where },
-    same: records.all.flatMap((e) => Object.values(e.same ?? {})),
+    same,
     since: Object.fromEntries(since),
     offers: records.all.map((e) => asset(e.id)!),
   };

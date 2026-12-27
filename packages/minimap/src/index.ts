@@ -91,6 +91,8 @@ const write = (e: HTMLElement, t: string): void => {
 const soft = (t: number): number => t * t * (3 - 2 * t);
 const slow = (u: number): number => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
 
+/** The whole circle, as something to go to. */
+const RULES = 'mind:rule-physical';
 /** How many kinds a disc holds at once. */
 const MOST = 6;
 /** The open disc fills the frame. */
@@ -191,7 +193,8 @@ export class MiniMap {
     this.#title.className = 'minimap-title';
     this.#title.addEventListener('click', () => {
       const id = this.#held;
-      if (id && asks.fields.some((f) => f.id === id)) this.#take(`mind:${id}`);
+      if (id === 'rules') this.#take(RULES);
+      else if (id && asks.fields.some((f) => f.id === id)) this.#take(`mind:${id}`);
     });
     this.#kinds = Array.from({ length: MOST }, () => {
       const b = button('minimap-kind');
@@ -364,7 +367,7 @@ export class MiniMap {
     for (const t of TYPES) if (this.#of(t.id).some((x) => there.has(x.id))) own.add(t.id);
     for (const id of there) {
       if (!id.startsWith('mind:')) continue;
-      own.add(id.slice(5));
+      own.add(id.startsWith('mind:rule-') ? 'rules' : id.slice(5));
     }
     const type = TYPES.find((t) => own.has(t.id));
     this.#size += (Math.log10(state.across) - this.#size) * k(9);
@@ -564,8 +567,8 @@ export class MiniMap {
     this.#disc.style.opacity = String(o);
     const field = this.#asks.fields.find((f) => f.id === id);
     const type = TYPES.find((t) => t.id === id);
-    write(this.#title, field?.name ?? type?.name.replace('\n', ' ') ?? 'Physics mathematics');
-    this.#title.disabled = !field;
+    write(this.#title, field?.name ?? type?.name ?? 'Physics mathematics');
+    this.#title.disabled = !!type;
     this.#disc.dataset.world = type ? 'matter' : field ? 'mind' : 'maths';
     this.#kinds.forEach((k, i) => {
       const kind = list[i];
@@ -602,9 +605,9 @@ export class MiniMap {
     write(this.#note, note);
     write(this.#more, more);
     this.#more.hidden = !more;
-    this.#title.style.transform = `translate(${cx - 36}px, ${cy + (type ? 7 : more ? -20 : -13)}px)`;
+    this.#title.style.transform = `translate(${cx - 36}px, ${cy + (type ? 7 : field ? -7 : -13)}px)`;
     this.#note.style.transform = `translate(${cx - 55}px, ${cy + 34}px)`;
-    this.#more.style.transform = `translate(${cx - 55}px, ${cy + (note ? 64 : type ? 35 : 10)}px)`;
+    this.#more.style.transform = `translate(${cx - 55}px, ${cy + (note ? 64 : 89)}px)`;
   }
 
   #pictures(fine: number, s: Scene): void {

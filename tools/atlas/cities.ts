@@ -25,14 +25,48 @@ interface City {
   readonly years: number[];
   readonly people: number[];
 }
+/**
+ * Between two counts a city grew by equal shares, unless they are too many years apart. Then each of them holds for a while,
+ * and nobody knows how many there were in between. After a thousand years it may not have been there either.
+ */
+const [NEAR, GONE, HOLDS] = [300, 1000, 150];
+/** What nobody counted is only shown from this much closer by. */
+const FAINT = 1 / 4;
 
-/** How many people a city had, between two counts by equal shares. Before the first count and after the last nobody knows. */
+/** How many people a city had, or 0 if nobody knows. */
 function peopleIn({ years, people }: City, year: number): number {
   const i = years.findLastIndex((y) => y <= year);
-  if (i < 0 || (i === years.length - 1 && year > years[i]!)) return 0;
-  if (i === years.length - 1) return people[i]!;
-  const u = (year - years[i]!) / (years[i + 1]! - years[i]!);
-  return people[i]! * (people[i + 1]! / people[i]!) ** u;
+  if (i < 0) return 0;
+  const [from, to] = [years[i]!, years[i + 1] ?? Infinity];
+  if (to - from <= NEAR) return people[i]! * (people[i + 1]! / people[i]!) ** ((year - from) / (to - from));
+  if (year === from || (to < Infinity && year - from <= HOLDS)) return people[i]!;
+  return to - from <= GONE && to - year <= HOLDS ? people[i + 1]! : 0;
+}
+
+type Piece = Pick<Mark, 'from' | 'to' | 'across' | 'size'>;
+/** The times of a city in which it was there all along, each cut up where it is known in another way. */
+function timesOf({ years, people }: City, wide: readonly number[]): Piece[][] {
+  const times: Piece[][] = [[]];
+  years.forEach((from, i) => {
+    const time = times.at(-1)!;
+    const to = years[i + 1] ?? Infinity;
+    const [a, b] = [wide[i]!, wide[i + 1] ?? wide[i]!];
+    const [now, then] = [people[i]!, people[i + 1] ?? people[i]!].map(Math.round) as [number, number];
+    if (to - from <= NEAR) {
+      time.push({ from, to, across: [a, b], size: [now, then] });
+      return;
+    }
+    // it did not go away when the counting stopped, if that was not long ago
+    const stays = to - from <= GONE || (to === Infinity && from >= 1800);
+    time.push({ from, to: from + HOLDS, across: [a, a * FAINT], size: [now, now] });
+    if (!stays) times.push([]);
+    else if (to === Infinity) time.push({ from: from + HOLDS, to, across: a * FAINT });
+    else {
+      time.push({ from: from + HOLDS, to: to - HOLDS, across: [a * FAINT, b * FAINT] });
+      time.push({ from: to - HOLDS, to, across: [b * FAINT, b], size: [then, then] });
+    }
+  });
+  return times.filter((t) => t.length);
 }
 
 export function marks(): Mark[] {
@@ -85,28 +119,15 @@ export function marks(): Mark[] {
     const i = sizes.findIndex((n) => n <= people * 1.0001);
     return (i < 0 ? sizes.length : i) + 1;
   };
-  return cities.flatMap(({ id, name, at, years, people }) => {
+  return cities.flatMap((city) => {
+    const { id, name, at, years, people } = city;
     const wide = years.map((y, i) => across(rankIn(y, people[i]!)));
-    // it did not go away when the counting stopped, if that was not long ago
-    const stays = years.at(-1)! >= 1800;
-    return years.flatMap((from, i) => {
-      const end = i === years.length - 1;
-      if (end && !stays && years.length > 1) return [];
-      const [now, then] = [Math.round(people[i]!), Math.round(people[i + 1] ?? people[i]!)];
-      return {
-        of: id,
-        name,
-        sort: SORT,
-        from,
-        to: end ? (stays ? Infinity : from + 1) : years[i + 1]!,
-        at,
-        across: [wide[i]!, wide[i + 1] ?? wide[i]!] as const,
-        over: 5000,
-        size: [now, then] as const,
-        after: i > 0,
-        before: !end && (stays || i < years.length - 2),
-        quiet: true,
-      };
-    });
+    return timesOf(city, wide).flatMap((time) =>
+      time.map((piece, i) => ({
+        ...{ of: id, name, sort: SORT, at, over: 5000, quiet: true },
+        ...piece,
+        ...{ after: i > 0, before: i < time.length - 1, whole: time.at(-1)!.to - time[0]!.from },
+      })),
+    );
   });
 }

@@ -13,5 +13,17 @@
    {"as":"held by","to":"experiments-and-observations","when":"1751-04/..","source":"bf-letters"},
    {"as":"held by","to":"thomas-dalibard","when":"1752~/1778~","source":"wp-dalibard"},
    {"as":"held by","to":"joseph-priestley","when":"1761~/1804-02-06","source":"wp-priestley","sure":"likely"}
+  ]},
+ {"id": "electric-force-law",
+  "tags": ["idea", "electricity"],
+  "name": "Twice as far, a quarter of the push",
+  "say": "Coulomb measures how the push between two charges fades with distance. It had always been so, and now somebody knew.",
+  "when": "1785/..",
+  "matters": {"across":9000000,"over":400},
+  "map": {"region":"mind","complexity":0.6},
+  "arrive": {"when":"1785-06","across":1500000},
+  "source": "aps-coulomb",
+  "links": [
+   {"as":"held by","to":"charles-augustin-de-coulomb","when":"1785/1806-08-23","source":"aps-coulomb"}
   ]}
 ]

@@ -1,5 +1,6 @@
 import { clamp } from '@hkp/engine';
 import file from './data/mind.json' with { type: 'json' };
+import { isRule, ruleSpots } from './rules.ts';
 
 export type Point = readonly [number, number];
 export interface Subject {
@@ -24,7 +25,9 @@ export const subjects: ReadonlyMap<string, Subject> = new Map(
   fields.flatMap((f) => f.subjects.map((s) => [s.id, s] as const)),
 );
 export const fieldOf = (id: string): Field | undefined =>
-  fields.find((f) => f.id === id || f.subjects.some((s) => s.id === id));
+  fields.find(
+    (f) => f.id === id || f.subjects.some((s) => s.id === id) || (f.id === 'mathematics' && isRule(id)),
+  );
 
 /** Where each field stands, from -1 to 1 across and down. What leans on a thing stands near it. Set by hand. */
 const AT: Readonly<Record<string, readonly [number, number]>> = {
@@ -58,8 +61,8 @@ const GAP = 0.05;
  * The map of the mind. It goes from -1 to 1 across and down whatever the page is like, so a place on it can be told in a
  * link.
  */
-export const spots: ReadonlyMap<string, Spot> = new Map(
-  fields.flatMap((f) => {
+export const spots: ReadonlyMap<string, Spot> = new Map([
+  ...fields.flatMap((f) => {
     const [x, y] = AT[f.id] ?? [0, 0];
     const root = Math.sqrt(f.subjects.length);
     const field: Spot = { id: f.id, x, y, r: GAP * root, across: clamp(0.075 * root, 0.17, 0.4) };
@@ -70,7 +73,8 @@ export const spots: ReadonlyMap<string, Spot> = new Map(
     });
     return [field, ...own].map((spot) => [spot.id, spot] as const);
   }),
-);
+  ...ruleSpots.map((spot) => [spot.id, spot] as const),
+]);
 
 /** What the reader looks at in the mind: a point of the map, and how many times closer than the whole. */
 export interface Look {
@@ -78,7 +82,8 @@ export interface Look {
   readonly y: number;
   readonly m: number;
 }
-export const CLOSEST = 16;
+/** How close one can come. The rules are a map inside the map, so there is far to go. */
+export const CLOSEST = 80;
 /** How far the page reaches past the map, so that names at its edge have room. */
 const MARGIN = 1.16;
 /** Keeps the look inside the world, so that nobody is lost in an empty part of it. */
