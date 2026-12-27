@@ -412,7 +412,10 @@ async function main() {
     vertex: { module: airM, entryPoint: 'whole' },
     fragment: { module: airM, entryPoint: 'sky_round', targets: [{ format: HDR }] },
   });
-  const drawnL = own({ binding: 0, texture: {} }, plain(1), plain(2), deep(3), deep(4));
+  const drawnL = own({ binding: 0, texture: {} }, plain(1), plain(2), deep(3), deep(4), {
+    binding: 5,
+    texture: {},
+  });
   let drawnLine = pass(drawnM, 'drawn', HDR, drawnL);
   /** Try another way of drawing while the page runs. */
   const ink = async (code: string) => {
@@ -525,7 +528,15 @@ async function main() {
         ],
       }),
       page,
-      drawn: group(drawnL, fresh.view, paint[1]!.view, paint[2]!.view, above.view, depth.view),
+      drawn: group(
+        drawnL,
+        fresh.view,
+        paint[1]!.view,
+        paint[2]!.view,
+        above.view,
+        depth.view,
+        cloudLight.view,
+      ),
       clouds: [cloudLight, cloudFar],
       drift: group(cloudL, above.view),
       air: group(airL, wet.view, above.view, cloudLight.view, cloudFar.view),

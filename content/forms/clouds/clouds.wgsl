@@ -17,7 +17,7 @@ fn clouds_over(v: vec3f, wide: f32) -> vec2f {
 /// How much cloud there is at a spot, 0 to 1. `wide` is how much a pixel or a step covers. `fair` strews small clouds of
 /// fine weather, which the picture is too coarse to show.
 fn cloud_at(v: vec3f, high: f32, over: vec2f, wide: f32, fair: f32, fine: bool) -> f32 {
-  let q = ROLLED * v; let lod = clamp(log2(max(wide, 1.0) / 330.0), 0.0, 5.0);
+  let q = ROLLED * v; let lod = clamp(log2(max(wide, 1.0) / 118.0), 0.0, 5.0);
   let vast = textureSampleLevel(roll_map, smooth_round, q / 410000.0, clamp(log2(max(wide, 1.0) / 3200.0), 0.0, 5.0));
   let wild = eased(0.30, 0.72, vast.a); let low_share = over.x * (1.0 - 0.7 * eased(0.40, 0.70, over.y));
   var cover: f32; var shape: f32;
@@ -28,11 +28,11 @@ fn cloud_at(v: vec3f, high: f32, over: vec2f, wide: f32, fair: f32, fine: bool) 
     cover = over.x * eased(0.18, 0.55, over.y) * (0.6 + 0.6 * wild); let mid = mix(4200.0, 9200.0, over.y); let half = 900.0 + 2300.0 * over.x; shape = eased(half, half * 0.35, abs(high - mid));
   }
   if (cover < 0.02 || shape <= 0.0) { return 0.0; }
-  let broad = textureSampleLevel(roll_map, smooth_round, q / 42000.0, lod); let s = mix(broad.r, vast.r, 0.32 + 0.4 * clamp(lod * 0.4, 0.0, 1.0));
+  let broad = textureSampleLevel(roll_map, smooth_round, q / 15000.0, lod); let s = mix(broad.r, vast.r, 0.32 + 0.4 * clamp(lod * 0.4, 0.0, 1.0));
   var d = clamp((s * shape - (1.0 - cover) * 0.92) / max(cover * 0.55, 0.06), 0.0, 1.0);
   if (d <= 0.0 || !fine) { return d; }
   if (wide < 900.0) {
-    let small = textureSampleLevel(roll_map, smooth_round, q / 5200.0, clamp(log2(max(wide, 1.0) / 41.0), 0.0, 5.0)); let e = mix(small.g, small.b, 0.4) * eased(900.0, 200.0, wide);
+    let small = textureSampleLevel(roll_map, smooth_round, q / 3100.0, clamp(log2(max(wide, 1.0) / 25.0), 0.0, 5.0)); let e = mix(small.g, small.b, 0.4) * eased(900.0, 200.0, wide);
     d = clamp((d - e * 0.42 * (1.0 - d * 0.6)) / (1.0 - e * 0.30), 0.0, 1.0);
   }
   return d;
