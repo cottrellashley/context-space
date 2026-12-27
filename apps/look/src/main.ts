@@ -403,7 +403,7 @@ async function main() {
     label: 'clouds',
     layout: device.createPipelineLayout({ bindGroupLayouts: [layout, cloudL] }),
     vertex: { module: cloudM, entryPoint: 'whole' },
-    fragment: { module: cloudM, entryPoint: 'drift', targets: [{ format: HDR }, { format: 'r32float' }] },
+    fragment: { module: cloudM, entryPoint: 'drift', targets: [{ format: HDR }, { format: HDR }] },
   });
   const airLine = pass(airM, 'through_air', HDR, airL);
   const skyLine = device.createRenderPipeline({
@@ -478,7 +478,7 @@ async function main() {
     ] as const;
     const [hw, hh] = [Math.ceil(w / 2), Math.ceil(h / 2)];
     const cloudLight = sheet(device, 'cloud light', [hw, hh], HDR);
-    const cloudFar = sheet(device, 'cloud far', [hw, hh], 'r32float', { draw: true });
+    const cloudFar = sheet(device, 'cloud far', [hw, hh], HDR);
     const glow: Sheet[] = [];
     for (let i = 1; i <= 7 && h >> i > 4; i++) glow.push(sheet(device, `glow ${i}`, [w >> i, h >> i], HDR));
     const group = (l: GPUBindGroupLayout, ...r: GPUBindingResource[]) =>
@@ -528,15 +528,7 @@ async function main() {
         ],
       }),
       page,
-      drawn: group(
-        drawnL,
-        fresh.view,
-        paint[1]!.view,
-        paint[2]!.view,
-        above.view,
-        depth.view,
-        cloudLight.view,
-      ),
+      drawn: group(drawnL, fresh.view, paint[1]!.view, paint[2]!.view, above.view, depth.view, cloudFar.view),
       clouds: [cloudLight, cloudFar],
       drift: group(cloudL, above.view),
       air: group(airL, wet.view, above.view, cloudLight.view, cloudFar.view),
@@ -546,7 +538,7 @@ async function main() {
   let all: ReturnType<typeof sized> | undefined;
 
   const eye = { at: [0, 0, 100] as V3, turn: 0, lean: 0 };
-  const now = { tall: 0.7, when: new Date(), year: 2026, exposure: 0, look: 'real', fair: 0.3 };
+  const now = { tall: 0.7, when: new Date(), year: 2026, exposure: 0, look: 'real', fair: 0.24 };
   /** Go and stand somewhere, at some moment. */
   const stand = (name: string, more: Partial<typeof now> = {}) => {
     const v = VIEWS[name]!;

@@ -8,7 +8,7 @@
 /// Lay the clouds over what is behind them, with the air that lies before them.
 fn clouded(behind: vec3f, far: f32, v: Full, toward: vec3f, dice: f32) -> vec3f {
   let c = textureSampleLevel(cloud_light, smooth_stop, v.uv, 0.0); if (c.a > 0.998) { return behind; }
-  let size_ = vec2i(textureDimensions(cloud_far)); let d = textureLoad(cloud_far, min(vec2i(v.at.xy) / 2, size_ - 1), 0).r; if (d >= far || d > 1e8) { return behind; }
+  let size_ = vec2i(textureDimensions(cloud_far)); let d = exp2(textureLoad(cloud_far, min(vec2i(v.at.xy) / 2, size_ - 1), 0).r); if (d >= far || d > 1e8) { return behind; }
   let air = air_look(on_globe(F.eye), toward, d / F.globe, F.sun, 10, dice); return behind * c.a + c.rgb * air.through + air.light * (1.0 - c.a);
 }
 

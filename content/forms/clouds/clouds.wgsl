@@ -28,7 +28,9 @@ fn cloud_at(v: vec3f, high: f32, over: vec2f, wide: f32, fair: f32, fine: bool) 
     cover = over.x * eased(0.18, 0.55, over.y) * (0.6 + 0.6 * wild); let mid = mix(4200.0, 9200.0, over.y); let half = 900.0 + 2300.0 * over.x; shape = eased(half, half * 0.35, abs(high - mid));
   }
   if (cover < 0.02 || shape <= 0.0) { return 0.0; }
-  let broad = textureSampleLevel(roll_map, smooth_round, q / 15000.0, lod); let s = mix(broad.r, vast.r, 0.32 + 0.4 * clamp(lod * 0.4, 0.0, 1.0));
+  let broad = textureSampleLevel(roll_map, smooth_round, q / 15000.0, lod); 
+  // from far away the picture of the day says it all, and the rolling shapes only roughen its edges
+  let s = mix(mix(broad.r, vast.r, 0.32 + 0.4 * clamp(lod * 0.4, 0.0, 1.0)), 0.72, 0.75 * eased(4000.0, 26000.0, wide));
   var d = clamp((s * shape - (1.0 - cover) * 0.92) / max(cover * 0.55, 0.06), 0.0, 1.0);
   if (d <= 0.0 || !fine) { return d; }
   if (wide < 900.0) {
@@ -52,7 +54,7 @@ fn clouds_look(eye: vec3f, d: vec3f, far: f32, pixel: f32, dice: f32, steps: i32
   if (h < LOW) { low = vec2f(a.y, b.y); top = vec2f(b.y, c.y); }
   else if (h < MID) { low = vec2f(0.0, select(b.y, a.x, a.x > 0.0)); if (a.x <= 0.0) { top = vec2f(b.y, c.y); } }
   else { let start = select(0.0, max(c.x, 0.0), h > HIGH); if (h > HIGH && c.y <= 0.0) { return Cloud(vec3f(0.0), 1.0, 1e9); } top = vec2f(start, select(c.y, b.x, b.x > 0.0)); if (b.x > 0.0) { low = vec2f(b.x, select(b.y, a.x, a.x > 0.0)); } }
-  var end = far; if (floor_.x > 0.0) { end = min(end, floor_.x); } if (h < HIGH) { end = min(end, 160000.0); }
+  var end = far; if (floor_.x > 0.0) { end = min(end, floor_.x); } if (h < HIGH) { end = min(end, 110000.0); }
   let glance = dot(d, F.sun); let phase = array<f32, 3>(cloud_phase(glance, 0.80), cloud_phase(glance, 0.45), cloud_phase(glance, 0.15));
   var light = vec3f(0.0); var through = 1.0; var sum = 0.0; var weight = 0.0;
   for (var part = 0; part < 2; part++) {

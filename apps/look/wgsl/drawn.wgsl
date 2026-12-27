@@ -12,7 +12,7 @@
 @group(1) @binding(2) var g_more: texture_2d<f32>;
 @group(1) @binding(3) var g_depth: texture_depth_2d;
 @group(1) @binding(4) var g_ground: texture_depth_2d;
-@group(1) @binding(5) var cloud_light: texture_2d<f32>;
+@group(1) @binding(5) var cloud_far: texture_2d<f32>;       // how far away the clouds are, as a power of 2, and what they let through
 
 const PAPER = vec3f(0.972, 0.948, 0.892);
 const NIGHT = vec3f(0.036, 0.044, 0.092);
@@ -41,6 +41,11 @@ fn ruled(s: f32, grade: f32, much: f32, p: vec3f, apart: f32) -> f32 {
   return max(one, two);
 }
 
+/// Uneven patches that stay on the thing they lie on, and are about as large on the page whatever the distance.
+fn patchy(p: vec3f, far: f32) -> f32 { let l = log2(max(far * 0.11, 1e-3)); let i = floor(l); return mix(noise(p / exp2(i)), noise(p / exp2(i + 1.0)), l - i); }
+
+fn cloud_open(uv: vec2f) -> f32 { return textureSampleLevel(cloud_far, smooth_stop, uv, 0.0).g; }
+
 /// A smooth run of tones, laid as a few flat washes with soft edges.
 fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return (i + smoothstep(0.30, 0.70, f - i)) / many; }
 
@@ -50,69 +55,69 @@ fn washes(t: f32, many: f32) -> f32 { let f = t * many; let i = floor(f); return
   // how dark the page is
   let page = max(eased(0.03, -0.13, dot(up_here, F.sun)), eased(12000.0, 160000.0, lofty));
 
-  // colour as nature has it, a little blurred, and the same with a wide brush, to see where a wash would gather at its edge
-  var sum = vec3f(0.0); var broad = vec3f(0.0);
-  for (var i = 0; i < 9; i++) {
-    let d = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) / F.size * k;
-    sum += min(textureSampleLevel(seen, smooth_stop, v.uv + d * 1.3, 0.0).rgb, vec3f(4.0)) / 9.0; broad += min(textureSampleLevel(seen, smooth_stop, v.uv + d * 6.0, 0.0).rgb, vec3f(4.0)) / 9.0;
-  }
-  let lens_ = exp2(F.exposure + 0.8); let c = agx(sum * lens_); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722)); let tone_wide = dot(agx(broad * lens_), vec3f(0.2126, 0.7152, 0.0722));
-  let tooth = noise(vec3f(q_ * 0.42, 1.0)); let blot = noise(vec3f(q_ * 0.011, 5.0)) + 0.5 * noise(vec3f(q_ * 0.034, 9.0));
-  let step_ = mix(tone, washes(clamp(tone + 0.035 * blot, 0.0, 1.0), 5.0), 0.65);
-  let hue = max(mix(vec3f(1.0), c / max(tone, 0.02), 1.55), vec3f(0.0));
+  let rel = select(toward * 1e7, spot_at(v.uv, max(z, 1e-12)), z > 0.0); let far = length(rel); let p = rel + F.eye; let is_sky = z <= 0.0;
+  let drift = textureSampleLevel(cloud_far, smooth_stop, v.uv, 0.0); let cloud_way = exp2(textureLoad(cloud_far, vec2i(min(v.uv, vec2f(0.9999)) * vec2f(textureDimensions(cloud_far))), 0).r); let cloud = select(1.0 - drift.g, 0.0, cloud_way > far);
 
-  var line_ = 0.0; var shade = 0.0; var glow = 0.0; var fill = 1.0; var air = 1.0; let dark = eased(0.74, 0.10, tone); let bright = eased(0.02, 0.75, tone);
-  let cloud = 1.0 - textureSampleLevel(cloud_light, smooth_stop, v.uv, 0.0).a; var is_sky = z <= 0.0;
+  // colour as nature has it, a little blurred
+  var sum = vec3f(0.0); for (var i = 0; i < 9; i++) { let d = vec2f(f32(i % 3) - 1.0, f32(i / 3) - 1.0) / F.size * k; sum += min(textureSampleLevel(seen, smooth_stop, v.uv + d * 1.3, 0.0).rgb, vec3f(4.0)) / 9.0; }
+  let lens_ = exp2(F.exposure + 0.8); let c = agx(sum * lens_); let tone = dot(c, vec3f(0.2126, 0.7152, 0.0722));
+  let tooth = noise(vec3f(q_ * 0.42, 1.0)); let blot = select(patchy(p, far), noise(toward * 9.0), is_sky);
+  let step_ = mix(tone, washes(clamp(tone + 0.045 * blot, 0.0, 1.0), 5.0), select(0.65, 0.30, is_sky));
+  let hue = max(mix(vec3f(1.0), c / max(tone, 0.02), select(select(1.30, 0.92, sea), 1.05, is_sky)), vec3f(0.0)) * select(vec3f(1.0), vec3f(0.90, 1.06, 0.96), sea);
+
+  var line_ = 0.0; var fill = 1.0; var air = 1.0; let dark = 0.80 * eased(0.70, 0.06, tone); let bright = eased(0.02, 0.75, tone); let much = mix(dark, bright, page);
   if (is_sky) {
-    let e = asin(clamp(toward.z, -1.0, 1.0));
-    // clouds: bare paper with a line round them, and shade that follows their bellies
-    let o = 2.0 * k / F.size; let a = vec4f(textureSampleLevel(cloud_light, smooth_stop, v.uv + vec2f(o.x, 0.0), 0.0).a, textureSampleLevel(cloud_light, smooth_stop, v.uv - vec2f(o.x, 0.0), 0.0).a, textureSampleLevel(cloud_light, smooth_stop, v.uv + vec2f(0.0, o.y), 0.0).a, textureSampleLevel(cloud_light, smooth_stop, v.uv - vec2f(0.0, o.y), 0.0).a);
-    let body = eased(0.25, 0.75, cloud); let rim = clamp(length(vec2f(a.x - a.y, a.z - a.w)) * 1.4 - 0.10, 0.0, 1.0) * eased(0.10, 0.35, cloud) * eased(0.95, 0.65, cloud);
-    let bend = noise(vec3f(toward * 14.0)) * 0.035 + tone * 0.05; let belly = ruled(e * 1.0 + bend, F.pixel * 1.15, eased(0.80, 0.42, tone) * body * 0.55, toward * 1.0, 5.5);
-    let high = ruled(e + 0.012 * noise(vec3f(toward * 5.0)), F.pixel, eased(0.05, 0.75, e) * 0.20 * (1.0 - body), toward, 7.0);
-    line_ = max(rim * 0.75, max(belly * 0.7, high * 0.6)); fill = mix(1.0, 0.45, body);
-    glow = max(line_, 0.0);
+    let e = asin(clamp(toward.z, -1.0, 1.0)); line_ = 0.6 * ruled(e + 0.012 * noise(toward * 5.0), F.pixel, eased(0.05, 0.75, e) * 0.20 * (1.0 - page), toward, 7.0);
   } else {
-    let rel = spot_at(v.uv, z); let far = length(rel); let p = rel + F.eye; let up = normalize(vec3f(p.xy, p.z + F.globe));
+    let up = normalize(vec3f(p.xy, p.z + F.globe)); let wide = eased(20000.0, 90000.0, lofty);
     var n = normalize(textureLoad(g_normal, px, 0).xyz); if (sea) { n = up; }
-    air = exp(-far / 52000.0); if (lofty > 12000.0) { air = 1.0; } let kind = textureLoad(g_more, px, 0).a; let stone = kind > 0.5 && !sea; let plant = kind > 0.2 && kind < 0.4 && !sea;
+    air = mix(exp(-far / 52000.0), 1.0, wide); let kind = textureLoad(g_more, px, 0).a; let stone = kind > 0.5 && !sea; let plant = kind > 0.2 && kind < 0.4 && !sea; let round_ = normalize(mix(n, up, wide));
     // how far apart two neighbouring pixels lie on this face
     let wx = way(v.uv + vec2f(1.0 / F.size.x, 0.0)); let wy = way(v.uv + vec2f(0.0, 1.0 / F.size.y));
-    let ax = wx * (dot(rel, n) / min(dot(wx, n), -0.02)) - rel; let ay = wy * (dot(rel, n) / min(dot(wy, n), -0.02)) - rel;
-    let high = select(p.z, above_sea(p), far > 3000.0); let much = mix(dark, bright, page);
-    if (sea) {
+    let ax = wx * (dot(rel, round_) / min(dot(wx, round_), -0.02)) - rel; let ay = wy * (dot(rel, round_) / min(dot(wy, round_), -0.02)) - rel;
+    // seen from space, all lines run round the globe from west to east
+    let axis = vec3f(0.0, cos(MIDDLE.y), sin(MIDDLE.y)); let turns = ruled(dot(p, axis), length(vec2f(dot(ax, axis), dot(ay, axis))), much * 0.9, p, 5.0) * wide;
+    let high = select(p.z, above_sea(p), far > 3000.0);
+    if (wide >= 1.0) { line_ = turns; }
+    else if (sea) {
       // the water is ruled across the wind, and the rows ride on the waves
-      let d = normalize(vec3f(0.25, 1.0, 0.0)); let ride = tone * 2.2; let wob = 1.6 * noise(vec3f(p.xy * 0.012, 0.5)) + 0.35 * noise(vec3f(p.xy * 0.08, F.beat * 0.125));
-      let grade = length(vec2f(dot(ax, d), dot(ay, d)));
-      let rows = ruled(dot(p, d) + wob * 3.0 + F.beat * 0.25, grade, much * 0.8 + 0.05, p, 5.5);
+      let d = normalize(vec3f(0.25, 1.0, 0.0)); let wob = 1.6 * noise(vec3f(p.xy * 0.012, 0.5)) + 0.35 * noise(vec3f(p.xy * 0.08, F.beat * 0.125));
+      let rows = ruled(dot(p, d) + wob * 3.0 + F.beat * 0.25, length(vec2f(dot(ax, d), dot(ay, d))), much * 0.8 + 0.05, p, 5.5);
       let stretch = max(far * 0.004, 0.2); let broken = eased(-0.30, 0.10, noise(vec3f(dot(p.xy, vec2f(1.0, -0.25)) * 0.02 / stretch, dot(p.xy, vec2f(0.25, 1.0)) * 0.2 / stretch, F.beat * 0.0625)) + much - 0.35);
-      line_ = rows * broken; 
+      line_ = max(rows * broken * (1.0 - wide), turns);
     } else if (plant) {
       line_ = eased(0.34, 0.12, tone) * 0.85 * (1.0 - page) + page * eased(0.25, 0.7, tone) * 0.7;
     } else {
       let g1 = length(vec2f(dot(ax, up), dot(ay, up)));
-      let way_ = select(normalize(vec3f(1.0, 0.45, 0.0)), normalize(vec3f(0.9, 0.35, 0.55)), stone); let g2 = length(vec2f(dot(ax, way_), dot(ay, way_)));
-      let level_ = eased(0.86, 0.97, abs(n.z));
+      let way_ = select(normalize(vec3f(1.0, 0.45, 0.0)), normalize(vec3f(0.9, 0.35, 0.55)), stone); let g2 = length(vec2f(dot(ax, way_), dot(ay, way_))); let level_ = eased(0.86, 0.97, abs(n.z));
       // on level ground the first lines would run apart, so there the second ones take over
       let first = ruled(high, g1, much, p, 5.0) * (1.0 - level_); let second = ruled(dot(p, way_), g2, max(much * 1.7 - 0.95, 0.0), p.yzx, 5.0); let flat_ = ruled(dot(p, way_), g2, much * 0.75, p, 5.0) * level_;
-      line_ = max(max(first, flat_), second * 0.9);
+      line_ = max(max(max(first, flat_), second * 0.9) * (1.0 - wide), turns);
     }
     // the outline. It is broad where the next thing lies far behind, and fine where a face only turns away
-    var rim = 0.0; let plane = dot(rel, n); let shiver = vec2f(noise(p * 2.3 / max(far * 0.03, 0.02)), noise(p.zxy * 2.3 / max(far * 0.03, 0.02))) * 0.7;
+    var rim = 0.0; let plane = dot(rel, n); let shiver = vec2f(patchy(p + 7.0, far * 0.3), patchy(p.zxy, far * 0.3)) * 0.9;
     for (var i = 0; i < 8; i++) {
       let near_ = i < 4; let d = array(vec2f(1.0, 0.0), vec2f(0.0, 1.0), vec2f(-1.0, 0.0), vec2f(0.0, -1.0))[i & 3]; let w = d * select(2.1, 1.0, near_) * k + shiver * k; let q = px + vec2i(round(w));
       let zq = depth_at(q); let there = is_sea(q); if (there != sea) { if (near_) { rim = max(rim, 0.85); } continue; }
-      if (zq <= 0.0) { rim = max(rim, 1.0); continue; }
+      if (zq <= 0.0) { rim = max(rim, 1.0); continue; } if (wide >= 1.0) { continue; }
       let rq = spot_at(v.uv + w / F.size, zq); let l = length(rq); let away = abs(dot(rq, n) - plane) / far;
       if (l > far) { rim = max(rim, select(eased(0.03, 0.10, (l - far) / far), eased(0.004, 0.012, away + (l - far) / far * 0.25), near_) * select(1.0, 0.8, plant)); }
       if (near_ && stone) { let nq = normalize(textureLoad(g_normal, at_most(q), 0).xyz); rim = max(rim, eased(0.75, 0.25, dot(n, nq)) * 0.7); }
     }
     line_ = max(line_, rim * mix(1.0, 0.75, page));
   }
+  // clouds: bare paper with a line round them, and shade that follows their bellies. They hide the lines behind them
+  if (cloud > 0.02) {
+    let o = 2.0 * k / F.size; let grow = vec2f(cloud_open(v.uv + vec2f(o.x, 0.0)) - cloud_open(v.uv - vec2f(o.x, 0.0)), cloud_open(v.uv + vec2f(0.0, o.y)) - cloud_open(v.uv - vec2f(0.0, o.y)));
+    let body = eased(0.20, 0.70, cloud); let rim = clamp(length(grow) * 1.5 - 0.10, 0.0, 1.0) * eased(0.10, 0.35, cloud) * eased(0.97, 0.70, cloud); let near_ = eased(90000.0, 12000.0, cloud_way);
+    let spot_ = toward * cloud_way; let e = asin(clamp(toward.z, -1.0, 1.0));
+    let belly = ruled(e + 0.05 * tone + 0.02 * noise(spot_ / 2600.0), F.pixel * 1.1, mix(eased(0.80, 0.40, tone) * 0.55 * near_, eased(0.35, 0.95, tone) * 0.5, page), spot_ / 3000.0, 5.5);
+    line_ = max(line_ * (1.0 - body), max(rim * 0.8, belly * body * 0.7)); fill = mix(1.0, 0.5, body); air = mix(air, mix(0.55, 1.0, near_), body);
+  }
 
   // by day
-  let pool = clamp((tone_wide - tone) * 1.6, -0.10, 0.16); let lit = eased(0.55, 0.95, tone);
-  let depth_ = mix(0.40, 1.0, eased(0.0, 0.86, step_)) - pool; let cool = mix(vec3f(0.80, 0.83, 1.06), vec3f(1.0, 0.995, 0.975), eased(0.15, 0.60, step_));
+  let lit = eased(0.55, 0.95, tone);
+  let depth_ = mix(0.40, 1.0, eased(0.0, 0.86, step_)); let cool = mix(vec3f(0.74, 0.80, 1.10), vec3f(1.02, 0.995, 0.95), eased(0.15, 0.60, step_));
   let strength = fill * (0.92 + 0.16 * blot) * mix(1.0, 0.55, lit);
   var day = PAPER * mix(vec3f(1.0), hue, clamp(strength, 0.0, 1.1)) * mix(1.0, depth_, mix(0.75, 1.0, fill)) * cool + 0.016 * tooth;
   let pen = mix(mix(INK, INK * 0.6 + 0.16 * hue * vec3f(0.9, 0.55, 0.45), 0.55), vec3f(0.36, 0.42, 0.58), 1.0 - air); day = mix(day, pen, clamp(line_, 0.0, 1.0) * mix(0.45, 0.94, air));
