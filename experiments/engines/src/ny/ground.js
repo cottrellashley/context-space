@@ -4,7 +4,7 @@ import * as THREE from 'three/webgpu';
 import { attribute, cameraPosition, float, Fn, fwidth, mix, normalWorld, positionWorld, select, smoothstep, texture, transformNormalToView, varying, vec2, vec3, vec4, wgslFn } from 'three/tsl';
 
 export const FINE = [-4200, -19200, 9000, 4000], WIDE = [-40000, -40000, 40000, 40000], EARTH = 6371000;
-const noiseFn = wgslFn(`
+export const noiseFn = wgslFn(`
 fn soft(p: vec2f) -> f32 {
   let i = floor(p); let f = fract(p); let u = f * f * (3.0 - 2.0 * f);
   let h = vec4f(i.x + i.y * 57.0, i.x + 1.0 + i.y * 57.0, i.x + (i.y + 1.0) * 57.0, i.x + 1.0 + (i.y + 1.0) * 57.0);
@@ -13,7 +13,7 @@ fn soft(p: vec2f) -> f32 {
 }`);
 const hashFn = wgslFn(`fn cell(p: vec2f) -> f32 { let q = fract(p * vec2f(0.1031, 0.1130)); let r = q + dot(q, q.yx + 33.33); return fract((r.x + r.y) * r.x); }`);
 /** What the ground looks like at a spot and a date. `far` is how wide a spot of the picture is there, in metres. */
-const landFn = wgslFn(`
+export const landFn = wgslFn(`
 fn land(p: vec2f, when: f32, town: f32, cut: f32, park: f32, street: f32, far: f32, shore: f32) -> vec3f {
   let blur = smoothstep(3.0, 30.0, far); let n1 = soft(p * 0.11); let n2 = soft(p * 0.021 + 7.0); let n3 = soft(p * 0.0035 + 3.0);
   // wood, from above: crowns in light and shade
@@ -66,8 +66,8 @@ export async function ground(u, folder = './ny/') {
     const wet = smoothstep(far.mul(0.5).add(0.3), far.mul(-0.5).sub(0.3), sd).toVar();
     // water: two trains of small waves, calmer from afar
     const calm = smoothstep(2, 60, far).oneMinus(), t = u.now, w1 = soft2(p.xz.mul(0.045).add(vec2(t.mul(0.09), t.mul(0.05)))), w2 = soft2(p.xz.mul(0.21).add(vec2(t.mul(-0.2), t.mul(0.13))));
-    const wave = vec3(w1.x.mul(0.05).add(w2.x.mul(0.05).mul(calm)), 1, w1.y.mul(0.05).add(w2.y.mul(0.05).mul(calm))).normalize();
-    const c = landFn(p.xz, u.when, y.x, y.y, y.z, street, far, sd), sea = mix(vec3(0.028, 0.05, 0.047), vec3(0.05, 0.075, 0.062), smoothstep(-60, 0, sd));
+    const near1 = smoothstep(60, 6, far), wave = vec3(w1.x.mul(0.035).mul(near1).add(w2.x.mul(0.06).mul(calm)), 1, w1.y.mul(0.035).mul(near1).add(w2.y.mul(0.06).mul(calm))).normalize();
+    const c = landFn(p.xz, u.when, y.x, y.y, y.z, street, far, sd), sea = mix(vec3(0.012, 0.036, 0.045), vec3(0.03, 0.062, 0.058), smoothstep(-60, 0, sd));
     m.colorNode = vec4(mix(c, sea, wet), 1); m.roughnessNode = mix(float(0.95), float(0.16).add(calm.oneMinus().mul(0.14)), wet); m.metalnessNode = float(0);
     m.normalNode = transformNormalToView(mix(varying(attribute('normal', 'vec3')), wave, wet)).normalize(); return m;
   };

@@ -6,7 +6,9 @@ GSHHG for the other side of the Hudson and beyond.
 import gzip
 import json
 import math
+import os
 import subprocess
+import threading
 from concurrent.futures import ThreadPoolExecutor
 
 from common import FINE, HERE, KX, KZ, LAT, LON, OUT, WIDE, flat, np, round_
@@ -19,10 +21,18 @@ TILES = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium"
 
 def tile(z, x, y):
     f = HERE / "dem" / f"{z}-{x}-{y}.png"
-    if not f.exists():
-        subprocess.run(["curl", "-s", "--fail", "-A", "Mozilla/5.0 (compatible; data-fetch)", "-o", str(f), f"{TILES}/{z}/{x}/{y}.png"], check=True)
-    a = np.asarray(Image.open(f).convert("RGB")).astype(np.float32)
-    return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+    for _ in range(4):
+        if not f.exists():
+            part = f.with_suffix(f".{os.getpid()}-{threading.get_ident()}.part")
+            subprocess.run(["curl", "-s", "--fail", "--retry", "5", "--retry-all-errors", "--retry-delay", "1", "-A", "Mozilla/5.0 (compatible; data-fetch)", "-o", str(part), f"{TILES}/{z}/{x}/{y}.png"], check=False)
+            if part.exists():
+                part.rename(f)
+        try:
+            a = np.asarray(Image.open(f).convert("RGB")).astype(np.float32)
+            return a[..., 0] * 256 + a[..., 1] + a[..., 2] / 256 - 32768
+        except OSError:  # it came only in part
+            f.unlink(missing_ok=True)
+    raise OSError(f"no tile {z}/{x}/{y}")
 
 
 def heights(box, step, z):
