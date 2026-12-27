@@ -72,6 +72,8 @@ struct Vertex {
 /// A spot on a solid, that a pixel sees.
 struct Point {
   at: vec3f,
+  /// Where it was before `place` moved it. The grain of a stone starts here, so that it falls with the stone.
+  rest: vec3f,
   normal: vec3f,
   uv: vec2f,
   colour: vec4f,
@@ -262,6 +264,9 @@ fn plain(colour: vec3f, normal: vec3f) -> Surface {
     colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE,
   );
 }
+
+/// What `place` gives for a corner of something that is not there. A shape is left out where all its corners are gone.
+const GONE = vec3f(1e30);
 
 /// Nothing there: light goes through as if it were not there.
 fn nothing() -> Medium {

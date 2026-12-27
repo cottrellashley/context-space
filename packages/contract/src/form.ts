@@ -137,11 +137,14 @@ export type Picture = Keyed & {
   readonly edge?: 'stop' | 'repeat';
 } & (FileRef | { readonly step: true });
 
-/** Numbers in a row on the graphics chip. The shaders get `bodies(i)`, or `bodies_list[i]` for the row itself. */
+/**
+ * Numbers in a row on the graphics chip. The shaders get `bodies(i)`, or `bodies_list[i]` for the row itself. They come
+ * from a file, from a step, or from code that makes them once.
+ */
 export type List = Keyed & {
   readonly of: Kind;
   readonly count: number;
-} & (FileRef | { readonly step: true });
+} & (FileRef | { readonly step: true } | { readonly make: () => Float32Array | Uint32Array });
 
 /**
  * Fills a picture or a list on the graphics chip. The shader gives `fn fill(at: vec3u) -> vec4f` for a picture, or
@@ -169,7 +172,9 @@ interface Common {
 
 /**
  * Something solid. `fn place(v: Vertex) -> vec3f` moves its corners, and `fn surface(at: Point) -> Surface` says what it
- * is made of.
+ * is made of. Where a part of it is not there, `place` gives `GONE`.
+ *
+ * If `place` turns the faces, `fn faces(v: Vertex) -> vec3f` says which way each corner looks then.
  */
 export interface Solid extends Common, Clear {
   readonly draw: 'solid';
