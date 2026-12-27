@@ -15,6 +15,7 @@ import {
   type Story,
   Teller,
   troublesWith,
+  Unpaid,
 } from '../src/index.ts';
 
 const DETROIT = [-83.099, 42.41] as const;
@@ -326,6 +327,13 @@ describe('the agent', () => {
     const mind: Mind = async () => ({ content: [use('go', { view })], stop_reason });
     expect(await new Agent({ stage, mind, tell: () => {} }).ask('?')).toEqual({ failed });
     expect(stage.went).toEqual([]);
+  });
+  it.each([
+    [new Unpaid('none left'), 'unpaid'],
+    [new Error('no answer'), 'broken'],
+  ])('says why nothing came back after %s', async (why, failed) => {
+    const mind: Mind = () => Promise.reject(why);
+    expect(await new Agent({ stage: new Paper(), mind, tell: () => {} }).ask('?')).toEqual({ failed });
   });
   it('does not go on for ever', async () => {
     const mind: Mind = async () => ({ content: [use('look', {})], stop_reason: 'tool_use' });

@@ -16,6 +16,7 @@ const FAILED: Readonly<Record<NonNullable<Heard['failed']>, string>> = {
   stopped: '',
   refused: 'The guide cannot help with this one.',
   'too long': 'That became too long. Ask for a smaller part of it.',
+  unpaid: 'There is no credit left to ask the guide with.',
   broken: 'The guide could not be reached. Ask again in a moment.',
 };
 const ACTED = 'The people and things in this scene are examples.';
@@ -128,7 +129,7 @@ export class Guide {
     if (this.#agent.busy) return;
     if (failed) this.#words = FAILED[failed];
     else if (say && !this.#teller.now) this.#words = say;
-    if (failed === 'broken') this.#input.value = words;
+    if (failed === 'broken' || failed === 'unpaid') this.#input.value = words;
     this.#write();
   }
 

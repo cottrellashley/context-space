@@ -29,8 +29,10 @@ export interface Heard {
   /** What it said in words. It is always its own, because only a scene can name its sources. */
   readonly say?: string;
   /** Why it could not go on. */
-  readonly failed?: 'stopped' | 'refused' | 'too long' | 'broken';
+  readonly failed?: 'stopped' | 'refused' | 'too long' | 'unpaid' | 'broken';
 }
+/** What a mind throws when there is no credit left to ask with. Asking again does not help then. */
+export class Unpaid extends Error {}
 /** So many times it can turn to the model for one question. */
 const TURNS = 14;
 
@@ -117,8 +119,8 @@ export class Agent {
         said = [...said, { role: 'user', content: results }];
       }
       return failed('too long');
-    } catch {
-      return failed(own.signal.aborted ? 'stopped' : 'broken');
+    } catch (e) {
+      return failed(own.signal.aborted ? 'stopped' : e instanceof Unpaid ? 'unpaid' : 'broken');
     } finally {
       if (this.#busy === own) {
         this.#busy = undefined;

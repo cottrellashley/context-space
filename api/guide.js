@@ -41625,8 +41625,12 @@ async function POST(request) {
 					stop_reason
 				})));
 			} catch (e) {
+				const unpaid = e instanceof Anthropic.APIError && e.status === 402;
 				console.error(e instanceof Anthropic.APIError ? `The model answered ${e.status}: ${e.message}` : e);
-				to.enqueue(write.encode(JSON.stringify({ error: "The model could not be reached." })));
+				to.enqueue(write.encode(JSON.stringify({
+					error: "The model could not be reached.",
+					unpaid
+				})));
 			} finally {
 				clearInterval(beat);
 				to.close();

@@ -1,4 +1,4 @@
-import type { Mind, Reply } from '@hkp/guide';
+import { type Mind, type Reply, Unpaid } from '@hkp/guide';
 
 const DOOR = '/api/guide';
 /** Whether there is a model to ask here. On the live site there is none. */
@@ -18,7 +18,7 @@ export const mind: Mind = async (messages, signal) => {
   });
   if (!r.ok) throw new Error(`The guide answered ${r.status}`);
   const last = (await r.text()).trim().split('\n').at(-1)!;
-  const said = JSON.parse(last) as Reply | { readonly error: string };
-  if ('error' in said) throw new Error(said.error);
+  const said = JSON.parse(last) as Reply | { readonly error: string; readonly unpaid?: boolean };
+  if ('error' in said) throw said.unpaid ? new Unpaid(said.error) : new Error(said.error);
   return said;
 };
