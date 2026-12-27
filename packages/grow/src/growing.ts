@@ -46,6 +46,8 @@ export class Growing {
     aside: new Float32Array(NET * NET * 4).fill(FAR),
     half: new Float32Array(NET * NET * 4),
     shore: new Float32Array(NET * NET).fill(FAR),
+    /** Which of the settings each point of the net is in. */
+    whose: new Int8Array(NET * NET),
     patch: new Int8Array(NET * NET),
   };
   readonly #seeds: Seeds;
@@ -58,8 +60,6 @@ export class Growing {
   readonly #all: readonly Place[];
   readonly #span: readonly [number, number];
   readonly #kept: readonly { readonly p: Vec; readonly wide: number }[];
-  /** Which of the settings each point of the net is in. */
-  readonly #whose = new Int8Array(NET * NET);
   readonly #rows: number[][] = COLUMNS.map(() => []);
   readonly #plans = new Map<string, Plan>();
 
@@ -105,7 +105,7 @@ export class Growing {
       const lake = this.#seeds.inLake;
       const place = all[n];
       const [x, y] = inFrame(this.#frame, p, this.#radius);
-      this.#whose[k] = n;
+      this.ground.whose[k] = n;
       shore[k] = Math.min(FAR, inland);
       patch[k] = place ? place.ground.read(p, cell, looks, inland, lake) : -1;
       bank[k] = place?.ground.bank(p, inland, cell) ?? Number.POSITIVE_INFINITY;
@@ -140,7 +140,7 @@ export class Growing {
     for (let b = 0; b < NET; b += step) {
       for (let a = 0; a < NET; a += step) {
         const k = b * NET + a;
-        if (patch[k] !== patch[0] || this.#whose[k] !== this.#whose[0]) same = false;
+        if (patch[k] !== patch[0] || this.ground.whose[k] !== this.ground.whose[0]) same = false;
         if (Math.abs(shore[k]!) < cell * step) same = false;
       }
     }
@@ -191,7 +191,7 @@ export class Growing {
     shore[k] = between4(shore, 1, 0);
     soft[k] = soft[p]!;
     patch[k] = patch[p]!;
-    this.#whose[k] = this.#whose[p]!;
+    this.ground.whose[k] = this.ground.whose[p]!;
   }
 
   /** Which patch of one setting a spot is in. If all the points of the net round it say the same, so does it. */
@@ -203,7 +203,7 @@ export class Growing {
     const y = Math.min(NET - 2, Math.max(0, Math.floor(b)));
     const k = y * NET + x;
     const { patch, shore } = this.ground;
-    const whose = this.#whose;
+    const whose = this.ground.whose;
     if (whose[k] === n && whose[k + 1] === n && whose[k + NET] === n && whose[k + NET + 1] === n) {
       const is = patch[k]!;
       const cell = this.#wide / (NET - 1);
@@ -263,6 +263,7 @@ export class Growing {
           const t = (v + 0.06 + 0.88 * share(seed, 6)) / 2 ** own;
           if (down > 1 && !this.#holds(s, t)) continue;
           const p = pointOf(side, s, t);
+          if (this.#all.length > 1 && !this.#seeds.has(this.#all[n]!, p)) continue;
           if (this.#patch(n, p, s, t) !== sown.patch) continue;
           const stood = this.#seeds.stay(this.#all, n, sown, base, partAt(sown, u, v), p, lived, this.#span);
           if (!stood) continue;
@@ -328,10 +329,10 @@ export class Growing {
   /** The streets as they cross the middle of the tile, if any of it is in a town. */
   streets(): Tile['streets'] {
     const k = this.ground.patch.findIndex((patch, i) => {
-      return !!this.#all[this.#whose[i]!]?.setting.patches[patch]?.plan;
+      return !!this.#all[this.ground.whose[i]!]?.setting.patches[patch]?.plan;
     });
     if (k < 0) return undefined;
-    const n = this.#whose[k]!;
+    const n = this.ground.whose[k]!;
     const streets = this.#all[n]!.setting.patches[this.ground.patch[k]!]!.plan!;
     const plan = this.#plan(n, streets, this.#frame.at);
     const [x, y] = plan.on(this.#frame.at);
@@ -481,9 +482,18 @@ export class Growing {
   }
 }
 
+/** How large the squares are, one for each square of this level, which is the same on all sides of the cube. */
+const [PARTS, AREAS] = [6, new Float64Array(4 ** 6)];
+for (let k = 0; k < AREAS.length; k++) {
+  const many = 2 ** PARTS;
+  AREAS[k] = areaAt(((k % many) + 0.5) / many, (Math.floor(k / many) + 0.5) / many);
+}
 /** How many of the squares have one, for one square. They are not all as large. */
-const partAt = ({ part, level }: Sown, u: number, v: number): number =>
-  part * areaAt((u + 0.5) / 2 ** level, (v + 0.5) / 2 ** level);
+function partAt({ part, level }: Sown, u: number, v: number): number {
+  if (level < PARTS) return part * areaAt((u + 0.5) / 2 ** level, (v + 0.5) / 2 ** level);
+  const down = level - PARTS;
+  return part * AREAS[(v >> down) * 2 ** PARTS + (u >> down)]!;
+}
 /** Which of the kinds of a row something is. */
 function kindOf({ of }: Sown, seed: number): number {
   const x = share(seed, 7);

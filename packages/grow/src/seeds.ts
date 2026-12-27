@@ -223,7 +223,7 @@ export class Seeds {
   }
 
   /** Whether a spot is inside the border of a setting, at any date. */
-  #has({ setting: { where }, middle, sea, on }: Place, p: Vec): boolean {
+  has({ setting: { where }, middle, sea, on }: Place, p: Vec): boolean {
     if (on) return on.codes.has(this.#codeAt(on.chart, p));
     if (!where || !('at' in where)) return true;
     if (this.#shore && sea !== (this.#side(p) === 'sea')) return false;
@@ -242,7 +242,7 @@ export class Seeds {
   /** Which of the settings round a spot it is in at a date, or -1. */
   at(all: readonly Place[], p: Vec, year: number): number {
     return all.findIndex(
-      (k) => this.#has(k, p) && this.#turned(k.begins, p, year) && !this.#turned(k.ends, p, year),
+      (k) => this.has(k, p) && this.#turned(k.begins, p, year) && !this.#turned(k.ends, p, year),
     );
   }
   /** How much of each setting there is at a spot, where one goes over into the next, in space as in time. */
@@ -289,12 +289,12 @@ export class Seeds {
    */
   #years(all: readonly Place[], n: number, p: Vec, from: number, to: number): [number, number] | undefined {
     const own = all[n]!;
-    if (!this.#has(own, p)) return undefined;
+    if (!this.has(own, p)) return undefined;
     let begins = this.#turns(own.begins, p);
     let ends = this.#turns(own.ends, p);
     for (let k = 0; k < n; k++) {
       const over = all[k]!;
-      if (!this.#has(over, p)) continue;
+      if (!this.has(over, p)) continue;
       const [a, b] = [this.#turns(over.begins, p), this.#turns(over.ends, p)];
       if (a > from) ends = Math.min(ends, a);
       else if (b <= to) begins = Math.max(begins, b);
@@ -407,7 +407,7 @@ export class Seeds {
     return {
       ...{ id: nameOf(cell), cell, level: cell.level, at: toLonLat(middle), wide },
       ...{ ground: g.ground, things: g.things(this.names), streets: g.streets() },
-      ...{ setting, from, to, brief, since: 0 },
+      ...{ setting, settings: all.map((k) => k.setting), from, to, brief, since: 0 },
     };
   }
 }

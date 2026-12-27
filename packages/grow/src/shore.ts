@@ -185,8 +185,9 @@ export class Shore {
   readonly #all: Shored;
   readonly #middle: Vec;
   readonly #is: number;
-  /** All pieces that matter for a small piece of ground. On a large one they are looked for anew at each spot. */
+  /** All pieces that matter for a small piece of ground. On a large one they are looked for in each square of the map. */
   readonly #some: Int32Array | undefined;
+  readonly #squares = new Map<number, Int32Array>();
   readonly #most: number;
   /** Whether the spot that was asked about last is in a lake. */
   lake = false;
@@ -212,7 +213,7 @@ export class Shore {
       this.lake = this.#is > 1;
       return this.#is === 1 ? most : -most;
     }
-    const some = this.#some ?? all.near(p, most);
+    const some = this.#some ?? this.#nearIn(p);
     const { loose } = all;
     let far = all.far(p, some, most);
     let q = p;
@@ -224,6 +225,18 @@ export class Shore {
     const is = this.#some ? all.across(this.#middle, q, some, this.#is) : all.is(q);
     this.lake = is > 1;
     return is === 1 ? far : -far;
+  }
+  /** The pieces that matter anywhere in the square of the map that a spot is in. */
+  #nearIn(p: Vec): Int32Array {
+    const [lon, lat] = toLonLat(p);
+    const s = squareAt(lon, lat);
+    let some = this.#squares.get(s);
+    if (!some) {
+      const middle = onBall(Math.floor(lon) + 0.5, Math.ceil(lat) - 0.5);
+      some = this.#all.near(middle, this.#most + 8e4);
+      this.#squares.set(s, some);
+    }
+    return some;
   }
   /** Moves a spot a little, by chance and always the same way, so that a straight line comes to wind. */
   #wound(p: Vec, by: number): Vec {

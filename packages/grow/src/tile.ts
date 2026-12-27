@@ -53,7 +53,11 @@ export interface Tile {
      */
     readonly aside: Float32Array;
     readonly half: Float32Array;
-    /** Which patch of its setting each point is in. */
+    /**
+     * Which of the `settings` each point is in, and which patch of that. Less than nothing is none: -2 for water, -3 for a
+     * beach, and -4 where the patches are too small to be told apart.
+     */
+    readonly whose: Int8Array;
     readonly patch: Int8Array;
   };
   readonly things: Things;
@@ -72,8 +76,9 @@ export interface Tile {
         readonly y: number;
       }
     | undefined;
-  /** The setting that its middle is in. */
+  /** The setting that its middle is in, and all that it may have a part of. */
   readonly setting: Setting;
+  readonly settings: readonly Setting[];
   /** From which year to which it holds, and how many years something had to last to be on it. */
   readonly from: number;
   readonly to: number;
