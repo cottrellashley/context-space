@@ -89,7 +89,7 @@ export async function makeLook(canvas, opts = {}) {
 
   // view: { eye, target, up, fov } in astronomical units. knobs change the look without touching the state.
   function frame(years, view, seconds, knobs = {}, clock) {
-    const s = state(years, clock); const turned = clock?.turned ?? years; const k = { exposure: 140, even: 0.36, bloom: 0.07, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.5, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.3, relief: 0.6, stride: 0.45, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
+    const s = state(years, clock); const turned = clock?.turned ?? years; const k = { exposure: 140, even: 0.36, bloom: 0.07, grain: 0.012, opacity: 3, keep: 0.9, sky: 0.16, calm: 0, ext: 0.32, ragged: 2.6, haze: 0.0015, streaks: 2.2, red: 0.9, contrast: 1.4, colour: 1.45, relief: 0.6, stride: 0.8, glare: 1, bounce: 0.35, soak: 0.003, soakHot: 0.015, still: false, ...knobs };
     const cam = camera(view, W / H); let o = 0; const put = (...v) => { for (const x of v) U[o++] = x; };
     put(...cam.vp, ...(prevVP ?? cam.vp)); put(...cam.r, cam.tx, ...cam.u, cam.ty, ...cam.f, 0, ...view.eye, Math.max(-5, Math.min(5, turned - (prevYears ?? turned)))); prevYears = turned;
     const jx = halton(n % 64 + 1, 2) - 0.5, jy = halton(n % 64 + 1, 3) - 0.5;
@@ -97,7 +97,7 @@ export async function makeLook(canvas, opts = {}) {
     const c = blackbody(s.sun.T); const y = 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; put(...c.map((x) => x / y * s.sun.L), s.sun.R);
     put(s.fine, s.pebbles, s.thick, s.flare); put(s.inner, s.outer, s.innerEdge, s.snow); put(Math.log(0.07), Math.log(110), 0.34, k.opacity);
     put(k.exposure, k.even, k.bloom, k.grain);
-    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, k.stride, k.bounce, k.soak, k.soakHot, 0);
+    const d = norm([-0.55, 0.62, 0.56]); put(...d, 0); const e = 1.6e-3 * k.ext; put(0.62 * e, 0.86 * e, 1.35 * e, 0); put(0, 0, 0, k.sky); put(k.ragged, k.haze, k.streaks, k.red, k.contrast, k.colour, k.relief, k.stride, k.glare, 0, 0, 0, k.bounce, k.soak, k.soakHot, 0);
     for (let i = 0; i < 5; i++) { const p = s.planets[i]; if (p) put(p.r, p.phase, p.stage, p.glow, ...p.pos, p.radius); else put(0, 0, 0, 0, 0, 0, 0, 0); }
     for (const r of s.rings) put(...r);
     dev.queue.writeBuffer(ubuf, 0, UB);

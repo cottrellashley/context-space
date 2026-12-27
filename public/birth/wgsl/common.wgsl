@@ -26,6 +26,7 @@ struct State {
   jet: vec4f,                                   // strength, length, spread; how bright the clouds behind are
   shape: vec4f,                                 // how ragged the dust is, haze over it, the pebbles' streaks, how red the dust is
   tone: vec4f,                                  // contrast, colour
+  shape2: vec4f,                                // how far the Sun's own glare is let through
   edge2: vec4f,                                 // how much light is left after each bounce, and how much soaks in from the Sun and from the hot neighbour
   planets: array<Planet, 5>,
   rings: array<vec4f, 12>,                      // for each octave of radius: two ages of the eddies, two seeds

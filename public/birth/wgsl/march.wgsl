@@ -7,7 +7,7 @@
 struct Out { @location(0) col: vec4f, @location(1) dep: vec4f };
 
 fn ext() -> vec3f { return mix(vec3f(1.0), vec3f(0.62, 1.0, 1.75), S.shape.w); }     // dust takes more blue than red
-fn albedo(r: f32) -> vec3f { return mix(vec3f(0.92, 0.57, 0.31), vec3f(0.92, 0.80, 0.70), smoothstep(S.edge.w * 0.7, S.edge.w * 2.2, r)); }   // bare rock inside the snow line, ice outside
+fn albedo(r: f32) -> vec3f { return mix(vec3f(0.92, 0.57, 0.31), vec3f(0.94, 0.80, 0.66), smoothstep(S.edge.w * 0.7, S.edge.w * 2.2, r)); }   // bare rock inside the snow line, ice outside
 fn along(r: f32) -> f32 { return (log(max(r, 1e-4)) - S.volume.x) / (S.volume.y - S.volume.x); }
 fn lightAt(u: f32, a: f32, zr: f32) -> vec4f { return textureSampleLevel(lit, pol3, vec3f(u, a, pow(sat(zr / S.volume.z), 0.66667)), 0.0); }
 fn even(R2: f32) -> f32 { return pow(R2 + 0.02, S.look.y); }
