@@ -1,7 +1,8 @@
 // The page under the strokes: dark paper, with the light laid on it as a wash in a few tones, and the star.
 @group(1) @binding(0) var seen_light: texture_2d<f32>;
 @group(1) @binding(1) var seen_depth: texture_2d<f32>;
-@group(1) @binding(2) var<storage, read> lamps: array<vec4f, 2>;
+@group(1) @binding(2) var<storage, read> lamps: array<Lit, 5>;
+struct Lit { at: vec3f, radius: f32, light: vec3f, through: f32 }
 struct Full {
   @builtin(position) at: vec4f,
   @location(0) uv: vec2f,
@@ -33,14 +34,14 @@ fn ramp(t: f32, warm: f32) -> vec3f {
   var o = ramp(tone, warm);
   // the star: a white disc, and rays ruled as an engraver would
   let u = raw[10].w;
-  let d3 = lamp.at - eye.at;
-  let w = dot(d3, raw[10].xyz);
+  let p = on_page(lamp.at);
+  let w = p.z;
   if (w > 0.0) {
-    let at = vec2f(dot(d3, raw[8].xyz) / dot(raw[8].xyz, raw[8].xyz), dot(d3, raw[9].xyz) / dot(raw[9].xyz, raw[9].xyz)) / w;
+    let at = p.xy / w;
     let d = (in.uv - (at * vec2f(0.5, -0.5) + 0.5)) * vec2f(raw[8].w, raw[9].w) / u;
     let far = length(d);
     let R = max(lamp.radius / (w * length(raw[9].xyz)) * 450.0, 3.6);
-    let seen = smoothstep(0.0, 0.5, grey(lamps[0].xyz));
+    let seen = smoothstep(0.0, 0.5, lamps[0].through);
     var ink = 0.0;
     for (var j = 0; j < 2; j++) {
       let n = select(36.0, 96.0, j == 1);
@@ -55,6 +56,20 @@ fn ramp(t: f32, warm: f32) -> vec3f {
     }
     o += (vec3f(1.0, 0.55, 0.22) * 0.55 * exp(-far / (R * 3.0)) + vec3f(0.5, 0.18, 0.10) * 0.35 * exp(-far / (R * 11.0))) * seen;
     o = mix(o, vec3f(1.0, 0.95, 0.84), max(ink * 0.85, clamp((R - far) * u + 0.5, 0.0, 1.0)) * seen);
+  }
+  // a spark: a small bright dot with a few fine rings of light round it
+  for (var i = 1; i < 5; i++) {
+    let l = lamps[i];
+    let q = on_page(l.at);
+    if (q.z <= 0.0 || grey(l.light) <= 0.0) { continue; }
+    let far = length((q.xy / q.z * vec2f(0.5, -0.5) + 0.5 - in.uv) * vec2f(raw[8].w, raw[9].w)) / u;
+    let R = max(l.radius / (q.z * length(raw[9].xyz)) * 450.0, 2.6);
+    if (far > R * 9.0) { continue; }
+    var ink = clamp((R - far) * u + 0.5, 0.0, 1.0);
+    for (var j = 1.0; j < 4.0; j += 1.0) {
+      ink = max(ink, clamp((0.75 - 0.15 * j) * u * 0.5 + 0.5 - abs(far - R * (1.2 + 1.5 * j)) * u, 0.0, 1.0) * (0.62 - 0.17 * j));
+    }
+    o = mix(o, mix(vec3f(1.0, 0.62, 0.30), vec3f(1.0, 0.93, 0.80), smoothstep(1.2, 0.0, far / R)), ink * smoothstep(0.02, 0.6, l.through));
   }
   return vec4f(o, 1.0);
 }

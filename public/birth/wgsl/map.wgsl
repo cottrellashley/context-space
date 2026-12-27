@@ -1,5 +1,5 @@
 // The disc from above at this date: how much dust stands over each spot, how thick the disc is, and how the eddies lie.
-// Each planet's mark on the disc was worked out beforehand by the hydrodynamics in moments/solar-birth/bake/disc.cpp.
+// Each planet's mark on the disc was worked out beforehand by the hydrodynamics in content/assets/solar-birth-disc/bake/disc.cpp.
 @group(1) @binding(0) var wakes: texture_2d_array<f32>;      // gas and pebbles against the undisturbed disc, as log10; one layer per mass
 @group(1) @binding(1) var noise: texture_3d<f32>;
 @group(1) @binding(3) var<storage, read> mean: array<vec2f>;   // the same, averaged all the way round

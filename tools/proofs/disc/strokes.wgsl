@@ -13,14 +13,6 @@ struct Heads { start: u32, tail: u32, chosen: u32, strokes: atomic<u32> }
 const APART: f32 = 3.4;
 const TRAVEL: f32 = 3.0;
 
-fn on_page(p: vec3f) -> vec3f {
-  let d = p - eye.at;
-  let w = dot(d, raw[10].xyz);
-  let tx = raw[8].xyz / dot(raw[8].xyz, raw[8].xyz);
-  let ty = raw[9].xyz / dot(raw[9].xyz, raw[9].xyz);
-  return vec3f(dot(d, tx), dot(d, ty), w);
-}
-
 fn put(bit: Bit, after: f32, long: f32, much: f32) {
   if (much <= 0.02) { return; }
   let way = path(bit, after);

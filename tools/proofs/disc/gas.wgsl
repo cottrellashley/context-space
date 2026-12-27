@@ -22,7 +22,7 @@ fn along(toward: vec3f, wide: f32, until: f32) -> Along {
   var out = Along(unseen(t), 1e9, 0.0);
   for (var k = 0; k < 4000; k++) {
     if (t >= end || max(out.seen.through.x, out.seen.through.z) < 0.003) { break; }
-    let long = min(max(stride(eye.at + toward * t, toward), t * wide * 0.25) * STRETCHED, end - t);
+    let long = min(max(stride(eye.at + toward * t, toward), t * wide * 0.02) * STRETCHED, end - t);
     let s = Stretch(eye.at + toward * (t + 0.5 * long), long, toward, wide * t);
     var g = through_medium(medium(s), long);
     g.depth += t;
@@ -50,11 +50,13 @@ struct Out {
 /// How many rows this picture has.
 fn textureSize() -> u32 { return u32(ceil(raw[9].w * SHARE)); }
 
-/// How much of the light of the star comes through to the eye.
-@group(1) @binding(0) var<storage, read_write> lamps_out: array<vec4f, 2>;
-@compute @workgroup_size(1) fn lamps_through() {
+/// How much of the light of the star, and of each spark, comes through to the eye.
+struct Lit { at: vec3f, radius: f32, light: vec3f, through: f32 }
+@group(1) @binding(0) var<storage, read_write> lamps_out: array<Lit, 5>;
+@compute @workgroup_size(5) fn lamps_through(@builtin(global_invocation_id) id: vec3u) {
   begin();
-  let way = lamp.at - eye.at;
-  let a = along(normalize(way), 0.0, length(way) - lamp.radius);
-  lamps_out[0] = vec4f(a.seen.through, 1.0);
+  let s = lamps_out[id.x];
+  let way = s.at - eye.at;
+  let a = along(normalize(way), 0.0, length(way) - s.radius);
+  lamps_out[id.x].through = grey(a.seen.through);
 }

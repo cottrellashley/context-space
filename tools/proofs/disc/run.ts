@@ -25,12 +25,16 @@ import time from '../../../packages/contract/wgsl/time.wgsl?raw';
 import gas from './gas.wgsl?raw';
 import nextRound from './next.wgsl?raw';
 import page from './page.wgsl?raw';
+import show from './show.wgsl?raw';
+import sparks from './sparks.wgsl?raw';
 import strokes from './strokes.wgsl?raw';
 import tone from './tone.wgsl?raw';
 import tree from './tree.wgsl?raw';
 
 const AU = metres('1 au');
 const HALF = 'rgba16float';
+/** The page while strokes are laid on it. With 8 bits, the order of the strokes would show as a shimmer. */
+const FINE = 'rgb10a2unorm';
 const NUMBERS = 12;
 const POWERS = 49;
 const MOST_TILES = 8192;
@@ -277,6 +281,7 @@ ${s.shader}
   // ---- gas, strokes and the page ----
   const volume = form.parts.find((p) => p.draw === 'volume')!;
   const flow = form.parts.find((p) => p.draw === 'strokes')!;
+  const glow = form.parts.find((p) => p.draw === 'sparks')!;
   if (!('box' in volume.within) || !('sheet' in flow.on))
     throw new Error('This proof needs a box and a sheet.');
   const sheet = flow.on.sheet;
@@ -287,7 +292,7 @@ ${s.shader}
   const heads = storage(32, GPUBufferUsage.COPY_SRC, 'heads');
   const goes = storage(48, GPUBufferUsage.INDIRECT, 'goes');
   const bits = storage(MOST_STROKES * 64, 0, 'strokes');
-  const lamps = storage(32, 0, 'lamps');
+  const lamps = storage(160, 0, 'lamps');
   type Entry = 'read' | 'write' | 'texture';
   const layoutOf = (visibility: number, ...kinds: Entry[]) =>
     device.createBindGroupLayout({
@@ -337,25 +342,29 @@ ${s.shader}
     pick: layoutOf(C, 'read', 'write', 'write', 'read', 'texture', 'texture'),
     lines: layoutOf(V, 'read', 'texture'),
     page: layoutOf(F, 'texture', 'texture', 'read'),
+    show: layoutOf(F, 'texture'),
   };
   const box = `const BOX: vec3f = vec3f(${volume.within.box.join(', ')});\nconst STRETCHED: f32 = ${stretched.toFixed(4)};\nconst SHARE: f32 = ${share.toFixed(4)};`;
   const bounds = `const SHEET: vec2f = vec2f(${sheet.join('.0, ')}.0);\nconst MOST_TILES: u32 = ${MOST_TILES}u;\nconst MOST_STROKES: u32 = ${MOST_STROKES}u;`;
   const pipe = {
     gas: draw('gas', `${volume.shader}\n${box}\n${gas}`, laid.gas, [{ format: HALF }, { format: HALF }]),
     lamps: compute('lamps', `${volume.shader}\n${box}\n${gas}`, 'lamps_through', laid.lamps),
+    sparks: compute('sparks', `${glow.shader}\n${sparks}`, 'sparks', laid.lamps),
     next: compute('next', `${bounds}\n${nextRound}`, 'next', laid.next),
     grow: compute('grow', `${flow.shader}\n${bounds}\n${tree}`, 'grow', laid.tree),
     pick: compute('pick', `${flow.shader}\n${bounds}\n${tone}\n${strokes}`, 'pick', laid.pick),
-    page: draw('page', `${tone}\n${page}`, laid.page, [{ format }]),
+    page: draw('page', `${tone}\n${page}`, laid.page, [{ format: FINE }]),
+    show: draw('show', show, laid.show, [{ format }]),
     lines: draw(
       'lines',
       `${flow.shader}\n${bounds}\n${tone}\n${strokes}`,
       laid.lines,
       [
         {
-          format,
+          format: FINE,
+          // light on light. The chip hands out strokes in any order, and with this sum the order does not matter
           blend: {
-            color: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' },
+            color: { srcFactor: 'one', dstFactor: 'one-minus-src' },
             alpha: { srcFactor: 'one', dstFactor: 'one-minus-src-alpha' },
           },
         },
@@ -377,18 +386,24 @@ ${s.shader}
     pick: GPUBindGroup;
     lines: GPUBindGroup;
     page: GPUBindGroup;
+    paper: GPUTexture;
+    show: GPUBindGroup;
   };
   const resize = (w: number, h: number) => {
     [W, H] = [w, h];
     const usage =
       GPUTextureUsage.TEXTURE_BINDING | GPUTextureUsage.RENDER_ATTACHMENT | GPUTextureUsage.COPY_SRC;
+    // what was made for another size would only fill the memory
+    if (seen) for (const t of [seen.light, seen.depth, seen.paper]) t.destroy();
     const target = () =>
       device.createTexture({ size: [Math.ceil(w * share), Math.ceil(h * share)], format: HALF, usage });
     const [a, b] = [target(), target()];
+    const paper = device.createTexture({ size: [w, h], format: FINE, usage });
     seen = {
       ...{ light: a, depth: b, page: groupOf(laid.page, a, b, lamps) },
       pick: groupOf(laid.pick, chosen, heads, bits, clocks, a, b),
       lines: groupOf(laid.lines, bits, a),
+      ...{ paper, show: groupOf(laid.show, paper) },
     };
   };
 
@@ -488,7 +503,7 @@ ${s.shader}
       views: GPUTexture[],
       p: GPURenderPipeline,
       g: GPUBindGroup,
-      more?: () => void,
+      strokesToo = false,
     ) => {
       const q = e.beginRenderPass({
         ...stamp(name),
@@ -503,7 +518,7 @@ ${s.shader}
       };
       go(p, g);
       q.draw(3);
-      if (more) {
+      if (strokesToo) {
         go(pipe.lines, seen.lines);
         q.drawIndirect(goes, 32);
       }
@@ -512,9 +527,11 @@ ${s.shader}
     paint('gas', [seen.light, seen.depth], pipe.gas, groups.gas);
     const p = e.beginComputePass(stamp('strokes'));
     p.setBindGroup(0, group0);
-    p.setPipeline(pipe.lamps);
     p.setBindGroup(1, groups.lamps);
-    p.dispatchWorkgroups(1);
+    for (const k of [pipe.sparks, pipe.lamps]) {
+      p.setPipeline(k);
+      p.dispatchWorkgroups(1);
+    }
     const next = () => {
       p.setPipeline(pipe.next);
       p.setBindGroup(1, groups.next);
@@ -532,7 +549,8 @@ ${s.shader}
     p.dispatchWorkgroupsIndirect(goes, 16);
     next();
     p.end();
-    paint('page', [into], pipe.page, seen.page, () => {});
+    paint('page', [seen.paper], pipe.page, seen.page, true);
+    paint('show', [into], pipe.show, seen.show);
     if (times) e.resolveQuerySet(times.set, 0, names.length * 2, times.solved, 0);
     return e;
   };

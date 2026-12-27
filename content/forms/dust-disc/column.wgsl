@@ -83,6 +83,6 @@ fn fill(at: vec3u) -> vec4f {
   let fine = state.dust.x * there * pow(max(r, 0.5) / 5.4, 0.45)
     * pow(10.0, clamp(w.x * 1.15 + 0.25 * min(w.y, 0.0), -3.0, 1.2)) * exp(1.2 * e.x + 1.4 * e.y);
   let pebbles = state.dust.y * there * pow(10.0, clamp(w.y, -3.0, 1.6));
-  let swell = clamp(1.0 + 1.2 * e.x + 0.3 * e.y, 0.4, 2.0);
+  let swell = clamp(1.0 + 1.6 * e.x + 0.4 * e.y, 0.4, 2.0);
   return vec4f(fine * HIDES, pebbles, thick_at(r) * swell * pow(10.0, clamp(w.x, -1.0, 1.0) * 0.08), w.x);
 }

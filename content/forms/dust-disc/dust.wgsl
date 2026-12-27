@@ -98,7 +98,8 @@ fn warmth(p: vec3f, planet: vec4f, glow: f32) -> vec3f {
   let a = planet.y * TAU;
   let off = p - planet.x * vec3f(cos(a), sin(a), 0.0);
   let d = dot(off, off);
-  let near = exp(-d / (0.005 * planet.x * planet.x)) / (d + 1e-4);
+  // the nearest of it is left to the planet itself, because it is too small for a line of sight to meet it every time
+  let near = exp(-d / (0.005 * planet.x * planet.x)) / (d + 4e-4 * planet.x * planet.x);
   return vec3f(1.0, 0.42, 0.16) * glow * 0.25 * near * (1.0 - smoothstep(0.02, 0.1, planet.z));
 }
 

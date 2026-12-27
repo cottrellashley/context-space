@@ -1,5 +1,16 @@
-// From true light to the page. The disc is ten thousand times brighter near the star than at its edge, so light is drawn
-// together first: a stop less for about every three.
+// Where a point lies on the page, and what its light looks like there.
+
+/// Across, up and ahead. Divide the first two by the third.
+fn on_page(p: vec3f) -> vec3f {
+  let d = p - eye.at;
+  let w = dot(d, raw[10].xyz);
+  let tx = raw[8].xyz / dot(raw[8].xyz, raw[8].xyz);
+  let ty = raw[9].xyz / dot(raw[9].xyz, raw[9].xyz);
+  return vec3f(dot(d, tx), dot(d, ty), w);
+}
+
+/// From true light to the page. The disc is ten thousand times brighter near the star than at its edge, so light is drawn
+/// together first: a stop less for about every three.
 fn toned(light: vec3f) -> vec3f {
   let v = light * pow(max(grey(light), 1e-12), -0.36) * raw[1].w;
   return clamp(agx(v), vec3f(0.0), vec3f(1.0));
