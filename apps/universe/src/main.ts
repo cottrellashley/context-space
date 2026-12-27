@@ -10,7 +10,7 @@ import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
 import { Divide, fieldOf, inCircle, isRule, MindPanel, ruleOf, subjects, Tether } from '@hkp/border';
 import { type Asset, MIND, read } from '@hkp/core';
-import { Depths, levels } from '@hkp/depths';
+import { chain, Depths, levels, wayDown } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import { BREATH } from '@hkp/finder';
 import tokens from '@hkp/look/tokens.json';
@@ -400,7 +400,7 @@ const sceneAt = (t: number): Scene | undefined => (overLand(t) ? land.scene(t) :
 function lowest(t: number): number {
   const s = sceneAt(t);
   if (!s) return t > 1.2e5 ? 2.2e6 : 4e4;
-  return land.wet ? 40 : s.leaf ? DEEPEST : STANDING;
+  return land.wet ? 40 : s.leaf || groundHere() ? DEEPEST : STANDING;
 }
 /** East and south at a place, in the frame of the Earth. */
 function waysAt(lon: number, lat: number): [Vec, Vec] {
@@ -632,7 +632,28 @@ const land = new Ground(chip);
 /** What is inside the leaf is drawn on a page of its own over the other, where the point that is looked at is always 0. */
 const small = $<HTMLCanvasElement>('#small');
 const engraver = Engraver.on(small, surfaceOf(false));
-const depths = engraver && new Depths(engraver, 1752);
+const leafDepths = engraver && new Depths(engraver, 1752);
+const groundDepths = new Map<string, Depths>();
+/** The kinds of ground that are drawn all the way down, and what they are called in a link. */
+const GROUNDS: Readonly<Record<string, string>> = {
+  ...{ soil: 'soil', sand: 'sand', mud: 'mud', granite: 'rock', 'stone-cobble': 'stone' },
+};
+/** The ground that one can go into at the spot. */
+const groundHere = (): string | undefined =>
+  !land.wet && land.under && GROUNDS[land.under] ? land.under : undefined;
+/** Whether the way down leads into the ground: because the reader chose it, or because nothing there has a leaf. */
+const intoGround = (s: Scene | undefined): boolean => !!groundHere() && (land.below || !s?.leaf);
+/** What is inside the thing that the way down leads into. */
+function depthsHere(): Depths | undefined {
+  const made = groundHere();
+  if (!engraver || !made || !intoGround(land.scene(is.ago))) return leafDepths;
+  let own = groundDepths.get(made);
+  if (!own) {
+    own = new Depths(engraver, 1752, wayDown(land.steps, made));
+    groundDepths.set(made, own);
+  }
+  return own;
+}
 let deep = false;
 const names = new Names($<HTMLCanvasElement>('#labels'));
 const tape = new Tape($<HTMLCanvasElement>('#tape'));
@@ -1174,7 +1195,7 @@ function draw(dt: number): void {
     const lit = light.hours * smooth(-0.05, 0.12, light.sun[1]) * smooth(9e4, 1.2e4, h);
     chip.same = { ...chip.same, lamp: unit(add(times(plain, 1 - lit), turned(M, light.sun), lit)) };
     land.draw(scene, {
-      ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
+      ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, dt, inks },
       at: ground_,
       ago: is.ago,
       ...{ light, dark, south: lat < 0 },
@@ -1268,6 +1289,7 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
+  const depths = depthsHere();
   const low = !!depths && at === 'earth' && h < 1 && !!overLand(is.ago) && depths.shows(h, focal, H);
   if (low || deep) {
     engraver!.begin(W, H, sharp, sec);
@@ -1328,9 +1350,11 @@ const SURE = {
 function onGround(): { readonly name: string; readonly say: string } | undefined {
   if (eye.place.id !== 'earth' || eye.high > 9e4) return undefined;
   const s = sceneAt(is.ago);
-  const level = deep ? depths?.here : undefined;
+  const level = deep ? depthsHere()?.here : undefined;
   if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
-  return eye.high < 0.9 && s?.leaf ? s.leaf : s;
+  if (eye.high > 0.9 || !s) return s;
+  const own = intoGround(s) ? chain(land.steps, groundHere()!)[0] : undefined;
+  return own ?? s.leaf ?? s;
 }
 /** What was picked, while that is in view. A subject of the mind is seen here in something that it studies. */
 function inView(): Asset | undefined {
@@ -1446,7 +1470,14 @@ function landing(t: number): Spot | undefined {
     }
   return earth.crust(PHILADELPHIA.lon, PHILADELPHIA.lat, 0);
 }
-$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3, plot));
+for (const [q, below] of [
+  ['#here .into', false],
+  ['#here .dig', true],
+] as const)
+  $(q).addEventListener('click', () => {
+    land.below = below;
+    fall(is.ago, eye.high > 2e-3 ? DEEPEST : below ? 0.6 : 4e-3, plot);
+  });
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1798,7 +1829,15 @@ function tell(dt = 0): void {
       : 'Go down to the ground',
   );
   $('#here .into').hidden = !low_ || !!eye.trip || eye.high > 90 || !land.scene(is.ago)?.leaf;
-  write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
+  // whoever has gone up again chooses anew
+  if (eye.high > 120 && !eye.trip) land.below = false;
+  const under = groundHere();
+  const [inside, dug] = [eye.high < 2e-3, intoGround(land.scene(is.ago))];
+  // from inside of one there is no way across to the other
+  if (inside && dug) $('#here .into').hidden = true;
+  $('#here .dig').hidden = !low_ || !!eye.trip || eye.high > 90 || !under || (inside && !dug);
+  write('#here .into', inside ? 'Come back up to the leaf' : 'Go into the leaf');
+  if (under) write('#here .dig', `${inside ? 'Come back up to' : 'Go into'} the ${GROUNDS[under]}`);
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
   lenses.show(looking ? universe.offered : [], universe.state.lens);
@@ -1819,7 +1858,7 @@ function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void
   // whoever comes down finds a morning in summer, and whoever is there already keeps the hour
   const stays = when === is.ago && !!onGround() && eye.high < 2e3 && when > 1e-6;
   const ago = stays ? when : morning(when, earth.carried(to, when)[1]);
-  const high = land.leafy(to, ago) ? close : Math.max(close, STANDING);
+  const high = land.leafy(to, ago) || (stays && groundHere()) ? close : Math.max(close, STANDING);
   // what is a sea today has no plate, and a plate may not have been there yet
   if (ago > 1.2e5 && to.plate < 0) return;
   bound = to;

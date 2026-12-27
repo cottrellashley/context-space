@@ -43,6 +43,8 @@ export const LAND = [
   // the net knows how far a bank is only as well as its cells are wide, so close to one it is measured on the line itself
   float bank(vec2 w, float near) { if (near > cell * 2.) return near; float d = 1e9; for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - wides[i / 4][i % 4]); } return d; }
   ${RIVERED}
+  // how far it is to the edge of a clod, and which way its middle lies
+  float clods(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; to = q; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   float worley(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float e = dot(q, q); if (e < d) { d = e; to = q; } } return sqrt(d); }
   void main() {
     vec3 n = normalize(N); vec2 w = P.xz, real = w; float px = max(length(fwidth(w)), 1e-6), bump = 0., line = 0.; vec4 e4 = clamp(max(fwidth(share), vec4(edge.y * .5)), .004, .5), cover = smoothstep(.5 - e4, .5 + e4, share);
@@ -77,6 +79,10 @@ export const LAND = [
     // close by, the ground itself
     float close = smoothstep(.12, .015, px); bump += close * (fbm(vec3(w * 2.2, 1.)) - .5) * .7 * (1. - cover.w); 
     float fine = smoothstep(.02, .003, px); bump += fine * (fbm(vec3(w * 17., 3.)) - .5) * .5; c = mix(c, mix(ochre, ink, .25), close * .4 * smoothstep(.5, .68, noise(vec3(w * 1.3, 8.))));
+    // and closer still, clods and stones and what lies between them, down to the crumbs that the way in begins with
+    float loose = (1. - open.z) * (1. - cover.w) * (1. - lies); if (px < .02 && loose > .01) for (int k = 0; k < 6; k++) { float s = .5 * pow(.33, float(k)), big = s / px, there = smoothstep(14., 50., big) * smoothstep(1400., 420., big) * loose; if (there < .01) continue;
+      vec2 q = mat2(.8, .6, -.6, .8) * w / s + float(k) * 7.3, near; float gap = clods(q + .22 * vec2(noise(vec3(q * 2.1, 1.)), noise(vec3(q * 2.1, 2.))), near), own = hash(vec3(floor(q + near + .5), 7.));
+      vec2 tilt = transpose(mat2(.8, .6, -.6, .8)) * near; m = normalize(m + vec3(-tilt.x, 0., -tilt.y) * there * 1.5); c = mix(c, mix(mix(matter, ochre, .5), own > .5 ? paper : ink, own > .5 ? .5 * own : .3 * (.5 - own)), there * .4); line = max(line, there * smoothstep(2.4 / big, .7 / big, gap) * .85); }
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
     // water is ruled, and moves a little
     float shore = min(bank(real, edge.x), edge.z), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));

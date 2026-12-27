@@ -6,7 +6,7 @@ import { levels } from './levels/index.ts';
 export type { Level, Seen, Sure, Word } from './level.ts';
 export { levels } from './levels/index.ts';
 export type { Step } from './step.ts';
-export { wayDown } from './way.ts';
+export { chain, wayDown } from './way.ts';
 
 export interface Look {
   /** Metres from the eye to the point it looks at. */

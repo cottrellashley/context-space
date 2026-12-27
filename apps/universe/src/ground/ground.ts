@@ -1,5 +1,7 @@
+import type { Step } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
 import {
+  BEACH,
   frameAt,
   fromLonLat,
   grown,
@@ -10,6 +12,7 @@ import {
   type Nature,
   type Tile,
   toLonLat,
+  WATER,
 } from '@hkp/grow';
 import { type Mat, type Shape, STILL, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
@@ -36,6 +39,7 @@ export interface Look {
   readonly lens: readonly [number, number, number, number];
   readonly page: readonly [number, number];
   readonly sec: number;
+  readonly dt: number;
   readonly inks: Readonly<Record<string, Vec>>;
   /** Where the middle of the view is, in metres east and south of the spot. */
   readonly at: readonly [number, number];
@@ -154,6 +158,15 @@ export class Ground {
   #spot: readonly [east: number, south: number] = [0, 0];
   /** Whether there is water at that spot, and nothing dry near it. */
   wet = false;
+  /** Whether the way down leads into the ground at the spot, and not into the leaf over it. */
+  below = false;
+  /** What the ground at the spot is made of, by its step in the tables of nature. */
+  under: string | undefined;
+  /** How high over the ground the point is that the eye goes down to. */
+  #up = 0;
+  get steps(): readonly Step[] {
+    return this.#known?.steps ?? [];
+  }
   settle(lon: number, lat: number): void {
     if (lon === this.#at[0] && lat === this.#at[1]) return;
     this.#at = [lon, lat];
@@ -398,6 +411,18 @@ export class Ground {
     }
     return best;
   }
+  #madeOf(known: Known, { tile, k }: { tile: Tile; k: number }): string | undefined {
+    const { settings, ground } = tile;
+    const own = settings[ground.whose[k]!];
+    const part = ground.patch[k]!;
+    if (!own || part === WATER) return undefined;
+    if (part === BEACH) return 'sand';
+    // where the parts are too small to be told apart, the largest one stands for all of them
+    const all = own.patches;
+    const n = part >= 0 ? part : all.reduce((best, p, i) => (p.share > all[best]!.share ? i : best), 0);
+    // a road or a river that somebody wrote down can come before those in the tables
+    return known.under(own.id, all.length - 1 - n);
+  }
   /**
    * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
    * could look for a day and not meet any. These are as likely as the rest, and the same whenever one comes back.
@@ -470,7 +495,7 @@ export class Ground {
     focal: number,
   ): void {
     // the leaf, and the tree that it hangs from
-    const near = !s.leaf || this.wet ? 0 : high < 90 ? 2 : high < HOLD ? 1 : 0;
+    const near = !s.leaf || this.wet ? 0 : high < 90 && !this.below ? 2 : high < HOLD ? 1 : 0;
     const [mx, mz] = near ? this.#spot : [0, 0];
     const far = high > 1300 ? 2 : high > 420 ? 1 : 0;
     // how fine each thing is drawn goes by how large it looks, which is worked out anew once the eye has moved by a part of its height
@@ -703,16 +728,21 @@ export class Ground {
     this.#frames++;
     const { high, view: V } = o;
     const eyeAt = (): Vec => {
-      const aim = this.#aim(o.at, high, this.wet ? 0 : upOf(s));
+      const aim = this.#aim(o.at, high, this.#up);
       return [aim[0] + V[6] * high, aim[1] + V[7] * high, aim[2] + V[8] * high];
     };
+    const up = this.wet || this.below ? 0 : upOf(s);
+    this.#up = this.whole || high > 90 ? up : this.#up + (up - this.#up) * (1 - Math.exp(-o.dt * 5));
     let eye = eyeAt();
     // whether a ball can be in the picture
-    const slack = Math.hypot(o.page[0], o.page[1]) / 2 / o.focal + 0.12;
+    // the point that is looked at is not always in the middle of the page, so it goes by the corner furthest from it
+    const [lx, ly, mx, my] = o.lens;
+    const slack = Math.hypot((1 + Math.abs(mx)) / lx, (1 + Math.abs(my)) / ly) + 0.12;
     const sees = (p: Vec, wide: number): boolean => {
       // the ground at the spot is always wanted, because how high the eye goes is measured from it
       if (Math.hypot(p[0] - this.#spot[0], p[1] + this.#spot[1]) < wide) return true;
-      const d: Vec = [p[0] - eye[0], p[2] - eye[1], -p[1] - eye[2]];
+      // squares are told of as if they lay at the level of the sea
+      const d: Vec = [p[0] - eye[0], p[2] + (this.#base ?? 0) - eye[1], -p[1] - eye[2]];
       const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
       return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
     };
@@ -733,6 +763,8 @@ export class Ground {
       tiles = look();
       this.#level(tiles, o.at, high);
     }
+    const here = high < HOLD ? this.#under(tiles, ...this.#spot) : undefined;
+    if (here) this.under = this.#madeOf(known, here);
     this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
     const { gl } = this.#chip;

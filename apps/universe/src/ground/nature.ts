@@ -1,3 +1,4 @@
+import type { Step } from '@hkp/depths';
 import type { LonLat, Nature } from '@hkp/grow';
 import { type Kind, type Setting, settingAt, wholeEarth, zoneAt } from '@hkp/nature';
 import type { models } from './models.ts';
@@ -122,14 +123,19 @@ export interface Found {
   readonly looks: Readonly<Record<string, Look>>;
   /** What a place was like in a year. */
   scene(lon: number, lat: number, year: number): (Scene & { readonly best: number }) | undefined;
+  /** What the ground of a part of the land is made of, by the setting and how many parts of it come after this one. */
+  under(setting: string, left: number): string | undefined;
+  /** What everything is made of, one size after another. */
+  readonly steps: readonly Step[];
   /** Whether there is land today. */
   dry(lon: number, lat: number): boolean;
 }
 export async function gather(): Promise<Found> {
-  const [settings, kinds, zones, coasts] = await Promise.all([
+  const [settings, kinds, zones, steps, coasts] = await Promise.all([
     import('@hkp/nature/settings.json'),
     import('@hkp/nature/kinds.json'),
     import('@hkp/nature/zones.json'),
+    import('@hkp/nature/steps.json'),
     // the same coasts as on the globe
     import('../../../../packages/assets/src/earth/data/today.json'),
   ]);
@@ -178,6 +184,10 @@ export async function gather(): Promise<Found> {
         ...(leaf && { leaf: leaf.leaf }),
       };
     },
+    // a setting is grown for each part of the map, under its own name with a number after it
+    under: (setting, left) =>
+      all.settings.find((s) => s.id === setting.split('/')[0])?.patches.at(-1 - left)?.ground,
+    steps: steps.default as unknown as readonly Step[],
     dry: (lon, lat) => zoneAt(all.zones, lon, lat) !== undefined,
   };
 }
