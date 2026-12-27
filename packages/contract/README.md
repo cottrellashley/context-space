@@ -66,7 +66,7 @@ How thick a line is, how far apart they lie, and what colour the paper has, is t
 ## The rules
 
 1. **What is drawn follows from the event alone.** Nothing is kept from the picture before. Any date can be opened at once, and it looks the same whichever way a person came.
-2. **What is too quick to be seen is shown as it is on average.** `now.covers` says from when to when one picture shows, and `now.shutter` how many years that is. What was there for a tenth of that time is a tenth as strong, so nothing is too short to be met.
+2. **What is too quick to be seen is shown as it is on average.** `now.covers` says from when to when one picture shows, and `now.shutter` how many years that is. What was there for a tenth of that time is a tenth as strong in the picture, so nothing is too short to be met. The engine mixes it in when it is drawn. Never thin out a gas or a colour for it, because half as much dust hides far more than half as much.
 3. **What has a true place is shown there, at any pace.** `swept` gives the angle of whatever goes round, and how much of a round this picture covers. A planet that goes round many times in one picture is a ring. It never seems to go at a speed that it did not have.
 4. **Only texture has a time of its own.** Waves, flames and swirl go by `now.beat`. It comes from the date and not from a clock on the wall. When years go by in a second, one beat stands for many seconds.
 5. **A form works in its own space.** Its middle is the place of the thing, and 1 is its radius or a metre. The engine keeps the true places in 64-bit and gives the form an eye in that space.

@@ -159,12 +159,16 @@ export const held = (when: Moment): Pick<Now, 'when' | 'pace' | 'covers' | 'shut
   ...{ when, pace: 0, covers: [when, when], shutter: 0 },
 });
 
+/** Somebody may give the ends the wrong way round while time runs back. That must not hide anything. */
+const forwards = ([a, b]: Covers): Covers => (order(a, b) > 0 ? [b, a] : [a, b]);
+
 /**
  * How much of a picture's time something was there, 0 to 1. So nothing is too short to be met, however fast time runs:
  * it is shown as faintly as it was brief, and all pictures together show it for as long as it was there. While time is
  * held still, a thing is there or it is not.
  */
-export const shareOf = (from: Moment, to: Moment, [start, end]: Covers): number => {
+export const shareOf = (from: Moment, to: Moment, covers: Covers): number => {
+  const [start, end] = forwards(covers);
   const all = secondsBetween(start, end);
   if (!(all > 0)) return order(from, start) <= 0 && order(start, to) < 0 ? 1 : 0;
   const first = Math.max(0, secondsBetween(start, from));
@@ -173,7 +177,8 @@ export const shareOf = (from: Moment, to: Moment, [start, end]: Covers): number 
 };
 
 /** Whether a picture meets something at all. What is over in no time, such as a signature, is met by one picture. */
-export const isMet = (from: Moment, to: Moment, [start, end]: Covers): boolean => {
+export const isMet = (from: Moment, to: Moment, covers: Covers): boolean => {
+  const [start, end] = forwards(covers);
   if (order(from, to) === 0) {
     return order(start, end) < 0 ? order(start, from) <= 0 && order(from, end) < 0 : order(from, start) === 0;
   }
