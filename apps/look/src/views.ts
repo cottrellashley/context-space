@@ -38,6 +38,6 @@ export function asked(q: URLSearchParams) {
     fair: n('fair'),
     scale: n('scale'),
     speed: q.has('speed'),
-    look: q.get('look') ?? 'real',
+    look: q.get('look') ?? 'drawn',
   };
 }

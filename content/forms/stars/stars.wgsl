@@ -4,8 +4,8 @@ struct StarMark { size: f32, light: f32, rays: f32 }
 
 /// How large and how bright a star is drawn, by its magnitude. Sizes are in fine lines of the page.
 fn star_spark(magnitude: f32) -> StarMark {
-  if (magnitude > 7.99) { return StarMark(0.62, 0.30, 0.0); }       // the dust of the Milky Way
-  let b = clamp((6.5 - magnitude) / 8.0, 0.0, 1.0); return StarMark(0.62 + 3.4 * b * b, clamp(0.36 + 0.13 * (6.0 - magnitude), 0.20, 1.0), eased(2.2, 0.0, magnitude));
+  if (magnitude > 7.99) { return StarMark(0.72, 0.42, 0.0); }       // the dust of the Milky Way
+  let b = clamp((6.5 - magnitude) / 8.0, 0.0, 1.0); return StarMark(0.75 + 4.6 * b * b, clamp(0.45 + 0.13 * (6.0 - magnitude), 0.20, 1.0), eased(2.2, 0.0, magnitude));
 }
 /// `bv` is how much redder than blue-white it is, from -0.4 to 2.
 fn star_colour(bv: f32) -> vec3f {
