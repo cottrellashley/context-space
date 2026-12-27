@@ -145,7 +145,7 @@ struct Flight {
 }
 
 /// A bit of rubble is thrown out in some direction, about as fast as it takes to get away from the new world. \`half\` is 0
-/// for one that never comes back.
+/// for one that never comes back, or flies so far out that it is left away.
 fn flight_of(bit: Bit, m: Meet) -> Flight {
   let z = bit.chance.x * 2.0 - 1.0;
   let toward = vec3f(sqrt(max(1.0 - z * z, 0.0)) * circle(bit.chance.y), z);
@@ -157,7 +157,7 @@ fn flight_of(bit: Bit, m: Meet) -> Flight {
   let out = max(length(lean), 1e-4);
   let near = lean / out;
   let e = atan2(dot(m.at, speed) / sqrt(PULL * max(half, 1e-3)), 1.0 - r / half);
-  return Flight(select(0.0, half, half > 0.0 && half < 3.2), out, near, cross(normalize(h), near), (e - out * sin(e)) / TAU);
+  return Flight(select(0.0, half, half > 0.0 && half < 3.2 && out < 0.66), out, near, cross(normalize(h), near), (e - out * sin(e)) / TAU);
 }
 
 fn rubble(bit: Bit, after: f32) -> Way {
