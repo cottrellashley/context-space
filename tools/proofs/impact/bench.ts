@@ -58,7 +58,7 @@ const start = async () => {
     view.hour += view.pace * seconds;
     if (view.hour > LAST) view.hour = FIRST;
     // the view widens as the rock flies apart
-    const across = (3.6 + 8.4 * eased(view.hour / 6)) * view.zoom;
+    const across = (3.6 + 3 * eased(view.hour / 1.2) + 5.4 * eased(view.hour / 6)) * view.zoom;
     // and the eye goes a little way round, so that the arm lies across it
     const turn = view.turn + 20 + 58 * eased((view.hour - 0.3) / 1.4);
     run.draw(context.getCurrentTexture().createView(), w, h, { ...view, turn, across });
