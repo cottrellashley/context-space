@@ -39,9 +39,9 @@ export const sounion = async (tray: Tray, frames: readonly Frame[], angle: Angle
   const form = words ? withMade(temple(), JSON.parse(words) as Made) : temple();
   const [stones, ground] = await Promise.all([Brush.make(tray, form, files), Brush.make(tray, plot)]);
   const scene = sceneOf(frames, angle, [
-    { brush: stones, record: record as unknown as Thing, at: AT, turn: TURN },
+    { brush: stones, record: record as unknown as Thing, at: AT, turn: TURN, reach: 45 },
     {
-      ...{ brush: ground, record: record as unknown as Thing, at: AT, turn: TURN },
+      ...{ brush: ground, record: record as unknown as Thing, at: AT, turn: TURN, reach: 570 },
       numbers: { half: 400, long: STANDS.long, wide: STANDS.wide, low: -3.6 },
     },
   ]);

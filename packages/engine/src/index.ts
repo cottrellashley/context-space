@@ -5,5 +5,7 @@ export { type Files, type Made, withMade } from './draw/shape.ts';
 export * from './draw/timer.ts';
 export * from './light/daylight.ts';
 export * from './maths.ts';
+export * from './page/page.ts';
+export type { Pace, Plates } from './page/plates.ts';
 export * from './where/frames.ts';
 export * from './where/room.ts';

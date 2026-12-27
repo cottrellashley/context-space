@@ -1,6 +1,6 @@
 import { moment, type Vec3 } from '@hkp/contract';
 import { describe, expect, it } from 'vitest';
-import { DOTS, Page, RIM } from '../src/page/page.ts';
+import { DOTS, Page, SPARE } from '../src/page/page.ts';
 import { clipOf, type Room, roomOf, standing } from '../src/where/room.ts';
 
 const EARTH = { id: 'earth', kind: 'globe', radii: [6_378_137, 6_356_752.314_245] } as const;
@@ -51,8 +51,8 @@ describe('the page', () => {
         const room = page.room('earth', place, base);
         const [a, b] = seen(room, standing(room, spot).at);
         const dots = [
-          ((a + 1) / 2) * (DOTS + 2 * RIM) - RIM,
-          ((b + 1) / 2) * (page.rows + 2 * RIM) - RIM,
+          ((a + 1) / 2) * (DOTS + 2 * SPARE) - SPARE,
+          ((b + 1) / 2) * (page.rows + 2 * SPARE) - SPARE,
         ] as const;
         expect(dots[0]).toBeCloseTo((right * n - place.i) * DOTS, 1);
         expect(dots[1]).toBeCloseTo((ahead * n - place.j) * page.rows, 1);

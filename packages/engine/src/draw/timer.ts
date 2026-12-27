@@ -7,6 +7,10 @@ export class Timer {
   readonly #free: GPUBuffer[] = [];
   /** The passes of the last picture that has come back, and how long each took. */
   last: ReadonlyMap<string, number> = new Map();
+  /** From the start of its first pass to the end of its last one. Passes may overlap, so this is less than their sum. */
+  whole = 0;
+  /** Done when the times of the picture that was handed over last have come back. */
+  coming: Promise<void> = Promise.resolve();
 
   constructor(device: GPUDevice) {
     this.#device = device;
@@ -44,15 +48,19 @@ export class Timer {
       });
     encoder.copyBufferToBuffer(this.#sums, 0, back, 0, names.length * 16);
     return () => {
-      back.mapAsync(GPUMapMode.READ).then(
+      this.coming = back.mapAsync(GPUMapMode.READ).then(
         () => {
           const t = new BigUint64Array(back.getMappedRange());
           const out = new Map<string, number>();
+          let [first, end] = [t[0]!, t[1]!];
           for (const [i, name] of names.entries()) {
-            const ms = Number(t[i * 2 + 1]! - t[i * 2]!) / 1e6;
-            out.set(name, (out.get(name) ?? 0) + ms);
+            const [from, until] = [t[i * 2]!, t[i * 2 + 1]!];
+            out.set(name, (out.get(name) ?? 0) + Number(until - from) / 1e6);
+            if (from < first) first = from;
+            if (until > end) end = until;
           }
           this.last = out;
+          this.whole = Number(end - first) / 1e6;
           back.unmap();
           this.#free.push(back);
         },
@@ -62,4 +70,4 @@ export class Timer {
     };
   }
 }
-const MOST = 16;
+const MOST = 64;

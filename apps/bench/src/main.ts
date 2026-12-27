@@ -1,9 +1,9 @@
 /** The bench page: one place, drawn in each way that the build knows, with how long each takes. */
 import type { Build, Frame } from '@hkp/contract';
-import { type Lays, openChip, Painter, type Picture, Trouble } from '@hkp/engine';
+import { openChip, Page, Painter, Trouble } from '@hkp/engine';
 import build from '../../../build.json' with { type: 'json' };
-import { kept, onlyShade } from './kept.ts';
-import { type Look, sounion } from './sounion.ts';
+import { dayOf, measured, type Way } from './measure.ts';
+import { sounion } from './sounion.ts';
 import './bench.css';
 
 const frames = Object.values(
@@ -11,21 +11,9 @@ const frames = Object.values(
 );
 const { angle, finest } = build as Build;
 
-type Near = 'whole' | 'sides' | 'pictures';
 const find = <T extends Element>(name: string): T => document.querySelector<T>(name)!;
 const canvas = find<HTMLCanvasElement>('canvas');
 const say = find<HTMLElement>('.say');
-
-const mean = (all: readonly number[]): number => all.reduce((sum, v) => sum + v, 0) / Math.max(all.length, 1);
-const middle = (all: readonly number[]): number => all.toSorted((a, b) => a - b)[all.length >> 1] ?? 0;
-/** Lets the page breathe. It does not wait for the screen, because a browser holds that back while nobody looks. */
-const next = (): Promise<void> => {
-  const { port1, port2 } = new MessageChannel();
-  return new Promise((done) => {
-    port1.onmessage = () => done();
-    port2.postMessage(0);
-  });
-};
 
 const start = async (): Promise<void> => {
   const chip = await openChip();
@@ -36,48 +24,39 @@ const start = async (): Promise<void> => {
   });
   const context = canvas.getContext('webgpu')!;
   context.configure({ device, format });
-  const painter = await Painter.make(device, format, Number.parseFloat(finest as string) / 100);
+  const grain = Number.parseFloat(finest as string) / 100;
+  const [live, keeping] = await Promise.all([
+    Painter.make(device, format, grain),
+    Painter.make(device, format, grain),
+  ]);
+  const { radii } = frames.find((f) => f.id === 'earth')!;
+  await keeping.keep({ page: new Page(radii!, angle), plates: 128 });
 
   const open = async (near: 'whole' | 'sides') => {
     let loaded = 0;
-    const began = performance.now();
-    const scene = await sounion(painter.tray, frames, angle, async (name) => {
+    const scene = await sounion(live.tray, frames, angle, async (name) => {
       const answer = await fetch(`./${near}/temple/${name}`);
       if (!answer.ok) throw new Error(`${name} did not come: ${answer.status}.`);
       const bytes = await answer.arrayBuffer();
       loaded += bytes.byteLength;
       return bytes;
     });
-    return { ...scene, loaded, took: performance.now() - began };
+    return { ...scene, loaded };
   };
-  const [whole, sides] = [await open('whole'), await open('sides')];
+  const [whole, sides] = await Promise.all([open('whole'), open('sides')]);
+  const wayOf = (name: string, painter: Painter, scene: typeof whole): Way => ({
+    ...{ name, painter },
+    paint: (look, size, view) => painter.paint(view, ...size, scene.picture(look, size)),
+  });
+  const ways = [
+    ...[wayOf('whole', live, whole), wayOf('sides', live, sides)],
+    wayOf('plates', keeping, sides),
+  ];
 
-  const look = { when: '-438-06-21', hour: 9, across: 44, east: 0, north: 0 };
-  let near: Near = 'sides';
+  const look = { when: dayOf(-437.5), hour: 9, across: 44, east: 0, north: 0 };
+  let way = ways[2]!;
   let size: [number, number] = [0, 0];
   let dirty = true;
-
-  /** The picture as it was last laid down, for drawing from pictures. */
-  let held: { readonly key: string; readonly from: Lays & { readonly bytes: number } } | undefined;
-  const paint = (l: Look, how: Near, [w, h]: readonly [number, number], view: GPUTextureView): void => {
-    const picture = (how === 'whole' ? whole : sides).picture(l, [w, h]);
-    if (how !== 'pictures') {
-      painter.paint(view, w, h, picture);
-      return;
-    }
-    // the hour is left out, because light and shadow come after
-    const { hour: _, ...rest } = l;
-    const key = JSON.stringify([rest, w, h]);
-    if (held?.key !== key) {
-      painter.paint(view, w, h, picture);
-      held = { key, from: kept(painter.tray, painter.laid, picture.things[0]!.brush) };
-    }
-    const things: Picture['things'] = [
-      ...picture.things.map((t) => ({ ...t, brush: onlyShade(t.brush) })),
-      { ...picture.things[0]!, brush: held.from },
-    ];
-    painter.paint(view, w, h, { ...picture, things });
-  };
 
   const resize = (): void => {
     const by = Math.min(devicePixelRatio, 2);
@@ -91,19 +70,18 @@ const start = async (): Promise<void> => {
   const [year, hour] = [find<HTMLInputElement>('[name=year]'), find<HTMLInputElement>('[name=hour]')];
   const told = find<HTMLElement>('.when');
   const read = (): void => {
-    const y = Number(year.value);
-    const whole = Math.floor(y);
-    const month = Math.floor((y - whole) * 12) + 1;
-    look.when = `${whole}-${String(month).padStart(2, '0')}-21`;
+    const y = Math.floor(Number(year.value));
+    look.when = dayOf(Number(year.value));
     look.hour = Number(hour.value);
     const h = Math.floor(look.hour);
-    told.textContent = `${whole > 0 ? whole : `${1 - whole} BC`}, ${h}:${String(Math.round((look.hour - h) * 60)).padStart(2, '0')}`;
+    const minutes = String(Math.round((look.hour - h) * 60)).padStart(2, '0');
+    told.textContent = `${y > 0 ? y : `${1 - y} BC`}, ${h}:${minutes}`;
     dirty = true;
   };
   for (const input of [year, hour]) input.addEventListener('input', read);
   for (const input of document.querySelectorAll<HTMLInputElement>('[name=near]')) {
     input.addEventListener('change', () => {
-      near = input.value as Near;
+      way = ways.find((w) => w.name === input.value) ?? way;
       dirty = true;
     });
   }
@@ -111,8 +89,7 @@ const start = async (): Promise<void> => {
 
   // metres on the ground for each pixel of the page, to the right and up
   const per = (): readonly [number, number] => {
-    const [w, h] = [canvas.clientWidth, canvas.clientHeight];
-    const one = look.across / Math.min(w, h);
+    const one = look.across / Math.min(canvas.clientWidth, canvas.clientHeight);
     return [one, one / Math.sin((angle.lift * Math.PI) / 180)];
   };
   canvas.addEventListener('pointerdown', (e) => canvas.setPointerCapture(e.pointerId));
@@ -138,67 +115,40 @@ const start = async (): Promise<void> => {
     { passive: false },
   );
 
-  const mb = (bytes: number): string => (bytes / 1e6).toFixed(1);
-  const report = (): void => {
+  const mb = (bytes: number): string => `${(bytes / 1e6).toFixed(0)} MB`;
+  const report = (left: number): void => {
+    const { painter } = way;
     const passes = [...painter.timer.last].map(([name, ms]) => `${name} ${ms.toFixed(2)} ms`);
-    const from = near === 'whole' ? whole : sides;
-    const extra = near === 'pictures' ? (held?.from.bytes ?? 0) : 0;
+    const plates = painter.plates ? `, and the plates ${mb(painter.plates.bytes)}` : '';
     say.textContent = [
       `${chip.name}, ${size[0]} by ${size[1]} dots.`,
-      `The things take ${mb(from.bytes + extra)} MB, and the picture ${mb(painter.bytes)} MB.`,
-      ...(passes.length ? [`${passes.join(', ')}.`] : []),
+      `The things take ${mb((way.name === 'whole' ? whole : sides).bytes)}, the picture ${mb(painter.bytes)}${plates}.`,
+      ...(passes.length ? [`${passes.join(', ')}, all in ${painter.timer.whole.toFixed(2)} ms.`] : []),
+      ...(left ? [`${left} plates are missing.`] : []),
     ].join(' ');
   };
 
-  let busy = false;
+  let [busy, rest] = [false, 0];
   const loop = (): void => {
     requestAnimationFrame(loop);
     if (busy) return;
-    if (dirty) {
-      dirty = false;
-      paint(look, near, size, context.getCurrentTexture().createView());
-    }
-    report();
+    // for a while after the last change it goes on, and makes what may be seen next
+    rest = dirty ? 0 : rest + 1;
+    if (rest > 120) return;
+    dirty = false;
+    const left = way.paint(look, size, context.getCurrentTexture().createView());
+    if (left) dirty = true;
+    report(left);
   };
   loop();
 
-  /** Draws the same run of pictures in every way and tells how long each took, in thousandths of a second. */
-  const measure = async (sizes: readonly (readonly [number, number])[], pictures = 60) => {
+  /** Makes the same runs in every way, and tells how long each picture took, in thousandths of a second. */
+  const measure = async (sizes: readonly (readonly [number, number])[], names = ['sides', 'plates']) => {
     busy = true;
     const out: object[] = [];
-    for (const [w, h] of sizes) {
-      const target = device.createTexture({
-        ...{ size: [w, h], format, usage: GPUTextureUsage.RENDER_ATTACHMENT },
-      });
-      for (const across of [12, 44, 150]) {
-        for (const how of ['whole', 'sides', 'pictures'] as const) {
-          const passes = new Map<string, number[]>();
-          const cpu: number[] = [];
-          for (let i = 0; i < pictures; i++) {
-            const began = performance.now();
-            paint({ ...look, across, hour: 8 + i / 20 }, how, [w, h], target.createView());
-            cpu.push(performance.now() - began);
-            await device.queue.onSubmittedWorkDone();
-            await next();
-            if (i < 10) continue;
-            for (const [name, ms] of painter.timer.last) passes.set(name, [...(passes.get(name) ?? []), ms]);
-          }
-          const each = Object.fromEntries(
-            [...passes].map(([name, all]) => [name, Number(middle(all).toFixed(3))]),
-          );
-          const all = Object.values(each).reduce((sum, v) => sum + v, 0);
-          out.push({
-            size: `${w}x${h}`,
-            across,
-            how,
-            all: Number(all.toFixed(2)),
-            ...each,
-            cpu: Number(mean(cpu).toFixed(2)),
-          });
-        }
-      }
-      target.destroy();
-    }
+    const chosen = ways.filter((w) => names.includes(w.name));
+    const from = { ...look, when: dayOf(-437.5), hour: 9, across: 44, east: 0, north: 0 };
+    for (const s of sizes) out.push(...(await measured(device, format, chosen, from, s)));
     busy = false;
     dirty = true;
     return { chip: chip.name, loaded: { whole: whole.loaded, sides: sides.loaded }, out };
