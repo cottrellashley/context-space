@@ -118,6 +118,7 @@ const LIKE: Partial<Record<Cover, 'wood' | 'field' | 'town' | 'water'>> = {
   orchard: 'wood',
   field: 'field',
   town: 'town',
+  village: 'town',
   river: 'water',
   sea: 'water',
 };
@@ -135,16 +136,12 @@ const MADE: Readonly<Record<string, string>> = {
 };
 const TREES = new Set(['broadleaf', 'conifer', 'palm', 'tree-fern']);
 const BUILT = new Set(['house', 'fence', 'tent']);
-type Pair = readonly [number, number];
+export type Pair = readonly [number, number];
 /** The middle of a range by even shares, so that one large number does not decide it. */
-const middle = ([a, b]: Pair): number => (a > 0 ? Math.sqrt(a * b) : b / 2);
+export const middle = ([a, b]: Pair): number => (a > 0 ? Math.sqrt(a * b) : b / 2);
 
-/**
- * The same, in the form that @hkp/grow grows a place from. Water, and any cover whose place is known, stand only where they are
- * known to be, and nothing of them is left to chance.
- */
-export function rulesFor(t: Tables, found: Found) {
-  const s = found.setting;
+/** One setting as @hkp/grow has it. */
+function grown(s: Setting) {
   const lines = s.lines ?? [];
   const wet = lines.some((l) => LIKE[l.cover] === 'water');
   // a river that is there as a line is not wanted as an area too, and its islands are left out with it
@@ -164,37 +161,42 @@ export function rulesFor(t: Tables, found: Found) {
     })),
     ...s.patches,
   ];
-  const held = new Set(s.patches.flatMap((p) => p.holds.map((h) => h.kind)));
   return {
-    settings: [
-      {
-        id: s.id,
-        ...('at' in s.where ? { where: s.where } : {}),
-        ...(s.comes ? { comes: s.comes } : {}),
-        from: s.from,
-        to: s.to,
-        relief: s.relief.height,
-        known: drawn.map((d) =>
-          'rings' in d
-            ? { cover: d.cover, area: d.rings[0]! }
-            : { cover: d.cover, line: d.along, wide: d.wide },
-        ),
-        patches: patches.map((p) => {
-          const like = LIKE[p.cover];
-          return {
-            cover: p.cover,
-            ...(like ? { like } : {}),
-            made: MADE[p.ground] ?? p.ground,
-            share: placed.has(p.cover) ? 0 : p.share,
-            wide: middle(p.across),
-            // with no water drawn, the low ground is where the wet places are
-            lies: p.lies === 'water' && !wet ? ('low' as const) : p.lies,
-            holds: p.holds.map((h) => ({ kind: h.kind, many: middle(h.many) })),
-            ...(p.plan && 'streets' in p.plan ? { plan: p.plan } : {}),
-          };
-        }),
-      },
-    ],
+    id: s.id,
+    ...('at' in s.where ? { where: s.where } : {}),
+    ...(s.comes ? { comes: s.comes } : {}),
+    from: s.from,
+    to: s.to,
+    relief: s.relief.height,
+    known: drawn.map((d) =>
+      'rings' in d ? { cover: d.cover, area: d.rings[0]! } : { cover: d.cover, line: d.along, wide: d.wide },
+    ),
+    patches: patches.map((p) => {
+      const like = LIKE[p.cover];
+      return {
+        cover: p.cover,
+        ...(like ? { like } : {}),
+        made: MADE[p.ground] ?? p.ground,
+        share: placed.has(p.cover) ? 0 : p.share,
+        wide: middle(p.across),
+        // with no water drawn, the low ground is where the wet places are
+        lies: p.lies === 'water' && !wet ? ('low' as const) : p.lies,
+        holds: p.holds.map((h) => ({ kind: h.kind, many: middle(h.many) })),
+        ...(p.plan && 'streets' in p.plan ? { plan: p.plan } : {}),
+      };
+    }),
+  };
+}
+
+/**
+ * The same, in the form that @hkp/grow grows a place from. Water, and any cover whose place is known, stand only where they are
+ * known to be, and nothing of them is left to chance. Several, one after the other, let the land change bit by bit between them.
+ */
+export function rulesFor(t: Tables, found: Found | readonly Found[]) {
+  const all = ('setting' in found ? [found] : found).map((f) => f.setting);
+  const held = new Set(all.flatMap((s) => s.patches.flatMap((p) => p.holds.map((h) => h.kind))));
+  return {
+    settings: all.map(grown),
     kinds: Object.fromEntries(
       t.kinds
         .filter((k) => held.has(k.id))

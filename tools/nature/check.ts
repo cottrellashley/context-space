@@ -146,6 +146,32 @@ for (const l of livings) {
     if (!kinds.has(h.kind)) no(l.id, `adds a kind that is not there: ${h.kind}`);
   }
 }
+/** Where people live there is always a roof, in each region and at each date. */
+for (const l of livings) {
+  file = home.get(l)!;
+  for (const h of [...l.patches, ...(l.adds ?? [])].flatMap((p) => p.holds))
+    for (const r of [...(h.only ?? []), ...(h.not ?? [])])
+      if (!l.regions.includes(r)) no(l.id, `${h.kind} names a region that is not its own: ${r}`);
+  const homes = l.patches.filter((p) => ['camp', 'village', 'town'].includes(p.cover));
+  for (const r of homes.length ? l.regions : [])
+    for (const at of [
+      l.from,
+      ...homes.flatMap((p) => p.holds.flatMap((h) => [h.from ?? l.from, h.to ?? l.from])),
+    ]) {
+      if (at < l.from || at >= l.to) continue;
+      const roof = homes.some((p) =>
+        p.holds.some(
+          (h) =>
+            ['house', 'tent'].includes(kinds.get(h.kind)?.shape ?? '') &&
+            (h.from ?? at) <= at &&
+            at < (h.to ?? at + 1) &&
+            (!h.only || h.only.includes(r)) &&
+            !h.not?.includes(r),
+        ),
+      );
+      if (!roof) no(l.id, `has no house or tent in ${r} in ${at}`);
+    }
+}
 /** Wherever a way of living is on the map, somebody has to have written how it looked there. */
 if (livings.length) {
   file = 'livings';

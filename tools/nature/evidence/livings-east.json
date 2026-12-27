@@ -215,7 +215,7 @@
      ]
     }
    ],
-   "say": "By the lava flows of Budj Bim the Gunditjmara cut channels to keep eels, and stayed in round stone houses. Their fight against the settlers was put down by 1846."
+   "say": "By the lava flows of Budj Bim the Gunditjmara cut channels to keep eels, and stayed in round stone houses. They fought the settlers for many years from the 1830s on."
   },
   {
    "id": "forage-southern-africa",
@@ -1299,7 +1299,7 @@
    "sources": [
     "general-knowledge"
    ],
-   "note": "Before the 1200s houses in Hokkaido were still sunken ones, so the Ainu house is carried back. In the south this way had all but ended.",
+   "note": "Before the 1200s houses in Hokkaido were still sunken ones. In the south this way had all but ended, but the map of regions takes Japan as one.",
    "patches": [
     {
      "cover": "village",
@@ -1322,14 +1322,32 @@
        "many": [
         300,
         1200
-       ]
+       ],
+       "from": 1200
       },
       {
        "kind": "ainu-person-japan",
        "many": [
         300,
         1200
-       ]
+       ],
+       "from": 1200
+      },
+      {
+       "kind": "pit-house-jomon-japan",
+       "many": [
+        300,
+        1200
+       ],
+       "to": 1200
+      },
+      {
+       "kind": "jomon-person-japan",
+       "many": [
+        300,
+        1200
+       ],
+       "to": 1200
       }
      ]
     }
@@ -1346,7 +1364,16 @@
        "many": [
         0.02,
         0.2
-       ]
+       ],
+       "from": 1200
+      },
+      {
+       "kind": "jomon-person-japan",
+       "many": [
+        0.02,
+        0.2
+       ],
+       "to": 1200
       }
      ]
     },
@@ -1361,7 +1388,16 @@
        "many": [
         0.3,
         2
-       ]
+       ],
+       "from": 1200
+      },
+      {
+       "kind": "jomon-person-japan",
+       "many": [
+        0.3,
+        2
+       ],
+       "to": 1200
       }
      ]
     }
@@ -1428,7 +1464,11 @@
         0.3,
         2
        ],
-       "from": 0
+       "from": 300,
+       "not": [
+        "Ghana, Togo, and Benin",
+        "Cameroon, Equatorial Guinea, Gabon, and Republic of the Congo"
+       ]
       },
       {
        "kind": "grass-wild",
@@ -1599,7 +1639,13 @@
         0.1,
         2
        ],
-       "from": 0
+       "from": 0,
+       "only": [
+        "Eritrea and Djibouti",
+        "Ethiopia",
+        "Somalia",
+        "Kenya"
+       ]
       },
       {
        "kind": "grass-wild",
@@ -2069,7 +2115,8 @@
        "many": [
         8,
         35
-       ]
+       ],
+       "from": -6500
       },
       {
        "kind": "water-buffalo-east",
@@ -2084,7 +2131,8 @@
        "many": [
         10,
         60
-       ]
+       ],
+       "from": -7000
       },
       {
        "kind": "grass-wild",
@@ -2144,7 +2192,8 @@
        "many": [
         0,
         4000
-       ]
+       ],
+       "from": -6500
       },
       {
        "kind": "thorn-fence-africa",
@@ -2168,14 +2217,16 @@
        "many": [
         2,
         12
-       ]
+       ],
+       "from": -6500
       },
       {
        "kind": "goat-india",
        "many": [
         3,
         20
-       ]
+       ],
+       "from": -7000
       },
       {
        "kind": "herder-india",
@@ -2196,7 +2247,8 @@
        "many": [
         0.5,
         4
-       ]
+       ],
+       "from": -6500
       }
      ]
     }
@@ -2244,7 +2296,8 @@
        "many": [
         10,
         45
-       ]
+       ],
+       "from": -3300
       },
       {
        "kind": "horse-mongol-east",
@@ -2259,7 +2312,8 @@
        "many": [
         0.5,
         4
-       ]
+       ],
+       "from": -3300
       },
       {
        "kind": "grass-wild",
@@ -2312,7 +2366,8 @@
        "many": [
         0,
         8000
-       ]
+       ],
+       "from": -3300
       }
      ]
     }
@@ -2328,7 +2383,8 @@
        "many": [
         4,
         20
-       ]
+       ],
+       "from": -3300
       },
       {
        "kind": "horse-mongol-east",
@@ -2500,7 +2556,7 @@
      ]
     }
    ],
-   "say": "One or a few families camped together and moved with the seasons between known pastures. In the 1200s herders from here ruled from China to Hungary."
+   "say": "One or a few families camped together and moved with the seasons between known pastures. In the 1200s herders from here ruled from China to the Black Sea."
   },
   {
    "id": "herd-tibet",
@@ -2738,7 +2794,8 @@
        "many": [
         1000,
         2500
-       ]
+       ],
+       "from": 300
       },
       {
        "kind": "person-korea",
@@ -2753,6 +2810,14 @@
         200,
         800
        ]
+      },
+      {
+       "kind": "pit-house-yangshao-china",
+       "many": [
+        1000,
+        2500
+       ],
+       "to": 300
       }
      ]
     }
@@ -2801,7 +2866,8 @@
        "many": [
         10,
         50
-       ]
+       ],
+       "from": -1000
       },
       {
        "kind": "zebu-india",
@@ -2868,14 +2934,16 @@
        "many": [
         200,
         800
-       ]
+       ],
+       "from": -1000
       },
       {
        "kind": "chicken-east",
        "many": [
         2000,
         8000
-       ]
+       ],
+       "from": -1500
       }
      ]
     }
@@ -2892,7 +2960,8 @@
        "many": [
         0.5,
         5
-       ]
+       ],
+       "from": -1000
       },
       {
        "kind": "zebu-india",
@@ -3234,7 +3303,8 @@
        "many": [
         1000000,
         4000000
-       ]
+       ],
+       "from": -3000
       },
       {
        "kind": "pearl-millet-africa",
@@ -4803,7 +4873,7 @@
      ]
     }
    ],
-   "say": "Farmers of the hills poked holes in the ash with a stick and dropped rice into them. Pumpkins, cotton and chillies grew in the same field."
+   "say": "Farmers of the hills poked holes in the ash with a stick and dropped rice into them. Later pumpkins and chillies from America grew in the same field."
   },
   {
    "id": "shift-island-southeast-asia",
@@ -5591,6 +5661,22 @@
         20,
         90
        ]
+      },
+      {
+       "kind": "sweet-potato-pacific",
+       "many": [
+        100000,
+        600000
+       ],
+       "from": 1850
+      },
+      {
+       "kind": "potato-plant",
+       "many": [
+        500000,
+        2500000
+       ],
+       "from": 1790
       }
      ]
     },
@@ -6258,7 +6344,8 @@
        "many": [
         60000000,
         150000000
-       ]
+       ],
+       "from": -1000
       },
       {
        "kind": "barley-east",
@@ -6339,7 +6426,8 @@
        "many": [
         1,
         6
-       ]
+       ],
+       "from": 1000
       },
       {
        "kind": "grass-wild",
@@ -6463,14 +6551,16 @@
        "many": [
         500000,
         3000000
-       ]
+       ],
+       "from": -3000
       },
       {
        "kind": "date-palm-africa",
        "many": [
         500,
         4000
-       ]
+       ],
+       "from": -1500
       },
       {
        "kind": "farmer-nile-africa",
@@ -6509,7 +6599,8 @@
        "many": [
         6000,
         12000
-       ]
+       ],
+       "from": -1500
       },
       {
        "kind": "farmer-nile-africa",
@@ -6615,7 +6706,8 @@
        "many": [
         1000,
         5000
-       ]
+       ],
+       "from": -1500
       }
      ]
     }
@@ -7643,7 +7735,8 @@
        "many": [
         1000,
         6000
-       ]
+       ],
+       "from": -1500
       },
       {
        "kind": "coconut-pacific",
@@ -7774,7 +7867,8 @@
        "many": [
         20,
         90
-       ]
+       ],
+       "from": -2000
       },
       {
        "kind": "alpine-sedge",
@@ -7842,14 +7936,16 @@
        "many": [
         200,
         1200
-       ]
+       ],
+       "from": -2000
       },
       {
        "kind": "chicken-east",
        "many": [
         500,
         3000
-       ]
+       ],
+       "from": -1000
       }
      ]
     }
@@ -8128,7 +8224,7 @@
        ]
       },
       {
-       "kind": "sampan-east",
+       "kind": "canoe-dugout-africa",
        "many": [
         1,
         8
@@ -8171,13 +8267,6 @@
        "many": [
         500,
         2200
-       ]
-      },
-      {
-       "kind": "chicken-east",
-       "many": [
-        0,
-        2000
        ]
       }
      ]
@@ -8674,7 +8763,8 @@
        "many": [
         4,
         20
-       ]
+       ],
+       "from": -100
       }
      ],
      "plan": {
@@ -8752,7 +8842,8 @@
        "many": [
         1600,
         3200
-       ]
+       ],
+       "from": 300
       },
       {
        "kind": "person-korea",
@@ -8766,14 +8857,16 @@
        "many": [
         150,
         600
-       ]
+       ],
+       "from": -100
       },
       {
        "kind": "chicken-east",
        "many": [
         2000,
         7000
-       ]
+       ],
+       "from": -100
       },
       {
        "kind": "pig-east",
@@ -8781,6 +8874,14 @@
         200,
         900
        ]
+      },
+      {
+       "kind": "pit-house-yangshao-china",
+       "many": [
+        1000,
+        2500
+       ],
+       "to": 300
       }
      ]
     }
@@ -9187,7 +9288,8 @@
        "many": [
         4000,
         12000
-       ]
+       ],
+       "from": -1500
       },
       {
        "kind": "water-buffalo-east",
@@ -10127,7 +10229,12 @@
         20,
         200
        ],
-       "from": 700
+       "from": 700,
+       "not": [
+        "Guinea, Sierra Leone, Liberia, and Côte d'Ivoire",
+        "Ghana, Togo, and Benin",
+        "Cameroon, Equatorial Guinea, Gabon, and Republic of the Congo"
+       ]
       },
       {
        "kind": "enslaved-person-africa",
@@ -10372,7 +10479,11 @@
         150,
         1200
        ],
-       "from": 1800
+       "from": 1800,
+       "not": [
+        "Angola",
+        "South Africa"
+       ]
       },
       {
        "kind": "port-people-pacific",
@@ -10380,7 +10491,35 @@
         80,
         700
        ],
-       "from": 1800
+       "from": 1800,
+       "not": [
+        "Angola",
+        "South Africa"
+       ]
+      },
+      {
+       "kind": "port-house-pacific",
+       "many": [
+        150,
+        1200
+       ],
+       "from": 1650,
+       "only": [
+        "Angola",
+        "South Africa"
+       ]
+      },
+      {
+       "kind": "port-people-pacific",
+       "many": [
+        80,
+        700
+       ],
+       "from": 1650,
+       "only": [
+        "Angola",
+        "South Africa"
+       ]
       }
      ],
      "plan": {
@@ -10398,7 +10537,7 @@
      }
     }
    ],
-   "say": "A king’s town was a ring of round houses about his court and cattle pen. After 1800 Europeans laid out straight streets for themselves and kept Africans outside."
+   "say": "A king’s town was a ring of round houses about his court and cattle pen. From the 1600s on Europeans laid out straight streets for themselves on the coast, and later inland, and kept Africans at the edge."
   },
   {
    "id": "city-indus",
@@ -11598,6 +11737,9 @@
        "many": [
         0,
         15
+       ],
+       "not": [
+        "New Zealand"
        ]
       }
      ],

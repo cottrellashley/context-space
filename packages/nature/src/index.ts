@@ -8,4 +8,5 @@ export {
   type Zones,
   zoneAt,
 } from './find.ts';
+export { type People, peopled, peopledAround, regionAt, type Totals, type Ways } from './people.ts';
 export type * from './types.ts';

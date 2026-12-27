@@ -118,6 +118,9 @@ export interface Holds {
   readonly in?: readonly Realm[];
   /** The only half of the Earth where it is found. */
   readonly half?: 'north' | 'south';
+  /** For a living: the only regions of ways.json where it is found, or those where it is not. */
+  readonly only?: readonly string[];
+  readonly not?: readonly string[];
   /** The years in which it is found there, where they are not those of the setting. */
   readonly from?: number;
   readonly to?: number;

@@ -3,12 +3,13 @@
 `packages/nature` says what would plausibly be at any place on the Earth at any date, and what things are made of, down to the
 Planck length. It is data. `packages/grow` makes a landscape out of it, and records of real things go before it.
 
-## Three tables
+## The tables
 
 | Table | One row is | So far |
 | --- | --- | --- |
 | `settings.json` | A piece of the Earth for a stretch of time: the heat and rain of each month, the sea, the hills, and patches of forest, field or town with how many of each kind stand on a square kilometre | 89 |
-| `kinds.json` | One of those kinds: a tree, an animal, a person, a house. Its size, shape, colours, habits, how long it lives and what it is made of | 412 |
+| `livings.json` | How people lived by one way, such as herding or farming, in some regions for some time: their fields, houses, animals and crops | 158 |
+| `kinds.json` | One of those kinds: a tree, an animal, a person, a house. Its size, shape, colours, habits, how long it lives and what it is made of | 699 |
 | `steps.json` | What something is made of at one size, with how many parts it has and how they lie | 176 |
 
 The format is `packages/nature/src/types.ts`. Every row says whether it is `measured`, `modelled` or a `guess`, and names its sources.
@@ -24,6 +25,19 @@ A page that shows a grown place has to say that it is plausible and not recorded
 
 It leaves out what did not live in that part of the world or at that date, and turns the months round south of the equator.
 `rulesFor(tables, found)` gives the same in the form that `packages/grow` reads.
+
+## People, fields and towns
+
+`peopled(people, found, spot)` lays people over a kind of country, and `peopledAround(tables, people, spot)` gives that with what came before and
+after it. Give all three to `rulesFor`, since a wood turns to field a bit at a time. `people` is
+`{ livings, ways, totals, kinds }`. A result holds for all of one kind of country in one region from `from` to `to`, so it can be kept by its `id`.
+
+- `ways.json` says how common foraging, herding, farming and towns were in 146 regions, as archaeologists judged it.
+- `totals.json` says how much land was ploughed and grazed and how many people there were. HYDE gives that for 13 parts of the world,
+  and `tools/nature/totals.ts` shares it out by how common each way was.
+- `livings.json` says how it looked.
+
+Every result is a `guess`. A page has to call it plausible.
 
 ## The way down
 
@@ -49,7 +63,12 @@ Each says at its top what to download.
   of a body or from general knowledge for the rest.
 - **The map of countries is today's**, used for 11,700 years. The Sahara was green for the first half of that time, and the edges of the
   forests moved.
-- **No fields, towns or people yet outside Philadelphia.** How people lived in 146 regions is in `packages/assets`, and should be laid over this.
+- **Numbers of people are right for large parts of the world, not for one country.** Mongolia has too many farmers and Java too few, since both are
+  counted in "the rest of Asia". HYDE is itself a model, and before 1700 mostly a guess. For the Americas before 1492 it is lower than many
+  historians now think.
+- **Real towns are not on the map.** A town is grown where chance puts it. Records of real cities have to go before it.
+- **Water, wells and good soil do not draw people yet**, but for the rule that villages lie near water.
+- **Fields hold fewer stems than real ones**, about a quarter, as the wheat of Philadelphia does.
 - **The height of the sea in the age of dinosaurs is not settled.** World curves give about 220 metres above today, and the rocks of New Jersey about 70. The
   local settings use the second.
 - **Philadelphia 66 million years ago may have been under the sea.** No beach is left. The shore is drawn about nine kilometres away.

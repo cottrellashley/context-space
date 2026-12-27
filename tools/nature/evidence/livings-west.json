@@ -704,6 +704,9 @@
        "many": [
         50,
         400
+       ],
+       "in": [
+        "north-america"
        ]
       }
      ]
@@ -811,7 +814,8 @@
        "many": [
         200,
         700
-       ]
+       ],
+       "from": -2500
       }
      ]
     }
@@ -861,7 +865,8 @@
        "many": [
         0.02,
         0.2
-       ]
+       ],
+       "from": -2500
       },
       {
        "kind": "arctic-hunter",
@@ -941,6 +946,21 @@
        "many": [
         150,
         500
+       ],
+       "not": [
+        "Southeastern USA",
+        "Midwest USA"
+       ]
+      },
+      {
+       "kind": "dugout-canoe-old",
+       "many": [
+        150,
+        500
+       ],
+       "only": [
+        "Southeastern USA",
+        "Midwest USA"
        ]
       }
      ]
@@ -989,6 +1009,10 @@
        "many": [
         0.2,
         2
+       ],
+       "not": [
+        "Southeastern USA",
+        "Midwest USA"
        ]
       },
       {
@@ -996,6 +1020,17 @@
        "many": [
         0.2,
         2
+       ]
+      },
+      {
+       "kind": "dugout-canoe-old",
+       "many": [
+        0.2,
+        2
+       ],
+       "only": [
+        "Southeastern USA",
+        "Midwest USA"
        ]
       }
      ]
@@ -1379,7 +1414,8 @@
        "many": [
         0,
         300
-       ]
+       ],
+       "from": -3000
       },
       {
        "kind": "dugout-canoe-old",
@@ -1492,7 +1528,8 @@
        "many": [
         200,
         800
-       ]
+       ],
+       "from": 900
       },
       {
        "kind": "horse-herded",
@@ -1500,7 +1537,10 @@
         500,
         2500
        ],
-       "from": 1740
+       "from": 1740,
+       "not": [
+        "Central Andes Mountains"
+       ]
       }
      ]
     }
@@ -1532,7 +1572,8 @@
        "many": [
         0.002,
         0.015
-       ]
+       ],
+       "from": 900
       },
       {
        "kind": "horse-herded",
@@ -1540,7 +1581,10 @@
         0.02,
         0.15
        ],
-       "from": 1740
+       "from": 1740,
+       "not": [
+        "Central Andes Mountains"
+       ]
       }
      ]
     },
@@ -1637,7 +1681,8 @@
        "many": [
         1500,
         6000
-       ]
+       ],
+       "from": -8500
       },
       {
        "kind": "dog-camp",
@@ -1661,14 +1706,16 @@
        "many": [
         4,
         20
-       ]
+       ],
+       "from": -8500
       },
       {
        "kind": "sheep-old-world",
        "many": [
         3,
         18
-       ]
+       ],
+       "from": -8300
       },
       {
        "kind": "cattle-old-world",
@@ -1712,7 +1759,8 @@
        "many": [
         1,
         6
-       ]
+       ],
+       "from": -8500
       },
       {
        "kind": "herder-near-east",
@@ -1815,6 +1863,16 @@
        "many": [
         200,
         1000
+       ],
+       "not": [
+        "Morocco",
+        "Northern Algeria",
+        "Tunisia",
+        "Northwestern Libya",
+        "Northeastern Libya",
+        "Southern Algeria",
+        "Southern Libya",
+        "Egypt"
        ]
       },
       {
@@ -1822,6 +1880,34 @@
        "many": [
         200,
         700
+       ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        200,
+        1000
+       ],
+       "from": 200,
+       "only": [
+        "Morocco",
+        "Northern Algeria",
+        "Tunisia",
+        "Northwestern Libya",
+        "Northeastern Libya",
+        "Southern Algeria",
+        "Southern Libya"
+       ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        200,
+        1000
+       ],
+       "from": -500,
+       "only": [
+        "Egypt"
        ]
       }
      ]
@@ -1853,6 +1939,16 @@
        "many": [
         0.3,
         3
+       ],
+       "not": [
+        "Morocco",
+        "Northern Algeria",
+        "Tunisia",
+        "Northwestern Libya",
+        "Northeastern Libya",
+        "Southern Algeria",
+        "Southern Libya",
+        "Egypt"
        ]
       },
       {
@@ -1875,6 +1971,34 @@
         0.01,
         0.06
        ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        0.3,
+        3
+       ],
+       "from": 200,
+       "only": [
+        "Morocco",
+        "Northern Algeria",
+        "Tunisia",
+        "Northwestern Libya",
+        "Northeastern Libya",
+        "Southern Algeria",
+        "Southern Libya"
+       ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        0.3,
+        3
+       ],
+       "from": -500,
+       "only": [
+        "Egypt"
+       ]
       }
      ]
     },
@@ -1888,6 +2012,16 @@
        "many": [
         0.05,
         0.5
+       ],
+       "not": [
+        "Morocco",
+        "Northern Algeria",
+        "Tunisia",
+        "Northwestern Libya",
+        "Northeastern Libya",
+        "Southern Algeria",
+        "Southern Libya",
+        "Egypt"
        ]
       },
       {
@@ -1902,6 +2036,34 @@
        "many": [
         0.005,
         0.03
+       ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        0.05,
+        0.5
+       ],
+       "from": 200,
+       "only": [
+        "Morocco",
+        "Northern Algeria",
+        "Tunisia",
+        "Northwestern Libya",
+        "Northeastern Libya",
+        "Southern Algeria",
+        "Southern Libya"
+       ]
+      },
+      {
+       "kind": "camel-herded",
+       "many": [
+        0.05,
+        0.5
+       ],
+       "from": -500,
+       "only": [
+        "Egypt"
        ]
       }
      ]
@@ -2846,7 +3008,7 @@
      ]
     }
    ],
-   "say": "Settlers from Norway brought sheep and cattle to Iceland about 870 and to Greenland about 985. In Greenland they were gone by about 1450, and sheep came back in the 1900s."
+   "say": "Settlers from Norway brought sheep and cattle to Iceland about 870, and some went on to Greenland about 985. In Greenland they were gone by about 1450, and sheep came back in the 1900s."
   },
   {
    "id": "herd-north-asia",
@@ -3099,14 +3261,16 @@
        "many": [
         10,
         50
-       ]
+       ],
+       "from": -4500
       },
       {
        "kind": "alpaca-herded",
        "many": [
         15,
         80
-       ]
+       ],
+       "from": -4500
       },
       {
        "kind": "sheep-old-world",
@@ -3182,14 +3346,16 @@
        "many": [
         1000,
         4000
-       ]
+       ],
+       "from": -4500
       },
       {
        "kind": "dog-camp",
        "many": [
         50,
         300
-       ]
+       ],
+       "from": -3000
       }
      ]
     }
@@ -3206,14 +3372,16 @@
        "many": [
         1,
         7
-       ]
+       ],
+       "from": -4500
       },
       {
        "kind": "alpaca-herded",
        "many": [
         1,
         10
-       ]
+       ],
+       "from": -4500
       },
       {
        "kind": "sheep-old-world",
@@ -3242,7 +3410,8 @@
        "many": [
         0.1,
         1
-       ]
+       ],
+       "from": -4500
       }
      ]
     }
@@ -3375,15 +3544,52 @@
        "many": [
         60,
         200
+       ],
+       "not": [
+        "Yukon Territory",
+        "Northwest Territories",
+        "Nunavut",
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador",
+        "Alaska",
+        "Midwest USA",
+        "Northeastern USA",
+        "Rocky Mountains USA",
+        "Southern USA",
+        "Southeastern USA"
        ]
       },
       {
        "kind": "log-house-pennsylvania",
        "many": [
-        20,
-        100
+        60,
+        250
        ],
-       "from": 1700
+       "only": [
+        "Yukon Territory",
+        "Northwest Territories",
+        "Nunavut",
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador",
+        "Alaska",
+        "Midwest USA",
+        "Northeastern USA",
+        "Rocky Mountains USA",
+        "Southern USA",
+        "Southeastern USA"
+       ]
       },
       {
        "kind": "ranch-fence-america",
@@ -3420,7 +3626,45 @@
         150
        ],
        "from": 1530,
-       "to": 1888
+       "to": 1888,
+       "not": [
+        "Yukon Territory",
+        "Northwest Territories",
+        "Nunavut",
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador",
+        "Alaska",
+        "Midwest USA",
+        "Northeastern USA",
+        "Rocky Mountains USA",
+        "Western USA",
+        "Southwestern USA",
+        "Rocky Mountains USA",
+        "Central Plains USA",
+        "Midwest USA",
+        "Northeastern USA",
+        "Southern USA",
+        "Southeastern USA"
+       ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        0,
+        150
+       ],
+       "from": 1700,
+       "to": 1865,
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
       }
      ]
     }
@@ -3709,9 +3953,7 @@
     "Northwestern Russia",
     "Urals",
     "Siberia",
-    "Far Eastern Russia",
-    "Iceland",
-    "Greenland"
+    "Far Eastern Russia"
    ],
    "from": -7000,
    "to": 1920,
@@ -3744,7 +3986,13 @@
         100,
         250
        ],
-       "to": -4300
+       "to": -4300,
+       "only": [
+        "Central Europe",
+        "France",
+        "Eastern Europe",
+        "Ukraine"
+       ]
       },
       {
        "kind": "daub-house-europe-old",
@@ -3752,8 +4000,13 @@
         250,
         700
        ],
-       "from": -5500,
-       "to": 500
+       "to": 500,
+       "not": [
+        "Central Europe",
+        "France",
+        "Eastern Europe",
+        "Ukraine"
+       ]
       },
       {
        "kind": "log-house-north-europe",
@@ -3816,6 +4069,21 @@
        "many": [
         50,
         200
+       ]
+      },
+      {
+       "kind": "daub-house-europe-old",
+       "many": [
+        250,
+        700
+       ],
+       "to": 500,
+       "from": -4300,
+       "only": [
+        "Central Europe",
+        "France",
+        "Eastern Europe",
+        "Ukraine"
        ]
       }
      ]
@@ -4008,7 +4276,12 @@
         500,
         1300
        ],
-       "to": 1100
+       "to": 1100,
+       "only": [
+        "Ontario",
+        "Quebec",
+        "Northeastern USA"
+       ]
       },
       {
        "kind": "longhouse-iroquoian",
@@ -4017,7 +4290,12 @@
         450
        ],
        "from": 1100,
-       "to": 1780
+       "to": 1780,
+       "only": [
+        "Ontario",
+        "Quebec",
+        "Northeastern USA"
+       ]
       },
       {
        "kind": "log-house-pennsylvania",
@@ -4048,6 +4326,43 @@
        "many": [
         200,
         700
+       ]
+      },
+      {
+       "kind": "wigwam-woodland",
+       "many": [
+        500,
+        1300
+       ],
+       "to": 1780,
+       "not": [
+        "Ontario",
+        "Quebec",
+        "Northeastern USA",
+        "Central Plains USA"
+       ]
+      },
+      {
+       "kind": "wigwam-woodland",
+       "many": [
+        500,
+        1300
+       ],
+       "to": 1000,
+       "only": [
+        "Central Plains USA"
+       ]
+      },
+      {
+       "kind": "earth-lodge-plains",
+       "many": [
+        300,
+        900
+       ],
+       "from": 1000,
+       "to": 1850,
+       "only": [
+        "Central Plains USA"
        ]
       }
      ]
@@ -4189,7 +4504,7 @@
      ]
     }
    ],
-   "say": "Women planted sunflower and squash at first and, from about 900, maize and beans on small hills. Settlers later cleared the same woods with axe and fire."
+   "say": "Women planted sunflower and squash at first and, from about 900 maize, and from about 1300 beans, on small hills. Settlers later cleared the same woods with axe and fire."
   },
   {
    "id": "shift-milpa",
@@ -4230,17 +4545,24 @@
       {
        "kind": "pit-house-southwest",
        "many": [
-        30,
-        150
+        400,
+        1100
        ],
-       "from": -2100,
-       "to": 900
+       "to": 900,
+       "only": [
+        "Southwestern USA",
+        "Western USA"
+       ]
       },
       {
        "kind": "pole-thatch-house-mesoamerica",
        "many": [
         400,
         1100
+       ],
+       "not": [
+        "Southwestern USA",
+        "Western USA"
        ]
       },
       {
@@ -4248,6 +4570,10 @@
        "many": [
         700,
         2200
+       ],
+       "not": [
+        "Southwestern USA",
+        "Western USA"
        ]
       },
       {
@@ -4272,6 +4598,41 @@
         300
        ],
        "from": 1530
+      },
+      {
+       "kind": "pueblo-stone-house",
+       "many": [
+        150,
+        500
+       ],
+       "from": 900,
+       "only": [
+        "Southwestern USA",
+        "Western USA"
+       ]
+      },
+      {
+       "kind": "farmer-pueblo",
+       "many": [
+        700,
+        2200
+       ],
+       "only": [
+        "Southwestern USA",
+        "Western USA"
+       ]
+      },
+      {
+       "kind": "pit-house-southwest",
+       "many": [
+        30,
+        150
+       ],
+       "from": -2100,
+       "to": 900,
+       "only": [
+        "Northern Mexico"
+       ]
       }
      ]
     },
@@ -4310,6 +4671,21 @@
        "many": [
         5,
         20
+       ],
+       "not": [
+        "Southwestern USA",
+        "Western USA"
+       ]
+      },
+      {
+       "kind": "farmer-pueblo",
+       "many": [
+        5,
+        20
+       ],
+       "only": [
+        "Southwestern USA",
+        "Western USA"
        ]
       }
      ],
@@ -4363,6 +4739,21 @@
        "many": [
         0.5,
         3
+       ],
+       "not": [
+        "Southwestern USA",
+        "Western USA"
+       ]
+      },
+      {
+       "kind": "farmer-pueblo",
+       "many": [
+        0.5,
+        3
+       ],
+       "only": [
+        "Southwestern USA",
+        "Western USA"
        ]
       }
      ]
@@ -4413,6 +4804,10 @@
        "many": [
         40,
         150
+       ],
+       "not": [
+        "Pampas",
+        "The Caribbean"
        ]
       },
       {
@@ -4434,6 +4829,10 @@
        "many": [
         50,
         300
+       ],
+       "from": 1500,
+       "not": [
+        "The Caribbean"
        ]
       },
       {
@@ -4441,6 +4840,27 @@
        "many": [
         50,
         300
+       ]
+      },
+      {
+       "kind": "dog-camp",
+       "many": [
+        50,
+        300
+       ],
+       "from": -3000,
+       "only": [
+        "The Caribbean"
+       ]
+      },
+      {
+       "kind": "pole-thatch-house-mesoamerica",
+       "many": [
+        200,
+        700
+       ],
+       "only": [
+        "The Caribbean"
        ]
       }
      ]
@@ -4527,6 +4947,11 @@
        "many": [
         1000,
         8000
+       ],
+       "not": [
+        "Pampas",
+        "Gran Chaco",
+        "The Caribbean"
        ]
       },
       {
@@ -4632,7 +5057,8 @@
        "many": [
         100,
         400
-       ]
+       ],
+       "from": -3000
       }
      ]
     },
@@ -5718,7 +6144,8 @@
        "many": [
         3000,
         8000
-       ]
+       ],
+       "from": -3600
       },
       {
        "kind": "farmer-nile",
@@ -5732,7 +6159,8 @@
        "many": [
         300,
         1200
-       ]
+       ],
+       "from": -4000
       },
       {
        "kind": "goat-herded",
@@ -5755,6 +6183,14 @@
         400
        ],
        "to": 700
+      },
+      {
+       "kind": "brush-windbreak",
+       "many": [
+        2000,
+        5000
+       ],
+       "to": -3600
       }
      ]
     },
@@ -5779,7 +6215,8 @@
        "many": [
         6000,
         14000
-       ]
+       ],
+       "from": -2000
       },
       {
        "kind": "fruit-tree-oasis",
@@ -5840,7 +6277,8 @@
        "many": [
         3,
         15
-       ]
+       ],
+       "from": -4000
       },
       {
        "kind": "cotton-bush-field",
@@ -5924,7 +6362,8 @@
        "many": [
         1,
         8
-       ]
+       ],
+       "from": -3200
       },
       {
        "kind": "farmer-nile",
@@ -5980,7 +6419,10 @@
         100,
         220
        ],
-       "to": -4300
+       "to": -4300,
+       "only": [
+        "France"
+       ]
       },
       {
        "kind": "daub-house-europe-old",
@@ -5988,7 +6430,9 @@
         300,
         800
        ],
-       "from": -4300
+       "not": [
+        "France"
+       ]
       },
       {
        "kind": "farmer-europe-early",
@@ -6023,6 +6467,17 @@
        "many": [
         1000,
         5000
+       ]
+      },
+      {
+       "kind": "daub-house-europe-old",
+       "many": [
+        300,
+        800
+       ],
+       "from": -4300,
+       "only": [
+        "France"
        ]
       }
      ]
@@ -6236,7 +6691,12 @@
         100,
         220
        ],
-       "to": -4300
+       "to": -4300,
+       "only": [
+        "Central Europe",
+        "Eastern Europe",
+        "Ukraine"
+       ]
       },
       {
        "kind": "daub-house-europe-old",
@@ -6244,15 +6704,28 @@
         300,
         800
        ],
-       "from": -4300
+       "not": [
+        "Central Europe",
+        "Eastern Europe",
+        "Ukraine",
+        "Northwestern Russia",
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia",
+        "Volga",
+        "Central Russia"
+       ]
       },
       {
        "kind": "roundhouse-iron-age",
        "many": [
-        50,
-        200
+        200,
+        600
        ],
-       "from": -2000
+       "from": -2000,
+       "only": [
+        "United Kingdom and Ireland"
+       ]
       },
       {
        "kind": "byre-house-north",
@@ -6260,7 +6733,11 @@
         80,
         250
        ],
-       "from": -1500
+       "from": -1500,
+       "only": [
+        "Scandinavia",
+        "Central Europe"
+       ]
       },
       {
        "kind": "farmer-europe-early",
@@ -6295,6 +6772,34 @@
        "many": [
         1000,
         5000
+       ]
+      },
+      {
+       "kind": "daub-house-europe-old",
+       "many": [
+        300,
+        800
+       ],
+       "from": -4300,
+       "only": [
+        "Central Europe",
+        "Eastern Europe",
+        "Ukraine"
+       ]
+      },
+      {
+       "kind": "pit-house-north",
+       "many": [
+        250,
+        700
+       ],
+       "only": [
+        "Northwestern Russia",
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia",
+        "Volga",
+        "Central Russia"
        ]
       }
      ]
@@ -6410,6 +6915,11 @@
        "many": [
         100,
         600
+       ],
+       "not": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia"
        ]
       }
      ]
@@ -6454,7 +6964,7 @@
      ]
     }
    ],
-   "say": "Small farms and hamlets lay in clearings with cattle, barley and wheat. Rome ruled only the south and west of this land, and most farms there went on as before."
+   "say": "Small farms and hamlets lay in clearings with cattle, barley and wheat. Where Rome came to rule, most farms went on as before."
   },
   {
    "id": "farm-roman-estates",
@@ -6772,6 +7282,11 @@
        "many": [
         250,
         600
+       ],
+       "not": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia"
        ]
       },
       {
@@ -6780,7 +7295,13 @@
         3,
         9
        ],
-       "from": 900
+       "from": 900,
+       "not": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia",
+        "Volga"
+       ]
       },
       {
        "kind": "barn-thatch-europe",
@@ -6794,6 +7315,11 @@
        "many": [
         50,
         300
+       ],
+       "not": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia"
        ]
       },
       {
@@ -6836,6 +7362,18 @@
        "many": [
         50,
         200
+       ]
+      },
+      {
+       "kind": "log-house-north-europe",
+       "many": [
+        250,
+        600
+       ],
+       "only": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia"
        ]
       }
      ]
@@ -6964,6 +7502,11 @@
        "many": [
         50,
         300
+       ],
+       "not": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia"
        ]
       }
      ]
@@ -7713,6 +8256,11 @@
        "many": [
         200,
         700
+       ],
+       "not": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
        ]
       },
       {
@@ -7727,6 +8275,11 @@
        "many": [
         500,
         1700
+       ],
+       "not": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
        ]
       },
       {
@@ -7755,6 +8308,18 @@
        "many": [
         20,
         120
+       ]
+      },
+      {
+       "kind": "ranch-rider-america",
+       "many": [
+        500,
+        1700
+       ],
+       "only": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
        ]
       }
      ]
@@ -7801,6 +8366,11 @@
        "many": [
         8,
         35
+       ],
+       "not": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
        ]
       },
       {
@@ -7817,6 +8387,18 @@
         2
        ],
        "to": 1829
+      },
+      {
+       "kind": "ranch-rider-america",
+       "many": [
+        8,
+        35
+       ],
+       "only": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
+       ]
       }
      ],
      "plan": {
@@ -7908,6 +8490,23 @@
        "many": [
         4,
         18
+       ],
+       "not": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
+       ]
+      },
+      {
+       "kind": "ranch-rider-america",
+       "many": [
+        4,
+        18
+       ],
+       "only": [
+        "Pampas",
+        "Gran Chaco",
+        "Western USA"
        ]
       }
      ]
@@ -7982,7 +8581,8 @@
         200,
         1000
        ],
-       "to": 1700
+       "to": 1700,
+       "from": -200
       },
       {
        "kind": "dog-camp",
@@ -8399,6 +8999,9 @@
        "many": [
         50,
         300
+       ],
+       "only": [
+        "The Caribbean"
        ]
       },
       {
@@ -8590,7 +9193,10 @@
         30,
         150
        ],
-       "from": 1000
+       "from": 1000,
+       "only": [
+        "Central Plains USA"
+       ]
       },
       {
        "kind": "farmer-woodland-america",
@@ -8715,8 +9321,7 @@
    "name": "Longhouse villages with maize fields",
    "way": "farming",
    "regions": [
-    "Northeastern USA",
-    "Ontario"
+    "Northeastern USA"
    ],
    "from": 800,
    "to": 1600,
@@ -8894,7 +9499,7 @@
     "plains-horse",
     "general-knowledge"
    ],
-   "note": "By the source village peoples of the upper Missouri became great horse traders. After about 1790 settlers came down the Ohio, and by 1840 most nations east of the Missouri had been forced out.",
+   "note": "By the source village peoples of the upper Missouri became great horse traders. After about 1790 settlers came down the Ohio, and by 1840 most nations east of the Mississippi had been forced out.",
    "patches": [
     {
      "cover": "village",
@@ -8917,6 +9522,9 @@
        "many": [
         300,
         900
+       ],
+       "only": [
+        "Central Plains USA"
        ]
       },
       {
@@ -8924,6 +9532,9 @@
        "many": [
         50,
         300
+       ],
+       "only": [
+        "Central Plains USA"
        ]
       },
       {
@@ -8955,6 +9566,16 @@
         150
        ],
        "from": 1700
+      },
+      {
+       "kind": "wigwam-woodland",
+       "many": [
+        400,
+        1000
+       ],
+       "only": [
+        "Midwest USA"
+       ]
       }
      ]
     },
@@ -9103,6 +9724,10 @@
        "many": [
         4,
         14
+       ],
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
        ]
       },
       {
@@ -9111,13 +9736,10 @@
         400,
         1500
        ],
-       "to": 1888
-      },
-      {
-       "kind": "farmer-mesoamerica",
-       "many": [
-        0,
-        200
+       "to": 1888,
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
        ]
       },
       {
@@ -9148,6 +9770,18 @@
         150,
         700
        ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        400,
+        1500
+       ],
+       "to": 1865,
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
       }
      ]
     },
@@ -9172,6 +9806,10 @@
        "many": [
         2000000,
         6000000
+       ],
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
        ]
       },
       {
@@ -9180,13 +9818,21 @@
         500000,
         2000000
        ],
-       "from": 1650
+       "from": 1650,
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
       },
       {
        "kind": "maize-colonial",
        "many": [
         100000,
         500000
+       ],
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
        ]
       },
       {
@@ -9195,7 +9841,11 @@
         20,
         80
        ],
-       "to": 1888
+       "to": 1888,
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
       },
       {
        "kind": "settler-farmer-america",
@@ -9210,6 +9860,52 @@
        "many": [
         1,
         6
+       ]
+      },
+      {
+       "kind": "sugarcane",
+       "many": [
+        100000,
+        600000
+       ],
+       "from": 1795,
+       "only": [
+        "Southern USA"
+       ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        20,
+        80
+       ],
+       "to": 1865,
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
+      },
+      {
+       "kind": "cotton-bush-field",
+       "many": [
+        1000000,
+        4000000
+       ],
+       "from": 1790,
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
+      },
+      {
+       "kind": "maize-colonial",
+       "many": [
+        300000,
+        900000
+       ],
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
        ]
       }
      ],
@@ -9264,7 +9960,23 @@
         0.5,
         3
        ],
-       "to": 1888
+       "to": 1888,
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        0.5,
+        3
+       ],
+       "to": 1865,
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
       }
      ]
     },
@@ -9311,7 +10023,23 @@
         1,
         6
        ],
-       "to": 1888
+       "to": 1888,
+       "not": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        1,
+        6
+       ],
+       "to": 1865,
+       "only": [
+        "Southern USA",
+        "Southeastern USA"
+       ]
       }
      ]
     }
@@ -9324,7 +10052,6 @@
    "way": "farming",
    "regions": [
     "Northeastern USA",
-    "Ontario",
     "Quebec",
     "New Brunswick and Nova Scotia",
     "Newfoundland and Labrador"
@@ -9649,6 +10376,13 @@
        "many": [
         120,
         400
+       ],
+       "not": [
+        "Northeastern USA",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador"
        ]
       },
       {
@@ -9698,6 +10432,34 @@
        "many": [
         500,
         2500
+       ]
+      },
+      {
+       "kind": "stone-farmhouse-pennsylvania",
+       "many": [
+        80,
+        250
+       ],
+       "only": [
+        "Northeastern USA",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador"
+       ]
+      },
+      {
+       "kind": "log-house-pennsylvania",
+       "many": [
+        40,
+        150
+       ],
+       "only": [
+        "Northeastern USA",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador"
        ]
       }
      ]
@@ -9893,8 +10655,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      32,
-      102
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -9909,13 +10671,6 @@
        "many": [
         2200,
         4200
-       ]
-      },
-      {
-       "kind": "temple-tower-mudbrick",
-       "many": [
-        2,
-        8
        ]
       },
       {
@@ -10012,8 +10767,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      32,
-      102
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10035,7 +10790,13 @@
        "many": [
         2,
         8
-       ]
+       ],
+       "only": [
+        "Iraq",
+        "Western Iran",
+        "Turan Lowland"
+       ],
+       "to": -500
       },
       {
        "kind": "townsperson-ancient-east",
@@ -10071,6 +10832,13 @@
        "many": [
         50,
         400
+       ],
+       "only": [
+        "Iraq",
+        "Western Iran",
+        "Eastern Iran",
+        "Arabia",
+        "Yemen, Oman, and the UAE"
        ]
       },
       {
@@ -10120,8 +10888,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      32,
-      102
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10143,7 +10911,8 @@
        "many": [
         2,
         8
-       ]
+       ],
+       "from": -332
       },
       {
        "kind": "farmer-nile",
@@ -10178,6 +10947,13 @@
        "many": [
         100,
         600
+       ]
+      },
+      {
+       "kind": "temple-pylon-egypt",
+       "many": [
+        1,
+        4
        ]
       }
      ],
@@ -10219,8 +10995,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      120,
-      190
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10306,7 +11082,6 @@
    "regions": [
     "Spain and Portugal",
     "France",
-    "United Kingdom and Ireland",
     "Central Europe",
     "Romania, Bulgaria, and Moldova"
    ],
@@ -10323,8 +11098,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      40,
-      110
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10339,13 +11114,6 @@
        "many": [
         700,
         1800
-       ]
-      },
-      {
-       "kind": "roundhouse-iron-age",
-       "many": [
-        50,
-        300
        ]
       },
       {
@@ -10439,8 +11207,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      44,
-      114
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10470,7 +11238,13 @@
         5,
         20
        ],
-       "from": 1000
+       "from": 1000,
+       "not": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia",
+        "Volga"
+       ]
       },
       {
        "kind": "farmer-europe-early",
@@ -10522,6 +11296,30 @@
         10,
         60
        ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        5,
+        20
+       ],
+       "from": 1590,
+       "only": [
+        "Urals",
+        "Siberia",
+        "Far Eastern Russia"
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        5,
+        20
+       ],
+       "from": 1552,
+       "only": [
+        "Volga"
+       ]
       }
      ],
      "plan": {
@@ -10570,8 +11368,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      40,
-      110
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10663,7 +11461,6 @@
    "regions": [
     "Spain and Portugal",
     "France",
-    "United Kingdom and Ireland",
     "Central Europe",
     "Romania, Bulgaria, and Moldova"
    ],
@@ -10681,8 +11478,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      48,
-      118
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10810,8 +11607,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      32,
-      102
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -10833,6 +11630,9 @@
        "many": [
         6,
         25
+       ],
+       "not": [
+        "Turkey"
        ]
       },
       {
@@ -10861,6 +11661,17 @@
        "many": [
         50,
         400
+       ],
+       "not": [
+        "Turkey",
+        "The Caucasus",
+        "Afghanistan",
+        "Southeastern Central Asia",
+        "Turan Lowland",
+        "Northwestern Kazakhstan",
+        "Western Central Asia",
+        "Northern Kazakhstan",
+        "Eastern Kazakhstan"
        ]
       },
       {
@@ -10875,6 +11686,17 @@
        "many": [
         20,
         120
+       ]
+      },
+      {
+       "kind": "mosque-town",
+       "many": [
+        6,
+        25
+       ],
+       "from": 1071,
+       "only": [
+        "Turkey"
        ]
       }
      ],
@@ -10920,8 +11742,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      40,
-      110
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11064,8 +11886,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      52,
-      122
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11088,6 +11910,9 @@
        "many": [
         200,
         900
+       ],
+       "only": [
+        "Central Mexico"
        ]
       },
       {
@@ -11137,7 +11962,8 @@
        "many": [
         200,
         900
-       ]
+       ],
+       "from": -300
       },
       {
        "kind": "dog-camp",
@@ -11193,8 +12019,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      40,
-      110
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11296,8 +12122,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      52,
-      122
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11312,21 +12138,32 @@
        "many": [
         500,
         1200
+       ],
+       "not": [
+        "Ontario",
+        "Quebec"
        ]
       },
       {
        "kind": "longhouse-iroquoian",
        "many": [
-        20,
-        120
+        200,
+        500
        ],
-       "from": 1100
+       "only": [
+        "Ontario",
+        "Quebec"
+       ]
       },
       {
        "kind": "platform-mound-america",
        "many": [
         8,
         30
+       ],
+       "not": [
+        "Ontario",
+        "Quebec"
        ]
       },
       {
@@ -11400,8 +12237,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      60,
-      130
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11465,6 +12302,9 @@
        "many": [
         50,
         300
+       ],
+       "only": [
+        "The Caribbean"
        ]
       },
       {
@@ -11513,8 +12353,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      68,
-      138
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11604,15 +12444,15 @@
    "sources": [
     "general-knowledge"
    ],
-   "note": "Slavery ended at different dates, from 1823 in Chile to 1888 in Brazil. Portuguese towns seldom had a strict grid. European townspeople use kinds of Philadelphia and of the 1800s.",
+   "note": "Slavery ended at different dates, from 1793 in Haiti to 1888 in Brazil. Portuguese towns seldom had a strict grid. European townspeople use kinds of Philadelphia and of the 1800s.",
    "patches": [
     {
      "cover": "town",
      "rank": 1,
      "share": 1,
      "across": [
-      60,
-      130
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11649,13 +12489,25 @@
         400,
         1300
        ],
-       "to": 1750
+       "to": 1750,
+       "only": [
+        "Northern Mexico",
+        "Central Mexico",
+        "Southern Mexico, Belize, Guatemala, and El Salvador",
+        "Honduras, Nicaragua, Costa Rica, and Panama"
+       ]
       },
       {
        "kind": "farmer-mesoamerica",
        "many": [
         200,
         900
+       ],
+       "only": [
+        "Northern Mexico",
+        "Central Mexico",
+        "Southern Mexico, Belize, Guatemala, and El Salvador",
+        "Honduras, Nicaragua, Costa Rica, and Panama"
        ]
       },
       {
@@ -11664,7 +12516,18 @@
         100,
         600
        ],
-       "to": 1888
+       "to": 1888,
+       "not": [
+        "Northern Mexico",
+        "Central Mexico",
+        "Southern Mexico, Belize, Guatemala, and El Salvador",
+        "Honduras, Nicaragua, Costa Rica, and Panama",
+        "Northern Andes Mountains",
+        "Central Andes Mountains",
+        "Southern Andes Mountains",
+        "Southwestern USA",
+        "Pampas"
+       ]
       },
       {
        "kind": "philadelphia-townsperson",
@@ -11709,6 +12572,46 @@
        "many": [
         300,
         1800
+       ]
+      },
+      {
+       "kind": "farmer-andes",
+       "many": [
+        200,
+        900
+       ],
+       "only": [
+        "Northern Andes Mountains",
+        "Central Andes Mountains",
+        "Southern Andes Mountains"
+       ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        50,
+        300
+       ],
+       "to": 1829,
+       "only": [
+        "Northern Mexico",
+        "Central Mexico",
+        "Southern Mexico, Belize, Guatemala, and El Salvador",
+        "Honduras, Nicaragua, Costa Rica, and Panama"
+       ]
+      },
+      {
+       "kind": "enslaved-plantation-worker",
+       "many": [
+        50,
+        300
+       ],
+       "to": 1854,
+       "only": [
+        "Northern Andes Mountains",
+        "Central Andes Mountains",
+        "Southern Andes Mountains",
+        "Pampas"
        ]
       }
      ],
@@ -11757,8 +12660,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      76,
-      146
+      300,
+      1500
      ],
      "lies": "water",
      "ground": "soil",
@@ -11920,8 +12823,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      68,
-      138
+      600,
+      3000
      ],
      "lies": "water",
      "ground": "soil",
@@ -13141,13 +14044,44 @@
        "many": [
         30,
         150
-       ]
+       ],
+       "from": 1955
       },
       {
        "kind": "tree-wild",
        "many": [
         1000,
         5000
+       ]
+      },
+      {
+       "kind": "modern-tractor",
+       "many": [
+        30,
+        150
+       ],
+       "from": 1920,
+       "to": 1955,
+       "only": [
+        "Yukon Territory",
+        "Northwest Territories",
+        "Nunavut",
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador",
+        "Western USA",
+        "Southwestern USA",
+        "Rocky Mountains USA",
+        "Central Plains USA",
+        "Midwest USA",
+        "Northeastern USA",
+        "Southern USA",
+        "Southeastern USA"
        ]
       }
      ]
@@ -13173,14 +14107,16 @@
        "many": [
         40000000,
         90000000
-       ]
+       ],
+       "from": 1960
       },
       {
        "kind": "modern-tractor",
        "many": [
         0.3,
         2
-       ]
+       ],
+       "from": 1955
       },
       {
        "kind": "modern-farm-worker",
@@ -13202,6 +14138,44 @@
        "many": [
         0.5,
         2
+       ]
+      },
+      {
+       "kind": "bread-wheat-colonial",
+       "many": [
+        35000000,
+        75000000
+       ],
+       "to": 1960
+      },
+      {
+       "kind": "modern-tractor",
+       "many": [
+        0.3,
+        2
+       ],
+       "from": 1920,
+       "to": 1955,
+       "only": [
+        "Yukon Territory",
+        "Northwest Territories",
+        "Nunavut",
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador",
+        "Western USA",
+        "Southwestern USA",
+        "Rocky Mountains USA",
+        "Central Plains USA",
+        "Midwest USA",
+        "Northeastern USA",
+        "Southern USA",
+        "Southeastern USA"
        ]
       }
      ],
@@ -13301,6 +14275,37 @@
        "many": [
         0.2,
         1
+       ],
+       "from": 1955
+      },
+      {
+       "kind": "modern-tractor",
+       "many": [
+        0.2,
+        1
+       ],
+       "from": 1920,
+       "to": 1955,
+       "only": [
+        "Yukon Territory",
+        "Northwest Territories",
+        "Nunavut",
+        "British Columbia",
+        "Alberta",
+        "Saskatchewan",
+        "Manitoba",
+        "Ontario",
+        "Quebec",
+        "New Brunswick and Nova Scotia",
+        "Newfoundland and Labrador",
+        "Western USA",
+        "Southwestern USA",
+        "Rocky Mountains USA",
+        "Central Plains USA",
+        "Midwest USA",
+        "Northeastern USA",
+        "Southern USA",
+        "Southeastern USA"
        ]
       }
      ]
@@ -13473,8 +14478,8 @@
      "rank": 1,
      "share": 1,
      "across": [
-      76,
-      146
+      600,
+      3000
      ],
      "lies": "water",
      "ground": "soil",
@@ -13559,6 +14564,797 @@
     }
    ],
    "say": "In 1920 about one person in six lived in a town, and today more than half do. Cars, concrete and lifts changed towns more in a century than the ten before."
+  },
+  {
+   "id": "farm-colonial-ontario",
+   "name": "Farms of the first settlers in Ontario",
+   "way": "farming",
+   "regions": [
+    "Ontario"
+   ],
+   "from": 1780,
+   "to": 1840,
+   "sure": "guess",
+   "sources": [
+    "general-knowledge"
+   ],
+   "patches": [
+    {
+     "cover": "village",
+     "rank": 1,
+     "share": 0.04,
+     "across": [
+      150,
+      500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Hamlets, and farms strung along a road or river. A guess.",
+     "holds": [
+      {
+       "kind": "log-house-pennsylvania",
+       "many": [
+        60,
+        250
+       ]
+      },
+      {
+       "kind": "stone-farmhouse-pennsylvania",
+       "many": [
+        60,
+        220
+       ]
+      },
+      {
+       "kind": "pennsylvania-barn",
+       "many": [
+        60,
+        250
+       ]
+      },
+      {
+       "kind": "stone-church-village",
+       "many": [
+        2,
+        7
+       ]
+      },
+      {
+       "kind": "pennsylvania-farmer",
+       "many": [
+        250,
+        900
+       ]
+      },
+      {
+       "kind": "enslaved-pennsylvanian",
+       "many": [
+        10,
+        60
+       ],
+       "to": 1834
+      },
+      {
+       "kind": "pig-colonial",
+       "many": [
+        100,
+        500
+       ]
+      },
+      {
+       "kind": "horse-colonial",
+       "many": [
+        60,
+        300
+       ]
+      },
+      {
+       "kind": "apple-tree-colonial",
+       "many": [
+        1500,
+        5000
+       ]
+      }
+     ]
+    },
+    {
+     "cover": "field",
+     "rank": 2,
+     "share": 0.38,
+     "across": [
+      60,
+      250
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Carried over from the farms round Philadelphia in these tables.",
+     "holds": [
+      {
+       "kind": "bread-wheat-colonial",
+       "many": [
+        30000000,
+        65000000
+       ]
+      },
+      {
+       "kind": "maize-colonial",
+       "many": [
+        300000,
+        700000
+       ]
+      },
+      {
+       "kind": "worm-fence",
+       "many": [
+        2500,
+        4500
+       ]
+      },
+      {
+       "kind": "pennsylvania-farmer",
+       "many": [
+        15,
+        40
+       ]
+      },
+      {
+       "kind": "enslaved-pennsylvanian",
+       "many": [
+        0.3,
+        2
+       ],
+       "to": 1834
+      },
+      {
+       "kind": "horse-colonial",
+       "many": [
+        2,
+        6
+       ]
+      },
+      {
+       "kind": "farm-cart-colonial",
+       "many": [
+        1,
+        4
+       ]
+      }
+     ],
+     "plan": {
+      "plots": [
+       220,
+       140
+      ],
+      "edge": "fence"
+     }
+    },
+    {
+     "cover": "pasture",
+     "rank": 3,
+     "share": 0.52,
+     "across": [
+      80,
+      400
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Carried over from the farms round Philadelphia in these tables.",
+     "holds": [
+      {
+       "kind": "kentucky-bluegrass",
+       "many": [
+        20000000,
+        60000000
+       ]
+      },
+      {
+       "kind": "cow-colonial",
+       "many": [
+        20,
+        60
+       ]
+      },
+      {
+       "kind": "sheep-colonial",
+       "many": [
+        20,
+        90
+       ]
+      },
+      {
+       "kind": "horse-colonial",
+       "many": [
+        5,
+        16
+       ]
+      },
+      {
+       "kind": "pig-colonial",
+       "many": [
+        5,
+        20
+       ]
+      },
+      {
+       "kind": "worm-fence",
+       "many": [
+        1500,
+        3500
+       ]
+      },
+      {
+       "kind": "pennsylvania-farmer",
+       "many": [
+        2,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "cover": "orchard",
+     "rank": 4,
+     "share": 0.06,
+     "across": [
+      50,
+      150
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Apples for cider. A guess.",
+     "holds": [
+      {
+       "kind": "apple-tree-colonial",
+       "many": [
+        5000,
+        9000
+       ]
+      },
+      {
+       "kind": "kentucky-bluegrass",
+       "many": [
+        15000000,
+        40000000
+       ]
+      },
+      {
+       "kind": "pennsylvania-farmer",
+       "many": [
+        5,
+        20
+       ]
+      }
+     ]
+    }
+   ],
+   "say": "Settlers from England, France and Germany grew wheat, maize and hay in fields cut from the woods. The land had been home to many nations, who were pushed west."
+  },
+  {
+   "id": "farm-longhouse-ontario",
+   "name": "Longhouse villages of Ontario",
+   "way": "farming",
+   "regions": [
+    "Ontario"
+   ],
+   "from": 800,
+   "to": 1780,
+   "sure": "guess",
+   "sources": [
+    "ce-longhouse",
+    "general-knowledge"
+   ],
+   "note": "Near the Atlantic coast people lived in smaller round lodges and scattered hamlets. The Wendat were driven out in 1649 and 1650. Other peoples farmed there after them.",
+   "patches": [
+    {
+     "cover": "village",
+     "rank": 1,
+     "share": 0.05,
+     "across": [
+      80,
+      250
+     ],
+     "lies": "high",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "ce-longhouse",
+      "general-knowledge"
+     ],
+     "note": "By the source a longhouse held 20 to 30 people before 1300 and up to 100 later. How close they stood is a guess.",
+     "holds": [
+      {
+       "kind": "wigwam-woodland",
+       "many": [
+        500,
+        1300
+       ],
+       "to": 1100
+      },
+      {
+       "kind": "longhouse-iroquoian",
+       "many": [
+        200,
+        500
+       ],
+       "from": 1100
+      },
+      {
+       "kind": "farmer-woodland-america",
+       "many": [
+        1200,
+        4500
+       ]
+      },
+      {
+       "kind": "stronghold-timber-wall",
+       "many": [
+        60,
+        250
+       ],
+       "from": 1200
+      },
+      {
+       "kind": "dog-camp",
+       "many": [
+        200,
+        700
+       ]
+      }
+     ]
+    },
+    {
+     "cover": "field",
+     "rank": 2,
+     "share": 0.65,
+     "across": [
+      80,
+      400
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Shares of land and numbers are a guess from general knowledge of such farming. Grain is counted as plants, not ears.",
+     "holds": [
+      {
+       "kind": "maize-old-field",
+       "many": [
+        700000,
+        1700000
+       ]
+      },
+      {
+       "kind": "beans-squash-field",
+       "many": [
+        200000,
+        800000
+       ]
+      },
+      {
+       "kind": "farmer-woodland-america",
+       "many": [
+        8,
+        35
+       ]
+      }
+     ],
+     "plan": {
+      "plots": [
+       60,
+       40
+      ],
+      "edge": "none"
+     }
+    },
+    {
+     "cover": "scrub",
+     "rank": 3,
+     "share": 0.3,
+     "across": [
+      80,
+      400
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Old fields at rest. A guess.",
+     "holds": [
+      {
+       "kind": "shrub-wild",
+       "many": [
+        20000,
+        100000
+       ]
+      },
+      {
+       "kind": "tree-wild",
+       "many": [
+        8000,
+        40000
+       ]
+      },
+      {
+       "kind": "farmer-woodland-america",
+       "many": [
+        0.5,
+        3
+       ]
+      },
+      {
+       "kind": "white-tailed-deer",
+       "many": [
+        4,
+        14
+       ]
+      }
+     ]
+    }
+   ],
+   "say": "Bark longhouses stood close together inside a palisade, with maize fields all round. When soil and firewood ran out, the whole village moved a few kilometres."
+  },
+  {
+   "id": "shift-iceland",
+   "name": "Small fields of barley in Iceland",
+   "way": "shifting",
+   "regions": [
+    "Iceland"
+   ],
+   "from": 870,
+   "to": 1920,
+   "sure": "guess",
+   "sources": [
+    "wiki-longhouse-neolithic",
+    "general-knowledge"
+   ],
+   "note": "How much land rested between crops is a guess.",
+   "patches": [
+    {
+     "cover": "village",
+     "rank": 1,
+     "share": 0.04,
+     "across": [
+      80,
+      300
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Counted for a square kilometre of nothing but villages, with yards and paths between houses. A guess.",
+     "holds": [
+      {
+       "kind": "turf-house-iceland",
+       "many": [
+        200,
+        600
+       ]
+      },
+      {
+       "kind": "herder-europe",
+       "many": [
+        150,
+        600
+       ]
+      },
+      {
+       "kind": "dog-camp",
+       "many": [
+        50,
+        200
+       ]
+      }
+     ]
+    },
+    {
+     "cover": "field",
+     "rank": 2,
+     "share": 0.2,
+     "across": [
+      60,
+      250
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Fields were cropped for a few years and rested for many, so the resting land is several times larger. The shares are a guess.",
+     "holds": [
+      {
+       "kind": "barley-east",
+       "many": [
+        15000000,
+        45000000
+       ],
+       "to": 1500
+      },
+      {
+       "kind": "hay-meadow-grass",
+       "many": [
+        15000000,
+        40000000
+       ],
+       "from": 1500
+      },
+      {
+       "kind": "herder-europe",
+       "many": [
+        2,
+        12
+       ]
+      }
+     ],
+     "plan": {
+      "plots": [
+       100,
+       40
+      ],
+      "edge": "none"
+     }
+    },
+    {
+     "cover": "scrub",
+     "rank": 3,
+     "share": 0.76,
+     "across": [
+      80,
+      400
+     ],
+     "lies": "any",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Land at rest, growing back to bush and young trees. A guess.",
+     "holds": [
+      {
+       "kind": "grass-wild",
+       "many": [
+        2000000,
+        9000000
+       ]
+      },
+      {
+       "kind": "sheep-old-world",
+       "many": [
+        5,
+        30
+       ]
+      }
+     ]
+    }
+   ],
+   "say": "The settlers of Iceland grew a little barley near their turf houses, and gave it up by about 1500. Hay for the animals mattered far more."
+  },
+  {
+   "id": "city-roman-britain",
+   "name": "Towns of Roman Britain",
+   "way": "cities",
+   "regions": [
+    "United Kingdom and Ireland"
+   ],
+   "from": 45,
+   "to": 640,
+   "sure": "guess",
+   "sources": [
+    "roman-streets-2019",
+    "general-knowledge"
+   ],
+   "note": "The source gives the least width of streets and how space grows with people. Beyond the Rhine and Danube there were no such towns.",
+   "patches": [
+    {
+     "cover": "town",
+     "rank": 1,
+     "share": 1,
+     "across": [
+      300,
+      1500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Looser than towns of Italy. A guess.",
+     "holds": [
+      {
+       "kind": "courtyard-house-classical",
+       "many": [
+        600,
+        1500
+       ]
+      },
+      {
+       "kind": "daub-house-europe-old",
+       "many": [
+        400,
+        1100
+       ]
+      },
+      {
+       "kind": "temple-columns-classical",
+       "many": [
+        4,
+        14
+       ],
+       "to": 450
+      },
+      {
+       "kind": "townsperson-classical",
+       "many": [
+        800,
+        2500
+       ]
+      },
+      {
+       "kind": "farmer-europe-early",
+       "many": [
+        100,
+        500
+       ]
+      },
+      {
+       "kind": "ox-cart-old",
+       "many": [
+        40,
+        200
+       ]
+      },
+      {
+       "kind": "pig-village-old",
+       "many": [
+        80,
+        400
+       ]
+      },
+      {
+       "kind": "orchard-tree-europe",
+       "many": [
+        200,
+        1200
+       ]
+      }
+     ],
+     "plan": {
+      "streets": "grid",
+      "block": [
+       90,
+       70
+      ],
+      "plot": [
+       14,
+       28
+      ],
+      "street": 7,
+      "turn": 5
+     }
+    }
+   ],
+   "say": "The army and traders brought towns with a street grid, baths and stone walls. After about 400 most shrank, and gardens grew inside the walls."
+  },
+  {
+   "id": "city-strongholds-britain",
+   "name": "Strongholds of Britain",
+   "way": "cities",
+   "regions": [
+    "United Kingdom and Ireland"
+   ],
+   "from": -1200,
+   "to": 45,
+   "sure": "guess",
+   "sources": [
+    "general-knowledge"
+   ],
+   "note": "Streets and numbers are an average of very different towns, and a guess.",
+   "patches": [
+    {
+     "cover": "town",
+     "rank": 1,
+     "share": 1,
+     "across": [
+      300,
+      1500
+     ],
+     "lies": "water",
+     "ground": "soil",
+     "sure": "guess",
+     "sources": [
+      "general-knowledge"
+     ],
+     "note": "Loosely built, with yards. A guess.",
+     "holds": [
+      {
+       "kind": "roundhouse-iron-age",
+       "many": [
+        600,
+        1600
+       ]
+      },
+      {
+       "kind": "stronghold-timber-wall",
+       "many": [
+        60,
+        200
+       ]
+      },
+      {
+       "kind": "farmer-europe-early",
+       "many": [
+        600,
+        2000
+       ]
+      },
+      {
+       "kind": "cattle-old-world",
+       "many": [
+        100,
+        500
+       ]
+      },
+      {
+       "kind": "pig-village-old",
+       "many": [
+        200,
+        900
+       ]
+      },
+      {
+       "kind": "horse-herded",
+       "many": [
+        40,
+        200
+       ]
+      },
+      {
+       "kind": "ox-cart-old",
+       "many": [
+        30,
+        150
+       ]
+      }
+     ],
+     "plan": {
+      "streets": "grown",
+      "block": [
+       80,
+       40
+      ],
+      "plot": [
+       13,
+       20
+      ],
+      "street": 5,
+      "turn": 30
+     }
+    }
+   ],
+   "say": "Walled hill towns held smiths, traders and chiefs. On the coasts of Spain and France, Phoenicians and Greeks built harbour towns."
   }
  ],
  "kinds": [
@@ -15211,7 +17007,7 @@
     "skin-mammal"
    ],
    "look": "Long neck and upright ears, white, brown or patched, with tassels in the ears of some.",
-   "say": "Llamas carry about 25 kilograms each. They were the only pack animals of the Americas before 1500.",
+   "say": "Llamas carry about 25 kilograms each. Apart from dogs, they were the only pack animals of the Americas before 1500.",
    "coloursSure": "modelled",
    "sure": "modelled",
    "sources": [
@@ -16737,8 +18533,8 @@
   },
   {
    "id": "fruit-tree-oasis",
-   "name": "Mulberry and apricot",
-   "latin": "Morus alba, Prunus armeniaca",
+   "name": "Fig, pomegranate and apricot",
+   "latin": "Ficus carica, Punica granatum, Prunus armeniaca",
    "shape": "broadleaf",
    "high": [
     4,
@@ -16764,7 +18560,7 @@
     "leaf-broad"
    ],
    "look": "Low broad crowns along ditches and garden walls, often with cut-back trunks.",
-   "say": "Leaves of the mulberry feed silkworms. Dried apricots were winter food and travelled with traders.",
+   "say": "Figs and pomegranates are among the first fruit trees that people grew. Apricots came later, from the east.",
    "months": [
     4,
     5,
@@ -17089,7 +18885,7 @@
     "skin-human"
    ],
    "look": "Linen shirts, breeches or long skirts with aprons, wooden shoes and wide hats.",
-   "say": "They went on working by hand and horse until steam threshers came in the 1800s. In Russia most were serfs until 1861.",
+   "say": "They went on working by hand and horse until steam threshers came in the 1800s. In Russia more than a third of all people were serfs of a landlord until 1861.",
    "sure": "modelled",
    "sources": [
     "general-knowledge"
@@ -19289,7 +21085,7 @@
     "wood"
    ],
    "look": "A detached or paired house with a tiled roof, garden, drive and wires or panels on it.",
-   "say": "Piped water, a flush toilet and electric light were rare in 1920. Billions of people have them now, and hundreds of millions still do not.",
+   "say": "Piped water, a flush toilet and electric light were rare in 1920. Billions of people have them now, and billions still lack at least one.",
    "coloursSure": "modelled",
    "sure": "modelled",
    "sources": [
@@ -19764,6 +21560,40 @@
     "general-knowledge"
    ],
    "note": "Dress and colours are a guess from general knowledge; what people wore varied by place and century."
+  },
+  {
+   "id": "temple-pylon-egypt",
+   "name": "Egyptian temple",
+   "shape": "house",
+   "high": [
+    10,
+    30
+   ],
+   "wide": [
+    30,
+    100
+   ],
+   "life": [
+    300,
+    2500
+   ],
+   "grows": 0,
+   "colours": [
+    "#d8c49a",
+    "#c8a870",
+    "#a84c38"
+   ],
+   "made": [
+    "limestone"
+   ],
+   "look": "Two broad sloping towers with a gate between them, and flat-roofed halls full of thick columns behind.",
+   "say": "Walls and columns were carved and painted all over. Only priests went into the inner rooms.",
+   "coloursSure": "modelled",
+   "sure": "modelled",
+   "sources": [
+    "general-knowledge"
+   ],
+   "note": "Size, colour and life span are general knowledge."
   }
  ],
  "sources": {
@@ -19845,6 +21675,16 @@
    "cite": "University of Bristol, news of 2012 on the first dairying in Saharan Africa",
    "url": "https://www.bristol.ac.uk/news/2012/8566.html",
    "read": "summary"
+  },
+  "stephens-2019": {
+   "cite": "Stephens and others, Archaeological assessment reveals Earth's early transformation through land use, Science 2019, and its data ArchaeoGLOBE",
+   "url": "https://doi.org/10.7910/DVN/CNCANQ",
+   "read": "part"
+  },
+  "hyde-2017": {
+   "cite": "Klein Goldewijk and others, Anthropogenic land use estimates for the Holocene, HYDE 3.2, Earth System Science Data 2017, as summed for 13 parts of the world by Our World in Data",
+   "url": "https://doi.org/10.5194/essd-9-927-2017",
+   "read": "part"
   }
  }
 }

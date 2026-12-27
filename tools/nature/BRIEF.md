@@ -40,3 +40,5 @@ regions at ten dates. A living only says how it looked.
 - A fence, hedge or wall round fields, the size of plots and the plan of streets go in `plan`.
 - Name a people only where a source ties them to that region and time, and say it with respect. Otherwise say farmer, herder, hunter.
 - Say who was enslaved or driven off where that was so, in plain words.
+- `only` and `not` on something held name the regions where it is or is not found, for a living that covers several.
+- Where people live there has to be a house or tent in every region at every date. `check.ts` says where there is none.
