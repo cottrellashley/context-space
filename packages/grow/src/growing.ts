@@ -1,0 +1,437 @@
+import {
+  areaAt,
+  type Cell,
+  cellAt,
+  type Frame,
+  frameAt,
+  fromLonLat,
+  inFrame,
+  middleOf,
+  nameOf,
+  pointOf,
+  SIDE,
+  sideOf,
+  type Vec,
+  wideOf,
+} from './cells.ts';
+import { between, mix, share } from './chance.ts';
+import { WATER } from './ground.ts';
+import type { Streets } from './rules.ts';
+import type { Place, Seeds } from './seeds.ts';
+import { has, type Lived, livedIn, pick, ROOM, type Sown } from './sown.ts';
+import { Plan } from './streets.ts';
+import type { Kept, Things, Tile } from './tile.ts';
+
+/** So many points along each side of a tile are looked at for the ground. */
+const NET = 33;
+/** On a tile that is no wider than this the ground is smooth, in metres. */
+const SMOOTH = 600;
+/** A town without a middle has its streets one way in a square of about this level, which is some 9 km wide. */
+const TOWN = 10;
+/** Nothing that was built without a plan reaches further than this, in metres. */
+const REACH = 40;
+const COLUMNS = ['kind', 'x', 'y', 'z', 'high', 'wide', 'turn', 'rank', 'from', 'to', 'seed'] as const;
+
+/** A tile while it is being grown. */
+export class Growing {
+  readonly ground = {
+    n: NET,
+    at: new Float32Array(NET * NET * 3),
+    cover: new Uint8Array(NET * NET * 4),
+    soft: new Uint8Array(NET * NET),
+    bank: new Float32Array(NET * NET),
+    patch: new Int8Array(NET * NET),
+  };
+  readonly #seeds: Seeds;
+  readonly #frame: Frame;
+  readonly #cell: Cell;
+  /** So many tiles of this level lie along a side of the cube, and so wide is one of them. */
+  readonly #parts: number;
+  readonly #wide: number;
+  readonly #radius: number;
+  readonly #all: readonly Place[];
+  readonly #span: readonly [number, number];
+  readonly #kept: readonly { readonly p: Vec; readonly wide: number }[];
+  /** Which of the settings each point of the net is in. */
+  readonly #whose = new Int8Array(NET * NET);
+  readonly #rows: number[][] = COLUMNS.map(() => []);
+  readonly #plans = new Map<string, Plan>();
+
+  constructor(
+    seeds: Seeds,
+    cell: Cell,
+    middle: Vec,
+    all: readonly Place[],
+    radius: number,
+    from: number,
+    to: number,
+    kept: readonly Kept[],
+  ) {
+    [this.#seeds, this.#cell, this.#frame] = [seeds, cell, frameAt(middle)];
+    [this.#all, this.#radius, this.#span] = [all, radius, [from, to]];
+    this.#kept = kept.map((k) => ({ p: fromLonLat(k.at), wide: k.wide }));
+    this.#parts = 2 ** cell.level;
+    this.#wide = wideOf(cell.level, radius);
+    this.#net((from + to) / 2);
+  }
+  /** A point of the tile. `a` and `b` go from 0 to 1 along its sides. */
+  #point(a: number, b: number): Vec {
+    const { side, i, j } = this.#cell;
+    return pointOf(side, (i + a) / this.#parts, (j + b) / this.#parts);
+  }
+
+  /**
+   * Looks at the ground, at every point of the net. Where that is much finer than the hills and the patches are, only every
+   * eighth point is looked at, and what lies between is taken from those.
+   */
+  #net(year: number): void {
+    const { at, patch, cover, soft, bank } = this.ground;
+    const cell = this.#wide / (NET - 1);
+    const all = this.#all;
+    const parts = new Float64Array(all.length);
+    const look = (a: number, b: number): void => {
+      const k = b * NET + a;
+      const p = this.#point(a / (NET - 1), b / (NET - 1));
+      const n = this.#seeds.at(all, p, year);
+      const place = all[n];
+      const [x, y] = inFrame(this.#frame, p, this.#radius);
+      this.#whose[k] = n;
+      patch[k] = place ? place.ground.read(p, cell, cover, k * 4) : -1;
+      bank[k] = place?.ground.bank(p) ?? Number.POSITIVE_INFINITY;
+      this.#seeds.parts(all, p, year, parts);
+      let [high, blurred] = [0, 0];
+      for (let i = 0; i < parts.length; i++) {
+        if (!parts[i]) continue;
+        high += parts[i]! * all[i]!.ground.height(p);
+        blurred += parts[i]! * all[i]!.ground.blurred(cell);
+      }
+      // from far off the border between two settings is not ragged but soft
+      if (blurred > 0.5 && place && parts[n]! < 0.999) this.#mix(p, cell, parts, k * 4);
+      soft[k] = 255 * blurred;
+      at[k * 3] = x;
+      at[k * 3 + 1] = y;
+      at[k * 3 + 2] = high;
+    };
+    const step = this.#wide < SMOOTH ? 8 : 1;
+    for (let b = 0; b < NET; b += step) for (let a = 0; a < NET; a += step) look(a, b);
+    if (step === 1) return;
+    let same = true;
+    for (let b = 0; b < NET; b += step) {
+      for (let a = 0; a < NET; a += step) {
+        const k = b * NET + a;
+        if (patch[k] !== patch[0] || this.#whose[k] !== this.#whose[0]) same = false;
+      }
+    }
+    for (let b = 0; b < NET; b++) {
+      for (let a = 0; a < NET; a++) {
+        if (!(a % step || b % step)) continue;
+        if (same) this.#fill(a, b, step);
+        else look(a, b);
+      }
+    }
+  }
+  /** Gives a point of the net something of each of the settings that meet there. */
+  #mix(p: Vec, cell: number, parts: Float64Array, k: number): void {
+    const sum = [0, 0, 0, 0];
+    const one = new Uint8Array(4);
+    parts.forEach((part, n) => {
+      if (!part) return;
+      this.#all[n]!.ground.read(p, cell, one, 0);
+      for (let c = 0; c < 4; c++) sum[c]! += part * one[c]!;
+    });
+    this.ground.cover.set(sum, k);
+  }
+  /** Takes a point of the net from the four round it that were looked at. */
+  #fill(a: number, b: number, step: number): void {
+    const { at, cover, soft, patch, bank } = this.ground;
+    const k = b * NET + a;
+    const x = Math.min(NET - 1 - step, a - (a % step));
+    const y = Math.min(NET - 1 - step, b - (b % step));
+    const u = (a - x) / step;
+    const v = (b - y) / step;
+    const [p, q, r, s] = [y * NET + x, y * NET + x + step, (y + step) * NET + x, (y + step) * NET + x + step];
+    const between4 = (from: Float32Array | Uint8Array, many: number, c: number): number =>
+      (from[p * many + c]! * (1 - u) + from[q * many + c]! * u) * (1 - v) +
+      (from[r * many + c]! * (1 - u) + from[s * many + c]! * u) * v;
+    for (let c = 0; c < 3; c++) at[k * 3 + c] = between4(at, 3, c);
+    for (let c = 0; c < 4; c++) cover[k * 4 + c] = between4(cover, 4, c);
+    bank[k] = bank[p] === Number.POSITIVE_INFINITY ? bank[p] : between4(bank, 1, 0);
+    soft[k] = soft[p]!;
+    patch[k] = patch[p]!;
+    this.#whose[k] = this.#whose[p]!;
+  }
+
+  /** Which patch of one setting a spot is in. If all the points of the net round it say the same, so does it. */
+  #patch(n: number, p: Vec, s: number, t: number): number {
+    const { ground, setting } = this.#all[n]!;
+    const x = Math.min(NET - 2, Math.max(0, Math.floor((s * this.#parts - this.#cell.i) * (NET - 1))));
+    const y = Math.min(NET - 2, Math.max(0, Math.floor((t * this.#parts - this.#cell.j) * (NET - 1))));
+    const k = y * NET + x;
+    const { patch } = this.ground;
+    const whose = this.#whose;
+    if (whose[k] === n && whose[k + 1] === n && whose[k + NET] === n && whose[k + NET + 1] === n) {
+      const is = patch[k]!;
+      const same = patch[k + 1] === is && patch[k + NET] === is && patch[k + NET + 1] === is;
+      if (same && (is === WATER || (this.#wide * 3) / (NET - 1) < setting.patches[is]!.wide)) return is;
+    }
+    return ground.patch(p);
+  }
+  /** How high the ground is as it is drawn, so that everything stands on it. */
+  #high(s: number, t: number): number {
+    const a = Math.min(NET - 1, Math.max(0, (s * this.#parts - this.#cell.i) * (NET - 1)));
+    const b = Math.min(NET - 1, Math.max(0, (t * this.#parts - this.#cell.j) * (NET - 1)));
+    const x = Math.min(NET - 2, Math.floor(a));
+    const y = Math.min(NET - 2, Math.floor(b));
+    const [u, v, k, { at }] = [a - x, b - y, (y * NET + x) * 3 + 2, this.ground];
+    const low = at[k]! + (at[k + 3]! - at[k]!) * u;
+    return low + (at[k + NET * 3]! + (at[k + NET * 3 + 3]! - at[k + NET * 3]!) * u - low) * v;
+  }
+
+  /** Sows one kind over the squares of the ground. */
+  over(n: number, sown: Sown): void {
+    const { side, level, i, j } = this.#cell;
+    const { level: own, salt } = sown;
+    const top = Math.min(own, level + ROOM);
+    // where one square holds the whole tile, it is only looked at once
+    const many = 2 ** Math.max(0, top - level);
+    const down = 2 ** Math.max(0, level - top);
+    for (let b = 0; b < many; b++) {
+      for (let a = 0; a < many; a++) {
+        const x = down > 1 ? Math.floor(i / down) : i * many + a;
+        const y = down > 1 ? Math.floor(j / down) : j * many + b;
+        if (!this.#finds(x, y, top, sown)) continue;
+        const [u, v] = [this.#u, this.#v];
+        const base = mix(u, v, side * 32 + own, salt);
+        let rank = -1;
+        for (const lived of livedIn(base, sown.life, ...this.#span)) {
+          const { seed } = lived;
+          const s = (u + 0.06 + 0.88 * share(seed, 5)) / 2 ** own;
+          const t = (v + 0.06 + 0.88 * share(seed, 6)) / 2 ** own;
+          if (down > 1 && !this.#holds(s, t)) continue;
+          const p = pointOf(side, s, t);
+          if (this.#patch(n, p, s, t) !== sown.patch) continue;
+          const stood = this.#seeds.stay(this.#all, n, sown, base, partAt(sown, u, v), p, lived, this.#span);
+          if (!stood) continue;
+          if (rank < 0) rank = this.#rank(x, y, top, sown);
+          this.#put(n, sown, p, stood, rank - ROOM);
+        }
+      }
+    }
+  }
+  #holds(s: number, t: number): boolean {
+    return Math.floor(s * this.#parts) === this.#cell.i && Math.floor(t * this.#parts) === this.#cell.j;
+  }
+  /**
+   * Looks for the one that stands for a square when it is seen from so far off that there is only room for one. It is the
+   * first that there is in one of the four squares in it, and so on. Leaves its own square in `u` and `v`.
+   */
+  #finds(x: number, y: number, level: number, sown: Sown): boolean {
+    const { side } = this.#cell;
+    if (level === sown.level) {
+      [this.#u, this.#v] = [x, y];
+      return has(mix(x, y, side * 32 + level, sown.salt), partAt(sown, x, y));
+    }
+    const first = pick(x, y, side, level, sown.salt);
+    const tries = level >= sown.level - sown.deep ? 4 : 1;
+    for (let k = 0; k < tries; k++) {
+      const c = (first + k) & 3;
+      if (this.#finds(x * 2 + (c & 1), y * 2 + (c >> 1), level + 1, sown)) return true;
+    }
+    return false;
+  }
+  #u = 0;
+  #v = 0;
+  /** The level of the widest square that something stands for, if it stands for one of level `top`. */
+  #rank(x: number, y: number, top: number, sown: Sown): number {
+    const [own, other] = [this.#u, this.#v];
+    let [u, v, l] = [x, y, top];
+    while (l > 0) {
+      if (l - 1 >= sown.level - sown.deep) {
+        this.#finds(u >> 1, v >> 1, l - 1, sown);
+        if (this.#u !== own || this.#v !== other) break;
+      } else if (pick(u >> 1, v >> 1, this.#cell.side, l - 1, sown.salt) !== (u & 1) + (v & 1) * 2) break;
+      u >>= 1;
+      v >>= 1;
+      l--;
+    }
+    return l;
+  }
+
+  /** The plan of the streets round one spot. A setting has one, and where there is none each town has its own. */
+  #plan(n: number, streets: Streets, p: Vec): Plan {
+    const { setting, ground } = this.#all[n]!;
+    const own = streets.at ? fromLonLat(streets.at) : setting.where && ground.middle!;
+    const town = own ? undefined : cellAt(p, TOWN);
+    const name = `${n} ${town ? nameOf(town) : ''}`;
+    let plan = this.#plans.get(name);
+    if (!plan) {
+      const turn = town ? share(mix(town.i, town.j, town.side), 3) * 90 : streets.turn;
+      plan = new Plan(streets, frameAt(own ?? middleOf(town!)), this.#radius, turn);
+      this.#plans.set(name, plan);
+    }
+    return plan;
+  }
+  /** The streets as they cross the middle of the tile, if any of it is in a town. */
+  streets(): Tile['streets'] {
+    const k = this.ground.patch.findIndex((patch, i) => {
+      return !!this.#all[this.#whose[i]!]?.setting.patches[patch]?.plan;
+    });
+    if (k < 0) return undefined;
+    const n = this.#whose[k]!;
+    const streets = this.#all[n]!.setting.patches[this.ground.patch[k]!]!.plan!;
+    const plan = this.#plan(n, streets, this.#frame.at);
+    const [x, y] = plan.on(this.#frame.at);
+    const [over, up] = [streets.block[0] + streets.street, streets.block[1] + streets.street];
+    const from = (a: number, b: number): number => a - Math.floor(a / b) * b;
+    return { turn: plan.turn, wide: streets.street, over, up, x: from(x, over), y: from(y, up) };
+  }
+  /** Puts houses along the streets. */
+  along(n: number, sown: Sown, streets: Streets): void {
+    const { side, level } = this.#cell;
+    const plan = this.#plan(n, streets, this.#frame.at);
+    const corners = [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ].map(([a, b]) => plan.number(...plan.on(this.#point(a!, b!))));
+    // so many plots, each way, are told by one of them
+    const own = Math.log2((SIDE * this.#radius) / plan.wide);
+    const up = Math.max(0, Math.floor(own - level - ROOM));
+    const [x0, x1, y0, y1] = [0, 1].flatMap((k) => {
+      const all = corners.map((c) => c[k]!);
+      return [Math.floor(Math.min(...all) / 2 ** up - 0.1), Math.floor(Math.max(...all) / 2 ** up + 0.1)];
+    }) as [number, number, number, number];
+    const part = (sown.part * 4 ** sown.level * plan.wide ** 2) / (SIDE * this.#radius) ** 2;
+    for (let y = y0; y <= y1; y++) {
+      for (let x = x0; x <= x1; x++) {
+        let [u, v] = [x, y];
+        for (let l = up; l > 0; l--) {
+          const c = pick(u, v, 7, l, sown.salt);
+          [u, v] = [u * 2 + (c & 1), v * 2 + (c >> 1)];
+        }
+        const base = mix(u, v, 7, sown.salt);
+        if (!has(base, part)) continue;
+        for (const lived of livedIn(base, sown.life, ...this.#span)) {
+          const { seed } = lived;
+          const kind = this.#seeds.kinds[kindOf(sown, seed)]!;
+          const house = plan.house(u, v, between(kind.wide, seed, 8));
+          const p = plan.off(house.x, house.y);
+          const [on, s, t] = sideOf(p);
+          if (on !== side || !this.#holds(s, t) || this.#patch(n, p, s, t) !== sown.patch) continue;
+          const stood = this.#seeds.stay(this.#all, n, sown, base, part, p, lived, this.#span);
+          if (!stood) continue;
+          let [a, b, l] = [x, y, up];
+          while (l < own && pick(a >> 1, b >> 1, 7, l + 1, sown.salt) === (a & 1) + (b & 1) * 2) {
+            [a, b, l] = [a >> 1, b >> 1, l + 1];
+          }
+          this.#put(n, sown, p, stood, own - l - ROOM, plan.turn + (house.back ? 0.5 : -0.5) * Math.PI);
+        }
+      }
+    }
+  }
+
+  /** Whether there is room for something here. Nothing grows in a house, or where something known has been. */
+  #free(n: number, sown: Sown, p: Vec, wide: number): boolean {
+    const far = (q: Vec): number => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) * this.#radius;
+    if (this.#kept.some((k) => far(k.p) < (k.wide + wide) / 2)) return false;
+    const [side, s, t] = sideOf(p);
+    for (const b of this.#all[n]!.built[sown.patch]!) {
+      if (b === sown || (sown.built && b.level >= sown.level)) continue;
+      const many = 2 ** b.level;
+      const near = REACH / wideOf(b.level, this.#radius);
+      // a house near the edge of its square reaches into the next one
+      for (let v = Math.floor(t * many - near); v <= Math.floor(t * many + near); v++) {
+        for (let u = Math.floor(s * many - near); u <= Math.floor(s * many + near); u++) {
+          const base = mix(u, v, side * 32 + b.level, b.salt);
+          if (!has(base, partAt(b, u, v))) continue;
+          for (const { seed } of livedIn(base, b.life, ...this.#span)) {
+            const q = pointOf(
+              side,
+              (u + 0.06 + 0.88 * share(seed, 5)) / many,
+              (v + 0.06 + 0.88 * share(seed, 6)) / many,
+            );
+            if (far(q) < (this.#seeds.kinds[kindOf(b, seed)]!.wide[1] + wide) / 2) return false;
+          }
+        }
+      }
+    }
+    return true;
+  }
+
+  #put(n: number, sown: Sown, spot: Vec, { seed, from, to }: Lived, rank: number, looks?: number): void {
+    const number = kindOf(sown, seed);
+    const kind = this.#seeds.kinds[number]!;
+    const large = share(seed, 9);
+    const high = kind.high[0] + (kind.high[1] - kind.high[0]) * large;
+    // what is high is wide as well, though not always
+    const wide = kind.wide[0] + (kind.wide[1] - kind.wide[0]) * (0.7 * large + 0.3 * share(seed, 10));
+    let p = spot;
+    let turn = looks ?? share(seed, 11) * 2 * Math.PI;
+    const streets = looks === undefined && this.#all[n]!.setting.patches[sown.patch]!.plan;
+    if (streets) {
+      const plan = this.#plan(n, streets, spot);
+      const [x, y] = plan.on(spot);
+      const at = plan.spot(x, y);
+      if (sown.moves) {
+        p = plan.off(...plan.walk(x, y, share(seed, 12)));
+        turn = plan.turn + (share(seed, 13) < 0.5 ? 0 : Math.PI);
+      } else if (at.street || at.deep < 12) return;
+    }
+    if (looks === undefined && !this.#free(n, sown, p, wide)) return;
+    const [x, y] = inFrame(this.#frame, p, this.#radius);
+    const [, s, t] = sideOf(p);
+    const row = [
+      number,
+      x,
+      y,
+      this.#high(s, t),
+      high,
+      wide,
+      turn,
+      Math.max(rank, sown.first),
+      from,
+      to,
+      seed,
+    ];
+    for (let k = 0; k < row.length; k++) this.#rows[k]!.push(row[k]!);
+  }
+
+  /** Everything that was put on it, one kind after another. */
+  things(names: readonly string[]): Things {
+    const of = (c: (typeof COLUMNS)[number]): number[] => this.#rows[COLUMNS.indexOf(c)]!;
+    const [kind, x, y, z] = [of('kind'), of('x'), of('y'), of('z')];
+    const order = kind.map((_, i) => i).sort((a, b) => kind[a]! - kind[b]!);
+    const runs: { kind: string; first: number; count: number }[] = [];
+    const at = new Float32Array(kind.length * 3);
+    order.forEach((i, n) => {
+      at.set([x[i]!, y[i]!, z[i]!], n * 3);
+      const name = names[kind[i]!]!;
+      if (runs.at(-1)?.kind === name) runs.at(-1)!.count++;
+      else runs.push({ kind: name, first: n, count: 1 });
+    });
+    const f32 = (c: (typeof COLUMNS)[number]): Float32Array => {
+      const all = of(c);
+      return Float32Array.from(order, (i) => all[i]!);
+    };
+    const f64 = (c: (typeof COLUMNS)[number]): Float64Array => {
+      const all = of(c);
+      return Float64Array.from(order, (i) => all[i]!);
+    };
+    const seed = of('seed');
+    return {
+      ...{ count: kind.length, runs, at, high: f32('high'), wide: f32('wide'), turn: f32('turn') },
+      ...{ rank: f32('rank'), from: f64('from'), to: f64('to') },
+      seed: Uint32Array.from(order, (i) => seed[i]!),
+    };
+  }
+}
+
+/** How many of the squares have one, for one square. They are not all as large. */
+const partAt = ({ part, level }: Sown, u: number, v: number): number =>
+  part * areaAt((u + 0.5) / 2 ** level, (v + 0.5) / 2 ** level);
+/** Which of the kinds of a row something is. */
+function kindOf({ of }: Sown, seed: number): number {
+  const x = share(seed, 7);
+  return (of.find((k) => x < k.upTo) ?? of.at(-1)!).kind;
+}

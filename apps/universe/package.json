@@ -14,6 +14,7 @@
     "@hkp/core": "*",
     "@hkp/depths": "*",
     "@hkp/finder": "*",
+    "@hkp/grow": "*",
     "@hkp/minimap": "*",
     "@hkp/pages": "*",
     "@hkp/records": "*",

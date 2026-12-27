@@ -7,7 +7,7 @@ import '@hkp/minimap/style.css';
 import '@hkp/pages/style.css';
 import './style.css';
 import { type Plates, platesFrom } from '@hkp/assets/solid';
-import { Divide, fieldOf, MindPanel, ruleOf, Tether } from '@hkp/border';
+import { Divide, fieldOf, inCircle, isRule, MindPanel, ruleOf, Tether } from '@hkp/border';
 import { type Asset, MIND, read } from '@hkp/core';
 import { Depths, levels } from '@hkp/depths';
 import { clamp, mix } from '@hkp/engine';
@@ -398,7 +398,8 @@ const people: readonly Span[] = [
 function under(): { lon: number; lat: number; wide: number } {
   const { frame, radius } = eye.place;
   if (!radius) return { lon: 0, lat: 0, wide: 180 };
-  const b = turned(back(frame), [eye.view[6], eye.view[7], eye.view[8]]);
+  // close to the ground the eye is tipped, and what is under it is still what it was
+  const b = turned(back(frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const reach = Math.acos(clamp(radius / (radius + eye.high), 0, 1));
   const seen = Math.min(reach, (eye.high / radius) * (Math.min(W, H) / focal) * 0.6);
   return {
@@ -1127,6 +1128,7 @@ function draw(dt: number): void {
     land.draw(settingAt(is.ago), {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: fromSpot(is.ago),
+      ago: is.ago,
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1224,6 +1226,8 @@ function draw(dt: number): void {
     deep = low;
   }
   if (low) {
+    // inside a leaf nothing in the sky has a name
+    list.length = 0;
     engraver!.surface = surfaceOf(dark);
     depths.show({ high: h, focal, turn: eye.turned, middle: mid, page: [W, H], sec, dt, dark });
     for (const w of depths.said)
@@ -1445,9 +1449,12 @@ function drawTether(): void {
   const page = $('#open').getBoundingClientRect();
   const { edge } = mind.view;
   const box = mind.root.getBoundingClientRect();
-  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip;
   const id = withNow();
-  const follows = ruleFor(id);
+  const rule = ruleFor(id);
+  const follows = rule && inCircle(rule);
+  // a subject has no line, unless what is with the reader follows a rule
+  const own = isRule(mind.view.on) || mind.view.on === 'mathematics' || mind.view.on === undefined;
+  const both = !mind.root.hidden && !stage.style.visibility && edge && !eye.trip && (own || follows);
   const flat = box.y + box.height < page.height - 2 && box.width > page.width - 2;
   const [left, top] = [corner[0] - page.x, corner[1] - page.y];
   // whatever is in the middle of the universe is under the same rules
@@ -1612,7 +1619,8 @@ function tell(dt = 0): void {
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
   const way = $('#here .down');
-  way.hidden = eye.place.id !== 'earth' || !!eye.trip || is.ago > 4.2e8;
+  // whoever looks at one thing down there has other ways to turn
+  way.hidden = eye.place.id !== 'earth' || !!eye.trip || is.ago > 4.2e8 || (!!onGround() && !!inView());
   write(
     '#here .down',
     onGround()
@@ -2037,7 +2045,7 @@ Object.assign(window, {
     go: go_,
     stand: standIn,
     stop: () => {
-      stopped = true;
+      stopped = land.whole = true;
     },
     /** One picture of how it is now. */
     look: () => {
@@ -2050,7 +2058,7 @@ Object.assign(window, {
       when: number,
       o: { along?: number; above?: number; lens?: string; lon?: number; lat?: number; run?: number } = {},
     ) {
-      stopped = true;
+      stopped = land.whole = true;
       universe.go({ lens: o.lens ?? 'everything' });
       eye.trip = undefined;
       sweep = undefined;

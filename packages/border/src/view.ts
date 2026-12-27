@@ -546,7 +546,7 @@ export class MindView {
       c.lineTo(x - 70, at);
       labels.push({
         key: `held ${n.id} ${i}`,
-        text: `${Math.floor(h.year)}  ${h.name}`,
+        text: `${h.year < 1 ? `${1 - Math.floor(h.year)} BC` : Math.floor(h.year)}  ${h.name}`,
         x: x - 56,
         y: at,
         size: small ? 15 : 17,

@@ -54,7 +54,7 @@ const CHANGES: Readonly<
       const [least, most] = round(v);
       // rounded away from pi, so that it is always between the two
       const [a, b] = [Math.floor(least * 1e4 + 1e-6) / 1e4, Math.ceil(most * 1e4) / 1e4];
-      return `Pi is more than ${a.toFixed(4)} and less than ${b.toFixed(4)}.`;
+      return `Pi is between ${a.toFixed(4)} and ${b.toFixed(4)}.`;
     },
   },
 };
@@ -109,6 +109,6 @@ export class RuleFoot {
     const changed = own.some((k) => CHANGES[k].say && now[k] !== TRUE[k]);
     // where there is only one line, there is room for what is said under it
     this.root.classList.toggle('rule-told', changed || own.length < 2);
-    this.#reset.style.visibility = changed ? '' : 'hidden';
+    this.#reset.style.display = changed ? '' : 'none';
   }
 }
