@@ -1,0 +1,175 @@
+{
+  "id": "solar-system/birth-earth",
+  "kind": "planet-formation",
+  "name": "How the Earth and the Moon came about",
+  "regions": [
+    {
+      "role": "small worlds",
+      "region": {
+        "in": "solar-system",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "2.6 au"
+        },
+        "scale": [
+          "0.05 au",
+          "5 au"
+        ],
+        "time": [
+          "4563.4 Ma",
+          "4519.0 Ma"
+        ]
+      }
+    },
+    {
+      "role": "the great impact",
+      "region": {
+        "in": "earth",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "400 earth-radii"
+        },
+        "scale": [
+          "1000 km",
+          "2.5e6 km"
+        ],
+        "time": [
+          "1.1 h before they touch",
+          "15 h after"
+        ]
+      }
+    },
+    {
+      "role": "the Earth cooling",
+      "region": {
+        "in": "earth",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "20 earth-radii"
+        },
+        "scale": [
+          "1000 km",
+          "250000 km"
+        ],
+        "time": [
+          "4519.0 Ma",
+          "4350 Ma"
+        ]
+      }
+    }
+  ],
+  "about": "When the gas had gone, two dozen small worlds were left between the Sun and Jupiter. They ran into one another until a few were left. The last great blow to the Earth melted it and threw out the rock that became the Moon.",
+  "sure": "disputed",
+  "sources": [
+    {
+      "source": "Wisdom and Holman 1991, Astronomical Journal 102, 1528",
+      "where": "how the paths of the small worlds are followed"
+    },
+    {
+      "source": "Duncan, Levison and Lee 1998, Astronomical Journal 116, 2067",
+      "where": "the form of it that is used"
+    },
+    {
+      "source": "Chambers 1999, MNRAS 304, 793",
+      "where": "how two that come close are followed"
+    },
+    {
+      "source": "Kegerreis and others 2022, Astrophysical Journal Letters 937, L40, arXiv:2210.01814",
+      "where": "the weights, the angle and the speed of the great impact, and how fine a computation must be"
+    },
+    {
+      "source": "Nimmo, Kleine and Morbidelli 2024, Nature, PMC11655352",
+      "where": "when the Moon formed, why many of its rocks are 4.35 billion years old, and how far off it was then"
+    },
+    {
+      "source": "Zahnle and others 2007, Space Science Reviews 129, 35, doi:10.1007/s11214-007-9225-z",
+      "where": "how the Earth cooled: rock vapour for about a thousand years, molten rock for about two million, then water"
+    }
+  ],
+  "body": {
+    "disputes": [
+      {
+        "about": "When the great impact happened",
+        "shown": {
+          "says": "4,519 million years ago, where the computed paths put it. It lies inside the likely range of 4,430 to 4,530",
+          "source": "Nimmo, Kleine and Morbidelli 2024"
+        },
+        "others": [
+          {
+            "says": "about 4,350 million years ago, the age of many of the Moon's rocks",
+            "source": "the older reading of the same rocks, set out in Nimmo, Kleine and Morbidelli 2024"
+          }
+        ]
+      },
+      {
+        "about": "How the great impact went",
+        "shown": {
+          "says": "a world a little heavier than Mars met an almost finished Earth at 45 degrees, at the speed they fell together with",
+          "source": "Kegerreis and others 2022"
+        },
+        "others": [
+          {
+            "says": "other weights, angles and speeds can also give an Earth and a Moon of the right kind"
+          }
+        ]
+      },
+      {
+        "about": "How soon the Moon was there",
+        "shown": {
+          "says": "nothing is claimed. The page says that it may have taken hours or many years"
+        },
+        "others": [
+          {
+            "says": "within hours, in one piece",
+            "source": "Kegerreis and others 2022"
+          },
+          {
+            "says": "over months or years, out of a disc of rock and vapour"
+          }
+        ]
+      },
+      {
+        "about": "How long the Earth stayed molten",
+        "shown": {
+          "says": "about two million years",
+          "source": "Zahnle and others 2007"
+        },
+        "others": [
+          {
+            "says": "longer or shorter, by how much steam lay over it and how hard the tides of the Moon worked on it"
+          }
+        ]
+      }
+    ],
+    "computed": [
+      "The paths of 24 small worlds from 5 million years on, with Jupiter and Saturn on their paths, and which ran into which (bake/growth.cpp).",
+      "The great impact: two worlds of rock and iron, as many bits of matter that press on and pull at one another (bake/impact.cpp).",
+      "How the two fell towards each other before that, as two bodies."
+    ],
+    "chosen": [
+      "How many small worlds there were, how heavy they were and where they started. Another choice gives other paths and other dates. This run was kept because its last great blow to the Earth falls inside the likely range.",
+      "The line stops at that blow. Two small worlds are still about then, and what became of them is not shown.",
+      "All lengths of the run are scaled by 1.19, so that the Earth ends where it is. The Earth of the run ends 1.27 times as heavy as the real one, and the world that hits it is 0.10 Earths. In the great impact the weights are 0.887 and 0.133.",
+      "Two that touch become one. In truth a glancing blow may leave two.",
+      "Where the Earth stood on its path that day, and where the Moon stands in the picture.",
+      "How far off the Moon is follows one constant law of tides, through 19 Earth radii at 4.35 billion years ago.",
+      "The bands and cracks on the cooling Earth are drawn, not computed."
+    ],
+    "limits": [
+      "What becomes of the arm of thrown-out rock needs about three million bits or more to be settled (Kegerreis and others 2022). This run has far fewer, so the page does not say that the Moon can be seen forming.",
+      "In the run the rock keeps no strength, and heat does not leave it as light."
+    ]
+  }
+}

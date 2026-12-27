@@ -1,0 +1,152 @@
+{
+  "id": "moon/bombardment",
+  "kind": "impact-history",
+  "name": "The blows that marked the Moon",
+  "regions": [
+    {
+      "role": "the whole Moon",
+      "region": {
+        "in": "moon",
+        "place": {
+          "at": [
+            0,
+            0,
+            0
+          ],
+          "radius": "1740 km"
+        },
+        "scale": [
+          "20 km",
+          "5100 km"
+        ],
+        "time": [
+          "4350 Ma",
+          "3050 Ma"
+        ]
+      }
+    },
+    {
+      "role": "one blow by the second",
+      "region": {
+        "in": "moon",
+        "place": {
+          "crater": "one of the list, see chosen",
+          "radius": "200 km"
+        },
+        "scale": [
+          "0.1 km",
+          "130 km"
+        ],
+        "time": [
+          "3 s before",
+          "63 s after"
+        ]
+      }
+    }
+  ],
+  "about": "Stones of all sizes fell on the young Moon, fewer and fewer of them as time went on. The greatest left rings that can still be seen. Later, dark lava filled the low ground.",
+  "sure": "disputed",
+  "sources": [
+    {
+      "source": "Neumann and others 2015, Science Advances 1, e1500852, PMC4646831",
+      "where": "where the great basins lie and how wide they are"
+    },
+    {
+      "source": "Fassett and others 2012, Journal of Geophysical Research 117, E00H06",
+      "where": "the order in which they formed"
+    },
+    {
+      "source": "Nesvorny and others 2023, arXiv:2303.17736",
+      "where": "how many craters there are on ground of each age, and the age of Imbrium"
+    },
+    {
+      "source": "Su and others 2025, PMC12086693",
+      "where": "the age of the South Pole-Aitken basin, 4.25 billion years"
+    },
+    {
+      "source": "Orgel and others 2018, Journal of Geophysical Research: Planets 123, 748",
+      "where": "the age of Nectaris"
+    },
+    {
+      "source": "Zhang and others 2026, Science Advances, doi:10.1126/sciadv.aee8718",
+      "where": "no crowd of ages at 3.9 billion years"
+    },
+    {
+      "source": "Morbidelli and others 2018, Icarus 305, 262, arXiv:1801.03756",
+      "where": "a flux that falls off all the time"
+    },
+    {
+      "source": "Hiesinger and others 2011, Geological Society of America Special Paper 477",
+      "where": "the ages of the lava plains"
+    },
+    {
+      "source": "Pike 1977, as given in arXiv:2103.00291 and arXiv:2203.07476",
+      "where": "how deep a crater is and how high its rim stands"
+    },
+    {
+      "source": "Collins, Melosh and Marcus 2005, Meteoritics and Planetary Science 40, 817",
+      "where": "how large a stone makes a crater of a given width"
+    },
+    {
+      "source": "Schmidt and Housen 1987, as given in arXiv:2203.07476",
+      "where": "how long the hole takes to open"
+    },
+    {
+      "source": "Housen and Holsapple 2011, Icarus 211, 856",
+      "where": "how the speed of what is thrown out falls off from the middle to the rim"
+    }
+  ],
+  "body": {
+    "disputes": [
+      {
+        "about": "Whether most of the great blows came in one late storm",
+        "shown": {
+          "says": "No. They grew fewer all the time from the start",
+          "source": "Morbidelli and others 2018; Nesvorny and others 2023; Zhang and others 2026"
+        },
+        "others": [
+          {
+            "says": "Most of the great basins formed within about 100 million years, some 3.9 billion years ago",
+            "source": "the late heavy bombardment, first proposed from the ages of the Apollo rocks",
+            "view": "Kept beside the first view as a second age for every crater. The page does not offer it yet."
+          }
+        ]
+      },
+      {
+        "about": "The age of Nectaris",
+        "shown": {
+          "says": "4.17 billion years",
+          "source": "Orgel and others 2018"
+        },
+        "others": [
+          {
+            "says": "4.21 to 4.29",
+            "source": "Nesvorny and others 2023"
+          },
+          {
+            "says": "about 3.9",
+            "source": "the late storm"
+          }
+        ]
+      }
+    ],
+    "measured": [
+      "Where 37 great basins lie, how wide they are, and the order of 29 of them.",
+      "Where the lava plains lie, roughly how wide they are, and roughly when they came up."
+    ],
+    "computed": [
+      "How many craters wider than 20 km there are at each date, and how many there are of each width.",
+      "The minute after one blow: how the hole opens and where each piece of the curtain is. Both follow straight from the time, so it runs backwards too."
+    ],
+    "chosen": [
+      "Where each of the 16,373 smaller craters lies, by chance. None of them is a real one.",
+      "The ages of the basins between those that have been dated, evenly by their order. Eight basins are not in the published order and are taken as older than Nectaris.",
+      "The blow that is watched by the second is one of the craters placed by chance, 22 kilometres wide. A stone about a kilometre wide at 17 km/s, falling at 45 degrees, makes such a crater.",
+      "Craters narrower than 20 km are only drawn close to that blow, fewer than there would have been.",
+      "How fast the slowest pieces leave the rim, within the range of the experiments.",
+      "The ground stands up 2.6 times too high from far off and 1.3 times close by. The outlines of the lava are rough.",
+      "The lava stands up to 2 km above the mean ground in the widest plains, so that the old craters under it are covered."
+    ],
+    "to_replace": "Measured craters and heights can take the place of these without any other change to the page: a crater needs a place, a width, an age and a kind. Until then every crater carries whether it is a measured basin or one placed by chance."
+  }
+}
