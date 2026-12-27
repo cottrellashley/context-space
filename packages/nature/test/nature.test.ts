@@ -51,6 +51,12 @@ describe('what there would be at a place at a date', () => {
     expect(holds(176, -39.5, 1300)).toContain('moa');
     expect(holds(176, -39.5, 1800)).not.toContain('moa');
   });
+  it('keeps cod in the north Atlantic and the giant clam out of it', () => {
+    expect(holds(-40, 50, 1500)).toContain('cod-atlantic');
+    expect(holds(-20, -45, 1500)).not.toContain('cod-atlantic');
+    expect(holds(-40, 10, 1500)).not.toContain('giant-clam');
+    expect(holds(80, 5, 1500)).toContain('giant-clam');
+  });
   it('has its winter in July in the south', () => {
     const heat = at(145, -37, 1500)!.setting.climate.heat;
     expect(heat[6]).toBeLessThan(heat[0]!);

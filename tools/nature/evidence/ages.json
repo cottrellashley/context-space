@@ -3705,7 +3705,7 @@
         "europe-and-north-asia",
         "north-america"
        ],
-       "from": -375000000
+       "from": -365000000
       }
      ],
      "sure": "modelled",
@@ -3764,7 +3764,7 @@
         "europe-and-north-asia",
         "north-america"
        ],
-       "from": -375000000
+       "from": -365000000
       },
       {
        "kind": "millipede-old",
@@ -8072,7 +8072,7 @@
      "note": "The kinds are known for the age. The share of the ground, the mixture and the numbers are guesses after living country of the same sort."
     }
    ],
-   "say": "The largest animals that ever walked fed on conifers and ferns. Most of the year was dry, and trees kept to the rivers.",
+   "say": "Some of the largest animals that ever walked fed on conifers and ferns. Most of the year was dry, and trees kept to the rivers.",
    "sure": "modelled",
    "sources": [
     "nps-morrison",
@@ -9017,7 +9017,11 @@
         4300,
         17000
        ],
-       "from": -100000000
+       "from": -100000000,
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
+       ]
       },
       {
        "kind": "ginkgo",
@@ -9096,7 +9100,7 @@
         0.014,
         0.1
        ],
-       "to": -68000000
+       "to": -90000000
       },
       {
        "kind": "mammal-mesozoic",
@@ -9200,7 +9204,7 @@
         0.01,
         0.075
        ],
-       "to": -68000000
+       "to": -90000000
       },
       {
        "kind": "insect-mesozoic",
@@ -9267,7 +9271,7 @@
      75
     ],
     "co2": 952,
-    "day": 23.7,
+    "day": 23.5,
     "sure": "modelled",
     "sources": [
      "earth-curves",
@@ -9356,6 +9360,10 @@
        "many": [
         2400,
         7200
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -9547,7 +9555,7 @@
         0.014,
         0.1
        ],
-       "to": -68000000
+       "to": -90000000
       },
       {
        "kind": "mammal-mesozoic",
@@ -9665,7 +9673,7 @@
         0.014,
         0.1
        ],
-       "to": -68000000
+       "to": -90000000
       },
       {
        "kind": "velociraptor",
@@ -9962,7 +9970,7 @@
      63
     ],
     "co2": 877,
-    "day": 23.8,
+    "day": 23.5,
     "sure": "modelled",
     "sources": [
      "earth-curves",
@@ -10086,6 +10094,10 @@
        "many": [
         56,
         1700
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10107,7 +10119,11 @@
         28,
         840
        ],
-       "from": -66000000
+       "from": -66000000,
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
+       ]
       }
      ],
      "sure": "modelled",
@@ -10139,6 +10155,10 @@
        "many": [
         600,
         9000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10147,7 +10167,11 @@
         180,
         2700
        ],
-       "from": -66000000
+       "from": -66000000,
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
+       ]
       },
       {
        "kind": "palm-cenozoic",
@@ -10346,6 +10370,10 @@
        "many": [
         2300,
         6500
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10420,6 +10448,10 @@
        "many": [
         5600,
         15000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10612,6 +10644,10 @@
        "many": [
         6900,
         23000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10619,6 +10655,10 @@
        "many": [
         2100,
         6900
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10686,6 +10726,10 @@
        "many": [
         5700,
         17000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10693,6 +10737,10 @@
        "many": [
         4000,
         12000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -10961,7 +11009,11 @@
         300,
         3000
        ],
-       "from": -50000000
+       "from": -50000000,
+       "in": [
+        "australia",
+        "antarctica"
+       ]
       }
      ],
      "sure": "guess",
@@ -11125,7 +11177,11 @@
         300,
         3000
        ],
-       "from": -50000000
+       "from": -50000000,
+       "in": [
+        "australia",
+        "antarctica"
+       ]
       }
      ],
      "sure": "guess",
@@ -11263,6 +11319,10 @@
        "many": [
         8600,
         24000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -11270,6 +11330,11 @@
        "many": [
         4300,
         12000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -11362,6 +11427,11 @@
        "many": [
         9500,
         26000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -11538,7 +11608,11 @@
         300,
         3000
        ],
-       "from": -50000000
+       "from": -50000000,
+       "in": [
+        "australia",
+        "antarctica"
+       ]
       }
      ],
      "sure": "modelled",
@@ -11669,6 +11743,10 @@
        "many": [
         5700,
         23000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -11676,6 +11754,11 @@
        "many": [
         1700,
         6900
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -11793,6 +11876,11 @@
        "many": [
         4100,
         15000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -11800,6 +11888,10 @@
        "many": [
         4100,
         15000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -11912,7 +12004,11 @@
         150,
         1500
        ],
-       "from": -50000000
+       "from": -50000000,
+       "in": [
+        "australia",
+        "antarctica"
+       ]
       }
      ],
      "sure": "modelled",
@@ -12335,7 +12431,28 @@
        "many": [
         300,
         3000
+       ],
+       "in": [
+        "australia",
+        "antarctica",
+        "pacific"
        ]
+      },
+      {
+       "kind": "songbird",
+       "many": [
+        300,
+        3000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-america",
+        "africa",
+        "madagascar",
+        "south-asia"
+       ],
+       "from": -30000000
       },
       {
        "kind": "big-cat-old",
@@ -12570,7 +12687,28 @@
        "many": [
         300,
         3000
+       ],
+       "in": [
+        "australia",
+        "antarctica",
+        "pacific"
        ]
+      },
+      {
+       "kind": "songbird",
+       "many": [
+        300,
+        3000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-america",
+        "africa",
+        "madagascar",
+        "south-asia"
+       ],
+       "from": -30000000
       }
      ],
      "sure": "guess",
@@ -12701,6 +12839,11 @@
        "many": [
         8300,
         25000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -12719,6 +12862,10 @@
        "many": [
         2500,
         7400
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -12841,7 +12988,28 @@
        "many": [
         300,
         3000
+       ],
+       "in": [
+        "australia",
+        "antarctica",
+        "pacific"
        ]
+      },
+      {
+       "kind": "songbird",
+       "many": [
+        300,
+        3000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-america",
+        "africa",
+        "madagascar",
+        "south-asia"
+       ],
+       "from": -30000000
       }
      ],
      "sure": "guess",
@@ -12873,6 +13041,11 @@
        "many": [
         200,
         4000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -13062,7 +13235,28 @@
        "many": [
         300,
         3000
+       ],
+       "in": [
+        "australia",
+        "antarctica",
+        "pacific"
        ]
+      },
+      {
+       "kind": "songbird",
+       "many": [
+        300,
+        3000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-america",
+        "africa",
+        "madagascar",
+        "south-asia"
+       ],
+       "from": -30000000
       }
      ],
      "sure": "modelled",
@@ -13178,6 +13372,10 @@
        "many": [
         4800,
         17000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
        ]
       },
       {
@@ -13196,6 +13394,11 @@
        "many": [
         1900,
         6700
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -13266,7 +13469,28 @@
        "many": [
         150,
         1500
+       ],
+       "in": [
+        "australia",
+        "antarctica",
+        "pacific"
        ]
+      },
+      {
+       "kind": "songbird",
+       "many": [
+        150,
+        1500
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-america",
+        "africa",
+        "madagascar",
+        "south-asia"
+       ],
+       "from": -30000000
       },
       {
        "kind": "insect-mesozoic",
@@ -13394,7 +13618,28 @@
        "many": [
         90,
         900
+       ],
+       "in": [
+        "australia",
+        "antarctica",
+        "pacific"
        ]
+      },
+      {
+       "kind": "songbird",
+       "many": [
+        90,
+        900
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-america",
+        "africa",
+        "madagascar",
+        "south-asia"
+       ],
+       "from": -30000000
       }
      ],
      "sure": "guess",
@@ -13851,8 +14096,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ],
        "from": -5000000
       },
@@ -14127,8 +14371,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ],
        "from": -5000000
       },
@@ -14261,6 +14504,11 @@
        "many": [
         10000,
         30000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -14378,8 +14626,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ],
        "from": -5000000
       },
@@ -14437,6 +14684,11 @@
        "many": [
         200,
         4000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -14663,8 +14915,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ],
        "from": -5000000
       },
@@ -14801,13 +15052,22 @@
         1400,
         8100
        ],
-       "to": -3000000
+       "to": -3000000,
+       "in": [
+        "north-america",
+        "europe-and-north-asia"
+       ]
       },
       {
        "kind": "broadleaf-cenozoic",
        "many": [
         900,
         5400
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -14878,8 +15138,7 @@
         5000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ],
        "from": -5000000
       },
@@ -14999,8 +15258,7 @@
         4000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ],
        "from": -5000000
       },
@@ -15267,8 +15525,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -15679,8 +15936,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -15823,6 +16079,11 @@
        "many": [
         4600,
         20000
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -15939,8 +16200,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -16072,6 +16332,11 @@
        "many": [
         84,
         2500
+       ],
+       "in": [
+        "north-america",
+        "europe-and-north-asia",
+        "south-asia"
        ]
       },
       {
@@ -16378,8 +16643,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -16777,8 +17041,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -16961,8 +17224,7 @@
         10000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -17317,8 +17579,7 @@
         5000
        ],
        "in": [
-        "australia",
-        "pacific"
+        "australia"
        ]
       },
       {
@@ -20004,7 +20265,7 @@
   {
    "id": "gorgonopsid",
    "name": "Inostrancevia",
-   "latin": "Inostrancevia",
+   "latin": "Gorgonopsia",
    "shape": "four-legs",
    "high": [
     0.8,

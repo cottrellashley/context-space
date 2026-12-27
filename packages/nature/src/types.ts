@@ -55,7 +55,9 @@ export type Realm =
   | 'south-asia'
   | 'australia'
   | 'pacific'
-  | 'antarctica';
+  | 'antarctica'
+  | Ocean;
+export type Ocean = 'atlantic' | 'indian-ocean' | 'pacific-ocean';
 
 /** What the ground is covered with. Each cover has its own mixture of kinds. */
 export type Cover =
@@ -111,6 +113,8 @@ export interface Holds {
   readonly many: Range;
   /** The only realms where it is found. Left out where it is everywhere in this setting. */
   readonly in?: readonly Realm[];
+  /** The only half of the Earth where it is found. */
+  readonly half?: 'north' | 'south';
   /** The years in which it is found there, where they are not those of the setting. */
   readonly from?: number;
   readonly to?: number;

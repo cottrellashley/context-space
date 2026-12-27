@@ -1,4 +1,4 @@
-import type { Cover, Holds, Kind, Realm, Setting, Where, Zone } from './types.ts';
+import type { Cover, Holds, Kind, Ocean, Realm, Setting, Where, Zone } from './types.ts';
 
 /** Where the kinds of country lie. See tools/nature/zones.py for how a row is written. */
 export interface Zones {
@@ -52,6 +52,14 @@ export function zoneAt(z: Zones, lon: number, lat: number): { zone: Zone; realm:
   return undefined;
 }
 
+/** Which ocean a spot at sea is in, roughly. Central America is taken as a straight line. */
+export function oceanAt(lon: number, lat: number): Ocean {
+  const west = lat > 9 ? (lat < 18 ? -98 + ((18 - lat) * 20) / 9 : -98) : -70;
+  if (lon > west && lon < (lat > 30 ? 42 : 20)) return 'atlantic';
+  if (lon >= 20 && lon < (lat < -10 ? 147 : 100) && lat < 30) return 'indian-ocean';
+  return 'pacific-ocean';
+}
+
 /** How large a place a setting is for, in square metres, so that the smallest can be taken. Nothing if it is not for here. */
 function room(w: Where, s: Spot, land: boolean, zone: Zone | undefined): number | undefined {
   if ('at' in w) return apart(w.at, [s.lon, s.lat]) <= w.within ? Math.PI * w.within ** 2 : undefined;
@@ -81,8 +89,13 @@ export function settingAt(t: Tables, s: Spot): Found | undefined {
   }
   if (!best) return undefined;
   const wide = least >= 1e14;
+  const realm: Realm = here?.realm ?? oceanAt(s.lon, s.lat);
+  const half = (s.laid ?? s.lat) < 0 ? 'south' : 'north';
+  // the oceans of an older age were not those of today, so nothing is said about them
+  const oceans = (h: Holds): boolean => !!h.in?.some((r) => r === 'atlantic' || r.endsWith('-ocean'));
   const lives = (h: Holds): boolean =>
-    (!h.in || !here || h.in.includes(here.realm)) &&
+    (!h.in || (!here && !oceans(h)) || h.in.includes(realm)) &&
+    (!h.half || h.half === half) &&
     s.year >= (h.from ?? Number.NEGATIVE_INFINITY) &&
     s.year < (h.to ?? Number.POSITIVE_INFINITY);
   // what is written for a whole belt or country has its winter in January
@@ -108,6 +121,9 @@ const LIKE: Partial<Record<Cover, 'wood' | 'field' | 'town' | 'water'>> = {
   river: 'water',
   sea: 'water',
 };
+/** What one goes into where nothing stands. */
+const MADE: Readonly<Record<string, string>> = { mud: 'soil', granite: 'rock', schist: 'rock', 'sea-water': 'water' };
+const TREES = new Set(['broadleaf', 'conifer', 'palm', 'tree-fern']);
 const BUILT = new Set(['house', 'fence', 'tent']);
 type Pair = readonly [number, number];
 /** The middle of a range by even shares, so that one large number does not decide it. */
@@ -154,6 +170,7 @@ export function rulesFor(t: Tables, found: Found) {
           return {
             cover: p.cover,
             ...(like ? { like } : {}),
+            made: MADE[p.ground] ?? p.ground,
             share: placed.has(p.cover) ? 0 : p.share,
             wide: middle(p.across),
             // with no water drawn, the low ground is where the wet places are
@@ -176,6 +193,8 @@ export function rulesFor(t: Tables, found: Found) {
             grows: k.grows,
             ...(k.moves ? { moves: k.moves } : {}),
             ...(BUILT.has(k.shape) ? { built: true } : {}),
+            // the widest view in which one of them may stand for the rest
+            ...(TREES.has(k.shape) ? { across: 4e6 } : k.shape === 'house' ? { across: 6e4 } : {}),
             ...(k.made[0] ? { made: k.made[0] } : {}),
           },
         ]),

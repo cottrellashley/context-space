@@ -631,7 +631,7 @@
     "usgs-nj-sequences",
     "kpg-date"
    ],
-   "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
+   "note": "The late Maastrichtian beds of New Jersey, which begin some 15 to 25 km southeast of the city, are all marine, laid in middle to outer shelf water. No beach of that age survives nearer in, for later rivers wore it off. So the shore was at or inland of the city or very close to it, and moved with the sea level. Dry land under the city at every moment is not established, and shallow sea there is quite possible. Drawn as a coast with part of it under water. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The inland sea was drawing back by this time and may have let animals cross, but when is poorly known. A possible horned dinosaur tooth in Mississippi hints at it. Tyrannosaurus and Triceratops are left out, as nothing shows them here. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures.  The sea is set at 70 metres above today, which fits the local rocks. World curves give up to about 220, and the two are not settled.",
    "lines": [
     {
      "id": "warm-sea",
@@ -946,7 +946,7 @@
     "edelman-2021",
     "miller-2010-kpg"
    ],
-   "note": "That this was open shelf is certain from the Navesink, New Egypt and Tinton beds and from cores. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. "
+   "note": "That this was open shelf is certain from the Navesink, New Egypt and Tinton beds and from cores. Sea level is a middle value in a wide range, about 50 to over 150 m above today, from general knowledge; it swung by more than 25 m within about a million years. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures.  The sea is set at 70 metres above today, which fits the local rocks. World curves give up to about 220, and the two are not settled."
   },
   {
    "id": "after-the-impact",
@@ -1304,7 +1304,7 @@
     "fna-history",
     "known"
    ],
-   "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures. ",
+   "note": "Carried over from western North America, where ferns come first above the boundary. One review holds that land plants as a whole lost less than sea life, so the change may have been milder here, farther from the best-studied sites. The impact is put at 66.052 million years ago, plus or minus 0.043 with all errors, so year -66050000 in round figures.  The sea is set at 70 metres above today, which fits the local rocks. World curves give up to about 220, and the two are not settled.",
    "lines": [
     {
      "id": "warm-sea",
@@ -2532,7 +2532,7 @@
     "wood"
    ],
    "look": "From afar a round tuft on a bare pole. Near by, stiff fans split into rays and a skirt of dead leaves.",
-   "say": "Palms say that winters here were mild. Today wild ones stop about 650 kilometres farther south on this coast.",
+   "say": "Palms say that winters here were mild. Today wild ones stop about 400 kilometres farther south on this coast.",
    "sure": "modelled",
    "sources": [
     "fna-history",
@@ -2995,7 +2995,7 @@
   {
    "id": "pycnodonte-oyster",
    "name": "oyster",
-   "latin": "Pycnodonte dissimilaris",
+   "latin": "Pycnodonte",
    "shape": "shell",
    "high": [
     0.03,
@@ -3033,7 +3033,7 @@
     "edelman-2021",
     "known"
    ],
-   "note": "Found in New Jersey rocks of the right age. The most common animal in a careful one square metre dig. The shape list has none for shellfish. How long it lives, grows and how fast it goes: carried over from living relatives, a guess."
+   "note": "Found in New Jersey rocks of the right age. The most common animal in a careful one square metre dig. The shape list has none for shellfish. How long it lives, grows and how fast it goes: carried over from living relatives, a guess. The species before the impact was mostly P. convexa, and after it P. dissimilaris."
   },
   {
    "id": "hoploparia-lobster",
