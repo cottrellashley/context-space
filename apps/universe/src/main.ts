@@ -1608,13 +1608,13 @@ function layMap(): void {
   const over = beside ? rest * 0.1 : 0;
   $('#open').style.setProperty('--map-over', `${over && over + 10}px`);
   // and how much of the corner of each world it takes when one is below the other, for the words to go round it
-  const taken = above && phone ? [rest + 18, rest * 0.43 + 8] : [0, 0];
+  const taken = above && phone ? [rest + 18, rest * 0.465 + 8] : [0, 0];
   $('#open').style.setProperty('--map-corner-w', `${taken[0]}px`);
   $('#open').style.setProperty('--map-corner-h', `${taken[1]}px`);
   map.room = {
     ...{ where: 'universe', rest, full },
     right: beside ? Math.min(here.right - all.left + over, w - 14) : w - (phone ? 10 : 22),
-    foot: above && phone ? here.top - all.top + rest * 0.43 : height - (phone ? 130 : 106),
+    foot: above && phone ? here.top - all.top + rest * 0.465 : height - (phone ? 130 : 106),
   };
 }
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
@@ -1640,9 +1640,18 @@ addEventListener('popstate', () => {
   side.came();
 });
 
+/** A rule that is not about the universe lies outside the circle on the small map, and is mathematics like any other. */
+const onChart = (id: string): string => {
+  const rule = isRule(id.slice(5)) ? ruleOf(id.slice(5)) : undefined;
+  return rule && !inCircle(rule) ? inMind('mathematics') : id;
+};
 /** What is on the page when the Earth is so near that it is the ground, or something that lives there, or what that is made of. */
 function nearType(across: number): string | undefined {
-  if (eye.trip || eye.place.id !== 'earth' || (universe.state.picked ?? 'earth') !== 'earth')
+  if (
+    (eye.trip && eye.trip.to !== 'earth') ||
+    eye.place.id !== 'earth' ||
+    (universe.state.picked ?? 'earth') !== 'earth'
+  )
     return undefined;
   if (across > 2e5) return undefined;
   if (across > 3e-3) return 'lands';
@@ -1658,7 +1667,7 @@ function tell(dt = 0): void {
   const across = (eye.high * shorter()) / focal;
   map.show({
     // what is held stays chosen, even while the view opens wide because it has not been made yet
-    at: reads
+    at: (reads
       ? [inMind(reads.subject ?? ''), inMind(fieldOf(reads.subject ?? '')?.id ?? '')]
       : [
           universe.state.picked ?? '',
@@ -1667,7 +1676,8 @@ function tell(dt = 0): void {
           ...(divide.want > 0 && mind.view.on
             ? [inMind(mind.view.on), inMind(fieldOf(mind.view.on)?.id ?? '')]
             : []),
-        ],
+        ]
+    ).map(onChart),
     across,
     on: reads ? undefined : nearType(across),
     world: reads
