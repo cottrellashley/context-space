@@ -41,6 +41,11 @@ export interface Tile {
    */
   readonly since: Float64Array;
   readonly until: Float64Array;
+  /**
+   * Two for each entry: from when to when it was there for certain, in seconds from the epoch. Before the first and after
+   * the second it was perhaps there, and it is shown as such. Left out if all ends are known.
+   */
+  readonly surely?: Float64Array;
   /** The widest view in which this one is still shown. The most important come first. */
   readonly widestOf: Float32Array;
   /** To find the record again. */

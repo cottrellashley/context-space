@@ -1,0 +1,35 @@
+{
+  "archinal-2018": {
+    "title": "Report of the IAU Working Group on Cartographic Coordinates and Rotational Elements: 2015",
+    "by": "B. A. Archinal and others",
+    "url": "https://doi.org/10.1007/s10569-017-9805-5"
+  },
+  "gough-1981": {
+    "title": "Solar interior structure and luminosity variations",
+    "by": "D. O. Gough",
+    "url": "https://doi.org/10.1007/BF00151270"
+  },
+  "gravity-2019": {
+    "title": "A geometric distance measurement to the Galactic center black hole with 0.3% uncertainty",
+    "by": "GRAVITY Collaboration",
+    "url": "https://arxiv.org/abs/1904.05721"
+  },
+  "meeus-1998": {
+    "title": "Astronomical Algorithms, second edition",
+    "by": "Jean Meeus"
+  },
+  "planck-2018": {
+    "title": "Planck 2018 results. VI. Cosmological parameters",
+    "by": "Planck Collaboration",
+    "url": "https://arxiv.org/abs/1807.06209"
+  },
+  "standish-approx-pos": {
+    "title": "Approximate Positions of the Planets",
+    "by": "E. M. Standish, Jet Propulsion Laboratory",
+    "url": "https://ssd.jpl.nasa.gov/planets/approx_pos.html"
+  },
+  "wgs84": {
+    "title": "Department of Defense World Geodetic System 1984, TR8350.2",
+    "by": "National Imagery and Mapping Agency"
+  }
+}

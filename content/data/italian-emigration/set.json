@@ -1,0 +1,101 @@
+{
+  "format": "set@1",
+  "name": "People who left Italy, 1876 to 1913",
+  "about": "How many people left each province of Italy in each year, and where they went.",
+  "subjects": [
+    "migration"
+  ],
+  "source": {
+    "title": "A provincial panel dataset of Italian historical mass migration by foreign destination and occupational sector (1876–1913)",
+    "by": "Andrea Gentili",
+    "url": "https://zenodo.org/records/23478963",
+    "licence": "CC-BY-4.0",
+    "read": "2026-12-27"
+  },
+  "mind": "The numbers were copied from the yearly reports of the Italian ministry. Its author filled gaps in the destinations by drawing a straight line between years. The column with the total does not agree with the destinations in later years, so it is not used. A country is where it lies today.",
+  "rows": {
+    "fetch": "https://zenodo.org/api/records/23478963/files/Italian_Migration_1876_1913_English_Panel.csv/content",
+    "sha256": "027552570eed4b957b92966d0fc7f90d8d9de8c9e7d1bda1f2db32bc6052b4b0"
+  },
+  "melt": {
+    "columns": "Dest_*",
+    "name": "destination",
+    "value": "people"
+  },
+  "words": {
+    "called": {
+      "Dest_Austria": "Austria",
+      "Dest_Hungary": "Hungary",
+      "Dest_Switzerland": "Switzerland",
+      "Dest_Germany": "Germany",
+      "Dest_France": "France",
+      "Dest_Belgium_Netherlands": "Belgium and the Netherlands",
+      "Dest_Spain_Portugal": "Spain and Portugal",
+      "Dest_Great_Britain": "Great Britain",
+      "Dest_Scandinavia": "Scandinavia",
+      "Dest_Russia": "Russia",
+      "Dest_Balkans_European_Turkey": "the Balkans",
+      "Dest_Other_Europe": "other parts of Europe",
+      "Dest_Algeria": "Algeria",
+      "Dest_Egypt": "Egypt",
+      "Dest_Tunisia": "Tunisia",
+      "Dest_Other_Africa": "other parts of Africa",
+      "Dest_Argentina": "Argentina",
+      "Dest_Uruguay": "Uruguay",
+      "Dest_Paraguay": "Paraguay",
+      "Dest_Brazil": "Brazil",
+      "Dest_Colombia_Venezuela": "Colombia and Venezuela",
+      "Dest_Chile_Peru": "Chile and Peru",
+      "Dest_West_Indies_Antilles": "the West Indies",
+      "Dest_Mexico_Central_America": "Mexico and Central America",
+      "Dest_United_States": "the United States",
+      "Dest_Canada": "Canada",
+      "Dest_Other_Americas": "other parts of the Americas",
+      "Dest_Asia": "Asia",
+      "Dest_Oceania": "Oceania"
+    },
+    "lies in": {
+      "Dest_Austria": "countries/austria",
+      "Dest_Hungary": "countries/hungary",
+      "Dest_Switzerland": "countries/switzerland",
+      "Dest_Germany": "countries/germany",
+      "Dest_France": "countries/france",
+      "Dest_Great_Britain": "countries/united-kingdom",
+      "Dest_Russia": "countries/russia",
+      "Dest_Algeria": "countries/algeria",
+      "Dest_Egypt": "countries/egypt",
+      "Dest_Tunisia": "countries/tunisia",
+      "Dest_Argentina": "countries/argentina",
+      "Dest_Uruguay": "countries/uruguay",
+      "Dest_Paraguay": "countries/paraguay",
+      "Dest_Brazil": "countries/brazil",
+      "Dest_United_States": "countries/united-states-of-america",
+      "Dest_Canada": "countries/canada"
+    }
+  },
+  "only": "people > 0",
+  "thing": {
+    "id": "{Province} {destination|called}",
+    "kind": "migration",
+    "name": "From {Province} to {destination|called}",
+    "sure": "worked out",
+    "where": {
+      "from": "italian-provinces/{Province|name}",
+      "to": "{destination|lies in}"
+    },
+    "when": "{Year}",
+    "counts": {
+      "of": "emigrants",
+      "is": "{people}"
+    }
+  },
+  "proofs": [
+    {
+      "say": "Everybody who left in these years",
+      "sum": "people",
+      "is": 13680870,
+      "within": 0,
+      "url": "https://zenodo.org/records/23478963"
+    }
+  ]
+}

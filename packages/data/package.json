@@ -1,0 +1,8 @@
+{
+  "name": "@hkp/data",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Finds what is near an event: a place, a scale and a time. Reads files and draws nothing.",
+  "exports": { ".": "./src/index.ts", "./make": "./src/make.ts" }
+}

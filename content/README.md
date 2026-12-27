@@ -5,6 +5,7 @@ Everything a person can meet in the universe is in one of these folders. To add 
 | Folder | One folder or file for each | What it needs |
 | --- | --- | --- |
 | `data` | set of data | Rows, a source, and what the columns mean |
+| `fields` | measured map of a globe | How the numbers lie in the file, and a source |
 | `assets` | thing | A record, and its model or baked states if it has them |
 | `forms` | way of showing a kind of thing | A description and functions in WGSL |
 | `frames` | place that other places are told in | One JSON file |
