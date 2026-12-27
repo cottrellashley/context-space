@@ -1,0 +1,55 @@
+/** What every kind of part shares: what it is drawn into, and what it is made with. */
+import type { Form } from '@hkp/contract';
+import type { Files } from './shape.ts';
+import { faultsOf, type Shader } from './words.ts';
+
+/** The pictures that a solid is laid down in. See `layers.wgsl`. */
+export const LAYERS: readonly GPUTextureFormat[] = ['rgba8unorm-srgb', 'rg16float', 'rgba8unorm', 'r32uint'];
+export const DEPTH: GPUTextureFormat = 'depth32float';
+/** What is laid down for a plate, before its outlines are found. See `Raw` in the same file. */
+export const RAW: readonly GPUTextureFormat[] = [
+  ...(['rgba8unorm-srgb', 'rg16float', 'r32uint', 'r32float', 'rg8unorm', 'rgba16uint'] as const),
+];
+/** What the lamp sees, and what is seen from straight above. */
+export const SHADES: GPUTextureFormat = 'depth16unorm';
+
+/**
+ * What something is laid down for: the screen, a plate, what the lamp sees, what is seen from straight above, or the
+ * finished page that strokes and points of light are laid over.
+ */
+export type For = 'screen' | 'plate' | 'lamp' | 'above' | 'over';
+
+/** What all brushes of a painter share. */
+export interface Tray {
+  readonly device: GPUDevice;
+  /** How many metres the finest dot is wide. */
+  readonly finest: number;
+  /** For the picture as a whole. */
+  readonly room: GPUBindGroupLayout;
+  /** For one thing in it. */
+  readonly thing: GPUBindGroupLayout;
+}
+
+/** What a part is made with. */
+export interface Making {
+  readonly tray: Tray;
+  readonly form: Form;
+  /** What its pipelines are given: the room, the thing, and the lists of the form. */
+  readonly layout: GPUPipelineLayout;
+  readonly files: Files;
+}
+
+/** One part of a form, ready to draw. */
+export interface PartOnChip {
+  readonly bytes: number;
+  /** Draws it, if it is seen in a picture of this kind. The room, the thing and the lists of the form are bound already. */
+  draw(pass: GPURenderPassEncoder, to: For): void;
+}
+
+/** Compiles a shader, and says what is wrong in the lines of the file that it is in. */
+export const compiled = async (device: GPUDevice, shader: Shader): Promise<GPUShaderModule> => {
+  const module = device.createShaderModule({ code: shader.code });
+  const faults = faultsOf(shader, await module.getCompilationInfo());
+  if (faults.length) throw new Error(faults.join('\n'));
+  return module;
+};

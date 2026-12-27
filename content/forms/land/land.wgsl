@@ -5,7 +5,9 @@ fn height(at: Ground) -> f32 {
   let high = rise(at);
   if (high < 1.0 || at.step > 6.0) { return high; }
   let slope = lie_of(at).slope;
-  let here = Ground(at.up, at.lon, at.lat, at.metres, at.step, high, at.up);
+  var here = at;
+  here.height = high;
+  here.normal = at.up;
   return high + grown_at(here, cover_at(here, slope), slope).high;
 }
 

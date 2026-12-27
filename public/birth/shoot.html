@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><canvas id=c></canvas><script type=module>
+import { makeLook } from './look.js';
+window.shoot = async (j) => {
+  const t0 = performance.now(); const L = window.L ??= await makeLook(document.getElementById('c'), { grab: true, share: j.share ?? 1, grid: j.grid });
+  L.resize(j.w, j.h); L.restart();
+  for (let i = 0; i < (j.n ?? 4); i++) { L.frame(j.years + i * (j.step ?? 0), j.view, 1 + i * 0.016, { still: true, hold: !j.step, ...j.knobs }); await L.dev.queue.onSubmittedWorkDone(); }
+  const im = await L.grab(); const c = new OffscreenCanvas(j.w, j.h); c.getContext('2d').putImageData(im, 0, 0);
+  const b = await c.convertToBlob({ type: 'image/png' }); const a = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < a.length; i += 8192) s += String.fromCharCode(...a.subarray(i, i + 8192));
+  return { png: btoa(s), ms: performance.now() - t0, errors: L.errors };
+};
+</script>

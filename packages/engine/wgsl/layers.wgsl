@@ -36,6 +36,17 @@ fn named(number: u32, part: u32, hand: u32, rough: f32, through: f32, lit: f32, 
   return ((number % 63u + 1u) << 26u) | (((mixed_ ^ (mixed_ >> 11u)) >> 6u) & 0x3ff0000u) | (hand & 7u)
     | (sixteenth(rough) << 3u) | (sixteenth(through) << 7u) | (sixteenth(lit) << 11u) | (select(0u, 1u, lined) << 15u);
 }
+/// The hand of what glows. It has all its light already, and `colour` holds that and not what the thing is made of.
+const GLOWS = 7u;
+
+/// Any light in four numbers of 8 bits: its colour, and how strong it is in doublings. `odd` is a number from 0 to 1 of the
+/// pixel's own, so that no steps are seen.
+fn light_in(light: vec3f, odd: f32) -> vec4f {
+  let most = max(max(light.r, light.g), max(light.b, 1e-6));
+  return vec4f(light / most, (log2(most) + 14.0) / 28.0 + (odd - 0.5) / 255.0);
+}
+fn light_out(v: vec4f) -> vec3f { return v.rgb * exp2(v.a * 28.0 - 14.0); }
+
 fn sixteenth(x: f32) -> u32 { return u32(clamp(x, 0.0, 1.0) * 15.0 + 0.5); }
 fn hand_of(what: u32) -> u32 { return what & 7u; }
 fn rough_of(what: u32) -> f32 { return f32((what >> 3u) & 15u) / 15.0; }

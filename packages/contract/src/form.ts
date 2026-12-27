@@ -53,6 +53,8 @@ export interface Form {
    */
   readonly reach?: number;
 
+  /** What was measured of the globe, for a form that draws its ground. */
+  readonly maps?: Readonly<{ [name: string]: Measured }>;
   readonly pictures?: Readonly<{ [name: string]: Picture }>;
   readonly lists?: Readonly<{ [name: string]: List }>;
   /** Pictures and lists that are worked out on the graphics chip, in this order. */
@@ -73,6 +75,30 @@ export interface Ask {
   readonly usual?: number;
   readonly least?: number;
   readonly most?: number;
+}
+
+/**
+ * A measured map of a globe, such as its heights. Nobody names a file: the engine looks for the maps that say this of the
+ * globe at the date, and fetches of them what the view needs.
+ *
+ * The shaders of a `ground` get functions with the name that it has here. If that is `rise`, then
+ *
+ * - `rise(at)` is what the map says at a spot.
+ * - `rise_slope(at)` is how much that changes for each metre to the east and to the north, if the map has one number for each
+ *   place.
+ * - `rise_ago(at)` is how many years ago the ground there was made anew, if there is a map that is `since`.
+ */
+export interface Measured {
+  /** What was measured, in the words of the map: `height`, `colour`. */
+  readonly of: string;
+  /** What it says where nobody measured: a number, or one for each number that the map has. */
+  readonly usual: number | readonly number[];
+  /**
+   * What another map is `of`, which has the same dates. It says for each place how many years before its own date the ground
+   * there was made anew, by a crater or by a fire. Each place then goes over from one date to the next at its own moment.
+   * Without it all places go over evenly, which is wrong for whatever comes at once.
+   */
+  readonly since?: string;
 }
 
 /** What `state` is given about the thing. */
@@ -149,7 +175,8 @@ export type Picture = Keyed & {
  * from a file, from a step, or from code that makes them once.
  */
 export type List = Keyed & {
-  readonly of: Kind;
+  /** The last two are for numbers that are packed closer, such as two of 16 bits in one of 32. */
+  readonly of: Kind | 'vec2u' | 'vec4u';
   readonly count: number;
 } & (FileRef | { readonly step: true } | { readonly make: () => Float32Array | Uint32Array });
 
@@ -228,11 +255,23 @@ export interface Volume extends Common {
   readonly within: { readonly ball: number } | { readonly box: readonly [number, number, number] };
 }
 
-/** The face of a globe. `fn height(at: Ground) -> f32` in metres, and `fn ground(at: Ground) -> Surface`. */
+/**
+ * The face of a globe. `fn height(at: Ground) -> f32` says how high it is, in metres, and `fn ground(at: Ground) -> Surface` what
+ * it is made of.
+ *
+ * `fn slope(at: Ground) -> vec2f` may say how much the height changes for each metre to the east and to the north. If the
+ * height is that of a map called `rise`, that is `rise_slope(at)`, which is exact and costs nothing. Without it the engine
+ * asks for the height at three more spots.
+ */
 export interface Ground extends Common, Clear {
   readonly draw: 'ground';
   /** The lowest and the highest that `height` can give, in metres. */
   readonly between: readonly [low: number, high: number];
+  /**
+   * The name of the map that `height` goes by, and how far from it `height` ever is, in metres. High ground is seen far
+   * from where it stands. With this the engine knows for each place how far, and need not ask everywhere.
+   */
+  readonly follows?: readonly [map: string, within: number];
 }
 
 /** Something that lies on the ground, such as a border or a field of numbers. `fn layer(at: Ground, below: Surface) -> Surface`. */
@@ -262,7 +301,8 @@ export interface Air extends Common {
  * - `fn path(bit: Bit, after: f32) -> Way` says where a bit is. A bit on a sheet was at its place there, `bit.at`, once.
  *   `after` counts the years from then. For a bit that was kept it counts from now. It is less than 0 for the time before.
  * - `fn stay(bit: Bit) -> f32` says how many years a bit on a sheet may be followed before a new one takes its place. Let it
- *   be long enough for a good stroke, and short enough that what goes round quicker inside is not wound up.
+ *   be long enough for a good stroke, and short enough that what goes round quicker inside is not wound up. For a bit that
+ *   was kept it says how many years long its stroke is.
  */
 export interface Strokes extends Common {
   readonly draw: 'strokes';

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { type Form, metres, moment, type Record as Thing, yearOf } from '@hkp/contract';
@@ -22,6 +22,11 @@ interface Body {
   size?: readonly [number, number, number];
   known?: readonly string[];
   guessed?: readonly string[];
+  /** The same two for a thing that somebody measured or computed: where it came from, and what was chosen. */
+  measured?: readonly string[];
+  computed?: readonly string[];
+  disputes?: readonly unknown[];
+  chosen?: readonly string[];
   /** How sure each side is, and the inside. A side that nobody knows is still modelled, and said to be a guess. */
   sides?: Readonly<Record<string, string>>;
 }
@@ -82,13 +87,17 @@ export async function check(folder: string): Promise<Wrong[]> {
   }
 
   // 4. what is known and what is a guess
-  if (!body.known?.length) no(4, 'It does not say what is known. Put sentences under "known" in its body.');
-  if (!body.guessed?.length)
+  const { known, measured, computed, disputes, guessed, chosen } = body;
+  if (![known, measured, computed, disputes].some((l) => l?.length))
+    no(4, 'It does not say what is known. Put sentences under "known" in its body.');
+  if (!guessed?.length && !chosen?.length)
     no(4, 'It does not say what is guessed. If nothing is, say so in one sentence under "guessed".');
 
-  // land, water and air have no model. A form draws them, from numbers that change through time
-  if (a.form) {
-    for (const says of await byForm(a)) no(10, says);
+  // land, water and worlds have no model. A form draws them, from numbers that change through time
+  const drawn = a.files?.model ? undefined : await formOf(a);
+  if (a.form || drawn) {
+    if (!drawn) no(10, `There is no form "${a.form}" in content/forms.`);
+    else for (const says of byForm(a, drawn)) no(10, says);
     return wrong;
   }
 
@@ -229,12 +238,21 @@ export async function check(folder: string): Promise<Wrong[]> {
   return wrong;
 }
 
-/** What is wrong with a thing that a form draws: whether there is such a form, and whether it gets the numbers it asks for. */
-async function byForm(a: Thing): Promise<string[]> {
-  const file = join(import.meta.dirname, `../../content/forms/${a.form}/form.ts`);
-  if (!existsSync(file)) return [`There is no form "${a.form}" in content/forms.`];
-  const { default: form } = (await import(pathToFileURL(file).href)) as { default?: Form };
-  const asks = Object.entries(form?.asks ?? {});
+/** The form that a record names, or else the one for its kind. */
+async function formOf(a: Thing): Promise<Form | undefined> {
+  const all = join(import.meta.dirname, '../../content/forms');
+  for (const name of a.form ? [a.form] : readdirSync(all)) {
+    const file = ['form.ts', `${name}.ts`].map((n) => join(all, name, n)).find(existsSync);
+    if (!file) continue;
+    const { default: form } = (await import(pathToFileURL(file).href)) as { default?: Form };
+    if (form && (a.form || form.draws?.includes(a.kind))) return form;
+  }
+  return undefined;
+}
+
+/** What is wrong with a thing that a form draws: whether the form gets the numbers it asks for. */
+function byForm(a: Thing, form: Form): string[] {
+  const asks = Object.entries(form.asks ?? {});
   const has = a.numbers ?? {};
   return [
     ...asks
@@ -242,7 +260,7 @@ async function byForm(a: Thing): Promise<string[]> {
       .map(([k, q]) => `It has no number "${k}". ${q.about}.`),
     ...Object.keys(has)
       .filter((k) => !asks.some(([n]) => n === k))
-      .map((k) => `The form "${a.form}" does not know the number "${k}".`),
+      .map((k) => `The form "${form.id}" does not know the number "${k}".`),
     ...asks.flatMap(([k, { least = Number.NEGATIVE_INFINITY, most = Number.POSITIVE_INFINITY }]) => {
       const track = has[k];
       if (track === undefined) return [];

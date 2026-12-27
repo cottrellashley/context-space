@@ -3,10 +3,10 @@ import { into, long, unit } from '../maths.ts';
 import { DOTS, SPARE } from '../page/page.ts';
 import { type Keeps, type Left, NOTHING_LEFT, Plates, type Shown } from '../page/plates.ts';
 import { clipOf, type Room } from '../where/room.ts';
-import { compiled, DEPTH, type For, LAYERS, type Tray } from './brush.ts';
 import type { Pace } from './budget.ts';
 import { chanceOnChip, paperAt } from './chance.ts';
 import type { Drawn } from './drawn.ts';
+import { compiled, DEPTH, type For, LAYERS, SHADES, type Tray } from './part.ts';
 import { Row } from './row.ts';
 import { Timer } from './timer.ts';
 import { inkShader, structsOf } from './words.ts';
@@ -44,7 +44,6 @@ export interface Picture {
 const PACE: Pace = { most: 4, next: 1 };
 /** How many dots the pictures of the shade are wide. */
 const SHADE = 2048;
-const SHADES: GPUTextureFormat = 'depth16unorm';
 
 /**
  * Draws pictures. A picture follows from what it is given, and from nothing else. Near the ground it may keep what it has
@@ -67,6 +66,7 @@ export class Painter {
   #layers: readonly GPUTexture[] = [];
   #depth?: GPUTexture;
   #laid?: GPUBindGroup;
+  #last?: readonly [GPUBindGroup, GPUBindGroup];
   readonly #compare: GPUSampler;
   /** How many bytes the pictures take that are as large as the screen. */
   bytes = 0;
@@ -160,6 +160,11 @@ export class Painter {
     return this.#depth ? [...this.#layers, this.#depth] : [];
   }
 
+  /** What the last picture was drawn with, for whoever draws over it: its room, and its things. Both begin at 0. */
+  get sets(): readonly [room: GPUBindGroup, things: GPUBindGroup] | undefined {
+    return this.#last;
+  }
+
   /** From now on it keeps the page near the ground in plates, or no longer if nothing is given. */
   async keep(keeps?: Keeps): Promise<void> {
     const next = keeps && (await Plates.make(this.tray, keeps, this.#structs));
@@ -213,6 +218,7 @@ export class Painter {
     // for the shade of the next date
     const coming = shown?.next ? write(later, FIRST) : [];
     const [rooms, all] = [this.#rooms.send(), this.#things.send()];
+    this.#last = [rooms, all];
 
     const encoder = this.#device.createCommandEncoder();
     const lay = (pass: GPURenderPassEncoder, at: number, list: Written, to: For) => {

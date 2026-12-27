@@ -66,13 +66,13 @@ An asset is a folder in `content/assets`. It has a record, a model and the years
 1. **It says what it is.** An id that is the name of its folder, a kind, a name, and one or two plain sentences.
 2. **It says where and when.** A point, how much room it takes, the way it faces, and from when to when.
 3. **It names its sources.** Each is in `content/sources.json`. A model that somebody else made needs a licence that lets us use it.
-4. **It says what is known and what is a guess.** Every asset has both lists. If nothing is guessed, it says so.
+4. **It says what is known and what is a guess.** Every asset has both lists. If nothing is guessed, it says so. For something that was computed, the lists are what was `measured`, what was `computed` and what was `chosen`.
 5. **It is true to size.** Its length, width and height come from a source, and the model agrees with them to 3 in 100.
 6. **Every part has its years.** No part comes before the asset does, and none goes before it came.
 7. **Its shapes are clean.** Faces look outwards. No textures. The name of each material says what it is made of: stone, mudbrick, wood, plaster, tile, metal, earth or cloth.
 8. **It is no heavier than it has to be.** A thing the size of a house has at most a million triangles close by, 400,000 from some way off and 150,000 from far away. The coarser ones are made for you, and the outline has to stay the same.
 9. **It is whole.** It is closed on all sides, so that one never looks into it from outside. Only what it stands on may be open. For its front, back, left, right, top and inside it says how sure we are: `measured`, `worked out`, `disputed` or `guess`. Left and right are those of somebody who stands in its front and looks out.
-10. **Land, water and air bring numbers instead of a model.** They name a form in `content/forms`, and give the numbers that it asks for, each as it changed through time. Rules 1 to 4 hold for them too. The rest are for models.
+10. **Land, water and worlds bring numbers instead of a model.** A form in `content/forms` draws them. It is the one for their kind, unless they name another. They give the numbers that it asks for, each as it changed through time. Rules 1 to 4 hold for them too. The rest are for models.
 
 One rule no program can check: **look at it.** Near and far, early and late, by day and by night. If you would not stop to look at it, it is not finished.
 

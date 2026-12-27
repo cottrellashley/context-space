@@ -141,7 +141,8 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
     open = mix(open, under_sky(p, n, 1), next);
   }
   open *= colour.a;
-  let level = room.sunlight * max(room.sun.z, 0.0) + room.sky;
+  // the ground about lies in the sun by day. On the dark page it is night, or there is no ground
+  let level = room.sunlight * max(room.sun.z, 0.0) * (1.0 - room.night) + room.sky;
   let from_sky = room.sky * (0.62 + 0.38 * n.z) * open;
   // the ground about sends some of it back up
   let from_ground = level * vec3f(0.30, 0.27, 0.22) * (0.5 - 0.5 * n.z) * (0.35 + 0.65 * open);
@@ -149,7 +150,10 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
   let light = room.sunlight * lit * max(turned_, 0.0) + from_sky + from_ground
     + room.sunlight * lit * max(-turned_, 0.0) * through_;
 
-  let c = shown(colour.rgb * light * room.exposure);
+  let glows = hand == GLOWS;
+  let all = select(colour.rgb * light, light_out(colour), glows);
+  // on the dark page light is drawn together, one stop for about every three, so that a dark rock beside a melted one is seen
+  let c = shown(all * pow(max(grey(all), 1e-12), -0.36 * room.night) * room.exposure);
   let tone = grey(c);
   let loose = drift(at.xy);
   let blot = loose.z;
@@ -183,7 +187,8 @@ fn outline(px: vec2i, p: vec3f, n: vec3f, what: u32, shiver: vec2f) -> f32 {
 
   // on the dark page
   let shine = clamp(hue, vec3f(0.0), vec3f(2.2));
-  var dark = NIGHT + shine * step_ * vec3f(0.58, 0.58, 0.62) + 0.006 * tooth;
+  // what glows is painted at full strength, and what is only lit leaves room for the lines
+  var dark = NIGHT + shine * step_ * select(vec3f(0.58, 0.58, 0.62), vec3f(1.12), glows) + 0.006 * tooth;
   dark = mix(dark, mix(CHALK, shine, 0.45) * (0.42 + tone), clamp(line, 0.0, 1.0) * 0.9 * eased(0.0, 0.10, tone + 0.03));
 
   return vec4f(mix(day, dark, night), 1.0);

@@ -110,7 +110,7 @@ struct Surface {
   /// Where the lines of the pen run: along all spots at which this number is the same. It is told in metres, and lines that
   /// follow one another are always as far apart on the screen. Height above the ground gives level lines, as on a map.
   /// The second number is for the lines that cross the first ones in deep shade. It may come from data, and it may change
-  /// with the date. Leave it at `BY_HEIGHT` for level lines.
+  /// with the date. Leave it at `BY_HEIGHT` for level lines, and only the second number at 1e30 for lines that nothing crosses.
   rule: vec2f,
   /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
   hand: u32,
@@ -173,11 +173,15 @@ struct Ground {
   /// Metres from the middle of the globe, less a whole number of 8,192 metres. The same spot always gets the same
   /// numbers, and they are exact enough for a grain of sand. Noise for anything smaller than a hill starts here.
   metres: vec3f,
-  /// How many metres apart the spots are that are being asked for. Leave out what is finer.
+  /// How many metres apart the spots are that are being asked for. Leave out what is finer. Maps do so by themselves, and with
+  /// a larger step they give the mean of a wider patch.
   step: f32,
   /// For `ground` and `layer`: the height that was found, in metres, and the slope as a normal in the axes of the globe.
   height: f32,
   normal: vec3f,
+  /// Where that is on the tiles of the measured maps. Only the engine reads it. To look at a spot beside this one, ask
+  /// for it with `beside`.
+  spot: vec2f,
 }
 
 /// What is seen through something clear, before the clear thing itself is added.
@@ -224,6 +228,9 @@ struct Way {
   at: vec3f,
   /// How much of it is there, 0 to 1.
   here: f32,
+  /// The light that it sends to the eye: its own, and what it throws back. A bit of gas or dust that lies in a volume leaves
+  /// this at 0, and its stroke takes the light of what is there.
+  light: vec3f,
 }
 
 /// The event, who looks, and what lights the thing. The engine sets them before it calls a form.
@@ -243,6 +250,11 @@ var<private> lamp: Lamp;
 //                                 shadow of other things. Close to the lamp it grows with the square of the distance.
 //                                 The shadow that gas throws on itself is for the form to work out
 //   skylight(n: vec3f) -> vec3f   the light of everything else, falling on a surface that faces n
+//
+// And these, for a `ground` and a `layer`:
+//
+//   beside(at: Ground, east: f32, north: f32) -> Ground   the spot so many metres from this one. Stay within a few steps
+//   a function for each of its maps, and one for its slope. See `maps` in `form.ts`
 //
 // And this one, in `seen` only:
 //

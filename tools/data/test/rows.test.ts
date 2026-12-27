@@ -1,6 +1,11 @@
+import { mkdtempSync } from 'node:fs';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
-import { describe, expect, it } from 'vitest';
-import { csv, tableOf, untar } from '../rows.ts';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { bytesOf, copyOf, csv, hashOf, tableOf, untar } from '../rows.ts';
 
 const bytes = (text: string): Uint8Array => new TextEncoder().encode(text);
 const rowsOf = (text: string, name: string) => [...tableOf(bytes(text), name).rows];
@@ -85,4 +90,45 @@ it('takes one file out of a tar', () => {
   expect(new TextDecoder().decode(untar(tar, 'b.txt'))).toBe('two');
   expect(() => untar(tar, 'c.txt')).toThrow('It has a.txt, b.txt');
   expect(gzipSync(tar).length).toBeGreaterThan(0);
+});
+
+describe('a file that has to be fetched', () => {
+  const right = bytes('a,b\n1,2\n');
+  const there = new Map<string, Uint8Array>();
+  let asked: string[] = [];
+  const server = createServer((ask, answer) => {
+    asked.push(ask.url!);
+    const file = there.get(ask.url!);
+    answer.writeHead(file ? 200 : 403).end(file ?? '<p>Not today</p>');
+  });
+  let at = '';
+  beforeAll(async () => {
+    await new Promise<void>((ok) => server.listen(0, ok));
+    at = `http://localhost:${(server.address() as AddressInfo).port}`;
+  });
+  afterAll(() => void server.close());
+
+  const read = async (files: Record<string, Uint8Array>, cache = mkdtempSync(join(tmpdir(), 'rows-'))) => {
+    const rows = { fetch: `${at}/source/table.csv/content`, sha256: hashOf(right) };
+    there.clear();
+    asked = [];
+    if (files.source) there.set('/source/table.csv/content', files.source);
+    if (files.copy) there.set(`/copies/${copyOf(rows)}`, files.copy);
+    const { name } = await bytesOf(rows, '', { cache, copies: `${at}/copies` });
+    return { cache, name, asked: asked.map((a) => a.split('/')[1]) };
+  };
+
+  it('is our own copy if there is one, and is asked for once', async () => {
+    const { cache, ...first } = await read({ copy: right, source: right });
+    expect(first).toEqual({ name: '/source/table.csv', asked: ['copies'] });
+    expect((await read({}, cache)).asked).toEqual([]);
+  });
+  it('is that of the source if our copy is gone, or is not the right one', async () => {
+    expect((await read({ source: right })).asked).toEqual(['copies', 'source']);
+    expect((await read({ copy: bytes('a,b\n1,3\n'), source: right })).asked).toEqual(['copies', 'source']);
+  });
+  it('is never one with another hash, and both answers are told', async () => {
+    const wrong = read({ source: bytes('a,b\n1,3\n') });
+    await expect(wrong).rejects.toThrow(/copies\/\w+\.csv answers 403: Not today\n.*is not the file/);
+  });
 });

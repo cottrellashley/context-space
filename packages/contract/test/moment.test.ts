@@ -40,6 +40,9 @@ describe('a moment', () => {
     expect(moment('1969-07-20 20:17:40')).toEqual({ day: onDate(1969, 7, 20).day, second: 73_060 });
     expect(sinceBang(moment('Bang + 380 kyr'))).toBeCloseTo(380_000, 6);
     expect(moment({ bang: 380_000 })).toEqual(moment('Bang + 380 kyr'));
+    // so long after or before anything else that can be written
+    expect(secondsBetween(moment('4519 Ma'), moment('4519 Ma + 16 hours'))).toBe(57_600);
+    expect(secondsBetween(moment('1969-07-20'), moment('1969-07-20 - 2 days'))).toBe(-172_800);
     expect(moment(onDate(1754))).toEqual(onDate(1754));
   });
 

@@ -3,6 +3,7 @@ export * from './draw/budget.ts';
 export { type Chip, openChip, Trouble } from './draw/chip.ts';
 export * from './draw/drawn.ts';
 export * from './draw/painter.ts';
+export * from './draw/part.ts';
 export { type Files, type Made, withMade } from './draw/shape.ts';
 export * from './draw/timer.ts';
 export * from './light/daylight.ts';

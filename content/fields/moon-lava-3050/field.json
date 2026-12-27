@@ -1,0 +1,41 @@
+{
+  "format": "field@1",
+  "name": "The lava plains of the Moon, 3,050 million years ago",
+  "about": "How much of the ground was covered by lava, from 0 to 1.",
+  "subjects": [
+    "earth"
+  ],
+  "source": {
+    "title": "Craters and basins of the young Moon, laid down in the order of their ages",
+    "url": "https://github.com/cottrellashley/context-space/tree/main/content/assets/moon-blows",
+    "licence": "CC0-1.0",
+    "version": "1",
+    "read": "2026-12-27"
+  },
+  "mind": "Worked out and not measured. Only the great basins and the lava plains lie where they are. All other craters are placed by chance.",
+  "in": "moon",
+  "when": {
+    "from": "3050 Ma",
+    "to": "*"
+  },
+  "of": "lava",
+  "off": 0.02,
+  "step": 0.02,
+  "net": {
+    "made": "content/assets/moon-blows/bake",
+    "file": "moon-blows/lava-3050.raw",
+    "numbers": "u8",
+    "width": 5760,
+    "height": 2880,
+    "lon": [
+      -180,
+      180
+    ],
+    "lat": [
+      90,
+      -90
+    ],
+    "times": 0.004
+  },
+  "grain": "5.5 km"
+}

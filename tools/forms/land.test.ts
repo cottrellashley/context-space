@@ -26,7 +26,13 @@ const code = [
   `fn spot(i: u32) -> Ground {
     let up = normalize(vec3f(0.72, 0.32, 0.61));
     let r = random_of(i, 5u);
-    var at = Ground(up, 24.0, 37.6, vec3f(4100.0, 3300.0, 2700.0), 1.0, 0.0, up);
+    var at: Ground;
+    at.up = up;
+    at.normal = up;
+    at.lon = 24.0;
+    at.lat = 37.6;
+    at.step = 1.0;
+    at.metres = vec3f(4100.0, 3300.0, 2700.0);
     at.metres += (east_at(at) * (r.x - 0.5) + north_at(at) * (r.y - 0.5)) * 6000.0;
     at.height = rise(at);
     return at;
