@@ -26,12 +26,21 @@ It answers three questions.
 
 **Form.** How a kind of thing looks. One form can serve a million records, and one record can have a form of its own.
 
+## What every shader can use
+
+| File | What is in it |
+| --- | --- |
+| [shared.wgsl](wgsl/shared.wgsl) | What the engine tells a form (`now`, `eye`, `lamp`, `state`, `entry`), and what a form gives back |
+| [noise.wgsl](wgsl/noise.wgsl) | Bumps, ridges, cells and swirl that are the same every time, and leave out what is finer than a pixel |
+| [light.wgsl](wgsl/light.wgsl) | The light of hot things, of dust and of smooth faces, and rays through balls and boxes |
+| [time.wgsl](wgsl/time.wgsl) | Movement that can be watched at any pace |
+
 ## The rules
 
 1. **What is drawn follows from the event alone.** Nothing is kept from the picture before. Any date can be opened at once, and it looks the same whichever way a person came.
-2. **What moves too fast for the date is averaged.** `now.shutter` says how many years one picture covers. `now.beat` counts seconds, for swirl and waves only.
+2. **What moves too fast to be seen is averaged, or slowed.** `now.shutter` says how many years one picture covers. `now.beat` counts seconds for waves, flames and swirl. It comes from the date and not from a clock on the wall, so one date always looks the same. When years go by in a second, one beat stands for many seconds. `turning` does the same for what goes round.
 3. **A form works in its own space.** Its middle is the place of the thing, and 1 is its radius or a metre. The engine keeps the true places in 64-bit and gives the form an eye in that space.
-4. **Light is true and linear.** Today's sunlight at the distance of the Earth is 1. No form sets exposure or tone.
+4. **Light is true and linear.** What white chalk sends back in full sunlight at the distance of the Earth is 1, and glow is told in the same measure. No form sets exposure or tone.
 5. **Content imports the contract and nothing else.** A test holds this line.
 
 ## A form, whole
@@ -55,7 +64,7 @@ fn place(v: Vertex) -> vec3f {
 }
 
 fn surface(at: Point) -> Surface {
-  let crust = smoothstep(0.4, 0.6, fbm(at.at * 6.0, at.pixel * 6.0));
+  let crust = smoothstep(-0.1, 0.1, fbm(at.at * 6.0, at.pixel * 6.0));
   var s = plain(vec3f(0.03), at.normal);
   s.glow = blackbody(state.warmth) * (1.0 - crust);
   return s;

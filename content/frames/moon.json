@@ -1,0 +1,49 @@
+{
+  "id": "moon",
+  "name": "The Moon",
+  "in": "earth-moon",
+  "kind": "globe",
+  "radii": [
+    1737400.0,
+    1737400.0
+  ],
+  "across": "70000 km",
+  "time": [
+    "4500 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "383397.8 km",
+    "eccentricity": 0.0549006,
+    "inclination": 5.1453964,
+    "node": 125.0445479,
+    "nearest": 318.3086986,
+    "start": 134.9632012,
+    "days": 27.554549886,
+    "drift": {
+      "node": -1934.1362891,
+      "nearest": 6003.1500178
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      -0.022608914,
+      -0.015480555,
+      0.999624524
+    ],
+    "days": 27.3216617142,
+    "start": 93.922368
+  },
+  "sources": [
+    {
+      "source": "meeus-1998",
+      "where": "chapter 47"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}

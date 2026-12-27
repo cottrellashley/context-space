@@ -33,16 +33,21 @@ export interface View extends Event {
 
 /** An event, and how time runs through it while it is drawn. */
 export interface Now extends Event {
-  /** Years that go by in a second. 0 when time stands still. */
+  /** Years that go by in a second. While time is held still, it is the pace at which it would go on. */
   readonly pace: number;
   /**
-   * Years that this one picture covers, like the shutter of a camera. What moves faster than this is shown as it is on
-   * average: from far away the Earth has no day and no night.
+   * Years that this one picture covers, like the shutter of a camera. 0 while time is held still. What moves faster
+   * than this is shown as it is on average: from far away the Earth has no day and no night.
    */
   readonly shutter: number;
   /**
-   * Seconds. Only for movement that is far too fast for the date, such as swirling gas or waves. It never says where a
-   * thing is or what state it is in, because that comes from the date alone.
+   * Seconds for what moves all the time, such as waves, flames and swirling gas. They come from the date, so one date
+   * always looks the same, and they stop when time is held still. After 4,096 they start again.
    */
   readonly beat: number;
+  /**
+   * How many seconds of the date one beat stands for. In a street that is 1. Where a century goes by in a second, the
+   * waves would be a blur, so there one beat stands for many. It changes in doublings, and the engine blends them.
+   */
+  readonly stands: number;
 }

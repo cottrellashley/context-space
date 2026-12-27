@@ -1,0 +1,49 @@
+{
+  "id": "jupiter",
+  "name": "Jupiter",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    71492000,
+    66854000
+  ],
+  "across": "2859680 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "5.202887 au",
+    "eccentricity": 0.04838624,
+    "inclination": 1.30439695,
+    "node": 100.47390909,
+    "nearest": 274.25457074,
+    "start": 19.66796068,
+    "days": 4333.120580825,
+    "drift": {
+      "node": 0.20469106,
+      "nearest": 0.00783562
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      -0.014602136,
+      -0.035813096,
+      0.99925182
+    ],
+    "days": 0.4135383258,
+    "start": 305.363148
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}

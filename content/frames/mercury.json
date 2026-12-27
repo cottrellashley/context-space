@@ -1,0 +1,49 @@
+{
+  "id": "mercury",
+  "name": "Mercury",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    2440530.0,
+    2438260.0
+  ],
+  "across": "97621 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "0.38709927 au",
+    "eccentricity": 0.20563593,
+    "inclination": 7.00497902,
+    "node": 48.33076593,
+    "nearest": 29.12703035,
+    "start": 174.79252722,
+    "days": 87.969350888,
+    "drift": {
+      "node": -0.12534081,
+      "nearest": 0.2858177
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      0.091377818,
+      -0.08159995,
+      0.992467401
+    ],
+    "days": 58.6461459024,
+    "start": 291.27428
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}

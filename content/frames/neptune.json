@@ -1,0 +1,49 @@
+{
+  "id": "neptune",
+  "name": "Neptune",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    24764000,
+    24341000
+  ],
+  "across": "990560 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "30.06992276 au",
+    "eccentricity": 0.00859048,
+    "inclination": 1.77004347,
+    "node": 131.78422574,
+    "nearest": 273.18053653,
+    "start": 259.91520804,
+    "days": 60100.958670904,
+    "drift": {
+      "node": -0.00508664,
+      "nearest": -0.317328
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      0.355883257,
+      -0.306810305,
+      0.882731298
+    ],
+    "days": 0.6652624999,
+    "start": 225.454811
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}

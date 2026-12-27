@@ -1,0 +1,49 @@
+{
+  "id": "uranus",
+  "name": "Uranus",
+  "in": "solar-system",
+  "kind": "globe",
+  "radii": [
+    25559000,
+    24973000
+  ],
+  "across": "1022360 km",
+  "time": [
+    "4567 Ma",
+    null
+  ],
+  "move": {
+    "kind": "orbit",
+    "half": "19.18916464 au",
+    "eccentricity": 0.04725744,
+    "inclination": 0.77263783,
+    "node": 74.01692503,
+    "nearest": 96.93735127,
+    "start": 142.28382821,
+    "days": 30716.653584865,
+    "drift": {
+      "node": 0.04240589,
+      "nearest": 0.36564692
+    }
+  },
+  "turn": {
+    "kind": "spin",
+    "north": [
+      -0.211999582,
+      -0.967989002,
+      0.1343632
+    ],
+    "days": -0.7183333333,
+    "start": 208.868616
+  },
+  "sources": [
+    {
+      "source": "standish-approx-pos",
+      "where": "table 1"
+    },
+    {
+      "source": "archinal-2018",
+      "where": "tables 1, 2 and 4"
+    }
+  ]
+}
