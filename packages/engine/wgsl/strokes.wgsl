@@ -44,7 +44,8 @@ fn own_number(n: u32) -> f32 {
   let far = length(along);
   let dir = along / max(far, 1e-5);
 
-  let ink = inked(mid.light);
+  let spot = c.xy / c.w;
+  let ink = inked(light_of(mid, spot) * select(1.0, through_gas(mid.at, spot), grey(mid.light) > 0.0));
   let press = ink.w;
   // what hardly moves on the screen leaves no line
   let moving = smoothstep(0.32, 1.6, 2.0 * f32(PIECES) * far / room.fine);

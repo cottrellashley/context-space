@@ -114,7 +114,9 @@ fn stride(at: vec3f, toward: vec3f) -> f32 {
   if (over > 0.0) {
     // the disc gets thicker outwards, so a line that runs outwards may meet it sooner
     let rises = 5.5 * thick_at(r + over) * flat;
-    return max(over / (steep + rises), 0.4 * h) / state.au;
+    // close to the star even the thin gas is bright, and it begins all at once
+    let near = select(1e9, 0.06 * r / max(flat, 0.02), r < 2.0 * state.edge.x);
+    return min(max(over / (steep + rises), 0.4 * h), near) / state.au;
   }
   return min(0.4 * h / max(steep, 0.02), 0.08 * r / max(flat, 0.02)) / state.au;
 }

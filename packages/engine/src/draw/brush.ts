@@ -7,12 +7,16 @@ import {
   type State,
   type Record as Thing,
 } from '@hkp/contract';
-import type { For, Making, PartOnChip, Tray } from './part.ts';
+import { volumeOnChip } from '../gas/volume.ts';
+import type { For, GasSeen, Making, PartOnChip, Ready, Tray } from './part.ts';
 import { penOnChip } from './pens.ts';
+import { fileOf, picturesOnChip } from './pictures.ts';
 import type { Files } from './shape.ts';
+import { sheetOnChip } from './sheet.ts';
 import { solidOnChip } from './solid.ts';
+import { Steps } from './steps.ts';
 import type { Structs } from './struct.ts';
-import { structsOf } from './words.ts';
+import { SHAPES, shapeOf, structsOf } from './words.ts';
 
 /** How each kind of part is drawn. A new kind needs a file of its own, and a line here. */
 const partOnChip = (making: Making, part: Part): Promise<PartOnChip> => {
@@ -23,7 +27,9 @@ const partOnChip = (making: Making, part: Part): Promise<PartOnChip> => {
     case 'sparks':
       return penOnChip(making, part);
     case 'strokes':
-      if ('kept' in part.on) return penOnChip(making, part);
+      return 'kept' in part.on ? penOnChip(making, part) : sheetOnChip(making, part, part.on.sheet);
+    case 'volume':
+      return volumeOnChip(making, part, making.finer);
   }
   throw new Error(`${making.form.id} has a part that the engine cannot draw yet: ${part.draw}.`);
 };
@@ -36,57 +42,87 @@ export class Brush {
   readonly size: number;
   readonly bytes: number;
   readonly #parts: readonly PartOnChip[];
-  /** The lists of the form, for other ways of drawing it. */
-  readonly lists: { readonly layout: GPUBindGroupLayout; readonly set: GPUBindGroup };
+  readonly #steps: Steps | undefined;
+  /** The lists and the pictures of the form. */
+  readonly #own: GPUBindGroup;
 
   private constructor(
     form: Form,
     parts: readonly PartOnChip[],
-    lists: { readonly layout: GPUBindGroupLayout; readonly set: GPUBindGroup },
+    steps: Steps | undefined,
+    own: GPUBindGroup,
     bytes: number,
   ) {
     this.form = form;
     this.structs = structsOf(form);
     this.size = this.structs.get('Its').size;
     this.#parts = parts;
-    this.lists = lists;
+    this.#steps = steps;
+    this.#own = own;
     this.bytes = parts.reduce((sum, p) => sum + p.bytes, bytes);
   }
 
-  /** `named` says which files a record has for the lists of the form. */
+  /**
+   * `named` says which files a record has for the lists and pictures of the form. A form with steps, or with strokes on a
+   * sheet, needs a brush for each thing that is drawn with it, because what they work out is kept in the brush. `finer`
+   * cuts lines of sight through gas into shorter stretches, to see how right they are.
+   */
   static async make(
     tray: Tray,
     form: Form,
     files: Files = noFiles,
     named: Thing['files'] = {},
+    finer = 1,
   ): Promise<Brush> {
     const { device } = tray;
     const names = Object.keys(form.lists ?? {});
-    const layout = device.createBindGroupLayout({
-      entries: names.map((_, binding) => ({
-        ...{ binding, visibility: GPUShaderStage.VERTEX | GPUShaderStage.FRAGMENT },
-        buffer: { type: 'read-only-storage' as const },
-      })),
+    const { VERTEX, FRAGMENT, COMPUTE } = GPUShaderStage;
+    const visibility = VERTEX | FRAGMENT | COMPUTE;
+    const own = device.createBindGroupLayout({
+      entries: [
+        ...names.map((_, binding) => ({
+          ...{ binding, visibility },
+          buffer: { type: 'read-only-storage' as const },
+        })),
+        ...Object.values(form.pictures ?? {}).map((p, i) => ({
+          ...{ binding: names.length + i, visibility },
+          texture: { viewDimension: SHAPES[shapeOf(p)].view },
+        })),
+      ],
     });
     let bytes = 0;
-    const rows = await Promise.all(names.map((name) => rowOf(name, form.lists![name]!, files, named)));
-    const lists = device.createBindGroup({
-      layout,
-      entries: rows.map((row, binding) => {
-        const buffer = device.createBuffer({
-          ...{ size: row.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST },
-        });
-        device.queue.writeBuffer(buffer, 0, row.buffer as ArrayBuffer, row.byteOffset, row.byteLength);
-        bytes += row.byteLength;
-        return { binding, resource: { buffer } };
-      }),
+    const [rows, pictures] = await Promise.all([
+      Promise.all(names.map((name) => rowOf(name, form.lists![name]!, files, named))),
+      picturesOnChip(tray, form, files, named),
+    ]);
+    const buffers = rows.map((row) => {
+      const buffer = device.createBuffer({
+        ...{ size: row.byteLength, usage: GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST },
+      });
+      device.queue.writeBuffer(buffer, 0, row.buffer as ArrayBuffer, row.byteOffset, row.byteLength);
+      bytes += row.byteLength;
+      return buffer;
     });
+    const bind = (filling?: string, last?: GPUTexture) =>
+      device.createBindGroup({
+        layout: own,
+        entries: [
+          ...buffers.map((buffer, binding) => ({ binding, resource: { buffer } })),
+          ...pictures.map(({ name, all, view }, i) => ({
+            ...{ binding: names.length + i, resource: (name === filling ? last! : all[0]!).createView(view) },
+          })),
+        ],
+      });
     const making: Making = {
-      ...{ tray, form, files },
-      layout: device.createPipelineLayout({ bindGroupLayouts: [tray.room, tray.thing, layout] }),
+      ...{ tray, form, files, own, finer },
+      layout: device.createPipelineLayout({ bindGroupLayouts: [tray.room, tray.thing, own] }),
     };
-    const parts = await Promise.all(form.parts.map((part) => partOnChip(making, part)));
-    return new Brush(form, parts, { layout, set: lists }, bytes);
+    const [steps, parts] = await Promise.all([
+      form.steps && Steps.make(making, pictures, bind),
+      Promise.all(form.parts.map((part) => partOnChip(making, part))),
+    ]);
+    if (parts.filter((p) => p.gas).length > 1) throw new Error(`${form.id} has more than one volume.`);
+    return new Brush(form, parts, steps, bind(), bytes);
   }
 
   /** What the shaders read as `state` at an event. */
@@ -128,9 +164,28 @@ export class Brush {
     return this.#parts.some((p) => p.over);
   }
 
+  /** Whether some of it is gas. */
+  get gas(): boolean {
+    return this.#parts.some((p) => p.gas);
+  }
+
+  /** Works out its pictures, before anything is drawn. */
+  work(ready: Ready): void {
+    this.#steps?.run(ready);
+  }
+
+  /** Works out what is drawn over the page, once the gas has been seen. */
+  ready(ready: Ready & { readonly seen: GasSeen }): void {
+    const bind = (pass: GPUComputePassEncoder) => {
+      ready.bind(pass);
+      pass.setBindGroup(2, this.#own);
+    };
+    for (const part of this.#parts) part.ready?.({ ...ready, bind });
+  }
+
   /** Lays the thing down for a picture of this kind. */
   draw(pass: GPURenderPassEncoder, to: For): void {
-    pass.setBindGroup(2, this.lists.set);
+    pass.setBindGroup(2, this.#own);
     for (const part of this.#parts) part.draw(pass, to);
   }
 }
@@ -142,12 +197,7 @@ const rowOf = async (
   named: NonNullable<Thing['files']>,
 ): Promise<Float32Array | Uint32Array> => {
   if ('make' in list) return list.make();
-  if ('file' in list) return new Uint32Array(await files(list.file));
-  if ('from' in list) {
-    const file = named[list.from];
-    if (!file) throw new Error(`The record does not say which file holds ${list.from}.`);
-    return new Uint32Array(await files(file));
-  }
+  if ('file' in list || 'from' in list) return new Uint32Array(await files(fileOf(list, named)));
   throw new Error(`The engine cannot fill the list ${name} yet.`);
 };
 

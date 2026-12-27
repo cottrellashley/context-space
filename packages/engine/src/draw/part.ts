@@ -1,6 +1,7 @@
 /** What every kind of part shares: what it is drawn into, and what it is made with. */
-import type { Form } from '@hkp/contract';
+import type { Form, Now, State } from '@hkp/contract';
 import type { Files } from './shape.ts';
+import type { Timer } from './timer.ts';
 import { faultsOf, type Shader } from './words.ts';
 
 /** The pictures that a solid is laid down in. See `layers.wgsl`. */
@@ -14,10 +15,10 @@ export const RAW: readonly GPUTextureFormat[] = [
 export const SHADES: GPUTextureFormat = 'depth16unorm';
 
 /**
- * What something is laid down for: the screen, a plate, what the lamp sees, what is seen from straight above, or the
- * finished page that strokes and points of light are laid over.
+ * What something is laid down for: the screen, a plate, what the lamp sees, what is seen from straight above, the light
+ * of gas, or the finished page that strokes and points of light are laid over.
  */
-export type For = 'screen' | 'plate' | 'lamp' | 'above' | 'over';
+export type For = 'screen' | 'plate' | 'lamp' | 'above' | 'gas' | 'over';
 
 /** What all brushes of a painter share. */
 export interface Tray {
@@ -28,15 +29,23 @@ export interface Tray {
   readonly room: GPUBindGroupLayout;
   /** For one thing in it. */
   readonly thing: GPUBindGroupLayout;
+  /** The gas in the picture, for what is drawn over the page. */
+  readonly seen: GPUBindGroupLayout;
+  /** How far away everything solid is, for the gas. */
+  readonly solids: GPUBindGroupLayout;
 }
 
 /** What a part is made with. */
 export interface Making {
   readonly tray: Tray;
   readonly form: Form;
-  /** What its pipelines are given: the room, the thing, and the lists of the form. */
+  /** What its pipelines are given: the room, the thing, and the lists and pictures of the form. */
   readonly layout: GPUPipelineLayout;
+  /** The last of these three by itself. */
+  readonly own: GPUBindGroupLayout;
   readonly files: Files;
+  /** Into how many times shorter stretches lines of sight through gas are cut. */
+  readonly finer: number;
 }
 
 /** One part of a form, ready to draw. */
@@ -44,8 +53,31 @@ export interface PartOnChip {
   readonly bytes: number;
   /** Whether it is drawn over the finished page, and not laid down with everything else. */
   readonly over?: boolean;
+  /** Whether it is gas. */
+  readonly gas?: boolean;
+  /** Works out what it needs before it is drawn over the page. */
+  ready?(making: Ready): void;
   /** Draws it, if it is seen in a picture of this kind. The room, the thing and the lists of the form are bound already. */
   draw(pass: GPURenderPassEncoder, to: For): void;
+}
+
+/** The gas in a picture, told for each spot of the screen. See `sight.wgsl`. */
+export interface GasSeen {
+  readonly light: GPUTextureView;
+  readonly marks: GPUTextureView;
+  readonly set: GPUBindGroup;
+}
+
+/** What there is when something is worked out on the chip for a picture. */
+export interface Ready {
+  readonly encoder: GPUCommandEncoder;
+  readonly now: Now;
+  readonly state: State;
+  readonly timer: Timer;
+  /** Binds the room, the thing, and the lists and pictures of the form. */
+  bind(pass: GPUComputePassEncoder): void;
+  /** Left out before the gas has been drawn. */
+  readonly seen?: GasSeen;
 }
 
 /** Compiles a shader, and says what is wrong in the lines of the file that it is in. */

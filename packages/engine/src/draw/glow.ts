@@ -17,6 +17,8 @@ export class Glow {
   readonly #pipes: readonly GPURenderPipeline[];
   readonly #soft: GPUSampler;
   #page?: GPUTexture;
+  /** How many bytes its pages take. */
+  bytes = 0;
   #smaller: readonly GPUTexture[] = [];
   #passes: readonly {
     readonly to?: GPUTextureView;
@@ -62,6 +64,7 @@ export class Glow {
     const page = make(1, PAGE);
     this.#page = page;
     this.#smaller = SMALLER.map((k) => make(k, LIGHT));
+    this.bytes = this.#smaller.reduce((sum, t) => sum + t.width * t.height * 8, width * height * 4);
     const [bright, smaller, show] = this.#pipes;
     // a pass that reads one picture is given the page for the others, and never looks at them
     const bind = (from: GPUTexture, others: readonly GPUTexture[] = [page, page, page, page]) =>

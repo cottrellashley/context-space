@@ -24,7 +24,7 @@ struct V {
   let half = room.size * 0.5;
   let way = (q.xy / q.w - p.xy / p.w) * half * on;
   let dir = way / max(length(way), 1e-5);
-  let ink = inked(t.colour);
+  let ink = inked(t.colour * through_gas(t.at, p.xy / p.w));
   let wide = t.wide * room.fine * t.cover;
   let r = wide * 0.5 + 0.8;
   let e = select(-1.0, 1.0, (i & 1u) == 1u);
