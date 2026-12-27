@@ -78,7 +78,7 @@ const start = async () => {
       done += seconds;
       if (done > 4) [view.before, view.pace, done] = [FIRST, 0, 0];
     }
-    run.draw(context.getCurrentTexture().createView(), w, h, { ...view, across: 4.2 * view.zoom });
+    run.draw(context.getCurrentTexture().createView(), w, h, { ...view, across: 3.7 * view.zoom });
   };
 
   const quantile = (a: number[], q: number) => a.toSorted((x, y) => x - y)[Math.floor((a.length - 1) * q)]!;

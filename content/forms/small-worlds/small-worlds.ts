@@ -48,7 +48,8 @@ export const alongRow = (now: Pick<Now, 'when'>, { ends, before }: Row) => {
   }
   const long = before[low]! - before[low + 1]!;
   const part = Math.min(1, Math.max(0, (before[low]! - left) / long));
-  return { row: low, part, long, until: before[low]! };
+  const gone = part * long;
+  return { row: low, part, gone, left: long - gone, until: before[low]!, next: before[low + 1]! };
 };
 
 /** Parts of the way from one moment to the next. A chip can multiply them by whole turns and lose nothing. */
@@ -63,15 +64,17 @@ export default form({
   gives: {
     /** How many au go into 1 of this space. */
     au: 'f32',
-    /** The last moment of the row, how far along it is to the next, and how many years lie between them. */
+    /** The last moment of the row, and how far along it is to the next. */
     row: 'u32',
     part: 'f32',
-    long: 'f32',
     /** The same way along in whole steps, and what is left of a step. */
     steps: 'u32',
     rest: 'f32',
-    /** How many years before the end the last moment was. */
+    /** Years since the last moment and until the next, and how many years before the end each of the two is. */
+    gone: 'f32',
+    left: 'f32',
     until: 'f32',
+    next: 'f32',
     earth: 'u32',
   },
   state: (now: Now, the: The) => {

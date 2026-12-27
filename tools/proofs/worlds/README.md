@@ -17,6 +17,6 @@ npx vite build tools/proofs/worlds        # puts the page at /birth/worlds/
 ## What the engine needs for it
 
 - A stroke that comes back to where it began is a ring, and has no thin ends.
-- A stroke bends as finely as it is long. These have 96 pieces, and those of the great impact have 8.
+- A stroke bends as finely as it is long. These have 192 pieces, and those of the great impact have 8.
 - A point of light keeps the lines behind it a little way off.
 - `circle` in [rounds.wgsl](../../../content/forms/small-worlds/rounds.wgsl) gives the cosine and the sine of an angle in turns, as exact as the numbers are. A chip may be wrong by a two-thousandth, which shows when the view is close. It could be one of the words of the contract.

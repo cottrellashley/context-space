@@ -92,7 +92,9 @@ fn meet_of(m: u32) -> Meet {
   let a = meets(m * 3u);
   let b = meets(m * 3u + 1u);
   let c = meets(m * 3u + 2u);
-  return Meet(a.xyz, a.w, b.xyz, u32(c.x), (c.z - state.until) + state.part * state.long);
+  // to the day beside a meeting, and to a few years when it is long ago or far off
+  let ago = select((c.z - state.until) + state.gone, -state.left, c.z == state.next);
+  return Meet(a.xyz, a.w, b.xyz, u32(c.x), ago);
 }
 
 /// How bright a blow still is, 1 to 0. Rock stays molten for a few hundred years. When far more goes by in a second, the

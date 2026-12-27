@@ -57,11 +57,11 @@ describe('the ways of the small worlds', () => {
 
   it('finds the moment before any date, and never one that takes no time', () => {
     for (const left of [before[0]!, 44_430_728, 44_430_727, 44_430_726, 1e7, 1, 0.05, 0]) {
-      const { row: r, part, long } = alongRow({ when: when(left) }, row);
-      expect(long).toBeGreaterThan(0);
+      const { row: r, part, gone, left: more } = alongRow({ when: when(left) }, row);
+      expect(gone + more).toBeGreaterThan(0);
       expect(part).toBeGreaterThanOrEqual(0);
       expect(part).toBeLessThanOrEqual(1);
-      expect(before[r]! - part * long).toBeCloseTo(left, 2);
+      expect(before[r]! - gone).toBeCloseTo(left, 2);
     }
   });
 
@@ -130,7 +130,7 @@ ${words}
     const pipe = device.createComputePipeline({ layout: 'auto', compute: { module, entryPoint: 'main' } });
     const make = (size: number, usage: number) => device.createBuffer({ size, usage });
     const [uniform, told, back, list] = [
-      make(48, GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST),
+      make(64, GPUBufferUsage.UNIFORM | GPUBufferUsage.COPY_DST),
       make(WORLDS * 16, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_SRC),
       make(WORLDS * 16, GPUBufferUsage.COPY_DST | GPUBufferUsage.MAP_READ),
       make(orbits.byteLength, GPUBufferUsage.STORAGE | GPUBufferUsage.COPY_DST),
@@ -149,7 +149,7 @@ ${words}
         radius: metres('2.6 au'),
         record: record as never,
       });
-      const row_ = new DataView(new ArrayBuffer(48));
+      const row_ = new DataView(new ArrayBuffer(64));
       for (const [i, [name, kind]] of Object.entries(form.gives!).entries()) {
         if (kind === 'u32') row_.setUint32(i * 4, state[name] as number, true);
         else row_.setFloat32(i * 4, state[name] as number, true);

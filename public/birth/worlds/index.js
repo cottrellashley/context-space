@@ -92,7 +92,9 @@ fn meet_of(m: u32) -> Meet {
   let a = meets(m * 3u);
   let b = meets(m * 3u + 1u);
   let c = meets(m * 3u + 2u);
-  return Meet(a.xyz, a.w, b.xyz, u32(c.x), (c.z - state.until) + state.part * state.long);
+  // to the day beside a meeting, and to a few years when it is long ago or far off
+  let ago = select((c.z - state.until) + state.gone, -state.left, c.z == state.next);
+  return Meet(a.xyz, a.w, b.xyz, u32(c.x), ago);
 }
 
 /// How bright a blow still is, 1 to 0. Rock stays molten for a few hundred years. When far more goes by in a second, the
@@ -106,7 +108,7 @@ fn embers(glow: f32) -> vec3f {
   let hot = blackbody(mix(1300.0, 2100.0, glow));
   return hot / max(grey(hot), 1e-9) * mix(0.2, 1.1, glow);
 }
-`,it=(e,{ends:t,before:n})=>{let r=((e,t)=>e.day===t.day?t.second-e.second:(t.day-e.day)*G+(t.second-e.second))(e.when,S(t))/a,[i,o]=[0,n.length-1];for(;o-i>1;){let e=i+o>>1;n[e]>=r?i=e:o=e}let s=n[i]-n[i+1],c=Math.min(1,Math.max(0,(n[i]-r)/s));return{row:i,part:c,long:s,until:n[i]}},E=2**24,at={id:`small-worlds`,about:`Small worlds that go round a young star and run into one another, with the rubble that each blow throws out.`,draws:[`small-worlds`],asks:{},gives:{au:`f32`,row:`u32`,part:`f32`,long:`f32`,steps:`u32`,rest:`f32`,until:`f32`,earth:`u32`},state:(e,t)=>{let n=t.record.body,r=it(e,n),i=Math.min(E-1,Math.floor(r.part*E));return{...r,au:t.radius/se(`1 au`),steps:i,rest:r.part*E-i,earth:n.earth}},tempo:`0.1 years`,lists:{orbits:{from:`orbits`,of:`vec4f`,count:15336},meets:{from:`meets`,of:`vec4f`,count:57}},parts:[{draw:`strokes`,on:{kept:1080},shader:n+`// The ways of the worlds, and of the rubble that was thrown out where two of them met.
+`,it=(e,{ends:t,before:n})=>{let r=((e,t)=>e.day===t.day?t.second-e.second:(t.day-e.day)*G+(t.second-e.second))(e.when,S(t))/a,[i,o]=[0,n.length-1];for(;o-i>1;){let e=i+o>>1;n[e]>=r?i=e:o=e}let s=n[i]-n[i+1],c=Math.min(1,Math.max(0,(n[i]-r)/s)),l=c*s;return{row:i,part:c,gone:l,left:s-l,until:n[i],next:n[i+1]}},E=2**24,at={id:`small-worlds`,about:`Small worlds that go round a young star and run into one another, with the rubble that each blow throws out.`,draws:[`small-worlds`],asks:{},gives:{au:`f32`,row:`u32`,part:`f32`,steps:`u32`,rest:`f32`,gone:`f32`,left:`f32`,until:`f32`,next:`f32`,earth:`u32`},state:(e,t)=>{let n=t.record.body,r=it(e,n),i=Math.min(E-1,Math.floor(r.part*E));return{...r,au:t.radius/se(`1 au`),steps:i,rest:r.part*E-i,earth:n.earth}},tempo:`0.1 years`,lists:{orbits:{from:`orbits`,of:`vec4f`,count:15336},meets:{from:`meets`,of:`vec4f`,count:57}},parts:[{draw:`strokes`,on:{kept:1080},shader:n+`// The ways of the worlds, and of the rubble that was thrown out where two of them met.
 
 const SWAYS = 7u;
 const BITS = 48u;
@@ -133,29 +135,40 @@ fn path(bit: Bit, after: f32) -> Way {
 
 /// Rock that was thrown out flies on by itself, each bit on an ellipse of its own. All of them come back to where they set
 /// out from, so the ways of the rubble cross there.
-fn rubble(bit: Bit, after: f32) -> Way {
-  let n = bit.index - WORLDS * SWAYS;
-  let gone = Way(GONE, 0.0, vec3f(0.0));
-  let m = meet_of(n / BITS);
-  let left = lasts(m.ago);
-  if (left < 0.03) { return gone; }
-  // thrown out in every direction, about as fast as it takes to get away from the new world
+struct Flight {
+  half: f32,
+  out: f32,
+  near: vec3f,
+  side: vec3f,
+  /// Where it set out from, counted evenly from the nearest point, in turns.
+  start: f32,
+}
+
+/// A bit of rubble is thrown out in some direction, about as fast as it takes to get away from the new world. \`half\` is 0
+/// for one that never comes back.
+fn flight_of(bit: Bit, m: Meet) -> Flight {
   let z = bit.chance.x * 2.0 - 1.0;
-  let a = bit.chance.y * TAU;
-  let toward = vec3f(sqrt(max(1.0 - z * z, 0.0)) * vec2f(cos(a), sin(a)), z);
-  let speed = m.moved + toward * 2.36 * pow(m.heavy, 1.0 / 3.0) * (0.25 + 1.0 * bit.chance.z * bit.chance.z);
+  let toward = vec3f(sqrt(max(1.0 - z * z, 0.0)) * circle(bit.chance.y), z);
+  let speed = m.moved + toward * 2.36 * pow(m.heavy, 1.0 / 3.0) * (0.25 + bit.chance.z * bit.chance.z);
   let r = length(m.at);
   let half = 1.0 / (2.0 / r - dot(speed, speed) / PULL);
-  if (half <= 0.0 || half > 8.0) { return gone; }
   let h = cross(m.at, speed);
-  let e3 = cross(speed, h) / PULL - m.at / r;
-  let out = max(length(e3), 1e-4);
-  let near = e3 / out;
-  let side = cross(normalize(h), near);
-  let start = atan2(dot(m.at, speed) / sqrt(PULL * half), 1.0 - r / half);
-  let t = max(m.ago + after, 0.0);
-  let e = circle(round_middle((start - out * sin(start)) / TAU + t / year_of(half), out));
-  let at = half * ((e.x - out) * near + sqrt(max(1.0 - out * out, 0.0)) * e.y * side);
+  let lean = cross(speed, h) / PULL - m.at / r;
+  let out = max(length(lean), 1e-4);
+  let near = lean / out;
+  let e = atan2(dot(m.at, speed) / sqrt(PULL * max(half, 1e-3)), 1.0 - r / half);
+  return Flight(select(0.0, half, half > 0.0 && half < 3.2), out, near, cross(normalize(h), near), (e - out * sin(e)) / TAU);
+}
+
+fn rubble(bit: Bit, after: f32) -> Way {
+  let m = meet_of((bit.index - WORLDS * SWAYS) / BITS);
+  let left = lasts(m.ago);
+  let f = flight_of(bit, m);
+  if (left < 0.03 || f.half <= 0.0) { return Way(GONE, 0.0, vec3f(0.0)); }
+  let year = year_of(f.half);
+  // the rounds since it set out are taken off first, or a long time would eat up a short one
+  let e = circle(round_middle(f.start + fract(m.ago / year) + max(after, -m.ago) / year, f.out));
+  let at = f.half * ((e.x - f.out) * f.near + sqrt(max(1.0 - f.out * f.out, 0.0)) * e.y * f.side);
   let glow = molten(m.ago);
   let here = (0.08 + 0.28 * bit.chance.z) * left * (0.5 + sqrt(m.heavy));
   return Way(at / state.au, here, mix(0.10 * lamp.light * vec3f(1.0, 0.8, 0.6), embers(glow), glow));
@@ -168,7 +181,7 @@ fn lasts(ago: f32) -> f32 { return select(exp(-ago / max(1.5e4, 0.45 * abs(now.p
 fn stay(bit: Bit) -> f32 {
   if (bit.index >= WORLDS * SWAYS) {
     let m = meet_of((bit.index - WORLDS * SWAYS) / BITS);
-    let year = year_of(length(m.at));
+    let year = year_of(max(flight_of(bit, m).half, 0.01));
     return clamp(max(0.5 * m.ago, 0.3 * abs(now.pace)), 0.02 * year, year);
   }
   let year = year_of(round_of(bit.index / SWAYS, swaying()).half);
@@ -196,7 +209,7 @@ fn blow(m: u32) -> Spark {
   let one = meet_of(m);
   let hot = molten(one.ago) * hurry(year_of(length(one.at)));
   if (hot <= 0.003) { return Spark(GONE, 0.0, vec3f(0.0)); }
-  return shining(one.at, one.heavy, embers(hot) * 60.0 * hot * hot);
+  return shining(one.at, one.heavy, embers(hot) * 30.0 * hot * hot);
 }
 
 /// A world is far too small to be seen from here. So its light is that of a star which is as bright as the world is large.
@@ -1480,4 +1493,4 @@ fn star() -> Spark { return ${a??`Spark()`}; }
 ${li}`,count:e.count+ +!!a,corners:4,hides:!0}]:[]}),s=await Promise.all(o.map(async({shader:i,own:a,count:o,corners:s,hides:c})=>{let l=[k,dt,en,A,j,P(r),M,un(r),i,ea,a].join(`
 `),u=e.createShaderModule({code:l});for(let e of(await u.getCompilationInfo()).messages)if(e.type===`error`)throw Error(`${e.message}
 ${l.split(`
-`)[e.lineNum-1]?.trim()}`);return{pipe:await e.createRenderPipelineAsync({layout:e.createPipelineLayout({bindGroupLayouts:[t.tray.room,t.tray.thing,n.lists.layout]}),vertex:{module:u,entryPoint:`vs`},fragment:{module:u,entryPoint:`fs`,targets:[{format:U,blend:{color:{srcFactor:`one`,dstFactor:c?`one-minus-src-alpha`:`one-minus-src`},alpha:{srcFactor:`zero`,dstFactor:`one`}}}]},primitive:{topology:`triangle-strip`},depthStencil:{format:`depth32float`,depthWriteEnabled:!1,depthCompare:`greater`}}),count:o,corners:s}}));return e=>{let[r,i]=t.sets;e.setBindGroup(0,r),e.setBindGroup(1,i,[0]),e.setBindGroup(2,n.lists.set);for(let{pipe:t,count:n,corners:r}of s)e.setPipeline(t),e.draw(r,n)}},ra=async(e,t,n)=>{let r=e.createShaderModule({code:ui}),i=(t,n)=>e.createRenderPipelineAsync({layout:`auto`,vertex:{module:r,entryPoint:`whole`},fragment:{module:r,entryPoint:t,targets:[{format:n}]}}),[a,o,s]=await Promise.all([i(`bright`,`rgba16float`),i(`smaller`,`rgba16float`),i(`show`,n)]),c=e.createSampler({magFilter:`linear`,minFilter:`linear`}),l=(t,...n)=>e.createBindGroup({layout:t.getBindGroupLayout(0),entries:[{binding:0,resource:c},...n.map((e,t)=>({binding:1+t,resource:e.createView()}))]}),u,d=[],f=[];return{of(t,n){if(u?.width===t&&u.height===n)return u;for(let e of[u,...d])e?.destroy();let r=GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING,i=e.createTexture({size:[t,n],format:U,usage:r});return d=[4,8,16,32,64].map(i=>e.createTexture({size:[Math.ceil(t/i),Math.ceil(n/i)],format:`rgba16float`,usage:r})),f=d.map((e,t)=>{let n=t?o:a;return{to:e,pipe:n,set:l(n,t?d[t-1]:i)}}),f.push({pipe:s,set:l(s,i,...d.slice(1))}),u=i,i},show(n,r){let i=e.createCommandEncoder(),a=i.beginRenderPass({...t.timer.pass(`strokes`),colorAttachments:[{view:u.createView(),loadOp:`load`,storeOp:`store`}],depthStencilAttachment:{view:t.laid.at(-1).createView(),depthReadOnly:!0}});r(a),a.end();for(let{to:e,pipe:r,set:a}of f){let o=i.beginRenderPass({...t.timer.pass(e?`halo`:`show`),colorAttachments:[{view:e?.createView()??n,loadOp:`clear`,storeOp:`store`}]});o.setPipeline(r),o.setBindGroup(0,a),o.draw(3),o.end()}e.queue.submit([i.finish()])}}},W=se(`1 au`),ia=2.6,aa={id:`solar-system`,kind:`space`},oa=async(e,t,n,r,i)=>{let o=await oi.make(e,U),s=await rr.make(o.tray,ta(t,n.files,[]),r),[c,l]=await Promise.all([na(e,o,s,t,96,`Spark(vec3f(0.0), 0.00465 / state.au, vec3f(4000.0, 3300.0, 2200.0))`),ra(e,o,i)]),u=S(n.body.ends),d=(e,t,r)=>{let{before:i,turn:o,lift:c,across:l,at:d=[0,0,0],pace:f=0}=e,p=g(u,-i*a),m=l*W,h=d.map(e=>e*W),_=ti({in:`solar-system`,at:h,across:m,when:p,turn:o,lift:c},aa,{turn:0,lift:45},[t,r]),v={in:`solar-system`,at:h,across:m,when:p,pace:0,covers:[p,p],shutter:0,beat:0,stands:1,pace:f,shutter:Math.abs(f)/60},ee=s.state(v,n,ia*W,{}),y=d.map(e=>-e/l);return{room:_,now:v,light:{sun:[0,0,1],sunlight:[.7,.7,.7],sky:[0,0,0],exposure:1,night:1},things:[{brush:s,pose:{at:y,axes:lr,by:ia/l},state:ee}],shaded:{half:[1,1],low:-1,high:1},hollow:.01}};return{painter:o,bytes:()=>s.bytes+o.bytes,draw(e,t,n,r){o.paint(l.of(t,n).createView(),t,n,d(r,t,n)),l.show(e,c)}}},r=e=>document.querySelector(e),K=r(`canvas`),q=r(`output`),J=r(`input`),[sa,ca]=document.querySelectorAll(`button`),Y=new URLSearchParams(location.search),X=(e,t)=>Number(Y.get(e)??t),Z=C.body.before[0],Q=4e4,$=Math.log((Z+Q)/Q),la=.22;(async()=>{let e=await navigator.gpu?.requestAdapter({powerPreference:`high-performance`});if(!e)throw Error(`This needs a browser with WebGPU, such as Chrome.`);let t=await e.requestDevice({requiredFeatures:e.features.has(`timestamp-query`)?[`timestamp-query`]:[]}),n=[];t.addEventListener(`uncapturederror`,e=>n.push(e.error.message));let r=K.getContext(`webgpu`),i=navigator.gpu.getPreferredCanvasFormat();r.configure({device:t,format:i});let a={"orbits.bin":rt,"meets.bin":ae},o=new Map,s=e=>(o.set(e,o.get(e)??(async()=>{let t=await fetch(a[e]);if(!t.ok)throw Error(`${e} did not come: ${t.status}.`);return t.arrayBuffer()})()),o.get(e)),c=await oa(t,at,C,s,i),l=new Float32Array(await s(`meets.bin`)).filter((e,t)=>t%12==10),u={before:X(`before`,Z),turn:X(`turn`,20),lift:X(`lift`,38),zoom:X(`zoom`,1),pace:0,goes:!Y.has(`hold`),slow:Y.has(`slow`)},d=0,f=e=>{let[t,n]=[Math.round(innerWidth*devicePixelRatio),Math.round(innerHeight*devicePixelRatio)];(K.width!==t||K.height!==n)&&([K.width,K.height]=[t,n]);let i=u.slow?la:(e=>Math.min((Z-e+Q)*$/55,Math.max(.12,e*1.4)))(u.before),a=1-Math.exp(-e*(u.pace>i?5:3.5)),[o,s]=[Math.max(u.pace,.02),u.goes?i:.02];u.pace=o*(s/o)**a,!u.goes&&u.pace<.03&&(u.pace=0),u.before-=u.pace*e,u.before<=0&&(u.before=0,(d+=e)>4&&([u.before,u.pace,d]=[Z,0,0])),c.draw(r.getCurrentTexture().createView(),t,n,{...u,across:4.2*u.zoom})},p=async(e,r)=>{let i={},a=[];for(let n=0;n<e;n++){r?.(n),f(0),await t.queue.onSubmittedWorkDone(),await new Promise(e=>setTimeout(e,0));let e=[...c.painter.timer.last];for(let[t,n]of e)i[t]=[...i[t]??[],n];a.push(e.reduce((e,[,t])=>e+t,0))}let o=e=>[.5,.95,1].map(t=>+((e,t)=>e.toSorted((e,t)=>e-t)[Math.floor((e.length-1)*t)])(e,t).toFixed(2));return{size:[K.width,K.height],all:o(a),megabytes:c.bytes()/1e6,errors:n,...Object.fromEntries(Object.entries(i).map(([e,t])=>[e,o(t)]))}},m=!1;Object.assign(window,{bench:{view:u,draw:f,measure:p,run:c,errors:n,FIRST:Z,hold:()=>{m=!0}}}),K.onpointerdown=e=>K.setPointerCapture(e.pointerId),K.onpointermove=e=>{e.buttons&&(u.turn+=e.movementX*.25,u.lift=Math.max(-89,Math.min(89,u.lift+e.movementY*.25)))},K.addEventListener(`wheel`,e=>{e.preventDefault(),u.zoom=Math.max(.15,Math.min(3,u.zoom*Math.exp(e.deltaY*.0015)))},{passive:!1});let h=()=>{sa.textContent=u.goes?`Hold`:`Go on`,ca.textContent=u.slow?`Faster`:`Year by year`};h(),sa.onclick=()=>{u.goes=!u.goes,h()},ca.onclick=()=>{u.slow=!u.slow,u.goes=!0,h()},J.oninput=()=>{u.before=(e=>Math.min(Z,Math.max(0,Z+Q-Q*Math.exp(e*$))))(Number(J.value)),u.goes=!1,h()};let g=()=>{let e=C.body.worlds-l.filter(e=>e>=u.before).length,t=u.before;q.textContent=`${t>2e5?`${(4519+t/1e6).toFixed(1).replace(/^4/,`4,`)} million years ago`:t>=1.5?`${Math.round(t).toLocaleString(`en`)} years before the great impact`:`${Math.round(t*365)} days before the great impact`}. ${e} worlds`,(document.activeElement!==J||u.goes)&&(J.value=String((e=>Math.log((Z-e+Q)/Q)/$)(u.before)))},_=performance.now(),v=e=>{m||f(Math.min(.05,(e-_)/1e3)),g(),_=e,requestAnimationFrame(v)};requestAnimationFrame(v)})().catch(e=>{q.textContent=e.message});
+`)[e.lineNum-1]?.trim()}`);return{pipe:await e.createRenderPipelineAsync({layout:e.createPipelineLayout({bindGroupLayouts:[t.tray.room,t.tray.thing,n.lists.layout]}),vertex:{module:u,entryPoint:`vs`},fragment:{module:u,entryPoint:`fs`,targets:[{format:U,blend:{color:{srcFactor:`one`,dstFactor:c?`one-minus-src-alpha`:`one-minus-src`},alpha:{srcFactor:`zero`,dstFactor:`one`}}}]},primitive:{topology:`triangle-strip`},depthStencil:{format:`depth32float`,depthWriteEnabled:!1,depthCompare:`greater`}}),count:o,corners:s}}));return e=>{let[r,i]=t.sets;e.setBindGroup(0,r),e.setBindGroup(1,i,[0]),e.setBindGroup(2,n.lists.set);for(let{pipe:t,count:n,corners:r}of s)e.setPipeline(t),e.draw(r,n)}},ra=async(e,t,n)=>{let r=e.createShaderModule({code:ui}),i=(t,n)=>e.createRenderPipelineAsync({layout:`auto`,vertex:{module:r,entryPoint:`whole`},fragment:{module:r,entryPoint:t,targets:[{format:n}]}}),[a,o,s]=await Promise.all([i(`bright`,`rgba16float`),i(`smaller`,`rgba16float`),i(`show`,n)]),c=e.createSampler({magFilter:`linear`,minFilter:`linear`}),l=(t,...n)=>e.createBindGroup({layout:t.getBindGroupLayout(0),entries:[{binding:0,resource:c},...n.map((e,t)=>({binding:1+t,resource:e.createView()}))]}),u,d=[],f=[];return{of(t,n){if(u?.width===t&&u.height===n)return u;for(let e of[u,...d])e?.destroy();let r=GPUTextureUsage.RENDER_ATTACHMENT|GPUTextureUsage.TEXTURE_BINDING,i=e.createTexture({size:[t,n],format:U,usage:r});return d=[4,8,16,32,64].map(i=>e.createTexture({size:[Math.ceil(t/i),Math.ceil(n/i)],format:`rgba16float`,usage:r})),f=d.map((e,t)=>{let n=t?o:a;return{to:e,pipe:n,set:l(n,t?d[t-1]:i)}}),f.push({pipe:s,set:l(s,i,...d.slice(1))}),u=i,i},show(n,r){let i=e.createCommandEncoder(),a=i.beginRenderPass({...t.timer.pass(`strokes`),colorAttachments:[{view:u.createView(),loadOp:`load`,storeOp:`store`}],depthStencilAttachment:{view:t.laid.at(-1).createView(),depthReadOnly:!0}});r(a),a.end();for(let{to:e,pipe:r,set:a}of f){let o=i.beginRenderPass({...t.timer.pass(e?`halo`:`show`),colorAttachments:[{view:e?.createView()??n,loadOp:`clear`,storeOp:`store`}]});o.setPipeline(r),o.setBindGroup(0,a),o.draw(3),o.end()}e.queue.submit([i.finish()])}}},W=se(`1 au`),ia=2.6,aa={id:`solar-system`,kind:`space`},oa=async(e,t,n,r,i)=>{let o=await oi.make(e,U),s=await rr.make(o.tray,ta(t,n.files,[]),r),[c,l]=await Promise.all([na(e,o,s,t,96,`Spark(vec3f(0.0), 0.00465 / state.au, vec3f(4000.0, 3300.0, 2200.0))`),ra(e,o,i)]),u=S(n.body.ends),d=(e,t,r)=>{let{before:i,turn:o,lift:c,across:l,at:d=[0,0,0],pace:f=0}=e,p=g(u,-i*a),m=l*W,h=d.map(e=>e*W),_=ti({in:`solar-system`,at:h,across:m,when:p,turn:o,lift:c},aa,{turn:0,lift:45},[t,r]),v={in:`solar-system`,at:h,across:m,when:p,pace:0,covers:[p,p],shutter:0,beat:0,stands:1,pace:f,shutter:Math.abs(f)/60},ee=s.state(v,n,ia*W,{}),y=d.map(e=>-e/l);return{room:_,now:v,light:{sun:[0,0,1],sunlight:[.7,.7,.7],sky:[0,0,0],exposure:1,night:1},things:[{brush:s,pose:{at:y,axes:lr,by:ia/l},state:ee}],shaded:{half:[1,1],low:-1,high:1},hollow:.01}};return{painter:o,bytes:()=>s.bytes+o.bytes,draw(e,t,n,r){o.paint(l.of(t,n).createView(),t,n,d(r,t,n)),l.show(e,c)}}},r=e=>document.querySelector(e),K=r(`canvas`),q=r(`output`),J=r(`input`),[sa,ca]=document.querySelectorAll(`button`),Y=new URLSearchParams(location.search),X=(e,t)=>Number(Y.get(e)??t),Z=C.body.before[0],Q=4e4,$=Math.log((Z+Q)/Q),la=.22;(async()=>{let e=await navigator.gpu?.requestAdapter({powerPreference:`high-performance`});if(!e)throw Error(`This needs a browser with WebGPU, such as Chrome.`);let t=await e.requestDevice({requiredFeatures:e.features.has(`timestamp-query`)?[`timestamp-query`]:[]}),n=[];t.addEventListener(`uncapturederror`,e=>n.push(e.error.message));let r=K.getContext(`webgpu`),i=navigator.gpu.getPreferredCanvasFormat();r.configure({device:t,format:i});let a={"orbits.bin":rt,"meets.bin":ae},o=new Map,s=e=>(o.set(e,o.get(e)??(async()=>{let t=await fetch(a[e]);if(!t.ok)throw Error(`${e} did not come: ${t.status}.`);return t.arrayBuffer()})()),o.get(e)),c=await oa(t,at,C,s,i),l=new Float32Array(await s(`meets.bin`)).filter((e,t)=>t%12==10),u={before:X(`before`,Z),turn:X(`turn`,20),lift:X(`lift`,38),zoom:X(`zoom`,1),pace:0,goes:!Y.has(`hold`),slow:Y.has(`slow`)},d=0,f=e=>{let[t,n]=[Math.round(innerWidth*devicePixelRatio),Math.round(innerHeight*devicePixelRatio)];(K.width!==t||K.height!==n)&&([K.width,K.height]=[t,n]);let i=u.slow?la:(e=>Math.min((Z-e+Q)*$/55,Math.max(.12,e*1.4)))(u.before),a=1-Math.exp(-e*(u.pace>i?5:3.5)),[o,s]=[Math.max(u.pace,.02),u.goes?i:.02];u.pace=o*(s/o)**a,!u.goes&&u.pace<.03&&(u.pace=0),u.before-=u.pace*e,u.before<=0&&(u.before=0,(d+=e)>4&&([u.before,u.pace,d]=[Z,0,0])),c.draw(r.getCurrentTexture().createView(),t,n,{...u,across:3.7*u.zoom})},p=async(e,r)=>{let i={},a=[];for(let n=0;n<e;n++){r?.(n),f(0),await t.queue.onSubmittedWorkDone(),await new Promise(e=>setTimeout(e,0));let e=[...c.painter.timer.last];for(let[t,n]of e)i[t]=[...i[t]??[],n];a.push(e.reduce((e,[,t])=>e+t,0))}let o=e=>[.5,.95,1].map(t=>+((e,t)=>e.toSorted((e,t)=>e-t)[Math.floor((e.length-1)*t)])(e,t).toFixed(2));return{size:[K.width,K.height],all:o(a),megabytes:c.bytes()/1e6,errors:n,...Object.fromEntries(Object.entries(i).map(([e,t])=>[e,o(t)]))}},m=!1;Object.assign(window,{bench:{view:u,draw:f,measure:p,run:c,errors:n,FIRST:Z,hold:()=>{m=!0}}}),K.onpointerdown=e=>K.setPointerCapture(e.pointerId),K.onpointermove=e=>{e.buttons&&(u.turn+=e.movementX*.25,u.lift=Math.max(-89,Math.min(89,u.lift+e.movementY*.25)))},K.addEventListener(`wheel`,e=>{e.preventDefault(),u.zoom=Math.max(.15,Math.min(3,u.zoom*Math.exp(e.deltaY*.0015)))},{passive:!1});let h=()=>{sa.textContent=u.goes?`Hold`:`Go on`,ca.textContent=u.slow?`Faster`:`Year by year`};h(),sa.onclick=()=>{u.goes=!u.goes,h()},ca.onclick=()=>{u.slow=!u.slow,u.goes=!0,h()},J.oninput=()=>{u.before=(e=>Math.min(Z,Math.max(0,Z+Q-Q*Math.exp(e*$))))(Number(J.value)),u.goes=!1,h()};let g=()=>{let e=C.body.worlds-l.filter(e=>e>=u.before).length,t=u.before;q.textContent=`${t>2e5?`${(4519+t/1e6).toFixed(1).replace(/^4/,`4,`)} million years ago`:t>=1.5?`${Math.round(t).toLocaleString(`en`)} years before the great impact`:`${Math.round(t*365)} days before the great impact`}. ${e} worlds`,(document.activeElement!==J||u.goes)&&(J.value=String((e=>Math.log((Z-e+Q)/Q)/$)(u.before)))},_=performance.now(),v=e=>{m||f(Math.min(.05,(e-_)/1e3)),g(),_=e,requestAnimationFrame(v)};requestAnimationFrame(v)})().catch(e=>{q.textContent=e.message});

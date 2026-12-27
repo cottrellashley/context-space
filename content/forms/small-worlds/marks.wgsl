@@ -20,7 +20,7 @@ fn blow(m: u32) -> Spark {
   let one = meet_of(m);
   let hot = molten(one.ago) * hurry(year_of(length(one.at)));
   if (hot <= 0.003) { return Spark(GONE, 0.0, vec3f(0.0)); }
-  return shining(one.at, one.heavy, embers(hot) * 60.0 * hot * hot);
+  return shining(one.at, one.heavy, embers(hot) * 30.0 * hot * hot);
 }
 
 /// A world is far too small to be seen from here. So its light is that of a star which is as bright as the world is large.
