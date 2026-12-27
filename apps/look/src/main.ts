@@ -937,7 +937,7 @@ async function main() {
   guests((made, told) => {
     document.querySelector('#how')!.textContent = told;
     if (made.length === 0) return;
-    // it stands on the ground, as far before the eye as it is large
+    // it stands where the eye meets the ground, but not closer than it is large
     const c = made[0]!;
     let wide = 2;
     let low = 1e9;
@@ -947,7 +947,13 @@ async function main() {
       wide = Math.max(wide, Math.hypot(p[0], p[1]));
       low = Math.min(low, p[2]);
     }
-    const [x, y] = [eye.at[0] + Math.sin(eye.turn) * wide * 2.6, eye.at[1] + Math.cos(eye.turn) * wide * 2.6];
+    const spot = (far: number): [number, number] => [
+      eye.at[0] + Math.sin(eye.turn) * Math.cos(eye.lean) * far,
+      eye.at[1] + Math.cos(eye.turn) * Math.cos(eye.lean) * far,
+    ];
+    let far = wide * 2.2;
+    while (far < 300 && eye.at[2] + Math.sin(eye.lean) * far > land.height(...spot(far))) far += 0.5;
+    const [x, y] = spot(far < 300 ? far : wide * 2.2);
     const high = land.height(x, y);
     // the places of parts are told along the temple, whose front looks a little south of east
     const [fx, fy] = [0.96726, -0.25376];
