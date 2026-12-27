@@ -23,6 +23,7 @@ const at = (lon: number, lat: number): 'sea' | 'land' | 'lake' => {
 interface Lake {
   readonly name: string;
   readonly at: readonly [number, number];
+  readonly size: number;
   readonly water: 'salt' | 'fresh';
   readonly box?: readonly [number, number, number, number];
   readonly source: string;
@@ -40,6 +41,19 @@ describe('the names of the lakes', () => {
       ] as const)
         expect(at(spot[0] + dx, spot[1] + dy), name).toBe('lake');
     expect(new Set(lakes.map((l) => l.name)).size).toBe(lakes.length);
+  });
+  it('have the size of their outline, which no other lake near them has', () => {
+    for (const { name, at: spot, size } of lakes) {
+      const [y, x] = nameAt(...spot);
+      const square = all.get(`${y}-${x}`)!;
+      const own = square.lakes[(coastAt(map, square, ...spot) >> 1) - 1]!;
+      expect(own[0], name).toBe(size);
+      const near = square.lakes.filter(([other]) => other === size);
+      expect(near.length, name).toBe(1);
+    }
+    // names that share an outline each have a box
+    for (const lake of lakes)
+      if (lakes.some((l) => l !== lake && l.size === lake.size)) expect(lake.box, lake.name).toBeDefined();
   });
   it('have a source, and a box round their own spot where one lake has several names', () => {
     const sources = read('sources');

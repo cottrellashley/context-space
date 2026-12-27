@@ -188,6 +188,16 @@
   "url": "https://en.wikipedia.org/wiki/Salt_lake",
   "read": "part"
  },
+ "dnieper-2022": {
+  "cite": "Khilchevskyi, on the reservoirs of Ukraine, Journal of Water and Land Development 2022, table 2",
+  "url": "https://journals.pan.pl//Content/122606/PDF/2022-01-JWLD-14-Khilchevskyi.pdf",
+  "read": "part"
+ },
+ "lop-nur-2022": {
+  "cite": "Scientific Reports 2022, article 23462, on Lop Nur, which has been dry since 1962. Its last return is from Wikipedia, Lop Nur",
+  "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9633776",
+  "read": "part"
+ },
  "general-knowledge": {
   "cite": "General knowledge",
   "read": "known"
