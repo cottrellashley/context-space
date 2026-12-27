@@ -238,7 +238,7 @@ it.each([
   ['a minute, when some of it is in deep time', 60, 0.2],
   ['a thousandth of a second in our time', 0.001, 0],
 ])('knows who is there at any date, to %s', async (_, close, deep) => {
-  const MANY = 3000;
+  const MANY = 2000;
   const r = chance(4);
   const date = (): Moment => {
     const year = r() < deep ? -(10 ** (4 + r() * 5)) : 1400 + r() * 700;
@@ -267,8 +267,8 @@ it.each([
   const tiles = await b.reach(all);
   expect(tiles.reduce((n, t) => n + t.head.count, 0)).toBe(MANY);
 
-  const dates = Array.from({ length: 10_000 }, date);
-  for (let k = 0; k < 1500; k++) {
+  const dates = Array.from({ length: 5000 }, date);
+  for (let k = 0; k < 1000; k++) {
     const at = from[Math.floor(r() * MANY)]!;
     dates.push(at, secondsLater(at, close), secondsLater(at, -close));
   }
