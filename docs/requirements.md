@@ -38,11 +38,13 @@ Beauty is a requirement and not a finish added at the end. The forming of the So
 
 That look is Omnia's own: inked, animated, and not a copy of reality. A picture that tries to look exactly real can never quite get there, and people feel it. A look of our own can stun them with simpler means. The facts stay exact all the same, such as shapes, places and dates.
 
-Close to the ground, the Earth is seen as a bird sees it, from one fixed angle. It is 2.5D: things have height, depth and shadow, but only the side that can be seen is ever made. Full 3D models are not needed there. This keeps the compute low, so the effort goes into beauty and change.
+Close to the ground, the Earth is seen as a bird sees it, from one fixed angle. It is 2.5D: things have height, depth and shadow, but are seen from one side. This keeps the compute low, so the effort goes into beauty and change.
+
+Every asset is still made and kept as a full 3D model. When the universe is built, the system removes what the view cannot show, and only the rest reaches the browser. The one angle is a choice for now. When there is more compute, the same models are used again.
 
 The measure is a major game made with great care.
 
-**Ask of anything new:** would someone stop to look at it, and does it belong beside everything else? *(Q1 to Q3, Q9, A9, A12)* Does it cost only what the picture can show? *(O21, Q10)*
+**Ask of anything new:** would someone stop to look at it, and does it belong beside everything else? *(Q1 to Q3, Q9, A9, A12)* Does it cost only what the picture can show? *(O21, Q10)* Is its model whole, for later? *(A13)*
 
 ### 5. It captures comprehensible change, at every scale
 
@@ -79,6 +81,7 @@ Some of these requirements are met in full only much later. The base has to leav
 | Data sets that meet | One shared way to say where and when, how sure it is, and where it came from |
 | Contributors who do not know the engine | A firm line between the engine and the content, with checks that say what is wrong in plain words |
 | The agent | Everything a person can do is also an action that a program can call |
+| Seeing places from any side, when there is more compute | Whole 3D models kept as the source, and one step in the build that cuts them down to the present view |
 | The mind and the pages | The view, the chosen thing and the concept can be read from outside the engine |
 
 ## Three details that are still open

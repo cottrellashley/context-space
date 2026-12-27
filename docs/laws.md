@@ -243,7 +243,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 
 | No. | Law | How to test it | Status |
 | --- | --- | --- | --- |
-| A1 | An asset has real form, depth and dimensions, and never looks flat. In space it can be turned. Near the ground it has only the side that is seen from the one angle (O21). | In space, turn it, and it has another side. On the ground, it has its true height and size, throws a shadow and hides what is behind it. | Settled, C61 |
+| A1 | An asset has real form, depth and dimensions, and never looks flat. It is a full 3D model (A13). In space it can be turned. Near the ground it is seen from one angle (O21). | Open its model by itself and turn it. It has every side. In the universe it has its true height and size, throws a shadow and hides what is behind it. | Settled, C61 |
 | A2 | Every asset has researched phases. The date decides which phase it is in. | For any date, the asset gives its phase and a source for it. | Settled |
 | A3 | An asset moves by its own real physics where that is possible, worked out beforehand so that its state at any date is known. Where it is not possible, its behaviour is prescribed. | Take an asset that has physics to one date from the past and from the future. Its state is the same, and obeys its law. Every other asset lists what it follows. | Settled |
 | A4 | How assets travel through the space on a scroll, click or zoom is choreographed. | The same action from the same state gives the same movement. | Settled |
@@ -253,6 +253,7 @@ A lens and a story do different jobs. A lens says what kinds of thing to look at
 | A10 | Every fact has a source, or is marked as a guess. That includes what lessons teach and the order of things in a story. | A script lists the source of every date, size and phase, and every statement in a lesson. | Settled |
 | A11 | A place or a thing is shown changing through its whole life, and not as one picture that stands for all dates. | Stay over New York and move from 1600 to today. The settlement appears, and the town grows into the city, street by street where that is known. At no date does it look like another age. | Settled, C11 |
 | A12 | Each place and asset gets the clearest and most striking moving picture we can make of it. It can be replaced by a better one at any time, without touching anything else. | Swap one asset's form for a better one. Every record, page and link that uses it still works. | Settled, C11, C23 |
+| A13 | Every asset is made and kept as a full 3D model. When the universe is built, the system removes the parts that the view cannot show. The models themselves stay whole, so they can be used again when there is more compute. | Change the angle in one setting and build again. Every place comes out right from the new angle, and no model was touched. | Settled |
 
 ## Stories
 
@@ -295,7 +296,7 @@ The design is being worked out separately, and these laws hold only the principl
 | O18 | The zoom goes on down to the Planck length. Below what has been measured it shows the mathematics that people have proposed, marked as untested, and does not invent a picture. | Zoom in without stopping. The pictures end at the finest scale that has been measured. | Settled |
 | O19 | It is an open world, and is always loading ahead as a person acts. What they are likely to reach next is fetched before they get there. | Travel, zoom and, in space, turn without stopping. No loading screen or sign of waiting ever appears. | Settled, C55 |
 | O20 | Every event has a boundary of compute and detail around it. Inside, things are worked out in full. Outside, they are simpler, or are left until they are needed. | At any event, the engine can say where its boundary is and what the event costs. The cost stays within the limit, at the Big Bang and over a crowded city alike. | Settled, C55 |
-| O21 | Close to the ground, the Earth is seen from above, as a bird sees it, and always from the same angle. It is 2.5D: things have height, depth and shadow, but only the one side is ever seen. | Go close to any place on the Earth, at any date. No control turns the view. A building and its shadow are seen changing from that one angle only. | Settled, C61 |
+| O21 | Close to the ground, the Earth is seen from above, as a bird sees it, and always from the same angle. It is 2.5D: things have height, depth and shadow, but only the one side is ever seen. This holds for now, to keep compute low, and may open up later. | Go close to any place on the Earth, at any date. No control turns the view. A building and its shadow are seen changing from that one angle only. | Settled, C61 |
 
 Universe Simulator shows what is possible in a browser. It is inspiration for the approach. Nothing is copied from it, and nothing is reused without checking its licence.
 
@@ -369,7 +370,7 @@ In a lesson the simulation has a clean setting, with sliders for the quantities 
 | Q9 | Omnia has a look of its own, inked and animated. It never tries to pass for reality. A picture that almost looks real loses people, because it can never quite get there. A look of our own can stun with simpler means. | Show a still to someone new. They take it neither for a photograph nor for another game, and they still stop to look. | Settled, C60 |
 | Q4 | Nothing is added as a separate feature. Each addition works through the world, the field and the assets. | Remove the addition. Something else in the world feels poorer. | Settled |
 | Q5 | It runs smoothly on an ordinary computer, and not only on a powerful one. | Measure it on a laptop without a separate graphics card, such as a MacBook Air. The target is 60 frames a second, and never below 30. | Exploring |
-| Q10 | Compute stays low. Nothing is made, loaded or worked out that the picture cannot show. Near the ground this means one angle, and no full 3D models. | For any thing on the ground, ask what is stored about the sides nobody can see. The answer is nothing. Measure what a place costs before and after something is added. | Settled |
+| Q10 | Compute stays low. Nothing reaches the browser, or is worked out there, that the picture cannot show. | For any thing on the ground, ask what the browser received about the sides nobody can see. The answer is nothing. Measure what a place costs before and after something is added. | Settled |
 | Q7 | It is made for browsers on a computer, Macs and PCs alike. Mobile is set aside for now, and may come later. | Open it in Chrome, Edge, Safari and Firefox on a computer. All of it works in each. No work waits on a phone. | Settled |
 | Q6 | Sound follows the same clock, camera and state as everything else. | Scrub backward and the sound follows. It is silent until asked for. | Exploring |
 
@@ -524,7 +525,7 @@ These were shown and rejected. They are kept here so that nobody builds them aga
 | The shape of the universe as a slider beside the page | It was static, and a feature added on the side | Q4, C2 |
 | Each request built as its own separate feature | The parts were basic and did not belong together | U1, Q4 |
 | A line from every thing to the thing it came from | There were too many lines, and they were messy without making anything clearer | F2 |
-| Full 3D models of what stands on the ground, to be seen from any side | It cost far too much compute, and nobody needs to see a building from more than one angle | O21, Q10 |
+| Sending whole 3D models of what stands on the ground to the browser, to be seen from any side | It cost far too much compute, and nobody needs to see a building from more than one angle for now. The models are still made whole | O21, Q10, A13 |
 | Flat drawings of three-dimensional things | The mood was right, but it needed real depth | A1 |
 | The field opening like a lens at one spot on the screen | The lines grew in place and did not travel with the asset | F5, F8 |
 | One polished story, with planets better made than anything else | The planets had a renderer and clock of their own, inside a page that was otherwise flat and still. The world felt disconnected, and the reader was stuck with one story | A9, S1, S2, W7 |
@@ -606,3 +607,4 @@ Fourteen conflicts were settled. The world has an inked and animated look of its
 | 27 December 2026 | The project is named Omnia. It was The Human Knowledge Project before |
 | 27 December 2026 | The owner chose an inked and animated look of the project's own, and not a copy of reality. Added Q9 and C60, and settled C1 and C9 |
 | 27 December 2026 | After the cape and temple: close to the ground the Earth is seen from one fixed angle in 2.5D (O21), and compute stays low (Q10). Changed A1, N2, O19 and questions 9 and 10, and added C61 |
+| 27 December 2026 | Every asset is a full 3D model, and the build removes what the view cannot show (A13). Corrected A1, O21 and Q10, which said that only the visible side is made |
