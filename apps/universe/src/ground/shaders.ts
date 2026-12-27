@@ -1,4 +1,4 @@
-import { SHOWN } from '@hkp/grow';
+import { RIVERED, SHOWN } from '@hkp/grow';
 import { HEAD, INK } from '../shaders.ts';
 
 /** From a place near the reader to the page. Nearness is kept as a power of ten, so that a leaf and a far hill share one. */
@@ -15,23 +15,30 @@ export const BANKS = 128;
 
 export const LAND = [
   `${HEAD}${LENS}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec2 b; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec2 here, edge; out vec4 share; out float far;
-  void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; edge = b; here = vec2(p.x, -p.z); far = length(q + off); gl_Position = seen(v); }`,
+  layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec2 b; layout(location=4) in vec4 e; layout(location=5) in vec4 f; layout(location=6) in vec4 g; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec2 here, edge; out vec4 share, bare, aside, half_; out float far;
+  void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; bare = e; aside = f; half_ = g; edge = b; here = vec2(p.x, -p.z); far = length(q + off); gl_Position = seen(v); }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, P; in vec4 share; in vec2 here, edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread;
+  in vec3 N, P; in vec4 share, bare, aside, half_; in vec2 here, edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread;
   // the net knows how far a bank is only as well as its cells are wide, so close to one it is measured on the line itself
   float bank(vec2 w, float near) { if (near > cell * 2.) return near; float d = 1e9; for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - wides[i / 4][i % 4]); } return d; }
+  ${RIVERED}
   float worley(vec2 x, out vec2 to) { vec2 i = floor(x), f = fract(x); float d = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .8 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float e = dot(q, q); if (e < d) { d = e; to = q; } } return sqrt(d); }
   void main() {
     vec3 n = normalize(N); vec2 w = P.xz, real = w; float px = max(length(fwidth(w)), 1e-6), bump = 0., line = 0.; vec4 e4 = clamp(max(fwidth(share), vec4(edge.y * .5)), .004, .5), cover = smoothstep(.5 - e4, .5 + e4, share);
     vec3 grass = mix(mix(ochre, paper, .35), life, mix(.62, .9, warmth)), c = grass;
     c = mix(c, mix(ochre, paper, .3), .35 * smoothstep(.45, .7, noise(vec3(w / 60., 2.))));
+    // where nothing grows: sand in long ripples, broken rock, ice with a few cracks, and wet ground
+    vec4 e5 = clamp(max(fwidth(bare), vec4(edge.y * .5)), .02, .5), open = smoothstep(.5 - e5, .5 + e5, bare);
+    c = mix(c, mix(ochre, paper, .45), open.x); line = max(line, open.x * cut((w.y * .9 + 9. * noise(vec3(w / 47., 5.)) + 60. * noise(vec3(w / 420., 6.))) * .09, .16, 6.) * .3);
+    c = mix(c, mix(mix(matter, paper, .5), ochre, .3), open.y); bump += open.y * (fbm(vec3(w / 34., 2.)) - .5) * .9 * smoothstep(20., 5., px);
+    c = mix(c, mix(paper, sea, .16), open.z); line = max(line, open.z * cut((w.x * .5 + w.y + 90. * noise(vec3(w / 300., 7.))) * .008, .05, 3.) * .35);
+    c = mix(c, mix(life, sea, .4), open.w * .8); line = max(line, open.w * cut(w.y * .12 + 2. * noise(vec3(w / 30., 8.)), .2, 5.) * .35);
     // fields that are ploughed, and those that are left for hay
     vec2 id = floor((real - corner) / field), in_ = fract((real - corner) / field) * field; float h = hash(vec3(id, 4.)), way = h > .5 ? in_.x : in_.y, k = cover.y;
     vec3 crop = h < .3 ? mix(ochre, hot, .25) : h < .6 ? mix(ochre, paper, .25) : mix(life, paper, .3);
     c = mix(c, crop, k * .85); line = max(line, k * cut(way * 1.2, .34, 5.) * step(h, .75) * .7);
     float hedge = min(min(in_.x, field.x - in_.x), min(in_.y, field.y - in_.y)); line = max(line, k * smoothstep(px * 1.1 + .4, px * .3, hedge) * .8 * smoothstep(45., 14., px));
-    c = mix(c, mix(life, paper, .22 * (1. - dark)), .85 * smoothstep(30., 110., px));
+    c = mix(c, mix(life, paper, .22 * (1. - dark)), .85 * smoothstep(30., 110., px) * (1. - clamp(open.x + open.y + open.z, 0., 1.)));
     // streets between the houses
     vec2 way2 = mat2(cos(along.x), -sin(along.x), sin(along.x), cos(along.x)) * here + streets.zw, b = mod(way2, streets.xy); float street = min(min(b.x, streets.x - b.x), min(b.y, streets.y - b.y)) - along.y / 2.;
     c = mix(c, street < 0. ? mix(ochre, paper, .55) : mix(mix(matter, paper, .5), warm, .25), cover.z); line = max(line, cover.z * smoothstep(px * 1.2, 0., abs(street)) * .6);
@@ -47,8 +54,8 @@ export const LAND = [
     float fine = smoothstep(.02, .003, px); bump += fine * (fbm(vec3(w * 17., 3.)) - .5) * .5; c = mix(c, mix(ochre, ink, .25), close * .4 * smoothstep(.5, .68, noise(vec3(w * 1.3, 8.))));
     vec3 v = view * m; vec3 t = toned(c, v, bump * (dark > .5 ? .4 : 1.), dark > .5 ? .3 : .72); 
     // water is ruled, and moves a little
-    float shore = bank(real, edge.x), wet = max(fwidth(shore), .02), e = smoothstep(wet, -wet, shore);
-    if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5); t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
+    float shore = bank(real, edge.x), wet = max(fwidth(shore), .02), e = max(smoothstep(wet, -wet, shore), max(cover.w, rivered(aside, half_, px)));
+    if (e > .0 || shore < wet * 3.) { vec3 s = mix(sea, paper, .25); float u = w.y * .16 + 1.6 * noise(vec3(w * .012, sec * .05)) + .3 * noise(vec3(w * .11, sec * .3)); s = mix(s, ink, cut(u * 3., .22 + .16 * noise(vec3(w * .02, 4.)), 7.) * .5 * smoothstep(110., 45., px)); t = mix(t, s, e); line = max(line * (1. - e), smoothstep(wet * 1.6, wet * .5, abs(shore)) * .75); }
     t = mix(t, ink, line * (dark > .5 ? .4 : .62)); t = hazy(t, far); o = vec4(t, 1.) * fade * smoothstep(spread, spread * .15, length(real));
   }`,
 ] as const;

@@ -1,16 +1,27 @@
 import { clamp } from '@hkp/engine';
-import { frameAt, fromLonLat, grown, inFrame, Land, type Nature, type Tile } from '@hkp/grow';
+import {
+  frameAt,
+  fromLonLat,
+  grown,
+  inFrame,
+  Land,
+  type LonLat,
+  type Nature,
+  type Tile,
+  toLonLat,
+} from '@hkp/grow';
 import { type Mat, type Shape, STILL, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
 import { house, leaf, leaves, models, twig } from './models.ts';
 import { type Found, gather } from './nature.ts';
-import { CORNER, chance, FIELD, type Setting, SPOT } from './setting.ts';
+import { CORNER, chance, FIELD, type Leaf, type Scene, type Spot } from './setting.ts';
 import { BANKS, LAND, STAND } from './shaders.ts';
 
 const EARTH = 6.371e6;
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */
 const UP = 2.7;
+const upOf = (s: Scene): number => (s.trees ? UP : s.leaf ? 0.45 : 0);
 /** How far the light falls in from the straight way down, which is how the leaf lies. */
 export const LEAN = 0.72;
 
@@ -42,8 +53,12 @@ interface Crowd {
   readonly two?: true;
 }
 const EACH = 12;
-/** Numbers for each point of the ground: 3 place, 3 normal, 4 cover, how far the bank is, and how soft the borders are. */
-const POINT = 12;
+/**
+ * Numbers for each point of the ground: 3 place, 3 normal, 4 cover, how far the bank is, how soft the borders are, 4 for what is
+ * bare, and for the rivers 4 for how far the middle is and 4 for half the width.
+ */
+const PARTS = [3, 3, 4, 2, 4, 4, 4] as const;
+const POINT = 24;
 /** From so many pixels on a thing is drawn with all its leaves, and below so many without an outline. */
 const [FINE, SMALL] = [110, 7];
 /** What lies round the tree over the spot is left free. */
@@ -53,8 +68,8 @@ const NET = 35;
 interface Laid {
   readonly vao: WebGLVertexArrayObject;
   readonly points: WebGLBuffer;
-  readonly own: Mat;
-  readonly off: Vec;
+  own: Mat;
+  off: Vec;
   used: number;
 }
 type Three = [number, number, number];
@@ -70,8 +85,7 @@ interface Waters {
   readonly wides: Float32Array;
   readonly many: number;
 }
-function watersOf(s: Nature['settings'][number]): Waters {
-  const home = frameAt(fromLonLat([SPOT.lon, SPOT.lat]));
+function watersOf(s: Nature['settings'][number], home: ReturnType<typeof frameAt>): Waters {
   const parts = (s.known ?? []).flatMap((k) => {
     if (!k.line || (k.cover !== 'river' && k.cover !== 'sea')) return [];
     const flat = k.line.map((p) => {
@@ -89,13 +103,11 @@ function watersOf(s: Nature['settings'][number]): Waters {
   return { at: new Float32Array(parts.flatMap((p) => p.at)), wides, many: parts.length };
 }
 /** What has been read from the tables of nature. */
-interface Known {
+interface Known extends Found {
   readonly land: Land;
-  readonly nature: Nature;
-  readonly looks: Found['looks'];
-  readonly best: Found['best'];
-  readonly waters: ReadonlyMap<string, Waters>;
 }
+/** From so high the spot that the leaf is over goes along with the view, and below that it stays. */
+const HOLD = 900;
 const tint = (hex: string): Vec =>
   [1, 3, 5].map((i) => Number.parseInt(hex.slice(i, i + 2), 16) / 255) as unknown as Vec;
 
@@ -111,17 +123,55 @@ export class Ground {
   >();
   #known: Known | undefined;
   /** Until the tables of nature are there, nothing can be grown. */
-  readonly came: Promise<void> = gather().then(({ nature, looks, best }) => {
+  readonly came: Promise<void> = gather().then((found) => {
     this.#known = {
-      ...{ nature, looks, best },
-      land: new Land(nature, { known: () => [{ at: [SPOT.lon, SPOT.lat], wide: FREE }] }),
-      waters: new Map(nature.settings.map((s) => [s.id, watersOf(s)])),
+      ...found,
+      land: new Land(found.nature, { known: () => [{ at: this.#around(this.#spot), wide: FREE }] }),
     };
   });
   get ready(): boolean {
     return !!this.#known;
   }
-  readonly #home = frameAt(fromLonLat([SPOT.lon, SPOT.lat]));
+  /** Where all distances are measured from. It stays while the eye is anywhere near. */
+  #home = frameAt(fromLonLat([0, 0]));
+  #at: LonLat = [Number.NaN, 0];
+  #waters = new Map<string, Waters | undefined>();
+  /** Where the leaf is that one can go down to, in metres east and south of there. */
+  #spot: readonly [east: number, south: number] = [0, 0];
+  /** Whether there is water at that spot, and nothing dry near it. */
+  wet = false;
+  settle(lon: number, lat: number): void {
+    if (lon === this.#at[0] && lat === this.#at[1]) return;
+    this.#at = [lon, lat];
+    this.#home = frameAt(fromLonLat(this.#at));
+    this.#waters.clear();
+    this.#spot = [0, 0];
+    this.#stood = '';
+    this.wet = false;
+    for (const [tile, l] of this.#laid) Object.assign(l, this.#place(tile));
+  }
+  /** Where on today's map something is that is so many metres east and south. */
+  #around([x, z]: readonly [number, number]): LonLat {
+    const { at, east, north } = this.#home;
+    const p = at.map((v, i) => v + (east[i]! * x - north[i]! * z) / EARTH);
+    const l = Math.hypot(...p);
+    return toLonLat([p[0]! / l, p[1]! / l, p[2]! / l]);
+  }
+  #seen: { key: string; scene: Scene | undefined } = { key: '', scene: undefined };
+  /** What the place is like at a date. */
+  scene(ago: number): Scene | undefined {
+    const key = `${this.#at.join()} ${ago < 1e5 ? Math.round(ago / 5) : ago.toPrecision(5)}`;
+    if (key !== this.#seen.key)
+      this.#seen = { key, scene: this.#known?.scene(...(this.#at as [number, number]), 2026 - ago) };
+    return this.#seen.scene;
+  }
+  /** Whether anything with a leaf to go into grows at a spot at a date. */
+  leafy(spot: Spot, ago: number): boolean {
+    return !!this.#known?.scene(spot.lon, spot.lat, 2026 - ago)?.leaf;
+  }
+  dry(lon: number, lat: number): boolean {
+    return !!this.#known?.dry(lon, lat);
+  }
   readonly #laid = new Map<Tile, Laid>();
   #frames = 0;
   #stood = '';
@@ -150,9 +200,10 @@ export class Ground {
   whole = false;
 
   /** The place that is looked at: the ground below the middle of the view, and from close by the leaf over the spot. */
-  #aim(at: readonly [number, number], high: number): Vec {
-    const u = smooth(900, 60, high);
-    return [at[0] * (1 - u), (this.#base ?? 0) + UP * u, at[1] * (1 - u)];
+  #aim(at: readonly [number, number], high: number, up: number): Vec {
+    const u = smooth(HOLD, 60, high);
+    const [x, z] = this.#spot;
+    return [at[0] + (x - at[0]) * u, (this.#base ?? 0) + up * u, at[1] + (z - at[1]) * u];
   }
 
   /** From the flat plane of a tile to the ways at the spot: east, up and south. */
@@ -176,7 +227,7 @@ export class Ground {
       return kept;
     }
     const { gl } = this.#chip;
-    const { n, at, cover, soft, bank } = tile.ground;
+    const { n, at, cover, soft, bank, bare, aside, half } = tile.ground;
     const g = new Float32Array(NET * NET * POINT);
     const inner = (v: number): number => clamp(v - 1, 0, n - 1);
     const p = (i: number, j: number, c: number): number =>
@@ -199,6 +250,9 @@ export class Ground {
             ...[0, 1, 2, 3].map((q) => cover[c + q]! / 255),
             clamp(bank[a * n + b]!, -1e6, 1e6),
             soft[a * n + b]! / 255,
+            ...[0, 1, 2, 3].map((q) => bare[c + q]! / 255),
+            ...[0, 1, 2, 3].map((q) => clamp(aside[c + q]!, -1e6, 1e6)),
+            ...[0, 1, 2, 3].map((q) => half[c + q]!),
           ],
           (i * NET + j) * POINT,
         );
@@ -208,7 +262,7 @@ export class Ground {
     gl.bindBuffer(gl.ARRAY_BUFFER, points);
     gl.bufferData(gl.ARRAY_BUFFER, g, gl.STATIC_DRAW);
     let from = 0;
-    [3, 3, 4, 2].forEach((size, i) => {
+    PARTS.forEach((size, i) => {
       gl.enableVertexAttribArray(i);
       gl.vertexAttribPointer(i, size, gl.FLOAT, false, POINT * 4, from);
       from += size * 4;
@@ -236,29 +290,49 @@ export class Ground {
    * picture while time runs. In deep time the date that the setting was written for stands for all of it.
    */
   #dated(year: number, known: Known): number {
-    if (year < -1e5) {
-      const s = known.nature.settings.find((s) => year >= (s.from ?? -1e99) && year < (s.to ?? 1e99));
-      this.#year = s ? known.best.get(s.id)! : year;
-    } else if (!(Math.abs(year - this.#year) < 40)) this.#year = year;
+    if (year < -1e5) this.#year = known.scene(...(this.#at as [number, number]), year)?.best ?? year;
+    else if (!(Math.abs(year - this.#year) < 40)) this.#year = year;
     return this.#year;
   }
 
-  /** How high the ground is at the spot, from the finest tile that has it. */
-  #level(tiles: readonly Tile[]): void {
-    let best: { level: number; high: number } | undefined;
+  /**
+   * How high the ground is at the spot, from the finest tile that has it, and whether it is dry there. If it is not, the
+   * nearest dry one is taken, as long as the eye is still high enough for that not to be a jump.
+   */
+  #level(tiles: readonly Tile[], at: readonly [number, number], high: number): void {
+    if (high > HOLD && !this.wet) this.#spot = [at[0], at[1]];
+    let best: { level: number; high: number; wet: boolean } | undefined;
+    let dry: { off: number; x: number; z: number } | undefined;
+    const wants = high > HOLD * 0.4 && high < 6e4;
+    const [sx, sz] = high > HOLD ? at : this.#spot;
     for (const tile of tiles) {
-      if (best && tile.level <= best.level) continue;
       const { off } = this.#lay(tile);
-      if (Math.hypot(off[0], off[2]) > tile.wide) continue;
-      const { n, at } = tile.ground;
-      let [near, high] = [Number.POSITIVE_INFINITY, 0];
+      const away = Math.hypot(off[0] - sx, off[2] - sz);
+      const over = away < tile.wide && !(best && tile.level <= best.level);
+      if (!over && !(wants && away < 6000 + tile.wide)) continue;
+      const { n, at: p, cover, bank, aside, half } = tile.ground;
+      let [near, k0] = [Number.POSITIVE_INFINITY, 0];
+      const wet = (k: number): boolean => {
+        if (cover[k * 4 + 3]! > 110 || bank[k]! < 8) return true;
+        for (let q = 0; q < 4; q++)
+          if (half[k * 4 + q]! > 1 && Math.abs(aside[k * 4 + q]!) < half[k * 4 + q]! + 6) return true;
+        return false;
+      };
       for (let k = 0; k < n * n; k++) {
-        const d = Math.hypot(at[k * 3]! + off[0], -at[k * 3 + 1]! + off[2]);
-        if (d < near) [near, high] = [d, at[k * 3 + 2]!];
+        const [x, z] = [p[k * 3]! + off[0], -p[k * 3 + 1]! + off[2]];
+        const d = Math.hypot(x - sx, z - sz);
+        if (d < near) [near, k0] = [d, k];
+        if (wants && d < (dry?.off ?? 6000) && !wet(k)) dry = { off: d, x, z };
       }
-      if (near < (tile.wide / n) * 1.5) best = { level: tile.level, high };
+      if (over && near < (tile.wide / n) * 1.5)
+        best = { level: tile.level, high: p[k0 * 3 + 2]!, wet: wet(k0) };
     }
     if (!best) return;
+    if (high > HOLD * 0.4) {
+      this.wet = best.wet && !dry;
+      if (best.wet && dry) this.#spot = [dry.x, dry.z];
+      else if (high > HOLD) this.#spot = [at[0], at[1]];
+    }
     const now = this.#base ?? best.high;
     this.#base = Math.abs(now - best.high) < 1e-3 ? best.high : now + (best.high - now) * 0.2;
   }
@@ -273,7 +347,7 @@ export class Ground {
   /** Everything that stands on the tiles, one crowd for each shape, and the tree over the spot with its leaf. */
   #grow(
     known: Known,
-    s: Setting,
+    s: Scene,
     tiles: readonly Tile[],
     high: number,
     year: number,
@@ -281,7 +355,9 @@ export class Ground {
     eye: Vec,
     focal: number,
   ): void {
-    const near = high < 90 ? 2 : high < 2600 ? 1 : 0;
+    // the leaf, and the tree that it hangs from
+    const near = !s.leaf || this.wet ? 0 : high < 90 ? 2 : high < HOLD ? 1 : 0;
+    const [mx, mz] = near ? this.#spot : [0, 0];
     const far = high > 1300 ? 2 : high > 420 ? 1 : 0;
     // how fine each thing is drawn goes by how large it looks, which is worked out anew once the eye has moved by a part of its height
     const step = Math.log(Math.max(high, 1)) / Math.log(1.2);
@@ -292,7 +368,7 @@ export class Ground {
       Math.round(eye[2] / pace),
       Math.round(focal / 50),
     ];
-    const key = `${s.id} ${near} ${far} ${stood.join()} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => this.#number(t)).join()}`;
+    const key = `${s.id} ${near} ${mx} ${mz} ${far} ${stood.join()} ${this.#base?.toFixed(2)} ${inks.paper![0]} ${tiles.map((t) => this.#number(t)).join()}`;
     if (key === this.#stood) return;
     this.#stood = key;
     const crowds = new Map<string, Crowd>();
@@ -388,28 +464,29 @@ export class Ground {
     }
     const level = this.#base ?? 0;
     // ---- the tree over the spot, which the twig belongs to
-    if (near) {
+    if (near && s.trees) {
       const m = models.broadleaf[0]!;
-      const row = [-4.9, level - 0.05, -2.9, 15, 17, 15, 1.1, 0.4, 0];
+      const row = [mx - 4.9, level - 0.05, mz - 2.9, 15, 17, 15, 1.1, 0.4, 0];
       put(m.wood!, 0, 1e6, [...row, ...bark], { sway: 0.2 });
       put(m.green, 1, 1e6, [...row, ...blend(life!, ochre!, 0.1)], { sway: 0.35 });
     }
     // ---- the twig over the spot
-    if (near > 1) {
-      const y = level + UP;
+    if (near > 1 && s.leaf) {
+      const y = level + upOf(s);
+      const { leaf } = s;
       const green = blend(life!, paper!, 0.12);
-      put(twig, 0, 1e6, [0, y, 0, 1, 1, 1, 0, 0.3, 0, ...bark], { outline: 1 });
-      const blade = this.#leaf(s);
+      put(twig, 0, 1e6, [mx, y, mz, 1, 1, 1, 0, 0.3, 0, ...bark], { outline: 1 });
+      const blade = this.#leaf(leaf);
       for (const l of leaves)
         put(
           { ...blade, key: `${blade.key}/${leaves.indexOf(l)}` },
           3,
           1e6,
           [
-            l.at[0],
+            mx + l.at[0],
             y + l.at[1],
-            l.at[2],
-            ...Array(3).fill(s.leaf.long * l.size),
+            mz + l.at[2],
+            ...Array(3).fill(leaf.long * l.size),
             0,
             chance(leaves.indexOf(l), 1, 2),
             0,
@@ -424,7 +501,7 @@ export class Ground {
         { ...blade, key: `${blade.key}/this` },
         3,
         1e6,
-        [0, y, 0, ...Array(3).fill(s.leaf.long), 0, 0.5, 0, ...green],
+        [mx, y, mz, ...Array(3).fill(leaf.long), 0, 0.5, 0, ...green],
         { own: turn, two: true, outline: 0 },
       );
     }
@@ -432,8 +509,7 @@ export class Ground {
     for (const c of this.#crowds) this.#send(c);
   }
   #blades = new Map<number, Shape>();
-  #leaf(s: Setting): Shape {
-    const { lobes } = s.leaf;
+  #leaf({ lobes }: Leaf): Shape {
     if (!this.#blades.has(lobes)) this.#blades.set(lobes, leaf(lobes));
     return this.#blades.get(lobes)!;
   }
@@ -465,13 +541,31 @@ export class Ground {
     gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(c.data), gl.DYNAMIC_DRAW);
   }
 
-  draw(s: Setting, o: Look): void {
+  /** The rivers that were written down for this part of the Earth. The widest setting knows the whole of them. */
+  #river(known: Known, year: number): Waters | undefined {
+    const mine = known.nature.settings
+      .filter(
+        (w) =>
+          w.known?.length && year >= (w.from ?? -1e99) && year < (w.to ?? 1e99) && w.where && 'at' in w.where,
+      )
+      .filter((w) => {
+        const [x, y, z] = inFrame(this.#home, fromLonLat((w.where as { at: LonLat }).at), EARTH);
+        return z > -1e6 && Math.hypot(x, y) < 4e5;
+      })
+      .map((w) => {
+        if (!this.#waters.has(w.id)) this.#waters.set(w.id, watersOf(w, this.#home));
+        return this.#waters.get(w.id)!;
+      });
+    return mine.sort((a, b) => b.many - a.many)[0];
+  }
+
+  draw(s: Scene, o: Look): void {
     const known = this.#known;
     if (o.fade < 0.01 || !known) return;
     this.#frames++;
     const { high, view: V } = o;
     const eyeAt = (): Vec => {
-      const aim = this.#aim(o.at, high);
+      const aim = this.#aim(o.at, high, this.wet ? 0 : upOf(s));
       return [aim[0] + V[6] * high, aim[1] + V[7] * high, aim[2] + V[8] * high];
     };
     let eye = eyeAt();
@@ -488,12 +582,12 @@ export class Ground {
     const air = 1100 + 26 * over + Math.sqrt(over) * 260;
     const look = (): readonly Tile[] =>
       known.land.look({
-        ...{ at: [SPOT.lon, SPOT.lat], eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
+        ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
         ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees },
       });
     let tiles = look();
     for (let i = 0; this.whole && known.land.missing && i < 900; i++) tiles = look();
-    this.#level(tiles);
+    this.#level(tiles, o.at, high);
     this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
     const { gl } = this.#chip;
@@ -514,7 +608,7 @@ export class Ground {
         spread: high < 8e4 ? 1e9 : 2.4e5 * (8e4 / high) ** 1.1,
         // where the trees themselves are drawn, the ground under them is only ground
         crowns: smooth(1500, 5000, high),
-        warmth: s.fields ? 0.3 : 0.9,
+        warmth: s.worked ? 0.3 : 0.9,
       });
       const where = (name: string) => gl.getUniformLocation(this.#land.p, name);
       const [own, off, moved, streets, along] = ['own', 'off', 'moved', 'streets', 'along'].map(where) as [
@@ -524,11 +618,7 @@ export class Ground {
         WebGLUniformLocation | null,
         WebGLUniformLocation | null,
       ];
-      // the widest setting of this date knows the whole of the rivers
-      const water = known.nature.settings
-        .filter((w) => year >= (w.from ?? -1e99) && year < (w.to ?? 1e99))
-        .map((w) => known.waters.get(w.id)!)
-        .sort((a, b) => b.many - a.many)[0];
+      const water = this.#river(known, year);
       gl.uniform1i(where('many'), water?.many ?? 0);
       if (water?.many) {
         gl.uniform4fv(where('banks'), water.at);
@@ -559,7 +649,7 @@ export class Ground {
           reach: c.reach,
           sway: c.sway,
           kind: c.kind,
-          lobes: s.leaf.lobes,
+          lobes: s.leaf?.lobes ?? 0,
           clear: 17 * smooth(9, 26, high),
         };
         if (c.outline) {

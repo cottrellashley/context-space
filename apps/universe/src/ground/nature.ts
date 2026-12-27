@@ -1,20 +1,13 @@
 import type { LonLat, Nature } from '@hkp/grow';
-import { type Kind, rulesFor, type Setting, settingAt } from '@hkp/nature';
+import { type Kind, type Setting, settingAt, wholeEarth, zoneAt } from '@hkp/nature';
 import type { models } from './models.ts';
+import type { Leaf, Scene } from './setting.ts';
 
 /**
- * What grew and lived round Philadelphia, from the tables of `@hkp/nature`. They are large, so they come by themselves
- * once the page is there. Places are told by where they are today, also 66 million years ago.
+ * What grew and lived everywhere on the Earth, from the tables of `@hkp/nature`. They are large, so they come by themselves
+ * once the page is there. Places are told by where they are today, however long ago the date is.
  */
 const HERE: LonLat = [-75.15, 39.95];
-/** The settings that are asked for. All but the town go on outside of their circle, so that the view from far up does not end. */
-const WANTED = [
-  { year: 1752, lon: HERE[0], lat: HERE[1], alone: true },
-  { year: 1752, lon: -75.4, lat: 40.05 },
-  { year: -66_100_000, lon: HERE[0], lat: HERE[1] },
-  { year: -66_049_000, lon: HERE[0], lat: HERE[1] },
-] as const;
-const ROUND = 150_000;
 /** The Delaware is known as far as the tables go. Beyond that it runs on roughly, so that it does not end in a field. */
 const [ABOVE, BELOW]: readonly (readonly LonLat[])[] = [
   [
@@ -74,11 +67,39 @@ const lengthened = (id: string, along: readonly LonLat[]): readonly LonLat[] =>
       ? [...along, ...BELOW!]
       : along;
 
+/** What has leaves that one can go into, the best first. */
+const LEAFY: readonly Kind['shape'][] = ['broadleaf', 'shrub', 'herb', 'palm', 'fern', 'tree-fern'];
+/** The leaf that is come to: of what there is most of, in the largest part of the land that has any. */
+function leafOf(s: Setting, kinds: ReadonlyMap<string, Kind>): { leaf: Leaf; tree: boolean } | undefined {
+  for (const shape of LEAFY)
+    for (const p of [...s.patches].sort((a, b) => b.share - a.share)) {
+      const [most] = p.holds
+        .filter((h) => kinds.get(h.kind)?.shape === shape && /leaf/.test(kinds.get(h.kind)!.made[0] ?? ''))
+        .sort((a, b) => b.many[1] - a.many[1]);
+      if (!most) continue;
+      const k = kinds.get(most.kind)!;
+      const lobes = /oak/.test(k.id) ? 4 : /maple|plane|sycamore/.test(k.id) ? 2 : 0;
+      const tree = shape === 'broadleaf';
+      return {
+        leaf: {
+          name: 'A leaf',
+          say: `${k.name[0]!.toUpperCase()}${k.name.slice(1)}. ${k.say}`,
+          long: tree ? 0.15 : 0.08,
+          lobes,
+        },
+        tree,
+      };
+    }
+  return undefined;
+}
+
 export interface Found {
   readonly nature: Nature;
   readonly looks: Readonly<Record<string, Look>>;
-  /** For each setting, the date that it was written for. */
-  readonly best: ReadonlyMap<string, number>;
+  /** What a place was like in a year. */
+  scene(lon: number, lat: number, year: number): (Scene & { readonly best: number }) | undefined;
+  /** Whether there is land today. */
+  dry(lon: number, lat: number): boolean;
 }
 export async function gather(): Promise<Found> {
   const [settings, kinds, zones] = await Promise.all([
@@ -87,52 +108,44 @@ export async function gather(): Promise<Found> {
     import('@hkp/nature/zones.json'),
   ]);
   // what the tables say is checked where they are written, by tools/nature/check.ts
-  const tables = {
+  const all = {
     settings: settings.default as unknown as readonly Setting[],
     kinds: kinds.default as unknown as readonly Kind[],
     zones: zones.default,
   };
   const looks: Record<string, Look> = {};
-  for (const k of tables.kinds) {
+  for (const k of all.kinds) {
     const shape = shapeOf(k);
     if (shape) looks[k.id] = { shape, colour: k.colours[0]! };
   }
-  const best = new Map<string, number>();
-  const parts = WANTED.flatMap((spot) => {
-    const found = settingAt(tables, spot);
-    if (!found) return [];
-    const setting: Setting = {
-      ...found.setting,
-      lines: (found.setting.lines ?? []).map((l) => ({
+  const drawn = {
+    ...all,
+    settings: all.settings.map((s) => ({
+      ...s,
+      lines: (s.lines ?? []).map((l) => ({
         ...l,
         along: plainer(lengthened(l.id, l.along), 45 + 0.012 * near(l.along)),
       })),
-      patches: found.setting.patches.map((p) => ({ ...p, holds: p.holds.filter((h) => looks[h.kind]) })),
-    };
-    const { where } = setting;
-    // its shares hold for its own circle. Outside, what lies by the water would all be drawn to the few rivers that are known
-    const outer: readonly Setting[] =
-      'alone' in spot || !('at' in where)
-        ? []
-        : [
-            {
-              ...setting,
-              id: `${setting.id}-round`,
-              where: { at: where.at, within: ROUND },
-              patches: setting.patches.map((p) => ({ ...p, lies: p.lies === 'water' ? 'any' : p.lies })),
-            },
-          ];
-    return [setting, ...outer].map((one): Nature => {
-      best.set(one.id, one.best);
-      return rulesFor(tables, { ...found, setting: one });
-    });
-  });
+      patches: s.patches.map((p) => ({ ...p, holds: p.holds.filter((h) => looks[h.kind]) })),
+    })),
+  };
+  const byName = new Map(all.kinds.map((k) => [k.id, k]));
   return {
-    nature: {
-      kinds: Object.assign({}, ...parts.map((p) => p.kinds)),
-      settings: parts.flatMap((p) => p.settings),
-    },
+    nature: wholeEarth(drawn),
     looks,
-    best,
+    scene: (lon, lat, year) => {
+      const found = settingAt(all, { lon, lat, year: Math.min(year, 2025) });
+      if (!found) return undefined;
+      const { setting: s } = found;
+      const leaf = leafOf(s, byName);
+      return {
+        ...{ id: s.id, name: s.name, best: s.best },
+        say: `${s.say} What stands here is an example.`,
+        worked: s.patches.some((p) => p.cover === 'field'),
+        trees: !!leaf?.tree,
+        ...(leaf && { leaf: leaf.leaf }),
+      };
+    },
+    dry: (lon, lat) => zoneAt(all.zones, lon, lat) !== undefined,
   };
 }

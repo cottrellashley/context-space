@@ -1,6 +1,6 @@
 import { thing } from '@hkp/chosen';
 import { Ground, LEAN } from './ground/ground.ts';
-import { meant, SPOT, settingAt } from './ground/setting.ts';
+import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
 import '@hkp/minimap/style.css';
@@ -351,20 +351,53 @@ const thereIs = (id: PlaceId, t: number): boolean =>
               : !isStar(id) || t <= lives[id].born;
 /** As far down as there is anything to see. It goes on by itself when a deeper level is added. */
 const DEEPEST = Math.min(...levels.map((l) => l.unit * 7));
-/** Whether the eye is over the one spot whose ground is known at that date. */
-function overSpot(t: number): boolean {
-  if (!land.ready || !meant(settingAt(t), t)) return false;
-  const [x, z] = fromSpot(t);
-  return Math.hypot(x, z) < 6e4;
+/** The piece of land that the ground is measured from. Another one takes its place when the eye has gone far from it. */
+let plot: Spot | undefined;
+/** Where somebody is being taken, so that it is that very piece of land that they come down to. */
+let bound: Spot | undefined;
+/** How high the eye is when it stands on the ground, in metres. */
+const STANDING = 2.5;
+/** Before this no land is known well enough to go down to. */
+const FIRST_LAND = 1.8e9;
+/** Where the middle of the view is, in degrees. */
+function below(): [lon: number, lat: number] {
+  const [x, y, z] = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
+  return [Math.atan2(-z, x) / RAD, Math.asin(clamp(y, -1, 1)) / RAD];
 }
-/** Where the middle of the view is, in metres east and south of the spot. */
-function fromSpot(t: number): [number, number] {
-  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, t);
+/** Where the middle of the view is, in metres east and south of a piece of land. */
+function from(spot: Spot, t: number): [number, number] {
+  const [lon, lat] = earth.carried(spot, t);
   const b = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const p = local(lon, lat);
   const [e, s] = waysAt(lon, lat);
   if (dot(b, p) < 0.9) return [1e9, 1e9];
   return [dot(b, e) * EARTH, dot(b, s) * EARTH];
+}
+/** Where the eye is over the ground that is drawn, if there is ground to go down to at that date. */
+function overLand(t: number): [number, number] | undefined {
+  if (!land.ready || t > FIRST_LAND) return undefined;
+  for (const one of [bound, plot]) {
+    if (!one) continue;
+    const at = from(one, t);
+    if (Math.hypot(...at) > (eye.high > 2e4 ? 3e4 : 2e5)) continue;
+    if (plot !== one) {
+      plot = one;
+      land.settle(one.lon, one.lat);
+    }
+    return at;
+  }
+  plot = earth.crust(...below(), t);
+  if (!plot) return undefined;
+  land.settle(plot.lon, plot.lat);
+  return from(plot, t);
+}
+/** What the ground is like below the eye. */
+const sceneAt = (t: number): Scene | undefined => (overLand(t) ? land.scene(t) : undefined);
+/** How close one can come to the ground. Where there is no leaf to go into, one stands on it. */
+function lowest(t: number): number {
+  const s = sceneAt(t);
+  if (!s) return t > 1.2e5 ? 2.2e6 : 4e4;
+  return land.wet ? 40 : s.leaf ? DEEPEST : STANDING;
 }
 /** East and south at a place, in the frame of the Earth. */
 function waysAt(lon: number, lat: number): [Vec, Vec] {
@@ -376,8 +409,7 @@ function waysAt(lon: number, lat: number): [Vec, Vec] {
 }
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
-  // the coasts of deep time are only known roughly
-  if (id === 'earth') return overSpot(t) ? DEEPEST : t > 1.2e5 ? 2.2e6 : 4e4;
+  if (id === 'earth') return lowest(t);
   if (id === 'comet') return cometLong(t) * 2;
   return isStar(id) ? wide(id, t) * 1.35 : 0;
 }
@@ -1014,7 +1046,7 @@ function draw(dt: number): void {
     bodies.sort((a, b) => a.at[2] - b.at[2]);
     const sunAt = bodies.find((b) => b.id === 'sun')!.at;
     for (const b of bodies) {
-      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overSpot(is.ago))) continue;
+      if (b.there < 0.02 || (b.id === 'earth' && h < 8e4 && overLand(is.ago))) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
       const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
@@ -1121,15 +1153,17 @@ function draw(dt: number): void {
       });
   }
 
-  if (at === 'earth' && h < 4e5 && overSpot(is.ago)) {
-    const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, is.ago);
+  const ground_ = at === 'earth' && h < 4e5 ? overLand(is.ago) : undefined;
+  const scene = ground_ && land.scene(is.ago);
+  if (ground_ && scene && plot) {
+    const [lon, lat] = earth.carried(plot, is.ago);
     const [e, s] = waysAt(lon, lat);
     const p = local(lon, lat);
     const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
     chip.same = { ...chip.same, lamp: unit([-0.52, 0.55, 0.72]) };
-    land.draw(settingAt(is.ago), {
+    land.draw(scene, {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
-      at: fromSpot(is.ago),
+      at: ground_,
       ago: is.ago,
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
@@ -1201,7 +1235,7 @@ function draw(dt: number): void {
   // ---- and everything on the ground of what is held
   said = undefined;
   const { frame: lies, radius } = eye.place;
-  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overSpot(is.ago))) {
+  if (radius && h < 47 * radius && !(at === 'earth' && h < 8e4 && overLand(is.ago))) {
     const seen = view(dt);
     const e = turned(back(lies), from(at));
     const lines: number[] = [];
@@ -1221,7 +1255,7 @@ function draw(dt: number): void {
     sky.onGround(lines, after(V, lies), e, radius);
   }
 
-  const low = !!depths && at === 'earth' && h < 1 && overSpot(is.ago) && depths.shows(h, focal, H);
+  const low = !!depths && at === 'earth' && h < 1 && !!overLand(is.ago) && depths.shows(h, focal, H);
   if (low || deep) {
     engraver!.begin(W, H, sharp, sec);
     small.style.visibility = low ? '' : 'hidden';
@@ -1277,12 +1311,11 @@ const SURE = {
 } as const;
 /** What the ground is called from where the eye is. */
 function onGround(): { readonly name: string; readonly say: string } | undefined {
-  if (eye.place.id !== 'earth' || eye.high > 9e4 || !overSpot(is.ago)) return undefined;
-  const s = settingAt(is.ago);
+  if (eye.place.id !== 'earth' || eye.high > 9e4) return undefined;
+  const s = sceneAt(is.ago);
   const level = deep ? depths?.here : undefined;
-  if (level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
-  if (eye.high < 0.9) return s.leaf;
-  return { name: eye.high < 40 ? s.ground : s.name, say: s.say };
+  if (s && level) return { name: level.name, say: `${level.say} ${SURE[level.sure]}`.trim() };
+  return eye.high < 0.9 && s?.leaf ? s.leaf : s;
 }
 function heading(): { readonly name: string; readonly say: string } {
   const low = onGround();
@@ -1372,13 +1405,30 @@ const withNow = (): string => seenOf(universe.state.picked) ?? universe.state.tr
 /** The two other sides of what the reader is with. Only the one that is not on the page is offered. */
 $('#here .to-rule').addEventListener('click', () => turnTo('rule'));
 $('#here .to-mind').addEventListener('click', () => turnTo('idea'));
-/** The way down to the ground, and from there to the same spot at the other date. */
+/** The way down to the ground, and from there to the same piece of land at another date: long ago, or in 1752. */
 const DATES = [274, 6.62e7] as const;
 $('#here .down').addEventListener('click', () => {
-  const now = settingAt(is.ago);
-  fall(onGround() ? DATES.find((d) => settingAt(d) !== now)! : is.ago > 1.2e5 ? DATES[1] : DATES[0]);
+  if (onGround()) {
+    const now = is.ago;
+    fall(now > 1.2e5 ? DATES[0] : DATES[1], undefined, plot);
+  } else fall(is.ago, undefined, landing(is.ago));
 });
-$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3));
+/** The land that is nearest to the middle of the view, or Philadelphia. */
+function landing(t: number): Spot | undefined {
+  const [lon, lat] = below();
+  for (let r = 0; r < 60; r += 1.5)
+    for (let k = 0; k < (r ? 12 : 1); k++) {
+      const a = (k / 12) * 2 * Math.PI;
+      const y = lat + r * Math.sin(a);
+      if (Math.abs(y) > 88) continue;
+      const x = lon + (r * Math.cos(a)) / Math.max(Math.cos(y * RAD), 0.1);
+      if (t < 1.2e5 && !land.dry(x, y)) continue;
+      const spot = earth.crust(((x + 540) % 360) - 180, y, t);
+      if (spot) return spot;
+    }
+  return earth.crust(PHILADELPHIA.lon, PHILADELPHIA.lat, 0);
+}
+$('#here .into').addEventListener('click', () => fall(is.ago, eye.high > 2e-3 ? DEEPEST : 4e-3, plot));
 $('#here .read').addEventListener('click', () => {
   keepAddress();
   side.open(withNow());
@@ -1683,16 +1733,22 @@ function tell(dt = 0): void {
   write('#date b', sayWhen(is.ago, sweep ? Math.max(v, is.ago / 50) : v));
   write('#date span', saySpeed(v));
   const way = $('#here .down');
-  way.hidden = eye.place.id !== 'earth' || !!eye.trip || is.ago > 4.2e8;
+  const low_ = onGround();
+  way.hidden =
+    eye.place.id !== 'earth' ||
+    !!eye.trip ||
+    is.ago > FIRST_LAND ||
+    !land.ready ||
+    (!!low_ && is.ago < 1.2e5 && (plot?.plate ?? -1) < 0);
   write(
     '#here .down',
-    onGround()
-      ? settingAt(is.ago) === settingAt(DATES[0])
-        ? 'The same spot 66 million years ago'
-        : 'The same spot in 1752'
+    low_
+      ? is.ago > 1.2e5
+        ? 'The same spot in 1752'
+        : 'The same spot 66 million years ago'
       : 'Go down to the ground',
   );
-  $('#here .into').hidden = !onGround() || !!eye.trip || eye.high > 0.9;
+  $('#here .into').hidden = !low_ || !!eye.trip || eye.high > 0.9 || !land.scene(is.ago)?.leaf;
   write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
@@ -1708,9 +1764,14 @@ interface Going {
   readonly run?: boolean | undefined;
   readonly seconds?: number | undefined;
 }
-/** All the way from here to the leaf over the spot, at a date. */
-function fall(ago: number, high = 4e-3): void {
-  const [lon, lat] = earth.carried(SPOT.lon, SPOT.lat, ago);
+/** All the way from here to the leaf over a spot, at a date, or as close as one can come to it. */
+function fall(ago: number, close = 4e-3, to = plot): void {
+  if (!to || !land.ready) return;
+  const high = land.leafy(to, ago) ? close : Math.max(close, STANDING);
+  // what is a sea today has no plate, and a plate may not have been there yet
+  if (ago > 1.2e5 && to.plate < 0) return;
+  bound = to;
+  const [lon, lat] = earth.carried(to, ago);
   universe.visit('earth', { year: NOW - ago });
   go_('earth', {
     ...{ ago, high, run: false },

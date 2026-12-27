@@ -7,10 +7,11 @@ import waysUrl from '../../../packages/assets/src/history/data/ways.json?url';
 import { iceNorth, iceSouth, molten, oceans, plants } from './data.ts';
 import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
+import type { Spot } from './ground/setting.ts';
 import type { Span as Watch } from './pace.ts';
 import { local } from './places.ts';
 import { EDGE, LAND } from './shaders.ts';
-import { during, type Runs } from './shapes.ts';
+import { during, inside, type Runs } from './shapes.ts';
 import type { Answer, Ask, Label } from './worker.ts';
 
 const files = import.meta.glob<string>('../../../packages/assets/src/history/data/borders-*.json', {
@@ -149,6 +150,7 @@ export class Earth {
       return;
     }
     if (a.plates) this.#plates = a.plates;
+    if (a.crust) this.#crust = a.crust;
     if (a.values) this.#ways = this.#chip.texture(a.values.wide, a.values.tall, a.values.data);
     this.#turned = Number.NaN;
     this.#have.set(a.url, {
@@ -215,15 +217,39 @@ export class Earth {
     this.#chip.texture(1024, 1, this.#data, this.#turns);
   }
 
-  /** Where a spot in the east of North America was at a date. The plate that carries it is the first of all. */
-  carried(lon: number, lat: number, ago: number): [lon: number, lat: number] {
-    if (!this.#plates.length || ago < 1.2e5) return [lon, lat];
-    this.#turn(ago);
+  #crust: NonNullable<Answer['crust']> = [];
+  /** Turns a spot with its plate: from where it is today to where it was, or the other way. */
+  #ridden(lon: number, lat: number, plate: number, back: boolean): [lon: number, lat: number] {
     const p = local(lon, lat);
-    const [x, y, z, w] = [this.#data[0]!, this.#data[1]!, this.#data[2]!, this.#data[3]!];
+    const [x, y, z, w] = [0, 1, 2, 3].map((i) => this.#data[plate * 4 + i]!) as [
+      number,
+      number,
+      number,
+      number,
+    ];
     const q: Vec = [x, y, z];
-    const r = add(p, cross(q, add(cross(q, p), p, w)), 2);
+    const r = add(p, cross(q, add(cross(q, p), p, back ? -w : w)), 2);
     return [Math.atan2(-r[2], r[0]) / D, Math.asin(clamp(r[1], -1, 1)) / D];
+  }
+  /** Where a spot was at a date. It is told by where it is today. */
+  carried({ lon, lat, plate }: Spot, ago: number): [lon: number, lat: number] {
+    if (!this.#plates.length || ago < 1.2e5 || plate < 0) return [lon, lat];
+    this.#turn(ago);
+    return this.#ridden(lon, lat, plate, false);
+  }
+  /** Which piece of land was at a place at a date, told by where it is today. Today it can also be the floor of a sea. */
+  crust(lon: number, lat: number, ago: number): Spot | undefined {
+    const now = ago < 1.2e5;
+    if (!this.#plates.length) return now ? { lon, lat, plate: -1 } : undefined;
+    if (!now) this.#turn(ago);
+    const back = new Map<number, [number, number]>();
+    for (const { plate, from, to, ring } of this.#crust) {
+      if (ago > from || ago < to) continue;
+      if (!back.has(plate)) back.set(plate, now ? [lon, lat] : this.#ridden(lon, lat, plate, true));
+      const [x, y] = back.get(plate)!;
+      if ([x, x + 360, x - 360].some((v) => inside(ring, v, y))) return { lon: x, lat: y, plate };
+    }
+    return now ? { lon, lat, plate: -1 } : undefined;
   }
 
   /**
