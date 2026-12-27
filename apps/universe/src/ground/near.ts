@@ -172,8 +172,9 @@ export function company(
   const many = new Map<string, number>();
   const land = settings[ground.whose[here.k]!]?.patches ?? [];
   const foot = land[ground.patch[here.k]!];
-  // what lives in the woods round a town does not come into its streets
-  const patches = foot?.like === 'town' ? land.filter((p) => p.like === 'town' || p.like === 'field') : land;
+  // what lives in the woods round a village does not come between its houses, and in a town there is only what is kept there
+  const round = foot?.like === 'town' ? land.filter((p) => p.like === 'town' || p.like === 'field') : land;
+  const patches = foot?.cover === 'town' ? [foot] : round;
   for (const p of patches)
     if (p.like !== 'water')
       for (const h of p.holds)

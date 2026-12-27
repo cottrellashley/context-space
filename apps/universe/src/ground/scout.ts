@@ -94,7 +94,8 @@ export class Scout {
   #look(laid: readonly Lies[]): void {
     const { looks, lived } = this.#field;
     if (this.#next === 'town') {
-      const to = landing(laid, this.spot) ?? before(laid, this.spot, this.#goal.year, looks);
+      const { year } = this.#goal;
+      const to = landing(laid, this.spot, year, looks) ?? before(laid, this.spot, year, looks);
       if (to) this.#go(to);
       else if (!this.#asked) {
         this.#next = 'country';

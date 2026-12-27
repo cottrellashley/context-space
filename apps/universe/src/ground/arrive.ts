@@ -23,6 +23,10 @@ const REACH = 900;
 const WALK = 12;
 /** Somebody who sees no great building goes so many metres further for one. */
 const GREAT = 720;
+/** The page reaches so far to each side for each metre ahead, and houses that are further off than this do not count. */
+const [SIDE, SEEN] = [0.36, 90];
+/** A view with no houses in it is so many metres worse than one that is half filled with them, and this is too bad for a town. */
+const [EMPTY, POOR] = [15, 11];
 
 /** Whether a point is in something that is `long` by `deep` metres and is turned, or no further from it than `more`. */
 function inside(p: Point, at: Point, turn: number, long: number, deep: number, more: number): boolean {
@@ -31,12 +35,33 @@ function inside(p: Point, at: Point, turn: number, long: number, deep: number, m
   return Math.abs(x * c + y * s) < long / 2 + more && Math.abs(y * c - x * s) < deep / 2 + more;
 }
 
+/** A house: where it is, and how wide. */
+interface House {
+  readonly at: Point;
+  readonly wide: number;
+}
+/** How much of a good view the houses fill that are north of an eye, from 0 to 1. */
+function filled([x, y]: Point, houses: readonly House[]): number {
+  let sum = 0;
+  for (const { at, wide } of houses) {
+    const [east, north] = [at[0] - x, at[1] - y];
+    if (north < BACK || north > SEEN) continue;
+    sum += Math.max(
+      0,
+      Math.min(SIDE, (east + wide / 2) / north) - Math.max(-SIDE, (east - wide / 2) / north),
+    );
+  }
+  return Math.min(1, sum / SIDE);
+}
 /**
  * The best spot on a square to come down to, and how much there is against it. The eye is south of the spot and looks north, so
  * there has to be free ground from one to the other, and something to see behind that: the great building of the square, or the
- * houses along its other side. All in metres east and north from where the square is told from.
+ * houses along its other side. All in metres east and north from where the square and the houses round it are told from.
  */
-export function spotOn({ at, turn, long, deep, street, great }: Square): { spot: Point; against: number } {
+export function spotOn(
+  { at, turn, long, deep, street, great }: Square,
+  houses: readonly House[],
+): { spot: Point; against: number } {
   let best: { spot: Point; against: number } = { spot: at, against: Number.POSITIVE_INFINITY };
   const front: Point | undefined = great && [
     great.at[0] + (Math.cos(great.turn) * great.deep) / 2,
@@ -64,7 +89,7 @@ export function spotOn({ at, turn, long, deep, street, great }: Square): { spot:
       } else {
         let far = BACK;
         while (far < 2 * half && inside([eye[0], eye[1] + far], at, turn, long, deep, street)) far += 1;
-        against = Math.abs(far - good);
+        against = Math.abs(far - good) / 2 + EMPTY * (1 - filled(eye, houses));
       }
       // between two that are as good, the one nearer to the middle
       against += Math.hypot(x, y) / 30;
@@ -74,31 +99,12 @@ export function spotOn({ at, turn, long, deep, street, great }: Square): { spot:
   return best;
 }
 
-/** The spot on one of the squares of a town that is best to come down to, if there is any near somebody. */
-export function landing(laid: readonly Lies[], [x, z]: At): At | undefined {
-  let [best, least] = [undefined as At | undefined, Number.POSITIVE_INFINITY];
-  for (const l of laid) {
-    const to = placed(l);
-    for (const square of l.tile.squares) {
-      const [mx, mz] = to(square.at);
-      const away = Math.hypot(mx - x, mz - z);
-      const more = (away + (square.great ? 0 : GREAT)) / WALK;
-      if (away > REACH || more >= least) continue;
-      const { spot, against } = spotOn(square);
-      if (against + more < least) [best, least] = [to(spot), against + more];
-    }
-  }
-  return best;
-}
-
-/** So far from somebody a house of a village is looked for, in metres. */
-const VILLAGE = 700;
-/** A spot a little in front of a house of a village: one near by with few trees before it, so that it can be seen. */
-export function before(laid: readonly Lies[], [sx, sz]: At, year: number, looks: Looks): At | undefined {
+/** The houses round a spot, no further from it than so many metres, with how wide they are, and the trees that can hide them. */
+function standing(laid: readonly Lies[], [sx, sz]: At, far: number, year: number, looks: Looks) {
   const homes: Vec[] = [];
   const trees: At[] = [];
   for (const l of laid) {
-    if (Math.hypot(l.off[0] - sx, l.off[2] - sz) > l.tile.wide + VILLAGE) continue;
+    if (Math.hypot(l.off[0] - sx, l.off[2] - sz) > l.tile.wide + far) continue;
     const to = placed(l);
     const { runs, at, wide, high, from, to: until } = l.tile.things;
     for (const { kind, first, count } of runs) {
@@ -108,12 +114,48 @@ export function before(laid: readonly Lies[], [sx, sz]: At, year: number, looks:
       for (let i = first; i < first + count; i++) {
         if (year < from[i]! || year > until[i]!) continue;
         const [x, z] = to([at[i * 3]!, at[i * 3 + 1]!]);
-        if (Math.hypot(x - sx, z - sz) > VILLAGE) continue;
+        if (Math.hypot(x - sx, z - sz) > far) continue;
         if (home) homes.push([x, z, wide[i]!]);
         else if (high[i]! > 3) trees.push([x, z]);
       }
     }
   }
+  return { homes, trees };
+}
+
+/** The spot on one of the squares of a town that is best to come down to, if there is a good one near somebody. */
+export function landing(laid: readonly Lies[], [x, z]: At, year: number, looks: Looks): At | undefined {
+  const north = ([a, b]: At): Point => [a, -b];
+  const squares = laid.flatMap((l) => {
+    const to = placed(l);
+    return l.tile.squares.flatMap((square) => {
+      const at = to(square.at);
+      const away = Math.hypot(at[0] - x, at[1] - z);
+      if (away > REACH) return [];
+      const great = square.great && { ...square.great, at: north(to(square.great.at)) };
+      return [{ ...square, at: north(at), great, more: (away + (great ? 0 : GREAT)) / WALK }];
+    });
+  });
+  const plain = squares.some((s) => !s.great);
+  const { homes } = plain ? standing(laid, [x, z], REACH + SEEN, year, looks) : { homes: [] };
+  const houses = homes.map(([a, b, wide]): House => ({ at: north([a, b]), wide }));
+  let [best, least] = [undefined as At | undefined, Number.POSITIVE_INFINITY];
+  for (const square of squares.sort((a, b) => a.more - b.more)) {
+    if (square.more >= least) break;
+    const far = SEEN + Math.hypot(square.long, square.deep) / 2;
+    const near = ({ at: [a, b] }: House): boolean => Math.hypot(a - square.at[0], b - square.at[1]) < far;
+    const { spot, against } = spotOn(square, square.great ? [] : houses.filter(near));
+    if ((square.great || against < POOR) && against + square.more < least)
+      [best, least] = [[spot[0], -spot[1]], against + square.more];
+  }
+  return best;
+}
+
+/** So far from somebody a house of a village is looked for, in metres. */
+const VILLAGE = 700;
+/** A spot a little in front of a house of a village: one near by with few trees before it, so that it can be seen. */
+export function before(laid: readonly Lies[], [sx, sz]: At, year: number, looks: Looks): At | undefined {
+  const { homes, trees } = standing(laid, [sx, sz], VILLAGE, year, looks);
   let [best, least] = [undefined as At | undefined, Number.POSITIVE_INFINITY];
   for (const [x, z, wide] of homes) {
     // the eye comes from the south, so what stands there would hide the house

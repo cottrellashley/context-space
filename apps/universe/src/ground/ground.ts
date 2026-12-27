@@ -374,7 +374,8 @@ export class Ground {
   #arrive(laid: readonly Laid[], year: number, high: number): void {
     if (!this.#homely || this.#housed || this.#scout || high < THERE) return;
     const { looks } = this.#known!;
-    const to = landing(laid, this.#spot) ?? (high < HOUSED && before(laid, this.#spot, year, looks));
+    const spot = this.#spot;
+    const to = landing(laid, spot, year, looks) ?? (high < HOUSED && before(laid, spot, year, looks));
     if (!to) return;
     this.#housed = true;
     this.#move(to, high);

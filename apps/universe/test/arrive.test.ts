@@ -1,8 +1,9 @@
 import type { Square, Tile } from '@hkp/grow';
 import { describe, expect, it } from 'vitest';
 import { BACK, landing, spotOn } from '../src/ground/arrive.ts';
-import type { Lies } from '../src/ground/lie.ts';
+import type { At, Lies } from '../src/ground/lie.ts';
 import { SPOT_TREE } from '../src/ground/near.ts';
+import type { Looks } from '../src/ground/tables.ts';
 
 type Point = readonly [east: number, north: number];
 const [LONG, DEEP, STREET] = [90, 60, 8];
@@ -29,7 +30,7 @@ describe('whoever comes down on a square', () => {
   it.each([0, 14, 24])('has free ground all the way from the eye, with a building %i m wide', (wide) => {
     for (const degrees of turns) {
       const square = squareAt([100, -40], degrees, wide);
-      const { spot, against } = spotOn(square);
+      const { spot, against } = spotOn(square, []);
       expect(against, `${degrees}°`).toBeLessThan(40);
       const [tx, , tz] = SPOT_TREE.at;
       const own: readonly Point[] = [spot, [spot[0], spot[1] - BACK], [spot[0] + tx, spot[1] - tz]];
@@ -44,7 +45,7 @@ describe('whoever comes down on a square', () => {
   it('has the great building before them, and neither far to the side nor too close', () => {
     for (const degrees of turns) {
       const square = squareAt([0, 0], degrees, 20);
-      const { spot } = spotOn(square);
+      const { spot } = spotOn(square, []);
       const [east, north] = [square.great!.at[0] - spot[0], square.great!.at[1] - (spot[1] - BACK)];
       expect(Math.abs(Math.atan2(east, north)), `${degrees}°`).toBeLessThan(0.45);
       expect(Math.hypot(east, north), `${degrees}°`).toBeGreaterThan(25);
@@ -54,27 +55,46 @@ describe('whoever comes down on a square', () => {
 });
 
 describe('the square that somebody comes down to', () => {
-  /** Tiles that lie flat and side by side, each with one square. */
-  const laid = (...squares: readonly Square[]): Lies[] =>
-    squares.map((s, i) => ({
-      tile: { squares: [s] } as unknown as Tile,
-      own: [1, 0, 0, 0, 1, 0, 0, 0, 1],
-      off: [i * 10, 0, 0],
-    }));
-  const far = (spot: readonly [number, number] | undefined, [x, y]: Point): number =>
-    Math.hypot(spot![0] - x, -spot![1] - y);
+  const looks = { house: { shape: 'house' } } as unknown as Looks;
+  const WIDE = 8;
+  /** A tile that lies flat, with some squares and houses. */
+  const laid = (squares: readonly Square[], houses: readonly Point[] = [], off = [0, 0, 0]): Lies => {
+    const all = houses.map(() => 1);
+    const things = {
+      ...{ runs: [{ kind: 'house', first: 0, count: houses.length }], at: houses.flatMap((p) => [...p, 0]) },
+      ...{ wide: all.map(() => WIDE), high: all, from: all.map(() => 1000), to: all.map(() => 2000) },
+    };
+    const tile = { squares, things, wide: 1100 } as unknown as Tile;
+    return { tile, own: [1, 0, 0, 0, 1, 0, 0, 0, 1], off: off as unknown as Lies['off'] };
+  };
+  const land = (...tiles: readonly Lies[]): At | undefined => landing(tiles, [0, 0], 1500, looks);
+  const far = (spot: At | undefined, [x, y]: Point): number => Math.hypot(spot![0] - x, -spot![1] - y);
+  /** Houses along the northern side of a square whose length runs east. */
+  const row = ({ at: [x, y] }: Square, many = 11): Point[] =>
+    Array.from({ length: many }, (_, k) => [x + LONG / 2 - 4 - k * WIDE, y + DEEP / 2 + STREET + 5]);
 
   it('is one with a great building, if it is not much further off', () => {
     const plain = squareAt([30, 0], 0);
-    expect(far(landing(laid(plain, squareAt([390, 300], 0, 20)), [0, 0]), [400, 300])).toBeLessThan(60);
+    expect(far(land(laid([plain, squareAt([400, 300], 0, 20)], row(plain))), [400, 300])).toBeLessThan(60);
     // nobody is sent across the whole town for it
-    expect(far(landing(laid(plain, squareAt([0, 890], 0, 20)), [0, 0]), [30, 0])).toBeLessThan(60);
-    expect(landing(laid(squareAt([0, 1200], 0, 20)), [0, 0])).toBeUndefined();
+    expect(far(land(laid([plain, squareAt([0, 890], 0, 20)], row(plain))), [30, 0])).toBeLessThan(60);
+    expect(land(laid([squareAt([0, 1200], 0, 20)]))).toBeUndefined();
+  });
+  it('has houses before the eye, if there is nothing great', () => {
+    const [bare, lived] = [squareAt([30, 0], 0), squareAt([-100, 200], 0)];
+    expect(land(laid([bare]))).toBeUndefined();
+    // the houses can be on another tile than the square
+    expect(far(land(laid([bare, lived]), laid([], row(lived))), [-100, 200])).toBeLessThan(60);
+    // with houses at one end only, that is where to look
+    const some = row(lived, 5);
+    const [x] = land(laid([lived], some))!;
+    expect(x).toBeGreaterThan(-100);
+    expect(some.filter(([a]) => Math.abs(a - x) < 20).length).toBeGreaterThan(2);
   });
   it('is found from where the tile lies', () => {
-    const [one] = laid(squareAt([50, 20], 30, 20));
-    const spot = landing([one!], [0, 0])!;
-    const other = landing([{ ...one!, off: [200, 5, -70] }], [200, -70])!;
+    const square = squareAt([50, 20], 30, 20);
+    const spot = land(laid([square]))!;
+    const other = land(laid([square], [], [200, 5, -70]))!;
     expect(other[0] - spot[0]).toBeCloseTo(200);
     expect(other[1] - spot[1]).toBeCloseTo(-70);
   });
