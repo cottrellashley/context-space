@@ -215,7 +215,11 @@ export class Eye {
     );
     this.#choose();
   }
-  go(to: PlaceId, at: Whereabouts, how: { high?: number; view?: Mat; seconds?: number } = {}): number {
+  go(
+    to: PlaceId,
+    at: Whereabouts,
+    how: { high?: number; view?: Mat; seconds?: number; soon?: boolean } = {},
+  ): number {
     const p = places[to];
     const end = clamp(how.high ?? p.arrive, p.near, this.far);
     const view = how.view ?? facing(p, ...p.from);
@@ -230,7 +234,7 @@ export class Eye {
       view: [this.base, view],
       turnAt: a + b < 0.01 ? 0.5 : clamp((a + 0.4) / (a + b + 0.8), 0.12, 0.88),
       seconds,
-      ...(how.seconds && { soon: true }),
+      ...(how.soon && { soon: true }),
       t: 0,
     };
     this.spin = [0, 0];

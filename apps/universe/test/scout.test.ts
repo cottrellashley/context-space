@@ -20,7 +20,11 @@ describe('a scout', async () => {
   const land = new Land(await rules(), {});
   land.keep = 700;
   /** Sends one to where somebody looks, who wants to go down to a small phone's view of the ground. */
-  function send(at: LonLat, year: number): { scout: Scout; home: ReturnType<typeof homeAt> } {
+  function send(
+    at: LonLat,
+    year: number,
+    start: At = [0, 0],
+  ): { scout: Scout; home: ReturnType<typeof homeAt> } {
     const home = homeAt(at);
     const goal: Goal = { year, date: year, high: 22, tip: () => 1.42, focal: 546, lens: [2.8, 1.29, 0, 0.1] };
     const field = {
@@ -28,7 +32,7 @@ describe('a scout', async () => {
       around: (p: At) => onMap(home, p),
       lay: (tile: Tile) => lie(home, tile),
     };
-    return { scout: new Scout(field, goal), home };
+    return { scout: new Scout(field, goal, start), home };
   }
   /** Lets it go on until it has what it was sent for. */
   async function until(scout: Scout, done: () => boolean): Promise<void> {
@@ -72,6 +76,13 @@ describe('a scout', async () => {
     const temples = ahead(home, scout.spot, 100).filter((t) => t.kind === 'temple-columns-classical');
     const before = temples.filter((t) => t.north > 3 && t.north < 45 && Math.abs(t.east) < 20);
     expect(before.length).toBeGreaterThan(0);
+  });
+  it('sets out from what a hand is over, and not from where the ground is measured from', async () => {
+    // Rome is twenty kilometres to the west of there
+    const { scout } = send([12.73, 41.8925], 100, [-20_250, 0]);
+    await until(scout, () => scout.found);
+    expect(scout.moved).toBe(true);
+    expect(Math.hypot(scout.spot[0] + 20_250, scout.spot[1])).toBeLessThan(900);
   });
   it('finds a house of a village that is some way off', async () => {
     const { scout, home } = send([11.2, 48.6], 1400);

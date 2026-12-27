@@ -119,6 +119,12 @@ const THERE = 40;
 /** So high up an eye waits before its spot is known, and before the ground there is grown. */
 const [UNKNOWN, UNGROWN] = [2.5e4, 2000];
 
+/** Where somebody is on the way to, at a date that is told in years before 2026, and how many years go by in a second meanwhile. */
+export interface Bound extends Omit<Goal, 'year' | 'date'> {
+  readonly ago: number;
+  readonly speed?: number;
+}
+
 /** The ground and all that stands on it, grown from the place and the date alone. */
 export class Ground {
   readonly #chip: Chip;
@@ -381,9 +387,10 @@ export class Ground {
     this.#move(to, high);
   }
 
-  /** Whoever has gone ahead of somebody who is still far up, and what they were sent for. */
+  /** Whoever has gone ahead of somebody who is still far up, what they were sent for, and where they set out. */
   #scout: Scout | undefined;
   #sent = '';
+  #start: At = [0, 0];
   /**
    * No eye should come lower than this yet, in metres. Before it is known where to come down to, it can still turn there from far
    * up, and before the ground is there, there is nothing to see from close by.
@@ -396,40 +403,58 @@ export class Ground {
    * Somebody is on the way down to the ground, and the eye is `high` by now. What they will see is grown before they are there.
    * Without a goal nobody is on the way any more, but what is not there yet is still waited for.
    */
-  expect(goal: (Omit<Goal, 'year' | 'date'> & { readonly ago: number }) | undefined, high: number): void {
-    const known = this.#known;
-    if (!known) return;
-    const { land, looks, lived } = known;
-    const sent = goal ? [...this.#at, goal.ago, goal.high].join() : this.#sent;
-    if (goal && sent !== this.#sent) {
-      const date = 2026 - goal.ago;
-      const year = this.#dated(date, 0);
-      const chosen = this.#homely && this.#housed && !this.#anew ? this.#spot : undefined;
-      this.#scout = new Scout(
-        {
-          ...{ land, looks, lived },
-          around: (at) => onMap(this.#home, at),
-          lay: (tile) => this.#lay(tile),
-        },
-        { ...goal, year, date },
-        chosen,
-      );
-      this.#sent = sent;
-      land.keep = FALLING;
+  expect(goal: Bound | undefined, high: number): void {
+    if (!this.#known) return;
+    if (goal) {
+      const sent = [...this.#at, goal.ago, goal.high].join();
+      if (sent !== this.#sent) {
+        const year = this.#dated(2026 - goal.ago, 0);
+        this.#send(goal, year, sent, this.#homely && this.#housed && !this.#anew ? this.#spot : undefined);
+      }
+    } else if (this.#scout?.there) {
+      [this.#scout, this.#sent] = [undefined, ''];
+      this.#known.land.keep = RESTING;
     }
+    this.#scouted(high);
+  }
+  /**
+   * The same for somebody who comes down by hand. `to` is what the hand is over, in metres east and south of where the ground is
+   * measured from. A hand is not still, so nobody is sent again before it has gone some way, and close to the ground the spot stays.
+   */
+  lead(goal: Bound, to: At, high: number): void {
+    if (!this.#known) return;
+    const year = this.#dated(2026 - goal.ago, goal.speed ?? 0);
+    const sent = [...this.#at, year].join();
+    const away = (from: At): boolean => Math.hypot(to[0] - from[0], to[1] - from[1]) > 300 + high * 0.15;
+    if (sent !== this.#sent || away(this.#start)) {
+      const stays = high < HOLD || (this.#homely && this.#housed && !this.#anew && !away(this.#from));
+      if (!stays) [this.#spot, this.#homely, this.#housed] = [to, false, false];
+      this.#send(goal, year, sent, stays ? this.#spot : undefined, to);
+    }
+    this.#scouted(high);
+  }
+  #send({ ago, ...goal }: Bound, year: number, sent: string, chosen?: At, start: At = [0, 0]): void {
+    const { land, looks, lived } = this.#known!;
+    const field = {
+      ...{ land, looks, lived },
+      around: (at: At) => onMap(this.#home, at),
+      lay: (tile: Tile) => this.#lay(tile),
+    };
+    this.#scout = new Scout(field, { ...goal, year, date: 2026 - ago }, start, chosen);
+    this.#sent = sent;
+    this.#start = start;
+    land.keep = FALLING;
+  }
+  /** The scout goes on, and what they have found is where one comes down to. */
+  #scouted(high: number): void {
     const scout = this.#scout;
     if (!scout) return;
-    if (!goal && scout.there) {
-      [this.#scout, this.#sent] = [undefined, ''];
-      land.keep = RESTING;
-      return;
-    }
     const looked = scout.found;
     // when there is something to be seen already, every other time is for that
     if (!looked || high > 1e5 || this.#frames % 2) scout.step(high);
     if (looked || !scout.found) return;
     this.#move(scout.spot, high);
-    [this.#homely, this.#housed, this.#from, this.wet] = [scout.moved, true, [0, 0], scout.wet];
+    [this.#homely, this.#housed, this.#from, this.wet] = [scout.moved, true, this.#start, scout.wet];
   }
   /** Whether the spot is a village that was near, and what was looked at when that was found. */
   get homely(): boolean {

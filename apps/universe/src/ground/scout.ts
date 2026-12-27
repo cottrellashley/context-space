@@ -45,7 +45,7 @@ export class Scout {
   #views: readonly number[] = [];
   #asked = false;
   /** Where to come down to. */
-  spot: At = [0, 0];
+  spot: At;
   /** Whether that is somewhere else than where the reader looked, and whether there is only water. */
   moved = false;
   wet = false;
@@ -53,10 +53,10 @@ export class Scout {
   found = false;
   there = false;
 
-  /** `known` is the spot, if it has been chosen already. */
-  constructor(field: Field, goal: Goal, known?: At) {
+  /** `start` is what the reader is looking at, and `known` is the spot, if it has been chosen already. */
+  constructor(field: Field, goal: Goal, start: At, known?: At) {
     [this.#field, this.#goal, this.#next] = [field, goal, known ? undefined : 'town'];
-    if (known) [this.spot, this.moved, this.found] = [known, true, true];
+    [this.spot, this.moved, this.found] = [known ?? start, !!known, !!known];
     const last = Math.max(goal.high, LEAST);
     const views = [last];
     for (let high = last * STEP; high < TOP; high *= STEP) views.push(high);
