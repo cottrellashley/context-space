@@ -8,7 +8,9 @@ export class Things {
   readonly loose: Loose[] = [];
   readonly #finders = new Map<string, Finder>();
   readonly #byName = new Map<string, Loose>();
-  readonly #same: string[] = [];
+  /** What tells of a thing that another set has under this name, and the other way round. */
+  readonly #told = new Map<string, readonly string[]>();
+  readonly #called = new Map<string, readonly string[]>();
   readonly #now: () => number;
   readonly #sorted = new Map<string, readonly Asset[]>();
 
@@ -23,8 +25,12 @@ export class Things {
       this.loose.push(l);
       if (!this.#byName.has(l.asset.id)) this.#byName.set(l.asset.id, l);
     }
-    this.#same.push(...(shelf.same ?? []));
-    if (shelf.same) for (const f of this.#finders.values()) f.leave(shelf.same);
+    const { same = {} } = shelf;
+    for (const [name, by] of Object.entries(same)) {
+      this.#told.set(name, [...(this.#told.get(name) ?? []), ...by]);
+      for (const id of by) this.#called.set(id, [...(this.#called.get(id) ?? []), name]);
+    }
+    for (const f of this.#finders.values()) f.leave(Object.keys(same));
     this.#sorted.clear();
   }
   /** What finds things on the ground of one object. */
@@ -32,7 +38,7 @@ export class Things {
     let f = this.#finders.get(on);
     if (!f) {
       f = new Finder(this.#now, this.objects[on]?.radius);
-      f.leave(this.#same);
+      f.leave(this.#told.keys());
       this.#finders.set(on, f);
       for (const s of this.shelves) if (s.atlases?.[on]) f.add(s.atlases[on]);
     }
@@ -48,6 +54,20 @@ export class Things {
       if (a) return a;
     }
     return undefined;
+  }
+  /** The name of what tells of something here, if this is what another set calls it. Of several it goes by the date. */
+  own(name: string, year: number): string {
+    const far = (id: string): number => {
+      const a = this.asset(id);
+      return a ? apart(a, year) : Number.POSITIVE_INFINITY;
+    };
+    return this.#told.get(name)?.reduce((best, id) => (far(id) < far(best) ? id : best)) ?? name;
+  }
+  /** How large something is at a date, if it is there then and in an atlas that counts such things. */
+  size(id: string, year: number): number {
+    const names = this.#called.get(id);
+    const on = names && this.lives(id, year) && this.asset(id)!.on;
+    return on ? Math.max(...names.map((name) => this.finder(on).size(name, year))) : 0;
   }
   /** Every asset that somebody has written about, and none of the many in an atlas. */
   get all(): readonly Asset[] {
