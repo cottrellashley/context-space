@@ -61,6 +61,7 @@ export class MindLand {
   #height = 0;
   #hills: Hill[] = [];
   #posted = '';
+  #came: Hold | undefined;
 
   constructor(options: MindOptions) {
     this.#options = options;
@@ -113,12 +114,13 @@ export class MindLand {
     return !!this.#trip;
   }
 
-  /** Goes to an idea, and to a date if one is given. */
-  open(id: string, date?: number): boolean {
+  /** Goes to an idea, and to a date if one is given. The place that the reader came from stays there as a way back. */
+  open(id: string, date?: number, from?: Pick<Hold, 'place' | 'at'>): boolean {
     const spot = this.spots.get(id);
     if (date !== undefined) this.setDate(date);
     if (!spot) return false;
     this.#picked = id;
+    this.#came = from && { ...from, from: Number.NEGATIVE_INFINITY };
     const kids = [...this.spots.values()].some((s) => s.idea.in === id);
     this.#go({
       x: spot.x,
@@ -303,7 +305,9 @@ export class MindLand {
   /** The places that hold the idea in view, as posts round its hill. Each is a way back to the Earth. */
   #posts(): void {
     const spot = this.#picked ? this.spots.get(this.#picked) : undefined;
-    const held = spot?.depth ? heldAt(spot.idea, this.#year).slice(0, 9) : [];
+    const came = this.#came;
+    const places = spot?.depth ? heldAt(spot.idea, this.#year).filter((h) => h.place !== came?.place) : [];
+    const held = came ? [came, ...places.slice(0, 8)] : places.slice(0, 9);
     const key = spot ? `${spot.idea.id}|${held.map((h) => h.place + h.from).join()}` : '';
     if (key !== this.#posted) {
       this.#posted = key;
@@ -374,25 +378,23 @@ export class MindLand {
     if (key === this.#told) return;
     this.#told = key;
     this.#foot.replaceChildren();
-    if (!spot) return;
+    if (!spot?.depth) return;
     const { idea } = spot;
     const p = document.createElement('p');
-    const held = heldAt(idea, year);
     const part = shareAt(idea, year);
-    p.textContent = this.#words(idea, year, part, held);
+    p.textContent = this.#words(idea, year, part);
     this.#foot.append(p);
   }
-  #words(idea: Idea, year: number, part: number | undefined, held: readonly Hold[]): string {
-    if (year < idea.since)
-      return `In ${yearWords(year)} there is no record of it yet. The first is from ${yearWords(idea.since)}.`;
+  #words(idea: Idea, year: number, part: number | undefined): string {
+    const { since } = idea;
+    if (since !== undefined && year < since)
+      return `In ${yearWords(year)} there is no record of it yet. The first is from ${yearWords(since)}.`;
     if (part !== undefined) {
-      if (!part) return `Nobody measured held it in ${yearWords(year)}.`;
       const n = part * 100;
-      return `Held by ${n < 1 ? 'less than 1' : Math.round(n)}% of ${idea.of ?? 'the world'} in ${yearWords(year)}.`;
+      if (!n) return `None of the ${idea.of} had it in ${yearWords(year)}.`;
+      return `${n < 1 ? 'Less than 1' : Math.round(n)}% of the ${idea.of} had it in ${yearWords(year)}.`;
     }
-    if (idea.holds?.length && !held.length)
-      return `No place is recorded as holding it in ${yearWords(year)}.`;
-    return `Known since ${yearWords(idea.since)}. How many held it was never measured, so its height is a guess.`;
+    return 'How many people held it has not been counted, so every such hill has the same height.';
   }
 
   #hands(canvas: HTMLCanvasElement): void {

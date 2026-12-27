@@ -29,7 +29,7 @@ export function lay(ideas: readonly Idea[]): ReadonlyMap<string, Spot> {
   const under = (id: string | undefined) =>
     ideas
       .filter((i) => (i.in && known.has(i.in) ? i.in : undefined) === id)
-      .sort((a, b) => a.since - b.since);
+      .sort((a, b) => (a.since ?? 2000) - (b.since ?? 2000));
   const put = (idea: Idea, x: number, y: number, r: number, depth: number, root: string) => {
     spots.set(idea.id, { idea, x, y, r, depth, root });
     const kids = under(idea.id);

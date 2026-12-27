@@ -12,11 +12,14 @@ export interface Hold {
 export interface Idea {
   readonly id: string;
   readonly name: string;
-  readonly gloss?: string;
   /** The idea or subject it is a kind of. Subjects have none. */
   readonly in?: string;
-  /** The first year of which there is a record. */
-  readonly since: number;
+  /** What it is, in a sentence or two. */
+  readonly say?: string;
+  /** The subject people study that it lies beside, where the site has a page. */
+  readonly beside?: string;
+  /** The first year of which there is a record. Missing where none has been written down here. */
+  readonly since?: number;
   /** How much of the world held it, from 0 to 1, by year. Missing where nobody has measured it. */
   readonly share?: readonly (readonly [year: number, share: number])[];
   /** What the share is a share of. */
@@ -39,7 +42,7 @@ export function shareAt(idea: Idea, year: number): number | undefined {
   const s = idea.share;
   if (!s?.length) return undefined;
   const first = s[0]!;
-  if (year <= first[0]) return year < idea.since ? 0 : first[1];
+  if (year <= first[0]) return year < (idea.since ?? first[0]) ? 0 : first[1];
   for (let i = 1; i < s.length; i++) {
     const [y1, v1] = s[i]!;
     if (year > y1) continue;
@@ -57,6 +60,7 @@ const dawn = (since: number): number => Math.max(6, (2030 - since) * 0.04);
  * nobody has measured stands at one middle height, once there is a record of it.
  */
 export function heightAt(idea: Idea, year: number): number {
+  if (idea.since === undefined) return 0.3;
   const born = smooth((year - idea.since) / dawn(idea.since) + 0.35);
   if (!born) return 0;
   const share = shareAt(idea, year);
@@ -76,5 +80,11 @@ export const heldAt = (idea: Idea, year: number): readonly Hold[] =>
 
 export const yearWords = (year: number): string => {
   const y = Math.round(year);
-  return y <= 0 ? `${1 - y} BC` : y < 1000 ? `AD ${y}` : String(y);
+  return y < -9999
+    ? `${(Math.round((2000 - y) / 100) * 100).toLocaleString('en')} years ago`
+    : y <= 0
+      ? `${1 - y} BC`
+      : y < 1000
+        ? `AD ${y}`
+        : String(y);
 };
