@@ -27,7 +27,7 @@ const TINTS: Readonly<Record<string, readonly [paper: string, board: string]>> =
   art: ['#c2dbe6', '#2c4d5e'],
   mathematics: ['#b9ded9', '#235a59'],
 };
-const HOME: Eye = { x: 0, y: -0.02, across: 2.75 };
+const HOME: Eye = { x: -0.02, y: 0.02, across: 2.95 };
 const NEAREST = 0.09;
 
 interface Name {
@@ -236,10 +236,10 @@ export class MindLand {
 
   /** The top of a hill, on the page. */
   #top(spot: Spot): [number, number, number] {
-    return this.#on(spot.x, spot.y);
+    return this.#on(spot.x, spot.y, spot.depth ? 0.07 : 0);
   }
-  #on(x: number, y: number): [number, number, number] {
-    const level = Math.max(0, levelAt(this.#hills, x, y));
+  #on(x: number, y: number, over = 0): [number, number, number] {
+    const level = Math.max(0, levelAt(this.#hills, x, y)) + over;
     return this.#ground.put(this.#eye, x, y, level * this.#ground.tall(this.#eye));
   }
 
@@ -366,7 +366,7 @@ export class MindLand {
       );
     const [px, py] = this.#on(x, y + r);
     this.#ring.style.transform = `translate(${px.toFixed(1)}px, ${(py + 5).toFixed(1)}px) translateX(-50%)`;
-    this.#ring.style.opacity = String(clamp((r / this.#eye.across - 0.12) * 14, 0, 1));
+    this.#ring.style.opacity = String(clamp((r / this.#eye.across - 0.08) * 20, 0, 1));
   }
 
   #told = '';

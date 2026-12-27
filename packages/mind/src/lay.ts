@@ -13,12 +13,12 @@ export interface Spot {
 
 /** Where each subject stands. Neighbours share the most ideas: law and politics, philosophy and art. Set by hand. */
 const AT: Readonly<Record<string, readonly [number, number]>> = {
-  politics: [0.12, 0.1],
-  law: [-0.72, 0.34],
-  economics: [0.92, 0.42],
-  philosophy: [-0.12, -0.62],
-  art: [0.92, -0.5],
-  mathematics: [-1.06, -0.5],
+  politics: [0.06, 0.14],
+  law: [-0.8, 0.5],
+  economics: [0.84, 0.62],
+  philosophy: [-0.1, -0.72],
+  art: [0.94, -0.52],
+  mathematics: [-0.98, -0.56],
 };
 const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 

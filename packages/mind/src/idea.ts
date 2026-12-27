@@ -42,7 +42,7 @@ export function shareAt(idea: Idea, year: number): number | undefined {
   const s = idea.share;
   if (!s?.length) return undefined;
   const first = s[0]!;
-  if (year <= first[0]) return year < (idea.since ?? first[0]) ? 0 : first[1];
+  if (year <= first[0]) return first[1];
   for (let i = 1; i < s.length; i++) {
     const [y1, v1] = s[i]!;
     if (year > y1) continue;

@@ -1,5 +1,7 @@
+import { shareOf } from '@hkp/portals';
 import { describe, expect, it } from 'vitest';
 import { heightAt, heldAt, type Idea, shareAt, yearWords } from '../src/idea.ts';
+import { ideas } from '../src/ideas.ts';
 import { lay } from '../src/lay.ts';
 import { mathematics } from '../src/mathematics.ts';
 import { outline } from '../src/outline.ts';
@@ -45,4 +47,12 @@ it('puts every idea in its own place, and the same place each time', () => {
   expect(spots).toEqual([...lay(mathematics).values()]);
   for (const a of spots)
     for (const b of spots) if (a !== b) expect(Math.hypot(a.x - b.x, a.y - b.y)).toBeGreaterThan(0.03);
+});
+
+it('counts states as the Earth does', () => {
+  for (const id of ['civil-law', 'monarchy', 'democracy'])
+    for (const year of [1500, 1805, 1950]) {
+      const idea = ideas.find((i) => i.id === id)!;
+      expect(shareAt(idea, year)).toBeCloseTo(shareOf(id, year)!.share, 6);
+    }
 });
