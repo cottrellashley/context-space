@@ -10,6 +10,7 @@ const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * 
 const [HILLS, VALLEY, BANK] = [9000, 1800, 200];
 /** The hills are the same in every setting, so that they stay where they are when the woods on them go. */
 const RELIEF = seedOf('hills');
+const BANKS = seedOf('banks');
 /**
  * So many spots are looked at to find out where each patch has to end, so that it takes up its share. For one that takes up less
  * than `FEW` of them, such as the towns of a country, it goes by many more.
@@ -203,26 +204,25 @@ export class Ground {
     const { patches, id } = this.setting;
     const seed = seedOf(id);
     // away from a known place chance is the same everywhere, and need not be asked again for every setting
-    const usual = this.middle ? undefined : chances();
+    const usual = this.middle ? undefined : chances(this.#radius);
+    const wet = this.#stream >= 0 || patches.some((p) => p.lies === 'water');
     let left = Array.from({ length: SPOTS }, (_, i) => {
-      const [a, b] = [share(seed, i * 2 + 11), share(seed, i * 2 + 12)];
-      return { i, p: this.middle ? this.#round(a, b) : anywhere(a, b) };
+      const p = this.middle && this.#round(share(seed, i * 2 + 11), share(seed, i * 2 + 12));
+      if (p && wet) this.#look(p);
+      return { i, p, off: !wet ? 0 : p ? this.#off : this.#bank(usual!.aside(i)) };
     });
     let gone = 0;
     if (this.#stream >= 0) {
       gone = patches[this.#stream]!.share;
-      left = left.filter(({ p }) => {
-        this.#look(p);
-        return this.#off > 0;
-      });
+      left = left.filter(({ off }) => off > 0);
     }
     const many = left.length;
     patches.forEach((patch, k) => {
       if (k === patches.length - 1) this.#least.push(Number.NEGATIVE_INFINITY);
       else if (k === this.#stream) this.#least.push(Number.POSITIVE_INFINITY);
       else {
-        const likes = left.map(({ i, p }) =>
-          usual ? this.#likes(patch, usual.by(i, k), usual.high(i), p) : this.#fits(patch, k, p),
+        const likes = left.map(({ i, p, off }) =>
+          p ? this.#fits(patch, k, p) : this.#likes(patch, usual!.by(i, k), usual!.high(i), off),
         );
         const part = patch.share / (1 - gone);
         const want = Math.min(left.length, Math.round(part * many));
@@ -252,15 +252,19 @@ export class Ground {
     const by = land(p[0] * s, p[1] * s, p[2] * s, this.#seeds[k]!, 3);
     if (!patch.lies || patch.lies === 'any') return by;
     this.#look(p);
-    return this.#likes(patch, by, this.#high, p);
+    return this.#likes(patch, by, this.#high, this.#off);
   }
-  #likes(patch: Patch, by: number, high: number, p: Vec): number {
+  #likes(patch: Patch, by: number, high: number, off: number): number {
     if (!patch.lies || patch.lies === 'any') return by;
-    if (patch.lies === 'water') {
-      this.#look(p);
-      return by * 0.35 - Math.min(this.#off, 6000) / 3000;
-    }
+    if (patch.lies === 'water') return by * 0.35 - Math.min(off, 6000) / 3000;
     return liking(patch.lies, by, high);
+  }
+  /** How far a spot is from the nearest bank, if it is so far from the middle of each sort of river. */
+  #bank(aside: ArrayLike<number>): number {
+    let off = Number.POSITIVE_INFINITY;
+    for (let i = 0; i < RIVERS.length && this.#stream >= 0; i++)
+      if (this.half(i)) off = Math.min(off, Math.abs(aside[i]!) - this.half(i));
+    return off;
   }
   /** Works out the hill and the water of a spot, once. What is too small for a net with such cells is left out. */
   #look(p: Vec, cell = 0): void {
@@ -549,9 +553,12 @@ let once: { readonly by: Float64Array; readonly high: Float64Array } | undefined
 const STRIDES = [7, 11, 13, 17, 19, 23, 29, 31, 37, 41];
 /** The same for how much a spot is like a patch that lies high, low or anywhere, from the least to the most. */
 const most = new Map<string, Float64Array>();
-function chances(): {
+/** How far such a spot is from the middle of each sort of river, on a ball of some size. */
+const asides = new Map<number, Float64Array>();
+function chances(radius: number): {
   by(i: number, patch: number): number;
   high(i: number): number;
+  aside(i: number): Float64Array;
   /** How much a spot has to be like a patch, if so small a part of all spots are to be in it. */
   least(lies: 'high' | 'low' | 'any', part: number): number;
 } {
@@ -567,6 +574,18 @@ function chances(): {
   return {
     by: (i, patch) => by[(i * STRIDES[patch % STRIDES.length]! + patch * 997 + 1) % SPOTS]!,
     high: (i) => high[i]!,
+    aside: (i) => {
+      let all = asides.get(radius);
+      if (!all) {
+        all = new Float64Array(SPOTS * RIVERS.length);
+        for (let k = 0; k < SPOTS; k++) {
+          const p = anywhere(share(BANKS, k * 2), share(BANKS, k * 2 + 1));
+          for (let n = 0; n < RIVERS.length; n++) all[k * RIVERS.length + n] = asideOf(n, p, radius);
+        }
+        asides.set(radius, all);
+      }
+      return all.subarray(i * RIVERS.length, (i + 1) * RIVERS.length);
+    },
     least: (lies, part) => {
       let all = most.get(lies);
       if (!all) {

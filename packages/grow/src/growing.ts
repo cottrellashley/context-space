@@ -15,7 +15,7 @@ import {
   wideOf,
 } from './cells.ts';
 import { between, mix, share } from './chance.ts';
-import { asideOf, KNOWN, RIVERS } from './ground.ts';
+import { ABOVE, asideOf, KNOWN, RIVERS } from './ground.ts';
 import { LOOKS, type Streets } from './rules.ts';
 import type { Around, Place, Seeds } from './seeds.ts';
 import { has, type Lived, livedIn, pick, ROOM, type Sown } from './sown.ts';
@@ -30,6 +30,8 @@ const SMOOTH = 600;
 const TOWN = 10;
 /** Nothing that was built without a plan reaches further than this, in metres. */
 const REACH = 40;
+/** Bare rock and snow change to what is beside them in pieces of about so many metres. */
+const ZONED = 150;
 /** What is further than this is just far, in metres. */
 const FAR = 1e6;
 const COLUMNS = ['kind', 'x', 'y', 'z', 'high', 'wide', 'turn', 'rank', 'from', 'to', 'seed'] as const;
@@ -217,7 +219,8 @@ export class Growing {
       const is = patch[k]!;
       const cell = this.#wide / (NET - 1);
       const same = patch[k + 1] === is && patch[k + NET] === is && patch[k + NET + 1] === is;
-      const plain = is >= 0 && cell * 3 < setting.patches[is]!.wide;
+      const wide = is >= 0 ? setting.patches[is]!.wide : is <= ABOVE ? ZONED : 0;
+      const plain = cell * 3 < wide;
       if (same && plain && (!ground.wet[0] || this.#dry(k, a - x, b - y))) {
         // near a shore it has to be asked exactly
         const least = Math.min(shore[k]!, shore[k + 1]!, shore[k + NET]!, shore[k + NET + 1]!);

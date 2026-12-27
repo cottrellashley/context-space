@@ -88,6 +88,8 @@ const [EDGE, RAGS] = [0.12, 6];
 const BORDER = seedOf('border');
 /** The border between two countries of a map winds by up to so much of a cell, in bends of about so many metres. */
 const [WINDS, BENDS] = [0.55, 40_000];
+/** How much two such borders can move against each other in one metre, at the very most. */
+const TURNS = (2 * WINDS * 2.2 * 3.4) / BENDS;
 /** The strip along a river is wider in one place than in the next, by up to so much of it, in bends of so many metres. */
 const [UNEVEN, SWELLS, STRIP] = [0.35, 5000, seedOf('strip along a river')];
 /** The pieces in which a land turns from one thing into another are about so wide, in metres. */
@@ -303,6 +305,8 @@ export class Seeds {
     this.#here.river = this.#rivers?.near(p, wide, cell, year);
     this.#shore = this.#shores && new Shore(this.#shores, p, wide);
     [this.#dry, this.#asked] = [undefined, undefined];
+    this.#calm.clear();
+    [this.#middle, this.#reach] = [p, wide];
   }
 
   /** How wide the cells of the net are that is being laid, in metres. */
@@ -320,25 +324,73 @@ export class Seeds {
     return this.#code;
   }
   #mappedAt(chart: Charted, p: Vec): number {
+    const side = this.#side(p);
+    [this.#asked, this.#chart] = [p, chart];
+    let calm = this.#calm.get(chart)?.[side];
+    if (calm === undefined) {
+      this.#wound(chart, this.#middle, side);
+      // so much can one number at most gain on another from here to the edge of the piece
+      const flat = Math.sqrt(Math.max(1e-6, 1 - this.#middle[2] ** 2));
+      const cell = (chart.chart.cell * Math.PI * this.#radius) / 180;
+      const gains = (2 * Math.hypot(1, 1 / flat)) / cell + TURNS;
+      calm = this.#clear > this.#reach * gains ? this.#code : -1;
+      this.#calm.set(chart, { ...this.#calm.get(chart), [side]: calm });
+    }
+    if (calm < 0) this.#wound(chart, p, side);
+    else this.#code = calm;
+    return this.#code;
+  }
+  /** What each map says all over the piece of ground that is being grown, or -1 where a border runs through it. */
+  readonly #calm = new Map<Charted, Partial<Record<Side, number>>>();
+  #middle: Vec = [1, 0, 0];
+  #reach = 0;
+  /** By how much the number that was found last is ahead of the next one. */
+  #clear = 0;
+  #wound(chart: Charted, p: Vec, side: Side): void {
     const { codes, parts } = this.#near;
-    chart.near(p, this.#near, this.#side(p));
-    [this.#asked, this.#chart, this.#code] = [p, chart, codes[0]!];
-    if (codes[1] === codes[0] && codes[2] === codes[0] && codes[3] === codes[0]) return this.#code;
+    chart.near(p, this.#near, side);
     const s = this.#radius / BENDS;
     let best = Number.NEGATIVE_INFINITY;
+    let next = Number.NEGATIVE_INFINITY;
     for (let k = 0; k < 4; k++) {
       const code = codes[k]!;
       let part = 0;
-      for (let i = 0; i < 4; i++) if (codes[i] === code) part += parts[i]!;
+      let first = k;
+      for (let i = 3; i >= 0; i--) if (codes[i] === code) [part, first] = [part + parts[i]!, i];
+      if (first < k) continue;
+      if (part > 0.9999) {
+        [this.#code, this.#clear] = [code, 0];
+        // on the middle of a cell of the map the others are not far
+        if (codes[1] === code && codes[2] === code && codes[3] === code) this.#clear = 1;
+        return;
+      }
       const by = part + WINDS * land(p[0] * s, p[1] * s, p[2] * s, mix(code, BORDER), 4);
-      if (by > best) [best, this.#code] = [by, code];
+      if (by > best) [next, best, this.#code] = [best, by, code];
+      else next = Math.max(next, by);
     }
-    return this.#code;
+    this.#clear = best - next;
   }
 
+  /** Whether a spot has one of the numbers of a setting. Mostly all cells round it say the same, and then it is not asked closer. */
+  #isOn({ codes: own, chart }: NonNullable<Place['on']>, p: Vec): boolean {
+    if (p === this.#asked && chart === this.#chart) return own.has(this.#code);
+    const { codes } = this.#near;
+    const side = this.#side(p);
+    const as = chart.chart.beside?.as;
+    const calm = as ? undefined : this.#calm.get(chart)?.[side];
+    if (calm !== undefined && calm >= 0) return own.has(calm);
+    chart.near(p, this.#near, side);
+    this.#asked = undefined;
+    let many = 0;
+    for (let k = 0; k < 4; k++) {
+      if (as && as[codes[k]!] !== undefined) return own.has(this.#codeAt(chart, p));
+      if (own.has(codes[k]!)) many++;
+    }
+    return many === 4 || (many > 0 && own.has(this.#codeAt(chart, p)));
+  }
   /** Whether a spot is inside the border of a setting, at any date. */
   has({ setting: { where }, middle, sea, on }: Place, p: Vec): boolean {
-    if (on) return on.codes.has(this.#codeAt(on.chart, p));
+    if (on) return this.#isOn(on, p);
     if (!where || !('at' in where)) return true;
     if (this.#shore && sea !== (this.#side(p) === 'sea')) return false;
     const far = this.#far(p, middle!) / where.within - 1;
