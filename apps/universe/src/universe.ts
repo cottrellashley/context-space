@@ -1,6 +1,6 @@
 import { type Held, recordShelf, Universe } from '@hkp/core';
 import { open } from '@hkp/records';
-import { type PlaceId, places } from './places.ts';
+import { PLANET_IDS, type PlaceId, places } from './places.ts';
 
 /** The clock of the picture counts the years before this one, and the universe counts the years of the calendar. */
 export const NOW = 2026;
@@ -15,7 +15,7 @@ function within(id: PlaceId): PlaceId | undefined {
   if (id === 'universe') return undefined;
   if (id === 'galaxy') return 'universe';
   if (id === 'moon') return 'earth';
-  return ['sun', 'earth', 'venus', 'mars'].includes(id) ? 'solar-system' : 'galaxy';
+  return id === 'sun' || (PLANET_IDS as readonly PlaceId[]).includes(id) ? 'solar-system' : 'galaxy';
 }
 /** Objects that a record is about under another name: the black hole on the map is a real one. */
 const NAMED: Partial<Record<PlaceId, { readonly record: string }>> = {

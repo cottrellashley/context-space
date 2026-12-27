@@ -84,10 +84,47 @@ export const GLOBES = `
     float gap = abs(fract(a / 15. - .5) - .5) * 15., n = floor(a / 15. + .5), f = fwidth(a), dash = step(.45, fract(turn_ * max(2., floor(26. * sin(radians(n * 15.)))) / 6.2831853));
     line = smoothstep(f * 1.6, f * .4, gap) * dash * .55 * step(.5, n) * step(n, 11.5); line = max(line, smoothstep(f * 2., f * .8, abs(a - 90.)) * .85); line = max(line, smoothstep(2.4, 1.6, a) * .9);
   }
+  void mercury(vec3 l, vec3 light, float size, inout vec3 c, inout float bump, inout float line) {
+    float g = fbm(l * 3.), rag = (g - .5) * 2.; vec3 rock = dark > .5 ? mix(matter, paper, .25) : mix(matter, ink, .16), pale = mix(matter, paper, dark > .5 ? .0 : .5);
+    c = mix(pale, rock, smoothstep(.35, .7, g)); bump = (fbm(l * 5.) - .5) * .3;
+    float in1, in2, in3; line = craters(l, 3.3, .8, light, size, in1); line = max(line, craters(l, 7.7, .7, light, size, in2)); line = max(line, craters(l, 18., .5, light, size, in3) * .85);
+    // lava filled the greatest basin and the plains of the north
+    float basin = off_(l, 162.7, 30.5) / 18. + rag * .08, plain_ = max(smoothstep(1., .85, basin), smoothstep(58., 66., degrees(asin(clamp(l.y, -1., 1.))) + rag * 9.)) * smoothstep(3.95, 3.7, age);
+    c = mix(c, pale, plain_ * .8); line *= 1. - .75 * plain_; c = mix(c, rock, max(in1, max(in2, in3)) * .35 * (1. - plain_));
+    line = max(line, .8 * stroke_(basin - 1., 1.1) * smoothstep(3.95, 3.8, age));
+  }
+  // the giants have no ground: what is seen is cloud, drawn out along the winds
+  float belt(float lat, float a, float b, float soft) { return smoothstep(a - soft, a + soft, lat) * smoothstep(b + soft, b - soft, lat); }
+  void giant(int kind, vec3 l, float size, inout vec3 c, inout float bump, inout float line, inout float glow) {
+    float lat = degrees(asin(clamp(l.y, -1., 1.))), lon = atan(-l.z, l.x), jet = sin(radians(lat) * 13.) * .02 * sec, turn_ = lon + jet;
+    vec3 w = vec3(cos(turn_), 0., sin(turn_)) * cos(radians(lat)); float curl = fbm(w * 5. + vec3(0., lat * .16, 0.)) - .5, fine = fbm(w * 9. + vec3(2., lat * .7 + curl * 5., 1.)) - .5, easy = noise(w * 3. + vec3(0., lat * .06, 4.)) - .5;
+    if (kind == 9) {
+      float y = lat + curl * 5. + fine * 2.2, b = belt(y, 7., 17., 1.) + .9 * belt(y, -20., -8., 1.) + .55 * belt(y, 24., 29., .9) + .5 * belt(y, -34., -28., 1.) + .4 * belt(y, 36., 41., 1.2) + .35 * belt(y, -45., -40., 1.2), cap = smoothstep(48., 66., abs(lat) + curl * 8.);
+      vec3 zone = dark > .5 ? mix(ochre, core, .5) : mix(ochre, paper, .62), dull = dark > .5 ? mix(ochre, deep, .42) : mix(mix(ochre, hot, .5), ink, .1);
+      c = mix(zone, dull, clamp(b * (.8 + 1.1 * fine), 0., 1.)); c = mix(c, mix(matter, dull, .35), cap * .7);
+      // the great storm has been watched since 1831, and is getting smaller
+      float spot = smoothstep(2.3e-7, 1.8e-7, age), wide = mix(17., 10., smoothstep(1.6e-7, 0., age)); vec2 d = vec2(degrees(atan(sin(lon - .1), cos(lon - .1))) * cos(radians(lat)) / wide, (lat + 22.) / 6.2); float q = length(d), in_ = smoothstep(1.02, .94, q) * spot;
+      c = mix(c, zone, smoothstep(1.5, 1.15, q) * spot * .8); c = mix(c, dark > .5 ? mix(hot, deep, .2) : mix(hot, deep, .28), in_ * .85);
+      bump = b * .1 * (1. - in_); float k = lat * .8 + easy * 4.; line = cut(k, clamp(b * .3 - .04, 0., .3), 1.) * .6 * (1. - smoothstep(1.4, 1.1, q) * spot);
+      line = max(line, spot * smoothstep(20., 50., size) * max(stroke_(q - 1., 1.), .55 * stroke_(q - .62 + .1 * curl, .7)));
+    } else if (kind == 10) {
+      float y = lat + curl * 2.4 + fine * .8, b = .5 + .5 * sin(y * .42 + 1.1 * sin(y * .15)); vec3 pale = dark > .5 ? mix(warm, core, .45) : mix(warm, paper, .5), dull = dark > .5 ? mix(ochre, warm, .5) : mix(ochre, warm, .55);
+      c = mix(pale, dull, b * .75); bump = b * .07; line = cut(lat * .7 + easy * 1.5, b * .2, 1.) * .5;
+      // six straight winds go round its north pole
+      float a = lon * 6. / 6.2831853, six = (90. - lat) / cos((fract(a) - .5) * 1.0471976); line = max(line, stroke_(six - 12.5, .9) * .7 * smoothstep(60., 140., size) * step(60., lat));
+    } else {
+      bool far = kind == 12; float b = .5 + .5 * sin((lat + curl * 3.) * (far ? .2 : .12) + 1.); vec3 pale = far ? mix(sea, ice, .15) : mix(sea, ice, .5), dull = far ? mix(sea, mind, .5) : mix(sea, ice, .15);
+      if (dark > .5) { pale = far ? mix(sea, ink, .22) : mix(sea, ink, .5); dull = far ? mix(sea, mind, .35) : mix(sea, ink, .3); }
+      c = mix(pale, dull, b); bump = b * .04; line = cut(lat * .6 + easy * 1.5, b * (far ? .18 : .09), 1.) * .45;
+      if (far) { float wisp = smoothstep(.13, .24, fine) * (belt(lat, -48., -24., 6.) + .6 * belt(lat, 22., 36., 5.)); c = mix(c, ice, wisp * .9); line *= 1. - wisp; }
+    }
+    // while they were gathering they were hot, and shone by themselves
+    float young_ = smoothstep(4.44, 4.56, age); c = mix(c, fire(clamp(.35 + curl, 0., 1.)), young_ * .6); glow = max(glow, young_ * .5);
+  }
   void globe(int kind, vec3 l, vec3 light, float size, inout vec3 c, inout float bump, inout float line, inout float glow) {
-    if (kind == 5) mars(l, light, size, c, bump, line, glow); else if (kind == 6) venus(l, c, bump, line); else unseen(l, c, bump, line);
+    if (kind == 5) mars(l, light, size, c, bump, line, glow); else if (kind == 6) venus(l, c, bump, line); else if (kind == 8) mercury(l, light, size, c, bump, line); else if (kind > 8) giant(kind, l, size, c, bump, line, glow); else unseen(l, c, bump, line);
     // the first few tens of millions of years, while the ground is still melted
-    float heat = kind == 7 ? 0. : smoothstep(4.42, 4.53, age); if (heat > 0.) {
+    float heat = kind == 7 || kind > 8 ? 0. : smoothstep(4.42, 4.53, age); if (heat > 0.) {
       float g = fbm(l * 3.1), cell = abs(noise(l * 7. + g * 2.) - .5), crack = smoothstep(.07, .015, cell + .05 * noise(l * 21.)), lava = clamp(max(crack, smoothstep(.62 - .5 * heat, .72 - .4 * heat, g + .1)), 0., 1.) * heat;
       c = mix(c, mix(mix(paper, matter, .8), ochre, .4), heat); c = mix(c, fire(clamp(.25 + .8 * g * heat + .3 * crack, 0., 1.)), lava); bump = mix(bump, (g - .5) * .5, heat); line *= 1. - heat; glow = max(glow, lava * .8);
     }
