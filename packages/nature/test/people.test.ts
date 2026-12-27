@@ -34,6 +34,16 @@ describe('how people lived, laid over the land', () => {
     expect(share(28, 26, -1300, 'field')).toBeLessThan(0.02);
     expect(holds(31, 30.8, -1300)).toContain('nile-mudbrick-house');
   });
+  it('has the fields of a region where they were, and herds on the rest', () => {
+    // the Gobi, and the valley of the Orkhon where a few did farm
+    expect(share(104, 43.5, 1300, 'field')).toBeLessThan(0.001);
+    expect(holds(104, 43.5, 1300).filter((k) => /house|farmer/.test(k))).toEqual([]);
+    expect(share(102.8, 47.2, 1300, 'field')).toBeLessThan(0.01);
+    expect(share(102.8, 47.2, 1300, 'pasture')).toBeGreaterThan(0.2);
+    // the middle of Java against the middle of Borneo
+    expect(share(110.8, -7.55, 1900, 'field')).toBeGreaterThan(0.2);
+    expect(share(114, 0.5, 1900, 'field')).toBeLessThan(0.02);
+  });
   it('brings nothing from Europe to the Americas before 1493', () => {
     const late = new Set(
       [...holds(-93.5, 42, 1900), ...holds(-99, 20, 1800)].filter((k) =>
