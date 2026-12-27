@@ -18,7 +18,7 @@ fn path(bit: Bit, after: f32) -> Way {
   let lifted = select(1.0, 1.0 + 0.8 * bit.chance.y, bit.chance.z < 0.25);
   let a = round_ * TAU;
   let at = vec3f(far * cos(a), far * sin(a), f.x * far * side * lifted);
-  return Way(at / state.au, smoothstep(0.02, 0.2, f.y) * smoothstep(1.0, 0.98, u));
+  return Way(at / state.au, smoothstep(0.02, 0.2, f.y) * smoothstep(1.0, 0.98, u), vec3f(0.0));
 }
 
 /// As long as it takes to go three strokes of this size, so that what goes round quicker inside is not wound up.

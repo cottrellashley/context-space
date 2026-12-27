@@ -68,6 +68,11 @@ struct Seen {
   o.face = folded(normalize(n));
   o.ink = vec4f(clamp(mix(1.0, need, begun), 0.0, 1.0), 0.5 + 0.5 * blot, laid, 1.0);
   o.what = named(its.thing.number, s.part, s.hand, s.rough, grey(s.through), false);
+  if (grey(s.glow) > 0.0) {
+    let lit = s.colour * lamp.light * max(dot(s.normal, lamp.toward), 0.0);
+    o.colour = light_in(s.glow + lit, fract(52.9829189 * fract(dot(v.screen.xy, vec2f(0.06711056, 0.00583715)))));
+    o.what |= LIT;
+  }
   return o;
 }
 

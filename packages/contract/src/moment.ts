@@ -165,7 +165,7 @@ const STRETCH: Record<string, number> = {
 
 const bad = (text: string): never => {
   throw new Error(
-    `"${text}" is not a moment. Write a year (1754), a date (1754-07-10), "44 BC", "4568 Ma", "12 ka" or "Bang + 380 kyr".`,
+    `"${text}" is not a moment. Write a year (1754), a date (1754-07-10), "44 BC", "4568 Ma", "12 ka", "Bang + 380 kyr" or "4519 Ma + 16 hours".`,
   );
 };
 
@@ -200,6 +200,8 @@ export const stretchOf = (text: MomentText): readonly [Moment, Moment] => {
   if (/^the bang$|^bang$/i.test(t)) return point(BANG);
   let m = /^bang\s*\+\s*(.+)$/i.exec(t);
   if (m) return point(later(BANG, years(m[1]!)));
+  m = /^(.+?)\s+([+-])\s+([\d.,]+(?:e[+-]?\d+)?\s*[a-z]+)$/i.exec(t);
+  if (m) return point(later(moment(m[1]!), years(m[3]!) * (m[2] === '-' ? -1 : 1)));
   m = /^([\d.,]+(?:e[+-]?\d+)?)\s*(ka|ma|ga)$/i.exec(t);
   // to a whole year, because nobody who counts in thousands means more than that
   if (m) return point(onDate(Math.round(2000 - number(m[1]!) * AGO[m[2]!.toLowerCase()]!)));

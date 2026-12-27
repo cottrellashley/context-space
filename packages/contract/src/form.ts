@@ -255,7 +255,8 @@ export interface Air extends Common {
  * - `fn path(bit: Bit, after: f32) -> Way` says where a bit is. A bit on a sheet was at its place there, `bit.at`, once.
  *   `after` counts the years from then. For a bit that was kept it counts from now. It is less than 0 for the time before.
  * - `fn stay(bit: Bit) -> f32` says how many years a bit on a sheet may be followed before a new one takes its place. Let it
- *   be long enough for a good stroke, and short enough that what goes round quicker inside is not wound up.
+ *   be long enough for a good stroke, and short enough that what goes round quicker inside is not wound up. For a bit that
+ *   was kept it says how many years long its stroke is.
  */
 export interface Strokes extends Common {
   readonly draw: 'strokes';

@@ -165,6 +165,11 @@ export class Painter {
     return this.#depth ? [...this.#layers, this.#depth] : [];
   }
 
+  /** What the last picture was drawn with, for whoever draws over it: the room, and all things in one row. */
+  get sets(): readonly [room: GPUBindGroup, things: GPUBindGroup | undefined] {
+    return [this.#roomSet, this.#things?.set];
+  }
+
   /** Draws a picture so many pixels wide and high. */
   paint(target: GPUTextureView, width: number, height: number, picture: Picture): void {
     this.#resize(width, height);

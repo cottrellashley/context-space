@@ -224,6 +224,9 @@ struct Way {
   at: vec3f,
   /// How much of it is there, 0 to 1.
   here: f32,
+  /// The light that it sends to the eye: its own, and what it throws back. A bit of gas or dust that lies in a volume leaves
+  /// this at 0, and its stroke takes the light of what is there.
+  light: vec3f,
 }
 
 /// The event, who looks, and what lights the thing. The engine sets them before it calls a form.

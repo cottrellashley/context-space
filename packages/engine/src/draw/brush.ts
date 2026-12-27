@@ -45,14 +45,20 @@ export class Brush {
   readonly size: number;
   readonly bytes: number;
   readonly #solids: readonly SolidOnChip[];
-  readonly #lists: GPUBindGroup;
+  /** The lists of the form, for other ways of drawing it. */
+  readonly lists: { readonly layout: GPUBindGroupLayout; readonly set: GPUBindGroup };
 
-  private constructor(form: Form, solids: readonly SolidOnChip[], lists: GPUBindGroup, bytes: number) {
+  private constructor(
+    form: Form,
+    solids: readonly SolidOnChip[],
+    lists: { readonly layout: GPUBindGroupLayout; readonly set: GPUBindGroup },
+    bytes: number,
+  ) {
     this.form = form;
     this.structs = structsOf(form);
     this.size = this.structs.get('Its').size;
     this.#solids = solids;
-    this.#lists = lists;
+    this.lists = lists;
     this.bytes =
       bytes + solids.reduce((sum, s) => sum + s.shape.bytes + (s.casts === s.shape ? 0 : s.casts.bytes), 0);
   }
@@ -83,7 +89,7 @@ export class Brush {
     if (parts.length < form.parts.length) throw new Error(`${form.id} has parts that cannot be drawn yet.`);
     const pipes = device.createPipelineLayout({ bindGroupLayouts: [tray.room, tray.thing, layout] });
     const solids = await Promise.all(parts.map((p) => solidOnChip(tray, form, p, pipes, files)));
-    return new Brush(form, solids, lists, bytes);
+    return new Brush(form, solids, { layout, set: lists }, bytes);
   }
 
   /** What the shaders read as `state` at an event. */
@@ -93,7 +99,7 @@ export class Brush {
 
   /** Lays the thing down, or its shade if `shade` says for which of the two pictures. */
   draw(pass: GPURenderPassEncoder, shade?: number): void {
-    pass.setBindGroup(2, this.#lists);
+    pass.setBindGroup(2, this.lists.set);
     for (const s of this.#solids) {
       if (shade !== undefined && !s.shades) continue;
       pass.setPipeline(shade === undefined ? s.seen : s.shades![shade]!);

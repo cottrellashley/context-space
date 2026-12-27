@@ -153,7 +153,7 @@ fn skylight(n: vec3f) -> vec3f { return vec3f(0.0); }`);
     device.createBuffer({ size, usage: usage | GPUBufferUsage.COPY_DST, label });
   const rows = new Map<string, GPUBuffer>();
   for (const [name, l] of lists) {
-    if ('step' in l) throw new Error('This proof has no lists that are worked out.');
+    if ('step' in l || 'make' in l) throw new Error('This proof has only lists that come from a file.');
     const bytes = await from(l);
     const b = buffer(bytes.byteLength, GPUBufferUsage.STORAGE, name);
     device.queue.writeBuffer(b, 0, bytes);
