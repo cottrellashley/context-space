@@ -28,6 +28,9 @@ const filesIn = (dir: string): string[] => {
 const importsOf = (text: string): string[] =>
   [...text.matchAll(/(?<!['"\w])(?:from|import)\s*\(?\s*['"]([^'"]+)['"]/g)].map((m) => m[1]!);
 
+/** A package may reach its own files beside `src`, such as its shaders. */
+const homeOf = (folder: string): string => folder.replace(/\/src$/, '');
+
 describe('the line between the engine and the content', () => {
   for (const [folder, allowed] of MAY) {
     it(`${folder} imports only what it may`, () => {
@@ -43,7 +46,7 @@ describe('the line between the engine and the content', () => {
       const wrong = filesIn(join(root, folder)).flatMap((file) =>
         importsOf(readFileSync(file, 'utf8'))
           .filter((name) => name.startsWith('.'))
-          .filter((name) => relative(join(root, folder), join(file, '..', name)).startsWith('..'))
+          .filter((name) => relative(join(root, homeOf(folder)), join(file, '..', name)).startsWith('..'))
           .map((name) => `${relative(root, file)} imports ${name}`),
       );
       expect(wrong).toEqual([]);
