@@ -85,8 +85,36 @@ let middle = mid;
 /** The way between this world and the mind. */
 const border = new Border(canvas);
 let sharp = Math.min(devicePixelRatio || 1, 2);
+/** The part of the page that the universe has, and where its corner is. */
+const stage = $('#universe');
+let corner: readonly [number, number] = [0, 0];
+/** How far each edge of that part is from the same edge of the page, in pixels. */
+export interface Inset {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+/** Gives the universe another part of the page. It can be asked in every frame. */
+function standIn({ left, top, right, bottom }: Inset): void {
+  stage.style.inset = [top, right, bottom, left].map((n) => `${n.toFixed(1)}px`).join(' ');
+  resize();
+}
+/** How much of that part the page beside the universe covers. */
+function makeRoom(): boolean {
+  const whole = $('#open').getBoundingClientRect();
+  const mine = stage.getBoundingClientRect();
+  const right = clamp(mine.right - (whole.right - side.room.right), 0, mine.width);
+  const bottom = clamp(mine.bottom - (whole.bottom - side.room.bottom), 0, mine.height);
+  if (Math.abs(right - is.room.right) + Math.abs(bottom - is.room.bottom) < 0.1) return false;
+  Object.assign(is.room, { right, bottom });
+  stage.style.setProperty('--covered', `${right.toFixed(1)}px`);
+  return true;
+}
 const resize = (): void => {
-  [W, H] = [innerWidth, innerHeight];
+  const box = stage.getBoundingClientRect();
+  [W, H] = [Math.max(1, box.width), Math.max(1, box.height)];
+  corner = [box.left, box.top];
   phone = W < 721;
   const { right, bottom } = is.room;
   focal = Math.min(1.25 * (W - right), 1.02 * (H - (phone ? bottom : 0))) * (phone ? 1.12 : 1);
@@ -100,7 +128,7 @@ const resize = (): void => {
   border.set({ w: W, h: H, phone, focal, mid, right, bottom });
   eye.end(border.far);
 };
-addEventListener('resize', resize);
+new ResizeObserver(() => resize()).observe(stage);
 
 const hex = (s: string): Vec =>
   [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16) / 255) as unknown as Vec;
@@ -1050,7 +1078,7 @@ function letter(dt: number): void {
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
-    return { x: b.x - 6, y: b.y - 3, w: b.width + 12, h: b.height + 6 };
+    return { x: b.x - corner[0] - 6, y: b.y - corner[1] - 3, w: b.width + 12, h: b.height + 6 };
   });
   names.draw(shown, boxes, { w: W, h: H, dpr: sharp, ink: words.ink, paper: words.paper, dt });
   tape.draw({
@@ -1197,10 +1225,7 @@ function tell(dt = 0): void {
     toThere = undefined;
   }
   side.show({ ago: is.ago, dark, dt });
-  if (Math.abs(side.room.right - is.room.right) + Math.abs(side.room.bottom - is.room.bottom) > 0.1) {
-    Object.assign(is.room, side.room);
-    resize();
-  }
+  if (makeRoom()) resize();
   const w = heading();
   write('#here h2', w.name);
   write('#here .say', eye.trip ? '' : w.say);
@@ -1292,16 +1317,12 @@ const points = new Map<number, { x: number; y: number; sx: number; sy: number; m
 let held = false;
 let pinch = 0;
 let flick: [number, number] = [0, 0];
+/** Where a hand is, from the corner of the part of the page that the universe has. */
+const at_ = (e: MouseEvent): [number, number] => [e.clientX - corner[0], e.clientY - corner[1]];
 canvas.addEventListener('pointerdown', (e) => {
   canvas.setPointerCapture(e.pointerId);
-  points.set(e.pointerId, {
-    x: e.clientX,
-    y: e.clientY,
-    sx: e.clientX,
-    sy: e.clientY,
-    moved: false,
-    t: performance.now(),
-  });
+  const [x, y] = at_(e);
+  points.set(e.pointerId, { x, y, sx: x, sy: y, moved: false, t: performance.now() });
   eye.spin = [0, 0];
   flick = [0, 0];
   pinch = 0;
@@ -1322,19 +1343,20 @@ const pull: [number, number] = [0, 0];
 canvas.addEventListener('pointermove', (e) => {
   const p = points.get(e.pointerId);
   if (!p) return;
-  const [dx, dy] = [e.clientX - p.x, e.clientY - p.y];
-  if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 5) p.moved = true;
+  const [x, y] = at_(e);
+  const [dx, dy] = [x - p.x, y - p.y];
+  if (Math.hypot(x - p.sx, y - p.sy) > 5) p.moved = true;
   if (p.moved) moved = sec;
   if (points.size === 1 && p.moved) {
     if (border.drag(dx, dy)) {
-      [p.x, p.y, p.t] = [e.clientX, e.clientY, performance.now()];
+      [p.x, p.y, p.t] = [x, y, performance.now()];
       return;
     }
     eye.drag(dx, dy, focal);
     const dt = Math.max(8, performance.now() - p.t);
     flick = [mix(flick[0], (dx / dt) * 1000, 0.4), mix(flick[1], (dy / dt) * 1000, 0.4)];
   }
-  [p.x, p.y, p.t] = [e.clientX, e.clientY, performance.now()];
+  [p.x, p.y, p.t] = [x, y, performance.now()];
   if (points.size === 2) {
     const [a, b] = [...points.values()] as [typeof p, typeof p];
     a.moved = b.moved = true;
@@ -1390,8 +1412,7 @@ canvas.addEventListener(
     moved = sec;
     toward(
       Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -140, 140) * (e.ctrlKey ? 0.012 : 0.0028)),
-      e.clientX,
-      e.clientY,
+      ...at_(e),
     );
   },
   { passive: false },
@@ -1594,6 +1615,7 @@ Object.assign(window, {
     border,
     mind: toMind,
     go: go_,
+    stand: standIn,
     stop: () => {
       stopped = true;
     },
