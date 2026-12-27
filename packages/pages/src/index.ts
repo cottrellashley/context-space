@@ -1,5 +1,5 @@
 import { clamp } from '@hkp/engine';
-import type { Found } from './contents.ts';
+import type { Found, Way } from './contents.ts';
 import { el } from './el.ts';
 import { figures } from './figures/index.ts';
 import type { Shown } from './site.ts';
@@ -25,6 +25,8 @@ export interface SideAsks {
   read?(id: string): Promise<Page | undefined> | Page | undefined;
   /** The things in the world that these words find, for the contents. Only those with a page, the best first. */
   find?(words: string): readonly Found[];
+  /** What the reader is with in the world now, if there is a page about it. */
+  here?(): Found | undefined;
   /** Goes across to an idea. Without it, no way across is offered. */
   cross?(idea: string): void;
 }
@@ -46,7 +48,7 @@ interface Kept {
 const kept = (): Kept | undefined => (history.state as { side?: Kept } | null)?.side;
 
 /** What takes the whole page as soon as it is opened. */
-const LARGE = /^(lesson|plate):(.+)$/;
+const LARGE = /^(contents$|(contents|lesson|plate):)/;
 /** The pages of the site itself. They are about no one thing in the world, so they stay when the reader picks one. */
 const SITE = /^(contents|subject|lesson|plate)(?::(.+))?$/;
 
@@ -59,7 +61,7 @@ export class SidePage {
   readonly #head = el('header', 'side-head');
   readonly #body = el('div', 'side-body');
   /** The tab at the side, while the page is shut. */
-  readonly #tab = el('button', 'side-tab', 'Contents');
+  readonly #tab = el('button', 'side-tab', 'Library');
   readonly #back: HTMLButtonElement;
   readonly #still = matchMedia('(prefers-reduced-motion: reduce)');
   /** What is open, or on its way. */
@@ -75,7 +77,13 @@ export class SidePage {
   #figures: Figure[] = [];
   #shown: Shown[] = [];
   readonly #wider: HTMLButtonElement;
-  readonly #contents = link('Contents', 'plain', () => this.#asks.page('contents'));
+  readonly #library = link('Library', 'plain', () => this.open('contents'));
+  /** Where this page is among the others, under the head. It does not scroll away. */
+  readonly #path = el('nav', 'side-path');
+  /** What is around it, beside it when there is room. */
+  readonly #rail = el('div', 'side-around');
+  readonly #box = el('input', 'side-find');
+  readonly #found = el('div', 'side-found');
   #marks: { at: number; el: HTMLElement }[] = [];
   #reached = -2;
   #asked = 0;
@@ -101,11 +109,16 @@ export class SidePage {
     this.#head.append(
       grip,
       this.#back,
-      this.#contents,
+      this.#library,
+      this.#box,
       this.#wider,
       link('Close', 'plain', () => this.close()),
     );
-    this.#page.append(this.#head, this.#body);
+    this.#path.setAttribute('aria-label', 'Where this page is');
+    this.#found.setAttribute('aria-live', 'polite');
+    this.#found.hidden = true;
+    this.#page.append(this.#head, this.#path, el('div', 'side-main', this.#rail, this.#body, this.#found));
+    this.#finds();
     this.#page.setAttribute('aria-label', 'Page');
     this.#page.tabIndex = -1;
     this.#page.hidden = true;
@@ -113,7 +126,11 @@ export class SidePage {
     this.#tab.addEventListener('click', () => this.open('contents'));
     root.append(this.#page, this.#tab);
     this.#page.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') this.close();
+      if (e.key === 'Escape') {
+        // the first press only puts away what was found
+        if (this.#box.value) this.#look('');
+        else this.close();
+      }
       // the world has keys of its own
       e.stopPropagation();
     });
@@ -234,10 +251,12 @@ export class SidePage {
     const large = LARGE.test(id);
     // a reader who goes from page to page keeps the size they chose
     const stays = this.#size === 'whole';
-    this.#contents.hidden = id.startsWith('contents');
+    this.#look('');
     this.#clear();
     this.#here = id;
-    this.#page.setAttribute('aria-label', make());
+    const name = make.put();
+    this.#page.setAttribute('aria-label', name);
+    this.#stand(id, name, make.way);
     this.#page.toggleAttribute('data-large', large);
     this.#set(this.#wish ?? (large || stays ? 'whole' : 'open'));
     this.#put(to);
@@ -245,22 +264,24 @@ export class SidePage {
     this.onchange?.();
   }
   /** Fetches what an address opens, and gives back the way to put it on the page, which tells its name. */
-  async #make(id: string): Promise<(() => string) | undefined> {
+  async #make(id: string): Promise<{ put(): string; way: Way | undefined } | undefined> {
     const asks = this.#links();
+    // a page can be read without the list of subjects, if that does not come
+    const around = about()
+      .then((a) => a.way(id, asks))
+      .catch(() => undefined);
     const [, way, what] = SITE.exec(id) ?? [];
     if (way) {
-      const [it, up] = await Promise.all([
-        this.#fromSite(way, what, asks),
-        // the contents are the top
-        way === 'contents' ? undefined : about().then((a) => a.trail(id, asks)),
-      ]);
+      const it = await this.#fromSite(way, what, asks);
       return (
-        it &&
-        (() => {
-          this.#shown = [it];
-          this.#body.replaceChildren(...(up ? [up.el] : []), it.el);
-          return it.name;
-        })
+        it && {
+          way: await around,
+          put: () => {
+            this.#shown = [it];
+            this.#body.replaceChildren(it.el);
+            return it.name;
+          },
+        }
       );
     }
     const own = pages.has(id);
@@ -272,21 +293,72 @@ export class SidePage {
         p.text.map((t) => (typeof t === 'object' && 'way' in t && t.way === 'figure' ? t.id : undefined)),
       ),
     ].filter((f) => f !== undefined);
-    // a page can be read without the list of subjects, if that does not come
-    const up = own
-      ? await about()
-          .then((a) => a.trail(id, asks))
-          .catch(() => undefined)
-      : undefined;
     const made = new Map(await Promise.all(wanted.map(async (f) => [f, await figures[f]?.()] as const)));
-    return () => {
-      this.#write(page, (f) => made.get(f)?.(), own);
-      if (up) this.#body.prepend(up.el);
-      return page.name;
+    return {
+      way: await around,
+      put: () => {
+        this.#write(page, (f) => made.get(f)?.(), own);
+        return page.name;
+      },
     };
   }
+  /** Says where the page is, and puts what is around it at its side. */
+  #stand(id: string, name: string, way: Way | undefined): void {
+    const top = id === 'contents';
+    this.#library.toggleAttribute('data-here', top);
+    this.#path.hidden = top;
+    this.#path.replaceChildren(
+      ...(way?.steps ?? []).map((s) =>
+        el(
+          'span',
+          'side-step',
+          s.open ? link(s.name, 'plain', () => this.open(s.open!)) : s.name,
+          el('span', 'side-slash', ' / '),
+        ),
+      ),
+      el('span', 'side-this', name),
+    );
+    this.#rail.replaceChildren(...(way?.rail ? [way.rail] : []));
+    const now = this.#rail.querySelector<HTMLElement>('[aria-current]');
+    this.#rail.scrollTop = 0;
+    if (now)
+      requestAnimationFrame(() => (this.#rail.scrollTop = now.offsetTop - this.#rail.clientHeight / 2));
+  }
+  /** The search is at the head of every page. What it finds lies over the page until one is chosen. */
+  #finds(): void {
+    this.#box.type = 'search';
+    this.#box.placeholder = 'Find';
+    this.#box.setAttribute('aria-label', 'Find anything in the library');
+    this.#box.addEventListener('input', () => this.#look(this.#box.value));
+    this.#box.addEventListener('focus', () => this.#size === 'small' && this.#set('open'));
+    this.#box.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') this.#found.querySelector('button')?.click();
+    });
+  }
+  #look(text: string): void {
+    if (this.#box.value !== text) this.#box.value = text;
+    const asked = text.trim().length > 1;
+    if (!asked) {
+      this.#found.hidden = true;
+      this.#found.replaceChildren();
+      return;
+    }
+    about()
+      .then((a) => a.find(text, this.#links(), this.#asks.find))
+      .then(
+        (list) => {
+          // the reader has typed on
+          if (this.#box.value !== text) return;
+          this.#found.replaceChildren(list);
+          this.#found.hidden = false;
+          this.#found.scrollTop = 0;
+        },
+        () => undefined,
+      );
+  }
   async #fromSite(way: string, what = '', asks: Asks): Promise<(Shown & { name: string }) | undefined> {
-    if (way === 'contents') return (await about()).contents(what || undefined, asks, this.#asks.find);
+    if (way === 'contents')
+      return what ? (await about()).field(what, asks) : (await about()).front(asks, this.#asks.here?.());
     if (way === 'subject') return (await about()).subject(what, asks);
     if (way === 'lesson') return (await site()).lesson(what, asks);
     const from = this.#here;
@@ -493,7 +565,7 @@ export class SidePage {
   #drag(): void {
     let from: { y: number; covers: number; t: number } | undefined;
     this.#head.addEventListener('pointerdown', (e) => {
-      if (!this.#phone || (e.target as Element).closest('.side-link')) return;
+      if (!this.#phone || (e.target as Element).closest('.side-link, .side-find')) return;
       from = { y: e.clientY, covers: this.#covers, t: e.timeStamp };
     });
     addEventListener('pointermove', (e) => {

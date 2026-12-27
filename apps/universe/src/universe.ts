@@ -17,12 +17,18 @@ function within(id: PlaceId): PlaceId | undefined {
   if (id === 'universe') return undefined;
   if (id === 'galaxy') return 'universe';
   if (id === 'moon') return 'earth';
-  return id === 'sun' || (PLANET_IDS as readonly PlaceId[]).includes(id) ? 'solar-system' : 'galaxy';
+  return id === 'sun' || id === 'comet' || (PLANET_IDS as readonly PlaceId[]).includes(id)
+    ? 'solar-system'
+    : 'galaxy';
 }
 /** Objects that a record is about under another name: the black hole on the map is a real one. */
 const NAMED: Partial<Record<PlaceId, { readonly record: string }>> = {
   'black-hole': { record: 'cygnus-x-1' },
+  comet: { record: 'halleys-comet' },
 };
+/** The object that a record is about, if it has another name. */
+export const objectOf = (record: string): string | undefined =>
+  Object.entries(NAMED).find(([, n]) => n.record === record)?.[0];
 const objects: Readonly<Record<string, Held>> = Object.fromEntries(
   Object.values(places).map((p) => [
     p.id,

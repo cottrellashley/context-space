@@ -13,7 +13,8 @@ const side = new SidePage(root, {
   go: (id, ago) => {}, // take the reader to a thing, and to a date if there is one
   page: (id) => {}, // the reader asks for another page, or for none
   read: (id) => page, // a page that is kept elsewhere
-  find: (words) => [], // things in the world, for the search in the contents
+  find: (words) => [], // things in the world, for the search
+  here: () => ({ name, gloss: '', open }), // what the reader is with now
   cross: (idea) => {}, // into the mind
 });
 ```
@@ -57,16 +58,18 @@ Neither needs a browser.
 
 Exercises are not on the page. A lesson links to them on the site.
 
-## The way about
+## The library
 
-The page is a website of its own in a side tab. A tab at the edge of the screen is always there while the page is shut,
-and opens the contents. From there a reader goes from a subject to its map and its lessons, and nothing they do moves the
-universe. Only a `go:` link does that.
+The page is a website of its own in a side tab. A tab at the edge of the screen is always there while the page is shut, and
+opens the front page. Nothing a reader does there moves the universe. Only a `go:` link does that.
 
-- `contents`, or `contents:physics` with one part of it unfolded. It also finds things by name.
+- The head of every page has the way to the front page, a search, and below it where the page is. It does not scroll away.
+- `contents` is the front page: what the reader is with now (`here`, if the world has it), the lesson they stopped at, the
+  maps that have lessons, and every subject. `contents:physics` is one field.
 - `subject:geometry` is made from the site's own list of plates (`/plates.html`). A page in `written` that has the name
   of a subject, such as `quantum-mechanics`, takes its place, and what the list says is added at its foot.
-- A line above the title says where a subject, a map or a lesson is.
-- Picking something in the universe leaves these pages, and maps and lessons, as they are (`stays`). It only turns a page
-  about a thing.
-- `find(words)`, if the world has it, adds things from the world to what is found.
+- A wide page has what is around it at its side: the lessons of the map in their order, or the fields and their subjects.
+- A lesson says which one it is and ends with the next. The order is that of the regions in `/data.json`.
+- A lesson that was opened is kept as read in `ts.progress.v1`, in the form the site uses, so both know of it.
+- Picking something in the universe leaves these pages as they are (`stays`). It only turns a page about a thing.
+- `find(words)`, if the world has it, adds things from the world to what the search finds.

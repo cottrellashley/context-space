@@ -57,6 +57,7 @@ export const BALL = [
   uniform vec4 lens; uniform vec3 mid; uniform vec2 page; out vec2 q; 
   void main() { q = vec2(gl_VertexID & 1, gl_VertexID >> 1) * 2. - 1.; float r = mid.z * 1.25 + 14.; vec2 p = mid.xy + q * r; q *= r; gl_Position = vec4(p.x / page.x * 2. - 1., 1. - p.y / page.y * 2., 0., 1.); }`,
   `${HEAD}${INK}${GLOBES}${MOON}
+  float lump(vec3 p) { float a = length(p - vec3(-.42, .03, 0.)) - .53, b = length((p - vec3(.5, -.04, .02)) * vec3(1., 1.08, 1.)) - .44; float h = clamp(.5 + .5 * (b - a) / .16, 0., 1.); return mix(b, a, h) - .16 * h * (1. - h) - (fbm(p * 3.4) - .5) * .13; }
   in vec2 q; out vec4 o; uniform int kind; uniform float fade, near, heat, wet, frostN, frostS, frostly, young, blue, red, coarse; uniform vec3 mid, wash, c0; uniform mat3 body; uniform vec4 lens; uniform vec2 page;
   void main() {
     vec3 n; float e, px = 1. / mid.z;
@@ -65,6 +66,12 @@ export const BALL = [
       float b = dot(r, c0); vec3 m = c0 - r * b; float d = length(m); float cc = length(c0), rim = 1. ; float h = max(1. - d * d, 0.); 
       vec3 s = r * (b - sqrt(h)) - c0; n = d < 1. ? normalize(s) : normalize(-m); e = (d - 1.) / fwidth(d);
     } else { vec2 u = vec2(q.x, -q.y) * px; float d = length(u); n = vec3(u, sqrt(max(1. - d * d, 0.))); if (kind == 1 && coarse > 0.) { vec3 w = vec3(u / max(d, 1e-3), 0.) * body; d -= coarse * .16 * (noise(w * 1.7 + sec * .07) - .5) + coarse * .05 * (noise(w * 5. - sec * .1) - .5); n = vec3(u, sqrt(max(1. - d * d, 0.))); } e = (d - 1.) * mid.z; if (d >= 1.) n = vec3(u / d, 0.); }
+    if (kind == 3) { // a comet: two lumps that stuck together, met by walking along the ray
+      vec2 u = vec2(q.x, -q.y) * px; float z = 1.3, low = 9.; vec3 at;
+      for (int i = 0; i < 26; i++) { at = vec3(u, z) * body; float s = lump(at); low = min(low, s); if (s < .002 || z < -1.3) break; z -= s * .8; }
+      e = low < .003 ? -9. : low * mid.z; vec2 h = vec2(.01, 0.); n = body * normalize(vec3(lump(at + h.xyy), lump(at + h.yxy), lump(at + h.yyx)) - lump(at)) ;
+      if (low < .003) e = -min(9., max(n.z, 0.) * max(n.z, 0.) * .5 * mid.z);
+    }
     float in_ = smoothstep(.6, -.6, e * dpr), edge = smoothstep(1.5, .3, abs(e) * 1. - .1) ; vec3 l = n * body; vec3 c = wash; float bump = 0., much = smoothstep(6., 40., mid.z), glow = 0., line = 0.;
     if (kind == 1) { // a sun
       float many = mix(5., 1.9, coarse); float g = fbm(l * many + vec3(0., sec * .05, 0.)), f = pow(max(n.z, 0.), .6); float lit = clamp(.35 + .5 * f + (g - .5) * (.5 + .7 * coarse) - .55 * young - .3 * red, 0., 1.);
