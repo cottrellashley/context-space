@@ -97,6 +97,12 @@ export interface Found {
   scene(lon: number, lat: number, year: number, id?: string): Scene | undefined;
   /** Whether a place that somebody is at is land, sea or a lake, once that has been read. Before the ice ages it is not known. */
   shore(lon: number, lat: number, year: number): Shore | undefined;
+  /** Every kind that was at a place in a year, whether or not it is drawn on the ground there, with how it looks. */
+  held(
+    lon: number,
+    lat: number,
+    year: number,
+  ): readonly { readonly kind: Kind; readonly look: Look | undefined }[];
   /** What everything is made of, one size after another. */
   readonly steps: readonly Step[];
   /** Whether there was land in a year, and for older times also all round it, as far as that is known yet. */
@@ -196,6 +202,17 @@ export async function gather(): Promise<Found> {
       };
     },
     shore,
+    held: (lon, lat, year) => {
+      const spot = { lon, lat, year: Math.min(year, 2025), land: true };
+      const map = then(lon, lat, year);
+      const wild = settingAt(all, { ...spot, ...(map && { laid: (map.north[0] + map.north[1]) / 2 }) });
+      const { patches } = wild ? peopled(all.people, wild, spot).setting : { patches: [] };
+      const names = new Set(patches.flatMap((p) => p.holds.map((h) => h.kind)));
+      return [...names].flatMap((id) => {
+        const kind = byName.get(id);
+        return kind ? { kind, look: all.looks[id] } : [];
+      });
+    },
     steps,
     has: (year) => year > OLDER || !!ages,
     dry: (lon, lat, year) => {

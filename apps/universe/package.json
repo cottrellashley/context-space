@@ -6,15 +6,17 @@
   "description": "A second model to react to: turn, zoom and move through time anywhere, from the galaxy to a nation.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build && vite build --config vite.server.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "1.25.0",
     "@hkp/border": "*",
     "@hkp/chosen": "*",
     "@hkp/core": "*",
     "@hkp/depths": "*",
     "@hkp/finder": "*",
     "@hkp/grow": "*",
+    "@hkp/guide": "*",
     "@hkp/minimap": "*",
     "@hkp/pages": "*",
     "@hkp/records": "*",

@@ -28,10 +28,12 @@ import { boxOf, type Net, Nets } from './nets.ts';
 import { type Goal, Scout } from './scout.ts';
 import { CORNER, chance, FIELD, type Leaf, type Scene, type Spot } from './setting.ts';
 import { BANKS, LAND, OVER, STAND } from './shaders.ts';
-import { blend, boxed, type Eye, type Place, Things, tint } from './things.ts';
+import { type Actor, blend, boxed, type Eye, type Place, type Room, Things, tint } from './things.ts';
+import { vehicleOf } from './vehicles.ts';
 import { airOf, seenFrom } from './view.ts';
 
 export { COATS, LEAN, type Other } from './near.ts';
+export type { Actor } from './things.ts';
 
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */
 const UP = 2.7;
@@ -66,6 +68,8 @@ const SIGN = 2.3;
 const TURNING = 1.5;
 /** What lies round the tree over the spot is left free. */
 const FREE = 5;
+/** So far round the spot of a story nothing else stands, in metres. A house nearer than that could hide it. */
+const SQUARE = 30;
 /** So wide is the ground round the eye that nothing stands on, in metres, so that there is no tree before it. */
 const CLEAR = 24;
 /** What a leaf looks like that hangs from the twig. */
@@ -200,6 +204,29 @@ export class Ground {
     if (one) this.#leaving = false;
   }
   #leaving = false;
+  /** Whoever is in the story that is being told here. They stand on the ground, and are no part of what grew on it. */
+  cast: readonly Actor[] = [];
+  /** Where each of them stands, once there is ground under them. */
+  #standing = new Map<string, Vec>();
+  /** Where the head of an actor is, as the eye sees it, and how high they are. */
+  actor(id: string, view: Mat): { at: Vec; tall: number } | undefined {
+    const a = this.cast.find((one) => one.id === id);
+    const at = a && this.#standing.get(id);
+    if (!at) return undefined;
+    const tall = this.#things!.tallness(a.kind, this.#year);
+    return {
+      at: turned(view, [at[0] - this.#eye[0], at[1] + tall - this.#eye[1], at[2] - this.#eye[2]]),
+      tall,
+    };
+  }
+  named(kind: string): string | undefined {
+    return vehicleOf(kind, this.#year)?.called ?? this.#known?.kinds.get(kind)?.name;
+  }
+  /** What is known to have been at a place in a year, by the names in the tables of nature. */
+  async kinds(lon: number, lat: number, year: number): Promise<ReturnType<Found['held']>> {
+    await this.came;
+    return this.#known!.held(lon, lat, year);
+  }
   /** Those who are near, and where their names stand, as the eye sees it. */
   others(view: Mat): readonly { other: Other; at: Vec; tall: number }[] {
     return this.#near.map((n) => {
@@ -583,6 +610,7 @@ export class Ground {
         shadow && Math.round(shadow[1] * 20),
       ],
       ...tiles,
+      ...this.cast,
     ];
     if (now.length === this.#stood.length && now.every((v, i) => v === this.#stood[i])) return;
     this.#stood = now;
@@ -593,9 +621,17 @@ export class Ground {
     const far = new Map(
       tiles.map((l) => [l, Math.hypot(l.off[0] - at[0], l.off[1] - at[1], l.off[2] - at[2])]),
     );
-    for (const l of [...tiles].sort((a, b) => far.get(a)! - far.get(b)!)) things.tile(l.tile, l, eye, held);
+    const [mx, mz] = this.#spot;
+    const level = this.#base ?? 0;
+    const rooms: Room[] = this.cast.flatMap(({ kind, at: [x, y] }) => {
+      const wide = this.#known!.looks[kind]?.shape === 'house' && this.#known!.nature.kinds[kind]!.wide[0];
+      return wide ? [{ at: [mx + x, level, mz - y] as Vec, wide: wide * 0.8 }] : [];
+    });
+    if (this.cast.length) rooms.push({ at: [mx, level, mz], wide: SQUARE });
+    const seen = rooms.length ? { ...eye, rooms } : eye;
+    for (const l of [...tiles].sort((a, b) => far.get(a)! - far.get(b)!)) things.tile(l.tile, l, seen, held);
     const [paper, ochre, life] = ['paper', 'ochre', 'life'].map((k) => o.inks[k]!) as [Vec, Vec, Vec];
-    for (const n of this.#near) {
+    for (const n of this.cast.length ? [] : this.#near) {
       const { bole, tall, wide, turn } = n;
       if (bole) {
         const colour = blend(tint(BARK), paper, 0.1);
@@ -608,10 +644,17 @@ export class Ground {
       } else if (n.key === held?.key) things.goer(n, chance(n.seed, 4, 5), eye, true);
       else if (!n.loose) things.goer(n, chance(n.seed, 4, 5), eye);
     }
-    const [mx, mz] = this.#spot;
-    const level = this.#base ?? 0;
+    // ---- whoever is in a story
+    this.#standing.clear();
+    for (const a of this.cast) {
+      const [x, z] = [mx + a.at[0], mz - a.at[1]];
+      const p: Vec = [x, (under(tiles, x, z)?.high ?? level) - 0.03, z];
+      this.#standing.set(a.id, p);
+      things.actor(a, p, eye);
+    }
     // ---- the tree over the spot, which the twig belongs to
-    if (near && s.trees) {
+    // a story has the room round the spot to itself
+    if (near && s.trees && !this.cast.length) {
       const { at: p, tall, wide, turn } = SPOT_TREE;
       const own = { at: [mx + p[0], level + p[1], mz + p[2]] as Vec, size: [wide, tall, wide] as Vec, turn };
       const { wood, green } = models.broadleaf[0]!;
@@ -624,7 +667,7 @@ export class Ground {
       );
     }
     // ---- the twig over the spot
-    if (near > 1 && s.leaf) {
+    if (near > 1 && s.leaf && !this.cast.length) {
       const y = level + upOf(s);
       const { long } = s.leaf;
       const green = blend(life, paper, 0.12);
@@ -822,7 +865,8 @@ export class Ground {
         const at = c.awake === 'day' ? 'day' : c.awake === 'any' || !c.awake ? 'any' : 'night';
         const gone = roam ? (this.#walked[at] * c.pace!) / (roam * 2.2) : 0;
         chip.tell(this.#stand, {
-          ...{ own: c.own ?? STILL, sway: c.sway ?? 0, kind: c.kind, roam, leaves, turned, gone },
+          ...{ own: c.steps?.own ?? c.own ?? STILL, walk: c.steps?.walk ?? [0, 0] },
+          ...{ sway: c.sway ?? 0, kind: c.kind, roam, leaves, turned, gone },
           // the others who stand about only make room for the eye itself
           bush:
             this.#chosen && !c.held && c.kind !== 7
@@ -833,13 +877,14 @@ export class Ground {
           beats: c.beats ?? 0,
           beat: c.beats ? (gone * roam * 1.1) / Math.sqrt(c.span ?? 1) : 0,
           // people go in at night, and what hunts by night hides by day
-          up: c.held
-            ? 1
-            : c.person
-              ? smooth(0.25, 0.7, light.day)
-              : c.awake === 'night'
-                ? smooth(0.7, 0.3, light.day)
-                : 1,
+          up:
+            c.held || c.steps
+              ? 1
+              : c.person
+                ? smooth(0.25, 0.7, light.day)
+                : c.awake === 'night'
+                  ? smooth(0.7, 0.3, light.day)
+                  : 1,
         });
       };
       const all = this.#crowds;
