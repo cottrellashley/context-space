@@ -6,19 +6,25 @@ import {
   type Cell,
   cellAt,
   childrenOf,
+  DAY,
   type Event,
   fromGlobe,
+  held,
   holds,
+  isMet,
   isThere,
-  lonLatOf,
+  later,
+  type Moment,
   metres,
+  moment,
   onGlobe,
   parentOf,
   type Region,
   reader,
+  SECONDS,
+  shareOf,
   upAt,
   upIn,
-  type Vec3,
   valueAt,
 } from '../src/index.ts';
 
@@ -111,12 +117,17 @@ describe('a region', () => {
     over: '300 years',
   };
   const b = boundsOf(colosseum, EARTH);
-  const at = (across: number, when: number, lon = 12.4922): Event => ({
+  const at = (across: number, year: number, lon = 12.4922): Event => ({
     in: 'earth',
     at: [lon, 41.8902, 0],
     across,
-    when,
+    when: moment(year),
   });
+  /** Pictures side by side, each a sixtieth of a second long, while so many years go by in a second. */
+  const pictures = (first: Moment, pace: number, count: number) => {
+    const edges = Array.from({ length: count + 1 }, (_, i) => later(first, (i * pace) / 60));
+    return edges.slice(1).map((to, i) => ({ pace, covers: [edges[i]!, to] as const }));
+  };
 
   it('holds the events inside it and no others', () => {
     expect(holds(b, at(1000, 100), EARTH)).toBe(true);
@@ -126,9 +137,42 @@ describe('a region', () => {
     expect(holds(b, { ...at(1000, 100), in: 'mars' }, EARTH)).toBe(false);
   });
 
-  it('does not show while time runs past it', () => {
-    expect(isThere(b, 100, 1000, 20)).toBe(true);
-    expect(isThere(b, 100, 1000, 5000)).toBe(false);
+  it('is not shown by itself while time runs past it', () => {
+    expect(isThere(b, pictures(moment(100), 20, 1)[0]!, 1000)).toBe(true);
+    expect(isThere(b, pictures(moment(100), 5000, 1)[0]!, 1000)).toBe(false);
+  });
+
+  it('is met on every pass, however short it is', () => {
+    // half a year, while a hundred years go by in a second
+    const [from, to] = [moment(1900), moment(1900.5)];
+    for (let k = 0; k < 500; k++) {
+      const all = pictures(later(moment(1890), (k / 500) * (100 / 60)), 100, 14);
+      expect(all.some((p) => isMet(from, to, p.covers))).toBe(true);
+      // and all the pictures together show it for as long as it was there
+      const shown = all.reduce((sum, p) => sum + shareOf(from, to, p.covers) * (100 / 60), 0);
+      expect(shown).toBeCloseTo((182.5 * DAY) / SECONDS, 9);
+    }
+  });
+
+  it('is there or not while time is held still', () => {
+    const [from, to] = [moment(1900), moment(1901)];
+    const still = (year: number) => held(moment(year)).covers;
+    expect(shareOf(from, to, still(1900))).toBe(1);
+    expect(shareOf(from, to, still(1901))).toBe(0);
+    expect(isMet(from, to, still(1899.999))).toBe(false);
+    expect(isMet(from, to, still(1900))).toBe(true);
+    expect(isMet(from, to, still(1901))).toBe(false);
+  });
+
+  it('is met by one picture alone when it is over in no time', () => {
+    expect(isMet(moment(1900), moment(1900), held(moment(1900)).covers)).toBe(true);
+    expect(isMet(moment(1900), moment(1900), held(moment(1900.5)).covers)).toBe(false);
+    // at the very edges between pictures as well, where a hair decides
+    for (let k = 0; k < 300; k++) {
+      const all = pictures(later(moment('1776-07-04'), k * 0.123), 3.7, 40);
+      const at = all[17]!.covers[k % 2]!;
+      expect(all.filter((p) => isMet(at, at, p.covers)).length).toBe(1);
+    }
   });
 
   it('says what is wrong in plain words', () => {
@@ -137,22 +181,36 @@ describe('a region', () => {
     );
     expect(() => boundsOf({ ...colosseum, time: ['1900', '1800'] }, EARTH)).toThrow(/forwards/);
     expect(() => boundsOf({ ...colosseum, scale: ['near', 'far'] }, EARTH)).toThrow(/not a length/);
+    expect(() => boundsOf({ ...colosseum, surely: ['AD 70', null] }, EARTH)).toThrow(/for certain/);
   });
 
-  it('follows a path between its dates', () => {
-    const way = {
-      along: [
-        ['1757-06-20', [-74, 40.5]],
-        ['1757-07-17', [-5.1, 50.1]],
-      ] as const,
-    };
-    const start = alongPath(way, EARTH, 1757);
+  const way = {
+    along: [
+      ['1757-06-20', [-74, 40.5]],
+      ['1757-07-17', [-5.1, 50.1]],
+    ] as const,
+  };
+
+  it('follows a path between its dates, over the ground', () => {
+    const start = alongPath(way, EARTH, moment(1757));
     expect(start.known).toBe(true);
-    const mid = alongPath(way, EARTH, 1757.5);
+    const mid = alongPath(way, EARTH, moment(1757.5));
     expect(mid.known).toBe(false);
-    const [lon] = lonLatOf(mid.at as Vec3);
+    const [lon, lat, high] = fromGlobe(mid.at, EARTH.radii);
     expect(lon).toBeGreaterThan(-74);
     expect(lon).toBeLessThan(-5);
+    // the shortest way across the Atlantic goes farther north than either end
+    expect(lat).toBeGreaterThan(50.1);
+    expect(high).toBeCloseTo(0, 4);
+  });
+
+  it('holds all of a path', () => {
+    const all = boundsOf({ in: 'earth', place: way, scale: ['1 km', '1e7 m'], time: [1757, 1757] }, EARTH);
+    for (let k = 0; k <= 200; k++) {
+      const { at: p } = alongPath(way, EARTH, later(moment('1757-06-20'), (k / 200) * 0.0739));
+      const far = Math.hypot(p[0] - all.middle[0], p[1] - all.middle[1], p[2] - all.middle[2]);
+      expect(far).toBeLessThanOrEqual(all.radius);
+    }
   });
 });
 
@@ -174,14 +232,25 @@ describe('lengths and tracks', () => {
       ] as const,
     };
     const f = reader(t);
-    expect(f(2000 - 4568e6)).toBe(1);
-    expect(f(2000 - 4560e6)).toBeCloseTo(5, 9);
-    expect(f(-1e11)).toBe(1);
-    expect(f(5000)).toBe(2);
+    expect(f(moment('4568 Ma'))).toBe(1);
+    expect(f(moment('4560 Ma'))).toBeCloseTo(5, 9);
+    expect(f(moment('Bang + 1 s'))).toBe(1);
+    expect(f(moment(5000))).toBe(2);
     for (let y = -4.6e9; y < 1e8; y += 1e7) {
-      expect(f(y)).toBeGreaterThanOrEqual(1);
-      expect(f(y)).toBeLessThanOrEqual(5);
+      expect(f(moment(y))).toBeGreaterThanOrEqual(1);
+      expect(f(moment(y))).toBeLessThanOrEqual(5);
     }
+  });
+
+  it('goes evenly from second to second long ago', () => {
+    const f = reader({
+      keys: [
+        [{ day: moment('3900 Ma').day, second: 0 }, 0],
+        [{ day: moment('3900 Ma').day, second: 60 }, 60],
+      ],
+      between: 'straight',
+    });
+    for (let s = 0; s <= 60; s += 0.1) expect(f({ day: moment('3900 Ma').day, second: s })).toBeCloseTo(s, 9);
   });
 
   it('counts the first moments in powers of ten', () => {
@@ -193,7 +262,7 @@ describe('lengths and tracks', () => {
       between: 'ratio' as const,
       powers: true,
     };
-    expect(valueAt(heat, { bang: 1e-3 / 31_556_952 }) / 10 ** 11.5).toBeCloseTo(1, 3);
+    expect(valueAt(heat, moment('Bang + 1e-3 s')) / 10 ** 11.5).toBeCloseTo(1, 3);
   });
 
   it('refuses keys that are out of order', () => {

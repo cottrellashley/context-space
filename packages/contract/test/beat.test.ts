@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { BEATS, beatOf, turning } from '../src/beat.ts';
-import { DAYS, type Moment, SECONDS, yearFrom } from '../src/moment.ts';
+import { BEATS, beatOf, later, moment, SECONDS, secondsLater, swept } from '../src/index.ts';
 
 const REAL = 1 / SECONDS;
 const apart = (a: number, b: number, round: number): number => {
@@ -9,79 +8,77 @@ const apart = (a: number, b: number, round: number): number => {
 };
 
 describe('the beat', () => {
-  it('counts the seconds of the date in real time', () => {
-    const a = beatOf(yearFrom(1969, 7, 20, 20.3), REAL);
-    const b = beatOf(yearFrom(1969, 7, 20, 20.3) + 10 * REAL, REAL);
-    expect(a.stands).toBe(1);
-    expect(a.mix).toBe(0);
-    // the year 1969 had 365 days, a little less than the usual year
-    expect(apart(b.beat, a.beat, BEATS)).toBeCloseTo(10, 1);
+  it('counts the seconds of the date in real time, at any age', () => {
+    for (const text of ['1969-07-20 20:17:40', '3900 Ma', 'Bang + 3 min']) {
+      const a = beatOf(moment(text), REAL);
+      const b = beatOf(secondsLater(moment(text), 10), REAL);
+      expect(a.stands).toBe(1);
+      expect(a.mix).toBe(0);
+      expect(apart(b.beat, a.beat, BEATS)).toBeCloseTo(10, 9);
+    }
   });
 
-  it('goes by at a speed that can be watched, at any pace', () => {
-    for (let e = -40; e <= 10; e += 0.37) {
+  it('goes by at a speed that can be watched, however fast time runs', () => {
+    for (let e = -7.4; e <= 10; e += 0.37) {
       const pace = 10 ** e;
-      const { stands } = beatOf(1900, pace);
+      const { stands } = beatOf(moment(1900), pace);
       const speed = (pace * SECONDS) / stands;
       expect(speed).toBeGreaterThan(0.7);
       expect(speed).toBeLessThan(1.42);
     }
   });
 
+  it('looks the same while time is held still, whatever went before', () => {
+    const when = moment('1905-06-30');
+    expect(beatOf(when, 0)).toEqual(beatOf(when, 1e-12));
+    expect(beatOf(when, 0).stands).toBe(1);
+    const year = beatOf(when, 0, SECONDS);
+    expect(year.stands).toBe(SECONDS);
+    expect(year.mix).toBe(0);
+    expect(beatOf(when, 0.5, SECONDS)).toEqual(year);
+  });
+
   it('has come over to the next doubling before it starts', () => {
-    const before = beatOf(1900, Math.SQRT2 * REAL * (1 - 1e-9));
-    const after = beatOf(1900, Math.SQRT2 * REAL * (1 + 1e-9));
+    const before = beatOf(moment(1900), Math.SQRT2 * REAL * (1 - 1e-9));
+    const after = beatOf(moment(1900), Math.SQRT2 * REAL * (1 + 1e-9));
     expect(before.mix).toBeCloseTo(1, 6);
     expect(after.mix).toBe(0);
     expect(after.stands).toBe(2 * before.stands);
     expect(apart(before.next, after.beat, BEATS)).toBeLessThan(1e-6);
   });
 
-  it('is told apart long ago with the help of the fine seconds', () => {
-    const a = beatOf(-4.56e9, REAL, 0);
-    const b = beatOf(-4.56e9, REAL, 2.5);
-    expect(apart(b.beat, a.beat, BEATS)).toBeCloseTo(2.5, 6);
-  });
-
-  it('goes on evenly where the count from the Bang ends', () => {
-    const pace = 1e4;
-    const step = pace / 60;
-    let last = beatOf({ bang: 1e6 - step }, pace);
-    const now: Moment = 2000 - 13_787_000_000 + 1e6;
-    const next = beatOf(now, pace);
-    expect(apart(next.beat, last.beat, BEATS)).toBeCloseTo((step * SECONDS) / next.stands, 3);
-    last = next;
+  it('goes on evenly past midnight', () => {
+    const night = moment('1999-12-31 23:59:59');
+    const a = beatOf(night, REAL);
+    const b = beatOf(secondsLater(night, 2), REAL);
+    expect(apart(b.beat, a.beat, BEATS)).toBeCloseTo(2, 9);
   });
 });
 
-describe('something that turns', () => {
-  it('is where it truly is while that can be seen', () => {
-    const t = turning({ when: 2000.25, pace: 0.05 }, 1);
-    expect(t.stands).toBe(1);
-    expect(t.round).toBeCloseTo((91 - 0.5) / DAYS, 2);
+describe('something that goes round', () => {
+  const at = (text: string | number, shutter = 0) => ({ when: moment(text), shutter });
+
+  it('is at the same angle on a date at any pace', () => {
+    const held = swept(at(1905.5), 4332.59);
+    expect(held.arc).toBe(0);
+    for (const shutter of [1e-6, 1, 1e6]) expect(swept(at(1905.5, shutter), 4332.59).round).toBe(held.round);
   });
 
-  it('never goes round quicker than about once in six seconds', () => {
-    for (let e = -3; e < 9; e += 0.31) {
-      const pace = 10 ** e;
-      const { stands } = turning({ when: 1900, pace }, 0.24);
-      expect((0.24 * stands) / pace).toBeGreaterThan(5.6);
-    }
+  it('goes on evenly, and the other way for less than nothing', () => {
+    const [a, b] = [at('3900 Ma'), { when: secondsLater(moment('3900 Ma'), 21_600), shutter: 0 }];
+    expect(swept(b, 1).round - swept(a, 1).round).toBeCloseTo(0.25, 9);
+    expect(swept(a, -1).round - swept(b, -1).round).toBeCloseTo(0.25, 9);
+    expect(swept({ when: moment('2000-01-01 12:00'), shutter: 0 }, 365.25, 0.3).round).toBeCloseTo(0.3, 12);
   });
 
-  it('keeps the quick quicker than the slow', () => {
-    const now = { when: -4.5e9, pace: 1e6 };
-    expect(turning(now, 11.86, 0.24).stands).toBe(turning(now, 0.24).stands);
+  it('says how much of a round one picture covers', () => {
+    // a hundred years a second, sixty pictures a second
+    expect(swept(at(1905.5, 100 / 60), 365.2425).arc).toBeCloseTo(100 / 60, 9);
   });
 
-  it('looks the same from both sides, and the same again', () => {
-    const now = { when: -65_999_123.25, pace: 5e4 };
-    expect(turning(now, 29.4)).toEqual(turning({ ...now }, 29.4));
-  });
-
-  it('turns the other way for less than nothing', () => {
-    const a = turning({ when: 2000.5, pace: 0.01 }, -1).round;
-    const b = turning({ when: 2000.6, pace: 0.01 }, -1).round;
-    expect(b).toBeLessThan(a);
+  it('looks the same from both sides', () => {
+    const when = moment('66 Ma');
+    const back = later(later(when, 250), -250);
+    expect(swept({ when: back, shutter: 0 }, 10_759.2)).toEqual(swept({ when, shutter: 0 }, 10_759.2));
   });
 });

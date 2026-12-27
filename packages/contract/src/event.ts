@@ -19,7 +19,12 @@ export interface Event {
   readonly when: Moment;
 }
 
-/** An event, and how it is looked at. This is all there is to say about a view. */
+/**
+ * An event, and how it is looked at. This is all there is to say about a view.
+ *
+ * In space a thing can be turned. Near the ground there is one angle for everything, and `turn` and `lift` wait there
+ * until the view is wide again. See `page.ts`.
+ */
 export interface View extends Event {
   /** Which way the eye looks, in degrees from north, or from the x axis in space. */
   readonly turn: number;
@@ -31,23 +36,34 @@ export interface View extends Event {
   readonly lens?: string;
 }
 
-/** An event, and how time runs through it while it is drawn. */
+/** From when to when a picture shows. The end belongs to the next picture. */
+export type Covers = readonly [from: Moment, to: Moment];
+
+/** An event, and how time runs through it while it is drawn. A picture follows from this alone. */
 export interface Now extends Event {
-  /** Years that go by in a second. While time is held still, it is the pace at which it would go on. */
+  /** Years that go by in a second, less than 0 when time runs back. 0 while it is held still. */
   readonly pace: number;
   /**
-   * Years that this one picture covers, like the shutter of a camera. 0 while time is held still. What moves faster
-   * than this is shown as it is on average: from far away the Earth has no day and no night.
+   * From when to when this one picture shows, like the open shutter of a camera. `when` is the middle of it. The next
+   * picture begins at the very moment at which this one ends, so nothing is lost between two of them. While time is held
+   * still, both are `when`.
+   *
+   * What moves faster than this is shown as it is on average. From far away the Earth then has no day and no night, and
+   * a planet is the ring that it runs along.
    */
+  readonly covers: Covers;
+  /** How many years that is. 0 while time is held still. */
   readonly shutter: number;
   /**
-   * Seconds for what moves all the time, such as waves, flames and swirling gas. They come from the date, so one date
-   * always looks the same, and they stop when time is held still. After 4,096 they start again.
+   * Beats, for what moves all the time and has no place of its own that anybody knows, such as waves, flames and swirling
+   * gas. They come from the date, so one date always looks the same, and they stop when time is held still. After 4,096
+   * they start again.
    */
   readonly beat: number;
   /**
-   * How many seconds of the date one beat stands for. In a street that is 1. Where a century goes by in a second, the
-   * waves would be a blur, so there one beat stands for many. It changes in doublings, and the engine blends them.
+   * How many seconds of the date one beat stands for. For waves in a street that is 1. Where a century goes by in a
+   * second, the waves would be a blur, so there one beat stands for many. It changes in doublings, and the engine blends
+   * them. While time is held still it is the `tempo` of the form.
    */
   readonly stands: number;
 }

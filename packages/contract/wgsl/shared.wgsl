@@ -8,17 +8,15 @@
 // on a surface, is 1, and so is what comes back from white chalk there. Glow is told in that measure too. Give true
 // values, however bright. Exposure and tone come after, and are not yours to set.
 
+/// There is no date in here, because a chip cannot tell the days of a year apart, let alone the seconds. Work out in
+/// `state` whatever follows from the date, or read `entry.since` and `entry.until`.
 struct Now {
-  /// The decimal year. Good for choosing by. For how far round an orbit is, use `state`.
-  year: f32,
-  /// Years since the Bang.
-  bang: f32,
-  /// Years that go by in a second. While time is held still, the pace at which it would go on.
+  /// Years that go by in a second. 0 while time is held still.
   pace: f32,
   /// Years that this one picture covers, and 0 while time is held still. Show the average of whatever is faster.
   shutter: f32,
-  /// Seconds for what moves all the time, such as waves and swirl. They come from the date, and stop when it does.
-  /// After 4,096 they start again, so let every movement repeat in a power of two.
+  /// Beats, for what moves all the time and has no true place, such as waves and swirl. They come from the date, and stop
+  /// when it does. After 4,096 they start again, so let every movement repeat in a power of two.
   beat: f32,
   /// How many seconds of the date one beat stands for.
   stands: f32,
@@ -175,8 +173,8 @@ struct Thread {
 //   eye    who looks
 //   lamp   what lights it
 //   state  the numbers of the form, as `gives` names them
-//   entry  for a crowd: `since` and `until` in years from now (since is less than 0 for what is there already), `key`,
-//          and the columns that the form reads
+//   entry  for a crowd: `since` and `until` in years from now (since is less than 0 for what is there already), `here` for
+//          how much of this picture's time it was there, `key`, and the columns that the form reads
 //
 // And these functions:
 //
