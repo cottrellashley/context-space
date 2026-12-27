@@ -31,6 +31,7 @@ import {
   neighbours,
   ofSun,
   PAIR,
+  PLANET_IDS,
   PLANETS,
   type PlaceId,
   places,
@@ -65,7 +66,7 @@ import {
 import { SECOND, saySpeed, sayWhen, Tape } from './tape.ts';
 import { telling } from './tellings.ts';
 import { NOW, records, START, universe } from './universe.ts';
-import { storySpans } from './worlds.ts';
+import { isWorld, rings, storySpans, WORLDS, type WorldId } from './worlds.ts';
 
 const $ = <T extends HTMLElement>(q: string): T => document.querySelector<T>(q)!;
 const root = document.documentElement;
@@ -85,8 +86,36 @@ let middle = mid;
 /** The way between this world and the mind. */
 const border = new Border(canvas);
 let sharp = Math.min(devicePixelRatio || 1, 2);
+/** The part of the page that the universe has, and where its corner is. */
+const stage = $('#universe');
+let corner: readonly [number, number] = [0, 0];
+/** How far each edge of that part is from the same edge of the page, in pixels. */
+export interface Inset {
+  readonly left: number;
+  readonly top: number;
+  readonly right: number;
+  readonly bottom: number;
+}
+/** Gives the universe another part of the page. It can be asked in every frame. */
+function standIn({ left, top, right, bottom }: Inset): void {
+  stage.style.inset = [top, right, bottom, left].map((n) => `${n.toFixed(1)}px`).join(' ');
+  resize();
+}
+/** How much of that part the page beside the universe covers. */
+function makeRoom(): boolean {
+  const whole = $('#open').getBoundingClientRect();
+  const mine = stage.getBoundingClientRect();
+  const right = clamp(mine.right - (whole.right - side.room.right), 0, mine.width);
+  const bottom = clamp(mine.bottom - (whole.bottom - side.room.bottom), 0, mine.height);
+  if (Math.abs(right - is.room.right) + Math.abs(bottom - is.room.bottom) < 0.1) return false;
+  Object.assign(is.room, { right, bottom });
+  stage.style.setProperty('--covered', `${right.toFixed(1)}px`);
+  return true;
+}
 const resize = (): void => {
-  [W, H] = [innerWidth, innerHeight];
+  const box = stage.getBoundingClientRect();
+  [W, H] = [Math.max(1, box.width), Math.max(1, box.height)];
+  corner = [box.left, box.top];
   phone = W < 721;
   const { right, bottom } = is.room;
   focal = Math.min(1.25 * (W - right), 1.02 * (H - (phone ? bottom : 0))) * (phone ? 1.12 : 1);
@@ -100,7 +129,7 @@ const resize = (): void => {
   border.set({ w: W, h: H, phone, focal, mid, right, bottom });
   eye.end(border.far);
 };
-addEventListener('resize', resize);
+new ResizeObserver(() => resize()).observe(stage);
 
 const hex = (s: string): Vec =>
   [1, 3, 5].map((i) => Number.parseInt(s.slice(i, i + 2), 16) / 255) as unknown as Vec;
@@ -213,9 +242,9 @@ function place(): void {
     'solar-system': [0, 0, 0],
     ...neighbours(sun),
     sun,
-    venus: turned(E, planetAt(1, planetTurn[1]!.shown, 1 / weight(is.ago))),
-    mars: turned(E, planetAt(3, planetTurn[3]!.shown, 1 / weight(is.ago))),
-    earth: turned(E, planetAt(2, planetTurn[2]!.shown, 1 / weight(is.ago))),
+    ...(Object.fromEntries(
+      PLANET_IDS.map((id, i) => [id, turned(E, planetAt(i, planetTurn[i]!.shown, 1 / weight(is.ago)))]),
+    ) as Record<(typeof PLANET_IDS)[number], Vec>),
     moon: turned(E, [Math.cos(m) * moonAway(), 0.09 * Math.sin(m) * moonAway(), -Math.sin(m) * moonAway()]),
   };
 }
@@ -256,6 +285,8 @@ function standing(id: PlaceId, t: number): number {
   for (const [to, a, b] of steps) far = mix(far, Math.log(to), smooth(a, b, t));
   return Math.exp(far);
 }
+const isPlanet = (id: PlaceId): id is (typeof PLANET_IDS)[number] =>
+  (PLANET_IDS as readonly PlaceId[]).includes(id);
 const thereIs = (id: PlaceId, t: number): boolean =>
   id === 'earth'
     ? t < 4.5e9
@@ -263,8 +294,8 @@ const thereIs = (id: PlaceId, t: number): boolean =>
       ? t < 4.49e9
       : id === 'sun'
         ? t < 4.5655e9
-        : id === 'venus' || id === 'mars'
-          ? t < 4.55e9
+        : isPlanet(id)
+          ? t < PLANETS[PLANET_IDS.indexOf(id)]![8]
           : id === 'exoplanet'
             ? t < 7.6e9
             : !isStar(id) || t < lives[id].born;
@@ -315,12 +346,10 @@ const goingRound = (suns: number, high: number): Span => {
   const speed = round(suns, high);
   return { from: speed * 15, to: -speed * 15, speed };
 };
-const worldSpans = {
-  moon: storySpans('moon'),
-  mars: storySpans('mars'),
-  venus: storySpans('venus'),
-  exoplanet: storySpans('exoplanet'),
-};
+const worldSpans = Object.fromEntries(WORLDS.map((id) => [id, storySpans(id)])) as Record<
+  WorldId,
+  readonly Span[]
+>;
 /** From as far as the whole galaxy one star is nothing, so its beginning has to be waited for by name. */
 const birth = (id: StarId): Span => {
   const { born } = lives[id];
@@ -401,7 +430,7 @@ function pace(): Pace {
       spans: [...earthSpans, ...states, ...own],
     });
   }
-  if (at === 'mars' || at === 'venus' || at === 'exoplanet' || at === 'moon')
+  if (isWorld(at))
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
       idle: till(() => 2.4e8),
@@ -745,6 +774,16 @@ function far_(off: Vec): void {
 }
 
 /** The universe where it stands in the whole shape. In the mind, only what is there is drawn. */
+/** What each planet is drawn as, from the Sun outwards. */
+const GLOBE = [8, 6, 4, 5, 9, 10, 11, 12] as const;
+/** The rings of a planet, seen from here and in the light that the planet stands in. Those of Saturn may be only a hundred million years old. */
+function ringsOf(id: WorldId, at: Vec, lit: Vec) {
+  const view = after(eye.view, places[id].frame);
+  const eye_ = turned(back(view), times(at, -1));
+  const lines = rings(id, eye_, turned(back(view), lit));
+  if (!lines) return undefined;
+  return { lines, view, eye: eye_, fade: id === 'saturn' ? smooth(1.1e8, 9e7, is.ago) : 1 };
+}
 function draw(dt: number): void {
   const high = eye.high;
   mid = high < 7e22 ? middle : border.mid;
@@ -830,11 +869,11 @@ function scene(dt: number): void {
       const there = smooth(born + 3e6, born, is.ago) * swallowed(i);
       if (i !== 2)
         bodies.push({
-          id: i === 1 ? 'venus' : i === 3 ? 'mars' : n,
+          id: PLANET_IDS[i]!,
           name: n,
           at: turned(V, add(turned(E, planetAt(i, planetTurn[i]!.shown, loose)), fromSun, -1)),
           r: r * Math.cbrt(there),
-          kind: i === 1 ? 6 : i === 3 ? 5 : i > 3 && i < 6 ? 3 : 0,
+          kind: GLOBE[i]!,
           wash: inks[wash]!,
           there,
         });
@@ -863,7 +902,7 @@ function scene(dt: number): void {
       if (b.there < 0.02) continue;
       const far = Math.hypot(...b.at);
       const size = (b.r * focal) / Math.max(1, -b.at[2]);
-      const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 3 ? 2.3 : 1.7;
+      const least = b.id === 'sun' ? 2.6 : b.id === 'moon' ? 1 : b.kind === 9 || b.kind === 10 ? 2.3 : 1.7;
       const close = far < b.r * 60;
       if (!close && b.at[2] >= 0) continue;
       if (b.id === 'moon' && h > 6e10) continue;
@@ -878,12 +917,11 @@ function scene(dt: number): void {
       if (x < -r * 1.3 - 20 || x > W + r * 1.3 + 20 || y < -r * 1.3 - 20 || y > H + r * 1.3 + 20) {
         if (!close) continue;
       }
-      const bodyFrame =
-        b.id === 'earth' || b.id === 'mars' || b.id === 'venus' || b.id === 'moon'
-          ? places[b.id].frame
-          : after(E, aboutY(sec * 0.05));
+      const bodyFrame = b.id === 'sun' ? after(E, aboutY(sec * 0.05)) : places[b.id as PlaceId].frame;
       chip.same = { ...chip.same, lamp: light };
       const angular = close ? (focal * b.r) / Math.sqrt(Math.max(1, far * far - b.r * b.r)) : r;
+      const round = isWorld(b.id) && size > 5 && inFront ? ringsOf(b.id, b.at, light) : undefined;
+      if (round) sky.strokes(round.lines[0], round.view, round.eye, b.r, round.fade * b.there, { most: 60 });
       chip.square(ball, {
         kind: b.kind,
         near: close && b.kind !== 1 ? 1 : 0,
@@ -895,6 +933,7 @@ function scene(dt: number): void {
         ...(b.id === 'sun' ? face('sun') : PLAIN),
         ...(b.kind === 4 ? Earth.ground(is.ago) : { heat: 0, wet: 0, frostN: 90, frostS: 90, frostly: 0 }),
       });
+      if (round) sky.strokes(round.lines[1], round.view, round.eye, b.r, round.fade * b.there, { most: 60 });
       if (b.id === 'earth' && size > 26 && inFront) {
         const v = now.speed(Math.max(is.ago, 0));
         earth.draw({
@@ -1050,7 +1089,7 @@ function letter(dt: number): void {
     ),
   ].map((x) => {
     const b = x.getBoundingClientRect();
-    return { x: b.x - 6, y: b.y - 3, w: b.width + 12, h: b.height + 6 };
+    return { x: b.x - corner[0] - 6, y: b.y - corner[1] - 3, w: b.width + 12, h: b.height + 6 };
   });
   names.draw(shown, boxes, { w: W, h: H, dpr: sharp, ink: words.ink, paper: words.paper, dt });
   tape.draw({
@@ -1148,7 +1187,10 @@ function toMind(id = '', back = false): void {
 }
 $('#out').addEventListener('click', () => border.leave());
 /** The small map says what was touched, and is told on every frame where the reader is. It keeps nothing itself. */
-const map = new MiniMap($('#mini'), { pick: (id) => universe.visit(id), has: (id) => id in places });
+const map = new MiniMap($('#mini'), {
+  pick: (id: string, ago?: number) => universe.visit(id, ago === undefined ? {} : { year: NOW - ago }),
+  has: (id) => id in places,
+});
 const lenses = new LensList($('#lens'), (lens) => universe.go({ lens }));
 
 /** This view has an address, and the browser keeps those of the ones before it. So its Back is the only one there is. */
@@ -1197,10 +1239,7 @@ function tell(dt = 0): void {
     toThere = undefined;
   }
   side.show({ ago: is.ago, dark, dt });
-  if (Math.abs(side.room.right - is.room.right) + Math.abs(side.room.bottom - is.room.bottom) > 0.1) {
-    Object.assign(is.room, side.room);
-    resize();
-  }
+  if (makeRoom()) resize();
   const w = heading();
   write('#here h2', w.name);
   write('#here .say', eye.trip ? '' : w.say);
@@ -1281,6 +1320,10 @@ function fitting(id: PlaceId, t: number): number {
   if (id === 'moon') return t > 4.49e9 ? 4e9 : t;
   if (id === 'mars') return t > 4.5e9 || t < 3e9 ? 4.2e9 : t;
   if (id === 'venus') return t > 4.4e9 || t < 1 ? START : t;
+  if (id === 'jupiter') return t > 4.5e9 || t < 1 ? 260 : t;
+  if (id === 'saturn') return t > 4.5e9 || t < 1 ? 1.4e8 : t;
+  if (id === 'uranus' || id === 'neptune') return t > 4.5e9 || t < 1 ? START : t;
+  if (id === 'mercury') return t > 4.5e9 || t < 1 ? 4.1e9 : t;
   if (id === 'exoplanet') return t > 7.5e9 || t < 1 ? 2e9 : t;
   return t < 1e8 ? (id === 'universe' ? 1.36e10 : 1.3e10) : t;
 }
@@ -1292,16 +1335,12 @@ const points = new Map<number, { x: number; y: number; sx: number; sy: number; m
 let held = false;
 let pinch = 0;
 let flick: [number, number] = [0, 0];
+/** Where a hand is, from the corner of the part of the page that the universe has. */
+const at_ = (e: MouseEvent): [number, number] => [e.clientX - corner[0], e.clientY - corner[1]];
 canvas.addEventListener('pointerdown', (e) => {
   canvas.setPointerCapture(e.pointerId);
-  points.set(e.pointerId, {
-    x: e.clientX,
-    y: e.clientY,
-    sx: e.clientX,
-    sy: e.clientY,
-    moved: false,
-    t: performance.now(),
-  });
+  const [x, y] = at_(e);
+  points.set(e.pointerId, { x, y, sx: x, sy: y, moved: false, t: performance.now() });
   eye.spin = [0, 0];
   flick = [0, 0];
   pinch = 0;
@@ -1322,19 +1361,20 @@ const pull: [number, number] = [0, 0];
 canvas.addEventListener('pointermove', (e) => {
   const p = points.get(e.pointerId);
   if (!p) return;
-  const [dx, dy] = [e.clientX - p.x, e.clientY - p.y];
-  if (Math.hypot(e.clientX - p.sx, e.clientY - p.sy) > 5) p.moved = true;
+  const [x, y] = at_(e);
+  const [dx, dy] = [x - p.x, y - p.y];
+  if (Math.hypot(x - p.sx, y - p.sy) > 5) p.moved = true;
   if (p.moved) moved = sec;
   if (points.size === 1 && p.moved) {
     if (border.drag(dx, dy)) {
-      [p.x, p.y, p.t] = [e.clientX, e.clientY, performance.now()];
+      [p.x, p.y, p.t] = [x, y, performance.now()];
       return;
     }
     eye.drag(dx, dy, focal);
     const dt = Math.max(8, performance.now() - p.t);
     flick = [mix(flick[0], (dx / dt) * 1000, 0.4), mix(flick[1], (dy / dt) * 1000, 0.4)];
   }
-  [p.x, p.y, p.t] = [e.clientX, e.clientY, performance.now()];
+  [p.x, p.y, p.t] = [x, y, performance.now()];
   if (points.size === 2) {
     const [a, b] = [...points.values()] as [typeof p, typeof p];
     a.moved = b.moved = true;
@@ -1390,8 +1430,7 @@ canvas.addEventListener(
     moved = sec;
     toward(
       Math.exp(clamp(e.deltaY * (e.deltaMode ? 24 : 1), -140, 140) * (e.ctrlKey ? 0.012 : 0.0028)),
-      e.clientX,
-      e.clientY,
+      ...at_(e),
     );
   },
   { passive: false },
@@ -1594,6 +1633,7 @@ Object.assign(window, {
     border,
     mind: toMind,
     go: go_,
+    stand: standIn,
     stop: () => {
       stopped = true;
     },
