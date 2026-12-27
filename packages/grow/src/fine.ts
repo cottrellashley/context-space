@@ -22,6 +22,7 @@ const missing = ({ from, to }: LakePart, year: number): boolean =>
 const within = ({ box }: LakePart, lon: number, lat: number): boolean =>
   !box || (lon >= box[0] && lat >= box[1] && lon <= box[2] && lat <= box[3]);
 
+type Box = readonly [west: number, south: number, east: number, north: number];
 /** The shores in one square, as pieces, and a list of them for each of its cells, row by row from the south-west corner. */
 class Block {
   readonly pieces: Float64Array;
@@ -36,6 +37,8 @@ class Block {
   readonly is: Int32Array;
   /** The parts of lakes that were not always there, each with the number of its lake. */
   readonly #parts: readonly (readonly [lake: number, part: LakePart])[];
+  /** From where to where each of those goes in this square, in degrees, and its square kilometres. */
+  readonly #rooms: readonly (readonly [box: Box, size: number])[];
   /** Those of them that are not there now, and which pieces of shore are not there because of that. */
   #gone: readonly (readonly [lake: number, part: LakePart])[] = [];
   #key = '';
@@ -55,6 +58,19 @@ class Block {
     this.of = new Int32Array(most);
     this.levels = Float64Array.from([0, ...lakes.map(([, shore]) => level(shore))]);
     this.#parts = lakes.flatMap(([, , parts], i) => (parts ?? []).map((part) => [i + 1, part] as const));
+    this.#rooms = this.#parts.map(([lake, { box }]) => {
+      const own = lines.filter(([of]) => of >> 1 === lake).map(([, points]) => degrees(points, step));
+      const [x, y] = [0, 1].map((k) => own.flatMap((at) => [...at.filter((_, i) => i % 2 === k)])) as [
+        number[],
+        number[],
+      ];
+      const [w, s, e, n] = box ?? [-180, -90, 180, 90];
+      const room: Box = [
+        ...([Math.max(w, Math.min(...x)), Math.max(s, Math.min(...y))] as const),
+        ...([Math.min(e, Math.max(...x)), Math.min(n, Math.max(...y))] as const),
+      ];
+      return [room, lakes[lake - 1]![0]];
+    });
     const cells: number[] = [];
     const whose: number[] = [];
     let many = 0;
@@ -110,6 +126,15 @@ class Block {
       const k = i * EACH;
       if (of > 1 && this.dry(of >> 1, this.pieces.subarray(k, k + 3) as unknown as Vec)) all[i] = 1;
     });
+  }
+  /** The years in which a lake comes or goes that is within such a box, in degrees, and of so many square kilometres or more. */
+  *changes([west, south, east, north]: Box, least: number): Iterable<number> {
+    for (const [i, [[w, s, e, n], size]] of this.#rooms.entries()) {
+      if (size < least || w > east || e < west || s > north || n < south) continue;
+      const { from, to } = this.#parts[i]![1];
+      if (from !== undefined) yield from;
+      if (to !== undefined) yield to;
+    }
   }
   /** Whether a spot of a lake is on land now, because that part of the lake is not there. */
   dry(lake: number, p: Vec): boolean {
@@ -251,17 +276,26 @@ export class FineShores {
    * The shore near a round piece of ground in a year, or nothing if it is too large for that, or not all has been read. The one
    * before it does not hold any more after that.
    */
-  near(middle: Vec, round: number, year: number): FineShore | undefined {
+  near(middle: Vec, round: number, year: number, cell = 0): FineShore | undefined {
+    this.changes = [];
     if (round > LARGE) return undefined;
     const some = this.#squares(middle, round);
     if (some.some((n) => !this.#blocks.has(n))) return undefined;
+    const [lon, lat] = toLonLat(middle);
+    const off = ((round + this.most(round)) / this.radius) * (180 / Math.PI);
+    const wide = off / Math.cos((Math.min(89.9, Math.abs(lat) + off) * Math.PI) / 180);
     for (const n of some) {
       const block = this.#blocks.get(n)!;
       block.at(year);
       block.used = ++this.#uses;
+      // on a net with such cells a smaller lake can not be seen
+      const least = (cell / 1000) ** 2;
+      this.changes.push(...block.changes([lon - wide, lat - off, lon + wide, lat + off], least));
     }
     return new FineShore(this, middle, round);
   }
+  /** The years in which a lake comes or goes near the piece of ground that `near` was asked about last. */
+  changes: number[] = [];
 
   /** What was found last: the nearest piece, how far it is, squared on a ball of 1, and the square that it is in. */
   #piece = -1;

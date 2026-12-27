@@ -1,6 +1,7 @@
 import { EARTH, fromLonLat, type LonLat, toLonLat, type Vec } from './cells.ts';
 import { land, mix } from './chance.ts';
 import type { Town, Towns } from './rules.ts';
+import { ALWAYS, type Quiet, quietIn } from './tile.ts';
 
 /**
  * The land round a town goes by it, as far as so many times from its middle to its edge and so many metres more. There it has
@@ -11,6 +12,13 @@ const [TIMES, MORE] = [4, 1500];
 const [WINDS, BENDS] = [0.62, 0.9];
 /** A town is left out where one cell of the net is so many times as wide as it is from its middle to its edge, or more. */
 const FAINT = 1.4;
+/**
+ * A town becomes larger or smaller in steps of so much, all of it on New Year's Day, so that the ground does not have to be grown
+ * anew all the time. The next step is not looked for further than so many years away.
+ */
+const [STEP, SOON] = [1.1, 60];
+/** Where there is none yet, the ground takes notice of a new one from as far as if it were so wide, in metres. */
+const NEW = 800;
 
 /** A town as it stood at one date. */
 export interface Stood {
@@ -23,6 +31,11 @@ export interface Stood {
   readonly seed: number;
 }
 
+/** From its middle to its edge, as a town is drawn in a year, in metres. */
+function roundIn(town: Town, year: number): number {
+  const round = wideIn(town, year) / 2;
+  return round && STEP ** Math.round(Math.log(round) / Math.log(STEP));
+}
 /** How wide a town was in a year, in metres. */
 export function wideIn({ wide }: Town, year: number): number {
   let i = wide.length - 1;
@@ -49,7 +62,16 @@ export interface Own {
 export class Towned {
   readonly #radius: number;
   readonly #own: readonly Own[];
-  readonly #all: readonly { readonly town: Town; readonly at: Vec; readonly seed: number }[];
+  readonly #all: readonly {
+    readonly town: Town;
+    readonly at: Vec;
+    readonly seed: number;
+    /** How large it was when it was last asked about, and the years in which it was so large. */
+    round: number;
+    quiet: Quiet;
+  }[];
+  /** The years round the date that was asked about last in which none of those that `near` found has another size. */
+  quiet: Quiet = ALWAYS;
 
   constructor({ all }: Towns, radius: number, own: readonly Own[] = []) {
     [this.#radius, this.#own] = [radius, own];
@@ -57,21 +79,44 @@ export class Towned {
       ...{ town, at: fromLonLat(town.at) },
       // by where it is, so that it stays as it is when others are added
       seed: mix(Math.round(town.at[0] * 1e4), Math.round(town.at[1] * 1e4), 0x70),
+      ...{ round: 0, quiet: [0, 0] },
     }));
   }
-  /** Those that have something to do with a round piece of ground at a date, for a net with such cells. */
-  near(p: Vec, wide: number, year: number, cell = 0): readonly Stood[] {
+  /** How large one was at a date. */
+  #roundAt(of: number, date: number): number {
+    const one = this.#all[of]!;
+    if (date < one.quiet[0] || date >= one.quiet[1]) {
+      const { town } = one;
+      const [first, last] = [town.wide[0]?.[0] ?? Number.POSITIVE_INFINITY, town.wide.at(-1)?.[0] ?? 0];
+      const year = Math.floor(date);
+      one.round = date < first ? 0 : roundIn(town, year);
+      let [since, until] = date < first ? [Number.NEGATIVE_INFINITY, first] : [year, year + 1];
+      while (until < year + SOON && roundIn(town, until) === one.round) until++;
+      while (since > year - SOON && roundIn(town, since - 1) === one.round) since--;
+      if (year >= last) until = Number.POSITIVE_INFINITY;
+      one.quiet = [since, until];
+    }
+    return one.round;
+  }
+  /**
+   * Those that have something to do with a round piece of ground at a date, for a net with such cells. `year` is the one that
+   * the settings there are for.
+   */
+  near(p: Vec, wide: number, date: number, cell = 0, year = date): readonly Stood[] {
     const out: Stood[] = [];
+    this.quiet = ALWAYS;
     // nothing is further than this, however large it is
     const most = 1 - ((wide + 4e5) / this.#radius) ** 2 / 2;
     for (let of = 0; of < this.#all.length; of++) {
-      const { town, at, seed } = this.#all[of]!;
+      const { at, seed } = this.#all[of]!;
       const cos = p[0] * at[0] + p[1] * at[1] + p[2] * at[2];
       if (cos < most) continue;
-      const round = wideIn(town, year) / 2;
-      if (!round || cell > round * FAINT) continue;
+      const round = this.#roundAt(of, date);
+      if (cell > (round || NEW) * FAINT) continue;
       const far = this.#radius * Math.sqrt(Math.max(0, 2 - 2 * cos));
-      if (far < wide + reachOf(round) && !this.#drawn(at, round, year)) out.push({ of, at, round, seed });
+      if (far >= wide + reachOf(round || NEW) || (round && this.#drawn(at, round, year))) continue;
+      this.quiet = quietIn(this.quiet, date, this.#all[of]!.quiet);
+      if (round) out.push({ of, at, round, seed });
     }
     return out;
   }

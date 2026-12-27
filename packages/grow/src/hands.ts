@@ -10,6 +10,8 @@ export interface Ask {
   readonly to: number;
   readonly brief: number;
   readonly kept: readonly Kept[];
+  /** The date that what is known has to be right for. */
+  readonly date: number;
 }
 /** Somebody who grows squares beside the page, so that the page never has to wait for them. */
 export interface Hand {
@@ -44,18 +46,19 @@ export function working(
   let reading = false;
   const waiting: (Ask & { readonly id: number })[] = [];
   const numbers = new Map<Setting, number>();
-  const grow = ({ id, cell, from, to, brief, kept }: Ask & { readonly id: number }): void => {
+  const grow = (ask: Ask & { readonly id: number }): void => {
+    const { id, cell, from, to, brief, kept, date } = ask;
     if (!seeds || (older && from < older.before)) {
-      waiting.push({ id, cell, from, to, brief, kept });
+      waiting.push(ask);
       if (seeds) more();
       return;
     }
     const first = seeds.reads(cell, from);
     if (first) {
-      void first.then(() => grow({ id, cell, from, to, brief, kept }));
+      void first.then(() => grow(ask));
       return;
     }
-    const tile = seeds.grow(cell, from, to, brief, kept);
+    const tile = seeds.grow(cell, from, to, brief, kept, date);
     if (!tile) {
       send({ id, tile: undefined, own: 0, fresh: [] }, []);
       return;

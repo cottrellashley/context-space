@@ -85,8 +85,26 @@ export interface Tile {
   readonly from: number;
   readonly to: number;
   readonly brief: number;
+  /**
+   * The years round its date in which everything that is known there stays as it is: no dam is built, and no town becomes much
+   * larger or smaller.
+   */
+  readonly quiet: Quiet;
   /** The time by the clock of `Land` at which it was first given out. What only finer squares have can fade in from then. */
   readonly since: number;
+}
+
+/** Since when nothing has changed, and until when nothing will. */
+export type Quiet = readonly [since: number, until: number];
+export const ALWAYS: Quiet = [Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY];
+/** What is left of such a time if there are changes in some years. The first year with a change in it is not in it any more. */
+export function quietIn([since, until]: Quiet, date: number, changes: Iterable<number>): Quiet {
+  let [a, b] = [since, until];
+  for (const year of changes) {
+    if (year <= date) a = Math.max(a, year);
+    else b = Math.min(b, year);
+  }
+  return [a, b];
 }
 
 /** What has to be left free for something that is known to have been there. */

@@ -54,6 +54,15 @@ describe('a river that is known', () => {
       last = wide;
     }
   });
+  it('says in which year it became wider to whoever is near', () => {
+    const changes = (north: number, year = 2000): readonly number[] => {
+      rivers.near(fromLonLat([0.1, north * km]), 1000, 5, year);
+      return rivers.changes;
+    };
+    expect([changes(0), changes(9), changes(40), changes(0, 1900), changes(0, -9800)]).toEqual([
+      ...[[1950], [1950], [], [1950], []],
+    ]);
+  });
   it('is a line that can still be seen from far off, however narrow it is', () => {
     expect(wideAt([0, 0], 1900, 20_000)).toBeDefined();
     expect(wideAt([0.1, 0], 2000, 3000)!.wide).toBeCloseTo(900, -1);

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cellAt, frameAt, fromLonLat, inFrame, type LonLat, outOf, sideOf } from '../src/cells.ts';
+import type { Hand } from '../src/hands.ts';
 import { Land, type Look } from '../src/land.ts';
 import { Seeds } from '../src/seeds.ts';
 import { shown } from '../src/show.ts';
@@ -190,6 +191,33 @@ describe('looking at it', () => {
     }
     expect(frames).toBe(482);
     expect(holes).toBe(0);
+  });
+
+  it('comes to rest, however much of it is in view', () => {
+    let asked = 0;
+    const queue: (() => void)[] = [];
+    const hand: Hand = {
+      get busy() {
+        return queue.length;
+      },
+      grow({ cell, from, to, brief, kept, date }, done) {
+        asked++;
+        queue.push(() => done(seeds.grow(cell, from, to, brief, kept, date)));
+      },
+      stop: () => {},
+    };
+    const land = new Land(nature, { hands: [hand] });
+    const look = view(FOREST, 1e5, { fine: 1 / 1600, reach: 9e4, eye: [0, -6e4, 7e4] });
+    let [tiles, calm, frames] = [land.look(look), 0, 0];
+    for (; calm < 3 && frames < 2000; frames++) {
+      for (const done of queue.splice(0)) done();
+      const before = asked;
+      tiles = land.look(look);
+      calm = asked === before ? calm + 1 : 0;
+    }
+    expect(tiles.length).toBeGreaterThan(160);
+    expect(calm).toBe(3);
+    expect(asked).toBeLessThan(tiles.length * 3);
   });
 
   it('chooses what the reader is coming to, and stays with it', () => {

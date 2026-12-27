@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { cellAt, frameAt, fromLonLat, type LonLat, outOf, toLonLat } from '../src/cells.ts';
-import type { Nature, Patch, Setting, Streets, Town } from '../src/index.ts';
+import { Land, type Nature, type Patch, type Setting, type Streets, type Town } from '../src/index.ts';
 import { Seeds } from '../src/seeds.ts';
 import { shown } from '../src/show.ts';
 import { TILE } from '../src/sown.ts';
@@ -76,6 +76,51 @@ describe('a town that is known', () => {
     expect(wideIn(CITY, 1625)).toBe(2000);
     expect(wideIn(CITY, 1900)).toBe(0);
     expect(wideIn(PHILADELPHIA, 2000)).toBe(4000);
+  });
+
+  it('grows in small steps, and a piece of ground near it holds until the next', () => {
+    const quiet = (year: number, at = CITY.at): readonly [number, number] => grow(seeds, at, 13, year).quiet;
+    expect(quiet(500)).toEqual([Number.NEGATIVE_INFINITY, 1000]);
+    expect(quiet(1700)).toEqual([1650, Number.POSITIVE_INFINITY]);
+    expect(quiet(1700, [-80, 41])).toEqual([Number.NEGATIVE_INFINITY, Number.POSITIVE_INFINITY]);
+    let [year, steps] = [1110, 0];
+    while (year < 1480) {
+      const [since, until] = quiet(year);
+      expect(since).toBeLessThanOrEqual(year);
+      // from one step to the next the town is as large, and with the next it is about a tenth larger
+      const round = (at: number): number => wideIn(CITY, at) / 2;
+      expect(round(until) / round(since)).toBeLessThan(1.13);
+      expect(quiet(until - 0.5)).toEqual([since, until]);
+      expect(quiet(until + 0.5)[0]).toBe(until);
+      year = until + 0.5;
+      steps++;
+    }
+    expect(steps).toBeGreaterThan(12);
+    expect(steps).toBeLessThan(18);
+  });
+
+  it('grows while time goes by, and the ground that it has nothing to do with is left as it is', () => {
+    const land = new Land(withTowns([CITY]));
+    const look = (date: number) => ({
+      ...{ at: from(CITY.at, 9000, 0), eye: [0, 0, 30_000] as const, fine: 1 / 700, reach: 60_000 },
+      ...{ year: 1300, date, whole: true },
+    });
+    const first = land.look(look(1300));
+    // to the day before the next step, and to that day
+    const until = Math.min(...first.map((t) => t.quiet[1]));
+    expect(until).toBeGreaterThan(1300);
+    expect(until).toBeLessThan(1330);
+    expect(land.look(look(until - 0.01))).toEqual(first);
+    const next = land.look(look(until));
+    const old = new Set(first);
+    const anew = next.filter((t) => !old.has(t));
+    expect(anew.length).toBeGreaterThan(0);
+    expect(anew.length).toBeLessThan(next.length / 2);
+    for (const t of anew) {
+      expect([t.from, t.quiet[0]]).toEqual([1300, until]);
+      expect(apart(t.at, CITY.at)).toBeLessThan(5 * 1300 + 1500 + t.wide);
+    }
+    expect(land.behind).toBe(0);
   });
 
   it.each([1100, 1300, 1500])('stands where it stood, with an edge that is not a circle: %i', (year) => {
