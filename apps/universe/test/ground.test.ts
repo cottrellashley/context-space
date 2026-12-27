@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import { levels } from '@hkp/depths';
 import { Land } from '@hkp/grow';
 import { describe, expect, it, vi } from 'vitest';
+import houses from '../../../packages/nature/src/data/kinds.json';
+import { built, type Form, forms } from '../src/ground/houses.ts';
 import { gather } from '../src/ground/nature.ts';
 import { rules } from '../src/ground/tables.ts';
 
@@ -58,4 +60,25 @@ it('has something to see at every size from the skin of the leaf down to the las
       levels.some((l) => m < (l.unit * l.from) / 2 && m > l.unit * l.to * 2),
       `${m}`,
     ).toBe(true);
+});
+
+it('knows how every kind of house is built', () => {
+  // these stand as brick or stone houses with chimneys
+  const plain = [
+    ...['brick-row-house', 'brick-terrace-industrial', 'log-house-pennsylvania'],
+    ...['stone-farmhouse-europe', 'stone-farmhouse-pennsylvania'],
+  ];
+  const homes = houses.filter((k) => k.shape === 'house' || k.shape === 'tent');
+  expect(homes.flatMap((k) => (built[k.id] ? [] : k.id)).sort()).toEqual(plain.sort());
+  for (const [id, [form, walls, roof]] of Object.entries(built)) {
+    const kind = homes.find((k) => k.id === id);
+    expect(kind?.colours[walls] && kind.colours[roof], id).toBeTruthy();
+    const { data } = (forms[form] as Form).walls!;
+    // it stands on the ground and fits its measure
+    for (let i = 0; i < data.length; i += 14) {
+      expect(data.subarray(i, i + 14).some(Number.isNaN), form).toBe(false);
+      expect(data[i + 1]!, form).toBeGreaterThan(-0.02);
+      expect(data[i + 1]!, form).toBeLessThan(1.02);
+    }
+  }
 });

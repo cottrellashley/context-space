@@ -2279,6 +2279,11 @@ Object.assign(window, {
     stop: () => {
       stopped = land.whole = true;
     },
+    /** Lets it go on by itself again. */
+    on: () => {
+      stopped = land.whole = false;
+      requestAnimationFrame(frame);
+    },
     /** One picture of how it is now. */
     look: () => {
       draw(1);
@@ -2326,6 +2331,20 @@ Object.assign(window, {
       const v = speedAt(is.ago);
       is.ago = o.run ? is.ago : when;
       settle(1);
+      // whoever comes down finds the nearest village on the way, so that has to be passed here too
+      if (eye.high < 5000) {
+        const { high: low } = eye;
+        for (const by of [16_000, 8000, 1500]) {
+          eye.high = eye.want = Math.max(by, low);
+          for (let i = 0; i < 2; i++) {
+            draw(1);
+            await land.grown();
+          }
+          draw(1);
+        }
+        eye.high = eye.want = low;
+        draw(1);
+      }
       // how high the eye goes follows from the ground, so what can be seen is only known once that is there
       for (let i = 0; i < 3; i++) {
         await land.grown();

@@ -32,6 +32,8 @@ export type Drawn = keyof typeof models | 'house';
 export interface Look {
   readonly shape: Drawn;
   readonly colour: string;
+  /** The other colours of a house. */
+  readonly colours: readonly string[];
   /** Metres in a second for what walks, and when it does. */
   readonly pace?: number;
   readonly awake?: Kind['awake'];
@@ -43,7 +45,7 @@ export interface Look {
 export type Looks = Readonly<Record<string, Look>>;
 const SHAPES: Partial<Record<Kind['shape'], Drawn>> = {
   ...{ broadleaf: 'broadleaf', conifer: 'conifer', palm: 'palm', 'tree-fern': 'fern', fern: 'fern' },
-  ...{ grass: 'grass', reed: 'grass', herb: 'herb', house: 'house', person: 'person' },
+  ...{ grass: 'grass', reed: 'grass', herb: 'herb', house: 'house', tent: 'house', person: 'person' },
 };
 function shapeOf(k: Kind): Drawn | undefined {
   if (k.shape === 'shrub') return k.high[1] > 0.7 ? 'broadleaf' : 'herb';
@@ -62,7 +64,7 @@ function looksOf(kinds: readonly Kind[]): Looks {
     const shape = shapeOf(k);
     if (!shape) continue;
     looks[k.id] = {
-      ...{ shape, colour: k.colours[0]! },
+      ...{ shape, colour: k.colours[0]!, colours: k.colours },
       ...(k.moves && { pace: k.moves, awake: k.awake, together: k.together }),
       ...(k.months && (shape === 'broadleaf' || k.id === 'siberian-larch') && { months: k.months }),
     };

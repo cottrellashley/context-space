@@ -82,6 +82,12 @@ const roundGap = (x: number): number => {
   const part = PARTS.find((d) => d >= x * 365 * 0.999);
   return part === undefined ? nice(x) : part / 365;
 };
+/** A gap that reads well and is well under this one. It is always smaller, because the line looks for one until it fits. */
+export const finer = (gap: number): number => {
+  const next = roundGap(gap * 0.4);
+  if (next < gap * 0.999) return next;
+  return (PARTS.findLast((d) => d < gap * 365 * 0.999) ?? gap * 365 * 0.4) / 365;
+};
 /** The next round date from a moment on into the past, at so many years from one to the next. */
 function whole(ago: number, gap: number): number {
   if (gap < 0.09) {
@@ -151,12 +157,13 @@ export class Tape {
     let ago = youngest;
     let last = youngest;
     let free = W + 40;
+    let told = '';
     for (let i = 0; i < 60 && ago <= oldest; i++) {
       let gap = roundGap(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
       let at = whole(ago, gap);
       // where time slows down on the way there, the years lie further apart and more of them have room
       while (x(last) - x(Math.min(at, oldest)) > 190 && gap > 2e-6) {
-        gap = roundGap(gap * 0.4);
+        gap = finer(gap);
         at = whole(last + gap * 0.01, gap);
       }
       if (at > oldest) break;
@@ -168,10 +175,11 @@ export class Tape {
       c.moveTo(px, Y - 5);
       c.lineTo(px, Y + 5);
       c.stroke();
-      if (text && px + half < free - 10 && px - half > 0 && px + half < W) {
+      if (text && text !== told && px + half < free - 10 && px - half > 0 && px + half < W) {
         c.fillStyle = o.muted;
         c.fillText(text, px, Y + 21);
         free = px - half;
+        told = text;
       }
       ago = at + gap * (isYear(ago, gap) ? 0.999 : 0.51);
     }
