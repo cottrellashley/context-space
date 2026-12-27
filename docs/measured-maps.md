@@ -49,6 +49,19 @@ const tile = await heights.tile({ face: 0, level: 5, x: 3, y: 17 });
 
 `tile.cell` says which cell it is of. If there is no finer one, that is a larger cell than the one that was asked for. Until a tile is here, the one that holds it is shown. `heights.cost(line)` says how large a tile is, and names that one under `until`.
 
+## What a square of the page needs
+
+Close to the ground the engine draws squares of a flat page and not cells of a globe. It asks which tiles have ground in a square:
+
+```ts
+const { lines, from, to } = await heights.under({ level: 12, x: 2151, y: 1465 }, angle);
+const colours = await photograph.under(square, angle, { heights });
+```
+
+High ground is seen farther away than it stands, so it leans into the squares behind it. The answer has those tiles too. How far to look follows from the lowest and the highest ground of each cell, which the directory knows. A map of colours has to be told where the heights are.
+
+The tiles are as fine as a dot of the square, or as fine as there is. For a square of 512 dots there are about 16 of them, and 25 at most in the test. Where one tile lies inside another, the finer one is the one to read. `from` and `to` say how long the answer holds.
+
 ## The source stays named
 
 Each map has a list of the sources that it is made of, with their licence, their version and their own error. Every tile says which of them it is from. The hash of the source is part of what decides whether anything has to be built again.
