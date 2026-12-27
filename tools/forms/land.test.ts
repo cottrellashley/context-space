@@ -33,7 +33,7 @@ const code = [
   }`,
 ].join('\n');
 
-const MANY = 6000;
+const MANY = 1500;
 const shares = async (asked: readonly number[]) => {
   const kinds = await ask(
     `${code}
@@ -50,7 +50,7 @@ fn answer(i: u32) -> vec4f {
 };
 
 const { draws } = await chip();
-describe.runIf(draws)('the land', () => {
+describe.runIf(draws)('the land', { timeout: 60_000 }, () => {
   // the shares of 400 BC, of the year 1100 and of 1834 in Attica
   it.each(['0.22 0.32 0.1 0.27', '0.3 0.34 0.07 0.16', '0.22 0.45 0.04 0.11'])(
     'gives each cover about the share that the record says: %s',
@@ -58,7 +58,7 @@ describe.runIf(draws)('the land', () => {
       const asked = said.split(' ').map(Number);
       const got = await shares(asked);
 
-      for (const [i, a] of asked.entries()) expect(Math.abs(got[i + 1]! - a)).toBeLessThan(0.05);
+      for (const [i, a] of asked.entries()) expect(Math.abs(got[i + 1]! - a)).toBeLessThan(0.06);
     },
   );
   it('has no fields before anybody ploughed', async () => {

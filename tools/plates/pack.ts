@@ -33,7 +33,8 @@ export interface Plate {
 export interface Before {
   from: number;
   until: number;
-  raw: Raw;
+  /** The state that was shown before, and then those between that were baked and are not shown. */
+  raws: readonly Raw[];
 }
 /** How far from a change an outline can still change with it, in dots. */
 const BESIDE = 4;
@@ -68,7 +69,7 @@ export async function pack(
   const hard = Buffer.alloc(W * H * columns * 3);
   let changed = 0;
   let deep = 0;
-  const was = before?.raw;
+  const was = before?.raws[0];
   for (let y = 0; y < H; y++)
     for (let x = 0; x < W; x++) {
       const i = (row * TALL + y) * raw.wide + column * WIDE + x;
@@ -95,7 +96,10 @@ export async function pack(
       // 255 means that nothing has changed here
       put(1, 2, 255);
       if (!before || !was) continue;
+      // the last change counts
       let came = made.readFloatLE(m + 8);
+      for (let k = before.raws.length - 1; k > 0 && came <= before.from; k--)
+        came = before.raws[k]!.made.readFloatLE(m + 8);
       if (came <= before.from && Math.abs(made[m + 7]! - was.made[m + 7]!) > 24) {
         // the outline changes with the thing beside it
         let least = BESIDE + 1;

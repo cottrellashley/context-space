@@ -36,6 +36,9 @@ const RISES_AND_FALLS = [
   [480, 1962],
 ];
 
+/** Close by a plate is heavy, so fewer of the years go into plates there. */
+const FEW = [-446, -441.6, DONE, 900, 1660, 1962];
+
 const levels = [14, 15, 16, 17, 18, 19, 20, 21].map((level) => {
   const side = sideOf(level);
   const [x, y] = squareOf(place, level, 0, level > 19 ? 73 : 78);
@@ -46,6 +49,7 @@ const levels = [14, 15, 16, 17, 18, 19, 20, 21].map((level) => {
     wide: side,
     tall: side,
     years: level > 20 ? LONG : level < 17 ? FAR : YEARS,
+    shown: level > 20 ? LONG : level < 17 ? FAR : level > 19 ? FEW : YEARS,
     ...(level > 20 && { not: RISES_AND_FALLS }),
   };
 });
@@ -118,7 +122,7 @@ async function pack_(l) {
   const to = join(out, String(l.level));
   rmSync(to, { recursive: true, force: true });
   mkdirSync(to, { recursive: true });
-  const { level: _, ...own } = l;
+  const { level: _, years, shown, ...own } = l;
   const tiles = {};
   let bytes = 0;
   for (const j of jobs(l)) {
@@ -130,7 +134,7 @@ async function pack_(l) {
       const [made, days] = [0, 1].map((part) => readFileSync(join(from, `${k}-${part}.bin`)));
       return { wide: +q.w, tall: +q.h, made, days };
     };
-    const raws = (j.parts ? l.years : [0]).map((_, k) => read(k));
+    const raws = (j.parts ? years : [0]).map((_, k) => read(k));
     const each = [];
     for (let y = 0; y < j.tall; y++) for (let x = 0; x < j.wide; x++) each.push([x, y]);
     await Promise.all(
@@ -147,9 +151,11 @@ async function pack_(l) {
           return;
         }
         const list = [];
-        for (const [k, until] of l.years.entries()) {
-          const before = k ? { from: l.years[k - 1], until, raw: raws[k - 1] } : undefined;
-          const p = await pack(raws[k], x, y, 4, before);
+        for (const [k, until] of shown.entries()) {
+          const at = years.indexOf(until);
+          const from = shown[k - 1];
+          const before = k ? { from, until, raws: raws.slice(years.indexOf(from), at) } : undefined;
+          const p = await pack(raws[at], x, y, 4, before);
           // where nothing has changed, the plate before is shown on
           if (k && p.changed < 0.0004) list.push(list.at(-1));
           else {
@@ -161,7 +167,7 @@ async function pack_(l) {
       }),
     );
   }
-  index.levels[l.level] = { ...own, tiles };
+  index.levels[l.level] = { ...own, years: shown, tiles };
   console.log(l.level, Object.keys(tiles).length, 'squares', `${(bytes / 1e6).toFixed(1)} MB`);
 }
 
