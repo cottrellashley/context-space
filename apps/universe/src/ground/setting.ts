@@ -14,6 +14,8 @@ export interface Scene {
   readonly worked: boolean;
   /** Whether there are trees, so that the leaf can hang from one. */
   readonly trees: boolean;
+  /** How much snow lies in the middle of winter, from 0 to 1. */
+  readonly snow: number;
   /** The leaf that the way down leads into, where anything has leaves. */
   readonly leaf?: Leaf;
 }

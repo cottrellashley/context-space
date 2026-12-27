@@ -25,7 +25,31 @@ export type Drawn = keyof typeof models | 'house';
 export interface Look {
   readonly shape: Drawn;
   readonly colour: string;
+  /** Metres in a second for what walks, and when it does. */
+  readonly pace?: number;
+  readonly awake?: Kind['awake'];
+  /** How many keep together. */
+  readonly together?: Kind['together'];
+  /** The months in which it is in leaf. */
+  readonly months?: readonly number[];
 }
+/** How much snow lies on a kind of country in the middle of winter. */
+const SNOW: Readonly<Record<string, number>> = {
+  ...{
+    'zone-taiga': 1,
+    'zone-tundra': 1,
+    'mammoth-steppe': 0.8,
+    'ice-age-far-north': 1,
+    'carboniferous-ice': 1,
+  },
+  ...{
+    'zone-conifer-forest': 0.7,
+    'zone-steppe': 0.6,
+    'zone-mountain-grass': 0.7,
+    'zone-mixed-forest': 0.55,
+  },
+  ...{ 'delaware-valley-colonial': 0.6, 'philadelphia-town': 0.6, 'ice-age-warm-middle': 0.4 },
+};
 const SHAPES: Partial<Record<Kind['shape'], Drawn>> = {
   ...{ broadleaf: 'broadleaf', conifer: 'conifer', palm: 'palm', 'tree-fern': 'fern', fern: 'fern' },
   ...{ grass: 'grass', reed: 'grass', herb: 'herb', house: 'house', person: 'person' },
@@ -118,7 +142,12 @@ export async function gather(): Promise<Found> {
   const looks: Record<string, Look> = {};
   for (const k of all.kinds) {
     const shape = shapeOf(k);
-    if (shape) looks[k.id] = { shape, colour: k.colours[0]! };
+    if (!shape) continue;
+    looks[k.id] = {
+      ...{ shape, colour: k.colours[0]! },
+      ...(k.moves && { pace: k.moves, awake: k.awake, together: k.together }),
+      ...(k.months && (shape === 'broadleaf' || k.id === 'siberian-larch') && { months: k.months }),
+    };
   }
   const drawn = {
     ...all,
@@ -145,6 +174,7 @@ export async function gather(): Promise<Found> {
         say: `${s.say} What stands here is an example.`,
         worked: s.patches.some((p) => p.cover === 'field'),
         trees: !!leaf?.tree,
+        snow: SNOW[s.id] ?? 0,
         ...(leaf && { leaf: leaf.leaf }),
       };
     },

@@ -1,5 +1,6 @@
 import { thing } from '@hkp/chosen';
 import { Ground, LEAN } from './ground/ground.ts';
+import { lightAt, morning, paceAt } from './ground/light.ts';
 import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
@@ -357,6 +358,8 @@ let plot: Spot | undefined;
 let bound: Spot | undefined;
 /** How high the eye is when it stands on the ground, in metres. */
 const STANDING = 2.5;
+/** From here one sees what goes on round the spot. */
+const AROUND = 22;
 /** Before this no land is known well enough to go down to. */
 const FIRST_LAND = 1.8e9;
 /** Where the middle of the view is, in degrees. */
@@ -519,6 +522,9 @@ function pace(): (ago: number) => number {
       spans: [...earthSpans, ...states, ...own],
     });
   }
+  // whoever stands on the ground wants to see the shadows go round, and not the woods come and go
+  if (at === 'earth' && h < 8e4 && plot)
+    parts.push({ share: smooth(8e4, 2.4e4, h), idle: paceAt(h), spans: [] });
   if (isWorld(at))
     parts.push({
       share: smooth(9.6, 8.5, Math.log10(h)),
@@ -533,7 +539,8 @@ function pace(): (ago: number) => number {
           share: p.share,
           speed: wanted(t, typeof p.idle === 'number' ? p.idle : p.idle(t), p.spans),
         });
-    return together(wishes);
+    // a moment long ago can only be told to about a second
+    return Math.max(together(wishes), Math.abs(t) * 3e-14);
   };
 }
 /** What the guests are told. */
@@ -608,7 +615,7 @@ function rule(): void {
   if (!eye.trip) part(eye.place.id);
   const u = under();
   const change = eye.place.radius ? universe.change : undefined;
-  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()}`;
+  const key = `${eye.place.id} ${Math.round(Math.log(eye.high) * (eye.trip ? 6 : 24))} ${universe.state.lens} ${universe.state.track ?? ''} ${Math.round(u.lon / 8)} ${Math.round(u.lat / 8)} ${W} ${youngest()} ${earlier(eye.place.id)} ${guests.map((g) => g.mood ?? '').join()} ${!!plot}`;
   if (key === ruled && change === counted) return;
   [ruled, counted] = [key, change];
   speedAt = pace();
@@ -1161,11 +1168,16 @@ function draw(dt: number): void {
     const [e, s] = waysAt(lon, lat);
     const p = local(lon, lat);
     const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
-    chip.same = { ...chip.same, lamp: unit([-0.52, 0.55, 0.72]) };
+    const light = lightAt(is.ago, lat, speedAt(is.ago));
+    // the Sun lights the ground, and by night and in the rush of years there is one even light
+    const plain = unit([-0.52, 0.55, 0.72]);
+    const lit = light.hours * smooth(-0.05, 0.12, light.sun[1]) * smooth(9e4, 1.2e4, h);
+    chip.same = { ...chip.same, lamp: unit(add(times(plain, 1 - lit), turned(M, light.sun), lit)) };
     land.draw(scene, {
       ...{ view: M, high: h, focal, lens: L, page: [W, H], sec, inks },
       at: ground_,
       ago: is.ago,
+      ...{ light, dark, south: lat < 0 },
       // the leaf makes room for what is inside it
       fade: smooth(3.8e5, 8.2e4, h) * smooth(2.4e-4, 7e-4, (h * H) / focal),
     });
@@ -1785,7 +1797,7 @@ function tell(dt = 0): void {
         : 'The same spot 66 million years ago'
       : 'Go down to the ground',
   );
-  $('#here .into').hidden = !low_ || !!eye.trip || eye.high > 0.9 || !land.scene(is.ago)?.leaf;
+  $('#here .into').hidden = !low_ || !!eye.trip || eye.high > 90 || !land.scene(is.ago)?.leaf;
   write('#here .into', eye.high > 2e-3 ? 'Go into the leaf' : 'Come back up to the leaf');
   write('#run', is.running ? 'Hold time' : 'Let time run');
   const looking = is.ago < 1e6 && id === 'earth' && eye.high < 3e8 && !eye.trip;
@@ -1802,8 +1814,11 @@ interface Going {
   readonly seconds?: number | undefined;
 }
 /** All the way from here to the leaf over a spot, at a date, or as close as one can come to it. */
-function fall(ago: number, close = 4e-3, to = plot): void {
+function fall(when: number, close = Math.min(eye.high, AROUND), to = plot): void {
   if (!to || !land.ready) return;
+  // whoever comes down finds a morning in summer, and whoever is there already keeps the hour
+  const stays = when === is.ago && !!onGround() && eye.high < 2e3 && when > 1e-6;
+  const ago = stays ? when : morning(when, earth.carried(to, when)[1]);
   const high = land.leafy(to, ago) ? close : Math.max(close, STANDING);
   // what is a sea today has no plate, and a plate may not have been there yet
   if (ago > 1.2e5 && to.plate < 0) return;
@@ -1811,7 +1826,7 @@ function fall(ago: number, close = 4e-3, to = plot): void {
   const [lon, lat] = earth.carried(to, ago);
   universe.visit('earth', { year: NOW - ago });
   go_('earth', {
-    ...{ ago, high, run: false },
+    ...{ ago, high, run: true },
     view: facing(places.earth, lon * RAD, lat * RAD),
     seconds:
       3 +

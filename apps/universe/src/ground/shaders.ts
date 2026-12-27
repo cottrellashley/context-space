@@ -1,14 +1,35 @@
 import { RIVERED, SHOWN } from '@hkp/grow';
-import { HEAD, INK } from '../shaders.ts';
+import { HEAD, INK, SHEET_V, STARS } from '../shaders.ts';
 
 /** From a place near the reader to the page. Nearness is kept as a power of ten, so that a leaf and a far hill share one. */
 const LENS = `
   uniform mat3 view; uniform vec3 off; uniform vec4 lens; uniform vec2 near;
   vec4 seen(vec3 v) { float w = -v.z, d = clamp((log2(max(w, 1e-12)) - near.x) / (near.y - near.x), 0., 1.) * 2. - 1.; return vec4(v.x * lens.x + w * lens.z, v.y * lens.y + w * lens.w, d * w, w); }`;
-/** Far things take on the colour of the page. */
+/** Far things take on the colour of the sky, and by night everything does a little. */
 const AIR = `
-  uniform float air, fade;
-  vec3 hazy(vec3 c, float d) { return mix(c, paper, (1. - exp(-d / air)) * .93); }`;
+  uniform float air, fade, night, glow; uniform vec3 haze;
+  vec3 hazy(vec3 c, float d) { c = mix(c, c * vec3(.24, .33, .48) + mix(sea, haze, .5) * .34, night * .82); c = mix(c, c * mix(vec3(1.), hot * 1.25, .35), glow * .5); return mix(c, haze, (1. - exp(-d / air)) * .93); }`;
+
+/** The sky over the ground: the Sun and the Moon larger than they are, and the stars, which go round the pole. */
+export const OVER = [
+  SHEET_V,
+  `${HEAD}${INK}${STARS}
+  in vec2 at; out vec4 o; uniform vec4 lens; uniform mat3 back; uniform vec2 page; uniform vec3 sun, moon, pole, haze, top; uniform float spin, night, glow, fade;
+  vec3 round_(vec3 v) { float c = cos(spin), s = sin(spin); return v * c + cross(pole, v) * s + pole * dot(pole, v) * (1. - c); }
+  void main() {
+    vec3 r = normalize(back * vec3((at - lens.zw) / lens.xy, -1.)); float px = 2. / (lens.y * page.y), e = max(r.y, 0.);
+    vec3 c = mix(haze, top, smoothstep(0., .7, e)); float off = acos(clamp(dot(r, sun), -1., 1.));
+    c = mix(c, mix(hot, paper, .35), glow * .7 * exp(-off * 2.2) * exp(-e * 2.5));
+    c = mix(c, dark > .5 ? ink : mix(ink, paper, .1), stars(round_(r), px) * night * smoothstep(.0, .12, r.y));
+    float R = .030, w = px * 1.2;
+    float s = smoothstep(R + w, R - w, off); c = mix(c, mix(hi, hot, glow * .6), s); c = mix(c, ink, smoothstep(w * 1.6, w * .4, abs(off - R)) * .7);
+    float m = acos(clamp(dot(r, moon), -1., 1.));
+    if (m < R + w * 2.) { vec3 d = (r - moon * dot(r, moon)) / R; vec3 n = d - moon * sqrt(max(0., 1. - dot(d, d))); float lit = smoothstep(-.06, .06, dot(n, sun)), k = smoothstep(R + w, R - w, m) * mix(.35, 1., night);
+      vec3 pale = dark > .5 ? ink : mix(paper, ice, .2); c = mix(c, mix(mix(c, dark > .5 ? paper : ink, .25), pale, lit), k); c = mix(c, ink, smoothstep(w * 1.6, w * .4, abs(m - R)) * .6 * mix(.35, 1., night)); }
+    if (r.y < 0.) c = haze;
+    o = vec4(c, 1.) * fade;
+  }`,
+] as const;
 
 /** So many pieces of line the known waters of one setting can have. */
 export const BANKS = 128;
@@ -18,7 +39,7 @@ export const LAND = [
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec4 c; layout(location=3) in vec3 b; layout(location=4) in vec4 e; layout(location=5) in vec4 f; layout(location=6) in vec4 g; uniform mat3 own; uniform vec3 moved; out vec3 N, P; out vec2 here; out vec3 edge; out vec4 share, bare, aside, half_; out float far;
   void main() { vec3 q = own * p, v = view * (q + off); N = own * n; P = q + moved; share = c; bare = e; aside = f; half_ = g; edge = b; here = vec2(p.x, -p.z); far = length(q + off); gl_Position = seen(v); }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, P; in vec4 share, bare, aside, half_; in vec2 here; in vec3 edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread;
+  in vec3 N, P; in vec4 share, bare, aside, half_; in vec2 here; in vec3 edge; in float far; out vec4 o; uniform mat3 view; uniform float high, crowns, warmth, snow, autumn; uniform vec2 field, corner; uniform vec4 streets; uniform vec2 along; uniform vec4 banks[${BANKS}]; uniform vec4 wides[${BANKS / 4}]; uniform int many; uniform float cell; uniform float spread;
   // the net knows how far a bank is only as well as its cells are wide, so close to one it is measured on the line itself
   float bank(vec2 w, float near) { if (near > cell * 2.) return near; float d = 1e9; for (int i = 0; i < many; i++) { vec2 a = banks[i].xy, b = banks[i].zw - a; d = min(d, length(w - a - b * clamp(dot(w - a, b) / dot(b, b), 0., 1.)) - wides[i / 4][i % 4]); } return d; }
   ${RIVERED}
@@ -39,6 +60,9 @@ export const LAND = [
     c = mix(c, crop, k * .85); line = max(line, k * cut(way * 1.2, .34, 5.) * step(h, .75) * .7);
     float hedge = min(min(in_.x, field.x - in_.x), min(in_.y, field.y - in_.y)); line = max(line, k * smoothstep(px * 1.1 + .4, px * .3, hedge) * .8 * smoothstep(45., 14., px));
     c = mix(c, mix(life, paper, .22 * (1. - dark)), .85 * smoothstep(30., 110., px) * (1. - clamp(open.x + open.y + open.z, 0., 1.)));
+    c = mix(c, mix(ochre, paper, .25), autumn * .3 * (1. - clamp(open.x + open.y + open.z, 0., 1.)));
+    // snow lies deepest in the hollows
+    float lies = snow * smoothstep(.15, .5, snow * 1.1 + .5 * noise(vec3(w / 23., 4.)) - .35 + .15 * noise(vec3(w / 3., 6.))); c = mix(c, mix(dark > .5 ? mix(paper, ink, .55) : paper, ice, .35), lies * .92); line *= 1. - lies * .7;
     // streets between the houses
     vec2 way2 = mat2(cos(along.x), -sin(along.x), sin(along.x), cos(along.x)) * here + streets.zw, b = mod(way2, streets.xy); float street = min(min(b.x, streets.x - b.x), min(b.y, streets.y - b.y)) - along.y / 2.;
     c = mix(c, street < 0. ? mix(ochre, paper, .55) : mix(mix(matter, paper, .5), warm, .25), cover.z); line = max(line, cover.z * smoothstep(px * 1.2, 0., abs(street)) * .6);
@@ -48,6 +72,7 @@ export const LAND = [
     vec2 to; float d = worley(w / 10., to), show = cover.x * crowns; float grain = smoothstep(4.5, 1.2, px);
     vec3 dome = normalize(vec3(-to.x * 1.5, .75, -to.y * 1.5)); vec3 m = normalize(mix(n, dome, show * grain * .95)); 
     vec3 leafy = mix(life, mix(life, ink, dark > .5 ? -.12 : .22), hash(vec3(floor(w / 23.), 5.)) * .6); leafy = mix(leafy, mix(life, ochre, .55), .45 * step(.86, hash(vec3(floor(w / 10.), 6.))));
+    leafy = mix(leafy, mix(hot, ochre, .5 + .4 * hash(vec3(floor(w / 10.), 9.))), autumn * .75); leafy = mix(leafy, mix(matter, paper, .55), lies * .7);
     c = mix(c, leafy, cover.x * mix(mix(.3, .92, smoothstep(.02, .6, px)), .12, smoothstep(30., 110., px))); line = max(line, show * grain * smoothstep(.5, .74, d) * .6); bump += show * (noise(vec3(w / 41., 9.)) - .5) * .35 * smoothstep(40., 12., px);
     // close by, the ground itself
     float close = smoothstep(.12, .015, px); bump += close * (fbm(vec3(w * 2.2, 1.)) - .5) * .7 * (1. - cover.w); 
@@ -64,27 +89,38 @@ export const LAND = [
 export const STAND = [
   `${HEAD}${LENS}${SHOWN}
   layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 o; layout(location=3) in vec2 c; layout(location=4) in vec3 e;
-  layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w;
-  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
+  layout(location=5) in vec3 a; layout(location=6) in vec3 s; layout(location=7) in vec3 y; layout(location=8) in vec3 w; layout(location=9) in vec2 g;
+  uniform mat3 own; uniform vec2 page; uniform float hull, reach, sec, sway, fine, roam, gone, up, shade; uniform vec3 sun; out vec3 N, Q, E, tint; out vec2 C; out float far, seed;
   void main() {
-    float d = length(a + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), big = y.z > 1.5 ? drawn(s.y, d, fine, 7.) / s.y : 1.; mat3 t = mat3(cos(y.x), 0., -sin(y.x), 0., 1., 0., sin(y.x), 0., cos(y.x));
-    vec3 q = own * p * s * big * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
-    vec3 v = view * (t * q + a + off); N = view * t * normalize(own * n / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
-    gl_Position = grown < .02 && y.z > .5 ? vec4(2., 2., 2., 1.) : seen(v);
+    vec3 A = a; float yaw = y.x, leg = 0., step_ = 0.;
+    // what walks goes about on a crooked round of its own, and stands still now and then
+    if (roam > 0.) { float u = gone + y.y * 50., k = u - sin(u), f = y.y * 9.; vec2 q = vec2(cos(k) + .45 * cos(2.3 * k + f), sin(k) + .45 * sin(1.7 * k + f)) * roam, r = vec2(-sin(k) - 1.035 * sin(2.3 * k + f), cos(k) + .765 * cos(1.7 * k + f)); A += vec3(q.x, dot(g, q), q.y); yaw = atan(-r.y, r.x); leg = k * roam * 7. / s.y; step_ = .5 - .5 * cos(u); }
+    float d = length(A + off), grown = y.z > 1.5 ? shown(y.z - 2., d, fine) : smoothstep(reach, reach * .72, d), big = y.z > 1.5 ? drawn(s.y, d, fine, 7.) / s.y : 1.; mat3 t = mat3(cos(yaw), 0., -sin(yaw), 0., 1., 0., sin(yaw), 0., cos(yaw));
+    vec3 p_ = p; if (roam > 0.) p_.x += sin(leg + (p.z > 0. ? 3.1416 : 0.) + (p.x > .1 ? 3.1416 : 0.)) * max(.5 - p.y, 0.) * .42 * step_;
+    vec3 q = own * p_ * s * big * up * mix(1., grown, min(y.z, 1.)); float wind = sway * p.y * p.y * s.y; q.x += wind * .012 * sin(sec * 1.3 + y.y * 6. + a.x * .07); q.z += wind * .008 * sin(sec * 1.7 + y.y * 9.);
+    vec3 h = t * q; if (shade > 0.) { vec2 z = h.xz - sun.xz / max(sun.y, .1) * max(h.y, 0.); h = vec3(z.x, dot(g, z) + .05 + d * .002, z.y); }
+    vec3 v = view * (h + A + off); N = view * t * normalize(own * n / max(s, vec3(1e-6))); Q = p; C = c; E = e; tint = w; far = length(v); seed = y.y;
+    gl_Position = (grown < .02 && y.z > .5) || up < .02 ? vec4(2., 2., 2., 1.) : seen(v);
     if (hull > 0.) { vec2 u = (view * t * own * o).xy; gl_Position.xy += u / max(length(u), 1e-4) * min(1., length(u) * 8.) * hull / page * 2. * gl_Position.w; gl_Position.z += 2e-4 * gl_Position.w; }
   }`,
   `${HEAD}${INK}${AIR}
-  in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear;
+  in vec3 N, Q, E, tint; in vec2 C; in float far, seed; out vec4 o; uniform int kind; uniform float hull, lobes, clear, leaves, turned, snow, shade;
   float worley(vec2 x) { vec2 i = floor(x), f = fract(x); float d = 9., e = 9.; for (int a = -1; a < 2; a++) for (int b = -1; b < 2; b++) { vec2 g = vec2(a, b), q = g + .5 + .75 * (vec2(hash(vec3(i + g, 1.)), hash(vec3(i + g, 2.))) - .5) - f; float k = dot(q, q); if (k < d) { e = d; d = k; } else e = min(e, k); } return sqrt(e) - sqrt(d); }
   void main() {
     // what would stand right before the eye on its way down opens, so that nothing hides the ground
     if (kind < 3 && far < clear * (hull > 0. ? 3. : 1.4) && far < clear * (hull > 0. ? 3. : .6 + .8 * noise(Q * 14. + seed * 5.))) discard;
+    // a tree without its leaves is a cloud of twigs
+    if (kind == 1 && leaves < .98 && noise(Q * 23. + seed * 11.) * .6 + noise(Q * 61.) * .4 > .34 + .7 * leaves) discard;
+    // shadows: the darker one stays, so that two of them are no darker than one
+    if (shade > 0.) { vec3 k = dark > .5 ? mix(paper, life, .16) : mix(mix(life, ink, .30), paper, .12); o = vec4(mix(vec3(1.), k, shade * exp(-far / air * 1.5)), 1.); return; }
     if (hull > 0.) { o = vec4(hazy(ink, far), 1.) * fade; return; }
     vec3 n = normalize(N); if (!gl_FrontFacing && kind == 3) n = -n; vec3 c = tint; float bump = 0., line = 0.;
     if (kind == 1) { // a crown: the light catches one bunch of leaves and not the next
-      bump = (fbm(Q * 9. + seed * 7.) - .5) * 1.1; float g = noise(Q * 26. + seed * 9.); c = mix(c, mix(c, paper, .4), smoothstep(.55, .8, g) * .6); }
+      bump = (fbm(Q * 9. + seed * 7.) - .5) * 1.1; float g = noise(Q * 26. + seed * 9.); c = mix(c, mix(c, paper, .4), smoothstep(.55, .8, g) * .6);
+      c = mix(c, mix(hot, ochre, fract(seed * 7.)), turned * .85); c = mix(c, mix(matter, ochre, .35), smoothstep(.5, .1, leaves)); c = mix(c, dark > .5 ? mix(paper, ink, .6) : paper, snow * .8 * smoothstep(.1, .6, Q.y + .3 * g)); }
     else if (kind == 2) { // boards, bricks and slates
       vec3 w = E / max(fwidth(E), vec3(1e-6)); line = (1. - smoothstep(.4, 1.3, min(w.x, min(w.y, w.z)))) * step(E.x + E.y + E.z, 26.); }
+    else if (kind == 4) c = mix(c, mix(core, hi, .5), step(.35, fract(seed * 13.)) * night);
     else if (kind == 3) { // a leaf and its veins, the large ones and then finer and finer nets of them
       vec2 u = vec2(C.x + .55, abs(C.y)); float px = max(length(fwidth(C)), 1e-9), rib = u.y - .0055 * (1.15 - u.x);
       float N1 = lobes > .5 ? lobes * 2. : 11., s = (u.x - u.y * (lobes > .5 ? .75 : .55)) * N1, side_ = abs(fract(s) - .5) / N1 * .8;
@@ -96,6 +132,6 @@ export const STAND = [
       float skin = smoothstep(.00012, .00004, px); if (skin > 0.) { float w6 = worley(q * 2700.); c = mix(c, ink, skin * .22 * smoothstep(.22, .04, w6)); c = mix(c, mix(c, paper, .5), skin * .5 * hash(vec3(floor(q * 1300.), 3.))); }
       bump = smoothstep(.00025, .002, px) * (.1 * smoothstep(.02, 0., v2) - .3 * smoothstep(.006, .0, v3) * smoothstep(.004, .001, px) + (fbm(vec3(C * 40., 2.)) - .5) * .4); line = smoothstep(px * 1.8, px * .4, abs(rib)) * .55; line = max(line, smoothstep(px * 1.6, px * .3, abs(v2)) * .4 * smoothstep(.006, .001, px)); }
     if (kind == 3) { c = dark > .5 ? min(c * 1.45, vec3(1.)) : mix(c, ink, .1); line = max(line, smoothstep(2.2, .8, E.x / max(fwidth(E.x), 1e-6)) * .9); }
-    vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), dark > .5 && kind == 3 ? .25 : .85); t = mix(t, ink, line * (dark > .5 ? .5 : .8)); o = vec4(hazy(t, far), 1.) * fade;
+    vec3 t = toned(c, n, bump * (dark > .5 && kind == 3 ? .3 : 1.), dark > .5 && kind == 3 ? .25 : .85); t = mix(t, ink, line * (dark > .5 ? .5 : .8)); t = hazy(t, far); if (kind == 4) t = mix(t, mix(core, hi, .5), .85 * step(.35, fract(seed * 13.)) * night); o = vec4(t, 1.) * fade;
   }`,
 ] as const;

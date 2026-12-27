@@ -1,4 +1,4 @@
-import { clamp } from '@hkp/engine';
+import { clamp, mix } from '@hkp/engine';
 import {
   frameAt,
   fromLonLat,
@@ -14,10 +14,11 @@ import {
 import { type Mat, type Shape, STILL, type Vec } from '@hkp/solid';
 import { smooth } from '../eye.ts';
 import type { Chip, Program } from '../gl.ts';
+import { type Light, leafed } from './light.ts';
 import { house, leaf, leaves, models, twig } from './models.ts';
-import { type Found, gather } from './nature.ts';
+import { type Found, gather, type Look as Kin } from './nature.ts';
 import { CORNER, chance, FIELD, type Leaf, type Scene, type Spot } from './setting.ts';
-import { BANKS, LAND, STAND } from './shaders.ts';
+import { BANKS, LAND, OVER, STAND } from './shaders.ts';
 
 const EARTH = 6.371e6;
 /** Where on the twig the leaf hangs that the eye goes into, from the ground at the spot, in metres. */
@@ -41,6 +42,10 @@ export interface Look {
   readonly fade: number;
   /** The date, in years before 2026. */
   readonly ago: number;
+  readonly light: Light;
+  /** Whether it is the southern half of the Earth. */
+  readonly south: boolean;
+  readonly dark: boolean;
 }
 interface Crowd {
   readonly shape: Shape;
@@ -52,8 +57,12 @@ interface Crowd {
   readonly reach: number;
   readonly own?: Mat;
   readonly two?: true;
+  readonly pace?: number;
+  readonly awake?: Kin['awake'];
+  readonly person?: boolean;
+  readonly months?: readonly number[];
 }
-const EACH = 12;
+const EACH = 14;
 /**
  * Numbers for each point of the ground: 3 place, 3 normal, 4 cover, how far the bank is, how soft the borders are, 4 for what is
  * bare, and for the rivers 4 for how far the middle is and 4 for half the width.
@@ -117,6 +126,7 @@ export class Ground {
   readonly #chip: Chip;
   readonly #land: Program;
   readonly #stand: Program;
+  readonly #sky: Program;
   readonly #order: { readonly buffer: WebGLBuffer; readonly count: number };
   readonly #shapes = new Map<
     string,
@@ -187,6 +197,7 @@ export class Ground {
     this.#chip = chip;
     this.#land = chip.program(LAND);
     this.#stand = chip.program(STAND);
+    this.#sky = chip.program(OVER);
     const { gl } = chip;
     const g: number[] = [];
     for (let i = 0; i < NET - 1; i++)
@@ -290,13 +301,17 @@ export class Ground {
   }
 
   #year = Number.NaN;
+  /** It is another age, so the rivers run elsewhere, and a dry spot has to be found again even from close by. */
+  #anew = false;
   /**
    * The year that the ground is grown for. It follows the date in steps, so that a wood is not grown anew in every
    * picture while time runs. In deep time the date that the setting was written for stands for all of it.
    */
   #dated(year: number, known: Known): number {
+    const old = this.#year;
     if (year < -1e5) this.#year = known.scene(...(this.#at as [number, number]), year)?.best ?? year;
     else if (!(Math.abs(year - this.#year) < 40)) this.#year = year;
+    if (Math.abs(this.#year - old) > 100) this.#anew = true;
     return this.#year;
   }
 
@@ -308,7 +323,8 @@ export class Ground {
     if (high > HOLD && !this.wet) this.#spot = [at[0], at[1]];
     let best: { level: number; high: number; wet: boolean } | undefined;
     let dry: { off: number; x: number; z: number } | undefined;
-    const wants = high > HOLD * 0.4 && high < 6e4;
+    const free = high > HOLD * 0.4 || this.#anew;
+    const wants = free && high < 6e4;
     const [sx, sz] = high > HOLD ? at : this.#spot;
     for (const tile of tiles) {
       const { off } = this.#lay(tile);
@@ -317,29 +333,31 @@ export class Ground {
       if (!over && !(wants && away < 6000 + tile.wide)) continue;
       const { n, at: p, cover, bank, aside, half } = tile.ground;
       let [near, k0] = [Number.POSITIVE_INFINITY, 0];
-      const wet = (k: number): boolean => {
-        if (cover[k * 4 + 3]! > 110 || bank[k]! < 8) return true;
+      const wet = (k: number, room = 6): boolean => {
+        if (cover[k * 4 + 3]! > 110 || bank[k]! < room) return true;
         for (let q = 0; q < 4; q++)
-          if (half[k * 4 + q]! > 1 && Math.abs(aside[k * 4 + q]!) < half[k * 4 + q]! + 6) return true;
+          if (half[k * 4 + q]! > 1 && Math.abs(aside[k * 4 + q]!) < half[k * 4 + q]! + room) return true;
         return false;
       };
       for (let k = 0; k < n * n; k++) {
         const [x, z] = [p[k * 3]! + off[0], -p[k * 3 + 1]! + off[2]];
         const d = Math.hypot(x - sx, z - sz);
         if (d < near) [near, k0] = [d, k];
-        if (wants && d < (dry?.off ?? 6000) && !wet(k)) dry = { off: d, x, z };
+        if (wants && d < (dry?.off ?? 6000) && !wet(k, 32)) dry = { off: d, x, z };
       }
       if (over && near < (tile.wide / n) * 1.5)
         best = { level: tile.level, high: p[k0 * 3 + 2]!, wet: wet(k0) };
     }
     if (!best) return;
-    if (high > HOLD * 0.4) {
+    if (free) {
       this.wet = best.wet && !dry;
       if (best.wet && dry) this.#spot = [dry.x, dry.z];
       else if (high > HOLD) this.#spot = [at[0], at[1]];
     }
+    const jumps = this.whole || this.#anew;
+    if (this.#anew && !this.#known?.land.missing && !this.#known?.land.behind) this.#anew = false;
     const now = this.#base ?? best.high;
-    this.#base = Math.abs(now - best.high) < 1e-3 ? best.high : now + (best.high - now) * 0.2;
+    this.#base = jumps || Math.abs(now - best.high) < 1e-3 ? best.high : now + (best.high - now) * 0.2;
   }
 
   readonly #numbers = new WeakMap<Tile, number>();
@@ -347,6 +365,97 @@ export class Ground {
   #number(tile: Tile): number {
     if (!this.#numbers.has(tile)) this.#numbers.set(tile, this.#count++);
     return this.#numbers.get(tile)!;
+  }
+
+  /** How the ground leans at a spot of a tile: how much it goes up for each metre east, and for each metre south. */
+  #slope(tile: Tile, x: number, y: number): readonly [number, number] {
+    const { n, at } = tile.ground;
+    const p = (i: number, j: number, c: number): number => at[(i * n + j) * 3 + c]!;
+    const [ux, uy] = [p(0, n - 1, 0) - p(0, 0, 0), p(0, n - 1, 1) - p(0, 0, 1)];
+    const [vx, vy] = [p(n - 1, 0, 0) - p(0, 0, 0), p(n - 1, 0, 1) - p(0, 0, 1)];
+    const [dx, dy, size] = [x - p(0, 0, 0), y - p(0, 0, 1), ux * vy - uy * vx];
+    const j = clamp(Math.round(((dx * vy - dy * vx) / size) * (n - 1)), 1, n - 2);
+    const i = clamp(Math.round(((ux * dy - uy * dx) / size) * (n - 1)), 1, n - 2);
+    const [a, b] = [p(i, j + 1, 2) - p(i, j - 1, 2), p(i + 1, j, 2) - p(i - 1, j, 2)];
+    const k = (n - 1) / 2 / size;
+    return [(a * vy - b * uy) * k, -(b * ux - a * vx) * k];
+  }
+
+  /** The finest tile over a spot, and the point of its net that is nearest. */
+  #under(tiles: readonly Tile[], x: number, z: number): { tile: Tile; k: number; high: number } | undefined {
+    let best: { tile: Tile; k: number; high: number } | undefined;
+    for (const tile of tiles) {
+      if (best && tile.level <= best.tile.level) continue;
+      const { off } = this.#lay(tile);
+      if (Math.hypot(off[0] - x, off[2] - z) > tile.wide) continue;
+      const { n, at } = tile.ground;
+      let [near, k] = [(tile.wide / n) * 1.5, -1];
+      for (let i = 0; i < n * n; i++) {
+        const d = Math.hypot(at[i * 3]! + off[0] - x, -at[i * 3 + 1]! + off[2] - z);
+        if (d < near) [near, k] = [d, i];
+      }
+      if (k >= 0) best = { tile, k, high: at[k * 3 + 2]! };
+    }
+    return best;
+  }
+  /**
+   * Two small groups of what lives in this country, near the spot. On the whole of the land animals are so few that one
+   * could look for a day and not meet any. These are as likely as the rest, and the same whenever one comes back.
+   */
+  #company(known: Known, tiles: readonly Tile[]) {
+    const [sx, sz] = this.#spot;
+    const here = this.#under(tiles, sx, sz);
+    if (!here) return [];
+    const { settings, ground } = here.tile;
+    const seed = Math.round(this.#at[0] * 1e3) * 7 + Math.round(this.#at[1] * 1e3) * 13;
+    const many = new Map<string, number>();
+    for (const p of settings[ground.whose[here.k]!]?.patches ?? [])
+      if (p.like !== 'water')
+        for (const h of p.holds)
+          if (known.looks[h.kind]?.pace) {
+            const [a, b] = typeof h.many === 'number' ? [h.many, h.many] : h.many;
+            many.set(h.kind, Math.max(many.get(h.kind) ?? 0, a + b));
+          }
+    const two = [...many]
+      .map(([kind, n], i) => ({ kind, by: n ** 0.4 * (0.3 + chance(seed, i, 21)) }))
+      .sort((a, b) => b.by - a.by)
+      .slice(0, 2);
+    return two.flatMap(({ kind }, g) => {
+      const look = known.looks[kind]!;
+      const { high, wide } = known.nature.kinds[kind]!;
+      const [least, most] = look.together ?? [1, 2];
+      const n = clamp(Math.round(mix(least, Math.min(most, 6), chance(seed, g, 22))), 1, 6);
+      const large = high[1];
+      const way = (g ? 0.75 : -0.5) + 0.5 * (chance(seed, g, 23) - 0.5);
+      const far = 7 + 3.2 * large + 6 * chance(seed, g, 24);
+      return Array.from({ length: n }, (_, j) => {
+        const i = seed + g * 100 + j;
+        const [a, r] = [chance(i, 1, 25) * 2 * Math.PI, (2 + 2.2 * large) * Math.sqrt(j)];
+        const x = sx + Math.sin(way) * far + Math.cos(a) * r;
+        const z = sz - Math.cos(way) * far + Math.sin(a) * r;
+        const on = this.#under(tiles, x, z) ?? here;
+        const u = chance(i, 2, 25);
+        const { at } = on.tile.ground;
+        return {
+          ...{ look, i, at: [x, on.high - 0.03, z] as Vec },
+          ...{ tall: mix(high[0], high[1], u), wide: mix(wide[0], wide[1], u) },
+          lean: this.#slope(on.tile, at[on.k * 3]!, at[on.k * 3 + 1]!),
+        };
+      });
+    });
+  }
+
+  /** For how long those have walked that are up by day, by night and always, in seconds. */
+  readonly #walked = { day: 0, night: 0, any: 0 };
+  #last = { ago: 0, sec: 0 };
+  /** Nobody is seen to hurry, however fast time goes, and when it stands still, they do too. */
+  #walk(o: Look): void {
+    const [went, watched] = [(this.#last.ago - o.ago) * 3.15576e7, o.sec - this.#last.sec];
+    this.#last = { ago: o.ago, sec: o.sec };
+    const by = clamp(went, 0, clamp(watched, 0, 0.1) * 3);
+    this.#walked.day += by * o.light.day;
+    this.#walked.night += by * (1 - o.light.day);
+    this.#walked.any += by;
   }
 
   /** Everything that stands on the tiles, one crowd for each shape, and the tree over the spot with its leaf. */
@@ -391,9 +500,31 @@ export class Ground {
         crowds.set(k, c);
       }
       for (const v of n) c.data.push(v);
+      c.data.push(lean[0], lean[1]);
     };
+    let lean: readonly [number, number] = [0, 0];
     const { life, ochre, matter, warm, hot, paper, ink } = inks as Record<string, Vec>;
     const bark = blend(matter!, ochre!, 0.4);
+    // what is alive keeps its own colour, only a little nearer to the page
+    const goer = (look: Kin, i: number, at: Vec, tall: number, wide: number, turn: Vec, by: number): void => {
+      if (look.shape === 'house') return;
+      const list = models[look.shape];
+      const m = list[Math.floor(chance(i, 3, 9) * list.length)]!;
+      const { pace = 1, awake = 'any' } = look;
+      const steps = Math.max(1, Math.round(pace * 2));
+      put(
+        { ...m.green, key: `${m.green.key}/${awake}${steps}` },
+        0,
+        1e6,
+        [...at, wide, tall, wide, ...turn, ...blend(tint(look.colour), by < 0.3 ? warm! : paper!, 0.22)],
+        { pace: steps / 2, awake, person: look.shape === 'person' },
+      );
+    };
+    if (high < HOLD && !this.wet)
+      for (const one of this.#company(known, tiles)) {
+        lean = one.lean;
+        goer(one.look, one.i, one.at, one.tall, one.wide, [0, chance(one.i, 1, 5), 0], chance(one.i, 4, 5));
+      }
     for (const tile of tiles) {
       const { own, off } = this.#lay(tile);
       const { things } = tile;
@@ -401,7 +532,6 @@ export class Ground {
         const look = known.looks[kind];
         if (!look) continue;
         const { grows } = known.nature.kinds[kind]!;
-        const coat = tint(look.colour);
         const list = look.shape === 'house' ? undefined : models[look.shape];
         for (let i = first; i < first + count; i++) {
           const part = grown(year, things.from[i]!, things.to[i]!, grows);
@@ -411,6 +541,7 @@ export class Ground {
           const at = [0, 1, 2].map(
             (r) => own[r * 3]! * a + own[r * 3 + 1]! * y - own[r * 3 + 2]! * b + off[r]!,
           );
+          if (high < 1000) lean = this.#slope(tile, a, b);
           const [tall, wide] = [things.high[i]! * part, things.wide[i]! * part];
           const away = Math.hypot(at[0]! - eye[0], at[1]! - eye[1], at[2]! - eye[2]);
           const large = (Math.max(tall, wide) * focal) / Math.max(away, 0.1);
@@ -424,7 +555,7 @@ export class Ground {
             const outline = far > 1 ? 0 : 1;
             put(house.walls, 2, 1e6, n(brick), { outline });
             put(house.roof, 2, 1e6, n(blend(matter!, ink!, 0.12)), { outline });
-            if (!far) put(house.holes, 2, 1e6, n(blend(ink!, paper!, 0.25)), { outline: 0 });
+            if (!far) put(house.holes, 4, 1e6, n(blend(ink!, paper!, 0.25)), { outline: 0 });
             continue;
           }
           const m = list[Math.floor(by(3) * list.length)]!;
@@ -437,37 +568,36 @@ export class Ground {
           );
           const goes = look.shape === 'person' || look.shape === 'beast' || look.shape === 'saurian';
           if (goes || look.shape === 'strider') {
-            // what is alive or made by hand keeps its own colour, only a little nearer to the page
-            put(m.green, 0, 1e6, [
-              ...at,
-              wide,
-              tall,
-              wide,
-              ...turn,
-              ...blend(coat, by(4) < 0.3 ? warm! : paper!, 0.22),
-            ]);
+            goer(look, i, at as unknown as Vec, tall, wide, turn as unknown as Vec, by(4));
             continue;
           }
           const across = wide * (look.shape === 'broadleaf' ? 1.2 : 1);
           const row = [...at, across, tall, across, ...turn];
+          // those that are in leaf in the same months change together
+          const { months } = look;
+          const own_ = (x: Shape): Shape => (months ? { ...x, key: `${x.key}/${months.join()}` } : x);
+          const when = months && { months };
           if (m.plain && large < FINE) {
             const small = large < SMALL;
-            put(small ? (m.tiny ?? m.plain) : m.plain, 1, 1e6, [...row, ...green], {
+            put(own_(small ? (m.tiny ?? m.plain) : m.plain), 1, 1e6, [...row, ...green], {
+              ...when,
               outline: small ? 0 : far > 1 ? 0.35 : 0.7,
             });
             continue;
           }
           if (m.wood) put(m.wood, 0, 1e6, [...row, ...bark], { sway: 0.2 });
           // what is low is a little darker than the ground that it stands on
-          put(m.green, leafy ? 1 : 0, 1e6, [...row, ...(leafy ? green : blend(green, ink!, 0.24))], {
+          put(own_(m.green), leafy ? 1 : 0, 1e6, [...row, ...(leafy ? green : blend(green, ink!, 0.24))], {
             outline: leafy ? 1 : 0,
             sway: leafy ? 0.35 : 9,
             ...(!leafy && { two: true }),
+            ...when,
           });
         }
       }
     }
     const level = this.#base ?? 0;
+    lean = [0, 0];
     // ---- the tree over the spot, which the twig belongs to
     if (near && s.trees) {
       const m = models.broadleaf[0]!;
@@ -535,9 +665,12 @@ export class Ground {
       gl.bindBuffer(gl.ARRAY_BUFFER, each);
       for (let i = 0; i < 4; i++) {
         gl.enableVertexAttribArray(5 + i);
-        gl.vertexAttribPointer(5 + i, 3, gl.FLOAT, false, 48, i * 12);
+        gl.vertexAttribPointer(5 + i, 3, gl.FLOAT, false, EACH * 4, i * 12);
         gl.vertexAttribDivisor(5 + i, 1);
       }
+      gl.enableVertexAttribArray(9);
+      gl.vertexAttribPointer(9, 2, gl.FLOAT, false, EACH * 4, 48);
+      gl.vertexAttribDivisor(9, 1);
       gl.bindVertexArray(null);
       h = { buffer, count: c.shape.data.length / 14, vao, each };
       this.#shapes.set(c.shape.key, h);
@@ -577,6 +710,8 @@ export class Ground {
     // whether a ball can be in the picture
     const slack = Math.hypot(o.page[0], o.page[1]) / 2 / o.focal + 0.12;
     const sees = (p: Vec, wide: number): boolean => {
+      // the ground at the spot is always wanted, because how high the eye goes is measured from it
+      if (Math.hypot(p[0] - this.#spot[0], p[1] + this.#spot[1]) < wide) return true;
       const d: Vec = [p[0] - eye[0], p[2] - eye[1], -p[1] - eye[2]];
       const [x, y, z] = [0, 3, 6].map((r) => V[r]! * d[0] + V[r + 1]! * d[1] + V[r + 2]! * d[2]) as Three;
       return z < wide && Math.hypot(x, y) - wide * 1.5 < Math.max(0, -z) * slack;
@@ -590,13 +725,41 @@ export class Ground {
         ...{ at: this.#at, eye: [eye[0], -eye[2], eye[1]], fine: 1 / o.focal },
         ...{ reach: Math.min(3e5, air * 5 + 4000), year, sees, whole: this.whole },
       });
-    const tiles = look();
+    let tiles = look();
     this.#level(tiles, o.at, high);
+    // for one picture everything has to be in its place at once
+    for (let i = 0; this.whole && i < 2; i++) {
+      eye = eyeAt();
+      tiles = look();
+      this.#level(tiles, o.at, high);
+    }
     this.#grow(known, s, tiles, high, year, o.inks, eye, o.focal);
     eye = eyeAt();
     const { gl } = this.#chip;
     const from = (p: Vec): Vec => [p[0] - eye[0], p[1] - eye[1], p[2] - eye[2]];
+    this.#walk(o);
+    const { light } = o;
+    const night = 1 - light.day;
+    // from high up the whole country is in one light, and only from close by there is a sky over it
+    const low = light.hours * smooth(9e4, 1.2e4, high);
+    const { paper, sea, hot, ink } = o.inks as Record<string, Vec>;
+    const dusky = blend(blend(paper!, sea!, o.dark ? 0.22 : 0.2), hot!, light.glow * 0.3);
+    const late = o.dark ? blend(paper!, [0, 0, 0], 0.35) : blend(blend(paper!, sea!, 0.75), ink!, 0.28);
+    const haze = blend(paper!, blend(dusky, late, night), low);
+    const top = blend(
+      paper!,
+      blend(blend(paper!, sea!, o.dark ? 0.4 : 0.45), blend(late, ink!, o.dark ? 0 : 0.2), night),
+      low,
+    );
+    if (low > 0.01)
+      this.#chip.sheet(this.#sky, {
+        ...{ lens: o.lens, page: o.page, haze, top, night: night * low, glow: light.glow * low },
+        ...{ sun: light.sun, moon: light.moon, pole: light.pole, spin: light.spin, fade: low * o.fade },
+        back: [V[0], V[3], V[6], V[1], V[4], V[7], V[2], V[5], V[8]],
+      });
+    const winter = s.snow * smooth(0.25, 0.8, light.winter);
     const same = {
+      ...{ haze, night: night * low, glow: light.glow * low, snow: winter, sun: light.sun },
       ...{ view: V, lens: o.lens, fade: o.fade },
       near: [Math.log2(Math.max(high * 0.03, 1e-6)), Math.log2(6e5 + high * 4)],
       air,
@@ -613,6 +776,7 @@ export class Ground {
         // where the trees themselves are drawn, the ground under them is only ground
         crowns: smooth(1500, 5000, high),
         warmth: s.worked ? 0.3 : 0.9,
+        autumn: s.snow > 0 && s.leaf ? leafed([4, 5, 6, 7, 8, 9, 10], light.season, o.south)[1] : 0,
       });
       const where = (name: string) => gl.getUniformLocation(this.#land.p, name);
       const [own, off, moved, streets, along] = ['own', 'off', 'moved', 'streets', 'along'].map(where) as [
@@ -642,11 +806,13 @@ export class Ground {
         gl.drawElements(gl.TRIANGLES, this.#order.count, gl.UNSIGNED_SHORT, 0);
       }
       if (o.fade < 0.99) return;
-      for (const c of this.#crowds) {
-        const h = this.#shapes.get(c.shape.key)!;
-        const n = c.data.length / EACH;
-        gl.bindVertexArray(h.vao);
-        const values = {
+      const height = light.sun[1];
+      const falls = high < 700 ? light.hours * smooth(0.02, 0.16, height) * 0.9 : 0;
+      const told = (c: Crowd) => {
+        const roam = c.pace ? 3 + c.pace * 2 : 0;
+        const [leaves, turned] = c.months ? leafed(c.months, light.season, o.south) : [1, 0];
+        const at = c.awake === 'day' ? 'day' : c.awake === 'any' || !c.awake ? 'any' : 'night';
+        return {
           ...same,
           off: from([0, 0, 0]),
           own: c.own ?? STILL,
@@ -655,7 +821,28 @@ export class Ground {
           kind: c.kind,
           lobes: s.leaf?.lobes ?? 0,
           clear: 17 * smooth(9, 26, high),
+          ...{ roam, leaves, turned, gone: roam ? (this.#walked[at] * c.pace!) / (roam * 2.2) : 0 },
+          // people go in at night, and what hunts by night hides by day
+          up: c.person ? smooth(0.25, 0.7, light.day) : c.awake === 'night' ? smooth(0.7, 0.3, light.day) : 1,
         };
+      };
+      if (falls > 0.01) {
+        gl.enable(gl.BLEND);
+        gl.blendEquation(gl.MIN);
+        for (const c of this.#crowds) {
+          if (c.kind === 3 || c.kind === 4) continue;
+          const h = this.#shapes.get(c.shape.key)!;
+          gl.bindVertexArray(h.vao);
+          this.#chip.use(this.#stand, { ...told(c), hull: 0, shade: falls });
+          gl.drawArraysInstanced(gl.TRIANGLES, 0, h.count, c.data.length / EACH);
+        }
+        gl.blendEquation(gl.FUNC_ADD);
+      }
+      for (const c of this.#crowds) {
+        const h = this.#shapes.get(c.shape.key)!;
+        const n = c.data.length / EACH;
+        gl.bindVertexArray(h.vao);
+        const values = { ...told(c), shade: 0 };
         if (c.outline) {
           gl.enable(gl.CULL_FACE);
           gl.cullFace(gl.FRONT);

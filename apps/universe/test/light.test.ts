@@ -1,0 +1,50 @@
+import { describe, expect, it } from 'vitest';
+import { leafed, lightAt, morning, paceAt } from '../src/ground/light.ts';
+
+const HOUR = 1 / 8766;
+/** A moment of 2001, from the days of the year that have gone by. */
+const at = (day: number): number => 2026 - (2001 + day / 365);
+
+describe('the light on the ground', () => {
+  it('has the Sun highest at twelve, and as high as it really gets', () => {
+    // at the start of summer it stands 90 - 40 + 23.4 degrees high in Philadelphia
+    const noon = lightAt(at(171.5), 40, HOUR / 60).sun[1];
+    expect((Math.asin(noon) * 180) / Math.PI).toBeCloseTo(73.4, 0);
+    expect(lightAt(at(171.4), 40, HOUR / 60).sun[1]).toBeLessThan(noon);
+    expect(lightAt(at(171.6), 40, HOUR / 60).sun[1]).toBeLessThan(noon);
+    expect(lightAt(at(171), 40, HOUR / 60).day).toBe(0);
+  });
+  it('rises in the east, and stands in the south at noon', () => {
+    const early = lightAt(at(171.3), 40, HOUR / 60).sun;
+    expect(early[0]).toBeGreaterThan(0.5);
+    expect(lightAt(at(171.5), 40, HOUR / 60).sun[2]).toBeGreaterThan(0.2);
+  });
+  it('has a full Moon opposite the Sun', () => {
+    // 9 January 2001 at about 20:24
+    const { sun, moon } = lightAt(at(8.85), 40, HOUR / 60);
+    expect(sun[0] * moon[0] + sun[1] * moon[1] + sun[2] * moon[2]).toBeLessThan(-0.93);
+  });
+  it('is even when days go by too fast to be told apart', () => {
+    expect(lightAt(at(171), 40, 1).day).toBe(1);
+  });
+});
+it('lets time go more slowly the closer one is to the ground', () => {
+  let last = Number.POSITIVE_INFINITY;
+  for (let h = 3e4; h > 1e-3; h /= 1.5) {
+    expect(paceAt(h)).toBeLessThanOrEqual(last);
+    last = paceAt(h);
+  }
+  expect(last * 3.15576e7).toBeCloseTo(1, 1);
+});
+it('comes down on a morning of the same year', () => {
+  expect(Math.floor(2026 - morning(274, 40))).toBe(1752);
+  expect(Math.floor(2026 - morning(0, 40))).toBe(2025);
+  expect(lightAt(morning(274, 40), 40, HOUR / 60).day).toBe(1);
+});
+it('knows when an oak has leaves', () => {
+  const months = [4, 5, 6, 7, 8, 9, 10];
+  expect(leafed(months, 0.5, false)[0]).toBe(1);
+  expect(leafed(months, 0.05, false)[0]).toBe(0);
+  expect(leafed(months, 0.05, true)[0]).toBe(1);
+  expect(leafed(months, 0.79, false)[1]).toBeGreaterThan(0.5);
+});

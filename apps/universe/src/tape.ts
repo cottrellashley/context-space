@@ -63,13 +63,39 @@ export function saySpeed(v: number): string {
   if (v >= 1.8 / 12) return `${many(v * 12, 'month')} each second`;
   if (v >= 1 / 365) return `${many(v * 365.25, 'day')} each second`;
   if (v >= 1 / 8766) return `${many(v * 8766, 'hour')} each second`;
-  return `${many(Math.max(1, v * 525960), 'minute')} each second`;
+  if (v >= 0.95 / 525960) return `${many(v * 525960, 'minute')} each second`;
+  return `${many(Math.max(1, v * 3.15576e7), 'second')} each second`;
 }
 
 /** Whether a date is told as a year of the calendar, and not as so many years ago. */
 const isYear = (ago: number, gap: number): boolean => Math.abs(ago) < 12500 && gap <= 1000;
+/** Parts of a year that have a name of their own, in days: a month, some days, some hours and some minutes. */
+const PARTS = [1 / 1440, 5 / 1440, 10 / 1440, 1 / 48, 1 / 24, 1 / 8, 1 / 4, 1 / 2, 1, 2, 5, 10, 30.4];
+const daysIn = (y: number): number => ((y % 4 === 0 && y % 100 !== 0) || y % 400 === 0 ? 366 : 365);
+/** The year of a moment, and how many days of it have gone by. */
+function dayOf(ago: number): { year: number; day: number } {
+  const year = Math.floor(NOW - ago + 1e-12);
+  return { year, day: (NOW - ago - year) * daysIn(year) };
+}
+/** The next larger gap that reads well. */
+const roundGap = (x: number): number => {
+  const part = PARTS.find((d) => d >= x * 365 * 0.999);
+  return part === undefined ? nice(x) : part / 365;
+};
 /** The next round date from a moment on into the past, at so many years from one to the next. */
 function whole(ago: number, gap: number): number {
+  if (gap < 0.09) {
+    const { year, day } = dayOf(ago);
+    const step = gap * 365;
+    let at = Math.floor(day / step + 1e-4) * step;
+    if (step > 1) {
+      // the days of a month are counted from its first one
+      const t = new Date(Date.UTC(2000 + (year % 4 === 0 ? 0 : 1), 0, 1) + (day + 1e-4) * 864e5);
+      const first = Math.floor(day + 1e-4) - t.getUTCDate() + 1;
+      at = first + (step > 20 ? 0 : Math.floor((t.getUTCDate() - 1) / step) * step);
+    }
+    return NOW - (year + at / daysIn(year));
+  }
   if (!isYear(ago, gap)) return Math.ceil(ago / gap - 1e-9) * gap;
   const year = NOW - ago;
   // there was no year 0, so before Christ the round numbers lie one year over
@@ -126,11 +152,11 @@ export class Tape {
     let last = youngest;
     let free = W + 40;
     for (let i = 0; i < 60 && ago <= oldest; i++) {
-      let gap = nice(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
+      let gap = roundGap(Math.max(o.speed(ago) * (92 / SECOND), 2e-6));
       let at = whole(ago, gap);
       // where time slows down on the way there, the years lie further apart and more of them have room
       while (x(last) - x(Math.min(at, oldest)) > 190 && gap > 2e-6) {
-        gap = nice(gap * 0.4);
+        gap = roundGap(gap * 0.4);
         at = whole(last + gap * 0.01, gap);
       }
       if (at > oldest) break;
@@ -166,6 +192,17 @@ export class Tape {
   }
 }
 function short(ago: number, gap: number): string {
+  if (gap < 0.09) {
+    const { year, day } = dayOf(ago);
+    const t = new Date(Date.UTC(2000 + (year % 4 === 0 ? 0 : 1), 0, 1) + day * 864e5 + 500);
+    const time = `${String(t.getUTCHours()).padStart(2, '0')}:${String(t.getUTCMinutes()).padStart(2, '0')}`;
+    const old = ago >= 12500;
+    if (gap * 365 < 0.99 && (old || time !== '00:00')) return time;
+    const month = MONTHS[t.getUTCMonth()]!;
+    // so long ago there was no calendar to tell the day by
+    if (old) return t.getUTCDate() === 1 ? month : '';
+    return gap * 365 > 20 ? month : `${t.getUTCDate()} ${month}`;
+  }
   if (Math.abs(ago) < 1 && gap > 1000) return 'today';
   if (ago <= -12500 || (ago < 0 && gap > 1000)) return `in ${short(-ago, gap)}`;
   if (ago >= 12500 || gap > 1000) {
