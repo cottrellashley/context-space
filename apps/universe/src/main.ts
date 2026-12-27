@@ -1759,7 +1759,8 @@ function layMap(): void {
   const beside = here.width > 2 && here.width < w - 40;
   const above = here.height > 2 && here.height < height - 40;
   const full = Math.min(beside ? 292 : 330, w - 16);
-  const rest = phone ? clamp(height * 0.17, 104, 150) : full;
+  // it rests small wherever at its full size it would cover what the reader looks at
+  const rest = phone || w < 1100 ? clamp(height * 0.17, 104, 150) : full;
   // how far the map reaches into the mind. Most of it is on the side of the universe, where there is more room
   const over = beside ? rest * 0.1 : 0;
   $('#open').style.setProperty('--map-over', `${over && over + 10}px`);
