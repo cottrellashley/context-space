@@ -23,7 +23,7 @@ await Promise.all(
     page.on('pageerror', (e) => console.log(v, e.message));
     const t = Date.now();
     await page.goto(`http://localhost:${port}/?stills=${stills}&beat=100&view=${v}`);
-    await page.waitForFunction(() => document.title === 'ready' || document.querySelector('p').textContent, null, { timeout: 280_000 }).catch((e) => console.log(v, e.message));
+    await page.waitForFunction(() => document.title === 'ready' || document.querySelector('#when').textContent, null, { timeout: +(process.env.WAIT ?? 280) * 1000 }).catch((e) => console.log(v, e.message));
     await page.screenshot({ path: join(out, `${v.replace(/[^\w.-]+/g, '_')}.png`) });
     console.log(v, ((Date.now() - t) / 1000).toFixed(0), 's');
   }),

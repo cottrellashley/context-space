@@ -26,6 +26,7 @@ import { air, airNumbers } from './air.ts';
 import { buffer, filled, open, type Sheet, shader, sheet, shrinker } from './gpu.ts';
 import { load } from './land.ts';
 import { CELLS, piece, pieces } from './net.ts';
+import { panel } from './panel.ts';
 import { steer } from './steer.ts';
 import {
   add,
@@ -79,7 +80,6 @@ function opened(eye: V3, light: V3): number {
 
 async function main() {
   const canvas = document.querySelector('canvas')!;
-  const words = document.querySelector('p')!;
   const want = asked(new URLSearchParams(location.search));
   const { device, target, show, format } = await open(canvas, Boolean(want.stills));
   const shrink = await shrinker(device);
@@ -624,6 +624,7 @@ async function main() {
     return;
   }
   const move = steer(canvas, eye, land);
+  const tell = panel(now, stand);
   let then = performance.now();
   let slow = 0;
   const go = () => {
@@ -633,16 +634,17 @@ async function main() {
     slow += (dt - slow) * 0.05;
     move(dt);
     const scale = want.scale ?? Math.min(devicePixelRatio, 1.5);
-    const n = draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
-    const q = unlay(eye.at);
+    draw(Math.round(innerWidth * scale), Math.round(innerHeight * scale), 0);
     (globalThis as any).look = { eye, now, stand, frames: count, seconds: slow };
-    words.textContent = `${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second, ${n} pieces of ground, ${q.h < 3000 ? `${q.h.toFixed(0)} m` : `${(q.h / 1000).toFixed(0)} km`} up`;
+    tell(want.speed ? `, ${(1 / Math.max(slow, 1e-3)).toFixed(0)} pictures a second` : '');
     requestAnimationFrame(go);
   };
   requestAnimationFrame(go);
 }
 
 main().catch((e) => {
-  document.querySelector('p')!.textContent = (e as Error).message;
+  const p = document.querySelector('#when')!;
+  p.textContent = (e as Error).message;
+  p.closest('form')!.hidden = false;
   console.error((e as Error).stack);
 });
