@@ -1,3 +1,6 @@
 * text=auto eol=lf
 *.woff2 binary
 *.otf binary
+# A source is kept to the last byte. Its hash is locked, so it has to be the same on every computer.
+content/data/** -text
+content/fields/** -text

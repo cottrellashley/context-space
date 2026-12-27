@@ -18,7 +18,9 @@ It answers three questions.
 
 **Point.** On a globe, longitude, latitude and metres above the ground. In space, x, y and z in metres.
 
-**Page.** How the ground is seen from close by. In space a thing can be turned. Near the ground there is one angle for the whole Earth, with north up, looking down halfway between level and straight down. So only the side that can be seen is ever made. The plan of the page is the usual map of the web, and what is high stands further up on it. The angle is said in [page.ts](src/page.ts) and nowhere else.
+**Page.** How the ground is seen from close by. In space a thing can be turned. Near the ground there is one angle for the whole Earth, so a browser needs only the side that it shows. The plan of the page is the usual map of the web, and what is high is seen farther away on it. See [page.ts](src/page.ts).
+
+**Build.** How a universe is made from what people have given. The angle near the ground, and how much is made beforehand, are set in [build.json](../../build.json) and nowhere else. See [build.ts](src/build.ts).
 
 **Across.** The scale of a view, in metres. A ball that many metres across fits the shorter side of the picture. It goes from the Planck length to the whole universe.
 
@@ -71,7 +73,8 @@ How thick a line is, how far apart they lie, and what colour the paper has, is t
 4. **Only texture has a time of its own.** Waves, flames and swirl go by `now.beat`. It comes from the date and not from a clock on the wall. When years go by in a second, one beat stands for many seconds.
 5. **A form works in its own space.** Its middle is the place of the thing, and 1 is its radius or a metre. The engine keeps the true places in 64-bit and gives the form an eye in that space.
 6. **Light is true and linear.** What white chalk sends back in full sunlight at the distance of the Earth is 1, and glow is told in the same measure. No form sets exposure or tone.
-7. **Content imports the contract and nothing else.** A test holds this line.
+7. **What people give is whole, and is kept whole.** A model has all its sides, and a table all its rows. The build leaves out what this universe cannot show. What it makes can be thrown away and made again, for another angle or for stronger computers. No model says from where it will be seen.
+8. **Content imports the contract and nothing else.** A test holds this line.
 
 ## A form, whole
 

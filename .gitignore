@@ -5,6 +5,9 @@ __pycache__/
 test-output/
 .vercel
 .DS_Store
+.cache/
+# made by `npm run pages`
+public/bench/
 
 # held back until the owner agrees to publish them (this repository is public)
 docs/history/

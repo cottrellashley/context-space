@@ -137,11 +137,14 @@ export type Picture = Keyed & {
   readonly edge?: 'stop' | 'repeat';
 } & (FileRef | { readonly step: true });
 
-/** Numbers in a row on the graphics chip. The shaders get `bodies(i)`, or `bodies_list[i]` for the row itself. */
+/**
+ * Numbers in a row on the graphics chip. The shaders get `bodies(i)`, or `bodies_list[i]` for the row itself. They come
+ * from a file, from a step, or from code that makes them once.
+ */
 export type List = Keyed & {
   readonly of: Kind;
   readonly count: number;
-} & (FileRef | { readonly step: true });
+} & (FileRef | { readonly step: true } | { readonly make: () => Float32Array | Uint32Array });
 
 /**
  * Fills a picture or a list on the graphics chip. The shader gives `fn fill(at: vec3u) -> vec4f` for a picture, or
@@ -169,7 +172,9 @@ interface Common {
 
 /**
  * Something solid. `fn place(v: Vertex) -> vec3f` moves its corners, and `fn surface(at: Point) -> Surface` says what it
- * is made of.
+ * is made of. Where a part of it is not there, `place` gives `GONE`.
+ *
+ * If `place` turns the faces, `fn faces(v: Vertex) -> vec3f` says which way each corner looks then.
  */
 export interface Solid extends Common, Clear {
   readonly draw: 'solid';
@@ -288,8 +293,11 @@ export type Shape =
   | { readonly ball: number }
   /** A sheet from 0 to 1 in x and y, for `place` to put somewhere. */
   | { readonly sheet: readonly [number, number] }
-  /** Made once, by code. */
-  | { readonly make: () => Mesh }
+  /**
+   * Made once, by code. `finest` is how wide the finest dot is that anyone can see, in metres. What is smaller than that
+   * may be left out. It is 0 when all of it is wanted.
+   */
+  | { readonly make: (finest: number) => Mesh }
   /** Only corners with a number, three to a face. `place` puts them where they belong. */
   | { readonly corners: number }
   /**
@@ -305,6 +313,22 @@ export interface Mesh {
   readonly normal?: Float32Array;
   readonly uv?: Float32Array;
   readonly colour?: Uint8Array;
+  /**
+   * For a model whose parts come and go, such as the stones of a wall: which part each corner belongs to, and when each
+   * part was where. The build reads this to find the faces that are never seen, because a face inside a wall comes to
+   * light when the stone before it falls. If they are left out, all of it is there all the time.
+   */
+  readonly part?: Uint32Array;
+  readonly stays?: readonly (readonly Stay[])[];
+}
+
+/** A while in which a part keeps its place. */
+export interface Stay {
+  /** Years, as `yearOf` tells them. A part that never came or never went has an endless number. */
+  readonly from: number;
+  readonly until: number;
+  /** Where it is then, if that is not where its corners say. Three rows of four numbers take each corner there. */
+  readonly moved?: readonly number[];
 }
 
 /** Says that something is a form, so that an editor can help with it. */

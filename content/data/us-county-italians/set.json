@@ -1,0 +1,50 @@
+{
+  "format": "set@1",
+  "name": "Italians who had come to each county in ten years",
+  "about": "How many people born in Italy lived in each county of the United States and had arrived in the ten years before the census.",
+  "subjects": [
+    "migration"
+  ],
+  "source": {
+    "title": "Replication package for \"The Seeds of Ideology\"",
+    "by": "Paola Giuliano; Marco Tabellini",
+    "url": "https://zenodo.org/records/23399014",
+    "licence": "CC-BY-4.0",
+    "read": "2026-12-27"
+  },
+  "mind": "Counted from the full census files of IPUMS and shared out over the counties of 1930. Where a border had changed, people were shared out by area. In 1910 the Bronx was still a part of New York County, so it has more here than it should, and Manhattan has fewer.",
+  "rows": {
+    "file": "arrivals.csv",
+    "made": "tools/data/make/seeds_of_ideology.py"
+  },
+  "words": {
+    "now": {
+      "12025": "12086",
+      "46113": "46102"
+    }
+  },
+  "thing": {
+    "id": "{county}",
+    "kind": "migration",
+    "name": "Italians who had come to {county|now?|us-counties}",
+    "sure": "worked out",
+    "where": {
+      "to": "us-counties/{county|now?}",
+      "from": "countries/italy"
+    },
+    "when": {
+      "from": "{first}",
+      "to": "{census}"
+    },
+    "counts": {
+      "of": "arrivals",
+      "is": "{italians}"
+    }
+  },
+  "let": {
+    "first": "census - 9"
+  },
+  "leaves": {
+    "no name": "These counties are gone, or were towns that became part of a county."
+  }
+}

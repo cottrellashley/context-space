@@ -1,0 +1,45 @@
+{
+  "kinds": {
+    "battle": "A fight between armed sides, at a place and a date",
+    "birth": "Somebody was born",
+    "book": "A book, where it was written or first came out",
+    "church": "A church or its parish",
+    "country": "A country, with its outline",
+    "county": "A county, or what stands in its place in some states",
+    "earthquake": "An earthquake",
+    "epidemic": "An illness that spread in a town",
+    "migration": "People who moved from one place to another",
+    "province": "A part of a country with its own government",
+    "vote": "An election, as people voted at one place",
+    "voyage": "A ship under way"
+  },
+  "measures": {
+    "arrivals": {
+      "name": "people",
+      "adds": true
+    },
+    "emigrants": {
+      "name": "people",
+      "adds": true
+    },
+    "magnitude": {
+      "name": "on the scale of moment magnitude"
+    },
+    "vote-democratic": {
+      "name": "for the Democrat",
+      "unit": "%"
+    }
+  },
+  "subjects": {
+    "disease": "Illness, and how it spread",
+    "earth": "The ground and what it does",
+    "geography": "Places and their borders",
+    "literature": "Books and those who wrote them",
+    "migration": "People who moved",
+    "music": "Music and those who made it",
+    "politics": "Power, and how it was shared out",
+    "religion": "What people believed, and where they met",
+    "seafaring": "Ships and their ways",
+    "war": "War and battles"
+  }
+}

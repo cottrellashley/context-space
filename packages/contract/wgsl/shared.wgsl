@@ -54,7 +54,8 @@ struct Lamp {
   toward: vec3f,
   /// Half the angle it takes up in the sky, in radians, seen from the middle of the thing.
   wide: f32,
-  /// What arrives at the middle of the thing, falling straight on it.
+  /// What arrives at the middle of the thing, falling straight on it. Where the lamp stands inside the thing, as a star
+  /// does in its own disc of dust, it is what arrives at a distance of 1 from the lamp.
   light: vec3f,
 }
 
@@ -71,6 +72,8 @@ struct Vertex {
 /// A spot on a solid, that a pixel sees.
 struct Point {
   at: vec3f,
+  /// Where it was before `place` moved it. The grain of a stone starts here, so that it falls with the stone.
+  rest: vec3f,
   normal: vec3f,
   uv: vec2f,
   colour: vec4f,
@@ -111,6 +114,9 @@ struct Surface {
   rule: vec2f,
   /// With which hand it is drawn: `STONE`, `LEAVES`, `WATER`, `GAS` or `BARE`.
   hand: u32,
+  /// Which part of the thing it is, for things that are made of parts, such as the stones of a wall. The pen draws a fine
+  /// line where two parts meet, for as long as they are large enough on the screen. Any number will do.
+  part: u32,
 }
 
 /// The lines run level, at one height above the ground each, or round a thing in space.
@@ -233,7 +239,9 @@ var<private> lamp: Lamp;
 //
 // And these functions:
 //
-//   sunlight(p: vec3f) -> vec3f   the light of the lamp that arrives at a point of this space, with air and shadow
+//   sunlight(p: vec3f) -> vec3f   the light of the lamp that arrives at a point of this space, with air and with the
+//                                 shadow of other things. Close to the lamp it grows with the square of the distance.
+//                                 The shadow that gas throws on itself is for the form to work out
 //   skylight(n: vec3f) -> vec3f   the light of everything else, falling on a surface that faces n
 //
 // And this one, in `seen` only:
@@ -256,9 +264,12 @@ fn pixel_at(p: vec3f) -> f32 {
 /// A plain surface to start from.
 fn plain(colour: vec3f, normal: vec3f) -> Surface {
   return Surface(
-    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE,
+    colour, normal, 0.8, 0.0, vec3f(0.0), vec3f(0.0), 1.0, 1.0, 0.0, 1.0, BY_HEIGHT, STONE, 0u,
   );
 }
+
+/// What `place` gives for a corner of something that is not there. A shape is left out where all its corners are gone.
+const GONE = vec3f(1e30);
 
 /// Nothing there: light goes through as if it were not there.
 fn nothing() -> Medium {

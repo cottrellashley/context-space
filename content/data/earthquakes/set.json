@@ -1,0 +1,39 @@
+{
+  "format": "set@1",
+  "name": "Earthquakes since 1904",
+  "about": "Half a million earthquakes that instruments have measured, all on one scale.",
+  "subjects": [
+    "earth"
+  ],
+  "source": {
+    "title": "GEM Global Homogenised Earthquake Catalogue",
+    "by": "K. Bayliss; M. Pagani",
+    "url": "https://zenodo.org/records/20716759",
+    "licence": "CC-BY-SA-4.0",
+    "version": "2026",
+    "read": "2026-12-27"
+  },
+  "mind": "Small earthquakes are missing from the early years, because there were few instruments to feel them.",
+  "rows": {
+    "fetch": "https://zenodo.org/api/records/20716759/files/GEM_globcat26.zip/content",
+    "sha256": "389332331d18ef7021319d3d4bab75ca3d1534e8ce1ea5032b3c8a605da387b5",
+    "inside": "GEM_globcat26/gem_globcat26.csv"
+  },
+  "thing": {
+    "id": "{eventID}",
+    "kind": "earthquake",
+    "name": "Earthquake of magnitude {magnitude|one}",
+    "where": {
+      "lon": "{longitude}",
+      "lat": "{latitude}",
+      "up": "0 - depth * 1000"
+    },
+    "when": "date(year, month, day, hour, minute)",
+    "counts": {
+      "of": "magnitude",
+      "is": "round(magnitude * 100) / 100"
+    },
+    "weight": "magnitude",
+    "lasts": "5 min"
+  }
+}

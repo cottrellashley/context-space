@@ -1,0 +1,13 @@
+{
+  "name": "@hkp/engine",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Moves a view through the block universe, finds what is there, loads it and draws it.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@hkp/contract": "*"
+  }
+}
