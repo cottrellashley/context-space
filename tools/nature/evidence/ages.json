@@ -12036,6 +12036,7 @@
    },
    "from": -66050000,
    "to": -34000000,
+   "comes": 5,
    "best": -45000000,
    "climate": {
     "heat": [
@@ -12187,7 +12188,7 @@
    "sources": [
     "known"
    ],
-   "note": "Whales go from wading animals about 50 million years ago to full swimmers by 41 million. Reefs were few in the hottest time."
+   "note": "The life of the sea died within years of the impact, as on land. How many is a guess. Whales go from wading animals about 50 million years ago to full swimmers by 41 million. Reefs were few in the hottest time."
   },
   {
    "id": "oligo-miocene-tropics",
