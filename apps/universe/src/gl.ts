@@ -157,6 +157,17 @@ export class Chip {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return t;
   }
+  /** One number for each point, to be read point by point. */
+  map(wide: number, tall: number, data: Float32Array): WebGLTexture {
+    const { gl } = this;
+    const t = gl.createTexture()!;
+    gl.activeTexture(gl.TEXTURE7);
+    gl.bindTexture(gl.TEXTURE_2D, t);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.R16F, wide, tall, 0, gl.RED, gl.FLOAT, data);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+    return t;
+  }
   begin(w: number, h: number, dpr: number): void {
     const { gl } = this;
     const [W, H] = [Math.round(w * dpr), Math.round(h * dpr)];

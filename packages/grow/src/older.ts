@@ -19,16 +19,16 @@ export interface Held {
 }
 
 /** The longest bends of an old coast against how far it may lie from its line, how many finer ones it has, and how much of it each has. */
-const [BEND, FINER, LESS] = [6, 12, 0.5];
+export const [BEND, FINER, LESS] = [6, 12, 0.5];
 /** Where a coast is further off than so many times what a bend can move it, the bend no longer counts. */
-const [CALM, STILL] = [4, 6];
+export const [CALM, STILL] = [4, 6];
 /** The edge of a known place meets the land of the map in a bow that is so many times as wide as it is loose. */
 const BOW = 1.7;
 /** The lines of today are followed up to so far from a shore, in metres, and further off only the map. */
 const [CLOSE, OPEN] = [5e4, 9e4];
 /** So many maps are kept ready. */
 const READY = 4;
-const COAST = seedOf('old coast');
+export const COAST = seedOf('old coast');
 
 const ease = (u: number): number => (u <= 0 ? 0 : u >= 1 ? 1 : u * u * (3 - 2 * u));
 /** The larger of two numbers, and a little more than that where they are nearly the same, so that there is no corner. */
@@ -38,7 +38,7 @@ function most(a: number, b: number, bow: number): number {
 }
 
 /** How far each cell of a map is from the nearest shore, in metres, and less than nothing in the sea. */
-function farOf(land: ArrayLike<number>, cell: number, radius: number): Float32Array {
+export function farOf(land: ArrayLike<number>, cell: number, radius: number): Float32Array {
   const [wide, tall] = [Math.round(360 / cell), Math.round(180 / cell)];
   if (land.length !== wide * tall) throw new Error(`A map of old land with ${land.length} cells of ${cell}`);
   const ball = (x: number, y: number): Vec => {

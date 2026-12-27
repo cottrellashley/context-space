@@ -1,4 +1,4 @@
-export { type Ages, landThen } from './ages.ts';
+export { type Ages, landIn, landThen } from './ages.ts';
 export { type CoastMap, type CoastSquare, coastAt } from './coasts.ts';
 export {
   drawnKinds,
@@ -15,4 +15,4 @@ export { greyOf, heightsOf, type Lines, type Scale } from './heights.ts';
 export { type People, partAt, peopled, peopledAround, regionAt, type Totals, type Ways } from './people.ts';
 export { type GreatRivers, riversOf } from './rivers.ts';
 export type * from './types.ts';
-export { type Coasts, type More, OLDER, wholeEarth } from './whole.ts';
+export { type Coasts, type More, OLD_LOOSE, OLDER, wholeEarth } from './whole.ts';

@@ -68,6 +68,12 @@ export function lightAt(ago: number, latitude: number, speed: number): Light {
     glow: hours * smooth(-0.22, -0.02, sun[1]) * smooth(0.3, 0.04, sun[1]),
   };
 }
+/** The same light, told by an east that points so much further to the south. */
+export function turnedBy(l: Light, turn: number): Light {
+  const [s, c] = [Math.sin(turn), Math.cos(turn)];
+  const by = ([x, y, z]: Vec): Vec => [x * c + z * s, y, z * c - x * s];
+  return { ...l, sun: by(l.sun), moon: by(l.moon), pole: by(l.pole) };
+}
 
 /** The same year on a morning in early summer, for whoever comes down to the ground. */
 export function morning(ago: number, latitude: number): number {

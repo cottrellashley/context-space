@@ -319,4 +319,12 @@ export const local = (lon: number, lat: number): Vec => [
   Math.sin(lat * D),
   -Math.cos(lat * D) * Math.sin(lon * D),
 ];
+/** East and south at a place, in the frame of its ball. */
+export function waysAt(lon: number, lat: number): [east: Vec, south: Vec] {
+  const [a, b] = [lon * D, lat * D];
+  return [
+    [-Math.sin(a), 0, -Math.cos(a)],
+    [Math.sin(b) * Math.cos(a), -Math.cos(b), -Math.sin(b) * Math.sin(a)],
+  ];
+}
 export const ofSun = (turn: number): Vec => times(turned(aboutY(turn), [1, 0, 0]), AWAY);

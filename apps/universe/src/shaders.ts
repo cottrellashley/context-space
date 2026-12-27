@@ -1,3 +1,4 @@
+import { COASTS } from '@hkp/grow';
 import { GLOBES } from './globes.ts';
 import { MOON } from './moon.ts';
 
@@ -101,21 +102,38 @@ export const BALL = [
 const TURN = `
   uniform mat3 frame; uniform vec3 c0; uniform vec4 lens; uniform sampler2D turns; uniform int kind; uniform float when, soft; uniform vec3 eye;
   vec3 carried(vec3 p, float plate) { if (kind != 0) return p; vec4 q = texelFetch(turns, ivec2(int(plate), 0), 0); return p + 2. * cross(q.xyz, cross(q.xyz, p) + q.w * p); }
+  vec3 brought(vec3 p, float plate) { vec4 q = texelFetch(turns, ivec2(int(plate), 0), 0); return p + 2. * cross(-q.xyz, cross(-q.xyz, p) + q.w * p); }
   float there(vec3 t) { return kind == 0 ? step(when, t.y) * step(t.z, when) : kind == 4 ? (fract(t.y) > .1 ? smoothstep(t.y - .3, t.y + soft, when) : step(t.y, when)) * (fract(t.z) > .1 ? 1. - smoothstep(t.z - .2 - soft, t.z - .2, when) : step(when, t.z - .0001)) : 1.; }
   vec4 laid(vec3 n) { vec3 v = c0 + frame * n; return vec4(v.x * lens.x - v.z * lens.z, v.y * lens.y - v.z * lens.w, 0., -v.z); }`;
 
+/** A coast as an engraver of charts draws it, `d` pixels from the shore: a line, and finer ones that follow it out to sea. */
+const COAST = `
+  uniform float line;
+  float coast(float d, float w, float front) {
+    float g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5), k = smoothstep(line, line + .8, d) > .5 ? smoothstep(.22, .42, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.;
+    k = max(k, smoothstep(line + .7, line - .4, d)); return d < 2.2 && d > line + .7 ? 0. : k; }`;
+/** How far apart two lines of sight meet the ball, against how far they would at its middle, so that lines come closer at its rim. */
+const FRONT = `
+  float front_(vec3 a) { return mix(.22, 1., smoothstep(.0, .75, dot(a, normalize(eye - a)))); }`;
+
 /** Lands, lakes, ice, how people lived and nations: flat pieces that lie on the ball. */
 export const LAND = [
-  `${HEAD}${TURN}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n, home; flat out vec3 own; flat out float life_; flat out vec4 way;
+  `${HEAD}${TURN}${COASTS}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 t; out vec3 n, home; out float well; out vec2 seam; flat out vec3 own; flat out float life_; flat out vec4 way;
   uniform sampler2D ways; uniform vec2 row; uniform float up;
   void main() {
-    n = carried(p, t.x); home = p; own = t; life_ = there(t); way = vec4(0.);
+    n = carried(p, t.x); home = p; own = t; life_ = there(t); way = vec4(0.); well = fract(t.x) * 2.; seam = vec2(0.);
+    if (kind == 0 && t.x > 1024.) {
+      // Between two plates that lie next to each other today there was more ground, and it has been folded up since. Each
+      // of them had some of it, up to 400 kilometres, and none if they were far apart.
+      float mine = mod(t.x, 1024.); vec3 a = carried(p, mine), b = carried(p, floor(t.x / 1024.) - 1.); float apart = length(a - b) * 6371., most = 400. * (1. - smoothstep(1500., 3000., apart)), go = fract(t.x) < .5 ? 0. : min(apart * .5, most + 200.);
+      n = normalize(mix(a, b, go / max(apart, .001))); home = brought(n, mine); well = 1.; seam = vec2(min(plain(p), most - go), 1.);
+    }
     if (kind == 3) way = mix(texelFetch(ways, ivec2(int(t.x), int(row.x)), 0), texelFetch(ways, ivec2(int(t.x), min(int(row.x) + 1, int(row.y >= 0. ? row.x + 1. : row.x))), 0), max(row.y, 0.));
     gl_Position = life_ > .002 ? laid(n) : vec4(2., 2., 2., 1.);
   }`,
-  `${HEAD}${INK}
-  in vec3 n, home; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, relief, risen, size; uniform sampler2D high;
+  `${HEAD}${INK}${COAST}${COASTS}
+  in vec3 n, home; in float well; in vec2 seam; flat in vec3 own; flat in float life_; flat in vec4 way; out vec4 o; uniform mat3 frame; uniform int kind, mode; uniform vec3 eye; uniform float green, frostN, frostS, frostly, chosen, fade, big, wet, wide, relief, risen, seas, size; uniform sampler2D high;${FRONT}
   // The land as high as it is today. It is found by where it lies today, and leans with the plate that carries it.
   float even(vec3 v) { return fwidth(asin(clamp(dot(v, across_()), -.9995, .9995))) * 60. * 1.9 * risen; }
   float high_; // on the blackboard plains are quiet, so that the lit side of a mountain stands out
@@ -130,8 +148,17 @@ export const LAND = [
   }
   vec3 wash(float id) { float h = hash(vec3(id * 1.37, id * .73, 5.)); return h < .27 ? ochre : h < .52 ? warm : h < .76 ? mind : maths; }
   void main() {
-    vec3 u = normalize(n); if (dot(u, eye) < 1.) discard;
-    vec3 v = frame * u; float a = 1.; vec3 c;
+    gl_FragDepth = 0.; vec3 u = normalize(n); if (dot(u, eye) < 1.) discard;
+    vec3 v = frame * u; float a = 1., shore = 0.; vec3 c;
+    if (seas > .5) {
+      // what is land goes by the older maps, and so do the lines along its coast, which are drawn first
+      vec3 h = normalize(home); float base = seam.y > .5 ? seam.x : plain(h), km = length(vec2(dFdx(base), dFdy(base))) * dpr, least = min(length(dFdx(h)), length(dFdy(h))) * 6371. * dpr;
+      if (mode == 1) {
+        float d = max(0., -inland(h, base, least, 3.) / max(km, least * .5)), front = front_(u), w = wide * front; if (d > w) discard;
+        float k = coast(d, w, front) * smoothstep(0., .8, well); gl_FragDepth = d / (wide + 2.); o = vec4(ink * k, k) * fade; return;
+      }
+      float in_ = inland(h, base, least, 6.), d = in_ / max(length(vec2(dFdx(in_), dFdy(in_))) * dpr, least * .15); a = smoothstep(-.5, .5, d * dpr); shore = smoothstep(line + .7, line - .4, abs(d)); if (a + shore < .01) discard;
+    }
     float lat = asin(clamp(u.y, -1., 1.)) * 57.29578;
     if (kind <= 1) {
       float g = fbm(u * 9.), hi_ = fbm(u * 26. + g), dry = smoothstep(9., 17., abs(lat)) * smoothstep(40., 27., abs(lat));
@@ -146,29 +173,29 @@ export const LAND = [
       float w = fwidth(g.y); float farm = way.r, herd = way.g * .8; f += (vec2(h, h2) - .5) * .35; bool plough = h2 * (farm + herd) < farm; float d = plough ? max(abs(f.y) - .10, abs(f.x) - .30) : length(f) - .15;
       float k = smoothstep(w, -w, d) * step(h, max(farm, herd) * .95); a = k * .8 * smoothstep(.5, .25, w); c = plough ? (dark > .5 ? mix(ochre, hot, .6) : mix(ochre, deep, .75)) : mix(ink, life, .3);
     } else { c = own.x == chosen ? mix(hi, paper, dark > .5 ? .45 : .1) : mix(wash(own.x), paper, dark > .5 ? .0 : .08); if (dark > .5 && own.x != chosen) c *= 1.25; vec3 t; float white, b = peaks(u, v, t, white); c = mix(c, ice, white * .8); c = toned(c, t, (fbm(u * 26.) - .5) * mix(.4, .05, dark * risen) * relief + b, chalk(.6), even(v)); a = .93 * life_; }
-    a *= fade; o = vec4(c * a, a);
+    o = vec4(mix(c * a, ink, shore), max(a, shore)) * fade;
   }`,
 ] as const;
 
 /** Lines on the ball. Each writes how far it is from its middle as its depth, so the nearest line wins, and lines that
  * follow a coast at a distance come out whole, as an engraver of charts would draw them. */
 export const EDGE = [
-  `${HEAD}${TURN}
-  layout(location=0) in vec3 p; layout(location=1) in vec3 r; layout(location=2) in vec3 t; uniform vec2 page; uniform float wide, dpr; out vec2 q; flat out float l_; out float alive; flat out float front;
+  `${HEAD}${TURN}${COASTS}${FRONT}
+  layout(location=0) in vec3 p; layout(location=1) in vec3 r; layout(location=2) in vec3 t; uniform vec2 page; uniform float wide, dpr, seas; out vec2 q; flat out float l_; out float alive; flat out float front;
   void main() {
-    vec3 a = carried(p, t.x), b = carried(r, t.x); alive = there(t); q = vec2(0.); l_ = 0.;
+    float mine = mod(t.x, 1024.); vec3 a = carried(p, mine), b = carried(r, mine); alive = there(t); q = vec2(0.); l_ = 0.;
+    // the edge of a plate is a coast only where the land of that age reaches it, and where no other plate is near that lies next to it today
+    if (seas > .5 && alive > .002) alive *= step(0., min(plain(p), plain(r))) * (t.x > 1024. ? step(800., length(a - carried(p, floor(t.x / 1024.) - 1.)) * 6371.) : 1.);
     if (alive < .002 || dot(a, eye) < 1. || dot(b, eye) < 1.) { gl_Position = vec4(2., 2., 2., 1.); return; }
     vec4 A = laid(a), B = laid(b); vec2 u = A.xy / A.w * page * .5, v = B.xy / B.w * page * .5, d = v - u; float l = length(d); d = l > 1e-4 ? d / l : vec2(1., 0.);
-    vec3 e1 = normalize(eye - a); front = mix(.22, 1., smoothstep(.0, .75, dot(a, e1))); float w = max(wide * front, 1.6) + 1.5; vec2 s = vec2(gl_VertexID & 1, gl_VertexID >> 1); vec2 at = mix(u - d * w, v + d * w, s.x) + vec2(-d.y, d.x) * (s.y * 2. - 1.) * w; q = vec2(mix(-w, l + w, s.x), (s.y * 2. - 1.) * w); l_ = l;
+    front = front_(a); float w = max(wide * front, 1.6) + 1.5; vec2 s = vec2(gl_VertexID & 1, gl_VertexID >> 1); vec2 at = mix(u - d * w, v + d * w, s.x) + vec2(-d.y, d.x) * (s.y * 2. - 1.) * w; q = vec2(mix(-w, l + w, s.x), (s.y * 2. - 1.) * w); l_ = l;
     gl_Position = vec4(at / page * 2., 0., 1.);
   }`,
-  `${HEAD}${INK}
-  in vec2 q; flat in float l_; in float alive; flat in float front; out vec4 o; uniform float wide, fade, line; uniform int mode;
+  `${HEAD}${INK}${COAST}
+  in vec2 q; flat in float l_; in float alive; flat in float front; out vec4 o; uniform float wide, fade; uniform int mode;
   void main() {
     float d = length(vec2(q.x - clamp(q.x, 0., l_), q.y)); if (d > max(wide * front, 1.6) + 1.) discard; gl_FragDepth = d / (wide + 2.);
-    float k; 
-    if (mode == 0) { float w = wide * front, g = d / (3.4 * mix(.7, 1., front) + d * .10), f = abs(fract(g) - .5); k = smoothstep(line, line + .8, d) > .5 ? smoothstep(.22, .42, f) * smoothstep(w, w * .3, d) * (dark > .5 ? .34 : .4) : 1.; k = max(k, smoothstep(line + .7, line - .4, d)); if (d < 2.2 && d > line + .7) k = 0.; }
-    else k = smoothstep(line + .6, line - .5, d) * alive;
+    float k = mode == 0 ? coast(d, wide * front, front) : smoothstep(line + .6, line - .5, d) * alive;
     if (k < .01) { if (mode == 0) { o = vec4(0.); return; } discard; }
     o = vec4((mode == 2 ? dark > .5 ? mix(sea * vec3(1.4, 2., 2.4), ink, .15) : sea * vec3(.22, .48, .74) : ink) * k, k) * fade;
   }`,

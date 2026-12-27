@@ -10,6 +10,15 @@ export interface Ages {
   readonly ages: readonly { readonly ago: number; readonly rows: readonly (readonly number[])[] }[];
 }
 
+/** Which squares of today's map were land in one of the ages, by its number, row after row from the north. */
+export function landIn(a: Ages, n: number): Uint8Array {
+  const out: number[] = [];
+  for (const row of a.ages[n]!.rows)
+    for (let i = 0; i < row.length; i += 2)
+      for (let k = 0; k < row[i + 1]!; k++) out.push(+(a.kinds[row[i]! % 3] === 'land'));
+  return Uint8Array.from(out);
+}
+
 /** Where a spot of today lay so many years ago, as the nearest map has it. Later than halfway to the first one, there is none. */
 export function landThen(a: Ages, lon: number, lat: number, ago: number) {
   if (ago < a.ages[0]!.ago / 2) return undefined;

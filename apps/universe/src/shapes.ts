@@ -1,3 +1,4 @@
+import { add, cross, dot, times, unit, type Vec } from '@hkp/solid';
 import earcut from 'earcut';
 
 /** Outlines cut into triangles that lie on a ball, and lines cut into short straight pieces. Runs beside the page. */
@@ -12,9 +13,17 @@ export interface Lines {
 }
 /** Parts of a mesh that lie one after another: the first corner, how many, and from when until when they are there. */
 export type Runs = readonly (readonly [first: number, count: number, from: number, to: number])[];
-type Tag = readonly [number, number, number];
+export type Tag = readonly [number, number, number];
 type Flat = number[];
 const D = Math.PI / 180;
+/** A spot on a ball of 1, with the pole at y and east at -z. */
+export const onBall = (lon: number, lat: number): Vec => {
+  const c = Math.cos(lat * D);
+  return [c * Math.cos(lon * D), Math.sin(lat * D), -c * Math.sin(lon * D)];
+};
+/** How far it is from one point of an outline to another, in degrees of the map. */
+export const sideways = (ring: readonly number[], a: number, b: number): number =>
+  Math.hypot((ring[a]! - ring[b]!) % 360, ring[a + 1]! - ring[b + 1]!);
 /** No side of a triangle is longer than this, in degrees, so that the flat pieces stay close to the ball. */
 const MOST = 5;
 
@@ -34,8 +43,7 @@ export class Cutter {
     const seat = new Map<string, number>();
     const start = this.#points.length / 6;
     const put = (lon: number, lat: number): number => {
-      const c = Math.cos(lat * D);
-      this.#points.push(c * Math.cos(lon * D), Math.sin(lat * D), -c * Math.sin(lon * D), ...tag);
+      this.#points.push(...onBall(lon, lat), ...tag);
       return this.#points.length / 6 - 1;
     };
     for (let i = 0; i < flat.length; i += 2) put(flat[i]!, flat[i + 1]!);
@@ -63,6 +71,37 @@ export class Cutter {
       else if (most === bc) work.push(b, middle(b, c), a, middle(b, c), c, a);
       else work.push(c, middle(c, a), b, middle(c, a), a, b);
     }
+  }
+  /** What lies between two outlines with as many points, each with numbers of its own. */
+  between(a: Flat, b: Flat, own: Tag, other: Tag): void {
+    const n = a.length / 2;
+    let last: number | undefined;
+    for (let i = 0; i <= n; i++) {
+      const [k, before] = [(i % n) * 2, ((i || n) - 1) * 2];
+      const far = i ? sideways(a, before, k) : 0;
+      // a long side is cut, so that it lies on the ball
+      const parts = Math.max(1, Math.ceil(far / MOST));
+      for (let j = 1; j <= parts; j++) {
+        const start = this.#points.length / 6;
+        for (const [r, tag] of [
+          [a, own],
+          [b, other],
+        ] as const) {
+          const [p, q] = [onBall(r[before]!, r[before + 1]!), onBall(r[k]!, r[k + 1]!)];
+          this.#points.push(...unit(add(times(p, 1 - j / parts), q, j / parts)), ...tag);
+        }
+        if (last !== undefined) this.#order.push(last, last + 1, start, last + 1, start + 1, start);
+        last = start;
+      }
+    }
+  }
+  /** A band along a line whose corners are told twice, each time with numbers of their own. */
+  band(line: readonly Vec[], own: readonly Tag[], other: readonly Tag[]): void {
+    line.forEach((p, i) => {
+      const at = this.#points.length / 6;
+      this.#points.push(...p, ...own[i]!, ...p, ...other[i]!);
+      if (i) this.#order.push(at - 2, at - 1, at, at - 1, at + 1, at);
+    });
   }
   mesh(): Mesh {
     return { points: new Float32Array(this.#points), order: new Uint32Array(this.#order) };
@@ -126,12 +165,29 @@ export function closed(ring: Flat): Flat {
   }
   return out;
 }
+/** An outline, and the same so many degrees further out on every side, so that two that lie next to each other overlap. */
+export function widened(ring: Flat, by: number): [own: Flat, wider: Flat] {
+  const at: Vec[] = [];
+  for (let i = 0; i < ring.length; i += 2) {
+    const p = onBall(ring[i]!, ring[i + 1]!);
+    if (!at.length || dot(p, at[at.length - 1]!) < 1 - 1e-12) at.push(p);
+  }
+  if (dot(at[0]!, at[at.length - 1]!) > 1 - 1e-12) at.pop();
+  // outside is to the right of whoever goes round it anticlockwise
+  const side = Math.sign(area(closed(ring))) * by * D;
+  const right = (a: Vec, b: Vec, p: Vec): Vec => unit(cross(add(b, a, -1), p));
+  const out = at.map((p, i) => {
+    const before = right(at[(i || at.length) - 1]!, p, p);
+    const n = unit(add(before, right(p, at[(i + 1) % at.length]!, p)));
+    return unit(add(p, n, side / Math.max(0.5, dot(n, before))));
+  });
+  const flat = (all: readonly Vec[]): Flat =>
+    all.flatMap(([x, y, z]) => [Math.atan2(-z, x) / D, Math.asin(y) / D]);
+  return [flat(at), flat(out)];
+}
 export function strokes(ring: Flat, tag: Tag, out: number[], shut: boolean): void {
   const n = ring.length / 2;
-  const at = (i: number): number[] => {
-    const [lon, lat] = [ring[(i % n) * 2]! * D, ring[(i % n) * 2 + 1]! * D];
-    return [Math.cos(lat) * Math.cos(lon), Math.sin(lat), -Math.cos(lat) * Math.sin(lon)];
-  };
+  const at = (i: number): Vec => onBall(ring[(i % n) * 2]!, ring[(i % n) * 2 + 1]!);
   let a = at(0);
   for (let i = 1; i < n + (shut ? 1 : 0); i++) {
     const b = at(i);

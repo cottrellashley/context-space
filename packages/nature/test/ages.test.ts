@@ -1,7 +1,7 @@
 import { Land } from '@hkp/grow';
 import { describe, expect, it } from 'vitest';
 import today from '../../assets/src/earth/data/today.json' with { type: 'json' };
-import { type Ages, landThen, OLDER, settingAt, type Tables, wholeEarth } from '../src/index.ts';
+import { type Ages, landIn, landThen, OLDER, settingAt, type Tables, wholeEarth } from '../src/index.ts';
 
 const file = async (name: string) => (await import(`../src/data/${name}.json`)).default;
 const ages: Ages = await file('ages');
@@ -27,6 +27,18 @@ const clear = (ago: number, many: number) =>
     );
     return same ? [{ lon: lon!, lat: lat!, own }] : [];
   });
+
+it('can say of every square at once whether it was land', () => {
+  const n = ages.ages.findIndex((a) => a.ago > 85e6);
+  const { ago } = ages.ages[n]!;
+  const land = landIn(ages, n);
+  const [wide, tall] = [360 / ages.cell, 180 / ages.cell];
+  expect(land).toHaveLength(wide * tall);
+  for (let k = 0; k < land.length; k += 37) {
+    const [lon, lat] = [((k % wide) + 0.5) * ages.cell - 180, 90 - (Math.floor(k / wide) + 0.5) * ages.cell];
+    expect(!!land[k], `${lon} ${lat}`).toBe(landThen(ages, lon, lat, ago)!.kind === 'land');
+  }
+});
 
 describe('the whole Earth in older ages', () => {
   it('has the seas that came and went over the land', () => {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { leafed, lightAt, morning, paceAt } from '../src/ground/light.ts';
+import { leafed, lightAt, morning, paceAt, turnedBy } from '../src/ground/light.ts';
 
 const HOUR = 1 / 8766;
 /** A moment of 2001, from the days of the year that have gone by. */
@@ -23,6 +23,14 @@ describe('the light on the ground', () => {
     // 9 January 2001 at about 20:24
     const { sun, moon } = lightAt(at(8.85), 40, HOUR / 60);
     expect(sun[0] * moon[0] + sun[1] * moon[1] + sun[2] * moon[2]).toBeLessThan(-0.93);
+  });
+  it('comes from the same side of the world when the ground has turned', () => {
+    const l = lightAt(at(171.3), 40, HOUR / 60);
+    // an east that points to the south is where the south was
+    const { sun, moon, pole } = turnedBy(l, Math.PI / 2);
+    expect(sun[0]).toBeCloseTo(l.sun[2]);
+    expect(sun[2]).toBeCloseTo(-l.sun[0]);
+    expect([sun[1], moon[1], pole[1]]).toEqual([l.sun[1], l.moon[1], l.pole[1]]);
   });
   it('is even when days go by too fast to be told apart', () => {
     expect(lightAt(at(171), 40, 1).day).toBe(1);

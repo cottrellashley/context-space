@@ -1,6 +1,6 @@
 import { thing } from '@hkp/chosen';
 import { COATS, Ground, insideOf, LEAN } from './ground/ground.ts';
-import { lightAt, morning, paceAt } from './ground/light.ts';
+import { lightAt, morning, paceAt, turnedBy } from './ground/light.ts';
 import { PHILADELPHIA, type Scene, type Spot } from './ground/setting.ts';
 import '@hkp/look/tokens.css';
 import '@hkp/look/faces.css';
@@ -73,6 +73,7 @@ import {
   planetAt,
   SIRIUS,
   type Whereabouts,
+  waysAt,
 } from './places.ts';
 import { plainPage, recorded } from './plain.ts';
 import { BALL, SKY } from './shaders.ts';
@@ -372,7 +373,7 @@ function from(spot: Spot, t: number): [number, number] {
   const [lon, lat] = earth.carried(spot, t);
   const b = turned(back(places.earth.frame), [eye.base[6], eye.base[7], eye.base[8]]);
   const p = local(lon, lat);
-  const [e, s] = waysAt(lon, lat);
+  const [e, s] = earth.ways(spot, t);
   if (dot(b, p) < 0.9) return [1e9, 1e9];
   return [dot(b, e) * EARTH, dot(b, s) * EARTH];
 }
@@ -401,14 +402,6 @@ function lowest(t: number): number {
   const s = sceneAt(t);
   if (!s) return t > 1.2e5 ? 2.2e6 : 4e4;
   return land.wet ? 40 : s.leaf || groundHere() || land.chosen ? DEEPEST : STANDING;
-}
-/** East and south at a place, in the frame of the Earth. */
-function waysAt(lon: number, lat: number): [Vec, Vec] {
-  const [a, b] = [lon * RAD, lat * RAD];
-  return [
-    [-Math.sin(a), 0, -Math.cos(a)],
-    [Math.sin(b) * Math.cos(a), -Math.cos(b), -Math.sin(b) * Math.sin(a)],
-  ];
 }
 function closest(id: PlaceId, t: number): number {
   if (!thereIs(id, t)) return standing(id, t) * 0.2;
@@ -1200,10 +1193,12 @@ function draw(dt: number): void {
   const scene = ground_ && land.scene(is.ago);
   if (ground_ && scene && plot) {
     const [lon, lat] = earth.carried(plot, is.ago);
-    const [e, s] = waysAt(lon, lat);
+    // the ground is told by today's east and south, and the Sun by those of that time
+    const [e, s] = earth.ways(plot, is.ago);
+    const [east, south] = waysAt(lon, lat);
     const p = local(lon, lat);
     const M = after(after(V, places.earth.frame), [e[0], p[0], s[0], e[1], p[1], s[1], e[2], p[2], s[2]]);
-    const light = lightAt(is.ago, lat, speedAt(is.ago));
+    const light = turnedBy(lightAt(is.ago, lat, speedAt(is.ago)), Math.atan2(dot(e, south), dot(e, east)));
     // the Sun lights the ground, and by night and in the rush of years there is one even light
     const plain = unit([-0.52, 0.55, 0.72]);
     const lit = light.hours * smooth(-0.05, 0.12, light.sun[1]) * smooth(9e4, 1.2e4, h);

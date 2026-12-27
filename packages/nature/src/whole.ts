@@ -1,4 +1,4 @@
-import type { Ages } from './ages.ts';
+import { type Ages, landIn } from './ages.ts';
 import { drawnKinds, type Found, oceanAt, rulesFor, type Tables, type Zones } from './find.ts';
 import type { heightsOf } from './heights.ts';
 import { laidThrough, type People, partAt, regionAt } from './people.ts';
@@ -21,7 +21,7 @@ const STEP = 5;
 /** Before the ice ages the coasts were elsewhere, and only coarse maps say where. Those are `ages`, and are not needed after that. */
 export const OLDER = -2.58e6;
 /** The cells of those are about 110 km wide, so a real shore can lie this far from their edge, in metres. */
-const OLD_LOOSE = 32_000;
+export const OLD_LOOSE = 32_000;
 
 /** Lines on a map, each as a list of steps from the point before, and what they are the edge of. */
 export interface Coasts {
@@ -218,7 +218,8 @@ function unrolled(row: readonly number[], wide: number): Uint16Array {
  * For each older age a map of how far north every spot lay then, and one of where there was land. They are only worked out once
  * somebody asks for one, as there are eighty of them.
  */
-function agesOf({ cell, band, ages }: Ages, z: Zones) {
+function agesOf(all: Ages, z: Zones) {
+  const { cell, band, ages } = all;
   if (band !== STEP) throw new Error(`The older ages are in steps of ${band} degrees and not of ${STEP}`);
   const { land, realms } = realmsOf(z, cell);
   const wide = 360 / cell;
@@ -251,13 +252,10 @@ function agesOf({ cell, band, ages }: Ages, z: Zones) {
   });
   const maps = [
     { year: OLDER, land },
-    ...ages.map(({ ago, rows }) => ({
+    ...ages.map(({ ago }, n) => ({
       year: -ago,
       get land(): Uint8Array {
-        const all = rows.map((row) => unrolled(row, wide));
-        return Uint8Array.from({ length: wide * all.length }, (_, k) => {
-          return +(all[Math.floor(k / wide)]![k % wide]! % 3 === 0);
-        });
+        return landIn(all, n);
       },
     })),
   ];

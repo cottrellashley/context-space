@@ -26,7 +26,7 @@ export function seedOf(name: string): number {
 }
 
 /** The slopes in all twelve ways along two edges of a cube, and four of them once more. */
-const WAYS = [
+export const WAYS = [
   [1, 1, 0],
   [-1, 1, 0],
   [1, -1, 0],

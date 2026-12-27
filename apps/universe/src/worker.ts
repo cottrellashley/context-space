@@ -1,5 +1,7 @@
-import { greyOf, heightsOf, riversOf } from '@hkp/nature';
+import { type Ages, greyOf, heightsOf, riversOf } from '@hkp/nature';
 import { type Relief, reliefOf, streamsOf } from './relief.ts';
+import { type Coast, type Piece, seams } from './seams.ts';
+import { FINE, landOf, type Shore, shoreOf } from './seas.ts';
 import {
   area,
   Cutter,
@@ -13,6 +15,7 @@ import {
   seat,
   steps,
   strokes,
+  widened,
 } from './shapes.ts';
 /** A piece of land, from when until when it was above the sea, in years before 2026. */
 export interface Crust {
@@ -30,6 +33,8 @@ interface Shape {
   readonly ring: readonly number[];
   readonly hole?: true;
 }
+/** Their edges are followed to about 30 kilometres, so the pieces of crust go on so many degrees under those next to them. */
+const UNDER = 0.35;
 interface Span {
   readonly polity: string;
   readonly from: number;
@@ -48,7 +53,14 @@ export interface Label {
   readonly area: number;
 }
 export type Ask =
-  | { readonly want: 'plates' | 'today' | 'ways'; readonly url: string; readonly ids?: undefined }
+  | { readonly want: 'plates' | 'today' | 'ways' | 'ages'; readonly url: string; readonly ids?: undefined }
+  | {
+      readonly want: 'shore';
+      readonly url: string;
+      readonly today: string;
+      readonly n: number;
+      readonly ids?: undefined;
+    }
   | {
       readonly want: 'relief' | 'rivers';
       readonly url: string;
@@ -71,6 +83,9 @@ export interface Answer {
   readonly runs?: Runs;
   readonly over?: Mesh;
   readonly lines?: Lines;
+  /** For plates, all that each of them carries, with what lay under a shallow sea, and the edges of that. */
+  readonly whole?: Mesh;
+  readonly rims?: Lines;
   readonly labels?: readonly Label[];
   /** For plates: the moments and the turns of each. For ways: a value for each region at each date. */
   readonly plates?: readonly { at: readonly number[]; turn: readonly (readonly number[])[] }[];
@@ -81,6 +96,9 @@ export interface Answer {
   readonly relief?: Relief;
   /** The rivers, in groups from the longest to the shortest. */
   readonly streams?: readonly Lines[];
+  /** How long ago each of the older maps is for. */
+  readonly dates?: readonly number[];
+  readonly shore?: Shore;
 }
 
 /** An outer edge with the holes that are in it. */
@@ -96,6 +114,7 @@ function grouped(rings: readonly number[][]): number[][][] {
   return outer;
 }
 const kept = new Map<string, { id: number; from: number; to: number; rings: number[][] }[]>();
+let ages: Ages;
 
 async function answer(q: Ask): Promise<Answer> {
   if (q.want === 'who') {
@@ -117,26 +136,54 @@ async function answer(q: Ask): Promise<Answer> {
     const { grey } = await greyOf(new Uint8Array(greys));
     return { want: q.want, url: q.url, relief: reliefOf(heightsOf(how, grey, some)) };
   }
+  if (q.want === 'shore') {
+    const today = q.n ? undefined : await (await fetch(q.today)).json();
+    const rings = (): number[][] =>
+      (today.shapes as Shape[])
+        .filter((s) => s.kind === 'coast')
+        .map((s) => closed(steps(s.ring, today.step)));
+    return { want: q.want, url: q.url, shore: shoreOf(q.n, ages, () => landOf(rings(), FINE)) };
+  }
   const data = await (await fetch(q.url)).json();
+  if (q.want === 'ages') {
+    ages = data;
+    return { want: q.want, url: q.url, dates: ages.ages.map((a) => a.ago) };
+  }
   if (q.want === 'rivers') return { want: q.want, url: q.url, streams: streamsOf(riversOf(data)) };
   const land = new Cutter();
   const edges: number[] = [];
   if (q.want === 'plates') {
     const crust: Crust[] = [];
+    const whole = new Cutter();
+    const rims: number[] = [];
+    const pieces: Piece[] = [];
+    const coasts: Coast[] = [];
     const seat_ = new Map((data.plates as { id: number }[]).map((p, i) => [p.id, i]));
     for (const s of data.shapes as Shape[]) {
-      if (s.kind !== 'coast' || !seat_.has(s.plate) || s.hole) continue;
+      if (!seat_.has(s.plate) || s.hole) continue;
       const ring = steps(s.ring, data.step);
-      const tag = [seat_.get(s.plate)!, s.from / 1e6, s.to / 1e6] as const;
-      crust.push({ plate: tag[0], from: s.from, to: s.to, ring: closed(ring) });
-      land.add([closed(ring)], tag);
-      strokes(ring, tag, edges, true);
+      const [plate, from, to] = [seat_.get(s.plate)!, s.from / 1e6, s.to / 1e6];
+      if (s.kind === 'coast') {
+        crust.push({ plate, from: s.from, to: s.to, ring: closed(ring) });
+        land.add([closed(ring)], [plate, from, to]);
+        strokes(ring, [plate, from, to], edges, true);
+        coasts.push({ plate, from: s.from, to: s.to, own: ring });
+        continue;
+      }
+      const [own, wider] = widened(ring, UNDER);
+      // the part of the first number behind the point is half of how far a spot is from the edge of it
+      whole.add([closed(own)], [plate + 0.5, from, to]);
+      whole.between(own, wider, [plate + 0.5, from, to], [plate, from, to]);
+      pieces.push({ plate, from: s.from, to: s.to, own, wider });
     }
+    seams(pieces, coasts, whole, rims);
     return {
       want: q.want,
       url: q.url,
       mesh: land.mesh(),
       lines: { ends: new Float32Array(edges) },
+      whole: whole.mesh(),
+      rims: { ends: new Float32Array(rims) },
       plates: data.plates,
       crust,
     };
@@ -252,7 +299,9 @@ async function answer(q: Ask): Promise<Answer> {
 if (typeof document === 'undefined' && typeof addEventListener === 'function')
   addEventListener('message', async (e: MessageEvent<Ask>) => {
     const a = await answer(e.data);
-    const move = [a.mesh?.points, a.mesh?.order, a.over?.points, a.over?.order, a.lines?.ends]
+    const move = [a.mesh, a.over, a.whole]
+      .flatMap((m) => [m?.points, m?.order])
+      .concat([a.lines?.ends, a.rims?.ends, a.shore?.far])
       .filter((x) => x !== undefined)
       .map((x) => x.buffer as ArrayBuffer);
     postMessage(a, { transfer: move });

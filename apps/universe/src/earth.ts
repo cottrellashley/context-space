@@ -1,4 +1,5 @@
 import { clamp, toYear } from '@hkp/engine';
+import agesUrl from '@hkp/nature/ages.json?url';
 import heightsHow from '@hkp/nature/heights.json?url';
 import heightsUrl from '@hkp/nature/heights.png?url';
 import heightsMore from '@hkp/nature/lines.json?url';
@@ -13,7 +14,8 @@ import { back, smooth } from './eye.ts';
 import type { Chip, Held, Program } from './gl.ts';
 import type { Spot } from './ground/setting.ts';
 import type { Span as Watch } from './pace.ts';
-import { local } from './places.ts';
+import { local, waysAt } from './places.ts';
+import { Seas } from './seas.ts';
 import { EDGE, LAND } from './shaders.ts';
 import { during, inside, type Runs } from './shapes.ts';
 import type { Answer, Ask, Label } from './worker.ts';
@@ -120,7 +122,16 @@ export class Earth {
   readonly #worker = new Worker(new URL('./worker.ts', import.meta.url), { type: 'module' });
   readonly #have = new Map<
     string,
-    { mesh?: Held; runs?: Runs; over?: Held; lines?: Held; labels: readonly Label[]; used: number }
+    {
+      readonly mesh?: Held;
+      readonly runs?: Runs;
+      readonly over?: Held;
+      readonly lines?: Held;
+      readonly whole?: Held;
+      readonly rims?: Held;
+      readonly labels: readonly Label[];
+      used: number;
+    }
   >();
   readonly #asked = new Set<string>();
   #plates: NonNullable<Answer['plates']> = [];
@@ -130,6 +141,7 @@ export class Earth {
   #ways: WebGLTexture | undefined;
   #high: WebGLTexture | undefined;
   #streams: readonly Held[] = [];
+  readonly #seas: Seas;
   #clock = 0;
   chosen = -1;
   onwho: ((id: number) => void) | undefined;
@@ -139,6 +151,7 @@ export class Earth {
     this.#land = chip.program(LAND);
     this.#edge = chip.program(EDGE);
     this.#turns = chip.texture(1024, 1, this.#data);
+    this.#seas = new Seas(chip, (q) => this.#worker.postMessage(q), [agesUrl, todayUrl]);
     this.#worker.addEventListener('message', (e: MessageEvent<Answer>) => this.#got(e.data));
   }
   #ask(q: Ask): void {
@@ -170,6 +183,11 @@ export class Earth {
       this.#streams = a.streams.map((l) => this.#chip.lines(l));
       return;
     }
+    if (a.dates || a.shore) {
+      if (a.dates) this.#seas.dated(a.dates);
+      if (a.shore) this.#seas.got(a.shore);
+      return;
+    }
     if (a.plates) this.#plates = a.plates;
     if (a.crust) this.#crust = a.crust;
     if (a.values) this.#ways = this.#chip.texture(a.values.wide, a.values.tall, a.values.data);
@@ -179,6 +197,8 @@ export class Earth {
       ...(a.runs && { runs: a.runs }),
       ...(a.over && { over: this.#chip.mesh(a.over) }),
       ...(a.lines && { lines: this.#chip.lines(a.lines) }),
+      ...(a.whole && { whole: this.#chip.mesh(a.whole) }),
+      ...(a.rims && { rims: this.#chip.lines(a.rims) }),
       labels: a.labels ?? [],
       used: this.#clock,
     });
@@ -191,7 +211,8 @@ export class Earth {
     return near.filter((p) => p.from <= year && (p.to > year || p.to >= 2026)).map((p) => p.url);
   }
   loaded(ago: number): boolean {
-    return this.ready && (ago > FIRST_STATE || this.#periods(ago, 0).every((u) => this.#have.has(u)));
+    if (!this.ready || !this.#seas.ready(ago)) return false;
+    return ago > FIRST_STATE || this.#periods(ago, 0).every((u) => this.#have.has(u));
   }
   who(lon: number, lat: number, ago: number): void {
     const url = this.#periods(ago, 0)[0];
@@ -241,7 +262,10 @@ export class Earth {
   #crust: NonNullable<Answer['crust']> = [];
   /** Turns a spot with its plate: from where it is today to where it was, or the other way. */
   #ridden(lon: number, lat: number, plate: number, back: boolean): [lon: number, lat: number] {
-    const p = local(lon, lat);
+    const r = this.#swung(local(lon, lat), plate, back);
+    return [Math.atan2(-r[2], r[0]) / D, Math.asin(clamp(r[1], -1, 1)) / D];
+  }
+  #swung(p: Vec, plate: number, back: boolean): Vec {
     const [x, y, z, w] = [0, 1, 2, 3].map((i) => this.#data[plate * 4 + i]!) as [
       number,
       number,
@@ -249,14 +273,20 @@ export class Earth {
       number,
     ];
     const q: Vec = [x, y, z];
-    const r = add(p, cross(q, add(cross(q, p), p, back ? -w : w)), 2);
-    return [Math.atan2(-r[2], r[0]) / D, Math.asin(clamp(r[1], -1, 1)) / D];
+    return add(p, cross(q, add(cross(q, p), p, back ? -w : w)), 2);
   }
   /** Where a spot was at a date. It is told by where it is today. */
   carried({ lon, lat, plate }: Spot, ago: number): [lon: number, lat: number] {
     if (!this.#plates.length || ago < 1.2e5 || plate < 0) return [lon, lat];
     this.#turn(ago);
     return this.#ridden(lon, lat, plate, false);
+  }
+  /** Which way today's east and south pointed at a spot at a date, for its plate has turned since. */
+  ways({ lon, lat, plate }: Spot, ago: number): [east: Vec, south: Vec] {
+    const [e, s] = waysAt(lon, lat);
+    if (!this.#plates.length || ago < 1.2e5 || plate < 0) return [e, s];
+    this.#turn(ago);
+    return [this.#swung(e, plate, false), this.#swung(s, plate, false)];
   }
   /** Which piece of land was at a place at a date, told by where it is today. Today it can also be the floor of a sea. */
   crust(lon: number, lat: number, ago: number): Spot | undefined {
@@ -303,7 +333,9 @@ export class Earth {
     const soil = o.fade * smooth(4.42e9, 4.05e9, ago);
     if (soil < 0.01) return;
     this.#turn(ago);
+    const seas = this.#seas.at(ago);
     const same = {
+      seas: 0,
       frame,
       c0: c,
       eye,
@@ -319,6 +351,7 @@ export class Earth {
       size,
       row: [0, 0],
       soft: o.soft,
+      ...seas,
     };
     const old = this.#have.get(platesUrl);
     const now = this.#have.get(todayUrl);
@@ -328,18 +361,17 @@ export class Earth {
     if (!lands) return;
     const kind = fine ? 1 : 0;
     const when = Math.min(ago / 1e6, 3999);
-    const wide = clamp(size * 0.028, 3, 17);
+    const coast = {
+      ...{ kind, when, fade: soil, mode: 0 },
+      ...{ wide: clamp(size * 0.028, 3, 17), line: clamp(size / 420, 0.45, 1.15) },
+    };
+    const whole = seas && lands.whole;
     chip.nearest(() => {
-      chip.use(this.#edge, {
-        ...same,
-        kind,
-        when,
-        wide,
-        line: clamp(size / 420, 0.45, 1.15),
-        mode: 0,
-        fade: soil,
-      });
-      chip.each(lands.lines!);
+      chip.use(this.#edge, { ...same, ...coast });
+      chip.each(whole ? lands.rims! : lands.lines!);
+      if (!whole) return;
+      chip.use(this.#land, { ...same, ...coast, mode: 1 });
+      chip.triangles(whole);
     });
     const lay = (
       h: Held | undefined,
@@ -354,7 +386,11 @@ export class Earth {
       // the coming and going of a border lies within its own dates, give or take a year
       chip.triangles(h, runs && during(runs, when - 1, when + 1));
     };
-    lay(lands.mesh, kind, when, soil);
+    // the pieces lie over each other where they meet, and each spot is to be painted once
+    chip.nearest(() => {
+      lay(whole, kind, when, soil, coast);
+      lay(lands.mesh, kind, when, soil, coast);
+    });
     const people = !o.states ? 0 : smooth(PEOPLE + 300, PEOPLE - 700, ago);
     if (people > 0 && this.#ways) {
       const year = toYear(ago);
