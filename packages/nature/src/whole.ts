@@ -8,6 +8,27 @@ const OCEANS = ['atlantic', 'indian-ocean', 'pacific-ocean'] as const;
 /** The numbers on the older map are for steps of so many degrees. */
 const STEP = 5;
 
+/** Lines on a map, each as a list of steps from the point before, and what they are the edge of. */
+export interface Coasts {
+  readonly step: number;
+  readonly shapes: readonly { readonly kind: string; readonly ring: readonly number[] }[];
+}
+/** The lines were drawn with a point about every 20 km, so the real shore can lie this far from them, in metres. */
+const LOOSE = 2500;
+function shoresOf({ step, shapes }: Coasts) {
+  const of = (kind: string): number[][] =>
+    shapes
+      .filter((s) => s.kind === kind)
+      .map(({ ring }) => {
+        const at = [0, 0];
+        return ring.map((v, i) => {
+          at[i % 2]! += v;
+          return at[i % 2]! * step;
+        });
+      });
+  return { land: of('coast'), lakes: of('lake'), loose: LOOSE };
+}
+
 /** A number on one of the two maps, and what it stands for. */
 interface Code {
   readonly code: number;
@@ -92,9 +113,10 @@ function only(s: Setting, realm: Realm | undefined, half: 'north' | 'south'): Se
 
 /**
  * Every setting of the whole Earth at once, in the form that @hkp/grow grows land from. A setting that is for a kind of
- * country is there once for each part of the world that has other animals and plants in it.
+ * country is there once for each part of the world that has other animals and plants in it. With `coasts` the land ends where
+ * those lines run, and without them wherever the cells of the map do.
  */
-export function wholeEarth(t: Tables) {
+export function wholeEarth(t: Tables, coasts?: Coasts) {
   const { codes, maps } = mapsOf(t.zones);
   const kinds: Rules['kinds'] = {};
   const made = (setting: Setting) => {
@@ -133,13 +155,16 @@ export function wholeEarth(t: Tables) {
       ...{ id: groups.size > 1 ? `${s.id}/${n}` : s.id, where: { chart, on } },
     }));
   });
+  const sea = (chart: 'country' | 'belts'): number[] =>
+    [...codes[chart].values()].filter((c) => !c.land).map((c) => c.code);
   return {
     settings,
     kinds,
     charts: [
-      { name: 'country', cell: t.zones.cell, rows: maps.country, from: NOW },
-      { name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW },
+      { name: 'country', cell: t.zones.cell, rows: maps.country, from: NOW, sea: sea('country') },
+      { name: 'belts', cell: t.zones.cell, rows: maps.belts, to: NOW, sea: sea('belts') },
     ],
+    ...(coasts && { shores: shoresOf(coasts) }),
   };
 }
 function numberAt(row: Row, column: number): number {

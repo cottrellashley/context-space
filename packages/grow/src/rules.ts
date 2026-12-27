@@ -10,6 +10,17 @@ export interface Nature {
   readonly settings: readonly Setting[];
   readonly kinds: Readonly<Record<string, Kind>>;
   readonly charts?: readonly Chart[];
+  readonly shores?: Shores;
+}
+/**
+ * Where the land ends. Each ring goes once round a piece of land, or round a lake, and is a flat list of longitude and latitude
+ * in degrees. Where there are such lines, they say what is land and what is not, and the maps only say what sort of it.
+ */
+export interface Shores {
+  readonly land: readonly (readonly number[])[];
+  readonly lakes?: readonly (readonly number[])[];
+  /** How far the real shore may have been from its line, in metres. It winds by about so much, and the finer the nearer one is. */
+  readonly loose: number;
 }
 /**
  * A map of the whole Earth that has a number for each cell of so many degrees, such as one for each kind of country. Each row
@@ -22,6 +33,8 @@ export interface Chart {
   readonly rows: readonly (readonly number[])[];
   readonly from?: number;
   readonly to?: number;
+  /** Which of the numbers are for the sea. */
+  readonly sea?: readonly number[];
 }
 
 /** What a part of the Earth was like from one year to another. The smallest one that fits a place and a date is used. */
