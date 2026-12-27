@@ -127,13 +127,14 @@ const MIDDLES: readonly (number | undefined)[] = [0, 90, undefined, 180, -90, un
  */
 function crosses({ west, east, south, north }: Box, cell: Cell): boolean {
   const middle = MIDDLES[cell.face];
-  let parts: (readonly [west: number, east: number, south: number, north: number])[];
+  const parts: (readonly [west: number, east: number, south: number, north: number])[] = [];
   // a side ends at 45 degrees from its middle, and that of a pole at 35 degrees from the equator
   if (middle !== undefined) {
-    const turns = [-360, 0, 360].map((t) => middle + t);
-    parts = turns.map((m) => [Math.max(west, m - 46), Math.min(east, m + 46), south, north]);
-  } else if (cell.face === 2) parts = [[west, east, Math.max(south, 34), north]];
-  else parts = [[west, east, south, Math.min(north, -34)]];
+    // the page goes on beyond the edge of the plan, so a longitude can be round the globe more than once
+    for (let m = middle + 360 * Math.ceil((west - 46 - middle) / 360); m - 46 <= east; m += 360)
+      parts.push([Math.max(west, m - 46), Math.min(east, m + 46), south, north]);
+  } else if (cell.face === 2) parts.push([west, east, Math.max(south, 34), north]);
+  else parts.push([west, east, south, Math.min(north, -34)]);
   const n = 2 ** cell.level;
   return parts.some(([w, e, s, t]) => {
     if (w > e || s > t) return false;

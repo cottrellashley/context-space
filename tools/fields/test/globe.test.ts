@@ -4,7 +4,7 @@ import { createServer } from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type Cell, cellName, parentOf, type Vec3 } from '@hkp/contract';
+import { type Cell, cellName, moment, parentOf, type Vec3 } from '@hkp/contract';
 import {
   endOf,
   type FieldLine,
@@ -143,6 +143,37 @@ describe('a source that has to be fetched', () => {
     await expect(fileOf(other, '', cache, { wait: 1 })).rejects.toThrow(/not the file/);
     server.close();
     server.closeAllConnections();
+  });
+});
+
+describe('maps of one thing at several dates', () => {
+  const two = { width: 4, height: 2 };
+  it('are a row, in which there is only one for each date', () => {
+    const lab = new Lab();
+    lab.add('crust', two, { when: '4.4 Ga' });
+    lab.add('sea', two, { when: { from: '4.2 Ga', to: '4.1 Ga' } });
+    lab.add('today', two, { when: { from: '4.1 Ga', to: '*' } });
+    expect(readFieldFolders(lab.root)).toHaveLength(3);
+    lab.change('today', { changes: 'in steps' });
+    expect(() => readFieldFolders(lab.root)).toThrow('do not have the same "changes"');
+    lab.change('today', { changes: 'slowly' } as never);
+    expect(() => readFieldFolders(lab.root)).toThrow('"changes" can only be "in steps"');
+    lab.add('today', two, { when: { from: '4.15 Ga', to: '*' } });
+    expect(() => readFieldFolders(lab.root)).toThrow(
+      'sea and today both say what the height of the moon was at the same time',
+    );
+  });
+  it('say what has changed about them, also when no tile has', async () => {
+    const lab = new Lab();
+    lab.add('globe', two, { when: '4.4 Ga' });
+    await lab.build();
+    const root = lab.open().get('globe')!.about.root;
+    lab.change('globe', { when: '4.3 Ga', changes: 'in steps' });
+    await lab.build();
+    const fields = lab.open();
+    expect(fields.get('globe')!.about).toMatchObject({ root, changes: 'in steps' });
+    expect(fields.at('moon', 'height', moment('4.3 Ga'))!.share).toBe(0);
+    expect(fields.at('moon', 'height', moment('4.4 Ga'))).toBeUndefined();
   });
 });
 

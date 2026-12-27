@@ -15,9 +15,9 @@
   },
   "mind": "Only births before 1910 are here, so that nobody who may be alive is on the map. Wikidata knows more of Europe and North America than of the rest of the world.",
   "rows": {
-    "fetch": "https://zenodo.org/api/records/24136658/files/music-birthplaces_data_and_code.zip/content",
-    "sha256": "e41e022ed7779322cad672955909ba2734c3cc20fcbfb845e510a7a4e36bc361",
-    "inside": "music-birthplaces/data/musicians.csv.gz"
+    "fetch": "https://github.com/cottrellashley/context-space/releases/download/sources/11cf6d30cdfe93657982fb91c517595bddb7426599a89d74e06d0d723b78c7a6.csv",
+    "sha256": "11cf6d30cdfe93657982fb91c517595bddb7426599a89d74e06d0d723b78c7a6",
+    "made": "tools/data/make/musicians.ts"
   },
   "only": "birth_year < 1910 and birth_year > 0",
   "thing": {

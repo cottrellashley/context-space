@@ -31,7 +31,7 @@ import type { Pieces } from '@hkp/data/make';
 import { onward, type Stay, stay } from './dates.ts';
 import { middleOf, outlineOf } from './outline.ts';
 import { type Folder, type Recipe, rolesOf, type Thing, type Where, wrongIn } from './recipe.ts';
-import { bytesOf, hashOf, type Lined, type Rings, type Table, tableOf } from './rows.ts';
+import { bytesOf, hashOf, type Lined, type Rings, type Stores, type Table, tableOf } from './rows.ts';
 import { fill, plainName, type Row, type Sum, sum, type Value } from './sums.ts';
 import { thin } from './thin.ts';
 import { missing, type Shared } from './words.ts';
@@ -87,13 +87,12 @@ export interface Made {
   readonly source: string;
 }
 
-export interface Tools {
+export interface Tools extends Stores {
   readonly frames: ReadonlyMap<string, Globe>;
   readonly shared: Shared;
   readonly places: Places;
   /** What the records of each set are called, so that a recipe can say `{county|us-counties}`. */
   readonly called: Record<string, Record<string, string>>;
-  readonly cache: string;
 }
 
 interface Step {
@@ -142,7 +141,7 @@ export async function compile({ id: set, path, recipe: told }: Folder, tools: To
       throw new Error(missing('subjects', s, Object.keys(tools.shared.subjects)));
     }
   }
-  const { bytes, name } = await bytesOf(recipe.rows, path, tools.cache);
+  const { bytes, name } = await bytesOf(recipe.rows, path, tools);
   const { rows, columns, read } = prepared(tableOf(bytes, name), recipe);
 
   const left: Report['left'] = {};

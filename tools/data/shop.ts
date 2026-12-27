@@ -25,6 +25,7 @@ export class Shop {
     this.#tools = {
       ...{ frames: readFrames(where.frames), shared: readShared(join(where.sets, 'words.json')) },
       ...{ places: new Map() as Places, called: {}, cache: join(where.cache, 'files') },
+      ...(where.copies && { copies: where.copies }),
     };
   }
   folder(id: string): Folder {

@@ -62,19 +62,19 @@
     "left": {}
   },
   "musicians": {
-    "source": "1d795300f906d84ae7c516cb92f9935904a6726f6c8e7b8e28a84a7af9317b5a",
-    "is": "142473893858fc6a",
-    "rows": 478552,
+    "source": "11cf6d30cdfe93657982fb91c517595bddb7426599a89d74e06d0d723b78c7a6",
+    "is": "e143a57ad86c89d7",
+    "rows": 85116,
     "records": 56535,
     "pieces": 56535,
     "left": {
       "no place": {
         "count": 947,
-        "first": "line 38: Ghulam Hossein, born in Kharabat"
+        "first": "line 2: Ghulam Hossein, born in Kharabat"
       },
       "no name": {
         "count": 27634,
-        "first": "line 1651: Q6105692"
+        "first": "line 185: Q6105692"
       }
     }
   },

@@ -4,10 +4,12 @@ import { join } from 'node:path';
 import { alongPath, type Record as Hand, OPEN, onDate, order, pointIn, yearOf, years } from '@hkp/contract';
 import { Block, EVER, getWith, type Kept, lookAt, type Moments, momentIn, near, sayNear } from '@hkp/data';
 import { describe, expect, it } from 'vitest';
+import { listOfCopies } from '../copies.ts';
 import { onward, roughly, stay } from '../dates.ts';
 import { readFrames } from '../frames.ts';
 import type { Recipe, Thing } from '../recipe.ts';
 import { fromRecords, readWorks } from '../records.ts';
+import { copyOf } from '../rows.ts';
 import { finishRecords, Shop } from '../shop.ts';
 import { finish, readLock, type Where, writeBlock } from '../write.ts';
 
@@ -548,6 +550,14 @@ describe('the sets in this repository', () => {
         sources?: (string | { source: string })[];
       };
       for (const s of sources) expect(list, f).toContain(typeof s === 'string' ? s : s.source);
+    }
+  });
+  it('are named with their licence and their hash where our copies are, if they are fetched', () => {
+    const list = listOfCopies(shop.folders);
+    for (const { recipe } of shop.folders) {
+      if (!('fetch' in recipe.rows)) continue;
+      for (const said of [recipe.source.title, recipe.source.licence, recipe.source.url, copyOf(recipe.rows)])
+        expect(list).toContain(said);
     }
   });
   it('stand beside things written by hand, which can all be read', async () => {
